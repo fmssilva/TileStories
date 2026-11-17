@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Organisation Mock</title>
+<style>
+:root{--bg:#f4f3ef;--panel:#fff;--ink:#1c2230;--mute:#5a6271;--line:#d8dbe1;--acc:#1f5fbf;--hl:#f2b400;--hlbg:#fff4c7;
+  --poi:#1f5fbf;--zone:#b0399b;--geo:#08875a;--route:#d4600a;--ok:#1d7a3e;--warn:#b26a00;--bad:#b3261e;--dh:30vh;--hh:96px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:13.5px/1.4 system-ui,"Segoe UI",Arial,sans-serif}
+header{padding:8px 16px;background:#fff;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0 0 3px}
+header .layers{display:flex;flex-wrap:wrap;gap:2px 18px;color:var(--mute);font-size:12.5px}
+header .layers b{color:var(--ink)}
+header .frame{font-size:12.5px;margin-top:2px}
+#cols{display:grid;grid-template-columns:440px minmax(0,1fr);gap:10px;padding:10px}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0;overflow:auto}
+#lp{height:calc(100vh - var(--hh) - 20px);background:#e9e6df}
+#ed{height:calc(100vh - var(--hh) - var(--dh) - 24px)}
+.tabs .badge{font-size:9.5px;font-weight:700;padding:0 4px;border-radius:3px;margin-left:4px;vertical-align:1px;color:#fff;background:#8a93a3}
+.tabs .badge.new{background:#1d7a3e}.tabs .badge.prop{background:#c26a00}
+.tabnote{font-size:12.5px;border-left:4px solid #8a93a3;background:#f3f4f6;padding:5px 8px;margin-bottom:8px;border-radius:0 5px 5px 0}
+.tabnote.new{border-color:#1d7a3e;background:#ecf7ef}.tabnote.prop{border-color:#c26a00;background:#fff3e2}
+.simp{margin-top:8px;font-size:12.5px}
+.simp .cuebar{margin-bottom:6px}
+.screen{height:700px;display:flex;flex-direction:column;background:#111;position:relative}
+.pview{overflow:auto;flex:none;max-height:430px;background:#111}
+.tray{flex:1;overflow:auto;background:#f7f4ee;border-top:2px solid #333;padding:4px 6px}
+.trayh{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#555;margin:2px 0}
+.tray .bar{padding:4px 5px;margin:4px 0}
+.tray .bar .bt{font-size:11.5px}.tray .bar .bt b{font-size:12px}
+.cardtop{display:flex;align-items:center;gap:6px;background:#fff;padding:6px 8px;border-bottom:1px solid #e4dfd4;font-weight:700}
+.screen .pcard{flex:1;height:auto;background:#f7f4ee}
+.colh{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+h3{font-size:13.5px;margin:12px 0 6px}
+h4{font-size:12.5px;margin:10px 0 4px;color:var(--mute)}
+button{font:inherit;font-size:12.5px;padding:3px 8px;border:1px solid #aab2c0;background:#f7f8fa;border-radius:5px;cursor:pointer;color:var(--ink)}
+button:hover{background:#eef2f8}
+button.on{background:#dfe9fb;border-color:var(--acc)}
+select,input[type=number]{font:inherit;font-size:12.5px;padding:2px 4px;max-width:100%}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:8px}
+.tabs button{border-radius:5px 5px 0 0}
+.tabs button.on{font-weight:700}
+.sub{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.k{display:inline-block;font-size:11px;padding:0 5px;border-radius:9px;background:#eef0f4;color:#3c4452;margin-left:4px;white-space:nowrap}
+.k.world{background:#e7f0ff}.k.card{background:#f3e8ff}.k.fw{background:#e9f6ee}.k.wl{background:#fff1e0}
+.pill{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;color:#fff;white-space:nowrap}
+.pill.Approved{background:var(--ok)}.pill.In.review,.pill.review{background:var(--warn)}.pill.Draft{background:#6b7280}.pill.Retired{background:#9b9b9b;text-decoration:line-through}
+.muted{color:var(--mute)}
+.small{font-size:12px}
+[data-ref]{cursor:pointer}
+.hl:not(svg *){outline:2px solid var(--hl);background:var(--hlbg) !important}
+.sel:not(svg *){outline:3px solid #e08a00 !important}
+/* tree */
+.tree,.tree ul{list-style:none;margin:0;padding-left:14px}
+.tree{padding-left:0}
+.node{padding:3px 5px;border-radius:5px;margin:2px 0}
+.node .nm{font-weight:600}
+.node .ty{font-size:11px;color:var(--mute);margin-left:4px}
+.grp{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:6px 0 2px}
+.uchips{display:flex;flex-wrap:wrap;gap:3px;margin:2px 0 0 0}
+.uchip{font-size:11.5px;border:1px solid #cfd5df;border-radius:10px;padding:0 6px;background:#fafbfd}
+.uchip.card{border-color:#c9b1ea}
+/* inspector */
+.insp{border:1px solid var(--line);border-radius:7px;padding:8px;margin-top:10px;background:#fbfbfc}
+.urow{border:1px solid var(--line);border-radius:6px;padding:6px;margin:6px 0;background:#fff}
+.ugrid{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;margin-top:4px;font-size:12.5px}
+.ugrid>span:nth-child(odd){color:var(--mute)}
+.menu{border:1px solid #aab2c0;border-radius:6px;background:#fff;padding:6px;margin-top:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.menu button{margin:2px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border-bottom:1px solid var(--line);padding:3px 4px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+/* library */
+.card2{border:1px solid var(--line);border-radius:7px;padding:7px;margin:6px 0;background:#fff}
+.arow{display:grid;grid-template-columns:64px 1fr;gap:8px}
+.thumb{width:64px;height:48px;border-radius:4px;background:#e6e8ec center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:11px;color:#555;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.kv{font-size:12px;color:var(--mute)}
+.kv b{color:var(--ink);font-weight:600}
+.ctlchip{display:inline-block;font-size:11.5px;border:1px solid #9fb3d6;background:#eef4ff;border-radius:4px;padding:0 5px;margin:2px 3px 0 0}
+.ctlchip i{color:var(--mute);font-style:normal;font-size:10.5px}
+/* scene */
+.sbar{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:6px;font-size:12.5px}
+.sbar label{white-space:nowrap}
+.cuebar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-bottom:6px;padding:5px;border:1px dashed #b9c0cc;border-radius:6px;background:#fafbfc}
+.cuebar .lab{font-weight:600;font-size:12px;margin-right:2px}
+#stage{position:relative;width:100%;aspect-ratio:1600/1225;background:#222;overflow:hidden;border-radius:6px;user-select:none}
+#stage>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ov,#mk{position:absolute;inset:0;width:100%;height:100%}
+#ov{pointer-events:none}
+#ov>*{position:absolute}
+#mk .mk{fill:none;vector-effect:non-scaling-stroke}
+#mk .poi-pt{fill:rgba(31,95,191,.85);stroke:#fff;stroke-width:2}
+#mk .poi-rg{fill:rgba(31,95,191,.10);stroke:#4d8dff;stroke-width:2.5}
+#mk .zn{fill:rgba(176,57,155,.10);stroke:#ff6be0;stroke-width:2.5;stroke-dasharray:8 6}
+#mk .zl{fill:none;stroke:#ff6be0;stroke-width:3.5;stroke-dasharray:8 6}
+#mk .zp{fill:rgba(255,107,224,.85);stroke:#fff;stroke-width:2}
+#mk .whole{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-dasharray:3 5;pointer-events:stroke}
+#mk .tie{stroke:#28e39a;stroke-width:2.5;fill:none}
+#mk .rt{fill:none;stroke:#ff8a2a;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round}
+#mk .rtn{fill:#ff8a2a;stroke:#fff;stroke-width:2}
+#mk text{font:600 var(--fs,40px) system-ui,Arial,sans-serif;fill:#fff;stroke:#000;stroke-width:6px;paint-order:stroke;pointer-events:none}
+#mk text.sm{font-size:var(--fss,34px);font-weight:500}
+#mk .hl{stroke:#ffcf3a !important;stroke-width:6 !important}
+#mk .sel{stroke:#ffa000 !important;stroke-width:8 !important}
+#mk .pointed{stroke:#00e5ff !important;stroke-width:7 !important}
+#coords{font:12px ui-monospace,Consolas,monospace;background:#f1f4f9;border-radius:5px;padding:4px 6px;margin-top:6px}
+.bar{border:1px solid var(--line);border-radius:6px;padding:6px;margin:6px 0;background:#fff}
+.bar .bt{font-size:12.5px}
+.bar .bt b{font-size:13px}
+.ctls{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:4px}
+.ctls label{font-size:12px;white-space:nowrap}
+.ctls input[type=range]{width:110px;vertical-align:middle}
+.st{font-size:12px;color:#0b4f9c;margin-top:3px}
+.pol{font-size:12px;color:var(--bad);margin-top:2px}
+.pol.ok{color:var(--ok)}
+.wait{font-size:12px;color:var(--mute)}
+@keyframes glint{from{background-position:120% 0}to{background-position:-20% 0}}
+@keyframes flow{from{background-position:0 0}to{background-position:-160px 40px}}
+@keyframes gull{0%{transform:translate(0,0)}50%{transform:translate(18px,-10px)}100%{transform:translate(0,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+/* phone */
+.phone{width:404px;max-width:100%;margin:0 auto;border:10px solid #1d1f24;border-radius:30px;background:#f7f4ee;overflow:hidden}
+.pbar{background:#1d1f24;color:#ddd;font-size:12px;padding:2px 8px 6px;display:flex;gap:6px;align-items:center;justify-content:space-between}
+.pbar select{font-size:12px}
+.pcard{height:560px;overflow:auto;padding:0 0 12px}
+.blk{margin:8px 10px;padding:6px;border-radius:8px;background:#fff;border:1px solid #e4dfd4}
+.blk.hero{margin:0 0 8px;border-radius:0;border:none;padding:0}
+.blk.hero .ttl{font-size:18px;font-weight:700;padding:6px 10px 0}
+.blk.hero .sum{padding:0 10px 6px;color:#555;font-size:12.5px}
+.bh{font-size:12.5px;margin-bottom:4px}
+.bh .k{margin-left:0}
+.vis{position:relative;width:100%;aspect-ratio:16/10;background:#ddd;overflow:hidden;border-radius:5px}
+.vis img{width:100%;height:100%;object-fit:cover;display:block}
+.vis .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;padding:2px 6px}
+.vis .ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;text-shadow:0 1px 3px #000}
+.tags{margin-top:3px}
+.tag{display:inline-block;font-size:10.5px;padding:0 5px;border-radius:3px;margin-right:3px;background:#fde7c7;color:#7a4300}
+.tag.rec{background:#e0ecff;color:#1d3f7a}
+.wuse{font-size:12px;margin:4px 10px;padding:4px 6px;border-left:3px solid var(--acc);background:#eef3fb}
+/* drawer */
+#drawer{position:fixed;left:460px;right:0;bottom:0;height:var(--dh);background:#141821;color:#e8ecf3;border-top:3px solid #e08a00;display:flex;flex-direction:column;z-index:10}
+#drawer .dh{display:flex;gap:10px;align-items:center;padding:4px 10px;background:#1e2430;flex-wrap:wrap}
+#drawer .dh b{font-size:13px}
+#drawer .dh .where{font-size:12px;color:#ffd27a}
+#drawer .dh button{background:#2c3444;color:#e8ecf3;border-color:#4a5468}
+#drawer .db{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:hidden;padding:6px 10px}
+#drawer .db>div{overflow:auto;min-width:0}
+#drawer .db h5{margin:0 0 3px;font-size:11.5px;color:#9fb0c8;text-transform:uppercase;letter-spacing:.05em}
+#drawer pre{margin:0;font:12px/1.35 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:#d7e3f5}
+#drawer.closed .db{display:none}
+body.dclosed{--dh:38px}
+@media (max-width:1100px){
+  #cols{grid-template-columns:1fr;padding-bottom:calc(var(--dh) + 12px)}
+  .col,#lp,#ed{height:auto;max-height:none}
+  #drawer{left:0}
+  #drawer .db{grid-template-columns:1fr}
+}
+@media (max-width:480px){ .screen{height:640px} .phone{border-width:6px;border-radius:22px} }
+@media (max-width:480px){
+  header{padding:8px 16px}
+  #cols{padding:8px 16px calc(var(--dh) + 12px)}
+  .ctls input[type=range]{width:90px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>TileStories · how media, effects, markers, routes and games are organised (a mock)</h1>
+  <div class="layers">
+    <span><b>Library</b> = what exists (files and named presets).</span>
+    <span><b>Kinds</b> = how you use it (controls defined once, in code).</span>
+    <span><b>Uses</b> = where and when it plays (target + cue).</span>
+    <span><b>App</b> = how much at once (showcase, loops, budget, tier).</span>
+    <span><b>Visitor</b> = how little (Reduce Motion, Calm only go quieter).</span>
+  </div>
+  <div class="frame"><b>Everything is positioned in the wall's Immersal map frame.</b> <span class="muted">Laid out like the Lab: the app in the phone on the left, the Editor's tabs on the right. Click anything: the same thing lights up on both sides, and the drawer shows its stored record.</span></div>
+</header>
+<main id="cols">
+  <section class="col" id="lp"></section>
+  <section class="col" id="ed"></section>
+</main>
+<aside id="drawer"></aside>
+
+<script>
+"use strict";
+/* ============================================================
+   ONE DATA OBJECT. Positions are in the wall's Immersal map frame (metres).
+   The wall's reference photo is 1600 x 1225 px at 0.005 m per pixel, top-left at x -4, y 3.06, plane z = 0.
+   ============================================================ */
+const PX = 200, OX = -4, OY = 3.06;
+const M = (px, py) => ({ x: +(px / PX + OX).toFixed(2), y: +(OY - py / PX).toFixed(2), z: 0 });
+const toPx = p => [(p.x - OX) * PX, (OY - p.y) * PX];
+
+const DB = {
+  app: {
+    app_id: "app_demo", app_name: "TileStories (demo)",
+    walls: ["wall_belem"],
+    policy: { showcase_at_once: 1, max_loops_in_view: 3, device_tier: "Auto", auto_tier_on_this_phone: 1, battery_saver_below_pct: 20, lower_the_phone_after_s: 45, freeze_frame_option: true },
+    visitor_gate: { reduce_motion: false, calm: false, rule: "The visitor's settings only pick a quieter variant, never a louder one." },
+    app_presets: [], app_presets_note: "Empty on purpose: an App preset library exists only for apps with several walls."
+  },
+  walls: [{
+    wall_id: "wall_belem", wall_name: "Belém panel",
+    note: "Demo wall: the Lab's Belém photo. The place names on it are stand-ins.",
+    immersal_map_id: 104233,
+    frame: "Immersal map frame, metres. Every position on this wall is in this frame.",
+    reference_photo: { file: "belem_wall.jpg", pixels: [1600, 1225], top_left: { x: -4, y: 3.06, z: 0 }, metres_per_pixel: 0.005, plane: "z = 0 (the photo's corner fold is ignored in the mock)" },
+    georeference: {
+      purpose: "Ties the wall's map frame to latitude / longitude. Today's map needs it.",
+      fit: "affine, least squares over the tie points", residual_m: 1.8,
+      tie_points: [
+        { id: "t1", name: "Tower base", position: M(540, 790), lat: 38.69158, lon: -9.21599 },
+        { id: "t2", name: "Convent dome", position: M(975, 585), lat: 38.69391, lon: -9.21107 },
+        { id: "t3", name: "East bridge", position: M(1530, 585), lat: 38.69770, lon: -9.20420 },
+        { id: "t4", name: "Bridge", position: M(365, 700), lat: 38.69020, lon: -9.22010 }
+      ]
+    },
+    cost_budget: 14
+  }],
+  zones: [ // WallZone: a shape with NO card, for effects only
+    { id: "z_upper", name: "Upper windows", wall: "wall_belem", shape: "polygon", points: [M(1200, 445), M(1600, 445), M(1600, 478), M(1200, 478)] },
+    { id: "z_roof", name: "Roofline", wall: "wall_belem", shape: "line", points: [M(1185, 438), M(1385, 432), M(1425, 384), M(1470, 428), M(1600, 422)] },
+    { id: "z_square", name: "Square", wall: "wall_belem", shape: "polygon", points: [M(1160, 500), M(1600, 500), M(1600, 548), M(1160, 548)] },
+    { id: "z_river", name: "River", wall: "wall_belem", shape: "polygon", points: [M(70, 1000), M(70, 885), M(420, 860), M(700, 862), M(760, 700), M(1000, 692), M(1600, 645), M(1600, 950), M(760, 945)] },
+    { id: "z_ship1", name: "Boat by the tower", wall: "wall_belem", shape: "point", points: [M(785, 860)] },
+    { id: "z_ship2", name: "Big ship", wall: "wall_belem", shape: "point", points: [M(1330, 775)] },
+    { id: "z_ship3", name: "Small boats", wall: "wall_belem", shape: "point", points: [M(1060, 708)] }
+  ],
+  pois: [
+    { id: "poi_paco", name: "Paço da Ribeira", wall: "wall_belem", category: "Lost building", shape: "region",
+      position: M(1395, 468), outline: [M(1180, 432), M(1385, 428), M(1425, 378), M(1470, 422), M(1600, 412), M(1600, 505), M(1180, 505)],
+      card: { summary: "The royal palace on the river, lost in the earthquake of 1755.", blocks: [
+        { id: "b_hero", type: "hero", use: "u_paco_hero" },
+        { id: "b_text", type: "text", title: "Story", text: "For two centuries the kings lived here, on the water. One morning in 1755 the palace was gone." },
+        { id: "b_gallery", type: "media", title: "Gallery", use: "u_paco_gallery" },
+        { id: "b_compare", type: "media", title: "Then and now", use: "u_paco_compare" },
+        { id: "b_video", type: "media", title: "1755 · the clip", use: "u_paco_video" },
+        { id: "b_3d", type: "media", title: "The palace in 3D", use: "u_paco_3d" },
+        { id: "b_360", type: "media", title: "Stand in the square", use: "u_paco_360" }
+      ] } },
+    { id: "poi_torre", name: "Torre", wall: "wall_belem", category: "Monument", shape: "point", position: M(540, 650),
+      card: { summary: "The tower that guarded the river mouth.", blocks: [
+        { id: "b_hero", type: "hero", use: "u_torre_hero" },
+        { id: "b_text", type: "text", title: "Story", text: "Built on a rock in the river; the river moved, the tower stayed." },
+        { id: "b_3d", type: "media", title: "Hold the tower", use: "u_torre_3d_card" }
+      ] } },
+    { id: "poi_bom", name: "Bom Sucesso convent", wall: "wall_belem", category: "Church", shape: "point", position: M(975, 600),
+      card: { summary: "A convent of Irish Dominican nuns, by the shore.", blocks: [
+        { id: "b_hero", type: "hero", use: "u_bom_hero" },
+        { id: "b_text", type: "text", title: "Story", text: "Its dome is the round shape in the middle of the panel." }
+      ] } }
+  ],
+  library: {
+    assets: [
+      { id: "a_paco_hero", name: "Paço · hero picture", type: "image", file: "paco_hero.jpg", source: "1662 engraving, museum scan (demo)", licence: "Public domain", ai_made: { yes: false }, still_fallback: "itself", label: null, review: "Approved", pack: "Essential" },
+      { id: "a_paco_g1", name: "Paço · gallery 1", type: "image", file: "paco_gallery_1.jpg", source: "Archive photo (demo)", licence: "CC BY 4.0", ai_made: { yes: false }, still_fallback: "itself", label: null, review: "Approved", pack: "Essential" },
+      { id: "a_paco_g2", name: "Paço · gallery 2 (today)", type: "image", file: "paco_gallery_2.jpg", source: "Own photo", licence: "Own work", ai_made: { yes: false }, still_fallback: "itself", label: null, review: "Approved", pack: "Essential" },
+      { id: "a_paco_g3", name: "Paço · gallery 3", type: "image", file: "paco_gallery_3.jpg", source: "Archive photo (demo)", licence: "CC BY 4.0", ai_made: { yes: false }, still_fallback: "itself", label: null, review: "Approved", pack: "Full" },
+      { id: "a_paco_before", name: "Paço · before 1755", type: "image", file: "paco_before_1755.jpg", source: "Reconstruction drawing (demo)", licence: "Own work", ai_made: { yes: false }, evidence: "1662 engraving; city model", certainty: "medium", still_fallback: "itself", label: "Reconstruction", review: "Approved", pack: "Essential" },
+      { id: "set_paco_gallery", name: "Paço · gallery set (3 photos)", type: "image set", members: ["a_paco_g1", "a_paco_g2", "a_paco_g3"], review: "Approved" },
+      { id: "set_paco_then_now", name: "Paço · then-and-now pair", type: "image set", members: ["a_paco_before", "a_paco_g2"], review: "Approved" },
+      { id: "a_paco_clip", name: "Paço in 1755 · clip", type: "video", file: "paco_1755_clip.mp4", duration_s: 12, source: "AI image-to-video from the 1662 engraving", licence: "Own work (generated)", ai_made: { yes: true, model: "Gemini Omni 1.2 Flash", prompt: "The Ribeira palace at dawn, ships moving on the river", seed: 4411, c2pa_manifest: true }, evidence: "1662 engraving", certainty: "low", still_fallback: "a_paco_before", label: "Reconstruction · AI", review: "In review", pack: "Full" },
+      { id: "a_paco_model", name: "Paço da Ribeira · 3D model", type: "3D model", file: "paco_ribeira.glb", lods: 3, source: "Hybrid: Blender massing from plans + AI details (portals)", licence: "Own work", ai_made: { yes: true, model: "Tripo (details only)", seed: 77 }, evidence: "plans, 1662 engraving", certainty: "medium", still_fallback: "a_paco_before", label: "Reconstruction · AI", review: "Draft", pack: "Full" },
+      { id: "a_paco_model_v1", name: "Paço · 3D model v1 (old)", type: "3D model", file: "paco_ribeira_v1.glb", lods: 1, source: "AI from one engraving", licence: "Own work", ai_made: { yes: true, model: "image-to-3D" }, still_fallback: null, label: "Reconstruction · AI", review: "Retired", pack: null },
+      { id: "a_torre_model", name: "Torre · 3D model", type: "3D model", file: "torre.glb", lods: 3, source: "RealityScan photogrammetry", licence: "Own work", ai_made: { yes: false }, still_fallback: "a_torre_crop", label: null, review: "Approved", pack: "Full" },
+      { id: "a_terreiro_360", name: "Palace square · 360 panorama", type: "360 panorama", file: "terreiro_360.jpg", source: "Own capture", licence: "Own work", ai_made: { yes: false }, still_fallback: "itself", label: null, review: "Approved", pack: "Full" },
+      { id: "a_square_amb", name: "Square ambience (sound)", type: "sound", file: "square_ambience.ogg", duration_s: 40, source: "Field recording, CC0 library", licence: "CC0", ai_made: { yes: false }, still_fallback: null, label: null, review: "Approved", pack: "Full" },
+      { id: "a_style_engraving", name: "Restyle · Pombaline engraving", type: "image", file: "belem_style_engraving.png", source: "AI repaint of the wall photo", licence: "Own work (generated)", ai_made: { yes: true, model: "Nano Banana Pro", prompt: "Pombaline copper engraving" }, still_fallback: "itself", label: "AI", review: "Approved", pack: "Full" },
+      { id: "a_style_water", name: "Restyle · Watercolour", type: "image", file: "belem_style_watercolour.png", source: "AI repaint of the wall photo", licence: "Own work (generated)", ai_made: { yes: true, model: "Nano Banana Pro", prompt: "loose watercolour" }, still_fallback: "itself", label: "AI", review: "In review", pack: "Full" },
+      { id: "a_style_night", name: "Restyle · Night", type: "image", file: "belem_style_night.png", source: "AI repaint of the wall photo", licence: "Own work (generated)", ai_made: { yes: true, model: "Nano Banana Pro", prompt: "moonlit night" }, still_fallback: "itself", label: "AI", review: "Draft", pack: "Full" },
+      { id: "a_living_waves", name: "Living panel · river waves", type: "video (stacked alpha)", file: "river_waves_alpha.mp4", duration_s: 6, source: "Wan VACE masked video", licence: "Own work (generated)", ai_made: { yes: true, model: "Wan VACE", seed: 902, c2pa_manifest: true }, still_fallback: "a_river_still", label: "AI", review: "In review", pack: "Full" },
+      { id: "a_river_still", name: "River · still crop", type: "image", file: "belem_wall.jpg", crop: { x: 300, y: 760, w: 900, h: 280 }, source: "Crop of the wall photo", licence: "Own work", ai_made: { yes: false }, still_fallback: "itself", label: null, review: "Approved", pack: "Essential" },
+      { id: "a_curtains", name: "Curtains opening (animation)", type: "animation", file: "curtains_open.anim", source: "Made in-house (shader + sprite)", licence: "Own work", ai_made: { yes: false }, still_fallback: "shows them open", label: null, review: "Approved", pack: "Full" },
+      { id: "a_torre_crop", name: "Torre · crop of the wall", type: "image", file: "belem_wall.jpg", crop: { x: 400, y: 560, w: 300, h: 300 }, source: "Crop of the wall photo", licence: "Own work", ai_made: { yes: false }, still_fallback: "itself", label: null, review: "Approved", pack: "Essential" },
+      { id: "a_bom_crop", name: "Bom Sucesso · crop of the wall", type: "image", file: "belem_wall.jpg", crop: { x: 860, y: 520, w: 260, h: 180 }, source: "Crop of the wall photo", licence: "Own work", ai_made: { yes: false }, still_fallback: "itself", label: null, review: "Approved", pack: "Essential" }
+    ],
+    presets: [ // EffectDefinition: a named look / behaviour of one kind
+      { id: "p_image_hero", name: "Image · Hero", kind: "image", scope: "framework", controls_shown: ["zoom"], defaults: {} },
+      { id: "p_gallery_swipe", name: "Gallery · Swipe", kind: "image", scope: "framework", controls_shown: ["zoom", "swipe"], defaults: { captions: true } },
+      { id: "p_then_now", name: "Gallery · Then and now", kind: "image", scope: "framework", controls_shown: ["compare"], defaults: { split: 50 } },
+      { id: "p_video_story", name: "Video · Story clip", kind: "video", scope: "framework", controls_shown: ["play", "scrub", "captions", "freeze"], defaults: { autoplay: false, captions: true } },
+      { id: "p_video_loop", name: "Video · Ambient loop", kind: "video", scope: "framework", controls_shown: ["play", "loop", "freeze"], defaults: { autoplay: true, muted: true, loop: true } },
+      { id: "p_3d_museum", name: "3D viewer · Museum", kind: "model3d", scope: "framework", controls_shown: ["rotate", "zoom", "cutaway", "on_wall"], defaults: { lighting: "studio", start_angle: 30, auto_rotate: false } },
+      { id: "p_3d_kids", name: "3D viewer · Kids", kind: "model3d", scope: "framework", controls_shown: ["rotate", "zoom", "anim", "in_room"], defaults: { lighting: "bright", big_buttons: true, auto_rotate: true } },
+      { id: "p_3d_on_wall", name: "3D viewer · On the wall", kind: "model3d", scope: "framework", controls_shown: ["rotate", "move", "anim"], defaults: { scale: "true size", anchored_to: "the target's position" } },
+      { id: "p_360_look", name: "360 · Look around", kind: "pano360", scope: "framework", controls_shown: ["look", "gyro", "hotspots"], defaults: { gyro: true, hotspots: true } },
+      { id: "p_sound_zone", name: "Sound zone · Ambience", kind: "sound", scope: "framework", controls_shown: ["play", "volume"], defaults: { volume_by_distance: true, radius_m: 8, loop: true } },
+      { id: "p_window_dusk", name: "Window light · Warm dusk", kind: "window_light", scope: "framework", controls_shown: ["time"], defaults: { colour: "#ffb35c", hour: 19 } },
+      { id: "p_window_moon", name: "Window light · Moonlit", kind: "window_light", scope: "framework", controls_shown: ["time"], defaults: { colour: "#9fc3ff", hour: 22 } },
+      { id: "p_curtains_slow", name: "Curtains · Slow open", kind: "curtains", scope: "framework", controls_shown: ["play"], defaults: { speed_s: 3 } },
+      { id: "p_restyle_three", name: "Restyle · Three looks", kind: "restyle", scope: "wall", wall: "wall_belem", controls_shown: ["style"], defaults: { style: "a_style_engraving" }, styles: ["a_style_engraving", "a_style_water", "a_style_night"] },
+      { id: "p_living_gentle", name: "Living panel · Gentle", kind: "living_panel", scope: "framework", controls_shown: ["play", "freeze"], defaults: { motion: 0.4 } },
+      { id: "p_portal_1755", name: "Portal · Before 1755", kind: "portal", scope: "wall", wall: "wall_belem", based_on: "p_portal_basic", controls_shown: ["open"], defaults: { open: 60, edge: "soft", max_radius_m: 1.2 } },
+      { id: "p_portal_basic", name: "Portal · Basic", kind: "portal", scope: "framework", controls_shown: ["open"], defaults: { open: 50 } },
+      { id: "p_particles_gulls", name: "Particles · Gulls", kind: "particles", scope: "framework", controls_shown: ["on"], defaults: { type: "gulls", density: 10 } },
+      { id: "p_glint_sweep", name: "Glaze glint · Sweep", kind: "glint", scope: "framework", controls_shown: ["on"], defaults: { sweep_s: 4 } },
+      { id: "p_map_streets", name: "Today's map · Streets only", kind: "todays_map", scope: "framework", controls_shown: ["opacity", "streets", "names"], defaults: { opacity: 55, streets: true, names: false } },
+      { id: "p_map_names", name: "Today's map · Streets + names", kind: "todays_map", scope: "framework", based_on: "p_map_streets", controls_shown: ["opacity", "streets", "names"], defaults: { opacity: 70, streets: true, names: true } }
+    ]
+  },
+  kinds: [ // defined ONCE in framework code: the interface (controls) + knobs (options with defaults)
+    { id: "image", name: "Image / Gallery", family: "Media", code: "ImageKind (proposed)", placements: ["card_block", "world"], needs: "an image or an image set",
+      controls: [{ id: "zoom", label: "Zoom", type: "toggle", key: "zoomed" }, { id: "swipe", label: "Swipe", type: "pair", key: "idx", step: 1 }, { id: "compare", label: "Then-and-now slider", type: "slider", key: "split", min: 0, max: 100 }],
+      options: { idx: 0, zoomed: false, split: 50, captions: true, fit: "cover" }, cost: 0, loop: false, showcase: false, min_tier: 0, calm: "same", reduced: "no slide animation", reduced_mode: "same", default_cue: "card_open" },
+    { id: "video", name: "Video", family: "Media", code: "VideoKind (proposed)", placements: ["card_block", "world"], needs: "a video asset with a still fallback",
+      controls: [{ id: "play", label: "Play / pause", type: "button", key: "playing" }, { id: "scrub", label: "Scrub", type: "slider", key: "t", min: 0, max: 12 }, { id: "captions", label: "Captions", type: "toggle", key: "captions" }, { id: "loop", label: "Loop", type: "toggle", key: "loop" }, { id: "freeze", label: "Freeze frame", type: "button", key: "frozen" }],
+      options: { playing: false, t: 3, captions: true, loop: false, frozen: false, autoplay: false, muted: true }, cost: 2, loop: false, showcase: false, min_tier: 0, calm: "no autoplay", reduced: "shows its still image", reduced_mode: "still", default_cue: "tap" },
+    { id: "model3d", name: "3D model", family: "Media", code: "ModelKind (proposed)", placements: ["card_block", "world"], needs: "a .glb asset with LODs and a still",
+      controls: [{ id: "rotate", label: "Rotate", type: "pair", key: "angle", step: 30 }, { id: "zoom", label: "Zoom", type: "pair", key: "zoom", step: 0.25 }, { id: "move", label: "Move", type: "pair", key: "dx", step: 20 }, { id: "anim", label: "Play animation", type: "button", key: "animating" }, { id: "cutaway", label: "Cutaway / explode", type: "slider", key: "cut", min: 0, max: 100 }, { id: "on_wall", label: "Show it on the wall", type: "button", key: "on_wall" }, { id: "in_room", label: "Place it in your room", type: "button", key: "in_room" }],
+      options: { angle: 30, zoom: 1, dx: 0, animating: false, cut: 0, on_wall: false, in_room: false, lighting: "studio", auto_rotate: false }, cost: 3, loop: false, showcase: true, min_tier: 1, calm: "no auto-rotate", reduced: "turntable still, no animation", reduced_mode: "static", default_cue: "tap" },
+    { id: "pano360", name: "360 / panorama", family: "Media", code: "PanoramaKind (proposed)", placements: ["card_block"], needs: "an equirectangular image",
+      controls: [{ id: "look", label: "Look around (drag / gyro)", type: "pair", key: "heading", step: 45 }, { id: "gyro", label: "Gyro", type: "toggle", key: "gyro" }, { id: "hotspots", label: "Hotspots", type: "toggle", key: "hotspots" }],
+      options: { heading: 0, gyro: false, hotspots: true }, cost: 1, loop: false, showcase: false, min_tier: 0, calm: "same", reduced: "no gyro drift", reduced_mode: "same", default_cue: "tap" },
+    { id: "sound", name: "Sound", family: "Media", code: "SoundKind (proposed)", placements: ["world", "card_block"], needs: "a sound asset",
+      controls: [{ id: "play", label: "Play / stop", type: "button", key: "playing" }, { id: "volume", label: "Volume", type: "slider", key: "vol", min: 0, max: 100 }],
+      options: { playing: true, vol: 70, volume_by_distance: true, radius_m: 8, loop: true }, cost: 1, loop: false, showcase: false, min_tier: 0, calm: "quieter", reduced: "same", reduced_mode: "same", default_cue: "in_view" },
+    { id: "window_light", name: "Window light", family: "Effect on the wall", code: "WindowLightKind (proposed)", placements: ["world"], needs: "a zone over windows",
+      controls: [{ id: "time", label: "Time of day", type: "slider", key: "hour", min: 12, max: 24, step: 0.5 }],
+      options: { hour: 19, colour: "#ffb35c", glow: 0.8 }, cost: 1, loop: false, showcase: false, min_tier: 1, calm: "dimmer", reduced: "no flicker", reduced_mode: "same", default_cue: "time_date" },
+    { id: "curtains", name: "Windows / curtains open", family: "Effect on the wall", code: "CurtainsKind (proposed)", placements: ["world"], needs: "a zone over windows + an animation asset",
+      controls: [{ id: "play", label: "Play (open / close)", type: "button", key: "open" }],
+      options: { open: false, speed_s: 3 }, cost: 2, loop: false, showcase: false, min_tier: 1, calm: "slower", reduced: "shows them open, no motion", reduced_mode: "static", default_cue: "tour_step" },
+    { id: "restyle", name: "Restyle (art style)", family: "Effect on the wall", code: "RestyleKind (proposed)", placements: ["world"], needs: "one repaint asset per style (listed on the preset)",
+      controls: [{ id: "style", label: "Style", type: "picker", key: "style" }],
+      options: { style: null, blend: "wipe" }, cost: 2, loop: false, showcase: true, min_tier: 1, calm: "softer blend", reduced: "crossfade, no wipe", reduced_mode: "same", default_cue: "tap" },
+    { id: "living_panel", name: "Living panel", family: "Effect on the wall", code: "LivingPanelKind (proposed)", placements: ["world"], needs: "a stacked-alpha video + a still",
+      controls: [{ id: "play", label: "Play / pause", type: "button", key: "playing" }, { id: "freeze", label: "Freeze", type: "button", key: "frozen" }],
+      options: { playing: true, frozen: false, motion: 0.5, loop_s: 6 }, cost: 3, loop: true, showcase: false, min_tier: 1, calm: "less motion", reduced: "shows its still", reduced_mode: "still", default_cue: "focus" },
+    { id: "portal", name: "Portal into the past", family: "Effect on the wall", code: "PortalKind (proposed)", placements: ["world"], needs: "a past image or video",
+      controls: [{ id: "open", label: "Drag to open", type: "slider", key: "open", min: 0, max: 100 }],
+      options: { open: 50, edge: "soft", max_radius_m: 1.2 }, cost: 3, loop: false, showcase: true, min_tier: 1, calm: "smaller", reduced: "opens without the swirl", reduced_mode: "static", default_cue: "tap" },
+    { id: "particles", name: "Particles", family: "Effect on the wall", code: "ParticlesKind (proposed)", placements: ["world"], needs: "a zone or line to emit from",
+      controls: [{ id: "on", label: "On / off", type: "toggle", key: "on" }],
+      options: { on: true, type: "gulls", density: 10 }, cost: 2, loop: true, showcase: false, min_tier: 1, calm: "fewer", reduced: "off", reduced_mode: "off", default_cue: "in_view" },
+    { id: "glint", name: "Glaze glint", family: "Effect on the wall", code: "GlazeGlintKind (proposed)", placements: ["world"], needs: "nothing (works on the whole wall or a zone)",
+      controls: [{ id: "on", label: "On / off", type: "toggle", key: "on" }],
+      options: { on: true, sweep_s: 4 }, cost: 1, loop: true, showcase: false, min_tier: 1, calm: "slower sweep", reduced: "a still highlight", reduced_mode: "static", default_cue: "wall_found" },
+    { id: "todays_map", name: "Today's map", family: "Overlay", code: "TodaysMapKind (proposed)", placements: ["world"], needs: "the wall's Georeference (3-4 tie points)",
+      controls: [{ id: "opacity", label: "Opacity", type: "slider", key: "opacity", min: 0, max: 100 }, { id: "streets", label: "Streets", type: "toggle", key: "streets" }, { id: "names", label: "Names", type: "toggle", key: "names" }],
+      options: { opacity: 55, streets: true, names: false }, cost: 1, loop: false, showcase: false, min_tier: 0, calm: "same", reduced: "same", reduced_mode: "same", default_cue: "tap" }
+  ],
+  uses: [ // EffectUse: stores ONLY target + preset + asset + intensity + placement + cue
+    { id: "u_app_glint", name: "Welcome glint", target: { level: "app" }, preset: "p_glint_sweep", asset: null, intensity: "Soft", placement: "world", cue: { type: "wall_found" } },
+    { id: "u_wall_restyle", name: "Restyle", target: { level: "wall", id: "wall_belem" }, preset: "p_restyle_three", asset: null, intensity: "Normal", placement: "world", cue: { type: "hand_lens" } },
+    { id: "u_wall_map", name: "Today's map", target: { level: "wall", id: "wall_belem" }, preset: "p_map_streets", asset: null, intensity: "Normal", placement: "world", cue: { type: "tap" } },
+    { id: "u_zone_night", name: "Night lights", target: { level: "zone", id: "z_upper" }, preset: "p_window_dusk", asset: null, intensity: "Normal", placement: "world", cue: { type: "time_date", at: "dusk" } },
+    { id: "u_zone_curtains", name: "Curtains open", target: { level: "zone", id: "z_upper" }, preset: "p_curtains_slow", asset: "a_curtains", intensity: "Normal", placement: "world", cue: { type: "tour_step", route: "r_belem", stop: 4 } },
+    { id: "u_zone_sound", name: "Square ambience", target: { level: "zone", id: "z_square" }, preset: "p_sound_zone", asset: "a_square_amb", intensity: "Normal", placement: "world", cue: { type: "in_view" } },
+    { id: "u_zone_gulls", name: "Gulls", target: { level: "zone", id: "z_roof" }, preset: "p_particles_gulls", asset: null, intensity: "Soft", placement: "world", cue: { type: "in_view" } },
+    { id: "u_zone_living", name: "Living river", target: { level: "zone", id: "z_river" }, preset: "p_living_gentle", asset: "a_living_waves", intensity: "Normal", placement: "world", cue: { type: "guide_line", line: "The river was busier than any road." } },
+    { id: "u_paco_portal", name: "Portal into the past", target: { level: "poi", id: "poi_paco" }, preset: "p_portal_1755", asset: "a_paco_before", intensity: "Strong", placement: "world", cue: { type: "point_at" } },
+    { id: "u_torre_3d_wall", name: "3D model · Show it on the wall", target: { level: "poi", id: "poi_torre" }, preset: "p_3d_on_wall", asset: "a_torre_model", intensity: "Normal", placement: "world", cue: { type: "tap" } },
+    { id: "u_paco_hero", name: "Paço hero", target: { level: "block", poi: "poi_paco", block: "b_hero" }, preset: "p_image_hero", asset: "a_paco_hero", intensity: "Normal", placement: "card_block", cue: { type: "card_open" } },
+    { id: "u_paco_gallery", name: "Paço gallery", target: { level: "block", poi: "poi_paco", block: "b_gallery" }, preset: "p_gallery_swipe", asset: "set_paco_gallery", intensity: "Normal", placement: "card_block", cue: { type: "card_open" } },
+    { id: "u_paco_compare", name: "Paço then and now", target: { level: "block", poi: "poi_paco", block: "b_compare" }, preset: "p_then_now", asset: "set_paco_then_now", intensity: "Normal", placement: "card_block", cue: { type: "card_open" } },
+    { id: "u_paco_video", name: "Paço 1755 clip", target: { level: "block", poi: "poi_paco", block: "b_video" }, preset: "p_video_story", asset: "a_paco_clip", intensity: "Normal", placement: "card_block", cue: { type: "tap" } },
+    { id: "u_paco_3d", name: "Paço 3D viewer", target: { level: "block", poi: "poi_paco", block: "b_3d" }, preset: "p_3d_museum", asset: "a_paco_model", intensity: "Normal", placement: "card_block", cue: { type: "card_open" } },
+    { id: "u_paco_360", name: "Paço square 360", target: { level: "block", poi: "poi_paco", block: "b_360" }, preset: "p_360_look", asset: "a_terreiro_360", intensity: "Normal", placement: "card_block", cue: { type: "tap" } },
+    { id: "u_torre_hero", name: "Torre hero", target: { level: "block", poi: "poi_torre", block: "b_hero" }, preset: "p_image_hero", asset: "a_torre_crop", intensity: "Normal", placement: "card_block", cue: { type: "card_open" } },
+    { id: "u_torre_3d_card", name: "Torre 3D (kids)", target: { level: "block", poi: "poi_torre", block: "b_3d" }, preset: "p_3d_kids", asset: "a_torre_model", intensity: "Normal", placement: "card_block", cue: { type: "card_open" } },
+    { id: "u_bom_hero", name: "Bom Sucesso hero", target: { level: "block", poi: "poi_bom", block: "b_hero" }, preset: "p_image_hero", asset: "a_bom_crop", intensity: "Normal", placement: "card_block", cue: { type: "card_open" } }
+  ],
+  cues: [ // EffectCue: the fixed list of WHEN
+    { id: "wall_found", name: "Wall found", plain: "The phone has localised against this wall's Immersal map.", params: [] },
+    { id: "in_view", name: "In view", plain: "The target is on screen.", params: [] },
+    { id: "focus", name: "Focus", plain: "The target sits in the middle of the screen for a moment.", params: [] },
+    { id: "tap", name: "Tap", plain: "The visitor taps the target.", params: [] },
+    { id: "card_open", name: "Card open", plain: "The target's detail card opens.", params: [] },
+    { id: "tour_step", name: "Tour step", plain: "A route reaches a given stop.", params: ["route", "stop"] },
+    { id: "guide_line", name: "Guide line", plain: "Azu says a given line.", params: ["line"] },
+    { id: "time_date", name: "Time / date", plain: "A time of day or a date (dusk, night, an anniversary).", params: ["at"] },
+    { id: "hand_lens", name: "Hand lens (gesture)", plain: "The visitor makes an O with their fingers; the effect shows only inside that circle.", params: [], gesture: true, needs: "hand tracking; without it, a draggable lens button" },
+    { id: "point_at", name: "Point at (gesture)", plain: "The visitor's fingertip covers a point of interest on screen; its effect plays.", params: [], gesture: true, needs: "hand tracking; without it, a tap" }
+  ],
+  routes: [
+    { id: "r_belem", name: "Belém in four stops", level: "wall", wall: "wall_belem", type: "itinerary",
+      stops: [
+        { n: 1, target: { level: "poi", id: "poi_torre" }, guide_line: "Start at the tower that guarded the river." },
+        { n: 2, target: { level: "poi", id: "poi_bom" }, guide_line: "Find the round dome: a convent by the shore." },
+        { n: 3, target: { level: "zone", id: "z_square" }, guide_line: "Stand in the square and listen." },
+        { n: 4, target: { level: "poi", id: "poi_paco" }, guide_line: "Now watch the palace windows open." }
+      ], note: "Each stop fires the cue Tour step (route, stop). Uses that listen for it play; the route owns no media." },
+    { id: "r_riverside", name: "Riverside walk (crosses walls)", level: "app", walls: ["wall_belem", "wall_ribeira"], type: "circuit",
+      stops: [
+        { n: 1, wall: "wall_belem", target: { level: "poi", id: "poi_torre" }, guide_line: "Begin at the tower." },
+        { n: 2, wall: "wall_ribeira", target: { level: "poi", id: "poi_torreao", note: "on another wall, not in this mock" }, guide_line: "Walk east to the palace corner." }
+      ], note: "Stored at App level only because it crosses walls." }
+  ],
+  games: [
+    { id: "g_ships", name: "Find the 3 ships", type: "hunt", level: "wall", wall: "wall_belem",
+      targets: [{ level: "zone", id: "z_ship1" }, { level: "zone", id: "z_ship2" }, { level: "zone", id: "z_ship3" }], found_by: "tap or Point at", reward: "a badge + Azu's line" },
+    { id: "g_quiz", name: "Which building survived 1755?", type: "quiz", level: "wall", wall: "wall_belem",
+      choices: [{ level: "poi", id: "poi_torre" }, { level: "poi", id: "poi_paco" }, { level: "poi", id: "poi_bom" }], answer: { level: "poi", id: "poi_torre" }, shown_after: "the Torre card opens" }
+  ]
+};
+
+/* ---------- mock-only helpers (not part of the data) ---------- */
+const FILES = new Set(["belem_wall.jpg", "paco_hero.jpg", "paco_gallery_1.jpg", "paco_gallery_2.jpg", "paco_gallery_3.jpg", "paco_before_1755.jpg"]);
+const STANDIN = { a_terreiro_360: "paco_gallery_3.jpg" };               // mock pictures for files that do not exist here
+const STYLE_FILTER = { a_style_engraving: "grayscale(1) contrast(1.7) sepia(.35)", a_style_water: "saturate(2.2) blur(1.5px) hue-rotate(-25deg) brightness(1.08)", a_style_night: "brightness(.42) hue-rotate(185deg) saturate(1.6)" };
+const LABEL_AT = { z_upper: [1185, 472, "end"], z_roof: [1175, 425, "end"], z_square: [1170, 585, "start"], poi_paco: [1395, 362, "middle"] }; // label spots in photo px, mock only
+const INT = ["Soft", "Normal", "Strong"], IF ={ Soft: .45, Normal: .75, Strong: 1 };
+
+/* ---------- state of the mock (not stored data) ---------- */
+const S = {
+  sel: "poi:poi_paco", node: "poi:poi_paco", tab: "marker", libTab: "assets", expTab: "routes", phonePoi: "poi_paco", addMenu: null,
+  screen: "world", wallZoom: false,
+  showCoords: false, layers: { markers: true, zones: true, geo: true, routes: true },
+  cue: { wall_found: true, in_view: true, time: "dusk", tapped: new Set(), focus: null, guide: false, tour: 0, lens: false, point: false },
+  forceAll: false, lens: [700, 520], finger: [1395, 470], pointedPoi: null, dist: 3,
+  ctl: {}, stamp: {}, clock: 0, found: new Set(), drawerOpen: window.innerWidth > 1180, barsKey: "", newN: 0
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const W = () => DB.walls[0];
+const zone = id => DB.zones.find(o => o.id === id);
+const poi = id => DB.pois.find(o => o.id === id);
+const asset = id => DB.library.assets.find(o => o.id === id);
+const preset = id => DB.library.presets.find(o => o.id === id);
+const kind = id => DB.kinds.find(o => o.id === id);
+const use = id => DB.uses.find(o => o.id === id);
+const cue = id => DB.cues.find(o => o.id === id);
+const route = id => DB.routes.find(o => o.id === id);
+const game = id => DB.games.find(o => o.id === id);
+const kindOf = u => kind(preset(u.preset).kind);
+const split = ref => { const i = ref.indexOf(":"); return [ref.slice(0, i), ref.slice(i + 1)]; };
+const blockOf = (pid, bid) => poi(pid).card.blocks.find(b => b.id === bid);
+const PLACE = { world: "In the world", card_block: "In a card block" };
+
+function targetRef(t) {
+  if (t.level === "app") return "app:app";
+  if (t.level === "wall") return "wall:" + t.id;
+  if (t.level === "block") return "block:" + t.poi + "/" + t.block;
+  return t.level + ":" + t.id;
+}
+function blockName(b) { return b.title || ({ hero: "Hero", text: "Text" })[b.type] || b.type; }
+function nameOf(ref) {
+  const [t, id] = split(ref);
+  switch (t) {
+    case "app": return "App";
+    case "wall": return W().wall_name + " (whole wall)";
+    case "zone": return zone(id) ? zone(id).name : id;
+    case "poi": return poi(id) ? poi(id).name : id;
+    case "block": { const [p, b] = id.split("/"); return poi(p).name + " · " + blockName(blockOf(p, b)) + " block"; }
+    case "use": return use(id).name;
+    case "asset": return asset(id).name;
+    case "preset": return preset(id).name;
+    case "kind": return kind(id).name;
+    case "cue": return cue(id).name;
+    case "route": return route(id).name;
+    case "game": return game(id).name;
+    case "stop": { const [r, n] = id.split("/"); return route(r).name + " · stop " + n; }
+    case "tie": return "Georeference point " + W().georeference.tie_points.find(x => x.id === id).name;
+  }
+  return ref;
+}
+function targetName(t) { if (t.level === "poi" && !poi(t.id)) return t.id + " (" + (t.note || "elsewhere") + ")"; return nameOf(targetRef(t)); }
+function cueText(c) {
+  const q = cue(c.type); let s = q.name;
+  if (c.type === "time_date") s += ": " + c.at;
+  if (c.type === "tour_step") s += ": " + route(c.route).name + ", stop " + c.stop;
+  if (c.type === "guide_line") s += ': "' + c.line + '"';
+  return s;
+}
+function assetsOfUse(u) {
+  const out = [];
+  if (u.asset) { out.push(u.asset); const a = asset(u.asset); if (a && a.members) out.push(...a.members); }
+  const p = preset(u.preset); if (p && p.styles) out.push(...p.styles);
+  return out;
+}
+const usersOfAsset = aid => DB.uses.filter(u => assetsOfUse(u).includes(aid));
+const usersOfPreset = pid => DB.uses.filter(u => u.preset === pid);
+const usesOn = ref => DB.uses.filter(u => targetRef(u.target) === ref);
+function ctl(u) {
+  if (!S.ctl[u.id]) { const p = preset(u.preset), k = kind(p.kind); S.ctl[u.id] = Object.assign({}, k.options, p.defaults); if (k.id === "restyle" && !S.ctl[u.id].style && p.styles) S.ctl[u.id].style = p.styles[0]; }
+  return S.ctl[u.id];
+}
+function down(i) { return INT[Math.max(0, INT.indexOf(i) - 1)]; }
+function tierNow() { const t = DB.app.policy.device_tier; return t === "Auto" ? DB.app.policy.auto_tier_on_this_phone : +t; }
+function onWall(u) { return u.target.level !== "block"; }
+
+/* ---------- where each record is stored ---------- */
+function storedIn(ref) {
+  const [t, id] = split(ref); const wf = "walls/" + W().wall_id + ".json";
+  switch (t) {
+    case "app": return "app.json (one per app)";
+    case "wall": return wf + " (one file per wall: everything below lives in it)";
+    case "zone": return wf + " → zones[] (WallZone)";
+    case "poi": return wf + " → pois[] (POIData, position in the Immersal map frame)";
+    case "block": return wf + " → pois[].card.blocks[]";
+    case "use": return use(id).target.level === "app" ? "app.json → uses[] (EffectUse)" : wf + " → uses[] (EffectUse; the Editor shows it on its target)";
+    case "preset": return preset(id).scope === "framework" ? "Framework EffectLibrary (ships with the code; EffectDefinition)" : wf + " → presets[] (a named wall version; EffectDefinition)";
+    case "asset": return "Media Library: library/assets.json (the record) + library/files/ (the file)";
+    case "kind": return "Framework code: one C# class per kind (" + kind(id).code + "). Not data: the Editor reads its interface.";
+    case "cue": return "Framework code: the fixed cue list (EffectCue). A use stores the cue name + its few parameters.";
+    case "route": return route(id).level === "app" ? "app.json → routes[] (it crosses walls)" : wf + " → routes[]";
+    case "stop": return wf + " → routes[].stops[]";
+    case "game": return wf + " → games[]";
+    case "tie": return wf + " → georeference.tie_points[]";
+  }
+  return "";
+}
+
+/* ---------- the record printed in the drawer ---------- */
+function recordOf(ref) {
+  const [t, id] = split(ref);
+  switch (t) {
+    case "app": return DB.app;
+    case "wall": return W();
+    case "zone": return zone(id);
+    case "poi": return poi(id);
+    case "block": { const [p, b] = id.split("/"); return blockOf(p, b); }
+    case "use": return use(id);
+    case "asset": return asset(id);
+    case "preset": return preset(id);
+    case "kind": return kind(id);
+    case "cue": return cue(id);
+    case "route": return route(id);
+    case "game": return game(id);
+    case "stop": { const [r, n] = id.split("/"); return route(r).stops.find(s => s.n === +n); }
+    case "tie": return W().georeference.tie_points.find(x => x.id === id);
+  }
+}
+function names(list) { return list.map(u => u.name + " (" + kindOf(u).name + ", on " + targetName(u.target) + ")"); }
+function sideOf(ref) {
+  const [t, id] = split(ref);
+  if (t === "use") return { title: "Resolved by EffectResolver (what this phone plays; computed, not stored)", data: resolve(use(id)) };
+  if (t === "wall") {
+    const wid = W().wall_id;
+    return { title: "The whole wall file (" + "walls/" + wid + ".json" + ")", data: {
+      wall: W(), zones: DB.zones.filter(z => z.wall === wid), pois: DB.pois, presets: DB.library.presets.filter(p => p.scope === "wall"),
+      uses: DB.uses.filter(u => u.target.level !== "app"), routes: DB.routes.filter(r => r.level === "wall"), games: DB.games } };
+  }
+  if (t === "asset") return { title: "Used by (computed, not stored)", data: { used_by_count: usersOfAsset(id).length, used_by: names(usersOfAsset(id)), ships: asset(id).review === "Approved" ? "yes" : "no: only Approved assets ship" } };
+  if (t === "preset") return { title: "Used by (computed). Editing a preset changes every use below.", data: { used_by_count: usersOfPreset(id).length, used_by: names(usersOfPreset(id)), kind_interface: kind(preset(id).kind).controls.map(c => c.label + (preset(id).controls_shown.includes(c.id) ? "  [shown]" : "  [hidden]")) } };
+  if (t === "kind") return { title: "Presets of this kind", data: DB.library.presets.filter(p => p.kind === id).map(p => p.name + " (" + (p.scope === "wall" ? "this wall" : "framework") + ", used by " + usersOfPreset(p.id).length + ")") };
+  if (t === "cue") return { title: "Uses listening for this cue", data: names(DB.uses.filter(u => u.cue.type === id)) };
+  if (["app", "zone", "poi", "block"].includes(t)) {
+    const pts = { uses_on_this_target: names(usesOn(ref)) };
+    if (t === "poi") { pts.uses_on_its_card_blocks = names(DB.uses.filter(u => u.target.level === "block" && u.target.poi === id)); }
+    const rr = [], gg = [];
+    DB.routes.forEach(r => r.stops.forEach(s => { if (targetRef(s.target) === ref) rr.push(r.name + ", stop " + s.n); }));
+    DB.games.forEach(g => (g.targets || g.choices || []).forEach(x => { if (targetRef(x) === ref) gg.push(g.name); }));
+    if (rr.length) pts.routes_that_stop_here = rr;
+    if (gg.length) pts.games_that_use_it = gg;
+    return { title: "Records elsewhere that point here", data: pts };
+  }
+  if (t === "route") return { title: "Uses fired by its stops (Tour step)", data: names(DB.uses.filter(u => u.cue.type === "tour_step" && u.cue.route === id)) };
+  return { title: "", data: null };
+}
+
+/* ---------- the resolver: library + use + app policy + visitor gate ---------- */
+function resolve(u) {
+  const p = preset(u.preset), k = kind(p.kind), g = DB.app.visitor_gate, notes = [];
+  let intensity = u.intensity, variant = "normal";
+  if (g.calm) { intensity = down(intensity); variant = "calm: " + k.calm; notes.push("Calm: one step quieter"); }
+  if (g.reduce_motion) { variant = "reduced: " + k.reduced; notes.push("Reduce Motion: " + k.reduced); }
+  if (u.placement === "world" && k.min_tier > tierNow()) notes.push("Device tier " + tierNow() + " is below " + k.min_tier + ": the card version only");
+  const as = assetsOfUse(u).map(asset);
+  as.forEach(a => { if (a.review !== "Approved") notes.push(a.name + " is " + a.review + ": would not ship"); });
+  return {
+    use: u.name, target: targetName(u.target), kind: k.name, preset: p.name + (p.scope === "wall" ? " (this wall's version)" : " (framework)"),
+    assets: as.map(a => a.name + " [" + a.review + "]"),
+    controls_shown: p.controls_shown.map(c => k.controls.find(x => x.id === c).label),
+    settings: Object.assign({}, k.options, p.defaults),
+    intensity_stored: u.intensity, intensity_played: intensity, variant, placement: PLACE[u.placement], cue: cueText(u.cue),
+    cost_class: k.cost, loops: k.loop, showcase: k.showcase && u.placement === "world", min_device_tier: k.min_tier, gate_and_policy_notes: notes
+  };
+}
+
+/* ---------- selection + highlight ---------- */
+function related(ref) {
+  const out = new Set([ref]), [t, id] = split(ref);
+  const addUse = u => { out.add("use:" + u.id); out.add(targetRef(u.target)); };
+  if (t === "use") { const u = use(id); out.add(targetRef(u.target)); out.add("preset:" + u.preset); out.add("kind:" + kindOf(u).id); assetsOfUse(u).forEach(a => out.add("asset:" + a)); out.add("cue:" + u.cue.type); }
+  else if (["app", "wall", "zone", "poi", "block"].includes(t)) {
+    usesOn(ref).forEach(u => out.add("use:" + u.id));
+    if (t === "poi") poi(id).card.blocks.forEach(b => { out.add("block:" + id + "/" + b.id); if (b.use) out.add("use:" + b.use); });
+    if (t === "block") { const [p, b] = id.split("/"); out.add("poi:" + p); }
+  }
+  else if (t === "asset") usersOfAsset(id).forEach(addUse);
+  else if (t === "preset") { out.add("kind:" + preset(id).kind); usersOfPreset(id).forEach(addUse); }
+  else if (t === "kind") DB.library.presets.filter(p => p.kind === id).forEach(p => { out.add("preset:" + p.id); usersOfPreset(p.id).forEach(addUse); });
+  else if (t === "cue") DB.uses.filter(u => u.cue.type === id).forEach(addUse);
+  else if (t === "route") route(id).stops.forEach(s => { out.add(targetRef(s.target)); out.add("stop:" + id + "/" + s.n); });
+  else if (t === "stop") { const [r, n] = id.split("/"); out.add("route:" + r); out.add(targetRef(route(r).stops.find(s => s.n === +n).target)); }
+  else if (t === "game") { const g = game(id); (g.targets || g.choices).forEach(x => out.add(targetRef(x))); }
+  return out;
+}
+function applyHighlights() {
+  document.querySelectorAll(".hl,.sel").forEach(e => e.classList.remove("hl", "sel"));
+  const rel = related(S.sel);
+  document.querySelectorAll("[data-ref]").forEach(e => {
+    const r = e.getAttribute("data-ref");
+    if (r === S.sel) e.classList.add("sel"); else if (rel.has(r)) e.classList.add("hl");
+  });
+}
+function poiOfRef(ref) {
+  const [t, id] = split(ref);
+  if (t === "poi") return id;
+  if (t === "block") return id.split("/")[0];
+  if (t === "use") { const tg = use(id).target; if (tg.level === "poi") return tg.id; if (tg.level === "block") return tg.poi; }
+  return null;
+}
+function select(ref, fromView) {
+  S.sel = ref; S.addMenu = null;
+  const p = poiOfRef(ref); if (p && poi(p)) S.phonePoi = p;
+  const [t, id] = split(ref);
+  if (["app", "wall", "zone", "poi"].includes(t)) S.node = ref;
+  else if (t === "use" && use(id).target.level !== "block") S.node = targetRef(use(id).target);
+  else if (t === "tie") S.node = "wall:" + W().wall_id;
+  if (fromView) { // a click in the phone opens the Editor tab that edits it
+    const isCard = t === "block" || (t === "use" && use(id).target.level === "block");
+    if (isCard) S.tab = "card";
+    else if (t === "app" || (t === "use" && use(id).target.level === "app")) S.tab = "app";
+    else if (["wall", "zone", "poi", "use", "tie"].includes(t)) S.tab = "marker";
+    else if (["route", "stop", "game"].includes(t)) S.tab = "exp";
+  }
+  render();
+}
+
+/* ============================================================ LEFT: EDITOR */
+function useChips(ref) {
+  return usesOn(ref).map(u => `<span class="uchip ${u.placement === "card_block" ? "card" : ""}" data-ref="use:${u.id}">${esc(u.name)} <span class="muted">· ${esc(kindOf(u).name)} · ${esc(cueText(u.cue))}</span></span>`).join("");
+}
+function nodeHTML(ref, label, type, children) {
+  const n = usesOn(ref).length;
+  return `<li><div class="node" data-ref="${ref}"><span class="nm">${esc(label)}</span><span class="ty">${esc(type)}${n ? " · " + n + " use" + (n > 1 ? "s" : "") : ""}</span>
+    <div class="uchips">${useChips(ref)}</div></div>${children ? "<ul>" + children + "</ul>" : ""}</li>`;
+}
+function renderMarkerTab() {
+  const w = W();
+  let zonesH = `<li class="grp">Zones · shapes with no card, for effects only</li>` + DB.zones.map(z => nodeHTML("zone:" + z.id, z.name, "Zone · " + (z.shape === "polygon" ? "area" : z.shape))).join("");
+  let poisH = `<li class="grp">Points of interest · each opens a card</li>` + DB.pois.map(p => {
+    const nb = p.card.blocks.filter(b => b.use).length;
+    return nodeHTML("poi:" + p.id, p.name, "POI · " + p.shape).replace("</div></li>", `<div class="small muted">Card: ${nb} media block${nb === 1 ? "" : "s"} <button data-cmd="tocard" data-v="${p.id}">edit in the Card tab</button></div></div></li>`);
+  }).join("");
+  let h = `<div class="tabnote">Existing tab. Today it places and styles the markers. <b>New here:</b> the places on one wall map (Wall → Zones → POIs), their uses in the world, "Everything on this wall", and the Georeference.</div>
+    <h3>Places on this wall <span class="muted small">(App → Wall → Zone → POI; the card's blocks are in the Card tab)</span></h3><ul class="tree">
+    <li><ul style="padding-left:0">${nodeHTML("wall:" + w.wall_id, "Wall · " + w.wall_name, "whole wall · Immersal map " + w.immersal_map_id, zonesH + poisH)}</ul></li></ul>
+    <div class="small muted">App-level uses (every wall) are in the App tab.</div>`;
+  h += renderInspector();
+  h += `<h3>Georeference <span class="muted small">(wall photo ↔ latitude / longitude; Today's map needs it)</span></h3>
+    <table><tr><th>Tie point</th><th>On the wall (m)</th><th>Lat, lon</th></tr>${w.georeference.tie_points.map(tp => `<tr data-ref="tie:${tp.id}"><td>${esc(tp.name)}</td><td>${tp.position.x.toFixed(2)}, ${tp.position.y.toFixed(2)}, ${tp.position.z.toFixed(2)}</td><td>${tp.lat}, ${tp.lon}</td></tr>`).join("")}</table>
+    <div class="small muted">Fit: ${esc(w.georeference.fit)} · residual ${w.georeference.residual_m} m · used by ${DB.uses.filter(u => kindOf(u).id === "todays_map").map(u => esc(u.name)).join(", ")}</div>`;
+  h += `<h3>Everything on this wall <span class="muted small">(read only; edit on the target)</span></h3>
+    <table><tr><th>Target</th><th>Use</th><th>Kind · preset</th><th>Int.</th><th>Where</th><th>Cue</th></tr>
+    ${DB.uses.map(u => `<tr data-ref="use:${u.id}"><td>${esc(targetName(u.target))}</td><td>${esc(u.name)}</td><td>${esc(kindOf(u).name)} · ${esc(preset(u.preset).name)}</td><td>${u.intensity}</td><td>${u.placement === "world" ? "world" : "card"}</td><td>${esc(cueText(u.cue))}</td></tr>`).join("")}</table>`;
+  return h;
+}
+function shapeInfo(ref) {
+  const [t, id] = split(ref), w = W();
+  const fmt = p => `(${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)})`;
+  if (t === "app") return `<div class="small muted">The app: its uses play on every wall. Stored in app.json.</div>`;
+  if (t === "wall") return `<div class="small">Shape: <b>Whole wall</b>. Immersal map <b>${w.immersal_map_id}</b>; reference photo ${w.reference_photo.file}. Georeference: <b>${w.georeference.tie_points.length} tie points</b> (photo ↔ lat/lon), residual ${w.georeference.residual_m} m.
+      <div class="uchips">${w.georeference.tie_points.map(tp => `<span class="uchip" data-ref="tie:${tp.id}">${esc(tp.name)} ↔ ${tp.lat}, ${tp.lon}</span>`).join("")}</div></div>`;
+  if (t === "zone") { const z = zone(id); return `<div class="small">Shape: <b>${z.shape === "line" ? "Line" : z.shape === "point" ? "Point (zone)" : "Area"}</b>, ${z.points.length} point${z.points.length > 1 ? "s" : ""}. No card. ${S.showCoords ? "<br>" + z.points.map(fmt).join(" ") : ""}</div>`; }
+  if (t === "poi") { const p = poi(id); return `<div class="small">Shape: <b>${p.shape === "region" ? "Region (point + outline)" : "Point"}</b>. Category ${esc(p.category)}. Card: ${p.card.blocks.length} blocks.${S.showCoords ? "<br>Position " + fmt(p.position) : ""}</div>`; }
+  if (t === "block") { const [p, b] = id.split("/"); const bl = blockOf(p, b); return `<div class="small">A block in the card of <b>${esc(poi(p).name)}</b>. Type ${bl.type}. ${bl.use ? "It holds one media use (below)." : "Text only: no use."}</div>`; }
+  return "";
+}
+const ASSET_TYPES = { image: ["image", "image set"], video: ["video", "video (stacked alpha)"], model3d: ["3D model"], pano360: ["360 panorama"], sound: ["sound"],
+  living_panel: ["video (stacked alpha)", "video"], portal: ["image", "video"], curtains: ["animation"] };
+function assetPicker(u) {
+  const k = kindOf(u), types = ASSET_TYPES[k.id];
+  if (!types) return preset(u.preset).styles ? `<span class="muted">its looks come from the preset: ${preset(u.preset).styles.map(s => `<span class="uchip" data-ref="asset:${s}">${esc(asset(s).name.replace("Restyle · ", ""))}</span>`).join(" ")}</span>` : `<span class="muted">none (the effect draws itself)</span>`;
+  const opts = DB.library.assets.filter(a => types.includes(a.type) && a.review !== "Retired");
+  return `<select data-edit="asset" data-use="${u.id}"><option value="">(none yet)</option>${opts.map(a => `<option value="${a.id}" ${a.id === u.asset ? "selected" : ""}>${esc(a.name)}${a.review !== "Approved" ? " · " + a.review : ""}</option>`).join("")}</select>${u.asset ? ` <button data-cmd="tolib" data-v="${u.asset}">open in the Library</button>` : ""}`;
+}
+function useRow(u) {
+  const k = kindOf(u), cs = DB.library.presets.filter(p => p.kind === k.id);
+  const isBlock = u.target.level === "block";
+  const placeOpts = isBlock ? ["card_block"] : k.placements.filter(x => x === "world");
+  return `<div class="urow" data-ref="use:${u.id}"><b>${esc(u.name)}</b><span class="k">${esc(k.name)}</span><span class="k ${u.placement === "world" ? "world" : "card"}">${PLACE[u.placement]}</span>
+    <div class="ugrid">
+      <span>Preset</span><span><select data-edit="preset" data-use="${u.id}">${cs.map(p => `<option value="${p.id}" ${p.id === u.preset ? "selected" : ""}>${esc(p.name)}${p.scope === "wall" ? " (this wall)" : ""}</option>`).join("")}</select></span>
+      <span>Asset</span><span>${assetPicker(u)}</span>
+      <span>Intensity</span><span><select data-edit="intensity" data-use="${u.id}">${INT.map(i => `<option ${i === u.intensity ? "selected" : ""}>${i}</option>`).join("")}</select></span>
+      <span>Placement</span><span><select data-edit="placement" data-use="${u.id}">${placeOpts.map(x => `<option value="${x}" ${x === u.placement ? "selected" : ""}>${PLACE[x]}</option>`).join("")}</select></span>
+      <span>Cue</span><span><select data-edit="cue" data-use="${u.id}">${DB.cues.map(c => `<option value="${c.id}" ${c.id === u.cue.type ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select> <span class="muted small">${esc(cueText(u.cue))}</span></span>
+    </div></div>`;
+}
+function renderInspector() {
+  const ref = S.node, [t, id] = split(ref);
+  let h = `<div class="insp"><div><b>${esc(nameOf(ref))}</b> <span class="k">${({ app: "App", wall: "Wall", zone: "Zone", poi: "Point of interest", block: "Card block" })[t]}</span></div>
+    <div class="small muted">Stored in: ${esc(storedIn(ref))}</div>${shapeInfo(ref)}`;
+  const us = usesOn(ref);
+  h += `<h4>Uses on this target (${us.length})</h4>` + (us.length ? us.map(useRow).join("") : `<div class="small muted">None yet.</div>`);
+  if (t === "block") {
+    h += `<div class="small muted">A block holds at most one media use; change its preset above.</div>`;
+  } else {
+    h += `<button data-cmd="addmenu">Add a use…</button>`;
+    if (S.addMenu === ref) {
+      const world = DB.kinds.filter(k => k.placements.includes("world"));
+      h += `<div class="menu"><div class="small"><b>In the world</b> (plays on the wall at this target). Pick a kind:</div>${world.map(k => `<button data-cmd="adduse" data-kind="${k.id}" data-place="world">${esc(k.name)}</button>`).join("")}`;
+      if (t === "poi") h += `<div class="small muted" style="margin-top:4px">Media inside the card: add a block in the Card tab.</div>`;
+      h += `<div class="small muted" style="margin-top:4px">The new use gets the kind's first preset and default cue; then pick its asset.</div></div>`;
+    }
+  }
+  return h + `</div>`;
+}
+function thumbHTML(a) {
+  if (!a) return `<div class="thumb">—</div>`;
+  if (a.members) return `<div class="thumb" style="flex-wrap:wrap">${a.members.slice(0, 2).map(m => thumbHTML(asset(m)).replace('class="thumb"', 'class="thumb" style="width:31px;height:48px"')).join("")}</div>`;
+  if (a.crop) return `<div class="thumb">${cropDiv(a, "100%", "100%")}</div>`;
+  const f = STANDIN[a.id] || a.file;
+  if (FILES.has(f)) return `<div class="thumb"><img src="${f}" alt=""></div>`;
+  if (STYLE_FILTER[a.id]) return `<div class="thumb"><img src="belem_wall.jpg" alt="" style="filter:${STYLE_FILTER[a.id]}"></div>`;
+  return `<div class="thumb">${esc((a.file || "").split(".").pop())}</div>`;
+}
+function cropDiv(a, w, h) {
+  const c = a.crop;
+  return `<div style="width:${w};height:${h};background:url(belem_wall.jpg) no-repeat;background-size:${1600 / c.w * 100}% auto;background-position:${c.x / (1600 - c.w) * 100}% ${c.y / (1225 - c.h) * 100}%"></div>`;
+}
+function renderLibTab() {
+  let h = `<div class="tabnote new"><b>New 7th tab.</b> WHAT exists: the asset files with their records, and the named presets. Plus the reference of every kind (defined in code) and of the cues.</div><div class="sub">${[["assets", "Assets"], ["presets", "Presets"], ["kinds", "Kinds reference"], ["cues", "Cues"]].map(([k, l]) => `<button data-cmd="libtab" data-v="${k}" class="${S.libTab === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  if (S.libTab === "assets") {
+    h += `<div class="small muted">The actual files, one record each. Only Approved assets ship. "Used by" is counted, not stored.</div>`;
+    h += DB.library.assets.map(a => `<div class="card2 arow" data-ref="asset:${a.id}">${thumbHTML(a)}<div><b>${esc(a.name)}</b> <span class="k">${esc(a.type)}</span> <span class="pill ${a.review}">${a.review}</span>
+      <div class="kv">${a.members ? "Set of " + a.members.map(m => esc(asset(m).name)).join(", ") : `Source <b>${esc(a.source)}</b> · licence <b>${esc(a.licence)}</b> · AI-made <b>${a.ai_made && a.ai_made.yes ? "yes (" + esc(a.ai_made.model) + ")" : "no"}</b> · still <b>${esc(a.still_fallback && asset(a.still_fallback) ? asset(a.still_fallback).name : a.still_fallback || "none")}</b>${a.label ? " · label <b>" + esc(a.label) + "</b>" : ""}`}</div>
+      <div class="kv">Used by <b>${usersOfAsset(a.id).length}</b>${usersOfAsset(a.id).length ? ": " + usersOfAsset(a.id).map(u => esc(u.name)).join(", ") : ""}</div></div></div>`).join("");
+  } else if (S.libTab === "presets") {
+    h += `<div class="small muted">Named looks and behaviours, one kind each (EffectDefinition). A preset chooses which of the kind's controls show and their defaults. Framework presets ship with the code; wall presets are named wall versions.</div>`;
+    DB.kinds.forEach(k => {
+      const ps = DB.library.presets.filter(p => p.kind === k.id); if (!ps.length) return;
+      h += `<h4 data-ref="kind:${k.id}">${esc(k.name)}</h4>` + ps.map(p => `<div class="card2" data-ref="preset:${p.id}"><b>${esc(p.name)}</b> <span class="k ${p.scope === "wall" ? "wl" : "fw"}">${p.scope === "wall" ? "This wall" : "Framework"}</span>${p.based_on ? `<span class="k">based on ${esc(preset(p.based_on).name)}</span>` : ""}
+        <div>${k.controls.map(c => p.controls_shown.includes(c.id) ? `<span class="ctlchip">${esc(c.label)}</span>` : "").join("")}</div>
+        <div class="kv">Defaults: ${Object.entries(p.defaults).map(([a, b]) => esc(a) + " <b>" + esc(b) + "</b>").join(" · ") || "the kind's"}${p.styles ? " · looks: <b>" + p.styles.map(s => esc(asset(s).name)).join(", ") + "</b>" : ""}</div>
+        <div class="kv">Used by <b>${usersOfPreset(p.id).length}</b>${usersOfPreset(p.id).length ? ": " + usersOfPreset(p.id).map(u => esc(u.name)).join(", ") : ""}</div></div>`).join("");
+    });
+  } else if (S.libTab === "kinds") {
+    h += `<div class="small muted">Each kind is defined once, in framework code: its interface (the controls it can offer) and its knobs with defaults. Presets pick from these; uses cannot add controls.</div>`;
+    h += DB.kinds.map(k => `<div class="card2" data-ref="kind:${k.id}"><b>${esc(k.name)}</b> <span class="k">${esc(k.family)}</span> <span class="k">${esc(k.code)}</span>
+      <div><span class="kv">Controls:</span> ${k.controls.map(c => `<span class="ctlchip">${esc(c.label)} <i>${c.type}</i></span>`).join("")}</div>
+      <div class="kv">Knobs: ${Object.entries(k.options).map(([a, b]) => esc(a) + " <b>" + esc(b) + "</b>").join(" · ")}</div>
+      <div class="kv">Placements <b>${k.placements.map(p => PLACE[p]).join(", ")}</b> · needs <b>${esc(k.needs)}</b> · cost class <b>${k.cost}</b> · loops <b>${k.loop ? "yes" : "no"}</b> · showcase <b>${k.showcase ? "yes" : "no"}</b> · device tier ≥ <b>${k.min_tier}</b></div>
+      <div class="kv">Calm: <b>${esc(k.calm)}</b> · Reduce Motion: <b>${esc(k.reduced)}</b> · default cue <b>${esc(cue(k.default_cue).name)}</b></div></div>`).join("");
+  } else {
+    h += `<div class="small muted">The fixed list of WHEN (EffectCue). A use picks one. The two gestures can be simulated in the scene.</div>`;
+    h += DB.cues.map(c => `<div class="card2" data-ref="cue:${c.id}"><b>${esc(c.name)}</b>${c.gesture ? ' <span class="k world">gesture</span>' : ""}<div class="kv">${esc(c.plain)}${c.params.length ? " Parameters: <b>" + c.params.join(", ") + "</b>." : ""}${c.needs ? " Needs: " + esc(c.needs) + "." : ""}</div>
+      <div class="kv">Used by <b>${DB.uses.filter(u => u.cue.type === c.id).length}</b></div></div>`).join("");
+  }
+  return h;
+}
+function renderExpTab() {
+  let h = `<div class="tabnote prop"><b>Proposed new tab.</b> Routes and games are experiences, not places and not media: they reference points of interest and zones and fire cues, and never own an asset. Stored on the wall (App level only when they cross walls). Kept apart from Marker so Marker stays "where things are".</div>
+    <div class="sub">${[["routes", "Routes"], ["games", "Games"]].map(([k, l]) => `<button data-cmd="exptab" data-v="${k}" class="${S.expTab === k ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  if (S.expTab === "games") return h + gamesHTML();
+  h += DB.routes.map(r => `<div class="card2" data-ref="route:${r.id}"><b>${esc(r.name)}</b> <span class="k">${r.type}</span> <span class="k ${r.level === "app" ? "" : "wl"}">${r.level === "app" ? "App level" : "On this wall"}</span>
+    <ol style="margin:4px 0 0;padding-left:18px">${r.stops.map(s => {
+      const fires = DB.uses.filter(u => u.cue.type === "tour_step" && u.cue.route === r.id && u.cue.stop === s.n);
+      return `<li data-ref="stop:${r.id}/${s.n}"><b>${esc(targetName(s.target))}</b>${s.wall && s.wall !== W().wall_id ? ' <span class="k">other wall</span>' : ""} <span class="muted">· "${esc(s.guide_line)}"</span>${fires.length ? `<br><span class="small">fires Tour step → ${fires.map(u => `<span class="uchip" data-ref="use:${u.id}">${esc(u.name)}</span>`).join(" ")}</span>` : ""}</li>`;
+    }).join("")}</ol><div class="kv">${esc(r.note)}</div></div>`).join("");
+  return h;
+}
+function gamesHTML() {
+  return DB.games.map(g => `<div class="card2" data-ref="game:${g.id}"><b>${esc(g.name)}</b> <span class="k">${g.type}</span> <span class="k wl">On this wall</span>
+    ${g.type === "hunt" ? `<div class="kv">Targets (found by ${esc(g.found_by)}):</div>${g.targets.map(t => `<div><span class="uchip" data-ref="${targetRef(t)}">${esc(targetName(t))}</span> <button data-cmd="found" data-v="${t.id}" class="${S.found.has(t.id) ? "on" : ""}">${S.found.has(t.id) ? "Found" : "Simulate find"}</button></div>`).join("")}<div class="kv">Found <b>${g.targets.filter(t => S.found.has(t.id)).length} / ${g.targets.length}</b> · reward ${esc(g.reward)}</div>`
+      : `<div class="kv">Choices: ${g.choices.map(t => `<span class="uchip" data-ref="${targetRef(t)}">${esc(targetName(t))}</span>`).join(" ")} · answer <b>${esc(targetName(g.answer))}</b> · shown after ${esc(g.shown_after)}</div>`}</div>`).join("");
+}
+function renderAppTab() {
+  const pol = DB.app.policy, g = DB.app.visitor_gate, w = W();
+  const declared = DB.uses.filter(u => u.placement === "world").reduce((s, u) => s + kindOf(u).cost, 0);
+  const pct = Math.min(100, declared / w.cost_budget * 100);
+  return `<div class="tabnote">Existing tab. <b>New here:</b> the App policy (how much at once), the cost budget per wall, the device tier, the visitor gate's rule, and the uses that play on every wall.</div>
+    <h3>App policy <span class="muted small">(how much at once)</span></h3>
+    <div class="ugrid">
+      <span>Showcase moments at once</span><span><input type="number" min="1" max="3" value="${pol.showcase_at_once}" data-app="showcase_at_once"></span>
+      <span>Most loops in view</span><span><input type="number" min="0" max="6" value="${pol.max_loops_in_view}" data-app="max_loops_in_view"></span>
+      <span>Device tier</span><span><select data-app="device_tier">${["Auto", "0", "1", "2", "3"].map(t => `<option ${String(pol.device_tier) === t ? "selected" : ""}>${t}</option>`).join("")}</select> <span class="small muted">Auto = tier ${pol.auto_tier_on_this_phone} on this phone. 0 = no AR (photo mode + sound).</span></span>
+      <span>Battery saver below</span><span>${pol.battery_saver_below_pct} %</span>
+      <span>"Lower the phone" after</span><span>${pol.lower_the_phone_after_s} s</span>
+    </div>
+    <h3>Cost budget per wall</h3>
+    <div class="small">${esc(w.wall_name)}: world uses declare cost <b>${declared}</b> of a budget of <input type="number" min="1" max="40" value="${w.cost_budget}" data-wall="cost_budget" style="width:56px"></div>
+    <div style="height:12px;background:#e6e8ec;border-radius:6px;overflow:hidden;margin:4px 0"><div style="height:100%;width:${pct}%;background:${declared > w.cost_budget ? "var(--bad)" : "var(--ok)"}"></div></div>
+    <div class="small ${declared > w.cost_budget ? "pol" : "pol ok"}">${declared > w.cost_budget ? "Over budget: the build refuses this wall." : "Within budget: the build accepts this wall."}</div>
+    <h3>Visitor gate <span class="muted small">(how little)</span></h3>
+    <label><input type="checkbox" data-gate="reduce_motion" ${g.reduce_motion ? "checked" : ""}> Reduce Motion (shows the still fallback / quiet form)</label><br>
+    <label><input type="checkbox" data-gate="calm" ${g.calm ? "checked" : ""}> Calm (every intensity one step quieter)</label>
+    <div class="small muted">${esc(g.rule)}</div>
+    <h3>App-level uses</h3>${usesOn("app:app").map(useRow).join("")}
+    <h3>App presets</h3><div class="small muted">${esc(DB.app.app_presets_note)}</div>
+    <h3>App-level routes</h3>${DB.routes.filter(r => r.level === "app").map(r => `<div class="uchip" data-ref="route:${r.id}">${esc(r.name)}</div>`).join("")}`;
+}
+function renderCardTab() {
+  const p = poi(S.phonePoi);
+  let h = `<div class="tabnote">Existing tab. Today it holds the card's sections, blocks and their words. <b>New here:</b> each media block is one use: it picks an <b>asset</b> from the Library and a <b>preset</b> of its kind (the preset decides which controls the visitor gets).</div>
+    <div class="small">Card of <select data-cmd-sel="phonepoi">${DB.pois.map(x => `<option value="${x.id}" ${x.id === p.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select> <span class="muted">(the phone shows this card)</span></div>
+    <h3>Blocks of this card</h3>`;
+  p.card.blocks.forEach(b => {
+    const ref = "block:" + p.id + "/" + b.id;
+    h += `<div class="card2" data-ref="${ref}"><b>${esc(blockName(b))}</b> <span class="k">${b.type === "text" ? "text block (unchanged)" : b.type === "hero" ? "hero block" : "media block"}</span>
+      ${b.use ? useRow(use(b.use)) : `<div class="small muted">${esc(b.text || "")}</div>`}</div>`;
+  });
+  h += `<button data-cmd="addmenu">Add a media block…</button>`;
+  if (S.addMenu === "card:" + p.id) {
+    const card = DB.kinds.filter(k => k.placements.includes("card_block"));
+    h += `<div class="menu"><div class="small"><b>A media block</b> (one use, placed in a card block). Pick a kind:</div>${card.map(k => `<button data-cmd="adduse" data-kind="${k.id}" data-place="card_block">${esc(k.name)}</button>`).join("")}</div>`;
+  }
+  const world = DB.uses.filter(u => u.target.level === "poi" && u.target.id === p.id);
+  if (world.length) h += `<h4>This place's uses in the world (edited in the Marker tab)</h4>` + world.map(u => `<div class="uchip" data-ref="use:${u.id}">${esc(u.name)} · ${esc(kindOf(u).name)}</div>`).join(" ");
+  return h;
+}
+function renderGuideTab() {
+  const gl = DB.uses.filter(u => u.cue.type === "guide_line");
+  return `<div class="tabnote">Existing tab. Today it holds Azu's voice and lines. <b>New here (small):</b> a guide line can be a <b>cue</b>, so an effect plays when Azu says it. Route stops also carry a line (see Experiences).</div>
+    <h3>Lines that fire an effect</h3>${gl.map(u => `<div class="card2" data-ref="use:${u.id}">"${esc(u.cue.line)}" → <b>${esc(u.name)}</b> <span class="k">${esc(kindOf(u).name)}</span> on ${esc(targetName(u.target))}</div>`).join("") || `<div class="muted">None.</div>`}
+    <h3>Route stop lines</h3>${DB.routes.map(r => r.stops.map(s => `<div class="small" data-ref="stop:${r.id}/${s.n}">${esc(r.name)} · stop ${s.n}: "${esc(s.guide_line)}"</div>`).join("")).join("")}`;
+}
+function renderLangTab() {
+  return `<div class="tabnote">Existing tab. <b>Nothing new is shown here in this mock.</b> Open question: do asset captions, the disclosure labels ("Reconstruction", "AI"), preset names shown to visitors and route stop lines get their translations here?</div>
+    <div class="small muted">Words that the organisation adds and a visitor would read: ${["Reconstruction", "How we know", "Show it on the wall", "Place it in your room", "Drag to open", "Freeze frame", "Then and now", "Today's map"].map(w => `<span class="uchip">${w}</span>`).join(" ")}</div>`;
+}
+function renderGlobalTab() {
+  return `<div class="tabnote">Existing tab. <b>Nothing new is added here.</b> Per the plan (round P4.0), the World Editor's region, point, On tap and Wall Life styles move out of here into the Library's presets, so Global keeps only the app-wide look.</div>
+    <div class="small muted">Framework presets ship with the code and show in Library → Presets as "Framework"; wall versions show as "This wall".</div>`;
+}
+function renderLeft() {
+  const tabs = [["card", "Card", ""], ["guide", "Guide", ""], ["marker", "Marker", ""], ["lang", "Languages & Terms", ""], ["global", "Global", ""], ["app", "App", ""], ["library", "Library", "new"], ["exp", "Experiences", "prop"]];
+  let h = `<div class="colh">Editor</div><div class="tabs">${tabs.map(([k, l, b]) => `<button data-cmd="tab" data-v="${k}" class="${S.tab === k ? "on" : ""}">${l}<span class="badge ${b}">${b === "new" ? "NEW" : b === "prop" ? "PROPOSED" : "existing"}</span></button>`).join("")}</div>`;
+  h += ({ card: renderCardTab, guide: renderGuideTab, marker: renderMarkerTab, lang: renderLangTab, global: renderGlobalTab, app: renderAppTab, library: renderLibTab, exp: renderExpTab })[S.tab]();
+  const ed = $("#ed"), top = ed.scrollTop; ed.innerHTML = h; ed.scrollTop = top;
+}
+
+/* ============================================================ MIDDLE: WORLD SCENE */
+function fired(u) {
+  if (S.forceAll) return true;
+  const c = u.cue, q = S.cue, tr = targetRef(u.target);
+  if (!q.wall_found) return false;
+  switch (c.type) {
+    case "wall_found": return true;
+    case "in_view": return q.in_view;
+    case "focus": return q.focus === tr;
+    case "tap": return q.tapped.has(tr);
+    case "card_open": return S.screen === "card" && tr === "poi:" + S.phonePoi;
+    case "tour_step": { const r = route(c.route); return q.tour > 0 && c.route === "r_belem" && r.stops[q.tour - 1].n === c.stop; }
+    case "guide_line": return q.guide;
+    case "time_date": return c.at === "dusk" ? (q.time === "dusk" || q.time === "night") : q.time === c.at;
+    case "hand_lens": return q.lens;
+    case "point_at": return q.point && S.pointedPoi && tr === "poi:" + S.pointedPoi;
+  }
+  return false;
+}
+function scenePlan() {
+  const list = [];
+  DB.uses.filter(u => u.placement === "world" && fired(u)).forEach(u => list.push({ u, from: "use" }));
+  DB.uses.filter(u => u.placement === "card_block" && kindOf(u).id === "model3d" && ctl(u).on_wall).forEach(u => list.push({ u, from: "card" }));
+  const ids = new Set(list.map(e => e.u.id));
+  Object.keys(S.stamp).forEach(id => { if (!ids.has(id)) delete S.stamp[id]; });
+  list.forEach(e => { if (!S.stamp[e.u.id]) S.stamp[e.u.id] = ++S.clock; });
+  const pol = DB.app.policy, g = DB.app.visitor_gate, tier = tierNow();
+  list.forEach(e => {
+    const k = kindOf(e.u); e.k = k; e.state = "playing"; e.notes = []; e.variant = "normal";
+    e.intensity = g.calm ? down(e.u.intensity) : e.u.intensity;
+    if (g.calm) e.notes.push("Calm: plays " + e.intensity + " (" + k.calm + ")");
+    if (k.min_tier > tier) { e.state = "blocked"; e.notes.push("Needs device tier " + k.min_tier + "; this phone is tier " + tier + ": card version only"); }
+    if (g.reduce_motion && e.state === "playing") {
+      if (k.reduced_mode === "off") { e.state = "off"; e.notes.push("Reduce Motion: off"); }
+      else if (k.reduced_mode === "still") { e.variant = "still"; e.notes.push("Reduce Motion: shows its still"); }
+      else if (k.reduced_mode === "static") { e.variant = "static"; e.notes.push("Reduce Motion: " + k.reduced); }
+    }
+  });
+  const shows = list.filter(e => e.state === "playing" && e.k.showcase).sort((a, b) => S.stamp[b.u.id] - S.stamp[a.u.id]);
+  shows.slice(pol.showcase_at_once).forEach(e => { e.state = "waiting"; e.notes.push("Waits: one showcase moment at a time (" + shows.slice(0, pol.showcase_at_once).map(x => x.u.name).join(", ") + " is playing)"); });
+  const loops = list.filter(e => e.state === "playing" && e.k.loop && e.variant === "normal").sort((a, b) => S.stamp[a.u.id] - S.stamp[b.u.id]);
+  loops.slice(pol.max_loops_in_view).forEach(e => { e.state = "paused"; e.notes.push("Paused: at most " + pol.max_loops_in_view + " loops in view"); });
+  return list;
+}
+function bbox(points) {
+  const xs = points.map(p => toPx(p)[0]), ys = points.map(p => toPx(p)[1]);
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+const pc = (v, d) => (v / d * 100).toFixed(3) + "%";
+function box(x0, y0, x1, y1) { return `left:${pc(x0, 1600)};top:${pc(y0, 1225)};width:${pc(x1 - x0, 1600)};height:${pc(y1 - y0, 1225)}`; }
+function targetPoints(t) {
+  if (t.level === "zone") return zone(t.id).points;
+  if (t.level === "poi") return poi(t.id).outline || [poi(t.id).position];
+  if (t.level === "block") return [poi(t.poi).position];
+  return [M(0, 0), M(1600, 1225)];
+}
+function centerOf(t) {
+  if (t.level === "poi") return toPx(poi(t.id).position);
+  if (t.level === "block") return toPx(poi(t.poi).position);
+  const [a, b, c, d] = bbox(targetPoints(t)); return [(a + c) / 2, (b + d) / 2];
+}
+function overlayHTML(e) {
+  const u = e.u, k = e.k, st = ctl(u), f = IF[e.intensity], ref = `data-ref="use:${u.id}"`;
+  const pts = targetPoints(u.target), [x0, y0, x1, y1] = bbox(pts);
+  const moving = e.variant === "normal";
+  switch (k.id) {
+    case "glint":
+      if (!st.on) return "";
+      return `<div ${ref} style="inset:0;mix-blend-mode:screen;opacity:${f};background:linear-gradient(110deg,transparent 42%,rgba(255,255,240,.65) 50%,transparent 58%);background-size:300% 100%;${moving ? `animation:glint ${preset(u.preset).defaults.sweep_s || 4}s linear infinite` : "background-position:50% 0"}"></div>`;
+    case "window_light": {
+      const glow = Math.max(0, Math.min(1, (st.hour - 17) / 3)) * f, col = st.colour || "#ffb35c", n = 12; let s = "";
+      for (let i = 0; i < n; i++) { const wx = x0 + (i + .5) * (x1 - x0) / n - 9; s += `<div ${ref} style="${box(wx, y0 + 6, wx + 18, y1 - 6)};background:${col};opacity:${glow.toFixed(2)};box-shadow:0 0 14px 6px ${col};border-radius:2px"></div>`; }
+      return s;
+    }
+    case "curtains": {
+      const n = 12; let s = ""; const open = st.open || e.variant !== "normal";
+      for (let i = 0; i < n; i++) { const wx = x0 + (i + .5) * (x1 - x0) / n - 11; s += `<div ${ref} style="${box(wx, y0 + 3, wx + 22, y1 - 3)};display:flex;justify-content:space-between;outline:1px solid rgba(255,255,255,.6)"><span style="position:static;width:${open ? 12 : 50}%;background:#7a1f2b;transition:width ${preset(u.preset).defaults.speed_s || 3}s"></span><span style="position:static;width:${open ? 12 : 50}%;background:#7a1f2b;transition:width 3s"></span></div>`; }
+      return s;
+    }
+    case "restyle": {
+      const filt = STYLE_FILTER[st.style] || "none", scale = ($("#stage") ? $("#stage").clientWidth : 600) / 1600;
+      const clip = S.cue.lens && u.cue.type === "hand_lens" ? `clip-path:circle(${(160 * scale).toFixed(1)}px at ${(S.lens[0] * scale).toFixed(1)}px ${(S.lens[1] * scale).toFixed(1)}px);` : "";
+      return `<div ${ref} style="inset:0;${clip}opacity:${Math.min(1, f + .25)}"><img src="belem_wall.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;filter:${filt}"></div>`;
+    }
+    case "living_panel": {
+      const poly = pts.map(p => { const [a, b] = toPx(p); return pc(a, 1600) + " " + pc(b, 1225); }).join(",");
+      if (e.variant === "still") return `<div ${ref} style="inset:0;clip-path:polygon(${poly});background:rgba(40,90,200,.25)"></div><div style="${box(x0 + 20, y1 - 70, x0 + 420, y1 - 20)};color:#fff;font:600 12px system-ui;text-shadow:0 1px 3px #000">Still (Reduce Motion)</div>`;
+      const run = st.playing && !st.frozen;
+      return `<div ${ref} style="inset:0;clip-path:polygon(${poly});opacity:${f};background:repeating-linear-gradient(165deg,rgba(60,120,240,0) 0 14px,rgba(80,150,255,.55) 14px 19px);animation:flow 3s linear infinite;animation-play-state:${run ? "running" : "paused"}"></div>`;
+    }
+    case "portal": {
+      const [cx, cy] = centerOf(u.target), r = 40 + st.open / 100 * 260 * f;
+      return `<div ${ref} style="${box(cx - r, cy - r, cx + r, cy + r)};border-radius:50%;background:url(paco_before_1755.jpg) center/cover;border:3px solid #ffe08a;box-shadow:0 0 22px 6px rgba(255,220,130,.7)"></div>
+        <div style="${box(cx - r - 14, cy - r - 14, cx + r + 14, cy + r + 14)};border-radius:50%;border:3px dashed rgba(255,230,160,.9);${e.variant === "normal" ? "animation:spin 6s linear infinite" : ""}"></div>`;
+    }
+    case "particles": {
+      if (!st.on) return ""; let s = ""; const n = Math.round((preset(u.preset).defaults.density || 10) * (f + .3));
+      for (let i = 0; i < n; i++) { const gx = x0 + (i * 97) % (x1 - x0), gy = y0 - 40 - (i * 53) % 90; s += `<div ${ref} style="left:${pc(gx, 1600)};top:${pc(gy, 1225)};width:3%;animation:gull ${2 + i % 3}s ease-in-out infinite;animation-delay:-${i * .3}s"><svg viewBox="0 0 30 12" width="100%"><path d="M1 10 Q8 1 15 8 Q22 1 29 10" fill="none" stroke="#fff" stroke-width="2.5"/></svg></div>`; }
+      return s;
+    }
+    case "todays_map": {
+      const geo = mapGeo(); let s = `<svg ${ref} viewBox="0 0 1600 1225" preserveAspectRatio="none" style="inset:0;width:100%;height:100%;opacity:${st.opacity / 100}">`;
+      if (st.streets) s += STREETS.map(r => `<polyline points="${r.pts.map(p => geo(p).join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><polyline points="${r.pts.map(p => geo(p).join(",")).join(" ")}" fill="none" stroke="#e05a2b" stroke-width="7" stroke-linecap="round"/>`).join("");
+      if (st.names) s += STREETS.map(r => { const [a, b] = geo(r.pts[1]); return `<text x="${a}" y="${b - 18}" style="font:700 30px system-ui;fill:#fff;stroke:#000;stroke-width:5px;paint-order:stroke">${esc(r.name)}</text>`; }).join("");
+      return s + `</svg>`;
+    }
+    case "sound": {
+      const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2]; let s = "";
+      if (st.playing) for (let i = 0; i < 3; i++) s += `<div ${ref} style="${box(cx - 110, cy - 110, cx + 110, cy + 110)};border:3px solid rgba(120,255,200,.85);border-radius:50%;animation:ring 2.4s linear infinite;animation-delay:-${i * .8}s"></div>`;
+      const vx = cx + S.dist * PX * .35;
+      return s + `<div style="${box(vx - 14, cy - 14, vx + 14, cy + 14)};background:#00e5ff;border:2px solid #fff;border-radius:50%"></div><div style="${box(vx - 60, cy + 18, vx + 120, cy + 48)};color:#fff;font:600 11px system-ui;text-shadow:0 1px 3px #000">visitor ${S.dist} m</div>`;
+    }
+    case "model3d": {
+      const [cx, cy] = centerOf(u.target), wd =230 * st.zoom, ht = 300 * st.zoom, dx = st.dx * 3;
+      return `<div ${ref} style="${box(cx - wd / 2 + dx, cy - ht, cx + wd / 2 + dx, cy + 20)};perspective:600px">
+        <div style="position:absolute;inset:0;transform:rotateY(${st.angle}deg);${st.animating && e.variant === "normal" ? "animation:bob 1.2s ease-in-out infinite;" : ""}">${modelSVG(u, st)}</div></div>
+        <div style="${box(cx - 200 + dx, cy + 24, cx + 260 + dx, cy + 60)};color:#fff;font:600 11px system-ui;text-shadow:0 1px 3px #000">3D: ${esc(u.asset ? asset(u.asset).name : "no asset yet")}${e.from === "card" ? " (from the card)" : ""}</div>`;
+    }
+  }
+  return "";
+}
+function modelSVG(u, st) {
+  const tower = u.asset === "a_torre_model", roofOp = 1 - st.cut / 100, ex = st.cut / 100 * 14;
+  if (tower) return `<svg viewBox="0 0 100 130" width="100%" height="100%"><rect x="30" y="${30 - ex}" width="40" height="80" fill="#e9e1cf" stroke="#3a3326" stroke-width="2"/><rect x="18" y="${100}" width="64" height="26" fill="#d9cfb8" stroke="#3a3326" stroke-width="2"/>
+    <g opacity="${roofOp}" transform="translate(0,${-ex * 2})"><rect x="28" y="20" width="44" height="10" fill="#cfc4a8" stroke="#3a3326" stroke-width="2"/>${[30, 40, 50, 60].map(x => `<rect x="${x}" y="13" width="6" height="7" fill="#cfc4a8" stroke="#3a3326"/>`).join("")}</g>
+    ${[45, 65, 85].map(y => `<rect x="45" y="${y - ex}" width="10" height="12" fill="#5b6b8a"/>`).join("")}</svg>`;
+  return `<svg viewBox="0 0 160 110" width="100%" height="100%"><rect x="10" y="${50 - ex}" width="140" height="55" fill="#efe6d2" stroke="#3a3326" stroke-width="2"/>
+    <g opacity="${roofOp}" transform="translate(0,${-ex * 2})"><polygon points="10,50 80,22 150,50" fill="#b65a3c" stroke="#3a3326" stroke-width="2"/><rect x="118" y="10" width="26" height="40" fill="#e4d8bd" stroke="#3a3326" stroke-width="2"/></g>
+    ${[20, 40, 60, 80, 100, 120].map(x => `<rect x="${x + 4}" y="${64 - ex}" width="9" height="14" fill="#5b6b8a"/>`).join("")}</svg>`;
+}
+/* Today's map: streets in lat/lon, placed on the photo through the wall's Georeference (affine fit over the tie points) */
+const STREETS = [
+  { name: "Av. da Índia", pts: [[38.6900, -9.2192], [38.6936, -9.2120], [38.6972, -9.2062]] },
+  { name: "Rua de Belém", pts: [[38.6938, -9.2150], [38.6955, -9.2112], [38.6975, -9.2078]] },
+  { name: "Av. Brasília", pts: [[38.6893, -9.2175], [38.6912, -9.2130], [38.6930, -9.2085]] },
+  { name: "Calçada do Galvão", pts: [[38.6918, -9.2165], [38.6935, -9.2168], [38.6955, -9.2172]] }
+];
+function mapGeo() {
+  const tp = W().georeference.tie_points;
+  const A = tp.map(t => [t.lon, t.lat, 1]), X = tp.map(t => toPx(t.position)[0]), Y = tp.map(t => toPx(t.position)[1]);
+  const solve = b => { // normal equations, 3x3, Cramer
+    const m = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], v = [0, 0, 0];
+    A.forEach((r, i) => { for (let a = 0; a < 3; a++) { v[a] += r[a] * b[i]; for (let c = 0; c < 3; c++) m[a][c] += r[a] * r[c]; } });
+    const det = q => q[0][0] * (q[1][1] * q[2][2] - q[1][2] * q[2][1]) - q[0][1] * (q[1][0] * q[2][2] - q[1][2] * q[2][0]) + q[0][2] * (q[1][0] * q[2][1] - q[1][1] * q[2][0]);
+    const D = det(m); return [0, 1, 2].map(c => det(m.map((row, i) => row.map((x, j) => j === c ? v[i] : x))) / D);
+  };
+  const cx = solve(X), cy = solve(Y);
+  return ([lat, lon]) => [(cx[0] * lon + cx[1] * lat + cx[2]).toFixed(1), (cy[0] * lon + cy[1] * lat + cy[2]).toFixed(1)];
+}
+function inPoly(pt, poly) {
+  let ins = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > pt[1]) !== (yj > pt[1])) && (pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi)) ins = !ins; }
+  return ins;
+}
+function computePointed() {
+  S.pointedPoi = null; if (!S.cue.point) return;
+  for (const p of DB.pois) {
+    if (p.outline && inPoly(S.finger, p.outline.map(toPx))) { S.pointedPoi = p.id; return; }
+    const [x, y] = toPx(p.position); if (Math.hypot(x - S.finger[0], y - S.finger[1]) < 70) { S.pointedPoi = p.id; return; }
+  }
+}
+function markersSVG() {
+  const L = S.layers, w = W(); let s = "";
+  const pts = a => a.map(p => toPx(p).map(v => v.toFixed(0)).join(",")).join(" ");
+  const co = p => S.showCoords ? ` (${p.x.toFixed(2)}, ${p.y.toFixed(2)})` : "";
+  s += `<rect data-ref="wall:${w.wall_id}" class="mk whole" x="8" y="8" width="1584" height="1209"/>`;
+  if (S.showCoords) s += `<text class="sm" x="20" y="40">Wall origin top-left (-4.00, 3.06) m · Immersal map ${w.immersal_map_id}</text>`;
+  if (L.zones) DB.zones.forEach(z => {
+    const ref = `data-ref="zone:${z.id}"`, [lx, ly] = toPx(z.points[0]);
+    if (z.shape === "polygon") s += `<polygon ${ref} class="mk zn" points="${pts(z.points)}"/>`;
+    else if (z.shape === "line") s += `<polyline ${ref} class="mk zl" points="${pts(z.points)}"/>`;
+    else s += `<rect ${ref} class="mk zp ${S.found.has(z.id) ? "found" : ""}" x="${lx - 14}" y="${ly - 14}" width="28" height="28" transform="rotate(45 ${lx} ${ly})"/>`;
+    const la = LABEL_AT[z.id] || [lx + (z.shape === "point" ? 22 : 6), ly + (z.shape === "polygon" ? 28 : -10), "start"];
+    s += `<text class="sm" x="${la[0]}" y="${la[1]}" text-anchor="${la[2]}">${esc(z.name)}${S.found.has(z.id) ? " · found" : ""}${co(z.points[0])}</text>`;
+  });
+  if (L.markers) DB.pois.forEach(p => {
+    const ref = `data-ref="poi:${p.id}"`, [x, y] = toPx(p.position), pt = S.pointedPoi === p.id ? " pointed" : "";
+    if (p.outline) s += `<polygon ${ref} class="mk poi-rg${pt}" points="${pts(p.outline)}"/>`;
+    const la = LABEL_AT[p.id] || [x + 24, y + 10, "start"];
+    s += `<circle ${ref} class="mk poi-pt${pt}" cx="${x}" cy="${y}" r="17"/><text x="${la[0]}" y="${la[1]}" text-anchor="${la[2]}">${esc(p.name)}${co(p.position)}</text>`;
+  });
+  if (L.geo) w.georeference.tie_points.forEach((t, i) => {
+    const [x, y] = toPx(t.position);
+    s += `<g data-ref="tie:${t.id}"><circle class="mk tie" cx="${x}" cy="${y}" r="14"/><line class="mk tie" x1="${x - 24}" y1="${y}" x2="${x + 24}" y2="${y}"/><line class="mk tie" x1="${x}" y1="${y - 24}" x2="${x}" y2="${y + 24}"/></g>
+      <text class="sm" x="${x + (x > 1300 ? -30 : 30)}" y="${y + 48}" text-anchor="${x > 1300 ? "end" : "start"}" style="fill:#9dffd6">T${i + 1}${S.showCoords ? " ↔ " + t.lat.toFixed(4) + ", " + t.lon.toFixed(4) : ""}</text>`;
+  });
+  if (L.routes) DB.routes.filter(r => r.level === "wall").forEach(r => {
+    const P = r.stops.map(st => { const tp = targetPoints(st.target); const [a, b, c, d] = bbox(tp); return [(a + c) / 2, (b + d) / 2]; });
+    s += `<polyline data-ref="route:${r.id}" class="mk rt" points="${P.map(p => p.join(",")).join(" ")}"/>`;
+    P.forEach((p, i) => { const cur = S.cue.tour === i + 1; s += `<g data-ref="stop:${r.id}/${r.stops[i].n}"><circle class="mk rtn" cx="${p[0] - 34}" cy="${p[1] - 34}" r="${cur ? 26 : 19}" style="${cur ? "fill:#ff3d00" : ""}"/></g><text x="${p[0] - 43}" y="${p[1] - 23}">${i + 1}</text>`; });
+  });
+  if (S.cue.lens) { const sc = 1; s += `<circle cx="${S.lens[0]}" cy="${S.lens[1]}" r="${160 * sc}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 8" pointer-events="none"/><text class="sm" x="${S.lens[0] - 120}" y="${S.lens[1] + 196}">hand O (simulated)</text>`; }
+  if (S.cue.point) s += `<circle cx="${S.finger[0]}" cy="${S.finger[1]}" r="26" fill="rgba(255,205,170,.85)" stroke="#5a2d0c" stroke-width="3" pointer-events="none"/><text class="sm" x="${S.finger[0] + 32}" y="${S.finger[1] + 50}">fingertip${S.pointedPoi ? " on " + esc(poi(S.pointedPoi).name) : ""}</text>`;
+  return s;
+}
+function statusOf(u) {
+  const k = kindOf(u), st = ctl(u), a = u.asset ? asset(u.asset) : null, g = DB.app.visitor_gate;
+  const mm = t => "0:" + String(Math.round(t)).padStart(2, "0");
+  switch (k.id) {
+    case "image": if (a && a.members) return preset(u.preset).controls_shown.includes("compare") ? `Slider at ${st.split}%: left is ${asset(a.members[0]).name}, right is ${asset(a.members[1]).name}` : `Photo ${st.idx + 1} of ${a.members.length}${st.zoomed ? " · zoomed" : ""}`; return a ? `Still picture${st.zoomed ? " · zoomed" : ""}` : "No asset yet";
+    case "video": if (g.reduce_motion) return "Reduce Motion: shows its still image (" + (a && asset(a.still_fallback) ? asset(a.still_fallback).name : "none") + ")"; return (st.frozen ? `Frozen at ${mm(st.t)}` : st.playing ? `Playing ${mm(st.t)} / 0:12 (fake)` : `Paused at ${mm(st.t)}`) + (st.captions ? " · captions on" : "") + (st.loop ? " · loop" : "");
+    case "model3d": return `Angle ${st.angle}° · zoom ${st.zoom} · cutaway ${st.cut}%` + (st.animating ? " · animation playing" : "") + (st.on_wall ? " · shown on the wall (see the scene)" : "") + (st.in_room ? ' · "Place it in your room" opens the app\'s room placement' : "");
+    case "pano360": return `Looking ${st.heading}° · gyro ${st.gyro ? "on" : "off"} · hotspots ${st.hotspots ? "on" : "off"}`;
+    case "sound": { const r = st.radius_m || 8, eff = Math.round(st.vol * Math.max(0, 1 - S.dist / r) * IF[u.intensity]); return `${st.playing ? "Playing" : "Stopped"} · volume ${st.vol}% · by distance: ${st.playing ? eff : 0}% at ${S.dist} m (radius ${r} m)`; }
+    case "window_light": { const h = Math.floor(st.hour), m = st.hour % 1 ? "30" : "00"; return `Time ${h}:${m} · glow ${Math.round(Math.max(0, Math.min(1, (st.hour - 17) / 3)) * 100)}%`; }
+    case "curtains": return st.open ? "Open" : "Closed";
+    case "restyle": return `Style: ${asset(st.style).name} (${asset(st.style).review})` + (u.cue.type === "hand_lens" ? (S.cue.lens ? " · only inside the hand O" : " · waits for the Hand lens gesture") : "");
+    case "living_panel": return st.frozen ? "Frozen" : st.playing ? "Playing (loops)" : "Paused";
+    case "portal": return `Open ${st.open}% · inside: ${a ? a.name : "no asset"}`;
+    case "particles": case "glint": return st.on ? "On" : "Off";
+    case "todays_map": return `Opacity ${st.opacity}% · streets ${st.streets ? "on" : "off"} · names ${st.names ? "on" : "off"} · placed through the Georeference (${W().georeference.tie_points.length} tie points)`;
+  }
+  return "";
+}
+function ctlHTML(u, cid) {
+  const k = kindOf(u), c = k.controls.find(x => x.id === cid), st = ctl(u), a = `data-use="${u.id}" data-ctl="${cid}"`;
+  switch (c.type) {
+    case "button": return `<button data-act ${a} class="${st[c.key] ? "on" : ""}">${esc(c.label)}${st[c.key] ? " (on)" : ""}</button>`;
+    case "pair": return `<span class="small">${esc(c.label)} <button data-act ${a} data-dir="-1">‹</button><button data-act ${a} data-dir="1">›</button></span>`;
+    case "slider": return `<label>${esc(c.label)} <input type="range" ${a} min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${st[c.key]}"></label>`;
+    case "toggle": return `<label><input type="checkbox" ${a} ${st[c.key] ? "checked" : ""}> ${esc(c.label)}</label>`;
+    case "picker": return `<label>${esc(c.label)} <select ${a}>${(preset(u.preset).styles || []).map(s => `<option value="${s}" ${s === st.style ? "selected" : ""}>${esc(asset(s).name.replace("Restyle · ", ""))}</option>`).join("")}</select></label>`;
+  }
+  return "";
+}
+function controlsOf(u) { return preset(u.preset).controls_shown.map(c => ctlHTML(u, c)).join(""); }
+function barsHTML(plan) {
+  let h = `<div class="trayh">Effects playing now (${plan.length}) · each with its kind's controls, from its preset</div>`;
+  if (!plan.length) h += `<div class="wait">Nothing: no cue has fired.${S.cue.wall_found ? "" : " The wall is not found yet."}</div>`;
+  plan.forEach(e => {
+    const u = e.u;
+    h += `<div class="bar" data-ref="use:${u.id}"><div class="bt"><b>${esc(u.name)}</b> · ${esc(e.k.name)} · “${esc(preset(u.preset).name)}” · on ${esc(targetName(u.target))} · cue ${esc(e.from === "card" ? "the card's “Show it on the wall” button" : cueText(u.cue))} · ${e.intensity}</div>
+      <div class="ctls">${controlsOf(u)}${e.k.id === "sound" ? `<label class="muted">Simulator: visitor distance <input type="range" data-sim="dist" min="0" max="12" value="${S.dist}"></label>` : ""}</div>
+      <div class="st" data-status="${u.id}">${esc(statusOf(u))}</div>
+      ${e.state !== "playing" || e.notes.length ? `<div class="pol">${e.state !== "playing" ? "<b>" + e.state + "</b>: " : ""}${esc(e.notes.join(" · "))}</div>` : ""}</div>`;
+  });
+  return h;
+}
+function waitHTML(plan) {
+  const idle = DB.uses.filter(u => u.placement === "world" && !plan.find(e => e.u.id === u.id));
+  let h = "";
+  if (idle.length) h += `<h4>World uses waiting for their cue</h4>` + idle.map(u => `<div class="wait" data-ref="use:${u.id}">· <b>${esc(u.name)}</b> (${esc(kindOf(u).name)}) on ${esc(targetName(u.target))}: waits for <b>${esc(cueText(u.cue))}</b></div>`).join("");
+  const cost = plan.filter(e => e.state === "playing").reduce((s, e) => s + e.k.cost, 0);
+  h += `<div class="small muted" style="margin-top:6px">App policy now: cost in view <b>${cost}</b> · loops playing <b>${plan.filter(e => e.state === "playing" && e.k.loop).length}</b> of at most ${DB.app.policy.max_loops_in_view} · showcases playing <b>${plan.filter(e => e.state === "playing" && e.k.showcase).length}</b> of ${DB.app.policy.showcase_at_once} · device tier ${tierNow()}</div>`;
+  return h;
+}
+function coordsHTML() {
+  if (!S.showCoords) return "";
+  const [t, id] = split(S.sel), f = p => `x ${p.x.toFixed(2)}, y ${p.y.toFixed(2)}, z ${p.z.toFixed(2)}`;
+  let pts = null;
+  if (t === "poi") pts = [poi(id).position];
+  else if (t === "zone") pts = zone(id).points;
+  else if (t === "tie") { const tp = W().georeference.tie_points.find(x => x.id === id); return `<div id="coords">${esc(tp.name)}: ${f(tp.position)} m ↔ lat ${tp.lat}, lon ${tp.lon}</div>`; }
+  else if (t === "use" && onWall(use(id))) pts = targetPoints(use(id).target).slice(0, 4);
+  else if (t === "block") pts = [poi(id.split("/")[0]).position];
+  if (!pts) return `<div id="coords">Select a marker, zone or use to see its position (metres, Immersal map ${W().immersal_map_id}).</div>`;
+  return `<div id="coords">${esc(nameOf(S.sel))}: ${pts.map(f).join(" | ")}${pts.length < (t === "zone" ? zone(id).points.length : pts.length) ? " …" : ""} (metres, Immersal map ${W().immersal_map_id})</div>`;
+}
+function renderLP() {
+  const q = S.cue, L = S.layers, selName = nameOf(S.node), tour = route("r_belem"), p = poi(S.phonePoi), g = DB.app.visitor_gate;
+  const screen = S.screen === "world"
+    ? `<div class="pview" id="pview"><div id="stage" style="width:${S.wallZoom ? 230 : 100}%;--fs:${S.wallZoom ? 22 : 40}px;--fss:${S.wallZoom ? 18 : 34}px"><img src="belem_wall.jpg" alt="The wall"><div id="ov"></div><svg id="mk" viewBox="0 0 1600 1225" preserveAspectRatio="none"></svg></div></div>
+       <div class="tray"><div id="bars"></div></div>`
+    : `<div class="cardtop"><button data-cmd="back">‹ Back to the wall</button><span>${esc(p.name)}</span></div><div class="pcard">${cardBody(p)}</div>`;
+  const h = `<div class="colh">The app · in the phone</div>
+  <div class="cuebar"><span class="lab">Simulate cues:</span>
+    <button data-cmd="cue" data-v="wall_found" class="${q.wall_found ? "on" : ""}">Wall found</button>
+    <button data-cmd="cue" data-v="in_view" class="${q.in_view ? "on" : ""}">In view</button>
+    <label class="small">Time <select data-cmd-sel="time">${["day", "dusk", "night"].map(t => `<option ${q.time === t ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+    <button data-cmd="cue" data-v="tap" class="${q.tapped.has(S.node) ? "on" : ""}">Tap: ${esc(selName)}</button>
+    <button data-cmd="cue" data-v="focus" class="${q.focus === S.node ? "on" : ""}">Focus: ${esc(selName)}</button>
+    <button data-cmd="cue" data-v="guide" class="${q.guide ? "on" : ""}">Guide line</button>
+    <button data-cmd="cue" data-v="tour">Tour step ▸ ${q.tour ? "stop " + q.tour + " of " + tour.stops.length : "start"}</button>
+    <button data-cmd="cue" data-v="all" class="${S.forceAll ? "on" : ""}">Play every world use</button>
+    <span class="lab" style="margin-left:4px">Gestures:</span>
+    <button data-cmd="cue" data-v="lens" class="${q.lens ? "on" : ""}">Simulate hand O</button>
+    <button data-cmd="cue" data-v="point" class="${q.point ? "on" : ""}">Simulate pointing</button>
+  </div>
+  ${(q.lens || q.point) && S.screen === "world" ? `<div class="small muted" style="margin-bottom:4px">Move the mouse over the wall (or tap it) to move the ${q.lens ? "hand O" : "fingertip"}.</div>` : ""}
+  <div class="phone"><div class="pbar"><span>9:41</span><span>${S.screen === "world" ? "Wall view · tap a point to open its card" : "Detail card · card open"}</span><span>▮▮▮</span></div><div class="screen">${screen}</div></div>
+  <div class="simp">
+    <div><b>Visitor settings</b> (in the app): <label><input type="checkbox" data-gate="reduce_motion" ${g.reduce_motion ? "checked" : ""}> Reduce Motion</label> <label><input type="checkbox" data-gate="calm" ${g.calm ? "checked" : ""}> Calm</label> <span class="muted small">only ever quieter</span></div>
+    <div class="sbar" style="margin-top:4px"><b>Mock view:</b>
+      <label><input type="checkbox" data-layer="markers" ${L.markers ? "checked" : ""}> Points</label>
+      <label><input type="checkbox" data-layer="zones" ${L.zones ? "checked" : ""}> Zones, lines</label>
+      <label><input type="checkbox" data-layer="geo" ${L.geo ? "checked" : ""}> Georeference</label>
+      <label><input type="checkbox" data-layer="routes" ${L.routes ? "checked" : ""}> Routes</label>
+      <label><input type="checkbox" data-cmd-chk="zoom" ${S.wallZoom ? "checked" : ""}> Zoom the wall</label>
+      <label><input type="checkbox" data-cmd-chk="coords" ${S.showCoords ? "checked" : ""}> <b>Show the wall map coordinates</b></label></div>
+    <div id="coordsWrap"></div><div id="waitWrap"></div>
+  </div>`;
+  const lp = $("#lp"), top = lp.scrollTop, pv = $("#pview"), pvs = pv ? [pv.scrollLeft, pv.scrollTop] : null, pc2 = document.querySelector("#lp .pcard"), pcs = pc2 ? pc2.scrollTop : 0, tr = document.querySelector("#lp .tray"), trs = tr ? tr.scrollTop : 0;
+  lp.innerHTML = h; lp.scrollTop = top;
+  if (pvs && $("#pview")) { $("#pview").scrollLeft = pvs[0]; $("#pview").scrollTop = pvs[1]; }
+  if (document.querySelector("#lp .pcard")) document.querySelector("#lp .pcard").scrollTop = pcs;
+  if (document.querySelector("#lp .tray")) document.querySelector("#lp .tray").scrollTop = trs;
+  S.barsKey = ""; refreshScene();
+}
+function refreshScene() {
+  computePointed();
+  const plan = scenePlan();
+  if ($("#ov")) {
+    $("#ov").innerHTML = plan.filter(e => e.state === "playing").sort((a, b) => (a.k.id === "restyle" ? -1 : 0) - (b.k.id === "restyle" ? -1 : 0)).map(overlayHTML).join("");
+    $("#mk").innerHTML = markersSVG();
+    const key = JSON.stringify(plan.map(e => [e.u.id, e.state, e.notes, e.intensity])) + S.dist + DB.app.policy.max_loops_in_view;
+    if (key !== S.barsKey) { S.barsKey = key; $("#bars").innerHTML = barsHTML(plan); }
+    else plan.forEach(e => { const el = document.querySelector(`#bars [data-status="${e.u.id}"]`); if (el) el.textContent = statusOf(e.u); });
+  }
+  $("#coordsWrap").innerHTML = coordsHTML();
+  $("#waitWrap").innerHTML = waitHTML(plan);
+}
+
+/* ============================================================ RIGHT: PHONE */
+function imgOf(aid) {
+  const a = asset(aid); if (!a) return `<div class="ov" style="color:#555;text-shadow:none">No asset yet</div>`;
+  if (a.crop) return cropDiv(a, "100%", "100%");
+  const f = STANDIN[a.id] || a.file;
+  if (FILES.has(f)) return `<img src="${f}" alt="">`;
+  return `<div class="ov" style="background:#556">${esc(a.file)}</div>`;
+}
+function cardVisual(u) {
+  const k = kindOf(u), st = ctl(u), a = u.asset ? asset(u.asset) : null, p = preset(u.preset), g = DB.app.visitor_gate;
+  switch (k.id) {
+    case "image": {
+      if (a && a.members && p.controls_shown.includes("compare")) return `<img src="${asset(a.members[1]).file}" alt=""><div style="position:absolute;inset:0;clip-path:inset(0 ${100 - st.split}% 0 0)"><img src="${asset(a.members[0]).file}" alt=""></div><div style="position:absolute;top:0;bottom:0;left:${st.split}%;width:3px;background:#fff"></div><div class="cap">Then (left) · now (right)</div>`;
+      const aid = a && a.members ? a.members[st.idx % a.members.length] : u.asset;
+      return `<div style="position:absolute;inset:0;transform:scale(${st.zoomed ? 1.6 : 1});transition:transform .3s">${imgOf(aid)}</div>${a && a.members ? `<div class="cap">${esc(asset(aid).name)}</div>` : ""}`;
+    }
+    case "video": {
+      const still = a && a.still_fallback ? a.still_fallback : null;
+      if (g.reduce_motion) return `${imgOf(still)}<div class="ov">Still (Reduce Motion)</div>`;
+      return `${imgOf(still)}<div class="ov">${st.frozen ? "❚❚ frozen" : st.playing ? "▶ playing (fake)" : "▶"}</div><div style="position:absolute;left:0;bottom:0;height:4px;width:${st.t / 12 * 100}%;background:#ff5a36"></div>${st.captions ? `<div class="cap" style="bottom:6px">“The palace stood on the water…”</div>` : ""}`;
+    }
+    case "model3d":
+      return `<div style="position:absolute;inset:8%;perspective:500px"><div style="position:absolute;inset:0;transform:rotateY(${st.angle}deg) scale(${st.zoom}) translateX(${st.dx}px);${st.animating && !g.reduce_motion ? "animation:bob 1.2s ease-in-out infinite;" : ""}">${modelSVG(u, st)}</div></div><div class="cap">${esc(a ? a.name : "no asset")}${st.in_room ? " · room placement (in the app)" : ""}</div>`;
+    case "pano360":
+      return `<div style="position:absolute;inset:0;background:url(${STANDIN[u.asset] || "paco_gallery_3.jpg"}) repeat-x;background-size:auto 100%;background-position:${-st.heading * 2}px 0;transition:background-position .3s"></div>${st.hotspots ? `<div style="position:absolute;left:${30 + (st.heading % 90) / 3}%;top:45%;width:14px;height:14px;border-radius:50%;background:#ffdf3a;border:2px solid #000"></div><div style="position:absolute;left:${65 - (st.heading % 90) / 4}%;top:55%;width:14px;height:14px;border-radius:50%;background:#ffdf3a;border:2px solid #000"></div>` : ""}<div class="cap">360 · drag or tilt the phone${st.gyro ? " (gyro on)" : ""}</div>`;
+    case "sound": return `<div class="ov" style="color:#333;text-shadow:none">♪ ${esc(a ? a.name : "")}</div>`;
+  }
+  return "";
+}
+function blockHTML(p, b) {
+  const ref = `block:${p.id}/${b.id}`;
+  if (b.type === "hero") {
+    const u = use(b.use);
+    return `<div class="blk hero" data-ref="${ref}"><div class="vis" data-vis="${u.id}">${cardVisual(u)}</div><div class="ttl">${esc(p.name)}</div><div class="sum">${esc(p.card.summary)}</div>
+      <div style="padding:0 10px"><span class="k">${esc(kindOf(u).name)} · ${esc(preset(u.preset).name)}</span>${tagsOf(u)}</div></div>`;
+  }
+  if (b.type === "text") return `<div class="blk" data-ref="${ref}"><div class="bh"><b>${esc(b.title)}</b> <span class="k">text block · no use</span></div><div class="small">${esc(b.text)}</div></div>`;
+  const u = use(b.use);
+  return `<div class="blk" data-ref="${ref}"><div class="bh"><b>${esc(b.title)}</b><br><span class="k">${esc(kindOf(u).name)} · preset ${esc(preset(u.preset).name)}</span></div>
+    <div class="vis" data-vis="${u.id}">${cardVisual(u)}</div>
+    <div class="ctls">${controlsOf(u)}</div><div class="st" data-status="${u.id}">${esc(statusOf(u))}</div>${tagsOf(u)}</div>`;
+}
+function tagsOf(u) {
+  const as = assetsOfUse(u).map(asset).filter(a => !a.members);
+  const t = [];
+  as.forEach(a => { if (a.label) t.push(`<span class="tag rec">${esc(a.label)}</span>`); if (a.review !== "Approved") t.push(`<span class="tag">${esc(a.name)}: ${a.review}, would not ship</span>`); });
+  return t.length ? `<div class="tags">${[...new Set(t)].join("")}</div>` : "";
+}
+function cardBody(p) {
+  const world = DB.uses.filter(u => u.target.level === "poi" && u.target.id === p.id);
+  return `${p.card.blocks.map(b => blockHTML(p, b)).join("")}
+   ${world.length ? `<div class="small muted" style="margin:8px 10px 2px">On the wall from this place (world uses):</div>` + world.map(u => `<div class="wuse" data-ref="use:${u.id}"><b>${esc(u.name)}</b> · ${esc(kindOf(u).name)} · cue ${esc(cueText(u.cue))}</div>`).join("") : ""}
+   <div class="small muted" style="margin:8px 10px">Every media block is one use: an asset + a preset. Its controls come from the preset, chosen out of the kind's interface.</div>`;
+}
+function refreshPhone() {
+  document.querySelectorAll("#lp .pcard [data-vis]").forEach(el => { el.innerHTML = cardVisual(use(el.getAttribute("data-vis"))); });
+  document.querySelectorAll("#lp .pcard [data-status]").forEach(el => { el.textContent = statusOf(use(el.getAttribute("data-status"))); });
+}
+
+/* ============================================================ DRAWER */
+function renderDrawer() {
+  const rec = recordOf(S.sel), side = sideOf(S.sel), [t] = split(S.sel);
+  let recOut = rec;
+  if (t === "asset") recOut = Object.assign({}, rec, { used_by: "(computed: " + usersOfAsset(rec.id).length + ")" });
+  $("#drawer").className = S.drawerOpen ? "" : "closed";
+  document.body.classList.toggle("dclosed", !S.drawerOpen);
+  $("#drawer").innerHTML = `<div class="dh"><b>Data record · ${esc(nameOf(S.sel))}</b><span class="where">Stored in: ${esc(storedIn(S.sel))}</span>
+    <span style="flex:1"></span><button data-cmd="whole">Print the whole data object</button><button data-cmd="drawer">${S.drawerOpen ? "Hide" : "Show"} the record</button></div>
+    <div class="db"><div><h5>Stored record</h5><pre>${esc(JSON.stringify(recOut, null, 2))}</pre></div>
+    <div>${side.data ? `<h5>${esc(side.title)}</h5><pre>${esc(JSON.stringify(side.data, null, 2))}</pre>` : ""}</div></div>`;
+}
+
+/* ============================================================ RENDER + EVENTS */
+function sizeVars() { document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px"); }
+function render() { renderLeft(); renderLP(); renderDrawer(); applyHighlights(); }
+function live() { refreshScene(); refreshPhone(); applyHighlights(); }
+
+function act(uid, cid, dir) {
+  const u = use(uid), k = kindOf(u), c = k.controls.find(x => x.id === cid), st = ctl(u);
+  if (c.type === "pair") {
+    st[c.key] = +(st[c.key] + dir * c.step).toFixed(2);
+    if (c.key === "idx") { const a = u.asset && asset(u.asset), n = a && a.members ? a.members.length : 1; st.idx = (st.idx + n) % n; }
+    if (c.key === "zoom") st.zoom = Math.max(.5, Math.min(2, st.zoom));
+    if (c.key === "angle" || c.key === "heading") st[c.key] = (st[c.key] + 360) % 360;
+  } else if (c.type === "button") {
+    st[c.key] = !st[c.key];
+    if (cid === "freeze" && st.frozen) st.playing = false;
+    if (cid === "play" && st.playing) st.frozen = false;
+  }
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-act]");
+  if (a) { act(a.dataset.use, a.dataset.ctl, +(a.dataset.dir || 0)); render(); return; }
+  const c = e.target.closest("[data-cmd]");
+  if (c) {
+    const v = c.dataset.v, q = S.cue;
+    switch (c.dataset.cmd) {
+      case "tab": S.tab = v; if (v === "card") S.screen = "card"; if (v === "marker") S.screen = "world"; break;
+      case "libtab": S.libTab = v; break;
+      case "exptab": S.expTab = v; break;
+      case "back": S.screen = "world"; break;
+      case "tocard": S.tab = "card"; S.phonePoi = v; S.screen = "card"; S.sel = "poi:" + v; break;
+      case "tolib": S.tab = "library"; S.libTab = "assets"; S.sel = "asset:" + v; break;
+      case "drawer": S.drawerOpen = !S.drawerOpen; break;
+      case "whole": S.sel = "app:app"; renderDrawer(); $("#drawer").querySelector(".db").innerHTML = `<div style="grid-column:1/-1"><h5>The whole data object (walls, zones, pois, library.assets, library.presets, kinds, uses, cues, routes, games, app)</h5><pre>${esc(JSON.stringify(DB, null, 2))}</pre></div>`; return;
+      case "addmenu": { const key = S.tab === "card" ? "card:" + S.phonePoi : S.node; S.addMenu = S.addMenu === key ? null : key; break; }
+      case "adduse": addUse(S.tab === "card" ? "poi:" + S.phonePoi : S.node, c.dataset.kind, c.dataset.place); return;
+      case "found": S.found.has(v) ? S.found.delete(v) : S.found.add(v); break;
+      case "cue":
+        if (v === "wall_found" || v === "in_view") q[v] = !q[v];
+        else if (v === "tap") q.tapped.has(S.node) ? q.tapped.delete(S.node) : q.tapped.add(S.node);
+        else if (v === "focus") q.focus = q.focus === S.node ? null : S.node;
+        else if (v === "guide") q.guide = !q.guide;
+        else if (v === "tour") q.tour = (q.tour + 1) % (route("r_belem").stops.length + 1);
+        else if (v === "lens") q.lens = !q.lens;
+        else if (v === "point") q.point = !q.point;
+        else if (v === "all") S.forceAll = !S.forceAll;
+        break;
+    }
+    render(); return;
+  }
+  if (e.target.closest("input,select,option,label,textarea,button")) return;
+  if (e.target.closest("#stage") && (S.cue.lens || S.cue.point)) { moveTool(e); return; }
+  const r = e.target.closest("[data-ref]");
+  if (r) {
+    const ref = r.getAttribute("data-ref");
+    if (ref.startsWith("poi:") && e.target.closest("#stage")) S.screen = "card"; // tapping a point in the app opens its card
+    select(ref, !!e.target.closest("#lp"));
+  }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.use && t.dataset.ctl && t.type === "range") { const u = use(t.dataset.use), c = kindOf(u).controls.find(x => x.id === t.dataset.ctl); ctl(u)[c.key] = +t.value; live(); return; }
+  if (t.dataset.sim === "dist") { S.dist = +t.value; live(); }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.use && t.dataset.ctl && t.type !== "range") { const u = use(t.dataset.use), c = kindOf(u).controls.find(x => x.id === t.dataset.ctl); ctl(u)[c.key] = t.type === "checkbox" ? t.checked : t.value; render(); return; }
+  if (t.dataset.edit) {
+    const u = use(t.dataset.use);
+    if (t.dataset.edit === "cue") { const k = cue(t.value); u.cue = { type: t.value }; if (k.id === "time_date") u.cue.at = "dusk"; if (k.id === "tour_step") Object.assign(u.cue, { route: "r_belem", stop: 1 }); if (k.id === "guide_line") u.cue.line = "(pick a line)"; }
+    else { u[t.dataset.edit] = t.value || null; if (t.dataset.edit === "preset") { delete S.ctl[u.id]; } }
+    render(); return;
+  }
+  if (t.dataset.layer) { S.layers[t.dataset.layer] = t.checked; render(); return; }
+  if (t.dataset.cmdChk === "coords") { S.showCoords = t.checked; render(); return; }
+  if (t.dataset.cmdChk === "zoom") { S.wallZoom = t.checked; render(); return; }
+  if (t.dataset.cmdSel === "time") { S.cue.time = t.value; render(); return; }
+  if (t.dataset.cmdSel === "phonepoi") { S.phonePoi = t.value; S.sel = "poi:" + t.value; S.node = S.sel; if (S.tab === "card") S.screen = "card"; render(); return; }
+  if (t.dataset.app) { DB.app.policy[t.dataset.app] = t.type === "number" ? +t.value : (t.value === "Auto" ? "Auto" : +t.value); render(); return; }
+  if (t.dataset.wall) { W()[t.dataset.wall] = +t.value; render(); return; }
+  if (t.dataset.gate) { DB.app.visitor_gate[t.dataset.gate] = t.checked; render(); return; }
+});
+function moveTool(e) {
+  const st = $("#stage"), r = st.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width * 1600, y = (e.clientY - r.top) / r.height * 1225;
+  if (S.cue.lens) S.lens = [x, y]; else if (S.cue.point) S.finger = [x, y];
+  live();
+}
+document.addEventListener("mousemove", e => { if ((S.cue.lens || S.cue.point) && e.target.closest && e.target.closest("#stage")) moveTool(e); });
+function addUse(nodeRef, kid, place) {
+  const k = kind(kid), p = DB.library.presets.find(x => x.kind === kid), [t, id] = split(nodeRef), n = ++S.newN;
+  let target;
+  if (t === "app") target = { level: "app" };
+  else if (t === "poi" && place === "card_block") {
+    const bid = "b_new" + n; poi(id).card.blocks.push({ id: bid, type: "media", title: k.name + " (new)", use: "u_new_" + n });
+    target = { level: "block", poi: id, block: bid };
+  } else target = { level: t, id };
+  const u = { id: "u_new_" + n, name: k.name + " (new)", target, preset: p.id, asset: null, intensity: "Normal", placement: place, cue: { type: k.default_cue } };
+  if (u.cue.type === "time_date") u.cue.at = "dusk";
+  if (u.cue.type === "tour_step") Object.assign(u.cue, { route: "r_belem", stop: 1 });
+  DB.uses.push(u); S.addMenu = null; select("use:" + u.id);
+}
+window.addEventListener("resize", () => { sizeVars(); refreshScene(); });
+sizeVars(); render();
+</script>
+</body>
+</html>
