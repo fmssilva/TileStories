@@ -19,106 +19,116 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P2.1 + P2.2 (the one voice service, coverage and the composed lines), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P2.3a (the voice's Editor and Settings rows, the App tab's Settings, the language service), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
-- Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md` and `VOICE_MAP.md` in full.
-- **VOICE_MAP §2 (the one service), §3 (coverage) and §5 items 1-2 (P2.1, P2.2) are this round's spec.**
-- Its §6 decisions are all accepted: plan §5 call 12.
+- Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md`, `VOICE_MAP.md` and `LANG_MOTION_MAP.md` in full.
+- **This round's spec:**
+  - VOICE_MAP §5.3 (the Editor and Settings);
+  - LANG_MOTION_MAP §3.1 (the language service);
+  - LANG_MOTION_MAP §4: the language and Settings rows only;
+  - LANG_MOTION_MAP §5 item 1 and the language tests.
+- The motion service is P2.3b, the next round: leave `reduceMotion()`, `.reduce` and the motion rows as they are.
 
 **Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5:
-- call 2: Azure for everything;
-- call 3: the automatic coverage check;
-- call 4: the AI Guide's config in two places. Only the `D` / `P` shape is built here; the Editor rows come in P2.3;
-- call 5: live answers only where a key may be. A published page has no key and labels the device voice;
-- call 8: the phone's voice now, the good voices rendered;
-- call 12: the voice map's decisions.
+- call 4: the AI Guide config in two places;
+- call 12: the voice map's decisions. The App tab's Settings section starts here, in W's shape (`D.app.settings`);
+- call 13: the language decisions. P2.3 is split, and this round is P2.3a;
+- call 14: Settings stays an overlay in W's look.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0.
 - No git writes: the Architect reviews and commits.
-- P1b.2 is done (`c3737c1`). It gave you `core/profile.js` (`P.profile`, `reduceMotion()`, `audienceNow()`) and `editor/kit.js`. Build on them.
+- P2.1 + P2.2 is done (`f6ac0d3`): `services/voice.js`, `voice-live.js`, `voice-coverage.js` and `editor/guide-voice.js`. P1b.2 gave you `core/profile.js` and `editor/kit.js`.
 
 Domain spec, read ALL lines: `_4.2_Lab_Merge_Plan.md` (§1-3, §5), then the "P2" row of its table.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5: one home per feature, extension points, every feature in the Editor.
+- `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5: one home per feature, extension points, every feature in the Editor, each row naming its demo.
 - `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
-- `voicebench/README.md`: the sets, `render.py`, `pack.py`, `export_script.js`.
+- `.clinerules/30-ui-content.md`: no hardcoded visible text.
 
-WORKER MODEL: Opus + effort High. Shared ground: every speaker in the Lab (steps, tips, beats, answers, the tour's end, Back to the game).
+WORKER MODEL: Opus + effort High. Shared ground: the visitor's language, which every word and every speaker reads, and the Guide, App, Languages & Terms and Card tabs.
 
-SUBAGENTS: read-only audits only (Sonnet).
+SUBAGENTS: read-only audits only (Sonnet), e.g. the list of `P.lang` readers or the bypasses of LANG_MOTION_MAP §1.2.
 
 TEST PLAN:
-- **No opening baseline:** P1b.2 closed green on CORE, and the FULL tier ran at P1b.2. The next FULL is in about 4 rounds.
+- **No opening baseline:** P2.1 + P2.2 closed green on CORE.
 - **The machine is yours alone:** the Architect runs no tests while you work.
 - **Shared ground, so the round closes on CORE:**
   - first the self-test over every walk, with `bad=0`;
   - then `node run_tests.js --core`.
   - The new test files join the core set.
-- **Also run every existing test file that touches speech:**
-  - list them with a grep for `say(`, `voiceNow`, `recAudio` and `speechSynthesis`;
-  - run each one alone.
+- **Also rerun alone** `test10i`, `test10k`, `test10l`, `test10m` and `test10n`, plus every test file that reads `P.lang` (grep them).
 - **Limits:** one test file at a time, 10 minutes each. A timing check that fails once is rerun alone before it is called red.
 
 WHAT (acceptance):
-1. **P2.1, the voice service** (VOICE_MAP §5.1):
-   - `D.guide.voice`, `P.guide` and `D.app.settings.guide` in `core/state.js`, described in STATE_MAP.
-   - `services/voice.js` holds `guideVoiceFor(ctx)`, `voiceNow()`, the current line for every source, and the controls.
-   - `services/voice-live.js` holds the live voice.
-   - Every caller listed in §5.1 moves onto the service.
-   - `guide/voice.js` and `agent/live-voice.js` are emptied into the service, with no alias left. The mouth stays in `mascot/mouth.js`.
-   - **Call 12 applies:**
-     - the voice list includes the phone's voice, and it speaks everything, the answers included;
-     - a line with no recording follows "The voice" or "Silent";
-     - the speeds are Unity's `AudioSpeedRule` presets.
-2. **Bugs to fix on the way:**
-   - VOICE_MAP's open item: Back to the game restores a recorded line in the device voice.
-   - P1b.2's open item: choosing an audience writes its Guidance preset into `D.guidance`. A visitor's choice must never reach `D`: make it a read.
-3. **P2.2, coverage and the composed lines** (VOICE_MAP §5.2, §3):
-   - `services/voice-coverage.js` holds the line registry. Each owner module adds its own lines.
-   - The composed lines are reshaped per §3 and call 12.
-   - `voicebench/export_script.js` reads the registry.
-   - **New lines get recorded:** when the registry adds lines (the enumerated slots, the split sentences), run `render.py` for both Azure sets (Ryan · Duarte and Sonia · Raquel).
-     - It skips the lines already recorded, and the `--mouth` flag re-records any line that came back without mouth curves.
-     - Then pack both sets with one `pack.py azure-ryan-duarte azure-sonia-raquel` call, because a call writes `packs.js` with only the sets named in it.
-     - The Azure key is in `voicebench/.env`. Never copy it anywhere else.
-   - **Every voice offered to visitors covers 100 %:**
-     - ElevenLabs (52 of 513 lines) is not offered to visitors. It stays developer-only and is labelled so.
-     - Delete Gemini's 8 MP3s that sit outside the manifest (call 12).
-4. **Keys:** no key may go into a build or a published page. The published case (no key) speaks with the device voice and says so.
+1. **The voice's Editor and Settings** (VOICE_MAP §5.3, call 12):
+   - the Guide tab's Voice and guide rows, each with its ▸ demo and one Undo step;
+   - the App tab's Settings section (`D.app.settings.guide` and the language row "The visitor may change the language");
+   - the visitor's Settings › The guide;
+   - Forget.
+   - **Carry-overs from P2.1 + P2.2:**
+     - the cut labels ("A line with no record…", "Voice of the answ…") read whole;
+     - Coverage's ▸ demo sits on its row;
+     - `tools/review/inventory.json` no longer lists `D.guide.voiceSet`;
+     - Don't say it!'s "I said it 1 times" reads correctly in both languages, and its recorded line matches the new wording.
+2. **The language service** (LANG_MOTION_MAP §3.1, §5.1, call 13):
+   - `services/language.js` holds `langResolve` (pure), `langNow`, `wordFor` (Unity's fallback order), `langLocale`, `fmtNum`, `fmtList`, `withLang`, and the `langPack` registry.
+   - `P.lang` becomes `P.profile.lang`. Every reader moves to `langNow()`, with no alias. The structure check counts `P.lang`: 0.
+   - Every writer goes through `setProfile` / `withLang`. Forget clears it.
+   - **The bypasses of §1.2:**
+     - the visible words go into the word table with owners;
+     - the locale picks go on `langLocale()`, including the voice service's device voice and the recognition's and the AI's locale;
+     - the grammar goes on packs;
+     - numbers and lists go on `fmtNum` / `fmtList`;
+     - the phone gets its `lang` attribute.
+     - The structure check counts a `lang === "pt"`-style comparison outside `services/language.js`: 0.
+   - `D.wall.langs.opensIn` and `near` are read. Call 13's defaults apply: the phone's language, and another region uses it.
+   - A language with no grammar pack speaks the plain form and is listed as missing.
+   - Right-to-left languages stay out of the Add list.
+   - The preview bar gets the phone's language as a Lab-only stand-in.
+   - The Card tab's Preview language row is removed.
+3. **The language rows of LANG_MOTION_MAP §4,** in the kit's widgets, each with its ▸ demo and one Undo step:
+   - a locale per language;
+   - "Ready for visitors" (read-only);
+   - "Same language, another region";
+   - Opens in, now working.
 
 LOOK:
-- Capture the phone at a step, a tip, an answer and Back to the game, once with each voice choice (Ryan · Duarte, Sonia · Raquel, the phone's voice). Show the captions and any "live" or "device voice" label.
-- Capture the published-page case, with no key.
-- Capture the coverage list as it stands, in the Editor or the console: P2.3 gives it its rows.
-- Judge each as a designer. Fix what is broken; list for P2.3 and P3 what only needs design.
+- Capture the phone in Portuguese:
+  - a step and a tip;
+  - the card;
+  - the tour's end;
+  - Settings, with the speed chip showing "1,5×".
+- Capture the language with no pack (French added).
+- Capture the Editor's Guide › Voice and guide, App › Settings, and Languages & Terms.
+- Judge each as a designer. Fix what is broken (cut, overlapping, an English word left on a Portuguese screen). List for P3 what only needs design.
 
-TESTS (real input, each with `MUTATE=1`):
-- the ones VOICE_MAP §5.1 and §5.2 name:
-  - a Node test of `guideVoiceFor` covering every rule;
-  - real clicks: the visitor's voice changes every speaker, Forget brings the author's voice back, and resume, seek, speed and Back to the game keep the source;
-  - a voice below 100 % fails;
-  - an edited word shows in coverage with its owner;
-  - every composed line is listed with how it speaks;
-- one test that a visitor's audience pick leaves `D` untouched, `D.guidance` included.
+TESTS (real input, each with `MUTATE=1`), as LANG_MOTION_MAP §5 lists for the language:
+- the Node test of `langResolve` and `wordFor`;
+- the language by real clicks;
+- the Portuguese sweep;
+- a language with no pack;
+- an Editor change of the voice set or the offer reaches the phone, and Undo returns it (VOICE_MAP §5.3).
 
-DOCS: update PROTOTYPE_STRUCTURE (the voice rule and the new module rows), README, STATE_MAP, VOICE_MAP (mark each row done) and `voicebench/README.md`.
+DOCS:
+- PROTOTYPE_STRUCTURE: the language rule (no `lang==="pt"`) and the new module rows;
+- README;
+- STATE_MAP (`P.profile.lang`, `D.app.settings`, `D.wall.langs`);
+- VOICE_MAP and LANG_MOTION_MAP: mark each row done.
 
 OUT OF SCOPE:
-- P2.3: the Guide tab's Voice and guide rows, the App tab's Settings, and the visitor's Settings › The guide;
-- the language and motion services (P2.3);
-- the token Worker (after the merge);
-- components and colours (P3).
+- the motion service, Calm and the `.reduce` rename (P2.3b);
+- components and colours (P3);
+- W's screens (P4).
 
-Stop when CORE is green, the speech test files are green, the new tests and their mutations pass, the captures are judged and the docs are updated.
+Stop when CORE is green, the reruns are green, the new tests and their mutations pass, the captures are judged and the docs are updated.
 
 Final report:
 - STEP 1's plan (short) and the learning summaries;
 - changes by area;
-- the coverage numbers per voice;
 - test counts;
 - capture paths with verdicts;
 - every visible difference, with its reason;
@@ -126,69 +136,35 @@ Final report:
 - one commit message.
 
 
-## `And now (parallel, read only): Lab prep -- the screens map (prepares P4), proj_guides\_4.2_Lab_Merge_Plan.md`
-GATE: Lab, READ ONLY. It runs beside the P2.1 + P2.2 builder, which edits `src/` and runs the browser tests. If the Architect's prompt names this section, it is your brief.
+## `And now (parallel, read only): Lab prep -- the blocks map (prepares P6), proj_guides\_4.2_Lab_Merge_Plan.md`
+GATE: Lab, READ ONLY. It runs beside the P2.3a builder, which edits `src/` and runs the browser tests. If the Architect's prompt names this section, it is your brief.
 
-**Why:** P4 ports W's world and App screens into the home Lab, over 3-4 rounds. This map makes P4's briefs exact before P4 starts.
+**Why:** P6 rebuilds every Detail Card block only from P3's components and the tokens, with round 23's design decisions. `_3.8_guidance_plans/check_round23_blocks.md` (H1-H6, M1-M13) was written before the merge. This map makes P6's plan exact against the merged Lab.
 
 **Files:**
-- Write `proj_guides/_4.2_TileStories_Lab/lab_src/SCREENS_MAP.md`, a new doc at version 0, shaped like `VOICE_MAP.md`.
+- Write `proj_guides/_4.2_TileStories_Lab/lab_src/BLOCKS_MAP.md`, a new doc at version 0, shaped like `VOICE_MAP.md`.
 - Scratch goes in your own folder.
 - Never edit `src/`, tests, tools or other docs. Make no git writes.
-- **Run no browser, no tests and no captures:** the builder's timing tests turn red under load. Read B's code from `git archive HEAD` into your scratch folder; the builder is changing `src/` under you. For pictures, use the existing captures in `proj_guides/_4.2_TileStories_Lab/design_review/` and `DESIGN_REVIEW.md`.
+- **Run no browser, no tests and no captures:** the builder's timing tests turn red under load. Read B's code from `git archive HEAD` into your scratch folder. For pictures, use the existing captures in `proj_guides/_4.2_TileStories_Lab/design_review/` and `DESIGN_REVIEW.md`.
 
 **Read first:**
-- `_4.2_Lab_Merge_Plan.md`: §1-5 (above all calls 7, 9, 10, 11, 12, 13) and the P4 row;
-- `lab_src/COMPONENT_MAP.md`, `DESIGN_REVIEW.md`, `THEME_MAP.md` §3, `STATE_MAP.md`, `PROTOTYPE_STRUCTURE.md` (the router in `src/screen/`);
-- the frozen World Lab, read only: `proj_guides/_4.1.2_Prototype/lab_src`. It holds the camera, wall, markers, regions, Wall Life, On tap, and the App screens (Start, Onboarding, Main AR, Explore, Settings + You, Coming soon, the album), plus its regress and sweep checks.
+- `_4.2_Lab_Merge_Plan.md` §1-5 (above all calls 7, 9, 11, 14, 15) and the P3 and P6 rows;
+- `_3.8_guidance_plans/check_round23_blocks.md`;
+- `lab_src/COMPONENT_MAP.md`, `DESIGN_REVIEW.md`, `MEDIA_MAP.md`, `THEME_MAP.md`;
+- `design_review/theme_proposals.html` (call 15's approved tokens);
+- B's blocks: `src/card/` (`blocks.js`, `elements.js`, `contents.js`, `interactions.js`, and their CSS);
+- Unity's card blocks, read only (search `Assets/` for the block views and `CardTokens.uss`).
 
 THE MAP HOLDS:
-1. **Every W screen and world part P4 ports:**
-   - its W files and state;
-   - its B counterpart if any (merged with it, e.g. Onboarding with B's First pages);
-   - its home in B's structure (module, router screen or overlay);
-   - its Editor rows (kit widgets) with their demos;
-   - its Unity path.
-2. **The non-AR path** (Explore → card, with the guide): what exists, what is missing, and the test that proves it.
-3. **W's checks** (regress, sweep): each one is either ported into the Node runner, merged with a B test, or dropped (with a reason).
-4. **Collisions:** where W and B both own a thing (settings, profile, language, motion, the dock, the card opening). Name the one owner per plan calls 7 and 9-13.
-5. **The order of work:** P4's 3-4 rounds, each with its files (sizes), its tests, what it needs first (P2.3, P3), and what can run alongside it safely.
-6. **Open decisions,** in plain words with a recommendation, framed as "which default for this Editor option".
-
-WORKER MODEL: Opus. SUBAGENTS: read-only (Sonnet) if useful.
-
-**Final report:**
-- the map's summary;
-- the rounds and their sizes;
-- the decisions;
-- anything that blocks.
-
-
-## `And now (parallel, read only): Lab prep -- the media map (prepares P5), proj_guides\_4.2_Lab_Merge_Plan.md`
-GATE: Lab, READ ONLY. It runs beside the P2.1 + P2.2 builder and the screens mapper. If the Architect's prompt names this section, it is your brief.
-
-**Why:** P5 makes one component each for 3D (three.js), 360, Then & now, before / after and the gallery. Each one has inline and full-screen hosts, and the 3D wall object shares the model, the orbit rules and the config. This map makes P5's brief exact.
-
-**Files:**
-- Write `proj_guides/_4.2_TileStories_Lab/lab_src/MEDIA_MAP.md`, a new doc at version 0, shaped like `VOICE_MAP.md`.
-- The same limits as the screens map: read only, `git archive HEAD` in your scratch folder, and no browser, tests or captures.
-
-**Read first:**
-- `_4.2_Lab_Merge_Plan.md` §1-5 and the P5 row. Call 11 matters most here: hero depth layers per hero, the tile cube only in Playful, and Azu's 3D portrait in the bar's disc.
-- `lab_src/COMPONENT_MAP.md`, `DESIGN_REVIEW.md` (the "wow" layer), `THEME_MAP.md`.
-- The memory rule "Lab features must be Unity-buildable": name each effect's Unity path (Native / Build with its mobile cost / Import). Browser-only is rejected.
-- `proj_guides/skills/Feature_Prototyping.md` 3.2: the production paths and the UI Toolkit limits.
-- B's media blocks and mascot 3D (`src/card/`, `src/mascot/azu3d.js`, `assets/mascot/*.glb.js`) and W's 3D and wall objects (`proj_guides/_4.1.2_Prototype/lab_src`).
-- In Unity, read only: search `Assets/` for the existing 3D, 360, gallery and compare views.
-
-THE MAP HOLDS:
-1. **Every media path today**, in B and in W: its files, config, hosts (inline, full screen, wall, AR) and Unity counterpart.
-2. **The one component per medium:** its API, its config in `D` (one shape shared by the card block, the AR screen and the wall), its hosts, its Editor rows (kit widgets) with demos, and its Unity names (checked against existing types).
-3. **Performance and publishing:**
-   - each medium's mobile cost;
-   - the host's limits (web types only; models as `.glb.js`; 16 MB a file);
-   - lazy loading.
-4. **The order of work:** P5's 2 rounds, with files (sizes), the tests (including the "one 3D configuration shows in a card block, on the AR screen and on the wall" check), what it needs first (P3, P4), and what can run alongside.
+1. **Every block kind B has, and every kind Unity has.** For each one:
+   - its files and literals;
+   - which P3 components it will be built from (COMPONENT_MAP's names);
+   - its Editor rows and demo;
+   - its Unity view;
+   - the round 23 decisions (H / M) that touch it, each checked as still valid, changed by a later call, or done.
+2. **The rename of B's block kinds to Unity's keys** (`"3D Model"` → `model_3d`). MEDIA_MAP recommends doing it at P6's start: list every place it touches.
+3. **The reach test's block part:** what "every visible part of every block switches with every profile option" checks, per block.
+4. **The order of work:** P6's 4-6 rounds, block by block, each with its files (sizes), its tests and captures (both looks, both modes, text L, the audiences, the 4 devices), what it needs first (P3, P5), and what can run alongside it safely.
 5. **Open decisions,** in plain words with a recommendation, framed as "which default for this Editor option".
 
 WORKER MODEL: Opus. SUBAGENTS: read-only (Sonnet) if useful.
