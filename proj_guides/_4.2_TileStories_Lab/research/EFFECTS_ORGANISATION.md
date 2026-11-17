@@ -153,3 +153,22 @@ TileStories already does this in 8 places, each built differently: Unity's `Effe
   - ARCore's `arcoreimg` image score on real tile photos.
 - **Accounts:** re-authorise ElevenLabs; a paid image-to-3D plan when content starts.
 - **Rights:** a licence for any 20th-century or living artist's tile work; the managing bodies' permission to scan listed monuments.
+
+## 7 · Added by the developer (2026-11-17, after the organisation mock)
+- **A use, in practice:** "this media, on this surface, with this look, when this happens". The file exists once; every place it appears is one use. On screen a use is shown as "Media here", never by the word "use". There are five surfaces, each edited in one fixed place:
+  - **on the wall, by itself** (it plays on its cue): Marker › the place › On the wall;
+  - **quick buttons on the marker** (shown in the world view when a marker is tapped): Marker › the POI › Buttons on tap;
+  - **a card block**: Card;
+  - **an experience page** (a route stop, a game): Experiences › its page;
+  - **links between surfaces** (for example, the card's "Show it on the wall" opens the same media on the wall): an action of a use, never a copy.
+
+  The Library shows "Used in N places", with a link to each one.
+- **Composition in four levels, always by reference to the Library:**
+  1. elements (the files);
+  2. components (an element plus its controls, defined once in code), for example a carousel, then-and-now or an image tour;
+  3. panels (the card's blocks: a grid of components and text);
+  4. pages (the card, an experience page, the wall scene).
+
+  A panel holds no panel. A gallery or a then-and-now is a component, not an asset. One component has two presentations, In a card and On the wall.
+- **The Experiences tab** (the eighth) holds routes and games.
+- **The Media Library is per wall for now,** with the folder as each element's home: `<wall>/media/_wall/`, `pois/<poi>/`, `zones/<zone>/`. "Add" copies the chosen file there. The home does not limit where an element is used. An App library comes only with several walls.

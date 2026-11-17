@@ -19,28 +19,26 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P2.3a (the voice's Editor and Settings rows, the App tab's Settings, the language service), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P2.3b (the motion service, Calm, the .reduce rename), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
-- Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md`, `VOICE_MAP.md` and `LANG_MOTION_MAP.md` in full.
+- Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md` and `LANG_MOTION_MAP.md` in full.
 - **This round's spec:**
-  - VOICE_MAP §5.3 (the Editor and Settings);
-  - LANG_MOTION_MAP §3.1 (the language service);
-  - LANG_MOTION_MAP §4: the language and Settings rows only;
-  - LANG_MOTION_MAP §5 item 1 and the language tests.
-- The motion service is P2.3b, the next round: leave `reduceMotion()`, `.reduce` and the motion rows as they are.
+  - LANG_MOTION_MAP §2 (every path that moves: what each does today and what Reduced and Calm must do);
+  - LANG_MOTION_MAP §3.2 (the motion service);
+  - LANG_MOTION_MAP §4: the motion rows;
+  - LANG_MOTION_MAP §5: the motion items and the motion tests.
+- P2.3a is done (`e7a94bf`): `services/language.js`, `P.profile.lang`, the App tab's Settings, the voice rows. Its two motion leftovers are yours: `LAB.phone.reduce` and the preview bar's Phone Reduce Motion stand-in.
 
 **Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5:
-- call 4: the AI Guide config in two places;
-- call 12: the voice map's decisions. The App tab's Settings section starts here, in W's shape (`D.app.settings`);
-- call 13: the language decisions. P2.3 is split, and this round is P2.3a;
-- call 14: Settings stays an overlay in W's look.
+- call 13: the motion decisions. Motion level gains **Calm** (no loop the visitor did not start; transitions stay). Under Reduce Motion a transition **fades** (0.2 s) by default; **Cuts** is the option (`D.app.motion.reduced`). Moving the duration literals and curves onto tokens stays in P3: this round only counts them in the ratchet;
+- call 15, item C13: Motion Reduced keeps a 0.2 s fade; all-zero durations belong to the Cuts option (today the knob sets every duration to 0 s);
+- call 18 (`research/EFFECTS_ORGANISATION.md` §1): the visitor gate only ever picks a quieter variant. Name the motion kinds so P4.0's effect resolver can read them (ambient loop, travel, cue, video, 3D auto-spin, scroll effect).
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0.
 - No git writes: the Architect reviews and commits.
-- P2.1 + P2.2 is done (`f6ac0d3`): `services/voice.js`, `voice-live.js`, `voice-coverage.js` and `editor/guide-voice.js`. P1b.2 gave you `core/profile.js` and `editor/kit.js`.
 
 Domain spec, read ALL lines: `_4.2_Lab_Merge_Plan.md` (§1-3, §5), then the "P2" row of its table.
 
@@ -49,80 +47,55 @@ REQUIRED READING:
 - `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
 - `.clinerules/30-ui-content.md`: no hardcoded visible text.
 
-WORKER MODEL: Opus + effort High. Shared ground: the visitor's language, which every word and every speaker reads, and the Guide, App, Languages & Terms and Card tabs.
+WORKER MODEL: Opus + effort High. Shared ground: everything that moves on the phone (the card, the sheet, the guide, the hints, the tour), the App tab's Depth and motion, the profile bar and the preview bar.
 
-SUBAGENTS: read-only audits only (Sonnet), e.g. the list of `P.lang` readers or the bypasses of LANG_MOTION_MAP §1.2.
+SUBAGENTS: read-only audits only (Sonnet), e.g. the list of `reduceMotion()` callers and of `.reduce` selectors.
 
 TEST PLAN:
-- **No opening baseline:** P2.1 + P2.2 closed green on CORE.
+- **No opening baseline:** P2.3a closed green on CORE, apart from a test9da timing flake that is also red on HEAD.
+- **Known pre-existing reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test9v (crash), test9w [today] and [pause]. They were red on HEAD before P2.3a; the next FULL tier will triage them. If your change touches what one of them checks, say so.
 - **The machine is yours alone:** the Architect runs no tests while you work.
 - **Shared ground, so the round closes on CORE:**
   - first the self-test over every walk, with `bad=0`;
   - then `node run_tests.js --core`.
   - The new test files join the core set.
-- **Also rerun alone** `test10i`, `test10k`, `test10l`, `test10m` and `test10n`, plus every test file that reads `P.lang` (grep them).
+- **Also rerun alone** every test file that reads `reduceMotion`, `.reduce` or the motion knob (grep them).
 - **Limits:** one test file at a time, 10 minutes each. A timing check that fails once is rerun alone before it is called red.
 
 WHAT (acceptance):
-1. **The voice's Editor and Settings** (VOICE_MAP §5.3, call 12):
-   - the Guide tab's Voice and guide rows, each with its ▸ demo and one Undo step;
-   - the App tab's Settings section (`D.app.settings.guide` and the language row "The visitor may change the language");
-   - the visitor's Settings › The guide;
-   - Forget.
-   - **Carry-overs from P2.1 + P2.2:**
-     - the cut labels ("A line with no record…", "Voice of the answ…") read whole;
-     - Coverage's ▸ demo sits on its row;
-     - `tools/review/inventory.json` no longer lists `D.guide.voiceSet`;
-     - Don't say it!'s "I said it 1 times" reads correctly in both languages, and its recorded line matches the new wording.
-2. **The language service** (LANG_MOTION_MAP §3.1, §5.1, call 13):
-   - `services/language.js` holds `langResolve` (pure), `langNow`, `wordFor` (Unity's fallback order), `langLocale`, `fmtNum`, `fmtList`, `withLang`, and the `langPack` registry.
-   - `P.lang` becomes `P.profile.lang`. Every reader moves to `langNow()`, with no alias. The structure check counts `P.lang`: 0.
-   - Every writer goes through `setProfile` / `withLang`. Forget clears it.
-   - **The bypasses of §1.2:**
-     - the visible words go into the word table with owners;
-     - the locale picks go on `langLocale()`, including the voice service's device voice and the recognition's and the AI's locale;
-     - the grammar goes on packs;
-     - numbers and lists go on `fmtNum` / `fmtList`;
-     - the phone gets its `lang` attribute.
-     - The structure check counts a `lang === "pt"`-style comparison outside `services/language.js`: 0.
-   - `D.wall.langs.opensIn` and `near` are read. Call 13's defaults apply: the phone's language, and another region uses it.
-   - A language with no grammar pack speaks the plain form and is listed as missing.
-   - Right-to-left languages stay out of the Add list.
-   - The preview bar gets the phone's language as a Lab-only stand-in.
-   - The Card tab's Preview language row is removed.
-3. **The language rows of LANG_MOTION_MAP §4,** in the kit's widgets, each with its ▸ demo and one Undo step:
-   - a locale per language;
-   - "Ready for visitors" (read-only);
-   - "Same language, another region";
-   - Opens in, now working.
+1. **The motion service** (LANG_MOTION_MAP §3.2):
+   - the pure rule `reduceMotionFor(prof, level, phoneReduce)` returning `{reduce, calm, why}`, called by `profileResolve`;
+   - the readers `reduceMotion()` (kept), `motionCalm()`, `motionNow()`, and `motionOf(kind)`, which says what a motion kind does now (play, fade, cut, still, off);
+   - every one of the 95 callers that decides by itself what "reduced" means asks `motionOf(kind)` instead, as §2.2's table says per path;
+   - the 5 animated parts with no reduce rule get one;
+   - the `@media (prefers-reduced-motion)` bypass in `core/base.css` goes: the phone's setting reaches the page only through the profile (Phone).
+2. **Calm** (call 13): the level `calm` on `D.wall.theme.motion` and on the look's and the audience's knob. Under Calm, only ambient loops, video autoplay and 3D auto-spin stop; transitions stay.
+3. **The class:** the phone and every Editor preview carry `ts-motion-<resolved>` (`reduced`, `calm` or `follow`) from the resolved value. The 76 `.reduce` selectors become `.ts-motion-reduced`, with no alias. The structure check counts `.reduce` as a class: 0.
+4. **C13 and Cuts:** Reduced keeps a 0.2 s fade on transitions by default; `D.app.motion.reduced = "cut"` makes them instant. The theme's duration tokens follow that, instead of all going to 0 s.
+5. **The ratchet:** the build counts the duration literals (ms / s) and easing curves in anything the visitor sees, outside `core/theme`, and refuses an increase. It does not move them (P3 does).
+6. **The Editor rows of LANG_MOTION_MAP §4**, in the kit's widgets, each with its ▸ demo and one Undo step: Motion level with Calm; "Under Reduce Motion: Fade / Cuts"; the profile bar's motion pick; the preview bar's Phone Reduce Motion stand-in (`LAB.phone.reduce`), Lab only.
 
 LOOK:
-- Capture the phone in Portuguese:
-  - a step and a tip;
-  - the card;
-  - the tour's end;
-  - Settings, with the speed chip showing "1,5×".
-- Capture the language with no pack (French added).
-- Capture the Editor's Guide › Voice and guide, App › Settings, and Languages & Terms.
-- Judge each as a designer. Fix what is broken (cut, overlapping, an English word left on a Portuguese screen). List for P3 what only needs design.
+- Capture the phone under Follow, Calm and Reduced (Fade and Cuts): the card opening, the sheet moving, a hint, the guide's dock, the tour's step.
+- Capture the Editor rows.
+- Judge each as a designer. Under Reduced nothing travels; under Calm nothing loops on its own; Follow looks as before. Fix what is broken; list for P3 what only needs design.
 
-TESTS (real input, each with `MUTATE=1`), as LANG_MOTION_MAP §5 lists for the language:
-- the Node test of `langResolve` and `wordFor`;
-- the language by real clicks;
-- the Portuguese sweep;
-- a language with no pack;
-- an Editor change of the voice set or the offer reaches the phone, and Undo returns it (VOICE_MAP §5.3).
+TESTS (real input, each with `MUTATE=1`), as LANG_MOTION_MAP §5 lists for motion:
+- the Node test of `reduceMotionFor` and `motionOf`;
+- the motion levels by real clicks, checking computed styles and running animations;
+- the Phone stand-in with the visitor's pick on Phone;
+- the Editor rows reach the phone, and Undo returns them.
 
 DOCS:
-- PROTOTYPE_STRUCTURE: the language rule (no `lang==="pt"`) and the new module rows;
+- PROTOTYPE_STRUCTURE: the motion rule (ask `motionOf`, never decide "reduced" yourself), the new count, the module rows;
 - README;
-- STATE_MAP (`P.profile.lang`, `D.app.settings`, `D.wall.langs`);
-- VOICE_MAP and LANG_MOTION_MAP: mark each row done.
+- STATE_MAP (`D.wall.theme.motion` calm, `D.app.motion`, `LAB.phone.reduce`);
+- LANG_MOTION_MAP: mark each row done.
 
 OUT OF SCOPE:
-- the motion service, Calm and the `.reduce` rename (P2.3b);
-- components and colours (P3);
-- W's screens (P4).
+- moving duration literals and curves onto tokens, components and colours (P3);
+- W's screens, Wall Life and the marker effects (P4);
+- the effect resolver (P4.0).
 
 Stop when CORE is green, the reruns are green, the new tests and their mutations pass, the captures are judged and the docs are updated.
 
@@ -134,46 +107,6 @@ Final report:
 - every visible difference, with its reason;
 - anything open;
 - one commit message.
-
-
-## `And now (parallel, read only): Lab prep -- the blocks map (prepares P6), proj_guides\_4.2_Lab_Merge_Plan.md`
-GATE: Lab, READ ONLY. It runs beside the P2.3a builder, which edits `src/` and runs the browser tests. If the Architect's prompt names this section, it is your brief.
-
-**Why:** P6 rebuilds every Detail Card block only from P3's components and the tokens, with round 23's design decisions. `_3.8_guidance_plans/check_round23_blocks.md` (H1-H6, M1-M13) was written before the merge. This map makes P6's plan exact against the merged Lab.
-
-**Files:**
-- Write `proj_guides/_4.2_TileStories_Lab/lab_src/BLOCKS_MAP.md`, a new doc at version 0, shaped like `VOICE_MAP.md`.
-- Scratch goes in your own folder.
-- Never edit `src/`, tests, tools or other docs. Make no git writes.
-- **Run no browser, no tests and no captures:** the builder's timing tests turn red under load. Read B's code from `git archive HEAD` into your scratch folder. For pictures, use the existing captures in `proj_guides/_4.2_TileStories_Lab/design_review/` and `DESIGN_REVIEW.md`.
-
-**Read first:**
-- `_4.2_Lab_Merge_Plan.md` §1-5 (above all calls 7, 9, 11, 14, 15) and the P3 and P6 rows;
-- `_3.8_guidance_plans/check_round23_blocks.md`;
-- `lab_src/COMPONENT_MAP.md`, `DESIGN_REVIEW.md`, `MEDIA_MAP.md`, `THEME_MAP.md`;
-- `design_review/theme_proposals.html` (call 15's approved tokens);
-- B's blocks: `src/card/` (`blocks.js`, `elements.js`, `contents.js`, `interactions.js`, and their CSS);
-- Unity's card blocks, read only (search `Assets/` for the block views and `CardTokens.uss`).
-
-THE MAP HOLDS:
-1. **Every block kind B has, and every kind Unity has.** For each one:
-   - its files and literals;
-   - which P3 components it will be built from (COMPONENT_MAP's names);
-   - its Editor rows and demo;
-   - its Unity view;
-   - the round 23 decisions (H / M) that touch it, each checked as still valid, changed by a later call, or done.
-2. **The rename of B's block kinds to Unity's keys** (`"3D Model"` → `model_3d`). MEDIA_MAP recommends doing it at P6's start: list every place it touches.
-3. **The reach test's block part:** what "every visible part of every block switches with every profile option" checks, per block.
-4. **The order of work:** P6's 4-6 rounds, block by block, each with its files (sizes), its tests and captures (both looks, both modes, text L, the audiences, the 4 devices), what it needs first (P3, P5), and what can run alongside it safely.
-5. **Open decisions,** in plain words with a recommendation, framed as "which default for this Editor option".
-
-WORKER MODEL: Opus. SUBAGENTS: read-only (Sonnet) if useful.
-
-**Final report:**
-- the map's summary;
-- the rounds and their sizes;
-- the decisions;
-- anything that blocks.
 
 
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
