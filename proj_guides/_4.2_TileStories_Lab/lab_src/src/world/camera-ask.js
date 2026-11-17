@@ -26,7 +26,7 @@ function camLayer(){var o=ph.querySelector(".campins");if(o)o.remove();var b=ph.
     '<div class="ca-bar"><button type="button" class="ca-pill" data-camask="1">'+MIC+'<span>'+esc(cen?nameIn(TXT("cam_ask_about"),"{0}",cen.name):TXT("cam_ask"))+'</span></button>'+(overlayOn("ask")?'<button type="button" class="ca-x" data-camclose="1" aria-label="'+TXH("close")+'">&#10005;</button>':"")+'</div>';
   ph.appendChild(a)}emit("camLayer.after")}
 /* ----- the answers: the model gets the points in view (names, grid places, the middle one), the card, the audience; its tools light points and make routes ----- */
-function camContext(){var v=camView();return{in_view:v.pois.map(function(p){return{id:p.id,name:p.name,place:p.where,year:p.year,has_card:p.card}}),middle:v.central&&v.central.id,audience:audienceNow(),lens:P.lens||null,language:P.lang==="pt"?"pt-PT":"en"}}
+function camContext(){var v=camView();return{in_view:v.pois.map(function(p){return{id:p.id,name:p.name,place:p.where,year:p.year,has_card:p.card}}),middle:v.central&&v.central.id,audience:audienceNow(),lens:P.lens||null,language:langLocale()}}
 /* the wall's answers through the voice service (services/voice.js): an answer, or the offline words naming the points in view (unbounded),
    take the live voice first, then a recorded line, then the device; "no point in view" is a fixed line, recorded. Speaking now says
    which voice and why; the panel shows the words, so no captions */
@@ -44,7 +44,7 @@ function camOffline(kind){var v=camView(),Pl=v.pois;if(!Pl.length)return TXT("ca
 function camHuntPick(Pl){return Pl.filter(function(p){return p.id==="river"})[0]||Pl[Pl.length-1]||null}
 function camAsk(q,kind){if(firstAnswer("camAsk.answer",q,kind)!==undefined)return;setOverlay("ask",true);G.cam.busy=true;G.cam.route=[];G.cam.lit=[];G.cam.hunt=null;camLayer();
   if(!sampleFn||kind){setTimeout(function(){camSay(camOffline(kind||"what"))},350);return}
-  var ctx=camContext(),prompt="You are "+mascotName()+", the guide of a heritage app, talking to a visitor who points the phone at a tiled wall in Lisbon. You do not see the picture: you get the points of the wall now in view, where each sits on the screen, and the one in the middle. Answer only from these and from what you know for sure about them; never invent dates or facts. Answer in "+(ctx.language==="pt-PT"?"European Portuguese":"English")+", in at most 3 short spoken sentences, for a "+ctx.audience+" visitor. Use the tools: highlight_points for the points you name; make_route for a route (an ordered list of ids, each once).\n\nVIEW: "+JSON.stringify(ctx)+"\n\nVISITOR: "+q;
+  var ctx=camContext(),prompt="You are "+mascotName()+", the guide of a heritage app, talking to a visitor who points the phone at a tiled wall in Lisbon. You do not see the picture: you get the points of the wall now in view, where each sits on the screen, and the one in the middle. Answer only from these and from what you know for sure about them; never invent dates or facts. Answer in "+aiLanguage()+", in at most 3 short spoken sentences, for a "+ctx.audience+" visitor. Use the tools: highlight_points for the points you name; make_route for a route (an ordered list of ids, each once).\n\nVIEW: "+JSON.stringify(ctx)+"\n\nVISITOR: "+q;
   var ids=ctx.in_view.map(function(p){return p.id});if(!ids.length){camSay(TXT("cam_none"));return}
   sampleFn(prompt,{modelTier:"quick",onText:function(u){G.cam.busy=false;G.cam.answer=u.text;var e=ph.querySelector(".ca-ans");if(e)e.textContent=u.text},
     tools:[{name:"highlight_points",description:"Lights the named points on the wall and dims the rest.",inputSchema:{type:"object",properties:{ids:{type:"array",items:{type:"string",enum:ids}}},required:["ids"]},execute:function(i){camLight(i.ids||[]);return"lit"}},
@@ -78,4 +78,4 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.ca
 /* each row's demo: the wall, the ✦'s menu with Ask about the view; the panel open with its suggestions */
 rowDemos({"D.wall.camCfg.on":{wall:true,act:function(){gbMenu(true)},ring:'[data-gbgo="view"]|.gbtn'},"D.wall.camCfg.chips":{wall:"open",ring:".ca-chips|.camask"}});
 /* the voice registry (services/voice-coverage.js): the offline words naming the points in view vary with the camera: live, labelled */
-on("voice.lines",function(R){R.add("world/camera-ask","Ask about the view, offline (the points in view, named)",R.lang==="pt"?"(os pontos à vista)":"(the points in view)","live")});
+on("voice.lines",function(R){R.add("world/camera-ask","Ask about the view, offline (the points in view, named)",wordFor(T("(the points in view)","(os pontos à vista)"),R.lang),"live")});

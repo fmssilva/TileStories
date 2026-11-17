@@ -27,9 +27,9 @@ const url = labUrl('#probe');
   await p.locator('#ph .gd-thread [data-aglink="b:b_ba"]').click(); await W(300);
   ok('...a tap on a link card goes there (the before and after)', await R('scr.querySelector(\'[data-ref="b:b_ba"]\').classList.contains("gfocus")'));
   ok('...the conversation ends on the cards (scrolled to the bottom)', await R('var th=ph.querySelector(".gd-thread");th.scrollHeight-th.clientHeight-th.scrollTop<2'));
-  await R('P.lang="pt";AG.mock={calls:[{name:"show_links",args:{items:[{target_id:"b:b_ba"}]}}],text:"Veja [src:b:b_ba]."};ask("Antes?")'); await W(400);
+  await R('P.profile.lang="pt";AG.mock={calls:[{name:"show_links",args:{items:[{target_id:"b:b_ba"}]}}],text:"Veja [src:b:b_ba]."};ask("Antes?")'); await W(400);
   ok('...in Portuguese, the cards and the source line name the blocks in Portuguese', await R('var a=ph.querySelectorAll(".gd-thread .aglink"),b=ph.querySelectorAll(".gd-thread .agsrc");/Antes e depois/.test(a[a.length-1].textContent)&&/Fonte: Antes e depois/.test(b[b.length-1].textContent)'));
-  await R('P.lang="en"');
+  await R('P.profile.lang="en"');
   // 4. Suggest: offered as a button, done only on a tap
   await R('AG.mock={calls:[{name:"open_feature",args:{kind:"gallery"}}],text:"I can open the gallery."};ask("Pictures?")'); await W(400);
   const s1 = await R('[scr.querySelector(\'[data-ref="b:b_gal"]\').classList.contains("gfocus"),(ph.querySelector(".gd-thread .agchip")||{}).textContent||"",fmt(TXT("ag_chip_open"),L(T("the gallery","a galeria")))]');
@@ -96,7 +96,7 @@ const url = labUrl('#probe');
   await R('window.fetch=window.__of;stopTour()');
   // 13. the Editor: the panel, its nine parts, the tools with their policies, the words; keys never shown
   await R('renderEditor()');
-  const e1 = await R('var a=ed.querySelector(\'[data-fo="s7ask"]\'),k=ed.querySelector(\'[data-fo="gt:know"]\'),f=ed.querySelector(\'[data-fo="s7agent"]\'),has=function(id,ls){return ls.filter(function(l){return!rowEl(ed,id,l)})};[!!a&&!!k&&!!f&&a.nextElementSibling===k&&k.nextElementSibling===f,f&&has("s7ask",["Answers from","Spoken answer","The answers\' voice","Link cards","Trace under each answer"]).concat(has("gt:know",["App context","Photo of the view","Library","General knowledge","Targets","Actions in the app"]),has("s7agent",["Guide mode","Model","Claude tier (published)","Cost","Text and voice","Test the key","Model steps","Timeout","Questions a session"])).concat(f.querySelector(".agcon")?[]:["the test console"]),k&&k.querySelectorAll(".agtools tbody tr").length,(TXO.s7agent||[]).length,ed.innerHTML.indexOf("TESTKEY")<0&&ed.innerHTML.indexOf("TESTANT")<0,/from keys\\.local\\.js/.test(ed.textContent)]');
+  const e1 = await R('var a=ed.querySelector(\'[data-fo="s7ask"]\'),k=ed.querySelector(\'[data-fo="gt:know"]\'),f=ed.querySelector(\'[data-fo="s7agent"]\'),has=function(id,ls){return ls.filter(function(l){return!rowEl(ed,id,l)})};[!!a&&!!k&&!!f&&a.nextElementSibling===k&&k.nextElementSibling===f,f&&has("s7ask",["Answers from","The answers\' voice","Link cards","Trace under each answer"]).concat(has("gt:know",["App context","Photo of the view","Library","General knowledge","Targets","Actions in the app"]),has("s7agent",["Guide mode","Model","Claude tier (published)","Cost","Text and voice","Test the key","Model steps","Timeout","Questions a session"])).concat(f.querySelector(".agcon")?[]:["the test console"]),k&&k.querySelectorAll(".agtools tbody tr").length,(TXO.s7agent||[]).length,ed.innerHTML.indexOf("TESTKEY")<0&&ed.innerHTML.indexOf("TESTANT")<0,/from keys\\.local\\.js/.test(ed.textContent)]');
   ok('Editor: 5 · Ask Azu in three parts (round 14): What the visitor sees, Knowledge, The engine (with the test console), each with its rows', e1[0] && e1[1] && e1[1].length === 0, e1);
   ok('...the nine tools (guidance round 9: show_how), each with its policy; its eleven words', e1[2] === 9 && e1[3] === 11, e1);
   ok('...the keys: where they came from, never the key itself', e1[4] && e1[5], e1);

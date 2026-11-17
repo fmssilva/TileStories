@@ -22,7 +22,7 @@ function stateShow(kind,ms){stateHide();var look=D.card.states[kind],el=document
   else if(kind==="empty")h='<div class="st-mid">'+(look==="mascot"?stMascot("tilt"):sicon("visit",30))+'<b>'+TXH("state_empty_title")+'</b><span>'+TXH("state_empty_line")+'</span><button type="button" class="st-btn" data-stclose="1">'+TXH("state_empty_action")+'</button></div>';
   else if(kind==="offline")h=look==="banner"?'<div class="st-banner"><span><b>'+TXH("state_offline_title")+'</b> · '+TXH("state_offline_line")+'</span><button type="button" data-stclose="1">'+TXH("state_retry")+'</button></div>':
       '<div class="st-mid">'+stMascot("tilt")+'<b>'+TXH("state_offline_title")+'</b><span>'+TXH("state_offline_line")+'</span><button type="button" class="st-btn" data-stclose="1">'+TXH("state_retry")+'</button></div>';
-  else if(kind==="done")h=look==="button"?'<button type="button" class="st-morph"><span class="a">'+(P.lang==="pt"?"Guardar resposta":"Save my answer")+'</span><span class="b">✓ '+TXH("state_done")+'</span></button>':
+  else if(kind==="done")h=look==="button"?'<button type="button" class="st-morph"><span class="a">'+TXH("state_save_answer")+'</span><span class="b">✓ '+TXH("state_done")+'</span></button>':
       look==="toast"?'<div class="st-toast">✓ '+TXH("state_done")+'</div>':'<div class="st-bubble">'+stMascot("hop")+'<span>'+TXH("state_done")+'!</span></div>';
   el.innerHTML=h;ph.appendChild(el);
   if(kind==="loading"&&look!=="scan"||kind==="empty"||kind==="offline"&&look==="mascot")stSheetBox(el);

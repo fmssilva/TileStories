@@ -17,9 +17,11 @@ function stwTab(tab){ui.tab=tab;renderEditor();var base=stateJson();noDraw=true;
   return{tab:tab,base:base,acts:acts}}
 /* the phone before a field is worked: every field of a tab starts from the same state (its base, in the field's language), so its signature is
    drawn once per language and kept, after two fields in a row drew it the same (a tab whose signature ever differs draws it every time) */
-function stwBefore(T){var l=P.lang,c=T.sig||(T.sig={}),x=c[l];if(T.noCache)return modelSig();if(x&&x.n>=2)return x.s;var s=modelSig();
+function stwBefore(T){var l=langNow().lang,c=T.sig||(T.sig={}),x=c[l];if(T.noCache)return modelSig();if(x&&x.n>=2)return x.s;var s=modelSig();
   if(!x)c[l]={s:s,n:1};else if(x.s===s)x.n++;else{T.noCache=true;G.stwNoCache=(G.stwNoCache||0)+1}return s}
-function stwAct(T,a,res){var tab=T.tab;stateRestore(T.base);if(a.lang)P.lang=a.lang;var before=stwBefore(T),state=stateJson(),lab=a.key;
+/* a field of one language is worked with the phone in that language for the moment (withLang: nothing emitted, put back after) */
+function stwAct(T,a,res){stateRestore(T.base);withLang(a.lang||null,function(){stwActIn(T,a,res)})}
+function stwActIn(T,a,res){var tab=T.tab,before=stwBefore(T),state=stateJson(),lab=a.key;
   try{if(a.kind==="click")a.el.click();else{a.el.value=a.v;a.el.dispatchEvent(new Event("input",{bubbles:true}))}}catch(err){res.push({tab:tab,key:a.key,v:a.v,label:lab,result:"ERROR "+err.message});return}
   var changed=modelSig()!==before,stateChanged=stateJson()!==state,k=a.tx,r;
   if(changed)r="changes the phone";else if(!stateChanged)r="NOT WIRED (state unchanged)";

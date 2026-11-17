@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.lang="en";D.guide.panel="classic";renderAll(false)');
+  await R('D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";D.guide.panel="classic";renderAll(false)');
   // the voice: the browser has not loaded its voices yet (the first getVoices() is empty); the first step still speaks
   // the browser's voices arrive 700 ms after the tap (as on a fresh page, where the first getVoices() is empty)
   await R('window.__vAt=Infinity;var g0=speechSynthesis.getVoices.bind(speechSynthesis);speechSynthesis.getVoices=function(){return performance.now()<window.__vAt?[]:g0()};VOICES=[]');
@@ -19,12 +19,12 @@ const url = labUrl('#probe');
   ok('voices that arrive after the tap: the first step still speaks (it waited), not captions only', first[0] && !first[1] && first[2] === false, first);
   await R('stopTour()');
   // no voice for the language: captions only, said in the captions, and the words still light up
-  await R('P.lang="pt";VOICES=VOICES.filter(function(v){return !/^pt/.test(v.lang)});startTour()'); await p.waitForTimeout(2200);
+  await R('P.profile.lang="pt";VOICES=VOICES.filter(function(v){return !/^pt/.test(v.lang)});startTour()'); await p.waitForTimeout(2200);
   ok('no voice for the language: the captions say so', await R('var n=ph.querySelector(".gnovoice");!!n&&!n.hidden&&n.textContent.indexOf("legendas")>0'));
   // round 21: one highlighter (guide/highlight.js, hlGlide) lights every place: the word said has .hl-on, the words said .hl-said, the
   // words to come .hl-un, each word's tail strength is --t, and a soft shape (.hl-quad) glides behind the word said (its ease in box._hl.e)
   ok('...and the words still light up', await R('[].some.call(ph.querySelectorAll(".gcap :is(.gw,.tw)"),function(w){return w.classList.contains("hl-on")||w.classList.contains("hl-said")})'));
-  await R('stopTour();P.lang="en"');
+  await R('stopTour();P.profile.lang="en"');
   // the highlight: a read step, muted (a tick per word, ~353 ms), so the timing is known
   const ri = await R('D.tour.guideSteps.findIndex(function(s){return s.act==="read"})');
   const run = async (mode, extra, wait) => { await R(`P.guide.mute=true;D.guide.hl="${mode}";${extra || ''};startTour();G.i=${ri};runStep()`); await p.waitForTimeout(wait || 2600); };

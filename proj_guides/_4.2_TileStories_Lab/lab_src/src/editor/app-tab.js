@@ -1,5 +1,5 @@
 /* The App tab (merge P1b; W's App tab, whose other sections come with W's screens in P4): Profiles (the audiences, the times and Who's
-   exploring: D.app, core/profile.js), and the wall's picks of the theme
+   exploring: D.app, core/profile.js), Settings (what the visitor may change: D.app.settings, merge P2.3a), and the wall's picks of the theme
    (D.wall.theme over D.theme, core/theme.js). Look and mode: the wall's Default Mode, its accent (swatches: a closed list, each
    measured), its look. Depth and motion: the knobs a look also picks (roundness, density, glass, motion level). Free colours:
    developer-only rows over the table's own values (LAB ONLY: in the app a wall picks options, never a colour), each with its live
@@ -84,8 +84,24 @@ function edApp(){var h=note("The app's look: the theme Unity holds (Theme.defaul
     appAccentRow()+appKnobRow("look","Look"),1);
   h+=fo("ap:depth",'<span class="acct">Depth and motion</span> <span class="sub">· corners, spacing, glass, motion</span>',["new","NEW"],
     appKnobRow("roundness","Roundness")+appKnobRow("density","Density")+appKnobRow("glass","Glass")+appKnobRow("motion","Motion level"),1);
+  h+=fo("ap:set",'<span class="acct">Settings</span> <span class="sub">· what the visitor may change: the language, the guide\'s voice, speed, captions, music, the mascot</span>',["new","NEW"],appSettingsRows,1);
   h+=fo("ap:free",'<span class="acct">Free colours</span> <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
   return h}
+
+/* ----- Settings (W's App › Settings and You; merge plan §5 calls 4 and 12): which choices the visitor's Settings offers. The visitor's
+   own picks are P (P.profile.lang, P.guide), never D; a choice not offered keeps the author's (Guide › Voice and guide). P4 adds W's other
+   Settings sections to this foldout ----- */
+var APP_SET_ROWS=[["language","The visitor may change the language","Settings › Language: one button per language of the wall (shown with 2 or more). Off: the language the wall opens in (Languages & Terms › Opens in) stays.",".vlang"],
+  ["guide.voice","The voice","Settings › The guide: the voices offered to visitors (each covering every line in every language: Guide › Voice and guide › Offered to visitors) and the phone's voice. Off: the author's voice (Guide › Voice and guide › The voice).",".vvoice"],
+  ["guide.speed","Speed","Settings › The guide: the speeds of the author's list (Voice and guide › Speeds), the panel's chip the same list. Off: the author's speed; the chip stays (Guide › The tour › Guide panel › Speed button).",".vspeed"],
+  ["guide.captions","Captions","Settings › The guide: captions on or off (the panel's CC button writes the same choice). Off: the author's (Voice and guide › Captions).",".vcc"],
+  ["guide.music","Music","Settings › The guide › Music: Off and each track's feeling, and a volume; the author's track is the default. Off: the author's music only.",".vmusic"],
+  ["guide.mascot","The mascot","Settings › The guide: the mascot on screen or not (the ✦ alone, the bubbles signed with it). Off by default: the author's (1 · The mascot › Look › Character).",".vmascot"]];
+function appSettingsRows(){return note("What the visitor's Settings offers. Reduce Motion and the text size are always offered (accessibility is never hidden).")+
+  APP_SET_ROWS.map(function(r){return row(r[1],pseg("D.app.settings."+r[0],["true","false"],["On","Off"]),r[2])}).join("")}
+// a row's demo: the visitor's Settings opened at its group
+rowDemos(function(key){var r=APP_SET_ROWS.filter(function(x){return key==="D.app.settings."+x[0]})[0];if(!r)return;
+  return{wait:0,act:function(){setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(r[3]);if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-60)},ring:r[3]+"|.vguide|.vset"}});
 
 /* the developer-only colours: typing or picking writes the table in the bar's look and mode (one Undo step per edit), the badge follows */
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.tscol)return;var f=APP_FREE.filter(function(x){return x[0]===t.dataset.tscol})[0],c=themeRgba(t.value.trim());if(!f||!c)return;

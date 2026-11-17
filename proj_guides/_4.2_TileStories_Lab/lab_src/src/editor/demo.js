@@ -59,7 +59,7 @@ document.addEventListener("click",function(e){if(noDraw||!ed.contains(e.target))
   var lb=e.target.closest(".row > label.rd");if(lb){var r=rowKey(lb.parentNode);if(r){setCtx(lb.parentNode);showRowDemo(r)}}},true);
 document.addEventListener("change",function(e){if(noDraw||LAB.rowDemo===false||!ed.contains(e.target))return;var t=e.target,k=t.dataset&&(t.dataset.sel||t.dataset.num);if(!k)return;k=k.replace(/^@/,"");if(rowDemoOf(k))rowDemoSoon(k)},true);
 /* 0 · Preview & Test > Show each row's demo: Off keeps the phone as it is when a value changes (the label's ▸ still shows it) */
-on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;addRows(d,"s0",row("Show each row's demo",seg("ui.rowDemo",["true","false"],["On","Off"],String(LAB.rowDemo!==false)),"On: a change to a row shows that row's own demo on the phone (its view, its state, an action, the part ringed). Off: the phone stays as it is; a press on a row's label (▸) still shows its demo.",true),"Preview language");return d.innerHTML});
+on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;addRows(d,"s0",row("Show each row's demo",seg("ui.rowDemo",["true","false"],["On","Off"],String(LAB.rowDemo!==false)),"On: a change to a row shows that row's own demo on the phone (its view, its state, an action, the part ringed). Off: the phone stays as it is; a press on a row's label (▸) still shows its demo.",true));return d.innerHTML});
 on("setOpt.answer",function(key,v){if(key==="ui.rowDemo"){LAB.rowDemo=v==="true";renderEditor();return true}});
 /* a row with a demo has a pressable label */
 on("renderEditor.after",function(){ed.querySelectorAll(".row > label").forEach(function(lb){var k=rowKey(lb.parentNode);if(k&&rowDemoOf(k)){lb.classList.add("rd");lb.title="Show it on the phone"}})});
@@ -76,8 +76,7 @@ var ROW_DEMO_EXEMPT={
   "D.card.cardCfg.resume":"Reopening an audio or a story where the visitor left: the Lab keeps no playback position to show.",
   "D.card.cardCfg.keepAudio":"The mini player on the wall after the card closes: the Lab's audio block plays nothing, so there is no player to keep.",
   "D.card.ctl.bar.hide":"Hide while scrolling: the Lab's Navigation Bar does not slide away yet (a behaviour still to build).",
-  "D.wall.langs.opensIn":"The language at a first open on a visitor's phone: the Lab's phone always shows the Editor's preview language.",
-  "D.wall.langs.fallback":"Every word of the Lab's card has both languages, so no word ever falls back: nothing changes on the phone."};
+  "D.wall.langs.fallback":"Every word of the Lab's card has English and Portuguese, so no word falls back: a language added with its words empty shows the fallback's (Ready for visitors counts them)."};
 function rowExempt(k){return ROW_DEMO_EXEMPT.hasOwnProperty(String(k||"").replace(/^@/,""))}
 /* the rows without a demo in the tab drawn now: in the foldouts named (ids), or in the whole tab */
 function rowsWithoutDemo(ids){var out=[],seen={},rows=ids?[].concat.apply([],ids.map(function(id){return[].slice.call(ed.querySelectorAll('[data-fo="'+id+'"] .row'))})):[].slice.call(ed.querySelectorAll(".row"));

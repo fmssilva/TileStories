@@ -34,7 +34,7 @@ const url = labUrl('#probe');
       'var _vc=voiceCoverage;voiceCoverage=function(id){var c=_vc(id);c.composed=[];return c};""');
     console.log('MUTATION: the offer ignores the coverage, the registry forgets owners, the result\'s sentences said as one');
   }
-  await R('if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.lang="en";D.guide.voice.set=VOICE_DEFAULT;pointOpen("painting");goScreen("card",{stop:"full",reset:true});renderAll(false);""');
+  await R('if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.lang="en";D.guide.voice.set=VOICE_DEFAULT;pointOpen("painting");goScreen("card",{stop:"full",reset:true});renderAll(false);""');
 
   // ---------- [offer] ----------
   const off = await R('voicesOffered().map(function(id){if(id==="device")return[id,1,1];var c=voiceCoverage(id);return[id,c.have,c.all]})');

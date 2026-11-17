@@ -30,7 +30,7 @@ const url = labUrl('#probe');
       'var st=document.createElement("style");st.textContent=".hero .hact.hs-row{padding-right:0!important}.hero .hact.hs-row .gstart{white-space:nowrap!important}";document.head.appendChild(st);""');
     console.log('MUTATION: the bar writes P.vis, Settings\' Family is lost, Forget keeps the profile, the hero\'s button on one line with no room');
   }
-  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.lang="en";' +
+  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";Object.assign(D.wall.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});applyTokens();' +
     'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
@@ -54,7 +54,7 @@ const url = labUrl('#probe');
   const red0 = await R('ph.classList.contains("reduce")'); await tap('#pbar [data-pf="motion|reduced"]'); const red1 = await R('ph.classList.contains("reduce")');
   ok('[bar] Motion › Reduced: P.profile.motion and the phone still (its reduce class); Phone: moving again', !red0 && red1 && (await R('P.profile.motion')) === 'reduced');
   await tap('#pbar [data-pf="lang|pt"]');
-  ok('[bar] Language › PT: P.lang, the card in Portuguese', (await R('P.lang')) === 'pt' && /Paço|Ribeira/.test(await R('ph.querySelector(".hero").textContent')));
+  ok('[bar] Language › PT: langNow().lang, the card in Portuguese', (await R('langNow().lang')) === 'pt' && /Paço|Ribeira/.test(await R('ph.querySelector(".hero").textContent')));
   await tap('#pbar [data-pf="lang|en"]');
   await tap('#pbar [data-pf="audience|expert"]');
   const lock = await R('JSON.stringify([].map.call(document.querySelectorAll(\'#pbar [data-pgrp="time"] button\'),function(b){return b.dataset.pf+(b.disabled?":off":"")+(b.getAttribute("aria-pressed")==="true"?":on":"")}).concat([(document.querySelector(\'#pbar [data-pgrp="time"] .plock\')||{}).textContent]))');

@@ -2,7 +2,7 @@
 /* ----- pages: every kind with a page; page chips; the picture viewer; the video player ----- */
 ui.pageKind="Timeline";ui.viewerAt=0;
 function pageChips(kind){if(!D.card.ctl.pageChips)return "";var sid=secOfKind(kind),sib=D.poi.card.concat(LAB.demoCard).filter(function(b,i,a){return secOfKind(b.kind)===sid&&a.findIndex(function(x){return x.kind===b.kind})===i});
-  return '<div class="pchips">'+sib.map(function(b){return'<button type="button" data-go="'+(b.kind==="Story"?"story":b.kind==="Gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'" aria-pressed="'+(b.kind===kind)+'">'+sicon(secById(sid).icon,13)+esc(b.kind)+'</button>'}).join("")+'</div>'}
+  return '<div class="pchips">'+sib.map(function(b){return'<button type="button" data-go="'+(b.kind==="Story"?"story":b.kind==="Gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'" aria-pressed="'+(b.kind===kind)+'">'+sicon(secById(sid).icon,13)+esc(kindName(b.kind))+'</button>'}).join("")+'</div>'}
 function kpageBody(k){var o=function(key){return kopt(k,key)};
   if(k==="Timeline")return '<div class="tl">'+[["c. 1500","The court moves to the river"],["1580s","The Torreão rises"],["1755","Earthquake, fire and tsunami"],["1758","The Pombaline plan"]].map(function(e){return'<div><b>'+e[0]+'</b><span>'+e[1]+'</span></div>'}).join("")+(o("now")==="true"?'<div><b>'+TXH("timeline_now")+'</b><span>The Praça do Comércio</span></div>':"")+'</div>';
   if(k==="Dialogue")return KPREV.Dialogue(D.poi.card.filter(function(b){return b.kind==="Dialogue"})[0]||{kind:"Dialogue"})+'<div class="dlg"><p class="them">'+esc(L(T("It rises at the corner, over the water.","Ergue-se no canto, sobre a água.")))+'</p></div><div class="dopts"><button type="button">'+TXH("dialogue_again")+'</button></div>';

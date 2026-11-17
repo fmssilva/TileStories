@@ -45,7 +45,7 @@ var PIC_CAPS={g1:T("A painting of the square with the palace and its corner towe
 var KWORDS={
  "Quick Facts":{facts:[[UI.home,UI.homev],[UI.lost,UI.lostv]],cat:T("Royal palace","Palácio real")},
  "Inline":{text:T("The palace had its own opera house, opened in March 1755.","O palácio tinha a sua própria ópera, inaugurada em março de 1755."),back:T("It stood for only seven months.","Durou apenas sete meses.")},
- "Knowledge Check":{q:T("Which king moved the court to the river?","Que rei mudou a corte para o rio?"),choices:["Manuel I","Philip I","José I"],ok:0},
+ "Knowledge Check":{q:T("Which king moved the court to the river?","Que rei mudou a corte para o rio?"),choices:[T("Manuel I","D. Manuel I"),T("Philip I","Filipe I"),T("José I","D. José I")],ok:0},
  "Practical Info":{rows:[[T("Where","Onde"),T("Praça do Comércio","Praça do Comércio")],[T("Today","Hoje"),T("An open square, always","Praça aberta, sempre")],[T("Metro","Metro"),T("Terreiro do Paço","Terreiro do Paço")]]},
  "Timeline":{events:[["c. 1500",T("The court moves to the river","A corte muda-se para o rio"),"g3"],["1580s",T("The Torreão rises","Ergue-se o Torreão"),"before"],["1755",T("Earthquake, fire and tsunami","Terramoto, incêndio e maremoto"),"g1"]],now:T("The Praça do Comércio","A Praça do Comércio")},
  "Gallery":{cap:T("The square through three centuries.","A praça ao longo de três séculos."),n:4},

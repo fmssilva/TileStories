@@ -4,5 +4,8 @@
  "redeclared": 0,
  "defaults": 0,
  "sRefs": 0,
- "screenWrites": 0
+ "langRefs": 0,
+ "langCompares": 0,
+ "screenWrites": 0,
+ "widgets": 0
 }

@@ -48,7 +48,7 @@ const url = labUrl('#probe');
   }
   /* the state every check starts from: a 390 x 844 phone, the device voice muted (its words go on by time, 353 ms a word), quiet guidance */
   const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");if(G.ga.card)gaCardLeave();G.te.open=false;
-    D.card.hints.on=false;LAB.previewBar=false;P.lang="${(o && o.lang) || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="${(!!(o && o.dark)) ? 'dark' : 'phone'}";D.wall.theme.mode="${o && o.dark ? 'dark' : 'light'}";
+    D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="${(o && o.lang) || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="${(!!(o && o.dark)) ? 'dark' : 'phone'}";D.wall.theme.mode="${o && o.dark ? 'dark' : 'light'}";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pause";D.guide.captions=true;D.guide.pWords="prompter";D.guide.look="ink";D.guide.voice.speed=1;P.guide.speed=null;
     D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.guide.mascot=true;D.guide.hl="comet";D.guide.trail=6;D.guide.glide=true;D.guide.highlight=true;
     D.guide.tourWords="${(o && o.words) || 'tele'}";D.guide.teleH=184;D.guide.darkPanels="${(o && o.skin) === 'dark' ? 'dark' : 'aurora'}";D.guide.bubbleOut="beside";D.guide.ask="search";sampleFn=null;D.guide.voice.answers.spoken=false;
@@ -183,7 +183,7 @@ const url = labUrl('#probe');
   const qa = {};
   for (const lang of ['en', 'pt']) {
     const up = await QZ(lang);
-    qa[lang] = JSON.parse(await R(`(function(){var g=gaGuarded(),k=gaKeys(g),right=g.opts[g.ok],en=P.lang==="en",other=en?"Who lived here?":"Quem viveu aqui?",about=g.q;
+    qa[lang] = JSON.parse(await R(`(function(){var g=gaGuarded(),k=gaKeys(g),right=g.opts[g.ok],en=langNow().lang==="en",other=en?"Who lived here?":"Quem viveu aqui?",about=g.q;
       var safe=en?"Kings and queens held court here, by the Tagus.":"Reis e rainhas tiveram aqui a sua corte, junto ao Tejo.",bad=(en?"It was ":"Foi ")+right+".";
       var a1=pipe("answer.text",bad+" "+safe,other),a2=pipe("answer.text",bad,other),a3=pipe("answer.text",bad,about),a4=pipe("answer.text",safe,other);
       return JSON.stringify({q:g.q,right:right,a1:a1,a2:a2,a3:a3,a4:a4,spoil:TXT("ga_spoil"),more:TXT("ga_spoil_more"),hint:gaWhereLine(g)})})()`));

@@ -1,45 +1,57 @@
-/* The voice service's Editor rows (Guide › 1 · The mascot › Voice, and Ask the mascot › Outputs): the device voice per language,
-   Speaking now, the answers' voice and its model, the Coverage (each set's lines, the missing ones with their owner, the composed
-   lines with how each speaks). The service is services/voice.js; P2.3 gathers the rest of the voice's rows here (the Guide tab ›
-   Voice and guide). */
-/* the device voice for the language (D.guide.voice.device), in Guide › 1 · The mascot › Voice */
-on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var vs=voicesFor(P.lang),key="D.guide.voice.device."+P.lang;
-  addRows(d,"s7voice",row("Voice in this browser",psel(key,[["","Best available"]].concat(vs.map(function(v){return[v.name,v.name+(v.localService?"":" · online")]}))),
-    "The prototype speaks with this browser's voices (in Edge, the Natural voices are online and sound best). The app speaks with recorded files or the phone's voice. "+(vs.length?vs.length+" voice(s) for this language here.":"No voice for this language in this browser: captions only.")));
-  return d.innerHTML});
-rowDemos({"mp:saynow":{tour:"g1",ring:".gdock|.gcap"},"D.guide.voice.device.en":{tour:"g1",ring:".gbubble|.gdock"},"D.guide.voice.device.pt":{tour:"g1",ring:".gbubble|.gdock"}});
-/* Speaking now, under Voice: the source of the line being said and why, as it starts */
-on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  addRows(d,"s7voice",row("Speaking now",'<span class="uses saynow">'+esc(voiceNowText())+'</span>'+mpPlay("saynow"),"The voice of the line being said, as it starts: Recorded (the set's file), Live (the voice's live provider, with its key on this page; never in the published Lab) or the phone's voice, and why when one stands in for another. A line tries them in that order; an answer tries the live voice first; the phone's voice, when it is the voice chosen, speaks everything."),"Speed");
-  return d.innerHTML});
+/* The Guide tab › 1 · The mascot › Voice and guide (merge P2.3a, VOICE_MAP.md §5.3, merge plan §5 call 4): every author's setting of
+   the guide's voice (D.guide.voice, the guide-config asset: GuideConfig.voice; the service is services/voice.js) in one foldout made
+   here, s7vg, each row with its demo and one Undo step: The voice and the sets offered to visitors, Coverage, Speaking now, the speeds,
+   A line with no recording, the device voice per language (developer-only), the answers (spoken, their live voice, its model). The Guide
+   tab (editor/guide-tab.js's GUIDE_PLAN) puts the tour's music (guide/tour.js) and Captions beside them. What a visitor may change is
+   App › Settings (editor/app-tab.js); the visitor's own choices, Settings › The guide (world/guide-button.js). */
+on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var s7=innerOf(d,"s7");if(!s7)return d.innerHTML;
+  s7.insertAdjacentHTML("beforeend",fo("s7vg",'Voice and guide <span class="sub">· the voice, its speed, the answers</span>',null,gvRows(),2));return d.innerHTML});
+// The foldout's rows, in the order the Guide tab shows them
+function gvRows(){var V=D.guide.voice,sets=voiceSets(),lang=langNow().lang,vs=voicesFor(lang),live=voicePlan("answer").order.filter(function(s){return s.src==="live"})[0]||{};
+  return row("The voice",sets.length?psel("D.guide.voice.set",sets.map(function(s){return[s.id,voiceSetName(s)+(s.id===VOICE_DEFAULT?" · the default":"")+" · "+voiceOfferWords(s.id)+(s.timings==="estimated"?", word times estimated":"")]}).concat([["device","The phone's voice (every line and answer)"]])):'<span class="uses">None rendered yet</span>',
+      "The mascot's recorded voice: a set rendered at authoring time by voicebench (one provider's voice for each language, each word timed, the mouth's curves), as the app plays it. Ryan · Duarte (Azure) by default, by its name: the voice the Ribeira Palace's tour is told in. Coverage (below) says how many of the guide's lines it has; a line it lacks follows A line with no recording. The phone's voice: no recordings, the phone speaks every line and every answer. Unity: GuideConfig.voice.set, the VoiceSet asset of clips and word times.")+
+    rowCls("rtop","Offered to visitors",'<span class="uses gvoffer">'+esc(gvOfferText())+'</span>'+mpPlay("offer"),"Read only. A set is offered to visitors (Settings › The guide › the voice) only when it covers every line in every language of the wall; ElevenLabs and Gemini stay developer-only, Edge this computer's. The phone's voice is always offered. Whether the visitor may change the voice at all: App › Settings.")+
+    gvCoverageRow()+
+    rowCls("rtop","Speaking now",'<span class="uses saynow">'+esc(voiceNowText())+'</span>'+mpPlay("saynow"),"The voice of the line being said, as it starts: Recorded (the set's file), Live (the voice's live provider, with its key on this page; never in the published Lab) or the phone's voice, and why when one stands in for another. A line tries them in that order; an answer tries the live voice first; the phone's voice, when it is the voice chosen, speaks everything.")+
+    row("Speeds",pseg("D.guide.voice.speeds",["narration","wide","off"],["Narration (0.75× to 1.5×)","Wide (0.5× to 2×)","Off (normal speed only)"]),"The speeds the visitor may pick, one list for the panel's speed chip and Settings › The guide (Unity's AudioSpeedRule presets). Off: normal speed only, and no chip.")+
+    (V.speeds!=="off"?row("Speed",pseg("D.guide.voice.speed",voiceSpeeds().map(String),voiceSpeeds().map(function(v){return v+"×"})),"The voice's speed before the visitor picks one: the chip's first value.",true):"")+
+    row("A line with no recording",pseg("D.guide.voice.noRec",["voice","silent"],["The voice","Silent, the words on screen"]),
+      "A line the chosen voice has no recording of (an edited line, a new one: Coverage lists them). The voice: the live voice when its key is on this page (never in the published Lab), else the phone's voice; Speaking now says which. Silent: no voice, its words on screen at the voice's pace. An answer to a question is always spoken (it can never be recorded). Unity: GuideConfig.voice.noRecording.")+
+    row("Voice in this browser",psel("D.guide.voice.device."+lang,[["","Best available"]].concat(vs.map(function(v){return[v.name,v.name+(v.localService?"":" · online")]})))+" "+labOnlyTag(),
+      "Developer-only: the prototype speaks with this browser's voices (in Edge, the Natural voices are online and sound best), for "+langName(lang)+" ("+langLocale(lang)+"); the app's phone picks its own voice for the language's locale. "+(vs.length?vs.length+" voice(s) for this language here.":"No voice for this language in this browser: captions only."))+
+    row("Spoken answer",pseg("D.guide.voice.answers.spoken",["true","false"],["On","Off"]),"The answers to the visitor's questions read aloud (Ask, Ask about the view), in the voice of the answers below; Off: the answers in words only.")+
+    rowCls("rtop","Voice of the answers",pseg("D.guide.voice.live.provider",["set","azure","eleven","device"],["The voice's own","Azure (live)","ElevenLabs (live)","Device voice"])+'<div class="uses lvstat">'+esc(lvStatusText())+'</div>',
+      "The voice's own (the default): the live voice of The voice's set, in its voices (an Azure set: Azure with its voices; Edge: Azure, the same voices; ElevenLabs: its voice ids; Gemini: Azure's Ryan and Duarte). Azure or ElevenLabs (live): that provider whatever the set. Device voice: no live voice. The live voice speaks the answers first and the lines the set lacks (A line with no recording = The voice); it needs a key on this page (this computer's .secrets/keys.env through keys_local.py). The published Lab and the phone builds hold no key: there the phone's voice speaks, labelled, until the token Worker (after the merge). Speaking now says which voice speaks and why.")+
+    (live.provider==="eleven"?row("ElevenLabs model",pseg("D.guide.voice.live.model",["eleven_flash_v2_5","eleven_multilingual_v2"],["Flash v2.5 (fastest)","Multilingual v2 (richest)"]),"Flash: about 75 ms to the first audio and half the credits; Multilingual v2: the richest voice, slower. Both speak European Portuguese with a pt-PT voice.",true):"")}
+// Each published set: offered to visitors or why not; the phone's voice always
+function gvOfferText(){var s=voiceSets().filter(function(x){return!x.private}).map(function(x){var o=voiceOfferWhy(x);return voiceSetVoices(x.id)+": "+(o.ok?"offered":"not offered ("+o.why+")")});
+  return s.concat(["the phone's voice: always offered"]).join(" · ")+(D.app.settings.guide.voice===false?". App › Settings does not let the visitor change the voice.":".")}
+/* Coverage: "570 of 570 lines recorded in Ryan · Duarte (Azure)", its ▸ on that line, the missing lines (where, owner, language, words),
+   and the composed lines that are live by nature, with how each speaks */
+function gvCoverageRow(){var c=voiceCoverage(""),nr=D.guide.voice.noRec==="silent"?"would be silent (words only)":"would use the live voice, else the phone's";
+  var list=c.miss.length?kFold("vsmiss",c.miss.length+' line'+(c.miss.length===1?"":"s")+' '+nr,'<ul>'+c.miss.map(function(x){return'<li><b>'+esc(x.where)+'</b> · '+x.lang.toUpperCase()+' · '+esc(x.owner)+' · “'+esc(x.text)+'”</li>'}).join("")+'</ul>'):'<div class="uses">Every line has its recording.</div>';
+  var live='<div class="uses vslive">Live, never recorded (made as the visitor plays or asks; the live voice, else the phone\'s, labelled): '+esc(c.composed.map(function(x){return x.where+" ("+x.owner+")"}).join("; "))+'.</div>';
+  return rowCls("rtop","Coverage",'<div class="gvcov"><span class="uses vscov">'+(c.set?c.have+" of "+c.all+" lines recorded in "+esc(voiceSetName(c.set)):"No recorded voice: every line "+nr)+'</span>'+
+      '<span class="atin"><button class="atplay" type="button" data-vsdemo="1" title="Say a line with no recording" aria-label="Say a line with no recording on the phone">&#9656;</button></span></div>'+list+live,
+    "Every line the guide can say for this wall's points, every language of the wall, every audience, each added by the part that says it (services/voice-coverage.js): the tours, their after-words, Tell me more, the recaps, the first introduction, the nudges, the games and their counts, the spoken tips, the tour's end, asking during a game. A line not recorded (a new or edited one) follows A line with no recording; render it with voicebench (node export_script.js, then render.py: only what is missing). Live lines (the answers, a year's distance, the points in view) can never be recorded.")}
+ed.addEventListener("click",function(e){var t=e.target.closest("[data-vsdemo]");if(!t)return;e.stopPropagation();showRowDemo("D.guide.voice.noRec")},true);
 function voiceNowShow(){var e=ed.querySelector(".saynow");if(e)e.textContent=voiceNowText()}
 on("voiceNow",voiceNowShow);on("sayDevice.started",voiceNowShow);
-
-/* ----- Ask the mascot › Outputs: the answers' live voice (D.guide.voice.live) ----- */
+// The live voice's state, for Voice of the answers: the keys here, the live voice now, the last line or answer it said
 function lvStatusText(){var k=voiceKeys(),l=LV.last,live=voicePlan("answer").order.filter(function(s){return s.src==="live"})[0];
   var s="Keys on this page: Azure "+(k.azure?"✓":"none")+", ElevenLabs "+(k.eleven?"✓":"none")+"."+(live?live.ok?" The live voice now: "+LIVE_NAME[live.provider]+", "+live.voice+".":" No live voice now: "+live.why+"; the answers use the phone's voice, and so do the lines the recorded set lacks.":"");
   if(l){var w=l.answer===false?" Last line: ":" Last answer: ";s+=l.err?w+(LIVE_NAME[l.provider]||"the live voice")+" failed ("+l.err+"); the next voice read it.":w+LIVE_NAME[l.provider]+", "+(l.kept?"said again from the kept audio":l.ms+" ms to the audio")+", "+l.shapes+" mouth shapes from "+l.from+"."}
   return s}
 on("lvStatus",function(){var e=ed.querySelector(".lvstat");if(e)e.textContent=lvStatusText()});
-on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  var lab=Array.from(d.querySelectorAll('[data-fo="s7agent"] .row > label')).filter(function(l){return l.firstChild&&l.firstChild.textContent==="Spoken answer"})[0],live=voicePlan("answer").order.filter(function(s){return s.src==="live"})[0]||{};
-  if(lab)lab.parentNode.insertAdjacentHTML("afterend",row("Voice of the answers",pseg("D.guide.voice.live.provider",["set","azure","eleven","device"],["The voice's own","Azure (live)","ElevenLabs (live)","Device voice"])+'<div class="uses lvstat">'+esc(lvStatusText())+'</div>',
-      "The voice's own (the default): the live voice of The voice's set, in its voices (an Azure set: Azure with its voices; Edge: Azure, the same voices; ElevenLabs: its voice ids; Gemini: Azure's Ryan and Duarte). Azure or ElevenLabs (live): that provider whatever the set. Device voice: no live voice. The live voice speaks the answers first and the lines the set lacks (A line with no recording = The voice); it needs a key on this page (this computer's .secrets/keys.env through keys_local.py). The published Lab and the phone builds hold no key: there the phone's voice speaks, labelled, until the token Worker (after the merge). Speaking now says which voice speaks and why.",true)+
-    (live.provider==="eleven"?row("ElevenLabs model",pseg("D.guide.voice.live.model",["eleven_flash_v2_5","eleven_multilingual_v2"],["Flash v2.5 (fastest)","Multilingual v2 (richest)"]),"Flash: about 75 ms to the first audio and half the credits; Multilingual v2: the richest voice, slower. Both speak European Portuguese with a pt-PT voice.",true):""));
-  return d.innerHTML});
-/* each row's demo: a question answered aloud in the conversation (Speaking now says by which voice) */
-rowDemos({"D.guide.voice.live.provider":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[1]))},ringAfter:1400,ring:".gd-thread"},"D.guide.voice.live.model":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[1]))},ringAfter:1400,ring:".gd-thread"}});
-
-/* ----- Coverage, under The voice: "513 of 513 lines recorded in Ryan · Duarte (Azure)", the missing lines (where, owner, language,
-   words) and the composed lines that are live by nature, with how each speaks ----- */
-on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;if(!innerOf(d,"s7voice"))return d.innerHTML;var c=voiceCoverage(""),nr=D.guide.voice.noRec==="silent"?"would be silent (words only)":"would use the live voice, else the phone's";
-  var list=c.miss.length?kFold("vsmiss",c.miss.length+' line'+(c.miss.length===1?"":"s")+' '+nr,'<ul>'+c.miss.map(function(x){return'<li><b>'+esc(x.where)+'</b> · '+x.lang.toUpperCase()+' · '+esc(x.owner)+' · “'+esc(x.text)+'”</li>'}).join("")+'</ul>'):'<div class="uses">Every line has its recording.</div>';
-  var live='<div class="uses vslive">Live, never recorded (made as the visitor plays or asks; the live voice, else the phone\'s, labelled): '+esc(c.composed.map(function(x){return x.where+" ("+x.owner+")"}).join("; "))+'.</div>';
-  addRows(d,"s7voice",row("Coverage",'<span class="uses vscov">'+(c.set?c.have+" of "+c.all+" lines recorded in "+esc(voiceSetName(c.set)):"No recorded voice: every line "+nr)+'</span>'+list+live+
-    '<span class="atin"><button class="atplay" type="button" data-vsdemo="1" title="Say a line with no recording" aria-label="Say a line with no recording on the phone">&#9656;</button></span>',
-    "Every line the guide can say for this wall's points, both languages, every audience, each added by the part that says it (services/voice-coverage.js): the tours, their after-words, Tell me more, the recaps, the first introduction, the nudges, the games and their counts, the spoken tips, the tour's end, asking during a game. A line not recorded (a new or edited one) follows A line with no recording; render it with voicebench (node export_script.js, then render.py: only what is missing). A set is offered to visitors only at 100 % in every language. Live lines (the answers, a year's distance, the points in view) can never be recorded."),"Speaking now");
-  return d.innerHTML});
-ed.addEventListener("click",function(e){var t=e.target.closest("[data-vsdemo]");if(!t)return;e.stopPropagation();showRowDemo("D.guide.voice.noRec")},true);
+/* each row's demo: the guide speaking (The voice, the speeds: the chip), a line with no recording said as the setting says, a question
+   answered aloud (Speaking now says by which voice) */
+var GV_ASK={tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[1]))},ringAfter:1400,ring:".gd-thread"};
+rowDemos({"mp:offer":{wait:0,act:function(){setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vguide");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-60)},ring:".vvoice|.vguide"},
+  "D.guide.voice.set":{tour:"g1",ring:".gbubble|.gdock"},"mp:saynow":{tour:"g1",ring:".gdock|.gcap"},
+  "D.guide.voice.speeds":{tour:"g1",act:function(){P.guide.speed=null;dkTick()},ring:".gd-speed|.gdock"},"D.guide.voice.speed":{tour:"g1",act:function(){P.guide.speed=null;dkTick()},ring:".gd-speed|.gbubble|.gdock|.gcap"},
+  "D.guide.voice.noRec":{tour:true,act:function(){if(!G.on)return;voiceStop();var t=L(T("This line has no recording yet, so you hear what A line with no recording says.","Esta frase ainda não tem gravação, por isso ouve o que diz Uma frase sem gravação."));renderGuide(t);say(t,function(k){markWord(k,null)},function(){})},ring:".gdock|.gcap"},
+  "D.guide.voice.answers.spoken":GV_ASK,"D.guide.voice.live.provider":GV_ASK,"D.guide.voice.live.model":GV_ASK});
+rowDemos(function(key){if(/^D\.guide\.voice\.device\./.test(key))return{tour:"g1",ring:".gbubble|.gdock"}});
 /* the App's Settings (what the visitor may change) and the voice's keys are behaviour for the self-test: their rows change the phone
    through Settings › The guide, its own demo */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.settings\\.|"));

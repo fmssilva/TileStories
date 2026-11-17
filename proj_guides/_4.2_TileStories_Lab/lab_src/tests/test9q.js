@@ -25,7 +25,7 @@ const url = labUrl('#probe');
   // the mutation: every window of Don't say it! stays open (the tap window ignores its end)
   if (process.env.MUTATE) { await R('setInterval(function(){var d=G.gd.ds;if(d)d.wins.forEach(function(w){w.e=1e12})},20)'); console.log('MUTATION: the tap window ignores its end'); }
   // the device voice, muted (its words go on by time); only Fun › On the tour speaks; Ink glass at Mini
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";D.guide.mascot=true;P.profile.audience="explorer";P.profile.time="";P.guide.speed=null;D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;LAB.wall="ribeira";ui.camX=.5;ui.camY=.5;ui.camZoom=1;';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";D.guide.mascot=true;P.profile.audience="explorer";P.profile.time="";P.guide.speed=null;D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;LAB.wall="ribeira";ui.camX=.5;ui.camY=.5;ui.camZoom=1;';
   await R('window.WK=JSON.stringify(D.tour.tourWord);window.FK=JSON.stringify(D.tour.tourFind);window.QK=JSON.stringify(D.tour.tourQ)');
   const only = ids => `["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"].forEach(function(id){D.guidance.items[id].on=${JSON.stringify(ids)}.indexOf(id)>=0});`;
   const fresh = async (ids, x) => { await R(base + 'D.tour.tourWord=JSON.parse(window.WK);D.tour.tourFind=JSON.parse(window.FK);D.tour.tourQ=JSON.parse(window.QK);if(G.on)stopTour();gdBeatClose();gdTailEnd();gdWordOff();G.gd.owed=null;G.gd.plan=null;gdResetVisitor();var st=ph.querySelector(".stv");if(st)stateHide();' + only(ids) + 'ui.view="card";ui.stop="full";renderAll(false);' + (x || '')); };
@@ -140,10 +140,10 @@ const url = labUrl('#probe');
   await fresh(['dontsay'], 'LAB.gdSR=true');
   ok('A screen reader on: Don\'t say it! is not offered (the plan says why)', await R('/screen reader.*not offered/.test(gdPlanNow().why.dontsay)'));
   await fresh(['dontsay']); await R('startTour()'); await W(300); await seam('g2'); await until('G.gd.ds&&G.gd.ds.on&&G.i===3', 20000);
-  await R('P.lang="pt";renderAll(true)'); const lc = await until('!G.gd.ds', 2000);
+  await R('P.profile.lang="pt";renderAll(true)'); const lc = await until('!G.gd.ds', 2000);
   ok('The language changed mid-span: the game ends quietly (“Let\'s play another time.” on the strip, never said)', lc && await R('/Jogamos noutra altura|Let\'s play another time/.test((ph.querySelector(".gdstrip .tl-msg")||{}).textContent||"")'));
   // Portuguese with its own word
-  await fresh(['dontsay'], 'P.lang="pt";renderAll(false)'); await R('startTour()'); await W(300); await seam('g2'); await until('gd12Kind("word")', 8000);
+  await fresh(['dontsay'], 'P.profile.lang="pt";renderAll(false)'); await R('startTour()'); await W(300); await seam('g2'); await until('gd12Kind("word")', 8000);
   ok('Portuguese with its own word: the announce says “palácio”, its card shows it', await R('/não dizer “palácio”/.test(ph.querySelector(".gdbeat .bt-line").textContent)&&ph.querySelector(".gdbeat .bt-word b").textContent==="palácio"'));
   tsec('word edges');
 
@@ -202,7 +202,7 @@ const url = labUrl('#probe');
   const gs = await R('var b=ed.querySelector(".gdwbox");[!!b,b&&b.textContent.indexOf("palace: 2 times in steps 4-5")>=0,b&&b.textContent.indexOf("palácio: 2 times in steps 4-5")>=0,b&&b.querySelectorAll(\'[data-gdwrev]\').length,b&&/the great corner tower/.test(b.textContent)]');
   ok('Specific Marker › Guide script: the word per language with its suggestions (count and span), a Reviewed tick each, the find\'s line', gs[0] && gs[1] && gs[2] && gs[3] === 2 && gs[4], gs);
   await p.locator('[data-gdwrev="pt"][data-v="false"]').first().click(); await W(200);
-  ok('Reviewed unticked (a real click): no game in Portuguese (the plan says why), English still plays', await R('D.tour.tourWord.pt.rev===false&&(function(){var k=P.lang;P.lang="pt";var w=gdPlanNow().why.dontsay;P.lang=k;return/not reviewed/.test(w)})()&&D.tour.tourWord.en.rev===true'));
+  ok('Reviewed unticked (a real click): no game in Portuguese (the plan says why), English still plays', await R('D.tour.tourWord.pt.rev===false&&(function(){var k=langNow().lang;P.profile.lang="pt";var w=gdPlanNow().why.dontsay;P.profile.lang=k;return/not reviewed/.test(w)})()&&D.tour.tourWord.en.rev===true'));
   await p.locator('select[data-sel="@D.tour.tourWord.en.pick"]').first().selectOption({ index: 1 }); await W(300);
   ok('Picking another suggestion (a real select): the word and its span change, and it needs Reviewed again', await R('var w=D.tour.tourWord.en;w.rev===false&&w.src==="suggested"&&(w.w!=="palace"||w.span.join(",")!=="g3,g4")'));
   await R('D.tour.tourWord=JSON.parse(window.WK);ui.tab="guide";renderEditor()');

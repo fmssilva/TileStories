@@ -125,7 +125,7 @@ const url = labUrl('#probe');
   const rv = await R(`var lab=function(r){return r?r.querySelector("label").textContent:null},has=function(r){return!!r&&!!r.querySelector(".help")&&(r.querySelector("label").classList.contains("rd")||!!r.querySelector("[data-agctx]"))},
       w=rowEl(ed,"gt0","Wall (the Lab)"),h=w&&w.previousElementSibling;
     [!!rowEl(ed,"s7focus","When the visitor scrolls"),!rowEl(ed,"s7resume","When the visitor scrolls"),!!w,!rowEl(ed,"s7cam","Wall (the Lab)"),!!h&&/The Lab's wall/.test(h.textContent),!!rowEl(ed,"gt:know","What is sent"),!rowEl(ed,"gt:know",""),
-     ed.querySelector('[data-fo="s7voice"] > summary').textContent.indexOf("Music ·")===0,ed.querySelector('[data-fo="s7hero"] > summary').textContent.indexOf("Start the guide ·")===0,!!rowEl(ed,"s7hero","Start the guide glows"),
+     ed.querySelector('[data-fo="gt:voice"] > summary').textContent.indexOf("Voice and guide ·")===0,ed.querySelector('[data-fo="s7hero"] > summary').textContent.indexOf("Start the guide ·")===0,!!rowEl(ed,"s7hero","Start the guide glows"),
      [rowEl(ed,"s7focus","When the visitor scrolls"),w,rowEl(ed,"gt:know","What is sent"),rowEl(ed,"s7hero","Start the guide glows")].map(has)]`);
   ok('[review] When the visitor scrolls is in 2 · The tour › Focus (no longer in Continue the tour); Wall (the Lab) in 6 · Preview & Test under "The Lab\'s wall" (no longer in Ask about the view)', rv[0] && rv[1] && rv[2] && rv[3] && rv[4], rv.slice(0, 5));
   ok('[review] ...Knowledge\'s unnamed row is What is sent; Narration is Music, Hero button is Start the guide, with Start the guide glows', rv[5] && rv[6] && rv[7] && rv[8] && rv[9], rv.slice(5, 10));

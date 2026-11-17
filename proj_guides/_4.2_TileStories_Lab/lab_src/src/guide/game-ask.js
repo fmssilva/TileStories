@@ -28,12 +28,12 @@ COMP.s7gask=["Guide","Asking during a game"];FOCUS.s7gask=["card",".gdock","full
 G.ga={on:false,lad:{},polled:{},started:{},k:0};
 var GA_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.4" height="13" rx="1.2"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.2"/></svg>';
 /* the block kinds' names when a block has no heading of its own (hint 1 names the place warmly) */
-var GA_KIND={"Quick Facts":T("Quick facts","Factos rápidos"),"Before and After":T("Before and after","Antes e depois"),"Gallery":T("Gallery","Galeria"),"Timeline":T("Timeline","Cronologia"),
-  "Practical Info":T("Practical info","Informações práticas"),"Dialogue":T("Dialogue","Diálogo"),"Inline":T("Fun fact","Curiosidade"),"Story":T("The story","A história"),"Status":T("Status","Estado"),"Video":T("Video","Vídeo")};
+var GA_KIND={"Quick Facts":"ga_kind_facts","Before and After":"ga_kind_ba","Gallery":"ga_kind_gallery","Timeline":"ga_kind_timeline",
+  "Practical Info":"ga_kind_practical","Dialogue":"ga_kind_dialogue","Inline":"ga_kind_inline","Story":"ga_kind_story","Status":"ga_kind_status","Video":"ga_kind_video"};
 
 /* ----- the game on screen now: its kind, its question (words, choices, the right one, why, its own hint), answered or not ----- */
 /* o.any: the card's quiz too before the visitor started it (idle: its hint ladder, no pause, no chip) */
-function gaGame(o){var B=G.gd&&G.gd.bt,l=P.lang||"en",inTour=G.on&&!(G.te&&G.te.askMode)&&!G.ga.card;
+function gaGame(o){var B=G.gd&&G.gd.bt,l=langNow().lang,inTour=G.on&&!(G.te&&G.te.askMode)&&!G.ga.card;
   if(G.on&&B&&B.clk&&!B.away){
     if(B.kind==="finale"&&B.qs&&B.k<B.qs.length){var id=B.qs[B.k],q=D.tour.tourQ[id];if(!q)return null;
       return{kind:"quiz",B:B,label:"the quiz",key:"tq:"+id,step:id,q:L(q.q),opts:(q.a||[]).map(function(a){return L(a)}),ok:+q.ok,why:L(q.why),hint:q.hint&&q.hrev&&q.hrev[l]?String(q.hint[l]||"").trim():"",answered:B.answered!=null,lad:gaLadOf(B,id)}}
@@ -86,11 +86,11 @@ function gaHeadOf(r,l){if(r.kind==="heading"&&r.c&&r.c.text)return wordIn(r.c.te
 function gaUnits(l){var out=[];
   (D.poi.card||[]).forEach(function(b){if(/^(Knowledge Check|Poll)$/.test(b.kind))return;var w=blockSays(b,l)||{},p=[w.title,w.text,w.back,w.cap,w.q];
     (w.facts||[]).concat(w.events||[],w.rows||[]).forEach(function(f){p.push((f||[]).join(" "))});(w.lines||[]).concat(w.caps||[],w.points||[]).forEach(function(x){p.push(x)});
-    var t=p.filter(Boolean).join(" ").trim();if(t)out.push({ref:"b:"+b.id,view:"card",text:t,title:w.title||(GA_KIND[b.kind]?wordIn(GA_KIND[b.kind],l):b.kind)})});
+    var t=p.filter(Boolean).join(" ").trim();if(t)out.push({ref:"b:"+b.id,view:"card",text:t,title:w.title||(GA_KIND[b.kind]?wordIn(D.words.tx[GA_KIND[b.kind]],l):b.kind)})});
   var head=wordIn(DEMO.title,l);(D.poi.story||[]).forEach(function(r){var h=gaHeadOf(r,l);if(h)head=h;var t=gaRowText(r,l);if(t)out.push({ref:"r:"+r.id,view:"story",text:t,title:head})});return out}
-function gaWhere(g,l){l=l||P.lang||"en";if(!g||g.ok==null||g.ok<0||!g.opts[g.ok])return null;var ans=gaToks(g.opts[g.ok]),qt=gaToks(g.q),best=null,bs=0,st=g.step&&byId(ui.fullSteps||D.tour.guideSteps,g.step);
+function gaWhere(g,l){l=l||langNow().lang;if(!g||g.ok==null||g.ok<0||!g.opts[g.ok])return null;var ans=gaToks(g.opts[g.ok]),qt=gaToks(g.q),best=null,bs=0,st=g.step&&byId(ui.fullSteps||D.tour.guideSteps,g.step);
   gaUnits(l).forEach(function(u){var ut=gaToks(u.text),a=ans.filter(function(s){return ut.indexOf(s)>=0}).length;if(!a)return;var sc=3*a+qt.filter(function(s){return ut.indexOf(s)>=0}).length+(st&&st.ref===u.ref?2:0);if(sc>bs){bs=sc;best=u}});
-  if(!best)return null;var title=gaSpoils(best.title,gaKeys(g))||gaToks(best.title).some(function(s){return ans.indexOf(s)>=0})?(best.view==="story"?wordIn(GA_KIND.Story,l):wordIn(GA_KIND[(byId(D.poi.card,best.ref.slice(2))||{}).kind]||"",l)):best.title;
+  if(!best)return null;var title=gaSpoils(best.title,gaKeys(g))||gaToks(best.title).some(function(s){return ans.indexOf(s)>=0})?(best.view==="story"?wordIn(D.words.tx[GA_KIND.Story],l):wordIn(D.words.tx[GA_KIND[(byId(D.poi.card,best.ref.slice(2))||{}).kind]]||"",l)):best.title;
   return{ref:best.ref,view:best.view,title:String(title||"").replace(/[.!?…]+$/,"")}}
 
 /* ----- the ladder: the steps the Editor keeps, one per ask; past the last, the last again ----- */
@@ -101,7 +101,7 @@ function gaWrongOf(g){for(var i=g.opts.length-1;i>=0;i--)if(i!==g.ok&&g.lad.out!
 /* Guess the year's band: the half that holds the answer, its edge a round year (to 100, else 50, else the middle) */
 function gaBand(g){var b=g.lad.band||{from:g.from,to:g.to},mid=(b.from+b.to)/2,r=[100,50,10,1].map(function(u){return Math.round(mid/u)*u}).filter(function(m){return m>b.from&&m<b.to&&m!==g.n})[0];if(r==null)return null;
   return g.n<r?{from:b.from,to:r,word:"before",at:r}:{from:r,to:b.to,word:"after",at:r}}
-function gaStepWords(st,g,l){l=l||P.lang||"en";var w=function(k){return wordIn(D.words.tx[k],l)};
+function gaStepWords(st,g,l){l=l||langNow().lang;var w=function(k){return wordIn(D.words.tx[k],l)};
   if(st===1){if(g.hint)return fmt(w("ga_h1_own"),g.hint);var wh=gaWhere(g,l);return wh?fmt(w("ga_h1_look"),wh.title):""}
   if(st===2){if(g.kind==="guess"){var bd=gaBand(g);return bd?fmt(w(bd.word==="before"?"ga_h2_before":"ga_h2_after"),bd.at):""}var i=gaWrongOf(g);return i>=0?fmt(w("ga_h2_opt"),gaMid(g.opts[i])):""}
   if(st===3)return w("ga_h3");return w("ga_none")}
@@ -124,10 +124,10 @@ function gaPause(g,how){var A=G.ga;if(A.on||!g)return;A.on=true;A.g=g;A.how=how;
 /* the game's clock: the beat's (its timers run on it), Don't say it!'s, Find it on the wall's; the card's own quiz has none */
 function gaClock(){var B=G.gd&&G.gd.bt;if(G.gd&&G.gd.ds&&G.gd.ds.on&&!B)return gdWordClock();if(B&&B.clk)return gdBeatClock(B);return null}
 /* the game goes on: the line from Azu's intro lines › Back to the game on the chip, said, then the clock where it stopped */
-function gaBackLine(poi,lang,k){var ls=atIntroLines("gameback",lang||P.lang).filter(function(x){return x.max<=(+D.guide.atIntroCap||20)});if(!ls.length)return null;
-  var x=ls[(atSeed(poi||svPoi())+atIntroSalt("gameback")+(k||0))%ls.length],t=/\{point\}/.test(x.text)?nameIn(x.text,"{point}",teName(poi||svPoi(),lang||P.lang),lang||P.lang):x.text;return{key:x.key,text:t}}
+function gaBackLine(poi,lang,k){var ls=atIntroLines("gameback",lang||langNow().lang).filter(function(x){return x.max<=(+D.guide.atIntroCap||20)});if(!ls.length)return null;
+  var x=ls[(atSeed(poi||svPoi())+atIntroSalt("gameback")+(k||0))%ls.length],t=/\{point\}/.test(x.text)?nameIn(x.text,"{point}",teName(poi||svPoi(),lang||langNow().lang),lang||langNow().lang):x.text;return{key:x.key,text:t}}
 function gaBack(how){var A=G.ga;if(!A.on||A.leaving)return;var g=A.g;A.leaving=true;gaCancelBack();if(A.away)gaShowBack();
-  gaCloseAsk();var l=gaBackLine(A.poi,P.lang,A.k++);A.line=l;var host=gaHost(g),c=host&&host.querySelector(":scope > .ga-chip");
+  gaCloseAsk();var l=gaBackLine(A.poi,langNow().lang,A.k++);A.line=l;var host=gaHost(g),c=host&&host.querySelector(":scope > .ga-chip");
   if(typeof gdLog==="function")gdLog("event","Ask during a game: back to "+g.label+" ("+(how||"Back to the game")+")");
   if(!l){gaGo();return}if(c){c.classList.add("ga-line");c.innerHTML='<span>'+esc(l.text)+'</span>';c.setAttribute("aria-label",l.text)}
   var done=false,fin=function(){if(done)return;done=true;clearTimeout(A.lineT);gaGo()},n=l.text.split(/\s+/).length;A.lineT=setTimeout(fin,n*60000/(170*(typeof guideSpeed==="function"?guideSpeed():1))+1600);
@@ -183,7 +183,7 @@ ph.addEventListener("pointerdown",function(e){if(G.ga.backT&&!(e.target.closest&
 ph.addEventListener("keydown",function(){if(G.ga.backT)gaCancelBack()},true);
 /* the microphone during the quiz's question: what matches a choice is its answer (the game goes on at once); anything else is a question */
 on("heard.answer",function(q){var A=G.ga;if(!A.on||!q||!String(q).trim()||!D.guide.gaOn)return;var B=G.gd.bt,g=A.g;
-  if(g.kind==="quiz"&&!A.asked&&B&&B.kind==="finale"&&B.answered==null){var qq=gdQuizQ(B,B.k),i=gdQuizMatch(q,qq.a.map(function(a){return L(a)}),P.lang||"en");if(i>=0){gaCloseAsk();gaGo();return}}
+  if(g.kind==="quiz"&&!A.asked&&B&&B.kind==="finale"&&B.answered==null){var qq=gdQuizQ(B,B.k),i=gdQuizMatch(q,qq.a.map(function(a){return L(a)}),langNow().lang);if(i>=0){gaCloseAsk();gaGo();return}}
   G.talk="idle";ask(q);return true});
 
 /* ----- the hint ladder: one step an ask, in the panel as Azu's answer ----- */
@@ -310,12 +310,12 @@ on("answer.text",function(t,q){var g=gaGuarded(),k=g&&gaKeys(g);if(!t||!gaSpoils
 
 /* ----- the Editor: Guide › 3 · Games on the tour › Asking during a game ----- */
 /* the card's own quiz as a game (no screen needed): the Editor's read-backs, the self-test's signature */
-function gaSample(l){var b=(D.poi.card||[]).filter(function(x){return x.kind==="Knowledge Check"})[0];if(!b)return null;var w=kindWords(b),x=function(o){return wordIn(o,l||P.lang)};
+function gaSample(l){var b=(D.poi.card||[]).filter(function(x){return x.kind==="Knowledge Check"})[0];if(!b)return null;var w=kindWords(b),x=function(o){return wordIn(o,l||langNow().lang)};
   return{kind:"kc",bid:b.id,label:"the card's quiz",q:x(w.q),opts:(w.choices||[]).map(x),ok:+w.ok||0,why:"",hint:"",answered:false,lad:{}}}
 var GA_TRY={en:["Which king moved the court?","Which king moved his great ships, soldiers and horses to Belém?","Which king rebuilt the city after the earthquake?","Who built the library?"],pt:["Que rei mudou a corte?","Que rei mudou os seus grandes navios, soldados e cavalos para Belém?","Que rei reconstruiu a cidade depois do terramoto?","Quem construiu a biblioteca?"]};
 function gaLadderNow(l){var g=gaSample(l);if(!g)return[];var o=[];for(var i=0;i<3;i++){var s=gaSteps(g),n=Math.min(g.lad.n||0,Math.max(0,s.length-1)),st=s.length?s[n]:0;o.push(st?gaStepWords(st,g,l):wordIn(D.words.tx.ga_none,l));if(s.length)g.lad.n=n+1;if(st===2){if(g.kind==="guess"){var bd=gaBand(g);if(bd)g.lad.band=bd}else g.lad.out=gaWrongOf(g)}}return o}
-function gaDetectNow(l,level){var g=gaSample(l);return(GA_TRY[l]||GA_TRY.en).map(function(q){return gaAbout(q,g,level).about})}
-function gaEdHtml(){var c=D.guide,l=P.lang||"en",lad=gaLadderNow(l),yn=function(b){return b?"yes":"no"},det=function(lv){return gaDetectNow(l,lv).map(yn).join(" · ")},bl=gaBackLine(svPoi(),l,0),q0=Object.keys(D.tour.tourQ).filter(function(id){return gdQOk(D.tour.tourQ[id],l)})[0]||"g1";
+function gaDetectNow(l,level){var g=gaSample(l);return(GA_TRY[l]||GA_TRY[D.wall.langs.fallback]||[]).map(function(q){return gaAbout(q,g,level).about})}
+function gaEdHtml(){var c=D.guide,l=langNow().lang,lad=gaLadderNow(l),yn=function(b){return b?"yes":"no"},det=function(lv){return gaDetectNow(l,lv).map(yn).join(" · ")},bl=gaBackLine(svPoi(),l,0),q0=Object.keys(D.tour.tourQ).filter(function(id){return gdQOk(D.tour.tourQ[id],l)})[0]||"g1";
   return'<div class="note teone"><b>One rule for every game on screen</b> (the quiz, Guess the year, Don\'t say it!, the breather, Find it on the wall, and the card\'s own quiz and poll outside a tour): Ask opens, the game pauses where it is with a small “'+TXH("ga_paused")+'” chip on it; the mascot answers in the panel; “'+TXH("ga_back")+'” (or by itself) and the game goes on exactly where it stopped. A question about the question itself gets a hint, never the answer.</div>'+
     row("Ask during a game",pseg("D.guide.gaOn",["true","false"],["On","Off"]),"On: Ask opens during a game and the game pauses. Off: the game never pauses; a question during it gets “"+TXT("ga_off")+"” on the game, and the answer comes once it is played.")+
     row("Back by itself",pseg("D.guide.gaBack",["true","false"],["On","Off"]),"On: after the mascot's answer has been said, the game goes on by itself after the delay below (a bar empties on “"+TXT("ga_back")+"”); any tap or a new question cancels it. Off: only the button (or Play) goes back.")+
@@ -324,7 +324,7 @@ function gaEdHtml(){var c=D.guide,l=P.lang||"en",lad=gaLadderNow(l),yn=function(
     row("Where to look",pseg("D.guide.gaH1",["true","false"],["On","Off"]),"Hint 1: the question's own written hint (below, beside each question), else the card's block whose words hold the answer, found with no AI and named by its heading, with a Show me chip that takes the card there while the game stays paused. Now for the card's quiz: “"+(lad[0]||"")+"”")+
     row("One answer out",pseg("D.guide.gaH2",["true","false"],["On","Off"]),"Hint 2: a wrong choice fades (a question with 3 choices; with 2 it would give the answer away, so it is skipped); Guess the year's slider narrows to the half that holds the year. A game with no choices skips it. Now: “"+(lad[1]||"")+"”")+
     row("Tell me, no star",pseg("D.guide.gaH3",["true","false"],["On","Off"]),"Step 3: “"+TXT("ga_h3")+"” with "+TXT("ga_tell")+" (the answer and its why; the question counts as not earned, then the next question) and "+TXT("ga_try")+" (back to the game). With every step Off: “"+TXT("ga_none")+"”")+
-    row("Detection",psel("D.guide.gaStrict",[["loose","Loose"],["normal","Normal"],["strict","Strict"]]),"How a question is known to be about the question on screen, with no AI: its content words shared with the question or its choices (the little words of EN and PT left out). Loose: any word shared (catches the most, and some questions about something else, “Did the king live here?”). Normal: two words, or a choice's word. Strict: as Normal, and half the visitor's words at least (misses a long question that only touches it). Words that ask for the answer itself (answer, hint, clue; resposta, pista, dica) always count. For the card's quiz now: “"+GA_TRY[l==="pt"?"pt":"en"].join("”, “")+"”: "+det(c.gaStrict)+". Loose "+det("loose")+"; Strict "+det("strict")+".")+
+    row("Detection",psel("D.guide.gaStrict",[["loose","Loose"],["normal","Normal"],["strict","Strict"]]),"How a question is known to be about the question on screen, with no AI: its content words shared with the question or its choices (the little words of EN and PT left out). Loose: any word shared (catches the most, and some questions about something else, “Did the king live here?”). Normal: two words, or a choice's word. Strict: as Normal, and half the visitor's words at least (misses a long question that only touches it). Words that ask for the answer itself (answer, hint, clue; resposta, pista, dica) always count. For the card's quiz now: “"+(GA_TRY[l]||GA_TRY[D.wall.langs.fallback]||[]).join("”, “")+"”: "+det(c.gaStrict)+". Loose "+det("loose")+"; Strict "+det("strict")+".")+
     row("Each question's own hint",'<span class="uses">Written beside each quiz question, EN and PT, with Draft with AI and Reviewed (an unreviewed hint never plays; the card\'s words stand in, and the row says so)</span> <button class="ubtn sm gdedited gdpplink" type="button" data-gdscript="q:'+esc(q0)+'" title="Opens Specific Marker › Guide script at a step\'s quiz question">Specific Marker › Guide script &#8250;</button>',"Hint 1 says a question's own hint when it has one, reviewed in the visitor's language (“"+TXT("ga_h1_own").replace("{0}","…")+"”); else the card's block is found from the card's words.")+
     row("Back to the game lines",'<span class="uses">“'+esc(bl?bl.text:"(no line)")+'” and '+Math.max(0,atIntroLines("gameback",l).length-1)+' more, in turn (never twice in a row)</span> <span class="atin"><button class="atplay" type="button" data-gademo="back" title="Play a game paused and back" aria-label="Show the game going on again on the phone">&#9656;</button></span> <button class="ubtn sm" type="button" data-goto="s7auto">Edit: Tour from the card › The mascot\'s intro lines › Back to the game &#8250;</button>',"The mascot's line on the game's chip as it goes on again, spoken: a set of the mascot's intro lines (Back to the game), picked by the point like the others, the next one each time.")+
     '<div class="note">Unity: GuideGameAsk (plain C#, EditMode-tested: the detection, its stop words and threshold, the ladder, the block finder over the card\'s CardStrings); a GameClock every game\'s coroutines wait on (unscaled time summed while not paused); the chip and the Back row UI Toolkit elements (USS, 44 px), the faded choice a USS class (no transition with Reduced Motion); the voice paused at its word time and resumed from it.</div>'}
@@ -335,18 +335,18 @@ on("guidePath.answer",function(o){if(o==="s7gask")return["gd:g:ontour","s7gask"]
 on("edMarker.html",function(h){if(h.indexOf("tqlang")<0)return h;var d=document.createElement("div");d.innerHTML=h;
   d.querySelectorAll(".tqlang").forEach(function(box){var why=box.querySelector('input[data-path$=".why.en"],input[data-path$=".why.pt"]');if(!why)return;var m=/^D\.tour\.tourQ\.([^.]+)\.why\.(\w+)$/.exec(why.dataset.path);if(!m)return;var id=m[1],l=m[2],q=D.tour.tourQ[id];if(!q)return;
     q.hint=q.hint||{};if(q.hint[l]==null)q.hint[l]="";q.hrev=q.hrev||{};var r=why.closest(".row");if(!r)return;
-    r.insertAdjacentHTML("afterend",row("Hint",kField('data-path="D.tour.tourQ.'+id+'.hint.'+l+'" value="'+esc(L1(q.hint,l))+'" placeholder="'+esc(l==="pt"?"Uma pista, sem dar a resposta":"A clue, never the answer")+'"')+
+    r.insertAdjacentHTML("afterend",row("Hint",kField('data-path="D.tour.tourQ.'+id+'.hint.'+l+'" value="'+esc(L1(q.hint,l))+'" placeholder="'+esc(wordFor(T("A clue, never the answer","Uma pista, sem dar a resposta"),l))+'"')+
       '<div class="btnrow">'+(q.hsrc==="ai"?badge("gdwb","AI draft"):"")+'<button class="ubtn sm" type="button" data-gahai="'+id+'|'+l+'">'+(ui.gaBusy===id+"|"+l?"Drafting…":"Draft with AI")+'</button><span class="ovrev">'+onOffKey("data-gahrev",id+"|"+l,!!q.hrev[l],["Reviewed","Not yet"])+' the mascot can say it</span></div>'+
       (String(q.hint[l]||"").trim()&&!q.hrev[l]?'<div class="ovflag" role="note">Not reviewed: hint 1 uses the card\'s words instead.</div>':!String(q.hint[l]||"").trim()?'<div class="uses">None: hint 1 names the card\'s block that holds the answer.</div>':""),
       "Asking during a game › hint 1: what the mascot says when the visitor asks about this question during the quiz (a clue from the step's words, never the answer). Reviewed per language; an unreviewed hint never plays.",true))});return d.innerHTML});
 function gaHintDraft(id,l){var q=D.tour.tourQ[id],st=byId(ui.fullSteps||D.tour.guideSteps,id);if(!q||!st)return;if(typeof sampleFn!=="function"||!sampleFn){ui.tqNote="AI is not available here (it runs inside the published Lab).";renderEditor();return}ui.gaBusy=id+"|"+l;renderEditor();
-  var prompt="Write one short hint (at most 14 words) for this quiz question, for a visitor who heard the text below. Point them to where the answer is or to a clue in the text; never say the answer or rule out a choice. Use ONLY the text. Language: "+(l==="pt"?"European Portuguese (the visitor addressed politely in the third person)":"English")+". Return the hint only.\n\nQUESTION: "+L1(q.q,l)+"\nRIGHT ANSWER (never say it): "+L1((q.a||[])[+q.ok],l)+"\nTEXT: "+stepTextIn(st,l);
+  var prompt="Write one short hint (at most 14 words) for this quiz question, for a visitor who heard the text below. Point them to where the answer is or to a clue in the text; never say the answer or rule out a choice. Use ONLY the text. Language: "+aiLanguage(l)+". Return the hint only.\n\nQUESTION: "+L1(q.q,l)+"\nRIGHT ANSWER (never say it): "+L1((q.a||[])[+q.ok],l)+"\nTEXT: "+stepTextIn(st,l);
   sampleFn(prompt,{modelTier:"quick"}).then(function(r){ui.gaBusy=null;q.hint=q.hint||{};q.hint[l]=String(r&&r.text||"").trim().replace(/^["“]|["”]$/g,"");q.hsrc="ai";q.hrev=q.hrev||{};q.hrev[l]=false;renderEditor()}).catch(function(){ui.gaBusy=null;ui.tqNote="The AI could not answer; try again.";renderEditor()})}
 ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-gahai],[data-gademo]");if(!t)return;e.stopPropagation();if(t.dataset.gahai){var q=t.dataset.gahai.split("|");gaHintDraft(q[0],q[1]);return}if(t.dataset.gademo)gaDemo("back")},true);
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.gahrev)return;e.stopImmediatePropagation();var q=t.dataset.gahrev.split("|"),o=D.tour.tourQ[q[0]];if(o){(o.hrev=o.hrev||{})[q[1]]=t.checked;renderEditor()}},true);
 /* each row's demo: a game started (the quiz on the open point), paused by a question typed in the panel, the answer or the hint, and back */
 var GA_DEMO_Q={en:{about:"Which king moved the court?",other:"Who lived here?",near:"Which king rebuilt the city after the earthquake?"},pt:{about:"Que rei mudou a corte?",other:"Quem viveu aqui?",near:"Que rei reconstruiu a cidade depois do terramoto?"}};
-function gaDemo(key){var l=P.lang==="pt"?"pt":"en",Dt=GA_DEMO_Q[l],c=D.guide,id=null,m=/^D\.tour\.tourQ\.([^.]+)\./.exec(key||"");if(m)id=m[1];
+function gaDemo(key){var l=GA_DEMO_Q[langNow().lang]?langNow().lang:D.wall.langs.fallback,Dt=GA_DEMO_Q[l]||GA_DEMO_Q.en,c=D.guide,id=null,m=/^D\.tour\.tourQ\.([^.]+)\./.exec(key||"");if(m)id=m[1];
   var first=id||"g4",qs=[first].concat(Object.keys(D.tour.tourQ).filter(function(k){return k!==first&&gdQOk(D.tour.tourQ[k],l)}).slice(0,2)),qq=D.tour.tourQ[first],aq=id||/gaH|gaStrict/.test(key)?null:Dt.other,step=/gaH2/.test(key)?2:/gaH3/.test(key)?3:1;
   if(G.ga.on)gaEnd("an Editor demo");gdDemoBeat("quizfinale","Asking during a game · "+(key==="back"?"back to the game":key.replace(/^D\.guide\./,"")),{qs:qs,ms:30000});var my=G.demoSeq,tries=0;
   (function go(){if(G.demoSeq!==my&&key!=="back")return;var B=G.gd.bt;if(!B||B.kind!=="finale"||!ph.querySelector(".gdbeat .bt-choice")){if(tries++<60)setTimeout(go,100);return}
@@ -354,7 +354,7 @@ function gaDemo(key){var l=P.lang==="pt"?"pt":"en",Dt=GA_DEMO_Q[l],c=D.guide,id=
     ui.dockH="peek";renderGuide();setTimeout(function(){if(G.gd.bt===B)ask(q)},350)})()}
 rowDemos(function(key){if(!/^D\.guide\.ga[A-Z]/.test(key)&&!/^D\.tour\.tourQ\.[^.]+\.(hint|hrev)\./.test(key))return;return{tour:true,dock:"mini",wait:0,act:function(){gaDemo(key)},ringAfter:2600,ring:function(){return G.ga.on?".ga-row|.ga-chip|.gdock":".ga-note|.gdbeat|.gdock"}}});
 /* the phone's signature (the self-test): what the visitor gets from these rows, for the open point's quiz */
-on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.ga[A-Z]/))return h;var c=D.guide,l=P.lang||"en";if(!c.gaOn)return h+"#ga:off|"+TXT("ga_off");
+on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.ga[A-Z]/))return h;var c=D.guide,l=langNow().lang;if(!c.gaOn)return h+"#ga:off|"+TXT("ga_off");
   return h+"#ga:"+(c.gaBack?c.gaBackS:0)+"|"+gaLadderNow(l).join("|")+"|"+gaDetectNow(l,c.gaStrict).join(",")});
 /* the voice registry (services/voice-coverage.js): Back to the game at each point (in turn); the ladder's fixed words; Tell me on the quiz,
    on Guess the year and on each card's knowledge check (the answers are fixed per step and per card, so each is listed); a hint made

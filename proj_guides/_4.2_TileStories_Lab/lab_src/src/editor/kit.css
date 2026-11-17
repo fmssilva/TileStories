@@ -11,6 +11,9 @@
 .pbar .pauto{font-size:9px;color:#F2C27A;border:1px solid rgba(242,194,122,.45);border-radius:5px;padding:0 4px}
 .pbar .pauto.plock{color:#AEB6C6;border-color:rgba(174,182,198,.4)}
 /* the scope slot: where a row saves; the look-over-Premium mark: bold, a blue bar, ↺ */
+/* a row whose value runs to several lines keeps its label on the first line */
+.row.rtop{align-items:start}
+#ed .row.rtop > label{align-self:start;padding-top:2px}
 .row label .sct{display:inline-block;margin:2px 0 0 6px;font-size:9.5px;font-weight:600;line-height:1;padding:2px 5px;border-radius:5px;background:rgba(242,194,122,.14);color:#E9C78F;vertical-align:1px;white-space:nowrap}
 .row label .sct.own{background:rgba(60,154,232,.2);color:#BFE0FF;cursor:pointer}
 .row.scoped{position:relative}

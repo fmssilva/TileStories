@@ -9,7 +9,7 @@ M3 = os.path.join(D, '..', '..', 'mascote', '3d')
 
 # the order is the load order: a module may use what an earlier one sets up at load, and the points are joined in this order
 MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', 'src/core/state.js', 'src/core/words.js',
-           'src/core/content.js', 'src/core/util.js', 'src/core/ext.js', 'src/core/undo.js', 'src/core/theme.js', 'src/core/profile.js', 'src/screen/router.js', 'src/editor/components.js', 'src/editor/kit.js', 'src/editor/shell.js',
+           'src/core/content.js', 'src/core/util.js', 'src/core/ext.js', 'src/core/undo.js', 'src/core/theme.js', 'src/core/profile.js', 'src/services/language.js', 'src/screen/router.js', 'src/editor/components.js', 'src/editor/kit.js', 'src/editor/shell.js',
            'src/editor/json.js', 'src/editor/card-tab.js', 'src/editor/demo.js', 'src/editor/global-tab.js',
            'src/editor/selftest-texts.js', 'src/phone/shell.js', 'src/screen/device.js', 'src/card/motion.js', 'src/card/interactions.js',
            'src/card/sections.js', 'src/phone/sheet.js', 'src/phone/feedback.js', 'src/editor/selftest.js',
@@ -19,7 +19,7 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/phone/preview-bar.js', 'src/phone/settings.js', 'src/card/terms.js', 'src/card/controls.js',
            'src/phone/preview-tools.js', 'src/phone/grabber.js', 'src/card/blocks.js', 'src/card/demo-card.js',
            'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/editor/setup-note.js', 'src/card/block-looks.js',
-           'src/editor/marker-tab.js', 'src/card/languages.js', 'src/card/hero.js', 'src/card/story.js', 'src/card/peek.js',
+           'src/editor/marker-tab.js', 'src/card/hero.js', 'src/card/story.js', 'src/card/peek.js',
            'src/phone/redraw.js', 'src/card/chrome-pinned.js', 'src/card/locate.js', 'src/card/hints.js', 'src/card/states.js',
            'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/azu2d.js',
            'src/audiences/audiences.js', 'src/audiences/lenses.js', 'src/guide/person.js', 'src/guide/dock.js',

@@ -35,7 +35,7 @@ const url = labUrl('#probe');
   await R('ui.camX=.9;ui.camZoom=1;camPaint();camLayer()'); await W(150);
   const cat = (await gaps())[2].find(i => i[0] === 'cathedral');
   ok('Lisbon Cathedral rides on the picture too', cat && cat[3] <= 1.5 && cat[1] > 0 && cat[1] < 360, cat);
-  ok('The markers\' names follow the language', await R('P.lang="pt";renderAll(true);var t=ph.querySelector("[data-mk=painting] b").textContent;P.lang="en";renderAll(true);t') === 'O Paço da Ribeira');
+  ok('The markers\' names follow the language', await R('P.profile.lang="pt";renderAll(true);var t=ph.querySelector("[data-mk=painting] b").textContent;P.profile.lang="en";renderAll(true);t') === 'O Paço da Ribeira');
   // 5. the Wall switch on the preview bar
   await R('LAB.previewBar=true;ui.view="demo";ui.stop="closed";renderAll(false)'); await W(200);
   const w0 = await R('ph.querySelector(\'[data-pt="wall"]\').textContent');

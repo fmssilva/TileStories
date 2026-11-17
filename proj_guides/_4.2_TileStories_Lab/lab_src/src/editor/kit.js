@@ -96,11 +96,11 @@ function psel(path,opts){return sel("@"+path,opts,String(getPath(path)))}
 function pslider(path,min,max,step){return slider("@"+path,min,max,step,getPath(path))}
 
 /* ---------- the profile bar (THEME_MAP.md §3-4; W's renderProfileBar): one line above the tabs ----------
-   Look · Mode · Audience · Time · Text · Motion · Language. Each choice is the visitor's (P.profile, the same field Settings and Who's
+   Look · Mode · Audience · Time · Text · Motion · Language (Auto: no pick). Each choice is the visitor's (P.profile, the same field Settings and Who's
    exploring write: setProfile), previews on the phone at once, and scopes the design rows: App › Free colours save into its look and
    mode. The device and camera switches stay on the preview bar over the phone. Lab-only: the Editor's tool, never in Unity. */
 var PBAR_LABEL={look:{auto:"Auto",premium:"Premium",playful:"Playful"},mode:{phone:"Phone",light:"Light",dark:"Dark"},audience:{family:"Family 7-11",explorer:"Explorer",expert:"Expert"},
-  time:{quick:"Quick",classic:"Classic",deep:"Deep"},text:{phone:"Phone",s:"S",m:"M",l:"L",xl:"XL"},motion:{phone:"Phone",reduced:"Reduced"}};
+  time:{quick:"Quick",classic:"Classic",deep:"Deep"},text:{phone:"Phone",s:"S",m:"M",l:"L",xl:"XL"},motion:{phone:"Phone",reduced:"Reduced"},lang:{"":"Auto"}};
 function profileBar(){var r=profileNow(),p=P.profile,looks=["auto"].concat(themeOptions("look").map(function(o){return o.option})),langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code});
   var grp=function(k,label,tip,vals,cur,lock,extra){return '<div class="pgrp" data-pgrp="'+k+'" title="'+esc(tip)+'"><span class="pl">'+label+'</span>'+
       segOf(vals.map(function(v){return{attrs:'data-pf="'+k+'|'+v+'"',label:esc(PBAR_LABEL[k]&&PBAR_LABEL[k][v]||v.toUpperCase()),on:cur===v,off:lock&&cur!==v}}),"pseg")+(extra||"")+'</div>'};
@@ -110,11 +110,11 @@ function profileBar(){var r=profileNow(),p=P.profile,looks=["auto"].concat(theme
     grp("time","Time",r.timeLocked?"Expert forces Deep: Expert content is denser and longer":"The visit's time (empty: the audience's own)",PROFILE_TIMES,r.time,r.timeLocked,r.timeLocked?'<span class="pauto plock">Expert: Deep</span>':"")+
     grp("text","Text","Text size: every text, one step (S 0.9, M 1, L 1.2, XL 1.36); Phone previews as M",PROFILE_TEXTS,p.text)+
     grp("motion","Motion","Reduce Motion: the phone's, or still"+(r.picks.motion==="reduced"?" (the wall's motion level is Reduced: still for every visitor)":""),PROFILE_MOTIONS,p.motion)+
-    (langs.length>1?grp("lang","Language","The language shown",langs.map(function(l){return l.code}),P.lang):"")}
+    (langs.length>1?grp("lang","Language","The visitor's language. Auto: no pick, the wall's Opens in decides (Languages & Terms); now "+langNow().lang.toUpperCase()+", "+langNow().why,[""].concat(langs.map(function(l){return l.code})),p.lang,false,p.lang?"":'<span class="pauto">'+esc(langNow().lang.toUpperCase())+'</span>'):"")}
 function renderProfileBar(){var b=document.getElementById("pbar");if(!b){var t=document.querySelector(".utabs");if(!t)return;b=document.createElement("div");b.id="pbar";b.className="pbar";b.setAttribute("aria-label","The profile bar: the visitor's profile, previewed on the phone");t.before(b)}
   b.innerHTML=profileBar()}
 on("renderEditor.after",renderProfileBar);on("profileChanged",renderProfileBar);
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pbar [data-pf]");if(!t||t.disabled)return;var q=t.dataset.pf.split("|");
-  if(q[0]==="lang"){P.lang=q[1];emit("profileChanged","lang")}else setProfile(q[0],q[1]);
+  setProfile(q[0],q[1]);
   /* light / dark only repaints (every marked root swaps its class); the rest redraws the Editor and the phone */
   if(q[0]==="mode")modeInPlace();else renderAll(true)});

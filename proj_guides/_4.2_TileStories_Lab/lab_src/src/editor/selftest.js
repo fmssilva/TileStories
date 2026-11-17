@@ -9,12 +9,12 @@ function curOf(key){var p=key.split("."),st=styleById(ui.sel.style);
   if(p[0]==="motion")return(motionById(ui.sel.motion)||{})[p[1]];if(p[0]==="o")return st&&st.o[p[1]];if(p[0]==="fx")return(effectById(ui.sel.effect)||{o:{}}).o[p[1]];
   if(p[0]==="inter")return(interById(ui.sel.inter)||{o:{}}).o[p[1]];if(p[0]==="cb")return(byId(D.poi.card,ui.sel.cblock)||{})[p[1]];
   if(key==="style.uses")return st&&st.o.uses;if(p[0]==="style")return st&&st[p[1]];if(p[0]==="prow")return(patternById(p[1])||{rows:[]}).rows[+p[2]]&&patternById(p[1]).rows[+p[2]].style;
-  return{family:D.blocks.family,replay:D.blocks.replay,focusOn:LAB.focusOn,previewLang:P.lang,"test.poi":LAB.test.poi,"m.poi":ui.m&&ui.m.poi||"painting"}[key]}
+  return{family:D.blocks.family,replay:D.blocks.replay,focusOn:LAB.focusOn,"test.poi":LAB.test.poi,"m.poi":ui.m&&ui.m.poi||"painting"}[key]}
 /* ----- self-test: every Editor control must change what the phone shows ----- */
 var BEHAVIOUR=/^@?(inter\.|m\.page|D\.card\.blockDefs\.[^.]+\.chrome|D\.card\.cardCfg\.(tapOutside|keepAudio|audioOverlap|peekNext|enabled)|D\.card\.fb\.|D\.card\.ctl\.jump\.|D\.card\.ctl\.bar\.hide|ui\.|test\.poi|focusOn|previewLang)/;
 /* the phone's signature for the self-test: each feature's piece is made before the older ones (latest first) and appended after them */
 function modelSig(){var cx={};emitLatestFirst("modelSig.before",cx);var keep=ui.view,out="";["card","demo","story","gallery"].forEach(function(v){viewAs(v);out+=(v==="card"?cardScreen()+navbar():v==="demo"?demoScreen():v==="story"?storyScreen():galleryScreen())+"#"});viewAs(keep);
-  return pipe("modelSig.sig",out+JSON.stringify({loc:D.card.ctl.locate,sticky:D.card.ctl.sticky,bar:[D.card.ctl.bar.on,D.card.ctl.bar.pos],openAt:stopTop(D.card.cardCfg.openAt),half:D.card.cardCfg.halfMax,band:D.card.cardCfg.topBand,top:D.card.ctl.top,dark:P.dark,lang:P.lang,peek:D.card.cardCfg.peekNext,on:D.card.cardCfg.enabled}),cx)}
+  return pipe("modelSig.sig",out+JSON.stringify({loc:D.card.ctl.locate,sticky:D.card.ctl.sticky,bar:[D.card.ctl.bar.on,D.card.ctl.bar.pos],openAt:stopTop(D.card.cardCfg.openAt),half:D.card.cardCfg.halfMax,band:D.card.cardCfg.topBand,top:D.card.ctl.top,dark:P.dark,lang:langNow().lang,peek:D.card.cardCfg.peekNext,on:D.card.cardCfg.enabled}),cx)}
 /* the page opened as the self-test (#selftest, #selftest=<tab>,<tab>), and the tabs it walks (null: all) */
 function isSelfTest(){return location.hash==="#selftest"||location.hash.indexOf("#selftest=")===0}
 function selfTestTabs(){var m=location.hash.match(/^#selftest=(.+)$/);return m?decodeURIComponent(m[1]).split(","):null}

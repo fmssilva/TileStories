@@ -27,8 +27,9 @@ var D={
  wall:{},      /* config.json WallConfigData: the points, the languages, the terms, the audiences */
  words:{},     /* CardStrings.asset (the CardStringTable): core/words.js */
  app:{        /* config.json app settings (W's App tab): the audiences, the times, the onboarding (core/profile.js) */
-  /* what the visitor may change (W's D.app.settings): guide = the guide's choices in Settings › The guide, each offered or not */
-  settings:{guide:{voice:true,speed:true,captions:true,music:true,mascot:false}}},
+  /* what the visitor may change in Settings (W's D.app.settings; App › Settings): guide = the guide's choices in Settings › The guide,
+     each offered or not; language = Settings › Language (shown with 2 languages or more) */
+  settings:{guide:{voice:true,speed:true,captions:true,music:true,mascot:false},language:true}},
  blocks:{family:"rise",replay:"every",   /* config.json card_settings: the Block Library */
  motions:[
   {id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0},
@@ -104,7 +105,7 @@ var D={
  }};
 /* P.guide: the visitor's guide choices over the author's (where D.app.settings.guide offers them): voice (a set id or "device"), speed,
    captions, music (a track id or "off"), musicVol (0-100), mute (the dock's sound button); Forget clears them all */
-var P={lang:"en",guide:{}};
+var P={guide:{}};
 var ui={tab:"card",step:1,view:"demo",single:false,level:1,q:"",cat:"All",op:{},
  sel:{layer:"motion",kind:"callout",style:"st10",motion:"rise",inter:"flip",effect:"e_arches",pattern:"pt1",block:"Story",row:"r1",cblock:"b_story",picker:null}};
 var LAB={screen:"phone",focusOn:true,focusRef:null,test:{on:true,poi:"painting"}};

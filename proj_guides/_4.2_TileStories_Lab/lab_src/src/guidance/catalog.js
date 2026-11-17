@@ -466,7 +466,7 @@ function gdLookWords(it){var f=gdFocusNow(it),g=gdGestureOf(it),b=it.button&&it.
     (f!==it.focus?" (a Spotlight shows as a Ring: "+gdSpotWhy(it).replace(/^Spotlight /,"")+")":"")+(g?", the ghost finger shows "+GD_GESTURE_WORDS[g]:"")+(b?", its button “"+b+"”":"")+"."}
 /* every line an item can say (its variants, a point with a card's own, the returning visitor's, each audience's) */
 function gdLineKeys(it){var k=[].concat(it.says||[]);if(it.saysCard)k.push(it.saysCard);if(it.saysBack)k.push(it.saysBack);Object.keys(it.saysAud||{}).forEach(function(a){if(it.saysAud[a])k.push(it.saysAud[a])});return k.filter(function(x){return x&&D.words.tx[x]})}
-var GD_LANG_NAME={en:"English",pt:"Portuguese"};
+
 /* why an item can never show (the named warnings of the Editor), in words; none: it can */
 function gdNever(it){var r=[],k=gdKindOf(it),g=gdGroupOf(it),ab=gdNameOf(GD_ABOUT_OPTS,it.about).toLowerCase();if(!gdIsTip(it))return r;
   if(k&&k.on===false)r.push("its kind, "+k.name+", is Off");if(g&&g.on===false)r.push("its group, "+g.name+", is Off");if(g&&!g.pulled&&+g.weight===0)r.push("its group's weight is 0, so it never wins");
@@ -483,7 +483,7 @@ function gdNever(it){var r=[],k=gdKindOf(it),g=gdGroupOf(it),ab=gdNameOf(GD_ABOU
   /* round 11: Fun is held while a tour plays, so a Fun item that comes only between tour steps cannot show (until its When changes) */
   if(it.kind==="fun"&&it.when==="between")r.push("Fun is held while a tour plays, and it comes only between two tour steps: it cannot show until its When changes");
   if(it.ptJokes)return r;
-  var says=[].concat(it.says||[]).filter(function(x){return D.words.tx[x]});langCodes().forEach(function(l){if(!says.some(function(x){return String(D.words.tx[x][l]||"").trim()}))r.push("it has no words in "+(GD_LANG_NAME[l]||l))});return r}
+  var says=[].concat(it.says||[]).filter(function(x){return D.words.tx[x]});langCodes().forEach(function(l){if(!says.some(function(x){return String(D.words.tx[x][l]||"").trim()}))r.push("it has no words in "+langNameEn(l))});return r}
 /* + Add guidance's templates (_3.8 section 7): each a new item in the group it is added to, with its words (a Moment: form Moment, Azu's
    prop, between two tour steps; Fun › Moments is its home) */
 var GD_TEMPLATES=[
@@ -627,11 +627,11 @@ function gdWhyWords(t){return String(t||"").split(/\s+/).filter(Boolean).length}
 function gdQSteps(l,steps){return(steps||ui.fullSteps||D.tour.guideSteps).filter(function(st){return gdQOk(D.tour.tourQ[st.id],l)}).map(function(st){return st.id})}
 /* a beat's warnings (gdNever): what it needs and the point lacks, named; a pair whose other half is Off or gone */
 function gdBeatNever(it){var r=[],langs=langCodes();
-  if(it.needs==="quiz"){langs.forEach(function(l){var q=gdQSteps(l),n=q.length;if(n<+it.qMin||n<2)r.push("the quiz needs "+it.qMin+" reviewed questions from 2 steps in "+(GD_LANG_NAME[l]||l)+"; this point has "+n)})}
-  if(it.needs==="year")langs.forEach(function(l){if(!(ui.fullSteps||D.tour.guideSteps).some(function(st){return gdGuessOk(D.tour.tourGuess[st.id],l)}))r.push("a guess needs a step with a reviewed guess in "+(GD_LANG_NAME[l]||l)+"; this point has none")});
-  if(it.needs==="word")langs.forEach(function(l){var w=gdWordOf(l);if(!w||!w.w)r.push("Don't say it! needs a word in "+(GD_LANG_NAME[l]||l)+"; this point has none: no game in "+(GD_LANG_NAME[l]||l));
-    else if(!w.rev)r.push("the word “"+w.w+"” in "+(GD_LANG_NAME[l]||l)+" is not reviewed: no game in "+(GD_LANG_NAME[l]||l));
-    else{var n=gdWordCount(w,l);if(n<2)r.push("“"+w.w+"” is said "+(n?"once":"never")+" in its span ("+gdSpanWords(w.span)+"): no game in "+(GD_LANG_NAME[l]||l));else if(n>4)r.push("“"+w.w+"” is said "+n+" times in its span: too easy, too long (2-4)")}});
+  if(it.needs==="quiz"){langs.forEach(function(l){var q=gdQSteps(l),n=q.length;if(n<+it.qMin||n<2)r.push("the quiz needs "+it.qMin+" reviewed questions from 2 steps in "+langNameEn(l)+"; this point has "+n)})}
+  if(it.needs==="year")langs.forEach(function(l){if(!(ui.fullSteps||D.tour.guideSteps).some(function(st){return gdGuessOk(D.tour.tourGuess[st.id],l)}))r.push("a guess needs a step with a reviewed guess in "+langNameEn(l)+"; this point has none")});
+  if(it.needs==="word")langs.forEach(function(l){var w=gdWordOf(l);if(!w||!w.w)r.push("Don't say it! needs a word in "+langNameEn(l)+"; this point has none: no game in "+langNameEn(l));
+    else if(!w.rev)r.push("the word “"+w.w+"” in "+langNameEn(l)+" is not reviewed: no game in "+langNameEn(l));
+    else{var n=gdWordCount(w,l);if(n<2)r.push("“"+w.w+"” is said "+(n?"once":"never")+" in its span ("+gdSpanWords(w.span)+"): no game in "+langNameEn(l));else if(n>4)r.push("“"+w.w+"” is said "+n+" times in its span: too easy, too long (2-4)")}});
   if(it.needs==="wall"){var fd=D.tour.tourFind;if(!fd||!fd.point)r.push("Find it on the wall needs a wall point (Guide script › Find it on the wall); this point has none");
     else{var fp=(WALLS.ribeira.pois||[]).filter(function(p){return p.id===fd.point})[0];if(!fp)r.push("its wall point, "+fd.point+", is not on the card's wall");if(!byId(ui.fullSteps||D.tour.guideSteps,fd.after))r.push("its step, "+fd.after+", is not in the tour")}}
   if(it.pairs){var o=D.guidance.items[it.pairs];if(!o||o.deleted)r.push("its pair, "+it.pairs+", is gone: a promise and its payoff are one");else if(!o.on)r.push("its pair, the “"+o.label+"”, is Off: a promise and its payoff are one")}
@@ -670,17 +670,20 @@ var GD_WORD_STOP={en:"about after again also around back before being came come 
   pt:"agora ainda antes apenas aqui assim cada como desde depois deste desta este esta isso isto mais mesmo muito nada para pela pelo pelos pelas pode porque quando quem sobre seus suas também tinha toda todo todos todas uma umas uns vezes onde lado novo nova anos cerca duzentos cinquenta setenta seguintes poucas horas manhã acabada qual então foram durante entre sempre"};
 function gdWordNorm(t){return String(t||"").toLowerCase().replace(/[’']s$/,"").replace(/[^a-zà-ÿ]+/g,"")}
 /* a token of the narration is the word (or its plural, or its possessive) */
-function gdWordHit(tok,w,l){var t=gdWordNorm(tok),x=gdWordNorm(w);if(!t||!x)return false;return t===x||t===x+"s"||(l!=="pt"&&t===x+"es")||(l==="pt"&&/ão$/.test(x)&&t===x.replace(/ão$/,"ões"))}
+function gdWordHit(tok,w,l){var t=gdWordNorm(tok),x=gdWordNorm(w);if(!t||!x)return false;return t===x||t===x+"s"||langPack("word.plural",l)(x).indexOf(t)>=0}
+/* Don't say it!'s plurals beyond an -s, and its stop words (a word never suggested), per language */
+on("lang.packs",function(R){R.add("word.plural",{en:function(x){return[x+"es"]},pt:function(x){return/ão$/.test(x)?[x.replace(/ão$/,"ões")]:[]}},function(){return[]},"Don't say it!: a word's plural");
+  R.add("word.stop",GD_WORD_STOP,"","Don't say it!: the words never suggested")});
 function gdWordOf(l){var w=D.tour.tourWord&&D.tour.tourWord[l];return w&&w.w?w:null}
 function gdSpanSteps(span){var all=ui.fullSteps||D.tour.guideSteps;return(span||[]).map(function(id){return byId(all,id)}).filter(Boolean)}
 function gdSpanWords(span){var all=ui.fullSteps||D.tour.guideSteps,ix=(span||[]).map(function(id){return all.findIndex(function(s){return s.id===id})+1}).filter(function(x){return x>0});return ix.length?"step"+(ix.length>1?"s ":" ")+ix.join("-"):"no steps"}
 /* a step's words in a language (the tour's own text) and its seconds at the voice's pace (the recorded line's times in the visitor's
    language; else its words at 170 a minute) */
 function gdStepWords(st,l){return(stepTextIn(st,l).match(/\S+/g)||[])}
-function gdStepSecsIn(st,l){return l===(P.lang||"en")&&typeof stepSecs==="function"?stepSecs(st):gdStepWords(st,l).length*60/170+.7}
+function gdStepSecsIn(st,l){return l===langNow().lang&&typeof stepSecs==="function"?stepSecs(st):gdStepWords(st,l).length*60/170+.7}
 function gdWordCount(w,l){if(!w)return 0;var n=0;gdSpanSteps(w.span).forEach(function(st){gdStepWords(st,l).forEach(function(t){if(gdWordHit(t,w.w,l))n++})});return n}
 /* the suggestions in a language, best first: each candidate {w, n, span, secs, flags: the research's rules it breaks} */
-function gdWordSuggest(l){var all=(ui.fullSteps||D.tour.guideSteps).filter(function(st){return!/^(intro|teaser|end)$/.test(st.act)}),stop={};(GD_WORD_STOP[l]||"").split(" ").forEach(function(x){stop[x]=1});
+function gdWordSuggest(l){var all=(ui.fullSteps||D.tour.guideSteps).filter(function(st){return!/^(intro|teaser|end)$/.test(st.act)}),stop={};langPack("word.stop",l).split(" ").forEach(function(x){stop[x]=1});
   var names=[];(WALLS.ribeira.pois||[]).forEach(function(p){names.push(p.name&&p.name[l]||"")});D.poi.story.forEach(function(r){if(r.kind==="heading"&&r.c&&r.c.text)names.push(r.c.text[l]||"")});
   var nameW={};names.join(" ").split(/\s+/).forEach(function(x){var t=gdWordNorm(x);if(t)nameW[t]=1});
   var inSteps={};all.forEach(function(st){var seen={};gdStepWords(st,l).forEach(function(t){var x=gdWordNorm(t);if(x&&!seen[x]){seen[x]=1;inSteps[x]=(inSteps[x]||0)+1}})});

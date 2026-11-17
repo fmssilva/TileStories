@@ -33,7 +33,7 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
   }
   /* the state every check starts from (test9s.js's): a 390 px phone, the device voice muted, the guidance quiet */
   const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.moment)azMomentEnd(false);ph.querySelectorAll(".azbub").forEach(function(x){x.remove()});gdBeatClose();gdStop("test");D.guidance=JSON.parse(window.__g0);
-    D.card.hints.on=false;LAB.previewBar=false;P.lang="${o.lang || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="${(o.theme === 'dark') ? 'dark' : 'phone'}";D.wall.theme.mode="${o.theme === 'dark' ? 'dark' : 'light'}";
+    D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="${o.lang || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="${(o.theme === 'dark') ? 'dark' : 'phone'}";D.wall.theme.mode="${o.theme === 'dark' ? 'dark' : 'light'}";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.captions=true;D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.poi.solemn=false;P.profile.audience="explorer";D.guide.life="lively";
     D.guide.gbtn="${o.gbtn || 'both'}";D.guide.mascot=${o.mascot !== false};D.guide.look="ink";D.guide.voice.answers.spoken=false;
     G.gd.demo=false;gdChip(null);G.cam={open:false,answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("settings",false);setOverlay("menu",false);G.askOpen=false;
@@ -79,10 +79,10 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
   tsec('mascot off');
 
   // ---------- 2. a point's name mid-sentence: a lower-case article ----------
-  const L1 = (lang, key, slots) => `(function(){P.lang="${lang}";var it=Object.assign({},D.guidance.items.inview,{says:["${key}"],saysAud:{},saysBack:""});return gdLine(it,false,${slots})})()`;
+  const L1 = (lang, key, slots) => `(function(){P.profile.lang="${lang}";var it=Object.assign({},D.guidance.items.inview,{says:["${key}"],saysAud:{},saysBack:""});return gdLine(it,false,${slots})})()`;
   const en = await R(`[${L1('en', 'fab_comment_2', '{point:"The Torreão",n:0}')},${L1('en', 'gd_tourof', '{point:"The Torreão",min:3,n:0}')},${L1('en', 'fab_comment_1', '{point:"The Torreão",n:0}')},${L1('en', 'fab_comment_2', '{point:"Ribeira Palace",n:0}')},${L1('en', 'gd_hunt', '{thing:"The Tagus and its ships",n:0}')}]`);
   const pt = await R(`[${L1('pt', 'fab_comment_2', '{point:"O Torreão",n:0}')},${L1('pt', 'gd_tourof', '{point:"O Torreão",min:3,n:0}')},${L1('pt', 'fab_comment_1', '{point:"A ermida no alto",n:0}')},${L1('pt', 'fab_comment_2', '{point:"Os Jerónimos",n:0}')},${L1('pt', 'gd_tourof', '{point:"As arcadas",min:2,n:0}')}]`);
-  await R('P.lang="en"');
+  await R('P.profile.lang="en"');
   ok('[article] EN: a name mid-sentence takes "the" ("That\'s the Torreão right there"; after a colon too; the hunt\'s "Find the Tagus…"), at the start kept ("The Torreão has a story"), a name with no article as written',
     en[0] === "That's the Torreão right there. Want the story? Tap me." && en[1] === 'The Torreão has a story. A tour of 3 minutes?' && en[2] === 'In the middle: the Torreão. Tap to hear more.' && en[3] === "That's Ribeira Palace right there. Want the story? Tap me." && en[4] === 'Want a treasure hunt? Find the Tagus and its ships on the wall.', en);
   ok('[article] PT: O / A / Os / As become o / a / os / as mid-sentence ("Ali está o Torreão"), at the start kept ("O Torreão tem uma história", "As arcadas…")',
@@ -95,7 +95,7 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
     pg[lang] = await R('[(ph.querySelector(".gdbub:not(.gd-out) [data-gdbub]")||{}).textContent,(ph.querySelector(\'[data-cpin="torreao"] b\')||ph.querySelector(\'#wall .mk[data-mk="torreao"] b\')||{}).textContent,L(D.wall.wallPois.filter(function(p){return p.id==="torreao"})[0].name)]');
     if (lang === 'en') await shot('article_remark_light');
   }
-  await R('P.lang="en"');
+  await R('P.profile.lang="en"');
   ok('[article] on the page: Azu\'s remark about the Torreão on the wall says "the Torreão" / "o Torreão" mid-sentence; the point\'s label still "The Torreão" / "O Torreão" (the stored name unchanged)',
     /(: |está )(the|o) Torreão/.test(pg.en[0]) && !/The Torreão/.test(pg.en[0]) && /(: |está )o Torreão/.test(pg.pt[0]) && pg.en[1] === 'The Torreão' && pg.en[2] === 'The Torreão' && pg.pt[1] === 'O Torreão' && pg.pt[2] === 'O Torreão', pg);
   // Azu's lines: the introduction (EN, PT), What am I looking at? and the hunt on the Ribeira wall
@@ -105,7 +105,7 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
     !/Torre/.test(az[0]) && !/Torre/.test(az[1]) && /: the Torreão\./.test(az[2]) && !/[^.] The /.test(az[2]) && /Find the Tagus and its ships/.test(az[3]) && /^The Torreão: /.test(az[4]), az);
   tsec('article');
 
-  await R('if(G.on)stopTour();gdStop("test");ui.device="phone_p";DEVICES.phone_p.h=844;P.profile.mode="phone";D.wall.theme.mode="light";P.lang="en";D.guide.mascot=true;D.guide.gbtn="both";D.guidance=JSON.parse(window.__g0);renderAll(false)');
+  await R('if(G.on)stopTour();gdStop("test");ui.device="phone_p";DEVICES.phone_p.h=844;P.profile.mode="phone";D.wall.theme.mode="light";P.profile.lang="en";D.guide.mascot=true;D.guide.gbtn="both";D.guidance=JSON.parse(window.__g0);renderAll(false)');
   ok('No page error', errs.length === 0, errs.slice(0, 5));
   tsec('end');
   console.log(fails ? `FAILED ${fails}` : 'ALL PASS');

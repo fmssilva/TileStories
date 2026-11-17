@@ -9,7 +9,7 @@ const shots = process.argv[2] || '';
   await p.goto(url); await p.waitForFunction(() => window.LAB && window.LABKEYS, null, { timeout: 90000 }); await p.waitForTimeout(800);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guide.voice.answers.spoken=false;gdGroupById("inview").on=false;P.lang="pt";ui.view="card";ui.stop="full";renderAll(false);applyProvider();renderEditor()');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guide.voice.answers.spoken=false;gdGroupById("inview").on=false;P.profile.lang="pt";ui.view="card";ui.stop="full";renderAll(false);applyProvider();renderEditor()');
   ok('The key from keys.local.js: Gemini answers here', await R('agProvider()==="gemini"&&sampleFn===AG.fn'), await R('agProvider()'));
   // the card
   await R('startTour();pauseTour();G.askOpen=true;ui.dockH="full";renderGuide();ask("O palácio tinha uma ópera? Mostra-me onde se fala disso.")');

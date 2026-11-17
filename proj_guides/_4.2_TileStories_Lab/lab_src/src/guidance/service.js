@@ -96,7 +96,7 @@ function gdContext(){var t=-Infinity,mv=G.gd.movedAt,wa=G.gd.wallAt,st=ph.queryS
     panel:overlayOn("settings")?"Settings":overlayOn("ask")?"Ask about the view":overlayOn("menu")?"the ✦ menu":overlayOn("contents")?"Contents":overlayOn("try")?"Things to try":null,
     dockFull:!!(G.on&&typeof dockOn==="function"&&dockOn()&&ui.dockH==="full"),solemn:gdSolemnNow(),
     /* the tour: between two steps (as it moves on, nothing is said), its narration so far (since it started or the last Moment) and its last step next */
-    plan:G.gd.plan,games:gdPrefs().games||"on",notNow:+P.gdVisitor.visit.notNow||0,sr:!!(LAB.gdSR),lang:P.lang||"en",findOff:D.tour.tourFind&&!gdFindOnWall(D.tour.tourFind)?"the wall only: the card's point is not on the wall in view":null,
+    plan:G.gd.plan,games:gdPrefs().games||"on",notNow:+P.gdVisitor.visit.notNow||0,sr:!!(LAB.gdSR),lang:langNow().lang,findOff:D.tour.tourFind&&!gdFindOnWall(D.tour.tourFind)?"the wall only: the card's point is not on the wall in view":null,
     tour:G.on?{paused:!!G.paused,between:mo==="between"||!!G.gd.between&&!speaking,step:G.i,stepId:D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].id,talked:Math.max(0,(performance.now()-(G.talkFrom||performance.now()))/1000),toEnd:!!(D.tour.guideSteps[G.i+1]&&D.tour.guideSteps[G.i+1].act==="end")}:null,
     movedAt:mv,touchAt:G.gd.touchAt,cardAt:ui.view==="card"&&ui.stop!=="closed"?G.gd.cardAt:null,
     onWall:gdOnWall(),where:ui.view!=="card"?"the phone shows "+ui.view:G.on?"the tour":ui.stop!=="closed"?"a card is open":"",
@@ -503,7 +503,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!ph.
    scheduler for its beat (gdCheck: the live gates) and holds the next step until it ends. Unity: GuideTour asks
    GuidanceService.PlanTour at Start; the seams are its StepEnded events ----- */
 /* a step's seconds of narration (guide/dock.js's stepSecs: its recorded words' times, else its words at the visitor's speed) */
-function gdTourIn(steps){var l=P.lang||"en",g=gdGroupById("ontour")||{},w=gdWordOf(l),fd=D.tour.tourFind;
+function gdTourIn(steps){var l=langNow().lang,g=gdGroupById("ontour")||{},w=gdWordOf(l),fd=D.tour.tourFind;
   return{steps:steps.map(function(st){return{id:st.id,act:st.act,secs:stepSecs(st),title:stepTitle(st)||(gdQuizStep(st)?TXT("knowledge_check_heading"):""),q:gdQOk(D.tour.tourQ[st.id],l),guess:gdGuessOk(D.tour.tourGuess[st.id],l),quizBlock:gdQuizStep(st)}}),
     len:timeNow(),aud:audienceNow(),lang:l,every:+g.every||75,perTour:+g.perTour||3,perQuick:+g.perQuick||2,perDeep:+g.perDeep||5,auds:g.auds||null,
     /* round 13: the point's word in this language (Don't say it!) and its find (Find it on the wall) */
@@ -560,7 +560,7 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
 function gdNotNow(it){var v=P.gdVisitor.visit;v.notNow=(+v.notNow||0)+1;gdLog("event","Not now on the "+it.label+" ("+v.notNow+" this visit)");
   if(v.notNow>=2){var Pl=G.gd.plan;if(Pl)Pl.beats.forEach(function(b){if(b.game&&b.state==="planned")gdBeatDrop(b,"two Not nows this visit: no more games")});if(!v.nomore){v.nomore=true;return TXT("tour_nomore")}}return""}
 /* the quiz's questions at the finale (research 5.3): from the steps heard, one from each third, never two from a step */
-function gdQuizQs(Pl,heardOnly){var l=P.lang||"en",steps=D.tour.guideSteps,at=0,out=[],k0=Pl?Pl.k0:0;steps.forEach(function(st,j){var s=stepSecs(st);if(j>k0&&!/^(intro|teaser|end)$/.test(st.act))out.push({id:st.id,from:0,at:at+s/2,q:gdQOk(D.tour.tourQ[st.id],l),heard:!!G.gd.heard[st.id]});at+=s});
+function gdQuizQs(Pl,heardOnly){var l=langNow().lang,steps=D.tour.guideSteps,at=0,out=[],k0=Pl?Pl.k0:0;steps.forEach(function(st,j){var s=stepSecs(st);if(j>k0&&!/^(intro|teaser|end)$/.test(st.act))out.push({id:st.id,from:0,at:at+s/2,q:gdQOk(D.tour.tourQ[st.id],l),heard:!!G.gd.heard[st.id]});at+=s});
   var lo=out.length?out[0].at:0;out.forEach(function(x){x.from=lo});var it=D.guidance.items.quizfinale;return gdQuizPick(out,+(it&&it.qn)||3,at)}
 /* the best score per point, on the phone only (the visitor's memory; never sent) */
 function gdQuizBest(point){var b=P.gdVisitor.quizBest||(P.gdVisitor.quizBest={});return b[point||"painting"]||null}
@@ -580,16 +580,16 @@ function gdWordOff(){var d=G.gd.ds;if(d){clearInterval(d.iv);clearTimeout(d.pend
 function gdWordRunning(){return G.on&&!G.paused&&!G.seekDrag&&!G.typing}
 function gdWordClock(){var d=G.gd.ds;if(!d)return 0;var now=performance.now();if(gdWordRunning())d.clock+=now-d.tick;d.tick=now;return d.clock}
 /* the game starts as its span's first step starts (the announce's chips still up: waiting is Let's play) */
-function gdWordStart(b){gdWordOff();var it=D.guidance.items.dontsay,w=gdWordOf(P.lang||"en");if(!w)return null;
-  var d=G.gd.ds={on:true,word:w.w,lang:P.lang||"en",span:(b&&b.span||w.span).slice(),endAfter:b&&b.endAfter||w.span[w.span.length-1],slips:{},order:[],wins:[],caught:0,falses:0,clock:0,tick:performance.now(),play:"pending",tapWin:+it.tapWin||2.5};
+function gdWordStart(b){gdWordOff();var it=D.guidance.items.dontsay,w=gdWordOf(langNow().lang);if(!w)return null;
+  var d=G.gd.ds={on:true,word:w.w,lang:langNow().lang,span:(b&&b.span||w.span).slice(),endAfter:b&&b.endAfter||w.span[w.span.length-1],slips:{},order:[],wins:[],caught:0,falses:0,clock:0,tick:performance.now(),play:"pending",tapWin:+it.tapWin||2.5};
   d.iv=setInterval(function(){if(G.gd.ds!==d){clearInterval(d.iv);return}gdWordClock();gdWordWatch()},100);gdLog("event","Don't say it!: “"+d.word+"” in "+gdSpanWords(d.span));return d}
 /* a span's step hidden (Length, a lens) or the language changed: the game ends quietly */
-function gdWordWatch(){var d=G.gd.ds;if(!d||!d.on||!G.on)return;if((P.lang||"en")!==d.lang){gdWordQuiet("the language changed");return}
+function gdWordWatch(){var d=G.gd.ds;if(!d||!d.on||!G.on)return;if(langNow().lang!==d.lang){gdWordQuiet("the language changed");return}
   if(d.span.some(function(id){return!D.tour.guideSteps.some(function(s){return s.id===id})})){gdWordQuiet("a step of its span left the tour")}}
 function gdWordQuiet(why){var d=G.gd.ds;if(!d)return;gdLog("event","Don't say it! ends quietly ("+why+")");gdWordOff();var Pl=G.gd.plan,b=Pl&&gdPlanBeat("dontsay",Pl);if(b){b.why=why}gdWordLook("quiet")}
 /* a word lit in the narration: a slip when it is the word, in a step of the span */
 on("markWord.after",function(k){var d=G.gd.ds;if(!d||!d.on||!G.on)return;var st=D.tour.guideSteps[G.i];if(!st||d.span.indexOf(st.id)<0||!voiceSaying(stepText(st)))return;
-  if((P.lang||"en")!==d.lang){gdWordQuiet("the language changed");return}var w=G.words&&G.words[k];
+  if(langNow().lang!==d.lang){gdWordQuiet("the language changed");return}var w=G.words&&G.words[k];
   if(d.aside&&w&&/[.!?…]["”»)]*$/.test(w.w)){d.aside=false;setTimeout(function(){if(G.gd.ds===d)gdWordLook("aside")},250)}
   if(!w||!gdWordHit(w.w,d.word,d.lang))return;var key=st.id+":"+k,t=gdWordClock(),dur=Math.max(150,+wordMs(k)||300),sl=d.slips[key];
   if(!sl){sl=d.slips[key]={key:key,step:st.id,k:k,caught:false,text:stepText(st),phrase:gdWordPhrase(k),said:1};d.order.push(key)}else sl.said++;

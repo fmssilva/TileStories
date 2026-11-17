@@ -21,7 +21,7 @@ function tmLover(){return timeDef().deepDive}
 function tmStartPace(){var s=D.guide.tmStart;return s==="all"||s==="lover"&&tmLover()?"deep":"short"}
 /* a step's deep part in the visitor's language: a written step's own more words, else the tour from the card's; the units already heard in
    an earlier deep part of this tour left out (no fact twice, no sentence twice); null when there is none */
-function tmDeepOf(st,lang){if(!st||/^(teaser|end|intro|recap)$/.test(st.act))return null;lang=lang||P.lang;var d=null,mo=st.more&&String(wordIn(st.more,lang)||"").trim();
+function tmDeepOf(st,lang){if(!st||/^(teaser|end|intro|recap)$/.test(st.act))return null;lang=lang||langNow().lang;var d=null,mo=st.more&&String(wordIn(st.more,lang)||"").trim();
   if(mo)d={kind:"sents",units:atSentences(mo).map(function(t){return{t:t,k:atFactKeys(t,lang,{})}})};
   else if(st.at&&st.at.deeps&&st.at.deeps[lang])d=st.at.deeps[lang];
   if(!d||!d.units||!d.units.length)return null;
@@ -66,7 +66,7 @@ on("stopTour.after",function(){G.tm.playing=false;G.tm.tok++;G.tm.want=-1;tmChip
    changed or Compact, would show the step's line under the voice) */
 on("renderGuide.after",function(text){if(G.on&&G.tm.playing&&G.tm.at===G.i&&text==null&&G.tm.text&&G.tpText!==G.tm.text){renderGuide(G.tm.text);return}tmChip()});
 /* Ask Azu: "tell me more" during a step with a deep part, typed or spoken, does what the chip does (never the model) */
-function tmAsks(q){var t=atNorm(q);if(!t)return false;var ps=[P.lang,"en"].map(function(l){return wordIn(D.words.tx.tm_ask,l)}).join("|").split("|");return ps.some(function(p){p=atNorm(p);return p&&(t===p||t.indexOf(p+" ")===0)})}
+function tmAsks(q){var t=atNorm(q);if(!t)return false;var ps=[langNow().lang,"en"].map(function(l){return wordIn(D.words.tx.tm_ask,l)}).join("|").split("|");return ps.some(function(p){p=atNorm(p);return p&&(t===p||t.indexOf(p+" ")===0)})}
 on("ask.answer",function(q){if(!G.on||!q||!tmAsks(q))return;var st=tmCur();if(!tmDeep(st)||G.tm.done[G.i]||G.tm.playing)return;
   if(G.thread)G.thread.push({who:"me",text:String(q).trim()});G.askOpen=false;G.typing=false;if(ui.dockH==="peek"||ui.dockH==="full")ui.dockH="mini";
   var gq=ph.querySelector("#gq");if(gq)gq.value="";tmLog("Ask the mascot heard “"+String(q).trim()+"”");if(G.tm.want===G.i){if(G.paused)resumeTour();return true}tmMore("ask");renderGuide();return true});

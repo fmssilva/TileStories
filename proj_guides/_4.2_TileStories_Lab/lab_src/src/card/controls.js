@@ -143,7 +143,7 @@ scr.addEventListener("scroll",function(){if(ui.view!=="card")return;var nb=docum
 ph.addEventListener("click",function(e){var t=e.target;
   var ch=t.closest(".chrome i, .topband i");if(ch&&ui.view==="card"&&ch.querySelector("svg")&&ch.innerHTML.indexOf("M4 7h9")>=0){e.stopPropagation();setOverlay("settings",!overlayOn("settings"));renderPhone(true);return}
   if(t.closest("[data-vset-close]")){e.stopPropagation();setOverlay("settings",false);renderPhone(true);return}
-  var vo=t.closest("[data-vis]");if(vo){e.stopPropagation();var p=vo.dataset.vis.split("|");if(p[0]==="lang")P.lang=p[1];else if(p[0]==="feedback")P.vis.feedback=p[1]==="true";emit("profileChanged",p[0]);renderAll(true);return}
+  var vo=t.closest("[data-vis]");if(vo){e.stopPropagation();var p=vo.dataset.vis.split("|");if(p[0]==="lang"){setProfile("lang",p[1]);renderAll(true);return}if(p[0]==="feedback")P.vis.feedback=p[1]==="true";emit("profileChanged",p[0]);renderAll(true);return}
   /* a profile choice in Settings: the same P.profile field as the profile bar (setProfile, core/profile.js) */
   var pf=t.closest("[data-prof]");if(pf){e.stopPropagation();if(pf.disabled)return;var q=pf.dataset.prof.split("|");setProfile(q[0],q[1]);renderAll(true);return}
   if(t.closest("[data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}

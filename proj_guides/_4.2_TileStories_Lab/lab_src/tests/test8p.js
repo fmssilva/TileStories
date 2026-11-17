@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(500);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;sampleFn=null;D.wall.camCfg.fab=false;D.wall.camCfg.names="middle";ui.view="card";ui.stop="closed";ui.camX=.4;renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;sampleFn=null;D.wall.camCfg.fab=false;D.wall.camCfg.names="middle";ui.view="card";ui.stop="closed";ui.camX=.4;renderAll(false)');
   // 1. the way in names the point nearest the middle (round 7: the guide's button replaces the pill; its menu item names the point)
   await p.locator('#ph .gbtn').click(); await p.waitForTimeout(200);
   const pill = await R('var b=ph.querySelector("[data-gbgo=view]");[!!b,b&&b.textContent,camView().central&&camView().central.name]');

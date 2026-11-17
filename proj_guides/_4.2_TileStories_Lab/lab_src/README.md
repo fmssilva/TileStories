@@ -14,6 +14,18 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   options are flagged PROPOSED (the additions for the ThemeAsset); a deviation the developer approved keeps Unity's name and is flagged
   with its call (merge plan §5 call 10: the dark mode is W's App dark, Premium's warm layered near-black, Playful's azulejo navy). One mode
   for the whole app: the visitor's pick (Settings, the profile bar) › the wall's Default Mode › the theme's.
+- **The language** (`src/services/language.js`, `LANG_MOTION_MAP.md` §3.1): the visitor's pick is `P.profile.lang` (Settings ›
+  Language, the profile bar's Language with Auto, Hello's chip; Forget clears it); `langNow()` resolves it: the pick the wall offers, else
+  (Languages & Terms › Opens in = The phone's language) the phone's language by its locale or code, then the same language in another
+  region (Same language, another region = Use it), else the fallback. The preview bar's Phone button stands in for the phone (This
+  computer's, en-GB, pt-PT, pt-BR, fr-FR). Each wall language has its locale (the voices, speech recognition, the AI, numbers: 1,5× in
+  Portuguese) and a Ready for visitors line (words, voice sets, grammar pack). A language with no grammar pack (French added) speaks the
+  plain form, never English's rules; right-to-left languages are not in the Add list. No module compares a language to a literal: the
+  structure check counts it.
+- **Voice and guide, App › Settings** (`src/editor/guide-voice.js`, `src/editor/app-tab.js`, `VOICE_MAP.md` §5.3): the author's voice rows in
+  Guide › 1 · The mascot › Voice and guide (the voice and the sets offered to visitors, Coverage, Speaking now, the speeds, a line with no
+  recording, the answers, the music); what the visitor may change in App › Settings (the language, the guide's voice, speed, captions,
+  music, the mascot); the visitor's Settings › The guide shows exactly those.
 - **Profiles** (`src/core/profile.js`, `THEME_MAP.md` §3): one model for who is visiting, `P.profile` = the audience (Family 7-11,
   Explorer 12+, Expert 12+), the time (Quick, Classic, Deep; **Expert forces Deep**, the Time control shows it locked and says why),
   the look (auto = the audience's: Family opens Playful; the visitor's own pick wins over the wall's), the mode, the text size (Phone,
@@ -143,6 +155,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       widget writing its path with its demo and one Undo step: every screen and every Editor row stands on them.
     - `test10l` (1 s, Node), `test10m` (about 45 s) and `test10n` (about 15 s): the voice service and its coverage (`services/voice`,
       `services/voice-live`, `services/voice-coverage`, every module that says a line): every speaker of the guide goes through them.
+    - `test10o` (1 s, Node), `test10p` (about 30 s) and `test10q` (about 15 s): the language service and the voice's Editor and Settings
+      (`services/language`, `phone/settings`, `editor/words-tab`, `editor/guide-voice`, `editor/app-tab`): every word, speaker and number reads
+      the visitor's language through them.
     <!-- /core set -->
   - **Full tests, every 12-15 rounds and before a hand-off to Unity:** `tests/runtest8.ps1`, then `node run_tests.js` (every file,
     about 2 h at round 17's timings), then every mutation the tests name (`MUTATE=1`); the results replace `tests_baseline.json`
@@ -507,6 +522,24 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     After the gesture typed (real keys) shows in Coverage with its owner; [composed] the live lines with how and owner, the bounded counts
     recorded, the quiz's score and Don't say it!'s callback and false taps said as their own lines; [owners]; [script] `voicebench/script.json`
     is the registry. `MUTATE=1`: [offer], [edit], [composed] and [owners] turn red.
+  - *The language service and the voice's Editor and Settings, merge P2.3a* (`services/language`, `phone/settings`, `phone/preview-bar`,
+    `editor/words-tab`, `editor/guide-voice`, `editor/app-tab`, `world/guide-button`): `tests/test10o.js` (Node, no browser): [resolve]
+    `langResolve` over every rule (the pick offered or not, the phone's exact locale, its code, another region with Use it / The fallback,
+    Opens in = The fallback, a fallback the wall lacks, pt-BR as a wall language, an empty list); [word] `wordFor` in Unity's order (blank
+    counts as missing, a list per language); [format] `fmtNum` 1,5 / 1.5, `fmtList` with the tour's "and", the serial comma only in English,
+    French's own "et"; [packs] the plain form for a language with no pack, the missing parts, `withLang` put back even on an error, nothing
+    emitted. `MUTATE=1`: [resolve], [word], [packs] turn red. `tests/test10p.js`: [click] Settings › Português by a real tap: the panel,
+    the hero, a tour step's caption and the speed chip 1,5×, a tip, the tour's end, the phone's lang pt-PT, the recognition's and the AI's
+    locale; [forget] Forget brings the opening language back; [phone] the preview bar's phone at pt-BR opens in Portuguese, Same language
+    another region = The fallback English, Opens in = The fallback English, each with Undo; [locale] a locale picked reaches the phone, the
+    AI and the recognition, Undo; Ready for visitors; [nopack] French added by real clicks: Not ready, no grammar pack, a name as written,
+    "et", 1,5, the automatic tour's facts read plainly; no right-to-left language to add; [sweep] the Portuguese sweep over the card's stops,
+    the story page, Contents, Settings, Explore, a tour step, a tip and the tour's end: no text all in English. `MUTATE=1`: [click], [phone],
+    [nopack], [sweep] turn red. `tests/test10q.js`: [editor] Voice and guide's rows in order, every label whole, every keyed row with its
+    ▸, Coverage's ▸ on its line, Offered to visitors; [set] the voice set picked reaches the phone and Undo returns it; [offer] App ›
+    Settings › The voice Off: no voices in Settings and the visitor's voice gives way, the language Off, each with Undo; [mascot] offered,
+    turned Off by the visitor (a real tap), Forget, not offered; [carry] Don't say it! said once reads "once" / "uma vez", recorded in
+    both sets, and `inventory.json` lists no `D.guide.voiceSet`. `MUTATE=1`: [set], [offer], [mascot], [carry] turn red.
   - *The theme on Unity's tokens, merge P1b.1* (`core/theme`, `editor/app-tab`, `phone/redraw`, `phone/settings`, `guide/panel-look`):
     `tests/test10g.js` (Node, no browser) checks [unity] every token of `D.theme` not flagged proposed equal to `Theme.default.uss` in light
     and dark, the four font tokens and the Default Mode; [count] none missing, none extra without the flag; [accents] the four accent

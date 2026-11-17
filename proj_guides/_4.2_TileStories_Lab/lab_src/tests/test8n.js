@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.lang="en";D.guide.panel="classic";ui.view="card";ui.stop="full";renderAll(false);window.CAP=function(){var c=ph.querySelector(".gcap");if(!c)return"";c=c.cloneNode(true);c.querySelectorAll(".gnovoice,em").forEach(function(x){x.remove()});return c.textContent.trim()}');
+  await R('D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";D.guide.panel="classic";ui.view="card";ui.stop="full";renderAll(false);window.CAP=function(){var c=ph.querySelector(".gcap");if(!c)return"";c=c.cloneNode(true);c.querySelectorAll(".gnovoice,em").forEach(function(x){x.remove()});return c.textContent.trim()}');
   // 1. the page: nothing above the phone; the phone is the device's own size (W's phone, 390 x 844), its frame scaled to the window's height
   const pg = await R('var h=document.querySelector(".wrap > header"),r=ph.getBoundingClientRect();[h?getComputedStyle(h).display:"none",Math.round(r.top),Math.round(r.height),ph.offsetWidth,ph.offsetHeight]');
   ok('The page: no title above the phone; the phone is 390 x 844 and its frame fits the window (900 - 48 >= 844: at its size)', pg[0] === 'none' && pg[1] < 40 && pg[3] === 390 && pg[4] === 844 && pg[2] === 844, pg);

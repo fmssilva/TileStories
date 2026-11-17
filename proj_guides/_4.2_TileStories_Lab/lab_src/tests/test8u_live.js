@@ -10,7 +10,7 @@ const shots = process.argv[2] || '';
   await p.goto(url); await p.waitForFunction(() => window.LAB && window.LABKEYS, null, { timeout: 90000 }); await p.waitForTimeout(800);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;P.introSeen=true;P.guide.mute=true;D.guide.voice.answers.spoken=false;P.lang="pt";renderAll(false);ui.tab="guide";renderEditor();var f=ed.querySelector(\'[data-fo="s7agent"]\');f.open=true;f.querySelector(".agcon").scrollIntoView()');
+  await R('D.card.hints.on=false;P.introSeen=true;P.guide.mute=true;D.guide.voice.answers.spoken=false;P.profile.lang="pt";renderAll(false);ui.tab="guide";renderEditor();var f=ed.querySelector(\'[data-fo="s7agent"]\');f.open=true;f.querySelector(".agcon").scrollIntoView()');
   ok('Gemini answers here (keys.local.js)', await R('agProvider()==="gemini"'));
   await p.locator('[data-agscall]').click();
   await p.waitForFunction(() => !LAB.run('AG.runAll'), null, { timeout: 240000 }).catch(() => {});

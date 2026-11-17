@@ -44,9 +44,9 @@
    "id": "s1b",
    "title": "Look · light or dark, the layout of the sections, the band under the hero",
    "depth": 1,
-   "rows": 7,
+   "rows": 4,
    "demo": true,
-   "key": "D.card.cardCfg.mode"
+   "key": "D.card.cardCfg.layout"
   },
   {
    "id": "s1c",
@@ -788,7 +788,7 @@
    "id": "s4m",
    "title": "Motion · entrances, transitions, scroll and emphasis, picked by elements and blo",
    "depth": 1,
-   "rows": 3,
+   "rows": 2,
    "demo": true,
    "key": "family"
   },
@@ -1506,32 +1506,8 @@
   },
   {
    "id": "s8",
-   "title": "6 · Audiences · who the card speaks to (Family, Explorer, Expert): their looks, ",
+   "title": "6 · See it as · the topics a visitor picks on the card (who is visiting: App › P",
    "depth": 0,
-   "rows": 1,
-   "demo": true,
-   "key": "P.vis.aud"
-  },
-  {
-   "id": "s8onb",
-   "title": "Who's exploring · asked once: Family, Explorer or Expert; Skip = Explorer",
-   "depth": 1,
-   "rows": 2,
-   "demo": true,
-   "key": "D.wall.aud.where"
-  },
-  {
-   "id": "s8set",
-   "title": "Audience in Settings · in the visitor's Settings: who's exploring, and Short / S",
-   "depth": 1,
-   "rows": 0,
-   "demo": false,
-   "key": null
-  },
-  {
-   "id": "s8look",
-   "title": "Looks per audience · per audience: the mascot, the length, the type, the ornamen",
-   "depth": 1,
    "rows": 0,
    "demo": false,
    "key": null
@@ -1580,11 +1556,11 @@
   },
   {
    "id": "gt:voice",
-   "title": "Voice · its recorded voice, its speed, a line with no recording, the answers' vo",
+   "title": "Voice and guide · its voice and who may hear which, its speed, a line with no re",
    "depth": 1,
-   "rows": 8,
+   "rows": 15,
    "demo": true,
-   "key": "D.guide.voiceSet"
+   "key": "D.guide.voice.set"
   },
   {
    "id": "gt:speech",
@@ -1641,14 +1617,6 @@
    "rows": 2,
    "demo": true,
    "key": "D.guide.tmOn"
-  },
-  {
-   "id": "s7voice",
-   "title": "Music · the music under the voice (the voice itself: 1 · The mascot › Voice)",
-   "depth": 1,
-   "rows": 7,
-   "demo": true,
-   "key": "D.guide.music"
   },
   {
    "id": "s7cap",
@@ -1804,7 +1772,7 @@
   },
   {
    "id": "gd:f:quizpromise:who",
-   "title": "Who and when· Calm too · Family, Explorer, Expert · every length",
+   "title": "Who and when· Calm too · Family, Explorer, Expert · every time",
    "depth": 3,
    "rows": 6,
    "demo": true,
@@ -1852,7 +1820,7 @@
   },
   {
    "id": "gd:f:quizfinale:who",
-   "title": "Who and when· Calm too · Family, Explorer, Expert · every length",
+   "title": "Who and when· Calm too · Family, Explorer, Expert · every time",
    "depth": 3,
    "rows": 5,
    "demo": true,
@@ -1892,7 +1860,7 @@
   },
   {
    "id": "gd:f:guessyear:who",
-   "title": "Who and when· Calm too · Family, Explorer, Expert · every length",
+   "title": "Who and when· Calm too · Family, Explorer, Expert · every time",
    "depth": 2,
    "rows": 5,
    "demo": true,
@@ -1940,7 +1908,7 @@
   },
   {
    "id": "gd:f:dontsay:who",
-   "title": "Who and when· Lively only · Family, Explorer · every length",
+   "title": "Who and when· Lively only · Family, Explorer · every time",
    "depth": 2,
    "rows": 5,
    "demo": true,
@@ -1988,7 +1956,7 @@
   },
   {
    "id": "gd:f:findwall:who",
-   "title": "Who and when· Calm too · Family, Explorer, Expert · every length",
+   "title": "Who and when· Calm too · Family, Explorer, Expert · every time",
    "depth": 2,
    "rows": 5,
    "demo": true,
@@ -2044,7 +2012,7 @@
   },
   {
    "id": "gd:f:water:who",
-   "title": "Who and when· Lively only · Family, Explorer, Expert · every length",
+   "title": "Who and when· Lively only · Family, Explorer, Expert · every time",
    "depth": 3,
    "rows": 5,
    "demo": true,
@@ -2100,7 +2068,7 @@
   },
   {
    "id": "gd:f:cookie:who",
-   "title": "Who and when· Lively only · Family, Explorer, Expert · every length",
+   "title": "Who and when· Lively only · Family, Explorer, Expert · every time",
    "depth": 3,
    "rows": 5,
    "demo": true,
@@ -3414,7 +3382,7 @@
    "id": "s7ask",
    "title": "What the visitor sees · the question box, Ask about the view, the answers and ho",
    "depth": 1,
-   "rows": 5,
+   "rows": 4,
    "demo": true,
    "key": "D.guide.ask"
   },
@@ -3538,9 +3506,9 @@
    "id": "w1",
    "title": "1 · Languages · the wall's languages, for every textEXTENDED",
    "depth": 0,
-   "rows": 2,
-   "demo": false,
-   "key": null
+   "rows": 7,
+   "demo": true,
+   "key": "D.wall.langs.list.0.locale"
   },
   {
    "id": "w2",
@@ -3669,6 +3637,80 @@
    "title": "Onboarding hints · the first-use hints over the wall, now said by the guide1 row",
    "depth": 0,
    "rows": 1,
+   "demo": false,
+   "key": null
+  }
+ ],
+ "app": [
+  {
+   "id": "ap:prof",
+   "title": "Profiles · the audiences, the times, Who's exploringNEW",
+   "depth": 0,
+   "rows": 0,
+   "demo": false,
+   "key": null
+  },
+  {
+   "id": "s8look",
+   "title": "Audience · Family, Explorer, Expert: the named options each picks",
+   "depth": 1,
+   "rows": 0,
+   "demo": false,
+   "key": null
+  },
+  {
+   "id": "ap:time",
+   "title": "Time · Quick, Classic, Deep",
+   "depth": 1,
+   "rows": 0,
+   "demo": false,
+   "key": null
+  },
+  {
+   "id": "s8onb",
+   "title": "Who's exploring · asked once: Family, Explorer or Expert; Skip = Explorer",
+   "depth": 1,
+   "rows": 2,
+   "demo": true,
+   "key": "D.app.onboarding.askAudience"
+  },
+  {
+   "id": "s8set",
+   "title": "Audience in Settings · in the visitor's Settings: who's exploring, the time, the",
+   "depth": 1,
+   "rows": 0,
+   "demo": false,
+   "key": null
+  },
+  {
+   "id": "ap:look",
+   "title": "Look and mode · the Default Mode, the accent, the lookNEW",
+   "depth": 0,
+   "rows": 3,
+   "demo": true,
+   "key": "D.wall.theme.mode"
+  },
+  {
+   "id": "ap:depth",
+   "title": "Depth and motion · corners, spacing, glass, motionNEW",
+   "depth": 0,
+   "rows": 4,
+   "demo": true,
+   "key": "D.wall.theme.roundness"
+  },
+  {
+   "id": "ap:set",
+   "title": "Settings · what the visitor may change: the language, the guide's voice, speed, ",
+   "depth": 0,
+   "rows": 6,
+   "demo": true,
+   "key": "D.app.settings.language"
+  },
+  {
+   "id": "ap:free",
+   "title": "Free colours · the table's values in the bar's look and mode, with their contras",
+   "depth": 0,
+   "rows": 5,
    "demo": false,
    "key": null
   }

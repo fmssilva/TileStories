@@ -27,7 +27,7 @@ const url = labUrl('#probe');
   const ev = () => R('var e=window.__sc.slice();window.__sc.length=0;JSON.stringify(e)').then(JSON.parse);
   const st = () => R('JSON.stringify({view:ui.view,stop:ui.stop,history:ui.history,overlays:ui.overlays})').then(JSON.parse);
   if (process.env.MUTATE) { await R('var b0=back;back=function(){ui.overlays.length=0;return b0()};var s0=screenChanged;screenChanged=function(d){s0(d);s0(d)};cameraOn=function(){return true};""'); console.log('MUTATION: back ignores the overlays, every change told twice, the camera never off'); }
-  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.lang="en";pointOpen("painting");goScreen("card",{stop:"closed",reset:true});renderAll(false);window.__sc.length=0;""';
+  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";pointOpen("painting");goScreen("card",{stop:"closed",reset:true});renderAll(false);window.__sc.length=0;""';
   await R(reset); await W(400);
 
   // ---------- [routed] ----------

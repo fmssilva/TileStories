@@ -347,7 +347,11 @@ order (sizes are guesses):
      - an edited word shows in Coverage with its owner;
      - every composed line is listed with how it speaks.
    - Sonia / Raquel rendered in full, then the registry's 77 new lines in both Azure sets (3,198 characters each): both offered.
-3. **P2.3 · The Editor and Settings.** About 8 files, 2 of them new.
+3. **P2.3 · The Editor and Settings. Done (P2.3a):** Guide › 1 · The mascot › Voice and guide (`editor/guide-voice.js`'s foldout: The
+   voice, Offered to visitors, Coverage with its ▸ on its line, Speaking now, Speeds, Speed, A line with no recording, Voice in this browser
+   (LAB ONLY), Spoken answer, Voice of the answers and its model, the tour's music under them; Captions stays in 2 · The tour › Captions with
+   the highlight); App › Settings (`editor/app-tab.js`: the language, the voice, speed, captions, music, the mascot); Settings › The guide
+   offers the mascot; Forget clears it; tests test10q (the rows, an Editor change reaching the phone, Undo).
    - `editor/guide-voice.js`: the Guide tab › Voice and guide, the rows moved out of six domain modules (`guide/tour.js`,
      `guide/voice.js`, `guide/voice-test.js`, `guide/mascot-profile.js`, `agent/live-voice.js`, `guide/voice-script.js`), each with
      its ▸ demo and undo.
@@ -363,7 +367,7 @@ is two rounds: P2.1 + P2.2, then P2.3 with the language and motion services.
 - P1b.2: the profile model and the Editor kit, which P2.3's rows and `P` layer use.
 - No key may go into a published page; the token Worker comes after the merge (plan §3).
 
-## 6 · Decisions (all accepted: merge plan §5 call 12; built in P2.1 + P2.2, the Editor and Settings rows in P2.3)
+## 6 · Decisions (all accepted: merge plan §5 call 12; built in P2.1 + P2.2, the Editor and Settings rows in P2.3a)
 1. **"The phone's voice" chosen by the visitor: does it also speak the answers?** Recommended: **yes.** One setting changes every
    speaker, as P2's done-when asks. Today the answers still try the live voice first.
 2. **Where "App tab › Settings" lives before P4.** Recommended: **P2.3 starts the App tab with only its Settings section,** in W's

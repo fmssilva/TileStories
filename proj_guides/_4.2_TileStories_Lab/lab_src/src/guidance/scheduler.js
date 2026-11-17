@@ -320,7 +320,7 @@ function gdQuizPick(steps,n,narr){var ok=steps.filter(function(st){return st.q&&
 /* the ordinals said (strong: "the second") before the bare numbers and letters (weak: "two", "b"), so "the second one" is the second */
 var GD_ORD={en:[[["first","1st"],["second","2nd"],["third","3rd"]],[["one","a"],["two","b"],["three","c"]]],pt:[[["primeira","primeiro"],["segunda","segundo"],["terceira","terceiro"]],[["um","uma","a"],["dois","duas","b"],["tres"]]]};
 function gdQuizNorm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/(\d)[ ,.](?=\d{3}\b)/g,"$1").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim()}
-function gdQuizMatch(said,choices,lang){var t=" "+gdQuizNorm(said)+" ",ws=t.trim().split(" "),ord=GD_ORD[lang]||GD_ORD.en,hit=-1;
+function gdQuizMatch(said,choices,lang){var t=" "+gdQuizNorm(said)+" ",ws=t.trim().split(" "),ord=langPack("quiz.ordinals",lang),hit=-1;
   /* a number said that one choice holds */
   var nums=t.match(/\d+/g)||[];choices.forEach(function(c,i){var cn=gdQuizNorm(c).match(/\d+/g)||[];if(nums.some(function(x){return cn.indexOf(x)>=0}))hit=hit===-1?i:-2});if(hit>=0)return hit;
   /* the choice's own words (4 letters or more): the one with most of them said, if only one */
@@ -329,3 +329,6 @@ function gdQuizMatch(said,choices,lang){var t=" "+gdQuizNorm(said)+" ",ws=t.trim
   for(var pass=0;pass<2;pass++)for(var i=0;i<Math.min(choices.length,3);i++){if(ord[pass][i].some(function(w){return ws.indexOf(w)>=0}))return i}return-1}
 /* guess the year: the band of a guess (3, never mocking): within 5 % of the range, within 20 %, or further (older / later) */
 function gdGuessBand(g,v){var r=Math.max(1,+g.to-+g.from),d=Math.abs(+v-+g.n);return d<=r*.05?1:d<=r*.2?2:3}
+
+/* the quiz's spoken ordinals per language ("the second", "a segunda"): a language with none matches the choices' own words only */
+on("lang.packs",function(R){R.add("quiz.ordinals",GD_ORD,[[],[]],"the quiz: a choice said by its place (the second)")});

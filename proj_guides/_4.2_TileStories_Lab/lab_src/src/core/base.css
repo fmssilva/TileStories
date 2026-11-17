@@ -233,7 +233,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .badge.nat{background:#1F4A2A;color:var(--u-new)} .badge.bld{background:#1F3550;color:#9CC4F0} .badge.bro{background:#4A2420;color:#F0A89C}
 .row{display:grid;grid-template-columns:150px minmax(0,1fr) 22px;gap:8px;align-items:center;min-height:24px;margin:3px 0}
 .row.ind{padding-left:16px;grid-template-columns:134px minmax(0,1fr) 22px}
-.row label{color:#CFCFCF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row label{color:#CFCFCF;white-space:normal;overflow-wrap:break-word}
 .help{appearance:none;width:18px;height:18px;border-radius:50%;border:1px solid #555;background:#2B2B2B;color:var(--u-help);font:700 calc(10px*var(--ts-text-step,1))/1 system-ui;cursor:pointer;padding:0}
 select.u,input.u,textarea.u{appearance:none;width:100%;min-width:0;background:var(--u-field);border:1px solid var(--u-edge);color:#E8E8E8;font:calc(12px*var(--ts-text-step,1))/1.2 system-ui,sans-serif;height:22px;padding:0 6px;border-radius:3px}
 textarea.u{height:auto;min-height:40px;padding:4px 6px;resize:vertical;line-height:1.35}

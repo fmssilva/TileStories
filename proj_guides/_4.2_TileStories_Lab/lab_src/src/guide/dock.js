@@ -91,7 +91,8 @@ function dkBars(n){if(!D.guide.pBars)return"";var h="";for(var i=0;i<n;i++)h+="<
 function dkPP(c){var p=G.paused;return'<button type="button" class="'+c+'" data-g="'+(p?"play":"pause")+'" aria-label="'+(p?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+fi(p?"play":"pause")+'</button>'}
 function dkStopB(c){return'<button type="button" class="'+c+'" data-g="stop" aria-label="'+TXH("guide_ctrl_stop")+'">'+fi("stop")+'</button>'}
 function dkStep(k,c){return'<button type="button" class="'+c+'" data-g="'+k+'" aria-label="'+TXH("guide_ctrl_"+k)+'">'+fi(k)+'</button>'}
-function spd(v){return String(+(+v).toFixed(2))}
+/* a speed as the visitor reads it, in the language's own form (1.5 or 1,5: services/language.js's fmtNum) */
+function spd(v){return fmtNum(+(+v).toFixed(2))}
 /* the speed chip: shown when the panel has it and the speeds offer a choice (AudioSpeedRule.OffersChoice: Off has only normal speed) */
 function dkSpeed(){if(D.guide.pSpeed===false||voiceSpeeds().length<2)return"";var v=guideSpeed();return'<button type="button" class="gd-speed" data-g="speed" aria-label="'+esc(fmt(TXT("dock_speed"),spd(v)))+'">'+spd(v)+'×</button>'}
 /* round 21: back 10 s and forward 10 s beside Play (guide/controls.js's seekBy, on the tour's timeline) */
@@ -228,7 +229,7 @@ function earcon(up){if(!D.guide.earcons)return;try{actx=actx||new (window.AudioC
 function micBlockedNote(){return TXT(window.top!==window?"dock_mic_framed":"dock_mic_none")}
 function listen(hold){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(G.on&&!G.paused&&(G.utter||G.timer)){pauseTour();G.talk="interrupted";earcon(false);haptic()}
   if(!R){heard(null,"none");return}var rec;try{rec=new R()}catch(e){heard(null,"none");return}
-  rec.lang=P.lang==="pt"?"pt-PT":"en-GB";rec.interimResults=true;rec.continuous=!!hold;G.rec=rec;var got="";
+  rec.lang=langLocale();rec.interimResults=true;rec.continuous=!!hold;G.rec=rec;var got="";
   rec.onresult=function(ev){got="";for(var i=0;i<ev.results.length;i++)got+=ev.results[i][0].transcript;var h=ph.querySelector(".gd-hint");if(h)h.textContent=got||TXT("dock_listening")};
   rec.onerror=function(e){G.rec=null;heard(null,e.error)};rec.onend=function(){if(G.rec!==rec)return;G.rec=null;heard(got,null)};
   try{rec.start();G.talk="listening";earcon(true);haptic();renderGuide()}catch(e){heard(null,"start")}}

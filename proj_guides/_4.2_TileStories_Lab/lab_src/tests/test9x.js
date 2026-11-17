@@ -37,21 +37,21 @@ const url = labUrl('#probe');
   if (process.env.MUTATE) { await R(MUT); console.log('MUTATION: the set by its count, the old introduction, no room under a beat card, no mascot at the hero, the tail off the head, the guess at 8 s'); }
   /* the audio stubbed: a recorded line "plays" at once and ends 300 ms later (no sound, no file read) */
   await R('HTMLMediaElement.prototype.play=function(){var a=this;clearTimeout(a._stubT);a._stubT=setTimeout(function(){try{a.dispatchEvent(new Event("ended"))}catch(e){}},window.__stubMs||300);return Promise.resolve()};""');
-  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdBeatClose();if(G.gd.sc12)gd12Done([true,"",""]);gdStop("test");D.card.hints.on=false;LAB.previewBar=false;P.lang="${o && o.lang || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="phone";D.wall.theme.mode="light";LAB.rowDemo=false;LAB.gdSR=false;P.guide.speed=null;P.profile.audience="explorer";D.guide.voice.set=VOICE_DEFAULT;D.guide.panel="dock";D.guide.look="ink";D.guide.dockStart="mini";D.guide.mascot=true;D.guide.gbtn="both";D.guidance.on=false;`;
+  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdBeatClose();if(G.gd.sc12)gd12Done([true,"",""]);gdStop("test");D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="${o && o.lang || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="phone";D.wall.theme.mode="light";LAB.rowDemo=false;LAB.gdSR=false;P.guide.speed=null;P.profile.audience="explorer";D.guide.voice.set=VOICE_DEFAULT;D.guide.panel="dock";D.guide.look="ink";D.guide.dockStart="mini";D.guide.mascot=true;D.guide.gbtn="both";D.guidance.on=false;`;
   const box = async sel => p.locator('#ph ' + sel).first().boundingBox({ timeout: 2500 }).catch(() => null);
   const tapEl = async sel => { const r = await box(sel); if (!r) return false; await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
 
   // ---------- [settings] 1 · The mascot: the foldouts in order, each row's ▸ ----------
   await R('ui.tab="guide";ui.level=2;ui.op={};ui.op.s7mascot=true;renderEditor();""');
   const fos = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s7mascot"] > .inner > details[data-fo]\'),function(d){return d.dataset.fo+"|"+d.querySelector("summary").textContent.split(" · ")[0]})');
-  ok('[settings] 1 · The mascot holds its global settings, one foldout each, in this order: Who, Look, Voice, Speech on screen, Manner, Moments',
-    JSON.stringify(fos) === JSON.stringify(['s7who|Who', 'gt:look|Look', 'gt:voice|Voice', 'gt:speech|Speech on screen', 'gt:manner|Manner', 'gt:moments|Moments']), fos);
-  const want = { s7who: ['Name', 'First introduction', 'Where the name shows'], 'gt:voice': ['The voice', 'Speeds', 'Speed', 'A line with no recording', 'Voice in this browser', 'Voice of the answers', 'Coverage', 'Speaking now'],
+  ok('[settings] 1 · The mascot holds its global settings, one foldout each, in this order: Who, Look, Voice and guide, Speech on screen, Manner, Moments',
+    JSON.stringify(fos) === JSON.stringify(['s7who|Who', 'gt:look|Look', 'gt:voice|Voice and guide', 'gt:speech|Speech on screen', 'gt:manner|Manner', 'gt:moments|Moments']), fos);
+  const want = { s7who: ['Name', 'First introduction', 'Where the name shows'], 'gt:voice': ['The voice', 'Offered to visitors', 'Coverage', 'Speaking now', 'Speeds', 'Speed', 'A line with no recording', 'Voice in this browser', 'Spoken answer', 'Voice of the answers', 'Music bed', 'Music volume', 'Under the voice', 'Track', 'Playing now'],
     'gt:speech': ['Highlight what is read', 'Highlight style', 'Trail', 'Glide', 'Words during a tour', 'Its height', "A tip's bubble", 'The panels in dark mode', 'Try'], 'gt:manner': ['Size', 'Liveliness', 'Mouth', 'How it moves', 'Moods', 'Tap on the mascot', 'Try'], 'gt:moments': ['Introduction', 'Walks to the wall', 'Try'] };
   const rows = await R(`var W=${JSON.stringify(want)},o={};Object.keys(W).forEach(function(id){var f=ed.querySelector('[data-fo="'+id+'"] > .inner');o[id]=f?[].map.call(f.querySelectorAll(":scope > .row > label"),function(l){return l.firstChild?l.firstChild.textContent:""}):null});o`);
   ok('[settings] ...each foldout holds its rows (the voice and the highlight borrowed from Narration, Ask and Captions)', Object.keys(want).every(k => JSON.stringify(rows[k]) === JSON.stringify(want[k])), rows);
-  const links = await R('[!!rowEl(ed,"s7voice","Voice and speed"),!!rowEl(ed,"s7ask","The answers\' voice"),!!rowEl(ed,"s7cap","Highlight"),!rowEl(ed,"s7voice","Sources"),!rowEl(ed,"s7cap","Highlight style")]');
-  ok('[settings] ...where the rows were: one link row each (Narration, Ask\'s answers, Captions), the rows themselves gone from there', links.every(Boolean), links);
+  const links = await R('[!ed.querySelector(\'[data-fo="s7voice"]\'),!!rowEl(ed,"s7ask","The answers\' voice"),!!rowEl(ed,"s7cap","Highlight"),!rowEl(ed,"gt:voice","Sources"),!rowEl(ed,"s7cap","Highlight style")]');
+  ok('[settings] ...where the rows were: one link row each (Ask\'s answers, Captions), the rows themselves gone from there; the Music foldout taken apart into Voice and guide', links.every(Boolean), links);
   /* every row of the section: its ▸ (the label's, or the row's own) shows its demo on the phone */
   await R('ui.level=9;ui.op={};renderEditor();""');
   const demos = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s7mascot"] .row\'),function(r,i){var l=r.querySelector("label"),k=rowKey(r),pl=r.querySelector("[data-mpdemo],[data-vsdemo],.atplay");return{i:i,label:l?l.textContent:"",key:k,rd:!!(l&&l.classList.contains("rd")),play:!!pl}})');
@@ -86,7 +86,7 @@ const url = labUrl('#probe');
     await until('gd12Kind("promise")', 30000);
     const beat = await R('(ph.querySelector(".gdbeat .bt-eye")||{}).textContent||""');
     await R(base({ lang: l }) + 'gd12Keep();setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);""'); await W(200);
-    const fab = await R('[(ph.querySelector(".azfab")||{getAttribute:function(){return""}}).getAttribute("aria-label"),TXT("cam_ask"),introLine(P.lang,"x","intro_ask_arrow"),TXT("te_len_view")]');
+    const fab = await R('[(ph.querySelector(".azfab")||{getAttribute:function(){return""}}).getAttribute("aria-label"),TXT("cam_ask"),introLine(langNow().lang,"x","intro_ask_arrow"),TXT("te_len_view")]');
     nm[l] = { mini, open, eye, beat, fab };
   }
   const isL = s => /\bLumi\b/.test(s) && !/\bAzu\b/.test(s);
@@ -124,7 +124,7 @@ const url = labUrl('#probe');
     while ((m = re.exec(s))) hits.push(name + ': ' + s.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, ' '));
   }
   ok('[audit] no module but the voice service (services/voice.js, and its Editor rows listing the device voices) touches the device voice or picks a voice (speechSynthesis, getVoices, an utterance, a voice\'s name or id): every line goes through say()', hits.length === 0, hits.slice(0, 8));
-  const live = await R('(function(){var k=P.lang,o=[];["en","pt"].forEach(function(l){P.lang=l;o.push(voicePlan("answer").order.filter(function(s){return s.src==="live"})[0].voice)});P.lang=k;return o})()');
+  const live = await R('(function(){var k=langNow().lang,o=[];["en","pt"].forEach(function(l){P.profile.lang=l;o.push(voicePlan("answer").order.filter(function(s){return s.src==="live"})[0].voice)});P.profile.lang=k;return o})()');
   ok('[audit] ...the live voice speaks in the chosen voice (Azure: Ryan and Duarte, no longer Sonia and Raquel)', live[0] === 'en-GB-RyanNeural' && live[1] === 'pt-PT-DuarteNeural', live);
 
   // ---------- [intro] the new words, warm, naming a control on the screen ----------

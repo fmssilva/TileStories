@@ -26,7 +26,7 @@ const url = labUrl('#probe');
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (process.env.MUTATE) { await R('var gdCheck0=gdCheck;gdCheck=function(it,items,v,ctx,now){if(it.kind==="fun"&&ctx.tour)ctx=Object.assign({},ctx,{tour:Object.assign({},ctx.tour,{paused:true})});return gdCheck0(it,items,v,ctx,now)}'); console.log('MUTATION: Fun is let through during a tour (the hold removed)'); }
   // the device voice, muted: its words go on by time, the same on every run; the guidance quiet unless a check asks for it
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.captions=true;D.guide.pWords="prompter";D.guide.pBars=true;D.guide.pSpeed=true;D.guide.chips=true;D.guide.voice.speed=1;P.guide.speed=null;D.guidance.on=false;D.guide.music=false;P.guide.music=null;P.guide.musicVol=null;';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.captions=true;D.guide.pWords="prompter";D.guide.pBars=true;D.guide.pSpeed=true;D.guide.chips=true;D.guide.voice.speed=1;P.guide.speed=null;D.guidance.on=false;D.guide.music=false;P.guide.music=null;P.guide.musicVol=null;';
   const tourAt = async (look, id, h, dark) => { await R(base + `P.profile.mode="${(!!dark) ? 'dark' : 'phone'}";D.wall.theme.mode=${dark ? '"dark"' : '"light"'};D.guide.look="${look}";if(G.on)stopTour();ui.view="card";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="${h || 'mini'}";renderGuide()`); await W(300);
     // round 22: the tour reaches its block as a visitor would (an eased scroll, the hand's travel): the panel is measured once it has landed
     await until('!tsBusy()&&!G.trav&&!DH.job&&performance.now()>=(G.autoScrollTill||0)', 6000); await W(400); };
@@ -189,9 +189,9 @@ const url = labUrl('#probe');
   ok('The credited track chosen (a real tap): its credit line under the choice; a CC0 track: none', c1[0] === 'cabezon-duuiensela' && /Joan Benson/.test(c1[1]) && c2[0] === 'exploration' && !c2[1], [c1, c2]);
   await R('D.app.settings.guide.music=false;renderPhone(true)'); ok('Visitor can choose the music Hidden: no Music in Settings', await R('!ph.querySelector(".vmusic")'));
   await R('D.app.settings.guide.music=true;P.guide.music=null;setOverlay("settings",false);renderPhone(true)');
-  await R('ui.tab="guide";D.guide.musicTrack="cabezon-duuiensela";renderEditor()'); const e1 = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s7voice"] .row\'),function(r){return r.querySelector("label").textContent}).join("|")+"#"+((ed.querySelector(".mcredit")||{}).textContent||"")');
+  await R('ui.tab="guide";D.guide.musicTrack="cabezon-duuiensela";renderEditor()'); const e1 = await R('[].map.call(ed.querySelectorAll(\'[data-fo="gt:voice"] .row\'),function(r){return r.querySelector("label").textContent}).join("|")+"#"+((ed.querySelector(".mcredit")||{}).textContent||"")');
   await R('D.guide.musicTrack="exploration";renderEditor()'); const e2 = await R('!!ed.querySelector(".mcredit")');
-  ok('The Editor: Music volume, Under the voice, Track (the manifest\'s, the Soft drone, Add your own…), its Credit for a credited track only, Playing now, Visitor can choose the music', /Music volume\|Under the voice\|Track\|Credit\|Playing now\|Visitor can choose the music/.test(e1) && /Joan Benson/.test(e1) && !e2 && await R('var o=[].map.call(ed.querySelectorAll(\'[data-sel="@D.guide.musicTrack"] option\'),function(x){return x.value});o[0]==="exploration"&&o.slice(-2).join()==="drone,own"&&o.indexOf("cabezon-duuiensela")>0'), e1);
+  ok('The Editor (1 · The mascot › Voice and guide): Music volume, Under the voice, Track (the manifest\'s, the Soft drone, Add your own…), its Credit for a credited track only, Playing now', /Music volume\|Under the voice\|Track\|Credit\|Playing now/.test(e1) && /Joan Benson/.test(e1) && !e2 && await R('var o=[].map.call(ed.querySelectorAll(\'[data-sel="@D.guide.musicTrack"] option\'),function(x){return x.value});o[0]==="exploration"&&o.slice(-2).join()==="drone,own"&&o.indexOf("cabezon-duuiensela")>0'), e1);
   tsec('music');
 
   // ---------- 11. the green ▸ and every new row's demo ----------
@@ -201,7 +201,7 @@ const url = labUrl('#probe');
   const keys = ['D.guide.look', 'D.guide.pWords', 'D.guide.pBars', 'D.guide.pSpeed', 'D.guide.voice.speed', 'D.guide.musicVol', 'D.guide.musicDuck', 'D.guide.musicTrack', 'D.app.settings.guide.music', 'D.guide.music'];
   const shown = [];
   for (const k of keys) {
-    await R(base + 'if(G.on)stopTour();document.body.dataset.rowdemo="";ui.tab="guide";renderEditor();ed.querySelectorAll(\'[data-fo="gt1"],[data-fo="s7dock"],[data-fo="s7voice"]\').forEach(function(f){f.open=true})');
+    await R(base + 'if(G.on)stopTour();document.body.dataset.rowdemo="";ui.tab="'+(k.indexOf("D.app.")===0?"app":"guide")+'";renderEditor();ed.querySelectorAll(\'[data-fo="gt1"],[data-fo="s7dock"],[data-fo="gt:voice"],[data-fo="ap:set"]\').forEach(function(f){f.open=true})');
     // round 21 (21.10): Speed moved to 1 · The mascot › Voice (round 19): the foldouts above each row opened by real clicks, as the developer does
     const rsel = `.row:has([data-set="@${k}"],[data-sel="@${k}"],[data-num="@${k}"])`; await openAbove(rsel + ' > label');
     const lb = p.locator(rsel + ' > label.rd').first();

@@ -38,7 +38,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: the hand starts on its target, the scroll jumps, no opening zoom, no block in use, no bar and the rest dimmed, reduced motion ignored');
   }
   const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");if(G.ga.card)gaCardLeave();G.te.open=false;
-    D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;P.introSeen=true;D.guide.intro="off";P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="${(!!(o && o.dark)) ? 'dark' : 'phone'}";D.wall.theme.mode="${o && o.dark ? 'dark' : 'light'}";
+    D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;D.guide.intro="off";P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="${(!!(o && o.dark)) ? 'dark' : 'phone'}";D.wall.theme.mode="${o && o.dark ? 'dark' : 'light'}";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.voice.speed=1;P.guide.speed=null;D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;D.guide.mascot=true;
     D.guide.tourWords="tele";D.guide.hand="shown";D.guide.inUse=true;D.guide.scroll="natural";D.guide.cue="${MUT ? 'spotlight' : 'bar'}";
     D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;G.gd.demo=false;gdChip(null);DH.log=[];DH.useLog=[];PO.log=[];ui.view="card";ui.stop="full";renderAll(false);""`;

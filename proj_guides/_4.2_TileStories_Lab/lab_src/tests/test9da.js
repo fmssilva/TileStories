@@ -29,7 +29,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   const size = async sel => { const r = await box(sel); return r ? [Math.round(r.width), Math.round(r.height)] : [0, 0]; };
   if (process.env.MUTATE) { await R('resumeTourAt=function(pt){pt=pt||G.resumeAt;if(!pt)return;G.resumeAt=null;hideStopUi();if(G.on)stopTour();startTour()}'); console.log('MUTATION: the toast\'s Resume starts the tour again from the start (no step, no sentence)'); }
   // the device voice, muted: its words go on by time (one every ~350 ms), the same on every run
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.swipeCompact=true;D.guide.stopUndo="toast";D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=true;D.guide.azuTap="play";D.guide.life="lively";D.poi.solemn=false;D.guide.captions=true;G.resumeAt=null;hideStopUi();LAB.wall="ribeira";setOverlay("ask",false);setOverlay("settings",false);';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.swipeCompact=true;D.guide.stopUndo="toast";D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=true;D.guide.azuTap="play";D.guide.life="lively";D.poi.solemn=false;D.guide.captions=true;G.resumeAt=null;hideStopUi();LAB.wall="ribeira";setOverlay("ask",false);setOverlay("settings",false);';
   const tourAt = async (id, h) => { await R(base + `if(G.on)stopTour();ui.view="card";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="${h || 'mini'}";renderGuide()`); await W(500); };
   const past = async () => { await R(base + 'if(G.on)stopTour();setOverlay("menu",false);ui.view="card";ui.stop="full";renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); };
 
@@ -45,7 +45,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   }
   await R('stopTour();P.profile.mode="phone";renderAll(false)');
   // b. the mouth on a recorded line: at a pause it rests (the curves do not hold it open); under Reduce Motion it does not move
-  await R(base + 'P.guide.mute=false;P.lang="pt";D.guide.azuStyle="tile";D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="card";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
+  await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.azuStyle="tile";D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="card";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
   const curves = await until('mouthNow().kind==="curves"&&G.recAudio&&G.recAudio.currentTime>.6', 8000);
   await R('G.explicitPause=true;pauseTour();G.explicitPause=false'); await W(200);
   const held = new Set(); for (let i = 0; i < 10; i++) { held.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await W(60); }
@@ -54,7 +54,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await R('P.profile.motion="reduced";resumeTour()'); await W(300);
   const still = new Set(); for (let i = 0; i < 15; i++) { still.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await W(70); }
   ok('b. ...under Reduce Motion, while it plays, the mouth does not move', still.size === 1 && await R('!!G.recAudio&&!G.recAudio.paused'), [...still]);
-  await R('P.profile.motion="phone";stopTour();P.guide.mute=true;P.lang="en";D.guide.voice.set="device"');
+  await R('P.profile.motion="phone";stopTour();P.guide.mute=true;P.profile.lang="en";D.guide.voice.set="device"');
   // c. the wall's answers: the voice service's one order (an answer: live first), Speaking now says which; no camSay.source any more
   await R(base + 'D.guide.voice.set=VOICE_DEFAULT;window.LABKEYS={};ui.view="card";ui.stop="closed";setOverlay("ask",true);renderPhone(false);ui.tab="guide";renderEditor()'); await R('camSay("Test answer on the wall.")'); await W(300);
   const c1 = await R('[extPoint("camSay.source").length,voiceNow()&&voiceNow().src,voiceNow()&&voiceNow().answer,(ed.querySelector(".saynow")||{}).textContent,ph.querySelector(".ca-ans").textContent]');

@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=true;P.lang="en";P.guide.mute=true;ui.view="story";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=true;P.profile.lang="en";P.guide.mute=true;ui.view="story";ui.stop="full";renderAll(false)');
   const r2 = () => R('scr.querySelector(\'[data-ref="r:r2"]\').textContent');
   // 1. Explorer reads the default; Family and Expert their own words; a field without its own words falls back
   const def = await r2();
@@ -16,11 +16,11 @@ const url = labUrl('#probe');
   await R('P.profile.audience="expert";renderAll(false)'); const exp = await r2();
   ok('The same paragraph: the default (Explorer), Family\'s words, Expert\'s words', /cramped/.test(def) && /too small/.test(fam) && /trade arrived/.test(exp), [def.slice(0, 30), fam.slice(0, 30), exp.slice(0, 30)]);
   ok('A field with no Expert words falls back to the default', await R('scr.querySelector(\'[data-ref="r:r3"]\').textContent') === await R('P.profile.audience="explorer";renderAll(false);scr.querySelector(\'[data-ref="r:r3"]\').textContent'));
-  await R('P.lang="pt";P.profile.audience="family";renderAll(false)');
+  await R('P.profile.lang="pt";P.profile.audience="family";renderAll(false)');
   ok('...in Portuguese too', /pequeno demais/.test(await r2()));
   await R('D.words.ov["r:r2"].family.text.pt="";renderAll(false)');
   ok('A missing Portuguese override falls back to the default\'s Portuguese (never to the English override)', /Quando|D\\. Manuel|castelo/.test(await r2()) && !/too small/.test(await r2()), (await r2()).slice(0, 40));
-  await R('D.words.ov["r:r2"].family.text.pt="O rei D. Manuel achava o castelo no monte pequeno demais.";P.lang="en";renderAll(false)');
+  await R('D.words.ov["r:r2"].family.text.pt="O rei D. Manuel achava o castelo no monte pequeno demais.";P.profile.lang="en";renderAll(false)');
   // 2. an AI draft not reviewed never shows; reviewed, it does
   await R('ui.view="story";renderAll(false)');
   const r9 = () => R('scr.querySelector(\'[data-ref="r:r9"]\').textContent');

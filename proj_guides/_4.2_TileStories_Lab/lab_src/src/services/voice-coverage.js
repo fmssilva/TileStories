@@ -13,8 +13,8 @@ function vsPoints(){var W=typeof WALLS!=="undefined"&&WALLS.ribeira?WALLS.ribeir
 function vsName(id,lang){var p=pointOf(id);return String(wordIn(p&&p.hero&&p.hero.title,lang||"en")||id)}
 /* every line: [{where, owner, lang, text, how, n}] (n: how many places say the same words); o.lang: one language only. Each owner joins
    voice.lines with function(R): R.lang, R.points, R.name(id), R.tx(key), R.add(owner, where, text, how), R.tours(fn) */
-function voiceLines(o){o=o||{};var out=[],seen={},keep={lang:P.lang,aud:P.profile.audience,tm:G.tm},langs=o.lang?[o.lang]:langCodes();
-  try{langs.forEach(function(l){P.lang=l;
+function voiceLines(o){o=o||{};var out=[],seen={},keep={aud:P.profile.audience,tm:G.tm},langs=o.lang?[o.lang]:langCodes();
+  try{langs.forEach(function(l){withLang(l,function(){
     var R={lang:l,points:vsPoints(),name:function(id){return vsName(id,l)},tx:function(k){return nameFill(wordIn(D.words.tx[k],l),l)},
       add:function(owner,where,text,how){text=String(text==null?"":text).replace(/\s+/g," ").trim();if(!text)return;var k=l+"|"+text;if(seen[k]){seen[k].n++;return}
         var x={where:where,owner:owner,lang:l,text:text,how:how||"recorded",n:1};seen[k]=x;out.push(x)},
@@ -23,12 +23,12 @@ function voiceLines(o){o=o||{};var out=[],seen={},keep={lang:P.lang,aud:P.profil
         var w=p.id==="painting"?(atTour("painting").written||(!atIsGen(D.tour.guideSteps)?D.tour.guideSteps:null)):atTour(p.id).written;if(w)T.push({point:p,name:nm,steps:w,label:"The written tour of "+nm,aud:true});
         T.push({point:p,name:nm,steps:atSteps(p.id),label:"The tour of "+nm+" (from its card)",aud:false});
         T.forEach(function(t){(t.aud?PROFILE_AUDIENCES:[P.profile.audience]).forEach(function(a){P.profile.audience=a;ovMap();t.an=t.aud&&a!=="explorer"?" · "+AUDN[a]:"";fn(t)});P.profile.audience=keep.aud;ovMap()})})}};
-    emit("voice.lines",R)})}
-  finally{P.lang=keep.lang;P.profile.audience=keep.aud;G.tm=keep.tm;ovMap()}
+    emit("voice.lines",R)})})}
+  finally{P.profile.audience=keep.aud;G.tm=keep.tm;ovMap()}
   return out}
 /* the registry is made again only when what it is made from changed (the words, the tours, the cards, the games' data, the guide's and
    the guidance's settings, the audiences): the Editor draws the Guide tab often (the self-test's walk at each control) */
-function vsSig(){try{return JSON.stringify([D.words.tx,D.tour,ui.fullSteps,D.poi.card,D.poi.story,D.guide,D.guidance.items,D.guidance.kinds,D.app.audiences])}catch(e){return String(Math.random())}}
+function vsSig(){try{return JSON.stringify([D.wall.langs.list,D.words.tx,D.tour,ui.fullSteps,D.poi.card,D.poi.story,D.guide,D.guidance.items,D.guidance.kinds,D.app.audiences])}catch(e){return String(Math.random())}}
 function vsScript(){var k=vsSig();if(!G.vsMemo||G.vsMemo.k!==k)G.vsMemo={k:k,sc:voiceLines()};return G.vsMemo.sc}
 /* a line recorded in a set: found by what it says in its language */
 function vsCovered(x,set){return!!(set&&set.files&&set.files[fnvKey(x.lang+"|"+x.text)])}
@@ -37,6 +37,9 @@ function voiceCoverage(setId){var set=setId?voiceSets().filter(function(s){retur
     miss=rec.filter(function(x){return!vsCovered(x,set)});
   return{set:set,all:rec.length,have:rec.length-miss.length,miss:miss.map(function(x){return{where:x.where,owner:x.owner,lang:x.lang,text:x.text}}),
     composed:sc.filter(function(x){return x.how==="live"&&x.lang===(langCodes()[0]||"en")}).map(function(x){return{where:x.where,owner:x.owner,how:x.how}})}}
+/* a set's lines in one language: {have, all} (Languages & Terms › Ready for visitors) */
+function voiceCoverageIn(setId,lang){var set=voiceSets().filter(function(s){return s.id===setId})[0]||null,rec=vsScript().filter(function(x){return x.how!=="live"&&x.lang===lang});
+  return{have:rec.filter(function(x){return vsCovered(x,set)}).length,all:rec.length}}
 /* a set visitors may be offered: published (not this computer's private Edge sets), not developer-only (ElevenLabs and Gemini: merge
    plan §5 call 2), and covering every line in every language; the phone's voice is always offered */
 var VOICE_DEV_ONLY={eleven:"ElevenLabs is a developer option (Creator plan credits)",gemini:"Gemini is developer-only (10 requests a day)",edge:"Edge is this computer's only (no licence to publish)"};

@@ -311,9 +311,9 @@ GDSCENES7.forEach(function(s){s.where="wall";AGSCENES.push(s)});
    the camera refused then allowed, a later launch (Welcome back, no pages). Each starts the app as the preview bar's Start the app does,
    taps the pages as a finger does (gsTouch) and checks the phone; it keeps what it changes (the guidance, Where to ask, the audience, the
    language, the camera's permission, Remember across visits) and gives it back after ----- */
-function gd8Keep(where){G.gd.sc8={g:JSON.parse(JSON.stringify(D.guidance)),where:D.app.onboarding.askAudience,seen:P.profile.asked,aud:P.profile.audience,len:P.profile.time,lang:P.lang,cam:G.gd.camPerm};
-  gdScSetup(10,false);D.app.onboarding.askAudience=where||"card";P.lang="en"}
-function gd8Done(r){var k=G.gd.sc8;if(k){if(G.gd.pages)gdPagesEnd("the scene ended",false);gdStop("the scene ended");D.app.onboarding.askAudience=k.where;P.profile.asked=k.seen;P.profile.audience=k.aud;P.profile.time=k.len;P.lang=k.lang;G.gd.camPerm=k.cam;
+function gd8Keep(where){G.gd.sc8={g:JSON.parse(JSON.stringify(D.guidance)),where:D.app.onboarding.askAudience,seen:P.profile.asked,aud:P.profile.audience,len:P.profile.time,lang:P.profile.lang,cam:G.gd.camPerm};
+  gdScSetup(10,false);D.app.onboarding.askAudience=where||"card";setProfile("lang","en")}
+function gd8Done(r){var k=G.gd.sc8;if(k){if(G.gd.pages)gdPagesEnd("the scene ended",false);gdStop("the scene ended");D.app.onboarding.askAudience=k.where;P.profile.asked=k.seen;P.profile.audience=k.aud;P.profile.time=k.len;setProfile("lang",k.lang);G.gd.camPerm=k.cam;
     renderPhone(false);D.guidance=k.g;G.gd.sc8=null;renderPhone(false)}return gdScDone(r)}
 /* the page showing (its kind, or the camera's state), and a tap on one of its controls */
 function gd8Page(){var L=ph.querySelector(".gdpages:not(.gd-out)");return L?L.dataset.page+(L.dataset.cam?":"+L.dataset.cam:""):""}
@@ -506,10 +506,10 @@ GDSCENES12.forEach(function(s){s.where="card";AGSCENES.push(s)});
    and hear it back, tap too early, pause in a window, the Compact dock's Heard it!, Portuguese with its own word; Find it on the wall: find
    it, the hint, I give up, the wall lost. Each keeps what it changes (round 12's gd12Keep / gd12Done) and taps as a finger does ----- */
 function gd13Only(ids,x){gd12Only([]);["dontsay","findwall"].forEach(function(id){D.guidance.items[id].on=ids.indexOf(id)>=0});["quizpromise","quizfinale","guessyear","water","cookie"].forEach(function(id){D.guidance.items[id].on=ids.indexOf(id)>=0});
-  G.gd.sc13={lang:P.lang,dock:D.guide.dockStart,word:JSON.parse(JSON.stringify(D.tour.tourWord)),find:JSON.parse(JSON.stringify(D.tour.tourFind)),cam:[ui.camX,ui.camY,ui.camZoom]};if(x)x()}
-function gd13Done(r){var k=G.gd.sc13;if(k){G.gd.sc13=null;var st=ph.querySelector(".stv");if(st&&typeof stateHide==="function")stateHide();P.lang=k.lang;D.guide.dockStart=k.dock;D.tour.tourWord=k.word;D.tour.tourFind=k.find;ui.camX=k.cam[0];ui.camY=k.cam[1];ui.camZoom=k.cam[2]}gdWordOff();gdTailEnd();return gd12Done(r)}
+  G.gd.sc13={lang:P.profile.lang,dock:D.guide.dockStart,word:JSON.parse(JSON.stringify(D.tour.tourWord)),find:JSON.parse(JSON.stringify(D.tour.tourFind)),cam:[ui.camX,ui.camY,ui.camZoom]};if(x)x()}
+function gd13Done(r){var k=G.gd.sc13;if(k){G.gd.sc13=null;var st=ph.querySelector(".stv");if(st&&typeof stateHide==="function")stateHide();setProfile("lang",k.lang);D.guide.dockStart=k.dock;D.tour.tourWord=k.word;D.tour.tourFind=k.find;ui.camX=k.cam[0];ui.camY=k.cam[1];ui.camZoom=k.cam[2]}gdWordOff();gdTailEnd();return gd12Done(r)}
 /* Don't say it!'s span reached: the tour moved to the seam before it (the steps up to it heard) */
-function gd13Word(){var w=gdWordOf(P.lang||"en"),j=D.tour.guideSteps.findIndex(function(s){return s.id===w.span[0]});return gd12Seam(D.tour.guideSteps[j-1].id)}
+function gd13Word(){var w=gdWordOf(langNow().lang),j=D.tour.guideSteps.findIndex(function(s){return s.id===w.span[0]});return gd12Seam(D.tour.guideSteps[j-1].id)}
 /* a tap on Azu (or Heard it!) as a finger does, in each window as it opens (catch: which slips to catch, by their order: [true, false…]) */
 function gd13Catch(plan,how){var n=0;return new Promise(function(res){var iv=setInterval(function(){var d=G.gd.ds;if(!d||!d.on||!G.on){clearInterval(iv);res(n);return}var t=gdWordClock();
   d.order.forEach(function(k,i){var s=d.slips[k];if(s.caught||s.tried||!d.wins.some(function(w){return w.key===k&&t>=w.s+250&&t<=w.e}))return;s.tried=true;if(plan[i]===false)return;n++;
@@ -571,7 +571,7 @@ var GDSCENES13=[
     act:function(){this.arrange();startTour();return gdScWait(function(){return!!G.gd.plan},3000).then(function(){gd13Word();return gdScWait(function(){return G.gd.ds&&G.gd.ds.on&&!G.gd.tail},30000)}).then(function(on){ui.dockH="compact";renderGuide();
       return gdScWait(function(){return!!ph.querySelector(".gdheard")},2000).then(function(b){var sz=gsSize(".gdheard");return gd13Catch([true],"heard").then(function(){return gdScWait(function(){return G.gd.ds&&G.gd.ds.caught>0||G.gd.plan.wordScore&&G.gd.plan.wordScore.caught>0},20000)}).then(function(c){
         var ans="Heard it! "+(b?"shown, "+sz.join(" × ")+" px":"missing")+"; caught "+(c?"yes":"no")+".";return gd13Done(on&&b&&sz[1]>=44&&c?[true,"Heard it! caught the slip at Compact",ans]:[false,"Heard it! did not come as it should",ans])})})})}},
-  {id:"gd13_pt",label:"Guidance · Don't say it!: Portuguese with its own word",setup:function(){gd12Keep()},arrange:function(){gd13Only(["dontsay"],function(){P.lang="pt"})},
+  {id:"gd13_pt",label:"Guidance · Don't say it!: Portuguese with its own word",setup:function(){gd12Keep()},arrange:function(){gd13Only(["dontsay"],function(){setProfile("lang","pt")})},
     q:T("nothing: the tour in Portuguese; the mascot announces its own word and the visitor taps the mascot at the first slip","nada: a visita em português; a mascote anuncia a sua própria palavra e o visitante toca na mascote no primeiro deslize"),
     expect:T("“Só por diversão: nesta parte vou tentar não dizer “palácio”…”, the Portuguese word on the card; the first “palácio” caught.","“Só por diversão: nesta parte vou tentar não dizer “palácio”…”, a palavra em português no cartão; o primeiro “palácio” apanhado."),
     act:function(){this.arrange();renderAll(true);startTour();return gdScWait(function(){return!!G.gd.plan},3000).then(function(){gd13Word();return gdScWait(function(){return gd12Kind("word")},8000)}).then(function(a){var line=ph.querySelector(".gdbeat .bt-line"),lt=line?line.textContent:"";

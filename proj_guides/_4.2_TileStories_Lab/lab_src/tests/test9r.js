@@ -32,7 +32,7 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   const secs = await R('[].map.call(ed.querySelectorAll(":scope > details[data-fo]"),function(d){return d.dataset.fo+"|"+d.querySelector(":scope > summary").textContent.split(" · ").slice(0,2).join(" · ")})');
   ok('The six sections in order: 1 · Azu, 2 · The tour, 3 · Games on the tour, 4 · Azu speaks up, 5 · Ask Azu, 6 · Preview & Test (last: round 14b) (Mascot and Fun › On the tour keep their ids as sections)',
     JSON.stringify(secs) === JSON.stringify(['s7mascot|1 · The mascot', 'gt1|2 · The tour', 'gd:g:ontour|3 · Games on the tour', 'gt4|4 · The mascot speaks up', 'gt3|5 · Ask the mascot', 'gt0|6 · Preview & Test']), secs);
-  const PARENT = { s7vtest: 'gt0', 'gd:sim': 'gt0', 'gd:visitor': 'gt0', 'gt:tools': 'gt:look', s7voice: 'gt1', s7cap: 'gt1', s7focus: 'gt1', s7coach: 'gt1', s7dock: 'gt1', 'gt:ways': 'gt1',
+  const PARENT = { s7vtest: 'gt0', 'gd:sim': 'gt0', 'gd:visitor': 'gt0', 'gt:tools': 'gt:look', s7cap: 'gt1', s7focus: 'gt1', s7coach: 'gt1', s7dock: 'gt1', 'gt:ways': 'gt1',
     s7gbtn: 'gt:ways', s7hero: 'gt:ways', s7block: 'gt:ways', s7resume: 'gt:ways', 'gd:pair:quizpromise': 'gd:g:ontour', 'gd:i:quizpromise': 'gd:pair:quizpromise', 'gd:i:quizfinale': 'gd:pair:quizpromise',
     'gd:i:guessyear': 'gd:g:ontour', 'gd:i:dontsay': 'gd:g:ontour', 'gd:i:findwall': 'gd:g:ontour', 'gd:var:water': 'gd:g:ontour', 'gd:i:water': 'gd:var:water', 'gd:i:cookie': 'gd:var:water',
     'gd:overall': 'gt4', 'gd:app': 'gt4', 'gd:content': 'gt4', 'gd:fun': 'gt4', 'gd:seq': 'gt4', 'gd:g:play': 'gd:fun', s7ask: 'gt3', s7cam: 's7ask', 'gt:know': 'gt3', s7agent: 'gt3' };
@@ -43,15 +43,16 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   ok('[moved] ...Ask about the view right after Answers from; no game left in Fun; Tour controls\' words in Guide panel', ask.every(Boolean), ask);
   // ---------- 2. nothing lost; no empty foldout; no section with a single row ----------
   const now = await R('var keys={},fos={};ed.querySelectorAll(".row").forEach(function(r){keys[rowKey(r)||("label:"+((r.querySelector("label")||{}).textContent||"").trim())]=1});ed.querySelectorAll("details[data-fo]").forEach(function(d){fos[d.dataset.fo]=1});[Object.keys(keys),Object.keys(fos),ed.querySelectorAll(".row").length]');
-  const keySet = new Set(now[0]), foSet = new Set(now[1]), TAKEN = ['label:Water break after'], APART = { gt2: 's7mascot', s7tour: 's7dock' };
+  const keySet = new Set(now[0]), foSet = new Set(now[1]), TAKEN = ['label:Water break after', 'D.guide.musicVis'], APART = { gt2: 's7mascot', s7tour: 's7dock', s7voice: 'gt:voice' };
   // round 20's review: Knowledge's unnamed row (Show what is sent) got its name
   // merge P2.1: the voice's rows on the one voice service's config (D.guide.voice; the voice list holds the phone's voice, so Sources is
   // The voice; the App's Settings say what the visitor may change)
+  // merge P2.3a: Visitor can choose the music (D.app.settings.guide.music, once D.guide.musicVis) is App › Settings › Music, outside this tab
   const RENAMED = { 'label:': 'label:What is sent', 'D.guide.voice': 'D.guide.voice.set', 'D.guide.voiceSet': 'D.guide.voice.set', 'D.guide.speed': 'D.guide.voice.speed',
     'D.guide.noRec': 'D.guide.voice.noRec', 'D.guide.voice_en': 'D.guide.voice.device.en', 'D.guide.voice_pt': 'D.guide.voice.device.pt', 'D.guide.musicVis': 'D.app.settings.guide.music',
     'D.agent.voiceOut': 'D.guide.voice.answers.spoken', 'D.agent.liveVoice': 'D.guide.voice.live.provider', 'D.agent.elevenModel': 'D.guide.voice.live.model' };
   const lostKeys = R13.keys.filter(k => !keySet.has(k) && TAKEN.indexOf(k) < 0 && !(RENAMED[k] && keySet.has(RENAMED[k]))), lostFos = R13.foldouts.map(f => f.id).filter(id => !foSet.has(id) && !APART[id]);
-  ok(`Every row key of round 13's tab is still here (${R13.keys.length} keys, ${R13.rows} rows then; ${now[2]} rows now), but Water break after (taken out by the developer: Games on the tour holds it)`, lostKeys.length === 0, lostKeys);
+  ok(`Every row key of round 13's tab is still here (${R13.keys.length} keys, ${R13.rows} rows then; ${now[2]} rows now), but Water break after (taken out by the developer: Games on the tour holds it) and the music's offer (App › Settings)`, lostKeys.length === 0, lostKeys);
   ok(`[moved] ...and every foldout id (${R13.foldouts.length}), but the two taken apart: the old Mascot section (gt2, around one foldout: Mascot is 1 · Azu now) and Tour controls (s7tour, no row: its words in Guide panel)`, lostFos.length === 0 && !foSet.has('gt2') && !foSet.has('s7tour'), lostFos);
   const empty = await R('var z=[],one=[];ed.querySelectorAll("details[data-fo]").forEach(function(d){if(!d.querySelector(".row,[data-tx]"))z.push(d.dataset.fo)});ed.querySelectorAll(":scope > details[data-fo]").forEach(function(d){if(d.querySelectorAll(".row").length<2)one.push(d.dataset.fo)});[z,one]');
   ok('No foldout without a row or a word to edit (Tour controls, Help and the Mix, the visitor\'s Details: rows now); no section with a single row', empty[0].length === 0 && empty[1].length === 0, empty);

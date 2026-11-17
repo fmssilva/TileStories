@@ -9,6 +9,10 @@ This is the same kind of map as `VOICE_MAP.md`, for the language and the motion.
 row: "the language and motion services") builds from it. "(guess)" marks a judgement that was not measured. File references are
 `src/<path>:<line>` at `86fae77`; W's are `W js/<file>:<line>`.
 
+**Status:** the language half is built (merge P2.3a: §3.1, §4's language and Settings rows, §5 item 1; `P.lang` is gone, the
+visitor's language is `P.profile.lang`); §1 and §2 below are the audit at `86fae77`. The motion half (§3.2, §4's motion rows, §5 item 2)
+is P2.3b.
+
 ## 0 · Summary
 - **The language is one field with no service.** `P.lang` (`core/state.js:92`, `"en"`) appears 108 times in 35 files. The
   word table is one: `D.words.tx`, about 750 keys, each `{en, pt}` (173 framework words from Unity's `CardStrings.asset`, about 580
@@ -192,7 +196,7 @@ module wrote its own. The service gives them one vocabulary (§3.2).
 | `services/language.js` | the resolver, the one writer, the word lookup with one fallback chain, locales, number and list formatting, the grammar packs' registry | `core/words.js` (`L`, `Lbase`, `TXT`'s lookup; the tables stay in `core/words.js`), `card/blocks.js:103` (`wordIn`), the 9 locale comparisons |
 | `services/motion.js` | the Reduce Motion rule, the families and what each does under it, durations and easings by name, the scroll behaviour | `core/profile.js:48` (the rule's line), `card/motion.js:3` (`easeCss`), the 10 scroll ternaries |
 
-### 3.1 · The language service
+### 3.1 · The language service (done, P2.3a: `services/language.js`, test10o, test10p)
 **The visitor's part:** `P.profile.lang` (decision 1), so the profile bar, Settings, Hello's chip and Forget go through `setProfile`
 like every other choice, and one `profileChanged("lang")` follows each change. `P.lang` goes, with no alias.
 
@@ -318,16 +322,16 @@ In the kit's widgets (`editor/kit.js`). **Done** = exists at `86fae77`.
 | Row | Widget | Root | Default | Demo ▸ | State |
 |---|---|---|---|---|---|
 | The languages (code, name, ↑ ↓, delete, + Add) | the table `.tbl` (the reorderable list with W's tabs, P4) | `D.wall.langs.list` | en, pt | -- | done |
-| Its locale (per language) | `kSelect` of the code's locales (`kField` for another) | `.list[].locale` | from `LANGPICK` (en-GB, pt-PT) | the voice and the recognition switch | new |
-| Ready for visitors (per language) | `rowRo` + `badge`: words N of M, voice per set (from `voiceCoverage`), grammar pack yes / no | read only | -- | -- | new |
+| Its locale (per language) | `psel` of the code's locales (`LANGPICK`) | `.list[].locale` | from `LANGPICK` (en-GB, pt-PT) | the guide speaking, its speed chip the language's way | done |
+| Ready for visitors (per language) | a row + `badge` (Ready / Not ready): words N of M, each offered set's lines in it (`voiceCoverageIn`), grammar pack yes / the rules missing | read only | -- | -- | done |
 | Fallback language | `seg` (≤ 4) / `sel` | `D.wall.langs.fallback` | en | an empty word shows its fallback | done |
-| Opens in | `seg`: The phone's language / The fallback | `D.wall.langs.opensIn` | phone | ▸ a first open with the preview bar's phone language | done (row); **now read** |
-| Same language, another region | `seg`: Use it / The fallback | `D.wall.langs.near` | use | ▸ a pt-BR phone opens in pt | new |
+| Opens in | `seg`: The phone's language / The fallback | `D.wall.langs.opensIn` | phone | ▸ a first open with the preview bar's phone language | done (read by `langResolve`) |
+| Same language, another region | `seg`: Use it / The fallback | `D.wall.langs.near` | use | ▸ a pt-BR phone opens in pt | done |
 
 **App tab › Settings** (starts in P2.3, W's shape, VOICE_MAP decision 2):
 | Row | Widget | Root | Default | State |
 |---|---|---|---|---|
-| The visitor may change the language | `onOffKey` | `D.app.settings.language` | On | new |
+| The visitor may change the language | `pseg` On / Off | `D.app.settings.language` | On | done |
 | (Reduce Motion is not offered as an option: the visitor's Settings always shows it; accessibility is never hidden) | -- | -- | -- | -- |
 
 **App tab › Depth and motion** (`editor/app-tab.js:85-86`):
@@ -345,17 +349,22 @@ it). Both have `data-visitor`.
 `motionNow().why`.
 
 **The preview bar (LAB):** two new stand-ins for the phone, so the "phone" options can be previewed on any computer:
-- **Phone language:** This computer's / en-GB / pt-PT / pt-BR / fr-FR (`LAB.phone.lang`);
+- **Phone language (done):** This computer's / en-GB / pt-PT / pt-BR / fr-FR (`LAB.phone.lang`, a button a tap the next);
 - **Phone Reduce Motion:** This computer's / Off / On (`LAB.phone.reduce`).
 `profileEnv()` reads them before `matchMedia` and `navigator.language`. They are developer-only and say so.
 
-**Rows that go:** the Card tab's Preview language (`editor/card-tab.js:17`, `:86`): it writes the visitor's language, the same as
+**Rows that go (done: removed):** the Card tab's Preview language (`editor/card-tab.js:17`, `:86`): it writes the visitor's language, the same as
 the profile bar (decision 8).
 
 ## 5 · The order of work inside P2.3
 After P2.1 + P2.2 (the voice service), and beside VOICE_MAP §5.3 (the voice's Editor and Settings, about 8 files). Sizes are guesses.
 
-1. **The language service** (about 22 files, 1 new).
+1. **The language service. Done (P2.3a):** `services/language.js` (one new file; `card/languages.js` gone, its Editor parts in
+   `editor/words-tab.js`), about 45 files touched; the structure check counts `P.lang` and a language compared to a literal (0 each); the
+   bypasses closed: 20 words into the table with owners (the Done button, Guess the year's eyebrow, the Choice Point's demo, the Status levels,
+   Quick Facts' level, the block kinds named while asking during a game), the block kinds' names on Contents and the page's chips
+   (`kindName`, the framework's `kind_*` words), the locales, 24 grammar and style parts on packs, the AI's language (`aiLanguage`), the speed on
+   `fmtNum`, the tour's list on `fmtList`; tests test10o, test10p.
    - `services/language.js`: `langResolve`, `wordFor`, `langLocale`, `fmtNum`, `fmtList`, `langPack` and its registry, `withLang`.
    - `P.lang` → `P.profile.lang` (`core/state.js`, `core/profile.js`: `profileDefaults`, `setProfile`), every reader on `langNow()`
      (a mechanical pass over 108 uses; the structure check counts `P.lang`: 0).
@@ -427,7 +436,7 @@ Each is "which default for this Editor option", with the recommendation.
    **Cuts** (0 s, what Unity's `About.uss` and `CardPagerView` do today) as the option.
 8. **The Card tab's Preview language.** Recommended: **remove it**; the profile bar's Language is the preview, and it writes the
    same field. Unity's developer-only `CardSettings.preview_language` stays Unity's (it is the POI Editor's bar).
-9. **P2.3's size, for the Architect.** Recommended: **two rounds.** P2.3a: the voice's Editor and Settings (VOICE_MAP §5.3) with the
+9. **P2.3's size, for the Architect.** Recommended: **two rounds** (accepted, call 13; P2.3a done). P2.3a: the voice's Editor and Settings (VOICE_MAP §5.3) with the
    App tab's Settings and the language service (they share Settings, the App tab and the profile's `lang`). P2.3b: the motion
    service, the `.reduce` rename and the motion's reach test. The duration literals and curves stay P3's (the ratchet only counts
    them in P2.3b).

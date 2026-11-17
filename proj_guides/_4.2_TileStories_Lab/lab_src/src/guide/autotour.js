@@ -58,21 +58,21 @@ function atEnd(t){t=String(t||"").trim();return!t||/[.!?…]$/.test(t)?t:t+"."}
 var AT_LOWER={en:"the a an for in on at by from with about around over under almost nearly some its it this that there here where when what later then today one two three four five six seven eight nine ten hundred",
   pt:"o a os as um uma uns umas durante em no na nos nas por para com de do da cerca quase mais hoje depois antes quando onde dois duas três quatro cinco cem"};
 function atLowerFirst(t,lang,ok){var m=/^(\S+)/.exec(t||"");if(!m)return t;var w=m[1].replace(/[^\p{L}]/gu,""),lw=w.toLowerCase();
-  if(!w||w===w.toLowerCase()||w.length>1&&w===w.toUpperCase())return t;if((" "+(AT_LOWER[lang]||AT_LOWER.en)+" ").indexOf(" "+lw+" ")<0&&!(ok&&ok(w)))return t;return t.charAt(0).toLowerCase()+t.slice(1)}
+  if(!w||w===w.toLowerCase()||w.length>1&&w===w.toUpperCase())return t;if((" "+langPack("at.lower",lang)+" ").indexOf(" "+lw+" ")<0&&!(ok&&ok(w)))return t;return t.charAt(0).toLowerCase()+t.slice(1)}
 /* a name the card writes with a capital mid-sentence (Philip, Tagus, Praça) stays as written; any other word may go lower case mid-sentence */
 function atProper(parts){var p={};parts.forEach(function(x){atSentences(x).forEach(function(sen){(sen.match(/[\p{L}][\p{L}'’-]*/gu)||[]).forEach(function(w,i){if(i>0&&/^\p{Lu}/u.test(w))p[w]=1})})});return p}
 /* a fact as words: its label and its value joined as a phrase when the label leads into it (a preposition, a participle: "Royal home for
    about 250 years", "Built in the 1580s", "Lost 1 November 1755"), else with a colon ("River: the Tagus") */
 var AT_LEAD={en:/(\b(for|in|on|at|by|under|since|until|from|of|out|with)|ed|lost|built)$/i,pt:/(\b(durante|em|no|na|nos|nas|de|do|da|desde|até|com|por)|ado|ada|ido|ida|ído|to|ta)$/i};
-function atFact(f,lang,lf,first){var lab=first?f[0]:lf(f[0]),re=AT_LEAD[lang]||AT_LEAD.en;return re.test(f[0].trim())?lab+" "+lf(f[1]):lab+": "+lf(f[1])}
+function atFact(f,lang,lf,first){var lab=first?f[0]:lf(f[0]),re=langPack("at.lead",lang);return re.test(f[0].trim())?lab+" "+lf(f[1]):lab+": "+lf(f[1])}
 /* round 17 (the developer): a single fact left to tell is said as a sentence: a label that is a participle (Lost, Built, Laid out) becomes
    "it was lost on 1 November 1755" ("foi perdido a 1 de novembro de 1755"); any other is the fact as a phrase ("In the paintings: …") */
 var AT_PART={en:/^(?:lost|built|laid|made|founded|begun|rebuilt|opened|finished|\p{L}+ed)\b/iu,pt:/^\p{L}+(?:ad[oa]s?|id[oa]s?|íd[oa]s?|t[oa]s?)$/iu};
 var AT_DAY={en:/^\d{1,2}\s+\p{L}+\s+\d{3,4}$/u,pt:/^\d{1,2}\s+de\s+\p{L}+\s+de\s+\d{3,4}$/u};
 function atOneFact(f,lang,lf,W){var lab=String(f[0]).trim(),val=String(f[1]).trim(),first=(lab.match(/^\S+/)||[""])[0];
-  if((AT_PART[lang]||AT_PART.en).test(lang==="pt"?first:lab)){var v=(AT_DAY[lang]||AT_DAY.en).test(val)?fmt(W("at_fact_on"),val):lf(val);return fmt(W("at_fact_was"),lab.charAt(0).toLowerCase()+lab.slice(1)+" "+v)}
+  if(langPack("at.part",lang).test(langPack("at.partFirst",lang)?first:lab)){var v=langPack("at.day",lang).test(val)?fmt(W("at_fact_on"),val):lf(val);return fmt(W("at_fact_was"),lab.charAt(0).toLowerCase()+lab.slice(1)+" "+v)}
   /* a label that starts with a preposition goes on with a comma ("in the paintings, ships at anchor off the palace"), any other as a phrase */
-  if((AT_PREP[lang]||AT_PREP.en).test(lab))return lab+", "+lf(val);return atFact(f,lang,lf,true)}
+  if(langPack("at.prep",lang).test(lab))return lab+", "+lf(val);return atFact(f,lang,lf,true)}
 var AT_PREP={en:/^(in|on|at|by|under|from|near|inside|outside|during)\b/i,pt:/^(em|no|na|nos|nas|sob|junto|durante|perto|dentro|fora)\b/i};
 /* round 17: a step's deep part in words (Tell me more): a text's further sentences as they are, the facts left out ("A few more: …"),
    a gallery's pictures; units already in the tour's case.
@@ -83,8 +83,8 @@ var AT_PREP={en:/^(in|on|at|by|under|from|near|inside|outside|during)\b/i,pt:/^(
    in the set, at_more_pics. Only the card's words and the lead. Unity: GuideTourBuilder.DeepPictures, the same rule */
 var AT_MEDIUM={en:/^(?:a|an|the)\s+(?:painting|engraving|drawing|photo|photograph|picture|print|map|plan|sketch|watercolou?r|illustration|etching)\s+of\s+/i,
   pt:/^(?:uma?|o|a)\s+(?:pintura|gravura|desenho|fotografia|foto|imagem|ilustração|mapa|planta|esboço|aguarela)\s+(de|da|do|das|dos)\s+/i};
-function atPicPhrase(c,lang){var re=AT_MEDIUM[lang]||AT_MEDIUM.en,m=re.exec(c);if(!m)return c;var art={da:"a ",do:"o ",das:"as ",dos:"os "}[(m[1]||"").toLowerCase()]||"";return art+c.slice(m[0].length)}
-function atPicsSay(u,W,lang){if(u.length<2)return u.join("");return u[0]+", "+W("at_then")+" "+atJoin(u.slice(1),W("at_and"),lang)}
+function atPicPhrase(c,lang){var re=langPack("at.medium",lang),m=re.exec(c);if(!m)return c;var art={da:"a ",do:"o ",das:"as ",dos:"os "}[(m[1]||"").toLowerCase()]||"";return art+c.slice(m[0].length)}
+function atPicsSay(u,W,lang){if(u.length<2)return u.join("");return u[0]+", "+W("at_then")+" "+atJoin(u.slice(1),lang)}
 function atDeepText(d,lang,W){if(!d||!d.units||!d.units.length)return"";var u=d.units.map(function(x){return x.t});
   if(d.kind==="pics"){var ph=atPicsSay(u,W,lang),l=d.lead&&d.lead.t?String(d.lead.t).trim():"",t=!l?fmt(W("at_more_pics"),ph):/\{0\}/.test(l)?fmt(l,ph):/[:,]$/.test(l)?l+" "+ph+".":l+" "+ph.charAt(0).toUpperCase()+ph.slice(1)+".";
     return t.charAt(0).toUpperCase()+t.slice(1)}
@@ -92,7 +92,17 @@ function atDeepText(d,lang,W){if(!d||!d.units||!d.units.length)return"";var u=d.
 /* a long text in its first sentences, up to the cap (a first sentence over it is cut at the cap with …) */
 function atCapText(t,cap){var ss=atSentences(t),out=[],n=0;for(var i=0;i<ss.length;i++){var w=atWords(ss[i]);if(out.length&&n+w>cap)break;out.push(ss[i]);n+=w}
   var r=out.join(" ");if(atWords(r)>cap)r=(r.match(/\S+/g)||[]).slice(0,cap-1).join(" ").replace(/[,;:]$/,"")+"…";return{text:r,cut:r!==String(t).trim()}}
-function atJoin(items,and,lang){if(items.length<2)return items.join("");var last=items[items.length-1],head=items.slice(0,-1).join(", ");return head+(lang==="en"&&items.length>2?", ":" ")+and+" "+last}
+/* a list "A, B and C" in the language's own form, with the tour's own word for "and" where it has the language (services/language.js) */
+function atJoin(items,lang){return fmtList(items,{lang:lang,and:D.words.tx.at_and})}
+/* the automatic tour's grammar, per language (services/language.js's langPack): a language with none reads its facts plainly */
+on("lang.packs",function(R){var NEVER=/(?!)/;
+  R.add("at.lower",AT_LOWER,"","the automatic tour: the words a fact's label may start with in lower case");R.add("at.lead",AT_LEAD,NEVER,"a fact's label that leads into its value with no colon");
+  R.add("at.part",AT_PART,NEVER,"a fact's label that is a participle (Lost, Built)");R.add("at.partFirst",{en:false,pt:true},false,"the participle read on the label's first word");
+  R.add("at.day",AT_DAY,NEVER,"a date read as a day");R.add("at.prep",AT_PREP,NEVER,"a fact's label that is a place phrase");R.add("at.medium",AT_MEDIUM,NEVER,"a picture's caption naming its medium");
+  R.add("at.months",AT_MONTHS,[],"the months, for the dates in the facts");R.add("at.monthDe",{en:"",pt:"\\s+de"},"","the word between a day, a month and a year");
+  R.add("at.numw",AT_NUMW,{},"numbers in words");R.add("at.ref",AT_REF,NEVER,"a year after before or after");
+  R.add("at.this",{en:[],pt:[[/\b([Dd])e este\b/g,"$1este"],[/\bem este\b/g,"neste"],[/\bEm este\b/g,"Neste"]]},[],"a preposition joined to this");
+  R.add("at.decadeYear",{en:false,pt:true},false,"a decade read by its year");R.add("at.linkWords",{en:"",pt:" deste neste"},"","the link words' joined forms")});
 /* a tour's seconds at a voice's speed: each line's words at 170 a minute, and 0.7 s between lines (stepSecs' rule for a line not recorded) */
 function atSecs(texts,speed){return texts.reduce(function(a,t){return a+Math.max(1,atWords(t))*60/(170*(speed||1))+.7},0)}
 function atMins(secs){return Math.max(1,Math.ceil(secs/60-.15))}
@@ -121,13 +131,13 @@ var AT_REF={en:/\b(before|after|since|until|till)\s+$/i,pt:/\b(antes\s+de|depois
 var AT_TITLES=/^(king|queen|prince|princess|saint|st|lord|lady|rei|rainha|príncipe|princesa|d|dom|dona|são|santo|santa|sto|sta)$/i,AT_ARTS=/^(the|a|an|o|os|as|um|uma)$/i;
 /* a text's fact keys. o: proper (the words the card writes with a capital mid-sentence), all (every capitalized word: a name), not (keys
    left out: the point's name, for a sentence) */
-function atFactKeys(t,lang,o){o=o||{};var s=String(t||""),keys=[],add=function(k){if(keys.indexOf(k)<0)keys.push(k)},mo=AT_MONTHS[lang]||AT_MONTHS.en,de=lang==="pt"?"\\s+de":"",mre="("+mo.join("|")+")";
+function atFactKeys(t,lang,o){o=o||{};var s=String(t||""),keys=[],add=function(k){if(keys.indexOf(k)<0)keys.push(k)},mo=langPack("at.months",lang),de=langPack("at.monthDe",lang),mre=mo.length?"("+mo.join("|")+")":"(?!)";
   var blank=function(m){return m.replace(/\S/g,"§")};
   s=s.replace(new RegExp("\\b(\\d{1,2})"+de+"\\s+"+mre+de+"\\s+(\\d{3,4})\\b","gi"),function(m,d,mn,y){add("d:"+(+d)+"-"+(mo.indexOf(mn.toLowerCase())+1)+"-"+y);return blank(m)});
   s=s.replace(new RegExp("\\b"+mre+de+"\\s+(\\d{3,4})\\b","gi"),function(m,mn,y){add("m:"+(mo.indexOf(mn.toLowerCase())+1)+"-"+y);return blank(m)});
   s=s.replace(/\b(\d{3}0)s\b|\bdécada\s+de\s+(\d{3}0)\b/gi,function(m,a,b){add("c:"+(a||b));return blank(m)});
-  s.replace(/\b\d{1,3}(?:[,\u00a0\u202f ]\d{3})+\b|\b\d+\b/g,function(m,at){var v=+m.replace(/\D/g,"");if(v>=1000&&v<=2100){if(!(AT_REF[lang]||AT_REF.en).test(s.slice(0,at)))add("y:"+v)}else if(v>=10)add("n:"+v);return m});
-  var nw=AT_NUMW[lang]||AT_NUMW.en,toks=[],re=/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu,m;while((m=re.exec(String(t||""))))toks.push({w:m[0],at:m.index});
+  s.replace(/\b\d{1,3}(?:[,\u00a0\u202f ]\d{3})+\b|\b\d+\b/g,function(m,at){var v=+m.replace(/\D/g,"");if(v>=1000&&v<=2100){if(!langPack("at.ref",lang).test(s.slice(0,at)))add("y:"+v)}else if(v>=10)add("n:"+v);return m});
+  var nw=langPack("at.numw",lang),toks=[],re=/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu,m;while((m=re.exec(String(t||""))))toks.push({w:m[0],at:m.index});
   /* a number in words: a run of number words (and / e between them) */
   for(var i=0;i<toks.length;i++){var lw=toks[i].w.toLowerCase();if(nw[lw]==null)continue;var tot=0,cur=0,j=i;
     for(;j<toks.length;j++){var x=toks[j].w.toLowerCase();if((x==="and"||x==="e")&&j>i&&j+1<toks.length&&nw[toks[j+1].w.toLowerCase()]!=null)continue;var v=nw[x];if(v==null)break;
@@ -182,7 +192,7 @@ function atIntroWords(t){return atWords(String(t||"").replace(/\{point\}/g,"X"))
 /* the point's seed: its place among the points with a card (else a number from its id) */
 function atSeed(poi){var i=Object.keys(POINTS).indexOf(poi);if(i>=0)return i;var h=0;String(poi||"").split("").forEach(function(c){h=(h*31+c.charCodeAt(0))%997});return h}
 /* the name a third time: "this place" / "este lugar" (de este: deste, em este: neste) */
-function atNoName(t,it,lang){var r=nameIn(t,"{point}",it,lang);return lang==="pt"?r.replace(/\b([Dd])e este\b/g,"$1este").replace(/\bem este\b/g,"neste").replace(/\bEm este\b/g,"Neste"):r}
+function atNoName(t,it,lang){var r=nameIn(t,"{point}",it,lang);langPack("at.this",lang).forEach(function(x){r=r.replace(x[0],x[1])});return r}
 /* where a fact was said, for the step list's skipped blocks (round 16c) */
 function atPlace(kind){return kind?"by the "+kind:"in the teaser"}
 
@@ -208,7 +218,7 @@ function tourFromCard(card,story,lang,o){
   var whyOf=function(keys,what){var was=[],later=[];keys.forEach(function(k){var p=facts[k],m=/^y:(\d+)$/.exec(k);
       if(!p&&m)Object.keys(facts).some(function(x){if(/^[dm]:/.test(x)&&x.split("-").pop()===m[1]){p=facts[x];return true}return false});
       if(p){if(was.indexOf(p)<0)was.push(p);return}(o.later||[]).some(function(L){if(L.k.indexOf(k)>=0){if(later.indexOf(L.at)<0)later.push(L.at);return true}return false})});
-    return"nothing new: its "+(what||"words")+(was.length?" were said "+atJoin(was,"and","en"):"")+(later.length?(was.length?" and":"")+" are told later "+atJoin(later,"and","en"):"")+(was.length||later.length?"":" were said already")};
+    return"nothing new: its "+(what||"words")+(was.length?" were said "+atJoin(was,"en"):"")+(later.length?(was.length?" and":"")+" are told later "+atJoin(later,"en"):"")+(was.length||later.length?"":" were said already")};
   /* a step: its words with what was said left out; the story's opening may be its intro line alone */
   var dup={},add=function(st,set,body,b,rule,x){x=x||{};var raw=body;body=fresh(body);var lone=!body&&set==="story"&&st.act==="open";
     if(!body&&!lone){if(b&&!dup[b.id])dup[b.id]=whyOf(keysOf(raw,x.items),x.what);return null}var at=atPlace(b?b.kind:null);
@@ -259,7 +269,7 @@ function tourFromCard(card,story,lang,o){
     if(k==="Timeline"){/* its first and last events (or all, by its rule), less those whose fact was said, each with its date as said (around 1500, in 1755, in the 1580s) */
       var ev=(w.events||[]).filter(function(e){return e[0]&&e[1]}),gn=[];if(rl==="ends"&&ev.length>2)ev=[ev[0],ev[ev.length-1]];
       ev=ev.map(function(e){var c=/^c\.\s*/.test(e[0]),d=String(e[0]).replace(/^c\.\s*/,""),dec=/^(\d{3}0)s$/.exec(d),
-          ds=c?fmt(W("at_date_circa"),d):/^\d{3,4}$/.test(d)?fmt(W("at_date_year"),d):dec?fmt(W("at_date_decade"),lang==="en"?d:dec[1]):d,t=atEnd(ds+", "+lf(e[1]));return{t:t,k:keysOf(t,true)}})
+          ds=c?fmt(W("at_date_circa"),d):/^\d{3,4}$/.test(d)?fmt(W("at_date_year"),d):dec?fmt(W("at_date_decade"),langPack("at.decadeYear",lang)?dec[1]:d):d,t=atEnd(ds+", "+lf(e[1]));return{t:t,k:keysOf(t,true)}})
         .filter(function(u){var out=u.k.length&&u.k.every(function(x){return atKnown(facts,x)});if(out)gn=gn.concat(u.k);return!out});
       if(!ev.length){dup[b.id]=whyOf(gn,"dates");return}
       mk("show","dates",atEnd(ev.map(function(u){return u.t.replace(/[.!?…]+$/,"")}).join("; ")),null,{units:ev.map(function(u){return{t:u.t,k:u.k}}),items:true,lw:ev.length>1?"its dates":"its date",what:"dates"});return}
@@ -334,7 +344,7 @@ function tourFromCard(card,story,lang,o){
      the minutes from the words as said, the teaser's own included (made again until they agree) */
   /* round 17 (the developer): the teaser's opening is a set of Azu's lines too, picked by the point (the four tours open differently);
      {time} its length (under 2 minutes "short tour", else "tour of about N minutes"), {0} what it covers */
-  var tlx=function(t,n){var tw=n<2?W("at_time_short"):fmt(W("at_time_min"),n),ln=t.split("{time}").join(tw).split("{0}").join(atJoin(cover,W("at_and"),lang));return ln.charAt(0).toUpperCase()+ln.slice(1)};
+  var tlx=function(t,n){var tw=n<2?W("at_time_short"):fmt(W("at_time_min"),n),ln=t.split("{time}").join(tw).split("{0}").join(atJoin(cover,lang));return ln.charAt(0).toUpperCase()+ln.slice(1)};
   var tls=(o.intro?o.intro("teaser"):[]).filter(function(x){return x.max<=icap}),tf=o.introForce&&o.introForce.set==="teaser"?tls.filter(function(x){return x.key===o.introForce.key})[0]:null,tl=tf||null;
   for(var ti=0;ti<tls.length&&!tl;ti++){var tx=tls[(seed+atIntroSalt("teaser")+ti)%tls.length];if(!cover.length||atWords(head+" "+tlx(tx.text,10))<=o.teaserCap)tl=tx}
   if(!tl)tl=tls[(seed+atIntroSalt("teaser"))%Math.max(1,tls.length)]||{key:null,i:-1,text:wordIn(atTxDef("at_in_teaser_1")||{en:"{time}: {0}.",pt:"{time}: {0}."},lang)};
@@ -350,7 +360,7 @@ function tourFromCard(card,story,lang,o){
 function atCardWords(card,story,hero,lang,parts){var out=[];var push=function(v){if(v==null)return;if(Array.isArray(v))v.forEach(push);else if(typeof v==="object")Object.keys(v).forEach(function(k){if(k!=="id")push(v[k])});else out.push(String(v))};
   card.forEach(function(b){push(blockSays(b,lang))});(story||[]).forEach(function(r){var s=atRowSays(r,lang);push([s.text,s.lead,s.cap,s.title])});if(hero)push([wordIn(hero.title,lang),wordIn(hero.line||UI.line,lang)]);
   return parts?out:out.join(" ")}
-function atLinkWords(lang){return Object.keys(D.words.tx).filter(function(k){return/^at_/.test(k)}).map(function(k){return wordIn(D.words.tx[k],lang)}).join(" ")+(lang==="pt"?" deste neste":"")}
+function atLinkWords(lang){return Object.keys(D.words.tx).filter(function(k){return/^at_/.test(k)}).map(function(k){return wordIn(D.words.tx[k],lang)}).join(" ")+langPack("at.linkWords",lang)}
 /* a step's intro line in one language (a tour from atSteps keeps each language's, at.links) */
 function atLinkIn(s,lang){return s.at?(s.at.links&&s.at.links[lang]!=null?s.at.links[lang]:s.at.link||""):""}
 function atCheck(steps,lang,src){var r=[],ok=function(name,cond,why){r.push({rule:name,ok:!!cond,why:cond?"":why})},cap=src.cap,tc=src.teaserCap,t0=steps[0]||{},tt=t0.text||"";
@@ -412,7 +422,7 @@ on("startTour.before",function(){if(!G.atForce||ui.howSaved)return;var poi=ui.m&
 on("stopTour.after",function(){G.atForce=false;G.atIntroForce=null;if(G.atSwapped){G.atSwapped=false;var t=atTour();if(t.written)D.tour.guideSteps=t.written}});
 /* Ask Azu and a step's name on another point's card: its blocks' own words (the demo point keeps its corpus) */
 on("corpus.list",function(out){var poi=ui.m&&ui.m.poi||"painting";if(poi==="painting")return out;
-  return out.filter(function(c){return c.view!=="card"&&c.view!=="story"}).concat(D.poi.card.map(function(b){var w=blockSays(b,P.lang),bits=[];(function walk(v){if(v==null)return;if(Array.isArray(v))v.forEach(walk);else if(typeof v==="object")Object.keys(v).forEach(function(k){walk(v[k])});else if(typeof v==="string")bits.push(v)})(w);
+  return out.filter(function(c){return c.view!=="card"&&c.view!=="story"}).concat(D.poi.card.map(function(b){var w=blockSays(b,langNow().lang),bits=[];(function walk(v){if(v==null)return;if(Array.isArray(v))v.forEach(walk);else if(typeof v==="object")Object.keys(v).forEach(function(k){walk(v[k])});else if(typeof v==="string")bits.push(v)})(w);
     return{ref:"b:"+b.id,view:"card",title:b.kind,text:bits.join(" ")}}))});
 
 /* ----- Make it mine, Regenerate this step, the changed blocks, Use the template line ----- */
@@ -462,13 +472,13 @@ function atChecksHtml(poi){var gen=atSteps(poi,true),rows=langCodes().map(functi
   return'<div class="note '+(bad.length?"warn":"atok")+'">'+(bad.length?"<b>Checks:</b> "+bad.map(esc).join("<br>"):"<b>Checks, EN and PT:</b> the teaser first, at the hero · every line under its cap · no sentence twice · no fact twice · each intro line from its set, never twice, under its cap, the name in at most two · every block with something to tell, in the card's order · only the card's words and the link words.")+'</div>'}
 function atListHtml(where){var poi=ui.m&&ui.m.poi||"painting",gen=atSteps(poi),secs=0,nm=POINTS[poi]&&POINTS[poi].label||poi,t=atTour(poi),spd=typeof guideSpeed==="function"?guideSpeed():1;
   /* round 17: both lengths, the short version's (the tour's length everywhere) and with every Tell me more heard */
-  var deepT=function(st){var d=st.at&&st.at.deeps&&st.at.deeps[P.lang];return d&&d.text||""},nD=gen.filter(deepT).length,deepMin=atMins(atSecs(gen.map(function(s){return L(s.text)}).concat(gen.map(deepT).filter(Boolean)),spd));
+  var deepT=function(st){var d=st.at&&st.at.deeps&&st.at.deeps[langNow().lang];return d&&d.text||""},nD=gen.filter(deepT).length,deepMin=atMins(atSecs(gen.map(function(s){return L(s.text)}).concat(gen.map(deepT).filter(Boolean)),spd));
   var h='<div class="note">The tour made from '+esc(nameMid(L(pointOf(poi).hero.title)))+'\'s card: '+gen.length+' steps, '+(tourMinutes(poi)<2?"a short tour (under 2 minutes)":"about "+tourMinutes(poi)+" min")+(nD?'; with every Tell me more ('+nD+' step'+(nD===1?"":"s")+') about '+deepMin+' min':"")+'. Read only: <b>Make it mine</b> copies it into the written tour, to edit each step\'s words, what it does, keep or skip, and its order.</div>';
   if(ui.atDecide===poi){var n=(t.written||[]).length;h+='<div class="decide"><b>Replace the '+n+' written steps of '+esc(nameMid(L(pointOf(poi).hero.title)))+' with the '+gen.length+' made from its card?</b><span>The written tour is kept nowhere else; the card\'s tour stays here, made again from the card.</span><div class="btnrow"><button class="ubtn sm" type="button" data-at="mine-go">Replace the written tour</button><button class="del" type="button" data-at="mine-no">Keep the written tour</button></div></div>'}
   h+='<div class="btnrow"><button class="ubtn sm" type="button" data-at="mine">Make it mine</button></div>';
   h+='<table class="tbl attbl"><thead><tr><th style="width:22px">#</th><th style="width:24%">Block</th><th style="width:62px">Does</th><th>Says</th><th style="width:58px">Length</th></tr></thead><tbody>'+gen.map(function(st,j){var tx=L(st.text),w=atWords(tx),s=Math.round(atSecs([tx],typeof guideSpeed==="function"?guideSpeed():1));
     var ai=st.at.ai?'<div class="atai-was"><small>Template line</small> '+esc(L(st.at.tpl))+' <button class="del" type="button" data-at="tpl|'+esc(st.id)+'">Use the template line</button></div>':"";
-    var lk=st.at.link?'<div class="atlnk"><small>Intro</small> “'+esc(atLinkIn(st,P.lang))+'” <span>· '+esc(st.at.ls||"from its set")+'</span></div>':st.at.ek?'<div class="atlnk"><small>End line</small> <span>the end, line '+(st.at.ei+1)+'</span></div>':st.at.tk?'<div class="atlnk"><small>Opening</small> <span>the teaser\'s opening, line '+(st.at.ti+1)+'</span></div>':"";
+    var lk=st.at.link?'<div class="atlnk"><small>Intro</small> “'+esc(atLinkIn(st,langNow().lang))+'” <span>· '+esc(st.at.ls||"from its set")+'</span></div>':st.at.ek?'<div class="atlnk"><small>End line</small> <span>the end, line '+(st.at.ei+1)+'</span></div>':st.at.tk?'<div class="atlnk"><small>Opening</small> <span>the teaser\'s opening, line '+(st.at.ti+1)+'</span></div>':"";
     var dt=deepT(st),dw=atWords(dt),ds=Math.round(atSecs([dt],spd)),dm=dt?'<div class="atmore" data-atmore="'+esc(st.id)+'"><small>Tell me more</small> '+esc(dt)+'</div>':"";
     return atSkipRows(gen,st,j)+'<tr data-atstep="'+esc(st.id)+'"><td class="uses">'+(j+1)+'</td><td>'+esc(atStepBlock(st))+'</td><td class="uses">'+st.act+(st.wait?" · "+st.wait:"")+'</td><td>'+(st.at.ai?'<small class="atai-tag">AI</small> ':"")+esc(tx)+lk+dm+ai+'</td><td class="uses">'+w+' w · '+s+' s'+(dt?'<br><span class="atmorelen">+'+dw+' w · '+ds+' s</span>':"")+'</td></tr>'}).join("")+'</tbody></table>';
   var sk=gen.skipped||[];if(sk.length)h+='<div class="note">Not in the tour: '+sk.map(function(x){return esc(x.kind)+" ("+esc(x.why.replace(/^Skip \(?|\)$/g,"")||"skipped")+")"}).join(" · ")+'. Their rule is in Guide › 2 · The tour › What each block says.</div>';
@@ -513,7 +523,7 @@ function atIntroAdd(set){var ks=D.guide.atIntro[set]=(D.guide.atIntro[set]||[]).
   D.words.tx[k]={en:"",pt:""};(TXO.s7auto=TXO.s7auto||[]).push(k);TXOWN[k]="s7auto";TXP[k]="Intro · "+set+" "+n;TXW[k]="The mascot's intro line for "+atIntroLabel(set).toLowerCase()+", added in the Editor (round 16c).";TXF[k]="";ks.push(k);renderEditor()}
 function atIntroReset(set){D.guide.atIntro[set]=AT_INTRO_DEF[set].slice();AT_INTRO_DEF[set].forEach(function(k){var d=atTxDef(k);if(d)D.words.tx[k]=JSON.parse(JSON.stringify(d))});renderAll(true)}
 /* the demo of a line: the tour made from the open point's card, at the first step of that set, the line said there; none on this card: a chip says so */
-function atIntroDemo(set,key){var poi=ui.m&&ui.m.poi||"painting";/* round 17c: After the tour plays the tour's end with that line (guide/tour-end.js) */if(set==="after"){teDemo("asks",{line:key});return}G.atIntroForce={set:set,key:key};var gen=atSteps(poi),st=set==="morepics"?gen.filter(function(x){var d=x.at&&x.at.deeps&&x.at.deeps[P.lang];return d&&d.kind==="pics"})[0]:gen.filter(function(x){return x.at&&x.at.lk===set})[0]||(set==="teaser"?gen[0]:null);G.atIntroForce=null;
+function atIntroDemo(set,key){var poi=ui.m&&ui.m.poi||"painting";/* round 17c: After the tour plays the tour's end with that line (guide/tour-end.js) */if(set==="after"){teDemo("asks",{line:key});return}G.atIntroForce={set:set,key:key};var gen=atSteps(poi),st=set==="morepics"?gen.filter(function(x){var d=x.at&&x.at.deeps&&x.at.deeps[langNow().lang];return d&&d.kind==="pics"})[0]:gen.filter(function(x){return x.at&&x.at.lk===set})[0]||(set==="teaser"?gen[0]:null);G.atIntroForce=null;
   if(!st){if(G.on)stopTour();goScreen("card",{stop:"full"});renderPhone(false);if(typeof gdChip==="function"){gdChip("No step of "+nameMid(L(pointOf(poi).hero.title))+"'s tour opens with "+atIntroLabel(set).toLowerCase()+": its lines apply where one does");clearTimeout(G.atChipT);G.atChipT=setTimeout(function(){gdChip(null)},3200)}return}
   atDemoAt(null,st.id,{set:set,key:key});if(set==="morepics"&&G.on&&D.guide.tmOn){ui.dockH="mini";renderGuide();stopSpeech();G.tm.want=G.i;next()}}
 ed.addEventListener("click",function(e){var b=e.target.closest("[data-atin]");if(!b)return;e.stopPropagation();var q=b.dataset.atin.split("|");
@@ -537,10 +547,10 @@ ed.addEventListener("click",function(e){var b=e.target.closest("[data-at]");if(!
   if(q[0]==="tpl"){var a=(t.ai||{})[q[1]];if(a)a.off=true;renderAll(true);return}},true);
 /* the tour's state reaches the phone's signature: the open point's tour as it would play, and the demo card's tour (every kind's rule) */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.(at|autoAI)|^@?D\.tour\.tours\./))return h;var a=function(st){return st.map(function(s){return s.id+":"+s.act+":"+L(s.text)}).join("|")};
-  var src=atSrc(),cur=src==="card"?atSteps():D.tour.guideSteps,dc=tourFromCard(LAB.demoCard,POINTS.painting.story||D.poi.story,P.lang,atOpts(null,P.lang)),d0=tourFromCard(LAB.demoCard,[],P.lang,atOpts(null,P.lang));
+  var src=atSrc(),cur=src==="card"?atSteps():D.tour.guideSteps,dc=tourFromCard(LAB.demoCard,POINTS.painting.story||D.poi.story,langNow().lang,atOpts(null,langNow().lang)),d0=tourFromCard(LAB.demoCard,[],langNow().lang,atOpts(null,langNow().lang));
   /* round 16b: the demo card's tour without the story's rows too (the story tells most dates, so a Timeline's rule shows only there), and what each leaves out */
   var lo=function(st){return(st.skipped||[]).map(function(x){return x.kind}).join()+"/"+Object.keys(st.said||{}).join()};
-  var ins=AT_INTRO_SETS.map(function(x){return atIntroLines(x[0],P.lang).map(function(y){return y.text}).join("/")}).join("|");
+  var ins=AT_INTRO_SETS.map(function(x){return atIntroLines(x[0],langNow().lang).map(function(y){return y.text}).join("/")}).join("|");
   return h+"#at:"+src+"#"+a(cur)+"#"+tourMinutes()+"#intro:"+ins+"#demo:"+a(dc)+"#"+lo(dc)+"#demo0:"+a(d0)+"#"+lo(d0)});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guide\\.autoAI|"));
 /* each row's demo: the tour made from the card at that block's step, the block ringed (a demo plays it where the written tour is the

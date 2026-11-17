@@ -1220,21 +1220,21 @@
  {
   "key": "l174",
   "lang": "en",
-  "text": "Hey, I said it 1 times and you didn't tap once!",
+  "text": "Hey, I said it once and you didn't tap!",
   "where": "Don't say it! · the result: none caught of 1",
   "owner": "guidance/present"
  },
  {
   "key": "l175",
   "lang": "en",
-  "text": "And you caught me saying “palace” 0 of 1 times.",
+  "text": "And I said “palace” once, and you missed it.",
   "where": "Don't say it! · the quiz's callback: 0 of 1",
   "owner": "guidance/present"
  },
  {
   "key": "l176",
   "lang": "en",
-  "text": "And you caught me saying “palace” 1 of 1 times.",
+  "text": "And you caught me saying “palace” the one time I did.",
   "where": "Don't say it! · the quiz's callback: 1 of 1",
   "owner": "guidance/present"
  },
@@ -3215,21 +3215,21 @@
  {
   "key": "l459",
   "lang": "pt",
-  "text": "Ei, disse-a 1 vezes e não tocou nem uma vez!",
+  "text": "Ei, disse-a uma vez e não tocou!",
   "where": "Don't say it! · the result: none caught of 1",
   "owner": "guidance/present"
  },
  {
   "key": "l460",
   "lang": "pt",
-  "text": "E apanhou-me a dizer “palácio” 0 de 1 vezes.",
+  "text": "E eu disse “palácio” uma vez, e escapou-lhe.",
   "where": "Don't say it! · the quiz's callback: 0 of 1",
   "owner": "guidance/present"
  },
  {
   "key": "l461",
   "lang": "pt",
-  "text": "E apanhou-me a dizer “palácio” 1 de 1 vezes.",
+  "text": "E apanhou-me a dizer “palácio” da única vez que o disse.",
   "where": "Don't say it! · the quiz's callback: 1 of 1",
   "owner": "guidance/present"
  },
@@ -3901,14 +3901,14 @@
  {
   "key": "l557",
   "lang": "pt",
-  "text": "A resposta: Manuel I.",
+  "text": "A resposta: D. Manuel I.",
   "where": "Asking during a game · Tell me on the card's quiz at The Ribeira Palace",
   "owner": "guide/game-ask"
  },
  {
   "key": "l558",
   "lang": "pt",
-  "text": "Não é José I, isso posso dizer-lhe.",
+  "text": "Não é D. José I, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside on the card's quiz at The Ribeira Palace",
   "owner": "guide/game-ask"
  },
@@ -3922,68 +3922,61 @@
  {
   "key": "l560",
   "lang": "pt",
-  "text": "Não é D. José I, isso posso dizer-lhe.",
-  "where": "Asking during a game · a wrong choice set aside on the card's quiz at The Torreão",
-  "owner": "guide/game-ask"
- },
- {
-  "key": "l561",
-  "lang": "pt",
   "text": "A resposta: O Tejo.",
   "where": "Asking during a game · Tell me on the card's quiz at The Tagus and its ships",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l562",
+  "key": "l561",
   "lang": "pt",
   "text": "Não é o Mondego, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside on the card's quiz at The Tagus and its ships",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l563",
+  "key": "l562",
   "lang": "pt",
   "text": "A resposta: Praça do Comércio.",
   "where": "Asking during a game · Tell me on the card's quiz at Terreiro do Paço",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l564",
+  "key": "l563",
   "lang": "pt",
   "text": "Não é Praça da Figueira, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside on the card's quiz at Terreiro do Paço",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l565",
+  "key": "l564",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque na pequena seta lá em baixo.",
   "where": "The first introduction (the panel's arrow)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l566",
+  "key": "l565",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque na minha cara lá em baixo.",
   "where": "The first introduction (the mascot's face)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l567",
+  "key": "l566",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque no microfone lá em baixo.",
   "where": "The first introduction (the microphone)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l568",
+  "key": "l567",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque na estrela lá em baixo.",
   "where": "The first introduction (the ✦)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l569",
+  "key": "l568",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque no botão Perguntar lá em baixo.",
   "where": "The first introduction (the Ask button)",

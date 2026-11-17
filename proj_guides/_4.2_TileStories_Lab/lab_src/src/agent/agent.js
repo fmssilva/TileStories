@@ -69,7 +69,7 @@ function mockSample(prompt,o){var m=AG.mock||{};AG.mockSeen={prompt:String(promp
 
 /* ----- what the agent sees and can do: the app's context, the library, the targets it can name ----- */
 function agWhere(){return ui.view==="card"&&ui.stop==="closed"?"wall":"card"}
-function agContext(where){var c={screen:where==="wall"?"camera, on the wall":ui.view==="story"?"the story":"the point's card",point:L(DEMO.title),audience:audienceNow(),lens:P.lens||null,language:P.lang==="pt"?"pt-PT":"en"};
+function agContext(where){var c={screen:where==="wall"?"camera, on the wall":ui.view==="story"?"the story":"the point's card",point:L(DEMO.title),audience:audienceNow(),lens:P.lens||null,language:langLocale()};
   if(where==="wall"){var v=camView();c.in_view=v.pois.map(function(p){return{id:"poi:"+p.id,name:p.name,place:p.where,year:p.year,has_card:p.card}});c.middle=v.central?"poi:"+v.central.id:null;c.wall=LAB.wall}
   return pipe("agContext.ctx",c,where)}
 function agFeatures(){var f=[{kind:"before_after",ref:"b:b_ba",name:T("the before and after","o antes e depois")},{kind:"gallery",ref:"b:b_gal",name:T("the gallery","a galeria")},{kind:"story",ref:"story",name:T("the story","a história")}];
@@ -89,7 +89,7 @@ function agCenter(id){var p=D.wall.wallPois.filter(function(x){return x.id===id}
   if(g.dw>g.W)ui.camX=Math.max(0,Math.min(1,(g.W/2-p.u*g.dw)/(g.W-g.dw)));if(g.dh>g.H)ui.camY=Math.max(0,Math.min(1,(g.H*.45-p.v*g.dh)/(g.H-g.dh)));camPaint();camLayer()}
 function agPrompt(q,where,ctx){var lib=corpus().map(function(c){return'<doc id="'+c.ref+'" title="'+c.title+'">'+c.text+'</doc>'}).join("\n");
   return pipe("agPrompt.text","You are "+mascotName()+", the guide of TileStories, a heritage app for the tiled walls (azulejos) of Lisbon. You are warm, brief and exact.\n"+
-    "Answer in "+(P.lang==="pt"?"European Portuguese (Portugal, never Brazilian; address the visitor politely in the third person, as a museum guide does: Pode ver, para si; never tu, você or Vossa Excelência)":"English")+", in at most 3 short spoken sentences, for a "+ctx.audience+" visitor"+(ctx.lens?", through the lens: "+ctx.lens:"")+".\n"+
+    "Answer in "+aiLanguage()+", in at most 3 short spoken sentences, for a "+ctx.audience+" visitor"+(ctx.lens?", through the lens: "+ctx.lens:"")+".\n"+
     (D.agent.ctx?"WHERE THE VISITOR IS (the app's state; you do not see the camera's picture"+(D.agent.photo&&where==="wall"?", except the photo attached":"")+"): "+JSON.stringify(ctx)+"\n":"")+
     "LIBRARY of this point (the Ribeira Palace):\n"+lib+"\n"+
     "RULES:\n- After a fact taken from the LIBRARY, cite it as [src:id]. A fact about a point in view (its name, its year) is the app\'s: cite the point, e.g. [src:poi:belem].\n"+
@@ -155,7 +155,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
     row("Targets",'<span class="uses">'+agTargets().length+': '+corpus().length+' blocks and pages, '+D.wall.wallPois.length+' points on this wall</span>',"Auto: it happens. Suggest: a button under the answer the visitor taps. Confirm: a button that asks first. The ids the model may name are the real ones only; a wrong id is refused and shown in the console.")+
     sub("5 · Knowledge")+row("Library",'<span class="uses">This point: '+corpus().length+' texts, ≈'+agTok()+' tokens, in the prompt</span>',"Each wall's library goes in the prompt (cached by the provider) while it fits, under about 100K tokens. Beyond that: BM25 (SQLite FTS5) + embeddings + a re-rank. Answers cite their texts; a cited id that does not exist is dropped.")+
     row("General knowledge",pseg("D.agent.general",["true","false"],["Allowed, with a badge","Library only"]),"Allowed: when the library has no answer, the model may use what is well established, and the answer shows General knowledge. Library only: it says it does not know and offers link cards.")+
-    sub("6 · Outputs")+row("Spoken answer",pseg("D.guide.voice.answers.spoken",["true","false"],["On","Off"]),"The answer read aloud (the device voice in the Lab; in the app, the mascot's voice, streamed a sentence at a time).")+
+    sub("6 · Outputs")+
     row("Link cards",pseg("D.agent.links",["true","false"],["On","Off"]),"Up to 4 cards under the answer, each a block, a page or a point with its reason. A tap goes there.")+
     row("Actions in the app",pseg("D.agent.actions",["true","false"],["On","Off"]),"Off: the agent only answers and offers link cards.")+
     sub("7 · Services and keys")+'<div class="agstat">'+agStatus()+'</div>'+
@@ -185,3 +185,7 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.ca
 /* each row's demo: a question asked in the dock's conversation, answered as these rows say; the photo, on the wall */
 rowDemos({"D.agent.provider":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.gemModel":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.claudeModel":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.tier":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.maxOut":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.ctx":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.general":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.guide.voice.answers.spoken":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.links":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.actions":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.steps":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.timeout":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},"D.agent.cap":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread"},
   "D.agent.photo":{wall:"open",act:function(){camAsk(TXT("cam_chip_what"))},ringAfter:1400,ring:".camask"}});
+
+/* the AI's language, per language (services/language.js's aiLanguage): how a museum guide speaks it; a language with none: its name
+   and its locale */
+on("lang.packs",function(R){R.add("ai.language",{en:"British English",pt:"European Portuguese (Portugal, never Brazilian; address the visitor politely in the third person, as a museum guide does: Pode ver, para si; never tu, você or Vossa Excelência)"},null,"the AI's answers and drafts: how the language is spoken")});

@@ -82,12 +82,12 @@ const url = labUrl('#probe');
     'var _tf=tourFromCard;tourFromCard=function(c,s,l,o){var st=_tf(c,s,l,o),sk=st.skipped,sd=st.said;st.shift();var g=st.findIndex(function(x){return x.at&&x.at.kind==="Gallery"});if(g>=0)st.splice(g,1);var qf=c.filter(function(b){return b.kind==="Quick Facts"&&sd&&sd[b.id]})[0];if(qf)st.splice(1,0,{id:"a:"+qf.id,view:"card",ref:"b:"+qf.id,act:"show",text:"First, the facts.",at:{key:"a:"+qf.id,block:qf.id,kind:"Quick Facts",body:"",units:[],gen:true}});' +
     'var ls=st.map(function(x,i){return x.at&&x.at.link?i:-1}).filter(function(i){return i>=0});if(ls.length>1){var a=st[ls[0]],z=st[ls[1]];z.text=z.text.replace(z.at.link,a.at.link);z.at.link=a.at.link}st.skipped=sk;st.said=sd;return st};""';
   // round 17b's mutation: the pictures as round 17's list ("In its pictures: a painting of …"), a block's words object by object
-  const MUT17B = 'atPicPhrase=function(c){return c};var _adt=atDeepText;atDeepText=function(d,lang,W){if(d&&d.kind==="pics"&&d.units&&d.units.length)return fmt(W("at_more_pics"),atJoin(d.units.map(function(x){return x.t}),W("at_and"),lang));return _adt(d,lang,W)};' +
+  const MUT17B = 'atPicPhrase=function(c){return c};var _adt=atDeepText;atDeepText=function(d,lang,W){if(d&&d.kind==="pics"&&d.units&&d.units.length)return fmt(W("at_more_pics"),atJoin(d.units.map(function(x){return x.t}),lang));return _adt(d,lang,W)};' +
     'kindWords=function(b){return b&&b.c&&Object.keys(b.c).length?b.c:KWORDS[b&&b.kind]||{}};""';
   const load = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await W(600); await R('window.__tf=tourFromCard;""'); if (process.env.MUTATE) { await R(MUT); await R(MUT17B); }; };
   await load();
   if (process.env.MUTATE) console.log('MUTATION: the teaser dropped, the Gallery\'s step left out, the second intro said as the first; the fact rule off, no short-tour words, the hero left at the top with its Start button, no crop; a Quick Facts step with nothing new, the PT names without their article, the Guide block\'s fixed 3 min, the intro lines from their defaults');
-  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;P.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";
+  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";
     D.guide.voice.set="device";D.guide.look="ink";LAB.rowDemo=false;D.guide.music=false;P.guide.music=null;D.guide.voice.answers.spoken=false;G.gd.manual=true;D.guide.svOn=false;""`;
   await R(base);
 
@@ -95,7 +95,7 @@ const url = labUrl('#probe');
   await R('ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.level=2;pointOpen("painting");ui.view="card";ui.stop="full";renderAll(false);""');
   const before = JSON.parse(await R('JSON.stringify({src:atSrc(),n:D.tour.guideSteps.length,first:D.tour.guideSteps[0].id,min:tourMinutes()})'));
   await p.click('[data-fo="s7auto"] [data-set="@D.tour.tours.painting.src"][data-v="card"]'); await W(400);
-  const DATA = `(function(){var st=D.tour.guideSteps,lang=P.lang;return JSON.stringify({src:atSrc(),min:tourMinutes(),name:wordIn(D.poi.hero.title,"en"),namePt:wordIn(D.poi.hero.title,"pt"),hero:(scr.querySelector(".hero .gstart")||{}).textContent,
+  const DATA = `(function(){var st=D.tour.guideSteps,lang=langNow().lang;return JSON.stringify({src:atSrc(),min:tourMinutes(),name:wordIn(D.poi.hero.title,"en"),namePt:wordIn(D.poi.hero.title,"pt"),hero:(scr.querySelector(".hero .gstart")||{}).textContent,
     card:D.poi.card.map(function(b){return{id:b.id,kind:b.kind}}),said:Object.keys(atSteps(null,true).said||{}),rules:D.guide.atRule,cap:D.guide.atCap,tcap:D.guide.atTeaserCap,
     steps:st.map(function(s){return{id:s.id,act:s.act,ref:s.ref,view:s.view,wait:s.wait||"",en:s.text.en,pt:s.text.pt,link:s.at&&s.at.link||"",block:s.at&&s.at.block||null,kind:s.at&&s.at.kind||null}}),icap:+D.guide.atIntroCap,
     other:(D.guide.atIntro.other||[]).map(function(k){return wordIn(D.words.tx[k],"en")}),
@@ -375,7 +375,7 @@ const url = labUrl('#probe');
     for (const l of ['en', 'pt']) {
       const T = TOURS[poi][l], m = minsOf(T.steps), t0 = T.steps[0].text;
       const tease = m < 2 ? (l === 'en' ? /\bshort tour\b/.test(t0) : /\bvisita curta\b/.test(t0)) && !/\d+ (minutes|minutos)/.test(t0) : t0.indexOf(l === 'en' ? 'tour of about ' + m + ' minutes' : 'visita de uns ' + m + ' minutos') >= 0;
-      await R(`P.lang="${l}";if(G.on)stopTour();D.tour.tours.painting.src="card";pointOpen("${poi}");D.guide.block=true;ui.view="card";ui.stop="full";renderPhone(false);""`);
+      await R(`P.profile.lang="${l}";if(G.on)stopTour();D.tour.tours.painting.src="card";pointOpen("${poi}");D.guide.block=true;ui.view="card";ui.stop="full";renderPhone(false);""`);
       await until('!!scr.querySelector(".hero .gstart")', 3000);
       await until('!!scr.querySelector(".gblock small")', 3000);
       const hb = await R('(scr.querySelector(".hero .gstart")||{}).textContent||""'), page = await R(`tourMinutes("${poi}")`);
@@ -384,24 +384,24 @@ const url = labUrl('#probe');
       const len = m < 2 ? (l === 'en' ? 'short' : 'curta') : m + ' min', lenOk = gbk === (l === 'en' ? 'Narrated tour · ' + len + ' · ask anything, any time' : 'Visita narrada · ' + len + ' · pergunte a qualquer momento') && mnu === (l === 'en' ? 'Start the tour · ' : 'Começar a visita · ') + len;
       const hero = m < 2 ? hb.endsWith(l === 'en' ? '· short' : '· curta') : hb.endsWith('· ' + m + ' min');
       const nm = T.name, mid = nm.replace(/^(The|O|A|Os|As)(?=\s)/, a => a.toLowerCase());
-      const inv = await R(`(function(){P.lang="${l}";var it=Object.assign({},D.guidance.items.tourof,{saysAud:{},saysBack:""});return gdLine(it,false,{point:${JSON.stringify(nm)},min:tourMinutes("${poi}"),n:0})})()`);
+      const inv = await R(`(function(){P.profile.lang="${l}";var it=Object.assign({},D.guidance.items.tourof,{saysAud:{},saysBack:""});return gdLine(it,false,{point:${JSON.stringify(nm)},min:tourMinutes("${poi}"),n:0})})()`);
       const want = m < 2 ? (l === 'en' ? 'A short tour of ' + mid + '?' : 'Uma visita curta ' + (/^o /.test(mid) ? 'ao ' + mid.slice(2) : /^a /.test(mid) ? 'à ' + mid.slice(2) : /^os /.test(mid) ? 'aos ' + mid.slice(3) : 'a ' + mid) + '?') : (l === 'en' ? nm + ' has a story. A tour of ' + m + ' minutes?' : nm + ' tem uma história. Uma visita de ' + m + ' minutos?');
       sh[poi + ':' + l] = { m, page, tease, hero, hb, inv, gbk, mnu, lenOk, ok: tease && hero && inv === want && (l !== 'en' || page === m), want };
     }
   }
-  await R('P.lang="en";pointOpen("torreao");ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;renderAll(false);""'); await until('!!ed.querySelector(\'[data-fo="s7auto"] .attbl\')', 3000);
+  await R('P.profile.lang="en";pointOpen("torreao");ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;renderAll(false);""'); await until('!!ed.querySelector(\'[data-fo="s7auto"] .attbl\')', 3000);
   const edShort = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s7auto"] .note\'),function(n){return n.textContent}).filter(function(t){return/^The tour made from/.test(t)})[0]||""');
   ok('[short] a tour under 2 minutes is a short tour, from 2 up its minutes (the test\'s own sum, EN and PT): the teaser ("… a short tour: …" / "… uma visita curta: …", else "… a tour of about N minutes: …"), the hero\'s button ("· short" / "· curta", else "· N min"), the invitation ("A short tour of the Torreão?" / "Uma visita curta ao Torreão?", else "… A tour of N minutes?"), the Editor\'s list ("a short tour")',
     Object.values(sh).every(x => x.ok) && ['torreao', 'square', 'river'].every(p => sh[p + ':en'].m < 2) && sh['painting:en'].m >= 2 && /a short tour \(under 2 minutes\)/.test(edShort), { bad: Object.keys(sh).filter(k => !sh[k].ok).map(k => [k, sh[k]]), edShort, sh });
   ok('[length] the ✦ menu\'s Start the tour and the Guide block\'s line say the tour\'s length as the hero\'s button and the invitation do ("Start the tour · short", "Narrated tour · short · …"; from 2 minutes "· 2 min"; the written tour keeps its 3), the four points, EN and PT',
     Object.values(sh).every(x => x.lenOk) && sh['torreao:en'].mnu === 'Start the tour · short' && sh['painting:en'].gbk.indexOf('· ' + sh['painting:en'].m + ' min') > 0, Object.keys(sh).map(k => [k, sh[k].mnu, sh[k].gbk, sh[k].lenOk]));
   // [article] the PT names carry their article: the hero, the marker, the invitation about the point in the middle (the real path: gdCentral)
-  await R('P.lang="pt";if(G.on)stopTour();D.guidance.on=true;ui.stop="closed";pointOpen("painting");setWall("ribeira");gdResetVisitor();gdSimAim("square");renderPhone(false);""'); await W(300);
+  await R('P.profile.lang="pt";if(G.on)stopTour();D.guidance.on=true;ui.stop="closed";pointOpen("painting");setWall("ribeira");gdResetVisitor();gdSimAim("square");renderPhone(false);""'); await W(300);
   const art = JSON.parse(await R('var c=gdCentral(),it=Object.assign({},D.guidance.items.tourof,{saysAud:{},saysBack:""});JSON.stringify({c:c&&c.name,inv:c?gdLine(it,false,{point:c.name,min:c.min,n:0}):"",min:c&&c.min,hero:wordIn(POINTS.square.hero.title||D.poi.hero.title,"pt"),rib:wordIn(D.poi.hero.title,"pt"),mk:(ph.querySelector("[data-mk=painting] b")||{}).textContent||"",tz:L(atSteps("square")[0].text),story:(atSteps("painting").filter(function(s){return s.act==="open"})[0]||{text:{}}).text.pt})'));
-  await R('D.guidance.on=false;P.lang="en";ui.stop="full";pointOpen("painting");""');
+  await R('D.guidance.on=false;P.profile.lang="en";ui.stop="full";pointOpen("painting");""');
   ok('[article] the Portuguese names carry their article: the hero ("O Terreiro do Paço", "O Paço da Ribeira") and the marker as written, the teaser starting with it; mid-sentence lower case and joined to its preposition: the real invitation about the square in the middle "Uma visita curta ao Terreiro do Paço?"',
     art.c === 'O Terreiro do Paço' && art.min < 2 && art.inv === 'Uma visita curta ao Terreiro do Paço?' && art.hero === 'O Terreiro do Paço' && art.rib === 'O Paço da Ribeira' && art.mk === 'O Paço da Ribeira' && /^O Terreiro do Paço: /.test(art.tz) && !/ O Paço| O Terreiro/.test(art.story || ''), art);
-  await R('P.lang="en";pointOpen("painting");""');
+  await R('P.profile.lang="en";pointOpen("painting");""');
   tsec('short');
 
   // ---------- 9. [hero words] the hero's words clear at the teaser at Mini (G15.hero), the four tours and the written g0 ----------
@@ -507,10 +507,10 @@ const url = labUrl('#probe');
   ok('[teaser] the teaser\'s opening is a set, picked by the point: the four tours open differently ("Join me for a tour of about 2 minutes", "Here\'s a short tour, made just for you", …), EN and PT, each a line of the set (the Editor\'s), the length still said', opOk('en') && opOk('pt'), op);
   const gb = {};
   for (const [poi, l] of [['painting', 'en'], ['torreao', 'en'], ['square', 'en'], ['river', 'en'], ['painting', 'pt'], ['square', 'pt']]) {
-    await R(`P.lang="${l}";pointOpen("${poi}");D.guide.block=true;ui.view="card";ui.stop="full";renderPhone(false);""`); await until('!!scr.querySelector(".gblock b")', 3000);
+    await R(`P.profile.lang="${l}";pointOpen("${poi}");D.guide.block=true;ui.view="card";ui.stop="full";renderPhone(false);""`); await until('!!scr.querySelector(".gblock b")', 3000);
     gb[poi + ':' + l] = await R('(scr.querySelector(".gblock b")||{}).textContent||""');
   }
-  await R('P.lang="en";D.guide.block=false;pointOpen("painting");""');
+  await R('P.profile.lang="en";D.guide.block=false;pointOpen("painting");""');
   ok('[block] the Guide block\'s title names the point on every point\'s card, its article lower case mid-sentence: "Meet the Ribeira Palace with the guide", "Meet the Torreão with the guide", "Meet Terreiro do Paço with the guide", "Meet the Tagus and its ships with the guide", "Conheça o Paço da Ribeira com o guia", "Conheça o Terreiro do Paço com o guia"',
     gb['painting:en'] === 'Meet the Ribeira Palace with the guide' && gb['torreao:en'] === 'Meet the Torreão with the guide' && gb['square:en'] === 'Meet Terreiro do Paço with the guide' && gb['river:en'] === 'Meet the Tagus and its ships with the guide' &&
     gb['painting:pt'] === 'Conheça o Paço da Ribeira com o guia' && gb['square:pt'] === 'Conheça o Terreiro do Paço com o guia', gb);

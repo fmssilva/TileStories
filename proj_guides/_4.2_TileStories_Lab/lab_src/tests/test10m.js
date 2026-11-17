@@ -37,7 +37,7 @@ const url = labUrl('#probe');
       'on("audience.set",function(a,p){if(p&&GD_PRESETS[p])gdPresetWrite(p)});""');
     console.log('MUTATION: Settings writes D, Forget keeps P.guide, Back to the game on the device voice, the published page tries live, the audience writes D.guidance');
   }
-  const base = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");ph.querySelectorAll(".onb").forEach(function(o){o.remove()});closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:false};P.introSeen=true;P.lang="en";' +
+  const base = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");ph.querySelectorAll(".onb").forEach(function(o){o.remove()});closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:false};P.introSeen=true;P.profile.lang="en";' +
     'window.LABKEYS={};D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.live.provider="set";D.guide.voice.noRec="voice";D.guide.intro="off";D.guide.panel="dock";D.guide.dockStart="mini";P.profile=profileDefaults();P.profile.asked=true;' +
     'pointOpen("painting");goScreen("card",{stop:"full",reset:true});renderAll(false);""';
   await R(base); await W(300);

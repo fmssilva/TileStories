@@ -360,10 +360,10 @@ function gdPgSet(){var on=G.gd.camPerm==="allowed";return'<div class="gdpg-set" 
 function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)return;var it=n.it||D.guidance.items.pg_camera,kind=n.direct?"camera":it.page,Lr=gdPagesLayer();
   Lr.dataset.page=kind;Lr.dataset.cam=Pl.cam||"";Lr.classList.toggle("gd-still",!!reduceMotion());Lr.setAttribute("aria-label",it.label);
   var dots='<div class="gdpg-dots" role="img" aria-label="'+esc(fmt(TXT("gd_pg_dots"),Pl.i+1,Pl.run.length))+'">'+(Pl.run.length>1?Pl.run.map(function(x,i){return'<i'+(i===Pl.i?' class="on"':i<Pl.i?' class="done"':"")+'></i>'}).join(""):"")+'</div>';
-  var lang=it.langChip&&kind!=="aud"?'<div class="gdpg-lang" role="group" aria-label="'+TXH("gd_pg_lang")+'">'+langCodes().map(function(l){return'<button type="button" data-gdpg="lang:'+l+'" aria-pressed="'+(P.lang===l)+'">'+l.toUpperCase()+'</button>'}).join("")+'</div>':"";
+  var lang=it.langChip&&kind!=="aud"?'<div class="gdpg-lang" role="group" aria-label="'+TXH("gd_pg_lang")+'">'+langCodes().map(function(l){return'<button type="button" data-gdpg="lang:'+l+'" aria-pressed="'+(langNow().lang===l)+'">'+l.toUpperCase()+'</button>'}).join("")+'</div>':"";
   var top='<div class="gdpg-top">'+dots+lang+'</div>';
   /* Who's exploring: the audiences' own screen, in the layer */
-  if(kind==="aud"){var ha=top+"|aud|"+P.lang+"|"+P.profile.audience;if(!anim&&Lr._html===ha&&Lr.querySelector(".onb"))return;Lr._html=ha;Lr.innerHTML=top+'<div class="gdpg-stage"></div>';onbShow(Lr.querySelector(".gdpg-stage"));return}
+  if(kind==="aud"){var ha=top+"|aud|"+langNow().lang+"|"+P.profile.audience;if(!anim&&Lr._html===ha&&Lr.querySelector(".onb"))return;Lr._html=ha;Lr.innerHTML=top+'<div class="gdpg-stage"></div>';onbShow(Lr.querySelector(".gdpg-stage"));return}
   var off=kind==="camera"&&(Pl.cam==="refused"||Pl.cam==="settings"),t=off?it.offTitle:n.direct?"":it.title,s=off?it.offSays:n.direct?"":it.says;
   var art=kind==="camera"?'<div class="gdpg-cam'+(off?" off":"")+'">'+(off?GD_CAMOFF_SVG:GD_CAM_SVG)+'</div>':gdPgAzu(it);
   var bs=off?[{word:it.offSettings,act:"settings"},{word:it.offRetry,act:"retry"}]:n.direct?[]:(it.buttons||[]).filter(function(b){return b&&b.word&&gdHasWords(b.word)}).slice(0,2);
@@ -387,7 +387,7 @@ function gdPgForm(Lr,anim){var art=Lr.querySelector(".gdpg-art");if(!art)return;
   setTimeout(function(){art.classList.add("gd-formed")},1200)}
 /* the pages' controls: real taps (the language chip, the buttons, Skip, the camera's request, Settings' switch and Back) */
 ph.addEventListener("click",function(e){var b=e.target.closest("[data-gdpg]");if(!b||!G.gd.pages)return;e.stopPropagation();var a=b.dataset.gdpg;
-  if(a.indexOf("lang:")===0){var l=a.slice(5);if(P.lang!==l){P.lang=l;gdLog("event","the language: "+l.toUpperCase()+" (the app's, on Hello's chip)");renderAll(true)}return}
+  if(a.indexOf("lang:")===0){var l=a.slice(5);if(langNow().lang!==l){setProfile("lang",l);gdLog("event","the language: "+l.toUpperCase()+" (the app's, on Hello's chip)");renderAll(true)}return}
   if(a==="next")gdPagesNext();else if(a==="how")gdPagesNext(true);else if(a==="skip")gdPagesSkip();else if(a==="camera")gdCamAsk();
   else if(a==="sys:allow")gdCamAnswer(true);else if(a==="sys:deny")gdCamAnswer(false);else if(a==="settings")gdCamSettings();else if(a==="retry")gdCamRetry();
   else if(a==="switch")gdCamSwitch();else if(a==="back")gdCamBack()},true);
@@ -562,7 +562,7 @@ on("ask.after",function(t){var q=G.gd.askFirst;if(!q||q.answered)return;q.answer
 ph.addEventListener("click",function(e){if(!G.gd.askFirst||!G.on)return;var t=e.target.closest('[data-g="next"],[data-g="play"]');if(!t)return;e.stopPropagation();e.preventDefault();G.gd.askFirst=null;G.paused=false;voiceDrop();G.askOpen=false;ui.dockH="mini";gdBeatClose();gdResume(false)},true);
 /* --- guess the year --- */
 function gdGuessOf(B){var Pl=G.gd.plan,b=B.c&&B.c.beat||gdPlanBeat("guessyear"),j=Pl&&b?Pl.ids.indexOf(b.after)+1:-1,id=j>0?Pl.ids[j]:null;return id?{step:id,g:D.tour.tourGuess[id]}:null}
-function gdGuess(B){var x=gdGuessOf(B);if(!x||!x.g){gdBeatFinish("no guess on the next step","");return}B.eye=mascotName().toUpperCase()+" · "+(P.lang==="pt"?"PALPITE":"GUESS");B.gs=x;var g=x.g,mid=Math.round((+g.from+ +g.to)/2);B.v=mid;B.touched=false;
+function gdGuess(B){var x=gdGuessOf(B);if(!x||!x.g){gdBeatFinish("no guess on the next step","");return}B.eye=mascotName().toUpperCase()+" · "+TXT("tour_guess_eye").toUpperCase();B.gs=x;var g=x.g,mid=Math.round((+g.from+ +g.to)/2);B.v=mid;B.touched=false;
   B.said=gdLine(B.item,false,{aud:""});gdBeatDraw(B);
   gdBeatBody('<p class="bt-q">'+esc(L(g.q))+'</p><div class="bt-slider"><output class="bt-val">'+mid+'</output><input data-visitor type="range" class="bt-range" min="'+g.from+'" max="'+g.to+'" step="1" value="'+mid+'" aria-label="'+esc(L(g.q))+'"><div class="bt-ends"><span>'+g.from+'</span><span>'+g.to+'</span></div></div>'+
     '<div class="bt-chips">'+gdBeatChip("tell",TXT("tour_tellme"),"pri",0)+gdBeatChip("notnow",TXT("tour_notnow"),"",4)+'</div>',"");
@@ -580,7 +580,7 @@ function gdGuessTrack(g,v,ans){var pc=function(x){return Math.max(0,Math.min(100
   return'<div class="bt-track" aria-hidden="true"><i class="bt-rail"></i><b class="bt-pin you" style="left:'+pc(v)+'%"><span>'+esc(TXT("tour_guess_you"))+' · '+v+'</span></b>'+(ans!=null?'<b class="bt-pin ans" style="left:'+pc(ans)+'%"><span>'+esc(TXT("tour_guess_it"))+' · '+ans+'</span></b>':"")+'</div><div class="bt-ends"><span>'+g.from+'</span><span>'+g.to+'</span></div>'}
 /* after the step that held the year (guidance/service.js's seam): the two pins and Azu's reaction by distance; then on */
 function gdGuessAnswer(gs){var it=gdItems().filter(function(x){return x.id==="guessyear"})[0]||D.guidance.items.guessyear;gdStart(it,"the answer after its step",{pull:true,react:true})}
-function gdGuessReact(B){var gs=G.gd.guess;if(!gs){gdBeatFinish("","");return}var g=gs.g,v=gs.v,band=gdGuessBand(g,v),d=Math.abs(v-g.n),ans=String(g.n);B.eye=mascotName().toUpperCase()+" · "+(P.lang==="pt"?"PALPITE":"GUESS");B.band=band;
+function gdGuessReact(B){var gs=G.gd.guess;if(!gs){gdBeatFinish("","");return}var g=gs.g,v=gs.v,band=gdGuessBand(g,v),d=Math.abs(v-g.n),ans=String(g.n);B.eye=mascotName().toUpperCase()+" · "+TXT("tour_guess_eye").toUpperCase();B.band=band;
   var t=band===1?fmt(TXT("tour_guess_b1")).replace("{answer}",ans):band===2?fmt(TXT("tour_guess_b2"),d):TXT(g.n<v?"tour_guess_b3_older":"tour_guess_b3_newer").replace("{answer}",ans);B.said=t;
   gdBeatDraw(B);gdBeatBody(gdGuessTrack(g,v,g.n),"");azReact(band===1?"r-jump":band===2?"r-wink":"r-blush",900,"big");gdLog("event","Guess the year: "+v+" against "+g.n+", band "+band);
   gdBeatSay(t,function(){gdBT(B,"stepT",function(){if(G.gd.bt===B)gdBeatFinish("the guess's answer said","")},1400)})}
@@ -611,7 +611,7 @@ function gdQuizScore(){var B=G.gd.bt,n=B.qs.length,r=B.right,demo=B.c&&B.c.pull&
   var t=fmt(TXT(gdScoreKey(r,n)),r,n);gdBeatEye(TXT("tour_star").toUpperCase());
   /* round 13: Don't say it!'s score said once more (research 5.4, step 8), its own sentence after the score: both recorded (the counts are
      bounded: services/voice-coverage.js lists each) */
-  var ws=Pl&&Pl.wordScore,cb=ws&&ws.n>0&&!demo?nameIn(fmt(TXT("tour_word_callback"),ws.caught,ws.n),"{thing}",ws.word):"";
+  var ws=Pl&&Pl.wordScore,cb=ws&&ws.n>0&&!demo?nameIn(gdCallbackWords(TXT,ws.caught,ws.n),"{thing}",ws.word):"";
   gdBeatBody('<div class="bt-score"><b>'+r+'<small>/'+n+'</small></b><span class="bt-best">'+esc(fmt(TXT("tour_best"),best.right,best.n))+'</span></div>',"");var p=ph.querySelector(".gdbeat .bt-line");if(p)p.textContent="";
   gdLog("event","the quiz: "+r+" of "+n+" (the best here "+best.right+" of "+best.n+")");azReact(r===n?"r-jump":"r-wink",900,"big");
   var goOn=function(){gdBT(B,"stepT",function(){if(G.gd.bt===B)gdBeatFinish("the quiz: "+r+" of "+n,"acted")},1600)};gdBeatSay(t,function(){if(cb&&G.gd.bt===B)gdBeatSay(cb,goOn);else goOn()})}
@@ -629,7 +629,7 @@ function gdQuizBack(){var B=G.gd.bt;if(!B||!B.away)return;gdBTClr(B,"stepT");B.a
 function gdQuizSkip(){var B=G.gd.bt;if(!B||B.kind!=="finale")return;var Pl=G.gd.plan;if(Pl)Pl.quizDone=true;G.gd.owed=null;gdLog("event","Skip the quiz");gdBeatFinish("Skip the quiz","dismissed")}
 /* the speech path: what the recogniser heard, while a question waits, is matched to a choice (none: the hint says so; a tap still works) */
 on("heard.answer",function(q,err){var B=G.gd.bt;if(!B||B.kind!=="finale"||B.answered!=null||!B.qs||B.k>=B.qs.length||B.frozen)return;var h=ph.querySelector(".gdbeat .bt-hint");
-  if(!q){if(h)h.textContent=TXT("tour_tap");return true}var qq=gdQuizQ(B,B.k),i=gdQuizMatch(q,qq.a.map(function(a){return L(a)}),P.lang||"en");
+  if(!q){if(h)h.textContent=TXT("tour_tap");return true}var qq=gdQuizQ(B,B.k),i=gdQuizMatch(q,qq.a.map(function(a){return L(a)}),langNow().lang);
   if(i<0){if(h)h.textContent="“"+q+"”: "+TXT("tour_tap");return true}gdQuizAns(i,"said: “"+q+"”");return true});
 /* the ✦ menu's Your 3 questions (the tour stopped for good before its quiz): the quiz on the card, a pull */
 function gdQuizPull(){var o=G.gd.owed;if(!o)return false;var it=gdItems().filter(function(x){return x.id==="quizfinale"})[0]||D.guidance.items.quizfinale;gdStart(it,"asked from the ✦ menu (the tour stopped before its quiz)",{pull:true,owed:o});return true}
@@ -657,7 +657,7 @@ function gdTailEnd(){var T=G.gd.tail;if(T){clearTimeout(T.t);clearTimeout(T.msgT
 function gdTailMsg(t,ms){var T=G.gd.tail;if(T){clearTimeout(T.t);T.chips=[]}else T=G.gd.tail={kind:"msg",chips:[],secs:0,at:performance.now()};T.msg=t;gdTailDraw();clearTimeout(T.msgT);T.msgT=setTimeout(function(){if(G.gd.tail===T){T.msg="";if(T.kind==="msg"||T.kind==="promise")gdTailEnd();else gdTailDraw()}},ms||2600)}
 /* the ✦ and its pause at Compact, as drawn (the wrap's own box may be empty: its parts are placed) */
 function gdStarBox(gb){var o=null;[gb].concat([].slice.call(gb.querySelectorAll("*"))).forEach(function(e){if(!e.getClientRects().length)return;var b=gdPR(e);if(b.r-b.l<8||b.b-b.t<8)return;o=o?{l:Math.min(o.l,b.l),t:Math.min(o.t,b.t),r:Math.max(o.r,b.r),b:Math.max(o.b,b.b)}:b});return o||{l:0,t:0,r:0,b:0}}
-function gdHeardOn(){var d=G.gd.ds;return!!(d&&d.on&&G.on&&(ui.dockH==="compact"||D.guide.mascot===false))}
+function gdHeardOn(){var d=G.gd.ds;return!!(d&&d.on&&G.on&&(ui.dockH==="compact"||guideSetting("mascot")===false))}
 function gdTailDraw(){var T=G.gd.tail,d=G.gd.ds,el=ph.querySelector(".gdstrip"),word=d&&d.on&&G.on;
   if(!T&&!word){if(el)el.remove();var hb0=ph.querySelector(".gdheard");if(hb0)hb0.remove();return}if(!el){el=document.createElement("div");el.setAttribute("role","group");ph.appendChild(el)}
   el.className="gdstrip bt-"+gdBeatLook()+(ui.dockH==="compact"?" tl-compact":"");el.setAttribute("aria-label",T&&T.item?T.item.label:TXT("tour_word_card"));
@@ -700,7 +700,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdtl]");if
    with a USS scale transition, the clip AudioSource.PlayScheduled from the window's start with a stop after its end, the flinch an
    Animator trigger, the blush a morph or a Rive input ----- */
 var GD_NOSAY='<svg viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 3.5V16.5H4A1.5 1.5 0 0 1 2.5 15V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 3.5L19 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-function gdWordAnnounce(B){var it=B.item,w=gdWordOf(P.lang||"en");if(!w){gdBeatFinish("no word in this language","");return}var Pl=G.gd.plan,b=B.c&&B.c.beat||gdPlanBeat("dontsay",Pl)||{span:w.span,endAfter:w.span[w.span.length-1]};
+function gdWordAnnounce(B){var it=B.item,w=gdWordOf(langNow().lang);if(!w){gdBeatFinish("no word in this language","");return}var Pl=G.gd.plan,b=B.c&&B.c.beat||gdPlanBeat("dontsay",Pl)||{span:w.span,endAfter:w.span[w.span.length-1]};
   B.eye=mascotName().toUpperCase()+" · "+TXT("tour_word_eye").toUpperCase();B.said=gdLine(it,false,{aud:"",thing:w.w});gdBeatDraw(B);
   gdBeatBody('<div class="bt-word"><span class="tl-ic" aria-hidden="true">'+GD_NOSAY+'</span><b>'+esc(w.w)+'</b></div>',"");
   gdBeatSay(B.said,function(){if(G.gd.bt!==B)return;var pull=B.c&&B.c.pull&&G.gd.demo;gdWordStart(b);var wt=+it.waits||4;
@@ -709,17 +709,19 @@ function gdWordAnnounce(B){var it=B.item,w=gdWordOf(P.lang||"en");if(!w){gdBeatF
 function gdWordNotNow(){var T=G.gd.tail,d=G.gd.ds;gdLog("event","Don't say it!: Not now");var Pl=G.gd.plan,b=Pl&&gdPlanBeat("dontsay",Pl);if(b){b.why="Not now"}gdWordOff();
   var t=gdNotNow(D.guidance.items.dontsay);if(t)gdTailMsg(t,3200);else gdTailEnd()}
 /* the game's look at each moment: a catch, a false alarm, the aside, the quiet end */
-function gdWordLook(kind){var d=G.gd.ds,m=ph.querySelector(".mascot"),az=m&&m.getClientRects().length&&D.guide.mascot!==false;
+function gdWordLook(kind){var d=G.gd.ds,m=ph.querySelector(".mascot"),az=m&&m.getClientRects().length&&guideSetting("mascot")!==false;
   if(kind==="caught"){G.gd.pipNew=true;gdTailDraw();haptic();if(az&&!reduceMotion()){azReact("r-flinch",520,"surprised");setTimeout(function(){if(G.gd.ds===d)azReact("r-blush",900,"big")},520)}return}
   if(kind==="nope"){var it=D.guidance.items.dontsay;if(it.falseTaps!=="nope")return;if(az){if(!reduceMotion())azReact("r-shake",600,"serious");azBubble(TXT("tour_word_nope"),1000)}else gdTailMsg(TXT("tour_word_nope"),1000);return}
   if(kind==="aside"){if(az)azBubble(TXT("tour_word_caughtme"),1300);return}
   if(kind==="quiet"){gdTailMsg(TXT("tour_word_later"),2600)}}
 /* the result, at the seam after the span: the lines by the score, and the first missed slip played back with its word lit */
+/* the quiz's callback to Don't say it!: caught of said; said once, its own words (caught or missed) */
+function gdCallbackWords(tx,c,n){return n===1?tx(c?"tour_word_callback1":"tour_word_callback0"):fmt(tx("tour_word_callback"),c,n)}
 function gdWordResult(B){var Pl=G.gd.plan,ws=Pl&&Pl.wordScore||{word:"",caught:0,n:0,falses:0},d=G.gd.ds,it=B.item,n=ws.n,c=ws.caught;gdTailEnd();
   B.eye=mascotName().toUpperCase()+" · "+TXT("tour_word_eye").toUpperCase();var miss=d?d.order.map(function(k){return d.slips[k]}).filter(function(s){return!s.caught})[0]:null;
-  var lines=[],t1=n===0?TXT("tour_word_zero"):c===n?(n===1?TXT("tour_word_all1"):fmt(TXT("tour_word_all"),n)):c===0?fmt(TXT("tour_word_none"),n):fmt(TXT("tour_word_some"),n,c);lines.push(t1);
+  var lines=[],t1=n===0?TXT("tour_word_zero"):c===n?(n===1?TXT("tour_word_all1"):fmt(TXT("tour_word_all"),n)):c===0?(n===1?TXT("tour_word_none1"):fmt(TXT("tour_word_none"),n)):fmt(TXT("tour_word_some"),n,c);lines.push(t1);
   if(ws.falses>=3)lines.push(fmt(TXT("tour_word_false"),ws.falses));B.said=lines[0];B.kind="wordres";gdBeatDraw(B);
-  gdBeatBody('<div class="bt-wscore"><b>'+c+'<small>/'+n+'</small></b><span>“'+esc(ws.word)+'”'+(ws.falses?" · "+esc(fmt(TXT("tour_word_nopes"),ws.falses)):"")+'</span></div>',"");
+  gdBeatBody('<div class="bt-wscore"><b>'+c+'<small>/'+n+'</small></b><span>“'+esc(ws.word)+'”'+(ws.falses?" · "+esc(ws.falses===1?TXT("tour_word_nopes1"):fmt(TXT("tour_word_nopes"),ws.falses)):"")+'</span></div>',"");
   azReact(c===n&&n?"r-jump":"r-wink",900,"big");gdLog("event","Don't say it!: the result: “"+B.said+"”"+(miss?" · the slip played back: "+miss.key:""));
   var end=function(){gdBT(B,"stepT",function(){if(G.gd.bt===B){gdWordOff();gdBeatFinish("Don't say it!: "+c+" of "+n+" caught","acted")}},1400)};
   /* the result's sentences said in turn (each recorded: the counts are bounded), then the first missed slip played back */
@@ -778,7 +780,7 @@ function gdFindGlint(p){var g=ph.querySelector(".gdfound");if(!g){g=document.cre
 function gdFindFound(F){F.state="found";var B=F.B;haptic();gdFindGlint(F.p);var r=ph.querySelector(".gdseek");if(r)r.classList.add("got");azReact("r-jump",900,"big");gdLog("event","Find it on the wall: found (settled in the ring 1.2 s, after "+(F.clock/1000).toFixed(1)+" s)");
   gdBeatBody("","");gdBeatSay(TXT("tour_find_found"),function(){gdBT(B,"stepT",function(){gdFindBack(F,"found","acted")},900)})}
 function gdFindGiveUp(F,why){if(F.state!=="seek")return;F.state="shown";var B=F.B,m=ph.querySelector(".mascot");gdBTClr(B,"notNowT");gdBeatBody("","");var s=gdFindGlint(F.p);
-  if(m&&D.guide.mascot!==false){m.classList.remove("gd-onbeat");m.classList.add("gd-findto");var mw=m.offsetWidth||56,mh=m.offsetHeight||64,W=ph.offsetWidth,cx=s.x-30;if(cx-mw/2<8)cx=s.x+30;var lx=Math.min(Math.max(cx-mw/2,8),W-8-mw);m.style.right=Math.round(W-lx-mw)+"px";m.style.top=Math.round(s.y-mh-14)+"px"}
+  if(m&&guideSetting("mascot")!==false){m.classList.remove("gd-onbeat");m.classList.add("gd-findto");var mw=m.offsetWidth||56,mh=m.offsetHeight||64,W=ph.offsetWidth,cx=s.x-30;if(cx-mw/2<8)cx=s.x+30;var lx=Math.min(Math.max(cx-mw/2,8),W-8-mw);m.style.right=Math.round(W-lx-mw)+"px";m.style.top=Math.round(s.y-mh-14)+"px"}
   /* round 15 (inside the phone): at the left edge Azu stood 18 px past it (its centre 30 px left of a spot held 40 px in); it takes the spot's other side there, and is kept 8 px inside. Unity: the same clamp on the walk's end */
   gdLog("event","Find it on the wall: I give up ("+why+"): the mascot shows it");var t=nameIn(TXT(s.edge?"tour_find_edge_"+s.edge:"tour_find_show"),"{thing}",B.thing||"");
   setTimeout(function(){if(G.gd.find!==F)return;gdBeatSay(t,function(){gdBT(B,"stepT",function(){gdFindBack(F,"shown ("+why+")",why==="I give up"?"dismissed":"ignored")},1100)})},reduceMotion()?0:900)}
@@ -804,14 +806,14 @@ on("voice.lines",function(R){var l=R.lang,O="guidance/present",tx=R.tx,game=func
     if(an){R.add(O,"The quiz · a wrong answer at step "+st,tx("tour_wrong").replace("{answer}",an).replace("{why}",why));R.add(O,"The quiz · Not sure at step "+st,tx("tour_unsure").replace("{answer}",an).replace("{why}",why))}});
   var qn=Math.max(3,+(D.guidance.items.quizfinale&&D.guidance.items.quizfinale.qn)||3);for(var n=2;n<=qn;n++)for(var r=0;r<=n;r++)R.add(O,"The quiz · the score "+r+" of "+n,fmt(tx(gdScoreKey(r,n)),r,n));
   Object.keys(D.tour.tourGuess||{}).forEach(function(id){var a=String(D.tour.tourGuess[id].n);R.add(O,"Guess the year · spot on",tx("tour_guess_b1").replace("{answer}",a));R.add(O,"Guess the year · older than they thought",tx("tour_guess_b3_older").replace("{answer}",a));R.add(O,"Guess the year · later than they thought",tx("tour_guess_b3_newer").replace("{answer}",a))});
-  R.add(O,"Guess the year · how far the guess was (“Close! Only {0} years off.”, made from the guess)",l==="pt"?"(a distância do palpite)":"(the guess's distance)","live");
+  R.add(O,"Guess the year · how far the guess was (“Close! Only {0} years off.”, made from the guess)",wordFor(T("(the guess's distance)","(a distância do palpite)"),l),"live");
   /* Don't say it!: its announce, then its result for every count its span can have (the word's slips in the span, the most any audience
      hears), the false taps, and the quiz's callback, each its own sentence */
   var ww=gdWordOf(l);if(ww){R.add(O,"Don't say it! · its announce",gdLine(D.guidance.items.dontsay,false,{aud:"",thing:ww.w}));var N=0;
     R.tours(function(T){if(T.point.id!=="painting"||!T.aud)return;var c=0;T.steps.forEach(function(st){if(ww.span.indexOf(st.id)<0)return;(String(stepText(st)||"").match(/\S+/g)||[]).forEach(function(w){if(gdWordHit(w,ww.w,l))c++})});N=Math.max(N,c)});
-    for(var s=1;s<=N;s++){R.add(O,"Don't say it! · the result: none caught of "+s,fmt(tx("tour_word_none"),s));if(s>1)R.add(O,"Don't say it! · the result: all "+s+" caught",fmt(tx("tour_word_all"),s));
+    for(var s=1;s<=N;s++){R.add(O,"Don't say it! · the result: none caught of "+s,(s===1?tx("tour_word_none1"):fmt(tx("tour_word_none"),s)));if(s>1)R.add(O,"Don't say it! · the result: all "+s+" caught",fmt(tx("tour_word_all"),s));
       for(var c=1;c<s;c++)R.add(O,"Don't say it! · the result: "+c+" of "+s+" caught",fmt(tx("tour_word_some"),s,c));
-      for(c=0;c<=s;c++)R.add(O,"Don't say it! · the quiz's callback: "+c+" of "+s,nameIn(fmt(tx("tour_word_callback"),c,s),"{thing}",ww.w,l))}
+      for(c=0;c<=s;c++)R.add(O,"Don't say it! · the quiz's callback: "+c+" of "+s,nameIn(gdCallbackWords(tx,c,s),"{thing}",ww.w,l))}
     for(var f=3;f<=GD_FALSE_MAX;f++)R.add(O,"Don't say it! · "+f+" false taps",fmt(tx("tour_word_false"),f));
-    R.add(O,"Don't say it! · more than "+GD_FALSE_MAX+" false taps (counted as the visitor taps)",l==="pt"?"(os toques a mais)":"(the extra taps)","live")}
+    R.add(O,"Don't say it! · more than "+GD_FALSE_MAX+" false taps (counted as the visitor taps)",wordFor(T("(the extra taps)","(os toques a mais)"),l),"live")}
   var fd=D.tour.tourFind;if(fd&&fd.thing){var th=wordIn(fd.thing,l);R.add(O,"Find it on the wall · its ask",nameIn(tx("tour_find"),"{thing}",th,l));["tour_find_show","tour_find_edge_left","tour_find_edge_right","tour_find_edge_up","tour_find_edge_down"].forEach(function(k){R.add(O,"Find it on the wall · "+(TXP[k]||k),nameIn(tx(k),"{thing}",th,l))})}});

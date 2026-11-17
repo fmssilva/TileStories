@@ -30,7 +30,7 @@ const CAP = process.env.CAP || '';
 
   /* the state every surface starts from: a 390 px phone, the device voice muted (its words go on by time), the guidance quiet */
   const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=${o.H || 844};if(G.gd.pages)gdPagesEnd("test",false);if(G.on)stopTour();if(G.moment)azMomentEnd(false);ph.querySelectorAll(".azbub").forEach(function(x){x.remove()});gdBeatClose();gdStop("test");D.guidance=JSON.parse(window.__g0);
-    D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="${o.reduce?"reduced":"phone"}";P.profile.mode="${(o.theme === 'dark') ? 'dark' : 'phone'}";D.wall.theme.mode="${o.theme === 'dark' ? 'dark' : 'light'}";
+    D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="${o.reduce?"reduced":"phone"}";P.profile.mode="${(o.theme === 'dark') ? 'dark' : 'phone'}";D.wall.theme.mode="${o.theme === 'dark' ? 'dark' : 'light'}";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.captions=true;D.guide.pWords="prompter";D.guide.pBars=true;D.guide.pSpeed=true;D.guide.chips=true;
     D.guide.voice.speed=1;P.guide.speed=null;D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.poi.solemn=false;P.profile.audience="explorer";P.profile.time="";D.guide.life="lively";
     D.guide.gbtn="both";D.guide.mascot=true;D.guide.look="${o.look || 'ink'}";D.guide.cue="spotlight";D.guide.zoom="zoom";D.agent.trace=false;D.guide.voice.answers.spoken=false;

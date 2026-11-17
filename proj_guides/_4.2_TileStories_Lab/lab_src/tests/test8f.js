@@ -122,10 +122,10 @@ const url = labUrl('#probe');
   // 5. a change redraws in place: scroll, hero and what is shown stay
   for (const [name, sel] of [['light/dark', '#pbar [data-pf="mode|dark"]'], ['language', '#pbar [data-pf="lang|pt"]'], ['motion', '#pbar [data-pf="motion|reduced"]']]) {
     await open('full', 700);
-    const s0 = await R('[scr.scrollTop,scr.querySelector(".hero").offsetHeight,scr.querySelectorAll(".mv.in").length,themeMode(),P.lang,reduceMotion()]');
+    const s0 = await R('[scr.scrollTop,scr.querySelector(".hero").offsetHeight,scr.querySelectorAll(".mv.in").length,themeMode(),langNow().lang,reduceMotion()]');
     await R('window.__s=[];var t0=performance.now();(function f(){window.__s.push([scr.scrollTop,scr.querySelector(".hero").offsetHeight]);if(performance.now()-t0<900)requestAnimationFrame(f)})()');
     await p.click(sel); await p.waitForTimeout(1000);
-    const s = await p.evaluate(() => window.__s), s1 = await R('[scr.scrollTop,scr.querySelector(".hero").offsetHeight,scr.querySelectorAll(".mv.in").length,themeMode(),P.lang,reduceMotion()]');
+    const s = await p.evaluate(() => window.__s), s1 = await R('[scr.scrollTop,scr.querySelector(".hero").offsetHeight,scr.querySelectorAll(".mv.in").length,themeMode(),langNow().lang,reduceMotion()]');
     const moved = s.filter(r => r[0] !== s0[0] || r[1] !== s0[1]).length;
     ok(`${name}: the setting changed and nothing moved`, s0.slice(3).join() !== s1.slice(3).join() && moved === 0 && s1[2] >= s0[2], { before: s0, after: s1, framesMoved: moved });
   }

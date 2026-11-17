@@ -6,6 +6,7 @@
      mode      phone | light | dark                  (phone = the wall's Default Mode, then the theme's)
      text      phone | s | m | l | xl                (phone = the phone's own size: the Lab previews it as m)
      motion    phone | reduced                       (the phone's Reduce Motion, or still)
+     lang      "" (no pick: the wall's Opens in decides) | a wall language's code   (services/language.js resolves it: langNow)
      asked     the visitor answered Who's exploring (or skipped it)
    D.app: the author's definitions (config.json app settings, guess: AudienceSettings, TimeSettings): D.app.audiences.<a> picks
    named options (define, assign, place: never a value overridden one by one), D.app.times.<k>, D.app.onboarding.askAudience.
@@ -27,7 +28,7 @@ D.app.times={quick:{minutes:10,shortTour:true,deepDive:false},classic:{minutes:3
 /* where Who's exploring is asked: at the app's start (the first pages), on the first card, or never (every visitor an Explorer) */
 D.app.onboarding={askAudience:"card"};
 // The visitor's profile as a new visitor has it (Forget puts it back)
-function profileDefaults(){return{audience:"explorer",time:"",look:"auto",mode:"phone",text:"phone",motion:"phone",asked:false}}
+function profileDefaults(){return{audience:"explorer",time:"",look:"auto",mode:"phone",text:"phone",motion:"phone",lang:"",asked:false}}
 P.profile=profileDefaults();P.profile.asked=true;   /* the Lab's visitor has answered: Try (App › Profiles) asks again */
 
 // The whole profile resolved, in Unity's order: base -> look -> mode -> knobs -> text step. Pure: every input is an argument.

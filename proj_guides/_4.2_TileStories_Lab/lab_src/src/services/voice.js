@@ -21,7 +21,7 @@ function voiceSpeedFor(voice,visitor,offer){if(voice.speeds==="off")return 1;var
 var LIVE_OF_SET={azure:"azure",edge:"azure",eleven:"eleven",gemini:"azure"};
 var LIVE_NAME={azure:"Azure",eleven:"ElevenLabs",device:"the device voice"};
 var LIVE_AZURE_DEFAULT={en:"en-GB-RyanNeural",pt:"pt-PT-DuarteNeural"};
-function guideVoiceFor(ctx){var V=ctx.voice,env=ctx.env||{},lang=ctx.lang==="pt"?"pt":"en",answer=ctx.kind==="answer",sets=env.sets||[],vis=ctx.visitor||{},off=ctx.offer||{};
+function guideVoiceFor(ctx){var V=ctx.voice,env=ctx.env||{},lang=ctx.lang,answer=ctx.kind==="answer",sets=env.sets||[],vis=ctx.visitor||{},off=ctx.offer||{};
   /* rule 5: the visitor's voice replaces the author's set when Settings offers the voice and it is on the offered list (or the phone's) */
   var id=V.set,mine=off.voice!==false&&vis.voice!=null&&(vis.voice==="device"||(env.offered||[]).indexOf(vis.voice)>=0);if(mine)id=vis.voice;
   var speed=voiceSpeedFor(V,vis,off),speeds=V.speeds==="off"?[1]:speedOptions(V.speeds);
@@ -54,10 +54,12 @@ function voiceKeys(){var k=window.LABKEYS||{};return{azure:!!(k.azure&&k.azureRe
 // The voice sets on this page, as the resolver reads them
 function voiceSets(){return window.VOICESETS||[]}
 function voiceSetsInfo(){return voiceSets().map(function(s){return{id:s.id,provider:s.provider,voices:s.voices||{},n:Object.keys(s.files||{}).length,private:!!s.private,name:voiceSetName(s)}})}
-function voiceEnv(){var v=P.guide.voice;return{keys:voiceKeys(),published:!labLocal(),sets:voiceSetsInfo(),deviceVoices:{en:voicesFor("en").map(function(x){return x.name}),pt:voicesFor("pt").map(function(x){return x.name})},
+function voiceEnv(){var v=P.guide.voice;return{keys:voiceKeys(),published:!labLocal(),sets:voiceSetsInfo(),deviceVoices:voiceDeviceNames(),
   /* the offered list costs the coverage: only asked when the visitor picked a set */
   offered:v&&v!=="device"?voicesOffered():[]}}
-function voiceCtx(kind){return{lang:P.lang,kind:kind||"line",voice:D.guide.voice,visitor:P.guide,offer:D.app.settings.guide,env:voiceEnv()}}
+/* the device voices per wall language, by name */
+function voiceDeviceNames(){var o={};langCodes().forEach(function(l){o[l]=voicesFor(l).map(function(x){return x.name})});return o}
+function voiceCtx(kind){return{lang:langNow().lang,kind:kind||"line",voice:D.guide.voice,visitor:P.guide,offer:D.app.settings.guide,env:voiceEnv()}}
 // The resolution for a line (or an answer) now
 function voicePlan(kind){return guideVoiceFor(voiceCtx(kind))}
 // The voice's speed now (the chip, the read-along, the tours' minutes)
@@ -79,7 +81,7 @@ function voiceIdLabel(id){if(id==="device")return"The phone's voice";var q=Strin
 var VOICES=[];function loadVoices(){if(window.speechSynthesis)VOICES=speechSynthesis.getVoices()||[];return VOICES.length}
 if(window.speechSynthesis){loadVoices();var voicesSeen=false;speechSynthesis.addEventListener("voiceschanged",function(){loadVoices();if(!voicesSeen&&VOICES.length){voicesSeen=true;try{renderEditor()}catch(e){}}})}
 /* the voices for a language, best first: the exact accent (pt-PT, en-GB), then natural / neural voices, then the rest */
-function voicesFor(lang){var want=lang==="pt"?["pt-PT","pt"]:["en-GB","en"],out=[];
+function voicesFor(lang){var want=[langLocale(lang),String(lang).split("-")[0]],out=[];
   want.forEach(function(w){VOICES.forEach(function(v){if((v.lang||"").replace("_","-").indexOf(w)===0&&out.indexOf(v)<0)out.push(v)})});
   var rank=function(v){return((v.lang||"").replace("_","-").indexOf(want[0])===0?0:2)+(/natural|neural|online|premium|enhanced/i.test(v.name)?0:1)};
   return out.map(function(v,i){return[v,i]}).sort(function(a,b){return rank(a[0])-rank(b[0])||a[1]-b[1]}).map(function(x){return x[0]})}
@@ -98,7 +100,7 @@ window.VOICESETS=window.VOICESETS||[];
     l.onload=function(){(window.VOICEPACKS||[]).forEach(function(p){var e=document.createElement("script");e.src="voicebench/out/"+p;e.onerror=function(){};document.head.appendChild(e)})};document.head.appendChild(l)}})();
 /* a line is found by what it says: FNV-1a of "lang|text", the same key voicebench writes */
 function fnvKey(s){var b=new TextEncoder().encode(s),h=0x811c9dc5;for(var i=0;i<b.length;i++){h^=b[i];h=Math.imul(h,0x01000193)>>>0}return("0000000"+h.toString(16)).slice(-8)}
-function recFile(text,set){set=set||currentSet();if(!set||!text)return null;var f=set.files[fnvKey(P.lang+"|"+String(text).trim())];return f?{set:set,file:f,url:(window.VOICEPACK&&window.VOICEPACK[set.id+"/"+f.src])||set.url+f.src}:null}
+function recFile(text,set){set=set||currentSet();if(!set||!text)return null;var f=set.files[fnvKey(langNow().lang+"|"+String(text).trim())];return f?{set:set,file:f,url:(window.VOICEPACK&&window.VOICEPACK[set.id+"/"+f.src])||set.url+f.src}:null}
 
 /* ----- say: the one entry. o = {kind: "line" (default) | "answer", from: the word to start at, owner}. The service keeps the current line
    (its text, kind, callbacks, source and word) whatever speaks it; each source answers {speaks: who} or {not: why, short: why} ----- */
@@ -121,7 +123,7 @@ function voiceSaying(text){return!!VO.line&&text!=null&&VO.line.text===text}
 function sayDevice(text,onWord,onEnd,from,name){from=from|0;emitLatestFirst("sayDevice.before",text,onWord,onEnd);var silent=!!G.silentLine,end=function(){emit("sayDevice.ended");onEnd()};
   var go=function(){stopSpeech();var words=[],re=/\S+/g,m;while((m=re.exec(text)))words.push({i:m.index,w:m[0]});G.words=words;
     if(from>=words.length){end();return}var off=words[from]?words[from].i:0,sub=text.slice(off),part=words.slice(from).map(function(w){return{i:w.i-off,w:w.w}});
-    var v=silent?null:voiceByName(P.lang,name),mute=P.guide.mute||ui.guideMuteOnce;musicDuck(true);
+    var v=silent?null:voiceByName(langNow().lang,name),mute=P.guide.mute||ui.guideMuteOnce;musicDuck(true);
     if(v&&!mute){var u=new SpeechSynthesisUtterance(sub);u.voice=v;u.lang=v.lang;u.rate=guideSpeed();G.rate=u.rate;
       u.onboundary=function(e){if(e.name&&e.name!=="word")return;var k=0;for(var j=0;j<part.length;j++)if(part[j].i<=e.charIndex)k=j;onWord(k+from)};
       u.onend=function(){musicDuck(false);if(G.utter===u)end()};G.utter=u;speechSynthesis.speak(u)}
@@ -209,5 +211,5 @@ function voiceNowText(){var n=VO.now;if(!n)return"Nothing at the moment.";var w=
   if(n.src==="recorded")return"Recorded · "+n.by+(why?" ("+why+")":"");
   if(n.src==="silent")return"Silent: the words on screen, no voice ("+(why?why+"; ":"")+"A line with no recording is Silent)";
   if(n.src==="live")return"Live · "+n.by+(why?" ("+why+")":n.answer?" (an answer: the live voice comes first)":"");
-  return"The phone's voice"+(why?" ("+why+")":" (the voice chosen is the phone's)")+(G.noVoice?" · it has no voice for "+P.lang.toUpperCase()+" here: captions only":"")}
+  return"The phone's voice"+(why?" ("+why+")":" (the voice chosen is the phone's)")+(G.noVoice?" · it has no voice for "+langNow().lang.toUpperCase()+" here: captions only":"")}
 on("stopTour.after",function(){VO.line=null;VO.now=null;VO.held=null;emit("voiceNow",null)});

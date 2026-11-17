@@ -14,8 +14,7 @@ function edCardDoc(part){var h="";if(part==="guide")return pipe("edCard.html",h)
   h+=fo("s0",sectionTitle("0","Preview &amp; Test","Editor tools, never in the app"),["test","TEST"],
     row("Show the demo card",pseg("LAB.test.on",["true","false"],["On","Off"]),"Adds the Block Components demo block at the top of the chosen marker's first section, in Scene and Play only.")+
     row("On marker",sel("test.poi",POIS,LAB.test.poi),"The reference card: the Ribeira Palace.",true)+row("Focus on what I edit",seg("focusOn",["true","false"],["On","Off"],String(LAB.focusOn)),"The demo jumps to the part you edit and dims the rest.",true)+
-    row("Preview language",seg("previewLang",langCodes(),langCodes().map(function(c){return c.toUpperCase()}),P.lang),"The language the Editor previews show (the phone's bar too).")+
-    '<div class="note">On the phone: the floating Preview bar (theme, motion, language, focus, screen).</div>',1);
+    '<div class="note">On the phone: the floating Preview bar (focus, the devices, the camera, the phone\'s language). The visitor\'s language, look, mode and text: the profile bar above the tabs.</div>',1);
   /* 1. Card */
   var c1=fo("s1a","Sheet",null,row("Enable Detail Card",pseg("D.card.cardCfg.enabled",["true","false"],["On","Off"]),"Off: tapping a marker shows only its label.")+
      row("Opens at",pseg("D.card.cardCfg.openAt",["peek","half","full"],["Peek","Half","Full"]),"The stop the card opens at.")+row("Half height max",pslider("D.card.cardCfg.halfMax",0.4,0.8,0.01),"The Half stop's share of the screen.")+
@@ -83,8 +82,7 @@ function edCardDoc(part){var h="";if(part==="guide")return pipe("edCard.html",h)
   return pipe("edCard.html",h);}
 /* reuse the Blocks & Components bodies (motion, interaction, effects, elements, patterns) by rendering edCardV3 and lifting them out */
 function extractInner(html,id){var d=document.createElement("div");d.innerHTML=html;var f=d.querySelector('[data-fo="'+id+'"] > .inner');return f?f.innerHTML:""}
-on("setOpt.answer",function(key,v){if(key==="previewLang"){P.lang=v;renderAll(true);return true}
-  if(key[0]==="@"){var path=key.slice(1);setPath(path,pval(v));
+on("setOpt.answer",function(key,v){if(key[0]==="@"){var path=key.slice(1);setPath(path,pval(v));
     if(path.indexOf("D.card.sections.")===0){var sid=D.card.sections[+path.split(".")[3]].id;ui.sel.layer="section";ui.sel.section=sid;renderAll(true);show("card","sec:"+sid);return true}
     if(path.indexOf("D.card.blockDefs.")===0){renderAll(true);var b=D.poi.card.filter(function(x){return x.kind===ui.sel.blockDef})[0];show("card",b?"b:"+b.id:null);return true}
     renderAll(true);show("card");return true}});

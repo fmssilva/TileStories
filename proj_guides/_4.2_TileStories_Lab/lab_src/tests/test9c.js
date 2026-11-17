@@ -36,7 +36,7 @@ const NEW = 'Uma frase nova, ainda sem áudio, que nenhum conjunto gravou.';
   const def = await R('ui.tab="guide";renderEditor();[voicePlan("line").order.map(function(s){return s.src}).join(),(ed.querySelector(\'[data-set="@D.guide.voice.noRec"][aria-pressed="true"]\')||{}).textContent,(ed.querySelector(".saynow")||{}).textContent]');
   ok('The default voice is the recorded one: recorded, then live, then the phone\'s voice (A line with no recording = The voice)', def[0] === 'recorded,live,device' && def[1] === 'The voice', def);
   ok('...Narration has Speaking now (nothing at the moment)', def[2] === 'Nothing at the moment.', def[2]);
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=false;P.introSeen=true;P.lang="pt";D.guide.voice.set="azure-sonia-raquel";D.guide.panel="classic";ui.view="card";ui.stop="full";renderAll(false);ui.tab="guide";renderEditor();' +
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=false;P.introSeen=true;P.profile.lang="pt";D.guide.voice.set="azure-sonia-raquel";D.guide.panel="classic";ui.view="card";ui.stop="full";renderAll(false);ui.tab="guide";renderEditor();' +
     'window.SPK=0;var sp0=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){SPK++;sp0(u)};window.NOW=function(){return(ed.querySelector(".saynow")||{}).textContent}');
   const atStep = id => R(`stopSpeech();G.paused=false;G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});runStep()`);
   // 2. a recorded line plays its file

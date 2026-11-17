@@ -12,8 +12,8 @@ var GBSTAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.2c.65 4.9
   next:'<circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2 5.2-4.8 1.6 2-5.2z"/>'};
 /* guidance round 15b, the developer (2026-11-11): Mascot Off (Guide › 1 · Azu › Mascot) is the ✦ alone: no Azu picture beside it, on the
    card and on the wall (Guide button = Azu only shows the ✦ then); a guide bubble with no Azu beside it carries a small ✦ (guidance/present.js) */
-function gbOn(){return D.guide.gbtn!=="azu"||D.guide.mascot===false}
-function gbAzu(){return D.guide.gbtn!=="star"&&D.guide.mascot!==false}
+function gbOn(){return D.guide.gbtn!=="azu"||guideSetting("mascot")===false}
+function gbAzu(){return D.guide.gbtn!=="star"&&guideSetting("mascot")!==false}
 /* ----- the ✦: bottom left (or right), above the Navigation Bar on the card once the hero's Start the guide is out of sight (the hero is the
    way in until then), in the corner on the wall; during a tour above the dock, or at Compact where the dock was ----- */
 function heroStartSeen(){var g=scr.querySelector(".hero .gstart");if(!g)return false;var r=g.getBoundingClientRect(),b=scr.getBoundingClientRect();return r.bottom>b.top&&r.top<b.bottom}
@@ -108,9 +108,9 @@ var fabT=0;scr.addEventListener("scroll",function(){if(G.on||ui.stop==="closed")
 /* and every 400 ms (a card still rising, a stop changed by a drag): the button follows what is on the screen */
 setInterval(function(){if(G.on||ui.view!=="card"||ui.stop==="closed"||ui.stop==="peek")return;var had=!!ph.querySelector(".gbtn-wrap"),want=!heroStartSeen();if(had!==want)fabLayer();else if(had){gbClear();gbBand()}},400);
 /* ----- the guide's settings, where the visitor's Settings live: the voice (the voices offered to visitors, each covering every line, and
-   the phone's), its speed (the author's AudioSpeedRule preset: the chip's list), the captions, the music; each only where the App's
+   the phone's), its speed (the author's AudioSpeedRule preset: the chip's list), the captions, the music, the mascot; each only where the App's
    Settings offer it (D.app.settings.guide). The choices write P.guide, never D ----- */
-on("settingsPanel.html",function(h){var c=D.guide,off=D.app.settings.guide,now={voice:voicePlan("line").set,speed:String(guideSpeed()),captions:String(guideSetting("captions"))},
+on("settingsPanel.html",function(h){var c=D.guide,off=D.app.settings.guide,now={voice:voicePlan("line").set,speed:String(guideSpeed()),captions:String(guideSetting("captions")),mascot:String(guideSetting("mascot"))},
     o=function(k,v,lab){return'<button type="button" data-gset="'+k+'|'+v+'" aria-pressed="'+(now[k]===v)+'">'+esc(lab)+'</button>'};
   var mu=musicPick(),mo=function(id,lab){return'<button type="button" data-gmus="'+id+'" aria-pressed="'+(mu===id)+'">'+esc(lab)+'</button>'},
     music=off.music===false?"":'<div class="vmusic"><small>'+TXH("settings_music")+'</small><div class="vo vmus">'+mo("off",TXT("settings_music_off"))+musicTracks().map(function(t){return mo(t.id,L(t.name))}).join("")+'</div>'+(musicCredit(mu)?'<small class="vcredit">'+esc(musicCredit(mu))+'</small>':"")+
@@ -118,7 +118,8 @@ on("settingsPanel.html",function(h){var c=D.guide,off=D.app.settings.guide,now={
   var sp=voiceSpeeds(),g='<div class="vguide"><small>'+TXH("settings_guide")+'</small>'+
     (off.voice!==false?'<div class="vo vvoice">'+voicesOffered().filter(function(id){return id!=="device"}).map(function(id){return o("voice",id,voiceSetVoices(id))}).join("")+o("voice","device",TXT("settings_voice_dev"))+'</div>':"")+
     (off.speed!==false&&sp.length>1?'<div class="vo vspeed">'+sp.map(function(v){return o("speed",String(v),spd(v)+"×")}).join("")+'</div>':"")+
-    (off.captions!==false?'<div class="vo">'+o("captions","true",TXT("settings_cc_on"))+o("captions","false",TXT("settings_cc_off"))+'</div>':"")+music+'</div>';
+    (off.captions!==false?'<div class="vo vcc">'+o("captions","true",TXT("settings_cc_on"))+o("captions","false",TXT("settings_cc_off"))+'</div>':"")+music+
+    (off.mascot===true?'<small>'+TXH("settings_mascot")+'</small><div class="vo vmascot">'+o("mascot","true",TXT("settings_on"))+o("mascot","false",TXT("settings_off"))+'</div>':"")+'</div>';
   /* after the visitor's profile (the look, light or dark, the text, motion), before the feedback */
   var i=h.indexOf("<small>"+TXH("settings_feedback"));if(i<0)i=h.indexOf("<small>");return i<0?h:h.slice(0,i)+g+h.slice(i)});
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gset]");if(!t)return;e.stopPropagation();var q=t.dataset.gset.split("|");P.guide[q[0]]=q[0]==="speed"?parseFloat(q[1]):pval(q[1]);if(q[0]==="speed")voiceSpeed(P.guide.speed);emit("profileChanged","guide."+q[0]);renderAll(true)},true);

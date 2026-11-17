@@ -37,7 +37,7 @@ const url = labUrl('#probe');
   const MUT = 'teAskEnter=function(){teClose(false);ui.view="card";ui.stop="full";startTour();pauseTour();G.askOpen=true;ui.dockH="full";renderGuide()};tePlayed=function(){return false};teAnswered=function(){return false};teDist=function(){return 0};teOpenPaused=function(){};""';
   const load = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await W(400); if (process.env.MUTATE) await R(MUT); await R(require('./g15lib.js')); };
   if (process.env.MUTATE) console.log('MUTATION: Ask restarts the tour, the quiz never played, the answered rule off, no distances, the Stop bar\'s What next? does nothing');
-  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;D.guidance.on=false;P.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";
+  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;D.guidance.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";
     D.guide.voice.set="device";D.guide.look="ink";LAB.rowDemo=false;D.guide.music=false;P.guide.music=null;P.guide.speed=2;D.guide.voice.answers.spoken=false;G.gd.manual=true;D.guide.dockStart="mini";gdPrefs().games="off";
     window.__calls=[];sampleFn=function(pr){window.__calls.push(String(pr));return Promise.resolve({text:"A stub answer."})};D.guide.ask="ai";renderAll(true);""`;
   const DEF = await (async () => { await load(); await R(base); return R('JSON.stringify({teOn:D.guide.teOn,teWhere:D.guide.teWhere,teBlock:D.guide.teBlock,teStart:D.guide.teStart,teSec:D.guide.teSec,teOrder:D.guide.teOrder,teQsN:D.guide.teQsN,teQsSrc:D.guide.teQsSrc,teQs:D.guide.teQs,teNearN:D.guide.teNearN,teNearRule:D.guide.teNearRule,tePicks:D.guide.tePicks})'); })();
@@ -92,8 +92,8 @@ const url = labUrl('#probe');
     }
   }
   const b1 = PANEL[0].bub, b2 = PANEL[1].bub;
-  await R('P.profile.mode="phone";D.wall.theme.mode="light";P.lang="pt";renderAll(true);""'); await toEnd(); const bpt = await R('window.__bub||""');
-  await R('P.lang="en";renderAll(true);""');
+  await R('P.profile.mode="phone";D.wall.theme.mode="light";P.profile.lang="pt";renderAll(true);""'); await toEnd(); const bpt = await R('window.__bub||""');
+  await R('P.profile.lang="en";renderAll(true);""');
   ok('[asks] never the same line twice in a row (two ends here), and in Portuguese a line of the set', b1 !== b2 && isLine(b2, 'en') && isLine(bpt, 'pt') && warm(bpt), { b1, b2, bpt });
   tsec('panel');
 

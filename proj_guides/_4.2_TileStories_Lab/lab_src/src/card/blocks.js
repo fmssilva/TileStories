@@ -100,6 +100,9 @@ function ring(p,col,label){var r=26,c=2*Math.PI*r;return '<svg viewBox="0 0 64 6
 function kindWords(b,kind){var base=KWORDS[kind||b&&b.kind]||{},own=b&&b.c||{},out={};Object.keys(base).forEach(function(k){out[k]=base[k]});
   Object.keys(own).forEach(function(k){var v=own[k];if(v!=null&&!(Array.isArray(v)&&!v.length))out[k]=v});return out}
 /* a word in one language, whatever its form (a text in each language, or one string for every language) */
+/* a block kind's name as the visitor reads it (Contents, the page's chips): the framework's word kind_<key> (CardStrings), in the
+   language now; a kind with no word (B's own, until P6's rename to Unity's keys) as written */
+function kindName(k){var s=String(k||"").toLowerCase().replace(/&/g,"and").replace(/\s+/g,"_"),c=["kind_"+s,"kind_"+s.replace(/_and_/g,"_")];for(var i=0;i<c.length;i++)if(D.words.tx[c[i]])return TXT(c[i]);return String(k||"")}
 function wordIn(o,lang){return o==null?"":typeof o==="string"?nameFill(o,lang):nameFill(String(o[lang]||o.en||""),lang)}
 function kqHtml(w){var ok=w.ok||0;return'<div class="kq" data-kq><b>'+esc(L(w.q))+'</b>'+(w.choices||[]).map(function(c,i){return'<button type="button"'+(i===ok?' data-ok="1"':"")+'>'+esc(L(c))+'</button>'}).join("")+'</div>'}
 /* guidance round 16: a block's words as the guide's automatic tour reads them (guide/autotour.js), in one language, from the same place the
@@ -124,11 +127,11 @@ function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang
   if(k==="Audio Guide")return{cap:x((b.c&&b.c.cap)||(dc.audio||{}).cap).replace(/\s*·\s*\d+:\d+\s*$/,"")};
   return{}}
 var KPREV={
- "Status":function(b){var sw=kindWords(b,"Status"),lv=[T("Intact","Intacto"),T("Altered","Alterado"),T("Damaged","Danificado"),T("Ruin","Ruína"),T("Lost","Perdido")];
+ "Status":function(b){var sw=kindWords(b,"Status"),lv=["status_intact","status_altered","status_damaged","status_ruin","status_lost"].map(function(k){return D.words.tx[k]});
    if(kopt("Status","look")==="scale")return '<div class="bt">'+TXH("status_heading")+'</div><div class="scale5">'+lv.map(function(l,i){return'<span class="'+(i===4?"on":"")+'">'+esc(L(l))+'</span>'}).join("")+'</div>';
    return '<div class="bt">'+TXH("status_heading")+'</div><div class="ringrow">'+ring(100,"var(--ts-family-play)")+'<div><b>'+esc(L(sw.state))+'</b><span>'+esc(fmt(TXT("status_percent"),100))+' · '+esc(sw.year)+'</span></div></div>'},
  "Quick Facts":function(b){var lk=kopt("Quick Facts","look"),cat=kopt("Quick Facts","cat"),qw=kindWords(b,"Quick Facts"),f=(qw.facts||[]).map(function(x){return[L(x[0]),L(x[1])]});
-   if(cat!=="no"&&qw.cat)f.unshift([TXT("facts_category"),L(qw.cat)+(cat==="catlevel"?" · "+L(T("Level 1","Nível 1")):"")]);
+   if(cat!=="no"&&qw.cat)f.unshift([TXT("facts_category"),L(qw.cat)+(cat==="catlevel"?" · "+TXT("facts_level_demo"):"")]);
    if(lk==="chips")return '<div class="qchips">'+f.map(function(x){return'<span><small>'+esc(x[0])+'</small>'+esc(x[1])+'</span>'}).join("")+'</div>';
    if(lk==="big")return '<div class="qbig"><div><b>c. 1500</b><small>'+esc(f[f.length-2][0])+'</small></div><div><b>1755</b><small>'+esc(f[f.length-1][0])+'</small></div>'+(cat!=="no"?'<div class="wide"><small>'+esc(f[0][0])+'</small>'+esc(f[0][1])+'</div>':"")+'</div>';
    return '<div class="qf">'+f.map(function(x){return'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join("")+'</div>'},
@@ -173,7 +176,7 @@ var KPREV={
  "Sources":function(){var conf=kopt("Sources","look")==="confidence",r=[["Ayres de Carvalho, D. João V e a arte do seu tempo, 1962","v"],["Kubler, Portuguese Plain Architecture, 1972","d"]];
    return '<div class="bt">'+TXH("sources_heading")+'</div><ul class="srcs">'+r.map(function(x){return'<li>'+esc(x[0])+(conf?' <em class="'+x[1]+'">'+TXH(x[1]==="v"?"sources_verified":"sources_draft")+'</em>':"")+'</li>'}).join("")+'</ul><div class="fmt">'+esc(L(T("6 sources","6 fontes")))+'</div>'},
  "Contents":function(){var runs=cardRuns(),ev=kopt("Contents","rows")==="every",tk=kopt("Contents","ticks")==="true";
-   return '<div class="bt">'+TXH("nav_menu")+'</div><div class="cblock">'+(ev?D.poi.card.slice(0,6).map(function(b,j){return'<div>'+esc(b.kind)+(tk&&j<2?' <em>&#10003;</em>':"")+'</div>'}).join(""):runs.map(function(r,k){return'<div><b>'+esc(L(r.sec.name))+'</b> <span>'+esc(fmt(TXT("nav_contents_section_read"),tk&&k===0?1:0,r.blocks.length))+'</span></div>'}).join(""))+'</div>'}};
+   return '<div class="bt">'+TXH("nav_menu")+'</div><div class="cblock">'+(ev?D.poi.card.slice(0,6).map(function(b,j){return'<div>'+esc(kindName(b.kind))+(tk&&j<2?' <em>&#10003;</em>':"")+'</div>'}).join(""):runs.map(function(r,k){return'<div><b>'+esc(L(r.sec.name))+'</b> <span>'+esc(fmt(TXT("nav_contents_section_read"),tk&&k===0?1:0,r.blocks.length))+'</span></div>'}).join(""))+'</div>'}};
 on("blockPreviewHtml.answer",function(b,i){var bd=D.card.blockDefs[b.kind]||{},f=KPREV[b.kind];
   if(b.kind==="Practical Info"||b.kind==="Inline"||!f)return;
   var m=b.enter==="family"?motionById(D.blocks.family):motionById(b.enter),page=bd.page&&(b.tap==="page"||b.tap==="orow"),h=f(b);

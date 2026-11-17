@@ -22,7 +22,7 @@ const CAP = process.env.CAP || '';
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   await R(require('./g15lib.js'));
   if (process.env.MUTATE) { await R('var __m=document.createElement("style");__m.textContent="#ph .gdbeat .bt-chip,#ph .gdstrip .bt-chip{height:36px!important;min-height:0!important;max-height:36px!important}";document.head.appendChild(__m)'); console.log('MUTATION: a beat card\'s chips 36 px tall'); }
-  const base = o => `ui.device="phone_p";DEVICES.phone_p.h=${o.H};D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;P.profile.motion="phone";P.profile.mode="${(o.theme === 'dark') ? 'dark' : 'phone'}";D.wall.theme.mode="${o.theme === 'dark' ? 'dark' : 'light'}";
+  const base = o => `ui.device="phone_p";DEVICES.phone_p.h=${o.H};D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.profile.motion="phone";P.profile.mode="${(o.theme === 'dark') ? 'dark' : 'phone'}";D.wall.theme.mode="${o.theme === 'dark' ? 'dark' : 'light'}";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="${o.h}";D.guide.look="${o.look}";D.guide.captions=true;D.guide.pWords="prompter";LAB.rowDemo=false;LAB.gdSR=false;D.guide.gbtn="both";D.guide.mascot=true;P.guide.speed=null;`;
   const keep = async o => { await R('if(G.gd.sc12){gd12Done([true,"",""])}'); await R(base(o) + 'gd12Keep();'); };
   const dockTo = h => `if(ui.dockH!=="${h}"){ui.dockH="${h}";renderGuide();gdBeatPlace()}`;

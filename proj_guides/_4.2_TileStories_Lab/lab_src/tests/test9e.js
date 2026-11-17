@@ -24,7 +24,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('var __gc=gdCheck;gdCheck=function(it,items,v,ctx,now){var e=gdEverOf(v,it.id);if(e.done){var v2=JSON.parse(JSON.stringify(v));v2.ever.items[it.id].done=false;return __gc(it,items,v2,ctx,now)}return __gc(it,items,v,ctx,now)}'); console.log('MUTATION: the scheduler ignores Done when (a card opened no longer retires Tap a marker)'); }
   // the set-up: the Ribeira wall, a first visit, the clock moved by hand (deterministic), the remarks and the ✦ hint resting
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.lang="en";LAB.rowDemo=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;D.guidance.on=true;D.guidance.breathing=15;G.gd.demo=false;gdChip(null);';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;D.guidance.on=true;D.guidance.breathing=15;G.gd.demo=false;gdChip(null);';
   const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250)'); await W(150); };
   const cur = () => R('G.gd.cur?[G.gd.cur.item.id,Math.round(G.gd.cur.at),G.gd.cur.text]:null');
   const adv = async ms => { await R('gdAdvance(' + ms + ')'); };
@@ -87,10 +87,10 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
     const l = await R(CR + look);
     ok(`...its look, ${dark ? 'dark' : 'light'}: at most 2 lines, the words at 7:1 or more, 0 px over words, not under the ✦ or the bar, 44 px to tap, its tail to Azu`, l[0] <= 2 && l[1] >= 7 && l[2] === 0 && l[3] === 0 && l[4] === 0 && l[5] >= 44 && l[6] === 'down', l);
   }
-  await R('P.profile.mode="phone";P.lang="pt";renderAll(true)'); await W(200);
+  await R('P.profile.mode="phone";P.profile.lang="pt";renderAll(true)'); await W(200);
   const lpt = await R(CR + look);
   ok('...in Portuguese too: at most 2 lines', lpt[0] <= 2 && lpt[2] === 0, lpt);
-  await R('P.lang="en";renderAll(true)');
+  await R('P.profile.lang="en";renderAll(true)');
   await adv(10000); const o2 = await cur();
   await adv(60000);
   const oc = await R('[gdVisitOf(P.gdVisitor,"opening").shown,G.gd.log.filter(function(l){return l.what==="shown"&&/^Opening/.test(l.why)}).length]');
@@ -210,6 +210,9 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   BEFORE.rows = BEFORE.rows.concat(['Words during a tour|D.guide.tourWords', 'Its height|D.guide.teleH', "A tip's bubble|D.guide.bubbleOut", "The panels in dark mode|D.guide.darkPanels"]);
   // round 22: the dimming is now an option of Focus (Dim the rest became How dark); the tour's movement rows are new
   BEFORE.rows = BEFORE.rows.map(r => r === 'Dim the rest|D.guide.scrim' ? 'How dark|D.guide.scrim' : r).concat(["The visitor's hand|D.guide.hand", 'Show blocks in use|D.guide.inUse', 'The scroll|D.guide.scroll']);
+  // merge P2.3a: 1 · The mascot › Voice and guide gathers the voice's rows and the music (Offered to visitors new, the link row Voice and
+  // speed gone); Visitor can choose the music moved to App › Settings (Music); the Music foldout (s7voice) taken apart into Voice and guide
+  BEFORE.rows = BEFORE.rows.filter(r => r !== 'Visitor can choose the music|D.app.settings.guide.music' && r !== 'Voice and speed|').concat(['Offered to visitors|']); BEFORE.fos = BEFORE.fos.filter(f => f !== 's7voice');
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');

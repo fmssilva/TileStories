@@ -23,7 +23,7 @@ function ovEntry(id,a){return D.words.ov[id]&&D.words.ov[id][a]||null}
 function ovState(id,a){var e=ovEntry(id,a);if(a==="explorer"||!e)return"inherited";if(e.source==="ai"&&!e.reviewed)return"draft";var f=ovFields().filter(function(x){return x.id===id})[0];return f&&e.basedOn!==hashOf(f.get)?"stale":"over"}
 function setOv(id,a,text,source,reviewed){var f=ovFields().filter(function(x){return x.id===id})[0];D.words.ov[id]=D.words.ov[id]||{};D.words.ov[id][a]={text:text,source:source||"human",reviewed:reviewed!==false,basedOn:f?hashOf(f.get):""}}
 /* the content in the visitor's language: the audience's own words for this field when it has them (reviewed), else the default's */
-on("L.answer",function(o,f){if(o&&typeof o==="object"&&audienceNow()!=="explorer"){if(!OVMAP)ovMap();var id=OVMAP.get(o);if(id){var e=ovEntry(id,audienceNow());if(e&&!(e.source==="ai"&&!e.reviewed)&&e.text[P.lang])return e.text[P.lang]}}});
+on("L.answer",function(o,f){if(o&&typeof o==="object"&&audienceNow()!=="explorer"){if(!OVMAP)ovMap();var id=OVMAP.get(o);if(id){var e=ovEntry(id,audienceNow());if(e&&!(e.source==="ai"&&!e.reviewed)&&e.text[langNow().lang])return e.text[langNow().lang]}}});
 /* the demo point: Family and Expert words for the story's first paragraph and the guide's welcome; an AI draft to review; a stale one */
 (function(){ovMap();
   setOv("r:r2","family",T("King Manuel thought his castle on the hill was too small. So around 1500 he built a new palace right by the river, and filled it with the riches the ships brought back from India!","O rei D. Manuel achava o castelo no monte pequeno demais. Por isso, por volta de 1500, construiu um palácio novo mesmo junto ao rio, e encheu-o com as riquezas que os navios traziam da Índia!"));

@@ -109,7 +109,7 @@ ed.addEventListener("click",function(e){var t=e.target.closest("[data-fctry],[da
   if(t.dataset.fctry){var j=D.tour.guideSteps.findIndex(function(s){return s.id===t.dataset.fctry});if(G.on)stopTour();startTour();if(j>0){G.i=j;runStep()}return}
   if(t.dataset.cueadd){var st=byId(D.tour.guideSteps,t.dataset.cueadd);(st.cues=st.cues||[]).push({at:T("",""),region:[.3,.3,.4,.4]});renderEditor();return}
   var q=t.dataset.cuedel.split("|"),s2=byId(D.tour.guideSteps,q[0]);s2.cues.splice(+q[1],1);renderEditor()},true);
-ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.cueat)return;e.stopImmediatePropagation();var q=t.dataset.cueat.split("|"),c=byId(D.tour.guideSteps,q[0]).cues[+q[1]];c.at=c.at||T("","");c.at[P.lang]=t.value},true);
+ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.cueat)return;e.stopImmediatePropagation();var q=t.dataset.cueat.split("|"),c=byId(D.tour.guideSteps,q[0]).cues[+q[1]];c.at=c.at||T("","");c.at[langNow().lang]=t.value},true);
 /* drawing a spot: press on the picture, drag, let go */
 var cueDraw=null;
 ed.addEventListener("pointerdown",function(e){var b=e.target.closest("[data-cuepic]");if(!b)return;e.preventDefault();e.stopPropagation();var r=b.getBoundingClientRect();

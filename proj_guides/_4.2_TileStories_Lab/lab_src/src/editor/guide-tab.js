@@ -32,18 +32,18 @@ var GUIDE_PLAN={
   s7mascot:[{from:"s7mascot"},{fo:"s7who"},
     {fo:"gt:look",t:"Look",s:"what the mascot is: its character, its source, its tile or its model",parts:[{from:"s7mascot"},"Character","Mascot source","Glaze","Pattern","Light","Corners","Preview","Model",
       {fo:"gt:tools",t:"Model tools",s:"the 3D model's clips, Import… and a model from a picture (Mascot source = 3D model)",deep:true,badge:LAB_ONLY,parts:["3D model","Play a clip","Import…","Generate from a picture"]}]},
-    {fo:"gt:voice",t:"Voice",s:"its recorded voice, its speed, a line with no recording, the answers' voice, the coverage",parts:[{from:"s7voice",borrow:true},"The voice","Speeds","Speed","A line with no recording","Voice in this browser",
-      {from:"s7agent",borrow:true},"Voice of the answers","ElevenLabs model",{from:"s7voice",borrow:true},"Coverage","Speaking now"]},
+    {fo:"gt:voice",t:"Voice and guide",s:"its voice and who may hear which, its speed, a line with no recording, the answers, the music under it",parts:[{from:"s7vg"},"The voice","Offered to visitors","Coverage","Speaking now","Speeds","Speed",
+      "A line with no recording","Voice in this browser","Spoken answer","Voice of the answers","ElevenLabs model",{h:"Music",s:"under the voice"},{from:"s7voice"},"Music bed","Music volume","Under the voice","Track","Credit","Playing now"]},
     {fo:"gt:speech",t:"Speech on screen",s:"how its words show while it speaks: one highlighter, the teleprompter, the bubble, the panels' look",parts:[{from:"s7cap",borrow:true},{cls:"mpspeech"},"Highlight what is read","Highlight style","Trail","Glide",
       {h:"Where the words show",s:"during a tour and outside it"},"Words during a tour","Its height","A tip's bubble",{h:"The panels",s:"the Mini, the open panel and the teleprompter"},"The panels in dark mode","Try"]},
     {fo:"gt:manner",t:"Manner",s:"how big, how lively, how it speaks and moves",parts:[{from:"s7mascot"},"Size","Liveliness","Mouth","How it moves","Moods","Tap on the mascot","Try"]},
     {fo:"gt:moments",t:"Moments",s:"when it introduces itself, and its walk to the wall",parts:[{from:"s7mascot"},"Introduction","Walks to the wall","Try"]},
     {words:"s7mascot"}],
-  gt1:[{rules:1},{fo:"s7auto"},{fo:"s7more"},{fo:"s7voice"},{fo:"s7cap"},{fo:"s7focus"},{fo:"s7move"},{fo:"s7coach"},
+  gt1:[{rules:1},{fo:"s7auto"},{fo:"s7more"},{fo:"s7cap"},{fo:"s7focus"},{fo:"s7move"},{fo:"s7coach"},
     {fo:"s7dock",add:[{h:"Tour controls",s:"previous, pause, next, sound, captions, Ask and stop: their words"},{words:"s7tour"}]},
     {fo:"gt:ways",t:"Ways in",s:"how a visitor starts the tour, or picks it up again",parts:[{fo:"s7gbtn"},{fo:"s7hero"},{fo:"s7block"},{fo:"s7resume"}]},{fo:"s7end"}],
   gt3:[{fo:"s7ask",t:"What the visitor sees",s:"the question box, Ask about the view, the answers and how they sound",parts:[{from:"s7ask"},"Answers from",{fo:"s7cam"},{from:"s7agent"},
-      "Spoken answer","The answers' voice","Link cards","Trace under each answer",{h:"The panel's words",s:"the question box, the mic, Ask's title"},{words:"s7ask"},{h:"The answers' words",s:"under an answer, its chips, its notes"},{words:"s7agent"}]},
+      "The answers' voice","Link cards","Trace under each answer",{h:"The panel's words",s:"the question box, the mic, Ask's title"},{words:"s7ask"},{h:"The answers' words",s:"under an answer, its chips, its notes"},{words:"s7agent"}]},
     {fo:"gt:know",t:"Knowledge",s:"what the mascot answers from, and what it may do in the app",parts:[{from:"s7agent"},"App context","What is sent",{cls:"agpre"},"Photo of the view","Library","General knowledge",
       {h:"Its tools",s:"what it can do in the app"},{cls:"agtools"},"Targets","Actions in the app"]},
     {fo:"s7agent",t:"The engine",s:"the model, its key, its limits and the test console (for the developer)",deep:true,parts:[{from:"s7agent"},{drop:"agh"},"Guide mode",
@@ -52,7 +52,7 @@ var GUIDE_PLAN={
 /* the foldouts taken apart (Mascot's section around its one foldout; Tour controls, words only), and the place a saved open state of each
    opens now (once). Two foldouts became sections and keep their ids: Mascot (s7mascot, now 1 · Azu: its rows, no "Mascot › Mascot") and
    Fun › On the tour (gd:g:ontour, now 3 · Games on the tour), so a saved state that opened them opens them by id */
-var GUIDE_WAS={gt2:"s7mascot",s7tour:"s7dock"};
+var GUIDE_WAS={gt2:"s7mascot",s7tour:"s7dock",s7voice:"gt:voice"};
 /* the order the sections are drawn in, when it differs from the order shown: a section that takes rows from another's parts goes first */
 var GUIDE_DRAW=["gt0"];
 /* the tab is an accordion (round 20): its sections collapsed on one line each, sticky headers (editor/accordion.js) */

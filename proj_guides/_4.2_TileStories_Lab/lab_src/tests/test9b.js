@@ -16,7 +16,7 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(500);
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  const setup = async (src, set) => R('stopSpeech();D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=false;P.introSeen=true;P.lang="pt";D.guide.azuStyle="' + src + '";D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="' + set + '";ui.view="card";ui.stop="half";renderAll(false);if(!G.on)startTour();pauseTour()');
+  const setup = async (src, set) => R('stopSpeech();D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=false;P.introSeen=true;P.profile.lang="pt";D.guide.azuStyle="' + src + '";D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="' + set + '";ui.view="card";ui.stop="half";renderAll(false);if(!G.on)startTour();pauseTour()');
   // watch a spoken line: the mouth's kind, the tile of light's opening, the 2D drawn mouth, and how close the opening is to the curve at the audio's time
   const watch = async (start, ms) => { await R(start); const t0 = Date.now(), kinds = new Set(), talks = new Set(), d2 = new Set(); let near = 0, n = 0, ended = false;
     while (Date.now() - t0 < ms) { const s = await R('var m=ph.querySelector(".mascot .mouth"),a=G.recAudio,tr=MT.track,e=null;if(a&&tr){var i=Math.min(tr.f.length-1,Math.floor(a.currentTime*tr.fps));e=Math.min(1,tr.f[i][0]*1.1)}[mouthNow().kind,AzuGL.get("talk"),m&&m.getAttribute("d"),e,window.__end]');
