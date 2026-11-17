@@ -758,7 +758,8 @@ Each open decision is written so the Architect can ask it as is.
 - The App media home exists only with several walls (EFFECTS §5.3, §8.18).
 - Looks are linked (EFFECTS §5.6); templates are copied (`BlockTemplates.cs:3-5`, `CardStarters.cs:3-5`).
 
-### 6.3 · Still open
+### 6.3 · Still open → all accepted (2026-11-17)
+**The developer accepted every recommendation below** (D3-A, D14-A, D15-A, D16-A, D17-A, plus D1, D4, D10, D11, D13); recorded as plan call 19.
 
 #### D3 · Where each named look is edited (recommendation changed)
 **The feature:**
