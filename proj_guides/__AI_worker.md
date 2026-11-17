@@ -126,41 +126,78 @@ Final report:
 - one commit message.
 
 
-## `And now (parallel, read only): Lab prep -- the language and motion services map (prepares P2.3), proj_guides\_4.2_Lab_Merge_Plan.md`
-GATE: Lab, READ ONLY. It runs beside the P2.1 + P2.2 builder, which edits `src/`. If the Architect's prompt names this section, it is your brief.
+## `And now (parallel, read only): Lab prep -- the screens map (prepares P4), proj_guides\_4.2_Lab_Merge_Plan.md`
+GATE: Lab, READ ONLY. It runs beside the P2.1 + P2.2 builder, which edits `src/` and runs the browser tests. If the Architect's prompt names this section, it is your brief.
 
-**Why:** the plan's P2 row puts "the language and motion services" in P2.3. VOICE_MAP left them unmapped. This map makes P2.3's brief exact.
+**Why:** P4 ports W's world and App screens into the home Lab, over 3-4 rounds. This map makes P4's briefs exact before P4 starts.
 
 **Files:**
-- Write `proj_guides/_4.2_TileStories_Lab/lab_src/LANG_MOTION_MAP.md`, a new doc at version 0.
+- Write `proj_guides/_4.2_TileStories_Lab/lab_src/SCREENS_MAP.md`, a new doc at version 0, shaped like `VOICE_MAP.md`.
 - Scratch goes in your own folder.
-- Never edit `src/`, tests, tools or other docs. Make no git writes, and run no browser tests: the machine belongs to the builder's tests.
+- Never edit `src/`, tests, tools or other docs. Make no git writes.
+- **Run no browser, no tests and no captures:** the builder's timing tests turn red under load. Read B's code from `git archive HEAD` into your scratch folder; the builder is changing `src/` under you. For pictures, use the existing captures in `proj_guides/_4.2_TileStories_Lab/design_review/` and `DESIGN_REVIEW.md`.
 
-**Read:**
-- `_4.2_Lab_Merge_Plan.md` §1-5;
-- `lab_src/THEME_MAP.md` §3 (the profile model, `P.profile.motion`, `reduceMotion()`);
-- `lab_src/VOICE_MAP.md`, for its shape (follow it);
-- the frozen World Lab, read only (`proj_guides/_4.1.2_Prototype/lab_src`): its language and motion handling;
-- in Unity, read only: the localisation and motion code (search `Assets/` for `Localization`, `Language`, `ReduceMotion` and `MotionRule`).
+**Read first:**
+- `_4.2_Lab_Merge_Plan.md`: §1-5 (above all calls 7, 9, 10, 11, 12, 13) and the P4 row;
+- `lab_src/COMPONENT_MAP.md`, `DESIGN_REVIEW.md`, `THEME_MAP.md` §3, `STATE_MAP.md`, `PROTOTYPE_STRUCTURE.md` (the router in `src/screen/`);
+- the frozen World Lab, read only: `proj_guides/_4.1.2_Prototype/lab_src`. It holds the camera, wall, markers, regions, Wall Life, On tap, and the App screens (Start, Onboarding, Main AR, Explore, Settings + You, Coming soon, the album), plus its regress and sweep checks.
 
 THE MAP HOLDS:
-1. **Every path that picks a language:**
-   - words, terms, voice lines, captions, dates and numbers;
-   - for each one: its owner module, where the choice is read, and every place that bypasses `P.lang`.
-2. **Every path that moves:**
-   - animations, transitions, the mascot, scroll effects, 3D and video;
-   - for each one: its owner, how it reads Reduce Motion today, and what "Phone / Reduced" and the author's motion level should do to it.
-3. **The two services:**
-   - their API, in the style of VOICE_MAP §2;
-   - the `D` / `P` fields;
-   - their Unity names, checked against existing types.
-4. **The Editor and Settings rows they need,** in the kit's widgets.
-5. **The order of work** inside P2.3, with sizes and the tests.
-6. **Open decisions,** each in plain words with a recommendation, framed as "which default for this Editor option".
+1. **Every W screen and world part P4 ports:**
+   - its W files and state;
+   - its B counterpart if any (merged with it, e.g. Onboarding with B's First pages);
+   - its home in B's structure (module, router screen or overlay);
+   - its Editor rows (kit widgets) with their demos;
+   - its Unity path.
+2. **The non-AR path** (Explore → card, with the guide): what exists, what is missing, and the test that proves it.
+3. **W's checks** (regress, sweep): each one is either ported into the Node runner, merged with a B test, or dropped (with a reason).
+4. **Collisions:** where W and B both own a thing (settings, profile, language, motion, the dock, the card opening). Name the one owner per plan calls 7 and 9-13.
+5. **The order of work:** P4's 3-4 rounds, each with its files (sizes), its tests, what it needs first (P2.3, P3), and what can run alongside it safely.
+6. **Open decisions,** in plain words with a recommendation, framed as "which default for this Editor option".
 
 WORKER MODEL: Opus. SUBAGENTS: read-only (Sonnet) if useful.
 
-Final report: the map's summary, its size for P2.3, the decisions, and anything that blocks.
+**Final report:**
+- the map's summary;
+- the rounds and their sizes;
+- the decisions;
+- anything that blocks.
+
+
+## `And now (parallel, read only): Lab prep -- the media map (prepares P5), proj_guides\_4.2_Lab_Merge_Plan.md`
+GATE: Lab, READ ONLY. It runs beside the P2.1 + P2.2 builder and the screens mapper. If the Architect's prompt names this section, it is your brief.
+
+**Why:** P5 makes one component each for 3D (three.js), 360, Then & now, before / after and the gallery. Each one has inline and full-screen hosts, and the 3D wall object shares the model, the orbit rules and the config. This map makes P5's brief exact.
+
+**Files:**
+- Write `proj_guides/_4.2_TileStories_Lab/lab_src/MEDIA_MAP.md`, a new doc at version 0, shaped like `VOICE_MAP.md`.
+- The same limits as the screens map: read only, `git archive HEAD` in your scratch folder, and no browser, tests or captures.
+
+**Read first:**
+- `_4.2_Lab_Merge_Plan.md` §1-5 and the P5 row. Call 11 matters most here: hero depth layers per hero, the tile cube only in Playful, and Azu's 3D portrait in the bar's disc.
+- `lab_src/COMPONENT_MAP.md`, `DESIGN_REVIEW.md` (the "wow" layer), `THEME_MAP.md`.
+- The memory rule "Lab features must be Unity-buildable": name each effect's Unity path (Native / Build with its mobile cost / Import). Browser-only is rejected.
+- `proj_guides/skills/Feature_Prototyping.md` 3.2: the production paths and the UI Toolkit limits.
+- B's media blocks and mascot 3D (`src/card/`, `src/mascot/azu3d.js`, `assets/mascot/*.glb.js`) and W's 3D and wall objects (`proj_guides/_4.1.2_Prototype/lab_src`).
+- In Unity, read only: search `Assets/` for the existing 3D, 360, gallery and compare views.
+
+THE MAP HOLDS:
+1. **Every media path today**, in B and in W: its files, config, hosts (inline, full screen, wall, AR) and Unity counterpart.
+2. **The one component per medium:** its API, its config in `D` (one shape shared by the card block, the AR screen and the wall), its hosts, its Editor rows (kit widgets) with demos, and its Unity names (checked against existing types).
+3. **Performance and publishing:**
+   - each medium's mobile cost;
+   - the host's limits (web types only; models as `.glb.js`; 16 MB a file);
+   - lazy loading.
+4. **The order of work:** P5's 2 rounds, with files (sizes), the tests (including the "one 3D configuration shows in a card block, on the AR screen and on the wall" check), what it needs first (P3, P4), and what can run alongside.
+5. **Open decisions,** in plain words with a recommendation, framed as "which default for this Editor option".
+
+WORKER MODEL: Opus. SUBAGENTS: read-only (Sonnet) if useful.
+
+**Final report:**
+- the map's summary;
+- the rounds and their sizes;
+- the decisions;
+- anything that blocks.
 
 
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
