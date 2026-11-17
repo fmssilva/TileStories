@@ -39,13 +39,11 @@ TileStories already does this in 8 places, each built differently: Unity's `Effe
 - the whole facade;
 - a Zone: a shape with no card, for effects only.
 
-**One tracker per scale,** all behind the existing `IWallTracker`:
-
-| Scale | Tracker | Registration | Rule for the art |
-|---|---|---|---|
-| A panel (about 2 m) | image targets: 2-3 reference photos, diffuse light, flat sections | to the tile, at 1-4 m; first lock from about 3 m | can sit on the tile edges |
-| A facade (about 20 m) | Immersal VPS (already in the framework) | about 5-30 cm (guess) | soft edges |
-| A square | ARCore Geospatial (+ Streetscape) | up to about 5 m / 5° | free-standing content only |
+**Immersal is the one tracker** (the developer's decision, 2026-11-17, replacing the research's "one tracker per scale"):
+- Each wall has one Immersal map (`immersal_map_id`). Every marker shape (point, region, zone, line, whole wall) and the georeference are placed in that map's frame, and `ImmersalWallTracker` positions all of it.
+- The art has soft edges by default. Immersal's registration on a facade is about 5-30 cm (a guess).
+- **An image fine-lock** (2-3 reference photos of a panel) is optional. It is added only where the field test shows drift on a tile-edge effect, and it registers into the same map frame, never a second coordinate system.
+- ARCore Geospatial stays a note, only for content far from any mapped wall.
 
 - A GPS radius unlocks the place. Every wall has a QR code.
 - **Fallback for every effect:** it takes a background picture and a wall pose. In AR these are the camera and the tracker; in the non-AR path and the Lab, they are the wall's reference photo and a fixed pose. Nothing needs the camera to be seen.
@@ -120,7 +118,7 @@ TileStories already does this in 8 places, each built differently: Unity's `Effe
 **Triggers and fallback (R4, R6)**
 
 11. Each effect family has a default trigger.
-12. The trigger stack: GPS unlock + one tracker per scale + image markers on regions; the fallbacks are tap-to-place, then the 2D card; a QR code at each wall.
+12. The trigger stack: GPS unlock + the wall's Immersal map (an image fine-lock only where the field test shows drift); the fallbacks are tap-to-place, then the 2D card; a QR code at each wall.
 13. Every effect also runs without AR (background + pose), a fixed rule.
 
 **Comfort and budget (R5, R3, R6)**
