@@ -1318,6 +1318,8 @@ These are clarifications, sharper boundaries, glossary and citation fixes, and n
 Found by the verification (§10). Neither changes the tab list, and neither blocks the Lab while there is one wall and the theme's tokens carry Playful.
 
 #### D29 · Vocabularies several walls share
+**Accepted 2026-11-17: A.** Every vocabulary list (partners, Terms, categories, topics) gets the "On every wall" group of D27, in its own domain.
+
 **The feature:** a vocabulary is a wall's shared list: categories, Terms, topics, partners (E7). With a second wall, some entries are the same everywhere. For example, the Museu de Lisboa lends material to two walls, or "azulejo" is a Term in both. D27 gave looks an "On every wall" group, and App › On every wall holds media, but nothing holds a vocabulary entry that several walls share. Today each wall would need its own copy, which the rule forbids.
 **Question:** where does a shared vocabulary entry live?
 - **A (Recommended):** extend D27: each vocabulary list (2.1, 4.7, 5.6, 8.2) gets the same **"On every wall"** group, and "Move to App" moves an entry there. **Why:** it is the pattern looks already use, so one mechanism serves every shared definition.
@@ -1325,6 +1327,8 @@ Found by the verification (§10). Neither changes the tab list, and neither bloc
 - **C:** decide when the second wall arrives. Until then each list is per wall (true today).
 
 #### D30 · Per-theme defaults outside Global Scene
+**Under study (2026-11-17):** the developer proposed a wider model: a fixed profile context bar at the top of the Editor (theme, mode, text size, language, …), whose selection sets where each edit lands. See `research/PROFILE_CONTEXT_EDITING.md` (in progress). D30 is answered by that study.
+
 **The feature:** D24 says a theme never picks another domain's looks; instead, Global Scene's default picks get one column per theme (Premium → Classic markers, Playful → Storybook). Other domains have the same need: Playful may want a doodle edge on cards (Detail Card), or a sketchier gallery look (Library › Media looks). The decision named only markers.
 **Question:** do other domains' defaults also get one column per theme?
 - **A (Recommended):** **yes, the same pattern everywhere:** each domain's default-look row (4.1 for the card, 4.4's default card effects, 5.2's default media looks, 1.3's default On-tap layout) gets one column per theme. **Why:** one rule for every domain, and the theme stays tokens only.
