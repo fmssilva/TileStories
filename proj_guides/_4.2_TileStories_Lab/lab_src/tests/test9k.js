@@ -20,7 +20,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('var __c=gdCheck;gdCheck=function(it,items,v,ctx,now){if(it.kindSolemnOff&&ctx&&ctx.solemn)ctx=Object.assign({},ctx,{solemn:false});return __c(it,items,v,ctx,now)}'); console.log('MUTATION: the Fun kind\'s Solemn gate removed'); }
   await R('window.__g0=JSON.stringify(D.guidance);window.__jk0=JSON.stringify(D.tour.ptJokes)');
-  const base = 'D.guidance=JSON.parse(window.__g0);D.tour.ptJokes=JSON.parse(window.__jk0);D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;P.reduce=false;P.vis.mode="phone";P.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.vis.aud="explorer";D.guide.life="lively";D.guide.azuTap="play";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;gdChip(null);';
+  const base = 'D.guidance=JSON.parse(window.__g0);D.tour.ptJokes=JSON.parse(window.__jk0);D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="explorer";D.guide.life="lively";D.guide.azuTap="play";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;gdChip(null);';
   /* only Fun On (the other kinds rest), a first visit on the wall, the clock by hand */
   const FUN = 'D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});';
   const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250);'); await W(120); };
@@ -127,10 +127,10 @@ const url = labUrl('#probe');
 
   lap('before 4');
   // ---------- 4. the treasure hunt: the invitation, its chip (a real click), the hunt, found (a real click on the pin) ----------
-  await fresh(FUN + 'P.vis.aud="explorer";P.gdVisitor.used.card=gdNow();');
+  await fresh(FUN + 'P.profile.audience="explorer";P.gdVisitor.used.card=gdNow();');
   await R('gdAdvance(3000)');
   const hEx = await R('[G.gd.cur&&G.gd.cur.item.id,gdWhyNot(gdItems(),P.gdVisitor,Object.assign(gdContext(),{showing:null,touchAt:null}),gdNow(),"hunt")]');
-  await fresh(FUN + 'P.vis.aud="family";');
+  await fresh(FUN + 'P.profile.audience="family";');
   await R('gdAdvance(3000)');
   const hNo = await R('[G.gd.cur&&G.gd.cur.item.id,gdWhyNot(gdItems(),P.gdVisitor,Object.assign(gdContext(),{showing:null,touchAt:null}),gdNow(),"hunt")]');
   await R('P.gdVisitor.used.card=gdNow();gdAdvance(3000)');
@@ -162,7 +162,7 @@ const url = labUrl('#probe');
   await R(`gdStop("test");LAB.gdToday="2026-11-01";gdResetVisitor();P.gdVisitor.visit.pokes=3;`);
   const nj = await R('gdWhyNot(gdItems(),P.gdVisitor,Object.assign(gdContext(),{showing:null,touchAt:null,remark:null}),gdNow(),"joke")');
   ok('...on the 1st of November no joke (Why not now?: a Solemn day)', /a Solemn day \(1 Nov\): no jokes today/.test(nj), nj);
-  await fresh(FUN + 'D.poi.solemn=true;P.vis.aud="family";P.gdVisitor.used.card=gdNow();LAB.gdToday="2026-12-20";gdSimAim("painting");G.gd.movedAt=gdNow()-3000;P.gdVisitor.visit.pokes=3;');
+  await fresh(FUN + 'D.poi.solemn=true;P.profile.audience="family";P.gdVisitor.used.card=gdNow();LAB.gdToday="2026-12-20";gdSimAim("painting");G.gd.movedAt=gdNow()-3000;P.gdVisitor.visit.pokes=3;');
   await R('gdAdvance(4000)');
   const sg = await R('[G.gd.cur&&G.gd.cur.item.kind,gdSolemnNow()]');
   await editor('guide', { gt0: true });

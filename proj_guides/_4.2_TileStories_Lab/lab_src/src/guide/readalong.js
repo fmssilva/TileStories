@@ -18,7 +18,7 @@ function hlTick(now){G.hlRaf=0;var h=G.hl;if(!h)return;
   if(G.paused){h.at+=dt;h.start+=dt}
   /* some voices send no word events (Chrome's network voices, Android): after 1.2 s without one, the head follows the time, by characters */
   if(G.utter&&!h.seen&&!h.ended&&now-h.start>1200){h.est=true;var el=now-h.start,per=60000/(170*guideSpeed())/6,c=0,k=0;for(;k<G.words.length-1;k++){c+=G.words[k].w.length+1;if(c*per>el)break}if(k!==h.k)markWord(k,h.target)}
-  var n=G.words.length,tgt=h.ended?n:h.k<0?0:h.k+Math.min(.97,(now-h.at)/wordMs(h.k)),glide=D.guide.glide&&!P.reduce;
+  var n=G.words.length,tgt=h.ended?n:h.k<0?0:h.k+Math.min(.97,(now-h.at)/wordMs(h.k)),glide=D.guide.glide&&!reduceMotion();
   h.p=glide?h.p+(tgt-h.p)*Math.min(1,dt/90):(h.ended?n:Math.max(0,h.k)+1-1e-6);
   if(!glide&&h.k<0)h.p=0;if(glide&&h.k>=0&&h.p<h.k)h.p=h.k;
   hlPaintAll(h);

@@ -14,8 +14,9 @@ SKIP_DIRS = ('editor',)
 SKIP_FILES = ('core/theme.js',)
 # a colour literal: a #hex of 3, 4, 6 or 8 digits (not an HTML entity &#9790; nor longer), or a colour function
 COLOUR = re.compile(r'(?<![&\w])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\b(?:rgba?|hsla?)\(')
-# a font size in px: font-size:Npx, or the size of a font: shorthand (its first px)
-SIZE = re.compile(r'font-size:\s*([0-9.]+)px|font:[^;{}"\'<>]*?\b([0-9.]+)px')
+# a font size in px: font-size:Npx (or calc(Npx*var(--ts-text-step,1)), the text step over a size not on a token yet), or the size
+# of a font: shorthand (its first px)
+SIZE = re.compile(r'font-size:\s*(?:calc\()?([0-9.]+)px|font:[^;{}"\'<>]*?\b([0-9.]+)px')
 
 
 def count():

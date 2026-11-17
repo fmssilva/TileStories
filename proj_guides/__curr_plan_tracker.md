@@ -1,44 +1,26 @@
-# Plan tracker: merge P1b.1 (the theme on Unity's tokens: the table, its test, the looks, one dark mode)
+# Plan tracker: Lab round, merge P1b.2 (one profile model, one profile bar, one Editor kit)
 
-Brief: `__AI_worker.md` "And now". Lab: `proj_guides/_4.2_TileStories_Lab/lab_src`. GATE: Lab. No git writes.
-Spec: `lab_src/THEME_MAP.md` (its §5 recommendations accepted; §1.1 Unity's values win).
+Brief: `__AI_worker.md` "And now". Spec: `lab_src/THEME_MAP.md` §3-4. Lab: `proj_guides/_4.2_TileStories_Lab/lab_src`.
 
-## Decisions
-- `core/theme.js` (new, after `core/undo.js`): `D.theme` in the ThemeAsset's shape (`key`, `defaultMode`, `shared`, `modes[]`,
-  `knobs[]`, `type`), tokens as `{name, value[, proposed:true]}`, colours `#RRGGBB` or `#RRGGBB@a`. `applyTokens()` writes one
-  `<style id="ts-theme">`: a rule per mode (`.ts-app.ts-theme-default.ts-mode-<m>`), the font rule, then a rule per knob option
-  (`.ts-<knob>-<option>` shared, `+ .ts-mode-<m>` per mode). Regenerated on `configChanged`. `themeMode()` = ThemeModeRule
-  (visitor `P.vis.mode` > the wall's `D.wall.theme.mode` (follow = the phone's appearance) > `D.theme.defaultMode`).
-  `themeClasses()` / `themeSwap()` = ThemeController.Apply / SetMode: one class per knob and the mode on every `.ts-app` root.
-- The wall's picks: `D.wall.theme = {mode, accent, look, roundness, density, glass, motion}` (WallConfigData, guess): the
-  ThemeAsset keeps the theme's own `defaultMode`, as ThemeModeRule's three layers.
-- A look picks named options (`picks`: Playful -> accent cobalt, roundness round, glass solid); a look's pick wins over the
-  wall's for that knob (read-time, no write). Knob options: look premium/playful, accent 4 + cobalt, roundness sharp/soft/round,
-  density comfortable/compact, glass blur/solid, motion follow/reduced. New knobs and options flagged `proposed`.
-- `P.dark` goes (computed, not stored); `.cv.dark`, `#ph.dark`, `.dark` rules key on `.ts-mode-dark`. ACCENTS / v8vars,
-  the card's Default mode row, `D.card.cardCfg.mode/accent/round`, `D.card.motionLevel`, `D.guide.pSkin` light/dark go.
-  The panels' dark style stays a guide option (`D.guide.darkPanels`: Aurora / Ink glass).
-- The card's table renamed by a script: paper->sheet-open, ink1->ink, ink2->ink-2 (not in the dock's own scope), hair->hair,
-  box->surface-2, accent2->accent, the section colours->family-*, bar->bar (card only); `--fam` stays a per-element parameter.
-- Ratchets (`tools/theme_ratchet.py`, run by build.py, `tools/theme_ratchet.json`): colour literals per file outside
-  `core/theme.js` and the Editor (`src/editor/`, LAB); phone font sizes under 13 px per file. Counts only go down.
-- Editor: a new **App** tab (`editor/app-tab.js`, W's tab name; walked by the self-test): Look and mode (the wall's default
-  mode, accent swatches, look), Depth and motion (roundness, density, glass, motion level), and a developer-only Free colours
-  fold (LAB ONLY; picker + hex + live contrast badge in linear light).
-- Fredoka embedded (`media/FONT_FREDOKA.txt`, W's) for Playful's display face.
-- Tests: `test10g` (Node, the token test), `test10h` (browser: mode/look by real clicks, one class, the Editor accent/look +
-  Undo); both MUTATE=1; both join the core set.
+1. [x] `core/profile.js`: P.profile {audience, time, look, mode, text, motion, asked}; D.app.audiences / times / onboarding;
+       pure `profileResolve()` (base -> look -> mode -> knobs -> text step); audienceNow, timeNow, reduceMotion, setProfile, Forget.
+2. [x] Migrate every reader: P.vis.{aud,len,mode,text,motion}, P.reduce, D.wall.aud.*, aud(), lenNow(), D.guide.life's write
+       (src + tests + tools/review), time keys short/standard -> quick/classic. No alias left (grep 0).
+3. [x] Theme: the visitor's look over the wall's, the audience's picks, the text knob (s/m/l/xl precomputed, --ts-text-step),
+       every phone font size scaled; B's tx-large / tx-larger and data-type dropped.
+4. [x] One profile bar above the Editor (Look, Mode, Audience, Time, Text, Motion, Language, W's design); the preview bar keeps
+       devices, camera, wall, focus; Settings + Who's exploring write P.profile; Expert locks Time to Deep.
+5. [x] App tab > Profiles: Audience and Time definitions (rows + demos), Where Who's exploring is asked; Detail Card's
+       6 · Audiences moved there; free colours scoped to the bar's look and mode, the look-over-Premium mark (bold, blue bar, ↺).
+6. [x] `editor/kit.js`: the widget builders out of shell.js + W's widgets on B's pattern; every Editor widget outside it moved;
+       check_structure counts a widget built outside kit.js (0).
+7. [x] Build green; captures (matrix, Editor) judged; XL fixes.
+8. [x] Tests: test10i (Node, profile model), test10j (bar by real clicks, Settings = bar, Forget, XL measured), test10k (the kit);
+       MUTATE=1 each; existing tests updated for the renames.
+9. [~] Self-test: card 701/186, guide 103/1382 bad 0; the third walk bad=4 (App › Audience look rows), fixed, App re-walked alone bad 0.
+       CORE: 17 of 21 files green; test9da (Azu over words at g1, 131 / 744 / 184 px) and test9n (a demo's ring 214-237 ms, wants 60)
+       red alone too, under the Architect's FULL run's load; baseline comparison at 6a62c78 not run (page loads timed out). NEXT: rerun
+       both alone on a quiet machine, then at 6a62c78 (git archive to scratch, LAB_PORT=8644) to tell load from regression.
+10. [x] Docs: PROTOTYPE_STRUCTURE, README, STATE_MAP, THEME_MAP §3-4 marked done.
 
-## Steps
-1. [x] Before captures (HEAD) -- scratch `p1b1/before`.
-2. [x] `core/theme.js`: the table (generated once from the .uss + asset, plus the PROPOSED list), applyTokens, themeMode,
-   classes, contrast helpers; Fredoka; MODULES.
-3. [x] One dark mode: P.dark out, the class on every root, dark selectors renamed, per-module settings out, preview bar /
-   Settings / panel skins on the resolver.
-4. [x] The card's table renamed to `var(--ts-*)` (script), the card's own table and ACCENTS gone; font sizes touched -> type tokens.
-5. [x] Ratchets in build.py; build 0.
-6. [x] App tab: rows + demos + undo; free colours dev-only with the badge; self-test walks it.
-7. [x] Look: the matrix (Premium/Playful x light/dark x text default/L, 4 devices) over the states; Editor section; fixes.
-8. [x] Tests: test10g, test10h (+ MUTATE=1); the tests that set P.dark / cardCfg.mode updated.
-9. [x] CORE: runtest8.ps1 (every walk bad=0), `node run_tests.js --core`.
-10. [x] Docs: PROTOTYPE_STRUCTURE, README, STATE_MAP, THEME_MAP rows.
+11. [x] Architect item: merge plan §5 call 10 (W's App dark: Premium warm near-black, Playful azulejo navy), test10g [call10].

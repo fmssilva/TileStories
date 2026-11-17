@@ -24,7 +24,7 @@ function viewOf(img,reg){var W=img.clientWidth,H=img.clientHeight,nw=img.natural
   var cx=(reg[0]+reg[2]/2)*nw,cy=(reg[1]+reg[3]/2)*nh,vw=Math.max(reg[2]*nw,reg[3]*nh*A,W/c/2.6),vh=vw/A;
   if(vw>nw){vw=nw;vh=vw/A}if(vh>nh){vh=nh;vw=vh*A}
   var x0=Math.max(0,Math.min(nw-vw,cx-vw/2)),y0=Math.max(0,Math.min(nh-vh,cy-vh/2));return[x0,y0,vw,vh,nw,nh]}
-function zoomImg(img,reg){if(!img)return;var fade=P.reduce,mode=D.guide.zoom;
+function zoomImg(img,reg){if(!img)return;var fade=reduceMotion(),mode=D.guide.zoom;
   var set=function(){if(reg&&mode==="zoom"&&VIEWBOX){var v=viewOf(img,reg);img.style.objectViewBox="inset("+v[1].toFixed(1)+"px "+(v[4]-v[0]-v[2]).toFixed(1)+"px "+(v[5]-v[1]-v[3]).toFixed(1)+"px "+v[0].toFixed(1)+"px)";img.dataset.gz="1"}
     else{img.style.objectViewBox=VIEWBOX?"inset(0px 0px 0px 0px)":"";if(!reg)delete img.dataset.gz}
     img.classList.toggle("gzimg",!!reg)};
@@ -63,7 +63,7 @@ function fcTick(){G.fcRaf=0;var sp=ph.querySelector(".gspot:not(.gdspot)");if(!G
   if(cfg.cue==="none"||cfg.cue==="bar"||!r||G.paused||G.askOpen||G.moment){if(sp)sp.classList.remove("on")}
   else{if(!sp){sp=document.createElement("div");sp.className="gspot";sp.setAttribute("aria-hidden","true");ph.appendChild(sp)}
     var t=Math.max(r.top,box.top+4),b=Math.min(r.bottom,box.bottom-4),pad=now>=0?4:6;
-    var g=[(r.left-p.left)/q-pad,(t-p.top)/q-pad,r.width/q+2*pad,Math.max(0,b-t)/q+2*pad],f=G.fc.from,e=P.reduce||!f?1:Math.min(1,(tn-G.fc.at)/550);
+    var g=[(r.left-p.left)/q-pad,(t-p.top)/q-pad,r.width/q+2*pad,Math.max(0,b-t)/q+2*pad],f=G.fc.from,e=reduceMotion()||!f?1:Math.min(1,(tn-G.fc.at)/550);
     if(e<1){e=1-Math.pow(1-e,3);g=g.map(function(v,i){return f[i]+(v-f[i])*e})}G.fc.last=g;
     spotPaint(sp,g,cfg.cue,cfg.scrim)}
   ph.classList.toggle("gspotting",true);
@@ -100,7 +100,7 @@ on("edMarker.html",function(html){var d=document.createElement("div");d.innerHTM
   var slot=d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');if(!slot)return d.innerHTML;
   var pic=stepPic(st),words=stepWords(st),cues=st.cues||[];
   var h=cues.map(function(c,i){var r=c.region||[.3,.3,.4,.4],cur=cueWord(L(c.at));
-    return'<div class="cue"><div class="cuehd">When it says <select class="u" data-cueat="'+st.id+'|'+i+'">'+(words.indexOf(cur)<0?'<option value="">(pick a word)</option>':"")+words.map(function(w){return'<option'+(w===cur?" selected":"")+'>'+esc(w)+'</option>'}).join("")+'</select> it shows this spot <button class="del" type="button" data-cuedel="'+st.id+'|'+i+'">Remove</button></div>'+
+    return'<div class="cue"><div class="cuehd">When it says '+kSelectTag('data-cueat="'+st.id+'|'+i+'"')+(words.indexOf(cur)<0?'<option value="">(pick a word)</option>':"")+words.map(function(w){return'<option'+(w===cur?" selected":"")+'>'+esc(w)+'</option>'}).join("")+'</select> it shows this spot <button class="del" type="button" data-cuedel="'+st.id+'|'+i+'">Remove</button></div>'+
       (pic?'<div class="cuepic" data-cuepic="'+st.id+'|'+i+'"><img src="'+pic+'" alt="" draggable="false"><i style="left:'+r[0]*100+'%;top:'+r[1]*100+'%;width:'+r[2]*100+'%;height:'+r[3]*100+'%"></i></div>':'<div class="note">This step\'s block has no picture: the spotlight shows the whole block.</div>')+'</div>'}).join("");
   slot.insertAdjacentHTML("beforeend",row("Spots it names",'<div class="cues">'+(h||'<span class="uses">None: the spotlight shows the whole block.</span>')+'<div class="btnrow"><button class="ubtn sm" type="button" data-cueadd="'+st.id+'">+ Add a spot</button>'+(cues.length?'<button class="ubtn sm" type="button" data-fctry="'+st.id+'">Try this step</button>':"")+'</div></div>',
     "A word of what the guide says, and the spot in the picture it means: when the voice reaches the word, the picture zooms to the spot and the mascot points at it. Drag on the picture to draw the spot."));

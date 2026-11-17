@@ -48,7 +48,7 @@ function agRunScene(i){var ans=firstAnswer("agRunScene.answer",i);if(ans!==undef
   return new Promise(function(res){var n=0,iv=setInterval(function(){n++;var turn=sc.where==="wall"?G.cam.turn:G.agTurn;if((!AG.con.busy&&turn&&turn.q===L(sc.q))||n>(D.agent.timeout+6)*5){clearInterval(iv);
     setTimeout(function(){var r=turn?sc.check(turn,ctx):[false,"no answer"];if(sc.id==="photo")D.agent.photo=false;AG.sceneRes[sc.id]={ok:r[0],note:r[1],answer:turn?turn.text:"",st:turn&&turn.st,view:(ctx.in_view||[]).map(function(v){return v.name})};agConPaint();res(AG.sceneRes[sc.id])},300)}},200)})}
 function agScenesHtml(){var sc=AGSCENES[AG.scene],ctx=agContext(agWhere());
-  return pipe("agScenesHtml.html",'<div class="agscenes"><div class="agconb"><select class="u agscsel" data-agscene="1">'+AGSCENES.map(function(s,i){return'<option value="'+i+'"'+(i===AG.scene?" selected":"")+'>'+esc(s.label)+'</option>'}).join("")+'</select>'+
+  return pipe("agScenesHtml.html",'<div class="agscenes"><div class="agconb">'+kSelectCls('agscsel" data-agscene="1"')+AGSCENES.map(function(s,i){return'<option value="'+i+'"'+(i===AG.scene?" selected":"")+'>'+esc(s.label)+'</option>'}).join("")+'</select>'+
     '<button class="ubtn sm" type="button" data-agsetup="1">Set up</button><button class="ubtn sm" type="button" data-agscrun="1">Set up and ask</button><button class="ubtn sm" type="button" data-agscall="1">'+(AG.runAll?(AG.stopAll?"Stopping…":"Stop"):"Run all scenes")+'</button></div>'+
     '<div class="uses">Asks: “'+esc(L(sc.q))+'” · Expected: '+esc(L(sc.expect))+'</div>'+
     (agWhere()==="wall"?'<div class="uses">In view now: '+esc((ctx.in_view||[]).map(function(v){return v.name+(v.id===ctx.middle?" (middle)":"")}).join(", ")||"none")+'</div>':"")+

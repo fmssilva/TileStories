@@ -18,7 +18,7 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const v = await R(src); if (v) return v; await W(60); } return false; };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=true;P.lang="en";P.guideMute=true;P.reduce=false;P.vis.mode="phone";LAB.rowDemo=true;ui.level=9;ui.op={};G.gd&&(G.gd.manual=true)');
+  await R('D.card.hints.on=false;LAB.previewBar=true;P.lang="en";P.guideMute=true;P.profile.motion="phone";P.profile.mode="phone";LAB.rowDemo=true;ui.level=9;ui.op={};G.gd&&(G.gd.manual=true)');
   if (process.env.MUTATE) {
     await R('rowsWithoutDemoAll=function(){var keep=[ui.tab,ui.level,JSON.stringify(ui.op)],out=[];ui.level=9;ui.op={};ST_TABS.filter(stWalks).filter(function(t){return t!=="marker"}).forEach(function(tab){ui.tab=tab;renderEditor();rowsWithoutDemo().forEach(function(r){r.tab=tab;out.push(r)})});ui.tab=keep[0];ui.level=keep[1];ui.op=JSON.parse(keep[2]);return out}');
     console.log('MUTATION: the Specific Marker tab is dropped from the NO DEMO check');
@@ -88,14 +88,14 @@ const url = labUrl('#probe');
   S_.push(['...the motion plays once (the change and its demo ask one play)', plays === 1, plays]); await R('motionById("rise").ease="out"');
   t('Motion › Rise › Comes in ▸: Rise ringed and played', await label('card', 'motion.from', '[data-fo="mo:rise"]', 'ui.sel.motion="rise";ui.op["mo:rise"]=true;ui.op["mt:entrance"]=true'), /^demo\//, /m:rise/);
   t('Feedback › Haptics ▸: a tap buzzes, the ring where the phone vibrates', await label('card', 'D.card.fb.haptics'), /^card\/full$/, /hapring/);
-  t('App › Depth and motion › Motion level = Reduced (change): the section start ringed', await change('app', 'D.wall.theme.motion', 'reduced'), /^card\/full$/, /sec:stories/); await R('D.wall.theme.motion="follow";P.reduce=false');
+  t('App › Depth and motion › Motion level = Reduced (change): the section start ringed', await change('app', 'D.wall.theme.motion', 'reduced'), /^card\/full$/, /sec:stories/); await R('D.wall.theme.motion="follow";P.profile.motion="phone"');
   // 5 · Card Controls
   t('Card Controls › Navigation Bar › Indicator = Pill (change): the bar ringed', await change('card', 'D.card.ctl.bar.indicator', 'pill'), /^card\/full$/, /#navbar/); await R('D.card.ctl.bar.indicator="raised"');
   t('Card Controls › Contents sheet › Rows ▸: the sheet open, ringed', await label('card', 'D.card.ctl.contents.rows'), /^card\/full$/, /csheet/);
   t('Card Controls › Glossary popup › Opens as ▸: the story, a term tapped, its popup ringed', await label('card', 'D.card.ctl.term.opens'), /^story\/full$/, /gpop/);
   t('Card Controls › Loading & states › Loader shows after ▸: the loader after that wait, ringed', await label('card', 'D.card.states.after'), /^card\/half$/, /stv/);
-  // 6 · Audiences (round 9's demos, through the same runner)
-  t('Audiences › Preview as ▸: the card, ringed', await label('card', 'P.vis.aud'), /^card\//, /hero/);
+  // App › Profiles (the audiences' rows, through the same runner)
+  t('App › Profiles › Who\'s exploring › Where to ask ▸: the card at Half, the question ringed', await label('app', 'D.app.onboarding.askAudience', null, 'ui.op["ap:prof"]=true;ui.op.s8onb=true'), /^card\/half$/, /onb|gdchip/);
   // Guide › 0 · Preview & Test (rows with no @ path: their first control's key)
   t('Guide › Simulate a visit › The visitor (change): the phone plays its first two minutes ×10', await change('guide', 'ui.gdSim', 'expert'), /^card\/closed$/, /gdchip|gdbub/); await R('LAB.gdSim="first"');
   t('Guide › The visitor › Screen reader on ▸: a tip announced, not spoken', await label('guide', 'ui.gdSR'), /^card\/closed$/, /gdbub|gdchip/);

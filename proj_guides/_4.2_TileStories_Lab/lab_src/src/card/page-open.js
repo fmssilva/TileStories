@@ -24,7 +24,7 @@ function poPreview(view){var b=D.poi.card.filter(function(x){return x.kind===(vi
 function poClone(){var c=scr.cloneNode(true);c.removeAttribute("id");c.classList.add("po-ghost");c.querySelectorAll("[id]").forEach(function(x){x.removeAttribute("id")});c.setAttribute("aria-hidden","true");c.style.pointerEvents="none";return c}
 on("renderPhone.before",function(keep,cx){var r=PO.rec;if(!r||keep)return;var want=r.dir==="open"?r.to:"card";if(ui.view!==want&&!(want==="kpage"&&ui.view==="kpage"))return;
   PO.rec=null;cx.po={rec:r,ghost:poClone(),top:scr.scrollTop}});
-on("renderPhone.after",function(keep,cx){var o=cx.po;if(!o)return;var r=o.rec,g=o.ghost,an=!!scr.animate,still=!!P.reduce;
+on("renderPhone.after",function(keep,cx){var o=cx.po;if(!o)return;var r=o.rec,g=o.ghost,an=!!scr.animate,still=!!reduceMotion();
   PO.anims&&PO.anims.forEach(function(a){try{a.finish()}catch(x){}});PO.anims=[];ph.querySelectorAll(".po-ghost").forEach(function(x){x.remove()});
   var F={l:scr.offsetLeft,t:scr.offsetTop,w:scr.offsetWidth,h:scr.offsetHeight},ent={dir:r.dir,at:performance.now(),ref:r.ref,full:[F.l,F.t,F.w,F.h].map(Math.round)};PO.log.push(ent);
   if(r.dir==="open"){PO.last={view:ui.view,ref:r.ref,top:r.top,rel:r.rel};

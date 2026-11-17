@@ -9,8 +9,10 @@
 //   body text (ink, ink-2) 7:1 on every ground, other text 4.5:1, the accent's own words on it 4.5:1, the hero's words over its
 //   scrim over pure white 7:1, the app glass's words over its glass over white and black 4.5:1;
 // [resolve] the look's picks (Playful: cobalt, round, solid) win over the wall's; the wall's pick shows under Premium.
+// [call10] the developer's approved deviations (merge plan §5 call 10: the dark mode is W's App dark): each keeps its Unity name, takes
+//   W's value (Premium: the warm layered near-black; Playful: the azulejo navy) and is flagged with the call; every other token stays Unity's.
 // MUTATE=1: heritage's dark accent back to the Lab's old blue, a Unity token flagged proposed, a token dropped, ink-2 light greyed:
-//   [unity], [count], [accents], [proposed] and [contrast] turn red.
+//   [unity], [count], [accents], [proposed] and [contrast] turn red; Premium's dark sheet back to Unity's cool #0F1012: [call10] turns red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const LAB = path.join(__dirname, '..'), FW = path.join(LAB, '..', '..', '..', 'TileStories', 'Assets', 'Framework');
 const USS = fs.readFileSync(path.join(FW, 'Runtime', 'UI', 'Theme', 'Generated', 'Theme.default.uss'), 'utf8');
@@ -19,8 +21,8 @@ let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.lo
 const T0 = Date.now();
 
 // ---------- the Lab's table: core/theme.js run as the page runs it (its D, P and on stand in) ----------
-const cx = { D: { wall: {} }, P: { vis: {} }, on() {}, console };
-vm.createContext(cx); vm.runInContext(fs.readFileSync(path.join(LAB, 'src', 'core', 'theme.js'), 'utf8'), cx);
+const cx = { D: { wall: {}, app: {} }, P: {}, on() {}, emit() {}, window: {}, console };
+vm.createContext(cx); ['theme.js', 'profile.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'), cx));
 const D = cx.D;
 if (process.env.MUTATE) {
   const set = (list, name, f) => { const t = list.find(x => x.name === name); f(t, list) };
@@ -28,6 +30,7 @@ if (process.env.MUTATE) {
   set(D.theme.modes[0].tokens.colours, '--ts-ink-2', t => t.value = '#999999');
   set(D.theme.modes[0].tokens.colours, '--ts-line', t => t.proposed = true);
   set(D.theme.modes[1].tokens.colours, '--ts-metal-hi', (t, l) => l.splice(l.indexOf(t), 1));
+  set(D.theme.modes[1].tokens.colours, '--ts-sheet-open', t => t.value = '#0F1012');
   console.log('MUTATION: heritage dark = the old blue, ink-2 light grey, --ts-line flagged proposed, --ts-metal-hi dropped from dark');
 }
 
@@ -49,7 +52,7 @@ const yaml = k => (ASSET.match(new RegExp('^\\s+' + k + ': (\\S+)', 'm')) || [])
 
 // ---------- the Lab's values as Unity writes them ----------
 const css = (v, kind) => kind === 'colours' ? cx.themeCss(v, kind) : kind === 'numbers' ? String(v) : String(v);
-const labMode = mk => { const o = {}, lay = (set, flag) => cx.THEME_KINDS.forEach(k => (set && set[k] || []).forEach(t => { o[t.name] = { v: css(t.value, k), proposed: !!t.proposed } }));
+const labMode = mk => { const o = {}, lay = (set, flag) => cx.THEME_KINDS.forEach(k => (set && set[k] || []).forEach(t => { o[t.name] = { v: css(t.value, k), proposed: t.proposed === true, dev: typeof t.proposed === 'string' } }));
   lay(D.theme.shared); lay(D.theme.modes.find(m => m.key === mk).tokens); return o };
 const LABT = { light: labMode('light'), dark: labMode('dark') };
 const norm = v => String(v).replace(/\s+/g, '').replace(/^rgba\((\d+),(\d+),(\d+),1\)$/, 'rgb($1,$2,$3)');
@@ -57,7 +60,7 @@ const norm = v => String(v).replace(/\s+/g, '').replace(/^rgba\((\d+),(\d+),(\d+
 // ---------- [unity] [count] ----------
 ['light', 'dark'].forEach(mk => {
   const u = UNITY[mk], l = LABT[mk], uk = Object.keys(u);
-  const off = uk.filter(n => l[n] && !l[n].proposed && norm(l[n].v) !== norm(u[n])).map(n => n + ' lab ' + l[n].v + ' unity ' + u[n]);
+  const off = uk.filter(n => l[n] && !l[n].proposed && !l[n].dev && norm(l[n].v) !== norm(u[n])).map(n => n + ' lab ' + l[n].v + ' unity ' + u[n]);
   ok(`[unity] ${mk}: every token equals Theme.default.uss (${uk.length} in its rule)`, uk.length === 163 && off.length === 0, off.slice(0, 6));
   const missing = uk.filter(n => !l[n]), flaggedUnity = uk.filter(n => l[n] && l[n].proposed), extra = Object.keys(l).filter(n => !u[n] && !l[n].proposed);
   ok(`[count] ${mk}: no Unity token missing from the table`, missing.length === 0, missing);
@@ -86,7 +89,7 @@ ok('[accents] the theme\'s own accent is heritage\'s (the modes and the list can
 
 // ---------- [proposed] ----------
 const proposedTokens = new Set();
-const walk = set => cx.THEME_KINDS.forEach(k => (set && set[k] || []).forEach(t => { if (t.proposed) proposedTokens.add(t.name) }));
+const walk = set => cx.THEME_KINDS.forEach(k => (set && set[k] || []).forEach(t => { if (t.proposed === true) proposedTokens.add(t.name) }));
 walk(D.theme.shared); D.theme.modes.forEach(m => walk(m.tokens)); D.theme.knobs.forEach(o => { walk(o.shared); o.modes.forEach(m => walk(m.tokens)) });
 const inUss = [...proposedTokens].filter(n => USS.indexOf(n + ':') >= 0);
 ok(`[proposed] every proposed token (${proposedTokens.size}) is absent from Theme.default.uss`, proposedTokens.size >= 29 && inUss.length === 0, inUss);
@@ -94,6 +97,21 @@ const pOpts = D.theme.knobs.filter(o => o.proposed), inAsset = pOpts.filter(o =>
 ok(`[proposed] every proposed knob option (${pOpts.length}: ${[...new Set(pOpts.map(o => o.knob))].join(', ')}) is absent from the asset's knobs`, pOpts.length >= 11 && inAsset.length === 0, inAsset.map(o => o.knob + ':' + o.option));
 ok('[proposed] every unflagged knob option is in the asset (no Lab-only option without the flag)', D.theme.knobs.filter(o => !o.proposed).every(o => UKNOBS.some(u => u.knob === o.knob && u.option === o.option)));
 ok('[proposed] Playful\'s rounded face is a proposed font key, not in the asset', cx.THEME_FONTS.fredoka_semibold.proposed && ASSET.indexOf('fredoka') < 0);
+
+// ---------- [call10] the developer's approved deviations: W's App dark ----------
+const CALL10 = 'developer 2026-11-17, call 10';
+const W_DARK = { premium: { '--ts-sheet-open': '#1C1A17', '--ts-surface': '#26231F', '--ts-surface-2': '#302D28', '--ts-hair': '#3C3A37' },
+  playful: { '--ts-surface': '#263070', '--ts-surface-2': '#263070', '--ts-bar': '#263070', '--ts-sheet-open': '#182050', '--ts-panel': '#182050',
+    '--ts-app-glass': '#182050@0.97', '--ts-app-glass-edge': '#060A22', '--ts-outline': '#060A22', '--ts-action-button': '#263070', '--ts-tag': '#263070', '--ts-wall-label': '#10173A@0.94' } };
+const devSets = { premium: D.theme.modes.find(m => m.key === 'dark').tokens.colours, playful: cx.themeOption('look', 'playful').modes.find(m => m.key === 'dark').tokens.colours };
+['premium', 'playful'].forEach(look => {
+  const list = devSets[look], flagged = list.filter(t => typeof t.proposed === 'string'), want = W_DARK[look];
+  const off = Object.keys(want).filter(n => { const t = list.find(x => x.name === n); return !t || t.value !== want[n] || t.proposed !== CALL10 }).map(n => n + ' ' + JSON.stringify(list.find(x => x.name === n)));
+  ok(`[call10] ${look} dark: W's values (${Object.keys(want).length}), each flagged with the call`, off.length === 0 && flagged.length === Object.keys(want).length, off);
+});
+const strayDev = []; const walkDev = (set, where) => cx.THEME_KINDS.forEach(k => (set && set[k] || []).forEach(t => { if (typeof t.proposed === 'string' && !(where && W_DARK[where] && W_DARK[where][t.name])) strayDev.push(t.name) }));
+walkDev(D.theme.shared); D.theme.modes.forEach(m => walkDev(m.tokens, m.key === 'dark' ? 'premium' : null)); D.theme.knobs.forEach(o => { walkDev(o.shared); o.modes.forEach(m => walkDev(m.tokens, o.option === 'playful' && m.key === 'dark' ? 'playful' : null)) });
+ok('[call10] no other token carries a deviation (every other one is Unity\'s or proposed)', strayDev.length === 0, strayDev);
 
 // ---------- [contrast] in linear light ----------
 const BODY = ['--ts-ink', '--ts-ink-2'], OTHER = ['--ts-ink-3', '--ts-accent', '--ts-accent-text', '--ts-correct', '--ts-wrong'];

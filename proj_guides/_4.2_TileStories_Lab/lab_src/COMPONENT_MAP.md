@@ -77,9 +77,9 @@ class from a `D.*` value; a `#ph` class with `!important` (`rd-sharp`, `tx-large
 | Elements | `card/elements.js:10-44`, `core/base.css:110-158`, `card/elements.css` | 24 kinds, 49 named styles, 10 patterns; tone 4, size 3, align, width, frame, carousel 5 layouts | `D.blocks.styles`, the row |
 | Block widgets | `card/card-base.css:35-109` | 17 (`.audio .kq .info .ba .hs .turn .pano .anim .map .tl .sw .flip .hold .deck .scrub .tilt .choice`), each with its own radius, shadow and label | the block |
 | Tiles | `guide/tour-end.css:34-35`, `screen/screen.css:14-17`, `card/blocks.css:4,30` | point card `.te-card` (also Explore's `.xp-row`), timeline / related tiles | -- |
-| Who's exploring | `audiences/audiences.css:12-23`, `audiences/audiences.js:57-59` | 3 choices + Skip | `D.wall.aud.where` |
+| Who's exploring | `audiences/audiences.css:12-23`, `audiences/audiences.js:57-59` | 3 choices + Skip | `D.app.onboarding.askAudience` |
 | See it as | `audiences/lenses.css:7-11`, `audiences/lenses.js:13-19` | chip row + badge on the chosen topic | `D.card.lensCfg.*`, `P.lens` |
-| Audience looks | `audiences/audiences.css:3-10` | `data-type` up, `data-orn` stickers / off, `data-corners` round / tight | `D.wall.aud.looks.<a>` |
+| Audience looks | `audiences/audiences.css` | `data-orn` stickers / off (the audience's look, roundness and density are theme picks, `core/profile.js`) | `D.app.audiences.<a>` |
 | Explore | `screen/explore.js`, `screen/screen.css:10-19` | 1 (header, rows, the wall's dark "Explore" pill) | -- (W's Explore in P4) |
 
 Things that ignore B's dark switch today: the viewer, the video bar and captions, the over-picture labels, the audience stickers,

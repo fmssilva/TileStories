@@ -19,7 +19,7 @@ const url = labUrl('#probe');
     await p.waitForTimeout(1600); return p.evaluate(() => window.__n);
   };
   const n1 = await nudge(), n2 = await nudge();
-  await R('ui.nudged=false;P.reduce=true'); const n3 = await nudge(); await R('P.reduce=false');
+  await R('ui.nudged=false;P.profile.motion="reduced"'); const n3 = await nudge(); await R('P.profile.motion="phone"');
   ok('first open at Half nudges 8 px once; the second and Reduce Motion do not', n1 <= -7 && n2 === 0 && n3 === 0, { first: n1, second: n2, reduced: n3 });
 
   // 0b. the grabber keeps no focus ring after a tap
@@ -120,17 +120,17 @@ const url = labUrl('#probe');
   ok('top band X closes the card', await stop() === 'closed');
 
   // 5. a change redraws in place: scroll, hero and what is shown stay
-  for (const [name, sel] of [['light/dark', '#ptool [data-pt="dark"]'], ['language', '#ptool [data-pt="lang"]'], ['motion', '#ptool [data-pt="reduce"]']]) {
+  for (const [name, sel] of [['light/dark', '#pbar [data-pf="mode|dark"]'], ['language', '#pbar [data-pf="lang|pt"]'], ['motion', '#pbar [data-pf="motion|reduced"]']]) {
     await open('full', 700);
-    const s0 = await R('[scr.scrollTop,scr.querySelector(".hero").offsetHeight,scr.querySelectorAll(".mv.in").length,themeMode(),P.lang,P.reduce]');
+    const s0 = await R('[scr.scrollTop,scr.querySelector(".hero").offsetHeight,scr.querySelectorAll(".mv.in").length,themeMode(),P.lang,reduceMotion()]');
     await R('window.__s=[];var t0=performance.now();(function f(){window.__s.push([scr.scrollTop,scr.querySelector(".hero").offsetHeight]);if(performance.now()-t0<900)requestAnimationFrame(f)})()');
     await p.click(sel); await p.waitForTimeout(1000);
-    const s = await p.evaluate(() => window.__s), s1 = await R('[scr.scrollTop,scr.querySelector(".hero").offsetHeight,scr.querySelectorAll(".mv.in").length,themeMode(),P.lang,P.reduce]');
+    const s = await p.evaluate(() => window.__s), s1 = await R('[scr.scrollTop,scr.querySelector(".hero").offsetHeight,scr.querySelectorAll(".mv.in").length,themeMode(),P.lang,reduceMotion()]');
     const moved = s.filter(r => r[0] !== s0[0] || r[1] !== s0[1]).length;
     ok(`${name}: the setting changed and nothing moved`, s0.slice(3).join() !== s1.slice(3).join() && moved === 0 && s1[2] >= s0[2], { before: s0, after: s1, framesMoved: moved });
   }
   await open('full', 0);
-  const darkMs = await R('var a=performance.now();document.querySelector(\'#ptool [data-pt="dark"]\').click();Math.round(performance.now()-a)');
+  const darkMs = await R('var a=performance.now();document.querySelector(\'#pbar [data-pf="mode|light"]\').click();Math.round(performance.now()-a)');
   ok('light/dark repaints without rebuilding the editor (< 150 ms)', darkMs < 150, { ms: darkMs });
   ok('editor previews follow dark (the one mode class on every marked root)', await R('(themeMode()==="dark")===ed.querySelector(".cv").classList.contains("ts-mode-dark")'));
 

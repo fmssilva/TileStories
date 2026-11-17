@@ -12,7 +12,7 @@ const url = labUrl('#probe');
   const view = () => R('ui.view');
 
   // 1. the demo: tile -> Demo Components -> demo card; X and Back return
-  await R('ui.view="card";ui.stop="full";LAB.test.on=true;renderAll(false)'); await p.waitForTimeout(600);
+  await R('ui.view="card";ui.stop="full";LAB.test.on=true;LAB.previewBar=false;renderAll(false)'); await p.waitForTimeout(600);
   const tile = await R('var t=scr.querySelector(".testtile");t?[t.dataset.go,t.querySelector("strong").textContent]:null');
   ok('the card\'s tile says Demo Components and opens that page', tile && tile[0] === 'demo' && tile[1] === 'Demo Components', tile);
   await R('var t=scr.querySelector(".testtile");scr.scrollTop+=t.getBoundingClientRect().top-scr.getBoundingClientRect().top-200'); await p.waitForTimeout(300);
@@ -57,8 +57,8 @@ const url = labUrl('#probe');
   ok('Before / After: the slider sweeps about 12% each way and returns', x0 !== 'none' && span > 20 && Math.abs(xs[xs.length - 1] - parseFloat(x0)) < 0.5, { x0, span: Math.round(span), end: xs[xs.length - 1] });
   await cue('term'); await p.waitForTimeout(1900);
   ok('Underlined words: the first one glows once', await R('gdVisitOf(P.gdVisitor,"term").shown===1'));
-  await R('P.reduce=true'); await cue('strip'); await p.waitForTimeout(2000);
-  ok('Reduce Motion: the strip hint is skipped', await R('gdVisitOf(P.gdVisitor,"strip").shown===0&&/skipped under Reduce Motion/.test(gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"strip"))')); await R('P.reduce=false');
+  await R('P.profile.motion="reduced"'); await cue('strip'); await p.waitForTimeout(2000);
+  ok('Reduce Motion: the strip hint is skipped', await R('gdVisitOf(P.gdVisitor,"strip").shown===0&&/skipped under Reduce Motion/.test(gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"strip"))')); await R('P.profile.motion="phone"');
   // one at a time: the Locate label is showing -> the bar's tip waits until it folds
   await R('gdStop("test");var v=P.gdVisitor.visit.items;delete v.label;delete v.navbar;gdVM("nudge").shown=1;ui.locFolded=false;ui.locShown=0;ui.view="card";ui.stop="closed";renderPhone(false)'); await p.waitForTimeout(300);
   await R('ph.querySelector("[data-marker]").click()'); await p.waitForTimeout(800); await R('scr.scrollTop=scr.querySelector(".hero").offsetHeight'); await p.waitForTimeout(2000);

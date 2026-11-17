@@ -27,7 +27,7 @@ function eff(b,k){var v=b[k];if(v&&v!=="inherit")return v;var d=(D.card.blockDef
 var SEC_TOKEN={listen:"family-guides",teal:"family-ar",accent2:"accent"};
 function colVar(c){return "var(--ts-"+(SEC_TOKEN[c]||"family-"+c)+")"}
 function sectionStart(sec){var st=startOf(sec);if(D.card.secCfg.look!=="open"||st==="plain"||st==="fade")return "";
-  var id=st==="tiles"?"e_tiles":st==="wave"?"e_wave":st==="arches"?"e_arches":st==="skyline"?"e_skyline":st,f=effectById(id),rv=D.card.secCfg.motion==="reveal"&&!P.reduce?" rv":"";
+  var id=st==="tiles"?"e_tiles":st==="wave"?"e_wave":st==="arches"?"e_arches":st==="skyline"?"e_skyline":st,f=effectById(id),rv=D.card.secCfg.motion==="reveal"&&!reduceMotion()?" rv":"";
   if(st==="own")return '<div class="sstart'+rv+'" style="margin:0 -20px 10px">'+ownStrip()+'</div>';
   if(!f)return "";return '<div class="sstart'+rv+'" style="margin:0 -20px 10px">'+edgeSvg(Object.assign({},f,{o:Object.assign({},f.o,{colour:"family"})}))+'</div>'}
 function cardRuns(){var vis=function(id){return shownOnCard(secById(id))};
@@ -57,8 +57,8 @@ on("renderPhone.after",function(keep){var nb=document.getElementById("navbar"),c
   if(ui.view==="card"&&D.card.ctl.locate.on){var L2=D.card.ctl.locate,sz=Math.round(40*L2.size),pin=document.createElement("div");pin.className="locpin";
     pin.style.cssText="position:absolute;right:18px;bottom:"+(c.on&&c.pos==="bottom"?92:22)+"px;z-index:7;display:flex;align-items:center;gap:8px";
     var hue={teal:["#7fe3c4","#0e9a7c"],green:["#b8ef7a","#3f9e2c"],cyan:["#8be4ff","#0a84b8"],accent:["#8FB0EC","#1F4E9C"]}[L2.colour]||["#7fe3c4","#0e9a7c"];
-    pin.innerHTML=(L2.style==="pin_label"?'<span style="background:rgba(255,255,255,.95);color:#123b32;font:700 12px/1 var(--body);padding:8px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.18)">'+(TXH("locate_label"))+'</span>':"")+
-      '<span class="'+(L2.float&&!P.reduce?"floatpin":"")+'" style="'+(L2.style==="glass"?"display:grid;place-items:center;width:"+(sz+14)+"px;height:"+(sz+14)+"px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(0,0,0,.18)":"")+'">'+PIN.replace('<svg','<svg width="'+sz+'" height="'+Math.round(sz*1.33)+'"').replace(/#7fe3c4/g,hue[0]).replace(/#0e9a7c/g,hue[1])+'</span>';
+    pin.innerHTML=(L2.style==="pin_label"?'<span style="background:rgba(255,255,255,.95);color:#123b32;font:700 calc(12px*var(--ts-text-step,1))/1 var(--body);padding:8px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.18)">'+(TXH("locate_label"))+'</span>':"")+
+      '<span class="'+(L2.float&&!reduceMotion()?"floatpin":"")+'" style="'+(L2.style==="glass"?"display:grid;place-items:center;width:"+(sz+14)+"px;height:"+(sz+14)+"px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(0,0,0,.18)":"")+'">'+PIN.replace('<svg','<svg width="'+sz+'" height="'+Math.round(sz*1.33)+'"').replace(/#7fe3c4/g,hue[0]).replace(/#0e9a7c/g,hue[1])+'</span>';
     ph.appendChild(pin)}});
 
 /* ----- the Detail Card tab, reorganised ----- */

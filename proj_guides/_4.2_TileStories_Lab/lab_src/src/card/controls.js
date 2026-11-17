@@ -128,7 +128,7 @@ on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML
   if(D.card.cardCfg.openOne&&D.card.cardCfg.layout==="accordion")d.querySelectorAll(".lt-acc").forEach(function(a){a.dataset.one="1"});
   return d.innerHTML});
 on("renderPhone.before",function(keep){ph.classList.toggle("strips-whole",D.card.cardCfg.strips==="whole");
-  ph.classList.toggle("tx-large",P.vis.text==="large");ph.classList.toggle("tx-larger",P.vis.text==="larger");});
+});
 on("renderPhone.after",function(keep){var inCard=ui.view==="card",nb=document.getElementById("navbar"),c=D.card.ctl.bar;
   if(nb&&inCard){nb.innerHTML=navbar();var vis=D.card.sections.filter(shownOnBar);
     if(D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&c.pos==="top"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
@@ -143,11 +143,13 @@ scr.addEventListener("scroll",function(){if(ui.view!=="card")return;var nb=docum
 ph.addEventListener("click",function(e){var t=e.target;
   var ch=t.closest(".chrome i, .topband i");if(ch&&ui.view==="card"&&ch.querySelector("svg")&&ch.innerHTML.indexOf("M4 7h9")>=0){e.stopPropagation();setOverlay("settings",!overlayOn("settings"));renderPhone(true);return}
   if(t.closest("[data-vset-close]")){e.stopPropagation();setOverlay("settings",false);renderPhone(true);return}
-  var vo=t.closest("[data-vis]");if(vo){e.stopPropagation();var p=vo.dataset.vis.split("|");if(p[0]==="lang"){P.lang=p[1]}else if(p[0]==="motion"){P.vis.motion=p[1];P.reduce=p[1]==="reduced"||D.wall.theme.motion==="reduced"}else if(p[0]==="feedback"){P.vis.feedback=p[1]==="true"}else P.vis[p[0]]=p[1];emit("profileChanged",p[0]);renderAll(true);return}
+  var vo=t.closest("[data-vis]");if(vo){e.stopPropagation();var p=vo.dataset.vis.split("|");if(p[0]==="lang")P.lang=p[1];else if(p[0]==="feedback")P.vis.feedback=p[1]==="true";emit("profileChanged",p[0]);renderAll(true);return}
+  /* a profile choice in Settings: the same P.profile field as the profile bar (setProfile, core/profile.js) */
+  var pf=t.closest("[data-prof]");if(pf){e.stopPropagation();if(pf.disabled)return;var q=pf.dataset.prof.split("|");setProfile(q[0],q[1]);renderAll(true);return}
   if(t.closest("[data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
   if(t.closest("[data-csheet-close]")){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
   var cr=t.closest(".csheet .crow.sec");if(cr){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
-  var nx=t.closest("[data-nextsec]");if(nx){e.stopPropagation();var el=scr.querySelector('[data-ref="sec:'+nx.dataset.nextsec+'"]');ui.activeSec=nx.dataset.nextsec;if(el)scr.scrollTo({top:el.offsetTop-60,behavior:P.reduce?"auto":"smooth"});feedback("jump");return}
+  var nx=t.closest("[data-nextsec]");if(nx){e.stopPropagation();var el=scr.querySelector('[data-ref="sec:'+nx.dataset.nextsec+'"]');ui.activeSec=nx.dataset.nextsec;if(el)scr.scrollTo({top:el.offsetTop-60,behavior:reduceMotion()?"auto":"smooth"});feedback("jump");return}
   var acc=t.closest('.lt-acc[data-one="1"]');if(acc){var id=acc.dataset.accsec;Object.keys(ui.openSecs).forEach(function(k){if(k!==id)ui.openSecs[k]=false})}},true);
 /* the glossary: the first time only, and under the paragraph */
 on("gloss.html",function(h){if(D.card.ctl.term.underline!=="first")return h;ui._gseen=ui._gseen||{};

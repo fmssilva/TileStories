@@ -1,7 +1,7 @@
 # The Theme Map: the Lab's look on Unity's tokens
 
-**Now** (the last column of the tables): what the Lab has today. P1b.1 built the table, its test, the looks and knobs, the one
-mode and the card's table on `var(--ts-…)`; P1b.2 the profile model, the one bar and the Editor kit (§3, §4); P3 the rest of B's
+**Now** (the last column of the tables): what the Lab has today. P1b built the table, its test, the looks and knobs, the one
+mode, the card's table on `var(--ts-…)`, the profile model (`core/profile.js`), the one profile bar and the Editor kit (`editor/kit.js`); P3 the rest of B's
 colours (the theme's ratchet, `tools/theme_ratchet.py`) on W's components; P4 W's screens.
 
 Version 0. **Audited at commit `78ea86f`** ("Let the worker guide drive Lab rounds and brief merge P1a.2 in it"). The P1a.2 builder's
@@ -350,23 +350,23 @@ One model for B's audiences (`audiences/audiences.js`: `P.vis.aud`, `P.vis.len`,
 visitor's choices are `P` (W kept them in `D.profile`: they move); the author's definitions are `D`. "The bar" is the one profile
 bar of the Lab (§4): Look · Mode · Audience · Time · Text · Motion · Language.
 
-| Field | Values | Default | Root | Unity home | Set in the Lab by |
-|---|---|---|---|---|---|
-| Audience | `family` (shown "7-11"), `explorer` ("12+"), `expert` ("12+, Expert") | `explorer` | `P.profile.audience` (was B `P.vis.aud`, W `D.profile.visitors`) | the visitor's profile on the phone: PlayerPrefs (guess) | the bar's Audience; Settings; Who's exploring |
-| Age band | 7-11 / 12+ | from the audience | derived, not stored | -- | -- |
-| Time | `quick`, `classic`, `deep`; **Expert forces `deep`** (`_4.2_Lab_Merge_Plan.md` §5.1): the control shows Deep, locked, "Expert" | the audience's own time (Family `quick`, Explorer `classic`, Expert `deep`; from B's `looks.<a>.len`) | `P.profile.time` (was B `P.vis.len`, W `D.profile.time`); empty = the audience's | PlayerPrefs (guess) | the bar's Time; Settings |
-| Look | `auto`, `premium`, `playful` (auto = the audience's look) | `auto` (Family → Playful; Explorer, Expert → Premium) | `P.profile.look` | PlayerPrefs (guess); the look itself is a ThemeAsset knob option | the bar's Look; Settings; onboarding's Pick a look |
-| Mode | `phone`, `light`, `dark` | `phone` = the wall's default | `P.profile.mode` (was B `P.vis.mode` + the resolved `P.dark`, W `D.profile.appearance` + `ui.forceMode`) | PlayerPrefs; resolved by `ThemeModeRule` | the bar's Mode; Settings |
-| Wall's default mode | `light`, `follow`, `dark` | `light` | `D.theme.defaultMode` (was B `D.card.cardCfg.mode`, W `D.app.appearance`) | `Theme.default.asset` `defaultMode` + the wall's Default Mode in config.json (guess) | Editor (App › Look and mode) |
-| Text size | `phone`, `s` 0.9, `m` 1, `l` 1.2, `xl` 1.36; every text (W), never the paragraphs alone (B's `tx-large` 118 % / `tx-larger` 136 % on `.el-par` only: dropped, labels must grow too) | `phone` (W's `follow_phone_text`; the Lab previews it as `m`) | `P.profile.text` (was B `P.vis.text`, W `D.profile.text`) | PlayerPrefs + the OS font scale (guess); sizes precomputed per step (no `calc()` in USS) | the bar's Text; Settings |
-| Reduce motion | `phone`, `reduced` (the phone's setting always wins, `_4.1.7` §2: W's visitor `off` and author `full` **dropped**) | `phone` | `P.profile.motion` (was B `P.vis.motion` + `P.reduce`, W `prefs.motion`) | PlayerPrefs; the OS accessibility setting (guess) | the bar's Motion; Settings |
-| Author's motion level | `follow` the phone, `reduced` always | `follow` | `D.theme.motion` (was B `D.card.motionLevel`, W `D.ds.motion`) | ThemeAsset knob `motion level` (named in its tooltip) | Editor (App › Depth and motion) |
-| Motion style | `standard`, `expressive` | per audience / look: Family and Playful `expressive`, others `standard` | `D.app.audiences.<a>.motionStyle`, the look's option | ThemeAsset knob option (guess) | Editor |
-| Audience definitions | per audience: label, age band, default look, default time, roundness (B `corners` tight / base / round), type step (B `type` up), density (Expert compact), icon line (Family 2), ornaments (B `orn`), the mascot on (W `mascot`) and its life (B `life`), children's text (W `kid_text`), games first (W), coach line (W), Guidance preset (B `gdPreset`), hidden blocks (B `hide`) | Explorer = the base, no deltas | `D.app.audiences.<a>` (was B `D.wall.aud.looks`, `D.wall.aud.hide`, W `D.visitors`) | config.json app settings: AudienceSettings (guess; STATE_MAP's open guess) | Editor (App › Profiles › Audience) |
-| Time definitions | minutes, levels at rest, card text layer, deep-dive block, longest tour, pointers (W `D.time`) | Quick 10, Classic 30, Deep 60 min | `D.app.times.<k>` | config.json app settings: TimeSettings (guess) | Editor (App › Profiles › Time) |
-| Where Who's exploring is asked | `start`, `card`, `never` (B `D.wall.aud.where`; W `D.app.onboarding.ask_visitors`) | `card` (B's today) | `D.app.onboarding.askAudience` | `AudienceSettings.whereToAsk` (B's comment) | Editor |
-| Interests, the visitor's prefs | W `D.profile.interests`, `D.profile.prefs` (minimap, labels, pointers, life, sound, haptics); B `P.vis.feedback` | none; all on | `P.profile.interests`, `P.prefs` | PlayerPrefs (guess) | Settings (P4 for the wall's) |
-| Language | `P.lang` (unchanged) | the wall's opening language | `P.lang` | PlayerPrefs | the bar's Language; Settings |
+| Field | Values | Default | Root | Unity home | Set in the Lab by | Now |
+|---|---|---|---|---|---|---|
+| Audience | `family` (shown "7-11"), `explorer` ("12+"), `expert` ("12+, Expert") | `explorer` | `P.profile.audience` (was B `P.vis.aud`, W `D.profile.visitors`) | the visitor's profile on the phone: PlayerPrefs (guess) | the bar's Audience; Settings; Who's exploring | done: `P.profile.audience` (the bar, Settings, Who's exploring) |
+| Age band | 7-11 / 12+ | from the audience | derived, not stored | -- | -- | done: derived (`profileResolve`) |
+| Time | `quick`, `classic`, `deep` (B's Short / Standard / Deep renamed everywhere: the guide's steps Not on Quick, the guidance's per-tour caps); **Expert forces `deep`** (`_4.2_Lab_Merge_Plan.md` §5.1): the control shows Deep, locked, "Expert" | the audience's own time (Family `quick`, Explorer `classic`, Expert `deep`; from B's `looks.<a>.len`) | `P.profile.time` (was B `P.vis.len`, W `D.profile.time`); empty = the audience's | PlayerPrefs (guess) | the bar's Time; Settings | done: `P.profile.time`, Expert locked on Deep with its reason (the bar, Settings) |
+| Look | `auto`, `premium`, `playful` (auto = the audience's look) | `auto` (Family → Playful; Explorer, Expert → Premium) | `P.profile.look` | PlayerPrefs (guess); the look itself is a ThemeAsset knob option | the bar's Look; Settings; onboarding's Pick a look | done: `P.profile.look` (the bar, Settings); onboarding's Pick a look: P4 |
+| Mode | `phone`, `light`, `dark` | `phone` = the wall's default | `P.profile.mode` (was B `P.vis.mode` + the resolved `P.dark`, W `D.profile.appearance` + `ui.forceMode`) | PlayerPrefs; resolved by `ThemeModeRule` | the bar's Mode; Settings | done: `P.profile.mode` |
+| Wall's default mode | `light`, `follow`, `dark` | `light` | `D.wall.theme.mode` (was B `D.card.cardCfg.mode`, W `D.app.appearance`; the theme's own `D.theme.defaultMode` is the third layer) | `Theme.default.asset` `defaultMode` + the wall's Default Mode in config.json (guess) | Editor (App › Look and mode) | done: the wall's pick is `D.wall.theme.mode` (App › Look and mode) |
+| Text size | `phone`, `s` 0.9, `m` 1, `l` 1.2, `xl` 1.36; every text (W), never the paragraphs alone (B's `tx-large` 118 % / `tx-larger` 136 % on `.el-par` only: dropped, labels must grow too) | `phone` (W's `follow_phone_text`; the Lab previews it as `m`) | `P.profile.text` (was B `P.vis.text`, W `D.profile.text`) | PlayerPrefs + the OS font scale (guess); sizes precomputed per step (no `calc()` in USS) | the bar's Text; Settings | done: `P.profile.text`, every phone text (tokens precomputed per step; the other sizes x `--ts-text-step`, the ratchet's P3) |
+| Reduce motion | `phone`, `reduced` (the phone's setting always wins, `_4.1.7` §2: W's visitor `off` and author `full` **dropped**) | `phone` | `P.profile.motion` (was B `P.vis.motion` + `P.reduce`, W `prefs.motion`) | PlayerPrefs; the OS accessibility setting (guess) | the bar's Motion; Settings | done: `P.profile.motion`, resolved by `reduceMotion()` |
+| Author's motion level | `follow` the phone, `reduced` always | `follow` | `D.wall.theme.motion` (was B `D.card.motionLevel`, W `D.ds.motion`) | ThemeAsset knob `motion level` (named in its tooltip) | Editor (App › Depth and motion) | done: `D.wall.theme.motion` (App › Depth and motion) |
+| Motion style | `standard`, `expressive` | per audience / look: Family and Playful `expressive`, others `standard` | `D.app.audiences.<a>.motionStyle`, the look's option | ThemeAsset knob option (guess) | Editor | not yet: no part reads it (P3, with the components' motion) |
+| Audience definitions | per audience: label, age band, default look, default time, roundness (B `corners` tight / base / round), type step (B `type` up), density (Expert compact), icon line (Family 2), ornaments (B `orn`), the mascot on (W `mascot`) and its life (B `life`), children's text (W `kid_text`), games first (W), coach line (W), Guidance preset (B `gdPreset`), hidden blocks (B `hide`) | Explorer = the base, no deltas | `D.app.audiences.<a>` (was B `D.wall.aud.looks`, `D.wall.aud.hide`, W `D.visitors`) | config.json app settings: AudienceSettings (guess; STATE_MAP's open guess) | Editor (App › Profiles › Audience) | done: `P.profile.audience` (the bar, Settings, Who's exploring) |
+| Time definitions | minutes, levels at rest, card text layer, deep-dive block, longest tour, pointers (W `D.time`) | Quick 10, Classic 30, Deep 60 min | `D.app.times.<k>` | config.json app settings: TimeSettings (guess) | Editor (App › Profiles › Time) | done: `P.profile.time`, Expert locked on Deep with its reason (the bar, Settings) |
+| Where Who's exploring is asked | `start`, `card`, `never` (B `D.wall.aud.where`; W `D.app.onboarding.ask_visitors`) | `card` (B's today) | `D.app.onboarding.askAudience` | `AudienceSettings.whereToAsk` (B's comment) | Editor | done: `D.app.onboarding.askAudience` (App › Profiles › Who's exploring) |
+| Interests, the visitor's prefs | W `D.profile.interests`, `D.profile.prefs` (minimap, labels, pointers, life, sound, haptics); B `P.vis.feedback` | none; all on | `P.profile.interests`, `P.prefs` | PlayerPrefs (guess) | Settings (P4 for the wall's) | not yet: P4 (W's Settings) |
+| Language | `P.lang` (unchanged) | the wall's opening language | `P.lang` | PlayerPrefs | the bar's Language; Settings | done: the bar's Language, Settings |
 
 **Rules of the model.** Choices are a sum of dimensions, never their product (W): the theme resolves base → look → mode → knobs
 (accent, roundness, density, glass, motion) → text step, once per `profileChanged`. An audience never overrides a value one by one:
@@ -379,34 +379,34 @@ B builds HTML strings with data attributes and one delegated listener on the Edi
 closures bound to `obj[key]` (`js/20_editor_kit.js`). **The kit is B's pattern** (its ~520 rows keep working, and undo comes free from
 the one capture point, `core/undo.js`), with W's good widgets ported onto it.
 
-| Widget | B | W | Verdict |
-|---|---|---|---|
-| Row (label, control, help) | `row()` `shell.js:10` (~520) | `row()` `20_editor_kit.js:49` (~35) | **Merge:** B's row + W's options: indent (both), read-only (W `ro`, 13), a scope tag slot (W) |
-| Help ? | `help()`, inline text (row's 3rd arg) | `helpBtn`/`helpText`, central `HELP` table | **Same:** B's inline text (one place per row; app-agnostic text rule unchanged) |
-| Segmented | `seg` / `pseg` (~300) | profile bar only | **Same (B):** 2-4 choices and every On / Off |
-| Select | `sel` / `psel` (64) | `fSelect` (81) | **Same:** 5 or more choices |
-| Slider | `slider` / `pslider`: range + number box (84) | `fRange`: range + output, one undo step per drag (69) | **Merge:** B's (typed value) + W's one step per drag (B's capture point gives it) |
-| Toggle | `seg` On / Off; 9 raw checkboxes | `fToggle` checkbox (41) | **Drop W's checkbox** (one boolean widget: On / Off) |
-| Text, textarea | `data-text` / `data-field` / per-language cells | `fText` (11) | **Same (B)** |
-| Colour | none | `fColor` picker + hex (6) | **Merge, developer-only:** the closed lists are swatch rows (accent, roundness, the looks); a free colour stays a developer-only row with a live 7:1 badge (`_4.1.7` §5) |
-| Foldout | `fo` `<details>` (91), `comp` (54), `locked` (9) | `fold` with a lazy body, header `extra` slot (52) | **Merge:** B's `fo` + W's lazy body + a header actions slot |
-| Accordion, sticky headers | `accordion.js` (Collapse all, one open, counts, two pinned levels) | `stickHeads`, `grp` bars (`groupify`) | **Merge:** B's accordion on every tab; W's group bars become its sections |
-| List element (used by, ▶, move, duplicate, remove) | `mv2` reorder (5) | `listElement` (4), `lifeTable` (11) | **Merge:** one reorderable list (Unity: ReorderableList) with add, remove, duplicate, move, ▶, "used by" |
-| Table | `.tbl` (37) | `h("table")` (11) | **Same (B's class)** |
-| Badges | `.badge` new / ext / test / lab / nat / bld / bro, LAB ONLY, PROPOSED, EXISTING | `tagChip` AS TODAY / NEW / EXTENDED / MOVED / MERGED / LATER | **Merge:** one `badge(kind)` with the union |
-| Planned placeholder | `locked` fold | `planned()` (26) | **Merge:** one planned fold (purpose text + badge) |
-| Override marking | -- | scope tag + `resetScoped` ↺ (a look over Premium); `orow` bold + blue bar + ↺ per POI | **Keep** the bold + blue bar + ↺ for a look over Premium only (plan §2); **drop** the per-POI `orow` (a POI picks a named style, P4) |
-| Group reset | `data-gdreset` (guidance) | -- | **Same (B)** |
-| Profile bar | the preview bar under the phone (dark, reduce, audience, language, devices) | `renderProfileBar` (Look, Mode, Audience, Time, Text) | **Merge:** one bar (§3) that previews on the phone **and** scopes the design rows (they save into its look and mode, W); the device and camera switches stay on the preview bar (P1a.2) |
-| Demo | per row: `rowDemos` + the label's ▸ + the ring + the "NO DEMO" self-test | per fold: `fold({demo})` + `runDemo` | **Merge both:** row demos (B) and a fold's demo on opening (W; B's `FOCUS` map is the same idea, made one) |
-| Undo / redo | one capture point, counts in the title, Ctrl+Z / Y | `snap()` by hand (54) | **Same (B)**; W's manual `snap()` dropped |
-| Search + category chips | `data-q` (2) | -- | **Same (B)** |
-| Words / Demo content bar | `ownbar` (17) | -- | **Same (B)** |
-| Notes | `.note` / `.warn` (~171) | `.guide` paragraphs | **Merge:** one note (info / warn) |
-| Thumbnails | live renders `thumb`, `patThumb`, `cardThumb` | canvas style swatches | **Both kept, in their domains** (card / world) |
-| Domain widgets | importance dots, the mix curve, the timeline SVG (guidance) | precision chip (world) | **Stay in their domains**, not the kit |
-| Popups, dialogs, toasts | none in either Editor | none | -- (the Editor's decisions stay rows; the kit has none) |
-| Editor skin | `--u-*` (`core/base.css:8-11`) | `--u-*` (`css/lab.css:7`) | **Same names:** one set (LAB) |
+| Widget | B | W | Verdict | Now |
+|---|---|---|---|---|
+| Row (label, control, help) | `row()` `shell.js:10` (~520) | `row()` `20_editor_kit.js:49` (~35) | **Merge:** B's row + W's options: indent (both), read-only (W `ro`, 13), a scope tag slot (W) | done: `row` (indent, the scope slot), `rowRo`, `rowCls` |
+| Help ? | `help()`, inline text (row's 3rd arg) | `helpBtn`/`helpText`, central `HELP` table | **Same:** B's inline text (one place per row; app-agnostic text rule unchanged) | done |
+| Segmented | `seg` / `pseg` (~300) | profile bar only | **Same (B):** 2-4 choices and every On / Off | done: `seg`, `segOf` |
+| Select | `sel` / `psel` (64) | `fSelect` (81) | **Same:** 5 or more choices | done: `sel`, `kSelect`, `kSelectTag` |
+| Slider | `slider` / `pslider`: range + number box (84) | `fRange`: range + output, one undo step per drag (69) | **Merge:** B's (typed value) + W's one step per drag (B's capture point gives it) | done: one step per drag (test10k) |
+| Toggle | `seg` On / Off; 9 raw checkboxes | `fToggle` checkbox (41) | **Drop W's checkbox** (one boolean widget: On / Off) | done: `onOff` / `onOffKey`; no checkbox in the Editor |
+| Text, textarea | `data-text` / `data-field` / per-language cells | `fText` (11) | **Same (B)** | done: `kField`, `kArea` (and their Tag / Bare forms) |
+| Colour | none | `fColor` picker + hex (6) | **Merge, developer-only:** the closed lists are swatch rows (accent, roundness, the looks); a free colour stays a developer-only row with a live 7:1 badge (`_4.1.7` §5) | done: `swatchRow`; `kColour` + `contrastBadge` (developer-only) |
+| Foldout | `fo` `<details>` (91), `comp` (54), `locked` (9) | `fold` with a lazy body, header `extra` slot (52) | **Merge:** B's `fo` + W's lazy body + a header actions slot | done: `fo` (lazy body, header actions), `kFold` |
+| Accordion, sticky headers | `accordion.js` (Collapse all, one open, counts, two pinned levels) | `stickHeads`, `grp` bars (`groupify`) | **Merge:** B's accordion on every tab; W's group bars become its sections | B's accordion kept; W's group bars: P4 (W's tabs) |
+| List element (used by, ▶, move, duplicate, remove) | `mv2` reorder (5) | `listElement` (4), `lifeTable` (11) | **Merge:** one reorderable list (Unity: ReorderableList) with add, remove, duplicate, move, ▶, "used by" | not yet: B's rows keep their move buttons; one reorderable list with W's tabs (P4) |
+| Table | `.tbl` (37) | `h("table")` (11) | **Same (B's class)** | same (B's `.tbl`) |
+| Badges | `.badge` new / ext / test / lab / nat / bld / bro, LAB ONLY, PROPOSED, EXISTING | `tagChip` AS TODAY / NEW / EXTENDED / MOVED / MERGED / LATER | **Merge:** one `badge(kind)` with the union | done: one `badge(kind, text)`, `propTag`, `labOnlyTag` |
+| Planned placeholder | `locked` fold | `planned()` (26) | **Merge:** one planned fold (purpose text + badge) | done: `planned` (`locked` draws it) |
+| Override marking | -- | scope tag + `resetScoped` ↺ (a look over Premium); `orow` bold + blue bar + ↺ per POI | **Keep** the bold + blue bar + ↺ for a look over Premium only (plan §2); **drop** the per-POI `orow` (a POI picks a named style, P4) | done: `lookMark` (App › Free colours under a look: bold, the blue bar, ↺); W's per-POI marking dropped |
+| Group reset | `data-gdreset` (guidance) | -- | **Same (B)** | same (B) |
+| Profile bar | the preview bar under the phone (dark, reduce, audience, language, devices) | `renderProfileBar` (Look, Mode, Audience, Time, Text) | **Merge:** one bar (§3) that previews on the phone **and** scopes the design rows (they save into its look and mode, W); the device and camera switches stay on the preview bar (P1a.2) | done: above the Editor's tabs; the preview bar keeps the devices, camera, wall, focus |
+| Demo | per row: `rowDemos` + the label's ▸ + the ring + the "NO DEMO" self-test | per fold: `fold({demo})` + `runDemo` | **Merge both:** row demos (B) and a fold's demo on opening (W; B's `FOCUS` map is the same idea, made one) | row demos (B) kept; a fold's demo on opening: not yet |
+| Undo / redo | one capture point, counts in the title, Ctrl+Z / Y | `snap()` by hand (54) | **Same (B)**; W's manual `snap()` dropped | same (B) |
+| Search + category chips | `data-q` (2) | -- | **Same (B)** | same (B) |
+| Words / Demo content bar | `ownbar` (17) | -- | **Same (B)** | same (B) |
+| Notes | `.note` / `.warn` (~171) | `.guide` paragraphs | **Merge:** one note (info / warn) | done: `note(html, kind)` |
+| Thumbnails | live renders `thumb`, `patThumb`, `cardThumb` | canvas style swatches | **Both kept, in their domains** (card / world) | both kept |
+| Domain widgets | importance dots, the mix curve, the timeline SVG (guidance) | precision chip (world) | **Stay in their domains**, not the kit | stay in their domains |
+| Popups, dialogs, toasts | none in either Editor | none | -- (the Editor's decisions stay rows; the kit has none) | -- |
+| Editor skin | `--u-*` (`core/base.css:8-11`) | `--u-*` (`css/lab.css:7`) | **Same names:** one set (LAB) | same (LAB) |
 
 **The one kit P1b builds** (`src/editor/`): row (indent, read-only, scope slot), help, segmented, select, slider (+ number, one
 step per drag), text, the swatch row (closed lists) and the developer-only colour row with its contrast badge, foldout (lazy body,

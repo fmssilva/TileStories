@@ -17,7 +17,7 @@ COMP.s7more=["Guide","Tell me more"];FOCUS.s7more=["card",".hero","full"];
 G.tm={pace:"short",more:0,skip:0,want:-1,playing:false,done:{},keys:{},said:{},tok:0,heard:[],log:[]};
 function tmLog(t){G.tm.log.push(t);if(G.tm.log.length>40)G.tm.log.shift()}
 /* a tour lover: the guide's length is Deep (Audiences › Looks per audience, or the visitor's own Settings) */
-function tmLover(){return typeof lenNow==="function"&&lenNow()==="deep"}
+function tmLover(){return timeDef().deepDive}
 function tmStartPace(){var s=D.guide.tmStart;return s==="all"||s==="lover"&&tmLover()?"deep":"short"}
 /* a step's deep part in the visitor's language: a written step's own more words, else the tour from the card's; the units already heard in
    an earlier deep part of this tour left out (no fact twice, no sentence twice); null when there is none */
@@ -98,7 +98,7 @@ on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h
   var st=ui.sel.gstep&&byId(all,ui.sel.gstep),slot=st&&m3.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');
   /* under the step's own words (its Says boxes, or the note that it reads the block's own words), before the games' fields */
   var anchor=slot?[].filter.call(slot.querySelectorAll(":scope > .row, :scope > .note"),function(x){var l=x.querySelector(":scope > label");return x.classList.contains("note")&&/^Reads the block/.test(x.textContent)||!!l&&/^(Says · |Order$)/.test(l.textContent)}).pop():null;
-  if(slot&&!/^(teaser|end)$/.test(st.act))(anchor||slot).insertAdjacentHTML(anchor?"afterend":"beforeend",langCodes().map(function(lg,j){return row("Tell me more · "+lg.toUpperCase(),'<textarea class="u" rows="2" data-gmore="'+esc(st.id)+'|'+lg+'" placeholder="No deeper words: this step has no Tell me more">'+esc(st.more&&st.more[lg]||"")+'</textarea>',j?"":"This step's deep part: said after its line when the visitor taps Tell me more (or at their deep pace), then the tour goes on. Empty: no Tell me more at this step.")}).join(""));
+  if(slot&&!/^(teaser|end)$/.test(st.act))(anchor||slot).insertAdjacentHTML(anchor?"afterend":"beforeend",langCodes().map(function(lg,j){return row("Tell me more · "+lg.toUpperCase(),kAreaTag('rows="2" data-gmore="'+esc(st.id)+'|'+lg+'" placeholder="No deeper words: this step has no Tell me more"')+esc(st.more&&st.more[lg]||"")+'</textarea>',j?"":"This step's deep part: said after its line when the visitor taps Tell me more (or at their deep pace), then the tour goes on. Empty: no Tell me more at this step.")}).join(""));
   return d.innerHTML});
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gmore)return;e.stopImmediatePropagation();var q=t.dataset.gmore.split("|"),st=byId(ui.fullSteps||D.tour.guideSteps,q[0]);if(!st)return;st.more=st.more||{};st.more[q[1]]=t.value},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(tmOn|tmStart|"));

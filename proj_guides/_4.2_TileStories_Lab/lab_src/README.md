@@ -11,8 +11,23 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   (W's: Fredoka titles, text one step larger, an outline, hard shadows, its own colours; it picks the Cobalt accent, Round corners and
   Solid glass), and the other knobs (accent: heritage, azulejo, terracotta, garden + cobalt; roundness, density, glass, motion level) are
   ThemeKnobOptions; the wall picks one of each and its Default Mode in the Editor's **App** tab (`D.wall.theme`). New tokens, knobs and
-  options are flagged PROPOSED (the additions for the ThemeAsset). One mode for the whole app: the visitor's pick (Settings, the preview
-  bar's ☾) › the wall's Default Mode › the theme's. **Colour is blended in sRGB by the Lab (CSS cannot do otherwise) and in linear light
+  options are flagged PROPOSED (the additions for the ThemeAsset); a deviation the developer approved keeps Unity's name and is flagged
+  with its call (merge plan §5 call 10: the dark mode is W's App dark, Premium's warm layered near-black, Playful's azulejo navy). One mode
+  for the whole app: the visitor's pick (Settings, the profile bar) › the wall's Default Mode › the theme's.
+- **Profiles** (`src/core/profile.js`, `THEME_MAP.md` §3): one model for who is visiting, `P.profile` = the audience (Family 7-11,
+  Explorer 12+, Expert 12+), the time (Quick, Classic, Deep; **Expert forces Deep**, the Time control shows it locked and says why),
+  the look (auto = the audience's: Family opens Playful; the visitor's own pick wins over the wall's), the mode, the text size (Phone,
+  S 0.9, M 1, L 1.2, XL 1.36, on **every** text: sizes on a token precomputed per step, the others `calc(Npx*var(--ts-text-step,1))`
+  until P3 puts them on a token) and Reduce Motion. The author defines each audience (the named options it picks) and each time once,
+  in **App › Profiles**, with Who's exploring (where it is asked). `profileResolve` resolves base -> look -> mode -> knobs -> text step,
+  applied once per `profileChanged`. **Forget** (Detail Card › Saved answers) clears every `P.profile` field and nothing in `D`.
+- **The profile bar** (above the Editor's tabs, W's design; `editor/kit.js`): Look · Mode · Audience · Time · Text · Motion · Language.
+  Each pick is the visitor's (the same `P.profile` field Settings and Who's exploring write), previews on the phone at once and takes no
+  Undo step; it also scopes App › Free colours to the look and mode they save into. The device, camera, wall and focus switches stay on
+  the preview bar over the phone.
+- **The Editor kit** (`src/editor/kit.js`, `THEME_MAP.md` §4): every Editor widget is built there (rows, segments, On / Off, selects,
+  swatch rows, sliders with their number, fields, foldouts with a lazy body, badges, notes, the look-over-Premium mark: bold, a blue
+  bar, ↺); no checkbox; `check_structure.js` counts a widget built anywhere else (0). **Colour is blended in sRGB by the Lab (CSS cannot do otherwise) and in linear light
   by Unity**: a see-through colour (glass, a scrim) looks lighter here than on the phone, so the contrast is measured in linear light
   (`themeContrast`, the token test), never read off a Lab capture. **The token test** `tests/test10g.js` (Node, no browser) reads the Unity
   project's `Theme.default.uss` and the asset's knobs: every non-proposed token equal to Unity's in light and dark, the four accents,
@@ -48,10 +63,11 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   Every screen change goes through the router (`PROTOTYPE_STRUCTURE.md`, "The screen router"). **Explore** (the non-AR path): the
   wall's Explore button, or the preview bar's **No camera** (a phone without the camera: Explore is home), lists the points with a
   card; a tap opens the card at Full, and its tour plays there.
-- **Look** (the profile matrix, `tools/review/`, Python Playwright with the installed Edge, over the local server): rows light / dark x
-  text default / larger, columns the four devices.
-  - `python tools/review/state_shots.py <outdir> [states|all] [devices|all]`: the wall, Explore, the card at Peek / Half / Full,
-    Settings and the dock in a tour; one sheet per state (`<outdir>/sheets/<state>.png`), each cell in `<outdir>/raw/`.
+- **Look** (the profile matrix, `tools/review/`, Python Playwright with the installed Edge, over the local server): rows the audience
+  (Family / Explorer / Expert) x the look (Premium / Playful) x light / dark x text M / XL (the visitor's `P.profile`), columns the four
+  devices.
+  - `python tools/review/state_shots.py <outdir> [states|all] [devices|all] [profiles]`: the wall, Explore, the card at Peek / Half /
+    Full, Settings, the dock in a tour and Who's exploring; one sheet per state (`<outdir>/sheets/<state>.png`), each cell in `<outdir>/raw/`.
   - `python tools/review/inventory.py` lists every Editor fold of every tab into `tools/review/inventory.json` (its rows, whether one has
     a demo); then `python tools/review/section_shots.py <outdir> [tab] [ids|all] [devices|all]`: one sheet per fold with a demo, its
     first demo row's demo (`showRowDemo`) in every cell.
@@ -119,8 +135,12 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       point), the local server and the assets beside the page (`tools/serve.py`, `build.py`): every module reads the roots and loads its files.
     - `test10d`, `test10e` and `test10f`: the screen router and the non-AR path (`screen/router`, `screen/explore`), the four devices
       with the card's stops and the guide (`screen/device`), the publish layout (`tools/publish.py`): every screen and frame sits in them.
-    - `test10g` (1 s, Node) and `test10h`: the theme (`core/theme`, `editor/app-tab`): every token Unity's, the contrast in linear light,
-      the one mode and the wall's picks by real clicks, with Undo: every screen draws with them.
+    - `test10g` (1 s, Node) and `test10h`: the theme (`core/theme`, `editor/app-tab`): every token Unity's (or an approved deviation, call 10),
+      the contrast in linear light, the one mode and the wall's picks by real clicks, with Undo: every screen draws with them.
+    - `test10i` (1 s, Node), `test10j` (about 20 s) and `test10k` (about 30 s): the profile and the kit (`core/profile`, `editor/kit`,
+      `phone/settings`): the resolution (Expert forces Deep, auto look, the age band, the order), the profile bar and Settings by real
+      clicks on one `P.profile`, Forget, every text at XL measured (nothing clipped or overlapping on the card and the dock), each kit
+      widget writing its path with its demo and one Undo step: every screen and every Editor row stands on them.
     <!-- /core set -->
   - **Full tests, every 12-15 rounds and before a hand-off to Unity:** `tests/runtest8.ps1`, then `node run_tests.js` (every file,
     about 2 h at round 17's timings), then every mutation the tests name (`MUTATE=1`); the results replace `tests_baseline.json`

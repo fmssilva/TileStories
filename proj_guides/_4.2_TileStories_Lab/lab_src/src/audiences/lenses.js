@@ -33,9 +33,9 @@ ph.addEventListener("click",function(e){var c=e.target.closest("[data-lens]");if
 /* the guide plays the core steps and the lens's own */
 on("stepFits.ok",function(ok,st){return ok&&fitsLens(st.topics)});
 
-/* Editor: 6 · Audiences > Lenses (the chips); Specific Marker > 5 · Lenses (the point's topics, and what belongs to each) */
-on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var lk=d.querySelector('[data-fo="s8look"]');if(!lk)return d.innerHTML;
-  lk.insertAdjacentHTML("afterend",comp("s8lens","“See it as” chips: a topic of the point, chosen during the visit",
+/* Editor: 6 · See it as > Lenses (the chips); Specific Marker > 5 · Lenses (the point's topics, and what belongs to each) */
+on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var lk=innerOf(d,"s8");if(!lk)return d.innerHTML;
+  lk.insertAdjacentHTML("beforeend",comp("s8lens","“See it as” chips: a topic of the point, chosen during the visit",
     row("Lenses",pseg("D.card.lensCfg.on",["true","false"],["On","Off"]),"Chips under the hero (Everything, then the point's topics). A chip keeps the core blocks and the chosen topic's; the other topics' blocks step aside. Nothing moves: the order stays, the first block in view stays where it was, and the topic's blocks get its badge. Never asked at the first card.")+
     row("On the story page too",pseg("D.card.lensCfg.story",["true","false"],["Yes","No"]),"The same chips at the top of the story; a heading goes with its rows.")+
     row("Shown from",pseg("D.card.lensCfg.min",["2","3","4"],["2 tagged","3 tagged","4 tagged"]),"The chips show only when the point has at least this many blocks tagged with a topic.")));
@@ -43,11 +43,11 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
 function tagItems(){var out=[];(D.poi.card||[]).forEach(function(b){out.push({ref:"b:"+b.id,label:"Card · "+(b.kind||"")+" · "+b.id.replace(/^b_/,"")})});
   D.poi.story.forEach(function(r){if(r.kind!=="heading")out.push({ref:"r:"+r.id,label:"Story · "+(r.pattern?((patternById(r.pattern)||{}).name||r.pattern):(KIND[r.kind]?KIND[r.kind].n:r.kind))+" · "+r.id})});return out}
 on("edMarker.html",function(h){var t='<div class="note">The point\'s topics, shown as “See it as” chips. Tag a block, a story row or a guide step with the topics it belongs to; untagged ones are core and always shown.</div>'+
-  '<table class="tbl"><thead><tr><th>Topic</th><th>EN</th><th>PT</th><th style="width:40px"></th></tr></thead><tbody>'+D.wall.lenses.map(function(l,i){return'<tr><td class="uses">'+esc(l.id)+'</td><td><input class="u" data-lensn="'+i+'|en" value="'+esc(l.name.en||"")+'"></td><td><input class="u" data-lensn="'+i+'|pt" value="'+esc(l.name.pt||"")+'"></td><td><button class="del" type="button" data-lensdel="'+i+'">Remove</button></td></tr>'}).join("")+
+  '<table class="tbl"><thead><tr><th>Topic</th><th>EN</th><th>PT</th><th style="width:40px"></th></tr></thead><tbody>'+D.wall.lenses.map(function(l,i){return'<tr><td class="uses">'+esc(l.id)+'</td><td>'+kField('data-lensn="'+i+'|en" value="'+esc(l.name.en||"")+'"')+'</td><td>'+kField('data-lensn="'+i+'|pt" value="'+esc(l.name.pt||"")+'"')+'</td><td><button class="del" type="button" data-lensdel="'+i+'">Remove</button></td></tr>'}).join("")+
   '</tbody></table><div class="btnrow"><button class="ubtn sm" type="button" data-lensadd="1">+ Add a topic</button></div>'+
   '<table class="tbl tagm"><thead><tr><th>Belongs to</th>'+D.wall.lenses.map(function(l){return'<th>'+esc(L(l.name))+'</th>'}).join("")+'</tr></thead><tbody>'+
   tagItems().concat((ui.fullSteps||D.tour.guideSteps).map(function(st,j){return{ref:"g:"+st.id,label:"Guide · step "+(j+1)}})).map(function(it){var tg=it.ref.indexOf("g:")===0?(byId(ui.fullSteps||D.tour.guideSteps,it.ref.slice(2)).topics||[]):(D.wall.tags[it.ref]||[]);
-    return'<tr><td>'+esc(it.label)+'</td>'+D.wall.lenses.map(function(l){return'<td><input type="checkbox" data-tag="'+it.ref+'|'+l.id+'"'+(tg.indexOf(l.id)>=0?" checked":"")+' aria-label="'+esc(it.label+" · "+L(l.name))+'"></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>'+
+    return'<tr><td>'+esc(it.label)+'</td>'+D.wall.lenses.map(function(l){return'<td>'+onOffKey("data-tag",it.ref+"|"+l.id,tg.indexOf(l.id)>=0,["Yes","No"])+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>'+
   '<div class="note">'+taggedCount()+' tagged on the card and the story'+(taggedCount()<D.card.lensCfg.min?": the chips need "+D.card.lensCfg.min+".":".")+'</div>';
   var sec=fo("m5","5 · Lenses",["new","NEW"],t,1);var i=h.lastIndexOf('<div class="json">');return i<0?h+sec:h.slice(0,i)+sec+h.slice(i)});
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.tag)return;e.stopImmediatePropagation();var q=t.dataset.tag.split("|"),list;

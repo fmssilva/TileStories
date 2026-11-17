@@ -61,7 +61,7 @@ function teShowTop(el,hero){if(hero)return 0;var R=teRegion(),r=tePR(el),s=tePR(
   return Math.max(0,Math.min(scr.scrollHeight-scr.clientHeight,Math.round(y0-(want-s.t))))}
 function teShowcaseGo(){var sc=teShowcase(G.te.poi),el=teShowEl(sc);G.te.sc=sc;if(!el)return;var hero=el.classList.contains("hero"),top=teShowTop(el,hero);G.te.scTop=top;G.te.userScroll=false;
   /* one smooth scroll to the final place (computed after the panel, its foot padding and Azu's bubble are laid out): no correction */
-  scr.scrollTo({top:top,behavior:P.reduce?"auto":"smooth"})}
+  scr.scrollTo({top:top,behavior:reduceMotion()?"auto":"smooth"})}
 ["wheel","touchmove","pointerdown"].forEach(function(ev){scr.addEventListener(ev,function(){G.te.userScroll=true},{passive:true})});
 /* ----- 2. Azu asks: a line of After the tour, picked by the point, the next one at each end there (never the same twice in a row) ----- */
 function teAfterLine(poi,lang,k){var cap=+teCfg().atIntroCap||20,ls=atIntroLines("after",lang).filter(function(x){return x.max<=cap});if(!ls.length)return null;
@@ -131,7 +131,7 @@ function teHeadHtml(poi){var m=G.te.poi===poi&&G.te.len?G.te.len:tourMinutes(poi
     '<button type="button" class="te-chev" data-te="min" aria-label="'+TXH("te_min")+'">'+TE_ICO.down+'</button>'+(pz?'<button type="button" class="te-chev te-hx" data-te="done" aria-label="'+TXH("te_done_btn")+'">'+TE_ICO.x+'</button>':"")+'</div>'}
 function teSecHtml(id,poi){var c=teCfg();if(c.teSec&&c.teSec[id]===false)return"";
   if(id==="qs"){var qs=teQuestions(poi,P.lang,G.te.poi===poi&&G.te.steps?G.te.steps:null);G.te.qs=qs;return qs.length?'<div class="te-qs te-sc" role="group" aria-label="'+TXH("te_qs")+'">'+qs.map(function(x,i){return'<button type="button" class="te-q" data-teq="'+i+'" style="--i:'+i+'">'+esc(x.q)+'</button>'}).join("")+'</div>':""}
-  if(id==="ask"){var phd=nameIn(TXT("te_ask_ph"),"{point}",teName(poi),P.lang);return'<form class="te-ask" autocomplete="off"><input id="teq" class="te-field" type="text" enterkeyhint="send" placeholder="'+esc(phd)+'" aria-label="'+esc(phd)+'"><button type="button" class="te-mic" data-te="mic" aria-label="'+TXH("te_mic")+'">'+MIC+'</button></form>'}
+  if(id==="ask"){var phd=nameIn(TXT("te_ask_ph"),"{point}",teName(poi),P.lang);return'<form class="te-ask" autocomplete="off"><input data-visitor id="teq" class="te-field" type="text" enterkeyhint="send" placeholder="'+esc(phd)+'" aria-label="'+esc(phd)+'"><button type="button" class="te-mic" data-te="mic" aria-label="'+TXH("te_mic")+'">'+MIC+'</button></form>'}
   if(id==="near"){var ns=teNear(poi);return ns.length?'<div class="te-near te-sc" role="list" aria-label="'+TXH("te_near")+'">'+ns.map(function(x,i){return'<button type="button" role="listitem" class="te-card" data-tenear="'+x.id+'" style="--i:'+i+'"><i class="te-th" style="'+teThumb(x.id)+'"></i><span class="te-ct"><b>'+esc(x.name)+'</b><small>'+esc(x.why)+'</small></span></button>'}).join("")+'</div>':""}
   if(id==="act"){var qz=teQuizLeft(poi),pz=tePausedOf(poi);
     /* paused (the Stop bar's What next?): Continue first, then Start again; Done is the header's × (the row stays one line in EN and PT); the quiz comes with the tour */
@@ -146,7 +146,7 @@ function teDraw(){var want=teShown()?G.te.open:null,pn=ph.querySelector(".tepane
   if(want!=="open"){if(pn)pn.remove();ph.querySelectorAll(".teazu,.tebub").forEach(function(x){x.remove()})}if(want!=="min"&&pl)pl.remove();
   if(!want){teInvDraw();if(G.te.pad){G.te.pad=false;scr.style.paddingBottom="";if(typeof fabLayer==="function")fabLayer()}return}
   var anim=G.te.anim;G.te.anim=false;
-  if(want==="open"){var h=tePanelHtml(G.te.poi),k=P.lang+"|"+themeMode()+"|"+P.reduce+"|"+h;if(!pn||pn._k!==k){var typed=pn&&pn.querySelector("#teq")?pn.querySelector("#teq").value:"";if(pn)pn.remove();pn=document.createElement("section");pn.className="tepanel"+(anim?" te-in":"");
+  if(want==="open"){var h=tePanelHtml(G.te.poi),k=P.lang+"|"+themeMode()+"|"+reduceMotion()+"|"+h;if(!pn||pn._k!==k){var typed=pn&&pn.querySelector("#teq")?pn.querySelector("#teq").value:"";if(pn)pn.remove();pn=document.createElement("section");pn.className="tepanel"+(anim?" te-in":"");
       pn.setAttribute("role","region");pn.setAttribute("aria-label",TXT("te_title"));pn.innerHTML=h;pn._k=k;ph.appendChild(pn);if(typed){var i=pn.querySelector("#teq");if(i)i.value=typed}}
     var az=ph.querySelector(".teazu");if(D.guide.mascot!==false){if(!az){az=document.createElement("div");az.className="teazu"+(anim?" te-in":"");az.setAttribute("aria-hidden","true");az.innerHTML=mascotStill();ph.appendChild(az)}}else if(az)az.remove();
     var bb=ph.querySelector(".tebub");if(G.te.line){if(!bb||bb._t!==G.te.line.text){if(bb)bb.remove();bb=document.createElement("div");bb.className="tebub"+(D.guide.mascot===false?" plain":"");bb.setAttribute("role","status");bb.setAttribute("aria-live","polite");
@@ -183,7 +183,7 @@ function teOpenPaused(){var poi=svPoi(),of=svOffer(poi);if(!of)return;G.te.mode=
 on("tourEnd.answer",function(st){if(!teCfg().teOn)return;var poi=svPoi(),dk=G.te.demoKey;G.te.demoKey=null;
   G.te.steps=(D.tour.guideSteps||[]).slice();G.te.poi=poi;G.te.len=tourMinutes(poi);G.te.quiz=teQuizNow(poi);G.te.k=(G.te.ends[poi]=(G.te.ends[poi]||0)+1)-1;
   stopTour();G.te.mode="end";G.te.pof=null;G.te.offer=true;G.te.open=teCfg().teStart==="min"?"min":"open";G.te.anim=true;teDraw();teAzuAsk();teShowcaseGo();
-  if(dk)setTimeout(function(){ringPart(dk,teRingSel(dk))},P.reduce?60:320);return true});
+  if(dk)setTimeout(function(){ringPart(dk,teRingSel(dk))},reduceMotion()?60:320);return true});
 /* another tour closes it (and the offer: a new tour has its own end); Ask Azu's full view closes it and keeps the offer; leaving the point ends both */
 on("startTour.before",function(){if(G.te.askMode)teAskDrop();G.te.open=false;G.te.offer=false;G.te.inv=null;teBubFade();teDraw()});
 on("point.opened",function(){G.te.open=false;G.te.offer=false;teDraw()});
@@ -223,7 +223,7 @@ function teAsk(q){q=String(q||"").trim();if(!q)return;teAskEnter();ask(q)}
 function teMic(){teAskEnter();if(typeof listen==="function")listen(false)}
 /* Play the quiz: it closes the panel (a game), the card's quiz whole above the ✦, its first answer focused */
 function tePlayQuiz(){var b=teQuizLeft(G.te.poi);teClose(false);if(!b)return;var el=scr.querySelector('[data-ref="b:'+b.id+'"]');if(!el)return;
-  scr.scrollTo({top:teShowTop(el,false),behavior:P.reduce?"auto":"smooth"});el.classList.remove("pfocus");void el.offsetWidth;el.classList.add("pfocus");setTimeout(function(){el.classList.remove("pfocus")},2400);
+  scr.scrollTo({top:teShowTop(el,false),behavior:reduceMotion()?"auto":"smooth"});el.classList.remove("pfocus");void el.offsetWidth;el.classList.add("pfocus");setTimeout(function(){el.classList.remove("pfocus")},2400);
   var a=el.querySelector(".kq button");if(a)a.focus({preventScroll:true})}
 /* ----- Explore nearby: the panel minimal, the card down, the wall flies to the point (Reduced motion: at once); a point with a card opens it
    at Half with its invitation (the guidance's words for A tour of {point}); one without, Ask about the view about it. Unity: the card lowers,
@@ -233,7 +233,7 @@ function teFlyTarget(p){var wl=teWall(),z=Math.max(ui.camZoom,1.35),W=ph.offsetW
   return{x:dw>W?cl((W/2-p.u*dw)/(W-dw)):ui.camX,y:dh>H?cl((H*TE_FLY_Y-p.v*dh)/(H-dh)):ui.camY,z:z}}
 function teFly(p,done){var a={x:ui.camX,y:ui.camY,z:ui.camZoom},b=teFlyTarget(p),tok=G.te.flyTok=(G.te.flyTok||0)+1;emit("phone.moved");
   var put=function(e){ui.camX=a.x+(b.x-a.x)*e;ui.camY=a.y+(b.y-a.y)*e;ui.camZoom=a.z+(b.z-a.z)*e;camPaint();camLayer()};
-  if(P.reduce){put(1);done();return}var t0=performance.now();(function f(){if(G.te.flyTok!==tok)return;var u=Math.min(1,(performance.now()-t0)/TE_FLY_MS),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;put(e);if(u<1)requestAnimationFrame(f);else{emit("phone.moved");done()}})()}
+  if(reduceMotion()){put(1);done();return}var t0=performance.now();(function f(){if(G.te.flyTok!==tok)return;var u=Math.min(1,(performance.now()-t0)/TE_FLY_MS),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;put(e);if(u<1)requestAnimationFrame(f);else{emit("phone.moved");done()}})()}
 function teNearGo(id){var p=byId(teWall().pois||[],id);if(!p)return;teSet("min");G.te.inv=null;goScreen("card",{stop:"closed"});setOverlay("ask",false);setOverlay("menu",false);if(LAB.wall!=="ribeira"){LAB.wall="ribeira";G.cam.lit=[];G.cam.route=[]}renderPhone(false);G.te.flying=id;
   teFly(p,function(){G.te.flying=null;if(POINTS[id]){pointOpen(id);goScreen("card",{stop:"half"});renderPhone(false);emit("card.opened","What next? › Explore nearby");teInvite(id)}
     else{setOverlay("ask",true);renderPhone(true);emit("view.opened","What next? › Explore nearby");camAsk("","what");camLight([id])}})}
@@ -264,7 +264,7 @@ rowDemos(function(key){if(!/^D\.guide\.te[A-Z]/.test(key))return;return{act:func
 function teNowShow(poi){var sc=teShowcase(poi),b=sc.id?byId(teBlocks(poi),sc.id):null;return(b?teBlockName(b):"the hero")+" ("+sc.why+")"}
 function teOwnHtml(poi){var qs=(teCfg().teQs||{})[poi]||[],nl=langCodes().length;
   return'<div class="atin teown"><table class="tbl txt atint"><thead><tr><th style="width:22px">#</th>'+langHead()+'<th style="width:96px"></th></tr></thead><tbody>'+(qs.length?qs.map(function(o,i){
-    return'<tr><td class="gdvn">'+(i+1)+'</td>'+langCodes().map(function(l){return'<td><input class="u" data-teqin="'+esc(poi)+'|'+i+'|'+l+'" value="'+esc(o[l]||"")+'" aria-label="'+esc("This point's question "+(i+1)+" · "+l.toUpperCase())+'"></td>'}).join("")+
+    return'<tr><td class="gdvn">'+(i+1)+'</td>'+langCodes().map(function(l){return'<td>'+kField('data-teqin="'+esc(poi)+'|'+i+'|'+l+'" value="'+esc(o[l]||"")+'" aria-label="'+esc("This point's question "+(i+1)+" · "+l.toUpperCase())+'"')+'</td>'}).join("")+
       '<td class="gdva"><button class="atplay" type="button" data-teqplay="'+i+'" title="Play the tour\'s end with this question" aria-label="Show question '+(i+1)+' on the phone">&#9656;</button><button class="del" type="button" data-teqdel="'+i+'">Remove</button></td></tr>'}).join(""):'<tr><td></td><td colspan="'+(nl+1)+'" class="uses">None written: the templates make them from the card\'s words.</td></tr>')+'</tbody></table>'+
     '<div class="btnrow">'+(qs.length<3?'<button class="ubtn sm" type="button" data-teqadd="1">+ Add a question</button>':'<span class="uses">3 questions: the most</span>')+'</div></div>'}
 function teTplHtml(){var ks=["te_tq_heading","te_tq_year","te_tq_who","te_tq_more"];
@@ -288,7 +288,7 @@ function teEdHtml(){var c=teCfg(),poi=svPoi(),nm=nameMid(teName(poi,"en"),"en"),
     (c.teWhere==="pick"?row("The block",psel("D.guide.teBlock."+poi,card.map(function(b){return[b.id,teBlockName(b).replace(/^the /,"")]})),"The block "+nm+"'s tour ends on"+((c.teBlock||{})[poi]?".":" (none picked yet: its first block until one is)."),true):"")+
     row("Start as",pseg("D.guide.teStart",["open","min"],["Open","Minimal"]),"Open: the panel rises at once. Minimal: only its pill (“What next? ▴” with the mascot's face) above the bottom bar, a tap opens it.")+
     '<div class="sub2 gth">Its parts <span class="sub">· each On or Off, ▲▼ their order in the panel</span></div>'+ord.map(function(id,j){return secRow(id,j)+(subs[id]||"")}).join("")+
-    '<div class="row"><label>The mascot asks</label><div><span class="uses">“'+esc((teAfterLine(poi,P.lang,0)||{text:"(no line)"}).text)+'” and '+Math.max(0,atIntroLines("after",P.lang).length-1)+' more, in turn</span> <span class="atin"><button class="atplay" type="button" data-tedemo="asks" title="Play the tour\'s end" aria-label="Show the mascot asking on the phone">&#9656;</button></span> <button class="ubtn sm" type="button" data-goto="s7auto">Edit: Tour from the card › The mascot\'s intro lines › After the tour &#8250;</button></div>'+help("The mascot's question beside the panel, spoken, then the bubble stays a few seconds and fades. Its lines are a set of the mascot's intro lines (After the tour), picked by the point like the others, the next one at each end there.")+'</div>'+
+    row("The mascot asks",'<span class="uses">“'+esc((teAfterLine(poi,P.lang,0)||{text:"(no line)"}).text)+'” and '+Math.max(0,atIntroLines("after",P.lang).length-1)+' more, in turn</span> <span class="atin"><button class="atplay" type="button" data-tedemo="asks" title="Play the tour\'s end" aria-label="Show the mascot asking on the phone">&#9656;</button></span> <button class="ubtn sm" type="button" data-goto="s7auto">Edit: Tour from the card › The mascot\'s intro lines › After the tour &#8250;</button>',"The mascot's question beside the panel, spoken, then the bubble stays a few seconds and fades. Its lines are a set of the mascot's intro lines (After the tour), picked by the point like the others, the next one at each end there.")+
     '<div class="note">Unity: GuideTourEnd (plain C#, EditMode-tested: the showcase, the questions from the card\'s words and the CardStrings templates, the nearby order from the marker\'s picks, its category and the wall\'s coordinates); the panel a UI Toolkit VisualElement with two snap heights (a PanelSnap manipulator on its header), its chips and cards in horizontal ScrollViews, the rise and the cards\' stagger as USS transitions (DOTween for the ScrollView\'s scroll to the showcase); Reduced Motion: opacity only.</div>'}
 function teNearOpts(poi){return(teWall().pois||[]).filter(function(p){return p.id!==poi}).map(function(p){return[p.id,L(p.name)+(POINTS[p.id]?"":" (no card)")]})}
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var at=d.querySelector('[data-fo="s7more"]')||d.querySelector('[data-fo="s7auto"]');if(!at)return d.innerHTML;

@@ -5,7 +5,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t)|
   if(t.closest("#navbar [data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
   var it=t.closest("#navbar [data-navsec]");if(!it)return;e.stopPropagation();var id=it.dataset.navsec;feedback("jump");ui.activeSec=id;ui.openSecs[id]=true;
   if(D.card.ctl.jump.opens==="full")sheetTo("full");renderPhone(true);
-  var el=scr.querySelector('[data-ref="sec:'+id+'"]');if(el)scr.scrollTo({top:el.offsetTop-60,behavior:D.card.ctl.jump.motion==="smooth"&&!P.reduce?"smooth":"auto"})},true);
+  var el=scr.querySelector('[data-ref="sec:'+id+'"]');if(el)scr.scrollTo({top:el.offsetTop-60,behavior:D.card.ctl.jump.motion==="smooth"&&!reduceMotion()?"smooth":"auto"})},true);
 function contentsSheet(){var c=D.card.ctl.contents,runs=cardRuns();if(!c.on)return "";
   var chips=c.chips?'<div class="cchips"><button type="button">'+esc(fmt(TXT("nav_facet_up_to"),2))+'</button><button type="button">'+esc(fmt(TXT("nav_facet_up_to"),5))+'</button><button type="button">'+TXH("nav_facet_no_headphones")+'</button><button type="button">'+TXH("nav_facet_no_camera")+'</button><button type="button">'+TXH("nav_facet_no_network")+'</button><button type="button">'+TXH("nav_facet_clear")+'</button></div>':"";
   var tick=function(read){return c.ticks?'<i class="ctick'+(read?" on":"")+'" aria-label="'+(read?TXH("nav_contents_read"):"")+'">'+(read?"&#10003;":"")+'</i>':""};

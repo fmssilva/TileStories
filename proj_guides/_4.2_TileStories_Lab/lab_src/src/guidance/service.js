@@ -79,8 +79,8 @@ function gdOnWall(){return ui.view==="card"&&ui.stop==="closed"&&!G.on}
 function gdOnCard(){return ui.view==="card"?ui.stop==="half"||ui.stop==="full":ui.view!=="demo"}
 /* the context's numbers (the page's moment and the simulator's both start from them): the breathing room and the limits in force
    (Talkativeness: the row's value × its factor), the cue room, freshness, the learning, Lively, Solemn, Reduce Motion */
-function gdCtxBase(){var g=D.guidance,md=gdTodayMD();return{on:!!g.on,breathing:gdRoomNow(),cueRoom:+g.cueRoom||0,reduce:!!P.reduce,limits:{perMinute:gdLimitNow(g.perMinute),perVisit:gdLimitNow(g.perVisit)},tau:+g.freshTau,
-  learn:{ignore:g.learnIgnore!==false,dismiss:g.learnDismiss!==false},lively:D.guide.life==="lively",solemn:!!(ui.m&&D.poi.solemn),aud:typeof aud==="function"?aud():"",
+function gdCtxBase(){var g=D.guidance,md=gdTodayMD();return{on:!!g.on,breathing:gdRoomNow(),cueRoom:+g.cueRoom||0,reduce:!!reduceMotion(),limits:{perMinute:gdLimitNow(g.perMinute),perVisit:gdLimitNow(g.perVisit)},tau:+g.freshTau,
+  learn:{ignore:g.learnIgnore!==false,dismiss:g.learnDismiss!==false},lively:guideLife()==="lively",solemn:!!(ui.m&&D.poi.solemn),aud:audienceNow(),
   today:md,solemnDay:gdSolemnDay(md)?gdDayWords(md):null}}
 /* round 7: on a Solemn point now: Specific Marker › Solemn point marks the marker's point (the Ribeira Palace): on its card, in a tour, or on
    the wall with that point in the middle (or no point in the middle); another point in the middle of the wall is not it */
@@ -393,7 +393,7 @@ function gdTipsUndo(){if(!G.gd.tipsUndo)return false;P.gdVisitor=JSON.parse(G.gd
    the app settings intent) on Android; AR Foundation's ARCameraManager starts only once allowed ----- */
 G.gd.pages=null;G.gd.camPerm="allowed";
 function gdPagesRun(){var g=gdGroupById("pages"),on=!g||g.on!==false,need=G.gd.camPerm!=="allowed",out=[];
-  if(on)gdPageDefs().forEach(function(it){if(!it.on||it.page==="wall")return;if(it.page==="aud"&&!(D.wall.aud.where==="start"&&!D.wall.aud.seen))return;if(it.page==="camera"&&!need)return;out.push(it.id)});
+  if(on)gdPageDefs().forEach(function(it){if(!it.on||it.page==="wall")return;if(it.page==="aud"&&!(D.app.onboarding.askAudience==="start"&&!P.profile.asked))return;if(it.page==="camera"&&!need)return;out.push(it.id)});
   if(need&&out.indexOf("pg_camera")<0)out.push("pg_camera:direct");return out}
 function gdPageName(id){var it=D.guidance.items[String(id).split(":")[0]];return it?it.label+(/:direct$/.test(id)?" (the phone's request only: its page is Off)":""):id}
 /* the page showing now: its id in the run, its item, and whether it is the camera's request alone */
@@ -406,7 +406,7 @@ function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";
   gdVisitStart(later,later?"a later launch":"Start the app: a first run");
   var first=!P.gdVisitor.pages;if(!later)G.gd.camPerm="ask";
   /* a first run: the audience not yet asked (Who's exploring asks again where it is asked) */
-  if(first){D.wall.aud.seen=false;P.vis.aud="explorer";P.vis.len=""}
+  if(first){P.profile.asked=false;P.profile.audience="explorer";P.profile.time=""}
   goScreen("card",{stop:"closed"});renderPhone(false);
   if(!first){gdLog("event","a later launch: no pages (seen at visit "+P.gdVisitor.pages.visit+"); the Opening message says Welcome back");return true}
   gdPagesStart(gdPagesRun());return true}
@@ -424,7 +424,7 @@ function gdPagesNext(how){var Pl=G.gd.pages;if(!Pl)return;if(how)Pl.how=true;var
   if(Pl.i>=Pl.run.length){gdPagesEnd("the run ended on the wall",true);return}if(/:direct$/.test(Pl.run[Pl.i]))Pl.cam="prompt";gdPagePaint(true)}
 /* Skip: the rest of the intro (an unanswered Who's exploring is Explorer); the camera's own request still comes when it is not allowed */
 function gdPagesSkip(){var Pl=G.gd.pages;if(!Pl)return;var n=gdPageNow();Pl.skipped=true;
-  if(D.wall.aud.where==="start"&&!D.wall.aud.seen&&Pl.run.slice(Pl.i).some(function(id){return/^pg_aud/.test(id)})){D.wall.aud.seen=true;if(!Pl.preview)gdLog("event","Who's exploring: skipped with the intro (Explorer)")}
+  if(D.app.onboarding.askAudience==="start"&&!P.profile.asked&&Pl.run.slice(Pl.i).some(function(id){return/^pg_aud/.test(id)})){P.profile.asked=true;if(!Pl.preview)gdLog("event","Who's exploring: skipped with the intro (Explorer)")}
   if(!Pl.preview)gdLog("event","Skip on "+(n&&n.it?n.it.label:"a page")+": the rest of the intro skipped");
   if(G.gd.camPerm!=="allowed"){var cid=n&&/^pg_camera/.test(n.id)?n.id:"pg_camera:direct";Pl.run=Pl.run.slice(0,Pl.i).concat([cid]);Pl.i=Pl.run.length-1;Pl.cam="prompt";gdPagePaint(true);return}
   gdPagesEnd("Skip: the intro skipped",true)}
@@ -443,7 +443,7 @@ function gdPagesEnd(why,done){var Pl=G.gd.pages;if(!Pl)return;G.gd.pages=null;gd
   if(!done||Pl.preview){if(!Pl.preview)gdLog("event","the first pages closed: "+why);return}gdPagesDone(Pl,why)}
 function gdPagesDone(Pl,why){var V=P.gdVisitor,now=gdNow();V.pages={at:now,visit:V.visits,how:!!Pl.how,skipped:!!Pl.skipped};V.visit.pages=true;
   /* asked at the app's start and its page Off, or never reached: no question on the first card either */
-  if(D.wall.aud.where==="start"&&!D.wall.aud.seen)D.wall.aud.seen=true;
+  if(D.app.onboarding.askAudience==="start"&&!P.profile.asked)P.profile.asked=true;
   gdLog("event","the first pages ended ("+why+"): the wall, "+(Pl.how?"How to use the card's bubble":"the Opening message's short line"));
   if(Pl.how)gdPagesHow()}
 /* Show me how it works: How to use the card's bubble on the wall says the visit's first words (the Opening message counts it as said) */
@@ -504,14 +504,14 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!ph.
 /* a step's seconds of narration (guide/dock.js's stepSecs: its recorded words' times, else its words at the visitor's speed) */
 function gdTourIn(steps){var l=P.lang||"en",g=gdGroupById("ontour")||{},w=gdWordOf(l),fd=D.tour.tourFind;
   return{steps:steps.map(function(st){return{id:st.id,act:st.act,secs:stepSecs(st),title:stepTitle(st)||(gdQuizStep(st)?TXT("knowledge_check_heading"):""),q:gdQOk(D.tour.tourQ[st.id],l),guess:gdGuessOk(D.tour.tourGuess[st.id],l),quizBlock:gdQuizStep(st)}}),
-    len:typeof lenNow==="function"?lenNow():"standard",aud:typeof aud==="function"?aud():"explorer",lang:l,every:+g.every||75,perTour:+g.perTour||3,perShort:+g.perShort||2,perDeep:+g.perDeep||5,auds:g.auds||null,
+    len:timeNow(),aud:audienceNow(),lang:l,every:+g.every||75,perTour:+g.perTour||3,perQuick:+g.perQuick||2,perDeep:+g.perDeep||5,auds:g.auds||null,
     /* round 13: the point's word in this language (Don't say it!) and its find (Find it on the wall) */
     word:w?{w:w.w,span:(w.span||[]).slice(),rev:!!w.rev,n:gdWordCount(w,l)}:null,find:fd&&fd.point?{after:fd.after,point:fd.point,onWall:gdFindOnWall(fd)}:null}}
 /* round 13: a step of the card's own quiz (a Knowledge Check block: "Test yourself"), which Azu's promised quiz replaces */
 function gdQuizStep(st){var m=/^b:(.+)$/.exec(st&&st.ref||"");if(!m)return false;var b=byId(D.poi.card,m[1]);return!!(b&&b.kind==="Knowledge Check")}
 /* the wall only: the card's point and the find's point are both on the wall in view */
 function gdFindOnWall(fd){var W=(typeof curWall==="function"?curWall().pois:D.wall.wallPois)||[],me=ui.m&&ui.m.poi||"painting";return!!fd&&W.some(function(p){return p.id===me})&&W.some(function(p){return p.id===fd.point})}
-function gdPlanCtx(){return{solemn:gdSolemnNow()||!!(ui.m&&D.poi.solemn&&(G.on||ui.view==="card")),lively:D.guide.life==="lively",sr:!!LAB.gdSR,games:gdPrefs().games||"on",notNow:+P.gdVisitor.visit.notNow||0}}
+function gdPlanCtx(){return{solemn:gdSolemnNow()||!!(ui.m&&D.poi.solemn&&(G.on||ui.view==="card")),lively:guideLife()==="lively",sr:!!LAB.gdSR,games:gdPrefs().games||"on",notNow:+P.gdVisitor.visit.notNow||0}}
 /* the steps a tour would play now (not started): the length and the lens (audiences/stepFits), the introduction when it is due */
 function gdStepsNow(){if(G.on&&!ui.howSaved)return D.tour.guideSteps;var st=(ui.fullSteps||D.tour.guideSteps).filter(function(x){return typeof stepFits!=="function"||stepFits(x)});
   if(D.guide.intro==="every"||(D.guide.intro==="first"&&!P.introSeen))st=[introStep()].concat(st);return st}

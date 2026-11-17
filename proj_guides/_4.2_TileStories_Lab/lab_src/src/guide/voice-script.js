@@ -11,7 +11,7 @@
 function vsPoints(){var W=typeof WALLS!=="undefined"&&WALLS.ribeira?WALLS.ribeira.pois:D.wall.wallPois;return(W||[]).filter(function(p){return p.card&&POINTS[p.id]})}
 function vsName(id,lang){var p=pointOf(id);return String(wordIn(p&&p.hero&&p.hero.title,lang||"en")||id)}
 /* the script: [{where, lang, text, live, n}] (n: how many places say the same words); o.lang: one language only */
-function guideScript(o){o=o||{};var out=[],seen={},keep={lang:P.lang,aud:P.vis.aud,tm:G.tm,ae:G.atIntroForce},langs=o.lang?[o.lang]:langCodes();
+function guideScript(o){o=o||{};var out=[],seen={},keep={lang:P.lang,aud:P.profile.audience,tm:G.tm,ae:G.atIntroForce},langs=o.lang?[o.lang]:langCodes();
   var add=function(where,lang,text,live){text=String(text==null?"":text).replace(/\s+/g," ").trim();if(!text)return;var k=lang+"|"+text;if(seen[k]){seen[k].n++;return}var x={where:where,lang:lang,text:text,live:!!live,n:1};seen[k]=x;out.push(x)};
   var tx=function(k,l){return nameFill(wordIn(D.words.tx[k],l),l)};
   try{
@@ -23,14 +23,14 @@ function guideScript(o){o=o||{};var out=[],seen={},keep={lang:P.lang,aud:P.vis.a
       pts.forEach(function(p){var nm=vsName(p.id),tours=[];
         var w=p.id==="painting"?(atTour("painting").written||(!atIsGen(D.tour.guideSteps)?D.tour.guideSteps:null)):atTour(p.id).written;if(w)tours.push({steps:w,label:"The written tour of "+nm,aud:true});
         tours.push({steps:atSteps(p.id),label:"The tour of "+nm+" (from its card)"});
-        tours.forEach(function(T0){(T0.aud?AUDS:[P.vis.aud]).forEach(function(a){P.vis.aud=a;ovMap();var an=T0.aud&&a!=="explorer"?" · "+AUDN[a]:"";
+        tours.forEach(function(T0){(T0.aud?PROFILE_AUDIENCES:[P.profile.audience]).forEach(function(a){P.profile.audience=a;ovMap();var an=T0.aud&&a!=="explorer"?" · "+AUDN[a]:"";
           T0.steps.forEach(function(st,j){var wh=T0.label+" · step "+(j+1)+an,txt=st.text?wordIn(st.text,l):(function(){var r=st.ref&&st.ref.indexOf("r:")===0?byId(D.poi.story,st.ref.slice(2)):null;return r&&r.c&&p.id===(ui.m&&ui.m.poi||"painting")?wordIn(r.c.text,l):""})();
             if(st.text&&T0.aud)txt=L(st.text);add(wh,l,txt);if(st.after)add(wh+" · after the gesture",l,T0.aud?L(st.after):wordIn(st.after,l));
             /* Tell me more: the deep part, whole (as the first Tell me more of a tour says it) */
             G.tm={said:{},keys:{},done:{}};var d=typeof tmDeepOf==="function"?tmDeepOf(st,l):null;if(d)add(wh+" · Tell me more",l,d.text)});
           /* Continue the tour on a later visit: "Where we were: …" at each step */
           if(typeof svWordsOf==="function")T0.steps.forEach(function(st,j){if(!j||/^(intro|recap)$/.test(st.act))return;var t="";for(var i=j-1;i>=0&&!t;i--)t=atSentences(svWordsOf(T0.steps[i],l)).filter(function(x){return atWords(x)>=5})[0]||"";
-            if(t)add(T0.label+" · Continue at step "+(j+1)+" (the recap)",l,fmt(wordIn(D.words.tx.sv_recap,l),atLowerFirst(t.replace(/[.!?…]+$/,""),l)))})});P.vis.aud=keep.aud;ovMap()});
+            if(t)add(T0.label+" · Continue at step "+(j+1)+" (the recap)",l,fmt(wordIn(D.words.tx.sv_recap,l),atLowerFirst(t.replace(/[.!?…]+$/,""),l)))})});P.profile.audience=keep.aud;ovMap()});
         /* the tour's end: the mascot's question (After the tour, in turn), the invitations (A tour of {point}?, Continue the tour of {point}?) */
         atIntroLines("after",l).forEach(function(x,i){var t=/\{point\}/.test(x.text)?nameIn(x.text,"{point}",teName(p.id,l),l):x.text;add("The tour's end at "+nm+" (the mascot's question "+(i+1)+")",l,t.charAt(0).toUpperCase()+t.slice(1))});
         var it=D.guidance.items.tourof,mn=tourMinutes(p.id),pn=vsName(p.id,l);if(it){add("A tour of "+nm+"? (the invitation)",l,gdLine(it,false,{point:pn,min:mn}));
@@ -55,18 +55,18 @@ function guideScript(o){o=o||{};var out=[],seen={},keep={lang:P.lang,aud:P.vis.a
       /* live: never recordable */
       add("Answers to the visitor's questions (made as they ask: Ask, What next?, asking during a game)",l,l==="pt"?"(as respostas)":"(the answers)",true);
       add("Guess the year · how far the guess was, Don't say it!'s counts (made from what the visitor did)",l,l==="pt"?"(as contagens do visitante)":"(the visitor's counts)",true)})}
-  finally{P.lang=keep.lang;P.vis.aud=keep.aud;G.tm=keep.tm;ovMap()}
+  finally{P.lang=keep.lang;P.profile.audience=keep.aud;G.tm=keep.tm;ovMap()}
   return out}
 /* the coverage of the chosen voice: each line recorded or not (a line the set has, by what it says in its language) */
 function vsCovered(x,set){return!!(set&&set.files&&set.files[fnvKey(x.lang+"|"+x.text)])}
 /* the script is made again only when what it is made from changed (the words, the tours, the cards, the games' data, the guide's settings,
    the audiences' words): the Editor draws the Guide tab often (the self-test's walk at each control) */
-function vsSig(){try{return JSON.stringify([D.words.tx,D.tour.tours,D.tour.guideSteps,ui.fullSteps,D.poi.card,D.poi.story,D.tour.tourQ,D.tour.tourGuess,D.tour.tourWord,D.tour.tourFind,D.guide,D.guidance&&D.guidance.items&&D.guidance.items.tourof,D.wall.aud])}catch(e){return String(Math.random())}}
+function vsSig(){try{return JSON.stringify([D.words.tx,D.tour.tours,D.tour.guideSteps,ui.fullSteps,D.poi.card,D.poi.story,D.tour.tourQ,D.tour.tourGuess,D.tour.tourWord,D.tour.tourFind,D.guide,D.guidance&&D.guidance.items&&D.guidance.items.tourof,D.app.audiences])}catch(e){return String(Math.random())}}
 function vsScript(){var k=vsSig();if(!G.vsMemo||G.vsMemo.k!==k)G.vsMemo={k:k,sc:guideScript()};return G.vsMemo.sc}
 function vsCoverage(){var set=currentSet(),sc=vsScript(),rec=sc.filter(function(x){return!x.live}),miss=rec.filter(function(x){return!vsCovered(x,set)});return{set:set,all:rec.length,have:rec.length-miss.length,miss:miss,live:sc.filter(function(x){return x.live})}}
 /* Coverage, under The voice: "212 of 214 lines recorded", then the lines that would use the device voice (where each is said) */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;if(!innerOf(d,"s7voice"))return d.innerHTML;var c=vsCoverage(),nr=D.guide.noRec==="silent"?"would be silent (words only)":"would use the device voice";
-  var list=c.miss.length?'<details class="vsmiss"><summary>'+c.miss.length+' line'+(c.miss.length===1?"":"s")+' '+nr+'</summary><ul>'+c.miss.map(function(x){return'<li><b>'+esc(x.where)+'</b> · '+x.lang.toUpperCase()+' · “'+esc(x.text)+'”</li>'}).join("")+'</ul></details>':'<div class="uses">Every line has its recording.</div>';
+  var list=c.miss.length?kFold("vsmiss",c.miss.length+' line'+(c.miss.length===1?"":"s")+' '+nr,'<ul>'+c.miss.map(function(x){return'<li><b>'+esc(x.where)+'</b> · '+x.lang.toUpperCase()+' · “'+esc(x.text)+'”</li>'}).join("")+'</ul>'):'<div class="uses">Every line has its recording.</div>';
   var live='<div class="uses vslive">Live, never recorded: '+esc(c.live.filter(function(x){return x.lang===(langCodes()[0]||"en")}).map(function(x){return x.where}).join("; "))+'.</div>';
   addRows(d,"s7voice",row("Coverage",'<span class="uses vscov">'+(c.set?c.have+" of "+c.all+" lines recorded in "+esc(voiceSetName(c.set)):"No recorded voice on this page: every line "+nr)+(currentSetWhy()?" ("+esc(currentSetWhy())+")":"")+'</span>'+list+live+
     '<span class="atin"><button class="atplay" type="button" data-vsdemo="1" title="Say a line with no recording" aria-label="Say a line with no recording on the phone">&#9656;</button></span>',

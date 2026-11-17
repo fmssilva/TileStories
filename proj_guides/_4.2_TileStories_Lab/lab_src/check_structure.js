@@ -7,6 +7,9 @@
 //   sRefs     - references to the old one root S (S.x, S[k], S itself): the state lives in its four roots, none left
 //   screenWrites - writes of the router's state (ui.view, ui.stop, ui.history, ui.overlays, ui.device) outside src/screen/: every
 //              change of what the phone shows goes through the router (go, sheetTo, setOverlay, back; screen/router.js)
+//   widgets  - an Editor widget built outside src/editor/kit.js (the one kit: THEME_MAP.md §4): a string literal holding a control
+//              (<select, <textarea, an <input, a <details foldout) or the kit's own markup (class="row", class="seg", class="badge",
+//              class="prop", data-help=); a visitor's own field on the phone (the Ask box, the music's volume) carries data-visitor
 // and one rule: no module or style is named after a version (v3.js, v8b.css...), so the layers cannot come back.
 // structure_baseline.json holds the allowed counts: a count may only go down (all are 0).
 const fs = require('fs'), path = require('path');
@@ -50,6 +53,14 @@ const sRefs = [];
   if (n.type === 'Identifier' && n.name === 'S' && !(parent && ((parent.type === 'MemberExpression' && key === 'property' && !parent.computed) || (parent.type === 'Property' && key === 'key' && !parent.computed && !parent.shorthand)))) sRefs.push(owner(n.start));
   for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(x => walk(x, n, k)); else if (v && typeof v.type === 'string') walk(v, n, k) }
 })(ast, null, null);
+// an Editor widget outside the kit: every string literal (and template quasi) of a module but kit.js
+const WIDGET = /<select\b|<textarea\b|<details\b|class="(row|seg|badge|prop)[\s"]|data-help=|<input\b(?![^]*data-visitor)/, widgets = [];
+(function walk(n) {
+  if (!n || typeof n.type !== 'string') return;
+  const txt = n.type === 'Literal' && typeof n.value === 'string' ? n.value : n.type === 'TemplateElement' ? n.value.cooked : null;
+  if (txt !== null && WIDGET.test(txt) && owner(n.start) !== 'src/editor/kit.js') widgets.push(owner(n.start) + ': ' + txt.slice(0, 60));
+  for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
+})(ast);
 // the router's state written outside src/screen/ (any assignment or ++/--, at any depth)
 (function walk(n) {
   if (!n || typeof n.type !== 'string') return;
@@ -65,18 +76,20 @@ const now = {
   defaults: Object.keys(st).filter(p => st[p].size > 1).length,
   sRefs: sRefs.length,
   screenWrites: screenWrites.length,
+  widgets: widgets.length,
 };
 if (process.argv.includes('--write-baseline')) { fs.writeFileSync(BASE, JSON.stringify(now, null, 1) + '\n'); console.log('baseline written', JSON.stringify(now)); process.exit(0) }
-const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, screenWrites: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
+const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, screenWrites: 0, widgets: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
 let bad = 0;
 console.log((versioned.length ? 'FAIL ' : 'ok   ') + 'named after a version: ' + (versioned.join(' ') || 'none')); if (versioned.length) bad++;
-const NAME = { sRefs: 'references to S.', screenWrites: 'screen writes outside the router' };
+const NAME = { sRefs: 'references to S.', screenWrites: 'screen writes outside the router', widgets: 'Editor widgets outside the kit' };
 for (const k in now) { const up = now[k] > base[k]; if (up) bad++; console.log((up ? 'FAIL ' : 'ok   ') + (NAME[k] || k).padEnd(11) + ' ' + now[k] + ' (allowed ' + base[k] + ')') }
 if (process.argv.includes('--list')) {
   list(f => f.def.length + f.wrap.length + f.replace.length > 1).forEach(n => console.log('  ' + n + ': def[' + fn[n].def + '] wrap[' + fn[n].wrap + '] replace[' + fn[n].replace + ']'));
   Object.keys(st).filter(p => st[p].size > 1).forEach(p => console.log('  ' + p + ' set in ' + [...st[p]].join(' ')));
   [...new Set(sRefs)].forEach(m => console.log('  S referenced in ' + m + ' (' + sRefs.filter(x => x === m).length + ')'));
   [...new Set(screenWrites)].forEach(m => console.log('  the router state written in ' + m + ' (' + screenWrites.filter(x => x === m).length + ')'));
+  widgets.forEach(w => console.log('  widget outside the kit: ' + w));
 }
-if (bad) console.log('The structure got worse: a wrapper, a re-assignment, a second declaration, a default set twice, a reference to the old root S or a screen write outside the router was added, or a file is named after a version. See PROTOTYPE_STRUCTURE.md, "Rules", and STATE_MAP.md.');
+if (bad) console.log('The structure got worse: a wrapper, a re-assignment, a second declaration, a default set twice, a reference to the old root S, a screen write outside the router or an Editor widget outside editor/kit.js was added, or a file is named after a version. See PROTOTYPE_STRUCTURE.md, "Rules", and STATE_MAP.md.');
 process.exit(bad ? 1 : 0);

@@ -12,11 +12,11 @@ const url = labUrl('#probe');
   const r2 = () => R('scr.querySelector(\'[data-ref="r:r2"]\').textContent');
   // 1. Explorer reads the default; Family and Expert their own words; a field without its own words falls back
   const def = await r2();
-  await R('P.vis.aud="family";renderAll(false)'); const fam = await r2();
-  await R('P.vis.aud="expert";renderAll(false)'); const exp = await r2();
+  await R('P.profile.audience="family";renderAll(false)'); const fam = await r2();
+  await R('P.profile.audience="expert";renderAll(false)'); const exp = await r2();
   ok('The same paragraph: the default (Explorer), Family\'s words, Expert\'s words', /cramped/.test(def) && /too small/.test(fam) && /trade arrived/.test(exp), [def.slice(0, 30), fam.slice(0, 30), exp.slice(0, 30)]);
-  ok('A field with no Expert words falls back to the default', await R('scr.querySelector(\'[data-ref="r:r3"]\').textContent') === await R('P.vis.aud="explorer";renderAll(false);scr.querySelector(\'[data-ref="r:r3"]\').textContent'));
-  await R('P.lang="pt";P.vis.aud="family";renderAll(false)');
+  ok('A field with no Expert words falls back to the default', await R('scr.querySelector(\'[data-ref="r:r3"]\').textContent') === await R('P.profile.audience="explorer";renderAll(false);scr.querySelector(\'[data-ref="r:r3"]\').textContent'));
+  await R('P.lang="pt";P.profile.audience="family";renderAll(false)');
   ok('...in Portuguese too', /pequeno demais/.test(await r2()));
   await R('D.words.ov["r:r2"].family.text.pt="";renderAll(false)');
   ok('A missing Portuguese override falls back to the default\'s Portuguese (never to the English override)', /Quando|D\\. Manuel|castelo/.test(await r2()) && !/too small/.test(await r2()), (await r2()).slice(0, 40));
@@ -30,69 +30,69 @@ const url = labUrl('#probe');
   await R('D.words.ov["r:r9"].family.reviewed=false');
   // 3. the looks per audience and a hidden block
   await R('ui.view="card";renderAll(false)');
-  const looks = await R('[ph.dataset.corners,ph.dataset.type,ph.dataset.orn,getComputedStyle(scr.querySelector(".ey"),"::before").content]');
-  ok('Family: round corners, type a step up, tile stickers on the eyebrows', looks[0] === 'round' && looks[1] === 'up' && looks[2] === 'stickers' && looks[3] !== 'none', looks);
-  await R('P.vis.aud="expert";renderAll(false)');
-  ok('Expert: the quiz is hidden; tight corners; no ornaments', await R('getComputedStyle(scr.querySelector(\'[data-ref="b:b_quiz"]\')).display==="none"&&ph.dataset.corners==="tight"&&ph.dataset.orn==="off"'));
+  const looks = await R('[themePicks().roundness,themePicks().look,ph.dataset.orn,getComputedStyle(scr.querySelector(".ey"),"::before").content]');
+  ok('Family: its look Playful (round corners, its type one step larger), tile stickers on the eyebrows (App › Profiles › Audience)', looks[0] === 'round' && looks[1] === 'playful' && looks[2] === 'stickers' && looks[3] !== 'none', looks);
+  await R('P.profile.audience="expert";renderAll(false)');
+  ok('Expert: the quiz is hidden; its named roundness Sharp; no ornaments', await R('getComputedStyle(scr.querySelector(\'[data-ref="b:b_quiz"]\')).display==="none"&&themePicks().roundness==="sharp"&&ph.dataset.orn==="off"'));
   // 4. the guide: length per audience, Azu's liveliness per audience
-  await R('P.vis.aud="family";P.vis.len="";renderAll(false);startTour()');
+  await R('P.profile.audience="family";P.profile.time="";renderAll(false);startTour()');
   // round 19 (21.10): the tour opens with the mascot's own introduction (its intro step, 1 · The mascot › Who); the family's welcome is the
   // tour's first step after it (g0)
-  const fs = await R('var g0=D.tour.guideSteps.filter(function(s){return s.id==="g0"})[0];[D.tour.guideSteps.map(function(s){return s.id}).join(","),D.guide.life,g0?L(g0.text).slice(0,20):""]');
-  ok('Family: Short (no g5, g8, no deep step), Azu Lively, the guide\'s own welcome', !/g5|g8|g7x/.test(fs[0]) && fs[1] === 'lively' && /Hi! I'm Azu/.test(fs[2]), fs);
-  await R('stopTour();P.vis.aud="expert";renderAll(false);startTour()');
-  const es = await R('[D.tour.guideSteps.map(function(s){return s.id}).join(","),D.guide.life]');
+  const fs = await R('var g0=D.tour.guideSteps.filter(function(s){return s.id==="g0"})[0];[D.tour.guideSteps.map(function(s){return s.id}).join(","),guideLife(),g0?L(g0.text).slice(0,20):""]');
+  ok('Family: Quick (no g5, g8, no deep step), Azu Lively, the guide\'s own welcome', !/g5|g8|g7x/.test(fs[0]) && fs[1] === 'lively' && /Hi! I'm Azu/.test(fs[2]), fs);
+  await R('stopTour();P.profile.audience="expert";renderAll(false);startTour()');
+  const es = await R('[D.tour.guideSteps.map(function(s){return s.id}).join(","),guideLife()]');
   ok('Expert: Deep (the extra step on what was lost), no quiz step, Azu Calm', /g7x/.test(es[0]) && !/g9/.test(es[0]) && es[1] === 'calm', es);
   await R('stopTour()');
   ok('After the tour the script is whole again (for the Editor)', await R('D.tour.guideSteps.length') === 12);
   // 5. the visitor's Settings: Audience and Length
-  await R('P.vis.aud="explorer";P.vis.len="";ui.view="card";setOverlay("settings",true);renderAll(false)'); await p.waitForTimeout(300);
-  ok('Settings: Who\'s exploring and Length, with their words', await R('var v=ph.querySelector(".vset");!!v&&v.textContent.indexOf(TXT("settings_aud"))>=0&&v.textContent.indexOf(TXT("settings_len"))>=0&&!!v.querySelector(\'[data-vis="aud|family"]\')'));
-  await p.locator('#ph [data-vis="aud|family"]').first().click(); await p.waitForTimeout(300);
-  ok('...a tap on Family changes the card', await R('P.vis.aud==="family"&&ph.dataset.corners==="round"'));
-  await p.locator('#ph [data-vis="len|deep"]').first().click(); await p.waitForTimeout(300);
-  ok('...and Length can differ from the audience\'s own', await R('lenNow()') === 'deep');
-  await R('setOverlay("settings",false);P.vis.aud="explorer";P.vis.len="";renderAll(false)');
+  await R('P.profile.audience="explorer";P.profile.time="";ui.view="card";setOverlay("settings",true);renderAll(false)'); await p.waitForTimeout(300);
+  ok('Settings: Who\'s exploring and Time, with their words', await R('var v=ph.querySelector(".vset");!!v&&v.textContent.indexOf(TXT("settings_aud"))>=0&&v.textContent.indexOf(TXT("settings_time"))>=0&&!!v.querySelector(\'[data-prof="audience|family"]\')'));
+  await p.locator('#ph [data-prof="audience|family"]').first().click(); await p.waitForTimeout(300);
+  ok('...a tap on Family changes the card', await R('P.profile.audience==="family"&&themePicks().roundness==="round"'));
+  await p.locator('#ph [data-prof="time|deep"]').first().click(); await p.waitForTimeout(300);
+  ok('...and Time can differ from the audience\'s own', await R('timeNow()') === 'deep');
+  await R('setOverlay("settings",false);P.profile.audience="explorer";P.profile.time="";renderAll(false)');
   // 6. the first card: one screen, three choices, Skip = Explorer
-  await R('D.wall.aud.seen=false;ui.view="card";ui.stop="half";renderPhone(false)'); await p.waitForTimeout(500);
+  await R('P.profile.asked=false;ui.view="card";ui.stop="half";renderPhone(false)'); await p.waitForTimeout(500);
   ok('The first card asks: one screen, three choices and Skip', await R('var o=ph.querySelector(".onb");!!o&&o.querySelectorAll("[data-onb]").length===4&&o.textContent.indexOf(TXT("aud_title"))>=0'));
   await p.locator('#ph [data-onb="expert"]').click(); await p.waitForTimeout(300);
-  ok('...a tap on Expert: the card as Expert, and never asked again', await R('P.vis.aud==="expert"&&D.wall.aud.seen&&!ph.querySelector(".onb")'));
+  ok('...a tap on Expert: the card as Expert, and never asked again', await R('P.profile.audience==="expert"&&P.profile.asked&&!ph.querySelector(".onb")'));
   await R('renderPhone(false)'); ok('...(not after a redraw either)', await R('!ph.querySelector(".onb")'));
-  await R('D.wall.aud.seen=false;renderPhone(false)'); await p.waitForTimeout(400); await p.locator('#ph [data-onb="skip"]').click(); await p.waitForTimeout(200);
-  ok('Skip: Explorer', await R('P.vis.aud==="explorer"&&D.wall.aud.seen'));
+  await R('P.profile.asked=false;renderPhone(false)'); await p.waitForTimeout(400); await p.locator('#ph [data-onb="skip"]').click(); await p.waitForTimeout(200);
+  ok('Skip: Explorer', await R('P.profile.audience==="explorer"&&P.profile.asked'));
   // the first card's words: 4.5:1 or more, light and dark
   for (const dark of [false, true]) {
-    await R(`P.vis.mode="${(dark) ? 'dark' : 'phone'}";D.wall.aud.seen=false;renderAll(false)`); await p.waitForTimeout(500);
+    await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";P.profile.asked=false;renderAll(false)`); await p.waitForTimeout(500);
     const c = await R('var px=function(c){var m=c.match(/[\\d.]+/g).map(Number),k=c.indexOf("color(")===0?255:1;return{r:m[0]*k,g:m[1]*k,b:m[2]*k,a:m.length>3?m[3]:1}},lum=function(c){return[c.r,c.g,c.b].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)},over=function(f,b){return{r:f.r*f.a+b.r*(1-f.a),g:f.g*f.a+b.g*(1-f.a),b:f.b*f.a+b.b*(1-f.a),a:1}},bg=function(el){var st=[];while(el){var c=px(getComputedStyle(el).backgroundColor);if(c.a>0)st.push(c);if(c.a>=1)break;el=el.parentElement}var b={r:255,g:255,b:255,a:1};for(var i=st.length-1;i>=0;i--)b=over(st[i],b);return b},min=99;ph.querySelectorAll(".onb b,.onb strong,.onb small,.onb-skip").forEach(function(e){var a=lum(px(getComputedStyle(e).color)),z=lum(bg(e)),r=(Math.max(a,z)+.05)/(Math.min(a,z)+.05);if(r<min)min=r});Math.round(min*100)/100');
     ok(`${dark ? 'dark' : 'light'}: the first card's words at 4.5:1 or more`, c >= 4.5, c);
   }
-  await R('P.vis.mode="phone";D.wall.aud.seen=true;renderAll(false)');
-  // 7. the preview bar: Preview as
-  await p.locator('#ptool [data-pt="aud"]').click(); await p.waitForTimeout(300);
-  ok('Preview bar: one tap previews as the next audience', await R('P.vis.aud') === 'family');
-  await R('P.vis.aud="explorer";renderAll(false)');
+  await R('P.profile.mode="phone";P.profile.asked=true;renderAll(false)');
+  // 7. the profile bar: Audience
+  await p.locator('#pbar [data-pf="audience|family"]').click(); await p.waitForTimeout(300);
+  ok('The profile bar: one tap previews as Family', await R('P.profile.audience') === 'family');
+  await R('P.profile.audience="explorer";renderAll(false)');
   // 8. the Editor: 6 · Audiences; Specific Marker > 4 · Audiences with its coverage, an override's editor, Draft with AI and its flags
-  ok('Editor: 6 · Audiences after Card Controls (the Guide has its own tab), with Preview as, Who\'s exploring (its words), Audience in Settings, Looks per audience', await R('ui.tab="card";renderEditor();var s=ed.querySelector(\'[data-fo="s8"]\');!!s&&!ed.querySelector(\'[data-fo="s7"]\')&&ed.querySelector(\'[data-fo="s5"]\').nextElementSibling===s&&!!s.querySelector(\'[data-fo="s8onb"]\')&&!!s.querySelector(\'[data-fo="s8look"]\')&&/Preview as/.test(s.textContent)&&(TXO.s8onb||[]).length===9&&(TXO.s8set||[]).length===5'));
+  ok('Editor: App › Profiles holds Who\'s exploring (its words), Audience in Settings and the audiences\' definitions; Detail Card › 6 · See it as after Card Controls', await R('ui.tab="app";ui.level=9;ui.op={};renderEditor();var a=ed.querySelector(\'[data-fo="ap:prof"]\'),ok1=!!a&&!!a.querySelector(\'[data-fo="s8onb"]\')&&!!a.querySelector(\'[data-fo="s8set"]\')&&!!a.querySelector(\'[data-fo="s8look"]\');ui.tab="card";ui.level=1;renderEditor();var s=ed.querySelector(\'[data-fo="s8"]\');ok1&&!!s&&ed.querySelector(\'[data-fo="s5"]\').nextElementSibling===s&&/See it as/.test(s.textContent)&&(TXO.s8onb||[]).length===9&&(TXO.s8set||[]).length===11'));
   await R('ui.tab="marker";renderEditor()');
   const cov = await R('var m=ed.querySelector(\'[data-fo="m4"]\');m?[m.querySelectorAll(".covc.over").length,m.querySelectorAll(".covc.draft").length,m.querySelectorAll(".covc.stale").length,m.querySelectorAll(".covc.hidden").length]:null');
   ok('Coverage: own words, an AI draft to review, a stale one, a hidden block', cov && cov[0] >= 4 && cov[1] === 1 && cov[2] === 1 && cov[3] === 1, cov);
   await p.locator('[data-ovc="r:r3|family"]').scrollIntoViewIfNeeded(); await p.locator('[data-ovc="r:r3|family"]').click(); await p.waitForTimeout(200);
   await p.locator('textarea[data-ovt="r:r3|family|en"]').fill('Kings kept building!'); await p.waitForTimeout(500);
-  ok('Typing Family words for a field: its own words, on the phone as Family', await R('ovState("r:r3","family")==="over"') && await R('P.vis.aud="family";ui.view="story";renderAll(false);scr.querySelector(\'[data-ref="r:r3"]\').textContent') === 'Kings kept building!');
-  await R('P.vis.aud="explorer";ui.tab="marker";renderAll(false)');
+  ok('Typing Family words for a field: its own words, on the phone as Family', await R('ovState("r:r3","family")==="over"') && await R('P.profile.audience="family";ui.view="story";renderAll(false);scr.querySelector(\'[data-ref="r:r3"]\').textContent') === 'Kings kept building!');
+  await R('P.profile.audience="explorer";ui.tab="marker";renderAll(false)');
   await p.locator('[data-ovback="r:r3|family"]').click(); await p.waitForTimeout(200);
   ok('Back to the default', await R('ovState("r:r3","family")') === 'inherited');
   await R('sampleFn=function(){return Promise.resolve({text:\'{"en":"In 1580 Vasco built a tower.","pt":"Em 1580 o Vasco construiu uma torre."}\'})};ui.sel.ov="r:r3|family";renderEditor()');
   await p.locator('[data-ovai="r:r3|family"]').click(); await p.waitForTimeout(400);
   const fl = await R('var f=ed.querySelector(".ovflag");[ovState("r:r3","family"),f?f.textContent:""]');
   ok('Draft with AI: a draft to review, its new names and numbers flagged', fl[0] === 'draft' && /1580/.test(fl[1]) && /Vasco/.test(fl[1]) && !/In|Em/.test(fl[1]), fl);
-  await p.locator('[data-ovrev="r:r3|family"]').check(); await p.waitForTimeout(200);
+  await p.locator('[data-ovrev="r:r3|family"][data-v="true"]').click(); await p.waitForTimeout(200);
   ok('...Reviewed: it can ship', await R('ovState("r:r3","family")') === 'over');
   await p.locator('[data-ovok="r:r4|expert"]').scrollIntoViewIfNeeded().catch(() => {}); await R('ui.sel.ov="r:r4|expert";renderEditor()'); await p.locator('[data-ovok="r:r4|expert"]').click(); await p.waitForTimeout(200);
   ok('Stale: "Still right" marks it checked against the new default', await R('ovState("r:r4","expert")') === 'over');
   await p.locator('[data-ovh="b:b_quiz|expert"]').click(); await p.waitForTimeout(200);
-  ok('A tap on Hidden shows the block again for that audience', await R('!D.wall.aud.hide.expert["b:b_quiz"]'));
+  ok('A tap on Hidden shows the block again for that audience', await R('!D.app.audiences.expert.hidden["b:b_quiz"]'));
   await R('ui.sel.gstep="g5";renderEditor()'); await p.locator('select[data-glen="g5"]').selectOption('deep');
   ok('Guide script: a step\'s Length', await R('byId(D.tour.guideSteps,"g5").len') === 'deep');
   ok('no page errors', errs.length === 0, errs.slice(0, 3));

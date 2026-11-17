@@ -1,6 +1,6 @@
 """The profile matrix of the app's states (ported from the World Lab's tools/review/state_shots.py).
-usage: python tools/review/state_shots.py <outdir> [states,comma|all] [devices,comma|all] [profiles: all|premium:light:default,playful:dark:larger...]
-One contact sheet per state, <outdir>/sheets/<state>.png: a row per profile (Premium / Playful x light / dark x text default / larger), a column per
+usage: python tools/review/state_shots.py <outdir> [states,comma|all] [devices,comma|all] [profiles: all|explorer:premium:light:m,family:playful:dark:xl...]
+One contact sheet per state, <outdir>/sheets/<state>.png: a row per profile (Family / Explorer / Expert x Premium / Playful x light / dark x text M / XL), a column per
 device (phone and tablet, portrait and landscape); each cell in <outdir>/raw/<state>__<look>_<mode>_<text>__<device>.png."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,6 +15,7 @@ STATES = {
     'card_full': 'goScreen("card",{stop:"full"});',
     'settings': 'goScreen("card",{stop:"half"});openOverlay("settings");',
     'dock_tour': 'goScreen("card",{stop:"half"});renderAll(false);startTour();',
+    'onboarding': 'goScreen("card",{stop:"half"});D.app.onboarding.askAudience="card";P.profile.asked=false;',
 }
 WAIT = {'dock_tour': 2500}
 
@@ -35,7 +36,7 @@ async def shots(p):
                 await pg.wait_for_timeout(WAIT.get(st, 900))
                 row.append(await shot(pg, '%s/raw/%s__%s__%s.png' % (outdir, st, '_'.join(prof), dv)))
             rows.append((' '.join(prof), row))
-        print(st, sheet(st + '  (rows: look / mode / text; columns: ' + ', '.join(devs) + ')', rows, '%s/sheets/%s.png' % (outdir, st)))
+        print(st, sheet(st + '  (rows: audience / look / mode / text; columns: ' + ', '.join(devs) + ')', rows, '%s/sheets/%s.png' % (outdir, st)))
     print('page errors:', errs[:5])
     await b.close()
 

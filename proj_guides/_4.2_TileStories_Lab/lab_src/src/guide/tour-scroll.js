@@ -16,14 +16,14 @@ var TS={tw:null,raf:0,log:null};
 function tsMs(d){return Math.round(Math.max(500,Math.min(1200,450+Math.abs(d)*0.75)))}
 function tsEase(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
 function tourScroll(top,done){var max=Math.max(0,scr.scrollHeight-scr.clientHeight);top=Math.max(0,Math.min(max,top));var from=scr.scrollTop,d=top-from,now=performance.now();
-  if(D.guide.scroll==="quick"){tsStop();scr.scrollTo({top:top,behavior:P.reduce?"auto":"smooth"});if(done)setTimeout(done,P.reduce?0:450);return}
+  if(D.guide.scroll==="quick"){tsStop();scr.scrollTo({top:top,behavior:reduceMotion()?"auto":"smooth"});if(done)setTimeout(done,reduceMotion()?0:450);return}
   if(Math.abs(d)<2){if(!TS.tw){if(done)done();return}}
   var tw=TS.tw;
   /* the same scroll, young, the same way: only its end moves */
-  if(tw&&Math.sign(tw.to-tw.from)===Math.sign(top-tw.from)&&(now-tw.t0)<tw.ms*.4&&!P.reduce){tw.to=top;tw.ms=tsMs(top-tw.from);if(done)tw.done.push(done);G.autoScrollTill=tw.t0+tw.ms+120;tsCue(top>tw.from?"down":"up");return}
+  if(tw&&Math.sign(tw.to-tw.from)===Math.sign(top-tw.from)&&(now-tw.t0)<tw.ms*.4&&!reduceMotion()){tw.to=top;tw.ms=tsMs(top-tw.from);if(done)tw.done.push(done);G.autoScrollTill=tw.t0+tw.ms+120;tsCue(top>tw.from?"down":"up");return}
   tsStop();if(Math.abs(d)<2){if(done)done();return}
   var dir=d>0?"down":"up";emit("tourScroll.start",{dir:dir,dist:Math.abs(d),from:from,to:top});
-  if(P.reduce){G.autoScrollTill=now+420;tsCue(dir);scr.style.transition="opacity .14s";scr.style.opacity="0";
+  if(reduceMotion()){G.autoScrollTill=now+420;tsCue(dir);scr.style.transition="opacity .14s";scr.style.opacity="0";
     TS.tw={from:from,to:top,t0:now,ms:300,done:done?[done]:[],fade:true};
     TS.tw.t=setTimeout(function(){scr.scrollTop=top;scr.style.opacity="";setTimeout(function(){if(TS.tw&&TS.tw.fade){var w=TS.tw;TS.tw=null;scr.style.transition="";tsCueOff();w.done.forEach(function(f){f()})}},160)},140);return}
   TS.tw={from:from,to:top,t0:now,ms:tsMs(d),done:done?[done]:[]};G.autoScrollTill=now+TS.tw.ms+120;tsCue(dir);TS.raf=requestAnimationFrame(tsTick)}
@@ -38,7 +38,7 @@ function tsCue(dir){var c=ph.querySelector(".gscue");if(!c){c=document.createEle
     c.innerHTML='<svg viewBox="0 0 24 14" width="20" height="12"><path d="M3 3l9 8 9-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';ph.appendChild(c)}
   var p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth||1,f=typeof freeHeight==="function"&&G.on?freeHeight():{top:scr.getBoundingClientRect().top,bottom:scr.getBoundingClientRect().bottom},
     top=Math.max(56,(f.top-p.top)/q+60),bot=Math.min(ph.offsetHeight-8,(f.bottom-p.top)/q)-12;
-  c.dataset.dir=dir;c.classList.toggle("up",dir==="up");c.classList.toggle("still",!!P.reduce);c.style.top=Math.round(dir==="down"?bot-26:top)+"px";clearTimeout(c._out);c.classList.remove("out");void c.offsetWidth;c.classList.add("on")}
+  c.dataset.dir=dir;c.classList.toggle("up",dir==="up");c.classList.toggle("still",!!reduceMotion());c.style.top=Math.round(dir==="down"?bot-26:top)+"px";clearTimeout(c._out);c.classList.remove("out");void c.offsetWidth;c.classList.add("on")}
 function tsCueOff(){var c=ph.querySelector(".gscue");if(!c)return;c.classList.remove("on");c.classList.add("out");clearTimeout(c._out);c._out=setTimeout(function(){if(c.classList.contains("out"))c.remove()},320)}
 /* the visitor's own wheel, touch or press on the card stops it where it is */
 ["wheel","touchstart","pointerdown"].forEach(function(ev){scr.addEventListener(ev,function(e){if(e.isTrusted&&TS.tw)tsStop()},{capture:true,passive:true})});

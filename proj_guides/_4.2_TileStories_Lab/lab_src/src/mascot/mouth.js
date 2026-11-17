@@ -9,7 +9,7 @@ function mouthOfBlend(b){var cl=function(v){return Math.max(0,Math.min(1,v))},cl
 function azMouthCurve(o,r,w){AzuGL.set("talk",Math.min(1,o*1.1));Azu3D.mouthTo(o,w,r);var m=ph.querySelector(".mascot");if(!m)return;
   var s=o<.1&&r<.2?"M":r>.4&&o>.06?"O":w>.4&&o<.5?"E":o>.62?"big":o>.28?"A":"chew";if(s!==G.m2d){G.m2d=s;azMouth2d(m,s)}}
 /* a paused line, Mouth = Still, or Reduce Motion (a still Azu): the mouth rests in its mood's shape, whatever the audio's clock says */
-function mouthHeld(a){return a.paused||P.reduce||!D.guide.lips}
+function mouthHeld(a){return a.paused||reduceMotion()||!D.guide.lips}
 function mouthRest(){AzuGL.set("talk",0);Azu3D.mouthTo(0,0,0);var m=ph.querySelector(".mascot");if(m&&G.m2d!=="rest"){G.m2d="rest";azMouth2d(m,restShape(azMood()))}}
 
 /* ----- the player: the curves follow the audio's own clock; the letters' mouth stands down meanwhile ----- */

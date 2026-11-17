@@ -63,8 +63,8 @@ const url = labUrl('#probe');
   await press('azuGlaze', 'manganese'); const l1 = await live();
   ok('The guide\'s Azu wears the glaze: blue before, aubergine after Manganese', l0.blue > 200 && l1.purple > 100 && l1.blue < l0.blue / 4, [l0.blue, l1.purple, l1.blue]);
   // 7. Reduce Motion: still, in the same pose as the preview
-  await R('P.reduce=true'); await W(600); const s1 = await R('ph.querySelector(".mascot .azgl").toDataURL()'); await W(500); const s2 = await R('ph.querySelector(".mascot .azgl").toDataURL()');
-  await R('P.reduce=false');
+  await R('P.profile.motion="reduced"'); await W(600); const s1 = await R('ph.querySelector(".mascot .azgl").toDataURL()'); await W(500); const s2 = await R('ph.querySelector(".mascot .azgl").toDataURL()');
+  await R('P.profile.motion="phone"');
   ok('Reduce Motion: Azu stands still', s1 === s2);
   await press('azuGlaze', 'cobalt');
   ok('no page errors', errs.length === 0, errs.slice(0, 3));

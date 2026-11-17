@@ -48,7 +48,7 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
       /* round 12: Fun › On the tour (it took Moments' place: the water break and the cookie moved in). Its own rhythm (the tour's, never
          Fun's visit cap): one beat per 75 s of narration (every, 60-120), at most 3 a tour (perTour; Short 2, Deep 5), the opening and the
          finale included; who gets it (auds: Family, Explorer, Expert). Liveliness is Azu › Liveliness (Calm: only the items Calm too) */
-      {id:"ontour",name:"On the tour",mode:"all",on:true,weight:1,cap:0,gap:0,tour:true,life:"azu",every:75,perTour:3,perShort:2,perDeep:5,auds:{family:true,explorer:true,expert:true},items:["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"]},
+      {id:"ontour",name:"On the tour",mode:"all",on:true,weight:1,cap:0,gap:0,tour:true,life:"azu",every:75,perTour:3,perQuick:2,perDeep:5,auds:{family:true,explorer:true,expert:true},items:["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"]},
       {id:"play",name:"Play",mode:"all",on:true,weight:1,cap:0,gap:0,items:["joke","ptjoke","hunt","season"]}]}],
   items:{
     /* Opening message: the visit's first words, beside Azu at the ✦; Essential (skips the breathing room and the limits); once a visit */
@@ -125,7 +125,7 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
     wk_block:{id:"wk_block",label:"A block and its page",on:true,kind:"app",group:"howto",form:"walk",says:"how_block",ref:"b:b_story",sel:null},
     /* ----- round 8, App › First pages (_3.8 section 6): the app's first run, in order, form Page (a title, a line, up to 2 buttons, and Skip),
        under 30 s. Hello (Azu forms from a tile and waves; the language as a chip; Let's go, Show me how it works); Who's exploring (the
-       audiences' own screen, reused: only when Detail Card › 6 · Audiences › Where to ask = At the app's start); The camera (asked when
+       audiences' own screen, reused: only when App › Profiles › Who's exploring › Where to ask = At the app's start); The camera (asked when
        needed: its line, Allow the camera, then the phone's own request; refused: how to allow it, Open Settings, Try again: never the wall
        without the camera); Straight to the wall (no screen: the Opening message says its short line, then Tap a marker as the start's).
        Skip on any page skips the rest of the intro (the camera's own request still comes). Later launches: no pages, Welcome back ----- */
@@ -268,7 +268,7 @@ function gdForceWords(v,unit,room){var t=gdTalk(),f=room?t.room:t.limits,n=room?
    - Expert: Quiet (the room ×2, the limits ×0.4), App at 40 / 20 / 10 (an expert learns fast), Content at 55 / 70 / 70, its gap 45 s;
    - Quiet and Chatty: First visit with Talkativeness Quiet or Chatty.
    Remember across visits is On in every preset (Off is for a kiosk or a demo: set by hand, which makes it Custom). The audiences choose
-   one (Detail Card › 6 · Audiences › Looks per audience › Guidance preset). Unity: GuidancePreset assets (ScriptableObjects) ----- */
+   one (App › Profiles › Audience › Guidance preset). Unity: GuidancePreset assets (ScriptableObjects) ----- */
 var GD_PRESET_IDS=[["first","First visit"],["returning","Returning"],["family","Family"],["expert","Expert"],["quiet","Quiet"],["chatty","Chatty"]];
 /* the values a preset writes, read from a settings object (D.guidance, or a copy) */
 function gdPresetOf(g){g=g||D.guidance;var k={},m={};g.kinds.forEach(function(x){k[x.id]={cap:+x.cap,gap:+x.gap}});Object.keys(g.mix||{}).forEach(function(x){m[x]=g.mix[x].map(Number)});
@@ -328,7 +328,7 @@ function gdGroupById(id){var g=null;D.guidance.kinds.forEach(function(k){k.group
    point's tour; {button}: the ✦, or the word when the guide's button shows Azu's face or the word) */
 /* round 7: the key of the line it says: a seasonal line, the one whose window holds today; a point's joke, its own in turn (none: no line);
    with pick "least" (A joke), the variant this visitor has seen least (ties: the first) */
-function gdLineKey(it,returning,slots){slots=slots||{};var a=slots.aud!==undefined?slots.aud:typeof aud==="function"?aud():"",ak=it.saysAud&&it.saysAud[a];
+function gdLineKey(it,returning,slots){slots=slots||{};var a=slots.aud!==undefined?slots.aud:audienceNow(),ak=it.saysAud&&it.saysAud[a];
   if(it.seasons){var sv=gdSeasonOf(it,slots.today||gdTodayMD());return sv?sv.says:""}
   if(it.ptJokes){var js=slots.jokes||it.jokes||gdPtJokes(it.point);return js.length?js[(+slots.n||0)%js.length]:""}
   /* round 8: right after the first pages the visit's first words are Straight to the wall's short line (slots.pagesLine: the page's Says) */
@@ -512,10 +512,10 @@ function gdPagesRule(ids){var k=ids.map(function(id){return(D.guidance.items[id]
 function gdPageWordsOf(it){return[it.title,it.says].concat((it.buttons||[]).map(function(b){return b.word})).filter(function(k){return k&&D.words.tx[k]}).map(function(k){return TXT(k)}).join(" ")}
 function gdPageSecs(it){if(it.page==="wall")return 0;if(it.page==="aud")return 5;var n=gdPageWordsOf(it).split(/\s+/).filter(Boolean).length;return Math.round((n/4+1.5+(it.page==="camera"?3:0))*10)/10}
 /* the screens of a first run now (its On pages, Who's exploring only when asked here; the camera, as on a new install), the wall aside */
-function gdPagesPlan(){var g=gdGroupById("pages");if(!g||g.on===false)return[];return gdPageDefs().filter(function(it){return it.on&&it.page!=="wall"&&(it.page!=="aud"||D.wall.aud.where==="start")})}
+function gdPagesPlan(){var g=gdGroupById("pages");if(!g||g.on===false)return[];return gdPageDefs().filter(function(it){return it.on&&it.page!=="wall"&&(it.page!=="aud"||D.app.onboarding.askAudience==="start")})}
 function gdPagesSecs(list){return Math.round((list||gdPageDefs().filter(function(x){return x.on})).reduce(function(a,x){return a+gdPageSecs(x)},0))}
 /* when a page is in the run, in words */
-function gdPageWhen(it){return it.page==="hello"?"first":it.page==="aud"?"only when Detail Card › 6 · Audiences › Where to ask is At the app's start (now: "+gdNameOf(AUD_WHERE,D.wall.aud.where)+")":
+function gdPageWhen(it){return it.page==="hello"?"first":it.page==="aud"?"only when App › Profiles › Who's exploring › Where to ask is At the app's start (now: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+")":
   it.page==="camera"?"only while the camera is not yet allowed (the phone's own permission)":it.page==="wall"?"last: the run ends on the wall":"in its place in the order"}
 function gdPageLook(it){if(it.page==="aud")return"The first card's own screen, reused (Family, Explorer, Expert; its Skip = Explorer): it sets the audience, and with it the guidance preset";
   if(it.page==="wall")return"No screen: the Opening message says this short line on the wall, then Tap a marker comes as The start's";
@@ -574,7 +574,7 @@ function gdTryReadBack(it){var g=gdGroupOf(it);return it.label+" · App › "+(g
    visitor answers by (Nothing / Chips / Slider / Tap / Tap or say), Waits (3-12 s: then it carries on by itself; the quiz has no timer),
    Needs (what the point must hold: quiz questions, a year; a named warning when it lacks them), Pairs with (a promise and its payoff are
    one), Scores, Calm too (allowed when Azu › Liveliness is Calm), Audiences (Family / Explorer / Expert), Tour length (Every length
-   / Not on Short / Deep only), a game (its 4 s Not now chip; two Not nows end games for the visit), a button path (a screen reader may
+   / Not on Quick / Deep only), a game (its 4 s Not now chip; two Not nows end games for the visit), a button path (a screen reader may
    get it). The quiz's questions and the guesses are per step, in Specific Marker › Guide script (D.tour.tourQ, D.tour.tourGuess: words EN / PT,
    Draft with AI, a Reviewed tick per language); unreviewed ones never play. Unity: GuidanceItem's beat fields (GuidanceCatalog); the
    questions a QuizQuestion list on each GuideStep (CardStrings keys), the Reviewed flags beside them ----- */
@@ -584,7 +584,7 @@ var GD_ANSWERS=[["nothing","Nothing"],["chips","Chips"],["slider","Slider"],["ta
 /* the answers a beat may offer (the quiz: tap always, voice an extra; a guess: its slider) */
 var GD_ANSWERS_OF={promise:["chips","nothing"],finale:["tap","tapsay"],guess:["slider"],breather:["chips","nothing"],word:["tapazu"],find:["aim"]};
 var GD_NEEDS={"":"nothing of the point's",quiz:"its reviewed quiz questions (Specific Marker › Guide script)",year:"a step with a reviewed guess (Specific Marker › Guide script)",word:"a reviewed word in each language (Specific Marker › Guide script › Don't say it!)",wall:"a wall point to find, on the wall of the card's point (The point, below)"};
-var GD_TOURLEN=[["every","Every length"],["notshort","Not on Short"],["deep","Deep only"]];
+var GD_TOURLEN=[["every","Every time"],["notquick","Not on Quick"],["deep","Deep only"]];
 var GD_AUDS=[["family","Family"],["explorer","Explorer"],["expert","Expert"]];
 var GD_EXPERT=[["optin","An opt-in question"],["same","As the others"]];
 var GD_BEAT_KIND={promise:"the quiz's promise",finale:"the quiz",guess:"a guess",breather:"a breather",word:"a forbidden-word game",find:"a find on the wall"};

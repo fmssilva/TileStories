@@ -22,7 +22,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('gdSpotOk=function(){return true};gdUndoDel=function(){return false}'); console.log('MUTATION: the Spotlight offered on any item, and Delete with no Undo'); }
   await R('window.__g0=JSON.stringify(D.guidance);window.__tx0=JSON.stringify(D.words.tx)');
-  const base = 'D.guidance=JSON.parse(window.__g0);D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;P.reduce=false;P.vis.mode="phone";P.lang="en";LAB.rowDemo=false;LAB.gdSR=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;gdChip(null);';
+  const base = 'D.guidance=JSON.parse(window.__g0);D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.lang="en";LAB.rowDemo=false;LAB.gdSR=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;gdChip(null);';
   const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;gdAdvance(250);' + (extra || '')); await W(120); };
   const show = (id, o) => `gdStart(gdItemNow("${id}"),"test",${o || '{pull:true,ms:60000}'});`;
   // round 14: an item's groups are folded: an item opened here shows its groups open too (each by its id, as the author opens them)
@@ -110,7 +110,7 @@ const url = labUrl('#probe');
     const word = await R('(ph.querySelector("#ph [data-gdcta]")||{}).textContent||""');
     await p.locator('#ph [data-gdcta]').click(); await W(450);
     btn[a] = [word, await R('[!!G.gd.cur,gdVisitOf(P.gdVisitor,"askview").how,!!ph.querySelector(".gdfinger"),G.on,ui.stop,!!overlayOn("ask")]')];
-    await R('if(G.on)stopTour();setOverlay("ask",false');
+    await R('if(G.on)stopTour();setOverlay("ask",false)');
   }
   ok('Button Show me: the chip reads “Show me›”); a tap ends the tip (acted) and the ghost finger shows the gesture on the ✦', /^Show me/.test(btn.show[0]) && !btn.show[1][0] && btn.show[1][1] === 'acted' && btn.show[1][2], btn.show);
   ok('Button Start the tour: the tour starts (acted)', /^Start the tour/.test(btn.tour[0]) && btn.tour[1][1] === 'acted' && btn.tour[1][3], btn.tour);
@@ -122,12 +122,12 @@ const url = labUrl('#probe');
 
   lap('before 6');
   // ---------- 6. Reduce Motion: no hop, a still glint, a still ring, the finger still at its end; the words stay ----------
-  await fresh('P.reduce=true;renderPhone(false);var it=D.guidance.items.tapmarker;it.focus="glint";it.gesture=true;it.goes="walk";' + show('tapmarker')); await W(300);
+  await fresh('P.profile.motion="reduced";renderPhone(false);var it=D.guidance.items.tapmarker;it.focus="glint";it.gesture=true;it.goes="walk";' + show('tapmarker')); await W(300);
   const rm = await R('var az=ph.querySelector(".azfab"),g=ph.querySelector(".gdglint"),f=ph.querySelector(".gdfinger"),b=ph.querySelector(".gdbub");[az.getAnimations().length,/px/.test(az.style.translate),g.classList.contains("still"),g.getAnimations().length+g.querySelector("i").getAnimations().length,f.classList.contains("still"),f.getAnimations().length,f.dataset.endx!=null,b.classList.contains("gd-in"),b.textContent]');
-  await fresh('P.reduce=true;renderPhone(false);' + show('tapmarker')); await W(200);
+  await fresh('P.profile.motion="reduced";renderPhone(false);' + show('tapmarker')); await W(200);
   const rr = await R('var r=ph.querySelector(".gdring");[!!r,r&&r.classList.contains("gd-pulse")]');
   ok('Reduce Motion: no walk or hop (Azu is there), the glint a still highlight, the ghost finger still at its end, the ring still, the words stay', rm[0] === 0 && rm[1] && rm[2] && rm[3] === 0 && rm[4] && rm[5] === 0 && rm[6] && !rm[7] && rm[8] === 'Tap here.' && rr[0] && !rr[1], [rm, rr]);
-  await R('P.reduce=false;renderPhone(false)');
+  await R('P.profile.motion="phone";renderPhone(false)');
 
   lap('before 7');
   // ---------- 7. Tips stay until tapped ----------

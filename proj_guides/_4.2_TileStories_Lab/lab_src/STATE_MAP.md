@@ -6,9 +6,11 @@ This is the code of this prototype, not the Unity project. The Lab's state lives
   Each part names its home in Unity, so the Lab's data has the shape of Unity's data:
   `D.guide` and `D.agent` (a new guide-config asset), `D.tour` (the tour per marker), `D.guidance` (the guidance catalogue),
   `D.card` and `D.blocks` (the wall's `config.json`, `card_settings`), `D.poi` (the open point's `POIData` / `POICardData`),
-  `D.wall` (`WallConfigData`), `D.words` (`CardStrings.asset`).
-- **`P`: the visitor's profile and choices.** Settings, the onboarding and the tour's own buttons write it; Forget clears the
-  visitor's Settings. It never writes `D`. Where the visitor's choice and the author's default name the same thing, the visitor's
+  `D.wall` (`WallConfigData`), `D.words` (`CardStrings.asset`), `D.app` (the wall's `config.json` app settings: the audiences, the
+  times, the onboarding; `core/profile.js`).
+- **`P`: the visitor's profile and choices.** `P.profile` is the one profile model (`core/profile.js`: who is visiting, the time, the
+  look, the mode, the text size, motion); the profile bar, Settings and Who's exploring write its same fields (`setProfile`), and
+  Forget clears it. Settings, the onboarding and the tour's own buttons write the rest. It never writes `D`. Where the visitor's choice and the author's default name the same thing, the visitor's
   sits in `P` over the author's in `D` (`P.guide` over `D.guide`, read through `guideSetting(k)`).
 - **`ui`: what is happening now.** The phone's view and stop, the dock's height, the Editor's tab, selection and foldouts, timers.
 - **`LAB`: the Lab's own tools,** never ported (`PROTOTYPE_STRUCTURE.md`, "Lab-only"): Preview & Test, the preview bar, the
@@ -53,7 +55,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `ctl` | the card controls: the Navigation Bar, jump, Open Row, breadcrumb, Previous / Next, Locate, sticky action, contents, terms, viewer, player | `D.card.ctl` | config.json card_settings.components (CardComponentSettings) and .locate (CardLocateSettings) | card/controls, card/sections |
 | `blockDefs` | each block kind's defaults (entrance, tap, open row, page, chrome, options) | `D.card.blockDefs` | config.json card_settings: the Block Library (guess) | card/blocks |
 | `states` | Loading & states: the look of each state, the loader delay | `D.card.states` | config.json card_settings (CardConfigData.CardSettings) (guess) | card/states |
-| `motionLevel` | the card's motion level (follow / reduced): now the theme's motion knob | `D.wall.theme.motion` | ThemeAsset knob `motion` (proposed) picked in the wall's config.json (guess) | editor/app-tab |
+| `motionLevel` | the card's motion level (follow / reduced): the theme's motion knob (App › Depth and motion) | `D.wall.theme.motion` | ThemeAsset knob `motion` (proposed) picked in the wall's config.json (guess) | editor/app-tab |
 | `hints` | the card's cues group On (The card (cues)) | `D.card.hints` | config.json card_settings (CardConfigData.CardSettings) (guess) | card/hints |
 | `fb` | haptics and sounds: on, strength, volume, per event | `D.card.fb` | config.json card_settings (CardConfigData.CardSettings) (guess) | phone/feedback (Settings' Feedback writes P.vis.feedback only) |
 | `lensCfg` | the See it as chips: on, on the story page, shown from | `D.card.lensCfg` | config.json card_settings (CardConfigData.CardSettings) (guess) | audiences/lenses |
@@ -77,16 +79,21 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `terms` | the terms: glossary words and synonym groups (WallConfigData.synonym_groups) | `D.wall.terms` | config.json WallConfigData (guess) | card/terms, editor/texts |
 | `lenses` | the point's topics (lenses) | `D.wall.lenses` | config.json WallConfigData (guess) | audiences/lenses |
 | `tags` | each block's, row's and step's topics | `D.wall.tags` | config.json WallConfigData (guess) | audiences/lenses |
-| `aud` | the audiences: where Who is exploring is asked, its looks, the parts each hides (seen: the visitor answered; P1b) | `D.wall.aud` | config.json WallConfigData (guess) | audiences/audiences, guidance/scenes, guidance/service, mascot/size |
+| `aud` | the audiences: gone, split by kind (below) | -- | -- | -- |
+| `aud.looks`, `aud.hide` | each audience's definition: its look, time, roundness, density, ornaments, the mascot's liveliness and character, its Guidance preset, its hidden blocks (named options it picks: define, assign, place) | `D.app.audiences.<family\|explorer\|expert>` | config.json app settings: AudienceSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Audience), audiences/audiences (Specific Marker › 4 · Audiences: the hidden blocks), mascot/size (Character) |
+| `aud.where` | where Who's exploring is asked: at the app's start, on the first card, never | `D.app.onboarding.askAudience` | `AudienceSettings.whereToAsk` (guess) | core/profile, audiences/audiences (App › Profiles › Who's exploring) |
+| `aud.seen` | the visitor answered Who's exploring (or skipped it) | `P.profile.asked` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | audiences/audiences, guidance/service |
+| (new) times | each time's definition: about how long, a short tour (the steps Not on Quick left out), a deep dive (Deep only steps, Tell me more's deep parts) | `D.app.times.<quick\|classic\|deep>` | config.json app settings: TimeSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Time) |
 | `tx` | the texts: every visitor word, EN / PT | `D.words.tx` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) | card/languages, core/words, guidance/editor, guide/autotour, guide/mascot-profile |
 | `texts` | the Card Texts table (Shared Content) | `D.words.texts` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `glossary` | the Glossary table (Shared Content) | `D.words.glossary` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `ov` | the texts written per audience (one entry per field and audience) | `D.words.ov` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | audiences/audiences |
-| `vis` | the visitor's Settings: language, mode, motion, text size, feedback; audience, length, speed, music | `P.vis` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | audiences/audiences, card/controls, guidance/editor, guidance/scenes, guidance/service, guide/controls, guide/tour, guide/voice-script, guide/voice-test, phone/redraw, phone/settings, world/guide-button |
+| `vis` | the visitor's Settings: split. The profile's part moved to `P.profile` (below); left: haptics and sounds (`feedback`), the guide's speed, music and its volume (P2's guide group) | `P.vis` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, guide/controls, guide/tour, guide/voice, phone/feedback, phone/settings, world/guide-button |
+| `vis.aud`, `vis.len`, `vis.mode`, `vis.text`, `vis.motion` | the visitor's profile: the audience, the time (empty: the audience's own; Expert forces Deep), the look (auto: the audience's), the mode (phone: the wall's Default Mode), the text size (phone / S / M / L / XL), Reduce Motion (phone / reduced); `asked` (Who's exploring answered) | `P.profile.{audience, time, look, mode, text, motion, asked}` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | core/profile (setProfile, profileForget), editor/kit (the profile bar), phone/settings, audiences/audiences (Who's exploring), guidance/scenes (the scenes' own visitors) |
 | `gdVisitor` | the guidance's memory of the visitor: this visit, every visit, what was used and seen, the prefs | `P.gdVisitor` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | guidance/editor, guidance/scenes, guidance/service |
 | `lang` | the language shown (Settings; the preview language) | `P.lang` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, card/demo-card, core/state, editor/card-tab, editor/selftest-texts, editor/texts, guidance/editor, guidance/present, guidance/scenes, guide/voice-script, guide/voice-test, phone/shell |
-| `reduce` | Reduce motion, as resolved (Settings, the preview bar, the wall's motion level) | `P.reduce` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, card/demo-card, core/state, guidance/scenes, phone/sheet |
-| `dark` | dark mode, as resolved: gone, computed by `themeMode()` (the visitor's `P.vis.mode` › the wall's `D.wall.theme.mode` › `D.theme.defaultMode`), never stored | -- | `ThemeModeRule.Shown` | -- |
+| `reduce` | Reduce Motion, as resolved: gone, computed by `reduceMotion()` (`core/profile.js`: the visitor's Reduced, the phone's setting, or the wall's motion level Reduced for everyone), never stored | -- | the visitor's profile + the OS setting (guess) | -- |
+| `dark` | dark mode, as resolved: gone, computed by `themeMode()` (`profileResolve`: the visitor's `P.profile.mode` › the wall's `D.wall.theme.mode` › `D.theme.defaultMode`), never stored | -- | `ThemeModeRule.Shown` | -- |
 | (new) `theme` | the theme: Unity's ThemeAsset as data (`key`, `defaultMode`, `shared`, `modes`, `knobs`, `type`; proposed tokens and options flagged `proposed: true`) | `D.theme` | `Theme.default.asset` (`ThemeAsset`; the additions for the ThemeAsset: THEME_MAP.md §1.2) | core/theme (the Editor's free colours: editor/app-tab, developer-only) |
 | (new) the wall's theme picks | the wall's Default Mode (light / follow / dark) and its option of each knob (look, accent, roundness, density, glass, motion) | `D.wall.theme` | config.json, the wall's theme picks (WallConfigData; guess) | editor/app-tab |
 | `guideCfg.pSkin` | the panels' look (Follows the theme / Light / Aurora / Dark): its light / dark choice gone, the mode decides | `D.guide.darkPanels` (aurora / dark: the panels in dark mode) | guide-config asset (GuideConfig) | guide/panel-look |
@@ -125,7 +132,6 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `beforeDemo` | the view before the demo card | `ui.beforeDemo` | -- (runtime) | phone/redraw |
 | `termOpen` | the term whose page is open | `ui.termOpen` | -- (runtime) | card/terms, core/boot, editor/texts |
 | `guideMuteOnce` | the voice muted for one retry | `ui.guideMuteOnce` | -- (runtime) | guide/person |
-| `audApplied` | the audience last applied | `ui.audApplied` | -- (runtime) | audiences/audiences |
 | `audGd` | the audience's guidance preset last applied | `ui.audGd` | -- (runtime) | audiences/audiences |
 | `audCharApplied` | the audience's character last applied | `ui.audCharApplied` | -- (runtime) | mascot/size |
 | `ovT` | the per-audience text redraw timer | `ui.ovT` | -- (runtime) | audiences/audiences |
@@ -186,12 +192,12 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 - **The Block Library.** `D.blocks` (motions, interactions, effects, element styles, patterns) and `D.card.blockDefs`: the card
   settings' Block Library exists in Unity, but the motions and effects have no home there yet.
 - **`D.card`'s smaller parts** (`states`, `motionLevel`, `hints`, `fb`, `lensCfg`) are taken as `card_settings` fields.
-- **`D.wall`'s audiences, lenses, tags, camera settings and terms** are taken as `WallConfigData` fields. P1b's profile model
-  decides the audiences; `D.wall.aud.seen` (the visitor answered Who's exploring) stays with them until then.
+- **`D.wall`'s lenses, tags, camera settings and terms** are taken as `WallConfigData` fields. The audiences, the times and the
+  onboarding are `D.app` (the wall's app settings: AudienceSettings, TimeSettings; names are proposals).
+- **The audience's Guidance preset** is still written into `D.guidance` when the audience changes (`audience.set`, guidance/service.js):
+  a visitor's choice reaching D. P2 makes it a read of `D.app.audiences.<a>.guidancePreset`.
 - **`D.tour.guideSteps`** is the open point's tour as the Guide script edits it; a playing tour swaps in a filtered copy (the
   audience, How does this work) and the saved place inserts its recap step into it. P2 separates the tour that plays (`ui`) from
   the script (`D`).
 - **`D.wall.theme`** (the wall's theme picks) is taken as a config.json field of the wall; the ThemeAsset keeps its own `defaultMode`
   (ThemeModeRule's third layer).
-- **`D.guide.life`** is also written when the audience changes (`audiences/audiences.js`: the audience's look sets the mascot's
-  liveliness). P1b's profile model replaces that write.

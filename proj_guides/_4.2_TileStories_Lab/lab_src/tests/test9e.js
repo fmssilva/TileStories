@@ -24,7 +24,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('var __gc=gdCheck;gdCheck=function(it,items,v,ctx,now){var e=gdEverOf(v,it.id);if(e.done){var v2=JSON.parse(JSON.stringify(v));v2.ever.items[it.id].done=false;return __gc(it,items,v2,ctx,now)}return __gc(it,items,v,ctx,now)}'); console.log('MUTATION: the scheduler ignores Done when (a card opened no longer retires Tap a marker)'); }
   // the set-up: the Ribeira wall, a first visit, the clock moved by hand (deterministic), the remarks and the ✦ hint resting
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;P.reduce=false;P.vis.mode="phone";P.lang="en";LAB.rowDemo=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;D.guidance.on=true;D.guidance.breathing=15;G.gd.demo=false;gdChip(null);';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.lang="en";LAB.rowDemo=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;D.guidance.on=true;D.guidance.breathing=15;G.gd.demo=false;gdChip(null);';
   const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250)'); await W(150); };
   const cur = () => R('G.gd.cur?[G.gd.cur.item.id,Math.round(G.gd.cur.at),G.gd.cur.text]:null');
   const adv = async ms => { await R('gdAdvance(' + ms + ')'); };
@@ -83,11 +83,11 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   const look = 'var b=ph.querySelector(".gdbub"),bt=b.querySelector("button"),cs=getComputedStyle(bt),lh=parseFloat(cs.lineHeight),lines=Math.round((bt.offsetHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/lh),B=gdPR(b),g=ph.querySelector(".gbtn"),G1=g?gdPR(g):null,nb=document.getElementById("navbar"),N=nb&&gdSeen(nb)?gdPR(nb):null;' +
     '[lines,cr(px(cs.color),px(getComputedStyle(b).backgroundColor)),gdOverWords(),G1?gdOver(B,G1):0,N?gdOver(B,N):0,Math.round(bt.offsetHeight),b.dataset.tail]';
   for (const dark of [false, true]) {
-    await R(`P.vis.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true)`); await W(200);
+    await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true)`); await W(200);
     const l = await R(CR + look);
     ok(`...its look, ${dark ? 'dark' : 'light'}: at most 2 lines, the words at 7:1 or more, 0 px over words, not under the ✦ or the bar, 44 px to tap, its tail to Azu`, l[0] <= 2 && l[1] >= 7 && l[2] === 0 && l[3] === 0 && l[4] === 0 && l[5] >= 44 && l[6] === 'down', l);
   }
-  await R('P.vis.mode="phone";P.lang="pt";renderAll(true)'); await W(200);
+  await R('P.profile.mode="phone";P.lang="pt";renderAll(true)'); await W(200);
   const lpt = await R(CR + look);
   ok('...in Portuguese too: at most 2 lines', lpt[0] <= 2 && lpt[2] === 0, lpt);
   await R('P.lang="en";renderAll(true)');
@@ -167,11 +167,11 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   await R('D.guide.gbtn="both";D.guide.mascot=true;fabLayer()');
 
   // ---------- 8. Reduce Motion: no hop, a still ring, the words stay ----------
-  await fresh('P.reduce=true;D.guidance.breathing=5;renderPhone(false);');
+  await fresh('P.profile.motion="reduced";D.guidance.breathing=5;renderPhone(false);');
   await runTill('tapmarker', 30000);
   const rm = await R('var az=ph.querySelector(".azfab"),rg=ph.querySelector(".gdring"),b=ph.querySelector(".gdbub");[az.getAnimations().length,az.style.translate,rg.classList.contains("gd-pulse"),getComputedStyle(rg).animationName,b.classList.contains("gd-in"),b.textContent]');
   ok('Reduce Motion: Azu is beside the marker at once (no hop), the ring is still, the bubble has no motion, its words stay', rm[0] === 0 && /px/.test(rm[1]) && !rm[2] && rm[3] === 'none' && !rm[4] && rm[5] === 'Tap here.', rm);
-  await R('P.reduce=false;renderPhone(false)');
+  await R('P.profile.motion="phone";renderPhone(false)');
 
   // ---------- 9. the wall's pill is gone; Global Scene links to the guidance ----------
   await R('gdStop("test");ui.view="card";ui.stop="closed";renderPhone(false)');
@@ -213,7 +213,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');
-  const dc = await R('[!ed.querySelector(\'[data-fo^="s7"]\'),(ed.querySelector(\'[data-fo="s8"] > summary\')||{}).textContent.indexOf("6 · Audiences")===0]');
+  const dc = await R('[!ed.querySelector(\'[data-fo^="s7"]\'),(ed.querySelector(\'[data-fo="s8"] > summary\')||{}).textContent.indexOf("6 · See it as")===0]');
   ok('...the Detail Card has none of them, and 6 · Audiences stays there', dc[0] && dc[1], dc);
   // a Guide word's owner opens in the Guide tab (Languages & Terms' links)
   await R('goOwner("s7dock")'); const ow = await R('[ui.tab,!!ed.querySelector(\'[data-fo="s7dock"]\')&&ed.querySelector(\'[data-fo="s7dock"]\').open,ed.querySelector(\'[data-fo="gt1"]\').open]');

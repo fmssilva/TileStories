@@ -27,7 +27,7 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
   ok('Editor: 1 · The mascot › Manner says how the mouth moves', /Azure's facial curves: 60 frames a second/.test(await R('(rowEl(ed,"gt:manner","How it moves")||{}).textContent||""')));
   // 1. a recorded Azure line: its curves, on the audio's clock, on the tile of light
   await setup('light', 'azure-sonia-raquel');
-  ok('The recorded Azure set carries the mouth\'s curves for every line', await R('(function(){var s=voiceSets().filter(function(x){return x.id==="azure-sonia-raquel"})[0];var f=Object.keys(s.files).map(function(k){return s.files[k]});return f.length>50&&f.every(function(x){return x.mouth&&x.mouth.length>=90})})()'));
+  ok('The recorded Azure set carries the mouth\'s curves for every line', await R('(function(){var s=voiceSets().filter(function(x){return x.id==="azure-sonia-raquel"})[0];var f=Object.keys(s.files).map(function(k){return s.files[k]});return f.length>50&&f.every(function(x){return x.mouth&&x.mouth.length>=((x.words||[]).length>=3?90:30)})})()'));  // a one-word "Yes!" is short
   const r1 = await watch('window.__end=0;G.answer="";say(guideLines("pt")[4].text,function(k){G.hl.k=k},function(){window.__end=1})', 20000);
   ok('A recorded Azure line: the mouth follows its curves (the tile of light opens to many heights)', r1.kinds.indexOf('curves') >= 0 && r1.talks >= 10 && r1.ended, r1);
   ok('...on the audio\'s own clock (the opening matches the curve at the audio\'s time, most frames)', r1.n > 10 && r1.near / r1.n > .8, [r1.near, r1.n]);
@@ -44,11 +44,14 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
   await R('window.LABKEYS={eleven:"k",elevenPT:"v",elevenEN:"v"};D.agent.liveVoice="eleven"');
   const r3 = await watch('window.__end=0;G.answer=' + JSON.stringify(TEXT) + ';say(G.answer,function(k){G.hl.k=k},function(){window.__end=1})', 20000);
   ok('A live ElevenLabs answer: the sound\'s loudness opens the mouth (many heights)', r3.kinds.indexOf('loudness') >= 0 && r3.talks >= 6 && r3.ended, r3);
-  // 4. a recorded set without curves, from a file: the page cannot read its sound, so the letters move the mouth again
+  // 4. a recorded set without curves: over the local server its sound is read (loudness); from a file the letters move the mouth
   const eleven = await R('(voiceSets().filter(function(x){return /^eleven/.test(x.id)})[0]||{}).id');
   await setup('tile', eleven);
   const r4 = await watch('window.__end=0;G.answer="";say(guideLines("pt")[4].text,function(k){G.hl.k=k;markWord(k)},function(){window.__end=1})', 20000);
-  ok('A recorded ElevenLabs line opened from a file: the loudness gives way to the letters, and the mouth still moves', r4.kinds.indexOf('letters') >= 0 && r4.shapes2d >= 3 && r4.ended, r4);
+  // the Lab is served (tools/serve.py): the page reads the recording's sound, so its loudness moves the mouth; opened from a file it
+  // cannot, and the letters take over
+  const served = await R('location.protocol!=="file:"');
+  ok('A recorded ElevenLabs line without curves: the mouth moves from its sound (served: its loudness; from a file: the letters)', r4.kinds.indexOf(served ? 'loudness' : 'letters') >= 0 && r4.shapes2d >= 3 && r4.ended, Object.assign({ served }, r4));
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close();

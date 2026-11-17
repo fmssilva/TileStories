@@ -26,7 +26,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   const drag = async (sel, dy) => { const r = await box(sel); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2 + dy, { steps: 6 }); await p.mouse.up(); };
   const size = async sel => { const r = await box(sel); return r ? [Math.round(r.width), Math.round(r.height)] : [0, 0]; };
   // the device voice, muted: its words go on by time (one every ~350 ms), the same on every run
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;P.introSeen=true;P.reduce=false;P.vis.mode="phone";D.guide.voice="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.swipeCompact=true;D.guide.stopUndo="toast";D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=true;D.guide.azuTap="play";D.guide.life="lively";D.poi.solemn=false;D.guide.captions=true;G.resumeAt=null;hideStopUi();LAB.wall="ribeira";setOverlay("ask",false);setOverlay("settings",false);';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.guide.voice="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.swipeCompact=true;D.guide.stopUndo="toast";D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=true;D.guide.azuTap="play";D.guide.life="lively";D.poi.solemn=false;D.guide.captions=true;G.resumeAt=null;hideStopUi();LAB.wall="ribeira";setOverlay("ask",false);setOverlay("settings",false);';
   const tourAt = async (id, h) => { await R(base + `if(G.on)stopTour();ui.view="card";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="${h || 'mini'}";renderGuide()`); await W(500); };
   const past = async () => { await R(base + 'if(G.on)stopTour();setOverlay("menu",false);ui.view="card";ui.stop="full";renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); };
 
@@ -59,15 +59,15 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   // ---------- each row's demo (the Guide tab, 6 · Audiences) ----------
   await R(base + 'ui.tab="guide";ui.level=9;ui.op={};ui.view="card";ui.stop="full";renderAll(false)');
   const rowKeys = sel => R('var o=[];ed.querySelectorAll(\'' + sel + '\').forEach(function(r){var k=rowKey(r);if(k&&o.indexOf(k)<0)o.push(k)});o');
-  const keysG = await rowKeys('.row'); await R('ui.tab="card";renderEditor()'); const keysA = await rowKeys('[data-fo="s8"] .row'), keys = keysG.concat(keysA);
-  const nod = await R('ui.tab="guide";renderEditor();var a=rowsWithoutDemo(guideSecIds());ui.tab="card";renderEditor();a.concat(rowsWithoutDemo(["s8"])).map(function(r){return r.key})');
-  if (!HALF2) ok(`Every row of the Guide tab and 6 · Audiences declares its demo (${keys.length} rows)`, keys.length >= 70 && nod.length === 0, nod);
+  const keysG = await rowKeys('.row'); await R('ui.tab="app";ui.level=9;ui.op={};renderEditor()'); const keysA = await rowKeys('[data-fo="ap:prof"] .row'), keys = keysG.concat(keysA);
+  const nod = await R('ui.tab="guide";renderEditor();var a=rowsWithoutDemo(guideSecIds());ui.tab="app";ui.level=9;renderEditor();a.concat(rowsWithoutDemo(["ap:prof"])).map(function(r){return r.key})');
+  if (!HALF2) ok(`Every row of the Guide tab and App › Profiles declares its demo (${keys.length} rows)`, keys.length >= 70 && nod.length === 0, nod);
   // pressed here: every row but 4 · Guidance's, which test9e presses one by one (every row of that section) and test9f again for its new ones
   // round 17b: test9db presses the first half (and the controls' three keys its last check reads), test9dc the rest
   const pressAll = keys.filter(k => !/^D\.guidance\./.test(k)), mid = Math.ceil(pressAll.length / 2), CTL = ['D.guide.miniCtl', 'D.guide.stopUndo', 'D.guide.gbtn', 'D.guide.azuTap'];
   const shown = [], missing = [], pressKeys = HALF2 ? pressAll.slice(mid).filter(k => CTL.indexOf(k) < 0) : pressAll.slice(0, mid).concat(pressAll.slice(mid).filter(k => CTL.indexOf(k) >= 0));
   for (const k of pressKeys) {
-    await R(`ui.tab="${keysG.indexOf(k) >= 0 ? 'guide' : 'card'}";if(ed.dataset.tabNow!==ui.tab){ed.dataset.tabNow=ui.tab;renderEditor()}`);
+    await R(`ui.tab="${keysG.indexOf(k) >= 0 ? 'guide' : 'app'}";if(ui.tab==="app")ui.level=9;if(ed.dataset.tabNow!==ui.tab){ed.dataset.tabNow=ui.tab;renderEditor()}`);
     await R('document.body.dataset.rowdemo=""');
     const lb = await R(`var c=ed.querySelector('[data-set="@${k}"],[data-sel="@${k}"],[data-num="@${k}"],[data-set="${k}"],[data-sel="${k}"],[data-num="${k}"]'),l=c.closest(".row").querySelector("label.rd");l.scrollIntoView({block:"center"});var r=l.getBoundingClientRect();[r.left+12,r.top+r.height/2]`);
     await p.mouse.click(lb[0], lb[1]);

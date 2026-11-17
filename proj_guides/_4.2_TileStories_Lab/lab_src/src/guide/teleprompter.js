@@ -31,11 +31,11 @@ function teleHtml(t){var L=teleLineNow(t);return'<div class="tl-glass" aria-hidd
 function teleCls(){return"gtele"+pipe("dock.cls","")+(ui.dockH==="compact"?" tl-compact":" tl-mini")}
 /* the strip on the phone: made once a tour's words want it, its lines moved on as the voice goes; it fades down when not wanted */
 function teleDraw(){var el=ph.querySelector(".gtele:not(.tl-out)");if(!teleWant()){if(el)teleOut(el);return}
-  if(!el){el=document.createElement("div");el._t=null;el.setAttribute("role","region");el.setAttribute("aria-label",TXT("tele_full"));ph.appendChild(el);el.className=teleCls()+(P.reduce?"":" tl-in")}
+  if(!el){el=document.createElement("div");el._t=null;el.setAttribute("role","region");el.setAttribute("aria-label",TXT("tele_full"));ph.appendChild(el);el.className=teleCls()+(reduceMotion()?"":" tl-in")}
   else el.className=teleCls();el.style.setProperty("--tlh",Math.round(+D.guide.teleH||184)+"px");
   if(el._t!==G.tpText){el._t=G.tpText;el._i=teleLineNow(G.tpText).i;el.innerHTML=teleHtml(G.tpText)}
   el.classList.toggle("tl-live",talkState()==="speaking");telePlace(el)}
-function teleOut(el){el.classList.add("tl-out");if(P.reduce){el.remove();return}setTimeout(function(){if(el.parentNode)el.remove()},260)}
+function teleOut(el){el.classList.add("tl-out");if(reduceMotion()){el.remove();return}setTimeout(function(){if(el.parentNode)el.remove()},260)}
 /* the lines' foot: just above the Mini (its row; the hide tab's side kept clear), or near the screen's foot at Compact */
 function telePlace(el){var H=ph.offsetHeight,W=ph.offsetWidth,d=ph.querySelector(".gdock.h-mini"),r=d&&(d.querySelector(".gd-mrow")||d),foot=20,pr=16;
   if(r&&r.getClientRects().length){foot=Math.round(H-phRect(r).t+12);var hd=d.querySelector(".gd-hide");if(hd&&hd.getClientRects().length){var hr=phRect(hd);if(hr.t+hr.h>H-foot-60)pr=Math.max(16,Math.round(W-hr.l+4))}}
@@ -43,7 +43,7 @@ function telePlace(el){var H=ph.offsetHeight,W=ph.offsetWidth,d=ph.querySelector
   el.style.setProperty("--tlb",foot+"px");el.style.setProperty("--tlpr",pr+"px")}
 /* the voice goes on: a new line slides up (the one before fading up and out); within a line the highlighter lights the word */
 function teleWord(){var el=ph.querySelector(".gtele:not(.tl-out)");if(!el||!hlSaying(el._t))return;var L=teleLineNow(el._t);if(L.i===el._i)return;var up=L.i>el._i;el._i=L.i;
-  var x=document.createElement("div");x.innerHTML=teleLinesHtml(L.P,L.i,up&&!P.reduce);var n=x.firstChild;if(P.reduce)n.classList.add("tl-fade");var o=el.querySelector(".tl-lines");if(o)o.replaceWith(n);else el.appendChild(n)}
+  var x=document.createElement("div");x.innerHTML=teleLinesHtml(L.P,L.i,up&&!reduceMotion());var n=x.firstChild;if(reduceMotion())n.classList.add("tl-fade");var o=el.querySelector(".tl-lines");if(o)o.replaceWith(n);else el.appendChild(n)}
 on("markWord.after",function(){teleWord()});
 on("renderGuide.after",function(){teleDraw()});
 on("stopTour.after",function(){var el=ph.querySelector(".gtele");if(el)teleOut(el)});

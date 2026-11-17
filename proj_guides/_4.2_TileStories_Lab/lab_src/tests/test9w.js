@@ -31,7 +31,7 @@ const url = labUrl('#probe');
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   const MUT = 'gdBeatFreeze=function(){};gaAbout=function(){return{about:false,shared:[],opt:0,n:0}};gaSpoils=function(){return false};""';
   if (process.env.MUTATE) { await R(MUT); console.log('MUTATION: the game\'s clock never freezes, no question is known to be about the question, no answer is checked for the right one'); }
-  const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;P.introSeen=true;P.reduce=false;P.vis.mode="phone";D.wall.theme.mode="light";D.guide.voice="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.look="ink";D.guide.life="lively";D.guide.azuTap="play";P.vis.aud="explorer";P.vis.len="";P.vis.speed=null;D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;D.agent.voiceOut=false;D.guide.ask="search";sampleFn=null;' +
+  const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";D.guide.voice="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.look="ink";D.guide.life="lively";D.guide.azuTap="play";P.profile.audience="explorer";P.profile.time="";P.vis.speed=null;D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;D.agent.voiceOut=false;D.guide.ask="search";sampleFn=null;' +
     'Object.assign(D.guide,{gaOn:true,gaBack:false,gaBackS:4,gaH1:true,gaH2:true,gaH3:true,gaStrict:"normal"});';
   await R('window.QK=JSON.stringify(D.tour.tourQ);window.GK=JSON.stringify(D.tour.tourGuess);window.CK=JSON.stringify(D.poi.card);""');
   const only = ids => `["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"].forEach(function(id){D.guidance.items[id].on=${JSON.stringify(ids)}.indexOf(id)>=0});`;
@@ -215,7 +215,7 @@ const url = labUrl('#probe');
   ok('[editor] the Back lines\' ▸ (a real click): a game started, paused by a question, answered, then back to the game by itself', play && dPlay && dBack, { play, dPlay, dBack });
   await R('if(G.ga.on)gaEnd("test");if(G.on)stopTour();LAB.rowDemo=false;D.guide.gaBack=false;ui.tab="marker";ui.sel.gstep="g1";ui.op=Object.assign(ui.op||{},{m3:true});renderEditor();""'); await W(400);
   const hin = '#ed input[data-path="D.tour.tourQ.g1.hint.en"]'; const hasH = await p.locator(hin).count();
-  if (hasH) { await p.fill(hin, 'Count the kings, not the stones.'); await p.locator(hin).press('Tab'); await p.check('#ed input[data-gahrev="g1|en"]').catch(() => { }); }
+  if (hasH) { await p.fill(hin, 'Count the kings, not the stones.'); await p.locator(hin).press('Tab'); await p.click('#ed [data-gahrev="g1|en"][data-v="true"]'); }
   const hrev = await R('[D.tour.tourQ.g1.hint&&D.tour.tourQ.g1.hint.en,D.tour.tourQ.g1.hrev&&D.tour.tourQ.g1.hrev.en]');
   await quizTo('D.tour.tourQ.g1.hint={en:"Count the kings, not the stones.",pt:""};D.tour.tourQ.g1.hrev={en:true,pt:false};'); await typeQ('How long was the palace the royal home?'); await until('G.ga.step===1', 4000); const hs = await R('G.answer');
   ok('[editor] Specific Marker › Guide script: a question\'s own hint typed (real keys) and Reviewed: the next ask about it says it', hasH && hrev[0] === 'Count the kings, not the stones.' && hrev[1] === true && hs === "Here's a little clue: Count the kings, not the stones.", { hasH, hrev, hs });
@@ -223,10 +223,10 @@ const url = labUrl('#probe');
   tsec('editor');
 
   // ---------- 7. [reduced motion] ----------
-  await quizTo('P.reduce=true;renderAll(false);'); await typeQ('How long was the palace the royal home?'); await until('G.ga.step===1', 4000); await typeQ('Is it about 250 years?'); await until('G.ga.step===2', 4000);
+  await quizTo('P.profile.motion="reduced";renderAll(false);'); await typeQ('How long was the palace the royal home?'); await until('G.ga.step===1', 4000); await typeQ('Is it about 250 years?'); await until('G.ga.step===2', 4000);
   const rm = await R('var b=ph.querySelector(".gdbeat .bt-choice.ga-out"),c=ph.querySelector(".ga-chip");[!!b,b&&getComputedStyle(b).transitionDuration,b&&getComputedStyle(b).opacity,c&&getComputedStyle(c).animationName]');
   ok('[reduced motion] the wrong choice out at once (no transition), the chip with no entrance', rm[0] && /^0s/.test(rm[1]) && +rm[2] < 0.5 && rm[3] === 'none', rm);
-  await R('if(G.ga.on)gaEnd("test");if(G.on)stopTour();P.reduce=false;""');
+  await R('if(G.ga.on)gaEnd("test");if(G.on)stopTour();P.profile.motion="phone";""');
   tsec('reduced motion');
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));

@@ -48,7 +48,7 @@ const url = labUrl('#probe');
   }
   /* the state every check starts from: a 390 x 844 phone, the device voice muted (its words go on by time, 353 ms a word), quiet guidance */
   const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");if(G.ga.card)gaCardLeave();G.te.open=false;
-    D.card.hints.on=false;LAB.previewBar=false;P.lang="${(o && o.lang) || 'en'}";P.guideMute=true;P.introSeen=true;P.reduce=${!!(o && o.reduce)};P.vis.mode="${(!!(o && o.dark)) ? 'dark' : 'phone'}";D.wall.theme.mode="${o && o.dark ? 'dark' : 'light'}";
+    D.card.hints.on=false;LAB.previewBar=false;P.lang="${(o && o.lang) || 'en'}";P.guideMute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="${(!!(o && o.dark)) ? 'dark' : 'phone'}";D.wall.theme.mode="${o && o.dark ? 'dark' : 'light'}";
     D.guide.voice="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pause";D.guide.captions=true;D.guide.pWords="prompter";D.guide.look="ink";D.guide.speed=1;P.vis.speed=null;
     D.guide.music=false;P.vis.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.guide.mascot=true;D.guide.hl="comet";D.guide.trail=6;D.guide.glide=true;D.guide.highlight=true;
     D.guide.tourWords="${(o && o.words) || 'tele'}";D.guide.teleH=184;D.guide.darkPanels="${(o && o.skin) === 'dark' ? 'dark' : 'aurora'}";D.guide.bubbleOut="beside";D.guide.ask="search";sampleFn=null;D.agent.voiceOut=false;
@@ -215,12 +215,12 @@ const url = labUrl('#probe');
   const pick = async (lab, txt) => { const r = rowEl(lab); await r.scrollIntoViewIfNeeded(); await r.locator('button', { hasText: txt }).first().click(); await W(250); };
   const demo = async lab => { const r = rowEl(lab); await r.scrollIntoViewIfNeeded(); await r.locator('label.rd').first().click(); await W(2200); return R('document.body.dataset.rowdemo||""'); };
   const ed = {};
-  ed.rows = await R('JSON.stringify(["Highlight style","Trail","Glide","Words during a tour","Its height","A tip\'s bubble","The panels\' look"].map(function(l){var f=ed.querySelector(\'[data-fo="gt:speech"]\');return!!f&&[].some.call(f.querySelectorAll(".row > label"),function(x){return x.firstChild&&x.firstChild.textContent===l})}))').then(JSON.parse);
+  ed.rows = await R('JSON.stringify(["Highlight style","Trail","Glide","Words during a tour","Its height","A tip\'s bubble","The panels in dark mode"].map(function(l){var f=ed.querySelector(\'[data-fo="gt:speech"]\');return!!f&&[].some.call(f.querySelectorAll(".row > label"),function(x){return x.firstChild&&x.firstChild.textContent===l})}))').then(JSON.parse);
   await pick('Words during a tour', 'The bubble'); ed.bub = await R('D.guide.tourWords'); ed.bubDemo = await demo('Words during a tour');
   await until('!!ph.querySelector(".gbubble")||!!ph.querySelector(".mascot")', 4000); ed.bubSeen = await R('[!!ph.querySelector(".gbubble"),!!ph.querySelector(".gtele:not(.tl-out)")]');
   await pick('Words during a tour', 'Teleprompter'); ed.teleDemo = await demo('Words during a tour'); ed.teleSeen = await R('!!ph.querySelector(".gtele:not(.tl-out)")');
   await R('D.guide.teleH=150;renderEditor();""'); ed.hDemo = await demo('Its height'); ed.hSeen = await R('var t=ph.querySelector(".gtele:not(.tl-out)");t?Math.round(t.getBoundingClientRect().height/(ph.getBoundingClientRect().height/ph.offsetHeight)):0');
-  await pick('The panels\' look', 'Aurora'); ed.skDemo = await demo('The panels\' look'); ed.skSeen = await R('(ph.querySelector(".gdock")||{}).className||""');
+  await pick('The panels in dark mode', 'Aurora'); ed.skDemo = await demo('The panels in dark mode'); ed.skSeen = await R('(ph.querySelector(".gdock")||{}).className||""');
   await pick('A tip\'s bubble', 'Above the mascot'); ed.boDemo = await demo('A tip\'s bubble'); ed.boSeen = await R('var b=ph.querySelector(".gdbub");b?b.dataset.tail:""');
   ok('[editor] Speech on screen holds the highlighter\'s rows and the new ones; each changes what the visitor sees (the bubble instead of the strip, the strip again, its height 150 px, the Aurora panel, the tip\'s bubble above the mascot) and its ▸ plays it',
     ed.rows.every(Boolean) && ed.bub === 'bubble' && /found/.test(ed.bubDemo) && ed.bubSeen[1] === false && /found/.test(ed.teleDemo) && ed.teleSeen && /found/.test(ed.hDemo) && Math.abs(ed.hSeen - 150) <= 1 && /found/.test(ed.skDemo) && /sk-aurora/.test(ed.skSeen) && /found/.test(ed.boDemo) && ed.boSeen === 'down', ed);

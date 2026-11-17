@@ -9,7 +9,7 @@ function agStatus(){var p=agProvider(),w=window.LABKEYS||{};
     line("Claude API key",!!agKey("anthropic"),AG.keys.anthropic?"pasted in this browser":w.anthropic?"from keys.local.js (.secrets/keys.env)":"none on this computer")+
     '<div class="agnow">Now answering: <b>'+esc(p?agProvName(p)+" · "+agModel(p):"nothing live here: offline answers")+'</b></div>'}
 function agConHtml(){var c=AG.con,st=c.st;
-  return pipe("agConHtml.html",'<div class="agcon"><textarea id="agq" rows="2" placeholder="A visitor’s question, e.g. Onde posso ver o palácio antes do terramoto?">'+esc(c.q||"")+'</textarea>'+
+  return pipe("agConHtml.html",'<div class="agcon">'+kAreaBare('id="agq" placeholder="A visitor’s question, e.g. Onde posso ver o palácio antes do terramoto?"',c.q||"",2)+
     '<div class="agconb"><button class="ubtn sm" type="button" data-agrun="1">'+(c.busy?"Running…":"Run")+'</button><span class="uses">Runs on the phone as it is now ('+(agWhere()==="wall"?"the wall":"the card")+'): the actions happen there.</span></div>'+
     '<div class="agout" aria-live="polite">'+(c.text||c.err?esc(c.text||"")+(c.err?' <span class="bad">('+esc(c.err)+')</span>':""):'<span class="uses">The answer streams here.</span>')+'</div>'+
     (c.calls.length?'<div class="agcalls">'+c.calls.map(function(k){return'<span class="agcall '+(k.ok?"ok":"bad")+'">'+(k.ok?"&#10003; ":"&#10007; ")+esc(k.name)+" "+esc(JSON.stringify(k.args)).slice(0,90)+' · '+esc(k.ok?k.policy:k.err)+'</span>'}).join("")+'</div>':"")+

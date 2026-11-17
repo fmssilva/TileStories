@@ -14,7 +14,7 @@ img.gzimg{transform:none!important}
 .marm.on{opacity:1}.marm::before{content:"";position:absolute;left:-6px;top:-3.5px;width:11px;height:11px;border-radius:50%;background:#F4EEE3;border:2.5px solid #1F4E9C;box-sizing:border-box}
 .mascot.pointing svg{transform:rotate(-7deg)}.mascot.still .marm{transition:opacity .25s}
 /* Specific Marker > Guide script: a spot drawn on the step's picture */
-.cues .cue{margin:0 0 10px}.cuehd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:12px}.cuehd select{width:auto}
+.cues .cue{margin:0 0 10px}.cuehd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:calc(12px*var(--ts-text-step,1))}.cuehd select{width:auto}
 .cuepic{position:relative;max-width:260px;cursor:crosshair;touch-action:none;user-select:none;border-radius:6px;overflow:hidden}.cuepic img{display:block;width:100%;height:auto;pointer-events:none}
 .cuepic i{position:absolute;border:2px solid #FFD98A;box-shadow:0 0 0 999px rgba(0,0,0,.35);border-radius:4px;pointer-events:none}
 /* round 22 (22.5): the left bar on the block being told: 4 px in the card's accent, in the left margin 6 px from the block; it fades in,

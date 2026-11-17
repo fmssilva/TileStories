@@ -149,7 +149,7 @@ const url = labUrl('#probe');
   for (const [v, lab] of [['visit', 'Once per visit'], ['card', 'On every new card'], ['off', 'Off']]) {
     await R('ui.tab="guide";ui.level=1;ui.op={gt1:true,"gt:ways":true,s7hero:true};renderEditor();rowEl(ed,"s7hero","Start the guide glows").scrollIntoView({block:"center"});""'); await W(150);
     await p.locator(`[data-fo="s7hero"] [data-set="@D.guide.heroGlow"][data-v="${v}"]`).click(CT).catch(NC); await W(200);
-    await R('if(G.on)stopTour();clearTimeout(G.hs.t);G.hs.glow=false;G.hs.tapped=false;P.reduce=false;setWall("ribeira");pointOpen("painting");""');
+    await R('if(G.on)stopTour();clearTimeout(G.hs.t);G.hs.glow=false;G.hs.tapped=false;P.profile.motion="phone";setWall("ribeira");pointOpen("painting");""');
     const r = { set: await R('D.guide.heroGlow') };
     await wallTap('painting');
     r.first = await until('!!ph.querySelector(".hero .gstart.hsglow")', 2600);

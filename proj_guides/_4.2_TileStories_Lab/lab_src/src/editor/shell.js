@@ -1,19 +1,6 @@
-/* The Editor's shell: rows, segments, selects, sliders, foldouts (fo), renderEditor and renderAll, setOpt, and the Editor's own events; the path controls (pseg, psel, pslider) and the row helpers (rowEl, setRow, addRows, dropRow). */
+/* The Editor's shell: renderEditor and renderAll, the tabs, setOpt and the Editor's own events (Undo's write point); the row helpers (rowEl, setRow, addRows, dropRow). Every widget is built by editor/kit.js. */
 /* ---------- Editor ---------- */
 var ed=document.getElementById("ed");
-function help(t){return '<button class="help" type="button" data-help="'+esc(t)+'" aria-label="Help">?</button>'}
-function seg(key,vals,labels,cur){return '<div class="seg">'+vals.map(function(v,i){return'<button type="button" data-set="'+key+'" data-v="'+v+'" aria-pressed="'+(String(cur)===String(v))+'">'+esc(labels[i])+'</button>'}).join("")+'</div>'}
-/* Lab only (PROTOTYPE_STRUCTURE.md, "Lab-only"): an Editor part that looks like an app feature but is never ported to Unity (the
-   DevFeatureBuildGuard idea) carries this badge; fo(id,title,LAB_ONLY,...) or labOnlyTag() beside a heading */
-var LAB_ONLY=["lab","LAB ONLY"];
-function labOnlyTag(){return '<span class="badge '+LAB_ONLY[0]+'" title="The Lab\'s own tool: never in the app or the Unity Editor">'+LAB_ONLY[1]+'</span>'}
-function row(label,ctrl,h,ind){return '<div class="row'+(ind?" ind":"")+'"><label>'+esc(label)+'</label><div>'+ctrl+'</div>'+(h?help(h):"<span></span>")+'</div>'}
-function sel(key,opts,cur){return '<select class="u" data-sel="'+key+'">'+opts.map(function(o){return'<option value="'+esc(o[0])+'"'+(o[0]===cur?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>'}
-function slider(key,min,max,step,val,adv){return '<div class="sl2"><input type="range" data-num="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" aria-label="'+key+'"><input class="u" type="number" data-num="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'" aria-label="'+key+'"></div>'+(adv?'<div class="note warn">'+adv+'</div>':"")}
-/* foldouts: open state by id; depth for "open to level" (isOpen.answer: a tab drawn as an accordion, editor/accordion.js, answers for its sections) */
-function isOpen(id,depth){if(ui.op.hasOwnProperty(id))return ui.op[id];var a=firstAnswer("isOpen.answer",id,depth);return a!==undefined?a:depth<=ui.level}
-function fo(id,title,badge,body,depth,cur){return '<details class="fo'+(cur?" cur":"")+'" data-fo="'+id+'" data-depth="'+depth+'"'+(isOpen(id,depth)?" open":"")+'><summary>'+title+'<span class="sp"></span>'+(badge?'<span class="badge '+badge[0]+'">'+badge[1]+'</span>':"")+'</summary>'+(body?'<div class="inner">'+body+'</div>':"")+'</details>'}
-function locked(t){return '<details class="fo locked"><summary>'+esc(t)+'<span class="sp"></span><span class="badge">EXISTING</span></summary></details>'}
 function contentAt(path){var ans=firstAnswer("contentAt.answer",path);if(ans!==undefined)return ans;var p=path.split("."),r=byId(D.poi.story,p[0]);if(!r)return null;if(p[1]==="c")return r.c=r.c||{};var j=+p[1].slice(1);return r.slots[j]=r.slots[j]||{}}
 var lastRender=0;
 /* noDraw: the self-test works the Editor's controls without drawing the Editor or the phone (show only sets the view) */
@@ -137,11 +124,6 @@ document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener(
   if(n===4){ui.tab="marker";renderEditor();goScreen("card");renderPhone(false)}
   if(n===5){ui.tab="marker";renderEditor();goScreen("story");renderPhone(false)}
   if(window.innerWidth<1000)document.querySelector(".ed").scrollIntoView({behavior:"smooth"})})});
-function pval(v){return v==="true"?true:v==="false"?false:v}
-function pseg(path,vals,labels){return seg("@"+path,vals,labels,String(getPath(path)))}
-function psel(path,opts){return sel("@"+path,opts,String(getPath(path)))}
-function pslider(path,min,max,step){return slider("@"+path,min,max,step,getPath(path))}
-function prow(label,ctrl,h,ind){return row(label,ctrl,h,ind).replace("</label>",' <span class="prop" title="Neither Unity nor the Lab had it: a proposal from the audit">PROPOSED</span></label>')}
 function rowEl(d,fid,label){var f=innerOf(d,fid);if(!f)return null;var rows=f.querySelectorAll(":scope > .row");for(var i=0;i<rows.length;i++){var lb=rows[i].querySelector("label");if(lb&&lb.firstChild&&lb.firstChild.textContent===label)return rows[i]}return null}
 function setRow(d,fid,label,html){var r=rowEl(d,fid,label);if(r){r.outerHTML=html;return true}return false}
 function addRows(d,fid,html,before){var f=innerOf(d,fid);if(!f)return;var r=before&&rowEl(d,fid,before);if(r){r.insertAdjacentHTML("beforebegin",html);return}

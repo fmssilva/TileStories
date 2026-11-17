@@ -61,7 +61,7 @@ const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu_tile.gl
   await W(4500);
   ok('...and back to the guide after it', await R('!!ph.querySelector(".mascot .az3d")'));
   // 7. Reduce Motion: still (the clip's first frame), no blink
-  await R('P.reduce=true'); await W(2000); const rb = await R('Azu3D.morphNow("Blink")'); await R('P.reduce=false');
+  await R('P.profile.motion="reduced"'); await W(2000); const rb = await R('Azu3D.morphNow("Blink")'); await R('P.profile.motion="phone"');
   ok('Reduce Motion: no blink', rb === 0, rb);
   // 8. Import: the real GLB passes; a GLB without clips and morphs is named for what it lacks
   await p.locator('[data-az3dimport]').setInputFiles(GLB); await W(2500);

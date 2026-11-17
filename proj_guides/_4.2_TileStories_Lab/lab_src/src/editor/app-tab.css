@@ -8,3 +8,4 @@
 .tscol input[type=color]{width:34px;height:22px;padding:0;border:1px solid var(--u-edge);background:var(--u-field)}
 .tscol input[type=text]{width:84px;flex:none}
 .badge.warn{background:var(--u-warn);color:var(--u-dark)}
+.utab.ap{background:#2E4D57}   /* the App tab (W's tab colour family: the app, teal-slate) */

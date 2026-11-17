@@ -15,6 +15,7 @@ var D={
  poi:{},       /* config.json POIData / POICardData, the open point's: core/content.js, card/hero.js */
  wall:{},      /* config.json WallConfigData: the points, the languages, the terms, the audiences */
  words:{},     /* CardStrings.asset (the CardStringTable): core/words.js */
+ app:{},       /* config.json app settings (W's App tab): the audiences, the times, the onboarding (core/profile.js) */
  blocks:{family:"rise",replay:"every",   /* config.json card_settings: the Block Library */
  motions:[
   {id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0},
@@ -88,7 +89,7 @@ var D={
   {id:"pt7",name:"Then and Now",cat:"Interactive",rows:[{kind:"heading",style:"st6"},{kind:"before_after",style:"st35"},{kind:"paragraph",style:"st8"}]},
   {id:"pt8",name:"Scrollytelling",cat:"Interactive",rows:[{kind:"scrolly",style:"st39"}]}]
  }};
-var P={lang:"en",reduce:false,guide:{}};
+var P={lang:"en",guide:{}};
 var ui={tab:"card",step:1,view:"demo",single:false,level:1,q:"",cat:"All",op:{},
  sel:{layer:"motion",kind:"callout",style:"st10",motion:"rise",inter:"flip",effect:"e_arches",pattern:"pt1",block:"Story",row:"r1",cblock:"b_story",picker:null}};
 var LAB={screen:"phone",focusOn:true,focusRef:null,test:{on:true,poi:"painting"}};

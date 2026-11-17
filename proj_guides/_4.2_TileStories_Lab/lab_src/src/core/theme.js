@@ -5,7 +5,9 @@
    {name, value[, proposed, note]}; a colour is "#RRGGBB" or "#RRGGBB@alpha" (Unity's rgb() / rgba()). Unity's values win
    (_4.2_Lab_Merge_Plan.md §5 call 6): tests/test10g checks every token against Theme.default.uss and the asset's knobs. A token,
    knob or option Unity does not have yet is flagged proposed: true (the additions for the ThemeAsset, THEME_MAP.md §1.2); the test
-   fails when Unity adds one, so the flag comes off.
+   fails when Unity adds one, so the flag comes off. A token whose flag is a string ("developer 2026-11-17, call 10") is a deviation the
+   developer approved (_4.2_Lab_Merge_Plan.md §5 call 10: the dark mode is W's App dark: Premium's warm layered near-black, Playful's
+   azulejo navy): it keeps Unity's name and takes W's value, and the test pins it to W's.
    The wall's picks are D.wall.theme (WallConfigData, guess): its Default Mode and one option per knob. A look picks named options
    of the other knobs (Playful: cobalt, round, solid), read at draw time; its pick wins over the wall's for that knob.
    applyTokens() writes the table into one style element as class rules (ThemeUssGenerator's shape: .ts-app.ts-theme-default.
@@ -108,7 +110,7 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-rim-sweep-arc",value:62},{name:"--ts-app-glass-blur",value:28,proposed:true,note:"px; Unity: the camera-blur radius"}]}},
   {key:"dark",tokens:{
     colours:[
-      {name:"--ts-bg",value:"#100F0D"},{name:"--ts-surface",value:"#1C1A17"},{name:"--ts-surface-2",value:"#26231F"},{name:"--ts-scrim",value:"#000000@0.7"},
+      {name:"--ts-bg",value:"#100F0D"},{name:"--ts-surface",value:"#26231F",proposed:"developer 2026-11-17, call 10"},{name:"--ts-surface-2",value:"#302D28",proposed:"developer 2026-11-17, call 10"},{name:"--ts-scrim",value:"#000000@0.7"},
       {name:"--ts-scrim-hero",value:"#0A0806@0.94"},{name:"--ts-on-scrim",value:"#FFFFFF"},{name:"--ts-on-scrim-2",value:"#F1E9DA"},
       {name:"--ts-hero-glow",value:"#0A0806@0.72"},{name:"--ts-text-halo",value:"#000000@0.85"},{name:"--ts-bar",value:"#1C1A17"},
       {name:"--ts-button-glass",value:"#FFFFFF@0.12"},{name:"--ts-top-shade",value:"#000000@0.5"},{name:"--ts-chrome-glass",value:"#1A1B1E@0.72"},
@@ -117,7 +119,7 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-glass-ground",value:"#100F0D@0.8"},{name:"--ts-ink",value:"#F6F1E8"},{name:"--ts-ink-2",value:"#D9D1C3"},
       {name:"--ts-ink-3",value:"#C2B9A8"},{name:"--ts-on-accent",value:"#1A1206"},{name:"--ts-accent",value:"#F2B544"},
       {name:"--ts-accent-text",value:"#F2B544"},{name:"--ts-accent-shine",value:"#FFF1C8"},{name:"--ts-accent-2",value:"#B47828"},
-      {name:"--ts-line",value:"#9A9181"},{name:"--ts-hair",value:"#3A362F"},{name:"--ts-metal-edge",value:"#CFC6B5"},{name:"--ts-metal-hi",value:"#4A443B"},
+      {name:"--ts-line",value:"#9A9181"},{name:"--ts-hair",value:"#3C3A37",proposed:"developer 2026-11-17, call 10"},{name:"--ts-metal-edge",value:"#CFC6B5"},{name:"--ts-metal-hi",value:"#4A443B"},
       {name:"--ts-metal-lo",value:"#24211D"},{name:"--ts-metal-groove",value:"#000000@0"},{name:"--ts-elevation-1",value:"#000000@0"},
       {name:"--ts-elevation-2",value:"#000000@0"},{name:"--ts-status-0",value:"#6FBF73"},{name:"--ts-status-1",value:"#C9B458"},
       {name:"--ts-status-2",value:"#E0913A"},{name:"--ts-status-3",value:"#E2735C"},{name:"--ts-status-4",value:"#8E8E8E"},
@@ -131,7 +133,7 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-family-about-text",value:"#F1D0B3"},{name:"--ts-family-media-text",value:"#C5D8F3"},{name:"--ts-family-guides-text",value:"#B9E0C1"},
       {name:"--ts-family-stories-text",value:"#EECDDF"},{name:"--ts-family-ar-text",value:"#B0DFDA"},{name:"--ts-family-play-text",value:"#F7CDC4"},
       {name:"--ts-family-visit-text",value:"#DAD2F5"},{name:"--ts-family-community-text",value:"#EED2A7"},
-      {name:"--ts-family-navigation-text",value:"#CEDD96"},{name:"--ts-sheet-open",value:"#0F1012"},{name:"--ts-locate-teal-hi",value:"#7FE3C4"},
+      {name:"--ts-family-navigation-text",value:"#CEDD96"},{name:"--ts-sheet-open",value:"#1C1A17",proposed:"developer 2026-11-17, call 10"},{name:"--ts-locate-teal-hi",value:"#7FE3C4"},
       {name:"--ts-locate-teal-lo",value:"#0E9A7C"},{name:"--ts-locate-teal-rim",value:"#7FE3C4"},{name:"--ts-locate-green-hi",value:"#B8EF7A"},
       {name:"--ts-locate-green-lo",value:"#3F9E2C"},{name:"--ts-locate-green-rim",value:"#B8EF7A"},{name:"--ts-locate-cyan-hi",value:"#8BE4FF"},
       {name:"--ts-locate-cyan-lo",value:"#0A84B8"},{name:"--ts-locate-cyan-rim",value:"#8BE4FF"},{name:"--ts-locate-disc",value:"#FFFFFF"},
@@ -228,11 +230,11 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-tonal",value:"#FFFDF8"},{name:"--ts-outline",value:"#1B1446"},{name:"--ts-shadow-hard",value:"#0E2466"},
        {name:"--ts-wall-label",value:"#FFFFFF@0.96"},{name:"--ts-wall-label-ink",value:"#1B1446"}]}},{key:"dark",tokens:{
      colours:[
-       {name:"--ts-bg",value:"#10173A"},{name:"--ts-surface",value:"#2D2760"},{name:"--ts-surface-2",value:"#2D2760"},{name:"--ts-bar",value:"#2D2760"},
-       {name:"--ts-sheet-open",value:"#221D45"},{name:"--ts-panel",value:"#221D45"},{name:"--ts-ink",value:"#FFF8EC"},{name:"--ts-ink-2",value:"#DCD6F5"},
-       {name:"--ts-app-glass",value:"#221D45@0.97"},{name:"--ts-app-glass-edge",value:"#0B0820"},{name:"--ts-tonal",value:"#263070"},
-       {name:"--ts-outline",value:"#0B0820"},{name:"--ts-shadow-hard",value:"#060A22"},{name:"--ts-action-button",value:"#2D2760"},
-       {name:"--ts-tag",value:"#2D2760"},{name:"--ts-wall-label",value:"#140F33@0.94"},{name:"--ts-wall-label-ink",value:"#FFFFFF"}]}}],picks:{"accent": "cobalt", "roundness": "round", "glass": "solid"},type:{"displayFont": "fredoka_semibold"}},
+       {name:"--ts-bg",value:"#10173A"},{name:"--ts-surface",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-surface-2",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-bar",value:"#263070",proposed:"developer 2026-11-17, call 10"},
+       {name:"--ts-sheet-open",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-panel",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-ink",value:"#FFF8EC"},{name:"--ts-ink-2",value:"#DCD6F5"},
+       {name:"--ts-app-glass",value:"#182050@0.97",proposed:"developer 2026-11-17, call 10"},{name:"--ts-app-glass-edge",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-tonal",value:"#263070"},
+       {name:"--ts-outline",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-shadow-hard",value:"#060A22"},{name:"--ts-action-button",value:"#263070",proposed:"developer 2026-11-17, call 10"},
+       {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"}]}}],picks:{"accent": "cobalt", "roundness": "round", "glass": "solid"},type:{"displayFont": "fredoka_semibold"}},
   {knob:"roundness",option:"sharp",proposed:true,
    shared:{
      lengths:[
@@ -298,16 +300,13 @@ var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-out-back":"cu
 function themeOptions(knob){return D.theme.knobs.filter(function(o){return o.knob===knob})}
 // One option, or undefined
 function themeOption(knob,option){return themeOptions(knob).filter(function(o){return o.option===option})[0]}
-// The option of each knob the phone shows: the look's own picks first, then the wall's
-function themePicks(){var w=D.wall.theme,look=themeOption("look",w.look),p={};
-  THEME_KNOBS.forEach(function(k){p[k]=look&&look.picks&&look.picks[k]&&k!=="look"?look.picks[k]:w[k]});return p}
-// The mode the phone shows (Unity's ThemeModeRule.Shown): the visitor's pick, then the wall's Default Mode, then the theme's own
-function themeMode(){var keys=D.theme.modes.map(function(m){return m.key}),phone=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-  var wall=D.wall.theme.mode==="follow"?phone:D.wall.theme.mode,picks=[P.vis&&P.vis.mode,wall,D.theme.defaultMode];
-  for(var i=0;i<picks.length;i++)if(keys.indexOf(picks[i])>=0)return picks[i];return keys[0]}
-// The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob
-function themeClasses(){var p=themePicks();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+themeMode()+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+p[k]}).join("")}
-var THEME_CLASS=/^ts-(app|theme|mode|look|accent|roundness|density|glass|motion)(-|$)/;
+// The option of each knob the phone shows (core/profile.js: the look's own picks, the audience's, the wall's)
+function themePicks(){return profileNow().picks}
+// The mode the phone shows (Unity's ThemeModeRule.Shown; core/profile.js): the visitor's pick, the wall's Default Mode, the theme's own
+function themeMode(){return profileNow().mode}
+// The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step
+function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+r.picks[k]}).join("")+" ts-text-"+r.text}
+var THEME_CLASS=/^ts-(app|theme|mode|look|accent|roundness|density|glass|motion|text)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
 // Swap the classes on every marked root (ThemeController.SetMode): nothing is rebuilt
@@ -328,8 +327,18 @@ function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
   css+=themeFontRule(root,D.theme.type);
   THEME_KNOBS.forEach(function(k){themeOptions(k).forEach(function(o){var s=root+".ts-"+k+"-"+o.option;css+=themeRule(s,o.shared);
     (o.modes||[]).forEach(function(m){css+=themeRule(s+".ts-mode-"+m.key,m.tokens)});if(o.type)css+=themeFontRule(s,o.type)})});
+  css+=themeTextRules(root);
   var st=document.getElementById("ts-theme");if(!st){st=document.createElement("style");st.id="ts-theme";document.head.appendChild(st)}
   if(st.textContent!==css)st.textContent=css}
+// The text steps (core/profile.js, TEXT_STEPS), precomputed as Unity's USS needs them (no calc()): per step, and per look x step,
+// every --ts-size-* token times the step, and --ts-text-step itself (the sizes not on a token yet multiply by it: the ratchet's P3)
+function themeTextRules(root){var css="";Object.keys(TEXT_STEPS).forEach(function(t){var f=TEXT_STEPS[t],sel=root+".ts-text-"+t;
+    css+=sel+"{--ts-text-step:"+f+"}\n";if(f===1)return;
+    css+=themeRule(sel,{lengths:themeSizes(D.theme.shared,f)});
+    themeOptions("look").forEach(function(o){css+=themeRule(root+".ts-look-"+o.option+".ts-text-"+t,{lengths:themeSizes(o.shared,f)})})});
+  return css}
+// The type sizes of a token set times a step, rounded to a tenth of a pixel
+function themeSizes(set,f){return(set&&set.lengths||[]).filter(function(t){return/^--ts-size-/.test(t.name)}).map(function(t){return{name:t.name,value:Math.round(parseFloat(t.value)*f*10)/10+"px"}})}
 on("configChanged",function(){applyTokens();themeSwap()});
 on("profileChanged",function(){themeSwap()});
 
@@ -340,6 +349,8 @@ function themeResolve(mode,picks){var out={},lay=function(set){THEME_KINDS.forEa
   var look=themeOption("look",picks&&picks.look||D.wall.theme.look);
   THEME_KNOBS.forEach(function(k){var name=k==="look"?(look&&look.option):(picks&&picks[k])||(look&&look.picks&&look.picks[k])||D.wall.theme[k],o=themeOption(k,name);if(!o)return;
     lay(o.shared);lay(themeModeSet(o,mode))});
+  /* the text step last: every size times it */
+  var f=picks&&TEXT_STEPS[picks.text];if(f&&f!==1)Object.keys(out).forEach(function(n){if(/^--ts-size-/.test(n))out[n]=Math.round(parseFloat(out[n])*f*10)/10+"px"});
   return out}
 // The token set of `mode` in the theme or in a knob option
 function themeModeSet(o,mode){var m=(o.modes||[]).filter(function(x){return x.key===mode})[0];return m&&m.tokens}

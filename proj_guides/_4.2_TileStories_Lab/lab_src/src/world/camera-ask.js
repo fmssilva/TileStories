@@ -22,11 +22,11 @@ function camLayer(){var o=ph.querySelector(".campins");if(o)o.remove();var b=ph.
   var a=document.createElement("div");a.className="camask"+(overlayOn("ask")?" open":"");var cen=v.central;
   a.innerHTML=(overlayOn("ask")?'<div class="ca-ans" aria-live="polite">'+(G.cam.busy?'<span class="ca-dots"><i></i><i></i><i></i></span>':esc(G.cam.answer||TXT("cam_hint")))+'</div>'+
     (D.wall.camCfg.chips?'<div class="gd-chips ca-chips">'+["what","story","route","oldest","kids"].map(function(k){return'<button type="button" data-cchip="'+k+'">'+TXH("cam_chip_"+k)+'</button>'}).join("")+'</div>':"")+
-    '<form class="gd-form ca-form"><input class="gin" id="caq" type="text" autocomplete="off" placeholder="'+TXH("dock_type")+'"><button type="submit" aria-label="'+TXH("dock_send")+'">&#10148;</button></form>':"")+
+    '<form class="gd-form ca-form"><input data-visitor class="gin" id="caq" type="text" autocomplete="off" placeholder="'+TXH("dock_type")+'"><button type="submit" aria-label="'+TXH("dock_send")+'">&#10148;</button></form>':"")+
     '<div class="ca-bar"><button type="button" class="ca-pill" data-camask="1">'+MIC+'<span>'+esc(cen?nameIn(TXT("cam_ask_about"),"{0}",cen.name):TXT("cam_ask"))+'</span></button>'+(overlayOn("ask")?'<button type="button" class="ca-x" data-camclose="1" aria-label="'+TXH("close")+'">&#10005;</button>':"")+'</div>';
   ph.appendChild(a)}emit("camLayer.after")}
 /* ----- the answers: the model gets the points in view (names, grid places, the middle one), the card, the audience; its tools light points and make routes ----- */
-function camContext(){var v=camView();return{in_view:v.pois.map(function(p){return{id:p.id,name:p.name,place:p.where,year:p.year,has_card:p.card}}),middle:v.central&&v.central.id,audience:aud(),lens:P.lens||null,language:P.lang==="pt"?"pt-PT":"en"}}
+function camContext(){var v=camView();return{in_view:v.pois.map(function(p){return{id:p.id,name:p.name,place:p.where,year:p.year,has_card:p.card}}),middle:v.central&&v.central.id,audience:audienceNow(),lens:P.lens||null,language:P.lang==="pt"?"pt-PT":"en"}}
 /* the wall's answers take the one order of every line (guide/voice.js's sayOrder: an answer, so the live voice first, then a recorded
    line, then the device) and Narration > Speaking now says which voice and why; the panel shows the words, so no captions */
 function camSay(t){G.cam.busy=false;G.cam.answer=t;camLayer();G.answer=t;say(t,function(){},function(){})}

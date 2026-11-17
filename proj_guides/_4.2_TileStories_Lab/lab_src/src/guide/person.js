@@ -33,7 +33,7 @@ setInterval(function(){if(!G.on||G.paused||!G.utter||G.recAudio||!G.lastWordAt||
 on("runStep.before",function(){if(G.introPending&&G.i===0){G.introPending=false;D.tour.guideSteps.splice(0,0,introStep());G.introNow=true}
   G.tryKind=null;G.tryDone=false;G.tryWait=false;clearTimeout(G.insistT)});
 on("runStep.after",function(){
-  var st=D.tour.guideSteps[G.i];if(st&&st.act==="intro"){var m=ph.querySelector(".mascot");if(m&&!P.reduce){m.classList.add("enter");setTimeout(function(){m.classList.remove("enter")},1400)}}
+  var st=D.tour.guideSteps[G.i];if(st&&st.act==="intro"){var m=ph.querySelector(".mascot");if(m&&!reduceMotion()){m.classList.add("enter");setTimeout(function(){m.classList.remove("enter")},1400)}}
   if(st&&st.act==="try")G.tryKind=st.wait;G.placedStep=-1;G.stepAt=performance.now();placeStep(st)});
 on("startTour.before",function(from){G.introPending=!from&&!ui.howSaved&&(D.guide.intro==="every"||(D.guide.intro==="first"&&!P.introSeen));if(G.introPending)P.introSeen=true});
 
@@ -109,8 +109,8 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   return d.innerHTML});
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var st=ui.sel.gstep&&byId(ui.fullSteps||D.tour.guideSteps,ui.sel.gstep);if(!st||st.act!=="try")return d.innerHTML;
   var slot=d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');if(!slot)return d.innerHTML;var a=st.after||{en:"",pt:""};
-  slot.insertAdjacentHTML("beforeend",row("After the gesture · EN",'<textarea class="u" rows="2" data-gafter="'+st.id+'|en" placeholder="'+(st.wait==="flip"?"(reads the card’s back)":"")+'">'+esc(a.en||"")+'</textarea>',"What the guide says once the visitor has done it: what was revealed.")+
-    row("After the gesture · PT",'<textarea class="u" rows="2" data-gafter="'+st.id+'|pt">'+esc(a.pt||"")+'</textarea>',""));return d.innerHTML});
+  slot.insertAdjacentHTML("beforeend",row("After the gesture · EN",kAreaTag('rows="2" data-gafter="'+st.id+'|en" placeholder="'+(st.wait==="flip"?"(reads the card’s back)":"")+'"')+esc(a.en||"")+'</textarea>',"What the guide says once the visitor has done it: what was revealed.")+
+    row("After the gesture · PT",kAreaTag('rows="2" data-gafter="'+st.id+'|pt"')+esc(a.pt||"")+'</textarea>',""));return d.innerHTML});
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gafter)return;e.stopImmediatePropagation();var q=t.dataset.gafter.split("|"),st=byId(ui.fullSteps||D.tour.guideSteps,q[0]);st.after=st.after||{en:"",pt:""};st.after[q[1]]=t.value},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(intro|insist|insistAfter|onScroll|"));
 /* each row's demo: the invitation at the flip card; a scroll by the visitor; Azu's introduction */

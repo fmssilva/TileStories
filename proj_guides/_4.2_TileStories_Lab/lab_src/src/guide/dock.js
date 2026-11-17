@@ -79,7 +79,7 @@ function tpHtml(text,variant){var Pl=tpLines(text),k=dkWordK(text),i=tpLineOf(Pl
 function dkWordsOn(){return D.guide.pWords!=="off"&&!!guideSetting("captions")}
 /* the words move on with the voice: a new line slides up; within a line the word said is marked */
 function dkWord(k){if(!dkWordsOn()||G.tpText==null||!G.sayLine||G.sayLine.text!==G.tpText)return;var Pl=tpLines(G.tpText);
-  ph.querySelectorAll(".gdock .gd-tp").forEach(function(tp){var i=tpLineOf(Pl.ls,Math.max(0,k));if(tp.dataset.v==="mini"){var x0=document.createElement("div");x0.innerHTML=tpHtml(G.tpText,"mini");tp.replaceWith(x0.firstChild);return}if(String(i)!==tp.dataset.line){var v=tp.dataset.v,x=document.createElement("div");x.innerHTML=tpHtml(G.tpText,v);var n=x.firstChild;if(!P.reduce&&+i>+tp.dataset.line)n.classList.add("tp-up");tp.replaceWith(n);return}
+  ph.querySelectorAll(".gdock .gd-tp").forEach(function(tp){var i=tpLineOf(Pl.ls,Math.max(0,k));if(tp.dataset.v==="mini"){var x0=document.createElement("div");x0.innerHTML=tpHtml(G.tpText,"mini");tp.replaceWith(x0.firstChild);return}if(String(i)!==tp.dataset.line){var v=tp.dataset.v,x=document.createElement("div");x.innerHTML=tpHtml(G.tpText,v);var n=x.firstChild;if(!reduceMotion()&&+i>+tp.dataset.line)n.classList.add("tp-up");tp.replaceWith(n);return}
     tp.querySelectorAll(".tp-now .tw").forEach(function(w){var j=+w.dataset.k;w.classList.toggle("said",j<k);w.classList.toggle("on",j===k)})});
   ph.querySelectorAll(".gdock .gm-now .tw").forEach(function(w){var j=+w.dataset.k;w.classList.toggle("said",j<k);w.classList.toggle("on",j===k)})}
 on("markWord.after",function(k){if(G.on&&dockOn())dkWord(k)});
@@ -107,7 +107,7 @@ function dkAa(){return dkWordsOff()?"":'<button type="button" class="gd-aa" data
 function dkWordsOff(){return D.guide.pWords==="off"}
 function dkAll(h,icon){var f=h==="full";return'<button type="button" class="gd-all'+(icon?" ic":"")+'" data-dock="readall" aria-pressed="'+f+'" aria-label="'+TXH(f?"dock_readless":"dock_readall")+'">'+(icon?si(icon):TXH(f?"dock_readless":"dock_readall"))+'</button>'}
 function dkChips(kb){var c=D.guide.chips?D.tour.guideAsks.map(function(q,i){return'<button type="button" data-chip="'+i+'">'+esc(L(q))+'</button>'}).join(""):"";return c||kb?'<div class="gd-chips">'+(kb?dkKb():"")+c+'</div>':""}
-function dkForm(){return'<form class="gd-form"><input id="gq" class="gin" type="text" autocomplete="off" placeholder="'+TXH("dock_ask_ph")+'" aria-label="'+TXH("dock_type")+'"><button type="submit" class="gd-send" aria-label="'+TXH("dock_send")+'">'+si("send")+'</button></form>'}
+function dkForm(){return'<form class="gd-form"><input data-visitor id="gq" class="gin" type="text" autocomplete="off" placeholder="'+TXH("dock_ask_ph")+'" aria-label="'+TXH("dock_type")+'"><button type="submit" class="gd-send" aria-label="'+TXH("dock_send")+'">'+si("send")+'</button></form>'}
 function dkTalk(ts,label){return'<button type="button" class="gd-talk s-'+ts+'" data-talk="1" aria-label="'+TXH("dock_ask")+'"><i class="ring"></i><i class="ring r2"></i>'+(label?si("wave")+'<span>'+TXH("dock_voice")+'</span>':MIC)+'</button>'}
 function dkHint(ts){return'<div class="gd-hint'+(/listening|thinking|interrupted|notheard/.test(ts)?" on":"")+'" aria-live="polite">'+TXH(TALKW[ts])+'</div>'}
 function dkStatus(ts){return G.paused?TXH("dock_paused"):ts!=="idle"&&ts!=="speaking"?TXH(TALKW[ts]):TXH("dock_telling")}
@@ -188,7 +188,7 @@ function dkHold(d){d.classList.add("gd-in");if(G.morph.end-performance.now()>200
 /* a morph's end: the panel on the screen now shows its own surface (a redraw during the morph made a new one) */
 function dkMorphEnd(my){if(G.morph===my)G.morph=null;var c=ph.querySelector(".gdock");if(c)c.classList.remove("gd-in","gd-in0")}
 function dkMorph(from,d,L){var old=ph.querySelector(".gd-morph");if(old)old.remove();var to=d?phRect(d):null;
-  if(P.reduce){if(d&&d.animate)d.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"});if(!d)dkStarIn(200);return}
+  if(reduceMotion()){if(d&&d.animate)d.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"});if(!d)dkStarIn(200);return}
   var s=document.createElement("div");s.className="gd-morph lk-"+L+(d?" grow":" shrink");s.setAttribute("aria-hidden","true");s.innerHTML='<span class="gd-mstar">'+GBSTAR+'</span>';
   var cs=d&&getComputedStyle(d),surf=d?(L==="prompter"?getComputedStyle(ph).getPropertyValue("--ts-sheet-open"):cs.backgroundColor):null,rad=d?(L==="prompter"?"28px":cs.borderRadius):null,star=function(r){return{left:r.l+"px",top:r.t+"px",width:r.w+"px",height:r.h+"px",borderRadius:Math.min(r.w,r.h)/2+"px"}};
   var go=function(a,b,ab,bb,ar,br){Object.assign(s.style,a,{background:ab,borderRadius:ar||a.borderRadius});ph.appendChild(s);s.style.transitionDuration=MORPH_MS+"ms";void s.offsetWidth;s.classList.add("go");Object.assign(s.style,b,{background:bb,borderRadius:br||b.borderRadius})};
@@ -283,7 +283,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
     row("Try",'<button class="del" type="button" data-docktry="1">Try</button>',"Starts the tour with the dock.")));
   var f=innerOf(d,"s7dock");if(f)f.insertAdjacentHTML("beforeend",ownbar("s7dock")+ownPanels("s7dock"));return d.innerHTML});
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var f=innerOf(d,"m3");if(!f)return d.innerHTML;
-  f.insertAdjacentHTML("beforeend",row("Suggested questions",'<div class="gasks">'+D.tour.guideAsks.map(function(q,i){return'<div class="btnrow"><input class="u" data-gask="'+i+'|en" value="'+esc(q.en||"")+'"><input class="u" data-gask="'+i+'|pt" value="'+esc(q.pt||"")+'"><button class="del" type="button" data-gaskdel="'+i+'">Remove</button></div>'}).join("")+
+  f.insertAdjacentHTML("beforeend",row("Suggested questions",'<div class="gasks">'+D.tour.guideAsks.map(function(q,i){return'<div class="btnrow">'+kField('data-gask="'+i+'|en" value="'+esc(q.en||"")+'"')+kField('data-gask="'+i+'|pt" value="'+esc(q.pt||"")+'"')+'<button class="del" type="button" data-gaskdel="'+i+'">Remove</button></div>'}).join("")+
     '<button class="ubtn sm" type="button" data-gaskadd="1">+ Add a question</button></div>',"Chips in the guide panel (EN / PT): questions a visitor might ask here. A tap asks the mascot."));return d.innerHTML});
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gask)return;e.stopImmediatePropagation();var q=t.dataset.gask.split("|");D.tour.guideAsks[+q[0]][q[1]]=t.value},true);
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-gaskadd],[data-gaskdel],[data-docktry]");if(!t)return;e.stopPropagation();

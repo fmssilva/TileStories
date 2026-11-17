@@ -3,21 +3,21 @@
 .note.atbase{font-weight:600}
 .atchk{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:28px}
 .atchk input{width:16px;height:16px;accent-color:#F2C14E}
-.atainote{display:block;margin-top:4px;font-size:12px}
+.atainote{display:block;margin-top:4px;font-size:calc(12px*var(--ts-text-step,1))}
 .attbl td{vertical-align:top}
-.atai-was{margin-top:4px;padding-top:4px;border-top:1px dashed #3A3F48;color:var(--u-dim);font-size:12px}
-.atai-was small,.atai-tag{display:inline-block;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#F2C14E;margin-right:4px}
+.atai-was{margin-top:4px;padding-top:4px;border-top:1px dashed #3A3F48;color:var(--u-dim);font-size:calc(12px*var(--ts-text-step,1))}
+.atai-was small,.atai-tag{display:inline-block;font-size:calc(10.5px*var(--ts-text-step,1));letter-spacing:.04em;text-transform:uppercase;color:#F2C14E;margin-right:4px}
 .atai-was .del{margin-left:4px}
 tr.gskipped td{opacity:.55;text-decoration:line-through}
 .attbl td{white-space:normal;overflow:visible;text-overflow:clip}
 .attbl th:first-child{width:28px}.attbl th:last-child{width:76px}
-.atchk{font-size:12.5px;line-height:1.35}
+.atchk{font-size:calc(12.5px*var(--ts-text-step,1));line-height:1.35}
 .attbl td:last-child{white-space:nowrap}
 /* round 16b: each step's link and its source, under its words */
-.attbl .atlnk{margin-top:3px;font-size:11px;color:var(--u-dim)}.attbl .atlnk small{font:700 9px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-right:4px;color:#8FB3E8}.attbl .atlnk span{opacity:.85}
+.attbl .atlnk{margin-top:3px;font-size:calc(11px*var(--ts-text-step,1));color:var(--u-dim)}.attbl .atlnk small{font:700 calc(9px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-right:4px;color:#8FB3E8}.attbl .atlnk span{opacity:.85}
 /* round 16c: Azu's intro lines, a row a set (its lines EN | PT, the green ▸ plays the tour at that step, that line said), the skipped blocks */
 .row:has(> div > .atin) > label{align-self:start;padding-top:24px}
-.atin .atint{margin:0}.atin td.gdvn{font:600 11px/1 var(--mono);color:#9AA0A6;padding-top:10px}
+.atin .atint{margin:0}.atin td.gdvn{font:600 calc(11px*var(--ts-text-step,1))/1 var(--mono);color:#9AA0A6;padding-top:10px}
 .atin td.gdva{white-space:nowrap;vertical-align:top;padding-top:6px}.atin td.gdva .del{margin-left:6px;vertical-align:middle}
 .atin textarea,.atin input{width:100%;box-sizing:border-box}
 .atin .atplay{width:24px;height:24px;border:0;border-radius:50%;padding:0;cursor:pointer;vertical-align:middle;

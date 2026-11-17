@@ -36,21 +36,21 @@ function motionOpts(type,withFamily){var a=[];if(withFamily)a.push(["family","Fa
 function matchQ(name){var q=ui.q.trim().toLowerCase();return !q||name.toLowerCase().indexOf(q)>=0}
 function matches(name,cat){var q=ui.q.trim().toLowerCase();return (ui.cat==="All"||cat===ui.cat)&&(!q||name.toLowerCase().indexOf(q)>=0)}
 function advice(m){if(m.type==="entrance"&&m.dur>600)return "Long for an entrance: the visitor waits "+m.dur+" ms to read. Fine for one hero moment.";if(m.type==="transition"&&m.dur>900)return "A slow turn: good for a story mode, tiring for a quick swipe.";if(m.type==="entrance"&&m.dist>80)return "A long travel: a dramatic entrance.";return ""}
-function motionBody(m){var ans=firstAnswer("motionBody.answer",m);if(ans!==undefined)return ans;var b=row("Name",'<input class="u" data-text="motion" value="'+esc(m.name)+'">',"The name styles and blocks pick it by.");
+function motionBody(m){var ans=firstAnswer("motionBody.answer",m);if(ans!==undefined)return ans;var b=row("Name",kField('data-text="motion" value="'+esc(m.name)+'"'),"The name styles and blocks pick it by.");
   if(m.type==="entrance"){b+=row("Comes in",seg("motion.from",["below","left","right","scale","wipe","none"],["Below","Left","Right","Scale","Wipe","In place"],m.from),"Where it enters from.",true)+
    row("Distance (pt)",slider("motion.dist",0,200,1,m.dist),"How far it travels.",true)+row("Tilt (°)",slider("motion.rot",-20,20,1,m.rot||0),"A rotation that settles to straight.",true)+
    row("Duration (ms)",slider("motion.dur",100,2000,10,m.dur,advice(m)),"Advice, not a cap: 250-500 ms reads best.",true)+row("Easing",seg("motion.ease",["out","overshoot","spring","inout"],["Ease Out","Overshoot","Spring","In-Out"],m.ease),"Overshoot and Spring give the little jump.",true)+
    row("Pieces",seg("motion.pieces",["whole","words","letters"],["Whole","Word by word","Letter by letter"],m.pieces),"Words and letters build a line of text.",true)+row("Stagger (ms)",slider("motion.stagger",0,300,1,m.stagger),"The delay between pieces or rows.",true)}
   else if(m.type==="transition")b+=row("Turn",seg("motion.style",["slide","cube","deck","flip","fade","zoom"],["Swipe","Cube","Card Deck","Flip","Cross-fade","Zoom"],m.style),"How one item gives way to the next.",true)+row("Duration (ms)",slider("motion.dur",150,2000,10,m.dur,advice(m)),"Advice: 400-700 ms.",true)+row("Easing",seg("motion.ease",["out","inout","spring"],["Ease Out","In-Out","Spring"],m.ease),"",true);
   else if(m.type==="scroll")b+=row("Strength",slider("motion.factor",0,0.5,0.01,m.factor),"How much the picture moves or grows.",true);
-  else if(m.type==="imported")b+=row("Source",seg("motion.source",["lottie","rive","video","unity"],["Lottie","Rive","Video + alpha","Unity Animation"],m.source),"Made in another tool (or a Unity prefab), imported as an asset.",true)+row("File",'<input class="u" data-text="motionfile" value="'+esc(m.file)+'">',"The asset in the wall's folder.",true)+row("Plays",seg("motion.trigger",["enter","loop","tap","scrub"],["On view","Loop","On tap","With scroll"],m.trigger),"With scroll scrubs it with the visitor's scroll.",true);
+  else if(m.type==="imported")b+=row("Source",seg("motion.source",["lottie","rive","video","unity"],["Lottie","Rive","Video + alpha","Unity Animation"],m.source),"Made in another tool (or a Unity prefab), imported as an asset.",true)+row("File",kField('data-text="motionfile" value="'+esc(m.file)+'"'),"The asset in the wall's folder.",true)+row("Plays",seg("motion.trigger",["enter","loop","tap","scrub"],["On view","Loop","On tap","With scroll"],m.trigger),"With scroll scrubs it with the visitor's scroll.",true);
   else b+=row("Period (ms)",slider("motion.dur",600,6000,50,m.dur),"One loop; loops stop under Reduce Motion.",true);
   return b;}
 function edCardV3(){var h='';
   /* Editor view: how foldouts behave + find */
-  h+='<div class="fo" style="padding:6px 8px"><div class="row" style="grid-template-columns:150px minmax(0,1fr) 22px"><label>Foldouts</label><div>'+seg("ui.single",["false","true"],["Many open","One at a time"],String(ui.single))+'</div>'+help("Editor preference (not saved to the wall): one open at a time closes the others at the same level.")+'</div>'+
+  h+='<div class="fo" style="padding:6px 8px">'+row("Foldouts",seg("ui.single",["false","true"],["Many open","One at a time"],String(ui.single)),"Editor preference (not saved to the wall): one open at a time closes the others at the same level.")+
    row("Open to level",seg("ui.level",["0","1","2","3"],["Closed","1","2","3"],String(ui.level)),"How deep the foldouts open by default.")+
-   '<div class="filters"><input class="u" data-q="1" placeholder="Find a part..." value="'+esc(ui.q)+'">'+["All"].concat(CATS).map(function(c){return'<button class="chip" type="button" data-cat="'+c+'" aria-pressed="'+(ui.cat===c)+'">'+c+'</button>'}).join("")+'</div></div>';
+   '<div class="filters">'+kField('data-q="1" placeholder="Find a part..." value="'+esc(ui.q)+'"')+["All"].concat(CATS).map(function(c){return'<button class="chip" type="button" data-cat="'+c+'" aria-pressed="'+(ui.cat===c)+'">'+c+'</button>'}).join("")+'</div></div>';
   h+=locked("Card Components")+locked("Sections")+locked("Navigation Bar")+locked("Locate Button");
   var b="";
   b+=fo("test","Test",["test","TEST"],row("Show the components demo",seg("test.on",["true","false"],["On","Off"],String(LAB.test.on)),"Adds a test block at the top of the chosen marker's About, in Scene and Play only. Never saved to the marker.")+
@@ -93,7 +93,7 @@ function edCardV3(){var h='';
   CATS.forEach(function(cat){var inner="";KINDS.filter(function(K){return K.c===cat&&matches(K.n,cat)}).forEach(function(K){var sts=D.blocks.styles[K.k]||[],d=defStyle(K.k);
     var cards='<div class="thumbs">'+sts.map(function(st){return'<button class="sc" type="button" data-pickstyle="'+st.id+'" aria-pressed="'+(ui.sel.style===st.id)+'">'+thumb(K.k,st)+'<span class="nm">'+(st.def?"<i>&#9733;</i>":"")+'<span>'+esc(st.name)+'</span><em>'+styleUses(st.id)+'</em></span></button>'}).join("")+'</div>';
     var st=styleById(ui.sel.style),sb="";
-    if(st&&kindOfStyle(st.id)===K.k){sb+=row("Name",'<input class="u" data-text="style" value="'+esc(st.name)+'">',"The name rows and patterns pick.");
+    if(st&&kindOfStyle(st.id)===K.k){sb+=row("Name",kField('data-text="style" value="'+esc(st.name)+'"'),"The name rows and patterns pick.");
       (OPTS[K.k]||[]).forEach(function(k){var dd=OPTDEF[k];if(k==="uses"){sb+=row(dd.l,sel("style.uses",D.blocks.effects.filter(function(f){return f.grp==="edge"||f.grp==="line"}).map(function(f){return[f.id,f.name+" ("+(f.grp==="edge"?"edge":"line")+")"]}),st.o.uses),dd.h,true);return}sb+=row(dd.l,seg("o."+k,dd.v,dd.vl,st.o[k]),dd.h,true)});
       sb+=row("Entrance",sel("style.enter",motionOpts("entrance",true),st.enter),"How it comes into view.",true);
       if(K.k==="carousel"&&st.o.layout==="one")sb+=row("Transition",sel("style.turn",motionOpts("transition",false).filter(function(x){return x[0]!=="none"}),st.turn||"t_slide"),"How one picture gives way to the next.",true);
@@ -104,7 +104,7 @@ function edCardV3(){var h='';
   b+=fo("elements","Elements",["new","NEW"],elb,2);
   /* Patterns */
   var pb='<div class="note">A pattern owns its rows\' styles; a marker only fills its content.</div>';
-  D.blocks.patterns.forEach(function(p){if(!matches(p.name,p.cat))return;var u=patternUses(p.id),body=patThumb(p)+row("Name",'<input class="u" data-text="pattern" data-pid="'+p.id+'" value="'+esc(p.name)+'">',"The name a marker picks.");
+  D.blocks.patterns.forEach(function(p){if(!matches(p.name,p.cat))return;var u=patternUses(p.id),body=patThumb(p)+row("Name",kField('data-text="pattern" data-pid="'+p.id+'" value="'+esc(p.name)+'"'),"The name a marker picks.");
     body+='<table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:34%">Element</th><th>Style</th><th style="width:80px"></th></tr></thead><tbody>'+p.rows.map(function(r,i){var opts=(D.blocks.styles[r.kind]||[]).map(function(s){return[s.id,s.name+(s.def?" ★":"")]});if(r.style&&!styleById(r.style))opts.unshift([r.style,"(missing)"]);
       return'<tr><td class="uses">'+(i+1)+'</td><td><span class="kicon">'+KIND[r.kind].ab+'</span>'+KIND[r.kind].n+'</td><td>'+sel("prow."+p.id+"."+i,opts,r.style)+'</td><td><button class="del" type="button" data-pmove="'+p.id+'.'+i+'" data-dir="-1">^</button> <button class="del" type="button" data-pmove="'+p.id+'.'+i+'" data-dir="1">v</button> <button class="del" type="button" data-pdel="'+p.id+'.'+i+'">&#128465;</button></td></tr>'}).join("")+'</tbody></table>'+
      '<div class="note">+ Add element</div><div class="btnrow">'+KINDS.map(function(K){return'<button class="ubtn sm" type="button" data-padd="'+p.id+'.'+K.k+'">'+K.n+'</button>'}).join("")+'</div><div class="btnrow"><button class="del" type="button" data-del="pattern" data-id="'+p.id+'" '+(u?"disabled":"")+'>Delete pattern</button></div>';
@@ -114,7 +114,7 @@ function edCardV3(){var h='';
   h+=fo("bc","Block Components",["new","NEW"],b,1);
   /* Block Library */
   var lb='<div class="note">A block earns its place with behaviour, data or an owner; arrangements of words and pictures are patterns, placed by the Inline block. '+esc(GONE)+'</div><div class="bgrid">';
-  LIB.forEach(function(r){if(!matchQ(r[1]))return;lb+='<button class="sc bcard" type="button" data-block="'+esc(r[1])+'" aria-pressed="'+(ui.sel.block===r[1])+'">'+libThumb(r[1])+'<span class="nm">'+esc(r[1])+(r[2]==="new"?' <span class="badge new">NEW</span>':'')+'</span><span class="from">'+esc(r[0])+' · built from '+esc(r[4])+'</span></button>'});
+  LIB.forEach(function(r){if(!matchQ(r[1]))return;lb+='<button class="sc bcard" type="button" data-block="'+esc(r[1])+'" aria-pressed="'+(ui.sel.block===r[1])+'">'+libThumb(r[1])+'<span class="nm">'+esc(r[1])+(r[2]==="new"?' '+badge("new","NEW"):'')+'</span><span class="from">'+esc(r[0])+' · built from '+esc(r[4])+'</span></button>'});
   lb+='</div>';var cur=LIB.filter(function(r){return r[1]===ui.sel.block})[0];if(cur)lb+='<div class="tip"><b>'+esc(cur[1])+'</b> · '+esc(cur[3])+' Its own options (Block Library defaults) and its preview / page settings live here; a marker places it and fills its content.</div>';
   h+=fo("library","Block Library",["ext","EXTENDED"],lb,1);
   h+=jsonBox("config.json · card_settings.block_components",bcJson());return h;}
@@ -124,9 +124,9 @@ function mv2(kind,i){return'<button class="del" type="button" data-'+kind+'="'+i
 function cardThumb(b){var h=noBtn(blockPreview(b,0)).replace(/class="mv pre[^"]*"/g,'class=""').replace(/data-go="[^"]*"/g,"");return '<div class="thumb sm cv '+themeClasses()+'" style="width:72px;height:44px"><div class="tin" style="transform:scale(.21)">'+h+'</div></div>'}
 function fieldsFor(kind,c,path){var f=FIELDS[kind]||[],h='<div class="fields">';if(!f.length)return '<span class="uses">No content: the element draws from its style (and the wall\'s data).</span>';
   f.forEach(function(x){var key=x[0],type=x[1],lab=x[2],v=c[key];
-   if(type==="ltext"){v=v||{en:"",pt:""};langCodes().forEach(function(lg){h+=row(lab+" · "+lg.toUpperCase(),'<textarea class="u" rows="2" data-field="'+path+'|'+key+'|'+lg+'">'+esc(v[lg]||"")+'</textarea>',lg==="en"?"One per language; empty in PT falls back to EN.":"")})}
-   else if(type==="litems"){v=v||{en:[],pt:[]};langCodes().forEach(function(lg){h+=row(lab+" · "+lg.toUpperCase(),'<textarea class="u" rows="3" data-field="'+path+'|'+key+'|'+lg+'|lines">'+esc((v[lg]||[]).join("\n"))+'</textarea>',"")})}
-   else if(type==="text")h+=row(lab,'<input class="u" data-field="'+path+'|'+key+'" value="'+esc(v||"")+'">',"");
+   if(type==="ltext"){v=v||{en:"",pt:""};langCodes().forEach(function(lg){h+=row(lab+" · "+lg.toUpperCase(),kAreaTag('rows="2" data-field="'+path+'|'+key+'|'+lg+'"')+esc(v[lg]||"")+'</textarea>',lg==="en"?"One per language; empty in PT falls back to EN.":"")})}
+   else if(type==="litems"){v=v||{en:[],pt:[]};langCodes().forEach(function(lg){h+=row(lab+" · "+lg.toUpperCase(),kAreaTag('rows="3" data-field="'+path+'|'+key+'|'+lg+'|lines"')+esc((v[lg]||[]).join("\n"))+'</textarea>',"")})}
+   else if(type==="text")h+=row(lab,kField('data-field="'+path+'|'+key+'" value="'+esc(v||"")+'"'),"");
    else if(type==="img")h+=row(lab,'<div class="assets">'+ASSETS.map(function(a){return'<button type="button" data-asset="'+path+'|'+key+'|'+a+'" aria-pressed="'+(v===a)+'" style="background-image:url('+IMG[a]+')" aria-label="'+a+'"></button>'}).join("")+'</div>',"A picture from the wall's media folder.");
    else if(type==="imgs"){v=v||[];h+=row(lab,'<div class="assets">'+ASSETS.map(function(a){return'<button type="button" data-assets="'+path+'|'+key+'|'+a+'" aria-pressed="'+(v.indexOf(a)>=0)+'" style="background-image:url('+IMG[a]+')" aria-label="'+a+'"></button>'}).join("")+'</div>',"Tap to add or remove; the order is the tap order.")}});
   return h+'</div>';}

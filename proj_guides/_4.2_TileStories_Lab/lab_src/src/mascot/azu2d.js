@@ -28,16 +28,16 @@ function azMood(){var st=D.tour.guideSteps[G.i];if(!D.guide.moods)return"smile";
 function restShape(md){return{big:"big",serious:"serious",surprised:"surprised",thinking:"thinking"}[md]||"rest"}
 /* the demo point's moods: the loss in 1755 is serious, the fun fact surprising, the quiz thoughtful, the end delighted */
 (function(){var md={g1:"serious",g2:"surprised",g7:"serious",g9:"thinking",g10:"big"};D.tour.guideSteps.forEach(function(s){if(md[s.id])s.mood=md[s.id]})})();
-function azApply(){var m=ph.querySelector(".mascot");if(!m)return;var md=azMood();m.dataset.mood=md;m.classList.toggle("lively",D.guide.life==="lively");if(!G.lipT)azMouth(m,restShape(md))}
+function azApply(){var m=ph.querySelector(".mascot");if(!m)return;var md=azMood();m.dataset.mood=md;m.classList.toggle("lively",guideLife()==="lively");if(!G.lipT)azMouth(m,restShape(md))}
 /* the mouth follows the words: each word's letters give 1-3 shapes over the word's time (the voice's own visemes in the app) */
 function shapesOf(w){var out=[],m={a:"A",á:"A",à:"A",ã:"A",â:"A",e:"E",é:"E",ê:"E",i:"E",í:"E",o:"O",ó:"O",ô:"O",õ:"O",u:"O",ú:"O",m:"M",b:"M",p:"M"};
   String(w).toLowerCase().replace(/[^\p{L}]/gu,"").split("").forEach(function(c){var s=m[c];if(s&&out[out.length-1]!==s)out.push(s)});if(!out.length)out.push("E");
   if(out.length>3)out=[out[0],out[Math.floor(out.length/2)],out[out.length-1]];return out}
-on("markWord.after",function(k){if(!D.guide.lips||P.reduce||!G.words[k])return;var m=ph.querySelector(".mascot");if(!m)return;
+on("markWord.after",function(k){if(!D.guide.lips||reduceMotion()||!G.words[k])return;var m=ph.querySelector(".mascot");if(!m)return;
   (G.lipT||[]).forEach(clearTimeout);var sh=shapesOf(G.words[k].w),dur=Math.max(120,wordMs(k)),per=dur/(sh.length+.6);
   G.lipT=sh.map(function(s,i){return setTimeout(function(){azMouth(ph.querySelector(".mascot"),s)},i*per)}).concat([setTimeout(function(){G.lipT=null;azMouth(ph.querySelector(".mascot"),restShape(azMood()))},sh.length*per)])});
 /* blinks: every 2.5-5 s, never in sync with anything */
-function azBlink(){clearTimeout(G.blinkT);G.blinkT=setTimeout(function(){var m=ph.querySelector(".mascot");if(m&&!P.reduce){m.classList.add("blink");setTimeout(function(){m.classList.remove("blink")},140)}if(G.on)azBlink()},2500+Math.random()*2500)}
+function azBlink(){clearTimeout(G.blinkT);G.blinkT=setTimeout(function(){var m=ph.querySelector(".mascot");if(m&&!reduceMotion()){m.classList.add("blink");setTimeout(function(){m.classList.remove("blink")},140)}if(G.on)azBlink()},2500+Math.random()*2500)}
 on("renderGuide.after",function(){var m=ph.querySelector(".mascot");if(!m)return;m.setAttribute("role","button");m.setAttribute("aria-label",TXT("mascot_name"));m.tabIndex=-1;azApply()});
 on("startTour.before",function(){G.moment=null;G.talkFrom=performance.now()});on("startTour.after",function(){azBlink()});
 
@@ -50,10 +50,10 @@ function azBubble(txt,ms){var m=azuEl();if(!m)return;var o=ph.querySelector(".az
   var mid=m.classList.contains("center");b.classList.toggle("mid",mid);ph.appendChild(b);
   if(m.classList.contains("azfab")){b.classList.add("byfab");placeNear(b)}else b.style.top=(mid?ph.offsetHeight*.42-48:m.offsetTop-40)+"px";clearTimeout(G.bubT);G.bubT=setTimeout(function(){b.remove()},ms||1800)}
 function azReact(cls,ms,mood){var m=azuEl();if(!m)return;m.classList.remove("r-giggle","r-spin","r-jump","r-wink","r-blush","r-fall","r-laugh","r-eat","r-drink");void m.offsetWidth;
-  if(!P.reduce||cls==="r-wink"||cls==="r-blush")m.classList.add(cls);if(mood)azMouth(m,mood);clearTimeout(G.reactT);G.reactT=setTimeout(function(){m.classList.remove(cls);azApply()},ms||800)}
+  if(!reduceMotion()||cls==="r-wink"||cls==="r-blush")m.classList.add(cls);if(mood)azMouth(m,mood);clearTimeout(G.reactT);G.reactT=setTimeout(function(){m.classList.remove(cls);azApply()},ms||800)}
 function haptic(){try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}}
 var POKES=["r-giggle","r-spin","r-jump","r-wink","r-blush","hey"];
-function azPoke(){haptic();var calm=D.guide.life!=="lively",pool=calm?["r-wink","r-blush"]:POKES.filter(function(x){return(G.lastPokes||[]).indexOf(x)<0}),r=pool[Math.floor(Math.random()*pool.length)];
+function azPoke(){haptic();var calm=guideLife()!=="lively",pool=calm?["r-wink","r-blush"]:POKES.filter(function(x){return(G.lastPokes||[]).indexOf(x)<0}),r=pool[Math.floor(Math.random()*pool.length)];
   G.lastPokes=((G.lastPokes||[]).concat([r])).slice(calm?-1:-3);G.pokes=(G.pokes||0)+1;
   if(r==="hey"){azReact("r-jump",700,"surprised");azBubble(TXT("mascot_hey"))}else azReact(r,800,r==="r-wink"||r==="r-blush"?"big":"A");
   emit("mascot.poked",r);return r}
@@ -116,7 +116,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var f=innerOf(d,"m3");if(!f)return d.innerHTML;
   f.insertAdjacentHTML("afterbegin",row("Solemn point",pseg("D.poi.solemn",["false","true"],["No","Yes"]),"A memorial, a church, a tragedy: the mascot keeps a serious face, and no Fun shows on it (Guide › 3 · Games on the tour and 4 · The mascot speaks up › Fun: no game, no joke, no hunt invitation, no seasonal line; fixed)."));
   var st=ui.sel.gstep&&byId(D.tour.guideSteps,ui.sel.gstep),slot=st&&d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');
-  if(slot)slot.insertAdjacentHTML("afterbegin",row("The mascot's mood",'<select class="u" data-azmood="'+st.id+'">'+Object.keys(MOODS).map(function(k){return'<option value="'+k+'"'+((st.mood||"smile")===k?" selected":"")+'>'+MOODS[k]+'</option>'}).join("")+'</select>',"The mascot's face during this step."));
+  if(slot)slot.insertAdjacentHTML("afterbegin",row("The mascot's mood",kSelectTag('data-azmood="'+st.id+'"')+Object.keys(MOODS).map(function(k){return'<option value="'+k+'"'+((st.mood||"smile")===k?" selected":"")+'>'+MOODS[k]+'</option>'}).join("")+'</select>',"The mascot's face during this step."));
   return d.innerHTML});
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.azmood)return;e.stopImmediatePropagation();byId(D.tour.guideSteps,t.dataset.azmood).mood=t.value;azApply()},true);
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-aztry]");if(!t)return;e.stopPropagation();var k=t.dataset.aztry;if(!G.on){startTour()}

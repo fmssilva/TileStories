@@ -45,9 +45,9 @@ const url = labUrl('#probe');
   ok('Style Tile: the 2.5D drawing, no canvas', await R('var m=ph.querySelector(".mascot");!m.querySelector("canvas")&&getComputedStyle(m.querySelector("svg")).display!=="none"'));
   await R('stopTour();D.guide.azuStyle="light"');
   // 7. Reduce Motion: the walk is a cut, the shader still
-  await R('P.reduce=true;ui.stop="closed";renderPhone(false);setOverlay("ask",true);camLayer();azWalk("painting")'); await p.waitForTimeout(150);
+  await R('P.profile.motion="reduced";ui.stop="closed";renderPhone(false);setOverlay("ask",true);camLayer();azWalk("painting")'); await p.waitForTimeout(150);
   const rm = await R('var w=ph.querySelector(".azwalker");[w?w.className:null,ui.stop,overlayOn("ask"),D.guide.azuStyle,G.on]'); ok('Reduce Motion: the walk is a cut (it is already there)', rm[0] && rm[0].indexOf('arrived') >= 0, rm);
-  await R('P.reduce=false;setOverlay("ask",false);camLayer()');
+  await R('P.profile.motion="phone";setOverlay("ask",false);camLayer()');
   // 8. the Editor
   ok('Editor: Mascot has Style, Walks to the wall and three Try', await R('ui.tab="guide";renderEditor();var f=ed.querySelector(\'[data-fo="s7mascot"]\');!!f&&/Tile of light/.test(f.textContent)&&/Walks to the wall/.test(f.textContent)&&f.querySelectorAll("[data-azqtry]").length===3'));
   ok('no page errors', errs.length === 0, errs.slice(0, 3));

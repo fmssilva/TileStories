@@ -22,18 +22,18 @@ const url = labUrl('#probe');
   for (const s of ['s', 'm', 'l']) { await edClick(`[data-set="@D.guide.azuSize"][data-v="${s}"]`); await W(400); dims[s] = await R('var m=ph.querySelector(".mascot"),c=m&&m.querySelector(".azgl");[m.offsetWidth,m.offsetHeight,c?c.offsetWidth:0]'); }
   ok('...Small 80 %, Medium 56 px wide, Large 135 % (the drawing and the canvas alike)', dims.m[0] === 56 && Math.abs(dims.s[0] - 56 * .8) <= 1 && Math.abs(dims.l[0] - 56 * 1.35) <= 1 && Math.abs(dims.l[2] - 64 * 1.35) <= 1, dims);
   await edClick('[data-set="@D.guide.azuSize"][data-v="m"]'); await W(300);
-  // 2. Character per audience: a row in Looks per audience, "Same as the guide" for each by default
-  await R('ui.tab="card";renderEditor();ed.querySelector(\'[data-fo="s8look"]\')&&(ed.querySelector(\'[data-fo="s8look"]\').open=true)');
-  const sels = await R('Array.from(ed.querySelectorAll(\'[data-sel^="@D.wall.aud.looks."][data-sel$=".char"]\')).map(function(s){return s.dataset.sel+"="+s.options[s.selectedIndex].text+"/"+s.options.length})');
-  ok('Looks per audience: a Character for Family, Explorer and Expert, each "Same as the guide", with every source and model', sels.length === 3 && sels.every(s => /=Same as the guide\/8$/.test(s)), sels);
+  // 2. Character per audience: a row in App › Profiles › Audience, "Same as the guide" for each by default
+  await R('ui.tab="app";ui.op["ap:prof"]=true;ui.op.s8look=true;renderEditor()');
+  const sels = await R('Array.from(ed.querySelectorAll(\'[data-sel^="@D.app.audiences."][data-sel$=".character"]\')).map(function(s){return s.dataset.sel+"="+s.options[s.selectedIndex].text+"/"+s.options.length})');
+  ok('App › Profiles › Audience: a Character for Family, Explorer and Expert, each "Same as the guide", with every source and model', sels.length === 3 && sels.every(s => /=Same as the guide\/8$/.test(s)), sels);
   // Family = the mouse; previewing as Family turns the guide's Azu into the 3D mouse; Explorer keeps the guide's own
-  await openAbove('[data-sel="@D.wall.aud.looks.family.char"]'); await p.locator('[data-sel="@D.wall.aud.looks.family.char"]').selectOption('glb:mouse'); await W(300);
-  await p.locator('[data-set="@P.vis.aud"][data-v="family"]').first().click(); await W(500);
+  await openAbove('[data-sel="@D.app.audiences.family.character"]'); await p.locator('[data-sel="@D.app.audiences.family.character"]').selectOption('glb:mouse'); await W(300);
+  await p.locator('#pbar [data-pf="audience|family"]').first().click(); await W(500);
   await p.waitForFunction(() => LAB.run('Azu3D.state().ready&&Azu3D.state().model==="mouse"'), null, { timeout: 60000 }).catch(() => {});
   const fam = await R('[D.guide.azuStyle,D.guide.azuModel,Azu3D.state().model,!!ph.querySelector(".mascot .az3d")]');
   ok('Preview as Family: the guide\'s Azu is the 3D mouse', fam[0] === 'glb' && fam[1] === 'mouse' && fam[2] === 'mouse' && fam[3], fam);
-  await openAbove('[data-sel="@D.wall.aud.looks.expert.char"]'); await p.locator('[data-sel="@D.wall.aud.looks.expert.char"]').selectOption('light'); await W(300);
-  await p.locator('[data-set="@P.vis.aud"][data-v="expert"]').first().click(); await W(600);
+  await openAbove('[data-sel="@D.app.audiences.expert.character"]'); await p.locator('[data-sel="@D.app.audiences.expert.character"]').selectOption('light'); await W(300);
+  await p.locator('#pbar [data-pf="audience|expert"]').first().click(); await W(600);
   ok('Preview as Expert (Tile of light): the shader\'s tile again', await R('D.guide.azuStyle==="light"&&!!ph.querySelector(".mascot .azgl:not(.az3d)")&&!ph.querySelector(".az3d")'));
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');

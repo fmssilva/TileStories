@@ -50,9 +50,9 @@ const url = labUrl('#probe');
   await go('D.guide.cue="bar"');
   ok('The left bar (round 22, the default): the bar beside the block, no spotlight', await R('!ph.querySelector(".gspot.on")&&!!ph.querySelector(".gtold.on")'));
   // 5. Reduce Motion: a crossfade, not a glide
-  await go('D.guide.cue="spotlight";P.reduce=true'); await reach(0);
+  await go('D.guide.cue="spotlight";P.profile.motion="reduced"'); await reach(0);
   ok('Reduce Motion: the picture crossfades to the spot (no glide)', await R('var t=T8.img().style.transition;/opacity/.test(t)&&!/object-view-box/.test(t)'));
-  await R('P.reduce=false');
+  await R('P.profile.motion="phone"');
   // 6. the visitor takes over (pause): the light and the arm step back
   await go(); await R('pauseTour()'); await p.waitForTimeout(200);
   ok('Paused: no spotlight, Azu lowers its arm', await R('!ph.querySelector(".gspot.on")&&!ph.querySelector(".marm.on")'));

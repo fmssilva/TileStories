@@ -1,9 +1,9 @@
 /* The blind Voice test: the voice sets side by side, stars, saved. */
 /* ----- the lines of this point, for the coverage and the test ----- */
-function guideLines(lang){var keepL=P.lang,keepA=P.vis.aud,out=[],seen={};P.lang=lang;
+function guideLines(lang){var keepL=P.lang,keepA=P.profile.audience,out=[],seen={};P.lang=lang;
   var add=function(id,label,t){t=String(t||"").trim();if(!t||seen[t])return;seen[t]=1;out.push({id:id,label:label,text:t})};
-  AUDS.forEach(function(a){P.vis.aud=a;ovMap();(ui.fullSteps||D.tour.guideSteps).forEach(function(st,j){add(st.id,"Step "+(j+1)+(a!=="explorer"?" · "+AUDN[a]:""),stepText(st));if(st.after)add(st.id+"a","Step "+(j+1)+" · after",L(st.after))})});
-  P.vis.aud=keepA;["guide_intro","guide_moving_on","guide_nudge_flip_1","guide_nudge_flip_2","guide_try_moveon","guide_after_flip","guide_after_answer"].forEach(function(k){add(k,k.replace("guide_","").replace(/_/g," "),k==="guide_intro"?introLine(P.lang,pointName()||"The Ribeira Palace"):TXT(k))});
+  PROFILE_AUDIENCES.forEach(function(a){P.profile.audience=a;ovMap();(ui.fullSteps||D.tour.guideSteps).forEach(function(st,j){add(st.id,"Step "+(j+1)+(a!=="explorer"?" · "+AUDN[a]:""),stepText(st));if(st.after)add(st.id+"a","Step "+(j+1)+" · after",L(st.after))})});
+  P.profile.audience=keepA;["guide_intro","guide_moving_on","guide_nudge_flip_1","guide_nudge_flip_2","guide_try_moveon","guide_after_flip","guide_after_answer"].forEach(function(k){add(k,k.replace("guide_","").replace(/_/g," "),k==="guide_intro"?introLine(P.lang,pointName()||"The Ribeira Palace"):TXT(k))});
   P.lang=keepL;ovMap();return out}
 /* ----- the blind test: a line, the voices in a shuffled order as A, B, C…, a score each, then the names and everyone's means ----- */
 var vtDB=null,vtUser=null;(window.claude&&window.claude.use?Promise.all([window.claude.use("db"),window.claude.use("user")]):Promise.resolve([null,null])).then(function(r){vtDB=r[0];vtUser=r[1]}).catch(function(){});
@@ -27,10 +27,10 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
   var vt=d.querySelector('[data-fo="s7voice"]');if(!vt)return d.innerHTML;
   var line=LAB.vt.line||"",opts=lines.filter(function(l){return vtSets(l.text).length>=2}),body;
   if(sets.length<2)body='<div class="note">Render at least two voice sets (two providers or two voices) to compare them here.</div>';
-  else{body=row("Line",'<select class="u" data-vtline="1">'+'<option value="">(pick a line)</option>'+opts.map(function(l){return'<option'+(l.text===line?" selected":"")+' value="'+esc(l.text)+'">'+esc(l.label+" · "+l.text.slice(0,48))+'</option>'}).join("")+'</select>',"A line rendered by two or more voices, in the language on the phone.")+
+  else{body=row("Line",kSelectTag('data-vtline="1"')+'<option value="">(pick a line)</option>'+opts.map(function(l){return'<option'+(l.text===line?" selected":"")+' value="'+esc(l.text)+'">'+esc(l.label+" · "+l.text.slice(0,48))+'</option>'}).join("")+'</select>',"A line rendered by two or more voices, in the language on the phone.")+
       (line?'<div class="btnrow"><button class="ubtn sm" type="button" data-vtstart="1">'+(LAB.vt.order.length?"New round":"Start")+'</button></div>':"");
     if(line&&LAB.vt.order.length){body+='<table class="tbl vtt"><thead><tr><th>Voice</th><th></th><th>Natural</th>'+(P.lang==="pt"?'<th>pt-PT accent</th>':"")+'<th>Best</th></tr></thead><tbody>'+LAB.vt.order.map(function(id,i){var x=LAB.vt.ratings[id]||{},s=voiceSets().filter(function(z){return z.id===id})[0];
-        return'<tr><td><b>'+String.fromCharCode(65+i)+'</b>'+(LAB.vt.saved&&s?' <span class="uses">'+esc(s.label)+'</span>':"")+'</td><td><button class="ubtn sm" type="button" data-vtplay="'+i+'">▶ Play</button></td><td>'+stars(id,"nat",x.nat||0)+'</td>'+(P.lang==="pt"?'<td>'+stars(id,"acc",x.acc||0)+'</td>':"")+'<td><input type="radio" name="vtbest" data-vtbest="'+id+'"'+(LAB.vt.best===id?" checked":"")+'></td></tr>'}).join("")+'</tbody></table>'+
+        return'<tr><td><b>'+String.fromCharCode(65+i)+'</b>'+(LAB.vt.saved&&s?' <span class="uses">'+esc(s.label)+'</span>':"")+'</td><td><button class="ubtn sm" type="button" data-vtplay="'+i+'">▶ Play</button></td><td>'+stars(id,"nat",x.nat||0)+'</td>'+(P.lang==="pt"?'<td>'+stars(id,"acc",x.acc||0)+'</td>':"")+'<td>'+kFieldBare('type="radio" name="vtbest" data-vtbest="'+id+'"'+(LAB.vt.best===id?" checked":""))+'</td></tr>'}).join("")+'</tbody></table>'+
         '<div class="btnrow"><button class="ubtn sm" type="button" data-vtsave="1">Save my scores and show the names</button></div>'+(LAB.vt.note?'<div class="note">'+esc(LAB.vt.note)+'</div>':"")}
     if(LAB.vt.results){var r=LAB.vt.results;body+='<table class="tbl"><thead><tr><th>Results (everyone)</th><th>Natural</th><th>Accent</th><th>Best</th><th>Scores</th></tr></thead><tbody>'+Object.keys(r).map(function(id){var s=voiceSets().filter(function(z){return z.id===id})[0],x=r[id];
         return'<tr><td>'+esc(s?s.label:id)+'</td><td>'+(x.n?(x.nat/x.n).toFixed(2):"-")+'</td><td>'+(x.na?(x.acc/x.na).toFixed(2):"-")+'</td><td>'+x.best+'</td><td>'+x.n+'</td></tr>'}).join("")+'</tbody></table>'}}

@@ -131,13 +131,13 @@ function gdPointLine(it){var id=it.base||it.id,ls=langCodes(),go=function(t,w){r
 /* a cue's form (App › The card): Identity (Label), Says (its words, where it has any), How often (Shows, the gesture, Done when), Things to
    try; the fixed ones in words and its read-back below */
 function gdCueRow(it){var p="D.guidance.items."+it.id+".",r=+D.guidance.cueRoom||0;
-  var sum='<span class="gdi">'+gdDragH(it)+'<span class="gdon">'+pseg(p+"on",["true","false"],["On","Off"])+'</span><b>'+esc(it.label)+'</b><span class="badge">CUE</span>'+gdDots(it)+
+  var sum='<span class="gdi">'+gdDragH(it)+'<span class="gdon">'+pseg(p+"on",["true","false"],["On","Off"])+'</span><b>'+esc(it.label)+'</b>'+badge("","CUE")+gdDots(it)+
     '<span class="gdhow">'+esc(gdHowOften(it))+'</span><button type="button" class="ubtn sm gdshow" data-gdshow="'+it.id+'" title="Show it on the card now">&#9656; Show now</button></span>';
   var words=it.id==="label"?'<div class="note">Says: the Locate Button\'s own label, “'+esc(TXT("locate_label"))+'” (Languages &amp; Terms, owned by Card Controls › Locate Button).</div>':
     it.says?txPanel("gd:i:"+it.id):'<div class="note">No words: motion on the element only.</div>';
   var tr=gdTryRows(it,!(it.says&&it.id!=="label"),true);
   return{sum:sum,groups:[
-    {k:"identity",t:"Identity",s:it.label+" · a cue of The card (cues)",html:row("Label",'<input class="u" data-path="'+p+'label" value="'+esc(it.label)+'">',"Editor only: the cue's name in these lists, in Card Controls > Hints, the Log and the scenes.")},
+    {k:"identity",t:"Identity",s:it.label+" · a cue of The card (cues)",html:row("Label",kField('data-path="'+p+'label" value="'+esc(it.label)+'"'),"Editor only: the cue's name in these lists, in Card Controls > Hints, the Log and the scenes.")},
     {k:"says",t:"Says",s:it.id==="label"?"the Locate Button's own label":it.says?"its words over the bar":"no words: motion on the element only",html:words},
     {k:"much",t:"How often",s:gdHowOften(it),html:row("Shows",pseg(p+"shows",GD_CUE_SHOWS.map(function(x){return x[0]}),GD_CUE_SHOWS.map(function(x){return x[1]})),"Once a visit: once it has shown, not again this visit. Every card: once on each card the visitor opens. Off (the row's On): never. A cue is not a tip: the tips' limits (at most a minute, a visit, App's cap) do not count it.")+
       (GD_GESTURE[it.about]?row("Shows the gesture",pseg(p+"gesture",["true","false"],["On","Off"]),"A translucent finger does "+GD_GESTURE_WORDS[GD_GESTURE[it.about]]+" once with the cue, beside its element. (This cue is skipped under Reduce Motion, a movement.)"):"")+
@@ -151,7 +151,7 @@ function gdCueRow(it){var p="D.guidance.items."+it.id+".",r=+D.guidance.cueRoom|
 function gdStepRow(it){var p="D.guidance.items."+it.id+".";
   var sum='<span class="gdi">'+gdDragH(it)+'<span class="gdon">'+pseg(p+"on",["true","false"],["On","Off"])+'</span><b>'+esc(it.label)+'</b><span class="gdhow">'+esc(gdHowOften(it))+'</span><button type="button" class="ubtn sm gdshow" data-gdshow="'+it.id+'" title="Walk the card from this step">&#9656; Show now</button></span>';
   return{sum:sum,groups:[
-    {k:"identity",t:"Identity",s:it.label+" · a step of How to use the card",html:row("Label",'<input class="u" data-path="'+p+'label" value="'+esc(it.label)+'">',"Editor only: the step's name in these lists and the read-back.")},
+    {k:"identity",t:"Identity",s:it.label+" · a step of How to use the card",html:row("Label",kField('data-path="'+p+'label" value="'+esc(it.label)+'"'),"Editor only: the step's name in these lists and the read-back.")},
     {k:"says",t:"Says",s:"its line in the walkthrough",html:txPanel("gd:i:"+it.id)},
     {k:"show",t:"Show",s:"focus: "+gdLow(gdNameOf(GD_STEP_FOCUS,it.focus)),html:row("Focus",pseg(p+"focus",GD_STEP_FOCUS.map(function(x){return x[0]}),GD_STEP_FOCUS.map(function(x){return x[1]})),"How the step marks its control: as the tour's own Focus (Guide › The tour › Focus: "+gdNameOf([["spotlight","Spotlight"],["ring","Soft ring"],["none","None"]],D.guide.cue)+"), Spotlight (the rest dims, the control cut out), Ring, or None. A walkthrough step may use the Spotlight.")}],
    foot:'<div class="note gdrb">'+esc(gdReadBack(it))+'</div>'}}
@@ -172,12 +172,12 @@ function gdOtherWords(it,shown){var ks=(TXO["gd:i:"+(it.base||it.id)]||[]).filte
   return ks.length?'<div class="sub2">Its other words <span class="sub">· Languages &amp; Terms, owned here</span></div>'+txPanel("gd:i:"+(it.base||it.id),ks):""}
 /* a tip's form: Identity, Says, About, Show, When, Only if, How much, Things to try; the fixed ones, its warnings and its read-back below */
 function gdTipForm(it){var p="D.guidance.items."+it.id+".",k=gdKindOf(it),g=gdGroupOf(it),i=g?g.items.indexOf(it.id):0,pv=i>0&&g.mode==="order"?D.guidance.items[g.items[i-1]]:null,wn=gdWarnsOf(it.id),sp=gdSpotOk(it),gs=GD_GESTURE[it.about];
-  var sum='<span class="gdi">'+gdDragH(it)+'<span class="gdon">'+pseg(p+"on",["true","false"],["On","Off"])+'</span><b>'+esc(it.label)+'</b>'+(it.essential?'<span class="badge new">ESSENTIAL</span>':"")+
-    (wn.length?'<span class="badge gdwb" title="'+esc(wn.map(function(w){return w.text}).join(" · "))+'">&#9888; '+wn.length+'</span>':"")+gdDots(it)+
+  var sum='<span class="gdi">'+gdDragH(it)+'<span class="gdon">'+pseg(p+"on",["true","false"],["On","Off"])+'</span><b>'+esc(it.label)+'</b>'+(it.essential?badge("new","ESSENTIAL"):"")+
+    (wn.length?badge("gdwb","&#9888; "+wn.length,'title="'+esc(wn.map(function(w){return w.text}).join(" · "))+'"'):"")+gdDots(it)+
     '<span class="gdhow">'+esc(gdHowOften(it))+'</span><button type="button" class="ubtn sm gdshow" data-gdshow="'+it.id+'" title="Show it on the phone now">&#9656; Show now</button></span>';
   var tr=gdTryRows(it,false,true),only=gdOnlyList(it);
   var G=[
-    {k:"identity",t:"Identity",s:it.label+" · in "+(g?(k?k.name+" › ":"")+g.name:"no group"),html:row("Label",'<input class="u" data-path="'+p+'label" value="'+esc(it.label)+'">',"Editor only: the item's name in these lists, in the read-back, the Log and the scenes. The visitor never sees it.")+
+    {k:"identity",t:"Identity",s:it.label+" · in "+(g?(k?k.name+" › ":"")+g.name:"no group"),html:row("Label",kField('data-path="'+p+'label" value="'+esc(it.label)+'"'),"Editor only: the item's name in these lists, in the read-back, the Log and the scenes. The visitor never sees it.")+
       row("Group",psel(p+"group",gdGroupOpts()),"The group it belongs to, and with it its kind (App, Content): its group's On, weight, cap and gap hold for it. In an In order group it waits for the one before it. Moving it puts it at the end of the new group (drag ≡ to reorder there).")},
     {k:"says",t:"Says",s:gdSaysSum(it,k),keys:["says","saysAud","saysBack"],html:gdSaysGroup(it,p,k)},
     {k:"about",t:"About",s:it.perPoint?"its point, in the middle":gdNameOf(GD_ABOUT_OPTS,it.about)+(it.mustSee?" · on the screen first":""),html:(it.perPoint?'<div class="note">About: '+esc(GD_ABOUT_WORDS.point)+'</div>':row("About",psel(p+"about",GD_ABOUT_OPTS),"Its target: Nothing (the bubble at the ✦), the nearest marker, the point in the middle (one with a tour) or the ✦. The mascot goes beside it, points, and its focus is on it; the bubble is never over it."))+
@@ -261,11 +261,11 @@ on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   /* 6 · Preview & Test (round 14): the tools first (Start the app, below; Today is, Show next now, Why not now?, the Log), then the
      visitor (one line, its Details folded), the visitor's settings (stand-ins), Simulate a visit; the Voice test after it (guide-tab.js) */
   var g0=innerOf(d,"gt0");if(g0)g0.insertAdjacentHTML("afterbegin",
-    row("Today is",'<input type="date" class="u gdtoday" data-sel="@LAB.gdToday" value="'+esc(LAB.gdToday||"")+'" aria-label="Today is">',"The date the phone takes as today: each seasonal line shows only in its window of dates (The mascot speaks up › Fun › Play › Seasonal), and a Solemn day (1 November) rests every joke. The real date by default; pick one to try each season.")+
+    row("Today is",kFieldCls('gdtoday" type="date" data-sel="@LAB.gdToday" value="'+esc(LAB.gdToday||"")+'" aria-label="Today is"'),"The date the phone takes as today: each seasonal line shows only in its window of dates (The mascot speaks up › Fun › Play › Seasonal), and a Solemn day (1 November) rests every joke. The real date by default; pick one to try each season.")+
     '<div class="note gdwhy" id="gdtoday">'+esc(gdTodayWords())+'</div>'+
     row("Show next now",'<button class="ubtn sm" type="button" data-gdnext="1">&#9656; Show next now</button>',"Asks the scheduler what it would show next, now, with the phone on the wall and still: the item and why, or why nothing (each item's reason). It is shown as the visitor would get it, and counted in the visitor's memory.")+
     '<div class="note gdwhy" id="gdwhy">'+esc(G.gd.next?(G.gd.next.item?"Next: "+G.gd.next.why:"Next: nothing. "+G.gd.next.why):"Next: press Show next now.")+'</div><div class="note gdwhy" id="gdnow">'+esc(gdNowLine())+'</div>'+
-    row("Why not now?",'<div class="btnrow" style="margin:0"><select class="u gdwhysel" data-gdwhysel="1" aria-label="The item">'+gdItems().map(function(it){return'<option value="'+it.id+'"'+(G.gd.whyId===it.id?" selected":"")+'>'+esc(it.label)+'</option>'}).join("")+'</select><button class="ubtn sm" type="button" data-gdwhynot="1">Why not now?</button></div>',
+    row("Why not now?",'<div class="btnrow" style="margin:0">'+kSelectCls('gdwhysel" data-gdwhysel="1" aria-label="The item"')+gdItems().map(function(it){return'<option value="'+it.id+'"'+(G.gd.whyId===it.id?" selected":"")+'>'+esc(it.label)+'</option>'}).join("")+'</select><button class="ubtn sm" type="button" data-gdwhynot="1">Why not now?</button></div>',
       "Pick an item: why it does not show at this moment, in the scheduler's own words (a gate, its own rule, a limit, the learning, its score), or which item goes first. The phone stays as it is.")+
     '<div class="note gdwhy" id="gdwhynot">'+esc(G.gd.whyText||"Pick an item and press Why not now?")+'</div>'+
     row("Log",'<div class="gdlog" id="gdlog" role="log" aria-label="The last 30 decisions">'+gdLogHtml()+'</div>',"The last 30 decisions, the newest first: each with the visit's time, shown (and why: its rules and its score), skipped (why nothing shows: a gate, or each item's reason; written when the reason changes), ended (and how: acted, dismissed, ignored, or the moment), and what the learning changed.")+
@@ -314,7 +314,7 @@ on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
         row("At most a visit",pslider(gp+"cap",0,40,1),"The "+g.name+" items in one visit, all together (0: no cap of its own; "+(g.id==="card"?"a cue is not a tip, so "+k.name+"'s cap does not count it":k.name+"'s "+k.cap+" still holds")+"). An Essential item skips it.")+
         row("Gap (s)",pslider(gp+"gap",0,k.id==="fun"?600:120,k.id==="fun"?10:1),"Seconds from the end of one "+g.name+" item to the start of the next. 0: "+(g.id==="card"?"none: two cues follow each other with no room":"as the kind ("+k.name+"'s "+k.gap+" s)")+"; more: the group's own, in place of the kind's. The breathing room between any two tips ("+D.guidance.breathing+" s) still holds.")+
         items.map(gdItemRow).join(""),3)});
-    gs+=fo("gd:"+k.id,esc(k.name)+' <span class="sub">· '+gdKindSub(k)+'</span>'+(k.solemnOff?' <span class="badge gdsolb">Solemn points: off</span>':""),null,inner,2)});gs+=gdSeqFo();
+    gs+=fo("gd:"+k.id,esc(k.name)+' <span class="sub">· '+gdKindSub(k)+'</span>'+(k.solemnOff?' '+badge("gdsolb","Solemn points: off"):""),null,inner,2)});gs+=gdSeqFo();
   var g4=innerOf(d,"gt4");if(g4)g4.innerHTML=fo("gd:overall",'Overall <span class="sub">· on, the breathing room, the limits, the learning and the memory</span>',null,ov,2)+gs;
   var gg=innerOf(d,"gd:g:ontour");if(gg)gg.innerHTML=gdGamesHtml();
   return d.innerHTML});
@@ -388,7 +388,7 @@ function gdDemoRun(my,steps,i){i=i||0;if(!gdDemoLive(my))return;if(i>=steps.leng
 function gdDemo(steps){var my=gdDemoBegin();gdDemoRun(my,steps.concat([{stop:true,wait:400}]))}
 function gdOnItems(kind){return gdItems().filter(function(x){return x.on&&x.groupOn&&(!kind||x.kind===kind)})}
 /* a tip on the bubble, swiped away as a finger does (the demo's own: no memory) */
-function gdDemoSwipe(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return;if(!P.reduce){b.style.transition="translate .3s ease, opacity .3s ease";b.style.translate=Math.round(ph.offsetWidth*.6)+"px 0px";b.style.opacity=".2"}setTimeout(function(){gdSwipe(1)},300)}
+function gdDemoSwipe(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return;if(!reduceMotion()){b.style.transition="translate .3s ease, opacity .3s ease";b.style.translate=Math.round(ph.offsetWidth*.6)+"px 0px";b.style.opacity=".2"}setTimeout(function(){gdSwipe(1)},300)}
 var GD_DEMO_ROWS={
   perMinute:function(){var n=gdLimitNow(D.guidance.perMinute),its=gdOnItems(),st=[];for(var k=0;k<=n&&its.length;k++){var it=its[k%its.length];
       if(k===n){st.push({count:Math.max(5,60-n*4),label:"At most "+n+" a minute, the next tip"});st.push({show:it.id,chip:"×10 · then the next tip: a new minute"})}
@@ -438,7 +438,7 @@ function gdDemoLines(id){var it=gdItemNow(id);if(!it)return;var on=D.guidance.it
 function gdDemoPokes(id){var it=gdItemNow(id),d=D.guidance.items[id];if(!it)return;var n=+d.pokes,st=[];
   if(!(n>0)){gdDemo([{chip:"Not by pokes (0)"+(+d.idleFor>0?": only after "+d.idleFor+" s idle":""),wait:3000}]);return}
   for(var k=1;k<=n;k++)st.push({fn:function(){azReact("r-giggle",450,"A")},chip:"A poke on the mascot: "+k+" of "+n,wait:550});
-  st.push({show:it.id,chip:"After "+n+" pokes on the mascot: the ✦ tip"+(D.guide.life==="lively"?"":" (Lively only: the mascot is Calm now, so not by itself)"),wait:3400});gdDemo(st)}
+  st.push({show:it.id,chip:"After "+n+" pokes on the mascot: the ✦ tip"+(guideLife()==="lively"?"":" (Lively only: the mascot is Calm now, so not by itself)"),wait:3400});gdDemo(st)}
 function gdDemoIdle(id){var it=gdItemNow(id),d=D.guidance.items[id];if(!it)return;
   if(!(+d.idleFor>0)){gdDemo([{chip:"Not by idle (0)"+(+d.pokes>0?": only after "+d.pokes+" pokes on the mascot":""),wait:3000}]);return}
   gdDemo([{count:+d.idleFor,label:"Idle: no touch, the phone still"},{show:it.id,chip:"After "+d.idleFor+" s idle: the ✦ tip",wait:3400}])}
@@ -472,7 +472,7 @@ Object.keys(D.guidance.items).forEach(function(id){var p="D.guidance.items."+id+
 function gdDemoCue(id,f){var my=gdDemoBegin(),it=gdItemNow(id),d=D.guidance.items[id];if(!it)return;
   if(!d.on){cuePlace(id);gdChip("Off: the "+it.label+" never shows");gdDemoEnd(my,3500);return}
   var c=gdDemoShow(it,4000),chip=f==="doneWhen"?(d.doneWhen?"Done when "+GD_EVENTS[d.doneWhen]+": then never again":"Never done for good: once a visit or a card"):f==="importance"?"Importance "+d.importance+" of 5: a cue and a tip both due, the higher goes first":null;
-  if(d.reduce==="skip"&&P.reduce)chip="Reduce Motion: a moving cue is skipped";else if(!gdGroupById("card").on)chip="The card (cues) is Off: shown here as a demo only";if(chip)gdChip(chip);
+  if(d.reduce==="skip"&&reduceMotion())chip="Reduce Motion: a moving cue is skipped";else if(!gdGroupById("card").on)chip="The card (cues) is Off: shown here as a demo only";if(chip)gdChip(chip);
   gdDemoEnd(my,Math.max(3500,c&&isFinite(c.until)?c.until-c.at+400:4000))}
 function gdDemoCueShows(id){var d=D.guidance.items[id];if(d.shows!=="card"){gdDemo([{show:id,ms:3000,chip:"Once a visit: once it has shown, not again this visit",wait:3200}]);return}
   gdDemo([{show:id,ms:2400,chip:"Every card: on this card…",wait:2600},{stop:true,show:id,ms:2400,chip:"×10 · …and again on the next card",wait:2800}])}
@@ -498,7 +498,7 @@ function gdTalkWords(){var t=gdTalk();return D.guidance.talk==="balanced"||!GD_T
 /* the Preset row: the preset in force (Custom once a value differs from the one last chosen: listed only then, it is a state, not a
    choice), Custom's changes in words */
 function gdPresetRow(){var now=gdPresetNow(),base=D.guidance.preset,diff=gdPresetDiff(base),why=(GD_PRESET_WHY[now]||"");
-  return row("Preset",sel("@D.guidance.preset",GD_PRESET_IDS.concat(now==="custom"?[["custom","Custom"]]:[]),now),"A preset writes the Overall and kind values (Talkativeness, the breathing room, the limits, each kind's cap and gap, the Mix along the visit, Remember across visits), never the items. A change to any of them by hand makes it Custom, which lists its changes. Each audience sets its own (Detail Card › 6 · Audiences › Looks per audience › Guidance preset). Each preset's values are in Help below.")+
+  return row("Preset",sel("@D.guidance.preset",GD_PRESET_IDS.concat(now==="custom"?[["custom","Custom"]]:[]),now),"A preset writes the Overall and kind values (Talkativeness, the breathing room, the limits, each kind's cap and gap, the Mix along the visit, Remember across visits), never the items. A change to any of them by hand makes it Custom, which lists its changes. Each audience sets its own (App › Profiles › Audience › Guidance preset). Each preset's values are in Help below.")+
     '<div class="note gdpreset'+(now==="custom"?" custom":"")+'">'+esc(now==="custom"?"Custom, changed from "+gdPresetName(base)+": "+diff.join(" · ")+".":gdPresetName(now)+": "+why)+'</div>'}
 /* Help: the presets' table and Talkativeness's factors, read from their tables (GD_PRESETS, GD_TALK) */
 function gdHelpHtml(){var Pl=GD_PRESET_IDS,now=gdPresetNow(),g=D.guidance,cell=function(x){return'<td>'+esc(x)+'</td>'},mx=function(m){return(m||[0,0,0]).join(" / ")};
@@ -516,7 +516,7 @@ function gdHelpHtml(){var Pl=GD_PRESET_IDS,now=gdPresetNow(),g=D.guidance,cell=f
     '<div class="note">Read in words: Quiet waits twice as long between two tips and allows fewer than half as many (rounded to a whole tip, at least 1); Chatty waits a little over half as long and allows half again as many. Judged with Simulate a visit: Chatty cannot add what there is not to say (the same tips, sooner); Quiet spaces them and its caps cut the remarks.</div>';
   return fo("gd:help",'Help <span class="sub">· the presets and Talkativeness, in words</span>',null,gdWideRow("The presets: what each writes",pt,"Each preset writes Talkativeness, the room, the limits, the kinds' caps and gaps, the Mix and Remember (never the items). Read from GD_PRESETS.")+gdWideRow("Talkativeness: its factors",tt,"How each level scales the breathing room and the limits, with the rows as they are now. Read from GD_TALK."),3)}
 /* a row whose content takes the row's whole width, its label above it (a table: Help, the Mix) */
-function gdWideRow(label,html,h){return row(label,html,h).replace('<div class="row','<div class="row gdwide')}
+function gdWideRow(label,html,h){return rowCls("gdwide",label,html,h)}
 /* Mix along the visit: the 3 × 3 table (the kinds' weights at s = 0 / 0.3 / 1) and its curve (straight lines between the points). Unity:
    an IMGUI table of IntFields and a Painter2D curve in the POI Editor's window */
 var GD_KIND_INK={app:"#E2C36B",content:"#8CC4F5",fun:"#EFA3C0"};
@@ -533,14 +533,14 @@ function gdMixCurve(){var W=480,H=170,l=46,r=96,t=12,b=26,X=function(s){return l
 function gdMixHtml(){var cols=["On arrival (s 0)","A third in (s 0.3)","At the end (s 1)"];
   var tb='<table class="tbl gdmixt"><thead><tr><th>Kind</th>'+cols.map(function(c){return'<th>'+c+'</th>'}).join("")+'</tr></thead><tbody>'+GD_MIX_KINDS.map(function(k){var m=gdMix(k[0]),has=D.guidance.kinds.some(function(x){return x.id===k[0]});
     return'<tr><td><i class="gdsw" style="background:'+GD_KIND_INK[k[0]]+'"></i>'+k[1]+(has?'':'<small>no items yet: round 7 adds them, so it weighs nothing until then</small>')+'</td>'+[0,1,2].map(function(i){var p="@D.guidance.mix."+k[0]+"."+i;
-      return'<td><span class="gdmixc"><input class="u" type="number" data-num="'+p+'" min="0" max="100" step="5" value="'+m[i]+'" aria-label="'+k[1]+' '+cols[i]+'"> %</span></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
+      return'<td><span class="gdmixc">'+kField('type="number" data-num="'+p+'" min="0" max="100" step="5" value="'+m[i]+'" aria-label="'+k[1]+' '+cols[i]+'"')+' %</span></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
   return fo("gd:mix",'Mix along the visit <span class="sub">· each kind\'s weight at s = 0 / 0.3 / 1, and its curve</span>',null,
     gdWideRow("The weights",tb+gdMixCurve(),"The kinds' weights along the visit (s: 0 on arrival, 1 after 15 active minutes or every milestone done): a weight in each item's score, never a quota. App tips also retire by themselves once learned. The order across kinds is this table, never a drag.")+
     '<div class="note">Each row\'s weight is read back on its kind (App, Content, Fun). A change re-runs Simulate a visit (6 · Preview & Test) and its demo shows what moved.</div>',3)}
 /* ----- the simulator in the Editor ----- */
 var GD_SIM_QUIET={tour:"a tour",pan:"panning",card:"a card open",panel:"a panel open"};
 /* the settings now, and the ones before the last change (what moved is between them) */
-function gdSimSig(){return JSON.stringify([D.guidance,D.guide.life,LAB.wall,P.lang,gdTodayMD(),D.tour.ptJokes,P.vis.aud])}
+function gdSimSig(){return JSON.stringify([D.guidance,D.guide.life,LAB.wall,P.lang,gdTodayMD(),D.tour.ptJokes,P.profile.audience])}
 function gdSimTrack(){var k=G.gd.sim,sig=gdSimSig();if(k.set&&k.set.sig===sig)return;k.prev=k.set;k.set={sig:sig,g:JSON.parse(JSON.stringify(D.guidance)),life:D.guide.life}}
 function gdSimRes(sid,set){var k=G.gd.sim,key=sid+"|"+set.sig;if(!k.cache[key]){if(Object.keys(k.cache).length>24)k.cache={};k.cache[key]=gdSimulate(sid,set)}return k.cache[key]}
 function gdSimNow(sid){gdSimTrack();return gdSimRes(sid||LAB.gdSim,G.gd.sim.set)}
@@ -646,9 +646,9 @@ function gdDemoSim(o){o=o||{};var sid=LAB.gdSim||"first",sc=gdSimScript(sid),cur
   var st=[{chip:"×10 · "+(o.label||"Simulated")+" · "+gdClock(t0)+"–"+gdClock(t1)+(df&&df.same?" · nothing moved":""),wait:Math.max(900,dots.length?(dots[0].t-t0)/10:1600)}];
   dots.forEach(function(d,i){var m=df&&df.map[d.id+"#"+d.n],nx=dots[i+1];st.push({fn:function(){gdSimShow(d,true)},chip:"×10 · "+gdClock(d.t)+" · "+gdSimShort(d)+(m&&m.from!=null?" · was "+gdClock(m.from):m&&m.add?" · new":""),wait:Math.max(1300,nx?(nx.t-d.t)/10:1800)})});
   st.push({stop:true,chip:"×10 · 2 min: "+tips+" tip"+(tips===1?"":"s")+(was!=null&&was!==tips?" (were "+was+")":"")+(o.after?" · "+o.after:""),wait:2600});gdDemo(st)}
-/* an audience's Guidance preset (Detail Card › 6 · Audiences): that preset simulated against the settings now */
-function gdDemoAudPreset(a){var p=D.wall.aud.looks[a].gdPreset,g=JSON.parse(JSON.stringify(D.guidance)),keep=D.guidance;D.guidance=g;gdPresetWrite(p);D.guidance=keep;
-  var set={sig:"aud:"+p+"|"+JSON.stringify(g),g:g,life:D.wall.aud.looks[a].life};gdDemoSim({set:set,label:AUDN[a]+" → "+gdPresetName(p),after:gdSimSum(gdSimRes(LAB.gdSim||"first",set),15).tips+" in 15 min"})}
+/* an audience's Guidance preset (App › Profiles › Audience): that preset simulated against the settings now */
+function gdDemoAudPreset(a){var p=D.app.audiences[a].guidancePreset,g=JSON.parse(JSON.stringify(D.guidance)),keep=D.guidance;D.guidance=g;gdPresetWrite(p);D.guidance=keep;
+  var set={sig:"aud:"+p+"|"+JSON.stringify(g),g:g,life:D.app.audiences[a].mascotLife||D.guide.life};gdDemoSim({set:set,label:AUDN[a]+" → "+gdPresetName(p),after:gdSimSum(gdSimRes(LAB.gdSim||"first",set),15).tips+" in 15 min"})}
 var GD_DEMOS5={"D.guidance.preset":{wall:true,act:function(){gdDemoSim({label:"Preset "+gdPresetName(gdPresetNow())})},ringAfter:600,ring:".gdchip|.gdbub"},
   "D.guidance.talk":{wall:true,act:function(){gdDemoSim({label:gdTalk().name+": room "+gdRoomNow()+" s, "+gdLimitNow(D.guidance.perMinute)+"/min"})},ringAfter:600,ring:".gdchip|.gdbub"}};
 GD_MIX_KINDS.forEach(function(k){[0,1,2].forEach(function(i){GD_DEMOS5["D.guidance.mix."+k[0]+"."+i]={wall:true,act:function(){gdDemoSim({label:"Mix "+k[1]+" s "+["0","0.3","1"][i]+": "+gdMix(k[0])[i]+" %"})},ringAfter:600,ring:".gdchip|.gdbub"}})});
@@ -686,8 +686,8 @@ function gdBackHtml(it){var k=it.saysBack;return'<div class="gdvars">'+(k&&D.wor
   '<button class="ubtn sm" type="button" data-gdbackadd="'+it.id+'">+ A returning visitor\'s line</button>')+'</div>'}
 /* Focus: Spotlight offered only where it is allowed (else a disabled choice that says why) */
 function gdFocusSeg(it){var key="@D.guidance.items."+it.id+".focus",ok=gdSpotOk(it);
-  return'<div class="seg">'+GD_FOCUS.map(function(f){if(f[0]==="spotlight"&&!ok)return'<button type="button" class="gdno" disabled aria-disabled="true" title="'+esc(gdSpotWhy(it))+'">Spotlight</button>';
-    return'<button type="button" data-set="'+key+'" data-v="'+f[0]+'" aria-pressed="'+(it.focus===f[0])+'">'+f[1]+'</button>'}).join("")+'</div>'+(!ok?'<div class="gdforce gdspotwhy">'+esc(gdSpotWhy(it)+(it.focus==="spotlight"?": shown as a Ring.":"."))+'</div>':"")}
+  return segOf(GD_FOCUS.map(function(f){if(f[0]==="spotlight"&&!ok)return{attrs:'class="gdno" aria-disabled="true" title="'+esc(gdSpotWhy(it))+'"',label:"Spotlight",off:true};
+    return{attrs:'data-set="'+key+'" data-v="'+f[0]+'"',label:f[1],on:it.focus===f[0]}}))+(!ok?'<div class="gdforce gdspotwhy">'+esc(gdSpotWhy(it)+(it.focus==="spotlight"?": shown as a Ring.":"."))+'</div>':"")}
 /* Only if, as chips: every condition in force, each with its × (the screen has none: it is always one) */
 function gdOnlyList(it){var c=[],x=function(f,t){c.push([f,t])};
   x(null,it.screen==="any"?"on the wall or a card":it.screen==="card"?"on a card":"on the wall");if(+it.stillFor>0)x("stillFor","the phone still "+it.stillFor+" s");
@@ -829,9 +829,9 @@ function gdTodayWords(){var md=gdTodayMD(),it=D.guidance.items.season,sv=it&&!it
 function gdSeasonTodayWords(it){var md=gdTodayMD(),sv=gdSeasonOf(it,md);return"Today ("+gdDayWords(md)+", Preview & Test › Today is): "+(sv?"“"+TXT(sv.says)+"”"+(sv.solemn?", a Solemn day: no jokes today":""):"no line's window holds it: Seasonal is quiet")+"."}
 function gdSeasonHtml(it){var md=gdTodayMD(),p="D.guidance.items."+it.id+".seasons.";
   return'<div class="gdvars gdseasons">'+(it.seasons||[]).map(function(x,i){var on=gdInWindow(md,x.from,x.to),w=gdHasWords(x.says);
-    return'<div class="gdvar gdseason'+(on?" on":"")+'"><div class="gdsline">'+gdTxIn(x.says)+(on?'<span class="badge new">TODAY</span>':"")+
+    return'<div class="gdvar gdseason'+(on?" on":"")+'"><div class="gdsline">'+gdTxIn(x.says)+(on?badge("new","TODAY"):"")+
       '<button class="ubtn sm" type="button" data-gdseason="'+it.id+'|'+i+'" title="Show this line on the phone">&#9656;</button></div>'+
-      '<div class="gdsdate"><label>From <input class="u gdmd" data-sel="@'+p+i+'.from" value="'+esc(x.from)+'" maxlength="5" placeholder="MM-DD" aria-label="From (month-day)"></label><label>To <input class="u gdmd" data-sel="@'+p+i+'.to" value="'+esc(x.to)+'" maxlength="5" placeholder="MM-DD" aria-label="To (month-day)"></label>'+
+      '<div class="gdsdate"><label>From '+kFieldCls('gdmd" data-sel="@'+p+i+'.from" value="'+esc(x.from)+'" maxlength="5" placeholder="MM-DD" aria-label="From (month-day)"')+'</label><label>To '+kFieldCls('gdmd" data-sel="@'+p+i+'.to" value="'+esc(x.to)+'" maxlength="5" placeholder="MM-DD" aria-label="To (month-day)"')+'</label>'+
       '<span class="gdsw2">'+esc(gdDayWords(x.from)+(x.to!==x.from?" – "+gdDayWords(x.to):""))+'</span>'+pseg(p+i+".solemn",["false","true"],["A light line","Solemn day: no jokes"])+'</div></div>'}).join("")+'</div>'+
     '<div class="gdforce">'+esc(gdSeasonTodayWords(it))+'</div>'}
 function gdPtJokesHtml(it){var Pl=D.wall.wallPois||[],w=Pl.filter(function(p){return gdPtJokes(p.id).length});
@@ -895,9 +895,9 @@ function gdSeqFo(){var inner='<div class="note">The In order sequences: How to u
   return fo("gd:seq",'Sequences <span class="sub">· in order: How to use the card, the first pages</span>',null,inner,2)}
 /* a first run as it would go now (the camera not yet allowed: a new install) and its time */
 function gdPagesRunWords(){var g=gdGroupById("pages"),pl=gdPagesPlan(),sec=gdPagesSecs(pl),w=gdPageOf("wall");
-  if(!g||g.on===false)return"First pages Off: a first run opens on the wall (the camera's own request first, while it is not allowed). Who's exploring: "+gdNameOf(AUD_WHERE,D.wall.aud.where)+".";
+  if(!g||g.on===false)return"First pages Off: a first run opens on the wall (the camera's own request first, while it is not allowed). Who's exploring: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+".";
   return"A first run now: "+pl.map(function(x){return x.label}).concat(["the wall"+(w&&w.on?" (its short line)":"")]).join(" → ")+" · about "+sec+" s"+(sec>GD_PAGE_RUN_MAX?": over "+GD_PAGE_RUN_MAX+" s, shorten a page or turn one Off":", under "+GD_PAGE_RUN_MAX+" s")+
-    ". Who's exploring: "+(D.wall.aud.where==="start"?"asked here":D.wall.aud.where==="card"?"asked on the first card, not here":"never asked (Explorer)")+" (Detail Card › 6 · Audiences › Where to ask)."}
+    ". Who's exploring: "+(D.app.onboarding.askAudience==="start"?"asked here":D.app.onboarding.askAudience==="card"?"asked on the first card, not here":"never asked (Explorer)")+" (App › Profiles › Who's exploring › Where to ask)."}
 function gdPagesFo(g){var gp=gdGroupPath(g.id),its=g.items.map(function(id){return D.guidance.items[id]}).filter(function(x){return x&&!x.deleted});
   var body='<div class="note">'+esc("In order, at the app's start, on a first run only; the scheduler is quiet while it runs. Every page can be skipped: Skip skips the rest of the intro (the camera's own request still comes: the app never goes on to the wall without the camera). Later launches: no pages, the Opening message's Welcome back (Overall › Remember across visits Off: every launch is a first). No carousel of benefits, no account, no tutorial of the card before a card exists.")+'</div>'+
     row("On",pseg(gp+"on",["true","false"],["On","Off"]),"Off: no pages; a first run opens on the wall (the camera's own request still comes first while it is not allowed).")+
@@ -914,14 +914,14 @@ function gdPageBtnsHtml(it){var p="D.guidance.items."+it.id+".",bs=it.buttons||[
 /* a page's form: Identity (Label, its place), Says (its title, line and buttons), Show (the Page form, Azu, the language chip, a custom
    page's buttons), When (fixed; Who's exploring's Where to ask); its read-back below */
 function gdPageRow(it){var p="D.guidance.items."+it.id+".",scr=gdPagesPlan(),i=scr.indexOf(it),wall=it.page==="wall";
-  var sum='<span class="gdi">'+gdDragH(it)+'<span class="gdon">'+pseg(p+"on",["true","false"],["On","Off"])+'</span><b>'+esc(it.label)+'</b><span class="badge gdpgb">'+(wall?"THE WALL":"PAGE")+'</span>'+
-    '<span class="gdhow">'+esc(wall?(it.on?"its short line opens the wall":"Off: the Opening message's own line"):!it.on?"Off: skipped":it.page==="aud"&&D.wall.aud.where!=="start"?"not asked here (Where to ask)":"page "+(i+1)+" of "+scr.length+" · about "+gdPageSecs(it)+" s")+'</span>'+
+  var sum='<span class="gdi">'+gdDragH(it)+'<span class="gdon">'+pseg(p+"on",["true","false"],["On","Off"])+'</span><b>'+esc(it.label)+'</b>'+badge("gdpgb",wall?"THE WALL":"PAGE")+
+    '<span class="gdhow">'+esc(wall?(it.on?"its short line opens the wall":"Off: the Opening message's own line"):!it.on?"Off: skipped":it.page==="aud"&&D.app.onboarding.askAudience!=="start"?"not asked here (Where to ask)":"page "+(i+1)+" of "+scr.length+" · about "+gdPageSecs(it)+" s")+'</span>'+
     '<button type="button" class="ubtn sm gdshow" data-gdshow="'+it.id+'" title="Show it on the phone now">&#9656; Show now</button></span>';
   return{sum:sum,groups:[
-    {k:"identity",t:"Identity",s:it.label+" · "+(it.page==="hello"?"first":wall?"last":"between Hello and Straight to the wall"),html:row("Label",'<input class="u" data-path="'+p+'label" value="'+esc(it.label)+'">',"Editor only: the page's name in these lists, the read-back, the Log and the scenes. The visitor never sees it.")+
+    {k:"identity",t:"Identity",s:it.label+" · "+(it.page==="hello"?"first":wall?"last":"between Hello and Straight to the wall"),html:row("Label",kField('data-path="'+p+'label" value="'+esc(it.label)+'"'),"Editor only: the page's name in these lists, the read-back, the Log and the scenes. The visitor never sees it.")+
       '<div class="note gdfix">'+esc("Its place: "+(it.page==="hello"?"first (Hello stays first: the visitor's first screen is the guide's hello)":wall?"last (Straight to the wall stays last: the run ends on the wall)":"between Hello and Straight to the wall: drag ≡ to move it")+".")+'</div>'},
     {k:"says",t:"Says",s:it.page==="aud"?"Who's exploring's own screen":"its title, line and buttons, "+langCodes().map(function(l){return l.toUpperCase()}).join(" | "),html:
-      (it.page==="aud"?'<div class="note">Its words are Who\'s exploring\'s own (Detail Card › 6 · Audiences › Who\'s exploring): the same screen, one home, no copy.</div>':txPanel("gd:i:"+it.id))},
+      (it.page==="aud"?'<div class="note">Its words are Who\'s exploring\'s own (App › Profiles › Who\'s exploring): the same screen, one home, no copy.</div>':txPanel("gd:i:"+it.id))},
     {k:"show",t:"Show",s:wall?"the wall itself":"a page"+(it.page==="hello"||it.page==="custom"?" · The mascot: "+gdLow(gdNameOf(GD_PAGE_AZU,it.azu))+(it.langChip?" · the language chip":""):""),html:
       '<div class="note gdfix">'+esc((wall?"Form: the wall itself (no screen). ":"Form: Page (a title, a line, up to 2 buttons and Skip; fixed for the first pages). ")+gdPageLook(it)+".")+'</div>'+
       (it.page==="hello"||it.page==="custom"?row("The mascot",pseg(p+"azu",GD_PAGE_AZU.map(function(x){return x[0]}),GD_PAGE_AZU.map(function(x){return x[1]})),"How the mascot comes on the page: it forms from a tile and waves (the Rive file's states in the app: form, then wave), it simply appears, or it is not shown. Reduce Motion: it appears (no tile, no wave). Mascot Off (Guide › The mascot › Character): no mascot.")+
@@ -930,7 +930,7 @@ function gdPageRow(it){var p="D.guidance.items."+it.id+".",scr=gdPagesPlan(),i=s
       (it.page==="hello"?'<div class="note gdfix">'+esc("Its buttons: “"+TXT("gd_pg_go")+"” (the next page) and “"+TXT("gd_pg_how")+"” (the next page, and after the pages How to use the card's bubble on the wall, which says the visit's first words). Fixed for Hello.")+'</div>':"")+
       (it.page==="camera"?'<div class="note gdfix">'+esc("After “"+TXT("gd_pg_cam_allow")+"” the phone's own request comes (a stand-in in the Lab: Allow / Don't Allow), with this page's request line. Refused: the page says how to allow it, with Open Settings (the phone's Settings for the app) and Try again (it asks again); no Skip there: the app never goes on to the wall without the camera. Skip on the page itself goes straight to the request. Unity: Application.RequestUserAuthorization(UserAuthorization.WebCam) on iOS, Permission.RequestUserPermission(Permission.Camera) on Android.")+'</div>':"")},
     {k:"when",t:"When",s:"at the app's start, a first run only",html:'<div class="note gdfix">'+esc("At the app's start, on a first run only: "+gdPageWhen(it)+". Later launches: no pages, the Opening message's Welcome back. Overall › Remember across visits Off: every launch is a first.")+'</div>'+
-      (it.page==="aud"?row("Where to ask",'<button class="ubtn sm" type="button" data-gdwhere="1">'+esc(gdNameOf(AUD_WHERE,D.wall.aud.where))+' · open it in 6 · Audiences &#8250;</button>',"Who's exploring is asked here only when Detail Card › 6 · Audiences › Where to ask is At the app's start; On the first card, the card's own screen asks there; Never: neither asks."):"")}],
+      (it.page==="aud"?row("Where to ask",'<button class="ubtn sm" type="button" data-gdwhere="1">'+esc(gdNameOf(AUD_WHERE,D.app.onboarding.askAudience))+' · open it in App › Profiles &#8250;</button>',"Who's exploring is asked here only when App › Profiles › Who's exploring › Where to ask is At the app's start; On the first card, the card's own screen asks there; Never: neither asks."):"")}],
    foot:'<div class="note gdrb">'+esc(gdReadBack(it))+'</div>'+
     (it.page==="custom"?'<div class="btnrow gdacts"><button class="ubtn sm" type="button" data-gddup="'+it.id+'">Duplicate</button><button class="ubtn sm" type="button" data-gddel="'+it.id+'">Delete</button></div>':"")}}
 /* the visitor's first pages, in words (Preview & Test › The visitor) */
@@ -948,8 +948,8 @@ function gdDemoPage(id,f){var my=gdDemoBegin(),it=D.guidance.items[id];if(!it)re
     gdChip(it.on?"Straight to the wall: the Opening message's short line, then Tap a marker":"Straight to the wall Off: the Opening message says its own line");gdDemoEnd(my,4200);return}
   if(!it.on){gdOnWallNow();gdChip("Off: the first run skips "+it.label);gdDemoEnd(my,3000);return}
   gdPagesPreview(id);var b=/^buttons\.(\d)/.exec(f||""),bt=b&&(it.buttons||[])[+b[1]];
-  var ch=f==="azu"?"The mascot: "+gdNameOf(GD_PAGE_AZU,it.azu)+(P.reduce&&it.azu==="form"?" (Reduce Motion: it appears)":!gdAzuOn()?" (Mascot Off: na mascote)":""):f==="langChip"?"The language chip: "+(it.langChip?"shown":"hidden"):bt?"Button "+(+b[1]+1)+": "+gdNameOf(GD_PAGE_ACTS,bt.act).split(" (")[0]:
-    it.page==="aud"&&D.wall.aud.where!=="start"?"Who's exploring: not asked here now (Where to ask: "+gdNameOf(AUD_WHERE,D.wall.aud.where)+")":it.label+" · "+(G.gd.pages?"page "+(G.gd.pages.i+1)+" of "+G.gd.pages.run.length:"");
+  var ch=f==="azu"?"The mascot: "+gdNameOf(GD_PAGE_AZU,it.azu)+(reduceMotion()&&it.azu==="form"?" (Reduce Motion: it appears)":!gdAzuOn()?" (Mascot Off: na mascote)":""):f==="langChip"?"The language chip: "+(it.langChip?"shown":"hidden"):bt?"Button "+(+b[1]+1)+": "+gdNameOf(GD_PAGE_ACTS,bt.act).split(" (")[0]:
+    it.page==="aud"&&D.app.onboarding.askAudience!=="start"?"Who's exploring: not asked here now (Where to ask: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+")":it.label+" · "+(G.gd.pages?"page "+(G.gd.pages.i+1)+" of "+G.gd.pages.run.length:"");
   gdChip(ch);gdDemoEnd(my,3000)}
 on("rowDemo.spec",function(key){var m=/^D\.guidance\.items\.([^.]+)\.(on|azu|langChip|buttons\.\d+\.act)$/.exec(key);if(!m)return;var d=D.guidance.items[m[1]];if(!d||d.form!=="page")return;
   var id=m[1],f=m[2];return{wall:true,wait:0,act:function(){gdDemoPage(id,f)},ringAfter:400,ring:d.page==="wall"?".gdbub|.gdchip":".gdpages|.gdchip"}});
@@ -966,7 +966,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 ed.addEventListener("click",function(e){var t=e.target,q;
   var ba=t.closest("[data-gdpgbtnadd]");if(ba){e.stopPropagation();var it=D.guidance.items[ba.dataset.gdpgbtnadd];if(!it||(it.buttons||[]).length>=2)return;it.buttons=(it.buttons||[]).concat([{word:gdNewWord("gd:i:"+it.id,"Button "+((it.buttons||[]).length+1),"Show me how it works","Mostre-me como funciona"),act:"how"}]);renderAll(true);showRowDemo("D.guidance.items."+it.id+".buttons."+(it.buttons.length-1)+".act");return}
   var bd=t.closest("[data-gdpgbtndel]");if(bd){e.stopPropagation();q=bd.dataset.gdpgbtndel.split("|");var c=D.guidance.items[q[0]];if(c&&c.buttons)c.buttons.splice(+q[1],1);renderAll(true);return}
-  var wh=t.closest("[data-gdwhere]");if(wh){e.stopPropagation();ui.tab="card";ui.op.s8=true;ui.op.s8onb=true;renderEditor();var f=ed.querySelector('[data-fo="s8onb"]');if(f)f.scrollIntoView({block:"center"});return}},true);
+  var wh=t.closest("[data-gdwhere]");if(wh){e.stopPropagation();ui.tab="app";ui.op["ap:prof"]=true;ui.op.s8onb=true;renderEditor();var f=ed.querySelector('[data-fo="s8onb"]');if(f)f.scrollIntoView({block:"center"});return}},true);
 /* ----- round 9 (_3.8 section 3.4), the pull in the Editor. Overall › The visitor's controls › Things to try (In the ✦ menu: Shown /
    Hidden): it lives in Overall, not in App's kind row, because the study puts the visitor's controls there (section 7's tree) and because
    it is pull: App's kind row holds the push (its On, cap, gap and weight), and Things to try lists rows from every App group (The start,
@@ -993,10 +993,10 @@ function gdTryAt(id){return gdTryDefs().map(function(x){return x.id}).indexOf(id
 /* a Try item's form (App › The guide, pulled only): its name, ▸ Show me; opened: Identity (Label), Says (its row and Ask Azu's answer),
    Things to try; what it is about and the read-back below */
 function gdTryRow(it){var p="D.guidance.items."+it.id+".";
-  var sum='<span class="gdi">'+gdDragH(it)+'<b>'+esc(it.label)+'</b><span class="badge">PULL</span><span class="gdhow">'+esc(gdHowOften(it))+'</span><button type="button" class="ubtn sm gdshow" data-gdshow="'+it.id+'" title="Show me on the phone now">&#9656; Show me</button></span>';
+  var sum='<span class="gdi">'+gdDragH(it)+'<b>'+esc(it.label)+'</b>'+badge("","PULL")+'<span class="gdhow">'+esc(gdHowOften(it))+'</span><button type="button" class="ubtn sm gdshow" data-gdshow="'+it.id+'" title="Show me on the phone now">&#9656; Show me</button></span>';
   var tr=gdTryRows(it,false,true);
   return{sum:sum,groups:[
-    {k:"identity",t:"Identity",s:it.label+" · pulled only",html:row("Label",'<input class="u" data-path="'+p+'label" value="'+esc(it.label)+'">',"Editor only: its name in these lists, the read-back and the Log.")},
+    {k:"identity",t:"Identity",s:it.label+" · pulled only",html:row("Label",kField('data-path="'+p+'label" value="'+esc(it.label)+'"'),"Editor only: its name in these lists, the read-back and the Log.")},
     {k:"says",t:"Says",s:"its row in Things to try and Ask the mascot's answer",html:txPanel("gd:i:"+it.id)},
     tr?{k:"try",t:"Things to try",s:gdTrySum(it),html:tr}:null],
    foot:'<div class="note gdfix">'+esc("About: "+(GD_ABOUT[it.about]||it.about).replace(/^when /,"")+" · Show me: "+(GD_GESTURE_WORDS[GD_GESTURE[it.about]]||"a tap")+" on it (a tour starts at Mini when none runs) · Teaches: "+gdNameOf(GD_TEACH,it.teaches)+" · Done when "+(GD_UNTIL[it.doneWhen]||"never")+". Fixed for this item; pulled only, so no bubble, no When and no limits.")+'</div>'+
@@ -1033,7 +1033,7 @@ rowDemos({"ui.gdSim":{wall:true,wait:0,act:function(){var s=gdSimScript(LAB.gdSi
   "ui.gdSpeed":{wall:true,wait:0,act:function(){if(LAB.gdSpeed==="instant"||!ed.querySelector("#gdsimtl"))gdDemoSim({label:LAB.gdSpeed==="instant"?"Instant: the whole visit at once":"×"+LAB.gdSpeed});else{G.gd.sim.t=0;gdSimPlay()}},ringAfter:600,ring:".gdchip|.gdbub"}});
 
 /* ----- round 12, Guide › Guidance › Fun › On the tour (research_tour_entertainment.md 3.2, 3.3): the group's rows (On, Liveliness, Audiences;
-   its rhythm: One beat per, At most a tour, on Short, on Deep), the tour's plan in words ("This tour's plan: …"), and each beat's form
+   its rhythm: One beat per, At most a tour, on Quick, on Deep), the tour's plan in words ("This tour's plan: …"), and each beat's form
    (gdBeatRow: Place in the tour, The visitor answers by, Waits, Needs, Pairs with, Scores, Calm too, Audiences, Tour length, and its
    own rows); Specific Marker › 3 · Guide script's per-step quiz question and guess (EN / PT, Draft with AI, a Reviewed tick per
    language); 6 · Preview & Test › The visitor's Games on the tour. Each row's demo plays its beat on the phone, in a tour, now
@@ -1044,7 +1044,7 @@ COMP["gd:g:ontour"]=["Guide","Games on the tour"];FOCUS["gd:g:ontour"]=["card","
 ["tour_promise","tour_promise_expert","tour_deal","tour_noquiz","tour_yes_please","tour_no_thanks"].forEach(function(k){TX_DOM[k]="said and shown in the quiz promise's card, after the introduction of a tour"});TX_DOM.tour_star="the star at the end of the tour's progress line";
 Object.keys(TXOWN).filter(function(k){return/^tour_/.test(k)&&!TX_DOM[k]}).forEach(function(k){TX_DOM[k]="said and shown in a beat of the tour (Games on the tour)"});TX_DOM.settings_games="shown in Settings › The guide";
 /* the plan line: the tour playing (or stopped) now, else the plan a tour would get now */
-function gdPlanLine(){var Pl=G.gd.plan&&(G.on||G.gd.plan.stopped)?G.gd.plan:null;return Pl?"This tour's plan"+(Pl.stopped?" (stopped: kept for Resume)":"")+": "+gdPlanWords(Pl):"This tour's plan (a tour started now: "+(AUDN[aud()]||aud())+"): "+gdPlanWords(gdPlanNow())}
+function gdPlanLine(){var Pl=G.gd.plan&&(G.on||G.gd.plan.stopped)?G.gd.plan:null;return Pl?"This tour's plan"+(Pl.stopped?" (stopped: kept for Resume)":"")+": "+gdPlanWords(Pl):"This tour's plan (a tour started now: "+(AUDN[audienceNow()]||audienceNow())+"): "+gdPlanWords(gdPlanNow())}
 on("gdLog.after",function(){var n=ed.querySelector("#gdplan");if(n)n.textContent=gdPlanLine()});
 /* 3 · Games on the tour (round 14: promoted from Guidance › Fun › On the tour): the group's On, the plan line, its rhythm, who plays,
    the fixed rules, then the games: the quiz (its promise and its questions, one beat: drawn as one, gd:pair:<the first>), Guess the year,
@@ -1068,7 +1068,7 @@ function gdTourGroupFo(g,gp,k){var items=g.items.map(function(id){return D.guida
     '<div class="sub2">Its rhythm <span class="sub">· the tour\'s own</span></div>'+
     row("One beat per (s)",pslider(gp+"every",60,120,5),"Seconds of narration for each beat (75): a tour has room for its narration ÷ this, rounded up, the opening and the finale included (a 1:24 tour: 2).")+
     row("At most a tour",pslider(gp+"perTour",1,6,1),"Beats in one Standard tour (3), whatever its length.")+
-    row("At most on Short",pslider(gp+"perShort",1,6,1),"Beats in a Short tour (2).",true)+
+    row("At most on Quick",pslider(gp+"perQuick",1,6,1),"Beats in a Quick tour (2).",true)+
     row("At most on Deep",pslider(gp+"perDeep",1,8,1),"Beats in a Deep tour (5).",true)+
     '<div class="sub2">Who plays <span class="sub">· The mascot\'s liveliness and the audiences</span></div>'+
     row("Liveliness",pseg(gp+"life",["azu","calm"],["As the mascot (1 · The mascot › Liveliness)","Calm"]),"As the mascot: Lively plays every beat; Calm plays only the items marked Calm too (the quiz, Guess the year). Calm: only the Calm too ones, whatever the mascot's Liveliness.")+
@@ -1078,13 +1078,13 @@ function gdTourGroupFo(g,gp,k){var items=g.items.map(function(id){return D.guida
 /* a beat's form: Identity, Says, Place, The visitor, Needs and pairs, The game (Don't say it!), The point (Find it on the wall), Who and
    when, Its look (the breather); its warnings and read-back below */
 function gdBeatRow(it){var p="D.guidance.items."+it.id+".",g=gdGroupOf(it),wn=gdWarnsOf(it.id),A=GD_ANSWERS_OF[it.beat]||["chips"],pr=it.pairs&&D.guidance.items[it.pairs],Pl=gdPlanNow(),pw=Pl.why[it.id]||"",vo=it.variantOf&&D.guidance.items[it.variantOf];
-  var sum='<span class="gdi">'+gdDragH(it)+'<span class="gdon">'+pseg(p+"on",["true","false"],["On","Off"])+'</span><b>'+esc(it.label)+'</b>'+(vo?'<span class="badge" title="A variant of '+esc(vo.label)+'">VARIANT</span>':"")+
-    (wn.length?'<span class="badge gdwb" title="'+esc(wn.map(function(w){return w.text}).join(" · "))+'">&#9888; '+wn.length+'</span>':"")+
+  var sum='<span class="gdi">'+gdDragH(it)+'<span class="gdon">'+pseg(p+"on",["true","false"],["On","Off"])+'</span><b>'+esc(it.label)+'</b>'+(vo?badge("","VARIANT",'title="A variant of '+esc(vo.label)+'"'):"")+
+    (wn.length?badge("gdwb","&#9888; "+wn.length,'title="'+esc(wn.map(function(w){return w.text}).join(" · "))+'"'):"")+
     '<span class="gdhow">'+esc(gdNameOf(GD_PLACES,it.place)+" · "+(/^planned/.test(pw)?pw.replace(/^planned for /,""):"not planned now"))+'</span><button type="button" class="ubtn sm gdshow" data-gdshow="'+it.id+'" title="Show it on the phone now, in a tour">&#9656; Show now</button></span>';
   var needs=it.needs==="quiz"?langCodes().map(function(l){var q=gdQSteps(l);return(GD_LANG_NAME[l]||l)+" "+q.length+" reviewed ("+q.join(", ")+")"}).join(" · "):it.needs==="year"?langCodes().map(function(l){var s=(ui.fullSteps||D.tour.guideSteps).filter(function(st){return gdGuessOk(D.tour.tourGuess[st.id],l)}).map(function(st){return st.id});return(GD_LANG_NAME[l]||l)+": "+(s.join(", ")||"none")}).join(" · "):"";
   var fixedPlace=!!it.pairs||it.beat==="guess"||it.beat==="word"||it.beat==="find",ans=A.length>1?it.answers:A[0];
   return{sum:sum,top:gdPointLine(it),groups:[
-    {k:"identity",t:"Identity",s:it.label+" · in Games on the tour"+(vo?", a variant of "+vo.label:""),html:row("Label",'<input class="u" data-path="'+p+'label" value="'+esc(it.label)+'">',"Editor only: the item's name in these lists, the plan, the Log and the scenes.")},
+    {k:"identity",t:"Identity",s:it.label+" · in Games on the tour"+(vo?", a variant of "+vo.label:""),html:row("Label",kField('data-path="'+p+'label" value="'+esc(it.label)+'"'),"Editor only: the item's name in these lists, the plan, the Log and the scenes.")},
     {k:"says",t:"Says",s:"what the mascot says and the chips' words, "+langCodes().map(function(l){return l.toUpperCase()}).join(" | "),html:txPanel("gd:i:"+it.id)},
     {k:"place",t:"Place",s:gdNameOf(GD_PLACES,it.place)+" · now: "+(/^planned/.test(pw)?pw.replace(/^planned for /,""):"not planned"),html:
       (fixedPlace?'<div class="note">Place in the tour: '+esc(gdNameOf(GD_PLACES,it.place))+' ('+esc(GD_PLACE_WORDS[it.place])+(it.beat==="guess"?"; the seam before the step that holds the year":it.beat==="word"?"; its span is the word's (Specific Marker › Guide script)":it.beat==="find"?"; the seam after its step (The point)":"; fixed for the pair")+').</div>':
@@ -1140,7 +1140,7 @@ function gdDemoBeat(id,chip,o){o=o||{};var my=gdDemoBegin(),it=gdItems().filter(
   if(G.gd.plan&&it.beat==="promise")G.gd.plan.quiz=null;
   var c=gdStart(it,"the Editor's demo",{pull:true,beat:b,owed:qs?{qs:qs,n:qs.length}:null});if(chip)gdChip(chip);gdDemoEnd(my,o.ms||9000);return c}
 /* a field's demo: the beat with that value, a chip in words */
-function gdBeatChipWords(id,f){var it=D.guidance.items[id],v=it[f];if(/^auds\./.test(f)){var a=f.slice(5);return"For "+gdNameOf(GD_AUDS,a)+": "+(it.auds[a]?"Yes":"No")+" · "+(it.auds[aud()]?"this visitor ("+gdNameOf(GD_AUDS,aud())+") gets it":"not for this visitor ("+gdNameOf(GD_AUDS,aud())+")")}
+function gdBeatChipWords(id,f){var it=D.guidance.items[id],v=it[f];if(/^auds\./.test(f)){var a=f.slice(5);return"For "+gdNameOf(GD_AUDS,a)+": "+(it.auds[a]?"Yes":"No")+" · "+(it.auds[audienceNow()]?"this visitor ("+gdNameOf(GD_AUDS,audienceNow())+") gets it":"not for this visitor ("+gdNameOf(GD_AUDS,audienceNow())+")")}
   var nm={tapWin:"Tap window: the word's start to its end + "+v+" s",falseTaps:"False taps: "+(v==="nope"?"a playful Nope!":"counted quietly"),slipBack:"Play my slip back: "+(v?"On":"Off"),giveUp:"Give up after "+v+" s: the mascot shows it",hintAfter:"Hint after "+v+" s",
     place:"Place in the tour: "+gdNameOf(GD_PLACES,v),answers:"Answers by: "+gdNameOf(GD_ANSWERS,v),waits:"Waits "+v+" s",calm:"Calm too: "+(v?"Yes":"No"),tourLen:"Tour length: "+gdNameOf(GD_TOURLEN,v),
     scores:"Scores: "+(v?"On":"Off"),showMe:"Show me after a wrong answer: "+(v?"On":"Off"),qn:"Questions: "+v,qMin:"Needs "+v+" reviewed questions",minSteps:"Only in tours of "+v+" steps or more",talkFor:"After "+v+" s of narration",
@@ -1148,7 +1148,7 @@ function gdBeatChipWords(id,f){var it=D.guidance.items[id],v=it[f];if(/^auds\./.
     expert:"For Expert: "+gdNameOf(GD_EXPERT,v),on:it.label+": "+(v?"On":"Off"),label:it.label};var Pl=gdPlanNow(),w=Pl.why[id]||"";return(nm[f]||it.label)+" · "+(/^planned/.test(w)?w:"not in a tour's plan now: "+w)}
 function gdDemoBeatField(id,f){var it=D.guidance.items[id];if(!it)return;if(!it.on&&f==="on"){var my=gdDemoBegin();if(!G.on){goScreen("card",{stop:"full"});startTour()}gdChip(it.label+": Off · no tour plans it");gdDemoEnd(my,3200);return}
   if(f==="answers"&&it.beat==="breather"&&it.answers==="nothing"){gdDemoBeat(id,gdBeatChipWords(id,f));return}
-  if(it.beat==="promise"&&f==="expert"){var keep=P.vis.aud;P.vis.aud="expert";gdDemoBeat(id,gdBeatChipWords(id,f));P.vis.aud=keep;return}
+  if(it.beat==="promise"&&f==="expert"){var keep=P.profile.audience;P.profile.audience="expert";gdDemoBeat(id,gdBeatChipWords(id,f));P.profile.audience=keep;return}
   /* round 13: Don't say it!'s game rows: the span playing (a slip's window, a false tap's Nope!), the result with the slip played back */
   if(it.beat==="word"&&(f==="tapWin"||f==="falseTaps"||f==="auds.family"||f==="auds.explorer")){gdDemoWord(f==="falseTaps"?"nope":"span",gdBeatChipWords(id,f));return}
   if(it.beat==="word"&&f==="slipBack"){gdDemoWord("result",gdBeatChipWords(id,f));return}
@@ -1159,7 +1159,7 @@ on("rowDemo.spec",function(key){var m=/^D\.guidance\.items\.([^.]+)\.([\w.]+)$/.
 /* the group's rows: the plan a tour gets now (a chip), its first beat played */
 function gdDemoPlan(f){var my=gdDemoBegin(),Pl=gdPlanNow(),b=Pl.beats[0];if(!G.on){goScreen("card",{stop:"full"});startTour()}var w=gdPlanWords(Pl);
   if(!b){gdChip("No beats: "+w.replace(/^.*?\)\. /,""));gdDemoEnd(my,4200);return}gdDemoBeat(b.id,w.slice(0,140)+(w.length>140?"…":""))}
-on("rowDemo.spec",function(key){var gp=gdGroupPath("ontour");if(!gp||key.indexOf(gp)!==0)return;var f=key.slice(gp.length);if(!/^(on|life|every|perTour|perShort|perDeep|auds\.\w+)$/.test(f))return;
+on("rowDemo.spec",function(key){var gp=gdGroupPath("ontour");if(!gp||key.indexOf(gp)!==0)return;var f=key.slice(gp.length);if(!/^(on|life|every|perTour|perQuick|perDeep|auds\.\w+)$/.test(f))return;
   return{tour:true,dock:"mini",wait:0,act:function(){gdDemoPlan(f)},ringAfter:500,ring:".gdbeat|.gdchip"}});
 /* 6 · Preview & Test › The visitor: Games on the tour (the visitor's own switch, Settings › The guide) */
 on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;var r=d.querySelector('[data-fo="gt0"] [data-set="@P.gdVisitor.prefs.stay"]'),row0=r&&r.closest(".row");if(!row0)return h;
@@ -1172,21 +1172,21 @@ function gdTqHtml(st){var id=st.id,q=D.tour.tourQ[id],g=D.tour.tourGuess[id],p="
   var h=H("Quiz question","Games on the tour › The quiz: from this step, once it was heard","q");
   if(!q)h+='<div class="btnrow"><button class="ubtn sm" type="button" data-tqadd="'+id+'">+ Add a question</button>'+langCodes().map(function(l){return'<button class="ubtn sm" type="button" data-tqai="'+id+'|'+l+'">'+(ui.tqBusy===id+"|"+l?"Drafting…":"Draft with AI ("+l.toUpperCase()+")")+'</button>'}).join("")+'</div>';
   else{h+=langCodes().map(function(l){var flags=q.src==="ai"?newTokens([L1(q.q,l)].concat((q.a||[]).map(function(a){return L1(a,l)}),[L1(q.why,l)]).join(" "),{en:stepTextIn(st,"en"),pt:stepTextIn(st,"pt")}):[],ww=gdWhyWords(L1(q.why,l));
-      return'<div class="tqlang"><b>'+l.toUpperCase()+(q.src==="ai"?' <span class="badge gdwb">AI draft</span>':"")+(q.rev&&q.rev[l]?' <span class="badge new">REVIEWED</span>':' <span class="badge">NOT REVIEWED: it never plays</span>')+'</b>'+
-        row("Question",'<input class="u" data-path="'+p+'q.'+l+'" value="'+esc(L1(q.q,l))+'">',"The question, as the mascot asks it.",true)+
-        (q.a||[]).map(function(a,k){return row("Answer "+(k+1),'<input class="u" data-path="'+p+'a.'+k+'.'+l+'" value="'+esc(L1(a,l))+'">',"A choice (2 or 3).",true)}).join("")+
-        row("Why",'<input class="u" data-path="'+p+'why.'+l+'" value="'+esc(L1(q.why,l))+'">'+(ww>12?'<div class="ovflag">'+ww+' words: 12 or fewer.</div>':""),"The line after the answer: 12 words or fewer.",true)+
+      return'<div class="tqlang"><b>'+l.toUpperCase()+(q.src==="ai"?' '+badge("gdwb","AI draft"):"")+(q.rev&&q.rev[l]?' '+badge("new","REVIEWED"):' '+badge("","NOT REVIEWED: it never plays"))+'</b>'+
+        row("Question",kField('data-path="'+p+'q.'+l+'" value="'+esc(L1(q.q,l))+'"'),"The question, as the mascot asks it.",true)+
+        (q.a||[]).map(function(a,k){return row("Answer "+(k+1),kField('data-path="'+p+'a.'+k+'.'+l+'" value="'+esc(L1(a,l))+'"'),"A choice (2 or 3).",true)}).join("")+
+        row("Why",kField('data-path="'+p+'why.'+l+'" value="'+esc(L1(q.why,l))+'"')+(ww>12?'<div class="ovflag">'+ww+' words: 12 or fewer.</div>':""),"The line after the answer: 12 words or fewer.",true)+
         (flags.length?'<div class="ovflag" role="note">Not in the step\'s text: <b>'+flags.map(esc).join("</b>, <b>")+'</b>. Check each before it ships.</div>':"")+
-        '<div class="btnrow"><button class="ubtn sm" type="button" data-tqai="'+id+'|'+l+'">'+(ui.tqBusy===id+"|"+l?"Drafting…":"Draft with AI")+'</button><label class="ovrev"><input type="checkbox" data-tqrev="'+id+'|'+l+'"'+(q.rev&&q.rev[l]?" checked":"")+'> Reviewed: it can play</label></div></div>'}).join("")+
+        '<div class="btnrow"><button class="ubtn sm" type="button" data-tqai="'+id+'|'+l+'">'+(ui.tqBusy===id+"|"+l?"Drafting…":"Draft with AI")+'</button><span class="ovrev">'+onOffKey("data-tqrev",id+"|"+l,!!(q.rev&&q.rev[l]),["Reviewed","Not yet"])+' it can play</span></div></div>'}).join("")+
     row("The right one",pseg(p+"ok",(q.a||[]).map(function(a,k){return String(k)}),(q.a||[]).map(function(a,k){return"Answer "+(k+1)})),"The right answer (the same in each language).",true)+
     '<div class="btnrow">'+((q.a||[]).length<3?'<button class="ubtn sm" type="button" data-tqans="'+id+'|add">+ An answer</button>':'<button class="ubtn sm" type="button" data-tqans="'+id+'|drop">Remove answer 3</button>')+'<button class="ubtn sm" type="button" data-tqdel="'+id+'">Remove the question</button></div>'}
   if(ui.tqNote)h+='<div class="ovflag">'+esc(ui.tqNote)+'</div>';
   h+=H("Guess","Games on the tour › Guess the year: before this step, the visitor guesses the number this step says","guess");
   if(!g)h+='<div class="btnrow"><button class="ubtn sm" type="button" data-tgadd="'+id+'">+ Add a guess</button></div>';
-  else h+=langCodes().map(function(l){return row("Question · "+l.toUpperCase(),'<input class="u" data-path="'+gp+'q.'+l+'" value="'+esc(L1(g.q,l))+'"><label class="ovrev"><input type="checkbox" data-tgrev="'+id+'|'+l+'"'+(g.rev&&g.rev[l]?" checked":"")+'> Reviewed</label>',"The guess's question in "+(GD_LANG_NAME[l]||l)+".",true)}).join("")+
-    row("The number",'<input class="u" type="number" data-path="'+gp+'n" value="'+esc(g.n)+'">',"What this step says (the answer).",true)+
-    row("Range from",'<input class="u" type="number" data-path="'+gp+'from" value="'+esc(g.from)+'">',"The slider's start: a range where a good guess is possible.",true)+
-    row("Range to",'<input class="u" type="number" data-path="'+gp+'to" value="'+esc(g.to)+'">',"The slider's end.",true)+
+  else h+=langCodes().map(function(l){return row("Question · "+l.toUpperCase(),kField('data-path="'+gp+'q.'+l+'" value="'+esc(L1(g.q,l))+'"')+'<span class="ovrev">'+onOffKey("data-tgrev",id+"|"+l,!!(g.rev&&g.rev[l]),["Reviewed","Not yet"])+'</span>',"The guess's question in "+(GD_LANG_NAME[l]||l)+".",true)}).join("")+
+    row("The number",kField('type="number" data-path="'+gp+'n" value="'+esc(g.n)+'"'),"What this step says (the answer).",true)+
+    row("Range from",kField('type="number" data-path="'+gp+'from" value="'+esc(g.from)+'"'),"The slider's start: a range where a good guess is possible.",true)+
+    row("Range to",kField('type="number" data-path="'+gp+'to" value="'+esc(g.to)+'"'),"The slider's end.",true)+
     row("Unit",pseg(gp+"unit",["year","number"],["A year","A number"]),"A year (“Only 20 years off!”) or a number.",true)+
     '<div class="btnrow"><button class="ubtn sm" type="button" data-tgdel="'+id+'">Remove the guess</button></div>';
   return'<div class="tqbox">'+h+'</div>'}
@@ -1233,10 +1233,10 @@ function gdWordSpanOpts(l){var w=gdWordOf(l);if(!w)return[["","—"]];var all=(u
     var secs=sp.reduce(function(a,s){return a+gdStepSecsIn(s,l)},0);out.push([o.span.join(","),gdSpanWords(o.span)+" · "+c+" time"+(c>1?"s":"")+" ("+gdMmss(secs)+")"])});
   if(!out.some(function(x){return x[0]===w.span.join(",")}))out.unshift([w.span.join(","),gdSpanWords(w.span)+" · "+gdWordCount(w,l)+" times"]);return out}
 function gdWordRows(it,p){
-  return langCodes().map(function(l){var w=gdWordOf(l);return row("The word · "+l.toUpperCase(),'<select class="u" data-sel="@D.tour.tourWord.'+l+'.pick">'+gdWordPickOpts(l).map(function(o,i){return'<option value="'+esc(o[0])+'"'+(i?"":" selected")+'>'+esc(o[1])+'</option>'}).join("")+'</select>'+
+  return langCodes().map(function(l){var w=gdWordOf(l);return row("The word · "+l.toUpperCase(),kSelectTag('data-sel="@D.tour.tourWord.'+l+'.pick"')+gdWordPickOpts(l).map(function(o,i){return'<option value="'+esc(o[0])+'"'+(i?"":" selected")+'>'+esc(o[1])+'</option>'}).join("")+'</select>'+
       '<div class="note">'+(w?(w.rev?"Reviewed":"NOT reviewed: no game in "+(GD_LANG_NAME[l]||l))+' · <button class="ubtn sm gdedited" type="button" data-gdscript="word">Guide script ›</button>':"No word: no game in "+(GD_LANG_NAME[l]||l))+'</div>',
       "The word (suggested): from the tour's own text in "+(GD_LANG_NAME[l]||l)+", a word of 4 letters or more said 2-4 times in a span of 1-2 steps (45-120 s), not in the span's first sentence, a noun the story is about; each with its count and span, and the rules it bends. Picking one needs the author's Reviewed tick (Specific Marker › Guide script) before it plays.")}).join("")+
-    langCodes().map(function(l){return row("The span · "+l.toUpperCase(),'<select class="u" data-sel="@D.tour.tourWord.'+l+'.spanPick">'+gdWordSpanOpts(l).map(function(o){var w=gdWordOf(l);return'<option value="'+esc(o[0])+'"'+(w&&o[0]===w.span.join(",")?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',
+    langCodes().map(function(l){return row("The span · "+l.toUpperCase(),kSelectTag('data-sel="@D.tour.tourWord.'+l+'.spanPick"')+gdWordSpanOpts(l).map(function(o){var w=gdWordOf(l);return'<option value="'+esc(o[0])+'"'+(w&&o[0]===w.span.join(",")?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',
       "The steps the game plays in: announced at the seam before them, its result at the seam after them. Its slips are the word's own times in them (2-4).",true)}).join("")+
     row("Tap window (s)",pslider(p+"tapWin",1,5,.5),"A tap on the mascot counts from the word's start to its end + this (2.5 s: outdoors, a phone in hand; to tune with the five visitors). Pause, a drag and Ask freeze it.")+
     row("False taps",pseg(p+"falseTaps",["nope","quiet"],["A playful Nope!","Counted quietly"]),"A tap when the word was not said: the mascot shakes its head and a tiny “Nope!” for 1 s, no voice (counted, never punished); or counted with nothing shown.")+
@@ -1246,7 +1246,7 @@ function gdFindRows(it,p){var fd=D.tour.tourFind||{},pts=(WALLS.ribeira.pois||[]
     st=(ui.fullSteps||D.tour.guideSteps).filter(function(s){return!/^(intro|teaser|end)$/.test(s.act)}),all=ui.fullSteps||D.tour.guideSteps;
   return     row("The point",psel("D.tour.tourFind.point",pts.map(function(x){return[x.id,L(x.name)]})),"A detail of the card's wall that the tour's text names (the demo: the Torreão, step 4 says “its great corner tower on the left”). The wall only: the card's point and this one on the wall in view.")+
     row("After step",psel("D.tour.tourFind.after",st.map(function(s){return[s.id,(all.indexOf(s)+1)+" · "+(stepTitle(s)||s.id)]})),"The seam after this step: the step that names it.",true)+
-    langCodes().map(function(l){return row("Its name · "+l.toUpperCase(),'<input class="u" data-path="D.tour.tourFind.thing.'+l+'" value="'+esc(L1(fd.thing,l))+'">',"{thing} in the line: “find "+(L1(fd.thing,l)||"…")+" on the real wall”.",true)}).join("")+
+    langCodes().map(function(l){return row("Its name · "+l.toUpperCase(),kField('data-path="D.tour.tourFind.thing.'+l+'" value="'+esc(L1(fd.thing,l))+'"'),"{thing} in the line: “find "+(L1(fd.thing,l)||"…")+" on the real wall”.",true)}).join("")+
     row("Give up after (s)",pslider(p+"giveUp",10,40,1),"After this, the mascot walks to it and shows it (20 s: the arm tires); I give up does it at once.")+
     row("Hint after (s)",pslider(p+"hintAfter",3,20,1),"After this, a hint from the point's direction on the screen: “A little to the left…” (10 s).")+
     '<div class="note">Fixed: the card lowers and the wall comes back, the panel at Mini; a seek ring in the middle; the point settled in the ring 1.2 s (the phone still) is “That\'s it!” with a glint; never while the wall is lost (a system state wins); then back to the card, the tour goes on.</div>'}
@@ -1263,14 +1263,14 @@ function gdWordHtml(){var H=function(t,s){return'<div class="sub2">'+t+(s?' <spa
   var h=H("Don't say it! · the word","each language its own, Reviewed before it plays");
   h+=langCodes().map(function(l){var w=gdWordOf(l),n=w?gdWordCount(w,l):0,sug=gdWordSuggest(l),warn=!w?"no word: no game in "+(GD_LANG_NAME[l]||l):n<2?"said "+(n?"once":"never")+" in its span: no game":n>4?"said "+n+" times in its span: too easy, too long (2-4)":"",
       mine=w&&sug.filter(function(c){return c.w===w.w&&c.span.join(",")===w.span.join(",")})[0];
-    return'<div class="tqlang"><b>'+l.toUpperCase()+(w&&w.src==="suggested"?' <span class="badge gdwb">SUGGESTED</span>':w?' <span class="badge gdwb">TYPED</span>':"")+(w&&w.rev?' <span class="badge new">REVIEWED</span>':' <span class="badge">NOT REVIEWED: no game</span>')+'</b>'+
-      row("The word",'<select class="u" data-sel="@D.tour.tourWord.'+l+'.pick">'+gdWordPickOpts(l).map(function(o,i){return'<option value="'+esc(o[0])+'"'+(i?"":" selected")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',"The word (suggested): picked from the suggestions (each: its count and span). Games on the tour › Don't say it! plays it.",true)+
-      row("Or type it",'<input class="u" data-path="D.tour.tourWord.'+l+'.w" value="'+esc(w?w.w:"")+'">',"A word of your own (it needs Reviewed again; the count and the warnings follow it).",true)+
-      row("The span",'<select class="u" data-sel="@D.tour.tourWord.'+l+'.spanPick">'+gdWordSpanOpts(l).map(function(o){return'<option value="'+esc(o[0])+'"'+(w&&o[0]===w.span.join(",")?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',"The 1-2 steps it plays in.",true)+
+    return'<div class="tqlang"><b>'+l.toUpperCase()+(w&&w.src==="suggested"?' '+badge("gdwb","SUGGESTED"):w?' '+badge("gdwb","TYPED"):"")+(w&&w.rev?' '+badge("new","REVIEWED"):' '+badge("","NOT REVIEWED: no game"))+'</b>'+
+      row("The word",kSelectTag('data-sel="@D.tour.tourWord.'+l+'.pick"')+gdWordPickOpts(l).map(function(o,i){return'<option value="'+esc(o[0])+'"'+(i?"":" selected")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',"The word (suggested): picked from the suggestions (each: its count and span). Games on the tour › Don't say it! plays it.",true)+
+      row("Or type it",kField('data-path="D.tour.tourWord.'+l+'.w" value="'+esc(w?w.w:"")+'"'),"A word of your own (it needs Reviewed again; the count and the warnings follow it).",true)+
+      row("The span",kSelectTag('data-sel="@D.tour.tourWord.'+l+'.spanPick"')+gdWordSpanOpts(l).map(function(o){return'<option value="'+esc(o[0])+'"'+(w&&o[0]===w.span.join(",")?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',"The 1-2 steps it plays in.",true)+
       '<div class="note gdwcount">'+esc(w?"“"+w.w+"”: "+n+" time"+(n===1?"":"s")+" in "+gdSpanWords(w.span)+(mine?" ("+gdMmss(mine.secs)+")":""):"—")+'</div>'+
       (warn?'<div class="ovflag" role="note">&#9888; '+esc(warn)+'</div>':"")+(mine&&mine.flags.length?'<div class="note">Rules it bends: '+esc(mine.flags.join(" · "))+'</div>':"")+
       '<div class="note gdwsug">Suggestions: '+(sug.length?sug.slice(0,6).map(function(c){return'<button class="ubtn sm" type="button" data-gdwpick="'+l+'|'+esc(c.w)+'|'+c.span.join(",")+'" title="'+esc(c.flags.join(" · ")||"fits every rule")+'">'+esc(gdWordLine(c))+(c.flags.length?" · "+c.flags.length+" rule"+(c.flags.length>1?"s":"")+" bent":"")+'</button>'}).join(" "):"none: no word of 4 letters or more is said 2-4 times in a span of 1-2 steps")+'</div>'+
-      '<div class="btnrow"><label class="ovrev"><input type="checkbox" data-gdwrev="'+l+'"'+(w&&w.rev?" checked":"")+(w?"":" disabled")+'> Reviewed: it can play</label></div></div>'}).join("");
+      '<div class="btnrow"><span class="ovrev">'+onOffKey("data-gdwrev",l,!!(w&&w.rev),["Reviewed","Not yet"],!w)+' it can play</span></div></div>'}).join("");
   var fd=D.tour.tourFind,fp=fd&&(WALLS.ribeira.pois||[]).filter(function(x){return x.id===fd.point})[0],all=ui.fullSteps||D.tour.guideSteps,ai=fd?all.findIndex(function(s){return s.id===fd.after})+1:0;
   h+=H("Find it on the wall","after a step, a detail on the real wall")+
     '<div class="note gdfindln">'+(fd&&fp?esc("“"+(L(fd.thing)||L(fp.name))+"” ("+L(fp.name)+"), after step "+ai+(gdFindOnWall(fd)?"":" · not on the wall in view now: no find"))+' <button class="ubtn sm gdedited" type="button" data-goto="gd:f:findwall:point">Edited in Guide › Games on the tour › Find it on the wall › The point &#8250;</button>':"No find on this point.")+'</div>';

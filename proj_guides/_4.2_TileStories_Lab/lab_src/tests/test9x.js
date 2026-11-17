@@ -37,7 +37,7 @@ const url = labUrl('#probe');
   if (process.env.MUTATE) { await R(MUT); console.log('MUTATION: the set by its count, the old introduction, no room under a beat card, no mascot at the hero, the tail off the head, the guess at 8 s'); }
   /* the audio stubbed: a recorded line "plays" at once and ends 300 ms later (no sound, no file read) */
   await R('HTMLMediaElement.prototype.play=function(){var a=this;clearTimeout(a._stubT);a._stubT=setTimeout(function(){try{a.dispatchEvent(new Event("ended"))}catch(e){}},window.__stubMs||300);return Promise.resolve()};""');
-  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdBeatClose();if(G.gd.sc12)gd12Done([true,"",""]);gdStop("test");D.card.hints.on=false;LAB.previewBar=false;P.lang="${o && o.lang || 'en'}";P.guideMute=true;P.introSeen=true;P.reduce=${!!(o && o.reduce)};P.vis.mode="phone";D.wall.theme.mode="light";LAB.rowDemo=false;LAB.gdSR=false;P.vis.speed=null;P.vis.aud="explorer";D.guide.voice="recorded";D.guide.panel="dock";D.guide.look="ink";D.guide.dockStart="mini";D.guide.mascot=true;D.guide.gbtn="both";D.guidance.on=false;`;
+  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdBeatClose();if(G.gd.sc12)gd12Done([true,"",""]);gdStop("test");D.card.hints.on=false;LAB.previewBar=false;P.lang="${o && o.lang || 'en'}";P.guideMute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="phone";D.wall.theme.mode="light";LAB.rowDemo=false;LAB.gdSR=false;P.vis.speed=null;P.profile.audience="explorer";D.guide.voice="recorded";D.guide.panel="dock";D.guide.look="ink";D.guide.dockStart="mini";D.guide.mascot=true;D.guide.gbtn="both";D.guidance.on=false;`;
   const box = async sel => p.locator('#ph ' + sel).first().boundingBox({ timeout: 2500 }).catch(() => null);
   const tapEl = async sel => { const r = await box(sel); if (!r) return false; await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
 
@@ -47,7 +47,7 @@ const url = labUrl('#probe');
   ok('[settings] 1 · The mascot holds its global settings, one foldout each, in this order: Who, Look, Voice, Speech on screen, Manner, Moments',
     JSON.stringify(fos) === JSON.stringify(['s7who|Who', 'gt:look|Look', 'gt:voice|Voice', 'gt:speech|Speech on screen', 'gt:manner|Manner', 'gt:moments|Moments']), fos);
   const want = { s7who: ['Name', 'First introduction', 'Where the name shows'], 'gt:voice': ['The voice', 'Sources', 'Speed', 'A line with no recording', 'Voice in this browser', 'Voice of the answers', 'Coverage', 'Speaking now'],
-    'gt:speech': ['Highlight what is read', 'Highlight style', 'Trail', 'Glide', 'Words during a tour', 'Its height', "A tip's bubble", "The panels' look", 'Try'], 'gt:manner': ['Size', 'Liveliness', 'Mouth', 'How it moves', 'Moods', 'Tap on the mascot', 'Try'], 'gt:moments': ['Introduction', 'Walks to the wall', 'Try'] };
+    'gt:speech': ['Highlight what is read', 'Highlight style', 'Trail', 'Glide', 'Words during a tour', 'Its height', "A tip's bubble", 'The panels in dark mode', 'Try'], 'gt:manner': ['Size', 'Liveliness', 'Mouth', 'How it moves', 'Moods', 'Tap on the mascot', 'Try'], 'gt:moments': ['Introduction', 'Walks to the wall', 'Try'] };
   const rows = await R(`var W=${JSON.stringify(want)},o={};Object.keys(W).forEach(function(id){var f=ed.querySelector('[data-fo="'+id+'"] > .inner');o[id]=f?[].map.call(f.querySelectorAll(":scope > .row > label"),function(l){return l.firstChild?l.firstChild.textContent:""}):null});o`);
   ok('[settings] ...each foldout holds its rows (the voice and the highlight borrowed from Narration, Ask and Captions)', Object.keys(want).every(k => JSON.stringify(rows[k]) === JSON.stringify(want[k])), rows);
   const links = await R('[!!rowEl(ed,"s7voice","Voice and speed"),!!rowEl(ed,"s7ask","The answers\' voice"),!!rowEl(ed,"s7cap","Highlight"),!rowEl(ed,"s7voice","Sources"),!rowEl(ed,"s7cap","Highlight style")]');
@@ -169,7 +169,7 @@ const url = labUrl('#probe');
     th[1] <= 4 && th[2] && (th[0] === 'left' || th[0] === 'right') && th[3] && th[4] && th[5] && th[6] === 'Tap here.', th);
   const thr = await tapHere(true);
   ok('[reduced motion] ...under Reduce Motion: the same place, no hop (no animation on the mascot), the tail on the head', thr[1] <= 4 && thr[2] && thr[7] === 0, thr);
-  await R('gdStop("test");D.guidance.on=false;P.reduce=false;""');
+  await R('gdStop("test");D.guidance.on=false;P.profile.motion="phone";""');
   tsec('tap here');
 
   // ---------- [card] the mascot beside Start, nothing over anything, the glow ----------
@@ -196,7 +196,7 @@ const url = labUrl('#probe');
   ok('[card] ...in Portuguese too ("Visita com o guia", "Encontra-o na parede"): nothing over anything, each text whole', c4[0] && c4[1] && c4[2].length === 0 && c4[3] && c4[4], c4);
   const c5 = await openCard({ reduce: true });
   ok('[reduced motion] ...the glow alone under Reduce Motion, no pulse', c5[7] && c5[8] === 'none', c5);
-  await R('P.reduce=false;D.guidance.on=false;D.card.hints.on=false;""');
+  await R('P.profile.motion="phone";D.guidance.on=false;D.card.hints.on=false;""');
   tsec('card');
 
   // ---------- [guess] longer, longest the first time ----------

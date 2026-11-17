@@ -50,10 +50,10 @@ const url = labUrl('#probe');
   const eases = []; for (let i = 0; i < 16; i++) { eases.push(await R('var h=G.hl.target&&G.hl.target._hl;h&&h.e!=null?+h.e.toFixed(3):-1')); await p.waitForTimeout(30); }
   ok('Glide: the light moves from word to word (in-between states)', eases.filter(e => e > 0.02 && e < 0.98).length >= 2, eases);
   await R('stopTour()');
-  await run('comet', 'P.reduce=true', 1500);
+  await run('comet', 'P.profile.motion="reduced"', 1500);
   const eR = []; for (let i = 0; i < 10; i++) { eR.push(await R('var h=G.hl.target&&G.hl.target._hl;h&&h.e!=null?h.e:-1')); await p.waitForTimeout(40); }
   ok('Reduce Motion: word by word (the light on the word at once)', eR.every(e => e === 1), eR);
-  await R('stopTour();P.reduce=false');
+  await R('stopTour();P.profile.motion="phone"');
   // contrast: the words over their light, light and dark, block text and captions (composited over the real backgrounds)
   const C = `(function(){var px=function(c){var m=c.match(/[\\d.]+/g).map(Number),k=c.indexOf("color(")===0?255:1;return{r:m[0]*k,g:m[1]*k,b:m[2]*k,a:m.length>3?m[3]:1}};
     var lum=function(c){return[c.r,c.g,c.b].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)};
@@ -65,12 +65,12 @@ const url = labUrl('#probe');
     var cap=ph.querySelector(".gcap"),cb=bgOf(cap);
     return{head:cr(px(getComputedStyle(head).color),hb),tail:cr(px(getComputedStyle(tail).color),tb),unread:cr(px(getComputedStyle(un).color),paper),capDim:cr(over({r:244,g:241,b:234,a:.62},cb),cb),capHead:cr({r:244,g:241,b:234,a:1},over({r:255,g:217,b:138,a:.22},cb))}})()`;
   for (const dark of [false, true]) {
-    await run('comet', `P.vis.mode="${(dark) ? 'dark' : 'phone'}";renderAll(false);D.guide.glide=false`, 2000);
+    await run('comet', `P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(false);D.guide.glide=false`, 2000);
     const c = await R(C);
     ok(`${dark ? 'dark' : 'light'}: the head, the trail, the unread words and the captions at 4.5:1 or more`, Object.values(c).every(v => v >= 4.5), c);
     await R('stopTour()');
   }
-  await R('P.vis.mode="phone";D.guide.glide=true;P.guideMute=false;renderAll(false)');
+  await R('P.profile.mode="phone";D.guide.glide=true;P.guideMute=false;renderAll(false)');
   // the text goes back to normal when the guide moves on or stops
   await run('comet', '', 1500); await R('stopTour()');
   ok('after the tour, the block text is plain again', await R('!document.querySelector(".gread")&&!document.querySelector("#ph .hl-on,#ph .hl-said,#ph .hl-un")&&![].some.call(document.querySelectorAll("#ph .gw"),function(w){return w.getAttribute("style")})'));

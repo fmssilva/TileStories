@@ -1,7 +1,7 @@
 // test10h (Playwright + the installed Edge): node test10h.js -> PASS/FAIL per check. Merge round P1b.1: the one dark mode and the
 // theme's picks, by real clicks (core/theme.js, editor/app-tab.js, phone/redraw.js, phone/settings.js).
 // [mode] the visitor's Settings › Dark (real taps on the card's chrome, then Dark): the phone's mode class swaps and nothing else of its
-//   theme classes; its ground and ink are Unity's dark sheet-open and ink; Light again; the preview bar's ☾ does the same; a visitor
+//   theme classes; its ground (W's App dark, call 10) and ink; Light again; the profile bar's Mode does the same; a visitor
 //   choice takes no Undo step; the wall's Default Mode = Dark (App tab, a real click) darkens a visitor on Follow the phone;
 // [one] one switch: no element carries the old "dark" class, no stylesheet rule keys on .dark / .cv.dark / #ph.dark, P has no dark,
 //   the card has no mode, accent or roundness of its own, no style but the theme's sets a --ts-* token, every Editor preview (.cv)
@@ -27,7 +27,7 @@ const url = labUrl('#probe');
     await R('themeMode=function(){return"light"};themePicks=function(){return{look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"}};var st=document.createElement("style");st.textContent=".dark .sec{color:#F00}";document.head.appendChild(st);""');
     console.log('MUTATION: the mode never leaves light, the wall\'s picks ignored, a module\'s own .dark rule');
   }
-  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guideMute=true;P.introSeen=true;P.lang="en";P.vis.mode="phone";P.reduce=false;' +
+  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guideMute=true;P.introSeen=true;P.lang="en";P.profile.mode="phone";P.profile.motion="phone";' +
     'Object.assign(D.wall.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});applyTokens();pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
   await R(reset); await W(500);
   const cls = el => R(`[].slice.call((${el}).classList).filter(function(c){return/^ts-/.test(c)}).join(" ")`);
@@ -36,19 +36,19 @@ const url = labUrl('#probe');
   // ---------- [mode] the visitor's Settings, by real taps ----------
   const c0 = await cls('ph'), l0 = await look();
   await R('var c=[].slice.call(ph.querySelectorAll(".chrome i, .topband i")).filter(function(i){return i.querySelector("svg")&&i.innerHTML.indexOf("M4 7h9")>=0})[0];c&&c.setAttribute("data-t10h","set");""');
-  await tap('#ph [data-t10h="set"]'); await tap('#ph [data-vis="mode|dark"]');
+  await tap('#ph [data-t10h="set"]'); await tap('#ph [data-prof="mode|dark"]');
   const c1 = await cls('ph'), l1 = await look(), steps1 = await R('undoPast.length');
   const diff = (a, b) => { const A = a.split(' '), B = b.split(' '); return { gone: A.filter(x => !B.includes(x)), came: B.filter(x => !A.includes(x)) } };
   const d1 = diff(c0, c1);
   ok('[mode] Settings › Dark (real taps): one class swapped on the phone (ts-mode-light -> ts-mode-dark), the other theme classes kept', JSON.stringify(d1) === '{"gone":["ts-mode-light"],"came":["ts-mode-dark"]}', { c0, c1 });
-  ok('[mode] ...the phone on Unity\'s dark tokens: the ground sheet-open #0F1012, the ink #F6F1E8 (it was #F8F6F2 / #14110D)', l1.ink === 'rgb(246, 241, 232)' && l0.ink === 'rgb(20, 17, 13)' && /rgb\(15, 16, 18\)/.test(l1.bg) && /rgb\(248, 246, 242\)/.test(l0.bg), { l0, l1 });
-  ok('[mode] ...a visitor\'s choice: P.vis.mode, no Undo step', (await R('P.vis.mode')) === 'dark' && steps1 === 0, steps1);
-  await tap('#ph [data-vis="mode|light"]');
+  ok('[mode] ...the phone on the dark tokens: the ground sheet-open #1C1A17 (W\'s App dark, call 10), the ink #F6F1E8 (it was #F8F6F2 / #14110D)', l1.ink === 'rgb(246, 241, 232)' && l0.ink === 'rgb(20, 17, 13)' && /rgb\(28, 26, 23\)/.test(l1.bg) && /rgb\(248, 246, 242\)/.test(l0.bg), { l0, l1 });
+  ok('[mode] ...a visitor\'s choice: P.profile.mode, no Undo step', (await R('P.profile.mode')) === 'dark' && steps1 === 0, steps1);
+  await tap('#ph [data-prof="mode|light"]');
   ok('[mode] Settings › Light: light again (the same classes as before)', (await cls('ph')) === c0, await cls('ph'));
-  await R('closeOverlays();LAB.previewBar=true;renderPhone(true);""'); await W(300);
-  await tap('#ph #ptool [data-pt="dark"]'); const c2 = await cls('ph'); await tap('#ph #ptool [data-pt="dark"]'); const c3 = await cls('ph');
-  ok('[mode] the preview bar\'s ☾ (the visitor\'s mode): dark, then light, the same one class', JSON.stringify(diff(c0, c2)) === JSON.stringify(d1) && c3 === c0, { c2, c3 });
-  await R('LAB.previewBar=false;P.vis.mode="phone";renderAll(true);""'); await W(300);
+  await R('closeOverlays();P.profile.mode="phone";emit("profileChanged","mode");renderPhone(true);""'); await W(300);
+  await tap('#pbar [data-pf="mode|dark"]'); const c2 = await cls('ph'); await tap('#pbar [data-pf="mode|phone"]'); const c3 = await cls('ph');
+  ok('[mode] the profile bar\'s Mode (the visitor\'s mode, above the Editor): Dark, then Phone, the same one class', JSON.stringify(diff(c0, c2)) === JSON.stringify(d1) && c3 === c0, { c2, c3 });
+  await R('P.profile.mode="phone";renderAll(true);""'); await W(300);
   await tap('#ed [data-set="@D.wall.theme.mode"][data-v="dark"]');
   ok('[mode] App › Default mode = Dark (a real click): a visitor on Follow the phone sees dark; one Undo step', (await cls('ph')).indexOf('ts-mode-dark') >= 0 && (await R('undoPast.length')) === 1, await cls('ph'));
   await tap('#undo'); ok('[mode] ...Undo: light again', (await cls('ph')).indexOf('ts-mode-light') >= 0, await cls('ph'));
@@ -64,10 +64,10 @@ const url = labUrl('#probe');
       cvs:cvs.length,cvsMarked:cvs.filter(function(c){return c.classList.contains("ts-app")&&c.classList.contains(mode)}).length})})()`));
   ok('[one] no element with the old "dark" class, no rule keyed on .dark / .cv.dark / #ph.dark', one.darkEls === 0 && one.rules.length === 0, one.rules.slice(0, 5));
   ok('[one] no P.dark; the card has no mode, accent or roundness of its own, no motion level; no style but the theme\'s sets a --ts-* token', !one.pDark && one.card.length === 0 && !one.motionLevel && one.tokenSetters === 0, one);
-  await R('ui.tab="card";renderEditor();P.vis.mode="dark";emit("profileChanged","mode");modeInPlace();""'); await W(300);
+  await R('ui.tab="card";renderEditor();P.profile.mode="dark";emit("profileChanged","mode");modeInPlace();""'); await W(300);
   const pv = JSON.parse(await R('var cvs=[].slice.call(ed.querySelectorAll(".cv"));JSON.stringify({n:cvs.length,dark:cvs.filter(function(c){return c.classList.contains("ts-app")&&c.classList.contains("ts-mode-dark")}).length})'));
   ok('[one] every Editor preview (.cv) is a marked root and swaps to dark with the phone', pv.n > 20 && pv.dark === pv.n, pv);
-  await R('P.vis.mode="phone";emit("profileChanged","mode");ui.tab="app";renderAll(false);""'); await W(300);
+  await R('P.profile.mode="phone";emit("profileChanged","mode");ui.tab="app";renderAll(false);""'); await W(300);
 
   // ---------- [look] App › Look = Playful, Undo, Redo ----------
   const titleFont = () => R('var t=scr.querySelector(".hero h2, .hero .w h2, .el-title, h2");t?getComputedStyle(t).fontFamily:""');

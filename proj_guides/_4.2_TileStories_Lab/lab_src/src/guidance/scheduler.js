@@ -210,7 +210,7 @@ function gdWhyNot(items,visitor,ctx,now,id){var it=items.filter(function(x){retu
    Not nows this visit) and the tour (its steps, each with its seconds of narration, whether a reviewed question or guess is on it in this
    language; its length; the audience; the group's rhythm). A seam is the gap after a step (seam s: after step s+1, as the dock counts).
    The opening is the seam after the introduction (the leading intro / teaser steps); the finale the seam before the last step (the
-   "end" step), else after it. The rhythm: room for one beat per `every` s of narration (rounded up), at most the length's cap (Short /
+   "end" step), else after it. The rhythm: room for one beat per `every` s of narration (rounded up), at most the length's cap (Quick /
    Standard / Deep), the opening and the finale included; never two seams in a row; never in the tour's first 20 s but the opening. A pair
    (the quiz promise and the quiz) is planned whole or not at all. In the Editor's order, each item's seam by its Place: the opening, the
    finale, or between (a guess: before the step that holds it; after n s of narration: the first free seam after it, never the last
@@ -231,8 +231,8 @@ function gdTourPlan(items,visitor,ctx,T){var all=T.steps||[],qb=all.filter(funct
 function gdPlanOn(items,visitor,ctx,T,steps){var n=steps.length,at=[],c=0;steps.forEach(function(st){c+=+st.secs||0;at.push(c)});
   var k0=0;for(var j=0;j<n;j++){if(steps[j].act==="intro"||steps[j].act==="teaser")k0=j;else break}
   var kf=n>1&&steps[n-1].act==="end"?n-2:n-1,content=steps.filter(function(st){return!/^(intro|teaser|end)$/.test(st.act)}).length;
-  var cap=T.len==="short"?+T.perShort:T.len==="deep"?+T.perDeep:+T.perTour,every=Math.max(1,+T.every||75),budget=Math.max(0,Math.min(cap,Math.ceil(c/every)));
-  var Pl={n:n,narr:c,at:at,k0:k0,kf:kf,cap:cap,every:every,budget:budget,len:T.len||"standard",aud:T.aud||"explorer",lang:T.lang||"en",content:content,titles:steps.map(function(x){return x.title||""}),ids:steps.map(function(x){return x.id}),beats:[],why:{}};
+  var cap=T.len==="quick"?+T.perQuick:T.len==="deep"?+T.perDeep:+T.perTour,every=Math.max(1,+T.every||75),budget=Math.max(0,Math.min(cap,Math.ceil(c/every)));
+  var Pl={n:n,narr:c,at:at,k0:k0,kf:kf,cap:cap,every:every,budget:budget,len:T.len||"classic",aud:T.aud||"explorer",lang:T.lang||"en",content:content,titles:steps.map(function(x){return x.title||""}),ids:steps.map(function(x){return x.id}),beats:[],why:{}};
   var on=items.filter(function(it){return it.onTour}),vis=visitor&&visitor.visit&&visitor.visit.items||{},A=Pl.aud,AN={family:"Family",explorer:"Explorer",expert:"Expert"}[A]||A,LN={en:"English",pt:"Portuguese"}[Pl.lang]||Pl.lang;
   var qs=steps.filter(function(st){return st.q}),qd={};qs.forEach(function(st){qd[st.id]=1});
   var W=T.word||null,FD=T.find||null,ix=function(id){return Pl.ids.indexOf(id)};
@@ -243,7 +243,7 @@ function gdPlanOn(items,visitor,ctx,T,steps){var n=steps.length,at=[],c=0;steps.
     if(ctx.sr&&it.srPath===false)return it.beat==="word"?"a screen reader is on: Don't say it! is not offered (no button path)":"a screen reader is on, and it has no button path";
     if(it.game&&ctx.games==="off")return"the visitor turned Games on the tour Off (Settings › The guide)";
     if(it.game&&(+ctx.notNow||0)>=2)return"two Not nows this visit: no more games";
-    if(it.tourLen==="notshort"&&Pl.len==="short")return"Not on Short (this tour is Short)";if(it.tourLen==="deep"&&Pl.len!=="deep")return"Deep only (this tour is "+(Pl.len==="short"?"Short":"Standard")+")";
+    if(it.tourLen==="notquick"&&Pl.len==="quick")return"Not on Quick (this tour is Quick)";if(it.tourLen==="deep"&&Pl.len!=="deep")return"Deep only (this tour is "+(Pl.len==="quick"?"Quick":"Classic")+")";
     if(it.shows==="visit"&&(vis[it.id]||{}).shown>0)return"once a visit: it played this visit";
     if(+it.minNarr>0&&c<+it.minNarr)return"a tour of "+gdMmss(c)+" of narration: it needs "+it.minNarr+" s or more";
     if(+it.minSteps>0&&content<+it.minSteps)return"a tour of "+content+" steps: it needs "+it.minSteps+" or more";
@@ -289,7 +289,7 @@ function gdSpanWords2(Pl,b){var f=Pl.ids.indexOf(b.span[0])+1,l=Pl.ids.indexOf(b
 /* the plan in words (the Editor's "This tour's plan", the Log) */
 function gdPlanWords(Pl){if(!Pl)return"no tour has started yet";var b=Pl.beats.map(function(x){return x.label+(x.place==="instep"?" in "+gdSpanWords2(Pl,x):" at "+gdSeamWords(Pl,x.seam))+(x.state&&x.state!=="planned"?" ("+x.state+(x.why?": "+x.why:"")+")":"")});
   var pr=Pl.beats.some(function(x){return x.one}),sk=(Pl.skip||[]).map(function(x){return"“"+(x.title||x.id)+"”"}).join(", ");
-  return gdMmss(Pl.narr)+" of narration, "+Pl.content+" steps ("+({short:"Short",deep:"Deep"}[Pl.len]||"Standard")+"): room for "+Pl.budget+" beat"+(Pl.budget===1?"":"s")+" (one per "+Pl.every+" s, at most "+Pl.cap+(pr?"; the quiz's promise and the quiz count as one":"")+"). "+(b.length?b.join(" · "):"No beats")+"."+
+  return gdMmss(Pl.narr)+" of narration, "+Pl.content+" steps ("+({quick:"Quick",deep:"Deep"}[Pl.len]||"Classic")+"): room for "+Pl.budget+" beat"+(Pl.budget===1?"":"s")+" (one per "+Pl.every+" s, at most "+Pl.cap+(pr?"; the quiz's promise and the quiz count as one":"")+"). "+(b.length?b.join(" · "):"No beats")+"."+
     (sk?" The card's "+sk+" step is skipped: the mascot's quiz replaces it"+(Pl.quiz==="off"?" (no quiz now: it plays again)":"")+".":"")}
 /* a beat at its seam: planned there, and the live gates (never over a sentence; a game: Games on the tour, two Not nows; Calm; a screen reader) */
 function gdBeatCheck(it,ctx){var T=ctx.tour,Pl=ctx.plan;

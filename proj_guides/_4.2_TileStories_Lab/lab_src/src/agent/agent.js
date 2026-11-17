@@ -69,7 +69,7 @@ function mockSample(prompt,o){var m=AG.mock||{};AG.mockSeen={prompt:String(promp
 
 /* ----- what the agent sees and can do: the app's context, the library, the targets it can name ----- */
 function agWhere(){return ui.view==="card"&&ui.stop==="closed"?"wall":"card"}
-function agContext(where){var c={screen:where==="wall"?"camera, on the wall":ui.view==="story"?"the story":"the point's card",point:L(DEMO.title),audience:aud(),lens:P.lens||null,language:P.lang==="pt"?"pt-PT":"en"};
+function agContext(where){var c={screen:where==="wall"?"camera, on the wall":ui.view==="story"?"the story":"the point's card",point:L(DEMO.title),audience:audienceNow(),lens:P.lens||null,language:P.lang==="pt"?"pt-PT":"en"};
   if(where==="wall"){var v=camView();c.in_view=v.pois.map(function(p){return{id:"poi:"+p.id,name:p.name,place:p.where,year:p.year,has_card:p.card}});c.middle=v.central?"poi:"+v.central.id:null;c.wall=LAB.wall}
   return pipe("agContext.ctx",c,where)}
 function agFeatures(){var f=[{kind:"before_after",ref:"b:b_ba",name:T("the before and after","o antes e depois")},{kind:"gallery",ref:"b:b_gal",name:T("the gallery","a galeria")},{kind:"story",ref:"story",name:T("the story","a história")}];
@@ -159,7 +159,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
     row("Link cards",pseg("D.agent.links",["true","false"],["On","Off"]),"Up to 4 cards under the answer, each a block, a page or a point with its reason. A tap goes there.")+
     row("Actions in the app",pseg("D.agent.actions",["true","false"],["On","Off"]),"Off: the agent only answers and offers link cards.")+
     sub("7 · Services and keys")+'<div class="agstat">'+agStatus()+'</div>'+
-    (labLocal()?row("Paste a key",'<input class="u agkey" type="password" autocomplete="off" data-agkey="gemini" placeholder="Gemini key"> <input class="u agkey" type="password" autocomplete="off" data-agkey="anthropic" placeholder="Claude API key"> <button class="ubtn sm" type="button" data-agforget="1">Forget pasted keys</button>',"Kept in this browser only (never in the page, the repo or the published Lab). Better: put the keys in .secrets/keys.env and run lab_src/keys_local.py."):"")+
+    (labLocal()?row("Paste a key",kFieldCls('agkey" type="password" autocomplete="off" data-agkey="gemini" placeholder="Gemini key"')+' '+kFieldCls('agkey" type="password" autocomplete="off" data-agkey="anthropic" placeholder="Claude API key"')+' <button class="ubtn sm" type="button" data-agforget="1">Forget pasted keys</button>',"Kept in this browser only (never in the page, the repo or the published Lab). Better: put the keys in .secrets/keys.env and run lab_src/keys_local.py."):"")+
     row("Test the key",'<button class="ubtn sm" type="button" data-agtest="1">Test</button> <span class="uses agtestr">'+esc(AG.testR||"")+'</span>',"One short question to the model now answering.")+
     sub("8 · Limits")+row("Model steps",pslider("D.agent.steps",1,5,1),"Model calls in one answer, at most (each tool result goes back once).",true)+row("Timeout",pslider("D.agent.timeout",4,30,1),"Seconds. Then the offline answer, with a note.",true)+
     row("Questions a session",pslider("D.agent.cap",5,200,5),"Then offline answers. In the app, the token service also caps each install and day.",true)+

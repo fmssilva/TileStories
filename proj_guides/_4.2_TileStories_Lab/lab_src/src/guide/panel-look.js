@@ -24,4 +24,4 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
 /* the phone's signature (the self-test): the dock's surface as the visitor sees it */
 on("modelSig.sig",function(h){return sigWant(/D\.guide\.darkPanels/)?h+'#skin:<div class="gdock lk-'+dkLook()+' sk-'+pSkin()+' dkp-'+D.guide.darkPanels+'"></div>':h});
 /* its demo shows the dark mode: the option dresses nothing in light */
-rowDemos({"D.guide.darkPanels":{tour:"g2",dock:"mini",ring:".gdock",wait:0,act:function(){if(themeMode()!=="dark"){P.vis.mode="dark";emit("profileChanged","mode");modeInPlace()}}}});
+rowDemos({"D.guide.darkPanels":{tour:"g2",dock:"mini",ring:".gdock",wait:0,act:function(){if(themeMode()!=="dark"){P.profile.mode="dark";emit("profileChanged","mode");modeInPlace()}}}});

@@ -19,11 +19,11 @@ function hasDemo(o){var p=o.split(":");if(p[0]==="el")return(FIELDS[p[1]]||[]).l
 function missingOf(obj){return D.wall.langs.list.filter(function(l){return !(obj&&obj[l.code])}).length}
 function langHead(){return D.wall.langs.list.map(function(l){return'<th>'+l.code.toUpperCase()+'</th>'}).join("")}
 function txInputs(k){var v=D.words.tx[k],long=Object.keys(v).some(function(c){return String(v[c]||"").length>34});return D.wall.langs.list.map(function(l){var a='class="u'+(v[l.code]?'':' miss')+'" data-tx="'+k+'|'+l.code+'" placeholder="'+esc(L(v))+' ('+D.wall.langs.fallback.toUpperCase()+')" aria-label="'+esc(TXP[k]+" · "+l.code.toUpperCase())+'"';
-  return'<td>'+(long?'<textarea rows="2" '+a+'>'+esc(v[l.code]||"")+'</textarea>':'<input '+a+' value="'+esc(v[l.code]||"")+'">')+'</td>'}).join("")}
+  return'<td>'+(long?kAreaBare(a,v[l.code]||"",2):kFieldBare(a+' value="'+esc(v[l.code]||"")+'"'))+'</td>'}).join("")}
 /* Aa: the component's words, one row per word it shows, named by what it is on the phone; the (?) says where it shows (only: some of
    them, the ones a part does not draw itself: a guidance item's other words, round 14) */
 function txPanel(o,only){var ks=only||TXO[o]||[];return pipe("txPanel.html",'<div class="ownpanel"><table class="tbl txt"><thead><tr><th style="width:30%">On the phone</th>'+langHead()+'<th style="width:22px"></th></tr></thead><tbody>'+ks.map(function(k){
-  return '<tr><td>'+(TXNEW[k]?'<span class="badge new">NEW</span> ':'')+esc(TXP[k]||"Its words")+(TXF[k]?'<span class="fate">'+esc(TXF[k])+'</span>':'')+'</td>'+txInputs(k)+'<td>'+help(TXW[k])+'</td></tr>'}).join("")+'</tbody></table></div>')}
+  return '<tr><td>'+(TXNEW[k]?badge("new","NEW")+' ':'')+esc(TXP[k]||"Its words")+(TXF[k]?'<span class="fate">'+esc(TXF[k])+'</span>':'')+'</td>'+txInputs(k)+'<td>'+help(TXW[k])+'</td></tr>'}).join("")+'</tbody></table></div>')}
 function dmPanel(o){var p=o.split(":");
   if(p[0]==="el")return '<div class="ownpanel"><div class="sub2">Demo content</div>'+fieldsFor(p[1],LAB.demoC[p[1]]||{},"demo:"+p[1])+row("Reset",'<button class="ubtn sm" type="button" data-demoreset="'+p[1]+'">Back to the framework\'s demo</button>',"Demo content shows in the Editor\'s previews and on the demo card, never in the app. A marker\'s own content always wins.")+'</div>';
   if(p[0]==="bd"){var b=LAB.demoCard.filter(function(x){return x.kind===p[1]})[0];return '<div class="ownpanel">'+
@@ -49,8 +49,8 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     comp("s0bar","floating on the phone: theme, motion, language, focus, screen",row("Shown",pseg("LAB.previewBar",["true","false"],["Shown","Hidden"]),"Scene and Play only. Its Focus button makes the phone jump to the part being edited."));
   /* 1 · Card: Media holds the media folders */
   var s1=innerOf(d,"s1");if(s1)s1.insertAdjacentHTML("beforeend",comp("s1m","where the card's media files live",
-    row("Media folder",'<input class="u" value="LivingRoom/CardMedia" readonly>',"Where this wall's card pictures, sounds and models live.")+
-    row("Own stock media",'<input class="u" value="(none: the framework\'s)" readonly>',"Optional: this wall's own library of stock media. Every picture, sound or model field's Pick default… offers it first, then the framework's (azulejo pictures, a plain panel, a map plan, a chime, an ambient sound, a tiled 360 room).")));
+    row("Media folder",kField('value="LivingRoom/CardMedia" readonly'),"Where this wall's card pictures, sounds and models live.")+
+    row("Own stock media",kField('value="(none: the framework\'s)" readonly'),"Optional: this wall's own library of stock media. Every picture, sound or model field's Pick default… offers it first, then the framework's (azulejo pictures, a plain panel, a map plan, a chime, an ambient sound, a tiled 360 room).")));
   var sh=innerOf(d,"s1a"),pk=takeRow(sh,"Peek next card","Shown"),snd=innerOf(d,"s1c"),ka=takeRow(snd,"Keep audio when closed","Shown");
   var f1a=d.querySelector('[data-fo="s1a"]');if(f1a)f1a.insertAdjacentHTML("afterend",comp("s1peek","at Peek, the next point's card a swipe up brings",pk));
   var f1c=d.querySelector('[data-fo="s1c"]');if(f1c)f1c.insertAdjacentHTML("afterend",comp("s1mini","keeps the audio playing on the wall after the card closes",ka));
