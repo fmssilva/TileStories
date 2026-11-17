@@ -149,7 +149,7 @@ ph.addEventListener("click",function(e){var t=e.target;
   if(t.closest("[data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
   if(t.closest("[data-csheet-close]")){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
   var cr=t.closest(".csheet .crow.sec");if(cr){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
-  var nx=t.closest("[data-nextsec]");if(nx){e.stopPropagation();var el=scr.querySelector('[data-ref="sec:'+nx.dataset.nextsec+'"]');ui.activeSec=nx.dataset.nextsec;if(el)scr.scrollTo({top:el.offsetTop-60,behavior:reduceMotion()?"auto":"smooth"});feedback("jump");return}
+  var nx=t.closest("[data-nextsec]");if(nx){e.stopPropagation();var el=scr.querySelector('[data-ref="sec:'+nx.dataset.nextsec+'"]');ui.activeSec=nx.dataset.nextsec;if(el)scr.scrollTo({top:el.offsetTop-60,behavior:scrollBehavior()});feedback("jump");return}
   var acc=t.closest('.lt-acc[data-one="1"]');if(acc){var id=acc.dataset.accsec;Object.keys(ui.openSecs).forEach(function(k){if(k!==id)ui.openSecs[k]=false})}},true);
 /* the glossary: the first time only, and under the paragraph */
 on("gloss.html",function(h){if(D.card.ctl.term.underline!=="first")return h;ui._gseen=ui._gseen||{};

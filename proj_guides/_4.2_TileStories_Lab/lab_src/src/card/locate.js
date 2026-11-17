@@ -3,7 +3,7 @@
 function pinLift(anim){var lp=ph.querySelector(".locpin");if(!lp)return;var k=fit.getBoundingClientRect().height/devH(),pr=ph.getBoundingClientRect(),b=22;
   [document.getElementById("navbar"),ph.querySelector(".sticky")].forEach(function(el){if(!el||getComputedStyle(el).display==="none"||el.classList.contains("away"))return;
     var r=el.getBoundingClientRect();if(r.height&&r.top>pr.top+pr.height/2)b=Math.max(b,Math.round((pr.bottom-r.top)/k)+12)});
-  if(anim&&!reduceMotion()){lp.style.bottom=b+"px";return}lp.style.transition="none";lp.style.bottom=b+"px";void lp.offsetHeight;lp.style.transition=""}
+  if(anim&&motionOf("travel")==="play"){lp.style.bottom=b+"px";return}lp.style.transition="none";lp.style.bottom=b+"px";void lp.offsetHeight;lp.style.transition=""}
 /* its label says what the pin does for 4 s of being SEEN (time counts only while it has room beside the pin), then folds into it;
    a tap on the pin counts as read. When it shows is a cue of the guidance (Guide › Guidance › App › The card › Locate label: Once a
    visit / Every card): the label is open only while that cue is on (gdCueOn), and its 4 s seen end the cue (gdCueSeen). */

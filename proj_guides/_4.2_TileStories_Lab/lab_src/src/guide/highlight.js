@@ -32,7 +32,7 @@ function hlIdx(w,j){return w.dataset.k!=null?+w.dataset.k:j}
 /* the one painter: p the reading head (k + the share of word k said), ended when the line is over */
 function hlGlide(box,place,p,ended){if(!box||!box.isConnected)return;HL.hooks[place]=(HL.hooks[place]||0)+1;var ws=hlWords(box),n=ws.length;if(!n)return;
   box.classList.add("hl-box","gread");box.dataset.hlp=place;
-  var mode=D.guide.hl,tr=Math.max(1,+D.guide.trail||6),glide=D.guide.glide!==false&&!reduceMotion(),k=ended?1e9:Math.floor(p),sid=[],s=0,hw=null,hs=-1,st=box._hl||(box._hl={k:null,cur:null}),now=performance.now();
+  var mode=D.guide.hl,tr=Math.max(1,+D.guide.trail||6),glide=D.guide.glide!==false&&motionOf("follow the voice")==="play",k=ended?1e9:Math.floor(p),sid=[],s=0,hw=null,hs=-1,st=box._hl||(box._hl={k:null,cur:null}),now=performance.now();
   /* the line said: its tail fades away over 0.7 s (Fill keeps the said words tinted) */
   if(ended&&st.endAt==null)st.endAt=now;if(!ended)st.endAt=null;var fade=ended&&mode!=="fill"?Math.max(0,1-(now-st.endAt)/700):1;
   for(var i=0;i<n;i++){sid.push(s);if(/[.!?…]["”»)\]]*$/.test(ws[i].textContent))s++;if(hlIdx(ws[i],i)===k){hw=ws[i];hs=sid[i]}}

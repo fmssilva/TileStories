@@ -8,6 +8,7 @@
 .mk.dim span{background:#CB80FF;color:#2A1240;width:38px;height:38px}
 .mk.found span{animation:found 1.2s ease-out 2}
 @keyframes found{0%{box-shadow:0 0 0 0 rgba(14,154,124,.9)}100%{box-shadow:0 0 0 30px rgba(14,154,124,0)}}
+.ts-motion-reduced .mk span,.ts-motion-calm .mk span{animation:none}.ts-motion-reduced .mk.found span{animation-name:ts-blink;animation-duration:var(--ts-duration-fade)}
 
 .scr{z-index:2;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
 .grab{position:absolute;left:50%;width:80px;height:24px;margin-left:-40px;z-index:9;cursor:grab;touch-action:none}
@@ -22,6 +23,7 @@
 .sticky{position:absolute;left:12px;right:12px;bottom:14px;z-index:7}
 .sticky button{width:100%;appearance:none;border:0;border-radius:14px;background:var(--ts-accent);color:var(--ts-sheet-open);font:700 calc(15px*var(--ts-text-step,1))/1 var(--body);padding:16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .hapring{position:absolute;right:-4px;top:40%;z-index:20;font:700 calc(9px*var(--ts-text-step,1))/1 var(--mono);color:#fff;background:#E07A1F;padding:5px 7px;border-radius:999px;animation:hap .7s ease-out forwards;pointer-events:none;letter-spacing:.06em;text-transform:uppercase}
+.ts-motion-reduced .hapring{animation-name:ts-fade-out;animation-duration:var(--ts-duration-fade)}
 @keyframes hap{0%{transform:translateX(0) scale(.6);opacity:0}20%{transform:translateX(-10px) scale(1.1);opacity:1}40%{transform:translateX(-6px)}60%{transform:translateX(-10px)}100%{transform:translateX(-8px);opacity:0}}
 .lt-tabs{display:flex;gap:4px;overflow-x:auto;padding:14px 16px 0;scrollbar-width:none}
 .lt-tabs button{appearance:none;border:1px solid var(--ts-hair);background:var(--ts-sheet-open);font:700 calc(13px*var(--ts-text-step,1))/1 var(--body);padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}

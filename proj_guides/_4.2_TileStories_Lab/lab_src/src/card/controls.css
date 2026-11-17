@@ -21,6 +21,7 @@
 .secdiv{margin:0 0 4px}.secdiv .el-div{margin:0 20px}
 .sstart.rv svg{animation:tilein .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 100%}
 @keyframes tilein{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
+.ts-motion-reduced .sstart.rv svg{animation:none}
 .gsec.glasslit{background-image:radial-gradient(60% 40% at 20% 10%,color-mix(in srgb,var(--fam) 22%,transparent),transparent),radial-gradient(50% 40% at 85% 60%,color-mix(in srgb,var(--ts-accent) 14%,transparent),transparent)!important;background-color:var(--ts-surface-2)!important}
 .bprev.rimlit{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fam) 70%,#fff),0 0 18px color-mix(in srgb,var(--fam) 30%,transparent);border-radius:14px}
 #ph.ts-roundness-sharp .bprev,#ph.ts-roundness-sharp .fr,#ph.ts-roundness-sharp .el-callout,#ph.ts-roundness-sharp .kq button,#ph.ts-roundness-sharp .nextup,#ph.ts-roundness-sharp .el-vid,#ph.ts-roundness-sharp .ba{border-radius:4px!important}

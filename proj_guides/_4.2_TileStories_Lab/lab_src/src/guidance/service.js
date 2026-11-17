@@ -79,7 +79,7 @@ function gdOnWall(){return ui.view==="card"&&ui.stop==="closed"&&!G.on}
 function gdOnCard(){return ui.view==="card"?ui.stop==="half"||ui.stop==="full":ui.view!=="demo"}
 /* the context's numbers (the page's moment and the simulator's both start from them): the breathing room and the limits in force
    (Talkativeness: the row's value × its factor), the cue room, freshness, the learning, Lively, Solemn, Reduce Motion */
-function gdCtxBase(){var g=D.guidance,s=gdInForce(),md=gdTodayMD();return{on:!!g.on,breathing:gdRoomNow(s),cueRoom:+g.cueRoom||0,reduce:!!reduceMotion(),limits:{perMinute:gdLimitNow(s.perMinute,s),perVisit:gdLimitNow(s.perVisit,s)},tau:+g.freshTau,
+function gdCtxBase(){var g=D.guidance,s=gdInForce(),md=gdTodayMD();return{on:!!g.on,breathing:gdRoomNow(s),cueRoom:+g.cueRoom||0,reduce:motionOf("cue")!=="play",limits:{perMinute:gdLimitNow(s.perMinute,s),perVisit:gdLimitNow(s.perVisit,s)},tau:+g.freshTau,
   learn:{ignore:g.learnIgnore!==false,dismiss:g.learnDismiss!==false},lively:guideLife()==="lively",solemn:!!(ui.m&&D.poi.solemn),aud:audienceNow(),
   today:md,solemnDay:gdSolemnDay(md)?gdDayWords(md):null}}
 /* round 7: on a Solemn point now: Specific Marker › Solemn point marks the marker's point (the Ribeira Palace): on its card, in a tour, or on

@@ -11,7 +11,7 @@
 .ts-app.ts-mode-dark .gtmore{background:#26232B;color:#F4F1EA;border-color:rgba(255,255,255,.18);box-shadow:0 8px 22px rgba(0,0,0,.5)}
 .ts-app.ts-mode-dark .gtmore .tmi{background:#FFD98A}.ts-app.ts-mode-dark .gtmore .tmi svg{stroke:#1A1814}
 .ts-app.ts-mode-dark .gtmore.on{background:#FFD98A;color:#1A1814}.ts-app.ts-mode-dark .gtmore.on .tmi{background:#1A1814}.ts-app.ts-mode-dark .gtmore.on .tmi svg{stroke:#FFD98A}
-.reduce .gtmore{animation:none}
+.ts-motion-reduced .gtmore{animation:none}
 /* the Editor: a step's deep part under its words in the step lists (generated: read only; written: its own boxes) */
 .attbl .atmore,.tbl .atmore{margin-top:4px;padding:4px 6px;border-left:2px solid #2FB36B;background:rgba(47,179,107,.08);font-size:calc(11.5px*var(--ts-text-step,1));line-height:1.4;color:var(--u-dim);white-space:normal}
 .atmore small{font:700 calc(9px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-right:4px;color:#7FD6A4}

@@ -190,7 +190,7 @@ function frameOf(b,h){var fr=(D.card.blockDefs[b.kind]||{}).frame;return fr&&fr!
 on("cardRuns.runs",function(runs){return runs.map(function(r){return{sec:r.sec,blocks:r.blocks.filter(function(b){return(D.card.blockDefs[b.kind]||{}).offered!==false})}})});
 /* the hero: its look, words on the picture, motion, the Listen pill */
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;var hero=d.querySelector(".hero");
-  if(hero){var lk=kopt("Header","look"),w=hero.querySelector(".w");hero.classList.add("hl-"+lk,"hw-"+kopt("Header","words"),"hm-"+(reduceMotion()?"none":kopt("Header","motion")));
+  if(hero){var lk=kopt("Header","look"),w=hero.querySelector(".w");hero.classList.add("hl-"+lk,"hw-"+kopt("Header","words"),"hm-"+(motionOf("ambient loop")!=="play"?"none":kopt("Header","motion")));
     if(lk==="text")hero.style.backgroundImage="none";
     if(lk==="split")hero.insertAdjacentHTML("afterbegin",'<div class="hsplit"><span style="background-image:url('+IMG.before+')"><em>'+TXH("header_then")+'</em></span><span style="background-image:url('+IMG.g2+')"><em>'+TXH("header_now")+'</em></span></div>');
     if(lk==="spotlight")hero.style.backgroundSize=(+kopt("Header","zoom")*100)+"%";

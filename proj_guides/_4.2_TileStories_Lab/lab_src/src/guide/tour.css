@@ -34,4 +34,4 @@
 .gform{display:flex;gap:6px} .gin{flex:1;min-width:0;border:1px solid var(--ts-hair);border-radius:999px;padding:10px 12px;font:inherit;font-size:calc(14px*var(--ts-text-step,1));background:var(--ts-sheet-open);color:var(--ts-ink)}
 .gform button{appearance:none;border:0;border-radius:999px;background:var(--ts-accent);color:var(--ts-sheet-open);font:700 calc(13px*var(--ts-text-step,1))/1 var(--body);padding:0 12px;min-width:40px;cursor:pointer}
 .gform button[data-g="mic"]{background:var(--ts-surface-2);color:var(--ts-ink)}
-.reduce .hero.teasing{animation:none}
+.ts-motion-reduced .hero.teasing,.ts-motion-calm .hero.teasing{animation:none}

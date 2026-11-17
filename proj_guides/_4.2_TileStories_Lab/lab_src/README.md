@@ -33,6 +33,12 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   until P3 puts them on a token) and Reduce Motion. The author defines each audience (the named options it picks) and each time once,
   in **App › Profiles**, with Who's exploring (where it is asked). `profileResolve` resolves base -> look -> mode -> knobs -> text step,
   applied once per `profileChanged`. **Forget** (Detail Card › Saved answers) clears every `P.profile` field and nothing in `D`.
+- **The motion** (`src/services/motion.js`, `LANG_MOTION_MAP.md` §3.2): the visitor's Reduce Motion (The phone's / Reduced), the phone's
+  own setting and the wall's **Motion level** (App › Depth and motion: Follow the phone, **Calm**: no loop the visitor did not start,
+  the transitions stay, Reduced: nothing travels) resolve once into `{reduce, calm, why}` and one class on every app root,
+  `ts-motion-follow` / `-calm` / `-reduced`. Every module names its motion kind and asks `motionOf(kind)` (play, fade, cut, still, off).
+  Under Reduced a transition **fades** 0.2 s by default; **Under Reduce Motion: Cuts** makes it instant, and the theme's duration tokens
+  follow. The preview bar's **Phone motion** (This computer's / moving / Reduce Motion) stands in for the phone's setting.
 - **The profile bar** (above the Editor's tabs, W's design; `editor/kit.js`): Look · Mode · Audience · Time · Text · Motion · Language.
   Each pick is the visitor's (the same `P.profile` field Settings and Who's exploring write), previews on the phone at once and takes no
   Undo step; it also scopes App › Free colours to the look and mode they save into. The device, camera, wall and focus switches stay on
@@ -155,6 +161,8 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       widget writing its path with its demo and one Undo step: every screen and every Editor row stands on them.
     - `test10l` (1 s, Node), `test10m` (about 45 s) and `test10n` (about 15 s): the voice service and its coverage (`services/voice`,
       `services/voice-live`, `services/voice-coverage`, every module that says a line): every speaker of the guide goes through them.
+    - `test10r` (1 s, Node) and `test10s` (about 20 s): the motion service (`services/motion`, `core/theme`'s resolved class,
+      `phone/preview-bar`, `editor/app-tab`'s motion rows): every module that moves asks it, every app root carries its class.
     - `test10o` (1 s, Node), `test10p` (about 30 s) and `test10q` (about 15 s): the language service and the voice's Editor and Settings
       (`services/language`, `phone/settings`, `editor/words-tab`, `editor/guide-voice`, `editor/app-tab`): every word, speaker and number reads
       the visitor's language through them.
@@ -540,6 +548,19 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     Settings › The voice Off: no voices in Settings and the visitor's voice gives way, the language Off, each with Undo; [mascot] offered,
     turned Off by the visitor (a real tap), Forget, not offered; [carry] Don't say it! said once reads "once" / "uma vez", recorded in
     both sets, and `inventory.json` lists no `D.guide.voiceSet`. `MUTATE=1`: [set], [offer], [mascot], [carry] turn red.
+  - *The motion service, merge P2.3b* (`services/motion`, `core/theme`, `core/profile`, `phone/preview-bar`, `editor/app-tab`,
+    `editor/kit`, every module that moves): `tests/test10r.js` (Node, no browser): [rule] `reduceMotionFor` over the level (follow, calm,
+    reduced) x the visitor (phone, reduced) x the phone (on, off), its why; [kinds] every kind at Follow, Calm, Reduced (Fades and Cuts):
+    Calm stops only the ambient loops, a video and a 3D spin, Reduced fades or cuts a transition, an entrance, a travel and a flash, the
+    gate only ever quieter, the six kinds P4.0 reads, an unknown kind an error; [asked] every `motionOf("<kind>")` in `src/` in the table,
+    no `reduceMotion()` call outside the service; [tokens] the Reduced option's 0.2 s fade and its cut set at 0 s, the fade token, Calm,
+    `profileResolve`'s `{reduce, calm, why}`, `motionEase`. `MUTATE=1`: [rule], [kinds] turn red. `tests/test10s.js` (the motion's reach
+    test, by real clicks): [levels] Motion level › Calm (no infinite animation on the phone, the page opening still zooms), › Reduced (the
+    tokens at 0.2 s; the page opening, a tour step with the dock and the mascot hold only finite opacity animations of at most 0.2 s; the
+    sheet's stop jumps), each one Undo step and Undo back; [cuts] Under Reduce Motion › Cuts: its ▸ opens the Story's page under Reduced
+    with no animation, the tokens at 0 s, Undo; [phone] the preview bar's Phone motion with the visitor's pick The phone's ("the phone",
+    the profile bar says it, no Undo step); [bar] the profile bar's Motion › Reduced ("the visitor"), › Phone: moving again.
+    `MUTATE=1`: [levels], [phone], [cuts] turn red.
   - *The theme on Unity's tokens, merge P1b.1* (`core/theme`, `editor/app-tab`, `phone/redraw`, `phone/settings`, `guide/panel-look`):
     `tests/test10g.js` (Node, no browser) checks [unity] every token of `D.theme` not flagged proposed equal to `Theme.default.uss` in light
     and dark, the four font tokens and the Default Mode; [count] none missing, none extra without the flag; [accents] the four accent

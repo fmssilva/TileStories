@@ -61,7 +61,7 @@
 .azfab.gd-point[data-gdlean="right"] .azstill{rotate:7deg}
 .azfab.gd-point:not(.gd-left) .marm{left:auto;right:-14px;transform-origin:0 50%}
 .azfab.gd-point:not(.gd-left) .marm::before{left:auto;right:-6px}
-.reduce .gdbub,.reduce .gdring,.reduce .gdpoint,.reduce .gdbub .gdw,.reduce .azfab.gd-point .azstill{animation:none!important;transition:none!important}
+.ts-motion-reduced .gdbub,.ts-motion-reduced .gdring,.ts-motion-reduced .gdpoint,.ts-motion-reduced .gdbub .gdw,.ts-motion-reduced .azfab.gd-point .azstill{animation:none!important;transition:none!important}
 /* the Editor's demo chip (never in the app): the ×10 clock of a demo */
 .gdchip{position:absolute;z-index:20;left:50%;top:14px;translate:-50% 0;background:#16181C;color:#F4F1EA;font:700 calc(12.5px*var(--ts-text-step,1))/1 var(--body);padding:8px 12px;border-radius:999px;
   border:1px solid rgba(244,241,234,.3);box-shadow:0 6px 16px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none}
@@ -91,7 +91,7 @@
 .gm-tips small{display:block;font:800 calc(11px*var(--ts-text-step,1))/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:#FFD98A;margin-bottom:6px}
 .gm-tip{font:500 calc(14px*var(--ts-text-step,1))/1.35 var(--body);padding:4px 0;color:#F4F1EA}
 .gm-tip+.gm-tip{border-top:1px solid rgba(244,241,234,.12)}
-.reduce .gdglint i,.reduce .gdfinger,.reduce .gdripple{animation:none!important}
+.ts-motion-reduced .gdglint i,.ts-motion-reduced .gdfinger,.ts-motion-reduced .gdripple{animation:none!important}
 /* round 8: the first pages. One opaque screen of the app's paper over the wall (no blur); the progress bars and Hello's language chip at
    the top; one focal point in the middle (Azu, the camera's mark); the buttons and Skip at the foot, in the thumb's reach. Colours are
    the card's tokens, set light and dark (no runtime mixing): Unity USS variables in the two theme style sheets. The phone's request and
@@ -161,7 +161,7 @@
 .gdpg-sw i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:translate .2s}
 .gdpg-sw[aria-checked="true"] i{background:#248A3D}.gdpg-sw[aria-checked="true"] i::after{translate:20px 0}
 .gdpg-set .gdpg-standin{align-self:center;margin-top:auto;margin-bottom:28px}
-.reduce .gdpg-sw i,.reduce .gdpg-sw i::after{transition:none}
+.ts-motion-reduced .gdpg-sw i,.ts-motion-reduced .gdpg-sw i::after{transition:none}
 /* ----- round 9: Things to try, in the card's own look (Settings' and the Contents sheet's paper, hairlines and radius; the Contents
    sheet's tick). Unity: a UI Toolkit panel with the card's USS (background-color, border, border-radius 20px), a ListView of rows; the
    bar a VisualElement (width: the share done). The ✕ and Show me 44 px. ----- */
@@ -180,7 +180,7 @@
 .gdtry-show{flex:none;appearance:none;border:0;background:transparent;color:var(--ts-accent);border-radius:12px;min-height:44px;padding:0 6px 0 14px;font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .gdtry-show span{font-size:calc(19px*var(--ts-text-step,1));line-height:0}
 .gdtry-row.done .gdtry-show{color:var(--ts-ink-2);font-weight:600}
-.reduce .gdtry{animation:none}
+.ts-motion-reduced .gdtry{animation:none}
 /* Settings › The guide › Things to try › (the link: Show the tips again's look, a › at its end) */
 .vset .vtry{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;appearance:none;border:1px solid var(--ts-hair,rgba(0,0,0,.15));background:transparent;color:inherit;font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);padding:12px;min-height:44px;border-radius:12px;text-align:left;cursor:pointer}
 .vset .vtry span:last-child{font-size:calc(18px*var(--ts-text-step,1));line-height:0;color:var(--ts-ink-2)}
@@ -237,7 +237,7 @@
 .bt-chip.bt-gone{opacity:0;transition:opacity .3s ease}
 .bt-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor;opacity:.45;transform-origin:left center;animation:bt-drain 4s linear forwards}
 @keyframes bt-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.reduce .bt-bar{animation-name:bt-drain}
+.ts-motion-reduced .bt-bar{animation-name:bt-drain}
 /* the quiz */
 .bt-choices{display:flex;flex-direction:column;gap:8px}
 .bt-choice{display:flex!important;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 14px!important;border-radius:16px;background:var(--bt-chip)!important;border:1.5px solid var(--bt-line)!important;text-align:left;font:600 calc(16px*var(--ts-text-step,1))/1.3 var(--body)!important;color:var(--bt-ink)!important}
@@ -312,7 +312,7 @@
 .tl-pip{margin-left:4px;padding:4px 10px;border-radius:12px;background:var(--bt-acc);color:var(--bt-onacc);font:700 calc(13px*var(--ts-text-step,1))/16px var(--body);white-space:nowrap}
 .tl-pip.tl-new{animation:tl-pop .42s cubic-bezier(.2,.8,.3,1.5)}
 @keyframes tl-pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
-.reduce .tl-pip.tl-new{animation:none}
+.ts-motion-reduced .tl-pip.tl-new{animation:none}
 .tl-msg{min-height:44px;display:flex;align-items:center;padding:8px 16px;box-sizing:border-box;border-radius:16px;background:var(--bt-bg);color:var(--bt-ink);border:1px solid var(--bt-line);font:600 calc(15px*var(--ts-text-step,1))/20px var(--body);box-shadow:0 8px 20px rgba(10,9,12,.28)}
 .tl-heard{margin-left:auto;min-height:48px;min-width:96px;padding:0 18px!important;border-radius:24px;background:var(--bt-acc)!important;color:var(--bt-onacc)!important;font:700 calc(15px*var(--ts-text-step,1))/1 var(--body)!important;box-shadow:0 8px 20px rgba(10,9,12,.3)}
 .gdstrip.bt-ink .tl-heard,.gdheard{background:#F2B544!important;color:#16151A!important}
@@ -346,4 +346,4 @@
 .gdfound.e-right::after{rotate:180deg;translate:50% -50%}.gdfound.e-up::after{rotate:90deg;translate:-50% -150%}.gdfound.e-down::after{rotate:-90deg;translate:-50% 50%}
 @keyframes gd-glint{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
 .mascot.gd-findto{z-index:16;transition:top 1s cubic-bezier(.4,0,.2,1),right 1s cubic-bezier(.4,0,.2,1)!important}
-.reduce .mascot.gd-findto{transition:none!important}
+.ts-motion-reduced .mascot.gd-findto{transition:none!important}

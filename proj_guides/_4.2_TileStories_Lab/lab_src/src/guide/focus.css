@@ -22,5 +22,5 @@ img.gzimg{transform:none!important}
 .gtold{position:absolute;z-index:10;width:4px;border-radius:2px;background:var(--ts-accent,#1F4E9C);pointer-events:none;opacity:0;transition:opacity .35s ease}
 .gtold.on{opacity:1;animation:gtold 2.6s ease-in-out .45s infinite}
 .gtold.out{opacity:0;transition:opacity .3s ease}
-.reduce .gtold.on{animation:none}
+.ts-motion-reduced .gtold.on,.ts-motion-calm .gtold.on{animation:none}
 @keyframes gtold{0%,100%{opacity:1}50%{opacity:.78}}

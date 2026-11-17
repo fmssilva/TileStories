@@ -81,8 +81,8 @@
 @keyframes teCard{from{transform:translateX(18px);opacity:0}to{transform:none;opacity:1}}
 @keyframes teBub{from{transform:translateY(6px) scale(.97);opacity:0}to{transform:none;opacity:1}}
 @keyframes teFade{from{opacity:0}to{opacity:1}}
-.reduce .tepanel.te-in,.reduce .tepill.te-in,.reduce .teazu.te-in,.reduce .tebub,.reduce .teinv{animation:teFade .24s ease backwards}
-.reduce .tepanel.te-in .te-card,.reduce .tepanel.te-in .te-q{animation:teFade .24s ease both;animation-delay:0s}
+.ts-motion-reduced .tepanel.te-in,.ts-motion-reduced .tepill.te-in,.ts-motion-reduced .teazu.te-in,.ts-motion-reduced .tebub,.ts-motion-reduced .teinv{animation:teFade var(--ts-duration-fade) ease backwards}
+.ts-motion-reduced .tepanel.te-in .te-card,.ts-motion-reduced .tepanel.te-in .te-q{animation:teFade var(--ts-duration-fade) ease both;animation-delay:0s}
 /* the Editor: the parts' ▲▼ beside their On / Off */
 .teord{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.teord .del{min-width:26px;padding:0 6px}
 .note.tesub{margin:6px 0 2px 18px}

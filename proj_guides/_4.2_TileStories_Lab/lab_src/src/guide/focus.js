@@ -24,7 +24,7 @@ function viewOf(img,reg){var W=img.clientWidth,H=img.clientHeight,nw=img.natural
   var cx=(reg[0]+reg[2]/2)*nw,cy=(reg[1]+reg[3]/2)*nh,vw=Math.max(reg[2]*nw,reg[3]*nh*A,W/c/2.6),vh=vw/A;
   if(vw>nw){vw=nw;vh=vw/A}if(vh>nh){vh=nh;vw=vh*A}
   var x0=Math.max(0,Math.min(nw-vw,cx-vw/2)),y0=Math.max(0,Math.min(nh-vh,cy-vh/2));return[x0,y0,vw,vh,nw,nh]}
-function zoomImg(img,reg){if(!img)return;var fade=reduceMotion(),mode=D.guide.zoom;
+function zoomImg(img,reg){if(!img)return;var fade=motionOf("travel")!=="play",mode=D.guide.zoom;
   var set=function(){if(reg&&mode==="zoom"&&VIEWBOX){var v=viewOf(img,reg);img.style.objectViewBox="inset("+v[1].toFixed(1)+"px "+(v[4]-v[0]-v[2]).toFixed(1)+"px "+(v[5]-v[1]-v[3]).toFixed(1)+"px "+v[0].toFixed(1)+"px)";img.dataset.gz="1"}
     else{img.style.objectViewBox=VIEWBOX?"inset(0px 0px 0px 0px)":"";if(!reg)delete img.dataset.gz}
     img.classList.toggle("gzimg",!!reg)};
@@ -63,7 +63,7 @@ function fcTick(){G.fcRaf=0;var sp=ph.querySelector(".gspot:not(.gdspot)");if(!G
   if(cfg.cue==="none"||cfg.cue==="bar"||!r||G.paused||G.askOpen||G.moment){if(sp)sp.classList.remove("on")}
   else{if(!sp){sp=document.createElement("div");sp.className="gspot";sp.setAttribute("aria-hidden","true");ph.appendChild(sp)}
     var t=Math.max(r.top,box.top+4),b=Math.min(r.bottom,box.bottom-4),pad=now>=0?4:6;
-    var g=[(r.left-p.left)/q-pad,(t-p.top)/q-pad,r.width/q+2*pad,Math.max(0,b-t)/q+2*pad],f=G.fc.from,e=reduceMotion()||!f?1:Math.min(1,(tn-G.fc.at)/550);
+    var g=[(r.left-p.left)/q-pad,(t-p.top)/q-pad,r.width/q+2*pad,Math.max(0,b-t)/q+2*pad],f=G.fc.from,e=motionOf("travel")!=="play"||!f?1:Math.min(1,(tn-G.fc.at)/550);
     if(e<1){e=1-Math.pow(1-e,3);g=g.map(function(v,i){return f[i]+(v-f[i])*e})}G.fc.last=g;
     spotPaint(sp,g,cfg.cue,cfg.scrim)}
   ph.classList.toggle("gspotting",true);

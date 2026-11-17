@@ -73,7 +73,7 @@
   "3D rotate": 1,
   "@keyframes untagged": 5,
   "background-clip:text": 1,
-  "clip-path": 5,
+  "clip-path": 4,
   "cubic-bezier (use named easing)": 2,
   "dashed border (Unity: a slot sprite)": 1,
   "filter drop-shadow/brightness/saturate": 1,

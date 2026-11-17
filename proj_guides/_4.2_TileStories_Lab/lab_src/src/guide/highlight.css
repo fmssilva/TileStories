@@ -14,7 +14,7 @@
   background:color-mix(in srgb,var(--hlc,#F2B544) calc(var(--t,0)*var(--hlt,.22)*100%),transparent)!important;-webkit-text-fill-color:currentColor}
 .hl-box :is(.gw,.tw,.gdw,.btw).hl-un{color:var(--hlun,inherit)!important}
 .hl-box :is(.gw,.tw,.gdw,.btw):is(.hl-on,.hl-said){color:var(--hlink,inherit)!important}
-.reduce .hl-box>.hl-quad{transition:none}
+.ts-motion-reduced .hl-box>.hl-quad{transition:none}
 /* the block's own text (the read-along), on the card's paper; dark: a quieter light */
 .cv .hl-box{--hlc:#FFD98A;--hla:.62;--hlln:#C98A12;--hlt:.5;--hlun:var(--ts-ink-2);--hlink:var(--ts-ink)}
 .ts-app.ts-mode-dark .hl-box{--hla:.24;--hlln:#FFD98A;--hlt:.26}

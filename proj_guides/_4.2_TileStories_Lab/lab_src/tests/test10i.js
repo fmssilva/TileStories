@@ -1,5 +1,6 @@
 // test10i (Node, no browser): node tests/test10i.js -> PASS/FAIL per check. Merge round P1b.2: the profile model (core/profile.js's
-// profileResolve, run as the page runs it: core/theme.js and core/profile.js in one context, their D, P and on stood in).
+// profileResolve, run as the page runs it: core/theme.js, core/profile.js and services/motion.js in one context, their D, P, LAB and on
+// stood in).
 // [expert] Expert forces Deep, whatever time the visitor picked, and says it is locked; the others take the visitor's time, else
 //   their own (Family Quick, Explorer Classic); a new audience starts from its own time (setProfile);
 // [band] the age band comes from the audience: Family 7-11, Explorer and Expert 12+; an unknown audience is an Explorer;
@@ -16,8 +17,8 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const LAB = path.join(__dirname, '..');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 const events = [];
-const cx = { D: { wall: {}, app: {} }, P: {}, on() {}, emit(k, v) { events.push(k + ':' + v) }, window: {}, console };
-vm.createContext(cx); ['theme.js', 'profile.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'), cx));
+const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, on() {}, emit(k, v) { events.push(k + ':' + v) }, window: {}, console };
+vm.createContext(cx); ['core/theme.js', 'core/profile.js', 'services/motion.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
 const D = cx.D, P = cx.P;
 if (process.env.MUTATE) {
   vm.runInContext(`var _r=profileResolve;profileResolve=function(prof,app,wall,env){var r=_r(prof,app,wall,env);if(PROFILE_TIMES.indexOf(prof.time)>=0)r.time=prof.time;
@@ -64,7 +65,7 @@ ok('[order] Phone text previews as M (step 1); every step is precomputed (0.9 / 
 const darkPlay = tx({ audience: 'family', mode: 'dark' }), darkPrem = tx({ mode: 'dark' });
 ok('[order] the colours: the mode after the look (Playful dark: navy sheet #182050, Premium dark: #1C1A17, W\'s App dark, call 10)', darkPlay['--ts-sheet-open'] === '#182050' && darkPrem['--ts-sheet-open'] === '#1C1A17', [darkPlay['--ts-sheet-open'], darkPrem['--ts-sheet-open']]);
 ok('[order] Reduce Motion: the visitor\'s Reduced; Phone follows the phone\'s setting; the wall\'s Reduced stills every visitor',
-  R({ motion: 'reduced' }).reduce && !R({ motion: 'phone' }).reduce && R({ motion: 'phone' }, {}, { phoneReduce: true }).reduce && R({ motion: 'phone' }, { motion: 'reduced' }).reduce);
+  R({ motion: 'reduced' }).motion.reduce && !R({ motion: 'phone' }).motion.reduce && R({ motion: 'phone' }, {}, { phoneReduce: true }).motion.reduce && R({ motion: 'phone' }, { motion: 'reduced' }).motion.reduce);
 // the app's theme classes follow the resolution: one class per dimension
 P.profile = prof({ audience: 'family', text: 'xl', mode: 'dark' }); D.wall.theme = wall();
 const cls = cx.themeClasses();

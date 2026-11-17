@@ -55,5 +55,5 @@
 .st-morph.done{background:#1F6B3A;min-width:140px}.st-morph.done .a{transform:translateY(-100%);opacity:0}.st-morph.done .b{transform:none;opacity:1}
 .ts-app.ts-mode-dark .st-morph.done{background:#8CC99B;color:#0f1a12}
 /* Reduce Motion: still shapes, a static line */
-.reduce .stv *,.reduce .stv{animation:none!important}
-.reduce .st-scanline{top:42%}.reduce .st-dots i{opacity:1}.reduce .st-tiles i:nth-child(odd){transform:rotateY(0)}
+.ts-motion-reduced .stv *,.ts-motion-reduced .stv,.ts-motion-calm .stv *,.ts-motion-calm .stv{animation:none!important}
+.ts-motion-reduced .st-scanline,.ts-motion-calm .st-scanline{top:42%}.ts-motion-reduced .st-dots i,.ts-motion-calm .st-dots i{opacity:1}.ts-motion-reduced .st-tiles i:nth-child(odd),.ts-motion-calm .st-tiles i:nth-child(odd){transform:rotateY(0)}

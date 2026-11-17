@@ -51,9 +51,9 @@ var AzuGL=(function(){var cv=null,gl=null,U={},raf=0,st={morph:0,to:0,blink:0,mo
   function paint(r,t,morph,blink,mood,talk){var g=r.gl,u=r.U;g.viewport(0,0,r.cv.width,r.cv.height);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(u.uRes,r.cv.width,r.cv.height);g.uniform1f(u.uT,t);g.uniform1f(u.uMorph,morph);g.uniform1f(u.uBlink,blink);g.uniform1f(u.uMood,mood);g.uniform1f(u.uTalk,talk);
     Object.keys(AZU_UNI).forEach(function(n){var v=AZU_UNI[n];if(v.length===3)g.uniform3fv(u[n],v);else g.uniform1f(u[n],v)});g.drawArrays(g.TRIANGLE_STRIP,0,4)}
   function init(){if(gl!==null)return!!gl;cv=document.createElement("canvas");cv.className="azgl";cv.width=192;cv.height=192;var r=make(cv);if(!r){gl=false;return false}gl=r.gl;U=r;return true}
-  function frame(now){raf=0;if(!cv||!cv.isConnected)return;var dt=Math.min(.05,(now-(st.last||now))/1000);st.last=now;var still=reduceMotion();
+  function frame(now){raf=0;if(!cv||!cv.isConnected)return;var dt=Math.min(.05,(now-(st.last||now))/1000);st.last=now;var still=motionOf("mascot")!=="play"||!st.talk&&motionOf("ambient loop")!=="play";
     st.morph+=(st.to-st.morph)*Math.min(1,dt*(still?30:3.2));if(now>nextBlink){st.blinkT=now;nextBlink=now+2500+Math.random()*2500}st.blink=st.blinkT&&now-st.blinkT<140&&!still?1:0;
-    /* a still Azu (Reduce Motion) stands at a moment where the face is not under the highlight (t = 1.5 blows the front out) */
+    /* a still Azu (Reduce Motion; Calm when it is not talking) stands at a moment where the face is not under the highlight (t = 1.5 blows the front out) */
     paint(U,still?4.5:(now-st.t0)/1000,st.morph,st.blink,st.mood,st.talk);raf=requestAnimationFrame(frame)}
   return{ok:function(){return init()},canvas:function(){return init()?cv:null},set:function(k,v){st[k]=v},get:function(k){return st[k]},
     start:function(){if(init()&&!raf)raf=requestAnimationFrame(frame)},
@@ -83,10 +83,10 @@ function azPeek(el){var o=ph.querySelector(".azpeek");if(o)o.remove();el=el||ste
 /* ----- walk into the wall: Azu leaves the panel as light, travels to the point on the wall, and becomes a tile there ----- */
 function azWalk(id,done){var poi=D.wall.wallPois.filter(function(p){return p.id===id})[0];if(!poi){done&&done();return}if(ui.stop!=="closed"){sheetTo("closed");renderPhone(false)}
   var o=ph.querySelector(".azwalker");if(o)o.remove();var w=document.createElement("div");w.className="azwalker";w.setAttribute("aria-hidden","true");var c=AzuGL.canvas();if(c){w.appendChild(c);AzuGL.start()}else w.innerHTML=MASCOT;ph.appendChild(w);
-  var from={x:ph.offsetWidth-44,y:ph.offsetHeight-120},to=poiScreen(poi),t0=performance.now(),dur=reduceMotion()?1:1600;G.azWalk=true;AzuGL.set("to",1);
+  var from={x:ph.offsetWidth-44,y:ph.offsetHeight-120},to=poiScreen(poi),t0=performance.now(),dur=motionOf("travel")!=="play"?1:1600;G.azWalk=true;AzuGL.set("to",1);
   var step=function(now){var k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,x=from.x+(to.x-from.x)*e,y=from.y+(to.y-from.y)*e-Math.sin(e*Math.PI)*70,s=1-.42*e;
     w.style.transform="translate("+(x-32).toFixed(1)+"px,"+(y-70).toFixed(1)+"px) scale("+s.toFixed(3)+")";if(k<1){requestAnimationFrame(step);return}
-    G.azWalk=false;AzuGL.set("to",0);w.classList.add("arrived");done&&done()};if(reduceMotion())step(t0+dur);else requestAnimationFrame(step)}
+    G.azWalk=false;AzuGL.set("to",0);w.classList.add("arrived");done&&done()};if(motionOf("travel")!=="play")step(t0+dur);else requestAnimationFrame(step)}
 /* in Ask about the view, Azu walks to the first point the answer lights */
 on("camLight.after",function(ids){if(D.guide.azuStyle==="light"&&D.guide.azuWalk&&ids&&ids.length&&overlayOn("ask")){var w=ph.querySelector(".azwalker");if(!w||w.dataset.at!==ids[0])azWalk(ids[0],function(){var x=ph.querySelector(".azwalker");if(x)x.dataset.at=ids[0]})}});
 D.guide.azuWalk=true;

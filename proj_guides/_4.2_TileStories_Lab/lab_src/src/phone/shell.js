@@ -16,7 +16,7 @@ function demoScreen(){var h=topbar("<b>"+esc(L(UI.demo))+"</b>")+'<div class="pg
 screenDef("demo",{name:"The demo (Blocks & Components)",draw:demoScreen});
 /* the phone: the features before (latest first) and after (in module order), sharing the call's notes cx */
 function renderPhone(keep){if(noDraw)return;var cx={};emitLatestFirst("renderPhone.before",keep,cx);var top=keep?scr.scrollTop:0;deviceFrame();
-  themeMark(ph);ph.classList.toggle("reduce",reduceMotion());
+  themeMark(ph);
   scr.innerHTML=screenHtml();
   document.getElementById("ptool").innerHTML=ptool();
   var nb=document.getElementById("navbar");nb.innerHTML=navbar();nb.style.display=ui.view==="card"?"":"none";
@@ -26,7 +26,7 @@ function renderPhone(keep){if(noDraw)return;var cx={};emitLatestFirst("renderPho
 function applyFocus(){var on=LAB.focusOn&&ui.view==="demo"&&LAB.focusRef;scr.classList.toggle("focusing",!!on);
   scr.querySelectorAll(".item.focus").forEach(function(x){x.classList.remove("focus")});if(on){var el=scr.querySelector('[data-ref="'+LAB.focusRef+'"]');if(el)el.classList.add("focus")}}
 function flashRef(ref){if(noDraw)return;var el=scr.querySelector('[data-ref="'+ref+'"]');if(!el)return;var y=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-70;
-  scr.scrollTo({top:Math.max(0,y),behavior:reduceMotion()?"auto":"smooth"});if(ui.view!=="demo"){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}
+  scr.scrollTo({top:Math.max(0,y),behavior:scrollBehavior()});if(ui.view!=="demo"){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}}
 function show(view,ref){if(noDraw){goScreen(view);return}if(ref&&view==="demo")LAB.focusRef=ref;if(ui.view!==view)goScreen(view,{draw:true});else applyFocus();if(ref)setTimeout(function(){flashRef(ref)},40)}
 /* replay: jump back without a transition, then play forward */
 function replayIn(root){var els=root.querySelectorAll(".mv");els.forEach(function(el){el.style.transition="none";el.classList.remove("in")});void root.offsetWidth;

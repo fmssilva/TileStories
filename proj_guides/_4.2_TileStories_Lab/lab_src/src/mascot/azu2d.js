@@ -33,11 +33,11 @@ function azApply(){var m=ph.querySelector(".mascot");if(!m)return;var md=azMood(
 function shapesOf(w){var out=[],m={a:"A",á:"A",à:"A",ã:"A",â:"A",e:"E",é:"E",ê:"E",i:"E",í:"E",o:"O",ó:"O",ô:"O",õ:"O",u:"O",ú:"O",m:"M",b:"M",p:"M"};
   String(w).toLowerCase().replace(/[^\p{L}]/gu,"").split("").forEach(function(c){var s=m[c];if(s&&out[out.length-1]!==s)out.push(s)});if(!out.length)out.push("E");
   if(out.length>3)out=[out[0],out[Math.floor(out.length/2)],out[out.length-1]];return out}
-on("markWord.after",function(k){if(!D.guide.lips||reduceMotion()||!G.words[k])return;var m=ph.querySelector(".mascot");if(!m)return;
+on("markWord.after",function(k){if(!D.guide.lips||motionOf("mascot")!=="play"||!G.words[k])return;var m=ph.querySelector(".mascot");if(!m)return;
   (G.lipT||[]).forEach(clearTimeout);var sh=shapesOf(G.words[k].w),dur=Math.max(120,wordMs(k)),per=dur/(sh.length+.6);
   G.lipT=sh.map(function(s,i){return setTimeout(function(){azMouth(ph.querySelector(".mascot"),s)},i*per)}).concat([setTimeout(function(){G.lipT=null;azMouth(ph.querySelector(".mascot"),restShape(azMood()))},sh.length*per)])});
 /* blinks: every 2.5-5 s, never in sync with anything */
-function azBlink(){clearTimeout(G.blinkT);G.blinkT=setTimeout(function(){var m=ph.querySelector(".mascot");if(m&&!reduceMotion()){m.classList.add("blink");setTimeout(function(){m.classList.remove("blink")},140)}if(G.on)azBlink()},2500+Math.random()*2500)}
+function azBlink(){clearTimeout(G.blinkT);G.blinkT=setTimeout(function(){var m=ph.querySelector(".mascot");if(m&&motionOf("ambient loop")==="play"){m.classList.add("blink");setTimeout(function(){m.classList.remove("blink")},140)}if(G.on)azBlink()},2500+Math.random()*2500)}
 on("renderGuide.after",function(){var m=ph.querySelector(".mascot");if(!m)return;m.setAttribute("role","button");m.setAttribute("aria-label",TXT("mascot_name"));m.tabIndex=-1;azApply()});
 on("startTour.before",function(){G.moment=null;G.talkFrom=performance.now()});on("startTour.after",function(){azBlink()});
 
@@ -50,7 +50,7 @@ function azBubble(txt,ms){var m=azuEl();if(!m)return;var o=ph.querySelector(".az
   var mid=m.classList.contains("center");b.classList.toggle("mid",mid);ph.appendChild(b);
   if(m.classList.contains("azfab")){b.classList.add("byfab");placeNear(b)}else b.style.top=(mid?ph.offsetHeight*.42-48:m.offsetTop-40)+"px";clearTimeout(G.bubT);G.bubT=setTimeout(function(){b.remove()},ms||1800)}
 function azReact(cls,ms,mood){var m=azuEl();if(!m)return;m.classList.remove("r-giggle","r-spin","r-jump","r-wink","r-blush","r-fall","r-laugh","r-eat","r-drink");void m.offsetWidth;
-  if(!reduceMotion()||cls==="r-wink"||cls==="r-blush")m.classList.add(cls);if(mood)azMouth(m,mood);clearTimeout(G.reactT);G.reactT=setTimeout(function(){m.classList.remove(cls);azApply()},ms||800)}
+  if(motionOf("mascot")==="play"||cls==="r-wink"||cls==="r-blush")m.classList.add(cls);if(mood)azMouth(m,mood);clearTimeout(G.reactT);G.reactT=setTimeout(function(){m.classList.remove(cls);azApply()},ms||800)}
 function haptic(){try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}}
 var POKES=["r-giggle","r-spin","r-jump","r-wink","r-blush","hey"];
 function azPoke(){haptic();var calm=guideLife()!=="lively",pool=calm?["r-wink","r-blush"]:POKES.filter(function(x){return(G.lastPokes||[]).indexOf(x)<0}),r=pool[Math.floor(Math.random()*pool.length)];

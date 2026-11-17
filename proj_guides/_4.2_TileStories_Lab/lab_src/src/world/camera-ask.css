@@ -12,7 +12,7 @@
 .camask{position:absolute;left:8px;right:8px;bottom:8px;z-index:14}
 .camask.open{background:#16181C;color:#F4F1EA;border-radius:24px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .ca-ans{font:500 calc(15px*var(--ts-text-step,1))/1.45 var(--body);min-height:42px;max-height:170px;overflow:auto;margin:2px 2px 10px}
-.ca-dots{display:inline-flex;gap:4px}.ca-dots i{width:6px;height:6px;border-radius:50%;background:rgba(244,241,234,.7);animation:tkdot 1s infinite}.ca-dots i:nth-child(2){animation-delay:.15s}.ca-dots i:nth-child(3){animation-delay:.3s}
+.ca-dots{display:inline-flex;gap:4px}.ca-dots i{width:6px;height:6px;border-radius:50%;background:rgba(244,241,234,.7);animation:tkdot 1s infinite}.ca-dots i:nth-child(2){animation-delay:.15s}.ca-dots i:nth-child(3){animation-delay:.3s}.ts-motion-reduced .ca-dots i,.ts-motion-calm .ca-dots i{animation:none}
 .ca-chips{margin-bottom:10px}.ca-form{margin-bottom:10px}
 .ca-bar{display:flex;gap:8px;align-items:center}
 .ca-pill{flex:1;appearance:none;border:0;height:52px;border-radius:999px;background:radial-gradient(circle at 30% 30%,#5B8CFF,#2F5FE0 60%,#1F45B5);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font:700 calc(15px*var(--ts-text-step,1))/1 var(--body);cursor:pointer;box-shadow:0 6px 18px rgba(47,95,224,.45)}

@@ -11,7 +11,7 @@ var FOCUS={s0card:["democard",".hero"],s0tile:["card",".testtile","full"],s0bar:
  "g:10":["card","#wall","closed"],"g:11":["card","[data-marker]","closed"],w1:["card",".chrome i:last-child","full"],w2:["story",".gterm"]};
 function focusPhone(view,sel,stop){if(view){var same=ui.view===view&&(!stop||ui.stop===stop);if(stop)goScreen(view,{stop:stop});if(!same)renderPhone(false)}
   setTimeout(function(){var el=ph.querySelector(sel)||document.querySelector(sel);if(!el)return;
-    if(scr.contains(el)){var y=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-90;scr.scrollTo({top:Math.max(0,y),behavior:reduceMotion()?"auto":"smooth"})}
+    if(scr.contains(el)){var y=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-90;scr.scrollTo({top:Math.max(0,y),behavior:scrollBehavior()})}
     document.body.dataset.lastfocus=sel+"|found|"+(scr.contains(el)?Math.round(el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop):"overlay");el.classList.remove("pfocus");void el.offsetWidth;el.classList.add("pfocus");setTimeout(function(){el.classList.remove("pfocus")},1800)},80)}
 ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||!d.dataset.fo||!d.open||edQuiet(d))return;var id=d.dataset.fo,f=FOCUS[id],k=id.split(":");
   if(f){focusPhone(f[0],f[1],f[2]);return}

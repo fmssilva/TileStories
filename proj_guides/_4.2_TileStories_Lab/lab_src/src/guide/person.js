@@ -19,7 +19,7 @@ function resumeTour(){if(firstAnswer("resumeTour.answer")!==undefined||!G.on)ret
 on("runStep.before",function(){if(G.introPending&&G.i===0){G.introPending=false;D.tour.guideSteps.splice(0,0,introStep());G.introNow=true}
   G.tryKind=null;G.tryDone=false;G.tryWait=false;clearTimeout(G.insistT)});
 on("runStep.after",function(){
-  var st=D.tour.guideSteps[G.i];if(st&&st.act==="intro"){var m=ph.querySelector(".mascot");if(m&&!reduceMotion()){m.classList.add("enter");setTimeout(function(){m.classList.remove("enter")},1400)}}
+  var st=D.tour.guideSteps[G.i];if(st&&st.act==="intro"){var m=ph.querySelector(".mascot");if(m&&motionOf("mascot")==="play"){m.classList.add("enter");setTimeout(function(){m.classList.remove("enter")},1400)}}
   if(st&&st.act==="try")G.tryKind=st.wait;G.placedStep=-1;G.stepAt=performance.now();placeStep(st)});
 on("startTour.before",function(from){G.introPending=!from&&!ui.howSaved&&(D.guide.intro==="every"||(D.guide.intro==="first"&&!P.introSeen));if(G.introPending)P.introSeen=true});
 

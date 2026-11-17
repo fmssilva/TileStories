@@ -11,7 +11,7 @@
 #ph .ga-chip.ga-line{height:auto;min-height:44px;max-width:calc(100% - 32px);padding:10px 16px;font:600 calc(14px*var(--ts-text-step,1))/19px var(--body);color:var(--bt-ink,#1A1814);text-align:left}
 #ph.ts-mode-dark .ga-chip.ga-line:not(.gdbeat>.ga-chip){color:#F4F1EA}
 @keyframes ga-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-#ph.reduce .ga-chip,#ph.reduce .ga-note{animation:none}
+#ph.ts-motion-reduced .ga-chip,#ph.ts-motion-reduced .ga-note{animation:none}
 /* the game still: its answers wait, its own hints and foot step aside while the panel is up */
 .gdbeat.ga-paused .bt-row,.gdbeat.ga-paused .bt-foot,.gdbeat.ga-paused .bt-chips{display:none}
 .gdbeat.ga-paused .bt-body,.gdbeat.ga-paused .bt-line,.gdbeat.ga-paused .bt-eye{opacity:.62}
@@ -22,7 +22,7 @@
 .kq.ga-paused>button:not(.ga-chip),.poll.ga-paused>button:not(.ga-chip){opacity:.62}
 /* hint 2: one wrong choice out (no fade with Reduced Motion: at once) */
 .gdbeat .bt-choice.ga-out,.kq>button.ga-out{opacity:.34!important;text-decoration:line-through;text-decoration-thickness:1.5px;transition:opacity .45s ease}
-.reduce .gdbeat .bt-choice.ga-out,.reduce .kq>button.ga-out{transition:none}
+.ts-motion-reduced .gdbeat .bt-choice.ga-out,.ts-motion-reduced .kq>button.ga-out{transition:none}
 /* the panel while a game is paused: shorter than Full, the game in sight above it; the stops' bar and the suggestions step aside */
 .gdock.ga-on.h-full{top:var(--ga-top,46%)!important}
 .gdock.ga-on .gd-where,.gdock.ga-on .gd-chips,.gdock.ga-on .gd-thread>.ga-old{display:none!important}

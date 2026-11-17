@@ -21,8 +21,8 @@ let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.lo
 const T0 = Date.now();
 
 // ---------- the Lab's table: core/theme.js run as the page runs it (its D, P and on stand in) ----------
-const cx = { D: { wall: {}, app: {} }, P: {}, on() {}, emit() {}, window: {}, console };
-vm.createContext(cx); ['theme.js', 'profile.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'), cx));
+const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, on() {}, emit() {}, window: {}, console };
+vm.createContext(cx); ['core/theme.js', 'core/profile.js', 'services/motion.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
 const D = cx.D;
 if (process.env.MUTATE) {
   const set = (list, name, f) => { const t = list.find(x => x.name === name); f(t, list) };

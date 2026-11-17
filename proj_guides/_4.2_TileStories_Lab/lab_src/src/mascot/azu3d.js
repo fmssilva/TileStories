@@ -38,8 +38,8 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
   function morph(name,v){if(!model)return;model.traverse(function(o){var i=o.morphTargetDictionary&&o.morphTargetDictionary[name];if(i!==undefined)o.morphTargetInfluences[i]=v})}
   function play(name,fade){if(!acts[name])name=acts.idle?"idle":Object.keys(acts)[0];if(!name||name===st.clip)return;var nx=acts[name],cu=acts[st.clip];
     nx.reset().play();if(cu&&fade){nx.crossFadeFrom(cu,fade,false)}else if(cu)cu.stop();st.clip=name}
-  function frame(now){raf=0;if(!cv||!cv.isConnected||!model)return;var dt=Math.min(.05,(now-(last||now))/1000);last=now;var still=reduceMotion();
-    var want=st.force&&now<st.forceTill?st.force:az3dWant();play(want,.25);if(still){mixer.setTime(0)}else mixer.update(dt);
+  function frame(now){raf=0;if(!cv||!cv.isConnected||!model)return;var dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    var want=st.force&&now<st.forceTill?st.force:az3dWant(),still=motionOf("mascot")!=="play"||want==="idle"&&motionOf("ambient loop")!=="play";play(want,.25);if(still){mixer.setTime(0)}else mixer.update(dt);
     Object.keys(st.mouth).forEach(function(k){st.mouth[k]+=(st.to[k]-st.mouth[k])*Math.min(1,dt*18);morph(k,st.mouth[k])});
     if(now>st.nextBlink){st.blinkT=now;st.nextBlink=now+2500+Math.random()*2500}morph("Blink",!still&&now-st.blinkT<140?1:0);
     R.render(scene,cam);st.frames++;raf=requestAnimationFrame(frame)}

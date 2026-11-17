@@ -388,7 +388,7 @@ function gdDemoRun(my,steps,i){i=i||0;if(!gdDemoLive(my))return;if(i>=steps.leng
 function gdDemo(steps){var my=gdDemoBegin();gdDemoRun(my,steps.concat([{stop:true,wait:400}]))}
 function gdOnItems(kind){return gdItems().filter(function(x){return x.on&&x.groupOn&&(!kind||x.kind===kind)})}
 /* a tip on the bubble, swiped away as a finger does (the demo's own: no memory) */
-function gdDemoSwipe(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return;if(!reduceMotion()){b.style.transition="translate .3s ease, opacity .3s ease";b.style.translate=Math.round(ph.offsetWidth*.6)+"px 0px";b.style.opacity=".2"}setTimeout(function(){gdSwipe(1)},300)}
+function gdDemoSwipe(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return;if(motionOf("travel")==="play"){b.style.transition="translate .3s ease, opacity .3s ease";b.style.translate=Math.round(ph.offsetWidth*.6)+"px 0px";b.style.opacity=".2"}setTimeout(function(){gdSwipe(1)},300)}
 var GD_DEMO_ROWS={
   perMinute:function(){var n=gdLimitNow(D.guidance.perMinute),its=gdOnItems(),st=[];for(var k=0;k<=n&&its.length;k++){var it=its[k%its.length];
       if(k===n){st.push({count:Math.max(5,60-n*4),label:"At most "+n+" a minute, the next tip"});st.push({show:it.id,chip:"×10 · then the next tip: a new minute"})}
@@ -472,7 +472,7 @@ Object.keys(D.guidance.items).forEach(function(id){var p="D.guidance.items."+id+
 function gdDemoCue(id,f){var my=gdDemoBegin(),it=gdItemNow(id),d=D.guidance.items[id];if(!it)return;
   if(!d.on){cuePlace(id);gdChip("Off: the "+it.label+" never shows");gdDemoEnd(my,3500);return}
   var c=gdDemoShow(it,4000),chip=f==="doneWhen"?(d.doneWhen?"Done when "+GD_EVENTS[d.doneWhen]+": then never again":"Never done for good: once a visit or a card"):f==="importance"?"Importance "+d.importance+" of 5: a cue and a tip both due, the higher goes first":null;
-  if(d.reduce==="skip"&&reduceMotion())chip="Reduce Motion: a moving cue is skipped";else if(!gdGroupById("card").on)chip="The card (cues) is Off: shown here as a demo only";if(chip)gdChip(chip);
+  if(d.reduce==="skip"&&motionOf("cue")!=="play")chip="Reduce Motion: a moving cue is skipped";else if(!gdGroupById("card").on)chip="The card (cues) is Off: shown here as a demo only";if(chip)gdChip(chip);
   gdDemoEnd(my,Math.max(3500,c&&isFinite(c.until)?c.until-c.at+400:4000))}
 function gdDemoCueShows(id){var d=D.guidance.items[id];if(d.shows!=="card"){gdDemo([{show:id,ms:3000,chip:"Once a visit: once it has shown, not again this visit",wait:3200}]);return}
   gdDemo([{show:id,ms:2400,chip:"Every card: on this card…",wait:2600},{stop:true,show:id,ms:2400,chip:"×10 · …and again on the next card",wait:2800}])}
@@ -948,7 +948,7 @@ function gdDemoPage(id,f){var my=gdDemoBegin(),it=D.guidance.items[id];if(!it)re
     gdChip(it.on?"Straight to the wall: the Opening message's short line, then Tap a marker":"Straight to the wall Off: the Opening message says its own line");gdDemoEnd(my,4200);return}
   if(!it.on){gdOnWallNow();gdChip("Off: the first run skips "+it.label);gdDemoEnd(my,3000);return}
   gdPagesPreview(id);var b=/^buttons\.(\d)/.exec(f||""),bt=b&&(it.buttons||[])[+b[1]];
-  var ch=f==="azu"?"The mascot: "+gdNameOf(GD_PAGE_AZU,it.azu)+(reduceMotion()&&it.azu==="form"?" (Reduce Motion: it appears)":!gdAzuOn()?" (Mascot Off: na mascote)":""):f==="langChip"?"The language chip: "+(it.langChip?"shown":"hidden"):bt?"Button "+(+b[1]+1)+": "+gdNameOf(GD_PAGE_ACTS,bt.act).split(" (")[0]:
+  var ch=f==="azu"?"The mascot: "+gdNameOf(GD_PAGE_AZU,it.azu)+(motionOf("mascot")!=="play"&&it.azu==="form"?" (Reduce Motion: it appears)":!gdAzuOn()?" (Mascot Off: na mascote)":""):f==="langChip"?"The language chip: "+(it.langChip?"shown":"hidden"):bt?"Button "+(+b[1]+1)+": "+gdNameOf(GD_PAGE_ACTS,bt.act).split(" (")[0]:
     it.page==="aud"&&D.app.onboarding.askAudience!=="start"?"Who's exploring: not asked here now (Where to ask: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+")":it.label+" · "+(G.gd.pages?"page "+(G.gd.pages.i+1)+" of "+G.gd.pages.run.length:"");
   gdChip(ch);gdDemoEnd(my,3000)}
 on("rowDemo.spec",function(key){var m=/^D\.guidance\.items\.([^.]+)\.(on|azu|langChip|buttons\.\d+\.act)$/.exec(key);if(!m)return;var d=D.guidance.items[m[1]];if(!d||d.form!=="page")return;

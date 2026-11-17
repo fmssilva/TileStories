@@ -83,9 +83,9 @@ function gdPresent(c){gdClearEls();var it=c.item,az=gdMascot();
   if(it.form==="moment"){var pull=c.pull;G.gd.mom=true;azMoment(it.prop==="cookie"?"cookie":"water",function(){gdResume(pull)},c.text);return}
   /* round 12: a beat of the tour: its card in the panel (gdBeatPresent, below) */
   if(it.form==="beat"){gdBeatPresent(c);return}
-  var b=document.createElement("div");b.className="gdbub"+(az?"":" plain")+(reduceMotion()?"":" gd-in")+(it.form==="remark"?" gd-more":"")+(gdBtnOf(it)?" gd-cta":"")+(gdStays(c)?" gd-stay":"");b.setAttribute("role","status");b.setAttribute("aria-live","polite");
+  var b=document.createElement("div");b.className="gdbub"+(az?"":" plain")+(motionOf("travel")!=="play"?"":" gd-in")+(it.form==="remark"?" gd-more":"")+(gdBtnOf(it)?" gd-cta":"")+(gdStays(c)?" gd-stay":"");b.setAttribute("role","status");b.setAttribute("aria-live","polite");
   b.innerHTML=gdBubHtml(c);ph.appendChild(b);
-  if(gdFocusNow(it)==="ring")gdRing(it,!reduceMotion());
+  if(gdFocusNow(it)==="ring")gdRing(it,motionOf("travel")==="play");
   if(it.points&&az&&gdGoes(it)){var p=document.createElement("i");p.className="gdpoint";p.setAttribute("aria-hidden","true");p.innerHTML='<svg viewBox="0 0 16 16"><path d="M2.5 2.5 14 8 2.5 13.5Z"/></svg>';ph.appendChild(p)}
   gdPlace(c,true)}
 /* round 21 (21.4; the developer: "the balloon is pointing at the mascot's head, but then the mascot moves away and the balloon stays in the
@@ -141,11 +141,11 @@ function gdPlace(c,first){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||!
   /* Azu: hops to its place beside the target (Reduce Motion: it is there), points at it; at the ✦ it stays and lifts its arm to it */
   G.gd.hopMs=0;
   if(az&&best.A&&gdGoes(it)&&M&&M.beside){var dx=Math.round(best.A.l-best.home.l),dy=Math.round(best.A.t-best.home.t),left=M.x<(best.A.l+best.A.r)/2;
-    G.gd.az={dx:dx,dy:dy,left:left,walk:it.goes==="walk"};gdApplyAz(az,first&&!reduceMotion());if(first&&!reduceMotion()&&G.gd.hopMs)gdBubFollow(c,az,best.B,dx,dy,G.gd.hopMs);
+    G.gd.az={dx:dx,dy:dy,left:left,walk:it.goes==="walk"};gdApplyAz(az,first&&motionOf("travel")==="play");if(first&&motionOf("travel")==="play"&&G.gd.hopMs)gdBubFollow(c,az,best.B,dx,dy,G.gd.hopMs);
     var pt=ph.querySelector(".gdpoint");if(pt){var ax=(best.A.l+best.A.r)/2,ay=(best.A.t+best.A.b)/2,ang=Math.atan2(M.y-ay,M.x-ax),px=M.x-Math.cos(ang)*(GD_RING-5),py=M.y-Math.sin(ang)*(GD_RING-5);
       /* in the gap between the marker and Azu; below the marker its name sits there, so Azu's arm points alone */
-      pt.style.display=best.side==="below"?"none":"";pt.style.left=Math.round(px)+"px";pt.style.top=Math.round(py)+"px";pt.style.rotate=(ang*180/Math.PI).toFixed(1)+"deg";if(first&&!reduceMotion()){pt.classList.remove("gd-in");void pt.offsetWidth;pt.classList.add("gd-in")}}}
-  else if(it.points&&it.about==="gbtn"&&!reduceMotion()){if(az){az.classList.add("point-gb");G.gd.ptGb=true}
+      pt.style.display=best.side==="below"?"none":"";pt.style.left=Math.round(px)+"px";pt.style.top=Math.round(py)+"px";pt.style.rotate=(ang*180/Math.PI).toFixed(1)+"deg";if(first&&motionOf("travel")==="play"){pt.classList.remove("gd-in");void pt.offsetWidth;pt.classList.add("gd-in")}}}
+  else if(it.points&&it.about==="gbtn"&&motionOf("travel")==="play"){if(az){az.classList.add("point-gb");G.gd.ptGb=true}
     /* no Azu beside the ✦ (a pull in a tour): the guide's own Azu turns to it (the 3D model reads G.pointTo) */
     else if(!G.gd.ptTo&&typeof azuEl==="function"&&azuEl()){G.gd.ptTo=true;G.pointTo={till:performance.now()+Math.max(1500,c.until-c.at),at:function(){var w=gdGbWrap(),g=w&&w.querySelector(".gbtn");if(!g)return null;var B=gdPR(g);return{x:(B.l+B.r)/2,y:(B.t+B.b)/2}}}}}
   /* round 6: the Glint and the Spotlight on the target; the ghost finger once, after Azu's hop */
@@ -165,11 +165,11 @@ function gdApplyAz(az,hop){var a=G.gd.az;if(!az||!a)return;az.classList.add("gd-
     az.animate(a.walk?gdWalkFrames(x0,y0,a.dx,a.dy):gdArcFrames(x0,y0,a.dx,a.dy),{duration:ms,easing:a.walk?"ease-in-out":"linear"})}
   az.style.translate=to;var arm=az.querySelector(".marm");if(arm){arm.classList.add("on");arm.style.transform=a.left?"rotate(-8deg)":"rotate(8deg)"}}
 function gdAzHome(){var az=ph.querySelector(".azfab"),pg=G.gd.ptGb;G.gd.az=null;G.gd.ptGb=false;if(G.gd.ptTo){G.gd.ptTo=false;G.pointTo=null}if(!az)return;if(pg)az.classList.remove("point-gb");var from=az.style.translate;
-  if(from&&!reduceMotion()&&az.animate){var f=from.split(" ").map(parseFloat);az.animate([{translate:from},{translate:(f[0]/2)+"px "+(Math.min(0,f[1]||0)-30)+"px"},{translate:"0px 0px"}],{duration:420,easing:"cubic-bezier(.3,.7,.4,1)"})}
+  if(from&&motionOf("travel")==="play"&&az.animate){var f=from.split(" ").map(parseFloat);az.animate([{translate:from},{translate:(f[0]/2)+"px "+(Math.min(0,f[1]||0)-30)+"px"},{translate:"0px 0px"}],{duration:420,easing:"cubic-bezier(.3,.7,.4,1)"})}
   az.style.translate="";az.classList.remove("gd-away","gd-point","gd-left");delete az.dataset.gdlean;var arm=az.querySelector(".marm");if(arm){arm.classList.remove("on");arm.style.transform=""}}
 /* the tour's next step, held by a Moment, goes on (a demo's Moment resumes the tour it paused) */
 function gdResume(pull){if(G.gd.hold){G.gd.hold=false;if(G.on&&!G.paused)nextStep()}else if(pull&&G.on&&G.paused)resumeTour()}
-function gdUnpresent(){if(G.gd.bt)gdBeatClose();if(G.gd.mom){G.gd.mom=false;if(G.moment)azMomentEnd(false)}gdAzHome();ph.querySelectorAll(".gdbub,.gdring,.gdpoint,.gdglint,.gspot.gdspot,.gdfinger,.gdripple").forEach(function(x){x.classList.add("gd-out");x.removeAttribute("aria-live");setTimeout(function(){x.remove()},reduceMotion()?0:170)})}
+function gdUnpresent(){if(G.gd.bt)gdBeatClose();if(G.gd.mom){G.gd.mom=false;if(G.moment)azMomentEnd(false)}gdAzHome();ph.querySelectorAll(".gdbub,.gdring,.gdpoint,.gdglint,.gspot.gdspot,.gdfinger,.gdripple").forEach(function(x){x.classList.add("gd-out");x.removeAttribute("aria-live");setTimeout(function(){x.remove()},motionOf("travel")!=="play"?0:170)})}
 /* would the item's bubble, at its best place, cover its target or the block being told? (measured with its words, never shown) */
 function gdCovers(it){if(!gdTarget(it))return null;var m=document.createElement("div");m.className="gdbub";m.style.visibility="hidden";
   m.innerHTML=gdBubHtml({item:it,text:gdLine(it,P.gdVisitor.visits>1,gdSlots(it))});ph.appendChild(m);var best=gdSolve({item:it},m.offsetWidth,m.offsetHeight);m.remove();return best.cover||null}
@@ -199,7 +199,7 @@ function gdTap(){var c=G.gd.cur;if(!c)return;var it=c.item;if(c.pull&&G.gd.demo)
   if(it.tap==="hunt"){gdStop("tapped: the treasure hunt starts","acted");gdHuntGo("the hunt invitation");return}
   if(it.tap==="tour"){var cont=c.slots.cont!=null;gdStop("tapped: the tour of "+(c.slots.point||"the point")+(cont?" continues at step "+c.slots.cont:" starts"),"acted");if(c.slots.id)pointOpen(c.slots.id);goScreen("card",{stop:"half"});renderPhone(false);emit("card.opened","the tour invitation");if(cont&&typeof svContinue==="function")svContinue(c.slots.id);else startTour();return}
   gdStop("tapped","acted")}
-function gdSwipe(dx){var c=G.gd.cur;if(!c)return;var b=ph.querySelector(".gdbub:not(.gd-out)");if(b){b.style.opacity="";if(!reduceMotion())b.style.translate=(dx>0?1:-1)*Math.round(ph.offsetWidth*.7)+"px 0px"}
+function gdSwipe(dx){var c=G.gd.cur;if(!c)return;var b=ph.querySelector(".gdbub:not(.gd-out)");if(b){b.style.opacity="";if(motionOf("travel")==="play")b.style.translate=(dx>0?1:-1)*Math.round(ph.offsetWidth*.7)+"px 0px"}
   if(c.pull){gdStop("swiped away (a demo)");return}gdStop("swiped away","dismissed")}
 function gdAskFewer(){var c=G.gd.cur,b=ph.querySelector(".gdbub:not(.gd-out)");if(!c||!b||!D.guidance.fewer||c.ask)return false;
   c.ask=true;c.askUntil=gdNow()+8000;c.askReal=performance.now()+8000;b.classList.add("asking");b.style.translate="";b.style.opacity="";
@@ -213,7 +213,7 @@ ph.addEventListener("pointerdown",function(e){var b=e.target.closest(".gdbub:not
   var p={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false,held:false,dx:0};G.gd.press=p;clearTimeout(G.gd.holdT);try{e.target.setPointerCapture(e.pointerId)}catch(x){}
   G.gd.holdT=setTimeout(function(){if(G.gd.press===p&&!p.moved){p.held=true;gdAskFewer()}},GD_HOLD)},true);
 ph.addEventListener("pointermove",function(e){var p=G.gd.press;if(!p||e.pointerId!==p.id||p.held)return;var q=ph.getBoundingClientRect().width/ph.offsetWidth,dx=(e.clientX-p.x)/q,dy=(e.clientY-p.y)/q;
-  if(Math.hypot(dx,dy)>10){p.moved=true;clearTimeout(G.gd.holdT)}if(!p.moved)return;p.dx=dx;var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return;if(!reduceMotion())b.style.translate=Math.round(dx)+"px 0px";b.style.opacity=String(Math.max(.4,1-Math.abs(dx)/240))},true);
+  if(Math.hypot(dx,dy)>10){p.moved=true;clearTimeout(G.gd.holdT)}if(!p.moved)return;p.dx=dx;var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return;if(motionOf("travel")==="play")b.style.translate=Math.round(dx)+"px 0px";b.style.opacity=String(Math.max(.4,1-Math.abs(dx)/240))},true);
 ["pointerup","pointercancel"].forEach(function(t){ph.addEventListener(t,function(e){var p=G.gd.press;if(!p||e.pointerId!==p.id)return;G.gd.press=null;clearTimeout(G.gd.holdT);
   if(p.held||p.moved)G.gd.noClickUntil=performance.now()+400;if(!p.moved)return;
   if(t==="pointerup"&&Math.abs(p.dx)>=GD_SWIPE){gdSwipe(p.dx);return}var b=ph.querySelector(".gdbub:not(.gd-out)");if(b){b.style.translate="";b.style.opacity=""}},true)});
@@ -225,7 +225,7 @@ function gdCta(act){var c=G.gd.cur;if(!c)return;var it=c.item,bt=gdBtnOf(it),w=b
   if(act==="view"){gdStop("tapped its button: "+w,"acted");setOverlay("menu",false);setOverlay("ask",true);renderPhone(true);emit("view.opened","the tip's button");return}
   if(act==="hunt"){gdStop("tapped its button: "+w,"acted");gdHuntGo("the tip's button");return}
   /* Show me: the gesture on its target (the ghost finger, the ring), or How does this work? when it has no target */
-  if(act==="show"){gdStop("tapped its button: "+w,"acted");if(M)setTimeout(function(){gdShowMe(it,M)},reduceMotion()?0:180);else gdWalk("Show me");return}
+  if(act==="show"){gdStop("tapped its button: "+w,"acted");if(M)setTimeout(function(){gdShowMe(it,M)},motionOf("travel")!=="play"?0:180);else gdWalk("Show me");return}
   gdStop("tapped: "+w,"acted");goScreen("card",{stop:D.card.cardCfg.openAt});feedback("open");renderPhone(false);emit("card.opened",it.cta?"How does this work?":"the tip's button")}
 ph.addEventListener("click",function(e){var f=e.target.closest("[data-gdfewer]");if(f){e.stopPropagation();if(f.dataset.gdfewer==="yes")gdFewer();else gdKeep();return}
   var ct=e.target.closest("[data-gdcta]");if(ct){e.stopPropagation();if(performance.now()<(G.gd.noClickUntil||0))return;gdCta(ct.dataset.gdcta);return}
@@ -263,7 +263,7 @@ ph.addEventListener("click",function(e){if(e.target.closest("[data-howto]")){e.s
    The Button chip in the bubble (Show me / Start the tour / Open the card / Ask about the view): a second Button, as How does this work?'s
    chip. Accessibility: the bubble is role=status, aria-live polite (announced, never spoken over a screen reader); Tips stay until I tap
    them keeps it until the visitor taps or closes it (WCAG 2.2.1); every tip also lands in the dock's conversation under Tips. ----- */
-function gdGlint(it,M,first){var g=ph.querySelector(".gdglint"),still=!!reduceMotion();
+function gdGlint(it,M,first){var g=ph.querySelector(".gdglint"),still=motionOf("feedback")!=="play";
   if(!g){g=document.createElement("div");g.className="gdglint"+(still?" still":"")+(M.rect?" gd-rect":"");g.setAttribute("aria-hidden","true");g.innerHTML="<i></i>";ph.appendChild(g);
     if(!still&&g.animate){var i=g.querySelector("i"),dl=Math.max(250,(G.gd.hopMs||0)-100);i.animate([{translate:"0 0"},{translate:"300% 0"}],{duration:1100,delay:dl,easing:"cubic-bezier(.45,0,.3,1)",fill:"both"});
       g.animate([{boxShadow:"0 0 0 0 rgba(255,217,138,0)"},{boxShadow:"0 0 0 3px rgba(255,236,190,.95),0 0 22px 8px rgba(255,217,138,.55)",offset:.45},{boxShadow:"0 0 0 0 rgba(255,217,138,0)"}],{duration:1300,delay:dl,easing:"ease-in-out",fill:"both"})}}
@@ -290,7 +290,7 @@ function gdFingerRest(M){var bub=ph.querySelector(".gdbub:not(.gd-out)"),az=G.gd
     if(!best||c<best.c)best={c:c,x:tx,y:ty,d:[ux,uy],deg:deg}}return best}
 /* the gesture once (M: a point target; el: a cue's element, a Before / After or a strip); hopMs: after Azu's hop */
 function gdFinger(it,M,el,force){var g=force||gdGestureOf(it);if(!g)return null;gdFingerStop();var f=document.createElement("div");f.className="gdfinger";f.innerHTML=GD_FINGER;f.dataset.gesture=g;ph.appendChild(f);
-  var still=!!reduceMotion(),delay=still?0:(G.gd.hopMs||0)+150,place=function(x,y){f.style.left=Math.round(x-GD_TIP_X)+"px";f.style.top=Math.round(y-GD_TIP_Y)+"px"},at=function(x,y){return{translate:Math.round(x-GD_TIP_X)+"px "+Math.round(y-GD_TIP_Y)+"px"}};
+  var still=motionOf("hand")!=="play",delay=still?0:(G.gd.hopMs||0)+150,place=function(x,y){f.style.left=Math.round(x-GD_TIP_X)+"px";f.style.top=Math.round(y-GD_TIP_Y)+"px"},at=function(x,y){return{translate:Math.round(x-GD_TIP_X)+"px "+Math.round(y-GD_TIP_Y)+"px"}};
   f.style.left="0px";f.style.top="0px";
   if(g==="tap"){var r=gdFingerRest(M),dx=r.d[0]*16,dy=r.d[1]*16;f.style.translate=at(r.x,r.y).translate;f.style.rotate=r.deg.toFixed(1)+"deg";f.dataset.endx=Math.round(r.x);f.dataset.endy=Math.round(r.y);
     if(still){f.classList.add("still");return f}
@@ -303,8 +303,8 @@ function gdFinger(it,M,el,force){var g=force||gdGestureOf(it);if(!g)return null;
   var fr=[Object.assign({opacity:0},at(B.l+w*xs[0],y+10))];xs.forEach(function(x,i){fr.push(Object.assign({opacity:.95,offset:+(.12+.76*i/(xs.length-1)).toFixed(3)},at(B.l+w*x,y)))});fr.push(Object.assign({opacity:0},at(B.l+w*end,y+8)));
   f.animate(fr,{duration:g==="drag"?1700:1000,delay:el?0:delay,fill:"both",easing:"ease-in-out"});return f}
 /* Show me (the Button chip): the gesture on the target, and its ring, as a demonstration (no memory) */
-function gdShowMe(it,M){gdFinger(it,M,null,GD_GESTURE[it.about]||"tap");if(!M.rect){var r=gdRing({about:it.about},!reduceMotion());if(r){r.style.left=Math.round(M.x)+"px";r.style.top=Math.round(M.y)+"px"}}
-  setTimeout(function(){if(!G.gd.cur){gdFingerStop();ph.querySelectorAll(".gdring").forEach(function(x){x.remove()})}},reduceMotion()?2600:2000)}
+function gdShowMe(it,M){gdFinger(it,M,null,GD_GESTURE[it.about]||"tap");if(!M.rect){var r=gdRing({about:it.about},motionOf("travel")==="play");if(r){r.style.left=Math.round(M.x)+"px";r.style.top=Math.round(M.y)+"px"}}
+  setTimeout(function(){if(!G.gd.cur){gdFingerStop();ph.querySelectorAll(".gdring").forEach(function(x){x.remove()})}},motionOf("hand")!=="play"?2600:2000)}
 /* a line's height in the bubble (the Editor's warnings): its lines at the bubble's width on this phone, in a hidden bubble */
 G.gd.lineCache={};
 function gdLineCount(text,form,btn){var key=ph.offsetWidth+"|"+form+"|"+(btn?1:0)+"|"+text;if(G.gd.lineCache[key]!=null)return G.gd.lineCache[key];
@@ -348,9 +348,9 @@ var GD_SYS={title:T("Allow the camera?","Permitir a câmara?"),allow:T("Allow","
 function gdAzuOn(){return gbAzu()}
 function gdPagesLayer(){ph.querySelectorAll(".gdpages.gd-out").forEach(function(x){x.remove()});var L=ph.querySelector(".gdpages");
   if(!L){L=document.createElement("div");L.className="gdpages";L.setAttribute("role","dialog");L.setAttribute("aria-modal","true");ph.appendChild(L)}return L}
-function gdPagesUnpaint(){var L=ph.querySelector(".gdpages:not(.gd-out)");if(!L)return;L.classList.add("gd-out");L.removeAttribute("aria-modal");setTimeout(function(){L.remove()},reduceMotion()?0:220)}
+function gdPagesUnpaint(){var L=ph.querySelector(".gdpages:not(.gd-out)");if(!L)return;L.classList.add("gd-out");L.removeAttribute("aria-modal");setTimeout(function(){L.remove()},motionOf("transition")!=="play"?0:220)}
 /* Azu on a page: the tile it forms from, and Azu (the guide's own still: the 2D tile or the 3D model's picture) */
-function gdPgAzu(it){if(!gdAzuOn()||it.azu==="none")return"";return'<div class="gdpg-art" data-azu="'+(reduceMotion()?"still":it.azu)+'"><span class="gdpg-tile">'+TILE+'</span><span class="gdpg-azu">'+mascotStill()+'</span></div>'}
+function gdPgAzu(it){if(!gdAzuOn()||it.azu==="none")return"";return'<div class="gdpg-art" data-azu="'+(motionOf("mascot")!=="play"?"still":it.azu)+'"><span class="gdpg-tile">'+TILE+'</span><span class="gdpg-azu">'+mascotStill()+'</span></div>'}
 function gdPgSys(it){return'<div class="gdpg-sys"><div class="gdpg-scrim"></div><div class="gdpg-alert" role="alertdialog" aria-label="'+esc(L(GD_SYS.title))+'"><b>'+esc(L(GD_SYS.title))+'</b><p>'+TXH(it.usage||"gd_pg_cam_usage")+'</p>'+
   '<div class="gdpg-abtn"><button type="button" data-gdpg="sys:deny">'+esc(L(GD_SYS.deny))+'</button><button type="button" data-gdpg="sys:allow">'+esc(L(GD_SYS.allow))+'</button></div></div><span class="gdpg-standin">'+esc(L(GD_SYS.standin))+'</span></div>'}
 function gdPgSet(){var on=G.gd.camPerm==="allowed";return'<div class="gdpg-set" role="dialog" aria-label="'+esc(L(GD_SYS.settings))+'"><button type="button" class="gdpg-setback" data-gdpg="back"><span aria-hidden="true">&#8249;</span> '+esc(L(GD_SYS.back))+'</button>'+
@@ -358,7 +358,7 @@ function gdPgSet(){var on=G.gd.camPerm==="allowed";return'<div class="gdpg-set" 
   '<span class="gdpg-standin">'+esc(L(GD_SYS.setin))+'</span></div>'}
 /* the page now, drawn (anim: it comes in, and Hello's Azu forms; a redraw for the language or the words keeps it still) */
 function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)return;var it=n.it||D.guidance.items.pg_camera,kind=n.direct?"camera":it.page,Lr=gdPagesLayer();
-  Lr.dataset.page=kind;Lr.dataset.cam=Pl.cam||"";Lr.classList.toggle("gd-still",!!reduceMotion());Lr.setAttribute("aria-label",it.label);
+  Lr.dataset.page=kind;Lr.dataset.cam=Pl.cam||"";Lr.classList.toggle("gd-still",motionOf("transition")!=="play");Lr.setAttribute("aria-label",it.label);
   var dots='<div class="gdpg-dots" role="img" aria-label="'+esc(fmt(TXT("gd_pg_dots"),Pl.i+1,Pl.run.length))+'">'+(Pl.run.length>1?Pl.run.map(function(x,i){return'<i'+(i===Pl.i?' class="on"':i<Pl.i?' class="done"':"")+'></i>'}).join(""):"")+'</div>';
   var lang=it.langChip&&kind!=="aud"?'<div class="gdpg-lang" role="group" aria-label="'+TXH("gd_pg_lang")+'">'+langCodes().map(function(l){return'<button type="button" data-gdpg="lang:'+l+'" aria-pressed="'+(langNow().lang===l)+'">'+l.toUpperCase()+'</button>'}).join("")+'</div>':"";
   var top='<div class="gdpg-top">'+dots+lang+'</div>';
@@ -374,13 +374,13 @@ function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)re
   /* a redraw that changes nothing keeps the page as it is (an entrance or Azu's forming goes on) */
   var html=top+'<div class="gdpg-body">'+mid+foot+'</div>'+sys;if(!anim&&Lr._html===html)return;Lr._html=html;Lr.innerHTML=html;
   var body=Lr.querySelector(".gdpg-body"),al=Lr.querySelector(".gdpg-alert,.gdpg-set");
-  if(anim&&!reduceMotion()&&body.animate){body.animate([{opacity:0,translate:"0 18px"},{opacity:1,translate:"0 0"}],{duration:320,easing:"cubic-bezier(.2,.8,.2,1)"})}
-  if(al&&!reduceMotion()&&al.animate)al.animate([{opacity:0,scale:".94"},{opacity:1,scale:"1"}],{duration:200,easing:"ease-out"});
+  if(anim&&motionOf("transition")==="play"&&body.animate){body.animate([{opacity:0,translate:"0 18px"},{opacity:1,translate:"0 0"}],{duration:320,easing:"cubic-bezier(.2,.8,.2,1)"})}
+  if(al&&motionOf("transition")==="play"&&al.animate)al.animate([{opacity:0,scale:".94"},{opacity:1,scale:"1"}],{duration:200,easing:"ease-out"});
   /* the screen reader starts at the page (the dialog, its label), or at the phone's request when it shows */
   gdPgForm(Lr,anim&&!Pl.cam);var f=Lr.querySelector(".gdpg-alert,.gdpg-set")||Lr;if(f.tabIndex<0||!f.hasAttribute("tabindex"))f.setAttribute("tabindex","-1");f.focus({preventScroll:true})}
 /* Hello: the tile turns in and dissolves, Azu rises from it, then waves (Reduce Motion, Appears, or a redraw: Azu is simply there) */
 function gdPgForm(Lr,anim){var art=Lr.querySelector(".gdpg-art");if(!art)return;var t=art.querySelector(".gdpg-tile"),a=art.querySelector(".gdpg-azu");
-  if(!anim||reduceMotion()||art.dataset.azu!=="form"||!a.animate){art.classList.add("gd-formed");return}
+  if(!anim||motionOf("mascot")!=="play"||art.dataset.azu!=="form"||!a.animate){art.classList.add("gd-formed");return}
   t.animate([{opacity:0,scale:".45",rotate:"-90deg"},{opacity:1,scale:"1",rotate:"0deg",offset:.42},{opacity:1,scale:"1",rotate:"0deg",offset:.58},{opacity:0,scale:"1.18",rotate:"0deg"}],{duration:1150,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"});
   a.animate([{opacity:0,scale:".5",translate:"0 14px"},{opacity:0,scale:".5",translate:"0 14px",offset:.5},{opacity:1,scale:"1.06",translate:"0 -2px",offset:.82},{opacity:1,scale:"1",translate:"0 0"}],{duration:1150,easing:"ease-out",fill:"backwards"});
   a.animate([{rotate:"0deg"},{rotate:"-11deg",offset:.18},{rotate:"9deg",offset:.42},{rotate:"-7deg",offset:.66},{rotate:"4deg",offset:.84},{rotate:"0deg"}],{duration:1100,delay:1200,easing:"ease-in-out"});
@@ -434,9 +434,9 @@ function gdTryPlay(it,n){var s=G.gd.tryShow;if(!s||s.n!==n)return;G.gd.hopMs=0;v
   if(it.form==="cue"){el=cueEl(it.about);if(!el){gdLog("skipped","Show me ("+it.label+"): "+(GD_CUE_NO[it.about]||"its part is not on the screen"));return}
     var g=GD_GESTURE[it.about];if(g==="drag"||g==="swipe")f=gdFinger(it,null,el,g);
     else{var te=it.about==="navbar"&&el.querySelector("[data-navsec]")||el,B=gdPR(te);M={x:(B.l+B.r)/2,y:(B.t+B.b)/2,rect:B,box:B};f=gdFinger(it,M,null,"tap")}}
-  else{M=gdTarget(it);if(!M){gdLog("skipped","Show me ("+it.label+"): its target is not on the screen");return}if(it.about==="pause")M.avoid=gdDockWords();f=gdFinger(it,M,null,GD_GESTURE[it.about]||"tap");if(!M.rect){var rg=gdRing({about:it.about},!reduceMotion());if(rg){rg.style.left=Math.round(M.x)+"px";rg.style.top=Math.round(M.y)+"px"}}}
+  else{M=gdTarget(it);if(!M){gdLog("skipped","Show me ("+it.label+"): its target is not on the screen");return}if(it.about==="pause")M.avoid=gdDockWords();f=gdFinger(it,M,null,GD_GESTURE[it.about]||"tap");if(!M.rect){var rg=gdRing({about:it.about},motionOf("travel")==="play");if(rg){rg.style.left=Math.round(M.x)+"px";rg.style.top=Math.round(M.y)+"px"}}}
   s.played=true;s.gesture=f?f.dataset.gesture:"";s.view=ui.view;s.stop=ui.stop;s.tour=!!G.on;s.box=M?(M.rect||M.box||{l:M.x-GD_RING,t:M.y-GD_RING,r:M.x+GD_RING,b:M.y+GD_RING}):gdPR(el);s.end=f?[+f.dataset.endx,+f.dataset.endy]:null;
-  clearTimeout(G.gd.tryEndT);G.gd.tryEndT=setTimeout(function(){if(G.gd.tryN!==n||G.gd.cur)return;gdFingerStop();ph.querySelectorAll(".gdring").forEach(function(x){x.remove()})},reduceMotion()?2600:2500)}
+  clearTimeout(G.gd.tryEndT);G.gd.tryEndT=setTimeout(function(){if(G.gd.tryN!==n||G.gd.cur)return;gdFingerStop();ph.querySelectorAll(".gdring").forEach(function(x){x.remove()})},motionOf("hand")!=="play"?2600:2500)}
 /* the words beside the guide's Pause (the dock's line and hint, Azu's bubble above it): the finger keeps off them */
 function gdDockWords(){var o=[],pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight;ph.querySelectorAll(".gdock .gd-stop,.gdock .gd-cap,.gdock .gd-hint,.gbubble").forEach(function(e){if(!gdSeen(e))return;
   /* the words' own extent (a Range over them), not their box: the line's box runs on under the buttons */
@@ -506,7 +506,7 @@ function gdBeatFreeze(B,on){if(!B||!!B.frozen===!!on)return;var now=performance.
   ph.querySelectorAll(".gdbeat .bt-bar").forEach(function(x){x.style.animationPlayState=x.dataset.ps||"";delete x.dataset.ps});
   if(c&&!c.done){if(c.pend){c.pend=false;c.fin()}else if(c.cut){c.cut=false;gdBeatVoice(B,c,c.k||0)}}}
 /* the card: its eyebrow, its line, its body (chips, the quiz, the slider) and foot */
-function gdBeatHtml(B){var L=gdBeatLook();return'<div class="gdbeat bt-'+L+(B.kind?" bk-"+B.kind:"")+(reduceMotion()?"":" bt-in")+'" role="dialog" aria-label="'+esc(B.label||"")+'" aria-live="polite">'+
+function gdBeatHtml(B){var L=gdBeatLook();return'<div class="gdbeat bt-'+L+(B.kind?" bk-"+B.kind:"")+(motionOf("transition")!=="play"?"":" bt-in")+'" role="dialog" aria-label="'+esc(B.label||"")+'" aria-live="polite">'+
   '<small class="bt-eye">'+esc(B.eye||mascotName().toUpperCase())+'</small><p class="bt-line">'+gdBeatWords(B.said||"")+'</p><div class="bt-body"></div><div class="bt-foot"></div></div>'}
 function gdBeatDraw(B){var o=ph.querySelector(".gdbeat");if(o)o.remove();ph.insertAdjacentHTML("beforeend",gdBeatHtml(B));ph.classList.add("gd-beating");gdBeatPlace()}
 function gdBeatBody(h,foot){var b=ph.querySelector(".gdbeat .bt-body"),f=ph.querySelector(".gdbeat .bt-foot");if(b)b.innerHTML=h||"";if(f)f.innerHTML=foot||"";gdBeatPlace()}
@@ -622,7 +622,7 @@ function gdQuizShow(){var B=G.gd.bt;if(!B||B.kind!=="finale")return;gdBTClr(B,"w
   var c=ph.querySelector(".gdbeat");if(c)c.classList.add("bt-away");var m=ph.querySelector(".mascot");if(m)m.classList.remove("gd-onbeat");
   if(st){if(st.view&&ui.view!==st.view){goScreen(st.view);renderPhone(false)}
     /* the block found once the screen is drawn (a view just changed redraws), scrolled into view and ringed */
-    var tries=0;(function ring(){var e=stepEl(st);if(!e&&tries++<8){setTimeout(ring,60);return}if(!e)return;var y=e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-90;scr.scrollTo({top:Math.max(0,y),behavior:reduceMotion()?"auto":"smooth"});e.classList.add("gdshowme");setTimeout(function(){e.classList.remove("gdshowme")},4200)})()}
+    var tries=0;(function ring(){var e=stepEl(st);if(!e&&tries++<8){setTimeout(ring,60);return}if(!e)return;var y=e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-90;scr.scrollTo({top:Math.max(0,y),behavior:scrollBehavior()});e.classList.add("gdshowme");setTimeout(function(){e.classList.remove("gdshowme")},4200)})()}
   gdLog("event","Show me: the block of "+B.qs[B.k]);ph.insertAdjacentHTML("beforeend",'<button type="button" class="gdshowback bt-chip pri" data-gdbt="back">'+TXH("tour_back_quiz")+'</button>');
   gdBT(B,"stepT",function(){gdQuizBack()},4500)}
 function gdQuizBack(){var B=G.gd.bt;if(!B||!B.away)return;gdBTClr(B,"stepT");B.away=false;ph.querySelectorAll(".gdshowback").forEach(function(x){x.remove()});var c=ph.querySelector(".gdbeat");if(c)c.classList.remove("bt-away");gdBeatPlace();gdQuizNext()}
@@ -710,8 +710,8 @@ function gdWordNotNow(){var T=G.gd.tail,d=G.gd.ds;gdLog("event","Don't say it!: 
   var t=gdNotNow(D.guidance.items.dontsay);if(t)gdTailMsg(t,3200);else gdTailEnd()}
 /* the game's look at each moment: a catch, a false alarm, the aside, the quiet end */
 function gdWordLook(kind){var d=G.gd.ds,m=ph.querySelector(".mascot"),az=m&&m.getClientRects().length&&guideSetting("mascot")!==false;
-  if(kind==="caught"){G.gd.pipNew=true;gdTailDraw();haptic();if(az&&!reduceMotion()){azReact("r-flinch",520,"surprised");setTimeout(function(){if(G.gd.ds===d)azReact("r-blush",900,"big")},520)}return}
-  if(kind==="nope"){var it=D.guidance.items.dontsay;if(it.falseTaps!=="nope")return;if(az){if(!reduceMotion())azReact("r-shake",600,"serious");azBubble(TXT("tour_word_nope"),1000)}else gdTailMsg(TXT("tour_word_nope"),1000);return}
+  if(kind==="caught"){G.gd.pipNew=true;gdTailDraw();haptic();if(az&&motionOf("mascot")==="play"){azReact("r-flinch",520,"surprised");setTimeout(function(){if(G.gd.ds===d)azReact("r-blush",900,"big")},520)}return}
+  if(kind==="nope"){var it=D.guidance.items.dontsay;if(it.falseTaps!=="nope")return;if(az){if(motionOf("mascot")==="play")azReact("r-shake",600,"serious");azBubble(TXT("tour_word_nope"),1000)}else gdTailMsg(TXT("tour_word_nope"),1000);return}
   if(kind==="aside"){if(az)azBubble(TXT("tour_word_caughtme"),1300);return}
   if(kind==="quiet"){gdTailMsg(TXT("tour_word_later"),2600)}}
 /* the result, at the seam after the span: the lines by the score, and the first missed slip played back with its word lit */
@@ -760,7 +760,7 @@ function gdFind(B){var it=B.item,fd=D.tour.tourFind,p=gdFindPoint();if(!fd||!p){
   goScreen("card",{stop:"closed"});renderPhone(false);if(ui.dockH!=="mini"&&ui.dockH!=="compact"){ui.dockH="mini";renderGuide()}
   var F=G.gd.find={B:B,p:p,clock:0,tick:performance.now(),movedAt:performance.now(),hinted:false,state:"seek"};gdFindRing();gdLog("event","Find it on the wall: "+L(p.name));
   gdBeatSay(B.said);F.iv=setInterval(function(){gdFindLoop(F)},120)}
-function gdFindRing(){var r=ph.querySelector(".gdseek");if(!r){r=document.createElement("div");r.className="gdseek"+(reduceMotion()?" still":"");r.setAttribute("aria-hidden","true");r.innerHTML="<i></i>";ph.appendChild(r)}
+function gdFindRing(){var r=ph.querySelector(".gdseek");if(!r){r=document.createElement("div");r.className="gdseek"+(motionOf("cue")!=="play"?" still":"");r.setAttribute("aria-hidden","true");r.innerHTML="<i></i>";ph.appendChild(r)}
   var c=gdFindC(),R=gdFindR();r.style.left=(c.x-R)+"px";r.style.top=(c.y-R)+"px";r.style.width=r.style.height=2*R+"px"}
 function gdFindXY(p){var s=poiScreen(p);return{x:s.x,y:s.y}}
 function gdFindIn(p){var s=gdFindXY(p),c=gdFindC();return Math.hypot(s.x-c.x,s.y-c.y)<=gdFindR()}
@@ -776,14 +776,14 @@ function gdFindDir(p){var s=gdFindXY(p),c=gdFindC(),dx=s.x-c.x,dy=s.y-c.y;return
 function gdFindHint(F){var dir=gdFindDir(F.p);F.dir=dir;var B=F.B;gdLog("event","Find it on the wall: the hint (“"+TXT("tour_find_"+dir)+"”)");if(G.gd.bt===B)gdBeatSay(TXT("tour_find_"+dir))}
 /* the point's glint; a point off the screen: at the screen's edge on its side, an arrow towards it (the phone is not moved for the visitor) */
 function gdFindSpot(p){var s=gdFindXY(p),W=ph.offsetWidth,H=ph.offsetHeight,c={x:Math.min(Math.max(s.x,40),W-40),y:Math.min(Math.max(s.y,110),H-300)};c.edge=Math.hypot(c.x-s.x,c.y-s.y)>4?gdFindDir(p):"";return c}
-function gdFindGlint(p){var g=ph.querySelector(".gdfound");if(!g){g=document.createElement("div");g.setAttribute("aria-hidden","true");ph.appendChild(g)}var s=gdFindSpot(p);g.className="gdfound"+(reduceMotion()?" still":"")+(s.edge?" edge e-"+s.edge:"");g.style.left=(s.x-34)+"px";g.style.top=(s.y-34)+"px";return s}
+function gdFindGlint(p){var g=ph.querySelector(".gdfound");if(!g){g=document.createElement("div");g.setAttribute("aria-hidden","true");ph.appendChild(g)}var s=gdFindSpot(p);g.className="gdfound"+(motionOf("feedback")!=="play"?" still":"")+(s.edge?" edge e-"+s.edge:"");g.style.left=(s.x-34)+"px";g.style.top=(s.y-34)+"px";return s}
 function gdFindFound(F){F.state="found";var B=F.B;haptic();gdFindGlint(F.p);var r=ph.querySelector(".gdseek");if(r)r.classList.add("got");azReact("r-jump",900,"big");gdLog("event","Find it on the wall: found (settled in the ring 1.2 s, after "+(F.clock/1000).toFixed(1)+" s)");
   gdBeatBody("","");gdBeatSay(TXT("tour_find_found"),function(){gdBT(B,"stepT",function(){gdFindBack(F,"found","acted")},900)})}
 function gdFindGiveUp(F,why){if(F.state!=="seek")return;F.state="shown";var B=F.B,m=ph.querySelector(".mascot");gdBTClr(B,"notNowT");gdBeatBody("","");var s=gdFindGlint(F.p);
   if(m&&guideSetting("mascot")!==false){m.classList.remove("gd-onbeat");m.classList.add("gd-findto");var mw=m.offsetWidth||56,mh=m.offsetHeight||64,W=ph.offsetWidth,cx=s.x-30;if(cx-mw/2<8)cx=s.x+30;var lx=Math.min(Math.max(cx-mw/2,8),W-8-mw);m.style.right=Math.round(W-lx-mw)+"px";m.style.top=Math.round(s.y-mh-14)+"px"}
   /* round 15 (inside the phone): at the left edge Azu stood 18 px past it (its centre 30 px left of a spot held 40 px in); it takes the spot's other side there, and is kept 8 px inside. Unity: the same clamp on the walk's end */
   gdLog("event","Find it on the wall: I give up ("+why+"): the mascot shows it");var t=nameIn(TXT(s.edge?"tour_find_edge_"+s.edge:"tour_find_show"),"{thing}",B.thing||"");
-  setTimeout(function(){if(G.gd.find!==F)return;gdBeatSay(t,function(){gdBT(B,"stepT",function(){gdFindBack(F,"shown ("+why+")",why==="I give up"?"dismissed":"ignored")},1100)})},reduceMotion()?0:900)}
+  setTimeout(function(){if(G.gd.find!==F)return;gdBeatSay(t,function(){gdBT(B,"stepT",function(){gdFindBack(F,"shown ("+why+")",why==="I give up"?"dismissed":"ignored")},1100)})},motionOf("feedback")!=="play"?0:900)}
 function gdFindLost(F){F.state="lost";var B=F.B;gdLog("event","Find it on the wall: the wall is lost (a system state wins): it ends");gdBeatBody("","");gdBeatSay(TXT("tour_find_lost"),function(){gdFindBack(F,"the wall was lost","")})}
 function gdFindEnd(F){clearInterval(F.iv);if(G.gd.find===F)G.gd.find=null;ph.querySelectorAll(".gdseek,.gdfound").forEach(function(x){x.remove()});var m=ph.querySelector(".mascot");if(m){m.classList.remove("gd-findto");m.style.right=""}}
 /* back to the card: the sheet up, the tour goes on */

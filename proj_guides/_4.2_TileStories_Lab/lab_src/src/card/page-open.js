@@ -6,7 +6,7 @@
    quick fade in over its first quarter; 460 ms, cubic-bezier(.2,.8,.2,1)), the card staying still under it. Back (the page's ‹, its
    Previous / Next to the card) plays the closing: the card where the visitor left it (its scroll kept, the old behaviour went back to
    the top) and the page shrinking into the same preview, fading as it lands (380 ms); a preview no longer on the screen: the page
-   shrinks a little and fades. Reduce Motion: a crossfade (200 ms), no zoom. PO.log keeps each one's rectangles for the checks.
+   shrinks a little and fades. Reduce Motion (services/motion.js, "transition"): a crossfade of the fade's duration (0.2 s), no zoom; Cuts: at once. PO.log keeps each one's rectangles for the checks.
    Unity: the page's root VisualElement (or a RectTransform) tweened from the preview's worldBound (translate and scale, DOTween,
    the same curve), the card's ScrollView kept under it; the same tap's handler opens it, the back button's closes it. */
 var PO={rec:null,last:null,log:[]};
@@ -24,14 +24,15 @@ function poPreview(view){var b=D.poi.card.filter(function(x){return x.kind===(vi
 function poClone(){var c=scr.cloneNode(true);c.removeAttribute("id");c.classList.add("po-ghost");c.querySelectorAll("[id]").forEach(function(x){x.removeAttribute("id")});c.setAttribute("aria-hidden","true");c.style.pointerEvents="none";return c}
 on("renderPhone.before",function(keep,cx){var r=PO.rec;if(!r||keep)return;var want=r.dir==="open"?r.to:"card";if(ui.view!==want&&!(want==="kpage"&&ui.view==="kpage"))return;
   PO.rec=null;cx.po={rec:r,ghost:poClone(),top:scr.scrollTop}});
-on("renderPhone.after",function(keep,cx){var o=cx.po;if(!o)return;var r=o.rec,g=o.ghost,an=!!scr.animate,still=!!reduceMotion();
+on("renderPhone.after",function(keep,cx){var o=cx.po;if(!o)return;var r=o.rec,g=o.ghost,an=!!scr.animate,mo=motionOf("transition"),still=mo!=="play";
   PO.anims&&PO.anims.forEach(function(a){try{a.finish()}catch(x){}});PO.anims=[];ph.querySelectorAll(".po-ghost").forEach(function(x){x.remove()});
   var F={l:scr.offsetLeft,t:scr.offsetTop,w:scr.offsetWidth,h:scr.offsetHeight},ent={dir:r.dir,at:performance.now(),ref:r.ref,full:[F.l,F.t,F.w,F.h].map(Math.round)};PO.log.push(ent);
   if(r.dir==="open"){PO.last={view:ui.view,ref:r.ref,top:r.top,rel:r.rel};
     scr.parentNode.insertBefore(g,scr);g.scrollTop=o.top;var R=r.from;ent.from=[R.l,R.t,R.w,R.h].map(Math.round);
     if(!an){g.remove();return}
     var done=function(){g.remove()};
-    if(still||!R||R.w<40){var a0=scr.animate([{opacity:0},{opacity:1}],{duration:200,easing:"ease-out"});a0.onfinish=done;PO.anims.push(a0);ent.fade=true;return}
+    if(mo==="cut"){done();ent.cut=true;return}
+    if(still||!R||R.w<40){var a0=scr.animate([{opacity:0},{opacity:1}],{duration:motionMs("fade"),easing:motionEase("out-cubic")});a0.onfinish=done;PO.anims.push(a0);ent.fade=true;return}
     var s=R.w/F.w,x=R.l-F.l,y=R.t-F.t,clipB=Math.max(0,F.h-R.h/s),rad=(14/s).toFixed(1);
     scr.style.transformOrigin="0 0";
     var a=scr.animate([{transform:"translate("+x+"px,"+y+"px) scale("+s+")",clipPath:"inset(0px 0px "+clipB.toFixed(1)+"px 0px round "+rad+"px)",opacity:0},
@@ -44,7 +45,8 @@ on("renderPhone.after",function(keep,cx){var o=cx.po;if(!o)return;var r=o.rec,g=
   if(!an){g.remove();return}
   var it=r.ref&&scr.querySelector('[data-ref="'+r.ref+'"]'),T=it?poRect(it):null;ent.to=T?[T.l,T.t,T.w,T.h].map(Math.round):null;
   var end=function(){g.remove()};
-  if(still){var b0=g.animate([{opacity:1},{opacity:0}],{duration:200,easing:"ease-in",fill:"forwards"});b0.onfinish=end;PO.anims.push(b0);ent.fade=true;return}
+  if(mo==="cut"){end();ent.cut=true;return}
+  if(still){var b0=g.animate([{opacity:1},{opacity:0}],{duration:motionMs("fade"),easing:motionEase("out-cubic"),fill:"forwards"});b0.onfinish=end;PO.anims.push(b0);ent.fade=true;return}
   var k,fr;g.style.transformOrigin="0 0";
   if(T&&T.seen&&T.w>40){k=T.w/F.w;fr=[{transform:"translate(0px,0px) scale(1)",clipPath:"inset(0px 0px 0px 0px round 0px)",opacity:1},
       {opacity:1,offset:.6},{transform:"translate("+(T.l-F.l)+"px,"+(T.t-F.t)+"px) scale("+k+")",clipPath:"inset(0px 0px "+Math.max(0,F.h-T.h/k).toFixed(1)+"px 0px round "+(14/k).toFixed(1)+"px)",opacity:0}]}

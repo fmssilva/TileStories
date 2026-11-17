@@ -6,13 +6,13 @@
    contrast composed in linear light. Every row is one Undo step; its demo shows the part it changes.
    Unity: the POI Editor's App tab; a knob a list of the ThemeAsset's ThemeKnobOptions, the wall's pick a config.json field. */
 var APP_OPT_LABEL={premium:"Premium",playful:"Playful",heritage:"Heritage",azulejo:"Azulejo",terracotta:"Terracotta",garden:"Garden",cobalt:"Cobalt",
-  sharp:"Sharp",soft:"Soft",round:"Round",comfortable:"Comfortable",compact:"Compact",blur:"Blurred camera",solid:"Solid tint",follow:"Follow the phone",reduced:"Reduced"};
+  sharp:"Sharp",soft:"Soft",round:"Round",comfortable:"Comfortable",compact:"Compact",blur:"Blurred camera",solid:"Solid tint",follow:"Follow the phone",calm:"Calm",reduced:"Reduced"};
 var APP_KNOB_HELP={
   look:"The app's look, every screen together. Premium: the theme as Unity has it. Playful: rounder type (Fredoka titles), text one step larger, a fine outline and hard shadows, its own warm colours, and it picks the Cobalt accent, Round corners and Solid glass. More looks come as options of the same list.",
   roundness:"The corners of blocks, pictures, buttons and sheets: three radius sets (Sharp 4 / 8 / 12 / 16, Soft 6 / 12 / 20 / 30, Round 8 / 16 / 24 / 32).",
   density:"Inner paddings and gaps. Compact moves each space one step down; the touch targets stay 48 pt.",
   glass:"The surface of the buttons and panels over the camera. Blurred camera: a light tint over the camera blurred behind it. Solid tint: a stronger tint with no blur (cheaper on older phones).",
-  motion:"Follow the phone: the visitor's Reduce Motion decides. Reduced: every visitor gets whole, still parts (no reveals, no parallax, no loops)."};
+  motion:"Follow the phone: the visitor's Reduce Motion decides. Calm: no loop the visitor did not start (a picture's slow zoom and pan, the pulses, the floating pins, the mascot's idle, a video's loop, a 3D model's spin); the transitions stay. Reduced: nothing travels for any visitor (no reveals, no parallax, no loops; a transition fades or cuts, the row below)."};
 /* the developer-only free colours: the table's own values a developer may try (the mode the phone shows), with the ground each is read on */
 /* [token, label, the other colour of its pair, the bar, true when the token is the ground] */
 var APP_FREE=[["--ts-ink","Ink (body text)","--ts-sheet-open",7],["--ts-ink-2","Secondary ink","--ts-sheet-open",7],["--ts-sheet-open","The card's ground","--ts-ink",7,true],
@@ -83,11 +83,17 @@ function edApp(){var h=note("The app's look: the theme Unity holds (Theme.defaul
     row("Default mode",pseg("D.wall.theme.mode",["light","follow","dark"],["Light","Follow the phone","Dark"]),"The mode a visitor sees until they pick one in Settings (their pick wins on their phone). Light by default: the app is used outdoors, in sunlight first. Follow the phone: the phone's own light or dark appearance.")+
     appAccentRow()+appKnobRow("look","Look"),1);
   h+=fo("ap:depth",'<span class="acct">Depth and motion</span> <span class="sub">· corners, spacing, glass, motion</span>',["new","NEW"],
-    appKnobRow("roundness","Roundness")+appKnobRow("density","Density")+appKnobRow("glass","Glass")+appKnobRow("motion","Motion level"),1);
+    appKnobRow("roundness","Roundness")+appKnobRow("density","Density")+appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appMotionRows(),1);
   h+=fo("ap:set",'<span class="acct">Settings</span> <span class="sub">· what the visitor may change: the language, the guide\'s voice, speed, captions, music, the mascot</span>',["new","NEW"],appSettingsRows,1);
   h+=fo("ap:free",'<span class="acct">Free colours</span> <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
   return h}
 
+/* ----- Under Reduce Motion (services/motion.js, merge plan call 13): what a transition does for a visitor with Reduce Motion (the
+   visitor's, the phone's, or the level Reduced). Fades: a 0.2 s dissolve (the default: Apple's guidance swaps slides and zooms for
+   dissolves); Cuts: at once (Unity's About.uss and CardPagerView today). The theme's duration tokens follow it ----- */
+function appMotionRows(){var m=motionNow();
+  return row("Under Reduce Motion, a transition",pseg("D.app.motion.reduced",["fade","cut"],["Fades","Cuts"]),"What a page opening, a carousel's turn, the dock's morph and an entrance do when Reduce Motion is on (the visitor's, the phone's, or Motion level Reduced). Fades: a 0.2 s dissolve, nothing travels (the default). Cuts: at once, no dissolve. A loop stops and a scroll jumps either way.")+
+    note("Now on the phone: "+esc(APP_OPT_LABEL[motionLevelOf(m)])+(m.why?" ("+esc(m.why)+")":"")+". The profile bar's Motion and the preview bar's Phone motion preview the visitor's and the phone's.")}
 /* ----- Settings (W's App › Settings and You; merge plan §5 calls 4 and 12): which choices the visitor's Settings offers. The visitor's
    own picks are P (P.profile.lang, P.guide), never D; a choice not offered keeps the author's (Guide › Voice and guide). P4 adds W's other
    Settings sections to this foldout ----- */
@@ -113,8 +119,8 @@ ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.datase
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-tsreset]");if(!t)return;e.stopPropagation();e.preventDefault();var sc=appFreeScope();if(!sc.opt)return;
   sc.set.colours=(sc.set.colours||[]).filter(function(x){return x.name!==t.dataset.tsreset});applyTokens();renderAll(true)});
 
-/* a pick: the table's classes swap at once (configChanged, core/theme.js); the motion level Reduced makes every visitor's motion still
-   (reduceMotion(), core/profile.js: resolved, never stored) */
+/* a pick: the table's classes swap at once (configChanged, core/theme.js); the motion level Calm stops the loops, Reduced makes every
+   visitor's motion still (services/motion.js: resolved, never stored) */
 
 /* each row's demo: the part it changes */
 rowDemos({
@@ -124,7 +130,8 @@ rowDemos({
   "D.wall.theme.roundness":{block:"Story",wait:0},
   "D.wall.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list"},
   "D.wall.theme.glass":{wall:true,wait:0,ring:".xp-open"},
-  "D.wall.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .sstart|"+secSel("stories")}});
+  "D.wall.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .sstart|"+secSel("stories")},
+  "D.app.motion.reduced":{stop:"half",wait:0,act:function(){setProfile("motion","reduced");renderAll(true);var g=scr.querySelector('[data-go="story"]');if(g)g.click()},ring:".hero|.gsec"}});
 /* an audience's row: the phone previews that audience (P.profile, the profile bar shows it); a time's row: Settings, at that time. The
    self-test's phone is an Explorer, so another audience's look, time and options are behaviour there: their demo shows them */
 rowDemos(function(key){var m=/^D\.app\.audiences\.(\w+)\./.exec(key);if(m)return{stop:"half",wait:0,act:function(){P.profile.audience=m[1];P.profile.time="";emit("profileChanged","audience")},ring:".hero|.gsec"};

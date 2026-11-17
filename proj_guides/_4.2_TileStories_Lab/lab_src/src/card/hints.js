@@ -30,7 +30,7 @@ function hintStrip(st){st.animate([{transform:"none"},{transform:"translateX(-40
 function hintTerm(tm){tm.classList.remove("hintglow");void tm.offsetWidth;tm.classList.add("hintglow");setTimeout(function(){tm.classList.remove("hintglow")},2100);return 2200}
 function cueLabel(){ui.locFolded=false;ui.locShown=0;var lb=locLabel();if(lb){lb.classList.remove("fold");locFit()}return Infinity}
 /* a cue starts (guidance/service.js): its look on its element; null when the element is not there; a moving cue under Reduce Motion plays nothing */
-function cueStart(c){var it=c.item,el=cueEl(it.about);if(!el)return null;if(it.reduce==="skip"&&reduceMotion())return 0;
+function cueStart(c){var it=c.item,el=cueEl(it.about);if(!el)return null;if(it.reduce==="skip"&&motionOf("cue")!=="play")return 0;
   return it.about==="grab"?cueNudge():it.about==="locate"?cueLabel():it.about==="navbar"?hintNavbar(el):it.about==="ba"?hintSweep(el):it.about==="strip"?hintStrip(el):it.about==="term"?hintTerm(el):null}
 /* a cue ends: the Locate label folds into its pin (seen, or its card gone); the other looks end by themselves */
 function cueStop(c){if(c.item.about==="locate"){var lb=locLabel();if(lb)lb.classList.add("fold")}}

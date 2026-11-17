@@ -1,8 +1,12 @@
-"""The theme's ratchet (merge P1b.1, THEME_MAP.md): what is not on the theme's tokens yet, counted per file, and the counts only go down.
+"""The theme's ratchet (merge P1b.1, THEME_MAP.md; durations and curves: merge P2.3b): what is not on the theme's tokens yet, counted per file, and the counts only go down.
   colours     colour literals (#hex, rgb(), rgba(), hsl()) outside core/theme.js: the dock, the beats, the skins, the chips, the always-dark
               surfaces keep their values until P3 ports them onto the tokens
   small_type  phone font sizes under 13 px (the 13 pt floor, .clinerules/30-ui-content.md; _4.1.7 §2): a size a round touches comes
               from the type tokens (--ts-size-*) and never under 13
+  durations   duration literals (0.3s, 200ms, an animate()'s duration:200) outside the theme's duration tokens (--ts-duration*, the
+              motion service's motionMs): P3 moves them onto the tokens (LANG_MOTION_MAP.md §2.3)
+  curves      easing curves written by hand (cubic-bezier(), an animate()'s easing:"...") outside the theme's easings (--ts-ease*, the
+              motion service's motionEase): P3 moves them onto the tokens
 The Editor (src/editor/: its skin is the Lab's, never themed) is left out. tools/theme_ratchet.json holds each file's counts: a count
 going up, or a new file with any, fails the build; a lower count asks for the json to be lowered (python tools/theme_ratchet.py --lower).
 python tools/theme_ratchet.py [--lower]   (build.py runs it after the structure check and the Unity lint)"""
@@ -16,6 +20,10 @@ SKIP_FILES = ('core/theme.js',)
 COLOUR = re.compile(r'(?<![&\w])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\b(?:rgba?|hsla?)\(')
 # a font size in px: font-size:Npx (or calc(Npx*var(--ts-text-step,1)), the text step over a size not on a token yet), or the size
 # of a font: shorthand (its first px)
+# a duration literal: a number with ms or s (not inside a word, a colour or a variable name), or an animate() option's duration:N
+DURATION = re.compile(r'(?<![\w.#$-])(?:\d+\.?\d*|\.\d+)m?s\b|\bduration\s*:\s*\d')
+# an easing curve written by hand: cubic-bezier(), or an animate() option's easing:"..."
+CURVE = re.compile(r'''cubic-bezier\(|\beasing\s*:\s*["']''')
 SIZE = re.compile(r'font-size:\s*(?:calc\()?([0-9.]+)px|font:[^;{}"\'<>]*?\b([0-9.]+)px')
 
 
@@ -34,9 +42,14 @@ def count():
             s = io.open(os.path.join(root, f), encoding='utf-8').read()
             c = len(COLOUR.findall(s))
             t = sum(1 for m in SIZE.finditer(s) if float(m.group(1) or m.group(2)) < 13)
-            if c or t:
-                out[rel] = {'colours': c, 'small_type': t}
+            d = len(DURATION.findall(s))
+            e = len(CURVE.findall(s))
+            if c or t or d or e:
+                out[rel] = {'colours': c, 'small_type': t, 'durations': d, 'curves': e}
     return out
+
+
+KINDS = ('colours', 'small_type', 'durations', 'curves')
 
 
 def main():
@@ -47,7 +60,7 @@ def main():
         base = now
     up, down = [], []
     for f, c in now.items():
-        for k in ('colours', 'small_type'):
+        for k in KINDS:
             was = base.get(f, {}).get(k, 0)
             if c[k] > was:
                 up.append('%s %s %d (allowed %d)' % (f, k, c[k], was))
@@ -56,9 +69,10 @@ def main():
     for f, c in base.items():
         if f not in now:
             down.append('%s gone (was %s)' % (f, c))
-    tot = lambda d, k: sum(v[k] for v in d.values())
-    print('%s   theme ratchet: %d colour literals and %d phone sizes under 13 px in %d files (allowed %d / %d); %d increases, %d counts to lower%s' % (
-        'FAIL' if up else 'ok', tot(now, 'colours'), tot(now, 'small_type'), len(now), tot(base, 'colours'), tot(base, 'small_type'), len(up), len(down),
+    tot = lambda d, k: sum(v.get(k, 0) for v in d.values())
+    print('%s   theme ratchet: %d colour literals, %d phone sizes under 13 px, %d duration literals and %d easing curves in %d files (allowed %d / %d / %d / %d); %d increases, %d counts to lower%s' % (
+        'FAIL' if up else 'ok', tot(now, 'colours'), tot(now, 'small_type'), tot(now, 'durations'), tot(now, 'curves'), len(now), tot(base, 'colours'), tot(base, 'small_type'),
+        tot(base, 'durations'), tot(base, 'curves'), len(up), len(down),
         ' (python tools/theme_ratchet.py --lower)' if down else ''))
     for u in up:
         print('  up: ' + u)

@@ -20,8 +20,6 @@ var LANGPICK=[["en","English",["en-GB","en-US","en-IE","en-AU"]],["pt","PortuguÃ
    opensIn   the first open: "phone" (the phone's language when the wall has it) | "fallback"
    near      a phone in the same language but another region (pt-BR, the wall pt-PT): "use" | "fallback" */
 D.wall.langs={list:[{code:"en",name:"English",locale:"en-GB"},{code:"pt",name:"PortuguÃªs (Portugal)",locale:"pt-PT"}],fallback:"en",opensIn:"phone",near:"use"};
-/* Lab-only: the preview bar's stand-in for the phone's language (null = this computer's own) */
-LAB.phone={lang:null};
 
 // A language's locales, its default first (from the Add list; a code it lacks is its own locale)
 function langLocales(code){var r=LANGPICK.filter(function(x){return x[0]===code})[0];return r?r[2].slice():[String(code||"")]}

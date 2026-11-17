@@ -37,8 +37,8 @@
 @keyframes tlprevc{from{transform:translateY(23px);opacity:.95}to{transform:none;opacity:.42}}
 .tl-lines.tl-fade .tl-now{animation:tlfade .3s ease-out}
 @keyframes tlfade{from{opacity:0}}
-.reduce .gtele,.reduce .tl-glow,.reduce .tl-dot{animation:none!important}
-.reduce .gtele.tl-out{transition:none}
+.ts-motion-reduced .gtele,.ts-motion-reduced .tl-glow,.ts-motion-reduced .tl-dot,.ts-motion-calm .tl-glow,.ts-motion-calm .tl-dot{animation:none!important}
+.ts-motion-reduced .gtele.tl-out{transition:none}
 /* the one highlighter's colours in the strip */
 .gtele .hl-box{--hlc:var(--tlacc);--hla:.26;--hlln:var(--tlacc);--hlt:.14;--hlun:var(--tlun);--hlink:var(--tlink)}
 /* the bubble anchored to the mascot's head (Where the words go during a tour = The bubble): placed each frame, its tail at the head */

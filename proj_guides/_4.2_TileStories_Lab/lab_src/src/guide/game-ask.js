@@ -211,7 +211,7 @@ on("goTo.answer",function(ref){var A=G.ga;if(!A.on)return;var c=corpus().filter(
 function gaShow(){var A=G.ga,w=A.where;if(!A.on||!w)return;gaCancelBack();A.away={view:ui.view,top:scr.scrollTop,stop:ui.stop};var bt=ph.querySelector(".gdbeat");if(bt)bt.classList.add("bt-away");
   A.lowering=true;try{G.askOpen=false;G.typing=false;if(G.on){ui.dockH="mini";renderGuide()}}finally{A.lowering=false}
   if(ui.view!==w.view){goScreen(w.view);renderPhone(false)}var tries=0;(function ring(){var e=scr.querySelector('[data-ref="'+w.ref+'"]');if(!e&&tries++<8){setTimeout(ring,60);return}if(!e)return;
-    var y=e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-90;scr.scrollTo({top:Math.max(0,y),behavior:reduceMotion()?"auto":"smooth"});e.classList.add("gdshowme");setTimeout(function(){e.classList.remove("gdshowme")},4200)})();
+    var y=e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-90;scr.scrollTo({top:Math.max(0,y),behavior:scrollBehavior()});e.classList.add("gdshowme");setTimeout(function(){e.classList.remove("gdshowme")},4200)})();
   if(typeof gdLog==="function")gdLog("event","Ask during a game: Show me “"+w.title+"”, the game still paused");gaDraw()}
 function gaShowBack(quiet){var A=G.ga,a=A.away;if(!a)return;A.away=null;ph.querySelectorAll(".ga-showback").forEach(function(x){x.remove()});var bt=ph.querySelector(".gdbeat");if(bt)bt.classList.remove("bt-away");
   if(ui.view!==a.view||ui.stop!==a.stop){goScreen(a.view,{stop:a.stop});renderPhone(false)}scr.scrollTop=a.top;requestAnimationFrame(function(){scr.scrollTop=a.top});if(typeof gdBeatPlace==="function")gdBeatPlace()}
@@ -264,7 +264,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   if(k==="back"||k==="try"){gaBack(k==="try"?"I'll try":"Back to the game");return}if(k==="tell"){gaTell();return}if(k==="show"){gaShow();return}},true);
 /* Show me with nothing paused (the card's quiz not started): Ask closes and the card goes to the block, ringed */
 function gaShowIdle(w){if(ui.view!==w.view){goScreen(w.view);renderPhone(false)}var e=scr.querySelector('[data-ref="'+w.ref+'"]');if(!e)return;var y=e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-90;
-  scr.scrollTo({top:Math.max(0,y),behavior:reduceMotion()?"auto":"smooth"});e.classList.add("gdshowme");setTimeout(function(){e.classList.remove("gdshowme")},4200)}
+  scr.scrollTo({top:Math.max(0,y),behavior:scrollBehavior()});e.classList.add("gdshowme");setTimeout(function(){e.classList.remove("gdshowme")},4200)}
 
 /* ----- the model's context: the game on screen, its question and its rule ----- */
 function gaRule(){var g=gaGuarded();if(!g||!g.q)return"";var ans=g.kind==="guess"?String(g.n):g.opts[g.ok]||"";

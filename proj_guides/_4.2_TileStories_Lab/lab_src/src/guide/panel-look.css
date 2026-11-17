@@ -8,7 +8,7 @@
 #ph .gdock.lk-ink.sk-light::before,#ph .gdock.lk-ink.sk-aurora::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
   background:var(--skglows);background-size:170% 170%;background-position:0% 0%,100% 0%,50% 100%;animation:skdrift 26s ease-in-out infinite alternate}
 @keyframes skdrift{to{background-position:35% 25%,65% 35%,45% 65%}}
-#ph.reduce .gdock::before{animation:none}
+#ph.ts-motion-reduced .gdock.lk-ink::before,#ph.ts-motion-calm .gdock.lk-ink::before{animation:none}
 /* ----- Light glass: frosted white glass, pastel light, a fine bright rim, a soft inner light at the foot ----- */
 #ph .gdock.lk-ink.sk-light{--ink:#1B1E2E;--ink2:#3F4560;--faded:#4E5570;--tpun:#4E5570;--acc:#5B5BD6;--onacc:#FFFFFF;--acctx:#4646C2;--hl:#5B5BD6;--hltx:#FFFFFF;
   --trk:rgba(27,30,46,.14);--chip:rgba(255,255,255,.78);--line:rgba(27,30,46,.14);--field:rgba(255,255,255,.74);--fieldedge:rgba(27,30,46,.1);--grab:rgba(27,30,46,.24);--surfsolid:#F6F7FC;

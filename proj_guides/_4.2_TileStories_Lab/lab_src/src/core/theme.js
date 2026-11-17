@@ -32,7 +32,7 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-icon-stroke",value:1.5,proposed:true}],
   durations:[
     {name:"--ts-duration",value:"0.22s"},{name:"--ts-duration-fast",value:"0.12s",proposed:true},{name:"--ts-duration-slow",value:"0.36s",proposed:true},
-    {name:"--ts-duration-slower",value:"0.5s",proposed:true}],
+    {name:"--ts-duration-slower",value:"0.5s",proposed:true},{name:"--ts-duration-fade",value:"0.2s",proposed:true}],
   easings:[
     {name:"--ts-ease",value:"ease-out-cubic"},{name:"--ts-ease-emphasis",value:"ease-out-back",proposed:true}]},
  modes:[{key:"light",tokens:{
@@ -274,11 +274,20 @@ D.theme={key:"default",defaultMode:"light",
   {knob:"motion",option:"follow",proposed:true,note:"the phone's Reduce Motion decides",
    shared:{},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  {knob:"motion",option:"reduced",proposed:true,note:"still for every visitor",
+  {knob:"motion",option:"calm",proposed:true,note:"no loop the visitor did not start (a picture's slow zoom, the pulses, the mascot's idle, a video's loop); the transitions stay",
+   shared:{},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  /* Reduced: nothing travels; a transition becomes a 0.2 s dissolve (every duration the fade's, merge plan call 15 C13); its cut set is
+     Under Reduce Motion = Cuts (D.app.motion.reduced, services/motion.js writes it over this option's rule) */
+  {knob:"motion",option:"reduced",proposed:true,note:"still for every visitor: transitions fade (or cut)",
    shared:{
      durations:[
+       {name:"--ts-duration",value:"0.2s"},{name:"--ts-duration-fast",value:"0.2s"},{name:"--ts-duration-slow",value:"0.2s"},
+       {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"}]},
+   cut:{
+     durations:[
        {name:"--ts-duration",value:"0s"},{name:"--ts-duration-fast",value:"0s"},{name:"--ts-duration-slow",value:"0s"},
-       {name:"--ts-duration-slower",value:"0s"}]},
+       {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]}],
  type:{"displayFont": "fraunces_semibold", "displayWeight": 600, "bodyFont": "atkinson_next_regular", "bodyMediumFont": "atkinson_next_medium", "bodyBoldFont": "atkinson_next_bold"}};
 /* the wall's picks (WallConfigData, guess): the Default Mode (light: sunlight first, rule D1; follow = the phone's appearance) and
@@ -294,7 +303,7 @@ var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraun
 var THEME_KNOBS=["look","accent","roundness","density","glass","motion"];
 var THEME_KINDS=["colours","lengths","numbers","durations","easings"];
 /* UI Toolkit's easing keywords as CSS curves (USS has a closed list; the Lab draws the same curve) */
-var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
+var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic":"cubic-bezier(.65,0,.35,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
 
 // The options of one knob, in the table's order
 function themeOptions(knob){return D.theme.knobs.filter(function(o){return o.knob===knob})}
@@ -304,8 +313,9 @@ function themeOption(knob,option){return themeOptions(knob).filter(function(o){r
 function themePicks(){return profileNow().picks}
 // The mode the phone shows (Unity's ThemeModeRule.Shown; core/profile.js): the visitor's pick, the wall's Default Mode, the theme's own
 function themeMode(){return profileNow().mode}
-// The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step
-function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+r.picks[k]}).join("")+" ts-text-"+r.text}
+// The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step. The
+// motion's class is the resolved level (services/motion.js: the knob's pick, the visitor's Reduced, the phone's), never the pick alone
+function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+" ts-text-"+r.text}
 var THEME_CLASS=/^ts-(app|theme|mode|look|accent|roundness|density|glass|motion|text)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
@@ -327,6 +337,8 @@ function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
   css+=themeFontRule(root,D.theme.type);
   THEME_KNOBS.forEach(function(k){themeOptions(k).forEach(function(o){var s=root+".ts-"+k+"-"+o.option;css+=themeRule(s,o.shared);
     (o.modes||[]).forEach(function(m){css+=themeRule(s+".ts-mode-"+m.key,m.tokens)});if(o.type)css+=themeFontRule(s,o.type)})});
+  /* the services' rules over the knobs' (services/motion.js: Under Reduce Motion = Cuts) */
+  css=pipe("theme.rules",css,root);
   css+=themeTextRules(root);
   var st=document.getElementById("ts-theme");if(!st){st=document.createElement("style");st.id="ts-theme";document.head.appendChild(st)}
   if(st.textContent!==css)st.textContent=css}

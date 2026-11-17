@@ -13,6 +13,9 @@
 //   widgets  - an Editor widget built outside src/editor/kit.js (the one kit: THEME_MAP.md §4): a string literal holding a control
 //              (<select, <textarea, an <input, a <details foldout) or the kit's own markup (class="row", class="seg", class="badge",
 //              class="prop", data-help=); a visitor's own field on the phone (the Ask box, the music's volume) carries data-visitor
+//   reduceClass - the old Reduce Motion class: a .reduce selector (a style, or a selector string in a module), a "reduce" class set or
+//              read (classList), or the @media (prefers-reduced-motion) bypass in a style. The resolved motion is the theme's class
+//              ts-motion-<follow|calm|reduced> and a module asks motionOf(kind): LANG_MOTION_MAP.md §3.2
 // and one rule: no module or style is named after a version (v3.js, v8b.css...), so the layers cannot come back.
 // structure_baseline.json holds the allowed counts: a count may only go down (all are 0).
 const fs = require('fs'), path = require('path');
@@ -76,6 +79,18 @@ const WIDGET = /<select\b|<textarea\b|<details\b|class="(row|seg|badge|prop)[\s"
   if (txt !== null && WIDGET.test(txt) && owner(n.start) !== 'src/editor/kit.js') widgets.push(owner(n.start) + ': ' + txt.slice(0, 60));
   for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
 })(ast);
+// the old Reduce Motion class and the media-rule bypass: in the styles, in a module's strings, and in a classList call
+const reduceClass = [], OLD_REDUCE = /(?<![\w-])\.reduce(?![\w-])/g;
+STYLES.forEach(f => { const css = fs.readFileSync(path.join(D, f), 'utf8'); (css.match(OLD_REDUCE) || []).forEach(() => reduceClass.push(f + ': .reduce'));
+  (css.match(/@media[^{]*prefers-reduced-motion/g) || []).forEach(() => reduceClass.push(f + ': @media (prefers-reduced-motion)')) });
+(function walk(n) {
+  if (!n || typeof n.type !== 'string') return;
+  const txt = n.type === 'Literal' && typeof n.value === 'string' ? n.value : n.type === 'TemplateElement' ? n.value.cooked : null;
+  if (txt !== null && OLD_REDUCE.test(txt)) reduceClass.push(owner(n.start) + ': ' + txt.slice(0, 60)); OLD_REDUCE.lastIndex = 0;
+  if (n.type === 'CallExpression' && n.callee.type === 'MemberExpression' && n.callee.object.type === 'MemberExpression' && !n.callee.object.computed && n.callee.object.property.name === 'classList' &&
+    n.arguments.some(a => a.type === 'Literal' && a.value === 'reduce')) reduceClass.push(owner(n.start) + ': classList "reduce"');
+  for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
+})(ast);
 // the router's state written outside src/screen/ (any assignment or ++/--, at any depth)
 (function walk(n) {
   if (!n || typeof n.type !== 'string') return;
@@ -94,12 +109,13 @@ const now = {
   langCompares: langCompares.length,
   screenWrites: screenWrites.length,
   widgets: widgets.length,
+  reduceClass: reduceClass.length,
 };
 if (process.argv.includes('--write-baseline')) { fs.writeFileSync(BASE, JSON.stringify(now, null, 1) + '\n'); console.log('baseline written', JSON.stringify(now)); process.exit(0) }
-const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, langRefs: 0, langCompares: 0, screenWrites: 0, widgets: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
+const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, langRefs: 0, langCompares: 0, screenWrites: 0, widgets: 0, reduceClass: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
 let bad = 0;
 console.log((versioned.length ? 'FAIL ' : 'ok   ') + 'named after a version: ' + (versioned.join(' ') || 'none')); if (versioned.length) bad++;
-const NAME = { sRefs: 'references to S.', langRefs: 'references to P.lang', langCompares: 'language compared to a literal', screenWrites: 'screen writes outside the router', widgets: 'Editor widgets outside the kit' };
+const NAME = { sRefs: 'references to S.', langRefs: 'references to P.lang', langCompares: 'language compared to a literal', screenWrites: 'screen writes outside the router', widgets: 'Editor widgets outside the kit', reduceClass: 'the old .reduce class' };
 for (const k in now) { const up = now[k] > base[k]; if (up) bad++; console.log((up ? 'FAIL ' : 'ok   ') + (NAME[k] || k).padEnd(11) + ' ' + now[k] + ' (allowed ' + base[k] + ')') }
 if (process.argv.includes('--list')) {
   list(f => f.def.length + f.wrap.length + f.replace.length > 1).forEach(n => console.log('  ' + n + ': def[' + fn[n].def + '] wrap[' + fn[n].wrap + '] replace[' + fn[n].replace + ']'));
@@ -109,6 +125,7 @@ if (process.argv.includes('--list')) {
   widgets.forEach(w => console.log('  widget outside the kit: ' + w));
   [...new Set(langRefs)].forEach(m => console.log('  P.lang referenced in ' + m + ' (' + langRefs.filter(x => x === m).length + ')'));
   langCompares.forEach(c => console.log('  a language compared to a literal: ' + c));
+  reduceClass.forEach(c => console.log('  the old Reduce Motion class: ' + c));
 }
-if (bad) console.log('The structure got worse: a wrapper, a re-assignment, a second declaration, a default set twice, a reference to the old root S or to P.lang, a language compared to a literal, a screen write outside the router or an Editor widget outside editor/kit.js was added, or a file is named after a version. See PROTOTYPE_STRUCTURE.md, "Rules", and STATE_MAP.md.');
+if (bad) console.log('The structure got worse: a wrapper, a re-assignment, a second declaration, a default set twice, a reference to the old root S or to P.lang, a language compared to a literal, a screen write outside the router, an Editor widget outside editor/kit.js or the old .reduce class was added, or a file is named after a version. See PROTOTYPE_STRUCTURE.md, "Rules", and STATE_MAP.md.');
 process.exit(bad ? 1 : 0);

@@ -17,4 +17,4 @@ header .lede,header nav.steps{display:none}header h1{font-size:calc(26px*var(--t
 /* guidance round 16b: a hero drawn as a crop of the wall (heroPaint, hero.js): its motion drifts around the crop, 12 px each way, never off it */
 .hero.hcrop.hm-panzoom,.hero.hcrop.hm-pan,.hero.hcrop.teasing{animation-name:herocrop}.hero.hcrop.hm-zoom{animation:none}
 @keyframes herocrop{from{background-position:var(--hx0) var(--hy)}to{background-position:var(--hx1) var(--hy)}}
-.reduce .hero.hcrop{animation:none}
+.ts-motion-reduced .hero.hcrop,.ts-motion-calm .hero.hcrop{animation:none}

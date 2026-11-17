@@ -5,7 +5,8 @@
      look      auto (the audience's look) | premium | playful
      mode      phone | light | dark                  (phone = the wall's Default Mode, then the theme's)
      text      phone | s | m | l | xl                (phone = the phone's own size: the Lab previews it as m)
-     motion    phone | reduced                       (the phone's Reduce Motion, or still)
+     motion    phone | reduced                       (the phone's Reduce Motion, or still; services/motion.js resolves it with the
+                                                     wall's level follow | calm | reduced: reduceMotionFor)
      lang      "" (no pick: the wall's Opens in decides) | a wall language's code   (services/language.js resolves it: langNow)
      asked     the visitor answered Who's exploring (or skipped it)
    D.app: the author's definitions (config.json app settings, guess: AudienceSettings, TimeSettings): D.app.audiences.<a> picks
@@ -46,20 +47,21 @@ function profileResolve(prof,app,wall,env){var r={},A,look;
   /* the knobs: the wall's option, the audience's named option over it, the look's own picks over both */
   r.picks={};["accent","roundness","density","glass","motion"].forEach(function(k){var lp=env.looks[look].picks||{};r.picks[k]=lp[k]||A[k]||wall[k]});r.picks.look=look;
   r.text=prof.text==="phone"||!TEXT_STEPS[prof.text]?"m":prof.text;r.step=TEXT_STEPS[r.text];
-  r.reduce=r.picks.motion==="reduced"||prof.motion==="reduced"||(prof.motion==="phone"&&!!env.phoneReduce);
+  /* the motion: the rule's home is the motion service (reduceMotionFor): {reduce, calm, why} */
+  r.motion=reduceMotionFor(prof.motion,r.picks.motion,!!env.phoneReduce);
   return r}
-// The environment the browser gives the resolver: the theme's looks and modes, the phone's appearance and Reduce Motion
+// The environment the browser gives the resolver: the theme's looks and modes, the phone's appearance and Reduce Motion (the preview
+// bar's stand-in first, LAB.phone.reduce: null = this computer's own)
 function profileEnv(){var looks={};themeOptions("look").forEach(function(o){looks[o.option]={picks:o.picks||{}}});var W=typeof window!=="undefined"?window:{};
   var mm=function(q){return!!(W.matchMedia&&W.matchMedia(q).matches)};
-  return{looks:looks,modes:D.theme.modes.map(function(m){return m.key}),themeMode:D.theme.defaultMode,phoneMode:mm("(prefers-color-scheme: dark)")?"dark":"light",phoneReduce:mm("(prefers-reduced-motion: reduce)")}}
+  return{looks:looks,modes:D.theme.modes.map(function(m){return m.key}),themeMode:D.theme.defaultMode,phoneMode:mm("(prefers-color-scheme: dark)")?"dark":"light",phoneReduce:LAB.phone&&LAB.phone.reduce!=null?!!LAB.phone.reduce:mm("(prefers-reduced-motion: reduce)")}}
 // The profile the phone shows now (cheap: about 6 ms for 1000 calls, measured in the page)
 function profileNow(){return profileResolve(P.profile,D.app,D.wall.theme,profileEnv())}
-// The audience now, its definition, the time now, its definition, and Reduce Motion as resolved
+// The audience now, its definition, the time now, its definition (Reduce Motion as resolved: services/motion.js, motionNow)
 function audienceNow(){return profileNow().audience}
 function audienceDef(){return D.app.audiences[audienceNow()]}
 function timeNow(){return profileNow().time}
 function timeDef(){return D.app.times[timeNow()]}
-function reduceMotion(){return profileNow().reduce}
 // The mascot's liveliness: the audience's named pick, else the guide's own (Guide › the mascot)
 function guideLife(){return audienceDef().mascotLife||D.guide.life}
 // One visitor choice (the bar, Settings, Who's exploring): written to P.profile, then one profileChanged

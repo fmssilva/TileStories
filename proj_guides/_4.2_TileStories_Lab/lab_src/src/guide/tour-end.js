@@ -61,7 +61,7 @@ function teShowTop(el,hero){if(hero)return 0;var R=teRegion(),r=tePR(el),s=tePR(
   return Math.max(0,Math.min(scr.scrollHeight-scr.clientHeight,Math.round(y0-(want-s.t))))}
 function teShowcaseGo(){var sc=teShowcase(G.te.poi),el=teShowEl(sc);G.te.sc=sc;if(!el)return;var hero=el.classList.contains("hero"),top=teShowTop(el,hero);G.te.scTop=top;G.te.userScroll=false;
   /* one smooth scroll to the final place (computed after the panel, its foot padding and Azu's bubble are laid out): no correction */
-  scr.scrollTo({top:top,behavior:reduceMotion()?"auto":"smooth"})}
+  scr.scrollTo({top:top,behavior:scrollBehavior()})}
 ["wheel","touchmove","pointerdown"].forEach(function(ev){scr.addEventListener(ev,function(){G.te.userScroll=true},{passive:true})});
 /* ----- 2. Azu asks: a line of After the tour, picked by the point, the next one at each end there (never the same twice in a row) ----- */
 function teAfterLine(poi,lang,k){var cap=+teCfg().atIntroCap||20,ls=atIntroLines("after",lang).filter(function(x){return x.max<=cap});if(!ls.length)return null;
@@ -146,7 +146,7 @@ function teDraw(){var want=teShown()?G.te.open:null,pn=ph.querySelector(".tepane
   if(want!=="open"){if(pn)pn.remove();ph.querySelectorAll(".teazu,.tebub").forEach(function(x){x.remove()})}if(want!=="min"&&pl)pl.remove();
   if(!want){teInvDraw();if(G.te.pad){G.te.pad=false;scr.style.paddingBottom="";if(typeof fabLayer==="function")fabLayer()}return}
   var anim=G.te.anim;G.te.anim=false;
-  if(want==="open"){var h=tePanelHtml(G.te.poi),k=langNow().lang+"|"+themeMode()+"|"+reduceMotion()+"|"+h;if(!pn||pn._k!==k){var typed=pn&&pn.querySelector("#teq")?pn.querySelector("#teq").value:"";if(pn)pn.remove();pn=document.createElement("section");pn.className="tepanel"+(anim?" te-in":"");
+  if(want==="open"){var h=tePanelHtml(G.te.poi),k=langNow().lang+"|"+themeMode()+"|"+motionLevelOf(motionNow())+"|"+h;if(!pn||pn._k!==k){var typed=pn&&pn.querySelector("#teq")?pn.querySelector("#teq").value:"";if(pn)pn.remove();pn=document.createElement("section");pn.className="tepanel"+(anim?" te-in":"");
       pn.setAttribute("role","region");pn.setAttribute("aria-label",TXT("te_title"));pn.innerHTML=h;pn._k=k;ph.appendChild(pn);if(typed){var i=pn.querySelector("#teq");if(i)i.value=typed}}
     var az=ph.querySelector(".teazu");if(guideSetting("mascot")!==false){if(!az){az=document.createElement("div");az.className="teazu"+(anim?" te-in":"");az.setAttribute("aria-hidden","true");az.innerHTML=mascotStill();ph.appendChild(az)}}else if(az)az.remove();
     var bb=ph.querySelector(".tebub");if(G.te.line){if(!bb||bb._t!==G.te.line.text){if(bb)bb.remove();bb=document.createElement("div");bb.className="tebub"+(guideSetting("mascot")===false?" plain":"");bb.setAttribute("role","status");bb.setAttribute("aria-live","polite");
@@ -183,7 +183,7 @@ function teOpenPaused(){var poi=svPoi(),of=svOffer(poi);if(!of)return;G.te.mode=
 on("tourEnd.answer",function(st){if(!teCfg().teOn)return;var poi=svPoi(),dk=G.te.demoKey;G.te.demoKey=null;
   G.te.steps=(D.tour.guideSteps||[]).slice();G.te.poi=poi;G.te.len=tourMinutes(poi);G.te.quiz=teQuizNow(poi);G.te.k=(G.te.ends[poi]=(G.te.ends[poi]||0)+1)-1;
   stopTour();G.te.mode="end";G.te.pof=null;G.te.offer=true;G.te.open=teCfg().teStart==="min"?"min":"open";G.te.anim=true;teDraw();teAzuAsk();teShowcaseGo();
-  if(dk)setTimeout(function(){ringPart(dk,teRingSel(dk))},reduceMotion()?60:320);return true});
+  if(dk)setTimeout(function(){ringPart(dk,teRingSel(dk))},motionOf("scroll to")!=="play"?60:320);return true});
 /* another tour closes it (and the offer: a new tour has its own end); Ask Azu's full view closes it and keeps the offer; leaving the point ends both */
 on("startTour.before",function(){if(G.te.askMode)teAskDrop();G.te.open=false;G.te.offer=false;G.te.inv=null;teBubFade();teDraw()});
 on("point.opened",function(){G.te.open=false;G.te.offer=false;teDraw()});
@@ -223,7 +223,7 @@ function teAsk(q){q=String(q||"").trim();if(!q)return;teAskEnter();ask(q)}
 function teMic(){teAskEnter();if(typeof listen==="function")listen(false)}
 /* Play the quiz: it closes the panel (a game), the card's quiz whole above the ✦, its first answer focused */
 function tePlayQuiz(){var b=teQuizLeft(G.te.poi);teClose(false);if(!b)return;var el=scr.querySelector('[data-ref="b:'+b.id+'"]');if(!el)return;
-  scr.scrollTo({top:teShowTop(el,false),behavior:reduceMotion()?"auto":"smooth"});el.classList.remove("pfocus");void el.offsetWidth;el.classList.add("pfocus");setTimeout(function(){el.classList.remove("pfocus")},2400);
+  scr.scrollTo({top:teShowTop(el,false),behavior:scrollBehavior()});el.classList.remove("pfocus");void el.offsetWidth;el.classList.add("pfocus");setTimeout(function(){el.classList.remove("pfocus")},2400);
   var a=el.querySelector(".kq button");if(a)a.focus({preventScroll:true})}
 /* ----- Explore nearby: the panel minimal, the card down, the wall flies to the point (Reduced motion: at once); a point with a card opens it
    at Half with its invitation (the guidance's words for A tour of {point}); one without, Ask about the view about it. Unity: the card lowers,
@@ -233,7 +233,7 @@ function teFlyTarget(p){var wl=teWall(),z=Math.max(ui.camZoom,1.35),W=ph.offsetW
   return{x:dw>W?cl((W/2-p.u*dw)/(W-dw)):ui.camX,y:dh>H?cl((H*TE_FLY_Y-p.v*dh)/(H-dh)):ui.camY,z:z}}
 function teFly(p,done){var a={x:ui.camX,y:ui.camY,z:ui.camZoom},b=teFlyTarget(p),tok=G.te.flyTok=(G.te.flyTok||0)+1;emit("phone.moved");
   var put=function(e){ui.camX=a.x+(b.x-a.x)*e;ui.camY=a.y+(b.y-a.y)*e;ui.camZoom=a.z+(b.z-a.z)*e;camPaint();camLayer()};
-  if(reduceMotion()){put(1);done();return}var t0=performance.now();(function f(){if(G.te.flyTok!==tok)return;var u=Math.min(1,(performance.now()-t0)/TE_FLY_MS),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;put(e);if(u<1)requestAnimationFrame(f);else{emit("phone.moved");done()}})()}
+  if(motionOf("travel")!=="play"){put(1);done();return}var t0=performance.now();(function f(){if(G.te.flyTok!==tok)return;var u=Math.min(1,(performance.now()-t0)/TE_FLY_MS),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;put(e);if(u<1)requestAnimationFrame(f);else{emit("phone.moved");done()}})()}
 function teNearGo(id){var p=byId(teWall().pois||[],id);if(!p)return;teSet("min");G.te.inv=null;goScreen("card",{stop:"closed"});setOverlay("ask",false);setOverlay("menu",false);if(LAB.wall!=="ribeira"){LAB.wall="ribeira";G.cam.lit=[];G.cam.route=[]}renderPhone(false);G.te.flying=id;
   teFly(p,function(){G.te.flying=null;if(POINTS[id]){pointOpen(id);goScreen("card",{stop:"half"});renderPhone(false);emit("card.opened","What next? › Explore nearby");teInvite(id)}
     else{setOverlay("ask",true);renderPhone(true);emit("view.opened","What next? › Explore nearby");camAsk("","what");camLight([id])}})}

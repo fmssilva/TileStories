@@ -10,8 +10,8 @@ row: "the language and motion services") builds from it. "(guess)" marks a judge
 `src/<path>:<line>` at `86fae77`; W's are `W js/<file>:<line>`.
 
 **Status:** the language half is built (merge P2.3a: §3.1, §4's language and Settings rows, §5 item 1; `P.lang` is gone, the
-visitor's language is `P.profile.lang`); §1 and §2 below are the audit at `86fae77`. The motion half (§3.2, §4's motion rows, §5 item 2)
-is P2.3b.
+visitor's language is `P.profile.lang`); the motion half is built too (merge P2.3b: §3.2, §4's motion rows, §5 item 2: `services/motion.js`,
+test10r, test10s; `.reduce` is gone). §1 and §2 below are the audit at `86fae77`.
 
 ## 0 · Summary
 - **The language is one field with no service.** `P.lang` (`core/state.js:92`, `"en"`) appears 108 times in 35 files. The
@@ -133,6 +133,10 @@ the phone asking) should do; **Wall: Reduced** = the author's level for everyone
 "same". The families are the motion service's (§3.2, `motionOf(family)`); the Unity column names the existing rule that does the
 same.
 
+**Built (P2.3b):** every path below asks `motionOf(<its kind>)` and does what the Reduced column says (a transition's fade is Under
+Reduce Motion's, Fades or Cuts); the five parts with no rule have theirs, and so do two the audit missed (the open row's nudging arrow,
+the dock's light shapes, whose rule lost to their own selector); Calm stops every ambient loop (the mascot's idle included).
+
 | Path | Owner | Family | Today | Reduced (and Wall: Reduced, the same) | Unity rule |
 |---|---|---|---|---|---|
 | A block's entrance (Rise, Slide In, Pop, Tilt In, Wipe, by words, by letters) | `card/motion.js`, `card/sections.js:30` (`rv`), `D.blocks.motions` (`core/state.js:20-37`) | entrance | no class, so it is there at once; the `.mv` media rule (`core/base.css:206`, `:297`) | **appear:** shown at once, or a short fade (decision 7) | `ElementMotionRule.Reduced.Still`, `Enters` |
@@ -251,7 +255,7 @@ D.app.settings.language = true           // the visitor may change the language 
 - the writers → `setProfile("lang")` (Settings, the bar, Hello's chip, the Card tab's preview row: decision 8) and `withLang()` (the
   Lab's tools); Forget clears it with the profile.
 
-### 3.2 · The motion service
+### 3.2 · The motion service (done, P2.3b: `services/motion.js`, test10r, test10s)
 **No new `D` / `P` field for the switch:** `P.profile.motion` (phone / reduced) and `D.wall.theme.motion` (the knob) stay
 (THEME_MAP §3). New:
 ```
@@ -271,11 +275,13 @@ loop the visitor did not start (Unity's `reduce_motion` today), the rest moves.
 **The API:**
 - **Reading:** `reduceMotion()` (kept, its 95 callers unchanged), `motionCalm()`, `motionNow()` (`{reduce, calm, why}`, for the
   Editor's notes and the tests).
-- **The families:** `motionOf(family)` → `"full"`, `"fade"`, `"cut"`, `"jump"`, `"off"`, `"still"` or `"as the item says"`, from
-  one table (§2.2's column), the families: `entrance`, `transition`, `scroll effect`, `ambient loop`, `travel`, `scroll to`, `follow
-  the voice`, `follow the finger`, `hand`, `cue`, `feedback`, `progress`, `mascot`, `3D`, `video`. A module asks
-  `motionOf("ambient loop")==="off"` instead of deciding by itself; under Calm only `ambient loop`, `video` and `3D`'s auto-spin turn
-  off.
+- **The kinds:** `motionOf(kind)` → `"play"`, `"fade"`, `"cut"`, `"still"` or `"off"`, from one table (`MOTION_KINDS`, §2.2's column;
+  a jump is a cut; a cue the item marks Skip is skipped when its kind does not play), the kinds: `entrance`, `transition`, `travel`,
+  `scroll to`, `scroll effect`, `ambient loop`, `video`, `3D auto-spin`, `follow the voice`, `follow the finger`, `hand`, `cue`,
+  `feedback`, `progress`, `mascot` (P4.0's effect resolver reads the same names, merge plan call 18). A module asks
+  `motionOf("ambient loop")!=="play"` instead of deciding by itself; under Calm only `ambient loop`, `video` and `3D auto-spin` stop (the
+  mascot's idle is its ambient loop: it stops, the mascot still talks and walks); under Reduced `entrance`, `transition`, `travel` and
+  `feedback` take Under Reduce Motion's fade or cut. An unknown kind is an error.
 - **Scrolling:** `scrollBehavior()` → `"auto"` / `"smooth"` (the 10 ternaries).
 - **Values:** `motionMs(name)` (`"fast"`, `"base"`, `"slow"`, `"slower"`, `"fade"`: the duration tokens, as ms) and
   `motionEase(name)` (Unity's `EasingMode` names → a CSS curve: `out-cubic`, `in-out-cubic`, `out-back`, `linear`; `easeCss` goes,
@@ -337,20 +343,20 @@ In the kit's widgets (`editor/kit.js`). **Done** = exists at `86fae77`.
 **App tab › Depth and motion** (`editor/app-tab.js:85-86`):
 | Row | Widget | Root | Default | Demo ▸ | State |
 |---|---|---|---|---|---|
-| Motion level | `seg`: Follow the phone / Calm / Reduced | `D.wall.theme.motion` | Follow the phone | the card's stories section (exists) | done; **Calm new** |
-| Under Reduce Motion, a transition | `seg`: Fades / Cuts | `D.app.motion.reduced` | Fades | ▸ a page opening under Reduced | new |
+| Motion level | `seg`: Follow the phone / Calm / Reduced | `D.wall.theme.motion` | Follow the phone | the card's stories section (exists) | done (Calm included) |
+| Under Reduce Motion, a transition | `seg`: Fades / Cuts | `D.app.motion.reduced` | Fades | ▸ a page opening under Reduced | done (with "Now on the phone": the level and its why) |
 | Motion style per audience | `seg` standard / expressive in App › Profiles | `D.app.audiences.<a>.motionStyle` | as THEME_MAP §3 | -- | P3 |
 
 **The visitor's Settings** (`phone/settings.js`): Language (`:18`, shown with 2 or more languages and when the App tab offers it)
 and Motion (`:25`: The phone's / Reduced) write `P.profile` through `setProfile`; Forget clears both (the language today survives
 it). Both have `data-visitor`.
 
-**The profile bar** (`editor/kit.js:105-113`): Language and Motion (done); Language moves to `P.profile.lang`. Its Motion tip shows
-`motionNow().why`.
+**The profile bar** (`editor/kit.js`): Language and Motion (done); Language is `P.profile.lang`. Its Motion group shows the level now
+and its why (`motionNow()`: "Still · the phone"), in its tip too (done).
 
 **The preview bar (LAB):** two new stand-ins for the phone, so the "phone" options can be previewed on any computer:
 - **Phone language (done):** This computer's / en-GB / pt-PT / pt-BR / fr-FR (`LAB.phone.lang`, a button a tap the next);
-- **Phone Reduce Motion:** This computer's / Off / On (`LAB.phone.reduce`).
+- **Phone Reduce Motion (done):** This computer's / moving / Reduce Motion (`LAB.phone.reduce`: null / false / true).
 `profileEnv()` reads them before `matchMedia` and `navigator.language`. They are developer-only and say so.
 
 **Rows that go (done: removed):** the Card tab's Preview language (`editor/card-tab.js:17`, `:86`): it writes the visitor's language, the same as
@@ -373,7 +379,9 @@ After P2.1 + P2.2 (the voice service), and beside VOICE_MAP §5.3 (the voice's E
      and the list on `fmtNum` / `fmtList`; the phone's `lang` attribute.
    - `opensIn` and `near` read; the preview bar's phone language.
    - STATE_MAP (`P.lang` row), PROTOTYPE_STRUCTURE (the language rule: no `lang==="pt"`, plan §2), README.
-2. **The motion service** (about 8 JS files, 1 new, plus 24 CSS files renamed).
+2. **The motion service. Done (P2.3b):** `services/motion.js` (one new file), 33 modules on `motionOf` / `scrollBehavior`, 24 CSS files renamed
+   (73 selectors), the structure check counts `.reduce` and the media rule (0), the theme's ratchet counts 274 duration literals and
+   74 curves (only down); tests test10r, test10s.
    - `services/motion.js`: `reduceMotionFor` (out of `profileResolve`), Calm, `motionOf`, `scrollBehavior`, `motionMs`,
      `motionEase` (`easeCss` goes).
    - One class `ts-motion-<resolved>` on every marked root (`core/theme.js`'s `themeClasses`, `phone/shell.js:19`); `.reduce` →

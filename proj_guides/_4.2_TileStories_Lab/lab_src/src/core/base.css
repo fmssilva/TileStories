@@ -178,7 +178,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .floatpin{display:inline-block;animation:bob 2.6s ease-in-out infinite} .floatpin svg{width:34px;height:45px;display:block}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .emrow{display:flex;align-items:center;gap:22px;margin-top:14px;flex-wrap:wrap}
-.reduce .shine,.reduce .pulse,.reduce .floatpin{animation:none}
+/* ambient loops: still under Reduced and Calm (services/motion.js "ambient loop") */
+.ts-motion-reduced .shine,.ts-motion-reduced .pulse,.ts-motion-reduced .floatpin,.ts-motion-calm .shine,.ts-motion-calm .pulse,.ts-motion-calm .floatpin{animation:none}
 
 /* effect demos */
 .fx{margin:8px 20px 4px;border:1px solid var(--ts-hair);border-radius:14px;overflow:hidden}
@@ -195,7 +196,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .toneband .w{position:absolute;left:14px;bottom:14px;color:#fff;font:600 calc(22px*var(--ts-text-step,1))/1.1 var(--ts-font-display);text-shadow:0 1px 1px rgba(0,0,0,.5),0 0 8px rgba(0,0,0,.35)}
 .drift{animation:drift linear infinite}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.reduce .drift{animation:none}
+.ts-motion-reduced .drift,.ts-motion-calm .drift{animation:none}
 
 /* motion states */
 .mv{transition:transform var(--dur,360ms) var(--ease,cubic-bezier(.2,.8,.2,1)) var(--delay,0ms),opacity var(--dur,360ms) ease var(--delay,0ms),clip-path var(--dur,360ms) var(--ease) var(--delay,0ms)}
@@ -203,7 +204,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .mv.pre.wipe{opacity:1;transform:none;clip-path:inset(0 100% 0 0)}
 .mv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
 .piece{display:inline-block;white-space:pre}
-.reduce .mv{transition:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+/* an entrance under Reduced ("entrance": fade or cut): no travel, a dissolve of the fade's duration (Cuts: 0 s, at once) */
+.ts-motion-reduced .mv{transition:opacity var(--ts-duration-fade) ease!important;transform:none!important;clip-path:none!important}
+/* tween: opacity (a feedback flash under Reduced: it dissolves, or dims twice, in the fade's duration; no travel) */
+@keyframes ts-fade-out{0%,60%{opacity:1}100%{opacity:0}}
+/* tween: opacity */
+@keyframes ts-blink{50%{opacity:.45}}
 
 /* ---------- POI Editor ---------- */
 .ed{background:var(--u-bg);border:1px solid #111;border-radius:8px;overflow:clip;color:var(--u-text);font:calc(12px*var(--ts-text-step,1))/1.35 system-ui,"Segoe UI",sans-serif;min-width:0}
@@ -294,4 +300,3 @@ select.u{background-image:linear-gradient(45deg,transparent 50%,#bbb 50%),linear
 .card2 td:first-child{font-weight:600;white-space:nowrap}
 .card2 ol{margin:0;padding-left:20px;font-size:calc(14px*var(--ts-text-step,1));line-height:1.55} .card2 ol li{margin:0 0 8px}
 .card2 p{font-size:calc(14px*var(--ts-text-step,1));margin:0 0 8px}
-@media (prefers-reduced-motion:reduce){.mv{transition:none!important;opacity:1!important;transform:none!important;clip-path:none!important}.shine,.pulse,.floatpin,.drift{animation:none}}

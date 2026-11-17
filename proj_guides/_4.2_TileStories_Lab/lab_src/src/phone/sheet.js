@@ -4,7 +4,7 @@ function stopTop(st){var ans=firstAnswer("stopTop.answer",st);if(ans!==undefined
 on("renderPhone.after",function(keep){var inWall=ui.view==="card";
   document.getElementById("camera").style.backgroundImage=inWall&&cameraOn()?"url("+IMG.g1+")":"none";
   var w=wallLayer();w.style.display=inWall&&cameraOn()?"":"none";
-  var top=inWall?stopTop(ui.stop):0;scr.style.top=top+"px";scr.style.borderRadius=inWall&&ui.stop!=="full"?"22px 22px 0 0":"";scr.style.transition="top .35s cubic-bezier(.2,.8,.2,1)";
+  var top=inWall?stopTop(ui.stop):0;scr.style.top=top+"px";scr.style.borderRadius=inWall&&ui.stop!=="full"?"22px 22px 0 0":"";scr.style.transition=motionOf("travel")==="play"?"top .35s cubic-bezier(.2,.8,.2,1)":"none";
   scr.style.overflowY=inWall&&ui.stop==="peek"?"hidden":"auto";
   var gb=document.getElementById("grab");if(!gb){gb=document.createElement("div");gb.id="grab";gb.className="grab";ph.appendChild(gb);initGrab(gb)}
   gb.style.display=inWall&&ui.stop!=="closed"&&!devLand()?"":"none";gb.style.top=(top+2)+"px";
@@ -22,7 +22,7 @@ ph.addEventListener("click",function(e){var t=e.target;
   var ac=t.closest("[data-accsec]");if(ac){var id=ac.dataset.accsec;ui.openSecs[id]=!ui.openSecs[id];feedback("tap");renderPhone(true);return}
   var nb=t.closest("#navbar span");if(nb&&ui.view==="card"){var idx=Array.prototype.indexOf.call(nb.parentNode.children,nb),vis=D.card.sections.filter(function(s){return s.shown&&D.poi.poiSec[s.id]!=="hide"}),sec=vis[idx];if(!sec)return;
     feedback("jump");ui.activeSec=sec.id;ui.openSecs[sec.id]=true;if(ui.stop!=="full"&&D.card.ctl.jump.opens==="full")sheetTo("full");else if(ui.stop==="peek")sheetTo("half");renderPhone(true);
-    var el=scr.querySelector('[data-ref="sec:'+sec.id+'"]');if(el)scr.scrollTo({top:el.offsetTop-60,behavior:D.card.ctl.jump.motion==="smooth"&&!reduceMotion()?"smooth":"auto"});return}
+    var el=scr.querySelector('[data-ref="sec:'+sec.id+'"]');if(el)scr.scrollTo({top:el.offsetTop-60,behavior:D.card.ctl.jump.motion==="smooth"?scrollBehavior():"auto"});return}
   if(t.closest(".locpin")||t.closest("[data-locate]")){feedback("locate");sheetTo("peek");renderPhone(false);var m=ph.querySelector('[data-marker="painting"]');if(m){m.classList.remove("found");void m.offsetWidth;m.classList.add("found")}return}
   var kq=t.closest(".kq button");if(kq)feedback(kq.dataset.ok?"right":"wrong");
   if(t.closest(".bprev"))feedback("tap")},true);
