@@ -19,83 +19,92 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P2.3b (the motion service, Calm, the .reduce rename), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.1 (the guide's palettes and B's variables onto --ts-*, the approved theme additions), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
-- Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md` and `LANG_MOTION_MAP.md` in full.
-- **This round's spec:**
-  - LANG_MOTION_MAP §2 (every path that moves: what each does today and what Reduced and Calm must do);
-  - LANG_MOTION_MAP §3.2 (the motion service);
-  - LANG_MOTION_MAP §4: the motion rows;
-  - LANG_MOTION_MAP §5: the motion items and the motion tests.
-- P2.3a is done (`e7a94bf`): `services/language.js`, `P.profile.lang`, the App tab's Settings, the voice rows. Its two motion leftovers are yours: `LAB.phone.reduce` and the preview bar's Phone Reduce Motion stand-in.
+- Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md`, `THEME_MAP.md` and `COMPONENT_MAP.md` in full, plus `DESIGN_REVIEW.md` I12 and its "one floating bar" list.
+- **This round's spec:** COMPONENT_MAP §5, the row "P3.1 · The guide's palettes onto `--ts-*`", and the THEME_MAP sections it points to.
+- P2 is done:
+  - P2.3a (`e7a94bf`): the language service;
+  - P2.3b (`73acbd7`): the motion service, Calm, Fades / Cuts, `.ts-motion-*`, and the ratchet now counting durations and curves.
 
 **Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5:
-- call 13: the motion decisions. Motion level gains **Calm** (no loop the visitor did not start; transitions stay). Under Reduce Motion a transition **fades** (0.2 s) by default; **Cuts** is the option (`D.app.motion.reduced`). Moving the duration literals and curves onto tokens stays in P3: this round only counts them in the ratchet;
-- call 15, item C13: Motion Reduced keeps a 0.2 s fade; all-zero durations belong to the Cuts option (today the knob sets every duration to 0 s);
-- call 18 (`research/EFFECTS_ORGANISATION.md` §1): the visitor gate only ever picks a quieter variant. Name the motion kinds so P4.0's effect resolver can read them (ambient loop, travel, cue, video, 3D auto-spin, scroll effect).
+- call 7: W's App design wins; B keeps only what W has no part for, redrawn on the tokens;
+- call 10: the warm layered dark and Playful's navy dark (DESIGN_REVIEW I12: B's dark sheets are still `#0F1012` / `#221D45`);
+- call 15, the theme gate: the approved additions and changes are this round's to build, as PROPOSED Unity changes the token test pins. They include:
+  - B1 (`--ts-touch-target`), B6 (`--ts-pill-radius` 24, `--ts-chip-radius` 16), B8 (`--ts-icon-stroke`);
+  - B16, B26, B27 / B28;
+  - **C10:** Glass Solid sets the blur to 0 and leaves the colour to the look, fixing Playful's glass that never shows;
+  - D1 (`--ts-chrome-disc` 36), D10 (one scrim, 0.7);
+  - F27 `--ts-picture-dim` (call 17).
+
+  Read call 15 and call 17 in full and take every theme-level item. Component-level items belong to P3.2-P3.4.
+- **call 19, the Editor index:** `lab_src/EDITOR_INDEX.md` (v1; a v2 is being audited now and may refine names, not this round's scope).
+  - Any Editor row you add or move must sit in a node of the index's tree: App › Design system for the theme.
+  - Follow its ownership rule: a theme value is a definition owned by the app or the look.
+  - If a row has no node, say so in your report; do not invent a place.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0.
-- No git writes: the Architect reviews and commits.
+- No git writes, including no `git stash`: the Architect reviews and commits.
 
-Domain spec, read ALL lines: `_4.2_Lab_Merge_Plan.md` (§1-3, §5), then the "P2" row of its table.
+Domain spec, read ALL lines: `_4.2_Lab_Merge_Plan.md` (§1-3, §5), then the "P3" row of its table.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5: one home per feature, extension points, every feature in the Editor, each row naming its demo.
+- `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
 - `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
-- `.clinerules/30-ui-content.md`: no hardcoded visible text.
+- `.clinerules/30-ui-content.md`.
 
-WORKER MODEL: Opus + effort High. Shared ground: everything that moves on the phone (the card, the sheet, the guide, the hints, the tour), the App tab's Depth and motion, the profile bar and the preview bar.
+WORKER MODEL: Opus + effort High. Shared ground: every colour the guide, the dock, the world chrome and the agent paint; the theme's tables; App › Design system.
 
-SUBAGENTS: read-only audits only (Sonnet), e.g. the list of `reduceMotion()` callers and of `.reduce` selectors.
+SUBAGENTS: read-only audits only (Sonnet), e.g. the list of every `--bt-*`, `--tl*`, `--sk*`, `--hl*` and dock palette use.
 
 TEST PLAN:
-- **No opening baseline:** P2.3a closed green on CORE, apart from a test9da timing flake that is also red on HEAD.
-- **Known pre-existing reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test9v (crash), test9w [today] and [pause]. They were red on HEAD before P2.3a; the next FULL tier will triage them. If your change touches what one of them checks, say so.
-- **The machine is yours alone:** the Architect runs no tests while you work.
+- **A FULL test run is on this machine at the start of your round,** on a worktree at port 8643.
+  - It holds the flag file `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\FULL_RUNNING`.
+  - **Do no browser test while that file exists:** plan and code first, and check the flag before each browser run.
+  - Node-only tests are fine.
+- **Known pre-existing reds, not yours unless you touch them:**
+  - test9i (4), test9l (3), test9p (1), test9q (2);
+  - test8h (expects 11 `s5states` words; there are 12 since P2.3a).
 - **Shared ground, so the round closes on CORE:**
   - first the self-test over every walk, with `bad=0`;
-  - then `node run_tests.js --core`.
-  - The new test files join the core set.
-- **Also rerun alone** every test file that reads `reduceMotion`, `.reduce` or the motion knob (grep them).
+  - then `node run_tests.js --core`;
+  - the new test files join the core set.
+- **Also rerun alone** every test file that reads a renamed variable or the guide's colours (grep them).
 - **Limits:** one test file at a time, 10 minutes each. A timing check that fails once is rerun alone before it is called red.
 
 WHAT (acceptance):
-1. **The motion service** (LANG_MOTION_MAP §3.2):
-   - the pure rule `reduceMotionFor(prof, level, phoneReduce)` returning `{reduce, calm, why}`, called by `profileResolve`;
-   - the readers `reduceMotion()` (kept), `motionCalm()`, `motionNow()`, and `motionOf(kind)`, which says what a motion kind does now (play, fade, cut, still, off);
-   - every one of the 95 callers that decides by itself what "reduced" means asks `motionOf(kind)` instead, as §2.2's table says per path;
-   - the 5 animated parts with no reduce rule get one;
-   - the `@media (prefers-reduced-motion)` bypass in `core/base.css` goes: the phone's setting reaches the page only through the profile (Phone).
-2. **Calm** (call 13): the level `calm` on `D.wall.theme.motion` and on the look's and the audience's knob. Under Calm, only ambient loops, video autoplay and 3D auto-spin stop; transitions stay.
-3. **The class:** the phone and every Editor preview carry `ts-motion-<resolved>` (`reduced`, `calm` or `follow`) from the resolved value. The 76 `.reduce` selectors become `.ts-motion-reduced`, with no alias. The structure check counts `.reduce` as a class: 0.
-4. **C13 and Cuts:** Reduced keeps a 0.2 s fade on transitions by default; `D.app.motion.reduced = "cut"` makes them instant. The theme's duration tokens follow that, instead of all going to 0 s.
-5. **The ratchet:** the build counts the duration literals (ms / s) and easing curves in anything the visitor sees, outside `core/theme`, and refuses an increase. It does not move them (P3 does).
-6. **The Editor rows of LANG_MOTION_MAP §4**, in the kit's widgets, each with its ▸ demo and one Undo step: Motion level with Calm; "Under Reduce Motion: Fade / Cuts"; the profile bar's motion pick; the preview bar's Phone Reduce Motion stand-in (`LAB.phone.reduce`), Lab only.
+1. **The guide's palettes onto theme roles, with no alias layer:**
+   - the dock's 8 palettes;
+   - `--bt-*`, `--tl*`, `--sk*`, `--hl*`;
+   - B's `--paper`, `--ink1/2`, `--accent2`, section colours and the dock's `--ink/--surf/--chip`;
+   - the guide's and the world chrome's colour literals.
+
+   Each one maps to a `--ts-*` role. A missing role becomes a PROPOSED addition listed in the Editor's "additions for the ThemeAsset", unless call 15 already approved it.
+2. **Call 10's darks on every B surface** (I12).
+3. **The approved call 15 / 17 theme items built,** with C10 fixed. The token test pins every PROPOSED value.
+4. **`_4.1.7` becomes v1,** as COMPONENT_MAP says.
+5. **The colour ratchet goes down by the guide's share** (COMPONENT_MAP estimates about 800 literals). The structure check and the theme ratchet record the new, lower counts.
 
 LOOK:
-- Capture the phone under Follow, Calm and Reduced (Fade and Cuts): the card opening, the sheet moving, a hint, the guide's dock, the tour's step.
-- Capture the Editor rows.
-- Judge each as a designer. Under Reduced nothing travels; under Calm nothing loops on its own; Follow looks as before. Fix what is broken; list for P3 what only needs design.
+- Capture the profile matrix for the guide, the dock, a tour step and the card's dark sheet: Premium and Playful × light and dark (the reach of `--ts-*`).
+- Judge each as a designer against W's App design (the frozen World Lab and `design_review/theme_proposals.html`). Fix what is broken; list for P3.2-P3.4 what belongs to components.
 
-TESTS (real input, each with `MUTATE=1`), as LANG_MOTION_MAP §5 lists for motion:
-- the Node test of `reduceMotionFor` and `motionOf`;
-- the motion levels by real clicks, checking computed styles and running animations;
-- the Phone stand-in with the visitor's pick on Phone;
-- the Editor rows reach the phone, and Undo returns them.
+TESTS (real input, each with `MUTATE=1`):
+- the token test (every approved value pinned);
+- a reach test of the guide's part: switching look and mode changes every guide colour through the tokens, and no guide part keeps its own value;
+- C10: Playful's glass shows under Glass Solid.
 
-DOCS:
-- PROTOTYPE_STRUCTURE: the motion rule (ask `motionOf`, never decide "reduced" yourself), the new count, the module rows;
-- README;
-- STATE_MAP (`D.wall.theme.motion` calm, `D.app.motion`, `LAB.phone.reduce`);
-- LANG_MOTION_MAP: mark each row done.
+DOCS: PROTOTYPE_STRUCTURE, README, STATE_MAP, THEME_MAP, COMPONENT_MAP (mark P3.1 done), and the plan tracker.
 
 OUT OF SCOPE:
-- moving duration literals and curves onto tokens, components and colours (P3);
-- W's screens, Wall Life and the marker effects (P4);
-- the effect resolver (P4.0).
+- the component registry (P3.2);
+- the card's chrome (P3.3);
+- the dock as a composite (P3.4);
+- moving duration literals (the ratchet only goes down where you touch them);
+- W's screens (P4).
 
 Stop when CORE is green, the reruns are green, the new tests and their mutations pass, the captures are judged and the docs are updated.
 
