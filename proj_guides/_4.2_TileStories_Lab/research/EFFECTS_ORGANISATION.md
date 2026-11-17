@@ -172,3 +172,32 @@ TileStories already does this in 8 places, each built differently: Unity's `Effe
   A panel holds no panel. A gallery or a then-and-now is a component, not an asset. One component has two presentations, In a card and On the wall.
 - **The Experiences tab** (the eighth) holds routes and games.
 - **The Media Library is per wall for now,** with the folder as each element's home: `<wall>/media/_wall/`, `pois/<poi>/`, `zones/<zone>/`. "Add" copies the chosen file there. The home does not limit where an element is used. An App library comes only with several walls.
+
+## 8 · The mock v2's 24 open points: all recommendations accepted (2026-11-17)
+1. Hunt targets and lines are zones, in point or line shape. A route's path is drawn from its stops.
+2. A new cue, **Button**: an on-screen button toggles, for example, Today's map.
+3. One cue per media. Each gesture cue declares its framework fallback (a draggable lens, a tap).
+4. Intensity applies on the wall only. In cards and pages, Calm and Reduce Motion pick the variant, and an AR-only control hides below its device tier.
+5. A wall may have several planes, each with its photo pose in the wall record.
+6. The georeference is stored per wall. It is derived when the Immersal map is already geo-aligned.
+7. App-level media counts against every wall's budget. A showcase wins by:
+   1. the route's order;
+   2. then the visitor's gesture;
+   3. then the most recent.
+8. Media listens for Tour step; a stop owns only its page. The Guide line cue references a Guide line id.
+9. A wall look derives one level from a framework look.
+10. Every visitor-facing word is translated in Languages & Terms.
+11. A panel belongs to one page; reusing one means duplicating it.
+12. The button sheet uses the In a card presentation. A link stores its own look, and it counts against the budget while it is open.
+13. Image-tour stops belong to their component.
+14. A route's page-only media has its home in `media/routes/<route>/`.
+15. Versions are a list inside one element. Old versions stay as Retired.
+16. Only approved elements ship. A component left incomplete is hidden.
+17. Effects with no file (glint, particles, window light) are components too, for uniformity.
+18. "Move to App" moves shared elements to an App Library when a second wall arrives.
+
+**Still open, for the Editor index (`lab_src/EDITOR_INDEX.md`):**
+- where panels and templates live versus the Card tab;
+- looks versus templates;
+- whether "Kinds reference" belongs in the Editor;
+- how elements and components are grouped.
