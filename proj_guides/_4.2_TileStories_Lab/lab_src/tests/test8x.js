@@ -12,7 +12,7 @@ const CAP = process.env.CAP || require('os').tmpdir();  // a picture of each mod
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   // round 7: a change to an Editor row shows its demo on the phone; this test picks models in the Editor mid-scene, so it keeps the phone as it set it
-  await R('LAB.rowDemo=false;D.guide.azuStyle="light";D.guide.voice="device";D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;sampleFn=null;ui.view="card";ui.stop="half";renderAll(false)');
+  await R('LAB.rowDemo=false;D.guide.azuStyle="light";D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;sampleFn=null;ui.view="card";ui.stop="half";renderAll(false)');
   await R('ui.tab="guide";ui.op["gt:tools"]=true;renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\').open=true;var b=ed.querySelector(\'[data-set="@D.guide.azuStyle"]\');for(var d=b&&b.closest("details");d;d=d.parentElement&&d.parentElement.closest("details"))d.open=true'); // round 14: Model tools opened too; round 20: the accordion starts collapsed, so every foldout above the style row is opened
   // 1. the Model row is there only for the 3D source
   ok('Tile of light: no Model row', await R('!ed.querySelector(".az3dpick")'));

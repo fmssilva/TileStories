@@ -23,12 +23,12 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/phone/redraw.js', 'src/card/chrome-pinned.js', 'src/card/locate.js', 'src/card/hints.js', 'src/card/states.js',
            'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/azu2d.js',
            'src/audiences/audiences.js', 'src/audiences/lenses.js', 'src/guide/person.js', 'src/guide/dock.js',
-           'src/guide/voice.js', 'src/guide/controls.js', 'src/guide/voice-test.js', 'src/guide/autotour.js', 'src/world/camera-ask.js', 'src/mascot/azu-gl.js',
+           'src/services/voice.js', 'src/guide/controls.js', 'src/guide/voice-test.js', 'src/guide/autotour.js', 'src/world/camera-ask.js', 'src/mascot/azu-gl.js',
            'src/world/wall.js', 'src/world/guide-button.js', 'src/agent/agent.js', 'src/agent/tools.js', 'src/agent/console.js',
            'src/agent/scenes.js', 'src/mascot/azu3d.js', 'src/mascot/models.js', 'src/mascot/tile-styles.js',
-           'src/mascot/size.js', 'src/world/markers.js', 'src/guide/guide-scenes.js', 'src/agent/live-voice.js', 'src/mascot/mouth.js',
+           'src/mascot/size.js', 'src/world/markers.js', 'src/guide/guide-scenes.js', 'src/services/voice-live.js', 'src/mascot/mouth.js',
            'src/guidance/catalog.js', 'src/guidance/scheduler.js', 'src/guidance/service.js', 'src/guidance/present.js',
-           'src/guidance/editor.js', 'src/guidance/scenes.js', 'src/guide/tell-more.js', 'src/guide/saved-place.js', 'src/guide/tour-end.js', 'src/guide/game-ask.js', 'src/guide/voice-script.js', 'src/guide/mascot-profile.js', 'src/guide/hero-start.js', 'src/guide/teleprompter.js', 'src/guide/panel-look.js', 'src/guide/demo-hand.js', 'src/guide/tour-scroll.js', 'src/screen/explore.js', 'src/core/boot.js']
+           'src/guidance/editor.js', 'src/guidance/scenes.js', 'src/guide/tell-more.js', 'src/guide/saved-place.js', 'src/guide/tour-end.js', 'src/guide/game-ask.js', 'src/services/voice-coverage.js', 'src/editor/guide-voice.js', 'src/guide/mascot-profile.js', 'src/guide/hero-start.js', 'src/guide/teleprompter.js', 'src/guide/panel-look.js', 'src/guide/demo-hand.js', 'src/guide/tour-scroll.js', 'src/screen/explore.js', 'src/core/boot.js']
 # the cascade depends on this order: a new style goes at the end, or beside the rule it overrides
 STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/card/card-base.css', 'src/phone/sheet.css', 'src/guide/tour.css', 'src/editor/texts.css', 'src/editor/accordion.css',
           'src/card/controls.css', 'src/card/blocks.css', 'src/card/elements.css', 'src/editor/marker-tab.css', 'src/card/hero.css',

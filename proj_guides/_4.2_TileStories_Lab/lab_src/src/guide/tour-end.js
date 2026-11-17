@@ -302,3 +302,6 @@ ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset
 /* the phone's signature (the self-test): the end as configured for the open point, open and minimal */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.te[A-Z]/))return h;var c=teCfg(),poi=svPoi();if(!c.teOn)return h+"#te:off";
   return h+"#te:"+c.teStart+"|"+teShowcase(poi).ref+"|"+tePanelHtml(poi)+"|"+tePillHtml()});
+/* the voice registry (services/voice-coverage.js): the tour's end at each point, the mascot's question (After the tour, in turn) */
+on("voice.lines",function(R){var l=R.lang;R.points.forEach(function(p){var nm=vsName(p.id);atIntroLines("after",l).forEach(function(x,i){var t=/\{point\}/.test(x.text)?nameIn(x.text,"{point}",teName(p.id,l),l):x.text;
+  R.add("guide/tour-end","The tour's end at "+nm+" (the mascot's question "+(i+1)+")",t.charAt(0).toUpperCase()+t.slice(1))})})});

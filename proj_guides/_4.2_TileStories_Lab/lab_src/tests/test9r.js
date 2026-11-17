@@ -24,7 +24,7 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (process.env.MUTATE) { await R('GUIDE_PLAN.gt3[0].parts=GUIDE_PLAN.gt3[0].parts.filter(function(x){return x.fo!=="s7cam"});GUIDE_PATHS=null'); console.log('MUTATION: Ask about the view left out of its new place'); }
-  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;ui.view="card";ui.stop="closed";renderPhone(false)');
+  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="card";ui.stop="closed";renderPhone(false)');
   const guide = (level, op) => R(`ui.tab="guide";ui.level=${level};ui.op=${JSON.stringify(op || {})};renderEditor()`);
 
   // ---------- 1. the six sections, their names, the moved foldouts' parents ----------
@@ -45,7 +45,11 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   const now = await R('var keys={},fos={};ed.querySelectorAll(".row").forEach(function(r){keys[rowKey(r)||("label:"+((r.querySelector("label")||{}).textContent||"").trim())]=1});ed.querySelectorAll("details[data-fo]").forEach(function(d){fos[d.dataset.fo]=1});[Object.keys(keys),Object.keys(fos),ed.querySelectorAll(".row").length]');
   const keySet = new Set(now[0]), foSet = new Set(now[1]), TAKEN = ['label:Water break after'], APART = { gt2: 's7mascot', s7tour: 's7dock' };
   // round 20's review: Knowledge's unnamed row (Show what is sent) got its name
-  const RENAMED = { 'label:': 'label:What is sent' };
+  // merge P2.1: the voice's rows on the one voice service's config (D.guide.voice; the voice list holds the phone's voice, so Sources is
+  // The voice; the App's Settings say what the visitor may change)
+  const RENAMED = { 'label:': 'label:What is sent', 'D.guide.voice': 'D.guide.voice.set', 'D.guide.voiceSet': 'D.guide.voice.set', 'D.guide.speed': 'D.guide.voice.speed',
+    'D.guide.noRec': 'D.guide.voice.noRec', 'D.guide.voice_en': 'D.guide.voice.device.en', 'D.guide.voice_pt': 'D.guide.voice.device.pt', 'D.guide.musicVis': 'D.app.settings.guide.music',
+    'D.agent.voiceOut': 'D.guide.voice.answers.spoken', 'D.agent.liveVoice': 'D.guide.voice.live.provider', 'D.agent.elevenModel': 'D.guide.voice.live.model' };
   const lostKeys = R13.keys.filter(k => !keySet.has(k) && TAKEN.indexOf(k) < 0 && !(RENAMED[k] && keySet.has(RENAMED[k]))), lostFos = R13.foldouts.map(f => f.id).filter(id => !foSet.has(id) && !APART[id]);
   ok(`Every row key of round 13's tab is still here (${R13.keys.length} keys, ${R13.rows} rows then; ${now[2]} rows now), but Water break after (taken out by the developer: Games on the tour holds it)`, lostKeys.length === 0, lostKeys);
   ok(`[moved] ...and every foldout id (${R13.foldouts.length}), but the two taken apart: the old Mascot section (gt2, around one foldout: Mascot is 1 · Azu now) and Tour controls (s7tour, no row: its words in Guide panel)`, lostFos.length === 0 && !foSet.has('gt2') && !foSet.has('s7tour'), lostFos);

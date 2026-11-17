@@ -1,8 +1,9 @@
 /* The Guide's tour: its settings and steps (D.guide, D.tour.guideSteps), startTour, runStep (a step's line heard: tourStep.ended), next, the captions (renderGuide), the coach and the teaser; its length (tourMinutes). */
-D.guide={heroButton:true,block:true,voice:"recorded",music:false,captions:true,highlight:true,coach:true,mascot:true,ask:"ai",speed:1};
-/* a guide setting as the visitor gets it: the visitor's own choice where Settings › The guide (or the tour's CC / Aa) gave one (P.guide:
-   voice, speed, captions), else the author's (D.guide). The visitor's choice never writes D (STATE_MAP.md) */
-function guideSetting(k){return P.guide[k]!=null?P.guide[k]:D.guide[k]}
+Object.assign(D.guide,{heroButton:true,block:true,music:false,captions:true,highlight:true,coach:true,mascot:true,ask:"ai"});
+/* a guide setting as the visitor gets it: the visitor's own choice (P.guide: Settings › The guide, the tour's CC / Aa) where the App's
+   Settings offer it (D.app.settings.guide), else the author's (D.guide). The visitor's choice never writes D (STATE_MAP.md); the voice
+   and its speed are the voice service's (services/voice.js) */
+function guideSetting(k){return D.app.settings.guide[k]!==false&&P.guide[k]!=null?P.guide[k]:D.guide[k]}
 D.tour.guideSteps=[
  {id:"g0",view:"card",ref:"hero",act:"teaser",text:T("Welcome to the Ribeira Palace. For two and a half centuries the kings of Portugal lived here, right on the river. Let me show you what was here.","Bem-vindo ao Paço da Ribeira. Durante dois séculos e meio, os reis de Portugal viveram aqui, mesmo à beira do rio. Deixe-me mostrar-lhe o que aqui existia.")},
  {id:"g1",view:"card",ref:"b:b_facts",act:"show",text:T("It was the royal home for about two hundred and fifty years, until it was lost on the first of November, 1755.","Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755.")},
@@ -31,7 +32,7 @@ function stepText(st){if(st.text)return L(st.text);var r=byId(D.poi.story,st.ref
    looping <audio> (a file from this computer: its volume is the gain, the page may not route it through Web Audio) or the drone's
    GainNode. Unity: an AudioSource with loop, an AudioMixer group and two snapshots (normal / ducked) blended while the voice speaks;
    Add your own is an AudioClip field in the POI Editor ----- */
-D.guide.musicVol=15;D.guide.musicDuck=30;D.guide.musicTrack="exploration";D.guide.musicVis=true;
+D.guide.musicVol=15;D.guide.musicDuck=30;D.guide.musicTrack="exploration";
 var MUSIC_FULL=1/3;
 window.MUSICTRACKS=window.MUSICTRACKS||[];
 scriptFirst(["music/tracks.js","../music/tracks.js"],renderEditor);
@@ -41,8 +42,8 @@ function musicCredit(id){var t=musicTrackById(id);return t&&t.credit?L(t.credit)
 function musicCredits(){return musicTracks().filter(function(t){return t.credit}).map(function(t){return L(t.credit)})}
 function musicTrackById(id){return musicTracks().filter(function(t){return t.id===id})[0]||null}
 /* the track that plays now: the visitor's choice, else the Editor's (Music bed On: its Track; Off: none) */
-function musicPick(){var v=P.vis&&P.vis.music;if(v!=null&&(D.guide.musicVis!==false))return v;return D.guide.music?D.guide.musicTrack:"off"}
-function musicVol(){var v=P.vis&&P.vis.musicVol!=null&&D.guide.musicVis!==false?P.vis.musicVol:D.guide.musicVol;return Math.max(0,Math.min(100,+v||0))/100}
+function musicPick(){var v=P.guide.music;if(v!=null&&D.app.settings.guide.music!==false)return v;return D.guide.music?D.guide.musicTrack:"off"}
+function musicVol(){var v=P.guide.musicVol!=null&&D.app.settings.guide.music!==false?P.guide.musicVol:D.guide.musicVol;return Math.max(0,Math.min(100,+v||0))/100}
 /* what a pick plays, and why when it stands in for another (no silent fallback) */
 function musicSource(id){if(id==="drone")return{kind:"drone",name:"Soft drone (built in)"};
   if(id==="own")return G.musicOwn?{kind:"file",url:G.musicOwn.url,name:G.musicOwn.name}:{kind:"drone",name:"Soft drone (built in)",why:"no file chosen yet for Add your own…"};
@@ -114,7 +115,7 @@ function renderGuide(text){var typing=document.activeElement&&document.activeEle
   var bar=document.createElement("div");bar.className="gbar";
   bar.innerHTML='<div class="gseg">'+D.tour.guideSteps.map(function(s,j){return'<i class="'+(j<G.i?"done":j===G.i?"now":"")+'"></i>'}).join("")+'</div><div class="gbtns">'+
    '<button type="button" data-g="prev" aria-label="'+TXH("guide_ctrl_prev")+'">&#9198;</button><button type="button" data-g="'+(G.paused?"play":"pause")+'" aria-label="'+(G.paused?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+(G.paused?"&#9654;":"&#10074;&#10074;")+'</button><button type="button" data-g="next" aria-label="'+TXH("guide_ctrl_next")+'">&#9197;</button>'+
-   '<button type="button" data-g="mute" aria-pressed="'+!!P.guideMute+'" aria-label="'+TXH("guide_ctrl_mute")+'">'+(P.guideMute?"&#128263;":"&#128266;")+'</button><button type="button" data-g="cc" aria-pressed="'+guideSetting("captions")+'">'+TXH("guide_ctrl_captions")+'</button>'+
+   '<button type="button" data-g="mute" aria-pressed="'+!!P.guide.mute+'" aria-label="'+TXH("guide_ctrl_mute")+'">'+(P.guide.mute?"&#128263;":"&#128266;")+'</button><button type="button" data-g="cc" aria-pressed="'+guideSetting("captions")+'">'+TXH("guide_ctrl_captions")+'</button>'+
    (D.guide.ask!=="off"?'<button type="button" data-g="ask" class="askb">'+(TXH("guide_ask_button"))+'</button>':"")+'<button type="button" data-g="stop" aria-label="'+TXH("guide_ctrl_stop")+'">&#10005;</button></div>';ph.appendChild(bar);
   if(D.guide.mascot){var m=document.createElement("div");m.className="mascot"+(reduceMotion()?" still":"")+(G.utter||G.timer?" talk":"");m.innerHTML=MASCOT;m.style.top="120px";ph.appendChild(m);var el=st.ref==="hero"?scr.querySelector(".hero"):scr.querySelector('[data-ref="'+st.ref+'"]');moveMascot(el)}
   /* paused: a Resume pill (with the dock, its own Play at Mini and the guide button's at Compact offer it) */
@@ -134,7 +135,7 @@ ph.addEventListener("click",function(e){var t=e.target,g=t.closest("[data-g]");
   if(t.closest("[data-flip]"))gesture("flip");if(t.closest(".kq button"))gesture("answer");
   if(!g)return;e.stopPropagation();var k=g.dataset.g;
   if(k==="start"){if(ui.view!=="card"){goScreen("card")}startTour()}else if(k==="pause")pauseTour();else if(k==="play"){G.askOpen=false;resumeTour()}else if(k==="next"){stopSpeech();G.paused=false;next("skip")}else if(k==="prev"){if(firstAnswer("prevTap.answer")===undefined){stopSpeech();G.paused=false;prev()}}
-  else if(k==="stop"){if(firstAnswer("stopTap.answer")===undefined)stopTour()}else if(k==="mute"){P.guideMute=!P.guideMute;emit("profileChanged","guideMute");if(firstAnswer("mute.voice")===undefined&&P.guideMute)stopSpeech();renderGuide()}else if(k==="cc"){P.guide.captions=!guideSetting("captions");emit("profileChanged","guide.captions");renderGuide()}
+  else if(k==="stop"){if(firstAnswer("stopTap.answer")===undefined)stopTour()}else if(k==="mute"){P.guide.mute=!P.guide.mute;emit("profileChanged","guide.mute");voiceMute(P.guide.mute);renderGuide()}else if(k==="cc"){P.guide.captions=!guideSetting("captions");emit("profileChanged","guide.captions");renderGuide()}
   else if(k==="ask"){pauseTour();G.askOpen=true;renderGuide();var i=ph.querySelector("#gq");if(i)i.focus()}else if(k==="askclose"){G.askOpen=false;renderGuide()}
   else if(k==="stopask"&&G.ctl)G.ctl.abort();
   else if(k==="mic"){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){G.answer=TXT("guide_no_mic");renderGuide();return}
@@ -147,15 +148,15 @@ on("renderPhone.after",function(keep){if(G.on)renderGuide()});
 on("edCard.html",function(h){var c=D.guide;
   var gb=row("Start from the hero",pseg("D.guide.heroButton",["true","false"],["Shown","Hidden"]),"A Start the guide button on the hero (replaces the Listen pill).")+
    row("Guide block",pseg("D.guide.block",["true","false"],["Shown","Hidden"]),"A Guide block first in the first section.")+
-   row("Sources",pseg("D.guide.voice",["recorded","device"],["Recorded, then live, then this device","Device voice"]),"Recorded, then live, then this device: each line plays its recording in The voice (rendered when authoring, with word timings); a line the set lacks follows A line with no recording (the live voice when its key is on this computer, else this device's voice, or Silent). Speaking now says which, and why. Device voice: the phone reads every line (free, offline, plainer).")+
-   row("Speed",pslider("D.guide.speed",0.5,2,0.05),"The voice's speed, 0.5-2: the first value of the visitor's speed chip (the guide panel) and of Settings › The guide.")+row("Music bed",pseg("D.guide.music",["true","false"],["On","Off"]),"Soft music that loops under the voice and ducks while the mascot speaks. Off: none, unless the visitor picks one in Settings › The guide › Music.")+
+   row("Speeds",pseg("D.guide.voice.speeds",["narration","wide","off"],["Narration (0.75× to 1.5×)","Wide (0.5× to 2×)","Off (normal speed only)"]),"The speeds the visitor may pick, one list for the panel's speed chip and Settings › The guide (Unity's AudioSpeedRule presets). Off: normal speed only, and no chip.")+
+   (D.guide.voice.speeds!=="off"?row("Speed",pseg("D.guide.voice.speed",voiceSpeeds().map(String),voiceSpeeds().map(function(v){return v+"×"})),"The voice's speed before the visitor picks one: the chip's first value.",true):"")+row("Music bed",pseg("D.guide.music",["true","false"],["On","Off"]),"Soft music that loops under the voice and ducks while the mascot speaks. Off: none, unless the visitor picks one in Settings › The guide › Music.")+
    row("Music volume",pslider("D.guide.musicVol",0,100,5),"0-100 % (15): the music's level against the voice (the visitor's own in Settings when they set it).",true)+
    row("Under the voice",pslider("D.guide.musicDuck",0,100,5),"How low the music goes while the mascot speaks, as a share of its volume (30 %); it comes back up between the lines. Unity: an AudioMixer snapshot.",true)+
    row("Track",psel("D.guide.musicTrack",musicTracks().map(function(t){return[t.id,L(t.name)+" · "+t.licence+", "+t.author]}).concat([["drone","Soft drone (built in)"],["own",G.musicOwn?"Your file · "+G.musicOwn.name:"Add your own…"]])),
      (musicTracks().length?musicTracks().length+" approved tracks from music/tracks.js (each with its licence and source; the Architect adds them), then the Soft drone, then Add your own… (a file from this computer, for this session; Unity: an AudioClip in the POI Editor). The first track is the default.":"music/tracks.js is not on this page: only the Soft drone and Add your own… (the Exploration default plays the Soft drone, and Playing now says so)."),true)+
    (musicCredit(D.guide.musicTrack)?row("Credit",'<span class="uses mcredit">'+esc(musicCredit(D.guide.musicTrack))+'</span>',"This track's licence asks for this credit: the visitor sees it under the choice and in Settings › The guide › Music credits.",true):"")+
    row("Playing now",'<span class="uses musicnow">'+esc(musicNowText())+'</span>',"The music playing now and its licence, and why when the Soft drone stands in for a track this page does not have (no silent fallback).",true)+
-   row("Visitor can choose the music",pseg("D.guide.musicVis",["true","false"],["Shown","Hidden"]),"Shown: Settings › The guide › Music offers Off and each track's feeling (Exploration, Storyteller, Calm, Cinematic) and a volume; the Track above is the default. Hidden: the Editor's choice only.",true)+
+   row("Visitor can choose the music",pseg("D.app.settings.guide.music",["true","false"],["Shown","Hidden"]),"Shown: Settings › The guide › Music offers Off and each track's feeling (Exploration, Storyteller, Calm, Cinematic) and a volume; the Track above is the default. Hidden: the Editor's choice only.",true)+
    row("Captions",pseg("D.guide.captions",["true","false"],["On","Off"]),"On by default (accessibility, noisy places).")+row("Highlight what is read",pseg("D.guide.highlight",["true","false"],["On","Off"]),"The words light up in the text as they are spoken.")+
    row("Invite to try",pseg("D.guide.coach",["true","false"],["On","Off"]),"At an interactive block the guide waits for the gesture (9 s at most), with one hint.")+
    row("Mascot",pseg("D.guide.mascot",["true","false"],["On","Off"]),"A small tile character that follows the block being told. Still under Reduce Motion. Off: no mascot anywhere: the ✦ alone on the card and on the wall, and the guide's bubbles signed with a small ✦ in their corner.")+
@@ -182,8 +183,15 @@ ed.addEventListener("click",function(e){var p=e.target.closest('[data-pick="gste
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset.gtext)return;e.stopImmediatePropagation();var q=t.dataset.gtext.split("|"),st=byId(D.tour.guideSteps,q[0]);st.text[q[1]]=t.value},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guide\\.(voice|speed|music|captions|highlight|coach|ask)|"));
 /* each row's demo (editor/demo.js): the tour at a step, the part the row changes ringed */
-rowDemos({"D.guide.voice":{tour:"g1",ring:".gbubble|.gdock|.gcap"},"D.guide.speed":{tour:"g1",act:function(){P.vis.speed=null;dkTick()},ring:".gd-speed|.gbubble|.gdock|.gcap"},"D.guide.music":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},"D.guide.musicVol":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},"D.guide.musicDuck":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},
-  "D.guide.musicTrack":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},"D.guide.musicVis":{act:function(){setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vmusic");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-60)},ring:".vmusic|.vguide"},
+rowDemos({"D.guide.voice.speeds":{tour:"g1",act:function(){P.guide.speed=null;dkTick()},ring:".gd-speed|.gdock"},"D.guide.voice.speed":{tour:"g1",act:function(){P.guide.speed=null;dkTick()},ring:".gd-speed|.gbubble|.gdock|.gcap"},"D.guide.music":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},"D.guide.musicVol":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},"D.guide.musicDuck":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},
+  "D.guide.musicTrack":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},"D.app.settings.guide.music":{act:function(){setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vmusic");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-60)},ring:".vmusic|.vguide"},
   "D.guide.heroButton":{stop:"full",ring:".hero .gstart|.hero"},"D.guide.block":{stop:"full",scroll:'[data-ref="b:b_guide"]',ring:".gblock|[data-ref=\"sec:about\"]"},
   "D.guide.captions":{tour:"g1",ring:".gbubble|.gdock|.gbar"},"D.guide.highlight":{tour:"g4",ring:".gfocus"},"D.guide.coach":{tour:"g2",ring:".gcoach|.gfocus"},
   "D.guide.mascot":{tour:"g1",ring:".mascot|.gfocus"},"D.guide.ask":{tour:true,dock:"full",act:function(){ask(L(D.tour.guideAsks[0]))},ringAfter:1400,ring:".gd-thread|.gask"}});
+/* the voice registry (services/voice-coverage.js): each tour's steps (written ones as each audience hears them) and their after-words; a
+   flip step with no after-words reads the card's back: the card's own words, listed too */
+on("voice.lines",function(R){var l=R.lang;R.tours(function(T){T.steps.forEach(function(st,j){var wh=T.label+" · step "+(j+1)+T.an,
+    txt=st.text?wordIn(st.text,l):(function(){var r=st.ref&&st.ref.indexOf("r:")===0?byId(D.poi.story,st.ref.slice(2)):null;return r&&r.c&&T.point.id===(ui.m&&ui.m.poi||"painting")?wordIn(r.c.text,l):""})();
+  if(st.text&&T.aud)txt=L(st.text);R.add("guide/tour",wh,txt);if(st.after&&wordIn(st.after,l))R.add("guide/tour",wh+" · after the gesture",T.aud?L(st.after):wordIn(st.after,l));
+  else if(st.wait==="flip"){var b=st.ref&&st.ref.indexOf("b:")===0?(pointOf(T.point.id).card||[]).filter(function(x){return x.id===st.ref.slice(2)})[0]:null,bk=b&&kindWords(b).back;
+    if(bk)R.add("card/blocks",wh+" · the flipped card's back (the card's words)",wordIn(bk,l))}})})});

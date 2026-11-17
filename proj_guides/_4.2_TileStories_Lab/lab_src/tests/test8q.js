@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(500);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;P.introSeen=true;sampleFn=null;D.guide.azuStyle="light";ui.view="card";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guide.azuStyle="light";ui.view="card";ui.stop="full";renderAll(false)');
   // 1. the tile of light draws in the guide's Azu
   await R('startTour()'); await p.waitForTimeout(900);
   const g1 = await R('var m=ph.querySelector(".mascot");[!!m.querySelector("canvas.azgl"),getComputedStyle(m.querySelector("svg")).display,AzuGL.pixel()]');

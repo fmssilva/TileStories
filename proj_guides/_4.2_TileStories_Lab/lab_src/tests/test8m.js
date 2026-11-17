@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;ui.view="card";ui.stop="full";P.lens="";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;ui.view="card";ui.stop="full";P.lens="";renderAll(false)');
   const shown = () => R('[].filter.call(scr.querySelectorAll("[data-ref]"),function(e){return/^[rb]:/.test(e.dataset.ref)&&e.getClientRects().length>0}).map(function(e){return e.dataset.ref})');
   // 1. the chips: under the hero, Everything first, then the point's topics
   ok('The chips under the hero: See it as · Everything, Politics, Architecture, Court life', await R('var b=scr.querySelector(".lensbar");!!b&&b.previousElementSibling===scr.querySelector(".hero")&&[].map.call(b.querySelectorAll("[data-lens]"),function(x){return x.textContent}).join(",")==="Everything,Politics,Architecture,Court life"&&b.getAttribute("aria-label")===TXT("lens_label")'));

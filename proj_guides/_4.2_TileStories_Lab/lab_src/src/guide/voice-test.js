@@ -1,4 +1,6 @@
 /* The blind Voice test: the voice sets side by side, stars, saved. */
+LAB.vt={line:"",order:[],ratings:{},saved:false,results:null,note:""};
+COMP.s7vtest=["Guide","Voice test"];FOCUS.s7vtest=["card",".gblock","full"];
 /* ----- the lines of this point, for the coverage and the test ----- */
 function guideLines(lang){var keepL=P.lang,keepA=P.profile.audience,out=[],seen={};P.lang=lang;
   var add=function(id,label,t){t=String(t||"").trim();if(!t||seen[t])return;seen[t]=1;out.push({id:id,label:label,text:t})};
@@ -19,11 +21,11 @@ function vtLoad(){var sum={},add=function(rs){Object.keys(rs||{}).forEach(functi
 function stars(id,k,v){var h="";for(var i=1;i<=5;i++)h+='<button type="button" class="vstar'+(i<=v?" on":"")+'" data-vtr="'+id+'|'+k+'|'+i+'" aria-label="'+i+'">★</button>';return'<span class="vstars">'+h+'</span>'}
 
 /* Editor: Narration gets the recorded voice and its coverage; Guide tab gets Voice test */
-/* round 19: The voice (Guide › 1 · The mascot › Voice; it was Narration › Recorded voice): each set named by its voices, Ryan · Duarte (Azure)
-   the default by its id (guide/voice.js's VOICE_DEFAULT); Best available keeps the set with the most lines */
+/* The voice (Guide › 1 · The mascot › Voice): each set named by its voices with its coverage and whether visitors are offered it
+   (services/voice-coverage.js), Ryan · Duarte (Azure) the default by its id (VOICE_DEFAULT), and the phone's voice for everything */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var sets=voiceSets(),lines=guideLines(P.lang);
-  addRows(d,"s7voice",row("The voice",sets.length?psel("D.guide.voiceSet",sets.map(function(s){return[s.id,voiceSetName(s)+(s.id===VOICE_DEFAULT?" · the default":"")+" · "+Object.keys(s.files||{}).length+" lines"+(s.timings==="estimated"?", word times estimated":"")+(s.private?" (this computer only)":"")]}).concat([["","Best available (the most lines)"]])):'<span class="uses">None rendered yet</span>',
-    "The mascot's recorded voice: a set rendered at authoring time by voicebench (one provider's voice for each language, each word timed, the mouth's curves), as the app plays it. Ryan · Duarte (Azure) by default, by its name: the voice the Ribeira Palace's tour is told in. Coverage (below) says how many of the guide's lines it has; a line it lacks follows A line with no recording. Sources = Device voice only leaves the recordings out. Unity: MascotProfile.voiceSet, the VoiceSet asset of clips and word times."));
+  addRows(d,"s7voice",row("The voice",sets.length?psel("D.guide.voice.set",sets.map(function(s){return[s.id,voiceSetName(s)+(s.id===VOICE_DEFAULT?" · the default":"")+" · "+voiceOfferWords(s.id)+(s.timings==="estimated"?", word times estimated":"")]}).concat([["device","The phone's voice (every line and answer)"]])):'<span class="uses">None rendered yet</span>',
+    "The mascot's recorded voice: a set rendered at authoring time by voicebench (one provider's voice for each language, each word timed, the mouth's curves), as the app plays it. Ryan · Duarte (Azure) by default, by its name: the voice the Ribeira Palace's tour is told in. Coverage (below) says how many of the guide's lines it has; a line it lacks follows A line with no recording. A set is offered to visitors (Settings › The guide) only when it covers every line in every language; ElevenLabs and Gemini stay developer-only. The phone's voice: no recordings, the phone speaks every line and every answer. Unity: GuideConfig.voice.set, the VoiceSet asset of clips and word times."));
   var vt=d.querySelector('[data-fo="s7voice"]');if(!vt)return d.innerHTML;
   var line=LAB.vt.line||"",opts=lines.filter(function(l){return vtSets(l.text).length>=2}),body;
   if(sets.length<2)body='<div class="note">Render at least two voice sets (two providers or two voices) to compare them here.</div>';
@@ -42,4 +44,4 @@ ed.addEventListener("click",function(e){var t=e.target.closest("[data-vtstart],[
   if(t.dataset.vtstart){vtStart();return}if(t.dataset.vtplay!=null){vtPlay(+t.dataset.vtplay);return}if(t.dataset.vtsave){vtSave();return}
   var q=t.dataset.vtr.split("|"),x=LAB.vt.ratings[q[0]]=LAB.vt.ratings[q[0]]||{};x[q[1]]=+q[2];renderEditor()},true);
 /* the row's demo: a line in the chosen recorded set (Speaking now names it) */
-rowDemos({"D.guide.voiceSet":{tour:"g1",ring:".gbubble|.gdock"}});
+rowDemos({"D.guide.voice.set":{tour:"g1",ring:".gbubble|.gdock"}});

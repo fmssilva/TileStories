@@ -13,7 +13,7 @@ const url = labUrl('#probe');
   const edClick = async (sel, o) => { await openAbove(sel); await p.locator(sel).first().click(o); };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const gaps = () => R('var g=wallGaps();[g.pic.x,g.pic.y,g.items.map(function(i){return[i.id,Math.round(i.x),Math.round(i.y),+i.gap.toFixed(2)]})]');
-  await R('D.card.hints.on=false;P.guideMute=true;P.introSeen=true;sampleFn=null;gdGroupById("inview").on=false;LAB.wall="ribeira";ui.view="card";ui.stop="closed";ui.camX=.4;ui.camY=.5;ui.camZoom=1.3;renderAll(false)');
+  await R('D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;sampleFn=null;gdGroupById("inview").on=false;LAB.wall="ribeira";ui.view="card";ui.stop="closed";ui.camX=.4;ui.camY=.5;ui.camZoom=1.3;renderAll(false)');
   await W(400);
   // 1. at rest: each marker on its point in the picture; the wall's points shown, the palace's own point is its marker
   const g0 = await gaps(); const mk0 = g0[2].filter(i => i[0].indexOf('pin:') < 0), pins0 = g0[2].filter(i => i[0].indexOf('pin:') === 0);

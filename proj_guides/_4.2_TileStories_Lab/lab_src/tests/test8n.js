@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.guide.voice="device";D.card.hints.on=false;LAB.previewBar=false;P.lang="en";D.guide.panel="classic";ui.view="card";ui.stop="full";renderAll(false);window.CAP=function(){var c=ph.querySelector(".gcap");if(!c)return"";c=c.cloneNode(true);c.querySelectorAll(".gnovoice,em").forEach(function(x){x.remove()});return c.textContent.trim()}');
+  await R('D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.lang="en";D.guide.panel="classic";ui.view="card";ui.stop="full";renderAll(false);window.CAP=function(){var c=ph.querySelector(".gcap");if(!c)return"";c=c.cloneNode(true);c.querySelectorAll(".gnovoice,em").forEach(function(x){x.remove()});return c.textContent.trim()}');
   // 1. the page: nothing above the phone; the phone is the device's own size (W's phone, 390 x 844), its frame scaled to the window's height
   const pg = await R('var h=document.querySelector(".wrap > header"),r=ph.getBoundingClientRect();[h?getComputedStyle(h).display:"none",Math.round(r.top),Math.round(r.height),ph.offsetWidth,ph.offsetHeight]');
   ok('The page: no title above the phone; the phone is 390 x 844 and its frame fits the window (900 - 48 >= 844: at its size)', pg[0] === 'none' && pg[1] < 40 && pg[3] === 390 && pg[4] === 844 && pg[2] === 844, pg);
@@ -17,30 +17,30 @@ const url = labUrl('#probe');
   ok('...a shorter window: the same 844 px phone, its frame scaled to 760 - 48', sh[0] === 844 && sh[1] === 712, sh);
   await p.setViewportSize({ width: 1400, height: 900 }); await p.waitForTimeout(400);
   // 2. the introduction: first tour only, with the point's name; Azu walks in
-  await R('P.guideMute=true;startTour()'); await p.waitForTimeout(150);
+  await R('P.guide.mute=true;startTour()'); await p.waitForTimeout(150);
   const intro = await R('[D.tour.guideSteps[0].id,L(D.tour.guideSteps[0].text),!!ph.querySelector(".mascot.enter")]');
   ok('First tour: the mascot walks in and introduces itself (round 19: its name, and the control to ask that the visitor sees, the panel\'s arrow)', intro[0] === 'intro' && /I'm Azu/.test(intro[1]) && /the Ask button at the bottom/.test(intro[1]) && intro[2], intro);
   await R('stopTour();startTour()'); await p.waitForTimeout(100);
   ok('...not on the next tour (First tour)', await R('D.tour.guideSteps[0].id') !== 'intro');
   await R('stopTour()');
   // 3. the voice survives a pause: pausing stops it at its word; going on speaks again from that word; a failure retries once, then goes on by time
-  await R('window.SPK=[];var sp0=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){SPK.push(u.text);sp0(u)};P.guideMute=false;P.introSeen=true;startTour()'); await p.waitForTimeout(1800);
+  await R('window.SPK=[];var sp0=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){SPK.push(u.text);sp0(u)};P.guide.mute=false;P.introSeen=true;startTour()'); await p.waitForTimeout(1800);
   const v1 = await R('[!!G.utter,SPK.length]');
   if (!v1[0]) console.log('NOTE: no voice in this browser; the voice checks run on the timed words');
   await R('window.K0=G.hl.k;pauseTour()'); await p.waitForTimeout(300);
-  const ps = await R('[G.paused,!!G.utter,G.resumeVoice,K0]');
+  const ps = await R('[G.paused,!!G.utter,voiceHeld(),K0]');
   ok('Pause: the voice stops and the guide keeps its word', !v1[0] || (ps[0] && !ps[1] && ps[2] === true && ps[3] >= 0), ps);
   await R('resumeTour()'); await p.waitForTimeout(300);
   const rs = await R('[!!G.utter,SPK[SPK.length-1],G.words[K0]&&G.words[K0].w,G.hl.k]');
   ok('Resume: it speaks again from that word (not from the start, not silent)', !v1[0] || (rs[0] && rs[1].indexOf(rs[2]) === 0 && rs[3] >= ps[3]), rs);
   if (v1[0]) {
     await R('var ev=new Event("error");ev.error="synthesis-failed";G.utter.dispatchEvent(ev)'); await p.waitForTimeout(300);
-    const r1 = await R('[!!G.utter,G.sayArgs.retries,SPK.length]');
+    const r1 = await R('[!!G.utter,voiceLine().retries,SPK.length]');
     await R('var ev=new Event("error");ev.error="synthesis-failed";G.utter&&G.utter.dispatchEvent(ev)'); await p.waitForTimeout(300);
-    const r2 = await R('[!!G.utter,!!G.timer,G.sayArgs.retries]');
+    const r2 = await R('[!!G.utter,!!G.timer,voiceLine().retries]');
     ok('A voice failure: one retry from its word, then the words go on by time (never silent and stuck)', r1[0] && r1[1] === 1 && !r2[0] && r2[1], [r1, r2]);
   }
-  await R('stopTour();P.guideMute=true');
+  await R('stopTour();P.guide.mute=true');
   // 4. an invitation done while the guide still asks: it stops, reacts, reads the card's back in place, and carries on by itself
   const gi = await R('D.tour.guideSteps.findIndex(function(s){return s.id==="g2"})');
   await R(`startTour();G.i=${gi};runStep()`); await p.waitForTimeout(900);
@@ -63,7 +63,7 @@ const url = labUrl('#probe');
   // 6. a scroll by the visitor: the guide keeps talking; when its block leaves the screen, it moves on to the block in view
   // (with no games: since round 13 a promised quiz takes the card's "Test yourself" step out of the tour, and that block is
   // the one at the bottom; the check after this one scrolls to it with the quiz on)
-  await R('gdPrefs().games="off";D.guide.speed=0.7;startTour();G.i=1;runStep()'); await p.waitForTimeout(1400);
+  await R('gdPrefs().games="off";D.guide.voice.speed=0.7;startTour();G.i=1;runStep()'); await p.waitForTimeout(1400);
   const box = await p.locator('#ph').boundingBox(); await p.mouse.move(box.x + box.width / 2, box.y + 300);
   await p.mouse.wheel(0, 60); await p.waitForTimeout(500);
   ok('A small scroll: the guide keeps going (not paused)', await R('G.on&&!G.paused&&G.i===1'));
@@ -80,7 +80,7 @@ const url = labUrl('#probe');
   await p.waitForFunction(() => LAB.run('G.i!==1||G.paused'), null, { timeout: 8000 }).catch(() => {});
   const qv = await R('[G.i,G.paused]');
   ok('...the quiz promised: scrolled to "Test yourself" (out of the tour): it pauses where it is, as with any block it does not tell', sk.length === 1 && qv[0] === 1 && qv[1], [sk, qv]);
-  await R('stopTour();D.guide.speed=1');
+  await R('stopTour();D.guide.voice.speed=1');
   await R('D.guide.onScroll="pause";startTour();G.i=1;runStep()'); await p.waitForTimeout(900); await p.mouse.wheel(0, 120); await p.waitForTimeout(300);
   ok('"Pauses": a scroll pauses, as before', await R('G.paused'));
   await R('stopTour();D.guide.onScroll="follow"');

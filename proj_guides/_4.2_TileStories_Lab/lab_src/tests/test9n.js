@@ -18,7 +18,7 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { const v = await R(src); if (v) return v; await W(60); } return false; };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=true;P.lang="en";P.guideMute=true;P.profile.motion="phone";P.profile.mode="phone";LAB.rowDemo=true;ui.level=9;ui.op={};G.gd&&(G.gd.manual=true)');
+  await R('D.card.hints.on=false;LAB.previewBar=true;P.lang="en";P.guide.mute=true;P.profile.motion="phone";P.profile.mode="phone";LAB.rowDemo=true;ui.level=9;ui.op={};G.gd&&(G.gd.manual=true)');
   if (process.env.MUTATE) {
     await R('rowsWithoutDemoAll=function(){var keep=[ui.tab,ui.level,JSON.stringify(ui.op)],out=[];ui.level=9;ui.op={};ST_TABS.filter(stWalks).filter(function(t){return t!=="marker"}).forEach(function(tab){ui.tab=tab;renderEditor();rowsWithoutDemo().forEach(function(r){r.tab=tab;out.push(r)})});ui.tab=keep[0];ui.level=keep[1];ui.op=JSON.parse(keep[2]);return out}');
     console.log('MUTATION: the Specific Marker tab is dropped from the NO DEMO check');

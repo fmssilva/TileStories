@@ -116,8 +116,9 @@ function gaHost(g){if(!g)return null;if(g.el&&g.el.isConnected)return g.el;if(g.
   if(g.kind==="word")return ph.querySelector(".gdstrip")||ph.querySelector(".gdbeat");return ph.querySelector(".gdbeat")}
 function gaPause(g,how){var A=G.ga;if(A.on||!g)return;A.on=true;A.g=g;A.how=how;A.asked=false;A.answered=false;A.where=null;A.choice=false;A.away=null;A.left=false;A.step=0;A.wasPaused=!!G.paused;A.voice=null;A.poi=svPoi();A.at=performance.now();
   A.clock0=gaClock();A.th0=(G.thread||[]).length;A.keep=true;G.keepScroll=true;clearTimeout(A.backT);A.backT=0;A.backAt=0;
-  /* the tour's own line (Don't say it!'s narration): kept with its word, said on from it when the game goes on */
-  if(G.on&&!G.paused){var st=D.tour.guideSteps[G.i];if(G.sayArgs&&G.sayLine&&st&&G.sayLine.text===stepText(st)&&(G.utter||G.timer))A.voice={a:G.sayArgs,words:(G.words||[]).slice(),k:G.hl&&G.hl.k>=0?G.hl.k:0,line:G.sayLine};pauseNow()}
+  /* the tour's own line (Don't say it!'s narration): kept with its word by the voice service, said on from it by the same voice when the
+     game goes on (a recorded line seeks its clip) */
+  if(G.on&&!G.paused){var st=D.tour.guideSteps[G.i];if(st&&voiceSaying(stepText(st))&&(G.utter||G.timer||G.recAudio))A.voice=voiceKeep();pauseNow()}
   if(g.B)gdBeatFreeze(g.B,true);
   if(typeof gdLog==="function")gdLog("event","Ask during a game: "+g.label+" paused ("+how+")");gaDraw()}
 /* the game's clock: the beat's (its timers run on it), Don't say it!'s, Find it on the wall's; the card's own quiz has none */
@@ -132,9 +133,9 @@ function gaBack(how){var A=G.ga;if(!A.on||A.leaving)return;var g=A.g;A.leaving=t
   var done=false,fin=function(){if(done)return;done=true;clearTimeout(A.lineT);gaGo()},n=l.text.split(/\s+/).length;A.lineT=setTimeout(fin,n*60000/(170*(typeof guideSpeed==="function"?guideSpeed():1))+1600);
   try{say(l.text,function(){},fin)}catch(e){fin()}}
 /* the clock goes on where it stopped, the voice from its word, the chip goes */
-function gaGo(){var A=G.ga,g=A.g;A.on=false;A.leaving=false;A.g=null;gaKeepOff();clearTimeout(A.lineT);if(A.line&&G.sayLine&&G.sayLine.text===A.line.text){G.utter=null;stopSpeech()}
+function gaGo(){var A=G.ga,g=A.g;A.on=false;A.leaving=false;A.g=null;gaKeepOff();clearTimeout(A.lineT);if(A.line&&voiceSaying(A.line.text)){G.utter=null;stopSpeech()}
   if(g&&g.B&&G.gd.bt===g.B)gdBeatFreeze(g.B,false);
-  if(G.on&&!A.wasPaused){G.paused=false;G.resumeVoice=false;var v=A.voice;A.voice=null;if(v&&D.tour.guideSteps[G.i]&&v.line.text===stepText(D.tour.guideSteps[G.i])){G.sayArgs=v.a;G.words=v.words;G.sayLine=v.line;speakFrom(v.k,false)}}
+  if(G.on&&!A.wasPaused){G.paused=false;voiceDrop();var v=A.voice;A.voice=null;if(v&&D.tour.guideSteps[G.i]&&v.text===stepText(D.tour.guideSteps[G.i]))voiceRestore(v)}
   gaDraw();if(G.on)renderGuide()}
 /* the card held where it is during the pause (the tour never places its step meanwhile); after it, as the Ask that is still open wants */
 function gaKeepOff(){var A=G.ga;if(!A.keep)return;A.keep=false;G.keepScroll=!!A.card||!!(G.te&&G.te.askMode)}
@@ -199,7 +200,7 @@ function gaApply(g){if(!g)return;var host=gaHost(g);if(!host)return;
 /* Tell me: the game goes on with the answer said (its why), told: no star, then its next question; I'll try: back */
 function gaTell(){var A=G.ga,g=A.on?A.g:A.idle;if(!g)return;A.choice=false;A.idle=null;gaCancelBack();if(A.away)gaShowBack(true);gaCloseAsk();A.on=false;A.g=null;
   if(typeof gdLog==="function")gdLog("event","Ask during a game: Tell me ("+g.label+": told, no star)");
-  if(g.B&&G.gd.bt===g.B)gdBeatFreeze(g.B,false);if(G.on&&!A.wasPaused){G.paused=false;G.resumeVoice=false}gaDraw();if(G.on)renderGuide();
+  if(g.B&&G.gd.bt===g.B)gdBeatFreeze(g.B,false);if(G.on&&!A.wasPaused){G.paused=false;voiceDrop()}gaDraw();if(G.on)renderGuide();
   if(g.kind==="quiz"){gdQuizAns(g.ok,"told");return}
   if(g.kind==="guess"){var B=g.B;B.told=true;gdBTClr(B,"waitT");gdBTClr(B,"notNowT");G.gd.guess=null;var t=fmt(TXT("ga_told"),g.n,"").trim();gdBeatBody(gdGuessTrack(B.gs.g,g.n,g.n),"");gdBeatSay(t,function(){gdBeatFinish("Guess the year: told (asked during the game)","acted")});return}
   if(g.kind==="kc"){var host=gaHost(g),bs=host?host.querySelectorAll(":scope > button:not(.ga-chip), .tfb > button, .kpic > button"):[],ok=bs[g.ok];if(ok)ok.classList.add("ok","ga-told");bs.forEach(function(b){b.disabled=true});
@@ -355,3 +356,17 @@ rowDemos(function(key){if(!/^D\.guide\.ga[A-Z]/.test(key)&&!/^D\.tour\.tourQ\.[^
 /* the phone's signature (the self-test): what the visitor gets from these rows, for the open point's quiz */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.ga[A-Z]/))return h;var c=D.guide,l=P.lang||"en";if(!c.gaOn)return h+"#ga:off|"+TXT("ga_off");
   return h+"#ga:"+(c.gaBack?c.gaBackS:0)+"|"+gaLadderNow(l).join("|")+"|"+gaDetectNow(l,c.gaStrict).join(",")});
+/* the voice registry (services/voice-coverage.js): Back to the game at each point (in turn); the ladder's fixed words; Tell me on the quiz,
+   on Guess the year and on each card's knowledge check (the answers are fixed per step and per card, so each is listed); a hint made
+   from the game's own words (an authored hint, a wrong choice) is listed per question */
+on("voice.lines",function(R){var l=R.lang,O="guide/game-ask",tx=R.tx;
+  R.points.forEach(function(p){var nm=vsName(p.id);atIntroLines("gameback",l).forEach(function(x,i){R.add(O,"Back to the game at "+nm+" ("+(i+1)+")",/\{point\}/.test(x.text)?nameIn(x.text,"{point}",teName(p.id,l),l):x.text)})});
+  ["ga_off","ga_h3","ga_none","ga_spoil"].forEach(function(k){if(D.words.tx[k])R.add(O,"Asking during a game · "+(TXP[k]||k),tx(k))});
+  Object.keys(D.tour.tourQ||{}).forEach(function(id){var q=D.tour.tourQ[id];if(!q)return;var opts=(q.a||[]).map(function(a){return wordIn(a,l)}),ok=+q.ok,st=id.replace(/^g/,"");
+    if(opts[ok])R.add(O,"Asking during a game · Tell me at step "+st,fmt(tx("ga_told"),opts[ok],"").trim());
+    if(q.hint&&q.hrev&&q.hrev[l]&&String(q.hint[l]||"").trim())R.add(O,"Asking during a game · the hint at step "+st,fmt(tx("ga_h1_own"),String(q.hint[l]).trim()));
+    var w=gaWrongOf({opts:opts,ok:ok,lad:{}});if(w>=0)R.add(O,"Asking during a game · a wrong choice set aside at step "+st,fmt(tx("ga_h2_opt"),gaMid(opts[w])))});
+  Object.keys(D.tour.tourGuess||{}).forEach(function(id){R.add(O,"Asking during a game · Tell me on Guess the year",fmt(tx("ga_told"),String(D.tour.tourGuess[id].n),"").trim())});
+  R.points.forEach(function(p){(pointOf(p.id).card||[]).filter(function(b){return b.kind==="Knowledge Check"}).forEach(function(b){var w=kindWords(b),opts=(w.choices||[]).map(function(o){return wordIn(o,l)}),ok=+w.ok||0;
+    if(opts[ok])R.add(O,"Asking during a game · Tell me on the card's quiz at "+vsName(p.id),fmt(tx("ga_told"),opts[ok],"").trim());
+    var x=gaWrongOf({opts:opts,ok:ok,lad:{}});if(x>=0)R.add(O,"Asking during a game · a wrong choice set aside on the card's quiz at "+vsName(p.id),fmt(tx("ga_h2_opt"),gaMid(opts[x])))})})});

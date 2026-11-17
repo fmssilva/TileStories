@@ -256,8 +256,9 @@ var GD_MIX_KINDS=[["app","App"],["content","Content"],["fun","Fun"]],GD_MIX_AT=[
    Unity: GuidanceCatalog.talkativeness, applied by GuidanceScheduler's state builder ----- */
 var GD_TALK={quiet:{name:"Quiet",room:2,limits:0.4},balanced:{name:"Balanced",room:1,limits:1},chatty:{name:"Chatty",room:0.6,limits:1.5}},GD_TALK_IDS=["quiet","balanced","chatty"];
 function gdTalk(g){return GD_TALK[(g||D.guidance).talk]||GD_TALK.balanced}
-function gdRoomNow(){return Math.round(+D.guidance.breathing*gdTalk().room)}
-function gdLimitNow(v){v=+v||0;return v>0?Math.max(1,Math.round(v*gdTalk().limits)):0}
+// The breathing room and a limit in force: the author's values (the Editor), or s, the values in force (gdInForce: the phone)
+function gdRoomNow(s){s=s||D.guidance;return Math.round(+s.breathing*gdTalk(s).room)}
+function gdLimitNow(v,s){v=+v||0;return v>0?Math.max(1,Math.round(v*gdTalk(s).limits)):0}
 /* the value in force in words, under its row: "In force: 15 s × 2 = 30 s (Quiet)" */
 function gdForceWords(v,unit,room){var t=gdTalk(),f=room?t.room:t.limits,n=room?Math.round(+v*f):gdLimitNow(v);return"In force: "+(f===1?v+unit:v+unit+" × "+f+" = "+n+unit)+" ("+t.name+")"}
 /* ----- the presets (round 5, _3.8 section 7): each writes the Overall and kind values (Talkativeness, the breathing room, the limits, each
@@ -299,16 +300,19 @@ function gdPresetWords(a,b){var w=[],kn={app:"App",content:"Content",fun:"Fun"};
    Talkativeness Quiet is Quiet), else Custom; and Custom's changes in words, from the one last chosen */
 function gdPresetDiff(id){var p=GD_PRESETS[id||D.guidance.preset];return p?gdPresetWords(p,gdPresetOf()):["no preset chosen"]}
 function gdPresetNow(){var id=D.guidance.preset;if(GD_PRESETS[id]&&!gdPresetDiff(id).length)return id;var m=GD_PRESET_IDS.filter(function(x){return!gdPresetDiff(x[0]).length})[0];return m?m[0]:"custom"}
-/* a preset chosen (Overall › Preset, or an audience in Who's exploring): it writes its values, never the items */
+/* the values in force on the phone (a read, never a write into D: the visitor's audience is P): the visitor's audience's Guidance preset
+   (App › Profiles › Audience) when it names another than the catalogue's own (Overall › Preset), else the author's values as edited */
+function gdInForce(){if(G.gd&&G.gd.simSet)return gdPresetOf();/* a simulation of a set of values (the Editor's demos) runs on them */var p=audienceDef().guidancePreset;return p&&p!==D.guidance.preset&&GD_PRESETS[p]?GD_PRESETS[p]:gdPresetOf()}
+/* a preset chosen by the author (Overall › Preset): it writes its values, never the items */
 function gdPresetWrite(id){var p=GD_PRESETS[id],g=D.guidance;if(!p)return false;g.talk=p.talk;g.breathing=p.breathing;g.perMinute=p.perMinute;g.perVisit=p.perVisit;g.remember=p.remember;
   g.mix=JSON.parse(JSON.stringify(p.mix));g.kinds.forEach(function(k){var v=p.kinds[k.id];if(v){k.cap=v.cap;k.gap=v.gap}});g.preset=id;return true}
 var GD_CURVE={kind:[1,1,1],early:[1,1,0],late:[0,0,1]};
 function gdCurve(p,s){s=Math.max(0,Math.min(1,+s||0));return s<=0.3?p[0]+(p[1]-p[0])*s/0.3:p[1]+(p[2]-p[1])*(s-0.3)/0.7}
 /* the items in the Editor's order (kind, group, item), each a copy with its group's and kind's values (the scheduler reads only its
    arguments): the scheduler's input, its tie-break and an In order group's sequence */
-function gdItems(defs){var out=[];D.guidance.kinds.forEach(function(k){k.groups.forEach(function(g){if((g.pulled||g.launch)&&!defs)return;g.items.forEach(function(id){var it=D.guidance.items[id];if(!it)return;
+function gdItems(defs){var out=[],s=gdInForce();D.guidance.kinds.forEach(function(k){var kv=s.kinds[k.id]||{cap:k.cap,gap:k.gap};k.groups.forEach(function(g){if((g.pulled||g.launch)&&!defs)return;g.items.forEach(function(id){var it=D.guidance.items[id];if(!it)return;
   /* a pulled group (How to use the card) is never the scheduler's: only the Editor's list (defs) holds its steps */
-  var o=Object.assign({},it,{groupMode:g.mode,groupName:g.name,groupOn:g.on!==false,groupPulled:!!g.pulled,groupWeight:g.weight==null?1:+g.weight,groupCap:+g.cap||0,groupGap:+g.gap||0,kindName:k.name,kindOn:k.on!==false,kindCap:gdLimitNow(k.cap),kindGap:+k.gap||0,kindSpoken:k.spoken,kindMix:gdMix(k.id),kindSolemnOff:k.solemnOff===true,onTour:!!g.tour,groupLife:g.life||""});
+  var o=Object.assign({},it,{groupMode:g.mode,groupName:g.name,groupOn:g.on!==false,groupPulled:!!g.pulled,groupWeight:g.weight==null?1:+g.weight,groupCap:+g.cap||0,groupGap:+g.gap||0,kindName:k.name,kindOn:k.on!==false,kindCap:gdLimitNow(kv.cap,s),kindGap:+kv.gap||0,kindSpoken:k.spoken,kindMix:gdMix(k.id,s),kindSolemnOff:k.solemnOff===true,onTour:!!g.tour,groupLife:g.life||""});
   /* a per-point item: one for each point of the wall in view, its id and label naming the point, each with its own memory */
   if(it.perPoint&&!defs)(D.wall.wallPois||[]).forEach(function(p){var n=L(p.name),x={id:it.id+":"+p.id,base:it.id,point:p.id,pointName:n,card:!!p.card,label:it.label.replace(/\{point\}/g,n)};if(it.ptJokes)x.jokes=gdPtJokes(p.id);out.push(Object.assign({},o,x))});
   else out.push(o)})})});return out}
@@ -693,3 +697,15 @@ function gdWordSuggest(l){var all=(ui.fullSteps||D.tour.guideSteps).filter(funct
   return out.sort(function(a,b){return a.flags.length-b.flags.length||b.n-a.n||a.secs-b.secs||(a.w<b.w?-1:1)})}
 /* a suggestion in words: "palace: 2 times in steps 7-8 (0:16)" */
 function gdWordLine(c){return c.w+": "+c.n+" times in "+gdSpanWords(c.span)+" ("+gdMmss(c.secs)+")"}
+/* the voice registry (services/voice-coverage.js): every item that can speak, from its settings (Spoken, or As the kind with a kind that
+   speaks once the guide is heard), each of its lines, filled once per wall point when its words name one ({point}, {year}); a season's
+   and a joke's lines are its variants; the tour's invitation per point (A tour of {point}?, and Continue the tour of {point}? at each step) */
+function gdSpeaks(it){var k=gdKindById(it.kind);return it.spoken==="heard"||(it.spoken==="kind"||!it.spoken)&&!!k&&k.spoken==="heard"}
+on("voice.lines",function(R){var O="guidance/catalog",W=WALLS.ribeira.pois;
+  Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id];if(!it||it.id==="tourof"||it.form==="beat"||!gdSpeaks(it))return;
+    var keys=it.seasons?it.seasons.map(function(s){return s.says}):gdLineKeys(it);
+    keys.forEach(function(k){var one=Object.assign({},it,{says:k,saysAud:null,saysBack:null,saysCard:null,seasons:null,ptJokes:null,pick:null}),raw=TXT(k);
+      if(/\{(point|year)\}/.test(raw))W.forEach(function(p){if(k===it.saysCard&&!p.card)return;R.add(O,"The mascot's tip “"+it.label+"” on "+wordIn(p.name,"en"),gdLine(one,false,{point:String(wordIn(p.name,R.lang)),year:gdYearOf(p.id)}))});
+      else R.add(O,"The mascot's tip “"+it.label+"”",gdLine(one,false,{}))})});
+  var tf=D.guidance.items.tourof;if(tf)R.points.forEach(function(p){var nm=vsName(p.id),mn=tourMinutes(p.id),pn=R.name(p.id);R.add(O,"A tour of "+nm+"? (the invitation)",gdLine(tf,false,{point:pn,min:mn}));
+    var n=svTour(p.id).length;for(var c=1;c<=n;c++)R.add(O,"Continue the tour of "+nm+"? (step "+c+" of "+n+")",gdLine(tf,false,{point:pn,min:mn,cont:c,of:n}))})});

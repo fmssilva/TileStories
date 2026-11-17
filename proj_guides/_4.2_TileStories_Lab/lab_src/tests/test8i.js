@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.guide.voice="device";D.card.hints.on=false;LAB.previewBar=false;P.lang="en";D.guide.panel="classic";renderAll(false)');
+  await R('D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.lang="en";D.guide.panel="classic";renderAll(false)');
   // the voice: the browser has not loaded its voices yet (the first getVoices() is empty); the first step still speaks
   // the browser's voices arrive 700 ms after the tap (as on a fresh page, where the first getVoices() is empty)
   await R('window.__vAt=Infinity;var g0=speechSynthesis.getVoices.bind(speechSynthesis);speechSynthesis.getVoices=function(){return performance.now()<window.__vAt?[]:g0()};VOICES=[]');
@@ -27,7 +27,7 @@ const url = labUrl('#probe');
   await R('stopTour();P.lang="en"');
   // the highlight: a read step, muted (a tick per word, ~353 ms), so the timing is known
   const ri = await R('D.tour.guideSteps.findIndex(function(s){return s.act==="read"})');
-  const run = async (mode, extra, wait) => { await R(`P.guideMute=true;D.guide.hl="${mode}";${extra || ''};startTour();G.i=${ri};runStep()`); await p.waitForTimeout(wait || 2600); };
+  const run = async (mode, extra, wait) => { await R(`P.guide.mute=true;D.guide.hl="${mode}";${extra || ''};startTour();G.i=${ri};runStep()`); await p.waitForTimeout(wait || 2600); };
   const snap = 'var t=G.hl.target,ws=t?[].slice.call(t.querySelectorAll(".gw")):[];ws.map(function(w){return[w.classList.contains("hl-on")?1:0,+w.style.getPropertyValue("--t")||0,w.classList.contains("hl-un")?1:0]})';
   const headOf = s => s.findIndex(x => x[0] === 1);
   await run('comet', 'D.guide.trail=4;D.guide.glide=true');
@@ -70,12 +70,12 @@ const url = labUrl('#probe');
     ok(`${dark ? 'dark' : 'light'}: the head, the trail, the unread words and the captions at 4.5:1 or more`, Object.values(c).every(v => v >= 4.5), c);
     await R('stopTour()');
   }
-  await R('P.profile.mode="phone";D.guide.glide=true;P.guideMute=false;renderAll(false)');
+  await R('P.profile.mode="phone";D.guide.glide=true;P.guide.mute=false;renderAll(false)');
   // the text goes back to normal when the guide moves on or stops
   await run('comet', '', 1500); await R('stopTour()');
   ok('after the tour, the block text is plain again', await R('!document.querySelector(".gread")&&!document.querySelector("#ph .hl-on,#ph .hl-said,#ph .hl-un")&&![].some.call(document.querySelectorAll("#ph .gw"),function(w){return w.getAttribute("style")})'));
   // the Editor: Captions has the style, Trail, Glide and a Try; Narration has the voice in this browser
-  ok('Editor: Highlight style (4), Trail, Glide, Try, Voice in this browser', await R('ui.tab="guide";renderEditor();var c=ed.querySelector(\'[data-fo="gt:speech"]\'),v=ed.querySelector(\'[data-fo="gt:voice"]\');!!c&&c.querySelectorAll(\'[data-k="@D.guide.hl"] button, .seg [data-v]\').length>=0&&/Highlight style/.test(c.textContent)&&/Comet/.test(c.textContent)&&/Sentence \\+ word/.test(c.textContent)&&/Trail/.test(c.textContent)&&/Glide/.test(c.textContent)&&!!c.querySelector("[data-hltry]")&&!!v&&!!v.querySelector(\'select[data-sel="@D.guide.voice_en"]\')'));
+  ok('Editor: Highlight style (4), Trail, Glide, Try, Voice in this browser', await R('ui.tab="guide";renderEditor();var c=ed.querySelector(\'[data-fo="gt:speech"]\'),v=ed.querySelector(\'[data-fo="gt:voice"]\');!!c&&c.querySelectorAll(\'[data-k="@D.guide.hl"] button, .seg [data-v]\').length>=0&&/Highlight style/.test(c.textContent)&&/Comet/.test(c.textContent)&&/Sentence \\+ word/.test(c.textContent)&&/Trail/.test(c.textContent)&&/Glide/.test(c.textContent)&&!!c.querySelector("[data-hltry]")&&!!v&&!!v.querySelector(\'select[data-sel="@D.guide.voice.device.en"]\')'));
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close();

@@ -6,8 +6,19 @@
    LAB the Lab's own tools, never ported: Preview & Test, the preview bar, the self-test, the probe.
    Set here: the Block Library's motions, interactions, effects, element styles and patterns, and the roots' first values. */
 var uid=200;function nid(p){return p+(++uid)}
+/* the guide's default voice set, by its id (the developer: the voice the Ribeira Palace's tour is told in) */
+var VOICE_DEFAULT="azure-ryan-duarte";
 var D={
- guide:{},     /* new: the guide-config asset (GuideConfig): guide/tour.js and the guide's modules */
+ guide:{       /* new: the guide-config asset (GuideConfig): guide/tour.js and the guide's modules */
+  /* the voice (GuideConfig.voice, a GuideVoiceSettings; services/voice.js resolves it, VOICE_MAP.md §2):
+     set     a VoiceSet id, or "device" (the phone's voice for every line and answer)
+     live    the live voice: provider "set" (the set's provider and voices) | "azure" | "eleven" | "device"; ids per language when
+             the provider is not the set's; the ElevenLabs model
+     device  the device voice per language, "" = the best for the accent
+     noRec   a line the set has not recorded: "voice" (live when its key is here, else the device) | "silent" (the words on screen)
+     speed   the author's speed; speeds: the AudioSpeedRule preset (narration | wide | off) the chip and Settings offer
+     answers spoken: the answers read aloud */
+  voice:{set:VOICE_DEFAULT,live:{provider:"set",ids:{},model:"eleven_flash_v2_5"},device:{en:"",pt:""},noRec:"voice",speed:1,speeds:"wide",answers:{spoken:true}}},
  agent:{},     /* new: the guide-config asset, its Ask part: agent/agent.js */
  tour:{},      /* new: the tour per marker (GuideTour): the script, the tours, the games' words, the jokes, Ask's suggestions */
  guidance:{},  /* new: the GuidanceCatalog asset: guidance/catalog.js */
@@ -15,7 +26,9 @@ var D={
  poi:{},       /* config.json POIData / POICardData, the open point's: core/content.js, card/hero.js */
  wall:{},      /* config.json WallConfigData: the points, the languages, the terms, the audiences */
  words:{},     /* CardStrings.asset (the CardStringTable): core/words.js */
- app:{},       /* config.json app settings (W's App tab): the audiences, the times, the onboarding (core/profile.js) */
+ app:{        /* config.json app settings (W's App tab): the audiences, the times, the onboarding (core/profile.js) */
+  /* what the visitor may change (W's D.app.settings): guide = the guide's choices in Settings › The guide, each offered or not */
+  settings:{guide:{voice:true,speed:true,captions:true,music:true,mascot:false}}},
  blocks:{family:"rise",replay:"every",   /* config.json card_settings: the Block Library */
  motions:[
   {id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0},
@@ -89,6 +102,8 @@ var D={
   {id:"pt7",name:"Then and Now",cat:"Interactive",rows:[{kind:"heading",style:"st6"},{kind:"before_after",style:"st35"},{kind:"paragraph",style:"st8"}]},
   {id:"pt8",name:"Scrollytelling",cat:"Interactive",rows:[{kind:"scrolly",style:"st39"}]}]
  }};
+/* P.guide: the visitor's guide choices over the author's (where D.app.settings.guide offers them): voice (a set id or "device"), speed,
+   captions, music (a track id or "off"), musicVol (0-100), mute (the dock's sound button); Forget clears them all */
 var P={lang:"en",guide:{}};
 var ui={tab:"card",step:1,view:"demo",single:false,level:1,q:"",cat:"All",op:{},
  sel:{layer:"motion",kind:"callout",style:"st10",motion:"rise",inter:"flip",effect:"e_arches",pattern:"pt1",block:"Story",row:"r1",cblock:"b_story",picker:null}};

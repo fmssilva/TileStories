@@ -32,7 +32,7 @@ const fileUrl = 'file:///' + path.join(__dirname, '..', 'tilestories-lab.html').
   ok('[local] over the local server the page is on this computer (labLocal)', await R('labLocal()'));
 
   // ---------- [glb] [photo] [figure] ----------
-  await R('P.guideMute=true;P.introSeen=true;D.guidance.on=false;D.guide.azuStyle="glb";ui.view="card";ui.stop="half";renderAll(false);Azu3D.load();""');
+  await R('P.guide.mute=true;P.introSeen=true;D.guidance.on=false;D.guide.azuStyle="glb";ui.view="card";ui.stop="half";renderAll(false);Azu3D.load();""');
   await p.waitForFunction(() => LAB.run('Azu3D.state().ready||Azu3D.state().failed'), null, { timeout: 30000 }).catch(() => {});
   const g = JSON.parse(await R('var s=Azu3D.state();JSON.stringify({ready:s.ready,failed:s.failed,err:s.err,parses:s.parses,model:s.model})'));
   ok('[glb] the 3D mascot\'s model loads over http (fetched from assets/mascot/, parsed, drawn)', g.ready && !g.failed && g.parses >= 1 && g.model === 'explorer', g);
@@ -48,7 +48,7 @@ const fileUrl = 'file:///' + path.join(__dirname, '..', 'tilestories-lab.html').
   const qerrs = []; q.on('pageerror', e => qerrs.push(e.message));
   await go(q, fileUrl);
   const Q = src => q.evaluate(s => LAB.run(s), src);
-  await Q('P.guideMute=true;D.guidance.on=false;ui.view="card";ui.stop="half";renderAll(false);Azu3D.load();""');
+  await Q('P.guide.mute=true;D.guidance.on=false;ui.view="card";ui.stop="half";renderAll(false);Azu3D.load();""');
   await q.waitForFunction(() => LAB.run('Azu3D.state().ready||Azu3D.state().failed'), null, { timeout: 30000 }).catch(() => {});
   await q.waitForTimeout(400);
   const f1 = JSON.parse(await Q('var n=document.querySelector("[data-filenote]");JSON.stringify([location.protocol,!!scr.querySelector(".hero"),ed.querySelectorAll(".row").length,labLocal(),D.guide.azuStyle,Azu3D.state().failed,n?n.textContent:null,ed.querySelectorAll("[data-filenote]").length])'));

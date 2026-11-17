@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;ui.view="card";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;ui.view="card";ui.stop="full";renderAll(false)');
   // record every reaction class Azu gets
   await R('window.RX=[];new MutationObserver(function(ms){ms.forEach(function(m){var c=m.target.className&&m.target.className.baseVal===undefined?m.target.className:"";(c.match(/r-\\w+|blink/g)||[]).forEach(function(x){if(RX[RX.length-1]!==x)RX.push(x)})})}).observe(ph,{subtree:true,attributes:true,attributeFilter:["class"]})');
   const start = async (extra) => { await R(`if(G.on)stopTour();gdResetVisitor();${extra || ''};startTour();G.i=0;runStep()`); await p.waitForTimeout(700); };
@@ -45,7 +45,7 @@ const url = labUrl('#probe');
   await R('D.guidance.kinds.forEach(function(k,i){k.on=window.__k0[i]});');
   await R('D.poi.solemn=false');
   // 6. the mouth follows the words (and stays still when asked)
-  await start('D.guide.speed=0.8'); await p.waitForTimeout(400);
+  await start('D.guide.voice.speed=0.8'); await p.waitForTimeout(400);
   const ds = new Set(); for (let i = 0; i < 30; i++) { ds.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await p.waitForTimeout(50); }
   ok('The mouth changes shape with the words (3+ shapes in 1.5 s)', ds.size >= 3, ds.size);
   await start('D.guide.lips=false'); await p.waitForTimeout(400);

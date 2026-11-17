@@ -7,27 +7,13 @@ function pointName(){var h=document.querySelector("#scr .hero h2");return h?h.te
 
 /* ----- the page: nothing above or below the phone (its frame is scaled to the window: screen/device.js) ----- */
 
-/* ----- the voice survives a pause: pausing stops it and keeps the word; going on speaks again from that word (as the app seeks
-   its recorded audio). A voice that fails, or goes quiet without a pause, starts again from its word once, then the words go on by time ----- */
-on("sayDevice.before",function(text,onWord,onEnd){if(!G.sayInner)G.sayArgs={text:text,onWord:onWord,onEnd:onEnd,from:0,retries:0}});
-on("sayDevice.after",function(){
-  if(G.utter){var u=G.utter;u.addEventListener("error",function(e){if(G.utter!==u||e.error==="interrupted"||e.error==="canceled")return;speakFrom(G.hl&&G.hl.k>=0?G.hl.k:0,true)});
-    u.addEventListener("boundary",function(){G.lastWordAt=performance.now()});G.lastWordAt=performance.now()}});
-function speakFrom(k,retry){var a=G.sayArgs;if(!a)return;var full=G.words.slice(),w=full[k];if(!w){a.onEnd();return}
-  if(retry){a.retries++;if(a.retries>1){ui.guideMuteOnce=true}}
-  var off=k,sub=a.text.slice(w.i);G.sayInner=true;var mute=P.guideMute;if(ui.guideMuteOnce)P.guideMute=true;
-  sayDevice(sub,function(j){a.onWord(j+off)},a.onEnd);P.guideMute=mute;ui.guideMuteOnce=false;G.sayInner=false;
-  G.words=full;if(G.hl){G.hl.k=k;G.hl.p=k;G.hl.at=performance.now()}}
-/* pauseTour and resumeTour: a feature may answer for them (the latest first). pauseNow pauses whatever speaks: a source with its own
-   audio pauses it (pauseNow.voice, and resumeNow.voice plays it on); else the device voice stops and keeps its word */
+/* ----- pause and resume: the tour stops and goes on; its voice is the voice service's (services/voice.js: an audio pauses and plays on,
+   the device voice stops at its word and speaks on from it). pauseTour and resumeTour: a feature may answer for them (the latest first) ----- */
 function pauseTour(){if(firstAnswer("pauseTour.answer")===undefined)pauseNow()}
-function pauseNow(){if(!G.on)return;G.paused=true;if(firstAnswer("pauseNow.voice")===undefined&&G.utter){G.pausedAt=G.hl&&G.hl.k>=0?G.hl.k:0;G.utter=null;deviceVoiceCancel();G.resumeVoice=true}renderGuide()}
+function pauseNow(){if(!G.on)return;G.paused=true;voicePause();renderGuide()}
 function resumeTour(){if(firstAnswer("resumeTour.answer")!==undefined||!G.on)return;G.paused=false;G.askOpen=false;
-  if(firstAnswer("resumeNow.voice")!==undefined){renderGuide();return}
-  if(G.resumeVoice){G.resumeVoice=false;renderGuide();speakFrom(G.pausedAt||0,false);return}
+  if(voiceResume()){renderGuide();return}
   if(!G.utter&&!G.timer&&!G.waiting&&!G.tryWait)runStep();renderGuide()}
-/* the device voice gone quiet for 4 s while speaking, not paused: start again from its word */
-setInterval(function(){if(!G.on||G.paused||!G.utter||G.recAudio||!G.lastWordAt||!(G.hl&&G.hl.seen))return;if(performance.now()-G.lastWordAt>4000&&deviceVoiceSpeaking()){G.lastWordAt=performance.now();speakFrom(G.hl&&G.hl.k>=0?G.hl.k:0,true)}},1000);
 
 /* ----- the introduction: on the first tour (or every tour), Azu walks in and says who it is and how to ask ----- */
 on("runStep.before",function(){if(G.introPending&&G.i===0){G.introPending=false;D.tour.guideSteps.splice(0,0,introStep());G.introNow=true}
@@ -117,3 +103,5 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(intr
 rowDemos({"D.guide.insist":{tour:"g2",ring:".gcoach|.gfocus"},"D.guide.insistAfter":{tour:"g2",ring:".gcoach|.gfocus"},
   "D.guide.onScroll":{tour:"g1",act:function(){G.userScrollAt=performance.now();scr.dispatchEvent(new WheelEvent("wheel",{deltaY:300,bubbles:true}));scr.scrollTop+=360},ringAfter:1200,ring:".gdock|.gresume"},
   "D.guide.intro":{tour:true,intro:true,ring:".mascot"}});
+/* the voice registry (services/voice-coverage.js): the try nudges, Moving on and the after-words of a gesture */
+on("voice.lines",function(R){["guide_moving_on","guide_nudge_flip_1","guide_nudge_flip_2","guide_nudge_drag_1","guide_nudge_drag_2","guide_nudge_answer_1","guide_nudge_answer_2","guide_try_moveon","guide_after_flip","guide_after_answer"].forEach(function(k){R.add("guide/person","Invite to try · "+(TXP[k]||k),R.tx(k))})});

@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=true;P.lang="en";P.guideMute=true;ui.view="story";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=true;P.lang="en";P.guide.mute=true;ui.view="story";ui.stop="full";renderAll(false)');
   const r2 = () => R('scr.querySelector(\'[data-ref="r:r2"]\').textContent');
   // 1. Explorer reads the default; Family and Expert their own words; a field without its own words falls back
   const def = await r2();

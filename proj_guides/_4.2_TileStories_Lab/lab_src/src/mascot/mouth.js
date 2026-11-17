@@ -1,4 +1,4 @@
-/* The real mouth: Azure's facial curves for the live answers and the recorded lines, the loudness for other voices. */
+/* The real mouth: Azure's facial curves for the live answers and the recorded lines, the loudness for other voices (the live voice itself: services/voice-live.js). */
 var MOUTH_ALPHA="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
 /* a recorded line's curves: three characters a frame, 30 frames a second (voicebench/render.py) */
 function mouthDecode(s){var f=[];for(var i=0;i+2<s.length;i+=3)f.push([MOUTH_ALPHA.indexOf(s[i])/63,MOUTH_ALPHA.indexOf(s[i+1])/63,MOUTH_ALPHA.indexOf(s[i+2])/63]);return{fps:30,f:f}}
@@ -36,26 +36,12 @@ function ldStop(keep){if(LD.raf)cancelAnimationFrame(LD.raf);LD.raf=0;LD.audio=n
 function ldShapeFromVis(vis){return function(t){var s="A";for(var i=0;i<vis.length&&vis[i].t<=t;i++)s=vis[i].s;return s}}
 function ldShapeFromWords(){return function(){var k=G.hl&&G.hl.k,w=k>=0&&G.words[k];return w?shapesOf(w.w)[0]:"M"}}
 
-/* ----- Azure live, with the facial curves (SSML asks for them; word offsets map back to the text) ----- */
-function lvSsml(text,voice){var head='<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="'+voice.slice(0,5)+'"><voice name="'+voice+'"><mstts:viseme type="FacialExpression"/>',body="",back=[];
-  for(var i=0;i<text.length;i++){var c=text[i],e=c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":c;body+=e;for(var j=0;j<e.length;j++)back.push(i)}return{ssml:head+body+"</voice></speak>",at:head.length,back:back}}
-function lvAzure(text){var k=window.LABKEYS;return lvSdk().then(function(SDK){return new Promise(function(res,rej){
-    var voice=azureVoice(P.lang),cfg=SDK.SpeechConfig.fromSubscription(k.azure,k.azureRegion);cfg.speechSynthesisVoiceName=voice;
-    cfg.speechSynthesisOutputFormat=SDK.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3;
-    var syn=new SDK.SpeechSynthesizer(cfg,null),chunks=[],bounds=[],sm=lvSsml(text,voice),ids=0;
-    syn.visemeReceived=function(s,e){ids++;if(e.animation)try{chunks.push(JSON.parse(e.animation))}catch(x){}};
-    syn.wordBoundary=function(s,e){var o=e.textOffset-sm.at;if(o>=0&&o<sm.back.length)bounds.push({t:e.audioOffset/1e7,d:(e.duration||0)/1e7,o:sm.back[o]})};
-    syn.speakSsmlAsync(sm.ssml,function(r){try{syn.close()}catch(x){}if(r.reason!==SDK.ResultReason.SynthesizingAudioCompleted){rej(new Error("Azure: "+(r.errorDetails||"no audio")));return}
-      var ws=lvWords(text),times=[];bounds.forEach(function(b){for(var n=0;n<ws.length;n++)if(b.o>=ws[n].i&&b.o<ws[n].i+ws[n].w.length){if(!times[n])times[n]=[b.t,b.t+Math.max(.05,b.d)];break}});
-      chunks.sort(function(a,b){return a.FrameIndex-b.FrameIndex});var f=[];chunks.forEach(function(c){(c.BlendShapes||[]).forEach(function(b){f.push(mouthOfBlend(b))})});
-      res({audio:r.audioData,words:lvFill(times,ws.length),vis:[],mouth:f.length?{fps:60,f:f}:null,shapes:f.length||ids,from:f.length?"Azure's facial curves":"Azure's visemes"})},
-      function(e){try{syn.close()}catch(x){}rej(new Error("Azure: "+e))})})})}
 /* the live answer: Azure's curves, or the loudness with the letters (ElevenLabs) */
 on("lvPlay.after",function(text,r){var a=G.recAudio;if(!a)return;
   if(r.mouth)mtStart(a,r.mouth,"curves");else if(r.vis&&r.vis.length)ldStart(a,ldShapeFromVis(r.vis))});
 /* the recorded lines: their curves when the set has them (Azure), else the loudness with the words' letters */
 on("say.after",function(text){var a=G.recAudio;if(!a||!G.utter||G.utter.live||MT.audio===a||LD.audio===a)return;
-  var r=G.sayNow&&G.sayNow.src==="recorded"&&G.sayNow.text===text?recFile(text):null;if(!r)return;if(r.file&&r.file.mouth)mtStart(a,mouthDecode(r.file.mouth),"curves");else ldStart(a,ldShapeFromWords())});
+  var n=voiceNow(),r=n&&n.src==="recorded"&&n.text===text?recFile(text):null;if(!r)return;if(r.file&&r.file.mouth)mtStart(a,mouthDecode(r.file.mouth),"curves");else ldStart(a,ldShapeFromWords())});
 on("stopSpeech.before",function(){if(MT.audio)mtStop();if(LD.audio)ldStop()});
 /* the moment's mouth, for the Editor and the checks */
 function mouthNow(){return{kind:MT.kind||(G.visTrack?"shapes":"letters"),talk:AzuGL.get("talk"),m3d:Azu3D.morphNow("Open")}}

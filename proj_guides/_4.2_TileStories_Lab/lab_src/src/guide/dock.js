@@ -47,7 +47,7 @@ function stepSecs(st){if(!st)return 0;var t=stepText(st),sp=guideSpeed(),r=typeo
   if(w&&w.length)return w[w.length-1][1]/sp+.7;return Math.max(1,(t.match(/\S+/g)||[]).length)*60/(170*sp)+.7}
 function dkTimes(){var a=[],tot=0;for(var j=0;j<D.tour.guideSteps.length;j++){var s=stopSecs(j);a.push({at:tot,len:s});tot+=s}return{stops:a,tot:tot}}
 /* the share of the line said: the stop's own line (a recorded line by its clock, else its words) */
-function dkShare(){var st=D.tour.guideSteps[G.i];if(!st||!G.sayLine||G.sayLine.text!==stepText(st))return 0;if(G.recAudio&&G.recAudio.duration>0)return Math.min(1,G.recAudio.currentTime/G.recAudio.duration);
+function dkShare(){var st=D.tour.guideSteps[G.i];if(!st||!voiceSaying(stepText(st)))return 0;if(G.recAudio&&G.recAudio.duration>0)return Math.min(1,G.recAudio.currentTime/G.recAudio.duration);
   var w=(G.words||[]).length,k=G.hl&&G.hl.k>=0?G.hl.k+1:0;return w?Math.min(1,k/w):0}
 function dkElapsed(T){var c=T.stops[G.i];return c?c.at+dkShare()*(c.len-.7):0}
 function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
@@ -69,7 +69,7 @@ function tpLines(text){var ws=String(text||"").match(/\S+/g)||[],out=[],a=0;for(
     if(/[.!?…]["”»)]*$/.test(w)||(/[,:;—]["”»)]*$/.test(w)&&n>=5)||n>=12||i===ws.length-1){out.push({a:a,b:i});a=i+1}}return{ws:ws,ls:out}}
 function tpLineOf(ls,k){for(var i=0;i<ls.length;i++)if(k<=ls[i].b)return i;return Math.max(0,ls.length-1)}
 /* the word being said in this text (its index), when this text is the line being said */
-function dkWordK(text){return G.sayLine&&G.sayLine.text===text&&G.hl&&G.hl.k>=0?G.hl.k:-1}
+function dkWordK(text){return voiceSaying(text)&&G.hl&&G.hl.k>=0?G.hl.k:-1}
 function tpWords(Pl,a,b,k){var h="";for(var j=a;j<=b;j++)h+=(j>a?" ":"")+'<span class="tw'+(j<k?" said":j===k?" on":"")+'" data-k="'+j+'">'+esc(Pl.ws[j])+'</span>';return h}
 function tpHtml(text,variant){var Pl=tpLines(text),k=dkWordK(text),i=tpLineOf(Pl.ls,Math.max(0,k));
   if(variant==="mini"){var l=Pl.ls[i];if(!l)return'<div class="gd-tp tp-mini" data-line="0" data-v="mini"><p class="tp-now">&nbsp;</p></div>';var a0=k>l.a+2?k-2:l.a;return'<div class="gd-tp tp-mini" data-line="'+i+'" data-v="mini"><p class="tp-now">'+(a0>l.a?"…":"")+tpWords(Pl,a0,l.b,k)+'</p></div>'}
@@ -78,7 +78,7 @@ function tpHtml(text,variant){var Pl=tpLines(text),k=dkWordK(text),i=tpLineOf(Pl
   return'<div class="gd-tp tp-'+variant+'" data-line="'+i+'" data-v="'+variant+'">'+out+'</div>'}
 function dkWordsOn(){return D.guide.pWords!=="off"&&!!guideSetting("captions")}
 /* the words move on with the voice: a new line slides up; within a line the word said is marked */
-function dkWord(k){if(!dkWordsOn()||G.tpText==null||!G.sayLine||G.sayLine.text!==G.tpText)return;var Pl=tpLines(G.tpText);
+function dkWord(k){if(!dkWordsOn()||G.tpText==null||!voiceSaying(G.tpText))return;var Pl=tpLines(G.tpText);
   ph.querySelectorAll(".gdock .gd-tp").forEach(function(tp){var i=tpLineOf(Pl.ls,Math.max(0,k));if(tp.dataset.v==="mini"){var x0=document.createElement("div");x0.innerHTML=tpHtml(G.tpText,"mini");tp.replaceWith(x0.firstChild);return}if(String(i)!==tp.dataset.line){var v=tp.dataset.v,x=document.createElement("div");x.innerHTML=tpHtml(G.tpText,v);var n=x.firstChild;if(!reduceMotion()&&+i>+tp.dataset.line)n.classList.add("tp-up");tp.replaceWith(n);return}
     tp.querySelectorAll(".tp-now .tw").forEach(function(w){var j=+w.dataset.k;w.classList.toggle("said",j<k);w.classList.toggle("on",j===k)})});
   ph.querySelectorAll(".gdock .gm-now .tw").forEach(function(w){var j=+w.dataset.k;w.classList.toggle("said",j<k);w.classList.toggle("on",j===k)})}
@@ -92,7 +92,8 @@ function dkPP(c){var p=G.paused;return'<button type="button" class="'+c+'" data-
 function dkStopB(c){return'<button type="button" class="'+c+'" data-g="stop" aria-label="'+TXH("guide_ctrl_stop")+'">'+fi("stop")+'</button>'}
 function dkStep(k,c){return'<button type="button" class="'+c+'" data-g="'+k+'" aria-label="'+TXH("guide_ctrl_"+k)+'">'+fi(k)+'</button>'}
 function spd(v){return String(+(+v).toFixed(2))}
-function dkSpeed(){if(D.guide.pSpeed===false)return"";var v=guideSpeed();return'<button type="button" class="gd-speed" data-g="speed" aria-label="'+esc(fmt(TXT("dock_speed"),spd(v)))+'">'+spd(v)+'×</button>'}
+/* the speed chip: shown when the panel has it and the speeds offer a choice (AudioSpeedRule.OffersChoice: Off has only normal speed) */
+function dkSpeed(){if(D.guide.pSpeed===false||voiceSpeeds().length<2)return"";var v=guideSpeed();return'<button type="button" class="gd-speed" data-g="speed" aria-label="'+esc(fmt(TXT("dock_speed"),spd(v)))+'">'+spd(v)+'×</button>'}
 /* round 21: back 10 s and forward 10 s beside Play (guide/controls.js's seekBy, on the tour's timeline) */
 function dkSkip(k,c){return'<button type="button" class="gd-skip '+(c||"")+'" data-g="'+k+'" aria-label="'+TXH(k==="back10"?"dock_back10":"dock_fwd10")+'"><svg viewBox="0 0 24 24" aria-hidden="true" class="si sk10">'+FI[k]+'</svg></button>'}
 function dkCtl(c){return'<div class="gd-ctl'+(c?" "+c:"")+'">'+dkSpeed()+dkStep("prev","gd-pn")+dkSkip("back10")+dkPP("gd-play")+dkSkip("fwd10")+dkStep("next","gd-pn")+dkStopB("gd-stopb")+'</div>'}

@@ -22,7 +22,7 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('undoSnap=function(){return false}'); console.log('MUTATION: the Editor\'s changes take no step'); }
-  await R('P.guideMute=true;P.introSeen=true;D.guidance.on=false;D.card.hints.on=false;ui.view="card";ui.stop="half";renderAll(false);""'); await W(500);
+  await R('P.guide.mute=true;P.introSeen=true;D.guidance.on=false;D.card.hints.on=false;ui.view="card";ui.stop="half";renderAll(false);""'); await W(500);
 
   // ---------- [roots] ----------
   const roots = JSON.parse(await R('JSON.stringify({S:typeof S,D:Object.keys(D),P:typeof P,ui:typeof ui,LAB:typeof LAB,run:typeof LAB.run})'));
@@ -91,12 +91,12 @@ const url = labUrl('#probe');
   // ---------- [never] the visitor's choices, a tap on the phone, the self-test's walk ----------
   await R('ui.view="card";ui.stop="half";setOverlay("settings",true);renderAll(false);""'); await W(500);
   const d0 = await R('JSON.stringify(D)');
-  await p.locator('#ph [data-gset="speed|1.2"]').first().click(); await W(200); await p.locator('#ph [data-gset="voice|device"]').first().click(); await W(200);
+  await p.locator('#ph [data-gset="speed|1.25"]').first().click(); await W(200); await p.locator('#ph [data-gset="voice|device"]').first().click(); await W(200);
   await p.locator('#ph [data-prof="mode|dark"]').first().click(); await W(200);
-  const vis = JSON.parse(await R(`JSON.stringify({steps:undoPast.length,same:JSON.stringify(D)===${JSON.stringify(d0)},pg:P.guide,dg:[D.guide.speed,D.guide.voice],speed:guideSpeed(),voice:guideSetting("voice"),dark:themeMode()==="dark"&&P.profile.mode==="dark",pressed:ph.querySelector('[data-gset="speed|1.2"]').getAttribute("aria-pressed")})`));
-  ok('[never] a visitor\'s choices on the phone (Settings › The guide: Faster, Device voice; Dark; real taps) write P, never D, and take no step',
-    vis.steps === 0 && vis.same && vis.pg.speed === 1.2 && vis.pg.voice === 'device' && vis.dg[0] === 1 && vis.dg[1] === 'recorded' && vis.dark === true && vis.pressed === 'true', vis);
-  ok('[visitor] the guide speaks at the visitor\'s speed and voice (guideSetting: P.guide over D.guide)', vis.speed === 1.2 && vis.voice === 'device', vis);
+  const vis = JSON.parse(await R(`JSON.stringify({steps:undoPast.length,same:JSON.stringify(D)===${JSON.stringify(d0)},pg:P.guide,dg:[D.guide.voice.speed,D.guide.voice.set],speed:guideSpeed(),voice:voicePlan("line").set,dark:themeMode()==="dark"&&P.profile.mode==="dark",pressed:ph.querySelector('[data-gset="speed|1.25"]').getAttribute("aria-pressed")})`));
+  ok('[never] a visitor\'s choices on the phone (Settings › The guide: 1.25×, the phone\'s voice; Dark; real taps) write P, never D, and take no step',
+    vis.steps === 0 && vis.same && vis.pg.speed === 1.25 && vis.pg.voice === 'device' && vis.dg[0] === 1 && vis.dg[1] === 'azure-ryan-duarte' && vis.dark === true && vis.pressed === 'true', vis);
+  ok('[visitor] the guide speaks at the visitor\'s speed and voice (the voice service: P.guide over D.guide.voice)', vis.speed === 1.25 && vis.voice === 'device', vis);
   await R('P.profile.mode="phone";setOverlay("settings",false);ui.stop="half";renderAll(false);""'); await W(500);
   const g = await p.locator('#grab').boundingBox(); await p.mouse.click(g.x + g.width / 2, g.y + g.height / 2); await W(600);
   const tap = JSON.parse(await R('JSON.stringify([ui.stop,undoPast.length])'));
@@ -110,8 +110,8 @@ const url = labUrl('#probe');
   await R('ui.tab="card";ui.level=9;ui.op={};renderEditor();""'); await W(300);
   const fg = p.locator('[data-forget]').first();
   if (await fg.count()) { await fg.scrollIntoViewIfNeeded(); await fg.click(); await W(300) }
-  const fo = JSON.parse(await R('JSON.stringify([Object.keys(P.guide).length,guideSpeed(),guideSetting("voice"),undoPast.length])'));
-  ok('[visitor] Forget clears the visitor\'s guide choices: the author\'s speed and voice again (and no step)', fo[0] === 0 && fo[1] === 1 && fo[2] === 'recorded' && fo[3] === 0, fo);
+  const fo = JSON.parse(await R('JSON.stringify([Object.keys(P.guide).length,guideSpeed(),voicePlan("line").set,undoPast.length])'));
+  ok('[visitor] Forget clears the visitor\'s guide choices: the author\'s speed and voice again (and no step)', fo[0] === 0 && fo[1] === 1 && fo[2] === 'azure-ryan-duarte' && fo[3] === 0, fo);
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

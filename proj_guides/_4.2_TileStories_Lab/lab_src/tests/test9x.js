@@ -7,8 +7,8 @@
 //   text and its help, every foldout open).
 // [voice] the default set is Ryan · Duarte by its id, not by its count; every line of the script for the Ribeira Palace has a recording,
 //   the Coverage list empty but for the live lines; the first introduction and the quiz promise are said by the recorded source
-//   (G.sayNow.src; the audio stubbed: play() resolves, "ended" follows).
-// [audit] no module but guide/voice.js touches the device voice or picks a voice (speechSynthesis, getVoices, a voice's name or id).
+//   (voiceNow().src; the audio stubbed: play() resolves, "ended" follows).
+// [audit] no module but the voice service (services/voice.js) touches the device voice or picks a voice (speechSynthesis, getVoices, a voice's name or id).
 // [intro] the new words, warm (no "Now", no "tap Ask"), EN and PT, about 8 s (its recording), naming a control on the screen at that moment.
 // [promise] the quiz promise's card covers neither the hero's title nor its line (the card's top below the line's bottom), EN and PT.
 // [tap here] the wall's Tap here.: its tail's tip meets the mascot's head (within 4 px, the test's own measure of the figure), the mascot
@@ -31,13 +31,13 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 700) : '')); };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   await until('voiceSets().length>0', 8000);
-  const MUT = 'currentSet=function(){var s=voiceSets(),n=function(x){return Object.keys(x.files||{}).length};return s.slice().sort(function(a,b){return n(b)-n(a)})[0]||null};' +
+  const MUT = 'var _gv=guideVoiceFor;guideVoiceFor=function(c){return _gv(Object.assign({},c,{voice:Object.assign({},c.voice,{set:""})}))};' +
     'D.words.tx.guide_intro={en:"Hi! I\'m {name}, and I\'ll be your guide. Ask me anything, at any time: just tap Ask. Now, let\'s meet {0}!",pt:"Olá! Sou o {name} e vou ser o seu guia. Basta tocar em Perguntar. Agora, vamos conhecer {0}!"};' +
     'freeHeight=function(){var box=scr.getBoundingClientRect(),lo=box.bottom;[".gcap",".gbar",".gdock",".gbubble",".gbtn-wrap.intour",".gtmore"].forEach(function(s){var e=ph.querySelector(s);if(e){var r=e.getBoundingClientRect();if(r.height)lo=Math.min(lo,r.top)}});return{top:box.top,bottom:lo}};heroWords=function(){return null};hsOn=function(){return false};GD_TIP=-40;gdGuessWait=function(){return 8};""';
   if (process.env.MUTATE) { await R(MUT); console.log('MUTATION: the set by its count, the old introduction, no room under a beat card, no mascot at the hero, the tail off the head, the guess at 8 s'); }
   /* the audio stubbed: a recorded line "plays" at once and ends 300 ms later (no sound, no file read) */
   await R('HTMLMediaElement.prototype.play=function(){var a=this;clearTimeout(a._stubT);a._stubT=setTimeout(function(){try{a.dispatchEvent(new Event("ended"))}catch(e){}},window.__stubMs||300);return Promise.resolve()};""');
-  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdBeatClose();if(G.gd.sc12)gd12Done([true,"",""]);gdStop("test");D.card.hints.on=false;LAB.previewBar=false;P.lang="${o && o.lang || 'en'}";P.guideMute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="phone";D.wall.theme.mode="light";LAB.rowDemo=false;LAB.gdSR=false;P.vis.speed=null;P.profile.audience="explorer";D.guide.voice="recorded";D.guide.panel="dock";D.guide.look="ink";D.guide.dockStart="mini";D.guide.mascot=true;D.guide.gbtn="both";D.guidance.on=false;`;
+  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdBeatClose();if(G.gd.sc12)gd12Done([true,"",""]);gdStop("test");D.card.hints.on=false;LAB.previewBar=false;P.lang="${o && o.lang || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="phone";D.wall.theme.mode="light";LAB.rowDemo=false;LAB.gdSR=false;P.guide.speed=null;P.profile.audience="explorer";D.guide.voice.set=VOICE_DEFAULT;D.guide.panel="dock";D.guide.look="ink";D.guide.dockStart="mini";D.guide.mascot=true;D.guide.gbtn="both";D.guidance.on=false;`;
   const box = async sel => p.locator('#ph ' + sel).first().boundingBox({ timeout: 2500 }).catch(() => null);
   const tapEl = async sel => { const r = await box(sel); if (!r) return false; await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
 
@@ -46,7 +46,7 @@ const url = labUrl('#probe');
   const fos = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s7mascot"] > .inner > details[data-fo]\'),function(d){return d.dataset.fo+"|"+d.querySelector("summary").textContent.split(" · ")[0]})');
   ok('[settings] 1 · The mascot holds its global settings, one foldout each, in this order: Who, Look, Voice, Speech on screen, Manner, Moments',
     JSON.stringify(fos) === JSON.stringify(['s7who|Who', 'gt:look|Look', 'gt:voice|Voice', 'gt:speech|Speech on screen', 'gt:manner|Manner', 'gt:moments|Moments']), fos);
-  const want = { s7who: ['Name', 'First introduction', 'Where the name shows'], 'gt:voice': ['The voice', 'Sources', 'Speed', 'A line with no recording', 'Voice in this browser', 'Voice of the answers', 'Coverage', 'Speaking now'],
+  const want = { s7who: ['Name', 'First introduction', 'Where the name shows'], 'gt:voice': ['The voice', 'Speeds', 'Speed', 'A line with no recording', 'Voice in this browser', 'Voice of the answers', 'Coverage', 'Speaking now'],
     'gt:speech': ['Highlight what is read', 'Highlight style', 'Trail', 'Glide', 'Words during a tour', 'Its height', "A tip's bubble", 'The panels in dark mode', 'Try'], 'gt:manner': ['Size', 'Liveliness', 'Mouth', 'How it moves', 'Moods', 'Tap on the mascot', 'Try'], 'gt:moments': ['Introduction', 'Walks to the wall', 'Try'] };
   const rows = await R(`var W=${JSON.stringify(want)},o={};Object.keys(W).forEach(function(id){var f=ed.querySelector('[data-fo="'+id+'"] > .inner');o[id]=f?[].map.call(f.querySelectorAll(":scope > .row > label"),function(l){return l.firstChild?l.firstChild.textContent:""}):null});o`);
   ok('[settings] ...each foldout holds its rows (the voice and the highlight borrowed from Narration, Ask and Captions)', Object.keys(want).every(k => JSON.stringify(rows[k]) === JSON.stringify(want[k])), rows);
@@ -101,30 +101,30 @@ const url = labUrl('#probe');
 
   // ---------- [voice] the default set by its id; the coverage; the recorded source ----------
   const v1 = await R('var s=voiceSets(),fake={id:"zz-more",provider:"azure",label:"Azure Neural · en-GB-Zed / pt-PT-Zed",voices:{en:"en-GB-ZedNeural",pt:"pt-PT-ZedNeural"},files:{},url:""};for(var i=0;i<2000;i++)fake.files["f"+i]={src:"x.mp3",text:"x"+i,lang:"en",words:[]};window.VOICESETS.push(fake);' +
-    'var a=[D.guide.voiceSet,VOICE_DEFAULT,currentSet().id,voiceSetName(currentSet())];D.guide.voiceSet="";a.push(currentSet().id);D.guide.voiceSet=VOICE_DEFAULT;window.VOICESETS=window.VOICESETS.filter(function(x){return x!==fake});a');
+    'var a=[D.guide.voice.set,VOICE_DEFAULT,currentSet().id,voiceSetName(currentSet())];D.guide.voice.set="";a.push(currentSet().id);D.guide.voice.set=VOICE_DEFAULT;window.VOICESETS=window.VOICESETS.filter(function(x){return x!==fake});a');
   ok('[voice] the default is Ryan · Duarte (Azure) by its id: a set with more lines does not take its place (Best available would)', v1[0] === 'azure-ryan-duarte' && v1[1] === 'azure-ryan-duarte' && v1[2] === 'azure-ryan-duarte' && v1[3] === 'Ryan · Duarte (Azure)' && v1[4] === 'zz-more', v1);
-  const cov = await R('var c=vsCoverage(),rib=guideScript().filter(function(x){return!x.live&&/Ribeira/.test(x.where)});[c.all,c.have,c.miss.map(function(x){return x.where+" · "+x.lang+" · "+x.text.slice(0,50)}).slice(0,6),rib.length,rib.filter(function(x){return!vsCovered(x,currentSet())}).length,c.live.length]');
+  const cov = await R('var c=voiceCoverage(""),rib=voiceLines().filter(function(x){return x.how!=="live"&&/Ribeira/.test(x.where)});[c.all,c.have,c.miss.map(function(x){return x.where+" · "+x.lang+" · "+x.text.slice(0,50)}).slice(0,6),rib.length,rib.filter(function(x){return!vsCovered(x,currentSet())}).length,c.composed.length]');
   ok(`[voice] every line of the script for the Ribeira Palace has its recording (${cov[3]} lines), and the Coverage list is empty but for the live lines (${cov[1]} of ${cov[0]} lines recorded, ${cov[5]} live)`, cov[3] > 100 && cov[4] === 0 && cov[0] > 400 && cov[1] === cov[0] && cov[2].length === 0 && cov[5] >= 2, cov);
   await R('ui.tab="guide";ui.level=9;ui.op={};renderEditor();""');
   const covRow = await R('var r=ed.querySelector(\'[data-fo="gt:voice"] .vscov\'),l=ed.querySelector(\'[data-fo="gt:voice"] .vslive\');[r&&r.textContent,l&&l.textContent,!!ed.querySelector(\'[data-fo="gt:voice"] .vsmiss\')]');
   ok('[voice] ...the Editor says it: "N of N lines recorded in Ryan · Duarte (Azure)", the live lines named, no list of lines for the device voice', /^(\d+) of \1 lines recorded in Ryan · Duarte \(Azure\)/.test(covRow[0] || '') && /Answers to the visitor/.test(covRow[1] || '') && !covRow[2], covRow);
   await R(base() + 'P.introSeen=false;ui.view="card";ui.stop="full";renderPhone(false);startTour();""');
-  const in1 = await until('G.on&&D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].act==="intro"&&G.sayNow&&G.sayNow.src', 4000) && await R('[G.sayNow.src,G.sayNow.by,G.sayNow.text]');
+  const in1 = await until('G.on&&D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].act==="intro"&&voiceNow()&&voiceNow().src', 4000) && await R('[voiceNow().src,voiceNow().by,voiceNow().text]');
   await R(base() + 'D.guidance.on=true;gd12Keep();gd12Only(["quizpromise","quizfinale"]);P.introSeen=false;ui.view="card";ui.stop="full";renderPhone(false);startTour();""');
-  const pr0 = await until('gd12Kind("promise")&&G.sayNow&&G.sayNow.text===TXT("tour_promise")', 30000) && await R('[G.sayNow.src,G.sayNow.by,G.sayNow.text]');
-  ok('[voice] the first introduction and the quiz promise are said by the recorded source, Ryan · Duarte (G.sayNow.src)', in1 && in1[0] === 'recorded' && in1[1] === 'Ryan · Duarte (Azure)' && pr0 && pr0[0] === 'recorded', { in1, pr0 });
+  const pr0 = await until('gd12Kind("promise")&&voiceNow()&&voiceNow().text===TXT("tour_promise")', 30000) && await R('[voiceNow().src,voiceNow().by,voiceNow().text]');
+  ok('[voice] the first introduction and the quiz promise are said by the recorded source, Ryan · Duarte (voiceNow().src)', in1 && in1[0] === 'recorded' && in1[1] === 'Ryan · Duarte (Azure)' && pr0 && pr0[0] === 'recorded', { in1, pr0 });
   tsec('voice');
 
   // ---------- [audit] the voice in one place ----------
   const srcDir = path.join(__dirname, '..', 'src'), hits = [];
   for (const a of fs.readdirSync(srcDir)) for (const f of fs.readdirSync(path.join(srcDir, a)).filter(x => /\.js$/.test(x))) {
-    const name = a + '/' + f; if (name === 'guide/voice.js') continue;
+    const name = a + '/' + f; if (name === 'services/voice.js' || name === 'editor/guide-voice.js') continue;
     const s = fs.readFileSync(path.join(srcDir, a, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     const re = /(^|[^.\w$])speechSynthesis\b|getVoices|SpeechSynthesisUtterance|[A-Za-z]+Neural["']|elevenPT|elevenEN|\bvoicesFor\(|\bvoiceFor\(/g; let m;
     while ((m = re.exec(s))) hits.push(name + ': ' + s.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, ' '));
   }
-  ok('[audit] no module but guide/voice.js touches the device voice or picks a voice (speechSynthesis, getVoices, an utterance, a voice\'s name or id): every line goes through say()', hits.length === 0, hits.slice(0, 8));
-  const live = await R('[azureVoice("en"),azureVoice("pt")]');
+  ok('[audit] no module but the voice service (services/voice.js, and its Editor rows listing the device voices) touches the device voice or picks a voice (speechSynthesis, getVoices, an utterance, a voice\'s name or id): every line goes through say()', hits.length === 0, hits.slice(0, 8));
+  const live = await R('(function(){var k=P.lang,o=[];["en","pt"].forEach(function(l){P.lang=l;o.push(voicePlan("answer").order.filter(function(s){return s.src==="live"})[0].voice)});P.lang=k;return o})()');
   ok('[audit] ...the live voice speaks in the chosen voice (Azure: Ryan and Duarte, no longer Sonia and Raquel)', live[0] === 'en-GB-RyanNeural' && live[1] === 'pt-PT-DuarteNeural', live);
 
   // ---------- [intro] the new words, warm, naming a control on the screen ----------

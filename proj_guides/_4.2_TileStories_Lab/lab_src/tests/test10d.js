@@ -27,7 +27,7 @@ const url = labUrl('#probe');
   const ev = () => R('var e=window.__sc.slice();window.__sc.length=0;JSON.stringify(e)').then(JSON.parse);
   const st = () => R('JSON.stringify({view:ui.view,stop:ui.stop,history:ui.history,overlays:ui.overlays})').then(JSON.parse);
   if (process.env.MUTATE) { await R('var b0=back;back=function(){ui.overlays.length=0;return b0()};var s0=screenChanged;screenChanged=function(d){s0(d);s0(d)};cameraOn=function(){return true};""'); console.log('MUTATION: back ignores the overlays, every change told twice, the camera never off'); }
-  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guideMute=true;P.introSeen=true;P.lang="en";pointOpen("painting");goScreen("card",{stop:"closed",reset:true});renderAll(false);window.__sc.length=0;""';
+  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.lang="en";pointOpen("painting");goScreen("card",{stop:"closed",reset:true});renderAll(false);window.__sc.length=0;""';
   await R(reset); await W(400);
 
   // ---------- [routed] ----------
@@ -105,12 +105,12 @@ const url = labUrl('#probe');
   const c1 = await R('JSON.stringify({title:L(D.poi.hero.title),hero:!!scr.querySelector(".hero"),top:scr.style.top,wall:(document.getElementById("wall")||{style:{}}).style.display,cam:document.getElementById("camera").style.backgroundImage})');
   ok('[explore] a tap on the Torreão: its card at Full (no wall behind it), Explore in the history', s.view === 'card' && s.stop === 'full' && JSON.stringify(s.history) === '["explore"]' && JSON.parse(c1).title === 'The Torreão' && JSON.parse(c1).hero && JSON.parse(c1).top === '0px' && JSON.parse(c1).wall === 'none' && JSON.parse(c1).cam === 'none', [s, JSON.parse(c1)]);
   ok('[event] ...one screenChanged (the screen and its stop together)', e.length === 1 && e[0] === 'screen:card', e);
-  await R('P.guideMute=false;scr.scrollTop=0;""'); await W(300);
+  await R('P.guide.mute=false;scr.scrollTop=0;""'); await W(300);
   await tap('#ph .hero .gstart');
-  await p.waitForFunction(() => LAB.run('!!(G.on&&G.sayNow&&G.sayNow.text)'), null, { timeout: 15000 }).catch(() => {});
-  const say = JSON.parse(await R('JSON.stringify({on:!!G.on,say:G.sayNow&&{src:G.sayNow.src,text:G.sayNow.text},step:G.on&&D.tour.guideSteps[G.i]&&L(D.tour.guideSteps[G.i].text),poi:ui.m.poi,view:ui.view,cam:LAB.noCamera})'));
+  await p.waitForFunction(() => LAB.run('!!(G.on&&voiceNow()&&voiceNow().text)'), null, { timeout: 15000 }).catch(() => {});
+  const say = JSON.parse(await R('JSON.stringify({on:!!G.on,say:voiceNow()&&{src:voiceNow().src,text:voiceNow().text},step:G.on&&D.tour.guideSteps[G.i]&&L(D.tour.guideSteps[G.i].text),poi:ui.m.poi,view:ui.view,cam:LAB.noCamera})'));
   ok('[explore] the hero\'s Start (a real tap): the Torreão\'s tour plays and the guide speaks its line (the voice\'s source and the words)', say.on && say.say && !!say.say.src && say.say.text && say.say.text.length > 10 && say.poi === 'torreao' && say.view === 'card' && say.cam === true, say);
-  await R('stopTour();P.guideMute=true;""'); await W(300); await ev();
+  await R('stopTour();P.guide.mute=true;""'); await W(300); await ev();
   k = await R('back()'); s = await st();
   ok('[explore] back from the card without the camera: Explore again (no wall, no closed stop to show)', k === 'sheet' && s.view === 'explore' && s.stop === 'closed' && s.history.length === 0, [k, s]);
   await R('goScreen("card",{stop:"full"});renderPhone(false);""'); await W(300); await ev();

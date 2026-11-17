@@ -108,3 +108,5 @@ function tmDemoAt(play){var gen=D.tour.guideSteps.some(function(s){return!!tmDee
   if(gen)atDemoAt(null,st.id);else{if(G.on)stopTour();goScreen(st.view,{stop:"full"});P.introSeen=true;G.demoTour=true;startTour({id:st.id});G.demoTour=false}
   ui.dockH="mini";renderGuide();if(play&&D.guide.tmOn){stopSpeech();G.tm.want=G.i;next()}}
 rowDemos({"D.guide.tmOn":{act:function(){tmDemoAt(false)},ringAfter:700,ring:".gtmore|.gdock"},"D.guide.tmStart":{act:function(){tmDemoAt(true)},ringAfter:700,ring:".gdock|.gcap"}});
+/* the voice registry (services/voice-coverage.js): Tell me more's deep part of each step, whole (as the first Tell me more of a tour says it) */
+on("voice.lines",function(R){R.tours(function(T){T.steps.forEach(function(st,j){G.tm={said:{},keys:{},done:{}};var d=tmDeepOf(st,R.lang);if(d)R.add("guide/tell-more",T.label+" · step "+(j+1)+T.an+" · Tell me more",d.text)})})});

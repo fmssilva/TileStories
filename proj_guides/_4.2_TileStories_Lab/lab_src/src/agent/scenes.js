@@ -7,7 +7,7 @@ function agTrace(turn){var st=turn.st;if(!st)return"";var c=(turn.calls||[]).map
 on("agTurnHtml.html",function(h,turn){if(!D.agent.trace||!turn)return h;turn.vid=turn.vid||(AG.vids=(AG.vids||0)+1);
   return h+agTrace(turn)+'<div class="agtrace agvoice" data-vid="'+turn.vid+'">'+esc(turn.voice?"Voice: "+turn.voice:"")+'</div>'});
 /* the voice that speaks the answer, on the card or on the wall (Narration > Speaking now), under it, as it starts */
-on("sayNow.after",function(n){var t=[G.agTurn,G.cam.turn].filter(function(x){return x&&n&&x.text===n.text})[0];if(!n||!n.answer||!t)return;t.voice=sayNowText();
+on("voiceNow",function(n){var t=[G.agTurn,G.cam.turn].filter(function(x){return x&&n&&x.text===n.text})[0];if(!n||!n.answer||!t)return;t.voice=voiceNowText();
   ph.querySelectorAll('.agvoice[data-vid="'+t.vid+'"]').forEach(function(e){e.textContent="Voice: "+t.voice})});
 /* every answer keeps its trace, a failed one too (its offline answer says why) */
 on("agentAsk.before",function(q,where,uiN){var d=uiN.done,f=uiN.fail;

@@ -24,14 +24,14 @@ const url = labUrl('#probe');
   const tap = async sel => { const r = await box(sel); if (!r) return false; await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   // the device voice, muted (its words go on by time); only Fun › On the tour speaks; Ink glass at Mini
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";D.guide.voice="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";D.guide.mascot=true;P.profile.audience="explorer";P.profile.time="";P.vis.speed=null;D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;LAB.wall="ribeira";ui.camX=.5;ui.camY=.5;ui.camZoom=1;';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";D.guide.mascot=true;P.profile.audience="explorer";P.profile.time="";P.guide.speed=null;D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;LAB.wall="ribeira";ui.camX=.5;ui.camY=.5;ui.camZoom=1;';
   await R('window.WK=JSON.stringify(D.tour.tourWord);window.FK=JSON.stringify(D.tour.tourFind);window.QK=JSON.stringify(D.tour.tourQ)');
   const only = ids => `["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"].forEach(function(id){D.guidance.items[id].on=${JSON.stringify(ids)}.indexOf(id)>=0});`;
   const fresh = async (ids, x) => { await R(base + 'D.tour.tourWord=JSON.parse(window.WK);D.tour.tourFind=JSON.parse(window.FK);D.tour.tourQ=JSON.parse(window.QK);if(G.on)stopTour();gdBeatClose();gdTailEnd();gdWordOff();G.gd.owed=null;G.gd.plan=null;gdResetVisitor();var st=ph.querySelector(".stv");if(st)stateHide();' + only(ids) + 'ui.view="card";ui.stop="full";renderAll(false);' + (x || '')); };
   const seam = id => R(`gd12Seam(${JSON.stringify(id)})`);
 
   // the scenes in Ask Azu's console; after a tour's plan is made the voice goes at 1.5 (the speed chip's value), so the thirteen fit in 300 s
-  await R('on("startTour.after",function(){P.vis.speed=1.5})');
+  await R('on("startTour.after",function(){P.guide.speed=1.5})');
   const ids = await R('AGSCENES.filter(function(s){return/^gd13_/.test(s.id)}).map(function(s){return s.id})');
   ok('The console lists the thirteen new scenes', ids.length === 13, ids);
   for (const id of ids) {

@@ -17,7 +17,7 @@ DEVICES = ['phone_p', 'phone_l', 'tablet_p', 'tablet_l']
 # every cell starts here: no tour, no overlay, no tip or hint, the preview bar hidden, the Ribeira Palace's card, the device and
 # the profile set as the visitor's Settings sets them
 BASE = ('if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("review",false);gdStop("review");closeOverlays();D.guidance.on=false;D.card.hints.on=false;'
-        'LAB.previewBar=false;LAB.noCamera=false;LAB.wall="ribeira";ui.camX=.4;ui.camY=.5;ui.camZoom=1;P.guideMute=true;P.introSeen=true;P.profile.motion="reduced";P.lang="en";pointOpen("painting");'
+        'LAB.previewBar=false;LAB.noCamera=false;LAB.wall="ribeira";ui.camX=.4;ui.camY=.5;ui.camZoom=1;P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.lang="en";pointOpen("painting");'
         'ui.device="{dev}";D.wall.theme.look="premium";P.profile.audience="{aud}";P.profile.time="";P.profile.look="{look}";P.profile.mode="{mode}";P.profile.text="{text}";emit("profileChanged","review");goScreen("card",{{stop:"closed",reset:true}});')
 
 

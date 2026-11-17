@@ -27,7 +27,7 @@ const url = labUrl('#probe');
     await R('themeMode=function(){return"light"};themePicks=function(){return{look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"}};var st=document.createElement("style");st.textContent=".dark .sec{color:#F00}";document.head.appendChild(st);""');
     console.log('MUTATION: the mode never leaves light, the wall\'s picks ignored, a module\'s own .dark rule');
   }
-  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guideMute=true;P.introSeen=true;P.lang="en";P.profile.mode="phone";P.profile.motion="phone";' +
+  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.lang="en";P.profile.mode="phone";P.profile.motion="phone";' +
     'Object.assign(D.wall.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});applyTokens();pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
   await R(reset); await W(500);
   const cls = el => R(`[].slice.call((${el}).classList).filter(function(c){return/^ts-/.test(c)}).join(" ")`);

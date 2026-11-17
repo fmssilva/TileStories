@@ -23,7 +23,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('var __gp=gdPick;gdPick=function(items,v,ctx,now){if(ctx.showing){var r=__gp(items.filter(function(x){return x.form==="cue"}),v,Object.assign({},ctx,{showing:null}),now);if(r.item)return r}return __gp(items,v,ctx,now)}'); console.log('MUTATION: the cues skip the one-at-a-time gate'); }
   // the set-up: the cues On (and The ✦), the remarks resting, a first visit whose opening was said 30 s ago
-  const base = 'LAB.previewBar=false;P.guideMute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.guide.azuTap="play";D.poi.solemn=false;' +
+  const base = 'LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.guide.azuTap="play";D.poi.solemn=false;' +
     'D.guidance.on=true;D.guidance.breathing=15;D.guidance.cueRoom=5;D.card.hints.on=true;gdGroupById("card").items.forEach(function(id){var it=D.guidance.items[id];it.on=true;it.shows="visit"});var hw=gdGroupById("howto");hw.on=true;hw.inSettings=true;hw.inMenu=true;' +
     '["opening","tapmarker","askview","gbhint","tourof"].forEach(function(id){D.guidance.items[id].on=true});gdGroupById("inview").on=false;G.gd.demo=false;gdChip(null);';
   const opened = 'var o=gdVM("opening"),oe=gdEM("opening");o.shown=1;o.last=gdNow()-30000;o.end=gdNow()-21000;oe.shown=1;P.gdVisitor.visit.lastEnd=gdNow()-21000;var e=gdEM("tapmarker");e.done=true;e.by="card";';
@@ -213,7 +213,7 @@ const url = labUrl('#probe');
     ok(`${id === 'gd4_once' ? '[room] ' : ''}Scene "${label}": Set up and ask runs it, ✓`, /Does: nothing:/.test(does) && r && r.ok === true, r && [r.note, r.answer]);
     await R('gdStop("test");G.gd.rate=1;G.gd.manual=false;if(G.on)stopTour()');
   }
-  const cs = await R('[D.card.hints.on,gdGroupById("card").items.every(function(id){return D.guidance.items[id].on}),D.guidance.on,P.guideMute]');
+  const cs = await R('[D.card.hints.on,gdGroupById("card").items.every(function(id){return D.guidance.items[id].on}),D.guidance.on,P.guide.mute]');
   ok('...the scenes give back what they rested (the cues On, Guidance On)', cs[0] === true && cs[1] && cs[2] === true, cs);
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');

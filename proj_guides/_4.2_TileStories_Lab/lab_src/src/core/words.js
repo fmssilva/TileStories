@@ -199,11 +199,11 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
    ["pbar_tip_start", "s0bar", "Start the app's tooltip.", "Start the app: a first run (the visitor reset, the first pages from Hello)", "Iniciar a app: uma primeira vez (o visitante do zero, as primeiras páginas desde o Olá)", "", "Start the app, tip"],
    ["pbar_tip_later", "s0bar", "Later launch's tooltip.", "A later launch: the same visitor opens the app again (no pages, Welcome back)", "Abrir de novo: o mesmo visitante volta a abrir a app (sem páginas, Bem-vindo de volta)", "", "Later launch, tip"],
  ["settings_guide", "s5settings", "The title of the guide's group (its voice, speed and captions).", "The guide", "O guia", "", "Guide group title"],
- ["settings_voice_rec", "s5settings", "The guide's voice: the recorded one.", "Recorded voice", "Voz gravada", "", "Voice: recorded"],
+ 
  ["settings_voice_dev", "s5settings", "The guide's voice: this phone's own.", "This phone's voice", "Voz do telemóvel", "", "Voice: the phone's"],
- ["settings_slower", "s5settings", "The guide's speed: slower.", "Slower", "Mais devagar", "", "Speed: slower"],
- ["settings_normal", "s5settings", "The guide's speed: as recorded.", "Normal speed", "Velocidade normal", "", "Speed: normal"],
- ["settings_faster", "s5settings", "The guide's speed: faster.", "Faster", "Mais depressa", "", "Speed: faster"],
+ 
+ 
+ 
  ["settings_cc_on", "s5settings", "The guide's captions: on.", "Captions on", "Legendas ligadas", "", "Captions: on"],
  ["settings_cc_off", "s5settings", "The guide's captions: off.", "Captions off", "Legendas desligadas", "", "Captions: off"],
   /* guidance round 16: the automatic tour's link words (Guide › 2 · The tour › Tour from the card) */

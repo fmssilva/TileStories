@@ -29,7 +29,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   const size = async sel => { const r = await box(sel); return r ? [Math.round(r.width), Math.round(r.height)] : [0, 0]; };
   if (process.env.MUTATE) { await R('resumeTourAt=function(pt){pt=pt||G.resumeAt;if(!pt)return;G.resumeAt=null;hideStopUi();if(G.on)stopTour();startTour()}'); console.log('MUTATION: the toast\'s Resume starts the tour again from the start (no step, no sentence)'); }
   // the device voice, muted: its words go on by time (one every ~350 ms), the same on every run
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.guide.voice="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.swipeCompact=true;D.guide.stopUndo="toast";D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=true;D.guide.azuTap="play";D.guide.life="lively";D.poi.solemn=false;D.guide.captions=true;G.resumeAt=null;hideStopUi();LAB.wall="ribeira";setOverlay("ask",false);setOverlay("settings",false);';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.swipeCompact=true;D.guide.stopUndo="toast";D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=true;D.guide.azuTap="play";D.guide.life="lively";D.poi.solemn=false;D.guide.captions=true;G.resumeAt=null;hideStopUi();LAB.wall="ribeira";setOverlay("ask",false);setOverlay("settings",false);';
   const tourAt = async (id, h) => { await R(base + `if(G.on)stopTour();ui.view="card";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="${h || 'mini'}";renderGuide()`); await W(500); };
   const past = async () => { await R(base + 'if(G.on)stopTour();setOverlay("menu",false);ui.view="card";ui.stop="full";renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); };
 
@@ -45,7 +45,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   }
   await R('stopTour();P.profile.mode="phone";renderAll(false)');
   // b. the mouth on a recorded line: at a pause it rests (the curves do not hold it open); under Reduce Motion it does not move
-  await R(base + 'P.guideMute=false;P.lang="pt";D.guide.azuStyle="tile";D.guide.voice="recorded";D.guide.voiceSet="azure-sonia-raquel";ui.view="card";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
+  await R(base + 'P.guide.mute=false;P.lang="pt";D.guide.azuStyle="tile";D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="card";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
   const curves = await until('mouthNow().kind==="curves"&&G.recAudio&&G.recAudio.currentTime>.6', 8000);
   await R('G.explicitPause=true;pauseTour();G.explicitPause=false'); await W(200);
   const held = new Set(); for (let i = 0; i < 10; i++) { held.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await W(60); }
@@ -54,15 +54,15 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await R('P.profile.motion="reduced";resumeTour()'); await W(300);
   const still = new Set(); for (let i = 0; i < 15; i++) { still.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await W(70); }
   ok('b. ...under Reduce Motion, while it plays, the mouth does not move', still.size === 1 && await R('!!G.recAudio&&!G.recAudio.paused'), [...still]);
-  await R('P.profile.motion="phone";stopTour();P.guideMute=true;P.lang="en";D.guide.voice="device"');
-  // c. the wall's answers: the one order (sayOrder), Speaking now says which; no camSay.source any more
-  await R(base + 'window.LABKEYS={};ui.view="card";ui.stop="closed";setOverlay("ask",true);renderPhone(false);ui.tab="guide";renderEditor()'); await R('camSay("Test answer on the wall.")'); await W(300);
-  const c1 = await R('[extPoint("camSay.source").length,G.sayNow&&G.sayNow.src,G.sayNow&&G.sayNow.answer,(ed.querySelector(".saynow")||{}).textContent,ph.querySelector(".ca-ans").textContent]');
-  ok('c. The wall\'s answer takes the one order: no live key here, so this device\'s voice, and Speaking now says why', c1[0] === 0 && c1[1] === 'device' && c1[2] === true && /This device.s voice \(no .* key/.test(c1[3]) && c1[4] === 'Test answer on the wall.', c1);
-  await R('window.LABKEYS={eleven:"k",elevenPT:"v",elevenEN:"v"};D.agent.liveVoice="eleven";camSay("Another answer on the wall.")'); await until('!!G.recAudio', 4000);
-  const c2 = await R('[G.sayNow&&G.sayNow.src,(ed.querySelector(".saynow")||{}).textContent,!!G.recAudio]');
+  await R('P.profile.motion="phone";stopTour();P.guide.mute=true;P.lang="en";D.guide.voice.set="device"');
+  // c. the wall's answers: the voice service's one order (an answer: live first), Speaking now says which; no camSay.source any more
+  await R(base + 'D.guide.voice.set=VOICE_DEFAULT;window.LABKEYS={};ui.view="card";ui.stop="closed";setOverlay("ask",true);renderPhone(false);ui.tab="guide";renderEditor()'); await R('camSay("Test answer on the wall.")'); await W(300);
+  const c1 = await R('[extPoint("camSay.source").length,voiceNow()&&voiceNow().src,voiceNow()&&voiceNow().answer,(ed.querySelector(".saynow")||{}).textContent,ph.querySelector(".ca-ans").textContent]');
+  ok('c. The wall\'s answer takes the one order: no live key here, so this device\'s voice, and Speaking now says why', c1[0] === 0 && c1[1] === 'device' && c1[2] === true && /The phone.s voice \(no .* key/.test(c1[3]) && c1[4] === 'Test answer on the wall.', c1);
+  await R('window.LABKEYS={eleven:"k",elevenPT:"v",elevenEN:"v"};D.guide.voice.live.provider="eleven";D.guide.voice.live.ids={en:"voice-en",pt:"voice-pt"};camSay("Another answer on the wall.")'); await until('!!G.recAudio', 4000);
+  const c2 = await R('[voiceNow()&&voiceNow().src,(ed.querySelector(".saynow")||{}).textContent,!!G.recAudio]');
   ok('c. ...with the live voice\'s key: the live voice first (an answer), as on the card; Speaking now says Live', c2[0] === 'live' && /^Live · ElevenLabs/.test(c2[1]) && c2[2] && el.n >= 1, c2);
-  await R('stopSpeech();window.LABKEYS={};D.agent.liveVoice="azure";setOverlay("ask",false);ui.stop="full";renderPhone(false)');
+  await R('stopSpeech();window.LABKEYS={};D.guide.voice.live.provider="set";D.guide.voice.set="device";setOverlay("ask",false);ui.stop="full";renderPhone(false)');
 
   // ---------- Mini: Pause and Stop ----------
   await tourAt('g1', 'mini');
@@ -146,9 +146,9 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await past(); await tap('.gbtn'); await W(200); await tap('[data-gbgo="ask"]'); await W(300);
   ok('...Ask (type or talk): the conversation opens, its text field ready', await R('G.on&&ui.dockH==="full"&&document.activeElement&&document.activeElement.id==="gq"'));
   await past(); await tap('.gbtn'); await W(200); await tap('[data-gbgo="settings"]'); await W(300);
-  ok('...Guide settings: Settings opens at the guide\'s group (voice, speed, captions)', await R('var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vguide");!!g&&g.querySelectorAll("[data-gset]").length===7&&g.getBoundingClientRect().top>=v.getBoundingClientRect().top-1'));
-  await tap('[data-gset="speed|1.2"]'); await W(200); await tap('[data-gset="voice|recorded"]'); await W(200);
-  ok('...its choices set the visitor\'s guide (P.guide: Faster, speed 1.2; Recorded voice; the author\'s D.guide untouched)', await R('P.guide.speed===1.2&&P.guide.voice==="recorded"&&guideSpeed()===1.2&&D.guide.speed===1&&ph.querySelector(\'[data-gset="speed|1.2"]\').getAttribute("aria-pressed")==="true"'));
+  ok('...Guide settings: Settings opens at the guide\'s group (the offered voices and the phone\'s, the speeds of the preset, captions)', await R('var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vguide");!!g&&g.querySelectorAll("[data-gset]").length===voicesOffered().length+voiceSpeeds().length+2&&g.getBoundingClientRect().top>=v.getBoundingClientRect().top-1'), await R('ph.querySelectorAll(".vguide [data-gset]").length'));
+  await tap('[data-gset="speed|1.25"]'); await W(200); await tap('[data-gset="voice|azure-sonia-raquel"]'); await W(200);
+  ok('...its choices set the visitor\'s guide (P.guide: speed 1.25; Sonia · Raquel; the author\'s D.guide untouched)', await R('P.guide.speed===1.25&&P.guide.voice==="azure-sonia-raquel"&&guideSpeed()===1.25&&D.guide.voice.speed===1&&D.guide.voice.set==="device"&&ph.querySelector(\'[data-gset="speed|1.25"]\').getAttribute("aria-pressed")==="true"'));
   await R('P.guide={};setOverlay("settings",false);renderAll(true)');
   // on the wall: in the corner; Ask about the view, named after the point in the middle
   await R(base + 'setWall("ribeira")'); await W(500);

@@ -141,6 +141,8 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       `phone/settings`): the resolution (Expert forces Deep, auto look, the age band, the order), the profile bar and Settings by real
       clicks on one `P.profile`, Forget, every text at XL measured (nothing clipped or overlapping on the card and the dock), each kit
       widget writing its path with its demo and one Undo step: every screen and every Editor row stands on them.
+    - `test10l` (1 s, Node), `test10m` (about 45 s) and `test10n` (about 15 s): the voice service and its coverage (`services/voice`,
+      `services/voice-live`, `services/voice-coverage`, every module that says a line): every speaker of the guide goes through them.
     <!-- /core set -->
   - **Full tests, every 12-15 rounds and before a hand-off to Unity:** `tests/runtest8.ps1`, then `node run_tests.js` (every file,
     about 2 h at round 17's timings), then every mutation the tests name (`MUTATE=1`); the results replace `tests_baseline.json`
@@ -203,12 +205,12 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     only: it spends the quota). Its test scenes (`agent/scenes`): `tests/test8u.js` checks the trace, the names on the points,
     the remark that follows the camera and the test scenes with their checks; `tests/test8u_live.js [dir]` presses Run all
     scenes with the real model, then drags the wall and types a question, as the developer does by hand. The live answers'
-    voice (`agent/live-voice`): `tests/test9a.js` checks it with ElevenLabs faked (a real MP3, even letter times) and the Azure
+    voice (`services/voice-live`): `tests/test9a.js` checks it with ElevenLabs faked (a real MP3, even letter times) and the Azure
     Speech SDK faked: the request, the audio as a live line, the words, the mouth on the voice's shapes, the tour's lines
-    untouched, a refused key falling back to the device voice (a mutation: a mouth that ignores the voice turns two checks
-    red). The order of sources (`guide/voice`, `agent/live-voice`): `tests/test9c.js` (ElevenLabs and Azure
-    faked, no network) checks the default (Recorded, then live, then this device), a recorded line from its file, a line the set
-    lacks by the live voice with a key and by the device voice without, a refused key, Voice = Device voice, Speaking now's words
+    untouched, a refused key handing the answer on (a mutation: a mouth that ignores the voice turns two checks
+    red). The order of sources (`services/voice`, `services/voice-live`): `tests/test9c.js` (ElevenLabs and Azure
+    faked, no network) checks the default (recorded, then live, then the phone's voice), a recorded line from its file, a line the set
+    lacks by the live voice with a key and by the phone's voice without, a refused key, the phone's voice chosen, Speaking now's words
     for each, pause / resume / mute / stop on a recorded, a live (also while it is being made) and a device line, the
     scroll-follow pause, and each answer once in the conversation (`MUTATE=1 node tests/test9c.js` breaks the order: 17 checks
     turn red). The guide's controls (`guide/dock`, `guide/controls`, `world/guide-button`, `editor/demo`, `guide/guide-scenes`):
@@ -405,14 +407,14 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     (the Stop bar's Continue back to the step); [no spoiler] (the Architect) the paused quiz's answer never in an answer, EN and PT, in figures and words, offline and from the model (stubbed), the model told the answer it must never say; the card's own quiz pausing only once started (Play the quiz), before that its hint with nothing paused; [editor] the foldout's rows, each changed by a real click changing the signature and playing its demo, the Back lines' ▸, a
     question's own hint typed in Specific Marker and said; [reduced motion]. `MUTATE=1 node tests/test9w.js` freezes no clock, knows no question about the question and checks no
     answer for the right one: the checks named [today], [pause], [back], [about], [no spoiler] and [ladder] turn red.
-  - *One mascot, one voice, guidance round 19* (`guide/mascot-profile.js`, `guide/voice-script.js`, `guide/hero-start.js`, `guide/voice.js`'s default set and
+  - *One mascot, one voice, guidance round 19* (`guide/mascot-profile.js`, `services/voice-coverage.js`, `guide/hero-start.js`, `services/voice.js`'s default set and
     `noRec`, `editor/guide-tab.js`'s 1 · The mascot, `core/words.js`'s `{name}`, `guidance/present.js`'s beat card at the hero, the tail on the head and Guess the
     year's time, `card/locate.js`'s room for its label): `tests/test9x.js` checks [settings] 1 · The mascot's foldouts in order (Who, Look, Voice, Speech on
     screen, Manner, Moments) with their rows, the link rows where the moved rows were, every row's ▸ pressed by a real click; [name] a new name typed (real keys)
     shows on the panel, its ask field, the player's eyebrow, a game's card, the ✦'s name, the pill, the first introduction and What next?, EN and PT, and no "Azu"
     left in the Guide tab's text and help; [voice] the default set Ryan · Duarte by its id (a set with more lines does not take its place), every line of the
     Ribeira Palace's script recorded and Coverage empty but for the live lines, the first introduction and the quiz promise said by the recorded source (the audio
-    stubbed); [audit] no module but `guide/voice.js` touches the device voice or picks a voice, the live Azure voice is Ryan / Duarte; [intro] the new words (warm,
+    stubbed); [audit] no module but the voice service (`services/voice.js`, its Editor rows listing the device's voices) touches the device voice or picks a voice, the live Azure voice is the set's Ryan / Duarte; [intro] the new words (warm,
     no "Now", no "tap Ask", about 8 s by its recording) naming the control on the screen (the arrow at Mini, the face in Player sheet, the ✦ at Compact); [promise]
     the quiz promise's card under the hero's line, EN and PT; [tap here] the tail's tip on the mascot's head within 4 px (the test's own figure from the picture's
     opaque pixels), the mascot leaning and pointing at the marker; [card] the Ribeira Palace opened by a real tap: the mascot left of Start, nothing over anything
@@ -488,6 +490,23 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     never out-private, a packed set by its packs, within the limits; [page], [voice] a recorded line from its pack plays, [music];
     [served] every file an extension the host serves (the models as `.glb.js`), [glb] the chosen model from its `.glb.js` with no `.glb` in the layout and
     no other model asked for; `MUTATE=1` leaves the packs and the models' scripts out: [voice] and [glb] turn red.
+  - *The one voice service and its coverage, merge P2.1 + P2.2* (`services/voice`, `services/voice-live`, `services/voice-coverage`,
+    `editor/guide-voice`, `world/guide-button`'s Settings › The guide, `guide/controls`, `guide/game-ask`, `guidance/catalog`'s `gdInForce`,
+    `guidance/present`'s split lines, every module that says a line): `tests/test10l.js` (Node, no browser) runs the resolver
+    `guideVoiceFor` on every rule: [order] a line recorded, live, then the phone's voice or Silent; an answer live first, never Silent; [live]
+    the live voice from the set (Azure, ElevenLabs, Edge as Azure, Gemini as Ryan / Duarte) or the provider the author names; [keys] no key,
+    the published Lab; [device] the author's device voice or the best; [visitor] an offered set replaces the author's, the phone's voice
+    speaks the answers too, a set not offered or a voice not offered is ignored; [speed] the visitor's, Off, the AudioSpeedRule lists, the
+    chip's Next; [label] the set's name, a stand-in said. `MUTATE=1`: [order], [live], [visitor] and [speed] turn red. `tests/test10m.js`
+    by real taps: [every] Settings › The guide › Sonia · Raquel changes every speaker (a step, a tip, a beat, an answer, the tour's end,
+    Back to the game; `voiceNow()`), D untouched, and the phone's voice moves them all to the device, the answer included; [forget] Forget
+    clears `P.guide` and Ryan · Duarte speaks again; [keep] Pause / Play, 10 s back, the speed chip and Back to the game keep the recorded
+    source, the clip at its word; [published] no live voice in the published Lab, labelled; [audience] the profile bar's and Settings'
+    Family leave D unchanged, D.guidance included (its preset read by `gdInForce`). `MUTATE=1`: every group turns red. `tests/test10n.js`:
+    [offer] every voice offered covers 100 %, one line short leaves the offer and Settings, ElevenLabs and Edge developer-only; [edit] a step's
+    After the gesture typed (real keys) shows in Coverage with its owner; [composed] the live lines with how and owner, the bounded counts
+    recorded, the quiz's score and Don't say it!'s callback and false taps said as their own lines; [owners]; [script] `voicebench/script.json`
+    is the registry. `MUTATE=1`: [offer], [edit], [composed] and [owners] turn red.
   - *The theme on Unity's tokens, merge P1b.1* (`core/theme`, `editor/app-tab`, `phone/redraw`, `phone/settings`, `guide/panel-look`):
     `tests/test10g.js` (Node, no browser) checks [unity] every token of `D.theme` not flagged proposed equal to `Theme.default.uss` in light
     and dark, the four font tokens and the Default Mode; [count] none missing, none extra without the flag; [accents] the four accent
@@ -512,10 +531,18 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     section, Card Controls, the loader after its wait, the Guide's simulator rows, a marker's block, Solemn point, Page of); the demo
     starting within one frame of the change and ringing 60 ms later; Show each row's demo = Off. `MUTATE=1 node tests/test9n.js` drops
     the Specific Marker tab from the NO DEMO check: the checks named [every tab] turn red.
-- **The live voice by hand:** with the keys on this computer, open the page over `python tools/serve.py` or from its file (not `#probe`), set Ask Azu >
-  Voice of the answers, and ask; it spends a few hundred characters an answer.
+- **The live voice by hand:** with the keys on this computer, open the page over `python tools/serve.py` or from its file (not `#probe`), and ask
+  (Ask the mascot › Voice of the answers: the voice's own by default, the set's provider and voices); it spends a few hundred characters an
+  answer. A line the set lacks takes it too (A line with no recording = The voice). The published Lab holds no key: there the phone's voice
+  speaks, and Speaking now says "no live voice in the published Lab".
+- **The voice** (`services/voice.js`, `VOICE_MAP.md`): one service for every speaker. The author's choice is Guide › 1 · The mascot › Voice
+  (`D.guide.voice`: the set, or the phone's voice; Speeds and Speed; A line with no recording; Voice of the answers); the visitor's is
+  Settings › The guide (`P.guide`: only the sets covering every line, and the phone's voice). Coverage lists every line the guide can say,
+  its owner, and what a set lacks; render it with `../voicebench` (`node export_script.js`, then `render.py` for each Azure set, then one
+  `pack.py azure-ryan-duarte azure-sonia-raquel`). `tools/serve.py` answers Range requests, so a recorded line seeks its clip over the
+  local server as on the published host.
 - **Keys:** the local Lab's live agent and live voice read `keys.local.js`, which `python keys_local.py` writes from the workspace's
-  `.secrets/keys.env` (git ignores both); `python keys_local.py --check` asks each service whether its key works. The headless
+  `.secrets/keys.env` (git ignores both; the keys only, never a voice id: the voices come from the set or Voice of the answers); `python keys_local.py --check` asks each service whether its key works. The headless
   checks (`#probe`) never load it; `#probe-live` does. See `../../__Services_And_Keys.md`.
 - **The audit** that shaped the card's merged options: `AUDIT_DECISIONS.md` and `audit/` (one report per area).
 - A change: make it in the feature's own place (`PROTOTYPE_STRUCTURE.md`, "Where a change goes"), rebuild, run the self-test

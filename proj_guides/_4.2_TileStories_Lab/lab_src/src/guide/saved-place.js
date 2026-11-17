@@ -87,3 +87,7 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(svOn
 function svDemo(){var poi=svPoi(),st=svTour(poi);if(G.on)stopTour();var s=st[Math.min(4,st.length-2)];if(D.guide.svOn&&s)svWrite(poi,{id:s.id,src:svSrc(poi),t:svNow(),v:1,visit:"an earlier visit"});
   goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=0;if(typeof gdChip==="function"){var of=svOffer(poi);gdChip(of?svLabel(of)+" · "+(D.guide.svForget==="never"?"kept until the tour ends":"offered for "+D.guide.svForget+" day"+(D.guide.svForget==="1"?"":"s")):"Remember where the visitor stopped: Off");clearTimeout(G.svChipT);G.svChipT=setTimeout(function(){gdChip(null)},3200)}}
 rowDemos({"D.guide.svOn":{act:function(){svDemo()},ring:".hero .gcont|.hero .gstart|.hero"},"D.guide.svForget":{act:function(){svDemo()},ring:".hero .gcont|.hero"}});
+/* the voice registry (services/voice-coverage.js): Continue the tour on a later visit, "Where we were: …" at each step; Changed */
+on("voice.lines",function(R){var l=R.lang;R.tours(function(T){T.steps.forEach(function(st,j){if(!j||/^(intro|recap)$/.test(st.act))return;var t="";for(var i=j-1;i>=0&&!t;i--)t=atSentences(svWordsOf(T.steps[i],l)).filter(function(x){return atWords(x)>=5})[0]||"";
+    if(t)R.add("guide/saved-place",T.label+" · Continue at step "+(j+1)+" (the recap)",fmt(wordIn(D.words.tx.sv_recap,l),atLowerFirst(t.replace(/[.!?…]+$/,""),l)))})});
+  R.add("guide/saved-place","The saved place · "+(TXP.sv_changed||"sv_changed"),R.tx("sv_changed"))});

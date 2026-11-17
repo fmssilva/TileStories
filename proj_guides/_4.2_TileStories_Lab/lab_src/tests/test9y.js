@@ -36,7 +36,7 @@ const url = labUrl('#probe');
       'GUIDE_PLAN.gt0=[{fo:"s7vtest"}];hsGlowOn=function(){return true};["card.opened","point.opened"].forEach(function(n){var l=extPoint(n),i=l.indexOf(hsNewCard);if(i>=0)l.splice(i,1)});""');
     console.log('MUTATION: the sections open by level, the headers not sticky, the Lab wall row back in Ask about the view, the glow option ignored');
   }
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;LAB.rowDemo=false;G.gd&&(G.gd.manual=true);""');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;LAB.rowDemo=false;G.gd&&(G.gd.manual=true);""');
   const SECS = ['s7mascot', 'gt1', 'gd:g:ontour', 'gt4', 'gt3', 'gt0'];
   const sum = id => `ed.querySelector('[data-fo="${id}"] > summary')`;
   const click = async id => { await p.locator(`[data-fo="${id}"] > summary`).first().click(CT).catch(NC); await W(200); };

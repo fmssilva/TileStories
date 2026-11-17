@@ -107,20 +107,25 @@ function azuTapDo(act){if(act==="menu"){gbMenu();return}if(act==="dock"){ui.dock
 var fabT=0;scr.addEventListener("scroll",function(){if(G.on||ui.stop==="closed")return;clearTimeout(fabT);fabT=setTimeout(function(){var had=!!ph.querySelector(".gbtn-wrap"),want=!heroStartSeen();if(had!==want)fabLayer()},120)},{passive:true});
 /* and every 400 ms (a card still rising, a stop changed by a drag): the button follows what is on the screen */
 setInterval(function(){if(G.on||ui.view!=="card"||ui.stop==="closed"||ui.stop==="peek")return;var had=!!ph.querySelector(".gbtn-wrap"),want=!heroStartSeen();if(had!==want)fabLayer();else if(had){gbClear();gbBand()}},400);
-/* ----- the guide's settings, where the visitor's Settings live: the voice, its speed and the captions (Who's exploring is there already) ----- */
-on("settingsPanel.html",function(h){var c=D.guide,o=function(k,v,lab){return'<button type="button" data-gset="'+k+'|'+v+'" aria-pressed="'+(String(guideSetting(k))===v)+'">'+esc(lab)+'</button>'};
+/* ----- the guide's settings, where the visitor's Settings live: the voice (the voices offered to visitors, each covering every line, and
+   the phone's), its speed (the author's AudioSpeedRule preset: the chip's list), the captions, the music; each only where the App's
+   Settings offer it (D.app.settings.guide). The choices write P.guide, never D ----- */
+on("settingsPanel.html",function(h){var c=D.guide,off=D.app.settings.guide,now={voice:voicePlan("line").set,speed:String(guideSpeed()),captions:String(guideSetting("captions"))},
+    o=function(k,v,lab){return'<button type="button" data-gset="'+k+'|'+v+'" aria-pressed="'+(now[k]===v)+'">'+esc(lab)+'</button>'};
   var mu=musicPick(),mo=function(id,lab){return'<button type="button" data-gmus="'+id+'" aria-pressed="'+(mu===id)+'">'+esc(lab)+'</button>'},
-    music=c.musicVis===false?"":'<div class="vmusic"><small>'+TXH("settings_music")+'</small><div class="vo vmus">'+mo("off",TXT("settings_music_off"))+musicTracks().map(function(t){return mo(t.id,L(t.name))}).join("")+'</div>'+(musicCredit(mu)?'<small class="vcredit">'+esc(musicCredit(mu))+'</small>':"")+
+    music=off.music===false?"":'<div class="vmusic"><small>'+TXH("settings_music")+'</small><div class="vo vmus">'+mo("off",TXT("settings_music_off"))+musicTracks().map(function(t){return mo(t.id,L(t.name))}).join("")+'</div>'+(musicCredit(mu)?'<small class="vcredit">'+esc(musicCredit(mu))+'</small>':"")+
       '<label class="vvol"><span>'+TXH("settings_music_vol")+'</span><input data-visitor type="range" min="0" max="100" step="5" data-gmusvol="1" value="'+Math.round(musicVol()*100)+'" aria-label="'+TXH("settings_music_vol")+'"></label>'+(musicCredits().length?'<div class="vcredits"><small>'+TXH("settings_music_credits")+'</small>'+musicCredits().map(function(c){return'<p>'+esc(c)+'</p>'}).join("")+'</div>':"")+'</div>';
-  var g='<div class="vguide"><small>'+TXH("settings_guide")+'</small><div class="vo">'+o("voice","recorded",TXT("settings_voice_rec"))+o("voice","device",TXT("settings_voice_dev"))+'</div>'+
-    '<div class="vo">'+o("speed","0.85",TXT("settings_slower"))+o("speed","1",TXT("settings_normal"))+o("speed","1.2",TXT("settings_faster"))+'</div><div class="vo">'+o("captions","true",TXT("settings_cc_on"))+o("captions","false",TXT("settings_cc_off"))+'</div>'+music+'</div>';
+  var sp=voiceSpeeds(),g='<div class="vguide"><small>'+TXH("settings_guide")+'</small>'+
+    (off.voice!==false?'<div class="vo vvoice">'+voicesOffered().filter(function(id){return id!=="device"}).map(function(id){return o("voice",id,voiceSetVoices(id))}).join("")+o("voice","device",TXT("settings_voice_dev"))+'</div>':"")+
+    (off.speed!==false&&sp.length>1?'<div class="vo vspeed">'+sp.map(function(v){return o("speed",String(v),spd(v)+"×")}).join("")+'</div>':"")+
+    (off.captions!==false?'<div class="vo">'+o("captions","true",TXT("settings_cc_on"))+o("captions","false",TXT("settings_cc_off"))+'</div>':"")+music+'</div>';
   /* after the visitor's profile (the look, light or dark, the text, motion), before the feedback */
   var i=h.indexOf("<small>"+TXH("settings_feedback"));if(i<0)i=h.indexOf("<small>");return i<0?h:h.slice(0,i)+g+h.slice(i)});
-ph.addEventListener("click",function(e){var t=e.target.closest("[data-gset]");if(!t)return;e.stopPropagation();var q=t.dataset.gset.split("|");P.guide[q[0]]=q[0]==="speed"?parseFloat(q[1]):pval(q[1]);if(q[0]==="speed")P.vis.speed=null;emit("profileChanged","guide."+q[0]);renderAll(true)},true);
+ph.addEventListener("click",function(e){var t=e.target.closest("[data-gset]");if(!t)return;e.stopPropagation();var q=t.dataset.gset.split("|");P.guide[q[0]]=q[0]==="speed"?parseFloat(q[1]):pval(q[1]);if(q[0]==="speed")voiceSpeed(P.guide.speed);emit("profileChanged","guide."+q[0]);renderAll(true)},true);
 /* round 11: the visitor's music (Settings › The guide › Music): Off or a track's feeling, and its volume; it plays at once in a tour */
-ph.addEventListener("click",function(e){var t=e.target.closest("[data-gmus]");if(!t)return;e.stopPropagation();P.vis.music=t.dataset.gmus;musicApply();ph.querySelectorAll("[data-gmus]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.gmus===P.vis.music))});
-  var c=ph.querySelector(".vmusic .vcredit"),w=musicCredit(P.vis.music);if(c&&!w)c.remove();else if(w){if(!c){c=document.createElement("small");c.className="vcredit";ph.querySelector(".vmus").after(c)}c.textContent=w}},true);
-ph.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gmusvol)return;e.stopPropagation();P.vis.musicVol=+t.value;musicSet(false)},true);
+ph.addEventListener("click",function(e){var t=e.target.closest("[data-gmus]");if(!t)return;e.stopPropagation();P.guide.music=t.dataset.gmus;emit("profileChanged","guide.music");musicApply();ph.querySelectorAll("[data-gmus]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.gmus===P.guide.music))});
+  var c=ph.querySelector(".vmusic .vcredit"),w=musicCredit(P.guide.music);if(c&&!w)c.remove();else if(w){if(!c){c=document.createElement("small");c.className="vcredit";ph.querySelector(".vmus").after(c)}c.textContent=w}},true);
+ph.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gmusvol)return;e.stopPropagation();P.guide.musicVol=+t.value;musicSet(false)},true);
 /* the ✦ and Azu as the card shows them reach the phone's signature */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.(gb|azuTap)/))return h;var m=overlayOn("menu");setOverlay("menu",false);var x="#gb:"+gbWrapHtml(false);setOverlay("menu",m);return h+x});
 

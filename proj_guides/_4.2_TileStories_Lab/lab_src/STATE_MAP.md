@@ -4,14 +4,15 @@ This is the code of this prototype, not the Unity project. The Lab's state lives
 
 - **`D`: what the author sets.** The Editor writes it, and every Editor change is one step of Undo / Redo (`src/core/undo.js`).
   Each part names its home in Unity, so the Lab's data has the shape of Unity's data:
-  `D.guide` and `D.agent` (a new guide-config asset), `D.tour` (the tour per marker), `D.guidance` (the guidance catalogue),
+  `D.guide` and `D.agent` (a new guide-config asset; its voice `D.guide.voice`, `GuideConfig.voice`), `D.tour` (the tour per marker), `D.guidance` (the guidance catalogue),
   `D.card` and `D.blocks` (the wall's `config.json`, `card_settings`), `D.poi` (the open point's `POIData` / `POICardData`),
   `D.wall` (`WallConfigData`), `D.words` (`CardStrings.asset`), `D.app` (the wall's `config.json` app settings: the audiences, the
-  times, the onboarding; `core/profile.js`).
+  times, the onboarding, `core/profile.js`; what the visitor may change, `D.app.settings`).
 - **`P`: the visitor's profile and choices.** `P.profile` is the one profile model (`core/profile.js`: who is visiting, the time, the
   look, the mode, the text size, motion); the profile bar, Settings and Who's exploring write its same fields (`setProfile`), and
   Forget clears it. Settings, the onboarding and the tour's own buttons write the rest. It never writes `D`. Where the visitor's choice and the author's default name the same thing, the visitor's
-  sits in `P` over the author's in `D` (`P.guide` over `D.guide`, read through `guideSetting(k)`).
+  sits in `P` over the author's in `D`, and only where the App's Settings offer it (`D.app.settings.guide`): `P.guide` over `D.guide`,
+  read through `guideSetting(k)`, the voice and its speed through the voice service (`services/voice.js`'s `guideVoiceFor`).
 - **`ui`: what is happening now.** The phone's view and stop, the dock's height, the Editor's tab, selection and foldouts, timers.
 - **`LAB`: the Lab's own tools,** never ported (`PROTOTYPE_STRUCTURE.md`, "Lab-only"): Preview & Test, the preview bar, the
   self-test, the probe (`#probe`: `window.LAB` and its `run`), the voice test.
@@ -36,10 +37,10 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | Old key | What it holds | New path | Unity home | Writers |
 |---|---|---|---|---|
 | `guideCfg` | the guide's settings: the mascot, its look and voice set, the tour's panel, words, music, games, the end, the saved place | `D.guide` | new: guide-config asset (GuideConfig) | agent/live-voice, audiences/audiences, guidance/scenes, guidance/service, guide/autotour, guide/controls, guide/demo-hand, guide/dock, guide/focus, guide/game-ask, guide/guide-scenes, guide/hero-start, guide/highlight, guide/mascot-profile, guide/panel-look, guide/person, guide/saved-place, guide/teleprompter, guide/tell-more, guide/tour, guide/tour-end, guide/tour-scroll, guide/voice, mascot/azu-gl, mascot/azu2d, mascot/models, mascot/size, mascot/tile-styles, world/guide-button |
-| `guideCfg.captions` (the visitor's) | the visitor's choice in Settings and the tour's CC / Aa buttons | `P.guide.captions` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | world/guide-button (Settings › The guide), guide/tour |
-| `guideCfg.speed` (the visitor's) | the visitor's choice in Settings | `P.guide.speed` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | world/guide-button (Settings › The guide) |
-| `guideCfg.voice` (the visitor's) | the visitor's choice in Settings | `P.guide.voice` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | world/guide-button (Settings › The guide) |
-| `agentCfg` | Ask the mascot: the model, its limits, the spoken answer, the tools | `D.agent` | new: guide-config asset, its Ask part (guess) | agent/agent, agent/live-voice, agent/scenes |
+| `guideCfg.voice`, `voiceSet`, `speed`, `noRec`, `voice_en` / `voice_pt`, `agentCfg.liveVoice`, `elevenModel`, `voiceOut` | the voice: the set (a VoiceSet id, or `"device"`: the phone's voice for every line and answer), the live voice (provider `set` / azure / eleven / device, its ids, the ElevenLabs model), the device voice per language, a line with no recording (`voice` / `silent`), the speed and its AudioSpeedRule preset (`speeds`: narration / wide / off), the answers spoken | `D.guide.voice` (`{set, live:{provider, ids, model}, device:{en, pt}, noRec, speed, speeds, answers:{spoken}}`) | guide-config asset: `GuideConfig.voice`, a `GuideVoiceSettings` (VOICE_MAP.md §2) | core/state (defaults), guide/voice-test (The voice), guide/tour (Speeds, Speed), guide/mascot-profile (A line with no recording), editor/guide-voice (Voice in this browser, Voice of the answers, its model), agent/agent (Spoken answer) |
+| `guideCfg.musicVis` and (new) | what the visitor may change in Settings › The guide: voice, speed, captions, music, the mascot (each On / Off) | `D.app.settings.guide` | config.json app settings (W's `D.app.settings`; guess) | core/state (defaults), guide/tour (Visitor can choose the music; P2.3: App › Settings) |
+| `guideCfg.voice`, `speed`, `captions` (the visitor's), `vis.speed`, `vis.music`, `vis.musicVol`, `guideMute` | the visitor's guide: the voice (an offered set's id or `"device"`), the speed, the captions, the music (a track or off) and its volume, mute | `P.guide.{voice, speed, captions, music, musicVol, mute}` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | world/guide-button (Settings › The guide), guide/controls (the speed chip), guide/tour (CC / Aa, mute), phone/settings (Forget clears them all) |
+| `agentCfg` | Ask the mascot: the model, its limits, the tools (its voice is `D.guide.voice`) | `D.agent` | new: guide-config asset, its Ask part (guess) | agent/agent, agent/scenes |
 | `guideSteps` | the open point's tour script (the Guide script edits it; a playing tour swaps in a filtered copy) | `D.tour.guideSteps` | new: the tour asset per marker (GuideTour; guess) | audiences/audiences, guidance/present, guide/autotour, guide/tour |
 | `tours` | each point's tour: written or from the card, the written one, made / dismissed | `D.tour.tours` | new: the tour asset per marker (GuideTour; guess) | guide/autotour |
 | `tourQ` | the tour's quiz questions per step (words EN / PT, hints, reviewed) | `D.tour.tourQ` | new: the tour asset per marker (GuideTour; guess) | guidance/catalog, guidance/editor, guidance/scenes |
@@ -88,7 +89,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `texts` | the Card Texts table (Shared Content) | `D.words.texts` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `glossary` | the Glossary table (Shared Content) | `D.words.glossary` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `ov` | the texts written per audience (one entry per field and audience) | `D.words.ov` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | audiences/audiences |
-| `vis` | the visitor's Settings: split. The profile's part moved to `P.profile` (below); left: haptics and sounds (`feedback`), the guide's speed, music and its volume (P2's guide group) | `P.vis` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, guide/controls, guide/tour, guide/voice, phone/feedback, phone/settings, world/guide-button |
+| `vis` | the visitor's Settings: split. The profile's part is `P.profile` (below), the guide's `P.guide` (above); left: haptics and sounds (`feedback`) | `P.vis` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, phone/feedback, phone/settings |
 | `vis.aud`, `vis.len`, `vis.mode`, `vis.text`, `vis.motion` | the visitor's profile: the audience, the time (empty: the audience's own; Expert forces Deep), the look (auto: the audience's), the mode (phone: the wall's Default Mode), the text size (phone / S / M / L / XL), Reduce Motion (phone / reduced); `asked` (Who's exploring answered) | `P.profile.{audience, time, look, mode, text, motion, asked}` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | core/profile (setProfile, profileForget), editor/kit (the profile bar), phone/settings, audiences/audiences (Who's exploring), guidance/scenes (the scenes' own visitors) |
 | `gdVisitor` | the guidance's memory of the visitor: this visit, every visit, what was used and seen, the prefs | `P.gdVisitor` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | guidance/editor, guidance/scenes, guidance/service |
 | `lang` | the language shown (Settings; the preview language) | `P.lang` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, card/demo-card, core/state, editor/card-tab, editor/selftest-texts, editor/texts, guidance/editor, guidance/present, guidance/scenes, guide/voice-script, guide/voice-test, phone/shell |
@@ -98,7 +99,6 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | (new) the wall's theme picks | the wall's Default Mode (light / follow / dark) and its option of each knob (look, accent, roundness, density, glass, motion) | `D.wall.theme` | config.json, the wall's theme picks (WallConfigData; guess) | editor/app-tab |
 | `guideCfg.pSkin` | the panels' look (Follows the theme / Light / Aurora / Dark): its light / dark choice gone, the mode decides | `D.guide.darkPanels` (aurora / dark: the panels in dark mode) | guide-config asset (GuideConfig) | guide/panel-look |
 | `introSeen` | the mascot's introduction was heard | `P.introSeen` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | editor/demo, guidance/editor, guidance/present, guidance/scenes, guide/autotour, guide/guide-scenes, guide/person, guide/tell-more, guide/tour-end |
-| `guideMute` | the visitor muted the guide's voice | `P.guideMute` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | guidance/scenes, guide/person, guide/tour |
 | `kqDone` | the knowledge checks answered (cleared by Forget) | `P.kqDone` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | phone/settings |
 | `lens` | the See it as chip chosen | `P.lens` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | audiences/lenses |
 | `view` | the screen now (card: the wall with the card sheet over it, story, gallery, kpage, viewer, term, explore, demo, democard) | `ui.view` | -- (runtime: the UI Toolkit screen stack's top) | screen/router (go, back; every module asks it) |
@@ -131,8 +131,8 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `_cb` | the block being drawn | `ui._cb` | -- (runtime) | card/block-looks |
 | `beforeDemo` | the view before the demo card | `ui.beforeDemo` | -- (runtime) | phone/redraw |
 | `termOpen` | the term whose page is open | `ui.termOpen` | -- (runtime) | card/terms, core/boot, editor/texts |
-| `guideMuteOnce` | the voice muted for one retry | `ui.guideMuteOnce` | -- (runtime) | guide/person |
-| `audGd` | the audience's guidance preset last applied | `ui.audGd` | -- (runtime) | audiences/audiences |
+| `guideMuteOnce` | the voice muted for one retry | `ui.guideMuteOnce` | -- (runtime) | services/voice |
+| `audGd` | the audience and its Guidance preset last announced (audience.set; the preset is read, gdInForce) | `ui.audGd` | -- (runtime) | audiences/audiences |
 | `audCharApplied` | the audience's character last applied | `ui.audCharApplied` | -- (runtime) | mascot/size |
 | `ovT` | the per-audience text redraw timer | `ui.ovT` | -- (runtime) | audiences/audiences |
 | `lensT` | the lens name redraw timer | `ui.lensT` | -- (runtime) | audiences/lenses |
@@ -180,7 +180,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `screen` | gone: the device (W's four) | `ui.device` | -- (runtime: Screen.width / height, Screen.orientation; the Device Simulator in the Editor) | screen/device |
 | `focusOn` | Focus on what I edit | `LAB.focusOn` | Lab-only | core/state, editor/shell |
 | `focusRef` | the part Focus rings | `LAB.focusRef` | Lab-only | core/state, editor/components, phone/shell |
-| `vt` | the blind Voice test: its line, order, ratings | `LAB.vt` | Lab-only | guide/voice, guide/voice-test |
+| `vt` | the blind Voice test: its line, order, ratings | `LAB.vt` | Lab-only | guide/voice-test |
 | `demoCard` | the demo card's blocks (Preview & Test) | `LAB.demoCard` | Lab-only | card/demo-card |
 | `demoC` | each element's demo content (Blocks & Components) | `LAB.demoC` | Lab-only | editor/demo, editor/texts |
 | `_stKey` | the option the self-test tries | `LAB._stKey` | Lab-only | editor/selftest |
@@ -194,8 +194,6 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 - **`D.card`'s smaller parts** (`states`, `motionLevel`, `hints`, `fb`, `lensCfg`) are taken as `card_settings` fields.
 - **`D.wall`'s lenses, tags, camera settings and terms** are taken as `WallConfigData` fields. The audiences, the times and the
   onboarding are `D.app` (the wall's app settings: AudienceSettings, TimeSettings; names are proposals).
-- **The audience's Guidance preset** is still written into `D.guidance` when the audience changes (`audience.set`, guidance/service.js):
-  a visitor's choice reaching D. P2 makes it a read of `D.app.audiences.<a>.guidancePreset`.
 - **`D.tour.guideSteps`** is the open point's tour as the Guide script edits it; a playing tour swaps in a filtered copy (the
   audience, How does this work) and the saved place inserts its recap step into it. P2 separates the tour that plays (`ui`) from
   the script (`D`).

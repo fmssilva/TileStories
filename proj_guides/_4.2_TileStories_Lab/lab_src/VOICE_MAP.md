@@ -239,18 +239,18 @@ the cards for one audience.
 
 | Line | Where | How it should speak |
 |---|---|---|
-| Guess the year: how far the guess was ("Close! Only {0} years off.", within 20 % of the slider's range) | `guidance/present.js:583` (`tour_guess_b2`) | **Recorded,** reshaped: the distance rounded ("Only about 10 / 20 / 50 years off"), a handful of lines per language (guess: a natural reshape). Otherwise live, labelled |
-| Don't say it!'s result ("{c} of {n}", the false taps) | `guidance/present.js:716-717`, joined into one line | **Recorded parts:** split into its sentences, each said in turn. The counts are bounded (n ≤ the slips of a tour), so the script lists each variant |
-| The quiz's callback to Don't say it! (appended) | `guidance/present.js:612` | **Recorded parts:** a second `say` after the verdict, its counts enumerated |
-| The quiz's score "{r} of {n}" | `guide/voice-script.js:51` assumes n = 3 | **Recorded:** the script lists every n the quiz can have (guess: always 3) |
-| A beat resumed from word k | `guidance/present.js:488` | **Recorded:** seek the clip (the service), never a substring |
-| Ask during a game, Tell me ("The answer: {0}. {1}") on Guess the year and on a card's knowledge check | `guide/game-ask.js:204`, `:206` | **Recorded:** the year and the card's options are fixed per step and per card, so the registry lists them (the script has the quiz's only) |
-| The hint ladder | `guide/game-ask.js:189-192` (`gaStepWords`) | **Recorded** where it uses fixed hint words (the game's hints are authored, `ui.gaBusy`); live otherwise (guess) |
-| A flipped card's back | `guide/person.js:100` | **Recorded:** the card's own words go into the registry (owner: the block) |
-| Ask about the view, offline ("In view: {names}") | `world/camera-ask.js:35` (`camOffline`) | **Live,** labelled (the names in view vary) |
-| The answers (search, agent, the hints from the card's text) | §1 | **Live,** labelled. With no key (the published Lab, the phone builds before the token Worker), the device voice, labelled |
-| An item set to Spoken by the author | `guidance/present.js:178` | **Recorded:** the registry lists every item that can speak, from its settings |
-| The intro lines after a rename of the mascot | `guide/person.js` (`introLine`) | **Recorded:** a name change is an edit, so Coverage lists the lines and offers Render |
+| Guess the year: how far the guess was ("Close! Only {0} years off.", within 20 % of the slider's range) | `guidance/present.js:583` (`tour_guess_b2`) | **Done: live, labelled (call 12: a year's distance stays live); listed in Coverage (guidance/present).** **Recorded,** reshaped: the distance rounded ("Only about 10 / 20 / 50 years off"), a handful of lines per language (guess: a natural reshape). Otherwise live, labelled |
+| Don't say it!'s result ("{c} of {n}", the false taps) | `guidance/present.js:716-717`, joined into one line | **Done: its sentences said in turn (gdWordResult), every count of the span listed (none / some / all per slip count, the false taps 3-12; past 12 live, listed).** **Recorded parts:** split into its sentences, each said in turn. The counts are bounded (n ≤ the slips of a tour), so the script lists each variant |
+| The quiz's callback to Don't say it! (appended) | `guidance/present.js:612` | **Done: a second line after the score (gdQuizScore), every caught / said count listed.** **Recorded parts:** a second `say` after the verdict, its counts enumerated |
+| The quiz's score "{r} of {n}" | `guide/voice-script.js:51` assumes n = 3 | **Done: every number of questions (2 to the quiz's qn) and every score listed.** **Recorded:** the script lists every n the quiz can have (guess: always 3) |
+| A beat resumed from word k | `guidance/present.js:488` | **Done: `say(line, …, {from: k})`: the same line from its word, a recorded clip seeks.** **Recorded:** seek the clip (the service), never a substring |
+| Ask during a game, Tell me ("The answer: {0}. {1}") on Guess the year and on a card's knowledge check | `guide/game-ask.js:204`, `:206` | **Done: Tell me on the quiz, on Guess the year and on each card's knowledge check listed (guide/game-ask).** **Recorded:** the year and the card's options are fixed per step and per card, so the registry lists them (the script has the quiz's only) |
+| The hint ladder | `guide/game-ask.js:189-192` (`gaStepWords`) | **Done: a line now (recorded when it is listed): the authored hints, the wrong choice set aside per question and per card; the rest live, labelled.** **Recorded** where it uses fixed hint words (the game's hints are authored, `ui.gaBusy`); live otherwise (guess) |
+| A flipped card's back | `guide/person.js:100` | **Done: the card's back of a flip step with no after-words listed (owner card/blocks).** **Recorded:** the card's own words go into the registry (owner: the block) |
+| Ask about the view, offline ("In view: {names}") | `world/camera-ask.js:35` (`camOffline`) | **Done: an answer (live first), listed live (world/camera-ask).** **Live,** labelled (the names in view vary) |
+| The answers (search, agent, the hints from the card's text) | §1 | **Done: `kind:"answer"` (live first; the published Lab: the phone's voice, labelled); listed live (guide/ask).** **Live,** labelled. With no key (the published Lab, the phone builds before the token Worker), the device voice, labelled |
+| An item set to Spoken by the author | `guidance/present.js:178` | **Done: every item whose settings make it speak is listed (guidance/catalog's gdSpeaks), the beats' lines too (guidance/present).** **Recorded:** the registry lists every item that can speak, from its settings |
+| The intro lines after a rename of the mascot | `guide/person.js` (`introLine`) | **Done: listed by guide/mascot-profile with the name in force.** **Recorded:** a name change is an edit, so Coverage lists the lines and offers Render |
 
 **Characters.**
 - **Sonia / Raquel in full:** the 461 missing lines are **30,912 characters** (EN 15,485, PT 15,427), so **6.2 %** of Azure F0's
@@ -320,7 +320,8 @@ the cards for one audience.
 Plan §3 gives P2 one or two rounds, with the language and motion services in the same phase (not mapped here). The voice part, in
 order (sizes are guesses):
 
-1. **P2.1 · The voice service.** About 14 files, 3 of them new.
+1. **P2.1 · The voice service. Done:** `services/voice.js`, `services/voice-live.js`, `editor/guide-voice.js`; `guide/voice.js` and
+   `agent/live-voice.js` gone; Back to the game restores a recorded line recorded (`voiceKeep` / `voiceRestore`); tests test10l, test10m.
    - `D.guide.voice`, `P.guide` and `D.app.settings.guide` in `core/state.js` and STATE_MAP.
    - `services/voice.js` with the resolver, the current line for every source and the controls; `services/voice-live.js`.
    - The callers move onto it:
@@ -335,7 +336,8 @@ order (sizes are guesses):
      - a Playwright test by real clicks: the visitor's voice set in Settings changes every speaker (a step, a tip, a beat, an answer,
        the tour's end, Back to the game, all read in `voiceNow()`); Forget brings the author's back; resume, seek, speed and Back to
        the game keep the source; the published-page case (no keys) labels the device voice.
-2. **P2.2 · Coverage and the composed lines.** About 9 files, 1 of them new.
+2. **P2.2 · Coverage and the composed lines. Done:** `services/voice-coverage.js` (the registry, each owner its lines), the composed
+   lines per §3, `voicebench/export_script.js` on the registry; both Azure sets 570 of 570; test10n.
    - `services/voice-coverage.js` with the line registry; each owner module adds its lines.
    - The composed lines reshaped per §3: Don't say it!'s result and the callback split, the bounded counts enumerated, a flip's back
      and the Spoken items in the registry.
@@ -344,8 +346,7 @@ order (sizes are guesses):
      - a voice offered to visitors below 100 % fails;
      - an edited word shows in Coverage with its owner;
      - every composed line is listed with how it speaks.
-   - **Then, the developer's call (credits):** render Sonia / Raquel's 461 lines (30,912 characters, 6.2 % of F0) with
-     `render.py --only`, so a second voice can be offered.
+   - Sonia / Raquel rendered in full, then the registry's 77 new lines in both Azure sets (3,198 characters each): both offered.
 3. **P2.3 · The Editor and Settings.** About 8 files, 2 of them new.
    - `editor/guide-voice.js`: the Guide tab › Voice and guide, the rows moved out of six domain modules (`guide/tour.js`,
      `guide/voice.js`, `guide/voice-test.js`, `guide/mascot-profile.js`, `agent/live-voice.js`, `guide/voice-script.js`), each with
@@ -362,7 +363,7 @@ is two rounds: P2.1 + P2.2, then P2.3 with the language and motion services.
 - P1b.2: the profile model and the Editor kit, which P2.3's rows and `P` layer use.
 - No key may go into a published page; the token Worker comes after the merge (plan §3).
 
-## 6 · Open decisions
+## 6 · Decisions (all accepted: merge plan §5 call 12; built in P2.1 + P2.2, the Editor and Settings rows in P2.3)
 1. **"The phone's voice" chosen by the visitor: does it also speak the answers?** Recommended: **yes.** One setting changes every
    speaker, as P2's done-when asks. Today the answers still try the live voice first.
 2. **Where "App tab › Settings" lives before P4.** Recommended: **P2.3 starts the App tab with only its Settings section,** in W's

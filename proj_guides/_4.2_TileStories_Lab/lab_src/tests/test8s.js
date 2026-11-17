@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(500);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;sampleFn=null;D.guide.azuStyle="tile";LAB.wall="belem";ui.view="card";ui.stop="closed";ui.camX=.35;ui.camY=.45;ui.camZoom=1.3;renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guide.azuStyle="tile";LAB.wall="belem";ui.view="card";ui.stop="closed";ui.camX=.35;ui.camY=.45;ui.camZoom=1.3;renderAll(false)');
   // (guidance round 3: the remarks are Guide › Guidance › What's in view; the opening said 30 s ago, the other tips resting, so the remark is the one due)
   await R('gdGroupById("inview").on=true;["tapmarker","askview","gbhint","tourof"].forEach(function(id){D.guidance.items[id].on=false});G.gd.manual=false;gdStop("t");gdResetVisitor();var o=gdVM("opening"),oe=gdEM("opening");o.shown=1;o.last=gdNow()-30000;o.end=gdNow()-21000;oe.shown=1;P.gdVisitor.visit.lastEnd=gdNow()-21000');
   await p.waitForTimeout(400);

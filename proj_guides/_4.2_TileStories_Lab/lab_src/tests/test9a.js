@@ -34,16 +34,16 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
   const edClick = async (sel, o) => { await openAbove(sel); await p.locator(sel).first().click(o); };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   // round 7: a change to an Editor row now shows its demo on the phone; this test changes Voice of the answers mid-scene, so it keeps the phone as it set it
-  await R('LAB.rowDemo=false;D.guide.voice="device";D.card.hints.on=false;LAB.previewBar=false;P.guideMute=false;P.introSeen=true;P.lang="pt";D.guide.azuStyle="tile";ui.view="card";ui.stop="half";renderAll(false);ui.tab="guide";ui.op.s7ask=true;renderEditor();ed.querySelector(\'[data-fo="s7agent"]\').open=true'); // round 14: Voice of the answers is in Ask Azu › What the visitor sees (s7ask)
+  await R('LAB.rowDemo=false;D.guide.voice.set=VOICE_DEFAULT;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=false;P.introSeen=true;P.lang="pt";D.guide.azuStyle="tile";ui.view="card";ui.stop="half";renderAll(false);ui.tab="guide";ui.op.s7ask=true;renderEditor();ed.querySelector(\'[data-fo="s7agent"]\').open=true'); // round 14: Voice of the answers is in Ask Azu › What the visitor sees (s7ask)
   // 1. the Editor: the row and its status, with no keys here
-  const opts = await R('Array.from(ed.querySelectorAll(\'[data-set="@D.agent.liveVoice"]\')).map(function(b){return b.textContent+(b.getAttribute("aria-pressed")==="true"?"*":"")})');
-  ok('Editor: Voice of the answers offers the device voice, Azure (live, chosen: the developer\'s default) and ElevenLabs (live)', opts.join('|') === 'Device voice|Azure (live)*|ElevenLabs (live)', opts);
-  await edClick('[data-set="@D.agent.liveVoice"][data-v="eleven"]'); await W(300);
-  ok('...ElevenLabs with no key here: the Editor says the device voice reads the answers', /ElevenLabs none.*Without its key the answers use the device voice/.test(await R('ed.querySelector(".lvstat").textContent')));
-  ok('...and its model row appears (Flash v2.5 chosen)', await R('(ed.querySelector(\'[data-set="@D.agent.elevenModel"][aria-pressed="true"]\')||{}).textContent') === 'Flash v2.5 (fastest)');
+  const opts = await R('Array.from(ed.querySelectorAll(\'[data-set="@D.guide.voice.live.provider"]\')).map(function(b){return b.textContent+(b.getAttribute("aria-pressed")==="true"?"*":"")})');
+  ok('Editor: Voice of the answers offers the voice\'s own (chosen: the default), Azure (live), ElevenLabs (live) and the device voice', opts.join('|') === 'The voice\'s own*|Azure (live)|ElevenLabs (live)|Device voice', opts);
+  await edClick('[data-set="@D.guide.voice.live.provider"][data-v="eleven"]'); await W(300);
+  ok('...ElevenLabs with no key here: the Editor says the phone\'s voice reads the answers', /ElevenLabs none.*no ElevenLabs key on this page; the answers use the phone's voice/.test(await R('ed.querySelector(".lvstat").textContent')), await R('ed.querySelector(".lvstat").textContent'));
+  ok('...and its model row appears (Flash v2.5 chosen)', await R('(ed.querySelector(\'[data-set="@D.guide.voice.live.model"][aria-pressed="true"]\')||{}).textContent') === 'Flash v2.5 (fastest)');
   // 2. ElevenLabs, live (faked): the request, the audio, the words, the mouth from the letters at their times
-  await R('window.LABKEYS={eleven:"test-key",elevenPT:"voice-pt",elevenEN:"voice-en",azure:"az-key",azureRegion:"westeurope"};renderEditor();startTour();pauseTour()'); await W(600);
-  const speak = async () => { await R('G.answer=' + JSON.stringify(TEXT) + ';window.__w=[];window.__end=0;say(G.answer,function(k){window.__w.push(k);G.hl.k=k},function(){window.__end=1})');
+  await R('window.LABKEYS={eleven:"test-key",azure:"az-key",azureRegion:"westeurope"};D.guide.voice.live.ids={en:"voice-en",pt:"voice-pt"};renderEditor();startTour();pauseTour()'); await W(600);
+  const speak = async () => { await R('G.answer=' + JSON.stringify(TEXT) + ';window.__w=[];window.__end=0;say(G.answer,function(k){window.__w.push(k);G.hl.k=k},function(){window.__end=1},{kind:"answer"})');
     const seen = new Set(); const t0 = Date.now(); let rec = false;
     while (Date.now() - t0 < 20000) { const s = await R('var m=ph.querySelector(".mascot .mouth");[m&&m.getAttribute("d"),window.__end,!!(G.recAudio&&G.utter&&G.utter.live)]'); if (s[0]) seen.add(s[0]); if (s[2]) rec = true; if (s[1]) break; await W(40); }
     return { shapes: seen.size, rec, end: await R('window.__end'), words: await R('window.__w.length'), last: await R('LV.last'), rest: await R('(ph.querySelector(".mascot .mouth")||{getAttribute:function(){return null}}).getAttribute("d")===MOUTH[restShape(azMood())]') }; };
@@ -53,18 +53,18 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
   ok('...the mouth moves with the voice (several shapes) and rests at the end', e1.shapes >= 3 && e1.rest, [e1.shapes, e1.rest]);
   ok('...the Editor names what happened (ElevenLabs, its time, the shapes from the letters)', /Last answer: ElevenLabs, \d+ ms to the audio, \d+ mouth shapes from the letters at their times/.test(await R('lvStatusText()')), await R('lvStatusText()'));
   // 3. Azure, live (a fake SDK): the voice, the visemes as the mouth
-  await edClick('[data-set="@D.agent.liveVoice"][data-v="azure"]'); await W(300);
+  await edClick('[data-set="@D.guide.voice.live.provider"][data-v="azure"]'); await W(300);
   const a1 = await speak();
   // round 19 (21.10): the live voice speaks in the chosen voice set's own (the default Ryan · Duarte), no longer Sonia and Raquel
   ok('Azure: the SDK loads on demand, with the key, the region and Duarte for Portuguese (the chosen voice, round 19), asking for the facial curves (SSML)', JSON.stringify(await R('window.__az')) === JSON.stringify({ key: 'az-key', region: 'westeurope', voice: 'pt-PT-DuarteNeural', ssml: true }), await R('window.__az'));
   ok('...the answer plays and ends; the mouth follows the facial curves (180 frames, several shapes)', a1.rec && a1.end === 1 && a1.shapes >= 3 && /Azure's facial curves/.test(a1.last && a1.last.from || '') && a1.last.shapes === 180, a1);
-  // 4. the tour's own lines keep their voice (only the agent's answers go live)
-  ok('A tour line (not an answer) does not call a live voice', await R('(function(){var n=0,f=lvAzure;lvAzure=function(t){n++;return f(t)};G.answer="";say("Bem-vindo ao Paço da Ribeira.",function(){},function(){});lvAzure=f;stopSpeech();return n})()') === 0);
+  // 4. a tour line the set has recorded keeps its recording (the live voice only for answers and the lines the set lacks)
+  ok('A recorded tour line (not an answer) does not call a live voice', await R('(function(){var n=0,f=lvAzure;lvAzure=function(t,s){n++;return f(t,s)};say(stepText(D.tour.guideSteps[0]),function(){},function(){});var src=voiceNow().src;lvAzure=f;stopSpeech();return n+"|"+src})()') === '0|recorded');
   // 5. a refused key: the device voice reads the answer, and the Editor says so
-  await edClick('[data-set="@D.agent.liveVoice"][data-v="eleven"]'); await W(300); elStatus = 401;
-  await R('G.answer=' + JSON.stringify(TEXT) + ';window.__dev=0;var f=lvDevice;lvDevice=function(t,w,e){window.__dev++;stopSpeech()};say(G.answer,function(){},function(){})'); await W(1500);
+  await edClick('[data-set="@D.guide.voice.live.provider"][data-v="eleven"]'); await W(300); elStatus = 401;
+  await R('LV.cache=[];G.answer=' + JSON.stringify(TEXT) + ';window.__dev=0;var f=voiceNext;voiceNext=function(src,why){if(src==="live"){window.__dev++;stopSpeech();return}return f(src,why)};say(G.answer,function(){},function(){},{kind:"answer"})'); await W(1500);
   ok('ElevenLabs refuses the key: the device voice reads the answer instead', await R('window.__dev') === 1);
-  ok('...and the Editor says it failed', /ElevenLabs failed \(ElevenLabs answered 401\); the device voice read it/.test(await R('lvStatusText()')), await R('lvStatusText()'));
+  ok('...and the Editor says it failed', /ElevenLabs failed \(ElevenLabs answered 401\); the next voice read it/.test(await R('lvStatusText()')), await R('lvStatusText()'));
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close();

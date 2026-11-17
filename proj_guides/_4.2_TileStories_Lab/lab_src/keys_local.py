@@ -11,9 +11,10 @@ import io, json, os, sys, urllib.error, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEYS = os.path.normpath(os.path.join(HERE, '..', '..', '..', '.secrets', 'keys.env'))
 LAB_KEYS = {'gemini': 'GEMINI_API_KEY', 'anthropic': 'ANTHROPIC_API_KEY',
-            # the live answers' voice (v9a): Azure Speech and ElevenLabs, with the voices picked for the recorded set
+            # the live voice's providers: the keys only (its voices come from the voice set, or D.guide.voice.live.ids:
+            # services/voice.js's guideVoiceFor; the voicebench render reads its voice ids from the command line)
             'azure': 'AZURE_SPEECH_KEY', 'azureRegion': 'AZURE_SPEECH_REGION',
-            'eleven': 'ELEVENLABS_API_KEY', 'elevenPT': 'ELEVENLABS_VOICE_PT', 'elevenEN': 'ELEVENLABS_VOICE_EN'}
+            'eleven': 'ELEVENLABS_API_KEY'}
 
 def keys():
     k = {}

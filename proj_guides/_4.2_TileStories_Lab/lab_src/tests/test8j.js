@@ -9,14 +9,14 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   // round 22 (22.5): the left bar is the default Focus; the spotlight (Dim the rest) is an option: these checks set it
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guideMute=true;D.guide.intro="off";D.guide.cue="spotlight";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="en";P.guide.mute=true;D.guide.intro="off";D.guide.cue="spotlight";renderAll(false)');
   // helpers in the page: the spotlight's box, the picture's seen box, the view box's centre (as fractions of the picture)
   await R(`window.T8={rel:function(r){var p=ph.getBoundingClientRect();return[r.left-p.left,r.top-p.top,r.width,r.height].map(Math.round)},
     spot:function(){var s=ph.querySelector(".gspot.on"),d=G.fc&&G.fc.cue>=0?4:6;if(!s)return null;var r=T8.rel(s.getBoundingClientRect());return[r[0]+d,r[1]+d,r[2]-2*d,r[3]-2*d]},
     vb:function(){var i=T8.img(),m=(i.style.objectViewBox.match(/[\\d.]+/g)||[]).map(Number),nw=i.naturalWidth,nh=i.naturalHeight;return[m[3]/nw,m[0]/nh,(nw-m[1]-m[3])/nw,(nh-m[0]-m[2])/nh]},
     img:function(){return stepImg(stepEl(D.tour.guideSteps[G.i]))},
     vbc:function(){var i=T8.img(),m=(i.style.objectViewBox.match(/[\\d.]+/g)||[]).map(Number);if(m.length<4)return null;var nw=i.naturalWidth,nh=i.naturalHeight;return[(m[3]+(nw-m[1]-m[3])/2)/nw,(m[0]+(nh-m[0]-m[2])/2)/nh].map(function(v){return Math.round(v*100)/100})}}`);
-  const go = async (extra) => { await R(`if(G.on)stopTour();${extra || ''};D.guide.speed=0.7;startTour();G.i=3;runStep()`); await p.waitForTimeout(900); };
+  const go = async (extra) => { await R(`if(G.on)stopTour();${extra || ''};D.guide.voice.speed=0.7;startTour();G.i=3;runStep()`); await p.waitForTimeout(900); };
   const reach = async (w) => { await p.waitForFunction(w => { const ix = LAB.run('cueIndex(D.tour.guideSteps[3].cues[' + w + '])'); return LAB.run('G.hl.k') >= ix; }, w, { timeout: 15000 }); await p.waitForTimeout(1700); };
   // 1. before a spot: the spotlight rings the block, the rest dimmed
   await go();

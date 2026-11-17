@@ -1,26 +1,32 @@
-# Plan tracker: Lab round, merge P1b.2 (one profile model, one profile bar, one Editor kit)
+# Plan tracker: Lab round, merge P2.1 + P2.2 (the one voice service, coverage and the composed lines)
 
-Brief: `__AI_worker.md` "And now". Spec: `lab_src/THEME_MAP.md` §3-4. Lab: `proj_guides/_4.2_TileStories_Lab/lab_src`.
+Brief: `__AI_worker.md` "And now". Spec: `lab_src/VOICE_MAP.md` §2, §3, §5 items 1-2; merge plan §5 calls 2-5, 8, 12.
+Lab: `proj_guides/_4.2_TileStories_Lab/lab_src`. No git writes.
 
-1. [x] `core/profile.js`: P.profile {audience, time, look, mode, text, motion, asked}; D.app.audiences / times / onboarding;
-       pure `profileResolve()` (base -> look -> mode -> knobs -> text step); audienceNow, timeNow, reduceMotion, setProfile, Forget.
-2. [x] Migrate every reader: P.vis.{aud,len,mode,text,motion}, P.reduce, D.wall.aud.*, aud(), lenNow(), D.guide.life's write
-       (src + tests + tools/review), time keys short/standard -> quick/classic. No alias left (grep 0).
-3. [x] Theme: the visitor's look over the wall's, the audience's picks, the text knob (s/m/l/xl precomputed, --ts-text-step),
-       every phone font size scaled; B's tx-large / tx-larger and data-type dropped.
-4. [x] One profile bar above the Editor (Look, Mode, Audience, Time, Text, Motion, Language, W's design); the preview bar keeps
-       devices, camera, wall, focus; Settings + Who's exploring write P.profile; Expert locks Time to Deep.
-5. [x] App tab > Profiles: Audience and Time definitions (rows + demos), Where Who's exploring is asked; Detail Card's
-       6 · Audiences moved there; free colours scoped to the bar's look and mode, the look-over-Premium mark (bold, blue bar, ↺).
-6. [x] `editor/kit.js`: the widget builders out of shell.js + W's widgets on B's pattern; every Editor widget outside it moved;
-       check_structure counts a widget built outside kit.js (0).
-7. [x] Build green; captures (matrix, Editor) judged; XL fixes.
-8. [x] Tests: test10i (Node, profile model), test10j (bar by real clicks, Settings = bar, Forget, XL measured), test10k (the kit);
-       MUTATE=1 each; existing tests updated for the renames.
-9. [~] Self-test: card 701/186, guide 103/1382 bad 0; the third walk bad=4 (App › Audience look rows), fixed, App re-walked alone bad 0.
-       CORE: 17 of 21 files green; test9da (Azu over words at g1, 131 / 744 / 184 px) and test9n (a demo's ring 214-237 ms, wants 60)
-       red alone too, under the Architect's FULL run's load; baseline comparison at 6a62c78 not run (page loads timed out). NEXT: rerun
-       both alone on a quiet machine, then at 6a62c78 (git archive to scratch, LAB_PORT=8644) to tell load from regression.
-10. [x] Docs: PROTOTYPE_STRUCTURE, README, STATE_MAP, THEME_MAP §3-4 marked done.
-
-11. [x] Architect item: merge plan §5 call 10 (W's App dark: Premium warm near-black, Playful azulejo navy), test10g [call10].
+P2.1 · the voice service
+1. [x] State: `D.guide.voice` {set, live{provider,ids,model}, device{en,pt}, noRec, speed, speeds, answers{spoken}},
+       `D.app.settings.guide` {voice, speed, captions, music, mascot}, `P.guide` {voice, speed, captions, music, musicVol, mute}
+       in core/state.js; old keys gone (voiceSet, voice "recorded"/"device", speed, noRec, voice_en/pt, agent.liveVoice /
+       elevenModel / voiceOut, musicVis, P.vis.speed/music/musicVol, P.guideMute); guideSetting reads P only where offered.
+2. [x] `services/voice.js`: pure `guideVoiceFor(ctx)` (rules 1-7), AudioSpeedRule presets, `say(text,onWord,onEnd,{kind,from})`,
+       the current line for every source (replaces G.sayArgs / G.sayLine / G.sayNow), `voiceNow()`, controls voicePause /
+       voiceResume / voiceSeek / voiceSpeed / voiceMute / voiceStop / voiceKeep+voiceRestore, the watchdog, device voices.
+3. [x] `services/voice-live.js`: Azure + ElevenLabs providers (from agent/live-voice.js and mouth.js's lvAzure), voices from
+       the resolver, never from the keys file; the published page (no key) labels the device voice.
+4. [x] Callers: person (resume, watchdog), controls (chip, seeks), game-ask (Back to the game), present (beat resume seeks),
+       answers by kind (agent, camera-ask, ask, service gdHowAsk as a line), Settings' voice list, mute, Forget, music.
+       guide/voice.js and agent/live-voice.js deleted; MODULES updated.
+5. [x] Bug: audience's Guidance preset becomes a read (`gdInForce()`), never written into D.guidance.
+P2.2 · coverage and the composed lines
+6. [x] `services/voice-coverage.js`: the registry (`voice.lines`, each owner adds its lines with where/owner/how),
+       `voiceCoverage(id)`, `voicesOffered()`; guide/voice-script.js deleted; owners: mascot-profile, tour, person, tell-more,
+       saved-place, tour-end, game-ask, guidance catalog + present.
+7. [x] Composed lines per §3 + call 12: Don't say it!'s result split + counts enumerated; quiz callback split + enumerated;
+       scores per n; Tell me (guess, card checks); flipped backs; Spoken items; a year's distance / points in view / answers live.
+8. [x] voicebench: export_script reads the registry; render both Azure sets (+ --mouth); one pack call; Gemini's 8 MP3s deleted.
+P2 close
+9. [x] Captures (3 voices x step/tip/answer/Back to the game; published no-key; coverage list), judged.
+10. [x] Tests: test10l 23/0 (MUTATE 9 red), test10m 14/0 (MUTATE 6 red), test10n 12/0 (MUTATE 4 red); speech files green alone
+        (8i 8n 8r 9a 9b 9c 9da 9f 9x 9z, + 9o); self-test every walk ok=2069 behaviour=2163 bad=0 (7.0 min); CORE 24 files: 22 green,
+        test10b (an old Settings tap) and test9r (renamed keys) fixed and green alone (17/0, 28/0).
+11. [x] Docs: PROTOTYPE_STRUCTURE, README, STATE_MAP, VOICE_MAP (rows done), voicebench/README.

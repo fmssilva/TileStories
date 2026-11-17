@@ -52,7 +52,7 @@ function gdMemEnd(V,c,how,now,log){var vm=gdVM(c.item.id,V);vm.end=now;vm.how=ho
 function gdMemUsed(V,f,now,items){V.used[f]=now;items.forEach(function(it){if(it.doneWhen===f){var em=gdEM(it.id,V);if(!em.done){em.done=true;em.by=f}}})}
 /* a visit starts: a new visitor (Reset the visitor) or the same one back (New visit; a return after 30 min away); the clock goes on.
    With Remember across visits Off, the one back is a first visit again */
-function gdVisitStart(returning,why){if(G.gd.pages)gdPagesEnd("a new visit",false);if(G.gd.cur)gdStop("a new visit");var now=gdNow(),keep=returning&&D.guidance.remember!==false;
+function gdVisitStart(returning,why){if(G.gd.pages)gdPagesEnd("a new visit",false);if(G.gd.cur)gdStop("a new visit");var now=gdNow(),keep=returning&&gdInForce().remember!==false;
   if(keep){P.gdVisitor.visits++;P.gdVisitor.visit=gdVisitMem(P.gdVisitor.visits,now)}else P.gdVisitor=gdNewMemory(now);
   G.gd.wallAt=G.gd.onWall?now:null;G.gd.skipKey="";
   gdLog("visit",keep?"the visitor came back (visit "+P.gdVisitor.visits+")"+(why?", "+why:""):returning?"a first visit again (Remember across visits is Off)"+(why?", "+why:""):"a first visit")}
@@ -79,7 +79,7 @@ function gdOnWall(){return ui.view==="card"&&ui.stop==="closed"&&!G.on}
 function gdOnCard(){return ui.view==="card"?ui.stop==="half"||ui.stop==="full":ui.view!=="demo"}
 /* the context's numbers (the page's moment and the simulator's both start from them): the breathing room and the limits in force
    (Talkativeness: the row's value × its factor), the cue room, freshness, the learning, Lively, Solemn, Reduce Motion */
-function gdCtxBase(){var g=D.guidance,md=gdTodayMD();return{on:!!g.on,breathing:gdRoomNow(),cueRoom:+g.cueRoom||0,reduce:!!reduceMotion(),limits:{perMinute:gdLimitNow(g.perMinute),perVisit:gdLimitNow(g.perVisit)},tau:+g.freshTau,
+function gdCtxBase(){var g=D.guidance,s=gdInForce(),md=gdTodayMD();return{on:!!g.on,breathing:gdRoomNow(s),cueRoom:+g.cueRoom||0,reduce:!!reduceMotion(),limits:{perMinute:gdLimitNow(s.perMinute,s),perVisit:gdLimitNow(s.perVisit,s)},tau:+g.freshTau,
   learn:{ignore:g.learnIgnore!==false,dismiss:g.learnDismiss!==false},lively:guideLife()==="lively",solemn:!!(ui.m&&D.poi.solemn),aud:audienceNow(),
   today:md,solemnDay:gdSolemnDay(md)?gdDayWords(md):null}}
 /* round 7: on a Solemn point now: Specific Marker › Solemn point marks the marker's point (the Ribeira Palace): on its card, in a tour, or on
@@ -149,13 +149,13 @@ function gdStop(why,how){var c=G.gd.cur;if(!c)return;if(how===true)how="dismisse
   /* a cue ends: seen (it played, or the label was seen 4 s) or by the moment; it writes the cue's end (the cue room), never a tip's */
   if(c.cue){if(!c.pull)gdMemEnd(P.gdVisitor,c,how,now);
     gdLog("ended",c.item.label+": "+(why||"it played")+(how?" ("+how+")":""));cueStop(c,how);gdFingerStop();return}
-  if(c.spoken&&G.sayLine&&G.sayLine.text===c.text)stopSpeech();
+  if(c.spoken&&voiceSaying(c.text))stopSpeech();
   if(!c.pull)gdMemEnd(P.gdVisitor,c,how,now);
   gdLog("ended",c.item.label+": "+(why||"its time is up")+(how?" ("+how+")":""));gdUnpresent(why)}
 /* learning from the visitor (_3.8 section 3.3, 5): three ignored in a row double the breathing room for the visit (up to ×4), an acted
    item resets it; a dismissed App item waits ×3 its Again after (the scheduler reads its how); a dismissed Content item rests its group
    5 min; Fewer like this? rests the group for the visit. Essential items (the opening) are greetings: their time running out is not ignoring */
-function gdLearn(c,how,now,V,log){V=V||P.gdVisitor;log=log||gdLog;var it=c.item,v=V.visit,vm=gdVM(it.id,V),em=gdEM(it.id,V),g=gdGroupOf(it),gn=g?g.name:it.group,br=gdRoomNow();
+function gdLearn(c,how,now,V,log){V=V||P.gdVisitor;log=log||gdLog;var it=c.item,v=V.visit,vm=gdVM(it.id,V),em=gdEM(it.id,V),g=gdGroupOf(it),gn=g?g.name:it.group,br=gdRoomNow(gdInForce());
   if(how==="acted"){vm.acted++;em.acted++;if(v.breathMul>1)log("learned","an acted tip: the breathing room back to "+br+" s");v.ignoredRun=0;v.breathMul=1;return}
   if(how==="ignored"){if(it.essential)return;v.ignoredRun++;var m=D.guidance.learnIgnore!==false?Math.min(4,Math.pow(2,Math.floor(v.ignoredRun/3))):1;
     if(m!==v.breathMul){v.breathMul=m;log("learned",v.ignoredRun+" ignored in a row: the breathing room ×"+m+" ("+br*m+" s) for the visit")}return}
@@ -173,8 +173,9 @@ on("phone.moved",function(){G.gd.movedAt=gdNow()});
 /* Azu poked (mascot/azu2d.js), counted this visit; the ✦ menu opened (world/guide-button.js): The ✦ is done */
 on("mascot.poked",function(){var v=P.gdVisitor.visit;v.pokes=(v.pokes||0)+1;(v.ev=v.ev||{}).poked=gdNow();gdLog("event",GD_EVENTS.poked+" ("+v.pokes+" this visit)")});
 on("menu.opened",function(how){gdUsed("menu",how)});
-/* an audience set (Who's exploring, the visitor's Settings, Preview as: audiences/audiences.js) writes its Guidance preset (round 5) */
-on("audience.set",function(a,p){if(!p||!GD_PRESETS[p])return;gdPresetWrite(p);gdLog("event","the audience set: "+(AUDN[a]||a)+" (the "+gdPresetName(p)+" preset)")});
+/* an audience set (Who's exploring, the visitor's Settings, the profile bar: audiences/audiences.js): its Guidance preset is in force
+   from now (gdInForce reads it; nothing is written into D.guidance) */
+on("audience.set",function(a,p){if(!p||!GD_PRESETS[p])return;gdLog("event","the audience set: "+(AUDN[a]||a)+" (the "+gdPresetName(p)+" preset in force)")});
 /* a feature used (a milestone of the stage): the items it retires are done for good; a tip that teaches it, showing now, was acted on */
 function gdUsed(f,how){var now=gdNow(),c=G.gd.cur,vv=P.gdVisitor.visit;(vv.ev=vv.ev||{})[f]=now;gdMemUsed(P.gdVisitor,f,now,gdItems());
   gdLog("event",GD_EVENTS[f]+(how?" ("+how+")":""));if(c&&!c.pull&&c.item.teaches===f)gdStop(GD_EVENTS[f],"acted")}
@@ -295,8 +296,8 @@ var GD_SIM_SCRIPTS=[
     aud:"family",solemn:["square"],ev:[[0,"at","square"],[300,"pan","torreao"],[400,"card",40],[470,"pan","river"],[600,"pan","castle"],[760,"pan","painting"],[900,"pan","torreao"],[1050,"pan","arcade"]],react:{}}];
 function gdSimScript(id){return GD_SIM_SCRIPTS.filter(function(x){return x.id===id})[0]||GD_SIM_SCRIPTS[0]}
 /* a visit simulated with these settings (set: {g, life}, a copy of D.guidance and Mascot > Liveliness; none: the Editor's now) */
-function gdSimulate(id,set){var sc=gdSimScript(id),keepG=D.guidance,keepL=D.guide.life;if(set){D.guidance=set.g;D.guide.life=set.life}
-  try{return gdSimRun(sc)}finally{D.guidance=keepG;D.guide.life=keepL}}
+function gdSimulate(id,set){var sc=gdSimScript(id),keepG=D.guidance,keepL=D.guide.life;if(set){D.guidance=set.g;D.guide.life=set.life;G.gd.simSet=true}
+  try{return gdSimRun(sc)}finally{D.guidance=keepG;D.guide.life=keepL;G.gd.simSet=false}}
 function gdSimRun(sc){var items=gdItems(),base=gdCtxBase(),V=gdNewMemory(0),pois=D.wall.wallPois||[],cardP=pois.filter(function(p){return p.card})[0],cur=null,due=[],occ={},occB={},skipKey="";
   var res={id:sc.id,name:sc.name,dots:[],quiet:[],skips:[],speech:[],learned:[],ms:GD_SIM_MS},lg=function(what,why){res.learned.push({t:now,why:why})},now=0;
   var solemnAt=function(){var id=w.where==="wall"?w.point:cardP&&cardP.id;return(sc.solemn||[]).indexOf(id)>=0};
@@ -587,7 +588,7 @@ function gdWordWatch(){var d=G.gd.ds;if(!d||!d.on||!G.on)return;if((P.lang||"en"
   if(d.span.some(function(id){return!D.tour.guideSteps.some(function(s){return s.id===id})})){gdWordQuiet("a step of its span left the tour")}}
 function gdWordQuiet(why){var d=G.gd.ds;if(!d)return;gdLog("event","Don't say it! ends quietly ("+why+")");gdWordOff();var Pl=G.gd.plan,b=Pl&&gdPlanBeat("dontsay",Pl);if(b){b.why=why}gdWordLook("quiet")}
 /* a word lit in the narration: a slip when it is the word, in a step of the span */
-on("markWord.after",function(k){var d=G.gd.ds;if(!d||!d.on||!G.on)return;var st=D.tour.guideSteps[G.i];if(!st||d.span.indexOf(st.id)<0||!G.sayLine||G.sayLine.text!==stepText(st))return;
+on("markWord.after",function(k){var d=G.gd.ds;if(!d||!d.on||!G.on)return;var st=D.tour.guideSteps[G.i];if(!st||d.span.indexOf(st.id)<0||!voiceSaying(stepText(st)))return;
   if((P.lang||"en")!==d.lang){gdWordQuiet("the language changed");return}var w=G.words&&G.words[k];
   if(d.aside&&w&&/[.!?…]["”»)]*$/.test(w.w)){d.aside=false;setTimeout(function(){if(G.gd.ds===d)gdWordLook("aside")},250)}
   if(!w||!gdWordHit(w.w,d.word,d.lang))return;var key=st.id+":"+k,t=gdWordClock(),dur=Math.max(150,+wordMs(k)||300),sl=d.slips[key];

@@ -30,7 +30,7 @@ const url = labUrl('#probe');
       'var st=document.createElement("style");st.textContent=".hero .hact.hs-row{padding-right:0!important}.hero .hact.hs-row .gstart{white-space:nowrap!important}";document.head.appendChild(st);""');
     console.log('MUTATION: the bar writes P.vis, Settings\' Family is lost, Forget keeps the profile, the hero\'s button on one line with no room');
   }
-  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guideMute=true;P.introSeen=true;P.lang="en";' +
+  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.lang="en";' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";Object.assign(D.wall.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});applyTokens();' +
     'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
@@ -76,11 +76,11 @@ const url = labUrl('#probe');
   ok('[same] the bar\'s Premium shows pressed in Settings (one field, two controls)', (await R('(ph.querySelector(\'[data-prof="look|premium"]\')||{}).getAttribute&&ph.querySelector(\'[data-prof="look|premium"]\').getAttribute("aria-pressed")')) === 'true');
 
   // ---------- [forget] ----------
-  const dOf = 'var o={};Object.keys(D).forEach(function(k){if(k!=="guidance")o[k]=D[k]});JSON.stringify(o)', dBefore = await R(dOf);
+  const dOf = 'JSON.stringify(D)', dBefore = await R(dOf);
   await R('ui.tab="card";ui.level=1;ui.op={s0:true,s0card:true};renderEditor();""'); await W(200);
   await tap('#ed [data-forget]');
   const pf = await R('JSON.stringify(P.profile)'), pd = await R('JSON.stringify(profileDefaults())'), dAfter = await R(dOf);
-  ok('[forget] Forget (a real click): every P.profile field back to a new visitor\'s, and D unchanged (D.guidance aside: the audience\'s Guidance preset is written there when the audience changes)',pf === pd && dAfter === dBefore, { pf });
+  ok('[forget] Forget (a real click): every P.profile field back to a new visitor\'s, and D unchanged (D.guidance included: an audience\'s Guidance preset is read, never written)',pf === pd && dAfter === dBefore, { pf });
   ok('[forget] ...the phone back on the defaults\' classes (Premium, light, text M)', /ts-look-premium/.test(await cls()) && /ts-mode-light/.test(await cls()) && /ts-text-m\b/.test(await cls()), await cls());
 
   // ---------- [xl] measured ----------

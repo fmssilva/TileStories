@@ -11,7 +11,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const sets = await R('voiceSets().map(function(s){return s.id})');
   ok('The voice sets rendered by voicebench are found (two or more)', sets.length >= 2, sets);
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="pt";P.guideMute=false;D.guide.voice="recorded";D.guide.voiceSet="";D.guide.panel="classic";ui.view="card";ui.stop="full";P.introSeen=true;renderAll(false);window.SPK=0;var sp0=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){SPK++;sp0(u)};startTour()');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.lang="pt";P.guide.mute=false;D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="";D.guide.panel="classic";ui.view="card";ui.stop="full";P.introSeen=true;renderAll(false);window.SPK=0;var sp0=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){SPK++;sp0(u)};startTour()');
   await p.waitForTimeout(2200);
   const a = await R('var a=G.recAudio,w=G.recWords,t=a?a.currentTime:0,k=-1;if(w)for(var j=0;j<w.length;j++){if(w[j][0]<=t+.05)k=j}[!!a,t,G.hl.k,k,w?w.length:0,G.words.length,SPK]');
   ok('Recorded: the line plays from its audio file, no device voice', a[0] && a[1] > 0.5 && a[6] === 0, a);
@@ -30,7 +30,7 @@ const url = labUrl('#probe');
   await R('stopTour();byId(D.tour.guideSteps,"g1").text.pt=KEEP');
   // the Editor: the recorded voice and its coverage; the blind test
   await R('ui.tab="guide";renderEditor()');
-  ok('Narration: Recorded voice lists the sets, with the coverage of this point\'s lines', await R('var v=ed.querySelector(\'[data-fo="gt:voice"]\');!!v&&!!v.querySelector(\'select[data-sel="@D.guide.voiceSet"]\')&&/\\d+ of \\d+ lines recorded/.test(v.innerHTML)'));
+  ok('Narration: Recorded voice lists the sets, with the coverage of this point\'s lines', await R('var v=ed.querySelector(\'[data-fo="gt:voice"]\');!!v&&!!v.querySelector(\'select[data-sel="@D.guide.voice.set"]\')&&/\\d+ of \\d+ lines recorded/.test(v.innerHTML)'));
   await R('var o=ed.querySelector(\'select[data-vtline] option:nth-child(2)\');LAB.vt.line=o.value;renderEditor()');
   // the foldouts are closed in the Editor: click through the page (the same handlers)
   const C = sel => R('var e=ed.querySelector(' + JSON.stringify(sel) + ');e&&e.click();!!e');

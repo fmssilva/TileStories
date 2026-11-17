@@ -1,7 +1,7 @@
 /* The visitor's Settings panel (settingsPanel): the language, the profile (P.profile, core/profile.js: Who's exploring, the time, the look,
    light or dark, the text size, motion: the same fields the profile bar and Who's exploring write, through setProfile) and the
-   visitor's feedback (P.vis: haptics and sounds; the guide's speed and music join it from the guide's modules). Forget (Detail Card ›
-   Saved answers) clears the visitor's memory: the profile, P.vis, the answers, the guide's choices; never D. */
+   visitor's feedback (P.vis: haptics and sounds; the guide's choices are P.guide: world/guide-button.js). Forget (Detail Card › Saved
+   answers) clears the visitor's memory: the profile, P.vis, the answers, the guide's choices (voice, speed, captions, music, mute); never D. */
 P.vis={feedback:true};setOverlay("settings",false);
 ed.addEventListener("click",function(e){var t=e.target;
   if(t.closest("[data-forget]")){e.stopPropagation();P.vis={feedback:true};P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}

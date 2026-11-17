@@ -8,8 +8,8 @@ D.guide.stopUndo="toast";G.resumeAt=null;
 function keepResume(){var st=D.tour.guideSteps[G.i];if(!G.on||!st||st.act==="end"){G.resumeAt=null;return null}var intro=st.act==="intro"||st.act==="recap",nx=intro?D.tour.guideSteps[G.i+1]:st;
   return G.resumeAt={id:(nx||st).id,k:intro||!(G.hl&&G.hl.k>=0)?0:sentenceStart(G.hl.k),title:stepTitle(nx||st),poi:ui.m&&ui.m.poi||"painting"}}
 function resumeTourAt(pt){pt=pt||G.resumeAt;if(!pt)return;G.resumeAt=null;hideStopUi();if(G.on)stopTour();G.startWord=pt.k||0;startTour({id:pt.id})}
-/* the step's line, said again from the kept sentence (guide/voice.js's seekWord: an audio seeks, the device voice speaks from the word) */
-on("say.after",function(){if(!G.startWord)return;var k=G.startWord;G.startWord=0;seekWord(k)});
+/* the step's line, said again from the kept sentence (services/voice.js's voiceSeek: an audio seeks, the device voice speaks from the word) */
+on("say.after",function(){if(!G.startWord)return;var k=G.startWord;G.startWord=0;voiceSeek(k)});
 on("runStep.after",function(){var st=D.tour.guideSteps[G.i];if(st&&st.act==="end")G.resumeAt=null});
 /* ----- Stop: no question by default; the tour stops and a toast offers Continue the tour (step N of M) and Start again for 5 s (round 17b:
    the one offer's words). Ask first: the tour pauses and asks ----- */
@@ -32,9 +32,9 @@ ph.addEventListener("click",function(e){var t=e.target.closest("[data-gstop]");i
 /* a start from the start (not a demo's tour) is Start again: this visit's place goes (round 17b; the next visit's: guide/saved-place.js) */
 on("startTour.before",function(from){hideStopUi();if(!from&&!(G.demoTour||G.atForce||ui.howSaved))G.resumeAt=null});
 /* ----- Previous: mid-sentence it says the sentence again from its first word; a second tap within 2 s goes to the step before ----- */
-function replaySentence(k){var s=sentenceStart(k);G.paused=false;G.askOpen=false;var held=G.resumeVoice;G.resumeVoice=false;if(!seekWord(s)){G.resumeVoice=held;return false}
-  if(G.recAudio){G.recAudio.muted=!!P.guideMute;G.recAudio.play().catch(function(){})}renderGuide();return true}
-on("prevTap.answer",function(){if(!G.on)return;var now=performance.now(),k=G.hl&&G.hl.k,speaking=G.utter||G.timer||G.recAudio||(G.paused&&G.resumeVoice);
+function replaySentence(k){var s=sentenceStart(k);G.paused=false;G.askOpen=false;if(!voiceSeek(s))return false;
+  if(G.recAudio){G.recAudio.muted=!!P.guide.mute;G.recAudio.play().catch(function(){})}renderGuide();return true}
+on("prevTap.answer",function(){if(!G.on)return;var now=performance.now(),k=G.hl&&G.hl.k,speaking=G.utter||G.timer||G.recAudio||(G.paused&&voiceHeld());
   if(!speaking||!(k>=0)||!(G.words||[]).length||now-(G.prevAt||0)<2000){G.prevAt=0;return}
   G.prevAt=now;if(replaySentence(k))return true;G.prevAt=0});
 /* the stop's look reaches the phone's signature (the toast or the question) */
@@ -47,14 +47,12 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
 /* the row's demo: Stop pressed mid-sentence at Mini: the toast, or the question */
 rowDemos({"D.guide.stopUndo":{tour:"g5",dock:"mini",act:function(){var b=ph.querySelector('.gd-mini [data-g="stop"]')||ph.querySelector('.gd-ctl [data-g="stop"]');if(b)b.click()},ring:".gtoast|.gstopask"}});
 
-/* ----- round 11: the speed chip, the visitor's own: 0.5× · 0.75× · 1× · 1.25× · 1.5× · 1.75× · 2× in turn (its first value Narration ›
-   Speed); the voice follows at once: an audio's playbackRate, the device voice spoken again from its word at the new rate. Unity:
-   AudioSource.pitch with a pitch-shifter (the time stretch), or the TextToSpeech rate from the word ----- */
-var SPEEDS=[0.5,0.75,1,1.25,1.5,1.75,2];
-function speedNext(v){for(var i=0;i<SPEEDS.length;i++)if(SPEEDS[i]>v+1e-6)return SPEEDS[i];return SPEEDS[0]}
-function setGuideSpeed(v){P.vis.speed=v;G.rate=v;if(G.recAudio)G.recAudio.playbackRate=v;else if(G.on&&!G.paused&&(G.utter||G.timer)&&G.sayArgs)speakFrom(G.hl&&G.hl.k>=0?G.hl.k:0,false);
+/* ----- the speed chip, the visitor's own: the speeds of the author's AudioSpeedRule preset in turn (services/voice.js: Wide 0.5× ·
+   0.75× · 1× · 1.25× · 1.5× · 2×; the same list as Settings), its first value the author's Speed; the voice follows at once (voiceSpeed:
+   an audio's playbackRate, the device voice spoken again from its word). Unity: AudioSpeedRule.Next, AudioSource.pitch ----- */
+function setGuideSpeed(v){P.guide.speed=v;emit("profileChanged","guide.speed");voiceSpeed(v);
   ph.querySelectorAll(".gd-speed").forEach(function(b){b.textContent=spd(v)+"×";b.setAttribute("aria-label",fmt(TXT("dock_speed"),spd(v)))});dkTick()}
-ph.addEventListener("click",function(e){var b=e.target.closest('[data-g="speed"]');if(!b)return;e.stopPropagation();setGuideSpeed(speedNext(guideSpeed()))},true);
+ph.addEventListener("click",function(e){var b=e.target.closest('[data-g="speed"]');if(!b)return;e.stopPropagation();setGuideSpeed(speedNext(voiceSpeeds(),guideSpeed()))},true);
 /* ----- round 21 (the developer, 2026-11-13: "back 10 seconds and forward 10 seconds buttons, both in the minimal panel and in the big
    one; in the minimal one maybe only the back 10 seconds"): 10 s back or on along the tour's own timeline (the steps' lengths summed,
    guide/dock.js's dkTimes), across steps. Within the step said now the voice goes to the word at that time (a recorded line by its word
@@ -68,9 +66,9 @@ function seekLand(sec){var T=dkTimes(),t=Math.max(0,Math.min(T.tot-.05,sec)),j=0
   if(w&&w.length){for(var q=0;q<w.length;q++)if(w[q][0]/sp<=o)k=q}else k=Math.floor(o/(60/(170*sp)));
   return{j:j,k:Math.max(0,Math.min(Math.max(0,n-1),k)),t:t}}
 function seekBy(d){if(!G.on)return null;var T=dkTimes(),from=dkElapsed(T),L=seekLand(from+d),st=D.tour.guideSteps[G.i];G.seekedTo={j:L.j,k:L.k,by:d,t:L.t,from:from};
-  var here=L.j===G.i&&st&&G.sayLine&&G.sayLine.text===stepText(st)&&!!(G.recAudio||G.utter||G.timer||G.resumeVoice||G.voiceWait||G.paused);
-  if(here&&G.paused){if(G.recAudio&&G.recWords){var w=G.recWords[L.k];G.recAudio.currentTime=w?w[0]:0}else G.pausedAt=L.k;if(G.hl){G.hl.k=L.k;G.hl.p=L.k;G.hl.at=performance.now()}}
-  else if(here){hideStopUi();if(!seekWord(L.k))here=false;else if(G.hl&&!G.recAudio){G.hl.k=L.k;G.hl.p=L.k}}
+  var here=L.j===G.i&&st&&voiceSaying(stepText(st))&&!!(G.recAudio||G.utter||G.timer||voiceHeld()||G.voiceWait||G.paused);
+  if(here&&G.paused){if(G.recAudio&&G.recWords){var w=G.recWords[L.k];G.recAudio.currentTime=w?w[0]:0}else voiceHeldAt(L.k);if(G.hl){G.hl.k=L.k;G.hl.p=L.k;G.hl.at=performance.now()}}
+  else if(here){hideStopUi();if(!voiceSeek(L.k))here=false;else if(G.hl&&!G.recAudio){G.hl.k=L.k;G.hl.p=L.k}}
   if(!here){hideStopUi();stopSpeech();G.paused=false;G.waiting=false;G.tryWait=false;G.askOpen=false;G.startWord=L.k;if(ui.dockH==="full")ui.dockH="peek";G.i=L.j;runStep()}
   dkTick();return L}
 ph.addEventListener("click",function(e){var b=e.target.closest('[data-g="back10"],[data-g="fwd10"]');if(!b||!G.on)return;e.stopPropagation();seekBy(b.dataset.g==="back10"?-SKIP_S:SKIP_S)},true);

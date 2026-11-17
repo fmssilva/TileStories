@@ -20,7 +20,7 @@ var HL={hooks:{}};
 function hlBoxes(h){var out=[];emit("hlBoxes.add",out,h);return out}
 function hlPaintAll(h){if(!h)return;hlBoxes(h).forEach(function(b){hlGlide(b[0],b[1],h.p+(b[2]||0),h.ended)})}
 /* is this text the line being said? */
-function hlSaying(t){return!!G.sayLine&&t!=null&&G.sayLine.text===t}
+function hlSaying(t){return voiceSaying(t)}
 function hlEase(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
 /* the glide's time: about half the word's spoken length (it arrives as the word is heard), 90-260 ms */
 function hlMs(k){var ms=typeof wordMs==="function"&&G.words&&G.words[k]?wordMs(k):180;return Math.max(90,Math.min(260,ms*.55))}

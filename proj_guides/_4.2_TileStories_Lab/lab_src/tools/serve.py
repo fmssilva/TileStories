@@ -11,7 +11,7 @@ It serves the Lab's folder: lab_src (the page and its assets/) and, beside it, v
 http the page loads the 3D mascot's models and can read a picture back (Photo of the view, the mascot's measured figure); opened
 from disk (file://) it cannot. The tests (tests/pw.js's labUrl), run_tests.js, tests/runtest8.ps1 and tests/shots8b.ps1 call
 --ensure first. Nothing is cached (Cache-Control: no-store), so a new build is what the next load shows."""
-import functools, http.server, os, socket, subprocess, sys, time, urllib.request
+import functools, http.server, io, os, re, socket, subprocess, sys, time, urllib.request
 
 PORT = int(os.environ.get('LAB_PORT') or 8642)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # the Lab's folder, lab_src's parent
@@ -25,7 +25,35 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
+        self.send_header('Accept-Ranges', 'bytes')
         super().end_headers()
+
+    def send_head(self):
+        """A file asked for by Range answers 206 with that part: Chrome seeks an <audio> only when its server answers ranges (the
+        voice's seeks, Previous, 10 s back, Back to the game); without them a recorded line plays from its start."""
+        rng, path = self.headers.get('Range'), self.translate_path(self.path)
+        m = re.match(r'bytes=(\d*)-(\d*)$', (rng or '').strip())
+        if not m or not os.path.isfile(path) or (m.group(1) == '' and m.group(2) == ''):
+            return super().send_head()
+        size = os.path.getsize(path)
+        if m.group(1) == '':
+            start, end = max(0, size - int(m.group(2))), size - 1
+        else:
+            start, end = int(m.group(1)), min(int(m.group(2)) if m.group(2) else size - 1, size - 1)
+        if start >= size or start > end:
+            self.send_response(416)
+            self.send_header('Content-Range', 'bytes */%d' % size)
+            self.end_headers()
+            return None
+        with open(path, 'rb') as f:
+            f.seek(start)
+            part = f.read(end - start + 1)
+        self.send_response(206)
+        self.send_header('Content-Type', self.guess_type(path))
+        self.send_header('Content-Range', 'bytes %d-%d/%d' % (start, end, size))
+        self.send_header('Content-Length', str(len(part)))
+        self.end_headers()
+        return io.BytesIO(part)
 
     def do_GET(self):
         if self.path == '/__lab_root':  # identity: which copy of the Lab this server serves

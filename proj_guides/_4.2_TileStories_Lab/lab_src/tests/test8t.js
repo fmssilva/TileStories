@@ -9,7 +9,7 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src);
   const W = ms => p.waitForTimeout(ms);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;D.agent.voiceOut=false;gdGroupById("inview").on=false;ui.view="card";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guide.voice.answers.spoken=false;gdGroupById("inview").on=false;ui.view="card";ui.stop="full";renderAll(false)');
   await W(300);
   // 1. what answers here: nothing live in the headless Lab (no Claude, no key), so offline
   ok('Nothing live here: no model, the Editor says offline answers', await R('ui.tab="guide";renderEditor();agProvider()===null&&!AG.fn&&/nothing live here/.test(ed.textContent)'));

@@ -13,7 +13,7 @@ const url = labUrl('#probe');
   const edClick = async (sel, o) => { await openAbove(sel); await p.locator(sel).first().click(o); };
   const W = ms => p.waitForTimeout(ms);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.guideMute=true;P.introSeen=true;D.agent.voiceOut=false;gdGroupById("inview").on=false;AG.mock={text:"ok"};D.agent.provider="mock";applyProvider();ui.view="card";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guide.voice.answers.spoken=false;gdGroupById("inview").on=false;AG.mock={text:"ok"};D.agent.provider="mock";applyProvider();ui.view="card";ui.stop="full";renderAll(false)');
   await W(300);
   // 1. the trace under an answer: the model, the times, the tokens, the calls; the text and the link cards untouched
   await R('agCardAsk();AG.mock={calls:[{name:"navigate_to",args:{target_id:"b:b_fun"}},{name:"show_links",args:{items:[{target_id:"b:b_ba"}]}},{name:"navigate_to",args:{target_id:"b:zz"}}],text:"An opera [src:b:b_fun]."};ask("Opera?")');
