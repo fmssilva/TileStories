@@ -19,31 +19,23 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.1 (the guide's palettes and B's variables onto --ts-*, the approved theme additions), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.2 (the component registry), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
-- Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md`, `THEME_MAP.md` and `COMPONENT_MAP.md` in full, plus `DESIGN_REVIEW.md` I12 and its "one floating bar" list.
-- **This round's spec:** COMPONENT_MAP §5, the row "P3.1 · The guide's palettes onto `--ts-*`", and the THEME_MAP sections it points to.
-- P2 is done:
-  - P2.3a (`e7a94bf`): the language service;
-  - P2.3b (`73acbd7`): the motion service, Calm, Fades / Cuts, `.ts-motion-*`, and the ratchet now counting durations and curves.
+- Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md`, `THEME_MAP.md` and `COMPONENT_MAP.md` in full.
+- **This round's spec:** COMPONENT_MAP §5's row "P3.2 · The registry", plus the COMPONENT_MAP sections it relies on (the families to merge, decision 1 on W's metrics vs `CardTokens.uss`, decision 6 on Playful's 9-slice kit).
+- P3.1 is done (`d2e13c5`): the guide's palettes are on `--ts-*`, the approved theme items are built, the "Additions for the ThemeAsset" foldout exists, and the colour ratchet is at 623.
 
 **Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5:
-- call 7: W's App design wins; B keeps only what W has no part for, redrawn on the tokens;
-- call 10: the warm layered dark and Playful's navy dark (DESIGN_REVIEW I12: B's dark sheets are still `#0F1012` / `#221D45`);
-- call 15, the theme gate: the approved additions and changes are this round's to build, as PROPOSED Unity changes the token test pins. They include:
-  - B1 (`--ts-touch-target`), B6 (`--ts-pill-radius` 24, `--ts-chip-radius` 16), B8 (`--ts-icon-stroke`);
-  - B16, B26, B27 / B28;
-  - **C10:** Glass Solid sets the blur to 0 and leaves the colour to the look, fixing Playful's glass that never shows;
-  - D1 (`--ts-chrome-disc` 36), D10 (one scrim, 0.7);
-  - F27 `--ts-picture-dim` (call 17).
-
-  Read call 15 and call 17 in full and take every theme-level item. Component-level items belong to P3.2-P3.4.
-- **call 19, the Editor index:** `lab_src/EDITOR_INDEX.md` (v1; a v2 is being audited now and may refine names, not this round's scope).
-  - Any Editor row you add or move must sit in a node of the index's tree: App › Design system for the theme.
-  - Follow its ownership rule: a theme value is a definition owned by the app or the look.
-  - If a row has no node, say so in your report; do not invent a place.
+- **call 7:** W's App design wins.
+- **call 15 (the theme gate):** D2-D9 (component sizes) are this round's. D1 and D10 are done.
+- **call 17 (the component gate):** every approved option F1-F30, as approved or as changed. Read each one. They are PROPOSED to Unity where the page says so (`ButtonView`, `IconButtonView`, `ChipView`, `ListRowView`, `PanelView`, `BadgeView`, `ProgressView`, `ChoiceView`, `ToastView` options).
+- **calls 19 and 20, the Editor index:** `lab_src/EDITOR_INDEX.md`, v2.2.2.
+  - The components' definitions and their Editor rows belong in **App › Design system** (a definitions node). Read the index's §1 (the ownership rule, declared properties and overrides), §1.4 (profile values: what may vary by theme; D-S5 says a component's declared options may vary by theme, but values inside a look may not) and the 1.2 node.
+  - Every row you add or move must sit on a node of the tree. If none fits, say so in your report; do not invent a place.
+  - The scope bar itself is NOT this round: it is P3.5. Here, a component's option that may vary by theme is declared in code (the index's "may vary by" table), and its Playful value comes from the theme as today.
+- **The three new colour roles from P3.1** (`--ts-wall-mark`, `--ts-correct-fill`, `--ts-wrong-fill`) are not approved yet. They go on the approval page this round produces (see LOOK), next to the D2-D9 sizes.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0.
@@ -56,63 +48,73 @@ REQUIRED READING:
 - `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
 - `.clinerules/30-ui-content.md`.
 
-WORKER MODEL: Opus + effort High. Shared ground: every colour the guide, the dock, the world chrome and the agent paint; the theme's tables; App › Design system.
+WORKER MODEL: Opus + effort High. Shared ground: every button, chip, row, panel, sheet, toast, badge and progress the visitor sees; the theme; App › Design system.
 
-SUBAGENTS: read-only audits only (Sonnet), e.g. the list of every `--bt-*`, `--tl*`, `--sk*`, `--hl*` and dock palette use.
+SUBAGENTS: read-only audits only (Sonnet), e.g. the inventory of every duplicated family (COMPONENT_MAP lists 18 chips, 5 bubbles, 7 buttons).
 
 TEST PLAN:
-- **A FULL test run is on this machine at the start of your round,** on a worktree at port 8643.
-  - It holds the flag file `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\FULL_RUNNING`.
-  - **Do no browser test while that file exists:** plan and code first, and check the flag before each browser run.
-  - Node-only tests are fine.
-- **Known pre-existing reds, not yours unless you touch them:**
-  - test9i (4), test9l (3), test9p (1), test9q (2);
-  - test8h (expects 11 `s5states` words; there are 12 since P2.3a).
+- **The machine is yours alone:** no FULL run this round.
+- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words). **Yours to fix:** test9ea is a stale test. It expects a "Sources" row in the old 6 · Guide list, where P2.3a placed "Speeds"; update it to the current rows.
 - **Shared ground, so the round closes on CORE:**
   - first the self-test over every walk, with `bad=0`;
   - then `node run_tests.js --core`;
   - the new test files join the core set.
-- **Also rerun alone** every test file that reads a renamed variable or the guide's colours (grep them).
+- **Also rerun alone** every test file that reads a component you merge (grep the class names).
 - **Limits:** one test file at a time, 10 minutes each. A timing check that fails once is rerun alone before it is called red.
 
-WHAT (acceptance):
-1. **The guide's palettes onto theme roles, with no alias layer:**
-   - the dock's 8 palettes;
-   - `--bt-*`, `--tl*`, `--sk*`, `--hl*`;
-   - B's `--paper`, `--ink1/2`, `--accent2`, section colours and the dock's `--ink/--surf/--chip`;
-   - the guide's and the world chrome's colour literals.
+WHAT (acceptance), COMPONENT_MAP's P3.2 row:
+1. **`src/components/`** is a new area between the theme and the screens, `componentDef(id, {options, html, demo})` like `screenDef`. It holds:
+   - button, icon button, chip and row, segmented, switch, slider;
+   - list and row, tile, panel, sheet and grabber, top bar;
+   - dialog, toast and banner, badge and tag, progress;
+   - bubble and chat message, choice, type roles, states.
 
-   Each one maps to a `--ts-*` role. A missing role becomes a PROPOSED addition listed in the Editor's "additions for the ThemeAsset", unless call 15 already approved it.
-2. **Call 10's darks on every B surface** (I12).
-3. **The approved call 15 / 17 theme items built,** with C10 fixed. The token test pins every PROPOSED value.
-4. **`_4.1.7` becomes v1,** as COMPONENT_MAP says.
-5. **The colour ratchet goes down by the guide's share** (COMPONENT_MAP estimates about 800 literals). The structure check and the theme ratchet record the new, lower counts.
+   Each comes with:
+   - its options (call 17) and sizes (call 15 D2-D9);
+   - its Playful frame (decision 6);
+   - its Editor rows with a ▸ demo in App › Design system, one Undo step each;
+   - its reach entry;
+   - a test by real clicks.
+2. **Each duplicated family is merged into one component with options,** with no alias layer. Moving the card's chrome, the dock and the panels onto the registry is P3.3 and P3.4, not this round; this round builds the registry and its kit page, and moves only what COMPONENT_MAP's P3.2 row names.
+3. **W's metrics vs `CardTokens.uss` settled** (COMPONENT_MAP decision 1). Every size is a token, and the token test pins every PROPOSED value.
+4. **The reach test's first half:** every registry component changes with look and mode through the tokens, and no part keeps its own value.
 
 LOOK:
-- Capture the profile matrix for the guide, the dock, a tour step and the card's dark sheet: Premium and Playful × light and dark (the reach of `--ts-*`).
-- Judge each as a designer against W's App design (the frozen World Lab and `design_review/theme_proposals.html`). Fix what is broken; list for P3.2-P3.4 what belongs to components.
+- Capture the kit page in the profile matrix (Premium and Playful × light and dark): every component in its states.
+- Judge each as a designer against W's App design (the frozen World Lab and `design_review/component_options.html`). Fix what is broken; list what is P3.3 or P3.4's.
+- **Build an approval page,** `design_review/p32_approvals.html`, in the style of the earlier approval pages (`design_review/theme_proposals_tools/`). It shows:
+  - the D2-D9 sizes and the three P3.1 colour roles, each drawn in the 4 profiles;
+  - each with its value, why, and a recommendation.
 
 TESTS (real input, each with `MUTATE=1`):
-- the token test (every approved value pinned);
-- a reach test of the guide's part: switching look and mode changes every guide colour through the tokens, and no guide part keeps its own value;
-- C10: Playful's glass shows under Glass Solid.
+- the components test (every component, every option, by real clicks);
+- the token test extended (D2-D9);
+- the reach test's first half;
+- test9ea updated.
 
-DOCS: PROTOTYPE_STRUCTURE, README, STATE_MAP, THEME_MAP, COMPONENT_MAP (mark P3.1 done), and the plan tracker.
+DOCS:
+- PROTOTYPE_STRUCTURE (the components area and its rule);
+- README;
+- STATE_MAP;
+- THEME_MAP;
+- COMPONENT_MAP (mark P3.2 done);
+- the plan tracker.
 
 OUT OF SCOPE:
-- the component registry (P3.2);
-- the card's chrome (P3.3);
-- the dock as a composite (P3.4);
-- moving duration literals (the ratchet only goes down where you touch them);
+- the card's chrome onto the registry (P3.3);
+- the dock and the panels (P3.4);
+- the ratchet at 0 (P3.4);
+- the scope bar and the Editor reorganisation (P3.5);
 - W's screens (P4).
 
-Stop when CORE is green, the reruns are green, the new tests and their mutations pass, the captures are judged and the docs are updated.
+Stop when CORE is green, the reruns are green, the new tests and their mutations pass, the captures are judged, the approval page is built and the docs are updated.
 
 Final report:
 - STEP 1's plan (short) and the learning summaries;
 - changes by area;
 - test counts;
 - capture paths with verdicts;
+- the approval page's path;
 - every visible difference, with its reason;
 - anything open;
 - one commit message.
