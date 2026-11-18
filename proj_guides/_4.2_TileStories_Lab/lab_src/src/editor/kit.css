@@ -22,18 +22,23 @@
 .row.scoped.own::before{content:"";position:absolute;left:-7px;top:2px;bottom:2px;width:2px;background:#3C9AE8;border-radius:1px}
 .row .ro{color:var(--u-dim)}
 summary .foact{display:inline-flex;gap:4px;margin-right:6px}
-/* the places' tree (kTree): one line a place, indented by its depth, the picked one marked */
-.ktree{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ktree__it{display:block;text-align:left;padding:3px 8px 3px calc(8px + var(--ktree-depth,0)*14px);border:1px solid transparent;border-radius:3px;background:none;color:var(--u-text,#DDD);font:12px/1.3 system-ui;cursor:pointer}
-.ktree__it:hover{background:#3A3A3A}
-.ktree__it[aria-selected="true"]{background:#2C4A66;border-color:#3C9AE8;color:#fff;font-weight:600}
-.ktree__it--off{cursor:default;color:var(--u-dim)}
-.ktree__it--off:hover{background:none}
 /* a reference row: a link to the value's home, never a field */
 .row.ref>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .row.ref .ubtn{color:#9CC9F0;text-decoration:underline;text-underline-offset:2px}
 /* a planned node: quiet, its round on its badge */
-details.fo.locked[data-node]>summary{opacity:.62}
+details.fo.locked[data-node]>summary>*,details.fo.locked[data-node]>summary::before{opacity:.62}   /* its words dimmed, its header opaque (it pins over the rows when open) */
+/* the outline (EDITOR_INDEX §0.1): a TODO line, quiet (dim words, one line, never louder than a row); its round on the right */
+.todo{display:flex;align-items:baseline;gap:8px;min-height:20px;padding:1px 8px 1px 2px;color:var(--u-dim);font-size:11px;line-height:1.35}
+.todo__k{flex:none;font:700 8.5px/1 system-ui;letter-spacing:.06em;color:#7E858C;border:1px solid #555;border-radius:3px;padding:2px 3px}
+.todo__t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo__r{flex:none;font:600 10px/1 system-ui;color:#8B9198}
+/* a tab's first line: what it owns, where its border is */
+.edfirst{display:flex;align-items:center;gap:8px;margin:2px 0 6px;padding:4px 2px;color:#C9CDD2;font-size:12.5px;line-height:1.35}
+.edfirst__t{flex:1 1 auto;min-width:0}
+/* a list item (Places' POIs): its number and name, its Move earlier / Move later on the line */
+.fo>summary .lmove{flex:none;display:inline-flex;gap:2px}
+.fo>summary .lmove .ubtn{height:20px;padding:0 6px;font-size:11px}
+.fo>summary .lmove .ubtn:disabled{opacity:.3;cursor:default}
 /* the tabs the tree adds (editor/tree.js): Library and Experiences, in the tab colour family */
 .utab.lib{background:#3E4A6B}
-.utab.xp{background:#6B3E4E}
+.utab.exp{background:#6B3E4E}   /* exp, not xp: the Explore screen's root is .xp (screen/screen.css) */

@@ -9,7 +9,7 @@ var COMP={s5viewer:["Card Controls","Picture viewer"],s5player:["Card Controls",
  s5sticky:["Card Controls","Sticky Action"],s5term:["Card Controls","Glossary popup"],s5termpage:["Card Controls","Term page"],
  s7voice:["Guide","Music"],s7hero:["Guide","Start the guide"],s7block:["Guide","Guide block"],s7cap:["Guide","Captions"],s7coach:["Guide","Invite to try"],
  s7tour:["Guide","The tour › Guide panel › Tour controls"],s7resume:["Guide","Continue the tour"],s7mascot:["Guide","The mascot"],s7ask:["Guide","Ask the mascot › What the visitor sees"],
- s7agent:["Guide","Ask the mascot › What the visitor sees › the answers"],"g:10":["Global Scene","Select, Filter & Search"],"g:10s":["Global Scene","Search box"],"g:10f":["Global Scene","Filters button"],"g:11":["Global Scene","Onboarding hints"]};
+ s7agent:["Guide","Ask the mascot › What the visitor sees › the answers"],"g:10":["Marker Config","Select, Filter & Search"],"g:10s":["Marker Config","Search box"],"g:10f":["Marker Config","Filters button"],"g:11":["Marker Config","Onboarding hints"]};
 function ownerName(o){var p=o.split(":");if(p[0]==="el")return "Blocks › Elements › "+(KIND[p[1]]?KIND[p[1]].n:p[1]);if(p[0]==="eg")return "Blocks › Elements › "+p[1]+" (every one)";
   if(p[0]==="pt"){var pt=patternById(p[1]);return "Blocks › Block layouts › "+(pt?pt.name:"(missing)")}if(p[0]==="bd")return "Blocks › Blocks › "+p[1];
   if(o==="retired")return "(retired)";var c=COMP[o];return c?c[0]+" › "+c[1]:o}

@@ -31,7 +31,7 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   await guide(9);
   const secs = await R('[].map.call(ed.querySelectorAll(":scope > details[data-fo]"),function(d){return d.dataset.fo+"|"+d.querySelector(":scope > summary").textContent.split(" · ").slice(0,2).join(" · ")})');
   ok('The Guide\'s nodes in the index\'s order (merge P3.5a, editor/tree.js): 7.0 Media (planned), 7.1 The mascot, 7.2 The tour, 7.3 Games on the tour, 7.4 The mascot speaks up, 7.5 Ask the mascot, 7.6 Test (Mascot and Fun › On the tour keep their ids as nodes)',
-    JSON.stringify(secs) === JSON.stringify(['n:7.0|7.0 · MediaPLANNED', 's7mascot|7.1 · The mascot', 'gt1|7.2 · The tour', 'gd:g:ontour|7.3 · Games on the tour', 'gt4|7.4 · The mascot speaks up', 'gt3|7.5 · Ask the mascot', 'gt0|7.6 · Test']), secs);
+    JSON.stringify(secs) === JSON.stringify(['n:7.0|7.0 · Media', 's7mascot|7.1 · The mascot', 'gt1|7.2 · The tour', 'gd:g:ontour|7.3 · Games on the tour', 'gt4|7.4 · The mascot speaks up', 'gt3|7.5 · Ask the mascot', 'gt0|7.6 · Test']), secs);
   const PARENT = { s7vtest: 'gt0', 'gd:sim': 'gt0', 'gd:visitor': 'gt0', 'gt:tools': 'gt:look', s7cap: 's7mascot', s7focus: 'gt1', s7coach: 'gt1', s7dock: 'gt1', 'gt:ways': 'gt1',
     s7gbtn: 'gt:ways', s7hero: 'gt:ways', s7resume: 'gt:ways', 'gd:pair:quizpromise': 'gd:g:ontour', 'gd:i:quizpromise': 'gd:pair:quizpromise', 'gd:i:quizfinale': 'gd:pair:quizpromise',
     'gd:i:guessyear': 'gd:g:ontour', 'gd:i:dontsay': 'gd:g:ontour', 'gd:i:findwall': 'gd:g:ontour', 'gd:var:water': 'gd:g:ontour', 'gd:i:water': 'gd:var:water', 'gd:i:cookie': 'gd:var:water',
@@ -64,15 +64,15 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   const lv = await R(`var o={};[1,2,3].forEach(function(l){ui.level=l;ui.op={};renderEditor();var open=function(sel){return[].filter.call(ed.querySelectorAll(sel),function(d){return d.open}).length},all=function(sel){return ed.querySelectorAll(sel).length};
     o[l]={secs:open(":scope > details[data-fo]"),second:[].filter.call(ed.querySelectorAll(":scope > details > .inner > details[data-fo]"),function(d){return d.open}).map(function(d){return d.dataset.fo}).length,
       deep:["gd:visitor","gt:tools","s7agent"].filter(function(id){var d=ed.querySelector('[data-fo="'+id+'"]');return d&&d.open}),items:open('details[data-fo^="gd:i:"]'),itemsAll:all('details[data-fo^="gd:i:"]'),games:open('[data-fo="gd:g:ontour"] details[data-fo^="gd:i:"]'),gamesAll:all('[data-fo="gd:g:ontour"] details[data-fo^="gd:i:"]'),groups:open('details[data-fo^="gd:f:"]')}});o`);
-  ok('Level 1: the six sections collapsed (round 20: the tab is an accordion, its sections on one line each), their foldouts closed; level 2: the sections and their foldouts open (an Editor or developer part, Details and The engine, one level later; round 19: Model tools is inside 1 · The mascot › Look, so it opens at level 4; an item closed); level 3: the games open to their group headers (4 · Azu speaks up\'s items one level deeper, in their groups)',
-    lv[1].secs === 0 && lv[1].second === 0 && lv[2].secs === 7 && lv[2].second >= 14 && lv[2].deep.length === 0 && lv[2].items === 0 && lv[3].deep.length === 2 && lv[3].deep.indexOf('gt:tools') < 0 && lv[3].games === lv[3].gamesAll && lv[3].gamesAll === 7 && lv[3].items === 7, lv);
+  ok('Level 1: the outline (P3.5a2): the six sections open, their foldouts closed (7.0 Media, planned, one quiet line); level 2: the sections and their foldouts open (an Editor or developer part, Details and The engine, one level later; round 19: Model tools is inside 1 · The mascot › Look, so it opens at level 4; an item closed); level 3: the games open to their group headers (4 · Azu speaks up\'s items one level deeper, in their groups)',
+    lv[1].secs === 6 && lv[1].second === 0 && lv[2].secs === 7 && lv[2].second >= 14 && lv[2].deep.length === 0 && lv[2].items === 0 && lv[3].deep.length === 2 && lv[3].deep.indexOf('gt:tools') < 0 && lv[3].games === lv[3].gamesAll && lv[3].gamesAll === 7 && lv[3].items === 7, lv);
   ok('...an item\'s groups never open by level alone (levels 1, 2, 3: none open)', lv[1].groups === 0 && lv[2].groups === 0 && lv[3].groups === 0, lv);
   // the tab's names: round 20, the accordion's list (the chip row is gone); a real click on a section's line opens it, in view
-  await R('ui.op={gt0:false,s7mascot:false,gt1:false,"gd:g:ontour":false,gt4:false,gt3:false};renderEditor();scrollTo(0,0)');
+  await R('ui.level=1;ui.op={gt0:false,s7mascot:false,gt1:false,"gd:g:ontour":false,gt4:false,gt3:false};renderEditor();scrollTo(0,0)');
   const navs = await R('[].map.call(ed.querySelectorAll(":scope > details[data-fo] > summary .acct"),function(b){return b.textContent})');
   await p.locator('[data-fo="gt3"] > summary .acct').click(); await W(250);
   const nv = await R('var f=ed.querySelector(\'[data-fo="gt3"]\'),r=f.getBoundingClientRect();[f.open,r.top>=-2&&r.top<innerHeight/2,!ed.querySelector(".gtnav,[data-gtgo]")]');
-  ok('The tab names its six parts at its top, one collapsed line each (the first view names every part of the guide); a real click on one opens it, in view', JSON.stringify(navs) === JSON.stringify(['7.1 · The mascot', '7.2 · The tour', '7.3 · Games on the tour', '7.4 · The mascot speaks up', '7.5 · Ask the mascot', '7.6 · Test']) && nv[0] && nv[1] && nv[2], [navs, nv]);
+  ok('The tab names its seven nodes at its top (7.0 Media, planned), one line each (the first view names every part of the guide); a real click on one opens it, in view', JSON.stringify(navs) === JSON.stringify(['7.0 · Media', '7.1 · The mascot', '7.2 · The tour', '7.3 · Games on the tour', '7.4 · The mascot speaks up', '7.5 · Ask the mascot', '7.6 · Test']) && nv[0] && nv[1] && nv[2], [navs, nv]);
   tsec('levels');
 
   // ---------- 4. an item: its group headers only, each with what it holds and its changed count ----------
@@ -103,6 +103,8 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   await pt.fill('O azul é a minha cor preferida. Obviamente.'); await pt.press('Tab'); await W(250);
   const w1 = await R('[D.words.tx.mascot_joke_2.pt,TXOWN.mascot_joke_2,+ed.querySelector(\'[data-fo="gd:f:joke:says"] .gdchg\').dataset.changed]');
   await p.locator('.utab[data-tab="words"]').click(); await W(300);
+  /* the outline (P3.5a2): 8.3 Texts check holds no part, so it opens on its line (a real click) */
+  if (!(await R(`ed.querySelector('[data-fo="w3"]').open`))) { await p.locator('[data-fo="w3"] > summary').click(); await W(400); }
   const lw = await R('var i=ed.querySelector(\'input[data-loc="tx:mascot_joke_2|pt"]\'),tr=i&&i.closest("tr");[i?i.value:null,tr?tr.textContent:""]');
   ok('A real edit of a line\'s PT text is Languages & Terms\' own word (the same key, owned by the item): the words tab shows it; the group says 1 changed', w1[0] === 'O azul é a minha cor preferida. Obviamente.' && w1[1] === 'gd:i:joke' && w1[2] === 1 && lw[0] === w1[0] && /A joke/.test(lw[1]), [w1, lw]);
   const go = p.locator('tr:has(input[data-loc="tx:mascot_joke_2|pt"]) [data-goloc]'); await go.scrollIntoViewIfNeeded(); await go.click(); await W(400);

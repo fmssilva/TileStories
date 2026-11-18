@@ -1,6 +1,6 @@
 // test9n (Playwright + the installed Edge): node test9n.js -> PASS/FAIL per check. Guidance round 10: every Editor row shows its own
 // demo on the phone (_3.8 section 7, the developer's rule). The self-test's NO DEMO check walks every tab (Detail Card, Guide, Specific
-// Marker, Languages & Terms, Global Scene) and finds no row without a demo but its named exemptions (each with its reason); a row's
+// Marker, Languages & Terms, Marker Config) and finds no row without a demo but its named exemptions (each with its reason); a row's
 // demo taken away in the page, or a row added with none, in any tab, is reported NO DEMO. A sample of each kind of row, at least two a
 // section, by real clicks in the Editor: a changed value and a press on the row's label (▸) put the phone in that row's view and state
 // with its part ringed (a type row: the text it sets; a colour row: the part it colours; a motion row: the motion played once; a
@@ -39,7 +39,7 @@ const url = labUrl('#probe');
   await R('window.__fake=0;window.__drop=null;delete D.card.ctl.noDemoRow;delete ui.m.noDemoRow;ui.tab="card";renderEditor();document.getElementById("selftest").innerHTML=""');
   const want = ['card @D.card.blockDefs.Gallery.o.look', 'card @D.card.ctl.bar.indicator', 'card @D.card.ctl.noDemoRow', 'guide @ui.gdSim', 'places @D.poi.card.3.tap', 'places @ui.m.noDemoRow'];
   ok('[every tab] A row\'s demo taken away (Card Controls, a block\'s option, Guide › Preview & Test, a marker\'s block) or a row added with none (Detail Card, Specific Marker): each reported NO DEMO with its tab, counted as bad', JSON.stringify(st[0]) === JSON.stringify(want) && st[1] === want.length, st);
-  ok('...the Global Scene tab has no option rows (its sections are Unity\'s existing ones, shown locked)', per.global === 0, per.global);
+  ok('...the Marker Config tab has no option rows (its sections are Unity\'s existing ones, shown locked)', per.global === 0, per.global);
   console.log('TIME NO DEMO ' + Math.round((Date.now() - T0) / 1000) + ' s');
 
   // ---------- 10.1: a sample of each kind of row, by real clicks: a change and a press on the label ----------

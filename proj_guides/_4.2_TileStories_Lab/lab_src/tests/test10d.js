@@ -95,7 +95,7 @@ const url = labUrl('#probe');
   // ---------- [explore] the non-AR path, end to end ----------
   await pbar('#ph #ptool [data-pt="camera"]');
   s = await st(); e = await ev();
-  const ex = await R('var w=document.getElementById("wall");JSON.stringify({noCam:LAB.noCamera,wall:w?getComputedStyle(w).display:"none",cam:document.getElementById("camera").style.backgroundImage,rows:[].map.call(scr.querySelectorAll("[data-xpopen]"),function(r){return r.dataset.xpopen}),want:explorePoints().map(function(p){return p.id}),x:!!scr.querySelector("[data-xpwall]"),label:(ph.querySelector(\'[data-pt="camera"]\')||{}).textContent})');
+  const ex = await R('var w=document.getElementById("wall");JSON.stringify({noCam:LAB.noCamera,wall:w?getComputedStyle(w).display:"none",cam:document.getElementById("camera").style.backgroundImage,rows:[].map.call(scr.querySelectorAll("[data-xpopen]"),function(r){return r.dataset.xpopen}),want:poiList().map(function(p){return p.id}),x:!!scr.querySelector("[data-xpwall]"),label:(ph.querySelector(\'[data-pt="camera"]\')||{}).textContent})');
   const x = JSON.parse(ex);
   ok('[explore] the preview bar\'s No camera: Explore is home (no history), no wall drawn, no way back to it', s.view === 'explore' && s.history.length === 0 && x.noCam && x.wall === 'none' && x.cam === 'none' && !x.x && x.label === 'No camera', [s, x]);
   ok('[explore] ...every point with a card, in the wall\'s order (the Ribeira Palace, the Torreão, Terreiro do Paço, the Tagus)', x.rows.length === 4 && JSON.stringify(x.rows) === JSON.stringify(x.want) && x.rows[0] === 'painting', x.rows);

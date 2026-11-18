@@ -98,7 +98,7 @@ const url = labUrl('#probe');
   // round 19 (21.10): 1 · The mascot's rows went into its foldouts: Liveliness, Mouth and Moods (with the five Try) in Manner
   ok('Editor: 1 · The mascot › Manner has Liveliness, Mouth, Moods and five Try; no Moments or Water break after anywhere in 1 · The mascot (round 14: Games on the tour holds them)', await R('ui.tab="guide";renderEditor();var f=ed.querySelector(\'[data-fo="s7mascot"]\'),m=ed.querySelector(\'[data-fo="gt:manner"]\'),lab=function(t){return[].some.call(f.querySelectorAll(".row > label"),function(l){return l.firstChild&&l.firstChild.textContent===t})};!!f&&!!m&&f.contains(m)&&["Liveliness","Mouth","Moods"].every(function(t){return!!rowEl(ed,"gt:manner",t)})&&!lab("Moments")&&!lab("Water break after")&&m.querySelectorAll("[data-aztry]").length===5'));
   ok('Azu\'s words are on the Mascot (Languages & Terms; the jokes are A joke\'s; round 12: the old water and cookie asks are the Try\'s words again)', await R('(TXO.s7mascot||[]).length') >= 8 && await R('TXOWN.mascot_joke_1==="gd:i:joke"&&TXOWN.mascot_water==="s7mascot"'), await R('(TXO.s7mascot||[]).length'));
-  await R('ui.tab="places";ui.sel.gstep="g2";renderEditor()'); await p.waitForTimeout(300);
+  await R('ui.tab="places";ui.sel.gstep="g2";ui.op.m3=true;renderEditor()'); await p.waitForTimeout(300);
   ok('Guide script: Solemn point, and Azu\'s mood on the step', await R('/Solemn point/.test(ed.querySelector(\'[data-fo="m3"]\').textContent)&&!!ed.querySelector("[data-azmood=g2]")'));
   await p.locator('select[data-azmood="g2"]').selectOption('thinking');
   ok('...picking a mood sets it', await R('byId(D.tour.guideSteps,"g2").mood') === 'thinking');

@@ -20,7 +20,7 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/card/contents.js', 'src/card/effects.js', 'src/guide/tour.js', 'src/editor/texts.js',
            'src/phone/preview-bar.js', 'src/phone/settings.js', 'src/card/terms.js', 'src/card/controls.js',
            'src/phone/preview-tools.js', 'src/phone/grabber.js', 'src/card/blocks.js', 'src/card/demo-card.js',
-           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/editor/setup-note.js', 'src/card/block-looks.js',
+           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/card/block-looks.js',
            'src/editor/marker-tab.js', 'src/card/hero.js', 'src/card/story.js', 'src/card/peek.js',
            'src/phone/redraw.js', 'src/card/chrome-pinned.js', 'src/card/locate.js', 'src/card/hints.js', 'src/card/states.js',
            'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/azu2d.js',

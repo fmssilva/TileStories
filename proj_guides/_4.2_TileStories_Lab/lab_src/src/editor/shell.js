@@ -40,7 +40,8 @@ document.addEventListener("keydown",function(e){if(!(e.ctrlKey||e.metaKey)||e.al
   if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
   if(k==="z"&&!e.shiftKey){e.preventDefault();undo()}else if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();redo()}});
 /* ---------- Editor events ---------- */
-ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||!d.dataset.fo)return;var id=d.dataset.fo,quiet=edQuiet(d);if(d._rt)setTimeout(function(){d._rt=0},0);ui.op[id]=d.open;
+/* ui.op keeps what the developer opened or closed (the outline remembers it, per foldout), never what a draw opened by itself */
+ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||!d.dataset.fo)return;var id=d.dataset.fo,quiet=edQuiet(d);if(d._rt)setTimeout(function(){d._rt=0},0);if(!quiet)ui.op[id]=d.open;
   if(!d.open||quiet)return;
   if(ui.single){var par=d.parentElement;Array.prototype.forEach.call(par.children,function(s){if(s!==d&&s.tagName==="DETAILS"&&s.open){s.open=false;ui.op[s.dataset.fo]=false}})}
   var k=id.split(":");
@@ -86,7 +87,8 @@ function setOpt(key,v){if(firstAnswer("setOpt.answer",key,v)!==undefined)return;
   if(key==="focusOn"){LAB.focusOn=v==="true";renderAll(true);return}
   if(key==="replay"){D.blocks.replay=v;renderAll(true);return}
   if(key==="ui.single"){ui.single=v==="true";renderEditor();return}
-  if(key==="ui.level"){ui.level=+v;ui.op={};renderEditor();return}
+  /* Open to level: every foldout of this tab at that depth (what was opened or closed here is forgotten; the other tabs keep theirs) */
+  if(key==="ui.level"){ui.level=+v;ed.querySelectorAll("details[data-fo]").forEach(function(d){delete ui.op[d.dataset.fo]});renderEditor();return}
   if(key.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[key.slice(3)]=v;renderAll(true);show("card","b:"+b.id);return}
   var m=motionById(ui.sel.motion),st=styleById(ui.sel.style),f=effectById(ui.sel.effect);
   if(key.indexOf("motion.")===0&&m){m[key.slice(7)]=v;renderAll(true);show("demo","m:"+m.id);playRef("m:"+m.id);return}

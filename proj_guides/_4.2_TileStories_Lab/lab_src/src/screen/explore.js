@@ -7,13 +7,13 @@
    wall is never drawn, the card opens at Full and closing it goes back to Explore (screen/router.js's sheetTo). */
 LAB.noCamera=false;
 function cameraOn(){return!LAB.noCamera}
-/* the points with a card, in the wall's order (D.wall.wallPois: card true and a card in POINTS) */
-function explorePoints(){return(D.wall.wallPois||[]).filter(function(p){return p.card&&POINTS[p.id]})}
-function exploreScreen(){var ps=explorePoints();
+/* the points with a card, in the wall's order (core/content.js's poiList), each numbered by its place in it ("1. The Ribeira Palace":
+   Places › POIs' order, Move earlier / Move later) */
+function exploreScreen(){var ps=poiList();
   return'<div class="xp"><div class="xp-h"><div><b>'+TXH("explore_title")+'</b><small>'+TXH("explore_line")+'</small></div>'+
    (cameraOn()?'<button type="button" class="xp-wall" data-xpwall="1" aria-label="'+TXH("explore_wall")+'" title="'+TXH("explore_wall")+'">&#10005;</button>':"")+'</div>'+
    '<div class="xp-list" role="list">'+ps.map(function(p,i){var h=pointOf(p.id).hero||{};
-    return'<button type="button" role="listitem" class="te-card xp-row" data-xpopen="'+p.id+'" style="--i:'+i+'"><i class="te-th" style="'+teThumb(p.id)+'"></i><span class="te-ct"><b>'+esc(L(h.title||p.name))+'</b><small>'+esc(L(h.eyebrow||""))+'</small></span></button>'}).join("")+'</div></div>'}
+    return'<button type="button" role="listitem" class="te-card xp-row" data-xpopen="'+p.id+'" style="--i:'+i+'"><i class="te-th" style="'+teThumb(p.id)+'"></i><span class="te-ct"><b>'+fmtNum(i+1)+'. '+esc(L(h.title||p.name))+'</b><small>'+esc(L(h.eyebrow||""))+'</small></span></button>'}).join("")+'</div></div>'}
 screenDef("explore",{name:"Explore (without the camera)",draw:exploreScreen});
 /* the wall's way in: a button at the wall's bottom right (the ✦ at its bottom left), while the wall shows alone: no card, no overlay, no tour */
 function exploreBtn(){return'<button type="button" class="xp-open" data-xpgo="1"><span aria-hidden="true">&#9776;</span>'+TXH("explore_open")+'</button>'}

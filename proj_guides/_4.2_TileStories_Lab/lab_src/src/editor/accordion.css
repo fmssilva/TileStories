@@ -12,7 +12,7 @@
 #ed.acc > details.fo[open] > summary{border-radius:3px 3px 0 0;box-shadow:0 1px 0 #262626}
 #ed.acc > details.fo > summary .acct{flex:none;font-size:12.5px}
 #ed.acc summary > .sub{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#ed.acc > details.fo > summary .accn{flex:none;font:500 11px/1 system-ui;color:#9AA0A6}
+#ed.acc details.fo > summary .accn{flex:none;font:500 11px/1 system-ui;color:#9AA0A6;white-space:nowrap}   /* the outline's counts, on every line that has one */
 #ed.acc > details.fo > summary .badge{flex:none}
 /* level 2: a section's foldout; pinned just under its section's header while open */
 #ed.acc > details.fo > .inner > details.fo{scroll-margin-top:var(--acc1)}

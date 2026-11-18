@@ -36,13 +36,14 @@ ph.addEventListener("pointermove",function(e){if(!ptrs[e.pointerId])return;ptrs[
 ph.addEventListener("wheel",function(e){if(ui.stop!=="closed"||ui.view!=="card")return;e.preventDefault();ui.camZoom=Math.max(1,Math.min(3.2,ui.camZoom*(e.deltaY<0?1.1:1/1.1)));emit("phone.moved");camPaint();camLayer()},{capture:true,passive:false});
 /* camera-ask's own drag: the pan above replaces it */
 camDrag=null;
-/* Editor: Guide tab > Ask about the view gets the wall and the link to Azu's comments */
+/* Editor: Guide tab > Ask about the view gets the wall and What's in view's state (DC37, EDITOR_INDEX 7.5): the mascot's comments on the
+   points in view are the guidance group What's in view; its one switch lives in Guide › 7.4 The mascot speaks up, so here it is a
+   reference row (its state read only, "Edit in Guide › The mascot speaks up ›"), never a second control */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  /* Azu comments: a link row to the guidance that says them now (Guide › 7.4 Azu speaks up › Content › What's in view); its On / Off is that group's On */
-  var gp=D.guidance?gdGroupPath("inview"):null,gg=gp?gdGroupById("inview"):null;
-  addRows(d,"s7cam",(gp?row("The mascot comments",'<div class="btnrow" style="margin:0">'+pseg(gp+"on",["true","false"],["On","Off"])+'<button class="ubtn sm" type="button" data-goto="gd:g:inview">Said by the guide: Guide › The mascot speaks up › Content › What\'s in view &#8250;</button></div>',"On the wall, when a point settles in the middle, the mascot says a short remark beside it (“In the middle: Belém Tower. Tap to hear more.”); a tap starts the tour of a point with a card, or opens Ask about the view about it. Its On / Off is the group's own (Guide › 7.4 The mascot speaks up › Content › What's in view); there its gap"+(gg?" ("+gg.gap+" s)":"")+", its cap"+(gg?" ("+gg.cap+" a visit)":"")+", its lines and the rest. The guide's breathing room, one at a time and its other rules hold for it as for every tip."):"")+
+  var gp=D.guidance?gdGroupPath("inview"):null;
+  addRows(d,"s7cam",(gp?edRefRow("The mascot comments",gp+"on","7.4","gd:g:inview"):"")+
     row("Wall (the Lab)",pseg("LAB.wall",["ribeira","belem"],["Ribeira painting","Belém panorama (11 points)"]),"Ribeira: the card’s own wall. Belém: a test wall from the Grande Panorama de Lisboa (Museu Nacional do Azulejo; photo CC0, Gerda Arendt) with 11 points. Drag pans, the wheel or two fingers zoom: the Lab’s stand-in for moving the phone nearer or farther."),"Try");
   return d.innerHTML});
 on("modelSig.sig",function(h){return h+"#wall:"+LAB.wall});
-/* each row's demo: the wall itself (Azu comments' On / Off is the guidance group's row: its demo is guidance/editor.js's) */
+/* each row's demo: the wall itself (The mascot comments is a reference row: no control, no demo) */
 rowDemos({"LAB.wall":{wall:true,ring:"#wall"}});

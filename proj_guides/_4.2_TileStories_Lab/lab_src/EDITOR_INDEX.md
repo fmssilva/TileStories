@@ -1,7 +1,13 @@
-# The TileStories Editor index (version 2.3, the Editor as an outline, 2026-11-18)
+# The TileStories Editor index (version 2.3.1, the outline as built, 2026-11-18)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.3.1** (2026-11-18) takes in the four proposals of round P3.5a2, which built the outline (the Architect's decisions, §8):
+- **The outline's two exceptions** (§0.1): a level-1 node that holds only rows, and a planned node, open as one collapsed line with their count ("7 rows", "4 to do"); a list heading always opens.
+- **The POIs list holds only points with a card** (§4.3). A point on the wall with no card is a zone (3.2), never a POI.
+- **The wall list's item is named by the wall** ("Ribeira"), so the heading and its item never both say "The wall".
+- **Move earlier / Move later are ↑ ↓ buttons** on each row, with those words as their accessible names and tooltips (glossary).
 
 **Version 2.3** (2026-11-18) applies call 23 (`../_4.2_Lab_Merge_Plan.md` §2, "The Editor reads in 2 seconds"):
 - **The Editor is an outline** (§0.1): each tab opens on its level-1 nodes, each level-2 part one collapsed line with a count.
@@ -101,7 +107,7 @@ The eight tabs and their order were accepted on 2026-11-17 (D2 + D7, call 19). T
 ### 0.1 · How the Editor draws this tree (the outline, call 23)
 
 The developer must see in 2 seconds what each tab holds and how it is organised.
-- **A tab opens as an outline.** Under its first line (§0.2), its level-1 nodes are open, and each level-2 part is one collapsed line: its name, a short sub (what it holds), and a count where it lists things ("12 POIs", "7 parts"). Nothing deeper opens by itself. The Editor remembers what the developer opened. Open to level and Find stay as tools.
+- **A tab opens as an outline.** Under its first line (§0.2), its level-1 nodes are open, and each level-2 part is one collapsed line: its name, a short sub (what it holds), and a count where it lists things ("12 POIs", "7 parts"). Nothing deeper opens by itself. **Two exceptions** keep the first sight free of fields: a level-1 node that holds only rows (no level-2 parts), and a planned node, stay one collapsed line with their count ("7 rows", "4 to do"). A list heading (§4.3) always opens. The Editor remembers what the developer opened. Open to level and Find stay as tools.
 - **A list tab shows its list.** Places opens on three headings, **The wall**, **Zones** and **POIs**, each list's items collapsed; a POI opens on its own sections (3.3.1-3.3.10), collapsed. Experiences opens on Shared rules, Routes, Games and Moments; the Library on its sections, with All media as a list. The list's order is the data's order (Move earlier / Move later, §2.3); there is no separate picker.
 - **The final tree is drawn now.** Every node in §4 is in the Editor, in its place, whether built or not. A **planned node** (nothing built) is dimmed and marked with the round that builds it ("PLANNED · P5.3"); opened, it lists its parts as TODO lines. A **partly built node** shows its built parts, then one **TODO** line for each part of its "Owns" column not built yet, naming its round. Planned nodes are never grouped into one "Later" line.
 - **The parts and their TODO lines come from this index.** The Lab's `editor/tree.js` places every part on its node; a TODO line's text is the part's name in the node's "Owns" cell. When a round builds a part, its TODO line goes.
@@ -426,7 +432,7 @@ D1 was accepted in call 19. Version 2 adds the rows the audits found. "Retired" 
 | Concept | Word on screen | Code / data | Retired words, and collisions resolved |
 |---|---|---|---|
 | where a thing is edited | **Home** ("Lives in …", "Edit in its home ›") | the owner's node | -- |
-| moving a home to a higher owner | **Move up** ("Move to App" across walls) | changes `home` (guess) | **Never for list order.** W's ↑ (`W:24_tab_app.js:364-373`) becomes **Move earlier / Move later** (A2 F8) |
+| moving a home to a higher owner | **Move up** ("Move to App" across walls) | changes `home` (guess) | **Never for list order.** W's ↑ (`W:24_tab_app.js:364-373`) becomes **Move earlier / Move later** (A2 F8), drawn as ↑ ↓ buttons on each row with those words as their accessible names and tooltips (P3.5a2) |
 | a home that no longer holds every user | **Outside its home** | computed | -- |
 | a place that shows or plays a thing | **User** | -- | routes, games, the Guide, audiences, views are **readers** (§1.1) |
 | the tab of the wall's marker system | **Marker Config** (call 23) | the Lab's tab id stays `global` (internal) | "Global Scene" (W's and Unity's name: Unity keeps it until Unity resumes); "Markers", "Marker Settings" ("Settings" is the visitor's screen), "Presets" (retired), "Styles" (too narrow) |
@@ -812,7 +818,7 @@ The wall's marker system: how every marker looks and behaves (was "Global Scene"
 
 ### 4.3 · Places [I]
 
-Three lists, one heading each (§0.1): **The wall** (one item, 3.1), **Zones** (shapes with no card, 3.2) and **POIs** (each opens a card, 3.3). The tab opens with the three headings open and their items collapsed; a POI opens on its sections 3.3.1-3.3.10, collapsed. There is no separate picker.
+Three lists, one heading each (§0.1): **The wall** (one item, 3.1, named by the wall: "Ribeira"), **Zones** (shapes with no card, 3.2) and **POIs** (each opens a card, 3.3). **The POIs list holds only points with a card;** a point on the wall with no card (a view, a stretch of arcades) is a zone, never a POI. The tab opens with the three headings open and their items collapsed; a POI opens on its sections 3.3.1-3.3.10, collapsed. There is no separate picker.
 - **The lists** own the list of places and **the POI order**: the POIs list's order, changed with Move earlier / Move later on each row (Unity's ↑ ↓, `U:SpecificMarker/…SpecificMarker.cs:195-209`; guess: the visitor sees it as the "N." numbering; A3 S3).
 - Every Media here is edited here, on its target (EFFECTS §5.9). Every media item made for a place is edited in that place's **Media**.
 
@@ -1188,7 +1194,7 @@ Three tabs: Global Scene, Specific Marker, Detail Card (`U:POIEditorToolWindow.c
 |---|---|---|
 | Add a POI, name, copy, delete; Position (Verified, facing, coordinates); Badge category; Summary; keyword lists; Found by (a view); Card Content, starter, blocks, warnings, add, from a template; the open block's fields; the composed block's template, rows, Page chrome, Preview, Open Row override, Reading time | 3.3.1-3.3.3; 3.3.7 (apply) and 4.5 | S1, S4-S7, S10, S12, S14-S31, S35-S40 OK |
 | Focus in Scene | Editor tools › Scene view (DEV); the Lab's twin is "Follow my edits" | S2 |
-| The POI list order ↑ ↓ (`…SpecificMarker.cs:195-209`) | the Places tree | S3 |
+| The POI list order ↑ ↓ (`…SpecificMarker.cs:195-209`) | the Places POIs list (Move earlier / Move later) | S3 |
 | Marker Style › Category; Hierarchy Level (`…SpecificMarker.cs:347-360`) | 3.3.1 (v1's §5.3 said 3.3.3: fixed) | S8, S9 |
 | Marker Style › Use Custom Symbol and its sprite (`:368-390`) | the switch and pick: 3.3.3; the sprite: 2.4 Symbols ("Used by 1") | S11 |
 | Outline › Has status, level, %, unknown (`:404-494`) | 3.3.1 Condition | S13 |

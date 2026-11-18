@@ -90,7 +90,7 @@ function appProfiles(){var r=profileNow();
     fo("ap:time",'Visit length <span class="sub">· Quick, Classic, Deep</span>',null,appTimeTable(),2)+
     pipe("appProfiles.html","")}
 // The tab
-function edApp(){var h=note("The app's look: the theme Unity holds (Theme.default) and this wall's picks of it; the profiles a visitor picks. Every screen, the card and the guide read these.");
+function edApp(){var h="";
   h+=fo("ap:prof","Profiles",["new","NEW"],appProfiles,1);
   h+=fo("ap:look",'Theme and mode <span class="sub">· the app\'s default: its mode, accent and theme (a wall may override each, Places › 3.1)</span>',["new","NEW"],
     row("Default mode",pseg("D.app.theme.mode",["light","follow","dark"],["Light","Follow the phone","Dark"]),"The mode a visitor sees until they pick one in Settings (their pick wins on their phone). Light by default: the app is used outdoors, in sunlight first. Follow the phone: the phone's own light or dark appearance.")+

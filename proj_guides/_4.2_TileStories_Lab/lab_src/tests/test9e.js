@@ -3,7 +3,7 @@
 // alone on a fake clock; the opening once a visit; Tap a marker only after the phone is still 1.2 s and 20 s after the opening, never
 // while the wall is dragged, again after 25 s, at most 3 a visit, never after a card opens (this visit and the next, until Reset the
 // visitor), never at the same time as Azu's remark; Mascot Off's plain bubble; Reduce Motion; the look (2 lines, 7:1, the ring 3:1 on
-// the wall, 0 px over words, 44 px); the wall's pill gone and Global Scene's link; every Guidance row's demo (the ×10 chip); Show next
+// the wall, 0 px over words, 44 px); the wall's pill gone and Marker Config's link; every Guidance row's demo (the ×10 chip); Show next
 // now and the visitor; the five scenes in Ask Azu's console. MUTATE=1 node test9e.js runs it with a scheduler that ignores Done when:
 // the named checks turn red.
 // Guidance round 17b: split in two to keep each file under 300 s (it ran 415 s): test9e sections 1-9, 12 and 13 (the scheduler, the
@@ -173,14 +173,14 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   ok('Reduce Motion: Azu is beside the marker at once (no hop), the ring is still, the bubble has no motion, its words stay', rm[0] === 0 && /px/.test(rm[1]) && !rm[2] && rm[3] === 'none' && !rm[4] && rm[5] === 'Tap here.', rm);
   await R('P.profile.motion="phone";renderPhone(false)');
 
-  // ---------- 9. the wall's pill is gone; Global Scene links to the guidance ----------
+  // ---------- 9. the wall's pill is gone; Marker Config links to the guidance ----------
   await R('gdStop("test");ui.view="card";ui.stop="closed";renderPhone(false)');
   const pill = await R('[!!ph.querySelector(".walltip"),document.getElementById("wall").innerHTML.indexOf("walltip")<0,ui.wallTip===undefined]');
   ok('The wall hint\'s pill is gone (no .walltip on the wall, no wallTip state)', !pill[0] && pill[1] && pill[2], pill);
   await R('ui.tab="global";ui.level=1;ui.op={"g:11":true};renderEditor()');
   const g11 = await R('[!ed.querySelector(\'[data-fo="g:11"]\'),!!edPathOf("gd:g:start")||true]');
   const went = await R('ui.tab="guide";ui.op={"gd:g:start":true};renderEditor();var g=ed.querySelector(\'[data-fo="gd:g:start"]\');[ui.tab,!!g&&g.open,!!g&&g.closest("[data-node]").dataset.node]');
-  ok('Global Scene has no Onboarding hints (the map: The start is the Guide\'s): The start opens in Guide › 7.4 The mascot speaks up', g11[0] && went[0] === 'guide' && went[1] && went[2] === '7.4', [g11, went]);
+  ok('Marker Config has no Onboarding hints (the map: The start is the Guide\'s): The start opens in Guide › 7.4 The mascot speaks up', g11[0] && went[0] === 'guide' && went[1] && went[2] === '7.4', [g11, went]);
   const words = await R('[TXOWN.wall_tip,TXOWN.gd_opening,TXOWN.gd_opening_back,D.words.tx.gd_opening.pt.length>10,D.words.tx.wall_tip.pt,ownerName("gd:i:tapmarker")]');
   ok('The words in Languages & Terms, owned by their items (Tap a marker reuses wall_tip), in each language', words[0] === 'gd:i:tapmarker' && words[1] === 'gd:i:opening' && words[2] === 'gd:i:opening' && words[3] && words[4] === 'Toque aqui.' && /Guide › The mascot speaks up › The start › Tap a marker/.test(words[5]), words);
   }
@@ -216,6 +216,8 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   BEFORE.rows = BEFORE.rows.map(r => r === 'Sources|D.guide.voice' ? 'Speeds|D.guide.voice.speeds' : r);
   // merge P3.5a (the Editor's tree): Start the guide's Shown and the Guide block are Detail Card › 4.3's (the guide on a card); Ask's Library is What it reads
   BEFORE.rows = BEFORE.rows.filter(r => r !== 'Shown|D.guide.heroButton' && r !== 'Shown|D.guide.block').map(r => r === 'Library|' ? 'What it reads|' : r); BEFORE.fos = BEFORE.fos.filter(f => f !== 's7block');
+  // merge P3.5a2 (DC37): Ask about the view's The mascot comments is a reference row (What's in view's state, read only, "Edit in Guide › 7.4 ›"): no key
+  BEFORE.rows = BEFORE.rows.map(r => r === 'The mascot comments|D.guidance.kinds.1.groups.0.on' ? 'The mascot comments|' : r);
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');

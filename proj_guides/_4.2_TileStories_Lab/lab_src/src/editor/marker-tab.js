@@ -1,6 +1,7 @@
-/* The Places tab (edMarker): the point's card and pages, the starters, the card's warnings, the preview rows. */
-function edMarkerV3(){var h=row("Marker",sel("m.poi",Object.keys(POINTS).map(function(k){return[k,POINTS[k].label]}),ui.m&&ui.m.poi||"painting"),"The marker whose card you edit: the palace, or another point of its wall with a card of its own (its blocks, its hero and its Guide script).");
-  h+=locked("Position & Visual")+locked("Labels");
+/* The Places tab (edMarker): its lists (the wall, the POIs: EDITOR_INDEX §4.3, the outline §0.1), the point's card and pages, the
+   starters, the card's warnings, the preview rows. */
+/* the story page's table (the Pages foldout's body, edMarker's mpages) */
+function edMarkerV3(){var h="";
   /* 1. the card */
   var cb='<div class="note">The card as the visitor meets it: blocks in order, in their bar groups, each with its preview and what a tap does. The Header is set above (existing).</div><table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:80px">Preview</th><th>Block</th><th style="width:70px">Group</th><th style="width:74px"></th></tr></thead><tbody>';
   D.poi.card.forEach(function(b,i){cb+='<tr class="pick'+(ui.sel.cblock===b.id?" sel":"")+'" data-pick="cblock" data-id="'+b.id+'"><td class="uses">'+(i+1)+'</td><td>'+cardThumb(b)+'</td><td><b>'+esc(b.kind)+'</b>'+(b.pattern?' <span class="uses">· '+esc((patternById(b.pattern)||{}).name||"(missing)")+'</span>':'')+'</td><td class="uses">'+esc(L(UI[b.grp]))+'</td><td>'+mv2("cmove",i)+'</td></tr>';
@@ -109,13 +110,27 @@ ed.addEventListener("click",function(e){var t=e.target;
   var pv=t.closest("[data-prv]");if(pv){e.stopPropagation();var q=pv.dataset.prv.split("|");if(q[0]==="del")D.poi.previewRows.splice(+q[1],1);else if(q[0]==="unlink")D.poi.previewRows[+q[1]]={kind:"pull_quote"};else if(q[0]==="link")D.poi.previewRows.push({link:"r9"});else D.poi.previewRows.push({kind:"paragraph"});renderAll(true);show("card");return}
   var hp=t.closest("[data-heropic]");if(hp){e.stopPropagation();var q2=hp.dataset.heropic.split("|");D.poi.hero[q2[0]]=q2[1];renderAll(true);goScreen("card",{stop:"full"});renderPhone(false);return}},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(m\.starter|"));
-/* Marker: the card of that point opens (core/content.js's pointOpen), at Half on the wall's view */
-on("setOpt.answer",function(k,v){if(k!=="m.poi")return;if(G.on)stopTour();pointOpen(v);goScreen("card");renderAll(false);return true});
-/* ----- Places (EDITOR_INDEX §4.3): the tree of places (the wall, then its points: the one the nodes of 3.3 edit), the wall's Media
-   (3.1: the card's media folders, drawn alone so Places never builds the card's document) and the card starters (Detail Card › 4.5
-   Templates, read only: each is applied in a place's Card) ----- */
-edPart("places:tree",function(){var cur=ui.m&&ui.m.poi||"painting";
-  return row("Place",kTree("m.poi",[{v:"",label:"The wall · "+(D.wall.name||"Ribeira"),sub:"3.1 above",off:true}].concat(Object.keys(POINTS).map(function(k){return{v:k,label:POINTS[k].label,depth:1}})),cur),"The places of this wall: the wall itself (3.1), then each point with a card of its own. Pick one: 3.3's nodes edit its identity, its card (blocks, hero, pages), its guide script, its audiences and its lenses.")});
+/* ----- Places (EDITOR_INDEX §4.3, §0.1): three lists. The wall (one item, the wall this Lab edits); Zones (no data yet: its TODO
+   lines, editor/tree.js); the POIs, the wall's points with a card in the wall's order (core/content.js's poiList: the data's order, so
+   the phone's numbering follows it). Opening a POI makes it the phone's current point (core/content.js's pointOpen; its card at Half on
+   the wall's view) and closes the POI that was open: 3.3's nodes edit the open point's D.poi. Move earlier / Move later on a POI's line
+   swap it with its neighbour in D.wall.wallPois (one Undo step, the Editor's write point). Unity: the Specific Marker list's order (↑ ↓)
+   and its selected marker ----- */
+edList("places:wall",function(){return[{fo:"wall:ribeira",title:"Ribeira",sub:"the wall this Lab edits",cur:true}]});
+edList("places:pois",function(){var cur=ui.m&&ui.m.poi||"painting",ps=poiList();
+  return ps.map(function(p,i){var h=pointOf(p.id).hero||{},n=(pointOf(p.id).card||[]).length;
+    return{fo:"poi:"+p.id,title:(i+1)+". "+L(p.name),sub:L(h.eyebrow||""),count:n+(n===1?" block":" blocks"),cur:p.id===cur,
+      actions:'<span class="lmove">'+'<button class="ubtn sm" type="button" data-poimove="'+esc(p.id)+'|-1" title="Move earlier" aria-label="Move earlier"'+(i?"":" disabled")+'>&#8593;</button>'+
+        '<button class="ubtn sm" type="button" data-poimove="'+esc(p.id)+'|1" title="Move later" aria-label="Move later"'+(i<ps.length-1?"":" disabled")+'>&#8595;</button></span>'}})});
+/* a POI's line opened by the developer: it becomes the current point; the other POIs' lines close (one point's sections at a time) */
+ed.addEventListener("toggle",function(e){var d=e.target,id=d.dataset&&d.dataset.fo;if(!id||id.indexOf("poi:")!==0||!d.open||edQuiet(d))return;var pid=id.slice(4);
+  Object.keys(ui.op).forEach(function(k){if(k.indexOf("poi:")===0&&k!==id)ui.op[k]=false});ui.op[id]=true;
+  if(pid===(ui.m&&ui.m.poi||"painting"))return;if(G.on)stopTour();pointOpen(pid);goScreen("card",{stop:"half"});renderAll(false)},true);
+/* Move earlier / Move later: this POI and its neighbour in the list swap their places in the wall's order (the points with no card keep theirs) */
+function poiMove(id,dir){var W=D.wall.wallPois,ps=poiList(),i=ps.map(function(p){return p.id}).indexOf(id),j=i+dir;if(i<0||j<0||j>=ps.length)return false;
+  var a=W.indexOf(ps[i]),b=W.indexOf(ps[j]);W[a]=ps[j];W[b]=ps[i];return true}
+ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-poimove]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.disabled)return;
+  var q=b.dataset.poimove.split("|");if(poiMove(q[0],+q[1]))renderAll(true)});
 edPart("s1m",function(){return comp("s1m","where the wall's media files live",
   row("Media folder",kField('value="LivingRoom/CardMedia" readonly'),"Where this wall's card pictures, sounds and models live.")+
   row("Own stock media",kField('value="(none: the framework\'s)" readonly'),"Optional: this wall's own library of stock media. Every picture, sound or model field's Pick default… offers it first, then the framework's (azulejo pictures, a plain panel, a map plan, a chime, an ambient sound, a tiled 360 room)."))});
@@ -124,7 +139,7 @@ edPart("tpl:starters",function(){return fo("tpl:starters",'Card starters <span c
 /* ----- the demos of the Places's rows: its card; a placed block's rows (its options on this card) that block in view, ringed
    (Entrance plays it once); Page of: that page; the Header page's focus point: the hero ----- */
 function mBlockSel(){var b=byId(D.poi.card,ui.sel.cblock);return b?'[data-ref="b:'+b.id+'"]':".gsec"}
-rowDemos({"m.poi":{stop:"half",wait:0,ring:".hero"},"m.starter":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
+rowDemos({"m.starter":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
   "m.page":{view:function(){return ui.sel.page==="gallery"?"gallery":ui.sel.page==="header"?"card":"story"},wait:0,ring:function(){return ui.sel.page==="header"?".hero":".topbar"}},
   "D.poi.hero.fx":{stop:"full",wait:0,ring:".hero"},"D.poi.hero.fy":{stop:"full",wait:0,ring:".hero"}});
 rowDemos(function(key){if(!/^cb\./.test(key))return;if(key==="cb.orow")return{view:"card",wait:0,scroll:function(){return mBlockSel()+" .open|"+mBlockSel()},ring:function(){return mBlockSel()+" .open|"+mBlockSel()}};

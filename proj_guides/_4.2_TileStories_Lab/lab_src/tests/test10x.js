@@ -33,15 +33,16 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
 
   // ---------- 1. the tab buttons: the registry's, in the index's order ----------
   const tabs = await R('[[].map.call(document.querySelectorAll(".utabs .utab"),function(b){return b.dataset.tab+"|"+b.textContent}),ED_TABS.map(function(t){return t.id+"|"+t.label})]');
-  ok('The eight tab buttons, from ED_TABS, in the index\'s order: App · Global Scene · Places · Detail Card · Library · Experiences · Guide · Languages & Terms',
-    JSON.stringify(tabs[0]) === JSON.stringify(tabs[1]) && tabs[0].map(x => x.split('|')[1]).join(' · ') === 'App · Global Scene · Places · Detail Card · Library · Experiences · Guide · Languages & Terms', tabs[0]);
+  ok('The eight tab buttons, from ED_TABS, in the index\'s order: App · Marker Config · Places · Detail Card · Library · Experiences · Guide · Languages & Terms',
+    JSON.stringify(tabs[0]) === JSON.stringify(tabs[1]) && tabs[0].map(x => x.split('|')[1]).join(' · ') === 'App · Marker Config · Places · Detail Card · Library · Experiences · Guide · Languages & Terms', tabs[0]);
 
   // ---------- 2. each tab by a real click: every row on a node of the tab, nothing left over, the plan's order ----------
   const RETIRED = [
     ['Specific Marker', /\bSpecific Marker\b/], ['Preview & Test', /\bPreview (&|&amp;) Test\b/], ['Pattern(s)', /\b[Pp]atterns?\b/], ['Preset', /\bPresets?\b/],
     ['Look and mode', /\bLook and mode\b/], ['Motion & Effects', /\bMotion (&|&amp;) Effects\b/], ['Effects (alone)', /(^|[^\w ]|(?<!\b(Marker|Card|card|marker|and card)) )Effects\b/],
     ['Focus on what I edit', /\bFocus on what I edit\b/], ['^ Up / v Down', /^(\^ ?(Up|Earlier)|v ?(Down|Later))$/], ['Blocks & Components', /\bBlocks (&|&amp;) Components\b/],
-    ['Time (the option)', /^Time( ·|$)/], ['Moments (the mascot\'s)', /^Moments( ·|$)/]];
+    ['Time (the option)', /^Time( ·|$)/], ['Moments (the mascot\'s)', /^Moments( ·|$)/],
+    ['Global Scene (the tab, call 23)', /\bGlobal Scene\b/]];
   const RETIRED_IN = { guide: [['Library (Ask\'s)', /^Library$/]], app: [['Look (the theme)', /^Look( ·|$)/]] };
   // the allow list (§4.1): the mascot tile's own pattern (a glaze motif, 7.1); "Block Library" (4.3's list); the Library tab's own name
   const ALLOW = [/Glaze, Pattern|^Pattern$|the tile's pattern|azulejo pattern/i];
@@ -63,14 +64,14 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
     ok(`[plan] ${t}: every row (${r[0]}) and editable table cell (${r[1]}) sits on a node of this tab; nothing in "Not placed yet"`, r[2].length === 0 && !r[3], r[2]);
     ok(`[plan] ${t}: the nodes drawn in ED_NODES' order (${r[5].join(' ')}), each node's placed parts in ED_PLAN's order`, JSON.stringify(r[4]) === JSON.stringify(r[5]) && r[6].length === 0, { drawn: r[4], order: r[6] });
     // every part ED_PLAN places on this tab is drawn exactly once, on its node (no silent drop, no copy); a part drawn only on a
-    // condition (a row by a key pattern, a foldout made here from rows, the places' tree, a tail) is not counted
+    // condition (a row by a key pattern, a foldout made here from rows, a tail) is not counted
     const once = await R(`var tab=${JSON.stringify(t)},bad=[];ED_NODES.filter(function(n){return n.tab===tab&&!n.planned}).forEach(function(n){
-        (function walk(ps){(ps||[]).forEach(function(q){if(!q||typeof q!=="object")return;var id=q.all||(q.fo&&!q.parts?q.fo:null)||(q.part&&q.part!=="places:tree"?q.part:null);
+        (function walk(ps){(ps||[]).forEach(function(q){if(!q||typeof q!=="object")return;var id=q.all||(q.fo&&!q.parts?q.fo:null)||q.part||null;
           if(id){var els=ed.querySelectorAll('[data-fo="'+cssq(id)+'"]'),at=els[0]&&els[0].closest("[data-node]");if(els.length!==1||!at||at.dataset.node!==n.id)bad.push(n.id+" "+id+" x"+els.length+(at?" on "+at.dataset.node:""))}
           walk(q.parts);walk(q.add)})})(ED_PLAN[n.id])});bad`);
-    // a row by its key: a path of D (a key relative to the item picked, motion.* or o.*, is each item's own); the allow list: What's in view's
-    // switch, also shown in 7.5 Ask about the view (DC37, its reference row not built yet: EDITOR_MIGRATION_MAP §8)
-    const twice = await R('var seen={},d=[];ed.querySelectorAll(".row").forEach(function(r){var k=rowKey(r);if(!k||k.indexOf("D.")!==0||k==="D.guidance.kinds.1.groups.0.on")return;if(seen[k])d.push(k);seen[k]=1});d');
+    // a row by its key: a path of D (a key relative to the item picked, motion.* or o.*, is each item's own); no exception (DC37: 7.5's
+    // Ask about the view shows What's in view's switch as a reference row)
+    const twice = await R('var seen={},d=[];ed.querySelectorAll(".row").forEach(function(r){var k=rowKey(r);if(!k||k.indexOf("D.")!==0)return;if(seen[k])d.push(k);seen[k]=1});d');
     ok(`[once] ${t}: every part ED_PLAN places here is drawn exactly once, on its own node, and no row (by its key) twice`, once.length === 0 && twice.length === 0, { once, twice });
     const words = await R(`var out=[];var push=function(s,where){s=String(s||"").replace(/\\s+/g," ").trim();if(s)out.push([s,where])};
       ed.querySelectorAll("details[data-fo] > summary").forEach(function(s){push(s.textContent,"title "+s.parentElement.dataset.fo)});

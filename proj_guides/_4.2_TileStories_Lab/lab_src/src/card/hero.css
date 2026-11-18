@@ -4,7 +4,6 @@ header .lede,header nav.steps{display:none}header h1{font-size:calc(26px*var(--t
 #hint{display:none!important}
 .hero{transition:height .35s cubic-bezier(.2,.8,.2,1)}
 .peekrow{left:0!important;right:0!important;height:64px;padding:12px 20px 0;background:var(--ts-sheet-open);border-radius:22px 22px 0 0;box-sizing:border-box}
-.note.flow{border-left:3px solid #6C8EBF;margin:8px 0 10px}
 /* editor tools: red dashes and the EDITOR tag; never the app's look */
 .ptool{border:1.5px dashed #FF5A6A!important;background:rgba(40,10,14,.9)!important;align-items:center}
 .ptool .egrip{cursor:grab;color:#FFB3BA;font-size:calc(15px*var(--ts-text-step,1));padding:0 4px;touch-action:none;user-select:none}

@@ -67,21 +67,23 @@ function kColour(attrs,hex,label){return '<input type="color" '+attrs+' value="'
 // A contrast badge: its ratio and the bar it must pass
 function contrastBadge(attrs,r,bar){var ok=r>=bar;return badge(ok?"new":"warn",r.toFixed(1)+':1 '+(ok?"ok":"under "+bar+":1"),attrs)}
 
-// A tree of items (Places, EDITOR_INDEX §4.3: the wall, then its points), each indented by its depth, the picked one marked; an item is a
-// button on its key (as a segment), one that is not picked here (off) a label
-function kTree(key,items,cur){return '<div class="ktree" role="tree">'+items.map(function(it){var s=' style="--ktree-depth:'+(it.depth||0)+'"',t=esc(it.label)+(it.sub?' <span class="sub">· '+esc(it.sub)+'</span>':"");
-  return it.off?'<span class="ktree__it ktree__it--off" role="treeitem"'+s+'>'+t+'</span>':'<button type="button" role="treeitem" class="ktree__it"'+s+' data-set="'+key+'" data-v="'+esc(it.v)+'" aria-selected="'+(String(cur)===String(it.v))+'">'+t+'</button>'}).join("")+'</div>'}
-
 /* ---------- foldouts ---------- */
 // The open state of a foldout by id; depth for "open to level" (isOpen.answer: an accordion tab answers for its sections)
 function isOpen(id,depth){if(ui.op.hasOwnProperty(id))return ui.op[id];var a=firstAnswer("isOpen.answer",id,depth);return a!==undefined?a:depth<=ui.level}
 // A foldout: its body drawn only when open when it is a function (W's lazy body); actions = the header's own buttons (HTML)
 function fo(id,title,badgeOf,body,depth,cur,actions){var open=isOpen(id,depth),b=typeof body==="function"?(open?body():" "):body;
   return '<details class="fo'+(cur?" cur":"")+'" data-fo="'+id+'" data-depth="'+depth+'"'+(open?" open":"")+'><summary>'+title+'<span class="sp"></span>'+(actions?'<span class="foact">'+actions+'</span>':"")+(badgeOf?badge(badgeOf[0],badgeOf[1]):"")+'</summary>'+(b?'<div class="inner">'+b+'</div>':"")+'</details>'}
-// A planned part (W's planned, B's locked): its title, what it will do, and its badge (EXISTING when it is Unity's already); an id makes
-// it a foldout of the tree (a planned node: editor/plan.js), quiet, at that depth
-function planned(title,purpose,badgeOf,id,depth){return '<details class="fo locked"'+(id?' data-fo="'+esc(id)+'" data-depth="'+(depth||1)+'"':"")+'><summary>'+esc(title)+'<span class="sp"></span>'+badge((badgeOf||["","EXISTING"])[0],(badgeOf||["","EXISTING"])[1])+'</summary>'+(purpose?'<div class="inner">'+note(esc(purpose))+'</div>':"")+'</details>'}
+// A planned part (W's planned, B's locked): its title, what it will do, and its badge (EXISTING when it is Unity's already)
+function planned(title,purpose,badgeOf){return '<details class="fo locked"><summary>'+esc(title)+'<span class="sp"></span>'+badge((badgeOf||["","EXISTING"])[0],(badgeOf||["","EXISTING"])[1])+'</summary>'+(purpose?'<div class="inner">'+note(esc(purpose))+'</div>':"")+'</details>'}
 function locked(t){return planned(t)}
+/* A planned node of the tree (EDITOR_INDEX §0.1; editor/plan.js): nothing of it is built. Dimmed, its title (HTML: the engine's number
+   and name), "PLANNED · <round>" and, opened, its parts as TODO lines (body) */
+function plannedNode(id,titleHtml,round,body,depth){return '<details class="fo locked" data-fo="'+esc(id)+'" data-depth="'+(depth||1)+'"><summary>'+titleHtml+'<span class="sp"></span>'+badge("ext","PLANNED · "+esc(round))+'</summary><div class="inner">'+(body||" ")+'</div></details>'}
+/* A TODO line (EDITOR_INDEX §0.1): one part of a node not built yet and the round that builds it; quiet, one line, never a control.
+   Its text and round are the node's data (editor/tree.js, ED_NODES' todo); the round that builds the part drops the line */
+function todoLine(text,round){return '<div class="todo"><span class="todo__k">TODO</span><span class="todo__t">'+esc(text)+'</span><span class="todo__r">'+esc(round)+'</span></div>'}
+/* A tab's first line (EDITOR_INDEX §0.2): what the tab owns and where its border is, one line under the tab's name; help: its (i) */
+function kFirstLine(tab,text,h){return '<div class="edfirst" data-first="'+esc(tab)+'"><span class="edfirst__t">'+esc(text)+'</span>'+(h?help(h):"")+'</div>'}
 
 /* ---------- badges, notes, marks ---------- */
 // One badge set (the union of B's and W's): new, ext, test, lab (LAB ONLY), nat, bld, bro, warn, and the guidance's own kinds

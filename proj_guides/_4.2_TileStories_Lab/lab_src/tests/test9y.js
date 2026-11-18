@@ -1,9 +1,10 @@
 // test9y (Playwright + the installed Edge): node test9y.js -> PASS/FAIL per check. Guidance round 20, the Editor as an accordion
 // (editor/accordion.js, editor/guide-tab.js, guide/hero-start.js's glow option, the review's moved rows).
-// [collapsed] a fresh page, the Guide tab opened by a real click: its six sections collapsed, one line each (the number and name, a
-//   sub-line, a quiet count), all six in the first screen, no foldout open, no chip row; Collapse all and One section open at a time.
-// [open] a real click opens one section, the others as they were, its foldouts collapsed; another opens beside it; the open state kept
-//   after a re-render and a trip to another tab; One section open at a time On: a third closes the others; Collapse all closes all.
+// [collapsed] a fresh page, the Guide tab opened by a real click: the outline (EDITOR_INDEX §0.1, P3.5a2): its six sections open, one
+//   line each (the number and name, a sub-line, a quiet count), every foldout in them one collapsed line, no chip row; Collapse all and
+//   One section open at a time.
+// [open] a real click closes one section, the others as they were; another closes beside it; the state kept after a re-render and a
+//   trip to another tab; One section open at a time On: opening one closes the others; Collapse all takes the tab back to its outline.
 // [links] a link to a deep place (Ask about the view's "Said by the guide: … What's in view", a real click) opens its path and lands it
 //   under the pinned headers; Captions' Highlight link (round 19) the same at level 2.
 // [sticky] 2 · The tour and its Guide panel open (real clicks), the page scrolled by the wheel: the section's header pinned at the top,
@@ -14,10 +15,11 @@
 //   What is sent named in Knowledge; Music and Start the guide renamed), each with its ▸ (pressed: its demo on the phone) and its ?.
 // [glow] Start the guide glows: Once per visit, On every new card, Off by real clicks in the Editor; each by real taps on the wall's
 //   marker, the Torreão's pin and Start: what the visitor sees on the first card, after a tap, on a second card; the row's ▸ plays its demo.
-// [card & global] (round 21, 21.9) the Detail Card and Global tabs the same: a fresh open by real clicks, every section collapsed on one
-//   line with its sub-line and count, Collapse all and One section; a section opened alone; two headers pinned by the wheel's arithmetic;
-//   Languages & Terms' Go to into each tab lands under the pinned header.
-// MUTATE=1: the sections open by level as before, the headers not sticky, the moved Lab wall row back in Ask about the view and the glow
+// [card & global] (round 21, 21.9) the Detail Card and Marker Config tabs the same: a fresh open by real clicks, the outline (a section
+//   with parts open, one with only rows or TODO lines one collapsed line), each section on one line with its sub-line and count, no
+//   foldout of theirs open, Collapse all and One section; two headers pinned by the wheel's arithmetic; Languages & Terms' Go to into
+//   each tab lands under the pinned header.
+// MUTATE=1: the foldouts open one level deeper than the outline, the headers not sticky, the moved Lab wall row back in Ask about the view and the glow
 //   option ignored (Off glows, a new card never glows again): the checks named [collapsed], [sticky], [review], [glow] and [card & global] turn red.
 const { chromium, labUrl } = require('./pw');
 const url = labUrl('#probe');
@@ -32,9 +34,9 @@ const url = labUrl('#probe');
   const CT = { timeout: 8000 }, NC = e => console.log('NOTE a click could not be made: ' + String(e.message).split(/\r?\n/)[0]);
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (process.env.MUTATE) {
-    await R('extPoint("isOpen.answer").length=0;document.head.insertAdjacentHTML("beforeend","<style>#ed.acc summary{position:static!important}</style>");' +
+    await R('extPoint("isOpen.answer").length=0;on("isOpen.answer",function(id,d){if(d<=2)return true});document.head.insertAdjacentHTML("beforeend","<style>#ed.acc summary{position:static!important}</style>");' +
       'ED_PLAN["7.6"]=[{fo:"s7vtest"}];ED_PLACED=null;hsGlowOn=function(){return true};["card.opened","point.opened"].forEach(function(n){var l=extPoint(n),i=l.indexOf(hsNewCard);if(i>=0)l.splice(i,1)});""');
-    console.log('MUTATION: the sections open by level, the headers not sticky, the Lab wall row back in Ask about the view, the glow option ignored');
+    console.log('MUTATION: the foldouts open a level deeper than the outline, the headers not sticky, the Lab wall row back in Ask about the view, the glow option ignored');
   }
   await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;LAB.rowDemo=false;G.gd&&(G.gd.manual=true);""');
   const SECS = ['s7mascot', 'gt1', 'gd:g:ontour', 'gt4', 'gt3', 'gt0'];
@@ -46,43 +48,44 @@ const url = labUrl('#probe');
   await p.locator('.utab[data-tab="guide"]').click(CT).catch(NC); await W(400);
   const c1 = await R(`var s=[].map.call(ed.querySelectorAll(":scope > details[data-fo]:not(.locked)"),function(d){var m=d.querySelector(":scope > summary"),r=m.getBoundingClientRect(),t=m.querySelector(".acct"),u=m.querySelector(":scope > .sub"),n=m.querySelector(".accn");
       return{id:d.dataset.fo,open:d.open,top:r.top,bottom:r.bottom,h:r.height,t:t&&t.textContent,sub:!!u&&u.textContent.length>10&&getComputedStyle(u).whiteSpace==="nowrap",n:n&&n.textContent}});
-    [s,ed.querySelectorAll("details[open]").length,!!ed.querySelector(".gtnav,[data-gtgo]"),!!ed.querySelector('.accbar [data-acc="collapse"]'),!!ed.querySelector('.accbar [data-set="ui.accOne"][data-v="false"][aria-pressed="true"]'),innerHeight]`);
+    [s,ed.querySelectorAll(":scope > details[data-fo] details[open]").length,!!ed.querySelector(".gtnav,[data-gtgo]"),!!ed.querySelector('.accbar [data-acc="collapse"]'),!!ed.querySelector('.accbar [data-set="ui.accOne"][data-v="false"][aria-pressed="true"]'),innerHeight]`);
   const secs = c1[0];
-  ok('[collapsed] A fresh open (a real click on the Guide tab): the six nodes with parts in order (7.0 Media, planned, quiet above them), every one collapsed, no foldout open anywhere in the tab', JSON.stringify(secs.map(s => s.id)) === JSON.stringify(SECS) && secs.every(s => !s.open) && c1[1] === 0, secs.map(s => s.id + '|' + s.open));
-  ok('[collapsed] ...each on one line (34 px): its number and name, a short sub-line on one line, a quiet count of its parts', secs.every(s => Math.abs(s.h - 34) < 0.6 && /^7\.\d · /.test(s.t || '') && s.sub && /^\d+ parts?$/.test(s.n || '')),
+  ok('[collapsed] A fresh open (a real click on the Guide tab): the outline, the six nodes with parts in order (7.0 Media, planned, quiet above them), every one open, every foldout in them one collapsed line', JSON.stringify(secs.map(s => s.id)) === JSON.stringify(SECS) && secs.every(s => s.open) && c1[1] === 0, [secs.map(s => s.id + '|' + s.open), c1[1]]);
+  ok('[collapsed] ...each on one line (34 px): its number and name, a short sub-line on one line, a quiet count of its parts (and its TODO lines)', secs.every(s => Math.abs(s.h - 34) < 0.6 && /^7\.\d · /.test(s.t || '') && s.sub && /^\d+ parts?( · \d+ to do)?$/.test(s.n || '')),
     secs.map(s => [s.t, Math.round(s.h), s.n]));
-  ok(`[collapsed] ...all six in the first screen (the sixth's bottom at ${Math.round(secs[5].bottom)} px of ${c1[5]})`, secs[5].bottom <= c1[5] && secs[0].top >= 0, secs.map(s => Math.round(s.top)));
+  ok(`[collapsed] ...the first section's header in the first screen, at the top of the tab (at ${Math.round(secs[0].top)} px of ${c1[5]})`, secs[0].top >= 0 && secs[0].bottom <= c1[5], secs.map(s => Math.round(s.top)));
   ok('[collapsed] ...the chip row "The guide: 1 · …" is gone; at the top: Collapse all and One section open at a time (Off)', !c1[2] && c1[3] && c1[4], c1.slice(2, 5));
   tsec('collapsed');
 
   // ---------- [open] ----------
   await click('gt1');
-  const o1 = await openState(), in1 = await R(`[].filter.call(ed.querySelectorAll('[data-fo="gt1"] details[data-fo]'),function(d){return d.open}).length`);
-  ok('[open] A real click on 2 · The tour opens it alone; its foldouts start collapsed', JSON.stringify(o1) === JSON.stringify([false, true, false, false, false, false]) && in1 === 0, [o1, in1]);
+  const o1 = await openState();
+  ok('[open] A real click on 2 · The tour closes it alone; the other sections stay open', JSON.stringify(o1) === JSON.stringify([true, false, true, true, true, true]), o1);
   await click('gt4');
   const o2 = await openState();
-  ok('[open] ...4 · The mascot speaks up opens beside it (One section open at a time is Off)', JSON.stringify(o2) === JSON.stringify([false, true, false, true, false, false]), o2);
+  ok('[open] ...4 · The mascot speaks up closes beside it (One section open at a time is Off)', JSON.stringify(o2) === JSON.stringify([true, false, true, false, true, true]), o2);
   await R('renderEditor();""'); const o3 = await openState();
   await p.locator('.utab[data-tab="card"]').click(CT).catch(NC); await W(300); await p.locator('.utab[data-tab="guide"]').click(CT).catch(NC); await W(400); const o4 = await openState();
   ok('[open] ...remembered after a re-render and after a trip to Detail Card and back (ui.op)', JSON.stringify(o3) === JSON.stringify(o2) && JSON.stringify(o4) === JSON.stringify(o2), [o3, o4]);
   await p.locator('.accbar [data-set="ui.accOne"][data-v="true"]').click(CT).catch(NC); await W(300);
-  await click('gt3'); const o5 = await openState();
-  ok('[open] One section open at a time On (a real click): opening 5 · Ask the mascot closes the two that were open', JSON.stringify(o5) === JSON.stringify([false, false, false, false, true, false]) && await R('ui.op.gt1===false&&ui.op.gt4===false&&ui.op.gt3===true'), o5);
+  await click('gt1'); const o5 = await openState();
+  ok('[open] One section open at a time On (a real click): opening 2 · The tour closes the four that were open', JSON.stringify(o5) === JSON.stringify([false, true, false, false, false, false]) && await R('ui.op.gt1===true&&ui.op.gt3===false&&ui.op.s7mascot===false'), o5);
   await p.locator('.accbar [data-set="ui.accOne"][data-v="false"]').click(CT).catch(NC); await W(300);
   await click('s7mascot'); await click('gt:voice'); const o6 = await openState();
-  ok('[open] ...Off again: 1 · The mascot opens beside it', JSON.stringify(o6) === JSON.stringify([true, false, false, false, true, false]), o6);
+  ok('[open] ...Off again: 1 · The mascot opens beside it', JSON.stringify(o6) === JSON.stringify([true, true, false, false, false, false]), o6);
   await p.evaluate(() => window.scrollTo(0, 600)); await W(100);
   await p.locator('.accbar [data-acc="collapse"]').click(CT).catch(NC); await W(400);
-  const o7 = await R('[ed.querySelectorAll("details[open]").length,[].filter.call(ed.querySelectorAll("details[data-fo]"),function(d){return ui.op[d.dataset.fo]!==false}).length,document.querySelector(".ed").getBoundingClientRect().top>=-1]');
-  ok('[open] Collapse all (a real click, scrolled down): every section and foldout of the tab closed, each kept closed in ui.op, the Editor\'s top in view', o7[0] === 0 && o7[1] === 0 && o7[2], o7);
+  const o7 = await R('[ed.querySelectorAll(":scope > details[data-fo] details[open]").length,[].filter.call(ed.querySelectorAll("details[data-fo]"),function(d){return ui.op.hasOwnProperty(d.dataset.fo)}).length,document.querySelector(".ed").getBoundingClientRect().top>=-1,ui.level]');
+  const o8 = await openState();
+  ok('[open] Collapse all (a real click, scrolled down): the tab back to its outline (its six sections open, no foldout in them open, level 1), nothing of this tab kept in ui.op, the Editor\'s top in view', JSON.stringify(o8) === JSON.stringify([true, true, true, true, true, true]) && o7[0] === 0 && o7[1] === 0 && o7[2] && o7[3] === 1, [o8, o7]);
   tsec('open');
 
   // ---------- [links] a link to a deep place lands under the pinned headers ----------
-  await click('gt3'); await click('s7ask'); await click('s7cam');
-  await p.locator('[data-fo="s7cam"] [data-goto="gd:g:inview"]').click(CT).catch(NC); await W(400);
+  await click('s7ask'); await click('s7cam');
+  await p.locator('[data-fo="s7cam"] .row.ref [data-gonode="7.4|gd:g:inview"]').click(CT).catch(NC); await W(400);
   const l1 = await R(`var t=ed.querySelector('[data-fo="gd:g:inview"]'),a=${sum('gt4')}.getBoundingClientRect(),c=${sum('gd:content')}.getBoundingClientRect(),r=t.getBoundingClientRect();
     [["gt4","gd:content","gd:g:inview"].every(function(id){return ed.querySelector('[data-fo="'+id+'"]').open}),a.top,a.bottom,c.top,c.bottom,r.top,innerHeight]`);
-  ok(`[links] A real click on Ask about the view's link "Said by the guide: … What's in view" opens its path (4 · The mascot speaks up › Content › What's in view) and lands it under the two pinned headers (theirs at ${Math.round(l1[1])}-${Math.round(l1[2])} and ${Math.round(l1[3])}-${Math.round(l1[4])} px, it at ${Math.round(l1[5])} px)`,
+  ok(`[links] A real click on Ask about the view's reference row "Edit in Guide › The mascot speaks up" (The mascot comments) opens its path (4 · The mascot speaks up › Content › What's in view) and lands it under the two pinned headers (theirs at ${Math.round(l1[1])}-${Math.round(l1[2])} and ${Math.round(l1[3])}-${Math.round(l1[4])} px, it at ${Math.round(l1[5])} px)`,
     l1[0] && Math.abs(l1[1]) < 0.6 && Math.abs(l1[3] - l1[2]) < 0.6 && l1[5] >= l1[4] - 0.5 && l1[5] < l1[6] / 2, l1);
   await R('ui.op={};ui.op.gt1=true;ui.op.s7cap=true;renderEditor();""'); await W(100);
   await p.locator('[data-fo="s7cap"] [data-goto="gt:speech"]').click(CT).catch(NC); await W(400);
@@ -92,7 +95,7 @@ const url = labUrl('#probe');
 
   // ---------- [sticky] two pinned headers, stacked exactly ----------
   await p.locator('.accbar [data-acc="collapse"]').click(CT).catch(NC); await W(300);
-  await click('gt1'); await click('s7dock');
+  await click('s7dock');
   const pin = () => R(`var a=${sum('gt1')}.getBoundingClientRect(),c=${sum('s7dock')}.getBoundingClientRect(),d=ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect(),u=${sum('s7dock')}.querySelector(".sub");
     [a.top,a.bottom,c.top,c.bottom,d.top,a.height,c.height,!!u&&getComputedStyle(u).textOverflow==="ellipsis"&&getComputedStyle(${sum('gt1')}).whiteSpace==="nowrap",getComputedStyle(${sum('gt1')}).backgroundColor,getComputedStyle(${sum('s7dock')}).backgroundColor,getComputedStyle(${sum('s7dock')}).boxShadow]`);
   const d0 = await R(`ed.querySelector('[data-fo="s7dock"]').getBoundingClientRect().top+scrollY`);
@@ -180,21 +183,24 @@ const url = labUrl('#probe');
 
   // ---------- [card & global] round 21 (21.9, the developer): the Detail Card and Global tabs are accordions too ----------
   const tabSecs = () => R(`[].map.call(ed.querySelectorAll(":scope > details[data-fo]:not(.locked)"),function(d){var m=d.querySelector(":scope > summary"),r=m.getBoundingClientRect(),t=m.querySelector(".acct"),u=m.querySelector(":scope > .sub"),n=m.querySelector(".accn"),
-      body=!!d.querySelector(":scope > .inner > details[data-fo]")||!!d.querySelector(":scope > .inner > .row");return{id:d.dataset.fo,open:d.open,h:r.height,t:t&&t.textContent,sub:!!u&&u.textContent.length>10&&getComputedStyle(u).whiteSpace==="nowrap",n:n&&n.textContent,body:body}})`);
+      parts=!!d.querySelector(":scope > .inner > details[data-fo]"),body=parts||!!d.querySelector(":scope > .inner > .row, :scope > .inner > .todo");return{id:d.dataset.fo,open:d.open,parts:parts,h:r.height,t:t&&t.textContent,sub:!!u&&u.textContent.length>10&&getComputedStyle(u).whiteSpace==="nowrap",n:n&&n.textContent,body:body}})`);
   const ct = {};
   for (const tab of ['card', 'global']) {
     await R('ui.op={};ui.level=1;ui.tab="guide";renderEditor();scrollTo(0,0);""');
     await p.locator(`.utab[data-tab="${tab}"]`).click(CT).catch(NC); await W(400);
-    const ss = await tabSecs(), bar = await R('[!!ed.querySelector(\':scope > .accbar [data-acc="collapse"]\'),!!ed.querySelector(\':scope > .accbar [data-set="ui.accOne"]\'),ed.querySelectorAll("details[open]").length,ed.classList.contains("acc")]');
+    const ss = await tabSecs(), bar = await R('[!!ed.querySelector(\':scope > .accbar [data-acc="collapse"]\'),!!ed.querySelector(\':scope > .accbar [data-set="ui.accOne"]\'),ed.querySelectorAll(":scope > details[data-fo] details[open]").length,ed.classList.contains("acc")]');
     ct[tab] = { ss, bar };
-    ok(`[card & global] ${tab === 'card' ? 'Detail Card' : 'Global'} (a real click on its tab, fresh): ${ss.length} sections, every one collapsed on one line (34 px) with its name, a plain sub-line and (when it holds something) a quiet count; no foldout open; Collapse all and One section open at a time at the top`,
-      ss.length >= (tab === 'card' ? 7 : 5) && ss.every(s => !s.open && Math.abs(s.h - 34) < 0.6 && s.t && s.sub && (s.body ? /^\d+ (parts?|rows?)$/.test(s.n || '') : true)) && bar[0] && bar[1] && bar[2] === 0 && bar[3],
+    ok(`[card & global] ${tab === 'card' ? 'Detail Card' : 'Marker Config'} (a real click on its tab, fresh): the outline, ${ss.length} sections on one line each (34 px) with its name, a plain sub-line and (when it holds something) a quiet count; open when it holds parts, one collapsed line when it holds only rows or TODO lines; no foldout of theirs open; Collapse all and One section open at a time at the top`,
+      ss.length >= (tab === 'card' ? 7 : 5) && ss.every(s => s.open === s.parts && Math.abs(s.h - 34) < 0.6 && s.t && s.sub && (s.body ? /^(\d+ (parts?|rows?))?( · )?(\d+ to do)?$/.test(s.n || '') && !!s.n : true)) && ss.some(s => s.open) && bar[0] && bar[1] && bar[2] === 0 && bar[3],
       { secs: ss.map(s => [s.id, s.open, Math.round(s.h), s.t, s.n]), bar });
   }
   /* Detail Card: a real click opens 5 · Card Controls alone, its foldouts collapsed; its Top bar opened; the wheel: two headers pinned */
   await R('ui.op={};ui.level=1;renderEditor();scrollTo(0,0);""'); await p.locator('.utab[data-tab="card"]').click(CT).catch(NC); await W(300);
-  await click('s5'); const co = await R('[[].filter.call(ed.querySelectorAll(":scope > details[data-fo]"),function(d){return d.open}).map(function(d){return d.dataset.fo}),[].filter.call(ed.querySelectorAll(\'[data-fo="s5"] details[data-fo]\'),function(d){return d.open}).length]');
-  ok('[card & global] Detail Card: a real click opens 5 · Card Controls alone, its foldouts collapsed', JSON.stringify(co[0]) === '["s5"]' && co[1] === 0, co);
+  await p.locator('.accbar [data-set="ui.accOne"][data-v="true"]').click(CT).catch(NC); await W(300);
+  await click('s5'); await click('s5');
+  const co = await R('[[].filter.call(ed.querySelectorAll(":scope > details[data-fo]"),function(d){return d.open}).map(function(d){return d.dataset.fo}),[].filter.call(ed.querySelectorAll(\'[data-fo="s5"] details[data-fo]\'),function(d){return d.open}).length]');
+  await p.locator('.accbar [data-set="ui.accOne"][data-v="false"]').click(CT).catch(NC); await W(300);
+  ok('[card & global] Detail Card, One section open at a time On: two real clicks on 4.6 Card Controls (closed, then opened) leave it open alone, its foldouts collapsed', JSON.stringify(co[0]) === '["s5"]' && co[1] === 0, co);
   /* the Navigation Bar's foldout (about 540 px open: a header stays pinned only while its foldout runs on under it) */
   await click('s5bar');
   const cpin = () => R(`var a=${sum('s5')}.getBoundingClientRect(),c=${sum('s5bar')}.getBoundingClientRect(),d=ed.querySelector('[data-fo="s5bar"]').getBoundingClientRect();[a.top,a.bottom,c.top,c.bottom,d.top,d.height]`);
@@ -205,11 +211,11 @@ const url = labUrl('#probe');
   ok('[card & global] ...its Navigation Bar opened too (a real click), scrolled by the wheel: 5 · Card Controls pinned at the top (0 px) and the Navigation Bar\'s header just under it (its top = the section header\'s bottom), at every wheel step',
     cst.slice(1).every(s => Math.abs(s[0]) < 0.6 && Math.abs(s[2] - s[1]) < 0.6 && s[4] < s[2] - 1), cst.map(s => s.map(x => Math.round(x * 10) / 10)));
   /* the links into both tabs: Languages & Terms' Go to (real clicks) opens the path and lands under the pinned headers */
-  const land = async (owner, sec) => { await R('ui.op={};ui.level=1;ui.tab="words";renderEditor();scrollTo(0,0);""'); await W(200);
+  const land = async (owner, sec) => { await R('ui.op={w3:true};ui.level=1;ui.tab="words";renderEditor();scrollTo(0,0);""'); await W(200);
     await p.locator(`#ed [data-goloc="${owner}"]`).first().click(CT).catch(NC); await W(500);
     return R(`var t=ed.querySelector('[data-fo="${owner}"]'),a=${sum(sec)}.getBoundingClientRect(),r=t?t.getBoundingClientRect():{top:-1};[ui.tab,!!t&&t.open&&ed.querySelector('[data-fo="${sec}"]').open,a.top,a.bottom,r.top,innerHeight]`); };
   const lc = await land('s5top', 's5'), lg = await land('g:10s', 'g:10');
-  ok(`[card & global] Languages & Terms' Go to (real clicks) opens the path in Detail Card (5 · Card Controls › Top bar) and in Global (Select, Filter & Search › its search field), each landing under the pinned header (at ${Math.round(lc[4])} and ${Math.round(lg[4])} px, the headers' bottoms ${Math.round(lc[3])} and ${Math.round(lg[3])} px), in the upper half of the screen`,
+  ok(`[card & global] Languages & Terms' Go to (real clicks) opens the path in Detail Card (4.6 Card Controls › Top bar) and in Marker Config (Select, Filter & Search › its search field), each landing under the pinned header (at ${Math.round(lc[4])} and ${Math.round(lg[4])} px, the headers' bottoms ${Math.round(lc[3])} and ${Math.round(lg[3])} px), in the upper half of the screen`,
     lc[0] === 'card' && lc[1] && lc[4] >= lc[3] - 0.5 && lc[4] < lc[5] / 2 && lg[0] === 'global' && lg[1] && lg[4] >= lg[3] - 0.5 && lg[4] < lg[5] / 2, { card: lc, global: lg });
   await R('ui.op={};ui.level=1;ui.tab="guide";renderEditor();scrollTo(0,0);""');
   tsec('card & global');

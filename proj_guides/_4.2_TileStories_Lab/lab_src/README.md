@@ -187,6 +187,10 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     - `test10x` (about 45 s): the Editor's tree (`editor/tree`, `editor/plan`, every tab's module, `core/theme`'s `wallTheme`): the eight
       tabs from one registry, every row on a node of its tab, the plan's order, the parity with `EDITOR_INDEX.md` §4, no retired word, a
       reference row a link, and the app's default theme with a wall's override slot by slot (D23) by real clicks: every Editor row stands on it.
+    - `test10y` (about 75 s): the Editor as an outline (`editor/plan`, `editor/accordion`, `editor/tree`'s TODO lines, `editor/marker-tab`'s
+      lists, `core/content`'s `poiList`): each tab's first line (`EDITOR_INDEX.md` §0.2) and opening state by a real click, every node's TODO
+      lines with their rounds, Places' three lists, a POI opened, Move later in the list and on the phone, Undo, no "Global Scene": every
+      tab opens on it. `MUTATE=1` turns [outline], [todo], [places] and [name] red.
     <!-- /core set -->
   - **Full tests, every 12-15 rounds and before a hand-off to Unity:** `tests/runtest8.ps1`, then `node run_tests.js` (every file,
     about 2 h at round 17's timings), then every mutation the tests name (`MUTATE=1`); the results replace `tests_baseline.json`
@@ -273,7 +277,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     lines, 7:1, 0 px over words, not under the ✦, light, dark and in Portuguese); Tap a marker 20 s after the opening and only once the
     phone has been still 1.2 s, never during a real drag on the wall, beside the nearest marker (Azu pointing, the ring 3:1 on the wall's
     picture), again after 25 s, at most 3 a visit, never after a card opens (this visit and the next, until Reset the visitor), never at
-    the same time as Azu's remark; Mascot Off's plain bubble; Reduce Motion; the wall's pill gone and Global Scene's link; the Guide tab's
+    the same time as Azu's remark; Mascot Off's plain bubble; Reduce Motion; the wall's pill gone and Marker Config's link; the Guide tab's
     sections and every former 6 · Guide row (the same 90 rows and 15 foldouts); each Guidance row's demo (the ×10 chip); Show next now and
     the visitor; the five scenes in Ask Azu's console. `MUTATE=1 node tests/test9e.js` makes the scheduler ignore Done when: the checks
     named [Done when] turn red. Split in round 17b (415 s): `tests/test9ea.js` runs its sections 10 and 11 (the Guide tab, 4 · Guidance's rows,

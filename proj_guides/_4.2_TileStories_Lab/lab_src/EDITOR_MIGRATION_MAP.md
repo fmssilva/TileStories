@@ -46,7 +46,7 @@ Nothing was built or run for it. A builder (P3.2) was editing `src/` while this 
 | (none) | -- | 5 · **Library** | new | S (it receives moved parts, §1.8) |
 | (none) | -- | 6 · **Experiences** | new | S (planned nodes only, §1.8) |
 
-Target order: App · Global Scene · Places · Detail Card · Library · Experiences · Guide · Languages & Terms (index §0).
+Target order: App · Marker Config · Places · Detail Card · Library · Experiences · Guide · Languages & Terms (index §0).
 
 ### 1.1 · Outside the tabs → 0 · Editor tools
 
@@ -66,7 +66,7 @@ Target order: App · Global Scene · Places · Detail Card · Library · Experie
 | The preview bar on the phone: Focus, Phone language, Phone Reduce Motion (+ device, camera, wall joined by `screen/device.js`, `screen/explore.js`, `world/markers.js`) | `phone/preview-bar.js` `ptool` :10-15, clicks :18-24 | `LAB.previewBar`, `LAB.focusOn`, `LAB.phone` | 0 · the preview bar | stays. Focus → "Follow my edits". Phone language and Reduce Motion become read-only and are set from the scope bar (P3.5b, §3.6). | S / M | §6 Q3 |
 | Show each row's demo (▸) | `editor/demo.js` :62-65, `rowDemos` :30 | `LAB` | 0 · Editor navigation | stays | S | -- |
 
-### 1.2 · Global Scene → 2 · Global Scene
+### 1.2 · Global Scene → 2 · Marker Config
 
 `editor/global-tab.js` `edGlobal` :2-6 over `GSECS` :8-11. All but the last two are locked (Unity's sections).
 
@@ -80,7 +80,7 @@ Target order: App · Global Scene · Places · Detail Card · Library · Experie
 | Effects (`g:5`, locked) | `GSECS[5]` | 2.4 Markers › **Marker effects** | merges + renames ("Effects" alone is retired) | S | -- |
 | Hierarchy Levels (`g:6`, locked) | `GSECS[6]` | 2.2 Hierarchy Levels | moves (2nd) | S | -- |
 | Select, Filter & Search (`g:10`) › Synonym Groups (a link row), Search box (`g:10s`), Filters button (`g:10f`) with their Aa | `edGlobal` :3-5; owners `COMP["g:10s"]`, `COMP["g:10f"]` (`editor/texts.js:12`) | 2.6 Select, Filter & Search; the link is a reference row to 8.2 | stays | S | -- |
-| Onboarding hints (`g:11`) › Wall hint (a link to the Guide) | `edGlobal` :6 | 7.4 owns it (The start). The index has no Global Scene node for it. | drops from Global Scene | S | `tests/` that open `g:11`, and `goOwner("gd:g:start")` from it. |
+| Onboarding hints (`g:11`) › Wall hint (a link to the Guide) | `edGlobal` :6 | 7.4 owns it (The start). The index has no Marker Config node for it. | drops from Marker Config | S | `tests/` that open `g:11`, and `goOwner("gd:g:start")` from it. |
 | (none) | -- | 2.7 Test | added with W's tools in P4 (no B content) | -- | -- |
 
 ### 1.3 · Specific Marker → 3 · Places
@@ -293,7 +293,7 @@ Counts are files under `src/` that contain the word, with comments included (`gr
 | Preset (guidance) | Guidance level | 8 | 7.4, App's Audience table, help |
 | Look (for the theme), Look and mode | Theme, Theme and mode | 11 / 2 | the bar, App, help |
 | Time (the option) | Visit length | 4 | the bar, App, a step's row |
-| Effects (alone) | Marker effects / Card effects | 11 | Global Scene, 4.4 |
+| Effects (alone) | Marker effects / Card effects | 11 | Marker Config, 4.4 |
 | Library (Ask's) | What it reads | 2 | 7.5 |
 | Status (the block) | Condition | 13 | 4.3 |
 | Focus on what I edit | Follow my edits | 3 | the preview bar |
@@ -327,7 +327,7 @@ A new `editor/tree.js` (the registry) and `editor/plan.js` (the engine, moved ou
 
 ```js
 /* the index's tabs and nodes, in its order (EDITOR_INDEX.md §0, §4): the one place an order is written */
-var ED_TABS=[{id:"app",label:"App"},{id:"global",label:"Global Scene"},{id:"places",label:"Places"},{id:"card",label:"Detail Card"},
+var ED_TABS=[{id:"app",label:"App"},{id:"global",label:"Marker Config"},{id:"places",label:"Places"},{id:"card",label:"Detail Card"},
   {id:"library",label:"Library"},{id:"exp",label:"Experiences"},{id:"guide",label:"Guide"},{id:"words",label:"Languages & Terms"}];
 var ED_NODES=[{id:"1.1",tab:"app",title:"Profiles",sub:"…",role:"D R V"}, … {id:"4.6",tab:"card",title:"Card Controls",sub:"…",role:"D"}, …];
 /* where each module's part goes: parts as GUIDE_PLAN has them (a foldout by id, whole; a row by its key; a node by its class; a
@@ -657,13 +657,13 @@ Every round of the table edits Editor rows in the files it rewrites. Only one bu
 
 ## 8 · P3.5a as built: where it differs from this map, and why
 
-P3.5a is built (`editor/tree.js`, `editor/plan.js`, `tests/test10x`). These parts of §1 and §2 were built differently:
+P3.5a and P3.5a2 are built (`editor/tree.js`, `editor/plan.js`, `tests/test10x`, `tests/test10y`). These parts of §1 and §2 were built differently:
 
 | Map | Built | Why |
 |---|---|---|
 | §1.1 the preview bar's Shown (`s0bar`) and Show each row's demo move to 0 · Editor tools | They stay in 4.0 Test; Open to level, Find, the category chips and the accordion bar are 0 · Editor tools (the tab's top bar, on all eight tabs) | A row outside every node fails "every row on a node"; the scope bar (P3.5b) is the Editor tools' new home and takes them. |
 | §1.1 Find filters blocks only | Find filters every row and foldout of the tab drawn (`edFind`), blocks still by `matchQ` | Find sits over every tab now; filtering only the card's blocks there would mislead. |
-| §1.3 the Places tree: picking the wall shows 3.1, a POI 3.3 | Every node is drawn; the tree (a `kTree` on `m.poi`, in 3.3) picks the POI that 3.3's nodes edit; the wall is its first, unpickable line ("3.1 above") | One draw for the structure test and the self-test; one wall in the Lab. |
+| §1.3 the Places tree: picking the wall shows 3.1, a POI 3.3 | Places is three lists (P3.5a2, index §4.3): The wall (one item), Zones (its TODO lines: no zone data yet) and the POIs in the wall's order (`poiList()`, `D.wall.wallPois`); a POI's line, opened, makes it the open point and holds 3.3's nodes; Move earlier / Move later on each line; the picker is gone | One draw for the structure test and the self-test; one wall in the Lab; the Lab's two wall points with no card (the city on the hill, the arcades) are zones by the index (3.2) and stay in `D.wall.wallPois` until P4 gives zones their data |
 | §1.3 the Header's Focus across / down, Loop clip, Model → 3.3.4 Media | They stay in 3.3.7 Card › Pages › Header; 3.3.4 is planned (P5.3) | They show only when Page of is Header: placed in 3.3.4 they would leave an empty node most of the time. P5.3 moves them with the media records. |
 | §1.3 the tour's end per point → 3.3.8 | This point's picks and The block move (by key); the point's own questions stay in 7.2 › The tour's end | The questions are a table with its own buttons, not rows: moving them needs `tour-end.js` split (P4, with the place's records). |
 | §1.4 Picture viewer › Counter, Video player › Captions → 5.2 | They stay in 4.6 | The Library would build the card's document for two rows (Q5); they move with P5.3's media looks. |
@@ -674,6 +674,6 @@ P3.5a is built (`editor/tree.js`, `editor/plan.js`, `tests/test10x`). These part
 | §1.6 Settings → 1.3 Settings and You, Who's exploring split | `ap:set`, Audience in Settings and the Settings panel's words in 1.3 Settings and You; Who's exploring whole in 1.3 Onboarding | Its rows (Where to ask, Try) are the page's; the choices are the audiences 1.1 defines. |
 | §1.8 5.2 Media looks: the media blocks' Look and media options | The Media and Interactive element looks only (`edCardDoc("library")`, one draw about 225 ms) | The blocks' rows sit in each block's foldout; moving them by key needs the whole card document (900 ms). They move with P6's blocks. |
 | §1.8 4.5 Templates with "Picked in" | The card starters, read only, each "Picked in: Places › 3.3.7 Card" | As mapped; the block pages' "Starts with" stays on each block (4.3). |
-| §1.1 the accordion on all eight tabs | On all eight; App, Places and Languages & Terms open their nodes at level 1 (`ED_TABS` `open`), as they did before | Those tabs were pages, not accordions: collapsed, every task there took one more click. |
-| §1.5 DC37: 7.5 Ask about the view shows What's in view's state with "Edit ›" | Ask about the view keeps its switch (the same value as 7.4's) and its link | Three tests pin the switch there; it becomes a reference row with P3.5b's rows (`tests/test10x` allows this one duplicate by name). |
+| §1.1 the accordion on all eight tabs | On all eight, as the outline (P3.5a2, index §0.1): level 1 opens every tab's level-1 nodes, a node with no level-2 part stays one collapsed line, a list node always opens; Collapse all goes back to it | The developer's call 23: each tab reads in 2 seconds |
+| §1.5 DC37: 7.5 Ask about the view shows What's in view's state with "Edit ›" | As mapped (P3.5a2): The mascot comments is a reference row (`edRefRow`, On / Off read only, "Edit in Guide › The mascot speaks up ›" to 7.4 › Content › What's in view) | -- |
 | §2.2 `ED_SOURCES` kept until the next `configChanged` | Built once per draw | A source depends on `ui` too (open foldouts, the selected block): a cache would draw stale parts. Every tab draws under 300 ms but Detail Card (about 900 ms, as before) and Guide. |

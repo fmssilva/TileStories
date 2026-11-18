@@ -180,14 +180,21 @@ const url = labUrl('#probe');
   // ---------- 4. the Editor: the link row, the new rows' demos, Why not now? and the Log, the words ----------
   await fresh(); await R('ui.tab="guide";ui.level=1;ui.op={gt3:true,s7ask:true,s7cam:true};renderEditor()'); await W(200);
   const gp = await R('gdGroupPath("inview")');
-  const lr = await R(`var r=rowEl(ed,"s7cam","The mascot comments");[!!r,!!r&&!!r.querySelector('[data-set="@${gp}on"]'),!!r&&/Said by the guide: Guide › The mascot speaks up › Content › What's in view/.test((r.querySelector("[data-goto]")||{}).textContent||""),!rowEl(ed,"s7cam","Between comments")]`);
-  await p.locator(`[data-fo="s7cam"] [data-set="@${gp}on"][data-v="false"]`).click(); await W(150);
+  /* DC37 (merge P3.5a2): Ask about the view shows What's in view's state as a reference row, never its own switch; its one switch is 7.4's */
+  const refOf = () => R(`var r=rowEl(ed,"s7cam","The mascot comments");[!!r&&r.classList.contains("ref"),!!r&&!r.querySelector("[data-set],[data-sel],input,select"),r?(r.querySelector(".uses")||{}).textContent:null,!!r&&/Edit in Guide › The mascot speaks up/.test((r.querySelector("[data-gonode]")||{}).textContent||""),!rowEl(ed,"s7cam","Between comments")]`);
+  const lr = await refOf();
+  await R(`ui.op={gt4:true,"gd:content":true,"gd:g:inview":true};renderEditor()`); await W(150);
+  await p.locator(`[data-fo="gd:g:inview"] [data-set="@${gp}on"][data-v="false"]`).first().click(); await W(150);
   const off1 = await R('gdGroupById("inview").on');
-  await p.locator(`[data-fo="s7cam"] [data-set="@${gp}on"][data-v="true"]`).click(); await W(150);
+  await R('ui.op={gt3:true,s7ask:true,s7cam:true};renderEditor()'); await W(150); const lrOff = await refOf();
+  await R(`ui.op={gt4:true,"gd:content":true,"gd:g:inview":true};renderEditor()`); await W(150);
+  await p.locator(`[data-fo="gd:g:inview"] [data-set="@${gp}on"][data-v="true"]`).first().click(); await W(150);
   const on1 = await R('gdGroupById("inview").on');
-  await p.locator('[data-fo="s7cam"] [data-goto="gd:g:inview"]').click(); await W(400);
+  await R('ui.op={gt3:true,s7ask:true,s7cam:true};renderEditor()'); await W(150);
+  await p.locator('[data-fo="s7cam"] .row.ref [data-gonode="7.4|gd:g:inview"]').click(); await W(400);
   const went = await R('var g=ed.querySelector(\'[data-fo="gd:g:inview"]\');[ui.tab,!!g&&g.open,!!g&&g.getBoundingClientRect().top<window.innerHeight&&g.getBoundingClientRect().bottom>0]');
-  ok('Ask Azu › Ask about the view › Azu comments: one link row; its On / Off is the group\'s On; its button opens Guide › 4 · Azu speaks up › Content › What\'s in view (Between comments is the group\'s Gap now)', lr.every(Boolean) && off1 === false && on1 === true && went[0] === 'guide' && went[1] && went[2], [lr, off1, on1, went]);
+  ok('Ask the mascot › Ask about the view › The mascot comments: a reference row (no control), What\'s in view\'s state read only (On; Off once 7.4\'s own switch is turned Off by a real click, On again after); its "Edit in Guide › The mascot speaks up ›" (a real click) opens Guide › 7.4 › Content › What\'s in view (Between comments is the group\'s Gap)',
+    lr[0] && lr[1] && lr[2] === 'On' && lr[3] && lr[4] && off1 === false && lrOff[2] === 'Off' && on1 === true && went[0] === 'guide' && went[1] && went[2], [lr, off1, lrOff, on1, went]);
   await R(base + 'G.gd.manual=false;G.gd.rate=1;gdResetVisitor();ui.tab="guide";ui.level=9;ui.op={};renderEditor()');
   const defs = await R('var g=gdGroupById("inview"),d=D.guidance.items.inview,h=D.guidance.items.gbhint;[[g.on,g.cap,g.gap,g.weight,g.items.join()],[d.kind,d.group,d.shows,d.stillFor,d.cardLine,d.tap,d.importance,d.says.join(),d.saysCard],[h.kind,h.group,h.shows,h.pokes,h.idleFor,h.lively,h.notSolemn,h.doneWhen,h.says,h.screen],gdGroupById("wall").items.join(),D.guidance.kinds.map(function(k){return k.groups.filter(function(x){return x.id!=="card"&&x.id!=="howto"&&x.id!=="pages"&&x.id!=="guide"}).map(function(x){return x.id+":"+x.on+":"+x.cap+":"+x.gap}).join()}).join("|")]');
   ok('The new rows\' defaults: What\'s in view On, at most 12 a visit, gap 7 s; {point} in the middle once a visit for each point, still 1.2 s, a card its own line; The ✦ once a visit, 4 pokes or 25 s idle, Lively only, never Solemn, done when the ✦ menu opens; every other group On with no cap or gap of its own (round 7: Fun; round 12: On the tour where Moments were, its own rhythm and no cap or gap)',

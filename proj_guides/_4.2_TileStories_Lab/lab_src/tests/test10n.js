@@ -50,7 +50,7 @@ const url = labUrl('#probe');
 
   // ---------- [edit] ----------
   const OLD = await R('byId(D.tour.guideSteps,"g6").after.en'), NEW = 'There it is: the palace, and the square that took its place.';
-  await R('ui.tab="places";ui.sel.gstep="g6";renderEditor();""'); await W(300);
+  await R('ui.tab="places";ui.sel.gstep="g6";ui.op.m3=true;renderEditor();""'); await W(300);
   const f = p.locator('#ed textarea[data-gafter="g6|en"]').first(); await f.scrollIntoViewIfNeeded().catch(() => {}); await f.click(); await f.fill(''); await p.keyboard.type(NEW); await W(400);
   const ed1 = await R('var m=voiceCoverage("").miss.filter(function(x){return x.text===' + JSON.stringify(NEW) + '});[byId(D.tour.guideSteps,"g6").after.en,m.length,m[0]&&m[0].owner,m[0]&&m[0].lang,m[0]&&m[0].where]');
   await R('ui.tab="guide";ui.level=9;ui.op={};renderEditor();""'); await W(300);

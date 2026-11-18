@@ -210,7 +210,8 @@ const url = labUrl('#probe');
   await R('ui.tab="card";ui.op={};ui.accOne=false;renderEditor();""'); await W(400);
   const sw = JSON.parse(await R('JSON.stringify([!!ed.querySelector(\'[data-set="ui.single"]\'),/Many open/.test(ed.textContent),!!ed.querySelector(\'.accbar [data-set="ui.accOne"]\'),/Open to level/.test(ed.textContent)])'));
   await p.locator('.accbar [data-set="ui.accOne"][data-v="true"]').first().click(); await W(300);
-  await p.locator('#ed > details[data-fo="s1"] > summary').first().click(); await W(300);
+  /* the outline opens 4.1 and 4.2 at first sight: a real click closes 4.2, a second opens it, and that closes 4.1 */
+  await p.locator('#ed > details[data-fo="s2"] > summary').first().click(); await W(300);
   await p.locator('#ed > details[data-fo="s2"] > summary').first().click(); await W(300);
   const one = JSON.parse(await R('JSON.stringify([ui.accOne,!!(ed.querySelector(\':scope > details[data-fo="s1"]\')||{}).open,!!(ed.querySelector(\':scope > details[data-fo="s2"]\')||{}).open])'));
   ok('[switches] the Detail Card tab: the old Foldouts row gone, Open to level kept; One section open at a time (real clicks) closes the open section', !sw[0] && !sw[1] && sw[2] && sw[3] && one[0] === true && !one[1] && one[2], { sw, one });

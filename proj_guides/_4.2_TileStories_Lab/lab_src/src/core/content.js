@@ -61,7 +61,7 @@ var KWORDS={
    Guidance round 16b: each hero's picture is a crop of the wall painting around its own point (crop: the wall, the point, the crop's
    height, where the point sits; drawn by card/hero.js's heroPaint; Unity: a uvRect on the wall's texture) */
 function pointBlock(id,kind,c,o){return Object.assign({id:id,kind:kind,grp:"inherit",enter:"inherit",tap:"inherit",orow:"inherit",c:c},o||{})}
-var POINTS={painting:{label:"7. The Ribeira Palace"},
+var POINTS={painting:{label:"The Ribeira Palace"},
  torreao:{label:"The Torreão",hero:{title:T("The Torreão","O Torreão"),eyebrow:T("The Ribeira Palace · 1580s to 1755","Paço da Ribeira · 1580 a 1755"),line:T("The palace's corner tower, on the water","A torre de canto do palácio, sobre a água"),fx:30,fy:40,pic:"g1",pic2:"before",crop:{wall:"ribeira",at:"torreao",h:.9,fy:.36}},story:[],
   card:[pointBlock("t_facts","Quick Facts",{facts:[[T("Built","Construído"),T("In the 1580s","Na década de 1580")],[T("Under","No reinado de"),T("Philip I","Filipe I")],[T("Lost","Perdido"),T("1 November 1755","1 de novembro de 1755")]]}),
    pointBlock("t_text","Inline",{title:T("On the river front","Na frente ribeirinha"),text:T("In the 1580s, under Philip I, who ruled Portugal and Spain together, the river front received a new wing and its corner tower, the Torreão. In the paintings of the river front, it is the tower with the dome at the corner of the palace, right on the water.","Na década de 1580, com Filipe I, que reinava em Portugal e em Espanha, a frente ribeirinha ganhou uma nova ala e o seu torreão de canto, o Torreão. Nas pinturas da frente ribeirinha, é a torre com a cúpula no canto do palácio, mesmo sobre a água.")}),
@@ -84,5 +84,8 @@ var POINTS={painting:{label:"7. The Ribeira Palace"},
    pointBlock("v_quiz","Knowledge Check",{q:T("Which river runs past the palace?","Que rio passa diante do paço?"),choices:[T("The Tagus","O Tejo"),T("The Douro","O Douro"),T("The Mondego","O Mondego")],ok:0})]}};
 function pointOpen(id){if(!POINTS[id])return false;var cur=ui.m&&ui.m.poi||"painting",p=POINTS[cur];if(p){p.card=D.poi.card;p.hero=D.poi.hero;p.story=D.poi.story}
   if(cur===id)return true;var n=POINTS[id];D.poi.card=n.card;D.poi.hero=n.hero;D.poi.story=n.story;ui.m.poi=id;ui.sel.cblock=null;emit("point.opened",id,cur);return true}
+/* the wall's points with a card, in the wall's order (D.wall.wallPois: its order is the POIs' order, EDITOR_INDEX §4.3): Places' POIs
+   list (editor/marker-tab.js, Move earlier / Move later) and the phone's Explore list and its numbering read it */
+function poiList(){return(D.wall.wallPois||[]).filter(function(p){return p.card&&POINTS[p.id]})}
 /* a point's card, open or kept: its blocks, its hero and its story */
 function pointOf(id){id=id||ui.m&&ui.m.poi||"painting";return id===(ui.m&&ui.m.poi||"painting")?{card:D.poi.card,hero:D.poi.hero,story:D.poi.story,id:id}:Object.assign({id:id},POINTS[id]||{})}

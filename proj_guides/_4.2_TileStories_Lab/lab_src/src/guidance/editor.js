@@ -12,7 +12,7 @@
    Talkativeness (the values in force under each row), Mix along the visit (a 3 × 3 table and its curve), and the help's tables in
    words. Each row's demo (rowDemos): an item's row puts the phone on the wall and shows
    the item now (a demo is pulled: it never writes the visitor's memory); a limit or a learning row shows its effect on a ×10 clock with
-   the countdown chip. Global Scene > Onboarding hints links here (the wall hint's pill is gone). Unity: the POI Editor's Guide tab, its
+   the countdown chip. Marker Config's Onboarding hints link here (the wall hint's pill is gone). Unity: the POI Editor's Guide tab, its
    Guidance section drawn from GuidanceCatalog, each row's ▸ a Play-mode preview (PlayMode Live Config); Why not now? and the Log read
    GuidanceScheduler.WhyNot and the service's decision log. */
 COMP["gd:overall"]=["Guide","The mascot speaks up › Overall"];
@@ -31,7 +31,7 @@ gdGroupById("howto").items.forEach(function(id){var it=D.guidance.items[id];COMP
 /* round 7: 4 · Fun, its groups and items (a Moment opens on the card in a tour; Play on the wall) */
 FOCUS["gd:fun"]=["card","#wall","closed"];COMP["gd:g:play"]=["Guide","The mascot speaks up › Fun › Play"];FOCUS["gd:g:play"]=["card","#wall","closed"];
 ["joke","ptjoke","hunt","season"].forEach(function(id){var it=D.guidance.items[id];COMP["gd:i:"+id]=["Guide","The mascot speaks up › Fun › Play › "+it.label];FOCUS["gd:i:"+id]=["card","#wall","closed"]});
-/* a guidance word's place in the tab (Languages & Terms' links; Global Scene's link) */
+/* a guidance word's place in the tab (Languages & Terms' links; Marker Config's link) */
 function gdKindOfGroup(gid){var k=null;D.guidance.kinds.forEach(function(x){x.groups.forEach(function(g){if(g.id===gid)k=x.id})});return k}
 on("guidePath.answer",function(o){if(o==="gd:g:ontour")return[o];if(o==="gd:overall"||/^gd:(app|content|fun|seq)$/.test(o))return["gt4",o];if(o==="gd:visitor"||o==="gd:sim")return["gt0",o];
   if(o.indexOf("gd:g:")===0)return["gt4",gdGroupFo(o.slice(5)),o];var f=/^gd:f:([^:]+):/.exec(o),fi=f&&D.guidance.items[f[1]];if(fi)return gdItemPath(fi).concat([o]);
@@ -309,7 +309,7 @@ on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
       if(g.tour)return;
       inner+=fo("gd:g:"+g.id,esc(g.name)+' <span class="sub">· '+(g.mode==="order"?"In order: the visit's first words, then the first gesture":g.id==="inview"?"one item a point of the wall: the mascot's remarks":g.id==="play"?"a joke, each point's joke, the treasure hunt, a seasonal line":g.id==="card"?"the card's hints, one cue each: motion on the element, no mascot":"each on its own")+'</span>',null,
         '<div class="note">'+(g.mode==="order"?"In order: an item waits until the one before it has shown this visit.":g.id==="card"?"Each cue on its own, at the moment its feature is in reach, taking turns with the tips (one at a time, the cue room between them). Card Controls › Hints shows them as a view.":"Each item on its own.")+' A row: On, its name, importance (●), how often, ▸ Show now; open it for its groups.</div>'+
-        row("On",pseg(gp+"on",["true","false"],["On","Off"]),"Off: none of "+g.name+"'s items show (each keeps its own On)."+(g.id==="inview"?" Ask the mascot › Ask about the view › The mascot comments is this same switch.":""))+
+        row("On",pseg(gp+"on",["true","false"],["On","Off"]),"Off: none of "+g.name+"'s items show (each keeps its own On)."+(g.id==="inview"?" Ask the mascot › Ask about the view › The mascot comments shows this switch's state, read only, with a link here.":""))+
         row("Weight",pslider(gp+"weight",0,2,0.1),"×: this group's items' scores against the others' (1: as they are; 0: they never win).")+
         row("At most a visit",pslider(gp+"cap",0,40,1),"The "+g.name+" items in one visit, all together (0: no cap of its own; "+(g.id==="card"?"a cue is not a tip, so "+k.name+"'s cap does not count it":k.name+"'s "+k.cap+" still holds")+"). An Essential item skips it.")+
         row("Gap (s)",pslider(gp+"gap",0,k.id==="fun"?600:120,k.id==="fun"?10:1),"Seconds from the end of one "+g.name+" item to the start of the next. 0: "+(g.id==="card"?"none: two cues follow each other with no room":"as the kind ("+k.name+"'s "+k.gap+" s)")+"; more: the group's own, in place of the kind's. The breathing room between any two tips ("+D.guidance.breathing+" s) still holds.")+
