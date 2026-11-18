@@ -7,7 +7,8 @@ the ThemeAsset lists them); P3.2 the component registry on the table (`src/compo
 metrics the parts read in `D.theme.card` pinned to `CardTokens.uss`, COMPONENT_MAP decision 1 settled, Playful's component picks and its
 9-slice frames); P3.3a the card's chrome on those components (the sheet, the top bars, the nav bar on CardTokens' 64 / 48 / 13, the Locate pin on the
 locate tokens, the opener, the frame, the page foot and chrome, Next up, Contents: their literals gone from `phone/sheet.css`,
-`phone/grabber.css`, `card/controls.css`, `card/card-base.css`, `core/base.css`); P3.3b-P3.4 the rest of B's colours (the theme's ratchet,
+`phone/grabber.css`, `card/controls.css`, `card/card-base.css`, `core/base.css`); P3.3b1 the approved global styles (merge plan call 24, G1-G12,
+§1.4 below) and the blocks, the elements, the hero, the block widgets, the picture viewer and the video player on them; P3.3b2-P3.4 the rest of B's colours (the theme's ratchet,
 `tools/theme_ratchet.py`: the card's states and cues, the blocks, the panels, the guide) on those components; P4 W's screens.
 
 **The registry's sizes (P3.2).** Theme tokens (`D.theme.shared`): call 15 D2-D8, `--ts-icon-button-m` 44, `--ts-icon-button-l` 52 (D1, the
@@ -320,6 +321,33 @@ ThemeAsset's "additions" list, named in the `--ts-*` scheme, to be approved by t
   table (the test checks their values) and come into use as P3 and P6 move the card onto the tokens.
 - **The families `meta`, `ar`, `community`, `navigation`** (28 tokens: fill, ink, text, glass, light, light-2, sweep each): B's card
   has six sections (about, stories, media, listen, play, visit); Unity has ten families. They stay; a Lab section may name them later.
+
+### 1.4 · The global styles (merge plan call 24, G1-G12)
+The Global Styles approvals (`../design_review/global_styles.html`, all 12 as recommended) are built in `core/theme.js` and `src/components/`,
+in Premium and Playful x light and dark; App › Design system › Additions for the ThemeAsset lists each one with its Unity path. A **role** is a
+token whose value names another (`"--ts-line"`, written `var(--ts-line)`: USS has `var()`), resolved by an Editor option; it is not an alias,
+because the option changes what it names. `tests/test11a` holds them on the phone by real clicks.
+
+| G | What the theme has | Its Editor row (App › 1.2) | Unity |
+|---|---|---|---|
+| G1 | the **Media frame** component (`components/media.js`): one radius (`--ts-radius-m`), the `--ts-video-letterbox` ground, the `--ts-picture-dim` overlay (F27: clear in light, black at 8 % in dark), Shape Rounded / Arch, Bleed Off / On, a caption; every block picture uses it; the video poster's 0.85 opacity is gone; the hero keeps its own shade | Components › Media frame (Dim, Shape, Bleed) | `MediaFrame`: an overflow-hidden element, its picture, one overlay child; the arch a mask sprite |
+| G2 | `--ts-control-edge`, a role: Clear `--ts-line` (default) / Quiet `--ts-hair` (knob `edges`); the edge of the answers, options, choices, the segmented and the chip; `--ts-hair` stays for dividers and rims; 48 pt targets from the parts | Depth and motion › Control edges | a ThemeAsset colour written `var(--ts-line)`; the option's rule; ChoiceView / ChipView `border-color` |
+| G3 | `--ts-size-stat` 34 (Playful 36), `--ts-size-ornament` 64 (68); the type component's roles Label caps (13, bold, tracked `--ts-open-eyebrow-tracking`), Stat, Ornament; every block size a type token, no `calc(…*--ts-text-step)`; **the 13 pt floor in the step** (`THEME_TEXT_FLOOR`: Text S never takes a size under 13) | Components › Type roles (the kit's samples) | two ThemeAsset lengths, `.ts-type--stat` / `--ornament` / `--labelCaps`; ThemeController applies the floor |
+| G4 | `--ts-card-gutter` 20 (a CardTokens metric, `D.theme.card`), Compact 16; Compact's `--ts-space-2` 4 (was 6); every block space a 4 pt step | Depth and motion › Card gutter (read only, under Density) | CardTokens.uss length with a density-class override |
+| G5 | `--ts-radius-card`, a role: Medium `--ts-radius-m` (default) / Large `--ts-radius-l` (knob `cards`); 8 and 6 on `--ts-radius-s`, pills on `--ts-pill-radius`, 32 pt chips on `--ts-chip-radius`, no 999 px; the `!important` Roundness overrides deleted (every block radius is a token, so the Roundness knob reaches it) | Depth and motion › Block cards | a ThemeAsset length written `var(--ts-radius-m)` |
+| G6 | the kind `shadows` (Lab-only geometry, `lab: true`): `--ts-shadow-floating` / `-raised` / `-overlay` on `--ts-elevation-1/2/3`, the halo ring `--ts-shadow-ring` (accent, ring tint) and `-ring-on-scrim`, the text halo `--ts-shadow-text` (one shadow); knob `shadows` Off / Standard / Strong; dark panels keep none (the elevation colours are clear in dark) | Depth and motion › Shadows; the ring and the halo read only | tinted 9-slice sprites (`card_shadow_1..3`, a strong set); no offset in the ThemeAsset |
+| G7 | `--ts-duration-pulse` 1.8 s, `--ts-duration-drift` 26 s, `--ts-ease-in-out` (ease-in-out-cubic); the entrance curve `.2,.8,.2,1` is `--ts-ease`; the loops stop under Calm and Reduced (`motionOf("ambient loop")`, `.ts-motion-calm` / `-reduced`), and Reduced and Cuts list the two loops at 0.2 s / 0 s so no duration escapes them | Depth and motion › Pulse, Drift, Ease in and out (read only) | MotionService tween lengths; the USS keyword `ease-in-out-cubic` |
+| G8 | the kind `tints`: `--ts-tint-faint` 7, `-wash` 14, `-ring` 30 (percent), used as `color-mix(in srgb, var(--fam) calc(var(--ts-tint-*) * 1%), transparent)` with `--fam` or `--ts-accent`; `--famtint` is the faint step | Depth and motion › Tint: faint / wash / ring (read only) | C# `FamilyTint(family, step)` in ThemeController (USS has no colour mixing) |
+| G9 | `--ts-on-scrim-3` #BDB6AA, the same in both modes: the viewer's and the player's credit and counter | Theme and mode › Muted words on dark (read only) | one ThemeAsset colour |
+| G10 | the Panel's option Inside a card: Flat (default: the second surface, no rim, no shadow) / Raised, for a use that declares `nested` | Components › Panel › Inside a card | a USS class on the panel inside the card view |
+| G11 | Sources: Verified the accent badge (F18), Draft the soft badge (F19), the badge component; the quiz: a right answer ✓ on `--ts-correct`, a wrong one ✗ on `--ts-wrong` (R3), with their fills and edges | -- (F18, F19, R3 applied) | BadgeView, ChoiceView's marks |
+| G12 | borders 1 px (`--ts-line-width`) or 2 px (`--ts-chosen-border`); the duplicates gone (the Roundness overrides, the text step on token sizes, the poster's 0.85, the second `.bprev .bt`); the Family ornament is P3.3b2's | -- | -- |
+
+**The blocks' literals (P3.3b1):** `card/blocks.css`, `card/card-base.css`'s block and widget rules, `card/elements.css`, `card/hero.css`'s hero rule,
+`core/base.css`'s hero, elements and motion rules, and the block kinds' JS (`card/blocks.js`, `card/elements.js`, `card/pages.js`) write no colour,
+size, radius, shadow, duration or curve of their own. Kept and why: the Today Map's drawn water (authored art) and the swatches' five sample colours
+(content) sit in `DATA` regions the ratchet skips; the demo cards' frames (developer-only pages) in a `LAB ONLY` region; the Lab shell's and the
+Editor's rules in those files (`.ph`, `.ptool`, `.chip`, `.bcard`, the test tile) are the Lab's skin; a 3D turn's `perspective` (Unity: a scale).
 
 ## 2 · Looks and modes
 

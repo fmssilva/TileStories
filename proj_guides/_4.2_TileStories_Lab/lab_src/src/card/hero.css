@@ -2,7 +2,8 @@
 header .lede,header nav.steps{display:none}header h1{font-size:calc(26px*var(--ts-text-step,1));margin:2px 0 10px}
 .view > .vbar{display:none}
 #hint{display:none!important}
-.hero{transition:height .35s cubic-bezier(.2,.8,.2,1)}
+/* the hero follows the stop (call 24 G7: the entrance curve is the theme's ease) */
+.hero{transition:height var(--ts-duration-slow) var(--ts-ease)}
 /* editor tools: red dashes and the EDITOR tag; never the app's look */
 .ptool{border:1.5px dashed #FF5A6A!important;background:rgba(40,10,14,.9)!important;align-items:center}
 .ptool .egrip{cursor:grab;color:#FFB3BA;font-size:calc(15px*var(--ts-text-step,1));padding:0 4px;touch-action:none;user-select:none}

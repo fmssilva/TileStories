@@ -7,9 +7,7 @@
 .vset small.vsub{font-weight:400;letter-spacing:0;text-transform:none;margin:6px 0 0}
 .vset .vo{display:flex;flex-wrap:wrap;gap:6px}.vset .vo button{appearance:none;border:1.5px solid var(--ts-hair);background:transparent;color:var(--ts-ink);border-radius:999px;padding:9px 13px;font:600 calc(13px*var(--ts-text-step,1))/1 var(--body);cursor:pointer;min-height:40px}
 .vset .vo button[aria-pressed=true]{border-color:var(--ts-ink);box-shadow:inset 0 0 0 1px var(--ts-ink)}
-.secdiv{margin:0 0 4px}.secdiv .el-div{margin:0 20px}
-#ph.ts-roundness-sharp .bprev,#ph.ts-roundness-sharp .fr,#ph.ts-roundness-sharp .el-callout,#ph.ts-roundness-sharp .kq button,#ph.ts-roundness-sharp .el-vid,#ph.ts-roundness-sharp .ba{border-radius:4px!important}
-#ph.ts-roundness-round .fr,#ph.ts-roundness-round .el-callout,#ph.ts-roundness-round .kq button,#ph.ts-roundness-round .el-vid,#ph.ts-roundness-round .ba{border-radius:24px!important}
+.secdiv{margin:0 0 4px}.secdiv .el-div{margin:0 var(--ts-card-gutter)}
 #ph.strips-whole .el-car .fr,#ph.strips-whole .hstrip > *{flex-basis:100%!important}
 
 .gpop.under{position:static;margin:8px 0 12px;box-shadow:none}

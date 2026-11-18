@@ -46,7 +46,7 @@
 .ts-choice--tf{flex-direction:row}.ts-choice--tf .ts-choice__opt{flex:1;justify-content:center;border-radius:var(--ts-pill-radius)}
 .ts-choice__opt{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:var(--ts-space-3);min-height:var(--ts-touch-target);padding:var(--ts-space-3) var(--ts-space-4);
   border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-m);background:var(--ts-surface);color:var(--ts-ink);text-align:left;cursor:pointer;overflow:hidden;
-  box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-line);font:600 var(--ts-size-body)/1.3 var(--ts-font-body);transition:background-color var(--ts-duration) var(--ts-ease)}
+  box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge);font:600 var(--ts-size-body)/1.3 var(--ts-font-body);transition:background-color var(--ts-duration) var(--ts-ease)}
 .ts-choice__text{position:relative;flex:1;min-width:0}
 .ts-choice__mark{position:relative;display:grid;place-items:center;flex:none;width:var(--ts-space-5);height:var(--ts-space-5);border-radius:var(--ts-radius-round)}
 .ts-choice__mark--on{background:var(--ts-accent);color:var(--ts-on-accent)}

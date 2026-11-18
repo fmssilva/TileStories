@@ -1,19 +1,20 @@
 /* Type and states (merge P3.2; COMPONENT_MAP §2.1 rows 20-21; W's type roles, ds.css:272-286, and dsEmpty / .ds-skel). The type roles:
-   display 28, title 24, heading 20, body 16, label 16 bold, chip 15, caption 14, eyebrow 13 (never under the 13 pt floor), each a
-   --ts-size-* token (the text step and Playful's sizes reach them); the title face is the look's. The states: loading (a skeleton, the
+   display 28, title 24, heading 20, body 16, label 16 bold, chip 15, caption 14, eyebrow 13 (never under the 13 pt floor), and the three a
+   block needs (call 24 G3): label caps (13 bold, tracked capitals: a block's small heading), stat 34 (a big number), ornament 64 (a
+   picture's placeholder initial, the quote mark); each a --ts-size-* token (the text step and Playful's sizes reach them); the title face is the look's. The states: loading (a skeleton, the
    tiles filling in, a spinner), empty (an icon disc, a title, words, a button). Unity: LineElement (ts-el-title / -eyebrow / -heading /
    -lede) and Components/StateView (new; the tiles loader on LookKit's TileRow). */
 var KIT_TYPE={display:T("Lisbon, 1700","Lisboa, 1700"),title:T("Twin-tower church","Igreja de duas torres"),heading:T("Before the earthquake","Antes do terramoto"),
   body:T("A baroque church on the river square, lost in the 1755 earthquake.","Uma igreja barroca na praça do rio, perdida no terramoto de 1755."),label:T("Open the story","Abrir a história"),
-  chip:T("Architecture","Arquitetura"),caption:T("3 walks · 20–40 min","3 passeios · 20–40 min"),eyebrow:T("Religious · lost in 1755","Religioso · perdido em 1755"),
+  chip:T("Architecture","Arquitetura"),caption:T("3 walks · 20–40 min","3 passeios · 20–40 min"),eyebrow:T("Religious · lost in 1755","Religioso · perdido em 1755"),labelCaps:T("Condition","Estado"),stat:T("1755","1755"),ornament:T("P","P"),
   emptyT:T("Nothing saved yet","Ainda nada guardado"),emptyL:T("Tap the heart on a place to keep it here.","Toque no coração de um lugar para o guardar aqui."),explore:T("Explore the wall","Explorar a parede")};
-var TYPE_ROLES=[["display","Display · 28"],["title","Title · 24"],["heading","Heading · 20"],["body","Body · 16"],["label","Label · 16 bold"],["chip","Chip · 15"],["caption","Caption · 14"],["eyebrow","Eyebrow · 13"]];
+var TYPE_ROLES=[["display","Display · 28"],["title","Title · 24"],["heading","Heading · 20"],["body","Body · 16"],["label","Label · 16 bold"],["chip","Chip · 15"],["caption","Caption · 14"],["eyebrow","Eyebrow · 13"],["labelCaps","Label caps · 13 bold, tracked"],["stat","Stat · 34"],["ornament","Ornament · 64"]];
 
 /* ----- Type roles ----- */
 componentDef("type",{name:"Type roles",family:"type",cls:"ts-type",unity:"LineElement (ts-el-title / -eyebrow / -heading / -lede) and the theme's --ts-size-* tokens",
   options:[{key:"eyebrow",label:"Eyebrow",values:["caps","sentence"],labels:["Capitals","Sentence case"],def:"caps",varies:["theme"],
     help:"The small label over a title: spaced capitals (Premium), or sentence case (Playful's own pick: its rounded face reads better that way). 13 pt either way."}],
-  props:[["role","display / title / heading / body / label / chip / caption / eyebrow"],["words","its text"]],
+  props:[["role","display / title / heading / body / label / chip / caption / eyebrow / label caps / stat / ornament"],["words","its text"]],
   // p: {role, text}
   html:function(p){return'<div class="'+compCls("type",[p.role])+'">'+esc(p.text)+'</div>'},
   kit:function(){return'<div class="ts-kit__group">'+TYPE_ROLES.map(function(r){return'<div class="ts-type__sample"><small>'+esc(r[1])+'</small>'+compHtml("type",{role:r[0],text:L(KIT_TYPE[r[0]])})+'</div>'}).join("")+'</div>'}});

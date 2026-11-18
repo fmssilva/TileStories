@@ -8,12 +8,12 @@ function blockPreviewHtml(b,i){emitLatestFirst("blockPreviewHtml.before",b,i);va
   if(b.kind==="Inline"&&b.c&&b.c.text&&!b.pattern){var iw=kindWords(b);h=(iw.title?'<div class="bt">'+esc(L(iw.title))+'</div>':"")+renderEl("paragraph",defStyle("paragraph"),{text:iw.text},0,true)}
   else if(b.kind==="Inline"){var p=patternById(b.pattern),fw=kindWords(b);h=p?p.rows.map(function(r,j){return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},j,true).replace('class="el-callout','class="el-callout')}).join(""):"";
     if(p&&p.rows[0].kind==="callout"&&(styleById(p.rows[0].style)||{o:{}}).o.calltap==="flip")h=renderEl("callout",styleById(p.rows[0].style),{text:fw.text,back:fw.back},0,false).replace(/^<div class="mv[^>]*>|<\/div>$/g,"")}
-  if(b.kind==="Story")h='<img alt="" src="'+IMG.g3+'" style="width:100%;height:170px;object-fit:cover;border-radius:12px;display:block"><div class="bt" style="color:var(--ts-family-stories);margin-top:12px">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3><p>'+esc(L(DEMO.lede))+'</p>';
+  if(b.kind==="Story")h=storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3><p>'+esc(L(DEMO.lede))+'</p>';
   if(b.kind==="Before and After")h=renderEl("before_after",defStyle("before_after"),{},0,true);
   if(b.kind==="Gallery")h=renderEl("carousel",defStyle("carousel"),{},0,true);
   if(b.kind==="Audio Guide")h=renderEl("audio",defStyle("audio"),{},0,true);
   if(b.kind==="Knowledge Check")h=kqHtml(kindWords(b));
-  if(b.kind==="Practical Info"){var pr=kindWords(b).rows||[],dl=function(rs){return rs.map(function(x){return'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd>'}).join("")};h='<dl class="info">'+dl(pr.slice(0,1))+'</dl>'+(pr.length>1?'<div class="more"><dl class="info" style="margin-top:6px">'+dl(pr.slice(1))+'</dl></div>':"")+compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"})}
+  if(b.kind==="Practical Info"){var pr=kindWords(b).rows||[],dl=function(rs){return rs.map(function(x){return'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd>'}).join("")};h='<dl class="info">'+dl(pr.slice(0,1))+'</dl>'+(pr.length>1?'<div class="more"><dl class="info info--more">'+dl(pr.slice(1))+'</dl></div>':"")+compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"})}
   var inner='<div class="bprev'+tap+(b.tap==="expand"?" expand":"")+'" '+(b.tap==="page"?'data-go="'+(b.kind==="Story"?"story":"gallery")+'"':b.tap==="expand"?"data-expand":"")+'>'+h+or+'</div>';
   out='<div class="item" data-ref="b:'+b.id+'">'+wrapMv(inner,m,0)+'</div>'}out=pipe("blockPreviewHtml.frame",out,b)}finally{emit("blockPreviewHtml.done",b,i)}
   return pipe("blockPreviewHtml.html",out,b)}
@@ -91,6 +91,10 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   return d.innerHTML});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.card\\.blockDefs\\.Place In AR\\.o\\.|D\\.card\\.blockDefs\\.Knowledge Check\\.o\\.appears|"));
 /* ----- previews: one per kind, drawn from its options ----- */
+/* the Story's picture: a wide block picture in the Media frame (components/media.js: the app's shape, bleed and dim) */
+function storyPic(){return compHtml("media",{cls:"story-pic",pic:'<img alt="" src="'+IMG.g3+'">',wide:true})}
+/* a small picture filling its tile (a timeline card, a related point, an answer): the frame with no corner of its own (its host clips it) */
+function tilePic(k){return compHtml("media",{pic:'<img alt="" src="'+IMG[k]+'">',fill:true})}
 function hstrip(items){return '<div class="hstrip">'+items.join("")+'</div>'}
 function ring(p,col,label){var r=26,c=2*Math.PI*r;return '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="var(--ts-hair)" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-dasharray="'+(c*p/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 32 32)" stroke-linecap="round"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ts-ink)">'+p+'%</text></svg>'}
 /* a block's words: its own (b.c: the wall's other points) or its kind's on the demo point's card (KWORDS, core/content.js), field by field
@@ -140,13 +144,13 @@ var KPREV={
    if(lk==="sticky")return '<div class="asticky"><button type="button">'+TXH("show_on_wall_button")+'</button><small>'+esc(L(T("Pinned at the card's foot (Card Controls › Sticky Action).","Fixo no fundo do cartão (Card Controls › Sticky Action).")))+'</small></div>';
    return '<div class="apills">'+a.map(function(x,i){return'<button type="button" class="'+(i===0?"focal":"")+'">'+sicon(x[0],16)+esc(x[1])+'</button>'}).join("")+'</div>'},
  "Story":function(b){var custom=(b.preview&&b.preview!=="inherit"?b.preview:kopt("Story","preview"))==="custom",res=kopt("Story","resume")==="true";
-   var h=custom?'<div class="bt" style="color:var(--ts-family-stories)">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3>'+renderEl("pull_quote",defStyle("pull_quote"),{},0,true):
-     '<img alt="" src="'+IMG.g3+'" style="width:100%;height:170px;object-fit:cover;border-radius:12px;display:block"><div class="bt" style="color:var(--ts-family-stories);margin-top:12px">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3><p class="capfade">'+esc(L(DEMO.lede))+'</p>';
+   var h=custom?'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3>'+renderEl("pull_quote",defStyle("pull_quote"),{},0,true):
+     storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3><p class="capfade">'+esc(L(DEMO.lede))+'</p>';
    return h+(res?'<div class="resume"><button type="button" data-go="story">'+TXH("story_resume")+' &#8250;</button><small>'+esc(L(T("You stopped at Two centuries of additions","Parou em Dois séculos de acrescentos")))+'</small></div>':"")},
  "Timeline":function(b){var tw=kindWords(b,"Timeline"),ev=(tw.events||[]).slice(),now=kopt("Timeline","now")==="true",pics=kopt("Timeline","pics")==="true";
    if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,"g2"]);
    if(kopt("Timeline","look")==="vertical")return '<div class="tl">'+ev.map(function(e){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>';
-   return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?'<img alt="" src="'+IMG[e[2]||"g1"]+'">':"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}))},
+   return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"g1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}))},
  "Compare Points":function(b){var cp=kindWords(b,"Compare Points").points||[];return '<div class="bt">'+TXH("compare_heading")+'</div><div class="cmp"><div>'+ring(100,"var(--ts-family-play)")+'<b>'+esc(L(cp[0]||""))+'</b></div><div>'+ring(20,"var(--ts-family-media)")+'<b>'+esc(L(cp[1]||""))+'</b></div></div>'},
  "Dialogue":function(b){var dw=kindWords(b,"Dialogue").lines||[];return '<div class="dlg"><p class="them">'+esc(L(dw[0]||""))+'</p><p class="you"><small>'+TXH("dialogue_you")+'</small>'+esc(L(dw[1]||""))+'</p><div class="dopts"><button type="button">'+esc(L(T("Ask about the opera","Perguntar pela ópera")))+'</button><button type="button">'+TXH("dialogue_continue")+'</button></div></div>'},
  "Gallery":function(b){var all=kopt("Gallery","from")==="all",gw=kindWords(b,"Gallery");return renderEl("carousel",kstyle("Gallery","carousel"),gw.imgs?{imgs:gw.imgs}:{},0,true)+'<div class="fmt">'+esc(fmt(TXT("gallery_count"),all?9:gw.n||4))+(gw.cap?" · "+esc(L(gw.cap)):"")+(all?" · "+esc(L(T("every picture on the card","todas as imagens do cartão"))):"")+'</div>'},
@@ -158,23 +162,23 @@ var KPREV={
  "Audio Guide":function(){return renderEl("audio",kstyle("Audio Guide","audio"),{},0,true)+(kopt("Audio Guide","chapters")==="true"?'<div class="achap"><small>'+TXH("video_chapters")+'</small><button type="button">0:00 '+esc(L(T("The river palace","O palácio do rio")))+'</button><button type="button">1:20 '+esc(L(T("The opera","A ópera")))+'</button><button type="button">2:30 1755</button></div>':"")},
  "Knowledge Check":function(b){var t=kopt("Knowledge Check","qtype"),late=kopt("Knowledge Check","appears")==="read",h;
    if(t==="tf")h='<div class="kq tf"><div class="tfcard">'+esc(L(T("The opera house stood for only seven months.","A ópera durou apenas sete meses.")))+'</div><div class="tfb"><button type="button" data-ok="1">'+TXH("knowledge_true")+'</button><button type="button">'+TXH("knowledge_false")+'</button></div><small>'+TXH("knowledge_swipe_hint")+'</small></div>';
-   else if(t==="pic")h='<div class="kq"><b>'+esc(L(T("Which picture shows the palace before 1755?","Que imagem mostra o palácio antes de 1755?")))+'</b><div class="kpic"><button type="button" data-ok="1"><img alt="" src="'+IMG.before+'"></button><button type="button"><img alt="" src="'+IMG.g2+'"></button><button type="button"><img alt="" src="'+IMG.g1+'"></button><button type="button"><img alt="" src="'+IMG.g3+'"></button></div></div>';
+   else if(t==="pic")h='<div class="kq"><b>'+esc(L(T("Which picture shows the palace before 1755?","Que imagem mostra o palácio antes de 1755?")))+'</b><div class="kpic"><button type="button" data-ok="1">'+tilePic("before")+'</button><button type="button">'+tilePic("g2")+'</button><button type="button">'+tilePic("g1")+'</button><button type="button">'+tilePic("g3")+'</button></div></div>';
    else h=kqHtml(kindWords(b,"Knowledge Check"));
    return '<div class="bt">'+TXH("knowledge_check_heading")+' · '+esc(fmt(TXT("knowledge_question_of"),1,3))+'</div>'+h},
  "Poll":function(b){var pw=kindWords(b,"Poll");return '<div class="poll"><b>'+esc(L(pw.q))+'</b>'+(pw.choices||[]).map(function(c){return'<button type="button">'+esc(L(c))+'</button>'}).join("")+'</div>'},
  "Collect":function(){return '<div class="collect"><span class="stamp">'+TILE.replace("<svg",'<svg width="40" height="40"')+'</span><div><b>'+TXH("collect_heading")+'</b><small>'+esc(fmt(TXT("collect_progress"),3,12))+'</small></div><button type="button">'+TXH("collect_add")+'</button></div>'},
  "Feedback":function(){if(kopt("Feedback","answer")==="stars")return '<div class="fbk"><b>'+TXH("feedback_stars_question")+'</b><div class="stars">'+[1,2,3,4,5].map(function(n){return'<button type="button" aria-label="'+esc(fmt(TXT("feedback_star"),n,5))+'">&#9734;</button>'}).join("")+'</div></div>';
    return '<div class="fbk"><b>'+TXH("feedback_thumbs_question")+'</b><div class="thumbs2"><button type="button">&#128077; '+TXH("feedback_thumb_up")+'</button><button type="button">&#128078; '+TXH("feedback_thumb_down")+'</button></div></div>'},
- "Place In AR":function(){return '<div class="placear"><div class="arstill" style="background-image:url('+IMG.g1+')"></div><button type="button" class="arfocal">'+TXH("place_in_ar_button")+'</button><small>'+TXH("place_in_ar_not_localised")+'</small></div>'},
+ "Place In AR":function(){return '<div class="placear">'+compHtml("media",{cls:"arstill",bg:IMG.g1,wide:true})+'<button type="button" class="arfocal">'+TXH("place_in_ar_button")+'</button><small>'+TXH("place_in_ar_not_localised")+'</small></div>'},
  "Wall Locator":function(){if(kopt("Wall Locator","look")==="neighbours")return '<div class="bt">'+TXH("wall_locator_heading")+'</div><div class="nbrs"><span>&#8592; Lisbon Cathedral</span><b>The Ribeira Palace</b><span>St George\'s Castle &#8594;</span></div>';
    return '<div class="bt">'+TXH("wall_locator_heading")+'</div><div class="wstrip"><i style="left:12%"></i><i style="left:34%"></i><i class="me" style="left:58%"></i><i style="left:81%"></i><em style="left:46%">'+TXH("wall_locator_you")+'</em></div>'},
- "Today Map":function(){var h=kopt("Today Map","look")==="thennow"?'<div class="tnmap"><div><small>'+TXH("today_map_then")+'</small><img alt="" src="'+IMG.g3+'"></div><div><small>'+TXH("today_map_now")+'</small>'+renderEl("map",defStyle("map"),{},0,true)+'</div></div>':renderEl("map",defStyle("map"),{},0,true);
+ "Today Map":function(){var h=kopt("Today Map","look")==="thennow"?'<div class="tnmap"><div><small>'+TXH("today_map_then")+'</small>'+tilePic("g3")+'</div><div><small>'+TXH("today_map_now")+'</small>'+renderEl("map",defStyle("map"),{},0,true)+'</div></div>':renderEl("map",defStyle("map"),{},0,true);
    return '<div class="bt">'+TXH("today_map_heading")+'</div>'+h+'<div class="fmt">'+esc(fmt(TXT("today_map_coordinates"),"38.7075","-9.1364"))+'</div>'},
  "Related":function(){var from=kopt("Related","from"),pts=from==="category"?["Ajuda Palace","Necessidades Palace","Queluz Palace"]:from==="nearest"?["Lisbon Cathedral","The Camera","St George's Castle"]:["Lisbon Cathedral","St George's Castle"];
-   if(kopt("Related","look")==="next")return '<div class="bt">'+TXH("related_heading")+'</div><div class="nextalong"><img alt="" src="'+IMG.g2+'"><div><small>'+esc(L(T("Next along the wall","A seguir na parede")))+'</small><b>'+esc(pts[0])+'</b></div><em>&#8250;</em></div>';
-   return '<div class="bt">'+TXH("related_heading")+'</div>'+hstrip(pts.map(function(p,i){return'<div class="rcard"><img alt="" src="'+IMG[["g1","g2","before"][i%3]]+'"><b>'+esc(p)+'</b></div>'}))},
+   if(kopt("Related","look")==="next")return '<div class="bt">'+TXH("related_heading")+'</div><div class="nextalong">'+tilePic("g2")+'<div><small>'+esc(L(T("Next along the wall","A seguir na parede")))+'</small><b>'+esc(pts[0])+'</b></div><em>&#8250;</em></div>';
+   return '<div class="bt">'+TXH("related_heading")+'</div>'+hstrip(pts.map(function(p,i){return'<div class="rcard">'+tilePic(["g1","g2","before"][i%3])+'<b>'+esc(p)+'</b></div>'}))},
  "Sources":function(){var conf=kopt("Sources","look")==="confidence",r=[["Ayres de Carvalho, D. João V e a arte do seu tempo, 1962","v"],["Kubler, Portuguese Plain Architecture, 1972","d"]];
-   return '<div class="bt">'+TXH("sources_heading")+'</div><ul class="srcs">'+r.map(function(x){return'<li>'+esc(x[0])+(conf?' <em class="'+x[1]+'">'+TXH(x[1]==="v"?"sources_verified":"sources_draft")+'</em>':"")+'</li>'}).join("")+'</ul><div class="fmt">'+esc(L(T("6 sources","6 fontes")))+'</div>'},
+   return '<div class="bt">'+TXH("sources_heading")+'</div><ul class="srcs">'+r.map(function(x){return'<li>'+esc(x[0])+(conf?' '+compHtml("badge",{text:TXT(x[1]==="v"?"sources_verified":"sources_draft"),tone:x[1]==="v"?"accent":"soft"}):"")+'</li>'}).join("")+'</ul><div class="fmt">'+esc(L(T("6 sources","6 fontes")))+'</div>'},
  "Contents":function(){var runs=cardRuns(),ev=kopt("Contents","rows")==="every",tk=kopt("Contents","ticks")==="true";
    return '<div class="bt">'+TXH("nav_menu")+'</div><div class="cblock">'+(ev?D.poi.card.slice(0,6).map(function(b,j){return'<div>'+esc(kindName(b.kind))+(tk&&j<2?' <em>&#10003;</em>':"")+'</div>'}).join(""):runs.map(function(r,k){return'<div><b>'+esc(L(r.sec.name))+'</b> <span>'+esc(fmt(TXT("nav_contents_section_read"),tk&&k===0?1:0,r.blocks.length))+'</span></div>'}).join(""))+'</div>'}};
 on("blockPreviewHtml.answer",function(b,i){var bd=D.card.blockDefs[b.kind]||{},f=KPREV[b.kind];
@@ -193,10 +197,10 @@ on("cardRuns.runs",function(runs){return runs.map(function(r){return{sec:r.sec,b
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;var hero=d.querySelector(".hero");
   if(hero){var lk=kopt("Header","look"),w=hero.querySelector(".w");hero.classList.add("hl-"+lk,"hw-"+kopt("Header","words"),"hm-"+(motionOf("ambient loop")!=="play"?"none":kopt("Header","motion")));
     if(lk==="text")hero.style.backgroundImage="none";
-    if(lk==="split")hero.insertAdjacentHTML("afterbegin",'<div class="hsplit"><span style="background-image:url('+IMG.before+')"><em>'+TXH("header_then")+'</em></span><span style="background-image:url('+IMG.g2+')"><em>'+TXH("header_now")+'</em></span></div>');
+    if(lk==="split")hero.insertAdjacentHTML("afterbegin",'<div class="hsplit"><span style="background-image:url('+IMG.before+')">'+compHtml("badge",{text:TXT("header_then"),tag:true,glass:true})+'</span><span style="background-image:url('+IMG.g2+')">'+compHtml("badge",{text:TXT("header_now"),tag:true,glass:true})+'</span></div>');
     if(lk==="spotlight")hero.style.backgroundSize=(+kopt("Header","zoom")*100)+"%";
-    if(lk==="video")hero.insertAdjacentHTML("afterbegin",'<span class="hloop">&#9654; loop</span>');
-    if(lk==="model")hero.insertAdjacentHTML("afterbegin",'<span class="hloop">3D</span>');
+    if(lk==="video")hero.insertAdjacentHTML("afterbegin",'<span class="hloop">'+compHtml("badge",{text:"\u25B6 loop",tag:true,glass:true})+'</span>');
+    if(lk==="model")hero.insertAdjacentHTML("afterbegin",'<span class="hloop">'+compHtml("badge",{text:"3D",tag:true,glass:true})+'</span>');
     if(w){var gs=w.querySelector(".gstart"),listen=kopt("Header","listen")==="true"&&lk!=="compact";if(gs||listen){var row1=document.createElement("div");row1.className="hact";if(gs)row1.appendChild(gs);
       if(listen)row1.insertAdjacentHTML("beforeend",'<button type="button" class="hlisten">'+sicon("headphones",15)+esc(fmt(TXT("hero_listen"),"3:11"))+'</button>');w.appendChild(row1)}}}
   return d.innerHTML});

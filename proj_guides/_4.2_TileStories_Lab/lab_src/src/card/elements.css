@@ -1,28 +1,42 @@
-/* v8c: element options */
-.t-inverse{background:var(--ts-ink);color:var(--ts-sheet-open)!important;padding:4px 10px;border-radius:6px;display:inline-block}
+/* The elements' options (card/elements.js) on the theme's tokens (merge P3.3b1, call 24): every picture a Media frame (its shape and
+   bleed the element's own, components/media.js), a label on a picture a tag (the badge), a round button over a photo the action button. */
+.t-inverse{background:var(--ts-ink);color:var(--ts-sheet-open)!important;padding:var(--ts-space-1) var(--ts-space-3);border-radius:var(--ts-radius-s);display:inline-block}
 .el-callout.inverse{background:var(--ts-ink);color:var(--ts-sheet-open)}.el-callout.inverse b{color:var(--ts-sheet-open)}
 .el-heading.a-centre{text-align:center}
-.el-quote.tq-accent.serif::before{color:var(--ts-accent)}.el-quote.tq-accent.minimal{border-left-color:var(--ts-accent)}
+.el-quote.tq-accent.serif::before{color:var(--ts-accent-text)}.el-quote.tq-accent.minimal{border-left-color:var(--ts-accent)}
 .el-quote.tq-neutral.serif::before{color:var(--ts-ink-2)}.el-quote.tq-neutral.minimal{border-left-color:var(--ts-ink-2)}
-.el-quote.tq-inverse{background:var(--ts-ink);color:var(--ts-sheet-open);padding:14px 16px;border-radius:12px}.el-quote.tq-inverse.serif::before{color:var(--ts-sheet-open);top:-6px;left:10px}.el-quote.tq-inverse cite{color:var(--ts-sheet-open)}
-.postcard{transform:rotate(-1.6deg);border:6px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18);border-radius:6px!important}
-.el-steps{list-style:none;margin:12px 0;padding:0}.el-steps li{display:flex;gap:12px;position:relative;padding-bottom:14px}
-.el-steps li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--fam);color:#fff;display:grid;place-items:center;font:700 calc(13px*var(--ts-text-step,1))/1 var(--body);font-style:normal;z-index:1}
-.el-steps li:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:color-mix(in srgb,var(--fam) 40%,transparent)}
-.el-steps b{display:block;font:700 calc(15px*var(--ts-text-step,1))/1.3 var(--body)}.el-steps span{font-size:calc(14px*var(--ts-text-step,1));color:var(--ts-ink-2)}
-.vbadge{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font:700 calc(13px*var(--ts-text-step,1))/1 var(--body);font-style:normal;z-index:2}
-.el-pic .fr,.el-pair .fr,.el-vid{position:relative}
-.el-pair.arch .fr,.el-vid.arch,.cgrid.arch .fr,.cone.arch .fr,.cstack.arch .fr,.cfilm.arch .fr{border-radius:999px 999px 12px 12px!important}
-.aspeed{appearance:none;border:1px solid var(--ts-hair);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:999px;padding:4px 8px;font:700 calc(11px*var(--ts-text-step,1))/1 var(--body);margin-right:6px}
-.acapline{width:100%;margin:6px 0 0;font:calc(14px*var(--ts-text-step,1))/1.4 var(--body);color:var(--ts-ink)}
+.el-quote.tq-inverse{background:var(--ts-ink);color:var(--ts-sheet-open);padding:var(--ts-space-3) var(--ts-space-4);border-radius:var(--ts-radius-card)}.el-quote.tq-inverse.serif::before{color:var(--ts-sheet-open);top:calc(-1 * var(--ts-space-2));left:var(--ts-space-3)}.el-quote.tq-inverse cite{color:var(--ts-sheet-open)}
+/* the postcard: a white mat and the raised shadow (Unity: a frame sprite) */
+.postcard{transform:rotate(-1.6deg);border:var(--ts-space-2) solid var(--ts-surface);box-shadow:var(--ts-shadow-raised);border-radius:var(--ts-radius-s)!important}
+.el-steps{list-style:none;margin:var(--ts-space-3) 0;padding:0}.el-steps li{display:flex;gap:var(--ts-space-3);position:relative;padding-bottom:var(--ts-space-3)}
+.el-steps li i{flex:none;width:var(--ts-space-6);height:var(--ts-space-6);border-radius:var(--ts-radius-round);background:var(--fam);color:var(--ts-family-meta-ink);display:grid;place-items:center;font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);font-style:normal;z-index:1}
+.el-steps li:not(:last-child)::before{content:"";position:absolute;left:calc(var(--ts-space-6) / 2 - var(--ts-line-width));top:var(--ts-space-6);bottom:0;width:var(--ts-chosen-border);background:color-mix(in srgb,var(--fam) calc(var(--ts-tint-ring) * 1%),transparent)}
+.el-steps b{display:block;font:700 var(--ts-size-chip)/1.3 var(--ts-font-body)}.el-steps span{font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink-2)}
+/* "opens the viewer" on a picture: a tag, top right */
+.vbadge{position:absolute;right:var(--ts-space-2);top:var(--ts-space-2);z-index:2}
+.aspeed{appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-chip-radius);padding:var(--ts-space-1) var(--ts-space-2);min-height:var(--ts-chip-height);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);margin-right:var(--ts-space-2)}
+.acapline{width:100%;margin:var(--ts-space-2) 0 0;font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink)}
 .turn.fit-yaw{background-size:80%!important}.turn.fit-sphere{background-size:70%!important}.turn.fit-rest{background-size:90%!important}.turn.fit-visible{background-size:100%!important}
-.sw.grid{display:grid;grid-template-columns:1fr 1fr}.sw code{display:block;font:500 calc(10.5px*var(--ts-text-step,1))/1.2 var(--mono);color:var(--ts-ink-2)}
-.el-car.inset{margin:16px 0;padding:0}
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0}.cgrid .fr{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative}.cgrid img{width:100%;height:100%;object-fit:cover}.cgrid em{position:absolute;inset:0;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font:700 calc(20px*var(--ts-text-step,1))/1 var(--body);font-style:normal}
-.cfilm{margin:14px 0}.cfilm .big{aspect-ratio:3/2;border-radius:12px;overflow:hidden}.cfilm .big img{width:100%;height:100%;object-fit:cover}.thumbsrow{display:flex;gap:4px;margin-top:6px}.thumbsrow span{flex:1;height:38px;border-radius:6px;background-size:cover;background-position:center;opacity:.6}.thumbsrow span.on{opacity:1;box-shadow:0 0 0 2px var(--ts-ink)}
-.cstack{margin:14px 0}.cstack .fr{aspect-ratio:3/2;border-radius:12px;overflow:hidden;margin-bottom:8px}.cstack img{width:100%;height:100%;object-fit:cover}
-.cone{position:relative;margin:14px 0}.cone .fr{aspect-ratio:3/2;border-radius:12px;overflow:hidden}.cone img{width:100%;height:100%;object-fit:cover}.carr{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.9);color:#111;display:grid;place-items:center;font-size:calc(20px*var(--ts-text-step,1))}.carr.l{left:8px}.carr.r{right:8px}
-.cmarks{display:flex;justify-content:center;gap:6px;margin-top:4px}.cmarks i{width:7px;height:7px;border-radius:50%;background:var(--ts-hair)}.cmarks i.on{background:var(--ts-ink)}.cmarks.n{font:600 calc(12px*var(--ts-text-step,1))/1 var(--body);color:var(--ts-ink-2)}
-.el-pic.noimg .fr{aspect-ratio:4/5;width:60%;background:var(--famtint,var(--ts-surface-2));display:grid;place-items:center}.el-pic.noimg span{font:600 calc(64px*var(--ts-text-step,1))/1 var(--ts-font-display);color:var(--fam)}
-.self-zoom{animation:selfzoom 28s ease-in-out infinite alternate}.self-pan{animation:selfpan 26s ease-in-out infinite alternate;object-position:0 50%}
+.sw.grid{display:grid;grid-template-columns:1fr 1fr}.sw code{display:block;font:500 var(--ts-size-eyebrow)/1.2 var(--mono);color:var(--ts-ink-2)}
+.el-car.inset{margin:var(--ts-space-4) 0;padding:0}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-2);margin:var(--ts-space-3) 0}.cgrid .fr{aspect-ratio:1}
+.cgrid .cmore{position:absolute;inset:0;z-index:2;background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);display:grid;place-items:center;font:700 var(--ts-size-heading)/1 var(--ts-font-body);font-style:normal}
+.cfilm{margin:var(--ts-space-3) 0}.cfilm .big{aspect-ratio:3/2}.thumbsrow{display:flex;gap:var(--ts-space-1);margin-top:var(--ts-space-2)}.thumbsrow .ts-media{flex:1;height:calc(var(--ts-space-6) + var(--ts-space-2));border-radius:var(--ts-radius-s);opacity:.6}.thumbsrow .ts-media.on{opacity:1;box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-ink)}
+.cstack{margin:var(--ts-space-3) 0}.cstack .fr{aspect-ratio:3/2;margin-bottom:var(--ts-space-2)}
+.cone{position:relative;margin:var(--ts-space-3) 0}.cone .fr{aspect-ratio:3/2}
+.carr{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border-radius:var(--ts-radius-round);background:var(--ts-action-button);color:var(--ts-ink);display:grid;place-items:center;font-size:var(--ts-size-heading)}.carr.l{left:var(--ts-space-2)}.carr.r{right:var(--ts-space-2)}
+.cmarks{display:flex;justify-content:center;gap:var(--ts-space-2);margin-top:var(--ts-space-1)}.cmarks i{width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-radius-round);background:var(--ts-hair)}.cmarks i.on{background:var(--ts-ink)}.cmarks.n{font:600 var(--ts-size-eyebrow)/1 var(--ts-font-body);color:var(--ts-ink-2)}
+/* a picture element with no picture: its initial on the section's faint tint (the Ornament role) */
+.el-pic.noimg .fr{aspect-ratio:4/5;width:60%;background:var(--famtint,var(--ts-surface-2));display:grid;place-items:center}.el-pic.noimg span{font:600 var(--ts-size-ornament)/1 var(--ts-font-display);color:var(--fam)}
+/* a picture's own slow motion (a loop: still under Calm and Reduced, card/motion.js asks motionOf) */
+.self-zoom{animation:selfzoom var(--ts-duration-drift) var(--ts-ease-in-out) infinite alternate}.self-pan{animation:selfpan var(--ts-duration-drift) var(--ts-ease-in-out) infinite alternate;object-position:0 50%}
+/* tween: the picture's scale and its position (Unity: C# tweens from the motion service) */
 @keyframes selfzoom{from{transform:scale(1)}to{transform:scale(1.06)}}@keyframes selfpan{from{object-position:0 50%}to{object-position:100% 50%}}
+/* a caption under a pair or a carousel; a section edge as a divider (to the card's edges); the spacer's three heights; the small swatch;
+   the scroll story's run-out */
+.el-pic.el-pic--cap{margin-top:var(--ts-space-2)}
+.el-edge{margin:var(--ts-space-4) calc(-1 * var(--ts-card-gutter))}
+.el-sp--s{--h:var(--ts-space-4)}.el-sp--m{--h:var(--ts-space-6)}.el-sp--l{--h:calc(var(--ts-space-6) + var(--ts-space-4))}
+.sw i.sw-s{height:var(--ts-space-6)}
+.scrub-end{height:var(--ts-thumb-size)}
+.hs .pin.still::before{animation:none}

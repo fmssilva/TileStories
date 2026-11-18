@@ -43,6 +43,9 @@ document.addEventListener("keydown",function(e){if(!(e.ctrlKey||e.metaKey)||e.al
 /* ui.op keeps what the developer opened or closed (the outline remembers it, per foldout), never what a draw opened by itself */
 ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||!d.dataset.fo)return;var id=d.dataset.fo,quiet=edQuiet(d);if(d._rt)setTimeout(function(){d._rt=0},0);if(!quiet)ui.op[id]=d.open;
   if(!d.open||quiet)return;
+  /* a foldout whose body is drawn only when open (kit.js fo(), a function body) was drawn closed: once every toggle listener has run, if
+     none drew the Editor again (the foldout is still on the page, still empty), draw it so the body fills */
+  var inn=d.querySelector(":scope > .inner");if(inn&&!inn.innerHTML.trim())setTimeout(function(){if(d.isConnected&&inn.isConnected&&!inn.innerHTML.trim())renderEditor()},0);
   if(ui.single){var par=d.parentElement;Array.prototype.forEach.call(par.children,function(s){if(s!==d&&s.tagName==="DETAILS"&&s.open){s.open=false;ui.op[s.dataset.fo]=false}})}
   var k=id.split(":");
   if(k[0]==="el"){ui.sel.kind=k[1];if(kindOfStyle(ui.sel.style)!==k[1])ui.sel.style=defStyle(k[1]).id;ui.sel.layer="style";markCur();show("demo","s:"+ui.sel.style)}

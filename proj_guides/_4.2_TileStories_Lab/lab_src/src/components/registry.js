@@ -16,7 +16,7 @@
 var COMPONENTS={},COMP_ORDER=[];
 D.app.components={};
 /* the families, in the kit page's order (W's kit pages) */
-var COMP_FAMILIES=[["buttons","Buttons"],["chips","Chips"],["controls","Controls"],["lists","Lists and tiles"],["surfaces","Surfaces"],["messages","Messages, badges, progress"],["talk","Bubbles and choices"],["type","Type and states"],["card","Card parts"]];
+var COMP_FAMILIES=[["buttons","Buttons"],["chips","Chips"],["controls","Controls"],["lists","Lists and tiles"],["surfaces","Surfaces"],["messages","Messages, badges, progress"],["talk","Bubbles and choices"],["type","Type and states"],["media","Media"],["card","Card parts"]];
 ui.kit={chips:[true,false,true,false],speed:1,seg:1,sw:[true,false],slide:0.46,fav:false,choice:-1,result:false,sheet:"",dialog:false,toast:false,done:false,count:0};
 // Register one component: its spec, and its options' defaults in the author's table (set here only)
 function componentDef(id,spec){spec.id=id;COMPONENTS[id]=spec;COMP_ORDER.push(id);var o=D.app.components[id]=D.app.components[id]||{};

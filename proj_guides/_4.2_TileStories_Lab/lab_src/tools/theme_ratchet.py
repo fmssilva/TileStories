@@ -7,7 +7,10 @@
               motion service's motionMs): P3 moves them onto the tokens (LANG_MOTION_MAP.md §2.3)
   curves      easing curves written by hand (cubic-bezier(), an animate()'s easing:"...") outside the theme's easings (--ts-ease*, the
               motion service's motionEase): P3 moves them onto the tokens
-The Editor (src/editor/: its skin is the Lab's, never themed) is left out. tools/theme_ratchet.json holds each file's counts: a count
+The Editor (src/editor/: its skin is the Lab's, never themed) is left out, and so are two marked regions of a file: a Lab-only part
+(between the comments `LAB ONLY {` and `} LAB ONLY`: the demo cards' frames, developer-only pages) and data (between `DATA {` and
+`} DATA`: content that is not styling, such as the swatches' sample colours and the Today Map's drawn water, authored art).
+tools/theme_ratchet.json holds each file's counts: a count
 going up, or a new file with any, fails the build; a lower count asks for the json to be lowered (python tools/theme_ratchet.py --lower).
 python tools/theme_ratchet.py [--lower]   (build.py runs it after the structure check and the Unity lint)"""
 import io, json, os, re, sys
@@ -16,12 +19,16 @@ SRC = os.path.join(LAB, 'src')
 JSON = os.path.join(LAB, 'tools', 'theme_ratchet.json')
 SKIP_DIRS = ('editor',)
 SKIP_FILES = ('core/theme.js',)
-# a colour literal: a #hex of 3, 4, 6 or 8 digits (not an HTML entity &#9790; nor longer), or a colour function
-COLOUR = re.compile(r'(?<![&\w])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])|\b(?:rgba?|hsla?)\(')
+# a colour literal: a #hex of 3, 4, 6 or 8 digits (not an HTML entity &#9790; nor longer, nor a "#fade#" string marker), or a colour function
+COLOUR = re.compile(r'(?<![&\w#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w#-])|\b(?:rgba?|hsla?)\(')
 # a font size in px: font-size:Npx (or calc(Npx*var(--ts-text-step,1)), the text step over a size not on a token yet), or the size
 # of a font: shorthand (its first px)
-# a duration literal: a number with ms or s (not inside a word, a colour or a variable name), or an animate() option's duration:N
-DURATION = re.compile(r'(?<![\w.#$-])(?:\d+\.?\d*|\.\d+)m?s\b|\bduration\s*:\s*\d')
+# a duration literal: a number with ms or s (not inside a word, a colour or a variable name), or an animate() option's duration:N. Not a
+# duration: a decade ("the 1580s": four digits ending 0s), an SVG path's s command ("M12 20s-7-4.4": a number or a sign follows), a
+# word key's "g:10s"
+DURATION = re.compile(r'(?<![\w.#$-])(?<!\bg:)(?!\d{3}0s\b)(?:\d+\.?\d*|\.\d+)m?s\b(?![-\d.])|\bduration\s*:\s*\d')
+# the regions left out: a Lab-only part, data
+REGIONS = re.compile(r'/\*\s*LAB ONLY \{.*?\}\s*LAB ONLY\s*\*/|/\*\s*DATA \{.*?\}\s*DATA\s*\*/', re.S)
 # an easing curve written by hand: cubic-bezier(), or an animate() option's easing:"..."
 CURVE = re.compile(r'''cubic-bezier\(|\beasing\s*:\s*["']''')
 SIZE = re.compile(r'font-size:\s*(?:calc\()?([0-9.]+)px|font:[^;{}"\'<>]*?\b([0-9.]+)px')
@@ -39,7 +46,7 @@ def count():
             rel = (rel_root + '/' + f).lstrip('./')
             if rel in SKIP_FILES:
                 continue
-            s = io.open(os.path.join(root, f), encoding='utf-8').read()
+            s = REGIONS.sub('', io.open(os.path.join(root, f), encoding='utf-8').read())
             c = len(COLOUR.findall(s))
             t = sum(1 for m in SIZE.finditer(s) if float(m.group(1) or m.group(2)) < 13)
             d = len(DURATION.findall(s))

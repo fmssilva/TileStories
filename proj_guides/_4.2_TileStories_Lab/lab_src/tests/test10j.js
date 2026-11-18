@@ -87,6 +87,8 @@ const url = labUrl('#probe');
   const measure = `(function(root){var vis=function(e){var s=getComputedStyle(e);return s.display!=="none"&&s.visibility!=="hidden"&&+s.opacity>0.05},clip=[],texts=[];
     root.querySelectorAll("*").forEach(function(e){if(!vis(e)||e.closest(".audhidden,#ptool")||(e.closest(".bc")&&!e.closest(".on")))return;var own=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1});if(!own)return;
       var s=getComputedStyle(e),r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;
+      /* a teaser that fades out by design (a mask: the Story preview's capfade) is cut on purpose, not clipped */
+      if((s.webkitMaskImage||s.maskImage||"none")!=="none")return;
       var cutX=(s.overflowX!=="visible"||s.textOverflow==="ellipsis")&&e.scrollWidth>e.clientWidth+1,cutY=s.overflowY!=="visible"&&s.overflowY!=="auto"&&s.overflowY!=="scroll"&&e.scrollHeight>e.clientHeight+2;
       if(cutX||cutY)clip.push((e.className||e.tagName)+": "+e.textContent.trim().slice(0,24)+" ("+e.scrollWidth+"x"+e.scrollHeight+" in "+e.clientWidth+"x"+e.clientHeight+")");
       var rg=document.createRange();rg.selectNodeContents(e);[].forEach.call(rg.getClientRects(),function(q){if(q.width>1&&q.height>1)texts.push({e:e,r:q})})});

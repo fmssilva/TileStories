@@ -23,23 +23,11 @@
   "durations": 3,
   "small_type": 2
  },
- "card/blocks.css": {
-  "colours": 36,
-  "curves": 0,
-  "durations": 3,
-  "small_type": 25
- },
- "card/blocks.js": {
-  "colours": 1,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 0
- },
  "card/card-base.css": {
-  "colours": 42,
-  "curves": 1,
-  "durations": 14,
-  "small_type": 14
+  "colours": 17,
+  "curves": 0,
+  "durations": 2,
+  "small_type": 5
  },
  "card/controls.css": {
   "colours": 3,
@@ -47,34 +35,16 @@
   "durations": 0,
   "small_type": 2
  },
- "card/controls.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 1,
-  "small_type": 0
- },
  "card/effects.js": {
   "colours": 3,
   "curves": 0,
   "durations": 0,
   "small_type": 1
  },
- "card/elements.css": {
-  "colours": 9,
-  "curves": 0,
-  "durations": 2,
-  "small_type": 3
- },
- "card/elements.js": {
-  "colours": 7,
-  "curves": 0,
-  "durations": 1,
-  "small_type": 0
- },
  "card/hero.css": {
   "colours": 13,
-  "curves": 1,
-  "durations": 1,
+  "curves": 0,
+  "durations": 0,
   "small_type": 2
  },
  "card/hints.css": {
@@ -95,29 +65,11 @@
   "durations": 0,
   "small_type": 0
  },
- "card/pages.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 2,
-  "small_type": 0
- },
- "card/sections.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 2,
-  "small_type": 0
- },
  "card/states.css": {
   "colours": 21,
   "curves": 0,
   "durations": 16,
   "small_type": 1
- },
- "card/terms.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 1,
-  "small_type": 0
  },
  "core/assets.js": {
   "colours": 5,
@@ -126,22 +78,10 @@
   "small_type": 0
  },
  "core/base.css": {
-  "colours": 159,
-  "curves": 2,
-  "durations": 14,
-  "small_type": 33
- },
- "core/content.js": {
-  "colours": 0,
+  "colours": 136,
   "curves": 0,
-  "durations": 6,
-  "small_type": 0
- },
- "core/words.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 2,
-  "small_type": 0
+  "durations": 5,
+  "small_type": 29
  },
  "guidance/editor.css": {
   "colours": 135,
@@ -172,12 +112,6 @@
   "curves": 0,
   "durations": 0,
   "small_type": 7
- },
- "guide/autotour.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 3,
-  "small_type": 0
  },
  "guide/controls.css": {
   "colours": 0,
@@ -340,12 +274,6 @@
   "curves": 0,
   "durations": 3,
   "small_type": 3
- },
- "phone/shell.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 1,
-  "small_type": 0
  },
  "screen/screen.css": {
   "colours": 4,

@@ -3,7 +3,7 @@
 
 /* ----- Segmented ----- */
 .ts-seg{box-sizing:border-box;display:flex;gap:var(--ts-space-1);width:100%;height:var(--ts-button-height-s);padding:var(--ts-space-1);border:var(--ts-outline-width) solid var(--ts-outline);
-  border-radius:var(--ts-radius-l);background:var(--ts-surface-2);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair)}
+  border-radius:var(--ts-radius-l);background:var(--ts-surface-2);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge)}
 .ts-seg__item{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:0;padding:0 var(--ts-space-2);border:0;border-radius:var(--ts-chip-radius);
   background:var(--ts-clear);color:var(--ts-ink-2);font:600 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;
   transition:background-color var(--ts-duration) var(--ts-ease),color var(--ts-duration) var(--ts-ease)}

@@ -51,7 +51,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   tsec('outline');
 
   // ---------- [todo] every planned node and every partly built node draws its TODO lines, each with a round ----------
-  const ROUND = /^(P3\.3|P3\.4|P3\.5b|P4|P4\.0|P5|P5\.\d|P6|after P6|after the merge|Unity)$/;
+  const ROUND = /^(P3\.3|P3\.3b[12]|P3\.4|P3\.5b|P4|P4\.0|P5|P5\.\d|P6|after P6|after the merge|Unity)$/;
   const data = await R('ED_NODES.filter(function(n){return n.planned||n.todo}).map(function(n){return{id:n.id,tab:n.tab,planned:n.planned||null,todo:(n.todo||[]).map(function(t){return t[0]+"|"+t[1]})}})');
   ok(`[todo] every planned node has its TODO lines in the registry (${data.filter(d => d.planned).length} planned nodes, ${data.length} nodes with TODO lines), each with a round of the plan`,
     data.filter(d => d.planned).every(d => d.todo.length > 0) && data.every(d => d.todo.every(x => ROUND.test(x.split('|')[1]) && x.split('|')[0].length > 2)), data.filter(d => d.planned && !d.todo.length || d.todo.some(x => !ROUND.test(x.split('|')[1]))).map(d => d.id));

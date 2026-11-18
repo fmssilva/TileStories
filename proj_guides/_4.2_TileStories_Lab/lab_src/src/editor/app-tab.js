@@ -6,13 +6,32 @@
    contrast composed in linear light. Every row is one Undo step; its demo shows the part it changes.
    Unity: the POI Editor's App tab; a knob a list of the ThemeAsset's ThemeKnobOptions, the wall's pick a config.json field. */
 var APP_OPT_LABEL={premium:"Premium",playful:"Playful",heritage:"Heritage",azulejo:"Azulejo",terracotta:"Terracotta",garden:"Garden",cobalt:"Cobalt",
-  sharp:"Sharp",soft:"Soft",round:"Round",comfortable:"Comfortable",compact:"Compact",blur:"Blurred camera",solid:"Solid tint",follow:"Follow the phone",calm:"Calm",reduced:"Reduced"};
+  sharp:"Sharp",soft:"Soft",round:"Round",comfortable:"Comfortable",compact:"Compact",blur:"Blurred camera",solid:"Solid tint",follow:"Follow the phone",calm:"Calm",reduced:"Reduced",
+  clear:"Clear",quiet:"Quiet",medium:"Medium",large:"Large",off:"Off",standard:"Standard",strong:"Strong"};
 var APP_KNOB_HELP={
   look:"The app's look, every screen together. Premium: the theme as Unity has it. Playful: rounder type (Fredoka titles), text one step larger, a fine outline and hard shadows, its own warm colours, and it picks the Cobalt accent, Round corners and Solid glass. More looks come as options of the same list.",
   roundness:"The corners of blocks, pictures, buttons and sheets: three radius sets (Sharp 4 / 8 / 12 / 16, Soft 6 / 12 / 20 / 30, Round 8 / 16 / 24 / 32).",
-  density:"Inner paddings and gaps. Compact moves each space one step down; the touch targets stay 48 pt.",
+  density:"Inner paddings and gaps, and the card's side gutter. Compact moves each space one step down (4 / 8 / 12 / 16 / 24) and the gutter to 16; the touch targets stay 48 pt.",
+  edges:"The edge of a control whose edge is its only outline: an answer, an option, a choice, the segmented control, a chip. Clear: the line colour, 3:1 or more on its ground (the design system's rule for edges). Quiet: the hairline, softer (the tonal fill still shows the shape). Dividers and panel rims keep the hairline either way.",
+  cards:"The corner of a block's card (the audio player, the quiz, a dialogue's bubble, a timeline or related tile, a callout). Pictures keep the Media frame's corner (Design system › Components › Media frame). Medium: the Roundness set's medium radius. Large: its large radius, as the design system's Roundness table has cards. Either follows Roundness.",
+  shadows:"The depth under a raised part: a block card over the page, a pin, a popup. Off: everything flat. Standard: three recipes (floating, raised, overlay) on the elevation colours. Strong: the same, deeper. Dark panels have none in any set; a picture's text halo and a chosen ring stay.",
   glass:"The surface of the buttons and panels over the camera. Blurred camera: a light tint over the camera blurred behind it. Solid tint: a stronger tint with no blur (cheaper on older phones).",
   motion:"Follow the phone: the visitor's Reduce Motion decides. Calm: no loop the visitor did not start (a picture's slow zoom and pan, the pulses, the floating pins, the mascot's idle, a video's loop, a 3D model's spin); the transitions stay. Reduced: nothing travels for any visitor (no reveals, no parallax, no loops; a transition fades or cuts, the row below)."};
+/* the theme's fixed values the Global Styles approvals added (merge plan call 24): read only (a fixed value, not an option: it changes
+   in the table, core/theme.js), each with what it is for and its value now in the bar's profile */
+var APP_TOKEN_ROWS={"--ts-card-gutter":["Card gutter","The card's side margin: blocks, pages and a full-bleed picture's pull. 20 pt; Compact (the Density row above) takes it to 16. A card metric (CardTokens.uss), not a space step."],
+  "--ts-shadow-ring":["Chosen ring","A halo ring around a chosen or found part (a placed model, you on the wall): the chosen border's width (2 pt) in the accent's ring tint, or white over a picture. It stays when Shadows is Off."],
+  "--ts-shadow-text":["Text halo","Words on a picture (the hero, a band over a photo): one soft halo in --ts-text-halo, so they read on any photo. It stays when Shadows is Off."],
+  "--ts-tint-faint":["Tint: faint","A section colour or the accent at 7 %: a block's ground (a flip card's face, a family callout)."],
+  "--ts-tint-wash":["Tint: wash","At 14 %: a chosen option, a result, the dialogue's own bubble."],
+  "--ts-tint-ring":["Tint: ring","At 30 %: a halo, a timeline's line, a step's link."],
+  "--ts-duration-pulse":["Pulse","A pulse, a shine, an Animation element's draw: 1.8 s a cycle. A loop: still under Calm and Reduced."],
+  "--ts-duration-drift":["Drift","A picture's slow pan or zoom: 26 s each way. A loop: still under Calm and Reduced."],
+  "--ts-ease-in-out":["Ease in and out","A turn that starts and ends at rest (the flip card), a loop's swing: Unity's ease-in-out-cubic."],
+  "--ts-on-scrim-3":["Muted words on dark","The always-dark viewer's and player's third step (a credit, a counter): #BDB6AA in both modes, 9.8:1 on the player's black."]};
+// Read-only rows for the theme's fixed values: the value now (the bar's profile), its role
+function appTokenRows(names){var t=themeResolve(themeMode(),themePicks());return names.map(function(n){var r=APP_TOKEN_ROWS[n],v=String(t[n]===undefined?"":t[n]);
+  return rowRo(r[0],n.replace("--ts-","")+": "+(themeRgba(v)?v:v.replace(/var\(--ts-([a-z0-9-]+)\)/g,"$1")),r[1])}).join("")}
 /* the developer-only free colours: the table's own values a developer may try (the mode the phone shows), with the ground each is read on */
 /* [token, label, the other colour of its pair, the bar, true when the token is the ground] */
 var APP_FREE=[["--ts-ink","Ink (body text)","--ts-sheet-open",7],["--ts-ink-2","Secondary ink","--ts-sheet-open",7],["--ts-sheet-open","The card's ground","--ts-ink",7,true],
@@ -34,7 +53,7 @@ function appAccentRow(){var look=themeOption("look",D.app.theme.look),pick=look&
 /* ----- the wall's own theme (Places › 3.1 The wall › Theme, EDITOR_INDEX D23): "This wall uses the app's default", and each pick the
    wall declares over it, one slot at a time (Overridden · Reset). A pick the wall has not set follows App › 1.2 as it changes. The
    options are the app's other values: an override equal to the default declares nothing ----- */
-var WALL_THEME_ROWS=[["mode","Default mode"],["look","Theme"],["accent","Accent"],["roundness","Roundness"],["density","Density"],["glass","Glass"],["motion","Motion level"]];
+var WALL_THEME_ROWS=[["mode","Default mode"],["look","Theme"],["accent","Accent"],["roundness","Roundness"],["cards","Block cards"],["density","Density"],["edges","Control edges"],["shadows","Shadows"],["glass","Glass"],["motion","Motion level"]];
 function wallThemeOpts(k){return k==="mode"?["light","follow","dark"]:themeOptions(k).map(function(o){return o.option})}
 function wallThemeLabel(k,v){return k==="mode"?{light:"Light",follow:"Follow the phone",dark:"Dark"}[v]||v:APP_OPT_LABEL[v]||v}
 // One pick's row: As the app (its value now) or one of the app's other values; its reset when the wall has its own
@@ -94,9 +113,10 @@ function edApp(){var h="";
   h+=fo("ap:prof","Profiles",["new","NEW"],appProfiles,1);
   h+=fo("ap:look",'Theme and mode <span class="sub">· the app\'s default: its mode, accent and theme (a wall may override each, Places › 3.1)</span>',["new","NEW"],
     row("Default mode",pseg("D.app.theme.mode",["light","follow","dark"],["Light","Follow the phone","Dark"]),"The mode a visitor sees until they pick one in Settings (their pick wins on their phone). Light by default: the app is used outdoors, in sunlight first. Follow the phone: the phone's own light or dark appearance.")+
-    appAccentRow()+appKnobRow("look","Theme"),1);
-  h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, glass, motion</span>',["new","NEW"],
-    appKnobRow("roundness","Roundness")+appKnobRow("density","Density")+appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appMotionRows(),1);
+    appAccentRow()+appKnobRow("look","Theme")+appTokenRows(["--ts-on-scrim-3"]),1);
+  h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, shadows, tints, glass, motion</span>',["new","NEW"],
+    appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring"])+
+    appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appTokenRows(["--ts-duration-pulse","--ts-duration-drift","--ts-ease-in-out"])+appMotionRows(),1);
   h+=fo("ap:comp",'Components <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
   h+=fo("ap:set",'Settings <span class="sub">· what the visitor may change: the language, the guide\'s voice, speed, captions, music, the mascot</span>',["new","NEW"],appSettingsRows,1);
   h+=fo("ap:adds",'Additions for the ThemeAsset <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
@@ -113,7 +133,7 @@ function appAddVal(v){var c=themeRgba(v);return c?'<i class="tsw" style="backgro
 function appAdditions(){var L=themeAdditions(),n=function(s){return L.filter(function(x){return x.state===s}).length};
   return note(L.length+" additions: "+n("approved")+" approved, "+n("deviation")+" approved values over Unity's, "+n("awaiting")+" awaiting your approval. Each goes to Unity's Theme.default.asset (CardTokens.uss for the card-level sizes) when the Lab's decisions are carried into it; the token test pins every value here.",n("awaiting")?"warn":"")+
     '<table class="tbl tsadds"><thead><tr><th>Name</th><th>Light</th><th>Dark</th><th>State</th></tr></thead><tbody>'+
-    L.map(function(x){var s=APP_ADD_STATE[x.state];return'<tr data-tsadd="'+esc(x.name)+'" data-tsstate="'+x.state+'"><td><code>'+esc(x.name)+'</code>'+(x.note?'<br><small>'+esc(x.note)+'</small>':"")+'</td><td>'+appAddVal(x.light)+'</td><td>'+(x.dark&&x.dark!==x.light?appAddVal(x.dark):x.kind==="token"?"same":"")+'</td><td>'+
+    L.map(function(x){var s=APP_ADD_STATE[x.state];return'<tr data-tsadd="'+esc(x.name)+'" data-tsstate="'+x.state+'"><td><code>'+esc(x.name)+'</code>'+(x.note?'<br><small>'+esc(x.note)+'</small>':"")+(x.unity?'<br><small>Unity: '+esc(x.unity)+'</small>':"")+'</td><td>'+appAddVal(x.light)+'</td><td>'+(x.dark&&x.dark!==x.light?appAddVal(x.dark):x.kind==="token"?"same":"")+'</td><td>'+
       (x.state==="awaiting"?badge("new",s[0]):badge("",s[0]))+help(s[1])+'</td></tr>'}).join("")+'</tbody></table>'}
 
 /* ----- Components (App › Design system, EDITOR_INDEX 1.2; components/registry.js): every shared UI part, one foldout each, in the kit
@@ -179,6 +199,9 @@ rowDemos({
   "D.app.theme.accent":{block:"Story",wait:0,scroll:function(){return blockAt("Story").sel.split("|")[0]+" .ts-openrow"},ring:function(){return blockAt("Story").sel.split("|")[0]+" .ts-openrow"}},
   "D.app.theme.look":{stop:"half",wait:0,ring:".hero|.gsec"},
   "D.app.theme.roundness":{block:"Story",wait:0},
+  "D.app.theme.cards":{block:"Audio Guide",wait:0,ring:function(){return blockAt("Audio Guide").sel.split("|")[0]+" .audio"}},
+  "D.app.theme.edges":{block:"Knowledge Check",wait:0,ring:function(){return blockAt("Knowledge Check").sel.split("|")[0]+" .kq"}},
+  "D.app.theme.shadows":{block:"Hotspot Image",wait:0},
   "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list"},
   "D.app.theme.glass":{wall:true,wait:0,ring:".xp-open"},
   "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},

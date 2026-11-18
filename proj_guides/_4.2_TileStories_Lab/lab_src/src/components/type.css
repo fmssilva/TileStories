@@ -12,6 +12,10 @@
 .ts-type--caption{font:400 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-type--eyebrow{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-type--eyebrow-caps.ts-type--eyebrow{letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase}
+/* call 24 G3: the roles a block needs */
+.ts-type--labelCaps{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--ts-ink-2)}
+.ts-type--stat{font:600 var(--ts-size-stat)/1 var(--ts-font-display)}
+.ts-type--ornament{font:600 var(--ts-size-ornament)/1 var(--ts-font-display);color:var(--ts-accent-text)}
 .ts-type__sample{display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-2) 0}
 .ts-type__sample small{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-accent-text)}
 

@@ -1,0 +1,22 @@
+/* Media (components/media.js): the Media frame, every value a token (call 24 G1). Unity: MediaFrame, its overlay child, the arch's mask. */
+
+/* ----- Media frame ----- */
+/* the frame: the corner, the letterbox ground under a picture still loading or letterboxed, the picture filling it */
+.ts-media{position:relative;display:block;box-sizing:border-box;overflow:hidden;border-radius:var(--ts-radius-m);background-color:var(--ts-video-letterbox);
+  background-position:center;background-size:cover;background-repeat:no-repeat}
+.ts-media>img{display:block;width:100%;height:100%;object-fit:cover}
+/* the dim: one overlay child over the picture (clear in light, F27's black at 8 % in dark); what sits on the picture comes after it */
+.ts-media__dim{position:absolute;inset:0;pointer-events:none;background:var(--ts-picture-dim)}
+.ts-media--dim-off .ts-media__dim{display:none}
+/* the arch: a rounded top over the medium feet (the app's shape, or a use's own; a use's Rounded wins over the app's Arch). Unity: a mask sprite */
+.ts-media--shape-arch:not(.ts-media--rounded):not(.ts-media--fill),.ts-media--arch{border-radius:var(--ts-radius-round) var(--ts-radius-round) var(--ts-radius-m) var(--ts-radius-m)}
+/* the bleed: a wide picture to the card's edges, past the gutter, with no corner (the app's, or a use's own; a use's Inset wins) */
+.ts-media--bleed-on.ts-media--wide:not(.ts-media--inset),.ts-media--wide.ts-media--bleed{margin-left:calc(-1 * var(--ts-card-gutter));margin-right:calc(-1 * var(--ts-card-gutter));border-radius:0}
+/* filling its host (the viewer, the player): no corner */
+.ts-media--fill{border-radius:0}
+/* its caption and credit */
+.ts-media__fig{margin:0}
+.ts-media__caption{margin-top:var(--ts-space-2);font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-media__caption small{font-size:var(--ts-size-caption);color:var(--ts-ink-2)}
+/* Playful: the sticker outline over the picture and the hard shadow (its outline sprite in Unity); a fill keeps none */
+.ts-look-playful .ts-media:not(.ts-media--fill){border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}

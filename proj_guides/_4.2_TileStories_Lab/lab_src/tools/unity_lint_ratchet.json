@@ -15,34 +15,26 @@
   "transform: translate (use the translate property)": 1
  },
  "src/card/blocks.css": {
-  "@keyframes untagged": 2,
-  "gradient untagged": 3,
   "mask": 2,
   "transform: translate (use the translate property)": 3
  },
  "src/card/card-base.css": {
   "3D rotate": 2,
-  "@keyframes untagged": 4,
   "clip-path": 1,
   "conic-gradient": 1,
-  "cubic-bezier (use named easing)": 1,
   "filter drop-shadow/brightness/saturate": 2,
-  "inherit": 1,
   "perspective": 1,
   "preserve-3d": 1,
-  "soft box-shadow untagged": 5
+  "soft box-shadow untagged": 1
  },
  "src/card/controls.css": {
   "soft box-shadow untagged": 1
  },
  "src/card/elements.css": {
-  "@keyframes untagged": 2,
-  "soft box-shadow untagged": 1,
   "transform: translate (use the translate property)": 1
  },
  "src/card/hero.css": {
   "@keyframes untagged": 1,
-  "cubic-bezier (use named easing)": 1,
   "dashed border (Unity: a slot sprite)": 1,
   "gradient untagged": 2
  },
@@ -64,13 +56,12 @@
  },
  "src/core/base.css": {
   "3D rotate": 1,
-  "@keyframes untagged": 5,
+  "@keyframes untagged": 1,
   "background-clip:text": 1,
   "clip-path": 4,
-  "cubic-bezier (use named easing)": 2,
   "dashed border (Unity: a slot sprite)": 1,
   "filter drop-shadow/brightness/saturate": 1,
-  "gradient untagged": 6,
+  "gradient untagged": 2,
   "inherit": 3,
   "outline": 1,
   "perspective": 2,

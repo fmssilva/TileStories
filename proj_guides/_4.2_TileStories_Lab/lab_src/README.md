@@ -581,6 +581,17 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the phone, 1.2's reference rows, the built TODO lines gone; [targets] the back button, the page chips, close and settings 48 pt each (a
     real click near the back's edge goes back); [clear] at Half and Full, 7 scrolls each, nothing floating over the words above the bar
     (I6); [dev-only] the demo tile absent in the visitor's view, present in the Editor's (I7). `MUTATE=1` turns every check red.
+  - *The global styles and the blocks, merge P3.3b1* (`core/theme`, `components/media`, `components/surfaces`, `components/type`,
+    `card/blocks`, `card/elements`, `card/card-base`, `card/hero`, `card/pages`, `core/base`, `editor/app-tab`, `editor/shell`):
+    `tests/test11a.js` (about 55 s): [tokens] each G1-G12 token and role (merge plan call 24) with its approved value in Premium and Playful
+    x light and dark, read on the phone, and each role through its Editor row (Control edges, Block cards, Shadows, Density) by real clicks;
+    [media] every block picture of the demo card drawn by the Media frame, no radius of its own, the dim clear in light and 8 % in dark, the
+    app's Arch and Bleed reaching the Story's picture; [edge] the answers, options, choices, segmented and chips on --ts-control-edge, 3:1 or
+    more on the rendered pixel in the four looks, Quiet the hairline again; [floor] nothing under 13 px at Text S and no px font size in this
+    round's style files; [knobs] Compact reaching the block padding and the gutter, Roundness and Block cards every block radius, Shadows
+    Off every block shadow; [status] Verified and Draft badges, the quiz's ✓ and ✗; [dense] the Status scale, the viewer's counter, the
+    Hold ring's word and the picture tags at Text L in the four looks; [rows] the new rows on 1.2 and their click counts. `MUTATE=1`:
+    [tokens], [media], [edge], [floor], [knobs], [status], [dense] turn red.
   - *The component registry, merge P3.2* (`components/registry`, `buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`,
     `type`, `card`, `editor/app-tab`'s Components, `core/theme`'s D2-D9 and card metrics): `tests/test10v.js` [registry] the 27 components
     (P3.2's 20 and P3.3a's card parts, which have no app option: their home is the Detail Card) with their Unity homes, defaults and kit

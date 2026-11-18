@@ -40,7 +40,30 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-button-height-s",value:"40px",proposed:true,note:"W's small button (the M button is the 48 pt target)"},
     {name:"--ts-button-height-l",value:"56px",proposed:true,note:"W's large button (Start, the first-launch pages)"},
     {name:"--ts-row-height",value:"56px",proposed:true,note:"W's list row, one line"},
-    {name:"--ts-row-height-2",value:"72px",proposed:true,note:"W's list row, two lines (or a picture)"}],
+    {name:"--ts-row-height-2",value:"72px",proposed:true,note:"W's list row, two lines (or a picture)"},
+    /* call 24 (the Global Styles approvals): the type sizes the blocks need and the table lacked (G3), the block cards' corner (G5) */
+    {name:"--ts-size-stat",value:"34px",proposed:true,note:"call 24 G3: a big number (Quick Facts, the quiz's score). Unity: a ThemeAsset length and .ts-type--stat",unity:"ThemeAsset length; USS .ts-type--stat"},
+    {name:"--ts-size-ornament",value:"64px",proposed:true,note:"call 24 G3: a picture's placeholder initial, the quote mark. Unity: a ThemeAsset length and .ts-type--ornament",unity:"ThemeAsset length; USS .ts-type--ornament"},
+    {name:"--ts-radius-card",value:"--ts-radius-m",proposed:true,note:"call 24 G5: a role, not a value: the Editor option Block cards resolves it (Medium = --ts-radius-m, today's look; Large = --ts-radius-l, the design system's Roundness table), so the Roundness knob still reaches it",unity:"ThemeAsset length written var(--ts-radius-m) in Theme.default.uss; the cards knob's option rule"}],
+  /* call 24 G2: the edge of a control whose edge is its only outline (an answer, an option, a choice, the segmented, the chip). A role
+     resolved by the Editor option Control edges: Clear = --ts-line (3:1 and more on every ground), Quiet = --ts-hair (the old look) */
+  colours:[
+    {name:"--ts-control-edge",value:"--ts-line",proposed:true,note:"call 24 G2: a role, not a value: Control edges resolves it (Clear = --ts-line, Quiet = --ts-hair); --ts-hair stays for dividers and panel rims",unity:"ThemeAsset colour written var(--ts-line) in Theme.default.uss; ChoiceView, ChipView and the segmented take it as border-color"}],
+  /* call 24 G8: the three tint steps of a section colour (--fam) or the accent, in percent (the Lab mixes with color-mix; Unity has none) */
+  tints:[
+    {name:"--ts-tint-faint",value:7,proposed:true,note:"call 24 G8: a block's ground",unity:"C# FamilyTint(family, TintStep.Faint) in ThemeController"},
+    {name:"--ts-tint-wash",value:14,proposed:true,note:"call 24 G8: selected, a result, the dialogue's own bubble",unity:"C# FamilyTint(family, TintStep.Wash)"},
+    {name:"--ts-tint-ring",value:30,proposed:true,note:"call 24 G8: a halo, a timeline's line",unity:"C# FamilyTint(family, TintStep.Ring)"}],
+  /* call 24 G6: the shadow recipes on the elevation colours (dark panels keep none: those colours are clear in dark). Their geometry is
+     Lab-only data: Unity has no box-shadow, so each recipe is a tinted 9-slice sprite; no offset goes into the ThemeAsset. The Shadows
+     option (Off / Standard / Strong) picks the set; the halo ring and the text halo are not shadows of depth and stay in every set */
+  shadows:[
+    {name:"--ts-shadow-floating",value:"0 2px 8px var(--ts-elevation-1)",proposed:true,lab:true,note:"elevation 1: a pin, a step over a picture",unity:"sprite card_shadow_1 (9-slice), tinted --ts-elevation-1"},
+    {name:"--ts-shadow-raised",value:"0 4px 16px var(--ts-elevation-2)",proposed:true,lab:true,note:"elevation 2: a card over the page (the deck, the postcard)",unity:"sprite card_shadow_2 (9-slice), tinted --ts-elevation-2"},
+    {name:"--ts-shadow-overlay",value:"0 8px 32px var(--ts-elevation-3)",proposed:true,lab:true,note:"elevation 3: an overlay (a popup, a sheet over the card)",unity:"sprite card_shadow_3 (9-slice), tinted --ts-elevation-3"},
+    {name:"--ts-shadow-ring",value:"0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent)",proposed:true,lab:true,note:"the halo ring: the chosen border's width in the accent's ring tint",unity:"a 2 pt outline element (border) in FamilyTint(accent, Ring)"},
+    {name:"--ts-shadow-ring-on-scrim",value:"0 0 0 var(--ts-chosen-border) var(--ts-on-scrim)",proposed:true,lab:true,note:"the halo ring over a picture",unity:"a 2 pt outline element in --ts-on-scrim"},
+    {name:"--ts-shadow-text",value:"0 1px 6px var(--ts-text-halo)",proposed:true,lab:true,note:"the text halo: words on a picture (one shadow, as UI Toolkit draws one)",unity:"USS text-shadow 0 1 6 --ts-text-halo, or the -halo font atlas"}],
   /* call 15 D9: the draw order of the layers, Lab only (UI Toolkit draws by child order, COMPONENT_MAP §3.2): never in the ThemeAsset */
   numbers:[
     {name:"--ts-layer-sheet",value:10,proposed:true,lab:true},{name:"--ts-layer-guide",value:14,proposed:true,lab:true},
@@ -48,9 +71,14 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-layer-dialog",value:20,proposed:true,lab:true}],
   durations:[
     {name:"--ts-duration",value:"0.22s"},{name:"--ts-duration-fast",value:"0.12s",proposed:true},{name:"--ts-duration-slow",value:"0.36s",proposed:true},
-    {name:"--ts-duration-slower",value:"0.5s",proposed:true},{name:"--ts-duration-fade",value:"0.2s",proposed:true}],
+    {name:"--ts-duration-slower",value:"0.5s",proposed:true},{name:"--ts-duration-fade",value:"0.2s",proposed:true},
+    /* call 24 G7: the loops (a pulse, a picture's slow drift): they keep obeying Calm and Reduced, which stop every loop the visitor did
+       not start (services/motion.js, motionOf("ambient loop")); Reduced lists them at the fade's 0.2 s only so no duration escapes it */
+    {name:"--ts-duration-pulse",value:"1.8s",proposed:true,note:"call 24 G7: a pulse, a shine, a draw (a loop: still under Calm and Reduced)",unity:"MotionService tween length"},
+    {name:"--ts-duration-drift",value:"26s",proposed:true,note:"call 24 G7: a picture's slow pan or zoom (a loop: still under Calm and Reduced)",unity:"MotionService tween length"}],
   easings:[
-    {name:"--ts-ease",value:"ease-out-cubic"},{name:"--ts-ease-emphasis",value:"ease-out-back",proposed:true}]},
+    {name:"--ts-ease",value:"ease-out-cubic"},{name:"--ts-ease-emphasis",value:"ease-out-back",proposed:true},
+    {name:"--ts-ease-in-out",value:"ease-in-out-cubic",proposed:true,note:"call 24 G7: a turn that starts and ends at rest (the flip card), a loop's swing",unity:"USS keyword ease-in-out-cubic"}]},
  /* CardTokens.uss's card-level metrics the Lab's parts read (Unity: Screen/Cards/CardTokens.uss on the card's roots, .ts-card; merge
     plan §5 call 9: Unity's value wins where no fixed rule asks for W's; tests/test10g pins each to the .uss). Call 15: B6 the pill and
     the chip radii (no 999 px pill: a radius over half the height turns a pill into an egg), B8 the icon line (a length; Playful lays
@@ -65,7 +93,7 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-audio-glyph",value:"24px"},{name:"--ts-progress-height",value:"6px"},{name:"--ts-segment-height",value:"4px"},
     {name:"--ts-dot-size",value:"8px"},{name:"--ts-bubble-max-width",value:"85%"},{name:"--ts-thumb-size",value:"64px"},
     {name:"--ts-bar-height",value:"44px"},{name:"--ts-tab-underline",value:"3px"},{name:"--ts-handle-height",value:"20px"},
-    {name:"--ts-drawer-max-width",value:"360px"},{name:"--ts-open-eyebrow-tracking",value:"1.9px"},{name:"--ts-media-height",value:"220px"},
+    {name:"--ts-drawer-max-width",value:"360px"},{name:"--ts-card-gutter",value:"20px",proposed:true,note:"call 24 G4: the card's side gutter (blocks, the page, a bleed's pull); Compact 16 (the density knob); a card metric, not a space step (call 15 B1)",unity:"CardTokens.uss length, overridden in the density class"},{name:"--ts-open-eyebrow-tracking",value:"1.9px"},{name:"--ts-media-height",value:"220px"},
     /* COMPONENT_MAP decision 1, settled by call 9 (and approved at the theme gate, call 15 E1-E6): W's size wins where a fixed rule asks
        for it (the 13 pt floor, the 48 pt target, _4.1.7 §6); each goes to Unity as a CardTokens.uss change and the token test pins it */
     {name:"--ts-grabber-width",value:"36px",proposed:"developer 2026-11-17, call 15",note:"E4: W's handle, shorter and thicker (Unity 40 x 4)"},
@@ -80,7 +108,7 @@ D.theme={key:"default",defaultMode:"light",
  modes:[{key:"light",tokens:{
     colours:[
       {name:"--ts-bg",value:"#F4F0E8"},{name:"--ts-surface",value:"#FFFFFF"},{name:"--ts-surface-2",value:"#F4F0E8"},{name:"--ts-scrim",value:"#000000@0.7"},
-      {name:"--ts-scrim-hero",value:"#0A0806@0.94"},{name:"--ts-on-scrim",value:"#FFFFFF"},{name:"--ts-on-scrim-2",value:"#F1E9DA"},
+      {name:"--ts-scrim-hero",value:"#0A0806@0.94"},{name:"--ts-on-scrim",value:"#FFFFFF"},{name:"--ts-on-scrim-2",value:"#F1E9DA"},{name:"--ts-on-scrim-3",value:"#BDB6AA",proposed:true,note:"call 24 G9: the muted words on the always-dark viewer and player (a credit, a counter): 9.8:1 on the player's black, the same in both modes",unity:"ThemeAsset colour, the same in both modes"},
       {name:"--ts-hero-glow",value:"#0A0806@0.72"},{name:"--ts-text-halo",value:"#000000@0.85"},{name:"--ts-bar",value:"#FFFFFF"},
       {name:"--ts-button-glass",value:"#14110D@0.07"},{name:"--ts-top-shade",value:"#000000@0.5"},{name:"--ts-chrome-glass",value:"#FAF8F4@0.72"},
       {name:"--ts-chrome-band",value:"#FAF8F4@0.94"},{name:"--ts-top-fade",value:"#F4F0E8"},{name:"--ts-navbar-glass",value:"#FAF8F4@0.72"},
@@ -157,7 +185,7 @@ D.theme={key:"default",defaultMode:"light",
   {key:"dark",tokens:{
     colours:[
       {name:"--ts-bg",value:"#100F0D"},{name:"--ts-surface",value:"#26231F",proposed:"developer 2026-11-17, call 10"},{name:"--ts-surface-2",value:"#302D28",proposed:"developer 2026-11-17, call 10"},{name:"--ts-scrim",value:"#000000@0.7"},
-      {name:"--ts-scrim-hero",value:"#0A0806@0.94"},{name:"--ts-on-scrim",value:"#FFFFFF"},{name:"--ts-on-scrim-2",value:"#F1E9DA"},
+      {name:"--ts-scrim-hero",value:"#0A0806@0.94"},{name:"--ts-on-scrim",value:"#FFFFFF"},{name:"--ts-on-scrim-2",value:"#F1E9DA"},{name:"--ts-on-scrim-3",value:"#BDB6AA",proposed:true,note:"call 24 G9: the muted words on the always-dark viewer and player (a credit, a counter): 9.8:1 on the player's black, the same in both modes",unity:"ThemeAsset colour, the same in both modes"},
       {name:"--ts-hero-glow",value:"#0A0806@0.72"},{name:"--ts-text-halo",value:"#000000@0.85"},{name:"--ts-bar",value:"#1C1A17"},
       {name:"--ts-button-glass",value:"#FFFFFF@0.12"},{name:"--ts-top-shade",value:"#000000@0.5"},{name:"--ts-chrome-glass",value:"#1A1B1E@0.72"},
       {name:"--ts-chrome-band",value:"#1A1B1E@0.99"},{name:"--ts-top-fade",value:"#100F0D"},{name:"--ts-navbar-glass",value:"#1A1B1E@0.98"},
@@ -270,7 +298,7 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-size-caption",value:"15px"},{name:"--ts-size-lede",value:"20px"},{name:"--ts-size-heading",value:"21px"},
        {name:"--ts-size-hero",value:"42.5px"},{name:"--ts-size-hero-narrow",value:"36px"},{name:"--ts-size-dropcap",value:"51px"},
        {name:"--ts-size-quote",value:"23.5px"},{name:"--ts-size-display",value:"30px"},{name:"--ts-size-chip",value:"16px"},
-       {name:"--ts-size-eyebrow",value:"14px"},{name:"--ts-size-title-large",value:"34px"},{name:"--ts-outline-width",value:"2px"},
+       {name:"--ts-size-eyebrow",value:"14px"},{name:"--ts-size-title-large",value:"34px"},{name:"--ts-size-stat",value:"36px"},{name:"--ts-size-ornament",value:"68px"},{name:"--ts-outline-width",value:"2px"},
        {name:"--ts-icon-stroke",value:"3px",proposed:"developer 2026-11-17, call 15",note:"call 15 B8: Playful's heavier line over Unity's 2px"}]},
    modes:[{key:"light",tokens:{
      colours:[
@@ -305,8 +333,8 @@ D.theme={key:"default",defaultMode:"light",
   {knob:"density",option:"compact",proposed:true,note:"inner paddings one step down; the touch target (--ts-touch-target) stays",
    shared:{
      lengths:[
-       {name:"--ts-space-2",value:"6px"},{name:"--ts-space-3",value:"8px"},{name:"--ts-space-4",value:"12px"},{name:"--ts-space-5",value:"16px"},
-       {name:"--ts-space-6",value:"24px"}]},
+       {name:"--ts-space-2",value:"4px",note:"call 24 G4: on the 4 pt grid (was 6)"},{name:"--ts-space-3",value:"8px"},{name:"--ts-space-4",value:"12px"},{name:"--ts-space-5",value:"16px"},
+       {name:"--ts-space-6",value:"24px"},{name:"--ts-card-gutter",value:"16px",note:"call 24 G4"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   {knob:"glass",option:"blur",proposed:true,note:"the camera blurred under the app glass",
    shared:{},
@@ -316,6 +344,39 @@ D.theme={key:"default",defaultMode:"light",
    shared:{
      numbers:[
        {name:"--ts-app-glass-blur",value:0}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  /* call 24 G2: Control edges, the role --ts-control-edge (Clear, the default: --ts-line, an edge 3:1 and more on its ground; Quiet: the hairline, the old look) */
+  {knob:"edges",option:"clear",proposed:true,note:"call 24 G2: a control's only outline at 3:1 or more (--ts-line); Unity: the option's rule in Theme.default.uss",
+   shared:{},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"edges",option:"quiet",proposed:true,note:"the hairline (--ts-hair) with the tonal fill: the quieter look",
+   shared:{
+     colours:[
+       {name:"--ts-control-edge",value:"--ts-hair"}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  /* call 24 G5: Block cards, the role --ts-radius-card (Medium, the default and the old look; Large, the design system's Roundness table) */
+  {knob:"cards",option:"medium",proposed:true,note:"call 24 G5: a block card's corner is the medium radius (the Roundness knob's m)",
+   shared:{},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"cards",option:"large",proposed:true,note:"the large radius (the Roundness knob's l), as _4.1.7's Roundness table has cards and panels",
+   shared:{
+     lengths:[
+       {name:"--ts-radius-card",value:"--ts-radius-l"}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  /* call 24 G6: Shadows picks the recipe set (_4.1.7 §3.4); the halo ring and the text halo stay in every set */
+  {knob:"shadows",option:"off",proposed:true,note:"call 24 G6: no shadow of depth (a block, a pin, a popup sit flat)",
+   shared:{
+     shadows:[
+       {name:"--ts-shadow-floating",value:"none"},{name:"--ts-shadow-raised",value:"none"},{name:"--ts-shadow-overlay",value:"none"}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"shadows",option:"standard",proposed:true,note:"the three recipes (Unity: three tinted 9-slice sprites)",
+   shared:{},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"shadows",option:"strong",proposed:true,note:"the same recipes, deeper (Unity: the strong sprite set)",
+   shared:{
+     shadows:[
+       {name:"--ts-shadow-floating",value:"0 3px 12px var(--ts-elevation-1)"},{name:"--ts-shadow-raised",value:"0 6px 24px var(--ts-elevation-2)"},
+       {name:"--ts-shadow-overlay",value:"0 12px 40px var(--ts-elevation-3)"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   {knob:"motion",option:"follow",proposed:true,note:"the phone's Reduce Motion decides",
    shared:{},
@@ -329,19 +390,19 @@ D.theme={key:"default",defaultMode:"light",
    shared:{
      durations:[
        {name:"--ts-duration",value:"0.2s"},{name:"--ts-duration-fast",value:"0.2s"},{name:"--ts-duration-slow",value:"0.2s"},
-       {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"}]},
+       {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"},{name:"--ts-duration-pulse",value:"0.2s"},{name:"--ts-duration-drift",value:"0.2s"}]},
    cut:{
      durations:[
        {name:"--ts-duration",value:"0s"},{name:"--ts-duration-fast",value:"0s"},{name:"--ts-duration-slow",value:"0s"},
-       {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"}]},
+       {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"},{name:"--ts-duration-pulse",value:"0s"},{name:"--ts-duration-drift",value:"0s"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]}],
  type:{"displayFont": "fraunces_semibold", "displayWeight": 600, "bodyFont": "atkinson_next_regular", "bodyMediumFont": "atkinson_next_medium", "bodyBoldFont": "atkinson_next_bold"}};
 /* the theme's picks (EDITOR_INDEX D23): the app's default (D.app.theme, App › 1.2 Design system: what every wall shows and a new wall
    starts with; the Default Mode light: sunlight first, rule D1; follow = the phone's appearance) and the wall's declared override
    (D.wall.theme, Places › 3.1 The wall › Theme: empty until the wall sets one), resolved slot by slot (P3.5b adds the profile slots).
    Unity: the app's config and WallConfigData (guess) */
-var THEME_PICKS=["mode","look","accent","roundness","density","glass","motion"];
-D.app.theme={mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"};
+var THEME_PICKS=["mode","look","accent","roundness","density","glass","motion","edges","cards","shadows"];
+D.app.theme={mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"};
 D.wall.theme={};
 // The picks a wall shows: the app's default with the wall's own over it, one slot at a time (pure: Node-testable)
 function wallThemeOf(app,wall){var r={};THEME_PICKS.forEach(function(k){r[k]=wall&&wall[k]!==undefined?wall[k]:app[k]});return r}
@@ -354,8 +415,8 @@ var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraun
   atkinson_next_bold:{css:'"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif',file:"AtkinsonHyperlegibleNext-Bold"},
   fredoka_semibold:{css:'"Fredoka", "Fraunces", sans-serif',file:"Fredoka-SemiBold",proposed:true}};
 /* the knobs, in the order their options are laid (base -> look -> the others), and each knob's options in the Editor */
-var THEME_KNOBS=["look","accent","roundness","density","glass","motion"];
-var THEME_KINDS=["colours","lengths","numbers","durations","easings"];
+var THEME_KNOBS=["look","accent","roundness","density","glass","motion","edges","cards","shadows"];
+var THEME_KINDS=["colours","lengths","numbers","durations","easings","tints","shadows"];
 /* UI Toolkit's easing keywords as CSS curves (USS has a closed list; the Lab draws the same curve) */
 var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic":"cubic-bezier(.65,0,.35,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
 
@@ -370,7 +431,7 @@ function themeMode(){return profileNow().mode}
 // The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step. The
 // motion's class is the resolved level (services/motion.js: the knob's pick, the visitor's Reduced, the phone's), never the pick alone
 function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+" ts-text-"+r.text}
-var THEME_CLASS=/^ts-(app|theme|mode|look|accent|roundness|density|glass|motion|text)(-|$)/;
+var THEME_CLASS=/^ts-(app|theme|mode|look|accent|roundness|density|glass|motion|edges|cards|shadows|text)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
 // Swap the classes on every marked root (ThemeController.SetMode): nothing is rebuilt
@@ -378,8 +439,10 @@ function themeSwap(){document.querySelectorAll(".ts-app").forEach(themeMark)}
 
 /* ----- writing the table ----- */
 // A value as CSS: "#RRGGBB@a" -> rgba(), an easing keyword -> its curve
-function themeCss(v,kind){if(kind==="colours"){var c=themeRgba(v);return c[3]>=1?"rgb("+c[0]+", "+c[1]+", "+c[2]+")":"rgba("+c[0]+", "+c[1]+", "+c[2]+", "+c[3]+")"}
+function themeCss(v,kind){if(themeRef(v))return"var("+v+")";if(kind==="colours"){var c=themeRgba(v);return c[3]>=1?"rgb("+c[0]+", "+c[1]+", "+c[2]+")":"rgba("+c[0]+", "+c[1]+", "+c[2]+", "+c[3]+")"}
   if(kind==="easings")return THEME_EASE[v]||v;return String(v)}
+// A role's value: the token it names ("--ts-line"), or null for a value
+function themeRef(v){return typeof v==="string"&&/^--ts-[a-z0-9-]+$/.test(v)?v:null}
 // One rule of a token set ("" when the set is empty)
 function themeRule(sel,set){var out=[];THEME_KINDS.forEach(function(k){(set&&set[k]||[]).forEach(function(t){out.push(t.name+":"+themeCss(t.value,k))})});return out.length?sel+"{"+out.join(";")+"}\n":""}
 // The font rule: the four font tokens from the type's keys (the halo twins are Unity's outlined atlases; the Lab draws the same face)
@@ -404,22 +467,28 @@ function themeTextRules(root){var css="";Object.keys(TEXT_STEPS).forEach(functio
     themeOptions("look").forEach(function(o){css+=themeRule(root+".ts-look-"+o.option+".ts-text-"+t,{lengths:themeSizes(o.shared,f)})})});
   return css}
 // The type sizes of a token set times a step, rounded to a tenth of a pixel
-function themeSizes(set,f){return(set&&set.lengths||[]).filter(function(t){return/^--ts-size-/.test(t.name)}).map(function(t){return{name:t.name,value:Math.round(parseFloat(t.value)*f*10)/10+"px"}})}
+function themeSizes(set,f){return(set&&set.lengths||[]).filter(function(t){return/^--ts-size-/.test(t.name)}).map(function(t){return{name:t.name,value:themeStepped(t.value,f)}})}
+/* the 13 pt floor (_4.1.7 §2, a fixed rule): a size times a step under 1 (Text S) never goes under it. Unity: ThemeController applies it */
+var THEME_TEXT_FLOOR=13;
+// One size times the text step, rounded to a tenth of a pixel, never under the floor
+function themeStepped(v,f){return Math.max(THEME_TEXT_FLOOR,Math.round(parseFloat(v)*f*10)/10)+"px"}
 on("configChanged",function(){applyTokens();themeSwap()});
 on("profileChanged",function(){themeSwap()});
 
 /* ----- the additions for the ThemeAsset: every token, knob option and font key Unity does not hold yet, or holds with another value ----- */
-// [{kind: "token" | "option" | "font", name, light, dark, state: "approved" | "awaiting" | "deviation", note}], in the table's order
+// [{kind: "token" | "recipe" | "option" | "font", name, light, dark, state: "approved" | "awaiting" | "deviation", note, unity}], in the table's order
 function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&THEME_KINDS.reduce(function(a,k){return a||(set[k]||[]).filter(function(x){return x.name===name})[0]},null)};
   var row=function(name,l,d,extra){var st=(l&&l.awaiting)||(d&&d.awaiting)?"awaiting":(l&&l.proposed===true)||(d&&d.proposed===true)?"approved":"deviation";
     var notes=[l&&l.note,d&&typeof d.proposed==="string"?d.proposed+(d.note&&d.note!==(l&&l.note)?": "+d.note:""):d&&d!==l&&d.note].filter(Boolean);
-    out.push({kind:"token",name:name+(extra||""),light:l?String(l.value):"",dark:d?String(d.value):"",state:st,note:notes.join("; ")})};
+    out.push({kind:"token",name:name+(extra||""),light:l?String(l.value):"",dark:d?String(d.value):"",state:st,note:notes.join("; "),unity:(l&&l.unity)||(d&&d.unity)||""})};
   THEME_KINDS.forEach(function(k){(D.theme.shared[k]||[]).forEach(function(t){if(t.proposed&&!t.lab){seen[t.name]=1;row(t.name,t,t)}})});
+  /* the Lab-only recipes (call 24 G6: the shadows' geometry): never a ThemeAsset value, but Unity builds each one, so its path is listed */
+  (D.theme.shared.shadows||[]).forEach(function(t){if(t.lab&&t.unity)out.push({kind:"recipe",name:t.name+" (Lab geometry)",light:String(t.value),dark:"",state:"approved",note:t.note||"",unity:t.unity})});
   /* the card-level metrics a call changed over CardTokens.uss (decision 1, call 15 E1-E6): CardTokens changes */
   THEME_KINDS.forEach(function(k){(D.theme.card[k]||[]).forEach(function(t){if(t.proposed){seen[t.name]=1;row(t.name,t,t," (CardTokens)")}})});
   D.theme.modes.forEach(function(m){THEME_KINDS.forEach(function(k){(m.tokens[k]||[]).forEach(function(t){if(!t.proposed||seen[t.name])return;seen[t.name]=1;
     row(t.name,tok(themeModeSet(D.theme,"light"),t.name),tok(themeModeSet(D.theme,"dark"),t.name))})})});
-  D.theme.knobs.forEach(function(o){if(!o.proposed)return;out.push({kind:"option",name:o.knob+": "+o.option,light:"",dark:"",state:"approved",note:o.note||""});
+  D.theme.knobs.forEach(function(o){if(!o.proposed)return;out.push({kind:"option",name:o.knob+": "+o.option,light:"",dark:"",state:"approved",note:o.note||"",unity:"a ThemeKnobOption (its rule .ts-"+o.knob+"-"+o.option+" in Theme.default.uss)"});
     THEME_KINDS.forEach(function(k){(o.shared&&o.shared[k]||[]).forEach(function(t){if(typeof t.proposed==="string")row(t.name,t,t," ("+o.option+")")})})});
   Object.keys(THEME_FONTS).forEach(function(k){if(THEME_FONTS[k].proposed)out.push({kind:"font",name:k,light:THEME_FONTS[k].file,dark:"",state:"approved",note:"a font key the Playful look swaps the display face to"})});
   return out}
@@ -432,7 +501,9 @@ function themeResolve(mode,picks){var out={},lay=function(set){THEME_KINDS.forEa
   THEME_KNOBS.forEach(function(k){var name=k==="look"?(look&&look.option):(picks&&picks[k])||(look&&look.picks&&look.picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
     lay(o.shared);lay(themeModeSet(o,mode))});
   /* the text step last: every size times it */
-  var f=picks&&TEXT_STEPS[picks.text];if(f&&f!==1)Object.keys(out).forEach(function(n){if(/^--ts-size-/.test(n))out[n]=Math.round(parseFloat(out[n])*f*10)/10+"px"});
+  var f=picks&&TEXT_STEPS[picks.text];if(f&&f!==1)Object.keys(out).forEach(function(n){if(/^--ts-size-/.test(n))out[n]=themeStepped(out[n],f)});
+  /* a role last: the value of the token it names, as the browser resolves var() */
+  Object.keys(out).forEach(function(n){var v=out[n],k=0;while(themeRef(v)&&out[v]!==undefined&&k++<4)v=out[v];out[n]=v});
   return out}
 // The token set of `mode` in the theme or in a knob option
 function themeModeSet(o,mode){var m=(o.modes||[]).filter(function(x){return x.key===mode})[0];return m&&m.tokens}

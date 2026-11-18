@@ -136,13 +136,17 @@ const cardRule = (() => { const m = CARD_USS.match(/\.ts-card\.ts-theme-default\
 const cardAll = cx.THEME_KINDS.reduce((a, k) => a.concat((D.theme.card[k] || []).map(t => Object.assign({ kind: k }, t))), []);
 const cardOff = cardAll.filter(t => !t.proposed && cardRule[t.name] !== t.value).map(t => t.name + ' lab ' + t.value + ' unity ' + cardRule[t.name]);
 ok(`[card] the card-level metrics (${cardAll.length}) not flagged equal CardTokens.uss (the parts read Unity's own: P3.2's registry)`,
-  cardAll.length >= 29 && cardOff.length === 0 && cardAll.every(t => cardRule[t.name] !== undefined), cardOff);
+  cardAll.length >= 29 && cardOff.length === 0 && cardAll.every(t => t.proposed === true || cardRule[t.name] !== undefined), cardOff);
+// call 24 G4: the card gutter is a new CardTokens metric (20, Compact 16), proposed, not in CardTokens.uss yet
+const gut = cardAll.find(t => t.name === '--ts-card-gutter');
+ok('[card] call 24 G4: --ts-card-gutter is a proposed CardTokens metric, 20 px (16 px in Compact), not in CardTokens.uss yet', !!gut && gut.value === '20px' && gut.proposed === true && cardRule['--ts-card-gutter'] === undefined &&
+  cx.themeResolve('light', { density: 'compact' })['--ts-card-gutter'] === '16px' && cx.themeResolve('light', { density: 'compact' })['--ts-space-2'] === '4px', gut);
 // decision 1 (call 9, approved as call 15 E1-E6): W's size wins where a fixed rule asks for it; Unity's stays elsewhere
 const E = { '--ts-navbar-height': [64, '62'], '--ts-navbar-disc-raised': [48, '40'], '--ts-navbar-label': ['13px', '11px'], '--ts-grabber-width': ['36px', '40px'], '--ts-grabber-height': ['5px', '4px'],
   '--ts-hero-eyebrow-size': ['13px', '12px'], '--ts-open-eyebrow': ['13px', '12px'] };
 const eOff = Object.keys(E).filter(n => { const t = cardAll.find(x => x.name === n); return !t || t.value !== E[n][0] || cardRule[n] !== E[n][1] || t.proposed !== CALL15 });
 ok("[card] decision 1: the call-9 winners (E1-E6: nav bar 64, disc 48, labels 13, grabber 36 x 5, the two eyebrows 13) carry W's value and the call, over CardTokens.uss's",
-  eOff.length === 0 && cardAll.filter(t => t.proposed).length === Object.keys(E).length, eOff);
+  eOff.length === 0 && cardAll.filter(t => t.proposed === CALL15).length === Object.keys(E).length, eOff);
 const tt = D.theme.shared.lengths.find(t => t.name === '--ts-touch-target');
 ok('[card] --ts-touch-target moves up into the theme with CardTokens\' value (call 15 B1), flagged proposed; it is not in Theme.default.uss yet', !!tt && tt.value === cardRule['--ts-touch-target'] && tt.proposed === true && USS.indexOf('--ts-touch-target') < 0, [tt, cardRule['--ts-touch-target']]);
 
@@ -175,7 +179,7 @@ const adds = cx.themeAdditions(), awaiting = adds.filter(x => x.state === 'await
 ok('[call15] the additions list (App › Design system) names every proposed token, option and font once; the roles P3.2 found missing approved by the developer (merge plan call 22): none awaits',
   adds.length >= 45 && new Set(adds.map(x => x.name)).size === adds.length && ['--ts-touch-target', '--ts-picture-dim', '--ts-highlight', 'glass: solid', 'fredoka_semibold'].every(n => adds.some(x => x.name === n)) &&
   awaiting.length === 0 && ['--ts-button-height-s', '--ts-button-height-l', '--ts-row-height', '--ts-row-height-2', '--ts-wall-mark', '--ts-correct-fill', '--ts-wrong-fill'].every(n => adds.some(x => x.name === n && x.state === 'approved')) &&
-  adds.filter(x => / \(CardTokens\)$/.test(x.name)).length === 7 && !adds.some(x => /--ts-layer-/.test(x.name)), { n: adds.length, awaiting });
+  adds.filter(x => / \(CardTokens\)$/.test(x.name)).length === 8 && !adds.some(x => /--ts-layer-/.test(x.name)), { n: adds.length, awaiting });
 // P3.2: call 15 D2-D9 built as approved (D1 is the card's --ts-chrome-disc, D10 dropped); the sizes the registry found missing await approval
 const sh = n => (D.theme.shared.lengths || []).concat(D.theme.shared.numbers || []).find(t => t.name === n);
 const DD = { '--ts-icon-button-m': '44px', '--ts-icon-button-l': '52px', '--ts-switch-width': '52px', '--ts-switch-height': '32px', '--ts-switch-thumb': '24px', '--ts-slider-thumb': '28px', '--ts-bubble-tail': '12px' };

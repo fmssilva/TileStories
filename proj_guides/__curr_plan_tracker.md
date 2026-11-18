@@ -1,47 +1,40 @@
-# Plan tracker: Lab round P3.3a · the card's chrome onto the components (COMPONENT_MAP §5 P3.3, the chrome half)
+# Plan tracker: Lab round P3.3b1 · the global styles (call 24, G1-G12) and the blocks onto them
 
 Brief: `__AI_worker.md` "And now". Lab: `_4.2_TileStories_Lab/lab_src`. No git writes. No FULL run; close on the self-test over every
 walk (bad=0), `run_tests.js --core`, every edited non-core test alone. Power: on mains (Win32_Battery status 2) at the start.
-Ratchet before: 622 colours / 186 sizes under 13 / 274 durations / 74 curves. HEAD captures: scratchpad `p33a/before_*.png`.
+Ratchet before: 589 colours / 176 sizes under 13 / 263 durations / 70 curves. Before captures (tree = `cea2c2d`): scratchpad
+`p33b1/before_*.png` (`p33b1/shots.js`).
 
 ## Decisions (autonomous)
-- **Card-only parts are registry components with no app options:** their variants are declared properties the card sets from its own
-  data (`D.card.ctl.*`, `D.card.secCfg`, Unity's CardConfigData), so the data and its rows stay at 4.1 / 4.2 / 4.6 (one switch);
-  1.2 › Components shows their section with a reference row to their 4.6 foldout (`home`). New family `components/card.js`
-  ("Card parts"): navBar, locatePin, openRow, sectionOpener, blockFrame, pageFoot, nextUp. Shared parts reuse sheet, topBar,
-  iconButton, button, chip, chipRow, list, state, message.
-- **The sheet:** `ts-sheet` split into the surface (base) + `--sized` (the kit's fixed stops) + `--placed` (a sheet its host places by
-  the stop rule: the card's `#scr`); the grabber `ts-sheet__grab` (`--placed`, `--over-media` over the hero); the peek row is the
-  sheet's head part. The ids `#scr`, `#grab`, `#navbar` stay (the host's handles); the B classes go (no aliases).
-- **Next card peek (4.1):** B's peek line, rebuilt: at Peek a suggestion chip naming the next point in the wall's order (`poiList`),
-  a tap opens that point's card; its foldout `s1peek` with its row, Aa and demo. The hard-coded "Lisbon Cathedral" goes. Unity's
-  `peek_next_card` is the strips' slice (Card layout › Swipe strips): said in the help; an index clarification proposed.
-- **I6:** one foot band owned by the card (`ts-sheet__foot`, the sheet's foot part): from just above the highest floating part (✦,
-  Azu, Locate pin, sticky action) down under the bar, solid; the scroll's foot room grows by it. `gbBand` moves out of the guide.
-- **I7:** the demo tile is LAB: drawn only while the Editor shows it (Preview & Test's switch), never in the visitor's view.
-- **I14:** back and pager chevrons = icon button S (36 disc) in the 48 target; page chips = chip (32 visual, 48 target).
+- **Roles as references in the table:** a token whose value names another (`"--ts-line"`) is written `var(--ts-line)` (USS supports
+  `var()`): `--ts-control-edge` (Clear = `--ts-line`, Quiet = `--ts-hair`), `--ts-radius-card` (Medium = `--ts-radius-m`, Large =
+  `--ts-radius-l`). Three new knobs on the theme's own mechanism (`edges`, `cards`, `shadows`), app default + wall override (D23) like
+  roundness and density.
+- **Shadows:** kind `shadows`, Lab-only geometry (`lab: true`), recipes floating / raised / overlay on `--ts-elevation-1/2/3`, a halo ring
+  (accent, on-scrim) and a text halo (one shadow: Unity draws one); knob Off / Standard / Strong. Additions list them with their Unity
+  path (tinted 9-slice sprites) as `recipe` rows.
+- **Tints:** numbers `--ts-tint-faint 7 / -wash 14 / -ring 30`, used as `color-mix(in srgb, var(--fam|--ts-accent) calc(var(--ts-tint-*) * 1%), transparent)`; Unity `FamilyTint(family, step)`.
+- **Type:** `--ts-size-stat` 34, `--ts-size-ornament` 64 (Playful x1.0625: 36, 68); the type component gains Stat, Ornament and Label caps;
+  the text floor (13) is applied when the step is precomputed (Text S cannot go under 13).
+- **Media frame:** new family module `components/media.js` + `media.css` (1.2 › Components; Unity `MediaFrame`): options Dim, Shape,
+  Bleed; props shape / bleed / fill / caption; HTML only from `compHtml("media", …)`; the dim is one overlay child (`ts-media__dim`).
+- **Gutter:** `--ts-card-gutter` in `D.theme.card` (a CardTokens metric, proposed), Compact 16 in the density knob; its Editor row is a
+  read-only row in 1.2 under Density (the only knob that changes it); no 4.1 row (4.1 owns the card's picks, not the theme's metrics).
+- **Demo cards Lab-only:** `/* LAB ONLY { */ … /* } LAB ONLY */` regions the ratchet skips; the swatches' colours a `/* DATA { */` region.
 
 ## Steps
-1. [x] Components: sheet split (+ head part, foot part, grabber placed / over-media), topBar props (lead, trail, surface, crumb),
-   new `components/card.js` + `card.css` (navBar, locatePin, openRow, sectionOpener, blockFrame, pageFoot, nextUp), each with kit()
-   and Playful frame; `COMP_FAMILIES`; build 0.
-2. [x] Sheet, grabber, peek row, Next card peek on the components (`phone/sheet.js`, `phone/grabber.js`, `card/peek.js`,
-   `card/controls.js`); old CSS out (`phone/sheet.css`, `phone/grabber.css`, `card/controls.css`, `card/hero.css`).
-3. [x] Top band, page top bar, close and settings, back (I14) on topBar / iconButton (`card/chrome.js`, `card/chrome-pinned.js`,
-   `card/sections.js`, `phone/shell.js`); old CSS out.
-4. [x] Nav bar on navBar (inline styles to the stylesheet) (`card/sections.js`, `card/controls.js`); old CSS out.
-5. [x] Sticky action (button), Locate pin (locatePin), Open Row (openRow) (`card/chrome.js`, `card/sections.js`, `card/locate.js`,
-   `card/blocks.js`).
-6. [x] Section opener, block frame, page foot, page chrome (page chips, pager, tabs, accordion head), Up next.
-7. [~] Contents (sheet + chipRow + list): done. The card's states and cues: moved to P3.3b (session budget; COMPONENT_MAP §5's P3.3b row names the mapping).
-8. [x] I6 foot band; I7 dev-only demo tile.
-9. [x] Editor: 4.6 foldouts (Page chrome, Page foot, Section opener, Block frame new; each part: rows, declared properties, Aa,
-   demo); 4.1 Next card peek; 4.2 opener and Next up; 1.2 reference rows; `tree.js` TODO lines removed.
-10. [x] LOOK: four looks × Half, Full, story page, block page beside HEAD (scratchpad `p33a/cmp_*.png`); click counts (1 each
-    from a fresh Detail Card tab).
-11. [x] Tests: `tests/test10z.js` [chrome] [rows] [targets] [clear] [dev-only], MUTATE=1 each red; update the tests that read the
-    old selectors (test8f, 8g, 9h, 9k, 9n, 9x, 10a, 10b, 10d, 10e, 10h, 10j, 10s, 10v, 10w as needed).
-12. [x] Self-test every walk (`ok=2010 behaviour=2205 bad=0`), `--core` (its reds fixed and rerun alone), edited non-core files
-    alone; ratchet `--lower` (622/186/274/74 -> 589/176/263/70); docs. test10a's two [focus] "nothing darker" checks: the region
-    above the told block starts below the hero's photo (the tile now off, the tour's scroll leaves the photo's foot in view; the
-    Lab's preview bar covered it in the "before" picture only); 28 / 0, MUTATE red. test10x 40 / 0, test10y 37 / 0.
+1. [x] theme.js tokens, knobs, refs, floor, additions; profile.js picks; app-tab rows; motion reduced/cut lists; wall rows
+2. [x] components: media (new) + build.py; panel's In a card; chips/segmented/choice edge; type roles; badge/choice use for G11
+3. [x] blocks CSS onto tokens: blocks.css, card-base.css, elements.css, hero.css, controls.css (overrides gone), base.css elements/demos
+4. [x] blocks JS: pictures through the Media frame (blocks.js, elements.js, pages.js), inline literals, Sources badges, KC marks
+5. [x] the seven dense widgets (Status scale, viewer counter -> Progress dots, Hold label, chips)
+6. [x] ratchet: regex fixes, Lab-only and data regions, `--lower`; lint ratchet lowered
+7. [x] captures after, judged beside before; knob captures
+8. [x] tests: new `tests/test11a.js` (7 checks + MUTATE); pinned values updated (test10g, test10w, test10v, ...)
+9. [x] self-test (every walk) bad=0; `run_tests.js --core`; edited non-core files alone
+10. [x] docs: THEME_MAP, COMPONENT_MAP, PROTOTYPE_STRUCTURE, DESIGN_REVIEW, STATE_MAP, README, merge plan tracker
+
+## State
+- Ratchet after: 488 / 135 / 217 / 66 (lowered); lint 428 -> 399 items (lowered).
+- `tests/test11a` ALL PASS (52 s), MUTATE=1: 8 red (every mutated section). test10g, test10v, test10w updated and green.
+- Self-test every walk ok=2022 behaviour=2205 bad=0 (8.2 min); card and app walks again on the final build bad=0. CORE 35 files: 2 red (test10j capfade, test10y round regex), both fixed in the tests and green alone; test11a, test9n green alone on the final build.
