@@ -38,7 +38,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const roots = new Set(); Object.keys(css).forEach(f => (css[f].match(/\.ts-[a-z0-9]+(?=[\s.:,{>+~\[)_-]|--)/g) || []).forEach(c => roots.add(c.slice(1).replace(/(__|--).*$/, ''))));
   const KNOWN = ['ts-kit', 'ts-icon', 'ts-look', 'ts-mode', 'ts-motion', 'ts-app'];
   const stray = [...roots].filter(c => !clsOf.includes(c) && !KNOWN.some(k => c === k || c.indexOf(k + '-') === 0));
-  ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 20 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });
+  ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 27 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });
 
   // ---------- [reach] [follows] ----------
   const tokens = () => R(`(function(){var v=themeResolve(themeMode(),Object.assign({},themePicks(),{text:profileNow().text})),c={},l={};Object.keys(v).forEach(function(n){var x=String(v[n]);if(themeRgba(x))c[themeCss(x,"colours").replace(/\\s+/g,"")]=n;else if(/^-?[0-9.]+(px|%)$/.test(x))l[x]=n});return JSON.stringify({c:c,l:l})})()`).then(JSON.parse);
@@ -82,6 +82,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
     if (f === 'frames.css') s = s.replace(/\.ts-look-playful\{\s*--kb-[\s\S]*?\}/, '');   // the sprites' slice metadata (Unity: their import settings)
     if (f === 'kit.css') s = s.replace(/height:320px/, '');                                // LAB: the kit's frame
     s = s.replace(/var\(--ts-app-glass-blur\) \* 1px/g, '');                            // the blur token is a number (Unity: the shader's radius)
+    s = s.replace(/var\(--ts-navbar-(height|disc-raised)\) \* 1px/g, '');               // CardTokens.uss's unitless nav bar numbers (NavBarView reads them in C#)
     (s.match(/#[0-9a-fA-F]{3,8}\b|\brgba?\(|\b\d*\.?\d+(px|ms|s|pt|em|rem|vh|vw)\b/g) || []).forEach(m => lit.push(f + ': ' + m));
   });
   ok('[static] components/*.css hold no literal colour, size or duration: only var(--ts-*), 0 and unitless factors (frames.css\'s sprite metadata and the kit\'s LAB frame named)', lit.length === 0, lit.slice(0, 8));

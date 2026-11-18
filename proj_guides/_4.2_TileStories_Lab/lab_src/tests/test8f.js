@@ -15,7 +15,7 @@ const url = labUrl('#probe');
   // 0. the first card opened at Half nudges once; the next one does not; never with Reduce Motion
   const nudge = async () => {
     await R('ui.view="card";ui.stop="closed";D.card.cardCfg.openAt="half";renderPhone(false)'); await p.waitForTimeout(500);
-    await R('window.__n=0;var t0=performance.now();(function f(){var m=new DOMMatrix(getComputedStyle(scr).transform);window.__n=Math.min(window.__n,m.m42);if(performance.now()-t0<1500)requestAnimationFrame(f)})();ph.querySelector("[data-marker]").click()');
+    await R('window.__n=0;var t0=performance.now();(function f(){var tr=(getComputedStyle(scr).translate||"").split(" ");window.__n=Math.min(window.__n,parseFloat(tr[1])||0);if(performance.now()-t0<1500)requestAnimationFrame(f)})();ph.querySelector("[data-marker]").click()');
     await p.waitForTimeout(1600); return p.evaluate(() => window.__n);
   };
   const n1 = await nudge(), n2 = await nudge();
@@ -28,7 +28,7 @@ const url = labUrl('#probe');
   ok('a tap leaves no focus ring on the grabber', await R('document.activeElement!==document.getElementById("grab")'));
 
   // 0c. the Locate Button rests at the foot; the Navigation Bar lifts it
-  const pin = () => R('var lp=ph.querySelector(".locpin"),nb=document.getElementById("navbar"),pr=ph.getBoundingClientRect(),k=fit.getBoundingClientRect().height/devH();[Math.round((pr.bottom-lp.getBoundingClientRect().bottom)/k),getComputedStyle(nb).display!=="none",Math.round(lp.getBoundingClientRect().bottom-nb.getBoundingClientRect().top)]');
+  const pin = () => R('var lp=ph.querySelector(".ts-locate"),nb=document.getElementById("navbar"),pr=ph.getBoundingClientRect(),k=fit.getBoundingClientRect().height/devH();[Math.round((pr.bottom-lp.getBoundingClientRect().bottom)/k),getComputedStyle(nb).display!=="none",Math.round(lp.getBoundingClientRect().bottom-nb.getBoundingClientRect().top)]');
   await R('ui.view="card";ui.stop="half";D.card.ctl.sticky="off";renderPhone(false);scr.scrollTop=0'); await p.waitForTimeout(500);
   const pa = await pin();
   ok('no bar shown: the pin sits at the foot (22 px)', !pa[1] && pa[0] >= 18 && pa[0] <= 26, pa);
@@ -40,10 +40,10 @@ const url = labUrl('#probe');
   ok('the bar goes: the pin settles back to the foot', !pc[1] && pc[0] >= 18 && pc[0] <= 26, pc);
 
   // 0d. the label: Once a visit = 4 s or a scroll, then folded for the visit; Every card = until a scroll, again on each card
-  const folded = () => R('var l=ph.querySelector(".locpin .loclab");l?l.classList.contains("fold"):"none"');
+  const folded = () => R('var l=ph.querySelector(".ts-locate__label");l?l.classList.contains("ts-locate__label--fold"):"none"');
   const openFromWall = async () => { await R('ui.view="card";ui.stop="closed";renderPhone(false)'); await p.waitForTimeout(300); await R('ph.querySelector("[data-marker]").click()'); await p.waitForTimeout(500); };
-  const seen = () => R('var l=ph.querySelector(".locpin .loclab");l&&l.style.visibility!=="hidden"&&!l.classList.contains("fold")');
-  const inkHit = () => R('var a=ph.querySelector(".locpin .loclab").getBoundingClientRect();Array.prototype.some.call(scr.querySelectorAll(".hero .w small,.hero .w h2,.hero .w p,.hero .w button"),function(el){var c;if(el.tagName==="BUTTON")c=el.getBoundingClientRect();else{var rg=document.createRange();rg.selectNodeContents(el);c=rg.getBoundingClientRect()}return c.width&&!(a.right<c.left||a.left>c.right||a.bottom<c.top||a.top>c.bottom)})');
+  const seen = () => R('var l=ph.querySelector(".ts-locate__label");l&&l.style.visibility!=="hidden"&&!l.classList.contains("ts-locate__label--fold")');
+  const inkHit = () => R('var a=ph.querySelector(".ts-locate__label").getBoundingClientRect();Array.prototype.some.call(scr.querySelectorAll(".hero .w small,.hero .w h2,.hero .w p,.hero .w button"),function(el){var c;if(el.tagName==="BUTTON")c=el.getBoundingClientRect();else{var rg=document.createRange();rg.selectNodeContents(el);c=rg.getBoundingClientRect()}return c.width&&!(a.right<c.left||a.left>c.right||a.bottom<c.top||a.top>c.bottom)})');
   await R('D.card.ctl.locate.label="visit";ui.locSeen=false;ui.locFolded=false;ui.locShown=0');
   // round 19 (the developer: "keep it as it is"): the hero's words rose one row, so at Half the label has room and shows at once
   await openFromWall(); await p.waitForTimeout(600);
@@ -58,20 +58,20 @@ const url = labUrl('#probe');
   const e1 = await folded(); await openFromWall(); const e2 = await folded(); const e3 = await R('ui.locShown');
   ok('Every card: folded after 4 s seen, open again (time reset) on the next card', e1 === true && e2 === false && e3 === 0, [e1, e2, e3]);
   await openFromWall(); await R('scr.scrollTop=260'); await p.waitForTimeout(300);
-  const pl = await box('.locpin > span:last-child'); await p.mouse.click(pl.x + pl.width / 2, pl.y + pl.height / 2); await p.waitForTimeout(300);
+  const pl = await box('.ts-locate__pin'); await p.mouse.click(pl.x + pl.width / 2, pl.y + pl.height / 2); await p.waitForTimeout(300);
   ok('a tap on the pin counts as read', await R('ui.locFolded') === true);
   await R('D.card.ctl.locate.label="visit";D.card.ctl.sticky="auto"');
 
   // 1. close and settings stay at the sheet's top while the content scrolls
   for (const st of ['half', 'full']) {
     await open(st, 0);
-    const a = await R('[scr.querySelector(".chrome i").getBoundingClientRect().top-scr.getBoundingClientRect().top]');
+    const a = await R('[scr.querySelector(":scope > .ts-topbar--over-media .ts-ibtn").getBoundingClientRect().top-scr.getBoundingClientRect().top]');
     await R('scr.scrollTop=200'); await p.waitForTimeout(300);
-    const c = await R('[scr.querySelector(".chrome i").getBoundingClientRect().top-scr.getBoundingClientRect().top, getComputedStyle(scr.querySelector(".chrome")).visibility, scr.scrollTop]');
+    const c = await R('[scr.querySelector(":scope > .ts-topbar--over-media .ts-ibtn").getBoundingClientRect().top-scr.getBoundingClientRect().top, getComputedStyle(scr.querySelector(":scope > .ts-topbar--over-media")).visibility, scr.scrollTop]');
     ok(`close/settings pinned at ${st} (scrolled 200, under the top band's start)`, Math.abs(a[0] - c[0]) < 1 && c[1] === 'visible' && c[2] === 200, { before: a[0], after: c[0], vis: c[1], scrollTop: c[2] });
   }
   await R('scr.scrollTop=900'); await p.waitForTimeout(300);
-  ok('top band shows: the pinned pair hides (no double)', await R('[ph.querySelector(".topband").style.display!=="none", getComputedStyle(scr.querySelector(".chrome")).visibility].join()') === 'true,hidden');
+  ok('top band shows: the pinned pair hides (no double)', await R('[document.getElementById("topband").style.display!=="none", getComputedStyle(scr.querySelector(":scope > .ts-topbar--over-media")).visibility].join()') === 'true,hidden');
 
   // 2. the hero keeps one action
   await open('full', 0);
@@ -97,7 +97,7 @@ const url = labUrl('#probe');
   const h = await box('.scr .hero'); await p.mouse.click(h.x + h.width * 0.75, h.y + 60); await p.waitForTimeout(500);
   ok('tap the half card picture: half -> full', await stop() === 'full');
   await open('peek', 0);
-  const pr = await box('.peekrow'); await p.mouse.click(pr.x + pr.width / 2, pr.y + 20); await p.waitForTimeout(500);
+  const pr = await box('.ts-sheet__head--peek'); await p.mouse.click(pr.x + pr.width / 2, pr.y + 20); await p.waitForTimeout(500);
   ok('tap the peek row: peek -> half', await stop() === 'half');
   await open('full', 0);
   const hf = await box('.scr .hero'); await p.mouse.click(hf.x + hf.width * 0.75, hf.y + 120); await p.waitForTimeout(400);
@@ -106,17 +106,17 @@ const url = labUrl('#probe');
   // 4. the demo card closes back to where it came from; its settings open
   await open('full', 0);
   await R('ui.view="democard";renderPhone(false)'); await p.waitForTimeout(600);
-  let x = await box('.scr .chrome i:first-child'); await p.mouse.click(x.x + 17, x.y + 17); await p.waitForTimeout(500);
+  let x = await box('.scr [data-act="cardclose"]'); await p.mouse.click(x.x + 17, x.y + 17); await p.waitForTimeout(500);
   ok('demo card X -> back to the card at full', (await view()) === 'card' && (await stop()) === 'full');
   await open('closed', 0);
   await R('ui.view="democard";renderPhone(false)'); await p.waitForTimeout(600);
-  x = await box('.scr .chrome i:last-child'); await p.mouse.click(x.x + 17, x.y + 17); await p.waitForTimeout(400);
+  x = await box('.scr [data-act="cardsettings"]'); await p.mouse.click(x.x + 17, x.y + 17); await p.waitForTimeout(400);
   ok('demo card settings open the panel', await R('!!ph.querySelector(".vset")'));
   await p.locator('[data-vset-close]').click(); await p.waitForTimeout(300);
-  x = await box('.scr .chrome i:first-child'); await p.mouse.click(x.x + 17, x.y + 17); await p.waitForTimeout(500);
+  x = await box('.scr [data-act="cardclose"]'); await p.mouse.click(x.x + 17, x.y + 17); await p.waitForTimeout(500);
   ok('demo card X (opened from the wall) -> the wall', (await view()) === 'card' && (await stop()) === 'closed');
   await open('full', 900);
-  const tx = await box('.topband i:first-child'); await p.mouse.click(tx.x + 10, tx.y + 10); await p.waitForTimeout(400);
+  const tx = await box('#topband [data-act="cardclose"]'); await p.mouse.click(tx.x + 10, tx.y + 10); await p.waitForTimeout(400);
   ok('top band X closes the card', await stop() === 'closed');
 
   // 5. a change redraws in place: scroll, hero and what is shown stay

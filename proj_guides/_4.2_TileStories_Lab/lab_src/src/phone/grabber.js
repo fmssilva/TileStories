@@ -11,9 +11,9 @@ function initGrab(gb){gb.setAttribute("role","button");gb.tabIndex=0;
   gb.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();stepStop()}})};
 /* the Grabber nudge's look (a cue: Guide › Guidance › App › The card, which decides when): the card opened at Half rises 8 px and
    settles, so the visitor sees it moves; it plays 1.15 s. Unity: a translate tween on the sheet and the grabber (USS translate, 0.45 s delay) */
-function cueNudge(){var gb=document.getElementById("grab"),k=[{transform:"none"},{transform:"translateY(-8px)",offset:.4},{transform:"none"}],o={duration:700,delay:450,easing:"ease-in-out"};
+function cueNudge(){var gb=document.getElementById("grab"),up=-parseFloat(getComputedStyle(ph).getPropertyValue("--ts-space-2"))||0,k=[{translate:"0 0"},{translate:"0 "+up+"px",offset:.4},{translate:"0 0"}],o={duration:motionMs("slower")*1.4,delay:motionMs("slow")*1.25,easing:motionEase("inout")};
   scr.animate(k,o);if(gb)gb.animate(k,o);return 1150}
 /* the half card's picture and the peek row open the card one stop too */
 ph.addEventListener("click",function(e){if(ui.view!=="card")return;var t=e.target;
-  if(ui.stop==="peek"&&t.closest(".peekrow")){e.stopPropagation();stepStop();return}
+  if(ui.stop==="peek"&&t.closest(".ts-sheet__head--peek")){e.stopPropagation();stepStop();return}
   if(ui.stop==="half"&&t.closest(".hero")&&!t.closest("button,a,[data-go],[data-locate],[role=button]")){e.stopPropagation();stepStop()}},true);

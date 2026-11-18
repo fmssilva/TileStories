@@ -109,7 +109,7 @@ function teaser(on){var h=scr.querySelector(".hero");if(!h)return;h.classList.to
   var imgs=heroPics();if(on&&motionOf("ambient loop")==="play"&&imgs.length>1){var i=0;G.tz=setInterval(function(){if(!G.on||G.paused)return;i=(i+1)%imgs.length;if(i)h.style.backgroundImage="url("+imgs[i]+")";else heroPaint(h)},2600)}else if(!on)heroPaint(h)}
 function renderGuide(text){var typing=document.activeElement&&document.activeElement.id==="gq"?{v:document.activeElement.value,at:document.activeElement.selectionStart}:null;["gbar","gcap","mascot","gask","gresume"].forEach(function(c){var o=ph.querySelector("."+c);if(o)o.remove()});var pt=document.getElementById("ptool");if(pt)pt.style.display=G.on?"none":"";
   if(!G.on){var nb0=document.getElementById("navbar");if(nb0&&ui.view==="card")nb0.style.display=D.card.ctl.bar.on&&ui.stop!=="peek"&&ui.stop!=="closed"?"":"none"}else{
-  var nb=document.getElementById("navbar");if(nb)nb.style.display="none";var lp=ph.querySelector(".locpin");if(lp)lp.remove();
+  var nb=document.getElementById("navbar");if(nb)nb.style.display="none";var lp=ph.querySelector(".ts-locate");if(lp)lp.remove();
   var st=D.tour.guideSteps[G.i],t=text!=null?text:stepText(st);
   if(guideSetting("captions")){var cap=document.createElement("div");cap.className="gcap";cap.innerHTML=t.split(/(\s+)/).map(function(w){return/^\s+$/.test(w)?w:'<span class="gw">'+esc(w)+'</span>'}).join("")+(G.waiting?'<em>'+(TXH("guide_your_turn"))+'</em>':"");ph.appendChild(cap)}
   var bar=document.createElement("div");bar.className="gbar";
@@ -129,7 +129,7 @@ function renderGuide(text){var typing=document.activeElement&&document.activeEle
 /* ----- hooks into the card: hero button, Guide block, gestures, take-over ----- */
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   if(D.guide.heroButton){var w=d.querySelector(".hero .w");if(w)w.insertAdjacentHTML("beforeend",'<button type="button" class="gstart" data-g="start">&#9654; '+TXH("guide_start")+' · '+esc(tourLength(tourMinutes()))+'</button>')}
-  if(D.guide.block){var ab=d.querySelector('[data-ref="sec:about"] .ey');if(ab)ab.insertAdjacentHTML("afterend",'<div class="item" data-ref="b:b_guide"><button type="button" class="gblock" data-g="start"><span class="gm">'+(guideSetting("mascot")?mascotStill():sicon("play",48))+'</span><span><b>'+esc(nameIn(TXT("guide_block_title"),"{0}",L(D.poi.hero.title)))+'</b><small>'+esc(fmt(TXT("guide_block_line"),tourLength(tourMinutes())))+'</small></span></button></div>')}
+  if(D.guide.block){var ab=d.querySelector('[data-ref="sec:about"] .ts-opener');if(ab)ab.insertAdjacentHTML("afterend",'<div class="item" data-ref="b:b_guide"><button type="button" class="gblock" data-g="start"><span class="gm">'+(guideSetting("mascot")?mascotStill():sicon("play",48))+'</span><span><b>'+esc(nameIn(TXT("guide_block_title"),"{0}",L(D.poi.hero.title)))+'</b><small>'+esc(fmt(TXT("guide_block_line"),tourLength(tourMinutes())))+'</small></span></button></div>')}
   return d.innerHTML});
 ph.addEventListener("click",function(e){var t=e.target,g=t.closest("[data-g]");
   if(t.closest("[data-flip]"))gesture("flip");if(t.closest(".kq button"))gesture("answer");

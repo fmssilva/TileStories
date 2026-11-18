@@ -24,10 +24,10 @@
   "small_type": 2
  },
  "card/blocks.css": {
-  "colours": 37,
+  "colours": 36,
   "curves": 0,
   "durations": 3,
-  "small_type": 26
+  "small_type": 25
  },
  "card/blocks.js": {
   "colours": 1,
@@ -36,19 +36,19 @@
   "small_type": 0
  },
  "card/card-base.css": {
-  "colours": 43,
+  "colours": 42,
   "curves": 1,
-  "durations": 15,
-  "small_type": 15
+  "durations": 14,
+  "small_type": 14
  },
  "card/controls.css": {
-  "colours": 4,
-  "curves": 1,
-  "durations": 2,
-  "small_type": 7
+  "colours": 3,
+  "curves": 0,
+  "durations": 0,
+  "small_type": 2
  },
  "card/controls.js": {
-  "colours": 1,
+  "colours": 0,
   "curves": 0,
   "durations": 1,
   "small_type": 0
@@ -102,10 +102,10 @@
   "small_type": 0
  },
  "card/sections.js": {
-  "colours": 20,
+  "colours": 0,
   "curves": 0,
   "durations": 2,
-  "small_type": 1
+  "small_type": 0
  },
  "card/states.css": {
   "colours": 21,
@@ -126,9 +126,9 @@
   "small_type": 0
  },
  "core/base.css": {
-  "colours": 162,
+  "colours": 159,
   "curves": 2,
-  "durations": 15,
+  "durations": 14,
   "small_type": 33
  },
  "core/content.js": {
@@ -335,29 +335,11 @@
   "durations": 0,
   "small_type": 1
  },
- "phone/grabber.css": {
-  "colours": 1,
-  "curves": 1,
-  "durations": 5,
-  "small_type": 0
- },
- "phone/grabber.js": {
-  "colours": 0,
-  "curves": 1,
-  "durations": 1,
-  "small_type": 0
- },
  "phone/sheet.css": {
-  "colours": 18,
+  "colours": 13,
   "curves": 0,
   "durations": 3,
-  "small_type": 5
- },
- "phone/sheet.js": {
-  "colours": 0,
-  "curves": 1,
-  "durations": 1,
-  "small_type": 0
+  "small_type": 3
  },
  "phone/shell.js": {
   "colours": 0,

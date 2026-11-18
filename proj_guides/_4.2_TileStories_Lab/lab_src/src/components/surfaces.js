@@ -12,7 +12,7 @@ var KIT_SURF={relig:T("Religious · lost in 1755","Religioso · perdido em 1755"
   para:T("The walls were lined with azulejos from Seville.","As paredes eram forradas de azulejos de Sevilha."),term:T("Azulejo: a painted, glazed tile.","Azulejo: um ladrilho pintado e vidrado."),
   sheetT:T("The Ribeira Palace","O Paço da Ribeira"),sheetL:T("Tap the grabber: Peek, Half, Full","Toque na pega: Espreitar, Metade, Total"),stories:T("Stories","Histórias"),
   palace:T("The Ribeira Palace","O Paço da Ribeira"),crumb:T("Stories","Histórias"),showD:T("Show a dialog","Mostrar um diálogo"),dT:T("Stop the tour?","Parar a visita?"),
-  dL:T("You can start again from this stop later.","Pode recomeçar desta paragem mais tarde."),stop:T("Stop","Parar"),keep:T("Keep going","Continuar"),close:T("Close","Fechar"),back:T("Back","Voltar")};
+  dL:T("You can start again from this stop later.","Pode recomeçar desta paragem mais tarde."),stop:T("Stop","Parar"),keep:T("Keep going","Continuar"),close:T("Close","Fechar"),back:T("Back","Voltar"),settings:T("Settings","Definições")};
 
 /* ----- Panel ----- */
 componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"PanelView (new): glass is the dense tint until the camera-blur shader exists (_4.1.7 §3.2)",
@@ -34,27 +34,37 @@ var SHEET_STOPS=["peek","half","full"];
 componentDef("sheet",{name:"Sheet and grabber",family:"surfaces",cls:"ts-sheet",unity:"SheetView (host-free, in Components/; PoiCardSheetView uses it); SheetStopRule's stops",
   options:[{key:"grabber",label:"Grabber",values:["on","off"],labels:["On","Off"],def:"on",help:"The handle on the sheet's top (36 x 5 pt in a 48 pt target, call 15 E4); a tap moves it one stop. Off: the sheet moves by its own controls."},
     {key:"opensAt",label:"Opens at",values:["peek","half","full"],labels:["Peek","Half","Full"],def:"half",help:"The stop a sheet opens at: Peek (its title row), Half, Full (the scrim behind it)."}],
-  props:[["stop","peek / half / full"],["content","its title, its rows"]],
-  // p: {stop, title, line, body (html), kit}
-  html:function(p){var st=p.stop||compOpt("sheet","opensAt"),grab=compOpt("sheet","grabber")==="on";
-    return(st==="full"?'<span class="ts-sheet__dim"></span>':"")+'<div class="'+compCls("sheet",[st])+'">'+(grab?'<button type="button" class="ts-sheet__grab" aria-label="'+esc(st)+'"'+(p.kit?' data-kit="sheet:next"':"")+'><i></i></button>':"")+
-      '<div class="ts-sheet__head"><div><b>'+esc(p.title)+'</b><small>'+esc(p.line||"")+'</small></div>'+compHtml("iconButton",{icon:"close",size:"s",aria:L(KIT_SURF.close),kit:p.kit?"sheetx":""})+'</div><div class="ts-sheet__body">'+(p.body||"")+'</div></div>'},
+  props:[["stop","peek / half / full"],["placed","sized by its stops (a panel's sheet) or placed by its host's stop rule (the card: SheetStopRule's top)"],["content","its title row (the head: the card's peek row), its rows"],
+    ["grabber","over-media: over a picture at the sheet's top"],["foot","the band at its foot that holds what floats over it (a bar, a pin, the guide's button), so nothing floats over its words"]],
+  // p: {stop, title, line, body (html), kit} | {part:"head", title, line, peek} | {part:"grab", over} (the grabber's inside: its bar)
+  html:function(p){if(p.part==="head")return'<div class="ts-sheet__head'+(p.peek?" ts-sheet__head--peek":"")+'"><div><b>'+esc(p.title)+'</b><small>'+esc(p.line||"")+'</small></div>'+(p.trail||"")+'</div>';
+    if(p.part==="grab")return'<i></i>';
+    var st=p.stop||compOpt("sheet","opensAt"),grab=compOpt("sheet","grabber")==="on";
+    return(st==="full"?'<span class="ts-sheet__dim"></span>':"")+'<div class="'+compCls("sheet",["sized",st])+'">'+(grab?'<button type="button" class="ts-sheet__grab" aria-label="'+esc(st)+'"'+(p.kit?' data-kit="sheet:next"':"")+'><i></i></button>':"")+
+      compHtml("sheet",{part:"head",title:p.title,line:p.line,trail:compHtml("iconButton",{icon:"close",size:"s",aria:L(KIT_SURF.close),kit:p.kit?"sheetx":""})})+'<div class="ts-sheet__body">'+(p.body||"")+'</div></div>'},
   kit:function(){var st=ui.kit.sheet||compOpt("sheet","opensAt");
     return kitRow("Tap the grabber",'<div class="ts-kit__screen" style="background-image:url('+IMG.hero+')">'+compHtml("sheet",{stop:st,title:L(KIT_SURF.sheetT),line:L(KIT_SURF.sheetL),kit:1,
       body:compHtml("list",{rows:[{lead:{icon:"book"},title:L(KIT_SURF.stories),trail:{chev:1}},{lead:{icon:"tour"},title:L(KIT_LIST.tours),trail:{chev:1}}]})})+'</div>',"col")},
   act:function(arg){ui.kit.sheet=SHEET_STOPS[(SHEET_STOPS.indexOf(ui.kit.sheet||compOpt("sheet","opensAt"))+1)%3];return["sheet"]}});
+/* a sheet placed by its host (the card: #scr, its top set by the stop rule): the component's classes on the host's element, one per stop */
+function sheetPlace(el,on,stop){["ts-sheet","ts-sheet--placed","ts-sheet--closed"].concat(SHEET_STOPS.map(function(s){return"ts-sheet--"+s})).forEach(function(c){el.classList.remove(c)});
+  if(on)el.classList.add("ts-sheet","ts-sheet--placed","ts-sheet--"+stop)}
 
 /* ----- Top bar ----- */
 componentDef("topBar",{name:"Top bar",family:"surfaces",cls:"ts-topbar",unity:"PageTopBar (ts-page-bar*) with the band's surface (.poi-card__chrome-band, FadePainter)",
   options:[{key:"title",label:"Title",values:["large","inline"],labels:["Large, then compact","Compact, centred"],def:"large",help:"Large: the page's title under the bar in the display face. Compact: the title in the bar, centred."},
     {key:"surface",label:"Surface",values:["fade","glass"],labels:["Fade","Glass band"],def:"fade",help:"What the bar sits on: a fade into the page (Unity's top fade) or the glass band (the card's top band)."}],
-  props:[["back","a back button"],["title","its words"],["crumb","the pages above it (breadcrumb)"],["close","a close button"]],
-  // p: {title, crumb}
-  html:function(p){var large=compOpt("topBar","title")==="large";
-    return'<div class="'+compCls("topBar")+'"><div class="ts-topbar__bar">'+compHtml("iconButton",{icon:"back",size:"s",aria:L(KIT_SURF.back)})+
-      '<span class="ts-topbar__mid">'+(large?(p.crumb?'<small>'+esc(p.crumb)+'</small>':""):'<b>'+esc(p.title)+'</b>')+'</span>'+compHtml("iconButton",{icon:"close",size:"s",aria:L(KIT_SURF.close)})+'</div>'+
-      (large?'<b class="ts-topbar__title">'+esc(p.title)+'</b>':"")+'</div>'},
-  kit:function(){return kitRow("On a page",'<div class="ts-kit__page">'+compHtml("topBar",{title:L(KIT_SURF.palace),crumb:L(KIT_SURF.palace)+" › "+L(KIT_SURF.crumb)})+'<p class="ts-kit__para">'+esc(L(KIT_SURF.churchLine))+'</p></div>',"col")}});
+  props:[["lead","back / close: the round button at its start (S 36 in the 48 pt target)"],["title","its words"],["crumb","the pages above it (breadcrumb)"],["trail","close / settings / none: the round button at its end"],
+    ["form","compact: the title in the bar whatever the option (a band that names the open point)"],["surface","fade / glass (a use that has its own pick, the card's top band) / over-media (only its buttons, over a picture)"]],
+  // p: {title, crumb (html), lead ("back" | "close" | "none"), trail ("close" | "settings" | "none"), form ("compact"), surface, act: {lead, trail} (the host's data-act hooks), go: {lead} (the router's), aria: {lead, trail}}
+  html:function(p){var large=p.form!=="compact"&&compOpt("topBar","title")==="large",lead=p.lead||"back",trail=p.trail||"close",sf=p.surface||"",over=sf==="over-media",act=p.act||{},ar=p.aria||{},go=p.go||{};
+    var btn=function(k,a,aria,g){return k==="none"?'<span class="ts-topbar__gap"></span>':compHtml("iconButton",{icon:k==="settings"?"sliders":k,size:"s",over:over,aria:aria||L(KIT_SURF[k]||KIT_SURF.close),act:a,go:g})};
+    return'<div class="'+compCls("topBar",[sf==="glass"?"band-glass":sf==="fade"?"band-fade":sf,p.form==="compact"?"compact":""])+'"><div class="ts-topbar__bar">'+btn(lead,act.lead,ar.lead,go.lead)+
+      '<span class="ts-topbar__mid">'+(over?"":large?(p.crumb?'<small>'+p.crumb+'</small>':""):p.crumb?'<small>'+p.crumb+'</small>':'<b>'+esc(p.title||"")+'</b>')+'</span>'+btn(trail,act.trail,ar.trail)+'</div>'+
+      (large&&!over?'<b class="ts-topbar__title">'+esc(p.title)+'</b>':"")+'</div>'},
+  kit:function(){return kitRow("On a page",'<div class="ts-kit__page">'+compHtml("topBar",{title:L(KIT_SURF.palace),crumb:esc(L(KIT_SURF.palace)+" › "+L(KIT_SURF.crumb))})+'<p class="ts-kit__para">'+esc(L(KIT_SURF.churchLine))+'</p></div>',"col")+
+    kitRow("A band naming the open point: compact, close and settings",'<div class="ts-kit__page">'+compHtml("topBar",{title:L(KIT_SURF.palace),lead:"close",trail:"settings",form:"compact",surface:"glass"})+'</div>',"col")+
+    kitRow("Over a picture: its buttons only",'<div class="ts-kit__pic" style="background-image:url('+IMG.hero+')">'+compHtml("topBar",{lead:"close",trail:"settings",surface:"over-media"})+'</div>',"col")}});
 
 /* ----- Dialog ----- */
 componentDef("dialog",{name:"Dialog",family:"surfaces",cls:"ts-dialog",unity:"DialogView (new) on the overlay layer (CardMenuOverlay's scrim and panel)",

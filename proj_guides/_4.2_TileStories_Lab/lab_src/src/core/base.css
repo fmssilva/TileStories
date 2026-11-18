@@ -61,8 +61,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .hero .w small{font:700 var(--ts-size-eyebrow)/1 var(--body);letter-spacing:.04em}
 .hero .w h2{font:600 calc(30px*var(--ts-text-step,1))/1.05 var(--ts-font-display);margin:6px 0 4px}
 .hero .w p{margin:0;font-size:calc(14px*var(--ts-text-step,1))}
-.chrome{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:4;pointer-events:none}
-.chrome i{width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.55);display:grid;place-items:center;color:#fff;font-style:normal;font-size:calc(15px*var(--ts-text-step,1))}
 .sec{padding:26px 20px 8px}
 .sec .ey{font:700 var(--ts-size-eyebrow)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ts-family-about);display:flex;flex-direction:column;gap:8px}
 .sec .ey::before{content:"";width:22px;height:2px;background:currentColor}
@@ -80,17 +78,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .prev .e{font:700 var(--ts-size-eyebrow)/1 var(--body);letter-spacing:.08em;color:var(--ts-family-stories);margin:14px 0 6px}
 .prev h3{font:600 calc(23px*var(--ts-text-step,1))/1.15 var(--ts-font-display);margin:0 0 6px}
 .prev p{margin:0;color:var(--ts-ink-2);font-size:calc(15px*var(--ts-text-step,1));line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.prev .open{margin-top:12px;font-weight:700;color:var(--ts-accent);font-size:calc(14.5px*var(--ts-text-step,1))}
-.navbar{position:absolute;left:12px;right:12px;bottom:14px;height:62px;background:var(--ts-bar);border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;justify-content:space-around;align-items:flex-end;padding-bottom:9px;z-index:6}
-.navbar span{font:600 var(--ts-size-eyebrow)/1 var(--body);display:flex;flex-direction:column;align-items:center;gap:6px}
-.navbar span i{width:18px;height:18px;border-radius:5px;border:2px solid currentColor;display:block}
-.navbar span:nth-child(1){color:var(--ts-family-about)} .navbar span:nth-child(2){color:var(--ts-family-stories)} .navbar span:nth-child(3){color:var(--ts-family-media)}
-.navbar span:nth-child(4){color:var(--ts-family-guides)} .navbar span:nth-child(5){color:var(--ts-family-play)} .navbar span:nth-child(6){color:var(--ts-family-visit)}
 
 /* page */
-.topbar{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--ts-sheet-open);border-bottom:1px solid var(--ts-hair)}
-.topbar button{appearance:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--ts-hair);background:var(--ts-sheet-open);color:var(--ts-ink);font-size:calc(16px*var(--ts-text-step,1));cursor:pointer}
-.topbar span{font-size:var(--ts-size-eyebrow);color:var(--ts-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .topbar span b{color:var(--ts-ink)}
 .pg{padding:8px 0 30px}
 .blk{padding:0 20px}
 .layerhead{margin:30px 20px 4px;font:600 calc(21px*var(--ts-text-step,1))/1.2 var(--ts-font-display)}
@@ -175,11 +164,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 @keyframes shine{0%{background-position:100% 0}60%,100%{background-position:0 0}}
 .pulse{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--ts-accent);color:var(--ts-sheet-open);font-weight:700;font-size:calc(13.5px*var(--ts-text-step,1));animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(31,78,156,.45)}50%{box-shadow:0 0 0 10px rgba(31,78,156,0)}}
-.floatpin{display:inline-block;animation:bob 2.6s ease-in-out infinite} .floatpin svg{width:34px;height:45px;display:block}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .emrow{display:flex;align-items:center;gap:22px;margin-top:14px;flex-wrap:wrap}
 /* ambient loops: still under Reduced and Calm (services/motion.js "ambient loop") */
-.ts-motion-reduced .shine,.ts-motion-reduced .pulse,.ts-motion-reduced .floatpin,.ts-motion-calm .shine,.ts-motion-calm .pulse,.ts-motion-calm .floatpin{animation:none}
+.ts-motion-reduced .shine,.ts-motion-reduced .pulse,.ts-motion-calm .shine,.ts-motion-calm .pulse{animation:none}
 
 /* effect demos */
 .fx{margin:8px 20px 4px;border:1px solid var(--ts-hair);border-radius:14px;overflow:hidden}

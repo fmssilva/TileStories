@@ -66,7 +66,7 @@ const url = labUrl('#probe');
 
   // ---------- [same] ----------
   await R(reset); await W(300);
-  await R('var c=[].slice.call(ph.querySelectorAll(".chrome i, .topband i")).filter(function(i){return i.querySelector("svg")&&i.innerHTML.indexOf("M4 7h9")>=0})[0];c&&c.setAttribute("data-t10j","set");""');
+  await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t10j","set");""');
   await tap('#ph [data-t10j="set"]');
   await tap('#ph [data-prof="audience|family"]'); await tap('#ph [data-prof="time|deep"]'); await tap('#ph [data-prof="text|l"]'); await tap('#ph [data-prof="mode|dark"]');
   const prof = await R('JSON.stringify(P.profile)'), pressed = await R('JSON.stringify([].map.call(document.querySelectorAll(\'#pbar [aria-pressed="true"]\'),function(b){return b.dataset.pf}))');
@@ -95,7 +95,7 @@ const url = labUrl('#probe');
     return JSON.stringify({clip:clip.slice(0,8),over:over.slice(0,8),n:texts.length})})`;
   for (const look of ['premium', 'playful']) {
     await R(reset); await R(`P.profile.text="xl";P.profile.look="${look}";emit("profileChanged","text");goScreen("card",{stop:"full",reset:true});renderAll(false);""`); await W(500);
-    const g = await R('var a=ph.querySelector(".hero .gstart"),l=document.querySelector(".locpin");if(!a||!l)"none";else{var r=a.getBoundingClientRect(),q=l.getBoundingClientRect();JSON.stringify({btn:[r.left,r.right,r.top,r.bottom].map(Math.round),pin:[q.left,q.right,q.top,q.bottom].map(Math.round),gap:Math.round(q.left-r.right)})}');
+    const g = await R('var a=ph.querySelector(".hero .gstart"),l=document.querySelector(".ts-locate");if(!a||!l)"none";else{var r=a.getBoundingClientRect(),q=l.getBoundingClientRect();JSON.stringify({btn:[r.left,r.right,r.top,r.bottom].map(Math.round),pin:[q.left,q.right,q.top,q.bottom].map(Math.round),gap:Math.round(q.left-r.right)})}');
     const gj = g === 'none' ? null : JSON.parse(g);
     ok(`[xl] ${look}: the hero's start button clear of the Locate pin (the pin's column kept)`, !!gj && (gj.gap >= 4 || gj.pin[3] <= gj.btn[2] || gj.pin[2] >= gj.btn[3]), g);
     let cl = [], ov = [], n = 0, H = await R('scr.scrollHeight'), V = await R('scr.clientHeight');

@@ -13,7 +13,7 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/editor/json.js', 'src/editor/card-tab.js', 'src/editor/demo.js', 'src/editor/global-tab.js',
            'src/editor/selftest-texts.js', 'src/phone/shell.js', 'src/screen/device.js',
            'src/components/registry.js', 'src/components/buttons.js', 'src/components/chips.js', 'src/components/controls.js', 'src/components/lists.js',
-           'src/components/surfaces.js', 'src/components/messages.js', 'src/components/talk.js', 'src/components/type.js', 'src/card/motion.js', 'src/card/interactions.js',
+           'src/components/surfaces.js', 'src/components/messages.js', 'src/components/talk.js', 'src/components/type.js', 'src/components/card.js', 'src/card/motion.js', 'src/card/interactions.js',
            'src/card/sections.js', 'src/phone/sheet.js', 'src/phone/feedback.js', 'src/editor/selftest.js',
            'src/editor/words-tab.js', 'src/editor/focus.js', 'src/editor/accordion.js', 'src/editor/guide-tab.js', 'src/editor/app-tab.js',
            'src/card/chrome.js', 'src/card/gallery.js',
@@ -41,7 +41,7 @@ STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/card/card-base.css', '
           'src/mascot/azu3d.css', 'src/mascot/models.css', 'src/mascot/tile-styles.css', 'src/mascot/size.css', 'src/editor/demo.css',
           'src/guidance/present.css', 'src/guidance/editor.css', 'src/guide/autotour.css', 'src/guide/tell-more.css',
           'src/guide/saved-place.css', 'src/guide/tour-end.css', 'src/guide/game-ask.css', 'src/guide/mascot-profile.css', 'src/guide/hero-start.css', 'src/guide/highlight.css', 'src/guide/teleprompter.css', 'src/guide/panel-look.css', 'src/card/page-open.css', 'src/guide/demo-hand.css', 'src/guide/tour-scroll.css', 'src/screen/screen.css', 'src/components/frames.css', 'src/components/kit.css', 'src/components/buttons.css', 'src/components/chips.css', 'src/components/controls.css',
-          'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/editor/app-tab.css', 'src/editor/kit.css']
+          'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/components/card.css', 'src/editor/app-tab.css', 'src/editor/kit.css']
 
 
 def rd(*p):

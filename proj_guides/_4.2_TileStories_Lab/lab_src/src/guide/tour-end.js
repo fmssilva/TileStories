@@ -166,7 +166,7 @@ function tePlace(){var pn=ph.querySelector(".tepanel"),pl=ph.querySelector(".tep
 setInterval(function(){if(noDraw)return;if(G.te.open&&(ph.querySelector(".tepanel,.tepill")||teShown())){if(teShown()!==!!ph.querySelector(".tepanel,.tepill"))teDraw();else tePlace()}teInvPlace()},250);
 /* while the panel is open the ✦, Azu beside it and their band step aside (the panel has its own Azu; one focal point) */
 on("fabLayer.after",function(){/* the pill carries Azu's face: the Azu beside the ✦ steps aside (one Azu) */if(teShown()&&G.te.open==="min"){ph.querySelectorAll(".gbtn-wrap:not(.intour) .azfab").forEach(function(x){x.remove()});return}
-  if(!(teShown()&&G.te.open==="open"))return;ph.querySelectorAll(".gbtn-wrap:not(.intour),.gbband:not(.tour),.gbmenu").forEach(function(x){x.remove()});setOverlay("menu",false);tePlace()});
+  if(!(teShown()&&G.te.open==="open"))return;ph.querySelectorAll(".gbtn-wrap:not(.intour),.ts-sheet__foot,.gbmenu").forEach(function(x){x.remove()});setOverlay("menu",false);tePlace()});
 on("renderPhone.after",function(){teDraw()});
 /* ----- opening, the two heights, closing ----- */
 function teSet(state){if(state&&!G.te.poi)return;var was=G.te.open;G.te.open=state||false;if(state&&!was)G.te.anim=true;if(state==="min"&&was==="open")G.te.anim=true;if(state==="open"&&was!=="open")G.te.anim=true;

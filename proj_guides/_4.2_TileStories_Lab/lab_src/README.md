@@ -573,9 +573,18 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     Settings › The voice Off: no voices in Settings and the visitor's voice gives way, the language Off, each with Undo; [mascot] offered,
     turned Off by the visitor (a real tap), Forget, not offered; [carry] Don't say it! said once reads "once" / "uma vez", recorded in
     both sets, and `inventory.json` lists no `D.guide.voiceSet`. `MUTATE=1`: [set], [offer], [mascot], [carry] turn red.
+  - *The card's chrome, merge P3.3a* (`components/card`, `components/surfaces`, `card/chrome`, `card/chrome-pinned`, `card/peek`,
+    `card/sections`, `card/controls`, `card/contents`, `card/locate`, `card/pages`, `phone/sheet`, `editor/texts`, `editor/focus`):
+    `tests/test10z.js` (about 95 s): [chrome] the 17 chrome parts each drawn by its registry component in Premium and Playful x light and
+    dark (real clicks on the profile bar), every colour, font size, corner and padding they paint a resolved token, the bar with no inline
+    style and no old class left; [rows] each part's foldout on its index node (4.1, 4.2, 4.6), opened by a real click, rings its part on
+    the phone, 1.2's reference rows, the built TODO lines gone; [targets] the back button, the page chips, close and settings 48 pt each (a
+    real click near the back's edge goes back); [clear] at Half and Full, 7 scrolls each, nothing floating over the words above the bar
+    (I6); [dev-only] the demo tile absent in the visitor's view, present in the Editor's (I7). `MUTATE=1` turns every check red.
   - *The component registry, merge P3.2* (`components/registry`, `buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`,
-    `type`, `editor/app-tab`'s Components, `core/theme`'s D2-D9 and card metrics): `tests/test10v.js` [registry] the 20 components with their
-    Unity homes, defaults and kit sections; [editor] every value of every option clicked in App › Design system › Components (path, one Undo
+    `type`, `card`, `editor/app-tab`'s Components, `core/theme`'s D2-D9 and card metrics): `tests/test10v.js` [registry] the 27 components
+    (P3.2's 20 and P3.3a's card parts, which have no app option: their home is the Detail Card) with their Unity homes, defaults and kit
+    sections; [editor] every value of every option clicked in App › Design system › Components (path, one Undo
     step, the kit page at the part, the class, a different drawing, a ▸ demo) and Undo; [kit] the parts by real clicks and drags; [sizes]
     the buttons 40 / 48 / 56, icon buttons 36 / 44 / 52 in 48, the switch 52 x 32 / 24, the slider's knob 28, the chip 32 in 48, the tail
     12, rows 56 / 72, the grabber 36 x 5, the dot 8, the bar 6, the dialog over the sheet; [theme] the look's picks and Playful's frames

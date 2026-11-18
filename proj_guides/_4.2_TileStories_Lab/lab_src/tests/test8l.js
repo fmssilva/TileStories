@@ -30,7 +30,7 @@ const url = labUrl('#probe');
   await R('D.words.ov["r:r9"].family.reviewed=false');
   // 3. the looks per audience and a hidden block
   await R('ui.view="card";renderAll(false)');
-  const looks = await R('[themePicks().roundness,themePicks().look,ph.dataset.orn,getComputedStyle(scr.querySelector(".ey"),"::before").content]');
+  const looks = await R('[themePicks().roundness,themePicks().look,ph.dataset.orn,getComputedStyle(scr.querySelector(".ts-opener__eyebrow"),"::before").content]');
   ok('Family: its look Playful (round corners, its type one step larger), tile stickers on the eyebrows (App › Profiles › Audience)', looks[0] === 'round' && looks[1] === 'playful' && looks[2] === 'stickers' && looks[3] !== 'none', looks);
   await R('P.profile.audience="expert";renderAll(false)');
   ok('Expert: the quiz is hidden; its named roundness Sharp; no ornaments', await R('getComputedStyle(scr.querySelector(\'[data-ref="b:b_quiz"]\')).display==="none"&&themePicks().roundness==="sharp"&&ph.dataset.orn==="off"'));

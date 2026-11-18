@@ -14,9 +14,9 @@ componentDef("chip",{name:"Chip",family:"chips",cls:"ts-chip",unity:"ChipView (n
      help:"How a selected filter chip shows it. Tint: an accent wash and ring (quiet: the main button stays the one accent fill in view, rule D5). Fill: the accent fill. Always bold too, never colour alone. A look may pick its own (Playful: Fill)."},
     {key:"check",label:"✓ when selected",values:["on","off"],labels:["On","Off"],def:"on",help:"A ✓ before the words of a selected filter chip: the state told by a shape as well as a colour."}],
   props:[["kind","filter / suggestion (F5)"],["value","a value after the words (F6: Speed 1.25×)"],["dot","a category's dot"],["icon","an icon before the words"],["selected","a filter's state"],["surface","over-media: on a picture (F29)"]],
-  // p: {label, kind, on, value, dot (a colour token), icon, over, kit}
+  // p: {label, kind, on, value, dot (a colour token), icon, over, kit, act (the host's hook: data-act), attrs (the host's data hooks)}
   html:function(p){var sug=p.kind==="suggestion",on=!sug&&!!p.on;
-    return'<button type="button" class="'+compCls("chip",[sug?"suggestion":"filter",on?"on":"",p.over?"over-media":""])+'"'+(sug?"":' role="checkbox" aria-checked="'+on+'"')+(p.kit?' data-kit="chip:'+p.kit+'"':"")+'>'+
+    return'<button type="button" class="'+compCls("chip",[sug?"suggestion":"filter",on?"on":"",p.over?"over-media":""])+'"'+(sug?"":' role="checkbox" aria-checked="'+on+'"')+(p.kit?' data-kit="chip:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.attrs||"")+'>'+
       (on&&compOpt("chip","check")==="on"?uiIcon("check"):p.icon?uiIcon(p.icon):"")+(p.dot?'<i class="ts-chip__dot" style="background:var('+p.dot+')"></i>':"")+'<span>'+esc(p.label)+'</span>'+(p.value?'<b class="ts-chip__value">'+esc(p.value)+'</b>':"")+'</button>'},
   kit:function(){var c=function(p){return compHtml("chip",p)},K=ui.kit,dots=["--ts-family-guides","--ts-family-about","--ts-family-media","--ts-family-play"];
     return kitRow("Filters · tap them",[KIT_CHIP.family,KIT_CHIP.history,KIT_CHIP.art,KIT_CHIP.y1755].map(function(w,i){return c({label:L(w),on:K.chips[i],dot:dots[i],kit:"f"+i})}).join(""))+

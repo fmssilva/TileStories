@@ -4,26 +4,28 @@ function stopTop(st){var ans=firstAnswer("stopTop.answer",st);if(ans!==undefined
 on("renderPhone.after",function(keep){var inWall=ui.view==="card";
   document.getElementById("camera").style.backgroundImage=inWall&&cameraOn()?"url("+IMG.g1+")":"none";
   var w=wallLayer();w.style.display=inWall&&cameraOn()?"":"none";
-  var top=inWall?stopTop(ui.stop):0;scr.style.top=top+"px";scr.style.borderRadius=inWall&&ui.stop!=="full"?"22px 22px 0 0":"";scr.style.transition=motionOf("travel")==="play"?"top .35s cubic-bezier(.2,.8,.2,1)":"none";
+  /* the card is the sheet component placed by its stop rule (components/surfaces.js): its corners, ground, elevation and the travel
+     between stops are the component's; under Reduce Motion (the motion service) it cuts */
+  var top=inWall?stopTop(ui.stop):0;scr.style.top=top+"px";scr.style.transition="";sheetPlace(scr,inWall,ui.stop);scr.classList.toggle("ts-sheet--still",inWall&&motionOf("travel")!=="play");
   scr.style.overflowY=inWall&&ui.stop==="peek"?"hidden":"auto";
-  var gb=document.getElementById("grab");if(!gb){gb=document.createElement("div");gb.id="grab";gb.className="grab";ph.appendChild(gb);initGrab(gb)}
-  gb.style.display=inWall&&ui.stop!=="closed"&&!devLand()?"":"none";gb.style.top=(top+2)+"px";
+  var gb=document.getElementById("grab");if(!gb){gb=document.createElement("div");gb.id="grab";gb.innerHTML=compHtml("sheet",{part:"grab"});ph.appendChild(gb);initGrab(gb)}
+  gb.style.display=inWall&&ui.stop!=="closed"&&!devLand()&&compOpt("sheet","grabber")==="on"?"":"none";gb.style.top=top+"px";grabOver();
   var nb=document.getElementById("navbar");if(inWall&&(ui.stop==="closed"||ui.stop==="peek"))nb.style.display="none";
-  var lp=ph.querySelector(".locpin");if(lp&&inWall&&ui.stop==="closed")lp.remove();
-  var pk=ph.querySelector(".peeknext");if(pk)pk.remove();
-  if(inWall&&ui.stop==="peek"&&D.card.cardCfg.peekNext){var p=document.createElement("div");p.className="peeknext";p.textContent=(TXT("peek_next_label"))+"Lisbon Cathedral ↑";ph.appendChild(p)}
+  var lp=ph.querySelector(".ts-locate");if(lp&&inWall&&ui.stop==="closed")lp.remove();
   topBand();stickyAction()});
+/* the grabber is the sheet's: over the hero's picture its bar is the light one of words on a photo, else the line's */
+function grabOver(){var gb=document.getElementById("grab");if(!gb)return;var h=ui.view==="card"&&scr.querySelector(".hero"),over=!!h&&scr.scrollTop<h.offsetHeight-gb.offsetHeight;
+  gb.classList.add("ts-sheet__grab","ts-sheet__grab--placed");gb.classList.toggle("ts-sheet__grab--over-media",over)}
+scr.addEventListener("scroll",grabOver,{passive:true});
 /* ----- phone events ----- */
 ph.addEventListener("click",function(e){var t=e.target;
   var mk=t.closest("[data-marker]");if(mk){doAction("card",mk.dataset.marker,"marker");return}
   if(ui.view==="card"&&t===ph.querySelector("#camera")||t.closest("#wall")&&!t.closest(".mk")){if(D.card.cardCfg.tapOutside&&ui.stop!=="closed"){sheetTo("closed");renderPhone(false)}return}
-  var ch=t.closest(".chrome i");if(ch&&ui.view==="card"&&ch.textContent.charCodeAt(0)===10005){sheetTo("closed");renderPhone(false);return}
+  var ch=t.closest('[data-act="cardclose"]');if(ch&&ui.view==="card"){sheetTo("closed");renderPhone(false);return}
   var lt=t.closest("[data-tabsec],[data-pagesec]");if(lt){ui.activeSec=lt.dataset.tabsec||lt.dataset.pagesec;feedback("jump");renderPhone(true);return}
   var ac=t.closest("[data-accsec]");if(ac){var id=ac.dataset.accsec;ui.openSecs[id]=!ui.openSecs[id];feedback("tap");renderPhone(true);return}
-  var nb=t.closest("#navbar span");if(nb&&ui.view==="card"){var idx=Array.prototype.indexOf.call(nb.parentNode.children,nb),vis=D.card.sections.filter(function(s){return s.shown&&D.poi.poiSec[s.id]!=="hide"}),sec=vis[idx];if(!sec)return;
-    feedback("jump");ui.activeSec=sec.id;ui.openSecs[sec.id]=true;if(ui.stop!=="full"&&D.card.ctl.jump.opens==="full")sheetTo("full");else if(ui.stop==="peek")sheetTo("half");renderPhone(true);
-    var el=scr.querySelector('[data-ref="sec:'+sec.id+'"]');if(el)scr.scrollTo({top:el.offsetTop-60,behavior:D.card.ctl.jump.motion==="smooth"?scrollBehavior():"auto"});return}
-  if(t.closest(".locpin")||t.closest("[data-locate]")){feedback("locate");sheetTo("peek");renderPhone(false);var m=ph.querySelector('[data-marker="painting"]');if(m){m.classList.remove("found");void m.offsetWidth;m.classList.add("found")}return}
+  /* a tap on the bar: card/contents.js (the jump rule and More) */
+  if(t.closest("[data-locate]")||t.closest('[data-act="locate"]')){feedback("locate");sheetTo("peek");renderPhone(false);var m=ph.querySelector('[data-marker="painting"]');if(m){m.classList.remove("found");void m.offsetWidth;m.classList.add("found")}return}
   var kq=t.closest(".kq button");if(kq)feedback(kq.dataset.ok?"right":"wrong");
   if(t.closest(".bprev"))feedback("tap")},true);
 /* captures: #pshot=<stop>|<scroll px> */

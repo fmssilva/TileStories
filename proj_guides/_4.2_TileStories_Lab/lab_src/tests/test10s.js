@@ -58,7 +58,7 @@ const url = labUrl('#probe');
   ok('[levels] ...Reduced: on the card nothing runs, and the page opening holds only finite opacity animations of at most 0.2 s (a dissolve, no zoom)', !quiet(rIdle).length && rOpen.length > 0 && !quiet(rOpen).length && /"fade":true/.test(rLog), { idle: quiet(rIdle), open: rOpen, log: rLog });
   await back();
   await R('goScreen("card",{stop:"peek"});renderPhone(false);""'); await W(400); await R('sheetTo("full");renderPhone(true);""'); await W(60);
-  const sheetTop = await R('scr.offsetTop'), sheetT = await R('scr.style.transition');
+  const sheetTop = await R('scr.offsetTop'), sheetT = await R('getComputedStyle(scr).transitionDuration.split(",").every(function(d){return parseFloat(d)===0})?"none":getComputedStyle(scr).transition');
   ok('[levels] ...Reduced: the sheet\'s stop jumps (Peek to Full: at the top at once, no transition of its top)', sheetTop === 0 && sheetT === 'none', [sheetTop, sheetT]);
   await R('goScreen("card",{stop:"half"});renderAll(false);startTour();""'); await W(1800);
   const rTour = await anims(), dock = await R('!!ph.querySelector(".gdock")');

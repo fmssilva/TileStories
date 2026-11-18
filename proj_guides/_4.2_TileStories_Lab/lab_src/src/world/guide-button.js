@@ -34,23 +34,15 @@ function fabLayer(){emitLatestFirst("fabLayer.before");ph.querySelectorAll(".gbt
   gbClear();gbBand();emit("fabLayer.after")}
 /* the ✦ and Azu keep clear of what shares the foot of the screen: on the card, on the Locate Button's side, they rise above its pin */
 function gbClear(){var w=ph.querySelector(".gbtn-wrap:not(.intour)");
-  var lp=ph.querySelector(".locpin");if(!w||!lp||ui.stop==="closed"||getComputedStyle(lp).display==="none")return;var a=w.getBoundingClientRect(),b=lp.getBoundingClientRect(),q=ph.getBoundingClientRect().height/ph.offsetHeight;
+  var lp=ph.querySelector(".ts-locate");if(!w||!lp||ui.stop==="closed"||getComputedStyle(lp).display==="none")return;var a=w.getBoundingClientRect(),b=lp.getBoundingClientRect(),q=ph.getBoundingClientRect().height/ph.offsetHeight;
   if(a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom)w.style.bottom=Math.round((ph.getBoundingClientRect().bottom-b.top)/q+8)+"px"}
-/* (guidance round 7, the look fix) on the card the ✦ and Azu never cover words: a band of the card's paper sits behind them, from just
-   above them down to the foot (under the Navigation Bar, the ✦ and the Locate Button), so the card's words scroll away under it as under
-   the bar; the card's foot gains the band's height, so its last words still rise above it. Unity: a VisualElement band with the card's
-   background colour and a ramp texture along its top edge (no USS gradient), placed before the bar in the hierarchy (draw order); the
-   ScrollView's bottom padding grows by its height */
+/* on the card the ✦ and Azu never cover words: they stand on the card's foot band (card/chrome.js's cardFoot, the sheet's foot) */
 /* in a tour the same rule for the tour's ✦ and its caption above the dock: a band of the dock's own colour behind that row (from just above
    the ✦ and the caption down under the dock), so the card's words (the hero's eyebrow at the first step) never sit under them */
 function gbTourBand(){var w=ph.querySelector(".gbtn-wrap.intour"),d=ph.querySelector(".gdock"),old=ph.querySelector(".gbband.tour");
   if(!G.on||!w||!d||!w.getClientRects().length){if(old)old.remove();return}var top=w.offsetTop,bb=ph.querySelector(".gbubble");if(bb&&bb.getClientRects().length)top=Math.min(top,bb.offsetTop);
   var b=old||document.createElement("div"),t=Math.round(top-24);b.className="gbband tour";b.setAttribute("aria-hidden","true");b.style.top=t+"px";b.style.setProperty("--gbband",getComputedStyle(d).backgroundColor);if(!old)ph.insertBefore(b,d)}
-function gbBand(){var w=ph.querySelector(".gbtn-wrap:not(.intour)"),old=ph.querySelector(".gbband:not(.tour)");
-  if(!w||ui.view!=="card"||ui.stop==="closed"||G.on||G.gb.tour){if(old)old.remove();scr.style.paddingBottom="";return}
-  var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,top=Infinity;[].forEach.call(w.children,function(x){var r=x.getBoundingClientRect();if(r.height)top=Math.min(top,(r.top-pr.top)/q)});if(!isFinite(top))return;
-  var b=old||document.createElement("div"),t=Math.round(top-24),h=ph.offsetHeight-t;b.className="gbband";b.setAttribute("aria-hidden","true");b.style.top=t+"px";if(!old)ph.insertBefore(b,ph.querySelector("#navbar")||w);
-  var pb=Math.max(110,h+12)+"px";if(scr.style.paddingBottom!==pb)scr.style.paddingBottom=pb}
+function gbBand(){cardFoot()}
 /* the label says "Guide" for 4 s of being seen, then folds into the ✦: the Locate Button's rule (card/locate.js's seenLabel) */
 seenLabel({label:function(){return ph.querySelector(".gbtn:not(.tour) .gb-lab")},live:function(){return D.guide.gbFold&&D.guide.gbIcon!=="word"&&ui.view==="card"&&ui.stop!=="peek"},
   done:function(){return G.gb.folded},add:function(ms){return G.gb.shown+=ms},fold:function(){G.gb.folded=true;var l=ph.querySelector(".gbtn:not(.tour) .gb-lab");if(l)l.classList.add("fold")}});

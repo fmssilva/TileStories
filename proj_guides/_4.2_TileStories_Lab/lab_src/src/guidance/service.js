@@ -491,7 +491,7 @@ document.addEventListener("pointerup",function(){G.gd.baDrag=null},{capture:true
 scr.addEventListener("scroll",function(e){var t=e.target;if(G.handAct||t===scr||!t.matches||!t.matches(".el-car,.hstrip")||t._gdSwiped||t.scrollLeft<24)return;t._gdSwiped=true;gdUsed("strip","swiped")},{capture:true,passive:true});
 document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!ph.contains(t)||G.gd.demo||G.handAct)return;
   if(t.closest("#navbar [data-navsec],#navbar [data-navmore]")){gdUsed("navbar","tapped");return}
-  if(t.closest(".locpin")){gdUsed("locate","tapped");return}
+  if(t.closest(".ts-locate")){gdUsed("locate","tapped");return}
   if(t.closest('[data-g="pause"]'))gdUsed("pause","tapped")},true);
 
 /* ----- round 12, Fun › On the tour: the tour's plan (research_tour_entertainment.md 3.1). As a tour starts (not a walkthrough of How to

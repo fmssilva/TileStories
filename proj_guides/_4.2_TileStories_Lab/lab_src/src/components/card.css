@@ -1,0 +1,156 @@
+/* Card parts (components/card.js): every colour, size, radius, shadow and duration a token; the nav bar's numbers are CardTokens.uss's
+   unitless ones (NavBarView reads them in C#), turned into lengths here. Playful lays its frames. Unity: NavBarView, LocatePin,
+   OpenRowView, SectionOpenerView, BlockFrame, PageFootView. */
+
+/* ----- Navigation bar ----- */
+.ts-navbar{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);z-index:var(--ts-layer-sheet);box-sizing:border-box;display:flex;justify-content:space-around;align-items:center;
+  height:calc(var(--ts-navbar-height) * 1px);padding:0 var(--ts-space-2);border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l);background:var(--ts-bar);color:var(--ts-ink-2);
+  box-shadow:0 var(--ts-space-1) var(--ts-space-5) var(--ts-elevation-2)   /* unity: sprite (card_block_shadow, tinted --ts-elevation-2) */}
+.ts-navbar--pos-top{top:calc(var(--ts-touch-target) + var(--ts-space-2));bottom:auto}
+.ts-navbar--shape-full{left:0;right:0;bottom:0;border-radius:0;border-width:var(--ts-outline-width) 0 0}
+.ts-navbar--fill-glass{background:var(--ts-navbar-glass);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);
+  -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+.ts-navbar--fill-clear{background:var(--ts-clear);box-shadow:none;border-color:var(--ts-clear)}
+.ts-navbar__item{--navbar-c:var(--ts-ink-2);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);
+  min-height:var(--ts-touch-target);color:var(--ts-ink-2);cursor:pointer}
+.ts-navbar__item--c-about{--navbar-c:var(--ts-family-about)}.ts-navbar__item--c-stories{--navbar-c:var(--ts-family-stories)}.ts-navbar__item--c-media{--navbar-c:var(--ts-family-media)}
+.ts-navbar__item--c-guides{--navbar-c:var(--ts-family-guides)}.ts-navbar__item--c-play{--navbar-c:var(--ts-family-play)}.ts-navbar__item--c-visit{--navbar-c:var(--ts-family-visit)}
+.ts-navbar__item--c-ar{--navbar-c:var(--ts-family-ar)}.ts-navbar__item--c-community{--navbar-c:var(--ts-family-community)}.ts-navbar__item--c-meta{--navbar-c:var(--ts-family-meta)}
+.ts-navbar__item--c-navigation{--navbar-c:var(--ts-family-navigation)}.ts-navbar__item--c-accent{--navbar-c:var(--ts-accent)}.ts-navbar__item--c-ink{--navbar-c:var(--ts-ink)}
+/* the icons' colour: each section's own, the accent, or neutral */
+.ts-navbar--ic-section .ts-navbar__item{color:var(--navbar-c)}
+.ts-navbar--ic-accent .ts-navbar__item{color:var(--ts-accent-text)}
+/* the chosen item's colour: its section's, the accent or the ink; always bold too (a fixed rule: never colour alone) */
+.ts-navbar__item--on{--navbar-on:var(--navbar-c);color:var(--navbar-on)}
+.ts-navbar--cc-accent .ts-navbar__item--on{--navbar-on:var(--ts-accent)}
+.ts-navbar--cc-ink .ts-navbar__item--on{--navbar-on:var(--ts-ink)}
+.ts-navbar__icon{display:grid;place-items:center;font-style:normal;transition:margin var(--ts-duration) var(--ts-ease),background-color var(--ts-duration) var(--ts-ease)}
+.ts-navbar__icon svg{width:var(--ts-icon-size);height:var(--ts-icon-size);stroke-width:var(--ts-icon-stroke)}
+.ts-navbar__item--on .ts-navbar__icon svg{stroke-width:calc(var(--ts-icon-stroke) * 1.3)}
+.ts-navbar__label{font:600 var(--ts-size-eyebrow)/1 var(--ts-font-body);white-space:nowrap}
+.ts-navbar__item--on .ts-navbar__label{font-weight:800}
+.ts-navbar--labels-icon .ts-navbar__label,.ts-navbar--labels-chosen .ts-navbar__item:not(.ts-navbar__item--on) .ts-navbar__label,.ts-navbar--labels-text .ts-navbar__icon{display:none}
+/* the indicator: raised (the chosen icon lifted in its 48 pt disc), pill, underline, none */
+.ts-navbar--ind-raised.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__icon{width:calc(var(--ts-navbar-disc-raised) * 1px);height:calc(var(--ts-navbar-disc-raised) * 1px);border-radius:var(--ts-radius-round);
+  background:var(--navbar-on);color:var(--ts-on-accent);box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-elevation-2)}
+.ts-navbar--ind-raised.ts-navbar--depth-lift .ts-navbar__item--on .ts-navbar__icon{margin-top:calc(-1 * var(--ts-space-2))}
+.ts-navbar--ind-raised.ts-navbar--depth-bell .ts-navbar__item--on .ts-navbar__icon{margin-top:calc(-1 * var(--ts-space-5))}
+.ts-navbar--ind-raised.ts-navbar--depth-cradle .ts-navbar__item--on .ts-navbar__icon{margin-top:var(--ts-space-1)}
+.ts-navbar--ind-raised.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__label{display:none}
+.ts-navbar--ind-pill .ts-navbar__item--on{padding:0 var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-result-fill)}
+.ts-navbar--ind-pill.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__icon,.ts-navbar--ind-underline.ts-navbar--chosen-filled .ts-navbar__item--on .ts-navbar__icon{width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);
+  border-radius:var(--ts-radius-round);background:var(--navbar-on);color:var(--ts-on-accent)}
+.ts-navbar--ind-pill .ts-navbar__item--on .ts-navbar__label,.ts-navbar--ind-underline .ts-navbar__item--on .ts-navbar__label{display:none}
+.ts-navbar--ind-underline .ts-navbar__item--on::after{content:"";position:absolute;left:var(--ts-space-2);right:var(--ts-space-2);bottom:0;height:var(--ts-tab-underline);border-radius:var(--ts-radius-s);background:var(--navbar-on)}
+.ts-navbar__item:focus-visible{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-accent);border-radius:var(--ts-radius-m)}
+.ts-motion-reduced .ts-navbar__icon{transition:none}
+/* Playful: the bar on the paper frame; the raised disc's ink outline */
+.ts-look-playful .ts-navbar{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
+.ts-look-playful .ts-navbar--shape-full,.ts-look-playful .ts-navbar--fill-clear{border-image:none;border-width:var(--ts-outline-width) 0 0;border-color:var(--ts-outline);background:var(--ts-bar)}
+.ts-look-playful .ts-navbar--fill-glass{border-image:var(--kb-panel-up);background:var(--ts-clear)}
+.ts-look-playful .ts-navbar--ind-raised .ts-navbar__item--on .ts-navbar__icon{border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+
+/* ----- Locate pin: its colours are the fixed locate tokens (a pin on any picture, both modes) ----- */
+.ts-locate{position:absolute;right:var(--ts-space-4);bottom:var(--ts-space-5);z-index:var(--ts-layer-sheet);display:flex;align-items:center;gap:var(--ts-space-2);cursor:pointer;
+  transition:bottom var(--ts-duration-slow) var(--ts-ease)}
+.ts-locate--c-teal{--locate-a:var(--ts-locate-teal-hi);--locate-b:var(--ts-locate-teal-lo);--locate-r:var(--ts-locate-teal-rim)}
+.ts-locate--c-green{--locate-a:var(--ts-locate-green-hi);--locate-b:var(--ts-locate-green-lo);--locate-r:var(--ts-locate-green-rim)}
+.ts-locate--c-cyan{--locate-a:var(--ts-locate-cyan-hi);--locate-b:var(--ts-locate-cyan-lo);--locate-r:var(--ts-locate-cyan-rim)}
+.ts-locate--c-accent{--locate-a:var(--ts-accent-shine);--locate-b:var(--ts-accent);--locate-r:var(--ts-accent)}
+.ts-locate__hi{stop-color:var(--locate-a)}.ts-locate__lo{stop-color:var(--locate-b)}
+.ts-locate__body{stroke:var(--locate-r)}.ts-locate__disc{fill:var(--ts-locate-disc)}.ts-locate__dot{fill:var(--locate-b)}
+.ts-locate__pin{display:grid;place-items:center;min-width:var(--ts-touch-target);min-height:var(--ts-touch-target)}
+.ts-locate__svg{display:block;width:var(--ts-chrome-disc);height:calc(var(--ts-chrome-disc) * 1.33)}
+.ts-locate--size-m .ts-locate__svg{width:var(--ts-icon-button-m);height:calc(var(--ts-icon-button-m) * 1.33)}
+.ts-locate--size-l .ts-locate__svg{width:var(--ts-icon-button-l);height:calc(var(--ts-icon-button-l) * 1.33)}
+.ts-locate--style-glass .ts-locate__pin{width:var(--ts-icon-button-l);height:var(--ts-icon-button-l);border-radius:var(--ts-radius-round);background:var(--ts-locate-glass);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-locate-glass-line)}
+.ts-locate--style-glass .ts-locate__svg{width:var(--ts-chrome-disc);height:calc(var(--ts-chrome-disc) * 1.33)}
+.ts-locate__label{display:inline-block;max-width:var(--ts-drawer-max-width);overflow:hidden;white-space:nowrap;padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-pill-radius);
+  background:var(--ts-locate-chip);color:var(--ts-locate-chip-ink);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);box-shadow:0 var(--ts-space-1) var(--ts-space-3) var(--ts-locate-shadow);
+  transition:max-width var(--ts-duration-slow) var(--ts-ease),opacity var(--ts-duration) var(--ts-ease),padding var(--ts-duration-slow) var(--ts-ease),margin var(--ts-duration-slow) var(--ts-ease)}
+.ts-locate__label--fold{max-width:0;opacity:0;padding-left:0;padding-right:0;margin-right:calc(-1 * var(--ts-space-2))}
+.ts-locate--float .ts-locate__pin{animation:tsBob calc(var(--ts-duration-slower) * 5.2) var(--ts-ease) infinite alternate}
+/* tween: the pin's bob, a C# loop (DOTween yoyo) */
+@keyframes tsBob{to{translate:0 calc(-1 * var(--ts-space-2))}}
+.ts-motion-reduced .ts-locate,.ts-motion-reduced .ts-locate__label{transition:none}
+.ts-motion-reduced .ts-locate--float .ts-locate__pin,.ts-motion-calm .ts-locate--float .ts-locate__pin{animation:none}
+
+/* ----- Open Row ----- */
+.ts-openrow{display:flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);margin-top:var(--ts-space-1);color:var(--ts-accent-text);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);cursor:pointer}
+.ts-openrow .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.ts-openrow--expand .ts-icon{rotate:90deg}
+.ts-openrow__mark{display:inline-grid;font-style:normal;animation:tsNudge calc(var(--ts-duration-slower) * 3.2) var(--ts-ease) infinite}
+/* tween: the › nudge, a C# loop on its translate */
+@keyframes tsNudge{0%,60%,100%{translate:0 0}30%{translate:var(--ts-space-1) 0}}
+/* shine: a light passes over the words, their colour brightening and settling (Unity: PostProcessTextVertices) */
+.ts-openrow--look-shine .ts-openrow__words{animation:tsShine calc(var(--ts-duration-slower) * 4.8) var(--ts-ease) infinite}
+/* tween: the words' colour, a C# loop */
+@keyframes tsShine{0%,60%,100%{color:var(--ts-accent-text)}30%{color:var(--ts-accent-shine)}}
+.ts-motion-reduced .ts-openrow__mark,.ts-motion-calm .ts-openrow__mark,.ts-motion-reduced .ts-openrow--look-shine .ts-openrow__words,.ts-motion-calm .ts-openrow--look-shine .ts-openrow__words{animation:none}
+
+/* ----- Section opener ----- */
+.ts-opener{--opener-c:var(--ts-ink-2);--opener-t:var(--ts-section-neutral);display:flex;flex-direction:column;gap:var(--ts-space-2);margin:0 calc(-1 * var(--ts-space-4))}
+.ts-opener--c-about{--opener-c:var(--ts-family-about-text);--opener-t:var(--ts-family-about)}.ts-opener--c-stories{--opener-c:var(--ts-family-stories-text);--opener-t:var(--ts-family-stories)}
+.ts-opener--c-media{--opener-c:var(--ts-family-media-text);--opener-t:var(--ts-family-media)}.ts-opener--c-guides{--opener-c:var(--ts-family-guides-text);--opener-t:var(--ts-family-guides)}
+.ts-opener--c-play{--opener-c:var(--ts-family-play-text);--opener-t:var(--ts-family-play)}.ts-opener--c-visit{--opener-c:var(--ts-family-visit-text);--opener-t:var(--ts-family-visit)}
+.ts-opener--c-ar{--opener-c:var(--ts-family-ar-text);--opener-t:var(--ts-family-ar)}.ts-opener--c-community{--opener-c:var(--ts-family-community-text);--opener-t:var(--ts-family-community)}
+.ts-opener--c-meta{--opener-c:var(--ts-family-meta-text);--opener-t:var(--ts-family-meta)}.ts-opener--c-navigation{--opener-c:var(--ts-family-navigation-text);--opener-t:var(--ts-family-navigation)}
+.ts-opener--c-accent{--opener-c:var(--ts-accent-text);--opener-t:var(--ts-accent)}.ts-opener--c-ink{--opener-c:var(--ts-ink);--opener-t:var(--ts-ink)}
+.ts-opener--c-neutral{--opener-c:var(--ts-ink-2);--opener-t:var(--ts-section-neutral)}
+.ts-opener__strip{color:var(--opener-c)}
+.ts-opener__eyebrow{display:flex;align-items:center;gap:var(--ts-space-2);padding:0 var(--ts-space-4);color:var(--opener-c);font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase}
+.ts-opener__eyebrow::before{content:"";width:var(--ts-space-5);height:var(--ts-chosen-border);border-radius:var(--ts-radius-s);background:currentColor}
+/* the tint: a wash of the section's colour from its top, its strength and depth the author's (Sections › Section tint) */
+.ts-opener__tint{position:absolute;left:0;right:0;top:0;height:var(--opener-depth);pointer-events:none;z-index:-1;
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--opener-t) var(--opener-tint),var(--ts-clear)) 0,var(--ts-clear))   /* unity: ramp (FadePainter) */}
+.ts-opener--reveal .ts-opener__strip svg>*{animation:tsTileIn var(--ts-duration-slower) var(--ts-ease) both}
+/* tween: each tile of the start in turn (OpenSectionView's reveal) */
+@keyframes tsTileIn{from{opacity:0;translate:0 var(--ts-space-2)}}
+.ts-motion-reduced .ts-opener--reveal .ts-opener__strip svg>*{animation:none}
+.ts-look-playful .ts-opener__eyebrow{text-transform:none;letter-spacing:0;font-size:var(--ts-size-chip)}
+
+/* ----- Block frame ----- */
+.ts-frame{position:relative;box-sizing:border-box}
+.ts-frame--frame-featured{padding:var(--ts-space-3);border-radius:var(--ts-radius-l);background:var(--ts-surface);box-shadow:0 var(--ts-space-2) var(--ts-space-5) var(--ts-elevation-2)   /* unity: sprite (tinted --ts-elevation-2) */}
+.ts-frame--frame-quiet{padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair)}
+.ts-frame__name{display:block;font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
+/* a section's own sheet (Sections › Look = Cards) */
+.ts-frame--section{margin:var(--ts-space-3);padding:var(--ts-space-1) var(--ts-space-4) var(--ts-space-4);border-radius:var(--ts-radius-l);background:var(--ts-surface-2);overflow:hidden}
+/* its glass light: two slow coloured lights behind the sheet (Aurora's, capped; Unity: the SectionGlass shader) */
+.ts-frame{--frame-l1:var(--ts-aurora-light);--frame-l2:var(--ts-aurora-light-2)}
+.ts-frame--c-about{--frame-l1:var(--ts-family-about-light);--frame-l2:var(--ts-family-about-light-2)}.ts-frame--c-stories{--frame-l1:var(--ts-family-stories-light);--frame-l2:var(--ts-family-stories-light-2)}
+.ts-frame--c-media{--frame-l1:var(--ts-family-media-light);--frame-l2:var(--ts-family-media-light-2)}.ts-frame--c-guides{--frame-l1:var(--ts-family-guides-light);--frame-l2:var(--ts-family-guides-light-2)}
+.ts-frame--c-play{--frame-l1:var(--ts-family-play-light);--frame-l2:var(--ts-family-play-light-2)}.ts-frame--c-visit{--frame-l1:var(--ts-family-visit-light);--frame-l2:var(--ts-family-visit-light-2)}
+.ts-frame--c-ar{--frame-l1:var(--ts-family-ar-light);--frame-l2:var(--ts-family-ar-light-2)}.ts-frame--c-community{--frame-l1:var(--ts-family-community-light);--frame-l2:var(--ts-family-community-light-2)}
+.ts-frame--c-meta{--frame-l1:var(--ts-family-meta-light);--frame-l2:var(--ts-family-meta-light-2)}.ts-frame--c-navigation{--frame-l1:var(--ts-family-navigation-light);--frame-l2:var(--ts-family-navigation-light-2)}
+.ts-frame--glass::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 40% at 20% 10%,var(--frame-l1),var(--ts-clear)),radial-gradient(50% 40% at 85% 60%,var(--frame-l2),var(--ts-clear))   /* unity: ramp (SectionGlass) */}
+.ts-frame--glass>*{position:relative}
+/* the rim: one light on the block nearest the middle, never two (D5) */
+.ts-frame--rim{border-radius:var(--ts-radius-m);box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-glass-edge),0 0 var(--ts-space-4) var(--ts-glass-hi)   /* unity: RimSweep shader */}
+.ts-look-playful .ts-frame--frame-featured,.ts-look-playful .ts-frame--section{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}
+.ts-look-playful .ts-frame--frame-quiet{border-style:solid;border-color:var(--ts-clear);border-radius:0;box-shadow:none;border-image:var(--kb-stitch)}
+
+/* ----- Page foot ----- */
+.ts-pagefoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-3);padding:var(--ts-space-3) var(--ts-space-4) var(--ts-space-6)}
+.ts-pagefoot__link{box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ts-space-1);min-height:var(--ts-row-height);padding:var(--ts-space-3);text-align:left;border:var(--ts-outline-width) solid var(--ts-outline);
+  border-radius:var(--ts-radius-m);background:var(--ts-surface-2);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair);font:600 var(--ts-size-body)/1.3 var(--ts-font-display);cursor:pointer}
+.ts-pagefoot__link--next{text-align:right;align-items:flex-end}
+.ts-pagefoot__link small{font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--ts-ink-2)}
+.ts-look-playful .ts-pagefoot__link{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up);font-family:var(--ts-font-body)}
+
+/* ----- Next up ----- */
+.ts-nextup{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3);margin:var(--ts-space-4) 0 var(--ts-space-2);padding:var(--ts-space-3) var(--ts-space-4);
+  border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-m);background:var(--ts-surface-2);color:var(--ts-ink)}
+.ts-nextup__text{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
+.ts-nextup__text small{font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--ts-ink-2)}
+.ts-nextup__title{font:600 var(--ts-size-body)/1.25 var(--ts-font-body)}
+.ts-nextup__text span{font:400 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-look-playful .ts-nextup{border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);border-image:var(--kb-panel)}
+
+/* ----- the kit's frames for the card parts (LAB: the kit page's own layout) ----- */
+.ts-kit__bar{position:relative;height:calc(var(--ts-navbar-height) * 1px + var(--ts-space-6));border-radius:var(--ts-radius-l);background:var(--ts-sheet-open);border:var(--ts-line-width) solid var(--ts-hair);overflow:hidden}
+.ts-kit__bar.ts-kit__pic{padding:0;background-size:cover}
+.ts-kit__pad{display:flex;flex-direction:column;padding:var(--ts-space-2) var(--ts-space-4)}
+.ts-kit__comp .ts-locate{position:relative;right:auto;bottom:auto}
+.ts-kit__comp .ts-opener{margin:0;position:relative}

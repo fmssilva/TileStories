@@ -24,7 +24,6 @@ function startOpts(withInherit){var o=SEC_STARTS.slice();D.blocks.effects.filter
 
 /* ----- the Editor: Card ----- */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  var s1p=d.querySelector('[data-fo="s1peek"]');if(s1p)s1p.remove();
   setRow(d,"s1a","Opens at",row("Opens at",pseg("D.card.cardCfg.openAt",["peek","half"],["Peek","Half"]),"How far the card opens when a marker is tapped. It never opens Full by itself, so the wall stays in view (D8)."));
   setRow(d,"s1a","Half height max",row("Half height max",pslider("D.card.cardCfg.halfMax",0.30,0.60,0.01),"How much of the screen the Half stop covers; the wall stays visible above it. 0.40 is the measured Half (337.6 of 844 pt)."));
   addRows(d,"s1a",row("Full height",pseg("D.card.cardCfg.fullHeight",["top","strip"],["To the top","Leave a camera strip"]),"How high the card rises at Full: to the top of the screen, or 48 pt short so a strip of the live camera stays above it."),"Tap outside closes");
@@ -78,12 +77,19 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   var pgr=d.querySelector('[data-fo="s5pager"]');if(pgr){var b4=pgr.querySelector(".badge");if(b4)b4.remove();if(!innerOf(d,"s5pager"))pgr.insertAdjacentHTML("beforeend",'<div class="inner"></div>');
     addRows(d,"s5pager",'<div class="note">No options. Under Pages it is always there ("2 of 6" between chevrons, and the next page\'s edge with its icon and name): the way between pages without a swipe (WCAG 2.5.7). Under Tabs it shows while the bar is off. Set Card › Look › Layout to Pages to see it.</div>')}
   addRows(d,"s5expand",edRefRow("Open one at a time","D.card.cardCfg.openOne","4.1","s1b"));
-  addRows(d,"s5back",row("Page chips",pseg("D.card.ctl.pageChips",["true","false"],["Shown","Hidden"]),"Under the page's top bar: one icon chip per block of the section; a swipe goes to the next one."));
+  addRows(d,"s5pagechrome",row("Page chips",pseg("D.card.ctl.pageChips",["true","false"],["Shown","Hidden"]),"Under the page's top bar: one icon chip per block of the section; a swipe goes to the next one."));
   addRows(d,"s5sticky",row("Slides away while reading",pseg("D.card.ctl.stickySlide",["true","false"],["On","Off"]),"It slides away while the visitor reads down, and comes back on a move up or at the top or the end."));
   addRows(d,"s5term",row("Opens as",pseg("D.card.ctl.term.opens",["popup","under"],["Popup by the word","Under the paragraph"]),"Where a tap on an underlined word shows its definition; a second tap closes it.")+
     prow("Underline a term",pseg("D.card.ctl.term.underline",["first","every"],["The first time on the card","Every time"]),"Repeated underlines clutter the body text."));
   setRow(d,"s5loc","Style",row("Style",pseg("D.card.ctl.locate.style",["pin","pin_label","glass"],["Floating Pin","Pin + Label","Glass + Ping"]),"Pin + Label: the pin with \"Find it on the wall\" while there is room. Glass + Ping: the pin in a glass disc that pings."));
   addRows(d,"s5loc",'<div class="note">Hidden without the camera. It does not depend on the Navigation Bar.</div>');
+  /* each card part's foldout says which component draws it (App › Design system › Components) and what its use sets; a value another
+     node owns is a reference row to it, never a second switch (EDITOR_INDEX §1.4) */
+  addRows(d,"s5pagechrome",'<div class="note">A block may set its own page chrome (Blocks › its block › Page chrome: Override).</div>');
+  addRows(d,"s5opener",edRefRow("Start","D.card.secCfg.start","4.2","s2start")+edRefRow("Motion","D.card.secCfg.motion","4.2","s2start")+edRefRow("Colour","D.card.secCfg.colour","4.2","s2tint")+edRefRow("Its eyebrow: the section's name",null,"4.2","s2cfg"));
+  addRows(d,"s5frame",edRefRow("Look","D.card.secCfg.look","4.2","s2cfg")+edRefRow("Glass light","D.card.secCfg.glass","4.2","s2cfg")+edRefRow("Rim light","D.card.secCfg.rim","4.2","s2cfg")+
+    '<div class="note">Each block\'s own frame (Normal, Featured, Quiet) is set on the block (Blocks › its block, and Places › its POI › Card), under the Cards look.</div>');
+  CARD_PART_COMPS.forEach(function(x){if(innerOf(d,x[0]))addRows(d,x[0],compUseRows(x[1]))});
   /* new components: the viewers and the placed model chip */
   var s5=innerOf(d,"s5");if(s5){var anchor=s5.querySelector(':scope > [data-fo="s5term"]');
     var nv=comp("s5viewer","the full-screen picture: swipe, pinch, double tap",row("Counter",pseg("D.card.ctl.viewer.counter",["chips","count","none"],["Chips","3 of 12","None"]),"How the viewer shows which picture this is. Double tap zooms 2x; a pinch 1-4x; one finger pans when zoomed."))+
@@ -93,6 +99,9 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     ["s5viewer","s5player","s5chip"].forEach(function(o){var f=innerOf(d,o);if(f)f.insertAdjacentHTML("beforeend",ownbar(o)+ownPanels(o))})}
   return d.innerHTML});
 
+/* the card's parts and the components that draw them (components/): their foldouts in 4.1, 4.2 and 4.6 */
+var CARD_PART_COMPS=[["s1a","sheet"],["s1peek","chip"],["s2start","sectionOpener"],["s2next","nextUp"],["s5top","topBar"],["s5bar","navBar"],["s5contents","sheet"],["s5pager","iconButton"],["s5openrow","openRow"],
+  ["s5expand","openRow"],["s5back","iconButton"],["s5crumb","topBar"],["s5pagechrome","chipRow"],["s5prevnext","pageFoot"],["s5opener","sectionOpener"],["s5frame","blockFrame"],["s5loc","locatePin"],["s5sticky","button"]];
 /* ----- parts drawn alone (editor/plan.js's edPart): the card's sound policy (App › 1.5 Policy) and the visitor's Settings panel (App ›
    1.3 Screens › Settings and You); their data stays D.card.cardCfg until P4's D.app.policy (STATE_MAP) ----- */
 edPart("s1c",function(){return comp("s1c","what plays at once: another sound, earbuds, the locked screen",
@@ -113,54 +122,52 @@ function startOf(sec){return sec.start==="inherit"?D.card.secCfg.start:sec.start
 function ownStrip(){return '<div class="ownstrip" style="height:24px;background:repeating-linear-gradient(90deg,var(--fam) 0 12px,color-mix(in srgb,var(--fam) 35%,transparent) 12px 24px)"></div>'}
 on("cardScreen.before",function(){ui._gseen={}});
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  h=null;d.querySelectorAll(".chrome i").forEach(function(i){if(i.innerHTML.charCodeAt(0)===9776||i.textContent==="☰")i.innerHTML=SLIDERS});
+  h=null;
   var secs=d.querySelectorAll(".gsec[data-ref]"),runs=cardRuns(),total=D.poi.card.length,pages=D.card.cardCfg.layout==="pages";
   secs.forEach(function(x,i){var sid=x.dataset.ref.slice(4),sec=secById(sid);if(!sec)return;var st=startOf(sec);
-    if(D.card.secCfg.look==="open"&&st==="plain")x.style.background="none";
-    if(D.card.secCfg.look==="open"&&D.card.secCfg.colour==="neutral"&&st!=="plain")x.style.background="linear-gradient(to bottom, color-mix(in srgb,#8A8072 "+Math.round(D.card.secCfg.intensity*100)+"%, transparent) 0, transparent "+D.card.secCfg.tint+"px)";
-    if(D.card.secCfg.look==="cards"){if(D.card.secCfg.glass)x.classList.add("glasslit");if(D.card.secCfg.rim&&i===0){var b0=x.querySelector(".bprev");if(b0)b0.classList.add("rimlit")}}
+    /* the rim: on the first block under Cards (one rim, never two: D5), the block frame's rim */
+    if(D.card.secCfg.look==="cards"&&D.card.secCfg.rim&&i===0){var b0=x.querySelector(".bprev");if(b0)b0.classList.add("ts-frame","ts-frame--rim")}
     if(i>0&&D.card.secCfg.look==="open"&&D.card.secCfg.divSec!=="none"&&(st==="fade"||st==="plain")){var f=effectById(D.card.secCfg.divSec),dv=document.createElement("div");dv.className="secdiv";dv.innerHTML=D.card.secCfg.divSec==="own"?ownStrip():f?(f.grp==="edge"?edgeSvg(f):lineSvg(f)):"";x.parentNode.insertBefore(dv,x)}
-    if(D.card.secCfg.nextUp&&D.card.cardCfg.layout!=="accordion"){var ri=-1;runs.forEach(function(r,k){if(r.sec.id===sid&&ri<0)ri=k});var nx=runs[ri+1],nu=document.createElement("div");nu.className="nextup";
-      if(nx&&nx.blocks.length){var nb=nx.blocks[0],pos=D.poi.card.indexOf(nb)+1;nu.innerHTML='<div><small>'+TXH("nav_next_up")+'</small><b>'+esc(L(nx.sec.name))+' · '+esc(nb.kind)+'</b>'+(pages?"":'<span>'+esc(fmt(TXT("nav_next_up_position"),pos,total))+'</span>')+'</div><button type="button" data-nextsec="'+nx.sec.id+'">'+TXH("nav_next_button")+' &#8250;</button>'}
-      else nu.innerHTML='<div><b>'+TXH("nav_next_up_done")+'</b></div>';x.appendChild(nu)}});
-  var lp=d.querySelector(".lt-pages");if(lp){var ids=runs.map(function(r){return r.sec.id}),k=ids.indexOf(ui.activeSec);if(k<0)k=0;var nxs=secById(ids[(k+1)%ids.length]);
-    lp.innerHTML='<button type="button" data-pagesec="'+ids[(k-1+ids.length)%ids.length]+'" aria-label="'+TXH("nav_pager_previous")+'">&#8249;</button><span><b>'+esc(L(secById(ids[k]).name))+'</b> '+esc(fmt(TXT("nav_pager_position"),k+1,ids.length))+'</span><button type="button" data-pagesec="'+ids[(k+1)%ids.length]+'" aria-label="'+TXH("nav_pager_next")+'">&#8250;</button>';
-    lp.insertAdjacentHTML("afterend",'<button type="button" class="pgedge" data-pagesec="'+nxs.id+'"><i style="color:'+colVar(nxs.colour)+'">'+sicon(nxs.icon,16)+'</i>'+esc(L(nxs.name))+' &#8250;</button>')}
-  if(D.card.cardCfg.layout==="tabs"&&!D.card.ctl.bar.on){var tb=d.querySelector(".lt-tabs");if(tb){var ids2=runs.map(function(r){return r.sec.id}),k2=Math.max(0,ids2.indexOf(ui.activeSec)),cs=secById(ids2[k2]);
-    tb.insertAdjacentHTML("afterend",'<div class="lt-pages"><button type="button" data-pagesec="'+ids2[(k2-1+ids2.length)%ids2.length]+'" aria-label="'+TXH("nav_pager_previous")+'">&#8249;</button><span><i style="color:'+colVar(cs.colour)+'">'+sicon(cs.icon,14)+'</i> <b>'+esc(L(cs.name))+'</b> '+esc(fmt(TXT("nav_pager_position"),k2+1,ids2.length))+'</span><button type="button" data-pagesec="'+ids2[(k2+1)%ids2.length]+'" aria-label="'+TXH("nav_pager_next")+'">&#8250;</button></div>')}}
-  if(D.card.cardCfg.openOne&&D.card.cardCfg.layout==="accordion")d.querySelectorAll(".lt-acc").forEach(function(a){a.dataset.one="1"});
+    if(D.card.secCfg.nextUp&&D.card.cardCfg.layout!=="accordion"){var ri=-1;runs.forEach(function(r,k){if(r.sec.id===sid&&ri<0)ri=k});var nx=runs[ri+1],nb=nx&&nx.blocks[0];
+      /* Next up (Sections › Next Up): its component (components/card.js); its button's hook data-act="nextsec:<id>" */
+      x.insertAdjacentHTML("beforeend",nb?compHtml("nextUp",{eyebrow:TXT("nav_next_up"),title:L(nx.sec.name)+" · "+nb.kind,line:pages?"":fmt(TXT("nav_next_up_position"),D.poi.card.indexOf(nb)+1,total),button:{label:TXT("nav_next_button")+" ›",act:"nextsec:"+nx.sec.id}}):compHtml("nextUp",{end:TXT("nav_next_up_done")}))}});
+  var lp=d.querySelector(".card-pager");if(lp){var ids=runs.map(function(r){return r.sec.id}),k=ids.indexOf(ui.activeSec);if(k<0)k=0;var nxs=secById(ids[(k+1)%ids.length]);
+    lp.outerHTML=cardPager(ids[(k-1+ids.length)%ids.length],ids[(k+1)%ids.length],'<b>'+esc(L(secById(ids[k]).name))+'</b> '+esc(fmt(TXT("nav_pager_position"),k+1,ids.length)));
+    var lp2=d.querySelector(".card-pager");lp2.insertAdjacentHTML("afterend",'<div class="card-pgedge">'+compHtml("chip",{kind:"suggestion",label:L(nxs.name)+" ›",dot:"--ts-"+SEC_TOKEN_OF(nxs.colour),attrs:' data-pagesec="'+nxs.id+'"'})+'</div>')}
+  if(D.card.cardCfg.layout==="tabs"&&!D.card.ctl.bar.on){var tb=d.querySelector(".card-tabs");if(tb){var ids2=runs.map(function(r){return r.sec.id}),k2=Math.max(0,ids2.indexOf(ui.activeSec)),cs=secById(ids2[k2]);
+    tb.insertAdjacentHTML("afterend",cardPager(ids2[(k2-1+ids2.length)%ids2.length],ids2[(k2+1)%ids2.length],'<b>'+esc(L(cs.name))+'</b> '+esc(fmt(TXT("nav_pager_position"),k2+1,ids2.length))))}}
+  if(D.card.cardCfg.openOne&&D.card.cardCfg.layout==="accordion")d.querySelectorAll(".card-acc").forEach(function(a){a.dataset.one="1"});
   return d.innerHTML});
 on("renderPhone.before",function(keep){ph.classList.toggle("strips-whole",D.card.cardCfg.strips==="whole");
 });
 on("renderPhone.after",function(keep){var inCard=ui.view==="card",nb=document.getElementById("navbar"),c=D.card.ctl.bar;
   if(nb&&inCard){nb.innerHTML=navbar();var vis=D.card.sections.filter(shownOnBar);
     if(D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&c.pos==="top"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
-    nb.classList.toggle("nb-full",c.shape==="full");nb.classList.toggle("nb-glass",c.fill==="glass");nb.classList.toggle("nb-clear",c.fill==="clear")}
-  ["vset","csheet","peekrow"].forEach(function(k){var o=ph.querySelector("."+k);if(o)o.remove()});
-  if(inCard&&ui.stop==="peek"){var pr=document.createElement("div");pr.className="peekrow";pr.style.top=(stopTop("peek")+14)+"px";pr.innerHTML='<b>'+esc(L(D.poi.hero.title))+'</b><small>'+esc(L(UI.where))+'</small>';ph.appendChild(pr)}
+    nb.className=navBarCls()+(nb.classList.contains("hintring")?" hintring":"")}
+  [".vset",".card-contents",".ts-sheet__head--peek"].forEach(function(k){var o=ph.querySelector(k);if(o)o.remove()});
+  if(inCard&&ui.stop==="peek")ph.insertAdjacentHTML("beforeend",compHtml("sheet",{part:"head",peek:true,title:L(D.poi.hero.title),line:L(UI.where)}));
   if(inCard&&overlayOn("settings")){ph.insertAdjacentHTML("beforeend",settingsPanel())}
-  if(inCard&&overlayOn("contents")&&D.card.ctl.contents.on){ph.insertAdjacentHTML("beforeend",contentsSheet())}
-  var tb=ph.querySelector(".topband");if(tb)tb.querySelectorAll("i").forEach(function(i){if(i.textContent==="☰")i.innerHTML=SLIDERS})});
+  if(inCard&&overlayOn("contents")&&D.card.ctl.contents.on){ph.insertAdjacentHTML("beforeend",contentsSheet())}});
 scr.addEventListener("scroll",function(){if(ui.view!=="card")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed")nb.style.display=scr.scrollTop<200?"none":"";
-  var st=ph.querySelector(".sticky");if(st&&D.card.ctl.stickySlide){var y=scr.scrollTop,dir=y>(ui._lastY||0);st.classList.toggle("away",dir&&y>40&&y<scr.scrollHeight-scr.clientHeight-20);ui._lastY=y}},{passive:true});
+  var st=ph.querySelector(".card-sticky");if(st&&D.card.ctl.stickySlide){var y=scr.scrollTop,dir=y>(ui._lastY||0);st.classList.toggle("away",dir&&y>40&&y<scr.scrollHeight-scr.clientHeight-20);ui._lastY=y}},{passive:true});
 ph.addEventListener("click",function(e){var t=e.target;
-  var ch=t.closest(".chrome i, .topband i");if(ch&&ui.view==="card"&&ch.querySelector("svg")&&ch.innerHTML.indexOf("M4 7h9")>=0){e.stopPropagation();setOverlay("settings",!overlayOn("settings"));renderPhone(true);return}
+  var ch=t.closest('[data-act="cardsettings"]');if(ch&&ui.view==="card"){e.stopPropagation();setOverlay("settings",!overlayOn("settings"));renderPhone(true);return}
   if(t.closest("[data-vset-close]")){e.stopPropagation();setOverlay("settings",false);renderPhone(true);return}
   var vo=t.closest("[data-vis]");if(vo){e.stopPropagation();var p=vo.dataset.vis.split("|");if(p[0]==="lang"){setProfile("lang",p[1]);renderAll(true);return}if(p[0]==="feedback")P.vis.feedback=p[1]==="true";emit("profileChanged",p[0]);renderAll(true);return}
   /* a profile choice in Settings: the same P.profile field as the profile bar (setProfile, core/profile.js) */
   var pf=t.closest("[data-prof]");if(pf){e.stopPropagation();if(pf.disabled)return;var q=pf.dataset.prof.split("|");setProfile(q[0],q[1]);renderAll(true);return}
   if(t.closest("[data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
   if(t.closest("[data-csheet-close]")){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
-  var cr=t.closest(".csheet .crow.sec");if(cr){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
-  var nx=t.closest("[data-nextsec]");if(nx){e.stopPropagation();var el=scr.querySelector('[data-ref="sec:'+nx.dataset.nextsec+'"]');ui.activeSec=nx.dataset.nextsec;if(el)scr.scrollTo({top:el.offsetTop-60,behavior:scrollBehavior()});feedback("jump");return}
-  var acc=t.closest('.lt-acc[data-one="1"]');if(acc){var id=acc.dataset.accsec;Object.keys(ui.openSecs).forEach(function(k){if(k!==id)ui.openSecs[k]=false})}},true);
+  var cr=t.closest(".card-contents [data-csec]");if(cr){e.stopPropagation();setOverlay("contents",false);renderPhone(true);return}
+  var nx=t.closest('[data-act^="nextsec:"]');if(nx){e.stopPropagation();var nid=nx.dataset.act.slice(8),el=scr.querySelector('[data-ref="sec:'+nid+'"]');ui.activeSec=nid;if(el)scr.scrollTo({top:el.offsetTop-60,behavior:scrollBehavior()});feedback("jump");return}
+  var acc=t.closest('.card-acc[data-one="1"]');if(acc){var id=acc.dataset.accsec;Object.keys(ui.openSecs).forEach(function(k){if(k!==id)ui.openSecs[k]=false})}},true);
 /* the glossary: the first time only, and under the paragraph */
 on("gloss.html",function(h){if(D.card.ctl.term.underline!=="first")return h;ui._gseen=ui._gseen||{};
   return h.replace(/<span class="gterm" tabindex="0" data-gterm="([^"]*)" data-gdef="[^"]*">([\s\S]*?)<\/span>/g,function(m,id,w){if(ui._gseen[id])return w;ui._gseen[id]=1;return m})});
 on("storyScreen.before",function(){ui._gseen={}});
 ph.addEventListener("click",function(e){var g=e.target.closest(".gterm");if(!g||D.card.ctl.term.opens!=="under")return;setTimeout(function(){var p=ph.querySelector(".gpop");if(!p)return;var par=g.closest("p,.el-par,.el-lede")||g.parentNode;p.classList.add("under");par.insertAdjacentElement("afterend",p)},0)});
 on("modelSig.before",function(cx){var keep=ui.view;viewAs("card");var x=(sigWant(/langs|vis/)?settingsPanel():"")+(sigWant(/D\.card\.ctl\.contents|mins/)?contentsSheet():"");viewAs(keep);cx.panels=x});
-on("modelSig.sig",function(s,cx){return s+cx.panels+JSON.stringify({full:stopTop("full"),peek:stopTop("peek"),theme:themeClasses(),strips:D.card.cardCfg.strips,
+on("modelSig.sig",function(s,cx){return s+cx.panels+JSON.stringify({navbar:navBarCls(),full:stopTop("full"),peek:stopTop("peek"),theme:themeClasses(),strips:D.card.cardCfg.strips,
     bar:[D.card.ctl.bar.shape,D.card.ctl.bar.fill,D.card.ctl.bar.minBlocks<=D.poi.card.length,D.card.ctl.bar.showAt,D.card.ctl.bar.showFrom,D.card.ctl.bar.pos]})});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.card\\.cardCfg\\.(backBtn|openOne|earbuds|lockScreen|resume|audioOverlap)|D\\.card\\.ctl\\.(stickySlide|term\\.opens)|"));
 delete D.card.cardCfg.peekNext;
@@ -169,33 +176,33 @@ function secSel(id){return'[data-ref="sec:'+id+'"]'}
 var CTL_DEMOS={
   "D.card.cardCfg.openAt":{stop:function(){return D.card.cardCfg.openAt},wait:0,ring:"#grab|.hero"},
   "D.card.cardCfg.halfMax":{stop:"half",wait:0,ring:"#grab|.hero"},
-  "D.card.cardCfg.fullHeight":{stop:"full",wait:0,ring:".chrome|.hero"},
+  "D.card.cardCfg.fullHeight":{stop:"full",wait:0,ring:".scr > .ts-topbar|.hero"},
   "D.card.cardCfg.tapOutside":{stop:"half",wait:0,act:function(){var c=ph.querySelector("#camera");if(c)c.dispatchEvent(new MouseEvent("click",{bubbles:true}))},ringAfter:300,ring:function(){return ui.stop==="closed"?"#wall":".hero"}},
   "D.card.cardCfg.openOne":{block:"Practical Info",wait:0,act:function(){var e=phFind(blockAt("Practical Info").sel),x=e&&e.querySelector("[data-expand]");if(x)x.click()}},
-  "D.card.cardCfg.topBand":{stop:"full",past:true,wait:0,ring:".topband"},
+  "D.card.cardCfg.topBand":{stop:"full",past:true,wait:0,ring:"#topband .ts-topbar"},
   "D.card.cardCfg.strips":{block:"Gallery",wait:0},
-  "D.card.secCfg.glass":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},"D.card.secCfg.rim":{stop:"full",wait:0,scroll:".gsec",ring:".rimlit|.gsec"},
+  "D.card.secCfg.glass":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},"D.card.secCfg.rim":{stop:"full",wait:0,scroll:".gsec",ring:".ts-frame--rim|.gsec"},
   "D.card.secCfg.order":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
-  "D.card.secCfg.start":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .sstart|"+secSel("stories")},
-  "D.card.secCfg.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .sstart|"+secSel("stories")},
+  "D.card.secCfg.start":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
+  "D.card.secCfg.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
   "D.card.secCfg.divSec":{stop:"full",wait:0,scroll:".secdiv|"+secSel("stories"),ring:".secdiv|"+secSel("stories")},
   "D.card.secCfg.divider":{stop:"full",wait:0,scroll:secSel("about"),ring:secSel("about")+" .el-div|"+secSel("about")},
   "D.card.secCfg.colour":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")},"D.card.secCfg.intensity":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")},
-  "D.card.secCfg.nextUp":{stop:"full",wait:0,scroll:".nextup|"+secSel("about"),ring:".nextup|"+secSel("about")},
+  "D.card.secCfg.nextUp":{stop:"full",wait:0,scroll:".ts-nextup|"+secSel("about"),ring:".ts-nextup|"+secSel("about")},
   "D.card.ctl.bar.minBlocks":{stop:"full",past:true,wait:0,ring:barRing},"D.card.ctl.bar.showAt":{stop:"half",past:true,wait:0,ring:barRing},
   "D.card.ctl.bar.showFrom":{stop:"full",wait:0,ring:function(){return barRing()==="#navbar"?"#navbar":".hero"}},
   "D.card.ctl.bar.more":{stop:"full",past:true,wait:0,ring:"#navbar [data-navmore]|#navbar"},
   "D.card.ctl.jump.opens":{stop:"half",past:true,wait:0,act:function(){var b=ph.querySelector('#navbar [data-navsec="media"]');if(b)b.click()},ringAfter:700,ring:secSel("media")},
-  "D.card.ctl.pageChips":{view:"story",wait:0,ring:".pchips|.topbar"},
-  "D.card.ctl.stickySlide":{stop:"half",wait:0,act:function(){scr.scrollTop=420},ringAfter:300,ring:".sticky|#navbar"},
+  "D.card.ctl.pageChips":{view:"story",wait:0,ring:".card-pagechips|.scr > .ts-topbar"},
+  "D.card.ctl.stickySlide":{stop:"half",wait:0,act:function(){scr.scrollTop=420},ringAfter:300,ring:".card-sticky|#navbar"},
   "D.card.ctl.term.opens":{view:"story",wait:0,scroll:".gterm",act:function(){var g=scr.querySelector(".gterm");if(g)g.click()},ringAfter:200,ring:".gpop|.gterm"},
   "D.card.ctl.term.underline":{view:"story",wait:0,scroll:".gterm",ring:".gterm"},
-  "D.card.ctl.locate.style":{stop:"half",wait:0,ring:".locpin|.hero"},
+  "D.card.ctl.locate.style":{stop:"half",wait:0,ring:".ts-locate|.hero"},
   "D.card.ctl.viewer.counter":{view:"viewer",wait:0,ring:".vchips|.vtop span|.vtop"},
   "D.card.ctl.player.captions":{page:"Video",wait:0,ring:".vcap|.vplayer"}};
 ["indicator","labels","shape","fill","chosenIcon","chosenColour"].forEach(function(k){CTL_DEMOS["D.card.ctl.bar."+k]={stop:"full",past:true,wait:0,ring:barRing}});
-["on","rows","ticks","chips"].forEach(function(k){CTL_DEMOS["D.card.ctl.contents."+k]={stop:"full",past:true,wait:0,act:function(){setOverlay("contents",true);renderPhone(true)},ringAfter:60,ring:{on:".csheet|#navbar",rows:".csheet",ticks:".csheet .ctick|.csheet",chips:".csheet .cchips|.csheet"}[k]}});
+["on","rows","ticks","chips"].forEach(function(k){CTL_DEMOS["D.card.ctl.contents."+k]={stop:"full",past:true,wait:0,act:function(){setOverlay("contents",true);renderPhone(true)},ringAfter:60,ring:{on:".card-contents|#navbar",rows:".card-contents",ticks:".card-contents .ts-row__tick|.card-contents",chips:".card-contents .ts-chiprow|.card-contents"}[k]}});
 rowDemos(CTL_DEMOS);
 /* each section's own Start and Shown: that section on the card (Hidden: the bar it left) */
 rowDemos(function(key){var m=/^D\.card\.sections\.(\d+)\.(start|shown)$/.exec(key),sec=m&&D.card.sections[+m[1]];if(!sec)return;var s=secSel(sec.id);
-  return{stop:"full",wait:0,scroll:s+"|.gsec",ring:m[2]==="start"?s+" .sstart|"+s:function(){return ph.querySelector(s)?s:barRing()}}});
+  return{stop:"full",wait:0,scroll:s+"|.gsec",ring:m[2]==="start"?s+" .ts-opener__strip|"+s:function(){return ph.querySelector(s)?s:barRing()}}});

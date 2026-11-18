@@ -1,7 +1,7 @@
 /* Audiences: the ornaments an audience picks (Family: tile stickers on the eyebrows; Expert: no drop cap, no ornaments; its look,
    roundness and density are theme picks, core/profile.js). A hidden block is not drawn. */
 .audhidden{display:none!important}
-.ph[data-orn=stickers] .ey::before{content:"";display:inline-block;width:16px;height:16px;margin-right:7px;vertical-align:-3px;border-radius:3px;
+.ph[data-orn=stickers] .ts-opener__eyebrow::before{content:"";display:inline-block;width:16px;height:16px;margin-right:7px;vertical-align:-3px;border-radius:3px;
   background:radial-gradient(circle at 0 0,#1F4E9C 0 5px,transparent 5.5px),radial-gradient(circle at 100% 100%,#1F4E9C 0 5px,transparent 5.5px),radial-gradient(circle,#1F4E9C 0 2.2px,transparent 2.6px),#F4EEE3;box-shadow:inset 0 0 0 1px rgba(31,78,156,.35)}
 .ph[data-orn=off] .dropcap::first-letter{float:none;font:inherit;padding:0;color:inherit}
 .ph[data-orn=off] .secdiv{display:none}

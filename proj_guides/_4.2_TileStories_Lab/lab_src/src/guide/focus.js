@@ -74,7 +74,7 @@ function fcTick(){G.fcRaf=0;var sp=ph.querySelector(".gspot:not(.gdspot)");if(!G
 var FC_BAR_W=4,FC_BAR_GAP=6;
 /* the card's own top bar over its scroll (the close, the title band, settings): what lies under it is not seen; its bottom in the
    phone's px (at least 0) */
-function cardTopClear(){var p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth||1,y=0;ph.querySelectorAll(".topband,.chrome,.sticky,.topbar").forEach(function(e){var r=e.getBoundingClientRect();if(r.height>1&&r.top-p.top<140&&getComputedStyle(e).display!=="none")y=Math.max(y,(r.bottom-p.top)/q)});return y}
+function cardTopClear(){var p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth||1,y=0;ph.querySelectorAll("#topband,.scr > .ts-topbar,.card-sticky").forEach(function(e){var r=e.getBoundingClientRect();if(r.height>1&&r.top-p.top<140&&getComputedStyle(e).display!=="none")y=Math.max(y,(r.bottom-p.top)/q)});return y}
 /* the block's drawn height: its seen box, from its first drawn part's top to its last's bottom (not the item's own spacing) */
 function fcBarRect(el){var r=visRect(el),t=Infinity,b=-Infinity;[].forEach.call(el.children,function(k){var q=k.getBoundingClientRect();if(q.height>1){t=Math.min(t,q.top);b=Math.max(b,q.bottom)}});
   return t<b?{left:r.left,top:Math.max(r.top,t),bottom:Math.min(r.bottom,b)}:r}

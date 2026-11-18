@@ -35,7 +35,7 @@ const url = labUrl('#probe');
 
   // ---------- [mode] the visitor's Settings, by real taps ----------
   const c0 = await cls('ph'), l0 = await look();
-  await R('var c=[].slice.call(ph.querySelectorAll(".chrome i, .topband i")).filter(function(i){return i.querySelector("svg")&&i.innerHTML.indexOf("M4 7h9")>=0})[0];c&&c.setAttribute("data-t10h","set");""');
+  await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t10h","set");""');
   await tap('#ph [data-t10h="set"]'); await tap('#ph [data-prof="mode|dark"]');
   const c1 = await cls('ph'), l1 = await look(), steps1 = await R('undoPast.length');
   const diff = (a, b) => { const A = a.split(' '), B = b.split(' '); return { gone: A.filter(x => !B.includes(x)), came: B.filter(x => !A.includes(x)) } };
@@ -85,7 +85,7 @@ const url = labUrl('#probe');
 
   // ---------- [accent] App › Accent = Garden ----------
   await R('sheetTo("full");renderPhone(false);""'); await W(300);
-  const openRow = () => R('var s=blockAt("Story"),e=s&&scr.querySelector(s.sel.split("|")[0]+" .open");e?getComputedStyle(e).color:"none"');
+  const openRow = () => R('var s=blockAt("Story"),e=s&&scr.querySelector(s.sel.split("|")[0]+" .ts-openrow");e?getComputedStyle(e).color:"none"');
   const a0 = await openRow();
   await tap('#ed [data-set="@D.app.theme.accent"][data-v="garden"]');
   const a1 = await openRow();

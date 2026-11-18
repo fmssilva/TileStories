@@ -126,9 +126,13 @@ function appCompRows(id){var sp=COMPONENTS[id],look=themeOption("look",profileNo
       ctrl=op.values.length>4?psel(path,op.values.map(function(v,i){return[v,op.labels[i]]})):pseg(path,op.values,op.labels);
     if(pk!==undefined)ctrl+=note('The '+esc(APP_OPT_LABEL[look.option]||look.option)+' look picks '+esc(op.labels[op.values.indexOf(pk)]||pk)+': this row applies with Premium.');
     return row(op.label,ctrl,op.help+((op.varies||[]).indexOf("theme")>=0?" Varies by theme (EDITOR_INDEX §1.4): a look's own pick wins over this one.":""))}).join("")+
+    /* a card part has no app-wide option: its uses' settings are the card's (Detail Card), edited there; here, a reference to them */
+    (sp.home?edRefRow("Its settings",null,sp.home.node,sp.home.fo):"")+
     rowRo("Each use sets",sp.props.map(function(p){return p[0]+": "+p[1]}).join(" · "),"The declared properties: what a screen, a block or the guide sets on its own use of the part (EDITOR_INDEX §1.4: declared properties only). Every other value is the component's, read from the theme.")+
     rowRo("Unity",sp.unity,"Its home in Unity: Runtime/UI/Components/ (the rule UiRenderTargetGuardTests: a component never names its host).")}
 // The foldout: one sub-foldout per component
+/* a part's use rows (Detail Card's foldouts): the component that draws it, a reference to its own rows in 1.2, what this use sets */
+function compUseRows(id){var sp=COMPONENTS[id];return edRefRow("Drawn by: "+sp.name,null,"1.2","ap:c:"+id)+rowRo("This use sets",sp.props.map(function(p){return p[0]}).join(" · "),"Its declared properties (EDITOR_INDEX §1.4): what the card sets on its own use of the part; every other value is the component's, read from the theme.")}
 function appComponents(){return note("The app's UI kit: W's App design on the theme's tokens, with B's good options merged in and the approved options of the component gate (merge plan call 17). Each option is picked once for the app; each use sets only its declared properties. A row's ▸ opens the kit page (Lab only) at the part.")+
   COMP_ORDER.map(function(id){return fo("ap:c:"+id,esc(COMPONENTS[id].name)+' <span class="sub">· '+esc(kitOptLine(id))+'</span>',null,appCompRows(id),2)}).join("")}
 /* opening a component's foldout shows its part on the kit page (editor/focus.js) */
@@ -172,12 +176,12 @@ ed.addEventListener("click",function(e){var t=e.target.closest("[data-tsreset]")
 /* each row's demo: the part it changes */
 rowDemos({
   "D.app.theme.mode":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
-  "D.app.theme.accent":{block:"Story",wait:0,scroll:function(){return blockAt("Story").sel.split("|")[0]+" .open"},ring:function(){return blockAt("Story").sel.split("|")[0]+" .open"}},
+  "D.app.theme.accent":{block:"Story",wait:0,scroll:function(){return blockAt("Story").sel.split("|")[0]+" .ts-openrow"},ring:function(){return blockAt("Story").sel.split("|")[0]+" .ts-openrow"}},
   "D.app.theme.look":{stop:"half",wait:0,ring:".hero|.gsec"},
   "D.app.theme.roundness":{block:"Story",wait:0},
   "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list"},
   "D.app.theme.glass":{wall:true,wait:0,ring:".xp-open"},
-  "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .sstart|"+secSel("stories")},
+  "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
   "D.app.motion.reduced":{stop:"half",wait:0,act:function(){setProfile("motion","reduced");renderAll(true);var g=scr.querySelector('[data-go="story"]');if(g)g.click()},ring:".hero|.gsec"}});
 /* an audience's row: the phone previews that audience (P.profile, the profile bar shows it); a time's row: Settings, at that time. The
    self-test's phone is an Explorer, so another audience's look, time and options are behaviour there: their demo shows them */

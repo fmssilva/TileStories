@@ -2,7 +2,9 @@
 /* ----- pages: every kind with a page; page chips; the picture viewer; the video player ----- */
 ui.pageKind="Timeline";ui.viewerAt=0;
 function pageChips(kind){if(!D.card.ctl.pageChips)return "";var sid=secOfKind(kind),sib=D.poi.card.concat(LAB.demoCard).filter(function(b,i,a){return secOfKind(b.kind)===sid&&a.findIndex(function(x){return x.kind===b.kind})===i});
-  return '<div class="pchips">'+sib.map(function(b){return'<button type="button" data-go="'+(b.kind==="Story"?"story":b.kind==="Gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'" aria-pressed="'+(b.kind===kind)+'">'+sicon(secById(sid).icon,13)+esc(kindName(b.kind))+'</button>'}).join("")+'</div>'}
+  /* the chip row (components/chips.js): one filter chip per block of the page's section, the page's own selected; a chip reaches the 48 pt target */
+  return '<div class="card-pagechips">'+compHtml("chipRow",{layout:"scroll",chips:sib.map(function(b){return compHtml("chip",{label:kindName(b.kind),on:b.kind===kind,dot:"--ts-"+SEC_TOKEN_OF(secById(sid).colour),
+    attrs:' data-go="'+(b.kind==="Story"?"story":b.kind==="Gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'"'})})})+'</div>'}
 function kpageBody(k){var o=function(key){return kopt(k,key)};
   if(k==="Timeline")return '<div class="tl">'+[["c. 1500","The court moves to the river"],["1580s","The Torreão rises"],["1755","Earthquake, fire and tsunami"],["1758","The Pombaline plan"]].map(function(e){return'<div><b>'+e[0]+'</b><span>'+e[1]+'</span></div>'}).join("")+(o("now")==="true"?'<div><b>'+TXH("timeline_now")+'</b><span>The Praça do Comércio</span></div>':"")+'</div>';
   if(k==="Dialogue")return KPREV.Dialogue(D.poi.card.filter(function(b){return b.kind==="Dialogue"})[0]||{kind:"Dialogue"})+'<div class="dlg"><p class="them">'+esc(L(T("It rises at the corner, over the water.","Ergue-se no canto, sobre a água.")))+'</p></div><div class="dopts"><button type="button">'+TXH("dialogue_again")+'</button></div>';
@@ -24,7 +26,7 @@ screenDef("kpage",{name:"A block's page",draw:kpageScreen,over:"card"});screenDe
 /* a page is drawn in the card screen's frame: the card's layers as for the card, then the page in the sheet and the card's own layers hidden */
 on("renderPhone.before",function(keep,cx){var s=SCREEN[ui.view];if(s&&s.over){cx.page=ui.view;cx.unview=viewAs(s.over)}});
 on("renderPhone.after",function(keep,cx){if(cx.page){cx.unview();scr.innerHTML=screenHtml();scr.style.top="0px";
-    var nb=document.getElementById("navbar");if(nb)nb.style.display="none";["locpin","sticky","vset","csheet","peekrow","topband"].forEach(function(k){var o=ph.querySelector("."+k);if(o)o.style.display="none"});
+    var nb=document.getElementById("navbar");if(nb)nb.style.display="none";[".ts-locate",".card-sticky",".vset",".card-contents",".ts-sheet__head--peek","#topband"].forEach(function(k){var o=ph.querySelector(k);if(o)o.style.display="none"});
     var w=document.getElementById("wall");if(w)w.style.display="none";var gb=document.getElementById("grab");if(gb)gb.style.display="none"}});
 document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t))return;var g=t.closest('[data-go="kpage"]');if(g&&!t.closest(".kq button")){e.stopPropagation();ui.pageKind=g.dataset.kind;goScreen("kpage");renderPhone(false);return}
   var gp=t.closest('[data-go="story"][data-kind],[data-go="gallery"][data-kind]');if(gp&&ui.view!=="card"){e.stopPropagation();goScreen(gp.dataset.go);renderPhone(false);return}

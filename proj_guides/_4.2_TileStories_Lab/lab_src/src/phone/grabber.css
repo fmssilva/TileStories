@@ -1,11 +1,8 @@
 /* v8f: close and settings pinned to the sheet's top; a bigger grabber target; a redraw in place has no entrance */
-.scr > .chrome{position:sticky;top:12px;left:auto;right:auto;height:0;margin:0 12px;align-items:flex-start}
-.grab{width:96px;height:32px;margin-left:-48px}
-.grab::after{left:30px;right:30px;top:9px}
-.grab:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:8px}
+/* the card's top bars (components/surfaces.js's top bar): over the hero, its pair pinned to the sheet's top (no height of its own, so the
+   hero starts under it); a page's bar sticks to the page's top; after the hero, the band (#topband) above the sheet */
+.scr > .ts-topbar--over-media{position:sticky;top:var(--ts-space-1);z-index:4;height:0;padding:0 var(--ts-space-1);overflow:visible}
+.scr > .ts-topbar:not(.ts-topbar--over-media){position:sticky;top:0;z-index:4}
+#topband{position:absolute;left:0;right:0;top:0;z-index:var(--ts-layer-sheet)}
+#grab{z-index:calc(var(--ts-layer-sheet) + 1)}
 .scr.still .mv{transition:none!important}
-/* the Locate Button rides up with the bar; its label folds into the pin */
-.locpin{transition:bottom .3s cubic-bezier(.2,.8,.2,1)}
-.locpin .loclab{display:inline-block;max-width:220px;white-space:nowrap;overflow:hidden;transition:max-width .35s ease,opacity .25s ease,padding .35s ease,margin .35s ease}
-.locpin .loclab.fold{max-width:0;opacity:0;padding-left:0!important;padding-right:0!important;margin-right:-8px}
-.ts-motion-reduced .locpin,.ts-motion-reduced .locpin .loclab{transition:none}

@@ -99,7 +99,7 @@ window.addEventListener("pointerdown",function(e){if(!e.isTrusted||!ph.contains(
 window.addEventListener("wheel",function(e){if(e.isTrusted&&DH.job&&ph.contains(e.target)&&DH.job.kind!=="travel")dhKill()},{capture:true,passive:true});
 /* ----- the tour's moves: a step in another view, reached as a visitor would (22.3) ----- */
 function dhWay(st){if(ui.view==="card"&&st.view==="story"){var g=scr.querySelector('.item[data-ref] [data-go="story"]');if(!g)return null;return{kind:"open story",el:g,item:g.closest(".item[data-ref]")}}
-  if(ui.view==="story"&&st.view==="card"){var b=scr.querySelector('.topbar [data-go="card"]');return b?{kind:"back to the card",el:b}:null}return null}
+  if(ui.view==="story"&&st.view==="card"){var b=scr.querySelector('.ts-topbar [data-go="card"]');return b?{kind:"back to the card",el:b}:null}return null}
 on("runStep.travel",function(st){if(!st||!G.on)return;if(G.trav&&G.trav.i===G.i&&G.trav.done)return;if(st.view===ui.view)return;
   var sh=G.trShown;if(!sh||Math.abs(sh.i-G.i)!==1||sh.view!==ui.view)return;var way=dhWay(st);if(!way)return;
   var tr=G.trav={i:G.i,done:false,way:way.kind,at:performance.now()};DH.log.push({travel:way.kind,i:G.i,at:tr.at});dhTravel(tr,way);return true});
@@ -153,5 +153,5 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
   return d.innerHTML});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(hand|inUse|"));
 /* each row's demo: from the flip card to the story (the hand taps the story's preview, the page opens); the flip card in use */
-rowDemos({"D.guide.hand":{tour:"g2",act:function(){stopSpeech();G.paused=false;next()},ringAfter:900,ring:'.dhand|.dhripple|.topbar|[data-ref="b:b_story"]'},
+rowDemos({"D.guide.hand":{tour:"g2",act:function(){stopSpeech();G.paused=false;next()},ringAfter:900,ring:'.dhand|.dhripple|.scr > .ts-topbar|[data-ref="b:b_story"]'},
   "D.guide.inUse":{tour:"g2",ringAfter:1600,ring:'[data-ref="b:b_fun"]'}});

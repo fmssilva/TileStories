@@ -3,12 +3,11 @@ header .lede,header nav.steps{display:none}header h1{font-size:calc(26px*var(--t
 .view > .vbar{display:none}
 #hint{display:none!important}
 .hero{transition:height .35s cubic-bezier(.2,.8,.2,1)}
-.peekrow{left:0!important;right:0!important;height:64px;padding:12px 20px 0;background:var(--ts-sheet-open);border-radius:22px 22px 0 0;box-sizing:border-box}
 /* editor tools: red dashes and the EDITOR tag; never the app's look */
 .ptool{border:1.5px dashed #FF5A6A!important;background:rgba(40,10,14,.9)!important;align-items:center}
 .ptool .egrip{cursor:grab;color:#FFB3BA;font-size:calc(15px*var(--ts-text-step,1));padding:0 4px;touch-action:none;user-select:none}
 .ptool .lbl{font:700 calc(9px*var(--ts-text-step,1))/1 var(--mono)!important;letter-spacing:.06em;color:#2A0A0E!important;background:#FF8A96;padding:3px 5px;border-radius:4px;margin-right:2px;opacity:1!important}
-.ptool{max-width:calc(100% - 20px);flex-wrap:wrap;row-gap:4px}.grab{z-index:11!important}
+.ptool{max-width:calc(100% - 20px);flex-wrap:wrap;row-gap:4px}
 .testtile{border-color:#C2333F!important;background:repeating-linear-gradient(135deg,#FFF1F2 0 10px,#FFE3E6 10px 20px)!important}
 .testtile b{color:#85141E!important}.testtile em{color:#85141E!important}
 .ts-app.ts-mode-dark .testtile{background:repeating-linear-gradient(135deg,#2A1215 0 10px,#331619 10px 20px)!important}.ts-app.ts-mode-dark .testtile b,.ts-app.ts-mode-dark .testtile em{color:#FF8A96!important}

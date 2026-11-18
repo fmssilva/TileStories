@@ -1,7 +1,10 @@
 /* The phone: renderPhone, the screens' top bar, the demo screen, show and the phone's own taps. */
 /* ---------- phone ---------- */
 var scr=document.getElementById("scr"),ph=document.getElementById("ph"),hint=document.getElementById("hint"),fit=document.getElementById("fit");
-function topbar(crumb){var ans=firstAnswer("topbar.answer",crumb);if(ans!==undefined)return ans;return '<div class="topbar"><button type="button" data-go="card" aria-label="'+TXH("page_back")+'">&#8249;</button><span>'+esc(L(D.poi.hero.title))+' &#8250; '+crumb+'</span></div>';}
+/* a page's top bar: the top bar component (components/surfaces.js), its back to the card and the breadcrumb (the point › its section ›
+   the page); a module may answer another (card/chrome.js: the breadcrumb Off) */
+function topbar(crumb){var ans=firstAnswer("topbar.answer",crumb);if(ans!==undefined)return ans;
+  return compHtml("topBar",{lead:"back",trail:"none",form:"compact",crumb:esc(L(D.poi.hero.title))+' &#8250; '+crumb,go:{lead:"card"},aria:{lead:TXT("page_back")}})}
 function layerHead(t,s){return '<div class="layerhead">'+t+'<small>'+s+'</small></div>'}
 function demoScreen(){var h=topbar("<b>"+esc(L(UI.demo))+"</b>")+'<div class="pg">';
   h+=layerHead("Motion","Each motion on real parts. Motion Family: <b>"+esc((motionById(D.blocks.family)||{}).name)+"</b> · Replay: <b>"+(D.blocks.replay==="every"?"Every Pass":"Once")+"</b>.");
@@ -19,7 +22,7 @@ function renderPhone(keep){if(noDraw)return;var cx={};emitLatestFirst("renderPho
   themeMark(ph);
   scr.innerHTML=screenHtml();
   document.getElementById("ptool").innerHTML=ptool();
-  var nb=document.getElementById("navbar");nb.innerHTML=navbar();nb.style.display=ui.view==="card"?"":"none";
+  var nb=document.getElementById("navbar");nb.innerHTML=navbar();nb.className=navBarCls();nb.style.display=ui.view==="card"?"":"none";
   hint.style.display=ui.view==="card"?"":"none";hint.firstChild.textContent="The card · "+L(D.poi.hero.title);
   splitPieces();scr.scrollTop=top;observe();initTransitions();initBoxes();onScroll(scr);applyFocus();
   emit("renderPhone.after",keep,cx)}

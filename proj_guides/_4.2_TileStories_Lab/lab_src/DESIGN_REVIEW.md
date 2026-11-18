@@ -133,15 +133,15 @@ Each with its image and the round that should fix it. Measured values are from t
 | I3 | B | Ask about the view | five chips in one row wrap to four lines each; the field's placeholder is dark on dark; a blue gradient pill (off the accent list, gradients) | `issues_1` I3 | P3.4 |
 | I4 | W | Playful chips with an icon (Settings, interests) | the icon disc breaks out of the chip's 9-slice frame, so each chip shows a second frame behind it | `issues_1` I4 | P3.2 (the chip's Playful frame) |
 | I5 | W | Coming soon, Playful, text L | the main button falls under the fold of the page (scroll needed to see the one action; guess: a sticky foot fixes it) | `issues_1` I5 | P4 |
-| I6 | B | the card, every section | ✦, Azu, the Locate pin and Up next float over the text above the section bar | `issues_1` I6 | P3.3 + P4 (the one bar) |
-| I7 | B | the card's About section | "TEST · NOT IN THE APP · Demo Components" shows inside the visitor's card | `issues_1` I7 | P3.3 (developer-only, hidden in the visitor's view) |
+| I6 | B | the card, every section | ✦, Azu, the Locate pin and Up next float over the text above the section bar | `issues_1` I6 | the card's part done (P3.3a: the foot band, `card/chrome.js`'s `cardFoot`, held by `tests/test10z` [clear]); the one bar P4 |
+| I7 | B | the card's About section | "TEST · NOT IN THE APP · Demo Components" shows inside the visitor's card | `issues_1` I7 | done (P3.3a: Off by default, and shown only in the Editor's view, the Detail Card tab; `tests/test10z` [dev-only]) |
 | I8 | W | onboarding, text L | the eyebrow wraps to three lines beside the Light / EN / Large chips | `issues_1` I8 | P4 |
 | I9 | B | Settings | 11 px group labels, 40 pt pills, 23 targets under 44 measured | `issues_1` I9, `sbs_05` | P4 (W's Settings) |
 | I10 | B | every screen | text under 13 px: wall labels 11, the hero eyebrow 11, Up next 10.5, the card's section labels 11, Contents 12, the dock's meta 12 (8-12 texts per card screen measured; the ratchet counts 186) | `sbs_09`, `sbs_10` | P3 (the ratchet to 0) |
 | I11 | B | every screen | text L does not reach labels, buttons, chips or the hero (the measured minimum is the same at L) | `sbs_10` | P1b.2 (running) |
 | I12 | B | every dark sheet | Premium dark `#0F1012` and Playful dark `#221D45`, not call 10's `#1C1A17` and navy | `sbs_06`, `sbs_01` | P3.1 (the palettes) |
 | I13 | B | the dock | the app accent is not used: mint ring (dark), magenta Pause and a pink-to-blue wash (light) | `sbs_08` | P3.4 |
-| I14 | B | Story and block pages | back button 30 × 34, page chips 29 high | `sbs_09` | P3.3 |
+| I14 | B | Story and block pages | back button 30 × 34, page chips 29 high | `sbs_09` | done (P3.3a: the back an icon button S 36 in the 48 target, the chips 32 in it; `tests/test10z` [targets]) |
 | I15 | B | tablet | sheets and Settings stretch across the whole width | `sbs_11` | P4 (the column rule) |
 | I16 | B | the guide | two mascots: the 3D Azu on the wall and a tile-cube face in the dock | `sbs_08` | P5 / Q3 |
 | I17 | W | the tapped card | the eyebrow at 11.5 pt and the action labels at 12.5 pt (under the 13 pt floor) | `sbs_03` | P4 (On tap) |

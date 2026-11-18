@@ -176,7 +176,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `wallTip` | gone (a test checks it stays unset) | `ui.wallTip` | -- (runtime) | -- |
 | `lastMove` | gone (a test checks it stays unset) | `ui.lastMove` | -- (runtime) | -- |
 | `openedAt` | gone (a test checks it stays unset) | `ui.openedAt` | -- (runtime) | -- |
-| `test` | Preview & Test: the demo card on or off, its marker | `LAB.test` | Lab-only | card/demo-card, core/state, editor/shell |
+| `test` | Preview & Test: the demo tile on or off (Off by default; shown only in the Editor's view, the Detail Card tab: `testTileShown`), its marker | `LAB.test` | Lab-only | card/demo-card, core/state, editor/shell |
 | `previewBar` | the preview bar shown | `LAB.previewBar` | Lab-only | card/demo-card, phone/preview-bar |
 | (new) `phone` | the preview bar's stand-ins for the phone's own settings (null: this computer's): its language, and its Reduce Motion (true / false) | `LAB.phone` (`{lang, reduce}`) | Lab-only (in the app: the phone's own language and its accessibility setting) | phone/preview-bar (defaults and the buttons) |
 | `ptoolPos` | the preview bar's place | `LAB.ptoolPos` | Lab-only | phone/preview-tools |

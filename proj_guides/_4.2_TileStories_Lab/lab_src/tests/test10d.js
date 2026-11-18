@@ -47,7 +47,7 @@ const url = labUrl('#probe');
   s = await st(); e = await ev();
   ok('[order] a page opened by a tap: its screen, the card in the history', s.view === pageSel && JSON.stringify(s.history) === '["card"]', [pageSel, s]);
   ok('[event] ...one screenChanged (screen)', e.length === 1 && e[0] === 'screen:' + pageSel, e);
-  await tap('#scr .topbar [data-go="card"]');
+  await tap('#scr .ts-topbar [data-go="card"]');
   s = await st(); e = await ev();
   ok('[order] the page\'s back arrow (go card): back to the card at its stop, the card out of the history (no loop)', s.view === 'card' && s.stop === 'full' && s.history.length === 0, s);
   ok('[event] ...one screenChanged', e.length === 1 && e[0] === 'screen:card', e);
@@ -56,7 +56,7 @@ const url = labUrl('#probe');
 
   // ---------- [overlays] [back] ----------
   await R('sheetTo("half");renderPhone(false);window.__sc.length=0;""'); await W(400);
-  const setSel = await R('var c=[].slice.call(ph.querySelectorAll(".chrome i, .topband i")).filter(function(i){return i.querySelector("svg")&&i.innerHTML.indexOf("M4 7h9")>=0})[0];c?(c.setAttribute("data-t10d","set"),1):0');
+  const setSel = await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c?(c.setAttribute("data-t10d","set"),1):0');
   await tap('#ph [data-t10d="set"]');
   s = await st(); e = await ev();
   ok('[overlays] Settings by a real tap on the card\'s chrome: the overlay "settings", its panel shown', JSON.stringify(s.overlays) === '["settings"]' && await R('!!ph.querySelector(".vset")'), [setSel, s]);

@@ -65,4 +65,4 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.ca
 /* the self-test's view of the phone includes the chips and what a lens hides */
 on("modelSig.sig",function(h){return h+"#lens:"+(lensOn()?(D.card.lensCfg.story?"s":"")+P.lens+"|"+D.wall.lenses.map(function(l){return l.id+":"+L(l.name)}).join(",")+"|"+JSON.stringify(D.wall.tags):"off")});
 /* each row's demo: the See it as chips under the hero; on the story page */
-rowDemos({"D.card.lensCfg.on":{stop:"full",ring:".lensbar|.hero"},"D.card.lensCfg.min":{stop:"full",ring:".lensbar|.hero"},"D.card.lensCfg.story":{view:"story",ring:".lensbar|.topbar"}});
+rowDemos({"D.card.lensCfg.on":{stop:"full",ring:".lensbar|.hero"},"D.card.lensCfg.min":{stop:"full",ring:".lensbar|.hero"},"D.card.lensCfg.story":{view:"story",ring:".lensbar|.scr > .ts-topbar"}});

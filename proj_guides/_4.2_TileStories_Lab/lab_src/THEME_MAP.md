@@ -5,7 +5,10 @@ mode, the card's table on `var(--ts-…)`, the profile model (`core/profile.js`)
 the guide's palettes on the roles and the theme gate's approved items (merge plan §5 calls 15 and 17; App › Design system › Additions for
 the ThemeAsset lists them); P3.2 the component registry on the table (`src/components/`: call 15's D2-D9 sizes built, the card-level
 metrics the parts read in `D.theme.card` pinned to `CardTokens.uss`, COMPONENT_MAP decision 1 settled, Playful's component picks and its
-9-slice frames); P3.3-P3.4 the rest of B's colours (the theme's ratchet, `tools/theme_ratchet.py`) on those components; P4 W's screens.
+9-slice frames); P3.3a the card's chrome on those components (the sheet, the top bars, the nav bar on CardTokens' 64 / 48 / 13, the Locate pin on the
+locate tokens, the opener, the frame, the page foot and chrome, Next up, Contents: their literals gone from `phone/sheet.css`,
+`phone/grabber.css`, `card/controls.css`, `card/card-base.css`, `core/base.css`); P3.3b-P3.4 the rest of B's colours (the theme's ratchet,
+`tools/theme_ratchet.py`: the card's states and cues, the blocks, the panels, the guide) on those components; P4 W's screens.
 
 **The registry's sizes (P3.2).** Theme tokens (`D.theme.shared`): call 15 D2-D8, `--ts-icon-button-m` 44, `--ts-icon-button-l` 52 (D1, the
 small one, is the card's `--ts-chrome-disc` 36), `--ts-switch-width / -height / -thumb` 52 / 32 / 24, `--ts-slider-thumb` 28, `--ts-bubble-tail`

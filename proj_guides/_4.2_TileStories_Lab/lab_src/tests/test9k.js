@@ -200,17 +200,17 @@ const url = labUrl('#probe');
   // ---------- 8. the ✦ fix: on the card past the hero, the ✦ and Azu cover 0 px of words, at every scroll ----------
   await fresh('');
   await R('ui.view="card";ui.stop="full";renderPhone(false)');
-  const star = await R(`var out=[],H=scr.scrollHeight;for(var k=0;k<14;k++){scr.scrollTop=Math.round(700+k*(H-700)/13);fabLayer();var w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w){out.push(null);continue}var band=ph.querySelector(".gbband"),bt=band?gdPR(band).t:1e9,a=0;
+  const star = await R(`var out=[],H=scr.scrollHeight;for(var k=0;k<14;k++){scr.scrollTop=Math.round(700+k*(H-700)/13);fabLayer();var w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w){out.push(null);continue}var band=ph.querySelector(".ts-sheet__foot"),bt=band?gdPR(band).t:1e9,a=0;
       var mine=[].map.call(w.children,function(x){return gdPR(x)}).filter(function(r){return r.b>r.t});
       scr.querySelectorAll("b,span,small,p,label,button,h1,h2,h3,h4,div,i,em,strong,a,li,td").forEach(function(x){if(x.children.length||!String(x.textContent).trim()||!gdSeen(x))return;var r=gdPR(x);r={l:r.l,t:r.t,r:r.r,b:Math.min(r.b,bt+20)};if(r.b<=r.t)return;mine.forEach(function(m){a+=gdOver(m,r)})});
       out.push([Math.round(a),!!band,Math.round(bt),Math.round(Math.min.apply(null,mine.map(function(m){return m.t})))])}out`);
   const seen = star.filter(Boolean);
   ok('The ✦ fix: on the card past the hero, at 14 scroll positions, the ✦ and Azu cover 0 px of visible words (a band of the card\'s paper behind them, from above them to the foot)', seen.length >= 10 && seen.every(s => s[0] === 0 && s[1] && s[2] + 20 <= s[3]), star);
   await R('cuePlace("ba")'); await W(900); await R('fabLayer()');
-  const capState = await R('var w=ph.querySelector(".gbtn-wrap:not(.intour)"),band=ph.querySelector(".gbband"),go=[].filter.call(scr.querySelectorAll("*"),function(x){return/^Go to this part/.test(x.textContent.trim())}).pop();if(!w||!go)null;else{var g=gdPR(go),bt=band?gdPR(band).t:1e9;[g.t>=bt||gdOver(g,gdPR(w.querySelector(".gbtn")))===0,Math.round(bt),Math.round(g.t),scr.style.paddingBottom]}');
+  const capState = await R('var w=ph.querySelector(".gbtn-wrap:not(.intour)"),band=ph.querySelector(".ts-sheet__foot"),go=[].filter.call(scr.querySelectorAll("*"),function(x){return/^Go to this part/.test(x.textContent.trim())}).pop();if(!w||!go)null;else{var g=gdPR(go),bt=band?gdPR(band).t:1e9;[g.t>=bt||gdOver(g,gdPR(w.querySelector(".gbtn")))===0,Math.round(bt),Math.round(g.t),scr.style.paddingBottom]}');
   ok('...round 6\'s capture (Media, a Before / After in view): "Go to this part ›" is never under the ✦ (under the band, or clear); the card\'s foot grows by the band', !!capState && capState[0] && parseInt(capState[3]) > 110, capState);
   await R('ui.view="card";ui.stop="closed";renderPhone(false)');
-  ok('...on the wall: no band', await R('!ph.querySelector(".gbband")&&!scr.style.paddingBottom'));
+  ok('...on the wall: no band', await R('!ph.querySelector(".ts-sheet__foot")&&!scr.style.paddingBottom'));
 
   lap('before 9');
   // ---------- 9. every new row's demo; the Guide script's Jokes ----------

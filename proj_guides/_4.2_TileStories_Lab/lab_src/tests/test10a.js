@@ -79,7 +79,7 @@ const url = labUrl('#probe');
   const vis = JSON.parse(await R('JSON.stringify([T10c,PO.log,ui.view])'));
   ok('[opening] ...the same as a visitor\'s real tap on the preview (one click, the same opening from the same preview)', vis[2] === 'story' && vis[0].length === 1 && vis[1].length === 1 && vis[1][0].dir === 'open' && vis[1][0].ref === 'b:b_story' && !vis[1][0].fade, vis);
   // back: the closing into the preview, the card where it was
-  await R('scr.scrollTop=200;""'); await W(200); bx = await p.locator('#ph .topbar [data-go="card"]').first().boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await W(150);
+  await R('scr.scrollTop=200;""'); await W(200); bx = await p.locator('#ph .ts-topbar [data-go="card"]').first().boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await W(150);
   const cl = JSON.parse(await R('JSON.stringify([PO.log.slice(-1)[0],!!ph.querySelector(".po-ghost"),ui.view])')); await W(700);
   const clAfter = JSON.parse(await R('(function(){var e=scr.querySelector(\'[data-ref="b:b_story"]\');return JSON.stringify([Math.round(e.getBoundingClientRect().top-scr.getBoundingClientRect().top),!!ph.querySelector(".po-ghost")])})()'));
   ok('[opening] back plays the closing: the page shrinks into the preview, the card where the visitor left it (the preview 90 px down, as before)', cl[0] && cl[0].dir === 'close' && cl[1] && cl[2] === 'card' && Math.abs(clAfter[0] - 90) <= 3 && !clAfter[1], { cl, clAfter });
@@ -149,12 +149,15 @@ const url = labUrl('#probe');
     await R(base(o)); await R(`D.guide.inUse=false;D.guide.cue="${o.cue}";startTour({id:"g1"});""`); await W(2600);
     const geo = JSON.parse(await R(`(function(){var el=stepEl(D.tour.guideSteps[G.i]),bar=ph.querySelector(".gtold.on"),p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth,r=fcBarRect(el),t=Math.max(r.top,p.top+cardTopClear()*q),m=ph.querySelector(".mascot"),M=m?m.getBoundingClientRect():null,tl=ph.querySelector(".gtele:not(.tl-out)")||ph.querySelector(".gdock"),TL=tl.getBoundingClientRect(),eb=el.getBoundingClientRect();
       var B=bar?bar.getBoundingClientRect():null;return JSON.stringify({bar:B?[B.left-p.left,B.top-p.top,B.width,B.height]:null,blockL:r.left-p.left,blockT:t-p.top,blockB:r.bottom-p.top,elT:eb.top-p.top,elB:eb.bottom-p.top,mascot:M?[M.left-p.left,M.top-p.top,M.right-p.left,M.bottom-p.top]:null,panelT:TL.top-p.top,
-        col:bar?getComputedStyle(bar).backgroundColor:null,paper:getComputedStyle(scr).backgroundColor,anim:bar?bar.getAnimations().length:-1,top:scr.scrollTop,clear:cardTopClear()})})()`));
+        col:bar?getComputedStyle(bar).backgroundColor:null,paper:getComputedStyle(scr).backgroundColor,anim:bar?bar.getAnimations().length:-1,top:scr.scrollTop,clear:cardTopClear(),heroB:(function(){var h=scr.querySelector(".hero");return h?(h.getBoundingClientRect().bottom-p.top)/q:0})()})})()`));
     const during = (await p.locator('#ph').screenshot()).toString('base64');
     await R('var t=scr.scrollTop;stopTour();scr.scrollTop=t;""'); await W(500);
     const before = (await p.locator('#ph').screenshot()).toString('base64');
     const x1 = 22, x2 = Math.round((geo.mascot ? geo.mascot[0] : 320) - 6);
-    const rects = [[x1, Math.round(geo.clear + 6), x2 - x1, Math.max(4, Math.round(geo.elT - geo.clear - 14))], [x1, Math.round(geo.elB + 8), x2 - x1, Math.max(4, Math.round(Math.min(geo.panelT, geo.elB + 160) - geo.elB - 16))]];
+    /* the card's paper above the block: below the top band (cardTopClear) and below the hero's picture when the tour's scroll leaves its
+       foot in view (a photo, the same before and during: no paper to darken, and the Lab's preview bar covers it in one picture only) */
+    const top0 = Math.max(geo.clear, geo.heroB || 0);
+    const rects = [[x1, Math.round(top0 + 6), x2 - x1, Math.max(4, Math.round(geo.elT - top0 - 14))], [x1, Math.round(geo.elB + 8), x2 - x1, Math.max(4, Math.round(Math.min(geo.panelT, geo.elB + 160) - geo.elB - 16))]];
     const lu = await luma(['data:image/png;base64,' + before, 'data:image/png;base64,' + during], rects);
     return { geo, rects, before: lu[0].map(Math.round), during: lu[1].map(Math.round) };
   };

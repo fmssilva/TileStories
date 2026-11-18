@@ -108,7 +108,7 @@ var D={
 var P={guide:{}};
 var ui={tab:"card",step:1,view:"demo",single:false,level:1,q:"",cat:"All",op:{},
  sel:{layer:"motion",kind:"callout",style:"st10",motion:"rise",inter:"flip",effect:"e_arches",pattern:"pt1",block:"Story",row:"r1",cblock:"b_story",picker:null}};
-var LAB={screen:"phone",focusOn:true,focusRef:null,test:{on:true,poi:"painting"}};
+var LAB={screen:"phone",focusOn:true,focusRef:null,test:{on:false,poi:"painting"}};
 /* the whole state as one JSON (the self-test's base and its restore: every root's keys put back as they were) */
 function stateJson(){return JSON.stringify({D:D,P:P,ui:ui,LAB:LAB})}
 function stateRestore(json){var o=JSON.parse(json),roots={D:D,P:P,ui:ui,LAB:LAB};Object.keys(o).forEach(function(r){Object.keys(o[r]).forEach(function(k){roots[r][k]=o[r][k]})})}

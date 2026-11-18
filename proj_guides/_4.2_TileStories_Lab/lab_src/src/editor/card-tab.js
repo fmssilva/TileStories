@@ -15,7 +15,7 @@ function edCardDoc(part){var h="";if(part==="guide")return pipe("edCard.html",h,
   /* 1. Card */
   var c1=fo("s1a","Sheet",null,row("Enable Detail Card",pseg("D.card.cardCfg.enabled",["true","false"],["On","Off"]),"Off: tapping a marker shows only its label.")+
      row("Opens at",pseg("D.card.cardCfg.openAt",["peek","half","full"],["Peek","Half","Full"]),"The stop the card opens at.")+row("Half height max",pslider("D.card.cardCfg.halfMax",0.4,0.8,0.01),"The Half stop's share of the screen.")+
-     row("Peek next card",pseg("D.card.cardCfg.peekNext",["true","false"],["On","Off"]),"A swipe up from Peek shows the next point's card.")+row("Tap outside closes",pseg("D.card.cardCfg.tapOutside",["true","false"],["On","Off"]),""),2)+
+     row("Peek next card",pseg("D.card.cardCfg.peekNext",["true","false"],["On","Off"]),"At Peek, a chip names the next point in the wall's order (Places › POIs); a tap opens its card at Half. (Unity's Peek Next Card, the strips' slice of the next item, is Card layout › Swipe strips.)")+row("Tap outside closes",pseg("D.card.cardCfg.tapOutside",["true","false"],["On","Off"]),""),2)+
    fo("s1b","Card layout and top band",null,
      row("Layout",pseg("D.card.cardCfg.layout",["scroll","tabs","pages","accordion"],["One scroll","Tabs","Pages","Accordion"]),"How the sections are laid out: one long scroll (default) or one section at a time.")+
      row("Top band",pseg("D.card.cardCfg.topBand",["fade","glass","clear"],["Fade","Glass","Clear"]),"The band behind the title after the hero."),2)+
@@ -109,19 +109,19 @@ edPart("s4h",function(){var fb=row("Haptics",pseg("D.card.fb.haptics",["true","f
    demos there; a block's rows: card/blocks.js's builder) ----- */
 function barRing(){var nb=document.getElementById("navbar");return nb&&nb.style.display!=="none"?"#navbar":".gsec"}
 var CARDTAB_DEMOS={
-  "D.card.cardCfg.layout":{stop:"full",wait:0,scroll:".lt-tabs|.lt-acc|.gsec",ring:".lt-tabs|.lt-acc|.gsec"},
+  "D.card.cardCfg.layout":{stop:"full",wait:0,scroll:".card-tabs|.card-acc|.gsec",ring:".card-tabs|.card-acc|.gsec"},
   "D.card.secCfg.look":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
   "D.card.secCfg.tint":{stop:"full",wait:0,scroll:'[data-ref="sec:stories"]',ring:'[data-ref="sec:stories"]'},
-  "D.card.ctl.top.title":{stop:"full",past:true,wait:0,ring:".topband b|.topband"},
+  "D.card.ctl.top.title":{stop:"full",past:true,wait:0,ring:"#topband .ts-topbar__mid|#topband .ts-topbar"},
   "D.card.ctl.bar.on":{stop:"full",past:true,wait:0,ring:barRing},"D.card.ctl.bar.pos":{stop:"full",past:true,wait:0,ring:barRing},
   "D.card.ctl.bar.depth":{stop:"full",past:true,wait:0,ring:barRing},"D.card.ctl.bar.iconColour":{stop:"full",past:true,wait:0,ring:barRing},
   "D.card.ctl.jump.motion":{stop:"full",past:true,wait:0,act:function(){var b=ph.querySelector('#navbar [data-navsec="media"]');if(b)b.click()},ringAfter:700,ring:'[data-ref="sec:media"]'},
-  "D.card.ctl.openrow":{block:"Story",wait:0,scroll:function(){return blockAt("Story").sel.split("|")[0]+" .open"},ring:function(){return blockAt("Story").sel.split("|")[0]+" .open"}},
-  "D.card.ctl.crumb":{view:"story",wait:0,ring:".topbar span|.topbar"},
-  "D.card.ctl.prevnext":{view:"story",wait:0,scroll:".pfoot|.pg",ring:".pfoot|.pg"},
-  "D.card.ctl.locate.on":{stop:"half",wait:0,ring:".locpin|.hero"},"D.card.ctl.locate.colour":{stop:"half",wait:0,ring:".locpin|.hero"},
-  "D.card.ctl.locate.size":{stop:"half",wait:0,ring:".locpin|.hero"},"D.card.ctl.locate.float":{stop:"half",wait:0,ring:".locpin|.hero"},
-  "D.card.ctl.sticky":{stop:"half",wait:0,ring:".sticky|#navbar"}};
+  "D.card.ctl.openrow":{block:"Story",wait:0,scroll:function(){return blockAt("Story").sel.split("|")[0]+" .ts-openrow"},ring:function(){return blockAt("Story").sel.split("|")[0]+" .ts-openrow"}},
+  "D.card.ctl.crumb":{view:"story",wait:0,ring:".scr > .ts-topbar .ts-topbar__mid|.scr > .ts-topbar"},
+  "D.card.ctl.prevnext":{view:"story",wait:0,scroll:".ts-pagefoot|.pg",ring:".ts-pagefoot|.pg"},
+  "D.card.ctl.locate.on":{stop:"half",wait:0,ring:".ts-locate|.hero"},"D.card.ctl.locate.colour":{stop:"half",wait:0,ring:".ts-locate|.hero"},
+  "D.card.ctl.locate.size":{stop:"half",wait:0,ring:".ts-locate|.hero"},"D.card.ctl.locate.float":{stop:"half",wait:0,ring:".ts-locate|.hero"},
+  "D.card.ctl.sticky":{stop:"half",wait:0,ring:".card-sticky|#navbar"}};
 /* Feedback: a tap on a block buzzes (the ring where the phone would vibrate) and, with Sounds On, plays its sound */
 ["D.card.fb.haptics","D.card.fb.hStrength","D.card.fb.sound","D.card.fb.volume"].forEach(function(k){CARDTAB_DEMOS[k]={block:"Knowledge Check",wait:0,act:function(){feedback(k==="D.card.fb.sound"||k==="D.card.fb.volume"?"right":"tap")},ringAfter:60,ring:function(){return".hapring|"+blockAt("Knowledge Check").sel}}});
 rowDemos(CARDTAB_DEMOS);

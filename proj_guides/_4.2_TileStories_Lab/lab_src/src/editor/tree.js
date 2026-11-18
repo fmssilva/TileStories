@@ -11,7 +11,7 @@
    first (nodes drawn before the others: a node that borrows rows from another's parts), after (the pipe its joiners fill once placed)}.
    ED_NODES: {id, tab, title, sub, fo (a foldout of today kept as the node, so its open state, word owner and tests hold; else
    "n:<id>"), parent (a node inside a node), planned (the round that builds it: nothing of it is built), todo ([[part, round]]: each
-   part of the index's "Owns" cell not built yet, with the round that builds it: P3.3, P3.4, P3.5b, P4, P4.0, P5, P5.3, P6, after P6,
+   part of the index's "Owns" cell not built yet, with the round that builds it: P3.3b1, P3.3b2, P3.4, P3.5b, P4, P4.0, P5, P5.3, P6, after P6,
    after the merge, or Unity), list, items and counts (a list node, Places' three: its heading's name, the edList id of its items, the
    module's: each item a level-2 line, the one being edited holding the node's parts; the words of its count, one and many)}.
    ED_PLAN: each node's parts, in order (plan.js, edPlace):
@@ -43,7 +43,7 @@ var ED_NODES=[
   {id:"1.1",tab:"app",title:"Profiles",sub:"the audiences and the visit lengths a visitor picks, each defined once",fo:"ap:prof",
     todo:[["What an audience changes (V8): its own values across the wall","P3.5b"],["What a visit length changes (V11)","P3.5b"],["Interests: the emphasis rule (glow and ★ on markers, first among pointers)","P4"]]},
   {id:"1.2",tab:"app",title:"Design system",sub:"the theme and mode, depth and motion, the shared UI components, the ThemeAsset's additions",
-    todo:[["What a theme changes (V9): Premium's or Playful's own values across the wall","P3.5b"],["Fonts and UI icons, the look assets","P3.3"],["The action bar's look","P4"],["The Reconstruction label and its “How we know” sheet","P5.3"]]},
+    todo:[["What a theme changes (V9): Premium's or Playful's own values across the wall","P3.5b"],["Fonts and UI icons, the look assets","P3.3b2"],["The action bar's look","P4"],["The Reconstruction label and its “How we know” sheet","P5.3"]]},
   {id:"1.3",tab:"app",title:"Screens",sub:"the screens around the wall: Onboarding, Settings and You",
     todo:[["Start: loading lines, its words, its picture","P4"],["Onboarding's pages: hello, how long, the theme, interests, the camera","P4"],["Main AR screen: the action bar, the finding parts' places, Where am I, Help, Pointing, Zoom buttons","P4"],
       ["On tap: the default layout, the button order, its looks","P4"],["Coming soon on the wall","P4"],["Explore menu: entries, order, Longest tour","P4"],["Capture and share","after P6"],["Album: Collection games and stickers","P4"]]},
@@ -95,7 +95,7 @@ var ED_NODES=[
   {id:"3.3.10",tab:"places",parent:"3.3",title:"Lenses",sub:"which topics each block, row and step is about",fo:"m5"},
   {id:"4.0",tab:"card",title:"Test",sub:"Editor tools, never in the app: the demo card and the preview bar",fo:"s0"},
   {id:"4.1",tab:"card",title:"Card",sub:"how the sheet opens and looks, the next card's peek, the mini player",fo:"s1",
-    todo:[["Next card peek","P3.3"],["Sound: the named sound for each card event","P4"]]},
+    todo:[["Sound: the named sound for each card event","P4"]]},
   {id:"4.2",tab:"card",title:"Sections",sub:"the card's chapters, one per Navigation Bar item",fo:"s2"},
   {id:"4.3",tab:"card",title:"Blocks",sub:"the element looks, the block layouts, each block kind and the guide's entries on a card",fo:"s3",
     todo:[["The Story block's Story length, by visit length","P3.5b"],["Place in AR's default distance and height","P5"]]},
@@ -104,7 +104,7 @@ var ED_NODES=[
   {id:"4.5",tab:"card",title:"Templates",sub:"the card starters a place applies (copied)",
     todo:[["Block templates","P6"],["Page templates for experience pages","P4"]]},
   {id:"4.6",tab:"card",title:"Card Controls",sub:"the parts around the content: bar, top bar, page chrome, locate button",fo:"s5",
-    todo:[["Page chrome, page foot, section opener, block frame","P3.3"],["Deep dive row, shown by visit length","P6"],["The soon state and its page text","P4"]]},
+    todo:[["Deep dive row, shown by visit length","P6"],["The soon state and its page text","P4"]]},
   {id:"4.7",tab:"card",title:"See it as",sub:"the topics a visitor picks on the card",fo:"s8"},
   {id:"5.1",tab:"library",title:"All media",sub:"every file and component from every home, with its audits",planned:"P5.3",
     todo:[["Every file and component from every home","P5.3"],["Group by home or by what it does; chips: type, review, Unused, AI-made, licence","P5.3"],["Bulk review and licence, the review queue","P5.3"],

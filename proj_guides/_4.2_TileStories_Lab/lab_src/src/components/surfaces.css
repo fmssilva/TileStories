@@ -31,37 +31,67 @@
 .ts-look-playful .ts-panel--ink,.ts-look-playful .ts-panel--photo{border-radius:var(--ts-radius-l);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
 /* ----- Sheet and grabber ----- */
-.ts-sheet{position:absolute;left:0;right:0;bottom:0;z-index:var(--ts-layer-sheet);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ts-space-2);padding:0 var(--ts-space-4) var(--ts-space-4);
-  border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0;background:var(--ts-sheet-open);color:var(--ts-ink);overflow:hidden;
-  box-shadow:0 0 0 var(--ts-line-width) var(--ts-hair),0 calc(-1 * var(--ts-space-1)) var(--ts-space-5) var(--ts-elevation-2);   /* unity: sprite (tinted --ts-elevation-2) */
+/* the surface every sheet shares: the card's ground, the top corners, the elevation */
+.ts-sheet{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0;background:var(--ts-sheet-open);color:var(--ts-ink);
+  box-shadow:0 0 0 var(--ts-line-width) var(--ts-hair),0 calc(-1 * var(--ts-space-1)) var(--ts-space-5) var(--ts-elevation-2)   /* unity: sprite (tinted --ts-elevation-2) */}
+/* sized by its own stops (a panel's sheet, the kit) */
+.ts-sheet--sized{z-index:var(--ts-layer-sheet);display:flex;flex-direction:column;gap:var(--ts-space-2);padding:0 var(--ts-space-4) var(--ts-space-4);overflow:hidden;
   transition:height var(--ts-duration-slow) var(--ts-ease)}
-.ts-sheet--peek{height:calc(var(--ts-handle-height) + var(--ts-row-height-2))}
-.ts-sheet--half{height:50%}
-.ts-sheet--full{height:calc(100% - var(--ts-touch-target))}
-.ts-sheet--grabber-off{padding-top:var(--ts-space-4)}
+.ts-sheet--sized.ts-sheet--peek{height:calc(var(--ts-handle-height) + var(--ts-row-height-2))}
+.ts-sheet--sized.ts-sheet--half{height:50%}
+.ts-sheet--sized.ts-sheet--full{height:calc(100% - var(--ts-touch-target))}
+.ts-sheet--grabber-off.ts-sheet--sized{padding-top:var(--ts-space-4)}
+/* placed by its host's stop rule (the card: its top from SheetStopRule, its words scrolling inside): it travels between the stops;
+   at Full it is the whole screen, square */
+.ts-sheet--placed{transition:top var(--ts-duration-slow) var(--ts-ease)}
+.ts-sheet--placed.ts-sheet--full{border-radius:0}
+.ts-sheet--still{transition:none}
 .ts-sheet__grab{flex:none;display:grid;place-items:center;height:var(--ts-handle-height);margin:0 auto calc(-1 * var(--ts-space-2));width:calc(2 * var(--ts-touch-target));padding:0;border:0;background:var(--ts-clear);cursor:pointer}
 .ts-sheet__grab i{display:block;width:var(--ts-grabber-width);height:var(--ts-grabber-height);border-radius:var(--ts-radius-s);background:var(--ts-line)}
+/* the grabber of a placed sheet: its own 48 pt target over the sheet's top, the bar near its top edge */
+.ts-sheet__grab--placed{position:absolute;left:50%;z-index:var(--ts-layer-sheet);translate:-50% 0;height:var(--ts-touch-target);margin:0;place-items:start center;padding-top:var(--ts-space-2);cursor:grab;touch-action:none}
+.ts-sheet__grab--placed:focus-visible{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent);border-radius:var(--ts-radius-m)}
+/* over a picture (the hero at the sheet's top): the light bar of words on a photo (a fixed rule, both modes), its halo */
+.ts-sheet__grab--over-media i{background:var(--ts-on-scrim);box-shadow:0 0 var(--ts-space-1) var(--ts-text-halo)}
 .ts-sheet__head{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3)}
 .ts-sheet__head div{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
 .ts-sheet__head b{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
 .ts-sheet__head small{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
-.ts-sheet--peek .ts-sheet__body{opacity:0;pointer-events:none}
+/* the head of a placed sheet at Peek: its title row, on the sheet's own top */
+.ts-sheet__head--peek{position:absolute;left:0;right:0;bottom:0;z-index:var(--ts-layer-sheet);box-sizing:border-box;align-items:flex-start;padding:var(--ts-handle-height) var(--ts-space-4) 0;
+  border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0;background:var(--ts-sheet-open);color:var(--ts-ink);cursor:pointer}
+.ts-sheet__head--peek b{font-family:var(--ts-font-display);font-weight:600}
+.ts-sheet__head--peek small{order:-1;font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase}
+.ts-sheet--sized.ts-sheet--peek .ts-sheet__body{opacity:0;pointer-events:none}
 .ts-sheet__body{transition:opacity var(--ts-duration) var(--ts-ease)}
+/* the foot: a band of the sheet's ground behind what floats at its foot (the bar, the Locate pin, the guide's button), so they never
+   float over its words; the words scroll away under it as under the bar (Unity: a VisualElement band drawn before them, the
+   ScrollView's bottom padding grown by its height) */
+.ts-sheet__foot{position:absolute;left:0;right:0;bottom:0;pointer-events:none;background:var(--ts-sheet-open);box-shadow:0 calc(-1 * var(--ts-line-width)) 0 var(--ts-hair)}
 /* the scrim behind a sheet at Full (one measured scrim, call 15 D10) */
 .ts-sheet__dim{position:absolute;inset:0;z-index:var(--ts-layer-sheet);background:var(--ts-scrim)}
 .ts-motion-reduced .ts-sheet{transition:none}
 /* Playful: the sheet's top edge and sides in the frame's line */
 .ts-look-playful .ts-sheet{border-style:solid;border-color:var(--ts-clear);border-width:var(--ts-outline-width) var(--ts-outline-width) 0;border-image:var(--kb-sheet);box-shadow:none}
+.ts-look-playful .ts-sheet--placed.ts-sheet--full{border-image:none;border-width:0}
 
 /* ----- Top bar ----- */
 .ts-topbar{position:relative;display:flex;flex-direction:column;padding:0 var(--ts-space-2) var(--ts-space-2);color:var(--ts-ink);
   background:linear-gradient(180deg,var(--ts-top-fade),var(--ts-clear))   /* unity: ramp (FadePainter, top_shade.png) */}
-.ts-topbar--surface-glass{background:var(--ts-chrome-band);box-shadow:0 var(--ts-line-width) 0 var(--ts-hair);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+.ts-topbar--surface-glass,.ts-topbar--band-glass{background:var(--ts-chrome-band);box-shadow:0 var(--ts-line-width) 0 var(--ts-hair);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+/* a use's own fade (the card's top band): the ground solid under the row, then the fade below it */
+.ts-topbar--band-fade{padding-bottom:var(--ts-space-5);background:linear-gradient(180deg,var(--ts-sheet-open) calc(100% - var(--ts-space-5)),var(--ts-clear))   /* unity: ramp (FadePainter): it fades into the card's own ground, never darker than it */}
+/* over a picture: no ground, only its buttons (the hero's dark discs) */
+.ts-topbar--over-media{background:var(--ts-clear);padding:0}
 .ts-topbar__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);min-height:var(--ts-touch-target)}
-.ts-topbar__mid{flex:1;min-width:0;text-align:center}
+.ts-topbar__gap{width:var(--ts-touch-target);flex:none}
+.ts-topbar__mid{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ts-topbar__mid b{font:700 var(--ts-size-body)/1.2 var(--ts-font-body)}
+.ts-topbar--compact .ts-topbar__mid > b{font:600 var(--ts-size-heading)/1.2 var(--ts-font-display)}
 .ts-topbar__mid small{font:400 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-topbar__mid small b{font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink)}
 .ts-topbar__title{padding:0 var(--ts-space-2);font:600 var(--ts-size-display)/1.1 var(--ts-font-display)}
+.ts-look-playful .ts-topbar--compact .ts-topbar__mid > b{font-family:var(--ts-font-body);font-weight:700}
 
 /* ----- Dialog ----- */
 .ts-dialog__scrim{position:absolute;inset:0;z-index:var(--ts-layer-dialog);background:var(--ts-scrim)}

@@ -3,7 +3,7 @@
 /* a block on the card, from its effective settings: an own answer or the plain one, its frame, then the last touches */
 function blockPreviewHtml(b,i){emitLatestFirst("blockPreviewHtml.before",b,i);var out;
   try{out=firstAnswer("blockPreviewHtml.answer",b,i);if(out===undefined){var m=b.enter==="family"?motionById(D.blocks.family):motionById(b.enter),h="",tap=b.tap==="page"?" tap":"";
-  var or=b.tap==="page"?'<div class="open'+(b.orow==="nudge"?" nudge":"")+(b.orow==="shine"?" shine":"")+'">'+(b.kind==="Story"?esc(L(UI.read)):esc(L(UI.open))+(b.orow==="nudge"?"":" &#8250;"))+'</div>':"";
+  var or=b.tap==="page"?compHtml("openRow",{label:b.kind==="Story"?L(UI.read):L(UI.open),look:b.orow}):"";
   if(b.kind==="Quick Facts")h='<div class="qf">'+(kindWords(b).facts||[]).map(function(x){return'<div><small>'+esc(L(x[0]))+'</small><b>'+esc(L(x[1]))+'</b></div>'}).join("")+'</div>';
   if(b.kind==="Inline"&&b.c&&b.c.text&&!b.pattern){var iw=kindWords(b);h=(iw.title?'<div class="bt">'+esc(L(iw.title))+'</div>':"")+renderEl("paragraph",defStyle("paragraph"),{text:iw.text},0,true)}
   else if(b.kind==="Inline"){var p=patternById(b.pattern),fw=kindWords(b);h=p?p.rows.map(function(r,j){return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},j,true).replace('class="el-callout','class="el-callout')}).join(""):"";
@@ -13,7 +13,7 @@ function blockPreviewHtml(b,i){emitLatestFirst("blockPreviewHtml.before",b,i);va
   if(b.kind==="Gallery")h=renderEl("carousel",defStyle("carousel"),{},0,true);
   if(b.kind==="Audio Guide")h=renderEl("audio",defStyle("audio"),{},0,true);
   if(b.kind==="Knowledge Check")h=kqHtml(kindWords(b));
-  if(b.kind==="Practical Info"){var pr=kindWords(b).rows||[],dl=function(rs){return rs.map(function(x){return'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd>'}).join("")};h='<dl class="info">'+dl(pr.slice(0,1))+'</dl>'+(pr.length>1?'<div class="more"><dl class="info" style="margin-top:6px">'+dl(pr.slice(1))+'</dl></div>':"")+'<div class="open">'+(TXH("open_row_expand"))+' &#8964;</div>'}
+  if(b.kind==="Practical Info"){var pr=kindWords(b).rows||[],dl=function(rs){return rs.map(function(x){return'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd>'}).join("")};h='<dl class="info">'+dl(pr.slice(0,1))+'</dl>'+(pr.length>1?'<div class="more"><dl class="info" style="margin-top:6px">'+dl(pr.slice(1))+'</dl></div>':"")+compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"})}
   var inner='<div class="bprev'+tap+(b.tap==="expand"?" expand":"")+'" '+(b.tap==="page"?'data-go="'+(b.kind==="Story"?"story":"gallery")+'"':b.tap==="expand"?"data-expand":"")+'>'+h+or+'</div>';
   out='<div class="item" data-ref="b:'+b.id+'">'+wrapMv(inner,m,0)+'</div>'}out=pipe("blockPreviewHtml.frame",out,b)}finally{emit("blockPreviewHtml.done",b,i)}
   return pipe("blockPreviewHtml.html",out,b)}
@@ -180,12 +180,13 @@ var KPREV={
 on("blockPreviewHtml.answer",function(b,i){var bd=D.card.blockDefs[b.kind]||{},f=KPREV[b.kind];
   if(b.kind==="Practical Info"||b.kind==="Inline"||!f)return;
   var m=b.enter==="family"?motionById(D.blocks.family):motionById(b.enter),page=bd.page&&(b.tap==="page"||b.tap==="orow"),h=f(b);
-  var or=page?'<div class="open'+(b.orow==="nudge"?" nudge":"")+(b.orow==="shine"?" shine":"")+'"'+(b.tap==="orow"?' data-go="kpage" data-kind="'+esc(b.kind)+'"':"")+'>'+(b.kind==="Story"?esc(L(UI.read)):esc(L(UI.open))+(b.orow==="nudge"?"":" &#8250;"))+'</div>':b.tap==="expand"?'<div class="open">'+TXH("open_row_expand")+' &#8964;</div>':"";
+  /* the Open Row: its component (components/card.js), the block's own look (Plain, Nudge, Shine) or the card's (4.6) */
+  var or=page?compHtml("openRow",{label:b.kind==="Story"?L(UI.read):L(UI.open),look:b.orow,attrs:b.tap==="orow"?' data-go="kpage" data-kind="'+esc(b.kind)+'"':""}):b.tap==="expand"?compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"}):"";
   var go=b.tap==="page"?' data-go="'+(b.kind==="Story"?"story":b.kind==="Gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'"':b.tap==="expand"?" data-expand":"";
   var inner='<div class="bprev'+(b.tap==="page"?" tap":"")+(b.tap==="expand"?" expand":"")+'"'+go+'>'+h+or+'</div>';
   return '<div class="item" data-ref="b:'+b.id+'">'+wrapMv(inner,m,0)+'</div>'});
 on("blockPreviewHtml.frame",function(h,b){return frameOf(b,h)});
-function frameOf(b,h){var fr=(D.card.blockDefs[b.kind]||{}).frame;return fr&&fr!=="normal"&&D.card.secCfg.look==="cards"?h.replace('class="bprev','class="bprev fr-'+fr):h}
+function frameOf(b,h){var fr=(D.card.blockDefs[b.kind]||{}).frame;return fr&&fr!=="normal"&&D.card.secCfg.look==="cards"?h.replace('class="bprev','class="bprev ts-frame ts-frame--frame-'+fr):h}
 /* a block whose kind is not offered leaves every card */
 on("cardRuns.runs",function(runs){return runs.map(function(r){return{sec:r.sec,blocks:r.blocks.filter(function(b){return(D.card.blockDefs[b.kind]||{}).offered!==false})}})});
 /* the hero: its look, words on the picture, motion, the Listen pill */
@@ -221,10 +222,10 @@ function blockAt(kind){if(kind==="Header")return{view:"card",sel:".hero"};var b=
   if(!b){b=LAB.demoCard.filter(function(x){return x.kind===kind})[0];v="democard"}return{view:v,sel:(b?'[data-ref="b:'+b.id+'"]|':"")+'[data-ref="sec:'+secOfKind(kind)+'"]'}}
 function blockRowDemo(kind,field){var o=field.indexOf("o.")===0?field.slice(2):null,first=function(){return blockAt(kind).sel.split("|")[0]};
   if(o&&(KOPT_PAGE[kind]||[]).indexOf(o)>=0)return{page:kind,wait:0,ring:{layout:".chapbar|.pg .blk",captions:".vcap|.vplayer",room:".arfocal|.pg .blk",score:".kscore|.pg .blk",retry:".ubtn2|.pg .blk"}[o]};
-  if(field==="chrome"||field==="crumb")return{page:kind,wait:0,ring:field==="crumb"?".topbar span|.topbar":".topbar"};
-  if(field==="prevnext")return{page:kind,wait:0,scroll:".pfoot|.pg",ring:".pfoot|.pg"};
+  if(field==="chrome"||field==="crumb")return{page:kind,wait:0,ring:field==="crumb"?".scr > .ts-topbar .ts-topbar__mid|.scr > .ts-topbar":".scr > .ts-topbar"};
+  if(field==="prevnext")return{page:kind,wait:0,scroll:".ts-pagefoot|.pg",ring:".ts-pagefoot|.pg"};
   var sp={block:kind,wait:0};
   if(field==="enter"){sp.act=function(){var e=phFind(blockAt(kind).sel);if(e)replayIn(e)};sp.ringAfter=60}
-  if(field==="tap"||field==="orow")sp.ring=sp.scroll=function(){return first()+" .open|"+blockAt(kind).sel};
+  if(field==="tap"||field==="orow")sp.ring=sp.scroll=function(){return first()+" .ts-openrow|"+blockAt(kind).sel};
   return sp}
 rowDemos(function(key){var m=/^D\.card\.blockDefs\.([^.]+)\.(offered|frame|tap|o\.\w+)$/.exec(key);if(m&&D.card.blockDefs[m[1]])return blockRowDemo(m[1],m[2])});

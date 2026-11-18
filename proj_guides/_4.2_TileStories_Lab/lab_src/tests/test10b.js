@@ -34,18 +34,18 @@ const url = labUrl('#probe');
   // ---------- [undo] a real click ----------
   await R('undoPast.length=0;undoFuture.length=0;emit("undo.changed");ui.tab="card";ui.level=9;ui.op={};renderEditor();""'); await W(300);
   const bar0 = JSON.parse(await R('JSON.stringify([document.getElementById("undo").disabled,document.getElementById("redo").disabled])'));
-  const before = await R('D.card.secCfg.look+"|"+(scr.innerHTML.indexOf("margin:12px;border-radius:18px")>=0?"drawn as cards":"drawn open")');
+  const before = await R('D.card.secCfg.look+"|"+(!!scr.querySelector(".gsec.ts-frame--section")?"drawn as cards":"drawn open")');
   const cards = '[data-set="@D.card.secCfg.look"][data-v="cards"]';
   await p.locator(cards).first().scrollIntoViewIfNeeded(); await p.locator(cards).first().click(); await W(300);
-  const after = await R('D.card.secCfg.look+"|"+(scr.innerHTML.indexOf("margin:12px;border-radius:18px")>=0?"drawn as cards":"drawn open")');
+  const after = await R('D.card.secCfg.look+"|"+(!!scr.querySelector(".gsec.ts-frame--section")?"drawn as cards":"drawn open")');
   const st1 = JSON.parse(await R('JSON.stringify([undoPast.length,undoFuture.length,document.getElementById("undo").disabled,document.getElementById("undo").title])'));
   ok('[undo] an Editor change by a real click (Sections › Style: Cards) is one step; the top bar\'s Undo is on and says so', bar0[0] && bar0[1] && before === 'open|drawn open' && after === 'cards|drawn as cards' && before !== after && st1[0] === 1 && st1[1] === 0 && !st1[2] && /1 to undo/.test(st1[3]), { bar0, before, after, st1 });
   await p.locator('#undo').click({ timeout: 3000 }).catch(() => {}); await W(300);
-  const und = await R('D.card.secCfg.look+"|"+(scr.innerHTML.indexOf("margin:12px;border-radius:18px")>=0?"drawn as cards":"drawn open")');
+  const und = await R('D.card.secCfg.look+"|"+(!!scr.querySelector(".gsec.ts-frame--section")?"drawn as cards":"drawn open")');
   const st2 = JSON.parse(await R('JSON.stringify([undoPast.length,undoFuture.length,document.getElementById("redo").disabled,scr.innerHTML.indexOf("cards")>=0])'));
   ok('[undo] Undo (the top bar): the phone shows the card as it was (Open), and Redo is on', und === before && st2[0] === 0 && st2[1] === 1 && !st2[2], { und, before, st2 });
   await p.locator('#redo').click({ timeout: 3000 }).catch(() => {}); await W(300);
-  const red = await R('D.card.secCfg.look+"|"+(scr.innerHTML.indexOf("margin:12px;border-radius:18px")>=0?"drawn as cards":"drawn open")');
+  const red = await R('D.card.secCfg.look+"|"+(!!scr.querySelector(".gsec.ts-frame--section")?"drawn as cards":"drawn open")');
   ok('[undo] Redo: the phone shows the change again (Cards)', red === after && await R('undoPast.length===1&&undoFuture.length===0'), { red, after });
   await R('undo();""'); await W(200);
 

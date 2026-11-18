@@ -25,41 +25,42 @@ function grpOf(b){return b.grp&&b.grp!=="inherit"?b.grp:secOfKind(b.kind)}
 function eff(b,k){var v=b[k];if(v&&v!=="inherit")return v;var d=(D.card.blockDefs[b.kind]||{})[k];if(k==="orow"&&(!d||d==="inherit"))return D.card.ctl.openrow;return d}
 /* a section's colour key -> its token: a family of Unity's ten (listen is the guides, teal the AR family), or the accent */
 var SEC_TOKEN={listen:"family-guides",teal:"family-ar",accent2:"accent"};
-function colVar(c){return "var(--ts-"+(SEC_TOKEN[c]||"family-"+c)+")"}
+function colVar(c){return "var("+"--ts-"+SEC_TOKEN_OF(c)+")"}
+function SEC_TOKEN_OF(c){return SEC_TOKEN[c]||"family-"+c}
+/* the strip a section opens with (Sections › Section start: an edge of Card effects, its own strip, or none), drawn inside its opener */
 function sectionStart(sec){var st=startOf(sec);if(D.card.secCfg.look!=="open"||st==="plain"||st==="fade")return "";
-  var id=st==="tiles"?"e_tiles":st==="wave"?"e_wave":st==="arches"?"e_arches":st==="skyline"?"e_skyline":st,f=effectById(id),rv=D.card.secCfg.motion==="reveal"&&motionOf("entrance")==="play"?" rv":"";
-  if(st==="own")return '<div class="sstart'+rv+'" style="margin:0 -20px 10px">'+ownStrip()+'</div>';
-  if(!f)return "";return '<div class="sstart'+rv+'" style="margin:0 -20px 10px">'+edgeSvg(Object.assign({},f,{o:Object.assign({},f.o,{colour:"family"})}))+'</div>'}
+  var id=st==="tiles"?"e_tiles":st==="wave"?"e_wave":st==="arches"?"e_arches":st==="skyline"?"e_skyline":st,f=effectById(id);
+  if(st==="own")return ownStrip();return f?edgeSvg(Object.assign({},f,{o:Object.assign({},f.o,{colour:"family"})})):""}
+/* a section's opener (components/card.js): its strip, its eyebrow and its tint, from the section and Sections' settings (4.2) */
+function sectionOpener(sec){var c=D.card.secCfg,st=startOf(sec),open=c.look==="open";
+  return compHtml("sectionOpener",{name:L(sec.name),colour:c.colour==="section"?sec.colour:c.colour,strip:sectionStart(sec),tint:open&&st!=="plain"?c.intensity:0,depth:c.tint,
+    reveal:c.motion==="reveal"&&motionOf("entrance")==="play"})}
 function cardRuns(){var vis=function(id){return shownOnCard(secById(id))};
   if(D.card.secCfg.order!=="sections"){var runs=[],list=D.poi.card.slice();if(D.card.secCfg.order==="placed_sources")list=list.filter(function(b){return b.kind!=="Sources"}).concat(list.filter(function(b){return b.kind==="Sources"}));
     list.forEach(function(b){var g=grpOf(b);if(!vis(g))return;if(runs.length&&runs[runs.length-1].sec.id===g)runs[runs.length-1].blocks.push(b);else runs.push({sec:secById(g),blocks:[b]})});return pipe("cardRuns.runs",runs)}
   return pipe("cardRuns.runs",D.card.sections.filter(function(s){return vis(s.id)}).map(function(s){return{sec:s,blocks:D.poi.card.filter(function(b){return grpOf(b)===s.id})}}))}
-function cardScreen(){emitLatestFirst("cardScreen.before");var t=LAB.test.on&&LAB.test.poi==="painting",h='<div class="chrome"><i title="'+TXH("close")+'">&#10005;</i><i title="'+TXH("visitor_settings")+'">&#9776;</i></div><div class="hero" style="background-image:url('+IMG.hero+')"><div class="w"><small>'+esc(L(UI.where))+'</small><h2>The Ribeira Palace</h2><p>'+esc(L(UI.line))+'</p></div></div>';
+function cardScreen(){emitLatestFirst("cardScreen.before");var t=testTileShown(),h=cardPinnedPair()+'<div class="hero" style="background-image:url('+IMG.hero+')"><div class="w"><small>'+esc(L(UI.where))+'</small><h2>The Ribeira Palace</h2><p>'+esc(L(UI.line))+'</p></div></div>';
   cardRuns().forEach(function(run,si){var sec=run.sec,bl=run.blocks;if(!bl.length&&!(si===0&&t))return;
-    var col=colVar(sec.colour),tint=D.card.secCfg.look==="open"&&D.card.secCfg.colour!=="neutral"?"linear-gradient(to bottom, color-mix(in srgb,"+(D.card.secCfg.colour==="accent"?"var(--ts-accent)":col)+" "+Math.round(D.card.secCfg.intensity*100)+"%, transparent) 0, transparent "+D.card.secCfg.tint+"px)":"none";
-    h+='<div class="gsec item" data-ref="sec:'+sec.id+'" style="--fam:'+col+';--famtint:color-mix(in srgb,'+col+' 8%,transparent);background:'+tint+(D.card.secCfg.look==="cards"?";margin:12px;border-radius:18px;background:var(--ts-surface-2)":"")+'">'+sectionStart(sec)+'<div class="ey" style="color:'+(D.card.secCfg.colour==="neutral"?"var(--ts-ink-2)":D.card.secCfg.colour==="accent"?"var(--ts-accent)":col)+'">'+esc(L(sec.name))+'</div>';
+    /* the section: its opener; under Sections › Look = Cards, its own sheet (the block frame's section form, its glass light) */
+    var col=colVar(sec.colour),cards=D.card.secCfg.look==="cards";
+    h+='<div class="gsec item'+(cards?" "+compCls("blockFrame",["section",D.card.secCfg.glass?"glass":"","c-"+cardFam(sec.colour)]):"")+'" data-ref="sec:'+sec.id+'" style="--fam:'+col+';--famtint:color-mix(in srgb,'+col+' 8%,transparent)">'+sectionOpener(sec);
     if(si===0&&t)h+=testTile();
     bl.forEach(function(b,i){if(i>0&&D.card.secCfg.divider!=="none"){var dv=effectById(D.card.secCfg.divider);if(dv)h+=lineSvg(dv)}h+=blockPreview(b,i)});h+='</div>'});
   return pipe("cardScreen.html",h+'<div style="height:60px"></div>');}
+/* the Navigation Bar's items: the nav bar component (components/card.js), one per section shown on the bar, the chosen one the active
+   section; with more sections than Items before More, the last is More (it opens Contents). Its look: the bar's classes, navBarDraw */
 function navbar(){var c=D.card.ctl.bar,vis=D.card.sections.filter(shownOnBar),n=+c.more,act=vis.some(function(s){return s.id===ui.activeSec})?ui.activeSec:vis[0]&&vis[0].id,items=vis,more=false;
   if(vis.length>n){items=vis.slice(0,n-1);more=true}
-  var h=items.map(function(s){var chosen=s.id===act,sc=colVar(s.colour),cc=c.chosenColour==="accent"?"var(--ts-accent)":c.chosenColour==="ink"?"var(--ts-ink)":sc,col=c.iconColour==="section"?sc:c.iconColour==="accent"?"var(--ts-accent)":"var(--ts-ink-2)";
-    var icon=sicon(s.icon,18);if(chosen)icon=icon.replace('stroke-width="1.8"','stroke-width="2.5"');
-    var disc=chosen&&c.indicator==="raised"&&c.chosenIcon==="filled"?'<em style="display:grid;place-items:center;width:'+(30+10*c.depth)+'px;height:'+(30+10*c.depth)+'px;border-radius:50%;background:'+cc+';color:#fff;margin-top:-'+(14*c.depth)+'px;box-shadow:0 4px 10px rgba(0,0,0,.2)">'+icon+'</em>':
-      chosen&&c.indicator==="raised"?'<em style="display:grid;place-items:center;margin-top:-'+(14*c.depth)+'px;color:'+cc+'">'+icon+'</em>':chosen&&c.chosenIcon==="filled"&&c.indicator!=="none"?'<em style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:'+cc+';color:#fff">'+icon+'</em>':icon;
-    var lab=c.labels==="icon"||(c.labels==="chosen"&&!chosen)?"":'<b style="font-weight:'+(chosen?800:600)+'">'+esc(L(s.name))+'</b>';
-    return '<span data-navsec="'+s.id+'" aria-label="'+esc(L(s.name))+'" style="color:'+(chosen?cc:col)+';'+(chosen&&c.indicator==="underline"?"border-bottom:2px solid "+cc+";padding-bottom:3px":"")+(chosen&&c.indicator==="pill"?"background:color-mix(in srgb,"+cc+" 14%,transparent);border-radius:999px;padding:4px 8px":"")+'">'+(c.labels!=="text"?disc:"")+lab+'</span>'}).join("");
-  if(more)h+='<span data-navmore="1" aria-label="More" style="color:var(--ts-ink-2)">'+(c.labels!=="text"?DOTS:"")+(c.labels==="both"||c.labels==="text"?"<b>"+TXH("nav_more")+"</b>":"")+'</span>';
-  return h}
+  return compHtml("navBar",{part:"items",items:items.map(function(s){return{id:s.id,label:L(s.name),icon:sicon(s.icon,18),colour:s.colour,on:s.id===act}}),more:more?{label:TXT("nav_more"),icon:DOTS}:null})}
+/* the bar's classes from the card's settings (Detail Card › 4.6 › Navigation Bar: D.card.ctl.bar); the host's own marks (a cue's ring) stay */
+function navBarCls(){var c=D.card.ctl.bar;return COMPONENTS.navBar.barCls({indicator:c.indicator,chosenIcon:c.chosenIcon,chosenColour:c.chosenColour,iconColour:c.iconColour==="neutral"?"neutral":c.iconColour,
+  labels:c.labels,shape:c.shape,fill:c.fill,position:c.pos,depth:c.depth})}
 on("renderPhone.after",function(keep){var nb=document.getElementById("navbar"),c=D.card.ctl.bar;
-  nb.style.display=ui.view==="card"&&c.on?"":"none";nb.style.top=c.pos==="top"?"58px":"";nb.style.bottom=c.pos==="top"?"auto":"";nb.style.alignItems="center";nb.style.paddingBottom="0";
-  var old=ph.querySelector(".locpin");if(old)old.remove();
-  if(ui.view==="card"&&D.card.ctl.locate.on){var L2=D.card.ctl.locate,sz=Math.round(40*L2.size),pin=document.createElement("div");pin.className="locpin";
-    pin.style.cssText="position:absolute;right:18px;bottom:"+(c.on&&c.pos==="bottom"?92:22)+"px;z-index:7;display:flex;align-items:center;gap:8px";
-    var hue={teal:["#7fe3c4","#0e9a7c"],green:["#b8ef7a","#3f9e2c"],cyan:["#8be4ff","#0a84b8"],accent:["#8FB0EC","#1F4E9C"]}[L2.colour]||["#7fe3c4","#0e9a7c"];
-    pin.innerHTML=(L2.style==="pin_label"?'<span style="background:rgba(255,255,255,.95);color:#123b32;font:700 calc(12px*var(--ts-text-step,1))/1 var(--body);padding:8px 11px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.18)">'+(TXH("locate_label"))+'</span>':"")+
-      '<span class="'+(L2.float&&motionOf("ambient loop")==="play"?"floatpin":"")+'" style="'+(L2.style==="glass"?"display:grid;place-items:center;width:"+(sz+14)+"px;height:"+(sz+14)+"px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(0,0,0,.18)":"")+'">'+PIN.replace('<svg','<svg width="'+sz+'" height="'+Math.round(sz*1.33)+'"').replace(/#7fe3c4/g,hue[0]).replace(/#0e9a7c/g,hue[1])+'</span>';
-    ph.appendChild(pin)}});
+  nb.style.display=ui.view==="card"&&c.on?"":"none";
+  var old=ph.querySelector(".ts-locate");if(old)old.remove();
+  /* the Locate pin: its component (components/card.js) with the card's Locate Button settings (4.6); its place is card/locate.js's pinLift */
+  if(ui.view==="card"&&D.card.ctl.locate.on){var L2=D.card.ctl.locate;
+    ph.insertAdjacentHTML("beforeend",compHtml("locatePin",{style:L2.style,colour:L2.colour,size:L2.size,float:L2.float&&motionOf("ambient loop")==="play",label:TXT("locate_label")}))}});
 
 /* ----- the sections' events ----- */
 ed.addEventListener("click",function(e){var t=e.target;
@@ -77,13 +78,17 @@ ui.activeSec="about";ui.openSecs={about:true};
 on("cardScreen.html",function(h){var lay=D.card.cardCfg.layout;if(lay==="scroll")return h;
   var d=document.createElement("div");d.innerHTML=h;var secs=d.querySelectorAll(".gsec");if(!secs.length)return h;
   var ids=Array.prototype.map.call(secs,function(x){return x.dataset.ref.slice(4)});if(ids.indexOf(ui.activeSec)<0)ui.activeSec=ids[0];
-  if(lay==="tabs"||lay==="pages"){var strip=lay==="tabs"?'<div class="lt-tabs">'+ids.map(function(id){var s=secById(id);return'<button type="button" data-tabsec="'+id+'" aria-pressed="'+(ui.activeSec===id)+'" style="color:'+colVar(s.colour)+'">'+esc(L(s.name))+'</button>'}).join("")+'</div>':"";
+  /* Tabs: the chip row of the sections, the open one selected; Pages: the pager, two icon buttons around the dots (components/) */
+  if(lay==="tabs"||lay==="pages"){var strip=lay==="tabs"?'<div class="card-tabs">'+compHtml("chipRow",{layout:"scroll",chips:ids.map(function(id){var s=secById(id);return compHtml("chip",{label:L(s.name),on:ui.activeSec===id,dot:"--ts-"+SEC_TOKEN_OF(s.colour),attrs:' data-tabsec="'+id+'"'})})})+'</div>':"";
     secs.forEach(function(x){if(x.dataset.ref!=="sec:"+ui.activeSec)x.remove()});
     var keep=d.querySelector(".gsec");if(keep){keep.insertAdjacentHTML("beforebegin",strip);
-      if(lay==="pages"){var i=ids.indexOf(ui.activeSec);keep.insertAdjacentHTML("afterend",'<div class="lt-pages"><button type="button" data-pagesec="'+ids[(i-1+ids.length)%ids.length]+'" aria-label="'+TXH("nav_pager_previous")+'">&#8249;</button><span>'+ids.map(function(id){return'<i class="'+(id===ui.activeSec?"on":"")+'"></i>'}).join("")+'</span><button type="button" data-pagesec="'+ids[(i+1)%ids.length]+'" aria-label="'+TXH("nav_pager_next")+'">&#8250;</button></div>')}}}
-  if(lay==="accordion")secs.forEach(function(x){var id=x.dataset.ref.slice(4),open=!!ui.openSecs[id],ey=x.querySelector(".ey");
-    var head=document.createElement("button");head.type="button";head.className="lt-acc";head.dataset.accsec=id;head.setAttribute("aria-expanded",String(open));head.innerHTML=ey?ey.outerHTML+'<em>'+(open?"&#8722;":"+")+'</em>':id;if(ey)ey.remove();
+      if(lay==="pages"){var i=ids.indexOf(ui.activeSec);keep.insertAdjacentHTML("afterend",cardPager(ids[(i-1+ids.length)%ids.length],ids[(i+1)%ids.length],compHtml("progress",{form:"dots",n:i+1,m:ids.length,label:""})))}}}
+  if(lay==="accordion")secs.forEach(function(x){var id=x.dataset.ref.slice(4),open=!!ui.openSecs[id],ey=x.querySelector(".ts-opener__eyebrow");
+    var head=document.createElement("button");head.type="button";head.className="card-acc";head.dataset.accsec=id;head.setAttribute("aria-expanded",String(open));head.innerHTML=ey?ey.outerHTML+'<em>'+(open?"&#8722;":"+")+'</em>':id;if(ey)ey.remove();
     x.insertBefore(head,x.firstChild);if(!open)Array.prototype.slice.call(x.children,1).forEach(function(c){c.style.display="none"})});
   return d.innerHTML});
 
+/* the section pager (Card Controls › Section pager): previous and next as icon buttons S in the 48 pt target, what is between them its own */
+function cardPager(prev,next,mid){return'<div class="card-pager">'+compHtml("iconButton",{icon:"back",size:"s",aria:TXT("nav_pager_previous"),attrs:' data-pagesec="'+prev+'"'})+'<span class="card-pager__mid">'+mid+'</span>'+
+  compHtml("iconButton",{icon:"chev",size:"s",aria:TXT("nav_pager_next"),attrs:' data-pagesec="'+next+'"'})+'</div>'}
 screenDef("card",{name:"The wall, with the card sheet over it",draw:cardScreen});

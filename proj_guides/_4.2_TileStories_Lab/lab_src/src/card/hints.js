@@ -14,7 +14,7 @@ Object.defineProperty(D.card.ctl.locate,"label",{enumerable:true,get:function(){
 function inView(el){var r=el.getBoundingClientRect(),s=scr.getBoundingClientRect();return r.height>0&&r.top>=s.top-1&&r.bottom<=s.bottom-80}
 function firstIn(sel,f){return Array.prototype.filter.call(scr.querySelectorAll(sel),function(x){return(!f||f(x))&&inView(x)})[0]}
 function cueEl(about){if(about==="grab")return document.getElementById("grab");
-  if(about==="locate"){var lp=ph.querySelector(".locpin");return lp&&getComputedStyle(lp).display!=="none"&&!(ui.view==="card"&&ui.stop==="peek")?lp:null}
+  if(about==="locate"){var lp=ph.querySelector(".ts-locate");return lp&&getComputedStyle(lp).display!=="none"&&!(ui.view==="card"&&ui.stop==="peek")?lp:null}
   if(about==="navbar"){var nb=document.getElementById("navbar");return ui.view==="card"&&nb&&getComputedStyle(nb).display!=="none"?nb:null}
   if(about==="ba")return firstIn("[data-ba]");if(about==="strip")return firstIn(".el-car,.hstrip",function(x){return x.scrollWidth>x.clientWidth+20});if(about==="term")return firstIn(".gterm");return null}
 var CUE_WHY={grab:"the card opened at Half",locate:"the Locate Button on the screen",navbar:"the Navigation Bar shows",ba:"a Before / After in view",strip:"a strip with more to the side in view",term:"an underlined word in view"};
@@ -28,12 +28,12 @@ function hintSweep(ba){var x0=parseFloat(ba.style.getPropertyValue("--x"))||50,t
   (function f(){var t=Math.min(1,(performance.now()-t0)/1400);if(stop)return;ba.style.setProperty("--x",(x0-12*Math.sin(2*Math.PI*t)).toFixed(1)+"%");if(t<1)requestAnimationFrame(f);else ba.style.setProperty("--x",x0+"%")})();return 1600}
 function hintStrip(st){st.animate([{transform:"none"},{transform:"translateX(-40px)",offset:.45},{transform:"none"}],{duration:1100,easing:"ease-in-out"});return 1400}
 function hintTerm(tm){tm.classList.remove("hintglow");void tm.offsetWidth;tm.classList.add("hintglow");setTimeout(function(){tm.classList.remove("hintglow")},2100);return 2200}
-function cueLabel(){ui.locFolded=false;ui.locShown=0;var lb=locLabel();if(lb){lb.classList.remove("fold");locFit()}return Infinity}
+function cueLabel(){ui.locFolded=false;ui.locShown=0;var lb=locLabel();if(lb){lb.classList.remove("ts-locate__label--fold");locFit()}return Infinity}
 /* a cue starts (guidance/service.js): its look on its element; null when the element is not there; a moving cue under Reduce Motion plays nothing */
 function cueStart(c){var it=c.item,el=cueEl(it.about);if(!el)return null;if(it.reduce==="skip"&&motionOf("cue")!=="play")return 0;
   return it.about==="grab"?cueNudge():it.about==="locate"?cueLabel():it.about==="navbar"?hintNavbar(el):it.about==="ba"?hintSweep(el):it.about==="strip"?hintStrip(el):it.about==="term"?hintTerm(el):null}
 /* a cue ends: the Locate label folds into its pin (seen, or its card gone); the other looks end by themselves */
-function cueStop(c){if(c.item.about==="locate"){var lb=locLabel();if(lb)lb.classList.add("fold")}}
+function cueStop(c){if(c.item.about==="locate"){var lb=locLabel();if(lb)lb.classList.add("ts-locate__label--fold")}}
 /* the phone brought to where a cue shows (the Editor's demos, the scenes, the tests): the card opened at Half for the nudge and the label,
    at Full scrolled to its element for the others (the story page when the card has none) */
 function cuePlace(id){setOverlay("settings",false);if(G.on)stopTour();

@@ -5,7 +5,7 @@ var COMP={s5viewer:["Card Controls","Picture viewer"],s5player:["Card Controls",
  s2cfg:["Sections","All sections"],s2start:["Sections","Section start"],s2div:["Sections","Divider"],s2tint:["Sections","Section tint"],s2next:["Sections","Next Up"],
  s5top:["Card Controls","Top Bar"],s5settings:["Card Controls","Settings panel"],s5bar:["Card Controls","Navigation Bar"],s5contents:["Card Controls","Contents sheet"],
  s5pager:["Card Controls","Section pager"],s5openrow:["Card Controls","Open Row"],s5expand:["Card Controls","Expand Row"],
- s5back:["Card Controls","Back button"],s5crumb:["Card Controls","Breadcrumb"],s5prevnext:["Card Controls","Previous / Next buttons"],s5loc:["Card Controls","Locate Button"],
+ s5back:["Card Controls","Back button"],s5crumb:["Card Controls","Breadcrumb"],s5pagechrome:["Card Controls","Page chrome"],s5prevnext:["Card Controls","Page foot"],s5opener:["Card Controls","Section opener"],s5frame:["Card Controls","Block frame"],s5loc:["Card Controls","Locate Button"],
  s5sticky:["Card Controls","Sticky Action"],s5term:["Card Controls","Glossary popup"],s5termpage:["Card Controls","Term page"],
  s7voice:["Guide","Music"],s7hero:["Guide","Start the guide"],s7block:["Guide","Guide block"],s7cap:["Guide","Captions"],s7coach:["Guide","Invite to try"],
  s7tour:["Guide","The tour › Guide panel › Tour controls"],s7resume:["Guide","Continue the tour"],s7mascot:["Guide","The mascot"],s7ask:["Guide","Ask the mascot › What the visitor sees"],
@@ -47,7 +47,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     comp("s0tile","on a marker's card, it opens the demo card",row("Shown",pseg("LAB.test.on",["true","false"],["On","Off"]),"Scene and Play only.")+row("On marker",sel("test.poi",POIS,LAB.test.poi),"The marker whose card shows the tile.",true))+
     comp("s0bar","floating on the phone: theme, motion, language, focus, screen",row("Shown",pseg("LAB.previewBar",["true","false"],["Shown","Hidden"]),"Scene and Play only. Its Focus button makes the phone jump to the part being edited."));
   var s1=innerOf(d,"s1"),sh=innerOf(d,"s1a"),pk=takeRow(sh,"Peek next card","Shown");
-  var f1a=d.querySelector('[data-fo="s1a"]');if(f1a)f1a.insertAdjacentHTML("afterend",comp("s1peek","at Peek, the next point's card a swipe up brings",pk));
+  var f1a=d.querySelector('[data-fo="s1a"]');if(f1a)f1a.insertAdjacentHTML("afterend",comp("s1peek","at Peek, the next point's card, one tap away",pk));
   [["s1a","how the card opens and where it stops"],["s1b","the layout of the sections and the band under the hero"]].forEach(function(x){var sm=d.querySelector('[data-fo="'+x[0]+'"] > summary');if(sm)sm.innerHTML=sm.innerHTML.replace(/^(Sheet|Card layout and top band)/,'$1 <span class="sub">· '+x[1]+'</span>')});
   var lay=s1&&s1.querySelector('[data-fo="s1b"] > .inner');if(lay){var lr=lay.querySelectorAll(":scope > .row");lr.forEach(function(r){var lb=r.querySelector("label");if(lb&&lb.textContent==="Layout"){var hb=r.querySelector(".help");if(hb)hb.dataset.help="How the sections are laid out: one long scroll (default) or one section at a time. Pages adds the Section pager (Card Controls)."}})}
   /* 2 · Sections: each element of a section's look is its own component */
@@ -69,7 +69,10 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
      comp("s5expand","the line on a preview whose Tap is Expand here","")+
      comp("s5back","the ‹ at a page's top","")+
      comp("s5crumb","point › section › page, at a page's top",cr)+
-     comp("s5prevnext","the neighbouring pages, at a page's foot",pn)+
+     comp("s5pagechrome","a block's page around its content: its top bar and its page chips","")+
+     comp("s5prevnext","Previous / Next: the neighbouring pages, at a page's foot",pn)+
+     comp("s5opener","where a section begins: its strip, its eyebrow, its tint","")+
+     comp("s5frame","a block's preview on the card, and a section's own sheet","")+
      comp("s5loc","lowers the card and shows the point on the wall",(innerOf(d,"s5loc")||{}).innerHTML||"")+
      comp("s5sticky","the button pinned at the card's foot",sk)+
      comp("s5term","a term's definition, after a tap on an underlined word","")+
@@ -125,4 +128,4 @@ ed.addEventListener("input",function(e){var t=e.target;
   if(t.dataset.txq){e.stopImmediatePropagation();ui.txq=t.value;var tb=document.getElementById("txrows");if(tb)tb.innerHTML=txRows();return}},true);
 ed.addEventListener("change",function(e){var t=e.target;if(t.dataset.tx||t.dataset.term){var y=window.scrollY;renderEditor();window.scrollTo(0,y)}},true);
 /* the Preview bar's Shown: the bar on the phone (Hidden: the card's top, where it was) */
-rowDemos({"LAB.previewBar":{stop:"half",wait:0,ring:function(){return LAB.previewBar?"#ptool":".chrome"}}});
+rowDemos({"LAB.previewBar":{stop:"half",wait:0,ring:function(){return LAB.previewBar?"#ptool":".scr > .ts-topbar"}}});

@@ -140,9 +140,9 @@ edPart("tpl:starters",function(){return fo("tpl:starters",'Card starters <span c
    (Entrance plays it once); Page of: that page; the Header page's focus point: the hero ----- */
 function mBlockSel(){var b=byId(D.poi.card,ui.sel.cblock);return b?'[data-ref="b:'+b.id+'"]':".gsec"}
 rowDemos({"m.starter":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
-  "m.page":{view:function(){return ui.sel.page==="gallery"?"gallery":ui.sel.page==="header"?"card":"story"},wait:0,ring:function(){return ui.sel.page==="header"?".hero":".topbar"}},
+  "m.page":{view:function(){return ui.sel.page==="gallery"?"gallery":ui.sel.page==="header"?"card":"story"},wait:0,ring:function(){return ui.sel.page==="header"?".hero":".scr > .ts-topbar"}},
   "D.poi.hero.fx":{stop:"full",wait:0,ring:".hero"},"D.poi.hero.fy":{stop:"full",wait:0,ring:".hero"}});
-rowDemos(function(key){if(!/^cb\./.test(key))return;if(key==="cb.orow")return{view:"card",wait:0,scroll:function(){return mBlockSel()+" .open|"+mBlockSel()},ring:function(){return mBlockSel()+" .open|"+mBlockSel()}};
+rowDemos(function(key){if(!/^cb\./.test(key))return;if(key==="cb.orow")return{view:"card",wait:0,scroll:function(){return mBlockSel()+" .ts-openrow|"+mBlockSel()},ring:function(){return mBlockSel()+" .ts-openrow|"+mBlockSel()}};
   return{view:"card",wait:0,scroll:mBlockSel,act:key==="cb.enter"?function(){var e=scr.querySelector(mBlockSel());if(e)replayIn(e)}:null,ringAfter:60,ring:mBlockSel}});
 rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.(\w+)$/.exec(key),b=m&&D.poi.card[+m[1]];if(!b)return;var s='[data-ref="b:'+b.id+'"]';
-  var r=m[2]==="tap"?s+" .open|"+s:s+"|.gsec";return{view:"card",wait:0,scroll:r,ring:r}});
+  var r=m[2]==="tap"?s+" .ts-openrow|"+s:s+"|.gsec";return{view:"card",wait:0,scroll:r,ring:r}});
