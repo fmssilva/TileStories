@@ -1,0 +1,36 @@
+/* Chips (merge P3.2; COMPONENT_MAP §2.1 rows 3-4, decision 2; W's dsChip and the lens row). One chip with two kinds (F5): a filter (a
+   Toggle: it has a selected state) and a suggestion (a Button: it acts on a tap: a question, an answer, Tell me more); a suggestion may
+   show its value (F6: the speed chip). The row scrolls with an edge fade (W) or wraps (F7). Unity: Components/ChipView (new; a Toggle
+   for filters, a Button for suggestions) and the row as NavStrip + a FadePainter edge. */
+var KIT_CHIP={family:T("Family","Família"),history:T("History","História"),art:T("Art","Arte"),y1755:T("1755","1755"),who:T("Who built it?","Quem a construiu?"),
+  more:T("Tell me more","Conte-me mais"),why:T("Why the tiles?","Porquê os azulejos?"),fell:T("What fell in 1755?","O que caiu em 1755?"),speed:T("Speed","Velocidade"),
+  listen:T("Listen · 2 min","Ouvir · 2 min"),story:T("Story","História"),media:T("Media","Média"),guides:T("Listen","Ouvir"),play:T("Play","Jogar"),visit:T("Visit","Visitar")};
+/* the speeds the value chip steps through (Unity's AudioSpeedRule presets, the Narration list) */
+var KIT_SPEEDS=[1,1.25,1.5,0.75];
+
+/* ----- Chip: 32 pt in a 48 pt target, 15 pt words ----- */
+componentDef("chip",{name:"Chip",family:"chips",cls:"ts-chip",unity:"ChipView (new): a Toggle (filter) or a Button (suggestion); facet-chip and card-audio__chip folded in",
+  options:[{key:"selected",label:"Selected",values:["tint","fill"],labels:["Tint","Fill"],def:"tint",varies:["theme"],
+     help:"How a selected filter chip shows it. Tint: an accent wash and ring (quiet: the main button stays the one accent fill in view, rule D5). Fill: the accent fill. Always bold too, never colour alone. A look may pick its own (Playful: Fill)."},
+    {key:"check",label:"✓ when selected",values:["on","off"],labels:["On","Off"],def:"on",help:"A ✓ before the words of a selected filter chip: the state told by a shape as well as a colour."}],
+  props:[["kind","filter / suggestion (F5)"],["value","a value after the words (F6: Speed 1.25×)"],["dot","a category's dot"],["icon","an icon before the words"],["selected","a filter's state"],["surface","over-media: on a picture (F29)"]],
+  // p: {label, kind, on, value, dot (a colour token), icon, over, kit}
+  html:function(p){var sug=p.kind==="suggestion",on=!sug&&!!p.on;
+    return'<button type="button" class="'+compCls("chip",[sug?"suggestion":"filter",on?"on":"",p.over?"over-media":""])+'"'+(sug?"":' role="checkbox" aria-checked="'+on+'"')+(p.kit?' data-kit="chip:'+p.kit+'"':"")+'>'+
+      (on&&compOpt("chip","check")==="on"?uiIcon("check"):p.icon?uiIcon(p.icon):"")+(p.dot?'<i class="ts-chip__dot" style="background:var('+p.dot+')"></i>':"")+'<span>'+esc(p.label)+'</span>'+(p.value?'<b class="ts-chip__value">'+esc(p.value)+'</b>':"")+'</button>'},
+  kit:function(){var c=function(p){return compHtml("chip",p)},K=ui.kit,dots=["--ts-family-guides","--ts-family-about","--ts-family-media","--ts-family-play"];
+    return kitRow("Filters · tap them",[KIT_CHIP.family,KIT_CHIP.history,KIT_CHIP.art,KIT_CHIP.y1755].map(function(w,i){return c({label:L(w),on:K.chips[i],dot:dots[i],kit:"f"+i})}).join(""))+
+      kitRow("Suggestions (F5)",c({label:L(KIT_CHIP.who),kind:"suggestion"})+c({label:L(KIT_CHIP.more),kind:"suggestion",icon:"spark"}))+
+      kitRow("With its value (F6): tap it",c({label:L(KIT_CHIP.speed),kind:"suggestion",value:fmtNum(K.speed)+"×",kit:"speed"}))+
+      kitRow("Over a picture (F29)",'<div class="ts-kit__pic" style="background-image:url('+IMG.g1+')">'+c({label:L(KIT_CHIP.listen),kind:"suggestion",icon:"play",over:true})+'</div>')},
+  act:function(arg){if(arg==="speed")ui.kit.speed=KIT_SPEEDS[(KIT_SPEEDS.indexOf(ui.kit.speed)+1)%KIT_SPEEDS.length];else ui.kit.chips[+arg.slice(1)]=!ui.kit.chips[+arg.slice(1)];return["chip","chipRow"]}});
+
+/* ----- Chip row: scrolls with an edge fade (W's lens row), or wraps (F7: two or three questions read whole) ----- */
+componentDef("chipRow",{name:"Chip row",family:"chips",cls:"ts-chiprow",unity:"NavStrip + a FadePainter edge (scroll); a wrapping row as .facet-chips (wrap)",
+  options:[{key:"edge",label:"Edge",values:["fade","none"],labels:["Fade","None"],def:"fade",help:"A scrolling row's far edge: a fade that says there is more (Unity's FadePainter), or none."}],
+  props:[["layout","scroll / wrap (F7)"],["chips","its chips (filters or suggestions)"]],
+  // p: {layout, chips: [html]}
+  html:function(p){return'<div class="'+compCls("chipRow",[p.layout==="wrap"?"wrap":"scroll"])+'"><div class="ts-chiprow__in">'+p.chips.join("")+'</div></div>'},
+  kit:function(){var c=function(p){return compHtml("chip",p)},K=ui.kit;
+    return kitRow("Scroll (W's)",compHtml("chipRow",{layout:"scroll",chips:[KIT_CHIP.story,KIT_CHIP.media,KIT_CHIP.guides,KIT_CHIP.play,KIT_CHIP.visit,KIT_CHIP.history].map(function(w,i){return c({label:L(w),on:i===0})})}),"col")+
+      kitRow("Wrap (F7)",compHtml("chipRow",{layout:"wrap",chips:[KIT_CHIP.who,KIT_CHIP.why,KIT_CHIP.fell].map(function(w){return c({label:L(w),kind:"suggestion"})})}),"col")}});

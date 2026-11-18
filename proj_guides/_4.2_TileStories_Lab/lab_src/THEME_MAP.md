@@ -3,7 +3,24 @@
 **Now** (the last column of the tables): what the Lab has today. P1b built the table, its test, the looks and knobs, the one
 mode, the card's table on `var(--ts-…)`, the profile model (`core/profile.js`), the one profile bar and the Editor kit (`editor/kit.js`); P3.1
 the guide's palettes on the roles and the theme gate's approved items (merge plan §5 calls 15 and 17; App › Design system › Additions for
-the ThemeAsset lists them); P3.2-P3.4 the rest of B's colours (the theme's ratchet, `tools/theme_ratchet.py`) on W's components; P4 W's screens.
+the ThemeAsset lists them); P3.2 the component registry on the table (`src/components/`: call 15's D2-D9 sizes built, the card-level
+metrics the parts read in `D.theme.card` pinned to `CardTokens.uss`, COMPONENT_MAP decision 1 settled, Playful's component picks and its
+9-slice frames); P3.3-P3.4 the rest of B's colours (the theme's ratchet, `tools/theme_ratchet.py`) on those components; P4 W's screens.
+
+**The registry's sizes (P3.2).** Theme tokens (`D.theme.shared`): call 15 D2-D8, `--ts-icon-button-m` 44, `--ts-icon-button-l` 52 (D1, the
+small one, is the card's `--ts-chrome-disc` 36), `--ts-switch-width / -height / -thumb` 52 / 32 / 24, `--ts-slider-thumb` 28, `--ts-bubble-tail`
+12 (approved, flagged proposed for Unity); D9, the layers' draw order `--ts-layer-sheet / -guide / -cue / -toast / -dialog` 10-20, Lab only
+(`lab: true`: never in the additions nor the ThemeAsset; Unity draws by child order); and four sizes the registry found missing, awaiting
+the developer (`design_review/p32_approvals.html`): `--ts-button-height-s` 40, `--ts-button-height-l` 56, `--ts-row-height` 56,
+`--ts-row-height-2` 72. Card-level metrics (`D.theme.card`, `CardTokens.uss`'s names and values, the token test pins each): the chip's height,
+the pill's min width, the chosen and choice borders, the choice's picture, the icon size, the audio glyph, the progress and segment heights,
+the dot, the bubble's max width, the thumb, the bar height, the tab underline, the handle, the drawer's max width, the eyebrow tracking, the
+media height. **Decision 1 (W's metrics or Unity's) is settled by call 9** (approved at the theme gate as E1-E6): W's size wins where a fixed
+rule asks for it, the nav bar 64 and its raised disc 48 (numbers), its labels 13, the grabber 36 x 5, the hero's and a section opener's
+eyebrows 13, each a proposed CardTokens change flagged with the call; every other card-level size stays Unity's. **Component options that
+vary by theme** take the look's own pick from the look option's `components` (Playful: the chip's, the segmented's and the choice's Fill,
+Solid icon buttons, sentence-case eyebrows), as the look picks its knobs. The dark `--ts-correct-fill` is 10 % (at P3.1's 14 % the ink over a
+card fell to 6.6:1).
 
 Version 0. **Audited at commit `78ea86f`** ("Let the worker guide drive Lab rounds and brief merge P1a.2 in it"). The P1a.2 builder's
 uncommitted work in `src/` (the router, `src/screen/`, the devices, the preview bar's changes) is **not** included: B was read from
@@ -290,7 +307,7 @@ ThemeAsset's "additions" list, named in the `--ts-*` scheme, to be approved by t
 | B quiz verdict washes rgba(30,107,62,.12) / rgba(158,43,29,.1) and dark (present.css `--bt-okbg`, `--bt-nobg`) | 8 | PROPOSED `--ts-correct-fill`, `--ts-wrong-fill` (the answer's colour at 8-14 %; awaiting approval) | done (table, the beats) |
 | B iOS-style alert and settings sheet #2C2C2E, #1C1C1E, #000, #5AA9FF (guidance/present.css) | ~10 | LAB: it imitates the phone's own permission dialog, which is native in the app; never themed | LAB |
 | B and W Editor skin `--u-*` (B `core/base.css:8-11`, W `css/lab.css:7`; same names, `--u-dim` #9A9A9A vs #8E8E8E) and their Editor literals | ~150 | LAB: the Editor's look, never in the token table; one `--u-*` set | LAB |
-| W Playful 9-slice frames (`--k-*`, `--kb-*`, `--kt-*` sprites per mode) and `--kq` | ~300 | Not tokens: the Playful look's sprite set (Unity: 9-sliced sprites the look references) | P4 (the Playful kit's sprites) |
+| W Playful 9-slice frames (`--k-*`, `--kb-*`, `--kt-*` sprites per mode) and `--kq` | ~300 | Not tokens: the Playful look's sprite set (Unity: 9-sliced sprites the look references) | done for the registry (P3.2): `assets/playful/` (38 sprites), `components/frames.css`'s `--k-*` / `--kb-*` bundles; the pressed move is the outline's width, not `--kt-*` |
 | W `--P`, `--u`, `--kq` units; W `--ts` text scale; B `calc()` (36) and `color-mix()` (28) | 3,000+ | Dropped in the port: USS has no `calc()` or `color-mix()` (`_4.1.9d` §124); `applyTokens` writes resolved px and colours | done: `applyTokens` writes resolved values |
 
 ### 1.3 · Tokens neither Lab uses (40)

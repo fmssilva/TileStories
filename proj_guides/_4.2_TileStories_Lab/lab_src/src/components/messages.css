@@ -1,0 +1,61 @@
+/* Messages, badges, progress (components/messages.js): every value a token; the toast's layer on the D9 scale (Lab only). Unity:
+   ToastView, BadgeView, ProgressView. */
+
+/* ----- Toast and banner ----- */
+.ts-message{box-sizing:border-box;display:flex;align-items:center;gap:var(--ts-space-3);min-height:var(--ts-touch-target);border:var(--ts-outline-width) solid var(--ts-outline);
+  color:var(--ts-ink);font:500 var(--ts-size-chip)/1.3 var(--ts-font-body)}
+.ts-message--toast{padding:var(--ts-space-2) var(--ts-space-5) var(--ts-space-2) var(--ts-space-4);border-radius:var(--ts-pill-radius);background:var(--ts-app-glass);
+  box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge),0 var(--ts-space-1) var(--ts-space-4) var(--ts-elevation-2);   /* unity: sprite */
+  -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+.ts-message--banner{padding:var(--ts-space-2) var(--ts-space-2) var(--ts-space-2) var(--ts-space-4);border-radius:var(--ts-radius-m);background:var(--ts-panel);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair)}
+.ts-message__icon{display:grid;place-items:center;flex:none;color:var(--ts-accent-text)}
+.ts-message__text{flex:1;min-width:0}
+.ts-message__acts{display:flex;flex:none;gap:var(--ts-space-1)}
+/* the toast's place on its screen (F17), on its own layer */
+.ts-message__place{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:var(--ts-space-4);z-index:var(--ts-layer-toast);display:flex;justify-content:center}
+.ts-message__place--top{bottom:auto;top:var(--ts-space-4)}
+.ts-look-playful .ts-message{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
+
+/* ----- Badge and tag ----- */
+.ts-badge{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-chip-radius);
+  border:var(--ts-outline-width) solid var(--ts-outline);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);white-space:nowrap}
+.ts-badge .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
+.ts-badge--accent{background:var(--ts-result-fill);color:var(--ts-accent-text);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-accent)}
+.ts-badge--soft{background:var(--ts-surface-2);color:var(--ts-ink)}
+/* correct (F18, answers only): its wash, its ring and a ✓; the words keep the ink (7:1) */
+.ts-badge--correct{background:var(--ts-correct-fill);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-correct)}
+.ts-badge--correct .ts-icon{color:var(--ts-correct)}
+.ts-badge--dot{justify-content:center;min-width:var(--ts-space-5);height:var(--ts-space-5);padding:0 var(--ts-space-1);border-radius:var(--ts-chip-radius);background:var(--ts-notify);color:var(--ts-on-notify)}
+.ts-badge__on{position:relative;display:inline-flex}
+.ts-badge__on .ts-badge--dot{position:absolute;top:0;right:0}
+/* tags on a picture (F20): the plate (follows the mode) or the hero's dark glass (both modes) */
+.ts-badge--tag{border:0;border-radius:var(--ts-radius-s);font-weight:600;background:var(--ts-tag);color:var(--ts-ink)}
+.ts-badge--tag-glass.ts-badge--tag,.ts-badge--tag.ts-badge--glass{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim)}
+.ts-badge__pic{min-height:var(--ts-thumb-size);align-items:flex-start;justify-content:space-between}
+.ts-look-playful .ts-badge--accent,.ts-look-playful .ts-badge--soft,.ts-look-playful .ts-badge--correct{box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+
+/* ----- Progress ----- */
+.ts-progress{display:flex;align-items:center;gap:var(--ts-space-3);width:100%;color:var(--ts-ink)}
+.ts-progress__head{display:flex;justify-content:space-between;gap:var(--ts-space-3);font:700 var(--ts-size-body)/1.2 var(--ts-font-body);color:var(--ts-ink)}
+.ts-progress__head span{font-weight:400;font-size:var(--ts-size-caption);color:var(--ts-ink-2)}
+.ts-progress__track{position:relative;flex:1;height:var(--ts-progress-height);border-radius:var(--ts-radius-s);background:var(--ts-surface-2);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-line);overflow:hidden}
+.ts-progress__fill{position:absolute;left:0;top:0;bottom:0;border-radius:var(--ts-radius-s);background:var(--ts-accent);transition:width var(--ts-duration) var(--ts-ease)}
+.ts-progress__secs{flex:none;font:700 var(--ts-size-caption)/1 var(--ts-font-body)}
+.ts-progress__count{flex:none;font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-progress--count .ts-progress__count{color:var(--ts-ink)}
+/* dots (F21): the current one longer as well as the accent (never colour alone) */
+.ts-progress__dots{display:flex;align-items:center;gap:var(--ts-space-2)}
+.ts-progress__dots i{width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-dot-size);background:var(--ts-line);transition:width var(--ts-duration) var(--ts-ease)}
+.ts-progress__dots i.ts-progress__on{width:var(--ts-space-5);background:var(--ts-accent)}
+/* segments (F22): the read ones, the current one, the rest */
+.ts-progress__segs{flex:1;display:flex;gap:var(--ts-space-1)}
+.ts-progress__segs i{flex:1;height:var(--ts-segment-height);border-radius:var(--ts-radius-s);background:var(--ts-hair)}
+.ts-progress__segs i.ts-progress__read{background:var(--ts-accent)}
+.ts-progress__segs i.ts-progress__on{background:var(--ts-ink-2)}
+/* the ring (F23): a track and an arc around an icon (Unity: a Painter2D arc) */
+.ts-progress__ring{position:relative;display:grid;place-items:center;flex:none;width:var(--ts-icon-button-l);height:var(--ts-icon-button-l);color:var(--ts-accent-text)}
+.ts-progress__svg{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+.ts-progress__ring .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+.ts-progress__ring circle{fill:none;stroke:var(--ts-hair);stroke-width:var(--ts-segment-height)}
+.ts-progress__ring circle.ts-progress__arc{stroke:var(--ts-accent);stroke-linecap:round;transition:stroke-dasharray var(--ts-duration) var(--ts-ease)}
+.ts-motion-reduced .ts-progress__fill,.ts-motion-reduced .ts-progress__dots i,.ts-motion-reduced .ts-progress__arc{transition:none}

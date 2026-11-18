@@ -1,0 +1,32 @@
+/* Type and states (merge P3.2; COMPONENT_MAP §2.1 rows 20-21; W's type roles, ds.css:272-286, and dsEmpty / .ds-skel). The type roles:
+   display 28, title 24, heading 20, body 16, label 16 bold, chip 15, caption 14, eyebrow 13 (never under the 13 pt floor), each a
+   --ts-size-* token (the text step and Playful's sizes reach them); the title face is the look's. The states: loading (a skeleton, the
+   tiles filling in, a spinner), empty (an icon disc, a title, words, a button). Unity: LineElement (ts-el-title / -eyebrow / -heading /
+   -lede) and Components/StateView (new; the tiles loader on LookKit's TileRow). */
+var KIT_TYPE={display:T("Lisbon, 1700","Lisboa, 1700"),title:T("Twin-tower church","Igreja de duas torres"),heading:T("Before the earthquake","Antes do terramoto"),
+  body:T("A baroque church on the river square, lost in the 1755 earthquake.","Uma igreja barroca na praça do rio, perdida no terramoto de 1755."),label:T("Open the story","Abrir a história"),
+  chip:T("Architecture","Arquitetura"),caption:T("3 walks · 20–40 min","3 passeios · 20–40 min"),eyebrow:T("Religious · lost in 1755","Religioso · perdido em 1755"),
+  emptyT:T("Nothing saved yet","Ainda nada guardado"),emptyL:T("Tap the heart on a place to keep it here.","Toque no coração de um lugar para o guardar aqui."),explore:T("Explore the wall","Explorar a parede")};
+var TYPE_ROLES=[["display","Display · 28"],["title","Title · 24"],["heading","Heading · 20"],["body","Body · 16"],["label","Label · 16 bold"],["chip","Chip · 15"],["caption","Caption · 14"],["eyebrow","Eyebrow · 13"]];
+
+/* ----- Type roles ----- */
+componentDef("type",{name:"Type roles",family:"type",cls:"ts-type",unity:"LineElement (ts-el-title / -eyebrow / -heading / -lede) and the theme's --ts-size-* tokens",
+  options:[{key:"eyebrow",label:"Eyebrow",values:["caps","sentence"],labels:["Capitals","Sentence case"],def:"caps",varies:["theme"],
+    help:"The small label over a title: spaced capitals (Premium), or sentence case (Playful's own pick: its rounded face reads better that way). 13 pt either way."}],
+  props:[["role","display / title / heading / body / label / chip / caption / eyebrow"],["words","its text"]],
+  // p: {role, text}
+  html:function(p){return'<div class="'+compCls("type",[p.role])+'">'+esc(p.text)+'</div>'},
+  kit:function(){return'<div class="ts-kit__group">'+TYPE_ROLES.map(function(r){return'<div class="ts-type__sample"><small>'+esc(r[1])+'</small>'+compHtml("type",{role:r[0],text:L(KIT_TYPE[r[0]])})+'</div>'}).join("")+'</div>'}});
+
+/* ----- States: loading and empty ----- */
+componentDef("states",{name:"Loading and empty",family:"type",cls:"ts-state",unity:"StateView (new): card-preview__loading, card-image--unavailable, results-empty folded in; the tiles loader on LookKit's TileRow",
+  options:[{key:"loading",label:"Loading",values:["skeleton","tiles","spinner"],labels:["Skeleton","Tiles","Spinner"],def:"skeleton",
+    help:"What shows while a part loads. Skeleton: the layout to come, breathing (the default). Tiles: a row of azulejos filling in. Spinner: for a part with no layout to sketch (a 3D model, a panorama). Under Reduce Motion each stands still."}],
+  props:[["form","loading / empty"],["empty","an icon, a title, words, a button"]],
+  // p: {form, icon, title, text, cta}
+  html:function(p){if(p.form==="empty")return'<div class="'+compCls("states",["empty"])+'"><span class="ts-state__disc">'+uiIcon(p.icon||"heart")+'</span><b>'+esc(p.title)+'</b><p>'+esc(p.text)+'</p>'+(p.cta||"")+'</div>';
+    var k=compOpt("states","loading");
+    return'<div class="'+compCls("states",["loading"])+'" role="status" aria-busy="true">'+(k==="tiles"?'<span class="ts-state__tiles"><i></i><i></i><i></i><i></i><i></i></span>':k==="spinner"?'<span class="ts-state__spin"></span>':
+      [0,1].map(function(){return'<span class="ts-state__skel"><i class="ts-state__pic"></i><span><i></i><i></i></span></span>'}).join(""))+'</div>'},
+  kit:function(){return kitRow("Loading",compHtml("states",{}),"col")+
+    kitRow("Empty",compHtml("states",{form:"empty",title:L(KIT_TYPE.emptyT),text:L(KIT_TYPE.emptyL),cta:compHtml("button",{label:L(KIT_TYPE.explore),kind:"tonal"})}),"col")}});

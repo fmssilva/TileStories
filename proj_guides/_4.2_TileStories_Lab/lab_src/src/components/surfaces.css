@@ -1,0 +1,75 @@
+/* Surfaces (components/surfaces.js): panel, sheet and grabber, top bar, dialog; every value a token, the layers on the theme's D9 scale
+   (Lab only: Unity draws by child order). Unity: PanelView, SheetView, PageTopBar, DialogView. */
+
+/* ----- Panel ----- */
+.ts-panel{position:relative;box-sizing:border-box;border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l);color:var(--ts-ink);overflow:hidden}
+.ts-panel__in{position:relative;display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-4)}
+.ts-panel__eyebrow{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--ts-ink-2)}
+.ts-panel__title{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
+.ts-panel__body{margin:0;font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-panel__btns{display:flex;flex-wrap:wrap;gap:var(--ts-space-3);margin-top:var(--ts-space-2)}
+.ts-panel--glass{background:var(--ts-app-glass);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);
+  -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+.ts-panel--solid{background:var(--ts-panel);box-shadow:0 0 0 var(--ts-line-width) var(--ts-hair),0 var(--ts-space-1) var(--ts-space-4) var(--ts-elevation-2)   /* unity: sprite (card_block_shadow, tinted --ts-elevation-2) */}
+/* the photo card: the words on the hero's fixed shade (a fixed rule: both modes) */
+.ts-panel--photo{min-height:var(--ts-media-height);display:flex;flex-direction:column;justify-content:flex-end;border:0;background-size:cover;background-position:center;color:var(--ts-on-scrim)}
+.ts-panel__shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--ts-clear) 30%,var(--ts-hero-glow) 62%,var(--ts-scrim-hero))   /* unity: ramp (hero_scrim.png) */}
+.ts-panel--photo .ts-panel__eyebrow,.ts-panel--photo .ts-panel__body{color:var(--ts-on-scrim-2)}
+/* ink: always dark (B's Ink glass, F13): the hero's dark glass and its light words */
+.ts-panel--ink{border:0;background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-panel--ink .ts-panel__body{color:var(--ts-on-scrim-2)}
+/* Aurora (F14): two capped lights on the dark panels; none in light mode (the tokens are clear there) */
+.ts-panel--light-aurora.ts-panel--ink::before,.ts-mode-dark .ts-panel--light-aurora.ts-panel--solid::before,.ts-mode-dark .ts-panel--light-aurora.ts-panel--glass::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 80% at 15% 0%,var(--ts-aurora-light),var(--ts-clear)),radial-gradient(50% 70% at 95% 100%,var(--ts-aurora-light-2),var(--ts-clear))   /* unity: ramp (a SectionGlass-like shader) */}
+/* anchored (F15): a tail pointing up at the part it explains */
+.ts-panel--anchor{overflow:visible;margin-top:var(--ts-bubble-tail)}
+.ts-panel--anchor::after{content:"";position:absolute;bottom:100%;left:var(--ts-space-6);border:var(--ts-bubble-tail) solid var(--ts-clear);border-top:0;border-bottom-color:var(--ts-panel)}
+.ts-panel--anchor .ts-panel__body{color:var(--ts-ink)}
+/* Playful: the panels on the paper frame (the dark one is the glazed tile); ink and photo keep their own */
+.ts-look-playful .ts-panel--solid,.ts-look-playful .ts-panel--glass{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up);overflow:visible}
+.ts-look-playful .ts-panel--anchor::after{display:none}
+.ts-look-playful .ts-panel--ink,.ts-look-playful .ts-panel--photo{border-radius:var(--ts-radius-l);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+
+/* ----- Sheet and grabber ----- */
+.ts-sheet{position:absolute;left:0;right:0;bottom:0;z-index:var(--ts-layer-sheet);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ts-space-2);padding:0 var(--ts-space-4) var(--ts-space-4);
+  border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0;background:var(--ts-sheet-open);color:var(--ts-ink);overflow:hidden;
+  box-shadow:0 0 0 var(--ts-line-width) var(--ts-hair),0 calc(-1 * var(--ts-space-1)) var(--ts-space-5) var(--ts-elevation-2);   /* unity: sprite (tinted --ts-elevation-2) */
+  transition:height var(--ts-duration-slow) var(--ts-ease)}
+.ts-sheet--peek{height:calc(var(--ts-handle-height) + var(--ts-row-height-2))}
+.ts-sheet--half{height:50%}
+.ts-sheet--full{height:calc(100% - var(--ts-touch-target))}
+.ts-sheet--grabber-off{padding-top:var(--ts-space-4)}
+.ts-sheet__grab{flex:none;display:grid;place-items:center;height:var(--ts-handle-height);margin:0 auto calc(-1 * var(--ts-space-2));width:calc(2 * var(--ts-touch-target));padding:0;border:0;background:var(--ts-clear);cursor:pointer}
+.ts-sheet__grab i{display:block;width:var(--ts-grabber-width);height:var(--ts-grabber-height);border-radius:var(--ts-radius-s);background:var(--ts-line)}
+.ts-sheet__head{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3)}
+.ts-sheet__head div{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
+.ts-sheet__head b{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
+.ts-sheet__head small{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-sheet--peek .ts-sheet__body{opacity:0;pointer-events:none}
+.ts-sheet__body{transition:opacity var(--ts-duration) var(--ts-ease)}
+/* the scrim behind a sheet at Full (one measured scrim, call 15 D10) */
+.ts-sheet__dim{position:absolute;inset:0;z-index:var(--ts-layer-sheet);background:var(--ts-scrim)}
+.ts-motion-reduced .ts-sheet{transition:none}
+/* Playful: the sheet's top edge and sides in the frame's line */
+.ts-look-playful .ts-sheet{border-style:solid;border-color:var(--ts-clear);border-width:var(--ts-outline-width) var(--ts-outline-width) 0;border-image:var(--kb-sheet);box-shadow:none}
+
+/* ----- Top bar ----- */
+.ts-topbar{position:relative;display:flex;flex-direction:column;padding:0 var(--ts-space-2) var(--ts-space-2);color:var(--ts-ink);
+  background:linear-gradient(180deg,var(--ts-top-fade),var(--ts-clear))   /* unity: ramp (FadePainter, top_shade.png) */}
+.ts-topbar--surface-glass{background:var(--ts-chrome-band);box-shadow:0 var(--ts-line-width) 0 var(--ts-hair);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+.ts-topbar__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);min-height:var(--ts-touch-target)}
+.ts-topbar__mid{flex:1;min-width:0;text-align:center}
+.ts-topbar__mid b{font:700 var(--ts-size-body)/1.2 var(--ts-font-body)}
+.ts-topbar__mid small{font:400 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-topbar__title{padding:0 var(--ts-space-2);font:600 var(--ts-size-display)/1.1 var(--ts-font-display)}
+
+/* ----- Dialog ----- */
+.ts-dialog__scrim{position:absolute;inset:0;z-index:var(--ts-layer-dialog);background:var(--ts-scrim)}
+.ts-dialog{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);top:50%;translate:0 -50%;z-index:var(--ts-layer-dialog);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ts-space-3);
+  max-width:var(--ts-drawer-max-width);margin:0 auto;padding:var(--ts-space-5);border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-xl);background:var(--ts-panel);color:var(--ts-ink);
+  box-shadow:0 var(--ts-space-2) var(--ts-space-6) var(--ts-elevation-3)   /* unity: sprite (tinted --ts-elevation-3) */}
+.ts-dialog__title{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
+.ts-dialog__body{margin:0;font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-dialog__actions{display:flex;justify-content:flex-end;gap:var(--ts-space-3);margin-top:var(--ts-space-2)}
+.ts-dialog--actions-stacked .ts-dialog__actions{flex-direction:column-reverse}
+.ts-look-playful .ts-dialog{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-up)}

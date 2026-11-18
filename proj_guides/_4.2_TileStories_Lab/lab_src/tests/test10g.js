@@ -19,7 +19,10 @@
 //   and no colour, so Playful's own glass shows under it (C10); --ts-picture-dim 0 / 8 % (F27); every flag string names call 10 or 15.
 // MUTATE=1: heritage's dark accent back to the Lab's old blue, a Unity token flagged proposed, a token dropped, ink-2 light greyed:
 //   [unity], [count], [accents], [proposed] and [contrast] turn red; Premium's dark sheet back to Unity's cool #0F1012: [call10] turns red;
-//   Glass Solid's own tint back, the tonal dark back to #302D28, the chip radius 999px: [call15], [card] and [resolve] turn red.
+//   Glass Solid's own tint back, the tonal dark back to #302D28, the chip radius 999px: [call15], [card] and [resolve] turn red; the switch 51 px
+//   and the grabber back to Unity's 40: [D2-D9] and [card] (decision 1) turn red.
+// [D2-D9] (merge P3.2) call 15 D2-D9 built: the component sizes, the Lab-only layer scale, the four sizes awaiting approval; [card] every
+//   card-level metric the registry reads equals CardTokens.uss but the call-9 winners (E1-E6); [resolve] Playful's component picks.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const LAB = path.join(__dirname, '..'), FW = path.join(LAB, '..', '..', '..', 'TileStories', 'Assets', 'Framework');
 const USS = fs.readFileSync(path.join(FW, 'Runtime', 'UI', 'Theme', 'Generated', 'Theme.default.uss'), 'utf8');
@@ -41,6 +44,7 @@ if (process.env.MUTATE) {
   set(D.theme.modes[1].tokens.colours, '--ts-sheet-open', t => t.value = '#0F1012');
   set(D.theme.modes[1].tokens.colours, '--ts-tonal', t => t.value = '#302D28');
   set(D.theme.card.lengths, '--ts-chip-radius', t => t.value = '999px');
+  set(D.theme.shared.lengths, '--ts-switch-width', t => t.value = '51px'); set(D.theme.card.lengths, '--ts-grabber-width', t => t.value = '40px');
   const solid = D.theme.knobs.find(o => o.knob === 'glass' && o.option === 'solid');
   solid.modes[0].tokens.colours = [{ name: '--ts-app-glass', value: '#FBFAF7@0.84' }]; solid.modes[1].tokens.colours = [{ name: '--ts-app-glass', value: '#1A1B1E@0.98' }];
   console.log('MUTATION: heritage dark = the old blue, ink-2 light grey, --ts-line flagged proposed, --ts-metal-hi dropped from dark');
@@ -128,9 +132,17 @@ ok('[call10] no other token carries a deviation (every other one is Unity\'s, pr
 
 // ---------- [card] CardTokens.uss's card-level metrics ----------
 const cardRule = (() => { const m = CARD_USS.match(/\.ts-card\.ts-theme-default\s*\{([\s\S]*?)\n\}/); const o = {}; m[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/(--ts-[a-z0-9-]+):\s*([^;]+);/g, (_, n, v) => { o[n] = v.trim() }); return o })();
-const cardOff = D.theme.card.lengths.filter(t => cardRule[t.name] !== t.value).map(t => t.name + ' lab ' + t.value + ' unity ' + cardRule[t.name]);
-ok(`[card] the card-level metrics (${D.theme.card.lengths.length}: ${D.theme.card.lengths.map(t => t.name.replace('--ts-', '')).join(', ')}) equal CardTokens.uss, none flagged`,
-  D.theme.card.lengths.length >= 4 && cardOff.length === 0 && D.theme.card.lengths.every(t => !t.proposed), cardOff);
+// every card-level metric unflagged equals CardTokens.uss; the ones a call changed (decision 1: call 15 E1-E6) carry the call and W's value
+const cardAll = cx.THEME_KINDS.reduce((a, k) => a.concat((D.theme.card[k] || []).map(t => Object.assign({ kind: k }, t))), []);
+const cardOff = cardAll.filter(t => !t.proposed && cardRule[t.name] !== t.value).map(t => t.name + ' lab ' + t.value + ' unity ' + cardRule[t.name]);
+ok(`[card] the card-level metrics (${cardAll.length}) not flagged equal CardTokens.uss (the parts read Unity's own: P3.2's registry)`,
+  cardAll.length >= 29 && cardOff.length === 0 && cardAll.every(t => cardRule[t.name] !== undefined), cardOff);
+// decision 1 (call 9, approved as call 15 E1-E6): W's size wins where a fixed rule asks for it; Unity's stays elsewhere
+const E = { '--ts-navbar-height': [64, '62'], '--ts-navbar-disc-raised': [48, '40'], '--ts-navbar-label': ['13px', '11px'], '--ts-grabber-width': ['36px', '40px'], '--ts-grabber-height': ['5px', '4px'],
+  '--ts-hero-eyebrow-size': ['13px', '12px'], '--ts-open-eyebrow': ['13px', '12px'] };
+const eOff = Object.keys(E).filter(n => { const t = cardAll.find(x => x.name === n); return !t || t.value !== E[n][0] || cardRule[n] !== E[n][1] || t.proposed !== CALL15 });
+ok("[card] decision 1: the call-9 winners (E1-E6: nav bar 64, disc 48, labels 13, grabber 36 x 5, the two eyebrows 13) carry W's value and the call, over CardTokens.uss's",
+  eOff.length === 0 && cardAll.filter(t => t.proposed).length === Object.keys(E).length, eOff);
 const tt = D.theme.shared.lengths.find(t => t.name === '--ts-touch-target');
 ok('[card] --ts-touch-target moves up into the theme with CardTokens\' value (call 15 B1), flagged proposed; it is not in Theme.default.uss yet', !!tt && tt.value === cardRule['--ts-touch-target'] && tt.proposed === true && USS.indexOf('--ts-touch-target') < 0, [tt, cardRule['--ts-touch-target']]);
 
@@ -162,7 +174,24 @@ ok('[call15] F27 (call 17): --ts-picture-dim is none in light and black at 8 % i
 const adds = cx.themeAdditions(), awaiting = adds.filter(x => x.state === 'awaiting').map(x => x.name);
 ok('[call15] the additions list (App › Design system) names every proposed token, option and font once; the roles this round found missing await approval',
   adds.length >= 45 && new Set(adds.map(x => x.name)).size === adds.length && ['--ts-touch-target', '--ts-picture-dim', '--ts-highlight', 'glass: solid', 'fredoka_semibold'].every(n => adds.some(x => x.name === n)) &&
-  JSON.stringify(awaiting) === JSON.stringify(['--ts-wall-mark', '--ts-correct-fill', '--ts-wrong-fill']), { n: adds.length, awaiting });
+  JSON.stringify(awaiting) === JSON.stringify(['--ts-button-height-s', '--ts-button-height-l', '--ts-row-height', '--ts-row-height-2', '--ts-wall-mark', '--ts-correct-fill', '--ts-wrong-fill']) &&
+  adds.filter(x => / \(CardTokens\)$/.test(x.name)).length === 7 && !adds.some(x => /--ts-layer-/.test(x.name)), { n: adds.length, awaiting });
+// P3.2: call 15 D2-D9 built as approved (D1 is the card's --ts-chrome-disc, D10 dropped); the sizes the registry found missing await approval
+const sh = n => (D.theme.shared.lengths || []).concat(D.theme.shared.numbers || []).find(t => t.name === n);
+const DD = { '--ts-icon-button-m': '44px', '--ts-icon-button-l': '52px', '--ts-switch-width': '52px', '--ts-switch-height': '32px', '--ts-switch-thumb': '24px', '--ts-slider-thumb': '28px', '--ts-bubble-tail': '12px' };
+const dOff = Object.keys(DD).filter(n => { const t = sh(n); return !t || t.value !== DD[n] || t.proposed !== true || t.awaiting || USS.indexOf(n + ':') >= 0 });
+ok('[D2-D9] the component sizes (call 15 D2-D8) are theme tokens with the approved values, flagged proposed (not in Theme.default.uss yet); D1 is --ts-chrome-disc 36',
+  dOff.length === 0 && cx.themeResolve('light', { look: 'premium' })['--ts-chrome-disc'] === '36px' && !sh('--ts-icon-button-s'), dOff);
+const layers = (D.theme.shared.numbers || []).filter(t => /^--ts-layer-/.test(t.name));
+ok('[D2-D9] D9: the layers’ draw order is one Lab-only scale (sheet < guide < cue < toast < dialog), never in the .uss nor the additions',
+  layers.length === 5 && layers.every(t => t.lab === true && USS.indexOf(t.name) < 0) && layers.map(t => t.value).join() === [10, 14, 16, 18, 20].join(), layers.map(t => t.name + ' ' + t.value));
+const NEWS = { '--ts-button-height-s': '40px', '--ts-button-height-l': '56px', '--ts-row-height': '56px', '--ts-row-height-2': '72px' };
+ok('[D2-D9] the four sizes the registry found missing (W’s button S / L, the row’s one and two lines) are proposed and await approval', Object.keys(NEWS).every(n => sh(n) && sh(n).value === NEWS[n] && sh(n).awaiting === true));
+ok('[D2-D9] D10 stays dropped (no --ts-sheet-dim); one scrim at 0.7', !all.includes('--ts-sheet-dim') && cx.themeResolve('light', {})['--ts-scrim'] === '#000000@0.7');
+// the look's component picks (P3.2): Playful's own values of the options that vary by theme
+const pc = cx.themeOption('look', 'playful').components;
+ok('[resolve] Playful picks its own component options (the chip’s and the segmented’s Fill, the choice’s Fill, Solid icon buttons, sentence-case eyebrows); Premium picks none',
+  pc && pc.chip.selected === 'fill' && pc.segmented.selected === 'fill' && pc.choice.selected === 'fill' && pc.iconButton.surface === 'solid' && pc.type.eyebrow === 'sentence' && !cx.themeOption('look', 'premium').components, pc);
 
 // ---------- [contrast] in linear light ----------
 const BODY = ['--ts-ink', '--ts-ink-2'], OTHER = ['--ts-ink-3', '--ts-accent', '--ts-accent-text', '--ts-correct', '--ts-wrong'];

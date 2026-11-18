@@ -1,0 +1,35 @@
+/* Lists and tiles (components/lists.js): rows 56 / 72, every value a token. Unity: ListRowView, TileView. */
+.ts-list{box-sizing:border-box;display:flex;flex-direction:column;padding:0 var(--ts-space-4);border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l);
+  background:var(--ts-surface);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-row{display:flex;align-items:center;gap:var(--ts-space-3);min-height:var(--ts-row-height)}
+.ts-row--two{min-height:var(--ts-row-height-2)}
+.ts-row--indent{padding-left:var(--ts-space-6)}
+.ts-row__main{flex:1;align-self:stretch;display:flex;align-items:center;gap:var(--ts-space-3);min-width:0;padding:var(--ts-space-3) 0}
+.ts-row__text{flex:1;display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
+.ts-row__text b{font:600 var(--ts-size-body)/1.25 var(--ts-font-body)}
+.ts-row__text small,.ts-row__trail small{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-row__trail{display:flex;align-items:center;gap:var(--ts-space-2);flex:none;color:var(--ts-ink-2)}
+.ts-row__tile{display:grid;place-items:center;flex:none;width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border-radius:var(--ts-radius-m);background:var(--ts-surface-2);color:var(--ts-accent-text)}
+.ts-row__dot{flex:none;width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-radius-round);background:var(--ts-accent)}
+.ts-row__pic{flex:none;width:var(--ts-thumb-size);height:var(--ts-thumb-size);border-radius:var(--ts-radius-m);background-size:cover;background-position:center}
+/* the read tick (F11): an empty ring that fills with the accent and a ✓ (never colour alone) */
+.ts-row__tick{box-sizing:border-box;display:grid;place-items:center;flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size);border-radius:var(--ts-radius-round);border:var(--ts-chosen-border) solid var(--ts-ink-3);color:var(--ts-on-accent)}
+.ts-row__tick--read{border-color:var(--ts-accent);background:var(--ts-accent)}
+.ts-row__tick .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
+/* the dividers: inset (under the words), full width, or none */
+.ts-list--dividers-inset .ts-row+.ts-row .ts-row__main,.ts-list--dividers-full .ts-row+.ts-row{border-top:var(--ts-line-width) solid var(--ts-hair)}
+/* Playful: the list on the stitched card frame */
+.ts-look-playful .ts-list{border-style:solid;border-color:var(--ts-clear);border-width:var(--ts-outline-width);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-stitch-up)}
+
+/* ----- Tile ----- */
+.ts-tile{box-sizing:border-box;display:flex;align-items:center;gap:var(--ts-space-3);width:100%;padding:var(--ts-space-2);border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l);
+  background:var(--ts-surface);color:var(--ts-ink);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-tile--surface-glass{background:var(--ts-app-glass);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+.ts-tile__pic{flex:none;width:var(--ts-thumb-size);height:var(--ts-thumb-size);border-radius:var(--ts-radius-m);background-size:cover;background-position:center}
+.ts-tile__text{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
+.ts-tile__text b{font:600 var(--ts-size-body)/1.25 var(--ts-font-body)}
+.ts-tile__text small{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-tile:active{scale:.98}
+.ts-motion-reduced .ts-tile:active{scale:1}
+.ts-look-playful .ts-tile{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-stitch-up)}
+.ts-look-playful .ts-tile:active{scale:1;border-image:var(--kb-stitch);translate:var(--ts-outline-width) var(--ts-outline-width)}

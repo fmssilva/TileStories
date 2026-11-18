@@ -30,6 +30,10 @@ Names: **B** = this Lab's code (the Block Components Lab), **W** = the World Edi
 - **The verdict (§2):** **21 registry components from W** (each B variant mapped to one, with W's options plus the good B options),
   **16 B parts kept and redrawn on the tokens** (no W part for the role: the Open Row, the talk button, the dock's Mini, captions…),
   **25 PROPOSED options** and **8 PROPOSED tokens**, and a list of what is dropped with its reason.
+- **Built (P3.2):** the registry, `src/components/` (`registry.js` and eight family modules, their CSS on the tokens only, Playful's
+  frames): the 20 components of §5's P3.2 row with the options of §2.1 and call 17 (F1-F30 as approved or as changed), each option a row of
+  App › Design system › Components with its demo on the kit page; decision 1 settled (call 9); decision 6 done for the registry (the
+  frames ported with each component). The card's chrome (P3.3) and the dock and panels (P3.4) do not use them yet.
 - **P3's size (§5, guess): 4 rounds, about 100-110 files** (about 22 new, about 75 touched, docs and tests). Its order: the guide's
   three palettes onto `--ts-*`, then the components, then the card's chrome, then the dock and panels.
 - **Blocks P3 (§7):** P1b.1 and P1b.2 (the table, the profile model, the bar and the Editor kit); the developer's approval of the
@@ -394,7 +398,7 @@ The plan gives P3 3-4 rounds. Proposed, each round ending green on its tier with
 | Round | What | Files (guess) |
 |---|---|---|
 | **P3.1 · The guide's palettes onto `--ts-*`** (done) | the dock's 8 palettes, `--bt-*`, `--tl*`, `--sk*`, `--hl*` and the guide's literals renamed to theme roles (no alias layer); the PROPOSED tokens and options listed in the Editor's "additions for the ThemeAsset" for approval; `_4.1.7` → v1; the colour ratchet down by the guide's share (about 800 literals at `7f75c38`) | about 25: `guide/*.css` (16), `guidance/present.css`, `world/*.css` (2), `agent/agent.css`, `guide/panel-look.js`, `guide/dock.js`, `core/theme.js`, a test, docs |
-| **P3.2 · The registry** | `src/components/` (a new area between theme and screen, `componentDef(id, {options, html, demo})` like `screenDef`): button, icon button, chip and row, segmented, switch, slider, list and row, tile, panel, sheet and grabber, top bar, dialog, toast and banner, badge and tag, progress, bubble and chat message, choice, type roles, states; each with its Playful frame, its Editor rows with a demo (App › Design system, W's kit pages), its reach entry and a test by real clicks; W's metrics vs `CardTokens.uss` settled (decision 1) | about 30: 12 component modules (`.js` + `.css` = 24), `core/theme.js`, the Playful sprites in `assets/playful/`, 2 tests (the components, the reach test's first half), the Editor's Design system rows, docs |
+| **P3.2 · The registry** (done) | `src/components/` (a new area between theme and screen, `componentDef(id, {options, html, demo})` like `screenDef`): button, icon button, chip and row, segmented, switch, slider, list and row, tile, panel, sheet and grabber, top bar, dialog, toast and banner, badge and tag, progress, bubble and chat message, choice, type roles, states; each with its Playful frame, its Editor rows with a demo (App › Design system, W's kit pages), its reach entry and a test by real clicks; W's metrics vs `CardTokens.uss` settled (decision 1) | about 30: 12 component modules (`.js` + `.css` = 24), `core/theme.js`, the Playful sprites in `assets/playful/`, 2 tests (the components, the reach test's first half), the Editor's Design system rows, docs |
 | **P3.3 · The card's chrome onto it** | sheet, grabber, peek row, top band and top bar, nav bar (its inline styles to the stylesheet), close and settings, sticky action, Locate label, Open Row, section opener, block frame, page foot, Contents, Settings, term popup, viewer, states, cues, See it as, Who's exploring, Explore; the blocks' shared parts (elements, the 17 widgets) mapped to tokens without a redesign (decision 7) | about 30: `card/*.css` (10), `card/*.js` that write markup or inline styles (about 12: `sections`, `controls`, `chrome`, `chrome-pinned`, `hero`, `locate`, `contents`, `pages`, `terms`, `states`, `hints`, `elements`), `phone/sheet.css`, `phone/grabber.css`, `phone/settings.js`, `core/base.css`, `audiences/*` (3), `screen/*` (2), the reach test's card half |
 | **P3.4 · The dock and the panels** | the dock as a composite with the panel style; the beats, bubbles, chips, toasts, tour end, game layer, ✦ and its menu, Ask about the view, captions and teleprompter, spotlight, demo hand and highlight; the reach test complete; **the ratchet at 0**, after which the build refuses a new literal | about 25: `guide/*.js` that build markup (about 12), `guidance/present.js`, `world/*.js` (2), `mascot/azu2d.css`, the reach test complete, docs (PROTOTYPE_STRUCTURE, README, STATE_MAP, THEME_MAP, this map) |
 
@@ -402,7 +406,7 @@ The plan gives P3 3-4 rounds. Proposed, each round ending green on its tier with
 first; P3.3 and P3.4 depend on P3.2. P4's screens then take the same registry (the search, action bar, nav bar tabs, option cards).
 
 ## 6 · Open decisions (each with a recommendation)
-1. **W's metrics or Unity's card metrics.** `CardTokens.uss` says nav bar 62 high with a 40 px disc and 11 px labels, grabber 40×4,
+1. **W's metrics or Unity's card metrics** (settled: merge plan call 9, built in P3.2). `CardTokens.uss` says nav bar 62 high with a 40 px disc and 11 px labels, grabber 40×4,
    discs 36, pills radius 24; W (`_4.1.7` §4) says 64, 48 pt disc, 13 pt labels, grabber 36×5, close 32, full pills. Call 6 (Unity's
    values win) is about the theme's colours; call 7 (W's design wins) is about the components. **Recommended:** W's metric wins where
    it follows a fixed rule (13 pt minimum, the 48 target) or `_4.1.7` §6 already lists it as Unity work (nav bar 64, disc 48, labels
@@ -417,7 +421,7 @@ first; P3.3 and P3.4 depend on P3.2. P4's screens then take the same registry (t
    become the Captions part. The other way keeps a second guide UI to port and test in every matrix.
 5. **The ✦ guide button and W's Azu in the action bar.** **Recommended:** one component with the ✦'s options, floating on the card
    and without the camera (P3), placed in the action bar's Azu slot when the bar shows (P4).
-6. **Playful's 9-slice kit in P3.** **Recommended:** port each component's frames with the component (P3.2): the reach test's
+6. **Playful's 9-slice kit in P3** (settled: the recommendation; the registry's frames built in P3.2). **Recommended:** port each component's frames with the component (P3.2): the reach test's
    matrix includes Playful, and W's Playful is the frames, not only the tokens. The other way (tokens only: outline, hard shadow,
    roundness, Fredoka) is half the work but looks unlike W's Playful until a later round.
 7. **The blocks' own literals.** P3's "done when" asks for no literal in anything the visitor sees, and P6 rebuilds the blocks.

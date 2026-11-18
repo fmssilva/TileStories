@@ -29,7 +29,23 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-space-6",value:"32px"},{name:"--ts-touch-target",value:"48px",proposed:true,note:"call 15 B1: Unity's CardTokens.uss value, moved up into the theme"},
     {name:"--ts-size-display",value:"28px",proposed:true},{name:"--ts-size-chip",value:"15px",proposed:true},
     {name:"--ts-size-eyebrow",value:"13px",proposed:true,note:"the 13 pt floor"},{name:"--ts-size-title-large",value:"32px",proposed:true},
-    {name:"--ts-outline-width",value:"0px",proposed:true}],
+    {name:"--ts-outline-width",value:"0px",proposed:true},
+    /* call 15 D2-D9: the component sizes the registry reads (src/components/; COMPONENT_MAP §2.3); D1 is the card's --ts-chrome-disc */
+    {name:"--ts-icon-button-m",value:"44px",proposed:true,note:"call 15 D2: the medium round icon button (the dock's controls)"},
+    {name:"--ts-icon-button-l",value:"52px",proposed:true,note:"call 15 D3: the large one (the one Play in view, the talk button)"},
+    {name:"--ts-switch-width",value:"52px",proposed:true,note:"call 15 D4"},{name:"--ts-switch-height",value:"32px",proposed:true,note:"call 15 D5"},
+    {name:"--ts-switch-thumb",value:"24px",proposed:true,note:"call 15 D6"},{name:"--ts-slider-thumb",value:"28px",proposed:true,note:"call 15 D7: the audio block keeps its own --ts-audio-knob"},
+    {name:"--ts-bubble-tail",value:"12px",proposed:true,note:"call 15 D8: one tail for every bubble"},
+    /* sizes the registry found missing (P3.2): W's App sizes with no Unity token, awaiting the developer (design_review/p32_approvals.html) */
+    {name:"--ts-button-height-s",value:"40px",proposed:true,awaiting:true,note:"W's small button (the M button is the 48 pt target)"},
+    {name:"--ts-button-height-l",value:"56px",proposed:true,awaiting:true,note:"W's large button (Start, the first-launch pages)"},
+    {name:"--ts-row-height",value:"56px",proposed:true,awaiting:true,note:"W's list row, one line"},
+    {name:"--ts-row-height-2",value:"72px",proposed:true,awaiting:true,note:"W's list row, two lines (or a picture)"}],
+  /* call 15 D9: the draw order of the layers, Lab only (UI Toolkit draws by child order, COMPONENT_MAP §3.2): never in the ThemeAsset */
+  numbers:[
+    {name:"--ts-layer-sheet",value:10,proposed:true,lab:true},{name:"--ts-layer-guide",value:14,proposed:true,lab:true},
+    {name:"--ts-layer-cue",value:16,proposed:true,lab:true},{name:"--ts-layer-toast",value:18,proposed:true,lab:true},
+    {name:"--ts-layer-dialog",value:20,proposed:true,lab:true}],
   durations:[
     {name:"--ts-duration",value:"0.22s"},{name:"--ts-duration-fast",value:"0.12s",proposed:true},{name:"--ts-duration-slow",value:"0.36s",proposed:true},
     {name:"--ts-duration-slower",value:"0.5s",proposed:true},{name:"--ts-duration-fade",value:"0.2s",proposed:true}],
@@ -42,7 +58,25 @@ D.theme={key:"default",defaultMode:"light",
  card:{
   lengths:[
     {name:"--ts-pill-radius",value:"24px"},{name:"--ts-chip-radius",value:"16px"},{name:"--ts-icon-stroke",value:"2px"},
-    {name:"--ts-chrome-disc",value:"36px"}]},
+    {name:"--ts-chrome-disc",value:"36px"},
+    /* the registry's parts (src/components/, merge P3.2) read these card-level metrics as Unity has them */
+    {name:"--ts-chip-height",value:"32px"},{name:"--ts-pill-min-width",value:"96px"},{name:"--ts-chosen-border",value:"2px"},
+    {name:"--ts-choice-border",value:"2px"},{name:"--ts-choice-picture",value:"96px"},{name:"--ts-icon-size",value:"18px"},
+    {name:"--ts-audio-glyph",value:"24px"},{name:"--ts-progress-height",value:"6px"},{name:"--ts-segment-height",value:"4px"},
+    {name:"--ts-dot-size",value:"8px"},{name:"--ts-bubble-max-width",value:"85%"},{name:"--ts-thumb-size",value:"64px"},
+    {name:"--ts-bar-height",value:"44px"},{name:"--ts-tab-underline",value:"3px"},{name:"--ts-handle-height",value:"20px"},
+    {name:"--ts-drawer-max-width",value:"360px"},{name:"--ts-open-eyebrow-tracking",value:"1.9px"},{name:"--ts-media-height",value:"220px"},
+    /* COMPONENT_MAP decision 1, settled by call 9 (and approved at the theme gate, call 15 E1-E6): W's size wins where a fixed rule asks
+       for it (the 13 pt floor, the 48 pt target, _4.1.7 §6); each goes to Unity as a CardTokens.uss change and the token test pins it */
+    {name:"--ts-grabber-width",value:"36px",proposed:"developer 2026-11-17, call 15",note:"E4: W's handle, shorter and thicker (Unity 40 x 4)"},
+    {name:"--ts-grabber-height",value:"5px",proposed:"developer 2026-11-17, call 15",note:"E4"},
+    {name:"--ts-navbar-label",value:"13px",proposed:"developer 2026-11-17, call 15",note:"E3: the 13 pt floor (Unity 11px)"},
+    {name:"--ts-hero-eyebrow-size",value:"13px",proposed:"developer 2026-11-17, call 15",note:"E5: the 13 pt floor (Unity 12px)"},
+    {name:"--ts-open-eyebrow",value:"13px",proposed:"developer 2026-11-17, call 15",note:"E6: the 13 pt floor (Unity 12px)"}],
+  /* the nav bar's numbers are unitless in CardTokens.uss (NavBarView reads them in C#) */
+  numbers:[
+    {name:"--ts-navbar-height",value:64,proposed:"developer 2026-11-17, call 15",note:"E1: W's 64 pt bar (Unity 62)"},
+    {name:"--ts-navbar-disc-raised",value:48,proposed:"developer 2026-11-17, call 15",note:"E2: the 48 pt target (Unity 40)"}]},
  modes:[{key:"light",tokens:{
     colours:[
       {name:"--ts-bg",value:"#F4F0E8"},{name:"--ts-surface",value:"#FFFFFF"},{name:"--ts-surface-2",value:"#F4F0E8"},{name:"--ts-scrim",value:"#000000@0.7"},
@@ -185,7 +219,7 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-aurora-light-2",value:"#38BDF8@0.09",proposed:"developer 2026-11-17, call 15",note:"call 15 B28: capped at 9 %"},
       {name:"--ts-picture-dim",value:"#000000@0.08",proposed:true,note:"call 17 F27"},
       {name:"--ts-wall-mark",value:"#F2B544",proposed:true,awaiting:true},
-      {name:"--ts-correct-fill",value:"#8FD19E@0.14",proposed:true,awaiting:true},{name:"--ts-wrong-fill",value:"#F2A38F@0.12",proposed:true,awaiting:true}],
+      {name:"--ts-correct-fill",value:"#8FD19E@0.1",proposed:true,awaiting:true,note:"dark at 10 %: at 14 % the ink over a card fell to 6.6:1 (Premium) and 6.3:1 (Playful)"},{name:"--ts-wrong-fill",value:"#F2A38F@0.12",proposed:true,awaiting:true}],
     lengths:[
       {name:"--ts-rim-band",value:"1px"}],
     numbers:[
@@ -249,7 +283,9 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-sheet-open",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-panel",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-ink",value:"#FFF8EC"},{name:"--ts-ink-2",value:"#DCD6F5"},
        {name:"--ts-app-glass",value:"#182050@0.97",proposed:"developer 2026-11-17, call 10"},{name:"--ts-app-glass-edge",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-tonal",value:"#263070"},
        {name:"--ts-outline",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-shadow-hard",value:"#060A22"},{name:"--ts-action-button",value:"#263070",proposed:"developer 2026-11-17, call 10"},
-       {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"}]}}],picks:{"accent": "cobalt", "roundness": "round", "glass": "solid"},type:{"displayFont": "fredoka_semibold"}},
+       {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"}]}}],picks:{"accent": "cobalt", "roundness": "round", "glass": "solid"},type:{"displayFont": "fredoka_semibold"},
+   /* the component options this look picks (src/components/: an option that declares it varies by theme; EDITOR_INDEX §1.4 D-S5): W's Playful */
+   components:{chip:{selected:"fill"},segmented:{selected:"fill"},choice:{selected:"fill"},iconButton:{surface:"solid"},type:{eyebrow:"sentence"}}},
   {knob:"roundness",option:"sharp",proposed:true,
    shared:{
      lengths:[
@@ -370,7 +406,9 @@ function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&
   var row=function(name,l,d,extra){var st=(l&&l.awaiting)||(d&&d.awaiting)?"awaiting":(l&&l.proposed===true)||(d&&d.proposed===true)?"approved":"deviation";
     var notes=[l&&l.note,d&&typeof d.proposed==="string"?d.proposed+(d.note&&d.note!==(l&&l.note)?": "+d.note:""):d&&d!==l&&d.note].filter(Boolean);
     out.push({kind:"token",name:name+(extra||""),light:l?String(l.value):"",dark:d?String(d.value):"",state:st,note:notes.join("; ")})};
-  THEME_KINDS.forEach(function(k){(D.theme.shared[k]||[]).forEach(function(t){if(t.proposed){seen[t.name]=1;row(t.name,t,t)}})});
+  THEME_KINDS.forEach(function(k){(D.theme.shared[k]||[]).forEach(function(t){if(t.proposed&&!t.lab){seen[t.name]=1;row(t.name,t,t)}})});
+  /* the card-level metrics a call changed over CardTokens.uss (decision 1, call 15 E1-E6): CardTokens changes */
+  THEME_KINDS.forEach(function(k){(D.theme.card[k]||[]).forEach(function(t){if(t.proposed){seen[t.name]=1;row(t.name,t,t," (CardTokens)")}})});
   D.theme.modes.forEach(function(m){THEME_KINDS.forEach(function(k){(m.tokens[k]||[]).forEach(function(t){if(!t.proposed||seen[t.name])return;seen[t.name]=1;
     row(t.name,tok(themeModeSet(D.theme,"light"),t.name),tok(themeModeSet(D.theme,"dark"),t.name))})})});
   D.theme.knobs.forEach(function(o){if(!o.proposed)return;out.push({kind:"option",name:o.knob+": "+o.option,light:"",dark:"",state:"approved",note:o.note||""});

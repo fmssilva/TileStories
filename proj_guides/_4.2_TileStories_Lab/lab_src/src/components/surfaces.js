@@ -1,0 +1,70 @@
+/* Surfaces (merge P3.2; COMPONENT_MAP §2.1 rows 10-13; W's dsPanel / dsPhoto, .ds-sheet, .ds-top, .ds-dialog). The panel's kinds are
+   glass (over the camera), solid (cards, sheets, dialogs), photo (words on the fixed shade) and ink (always dark, B's Ink glass: F13); dark
+   panels may carry Aurora's light (F14, dark mode only); a panel may point at the part it explains (F15). The sheet has W's stops and
+   grabber (36 x 5, call 15 E4), the scrim (--ts-scrim) behind it at Full; the top bar its back, title (large or inline) and close, over a
+   fade or the glass band (B's top band); the dialog a title, words and one or two actions over the scrim. The layers' order is the
+   theme's D9 scale (Lab only). Unity: Components/PanelView (new), a host-free SheetView (PoiCardSheetView uses it), PageTopBar with the
+   band's surface, Components/DialogView (new; CardMenuOverlay's scrim and panel). */
+var KIT_SURF={relig:T("Religious · lost in 1755","Religioso · perdido em 1755"),church:T("Twin-tower church","Igreja de duas torres"),
+  churchLine:T("A baroque church on the river square, lost in the 1755 earthquake.","Uma igreja barroca na praça do rio, perdida no terramoto de 1755."),
+  glassT:T("Glass","Vidro"),glassL:T("Floats over the camera.","Flutua sobre a câmara."),solidT:T("Solid","Sólido"),solidL:T("Cards, sheets and dialogs.","Fichas, painéis e diálogos."),
+  azu:T("Azu","Azu"),azuL:T("The palace stood here for 250 years.","O paço esteve aqui 250 anos."),tap:T("Tap to open its story","Toque para abrir a história"),
+  para:T("The walls were lined with azulejos from Seville.","As paredes eram forradas de azulejos de Sevilha."),term:T("Azulejo: a painted, glazed tile.","Azulejo: um ladrilho pintado e vidrado."),
+  sheetT:T("The Ribeira Palace","O Paço da Ribeira"),sheetL:T("Tap the grabber: Peek, Half, Full","Toque na pega: Espreitar, Metade, Total"),stories:T("Stories","Histórias"),
+  palace:T("The Ribeira Palace","O Paço da Ribeira"),crumb:T("Stories","Histórias"),showD:T("Show a dialog","Mostrar um diálogo"),dT:T("Stop the tour?","Parar a visita?"),
+  dL:T("You can start again from this stop later.","Pode recomeçar desta paragem mais tarde."),stop:T("Stop","Parar"),keep:T("Keep going","Continuar"),close:T("Close","Fechar"),back:T("Back","Voltar")};
+
+/* ----- Panel ----- */
+componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"PanelView (new): glass is the dense tint until the camera-blur shader exists (_4.1.7 §3.2)",
+  options:[{key:"light",label:"Dark panels' light",values:["none","aurora"],labels:["None","Aurora"],def:"none",
+    help:"Aurora: a slow coloured light on the dark panels (Ink, and the others in dark mode; off in light mode, where it would only tint). Its two lights are capped so the words keep 7:1 (call 15 B27 / B28)."}],
+  props:[["kind","glass / solid / photo / ink (F13)"],["anchor","points at the part it explains (F15)"],["content","eyebrow, title, words, buttons"]],
+  // p: {kind, eyebrow, title, body, pic, anchor, html (more inside)}
+  html:function(p){var k=p.kind||"solid";
+    return'<div class="'+compCls("panel",[k,p.anchor?"anchor":""])+'"'+(k==="photo"&&p.pic?' style="background-image:url('+p.pic+')"':"")+'>'+(k==="photo"?'<span class="ts-panel__shade"></span>':"")+
+      '<div class="ts-panel__in">'+(p.eyebrow?'<small class="ts-panel__eyebrow">'+esc(p.eyebrow)+'</small>':"")+(p.title?'<b class="ts-panel__title">'+esc(p.title)+'</b>':"")+(p.body?'<p class="ts-panel__body">'+esc(p.body)+'</p>':"")+(p.html||"")+'</div></div>'},
+  kit:function(){var P=function(p){return compHtml("panel",p)};
+    return kitRow("Glass and solid",'<div class="ts-kit__pic" style="background-image:url('+IMG.g3+')">'+P({kind:"glass",title:L(KIT_SURF.glassT),body:L(KIT_SURF.glassL)})+'</div>'+P({kind:"solid",title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL),html:'<div class="ts-panel__btns">'+compHtml("button",{label:L(KIT_BTN.open)})+compHtml("button",{label:L(KIT_BTN.save),kind:"tonal"})+'</div>'}),"col")+
+      kitRow("Photo card · words on the fixed shade",P({kind:"photo",pic:IMG.hero,eyebrow:L(KIT_SURF.relig),title:L(KIT_SURF.church),body:L(KIT_SURF.tap)}),"col")+
+      kitRow("Ink, always dark (F13)",P({kind:"ink",title:L(KIT_SURF.azu),body:L(KIT_SURF.azuL)}),"col")+
+      kitRow("Anchored to a part (F15)",'<p class="ts-kit__para">'+esc(L(KIT_SURF.para))+'</p>'+P({kind:"solid",anchor:true,body:L(KIT_SURF.term)}),"col")}});
+
+/* ----- Sheet and grabber ----- */
+var SHEET_STOPS=["peek","half","full"];
+componentDef("sheet",{name:"Sheet and grabber",family:"surfaces",cls:"ts-sheet",unity:"SheetView (host-free, in Components/; PoiCardSheetView uses it); SheetStopRule's stops",
+  options:[{key:"grabber",label:"Grabber",values:["on","off"],labels:["On","Off"],def:"on",help:"The handle on the sheet's top (36 x 5 pt in a 48 pt target, call 15 E4); a tap moves it one stop. Off: the sheet moves by its own controls."},
+    {key:"opensAt",label:"Opens at",values:["peek","half","full"],labels:["Peek","Half","Full"],def:"half",help:"The stop a sheet opens at: Peek (its title row), Half, Full (the scrim behind it)."}],
+  props:[["stop","peek / half / full"],["content","its title, its rows"]],
+  // p: {stop, title, line, body (html), kit}
+  html:function(p){var st=p.stop||compOpt("sheet","opensAt"),grab=compOpt("sheet","grabber")==="on";
+    return(st==="full"?'<span class="ts-sheet__dim"></span>':"")+'<div class="'+compCls("sheet",[st])+'">'+(grab?'<button type="button" class="ts-sheet__grab" aria-label="'+esc(st)+'"'+(p.kit?' data-kit="sheet:next"':"")+'><i></i></button>':"")+
+      '<div class="ts-sheet__head"><div><b>'+esc(p.title)+'</b><small>'+esc(p.line||"")+'</small></div>'+compHtml("iconButton",{icon:"close",size:"s",aria:L(KIT_SURF.close),kit:p.kit?"sheetx":""})+'</div><div class="ts-sheet__body">'+(p.body||"")+'</div></div>'},
+  kit:function(){var st=ui.kit.sheet||compOpt("sheet","opensAt");
+    return kitRow("Tap the grabber",'<div class="ts-kit__screen" style="background-image:url('+IMG.hero+')">'+compHtml("sheet",{stop:st,title:L(KIT_SURF.sheetT),line:L(KIT_SURF.sheetL),kit:1,
+      body:compHtml("list",{rows:[{lead:{icon:"book"},title:L(KIT_SURF.stories),trail:{chev:1}},{lead:{icon:"tour"},title:L(KIT_LIST.tours),trail:{chev:1}}]})})+'</div>',"col")},
+  act:function(arg){ui.kit.sheet=SHEET_STOPS[(SHEET_STOPS.indexOf(ui.kit.sheet||compOpt("sheet","opensAt"))+1)%3];return["sheet"]}});
+
+/* ----- Top bar ----- */
+componentDef("topBar",{name:"Top bar",family:"surfaces",cls:"ts-topbar",unity:"PageTopBar (ts-page-bar*) with the band's surface (.poi-card__chrome-band, FadePainter)",
+  options:[{key:"title",label:"Title",values:["large","inline"],labels:["Large, then compact","Compact, centred"],def:"large",help:"Large: the page's title under the bar in the display face. Compact: the title in the bar, centred."},
+    {key:"surface",label:"Surface",values:["fade","glass"],labels:["Fade","Glass band"],def:"fade",help:"What the bar sits on: a fade into the page (Unity's top fade) or the glass band (the card's top band)."}],
+  props:[["back","a back button"],["title","its words"],["crumb","the pages above it (breadcrumb)"],["close","a close button"]],
+  // p: {title, crumb}
+  html:function(p){var large=compOpt("topBar","title")==="large";
+    return'<div class="'+compCls("topBar")+'"><div class="ts-topbar__bar">'+compHtml("iconButton",{icon:"back",size:"s",aria:L(KIT_SURF.back)})+
+      '<span class="ts-topbar__mid">'+(large?(p.crumb?'<small>'+esc(p.crumb)+'</small>':""):'<b>'+esc(p.title)+'</b>')+'</span>'+compHtml("iconButton",{icon:"close",size:"s",aria:L(KIT_SURF.close)})+'</div>'+
+      (large?'<b class="ts-topbar__title">'+esc(p.title)+'</b>':"")+'</div>'},
+  kit:function(){return kitRow("On a page",'<div class="ts-kit__page">'+compHtml("topBar",{title:L(KIT_SURF.palace),crumb:L(KIT_SURF.palace)+" › "+L(KIT_SURF.crumb)})+'<p class="ts-kit__para">'+esc(L(KIT_SURF.churchLine))+'</p></div>',"col")}});
+
+/* ----- Dialog ----- */
+componentDef("dialog",{name:"Dialog",family:"surfaces",cls:"ts-dialog",unity:"DialogView (new) on the overlay layer (CardMenuOverlay's scrim and panel)",
+  options:[{key:"actions",label:"Actions",values:["side","stacked"],labels:["Side by side","Stacked"],def:"side",help:"Its one or two buttons: side by side at the end, or stacked full width (long words, text L)."}],
+  props:[["title","its question"],["words","one or two lines"],["actions","one or two buttons; the main one is the safe one"]],
+  // p: {title, body, actions:[{label, kind, kit}]}
+  html:function(p){return'<span class="ts-dialog__scrim"></span><div class="'+compCls("dialog")+'" role="dialog" aria-modal="true"><b class="ts-dialog__title">'+esc(p.title)+'</b><p class="ts-dialog__body">'+esc(p.body)+'</p>'+
+    '<div class="ts-dialog__actions">'+p.actions.map(function(a){return compHtml("button",{label:a.label,kind:a.kind,kit:a.kit,width:compOpt("dialog","actions")==="stacked"?"full":""})}).join("")+'</div></div>'},
+  kit:function(){return kitRow("Tap to show it",'<div class="ts-kit__screen">'+compHtml("button",{label:L(KIT_SURF.showD),kind:"tonal",kit:"dialog"})+
+    (ui.kit.dialog?compHtml("dialog",{title:L(KIT_SURF.dT),body:L(KIT_SURF.dL),actions:[{label:L(KIT_SURF.stop),kind:"text",kit:"dialog"},{label:L(KIT_SURF.keep),kit:"dialog"}]}):"")+'</div>',"col")}});
+/* the kit's dialog opens and closes from its buttons (the button component's act names the dialog) */
+on("kit.button",function(arg){if(arg==="dialog"){ui.kit.dialog=!ui.kit.dialog;return["dialog"]}});
+on("kit.iconButton",function(arg){if(arg==="sheetx"){ui.kit.sheet="peek";return["sheet"]}});

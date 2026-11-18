@@ -1,0 +1,77 @@
+/* Bubbles and choices (components/talk.js): every value a token; one tail size (D8). Unity: BubbleView, ChoiceView. */
+
+/* ----- Bubble ----- */
+.ts-bubble{position:relative;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--ts-space-1);max-width:var(--ts-bubble-max-width);padding:var(--ts-space-3) var(--ts-space-4);
+  border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-l);background:var(--ts-surface);color:var(--ts-ink);
+  box-shadow:0 0 0 var(--ts-line-width) var(--ts-hair),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-bubble--glass{background:var(--ts-app-glass);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+.ts-bubble__text{margin:0;font:400 var(--ts-size-body)/1.4 var(--ts-font-body)}
+.ts-bubble__sign{display:inline-flex;align-items:center;gap:var(--ts-space-1);font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-accent-text)}
+.ts-bubble__sign .ts-icon{width:var(--ts-space-4);height:var(--ts-space-4)}
+.ts-bubble__acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-2);margin-top:var(--ts-space-1)}
+/* the tail: a triangle of the bubble's ground, one size (Unity: a small sliced sprite tinted the bubble's ground) */
+.ts-bubble::after{content:"";position:absolute;border:var(--ts-bubble-tail) solid var(--ts-clear)}
+.ts-bubble--tail-none::after,.ts-bubble--msg::after{display:none}
+.ts-bubble--tail-down{margin-bottom:var(--ts-bubble-tail)}
+.ts-bubble--tail-down::after{top:100%;left:var(--ts-space-6);border-bottom:0;border-top-color:var(--ts-surface)}
+.ts-bubble--tail-up{margin-top:var(--ts-bubble-tail)}
+.ts-bubble--tail-up::after{bottom:100%;left:var(--ts-space-6);border-top:0;border-bottom-color:var(--ts-surface)}
+.ts-bubble--tail-left{margin-left:var(--ts-bubble-tail)}
+.ts-bubble--tail-left::after{right:100%;top:var(--ts-space-3);border-left:0;border-right-color:var(--ts-surface)}
+.ts-bubble--tail-right{margin-right:var(--ts-bubble-tail)}
+.ts-bubble--tail-right::after{left:100%;top:var(--ts-space-3);border-right:0;border-left-color:var(--ts-surface)}
+.ts-bubble--glass.ts-bubble--tail-down::after{border-top-color:var(--ts-app-glass)}
+/* the chat message: the guide's bubble at the start, the visitor's at the end in the accent, a note centred, typing */
+.ts-bubble__thread{display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.ts-bubble--msg{max-width:var(--ts-bubble-max-width);font:400 var(--ts-size-body)/1.4 var(--ts-font-body)}
+.ts-bubble--msg-visitor{align-self:flex-end;background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-bubble--msg-note{align-self:center;padding:var(--ts-space-1) var(--ts-space-3);border:0;background:var(--ts-clear);box-shadow:none;color:var(--ts-ink-2);font-size:var(--ts-size-caption)}
+.ts-bubble--msg-typing{align-self:flex-start}
+.ts-bubble__dots{display:flex;gap:var(--ts-space-1);padding:var(--ts-space-1) 0}
+.ts-bubble__dots i{width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-radius-round);background:var(--ts-ink-2);animation:tsTyping var(--ts-duration-slower) var(--ts-ease) infinite alternate}
+.ts-bubble__dots i:nth-child(2){animation-delay:var(--ts-duration-fast)}.ts-bubble__dots i:nth-child(3){animation-delay:var(--ts-duration)}
+/* tween: the typing dots breathe (Unity: a C# tween of their opacity) */
+@keyframes tsTyping{from{opacity:.35}to{opacity:1}}
+.ts-motion-reduced .ts-bubble__dots i,.ts-motion-calm .ts-bubble__dots i{animation:none}
+.ts-look-playful .ts-bubble--solid{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
+/* Playful's tail: the frame's ink, so it reads against the paper ground */
+.ts-look-playful .ts-bubble--solid.ts-bubble--tail-down::after{border-top-color:var(--ts-outline)}
+.ts-look-playful .ts-bubble--solid.ts-bubble--tail-up::after{border-bottom-color:var(--ts-outline)}
+.ts-look-playful .ts-bubble--solid.ts-bubble--tail-left::after{border-right-color:var(--ts-outline)}
+.ts-look-playful .ts-bubble--solid.ts-bubble--tail-right::after{border-left-color:var(--ts-outline)}
+
+/* ----- Choice ----- */
+.ts-choice{display:flex;flex-direction:column;gap:var(--ts-space-2);width:100%}
+.ts-choice--grid{display:grid;grid-template-columns:1fr 1fr}
+.ts-choice--tf{flex-direction:row}.ts-choice--tf .ts-choice__opt{flex:1;justify-content:center;border-radius:var(--ts-pill-radius)}
+.ts-choice__opt{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:var(--ts-space-3);min-height:var(--ts-touch-target);padding:var(--ts-space-3) var(--ts-space-4);
+  border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-m);background:var(--ts-surface);color:var(--ts-ink);text-align:left;cursor:pointer;overflow:hidden;
+  box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-line);font:600 var(--ts-size-body)/1.3 var(--ts-font-body);transition:background-color var(--ts-duration) var(--ts-ease)}
+.ts-choice__text{position:relative;flex:1;min-width:0}
+.ts-choice__mark{position:relative;display:grid;place-items:center;flex:none;width:var(--ts-space-5);height:var(--ts-space-5);border-radius:var(--ts-radius-round)}
+.ts-choice__mark--on{background:var(--ts-accent);color:var(--ts-on-accent)}
+.ts-choice__mark--correct{background:var(--ts-correct);color:var(--ts-surface)}
+.ts-choice__mark--wrong{background:var(--ts-wrong);color:var(--ts-surface)}
+/* picked: the accent's ring and a ✓ (W), or the accent fill and a ✓ */
+.ts-choice__opt--on{box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-accent)}
+.ts-choice--selected-fill .ts-choice__opt--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
+.ts-choice--selected-fill .ts-choice__opt--on .ts-choice__mark--on{background:var(--ts-on-accent);color:var(--ts-accent)}
+/* the result (F25a): a ring, a wash and a mark, never colour alone; the line under it */
+.ts-choice__opt--correct{background:var(--ts-correct-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-correct)}
+.ts-choice__opt--wrong{background:var(--ts-wrong-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-wrong)}
+.ts-choice__line{margin:var(--ts-space-1) 0 0;font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink)}
+/* picture answers (F25b) */
+.ts-choice__pic{flex:none;width:var(--ts-thumb-size);height:var(--ts-thumb-size);border-radius:var(--ts-radius-s);background-size:cover;background-position:center}
+.ts-choice--grid .ts-choice__opt{flex-direction:column;align-items:stretch;text-align:center}
+.ts-choice--grid .ts-choice__pic{width:100%;height:var(--ts-choice-picture)}
+.ts-choice--grid .ts-choice__mark{position:absolute;top:var(--ts-space-2);right:var(--ts-space-2)}
+/* the poll's result (F25c): the share as a fill behind the words, the percent at the end */
+.ts-choice__fill{position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--ts-result-fill)}
+.ts-choice__pct{position:relative;font-weight:700}
+.ts-motion-reduced .ts-choice__opt{transition:none}
+.ts-look-playful .ts-choice__opt{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up)}
+.ts-look-playful .ts-choice__opt--on{border-image:var(--kb-chip-on-up);color:var(--ts-on-accent)}
+.ts-look-playful .ts-choice__opt--poll.ts-choice__opt--on{border-image:var(--kb-btn2-up);color:var(--ts-ink)}
+.ts-look-playful .ts-choice__opt--correct,.ts-look-playful .ts-choice__opt--wrong{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-radius-m)}
+.ts-look-playful .ts-choice__opt--correct{background:var(--ts-correct-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-correct)}
+.ts-look-playful .ts-choice__opt--wrong{background:var(--ts-wrong-fill);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-wrong)}

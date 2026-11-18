@@ -1,0 +1,33 @@
+/* Chips (components/chips.js): 32 pt in a 48 pt target, 15 pt words; every value a token. Unity: ChipView, NavStrip + FadePainter. */
+.ts-chip{position:relative;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--ts-space-2);height:var(--ts-chip-height);padding:0 var(--ts-space-3);
+  border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-chip-radius);background:var(--ts-surface-2);color:var(--ts-ink);
+  box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair);font:500 var(--ts-size-chip)/1 var(--ts-font-body);white-space:nowrap;cursor:pointer;
+  transition:background-color var(--ts-duration) var(--ts-ease),color var(--ts-duration) var(--ts-ease)}
+/* the 48 pt target around the 32 pt chip (Unity: the Toggle's own padding) */
+.ts-chip::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--ts-touch-target);translate:0 -50%}
+.ts-chip .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.ts-chip__dot{width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-radius-round);flex:none}
+.ts-chip__value{font-weight:700;color:var(--ts-accent-text)}
+/* selected: always bold; Tint = the accent's wash and a ring, Fill = the accent */
+.ts-chip--on{font-weight:700;background:var(--ts-result-fill);box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent)}
+.ts-chip--selected-fill.ts-chip--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
+/* a suggestion acts on a tap: the card's surface and the accent's words, no selected state */
+.ts-chip--suggestion{background:var(--ts-surface);color:var(--ts-accent-text)}
+.ts-chip--suggestion:active{scale:.97}
+.ts-chip--over-media{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-motion-reduced .ts-chip{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
+.ts-motion-reduced .ts-chip--suggestion:active{scale:1}
+/* Playful: the chip frames; selected on the filled one, with the accent's own words */
+.ts-look-playful .ts-chip{border-style:solid;border-width:var(--ts-outline-width);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-chip-up)}
+.ts-look-playful .ts-chip--on{border-image:var(--kb-chip-on-up);color:var(--ts-on-accent)}
+.ts-look-playful .ts-chip--suggestion{color:var(--ts-accent-text)}
+.ts-look-playful .ts-chip:active{scale:1;border-image:var(--kb-chip);translate:var(--ts-outline-width) var(--ts-outline-width)}
+.ts-look-playful .ts-chip--on:active{border-image:var(--kb-chip-on)}
+.ts-look-playful .ts-chip--over-media{border-image:none;border-width:0;border-radius:var(--ts-chip-radius);background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+
+/* ----- Chip row ----- */
+.ts-chiprow{position:relative;min-width:0}
+.ts-chiprow__in{display:flex;gap:var(--ts-space-2);padding:var(--ts-space-2) 0;overflow-x:auto;scrollbar-width:none}
+.ts-chiprow--wrap .ts-chiprow__in{flex-wrap:wrap;overflow:visible}
+.ts-chiprow--edge-fade.ts-chiprow--scroll::after{content:"";position:absolute;top:0;right:0;bottom:0;width:var(--ts-space-6);pointer-events:none;
+  background:linear-gradient(90deg,var(--ts-clear),var(--ts-sheet-open))   /* unity: ramp (FadePainter) */}

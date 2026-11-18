@@ -1,0 +1,42 @@
+/* Type and states (components/type.js): every size a --ts-size-* token (the text step and Playful reach them), every colour a role.
+   Unity: LineElement, StateView. */
+
+/* ----- Type roles ----- */
+.ts-type{color:var(--ts-ink)}
+.ts-type--display{font:600 var(--ts-size-display)/1.08 var(--ts-font-display)}
+.ts-type--title{font:600 var(--ts-size-title)/1.12 var(--ts-font-display)}
+.ts-type--heading{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
+.ts-type--body{font:400 var(--ts-size-body)/1.5 var(--ts-font-body)}
+.ts-type--label{font:700 var(--ts-size-body)/1.2 var(--ts-font-body)}
+.ts-type--chip{font:500 var(--ts-size-chip)/1.2 var(--ts-font-body)}
+.ts-type--caption{font:400 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-type--eyebrow{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-type--eyebrow-caps.ts-type--eyebrow{letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase}
+.ts-type__sample{display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-2) 0}
+.ts-type__sample small{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-accent-text)}
+
+/* ----- Loading ----- */
+.ts-state--loading{display:flex;flex-direction:column;gap:var(--ts-space-3)}
+.ts-state__skel{display:flex;align-items:center;gap:var(--ts-space-3)}
+.ts-state__skel>span{flex:1;display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.ts-state__skel i{display:block;height:var(--ts-space-3);border-radius:var(--ts-radius-s);background:var(--ts-surface-2);animation:tsBreathe var(--ts-duration-slower) var(--ts-ease) infinite alternate}
+.ts-state__skel span i:last-child{width:60%}
+.ts-state__skel i.ts-state__pic{flex:none;width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border-radius:var(--ts-radius-m)}
+.ts-state__tiles{display:flex;gap:var(--ts-space-2)}
+.ts-state__tiles i{width:var(--ts-space-5);height:var(--ts-space-5);border-radius:var(--ts-radius-s);background:var(--ts-accent);animation:tsBreathe var(--ts-duration-slower) var(--ts-ease) infinite alternate}
+.ts-state__tiles i:nth-child(2){animation-delay:var(--ts-duration-fast)}.ts-state__tiles i:nth-child(3){animation-delay:var(--ts-duration)}
+.ts-state__tiles i:nth-child(4){animation-delay:var(--ts-duration-slow)}.ts-state__tiles i:nth-child(5){animation-delay:var(--ts-duration-slower)}
+.ts-state__spin{box-sizing:border-box;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);border:var(--ts-segment-height) solid var(--ts-surface-2);
+  border-top-color:var(--ts-accent);animation:tsSpin var(--ts-duration-slower) linear infinite}
+/* tween: the skeleton and the tiles breathe, the spinner turns (Unity: C# tweens of the opacity and the rotation) */
+@keyframes tsBreathe{from{opacity:.45}to{opacity:1}}
+@keyframes tsSpin{to{rotate:360deg}}
+.ts-motion-reduced .ts-state__skel i,.ts-motion-reduced .ts-state__tiles i,.ts-motion-reduced .ts-state__spin{animation:none}
+
+/* ----- Empty ----- */
+.ts-state--empty{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-5) var(--ts-space-4);text-align:center;color:var(--ts-ink)}
+.ts-state__disc{display:grid;place-items:center;width:var(--ts-thumb-size);height:var(--ts-thumb-size);border-radius:var(--ts-radius-round);background:var(--ts-surface-2);color:var(--ts-accent-text);
+  border:var(--ts-outline-width) solid var(--ts-outline)}
+.ts-state__disc .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+.ts-state--empty b{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
+.ts-state--empty p{margin:0 0 var(--ts-space-2);font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink-2)}

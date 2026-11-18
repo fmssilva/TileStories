@@ -1,0 +1,47 @@
+/* Bubbles and choices (merge P3.2; COMPONENT_MAP §2.1 rows 17-18, §2.2 "Chat message"; W's coach tip .mtip and option card .ds-opt). One
+   bubble for every tip, remark, walkthrough step and invitation: solid on the card, glass over the camera, a tail on any side or none (one
+   tail size, call 15 D8), signed ✦, with an actions slot; the chat message is its thread form (the guide, the visitor, a note, typing).
+   The choice is W's option card with the quiz's needs (F25: result marks ✓ / ✗ and the line, picture answers, the poll's fill and
+   percent; F26: a list, a grid or true / false). Unity: Components/BubbleView (new; the Dialogue block's bubble lifted) and
+   Components/ChoiceView (new; card-quiz__choice, card-dialogue__choice, card-poll__option folded in). */
+var KIT_TALK={azu:T("Azu","Azu"),tip:T("Tap a tile to hear its story.","Toque num azulejo para ouvir a sua história."),remark:T("The palace stood here for 250 years.","O paço esteve aqui 250 anos."),
+  look:T("Look up: the tower was there.","Olhe para cima: a torre era ali."),showMe:T("Show me","Mostre-me"),fewer:T("Fewer like this?","Menos destas?"),
+  q:T("Who moved the court to the river?","Quem mudou a corte para o rio?"),me:T("Was it a king?","Foi um rei?"),note:T("Azu is reading the card","O Azu está a ler a ficha"),
+  m1:T("King Manuel I","D. Manuel I"),m2:T("King João V","D. João V"),m3:T("King Sebastião","D. Sebastião"),why:T("Not quite: it was Manuel I, around 1500.","Quase: foi D. Manuel I, por volta de 1500."),
+  yes:T("Right: Manuel I, around 1500.","Certo: D. Manuel I, por volta de 1500."),rebuild:T("Rebuild it","Reconstruir"),leave:T("Leave the ruin","Deixar a ruína"),
+  tru:T("True","Verdadeiro"),fal:T("False","Falso"),again:T("Tap an answer, then tap again to reset","Toque numa resposta e toque de novo para recomeçar")};
+
+/* ----- Bubble and chat message ----- */
+componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubble",unity:"BubbleView (new): the coach tip, the guide's bubbles; the chat message lifted from card-dialogue__bubble(--visitor)",
+  options:[{key:"signed",label:"Signed ✦",values:["on","off"],labels:["On","Off"],def:"on",help:"The guide's ✦ and name at a bubble's start: who is speaking, also when the mascot is off screen."}],
+  props:[["surface","solid (on the card) / glass (over the camera)"],["tail","up / down / left / right / none"],["anchor","a part, or the mascot's head (it flips)"],["actions","a chip, a close, Fewer like this?"],
+    ["speaker","the chat message's: the guide / the visitor / a note; typing"]],
+  // p: {text, surface, tail, actions (html), chat: "guide" | "visitor" | "note" | "typing"}
+  html:function(p){var signed=compOpt("bubble","signed")==="on";
+    if(p.chat)return'<div class="'+compCls("bubble",["msg","msg-"+p.chat])+'">'+(p.chat==="typing"?'<span class="ts-bubble__dots"><i></i><i></i><i></i></span>':(p.chat==="guide"&&signed?'<small class="ts-bubble__sign">'+uiIcon("spark")+esc(L(KIT_TALK.azu))+'</small>':"")+'<span>'+esc(p.text)+'</span>')+'</div>';
+    return'<div class="'+compCls("bubble",[p.surface==="glass"?"glass":"solid","tail-"+(p.tail||"none")])+'">'+(signed?'<small class="ts-bubble__sign">'+uiIcon("spark")+esc(L(KIT_TALK.azu))+'</small>':"")+'<p class="ts-bubble__text">'+esc(p.text)+'</p>'+(p.actions?'<div class="ts-bubble__acts">'+p.actions+'</div>':"")+'</div>'},
+  kit:function(){var B=function(p){return compHtml("bubble",p)};
+    return kitRow("Tails: down, up, left (one size, D8)",B({text:L(KIT_TALK.tip),tail:"down"})+B({text:L(KIT_TALK.remark),tail:"up"})+B({text:L(KIT_TALK.look),tail:"left"}),"col")+
+      kitRow("Glass, over the camera; with actions",'<div class="ts-kit__pic" style="background-image:url('+IMG.g3+')">'+B({text:L(KIT_TALK.look),surface:"glass",tail:"down",
+        actions:compHtml("chip",{label:L(KIT_TALK.showMe),kind:"suggestion"})+compHtml("button",{label:L(KIT_TALK.fewer),kind:"soft",size:"s"})})+'</div>',"col")+
+      kitRow("Chat messages",'<div class="ts-bubble__thread">'+B({chat:"guide",text:L(KIT_TALK.q)})+B({chat:"visitor",text:L(KIT_TALK.me)})+B({chat:"note",text:L(KIT_TALK.note)})+B({chat:"typing"})+'</div>',"col")}});
+
+/* ----- Choice ----- */
+componentDef("choice",{name:"Choice",family:"talk",cls:"ts-choice",unity:"ChoiceView (new): card-quiz__choice (--correct / --wrong, the marks, the explanation), card-poll__option (fill, percent)",
+  options:[{key:"selected",label:"Selected",values:["ring","fill"],labels:["Ring and ✓","Accent fill and ✓"],def:"ring",varies:["theme"],
+    help:"How a picked answer shows it before the result: the accent's ring and a ✓ (W's option card), or the accent fill and a ✓. A look may pick its own (Playful: Accent fill)."}],
+  props:[["layout","list / grid / true-false (F26)"],["result","✓ / ✗ marks and the line (F25a)"],["picture","picture answers (F25b)"],["fill","the poll's fill and percent (F25c)"]],
+  // p: {layout, items:[{text, pic, pct}], sel, correct, explain, poll, kit}
+  html:function(p){var lay=p.layout||"list",res=p.correct!=null&&p.sel>=0,mark=function(k){return'<span class="ts-choice__mark ts-choice__mark--'+k+'">'+uiIcon(k==="wrong"?"close":"check")+'</span>'};
+    return'<div class="'+compCls("choice",[lay])+'" role="radiogroup">'+p.items.map(function(it,i){var st=res?(i===p.correct?"correct":i===p.sel?"wrong":""):i===p.sel?"on":"";
+      return'<button type="button" role="radio" aria-checked="'+(i===p.sel)+'" class="ts-choice__opt'+(st?" ts-choice__opt--"+st:"")+(p.poll?" ts-choice__opt--poll":"")+'"'+(p.kit?' data-kit="choice:'+p.kit+"."+i+'"':"")+(p.poll?' style="--p:'+it.pct+'%"':"")+'>'+
+        (p.poll?'<i class="ts-choice__fill"></i>':"")+(it.pic?'<span class="ts-choice__pic" style="background-image:url('+it.pic+')"></span>':"")+'<span class="ts-choice__text">'+esc(it.text)+'</span>'+
+        (p.poll?'<b class="ts-choice__pct">'+esc(fmtNum(it.pct))+'%</b>':"")+(st==="correct"?mark("correct"):st==="wrong"?mark("wrong"):st==="on"||(p.poll&&i===p.sel)?mark("on"):"")+'</button>'}).join("")+'</div>'+
+      (res&&p.explain?'<p class="ts-choice__line">'+esc(p.explain[p.sel===p.correct?0:1])+'</p>':"")},
+  kit:function(){var K=ui.kit,men=[{text:L(KIT_TALK.m1)},{text:L(KIT_TALK.m2)},{text:L(KIT_TALK.m3)}];
+    return kitRow(L(KIT_TALK.q)+" · "+L(KIT_TALK.again),compHtml("choice",{items:men,sel:K.choice,correct:K.result?0:null,explain:[L(KIT_TALK.yes),L(KIT_TALK.why)],kit:"q"}),"col")+
+      kitRow("Picture answers (F25b), a grid (F26)",compHtml("choice",{layout:"grid",items:[{text:"1700",pic:IMG.before},{text:"1800",pic:IMG.g1}],sel:0}),"col")+
+      kitRow("The poll's result (F25c)",compHtml("choice",{items:[{text:L(KIT_TALK.rebuild),pct:64},{text:L(KIT_TALK.leave),pct:36}],sel:0,poll:true}),"col")+
+      kitRow("True / false (F26)",compHtml("choice",{layout:"tf",items:[{text:L(KIT_TALK.tru)},{text:L(KIT_TALK.fal)}],sel:-1}),"col")},
+  /* the quiz: a first tap picks (selected), a second shows the result, a third resets */
+  act:function(arg){var i=+arg.split(".")[1],K=ui.kit;if(K.result){K.choice=-1;K.result=false}else if(K.choice===i)K.result=true;else K.choice=i;return["choice"]}});

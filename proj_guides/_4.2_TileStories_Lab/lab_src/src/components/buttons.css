@@ -1,0 +1,67 @@
+/* Buttons (components/buttons.js): every colour, size, radius and duration a token. Premium is W's App design; Playful lays its frames
+   (components/frames.css) and moves a pressed part into its shadow. Unity: ButtonView, IconButtonView (USS on the theme's tokens). */
+
+/* ----- Button ----- */
+.ts-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--ts-space-2);height:var(--ts-touch-target);min-width:var(--ts-touch-target);
+  padding:0 var(--ts-space-5);border:0;border-radius:var(--ts-pill-radius);background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-body)/1 var(--ts-font-body);
+  white-space:nowrap;cursor:pointer;transition:scale var(--ts-duration-fast) var(--ts-ease),background-color var(--ts-duration) var(--ts-ease),color var(--ts-duration) var(--ts-ease)}
+.ts-btn .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.ts-btn--shape-rounded{border-radius:var(--ts-radius-m)}
+.ts-btn--tonal,.ts-btn--done{background:var(--ts-tonal);color:var(--ts-ink)}
+.ts-btn--glass{background:var(--ts-app-glass);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge);
+  -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
+.ts-btn--outline{background:var(--ts-clear);color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-choice-border) var(--ts-ink)}
+.ts-btn--text,.ts-btn--soft{min-width:0;padding:0 var(--ts-space-2);background:var(--ts-clear);color:var(--ts-accent-text)}
+.ts-btn--soft{color:var(--ts-ink-2)}
+.ts-btn--s{height:var(--ts-button-height-s);padding:0 var(--ts-space-4);font-size:var(--ts-size-caption)}
+.ts-btn--l{height:var(--ts-button-height-l);padding:0 var(--ts-space-6);font-size:var(--ts-size-body-open)}
+.ts-btn--full{display:flex;width:100%}
+.ts-btn:active,.ts-btn--pressed{scale:.97}
+.ts-btn:disabled,.ts-btn--disabled{opacity:.45;cursor:default;scale:1}
+.ts-btn--focus,.ts-btn:focus-visible{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-sheet-open),0 0 0 var(--ts-space-1) var(--ts-accent)}
+/* done (F2): Unity's Collect look, the tonal ground, an accent ✓ and the done words; never a second strong fill */
+.ts-btn__mark{display:inline-grid;color:var(--ts-accent-text)}
+/* over a picture (F29): the hero's dark glass, its light words and rim; the same in both modes (a fixed rule: words on a photo) */
+.ts-btn--over-media{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-motion-reduced .ts-btn{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
+.ts-motion-reduced .ts-btn:active,.ts-motion-reduced .ts-btn--pressed{scale:1}
+
+/* Playful: the button frames; main on the accent frame, the others on the paper one; a press sinks it into its shadow */
+.ts-look-playful .ts-btn{border-style:solid;border-width:var(--ts-outline-width);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up);
+  color:var(--ts-ink);transition:translate var(--ts-duration-fast) var(--ts-ease-emphasis)}
+.ts-look-playful .ts-btn--main{border-image:var(--kb-btn-up);color:var(--ts-on-accent)}
+.ts-look-playful .ts-btn--text,.ts-look-playful .ts-btn--soft{border-image:none;border-width:0}
+.ts-look-playful .ts-btn--text{color:var(--ts-accent-text)}.ts-look-playful .ts-btn--soft{color:var(--ts-ink-2)}
+.ts-look-playful .ts-btn--over-media{border-image:none;border-width:0;border-radius:var(--ts-pill-radius);background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-look-playful .ts-btn:active,.ts-look-playful .ts-btn--pressed{scale:1;border-image:var(--kb-btn2);translate:var(--ts-outline-width) var(--ts-outline-width)}
+.ts-look-playful .ts-btn--main:active,.ts-look-playful .ts-btn--main.ts-btn--pressed{border-image:var(--kb-btn)}
+.ts-look-playful .ts-btn--focus{box-shadow:0 0 0 var(--ts-space-1) var(--ts-accent)}
+
+/* ----- Icon button: a disc in a 48 pt target ----- */
+.ts-ibtn{box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);
+  min-height:var(--ts-touch-target);padding:0;border:0;background:var(--ts-clear);color:var(--ts-ink);font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);cursor:pointer}
+.ts-ibtn__disc{position:relative;box-sizing:border-box;display:grid;place-items:center;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);
+  border:var(--ts-outline-width) solid var(--ts-outline);background:var(--ts-app-glass);color:var(--ts-ink);
+  box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard);
+  -webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));   /* unity: camera-glass */
+  transition:scale var(--ts-duration-fast) var(--ts-ease),background-color var(--ts-duration) var(--ts-ease)}
+.ts-ibtn__disc b{font:700 var(--ts-size-chip)/1 var(--ts-font-body)}
+.ts-ibtn--shape-rounded .ts-ibtn__disc{border-radius:var(--ts-radius-m)}
+.ts-ibtn--surface-solid .ts-ibtn__disc{background:var(--ts-action-button);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-ibtn--s .ts-ibtn__disc{width:var(--ts-chrome-disc);height:var(--ts-chrome-disc)}
+.ts-ibtn--l .ts-ibtn__disc{width:var(--ts-icon-button-l);height:var(--ts-icon-button-l)}
+.ts-ibtn--l .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+.ts-ibtn--main .ts-ibtn__disc{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-ibtn--main .ts-icon{fill:currentColor}
+.ts-ibtn:active .ts-ibtn__disc,.ts-ibtn--pressed .ts-ibtn__disc{scale:.94}
+.ts-ibtn--selected .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-chosen-border) var(--ts-accent),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard);color:var(--ts-accent-text)}
+.ts-ibtn__mark{position:absolute;top:0;right:0;display:grid;place-items:center;width:var(--ts-space-4);height:var(--ts-space-4);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
+.ts-ibtn__mark .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
+.ts-ibtn:disabled{opacity:.45;cursor:default}
+.ts-ibtn__label{font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink)}
+/* over a picture (F3): the hero's dark glass and light mark, in both modes */
+.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-motion-reduced .ts-ibtn__disc{transition:background-color var(--ts-duration-fade) linear}
+.ts-motion-reduced .ts-ibtn:active .ts-ibtn__disc{scale:1}
+/* Playful: the ink outline and the hard shadow come from the tokens (0 in Premium); a press sinks the disc */
+.ts-look-playful .ts-ibtn:active .ts-ibtn__disc,.ts-look-playful .ts-ibtn--pressed .ts-ibtn__disc{scale:1;translate:var(--ts-outline-width) var(--ts-outline-width);box-shadow:none}

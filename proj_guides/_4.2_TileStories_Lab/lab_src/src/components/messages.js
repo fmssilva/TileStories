@@ -1,0 +1,62 @@
+/* Messages, badges, progress (merge P3.2; COMPONENT_MAP §2.1 rows 14-16; W's toast, .ds-banner, dsBadge, .ds-dot, .ds-prog). A toast
+   confirms (one at a time, at the bottom or the top: F17); a banner guides, with one or two text actions (F16: Continue and Start again);
+   a badge counts or names a state (accent, soft, and correct for answers only: F18; Draft is the soft one, F19 dropped); a tag names a
+   picture (over-media: the plate by default, the dark glass on the hero's shade: F20); progress is a bar, dots (F21), segments (F22),
+   a ring (F23: progress only, never Status' condition rings), a countdown (F24) or words (F28). Unity: Components/ToastView (new, its own
+   layer), Components/BadgeView (new), Components/ProgressView (new; the ring a Painter2D arc). */
+var KIT_MSG={saved:T("Saved to your favourites","Guardado nos favoritos"),showT:T("Show a toast","Mostrar um aviso"),offline:T("You are offline. Pictures will load later.","Está sem rede. As imagens carregam mais tarde."),
+  retry:T("Retry","Tentar de novo"),paused:T("Tour paused at stop 3 of 7.","Visita em pausa na paragem 3 de 7."),again:T("Start again","Recomeçar"),cont:T("Continue","Continuar"),
+  verified:T("Verified","Verificado"),draft:T("Draft","Rascunho"),seen:T("Seen","Visto"),right:T("Right","Certo"),of3:T("3 of 3","3 de 3"),then:T("Then","Antes"),now:T("Now","Agora"),
+  ready:T("Getting the wall ready","A preparar a parede"),answer:T("Answer before the bar runs out","Responda antes de a barra acabar"),
+  start:T("Start","Começar"),of:T("{n} of {m}","{n} de {m}"),question:T("Question {n} of {m}","Pergunta {n} de {m}")};
+// "2 of 4" in the visitor's language
+function kitOf(n,m,w){return L(w||KIT_MSG.of).replace("{n}",fmtNum(n)).replace("{m}",fmtNum(m))}
+
+/* ----- Toast and banner ----- */
+componentDef("message",{name:"Toast and banner",family:"messages",cls:"ts-message",unity:"ToastView (new) on its own layer, over the sheet and under the dialogs",
+  options:[{key:"place",label:"Toasts appear",values:["bottom","top"],labels:["At the bottom","At the top"],def:"bottom",help:"Where a toast shows: at the bottom, above the bar (W), or at the top, for screens whose bottom the dock or a sheet holds (F17)."}],
+  props:[["form","toast (it confirms; it goes by itself) / banner (it guides; it stays)"],["icon","an icon before the words"],["actions","a banner's one or two text buttons (F16)"]],
+  // p: {form, icon, text, actions:[label]}
+  html:function(p){var b=p.form==="banner";
+    return'<div class="'+compCls("message",[b?"banner":"toast"])+'" role="'+(b?"status":"alert")+'">'+(p.icon?'<span class="ts-message__icon">'+uiIcon(p.icon)+'</span>':"")+'<span class="ts-message__text">'+esc(p.text)+'</span>'+
+      (b&&p.actions?'<span class="ts-message__acts">'+p.actions.map(function(a){return compHtml("button",{label:a,kind:"text"})}).join("")+'</span>':"")+'</div>'},
+  kit:function(){return kitRow("A toast · tap",'<div class="ts-kit__screen">'+compHtml("button",{label:L(KIT_MSG.showT),kind:"tonal",kit:"toast"})+
+      (ui.kit.toast?'<div class="ts-message__place ts-message__place--'+compOpt("message","place")+'">'+compHtml("message",{form:"toast",icon:"check",text:L(KIT_MSG.saved)})+'</div>':"")+'</div>',"col")+
+    kitRow("Banners: one action, two (F16)",compHtml("message",{form:"banner",icon:"cloud",text:L(KIT_MSG.offline),actions:[L(KIT_MSG.retry)]})+compHtml("message",{form:"banner",text:L(KIT_MSG.paused),actions:[L(KIT_MSG.again),L(KIT_MSG.cont)]}),"col")}});
+on("kit.button",function(arg){if(arg==="toast"){ui.kit.toast=!ui.kit.toast;return["message"]}});
+
+/* ----- Badge and tag ----- */
+componentDef("badge",{name:"Badge and tag",family:"messages",cls:"ts-badge",unity:"BadgeView (new): ts-el-video__badge, nav-item__count, card-sources__chip--verified / --draft folded in",
+  options:[{key:"tag",label:"Tags on a picture",values:["plate","glass"],labels:["Plate","Dark glass"],def:"plate",
+    help:"Small labels on a picture (3D, 2:10, Then / Now). Plate: the tag ground, which follows the mode (Unity's labels today, F20). Dark glass: the hero's dark glass, the same in both modes. A tag on the hero's shade always takes the dark glass (its host picks it)."}],
+  props:[["tone","accent / soft / correct (F18: answers only)"],["form","badge / count dot / tag on a picture"],["surface","over-media: the host's pick for a tag on the hero's shade"]],
+  // p: {text, tone, dot, tag, glass}
+  html:function(p){var mods=p.tag?["tag",p.glass?"glass":""]:p.dot?["dot"]:[p.tone||"accent"];
+    return'<span class="'+compCls("badge",mods)+'">'+(p.tone==="correct"&&!p.tag?uiIcon("check"):"")+esc(p.text)+'</span>'},
+  kit:function(){var b=function(p){return compHtml("badge",p)};
+    return kitRow("Accent, soft, correct (F18)",b({text:L(KIT_MSG.verified)})+b({text:"3"})+b({text:L(KIT_MSG.draft),tone:"soft"})+b({text:L(KIT_MSG.seen),tone:"soft"})+b({text:L(KIT_MSG.right),tone:"correct"})+b({text:L(KIT_MSG.of3),tone:"correct"}))+
+      kitRow("A count on a button",'<span class="ts-badge__on">'+compHtml("iconButton",{icon:"star"})+b({text:"3",dot:true})+'</span>')+
+      kitRow("Tags on a picture (F20)",'<div class="ts-kit__pic ts-badge__pic" style="background-image:url('+IMG.before+')">'+b({text:L(KIT_MSG.then),tag:true})+b({text:L(KIT_MSG.now),tag:true})+b({text:"2:10",tag:true})+'</div>')}});
+
+/* ----- Progress ----- */
+componentDef("progress",{name:"Progress",family:"messages",cls:"ts-progress",unity:"ProgressView (new): nav-progress*, poi-card-mini__fill, card-story__segment, card-gallery__dot folded in; the ring by a Painter2D arc",
+  options:[{key:"count",label:"The count in words",values:["on","off"],labels:["On","Off"],def:"on",help:"“2 of 4” beside the dots and the segments (F28): what the dots say, for every visitor and the screen reader."}],
+  props:[["form","bar / dots (F21) / segments (F22) / ring (F23, progress only) / countdown (F24) / count (F28)"],["value","how far: a share, or n of m"]],
+  // p: {form, v (0-1), n, m, label, secs, icon}
+  html:function(p){var f=p.form||"bar",words=compOpt("progress","count")==="on",cnt=function(){return'<span class="ts-progress__count">'+esc(kitOf(p.n,p.m,p.label))+'</span>'},h="";
+    if(f==="bar"||f==="countdown")h='<span class="ts-progress__track"><i class="ts-progress__fill" style="width:'+Math.round(p.v*100)+'%"></i></span>'+(f==="countdown"?'<b class="ts-progress__secs">'+esc(fmtNum(p.secs))+' s</b>':"");
+    else if(f==="dots")h='<span class="ts-progress__dots">'+Array.apply(null,Array(p.m)).map(function(_,i){return'<i'+(i===p.n-1?' class="ts-progress__on"':"")+'></i>'}).join("")+'</span>'+(words?cnt():"");
+    else if(f==="segments")h='<span class="ts-progress__segs">'+Array.apply(null,Array(p.m)).map(function(_,i){return'<i class="'+(i<p.n-1?"ts-progress__read":i===p.n-1?"ts-progress__on":"")+'"></i>'}).join("")+'</span>'+(words?cnt():"");
+    else if(f==="ring")h='<span class="ts-progress__ring"><svg class="ts-progress__svg" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" pathLength="100"></circle><circle class="ts-progress__arc" cx="18" cy="18" r="15.5" pathLength="100" style="stroke-dasharray:'+Math.round(p.v*100)+' 100"></circle></svg>'+uiIcon(p.icon||"spark")+'</span>'+(words?cnt():"");
+    else h=cnt();
+    return'<div class="'+compCls("progress",[f])+'" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round((p.v!=null?p.v:p.n/p.m)*100)+'">'+h+'</div>'},
+  kit:function(){var P=function(p){return compHtml("progress",p)},c=ui.kit.count;
+    return kitRow("Bar",'<div class="ts-progress__head"><b>'+esc(L(KIT_MSG.ready))+'</b><b>64%</b></div>'+P({form:"bar",v:0.64}),"col")+
+      kitRow("Dots (F21) and segments (F22)",P({form:"dots",n:2,m:4})+P({form:"segments",n:3,m:5}),"col")+
+      kitRow("Ring (F23): progress only",P({form:"ring",v:4/7,n:4,m:7}))+
+      kitRow("Countdown (F24): tap Start",'<div class="ts-progress__head"><span>'+esc(L(KIT_MSG.answer))+'</span></div>'+P({form:"countdown",v:c/5,secs:c})+compHtml("button",{label:L(KIT_MSG.start),kind:"tonal",size:"s",kit:"count"}),"col")+
+      kitRow("Words (F28)",P({form:"count",n:2,m:4})+P({form:"count",n:1,m:3,label:KIT_MSG.question}))}});
+/* the kit's countdown: five seconds, one step a second (the bar steps; Reduce Motion keeps the steps and the words) */
+var KIT_COUNT_T=null;
+on("kit.button",function(arg){if(arg!=="count")return;clearInterval(KIT_COUNT_T);ui.kit.count=5;
+  KIT_COUNT_T=setInterval(function(){ui.kit.count=Math.max(0,ui.kit.count-1);if(ui.view==="kit")kitRedraw("progress");if(!ui.kit.count)clearInterval(KIT_COUNT_T)},1000);return["progress"]});

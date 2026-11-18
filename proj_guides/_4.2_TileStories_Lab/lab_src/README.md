@@ -14,6 +14,13 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   options are flagged PROPOSED (the additions for the ThemeAsset); a deviation the developer approved keeps Unity's name and is flagged
   with its call (merge plan §5 call 10: the dark mode is W's App dark, Premium's warm layered near-black, Playful's azulejo navy). One mode
   for the whole app: the visitor's pick (Settings, the profile bar) › the wall's Default Mode › the theme's.
+- **The components** (`src/components/`, `COMPONENT_MAP.md`; Unity: `Runtime/UI/Components/`): the UI parts every screen, the card and
+  the guide share, W's App design on the tokens: button, icon button, chip and chip row, segmented, switch, slider, list and row, tile,
+  panel, sheet and grabber, top bar, dialog, toast and banner, badge and tag, progress, bubble and chat message, choice, type roles,
+  loading and empty. Each one's options are rows of App › Design system › Components (one Undo step; an option that varies by theme
+  takes the look's pick: Playful's Fill chips, segments and answers, Solid icon buttons, sentence-case eyebrows); a row's ▸ opens the kit
+  page (Lab only), every component in its states. Playful draws them on W's 9-slice frames (`assets/playful/`). The sizes the gates
+  approved (call 15 D2-D9) and four still to approve: `design_review/p32_approvals.html`.
 - **The language** (`src/services/language.js`, `LANG_MOTION_MAP.md` §3.1): the visitor's pick is `P.profile.lang` (Settings ›
   Language, the profile bar's Language with Auto, Hello's chip; Forget clears it); `langNow()` resolves it: the pick the wall offers, else
   (Languages & Terms › Opens in = The phone's language) the phone's language by its locale or code, then the same language in another
@@ -169,6 +176,11 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       `services/voice-live`, `services/voice-coverage`, every module that says a line): every speaker of the guide goes through them.
     - `test10r` (1 s, Node) and `test10s` (about 20 s): the motion service (`services/motion`, `core/theme`'s resolved class,
       `phone/preview-bar`, `editor/app-tab`'s motion rows): every module that moves asks it, every app root carries its class.
+    - `test10v` (about 40 s) and `test10w` (about 15 s): the component registry (`components/*`, `editor/app-tab`'s Components): every
+      option of every component by real clicks (its path, one Undo step, its demo, its class, its drawing), the parts by real clicks and
+      drags, the sizes measured, the look's picks and Playful's frames; the reach test's first half (every colour, font size, corner and
+      padding a resolved token in Premium and Playful x light and dark; Text L reaching every part; no literal in the components' CSS):
+      every screen, the card and the guide will stand on them.
     - `test10o` (1 s, Node), `test10p` (about 30 s) and `test10q` (about 15 s): the language service and the voice's Editor and Settings
       (`services/language`, `phone/settings`, `editor/words-tab`, `editor/guide-voice`, `editor/app-tab`): every word, speaker and number reads
       the visitor's language through them.
@@ -554,6 +566,18 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     Settings › The voice Off: no voices in Settings and the visitor's voice gives way, the language Off, each with Undo; [mascot] offered,
     turned Off by the visitor (a real tap), Forget, not offered; [carry] Don't say it! said once reads "once" / "uma vez", recorded in
     both sets, and `inventory.json` lists no `D.guide.voiceSet`. `MUTATE=1`: [set], [offer], [mascot], [carry] turn red.
+  - *The component registry, merge P3.2* (`components/registry`, `buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`,
+    `type`, `editor/app-tab`'s Components, `core/theme`'s D2-D9 and card metrics): `tests/test10v.js` [registry] the 20 components with their
+    Unity homes, defaults and kit sections; [editor] every value of every option clicked in App › Design system › Components (path, one Undo
+    step, the kit page at the part, the class, a different drawing, a ▸ demo) and Undo; [kit] the parts by real clicks and drags; [sizes]
+    the buttons 40 / 48 / 56, icon buttons 36 / 44 / 52 in 48, the switch 52 x 32 / 24, the slider's knob 28, the chip 32 in 48, the tail
+    12, rows 56 / 72, the grabber 36 x 5, the dot 8, the bar 6, the dialog over the sheet; [theme] the look's picks and Playful's frames
+    served. `MUTATE=1` drops the option classes, widens the switch to 51 px and unlays Playful's frames: [editor], [sizes] and [theme] turn
+    red. `tests/test10w.js`, the reach test's first half: [list] every component in the test and every component class registered;
+    [reach] every colour, font size, corner and padding a resolved token in the four profiles (real clicks on the profile bar); [follows]
+    each component changes with the mode and the look; [text] Text L x 1.2 on every text; [static] no literal in `components/*.css`.
+    `MUTATE=1` (a literal chip ground and button radius, the tile off the kit page) turns [list], [reach], [follows] and [static] red.
+    `tests/test10g.js` [D2-D9] and [card] pin call 15's sizes, the Lab-only layers, the four awaiting sizes and decision 1's winners.
   - *The motion service, merge P2.3b* (`services/motion`, `core/theme`, `core/profile`, `phone/preview-bar`, `editor/app-tab`,
     `editor/kit`, every module that moves): `tests/test10r.js` (Node, no browser): [rule] `reduceMotionFor` over the level (follow, calm,
     reduced) x the visitor (phone, reduced) x the phone (on, off), its why; [kinds] every kind at Follow, Calm, Reduced (Fades and Cuts):

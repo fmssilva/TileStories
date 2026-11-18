@@ -1,0 +1,36 @@
+/* Lists and tiles (merge P3.2; COMPONENT_MAP §2.1 rows 8-9; W's dsList / dsRow and the tag card). A row is 56 pt (one line) or 72
+   (two lines, or a picture); it leads with an icon tile, a dot or a picture (F9), ends with a chevron, a switch, a badge or small words
+   (F10), may carry a read tick at its start or end (F11) and sit in under its section (F12). A tile is the compact card (a thumb, a name,
+   a line). Unity: CompactRowView lifted into Components/ListRowView (long lists in a ListView) and Components/TileView (new). */
+var KIT_LIST={tours:T("Tours","Percursos"),toursLine:T("3 walks · 20–40 min","3 passeios · 20–40 min"),stories:T("Stories","Histórias"),blocks:T("6 blocks","6 blocos"),
+  palace:T("The Ribeira Palace","O Paço da Ribeira"),years:T("1511–1755","1511–1755"),before:T("The palace before 1755","O paço antes de 1755"),quake:T("The earthquake","O terramoto"),
+  min4:T("4 min","4 min"),min3:T("3 min","3 min"),sound:T("Sound","Som"),games:T("Games","Jogos"),newB:T("New","Novo"),square:T("Terreiro do Paço","Terreiro do Paço"),
+  away:T("2 min away","a 2 min"),tower:T("The Torreão","O Torreão"),tower2:T("The corner tower, about 1580","A torre de canto, cerca de 1580")};
+
+/* ----- List and row ----- */
+componentDef("list",{name:"List and row",family:"lists",cls:"ts-list",parts:["ts-row"],unity:"ListRowView (CompactRowView lifted into Components/; result-row, nav-contents__row folded in)",
+  options:[{key:"dividers",label:"Dividers",values:["inset","full","none"],labels:["Inset","Full width","None"],def:"inset",
+    help:"The line between two rows. Inset: under the words only (the leading part stands free). Full width: across the row. None: the rows' spacing alone."}],
+  props:[["leading","icon tile / dot / picture (F9)"],["trailing","chevron / switch / badge / meta (F10)"],["tick","none / start / end (F11)"],["indent","a sub-row (F12)"],["lines","one (56) / two (72)"]],
+  // p: {rows:[{lead:{icon|dot|pic}, title, line, trail:{chev|sw (html)|badge (html)|meta}, tick, read, indent}]}
+  html:function(p){return'<div class="'+compCls("list")+'" role="list">'+p.rows.map(function(r){var lead=r.lead||{},tr=r.trail||{},tick='<span class="ts-row__tick'+(r.read?" ts-row__tick--read":"")+'">'+(r.read?uiIcon("check"):"")+'</span>';
+      return'<div role="listitem" class="ts-row'+(r.line||lead.pic?" ts-row--two":"")+(r.indent?" ts-row--indent":"")+'">'+(r.tick==="start"?tick:"")+
+        (lead.icon?'<span class="ts-row__tile">'+uiIcon(lead.icon)+'</span>':lead.dot?'<span class="ts-row__dot"></span>':lead.pic?'<span class="ts-row__pic" style="background-image:url('+lead.pic+')"></span>':"")+
+        '<span class="ts-row__main"><span class="ts-row__text"><b>'+esc(r.title)+'</b>'+(r.line?'<small>'+esc(r.line)+'</small>':"")+'</span>'+
+        '<span class="ts-row__trail">'+(tr.meta?'<small>'+esc(tr.meta)+'</small>':"")+(tr.badge||"")+(tr.sw||"")+(r.tick==="end"?tick:"")+(tr.chev?uiIcon("chev"):"")+'</span></span></div>'}).join("")+'</div>'},
+  kit:function(){var K=ui.kit;
+    return kitRow("Leading: icon tile, dot, picture (F9); trailing (F10)",compHtml("list",{rows:[{lead:{icon:"tour"},title:L(KIT_LIST.tours),line:L(KIT_LIST.toursLine),trail:{chev:1}},
+        {lead:{dot:1},title:L(KIT_LIST.stories),line:L(KIT_LIST.blocks),trail:{chev:1}},{lead:{pic:IMG.hero},title:L(KIT_LIST.palace),line:L(KIT_LIST.years),trail:{chev:1}},
+        {lead:{icon:"star"},title:L(KIT_LIST.games),trail:{badge:compHtml("badge",{text:L(KIT_LIST.newB)}),chev:1}},
+        {lead:{icon:"sound"},title:L(KIT_LIST.sound),trail:{sw:compHtml("switch",{on:K.sw[0],label:L(KIT_LIST.sound),kit:0})}}]}),"col")+
+      kitRow("Read ticks at the start (F11, default) and indent (F12)",compHtml("list",{rows:[{lead:{dot:1},title:L(KIT_LIST.stories)},{tick:"start",read:true,indent:true,title:L(KIT_LIST.before),trail:{meta:L(KIT_LIST.min4)}},
+        {tick:"start",indent:true,title:L(KIT_LIST.quake),trail:{meta:L(KIT_LIST.min3)}}]}),"col")+
+      kitRow("Read ticks at the end (F11)",compHtml("list",{rows:[{lead:{icon:"book"},tick:"end",read:true,title:L(KIT_LIST.before),trail:{meta:L(KIT_LIST.min4)}},{lead:{icon:"book"},tick:"end",title:L(KIT_LIST.quake),trail:{meta:L(KIT_LIST.min3)}}]}),"col")}});
+
+/* ----- Tile: the compact card (Nearby, the timeline's and Related's cards in P6) ----- */
+componentDef("tile",{name:"Tile",family:"lists",cls:"ts-tile",unity:"TileView (new): card-related cards and card-timeline events (P6)",
+  options:[{key:"surface",label:"Surface",values:["solid","glass"],labels:["Solid","Glass"],def:"solid",help:"Solid: the card's surface. Glass: the app glass, for tiles over the camera."}],
+  props:[["thumb","its picture"],["name","its title"],["line","one line under it"]],
+  // p: {pic, name, line}
+  html:function(p){return'<button type="button" class="'+compCls("tile")+'"><span class="ts-tile__pic" style="background-image:url('+p.pic+')"></span><span class="ts-tile__text"><b>'+esc(p.name)+'</b><small>'+esc(p.line)+'</small></span></button>'},
+  kit:function(){return kitRow("Nearby",compHtml("tile",{pic:IMG.g2,name:L(KIT_LIST.square),line:L(KIT_LIST.away)})+compHtml("tile",{pic:IMG.g3,name:L(KIT_LIST.tower),line:L(KIT_LIST.tower2)}),"col")}});

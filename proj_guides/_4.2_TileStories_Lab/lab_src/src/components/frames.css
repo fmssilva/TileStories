@@ -1,0 +1,29 @@
+/* Playful's 9-slice kit (COMPONENT_MAP decision 6; W's kids_00_kit.css): hand-drawn frames, each flat and raised (_up: the ink shadow
+   baked in, down-right, so the sprite reaches past the part by the outset), light and dark (-d). The sprites are files in
+   assets/playful/ (W's media/KIDS_FRAME_*, decoded). A frame carries the part's fill: the part itself lays no ground and no border colour.
+   Pressed = the flat sprite moved by the outline's width (the part sinks into its shadow). Unity: the same PNGs with -unity-slice-*
+   (the slice numbers below are the sprite's import metadata, in its own px; the widths and the outset are 1 px = 1 pt), the pressed
+   move a translate (unity: sprite). Only the components' own rules (src/components/*.css) use these bundles. */
+.ts-look-playful.ts-mode-light{
+  --k-btn:url("assets/playful/btn.svg");--k-btn-up:url("assets/playful/btn-up.svg");--k-btn2:url("assets/playful/btn2.svg");--k-btn2-up:url("assets/playful/btn2-up.svg");
+  --k-chip:url("assets/playful/chip.svg");--k-chip-up:url("assets/playful/chip-up.svg");--k-chip-on:url("assets/playful/chip-on.svg");--k-chip-on-up:url("assets/playful/chip-on-up.svg");
+  --k-panel:url("assets/playful/panel.svg");--k-panel-up:url("assets/playful/panel-up.svg");--k-panel-b:url("assets/playful/panel-b.svg");--k-panel-b-up:url("assets/playful/panel-b-up.svg");
+  --k-stitch:url("assets/playful/stitch.svg");--k-stitch-up:url("assets/playful/stitch-up.svg");--k-input:url("assets/playful/input.svg");--k-input-up:url("assets/playful/input-up.svg");
+  --k-sheet:url("assets/playful/sheet.svg")}
+.ts-look-playful.ts-mode-dark{
+  --k-btn:url("assets/playful/btn-d.svg");--k-btn-up:url("assets/playful/btn-up-d.svg");--k-btn2:url("assets/playful/btn2-d.svg");--k-btn2-up:url("assets/playful/btn2-up-d.svg");
+  --k-chip:url("assets/playful/chip-d.svg");--k-chip-up:url("assets/playful/chip-up-d.svg");--k-chip-on:url("assets/playful/chip-on-d.svg");--k-chip-on-up:url("assets/playful/chip-on-up-d.svg");
+  --k-panel:url("assets/playful/panel-d.svg");--k-panel-up:url("assets/playful/panel-up-d.svg");--k-panel-b:url("assets/playful/panel-b-d.svg");--k-panel-b-up:url("assets/playful/panel-b-up-d.svg");
+  --k-stitch:url("assets/playful/stitch-d.svg");--k-stitch-up:url("assets/playful/stitch-up-d.svg");--k-input:url("assets/playful/input-d.svg");--k-input-up:url("assets/playful/input-up-d.svg");
+  --k-sheet:url("assets/playful/sheet-d.svg")}
+/* the bundles: source, slices (the sprite's px), widths, outset (the baked shadow), stretch (unity: sprite) */
+.ts-look-playful{
+  --kb-btn:var(--k-btn) 36 fill / 18px / 0 stretch;--kb-btn-up:var(--k-btn-up) 36 40 42 36 fill / 18px 20px 21px 18px / 0 2px 3px 0 stretch;
+  --kb-btn2:var(--k-btn2) 36 fill / 18px / 0 stretch;--kb-btn2-up:var(--k-btn2-up) 36 40 42 36 fill / 18px 20px 21px 18px / 0 2px 3px 0 stretch;
+  --kb-chip:var(--k-chip) 28 fill / 14px / 0 stretch;--kb-chip-up:var(--k-chip-up) 28 32 34 28 fill / 14px 16px 17px 14px / 0 2px 3px 0 stretch;
+  --kb-chip-on:var(--k-chip-on) 28 fill / 14px / 0 stretch;--kb-chip-on-up:var(--k-chip-on-up) 28 32 34 28 fill / 14px 16px 17px 14px / 0 2px 3px 0 stretch;
+  --kb-panel:var(--k-panel) 48 fill / 24px / 0 stretch;--kb-panel-up:var(--k-panel-up) 48 54 56 48 fill / 24px 27px 28px 24px / 0 3px 4px 0 stretch;
+  --kb-panel-b:var(--k-panel-b) 48 fill / 24px / 0 stretch;--kb-panel-b-up:var(--k-panel-b-up) 48 54 56 48 fill / 24px 27px 28px 24px / 0 3px 4px 0 stretch;
+  --kb-stitch:var(--k-stitch) 48 fill / 24px / 0 stretch;--kb-stitch-up:var(--k-stitch-up) 48 54 56 48 fill / 24px 27px 28px 24px / 0 3px 4px 0 stretch;
+  --kb-input:var(--k-input) 32 fill / 16px / 0 stretch;--kb-input-up:var(--k-input-up) 32 36 38 32 fill / 16px 18px 19px 16px / 0 2px 3px 0 stretch;
+  --kb-sheet:var(--k-sheet) 72 72 8 72 / 36px 36px 4px 36px / 0 stretch}

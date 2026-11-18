@@ -1,0 +1,45 @@
+/* Controls (components/controls.js): segmented 40 pt, switch 52 x 32 (D4-D6), slider knob 28 (D7); every value a token. Unity:
+   SegmentedView, a Toggle restyled, AudioScrubber in Components/. */
+
+/* ----- Segmented ----- */
+.ts-seg{box-sizing:border-box;display:flex;gap:var(--ts-space-1);width:100%;height:var(--ts-button-height-s);padding:var(--ts-space-1);border:var(--ts-outline-width) solid var(--ts-outline);
+  border-radius:var(--ts-radius-l);background:var(--ts-surface-2);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair)}
+.ts-seg__item{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:0;padding:0 var(--ts-space-2);border:0;border-radius:var(--ts-chip-radius);
+  background:var(--ts-clear);color:var(--ts-ink-2);font:600 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;
+  transition:background-color var(--ts-duration) var(--ts-ease),color var(--ts-duration) var(--ts-ease)}
+.ts-seg__item .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+/* the chosen one: a raised thumb (W) or the accent with a ✓ (sel-fill); bold either way */
+.ts-seg__item--on{font-weight:700;color:var(--ts-ink);background:var(--ts-surface);box-shadow:0 var(--ts-line-width) 0 var(--ts-elevation-1),0 0 0 var(--ts-line-width) var(--ts-hair)}
+.ts-seg--selected-fill .ts-seg__item--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
+.ts-motion-reduced .ts-seg__item{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
+/* Playful: the track on the input frame */
+.ts-look-playful .ts-seg{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-input-up)}
+
+/* ----- Switch ----- */
+.ts-switch{position:relative;box-sizing:border-box;flex:none;width:var(--ts-switch-width);height:var(--ts-switch-height);padding:0;border:var(--ts-outline-width) solid var(--ts-outline);
+  border-radius:var(--ts-chip-radius);background:var(--ts-line);cursor:pointer;box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard);
+  transition:background-color var(--ts-duration) var(--ts-ease)}
+.ts-switch__knob{position:absolute;top:var(--ts-space-1);left:var(--ts-space-1);display:grid;place-items:center;width:var(--ts-switch-thumb);height:var(--ts-switch-thumb);
+  border-radius:var(--ts-radius-round);background:var(--ts-surface);color:var(--ts-accent-text);transition:translate var(--ts-duration) var(--ts-ease-emphasis)}
+.ts-switch__knob .ts-icon{width:var(--ts-space-4);height:var(--ts-space-4)}
+.ts-switch--on{background:var(--ts-accent)}
+/* the knob's travel: the track less the knob and its two insets (Unity: the Toggle's view computes it from the three tokens) */
+.ts-switch--on .ts-switch__knob{translate:calc(var(--ts-switch-width) - var(--ts-switch-thumb) - 2 * var(--ts-space-1) - 2 * var(--ts-outline-width)) 0}
+.ts-switch:disabled{opacity:.45;cursor:default}
+.ts-motion-reduced .ts-switch,.ts-motion-reduced .ts-switch__knob{transition:background-color var(--ts-duration-fade) linear}
+
+/* ----- Slider ----- */
+.ts-slider{display:flex;flex-direction:column;gap:var(--ts-space-1);width:100%;color:var(--ts-ink)}
+.ts-slider__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--ts-space-3);font:600 var(--ts-size-body)/1.2 var(--ts-font-body)}
+.ts-slider__value{font-weight:700;color:var(--ts-accent-text)}
+.ts-slider--value-hidden .ts-slider__value{display:none}
+.ts-slider__track{position:relative;height:var(--ts-touch-target);cursor:pointer;touch-action:none}
+.ts-slider__track::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--ts-progress-height);translate:0 -50%;border-radius:var(--ts-radius-s);
+  background:var(--ts-surface-2);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-line)}
+.ts-slider__fill{position:absolute;left:0;top:50%;height:var(--ts-progress-height);translate:0 -50%;border-radius:var(--ts-radius-s);background:var(--ts-accent)}
+.ts-slider__thumb{position:absolute;top:50%;box-sizing:border-box;width:var(--ts-slider-thumb);height:var(--ts-slider-thumb);translate:-50% -50%;border-radius:var(--ts-radius-round);
+  border:var(--ts-outline-width) solid var(--ts-outline);background:var(--ts-surface);box-shadow:0 0 0 var(--ts-line-width) var(--ts-line),var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+/* the marks (F8): the answer's pin on the track and the ends' words under it */
+.ts-slider__pin{position:absolute;top:var(--ts-space-2);bottom:var(--ts-space-2);width:var(--ts-chosen-border);translate:-50% 0;background:var(--ts-correct)}
+.ts-slider__pin em{position:absolute;bottom:100%;left:50%;translate:-50% 0;font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);font-style:normal;color:var(--ts-correct)}
+.ts-slider__ends{display:flex;justify-content:space-between;font:400 var(--ts-size-caption)/1 var(--ts-font-body);color:var(--ts-ink-2)}

@@ -213,6 +213,8 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // merge P2.3a: 1 · The mascot › Voice and guide gathers the voice's rows and the music (Offered to visitors new, the link row Voice and
   // speed gone); Visitor can choose the music moved to App › Settings (Music); the Music foldout (s7voice) taken apart into Voice and guide
   BEFORE.rows = BEFORE.rows.filter(r => r !== 'Visitor can choose the music|D.app.settings.guide.music' && r !== 'Voice and speed|').concat(['Offered to visitors|']); BEFORE.fos = BEFORE.fos.filter(f => f !== 's7voice');
+  // merge P2.3a: Voice and guide's Sources row (the voice's order of sources) gave way to Speeds (one list of speeds, call 12)
+  BEFORE.rows = BEFORE.rows.map(r => r === 'Sources|D.guide.voice' ? 'Speeds|D.guide.voice.speeds' : r);
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');

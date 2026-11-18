@@ -1,0 +1,49 @@
+/* Controls (merge P3.2; COMPONENT_MAP §2.1 rows 5-7; W's dsSeg, dsSwitch, .ds-range). A group of exclusive choices is a segmented
+   control (W: the pills-as-radio of B's Settings go); an On / Off of the visitor's is a switch (52 x 32, call 15 D4-D6); the slider's
+   knob is 28 (D7) and it may carry marks (F8: its ends' words and the answer's pin, for Guess the year). Unity: Components/SegmentedView
+   (new; guess: ToggleButtonGroup restyled), a Toggle restyled as the switch, AudioScrubber lifted into Components/ as the slider. */
+var KIT_CTL={then:T("Then","Antes"),both:T("Both","Ambos"),now:T("Now","Agora"),light:T("Light","Claro"),dark:T("Dark","Escuro"),phone:T("Phone","Telemóvel"),
+  sound:T("Sound on the wall","Som na parede"),tips:T("Tips from Azu","Dicas do Azu"),guess:T("Your guess","O seu palpite"),answer:T("1755","1755"),from:T("1500","1500"),to:T("1900","1900")};
+
+/* ----- Segmented: 2-5 segments, 40 pt high ----- */
+componentDef("segmented",{name:"Segmented",family:"controls",cls:"ts-seg",unity:"SegmentedView (new; guess: Unity 6's ToggleButtonGroup restyled): card-settings__choice and ViewModeControl folded in",
+  options:[{key:"selected",label:"Selected",values:["thumb","fill"],labels:["Raised thumb","Accent fill"],def:"thumb",varies:["theme"],
+    help:"How the chosen segment shows it. Raised thumb: a lifted surface under bold words (W). Accent fill: the accent with a ✓. A look may pick its own (Playful: Accent fill)."}],
+  props:[["segments","2-5, each its words"],["chosen","the one picked"],["width","full in a row"]],
+  // p: {items:[words], cur, kit}
+  html:function(p){var fill=compOpt("segmented","selected")==="fill";
+    return'<div class="'+compCls("segmented")+'" role="radiogroup">'+p.items.map(function(w,i){var on=i===p.cur;
+      return'<button type="button" role="radio" aria-checked="'+on+'" class="ts-seg__item'+(on?" ts-seg__item--on":"")+'"'+(p.kit?' data-kit="segmented:'+i+'"':"")+'>'+(on&&fill?uiIcon("check"):"")+'<span>'+esc(w)+'</span></button>'}).join("")+'</div>'},
+  kit:function(){return kitRow("One of a few · tap",compHtml("segmented",{items:[L(KIT_CTL.then),L(KIT_CTL.both),L(KIT_CTL.now)],cur:ui.kit.seg,kit:1}),"col")+
+    kitRow("Two",compHtml("segmented",{items:[L(KIT_CTL.light),L(KIT_CTL.dark)],cur:0}),"col")},
+  act:function(arg){ui.kit.seg=+arg;return["segmented"]}});
+
+/* ----- Switch: 52 x 32, a 24 knob; the whole row is its target ----- */
+componentDef("switch",{name:"Switch",family:"controls",cls:"ts-switch",unity:"a Toggle restyled (track and knob); card-feedback__vote--on folded in",
+  options:[{key:"mark",label:"✓ on the knob",values:["off","on"],labels:["Off","On"],def:"off",help:"A ✓ on the knob while the switch is on: the state told by a shape as well as the knob's side and the accent."}],
+  props:[["on","its state"],["disabled","not now"]],
+  // p: {on, disabled, label (its words, for the screen reader), kit}
+  html:function(p){return'<button type="button" role="switch" aria-checked="'+!!p.on+'" aria-label="'+esc(p.label||"")+'" class="'+compCls("switch",[p.on?"on":""])+'"'+(p.disabled?" disabled":"")+(p.kit?' data-kit="switch:'+p.kit+'"':"")+'>'+
+    '<i class="ts-switch__knob">'+(p.on&&compOpt("switch","mark")==="on"?uiIcon("check"):"")+'</i></button>'},
+  kit:function(){var K=ui.kit;return kitRow("Tap them",kitState(compHtml("switch",{on:K.sw[0],label:L(KIT_CTL.sound),kit:0}),"On")+kitState(compHtml("switch",{on:K.sw[1],label:L(KIT_CTL.tips),kit:1}),"Off")+
+    kitState(compHtml("switch",{on:true,disabled:true}),"Disabled"))},
+  act:function(arg){ui.kit.sw[+arg]=!ui.kit.sw[+arg];return["switch","list"]}});
+
+/* ----- Slider: a track, its fill and a 28 knob; marks (F8) ----- */
+componentDef("slider",{name:"Slider",family:"controls",cls:"ts-slider",unity:"AudioScrubber lifted into Components/ (the marks: the end words and the pin as children of the track)",
+  options:[{key:"value",label:"Its value",values:["shown","hidden"],labels:["Shown","Hidden"],def:"shown",help:"The value in words above the track's end, as it moves."}],
+  props:[["value","0-1"],["marks","the ends' words and a pin (F8)"],["words","what it sets (its label)"]],
+  // p: {v 0-1, label, marks:{from, to, pin 0-1, pinLabel}, valueText, kit}
+  html:function(p){var pc=Math.round(p.v*100)+"%",m=p.marks;
+    return'<div class="'+compCls("slider",[m?"marks":""])+'">'+'<div class="ts-slider__head"><span>'+esc(p.label||"")+'</span><b class="ts-slider__value">'+esc(p.valueText||pc)+'</b></div>'+
+      '<div class="ts-slider__track" role="slider" tabindex="0" aria-label="'+esc(p.label||"")+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(p.v*100)+'"'+(p.kit?' data-kitdrag="'+p.kit+'"':"")+'>'+
+        '<i class="ts-slider__fill" style="width:'+pc+'"></i>'+(m?'<i class="ts-slider__pin" style="left:'+Math.round(m.pin*100)+'%"><em>'+esc(m.pinLabel)+'</em></i>':"")+'<i class="ts-slider__thumb" style="left:'+pc+'"></i></div>'+
+      (m?'<div class="ts-slider__ends"><span>'+esc(m.from)+'</span><span>'+esc(m.to)+'</span></div>':"")+'</div>'},
+  kit:function(){var v=ui.kit.slide,year=Math.round(1500+v*400);
+    return kitRow("Drag it",compHtml("slider",{v:v,label:L(KIT_CTL.then)+" ⇄ "+L(KIT_CTL.now),kit:"a"}),"col")+
+      kitRow("With marks (F8)",compHtml("slider",{v:v,label:L(KIT_CTL.guess),valueText:String(year),marks:{from:L(KIT_CTL.from),to:L(KIT_CTL.to),pin:0.64,pinLabel:L(KIT_CTL.answer)}}),"col")}});
+/* the kit's slider follows the pointer (Unity: AudioScrubber's PointerMove); one value for both */
+ph.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.closest("[data-kitdrag]");if(!t||!scr.contains(t))return;e.preventDefault();
+  var r=t.getBoundingClientRect(),put=function(x){ui.kit.slide=Math.max(0,Math.min(1,(x-r.left)/r.width));kitRedraw("slider")};put(e.clientX);
+  var mv=function(ev){put(ev.clientX)},up=function(){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up)};
+  document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)});

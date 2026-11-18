@@ -84,6 +84,7 @@ function edApp(){var h=note("The app's look: the theme Unity holds (Theme.defaul
     appAccentRow()+appKnobRow("look","Look"),1);
   h+=fo("ap:depth",'<span class="acct">Depth and motion</span> <span class="sub">· corners, spacing, glass, motion</span>',["new","NEW"],
     appKnobRow("roundness","Roundness")+appKnobRow("density","Density")+appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appMotionRows(),1);
+  h+=fo("ap:comp",'<span class="acct">Components</span> <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
   h+=fo("ap:set",'<span class="acct">Settings</span> <span class="sub">· what the visitor may change: the language, the guide\'s voice, speed, captions, music, the mascot</span>',["new","NEW"],appSettingsRows,1);
   h+=fo("ap:adds",'<span class="acct">Additions for the ThemeAsset</span> <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
   h+=fo("ap:free",'<span class="acct">Free colours</span> <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
@@ -101,6 +102,25 @@ function appAdditions(){var L=themeAdditions(),n=function(s){return L.filter(fun
     '<table class="tbl tsadds"><thead><tr><th>Name</th><th>Light</th><th>Dark</th><th>State</th></tr></thead><tbody>'+
     L.map(function(x){var s=APP_ADD_STATE[x.state];return'<tr data-tsadd="'+esc(x.name)+'" data-tsstate="'+x.state+'"><td><code>'+esc(x.name)+'</code>'+(x.note?'<br><small>'+esc(x.note)+'</small>':"")+'</td><td>'+appAddVal(x.light)+'</td><td>'+(x.dark&&x.dark!==x.light?appAddVal(x.dark):x.kind==="token"?"same":"")+'</td><td>'+
       (x.state==="awaiting"?badge("new",s[0]):badge("",s[0]))+help(s[1])+'</td></tr>'}).join("")+'</tbody></table>'}
+
+/* ----- Components (App › Design system, EDITOR_INDEX 1.2; components/registry.js): every shared UI part, one foldout each, in the kit
+   page's order: a row per option the author picks once for the app (one Undo step; an option that varies by theme names the look's own
+   pick), then what each use may set (its declared properties, EDITOR_INDEX §1.4) and its Unity home. Each row's demo opens the kit
+   page at its part ----- */
+// One component's rows
+function appCompRows(id){var sp=COMPONENTS[id],look=themeOption("look",profileNow().look);
+  return(sp.options||[]).map(function(op){var path="D.app.components."+id+"."+op.key,pk=compLookPick(id,op.key),
+      ctrl=op.values.length>4?psel(path,op.values.map(function(v,i){return[v,op.labels[i]]})):pseg(path,op.values,op.labels);
+    if(pk!==undefined)ctrl+=note('The '+esc(APP_OPT_LABEL[look.option]||look.option)+' look picks '+esc(op.labels[op.values.indexOf(pk)]||pk)+': this row applies with Premium.');
+    return row(op.label,ctrl,op.help+((op.varies||[]).indexOf("theme")>=0?" Varies by theme (EDITOR_INDEX §1.4): a look's own pick wins over this one.":""))}).join("")+
+    rowRo("Each use sets",sp.props.map(function(p){return p[0]+": "+p[1]}).join(" · "),"The declared properties: what a screen, a block or the guide sets on its own use of the part (EDITOR_INDEX §1.4: declared properties only). Every other value is the component's, read from the theme.")+
+    rowRo("Unity",sp.unity,"Its home in Unity: Runtime/UI/Components/ (the rule UiRenderTargetGuardTests: a component never names its host).")}
+// The foldout: one sub-foldout per component
+function appComponents(){return note("The app's UI kit: W's App design on the theme's tokens, with B's good options merged in and the approved options of the component gate (merge plan call 17). Each option is picked once for the app; each use sets only its declared properties. A row's ▸ opens the kit page (Lab only) at the part.")+
+  COMP_ORDER.map(function(id){return fo("ap:c:"+id,esc(COMPONENTS[id].name)+' <span class="sub">· '+esc(kitOptLine(id))+'</span>',null,appCompRows(id),2)}).join("")}
+/* opening a component's foldout shows its part on the kit page (editor/focus.js) */
+COMP_ORDER.forEach(function(id){FOCUS["ap:c:"+id]=["kit",'.ts-kit__comp[data-comp="'+id+'"]',"full"]});
+rowDemos(function(key){var m=/^D\.app\.components\.(\w+)\./.exec(key);if(m&&COMPONENTS[m[1]]){var s='.ts-kit__comp[data-comp="'+m[1]+'"]';return{view:"kit",wait:0,scroll:s,ring:s}}});
 
 /* ----- Under Reduce Motion (services/motion.js, merge plan call 13): what a transition does for a visitor with Reduce Motion (the
    visitor's, the phone's, or the level Reduced). Fades: a 0.2 s dissolve (the default: Apple's guidance swaps slides and zooms for

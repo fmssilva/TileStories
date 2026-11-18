@@ -1,0 +1,45 @@
+/* Buttons (merge P3.2; COMPONENT_MAP §2.1 rows 1-2; W's dsBtn / dsIBtn, js/32_design.js:61-63). Unity: Components/ButtonView (new; the
+   card's one shared .card-pill folded in) and Components/IconButtonView (new; the card's discs and the blocks' Play). Every value is a
+   token (components/buttons.css); Playful draws them on its 9-slice frames (components/frames.css). */
+var KIT_BTN={open:T("Open the story","Abrir a história"),save:T("Save","Guardar"),map:T("Map","Mapa"),seeAll:T("See all","Ver tudo"),skip:T("Skip","Saltar"),
+  small:T("Small","Pequeno"),regular:T("Regular","Normal"),large:T("Large","Grande"),wall:T("Put it on the wall","Pôr na parede"),add:T("Add to my album","Juntar ao meu álbum"),
+  added:T("Added","Juntado"),start:T("Start the guide · 3 min","Começar o guia · 3 min"),card:T("Card","Ficha"),here3d:T("3D here","3D aqui"),then:T("Then & now","Antes e agora"),
+  play:T("Play","Ouvir"),close:T("Close","Fechar"),back:T("Back","Voltar"),fav:T("Favourite","Favorito")};
+
+/* ----- Button: one per kind of action; main is the one accent fill of a view (rule D5) ----- */
+componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"ButtonView (new): a Button + ts-btn--<kind>--<size>; .card-pill folded in",
+  options:[{key:"shape",label:"Shape",values:["pill","rounded"],labels:["Pill","Rounded"],def:"pill",
+    help:"The corners of every button. Pill: half the height (Unity's --ts-pill-radius 24). Rounded: the theme's medium radius, which follows the wall's Roundness. Playful draws its own frame either way."}],
+  props:[["kind","main / tonal / glass / outline / text / soft text"],["size","S 40 / M 48 / L 56"],["icon","an icon before the words"],["width","fit its words / full (F1)"],
+    ["state","pressed / disabled / focus / done (F2: the tonal ground, an accent ✓, the done words)"],["surface","over-media: on a picture (F29), chosen by the host"]],
+  // p: {label, kind, size, icon, width, state, over, kit}
+  html:function(p){var st=p.state||"",kind=st==="done"?"done":p.kind||"main";
+    return'<button type="button" class="'+compCls("button",[kind,p.size&&p.size!=="m"?p.size:"",p.width==="full"?"full":"",st&&st!=="done"?st:"",p.over?"over-media":""])+'"'+(st==="disabled"?" disabled":"")+(p.kit?' data-kit="button:'+p.kit+'"':"")+'>'+
+      (st==="done"?'<span class="ts-btn__mark">'+uiIcon("check")+'</span>':p.icon?uiIcon(p.icon):"")+'<span>'+esc(p.label)+'</span></button>'},
+  kit:function(){var b=function(p){return compHtml("button",p)},o=L(KIT_BTN.open);
+    return kitRow("Main · one per view",kitState(b({label:o}),"Normal")+kitState(b({label:o,state:"pressed"}),"Pressed")+kitState(b({label:o,state:"disabled"}),"Disabled")+kitState(b({label:o,state:"focus"}),"Focused"))+
+      kitRow("Tonal, glass, outline · the others",kitState(b({label:L(KIT_BTN.save),kind:"tonal",icon:"heart"}),"Tonal")+kitState(b({label:L(KIT_BTN.map),kind:"glass",icon:"map"}),"Glass")+kitState(b({label:L(KIT_BTN.map),kind:"outline"}),"Outline"))+
+      kitRow("Text",kitState(b({label:L(KIT_BTN.seeAll),kind:"text"}),"Text")+kitState(b({label:L(KIT_BTN.skip),kind:"soft"}),"Soft"))+
+      kitRow("Sizes",kitState(b({label:L(KIT_BTN.small),size:"s"}),"S 40")+kitState(b({label:L(KIT_BTN.regular)}),"M 48")+kitState(b({label:L(KIT_BTN.large),size:"l"}),"L 56"))+
+      kitRow("Width full (F1)",b({label:L(KIT_BTN.wall),width:"full"}),"col")+
+      kitRow("Done (F2): tap it",b({label:L(ui.kit.done?KIT_BTN.added:KIT_BTN.add),kind:"tonal",icon:"add",state:ui.kit.done?"done":"",kit:"done"}))+
+      kitRow("Over a picture (F29)",'<div class="ts-kit__pic" style="background-image:url('+IMG.hero+')">'+b({label:L(KIT_BTN.start),size:"l",over:true,icon:"play"})+'</div>')},
+  act:function(arg){var a=firstAnswer("kit.button",arg);if(a)return a;if(arg==="done")ui.kit.done=!ui.kit.done;return["button"]}});
+
+/* ----- Icon button: a disc in a 48 pt target; S 36 (the card's --ts-chrome-disc), M 44, L 52 (call 15 D1-D3) ----- */
+componentDef("iconButton",{name:"Icon button",family:"buttons",cls:"ts-ibtn",unity:"IconButtonView (new): the card's discs (close, settings, menu), the page bar's back, the blocks' Play",
+  options:[{key:"shape",label:"Shape",values:["circle","rounded"],labels:["Circle","Rounded square"],def:"circle",help:"The disc of every icon button. Rounded square: the theme's medium radius."},
+    {key:"surface",label:"Surface",values:["glass","solid"],labels:["Glass","Solid"],def:"glass",varies:["theme"],
+     help:"Glass: the app glass over the camera (blurred, or a dense tint with Glass Solid). Solid: the action button's opaque ground. A look may pick its own (Playful: Solid)."}],
+  props:[["size","S 36 / M 44 / L 52, always in a 48 pt target"],["kind","plain / main (F4: the one Play in view, the accent)"],["state","pressed / selected (✓) / disabled / more (+N)"],
+    ["label","words under it"],["surface","over-media: on a picture (F3), chosen by the host"]],
+  // p: {icon, label (under it), aria, size, kind, state, more, over, kit}
+  html:function(p){var st=p.state||"";
+    return'<button type="button" class="'+compCls("iconButton",[p.size&&p.size!=="m"?p.size:"",p.kind==="main"?"main":"",st,p.over?"over-media":""])+'" aria-label="'+esc(p.aria||p.label||p.icon)+'"'+(st==="selected"?' aria-pressed="true"':"")+(st==="disabled"?" disabled":"")+(p.kit?' data-kit="iconButton:'+p.kit+'"':"")+'>'+
+      '<span class="ts-ibtn__disc">'+(p.more?'<b>'+esc(p.more)+'</b>':uiIcon(p.icon))+(st==="selected"?'<i class="ts-ibtn__mark">'+uiIcon("check")+'</i>':"")+'</span>'+(p.label?'<span class="ts-ibtn__label">'+esc(p.label)+'</span>':"")+'</button>'},
+  kit:function(){var b=function(p){return compHtml("iconButton",p)};
+    return kitRow("Actions · with their words",b({icon:"book",label:L(KIT_BTN.card)})+b({icon:"spark",label:L(KIT_BTN.here3d)})+b({icon:"tour",label:L(KIT_BTN.then)})+b({more:"+2",label:"+2"}))+
+      kitRow("States",kitState(b({icon:"book"}),"Normal")+kitState(b({icon:"book",state:"pressed"}),"Pressed")+kitState(b({icon:"heart",state:ui.kit.fav?"selected":"",kit:"fav",aria:L(KIT_BTN.fav)}),"Selected: tap")+kitState(b({icon:"play",state:"disabled"}),"Disabled"))+
+      kitRow("Sizes and the main kind (F4)",kitState(b({icon:"close",size:"s",aria:L(KIT_BTN.close)}),"S 36")+kitState(b({icon:"back",aria:L(KIT_BTN.back)}),"M 44")+kitState(b({icon:"sound",size:"l"}),"L 52")+kitState(b({icon:"play",size:"l",kind:"main",aria:L(KIT_BTN.play)}),"Main"))+
+      kitRow("Over a picture (F3)",'<div class="ts-kit__pic" style="background-image:url('+IMG.g2+')">'+b({icon:"close",size:"s",over:true,aria:L(KIT_BTN.close)})+b({icon:"more",size:"s",over:true})+'</div>')},
+  act:function(arg){var a=firstAnswer("kit.iconButton",arg);if(a)return a;if(arg==="fav")ui.kit.fav=!ui.kit.fav;return["iconButton"]}});
