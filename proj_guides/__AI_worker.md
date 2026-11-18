@@ -19,95 +19,128 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5a (the Editor's tree), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5a2 (the Editor as an outline), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
-- Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md`, `THEME_MAP.md` and `COMPONENT_MAP.md` in full.
-- **This round's spec:** `lab_src/EDITOR_MIGRATION_MAP.md`, read ALL of it. Your round is its §5.1 (P3.5a · The tree and the moves), built from §1 (the migration table, every row), §1.9 (the retired words), §2 (the registry), §4.1 and §4.4 (the tests), and §6's answers.
-- **The index:** `lab_src/EDITOR_INDEX.md` v2.2.2, read ALL of it. It is the vocabulary and the tree: the eight tabs, their nodes, "0 · Editor tools" outside the tabs, and the ownership rule (§1).
-- P3.2 is done (`e48803c`): `src/components/` exists, and its Editor rows sit in App › Design system › Components (node 1.2). Keep them there; the plan places their foldout.
+**A short round.** P3.5a (`5a9e438`) drew the eight tabs from one registry (`editor/tree.js`, `editor/plan.js`). This round changes
+how they open and what they show at first sight. The developer must understand each tab in 2 seconds.
 
-**Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5:
-- **call 19 (the Editor's organisation):** each thing lives at its lowest owner, with no duplication; words are edited where they are used; a moved row that another node also needs becomes a reference row ("Edit in … ›"), never a copy.
-- **call 20 (the scope bar):** NOT this round. The profile bar stays as it is until P3.5b. Do not add `{all, by}` values, marks or toasts.
-- **call 21, accepted (the map's §6):**
-  - Order: P3.2 → **P3.5a** → P3.3 → P3.4 → P3.5b. So P3.3 and P3.4 will add their rows straight into your nodes: make placing a new row on a node simple and documented.
-  - **Q4:** rename the tab ids to the index's (`"marker"` → `"places"`, and the rest per §2.2's `ED_TABS`) in one mechanical pass, with the tests. Keep the foldout ids (`s5bar`, `gd:*`, `ap:*`).
-  - **Q6:** split `D.wall.theme` into `D.app.theme` (the app default, node 1.2: today's values) and `D.wall.theme` (node 3.1, the wall's declared override, `{}` at first), resolved app → wall slot by slot. Every reader goes through one resolver; no reader keeps the old path.
-  - **Q7:** rows that move before their data keep their data paths; note each in `STATE_MAP.md`.
-  - **Q13:** draw every index node; empty ones are `planned()` foldouts naming the round that fills them.
-  - **Q5:** small cross-tab parts are drawn alone (`edPart`); the Library tab is measured (one draw under 300 ms, or its parts become `edPart` too).
-  - Q2, Q3, Q8, Q11, Q12 are P3.5b's. Leave them.
+**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
+- **The two maps, read in full before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
+  - the structure: `PROTOTYPE_STRUCTURE.md` and the Lab's folders;
+  - the Editor index: `lab_src/EDITOR_INDEX.md` **v2.3**. This round's spec is its §0.1 (the outline), §0.2 (each tab's first line), §4.3
+    (Places as lists) and the glossary row "Marker Config".
+- **Also read:** `README.md`, `STATE_MAP.md`, and `EDITOR_MIGRATION_MAP.md` §2 (the registry) and §8 (how P3.5a was built).
+- **Your plan names, for each new or moved piece,** its folder and its index node. If something does not fit the index, write the
+  proposed index change, with why, in the plan and the final report. Do not edit `EDITOR_INDEX.md` yourself: the Architect owns it.
+
+**Plan call that applies:** `_4.2_Lab_Merge_Plan.md` §5, **call 23** (read its six bullets).
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0.
 - No git writes, including no `git stash`: the Architect reviews and commits.
 
-Domain spec, read ALL lines: `_4.2_Lab_Merge_Plan.md` (§1-3, §5), then the "P3.5a" row of its table.
-
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
-- `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases. An old home is removed in the same round its row moves.
+- `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases. The POI picker is removed in the same round the list replaces it.
 - `.clinerules/30-ui-content.md`.
 
-WORKER MODEL: Opus + effort High. Shared ground: every Editor tab, the shell, the kit, the self-test walks, and every module that joins an Editor row.
+WORKER MODEL: Opus + effort High. Shared ground: every Editor tab's opening state, the shell, `tree.js`, `plan.js`, the self-test walks.
 
-SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-- re-check §1's table against today's code, now that P3.2 has landed (line numbers moved);
-- list every test file that names a tab id, a renamed label or a moved foldout, before the mechanical pass.
+SUBAGENTS: read-only audits only (Sonnet). A useful one: list every test file that opens a tab and expects a foldout open or closed, or
+picks a POI with today's picker, before you change either.
+
+WHAT (acceptance), the plan's P3.5a2 row and index §0.1-§0.2:
+1. **Each tab opens as an outline** (§0.1). At first open, under the tab's first line:
+   - its level-1 nodes are open;
+   - each level-2 part is one collapsed line: name, short sub, and a count where it lists things ("12 POIs", "7 parts");
+   - nothing deeper is open.
+
+   Details:
+   - A level-1 node that holds only rows, with no level-2 parts, stays one collapsed line with its count. That way the first sight never
+     shows fields.
+   - The Editor remembers, per tab, what the developer opened (in `ui`, never saved with the wall).
+   - Open to level, Find and Collapse all stay. Collapse all returns the tab to its outline.
+2. **Places shows three lists** (§4.3): **The wall**, **Zones** and **POIs**, as three headings.
+   - At first open the headings are open and their items are collapsed. A POI opens on its sections 3.3.1-3.3.10, also collapsed.
+   - Opening a POI makes it the phone's current POI, as the picker did.
+   - **The list replaces the POI picker.** Remove the picker and its code, with no alias.
+   - **The POIs list holds the order.** Each row has Move earlier / Move later (the glossary's words), as one Undo step. The phone's "N."
+     numbering follows the new order.
+   - The Lab has no zone data yet, so Zones shows the heading with its TODO lines (point 3).
+   - Experiences and the Library use the same outline: their lists appear where the Lab has the data, and TODO lines appear where it
+     does not.
+3. **The final tree, with its placeholders** (§0.1):
+   - Every node of index §4 is drawn in its place. Check that `tree.js` has every node of the §4 tables.
+   - A **planned node** stays dimmed with its round ("PLANNED · P5.3"). When opened, it lists its parts as TODO lines.
+   - A **partly built node** shows its built parts, then one **TODO** line for each part of its index "Owns" cell that is not built yet.
+     Each TODO line names the round that builds it: the plan's table (P3.3, P3.4, P3.5b, P4, P5.x, P6) or "Unity".
+   - Keep the TODO lines as data on the node in `tree.js`, never as text written in a module.
+   - The final report lists every TODO line whose round you inferred, not read, so the Architect can check it.
+   - Never group planned nodes into one "Later" line.
+4. **Each tab's first line** is §0.2's text, word for word (Editor words: one language). Where a tab already has an intro paragraph:
+   - keep what §0.2 does not say as that line's (i) help;
+   - drop what it repeats;
+   - say in the report which you did.
+5. **Global Scene → Marker Config.**
+   - Rename the tab's label and every Editor word, test and doc of the Lab that names the tab.
+   - The tab id stays `global` (the glossary).
+   - "Global Scene" joins the structure test's retired words for the Editor's labels. W's and Unity's own names in the docs stay as
+     they are.
+6. **DC37:** in 7.5 Ask the mascot, Ask about the view shows What's in view's state as a reference row ("Edit in Guide › 7.4 ›"),
+   never its own switch (index 7.5). Update test8s, test9e and test9g, and remove test10x's allowed duplicate.
+7. **The Experiences tab button looks dim** next to the others in the tab bar (the Architect's capture: `C:/Users/franc/AppData/Local/Temp/claude/40339de5183b80ad/2bab6f8c-33fb-4cd2-9e78-7d5d95377279/scratchpad/p35a_final/exp_L1_premium_light.png`). Find out why and fix it if it is a bug. If it is meant (a planned look), make it read as a tab that works.
+
+LOOK:
+- Capture each of the eight tabs at first open, with the phone beside it, in Premium light and Playful dark.
+- Capture Places with one POI open, and the POIs list after a Move later.
+- Judge each capture as a designer: can a newcomer say what the tab holds in 2 seconds? Are the TODO lines quiet, never louder than built
+  rows? Do counts sit right-aligned on one line?
+- Count the clicks of the three P3.5a tasks, plus "open the Ribeira Palace's card blocks". None may get longer than in P3.5a.
+
+TESTS (real input, each with `MUTATE=1`), in test10x or a new test10y:
+- **[outline]:** for each tab, a real click on the tab button shows its level-1 nodes open, every level-2 part collapsed, nothing deeper
+  open, and the first line present. MUTATE opens one level-2 part by default, and the check must go red.
+- **[todo]:** every planned node, and every partly built node with unbuilt parts, has its TODO lines, each with a round. MUTATE drops one,
+  and the check must go red.
+- **[places]:** the three headings are there; opening a POI selects it on the phone; Move later moves it in the list and in the phone's
+  numbering, and Undo restores it. MUTATE breaks the order write, and the check must go red.
+- **[name]:** no Editor label says "Global Scene".
 
 TEST PLAN:
 - **The machine is yours alone:** no FULL run this round.
-- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words). If your rename touches one of their lines, fix that line and say so.
-- **Shared ground, so the round closes on CORE:**
-  - first the self-test over every walk, with `bad=0`, and the per-tab baselines written again once (§4.4);
-  - then `node run_tests.js --core`;
-  - the new structure test joins the core set.
-- **Also rerun alone** every test file you edited mechanically that is not in the core set (one at a time, 10 minutes each). A timing check that fails once is rerun alone before it is called red.
+- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words).
+- **Shared ground** (every tab's opening state), so the round closes on:
+  1. the self-test over every walk, with `bad=0` (update its baselines once if the outline changes what it walks, and say so);
+  2. `node run_tests.js --core`;
+  3. every test file you edited that is not in the core set, rerun alone, one at a time.
 
-WHAT (acceptance), the plan's P3.5a row and the map's §5.1:
-1. **One registry** (`editor/tree.js`: `ED_TABS`, `ED_NODES`, `ED_PLAN`) and one engine (`editor/plan.js`, generalised from the Guide tab's `GUIDE_PLAN` / `gtBody`). The eight tabs come from it, in the index's order: App · Global Scene · Places · Detail Card · Library · Experiences · Guide · Languages & Terms. The three buttons in `page.html` and the self-running tab inserts go.
-2. **Every Editor row sits on one index node.** The engine writes each node's number and title; no module writes a section number. A part the plan does not place shows in "Not placed yet" with a console warning, and the structure test fails on it.
-3. **The moves of §1**, each as the table says (stays, moves, renames, reference row, planned). Rows place by key (`rowKey`), by label only when they have none.
-4. **The retired words** of §1.9 are gone from every label, title, note and help text of the eight tabs (the allow list as §4.1 says).
-5. **`D.app.theme` / `D.wall.theme`** split, with one resolver and every reader moved (Q6).
-6. **"0 · Editor tools"** (§1.1): Undo, Save, the steps bar, Open to level, Find, the accordion bar, the preview bar's "Follow my edits", on every tab where the map says.
-
-LOOK:
-- Capture each of the eight tabs at "Open to level" 1 and at full depth, with the phone beside it in Premium light and Playful dark.
-- Judge as a designer against the organisation mock (`design_review/media_org/media_org_mock.html` v4, its Editor tabs): the tree reads as the index, the planned nodes are quiet, reference rows are clearly links, not fields.
-- Count the clicks of three common tasks before and after (open a wall's card style; change a component option; find the tour's end words). None may get longer; say which got shorter.
-
-TESTS (real input, each with `MUTATE=1`):
-- the structure test (§4.1): every row on a node of the tab drawn, the drawn order equals `ED_PLAN`, the index parity with `EDITOR_INDEX.md`, no retired word; MUTATE drops a part from `ED_PLAN` and renames one node title;
-- the static check (`check_structure.js`) at 0, wired into `build.py`;
-- the D23 split: an override set on the wall wins slot by slot, and clearing it falls back to the app default, by real clicks in App and Places;
-- the self-test baselines (§4.4).
+  A timing check that fails once is rerun alone before it is called red. Check the power state first: the PC must be on mains.
 
 DOCS:
-- PROTOTYPE_STRUCTURE (the registry and its rule: how a new row is placed on a node, for P3.3 and P3.4);
-- README (the baselines);
-- STATE_MAP (`ui.tab`'s ids, `D.app.theme`, every Editor home that moved before its data);
-- EDITOR_INDEX (§5.1 marked done, the Lab's node ids);
-- EDITOR_MIGRATION_MAP (what was built differently from the map, and why);
+- PROTOTYPE_STRUCTURE (the outline's rule in `plan.js`; TODO lines on `tree.js` nodes; how a round removes a TODO line when it builds the
+  part);
+- STATE_MAP (`ui`'s remembered opens; the POI order's data path);
+- EDITOR_MIGRATION_MAP §8 (what differs);
+- README if the baselines change;
 - the plan tracker.
 
 OUT OF SCOPE:
-- the scope bar, `core/scope.js`, the review views, the profile values (P3.5b);
-- the card's chrome and the dock on the registry (P3.3, P3.4);
-- moving data to new paths (Q7: rows only);
-- W's screens (P4).
+- the scope bar and profile values (P3.5b);
+- the card's chrome and the dock (P3.3, P3.4);
+- zone data and any new data path beyond the POI order;
+- Unity.
 
-Stop when CORE is green, the reruns are green, the structure test and its mutations pass, the captures are judged and the docs are updated.
+Stop when the outline tests and their mutations pass, the self-test is `bad=0`, CORE and the reruns are green, the captures are judged
+and the docs are updated.
 
 Final report:
 - STEP 1's plan (short) and the learning summaries;
 - changes by area;
 - test counts;
 - capture paths with verdicts, and the click counts;
-- every visible difference, with its reason;
-- every place the build differs from the map, and why;
+- the inferred TODO rounds;
+- any proposed index change;
 - anything open;
 - one commit message.
 
