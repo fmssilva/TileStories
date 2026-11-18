@@ -19,39 +19,40 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.3b1 (the global styles and the blocks), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.3b2 (the card's states, cues and panels), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.3b runs as two rounds.** COMPONENT_MAP §5's P3.3b row, plus the twelve approved Global Styles proposals (call 24), is too much for
-one round:
-- **P3.3b1 (this round): the global styles and the blocks.** The approved adjustments G1-G12 are built into the theme and the registry.
-  Then the blocks, the elements, the hero, the block widgets and the picture viewer move onto them.
-- **P3.3b2 (next): the card's states, cues and panels.** These are `card/states.*`, `card/hints.*`, the term popup and page, Settings,
-  See it as, Who's exploring, Explore (`audiences/*`, `screen/*`), Fonts and UI icons (1.2), and the reach test's card half. P3.3b2
-  uses the tokens this round adds.
+**P3.3b's second round.** P3.3b1 (commit after `d57f549`, Lab v16) built the approved global styles (call 24, G1-G12) into the theme
+and the registry, and moved the blocks onto them. This round moves **the rest of the card** onto the same tokens and parts:
+- the card's states and cues;
+- the term popup and the term page;
+- Settings;
+- See it as, Who's exploring and the Family ornament;
+- Explore;
+- the look assets: Fonts and UI icons (1.2's TODO line);
+- the reach test's card half.
+
+After this round only the guide (P3.4) and W's screens (P4) still carry literals.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
 - **The two maps, read in full before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
   - the structure: `PROTOTYPE_STRUCTURE.md` and the Lab's folders;
-  - the Editor index: `lab_src/EDITOR_INDEX.md` (its latest version).
-    - This round's nodes are **1.2 Design system** (the theme rows and the components) and **4.3 Blocks** (each kind's options, the
-      element looks).
-    - **4.1 Card** if the card gutter belongs there (see WHAT 2).
-    - Read §0.1 too: the outline and its TODO lines.
+  - the Editor index: `lab_src/EDITOR_INDEX.md` (v2.3.3).
+    - This round's nodes are **1.2 Design system** (the look assets, the components), **4.6** (the card's states and cues, the
+      controls), **4.1 Card**, and the nodes that own Settings, See it as, Who's exploring and Explore. Find each in the index; do not
+      guess.
+    - Read §0.1 too: the outline and its TODO lines. "Fonts and UI icons, the look assets" is this round's TODO (`editor/tree.js:46`).
+      When it is built, its TODO line goes.
 - **Also read:**
-  - `COMPONENT_MAP.md`: §5's P3.3a row (done) and P3.3b row; §6 decisions 1 and 7;
-  - `THEME_MAP.md`, `DESIGN_REVIEW.md`, `README.md`, `STATE_MAP.md`;
-  - the design system: `proj_guides/_4.1.7_App_Design_System.md` §2-§3 (the fixed rules, the Roundness and Shadows tables) and
-    `_4.1.9b_Playful_Look_Spec.md`.
-- **The approvals, read both in full:**
-  - `_4.2_TileStories_Lab/design_review/global_styles.html`: G1-G12 and the Architect's scope calls, "Approved 2026-11-18: all 12 as
-    recommended";
-  - `_4.2_TileStories_Lab/design_review/p33b_audit.md`:
-    - Part A: every literal in scope, with its file:line and its nearest token;
-    - Part B: the reasoning behind each G;
-    - its open questions, now answered by the page.
-  - **The audit's line numbers predate P3.3a.** P3.3a moved the chrome, so re-derive every line before you edit it. If a value the
-    audit lists is already gone, skip it.
+  - `COMPONENT_MAP.md`: §4 (the reach test), §5's P3.3b1 row (done) and P3.3b2 row (this round, exact), §6 decisions 1 and 7;
+  - `THEME_MAP.md` (the call 24 tokens and roles, the ThemeAsset additions), `DESIGN_REVIEW.md` (I10), `README.md`, `STATE_MAP.md`;
+  - the design system: `proj_guides/_4.1.7_App_Design_System.md` §2-§3 and `_4.1.9b_Playful_Look_Spec.md`;
+  - Fonts: `proj_guides/_2.0_Labels_And_Fonts_Design.md` (one library for the UI and the marker labels; Unity's FontKeyLibrary);
+  - W's look assets: `proj_guides/_4.1.2_Prototype/lab_src/js/32_design.js` (its "Spacing and shape" kit page: icons, the icon line;
+    `DS_FONT`, `DS_DISPLAY`, `DS_ROUNDED`). W is frozen: read it, never edit it.
+- **The audit:** `_4.2_TileStories_Lab/design_review/p33b_audit.md`, Part A's tables for this round's files (states, hints, terms,
+  Settings, audiences, lenses, screen). **Its line numbers predate P3.3a and P3.3b1**: re-derive every line before you edit it, and
+  skip a value that is already gone.
 - **Your plan names, for each new or moved piece,** its folder and its index node. If something does not fit the index, write the
   proposed index change, with why, in the plan and the final report. Do not edit `EDITOR_INDEX.md` yourself: the Architect owns it.
 
@@ -59,11 +60,15 @@ one round:
 - call 7: W's design wins for components;
 - call 9: the metrics;
 - call 15: the P3 theme gate;
-- call 17: the component gate, including F3, F18, F19, F20 and F27;
-- call 22: the P3.2 approvals, including R3 and N1;
-- **call 24: the merge improves the global styles; G1-G12 approved.**
+- call 17: the component gate (F3, F18, F19, F20, F27);
+- call 22: the P3.2 approvals;
+- **call 24: the merge improves the global styles; G1-G12 approved and built in P3.3b1.** Use its tokens and roles: the control
+  edge, the tint steps (7 / 14 / 30), the three shadow recipes with the halo ring and text halo, the type roles (Label caps, Stat,
+  Ornament), the 4 pt grid and `--ts-card-gutter`, `--ts-on-scrim-3`, the Panel's Inside a card (Flat).
 
-A value approved in calls 9, 15, 17 or 22 changes only with the developer's yes. G4's Compact 6 → 4 is approved.
+A value approved in calls 9, 15, 17, 22 or 24 changes only with the developer's yes. **No new global token or role without a
+reason in the report**; if this round's parts need one, add it as `proposed:true` in the ThemeAsset additions, with its Unity path,
+and list it under "For the next Global Styles review".
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0.
@@ -71,215 +76,168 @@ A value approved in calls 9, 15, 17 or 22 changes only with the developer's yes.
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
-- `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
-  - A token that only renames another (`--old: var(--new)`) is an alias: change the readers.
-  - `--ts-control-edge` and `--ts-radius-card` are roles that an Editor option resolves, so they are allowed. Say in each token's note
-    why it is a role.
+- `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases. A token that only renames another is an alias: change the
+  readers.
 - `.clinerules/30-ui-content.md`.
 
-WORKER MODEL: Opus + effort High. Shared ground: every card the visitor sees, `core/theme.js`, `card/*.css`, `core/base.css`, the
+WORKER MODEL: Opus + effort High. Shared ground: every card the visitor sees, the card's states, `core/theme.js`, the registry, the
 self-test walks.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. re-derive Part A's table against today's files (after P3.3a);
-2. list every test that pins a block's literal (colour, size, radius, duration) or a block class this round renames;
-3. measure the seven dense widgets of G3 at Text size L, before you plan.
+1. re-derive Part A's tables for this round's files against today's code;
+2. list every test that pins a literal or a class this round changes (states, hints, terms, Settings, audiences, lenses, Explore);
+3. list where the UI icons and the font families are written today (`UI_ICONS`, `uiIcon`, inline `<svg>`, `font-family`), outside
+   the registry.
 
 WHAT (acceptance):
 
-1. **The global styles, built as approved (call 24).** Each item goes into `core/theme.js` tokens or a `src/components/` part, in all
-   four looks:
-   - Premium light and dark;
-   - Playful light and dark, through the theme's own mechanism.
+1. **The card's states onto the registry** (`card/states.*`):
+   - the loading skeleton, tiles and spinner onto the states component;
+   - the offline banner and the done toast onto the message (toast, banner);
+   - the done button onto the button's done state;
+   - the mascot bubble onto the bubble;
+   - the AR looks (scan, lost) are kept and redrawn on the tokens.
 
-   Each also gets an entry in "Additions for the ThemeAsset" with its Unity path (the page's "Unity" line). The items:
-   - **G1 Media frame:** a registry part.
-     - It carries one radius token, the `--ts-video-letterbox` ground and the `--ts-picture-dim` overlay (call 17 F27: 0 in light,
-       black at 8 % in dark).
-     - Its options: Dim Off / **Standard**, Shape **Rounded** / Arch (Unity: a mask sprite), Bleed **Off** / On, and a caption.
-     - It has its Playful frame, its demo and its reach entry, like P3.2's parts.
-     - The video poster's `opacity:.85` goes.
-     - The hero keeps its own shade (F27).
-   - **G2 Control edges:**
-     - `--ts-control-edge`, a role resolved by the Editor option "Control edges": **Clear** (`--ts-line`) / Quiet (`--ts-hair`, today's
-       look).
-     - It is the border colour of every control whose edge is its only outline: answer, option, choice, segmented, and **W's chip**.
-     - `--ts-hair` stays for dividers and panel rims.
-     - The 48 pt targets come from the registry's parts (no new token).
-   - **G3 Type:**
-     - every block size snaps to the theme's sizes, and the font is written through the type roles;
-     - add **Stat 34**, **Ornament 64** and the role **Label caps** (13, bold, tracked with `--ts-open-eyebrow-tracking`);
-     - no half-pixel sizes; nothing under 13;
-     - drop every `calc(…*var(--ts-text-step))` on a size that becomes a token (the theme already applies the step).
-   - **G4 Spacing:**
-     - snap to the 4 pt steps (no jump over 2 px);
-     - add the card metric `--ts-card-gutter` 20, with **16 in Compact**;
-     - Compact's small step goes **6 → 4**;
-     - no new space step (call 15 B1).
-   - **G5 Radii:**
-     - snap: 14 and 10 → m; 8 and 6 → s; pills → `--ts-pill-radius`; 32 pt chips → `--ts-chip-radius`; no 999 px;
-     - `--ts-radius-card` is a role resolved by the Editor option "Block cards": **Medium** (today's look) / Large (20, the spec's
-       Roundness table);
-     - **delete the Roundness overrides** in `card/controls.css` (the `!important` 4 px and 24 px rules) once the blocks read the
-       tokens;
-     - check that the Roundness knob reaches every block.
-   - **G6 Shadows:**
-     - three recipes: floating (elevation 1), raised (2) and overlay (3), on the elevation colours;
-     - a **halo ring** (width `--ts-chosen-border`; accent or `--ts-on-scrim`) and a **text halo** (with `--ts-text-halo`);
-     - every block shadow takes the nearest;
-     - the design system's "Shadows" option (Off / **Standard** / Strong) picks the set;
-     - the geometry is Lab-only data (Unity: tinted 9-slice sprites; no offsets in the ThemeAsset);
-     - dark panels keep "no shadow".
-   - **G7 Motion:**
-     - add `--ts-duration-pulse` 1.8 s, `--ts-duration-drift` 26 s and `--ts-ease-in-out` (ease-in-out-cubic, a USS keyword);
-     - the entrance curve `cubic-bezier(.2,.8,.2,1)` maps to `--ts-ease`;
-     - the loops keep obeying Calm and Reduced; say so in the tokens' notes;
-     - 120 / 220 / 360 / 500 ms and fade 200 stay.
-   - **G8 Tints:**
-     - three steps, faint 7 %, wash 14 % and ring 30 %, each usable with `--fam` or `--ts-accent`; they replace the eight percentages;
-     - Unity: a C# `FamilyTint(family, step)`. Name it in the ThemeAsset additions.
-   - **G9:** `--ts-on-scrim-3` #BDB6AA, the same in both modes, for the viewer's and player's credit and counter.
-   - **G10:** a Panel inside a card is flat by default (elevation None, the second surface). Raised stays an option.
-   - **G11:**
-     - Sources: Verified takes the accent badge (F18) and Draft the soft badge (F19);
-     - the Knowledge Check's wrong answer always shows ✗ (R3), and the right one shows ✓;
-     - nothing is marked by colour alone.
-   - **G12:**
-     - borders are 1 px (hairline) or 2 px (chosen); B's 1.5 px goes;
-     - the duplicates are deleted;
-     - the Family ornament is P3.3b2's (it lives in `audiences.css`).
+2. **The card's cues onto the tokens** (`card/hints.*`):
+   - the hint tip onto the message;
+   - the bar's ring, the term glow, the Before / After sweep and the strip's slide on the tokens, using the halo ring, the tint
+     steps and the motion tokens (pulse, the curves);
+   - each loop obeys Calm and Reduced.
 
-2. **Each new option gets an Editor row, born on its index node.**
-   - In 1.2 Design system:
-     - the theme's rows: Control edges, Block cards, Shadows, the new type roles, the motion additions, the tint steps, `--ts-on-scrim-3`;
-     - the components' rows: Media frame, the Panel's flat default, the chip's edge.
-   - In 4.3 Blocks: a kind's own options, if one changes.
-   - `--ts-card-gutter` is card-only. Place it by the ownership rule: 4.1 Card (Card layout), or 1.2's spacing. Say which, and why.
-   - A reference row, never a second switch, where a value lives elsewhere.
-   - Count the clicks to each new row from a fresh tab.
+3. **The term popup and the term page** (`card/terms.js`):
+   - their CSS moves out of `editor/texts.css` into the card's CSS, so the ratchet sees it;
+   - they are drawn by registry parts where one fits (the popup is a sheet or a dialog: say which, and why);
+   - their literals go (the audit lists 1 colour and 3 sizes).
 
-3. **The blocks onto the global styles.** These files and parts carry no colour, size, radius, shadow, duration or curve of their own
-   after this round (decision 7: the nearest token; Part A gives each one):
-   - `card/blocks.css`, `card/card-base.css`, `card/elements.css`, `card/hero.css`;
-   - `core/base.css`'s elements and its motion and effect demos (about lines 109-213 before P3.3a);
-   - the block kinds' JS (`card/blocks.js`, `card/elements.js`);
-   - every interactive widget (Before and After, Hotspot, Turntable, Panorama, Animation, Flip, Hold, Deck, Scroll story, Tilt,
-     Choice, Audio, Knowledge Check);
-   - **the hero's own rules** and **the block's own title and text** (`.bprev .bt`, `h3`, `p`), per the scope calls;
-   - **the picture viewer and the video player** (G1, G9);
-   - every block picture, drawn by the Media frame (the 20 places in Part A6, including the inline `<img>` in `blocks.js`).
+4. **Settings** (`.vset`, `phone/settings.js`) on the registry and the tokens. A rule shared with Contents stays where it is (P3.3a
+   owns Contents); say which rules are shared.
 
-   Also:
-   - **The Today Map's drawn water** is authored art: keep its colours and give its label the 13 floor. The swatch element's five
-     sample colours are content, not styling.
-   - **The demo cards** ("Demo Components") are Lab pages, developer-only since P3.3a. Mark them Lab-only so the ratchet leaves them out
-     (say how); tokenise them only where it is cheap.
+5. **See it as, Who's exploring and the Family ornament** (`audiences/*`):
+   - the Family ornament on `--ts-accent` and `--ts-bg` (G12's carry-over);
+   - **See it as's bar (`.lensbar`) gets the 13 floor at Text S** (P3.3b1 measured 10.8 and 12.6). Then remove `.lensbar` from
+     `tests/test11a.js` [floor]'s exclusions.
+   - The Editor's Audiences coverage cells (Marker > Audiences) stay out: they are Editor chrome.
 
-4. **The seven dense widgets get their layout pass (G3).** They are the Status scale's five cells, the viewer's counter (it becomes
-   Progress dots, COMPONENT_MAP §2.1 row 16), the Hold ring's label, and the small chips in `card-base.css`. At 13 pt and at Text size L
-   none clips or overflows; each wraps or takes a second line.
+6. **Explore** (`screen/*`) on the registry and the tokens.
 
-5. **The ratchet.**
-   - Fix its two false matches in `tools/theme_ratchet.py`:
-     - the duration regex reads years and decades like `1580s` as durations;
-     - the colour regex reads `#fade`.
-   - Exempt the swatches' sample colours as data.
-   - Lower the counts with `--lower`. It goes down by the blocks' share (the audit expects about 90+ colours, 40+ sizes under 13 and
-     20+ durations, plus the 14 false matches) and never up.
-   - Report the four counts before and after.
+7. **Fonts and UI icons, the look assets (1.2).**
+   - **Fonts:** one library for the UI and the marker labels (`_2.0`, FontKeyLibrary).
+     - 1.2 shows each face with its role (display, body, Playful's rounded face), an Aa sample in the four looks, and its Unity
+       font key.
+     - A face that varies by theme is a closed choice of the theme, edited with the scope bar like the other theme values.
+     - The marker labels' use is a reference row to 2.4, never a second switch.
+   - **UI icons:** the one line set (`UI_ICONS` in `components/registry.js`, the 24 grid, `--ts-icon-stroke`), shown in 1.2 as a grid
+     with each icon's name. Show the icon line's option where it already exists, and Playful's doodles where they exist (say where they
+     live, or that there are none yet).
+     - Every icon in this round's files comes from `uiIcon()`. List any inline `<svg>` icon left outside this round's files.
+     - Unity: `CardIcons.VectorGlyph` and sprites (name it in the ThemeAsset additions).
+   - The TODO line in `editor/tree.js` goes.
+   - Count the clicks to Fonts and to UI icons from a fresh tab.
 
-6. **Tests that pin a block's old value are updated** (scope call), each named in the report with the old and new value.
+8. **The reach test's card half** (COMPONENT_MAP §4).
+   - For each card part in §4's table, cover:
+     - P3.3a's chrome;
+     - P3.3b1's blocks, the Media frame, the viewer and the player;
+     - this round's states, cues and panels.
+   - It switches each profile option by the profile bar with real clicks: look, mode, text size, audience and motion.
+   - It checks that each computed value equals the resolved token, and changes when its token changes. A **fixed** value must not
+     change.
+   - A static scan fails a rule for a listed part that holds a literal.
+   - A part missing from the list fails the test.
+   - Update §4's table where a row is now wrong. Add rows for the parts this round and P3.3b1 brought: Media frame, viewer, player,
+     states, cues, term popup, Settings, See it as, Who's exploring, Explore.
+   - Say how long it takes. If it takes over 3 minutes, split it, and say which half joins the core set.
 
-7. **The metrics follow COMPONENT_MAP §6 decision 1:** W's where a fixed rule applies (13 pt minimum, the 48 target), `CardTokens.uss`
-   elsewhere.
+9. **The ratchet.** Lower the counts with `--lower` by this round's share; they never go up. Report the four counts before and after,
+   and the Unity lint's items.
 
-8. **Carry-overs:**
-   - if you edit `core/theme.js` and call 22's `awaiting` flags are still there, drop them;
-   - the Premium dark bubble tail hairline stays for P3.4 (the dock).
-   - P3.3a's card-only parts (`components/card.js`) keep their homes at 4.1, 4.2 and 4.6, with reference rows in 1.2 (index
-     v2.3.2). If a G item changes one of them (G2's edge on the page chips, G5's radii), change it in the component, not in the card.
+10. **Carry-overs:**
+    - `card/card-base.css` and `card/hero.css` still carry literals in Lab-only skin rules: `.ptool`, `.chip`, `.bcard`, the test tile.
+      Mark them `LAB ONLY {…}` (P3.3b1's region) if they are Lab-only, or tokenise them if the visitor sees them. Say which.
+    - The Premium dark bubble tail hairline stays for P3.4 (the dock).
+    - The card-only parts (`components/card.js`) keep their homes at 4.1, 4.2 and 4.6. If a state or cue changes one of them, change it
+      in the component, not in the card.
+    - Under 13 at Text S, **not this round**: the guide's hero start button and the Guide block's small text are P3.4's. Leave them in
+      test11a's exclusions.
 
-9. **For the next Global Styles review (do not build; write each with a recommendation in the report):**
-   - The selected page chip shows a ✓ and the section's dot: two marks for one state.
-   - With 48 pt chips, a page's fourth chip is cut at the edge, and nothing says the row scrolls.
-   - The card's top band fades into `--ts-sheet-open`, not `--ts-top-fade`, because the dark `--ts-top-fade` is darker than the card.
-     Should the theme have one "fade to the card" role?
+11. **For the next Global Styles review (do not build).** Write each of these with a recommendation in the report:
+    - any new token or role this round needed;
+    - any state or cue whose approved value looks wrong on the new tokens.
+
+    P3.3b1's three notes are already recorded:
+    - the page chip's double mark;
+    - the clipped fourth chip;
+    - one "fade to the card" role.
+
+    Do not build them.
 
 LOOK:
-- Capture a card with the most block kinds at Full in the four looks (Premium light and dark, Playful light and dark), plus:
-  - the block page of a picture block;
-  - the viewer;
-  - a Knowledge Check with one right and one wrong answer;
-  - Sources;
-  - the Status scale at Text size L.
+- Capture each state, cue and panel in the four looks (Premium light and dark, Playful light and dark):
+  - the loading states (skeleton, tiles, spinner);
+  - the offline banner and the done toast;
+  - the done button;
+  - the mascot bubble;
+  - the AR scan and lost looks;
+  - a hint tip, the bar's ring, a term glow;
+  - the term popup and the term page;
+  - Settings;
+  - See it as, at Text S and Text L;
+  - Who's exploring with the Family ornament;
+  - Explore;
+  - 1.2's Fonts and UI icons rows.
 
-  Put each beside its capture at the P3.3a commit (`cea2c2d`), so the change shows.
+  Put each beside its capture at the P3.3b1 commit, so the change shows.
 - Judge each as a designer:
-  - Does every block read as one system with the chrome (call 7)?
-  - Do the pictures share one frame, and do they dim in dark?
-  - Do the answer buttons show their edge (Clear) and look like 48 pt targets?
-  - Does Playful show its frames?
-  - Is any change bigger than "today's look, tidied", apart from the approved visible changes: G11's badges and ✓ ✗, the entrance
-    curve, the poster's dim, Compact's step?
-- Switch Control edges, Block cards, Shadows, Text size and Density, and capture one block in each. Each knob must now reach every
-  block.
+  - Does every state, cue and panel read as one system with the chrome and the blocks (call 7)?
+  - Do the cues show without colour alone?
+  - Is any change bigger than "today's look, tidied"?
+- Switch Text size, Density, Control edges and Shadows, and capture one state and one panel in each.
 
-TESTS (real input, each with `MUTATE=1`), in a new test file:
-- **[tokens]:** each G1-G12 token and role exists, in all four looks, with its approved value, and resolves through its Editor option.
-  MUTATE changes one value, and the check must go red.
-- **[media]:** every block picture is drawn by the Media frame. The dim is 0 in light and F27's value in dark. Arch and Bleed work.
-  MUTATE gives one picture its own radius back, and the check must go red.
-- **[edge]:**
-  - every answer, option, choice, segmented and chip uses `--ts-control-edge`;
-  - in Clear the edge is at least 3 to 1 against its ground, measured on the rendered pixel in all four looks;
-  - Quiet switches it back.
-
-  MUTATE puts `--ts-hair` back on one, and the check must go red.
-- **[floor]:** no font size under 13 and no half-pixel size in this round's files, rendered at Text size S. MUTATE writes 12 px, and
-  the check must go red.
-- **[knobs]:** Density Compact reaches block padding and the gutter (16). Roundness and Block cards reach every block radius. Shadows
-  Off removes block shadows. MUTATE breaks one block's link to a knob, and the check must go red.
-- **[status]:** Verified has the accent badge, Draft the soft badge, and the wrong answer shows ✗ with its colour. MUTATE removes the ✗,
-  and the check must go red.
-- **[dense]:** the seven widgets do not clip or overflow at Text size L in the four looks. MUTATE narrows one, and the check must go
-  red.
+TESTS (real input, each with `MUTATE=1`, which must turn the check red), in a new test file (or two, if the reach test's card half
+is its own file):
+- **[states]:** each loading state, message, done button and bubble is drawn by its registry part in all four looks. MUTATE gives one
+  its own literal back.
+- **[cues]:** each cue uses its tokens. Under Reduced, each loop stops or becomes a fade. MUTATE puts a literal duration back on one.
+- **[terms]:** the term popup's and page's CSS is outside `editor/`, and the ratchet counts it. A real tap on a term opens the popup on
+  the tokens. MUTATE moves one rule back.
+- **[panels]:** Settings, See it as, Who's exploring and Explore read their tokens. `.lensbar` is at least 13 at Text S. MUTATE writes
+  12 px.
+- **[assets]:** 1.2's Fonts and UI icons rows exist, each reached by real clicks. Each icon in the grid is drawn by `uiIcon()`. Each
+  face's sample uses its theme font token. MUTATE removes one icon from `UI_ICONS`.
+- **[reach-card]:** the reach test's card half, as in WHAT 8. MUTATE breaks one part's link to its token.
 
 TEST PLAN:
 - **Check the power state first: the PC must be on mains.** If it is on battery, stop the timing checks and say so.
-- **No FULL run this round.**
-- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words).
+- **No FULL run this round.** The Architect runs FULL after this round, on a worktree.
+- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words). This round
+  touches `card/states.*`, so if test8h's s5states words change, say whether the red is still the old one.
 - **Shared ground** (every card, the theme), so the round closes on:
-  1. the self-test over every walk, with `bad=0` (update its baselines once if the blocks change what it walks, and say so);
+  1. the self-test over every walk, with `bad=0`;
   2. `node run_tests.js --core`;
   3. every test file you edited that is not in the core set, rerun alone, one at a time.
 
   A timing check that fails once is rerun alone before it is called red.
 
 DOCS:
-- THEME_MAP: the new tokens and roles, the blocks' literals done, the ThemeAsset additions with their Unity paths;
-- COMPONENT_MAP: §2 the Media frame; §5 P3.3b1 done, and P3.3b2's list exact;
-- PROTOTYPE_STRUCTURE: the Media frame's rows;
-- DESIGN_REVIEW: the items this closes;
-- STATE_MAP: if a new `D.theme` or `D.card` field appears;
-- README: if the baselines change;
+- THEME_MAP: this round's literals done; any proposed token;
+- COMPONENT_MAP: §4 the reach test's table complete for the card; §5 P3.3b2 done, P3.4's list exact;
+- PROTOTYPE_STRUCTURE: the new rows (Fonts, UI icons, the term CSS's new home);
+- DESIGN_REVIEW: I10 and the items this closes;
+- STATE_MAP: if a new `D.theme`, `D.app` or `D.card` field appears;
+- README: the new test files, the core set if the reach test's card half joins it;
 - the plan tracker.
 
 OUT OF SCOPE:
-- P3.3b2:
-  - `card/states.*` and `card/hints.*`;
-  - the term popup and page, including moving their CSS out of `editor/texts.css`;
-  - Settings (`.vset`, `phone/settings.js`; where a rule is shared with Contents, leave it);
-  - See it as, Who's exploring and the Family ornament (`audiences/*`);
-  - Explore (`screen/*`);
-  - Fonts and UI icons;
-  - the reach test's card half;
-- the dock and the guide's panels (P3.4);
+- the dock and the guide's panels, the guide's hero start button, the Guide block's small text (P3.4);
 - the one floating bar and the action bar (P4);
 - the scope bar (P3.5b);
+- "What a theme changes" (V9, P3.5b);
+- P3.3b1's review notes (the page chip's marks, the fourth chip, the fade role);
+- the quiz answers' markup, the block fonts as role classes, the audio's "1x" disc (P6);
 - Unity.
 
 Stop when:
-- the seven tests and their mutations pass;
+- the tests and their mutations pass;
 - the self-test is `bad=0`;
 - CORE and the reruns are green;
 - the ratchet is lowered;
@@ -289,12 +247,13 @@ Stop when:
 Final report:
 - STEP 1's plan (short) and the learning summaries;
 - changes by area;
-- test counts;
-- the ratchet's four counts before and after;
+- test counts, and the reach test's time;
+- the ratchet's four counts before and after, and the Unity lint's items;
 - capture paths with verdicts, and the click counts;
 - the tests whose pinned values changed, with old and new values;
 - any proposed index change;
-- anything open, including any G item you could not build as approved, and why;
+- anything open, including any part you could not move, and why;
+- the notes for the next Global Styles review;
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
