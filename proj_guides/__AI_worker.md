@@ -19,105 +19,98 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.2 (the component registry), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5a (the Editor's tree), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
 - Read `PROTOTYPE_STRUCTURE.md`, `README.md`, `STATE_MAP.md`, `THEME_MAP.md` and `COMPONENT_MAP.md` in full.
-- **This round's spec:** COMPONENT_MAP §5's row "P3.2 · The registry", plus the COMPONENT_MAP sections it relies on (the families to merge, decision 1 on W's metrics vs `CardTokens.uss`, decision 6 on Playful's 9-slice kit).
-- P3.1 is done (`d2e13c5`): the guide's palettes are on `--ts-*`, the approved theme items are built, the "Additions for the ThemeAsset" foldout exists, and the colour ratchet is at 623.
+- **This round's spec:** `lab_src/EDITOR_MIGRATION_MAP.md`, read ALL of it. Your round is its §5.1 (P3.5a · The tree and the moves), built from §1 (the migration table, every row), §1.9 (the retired words), §2 (the registry), §4.1 and §4.4 (the tests), and §6's answers.
+- **The index:** `lab_src/EDITOR_INDEX.md` v2.2.2, read ALL of it. It is the vocabulary and the tree: the eight tabs, their nodes, "0 · Editor tools" outside the tabs, and the ownership rule (§1).
+- P3.2 is done (`e48803c`): `src/components/` exists, and its Editor rows sit in App › Design system › Components (node 1.2). Keep them there; the plan places their foldout.
 
 **Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5:
-- **call 7:** W's App design wins.
-- **call 15 (the theme gate):** D2-D9 (component sizes) are this round's. D1 and D10 are done.
-- **call 17 (the component gate):** every approved option F1-F30, as approved or as changed. Read each one. They are PROPOSED to Unity where the page says so (`ButtonView`, `IconButtonView`, `ChipView`, `ListRowView`, `PanelView`, `BadgeView`, `ProgressView`, `ChoiceView`, `ToastView` options).
-- **calls 19 and 20, the Editor index:** `lab_src/EDITOR_INDEX.md`, v2.2.2.
-  - The components' definitions and their Editor rows belong in **App › Design system** (a definitions node). Read the index's §1 (the ownership rule, declared properties and overrides), §1.4 (profile values: what may vary by theme; D-S5 says a component's declared options may vary by theme, but values inside a look may not) and the 1.2 node.
-  - Every row you add or move must sit on a node of the tree. If none fits, say so in your report; do not invent a place.
-  - The scope bar itself is NOT this round: it is P3.5. Here, a component's option that may vary by theme is declared in code (the index's "may vary by" table), and its Playful value comes from the theme as today.
-- **The three new colour roles from P3.1** (`--ts-wall-mark`, `--ts-correct-fill`, `--ts-wrong-fill`) are not approved yet. They go on the approval page this round produces (see LOOK), next to the D2-D9 sizes.
+- **call 19 (the Editor's organisation):** each thing lives at its lowest owner, with no duplication; words are edited where they are used; a moved row that another node also needs becomes a reference row ("Edit in … ›"), never a copy.
+- **call 20 (the scope bar):** NOT this round. The profile bar stays as it is until P3.5b. Do not add `{all, by}` values, marks or toasts.
+- **call 21, accepted (the map's §6):**
+  - Order: P3.2 → **P3.5a** → P3.3 → P3.4 → P3.5b. So P3.3 and P3.4 will add their rows straight into your nodes: make placing a new row on a node simple and documented.
+  - **Q4:** rename the tab ids to the index's (`"marker"` → `"places"`, and the rest per §2.2's `ED_TABS`) in one mechanical pass, with the tests. Keep the foldout ids (`s5bar`, `gd:*`, `ap:*`).
+  - **Q6:** split `D.wall.theme` into `D.app.theme` (the app default, node 1.2: today's values) and `D.wall.theme` (node 3.1, the wall's declared override, `{}` at first), resolved app → wall slot by slot. Every reader goes through one resolver; no reader keeps the old path.
+  - **Q7:** rows that move before their data keep their data paths; note each in `STATE_MAP.md`.
+  - **Q13:** draw every index node; empty ones are `planned()` foldouts naming the round that fills them.
+  - **Q5:** small cross-tab parts are drawn alone (`edPart`); the Library tab is measured (one draw under 300 ms, or its parts become `edPart` too).
+  - Q2, Q3, Q8, Q11, Q12 are P3.5b's. Leave them.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0.
 - No git writes, including no `git stash`: the Architect reviews and commits.
 
-Domain spec, read ALL lines: `_4.2_Lab_Merge_Plan.md` (§1-3, §5), then the "P3" row of its table.
+Domain spec, read ALL lines: `_4.2_Lab_Merge_Plan.md` (§1-3, §5), then the "P3.5a" row of its table.
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
-- `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
+- `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases. An old home is removed in the same round its row moves.
 - `.clinerules/30-ui-content.md`.
 
-WORKER MODEL: Opus + effort High. Shared ground: every button, chip, row, panel, sheet, toast, badge and progress the visitor sees; the theme; App › Design system.
+WORKER MODEL: Opus + effort High. Shared ground: every Editor tab, the shell, the kit, the self-test walks, and every module that joins an Editor row.
 
-SUBAGENTS: read-only audits only (Sonnet), e.g. the inventory of every duplicated family (COMPONENT_MAP lists 18 chips, 5 bubbles, 7 buttons).
+SUBAGENTS: read-only audits only (Sonnet). Useful ones:
+- re-check §1's table against today's code, now that P3.2 has landed (line numbers moved);
+- list every test file that names a tab id, a renamed label or a moved foldout, before the mechanical pass.
 
 TEST PLAN:
 - **The machine is yours alone:** no FULL run this round.
-- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words). **Yours to fix:** test9ea is a stale test. It expects a "Sources" row in the old 6 · Guide list, where P2.3a placed "Speeds"; update it to the current rows.
+- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words). If your rename touches one of their lines, fix that line and say so.
 - **Shared ground, so the round closes on CORE:**
-  - first the self-test over every walk, with `bad=0`;
+  - first the self-test over every walk, with `bad=0`, and the per-tab baselines written again once (§4.4);
   - then `node run_tests.js --core`;
-  - the new test files join the core set.
-- **Also rerun alone** every test file that reads a component you merge (grep the class names).
-- **Limits:** one test file at a time, 10 minutes each. A timing check that fails once is rerun alone before it is called red.
+  - the new structure test joins the core set.
+- **Also rerun alone** every test file you edited mechanically that is not in the core set (one at a time, 10 minutes each). A timing check that fails once is rerun alone before it is called red.
 
-WHAT (acceptance), COMPONENT_MAP's P3.2 row:
-1. **`src/components/`** is a new area between the theme and the screens, `componentDef(id, {options, html, demo})` like `screenDef`. It holds:
-   - button, icon button, chip and row, segmented, switch, slider;
-   - list and row, tile, panel, sheet and grabber, top bar;
-   - dialog, toast and banner, badge and tag, progress;
-   - bubble and chat message, choice, type roles, states.
-
-   Each comes with:
-   - its options (call 17) and sizes (call 15 D2-D9);
-   - its Playful frame (decision 6);
-   - its Editor rows with a ▸ demo in App › Design system, one Undo step each;
-   - its reach entry;
-   - a test by real clicks.
-2. **Each duplicated family is merged into one component with options,** with no alias layer. Moving the card's chrome, the dock and the panels onto the registry is P3.3 and P3.4, not this round; this round builds the registry and its kit page, and moves only what COMPONENT_MAP's P3.2 row names.
-3. **W's metrics vs `CardTokens.uss` settled** (COMPONENT_MAP decision 1). Every size is a token, and the token test pins every PROPOSED value.
-4. **The reach test's first half:** every registry component changes with look and mode through the tokens, and no part keeps its own value.
+WHAT (acceptance), the plan's P3.5a row and the map's §5.1:
+1. **One registry** (`editor/tree.js`: `ED_TABS`, `ED_NODES`, `ED_PLAN`) and one engine (`editor/plan.js`, generalised from the Guide tab's `GUIDE_PLAN` / `gtBody`). The eight tabs come from it, in the index's order: App · Global Scene · Places · Detail Card · Library · Experiences · Guide · Languages & Terms. The three buttons in `page.html` and the self-running tab inserts go.
+2. **Every Editor row sits on one index node.** The engine writes each node's number and title; no module writes a section number. A part the plan does not place shows in "Not placed yet" with a console warning, and the structure test fails on it.
+3. **The moves of §1**, each as the table says (stays, moves, renames, reference row, planned). Rows place by key (`rowKey`), by label only when they have none.
+4. **The retired words** of §1.9 are gone from every label, title, note and help text of the eight tabs (the allow list as §4.1 says).
+5. **`D.app.theme` / `D.wall.theme`** split, with one resolver and every reader moved (Q6).
+6. **"0 · Editor tools"** (§1.1): Undo, Save, the steps bar, Open to level, Find, the accordion bar, the preview bar's "Follow my edits", on every tab where the map says.
 
 LOOK:
-- Capture the kit page in the profile matrix (Premium and Playful × light and dark): every component in its states.
-- Judge each as a designer against W's App design (the frozen World Lab and `design_review/component_options.html`). Fix what is broken; list what is P3.3 or P3.4's.
-- **Build an approval page,** `design_review/p32_approvals.html`, in the style of the earlier approval pages (`design_review/theme_proposals_tools/`). It shows:
-  - the D2-D9 sizes and the three P3.1 colour roles, each drawn in the 4 profiles;
-  - each with its value, why, and a recommendation.
+- Capture each of the eight tabs at "Open to level" 1 and at full depth, with the phone beside it in Premium light and Playful dark.
+- Judge as a designer against the organisation mock (`design_review/media_org/media_org_mock.html` v4, its Editor tabs): the tree reads as the index, the planned nodes are quiet, reference rows are clearly links, not fields.
+- Count the clicks of three common tasks before and after (open a wall's card style; change a component option; find the tour's end words). None may get longer; say which got shorter.
 
 TESTS (real input, each with `MUTATE=1`):
-- the components test (every component, every option, by real clicks);
-- the token test extended (D2-D9);
-- the reach test's first half;
-- test9ea updated.
+- the structure test (§4.1): every row on a node of the tab drawn, the drawn order equals `ED_PLAN`, the index parity with `EDITOR_INDEX.md`, no retired word; MUTATE drops a part from `ED_PLAN` and renames one node title;
+- the static check (`check_structure.js`) at 0, wired into `build.py`;
+- the D23 split: an override set on the wall wins slot by slot, and clearing it falls back to the app default, by real clicks in App and Places;
+- the self-test baselines (§4.4).
 
 DOCS:
-- PROTOTYPE_STRUCTURE (the components area and its rule);
-- README;
-- STATE_MAP;
-- THEME_MAP;
-- COMPONENT_MAP (mark P3.2 done);
+- PROTOTYPE_STRUCTURE (the registry and its rule: how a new row is placed on a node, for P3.3 and P3.4);
+- README (the baselines);
+- STATE_MAP (`ui.tab`'s ids, `D.app.theme`, every Editor home that moved before its data);
+- EDITOR_INDEX (§5.1 marked done, the Lab's node ids);
+- EDITOR_MIGRATION_MAP (what was built differently from the map, and why);
 - the plan tracker.
 
 OUT OF SCOPE:
-- the card's chrome onto the registry (P3.3);
-- the dock and the panels (P3.4);
-- the ratchet at 0 (P3.4);
-- the scope bar and the Editor reorganisation (P3.5);
+- the scope bar, `core/scope.js`, the review views, the profile values (P3.5b);
+- the card's chrome and the dock on the registry (P3.3, P3.4);
+- moving data to new paths (Q7: rows only);
 - W's screens (P4).
 
-Stop when CORE is green, the reruns are green, the new tests and their mutations pass, the captures are judged, the approval page is built and the docs are updated.
+Stop when CORE is green, the reruns are green, the structure test and its mutations pass, the captures are judged and the docs are updated.
 
 Final report:
 - STEP 1's plan (short) and the learning summaries;
 - changes by area;
 - test counts;
-- capture paths with verdicts;
-- the approval page's path;
+- capture paths with verdicts, and the click counts;
 - every visible difference, with its reason;
+- every place the build differs from the map, and why;
 - anything open;
 - one commit message.
+
 
 
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
