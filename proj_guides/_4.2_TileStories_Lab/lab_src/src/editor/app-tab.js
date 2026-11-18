@@ -85,8 +85,22 @@ function edApp(){var h=note("The app's look: the theme Unity holds (Theme.defaul
   h+=fo("ap:depth",'<span class="acct">Depth and motion</span> <span class="sub">· corners, spacing, glass, motion</span>',["new","NEW"],
     appKnobRow("roundness","Roundness")+appKnobRow("density","Density")+appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appMotionRows(),1);
   h+=fo("ap:set",'<span class="acct">Settings</span> <span class="sub">· what the visitor may change: the language, the guide\'s voice, speed, captions, music, the mascot</span>',["new","NEW"],appSettingsRows,1);
+  h+=fo("ap:adds",'<span class="acct">Additions for the ThemeAsset</span> <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
   h+=fo("ap:free",'<span class="acct">Free colours</span> <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
   return h}
+
+/* ----- Additions for the ThemeAsset (App › Design system, EDITOR_INDEX 1.2; core/theme.js's themeAdditions): what Unity's
+   Theme.default.asset and CardTokens.uss must take when the Lab's decisions are carried into Unity, each with its values and its state:
+   Approved (merge plan call 15 / 17, an addition), a value the developer approved over Unity's (calls 10, 15, 17), or awaiting the
+   developer's approval (a role the guide's port found missing). Read-only: a value changes in the table (core/theme.js), never here ----- */
+var APP_ADD_STATE={approved:["Approved","the developer's gate (merge plan calls 15 and 17): an addition for Unity"],deviation:["Approved value","a value the developer approved over Unity's own"],awaiting:["Awaiting approval","a missing role found by the port: the developer approves or changes it"]};
+// A value's swatch (a colour) or its text
+function appAddVal(v){var c=themeRgba(v);return c?'<i class="tsw" style="background:'+themeCss(v,"colours")+'"></i> '+esc(v):esc(v)}
+function appAdditions(){var L=themeAdditions(),n=function(s){return L.filter(function(x){return x.state===s}).length};
+  return note(L.length+" additions: "+n("approved")+" approved, "+n("deviation")+" approved values over Unity's, "+n("awaiting")+" awaiting your approval. Each goes to Unity's Theme.default.asset (CardTokens.uss for the card-level sizes) when the Lab's decisions are carried into it; the token test pins every value here.",n("awaiting")?"warn":"")+
+    '<table class="tbl tsadds"><thead><tr><th>Name</th><th>Light</th><th>Dark</th><th>State</th></tr></thead><tbody>'+
+    L.map(function(x){var s=APP_ADD_STATE[x.state];return'<tr data-tsadd="'+esc(x.name)+'" data-tsstate="'+x.state+'"><td><code>'+esc(x.name)+'</code>'+(x.note?'<br><small>'+esc(x.note)+'</small>':"")+'</td><td>'+appAddVal(x.light)+'</td><td>'+(x.dark&&x.dark!==x.light?appAddVal(x.dark):x.kind==="token"?"same":"")+'</td><td>'+
+      (x.state==="awaiting"?badge("new",s[0]):badge("",s[0]))+help(s[1])+'</td></tr>'}).join("")+'</tbody></table>'}
 
 /* ----- Under Reduce Motion (services/motion.js, merge plan call 13): what a transition does for a visitor with Reduce Motion (the
    visitor's, the phone's, or the level Reduced). Fades: a 0.2 s dissolve (the default: Apple's guidance swaps slides and zooms for

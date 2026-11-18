@@ -266,7 +266,7 @@ ph.addEventListener("click",function(e){if(e.target.closest("[data-howto]")){e.s
 function gdGlint(it,M,first){var g=ph.querySelector(".gdglint"),still=motionOf("feedback")!=="play";
   if(!g){g=document.createElement("div");g.className="gdglint"+(still?" still":"")+(M.rect?" gd-rect":"");g.setAttribute("aria-hidden","true");g.innerHTML="<i></i>";ph.appendChild(g);
     if(!still&&g.animate){var i=g.querySelector("i"),dl=Math.max(250,(G.gd.hopMs||0)-100);i.animate([{translate:"0 0"},{translate:"300% 0"}],{duration:1100,delay:dl,easing:"cubic-bezier(.45,0,.3,1)",fill:"both"});
-      g.animate([{boxShadow:"0 0 0 0 rgba(255,217,138,0)"},{boxShadow:"0 0 0 3px rgba(255,236,190,.95),0 0 22px 8px rgba(255,217,138,.55)",offset:.45},{boxShadow:"0 0 0 0 rgba(255,217,138,0)"}],{duration:1300,delay:dl,easing:"ease-in-out",fill:"both"})}}
+      var mk=getComputedStyle(ph).getPropertyValue("--ts-wall-mark").trim();g.animate([{boxShadow:"0 0 0 0 transparent"},{boxShadow:"0 0 0 3px "+mk+",0 0 22px 8px "+mk,offset:.45},{boxShadow:"0 0 0 0 transparent"}],{duration:1300,delay:dl,easing:"ease-in-out",fill:"both"})}}
   var B=M.rect?{l:M.rect.l-4,t:M.rect.t-4,r:M.rect.r+4,b:M.rect.b+4}:{l:M.x-26,t:M.y-26,r:M.x+26,b:M.y+26};
   g.style.left=Math.round(B.l)+"px";g.style.top=Math.round(B.t)+"px";g.style.width=Math.round(B.r-B.l)+"px";g.style.height=Math.round(B.b-B.t)+"px"}
 /* the spotlight's hole: the target (a marker or a point: its circle; the ✦: its pill) and its name beside it, so the words stay readable in it */

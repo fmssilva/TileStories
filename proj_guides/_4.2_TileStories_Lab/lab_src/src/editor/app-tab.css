@@ -9,3 +9,6 @@
 .tscol input[type=text]{width:84px;flex:none}
 .badge.warn{background:var(--u-warn);color:var(--u-dark)}
 .utab.ap{background:#2E4D57}   /* the App tab (W's tab colour family: the app, teal-slate) */
+/* Additions for the ThemeAsset: a value's swatch beside its text */
+.tsadds .tsw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;box-shadow:0 0 0 1px var(--u-edge)}
+.tsadds small{color:var(--u-dim)}

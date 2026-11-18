@@ -1,29 +1,33 @@
-# Plan tracker: Lab round P2.3b (the motion service, Calm, the .reduce rename)
+# Plan tracker: Lab round P3.1 (the guide's palettes onto --ts-*, the approved theme additions)
 
-Brief: `__AI_worker.md` "## And now". Spec: LANG_MOTION_MAP §2, §3.2, §4 motion rows, §5 item 2. GATE: Lab (build at 0).
+Brief: `__AI_worker.md` "## And now". Spec: COMPONENT_MAP §5 row P3.1, §1.2, §2.2, §2.4; THEME_MAP §1.2, §2.2 rows 5-10, §2.3;
+merge plan §5 calls 7, 10, 15, 17, 19. GATE: Lab (build at 0). A FULL run holds port 8643 while FULL_RUNNING exists: no browser test then.
+
+## The vocabulary (one role per palette variable; no alias layer: every use renamed, every palette declaration deleted)
+- grounds: panel `--ts-panel`, glass Mini `--ts-app-glass` (+ blur, `--ts-app-glass-edge`), a card in a panel `--ts-surface`, chips /
+  fields / wells `--ts-surface-2`, tonal buttons (the talk button) `--ts-tonal`, the prompter's fade `--ts-sheet-open`; inverse = `--ts-ink`
+  ground + `--ts-sheet-open` word (the gdcta precedent); always dark (captions, the prompter's capsule, media chrome) =
+  `--ts-chrome-glass-hero` + `--ts-on-scrim`; marks over the wall: `--ts-on-scrim` + `--ts-chrome-glass-hero` halo.
+- words: `--ts-ink`, `--ts-ink-2`, `--ts-ink-3` (faded, unsaid), `--ts-accent(-text)`, `--ts-on-accent`, `--ts-correct`, `--ts-wrong`.
+- lines: `--ts-hair` (tracks, dividers, borders), `--ts-line` (grabber, strong rims); glass rims `--ts-glass-edge` / `--ts-app-glass-edge`.
+- light: the word said `--ts-highlight` + `--ts-ink`; Aurora `--ts-aurora-light(-2)` (dark only).
+- shadows: panels `--ts-elevation-2/3` (none in dark, W), floating over card / camera `--ts-glass-shadow`, inset lit edge `--ts-glass-hi`.
+- golds (#FFD98A, #F2B544), terracotta, the coach orange, the old heritage blue, the Light glass lavender, Aurora mint -> `--ts-accent`.
+- LAB stays literal: the iOS stand-ins, the Editor's demo chip, the Editor's own tables (autotour, tell-more's Editor rows, agent console).
 
 ## Steps
-- [x] 1. Ratchet first: `tools/theme_ratchet.py` counts duration literals (ms / s) and easing curves (cubic-bezier, JS easing literals)
-      per file outside core/theme and src/editor; baseline written on the untouched tree (`--lower`), so it can only go down.
-- [x] 2. `src/services/motion.js` (after services/language.js in MODULES): `D.app.motion={reduced:"fade"}`; `MOTION_KINDS` table
-      (kind -> Follow / Calm / Reduced: play, fade, cut, still, off); `reduceMotionFor(pick, level, phoneReduce)` -> {reduce, calm, why};
-      `motionNow`, `reduceMotion` (moved from core/profile.js), `motionCalm`, `motionLevelOf`, `motionOfFor` (pure), `motionOf`,
-      `scrollBehavior`, `motionMs`, `motionEase` (easeCss goes); the Cuts token rule joined at applyTokens' `theme.rules` point.
-- [x] 3. core: profileResolve calls reduceMotionFor (r.motion); profileEnv reads `LAB.phone.reduce` first; themeClasses emits the
-      resolved `ts-motion-<follow|calm|reduced>`; theme table: Calm option, `--ts-duration-fade` 0.2 s, Reduced = 0.2 s, its Cuts set 0 s,
-      `ease-in-out-cubic`. `LAB.phone={lang,reduce}` moves to phone/preview-bar.js (the stand-in's home).
-- [x] 4. The 40 `.reduce` CSS lines -> `.ts-motion-reduced` (ambient loops also `.ts-motion-calm`); the media rule in base.css goes;
-      the 5 gaps (pin pulse, found flash, haptic flash, typing dots, tile-in); `.mv` fades 0.2 s (Cuts: 0 s); phone/shell.js's
-      `reduce` class goes; check_structure counts `.reduce` as a class (0).
-- [x] 5. The 92 `reduceMotion()` callers -> `motionOf(kind)` / `scrollBehavior()` per LANG_MOTION_MAP §2.2; Calm stops the
-      mascot's idle (3D, GL, 2D blink); transitions fade (motionMs("fade")) or cut.
-- [x] 6. Editor rows: Motion level + Calm (theme table), "Under Reduce Motion, a transition: Fades / Cuts" (`D.app.motion.reduced`,
-      ▸ a page opening under Reduced), the profile bar's Motion (its why), the preview bar's Phone Reduce Motion (`LAB.phone.reduce`).
-      Self-test sees the Cuts row (modelSig: the reduced durations).
-- [x] 7. Build at 0; LOOK: phone under Follow, Calm, Reduced (Fade, Cuts): card opening, sheet, a hint, the dock, a tour step; the
-      Editor rows. Judge and fix.
-- [x] 8. Tests: test10r (Node: reduceMotionFor, motionOf, every kind asked exists), test10s (browser: levels by real clicks, computed
-      styles and running animations; Phone stand-in; Editor rows reach the phone + Undo), each with MUTATE=1; update test10i, test10j,
-      test9s for the class; core set += test10r, test10s.
-- [ ] 9. Self-test every walk bad=0; `node run_tests.js --core`; rerun alone every test reading reduceMotion / .reduce / the knob.
-- [x] 10. Docs: PROTOTYPE_STRUCTURE (the motion rule, the count, module rows), README, STATE_MAP, LANG_MOTION_MAP (rows done).
+- [x] 1. core/theme.js: B1 `--ts-touch-target` (from CardTokens, replaces `--ts-space-7`), B6 `--ts-pill-radius` 24 / `--ts-chip-radius` 16
+      (no `--ts-radius-pill`), B8 `--ts-icon-stroke` a length 2px / Playful 3px, D1 `--ts-chrome-disc` 36 (D.theme.card: CardTokens.uss's),
+      B16 tonal dark #3A3631, B26 highlight dark <=14 %, B27/B28 Aurora 20 % / 9 %, C10 Glass Solid = blur 0 only, F27 `--ts-picture-dim`;
+      new PROPOSED where a role is missing (wall mark, correct / wrong fills). Rename the users.
+- [x] 2. The guide's palettes onto the roles: guide/dock.css (+ dock.js morph), guide/panel-look.css, guidance/present.css (`--bt-*`),
+      guide/teleprompter.css (`--tl*`), guide/highlight.css (`--hl*`: one wash, no color-mix), tour-end, tour, tell-more, game-ask,
+      controls, hero-start, focus, demo-hand, tour-scroll, saved-place, readalong, voice-test; world/camera-ask.css, guide-button.css/.js;
+      agent/agent.css (visitor parts); guidance/present.js glint.
+- [x] 3. Call 10's darks on every B surface (I12): no #0F1012 / #221D45 / #141312 / #1C1A21 left on a visitor surface.
+- [x] 4. Editor: App › Design system › "Additions for the ThemeAsset" (every proposed token, option, font, its values and its approval).
+- [x] 5. Build at 0; ratchet lowered; LOOK: guide, dock (4 Looks), a tour step, the card's dark sheet × Premium / Playful × light / dark.
+- [x] 6. Tests: test10g extended (card tokens vs CardTokens.uss, call 15/17 pins, C10); new test10t (Node: no palette left, the static
+      scan) + test10u (browser: the guide's reach by real profile-bar clicks; C10 Playful glass under Solid), each MUTATE=1; core set += them.
+- [x] 7. Self-test every walk bad=0; `node run_tests.js --core`; rerun alone every test reading the renamed variables / guide colours.
+- [x] 8. Docs: PROTOTYPE_STRUCTURE, README, STATE_MAP, THEME_MAP, COMPONENT_MAP (P3.1 done), `_4.1.7` v1, the merge plan tracker.

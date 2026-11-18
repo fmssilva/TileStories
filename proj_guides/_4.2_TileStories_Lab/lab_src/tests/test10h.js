@@ -103,7 +103,7 @@ const url = labUrl('#probe');
   await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300);
   const glass = () => R('var e=ph.querySelector(".xp-open");e?getComputedStyle(e).backgroundColor+" | "+getComputedStyle(e).backdropFilter:"none"');
   const s0 = await glass(); await tap('#ed [data-set="@D.wall.theme.glass"][data-v="solid"]'); await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300); const s1 = await glass();
-  ok('[knobs] Glass = Solid: the wall\'s Explore button on the solid tint (0.84, no blur), the blurred glass before (0.78, blur 28 px)', /0\.78\)/.test(s0) && /blur\(28px\)/.test(s0) && /0\.84\)/.test(s1) && /blur\(0px\)/.test(s1), [s0, s1]);
+  ok('[knobs] Glass = Solid: the wall\'s Explore button with no blur, its glass the look\'s own (0.78 under Premium: merge plan call 15 C10), the blurred glass before (0.78, blur 28 px)', /0\.78\)/.test(s0) && /blur\(28px\)/.test(s0) && /0\.78\)/.test(s1) && /blur\(0px\)/.test(s1), [s0, s1]);
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

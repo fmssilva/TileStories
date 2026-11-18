@@ -9,8 +9,8 @@
    keep a warm tint fading over Trail words behind it (the comet). Highlight style keeps its other ways: Sentence + word (a soft band on
    the sentence, the shape on the word), Fill (the said words stay tinted), One word (the shape alone, no tail). Glide = Word by word,
    or Reduce Motion: no glide, the shape is on the word at once; the tail stays. A new line: the shape grows from the word's start on its
-   line (it never crosses the text diagonally). Each place picks only its size and its colours, from its theme: --hlc (the light's
-   colour), --hla (the shape's strength), --hlln (the underline), --hlt (the tail's strength), --hlun (the words not yet said).
+   line (it never crosses the text diagonally). Each place picks only its size and which ink its words take (--hlun the words not yet
+   said, --hlink the words said); the light is the theme's one wash, --ts-highlight, its underline --ts-accent (guide/highlight.css).
    Unity: a TextMeshPro / UI Toolkit label with a highlight quad (a VisualElement behind the text) tweened between the words' bounds
    (DOTween, Ease.InOutCubic; the bounds from TMP_TextInfo.characterInfo, or the TextElement's glyph rects), the tail as per-character
    vertex colours fading (TMP colors32), the word's state a rich-text-free colour per character. */

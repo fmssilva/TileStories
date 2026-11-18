@@ -104,10 +104,10 @@
   "cubic-bezier (use named easing)": 12,
   "dashed border (Unity: a slot sprite)": 1,
   "filter drop-shadow/brightness/saturate": 2,
-  "gradient untagged": 2,
+  "gradient untagged": 1,
   "inherit": 5,
   "outline": 2,
-  "soft box-shadow untagged": 18,
+  "soft box-shadow untagged": 14,
   "transform: translate (use the translate property)": 5
  },
  "src/guide/autotour.css": {
@@ -132,11 +132,11 @@
   "clip-path": 1,
   "conic-gradient": 1,
   "cubic-bezier (use named easing)": 2,
-  "gradient untagged": 8,
+  "gradient untagged": 6,
   "inherit": 1,
   "mask": 4,
   "outline": 2,
-  "soft box-shadow untagged": 14,
+  "soft box-shadow untagged": 11,
   "transform: translate (use the translate property)": 7
  },
  "src/guide/focus.css": {
@@ -161,11 +161,10 @@
  },
  "src/guide/panel-look.css": {
   "@keyframes untagged": 1,
-  "backdrop-filter (camera glass only)": 2,
-  "filter drop-shadow/brightness/saturate": 2,
-  "gradient untagged": 10,
+  "backdrop-filter (camera glass only)": 1,
+  "gradient untagged": 1,
   "inherit": 1,
-  "soft box-shadow untagged": 10
+  "soft box-shadow untagged": 2
  },
  "src/guide/person.css": {
   "@keyframes untagged": 1,
@@ -173,7 +172,6 @@
   "transform: translate (use the translate property)": 3
  },
  "src/guide/readalong.css": {
-  "backdrop-filter (camera glass only)": 1,
   "inherit": 1
  },
  "src/guide/saved-place.css": {
@@ -181,16 +179,14 @@
  },
  "src/guide/teleprompter.css": {
   "@keyframes untagged": 7,
-  "backdrop-filter (camera glass only)": 1,
   "cubic-bezier (use named easing)": 2,
-  "filter drop-shadow/brightness/saturate": 1,
-  "gradient untagged": 2,
+  "gradient untagged": 1,
   "mask": 2,
   "transform: translate (use the translate property)": 8
  },
  "src/guide/tell-more.css": {
   "outline": 1,
-  "soft box-shadow untagged": 2
+  "soft box-shadow untagged": 1
  },
  "src/guide/tour-end.css": {
   "@keyframes untagged": 4,
@@ -198,12 +194,11 @@
   "filter drop-shadow/brightness/saturate": 2,
   "inherit": 2,
   "outline": 1,
-  "soft box-shadow untagged": 9,
+  "soft box-shadow untagged": 6,
   "transform: translate (use the translate property)": 3
  },
  "src/guide/tour-scroll.css": {
   "@keyframes untagged": 2,
-  "filter drop-shadow/brightness/saturate": 1,
   "soft box-shadow untagged": 1
  },
  "src/guide/tour.css": {
@@ -239,7 +234,6 @@
   "transform: translate (use the translate property)": 7
  },
  "src/world/camera-ask.css": {
-  "gradient untagged": 1,
   "soft box-shadow untagged": 5,
   "transform: translate (use the translate property)": 2
  },

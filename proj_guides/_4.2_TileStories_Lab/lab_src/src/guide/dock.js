@@ -192,14 +192,15 @@ function dkMorphEnd(my){if(G.morph===my)G.morph=null;var c=ph.querySelector(".gd
 function dkMorph(from,d,L){var old=ph.querySelector(".gd-morph");if(old)old.remove();var to=d?phRect(d):null;
   var mo=motionOf("transition");if(mo!=="play"){var ms=motionMs("fade");if(ms&&d&&d.animate)d.animate([{opacity:0},{opacity:1}],{duration:ms,easing:motionEase("out-cubic")});if(!d&&ms)dkStarIn(ms);return}
   var s=document.createElement("div");s.className="gd-morph lk-"+L+(d?" grow":" shrink");s.setAttribute("aria-hidden","true");s.innerHTML='<span class="gd-mstar">'+GBSTAR+'</span>';
+  var tok=function(n){return getComputedStyle(ph).getPropertyValue(n).trim()},btn=tok("--ts-action-button");
   var cs=d&&getComputedStyle(d),surf=d?(L==="prompter"?getComputedStyle(ph).getPropertyValue("--ts-sheet-open"):cs.backgroundColor):null,rad=d?(L==="prompter"?"28px":cs.borderRadius):null,star=function(r){return{left:r.l+"px",top:r.t+"px",width:r.w+"px",height:r.h+"px",borderRadius:Math.min(r.w,r.h)/2+"px"}};
   var go=function(a,b,ab,bb,ar,br){Object.assign(s.style,a,{background:ab,borderRadius:ar||a.borderRadius});ph.appendChild(s);s.style.transitionDuration=MORPH_MS+"ms";void s.offsetWidth;s.classList.add("go");Object.assign(s.style,b,{background:bb,borderRadius:br||b.borderRadius})};
   var end=performance.now()+MORPH_MS,my=G.morph={end:end};
   if(d){d.classList.add("gd-in","gd-in0");setTimeout(function(){d.classList.remove("gd-in0")},from.w>80?60:120);var A=star(from),B={left:to.l+"px",top:to.t+"px",width:to.w+"px",height:to.h+"px"};if(from.w>80){A.borderRadius=rad}
-    go(A,B,from.w>80?surf:"#16181C",surf,null,rad);setTimeout(function(){dkMorphEnd(my);s.remove()},MORPH_MS+20);return}
+    go(A,B,from.w>80?surf:btn,surf,null,rad);setTimeout(function(){dkMorphEnd(my);s.remove()},MORPH_MS+20);return}
   /* closing: into the ✦ (once it is drawn: the tour's at Compact, the card's after the tour) */
-  Object.assign(s.style,{left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:"28px",background:"rgba(22,24,28,.9)"});ph.appendChild(s);
-  requestAnimationFrame(function(){var tgt=dkStarAt();go({left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:"28px"},star(tgt),"rgba(22,24,28,.9)","#16181C");s.classList.add("into");
+  Object.assign(s.style,{left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:"28px",background:tok("--ts-panel")});ph.appendChild(s);
+  requestAnimationFrame(function(){var tgt=dkStarAt();go({left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:"28px"},star(tgt),tok("--ts-panel"),btn);s.classList.add("into");
     var w=ph.querySelector(".gbtn-wrap");if(w)w.classList.add("gd-arriving");setTimeout(function(){s.remove();var w2=ph.querySelector(".gbtn-wrap.gd-arriving");if(w2)w2.classList.remove("gd-arriving");dkMorphEnd(my)},MORPH_MS+20)})}
 function dkStarIn(ms){var w=ph.querySelector(".gbtn-wrap");if(w&&w.animate)w.animate([{opacity:0},{opacity:1}],{duration:ms,easing:"ease-out"})}
 /* the dock's markup reaches the phone's signature: its Look, its height at the start and its Open, its controls at Mini, its parts */

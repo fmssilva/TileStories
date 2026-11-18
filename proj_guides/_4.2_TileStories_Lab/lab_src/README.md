@@ -49,8 +49,10 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   by Unity**: a see-through colour (glass, a scrim) looks lighter here than on the phone, so the contrast is measured in linear light
   (`themeContrast`, the token test), never read off a Lab capture. **The token test** `tests/test10g.js` (Node, no browser) reads the Unity
   project's `Theme.default.uss` and the asset's knobs: every non-proposed token equal to Unity's in light and dark, the four accents,
-  every proposed token absent from Unity (it says when Unity adds one), and every text pair of both looks, both modes and every accent
-  7:1 (body) or 4.5:1 (other text) in linear light.
+  every proposed token absent from Unity (it says when Unity adds one), the card-level metrics equal to `CardTokens.uss`, the theme gate's
+  approved values (merge plan calls 15 and 17), and every text pair of both looks, both modes and every accent 7:1 (body) or 4.5:1 (other
+  text) in linear light. **App › Design system › Additions for the ThemeAsset** lists every value Unity does not hold yet, with its
+  state (approved, an approved value over Unity's, or awaiting the developer).
 - **Words:** `src/core/realstrings.json` (the framework's real words, with their owner part; `python strings.py` re-imports them
   from Unity's `CardStrings.asset`); the Lab's own words are in `src/core/words.js`'s `LABSTR`.
 - **Build:** `npm install` once here (acorn, for `check_structure.js`; playwright-core, for the tests: `tests/pw.js`, `PW=<path>` names another copy). `python build.py` writes `tilestories-lab.html` here
@@ -153,8 +155,12 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       point), the local server and the assets beside the page (`tools/serve.py`, `build.py`): every module reads the roots and loads its files.
     - `test10d`, `test10e` and `test10f`: the screen router and the non-AR path (`screen/router`, `screen/explore`), the four devices
       with the card's stops and the guide (`screen/device`), the publish layout (`tools/publish.py`): every screen and frame sits in them.
-    - `test10g` (1 s, Node) and `test10h`: the theme (`core/theme`, `editor/app-tab`): every token Unity's (or an approved deviation, call 10),
-      the contrast in linear light, the one mode and the wall's picks by real clicks, with Undo: every screen draws with them.
+    - `test10g` (1 s, Node) and `test10h`: the theme (`core/theme`, `editor/app-tab`): every token Unity's (or an approved value, calls 10
+      and 15), the card-level metrics CardTokens.uss's, the theme gate's items, the contrast in linear light, the one mode and the wall's
+      picks by real clicks, with Undo: every screen draws with them.
+    - `test10t` (1 s, Node) and `test10u` (about 60 s): the guide on the theme (`guide/*.css`, `guidance/present.css`, `world/*.css`,
+      `agent/agent.css`): no palette of its own, no literal outside its LAB parts, every colour it paints a resolved token in Premium and
+      Playful x light and dark (real clicks on the profile bar), Glass Solid leaving the colour to the look: the guide runs over every screen.
     - `test10i` (1 s, Node), `test10j` (about 20 s) and `test10k` (about 30 s): the profile and the kit (`core/profile`, `editor/kit`,
       `phone/settings`): the resolution (Expert forces Deep, auto look, the age band, the order), the profile bar and Settings by real
       clicks on one `P.profile`, Forget, every text at XL measured (nothing clipped or overlapping on the card and the dock), each kit
@@ -561,6 +567,17 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     with no animation, the tokens at 0 s, Undo; [phone] the preview bar's Phone motion with the visitor's pick The phone's ("the phone",
     the profile bar says it, no Undo step); [bar] the profile bar's Motion › Reduced ("the visitor"), › Phone: moving again.
     `MUTATE=1`: [levels], [phone], [cuts] turn red.
+  - *The guide's palettes onto the theme, merge P3.1* (`guide/*.css`, `guidance/present.css`, `world/camera-ask.css`, `world/guide-button.css`,
+    `agent/agent.css`, `guide/dock.js`, `guide/panel-look.js`): `tests/test10t.js` (Node, no browser) scans the guide's 27 files: [palettes]
+    no palette of its own declared or read (the dock's `--ink`…, `--bt-*`, `--tl*`, `--sk*`, `--hl*`); [literals] no colour literal outside
+    their LAB parts (the phone's request and Settings stand-ins, the Editor's demo chip and tables, the spotlight's authored dim) and the
+    guide's share of the ratchet at that floor; [roles] every `--ts-*` read exists in the table, every other `var()` a named non-colour slot;
+    [darks] no visitor file keeps B's old dark grounds (I12); [glass] every blur the app glass's, tagged for Unity's camera-blur shader.
+    `MUTATE=1` turns each red. `tests/test10u.js` (the guide's reach, real clicks on the profile bar): [reach] every colour the dock (four
+    Looks, Mini and Open), the teleprompter, the ✦'s menu and the tour's end paint, in Premium and Playful x light and dark, is a resolved
+    theme value; [follows] each part changes with the mode and with the look; [glass] call 15 C10: Playful's own glass shows under Glass
+    Solid (cream / navy, no blur), and Premium's Glass › Solid (a real click, one Undo step) keeps Premium's colour with the blur at 0.
+    `MUTATE=1` (a literal on Ink glass, Solid's old tint) turns [reach] and [glass] red.
   - *The theme on Unity's tokens, merge P1b.1* (`core/theme`, `editor/app-tab`, `phone/redraw`, `phone/settings`, `guide/panel-look`):
     `tests/test10g.js` (Node, no browser) checks [unity] every token of `D.theme` not flagged proposed equal to `Theme.default.uss` in light
     and dark, the four font tokens and the Default Mode; [count] none missing, none extra without the flag; [accents] the four accent

@@ -1,6 +1,6 @@
 {
  "agent/agent.css": {
-  "colours": 17,
+  "colours": 8,
   "curves": 0,
   "durations": 0,
   "small_type": 7
@@ -156,13 +156,13 @@
   "small_type": 0
  },
  "guidance/present.css": {
-  "colours": 201,
+  "colours": 30,
   "curves": 13,
   "durations": 32,
   "small_type": 9
  },
  "guidance/present.js": {
-  "colours": 4,
+  "colours": 0,
   "curves": 15,
   "durations": 10,
   "small_type": 0
@@ -180,31 +180,31 @@
   "small_type": 0
  },
  "guide/controls.css": {
-  "colours": 14,
+  "colours": 0,
   "curves": 0,
   "durations": 1,
   "small_type": 0
  },
  "guide/demo-hand.css": {
-  "colours": 9,
+  "colours": 0,
   "curves": 0,
   "durations": 2,
   "small_type": 0
  },
  "guide/dock.css": {
-  "colours": 209,
+  "colours": 0,
   "curves": 6,
   "durations": 32,
   "small_type": 8
  },
  "guide/dock.js": {
-  "colours": 4,
+  "colours": 0,
   "curves": 1,
   "durations": 0,
   "small_type": 0
  },
  "guide/focus.css": {
-  "colours": 11,
+  "colours": 1,
   "curves": 1,
   "durations": 9,
   "small_type": 1
@@ -216,19 +216,19 @@
   "small_type": 0
  },
  "guide/game-ask.css": {
-  "colours": 21,
+  "colours": 0,
   "curves": 0,
   "durations": 4,
   "small_type": 0
  },
  "guide/hero-start.css": {
-  "colours": 14,
+  "colours": 0,
   "curves": 1,
   "durations": 5,
   "small_type": 0
  },
  "guide/highlight.css": {
-  "colours": 15,
+  "colours": 0,
   "curves": 0,
   "durations": 1,
   "small_type": 0
@@ -240,7 +240,7 @@
   "small_type": 1
  },
  "guide/panel-look.css": {
-  "colours": 143,
+  "colours": 0,
   "curves": 0,
   "durations": 1,
   "small_type": 0
@@ -252,37 +252,31 @@
   "small_type": 0
  },
  "guide/readalong.css": {
-  "colours": 2,
+  "colours": 0,
   "curves": 0,
   "durations": 0,
   "small_type": 1
  },
- "guide/saved-place.css": {
-  "colours": 6,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 0
- },
  "guide/teleprompter.css": {
-  "colours": 8,
+  "colours": 0,
   "curves": 2,
   "durations": 8,
   "small_type": 2
  },
  "guide/tell-more.css": {
-  "colours": 24,
+  "colours": 4,
   "curves": 0,
   "durations": 1,
   "small_type": 3
  },
  "guide/tour-end.css": {
-  "colours": 39,
+  "colours": 0,
   "curves": 4,
   "durations": 12,
   "small_type": 3
  },
  "guide/tour-scroll.css": {
-  "colours": 8,
+  "colours": 0,
   "curves": 0,
   "durations": 3,
   "small_type": 0
@@ -294,7 +288,7 @@
   "small_type": 0
  },
  "guide/tour.css": {
-  "colours": 28,
+  "colours": 0,
   "curves": 2,
   "durations": 10,
   "small_type": 2
@@ -378,21 +372,15 @@
   "small_type": 0
  },
  "world/camera-ask.css": {
-  "colours": 25,
+  "colours": 0,
   "curves": 0,
   "durations": 6,
   "small_type": 2
  },
  "world/guide-button.css": {
-  "colours": 16,
+  "colours": 0,
   "curves": 0,
   "durations": 6,
   "small_type": 4
- },
- "world/guide-button.js": {
-  "colours": 5,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 0
  }
 }

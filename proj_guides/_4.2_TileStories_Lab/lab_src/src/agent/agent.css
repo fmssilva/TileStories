@@ -1,19 +1,18 @@
 /* v8t: Ask Azu, the live agent: link cards, offered actions, the source line; the Editor's panel and console */
 .agsrc{font:600 calc(11.5px*var(--ts-text-step,1))/1.3 var(--body);opacity:.72;margin:6px 0 2px;letter-spacing:.01em}
-.agsrc.gen{display:table;opacity:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 9px}
+.agsrc.gen{display:table;opacity:1;background:var(--ts-surface-2);border:1px solid var(--ts-hair);border-radius:999px;padding:3px 9px}
 .aglinks{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.aglink{appearance:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 8px;text-align:left;width:100%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#F4F1EA;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit}
+.aglink{appearance:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 8px;text-align:left;width:100%;border:1px solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit}
 .aglink b{font:700 calc(13.5px*var(--ts-text-step,1))/1.25 var(--body)}
-.aglink small{grid-column:1;font:500 calc(12px*var(--ts-text-step,1))/1.3 var(--body);opacity:.75}
+.aglink small{grid-column:1;font:500 calc(12px*var(--ts-text-step,1))/1.3 var(--body);color:var(--ts-ink-2)}
 .aglink i{grid-row:1/span 2;grid-column:2;font-style:normal;font-size:calc(20px*var(--ts-text-step,1));opacity:.6}
-/* round 15 (4.5:1): in the guide panel the cards and the source line take the panel's own colours (every Look, light and dark: 7:1 or more);
-   the wall's Ask about the view keeps the dark look above. Unity: the link card's USS reads the panel theme's variables */
-.gdock .aglink{border-color:var(--line);background:var(--chip);color:var(--ink)}.gdock .aglink small,.gdock .aglink i{opacity:1;color:var(--ink2)}
-.gdock .agsrc{opacity:1;color:var(--ink2)}
+/* the cards and the source line are the panel's roles wherever they sit (the dock, Ask about the view), light and dark: 7:1 or more */
+.gdock .aglink i{opacity:1;color:var(--ts-ink-2)}
+.gdock .agsrc{opacity:1;color:var(--ts-ink-2)}
 .agchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.agchip{appearance:none;border:1px solid rgba(255,255,255,.3);background:transparent;color:#F4F1EA;font:600 calc(13px*var(--ts-text-step,1))/1 var(--body);padding:9px 12px;border-radius:999px;cursor:pointer}
-.agchip.confirm span{display:inline-block;margin-left:6px;padding:3px 8px;border-radius:999px;background:#F4F1EA;color:#1B1B1B}
-/* the Editor */
+.agchip{appearance:none;border:1px solid var(--ts-line);background:transparent;color:var(--ts-ink);font:600 calc(13px*var(--ts-text-step,1))/1 var(--body);padding:9px 12px;border-radius:999px;cursor:pointer}
+.agchip.confirm span{display:inline-block;margin-left:6px;padding:3px 8px;border-radius:999px;background:var(--ts-ink);color:var(--ts-sheet-open)}
+/* the Editor (LAB: the Editor's own skin, never themed) */
 .agh{margin:12px 0 4px;font-weight:700;color:#E6E6E6;border-top:1px solid var(--u-edge);padding-top:8px}
 .agst{margin:3px 0}.agst b.ok{color:#7FD08A}.agst b.no{color:var(--u-dim)}
 .agnow{margin:6px 0 4px}
