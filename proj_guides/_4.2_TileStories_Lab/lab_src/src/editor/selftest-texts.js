@@ -2,7 +2,7 @@
 var TX_EXPECT={reading_minutes:1,guide_duration:1,pbar_tip_focus:1,term_crumb:1,test_tile_tag:1,test_tile_title:1,test_tile_line:1,test_demo_line:1,democard_title:1,democard_tag:1,pbar_label:1,pbar_focus:1,pbar_dev_phone:1,pbar_dev_tablet:1,pbar_camera:1,pbar_tip_camera:1,explore_open:1,term_eyebrow:1,close:1,visitor_settings:1,page_back:1,gallery_name:1,page_previous:1,page_next:1,locate_label:1,open_block_button:1,open_row_story:1,fun_fact_label:1,
  before_label:1,after_label:1,model_3d_hint:1,panorama_360_drag_hint:1,audio_play:1,test_demo_title:1,open_row_expand:1,guide_start:1,guide_block_title:1,guide_block_line:1};
 var TX_DOM={peek_next_label:"shown at Peek",show_on_wall_button:"shown on the sticky button",audio_pause:"after a tap on Play",term_read_more:"shown in the glossary popup",pbar_nocamera:"the bar without the camera",explore_wall:"Explore with the camera on"};
-var STW_TABS=["card","guide","words","global"];
+var STW_TABS=ED_TABS.map(function(t){return t.id});
 /* the walk's steps: its start, a tab's fields (the tab drawn, the state it starts from), one field worked and judged, its end */
 function stwStart(){emitLatestFirst("selfTestWords.before");ui.level=9;ui.op={};ui.single=false;LAB.ownAll=true;ui.txf="content"}
 function stwEnd(){noDraw=false;LAB.ownAll=false;ui.txf="all"}
@@ -41,10 +41,10 @@ function selfTestWords(){var res=[];stwStart();STW_TABS.forEach(function(tab){va
    1.9 min; slices of 20 fields with two signatures: 3.5 min. Both are kept: stwBefore (every field of a tab starts from the same
    state; checked equal on two fields first) and, for the page's own self-test, slices of STW_SLICE fields, each its own task (a
    MessageChannel message: no timer, so the headless run's virtual time does not move and its DOM dump waits for the end), the same
-   fields and the same judgement; its JSON says pending until the last slice */
+   fields and the same judgement; its JSON says pending until the last slice; a tab with no field (Experiences) is passed over */
 var STW_SLICE=20;
 function selfTestWordsAsync(done){var res=[],ti=-1,T=null,i=0,mc=new MessageChannel();stwStart();
-  var go=function(){var n=0;while(true){if(!T||i>=T.acts.length){noDraw=false;ti++;if(ti>=STW_TABS.length){stwEnd();mc.port1.onmessage=null;done(res);return}T=stwTab(STW_TABS[ti]);i=0}
+  var go=function(){var n=0;while(true){while(!T||i>=T.acts.length){noDraw=false;ti++;if(ti>=STW_TABS.length){stwEnd();mc.port1.onmessage=null;done(res);return}T=stwTab(STW_TABS[ti]);i=0}
       stwAct(T,T.acts[i++],res);if(++n>=STW_SLICE){mc.port2.postMessage(0);return}}};
   mc.port1.onmessage=function(){noDraw=true;go()};go()}
 /* the page's own #selftest (core/boot.js) walks the texts after the controls, in slices; the Editor's button keeps the one go */

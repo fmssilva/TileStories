@@ -228,14 +228,14 @@ const url = labUrl('#probe');
   const d4 = await demo('[data-fo="gd:i:ptjoke"] [data-gdjkshow]', '!!(G.gd.cur&&G.gd.cur.item.base==="ptjoke")&&!!ph.querySelector(".gdbub:not(.gd-out)")');
   ok('...pressed (one real click per kind of control): Prop (round 12: the breather in a tour), a season\'s Solemn day (its line and dates), a joke\'s ▸, a point\'s joke ▸', d1 && d2 && d3 && d4, [d1, d2, d3, d4]);
   await R('if(G.on)stopTour();gdStop("test");LAB.rowDemo=false');
-  await R(base); await editor('marker', { m3: true });
+  await R(base); await editor('places', { m3: true });
   await p.locator('select[data-sel="@ui.gdJkPoint"]').selectOption('torreao'); await W(300);
-  const jk = await R('var b=ed.querySelector(".gdjk");[ui.gdJkPoint,b?b.querySelectorAll("[data-tx]").length:0,b?b.textContent:"",!!b&&!!b.previousElementSibling&&/Solemn point/.test(b.previousElementSibling.textContent)]');
+  const jk = await R('var b=ed.querySelector(".gdjk");[ui.gdJkPoint,b?b.querySelectorAll("[data-tx]").length:0,b?b.textContent:"",!!b&&b.closest("[data-node]").dataset.node==="3.3.8"&&!!ed.querySelector(\'[data-node="3.3.1"] [data-set="@D.poi.solemn"]\')]');
   await p.locator('.gdjk [data-gdjkadd]').click(); await W(200);
   const jk2 = await R('[D.tour.ptJokes.torreao.length,TXOWN[D.tour.ptJokes.torreao[1]],ed.querySelectorAll(".gdjk [data-tx]").length]');
   await R(`var k=D.tour.ptJokes.torreao[1];D.words.tx[k]={en:"Zz new joke",pt:"Zz piada"};renderEditor()`);
   const jk3 = await R('var it=gdItems().filter(function(x){return x.id==="ptjoke:torreao"})[0];[it.jokes.length,gdLine(it,false,{n:1,jokes:it.jokes})]');
-  ok('Specific Marker › Guide script › Jokes (after the Solemn point row): the point (a real select), its line in each language, + Add a joke (a real click: a new line owned by {point}\'s joke), the new line said in turn', jk[0] === 'torreao' && jk[1] === 2 && /The Torreão \(1 joke\)/.test(jk[2]) && jk[3] && jk2[0] === 2 && jk2[1] === 'gd:i:ptjoke' && jk2[2] === 4 && jk3[0] === 2 && jk3[1] === 'Zz new joke', [jk, jk2, jk3]);
+  ok('Places › 3.3.8 Guide script › Jokes (the Solemn point is 3.3.1 Identity\'s): the point (a real select), its line in each language, + Add a joke (a real click: a new line owned by {point}\'s joke), the new line said in turn', jk[0] === 'torreao' && jk[1] === 2 && /The Torreão \(1 joke\)/.test(jk[2]) && jk[3] && jk2[0] === 2 && jk2[1] === 'gd:i:ptjoke' && jk2[2] === 4 && jk3[0] === 2 && jk3[1] === 'Zz new joke', [jk, jk2, jk3]);
   ok('The new words and their owners: gd_hunt, gd_season_* (the items), ptj_* ({point}\'s joke), the jokes (A joke), the old Moments\' asks (round 12: the Mascot\'s Try words)', await R('TXOWN.gd_hunt==="gd:i:hunt"&&TXOWN.gd_season_xmas==="gd:i:season"&&TXOWN.ptj_river_1==="gd:i:ptjoke"&&TXOWN.mascot_joke_3==="gd:i:joke"&&TXOWN.mascot_hungry==="s7mascot"&&TXOWN.gd_btn_hunt==="gd:overall"&&!!TX_DOM.gd_hunt&&!!TX_DOM.ptj_river_1'));
 
   lap('before 10');

@@ -104,7 +104,7 @@ ph.addEventListener("click",function(e){var p=e.target.closest("[data-azprop]");
 
 /* Moments and Water break after (link rows to Fun › On the tour) are gone (guidance round 14): 3 · Games on the tour holds the breather,
    the cookie and their On; Azu's section keeps only its own rows */
-/* Editor: Guide tab > Mascot gets its liveliness, mouth, moods, moments and a Try per play; Specific Marker > Guide script gets Solemn and each step's mood */
+/* Editor: Guide tab > Mascot gets its liveliness, mouth, moods, moments and a Try per play; Places › Guide script gets Solemn and each step's mood */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   addRows(d,"s7mascot",row("Tap on the mascot",pseg("D.guide.azuTap",["play","menu","point"],["Play","Opens the menu","Points to the ✦ button"]),"Play: a tap on the mascot (the guide's, or the one beside the guide's button) pokes it; it never opens the menu, so one gesture means one thing. Opens the menu: as before, a tap on the mascot opens the ✦'s menu (during a tour it shows or hides the dock). Points to the ✦ button: the mascot points at the ✦ and says “Need anything? Tap ✦”. Three quick taps and a long press always play. With Guide button = the mascot only, the mascot is the button and a tap opens the menu.")+
     row("Liveliness",pseg("D.guide.life",["lively","calm"],["Lively","Calm"]),"Lively: the mascot hops, reacts to every poke (6 reactions, never one of the last 3), sometimes tells a joke, and may stop once for a sip of water or a cookie. Calm: blinks, talks and points; a poke gets a wink; nothing unprompted.")+
@@ -114,7 +114,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
       "On the phone: a tap pokes, three quick taps tickle, a long press knocks the mascot over. They never pause the tour."));
   return d.innerHTML});
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var f=innerOf(d,"m3");if(!f)return d.innerHTML;
-  f.insertAdjacentHTML("afterbegin",row("Solemn point",pseg("D.poi.solemn",["false","true"],["No","Yes"]),"A memorial, a church, a tragedy: the mascot keeps a serious face, and no Fun shows on it (Guide › 3 · Games on the tour and 4 · The mascot speaks up › Fun: no game, no joke, no hunt invitation, no seasonal line; fixed)."));
+  f.insertAdjacentHTML("afterbegin",row("Solemn point",pseg("D.poi.solemn",["false","true"],["No","Yes"]),"A memorial, a church, a tragedy: the mascot keeps a serious face, and no Fun shows on it (Guide › 7.3 Games on the tour and 4 · The mascot speaks up › Fun: no game, no joke, no hunt invitation, no seasonal line; fixed)."));
   var st=ui.sel.gstep&&byId(D.tour.guideSteps,ui.sel.gstep),slot=st&&d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');
   if(slot)slot.insertAdjacentHTML("afterbegin",row("The mascot's mood",kSelectTag('data-azmood="'+st.id+'"')+Object.keys(MOODS).map(function(k){return'<option value="'+k+'"'+((st.mood||"smile")===k?" selected":"")+'>'+MOODS[k]+'</option>'}).join("")+'</select>',"The mascot's face during this step."));
   return d.innerHTML});
@@ -125,5 +125,5 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(life
 /* each row's demo: Azu tapped once (beside the ✦); a poke in the tour; the mouth and the mood on step 2; a water break */
 rowDemos({"D.guide.azuTap":{past:true,act:function(){var a=ph.querySelector(".azfab");if(a)gsTouch(a)},ring:".gbmenu|.azfab"},"D.guide.life":{tour:"g1",act:function(){azPoke()},ring:".mascot"},
   "D.guide.lips":{tour:"g1",ring:".mascot"},"D.guide.moods":{tour:"g1",ring:".mascot"}});
-/* Solemn point's demo (Specific Marker › Guide script): the tour on this point, Azu's face (serious when Yes) ringed */
+/* Solemn point's demo (Places › Guide script): the tour on this point, Azu's face (serious when Yes) ringed */
 rowDemos({"D.poi.solemn":{tour:"g1",ring:".mascot"}});

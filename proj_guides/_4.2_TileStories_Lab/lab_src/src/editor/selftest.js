@@ -18,7 +18,7 @@ function modelSig(){var cx={};emitLatestFirst("modelSig.before",cx);var keep=ui.
 /* the page opened as the self-test (#selftest, #selftest=<tab>,<tab>), and the tabs it walks (null: all) */
 function isSelfTest(){return location.hash==="#selftest"||location.hash.indexOf("#selftest=")===0}
 function selfTestTabs(){var m=location.hash.match(/^#selftest=(.+)$/);return m?decodeURIComponent(m[1]).split(","):null}
-var ST_TABS=["card","guide","marker","words","global","app"],stWalk=null;
+var ST_TABS=ED_TABS.map(function(t){return t.id}),stWalk=null;
 /* a tab the self-test walks this run (every tab when none was named) */
 function stWalks(tab){return!stWalk||stWalk.indexOf(tab)>=0}
 function selfTest(tabs){var res=[],seen={};stWalk=tabs||null;

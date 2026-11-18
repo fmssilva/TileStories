@@ -1,7 +1,7 @@
 /* The motion service (merge P2.3b, LANG_MOTION_MAP.md §3.2): the one home of what "Reduce Motion" and "Calm" mean. No module decides
    by itself what "reduced" means: it names its motion kind and asks motionOf(kind) what that kind does now (play, fade, cut, still,
    off); a scroll asks scrollBehavior(). The switch stays where THEME_MAP §3 put it: the visitor's pick P.profile.motion (phone /
-   reduced) and the author's level D.wall.theme.motion (the theme's motion knob: follow / calm / reduced, a look or an audience may pick
+   reduced) and the author's level wallTheme().motion (App › 1.2, a wall may override it in Places › 3.1) (the theme's motion knob: follow / calm / reduced, a look or an audience may pick
    it), resolved once by profileResolve (core/profile.js) through reduceMotionFor below. The phone and every Editor preview carry the
    resolved class ts-motion-<follow|calm|reduced> (core/theme.js's themeClasses): a style that moves keys its quieter form on it.
    Unity: ReduceMotionRule.Reduced(visitorChoice, level, phoneReduce) (static, pure, ThemeModeRule.Shown's shape), MotionService (plain

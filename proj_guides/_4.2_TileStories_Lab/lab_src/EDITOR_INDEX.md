@@ -871,7 +871,15 @@ Targets use version 2's node numbers (§4). The last column gives the audit item
 
 ### 5.1 · B (the merged Lab, audit A1: 181 items, 54 not OK)
 
-Tab order today: Global Scene, Specific Marker, Detail Card (`B:page/page.html:25-27`), Guide, App, Languages & Terms.
+**Done (merge P3.5a, `EDITOR_MIGRATION_MAP.md` §5.1):** the Lab's Editor is this tree. One registry, `B:editor/tree.js` (`ED_TABS`, `ED_NODES`,
+`ED_PLAN`), and one engine, `B:editor/plan.js` (`edDraw`), draw the eight tabs in §0's order; every row sits on one node (`data-node="<id>"`,
+the ids are this index's numbers), the planned nodes show the round that fills them, and `tests/test10x` holds the registry to §4 (ids,
+names, order). The rows below are where each B item sits now; the scope bar's rows (§4.0, P3.5b) and the items marked P4 / P5.3 are not built.
+
+**The Lab's node foldouts** (a node kept from today's foldout keeps its id; the others are `n:<id>`): 1.1 `ap:prof`; 2.2 `g:6`, 2.3 `g:0`,
+2.6 `g:10`; 3.3.8 `m3`, 3.3.9 `m4`, 3.3.10 `m5`; 4.0 `s0`, 4.1 `s1`, 4.2 `s2`, 4.3 `s3`, 4.4 `s4`, 4.6 `s5`, 4.7 `s8`; 7.1 `s7mascot`, 7.2 `gt1`,
+7.3 `gd:g:ontour`, 7.4 `gt4`, 7.5 `gt3`, 7.6 `gt0`; 8.1 `w1`, 8.2 `w2`, 8.3 `w3`. The Lab's tab ids: `app`, `global`, `places`, `card`,
+`library`, `exp`, `guide`, `words`.
 
 **Outside the tabs**
 

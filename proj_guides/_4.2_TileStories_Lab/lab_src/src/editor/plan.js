@@ -1,0 +1,120 @@
+/* The Editor's engine (EDITOR_MIGRATION_MAP.md §2.2; the Guide tab's placement plan, generalised to the eight tabs): edDraw(tab) builds the
+   documents the tab's nodes name (editor/tree.js, ED_SOURCES), places every part of ED_PLAN on its node, writes each node's number and
+   title (no module writes one), marks each node's foldout data-node="<id>" (a row's node is its closest [data-node]) and sends a part no
+   plan places to "Not placed yet", with a console warning the structure test fails on. A part placed on another tab's node is left out
+   here (one part, one node). edPart(id, draw) registers a small part drawn alone, so a tab never builds another tab's whole document.
+   Unity: the POI Editor's tab draw over the same registry (its Foldouts named by the node, in this order). */
+var ED_PARTS={};
+// A part drawn alone: its id and the function that returns its HTML (a foldout, usually), registered by the module that owns it
+function edPart(id,draw){ED_PARTS[id]=draw}
+function edTab(id){for(var i=0;i<ED_TABS.length;i++)if(ED_TABS[i].id===id)return ED_TABS[i];return null}
+function edNode(id){for(var i=0;i<ED_NODES.length;i++)if(ED_NODES[i].id===id)return ED_NODES[i];return null}
+function edNodeFo(n){return n.fo||"n:"+n.id}
+// A node's title, written here only: its number, its name and its sub-line
+function edNodeTitle(n){return'<span class="acct">'+n.id+' · '+esc(n.title)+'</span> <span class="sub">· '+esc(n.sub||"")+'</span>'}
+/* ----- where every part is placed (built once): a foldout id, a row key or a key pattern -> its node ----- */
+var ED_PLACED=null;
+function edPlaced(){if(ED_PLACED)return ED_PLACED;var P={fo:{},row:{},re:[]};
+  var walk=function(parts,node){(parts||[]).forEach(function(p){if(!p||typeof p!=="object")return;
+    if(p.fo){P.fo[p.fo]=node;walk(p.parts,node);walk(p.add,node)}if(p.all)P.fo[p.all]=node;if(p.part)P.fo[p.part]=node;
+    if(p.row){if(p.row instanceof RegExp)P.re.push([p.row,node]);else P.row[p.row]=node}})};
+  ED_NODES.forEach(function(n){P.fo[edNodeFo(n)]=n.id;walk(ED_PLAN[n.id],n.id)});return ED_PLACED=P}
+// The node a foldout or a row is placed on by the plan (null: where its module draws it)
+function edPlacedFo(id){return edPlaced().fo[id]||null}
+function edPlacedRow(key){if(!key)return null;var P=edPlaced();if(P.row[key])return P.row[key];for(var i=0;i<P.re.length;i++)if(P.re[i][0].test(key))return P.re[i][1];return null}
+/* ----- the parts ----- */
+// A row of a source by its label (the first not yet taken)
+function edRowByLabel(box,label){if(!box)return null;var rs=box.querySelectorAll(":scope > .row");for(var i=0;i<rs.length;i++){var lb=rs[i].querySelector("label");if(lb&&lb.firstChild?lb.firstChild.textContent===label:label===""&&lb&&!lb.textContent)return rs[i]}return null}
+// An owner's words: its Aa bar and the panels after it
+function edOwnWords(cx,o){var box=cx.box[o];if(!box)return"";var b=box.querySelector(":scope > .ownbar");if(!b)return"";var h=b.outerHTML,n=b.nextElementSibling;b.remove();
+  while(n&&n.classList.contains("ownpanel")){var x=n.nextElementSibling;h+=n.outerHTML;n.remove();n=x}return h}
+// A reference row: the value where it lives, read only, and the way there ("Edit in … ›"); never a second control (EDITOR_INDEX §1.1)
+function edRefRow(label,path,to,foId){var n=edNode(to),t=edTab(n.tab),v=path&&/^@?D\./.test(path)?getPath(path.replace(/^@/,"")):undefined;
+  return refRow(label,v!==undefined&&typeof v!=="object"?String(v):null,'data-gonode="'+esc(to)+(foId?'|'+esc(foId):"")+'"',"Edit in "+t.label+" › "+n.title,"Its one home is "+t.label+" › "+n.id+" "+n.title+": it is edited there, and shown here read only.")}
+function edBody(cx,parts){var h="";(parts||[]).forEach(function(p){
+  if(typeof p==="string"){var r=edRowByLabel(cx.from,p);if(r){r.remove();h+=r.outerHTML}return}
+  if(p.row){if(!cx.from)return;[].slice.call(cx.from.querySelectorAll(":scope > .row")).forEach(function(r){var k=rowKey(r);if(k&&(p.row instanceof RegExp?p.row.test(k):k===p.row)){r.remove();h+=r.outerHTML}});return}
+  if(p.all){var el=cx.el[p.all],box=cx.box[p.all];if(!el)return;cx.badge[p.all]=[].map.call(el.querySelectorAll(":scope > summary > .badge"),function(b){return b.outerHTML}).join("");el.remove();
+    if(box)[].slice.call(box.children).forEach(function(x){x.remove();h+=x.outerHTML});return}
+  if(p.part){var dr=ED_PARTS[p.part];if(dr)h+=dr();else console.warn("Editor tree: the part "+p.part+" is not registered (edPart)");return}
+  if(p.ref){h+=edRefRow(p.label,p.ref,p.to,p.at);return}
+  if(p.from){cx.from=cx.box[p.from]||null;if(p.borrow)return;if(cx.el[p.from])cx.el[p.from].remove();if(cx.from&&cx.srcs.indexOf(p.from)<0)cx.srcs.push(p.from);return}
+  if(p.h){h+='<div class="sub2 gth">'+p.h+(p.s?' <span class="sub">· '+p.s+'</span>':"")+(p.lab?' '+labOnlyTag():"")+'</div>';return}
+  if(p.cls){var n=cx.from&&cx.from.querySelector(":scope > ."+p.cls);if(n){n.remove();h+=n.outerHTML}return}
+  if(p.drop){if(cx.from)cx.from.querySelectorAll(":scope > ."+p.drop).forEach(function(x){x.remove()});return}
+  if(p.words){h+=edOwnWords(cx,p.words);return}
+  if(p.rules){h+=cx.rules;return}
+  if(p.fo){var e=cx.el[p.fo];if(e)e.remove();
+    if(!p.parts){if(!e)return;if(p.add){var a=edBody(cx,p.add),inn=e.querySelector(":scope > .inner");if(inn&&a)inn.insertAdjacentHTML("beforeend",a)}h+=e.outerHTML;return}
+    var keep=cx.from,inner=edBody(cx,p.parts);cx.from=keep;if(!inner.replace(/<div class="sub2 gth">[\s\S]*?<\/div>/g,"").trim())return;
+    h+=fo(p.fo,esc(p.t)+' <span class="sub">· '+esc(p.s)+'</span>',p.badge||null,inner,p.deep?3:2)}});return h}
+// Whatever a source the rows were taken from still holds once its node is drawn: never lost, said in the console
+function edLeft(cx,where){var h="";cx.srcs.forEach(function(s){var b=cx.box[s];if(!b)return;[].slice.call(b.children).forEach(function(x){if(!x.classList.contains("row")&&!x.matches("details,.note,table,div"))return;
+  if(edPlacedElsewhere(x,where.node))return;
+  console.warn("Editor tree: a part of "+s+" ("+(x.dataset.fo||(x.querySelector("label")||{}).textContent||x.className)+") has no place in ED_PLAN; shown at the end of "+where.title);h+=x.outerHTML;x.remove()})});cx.srcs=[];return h}
+// A part the plan places on another node (one part, one node): it is left out where its module drew it
+function edPlacedElsewhere(x,node){var id=x.dataset&&x.dataset.fo,k=x.classList&&x.classList.contains("row")?rowKey(x):null,at=id?edPlacedFo(id):edPlacedRow(k);return!!at&&at!==node}
+/* ----- a tab ----- */
+// The nodes of a tab, in the index's order (a node inside a node after its parent's own parts)
+function edNodesOf(tab,parent){return ED_NODES.filter(function(n){return n.tab===tab&&(n.parent||null)===(parent||null)})}
+// A node's foldout: its parts (or the round that fills it), its children nodes, its badges kept from the foldout of today it replaces
+function edNodeHtml(cx,n,body){var kids=edNodesOf(n.tab,n.id).map(function(k){return cx.drawn[k.id]}).join("");
+  if(n.planned)return planned(n.id+" · "+n.title,"Filled in "+n.planned+": "+n.sub+".",["ext","PLANNED · "+n.planned],edNodeFo(n),1);
+  return fo(edNodeFo(n),edNodeTitle(n),null,(body||"")+kids||" ",1).replace("<span class=\"sp\"></span>","<span class=\"sp\"></span>"+(cx.badge[edNodeFo(n)]||cx.badge[(ED_PLAN[n.id]||[{}])[0].all]||""))}
+function edDraw(tab){var lv=ui.level;if(String(ui.q||"").trim())ui.level=9;try{return edDrawAt(tab)}finally{ui.level=lv}}
+/* Find draws the tab whole (every lazy body built) and keeps what matches */
+function edDrawAt(tab){var T=edTab(tab)||ED_TABS[0];edWasMap();
+  var cx={from:null,srcs:[],box:{},el:{},badge:{},rules:"",drawn:{},docs:{}},nodes=ED_NODES.filter(function(n){return n.tab===T.id}),names=[];
+  if(T.src)names.push(T.src);nodes.forEach(function(n){(function walk(ps){(ps||[]).forEach(function(p){if(p&&p.src&&names.indexOf(p.src)<0)names.push(p.src);if(p&&p.parts)walk(p.parts)})})(ED_PLAN[n.id])});
+  names.forEach(function(s){var d=document.createElement("div");d.innerHTML=ED_SOURCES[s]();cx.docs[s]=d;
+    d.querySelectorAll("details[data-fo]").forEach(function(x){var id=x.dataset.fo;if(cx.el[id])return;cx.el[id]=x;cx.box[id]=x.querySelector(":scope > .inner")})});
+  /* the guide's document: everything inside its one section (s7); its fixed rules are a row of their own */
+  if(cx.docs.guide){var g=cx.docs.guide.querySelector('[data-fo="'+ED_ROOTS.guide+'"] > .inner'),ru=g&&g.querySelector(":scope > .row");if(ru&&/Fixed rules/.test(ru.textContent)){ru.remove();cx.rules=ru.outerHTML}}
+  /* drawn in T.first's order first (a node that borrows rows from another's parts), then the rest, deepest children first */
+  var order=nodes.slice().sort(function(a,b){var fa=(T.first||[]).indexOf(a.id)>=0?0:1,fb=(T.first||[]).indexOf(b.id)>=0?0:1;if(fa!==fb)return fa-fb;return(b.parent?1:0)-(a.parent?1:0)}),body={};
+  order.forEach(function(n){cx.from=null;body[n.id]=edBody(cx,ED_PLAN[n.id]);body[n.id]+=edLeft(cx,{node:n.id,title:n.id+" · "+n.title});if(n.parent)cx.drawn[n.id]=edNodeHtml(cx,n,body[n.id])});
+  var own=T.src?cx.docs[T.src]:null,root=own&&(ED_ROOTS[T.src]?own.querySelector('[data-fo="'+ED_ROOTS[T.src]+'"] > .inner'):own),head="",json="",rest="";
+  if(root){(T.head||[]).forEach(function(p){if(p.cls){var x=root.querySelector(":scope > ."+p.cls);if(x){x.remove();head+=x.outerHTML}}});
+    var j=root.querySelector(":scope > .json");if(j){j.remove();json=j.outerHTML}}
+  (T.head||[]).forEach(function(p){if(p.part&&ED_PARTS[p.part])head+=ED_PARTS[p.part]()});
+  /* a part no plan places: the end of the tab, said in the console (the structure test fails on it) */
+  if(root)[].slice.call(root.children).forEach(function(x){if(x.matches("details")){var i=x.querySelector(":scope > .inner");if(!i||!i.children.length||!i.textContent.trim()&&!i.querySelector(".row")){x.remove();return}}
+    if(edPlacedElsewhere(x,null)||Object.keys(ED_ROOTS).some(function(k){return ED_ROOTS[k]===x.dataset.fo})){x.remove();return}
+    if(!x.matches(".row,details,.note,table,div"))return;console.warn("Editor tree: "+(x.dataset.fo||(x.querySelector("label")||{}).textContent||x.className)+" has no place in ED_PLAN (tab "+T.label+")");rest+=x.outerHTML;x.remove()});
+  var h=accBar()+head;edNodesOf(T.id).forEach(function(n){h+=edNodeHtml(cx,n,body[n.id])});
+  if(rest)h+='<div class="edleft" data-node="?"><div class="sub2 gth">Not placed yet <span class="sub">· a part with no place in the Editor\'s tree (editor/tree.js, ED_PLAN)</span></div>'+rest+'</div>';
+  h+=json;(T.tail||[]).forEach(function(p){if(p.part&&ED_PARTS[p.part])h+=ED_PARTS[p.part]()});if(T.after)h=pipe(T.after,h);
+  var t=document.createElement("div");t.innerHTML=h;edMark(t,T.id);edDepths(t);edFind(t);accCount(t);return t.innerHTML}
+/* each node's foldout carries its id; a part placed on another node of this tab's draw (a joiner's late row) is taken out */
+function edMark(t,tab){ED_NODES.forEach(function(n){if(n.tab!==tab)return;var x=t.querySelector('[data-fo="'+cssq(edNodeFo(n))+'"]');if(x)x.dataset.node=n.id});
+  t.querySelectorAll("details[data-fo]").forEach(function(x){if(x.dataset.node)return;var at=edPlacedFo(x.dataset.fo),here=x.parentElement&&x.parentElement.closest("[data-node]");if(at&&here&&here.dataset.node!==at&&edNode(at).tab!==tab)x.remove()});
+  t.querySelectorAll(".row").forEach(function(r){var at=edPlacedRow(rowKey(r));if(at&&edNode(at).tab!==tab)r.remove()})}
+/* how deep each foldout opens (ui.level): its place in the tree, not where its module drew it (a module's deeper depth kept) */
+function edDepths(t){t.querySelectorAll("details[data-fo]").forEach(function(x){var id=x.dataset.fo,n=1,p=x.parentElement&&x.parentElement.closest("details[data-fo]");
+  while(p){n++;p=p.parentElement&&p.parentElement.closest("details[data-fo]")}
+  /* a node inside a node (3.3's) opens as a node: level 1 */
+  for(var q=x;q;q=q.parentElement&&q.parentElement.closest("details[data-fo]"))if(q.dataset.node&&edNode(q.dataset.node)&&edNode(q.dataset.node).parent)n--;
+  var dp=Math.max(n,+x.dataset.depth||0);ED_DEPTH_RULES.forEach(function(r){if(r[0].test(id))dp=r[1](n)});if(ED_DEEP[id])dp=n+1;x.dataset.depth=dp;if(isOpen(id,dp))x.setAttribute("open","");else x.removeAttribute("open")});
+  /* a foldout opened (a link, a step, Go to, a saved state) opens the nodes and foldouts that hold it: its place in the tree is in view */
+  t.querySelectorAll("details[data-fo]").forEach(function(x){if(ui.op[x.dataset.fo]!==true)return;var p=x.parentElement&&x.parentElement.closest("details[data-fo]");while(p){p.setAttribute("open","");p=p.parentElement&&p.parentElement.closest("details[data-fo]")}})}
+/* Find (0 · Editor tools): every tab's rows and foldouts by their words; a match opens its foldouts, the rest step aside */
+function edFind(t){var q=String(ui.q||"").trim().toLowerCase();if(!q)return;var hit=function(el){return el&&el.textContent.toLowerCase().indexOf(q)>=0};
+  t.querySelectorAll(".row").forEach(function(r){if(!hit(r.querySelector("label"))&&!hit(r.querySelector(".uses")))r.classList.add("edhide")});
+  [].slice.call(t.querySelectorAll("details[data-fo]")).reverse().forEach(function(d){var own=hit(d.querySelector(":scope > summary")),kid=d.querySelector(".row:not(.edhide), details[data-fo]:not(.edhide)");
+    if(own){d.querySelectorAll(".edhide").forEach(function(x){x.classList.remove("edhide")});d.setAttribute("open","")}else if(kid)d.setAttribute("open","");else d.classList.add("edhide")})}
+/* a saved open state of a foldout taken apart opens its new place (once) */
+function edWasMap(){Object.keys(ED_WAS).forEach(function(o){if(!ui.op.hasOwnProperty(o))return;var n=ED_WAS[o];if(!ui.op.hasOwnProperty(n))ui.op[n]=ui.op[o];delete ui.op[o]})}
+/* the top-level foldouts of a tab (its nodes: the self-test's NO DEMO check walks them) */
+function edTabSecIds(tab){return ED_NODES.filter(function(n){return n.tab===tab&&!n.parent&&!n.planned}).map(edNodeFo)}
+/* a foldout's path in the tree: its tab and the foldouts that hold it (Go to, Languages & Terms' links: goOwner) */
+var ED_PATHS=null;
+function edPaths(){if(ED_PATHS)return ED_PATHS;var Pl={},walk=function(parts,path){(parts||[]).forEach(function(p){if(!p||typeof p!=="object")return;
+    if(p.fo){var q=path.concat([p.fo]);Pl[p.fo]=q;walk(p.parts,q);walk(p.add,q)}else if(p.part)Pl[p.part]=path.concat([p.part]);else if(p.words&&!Pl[p.words])Pl[p.words]=path.slice()})};
+  ED_NODES.forEach(function(n){var path=n.parent?[edNodeFo(edNode(n.parent)),edNodeFo(n)]:[edNodeFo(n)];Pl[edNodeFo(n)]=path;walk(ED_PLAN[n.id],path)});
+  Object.keys(ED_WAS).forEach(function(o){if(!Pl[o]&&Pl[ED_WAS[o]])Pl[o]=Pl[ED_WAS[o]]});return ED_PATHS=Pl}
+// The tab a foldout's node belongs to, and the foldouts to open on the way (null: the plan does not name it)
+function edPathOf(o){var p=edPaths()[o];if(!p)return null;var n=null;ED_NODES.forEach(function(x){if(edNodeFo(x)===p[0])n=x});return n?{tab:n.tab,path:p.slice()}:null}
+/* a reference row's way there: its node's tab, the node open, the foldout it names open */
+ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gonode]");if(!b)return;e.stopPropagation();var q=b.dataset.gonode.split("|"),n=edNode(q[0]);if(!n)return;
+  ui.tab=n.tab;ui.q="";var pth=q[1]&&edPathOf(q[1]);(pth?pth.path:[edNodeFo(n)]).concat(n.parent?[edNodeFo(edNode(n.parent))]:[]).forEach(function(id){ui.op[id]=true});if(q[1])ui.op[q[1]]=true;renderEditor();
+  var f=ed.querySelector('[data-fo="'+cssq(q[1]||edNodeFo(n))+'"]');if(f){f.scrollIntoView({block:"start"});f.classList.add("cur")}});

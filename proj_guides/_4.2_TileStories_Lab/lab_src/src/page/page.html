@@ -2,10 +2,10 @@
 <header>
   <div class="kicker">TileStories · the app, its Detail Card and its guide · Editor Lab</div>
   <h1>TileStories Lab</h1>
-  <p class="lede">The whole flow: tap the marker on the wall, the card opens at its stop, drag it between Peek, Half and Full, jump with the bar, open a page. The Detail Card tab: 0 Preview &amp; Test, 1 Card, 2 Sections, 3 Blocks &amp; Components, 4 Motion &amp; Effects, 5 Card Controls, 6 Guide. Every text lives on the part that draws it (a button, a hint, a heading), one field per wall language. Every element has its <b>Demo content</b>; every block's demo is its block on the independent <b>demo card</b>. No Shared Content section. A fourth tab, <b>Languages &amp; Terms</b>: the wall's languages, one list of terms for the glossary and the search's synonyms (a term may have its own small page), and a check of every text, interface and content, editing the same values. From the smallest part to the whole card: <b>Motion</b>, <b>Interaction</b> and <b>Effects</b>, the <b>Elements</b> with named styles, <b>Patterns</b> made of elements, the <b>Block Library</b> built on them, then a marker's <b>card</b> (its blocks and their previews) and each block's <b>page</b> with its real content fields. Edit anything: the phone jumps to it, marks it EDITING and dims the rest. The floating bar on the phone switches light / dark, motion, language and screen.</p>
+  <p class="lede">The whole flow: tap the marker on the wall, the card opens at its stop, drag it between Peek, Half and Full, jump with the bar, open a page. The Editor follows the index's eight tabs, in this order: <b>App</b> (the profiles, the design system, the screens), <b>Global Scene</b> (the wall's markers), <b>Places</b> (the wall and each place: its card, its guide script, its audiences and lenses), <b>Detail Card</b> (the design every card follows: Test, Card, Sections, Blocks, Motion and card effects, Templates, Card Controls, See it as), <b>Library</b> (media looks), <b>Experiences</b>, <b>Guide</b> and <b>Languages &amp; Terms</b>. Each node carries its number; a planned node names the round that fills it. Every text lives on the part that draws it, one field per wall language; every element has its <b>Demo content</b>. From the smallest part to the whole card: <b>Motion</b>, <b>Interaction</b> and <b>Card effects</b>, the <b>Elements</b> with named styles, <b>Block layouts</b> made of elements, the <b>Block Library</b> built on them, then a place's <b>card</b> (its blocks and their previews) and each block's <b>page</b> with its real content fields. Edit anything: the phone jumps to it, marks it EDITING and dims the rest.</p>
   <nav class="steps" aria-label="The flow">
     <button type="button" data-step="1" aria-pressed="true"><b>1</b><div>Define<br><span>Motion, interaction, effects, elements</span></div></button>
-    <button type="button" data-step="2" aria-pressed="false"><b>2</b><div>Compose<br><span>Patterns</span></div></button>
+    <button type="button" data-step="2" aria-pressed="false"><b>2</b><div>Compose<br><span>Block layouts</span></div></button>
     <button type="button" data-step="3" aria-pressed="false"><b>3</b><div>Blocks<br><span>The Block Library</span></div></button>
     <button type="button" data-step="4" aria-pressed="false"><b>4</b><div>The card<br><span>Blocks and previews</span></div></button>
     <button type="button" data-step="5" aria-pressed="false"><b>5</b><div>A page<br><span>The story's content</span></div></button>
@@ -21,11 +21,7 @@
   <section class="ed" aria-label="POI Editor (mock)">
     <div class="edtitle">&#9881; <b>POI Editor</b> <span>· Lab mock of the Unity window</span></div>
     <div class="edtool"><button class="ubtn" type="button" id="undo" disabled title="Undo the last Editor change (Ctrl+Z)">&#8630; Undo</button><button class="ubtn" type="button" id="redo" disabled title="Redo the change undone (Ctrl+Y)">&#8631; Redo</button><span class="edsep" aria-hidden="true"></span><button class="ubtn" disabled>Load &amp; Populate Rig</button><button class="ubtn clear" disabled>Clear Rig</button><button class="ubtn save" disabled>Save All to JSON</button><button class="ubtn" disabled>Copy to StreamingAssets</button></div>
-    <div class="utabs" role="tablist">
-      <button class="utab g" role="tab" type="button" data-tab="global" aria-selected="false">Global Scene</button>
-      <button class="utab s" role="tab" type="button" data-tab="marker" aria-selected="false">Specific Marker</button>
-      <button class="utab c" role="tab" type="button" data-tab="card" aria-selected="true">Detail Card</button>
-    </div>
+    <div class="utabs" role="tablist"></div>
     <div class="edbody" id="ed"></div>
   </section>
 </div>
@@ -45,11 +41,11 @@
   <div class="card2">
     <h2>What to judge</h2>
     <ol>
-      <li>The layers in order: Motion, Interaction, Effects, Elements, Patterns, then Block Library. Easy to find things with the filters?</li>
+      <li>The layers in order: Motion, Interaction, Card effects, Elements, Block layouts, then Block Library. Easy to find things with the filters?</li>
       <li>Imported animation as a motion type (Rive, Lottie, video with alpha, Unity Animation) with a trigger: on view, loop, tap, scrub with the scroll.</li>
       <li>The interaction set: flip, hold, compare, swipe deck, scroll scrub, tilt, choice, hotspots. Missing one?</li>
       <li>Edges and line dividers as effects, and the Divider element picking one. Enough shapes?</li>
-      <li>Specific Marker in two parts: the card (blocks, previews, what a tap does) and the pages (content fields). Right split?</li>
+      <li>Places › a place's Card in two parts: the blocks (previews, what a tap does) and the pages (content fields). Right split?</li>
       <li>The phone's floating bar (theme, motion, language, focus, screen) and the Editor's foldout options at the top.</li>
     </ol>
     <p style="color:var(--muted)">Values in this Lab are experiments, not defaults: defaults are chosen in Unity on the real card.</p>

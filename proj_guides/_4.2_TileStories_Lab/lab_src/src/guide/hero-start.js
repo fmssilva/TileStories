@@ -25,7 +25,7 @@ on("renderPhone.after",function(){hsSettle()});
 /* On every new card: a card opened (a marker, a pin, an invitation, What next?) or another point's card made the open one glows again */
 function hsNewCard(){if(D.guide.heroGlow!=="card")return;clearTimeout(G.hs.t);G.hs.glow=false;G.hs.tapped=false;var b=scr.querySelector(".hero .gstart");if(b)b.classList.remove("hsglow");hsSettle()}
 on("card.opened",hsNewCard);on("point.opened",hsNewCard);
-/* the row, in Guide › 2 · The tour › Ways in › Start the guide (the button's own rows: Shown, its words, now its glow) */
+/* the row, in Guide › 7.2 The tour › Ways in › Start the guide (the button's own rows: Shown, its words, now its glow) */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   addRows(d,"s7hero",row("Start the guide glows",pseg("D.guide.heroGlow",["visit","card","off"],["Once per visit","On every new card","Off"]),
     "A soft warm glow and a slow pulse on Start the guide once the card has settled, gone when the visitor taps it. Once per visit (the default): it glows from the first card the visitor opens until the first tap on Start; after that no card glows again this visit. On every new card: each card the visitor opens glows again until its Start is tapped. Off: never. Reduce Motion: the glow without its pulse. Unity: GuideConfig.heroGlow, the glow a child image of the button, its pulse a USS transition loop."));

@@ -10,7 +10,7 @@
    azulejo navy; calls 15 and 17, the theme and component gates): it keeps Unity's name (or a proposed one) and the test pins its value.
    D.theme.card holds CardTokens.uss's card-level metrics the Lab's parts read (the test pins them to that .uss). A proposed token the
    developer has not approved yet carries awaiting: true (App › Design system › Additions for the ThemeAsset lists every one).
-   The wall's picks are D.wall.theme (WallConfigData, guess): its Default Mode and one option per knob. A look picks named options
+   The theme's picks are the app's default D.app.theme with the wall's override D.wall.theme over it, slot by slot (wallTheme(), D23) (WallConfigData, guess): its Default Mode and one option per knob. A look picks named options
    of the other knobs (Playful: cobalt, round, solid), read at draw time; its pick wins over the wall's for that knob.
    applyTokens() writes the table into one style element as class rules (ThemeUssGenerator's shape: .ts-app.ts-theme-default.
    ts-mode-<mode>, the font rule, then one rule per knob option: .ts-<knob>-<option>), again on every configChanged. Every root
@@ -37,10 +37,10 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-switch-thumb",value:"24px",proposed:true,note:"call 15 D6"},{name:"--ts-slider-thumb",value:"28px",proposed:true,note:"call 15 D7: the audio block keeps its own --ts-audio-knob"},
     {name:"--ts-bubble-tail",value:"12px",proposed:true,note:"call 15 D8: one tail for every bubble"},
     /* sizes the registry found missing (P3.2): W's App sizes with no Unity token, awaiting the developer (design_review/p32_approvals.html) */
-    {name:"--ts-button-height-s",value:"40px",proposed:true,awaiting:true,note:"W's small button (the M button is the 48 pt target)"},
-    {name:"--ts-button-height-l",value:"56px",proposed:true,awaiting:true,note:"W's large button (Start, the first-launch pages)"},
-    {name:"--ts-row-height",value:"56px",proposed:true,awaiting:true,note:"W's list row, one line"},
-    {name:"--ts-row-height-2",value:"72px",proposed:true,awaiting:true,note:"W's list row, two lines (or a picture)"}],
+    {name:"--ts-button-height-s",value:"40px",proposed:true,note:"W's small button (the M button is the 48 pt target)"},
+    {name:"--ts-button-height-l",value:"56px",proposed:true,note:"W's large button (Start, the first-launch pages)"},
+    {name:"--ts-row-height",value:"56px",proposed:true,note:"W's list row, one line"},
+    {name:"--ts-row-height-2",value:"72px",proposed:true,note:"W's list row, two lines (or a picture)"}],
   /* call 15 D9: the draw order of the layers, Lab only (UI Toolkit draws by child order, COMPONENT_MAP §3.2): never in the ThemeAsset */
   numbers:[
     {name:"--ts-layer-sheet",value:10,proposed:true,lab:true},{name:"--ts-layer-guide",value:14,proposed:true,lab:true},
@@ -147,9 +147,9 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-aurora-light",value:"#000000@0",proposed:true,note:"Aurora, the dark panels living light (none in light)"},
       {name:"--ts-aurora-light-2",value:"#000000@0",proposed:true},
       {name:"--ts-picture-dim",value:"#000000@0",proposed:true,note:"call 17 F27: none in light; black at 8 % over block pictures in dark"},
-      {name:"--ts-wall-mark",value:"#F2B544",proposed:true,awaiting:true,note:"the guide's marks on the wall (the found and near rings, the glint, the pointer): the camera is their ground, so one gold in both modes, with a --ts-chrome-glass-hero halo"},
-      {name:"--ts-correct-fill",value:"#17541B@0.1",proposed:true,awaiting:true,note:"a right answer's wash (--ts-correct at 10 %): its words stay --ts-ink, 7:1"},
-      {name:"--ts-wrong-fill",value:"#8E1B12@0.08",proposed:true,awaiting:true,note:"a wrong answer's wash (--ts-wrong at 8 %)"}],
+      {name:"--ts-wall-mark",value:"#F2B544",proposed:true,note:"the guide's marks on the wall (the found and near rings, the glint, the pointer): the camera is their ground, so one gold in both modes, with a --ts-chrome-glass-hero halo"},
+      {name:"--ts-correct-fill",value:"#17541B@0.1",proposed:true,note:"a right answer's wash (--ts-correct at 10 %): its words stay --ts-ink, 7:1"},
+      {name:"--ts-wrong-fill",value:"#8E1B12@0.08",proposed:true,note:"a wrong answer's wash (--ts-wrong at 8 %)"}],
     lengths:[
       {name:"--ts-rim-band",value:"3px"}],
     numbers:[
@@ -218,8 +218,8 @@ D.theme={key:"default",defaultMode:"light",
       {name:"--ts-aurora-light",value:"#8B5CF6@0.2",proposed:"developer 2026-11-17, call 15",note:"call 15 B27: capped at 20 % (the secondary words 7:1 where it peaks)"},
       {name:"--ts-aurora-light-2",value:"#38BDF8@0.09",proposed:"developer 2026-11-17, call 15",note:"call 15 B28: capped at 9 %"},
       {name:"--ts-picture-dim",value:"#000000@0.08",proposed:true,note:"call 17 F27"},
-      {name:"--ts-wall-mark",value:"#F2B544",proposed:true,awaiting:true},
-      {name:"--ts-correct-fill",value:"#8FD19E@0.1",proposed:true,awaiting:true,note:"dark at 10 %: at 14 % the ink over a card fell to 6.6:1 (Premium) and 6.3:1 (Playful)"},{name:"--ts-wrong-fill",value:"#F2A38F@0.12",proposed:true,awaiting:true}],
+      {name:"--ts-wall-mark",value:"#F2B544",proposed:true},
+      {name:"--ts-correct-fill",value:"#8FD19E@0.1",proposed:true,note:"dark at 10 %: at 14 % the ink over a card fell to 6.6:1 (Premium) and 6.3:1 (Playful)"},{name:"--ts-wrong-fill",value:"#F2A38F@0.12",proposed:true}],
     lengths:[
       {name:"--ts-rim-band",value:"1px"}],
     numbers:[
@@ -336,9 +336,17 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]}],
  type:{"displayFont": "fraunces_semibold", "displayWeight": 600, "bodyFont": "atkinson_next_regular", "bodyMediumFont": "atkinson_next_medium", "bodyBoldFont": "atkinson_next_bold"}};
-/* the wall's picks (WallConfigData, guess): the Default Mode (light: sunlight first, rule D1; follow = the phone's appearance) and
-   one option per knob */
-D.wall.theme={mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"};
+/* the theme's picks (EDITOR_INDEX D23): the app's default (D.app.theme, App › 1.2 Design system: what every wall shows and a new wall
+   starts with; the Default Mode light: sunlight first, rule D1; follow = the phone's appearance) and the wall's declared override
+   (D.wall.theme, Places › 3.1 The wall › Theme: empty until the wall sets one), resolved slot by slot (P3.5b adds the profile slots).
+   Unity: the app's config and WallConfigData (guess) */
+var THEME_PICKS=["mode","look","accent","roundness","density","glass","motion"];
+D.app.theme={mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"};
+D.wall.theme={};
+// The picks a wall shows: the app's default with the wall's own over it, one slot at a time (pure: Node-testable)
+function wallThemeOf(app,wall){var r={};THEME_PICKS.forEach(function(k){r[k]=wall&&wall[k]!==undefined?wall[k]:app[k]});return r}
+// The one reader of the theme's picks: every module asks it, none reads D.app.theme or D.wall.theme for a value
+function wallTheme(){return wallThemeOf(D.app.theme,D.wall.theme)}
 /* the font library (Unity: FontKeyLibrary): a key -> the face the Lab draws it with and Unity's file */
 var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraunces-SemiBold"},
   atkinson_next_regular:{css:'"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif',file:"AtkinsonHyperlegibleNext-Regular"},
@@ -420,8 +428,8 @@ function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&
 // Every token's value for a mode and the knobs' picks ({look, accent, ...}; missing = the wall's), laid in Unity's order
 function themeResolve(mode,picks){var out={},lay=function(set){THEME_KINDS.forEach(function(k){(set&&set[k]||[]).forEach(function(t){out[t.name]=t.value})})};
   lay(D.theme.shared);lay(D.theme.card);lay(themeModeSet(D.theme,mode));
-  var look=themeOption("look",picks&&picks.look||D.wall.theme.look);
-  THEME_KNOBS.forEach(function(k){var name=k==="look"?(look&&look.option):(picks&&picks[k])||(look&&look.picks&&look.picks[k])||D.wall.theme[k],o=themeOption(k,name);if(!o)return;
+  var wt=wallTheme(),look=themeOption("look",picks&&picks.look||wt.look);
+  THEME_KNOBS.forEach(function(k){var name=k==="look"?(look&&look.option):(picks&&picks[k])||(look&&look.picks&&look.picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
     lay(o.shared);lay(themeModeSet(o,mode))});
   /* the text step last: every size times it */
   var f=picks&&TEXT_STEPS[picks.text];if(f&&f!==1)Object.keys(out).forEach(function(n){if(/^--ts-size-/.test(n))out[n]=Math.round(parseFloat(out[n])*f*10)/10+"px"});

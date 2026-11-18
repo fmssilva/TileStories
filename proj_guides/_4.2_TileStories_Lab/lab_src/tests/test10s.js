@@ -30,7 +30,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: the class always follow, the phone\'s stand-in ignored, Cuts ignored by the modules');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=true;LAB.noCamera=false;LAB.rowDemo=true;LAB.phone.reduce=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
-    'P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";D.wall.theme.motion="follow";D.app.motion.reduced="fade";applyTokens();' +
+    'P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";D.app.theme.motion="follow";D.app.motion.reduced="fade";applyTokens();' +
     'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:depth":true};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(500);
   const steps = () => R('undoPast.length');
@@ -46,13 +46,13 @@ const url = labUrl('#probe');
   // ---------- [levels] ----------
   const f0 = await anims();
   ok('[levels] Follow (the phone off): ts-motion-follow, and the card moves (its loops running: the pins\' pulse, the hero\'s pan, the open row\'s nudge)', /ts-motion-follow/.test(await level()) && f0.some(a => a.inf), f0.filter(a => a.inf).map(a => a.n));
-  let s0 = await steps(); await tap('#ed [data-set="@D.wall.theme.motion"][data-v="calm"]'); await W(400);
+  let s0 = await steps(); await tap('#ed [data-set="@D.app.theme.motion"][data-v="calm"]'); await W(400);
   const c0 = await anims();
-  ok('[levels] Motion level › Calm (a real click): D.wall.theme.motion, ts-motion-calm on the phone, one Undo step, and no loop runs on the phone', (await R('D.wall.theme.motion')) === 'calm' && /ts-motion-calm/.test(await level()) && (await steps()) === s0 + 1 && !c0.some(a => a.inf), c0.filter(a => a.inf).map(a => a.n));
+  ok('[levels] Motion level › Calm (a real click): D.app.theme.motion, ts-motion-calm on the phone, one Undo step, and no loop runs on the phone', (await R('D.app.theme.motion')) === 'calm' && /ts-motion-calm/.test(await level()) && (await steps()) === s0 + 1 && !c0.some(a => a.inf), c0.filter(a => a.inf).map(a => a.n));
   const cOpen = await openStory();
   ok('[levels] ...Calm keeps the transitions: the Story\'s page still zooms out of its preview (a transform animation, not a fade)', cOpen.some(a => a.p.includes('transform')) && !(await R('!!PO.log[PO.log.length-1].fade')), cOpen.map(a => a.n + ':' + a.p.join('+')));
   await back();
-  s0 = await steps(); await tap('#ed [data-set="@D.wall.theme.motion"][data-v="reduced"]'); await W(400);
+  s0 = await steps(); await tap('#ed [data-set="@D.app.theme.motion"][data-v="reduced"]'); await W(400);
   ok('[levels] Motion level › Reduced (a real click): ts-motion-reduced on the phone, one Undo step, the duration tokens at 0.2 s (a transition keeps a 0.2 s fade, C13)', /ts-motion-reduced/.test(await level()) && (await steps()) === s0 + 1 && (await tok('--ts-duration')) === '0.2s' && (await tok('--ts-duration-slower')) === '0.2s', [await tok('--ts-duration'), await tok('--ts-duration-slower')]);
   const rIdle = await anims(), rOpen = await openStory(), rLog = await R('JSON.stringify(PO.log[PO.log.length-1])');
   ok('[levels] ...Reduced: on the card nothing runs, and the page opening holds only finite opacity animations of at most 0.2 s (a dissolve, no zoom)', !quiet(rIdle).length && rOpen.length > 0 && !quiet(rOpen).length && /"fade":true/.test(rLog), { idle: quiet(rIdle), open: rOpen, log: rLog });
@@ -65,7 +65,7 @@ const url = labUrl('#probe');
   ok('[levels] ...Reduced: a tour step with the dock and the mascot holds only finite opacity animations of at most 0.2 s (no loop, no travel)', dock && !quiet(rTour).length, quiet(rTour));
   await R('if(G.on)stopTour();""'); await W(300);
   await undo(); const u1 = await level(); await undo(); const u2 = await level();
-  ok('[levels] Undo: Calm again (ts-motion-calm), then Follow the phone (ts-motion-follow)', /ts-motion-calm/.test(u1) && /ts-motion-follow/.test(u2) && (await R('D.wall.theme.motion')) === 'follow', [u1, u2]);
+  ok('[levels] Undo: Calm again (ts-motion-calm), then Follow the phone (ts-motion-follow)', /ts-motion-calm/.test(u1) && /ts-motion-follow/.test(u2) && (await R('D.app.theme.motion')) === 'follow', [u1, u2]);
 
   // ---------- [cuts] ----------
   await R(reset); await W(400);

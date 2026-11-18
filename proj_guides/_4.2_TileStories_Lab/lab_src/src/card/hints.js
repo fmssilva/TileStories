@@ -1,4 +1,4 @@
-/* The card's Hints as Guidance's cues (Guide › 4 · Guidance › App › The card (cues)): each cue's element on the card (cueTargets, what the
+/* The card's Hints as Guidance's cues (Guide › 7.4 Guidance › App › The card (cues)): each cue's element on the card (cueTargets, what the
    scheduler reads), its look (cueStart: the grabber's nudge, the Locate label, the Navigation Bar's ring and tip, the Before / After sweep,
    the strip's slide, the underlined word's glow), where it shows (cuePlace: the phone brought to it); Card Controls > Hints as a view of the
    same data (each row reads Edited in Guidance and links there). When a cue may come, how often, Reduce Motion, one at a time and its
@@ -50,14 +50,14 @@ on("edCard.html",function(html){var d=document.createElement("div");d.innerHTML=
   var t=d.querySelector('[data-fo="s0tile"]');if(t)t.remove();
   var r1=rowEl(d,"s0card","Demo card"),r2=rowEl(d,"s0card","Components page");
   if(r1)r1.outerHTML=row("Tile on every card",pseg("LAB.test.on",["true","false"],["On","Off"]),"First on every marker's card, in Scene and Play only (never in a build). It opens Demo Components.")+
-    row("Demo Components",'<button class="ubtn sm" type="button" data-democard="" data-then="demo">Open it &#8250;</button>',"Every motion, interaction, effect, element and pattern, on real parts. Its first button opens the full demo card.")+
+    row("Demo Components",'<button class="ubtn sm" type="button" data-democard="" data-then="demo">Open it &#8250;</button>',"Every motion, interaction, effect, element and block layout, on real parts. Its first button opens the full demo card.")+
     row("Demo card",'<button class="ubtn sm" type="button" data-democard="">Open it &#8250;</button>',"Every block once, with its demo content (filled once from the Ribeira Palace, independent since). The tests read it, never a real point. Its X returns to where it was opened.");
   if(r2)r2.remove();
   var sb=d.querySelector('[data-fo="s0card"] .sub');if(sb)sb.textContent="· the tile on every card, Demo Components, and the full demo card";
   var lc=d.querySelector('[data-fo="s5loc"]');if(lc){var g=gdGroupById("card"),hw=gdGroupById("howto"),go=function(o,t){return'<button class="ubtn sm gdedited" type="button" data-goto="'+o+'">'+esc(t||"Edited in The mascot speaks up")+' &#8250;</button>'};
     var tb='<table class="tbl cueview"><thead><tr><th style="width:30%">Hint</th><th>Shows</th><th style="width:44%"></th></tr></thead><tbody>'+
       g.items.map(function(id){var it=D.guidance.items[id];return'<tr><td>'+esc(it.label)+'</td><td>'+esc(cueShowsWords(it))+'</td><td>'+go("gd:i:"+id)+'</td></tr>'}).join("")+'</tbody></table>';
-    var body='<div class="note">A view: the hints are Guide › 4 · The mascot speaks up › App › The card (cues), one cue each, taking turns with the guide\'s tips (one at a time, the cue room between a tip and a cue). Their words, how often, Done when and each one\'s demo are edited there.</div>'+
+    var body='<div class="note">A view: the hints are Guide › 7.4 The mascot speaks up › App › The card (cues), one cue each, taking turns with the guide\'s tips (one at a time, the cue room between a tip and a cue). Their words, how often, Done when and each one\'s demo are edited there.</div>'+
       row("Hints",'<div class="btnrow" style="margin:0"><span class="uses">'+(g.on?"On":"Off")+'</span>'+go("gd:g:card","Edited in Guide › The mascot speaks up › App › The card (cues)")+'</div>',"Small first-time cues, each at the moment its feature is in reach, through the guide's scheduler: never two at once and never with a tip, never while the visitor scrolls or touches, never in the card's first 1.5 s (the nudge and the label answer the opening itself). Off: none, the Locate label too.")+tb+
       row("How to use the card",'<div class="btnrow" style="margin:0"><span class="uses">'+(hw.on===false?"Off":[hw.inSettings?"In Settings":"",hw.inMenu?"in the ✦ menu":""].filter(Boolean).join(" and ")||"Hidden")+'</span>'+go("gd:g:howto","Edited in Guide › The mascot speaks up › Sequences › How to use the card")+'</div>',"The walkthrough of the card's controls, five steps through the guide's tour; only when asked (Settings, the ✦ menu's How does this work?), never on its own.");
     lc.insertAdjacentHTML("afterend",comp("s5hints","a view of Guide › The mascot speaks up › The card (cues) and How to use the card",body));var f=innerOf(d,"s5hints");if(f)f.insertAdjacentHTML("beforeend",ownbar("s5hints")+ownPanels("s5hints"))}
@@ -65,5 +65,5 @@ on("edCard.html",function(html){var d=document.createElement("div");d.innerHTML=
 FOCUS.s5hints=["card","#grab","half"];
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|LAB\\.test\\.on|test\\.on"));
 /* Tile on every card's demo: the card, its first section, the tile ringed (Off: the section without it) */
-/* one demo for the path row (Preview & Test, "LAB.test.on") and the components demo's switch (seg "test.on") */
+/* one demo for the path row (Test, "LAB.test.on") and the components demo's switch (seg "test.on") */
 var TEST_ON_DEMO={stop:"full",wait:0,scroll:".testtile|.gsec",ring:".testtile|.gsec"};rowDemos({"LAB.test.on":TEST_ON_DEMO,"test.on":TEST_ON_DEMO});

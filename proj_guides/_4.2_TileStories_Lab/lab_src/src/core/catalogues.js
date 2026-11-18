@@ -69,9 +69,9 @@ var LIB=[
  ["Community","Feedback","keep","Thumbs / stars.","buttons"],
  ["Visit","Wall Locator","keep","Where the point sits on the wall.","Map element"],["Visit","Today Map","keep","Directions.","Map element"],["Visit","Related","keep","Other points.","cards"],["Visit","Practical Info","keep","Hours, prices: data.","label / value pairs"],
  ["Meta","Sources","keep","Credits and licences.","list"],["Navigation","Contents","keep","Rebuild planned on the bar's pattern.","list"]];
-var GONE="Became patterns: Rich Text, Pull Quote, Process Steps, Fun Fact, Person. Merged: Story Chapters into Story, Zoom Image into Gallery, Show On Wall into the Locate Button, Swatches into an element. (Developer, 2026-10-31.)";
+var GONE="Became block layouts: Rich Text, Pull Quote, Process Steps, Fun Fact, Person. Merged: Story Chapters into Story, Zoom Image into Gallery, Show On Wall into the Locate Button, Swatches into an element. (Developer, 2026-10-31.)";
 var GROUPS=["about","stories","media","listen","play","visit"];
-/* content fields per kind (Specific Marker > a page) */
+/* content fields per kind (Places › a page) */
 var FIELDS={title:[["text","ltext","Text"]],eyebrow:[["text","ltext","Text"]],heading:[["text","ltext","Text"]],lede:[["text","ltext","Text"]],paragraph:[["text","ltext","Text"]],
  callout:[["title","ltext","Title"],["text","ltext","Text"],["back","ltext","Back (Flip)"]],pull_quote:[["text","ltext","Quote"],["cite","text","Attribution"]],list:[["items","litems","Items (one per line)"]],
  picture:[["img","img","Picture"],["cap","ltext","Caption"],["credit","text","Credit"]],picture_pair:[["imgs","imgs","Pictures (two)"],["cap","ltext","Caption"]],carousel:[["imgs","imgs","Pictures"],["cap","ltext","Caption"]],

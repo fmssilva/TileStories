@@ -33,7 +33,7 @@ function profileDefaults(){return{audience:"explorer",time:"",look:"auto",mode:"
 P.profile=profileDefaults();P.profile.asked=true;   /* the Lab's visitor has answered: Try (App › Profiles) asks again */
 
 // The whole profile resolved, in Unity's order: base -> look -> mode -> knobs -> text step. Pure: every input is an argument.
-// prof = P.profile, app = D.app, wall = D.wall.theme, env = {looks: {key: {picks}}, modes: [keys], themeMode, phoneMode, phoneReduce}
+// prof = P.profile, app = D.app, wall = the theme's picks (wallTheme(): the app's default, the wall's override over it), env = {looks: {key: {picks}}, modes: [keys], themeMode, phoneMode, phoneReduce}
 function profileResolve(prof,app,wall,env){var r={},A,look;
   r.audience=PROFILE_AUDIENCES.indexOf(prof.audience)>=0?prof.audience:"explorer";A=app.audiences[r.audience]||{};
   r.ageBand=r.audience==="family"?"7-11":"12+";
@@ -56,7 +56,7 @@ function profileEnv(){var looks={};themeOptions("look").forEach(function(o){look
   var mm=function(q){return!!(W.matchMedia&&W.matchMedia(q).matches)};
   return{looks:looks,modes:D.theme.modes.map(function(m){return m.key}),themeMode:D.theme.defaultMode,phoneMode:mm("(prefers-color-scheme: dark)")?"dark":"light",phoneReduce:LAB.phone&&LAB.phone.reduce!=null?!!LAB.phone.reduce:mm("(prefers-reduced-motion: reduce)")}}
 // The profile the phone shows now (cheap: about 6 ms for 1000 calls, measured in the page)
-function profileNow(){return profileResolve(P.profile,D.app,D.wall.theme,profileEnv())}
+function profileNow(){return profileResolve(P.profile,D.app,wallTheme(),profileEnv())}
 // The audience now, its definition, the time now, its definition (Reduce Motion as resolved: services/motion.js, motionNow)
 function audienceNow(){return profileNow().audience}
 function audienceDef(){return D.app.audiences[audienceNow()]}

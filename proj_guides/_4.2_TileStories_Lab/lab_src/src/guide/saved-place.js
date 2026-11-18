@@ -3,7 +3,7 @@
    end (Stop, the card closed, another point, the app left) leaves its place; its end clears it, and so does a start from the start. On the
    next open of that point (a reload is the next visit) the hero's button, the ✦ menu and A tour of {point}? offer "Continue the tour (step 5
    of 13)" beside "Start again"; Continue says one line first, "Where we were: …" (the step before's own words: no new fact), then the step.
-   A saved place expires (Forget after: 7 days, Never, 1 day, 30 days; the clock is Preview & Test › Today is, else the phone's); a tour
+   A saved place expires (Forget after: 7 days, Never, 1 day, 30 days; the clock is Test › Today is, else the phone's); a tour
    changed since (its source, written or from the card, or the step gone from it) starts again and Azu says so once. A place kept in the
    storage is offered on the next visit only (G.svVisit, the page's load). The Lab keeps it in this browser (localStorage, every access
    wrapped: with storage blocked nothing is kept for the next visit, the app works on, and the Editor says so).
@@ -24,7 +24,7 @@ function svStore(){if(G.svS!==undefined)return G.svS;try{var s=window.localStora
 function svRead(poi){var s=svStore(),v=null;if(s){try{v=s.getItem(SV_KEY+poi)}catch(e){v=null}}else v=G.svMem[poi]||null;try{return v?JSON.parse(v):null}catch(e){return null}}
 function svWrite(poi,o){var v=JSON.stringify(o),s=svStore();if(!s){G.svMem[poi]=v;return}try{s.setItem(SV_KEY+poi,v)}catch(e){G.svBlocked=true;G.svMem[poi]=v}}
 function svDrop(poi){delete G.svMem[poi];var s=svStore();if(!s)return;try{s.removeItem(SV_KEY+poi)}catch(e){}}
-/* now, by the app's clock: Preview & Test › Today is (that day, at the phone's time of day), else the phone's */
+/* now, by the app's clock: Test › Today is (that day, at the phone's time of day), else the phone's */
 function svNow(){var n=Date.now(),d=LAB.gdToday;if(!d)return n;var p=String(d).split("-"),t=new Date(n);return new Date(+p[0],+p[1]-1,+p[2],t.getHours(),t.getMinutes(),t.getSeconds()).getTime()}
 /* a point's tour as it is at rest (the open one's, or the one it would play), without its skipped steps */
 function svTour(poi){poi=poi||svPoi();var st;if(poi===svPoi())st=ui.fullSteps||D.tour.guideSteps;else{var t=typeof atTour==="function"&&POINTS[poi]?atTour(poi):null;st=t&&t.src==="written"&&t.written?t.written:POINTS[poi]&&typeof atSteps==="function"?atSteps(poi):[]}
@@ -65,7 +65,7 @@ on("cardScreen.html",function(h){if(!D.guide.heroButton||G.on||typeof inDemoCard
   var c=document.createElement("button");c.type="button";c.className="gcont";c.dataset.sv="cont";c.innerHTML='&#9654; '+esc(svLabel(of));gs.parentNode.insertBefore(c,gs);gs.parentNode.classList.add("svoff");return d.innerHTML});
 ph.addEventListener("click",function(e){var b=e.target.closest('[data-sv="cont"]');if(!b)return;e.stopPropagation();if(ui.view!=="card")goScreen("card");svContinue()},true);
 
-/* ----- the Editor: Guide › 2 · The tour › Ways in › Continue the tour (round 17b: one foldout for the one offer; its rows' keys kept) ----- */
+/* ----- the Editor: Guide › 7.2 The tour › Ways in › Continue the tour (round 17b: one foldout for the one offer; its rows' keys kept) ----- */
 function svAgo(ms){var m=Math.round(ms/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
 /* Kept now: a Stop in this visit first (what is offered now), then what this browser keeps for the next visit */
 function svNowText(){var poi=svPoi(),w=G.resumeAt&&(!G.resumeAt.poi||G.resumeAt.poi===poi);
@@ -79,7 +79,7 @@ function svNextText(poi){var s=svState(poi),nm=nameMid(L(pointOf(poi).hero.title
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   addRows(d,"s7resume",'<div class="note svone"><b>One way back into a stopped tour.</b> The same offer everywhere: “'+esc(fmt(TXT("sv_continue"),5,13))+'” and “'+esc(TXT("sv_again"))+'”, on the Stop toast, the ✦ menu, the hero\'s action row and A tour of {point}?. Within the visit, Continue goes back to the step and the sentence the Stop left. On a later visit, the mascot first says “Where we were: …” (the step before\'s own words), then the step. Start again, the tour\'s end or any start from the start clears it. Unity: GuideTourPlace.Offer, one source for the four places.</div>'+
     row("Remember where the visitor stopped",pseg("D.guide.svOn",["true","false"],["On","Off"]),"On: the place is also kept for the next visit. Each step a tour reaches is kept for its point (the step, the tour's source, the time), so a tour left before its end (Stop, the card closed, another point, the app left) is offered on the next open of that point, with the recap first. A tour changed since (another written tour or the one from the card, or its step gone) starts again, and the mascot says so once. Off: nothing kept for the next visit; within the visit a Stop is still offered (back to the sentence). Unity: PlayerPrefs (or the save file) per marker.")+
-    row("Forget after",psel("D.guide.svForget",[["7","7 days"],["never","Never"],["1","1 day"],["30","30 days"]]),"How long a saved place is offered (7 days); older, the tour starts from its start. The clock: Preview & Test › Today is, else the phone's.",true)+
+    row("Forget after",psel("D.guide.svForget",[["7","7 days"],["never","Never"],["1","1 day"],["30","30 days"]]),"How long a saved place is offered (7 days); older, the tour starts from its start. The clock: Test › Today is, else the phone's.",true)+
     row("Kept now",'<span class="uses svnow">'+esc(svNowText())+'</span>'+(svRead(svPoi())||G.resumeAt?' <button class="del" type="button" data-svforget="1">Forget it</button>':""),"What is offered for the open point: a Stop in this visit, and what this browser keeps for the next visit, as a visitor's phone would. Forget it clears both.",true),"When the visitor scrolls");return d.innerHTML});
 ed.addEventListener("click",function(e){var b=e.target.closest("[data-svforget]");if(!b)return;e.stopPropagation();svDrop(svPoi());G.resumeAt=null;renderAll(true)},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(svOn|svForget|"));

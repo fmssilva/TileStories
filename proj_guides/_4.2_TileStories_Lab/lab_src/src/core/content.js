@@ -56,7 +56,7 @@ var KWORDS={
 /* the wall's other points with a card of their own (guidance round 16, the developer: every point gets a tour from its card): the
    Torreão, the Terreiro do Paço, the Tagus and its ships. Each has its hero and its blocks with their own words (b.c); the palace's are
    D.poi.card, D.poi.hero and D.poi.story, kept here while another point is open. Opening a point (its pin, Azu's remark, A tour of {point}, the
-   marker, Specific Marker › Marker) is pointOpen: the card, the hero and the story become that point's, ui.m.poi names it, and
+   marker, Places › Marker) is pointOpen: the card, the hero and the story become that point's, ui.m.poi names it, and
    point.opened tells the guide (its tour). Unity: each marker's Detail Card asset; opening one is the card controller's Show(marker).
    Guidance round 16b: each hero's picture is a crop of the wall painting around its own point (crop: the wall, the point, the crop's
    height, where the point sits; drawn by card/hero.js's heroPaint; Unity: a uvRect on the wall's texture) */

@@ -172,9 +172,9 @@ ok('[call15] C10: Glass Solid sets the blur to 0 and lays no colour: the glass i
   { solidColours, solid: solidPrem['--ts-app-glass'], blur: blurPrem['--ts-app-glass'] });
 ok('[call15] F27 (call 17): --ts-picture-dim is none in light and black at 8 % in dark', lightAur['--ts-picture-dim'] === '#000000@0' && darkPrem['--ts-picture-dim'] === '#000000@0.08');
 const adds = cx.themeAdditions(), awaiting = adds.filter(x => x.state === 'awaiting').map(x => x.name);
-ok('[call15] the additions list (App › Design system) names every proposed token, option and font once; the roles this round found missing await approval',
+ok('[call15] the additions list (App › Design system) names every proposed token, option and font once; the roles P3.2 found missing approved by the developer (merge plan call 22): none awaits',
   adds.length >= 45 && new Set(adds.map(x => x.name)).size === adds.length && ['--ts-touch-target', '--ts-picture-dim', '--ts-highlight', 'glass: solid', 'fredoka_semibold'].every(n => adds.some(x => x.name === n)) &&
-  JSON.stringify(awaiting) === JSON.stringify(['--ts-button-height-s', '--ts-button-height-l', '--ts-row-height', '--ts-row-height-2', '--ts-wall-mark', '--ts-correct-fill', '--ts-wrong-fill']) &&
+  awaiting.length === 0 && ['--ts-button-height-s', '--ts-button-height-l', '--ts-row-height', '--ts-row-height-2', '--ts-wall-mark', '--ts-correct-fill', '--ts-wrong-fill'].every(n => adds.some(x => x.name === n && x.state === 'approved')) &&
   adds.filter(x => / \(CardTokens\)$/.test(x.name)).length === 7 && !adds.some(x => /--ts-layer-/.test(x.name)), { n: adds.length, awaiting });
 // P3.2: call 15 D2-D9 built as approved (D1 is the card's --ts-chrome-disc, D10 dropped); the sizes the registry found missing await approval
 const sh = n => (D.theme.shared.lengths || []).concat(D.theme.shared.numbers || []).find(t => t.name === n);
@@ -186,7 +186,7 @@ const layers = (D.theme.shared.numbers || []).filter(t => /^--ts-layer-/.test(t.
 ok('[D2-D9] D9: the layers’ draw order is one Lab-only scale (sheet < guide < cue < toast < dialog), never in the .uss nor the additions',
   layers.length === 5 && layers.every(t => t.lab === true && USS.indexOf(t.name) < 0) && layers.map(t => t.value).join() === [10, 14, 16, 18, 20].join(), layers.map(t => t.name + ' ' + t.value));
 const NEWS = { '--ts-button-height-s': '40px', '--ts-button-height-l': '56px', '--ts-row-height': '56px', '--ts-row-height-2': '72px' };
-ok('[D2-D9] the four sizes the registry found missing (W’s button S / L, the row’s one and two lines) are proposed and await approval', Object.keys(NEWS).every(n => sh(n) && sh(n).value === NEWS[n] && sh(n).awaiting === true));
+ok('[D2-D9] the four sizes the registry found missing (W’s button S / L, the row’s one and two lines) are proposed and approved (call 22)', Object.keys(NEWS).every(n => sh(n) && sh(n).value === NEWS[n] && sh(n).proposed === true && !sh(n).awaiting));
 ok('[D2-D9] D10 stays dropped (no --ts-sheet-dim); one scrim at 0.7', !all.includes('--ts-sheet-dim') && cx.themeResolve('light', {})['--ts-scrim'] === '#000000@0.7');
 // the look's component picks (P3.2): Playful's own values of the options that vary by theme
 const pc = cx.themeOption('look', 'playful').components;
@@ -216,10 +216,10 @@ ok('[contrast] the helpers: black on white 21:1, a colour on itself 1:1, 50 % bl
   Math.abs(cx.themeContrast(BLACK, WHITE) - 21) < 0.01 && Math.abs(cx.themeContrast(WHITE, WHITE) - 1) < 1e-9 && mid[0] === 188, mid);
 
 // ---------- [resolve] ----------
-D.wall.theme.accent = 'garden'; D.wall.theme.roundness = 'sharp'; D.wall.theme.look = 'premium';
+D.app.theme.accent = 'garden'; D.app.theme.roundness = 'sharp'; D.app.theme.look = 'premium';
 let p = cx.themePicks();
 ok('[resolve] Premium: the wall\'s picks show (garden, sharp)', p.look === 'premium' && p.accent === 'garden' && p.roundness === 'sharp' && cx.themeResolve('light', p)['--ts-accent'] === '#174F33' && cx.themeResolve('light', p)['--ts-radius-m'] === '8px', p);
-D.wall.theme.look = 'playful'; p = cx.themePicks();
+D.app.theme.look = 'playful'; p = cx.themePicks();
 const pv = cx.themeResolve('dark', p);
 ok('[resolve] Playful picks its own (cobalt, round, solid) over the wall\'s; its dark accent, radii, glass, face and text sizes', p.accent === 'cobalt' && p.roundness === 'round' && p.glass === 'solid' &&
   pv['--ts-accent'] === '#FFC83D' && pv['--ts-radius-m'] === '16px' && pv['--ts-app-glass'] === '#182050@0.97' && pv['--ts-size-body'] === '17px' && pv['--ts-ink'] === '#FFF8EC' &&

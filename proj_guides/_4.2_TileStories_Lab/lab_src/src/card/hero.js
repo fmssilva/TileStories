@@ -14,7 +14,7 @@ on("renderPhone.after",function(keep){fitHero();heroPaint();barAfterHero();edito
    picture's, at most), w (the crop's width, a fraction of the picture's, at most: 0.4, so a short hero at Half still shows its point and
    not the whole wall), fx, fy (where the point sits in the hero, fractions)}: drawn on the same file by background-size and -position (no new file),
    the point at (fx, fy) of the hero, never past the picture's edges; its motion drifts around the crop (hero.css, .hcrop). It holds while
-   the Picture is the wall's (Specific Marker › Header › Picture: another picture is drawn whole). Unity: the RawImage's uvRect on the
+   the Picture is the wall's (Places › Header › Picture: another picture is drawn whole). Unity: the RawImage's uvRect on the
    same texture (u0 = -x / width, v0 = 1 - (-y + H) / height, its width W / width and height H / height) ----- */
 function heroCropOf(){var c=D.poi.hero.crop;if(!c||typeof WALLS==="undefined")return null;var wl=WALLS[c.wall];if(!wl||IMG[D.poi.hero.pic]!==wl.img())return null;
   var p=(wl.pois||[]).filter(function(x){return x.id===c.at})[0];return p?{iw:wl.w,ih:wl.h,u:p.u,v:p.v,h:c.h||1,w:c.w||.4,fx:c.fx!=null?c.fx:.5,fy:c.fy!=null?c.fy:.4}:null}

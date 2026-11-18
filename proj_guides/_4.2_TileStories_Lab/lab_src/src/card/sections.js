@@ -61,8 +61,6 @@ on("renderPhone.after",function(keep){var nb=document.getElementById("navbar"),c
       '<span class="'+(L2.float&&motionOf("ambient loop")==="play"?"floatpin":"")+'" style="'+(L2.style==="glass"?"display:grid;place-items:center;width:"+(sz+14)+"px;height:"+(sz+14)+"px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 6px 16px rgba(0,0,0,.18)":"")+'">'+PIN.replace('<svg','<svg width="'+sz+'" height="'+Math.round(sz*1.33)+'"').replace(/#7fe3c4/g,hue[0]).replace(/#0e9a7c/g,hue[1])+'</span>';
     ph.appendChild(pin)}});
 
-/* ----- the Detail Card tab, reorganised ----- */
-function sectionTitle(n,t,sub){return'<span class="acct">'+n+" · "+t+'</span>'+(sub?' <span class="sub">· '+sub+'</span>':"")}
 /* ----- the sections' events ----- */
 ed.addEventListener("click",function(e){var t=e.target;
   if(t.closest("[data-seckind],[data-secicon],[data-seccol],[data-secmove],[data-secdel],[data-secadd],[data-blockdef],[data-poisec]"))e.stopPropagation();

@@ -79,8 +79,8 @@ const url = labUrl('#probe');
     hp[0] === 2 && /First visit.*Returning.*Family.*Expert.*Quiet.*Chatty/.test(hp[1]) && /Mix: App70 \/ 40 \/ 1535 \/ 20 \/ 10/.test(hp[1]) && /The breathing room×2×1×0\.6/.test(hp[2]) && /×0\.4×1×1\.5/.test(hp[2]) && /Returning: the app is known/.test(hp[3]), hp.slice(0, 3));
   // the audiences' Guidance preset
   await R(base + 'ui.tab="app";ui.level=1;ui.op={"ap:prof":true,s8look:true};renderEditor()'); await W(200);
-  const ar = await R('var tr=[].filter.call(ed.querySelectorAll(\'[data-fo="s8look"] tr\'),function(t){return(t.querySelector("td")||{}).textContent==="Guidance preset"})[0];[tr?[].map.call(tr.querySelectorAll("select"),function(x){return x.dataset.sel+"="+x.value}):[],tr?tr.querySelector("td").textContent:""]');
-  ok('App › Profiles › Audience: a row Guidance preset per audience (Family → Family, Explorer → First visit, Expert → Expert)', JSON.stringify(ar[0]) === JSON.stringify(['@D.app.audiences.family.guidancePreset=family', '@D.app.audiences.explorer.guidancePreset=first', '@D.app.audiences.expert.guidancePreset=expert']) && ar[1] === 'Guidance preset', ar);
+  const ar = await R('var tr=[].filter.call(ed.querySelectorAll(\'[data-fo="s8look"] tr\'),function(t){return(t.querySelector("td")||{}).textContent==="Guidance level"})[0];[tr?[].map.call(tr.querySelectorAll("select"),function(x){return x.dataset.sel+"="+x.value}):[],tr?tr.querySelector("td").textContent:""]');
+  ok('App › Profiles › Audience: a row Guidance level per audience (Family → Family, Explorer → First visit, Expert → Expert)', JSON.stringify(ar[0]) === JSON.stringify(['@D.app.audiences.family.guidancePreset=family', '@D.app.audiences.explorer.guidancePreset=first', '@D.app.audiences.expert.guidancePreset=expert']) && ar[1] === 'Guidance level', ar);
   // (the Editor off Looks per audience first: opening that foldout turns the phone to its part, the story page)
   await R('ui.tab="guide";ui.level=1;ui.op={};renderEditor()'); await W(500);
   await R(base + 'P.profile.asked=false;ui.view="card";ui.stop="half";renderPhone(false)'); await until('!!ph.querySelector(\'.onb [data-onb="family"]\')', 3000);
@@ -175,7 +175,7 @@ const url = labUrl('#probe');
   }
   await R('clearInterval(window.__chI)');
   ok('...each audience\'s Guidance preset row has its demo: that preset simulated, two visit-minutes ×10 on the wall ("×10 · Family → Family")', am.every(x => x[1]) && /^×10 · Family → Family · /.test(am[0][2]) && /^×10 · Expert → Expert · /.test(am[2][2]), am);
-  const sd = await R('ui.tab="guide";ui.level=9;ui.op={};renderEditor();var r=rowsWithoutDemo(guideSecIds());ui.level=1;ui.tab="card";renderEditor();r.concat(rowsWithoutDemo(["ap:prof"])).map(function(x){return x.key})');
+  const sd = await R('ui.tab="guide";ui.level=9;ui.op={};renderEditor();var r=rowsWithoutDemo(edTabSecIds("guide"));ui.level=1;ui.tab="card";renderEditor();r.concat(rowsWithoutDemo(["ap:prof"])).map(function(x){return x.key})');
   ok('...and the self-test\'s rule finds no row of the Guide tab or of App › Profiles without a demo', sd.length === 0, sd);
 
   // ---------- 7. the three scenes in Ask Azu's console, pressed as the developer does ----------

@@ -20,14 +20,14 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   await R('D.card.hints.on=false;LAB.previewBar=true;P.profile.lang="en";P.guide.mute=true;P.profile.motion="phone";P.profile.mode="phone";LAB.rowDemo=true;ui.level=9;ui.op={};G.gd&&(G.gd.manual=true)');
   if (process.env.MUTATE) {
-    await R('rowsWithoutDemoAll=function(){var keep=[ui.tab,ui.level,JSON.stringify(ui.op)],out=[];ui.level=9;ui.op={};ST_TABS.filter(stWalks).filter(function(t){return t!=="marker"}).forEach(function(tab){ui.tab=tab;renderEditor();rowsWithoutDemo().forEach(function(r){r.tab=tab;out.push(r)})});ui.tab=keep[0];ui.level=keep[1];ui.op=JSON.parse(keep[2]);return out}');
-    console.log('MUTATION: the Specific Marker tab is dropped from the NO DEMO check');
+    await R('rowsWithoutDemoAll=function(){var keep=[ui.tab,ui.level,JSON.stringify(ui.op)],out=[];ui.level=9;ui.op={};ST_TABS.filter(stWalks).filter(function(t){return t!=="places"}).forEach(function(tab){ui.tab=tab;renderEditor();rowsWithoutDemo().forEach(function(r){r.tab=tab;out.push(r)})});ui.tab=keep[0];ui.level=keep[1];ui.op=JSON.parse(keep[2]);return out}');
+    console.log('MUTATION: the Places tab is dropped from the NO DEMO check');
   }
 
   // ---------- 10.2: NO DEMO walks every tab ----------
   const nd = await R('rowsWithoutDemoAll().map(function(r){return r.tab+" "+r.key})');
   const per = await R('var o={},keep=ui.tab;ST_TABS.forEach(function(t){ui.tab=t;renderEditor();var k={};ed.querySelectorAll(".row").forEach(function(r){var x=rowKey(r);if(x)k[x]=1});o[t]=Object.keys(k).length});ui.tab=keep;renderEditor();o');
-  ok(`[every tab] The self-test's NO DEMO check walks every tab and finds no row without a demo (rows with a key: ${JSON.stringify(per)})`, nd.length === 0 && per.card >= 250 && per.guide >= 500 && per.marker >= 10, nd.slice(0, 10));
+  ok(`[every tab] The self-test's NO DEMO check walks every tab and finds no row without a demo (rows with a key: ${JSON.stringify(per)})`, nd.length === 0 && per.card >= 250 && per.guide >= 500 && per.places >= 10, nd.slice(0, 10));
   const ex = await R('Object.keys(ROW_DEMO_EXEMPT).map(function(k){return[k,ROW_DEMO_EXEMPT[k]]})');
   ok(`The exemptions are named, each with its reason (${ex.length}): rows the Lab's phone cannot show`, ex.length > 0 && ex.length <= 12 && ex.every(e => e[1].length >= 40) && await R('Object.keys(ROW_DEMO_EXEMPT).every(function(k){return!rowDemoOf(k)})'), ex.map(e => e[0]));
   // a row's demo taken away in the page (one per tab), and a row added with none (the Detail Card, the Specific Marker): reported NO DEMO
@@ -37,7 +37,7 @@ const url = labUrl('#probe');
     'window.__fake=1;D.card.ctl.noDemoRow="a";ui.m.noDemoRow="a"');
   const st = await R('var j=extPoint("selfTest.res").filter(function(f){return String(f).indexOf("rowsWithoutDemoAll")>=0})[0],r=j([]);showSelfTest(r);[r.map(function(x){return x.tab+" "+x.key}).sort(),JSON.parse(document.getElementById("selftest").dataset.json).bad.length]');
   await R('window.__fake=0;window.__drop=null;delete D.card.ctl.noDemoRow;delete ui.m.noDemoRow;ui.tab="card";renderEditor();document.getElementById("selftest").innerHTML=""');
-  const want = ['card @D.card.blockDefs.Gallery.o.look', 'card @D.card.ctl.bar.indicator', 'card @D.card.ctl.noDemoRow', 'guide @ui.gdSim', 'marker @D.poi.card.3.tap', 'marker @ui.m.noDemoRow'];
+  const want = ['card @D.card.blockDefs.Gallery.o.look', 'card @D.card.ctl.bar.indicator', 'card @D.card.ctl.noDemoRow', 'guide @ui.gdSim', 'places @D.poi.card.3.tap', 'places @ui.m.noDemoRow'];
   ok('[every tab] A row\'s demo taken away (Card Controls, a block\'s option, Guide › Preview & Test, a marker\'s block) or a row added with none (Detail Card, Specific Marker): each reported NO DEMO with its tab, counted as bad', JSON.stringify(st[0]) === JSON.stringify(want) && st[1] === want.length, st);
   ok('...the Global Scene tab has no option rows (its sections are Unity\'s existing ones, shown locked)', per.global === 0, per.global);
   console.log('TIME NO DEMO ' + Math.round((Date.now() - T0) / 1000) + ' s');
@@ -67,7 +67,7 @@ const url = labUrl('#probe');
   t('Preview & Test › Preview bar Shown = Hidden (change): the card, its top ringed where the bar was', await change('card', 'LAB.previewBar', 'false'), /^card\//, /chrome/); await R('LAB.previewBar=true;renderPhone(true)');
   // 1 · Card
   t('Card › Sheet › Opens at = Peek (change): the card at Peek, the sheet\'s top ringed', await change('card', 'D.card.cardCfg.openAt', 'peek'), /^card\/peek$/, /#grab/); await R('D.card.cardCfg.openAt="half"');
-  t('App › Look and mode › Accent ▸ (a swatch row): the Open Row it colours, ringed', await label('app', 'D.wall.theme.accent'), /^card\/full$/, /b_story"\] \.open/);
+  t('App › Look and mode › Accent ▸ (a swatch row): the Open Row it colours, ringed', await label('app', 'D.app.theme.accent'), /^card\/full$/, /b_story"\] \.open/);
   await W(450); const acc = await inView(); S_.push(['...the ringed Open Row is in view on the sheet', acc, acc]);
   t('Card › Sheet › Tap outside closes ▸: a tap on the camera closes the card, the wall ringed', await label('card', 'D.card.cardCfg.tapOutside'), /^card\/closed$/, /#wall/);
   // 2 · Sections
@@ -87,8 +87,8 @@ const url = labUrl('#probe');
   t('Motion › Rise › Easing = Spring (change, a motion row): the demo screen at Rise, ringed', mo, /^demo\//, /m:rise/);
   S_.push(['...the motion plays once (the change and its demo ask one play)', plays === 1, plays]); await R('motionById("rise").ease="out"');
   t('Motion › Rise › Comes in ▸: Rise ringed and played', await label('card', 'motion.from', '[data-fo="mo:rise"]', 'ui.sel.motion="rise";ui.op["mo:rise"]=true;ui.op["mt:entrance"]=true'), /^demo\//, /m:rise/);
-  t('Feedback › Haptics ▸: a tap buzzes, the ring where the phone vibrates', await label('card', 'D.card.fb.haptics'), /^card\/full$/, /hapring/);
-  t('App › Depth and motion › Motion level = Reduced (change): the section start ringed', await change('app', 'D.wall.theme.motion', 'reduced'), /^card\/full$/, /sec:stories/); await R('D.wall.theme.motion="follow";P.profile.motion="phone"');
+  t('Feedback › Haptics ▸: a tap buzzes, the ring where the phone vibrates', await label('app', 'D.card.fb.haptics'), /^card\/full$/, /hapring/);
+  t('App › Depth and motion › Motion level = Reduced (change): the section start ringed', await change('app', 'D.app.theme.motion', 'reduced'), /^card\/full$/, /sec:stories/); await R('D.app.theme.motion="follow";P.profile.motion="phone"');
   // 5 · Card Controls
   t('Card Controls › Navigation Bar › Indicator = Pill (change): the bar ringed', await change('card', 'D.card.ctl.bar.indicator', 'pill'), /^card\/full$/, /#navbar/); await R('D.card.ctl.bar.indicator="raised"');
   t('Card Controls › Contents sheet › Rows ▸: the sheet open, ringed', await label('card', 'D.card.ctl.contents.rows'), /^card\/full$/, /csheet/);
@@ -102,9 +102,9 @@ const url = labUrl('#probe');
   t('Guide › Guide panel › Panel ▸ (round 9\'s row, the same runner)', await label('guide', 'D.guide.panel'), /^card\/full$/, /gdock|gbar/);
   // Specific Marker
   await R('ui.sel.cblock="b_story"');
-  t('Specific Marker › The card › Story › Tap = Only the Open Row (change, a marker row): that block\'s Open Row ringed', await change('marker', 'D.poi.card.3.tap', 'orow'), /^card\/full$/, /b_story"\] \.open/); await R('D.poi.card[3].tap="inherit"');
-  t('Specific Marker › Guide script › Solemn point ▸: the tour, Azu\'s face ringed', await label('marker', 'D.poi.solemn'), /^card\/full$/, /mascot/);
-  t('Specific Marker › Pages › Page of = Gallery (change): the gallery page, its top bar ringed', await change('marker', 'm.page', 'gallery'), /^gallery\//, /topbar/); await R('ui.sel.page="story"');
+  t('Specific Marker › The card › Story › Tap = Only the Open Row (change, a marker row): that block\'s Open Row ringed', await change('places', 'D.poi.card.3.tap', 'orow'), /^card\/full$/, /b_story"\] \.open/); await R('D.poi.card[3].tap="inherit"');
+  t('Specific Marker › Guide script › Solemn point ▸: the tour, Azu\'s face ringed', await label('places', 'D.poi.solemn'), /^card\/full$/, /mascot/);
+  t('Specific Marker › Pages › Page of = Gallery (change): the gallery page, its top bar ringed', await change('places', 'm.page', 'gallery'), /^gallery\//, /topbar/); await R('ui.sel.page="story"');
   S_.forEach(([n, c, i]) => ok(n, c, c ? undefined : i));
   console.log('TIME samples ' + Math.round((Date.now() - T0) / 1000) + ' s');
 

@@ -4,7 +4,7 @@
    _3.8 section 3.4), kept on the phone only: per item, this visit's and the ever counts, the last shown, the line used, done and by
    what, dismissed, acted; per visit, its start, the time away, the tips started (at most n a minute), the ignored in a row and the
    breathing room's factor, the groups resting, whether the guide was heard; per visitor, the visits, met the guide (the tour's
-   introduction heard), the features used. A visit ends after 30 min away (gdLeave: Preview & Test > The visitor > Leave for 31 min);
+   introduction heard), the features used. A visit ends after 30 min away (gdLeave: Test > The visitor > Leave for 31 min);
    New visit keeps the ever part, Reset the visitor clears both; with Remember across visits Off every visit starts as a first visit.
    A tip ends acted (a tap, or the feature it teaches used), dismissed (swiped away, or Fewer like this?), ignored (its time ran out)
    or by the moment (the wall left, its target gone): the learning (gdLearn) reads how. The events (_3.8 section 3.2), each from the
@@ -17,8 +17,8 @@
    visit clock Time.unscaledTime since the visit started, the time away from OnApplicationPause.
    Round 7 (Fun): the tour moving on to its next step asks the scheduler at that moment (next.answer, context.moment = "between"): a
    Moment it picks shows (Azu's prop, mascot/azu2d.js) and holds the next step until it ends (a tap on the prop: acted; 8 s: ignored;
-   moment.ended); the context gives the tour's narration so far and whether its last step is next, today (Preview & Test › Today is) and a
-   Solemn day, and whether the phone is on a Solemn point (Specific Marker › Solemn point: on its card, or its point in the middle);
+   moment.ended); the context gives the tour's narration so far and whether its last step is next, today (Test › Today is) and a
+   Solemn day, and whether the phone is on a Solemn point (Places › Identity › Solemn point: on its card, or its point in the middle);
    a treasure found (hunt.found, world/camera-ask.js) retires the hunt's invitation. The memory keeps the variants seen (A joke: the
    least seen shows) and the pokes at an item's last start (a joke every third poke). The simulator gains the Moments between a tour's
    steps, a scripted visitor's audience and Solemn points, and a sixth visitor, Family on a Solemn wall. */
@@ -82,7 +82,7 @@ function gdOnCard(){return ui.view==="card"?ui.stop==="half"||ui.stop==="full":u
 function gdCtxBase(){var g=D.guidance,s=gdInForce(),md=gdTodayMD();return{on:!!g.on,breathing:gdRoomNow(s),cueRoom:+g.cueRoom||0,reduce:motionOf("cue")!=="play",limits:{perMinute:gdLimitNow(s.perMinute,s),perVisit:gdLimitNow(s.perVisit,s)},tau:+g.freshTau,
   learn:{ignore:g.learnIgnore!==false,dismiss:g.learnDismiss!==false},lively:guideLife()==="lively",solemn:!!(ui.m&&D.poi.solemn),aud:audienceNow(),
   today:md,solemnDay:gdSolemnDay(md)?gdDayWords(md):null}}
-/* round 7: on a Solemn point now: Specific Marker › Solemn point marks the marker's point (the Ribeira Palace): on its card, in a tour, or on
+/* round 7: on a Solemn point now: Places › Identity › Solemn point marks the marker's point (the Ribeira Palace): on its card, in a tour, or on
    the wall with that point in the middle (or no point in the middle); another point in the middle of the wall is not it */
 function gdSolemnNow(){if(!(ui.m&&D.poi.solemn))return false;if(ui.view==="card"&&ui.stop==="closed"&&!G.on){var c=gdCentral();return!c||c.id===(ui.m.poi||"painting")}return true}
 function gdContext(){var t=-Infinity,mv=G.gd.movedAt,wa=G.gd.wallAt,st=ph.querySelector(".stv"),sk=st&&(st.className.match(/\bst-(\w+)/)||[])[1];
@@ -129,7 +129,7 @@ function gdSlotsOf(it,V,c,items){if(it.ptJokes)return{id:it.point,point:it.point
   if(it.about!=="middle")return{n:nn};if(c===undefined)c=gdCentral();if(c&&c.tour)return{id:c.id,point:c.name,min:c.min,year:gdYearOf(c.id),n:nn};
   var p=(D.wall.wallPois||[]).filter(function(x){return x.card})[0];return{id:p&&p.id,point:p?L(p.name):"",min:tourMinutes(p&&p.id),year:p?gdYearOf(p.id):"",n:nn}}
 /* spoken (_3.8 decision 2): App as a bubble only; Content spoken once the visitor has heard the guide this visit, else a bubble */
-/* round 6: Spoken per item (As the kind / A bubble only / Spoken once the guide is heard); never while a screen reader is on (Preview & Test >
+/* round 6: Spoken per item (As the kind / A bubble only / Spoken once the guide is heard); never while a screen reader is on (Test >
    The visitor > Screen reader on, the Lab's stand-in for VoiceOver / TalkBack): the bubble is announced politely instead */
 function gdSpoken(it,o){if(LAB.gdSR)return false;if(o&&o.spoken!=null)return!!o.spoken;var h=!!P.gdVisitor.visit.heard;return it.spoken==="heard"?h:it.spoken==="kind"&&it.kindSpoken==="heard"&&h}
 /* a tip starts (the scheduler's choice, or pulled: an Editor demo, which never writes the memory) and ends */
@@ -254,7 +254,7 @@ function gdPull(id,why){var it=gdInstances(id)[0];if(!it)return false;if(it.abou
 function gdAdvance(ms){for(var k=0;k<ms;k+=250){G.gd.t+=Math.min(250,ms-k);gdTick()}}
 setInterval(function(){if(G.gd.manual||noDraw)return;G.gd.t+=250*G.gd.rate;gdTick()},250);
 gdLog("visit","a first visit");
-/* ----- the simulator (round 5, _3.8 section 7: Preview & Test › Simulate a visit). A scripted visitor on a fake visit clock, 0 to 20 min,
+/* ----- the simulator (round 5, _3.8 section 7: Test › Simulate a visit). A scripted visitor on a fake visit clock, 0 to 20 min,
    4 ticks a second as the service runs. Each tick asks the real scheduler (gdPick, no copy of it) with the scripted moment: the context's
    numbers from gdCtxBase (the room and the limits in force), the script's wall, card, tour and panels as the page would give them; a tip
    ends by the service's own rule (gdEnds) and the memory moves through the service's own bookkeeping (gdMemStart, gdMemEnd, gdLearn,
@@ -376,7 +376,7 @@ function gdSaid(it,text,now){var v=P.gdVisitor.visit,l=v.tips||(v.tips=[]);if(!t
 function gdTipsAgain(){var V=P.gdVisitor,keep=JSON.stringify(V);if(G.gd.cur)gdStop("Show the tips again");V.ever.items={};V.visit.items={};V.used={};V.visit.rest={};V.visit.fewer={};V.visit.starts=[];V.visit.ignoredRun=0;V.visit.breathMul=1;V.visit.lastEnd=null;V.visit.cueEnd=null;
   G.gd.tipsUndo=keep;gdLog("event","Show the tips again: the memory reset (the visitor's Tips settings kept)");return keep}
 function gdTipsUndo(){if(!G.gd.tipsUndo)return false;P.gdVisitor=JSON.parse(G.gd.tipsUndo);G.gd.tipsUndo=null;gdLog("event","Show the tips again undone: the memory back");return true}
-/* ----- round 8 (_3.8 section 6): the first pages, at the app's start. A launch (gdLaunch: the preview bar's and Preview & Test's Start the
+/* ----- round 8 (_3.8 section 6): the first pages, at the app's start. A launch (gdLaunch: the preview bar's and Test's Start the
    app) is the app opening: a first run (the visitor reset to a first visit, as Reset the visitor; the audience not yet asked; the camera
    not yet allowed, as a new install) or a later launch (the same visitor back: a new visit, with Remember across visits Off a first one).
    On a first run the pages run from Hello (gdPagesRun: First pages' On pages in order; Who's exploring only when Where to ask = At the

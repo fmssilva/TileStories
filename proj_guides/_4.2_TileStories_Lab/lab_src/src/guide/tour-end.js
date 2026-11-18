@@ -250,14 +250,14 @@ function teInvPlace(){var o=ph.querySelector(".teinv");if(!o)return;if(!teInvSho
 on("renderPhone.after",function(){teInvDraw()});
 function teInvGo(){var v=G.te.inv;if(!v)return;G.te.inv=null;teInvDraw();goScreen("card");if(v.cont&&typeof svContinue==="function")svContinue(v.id);else startTour()}
 
-/* ----- the Editor: Guide › 2 · The tour › The tour's end (after Ways in) ----- */
+/* ----- the Editor: Guide › 7.2 The tour › The tour's end (after Ways in) ----- */
 function teRingSel(key){key=String(key||"");if(/teWhere|teBlock/.test(key)){var sc=G.te.sc||teShowcase();return sc.ref==="hero"?".hero":'[data-ref="'+sc.ref+'"]'}
   if(/teSec\.qs|teQs|tq/.test(key))return".te-qs|.tepanel|.tepill";if(/teSec\.ask/.test(key))return".te-ask|.tepanel|.tepill";if(/teSec\.near|teNear|tePicks/.test(key))return".te-near|.tepanel|.tepill";
   if(/teSec\.act/.test(key))return".te-acts|.tepanel|.tepill";if(key==="asks")return".tebub|.teazu|.tepanel";if(/teStart/.test(key))return".tepill|.tepanel";return".tepanel|.tepill|.gdock|.gask"}
 /* each row's demo: the tour's last step played (its line said), then the end as configured, the part the row changes ringed */
 function teEndStep(){return(D.tour.guideSteps||[]).filter(function(s){return s.act==="end"&&!s.skip}).pop()||null}
 function teDemo(key,o){o=o||{};if(G.on)stopTour();var st=teEndStep();goScreen("card",{stop:"full"});setOverlay("settings",false);P.introSeen=true;G.te.demoKey=key;G.te.lineForce=o.line||null;
-  if(!st){renderPhone(false);G.te.demoKey=null;if(typeof gdChip==="function"){gdChip("This tour has no end step (Specific Marker › 3 · Guide script: Does = The end)");clearTimeout(G.teChipT);G.teChipT=setTimeout(function(){gdChip(null)},3200)}return}
+  if(!st){renderPhone(false);G.te.demoKey=null;if(typeof gdChip==="function"){gdChip("This tour has no end step (Places › Guide script: Does = The end)");clearTimeout(G.teChipT);G.teChipT=setTimeout(function(){gdChip(null)},3200)}return}
   renderPhone(false);G.demoTour=true;try{startTour({id:st.id})}finally{G.demoTour=false}}
 rowDemos(function(key){if(!/^D\.guide\.te[A-Z]/.test(key))return;return{act:function(){teDemo(key)},ringAfter:400,ring:function(){return G.te.open?teRingSel(key):".gdock|.gcap|.hero"}}});
 /* the Editor's words for a row: what the open point gets now (names, never ids) */

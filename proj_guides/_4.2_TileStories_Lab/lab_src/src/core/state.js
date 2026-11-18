@@ -3,7 +3,7 @@
        Unity asset or class that will hold it; the modules fill their parts.
    P   the visitor's profile and choices: Settings, the onboarding, the tour's own buttons. It never writes D; Forget clears it.
    ui  what is happening now: the phone's view and stop, the Editor's tab, selection and foldouts, timers.
-   LAB the Lab's own tools, never ported: Preview & Test, the preview bar, the self-test, the probe.
+   LAB the Lab's own tools, never ported: Test, the preview bar, the self-test, the probe.
    Set here: the Block Library's motions, interactions, effects, element styles and patterns, and the roots' first values. */
 var uid=200;function nid(p){return p+(++uid)}
 /* the guide's default voice set, by its id (the developer: the voice the Ribeira Palace's tour is told in) */

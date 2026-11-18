@@ -1,38 +1,23 @@
-# Plan tracker: Lab round P3.2, the component registry
+# Plan tracker: Lab round P3.5a · the Editor's tree (EDITOR_MIGRATION_MAP §5.1)
 
-Brief: `__AI_worker.md` "## And now" (P3.2). Spec: `COMPONENT_MAP.md` §5 row P3.2, §2.1-2.3, §6 decisions 1 and 6; merge plan §5 calls
-7, 15 (D2-D9), 17 (F1-F30), 19-20 (`EDITOR_INDEX.md` 1.2, §1.4).
-
-## Decisions (made here)
-- **Where:** a new area `src/components/` between the theme and the screens: `registry.js` (componentDef, the option resolver, the kit
-  page as a screen) + one module per W kit family (`buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`, `type`), each a
-  `.js` (its componentDefs: options, declared properties, html, kit states) and a `.css` (only `var(--ts-*)`), plus `frames.css` (Playful's
-  9-slice sprites, `assets/playful/`). Rejected: one W-style `ds.js` (no one home per family); 20 x 2 files (too fine for the families).
-- **How:** options are data. `componentDef(id, {name, unity, options:[{key, values, labels, def, varies}], props, html, kit})`; the
-  author's picks `D.app.components.<id>.<key>` (set once, by the registry from each option's `def`); an option that declares
-  `varies:"theme"` takes the look's pick from the theme table (`D.theme` look option `components`, like `picks`): Playful's values come
-  from the theme. The App tab draws every component's rows from the registry (one generic Editor code path, editor/app-tab.js);
-  each row's demo opens the kit page at that component. Rejected: Editor rows per module (Editor code in the domain modules);
-  per-instance overrides of values (EDITOR_INDEX §1.4: declared properties only).
-- **Classes:** Unity's USS names (`ts-btn`, `ts-btn--main`, `ts-btn--s`); every colour, size, radius, space and duration a token.
-- **Sizes:** D2-D9 built as approved (call 15); decision 1 settled: the CardTokens values the parts read join `D.theme.card` (pinned to
-  the .uss), the call-9 winners (E1-E6) as approved deviations; sizes the registry finds missing are new tokens awaiting approval.
-- **Scope:** the registry and its kit page only; the card's chrome, the dock and the panels move onto it in P3.3 / P3.4.
+Brief: `__AI_worker.md` "And now". Lab: `_4.2_TileStories_Lab/lab_src`. No git writes. No FULL run; close on CORE.
 
 ## Steps
-1. [x] Tokens: D2-D9 in `core/theme.js`, the card metrics, E1-E6 deviations, the awaiting sizes; D9 layers Lab-only.
-2. [x] `src/components/registry.js` + `frames.css` + Playful sprites in `assets/playful/`; build lists.
-3. [x] The 20 components in 8 family modules (js + css), each with options, props, kit states.
-4. [x] App › Design system › Components: one foldout per component, a row per option (one Undo step), its ▸ demo; modelSig.
-5. [x] Build at 0; captures: the kit page in Premium / Playful x light / dark; judge; fix.
-6. [x] Tests: `test10v` (every component, every option, real clicks; MUTATE), `test10g` extended (D2-D9, the card metrics), `test10w`
-   (the reach test's first half; MUTATE), `test9ea` updated.
-7. [x] Approval page `design_review/p32_approvals.html` (D2-D9, the three P3.1 roles, the new sizes; 4 profiles each).
-8. [x] Self-test every walk bad=0 (2140 / 2195 / 0, 28 min); `run_tests.js --core` 33 files green after test10f's asset count; test9ea green.
-9. [x] Docs: PROTOTYPE_STRUCTURE, README, STATE_MAP, THEME_MAP, COMPONENT_MAP (P3.2 done), the merge plan tracker.
-
-## Notes
-- Built: 20 components in `src/components/` (registry + 8 families), App › Design system › Components (one foldout each), the kit page.
-- Tokens: D2-D9 built; card metrics pinned; E1-E6 deviations; four sizes awaiting; the dark `--ts-correct-fill` lowered to 10 % (7:1).
-- Tests: test10v ALL PASS (mutation red), test10w ALL PASS (mutation red), test10g ALL PASS (mutation red), test9e/9ea Speeds row fixed.
-- Varies declarations are lists (`varies: ["theme"]`, the Architect's note for P3.5).
+1. [x] Registry + engine: `editor/tree.js` (ED_TABS, ED_NODES, ED_PLAN, ED_SOURCES, ED_ROOTS), `editor/plan.js` (edDraw, edBody, edPart,
+   node titles, data-node, planned nodes, "Not placed yet" + console warning, edDepths, edFind, edPaths, reference rows); `shell.js` draws
+   the eight tab buttons from ED_TABS; the page.html buttons and the three self-running inserts gone; build.py MODULES.
+2. [x] Tab id `marker` -> `places` (src + tests); ST_TABS / STW_TABS from ED_TABS; runtest8.ps1's walks name the eight tabs.
+3. [x] The moves of §1 as ED_PLAN parts (App 1.1-1.6, Global 2.1-2.7, Places 3.1-3.3.10 with the places' tree, Detail Card 4.0-4.7,
+   Library 5.1-5.7, Experiences 6.0-6.3, Guide 7.0-7.6, Languages & Terms 8.1-8.3); edPart for Feedback, Sound, Media, the Settings
+   note, the topic list, Who's exploring, Audience in Settings, the wall's Theme, the starters; reference rows (Expand Row -> 4.1, First
+   pages -> 7.4); no module writes a section number. Differences from the map: EDITOR_MIGRATION_MAP §8.
+4. [x] 0 · Editor tools on every tab: Open to level, Find (every row and foldout), the card's chips, the accordion bar; the steps bar
+   (Block layouts, one listener, 4-5 open Places); Follow my edits.
+5. [x] The retired words (§1.9) out of the eight tabs (test10x: 0); Status -> Condition left to P6.1.
+6. [x] D23: `D.app.theme` + `D.wall.theme` `{}`, one resolver `wallTheme()`; readers moved; Places › 3.1 › Theme (Overridden · Reset).
+7. [x] `check_structure.js` (unplaced, sectionNumbers) at 0; `tests/test10x.js` green, MUTATE red on [plan] and [parity]; D23 by real clicks.
+8. [ ] LOOK (after the self-test): the eight tabs at level 1 and full depth, phone Premium light + Playful dark; click counts.
+9. [~] CORE: green but test9da and test9se (page load over 30 s: the PC on battery, every draw about 3x slower); the self-test rerun on the final build
+   (the reference row's `at` fix); the edited non-core test files not rerun (mechanical: tab id and the theme's setup lines).
+11. [x] Plan call 22: the 7 awaiting tokens approved in core/theme.js (light and dark), test10g updated and green.
+10. [ ] Docs: PROTOTYPE_STRUCTURE [x], STATE_MAP [x], EDITOR_INDEX [x], EDITOR_MIGRATION_MAP §8 [x], README (core set, the walks) [x].

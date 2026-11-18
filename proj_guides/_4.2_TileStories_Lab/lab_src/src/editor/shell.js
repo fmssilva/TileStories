@@ -1,4 +1,4 @@
-/* The Editor's shell: renderEditor and renderAll, the tabs, setOpt and the Editor's own events (Undo's write point); the row helpers (rowEl, setRow, addRows, dropRow). Every widget is built by editor/kit.js. */
+/* The Editor's shell: renderEditor (editor/plan.js's edDraw over the tree) and renderAll, the tab buttons (editor/tree.js's ED_TABS), the steps bar, setOpt and the Editor's own events (Undo's write point); the row helpers (rowEl, setRow, addRows, dropRow). Every widget is built by editor/kit.js. */
 /* ---------- Editor ---------- */
 var ed=document.getElementById("ed");
 function contentAt(path){var ans=firstAnswer("contentAt.answer",path);if(ans!==undefined)return ans;var p=path.split("."),r=byId(D.poi.story,p[0]);if(!r)return null;if(p[1]==="c")return r.c=r.c||{};var j=+p[1].slice(1);return r.slots[j]=r.slots[j]||{}}
@@ -6,7 +6,7 @@ var lastRender=0;
 /* noDraw: the self-test works the Editor's controls without drawing the Editor or the phone (show only sets the view) */
 var noDraw=false;
 function renderEditor(){if(noDraw)return;emitLatestFirst("renderEditor.before");lastRender=performance.now();document.querySelectorAll(".utab").forEach(function(t){t.setAttribute("aria-selected",String(t.dataset.tab===ui.tab))});
-  var h=firstAnswer("renderEditor.tab");ed.innerHTML=h!==undefined?h:ui.tab==="card"?edCard():ui.tab==="marker"?edMarker():edGlobal();
+  ed.innerHTML=edDraw(ui.tab);
   /* the foldouts this draw opens fire their own toggle event later (after the rest of the task, the phone's draw too): each is marked, so
      it is always quiet (edQuiet), however long the task ran */
   lastRender=performance.now();ed.querySelectorAll("details[open]").forEach(function(d){d._rt=1});emit("renderEditor.after")}
@@ -70,7 +70,7 @@ ed.addEventListener("click",function(e){var t=e.target;
   var a=t.closest("[data-add]");if(a){
     if(a.dataset.add==="motion"){var ty=a.dataset.type,base=D.blocks.motions.filter(function(m){return m.type===ty})[0],m=JSON.parse(JSON.stringify(base));m.id=nid("mo");m.name="New "+TYPES[ty];PATH[m.id]=PATH[base.id];D.blocks.motions.push(m);ui.sel.motion=m.id;ui.sel.layer="motion";ui.op["mo:"+m.id]=true;renderAll(true);show("demo","m:"+m.id);return}
     if(a.dataset.add==="style"){var bs=styleById(ui.sel.style)||defStyle(ui.sel.kind),ns=JSON.parse(JSON.stringify(bs));ns.id=nid("st");ns.name=bs.name+" Copy";ns.def=false;D.blocks.styles[ui.sel.kind].push(ns);ui.sel.style=ns.id;renderAll(true);show("demo","s:"+ns.id);return}
-    if(a.dataset.add==="pattern"){var np={id:nid("pt"),name:"New Pattern",cat:"Text",rows:[{kind:"heading",style:defStyle("heading").id},{kind:"paragraph",style:defStyle("paragraph").id}]};D.blocks.patterns.push(np);ui.sel.pattern=np.id;ui.sel.layer="pattern";ui.op["pt:"+np.id]=true;renderAll(true);show("demo","p:"+np.id);return}}
+    if(a.dataset.add==="pattern"){var np={id:nid("pt"),name:"New block layout",cat:"Text",rows:[{kind:"heading",style:defStyle("heading").id},{kind:"paragraph",style:defStyle("paragraph").id}]};D.blocks.patterns.push(np);ui.sel.pattern=np.id;ui.sel.layer="pattern";ui.op["pt:"+np.id]=true;renderAll(true);show("demo","p:"+np.id);return}}
   var pa=t.closest("[data-padd]");if(pa){var q3=pa.dataset.padd.split("."),p=patternById(q3[0]);p.rows.push({kind:q3[1],style:defStyle(q3[1]).id});D.poi.story.forEach(function(r){if(r.pattern===p.id)r.slots.push({})});renderAll(true);show("demo","p:"+p.id);return}
   var pm=t.closest("[data-pmove]");if(pm){var q4=pm.dataset.pmove.split("."),p2=patternById(q4[0]),i=+q4[1],j=i+(+pm.dataset.dir);if(j<0||j>=p2.rows.length)return;swap(p2.rows,i,j);D.poi.story.forEach(function(r){if(r.pattern===p2.id)swap(r.slots,i,j)});renderAll(true);show("demo","p:"+p2.id);return}
   var pd=t.closest("[data-pdel]");if(pd){var q5=pd.dataset.pdel.split("."),p3=patternById(q5[0]),k3=+q5[1];p3.rows.splice(k3,1);D.poi.story.forEach(function(r){if(r.pattern===p3.id)r.slots.splice(k3,1)});renderAll(true);show("demo","p:"+p3.id);return}
@@ -110,19 +110,25 @@ function numChange(t,final){var key=t.dataset.num,v=parseFloat(t.value);if(isNaN
   if(key.indexOf("motion.")===0){var m=motionById(ui.sel.motion);if(!m)return;m[key.slice(7)]=v;if(final){renderAll(true);show("demo","m:"+m.id);playRef("m:"+m.id)}else refreshJson();return}
   if(key.indexOf("fx.")===0){var f=effectById(ui.sel.effect);if(!f)return;f.o[key.slice(3)]=v;renderPhone(true);show("demo","f:"+f.id);refreshJson();return}
   if(key.indexOf("inter.")===0){var x=interById(ui.sel.inter);if(!x)return;x.o[key.slice(6)]=v;if(final){renderPhone(true);show("demo","i:"+x.id)}refreshJson();return}}
+var FIND_WAIT=250,findT=0;
 ed.addEventListener("input",function(e){var t=e.target;
   if(t.dataset.num){numChange(t,false);return}
-  if(t.dataset.q){ui.q=t.value;var pos=t.selectionStart;renderEditor();var n=ed.querySelector("[data-q]");if(n){n.focus();n.setSelectionRange(pos,pos)}return}
+  /* Find redraws the tab once the typing pauses (250 ms): a keystroke never draws the card's whole document by itself */
+  if(t.dataset.q){ui.q=t.value;clearTimeout(findT);findT=setTimeout(function(){var f=ed.querySelector("[data-q]"),pos=f?f.selectionStart:0;renderEditor();var n=ed.querySelector("[data-q]");if(n){n.focus();n.setSelectionRange(pos,pos)}},FIND_WAIT);return}
   if(t.dataset.text){var w=t.dataset.text,obj=w==="motion"||w==="motionfile"?motionById(ui.sel.motion):w==="style"?styleById(ui.sel.style):patternById(t.dataset.pid);if(obj){if(w==="motionfile")obj.file=t.value;else obj.name=t.value;renderPhone(true);refreshJson()}return}
   if(t.dataset.field){var q=t.dataset.field.split("|"),c=contentAt(q[0]);if(!c)return;if(q[2]){c[q[1]]=c[q[1]]||{};c[q[1]][q[2]]=q[3]==="lines"?t.value.split("\n"):t.value}else c[q[1]]=t.value;renderPhone(true);refreshJson()}});
-document.querySelectorAll(".utab").forEach(function(t){t.addEventListener("click",function(){ui.tab=t.dataset.tab;renderEditor();if(ui.tab==="marker")show("card");else if(ui.tab==="card")show("demo")})});
+/* the tab buttons, from the tree's one list (editor/tree.js, ED_TABS), in the index's order; what the phone shows when a tab opens */
+var TAB_SHOW={places:["card"],card:["demo"],words:["story","r:r4"]};
+(function(){var tabs=document.querySelector(".utabs");if(!tabs)return;tabs.innerHTML=ED_TABS.map(function(t){return'<button class="utab '+t.cls+'" role="tab" type="button" data-tab="'+t.id+'" aria-selected="'+(t.id===ui.tab)+'">'+esc(t.label)+'</button>'}).join("")})();
+document.querySelectorAll(".utab").forEach(function(t){t.addEventListener("click",function(){ui.tab=t.dataset.tab;renderEditor();var s=TAB_SHOW[ui.tab];if(s)show.apply(null,s)})});
+/* the steps bar (0 · Editor tools): each step opens its tab at its foldouts */
 document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){var n=+b.dataset.step;ui.step=n;document.querySelectorAll("[data-step]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
-  ui.op={};ui.op.bc=n<=3;ui.op.motion=n===1;ui.op.elements=n===1;ui.op.patterns=n===2;ui.op.library=n===3;ui.op.test=false;ui.op.interaction=false;ui.op.effects=false;ui.op.mcard=n===4;ui.op.mpages=n===5;ui.op["pg:story"]=n===5;if(n===1){ui.op["mt:entrance"]=true;ui.op["mo:"+ui.sel.motion]=true}
-  if(n===1){ui.tab="card";ui.sel.layer="motion";renderEditor();show("demo","m:"+ui.sel.motion)}
+  ui.op={s0:false,s1:false,s2:n===2,s3:n<=3,s4:n===1,s5:false,s3e:n===1,s3p:n===2,s3b:n===3,s4m:n===1,"mt:entrance":n===1,"n:3.3":n>=4,"n:3.3.7":n>=4,mcard:n===4,mpages:n===5,"pg:story":n===5,m0:n===4};
+  if(n===1){ui.op["mo:"+ui.sel.motion]=true;ui.tab="card";ui.sel.layer="motion";renderEditor();show("demo","m:"+ui.sel.motion)}
   if(n===2){ui.tab="card";ui.sel.layer="pattern";ui.op["pt:"+ui.sel.pattern]=true;renderEditor();show("demo","p:"+ui.sel.pattern)}
-  if(n===3){ui.tab="card";renderEditor();show("demo")}
-  if(n===4){ui.tab="marker";renderEditor();goScreen("card");renderPhone(false)}
-  if(n===5){ui.tab="marker";renderEditor();goScreen("story");renderPhone(false)}
+  if(n===3){ui.op["bd:"+ui.sel.blockDef]=true;ui.tab="card";renderEditor();show("demo")}
+  if(n===4){ui.tab="places";renderEditor();goScreen("card");renderPhone(false)}
+  if(n===5){ui.tab="places";renderEditor();goScreen("story");renderPhone(false)}
   if(window.innerWidth<1000)document.querySelector(".ed").scrollIntoView({behavior:"smooth"})})});
 function rowEl(d,fid,label){var f=innerOf(d,fid);if(!f)return null;var rows=f.querySelectorAll(":scope > .row");for(var i=0;i<rows.length;i++){var lb=rows[i].querySelector("label");if(lb&&lb.firstChild&&lb.firstChild.textContent===label)return rows[i]}return null}
 function setRow(d,fid,label,html){var r=rowEl(d,fid,label);if(r){r.outerHTML=html;return true}return false}

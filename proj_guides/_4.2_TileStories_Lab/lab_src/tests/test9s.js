@@ -30,7 +30,7 @@ const CAP = process.env.CAP || '';
 
   /* the state every surface starts from: a 390 px phone, the device voice muted (its words go on by time), the guidance quiet */
   const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=${o.H || 844};if(G.gd.pages)gdPagesEnd("test",false);if(G.on)stopTour();if(G.moment)azMomentEnd(false);ph.querySelectorAll(".azbub").forEach(function(x){x.remove()});gdBeatClose();gdStop("test");D.guidance=JSON.parse(window.__g0);
-    D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="${o.reduce?"reduced":"phone"}";P.profile.mode="${(o.theme === 'dark') ? 'dark' : 'phone'}";D.wall.theme.mode="${o.theme === 'dark' ? 'dark' : 'light'}";
+    D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="${o.reduce?"reduced":"phone"}";P.profile.mode="${(o.theme === 'dark') ? 'dark' : 'phone'}";D.app.theme.mode="${o.theme === 'dark' ? 'dark' : 'light'}";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.captions=true;D.guide.pWords="prompter";D.guide.pBars=true;D.guide.pSpeed=true;D.guide.chips=true;
     D.guide.voice.speed=1;P.guide.speed=null;D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.poi.solemn=false;P.profile.audience="explorer";P.profile.time="";D.guide.life="lively";
     D.guide.gbtn="both";D.guide.mascot=true;D.guide.look="${o.look || 'ink'}";D.guide.cue="spotlight";D.guide.zoom="zoom";D.agent.trace=false;D.guide.voice.answers.spoken=false;
@@ -138,7 +138,7 @@ const CAP = process.env.CAP || '';
     rm.push([s.name, await R('var t=G15.text();[ph.classList.contains("ts-motion-reduced"),t.length,t.filter(function(x){return x.cr<4.5}).length,[].filter.call(ph.querySelectorAll(".gdbub,.gdock,.gbtn,.azbub,.mascot"),function(e){var a=getComputedStyle(e);return a.animationName!=="none"&&parseFloat(a.animationDuration)>0&&a.animationIterationCount==="infinite"}).length]')]);
     if (CAP) { const r = await p.locator('#ph').boundingBox(); await p.screenshot({ path: path.join(CAP, `${nn}_${s.name}_${v.look}_${v.h}_light-reduce.png`), clip: { x: r.x, y: r.y, width: r.width, height: r.height } }); } }
   if (rm.length) ok(`[reduce] Reduce Motion: ${rm.map(x => x[0]).join(', ')} still read (their words there at 4.5:1, nothing looping)`, rm.every(x => x[1][0] && x[1][1] > 0 && x[1][2] === 0 && x[1][3] === 0), rm);
-  await R('if(G.on)stopTour();gdStop("test");ui.device="phone_p";DEVICES.phone_p.h=844;P.profile.mode="phone";D.wall.theme.mode="light";D.guidance=JSON.parse(window.__g0);renderAll(false)');
+  await R('if(G.on)stopTour();gdStop("test");ui.device="phone_p";DEVICES.phone_p.h=844;P.profile.mode="phone";D.app.theme.mode="light";D.guidance=JSON.parse(window.__g0);renderAll(false)');
   ok('No page error', errs.length === 0, errs.slice(0, 5));
   tsec('end');
   console.log(fails ? `FAILED ${fails}` : 'ALL PASS');

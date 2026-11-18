@@ -22,7 +22,7 @@ const url = labUrl('#probe');
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (process.env.MUTATE) { await R('var gdTourPlan0=gdTourPlan;gdTourPlan=function(i,v,c,T){return gdTourPlan0(i,v,c,Object.assign({},T,{perTour:99,perQuick:99,perDeep:99,every:1}))}'); console.log('MUTATION: the plan ignores the tour\'s cap and rhythm'); }
   // the device voice, muted (its words go on by time); only Fun › On the tour speaks; no introduction; Ink glass at Mini
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";P.profile.audience="explorer";P.profile.time="";D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";P.profile.audience="explorer";P.profile.time="";D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;';
   await R('window.QK=JSON.stringify(D.tour.tourQ);window.GK=JSON.stringify(D.tour.tourGuess)');
   const fresh = async (x) => { await R(base + 'D.tour.tourQ=JSON.parse(window.QK);D.tour.tourGuess=JSON.parse(window.GK);D.guidance.items.guessyear.on=true;D.guidance.items.water.answers="chips";if(G.on)stopTour();gdBeatClose();G.gd.owed=null;G.gd.plan=null;G.gd.askFirst=null;gdResetVisitor();ui.view="card";ui.stop="full";renderAll(false);' + (x || '')); };
   // the tour moved to a step's seam (the steps up to it heard), then on: the beat planned there plays
@@ -211,7 +211,7 @@ const url = labUrl('#probe');
   ok('Each kind of new row, its ▸ pressed (a real click): its beat on the phone, in a tour, now', shown.every(s => /\|beat$/.test(s)), shown);
   await R('if(G.on)stopTour();gdBeatClose();LAB.rowDemo=false');
   // Specific Marker › 3 · Guide script: a step's question and guess; Draft with AI with sampleFn stubbed; Reviewed
-  await R('ui.tab="marker";ui.op.m3=true;ui.sel.gstep="g3";renderEditor()');
+  await R('ui.tab="places";ui.op.m3=true;ui.sel.gstep="g3";renderEditor()');
   await R('window.SF0=sampleFn;sampleFn=function(p){window.SFP=p;return Promise.resolve({text:\'{"q":"How long did the kings live by the river?","a":["About 250 years","About 25 years","About 2,500 years"],"ok":0,"why":"About 250 years, by the Tagus."}\'})}');
   await p.locator('[data-tqai="g3|en"]').first().click(); await until('!!D.tour.tourQ.g3&&D.tour.tourQ.g3.q.en', 3000);
   const dr = await R('var q=D.tour.tourQ.g3;[q.q.en,q.a.length,q.src,q.rev.en,!!ed.querySelector(".tqlang .badge.gdwb"),/ONLY facts/.test(window.SFP),/Now the story/.test(window.SFP),gdQOk(q,"en")]');

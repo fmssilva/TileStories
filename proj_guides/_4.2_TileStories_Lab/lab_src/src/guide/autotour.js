@@ -3,7 +3,7 @@
    steps in the written tour's own shape ({id, view, ref, act, wait, text}), so every part of the guide plays it unchanged (the captions, the
    focus, Azu, the panel, the games on the tour, Audiences, the scheduler, Ask Azu, the voices). Step 0 is always the teaser at the hero
    (the point's name, one hook from the card, what the tour covers and its minutes); then one step per block in the card's order by its
-   kind's rule (AT_RULES: Guide › 2 · The tour › Tour from the card › What each block says); links between the steps made from each
+   kind's rule (AT_RULES: Guide › 7.2 The tour › Tour from the card › What each block says); links between the steps made from each
    block's own words, never the same twice in a row (round 16b); never a fact twice (round 16b: atFactKeys); the end step a line of recap
    and "Ask me anything". It says the card's own words and the link words only (atCheck proves it, with the word caps, no sentence twice,
    no fact twice and the links). A tour under 2 minutes is "a short tour" (round 16b). A point's tour: D.tour.tours[point] (src: written | card; the
@@ -160,7 +160,7 @@ function atNameKeys(name,lang){return atFactKeys(name,lang,{all:true}).filter(fu
 /* ----- guidance round 16c (the developer, 2026-11-12): warm, motivating intro lines, not a robot presenting blocks ("Now the story." is
    now "Let's get to know the story of the Ribeira Palace: there's a lot to discover."). Each kind of block that opens a step has a set of
    lines in Azu's voice, a warm storyteller's, EN and PT (AT_INTRO_SETS; the words at_in_<set>_<n>, owner s7auto; D.guide.atIntro[set]
-   the keys in force, edited in Guide › 2 · The tour › Tour from the card › What each block says › Azu's intro lines: add, edit, remove,
+   the keys in force, edited in Guide › 7.2 The tour › Tour from the card › What each block says › Azu's intro lines: add, edit, remove,
    back to the defaults). Deterministic, no AI: a line is picked by the point and the step (the point's place among POINTS plus the set's
    place, then the next line of the set: stable for a point, different across the points), never the same line twice in a tour, the
    point's name ({point}, through nameIn and nameJoin) in at most two intro lines of a tour (a third says at_name_it, "this place"), each
@@ -426,7 +426,7 @@ on("corpus.list",function(out){var poi=ui.m&&ui.m.poi||"painting";if(poi==="pain
     return{ref:"b:"+b.id,view:"card",title:b.kind,text:bits.join(" ")}}))});
 
 /* ----- Make it mine, Regenerate this step, the changed blocks, Use the template line ----- */
-/* round 17: a made step's deep part as a written step's Tell me more words ({en, pt}), editable in Specific Marker › 3 · Guide script */
+/* round 17: a made step's deep part as a written step's Tell me more words ({en, pt}), editable in Places › Guide script */
 function atMoreOf(s){var d=s&&s.at&&s.at.deeps;if(!d)return null;var m={};langCodes().forEach(function(l){m[l]=d[l]&&d[l].text||""});return m}
 function atMine(go){var poi=ui.m&&ui.m.poi||"painting",t=atTour(poi),has=t.written&&t.written.length&&!atIsGen(t.written);
   if(has&&!go){ui.atDecide=poi;renderEditor();return}ui.atDecide=null;var gen=atSteps(poi);
@@ -463,7 +463,7 @@ on("setOpt.answer",function(key,v){if(key==="@D.guide.autoAI"){D.guide.autoAI=v=
   var m=/^@D\.tour\.tours\.([^.]+)\.src$/.exec(key);if(!m)return;var t=atTour(m[1]);if(v==="written"&&!t.written&&atIsGen(D.tour.guideSteps)){ui.atNote="This point has no written tour yet: Make it mine copies the one from its card.";renderEditor();return true}
   if(m[1]===(ui.m&&ui.m.poi||"painting")&&!atIsGen(D.tour.guideSteps))t.written=D.tour.guideSteps;t.src=v;ui.atNote=null;atActivate();renderAll(true);return true});
 
-/* ----- the Editor: Guide › 2 · The tour › Tour from the card; the same list in Specific Marker › 3 · Guide script ----- */
+/* ----- the Editor: Guide › 7.2 The tour › Tour from the card; the same list in Places › Guide script ----- */
 function atRuleLabel(k,v){var o=(AT_RULES[k]||{opts:[]}).opts.filter(function(x){return x[0]===v})[0];return o?o[1]:v}
 function atStepBlock(st){if(st.ref==="hero")return st.act==="end"?"The end (on the hero)":"The hero · the teaser";var b=st.at&&st.at.block&&byId(D.poi.card,st.at.block);
   if(st.ref.indexOf("r:")===0){var r=byId(D.poi.story,st.ref.slice(2)),i=D.poi.story.indexOf(r);return"The Story · page row "+(i+1)}return b?b.kind:st.ref}
@@ -481,7 +481,7 @@ function atListHtml(where){var poi=ui.m&&ui.m.poi||"painting",gen=atSteps(poi),s
     var lk=st.at.link?'<div class="atlnk"><small>Intro</small> “'+esc(atLinkIn(st,langNow().lang))+'” <span>· '+esc(st.at.ls||"from its set")+'</span></div>':st.at.ek?'<div class="atlnk"><small>End line</small> <span>the end, line '+(st.at.ei+1)+'</span></div>':st.at.tk?'<div class="atlnk"><small>Opening</small> <span>the teaser\'s opening, line '+(st.at.ti+1)+'</span></div>':"";
     var dt=deepT(st),dw=atWords(dt),ds=Math.round(atSecs([dt],spd)),dm=dt?'<div class="atmore" data-atmore="'+esc(st.id)+'"><small>Tell me more</small> '+esc(dt)+'</div>':"";
     return atSkipRows(gen,st,j)+'<tr data-atstep="'+esc(st.id)+'"><td class="uses">'+(j+1)+'</td><td>'+esc(atStepBlock(st))+'</td><td class="uses">'+st.act+(st.wait?" · "+st.wait:"")+'</td><td>'+(st.at.ai?'<small class="atai-tag">AI</small> ':"")+esc(tx)+lk+dm+ai+'</td><td class="uses">'+w+' w · '+s+' s'+(dt?'<br><span class="atmorelen">+'+dw+' w · '+ds+' s</span>':"")+'</td></tr>'}).join("")+'</tbody></table>';
-  var sk=gen.skipped||[];if(sk.length)h+='<div class="note">Not in the tour: '+sk.map(function(x){return esc(x.kind)+" ("+esc(x.why.replace(/^Skip \(?|\)$/g,"")||"skipped")+")"}).join(" · ")+'. Their rule is in Guide › 2 · The tour › What each block says.</div>';
+  var sk=gen.skipped||[];if(sk.length)h+='<div class="note">Not in the tour: '+sk.map(function(x){return esc(x.kind)+" ("+esc(x.why.replace(/^Skip \(?|\)$/g,"")||"skipped")+")"}).join(" · ")+'. Their rule is in Guide › 7.2 The tour › What each block says.</div>';
   return h+atChecksHtml(poi)}
 /* round 16c (the developer): a block with nothing new has no step; the list shows it, where the card has it, as skipped, named, with why */
 function atSkipRows(gen,st,j){var sd=gen.said||{},order=D.poi.card.map(function(b){return b.id}),at=function(s){return s.act==="teaser"?-1:s.act==="end"?1e9:order.indexOf(s.at&&s.at.block||"")};
@@ -494,9 +494,9 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
   var body='<div class="note atbase">Every Detail Card gets an automatic tour made from its blocks, with no AI needed.</div>'+
     row("With AI",pseg("D.guide.autoAI",["true","false"],["On","Off"])+'<span class="atchk"> Make it more fluid, entertaining and human with AI</span>'+(ui.atAINote||noModel?'<span class="uses atainote">'+esc(ui.atAINote||"No model on this page (offline, or no key for Ask the mascot's model): ticking it keeps the template tours.")+'</span>':""),
       "Off: every automatic tour is the template made from the card's blocks (the base quality: it reads well on its own) and no model is ever called. On: the Editor asks the model Ask the mascot is set to (5 · Ask the mascot › The engine) to rewrite each automatic tour's teaser, links and long summaries in the mascot's voice, from the card's words only; the answer is stored as that tour's lines, so a visitor hears stored words and the app never calls a model for the tour. Ticking it is the acceptance; each step keeps its template line beside it, with Use the template line. A line with a new name or number, or over its cap, keeps the template. With no key or offline, it says so here and the template tours stay.")+
-    row("Tour of "+nameMid(nm),pseg("D.tour.tours."+poi+".src",["written","card"],["Written","From the card (automatic)"]),"Written: the tour written for this point (Specific Marker › 3 · Guide script); a written tour always wins. From the card: the tour made from the card's blocks, the default of a point with no written tour; switch to it to compare. A point keeps its own choice.")+
+    row("Tour of "+nameMid(nm),pseg("D.tour.tours."+poi+".src",["written","card"],["Written","From the card (automatic)"]),"Written: the tour written for this point (Places › Guide script); a written tour always wins. From the card: the tour made from the card's blocks, the default of a point with no written tour; switch to it to compare. A point keeps its own choice.")+
     (ui.atNote?'<div class="note warn">'+esc(ui.atNote)+'</div>':"")+
-    (src==="card"?atListHtml("guide"):'<div class="note">'+esc(nm)+' plays its written tour ('+D.tour.guideSteps.length+' steps, Specific Marker › 3 · Guide script). From the card shows the tour made from its blocks.</div>'+atNoticeHtml())+
+    (src==="card"?atListHtml("guide"):'<div class="note">'+esc(nm)+' plays its written tour ('+D.tour.guideSteps.length+' steps, Places › Guide script). From the card shows the tour made from its blocks.</div>'+atNoticeHtml())+
     fo("at:rules",'What each block says <span class="sub">· one rule a kind of block, in the card\'s order; the blocks with nothing to tell are skipped</span>',null,
       row("Header · the teaser",psel("D.guide.atHook",AT_HOOKS),"Step 0, always, said while the hero shows, before the first block: the point's name, one hook from the card and what the tour covers with its minutes in a line of the mascot's intro lines › The teaser's opening, picked by the point (\"Join me for a tour of about 2 minutes: its story, a before and after, and a question to finish.\"; under 2 minutes \"a short tour\"; the length's words in Aa, Teaser · length and Teaser · short tour). Two sentences at most. The hook's facts are said here first: no later step says them again.")+
       atIntroRowsHtml()+
@@ -535,7 +535,7 @@ function atRuleHelp(k){var o=AT_RULES[k].opts;return{"Inline":"A text block is r
   "Knowledge Check":"A try step: the mascot's quiz line (\"Let me ask you something.\"), the question and \"Tap the answer you think is right.\"; the guide waits for the answer."}[k]||(o[0][0]==="skip"?"Nothing to tell by default: "+o[0][1].replace(/^Skip \(|\)$/g,"")+". Show it: the mascot's line and its words.":"Shown with its own words: "+o[0][1].toLowerCase()+", after the mascot's line for its kind.")}
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var m3=innerOf(d,"m3");if(!m3)return d.innerHTML;var poi=ui.m&&ui.m.poi||"painting";
   if(atSrc(poi)==="card"){var tb=m3.querySelector(":scope > table.tbl"),nt=m3.querySelector(":scope > .note");var x=document.createElement("div");x.className="atlist";
-    x.innerHTML='<div class="note">This point plays the tour made from its card (Guide › 2 · The tour › Tour from the card).</div>'+atListHtml("marker");if(tb)tb.replaceWith(x);else m3.insertAdjacentElement("afterbegin",x);if(nt)nt.remove();return d.innerHTML}
+    x.innerHTML='<div class="note">This point plays the tour made from its card (Guide › 7.2 The tour › Tour from the card).</div>'+atListHtml("marker");if(tb)tb.replaceWith(x);else m3.insertAdjacentElement("afterbegin",x);if(nt)nt.remove();return d.innerHTML}
   m3.insertAdjacentHTML("afterbegin",(ui.atNote?'<div class="note warn">'+esc(ui.atNote)+'</div>':"")+atNoticeHtml());
   var st=ui.sel.gstep&&byId(D.tour.guideSteps,ui.sel.gstep),slot=st&&st.at&&m3.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');
   if(slot)slot.insertAdjacentHTML("afterbegin",row("From the card",'<button class="del" type="button" data-at="regen|'+esc(st.id)+'">Regenerate this step</button>'+(atEdited(st)?' <span class="uses">edited</span>':""),"Made from "+atStepBlock(st)+" by Make it mine. Regenerate this step makes it again from the card as it is now (its words, what it does); the other steps keep their edits."));

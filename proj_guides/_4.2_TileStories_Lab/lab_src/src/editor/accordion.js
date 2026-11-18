@@ -10,18 +10,20 @@
    a Button and a Toggle; the pinned headers: two header elements (position: absolute) at the top of the tab's ScrollView, filled with
    the section's and the foldout's names and moved from ScrollView.verticalScroller.valueChanged (the foldout whose header has scrolled
    above the view's top is the one pinned); a click on one sets scrollOffset to its foldout's top */
-/* round 21 (21.9, the developer, 2026-11-14): the Detail Card and Global tabs are accordions too; the Guide tab switches itself on
-   (editor/guide-tab.js). On these two the bar (Collapse all, One section open at a time) is put at the tab's top after its draw */
-var ACC_TABS={card:true,global:true};
-ui.accOne=false;
-function accOn(tab){return!!ACC_TABS[tab===undefined?ui.tab:tab]}
+/* every tab of the tree is an accordion (EDITOR_MIGRATION_MAP §1.1: on for all eight tabs): its nodes, collapsed on one line each */
+function accOn(){return true}
 /* the tab's sections start collapsed: level 1 (the default) shows them as the accordion's list, level 2 opens them (and their foldouts),
    the self-test's walk (level 9) every one; a section the developer opened or closed keeps it (ui.op, before this answer) */
-on("isOpen.answer",function(id,depth){if(depth===1&&accOn())return ui.level>=2});
-/* the tab's top: Collapse all, and One section open at a time (an Editor preference, Off by default) */
-function accBar(){return'<div class="accbar" role="toolbar" aria-label="Sections"><button class="ubtn sm" type="button" data-acc="collapse">Collapse all</button><span class="sp"></span>'+
+on("isOpen.answer",function(id,depth){var T=edTab(ui.tab);if(depth===1&&accOn())return ui.level>=(T&&T.open?1:2)});
+/* the tab's top, 0 · Editor tools (EDITOR_INDEX §4.0, Editor navigation): Open to level, Find (every row and foldout of the tab by its
+   words), the Detail Card's category chips, Collapse all and One section open at a time (an Editor preference, Off by default) */
+function accBar(){return'<div class="accbar" role="toolbar" aria-label="Editor tools"><span class="acclab">Open to level</span>'+seg("ui.level",["0","1","2","3"],["Closed","1","2","3"],String(ui.level))+
+  help("How deep the foldouts open: 1 the nodes, 2 their foldouts, 3 one level more. A foldout you opened or closed keeps it.")+
+  kField('data-q="1" placeholder="Find a setting or part..." aria-label="Find a setting or part" value="'+esc(ui.q||"")+'"')+
+  (ui.tab==="card"?'<span class="filters">'+["All"].concat(CATS).map(function(c){return'<button class="chip" type="button" data-cat="'+c+'" aria-pressed="'+(ui.cat===c)+'">'+c+'</button>'}).join("")+'</span>':"")+
+  '<button class="ubtn sm" type="button" data-acc="collapse">Collapse all</button><span class="sp"></span>'+
   '<span class="acclab">One section open at a time</span>'+seg("ui.accOne",["false","true"],["Off","On"],String(!!ui.accOne))+
-  help("An Editor preference, not saved to the wall. Off: each section opens and closes on its own. On: opening a section closes the one that was open. Collapse all closes every section and foldout of this tab. While you scroll, the open section's name stays at the top, its open foldout's just under it; a tap on either scrolls back to its start.")+'</div>'}
+  help("An Editor preference, not saved to the wall. Off: each section opens and closes on its own. On: opening a section closes the one that was open. Collapse all closes every section and foldout of this tab. While you scroll, the open section's name stays at the top, its open foldout's just under it; a tap on either scrolls back to its start. Find keeps the rows and foldouts whose words hold what you type and opens them.")+'</div>'}
 /* each section's quiet count, on its line: its foldouts ("6 parts"), or its rows when it has none */
 function accCount(t){[].forEach.call(t.querySelectorAll(":scope > details[data-fo]"),function(d){var sm=d.querySelector(":scope > summary"),sp=sm&&sm.querySelector(":scope > .sp");if(!sp||sm.querySelector(":scope > .accn"))return;
   var n=d.querySelectorAll(":scope > .inner > details[data-fo]").length,r=d.querySelectorAll(":scope > .inner > .row").length;if(!n&&!r)return;var w=n?n+(n===1?" part":" parts"):r+(r===1?" row":" rows");
@@ -32,7 +34,7 @@ function accLevel(d){var n=1,p=d.parentElement&&d.parentElement.closest("details
 function accPinned(d){var s=d.querySelector(":scope > summary");return!!s&&d.open&&s.getBoundingClientRect().top-d.getBoundingClientRect().top>1}
 /* back to a foldout's start: its top just under the headers pinned above it (its scroll-margin) */
 function accBack(d){d.scrollIntoView({block:"start",behavior:"smooth"})}
-on("renderEditor.after",function(){ed.classList.toggle("acc",accOn());if(!accOn())return;if(!ed.querySelector(":scope > .accbar"))ed.insertAdjacentHTML("afterbegin",accBar());accCount(ed)});
+on("renderEditor.after",function(){ed.classList.toggle("acc",accOn())});
 on("setOpt.answer",function(key,v){if(key==="ui.accOne"){ui.accOne=v==="true";renderEditor();return true}});
 /* One section open at a time: a section opened by the developer closes the one that was open (never a draw's own toggle) */
 ed.addEventListener("toggle",function(e){var d=e.target;if(!accOn()||!ui.accOne||!d.open||!d.dataset||!d.dataset.fo||d.parentElement!==ed||edQuiet(d))return;

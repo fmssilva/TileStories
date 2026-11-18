@@ -54,7 +54,7 @@ function hlState(box){var st=box&&box._hl,q=box&&box.querySelector(":scope > .hl
 /* the places this module knows: the classic captions or the dock's bubble (.gcap), and the block being read (the reading head's target) */
 on("hlBoxes.add",function(out,h){ph.querySelectorAll(".gcap").forEach(function(c){out.push([c,c.closest(".gbubble")?"bubble":"captions"])});if(h.target&&h.target.isConnected)out.push([h.target,"block"])});
 
-/* Editor: Guide › 1 · The mascot › Speech on screen: the highlight's style, its trail, the glide and a Try (round 21: from guide/readalong.js,
+/* Editor: Guide › 7.1 The mascot › Speech on screen: the highlight's style, its trail, the glide and a Try (round 21: from guide/readalong.js,
    so the highlighter has one home; Captions keeps its link row) */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   addRows(d,"s7cap",row("Highlight style",pseg("D.guide.hl",["comet","sentence","fill","word"],["Comet","Sentence + word","Fill","One word"]),"How the words being said light up, in every place speech is shown: the bubble, the teleprompter, the open panel, the block being read, the games' cards. Comet: a soft light glides from word to word and the words behind it keep a warm tint that fades away. Sentence + word: a soft band over the sentence being said, the light on the word in it (a small study found a sentence band easiest to follow for readers with dyslexia). Fill: the words already said stay tinted. One word: only the light on the word being said. Unity: a highlight quad behind the TextMeshPro text, tweened between the words' bounds; the tail as vertex colours.")+

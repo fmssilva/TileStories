@@ -50,7 +50,7 @@ const url = labUrl('#probe');
   await R('undo();""'); await W(200);
 
   // ---------- [undo] typing a field: one step; Ctrl+Z / Ctrl+Y outside it; inside it, the field's own ----------
-  await R('undoPast.length=0;undoFuture.length=0;emit("undo.changed");ui.tab="marker";ui.level=9;ui.op={};ui.sel.page="header";renderEditor();ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(500);
+  await R('undoPast.length=0;undoFuture.length=0;emit("undo.changed");ui.tab="places";ui.level=9;ui.op={};ui.sel.page="header";renderEditor();ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(500);
   const title0 = await R('L(D.poi.hero.title)');
   const inp = p.locator('input[data-path="D.poi.hero.title.en"]').first();
   await inp.scrollIntoViewIfNeeded(); await inp.click(); await p.keyboard.press('End'); await p.keyboard.type(' Undo test', { delay: 30 }); await W(200);
@@ -71,14 +71,14 @@ const url = labUrl('#probe');
   await R('undo();""'); await W(200);
 
   // ---------- [undo] the wall's Default Mode (App tab): its Editor change also darkens the phone; undone, the phone is light again ----------
-  await R('undoPast.length=0;undoFuture.length=0;emit("undo.changed");P.profile.mode="phone";D.wall.theme.mode="light";ui.tab="app";ui.level=9;ui.op={};ui.view="card";ui.stop="half";renderAll(false);""'); await W(300);
-  const dk = p.locator('[data-set="@D.wall.theme.mode"][data-v="dark"]').first();
+  await R('undoPast.length=0;undoFuture.length=0;emit("undo.changed");P.profile.mode="phone";D.app.theme.mode="light";ui.tab="app";ui.level=9;ui.op={};ui.view="card";ui.stop="half";renderAll(false);""'); await W(300);
+  const dk = p.locator('[data-set="@D.app.theme.mode"][data-v="dark"]').first();
   await dk.scrollIntoViewIfNeeded(); await dk.click(); await W(300);
-  const m1 = await R('[D.wall.theme.mode,themeMode(),ph.classList.contains("ts-mode-dark")].join()');
+  const m1 = await R('[D.app.theme.mode,themeMode(),ph.classList.contains("ts-mode-dark")].join()');
   await p.locator('#undo').click({ timeout: 3000 }).catch(() => {}); await W(300);
-  const m2 = await R('[D.wall.theme.mode,themeMode(),ph.classList.contains("ts-mode-dark")].join()');
+  const m2 = await R('[D.app.theme.mode,themeMode(),ph.classList.contains("ts-mode-dark")].join()');
   await p.locator('#redo').click({ timeout: 3000 }).catch(() => {}); await W(300);
-  const m3 = await R('[D.wall.theme.mode,themeMode(),ph.classList.contains("ts-mode-dark")].join()');
+  const m3 = await R('[D.app.theme.mode,themeMode(),ph.classList.contains("ts-mode-dark")].join()');
   ok('[undo] the wall\'s Default Mode (App tab) set to Dark darkens the phone; Undo: the phone light again; Redo: dark', m1 === 'dark,dark,true' && m2 === 'light,light,false' && m3 === 'dark,dark,true', { m1, m2, m3 });
   await R('undo();P.profile.mode="phone";renderAll(true);""'); await W(200);
 

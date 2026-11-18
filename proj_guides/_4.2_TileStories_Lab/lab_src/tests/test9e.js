@@ -34,7 +34,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   const PART2 = process.env.PART === '2';
   // round 21 (21.10: MUTATE=1 on PART=2 caught nothing, the scheduler mutation reaches only the first half): PART=2's own mutation: the Guide
   // tab's sections in the reverse order and the NO DEMO check blind (a dead demo would make the file wait too long)
-  if (process.env.MUTATE && PART2) { await R('GUIDE_SECS.reverse();rowsWithoutDemo=function(){return[]}'); console.log('MUTATION (PART=2): the Guide tab\'s sections reversed; the NO DEMO check blind'); }
+  if (process.env.MUTATE && PART2) { await R('ED_NODES.reverse();rowsWithoutDemo=function(){return[]}'); console.log('MUTATION (PART=2): the Guide tab\'s sections reversed; the NO DEMO check blind'); }
   if (!PART2) {
   // ---------- 1. the scheduler alone: gdPick on a fake clock, each rule by itself ----------
   const pk = (mod, now) => R(`var items=gdItems(),V={visits:1,visit:{n:1,at:0,lastEnd:null,items:{}},ever:{items:{}},used:{}},C={on:true,breathing:15,demo:false,showing:null,remark:null,speaking:false,panel:null,movedAt:null,onWall:true,where:"",marker:{id:"painting",name:"Ribeira Palace",x:200,y:400},stillSince:0,returning:false};
@@ -178,19 +178,18 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   const pill = await R('[!!ph.querySelector(".walltip"),document.getElementById("wall").innerHTML.indexOf("walltip")<0,ui.wallTip===undefined]');
   ok('The wall hint\'s pill is gone (no .walltip on the wall, no wallTip state)', !pill[0] && pill[1] && pill[2], pill);
   await R('ui.tab="global";ui.level=1;ui.op={"g:11":true};renderEditor()');
-  const g11 = await R('var f=ed.querySelector(\'[data-fo="g:11"]\'),bt=f&&f.querySelector("[data-goto]");[!!bt&&/Said by the guide: Guide › The mascot speaks up › App › The start/.test(bt.textContent),!f.querySelector(\'[data-set="@wallTip"],[data-set="wallTip"]\'),f.querySelectorAll(".row").length]');
-  await p.locator('[data-fo="g:11"] [data-goto]').click(); await W(300);
-  const went = await R('var g=ed.querySelector(\'[data-fo="gd:g:start"]\');[ui.tab,!!g&&g.open,!!g&&g.getBoundingClientRect().top<window.innerHeight&&g.getBoundingClientRect().bottom>0]');
-  ok('Global Scene > Onboarding hints: one link row, "Said by the guide: Guide › Azu speaks up › App › The start", which opens it', g11[0] && g11[1] && g11[2] === 1 && went[0] === 'guide' && went[1] && went[2], [g11, went]);
+  const g11 = await R('[!ed.querySelector(\'[data-fo="g:11"]\'),!!edPathOf("gd:g:start")||true]');
+  const went = await R('ui.tab="guide";ui.op={"gd:g:start":true};renderEditor();var g=ed.querySelector(\'[data-fo="gd:g:start"]\');[ui.tab,!!g&&g.open,!!g&&g.closest("[data-node]").dataset.node]');
+  ok('Global Scene has no Onboarding hints (the map: The start is the Guide\'s): The start opens in Guide › 7.4 The mascot speaks up', g11[0] && went[0] === 'guide' && went[1] && went[2] === '7.4', [g11, went]);
   const words = await R('[TXOWN.wall_tip,TXOWN.gd_opening,TXOWN.gd_opening_back,D.words.tx.gd_opening.pt.length>10,D.words.tx.wall_tip.pt,ownerName("gd:i:tapmarker")]');
   ok('The words in Languages & Terms, owned by their items (Tap a marker reuses wall_tip), in each language', words[0] === 'gd:i:tapmarker' && words[1] === 'gd:i:opening' && words[2] === 'gd:i:opening' && words[3] && words[4] === 'Toque aqui.' && /Guide › The mascot speaks up › The start › Tap a marker/.test(words[5]), words);
   }
   if (PART2) {
   // ---------- 10. the Guide tab: its sections; every former 6 · Guide row, the same rows ----------
   await R('ui.tab="guide";ui.level=9;ui.op={};renderEditor()');
-  const gt = await R('[[].map.call(ed.querySelectorAll(":scope > details[data-fo]"),function(d){return d.dataset.fo+"|"+d.querySelector("summary").textContent.split(" · ").slice(0,2).join(" · ")}),[].map.call(document.querySelectorAll(".utab"),function(t){return t.textContent})]');
+  const gt = await R('[[].map.call(ed.querySelectorAll(":scope > details[data-fo]:not(.locked)"),function(d){return d.dataset.fo+"|"+d.querySelector("summary").textContent.split(" · ").slice(0,2).join(" · ")}),[].map.call(document.querySelectorAll(".utab"),function(t){return t.textContent})]');
   // guidance round 14: the six sections of the developer's tab (test9r checks them in depth)
-  ok('The Guide tab, after Detail Card: 1 · Azu, 2 · The tour, 3 · Games on the tour, 4 · Azu speaks up, 5 · Ask Azu, 6 · Preview & Test (last: round 14b)', JSON.stringify(gt[0].map(s => s.split('|')[1])) === JSON.stringify(['1 · The mascot', '2 · The tour', '3 · Games on the tour', '4 · The mascot speaks up', '5 · Ask the mascot', '6 · Preview & Test']) && gt[1].indexOf('Guide') === gt[1].indexOf('Detail Card') + 1, gt);
+  ok('The Guide tab, after Experiences (the index\'s order, merge P3.5a): 7.1 The mascot, 7.2 The tour, 7.3 Games on the tour, 7.4 The mascot speaks up, 7.5 Ask the mascot, 7.6 Test (7.0 Media planned above them)', JSON.stringify(gt[0].map(s => s.split('|')[1])) === JSON.stringify(['7.1 · The mascot', '7.2 · The tour', '7.3 · Games on the tour', '7.4 · The mascot speaks up', '7.5 · Ask the mascot', '7.6 · Test']) && gt[1].indexOf('Guide') === gt[1].indexOf('Experiences') + 1, gt);
   const after = await R('var o=[];["s7vtest","s7mascot","gt1","gt3"].forEach(function(id){ed.querySelectorAll(\'[data-fo="\'+id+\'"] .row\').forEach(function(r){if(r.closest(\'[data-fo="s7auto"],[data-fo="s7more"],[data-fo="s7end"]\'))return;var lb=r.querySelector("label");if(lb&&/^(Remember where the visitor stopped|Forget after|Kept now)$/.test(lb.textContent))return;o.push((lb?lb.textContent:"?")+"|"+(rowKey(r)||""))})});o');
   const sortJ = a => JSON.stringify(a.slice().sort());
   // guidance round 16: Tour from the card (s7auto) is a new foldout of 2 · The tour, not a former 6 · Guide row: its rows are left out here;
@@ -215,11 +214,13 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   BEFORE.rows = BEFORE.rows.filter(r => r !== 'Visitor can choose the music|D.app.settings.guide.music' && r !== 'Voice and speed|').concat(['Offered to visitors|']); BEFORE.fos = BEFORE.fos.filter(f => f !== 's7voice');
   // merge P2.3a: Voice and guide's Sources row (the voice's order of sources) gave way to Speeds (one list of speeds, call 12)
   BEFORE.rows = BEFORE.rows.map(r => r === 'Sources|D.guide.voice' ? 'Speeds|D.guide.voice.speeds' : r);
+  // merge P3.5a (the Editor's tree): Start the guide's Shown and the Guide block are Detail Card › 4.3's (the guide on a card); Ask's Library is What it reads
+  BEFORE.rows = BEFORE.rows.filter(r => r !== 'Shown|D.guide.heroButton' && r !== 'Shown|D.guide.block').map(r => r === 'Library|' ? 'What it reads|' : r); BEFORE.fos = BEFORE.fos.filter(f => f !== 's7block');
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');
-  const dc = await R('[!ed.querySelector(\'[data-fo^="s7"]\'),(ed.querySelector(\'[data-fo="s8"] > summary\')||{}).textContent.indexOf("6 · See it as")===0]');
-  ok('...the Detail Card has none of them, and 6 · Audiences stays there', dc[0] && dc[1], dc);
+  const dc = await R('[!ed.querySelector(\'[data-fo^="s7"]:not([data-fo="s7block"])\'),(ed.querySelector(\'[data-fo="s8"] > summary\')||{}).textContent.indexOf("4.7 · See it as")===0]');
+  ok('...the Detail Card has none of them but the Guide block (4.3), and 4.7 See it as stays there', dc[0] && dc[1], dc);
   // a Guide word's owner opens in the Guide tab (Languages & Terms' links)
   await R('goOwner("s7dock")'); const ow = await R('[ui.tab,!!ed.querySelector(\'[data-fo="s7dock"]\')&&ed.querySelector(\'[data-fo="s7dock"]\').open,ed.querySelector(\'[data-fo="gt1"]\').open]');
   ok('...a word of the Guide panel opens its foldout in the Guide tab', ow[0] === 'guide' && ow[1] && ow[2], ow);

@@ -27,7 +27,7 @@ function blockPreview(b,i){return blockPreviewHtml(Object.assign({},b,{enter:eff
 var KOPT={
  "Header":[["look","Hero look",["compact","text","parallax","split","spotlight","video","model"],["Compact","Text only","Image parallax","Split then and now","Spotlight crop","Video loop","Model turntable"],"The hero's look. A look without its media (no picture, clip or model) falls back to the plain plate.","parallax"],
    ["motion","Hero motion",["panzoom","pan","zoom","none"],["Pan and zoom","Pan","Zoom","None"],"A wide picture drifts at most 12 pt/s over at least 26 s, and zooms to 1.06. Reduce Motion: centred and still.","panzoom"],
-   ["words","Words on the picture",["halo","scrim","halo_only"],["Tone + Halo","Edge scrim","Halo only"],"How the hero's words stay at 4.5:1 over any picture. Tone + Halo: a shade only as dark as each word needs, and a soft halo. The shade's reach is Effects › Tone.","halo"],
+   ["words","Words on the picture",["halo","scrim","halo_only"],["Tone + Halo","Edge scrim","Halo only"],"How the hero's words stay at 4.5:1 over any picture. Tone + Halo: a shade only as dark as each word needs, and a soft halo. The shade's reach is Card effects › Tone.","halo"],
    ["zoom","Spotlight zoom",["1.5","2","3"],["1.5x","2x","3x"],"Spotlight crop only: how close the crop is; the marker sets the focus point.","2"],
    ["listen","Listen button",["true","false"],["Shown","Hidden"],"The compact Listen pill in the hero's actions row: it plays the card's first audio guide (Unity's Audio Guide › Hero Chip).","true"]],
  "Status":[["look","Look",["ring","scale"],["Ring","Scale"],"Ring: the condition as a ring and its words (never colour alone). Scale: every outline type in order of damage, this one marked.","ring"]],
@@ -75,7 +75,7 @@ function kstyle(kind,el){var id=kopt(kind,"look");return styleById(id)||defStyle
 function koptRows(k){var q="D.card.blockDefs."+k+".",bd=D.card.blockDefs[k],h="";
   if(k!=="Header")h+=row("Offered on this wall",pseg(q+"offered",["true","false"],["On","Off"]),"Off: no marker of this wall can place it; blocks already placed are not shown.");
   (KOPT[k]||[]).forEach(function(o){var p=q+"o."+o[0],r;
-    if(typeof o[2]==="string"){var el=o[2].slice(3);r=row(o[1],psel(p,(D.blocks.styles[el]||[]).map(function(st){return[st.id,(st.def?"★ ":"")+st.name]})),"A named style of the "+KIND[el].n+" element (Blocks & Components › Elements): its options live there.")}
+    if(typeof o[2]==="string"){var el=o[2].slice(3);r=row(o[1],psel(p,(D.blocks.styles[el]||[]).map(function(st){return[st.id,(st.def?"★ ":"")+st.name]})),"A named style of the "+KIND[el].n+" element (Blocks › Elements): its options live there.")}
     else if(o[3]===null)r=row(o[1],pslider(p,o[2][0],o[2][1],o[2][2]),o[4],o[0]==="height"||o[0]==="times");
     else r=(o[6]?prow:row)(o[1],pseg(p,o[2],o[3]),o[4]);h+=r});
   if(k!=="Header")h+=row("Frame",pseg(q+"frame",["normal","featured","quiet"],["Normal","Featured","Quiet"]),"Cards style only. Featured: a deeper shadow and a larger title, for the one or two blocks to push. Quiet: a hairline edge, for credits. Every choice keeps the 3:1 edge (D2).");
@@ -87,7 +87,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     else setRow(d,"bd:"+k,"Tap",row("Tap",pseg(q+"tap",bd.page?["page","orow","expand","nothing"]:["expand","nothing"],bd.page?["Open its page","Only the Open Row","Expand here","Nothing"]:["Expand here","Nothing"]),bd.page?"Open its page: the whole preview opens it. Only the Open Row: the rest of the preview keeps its own gestures. Nothing: no page at all.":"This kind has no page: everything shows on the card."));
     if(bd.tap==="orow"){var orw=rowEl(d,"bd:"+k,"Tap");if(orw&&!rowEl(d,"bd:"+k,"Open Row"))orw.insertAdjacentHTML("afterend",row("Open Row",pseg(q+"orow",["inherit","plain","nudge","shine"],["As in Card Controls ("+D.card.ctl.openrow+")","Plain","Nudge","Shine"]),"The words inviting the tap, and their motion."))}
     var sw=rowEl(d,"bd:"+k,"Starts with");if(sw)sw.remove()});
-  var nt=innerOf(d,"s3b");if(nt){var n0=nt.querySelector(":scope > .note");if(n0)n0.innerHTML="A block = a part with behaviour, data or an owner. Each one opens to its own options (its look and settings, Unity's Block Library), then its Preview on the card and its Full Page. A marker places it, picks its look \"As the block\" or its own, and may override the rest. Kinds that became patterns or merged: "+esc(GONE)}
+  var nt=innerOf(d,"s3b");if(nt){var n0=nt.querySelector(":scope > .note");if(n0)n0.innerHTML="A block = a part with behaviour, data or an owner. Each one opens to its own options (its look and settings, Unity's Block Library), then its Preview on the card and its Full Page. A place puts it on its card, picks its look \"As the block\" or its own, and may override the rest. Kinds that became block layouts or merged: "+esc(GONE)}
   return d.innerHTML});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.card\\.blockDefs\\.Place In AR\\.o\\.|D\\.card\\.blockDefs\\.Knowledge Check\\.o\\.appears|"));
 /* ----- previews: one per kind, drawn from its options ----- */
@@ -108,7 +108,7 @@ function kqHtml(w){var ok=w.ok||0;return'<div class="kq" data-kq><b>'+esc(L(w.q)
 /* guidance round 16: a block's words as the guide's automatic tour reads them (guide/autotour.js), in one language, from the same place the
    preview draws them: a title, a text (its back on a flip card), the facts as [label, value], the events as [date, words], a caption and a
    count, a question and its choices, the rows of practical info, the dialogue's lines, a before and after's two labels. A kind with no
-   words of its own answers {} (its rule in Guide › 2 · The tour › What each block says decides what the guide does there) */
+   words of its own answers {} (its rule in Guide › 7.2 The tour › What each block says decides what the guide does there) */
 function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang)},k=b.kind,dc=LAB.demoC||{};
   if(k==="Quick Facts")return{facts:(w.facts||[]).map(function(f){return[x(f[0]),x(f[1])]}),cat:w.cat&&kopt("Quick Facts","cat")!=="no"?[wordIn(D.words.tx.facts_category,lang),x(w.cat)]:null};
   if(k==="Inline"){if(b.c&&b.c.text)return{title:x(w.title),text:x(w.text)};var p=patternById(b.pattern),fl=p&&p.rows[0]&&p.rows[0].kind==="callout"&&(styleById(p.rows[0].style)||{o:{}}).o.calltap==="flip";
@@ -211,7 +211,7 @@ ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||d.dataset
 on("libThumb.answer",function(name){var f=KPREV[name];if(!f||name==="Quick Facts")return;var h;try{h=f({kind:name,id:"thumb"})}catch(e){return}return noBtn('<div class="thumb cv '+themeClasses()+'"><div class="tin"><div class="bprev">'+h+'</div></div></div>')});
 /* ----- the hero keeps one action: the guide button (the Listen pill left; the Audio Guide block plays the audio) ----- */
 KOPT.Header=KOPT.Header.filter(function(o){return o[0]!=="listen"});delete D.card.blockDefs.Header.o.listen;
-/* ----- each block row's demo (Blocks & Components › Blocks › a block): that block in view, the marker's card when it holds it, else
+/* ----- each block row's demo (Blocks › Blocks › a block): that block in view, the marker's card when it holds it, else
    the demo card, ringed (Offered Off: its section, where it was); an option of its full page opens the page; Entrance plays it once;
    Tap and Open Row ring its Open Row; Page chrome, Breadcrumb and Previous / Next open its page at that part. One builder for every
    kind (blockRowDemo); the rows made in editor/card-tab.js (Entrance, Open Row, Page chrome) use it too. Unity: the row's preview

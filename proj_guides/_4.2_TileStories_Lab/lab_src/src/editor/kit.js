@@ -15,6 +15,8 @@ function help(t){return '<button class="help" type="button" data-help="'+esc(t)+
 // A row: label, control, help; ind = indented (a conditional row); mark = the scope slot after the label (lookMark)
 function row(label,ctrl,h,ind,mark){return '<div class="row'+(ind?" ind":"")+(mark?" scoped"+(mark.indexOf("sct own")>=0?" own":""):"")+'"><label>'+esc(label)+(mark||"")+'</label><div>'+ctrl+'</div>'+(h?help(h):"<span></span>")+'</div>'}
 // A read-only row (W's ro): a value shown, never edited
+// A reference row (EDITOR_INDEX §1.1): a value whose home is another node, read only, and the way there ("Edit in … ›"); never a second control
+function refRow(label,value,goAttrs,goLabel,h){return '<div class="row ref"><label>'+esc(label)+'</label><div>'+(value!=null?'<span class="uses">'+esc(value)+'</span> ':"")+'<button class="ubtn sm" type="button" '+goAttrs+'>'+esc(goLabel)+' &#8250;</button></div>'+(h?help(h):"<span></span>")+'</div>'}
 function rowRo(label,value,h){return row(label,'<span class="ro">'+esc(value)+'</span>',h)}
 // A row of a proposal from the audit: its label tagged PROPOSED
 function prow(label,ctrl,h,ind){return row(label,ctrl,h,ind).replace("</label>",' '+propTag("Neither Unity nor the Lab had it: a proposal from the audit")+'</label>')}
@@ -65,14 +67,20 @@ function kColour(attrs,hex,label){return '<input type="color" '+attrs+' value="'
 // A contrast badge: its ratio and the bar it must pass
 function contrastBadge(attrs,r,bar){var ok=r>=bar;return badge(ok?"new":"warn",r.toFixed(1)+':1 '+(ok?"ok":"under "+bar+":1"),attrs)}
 
+// A tree of items (Places, EDITOR_INDEX §4.3: the wall, then its points), each indented by its depth, the picked one marked; an item is a
+// button on its key (as a segment), one that is not picked here (off) a label
+function kTree(key,items,cur){return '<div class="ktree" role="tree">'+items.map(function(it){var s=' style="--ktree-depth:'+(it.depth||0)+'"',t=esc(it.label)+(it.sub?' <span class="sub">· '+esc(it.sub)+'</span>':"");
+  return it.off?'<span class="ktree__it ktree__it--off" role="treeitem"'+s+'>'+t+'</span>':'<button type="button" role="treeitem" class="ktree__it"'+s+' data-set="'+key+'" data-v="'+esc(it.v)+'" aria-selected="'+(String(cur)===String(it.v))+'">'+t+'</button>'}).join("")+'</div>'}
+
 /* ---------- foldouts ---------- */
 // The open state of a foldout by id; depth for "open to level" (isOpen.answer: an accordion tab answers for its sections)
 function isOpen(id,depth){if(ui.op.hasOwnProperty(id))return ui.op[id];var a=firstAnswer("isOpen.answer",id,depth);return a!==undefined?a:depth<=ui.level}
 // A foldout: its body drawn only when open when it is a function (W's lazy body); actions = the header's own buttons (HTML)
 function fo(id,title,badgeOf,body,depth,cur,actions){var open=isOpen(id,depth),b=typeof body==="function"?(open?body():" "):body;
   return '<details class="fo'+(cur?" cur":"")+'" data-fo="'+id+'" data-depth="'+depth+'"'+(open?" open":"")+'><summary>'+title+'<span class="sp"></span>'+(actions?'<span class="foact">'+actions+'</span>':"")+(badgeOf?badge(badgeOf[0],badgeOf[1]):"")+'</summary>'+(b?'<div class="inner">'+b+'</div>':"")+'</details>'}
-// A planned part (W's planned, B's locked): its title, what it will do, and its badge (EXISTING when it is Unity's already)
-function planned(title,purpose,badgeOf){return '<details class="fo locked"><summary>'+esc(title)+'<span class="sp"></span>'+badge((badgeOf||["","EXISTING"])[0],(badgeOf||["","EXISTING"])[1])+'</summary>'+(purpose?'<div class="inner">'+note(esc(purpose))+'</div>':"")+'</details>'}
+// A planned part (W's planned, B's locked): its title, what it will do, and its badge (EXISTING when it is Unity's already); an id makes
+// it a foldout of the tree (a planned node: editor/plan.js), quiet, at that depth
+function planned(title,purpose,badgeOf,id,depth){return '<details class="fo locked"'+(id?' data-fo="'+esc(id)+'" data-depth="'+(depth||1)+'"':"")+'><summary>'+esc(title)+'<span class="sp"></span>'+badge((badgeOf||["","EXISTING"])[0],(badgeOf||["","EXISTING"])[1])+'</summary>'+(purpose?'<div class="inner">'+note(esc(purpose))+'</div>':"")+'</details>'}
 function locked(t){return planned(t)}
 
 /* ---------- badges, notes, marks ---------- */

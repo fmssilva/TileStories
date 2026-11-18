@@ -13,7 +13,7 @@ function demoScreen(){var h=topbar("<b>"+esc(L(UI.demo))+"</b>")+'<div class="pg
   h+=layerHead("Patterns","Groups of elements with their styles; a marker fills the content.");
   D.blocks.patterns.forEach(function(p){h+='<div class="item" data-ref="p:'+p.id+'"><span class="tag">Pattern · <b>'+esc(p.name)+'</b></span><div class="blk">'+p.rows.map(function(r,i){return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},i)}).join("")+'</div></div>'});
   return pipe("demoScreen.html",h+'</div>');}
-screenDef("demo",{name:"The demo (Blocks & Components)",draw:demoScreen});
+screenDef("demo",{name:"The demo (Blocks)",draw:demoScreen});
 /* the phone: the features before (latest first) and after (in module order), sharing the call's notes cx */
 function renderPhone(keep){if(noDraw)return;var cx={};emitLatestFirst("renderPhone.before",keep,cx);var top=keep?scr.scrollTop:0;deviceFrame();
   themeMark(ph);

@@ -60,7 +60,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await R(base + 'ui.tab="guide";ui.level=9;ui.op={};ui.view="card";ui.stop="full";renderAll(false)');
   const rowKeys = sel => R('var o=[];ed.querySelectorAll(\'' + sel + '\').forEach(function(r){var k=rowKey(r);if(k&&o.indexOf(k)<0)o.push(k)});o');
   const keysG = await rowKeys('.row'); await R('ui.tab="app";ui.level=9;ui.op={};renderEditor()'); const keysA = await rowKeys('[data-fo="ap:prof"] .row'), keys = keysG.concat(keysA);
-  const nod = await R('ui.tab="guide";renderEditor();var a=rowsWithoutDemo(guideSecIds());ui.tab="app";ui.level=9;renderEditor();a.concat(rowsWithoutDemo(["ap:prof"])).map(function(r){return r.key})');
+  const nod = await R('ui.tab="guide";renderEditor();var a=rowsWithoutDemo(edTabSecIds("guide"));ui.tab="app";ui.level=9;renderEditor();a.concat(rowsWithoutDemo(["ap:prof"])).map(function(r){return r.key})');
   if (!HALF2) ok(`Every row of the Guide tab and App › Profiles declares its demo (${keys.length} rows)`, keys.length >= 70 && nod.length === 0, nod);
   // pressed here: every row but 4 · Guidance's, which test9e presses one by one (every row of that section) and test9f again for its new ones
   // round 17b: test9db presses the first half (and the controls' three keys its last check reads), test9dc the rest

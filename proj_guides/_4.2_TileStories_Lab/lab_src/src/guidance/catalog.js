@@ -15,7 +15,7 @@
    Round 7: the kind Fun (a bubble only, never spoken; never on a Solemn point: a fixed gate of the kind, no option breaks it) with
    Moments (the water break and the cookie, form Moment: Azu's prop and bubble, between two steps of a tour; their old timers are gone)
    and Play (A joke: after pokes on Azu, or rarely at a pause late in the visit, the least seen variant; {point}'s joke: one item a point
-   of the wall, its lines the point's own Jokes in Specific Marker › Guide script, a point with none says none; Treasure hunt?: Family
+   of the wall, its lines the point's own Jokes in Places › Guide script, a point with none says none; Treasure hunt?: Family
    only, once a visit, after a card, a tap starts Ask about the view's hunt; Seasonal: one of its lines, the one whose window of dates
    holds today, a Solemn day's line (1 November, 1755) is a remembrance and rests every joke that day). */
 D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,learnIgnore:true,learnDismiss:true,fewer:true,remember:true,
@@ -144,7 +144,7 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
        its reviewed questions). The breather was round 7's Water break (the same id): Azu says its line, drinks (the glass beside Azu, by
        date a fan in June-September or a scarf in December-February, never the same prop twice in a visit), then Go on / A question first
        (8 s: Go on). The cookie, a breather variant before the last step (only in a tour without the breather). Guess the year: before
-       the step that holds a year (Specific Marker › Guide script: its guess), a slider, Tell me, the answer after that step ----- */
+       the step that holds a year (Places › Guide script: its guess), a slider, Tell me, the answer after that step ----- */
     quizpromise:{id:"quizpromise",label:"The quiz promise",on:true,kind:"fun",group:"ontour",form:"beat",beat:"promise",says:"tour_promise",saysAud:{expert:"tour_promise_expert"},spoken:"kind",
       place:"opening",answers:"chips",waits:4,needs:"quiz",pairs:"quizfinale",scores:false,calm:true,game:true,minSteps:4,qMin:3,expert:"optin",
       importance:4,shows:"every",tourLen:"every"},
@@ -165,7 +165,7 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
        card pinned beside Azu while the span is told, each slip (the word in the narration) opening a tap window from its start to its end +
        2.5 s; a tap on Azu in a window is a catch (flinch, blush, the pip, never stopping the voice), outside every window a playful
        "Nope!"; the result at the next seam, with the first missed slip played back. Family and Explorer, Lively only, never with a screen
-       reader (no button path: the game is not offered). The word per language is the author's (Specific Marker › Guide script: suggested
+       reader (no button path: the game is not offered). The word per language is the author's (Places › Guide script: suggested
        from the tour's own text, Reviewed); a language without a reviewed word has no game. Find it on the wall: Between steps, the wall
        only (a tour of a card whose point is on the wall in view), the card lowered, a seek ring in the middle; the point settled in the
        middle 1.2 s is "That's it!"; a hint after 10 s from the point's direction; I give up (and after 20 s) Azu walks to it ----- */
@@ -182,7 +182,7 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
     joke:{id:"joke",label:"A joke",on:true,kind:"fun",group:"play",form:"tip",says:["mascot_joke_2","mascot_joke_3","mascot_joke_1"],pick:"least",joke:true,spoken:"kind",
       about:"nothing",mustSee:false,goes:"stays",points:false,focus:"none",tap:"close",when:"pokes",pokes:3,idleFor:0,latePause:600,screen:"any",lively:true,
       importance:3,essential:false,shows:"every",max:1,again:0,doneWhen:"",teaches:"",onScreen:"auto",duringTour:"never",along:"late"},
-    /* {point}'s joke: one item a point of the wall; its lines are the point's own Jokes (Specific Marker › Guide script, 0-3 a language),
+    /* {point}'s joke: one item a point of the wall; its lines are the point's own Jokes (Places › Guide script, 0-3 a language),
        in turn; a point with no joke says none (never a generic one in its place); when its point settles in the middle; once a visit a point;
        Along the visit Late (none in the visit's first third: play comes once the visitor knows the wall) */
     ptjoke:{id:"ptjoke",label:"{point}'s joke",on:true,kind:"fun",group:"play",perPoint:true,ptJokes:true,joke:true,form:"tip",says:[],spoken:"kind",
@@ -195,17 +195,17 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
       about:"nothing",mustSee:false,goes:"stays",points:false,focus:"none",tap:"hunt",when:"pause",screen:"wall",aud:"family",hasUsed:"card",
       importance:3,essential:false,shows:"visit",max:1,again:0,doneWhen:"hunt",teaches:"hunt",onScreen:"auto",duringTour:"never",along:"kind"},
     /* Seasonal (one of these): each line has its window of dates (From, To: MM-DD, a window may run over the new year); the one that holds
-       today shows (Preview & Test › Today is tries each). A Solemn day's line (1 November: the 1755 earthquake) is a remembrance, never
+       today shows (Test › Today is tries each). A Solemn day's line (1 November: the 1755 earthquake) is a remembrance, never
        a joke: that day no joke shows */
     season:{id:"season",label:"Seasonal",on:true,kind:"fun",group:"play",form:"tip",says:["gd_season_antonio","gd_season_xmas","gd_season_1755"],spoken:"kind",
       seasons:[{says:"gd_season_antonio",from:"06-01",to:"06-30",solemn:false},{says:"gd_season_xmas",from:"12-01",to:"01-06",solemn:false},{says:"gd_season_1755",from:"11-01",to:"11-01",solemn:true}],
       about:"nothing",mustSee:false,goes:"stays",points:false,focus:"none",tap:"close",when:"pause",screen:"wall",notBefore:60,
       importance:2,essential:false,shows:"visit",max:1,again:0,doneWhen:"",teaches:"",onScreen:"auto",duringTour:"never",along:"kind"}}};
-/* each point's own Jokes (Specific Marker › Guide script › Jokes: 0-3 lines a point, each in every language; owner m3): the demo points' */
+/* each point's own Jokes (Places › Guide script › Jokes: 0-3 lines a point, each in every language; owner m3): the demo points' */
 D.tour.ptJokes={painting:["ptj_painting_1"],torreao:["ptj_torreao_1"],river:["ptj_river_1"]};
 /* a point's jokes with words in the visitor's language (a point with none: none) */
 function gdPtJokes(id){return(D.tour.ptJokes[id]||[]).filter(function(k){return gdHasWords(k)})}
-/* today (Preview & Test › Today is, else the phone's date) as MM-DD; a window of dates holds it (From and To included; one that runs
+/* today (Test › Today is, else the phone's date) as MM-DD; a window of dates holds it (From and To included; one that runs
    over the new year, 12-01 to 01-06, too); the seasonal line whose window holds today */
 function gdTodayISO(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function gdTodayMD(){var t=LAB.gdToday||gdTodayISO();return String(t).slice(5,10)}
@@ -250,7 +250,7 @@ var GD_MIX_KINDS=[["app","App"],["content","Content"],["fun","Fun"]],GD_MIX_AT=[
 /* ----- Talkativeness (round 5, _3.8 section 3.3 point 6): one knob over the numbers. Balanced is the rows' own values; Quiet doubles the
    breathing room and halves the limits; Chatty shortens the room to 0.6 and gives the limits half again. The limits: At most a minute, At
    most a visit and each kind's At most a visit. The value in force is the row's × the factor (the room to the second; a limit to a whole
-   tip, at least 1; a cap of 0 stays none). Judged with the simulator (Preview & Test › Simulate a visit): with the limits ×0.5 a first
+   tip, at least 1; a cap of 0 stays none). Judged with the simulator (Test › Simulate a visit): with the limits ×0.5 a first
    visit kept its 12 tips in 15 min (its items' own rules bind first: a remark once a visit for each point), only slower; at ×0.4 the
    caps bite (Content 12 → 5: 10 tips, at most 1 a minute). Chatty cannot add what there is not to say: the same tips, sooner (3 a minute).
    Unity: GuidanceCatalog.talkativeness, applied by GuidanceScheduler's state builder ----- */
@@ -301,9 +301,9 @@ function gdPresetWords(a,b){var w=[],kn={app:"App",content:"Content",fun:"Fun"};
 function gdPresetDiff(id){var p=GD_PRESETS[id||D.guidance.preset];return p?gdPresetWords(p,gdPresetOf()):["no preset chosen"]}
 function gdPresetNow(){var id=D.guidance.preset;if(GD_PRESETS[id]&&!gdPresetDiff(id).length)return id;var m=GD_PRESET_IDS.filter(function(x){return!gdPresetDiff(x[0]).length})[0];return m?m[0]:"custom"}
 /* the values in force on the phone (a read, never a write into D: the visitor's audience is P): the visitor's audience's Guidance preset
-   (App › Profiles › Audience) when it names another than the catalogue's own (Overall › Preset), else the author's values as edited */
+   (App › Profiles › Audience) when it names another than the catalogue's own (Overall › Guidance level), else the author's values as edited */
 function gdInForce(){if(G.gd&&G.gd.simSet)return gdPresetOf();/* a simulation of a set of values (the Editor's demos) runs on them */var p=audienceDef().guidancePreset;return p&&p!==D.guidance.preset&&GD_PRESETS[p]?GD_PRESETS[p]:gdPresetOf()}
-/* a preset chosen by the author (Overall › Preset): it writes its values, never the items */
+/* a preset chosen by the author (Overall › Guidance level): it writes its values, never the items */
 function gdPresetWrite(id){var p=GD_PRESETS[id],g=D.guidance;if(!p)return false;g.talk=p.talk;g.breathing=p.breathing;g.perMinute=p.perMinute;g.perVisit=p.perVisit;g.remember=p.remember;
   g.mix=JSON.parse(JSON.stringify(p.mix));g.kinds.forEach(function(k){var v=p.kinds[k.id];if(v){k.cap=v.cap;k.gap=v.gap}});g.preset=id;return true}
 var GD_CURVE={kind:[1,1,1],early:[1,1,0],late:[0,0,1]};
@@ -362,7 +362,7 @@ function gdBetweenWords(it){var w=["between two steps of a tour, as it moves on 
 function gdWhenWords(it){var w=[],o=[];if(+it.pokes>0)o.push("after "+it.pokes+" pokes on the mascot"+(it.kind==="fun"?" since it last showed":""));if(+it.idleFor>0)o.push("after "+it.idleFor+" s idle (no touch, the phone still)");if(+it.latePause>0)o.push("rarely at a pause late in the visit (from "+gdClockW(+it.latePause)+", once a visit)");if(o.length)w.push(o.join(" or "));
   if(it.lively)w.push("Lively only");if(it.notSolemn||gdKindSolemnOff(it))w.push("never on a Solemn point"+(gdKindSolemnOff(it)?" (fixed for Fun)":""));
   if(it.seasons)w.push("only in its window of dates ("+it.seasons.map(function(x){return gdDayWords(x.from)+(x.to!==x.from?"–"+gdDayWords(x.to):"")}).join(", ")+")");
-  if(it.ptJokes)w.push("only a point with a joke of its own (Specific Marker › Guide script › Jokes)");if(it.joke)w.push("no joke on a Solemn day");return w}
+  if(it.ptJokes)w.push("only a point with a joke of its own (Places › Guide script › Jokes)");if(it.joke)w.push("no joke on a Solemn day");return w}
 function gdKindSolemnOff(it){var k=gdKindOf(it);return!!(k&&k.solemnOff)}
 function gdClockW(s){s=Math.round(+s||0);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function gdAlongWords(it){var k=gdMix(it.kind),kn=(gdKindOf(it)||{}).name||"?";
@@ -476,7 +476,7 @@ function gdNever(it){var r=[],k=gdKindOf(it),g=gdGroupOf(it),ab=gdNameOf(GD_ABOU
   if(it.when==="settle"&&!/^(marker|middle|point)$/.test(it.about))r.push("When its target settles, but it is about "+ab+": nothing settles");
   if(it.doneWhen&&it.doneWhen===it.hasUsed)r.push("Done when is already true: Only if waits until "+gdNameOf(GD_USED,it.hasUsed)+", which retires it");
   if(it.doneWhen&&it.when==="event"&&it.doneWhen===it.event)r.push("Done when is already true: it waits for "+(GD_EVENTS[it.event]||it.event)+", which retires it");
-  /* round 7: a point's joke has its words in Specific Marker › Guide script (a point with none says none: never a warning); a Moment only in a tour */
+  /* round 7: a point's joke has its words in Places › Guide script (a point with none says none: never a warning); a Moment only in a tour */
   if(it.form==="beat")return r.concat(gdBeatNever(it));
   if(it.form==="moment"&&it.duringTour!=="between")r.push("it is a Moment, but During a tour is Never: a Moment shows only between two steps of a tour");
   if(it.when==="between"&&it.duringTour!=="between")r.push("When Between tour steps, but During a tour is Never");
@@ -579,7 +579,7 @@ function gdTryReadBack(it){var g=gdGroupOf(it);return it.label+" · App › "+(g
    Needs (what the point must hold: quiz questions, a year; a named warning when it lacks them), Pairs with (a promise and its payoff are
    one), Scores, Calm too (allowed when Azu › Liveliness is Calm), Audiences (Family / Explorer / Expert), Tour length (Every length
    / Not on Quick / Deep only), a game (its 4 s Not now chip; two Not nows end games for the visit), a button path (a screen reader may
-   get it). The quiz's questions and the guesses are per step, in Specific Marker › Guide script (D.tour.tourQ, D.tour.tourGuess: words EN / PT,
+   get it). The quiz's questions and the guesses are per step, in Places › Guide script (D.tour.tourQ, D.tour.tourGuess: words EN / PT,
    Draft with AI, a Reviewed tick per language); unreviewed ones never play. Unity: GuidanceItem's beat fields (GuidanceCatalog); the
    questions a QuizQuestion list on each GuideStep (CardStrings keys), the Reviewed flags beside them ----- */
 var GD_PLACES=[["opening","Opening"],["between","Between steps"],["instep","In a step"],["finale","Finale"]];
@@ -587,13 +587,13 @@ var GD_PLACE_WORDS={opening:"after the introduction, before the first step",betw
 var GD_ANSWERS=[["nothing","Nothing"],["chips","Chips"],["slider","Slider"],["tap","Tap"],["tapsay","Tap or say"],["tapazu","Tap the mascot"],["aim","Aim at the wall"]];
 /* the answers a beat may offer (the quiz: tap always, voice an extra; a guess: its slider) */
 var GD_ANSWERS_OF={promise:["chips","nothing"],finale:["tap","tapsay"],guess:["slider"],breather:["chips","nothing"],word:["tapazu"],find:["aim"]};
-var GD_NEEDS={"":"nothing of the point's",quiz:"its reviewed quiz questions (Specific Marker › Guide script)",year:"a step with a reviewed guess (Specific Marker › Guide script)",word:"a reviewed word in each language (Specific Marker › Guide script › Don't say it!)",wall:"a wall point to find, on the wall of the card's point (The point, below)"};
+var GD_NEEDS={"":"nothing of the point's",quiz:"its reviewed quiz questions (Places › Guide script)",year:"a step with a reviewed guess (Places › Guide script)",word:"a reviewed word in each language (Places › Guide script › Don't say it!)",wall:"a wall point to find, on the wall of the card's point (The point, below)"};
 var GD_TOURLEN=[["every","Every time"],["notquick","Not on Quick"],["deep","Deep only"]];
 var GD_AUDS=[["family","Family"],["explorer","Explorer"],["expert","Expert"]];
 var GD_EXPERT=[["optin","An opt-in question"],["same","As the others"]];
 var GD_BEAT_KIND={promise:"the quiz's promise",finale:"the quiz",guess:"a guess",breather:"a breather",word:"a forbidden-word game",find:"a find on the wall"};
 
-/* the breather's prop by date (Preview & Test › Today is): a fan in June-September, a scarf in December-February, else the glass; never
+/* the breather's prop by date (Test › Today is): a fan in June-September, a scarf in December-February, else the glass; never
    the same prop twice in a visit (the next in turn). The cookie keeps its own */
 var GD_PROP_DATES=[{prop:"fan",from:"06-01",to:"09-30"},{prop:"scarf",from:"12-01",to:"02-28"}];
 var GD_PROP_NAMES={water:"a glass of water",fan:"a fan",scarf:"a scarf",cookie:"a cookie"};

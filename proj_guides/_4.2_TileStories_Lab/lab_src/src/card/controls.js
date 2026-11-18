@@ -20,7 +20,7 @@ var DOTS='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" ar
 function shownOnCard(s){return s&&s.shown!==false&&D.poi.poiSec[s.id]!=="hide"}
 function shownOnBar(s){return s&&s.shown===true&&D.poi.poiSec[s.id]!=="hide"}
 var SEC_STARTS=[["tiles","Tiles"],["wave","Wave"],["arches","Arches"],["skyline","Skyline"],["fade","Fade (the tint only)"],["plain","Plain (no edge, no tint)"],["own","Own strip picture"]];
-function startOpts(withInherit){var o=SEC_STARTS.slice();D.blocks.effects.filter(function(f){return f.grp==="edge"&&["e_wave","e_tiles","e_arches","e_skyline"].indexOf(f.id)<0}).forEach(function(f){o.push([f.id,f.name+" (Effects)"])});return withInherit?[["inherit","As configured ("+D.card.secCfg.start+")"]].concat(o):o}
+function startOpts(withInherit){var o=SEC_STARTS.slice();D.blocks.effects.filter(function(f){return f.grp==="edge"&&["e_wave","e_tiles","e_arches","e_skyline"].indexOf(f.id)<0}).forEach(function(f){o.push([f.id,f.name+" (Card effects)"])});return withInherit?[["inherit","As configured ("+D.card.secCfg.start+")"]].concat(o):o}
 
 /* ----- the Editor: Card ----- */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
@@ -33,20 +33,17 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   addRows(d,"s1b",row("Open one at a time",pseg("D.card.cardCfg.openOne",["false","true"],["Off","On"]),"With the Accordion layout, and for every Expand Row: opening one folds the open one; the tapped row keeps its place.",true),"Top band");
   setRow(d,"s1b","Top band",row("Top band",pseg("D.card.cardCfg.topBand",["fade","glass"],["Fade","Glass"]),"What sits under the title row after the hero. Fade: the sheet's own colour, solid under the row, then nothing. Glass: frosted. (Clear is gone: the title would sit on scrolling text.)"));
   addRows(d,"s1b",row("Swipe strips",pseg("D.card.cardCfg.strips",["edge","whole"],["Show the next item's edge","Whole items only"]),"Every horizontal strip (a peek Carousel, the Timeline strip, Related): a slice of the next item shows at the edge, and a swipe ends on a whole item."));
-  setRow(d,"s1c","Two sounds at once",row("When another sound starts",pseg("D.card.cardCfg.audioOverlap",["fade","duck","queue"],["Fade out and switch","Lower the other","Queue the new one"]),"What the playing sound does when the visitor starts another (an audio or a video). Fade out and switch: it fades in 0.5 s and waits on its play button. Lower the other: it goes on quietly under the new one. Queue: a new audio waits for the playing one (a video still fades the audio out). Never two voices at full volume."));
-  addRows(d,"s1c",prow("When earbuds disconnect",pseg("D.card.cardCfg.earbuds",["pause","speaker"],["Pause","Keep playing on the speaker"]),"Pause is the phones' own convention: a narration never bursts from the speaker in a quiet room."));
-  addRows(d,"s1mini",prow("With the screen locked",pseg("D.card.cardCfg.lockScreen",["pause","play"],["Pause","Keep playing"]),"Keep playing lets a walking visitor listen with the phone in a pocket.")+
-    prow("Resume where the visitor left",pseg("D.card.cardCfg.resume",["true","false"],["On","Off"]),"Within one visit, an audio or a story opens where the visitor stopped."));
+  addRows(d,"s1mini",prow("Resume where the visitor left",pseg("D.card.cardCfg.resume",["true","false"],["On","Off"]),"Within one visit, an audio or a story opens where the visitor stopped."));
   addRows(d,"s0card",row("Saved answers",'<button class="ubtn sm" type="button" data-forget="1">Forget saved answers</button>',"Forgets on this computer everything this wall's cards saved: answers, votes, revealed questions, Contents ticks and the picked language."));
   /* ----- Sections ----- */
   addRows(d,"s2cfg",row("Glass light",pseg("D.card.secCfg.glass",["true","false"],["On","Off"]),"Cards style only: slow coloured light moving behind each section's glass sheet. Still under Reduce Motion.",true)+
     row("Rim light",pseg("D.card.secCfg.rim",["true","false"],["On","Off"]),"Cards style only: one rim light rides the block nearest the middle; never two. It is the card's one glow (D5).",true),"Block order");
   setRow(d,"s2cfg","Block order",row("Block order",pseg("D.card.secCfg.order",["sections","placed","placed_sources"],["By section","As placed","As placed, Sources last"]),"By section: blocks gather in their section's order. As placed: the marker's own order. As placed, Sources last: the marker's order, with the sources closing the card."));
   var cardsNote=D.card.secCfg.look==="cards"?'<div class="note warn">Style is Cards: section starts, dividers between sections and tints do not draw.</div>':"";
-  setRow(d,"s2start","Style",row("Style",psel("D.card.secCfg.start",startOpts(false)),"What marks where a section begins: an edge, the tint alone (Fade), or nothing (Plain). Any edge of Effects can be one.")+
+  setRow(d,"s2start","Style",row("Style",psel("D.card.secCfg.start",startOpts(false)),"What marks where a section begins: an edge, the tint alone (Fade), or nothing (Plain). Any edge of Card effects can be one.")+
     row("Motion",pseg("D.card.secCfg.motion",["reveal","still"],["Reveal","Still"]),"Reveal: the start's tiles turn in one by one as the row rises from the Navigation Bar to a third of the way up; Replay follows Motion › Replay. Reduce Motion shows them whole.")+cardsNote);
   setRow(d,"s2div","Style",row("Between sections",psel("D.card.secCfg.divSec",[["none","None"],["l_hair","Hairline"],["l_tile","Tile Ornament"],["e_tiles","Tile Row"],["e_mosaic","Mosaic Strip"],["own","Own strip picture"]]),"Only before a Fade or Plain start: an edge start is the one ornament at its boundary.")+
-    row("Between blocks",psel("D.card.secCfg.divider",[["none","None"]].concat(D.blocks.effects.filter(function(f){return f.grp==="line"}).map(function(f){return[f.id,f.name]}))),"The line between two blocks of one section. Every line divider of Effects.")+cardsNote);
+    row("Between blocks",psel("D.card.secCfg.divider",[["none","None"]].concat(D.blocks.effects.filter(function(f){return f.grp==="line"}).map(function(f){return[f.id,f.name]}))),"The line between two blocks of one section. Every line divider of Card effects.")+cardsNote);
   setRow(d,"s2tint","Colour",row("Colour",pseg("D.card.secCfg.colour",["section","accent","neutral"],["Section colour","Accent","Neutral"]),"Neutral: a warm grey tint."));
   setRow(d,"s2tint","Intensity",row("Intensity",pslider("D.card.secCfg.intensity",0.04,0.20,0.01),"At 0.30 even white fails 7:1 over a dark tinted start, so 0.20 is the top."));
   var f2n=d.querySelector('[data-fo="s2next"]');if(f2n){var b2=f2n.querySelector(".badge");if(b2)b2.remove();if(!innerOf(d,"s2next"))f2n.insertAdjacentHTML("beforeend",'<div class="inner"></div>');
@@ -61,7 +58,6 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   /* ----- Card Controls ----- */
   dropRow(d,"s5top","Settings button");
   addRows(d,"s5top",'<div class="note">The settings button is always shown: it holds the visitor\'s language, light / dark, motion and text size.</div>');
-  addRows(d,"s5settings",'<div class="note">The panel offers, in this order: Language (only with 2+ languages, by their own names), Appearance (Light / Dark / Follow the phone), Motion (Follow the phone / Reduced), Text size (Default / Large / Larger) and Haptics and sounds (On / Off). A visitor\'s reading needs are never the wall\'s to switch off. Tap the settings mark on the phone to try it.</div>');
   setRow(d,"s5bar","Indicator",row("Indicator",pseg("D.card.ctl.bar.indicator",["raised","pill","underline","none"],["Raised","Pill","Underline","None"]),"How the chosen section is marked. None: only the bolder icon and word mark it."));
   addRows(d,"s5bar",row("Shape",pseg("D.card.ctl.bar.shape",["floating","full"],["Floating","Full width"]),"Floating: rounded and inset from the sides. Full width: edge to edge, square corners.")+
     row("Fill",pseg("D.card.ctl.bar.fill",["solid","glass","clear"],["Solid","Glass","Clear"]),"Only Solid has a shadow. Over the hero, Glass and Clear turn white on dark glass; Clear is solid after the hero.")+
@@ -81,7 +77,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
       '<div class="btnrow"><button class="ubtn sm" type="button" data-contents-try="1">Open it on the phone</button></div>')}
   var pgr=d.querySelector('[data-fo="s5pager"]');if(pgr){var b4=pgr.querySelector(".badge");if(b4)b4.remove();if(!innerOf(d,"s5pager"))pgr.insertAdjacentHTML("beforeend",'<div class="inner"></div>');
     addRows(d,"s5pager",'<div class="note">No options. Under Pages it is always there ("2 of 6" between chevrons, and the next page\'s edge with its icon and name): the way between pages without a swipe (WCAG 2.5.7). Under Tabs it shows while the bar is off. Set Card › Look › Layout to Pages to see it.</div>')}
-  addRows(d,"s5expand",row("Open one at a time",pseg("D.card.cardCfg.openOne",["false","true"],["Off","On"]),"The same switch as Card › Look (one value): opening a row folds the open one."));
+  addRows(d,"s5expand",edRefRow("Open one at a time","D.card.cardCfg.openOne","4.1","s1b"));
   addRows(d,"s5back",row("Page chips",pseg("D.card.ctl.pageChips",["true","false"],["Shown","Hidden"]),"Under the page's top bar: one icon chip per block of the section; a swipe goes to the next one."));
   addRows(d,"s5sticky",row("Slides away while reading",pseg("D.card.ctl.stickySlide",["true","false"],["On","Off"]),"It slides away while the visitor reads down, and comes back on a move up or at the top or the end."));
   addRows(d,"s5term",row("Opens as",pseg("D.card.ctl.term.opens",["popup","under"],["Popup by the word","Under the paragraph"]),"Where a tap on an underlined word shows its definition; a second tap closes it.")+
@@ -97,6 +93,13 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     ["s5viewer","s5player","s5chip"].forEach(function(o){var f=innerOf(d,o);if(f)f.insertAdjacentHTML("beforeend",ownbar(o)+ownPanels(o))})}
   return d.innerHTML});
 
+/* ----- parts drawn alone (editor/plan.js's edPart): the card's sound policy (App › 1.5 Policy) and the visitor's Settings panel (App ›
+   1.3 Screens › Settings and You); their data stays D.card.cardCfg until P4's D.app.policy (STATE_MAP) ----- */
+edPart("s1c",function(){return comp("s1c","what plays at once: another sound, earbuds, the locked screen",
+  row("When another sound starts",pseg("D.card.cardCfg.audioOverlap",["fade","duck","queue"],["Fade out and switch","Lower the other","Queue the new one"]),"What the playing sound does when the visitor starts another (an audio or a video). Fade out and switch: it fades in 0.5 s and waits on its play button. Lower the other: it goes on quietly under the new one. Queue: a new audio waits for the playing one (a video still fades the audio out). Never two voices at full volume.")+
+  prow("When earbuds disconnect",pseg("D.card.cardCfg.earbuds",["pause","speaker"],["Pause","Keep playing on the speaker"]),"Pause is the phones' own convention: a narration never bursts from the speaker in a quiet room.")+
+  prow("With the screen locked",pseg("D.card.cardCfg.lockScreen",["pause","play"],["Pause","Keep playing"]),"Keep playing lets a walking visitor listen with the phone in a pocket."))});
+edPart("s5settings",function(){return comp("s5settings","opened by the Top Bar's settings button: language and light / dark",'<div class="note">The panel offers, in this order: Language (only with 2+ languages, by their own names), Appearance (Light / Dark / Follow the phone), Motion (Follow the phone / Reduced), Text size (Default / Large / Larger) and Haptics and sounds (On / Off). A visitor\'s reading needs are never the wall\'s to switch off. Tap the settings mark on the phone to try it.</div>'+ownbar("s5settings")+ownPanels("s5settings"))});
 /* ----- writes that need more than the state ----- */
 /* the card's mode and motion level, undone or redone: shown as their Editor change showed them (the dark and still phone, P as resolved) */
 on("setOpt.answer",function(key,v){

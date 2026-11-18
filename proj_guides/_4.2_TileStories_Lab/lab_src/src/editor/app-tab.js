@@ -1,6 +1,6 @@
 /* The App tab (merge P1b; W's App tab, whose other sections come with W's screens in P4): Profiles (the audiences, the times and Who's
    exploring: D.app, core/profile.js), Settings (what the visitor may change: D.app.settings, merge P2.3a), and the wall's picks of the theme
-   (D.wall.theme over D.theme, core/theme.js). Look and mode: the wall's Default Mode, its accent (swatches: a closed list, each
+   (D.app.theme over D.theme, core/theme.js; a wall's own override: Places › 3.1, wallThemeRows). Theme and mode: the wall's Default Mode, its accent (swatches: a closed list, each
    measured), its look. Depth and motion: the knobs a look also picks (roundness, density, glass, motion level). Free colours:
    developer-only rows over the table's own values (LAB ONLY: in the app a wall picks options, never a colour), each with its live
    contrast composed in linear light. Every row is one Undo step; its demo shows the part it changes.
@@ -18,24 +18,37 @@ var APP_KNOB_HELP={
 var APP_FREE=[["--ts-ink","Ink (body text)","--ts-sheet-open",7],["--ts-ink-2","Secondary ink","--ts-sheet-open",7],["--ts-sheet-open","The card's ground","--ts-ink",7,true],
   ["--ts-surface","A block's surface","--ts-ink",7,true],["--ts-surface-2","Chips and wells","--ts-ink",7,true]];
 
-/* the tab's button, after Guide (or Detail Card) */
-(function(){var tabs=document.querySelector(".utabs"),c=tabs&&(tabs.querySelector('[data-tab="guide"]')||tabs.querySelector('[data-tab="card"]'));if(!c||tabs.querySelector('[data-tab="app"]'))return;
-  var b=document.createElement("button");b.className="utab ap";b.setAttribute("role","tab");b.type="button";b.dataset.tab="app";b.setAttribute("aria-selected","false");b.textContent="App";c.after(b);
-  b.addEventListener("click",function(){ui.tab="app";renderEditor()})})();
-on("renderEditor.tab",function(){if(ui.tab==="app")return edApp()});
 
 // One knob's row: its options as a segmented control; the wall's look's own pick named when it overrides the wall's
-function appKnobRow(k,label){var opts=themeOptions(k),look=themeOption("look",D.wall.theme.look),pick=k!=="look"&&look&&look.picks&&look.picks[k];
-  var ctrl=pseg("D.wall.theme."+k,opts.map(function(o){return o.option}),opts.map(function(o){return APP_OPT_LABEL[o.option]||o.option}));
+function appKnobRow(k,label){var opts=themeOptions(k),look=themeOption("look",D.app.theme.look),pick=k!=="look"&&look&&look.picks&&look.picks[k];
+  var ctrl=pseg("D.app.theme."+k,opts.map(function(o){return o.option}),opts.map(function(o){return APP_OPT_LABEL[o.option]||o.option}));
   if(pick)ctrl+=note('The '+esc(APP_OPT_LABEL[look.option])+' look picks '+esc(APP_OPT_LABEL[pick]||pick)+': this row applies with Premium.');
   if(k==="look")ctrl+=note("The visitor's own look wins over it (Settings, the profile bar; Auto = the audience's: Family opens Playful, App › Profiles).");
   return(opts.some(function(o){return o.proposed})?prow:row)(label,ctrl,APP_KNOB_HELP[k])}
 // The accent's swatches (a closed list): each option's light and dark accent, drawn from the table
-function appAccentRow(){var look=themeOption("look",D.wall.theme.look),pick=look&&look.picks&&look.picks.accent;
+function appAccentRow(){var look=themeOption("look",D.app.theme.look),pick=look&&look.picks&&look.picks.accent;
   var sw=function(o,mode){var t=(themeModeSet(o,mode).colours||[]).filter(function(x){return x.name==="--ts-accent"})[0];return '<i style="background:'+themeCss(t.value,"colours")+'"></i>'};
-  var h=swatchRow("@D.wall.theme.accent",themeOptions("accent").map(function(o){return{v:o.option,label:APP_OPT_LABEL[o.option]||o.option,swatches:sw(o,"light")+sw(o,"dark"),tip:"Light and dark",proposed:o.proposed}}),D.wall.theme.accent);
+  var h=swatchRow("@D.app.theme.accent",themeOptions("accent").map(function(o){return{v:o.option,label:APP_OPT_LABEL[o.option]||o.option,swatches:sw(o,"light")+sw(o,"dark"),tip:"Light and dark",proposed:o.proposed}}),D.app.theme.accent);
   if(pick)h+=note('The '+esc(APP_OPT_LABEL[look.option])+' look picks '+esc(APP_OPT_LABEL[pick])+': this row applies with Premium.');
   return row("Accent",h,"The one accent colour of the app: links, the focal action, the Open Row, the active chip. A closed list (the theme's accent knob), each measured in light and dark: text 7:1 on every ground, its own words 7:1 on it.")}
+/* ----- the wall's own theme (Places › 3.1 The wall › Theme, EDITOR_INDEX D23): "This wall uses the app's default", and each pick the
+   wall declares over it, one slot at a time (Overridden · Reset). A pick the wall has not set follows App › 1.2 as it changes. The
+   options are the app's other values: an override equal to the default declares nothing ----- */
+var WALL_THEME_ROWS=[["mode","Default mode"],["look","Theme"],["accent","Accent"],["roundness","Roundness"],["density","Density"],["glass","Glass"],["motion","Motion level"]];
+function wallThemeOpts(k){return k==="mode"?["light","follow","dark"]:themeOptions(k).map(function(o){return o.option})}
+function wallThemeLabel(k,v){return k==="mode"?{light:"Light",follow:"Follow the phone",dark:"Dark"}[v]||v:APP_OPT_LABEL[v]||v}
+// One pick's row: As the app (its value now) or one of the app's other values; its reset when the wall has its own
+function wallThemeRow(k,label){var app=D.app.theme[k],own=D.wall.theme[k],vals=[""].concat(wallThemeOpts(k).filter(function(v){return v!==app})),
+    labels=["As the app ("+wallThemeLabel(k,app)+")"].concat(vals.slice(1).map(function(v){return wallThemeLabel(k,v)})),
+    mark=own!==undefined?' <span class="sct own" data-set="wallTheme.'+k+'" data-v="" role="button" tabindex="0" title="This wall has its own '+esc(label)+': Reset follows the app again">Overridden · Reset</span>':"";
+  return row(label,seg("wallTheme."+k,vals,labels,own===undefined?"":own)+mark,"The wall's own "+label.toLowerCase()+" over the app's default (App › 1.2 Design system). As the app: this wall follows the app's value, and any change of it there.")}
+function wallThemeRows(){var n=Object.keys(D.wall.theme).length;
+  return note(n?"This wall overrides "+n+" of the app's theme picks; every other pick follows App › 1.2 Design system.":"This wall uses the app's default theme ("+esc(wallThemeLabel("look",D.app.theme.look))+", "+esc(wallThemeLabel("mode",D.app.theme.mode))+"): App › 1.2 Design system. A pick set here is this wall's own.")+
+    WALL_THEME_ROWS.map(function(r){return wallThemeRow(r[0],r[1])}).join("")}
+edPart("wall:theme",function(){return fo("wall:theme",'Theme <span class="sub">· the app\'s default, or this wall\'s own pick, one at a time</span>',null,wallThemeRows,2)});
+on("setOpt.answer",function(key,v){var m=/^wallTheme\.(\w+)$/.exec(key);if(!m)return;if(v==="")delete D.wall.theme[m[1]];else D.wall.theme[m[1]]=v;renderAll(true);show("card");return true});
+/* each wall row's demo: the same part its app row shows */
+rowDemos(function(key){var m=/^wallTheme\.(\w+)$/.exec(key);if(m)return rowDemoOf("D.app.theme."+m[1])});
 /* the free colours save into the look and the mode of the profile bar (W's scope): Premium's are the theme's own; another look keeps
    only what differs from Premium (a knob option's mode set), marked bold with a blue bar and ↺ */
 function appFreeScope(){var r=profileNow(),o=r.look==="premium"?null:themeOption("look",r.look);return{look:r.look,mode:r.mode,opt:o,set:o?themeModeSet(o,r.mode):themeModeSet(D.theme,r.mode)}}
@@ -55,39 +68,39 @@ var APP_AUD_NAME={family:"Family",explorer:"Explorer",expert:"Expert"};
 function appAudienceTable(){var A=D.app.audiences,cell=function(a,f,opts){return psel("D.app.audiences."+a+"."+f,opts)},sg=function(a,f,vals,labels){return pseg("D.app.audiences."+a+"."+f,vals,labels)};
   var look=[["","The wall's"]].concat(themeOptions("look").map(function(o){return[o.option,APP_OPT_LABEL[o.option]||o.option]})),wallOf=function(k){return[["","The wall's"]].concat(themeOptions(k).map(function(o){return[o.option,APP_OPT_LABEL[o.option]||o.option]}))};
   var rows=[["Age band",function(a){return '<span class="ro">'+(a==="family"?"7-11":"12+")+'</span>'},"Derived, never set: Family is 7-11; Explorer and Expert are 12+."],
-    ["Look",function(a){return cell(a,"look",look)},"The look this audience opens with when the visitor's look is Auto (Settings, the profile bar). The wall's: the App tab's Look."],
-    ["Time",function(a){return a==="expert"?'<span class="ro">Deep (Expert forces it)</span>':sg(a,"time",PROFILE_TIMES,["Quick","Classic","Deep"])},"The time a visitor of this audience starts from (Settings and the bar can change it). Expert is always Deep: its content is denser and longer."],
+    ["The theme it opens in",function(a){return cell(a,"look",look)},"The theme this audience opens with when the visitor's theme is Auto (Settings, the profile bar). The wall's: App › Design system › Theme and mode."],
+    ["The visit length it starts with",function(a){return a==="expert"?'<span class="ro">Deep (Expert forces it)</span>':sg(a,"time",PROFILE_TIMES,["Quick","Classic","Deep"])},"The visit length a visitor of this audience starts from (Settings and the bar can change it). Expert is always Deep: its content is denser and longer."],
     ["Roundness",function(a){return cell(a,"roundness",wallOf("roundness"))},"A named roundness this audience picks over the wall's (the look's own pick wins over both)."],
     ["Density",function(a){return cell(a,"density",wallOf("density"))},"A named density this audience picks over the wall's."],
     ["Ornaments",function(a){return sg(a,"ornaments",["stickers","base","off"],["Stickers","Base","Off"])},"Stickers: a tile on the eyebrows. Off: no drop cap, no ornaments, no dividers."],
     ["The mascot",function(a){return cell(a,"mascotLife",[["","The guide's"],["lively","Lively"],["calm","Calm"]])},"The mascot's liveliness for this audience; the guide's own (Guide › the mascot › Liveliness) when empty."],
-    ["Guidance preset",function(a){return cell(a,"guidancePreset",GD_PRESET_IDS)},"The guidance preset this audience sets (Guide › 4 · The mascot speaks up › Overall › Preset)."]];
+    ["Guidance level",function(a){return cell(a,"guidancePreset",GD_PRESET_IDS)},"The guidance level this audience sets (Guide › 7.4 The mascot speaks up › Overall › Guidance level)."]];
   rows=pipe("appAudienceRows",rows);
   return '<table class="tbl"><thead><tr><th style="width:22%"></th>'+PROFILE_AUDIENCES.map(function(a){return'<th>'+APP_AUD_NAME[a]+(a==="explorer"?" (default)":"")+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
     rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td>'+PROFILE_AUDIENCES.map(function(a){return'<td>'+r[1](a)+'</td>'}).join("")+'<td>'+help(r[2])+'</td></tr>'}).join("")+'</tbody></table>'}
 function appTimeTable(){var T=D.app.times,f=function(k,key){return pseg("D.app.times."+k+"."+key,["true","false"],["Yes","No"])};
-  var rows=[["About",function(k){return pslider("D.app.times."+k+".minutes",5,120,5)},"About how long, in minutes: shown under Settings' Time."],
-    ["A short tour",function(k){return f(k,"shortTour")},"Leaves out the guide's steps marked Not on Quick (Guide script › a step's Time)."],
+  var rows=[["About",function(k){return pslider("D.app.times."+k+".minutes",5,120,5)},"About how long, in minutes: shown under Settings' visit length."],
+    ["A short tour",function(k){return f(k,"shortTour")},"Leaves out the guide's steps marked Not on Quick (Guide script › a step's Visit length)."],
     ["Deep dive",function(k){return f(k,"deepDive")},"Adds the steps marked Deep only, and Tell me more offers its deep parts."]];
   return '<table class="tbl"><thead><tr><th style="width:22%"></th>'+PROFILE_TIMES.map(function(k){return'<th>'+{quick:"Quick",classic:"Classic",deep:"Deep"}[k]+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
     rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td>'+PROFILE_TIMES.map(function(k){return'<td>'+r[1](k)+'</td>'}).join("")+'<td>'+help(r[2])+'</td></tr>'}).join("")+'</tbody></table>'}
 function appProfiles(){var r=profileNow();
   return note("Who is visiting and for how long: the visitor picks one audience and one time (Who's exploring, Settings, the profile bar above); each is defined once here. An audience picks named options, never a value one by one. Now: "+esc(APP_AUD_NAME[r.audience])+" ("+r.ageBand+"), "+esc(r.time)+(r.timeLocked?" (Expert forces Deep)":"")+", "+esc(r.look)+".")+
     fo("s8look",'Audience <span class="sub">· Family, Explorer, Expert: the named options each picks</span>',null,appAudienceTable(),2)+
-    fo("ap:time",'Time <span class="sub">· Quick, Classic, Deep</span>',null,appTimeTable(),2)+
+    fo("ap:time",'Visit length <span class="sub">· Quick, Classic, Deep</span>',null,appTimeTable(),2)+
     pipe("appProfiles.html","")}
 // The tab
 function edApp(){var h=note("The app's look: the theme Unity holds (Theme.default) and this wall's picks of it; the profiles a visitor picks. Every screen, the card and the guide read these.");
-  h+=fo("ap:prof",'<span class="acct">Profiles</span> <span class="sub">· the audiences, the times, Who\'s exploring</span>',["new","NEW"],appProfiles,1);
-  h+=fo("ap:look",'<span class="acct">Look and mode</span> <span class="sub">· the Default Mode, the accent, the look</span>',["new","NEW"],
-    row("Default mode",pseg("D.wall.theme.mode",["light","follow","dark"],["Light","Follow the phone","Dark"]),"The mode a visitor sees until they pick one in Settings (their pick wins on their phone). Light by default: the app is used outdoors, in sunlight first. Follow the phone: the phone's own light or dark appearance.")+
-    appAccentRow()+appKnobRow("look","Look"),1);
-  h+=fo("ap:depth",'<span class="acct">Depth and motion</span> <span class="sub">· corners, spacing, glass, motion</span>',["new","NEW"],
+  h+=fo("ap:prof","Profiles",["new","NEW"],appProfiles,1);
+  h+=fo("ap:look",'Theme and mode <span class="sub">· the app\'s default: its mode, accent and theme (a wall may override each, Places › 3.1)</span>',["new","NEW"],
+    row("Default mode",pseg("D.app.theme.mode",["light","follow","dark"],["Light","Follow the phone","Dark"]),"The mode a visitor sees until they pick one in Settings (their pick wins on their phone). Light by default: the app is used outdoors, in sunlight first. Follow the phone: the phone's own light or dark appearance.")+
+    appAccentRow()+appKnobRow("look","Theme"),1);
+  h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, glass, motion</span>',["new","NEW"],
     appKnobRow("roundness","Roundness")+appKnobRow("density","Density")+appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appMotionRows(),1);
-  h+=fo("ap:comp",'<span class="acct">Components</span> <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
-  h+=fo("ap:set",'<span class="acct">Settings</span> <span class="sub">· what the visitor may change: the language, the guide\'s voice, speed, captions, music, the mascot</span>',["new","NEW"],appSettingsRows,1);
-  h+=fo("ap:adds",'<span class="acct">Additions for the ThemeAsset</span> <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
-  h+=fo("ap:free",'<span class="acct">Free colours</span> <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
+  h+=fo("ap:comp",'Components <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
+  h+=fo("ap:set",'Settings <span class="sub">· what the visitor may change: the language, the guide\'s voice, speed, captions, music, the mascot</span>',["new","NEW"],appSettingsRows,1);
+  h+=fo("ap:adds",'Additions for the ThemeAsset <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
+  h+=fo("ap:free",'Free colours <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
   return h}
 
 /* ----- Additions for the ThemeAsset (App › Design system, EDITOR_INDEX 1.2; core/theme.js's themeAdditions): what Unity's
@@ -158,13 +171,13 @@ ed.addEventListener("click",function(e){var t=e.target.closest("[data-tsreset]")
 
 /* each row's demo: the part it changes */
 rowDemos({
-  "D.wall.theme.mode":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
-  "D.wall.theme.accent":{block:"Story",wait:0,scroll:function(){return blockAt("Story").sel.split("|")[0]+" .open"},ring:function(){return blockAt("Story").sel.split("|")[0]+" .open"}},
-  "D.wall.theme.look":{stop:"half",wait:0,ring:".hero|.gsec"},
-  "D.wall.theme.roundness":{block:"Story",wait:0},
-  "D.wall.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list"},
-  "D.wall.theme.glass":{wall:true,wait:0,ring:".xp-open"},
-  "D.wall.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .sstart|"+secSel("stories")},
+  "D.app.theme.mode":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
+  "D.app.theme.accent":{block:"Story",wait:0,scroll:function(){return blockAt("Story").sel.split("|")[0]+" .open"},ring:function(){return blockAt("Story").sel.split("|")[0]+" .open"}},
+  "D.app.theme.look":{stop:"half",wait:0,ring:".hero|.gsec"},
+  "D.app.theme.roundness":{block:"Story",wait:0},
+  "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list"},
+  "D.app.theme.glass":{wall:true,wait:0,ring:".xp-open"},
+  "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .sstart|"+secSel("stories")},
   "D.app.motion.reduced":{stop:"half",wait:0,act:function(){setProfile("motion","reduced");renderAll(true);var g=scr.querySelector('[data-go="story"]');if(g)g.click()},ring:".hero|.gsec"}});
 /* an audience's row: the phone previews that audience (P.profile, the profile bar shows it); a time's row: Settings, at that time. The
    self-test's phone is an Explorer, so another audience's look, time and options are behaviour there: their demo shows them */

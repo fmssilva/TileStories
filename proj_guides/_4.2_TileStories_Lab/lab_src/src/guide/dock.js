@@ -6,7 +6,7 @@ D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pause";D.guide.sw
 D.guide.look="ink";D.guide.pWords="prompter";D.guide.pBars=true;D.guide.pSpeed=true;
 ui.dockH="mini";G.talk="idle";G.thread=[];
 COMP.s7dock=["Guide","Guide panel"];FOCUS.s7dock=["card",".gblock","full"];
-/* the demo point's suggested questions (the point's content; Specific Marker > Guide script) */
+/* the demo point's suggested questions (the point's content; Places › Guide script) */
 D.tour.guideAsks=[T("What happened in 1755?","O que aconteceu em 1755?"),T("Who lived here?","Quem viveu aqui?"),T("Show me the palace","Mostra-me o palácio"),T("What was inside?","O que havia lá dentro?")];
 function dockOn(){return D.guide.panel==="dock"}
 /* a step's name: the point (the hero), the story's heading above the row being told, else the block's title */
@@ -264,7 +264,7 @@ document.addEventListener("pointerup",function(e){if(grabY==null)return;var dy=e
 ph.addEventListener("click",function(e){if(G.swiped&&performance.now()-G.swiped<400&&e.target.closest(".gdock")){G.swiped=0;e.stopPropagation();e.preventDefault()}},true);
 ph.addEventListener("submit",function(e){var f=e.target.closest(".gd-form");if(!f)return;e.preventDefault();e.stopPropagation();var i=f.querySelector("#gq");if(i&&i.value.trim()){var q=i.value;i.value="";ask(q)}},true);
 
-/* Editor: Guide tab > Guide panel (after Captions); Specific Marker > Guide script > Suggested questions */
+/* Editor: Guide tab > Guide panel (after Captions); Places › Guide script > Suggested questions */
 var LOOKW={paper:"Paper glass: the card's paper as a glass pill (Mini: the mascot, the step, a line of words, Pause) and a glass panel (Open: the mascot and its voice's bars, the words, the stops as segments, the controls with a terracotta Play, the ask field and the questions).",
   ink:"Ink glass (the Architect's pick): a dark capsule (Mini: the mascot inside its progress ring, the voice's bars, a saffron Pause) and a dark glass panel (Open: the mascot beside the words, the line said now large with its word in saffron, a line with a dot for each stop, the controls around a large saffron Play, the questions, the ask field and the microphone in its ring).",
   player:"Player sheet: a music player's mini bar docked at the foot (Mini: the mascot, the step's name, the time, Pause, Next) and a white sheet (Open: the words in a caption card with Read all, a scrubber, the time and what is left, a large black Play, the questions, a dark ask bar with Voice).",

@@ -30,7 +30,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: Ink glass paints #1C1A21 of its own; Glass Solid lays its old tint over the look\'s glass');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");G.te.open=false;closeOverlays();' +
-    'D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";D.wall.theme.glass="blur";D.wall.theme.accent="heritage";applyTokens();' +
+    'D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";D.app.theme.glass="blur";D.app.theme.accent="heritage";applyTokens();' +
     'D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.mascot=true;D.guide.darkPanels="aurora";D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;' +
     'pointOpen("painting");goScreen("card",{stop:"full",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderAll(false);""';
   await R(base); await W(500);
@@ -90,10 +90,10 @@ const url = labUrl('#probe');
     plL.bg === await want('#FFF8EC@0.96') && plD.bg === await want('#182050@0.97') && /blur\(0px\)/.test(plL.blur) && /blur\(0px\)/.test(plD.blur), { plL, plD });
   await tap('#pbar [data-pf="look|premium"]'); await tap('#pbar [data-pf="mode|light"]'); await R('ui.tab="app";ui.op={"ap:depth":true};renderEditor();""'); await R(paperMini); await W(500);
   const blurL = await glassOf(); const s0 = await R('undoPast.length');
-  await tap('#ed [data-set="@D.wall.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidL = await glassOf(); const s1 = await R('undoPast.length');
+  await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidL = await glassOf(); const s1 = await R('undoPast.length');
   await tap('#pbar [data-pf="mode|dark"]'); await R(paperMini); await W(500); const solidD = await glassOf();
   ok('[glass] C10: under Premium, App › Depth and motion › Glass = Solid (a real click, one Undo step) sets the blur to 0 and keeps Premium\'s glass colour (the same as Blurred camera\'s, which blurs 28 px)',
-    (await R('D.wall.theme.glass')) === 'solid' && s1 === s0 + 1 && /blur\(28px\)/.test(blurL.blur) && solidL.bg === blurL.bg && solidL.bg === await want('#FBFAF7@0.78') && /blur\(0px\)/.test(solidL.blur) &&
+    (await R('D.app.theme.glass')) === 'solid' && s1 === s0 + 1 && /blur\(28px\)/.test(blurL.blur) && solidL.bg === blurL.bg && solidL.bg === await want('#FBFAF7@0.78') && /blur\(0px\)/.test(solidL.blur) &&
     solidD.bg === await want('#1A1B1E@0.92') && /blur\(0px\)/.test(solidD.blur), { blurL, solidL, solidD, steps: [s0, s1] });
   await R('undo();""'); await R(base);
   ok('no page error', errs.length === 0, errs.slice(0, 3));

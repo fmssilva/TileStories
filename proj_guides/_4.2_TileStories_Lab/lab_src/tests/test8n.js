@@ -94,7 +94,7 @@ const url = labUrl('#probe');
   }
   // 8. the Editor
   ok('Editor: Insists, Waits, When the visitor scrolls, Introduction', await R('ui.tab="guide";renderEditor();["Insists","Waits","When the visitor scrolls","Introduction"].every(function(t){return ed.textContent.indexOf(t)>=0})'));
-  await R('ui.tab="marker";ui.sel.gstep="g6";renderEditor()');
+  await R('ui.tab="places";ui.sel.gstep="g6";renderEditor()');
   ok('Guide script: a try step\'s After the gesture words', await R('!!ed.querySelector(\'textarea[data-gafter="g6|en"]\')&&ed.querySelector(\'textarea[data-gafter="g6|en"]\').value.indexOf("square")>0'));
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');

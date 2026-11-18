@@ -32,9 +32,9 @@ const url = labUrl('#probe');
 
   // ---------- [seg] ----------
   await open('app', { 'ap:look': true });
-  let s0 = await steps(); await tap('#ed [data-set="@D.wall.theme.mode"][data-v="dark"]');
-  ok('[seg] Default mode › Dark: D.wall.theme.mode, the phone dark (its demo: the card at Full), one step', (await R('D.wall.theme.mode')) === 'dark' && /ts-mode-dark/.test(await R('ph.className')) && (await R('ui.stop')) === 'full' && (await steps()) === s0 + 1, [await R('ui.stop'), await steps() - s0]);
-  await undo(); ok('[seg] ...Undo: Light again', (await R('D.wall.theme.mode')) === 'light' && /ts-mode-light/.test(await R('ph.className')));
+  let s0 = await steps(); await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');
+  ok('[seg] Default mode › Dark: D.app.theme.mode, the phone dark (its demo: the card at Full), one step', (await R('D.app.theme.mode')) === 'dark' && /ts-mode-dark/.test(await R('ph.className')) && (await R('ui.stop')) === 'full' && (await steps()) === s0 + 1, [await R('ui.stop'), await steps() - s0]);
+  await undo(); ok('[seg] ...Undo: Light again', (await R('D.app.theme.mode')) === 'light' && /ts-mode-light/.test(await R('ph.className')));
 
   // ---------- [select] ----------
   await open('app', { 'ap:prof': true, s8look: true });
@@ -60,11 +60,11 @@ const url = labUrl('#probe');
   // ---------- [swatch] ----------
   await open('app', { 'ap:look': true });
   s0 = await steps(); await tap('#ed .seg.swatches [data-v="garden"]');
-  ok('[swatch] Accent › Garden (a swatch): D.wall.theme.accent, the phone\'s accent class, one step', (await R('D.wall.theme.accent')) === 'garden' && /ts-accent-garden/.test(await R('ph.className')) && (await steps()) === s0 + 1);
-  await undo(); ok('[swatch] ...Undo: Heritage', (await R('D.wall.theme.accent')) === 'heritage');
+  ok('[swatch] Accent › Garden (a swatch): D.app.theme.accent, the phone\'s accent class, one step', (await R('D.app.theme.accent')) === 'garden' && /ts-accent-garden/.test(await R('ph.className')) && (await steps()) === s0 + 1);
+  await undo(); ok('[swatch] ...Undo: Heritage', (await R('D.app.theme.accent')) === 'heritage');
 
   // ---------- [onoff] ----------
-  await R(reset + ';ui.tab="marker";ui.level=9;ui.op={};renderEditor();""'); await W(400);
+  await R(reset + ';ui.tab="places";ui.level=9;ui.op={};renderEditor();""'); await W(400);
   const tag = await R('var b=ed.querySelector("[data-onoff][data-tag][data-v=\\"true\\"][aria-pressed=\\"false\\"]");b?b.dataset.tag:""');
   s0 = await steps();
   if (tag) await tap(`#ed [data-onoff][data-tag="${tag}"][data-v="true"]`);
@@ -88,7 +88,7 @@ const url = labUrl('#probe');
   await undo(); await tap('#pbar [data-pf="look|auto"]');
 
   // ---------- [check] ----------
-  const boxes = await R('var n=0,t=["card","marker","guide","app","words"];t.forEach(function(x){ui.tab=x;ui.level=9;ui.op={};renderEditor();n+=ed.querySelectorAll(\'input[type="checkbox"]\').length});n');
+  const boxes = await R('var n=0,t=["card","places","guide","app","words"];t.forEach(function(x){ui.tab=x;ui.level=9;ui.op={};renderEditor();n+=ed.querySelectorAll(\'input[type="checkbox"]\').length});n');
   ok('[check] no checkbox anywhere in the Editor (five tabs drawn open): one boolean widget, On / Off', boxes === 0, boxes);
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

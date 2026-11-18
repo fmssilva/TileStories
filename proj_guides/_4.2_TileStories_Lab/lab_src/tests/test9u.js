@@ -38,7 +38,7 @@ const url = labUrl('#probe');
   const MUT = 'svRecapOf=function(){var o={};langCodes().forEach(function(l){o[l]=""});return o};svContinue=function(){startTour()};SV_DAYS={"1":0,"7":0,"30":0,"never":0};TM_ROW=99;atKnown=function(){return false};""';
   const load = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await W(500); if (process.env.MUTATE) await R(MUT); };
   if (process.env.MUTATE) console.log('MUTATION: no recap and Continue from the start, a place never forgotten, the pace never deep, the fact rule off');
-  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;D.guidance.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";
+  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;D.guidance.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";
     D.guide.voice.set="device";D.guide.look="ink";LAB.rowDemo=false;D.guide.music=false;P.guide.music=null;P.guide.speed=2;D.guide.voice.answers.spoken=false;G.gd.manual=true;D.guide.dockStart="mini";gdPrefs().games="off";""`;
   const jump = async id => { await R(`var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>=0){stopSpeech();G.paused=false;G.i=j;runStep()}""`); await until(`D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].id==="${id}"`, 3000); await W(250); };
   const openPin = async id => { await R('if(G.on)stopTour();setWall("ribeira");renderPhone(false);""'); await W(300); await p.click(`#ph [data-cpin="${id}"]`); await until(`ui.m.poi==="${id}"&&ui.view==="card"`, 3000); await R('ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(300); };
@@ -127,7 +127,7 @@ const url = labUrl('#probe');
   await R('stopTour();""'); tsec('more');
 
   // ---------- 3. the pace, and a written step's Tell me more typed in the Editor (the Ribeira's written tour) ----------
-  await R('pointOpen("painting");D.tour.tours.painting.src="written";ui.tab="marker";ui.op={};ui.op.m3=true;ui.level=3;ui.view="card";ui.stop="full";renderAll(false);""'); await W(300);
+  await R('pointOpen("painting");D.tour.tours.painting.src="written";ui.tab="places";ui.op={};ui.op.m3=true;ui.level=3;ui.view="card";ui.stop="full";renderAll(false);""'); await W(300);
   const MORE = { g1: 'Royal home for so long, it shaped the whole riverside.', g3: 'The story starts with a king who wanted to live by the water.', g4: 'The docks were full of ships and warehouses then.', g5: 'Visitors came from all over Europe to see it.', g8: 'Each picture shows the square from a different side.', g9: 'Take your time before you answer.' };
   for (const id of Object.keys(MORE)) {
     await p.click(`[data-fo="m3"] tr.pick[data-pick="gstep"][data-id="${id}"] td:nth-child(2)`); await W(150);

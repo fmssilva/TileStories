@@ -114,7 +114,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   The old record copy (`../Block Components Lab.html`) stays as it is, a frozen reference.
 - **Prove it:** (`LAB_PORT` as under Serve: a second copy uses its own port.) `powershell -ExecutionPolicy Bypass -File tests/runtest8.ps1` opens the page headless over the local server with `#selftest`: every option,
   text and demo field must change the phone or be classed behaviour, and every row of every tab has its demo but the named
-  exemptions (`ROW_DEMO_EXEMPT`, each with its reason; guidance round 10) (it prints `bad=0` when all is well). It walks the tabs as three walks side by side and sums them (about 14 minutes at round 17b); the texts' walk goes in slices of 20 fields, each its own task, and draws the signature before a field once per tab and language (round 21: it had passed 40 min; `-tabs words` now about 4 min), its JSON pending (INCOMPLETE) until done;
+  exemptions (`ROW_DEMO_EXEMPT`, each with its reason; guidance round 10) (it prints `bad=0` when all is well). It walks the eight tabs of the Editor's tree (`ED_TABS`, `editor/tree.js`) as three walks side by side (card / guide / places, words, global, app, library, exp; the texts walk every tab) and sums them (about 14 minutes at round 17b); the texts' walk goes in slices of 20 fields, each its own task, and draws the signature before a field once per tab and language (round 21: it had passed 40 min; `-tabs words` now about 4 min), its JSON pending (INCOMPLETE) until done;
   `-tabs guide` walks one tab (`#selftest=guide`; add `words` for the texts); `-single` is the old one walk, many times slower.
   `tests/shots8b.ps1` captures the demo card at each kind (`#dcshot=<kind>`); `#pshot=<stop>|<scroll>` opens the card at a
   stop and a scroll. `node run_tests.js` runs every test in `tests/` (not the `*_live` ones) and lists the failed checks:
@@ -184,6 +184,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     - `test10o` (1 s, Node), `test10p` (about 30 s) and `test10q` (about 15 s): the language service and the voice's Editor and Settings
       (`services/language`, `phone/settings`, `editor/words-tab`, `editor/guide-voice`, `editor/app-tab`): every word, speaker and number reads
       the visitor's language through them.
+    - `test10x` (about 45 s): the Editor's tree (`editor/tree`, `editor/plan`, every tab's module, `core/theme`'s `wallTheme`): the eight
+      tabs from one registry, every row on a node of its tab, the plan's order, the parity with `EDITOR_INDEX.md` §4, no retired word, a
+      reference row a link, and the app's default theme with a wall's override slot by slot (D23) by real clicks: every Editor row stands on it.
     <!-- /core set -->
   - **Full tests, every 12-15 rounds and before a hand-off to Unity:** `tests/runtest8.ps1`, then `node run_tests.js` (every file,
     about 2 h at round 17's timings), then every mutation the tests name (`MUTATE=1`); the results replace `tests_baseline.json`

@@ -51,10 +51,12 @@ const url = labUrl('#probe');
   await R('P.profile.mode="phone";P.lens="";renderAll(false)');
   // 8. the Editor: Lenses (with its words); Specific Marker > 5 · Lenses: names, tags, a new topic
   ok('Editor: Lenses in Detail Card › 6 · See it as, three rows, its words', await R('var l=ed.querySelector(\'[data-fo="s8lens"]\');!!l&&!!l.closest(\'[data-fo="s8"]\')&&/On the story page too/.test(l.textContent)&&/Shown from/.test(l.textContent)&&(TXO.s8lens||[]).length===2'));
-  await R('ui.tab="marker";renderEditor()');
-  ok('Specific Marker > 5 · Lenses: the topics, and a tag table with cards, story rows and guide steps', await R('var m=ed.querySelector(\'[data-fo="m5"]\');!!m&&m.querySelectorAll("[data-lensn]").length===6&&m.querySelectorAll(\'[data-tag^="b:"]\').length>0&&m.querySelectorAll(\'[data-tag^="r:"]\').length>0&&m.querySelectorAll(\'[data-tag^="g:"]\').length>0'));
+  await R('ui.tab="places";renderEditor()');
+  ok('Places › 3.3.10 Lenses: a tag table with cards, story rows and guide steps; the topics in Detail Card › 4.7 See it as', await R('var m=ed.querySelector(\'[data-fo="m5"]\'),t0=ui.tab;ui.tab="card";ui.level=9;renderEditor();var nt=ed.querySelectorAll(\'[data-fo="s8topics"] [data-lensn]\').length;ui.tab=t0;ui.level=1;renderEditor();m=ed.querySelector(\'[data-fo="m5"]\');!!m&&nt===6&&m.querySelectorAll(\'[data-tag^="b:"]\').length>0&&m.querySelectorAll(\'[data-tag^="r:"]\').length>0&&m.querySelectorAll(\'[data-tag^="g:"]\').length>0'));
   await p.locator('[data-tag="b:b_quiz|politics"][data-v="true"]').scrollIntoViewIfNeeded(); await p.locator('[data-tag="b:b_quiz|politics"][data-v="true"]').click(); await p.waitForTimeout(200);
   ok('Ticking a tag: the quiz now belongs to Politics', await R('(D.wall.tags["b:b_quiz"]||[]).indexOf("politics")>=0'));
+  // merge P3.5a: the topics are the wall's, Detail Card › 4.7 See it as › The wall's topics
+  await R('ui.tab="card";ui.level=1;ui.op={s8:true,s8topics:true};renderEditor()');
   await p.locator('[data-lensadd]').click(); await p.waitForTimeout(200);
   ok('+ Add a topic: a fourth chip on the card', await R('D.wall.lenses.length===4&&scr.querySelectorAll(".lensbar [data-lens]").length===5'));
   await p.locator('input[data-lensn="3|en"]').fill('Military'); await p.waitForTimeout(500);

@@ -73,14 +73,14 @@ const url = labUrl('#probe');
   ok('The profile bar: one tap previews as Family', await R('P.profile.audience') === 'family');
   await R('P.profile.audience="explorer";renderAll(false)');
   // 8. the Editor: 6 · Audiences; Specific Marker > 4 · Audiences with its coverage, an override's editor, Draft with AI and its flags
-  ok('Editor: App › Profiles holds Who\'s exploring (its words), Audience in Settings and the audiences\' definitions; Detail Card › 6 · See it as after Card Controls', await R('ui.tab="app";ui.level=9;ui.op={};renderEditor();var a=ed.querySelector(\'[data-fo="ap:prof"]\'),ok1=!!a&&!!a.querySelector(\'[data-fo="s8onb"]\')&&!!a.querySelector(\'[data-fo="s8set"]\')&&!!a.querySelector(\'[data-fo="s8look"]\');ui.tab="card";ui.level=1;renderEditor();var s=ed.querySelector(\'[data-fo="s8"]\');ok1&&!!s&&ed.querySelector(\'[data-fo="s5"]\').nextElementSibling===s&&/See it as/.test(s.textContent)&&(TXO.s8onb||[]).length===9&&(TXO.s8set||[]).length===11'));
-  await R('ui.tab="marker";renderEditor()');
+  ok('Editor: App › 1.1 Profiles holds the audiences\' definitions, 1.3 Screens Who\'s exploring (its words) and Audience in Settings; Detail Card › 6 · See it as after Card Controls', await R('ui.tab="app";ui.level=9;ui.op={};renderEditor();var a=ed.querySelector(\'[data-fo="ap:prof"]\'),sc=ed.querySelector(\'[data-fo="n:1.3"]\'),ok1=!!a&&!!sc&&!!sc.querySelector(\'[data-fo="s8onb"]\')&&!!sc.querySelector(\'[data-fo="s8set"]\')&&!!a.querySelector(\'[data-fo="s8look"]\');ui.tab="card";ui.level=1;renderEditor();var s=ed.querySelector(\'[data-fo="s8"]\');ok1&&!!s&&ed.querySelector(\'[data-fo="s5"]\').nextElementSibling===s&&/See it as/.test(s.textContent)&&(TXO.s8onb||[]).length===9&&(TXO.s8set||[]).length===11'));
+  await R('ui.tab="places";renderEditor()');
   const cov = await R('var m=ed.querySelector(\'[data-fo="m4"]\');m?[m.querySelectorAll(".covc.over").length,m.querySelectorAll(".covc.draft").length,m.querySelectorAll(".covc.stale").length,m.querySelectorAll(".covc.hidden").length]:null');
   ok('Coverage: own words, an AI draft to review, a stale one, a hidden block', cov && cov[0] >= 4 && cov[1] === 1 && cov[2] === 1 && cov[3] === 1, cov);
   await p.locator('[data-ovc="r:r3|family"]').scrollIntoViewIfNeeded(); await p.locator('[data-ovc="r:r3|family"]').click(); await p.waitForTimeout(200);
   await p.locator('textarea[data-ovt="r:r3|family|en"]').fill('Kings kept building!'); await p.waitForTimeout(500);
   ok('Typing Family words for a field: its own words, on the phone as Family', await R('ovState("r:r3","family")==="over"') && await R('P.profile.audience="family";ui.view="story";renderAll(false);scr.querySelector(\'[data-ref="r:r3"]\').textContent') === 'Kings kept building!');
-  await R('P.profile.audience="explorer";ui.tab="marker";renderAll(false)');
+  await R('P.profile.audience="explorer";ui.tab="places";renderAll(false)');
   await p.locator('[data-ovback="r:r3|family"]').click(); await p.waitForTimeout(200);
   ok('Back to the default', await R('ovState("r:r3","family")') === 'inherited');
   await R('sampleFn=function(){return Promise.resolve({text:\'{"en":"In 1580 Vasco built a tower.","pt":"Em 1580 o Vasco construiu uma torre."}\'})};ui.sel.ov="r:r3|family";renderEditor()');

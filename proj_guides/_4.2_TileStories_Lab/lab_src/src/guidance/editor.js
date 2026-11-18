@@ -4,7 +4,7 @@
    groups (their On, weight, own cap a visit and own gap) and each item a row (On, its label, its importance dots, how often, ▸ Show now)
    that opens its fields: Label, Says per language, its own rows (What's in view: Lines per point and the points on the wall now; The ✦:
    After pokes on Azu, After idle), Essential, Shows, At most, Again after, Done when, During a tour, Along the visit, the fixed ones in
-   words and the read-back. Ask › Ask about the view › Azu comments links to What's in view (world/wall.js). 6 · Preview & Test: Show next now and why; Why not now? (an item's reason, in the scheduler's own words); the visitor
+   words and the read-back. Ask › Ask about the view › Azu comments links to What's in view (world/wall.js). 6 · Test: Show next now and why; Why not now? (an item's reason, in the scheduler's own words); the visitor
    (first or returning, the visits, the active minutes, the stage, the features used, each item's memory; New visit, Leave for 31 min,
    Reset the visitor); the Log of the last 30 decisions; round 5: Simulate a visit (a timeline 0-20 min, lanes App / Content / Fun /
    Quiet, a scripted visitor, ×1 ×10 ×30 or Instant, a tap or a scrub shows a dot's item on the phone, a skip's reason in the
@@ -112,9 +112,9 @@ function gdSaysSum(it,k){var n=[].concat(it.says||[]).length,a=Object.keys(it.sa
   if(a)s.push(a+" for an audience");if(it.saysBack)s.push("a returning visitor's");if(it.perPoint&&it.cardLine!==false)s.push("a card's own line");
   s.push(it.spoken==="bubble"||it.spoken==="kind"&&k&&k.spoken==="bubble"?"a bubble":"spoken once the guide is heard");return s.join(" · ")}
 function gdTrySum(it){var i=gdTryAt(it.id);return i>=0?"row "+(i+1)+" of "+gdTryDefs().length+": “"+gdTryWord(it)+"”":it.inTry===false?"not in Things to try":"not a row"}
-/* a point's own field the item uses: the demo point's value, and the way to Specific Marker › Guide script at that field */
+/* a point's own field the item uses: the demo point's value, and the way to Places › Guide script at that field */
 function gdStepNo(id){var all=ui.fullSteps||D.tour.guideSteps,i=all.findIndex(function(s){return s.id===id});return i>=0?i+1:"?"}
-function gdPointLine(it){var id=it.base||it.id,ls=langCodes(),go=function(t,w){return' · <button class="ubtn sm gdedited gdpplink" type="button" data-gdscript="'+t+'" title="Opens Specific Marker › Guide script at '+esc(w||"its field")+'">Specific Marker › Guide script &#8250;</button>'},
+function gdPointLine(it){var id=it.base||it.id,ls=langCodes(),go=function(t,w){return' · <button class="ubtn sm gdedited gdpplink" type="button" data-gdscript="'+t+'" title="Opens Places › Guide script at '+esc(w||"its field")+'">Places › Guide script &#8250;</button>'},
     line=function(t,v,target,w){return'<div class="note gdpp" data-gdpp="'+id+'">'+esc(t)+': <b>'+esc(v)+'</b>'+go(target,w)+'</div>'},UP=function(l){return l.toUpperCase()};
   if(it.needs==="quiz"){var q0=null,v=ls.map(function(l){var q=gdQSteps(l);if(!q0&&q.length)q0=q[0];return UP(l)+" "+q.length+" reviewed"+(q.length?" (steps "+q.map(gdStepNo).join(", ")+")":"")}).join(" · ");
     return line("This point's questions",v,"q:"+(q0||Object.keys(D.tour.tourQ)[0]||"g1"),"its steps' quiz questions")}
@@ -158,9 +158,9 @@ function gdStepRow(it){var p="D.guidance.items."+it.id+".";
 /* Says, one list (round 14): each line once, EN | PT side by side, ▸ and Remove, + Add a variant; under it Per audience, Returning visitor,
    the item's other words (Languages & Terms' own keys and owner: only the drawing changed) and Spoken */
 function gdSaysGroup(it,p,k){var lpp=it.perPoint?row("Lines per point",pseg(p+"cardLine",["true","false"],["A point with a card: its own line","The 3 in turn for every point"]),"Which line each point says. The remarks come in turn (never the same twice in a row). A point with a card can say its own line instead (“Tap and I'll show you around”), since a tap there starts its tour.")+'<div class="note gdpts">'+esc(gdPointsWords(it))+'</div>':"",spoken=row("Spoken",pseg(p+"spoken",GD_SPOKEN.map(function(x){return x[0]}),GD_SPOKEN.map(function(x){return x[1]})),"As the kind: "+(k&&k.spoken==="bubble"?k.name+" is a bubble only":(k?k.name:"")+" is spoken once the visitor has heard the guide this visit")+". A bubble only: never spoken. Spoken once the guide is heard: the voice says it, its word lit. Never spoken while a screen reader is on (it is announced).");
-  if(it.seasons)return row("Says by date",gdSeasonHtml(it),"One of these: each line has its window of dates, From and To (MM-DD, both included; a window may run over the new year, 12-01 to 01-06). The line whose window holds today shows (Preview & Test › Today is tries each date); none: Seasonal is quiet. A Solemn day's line (1 November, the 1755 earthquake) is a remembrance, never a joke: that day no joke shows. Each line's words are beside it, in each language; ▸ shows it.")+
+  if(it.seasons)return row("Says by date",gdSeasonHtml(it),"One of these: each line has its window of dates, From and To (MM-DD, both included; a window may run over the new year, 12-01 to 01-06). The line whose window holds today shows (Test › Today is tries each date); none: Seasonal is quiet. A Solemn day's line (1 November, the 1755 earthquake) is a remembrance, never a joke: that day no joke shows. Each line's words are beside it, in each language; ▸ shows it.")+
     gdOtherWords(it,(it.seasons||[]).map(function(x){return x.says}))+spoken;
-  if(it.ptJokes)return row("Says",gdPtJokesHtml(it),"Each point's own Jokes, 0 to 3 a point in every language, written in Specific Marker › Guide script › Jokes; in turn when a point has several. A point with no joke says none: never a generic one in its place.")+lpp+spoken;
+  if(it.ptJokes)return row("Says",gdPtJokesHtml(it),"Each point's own Jokes, 0 to 3 a point in every language, written in Places › Guide script › Jokes; in turn when a point has several. A point with no joke says none: never a generic one in its place.")+lpp+spoken;
   var shown=[].concat(it.says||[]);Object.keys(it.saysAud||{}).forEach(function(a){shown.push(it.saysAud[a])});if(it.saysBack)shown.push(it.saysBack);
   return row("Says",gdSaysHtml(it),(it.pick==="least"?"One of these: the variant this visitor has seen least shows (ties: the first). ":"1 to 4 variants that come in turn, never the same twice in a row (a per-point item turns through them across its points). ")+"Each line once, in each language side by side (Languages &amp; Terms has the same words). The slots: {point} the point it is about, {year} that point's year, {button} the ✦ (or its word), {min} a tour's minutes"+(it.tap==="hunt"||it.button==="hunt"?", {thing} the point the treasure hunt asks for":"")+". ▸ shows the item saying it.")+
     lpp+
@@ -237,7 +237,7 @@ function gdTipForm(it){var p="D.guidance.items."+it.id+".",k=gdKindOf(it),g=gdGr
 function gdKindWords(k){var w=gdMix(k.id);return"Its weight along the visit: "+w[0]+" % on arrival, "+w[1]+" % a third of the way in, "+w[2]+" % at the end (s = 0 / 0.3 / 1, straight lines between): a weight in each item's score, never a quota; an item's Along the visit shapes it further. "+
   (k.spoken==="bubble"?"Spoken: never, a bubble only.":"Spoken: once the visitor has heard the guide this visit (a tour step, an answer), else a bubble.")}
 function gdKindSub(k){return k.id==="app"?"how to use the app: a bubble, never spoken":k.id==="fun"?"play: a joke, each point's joke, the treasure hunt, a seasonal line; never on a Solemn point":"what is here and what next: spoken once the guide has been heard"}
-/* ----- 6 · Preview & Test: the read-outs ----- */
+/* ----- 6 · Test: the read-outs ----- */
 /* an item's memory as the Editor reads it: a per-point item's, summed over its points on this wall (the latest line used) */
 function gdMemOf(def){var v=P.gdVisitor,r={shown:0,ever:0,last:null,line:"",acted:0,dismissed:0,done:false,by:""};
   gdInstances(def.id).forEach(function(it){var vm=gdVisitOf(v,it.id),em=gdEverOf(v,it.id);r.shown+=vm.shown;r.ever+=em.shown;r.acted+=em.acted||0;r.dismissed+=em.dismissed||0;
@@ -255,10 +255,10 @@ function gdMemTable(){var v=P.gdVisitor;return'<table class="tbl gdmem"><thead><
 function gdLogLines(){return G.gd.log.filter(function(l){return/^(shown|skipped|ended|learned)$/.test(l.what)}).slice(-30).reverse()}
 function gdLogHtml(){var l=gdLogLines();return l.length?l.map(function(x){return'<div class="gdl gdl-'+x.what+'"><span title="visit '+x.v+'">'+gdClock(x.vt)+'</span><b>'+x.what+'</b><span>'+(x.what==="skipped"?x.why.split(" · ").map(esc).join("<br>"):esc(x.why))+'</span></div>'}).join(""):'<div class="uses">Nothing yet.</div>'}
 function gdNowLine(){var c=G.gd.cur;return c?"Now: showing the "+c.item.label+(c.pull?" (a demo)":"")+".":G.gd.last?"Now: "+(G.gd.last.item?G.gd.last.why:"nothing, "+G.gd.last.why):"Now: nothing yet."}
-/* the visitor in one line (Preview & Test): the visit, the stage, heard the guide; the rest is in its Details */
+/* the visitor in one line (Test): the visit, the stage, heard the guide; the rest is in its Details */
 function gdVisitorShort(){var v=P.gdVisitor,st=gdStage(v,gdNow());return"Visit "+v.visits+(v.visits>1?" (a returning visitor)":" (a first visit)")+" · the stage s "+gdN(st.s)+" ("+gdN(st.active,1)+" active min) · heard the guide this visit: "+(v.visit.heard?"yes":"no")}
 on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  /* 6 · Preview & Test (round 14): the tools first (Start the app, below; Today is, Show next now, Why not now?, the Log), then the
+  /* 6 · Test (round 14): the tools first (Start the app, below; Today is, Show next now, Why not now?, the Log), then the
      visitor (one line, its Details folded), the visitor's settings (stand-ins), Simulate a visit; the Voice test after it (guide-tab.js) */
   var g0=innerOf(d,"gt0");if(g0)g0.insertAdjacentHTML("afterbegin",
     row("Today is",kFieldCls('gdtoday" type="date" data-sel="@LAB.gdToday" value="'+esc(LAB.gdToday||"")+'" aria-label="Today is"'),"The date the phone takes as today: each seasonal line shows only in its window of dates (The mascot speaks up › Fun › Play › Seasonal), and a Solemn day (1 November) rests every joke. The real date by default; pick one to try each season.")+
@@ -297,7 +297,7 @@ on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
       row("At most a visit",pslider(kp+"cap",1,40,1)+gdForceNote(k.cap,"",false),"The "+k.name+" items in one visit, all together (an Essential item skips it). Talkativeness scales it (the value in force below).")+
       row("Gap (s)",pslider(kp+"gap",0,k.id==="fun"?600:180,k.id==="fun"?10:5),"Seconds from the end of one "+k.name+" item to the start of the next (0: only the breathing room). An Essential item skips it.")+
       '<div class="note gdmix">'+esc(gdKindWords(k))+'</div>'+
-      (k.solemnOff?'<div class="note gdsolemn"><b>Solemn points: off.</b> '+esc("Fun never shows on a Solemn point (Specific Marker › Solemn point): no game, no joke, no hunt invitation, no seasonal line. Fixed for the kind, not an option; Why not now? says “a Solemn point: no fun here”. Calm (a mascote › Liveliness) allows only its items without Lively only.")+'</div>':"");
+      (k.solemnOff?'<div class="note gdsolemn"><b>Solemn points: off.</b> '+esc("Fun never shows on a Solemn point (Places › Identity › Solemn point): no game, no joke, no hunt invitation, no seasonal line. Fixed for the kind, not an option; Why not now? says “a Solemn point: no fun here”. Calm (a mascote › Liveliness) allows only its items without Lively only.")+'</div>':"");
     if(k.groups.some(function(g){return g.seq}))inner+='<div class="note gdseqnote">Its sequences (In order: '+esc(k.groups.filter(function(g){return g.seq}).map(function(g){return g.name}).join(", "))+') are in Sequences, below.</div>';
     /* round 14: Fun's games on the tour have their own section */
     if(k.groups.some(function(g){return g.tour}))inner+='<div class="note gdseqnote">Its games on the tour (the quiz, Guess the year, Don\'t say it!, Find it on the wall, the breather) have their own section: <button class="ubtn sm gdedited" type="button" data-goto="gd:g:ontour">3 · Games on the tour &#8250;</button></div>';
@@ -486,9 +486,9 @@ function gdDemoHow(f){var my=gdDemoBegin(),g=gdGroupById("howto");
 /* (round 7) an item's, a group's and a kind's demo show their tip in the same frame: no wait before or after (the Fun rows doubled the
    Guide tab's rows; a second a row was 3 minutes of the tests) */
 rowDemos(GD_DEMOS);
-/* ----- round 5: Overall's Preset, Talkativeness and the Mix along the visit; 6 · Preview & Test › Simulate a visit ----- */
+/* ----- round 5: Overall's Preset, Talkativeness and the Mix along the visit; 6 · Test › Simulate a visit ----- */
 COMP["gd:mix"]=["Guide","The mascot speaks up › Overall › Mix along the visit"];FOCUS["gd:mix"]=["card","#wall","closed"];COMP["gd:help"]=["Guide","The mascot speaks up › Overall › Help"];FOCUS["gd:help"]=["card","#wall","closed"];
-COMP["gd:sim"]=["Guide","Preview & Test › Simulate a visit"];FOCUS["gd:sim"]=["card","#wall","closed"];
+COMP["gd:sim"]=["Guide","Test › Simulate a visit"];FOCUS["gd:sim"]=["card","#wall","closed"];
 /* the Editor's own state of the simulator: the scripted visitor, the speed (Instant: the whole 20 min at once) */
 LAB.gdSim="first";LAB.gdSpeed="instant";
 G.gd.sim={t:0,upto:GD_SIM_MS,playI:0,cache:{},set:null,prev:null,shown:null};
@@ -498,7 +498,7 @@ function gdTalkWords(){var t=gdTalk();return D.guidance.talk==="balanced"||!GD_T
 /* the Preset row: the preset in force (Custom once a value differs from the one last chosen: listed only then, it is a state, not a
    choice), Custom's changes in words */
 function gdPresetRow(){var now=gdPresetNow(),base=D.guidance.preset,diff=gdPresetDiff(base),why=(GD_PRESET_WHY[now]||"");
-  return row("Preset",sel("@D.guidance.preset",GD_PRESET_IDS.concat(now==="custom"?[["custom","Custom"]]:[]),now),"A preset writes the Overall and kind values (Talkativeness, the breathing room, the limits, each kind's cap and gap, the Mix along the visit, Remember across visits), never the items. A change to any of them by hand makes it Custom, which lists its changes. Each audience sets its own (App › Profiles › Audience › Guidance preset). Each preset's values are in Help below.")+
+  return row("Guidance level",sel("@D.guidance.preset",GD_PRESET_IDS.concat(now==="custom"?[["custom","Custom"]]:[]),now),"A preset writes the Overall and kind values (Talkativeness, the breathing room, the limits, each kind's cap and gap, the Mix along the visit, Remember across visits), never the items. A change to any of them by hand makes it Custom, which lists its changes. Each audience sets its own (App › Profiles › Audience › Guidance preset). Each preset's values are in Help below.")+
     '<div class="note gdpreset'+(now==="custom"?" custom":"")+'">'+esc(now==="custom"?"Custom, changed from "+gdPresetName(base)+": "+diff.join(" · ")+".":gdPresetName(now)+": "+why)+'</div>'}
 /* Help: the presets' table and Talkativeness's factors, read from their tables (GD_PRESETS, GD_TALK) */
 function gdHelpHtml(){var Pl=GD_PRESET_IDS,now=gdPresetNow(),g=D.guidance,cell=function(x){return'<td>'+esc(x)+'</td>'},mx=function(m){return(m||[0,0,0]).join(" / ")};
@@ -514,7 +514,7 @@ function gdHelpHtml(){var Pl=GD_PRESET_IDS,now=gdPresetNow(),g=D.guidance,cell=f
     '<tr><td>The limits: At most a minute, At most a visit, each kind\'s At most a visit</td>'+GD_TALK_IDS.map(function(id){return cell("×"+GD_TALK[id].limits)}).join("")+'</tr>'+
     '<tr><td>With the rows as they are now</td>'+GD_TALK_IDS.map(function(id){return cell(force(id))}).join("")+'</tr></tbody></table>'+
     '<div class="note">Read in words: Quiet waits twice as long between two tips and allows fewer than half as many (rounded to a whole tip, at least 1); Chatty waits a little over half as long and allows half again as many. Judged with Simulate a visit: Chatty cannot add what there is not to say (the same tips, sooner); Quiet spaces them and its caps cut the remarks.</div>';
-  return fo("gd:help",'Help <span class="sub">· the presets and Talkativeness, in words</span>',null,gdWideRow("The presets: what each writes",pt,"Each preset writes Talkativeness, the room, the limits, the kinds' caps and gaps, the Mix and Remember (never the items). Read from GD_PRESETS.")+gdWideRow("Talkativeness: its factors",tt,"How each level scales the breathing room and the limits, with the rows as they are now. Read from GD_TALK."),3)}
+  return fo("gd:help",'Help <span class="sub">· the guidance levels and Talkativeness, in words</span>',null,gdWideRow("The presets: what each writes",pt,"Each preset writes Talkativeness, the room, the limits, the kinds' caps and gaps, the Mix and Remember (never the items). Read from GD_PRESETS.")+gdWideRow("Talkativeness: its factors",tt,"How each level scales the breathing room and the limits, with the rows as they are now. Read from GD_TALK."),3)}
 /* a row whose content takes the row's whole width, its label above it (a table: Help, the Mix) */
 function gdWideRow(label,html,h){return rowCls("gdwide",label,html,h)}
 /* Mix along the visit: the 3 × 3 table (the kinds' weights at s = 0 / 0.3 / 1) and its curve (straight lines between the points). Unity:
@@ -536,7 +536,7 @@ function gdMixHtml(){var cols=["On arrival (s 0)","A third in (s 0.3)","At the e
       return'<td><span class="gdmixc">'+kField('type="number" data-num="'+p+'" min="0" max="100" step="5" value="'+m[i]+'" aria-label="'+k[1]+' '+cols[i]+'"')+' %</span></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
   return fo("gd:mix",'Mix along the visit <span class="sub">· each kind\'s weight at s = 0 / 0.3 / 1, and its curve</span>',null,
     gdWideRow("The weights",tb+gdMixCurve(),"The kinds' weights along the visit (s: 0 on arrival, 1 after 15 active minutes or every milestone done): a weight in each item's score, never a quota. App tips also retire by themselves once learned. The order across kinds is this table, never a drag.")+
-    '<div class="note">Each row\'s weight is read back on its kind (App, Content, Fun). A change re-runs Simulate a visit (6 · Preview & Test) and its demo shows what moved.</div>',3)}
+    '<div class="note">Each row\'s weight is read back on its kind (App, Content, Fun). A change re-runs Simulate a visit (6 · Test) and its demo shows what moved.</div>',3)}
 /* ----- the simulator in the Editor ----- */
 var GD_SIM_QUIET={tour:"a tour",pan:"panning",card:"a card open",panel:"a panel open"};
 /* the settings now, and the ones before the last change (what moved is between them) */
@@ -656,11 +656,11 @@ rowDemos(GD_DEMOS5);
 /* ----- round 6: the full item form (_3.8 section 3.2's groups: Identity, Words, About, Show, When, How much; gdItemRow above), its named
    warnings, + Add guidance with its templates, Duplicate, Delete with an Undo toast (no popup), drag ≡ to reorder inside a group (the
    tie-break and an In order group's sequence; the order across kinds is the Mix table, never a drag), and every field row's demo (the item
-   on the phone with the new value). Preview & Test › The visitor gains Tips, Tips stay until tapped and Screen reader on (the Lab's
+   on the phone with the new value). Test › The visitor gains Tips, Tips stay until tapped and Screen reader on (the Lab's
    stand-in). Unity: the POI Editor's GuidanceItem inspector (IMGUI foldouts per group, a ReorderableList for the drag, the templates a
    GenericMenu-free inline list, Undo.RecordObject for Delete's Undo shown in the window's own toast) ----- */
 LAB.gdSR=false;ui.gdAddIn=null;
-/* round 7: Preview & Test › Today is (the real date until one is picked) and the point whose Jokes Specific Marker › Guide script shows */
+/* round 7: Test › Today is (the real date until one is picked) and the point whose Jokes Places › Guide script shows */
 LAB.gdToday=gdTodayISO();ui.gdJkPoint="painting";
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(LAB\\.gdToday|LAB\\.gdLaunch|ui\\.gdJkPoint|"));
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(P\\.gdVisitor\\.|"));
@@ -779,7 +779,7 @@ ed.addEventListener("pointerup",function(e){var d=G.gd.drag;if(!d)return;G.gd.dr
   var at=0;g.items=g.items.map(function(x){return ids.indexOf(x)>=0?ids[at++]:x});renderAll(true);gdLog("event","the Editor moved the “"+it.label+"” to "+(d.to+1)+" of "+ids.length+" in "+g.name);
   gdEdToast("Moved: the “"+it.label+"” is "+(d.to+1)+" of "+ids.length+" in "+g.name+" ("+(g.mode==="order"?"its place in the sequence":"it wins a tie against the ones below it")+").")},true);
 /* ----- the Editor's new parts: the warnings at the top of 4 · Guidance, + Add guidance in each group, the visitor's Tips and the
-   screen reader in 6 · Preview & Test ----- */
+   screen reader in 6 · Test ----- */
 /* the warnings are known before the rows are drawn (each item's badge and its own warnings) */
 on("renderEditor.before",function(){if(ui.tab==="guide")G.gd.warns=gdWarnings()});
 on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
@@ -819,14 +819,14 @@ on("rowDemo.spec",function(key){var m=/^D\.guidance\.items\.([^.]+)\.(\w+)$/.exe
   if(f==="cardLine")return{wall:true,wait:0,act:function(){gdDemoLines(id)},ringAfter:60,ring:".gdbub|.gdchip"};if(f==="pokes")return{wall:true,wait:0,act:function(){gdDemoPokes(id)},ringAfter:60,ring:".gdchip|.gdbub"};
   if(f==="idleFor")return{wall:true,wait:0,act:function(){gdDemoIdle(id)},ringAfter:60,ring:".gdchip|.gdbub"}});
 
-/* ----- round 7, Fun in the Editor: Says by date (Seasonal), each point's jokes (read here, written in Specific Marker › Guide script ›
-   Jokes), Preview & Test › Today is; their demos (a line on the phone with its date, a point's joke turned to the middle of the wall).
+/* ----- round 7, Fun in the Editor: Says by date (Seasonal), each point's jokes (read here, written in Places › Guide script ›
+   Jokes), Test › Today is; their demos (a line on the phone with its date, a point's joke turned to the middle of the wall).
    Unity: the POI Editor's GuidanceItem inspector (a list of {line, from, to, solemn}), the POI's own Guide script (its Jokes as CardStrings
    keys), a date field in the Preview panel ----- */
 function gdTodayWords(){var md=gdTodayMD(),it=D.guidance.items.season,sv=it&&!it.deleted?gdSeasonOf(it,md):null,sd=gdSolemnDay(md);
   return"Today is "+gdDayWords(md)+(LAB.gdToday&&LAB.gdToday!==gdTodayISO()?" (picked; the real date is "+gdDayWords(gdTodayISO().slice(5))+")":" (the real date)")+": "+
     (sv?"Seasonal says “"+TXT(sv.says)+"”"+(sd?"; a Solemn day: no jokes today":""):"no seasonal line's window holds it, so Seasonal is quiet")+"."}
-function gdSeasonTodayWords(it){var md=gdTodayMD(),sv=gdSeasonOf(it,md);return"Today ("+gdDayWords(md)+", Preview & Test › Today is): "+(sv?"“"+TXT(sv.says)+"”"+(sv.solemn?", a Solemn day: no jokes today":""):"no line's window holds it: Seasonal is quiet")+"."}
+function gdSeasonTodayWords(it){var md=gdTodayMD(),sv=gdSeasonOf(it,md);return"Today ("+gdDayWords(md)+", Test › Today is): "+(sv?"“"+TXT(sv.says)+"”"+(sv.solemn?", a Solemn day: no jokes today":""):"no line's window holds it: Seasonal is quiet")+"."}
 function gdSeasonHtml(it){var md=gdTodayMD(),p="D.guidance.items."+it.id+".seasons.";
   return'<div class="gdvars gdseasons">'+(it.seasons||[]).map(function(x,i){var on=gdInWindow(md,x.from,x.to),w=gdHasWords(x.says);
     return'<div class="gdvar gdseason'+(on?" on":"")+'"><div class="gdsline">'+gdTxIn(x.says)+(on?badge("new","TODAY"):"")+
@@ -837,11 +837,11 @@ function gdSeasonHtml(it){var md=gdTodayMD(),p="D.guidance.items."+it.id+".seaso
 function gdPtJokesHtml(it){var Pl=D.wall.wallPois||[],w=Pl.filter(function(p){return gdPtJokes(p.id).length});
   return'<div class="gdvars">'+(w.length?w.map(function(p){var ks=gdPtJokes(p.id);return'<div class="gdvar"><span class="gdvn">'+esc(L(p.name))+'</span><span class="gdvt">'+ks.map(function(k){return esc(TXT(k))}).join(" · ")+'</span><button class="ubtn sm" type="button" data-gdjkshow="'+p.id+'|'+ks[0]+'" title="Show it on the wall">&#9656;</button></div>'}).join(""):'<div class="note">No point has a joke yet.</div>')+
     '<div class="note">'+esc((Pl.length-w.length)+" of the wall's "+Pl.length+" points have no joke: none shows there.")+'</div>'+
-    '<button class="ubtn sm" type="button" data-gdjkgo="1">Edit in Specific Marker › Guide script › Jokes &#8250;</button></div>'}
-/* Specific Marker › 3 · Guide script › Jokes: the point (the wall's points; in the app each has its own Specific Marker), its 0-3 lines in each language */
+    '<button class="ubtn sm" type="button" data-gdjkgo="1">Edit in Places › Guide script › Jokes &#8250;</button></div>'}
+/* Places › Guide script › Jokes: the point (the wall's points; in the app each has its own Places), its 0-3 lines in each language */
 function gdJokesBlock(){var Pl=D.wall.wallPois||[],p=Pl.filter(function(x){return x.id===ui.gdJkPoint})[0]||Pl[0];if(!p)return"";var pid=p.id,ks=D.tour.ptJokes[pid]||[],n=function(x){return(D.tour.ptJokes[x.id]||[]).length};
   return'<div class="gdjk"><div class="sub2">Jokes <span class="sub">· 0-3 a point, each in every language: said when the point settles in the middle, once a visit (Guide › The mascot speaks up › Fun › Play › {point}\'s joke)</span></div>'+
-    row("Point",sel("@ui.gdJkPoint",Pl.map(function(x){return[x.id,L(x.name)+" ("+n(x)+(n(x)===1?" joke)":" jokes)")]}),pid),"Whose jokes these are: in the app each point has its own Specific Marker and Guide script; the Lab's one marker page lists the wall's points here. A change shows that point's joke on the wall.")+
+    row("Point",sel("@ui.gdJkPoint",Pl.map(function(x){return[x.id,L(x.name)+" ("+n(x)+(n(x)===1?" joke)":" jokes)")]}),pid),"Whose jokes these are: in the app each point has its own place in Places, with its Guide script; the Lab's one marker page lists the wall's points here. A change shows that point's joke on the wall.")+
     (ks.length?'<table class="tbl txt gdjkt"><thead><tr><th style="width:24%">Joke</th>'+langHead()+'<th style="width:96px"></th></tr></thead><tbody>'+ks.map(function(k,i){return'<tr><td>'+(i+1)+' · '+esc(L(p.name))+'</td>'+txInputs(k)+'<td><button class="ubtn sm" type="button" data-gdjkshow="'+pid+'|'+k+'" title="Show it on the wall">&#9656;</button> <button class="del" type="button" data-gdjkdel="'+pid+'|'+i+'">Remove</button></td></tr>'}).join("")+'</tbody></table>':'<div class="note">No joke for '+esc(L(p.name))+': none shows there (never a generic one in its place).</div>')+
     '<div class="btnrow">'+(ks.length<3?'<button class="ubtn sm" type="button" data-gdjkadd="'+pid+'">+ Add a joke</button>':'<span class="uses">3 jokes: the most</span>')+'</div>'+
     '<div class="note">Short and kind, about what is painted there: one line, two at most. A Solemn point never jokes (Fun is off there).</div></div>'}
@@ -865,13 +865,13 @@ ed.addEventListener("click",function(e){var t=e.target,q;
   var ja=t.closest("[data-gdjkadd]");if(ja){e.stopPropagation();var pid=ja.dataset.gdjkadd,l=D.tour.ptJokes[pid]||(D.tour.ptJokes[pid]=[]),p=(D.wall.wallPois||[]).filter(function(x){return x.id===pid})[0];if(l.length>=3)return;
     l.push(gdNewWord("gd:i:ptjoke","Joke · "+(p?L(p.name):pid),"",""));renderEditor();return}
   var jd=t.closest("[data-gdjkdel]");if(jd){e.stopPropagation();q=jd.dataset.gdjkdel.split("|");(D.tour.ptJokes[q[0]]||[]).splice(+q[1],1);renderAll(true);return}
-  var jg=t.closest("[data-gdjkgo]");if(jg){e.stopPropagation();ui.tab="marker";ui.op.m3=true;renderEditor();var b=ed.querySelector(".gdjk");if(b)b.scrollIntoView({block:"center"});return}},true);
+  var jg=t.closest("[data-gdjkgo]");if(jg){e.stopPropagation();ui.tab="places";ui.op.m3=true;renderEditor();var b=ed.querySelector(".gdjk");if(b)b.scrollIntoView({block:"center"});return}},true);
 /* ----- round 8, the Editor (_3.8 section 7's 5 · Sequences; section 6): Sequences holds the In order sequences, How to use the card (moved
    here from App, its rows as they were) and First pages: its On, the run now and its time (under 30 s), its words (Skip, the progress),
    each page a row (On, the page, how long, ▸ Show now) that opens its form (Identity, Words, Show: the Page form, Azu, the language chip,
    a custom page's buttons; When, fixed; the read-back), + Add guidance with the Page template, Duplicate and Delete for a page of its own,
    drag ≡ to reorder (Hello first, Straight to the wall last: the drop line says why while a drag would break that, and the drop is
-   undone with the reason in the field). 6 · Preview & Test › Start the app (a first run / a later launch) and the visitor's first pages;
+   undone with the reason in the field). 6 · Test › Start the app (a first run / a later launch) and the visitor's first pages;
    the preview bar's Start the app and Later launch. Each row's demo: a page row shows that page on the phone with its value; the group's
    On the run's first page; Start the app plays the run. Unity: the POI Editor's Guide tab, Sequences drawn from GuidanceCatalog (a
    ReorderableList whose ends are pinned), Start the app a Play-mode launch with the GuidanceMemory file cleared (a first run) or kept ----- */
@@ -933,7 +933,7 @@ function gdPageRow(it){var p="D.guidance.items."+it.id+".",scr=gdPagesPlan(),i=s
       (it.page==="aud"?row("Where to ask",'<button class="ubtn sm" type="button" data-gdwhere="1">'+esc(gdNameOf(AUD_WHERE,D.app.onboarding.askAudience))+' · open it in App › Profiles &#8250;</button>',"Who's exploring is asked here only when App › Profiles › Who's exploring › Where to ask is At the app's start; On the first card, the card's own screen asks there; Never: neither asks."):"")}],
    foot:'<div class="note gdrb">'+esc(gdReadBack(it))+'</div>'+
     (it.page==="custom"?'<div class="btnrow gdacts"><button class="ubtn sm" type="button" data-gddup="'+it.id+'">Duplicate</button><button class="ubtn sm" type="button" data-gddel="'+it.id+'">Delete</button></div>':"")}}
-/* the visitor's first pages, in words (Preview & Test › The visitor) */
+/* the visitor's first pages, in words (Test › The visitor) */
 function gdPagesSeenWords(){var Pl=G.gd.pages,n=gdPageNow(),pg=P.gdVisitor.pages;
   if(Pl&&n)return"The first pages: "+(Pl.preview?"a page shown by the Editor":"running now")+", "+(n.it?n.it.label:"?")+" ("+(Pl.i+1)+" of "+Pl.run.length+(Pl.cam?", the camera "+Pl.cam:"")+")";
   return pg?"The first pages: seen at visit "+pg.visit+(pg.earlier?" (an earlier launch, before the Lab opened)":"")+(pg.skipped?", skipped":"")+(pg.how?", with Show me how it works":"")+"; the camera "+G.gd.camPerm:"The first pages: not seen yet (Start the app shows them); the camera "+G.gd.camPerm}
@@ -954,7 +954,7 @@ function gdDemoPage(id,f){var my=gdDemoBegin(),it=D.guidance.items[id];if(!it)re
 on("rowDemo.spec",function(key){var m=/^D\.guidance\.items\.([^.]+)\.(on|azu|langChip|buttons\.\d+\.act)$/.exec(key);if(!m)return;var d=D.guidance.items[m[1]];if(!d||d.form!=="page")return;
   var id=m[1],f=m[2];return{wall:true,wait:0,act:function(){gdDemoPage(id,f)},ringAfter:400,ring:d.page==="wall"?".gdbub|.gdchip":".gdpages|.gdchip"}});
 rowDemos({"LAB.gdLaunch":{wall:true,wait:0,act:function(){var k=LAB.gdLaunch||"first";gdLaunch(k);if(!G.gd.pages){gdChip(k==="later"?"A later launch: no pages; the Opening message says Welcome back":"No page to show: the wall");setTimeout(function(){if(!G.gd.pages)gdChip(null)},3500)}},ringAfter:450,ring:".gdpages|.gdbub|.gdchip"}});
-/* ----- 6 · Preview & Test › Start the app, and the visitor's first pages ----- */
+/* ----- 6 · Test › Start the app, and the visitor's first pages ----- */
 on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;var v=d.querySelector('[data-fo="gt0"] [data-sel="@LAB.gdToday"]'),r=v&&v.closest(".row");if(!r)return h;
   r.insertAdjacentHTML("beforebegin",row("Start the app",pseg("LAB.gdLaunch",["first","later"],["▸ A first run","▸ A later launch"]),"Plays the app's start on the phone, as the preview bar's Start the app and Later launch do. A first run: the visitor reset to a first visit (as Reset the visitor), the audience not yet asked, the camera not yet allowed: the first pages from Hello, then the wall. A later launch: the same visitor opens the app again: no pages, the Opening message's Welcome back (with Remember across visits Off every launch is a first: the pages again). A press plays it again.")+
     '<div class="note gdwhy" id="gdpgseen">'+esc(gdPagesSeenWords())+'</div>');return d.innerHTML});
@@ -971,7 +971,7 @@ ed.addEventListener("click",function(e){var t=e.target,q;
    Hidden): it lives in Overall, not in App's kind row, because the study puts the visitor's controls there (section 7's tree) and because
    it is pull: App's kind row holds the push (its On, cap, gap and weight), and Things to try lists rows from every App group (The start,
    The wall, the card's cues, The guide). Each App item that teaches a feature: In Things to try (Yes / No; Yes when it Teaches), its row's
-   and its answer's words, and what ticks it. App › The guide (pulled only): Pause the guide. 6 · Preview & Test › The visitor: "Things to
+   and its answer's words, and what ticks it. App › The guide (pulled only): Pause the guide. 6 · Test › The visitor: "Things to
    try: 3 of 8 tried". Each row's demo: the sheet on the phone with the new value (the ✦ menu with or without it; the sheet with the row in
    or out; Show me playing). Unity: the POI Editor's Guidance section (a Toggle per item, a PopupField for In the ✦ menu) ----- */
 COMP["gd:g:guide"]=["Guide","The mascot speaks up › The guide"];FOCUS["gd:g:guide"]=["card",".gbtn-wrap","full"];COMP["gd:i:pause"]=["Guide","The mascot speaks up › The guide › Pause the guide"];FOCUS["gd:i:pause"]=["card",".gbtn-wrap","full"];
@@ -1027,7 +1027,7 @@ function gdDemoTryShow(id){var my=gdDemoBegin(),it=gdTryItem(id);if(!it)return;g
 rowDemos({"D.guidance.tryMenu":{wall:true,wait:0,act:gdDemoTryMenu,ringAfter:300,ring:'[data-gbgo="try"]|.gbmenu|.gdchip'}});
 on("rowDemo.spec",function(key){var m=/^D\.guidance\.items\.([^.]+)\.inTry$/.exec(key);if(!m||!D.guidance.items[m[1]])return;var id=m[1];
   return{wall:true,wait:0,act:function(){gdDemoTryRow(id)},ringAfter:300,ring:'[data-gdtryrow="'+id+'"]|.gdtry|.gdchip'}});
-/* ----- round 10: 6 · Preview & Test's simulator rows show on the phone too: The visitor plays its first two visit-minutes (×10);
+/* ----- round 10: 6 · Test's simulator rows show on the phone too: The visitor plays its first two visit-minutes (×10);
    Speed plays the timeline at that speed, each dot's item on the phone (Instant: the two minutes ×10) ----- */
 rowDemos({"ui.gdSim":{wall:true,wait:0,act:function(){var s=gdSimScript(LAB.gdSim||"first");gdDemoSim({label:"The visitor: "+(s?s.name:LAB.gdSim)})},ringAfter:600,ring:".gdchip|.gdbub"},
   "ui.gdSpeed":{wall:true,wait:0,act:function(){if(LAB.gdSpeed==="instant"||!ed.querySelector("#gdsimtl"))gdDemoSim({label:LAB.gdSpeed==="instant"?"Instant: the whole visit at once":"×"+LAB.gdSpeed});else{G.gd.sim.t=0;gdSimPlay()}},ringAfter:600,ring:".gdchip|.gdbub"}});
@@ -1035,8 +1035,8 @@ rowDemos({"ui.gdSim":{wall:true,wait:0,act:function(){var s=gdSimScript(LAB.gdSi
 /* ----- round 12, Guide › Guidance › Fun › On the tour (research_tour_entertainment.md 3.2, 3.3): the group's rows (On, Liveliness, Audiences;
    its rhythm: One beat per, At most a tour, on Quick, on Deep), the tour's plan in words ("This tour's plan: …"), and each beat's form
    (gdBeatRow: Place in the tour, The visitor answers by, Waits, Needs, Pairs with, Scores, Calm too, Audiences, Tour length, and its
-   own rows); Specific Marker › 3 · Guide script's per-step quiz question and guess (EN / PT, Draft with AI, a Reviewed tick per
-   language); 6 · Preview & Test › The visitor's Games on the tour. Each row's demo plays its beat on the phone, in a tour, now
+   own rows); Places › Guide script's per-step quiz question and guess (EN / PT, Draft with AI, a Reviewed tick per
+   language); 6 · Test › The visitor's Games on the tour. Each row's demo plays its beat on the phone, in a tour, now
    (gdDemoBeat). Unity: the POI Editor's GuidanceGroup and GuidanceItem inspectors (the beat fields), the GuideStep's QuizQuestion and
    Guess (with a Draft with AI button calling the Worker, and a Reviewed toggle per language) ----- */
 COMP["gd:g:ontour"]=["Guide","Games on the tour"];FOCUS["gd:g:ontour"]=["card",".gdock","full"];
@@ -1087,7 +1087,7 @@ function gdBeatRow(it){var p="D.guidance.items."+it.id+".",g=gdGroupOf(it),wn=gd
     {k:"identity",t:"Identity",s:it.label+" · in Games on the tour"+(vo?", a variant of "+vo.label:""),html:row("Label",kField('data-path="'+p+'label" value="'+esc(it.label)+'"'),"Editor only: the item's name in these lists, the plan, the Log and the scenes.")},
     {k:"says",t:"Says",s:"what the mascot says and the chips' words, "+langCodes().map(function(l){return l.toUpperCase()}).join(" | "),html:txPanel("gd:i:"+it.id)},
     {k:"place",t:"Place",s:gdNameOf(GD_PLACES,it.place)+" · now: "+(/^planned/.test(pw)?pw.replace(/^planned for /,""):"not planned"),html:
-      (fixedPlace?'<div class="note">Place in the tour: '+esc(gdNameOf(GD_PLACES,it.place))+' ('+esc(GD_PLACE_WORDS[it.place])+(it.beat==="guess"?"; the seam before the step that holds the year":it.beat==="word"?"; its span is the word's (Specific Marker › Guide script)":it.beat==="find"?"; the seam after its step (The point)":"; fixed for the pair")+').</div>':
+      (fixedPlace?'<div class="note">Place in the tour: '+esc(gdNameOf(GD_PLACES,it.place))+' ('+esc(GD_PLACE_WORDS[it.place])+(it.beat==="guess"?"; the seam before the step that holds the year":it.beat==="word"?"; its span is the word's (Places › Guide script)":it.beat==="find"?"; the seam after its step (The point)":"; fixed for the pair")+').</div>':
         row("Place in the tour",pseg(p+"place",GD_PLACES.map(function(x){return x[0]}),GD_PLACES.map(function(x){return x[1]})),"Opening: after the introduction, before the first step. Between steps: its own moment (below). Finale: before the tour's last step. In a step comes in round 13."))+
       (it.place==="between"&&it.beat==="breather"?row("After narration (s)",pslider(p+"talkFor",0,180,10),"The first free seam after this much of the tour's narration (never the last seam).",true)+
         row("Before the last step",pseg(p+"beforeEnd",["true","false"],["Yes","No"]),"Yes: at the seam before the tour's last step (the cookie).",true)+
@@ -1114,16 +1114,16 @@ function gdBeatRow(it){var p="D.guidance.items."+it.id+".",g=gdGroupOf(it),wn=gd
       (it.beat==="promise"?row("For Expert, it is",pseg(p+"expert",GD_EXPERT.map(function(x){return x[0]}),GD_EXPERT.map(function(x){return x[1]})),"An opt-in question: “Want three tough questions at the end?” (waiting is no). As the others: the promise.",true):"")+
       row("Tour length",pseg(p+"tourLen",GD_TOURLEN.map(function(x){return x[0]}),GD_TOURLEN.map(function(x){return x[1]})),"The tours it plays in: every length, not on Short, or Deep only (the steps' own rule).")},
     it.beat==="breather"?{k:"look",t:"Its look",s:"prop: "+(it.props==="date"?"by date (today "+(GD_PROP_NAMES[gdPropOf(it,gdTodayMD(),[])]||"a glass")+")":GD_PROP_NAMES[it.prop]||it.prop)+" · "+(it.shows==="visit"?"once a visit":"every tour"),html:
-      row("Prop",pseg(p+"props",["date","fixed"],["By date","Its own ("+(GD_PROP_NAMES[it.prop]||it.prop)+")"]),"By date: a glass, a fan in June-September, a scarf in December-February (Preview & Test › Today is), never the same twice in a visit. Its own: always its prop. Placed beside the mascot, 0 px over any words.")+
+      row("Prop",pseg(p+"props",["date","fixed"],["By date","Its own ("+(GD_PROP_NAMES[it.prop]||it.prop)+")"]),"By date: a glass, a fan in June-September, a scarf in December-February (Test › Today is), never the same twice in a visit. Its own: always its prop. Placed beside the mascot, 0 px over any words.")+
       '<div class="note">'+esc("Today ("+gdDayWords(gdTodayMD())+"): "+(GD_PROP_NAMES[gdPropOf(it,gdTodayMD(),[])]||"a glass"))+'</div>'+
       row("Shows",pseg(p+"shows",["visit","every"],["Once a visit","Every tour"]),"Once a visit: cute the first time, not the third (the research's rule).",true)}:null],
    foot:wn.map(function(w){return'<div class="note warn gdwarn" data-gdwarn="'+w.kind+'">&#9888; '+esc(w.text)+'</div>'}).join("")+
     '<div class="note gdrb">'+esc(gdReadBack(it))+'</div>'+
     '<div class="btnrow gdacts"><button class="ubtn sm" type="button" data-gddup="'+it.id+'">Duplicate</button><button class="ubtn sm" type="button" data-gddel="'+it.id+'">Delete</button></div>'}}
-/* Specific Marker › Guide script at a point's own field (round 14: an item's per-point line, the Needs note's link): the tab, the Guide
+/* Places › Guide script at a point's own field (round 14: an item's per-point line, the Needs note's link): the tab, the Guide
    script open, the step chosen when the field is a step's, the field in view and marked a moment. t: word, find, jokes, steps, q:<step>,
    guess:<step>, or 1 (the Guide script) */
-function gdScriptGo(t){var q=String(t||"1").split(":"),k=q[0],st=q[1];ui.tab="marker";ui.op.m3=true;if(st)ui.sel.gstep=st;else if(k==="1")ui.sel.gstep=ui.sel.gstep||"g1";renderEditor();
+function gdScriptGo(t){var q=String(t||"1").split(":"),k=q[0],st=q[1];ui.tab="places";ui.op.m3=true;if(st)ui.sel.gstep=st;else if(k==="1")ui.sel.gstep=ui.sel.gstep||"g1";renderEditor();
   var sel={word:".gdwbox",find:".gdfindln",jokes:".gdjk",steps:'[data-fo="m3"] > .inner > table.tbl',q:'[data-gdland="q"]',guess:'[data-gdland="guess"]'}[k],el=sel&&ed.querySelector(sel),f=el||ed.querySelector('[data-fo="m3"]');
   if(f){f.scrollIntoView({block:el&&el.getBoundingClientRect().height<innerHeight*0.6?"center":"start"});if(el){el.classList.add("gdland");setTimeout(function(){el.classList.remove("gdland")},2400)}}document.body.dataset.gdland=k+"|"+(el?"found":"m3");return!!el}
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-gdscript]");if(!t)return;e.stopPropagation();gdScriptGo(t.dataset.gdscript)},true);
@@ -1161,11 +1161,11 @@ function gdDemoPlan(f){var my=gdDemoBegin(),Pl=gdPlanNow(),b=Pl.beats[0];if(!G.o
   if(!b){gdChip("No beats: "+w.replace(/^.*?\)\. /,""));gdDemoEnd(my,4200);return}gdDemoBeat(b.id,w.slice(0,140)+(w.length>140?"…":""))}
 on("rowDemo.spec",function(key){var gp=gdGroupPath("ontour");if(!gp||key.indexOf(gp)!==0)return;var f=key.slice(gp.length);if(!/^(on|life|every|perTour|perQuick|perDeep|auds\.\w+)$/.test(f))return;
   return{tour:true,dock:"mini",wait:0,act:function(){gdDemoPlan(f)},ringAfter:500,ring:".gdbeat|.gdchip"}});
-/* 6 · Preview & Test › The visitor: Games on the tour (the visitor's own switch, Settings › The guide) */
+/* 6 · Test › The visitor: Games on the tour (the visitor's own switch, Settings › The guide) */
 on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;var r=d.querySelector('[data-fo="gt0"] [data-set="@P.gdVisitor.prefs.stay"]'),row0=r&&r.closest(".row");if(!row0)return h;
   row0.insertAdjacentHTML("afterend",row("Games on the tour",pseg("P.gdVisitor.prefs.games",["on","off"],["On","Off"]),"The visitor's own switch (Settings › The guide › Games on the tour): Off, no game in a tour (the quiz, Guess the year); the breather still comes.",true));return d.innerHTML});
 rowDemos({"P.gdVisitor.prefs.games":{stop:"half",act:function(){var my=gdDemoBegin();setOverlay("settings",true);renderPhone(false);var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vgames");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-80);gdChip("Games on the tour: "+(gdPrefs().games==="off"?"Off: no game in a tour":"On"));gdDemoEnd(my,3200)},ringAfter:500,ring:".vgames|.gdchip"}});
-/* ----- Specific Marker › 3 · Guide script: a step's quiz question and its guess (round 12). Each language its own words and its own
+/* ----- Places › Guide script: a step's quiz question and its guess (round 12). Each language its own words and its own
    Reviewed tick; Draft with AI writes a draft from the step's own text in that language (marked "AI draft", new names, dates and numbers
    flagged as the audiences' drafts are); an unreviewed question never plays ----- */
 function gdTqHtml(st){var id=st.id,q=D.tour.tourQ[id],g=D.tour.tourGuess[id],p="D.tour.tourQ."+id+".",gp="D.tour.tourGuess."+id+".",H=function(t,s,land){return'<div class="sub2"'+(land?' data-gdland="'+land+'"':"")+'>'+t+(s?' <span class="sub">· '+s+'</span>':"")+'</div>'};
@@ -1219,7 +1219,7 @@ on("rowDemo.spec",function(key){var m=/^D\.tour\.(tourQ|tourGuess)\.([^.]+)\./.e
   if(m[1]==="tourQ")return{tour:true,dock:"mini",wait:0,act:function(){gdDemoBeat("quizfinale","The quiz · the question of this step",{qs:[id]})},ringAfter:500,ring:".gdbeat|.gdchip"};
   return{tour:true,dock:"mini",wait:0,act:function(){var Pl=gdPlanNow(),j=Pl.ids.indexOf(id);gdDemoBeat("guessyear","Guess the year · before this step",{after:j>0?Pl.ids[j-1]:null})},ringAfter:500,ring:".gdbeat|.gdchip"}});
 
-/* ----- round 13: Don't say it!'s and Find it on the wall's rows in the beat's form (research 4.4, 4.7), their demos; Specific Marker › 3 ·
+/* ----- round 13: Don't say it!'s and Find it on the wall's rows in the beat's form (research 4.4, 4.7), their demos; Places › 3 ·
    Guide script's word per language (the Editor's suggestions from the tour's own text, each with its count and span, the author's pick,
    its Reviewed tick, the warnings for a count of 1 or over 4) and the find's line. Unity: the GuideTour asset's ForbiddenWord per language
    (a suggestions list drawn by the inspector, a Reviewed toggle) and its WallFind (a point of the wall, its step) ----- */
@@ -1235,7 +1235,7 @@ function gdWordSpanOpts(l){var w=gdWordOf(l);if(!w)return[["","—"]];var all=(u
 function gdWordRows(it,p){
   return langCodes().map(function(l){var w=gdWordOf(l);return row("The word · "+l.toUpperCase(),kSelectTag('data-sel="@D.tour.tourWord.'+l+'.pick"')+gdWordPickOpts(l).map(function(o,i){return'<option value="'+esc(o[0])+'"'+(i?"":" selected")+'>'+esc(o[1])+'</option>'}).join("")+'</select>'+
       '<div class="note">'+(w?(w.rev?"Reviewed":"NOT reviewed: no game in "+langNameEn(l))+' · <button class="ubtn sm gdedited" type="button" data-gdscript="word">Guide script ›</button>':"No word: no game in "+langNameEn(l))+'</div>',
-      "The word (suggested): from the tour's own text in "+langNameEn(l)+", a word of 4 letters or more said 2-4 times in a span of 1-2 steps (45-120 s), not in the span's first sentence, a noun the story is about; each with its count and span, and the rules it bends. Picking one needs the author's Reviewed tick (Specific Marker › Guide script) before it plays.")}).join("")+
+      "The word (suggested): from the tour's own text in "+langNameEn(l)+", a word of 4 letters or more said 2-4 times in a span of 1-2 steps (45-120 s), not in the span's first sentence, a noun the story is about; each with its count and span, and the rules it bends. Picking one needs the author's Reviewed tick (Places › Guide script) before it plays.")}).join("")+
     langCodes().map(function(l){return row("The span · "+l.toUpperCase(),kSelectTag('data-sel="@D.tour.tourWord.'+l+'.spanPick"')+gdWordSpanOpts(l).map(function(o){var w=gdWordOf(l);return'<option value="'+esc(o[0])+'"'+(w&&o[0]===w.span.join(",")?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',
       "The steps the game plays in: announced at the seam before them, its result at the seam after them. Its slips are the word's own times in them (2-4).",true)}).join("")+
     row("Tap window (s)",pslider(p+"tapWin",1,5,.5),"A tap on the mascot counts from the word's start to its end + this (2.5 s: outdoors, a phone in hand; to tune with the five visitors). Pause, a drag and Ask freeze it.")+
@@ -1258,7 +1258,7 @@ on("setOpt.answer",function(key,v){var m=/^@?D\.tour\.tourWord\.(\w+)\.(pick|spa
   else{var sp=String(v).split(",").filter(Boolean);if(sp.join(",")!==o.span.join(",")){o.span=sp;o.rev=false}}renderAll(true);return true});
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!/^D\.tour\.tourWord\.\w+\.w$/.test(t.dataset.path||""))return;var l=t.dataset.path.split(".")[3],o=D.tour.tourWord[l];if(!o)return;o.w=gdWordNorm(t.value)||String(t.value).trim();o.src="typed";o.rev=false;renderEditor()},true);
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-gdwpick]");if(!t)return;e.stopPropagation();var a=t.dataset.gdwpick.split("|"),l=a[0],o=D.tour.tourWord[l]||(D.tour.tourWord[l]={});o.w=a[1];o.span=a[2].split(",");o.src="suggested";o.rev=false;renderEditor()},true);
-/* Specific Marker › 3 · Guide script: the point's word per language, and its find (a read line: edited in the beat's form) */
+/* Places › Guide script: the point's word per language, and its find (a read line: edited in the beat's form) */
 function gdWordHtml(){var H=function(t,s){return'<div class="sub2">'+t+(s?' <span class="sub">· '+s+'</span>':"")+'</div>'};
   var h=H("Don't say it! · the word","each language its own, Reviewed before it plays");
   h+=langCodes().map(function(l){var w=gdWordOf(l),n=w?gdWordCount(w,l):0,sug=gdWordSuggest(l),warn=!w?"no word: no game in "+langNameEn(l):n<2?"said "+(n?"once":"never")+" in its span: no game":n>4?"said "+n+" times in its span: too easy, too long (2-4)":"",

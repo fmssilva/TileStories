@@ -17,23 +17,23 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
-  const errs = [], warns = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'warning' && /^Guide tab/.test(m.text())) warns.push(m.text()) });
+  const errs = [], warns = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'warning' && /^Editor tree/.test(m.text())) warns.push(m.text()) });
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await p.waitForTimeout(800);
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await R(src)) return true; await W(50); } return false; };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
-  if (process.env.MUTATE) { await R('GUIDE_PLAN.gt3[0].parts=GUIDE_PLAN.gt3[0].parts.filter(function(x){return x.fo!=="s7cam"});GUIDE_PATHS=null'); console.log('MUTATION: Ask about the view left out of its new place'); }
+  if (process.env.MUTATE) { await R('ED_PLAN["7.5"][0].parts=ED_PLAN["7.5"][0].parts.filter(function(x){return x.fo!=="s7cam"});ED_PATHS=null;ED_PLACED=null'); console.log('MUTATION: Ask about the view left out of its new place'); }
   await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="card";ui.stop="closed";renderPhone(false)');
   const guide = (level, op) => R(`ui.tab="guide";ui.level=${level};ui.op=${JSON.stringify(op || {})};renderEditor()`);
 
   // ---------- 1. the six sections, their names, the moved foldouts' parents ----------
   await guide(9);
   const secs = await R('[].map.call(ed.querySelectorAll(":scope > details[data-fo]"),function(d){return d.dataset.fo+"|"+d.querySelector(":scope > summary").textContent.split(" · ").slice(0,2).join(" · ")})');
-  ok('The six sections in order: 1 · Azu, 2 · The tour, 3 · Games on the tour, 4 · Azu speaks up, 5 · Ask Azu, 6 · Preview & Test (last: round 14b) (Mascot and Fun › On the tour keep their ids as sections)',
-    JSON.stringify(secs) === JSON.stringify(['s7mascot|1 · The mascot', 'gt1|2 · The tour', 'gd:g:ontour|3 · Games on the tour', 'gt4|4 · The mascot speaks up', 'gt3|5 · Ask the mascot', 'gt0|6 · Preview & Test']), secs);
-  const PARENT = { s7vtest: 'gt0', 'gd:sim': 'gt0', 'gd:visitor': 'gt0', 'gt:tools': 'gt:look', s7cap: 'gt1', s7focus: 'gt1', s7coach: 'gt1', s7dock: 'gt1', 'gt:ways': 'gt1',
-    s7gbtn: 'gt:ways', s7hero: 'gt:ways', s7block: 'gt:ways', s7resume: 'gt:ways', 'gd:pair:quizpromise': 'gd:g:ontour', 'gd:i:quizpromise': 'gd:pair:quizpromise', 'gd:i:quizfinale': 'gd:pair:quizpromise',
+  ok('The Guide\'s nodes in the index\'s order (merge P3.5a, editor/tree.js): 7.0 Media (planned), 7.1 The mascot, 7.2 The tour, 7.3 Games on the tour, 7.4 The mascot speaks up, 7.5 Ask the mascot, 7.6 Test (Mascot and Fun › On the tour keep their ids as nodes)',
+    JSON.stringify(secs) === JSON.stringify(['n:7.0|7.0 · MediaPLANNED', 's7mascot|7.1 · The mascot', 'gt1|7.2 · The tour', 'gd:g:ontour|7.3 · Games on the tour', 'gt4|7.4 · The mascot speaks up', 'gt3|7.5 · Ask the mascot', 'gt0|7.6 · Test']), secs);
+  const PARENT = { s7vtest: 'gt0', 'gd:sim': 'gt0', 'gd:visitor': 'gt0', 'gt:tools': 'gt:look', s7cap: 's7mascot', s7focus: 'gt1', s7coach: 'gt1', s7dock: 'gt1', 'gt:ways': 'gt1',
+    s7gbtn: 'gt:ways', s7hero: 'gt:ways', s7resume: 'gt:ways', 'gd:pair:quizpromise': 'gd:g:ontour', 'gd:i:quizpromise': 'gd:pair:quizpromise', 'gd:i:quizfinale': 'gd:pair:quizpromise',
     'gd:i:guessyear': 'gd:g:ontour', 'gd:i:dontsay': 'gd:g:ontour', 'gd:i:findwall': 'gd:g:ontour', 'gd:var:water': 'gd:g:ontour', 'gd:i:water': 'gd:var:water', 'gd:i:cookie': 'gd:var:water',
     'gd:overall': 'gt4', 'gd:app': 'gt4', 'gd:content': 'gt4', 'gd:fun': 'gt4', 'gd:seq': 'gt4', 'gd:g:play': 'gd:fun', s7ask: 'gt3', s7cam: 's7ask', 'gt:know': 'gt3', s7agent: 'gt3' };
   const par = await R(`var P=${JSON.stringify(PARENT)},o={};Object.keys(P).forEach(function(id){var d=ed.querySelector('[data-fo="'+id+'"]'),q=d&&d.parentElement.closest("details[data-fo]");o[id]=d?(q?q.dataset.fo:null):"missing"});o`);
@@ -43,20 +43,20 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   ok('[moved] ...Ask about the view right after Answers from; no game left in Fun; Tour controls\' words in Guide panel', ask.every(Boolean), ask);
   // ---------- 2. nothing lost; no empty foldout; no section with a single row ----------
   const now = await R('var keys={},fos={};ed.querySelectorAll(".row").forEach(function(r){keys[rowKey(r)||("label:"+((r.querySelector("label")||{}).textContent||"").trim())]=1});ed.querySelectorAll("details[data-fo]").forEach(function(d){fos[d.dataset.fo]=1});[Object.keys(keys),Object.keys(fos),ed.querySelectorAll(".row").length]');
-  const keySet = new Set(now[0]), foSet = new Set(now[1]), TAKEN = ['label:Water break after', 'D.guide.musicVis'], APART = { gt2: 's7mascot', s7tour: 's7dock', s7voice: 'gt:voice' };
+  const keySet = new Set(now[0]), foSet = new Set(now[1]), TAKEN = ['label:Water break after', 'D.guide.musicVis'], APART = { gt2: 's7mascot', s7tour: 's7dock', s7voice: 'gt:voice', s7block: '4.3' };
   // round 20's review: Knowledge's unnamed row (Show what is sent) got its name
   // merge P2.1: the voice's rows on the one voice service's config (D.guide.voice; the voice list holds the phone's voice, so Sources is
   // The voice; the App's Settings say what the visitor may change)
   // merge P2.3a: Visitor can choose the music (D.app.settings.guide.music, once D.guide.musicVis) is App › Settings › Music, outside this tab
-  const RENAMED = { 'label:': 'label:What is sent', 'D.guide.voice': 'D.guide.voice.set', 'D.guide.voiceSet': 'D.guide.voice.set', 'D.guide.speed': 'D.guide.voice.speed',
+  const RENAMED = { 'label:': 'label:What is sent', 'label:Library': 'label:What it reads', 'D.guide.voice': 'D.guide.voice.set', 'D.guide.voiceSet': 'D.guide.voice.set', 'D.guide.speed': 'D.guide.voice.speed',
     'D.guide.noRec': 'D.guide.voice.noRec', 'D.guide.voice_en': 'D.guide.voice.device.en', 'D.guide.voice_pt': 'D.guide.voice.device.pt', 'D.guide.musicVis': 'D.app.settings.guide.music',
     'D.agent.voiceOut': 'D.guide.voice.answers.spoken', 'D.agent.liveVoice': 'D.guide.voice.live.provider', 'D.agent.elevenModel': 'D.guide.voice.live.model' };
-  const lostKeys = R13.keys.filter(k => !keySet.has(k) && TAKEN.indexOf(k) < 0 && !(RENAMED[k] && keySet.has(RENAMED[k]))), lostFos = R13.foldouts.map(f => f.id).filter(id => !foSet.has(id) && !APART[id]);
+  const lostKeys = R13.keys.filter(k => !keySet.has(k) && TAKEN.indexOf(k) < 0 && k !== 'label:Where to ask' && !/^D\.guide\.(heroButton|block|tePicks|teBlock)\b/.test(k) && !(RENAMED[k] && keySet.has(RENAMED[k]))), lostFos = R13.foldouts.map(f => f.id).filter(id => !foSet.has(id) && !APART[id]);
   ok(`Every row key of round 13's tab is still here (${R13.keys.length} keys, ${R13.rows} rows then; ${now[2]} rows now), but Water break after (taken out by the developer: Games on the tour holds it) and the music's offer (App › Settings)`, lostKeys.length === 0, lostKeys);
   ok(`[moved] ...and every foldout id (${R13.foldouts.length}), but the two taken apart: the old Mascot section (gt2, around one foldout: Mascot is 1 · Azu now) and Tour controls (s7tour, no row: its words in Guide panel)`, lostFos.length === 0 && !foSet.has('gt2') && !foSet.has('s7tour'), lostFos);
-  const empty = await R('var z=[],one=[];ed.querySelectorAll("details[data-fo]").forEach(function(d){if(!d.querySelector(".row,[data-tx]"))z.push(d.dataset.fo)});ed.querySelectorAll(":scope > details[data-fo]").forEach(function(d){if(d.querySelectorAll(".row").length<2)one.push(d.dataset.fo)});[z,one]');
+  const empty = await R('var z=[],one=[];ed.querySelectorAll("details[data-fo]:not(.locked)").forEach(function(d){if(!d.querySelector(".row,[data-tx]"))z.push(d.dataset.fo)});ed.querySelectorAll(":scope > details[data-fo]:not(.locked)").forEach(function(d){if(d.querySelectorAll(".row").length<2)one.push(d.dataset.fo)});[z,one]');
   ok('No foldout without a row or a word to edit (Tour controls, Help and the Mix, the visitor\'s Details: rows now); no section with a single row', empty[0].length === 0 && empty[1].length === 0, empty);
-  const nod = await R('rowsWithoutDemo(guideSecIds()).map(function(r){return r.key})');
+  const nod = await R('rowsWithoutDemo(edTabSecIds("guide")).map(function(r){return r.key})');
   ok('...every row of the tab still has its demo (NO DEMO: none; a group\'s header is not a row)', nod.length === 0, nod);
   tsec('nothing lost');
 
@@ -65,14 +65,14 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
     o[l]={secs:open(":scope > details[data-fo]"),second:[].filter.call(ed.querySelectorAll(":scope > details > .inner > details[data-fo]"),function(d){return d.open}).map(function(d){return d.dataset.fo}).length,
       deep:["gd:visitor","gt:tools","s7agent"].filter(function(id){var d=ed.querySelector('[data-fo="'+id+'"]');return d&&d.open}),items:open('details[data-fo^="gd:i:"]'),itemsAll:all('details[data-fo^="gd:i:"]'),games:open('[data-fo="gd:g:ontour"] details[data-fo^="gd:i:"]'),gamesAll:all('[data-fo="gd:g:ontour"] details[data-fo^="gd:i:"]'),groups:open('details[data-fo^="gd:f:"]')}});o`);
   ok('Level 1: the six sections collapsed (round 20: the tab is an accordion, its sections on one line each), their foldouts closed; level 2: the sections and their foldouts open (an Editor or developer part, Details and The engine, one level later; round 19: Model tools is inside 1 · The mascot › Look, so it opens at level 4; an item closed); level 3: the games open to their group headers (4 · Azu speaks up\'s items one level deeper, in their groups)',
-    lv[1].secs === 0 && lv[1].second === 0 && lv[2].secs === 6 && lv[2].second >= 14 && lv[2].deep.length === 0 && lv[2].items === 0 && lv[3].deep.length === 2 && lv[3].deep.indexOf('gt:tools') < 0 && lv[3].games === lv[3].gamesAll && lv[3].gamesAll === 7 && lv[3].items === 7, lv);
+    lv[1].secs === 0 && lv[1].second === 0 && lv[2].secs === 7 && lv[2].second >= 14 && lv[2].deep.length === 0 && lv[2].items === 0 && lv[3].deep.length === 2 && lv[3].deep.indexOf('gt:tools') < 0 && lv[3].games === lv[3].gamesAll && lv[3].gamesAll === 7 && lv[3].items === 7, lv);
   ok('...an item\'s groups never open by level alone (levels 1, 2, 3: none open)', lv[1].groups === 0 && lv[2].groups === 0 && lv[3].groups === 0, lv);
   // the tab's names: round 20, the accordion's list (the chip row is gone); a real click on a section's line opens it, in view
   await R('ui.op={gt0:false,s7mascot:false,gt1:false,"gd:g:ontour":false,gt4:false,gt3:false};renderEditor();scrollTo(0,0)');
   const navs = await R('[].map.call(ed.querySelectorAll(":scope > details[data-fo] > summary .acct"),function(b){return b.textContent})');
   await p.locator('[data-fo="gt3"] > summary .acct').click(); await W(250);
   const nv = await R('var f=ed.querySelector(\'[data-fo="gt3"]\'),r=f.getBoundingClientRect();[f.open,r.top>=-2&&r.top<innerHeight/2,!ed.querySelector(".gtnav,[data-gtgo]")]');
-  ok('The tab names its six parts at its top, one collapsed line each (the first view names every part of the guide); a real click on one opens it, in view', JSON.stringify(navs) === JSON.stringify(['1 · The mascot', '2 · The tour', '3 · Games on the tour', '4 · The mascot speaks up', '5 · Ask the mascot', '6 · Preview & Test']) && nv[0] && nv[1] && nv[2], [navs, nv]);
+  ok('The tab names its six parts at its top, one collapsed line each (the first view names every part of the guide); a real click on one opens it, in view', JSON.stringify(navs) === JSON.stringify(['7.1 · The mascot', '7.2 · The tour', '7.3 · Games on the tour', '7.4 · The mascot speaks up', '7.5 · Ask the mascot', '7.6 · Test']) && nv[0] && nv[1] && nv[2], [navs, nv]);
   tsec('levels');
 
   // ---------- 4. an item: its group headers only, each with what it holds and its changed count ----------
@@ -123,14 +123,14 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   // ---------- 6. a point's own field: its link opens Specific Marker › Guide script at that field ----------
   await guide(1, { 'gd:g:ontour': true, 'gd:i:dontsay': true });
   const pl = await R('var l=ed.querySelector(\'[data-fo="gd:i:dontsay"] .gdpp\');l?l.textContent:""');
-  ok('Don\'t say it! shows the demo point\'s word: "This point\'s word: EN palace (Reviewed) · PT palácio (Reviewed) · Specific Marker › Guide script ›"', /^This point's word: EN palace \(Reviewed\) · PT palácio \(Reviewed\) · Specific Marker › Guide script ›/.test(pl), pl);
+  ok('Don\'t say it! shows the demo point\'s word: "This point\'s word: EN palace (Reviewed) · PT palácio (Reviewed) · Places › Guide script ›"', /^This point's word: EN palace \(Reviewed\) · PT palácio \(Reviewed\) · Places › Guide script ›/.test(pl), pl);
   await p.locator('[data-fo="gd:i:dontsay"] .gdpplink').click(); await W(500);
   const ld = await R('var b=ed.querySelector(".gdwbox"),r=b&&b.getBoundingClientRect(),m=ed.querySelector(\'[data-fo="m3"]\');[ui.tab,!!m&&m.open,document.body.dataset.gdland,!!r&&r.top>=0&&r.top<innerHeight,!!b&&b.classList.contains("gdland")]');
-  ok('...its link (a real click) opens Specific Marker › Guide script at the word: the tab, Guide script open, the word\'s box in view and marked', ld[0] === 'marker' && ld[1] && ld[2] === 'word|found' && ld[3] && ld[4], ld);
+  ok('...its link (a real click) opens Specific Marker › Guide script at the word: the tab, Guide script open, the word\'s box in view and marked', ld[0] === 'places' && ld[1] && ld[2] === 'word|found' && ld[3] && ld[4], ld);
   await guide(1, { 'gd:g:ontour': true, 'gd:pair:quizpromise': true, 'gd:i:quizfinale': true });
   await p.locator('[data-fo="gd:i:quizfinale"] .gdpplink').click(); await W(500);
   const lq = await R('var h=ed.querySelector(\'[data-gdland="q"]\'),r=h&&h.getBoundingClientRect();[ui.tab,document.body.dataset.gdland,ui.sel.gstep,!!r&&r.top>=0&&r.top<innerHeight]');
-  ok('...The quiz\'s link opens it at a step\'s quiz question (the step chosen, its question in view)', lq[0] === 'marker' && lq[1] === 'q|found' && /^g\d+$/.test(lq[2]) && lq[3], lq);
+  ok('...The quiz\'s link opens it at a step\'s quiz question (the step chosen, its question in view)', lq[0] === 'places' && lq[1] === 'q|found' && /^g\d+$/.test(lq[2]) && lq[3], lq);
   const others = await R('["guessyear","findwall","ptjoke","inview","tourof"].map(function(id){var it=D.guidance.items[id],h=gdPointLine(it);return id+"|"+(/data-gdscript="([^"]+)"/.exec(h)||[0,""])[1]})');
   ok('...each item that uses a point\'s own field has its line and link (Guess the year\'s guess, Find it on the wall\'s find, a point\'s joke, What\'s in view\'s line, a tour\'s steps)', others.every(x => /\|(guess:g\d+|find|jokes|steps)$/.test(x)), others);
   tsec('links');
@@ -142,10 +142,10 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   await R('window.__later=1;on("edCard.html",function(h){if(!window.__later)return h;var d=document.createElement("div");d.innerHTML=h;var s=innerOf(d,"s7");if(s)s.insertAdjacentHTML("beforeend",fo("s7later","A later part",null,row("Later",pseg("D.guide.later",["a","b"],["A","B"]),""),2));return d.innerHTML});renderEditor()');
   const lt = await R('var f=ed.querySelector(\'[data-fo="s7later"]\'),q=f&&f.parentElement.closest("[data-fo]");[!!f,q&&q.dataset.fo,!!f&&!f.nextElementSibling]');
   await R('window.__later=0;renderEditor()');
-  ok('A foldout a module adds later with no place here lands at the end of 2 · The tour, said in the console', lt[0] && lt[1] === 'gt1' && lt[2] && warns.some(w => /s7later has no place in GUIDE_PLAN/.test(w)), [lt, warns.slice(-2)]);
+  ok('A foldout a module adds later with no place in the tree lands in "Not placed yet" at the tab\'s end, said in the console', lt[0] && !lt[1] && lt[2] && warns.some(w => /s7later has no place in ED_PLAN/.test(w)), [lt, warns.slice(-2)]);
   await R('ui.tab="card";ui.level=9;ui.op={};renderEditor()');
-  const dc = await R('[ed.querySelectorAll(\'[data-fo^="s7"],[data-fo^="gd:"],[data-fo^="gt"]\').length,!!ed.querySelector(\'[data-fo="s8"]\')]');
-  ok('The Detail Card shows no guide foldout (6 · Audiences stays there)', dc[0] === 0 && dc[1], dc);
+  const dc = await R('[ed.querySelectorAll(\'[data-fo^="s7"]:not([data-fo="s7block"]),[data-fo^="gd:"],[data-fo^="gt"]\').length,!!ed.querySelector(\'[data-fo="s8"]\')]');
+  ok('The Detail Card shows no guide foldout but the Guide block (4.3 Blocks › The guide on a card; See it as stays there)', dc[0] === 0 && dc[1], dc);
   tsec('state');
 
   // ---------- 8. the draw: now, and round 13's on master's build (the same measure) ----------

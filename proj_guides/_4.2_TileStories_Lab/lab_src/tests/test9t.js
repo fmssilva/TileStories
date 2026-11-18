@@ -87,7 +87,7 @@ const url = labUrl('#probe');
   const load = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await W(600); await R('window.__tf=tourFromCard;""'); if (process.env.MUTATE) { await R(MUT); await R(MUT17B); }; };
   await load();
   if (process.env.MUTATE) console.log('MUTATION: the teaser dropped, the Gallery\'s step left out, the second intro said as the first; the fact rule off, no short-tour words, the hero left at the top with its Start button, no crop; a Quick Facts step with nothing new, the PT names without their article, the Guide block\'s fixed 3 min, the intro lines from their defaults');
-  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";
+  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";
     D.guide.voice.set="device";D.guide.look="ink";LAB.rowDemo=false;D.guide.music=false;P.guide.music=null;D.guide.voice.answers.spoken=false;G.gd.manual=true;D.guide.svOn=false;""`;
   await R(base);
 
@@ -134,7 +134,7 @@ const url = labUrl('#probe');
   tsec('generate');
 
   // ---------- 2. the card changed through Specific Marker's own block controls: the tour follows ----------
-  await R('ui.tab="marker";ui.op={};ui.op.mcard=true;renderAll(false);""'); await W(300);
+  await R('ui.tab="places";ui.op={};ui.op.mcard=true;renderAll(false);""'); await W(300);
   const gi = await R('D.poi.card.findIndex(function(b){return b.kind==="Gallery"})');
   await p.locator(`[data-fo="mcard"] [data-cmove="${gi}"][data-dir="0"]`).dispatchEvent('click'); await W(300);
   await p.click('[data-fo="mcard"] [data-cadd="Timeline"]'); await until('D.poi.card.some(function(b){return b.kind==="Timeline"})', 3000);
@@ -181,7 +181,7 @@ const url = labUrl('#probe');
 
   // ---------- 4. Make it mine, an edit kept through Regenerate, the changed blocks ----------
   await load(); await R(base);
-  await R('pointOpen("torreao");ui.tab="marker";ui.op={};ui.op.m3=true;ui.view="card";ui.stop="full";renderAll(false);""'); await W(300);
+  await R('pointOpen("torreao");ui.tab="places";ui.op={};ui.op.m3=true;ui.view="card";ui.stop="full";renderAll(false);""'); await W(300);
   const t0 = JSON.parse(await R('JSON.stringify({src:atSrc(),gen:atSteps().map(function(s){return s.text.en})})'));
   await p.click('[data-fo="m3"] [data-at="mine"]'); await W(400);
   const t1 = JSON.parse(await R('JSON.stringify({src:atSrc(),made:!!atTour().made,mine:D.tour.guideSteps.map(function(s){return s.text.en}),gen:atIsGen(D.tour.guideSteps),pickable:ed.querySelectorAll(\'[data-fo="m3"] [data-pick="gstep"]\').length})'));

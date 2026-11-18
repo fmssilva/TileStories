@@ -21,7 +21,7 @@ function vtLoad(){var sum={},add=function(rs){Object.keys(rs||{}).forEach(functi
 function stars(id,k,v){var h="";for(var i=1;i<=5;i++)h+='<button type="button" class="vstar'+(i<=v?" on":"")+'" data-vtr="'+id+'|'+k+'|'+i+'" aria-label="'+i+'">★</button>';return'<span class="vstars">'+h+'</span>'}
 
 /* Editor: Narration gets the recorded voice and its coverage; Guide tab gets Voice test */
-/* the blind Voice test (Guide › 6 · Preview & Test, developer-only); The voice itself is Voice and guide's (editor/guide-voice.js) */
+/* the blind Voice test (Guide › 7.6 Test, developer-only); The voice itself is Voice and guide's (editor/guide-voice.js) */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var sets=voiceSets(),lines=guideLines(langNow().lang);
   var vt=d.querySelector('[data-fo="s7voice"]');if(!vt)return d.innerHTML;
   var line=LAB.vt.line||"",opts=lines.filter(function(l){return vtSets(l.text).length>=2}),body;

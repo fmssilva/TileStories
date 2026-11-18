@@ -12,8 +12,8 @@ function locRefs(){var out=[];
 function refObj(ref){var p=ref.split(":");if(p[0]==="tx")return D.words.tx[p[1]];if(p[0]==="sec")return D.card.sections[+p[1]].name;if(p[0]==="term"){var t=byId(D.wall.terms,p[1]);return t&&t.def}
   if(p[0]==="gstep"){var g=byId(D.tour.guideSteps,p[1]);return g&&g.text}if(p[0]==="story"){var r=byId(D.poi.story,p[1]);if(!r)return null;var c=p[2]==="c"?r.c:r.slots[+p[2].slice(1)];return c&&c[p[3]]}return null}
 function goLoc(go){var p=go.split(":");if(p[0]==="sec"){goOwner("s2");ui.op["sec:"+p[1]]=true;renderEditor();return}
-  if(p[0]==="story"){ui.tab="marker";ui.op.mpages=true;ui.op["pg:story"]=true;ui.sel.page="story";ui.sel.row=p[1];renderEditor();show("story","r:"+p[1]);return}
-  if(p[0]==="term"){ui.tab="words";ui.sel.term=p[1];renderEditor();return}if(p[0]==="gstep"){ui.tab="marker";ui.op.m3=true;ui.sel.gstep=p[1];renderEditor();return}goOwner(go)}
+  if(p[0]==="story"){ui.tab="places";ui.op.mpages=true;ui.op["pg:story"]=true;ui.sel.page="story";ui.sel.row=p[1];renderEditor();show("story","r:"+p[1]);return}
+  if(p[0]==="term"){ui.tab="words";ui.sel.term=p[1];renderEditor();return}if(p[0]==="gstep"){ui.tab="places";ui.op.m3=true;ui.sel.gstep=p[1];renderEditor();return}goOwner(go)}
 function tryWord(w){w=w.trim();if(!w)return "";var t=termFor(w);
   if(!t){var near=D.wall.terms.filter(function(x){return termWords(x).some(function(y){return y.toLowerCase().indexOf(w.toLowerCase())>=0})});
     return near.length?"Not a whole word of any row (close: "+near.map(function(x){return termWords(x)[0]}).join(", ")+").":"No row has this word: the search matches it only as written."}
@@ -40,7 +40,7 @@ function edWords(){var h='<div class="note">Words every part of the wall reads: 
    (D.wall.langs.opensIn!=="fallback"?row("Same language, another region",pseg("D.wall.langs.near",["use","fallback"],["Use it","The fallback"]),"A phone in the same language but another region (a Brazilian phone, the wall in European Portuguese): Use it (Portuguese reads better than English for that visitor) or The fallback.",true):"")+
    '<div class="btnrow">'+kSelectTag('id="langpick" style="width:auto"')+LANGPICK.filter(function(x){return langCodes().indexOf(x[0])<0}).map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select><button class="ubtn sm" type="button" data-langadd="1">+ Add language</button></div>'+
    '<div class="note">A new language adds a field to every text of every part, every content field and every term, all empty (they show the fallback until translated), and a column to the Texts check.</div>';
-  h+=fo("w1",'1 · Languages <span class="sub">· the wall\'s languages, for every text</span>',["ext","EXTENDED"],lg,1);
+  h+=fo("w1",'Languages <span class="sub">· the wall\'s languages, for every text</span>',["ext","EXTENDED"],lg,1);
   var tb='<div class="note">One row = one idea. Its words are equal in the search: a point holding any of them is found by all of them (Synonym Groups). A row with a definition is also a glossary term: a card text that writes <code>[[any of its words]]</code> shows it underlined, and a tap shows the definition. A term may have its own small page, built from the same elements as a block\'s page (Read more). The Guide\'s Ask reads the same rows.</div>'+
    '<table class="tbl"><thead><tr><th style="width:34%">Words</th><th>Definition ('+langNow().lang.toUpperCase()+')</th><th style="width:170px">Used by</th></tr></thead><tbody>';
   D.wall.terms.forEach(function(t){var u=termUses(t),def=L(t.def),ws=termWords(t);
@@ -51,16 +51,15 @@ function edWords(){var h='<div class="note">Words every part of the wall reads: 
       '<div class="btnrow"><button class="del" type="button" data-termdel="'+t.id+'" '+(u.n?'disabled title="A card text still links it"':'')+'>Delete</button></div></div></td></tr>'});
   tb+='</tbody></table><div class="btnrow"><button class="ubtn sm" type="button" data-termadd="1">+ Add term</button></div>'+
    row("Try a word",kField('data-termtry="1" placeholder="e.g. corner tower"'),"Shows what the search, the card and the Guide do with it.")+'<div class="note" id="termtry" aria-live="polite"></div>';
-  h+=fo("w2",'2 · Terms <span class="sub">· the glossary and the search\'s synonyms, one list</span>',["new","NEW"],tb,1);
+  h+=fo("w2",'Terms <span class="sub">· the glossary and the search\'s synonyms, one list</span>',["new","NEW"],tb,1);
   var refs=locRefs(),miss=refs.filter(function(r){return missingOf(refObj(r.ref))>0}).length,uiN=refs.filter(function(r){return r.kind==="Interface"}).length;
   var ck='<div class="note"><b>'+refs.length+'</b> texts: '+uiN+' interface words and '+(refs.length-uiN)+' content fields · <b'+(miss?' class="missing"':'')+'>'+miss+'</b> missing a language. Every row is the same value its part edits: change it here or there, both show it. Go to opens it in its part.</div>'+
    '<div class="filters">'+kField('data-txq="1" placeholder="Find a text..." value="'+esc(ui.txq)+'"')+[["all","All"],["interface","Interface"],["content","Content"],["missing","Missing a language"],["new","New"],["retired","Retired ("+TXRET.length+")"],["app","App texts"]].map(function(f){return'<button class="chip" type="button" data-txf="'+f[0]+'" aria-pressed="'+(ui.txf===f[0])+'">'+f[1]+'</button>'}).join("")+'</div>'+
    '<div class="txscroll"><table class="tbl txt"><thead><tr><th style="width:32%">Text · lives in</th>'+langHead()+'<th style="width:52px"></th></tr></thead><tbody id="txrows">'+txRows()+'</tbody></table></div>'+
    '<div class="note">Outside the Editor: export / import the same rows for a translator (CSV or XLIFF), with a status per text (machine draft, reviewed).</div>';
-  h+=fo("w3",'3 · Texts check <span class="sub">· every text of the wall in one list, for translators</span>',["new","NEW"],ck,1);
+  h+=fo("w3",'Texts check <span class="sub">· every text of the wall in one list, for translators</span>',["new","NEW"],ck,1);
   h+=jsonBox("config.json · wall level (languages, terms)",wordsJson());
   return pipe("edWords.html",h)}
-on("renderEditor.tab",function(){if(ui.tab==="words")return edWords()});
 /* ----- 1 · Languages: the wall's languages (services/language.js holds D.wall.langs and resolves the language now) ----- */
 // The table: code, name, locale, role, order and delete (the first two stay)
 function wordsLangTable(){return'<table class="tbl"><thead><tr><th style="width:60px">Code</th><th>Name</th><th style="width:76px">Locale</th><th style="width:90px">Role</th><th style="width:84px"></th></tr></thead><tbody>'+
@@ -88,7 +87,5 @@ rowDemos({"D.wall.langs.opensIn":{stop:"half",wait:0,act:function(){setProfile("
   "D.wall.langs.near":{stop:"half",wait:0,act:function(){LAB.phone.lang="pt-BR";setProfile("lang","");renderAll(false)},ring:".hero|#ptool"}});
 rowDemos(function(key){var m=/^D\.wall\.langs\.list\.(\d+)\.locale$/.exec(key);if(!m)return;return{tour:"g1",act:function(){var l=D.wall.langs.list[+m[1]];if(l)setProfile("lang",l.code);renderGuide()},ring:".gd-speed|.gdock"}});
 on("refreshJsonV4.answer",function(){if(ui.tab==="words"){var pre=ed.querySelector(".json pre");if(pre)pre.textContent=JSON.stringify(wordsJson(),null,2);return true}});
-(function(){var tabs=document.querySelector(".utabs");if(tabs&&!tabs.querySelector('[data-tab="words"]')){var b=document.createElement("button");b.className="utab w";b.setAttribute("role","tab");b.type="button";b.dataset.tab="words";b.setAttribute("aria-selected","false");b.textContent="Languages & Terms";tabs.appendChild(b);
-  b.addEventListener("click",function(){ui.tab="words";renderEditor();show("story","r:r4")})}})();
 /* ----- self-test: every text, demo field, term and term page must reach the phone (or say why not) ----- */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.langs\\.|"));

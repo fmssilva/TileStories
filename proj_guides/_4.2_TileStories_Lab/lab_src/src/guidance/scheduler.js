@@ -249,7 +249,7 @@ function gdPlanOn(items,visitor,ctx,T,steps){var n=steps.length,at=[],c=0;steps.
     if(+it.minSteps>0&&content<+it.minSteps)return"a tour of "+content+" steps: it needs "+it.minSteps+" or more";
     if(it.needs==="quiz"&&(qs.length<+it.qMin||Object.keys(qd).length<2))return"too few reviewed questions in "+LN+": "+qs.length+" on this tour's steps (it needs "+it.qMin+", from 2 steps): no promise";
     if(it.needs==="year"&&!steps.some(function(st){return st.guess}))return"no step of this tour holds a reviewed guess";
-    if(it.needs==="word"){if(!W||!W.w)return"no word in "+LN+" (Specific Marker › Guide script): no game in "+LN;if(!W.rev)return"its word in "+LN+", “"+W.w+"”, is not reviewed: no game";
+    if(it.needs==="word"){if(!W||!W.w)return"no word in "+LN+" (Places › Guide script): no game in "+LN;if(!W.rev)return"its word in "+LN+", “"+W.w+"”, is not reviewed: no game";
       if(W.n<2)return"“"+W.w+"” is said "+(W.n?"once":"never")+" in its span: no game";if(W.n>4)return"“"+W.w+"” is said "+W.n+" times in its span: too easy, too long (2-4)";
       var si=W.span.map(ix);if(si.some(function(x){return x<0}))return"its span ("+W.span.join(", ")+") is not all in this tour (its length or a lens)";if(si.some(function(x,k){return k&&x!==si[k-1]+1}))return"its span's steps are not consecutive in this tour"}
     if(it.needs==="wall"){if(!FD||!FD.point)return"no wall point to find on this point (Guide script › Find it on the wall)";if(!FD.onWall)return"the wall only: the card's point is not on the wall in view";

@@ -25,7 +25,7 @@ const url = labUrl('#probe');
   // the mutation: every window of Don't say it! stays open (the tap window ignores its end)
   if (process.env.MUTATE) { await R('setInterval(function(){var d=G.gd.ds;if(d)d.wins.forEach(function(w){w.e=1e12})},20)'); console.log('MUTATION: the tap window ignores its end'); }
   // the device voice, muted (its words go on by time); only Fun › On the tour speaks; Ink glass at Mini
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";D.guide.mascot=true;P.profile.audience="explorer";P.profile.time="";P.guide.speed=null;D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;LAB.wall="ribeira";ui.camX=.5;ui.camY=.5;ui.camZoom=1;';
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";D.guide.mascot=true;P.profile.audience="explorer";P.profile.time="";P.guide.speed=null;D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;LAB.wall="ribeira";ui.camX=.5;ui.camY=.5;ui.camZoom=1;';
   await R('window.WK=JSON.stringify(D.tour.tourWord);window.FK=JSON.stringify(D.tour.tourFind);window.QK=JSON.stringify(D.tour.tourQ)');
   const only = ids => `["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"].forEach(function(id){D.guidance.items[id].on=${JSON.stringify(ids)}.indexOf(id)>=0});`;
   const fresh = async (ids, x) => { await R(base + 'D.tour.tourWord=JSON.parse(window.WK);D.tour.tourFind=JSON.parse(window.FK);D.tour.tourQ=JSON.parse(window.QK);if(G.on)stopTour();gdBeatClose();gdTailEnd();gdWordOff();G.gd.owed=null;G.gd.plan=null;gdResetVisitor();var st=ph.querySelector(".stv");if(st)stateHide();' + only(ids) + 'ui.view="card";ui.stop="full";renderAll(false);' + (x || '')); };
@@ -198,7 +198,7 @@ const url = labUrl('#probe');
     const got = await until(want, 9000); shown.push(k + (got ? '|shown' : '|none'));
   }
   ok('Each new row\'s ▸ pressed (a real click): its game on the phone, in a tour, now (the announce, the span with its word card, the result, the seek ring)', shown.every(s => /\|shown$/.test(s)), shown);
-  await R('if(G.on)stopTour();gdBeatClose();gdTailEnd();LAB.rowDemo=false;ui.tab="marker";ui.op={m3:true};renderEditor()');
+  await R('if(G.on)stopTour();gdBeatClose();gdTailEnd();LAB.rowDemo=false;ui.tab="places";ui.op={m3:true};renderEditor()');
   const gs = await R('var b=ed.querySelector(".gdwbox");[!!b,b&&b.textContent.indexOf("palace: 2 times in steps 4-5")>=0,b&&b.textContent.indexOf("palácio: 2 times in steps 4-5")>=0,b&&b.querySelectorAll(\'[data-gdwrev]\').length,b&&/the great corner tower/.test(b.textContent)]');
   ok('Specific Marker › Guide script: the word per language with its suggestions (count and span), a Reviewed tick each, the find\'s line', gs[0] && gs[1] && gs[2] && gs[3] === 2 && gs[4], gs);
   await p.locator('[data-gdwrev="pt"][data-v="false"]').first().click(); await W(200);

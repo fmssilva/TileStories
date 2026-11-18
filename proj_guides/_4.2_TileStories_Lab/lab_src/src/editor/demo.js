@@ -58,7 +58,7 @@ function rowDemoNow(){var k=G.demoPend;G.demoPend=null;clearTimeout(G.demoPendT)
 document.addEventListener("click",function(e){if(noDraw||!ed.contains(e.target))return;var b=e.target.closest("[data-set]");if(b){var k=b.dataset.set.replace(/^@/,"");if(LAB.rowDemo!==false&&rowDemoOf(k))rowDemoSoon(k);return}
   var lb=e.target.closest(".row > label.rd");if(lb){var r=rowKey(lb.parentNode);if(r){setCtx(lb.parentNode);showRowDemo(r)}}},true);
 document.addEventListener("change",function(e){if(noDraw||LAB.rowDemo===false||!ed.contains(e.target))return;var t=e.target,k=t.dataset&&(t.dataset.sel||t.dataset.num);if(!k)return;k=k.replace(/^@/,"");if(rowDemoOf(k))rowDemoSoon(k)},true);
-/* 0 · Preview & Test > Show each row's demo: Off keeps the phone as it is when a value changes (the label's ▸ still shows it) */
+/* 0 · Test > Show each row's demo: Off keeps the phone as it is when a value changes (the label's ▸ still shows it) */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;addRows(d,"s0",row("Show each row's demo",seg("ui.rowDemo",["true","false"],["On","Off"],String(LAB.rowDemo!==false)),"On: a change to a row shows that row's own demo on the phone (its view, its state, an action, the part ringed). Off: the phone stays as it is; a press on a row's label (▸) still shows its demo.",true));return d.innerHTML});
 on("setOpt.answer",function(key,v){if(key==="ui.rowDemo"){LAB.rowDemo=v==="true";renderEditor();return true}});
 /* a row with a demo has a pressable label */

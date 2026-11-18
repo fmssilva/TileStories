@@ -56,14 +56,15 @@ function onbShow(host){ph.querySelectorAll(".onb").forEach(function(o){o.remove(
     '<button type="button" class="onb-skip" data-onb="skip">'+TXH("aud_skip")+'</button><small class="onb-note">'+TXH("aud_note")+'</small></div>';d.tabIndex=-1;(host||ph).appendChild(d);d.focus({preventScroll:true})}
 /* an answer: the same P.profile field the bar and Settings write (setProfile), then the point audience.asked */
 ph.addEventListener("click",function(e){var b=e.target.closest("[data-onb]");if(!b)return;e.stopPropagation();var a=b.dataset.onb;P.profile.asked=true;setProfile("audience",a==="skip"?"explorer":a);var o=ph.querySelector(".onb");if(o)o.remove();emit("audience.asked",P.profile.audience,a==="skip");renderAll(true)},true);
-/* ----- Editor: App › Profiles (Who's exploring); Specific Marker > 4 · Audiences (coverage); the Guide script's time per step ----- */
+/* ----- Editor: App › Profiles (Who's exploring); Places › 4 · Audiences (coverage); the Guide script's time per step ----- */
 var AUDN={family:"Family",explorer:"Explorer",expert:"Expert"};
-/* App › Profiles (editor/app-tab.js): Who's exploring (where it is asked, Try) and the visitor's Settings rows, with their words */
-on("appProfiles.html",function(h){return h+comp("s8onb","asked once: Family, Explorer or Expert; Skip = Explorer",row("Where to ask",pseg("D.app.onboarding.askAudience",AUD_WHERE.map(function(x){return x[0]}),AUD_WHERE.map(function(x){return x[1]})),"Where the one screen (three choices and Skip) is asked, once: At the app's start (the first pages ask it, after Hello: Guide › 4 · The mascot speaks up › Sequences › First pages; the first card then does not), On the first card (the first time a card opens), or Never (every visitor is an Explorer). Never again after an answer or a Skip; Settings and the profile bar can change it.")+
-      row("Try",'<button class="del" type="button" data-onbtry="1">Show it now</button>',"")+ownbar("s8onb")+ownPanels("s8onb"))+
-    comp("s8set","in the visitor's Settings: who's exploring, the time, the look, light or dark, the text size, motion",ownbar("s8set")+ownPanels("s8set"))});
-/* Detail Card › 6 · See it as: the chips a visitor picks during the visit (audiences/lenses.js fills it) */
-on("edCard.html",function(h){var sec=fo("s8",'<span class="acct">6 · See it as</span> <span class="sub">· the topics a visitor picks on the card (who is visiting: App › Profiles)</span>',["new","NEW"],'<div class="note">Who is visiting (the audiences, their time, Who\'s exploring) is the App tab\'s Profiles.</div>',1);
+/* App › 1.3 Screens (editor/tree.js): Onboarding's Who's exploring (where it is asked, Try) and Settings and You's audience words, each
+   drawn alone (edPart) */
+edPart("s8onb",function(){return comp("s8onb","asked once: Family, Explorer or Expert; Skip = Explorer",row("Where to ask",pseg("D.app.onboarding.askAudience",AUD_WHERE.map(function(x){return x[0]}),AUD_WHERE.map(function(x){return x[1]})),"Where the one screen (three choices and Skip) is asked, once: At the app's start (the first pages ask it, after Hello: Guide › 7.4 The mascot speaks up › Sequences › First pages; the first card then does not), On the first card (the first time a card opens), or Never (every visitor is an Explorer). Never again after an answer or a Skip; Settings and the profile bar can change it.")+
+      row("Try",'<button class="del" type="button" data-onbtry="1">Show it now</button>',"")+ownbar("s8onb")+ownPanels("s8onb"))});
+edPart("s8set",function(){return comp("s8set","in the visitor's Settings: who's exploring, the visit length, the theme, light or dark, the text size, motion",ownbar("s8set")+ownPanels("s8set"))});
+/* Detail Card › 4.7 See it as: the chips a visitor picks during the visit (audiences/lenses.js fills it) */
+on("edCard.html",function(h){var sec=fo("s8","See it as",["new","NEW"],'<div class="note">Who is visiting (the audiences, their time, Who\'s exploring) is the App tab\'s Profiles.</div>',1);
   var d=document.createElement("div");d.innerHTML=h;var g=d.querySelector('[data-fo="s7"]');if(g)g.insertAdjacentHTML("afterend",sec);else{var i=d.innerHTML.lastIndexOf('<div class="json">');d.innerHTML=d.innerHTML.slice(0,i)+sec+d.innerHTML.slice(i)}
   return d.innerHTML});
 var OVLAB={inherited:"Inherited",over:"Own words",stale:"Check: the default changed",draft:"AI draft · to review",hidden:"Hidden"};
@@ -77,9 +78,9 @@ on("edMarker.html",function(h0){var d=document.createElement("div");d.innerHTML=
   t+='<tr><td><b>Own words</b></td><td></td><td>'+tot.family+' of '+fs.length+'</td><td>'+tot.expert+' of '+fs.length+'</td></tr></tbody></table>';
   t+='<div class="note">Blocks shown to each audience:</div><table class="tbl cov"><thead><tr><th>Block</th>'+PROFILE_AUDIENCES.map(function(a){return'<th>'+AUDN[a]+'</th>'}).join("")+'</tr></thead><tbody>'+
     blockRefs().map(function(b){return'<tr><td>'+esc(b.label)+'</td>'+PROFILE_AUDIENCES.map(function(a){var h=!!D.app.audiences[a].hidden[b.ref];return'<td><button type="button" class="covc '+(h?"hidden":"default")+'" data-ovh="'+b.ref+'|'+a+'">'+(h?"Hidden":"Shown")+'</button></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
-  var sec=fo("m4","4 · Audiences",["new","NEW"],t,1);var i=d.innerHTML.lastIndexOf('<div class="json">');var html=i<0?d.innerHTML+sec:d.innerHTML.slice(0,i)+sec+d.innerHTML.slice(i);
+  var sec=fo("m4","Audiences",["new","NEW"],t,1);var i=d.innerHTML.lastIndexOf('<div class="json">');var html=i<0?d.innerHTML+sec:d.innerHTML.slice(0,i)+sec+d.innerHTML.slice(i);
   d.innerHTML=html;var st=ui.sel.gstep&&byId(ui.fullSteps||D.tour.guideSteps,ui.sel.gstep),slot=st&&d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');
-  if(slot)slot.insertAdjacentHTML("afterbegin",row("Time",kSelectTag('data-glen="'+st.id+'"')+[["","Every time"],["notquick","Not on Quick"],["deep","Deep only"]].map(function(o){return'<option value="'+o[0]+'"'+((st.len||"")===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>',"Which times tell this step: every one, all but Quick (App › Profiles › Time › A short tour), or Deep only (Deep dive)."));
+  if(slot)slot.insertAdjacentHTML("afterbegin",row("Visit length",kSelectTag('data-glen="'+st.id+'"')+[["","Every time"],["notquick","Not on Quick"],["deep","Deep only"]].map(function(o){return'<option value="'+o[0]+'"'+((st.len||"")===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>',"Which times tell this step: every one, all but Quick (App › Profiles › Time › A short tour), or Deep only (Deep dive)."));
   return d.innerHTML});
 /* one override open: the default beside it, its words per language, Back to the default, Draft with AI (flags new names, dates and numbers), Reviewed */
 function newTokens(draft,base){var have=(" "+[base.en,base.pt].join(" ")+" ").toLowerCase(),out=[];
@@ -119,5 +120,5 @@ function audWhereShow(){var w=D.app.onboarding.askAudience;P.profile.asked=false
   if(w==="never"){P.profile.asked=true;goScreen("card",{stop:"half"});renderPhone(false);gdChip("Where to ask · Never: no question, every visitor is an Explorer");setTimeout(function(){gdChip(null)},3200);return}
   goScreen("card");if(ui.stop==="closed"||ui.stop==="peek")sheetTo("half");renderPhone(false)}
 rowDemos({"D.app.onboarding.askAudience":{stop:"half",act:function(){audWhereShow()},ring:".onb|.gdchip"}});
-/* an audience's Guidance preset: that preset simulated (Guide › 6 · Preview & Test › Simulate a visit), two visit-minutes ×10 on the wall */
+/* an audience's Guidance preset: that preset simulated (Guide › 7.6 Test › Simulate a visit), two visit-minutes ×10 on the wall */
 rowDemos(PROFILE_AUDIENCES.reduce(function(m,a){m["D.app.audiences."+a+".guidancePreset"]={wall:true,act:function(){gdDemoAudPreset(a)},ringAfter:600,ring:".gdchip|.gdbub"};return m},{}));

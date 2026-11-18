@@ -144,7 +144,7 @@ ph.addEventListener("pointerdown",function(e){if(e.target.closest("[data-ba]"))g
 ["wheel","touchmove"].forEach(function(ev){scr.addEventListener(ev,function(){if(G.on&&!G.paused&&!G.waiting)pauseTour()},{passive:true})});
 on("renderPhone.after",function(keep){if(G.on)renderGuide()});
 
-/* ----- the Editor: Detail Card > 7 · Guide, Specific Marker > 3 · Guide script ----- */
+/* ----- the Editor: Detail Card > 7 · Guide, Places › 3 · Guide script ----- */
 on("edCard.html",function(h){var c=D.guide;
   var gb=row("Start from the hero",pseg("D.guide.heroButton",["true","false"],["Shown","Hidden"]),"A Start the guide button on the hero (replaces the Listen pill).")+
    row("Guide block",pseg("D.guide.block",["true","false"],["Shown","Hidden"]),"A Guide block first in the first section.")+
@@ -160,17 +160,17 @@ on("edCard.html",function(h){var c=D.guide;
    row("Mascot",pseg("D.guide.mascot",["true","false"],["On","Off"]),"A small tile character that follows the block being told. Still under Reduce Motion. Off: no mascot anywhere: the ✦ alone on the card and on the wall, and the guide's bubbles signed with a small ✦ in their corner.")+
    row("Ask the guide",pseg("D.guide.ask",["off","search","ai"],["Off","Search (offline)","AI (cloud)"]),"Search: offline keyword search that jumps to a block. AI: answers only from this card's content and scrolls to the block that helps.")+
    '<div class="note fixed">Fixed rules: one visible pause that stops voice, scroll and mascot (WCAG 2.2.2); any drag by the visitor pauses the tour and offers Resume; captions available; Reduce Motion = no auto-scroll animation, a still mascot.</div>';
-  var sec=fo("s7",'7 · Guide <span class="sub">· the narrated tour and Ask the guide</span>',["new","NEW"],gb,1);
+  var sec=fo("s7",'Guide <span class="sub">· the narrated tour and Ask the guide</span>',["new","NEW"],gb,1);
   var i=h.lastIndexOf('<div class="json">');return h.slice(0,i)+sec+h.slice(i)});
 on("edMarker.html",function(h){var t='<div class="note">The tour of this point: one row per step, in order. Each step shows a block, says its words (EN / PT), and may wait for the visitor to try it.</div><table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:28%">Shows</th><th style="width:70px">Does</th><th>Says</th></tr></thead><tbody>';
   D.tour.guideSteps.forEach(function(st,j){var c=corpus().filter(function(x){return x.ref===st.ref})[0];t+='<tr class="pick'+(ui.sel.gstep===st.id?" sel":"")+(st.skip?" gskipped":"")+'" data-pick="gstep" data-id="'+st.id+'"><td class="uses">'+(j+1)+'</td><td>'+esc(st.ref==="hero"?"The hero (teaser)":c?c.title:st.at&&st.at.kind?"The "+st.at.kind+" (no longer on the card)":"A block no longer on the card")+'</td><td class="uses">'+st.act+(st.wait?" · "+st.wait:"")+(st.skip?" · skipped":"")+'</td><td class="uses">'+esc(stepText(st))+'</td></tr>';
     if(ui.sel.gstep===st.id)t+='<tr class="slot"><td></td><td colspan="3">'+gstepCtl(st,j)+(st.text?langCodes().map(function(lg){return row("Says · "+lg.toUpperCase(),kAreaTag('rows="2" data-gtext="'+st.id+'|'+lg+'"')+esc(st.text[lg]||"")+'</textarea>',"")}).join(""):'<div class="note">Reads the block\'s own text.</div>')+'</td></tr>'});
-  t+='</tbody></table>';var sec=fo("m3","3 · Guide script",["new","NEW"],t,1);var i=h.lastIndexOf('<div class="json">');return h.slice(0,i)+sec+h.slice(i)});
+  t+='</tbody></table>';var sec=fo("m3","Guide script",["new","NEW"],t,1);var i=h.lastIndexOf('<div class="json">');return h.slice(0,i)+sec+h.slice(i)});
 /* a written step's own controls (guidance round 16, the written tour edited step by step): what it does, kept or skipped, its place */
 var GSTEP_ACTS=[["teaser","The teaser (on the hero)"],["show","Show the block and say its line"],["read","Read the block's own words"],["try","Wait for the visitor to try it"],["open","Open the block's page"],["end","The end (Ask me anything)"]];
 function gstepCtl(st,j){return row("Does",kSelectTag('data-gact="'+st.id+'"')+GSTEP_ACTS.map(function(a){return'<option value="'+a[0]+'"'+(st.act===a[0]?" selected":"")+'>'+esc(a[1])+'</option>'}).join("")+'</select>',"What the guide does at this step. Read lights the block's own words as they are said, so its line must be the block's words.")+
   row("Keep",segOf([{attrs:'data-gkeep="'+st.id+'|keep"',label:"Keep",on:!st.skip},{attrs:'data-gkeep="'+st.id+'|skip"',label:"Skip",on:!!st.skip}]),"Skip: the tour leaves this step out (it stays here, to bring back).")+
-  row("Order",'<div class="btnrow"><button class="del" type="button" data-gmv="'+st.id+'|-1"'+(j===0?" disabled":"")+'>^ Earlier</button><button class="del" type="button" data-gmv="'+st.id+'|1"'+(j===D.tour.guideSteps.length-1?" disabled":"")+'>v Later</button></div>',"Moves the step one place in the tour.")}
+  row("Order",'<div class="btnrow"><button class="del" type="button" data-gmv="'+st.id+'|-1"'+(j===0?" disabled":"")+'>Move earlier</button><button class="del" type="button" data-gmv="'+st.id+'|1"'+(j===D.tour.guideSteps.length-1?" disabled":"")+'>Move later</button></div>',"Moves the step one place in the tour.")}
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.gact)return;e.stopImmediatePropagation();var st=byId(D.tour.guideSteps,t.dataset.gact);if(!st)return;st.act=t.value;if(st.act!=="try")delete st.wait;else st.wait=st.wait||"answer";renderEditor()},true);
 ed.addEventListener("click",function(e){var k=e.target.closest("[data-gkeep],[data-gmv]");if(!k)return;e.stopPropagation();
   if(k.dataset.gkeep){var q=k.dataset.gkeep.split("|"),st=byId(D.tour.guideSteps,q[0]);if(st){if(q[1]==="skip")st.skip=true;else delete st.skip}renderEditor();return}

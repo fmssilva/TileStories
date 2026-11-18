@@ -1,4 +1,4 @@
-/* The Editor's Blocks & Components part: element styles, motions, interactions, effects, patterns and the library, with their thumbnails, demos and fields (edCardV3). */
+/* The Editor's Blocks part: element styles, motions, interactions, effects, patterns and the library, with their thumbnails, demos and fields (edCardV3). */
 function noBtn(h){return h.replace(/<button/g,"<span").replace(/<\/button>/g,"</span>")}
 function thumb(kind,style,cls){return noBtn('<div class="thumb'+(cls?" "+cls:"")+' cv '+themeClasses()+'"><div class="tin">'+renderEl(kind,style,{},0,true)+'</div></div>')}
 function patThumb(p,cls){return noBtn('<div class="thumb tall'+(cls?" "+cls:"")+' cv '+themeClasses()+'"><div class="tin">'+p.rows.map(function(r){return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},0,true)}).join("")+'</div></div>')}
@@ -70,7 +70,7 @@ function edCardV3(){var h='';
   mb+='<div class="tip"><b>Making a motion.</b> + New makes a named preset of a type: that covers most needs. Imported animation brings motion made elsewhere (Rive, Lottie, a video with alpha, or a Unity prefab\'s Animation) with a trigger. A new kind of movement in code is a motion type registered like an element kind.</div>';
   b+=fo("motion","Motion",["new","NEW"],mb,2);
   /* Interaction */
-  var ib='<div class="note">Things the visitor does to a part. Elements and patterns pick them (a Callout\'s Tap to Flip, a Picture\'s Hold to Reveal).</div>';
+  var ib='<div class="note">Things the visitor does to a part. Elements and block layouts pick them (a Callout\'s Tap to Flip, a Picture\'s Hold to Reveal).</div>';
   D.blocks.inter.forEach(function(x){if(!matchQ(x.name))return;var o=x.o,bb='<div class="note">'+esc(x.h)+'</div>';
     if(x.id==="flip")bb+=row("Turn (ms)",slider("inter.dur",200,1500,10,o.dur),"",true);if(x.id==="hold")bb+=row("Hold (ms)",slider("inter.hold",300,3000,50,o.hold),"How long the press must last.",true);
     if(x.id==="compare")bb+=row("Start at (%)",slider("inter.start",0,100,1,o.start),"",true);if(x.id==="deck")bb+=row("Throw at (pt)",slider("inter.throwd",40,240,5,o.throwd),"How far a drag must go to throw a card.",true);
@@ -93,7 +93,7 @@ function edCardV3(){var h='';
   CATS.forEach(function(cat){var inner="";KINDS.filter(function(K){return K.c===cat&&matches(K.n,cat)}).forEach(function(K){var sts=D.blocks.styles[K.k]||[],d=defStyle(K.k);
     var cards='<div class="thumbs">'+sts.map(function(st){return'<button class="sc" type="button" data-pickstyle="'+st.id+'" aria-pressed="'+(ui.sel.style===st.id)+'">'+thumb(K.k,st)+'<span class="nm">'+(st.def?"<i>&#9733;</i>":"")+'<span>'+esc(st.name)+'</span><em>'+styleUses(st.id)+'</em></span></button>'}).join("")+'</div>';
     var st=styleById(ui.sel.style),sb="";
-    if(st&&kindOfStyle(st.id)===K.k){sb+=row("Name",kField('data-text="style" value="'+esc(st.name)+'"'),"The name rows and patterns pick.");
+    if(st&&kindOfStyle(st.id)===K.k){sb+=row("Name",kField('data-text="style" value="'+esc(st.name)+'"'),"The name rows and block layouts pick.");
       (OPTS[K.k]||[]).forEach(function(k){var dd=OPTDEF[k];if(k==="uses"){sb+=row(dd.l,sel("style.uses",D.blocks.effects.filter(function(f){return f.grp==="edge"||f.grp==="line"}).map(function(f){return[f.id,f.name+" ("+(f.grp==="edge"?"edge":"line")+")"]}),st.o.uses),dd.h,true);return}sb+=row(dd.l,seg("o."+k,dd.v,dd.vl,st.o[k]),dd.h,true)});
       sb+=row("Entrance",sel("style.enter",motionOpts("entrance",true),st.enter),"How it comes into view.",true);
       if(K.k==="carousel"&&st.o.layout==="one")sb+=row("Transition",sel("style.turn",motionOpts("transition",false).filter(function(x){return x[0]!=="none"}),st.turn||"t_slide"),"How one picture gives way to the next.",true);
@@ -103,20 +103,20 @@ function edCardV3(){var h='';
     if(inner)elb+=fo("eg:"+cat,cat,null,inner,3)});
   b+=fo("elements","Elements",["new","NEW"],elb,2);
   /* Patterns */
-  var pb='<div class="note">A pattern owns its rows\' styles; a marker only fills its content.</div>';
+  var pb='<div class="note">A block layout owns its rows\' styles; a marker only fills its content.</div>';
   D.blocks.patterns.forEach(function(p){if(!matches(p.name,p.cat))return;var u=patternUses(p.id),body=patThumb(p)+row("Name",kField('data-text="pattern" data-pid="'+p.id+'" value="'+esc(p.name)+'"'),"The name a marker picks.");
     body+='<table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:34%">Element</th><th>Style</th><th style="width:80px"></th></tr></thead><tbody>'+p.rows.map(function(r,i){var opts=(D.blocks.styles[r.kind]||[]).map(function(s){return[s.id,s.name+(s.def?" ★":"")]});if(r.style&&!styleById(r.style))opts.unshift([r.style,"(missing)"]);
       return'<tr><td class="uses">'+(i+1)+'</td><td><span class="kicon">'+KIND[r.kind].ab+'</span>'+KIND[r.kind].n+'</td><td>'+sel("prow."+p.id+"."+i,opts,r.style)+'</td><td><button class="del" type="button" data-pmove="'+p.id+'.'+i+'" data-dir="-1">^</button> <button class="del" type="button" data-pmove="'+p.id+'.'+i+'" data-dir="1">v</button> <button class="del" type="button" data-pdel="'+p.id+'.'+i+'">&#128465;</button></td></tr>'}).join("")+'</tbody></table>'+
-     '<div class="note">+ Add element</div><div class="btnrow">'+KINDS.map(function(K){return'<button class="ubtn sm" type="button" data-padd="'+p.id+'.'+K.k+'">'+K.n+'</button>'}).join("")+'</div><div class="btnrow"><button class="del" type="button" data-del="pattern" data-id="'+p.id+'" '+(u?"disabled":"")+'>Delete pattern</button></div>';
+     '<div class="note">+ Add element</div><div class="btnrow">'+KINDS.map(function(K){return'<button class="ubtn sm" type="button" data-padd="'+p.id+'.'+K.k+'">'+K.n+'</button>'}).join("")+'</div><div class="btnrow"><button class="del" type="button" data-del="pattern" data-id="'+p.id+'" '+(u?"disabled":"")+'>Delete block layout</button></div>';
     pb+=fo("pt:"+p.id,'<span class="kicon p">Pt</span>'+esc(p.name)+' <span class="sub">· '+p.cat+' · '+p.rows.length+' elements · used '+u+'</span>',null,body,9,ui.sel.layer==="pattern"&&ui.sel.pattern===p.id)});
-  pb+='<div class="btnrow"><button class="ubtn sm" type="button" data-add="pattern">+ Add pattern</button></div>';
-  b+=fo("patterns","Patterns",["new","NEW"],pb,2);
-  h+=fo("bc","Block Components",["new","NEW"],b,1);
+  pb+='<div class="btnrow"><button class="ubtn sm" type="button" data-add="pattern">+ Add block layout</button></div>';
+  b+=fo("patterns","Block layouts",["new","NEW"],pb,2);
+  h+=fo("bc","Block Components",["new","NEW"],b,2);
   /* Block Library */
-  var lb='<div class="note">A block earns its place with behaviour, data or an owner; arrangements of words and pictures are patterns, placed by the Inline block. '+esc(GONE)+'</div><div class="bgrid">';
+  var lb='<div class="note">A block earns its place with behaviour, data or an owner; arrangements of words and pictures are block layouts, placed by the Inline block. '+esc(GONE)+'</div><div class="bgrid">';
   LIB.forEach(function(r){if(!matchQ(r[1]))return;lb+='<button class="sc bcard" type="button" data-block="'+esc(r[1])+'" aria-pressed="'+(ui.sel.block===r[1])+'">'+libThumb(r[1])+'<span class="nm">'+esc(r[1])+(r[2]==="new"?' '+badge("new","NEW"):'')+'</span><span class="from">'+esc(r[0])+' · built from '+esc(r[4])+'</span></button>'});
   lb+='</div>';var cur=LIB.filter(function(r){return r[1]===ui.sel.block})[0];if(cur)lb+='<div class="tip"><b>'+esc(cur[1])+'</b> · '+esc(cur[3])+' Its own options (Block Library defaults) and its preview / page settings live here; a marker places it and fills its content.</div>';
-  h+=fo("library","Block Library",["ext","EXTENDED"],lb,1);
+  h+=fo("library","Block Library",["ext","EXTENDED"],lb,2);
   h+=jsonBox("config.json · card_settings.block_components",bcJson());return h;}
 function libThumb(name){var ans=firstAnswer("libThumb.answer",name);if(ans!==undefined)return ans;var k={"Header":["picture","st17"],"Inline":["callout","st28"],"Story":["picture","st16"],"Quick Facts":["swatches","st42"],"Timeline":["timeline","st41"],"Gallery":["carousel","st20"],"Before and After":["before_after","st35"],"Hotspot Image":["hotspot","st36"],"Video":["video","st21"],"3D Model":["model_3d","st37"],"360 Panorama":["panorama","st38"],"Audio Guide":["audio","st32"],"Wall Locator":["map","st40"],"Today Map":["map","st40"],"Compare Points":["picture_pair","st19"],"Related":["picture_pair","st19"],"Sources":["list","st14"],"Contents":["list","st15"],"Practical Info":["list","st14"]}[name]||["callout","st11"];
   return thumb(k[0],styleById(k[1]))}
@@ -130,7 +130,7 @@ function fieldsFor(kind,c,path){var f=FIELDS[kind]||[],h='<div class="fields">';
    else if(type==="img")h+=row(lab,'<div class="assets">'+ASSETS.map(function(a){return'<button type="button" data-asset="'+path+'|'+key+'|'+a+'" aria-pressed="'+(v===a)+'" style="background-image:url('+IMG[a]+')" aria-label="'+a+'"></button>'}).join("")+'</div>',"A picture from the wall's media folder.");
    else if(type==="imgs"){v=v||[];h+=row(lab,'<div class="assets">'+ASSETS.map(function(a){return'<button type="button" data-assets="'+path+'|'+key+'|'+a+'" aria-pressed="'+(v.indexOf(a)>=0)+'" style="background-image:url('+IMG[a]+')" aria-label="'+a+'"></button>'}).join("")+'</div>',"Tap to add or remove; the order is the tap order.")}});
   return h+'</div>';}
-/* ----- each row's demo (Blocks & Components, Motion & Effects): the item it edits on the demo screen (the foldout it sits in: the
+/* ----- each row's demo (Blocks, Motion and card effects): the item it edits on the demo screen (the foldout it sits in: the
    motion, the effect, the interaction, the element's style), brought into view and ringed; a motion plays once; an element's Entrance
    plays it in; Motion Family and Replay play the family's entrance ----- */
 function compRef(kind){var s=ui.sel;return kind==="motion"?"m:"+s.motion:kind==="fx"?"f:"+s.effect:kind==="inter"?"i:"+s.inter:kind==="family"?"m:"+D.blocks.family:"s:"+s.style}

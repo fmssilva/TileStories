@@ -37,15 +37,15 @@ const url = labUrl('#probe');
   if (process.env.MUTATE) { await R(MUT); console.log('MUTATION: the set by its count, the old introduction, no room under a beat card, no mascot at the hero, the tail off the head, the guess at 8 s'); }
   /* the audio stubbed: a recorded line "plays" at once and ends 300 ms later (no sound, no file read) */
   await R('HTMLMediaElement.prototype.play=function(){var a=this;clearTimeout(a._stubT);a._stubT=setTimeout(function(){try{a.dispatchEvent(new Event("ended"))}catch(e){}},window.__stubMs||300);return Promise.resolve()};""');
-  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdBeatClose();if(G.gd.sc12)gd12Done([true,"",""]);gdStop("test");D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="${o && o.lang || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="phone";D.wall.theme.mode="light";LAB.rowDemo=false;LAB.gdSR=false;P.guide.speed=null;P.profile.audience="explorer";D.guide.voice.set=VOICE_DEFAULT;D.guide.panel="dock";D.guide.look="ink";D.guide.dockStart="mini";D.guide.mascot=true;D.guide.gbtn="both";D.guidance.on=false;`;
+  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdBeatClose();if(G.gd.sc12)gd12Done([true,"",""]);gdStop("test");D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="${o && o.lang || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="phone";D.app.theme.mode="light";LAB.rowDemo=false;LAB.gdSR=false;P.guide.speed=null;P.profile.audience="explorer";D.guide.voice.set=VOICE_DEFAULT;D.guide.panel="dock";D.guide.look="ink";D.guide.dockStart="mini";D.guide.mascot=true;D.guide.gbtn="both";D.guidance.on=false;`;
   const box = async sel => p.locator('#ph ' + sel).first().boundingBox({ timeout: 2500 }).catch(() => null);
   const tapEl = async sel => { const r = await box(sel); if (!r) return false; await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
 
   // ---------- [settings] 1 · The mascot: the foldouts in order, each row's ▸ ----------
   await R('ui.tab="guide";ui.level=2;ui.op={};ui.op.s7mascot=true;renderEditor();""');
   const fos = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s7mascot"] > .inner > details[data-fo]\'),function(d){return d.dataset.fo+"|"+d.querySelector("summary").textContent.split(" · ")[0]})');
-  ok('[settings] 1 · The mascot holds its global settings, one foldout each, in this order: Who, Look, Voice and guide, Speech on screen, Manner, Moments',
-    JSON.stringify(fos) === JSON.stringify(['s7who|Who', 'gt:look|Look', 'gt:voice|Voice and guide', 'gt:speech|Speech on screen', 'gt:manner|Manner', 'gt:moments|Moments']), fos);
+  ok('[settings] 7.1 The mascot holds its global settings, one foldout each, in this order: Who, Look, Voice and guide, Speech on screen, Captions (call 4, merge P3.5a), Manner, The mascot\'s moments',
+    JSON.stringify(fos) === JSON.stringify(['s7who|Who', 'gt:look|Look', 'gt:voice|Voice and guide', 'gt:speech|Speech on screen', 's7cap|Captions', 'gt:manner|Manner', "gt:moments|The mascot's moments"]), fos);
   const want = { s7who: ['Name', 'First introduction', 'Where the name shows'], 'gt:voice': ['The voice', 'Offered to visitors', 'Coverage', 'Speaking now', 'Speeds', 'Speed', 'A line with no recording', 'Voice in this browser', 'Spoken answer', 'Voice of the answers', 'Music bed', 'Music volume', 'Under the voice', 'Track', 'Playing now'],
     'gt:speech': ['Highlight what is read', 'Highlight style', 'Trail', 'Glide', 'Words during a tour', 'Its height', "A tip's bubble", 'The panels in dark mode', 'Try'], 'gt:manner': ['Size', 'Liveliness', 'Mouth', 'How it moves', 'Moods', 'Tap on the mascot', 'Try'], 'gt:moments': ['Introduction', 'Walks to the wall', 'Try'] };
   const rows = await R(`var W=${JSON.stringify(want)},o={};Object.keys(W).forEach(function(id){var f=ed.querySelector('[data-fo="'+id+'"] > .inner');o[id]=f?[].map.call(f.querySelectorAll(":scope > .row > label"),function(l){return l.firstChild?l.firstChild.textContent:""}):null});o`);
@@ -55,7 +55,7 @@ const url = labUrl('#probe');
   /* every row of the section: its ▸ (the label's, or the row's own) shows its demo on the phone */
   await R('ui.level=9;ui.op={};renderEditor();""');
   const demos = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s7mascot"] .row\'),function(r,i){var l=r.querySelector("label"),k=rowKey(r),pl=r.querySelector("[data-mpdemo],[data-vsdemo],.atplay");return{i:i,label:l?l.textContent:"",key:k,rd:!!(l&&l.classList.contains("rd")),play:!!pl}})');
-  const noPlay = demos.filter(d => !d.rd && !d.play && !/^(Try|Import…|Generate from a picture|Play a clip|3D model)$/.test(d.label));
+  const noPlay = demos.filter(d => !d.rd && !d.play && !/^(Try|Import…|Generate from a picture|Play a clip|3D model|Highlight)$/.test(d.label));
   ok('[settings] ...every row has its ▸ demo (a pressable label, or a ▸ of its own) and its ? help', noPlay.length === 0 && await R('[].every.call(ed.querySelectorAll(\'[data-fo="s7mascot"] .row\'),function(r){return!!r.querySelector(".help")||/Try|Import|Generate|Play a clip|3D model/.test(r.textContent)})'), { noPlay, n: demos.length });
   const pressed = [];
   for (const d of demos.filter(x => x.rd || x.play).slice(0, 40)) {

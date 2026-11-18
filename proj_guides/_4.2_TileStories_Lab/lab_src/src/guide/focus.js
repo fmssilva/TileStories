@@ -84,7 +84,7 @@ function fcBar(el,p,q,box){var bar=ph.querySelector(".gtold:not(.out)");if(bar&&
   bar.style.left=Math.max(2,(r.left-p.left)/q-FC_BAR_GAP-FC_BAR_W).toFixed(1)+"px";bar.style.top=((t-p.top)/q).toFixed(1)+"px";bar.style.height=((b-t)/q).toFixed(1)+"px"}
 on("stopTour.before",function(){unzoomAll();var sp=ph.querySelector(".gspot");if(sp)sp.remove();ph.querySelectorAll(".gtold").forEach(function(b){b.remove()});ph.classList.remove("gspotting")});
 
-/* Editor: Guide tab gets Focus, after Captions; Specific Marker > Guide script gets each step's spots, drawn on its picture */
+/* Editor: Guide tab gets Focus, after Captions; Places › Guide script gets each step's spots, drawn on its picture */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var ca=d.querySelector('[data-fo="s7cap"]');if(!ca)return d.innerHTML;
   ca.insertAdjacentHTML("afterend",comp("s7focus","the left bar on what is told, the zoom to a spot in a picture, the mascot pointing, a scroll by the visitor",
     row("Focus",pseg("D.guide.cue",["bar","spotlight","ring","none"],["The left bar","Dim the rest","Soft ring","Off"]),"How the block being told is marked. The left bar: a slim bar in the card's accent fades in beside the block's left edge and breathes softly while it is told; nothing else changes, so the visitor keeps the sense of the page. Dim the rest: the rest of the card dims and a soft light rings the block (the spotlight). Soft ring: only the ring. Off: nothing marks it. One at a time; it follows the scroll and hides while the visitor takes over. Reduce Motion: the bar does not breathe.")+

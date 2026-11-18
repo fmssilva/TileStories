@@ -1,6 +1,6 @@
-/* Every text on the part that draws it: the parts' names (COMP), the Texts and Demo panels of each part, the owner bar, the Editor's sections 0 to 5 (Preview & Test, Card Controls). */
+/* Every text on the part that draws it: the parts' names (COMP), the Texts and Demo panels of each part, the owner bar, the Editor's sections 0 to 5 (Test, Card Controls). */
 /* ----- the Editor is organised by UI element: each element the phone shows has ONE component foldout (its options, its Aa words, its Demo content) ----- */
-var COMP={s5viewer:["Card Controls","Picture viewer"],s5player:["Card Controls","Video player"],s5chip:["Card Controls","Placed model chip"],s5hints:["Card Controls","Hints"],s5states:["Card Controls","Loading & states"],s8onb:["Audiences","Who’s exploring"],s8set:["Audiences","Audience in Settings"],s8look:["Audiences","Looks per audience"],s8lens:["Audiences","Lenses"],s7dock:["Guide","Guide panel"],s7cam:["Guide","Ask about the view"],s0card:["Preview & Test","Demo card"],s0tile:["Preview & Test","Demo card tile"],s0bar:["Preview & Test","Preview bar"],
+var COMP={s5viewer:["Card Controls","Picture viewer"],s5player:["Card Controls","Video player"],s5chip:["Card Controls","Placed model chip"],s5hints:["Card Controls","Hints"],s5states:["Card Controls","Loading & states"],s8onb:["Audiences","Who’s exploring"],s8set:["Audiences","Audience in Settings"],s8look:["Audiences","Looks per audience"],s8lens:["Audiences","Lenses"],s7dock:["Guide","Guide panel"],s7cam:["Guide","Ask about the view"],s0card:["Test","Demo card"],s0tile:["Test","Demo card tile"],s0bar:["Test","Preview bar"],
  s1a:["Card","Sheet"],s1peek:["Card","Next card peek"],s1mini:["Card","Mini player"],s1b:["Card","Look"],s1c:["Card","Sound"],s1m:["Card","Media"],
  s2cfg:["Sections","All sections"],s2start:["Sections","Section start"],s2div:["Sections","Divider"],s2tint:["Sections","Section tint"],s2next:["Sections","Next Up"],
  s5top:["Card Controls","Top Bar"],s5settings:["Card Controls","Settings panel"],s5bar:["Card Controls","Navigation Bar"],s5contents:["Card Controls","Contents sheet"],
@@ -10,8 +10,8 @@ var COMP={s5viewer:["Card Controls","Picture viewer"],s5player:["Card Controls",
  s7voice:["Guide","Music"],s7hero:["Guide","Start the guide"],s7block:["Guide","Guide block"],s7cap:["Guide","Captions"],s7coach:["Guide","Invite to try"],
  s7tour:["Guide","The tour › Guide panel › Tour controls"],s7resume:["Guide","Continue the tour"],s7mascot:["Guide","The mascot"],s7ask:["Guide","Ask the mascot › What the visitor sees"],
  s7agent:["Guide","Ask the mascot › What the visitor sees › the answers"],"g:10":["Global Scene","Select, Filter & Search"],"g:10s":["Global Scene","Search box"],"g:10f":["Global Scene","Filters button"],"g:11":["Global Scene","Onboarding hints"]};
-function ownerName(o){var p=o.split(":");if(p[0]==="el")return "Blocks & Components › Elements › "+(KIND[p[1]]?KIND[p[1]].n:p[1]);if(p[0]==="eg")return "Blocks & Components › Elements › "+p[1]+" (every one)";
-  if(p[0]==="pt"){var pt=patternById(p[1]);return "Blocks & Components › Patterns › "+(pt?pt.name:"(missing)")}if(p[0]==="bd")return "Blocks & Components › Blocks › "+p[1];
+function ownerName(o){var p=o.split(":");if(p[0]==="el")return "Blocks › Elements › "+(KIND[p[1]]?KIND[p[1]].n:p[1]);if(p[0]==="eg")return "Blocks › Elements › "+p[1]+" (every one)";
+  if(p[0]==="pt"){var pt=patternById(p[1]);return "Blocks › Block layouts › "+(pt?pt.name:"(missing)")}if(p[0]==="bd")return "Blocks › Blocks › "+p[1];
   if(o==="retired")return "(retired)";var c=COMP[o];return c?c[0]+" › "+c[1]:o}
 function ownerPath(o){if(guideOwns(o))return guidePath(o);var p=o.split(":");if(p[0]==="el")return["s3","s3e","eg:"+KIND[p[1]].c,o];if(p[0]==="eg")return["s3","s3e",o];if(p[0]==="pt")return["s3","s3p",o];
   if(p[0]==="bd")return["s3","s3b","bs:"+secOfKind(p[1]),o];if(o==="g:10s"||o==="g:10f")return["g:10",o];if(p[0]==="g")return[o];var c=o.match(/^s(\d)/);return c?["s"+c[1],o]:[o]}
@@ -27,7 +27,7 @@ function txPanel(o,only){var ks=only||TXO[o]||[];return pipe("txPanel.html",'<di
 function dmPanel(o){var p=o.split(":");
   if(p[0]==="el")return '<div class="ownpanel"><div class="sub2">Demo content</div>'+fieldsFor(p[1],LAB.demoC[p[1]]||{},"demo:"+p[1])+row("Reset",'<button class="ubtn sm" type="button" data-demoreset="'+p[1]+'">Back to the framework\'s demo</button>',"Demo content shows in the Editor\'s previews and on the demo card, never in the app. A marker\'s own content always wins.")+'</div>';
   if(p[0]==="bd"){var b=LAB.demoCard.filter(function(x){return x.kind===p[1]})[0];return '<div class="ownpanel">'+
-    row("On the demo card",b?'<button class="ubtn sm" type="button" data-democard="'+b.id+'">Show it &#8250;</button>':'<span class="uses">Not on the Lab\'s demo card</span>',"A block\'s demo is its block on the demo card (Preview & Test › Demo card), with its own content.")+'</div>'}
+    row("On the demo card",b?'<button class="ubtn sm" type="button" data-democard="'+b.id+'">Show it &#8250;</button>':'<span class="uses">Not on the Lab\'s demo card</span>',"A block\'s demo is its block on the demo card (Test › Demo card), with its own content.")+'</div>'}
   if(p[0]==="pt"){var pt=patternById(p[1]);return '<div class="ownpanel"><div class="btnrow"><span class="uses">Its elements\' demo content:</span> '+(pt?pt.rows.map(function(r){return'<button class="ubtn sm" type="button" data-goto="el:'+r.kind+'|dm">'+esc(KIND[r.kind].n)+' &#8250;</button>'}).join(""):"")+'</div></div>'}return ""}
 function ownbar(o){var ks=TXO[o]||[],dm=hasDemo(o);if(!ks.length&&!dm)return "";
   var miss=ks.filter(function(k){return missingOf(D.words.tx[k])>0}).length,ot=LAB.ownAll||ui.op["own:tx|"+o],od=LAB.ownAll||ui.op["own:dm|"+o];
@@ -40,21 +40,15 @@ function innerOf(d,id){return d.querySelector('[data-fo="'+cssq(id)+'"] > .inner
 function comp(id,sub,body,badge){return fo(id,esc(COMP[id][1])+' <span class="sub">· '+sub+'</span>',badge||null,body||' ',2)}
 var PLANNED=["ext","PLANNED"];
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  var s6=d.querySelector('[data-fo="s6"]');if(s6)s6.remove();
-  /* 0 · Preview & Test */
+  /* 0 · Test */
   var s0=innerOf(d,"s0");if(s0)s0.innerHTML=
     comp("s0card","every block once with its demo content, and a tile to the Block Components page",row("Demo card",'<button class="ubtn sm" type="button" data-democard="">Open it &#8250;</button>',"Filled once with the Ribeira Palace\'s content, independent since: a block removed from a real point stays here. The tests read it, never a real point.")+
-      row("Components page",'<button class="ubtn sm" type="button" data-democard="" data-then="demo">Open it &#8250;</button>',"Opened by the first tile of the demo card: every motion, interaction, effect, element and pattern, on real parts."))+
+      row("Components page",'<button class="ubtn sm" type="button" data-democard="" data-then="demo">Open it &#8250;</button>',"Opened by the first tile of the demo card: every motion, interaction, effect, element and block layout, on real parts."))+
     comp("s0tile","on a marker's card, it opens the demo card",row("Shown",pseg("LAB.test.on",["true","false"],["On","Off"]),"Scene and Play only.")+row("On marker",sel("test.poi",POIS,LAB.test.poi),"The marker whose card shows the tile.",true))+
     comp("s0bar","floating on the phone: theme, motion, language, focus, screen",row("Shown",pseg("LAB.previewBar",["true","false"],["Shown","Hidden"]),"Scene and Play only. Its Focus button makes the phone jump to the part being edited."));
-  /* 1 · Card: Media holds the media folders */
-  var s1=innerOf(d,"s1");if(s1)s1.insertAdjacentHTML("beforeend",comp("s1m","where the card's media files live",
-    row("Media folder",kField('value="LivingRoom/CardMedia" readonly'),"Where this wall's card pictures, sounds and models live.")+
-    row("Own stock media",kField('value="(none: the framework\'s)" readonly'),"Optional: this wall's own library of stock media. Every picture, sound or model field's Pick default… offers it first, then the framework's (azulejo pictures, a plain panel, a map plan, a chime, an ambient sound, a tiled 360 room).")));
-  var sh=innerOf(d,"s1a"),pk=takeRow(sh,"Peek next card","Shown"),snd=innerOf(d,"s1c"),ka=takeRow(snd,"Keep audio when closed","Shown");
+  var s1=innerOf(d,"s1"),sh=innerOf(d,"s1a"),pk=takeRow(sh,"Peek next card","Shown");
   var f1a=d.querySelector('[data-fo="s1a"]');if(f1a)f1a.insertAdjacentHTML("afterend",comp("s1peek","at Peek, the next point's card a swipe up brings",pk));
-  var f1c=d.querySelector('[data-fo="s1c"]');if(f1c)f1c.insertAdjacentHTML("afterend",comp("s1mini","keeps the audio playing on the wall after the card closes",ka));
-  [["s1a","how the card opens and where it stops"],["s1b","light or dark, the layout of the sections, the band under the hero"],["s1c","when the audio guide and a video meet"]].forEach(function(x){var sm=d.querySelector('[data-fo="'+x[0]+'"] > summary');if(sm)sm.innerHTML=sm.innerHTML.replace(/^(Sheet|Look|Sound)/,'$1 <span class="sub">· '+x[1]+'</span>')});
+  [["s1a","how the card opens and where it stops"],["s1b","the layout of the sections and the band under the hero"]].forEach(function(x){var sm=d.querySelector('[data-fo="'+x[0]+'"] > summary');if(sm)sm.innerHTML=sm.innerHTML.replace(/^(Sheet|Card layout and top band)/,'$1 <span class="sub">· '+x[1]+'</span>')});
   var lay=s1&&s1.querySelector('[data-fo="s1b"] > .inner');if(lay){var lr=lay.querySelectorAll(":scope > .row");lr.forEach(function(r){var lb=r.querySelector("label");if(lb&&lb.textContent==="Layout"){var hb=r.querySelector(".help");if(hb)hb.dataset.help="How the sections are laid out: one long scroll (default) or one section at a time. Pages adds the Section pager (Card Controls)."}})}
   /* 2 · Sections: each element of a section's look is its own component */
   var c2=innerOf(d,"s2cfg");if(c2){var st=takeRow(c2,"Start","Style"),dv=takeRow(c2,"Divider","Style"),co=takeRow(c2,"Colour"),it=takeRow(c2,"Intensity"),ti=takeRow(c2,"Tint depth (pt)");
@@ -68,7 +62,6 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     if(ji)ji.querySelectorAll(":scope > .row label").forEach(function(l){if(l.textContent==="Jump motion")l.textContent="A tap moves the card";if(l.textContent==="A jump opens the card to")l.textContent="After a tap, the card is at"});
     var navb=(nbi?nbi.innerHTML:"")+(ji?ji.innerHTML:"");
     s5.innerHTML=comp("s5top","the round buttons and the title at the card's top",tb?tb.innerHTML:"")+
-     comp("s5settings","opened by the Top Bar's settings button: language and light / dark","")+
      comp("s5bar","one item per section; a tap moves the card there",navb)+
      comp("s5contents","every section and block in one list, with filter chips, opened from the bar","",PLANNED)+
      comp("s5pager","the counter and chevrons at the top, with Layout = Pages","",PLANNED)+
@@ -103,7 +96,7 @@ var ROWHELP={"Tap outside closes":"A tap outside the card closes it.","Shown":"S
 function changedTexts(){var o={},z=JSON.parse(TX0);Object.keys(D.words.tx).forEach(function(k){if(JSON.stringify(D.words.tx[k])!==JSON.stringify(z[k]))o[k]=D.words.tx[k]});return o}
 /* ----- events ----- */
 function pathShow(path){if(path.indexOf("termpage:")===0){ui.termOpen=path.split(":")[1];show("term");return}var k=path.split("|")[0].slice(5),st=defStyle(k);show("demo",st?"s:"+st.id:null)}
-function goDemo(id){ui.tab="marker";if(id==="guide"){ui.op.m3=true;renderEditor();show("card");return}}
+function goDemo(id){ui.tab="places";if(id==="guide"){ui.op.m3=true;renderEditor();show("card");return}}
 function goOwner(spec,still){var q=spec.split("|"),o=q[0],pth=ownerPath(o);ui.tab=o.indexOf("g:")===0?"global":guideOwns(o)?"guide":"card";ui.q="";ui.cat="All";pth.forEach(function(id){ui.op[id]=true});if(q[1]==="dm")ui.op["own:dm|"+o]=true;renderEditor();
   /* a foldout taken apart (the Guide tab, round 14): its words' place, the path's end */
   var f=ed.querySelector('[data-fo="'+cssq(o)+'"]')||ed.querySelector('[data-fo="'+cssq(pth[pth.length-1])+'"]');if(f){if(!still)f.scrollIntoView({block:"start"});f.classList.add("cur")}if(q[1]==="dm"&&o.indexOf("el:")===0)pathShow("demo:"+o.slice(3))}

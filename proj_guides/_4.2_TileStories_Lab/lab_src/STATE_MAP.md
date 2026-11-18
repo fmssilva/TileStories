@@ -59,7 +59,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | (new, merge P3.2) | the UI components' options the author picks once for the app (a button's shape, the selected chip's style, the toasts' place...), each set by `componentDef` from its option's default | `D.app.components.<id>.<key>` | each component's options in Unity (`Runtime/UI/Components/<Name>View`; guess: one options asset, `config.json` app settings) | components/registry (the defaults), editor/app-tab (the rows) |
 | (new, merge P3.2) | the kit page's runtime: a chip toggled, the speed chip's value, the segmented's pick, the switches, the slider, the sheet's stop, the dialog and the toast open, the quiz's pick and result, the countdown | `ui.kit` | LAB (the kit page is the Lab's design-system view) | components/* |
 | `states` | Loading & states: the look of each state, the loader delay | `D.card.states` | config.json card_settings (CardConfigData.CardSettings) (guess) | card/states |
-| `motionLevel` | the wall's motion level (follow / calm / reduced; Calm: no loop the visitor did not start, the transitions stay): the theme's motion knob (App › Depth and motion), resolved with the visitor's pick by the motion service | `D.wall.theme.motion` | ThemeAsset knob `motion` (proposed; Calm = `CardContainerSettings.reduce_motion` today) picked in the wall's config.json (guess) | editor/app-tab |
+| `motionLevel` | the wall's motion level (follow / calm / reduced; Calm: no loop the visitor did not start, the transitions stay): the theme's motion knob (App › 1.2 › Depth and motion; a wall may override it, Places › 3.1 › Theme), resolved with the visitor's pick by the motion service | `D.app.theme.motion`, the wall's `D.wall.theme.motion` over it (`wallTheme()`) | ThemeAsset knob `motion` (proposed; Calm = `CardContainerSettings.reduce_motion` today) picked in the wall's config.json (guess) | editor/app-tab |
 | (new) | what Reduce Motion does to a transition: `reduced` "fade" (a 0.2 s dissolve, the default) / "cut" (instant); the theme's duration tokens follow it | `D.app.motion` (`{reduced}`) | a field of the motion knob's option, or the ThemeAsset's (guess) | services/motion (defaults), editor/app-tab (App › Depth and motion › Under Reduce Motion) |
 | `hints` | the card's cues group On (The card (cues)) | `D.card.hints` | config.json card_settings (CardConfigData.CardSettings) (guess) | card/hints |
 | `fb` | haptics and sounds: on, strength, volume, per event | `D.card.fb` | config.json card_settings (CardConfigData.CardSettings) (guess) | phone/feedback (Settings' Feedback writes P.vis.feedback only) |
@@ -98,9 +98,10 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `gdVisitor` | the guidance's memory of the visitor: this visit, every visit, what was used and seen, the prefs | `P.gdVisitor` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | guidance/editor, guidance/scenes, guidance/service |
 | `lang` | the visitor's language pick ("" = none: the wall's Opens in decides; services/language.js's `langNow()` resolves it, never stored) | `P.profile.lang` | -- (the visitor's profile on the phone, the app's, not per wall: PlayerPrefs through `DeviceStateStore.App`, a proposed change; guess) | core/profile (setProfile, profileForget), phone/settings (Settings › Language), editor/kit (the profile bar), guidance/present (Hello's chip), guidance/scenes, card/demo-card, editor/texts (a deleted language) |
 | `reduce` | Reduce Motion, as resolved: gone, computed by the motion service (`services/motion.js`: `reduceMotionFor` in `profileResolve`, read by `motionNow()` / `motionOf(kind)`: the visitor's Reduced, the phone's setting, or the wall's motion level Reduced for everyone), never stored; the app roots carry `ts-motion-<follow\|calm\|reduced>` | -- | the visitor's profile + the OS setting (guess); `ReduceMotionRule`, `MotionService` | -- |
-| `dark` | dark mode, as resolved: gone, computed by `themeMode()` (`profileResolve`: the visitor's `P.profile.mode` › the wall's `D.wall.theme.mode` › `D.theme.defaultMode`), never stored | -- | `ThemeModeRule.Shown` | -- |
+| `dark` | dark mode, as resolved: gone, computed by `themeMode()` (`profileResolve`: the visitor's `P.profile.mode` › the wall's Default Mode, `wallTheme().mode` › `D.theme.defaultMode`), never stored | -- | `ThemeModeRule.Shown` | -- |
 | (new) `theme` | the theme: Unity's ThemeAsset as data (`key`, `defaultMode`, `shared`, `modes`, `knobs`, `type`; proposed tokens and options flagged `proposed: true`, `awaiting: true` until the developer approves; `card`: CardTokens.uss's card-level metrics the Lab reads) | `D.theme` | `Theme.default.asset` (`ThemeAsset`; the additions for the ThemeAsset: THEME_MAP.md §1.2, App › Design system) and `CardTokens.uss` (`card`) | core/theme (the Editor's free colours: editor/app-tab, developer-only) |
-| (new) the wall's theme picks | the wall's Default Mode (light / follow / dark) and its option of each knob (look, accent, roundness, density, glass, motion) | `D.wall.theme` | config.json, the wall's theme picks (WallConfigData; guess) | editor/app-tab |
+| (new, merge P3.5a) the app's theme picks | the app's default (EDITOR_INDEX D23, App › 1.2 Design system › Theme and mode, Depth and motion): its Default Mode (light / follow / dark) and its option of each knob (look, accent, roundness, density, glass, motion), what every wall shows and a new wall starts with | `D.app.theme` | the app's config (guess) | core/theme (default), editor/app-tab |
+| (new) the wall's theme picks | the wall's declared override of the app's picks (Places › 3.1 The wall › Theme), one slot at a time, `{}` until the wall sets one; every reader asks `wallTheme()` (`core/theme.js`: the app's default with the wall's over it) | `D.wall.theme` | config.json, the wall's theme picks (WallConfigData; guess) | core/theme (empty), editor/app-tab (`wallThemeRows`) |
 | `guideCfg.pSkin` | the panels' look (Follows the theme / Light / Aurora / Dark): its light / dark choice gone, the mode decides | `D.guide.darkPanels` (aurora / dark: the panels in dark mode) | guide-config asset (GuideConfig) | guide/panel-look |
 | `introSeen` | the mascot's introduction was heard | `P.introSeen` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | editor/demo, guidance/editor, guidance/present, guidance/scenes, guide/autotour, guide/guide-scenes, guide/person, guide/tell-more, guide/tour-end |
 | `kqDone` | the knowledge checks answered (cleared by Forget) | `P.kqDone` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | phone/settings |
@@ -108,7 +109,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `view` | the screen now (card: the wall with the card sheet over it, story, gallery, kpage, viewer, term, explore, demo, democard) | `ui.view` | -- (runtime: the UI Toolkit screen stack's top) | screen/router (go, back; every module asks it) |
 | `stop` | the card sheet's stop now (closed, peek, half, full): the wall screen's base overlay | `ui.stop` | -- (runtime) | screen/router (go, sheetTo; every module asks it) |
 | `dockH` | the Guide Dock's height now | `ui.dockH` | -- (runtime) | agent/scenes, editor/demo, guidance/present, guidance/scenes, guide/autotour, guide/controls, guide/dock, guide/game-ask, guide/guide-scenes, guide/teleprompter, guide/tell-more, guide/tour-end, world/guide-button |
-| `tab` | the Editor's open tab | `ui.tab` | -- (runtime) | core/boot, core/state, editor/demo, editor/guide-tab, editor/selftest, editor/selftest-texts, editor/shell, editor/texts, editor/words-tab, guidance/editor |
+| `tab` | the Editor's open tab: one of `ED_TABS`' ids (`editor/tree.js`): `app`, `global`, `places` (was `marker`), `card`, `library`, `exp`, `guide`, `words` | `ui.tab` | -- (runtime) | core/boot, core/state, editor/demo, editor/guide-tab, editor/selftest, editor/selftest-texts, editor/shell, editor/texts, editor/words-tab, guidance/editor |
 | `step` | the page's flow step (1-5) | `ui.step` | -- (runtime) | core/state, editor/shell |
 | `sel` | the Editor's selection (layer, kind, style, block, row, step, term...) | `ui.sel` | -- (runtime) | audiences/audiences, card/blocks, card/gallery, card/sections, card/terms, core/boot, core/content, core/state, editor/card-tab, editor/marker-tab, editor/selftest, editor/shell, editor/texts, editor/words-tab, guidance/editor, guide/autotour, guide/tour |
 | `op` | the Editor's foldouts open or closed | `ui.op` | -- (runtime) | card/sections, core/boot, core/state, editor/accordion, editor/card-tab, editor/demo, editor/guide-tab, editor/selftest, editor/selftest-texts, editor/shell, editor/texts, editor/words-tab, guidance/editor |
@@ -191,6 +192,22 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `_stKey` | the option the self-test tries | `LAB._stKey` | Lab-only | editor/selftest |
 | `ownAll` | the words' self-test: every text owned | `LAB.ownAll` | Lab-only | editor/selftest-texts |
 
+## Editor homes that moved before their data (merge P3.5a, EDITOR_MIGRATION_MAP §6 Q7)
+
+The Editor's tree (`editor/tree.js`) places these rows on their index node now; their data keeps its path until its domain's round moves it.
+
+| Rows | Their node now | Data (unchanged) | Moves with |
+|---|---|---|---|
+| Feedback: haptics, strength, sounds, volume, the moments table (`s4h`) | App › 1.4 Sound and haptics | `D.card.fb` | P4 (the feedback events, `D.app.feedback`, guess) |
+| Sound: when another sound starts, when earbuds disconnect, with the screen locked (`s1c`) | App › 1.5 Policy | `D.card.cardCfg.audioOverlap`, `.earbuds`, `.lockScreen` | P4 (`D.app.policy`, proposed) |
+| Media: the media folder, the own stock media (`s1m`, read only) | Places › 3.1 The wall | (text) | P5.3 (the wall's Media) |
+| The wall's topics (`s8topics`) | Detail Card › 4.7 See it as | `D.wall.lenses` | -- (the path is the index's) |
+| Who's exploring (`s8onb`), Audience in Settings (`s8set`), the Settings panel's words (`s5settings`) | App › 1.3 Screens (Onboarding; Settings and You) | `D.app.onboarding`, `D.words.tx` | P4 (the App screens) |
+| Solemn point | Places › 3.3.1 Identity | `D.poi.solemn` | -- |
+| This point's picks, The block (the tour's end per place) | Places › 3.3.8 Guide script | `D.guide.tePicks.<poi>`, `D.guide.teBlock.<poi>` | P4 (the place's records, guess) |
+| Start the guide (its Shown), the Guide block | Detail Card › 4.3 Blocks › The guide on a card | `D.guide.heroButton`, `D.guide.block` | -- |
+| Captions | Guide › 7.1 The mascot | `D.guide.captions` | -- |
+
 ## Open guesses
 - **The guide's homes.** `D.guide` and `D.agent` (one new guide-config asset and its Ask part), `D.tour` (a tour asset per marker)
   and `D.guidance` (a GuidanceCatalog asset) are new Unity assets; their names are proposals for when the guide is carried into Unity.
@@ -202,5 +219,5 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 - **`D.tour.guideSteps`** is the open point's tour as the Guide script edits it; a playing tour swaps in a filtered copy (the
   audience, How does this work) and the saved place inserts its recap step into it. P2 separates the tour that plays (`ui`) from
   the script (`D`).
-- **`D.wall.theme`** (the wall's theme picks) is taken as a config.json field of the wall; the ThemeAsset keeps its own `defaultMode`
+- **`D.app.theme` / `D.wall.theme`** (the app's default theme picks, and the wall's declared override of them) are taken as the app's config and a config.json field of the wall; the ThemeAsset keeps its own `defaultMode`
   (ThemeModeRule's third layer).

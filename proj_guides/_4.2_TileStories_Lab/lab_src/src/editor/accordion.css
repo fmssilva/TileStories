@@ -25,3 +25,8 @@
 /* a row or a deeper foldout scrolled to by a link lands under the pinned headers */
 #ed.acc > details.fo > .inner > .row,#ed.acc > details.fo > .inner > :not(details){scroll-margin-top:calc(var(--acc1) + 4px)}
 #ed.acc > details.fo > .inner > details.fo .row,#ed.acc > details.fo > .inner > details.fo details.fo{scroll-margin-top:calc(var(--acc1) + var(--acc2) + 4px)}
+/* 0 · Editor tools: Open to level and Find share the accordion's bar; Find hides what does not match */
+.accbar{flex-wrap:wrap}
+.accbar input.u{flex:1 1 160px;min-width:120px;max-width:260px}
+.accbar .filters{display:inline-flex;flex-wrap:wrap;gap:4px}
+.edhide{display:none!important}

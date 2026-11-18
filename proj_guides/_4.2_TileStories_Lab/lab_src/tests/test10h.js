@@ -28,7 +28,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: the mode never leaves light, the wall\'s picks ignored, a module\'s own .dark rule');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";P.profile.mode="phone";P.profile.motion="phone";' +
-    'Object.assign(D.wall.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});applyTokens();pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
+    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});applyTokens();pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
   await R(reset); await W(500);
   const cls = el => R(`[].slice.call((${el}).classList).filter(function(c){return/^ts-/.test(c)}).join(" ")`);
   const look = () => R('var c=getComputedStyle(ph),s=getComputedStyle(scr);JSON.stringify({bg:s.backgroundColor==="rgba(0, 0, 0, 0)"?c.backgroundColor:s.backgroundColor,ink:c.color})').then(JSON.parse);
@@ -49,7 +49,7 @@ const url = labUrl('#probe');
   await tap('#pbar [data-pf="mode|dark"]'); const c2 = await cls('ph'); await tap('#pbar [data-pf="mode|phone"]'); const c3 = await cls('ph');
   ok('[mode] the profile bar\'s Mode (the visitor\'s mode, above the Editor): Dark, then Phone, the same one class', JSON.stringify(diff(c0, c2)) === JSON.stringify(d1) && c3 === c0, { c2, c3 });
   await R('P.profile.mode="phone";renderAll(true);""'); await W(300);
-  await tap('#ed [data-set="@D.wall.theme.mode"][data-v="dark"]');
+  await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');
   ok('[mode] App › Default mode = Dark (a real click): a visitor on Follow the phone sees dark; one Undo step', (await cls('ph')).indexOf('ts-mode-dark') >= 0 && (await R('undoPast.length')) === 1, await cls('ph'));
   await tap('#undo'); ok('[mode] ...Undo: light again', (await cls('ph')).indexOf('ts-mode-light') >= 0, await cls('ph'));
 
@@ -73,7 +73,7 @@ const url = labUrl('#probe');
   const titleFont = () => R('var t=scr.querySelector(".hero h2, .hero .w h2, .el-title, h2");t?getComputedStyle(t).fontFamily:""');
   const accentNow = () => R('getComputedStyle(ph).getPropertyValue("--ts-accent").trim()');
   const f0 = await titleFont();
-  await tap('#ed [data-set="@D.wall.theme.look"][data-v="playful"]');
+  await tap('#ed [data-set="@D.app.theme.look"][data-v="playful"]');
   const pl = { cls: await cls('ph'), font: await titleFont(), acc: await accentNow() };
   ok('[look] App › Look = Playful (a real click): the phone\'s look class and its picks (cobalt, round, solid)', /ts-look-playful/.test(pl.cls) && /ts-accent-cobalt/.test(pl.cls) && /ts-roundness-round/.test(pl.cls) && /ts-glass-solid/.test(pl.cls), pl.cls);
   ok('[look] ...its rounded titles (Fredoka) and the cobalt accent (#2638B8) on the phone', /Fredoka/.test(pl.font) && /Fraunces/.test(f0) && pl.acc === 'rgb(38, 56, 184)', [f0, pl.font, pl.acc]);
@@ -87,22 +87,22 @@ const url = labUrl('#probe');
   await R('sheetTo("full");renderPhone(false);""'); await W(300);
   const openRow = () => R('var s=blockAt("Story"),e=s&&scr.querySelector(s.sel.split("|")[0]+" .open");e?getComputedStyle(e).color:"none"');
   const a0 = await openRow();
-  await tap('#ed [data-set="@D.wall.theme.accent"][data-v="garden"]');
+  await tap('#ed [data-set="@D.app.theme.accent"][data-v="garden"]');
   const a1 = await openRow();
   ok('[accent] App › Accent = Garden (a swatch, a real click): the Story block\'s Open Row in Unity\'s garden (#174F33), heritage before', a0 === 'rgb(30, 58, 138)' && a1 === 'rgb(23, 79, 51)', [a0, a1]);
   await tap('#undo'); ok('[accent] ...Undo: heritage again', (await openRow()) === 'rgb(30, 58, 138)', await openRow());
 
   // ---------- [knobs] roundness, density, glass ----------
   const rad = () => R('var e=scr.querySelector(".fr");e?getComputedStyle(e).borderTopLeftRadius:"none"');
-  const r0 = await rad(); await tap('#ed [data-set="@D.wall.theme.roundness"][data-v="sharp"]'); const r1 = await rad();
+  const r0 = await rad(); await tap('#ed [data-set="@D.app.theme.roundness"][data-v="sharp"]'); const r1 = await rad();
   ok('[knobs] Roundness = Sharp: the card\'s pictures\' corners change', r0 !== r1 && r1 !== 'none' && /ts-roundness-sharp/.test(await cls('ph')), [r0, r1]);
   await R('goScreen("explore",{stop:"closed"});renderPhone(false);""'); await W(300);
   const gap = () => R('var e=scr.querySelector(".xp-list");e?getComputedStyle(e).rowGap:"none"');
-  const g0 = await gap(); await tap('#ed [data-set="@D.wall.theme.density"][data-v="compact"]'); await R('goScreen("explore",{stop:"closed"});renderPhone(false);""'); await W(300); const g1 = await gap();
+  const g0 = await gap(); await tap('#ed [data-set="@D.app.theme.density"][data-v="compact"]'); await R('goScreen("explore",{stop:"closed"});renderPhone(false);""'); await W(300); const g1 = await gap();
   ok('[knobs] Density = Compact: Explore\'s gaps one step down (--ts-space-3 12 px -> 8 px)', g0 === '12px' && g1 === '8px', [g0, g1]);
   await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300);
   const glass = () => R('var e=ph.querySelector(".xp-open");e?getComputedStyle(e).backgroundColor+" | "+getComputedStyle(e).backdropFilter:"none"');
-  const s0 = await glass(); await tap('#ed [data-set="@D.wall.theme.glass"][data-v="solid"]'); await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300); const s1 = await glass();
+  const s0 = await glass(); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300); const s1 = await glass();
   ok('[knobs] Glass = Solid: the wall\'s Explore button with no blur, its glass the look\'s own (0.78 under Premium: merge plan call 15 C10), the blurred glass before (0.78, blur 28 px)', /0\.78\)/.test(s0) && /blur\(28px\)/.test(s0) && /0\.78\)/.test(s1) && /blur\(0px\)/.test(s1), [s0, s1]);
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));

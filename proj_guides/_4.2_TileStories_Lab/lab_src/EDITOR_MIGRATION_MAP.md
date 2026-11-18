@@ -652,3 +652,28 @@ Every round of the table edits Editor rows in the files it rewrites. Only one bu
 - **Counts of readers, files and tests** are `grep` counts (comments included). The rename counts in §1.9 cover files, not words on screen.
 - **Not measured:** the 300 ms budget, and the claim that the whole Detail Card document is slow for other tabs (it rests on `card-tab.js:5-6`'s comment about the Guide tab).
 - **Guesses** (marked in the text): the Knowledge Check's "retry" key, 4.4 Ornaments as a new field, `D.card.sections[i].start` declaring theme and audience, the "Default emphasis" rename, the shape of `basedOn` per box (index §1.4 marks it a guess too), the test names (`test10?`).
+
+---
+
+## 8 · P3.5a as built: where it differs from this map, and why
+
+P3.5a is built (`editor/tree.js`, `editor/plan.js`, `tests/test10x`). These parts of §1 and §2 were built differently:
+
+| Map | Built | Why |
+|---|---|---|
+| §1.1 the preview bar's Shown (`s0bar`) and Show each row's demo move to 0 · Editor tools | They stay in 4.0 Test; Open to level, Find, the category chips and the accordion bar are 0 · Editor tools (the tab's top bar, on all eight tabs) | A row outside every node fails "every row on a node"; the scope bar (P3.5b) is the Editor tools' new home and takes them. |
+| §1.1 Find filters blocks only | Find filters every row and foldout of the tab drawn (`edFind`), blocks still by `matchQ` | Find sits over every tab now; filtering only the card's blocks there would mislead. |
+| §1.3 the Places tree: picking the wall shows 3.1, a POI 3.3 | Every node is drawn; the tree (a `kTree` on `m.poi`, in 3.3) picks the POI that 3.3's nodes edit; the wall is its first, unpickable line ("3.1 above") | One draw for the structure test and the self-test; one wall in the Lab. |
+| §1.3 the Header's Focus across / down, Loop clip, Model → 3.3.4 Media | They stay in 3.3.7 Card › Pages › Header; 3.3.4 is planned (P5.3) | They show only when Page of is Header: placed in 3.3.4 they would leave an empty node most of the time. P5.3 moves them with the media records. |
+| §1.3 the tour's end per point → 3.3.8 | This point's picks and The block move (by key); the point's own questions stay in 7.2 › The tour's end | The questions are a table with its own buttons, not rows: moving them needs `tour-end.js` split (P4, with the place's records). |
+| §1.4 Picture viewer › Counter, Video player › Captions → 5.2 | They stay in 4.6 | The Library would build the card's document for two rows (Q5); they move with P5.3's media looks. |
+| §1.4 Status → Condition (its name on screen) | Not renamed | The block's name is its key in `D.card.blockDefs`; P6.1 renames the blocks to Unity's keys and gives each a display name. |
+| §1.5 Start the app, Today is, the Lab's wall → 0 · the preview bar | They stay in 7.6 Test | They are filled by `edGuide.html` after placement; the preview bar is redrawn in P3.5b with the scope bar. |
+| §1.5 Things to try → 7.2 Ways in; In Settings → 1.3 | They stay in 7.4 | Drawn by `edGuide.html` once 7.4 is placed (the plan cannot place a row a joiner adds later). |
+| §1.5 / D28 First pages → 1.3 Onboarding, 7.4 a reference row | First pages stays in 7.4; 1.3 Onboarding has a reference row to it ("Edit in Guide › The mascot speaks up") | Its form is built by `guidance/editor.js` inside the guide's document: App would build the guide's document for it. P4 (Onboarding's screens) moves it. |
+| §1.6 Settings → 1.3 Settings and You, Who's exploring split | `ap:set`, Audience in Settings and the Settings panel's words in 1.3 Settings and You; Who's exploring whole in 1.3 Onboarding | Its rows (Where to ask, Try) are the page's; the choices are the audiences 1.1 defines. |
+| §1.8 5.2 Media looks: the media blocks' Look and media options | The Media and Interactive element looks only (`edCardDoc("library")`, one draw about 225 ms) | The blocks' rows sit in each block's foldout; moving them by key needs the whole card document (900 ms). They move with P6's blocks. |
+| §1.8 4.5 Templates with "Picked in" | The card starters, read only, each "Picked in: Places › 3.3.7 Card" | As mapped; the block pages' "Starts with" stays on each block (4.3). |
+| §1.1 the accordion on all eight tabs | On all eight; App, Places and Languages & Terms open their nodes at level 1 (`ED_TABS` `open`), as they did before | Those tabs were pages, not accordions: collapsed, every task there took one more click. |
+| §1.5 DC37: 7.5 Ask about the view shows What's in view's state with "Edit ›" | Ask about the view keeps its switch (the same value as 7.4's) and its link | Three tests pin the switch there; it becomes a reference row with P3.5b's rows (`tests/test10x` allows this one duplicate by name). |
+| §2.2 `ED_SOURCES` kept until the next `configChanged` | Built once per draw | A source depends on `ui` too (open foldouts, the selected block): a cache would draw stale parts. Every tab draws under 300 ms but Detail Card (about 900 ms, as before) and Guide. |

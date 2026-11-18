@@ -37,7 +37,7 @@ const url = labUrl('#probe');
   const MUT = 'teAskEnter=function(){teClose(false);ui.view="card";ui.stop="full";startTour();pauseTour();G.askOpen=true;ui.dockH="full";renderGuide()};tePlayed=function(){return false};teAnswered=function(){return false};teDist=function(){return 0};teOpenPaused=function(){};""';
   const load = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await W(400); if (process.env.MUTATE) await R(MUT); await R(require('./g15lib.js')); };
   if (process.env.MUTATE) console.log('MUTATION: Ask restarts the tour, the quiz never played, the answered rule off, no distances, the Stop bar\'s What next? does nothing');
-  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;D.guidance.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.wall.theme.mode="light";
+  const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;D.guidance.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";
     D.guide.voice.set="device";D.guide.look="ink";LAB.rowDemo=false;D.guide.music=false;P.guide.music=null;P.guide.speed=2;D.guide.voice.answers.spoken=false;G.gd.manual=true;D.guide.dockStart="mini";gdPrefs().games="off";
     window.__calls=[];sampleFn=function(pr){window.__calls.push(String(pr));return Promise.resolve({text:"A stub answer."})};D.guide.ask="ai";renderAll(true);""`;
   const DEF = await (async () => { await load(); await R(base); return R('JSON.stringify({teOn:D.guide.teOn,teWhere:D.guide.teWhere,teBlock:D.guide.teBlock,teStart:D.guide.teStart,teSec:D.guide.teSec,teOrder:D.guide.teOrder,teQsN:D.guide.teQsN,teQsSrc:D.guide.teQsSrc,teQs:D.guide.teQs,teNearN:D.guide.teNearN,teNearRule:D.guide.teNearRule,tePicks:D.guide.tePicks})'); })();
@@ -71,7 +71,7 @@ const url = labUrl('#probe');
   const warm = t => /\?$/.test(t) && !/^Now\b/.test(t) && t.split(/\s+/).length <= 20;
   const PANEL = [];
   for (const dark of [false, true]) {
-    await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";D.wall.theme.mode="${dark ? 'dark' : 'light'}";renderAll(true);""`);
+    await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";D.app.theme.mode="${dark ? 'dark' : 'light'}";renderAll(true);""`);
     await toEnd();
     const m = JSON.parse(await R(`(function(){var pn=ph.querySelector(".tepanel"),nb=document.getElementById("navbar"),b=ph.querySelector(".tebub"),P=ph.getBoundingClientRect(),q=P.height/ph.offsetHeight,R0=function(e){var r=e.getBoundingClientRect();return{t:(r.top-P.top)/q,b:(r.bottom-P.top)/q,l:(r.left-P.left)/q,r:(r.right-P.left)/q,w:r.width/q,h:r.height/q}};
       var pr=R0(pn),nr=nb&&getComputedStyle(nb).display!=="none"?R0(nb):null,tg=[];
@@ -92,7 +92,7 @@ const url = labUrl('#probe');
     }
   }
   const b1 = PANEL[0].bub, b2 = PANEL[1].bub;
-  await R('P.profile.mode="phone";D.wall.theme.mode="light";P.profile.lang="pt";renderAll(true);""'); await toEnd(); const bpt = await R('window.__bub||""');
+  await R('P.profile.mode="phone";D.app.theme.mode="light";P.profile.lang="pt";renderAll(true);""'); await toEnd(); const bpt = await R('window.__bub||""');
   await R('P.profile.lang="en";renderAll(true);""');
   ok('[asks] never the same line twice in a row (two ends here), and in Portuguese a line of the set', b1 !== b2 && isLine(b2, 'en') && isLine(bpt, 'pt') && warm(bpt), { b1, b2, bpt });
   tsec('panel');
@@ -172,13 +172,13 @@ const url = labUrl('#probe');
     await R('ui.dockH="peek";renderGuide();""'); await p.click('#ph .gdock [data-g="stop"]'); await until('!G.on&&!!ph.querySelector(".gtoast")', 3000); return R('JSON.stringify(G.resumeAt?{id:G.resumeAt.id}:{})').then(JSON.parse); };
   const SB = [];
   for (const dark of [false, true]) {
-    await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";D.wall.theme.mode="${dark ? 'dark' : 'light'}";renderAll(true);""`); const at = await stopAt();
+    await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";D.app.theme.mode="${dark ? 'dark' : 'light'}";renderAll(true);""`); const at = await stopAt();
     await until('!document.getAnimations().some(function(a){var t=a.effect&&a.effect.target;return a.playState==="running"&&!!t&&!!t.closest&&!!t.closest(".gtoast")})', 2000);
     const t = JSON.parse(await R('JSON.stringify([".gtcont",".gtagain",".gtnext"].map(function(s){var e=ph.querySelector(".gtoast "+s);if(!e)return null;var r=e.getBoundingClientRect(),q=ph.getBoundingClientRect().height/ph.offsetHeight,cx=r.left+r.width/2,cy=r.top+r.height/2,h=document.elementFromPoint(cx,cy);return{t:e.textContent.replace(/\\s+/g," "),h:r.height/q,w:r.width/q,hit:!!h&&(h===e||e.contains(h))}}))'));
     const low = await R('JSON.stringify(G15.text(".gtoast").filter(function(x){return x.cr<4.5}))');
     SB.push({ dark, at, t, low });
   }
-  await R('P.profile.mode="phone";D.wall.theme.mode="light";renderAll(true);""');
+  await R('P.profile.mode="phone";D.app.theme.mode="light";renderAll(true);""');
   ok('[stop bar] three choices, each 44 px tall and hit at its centre, its words 4.5:1, light and dark: "Continue the tour (step N of M)", "Start again", "What next?"',
     SB.every(s => s.t.every(x => x && x.h >= 43.5 && x.w >= 43.5 && x.hit) && /^Continue the tour \(step \d+ of \d+\)$/.test(s.t[0].t) && s.t[1].t === 'Start again' && s.t[2].t === 'What next?' && s.low === '[]'), SB);
   let at = await stopAt(); await p.click('#ph .gtoast .gtcont'); const c1 = await until(`G.on&&D.tour.guideSteps[G.i].id==="${at.id}"`, 4000); await R('stopTour();""');
@@ -199,10 +199,11 @@ const url = labUrl('#probe');
   const ED = [];
   const edCase = async (name, act, check) => { await R('if(G.on)stopTour();G.te.open=false;teDraw();""'); await act(); const g = await demoEnd(); const v = await panelNow(); const good = g && check(v); ED.push({ name, good, g, v: good ? undefined : v }); await reset(); await R('renderAll(true);""'); };
   const seg = (k, v) => () => p.click(`#ed [data-set="@D.guide.${k}"][data-v="${v}"]`);
-  const sel = (k, v) => () => p.selectOption(`#ed select[data-sel="@D.guide.${k}"]`, v);
+  // merge P3.5a: a place's own picks (This point's picks, The block) are Places › 3.3.8 Guide script's
+  const sel = (k, v) => async () => { const here = /^te(Picks|Block)\./.test(k); if (here) await R('ui.tab="places";ui.op={m3:true};renderEditor();""'); await p.selectOption(`#ed select[data-sel="@D.guide.${k}"]`, v); if (here) await R('ui.tab="guide";renderEditor();""'); };
   await edCase('What next? panel Off: Ask opens', seg('teOn', 'false'), v => v.ask && !v.panel);
   await edCase('Where the tour ends: The hero', sel('teWhere', 'hero'), v => v.sc === 'hero');
-  await edCase('Where the tour ends: A block I pick, then The block: the Gallery', async () => { await sel('teWhere', 'pick')(); await demoEnd(); await R('if(G.on)stopTour();G.te.open=false;teDraw();""'); await p.selectOption('#ed select[data-sel="@D.guide.teBlock.painting"]', 'b_gal'); }, v => v.sc === 'b:b_gal');
+  await edCase('Where the tour ends: A block I pick, then The block: the Gallery', async () => { await sel('teWhere', 'pick')(); await demoEnd(); await R('if(G.on)stopTour();G.te.open=false;teDraw();""'); await R('ui.tab="places";ui.op={m3:true};renderEditor();""'); await p.selectOption('#ed select[data-sel="@D.guide.teBlock.painting"]', 'b_gal'); await R('ui.tab="guide";renderEditor();""'); }, v => v.sc === 'b:b_gal');
   await edCase('Start as Minimal', seg('teStart', 'min'), v => v.pill && !v.panel);
   for (const s of ['qs', 'ask', 'near', 'act']) await edCase(`${s} Off`, seg('teSec.' + s, 'false'), v => v.panel && v.secs.indexOf({ qs: 'te-qs', ask: 'te-ask', near: 'te-near', act: 'te-acts' }[s]) < 0);
   await edCase('How many 2', seg('teQsN', '2'), v => v.qs === 2);
@@ -219,11 +220,12 @@ const url = labUrl('#probe');
   // the ▸ on each new row's label
   const keys = ['teOn', 'teWhere', 'teStart', 'teSec.qs', 'teSec.ask', 'teSec.near', 'teSec.act', 'teQsN', 'teQsSrc', 'teNearN', 'teNearRule', 'tePicks.painting.p1'], PL = [];
   await R('renderEditor();""');
-  for (const k of keys) { await R('if(G.on)stopTour();G.te.open=false;teDraw();document.body.dataset.rowdemo="";""'); const lb = await p.$(`#ed .row:has([data-set="@D.guide.${k}"],[data-sel="@D.guide.${k}"]) > label.rd`);
+  // merge P3.5a: This point's picks is Places › 3.3.8 Guide script's row; the others the Guide's
+  for (const k of keys) { await R('if(G.on)stopTour();G.te.open=false;teDraw();document.body.dataset.rowdemo="";' + (/^tePicks\./.test(k) ? 'ui.tab="places";ui.op={m3:true};renderEditor();' : 'if(ui.tab!=="guide"){ui.tab="guide";renderEditor()}') + '""'); const lb = await p.$(`#ed .row:has([data-set="@D.guide.${k}"],[data-sel="@D.guide.${k}"]) > label.rd`);
     if (!lb) { PL.push({ k, lb: false }); continue; } await lb.click(); const g = await demoEnd(); const want = JSON.stringify('D.guide.' + k + '|found|'); const rd = await until(`(function(){var d=document.body.dataset.rowdemo||"";return d.indexOf(${want})===0&&!/[|][.](gdock|gcap)$/.test(d)})()`, 3000); PL.push({ k, g, rd }); }
   ok('[editor] each new row changed by a real click changes what the visitor sees at the tour\'s end (its demo plays the end): ' + ED.map(x => x.name).join('; '), ED.every(x => x.good), { bad: ED.filter(x => !x.good) });
   ok('[editor] the ▸ on each new row\'s label plays the tour\'s end and rings the part it changes (' + keys.length + ' rows)', PL.every(x => x.g && x.rd), PL.filter(x => !(x.g && x.rd)));
-  const nodemo = await R('JSON.stringify(rowsWithoutDemo(["s7end"]))');
+  const nodemo = await R('ui.tab="guide";renderEditor();JSON.stringify(rowsWithoutDemo(["s7end"]))');
   ok('[editor] no row of The tour\'s end without its demo (NO DEMO), the foldout in Guide › 2 · The tour after Ways in', nodemo === '[]' && await R('var a=ed.querySelector(\'[data-fo="gt:ways"]\'),b=ed.querySelector(\'[data-fo="s7end"]\');!!a&&!!b&&!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!b.closest(\'[data-fo="gt1"]\')'), nodemo);
   await R('LAB.rowDemo=false;ui.tab="card";renderEditor();""'); tsec('editor');
 

@@ -16,6 +16,11 @@
 //   reduceClass - the old Reduce Motion class: a .reduce selector (a style, or a selector string in a module), a "reduce" class set or
 //              read (classList), or the @media (prefers-reduced-motion) bypass in a style. The resolved motion is the theme's class
 //              ts-motion-<follow|calm|reduced> and a module asks motionOf(kind): LANG_MOTION_MAP.md §3.2
+//   unplaced - a foldout no node of the Editor's tree places (editor/tree.js, EDITOR_MIGRATION_MAP §4.1): a literal id passed to fo() at
+//              depth 1 (the top of its tab's document) or to edPart(), that is neither a node's foldout nor a part of ED_PLAN (an id made
+//              at run time, "sec:"+id, is placed with its parent)
+//   sectionNumbers - a section number written in a module (a string that starts "3 · ", or a heading's "<span class="acct">2 · "):
+//              the engine (editor/plan.js) writes every node's number from the registry, no module writes one
 // and one rule: no module or style is named after a version (v3.js, v8b.css...), so the layers cannot come back.
 // structure_baseline.json holds the allowed counts: a count may only go down (all are 0).
 const fs = require('fs'), path = require('path');
@@ -79,6 +84,22 @@ const WIDGET = /<select\b|<textarea\b|<details\b|class="(row|seg|badge|prop)[\s"
   if (txt !== null && WIDGET.test(txt) && owner(n.start) !== 'src/editor/kit.js') widgets.push(owner(n.start) + ': ' + txt.slice(0, 60));
   for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
 })(ast);
+// the Editor's tree: every foldout at the top of a document, and every part drawn alone, placed on a node; no module writes a number
+const TREE = (() => { const src = fs.readFileSync(path.join(D, 'src/editor/tree.js'), 'utf8'); return new Function('LAB_ONLY', src + ';return {ED_TABS, ED_NODES, ED_PLAN, ED_ROOTS}')(['lab', 'LAB ONLY']) })();
+const PLACED = new Set(Object.values(TREE.ED_ROOTS)); TREE.ED_NODES.forEach(n => PLACED.add(n.fo || 'n:' + n.id));
+TREE.ED_TABS.forEach(t => (t.head || []).concat(t.tail || []).forEach(q => q.part && PLACED.add(q.part)));
+(function walk(parts) { (parts || []).forEach(q => { if (!q || typeof q !== 'object') return; ['fo', 'all', 'part'].forEach(k => { if (typeof q[k] === 'string') PLACED.add(q[k]) }); walk(q.parts); walk(q.add) }) })([].concat(...Object.values(TREE.ED_PLAN)));
+const unplaced = [], sectionNumbers = [], NUMBERED = /^\d{1,2}(\.\d+)* · |<span class="acct">\d{1,2}(\.\d+)* · /;
+(function walk(n) {
+  if (!n || typeof n.type !== 'string') return;
+  if (n.type === 'CallExpression' && n.callee.type === 'Identifier' && n.arguments[0] && n.arguments[0].type === 'Literal' && typeof n.arguments[0].value === 'string' && owner(n.start) !== 'src/editor/plan.js') {
+    const id = n.arguments[0].value, dep = n.arguments[4];
+    if ((n.callee.name === 'fo' && dep && dep.type === 'Literal' && dep.value === 1 || n.callee.name === 'edPart') && !PLACED.has(id)) unplaced.push(owner(n.start) + ': ' + id);
+  }
+  const txt = n.type === 'Literal' && typeof n.value === 'string' ? n.value : n.type === 'TemplateElement' ? n.value.cooked : null;
+  if (txt !== null && NUMBERED.test(txt) && owner(n.start) !== 'src/editor/plan.js') sectionNumbers.push(owner(n.start) + ': ' + txt.slice(0, 50));
+  for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
+})(ast);
 // the old Reduce Motion class and the media-rule bypass: in the styles, in a module's strings, and in a classList call
 const reduceClass = [], OLD_REDUCE = /(?<![\w-])\.reduce(?![\w-])/g;
 STYLES.forEach(f => { const css = fs.readFileSync(path.join(D, f), 'utf8'); (css.match(OLD_REDUCE) || []).forEach(() => reduceClass.push(f + ': .reduce'));
@@ -110,12 +131,14 @@ const now = {
   screenWrites: screenWrites.length,
   widgets: widgets.length,
   reduceClass: reduceClass.length,
+  unplaced: unplaced.length,
+  sectionNumbers: sectionNumbers.length,
 };
 if (process.argv.includes('--write-baseline')) { fs.writeFileSync(BASE, JSON.stringify(now, null, 1) + '\n'); console.log('baseline written', JSON.stringify(now)); process.exit(0) }
-const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, langRefs: 0, langCompares: 0, screenWrites: 0, widgets: 0, reduceClass: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
+const base = Object.assign({ wraps: 0, replaces: 0, redeclared: 0, defaults: 0, sRefs: 0, langRefs: 0, langCompares: 0, screenWrites: 0, widgets: 0, reduceClass: 0, unplaced: 0, sectionNumbers: 0 }, fs.existsSync(BASE) ? JSON.parse(fs.readFileSync(BASE, 'utf8')) : {});
 let bad = 0;
 console.log((versioned.length ? 'FAIL ' : 'ok   ') + 'named after a version: ' + (versioned.join(' ') || 'none')); if (versioned.length) bad++;
-const NAME = { sRefs: 'references to S.', langRefs: 'references to P.lang', langCompares: 'language compared to a literal', screenWrites: 'screen writes outside the router', widgets: 'Editor widgets outside the kit', reduceClass: 'the old .reduce class' };
+const NAME = { sRefs: 'references to S.', langRefs: 'references to P.lang', langCompares: 'language compared to a literal', screenWrites: 'screen writes outside the router', widgets: 'Editor widgets outside the kit', reduceClass: 'the old .reduce class', unplaced: 'foldouts the Editor tree does not place', sectionNumbers: 'section numbers written in a module' };
 for (const k in now) { const up = now[k] > base[k]; if (up) bad++; console.log((up ? 'FAIL ' : 'ok   ') + (NAME[k] || k).padEnd(11) + ' ' + now[k] + ' (allowed ' + base[k] + ')') }
 if (process.argv.includes('--list')) {
   list(f => f.def.length + f.wrap.length + f.replace.length > 1).forEach(n => console.log('  ' + n + ': def[' + fn[n].def + '] wrap[' + fn[n].wrap + '] replace[' + fn[n].replace + ']'));
@@ -126,6 +149,8 @@ if (process.argv.includes('--list')) {
   [...new Set(langRefs)].forEach(m => console.log('  P.lang referenced in ' + m + ' (' + langRefs.filter(x => x === m).length + ')'));
   langCompares.forEach(c => console.log('  a language compared to a literal: ' + c));
   reduceClass.forEach(c => console.log('  the old Reduce Motion class: ' + c));
+  unplaced.forEach(c => console.log('  not placed on a node: ' + c));
+  sectionNumbers.forEach(c => console.log('  a section number in a module: ' + c));
 }
 if (bad) console.log('The structure got worse: a wrapper, a re-assignment, a second declaration, a default set twice, a reference to the old root S or to P.lang, a language compared to a literal, a screen write outside the router, an Editor widget outside editor/kit.js or the old .reduce class was added, or a file is named after a version. See PROTOTYPE_STRUCTURE.md, "Rules", and STATE_MAP.md.');
 process.exit(bad ? 1 : 0);

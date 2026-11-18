@@ -1,13 +1,13 @@
 /* Tell me more (guidance round 17; the developer's plan, section 5, 2026-11-11): short or deep per step, at the visitor's own pace. A step
    can have a deep part: the words its rule left out (the tour made from a card: a text's further sentences beyond the cap, the facts beyond
    three, the pictures' own captions; guide/autotour.js makes them, never a fact twice with every deep part heard), or a written step's own
-   "more" words (Specific Marker › 3 · Guide script › Tell me more). While a step with a deep part plays, a chip above the guide panel says
+   "more" words (Places › Guide script › Tell me more). While a step with a deep part plays, a chip above the guide panel says
    Tell me more: a tap says the deep part after the step's line (at once when the line has ended), then the tour goes on; the panel's Next is
    Skip ahead. The pace, for the tour: 3 Tell me more in a row and the deep part follows each line by itself (the chip says More coming; a
    tap on it lets that step go short); 3 Skip ahead in a row and the tour is lighter again (no deep part first). Start deep for: no one,
    Tour lovers (the guide's length Deep: Audiences, or the visitor's own Settings) or everyone. Ask Azu's "tell me more" (typed or spoken)
    does what the chip does. The tour's length is the short version's minutes (the deep parts are the visitor's choice); the Editor's step
-   list shows both. Not the games' Short / Deep (Guide › 3 · Games on the tour): its own keys (D.guide.tm*).
+   list shows both. Not the games' Short / Deep (Guide › 7.3 Games on the tour): its own keys (D.guide.tm*).
    Unity: GuideTourBuilder's deep units per step (plain C#, the same fact keys, EditMode-tested on the same cards); a written step's More
    (a LocalizedString in the GuideScript asset); GuideTourPlayer.Pace (short / deep) kept for the tour; the chip a UI Toolkit Button above
    the guide panel (the panel's own USS); the phrase in the Ask path's intent match before the model */
@@ -86,9 +86,9 @@ function tmPlace(c){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeigh
 setInterval(function(){var c=ph.querySelector(".gtmore");if(c&&!noDraw)tmPlace(c)},250);
 ph.addEventListener("click",function(e){var b=e.target.closest("[data-tm]");if(!b)return;e.stopPropagation();tmMore("tap")},true);
 
-/* ----- the Editor: Guide › 2 · The tour › Tell me more; a written step's Tell me more words in Specific Marker › 3 · Guide script ----- */
+/* ----- the Editor: Guide › 7.2 The tour › Tell me more; a written step's Tell me more words in Places › Guide script ----- */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var at=d.querySelector('[data-fo="s7auto"]');if(!at)return d.innerHTML;
-  var body=row("Tell me more",pseg("D.guide.tmOn",["true","false"],["On","Off"]),"On: while a step with more to tell plays, the guide panel shows Tell me more (only there); a tap says the step's deep part after its line, then the tour goes on. The panel's Next is Skip ahead. A step's deep part: from the card, the words its rule left out (a text's further sentences beyond the cap, the facts beyond three, the pictures' own captions), never a fact the tour says elsewhere; in a written tour, its Tell me more words (Specific Marker › 3 · Guide script). Ask the mascot's “tell me more” (typed or spoken) does the same. Off: no chip, no deep parts, Next is Skip ahead all the same.")+
+  var body=row("Tell me more",pseg("D.guide.tmOn",["true","false"],["On","Off"]),"On: while a step with more to tell plays, the guide panel shows Tell me more (only there); a tap says the step's deep part after its line, then the tour goes on. The panel's Next is Skip ahead. A step's deep part: from the card, the words its rule left out (a text's further sentences beyond the cap, the facts beyond three, the pictures' own captions), never a fact the tour says elsewhere; in a written tour, its Tell me more words (Places › Guide script). Ask the mascot's “tell me more” (typed or spoken) does the same. Off: no chip, no deep parts, Next is Skip ahead all the same.")+
     row("Start deep for",psel("D.guide.tmStart",[["none","No one: each visitor finds their pace"],["lover","Tour lovers (the guide's length Deep)"],["all","Everyone"]]),"The pace a tour starts at. Deep: each step's deep part follows its line by itself (the chip says More coming; a tap on it keeps that step short). Tour lovers: a visitor whose guide's length is Deep (Audiences › Looks per audience, the Expert's by default, or their own Settings › The guide). The visitor's own pace then takes over: 3 Tell me more in a row make it deep, 3 Skip ahead in a row make it lighter again.",true)+
     '<div class="note fixed">Fixed rules: the chip only where a step has more to tell; the visitor\'s pace is kept for the tour (3 in a row either way); no fact twice, with every deep part heard (a deep part never tells a fact a later step says, nor one an earlier deep part said); the tour\'s length everywhere (the hero, the ✦ menu, the invitation, the teaser) is the short version\'s minutes, the step list shows both. Not the games\' Short / Deep (3 · Games on the tour): their rhythm, not the words.</div>'+
     '<div class="note">Unity: GuideTourBuilder adds each step\'s deep units (plain C#, the same fact keys); a written step\'s More is a LocalizedString in its GuideScript asset; GuideTourPlayer keeps the pace for the tour; the chip is a UI Toolkit Button above the guide panel.</div>';

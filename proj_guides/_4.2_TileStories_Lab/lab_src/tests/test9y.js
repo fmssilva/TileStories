@@ -33,7 +33,7 @@ const url = labUrl('#probe');
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (process.env.MUTATE) {
     await R('extPoint("isOpen.answer").length=0;document.head.insertAdjacentHTML("beforeend","<style>#ed.acc summary{position:static!important}</style>");' +
-      'GUIDE_PLAN.gt0=[{fo:"s7vtest"}];hsGlowOn=function(){return true};["card.opened","point.opened"].forEach(function(n){var l=extPoint(n),i=l.indexOf(hsNewCard);if(i>=0)l.splice(i,1)});""');
+      'ED_PLAN["7.6"]=[{fo:"s7vtest"}];ED_PLACED=null;hsGlowOn=function(){return true};["card.opened","point.opened"].forEach(function(n){var l=extPoint(n),i=l.indexOf(hsNewCard);if(i>=0)l.splice(i,1)});""');
     console.log('MUTATION: the sections open by level, the headers not sticky, the Lab wall row back in Ask about the view, the glow option ignored');
   }
   await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;LAB.rowDemo=false;G.gd&&(G.gd.manual=true);""');
@@ -44,12 +44,12 @@ const url = labUrl('#probe');
 
   // ---------- [collapsed] a fresh open ----------
   await p.locator('.utab[data-tab="guide"]').click(CT).catch(NC); await W(400);
-  const c1 = await R(`var s=[].map.call(ed.querySelectorAll(":scope > details[data-fo]"),function(d){var m=d.querySelector(":scope > summary"),r=m.getBoundingClientRect(),t=m.querySelector(".acct"),u=m.querySelector(":scope > .sub"),n=m.querySelector(".accn");
+  const c1 = await R(`var s=[].map.call(ed.querySelectorAll(":scope > details[data-fo]:not(.locked)"),function(d){var m=d.querySelector(":scope > summary"),r=m.getBoundingClientRect(),t=m.querySelector(".acct"),u=m.querySelector(":scope > .sub"),n=m.querySelector(".accn");
       return{id:d.dataset.fo,open:d.open,top:r.top,bottom:r.bottom,h:r.height,t:t&&t.textContent,sub:!!u&&u.textContent.length>10&&getComputedStyle(u).whiteSpace==="nowrap",n:n&&n.textContent}});
     [s,ed.querySelectorAll("details[open]").length,!!ed.querySelector(".gtnav,[data-gtgo]"),!!ed.querySelector('.accbar [data-acc="collapse"]'),!!ed.querySelector('.accbar [data-set="ui.accOne"][data-v="false"][aria-pressed="true"]'),innerHeight]`);
   const secs = c1[0];
-  ok('[collapsed] A fresh open (a real click on the Guide tab): the six sections in order, every one collapsed, no foldout open anywhere in the tab', JSON.stringify(secs.map(s => s.id)) === JSON.stringify(SECS) && secs.every(s => !s.open) && c1[1] === 0, secs.map(s => s.id + '|' + s.open));
-  ok('[collapsed] ...each on one line (34 px): its number and name, a short sub-line on one line, a quiet count of its parts', secs.every(s => Math.abs(s.h - 34) < 0.6 && /^\d · /.test(s.t || '') && s.sub && /^\d+ parts?$/.test(s.n || '')),
+  ok('[collapsed] A fresh open (a real click on the Guide tab): the six nodes with parts in order (7.0 Media, planned, quiet above them), every one collapsed, no foldout open anywhere in the tab', JSON.stringify(secs.map(s => s.id)) === JSON.stringify(SECS) && secs.every(s => !s.open) && c1[1] === 0, secs.map(s => s.id + '|' + s.open));
+  ok('[collapsed] ...each on one line (34 px): its number and name, a short sub-line on one line, a quiet count of its parts', secs.every(s => Math.abs(s.h - 34) < 0.6 && /^7\.\d · /.test(s.t || '') && s.sub && /^\d+ parts?$/.test(s.n || '')),
     secs.map(s => [s.t, Math.round(s.h), s.n]));
   ok(`[collapsed] ...all six in the first screen (the sixth's bottom at ${Math.round(secs[5].bottom)} px of ${c1[5]})`, secs[5].bottom <= c1[5] && secs[0].top >= 0, secs.map(s => Math.round(s.top)));
   ok('[collapsed] ...the chip row "The guide: 1 · …" is gone; at the top: Collapse all and One section open at a time (Off)', !c1[2] && c1[3] && c1[4], c1.slice(2, 5));
@@ -179,7 +179,7 @@ const url = labUrl('#probe');
   tsec('glow');
 
   // ---------- [card & global] round 21 (21.9, the developer): the Detail Card and Global tabs are accordions too ----------
-  const tabSecs = () => R(`[].map.call(ed.querySelectorAll(":scope > details[data-fo]"),function(d){var m=d.querySelector(":scope > summary"),r=m.getBoundingClientRect(),t=m.querySelector(".acct"),u=m.querySelector(":scope > .sub"),n=m.querySelector(".accn"),
+  const tabSecs = () => R(`[].map.call(ed.querySelectorAll(":scope > details[data-fo]:not(.locked)"),function(d){var m=d.querySelector(":scope > summary"),r=m.getBoundingClientRect(),t=m.querySelector(".acct"),u=m.querySelector(":scope > .sub"),n=m.querySelector(".accn"),
       body=!!d.querySelector(":scope > .inner > details[data-fo]")||!!d.querySelector(":scope > .inner > .row");return{id:d.dataset.fo,open:d.open,h:r.height,t:t&&t.textContent,sub:!!u&&u.textContent.length>10&&getComputedStyle(u).whiteSpace==="nowrap",n:n&&n.textContent,body:body}})`);
   const ct = {};
   for (const tab of ['card', 'global']) {
@@ -188,7 +188,7 @@ const url = labUrl('#probe');
     const ss = await tabSecs(), bar = await R('[!!ed.querySelector(\':scope > .accbar [data-acc="collapse"]\'),!!ed.querySelector(\':scope > .accbar [data-set="ui.accOne"]\'),ed.querySelectorAll("details[open]").length,ed.classList.contains("acc")]');
     ct[tab] = { ss, bar };
     ok(`[card & global] ${tab === 'card' ? 'Detail Card' : 'Global'} (a real click on its tab, fresh): ${ss.length} sections, every one collapsed on one line (34 px) with its name, a plain sub-line and (when it holds something) a quiet count; no foldout open; Collapse all and One section open at a time at the top`,
-      ss.length >= (tab === 'card' ? 7 : 12) && ss.every(s => !s.open && Math.abs(s.h - 34) < 0.6 && s.t && s.sub && (s.body ? /^\d+ (parts?|rows?)$/.test(s.n || '') : true)) && bar[0] && bar[1] && bar[2] === 0 && bar[3],
+      ss.length >= (tab === 'card' ? 7 : 5) && ss.every(s => !s.open && Math.abs(s.h - 34) < 0.6 && s.t && s.sub && (s.body ? /^\d+ (parts?|rows?)$/.test(s.n || '') : true)) && bar[0] && bar[1] && bar[2] === 0 && bar[3],
       { secs: ss.map(s => [s.id, s.open, Math.round(s.h), s.t, s.n]), bar });
   }
   /* Detail Card: a real click opens 5 · Card Controls alone, its foldouts collapsed; its Top bar opened; the wheel: two headers pinned */

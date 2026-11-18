@@ -75,7 +75,7 @@ const url = labUrl('#probe');
   // 8. the Editor
   // round 14: The tour's order is Narration, Captions, Focus, Invite to try, Guide panel, then Ways in (the Guide button inside it)
   ok('Editor: Guide panel in The tour after Captions and Invite to try, then Ways in, its rows and its words', await R('ui.tab="guide";renderEditor();var f=ed.querySelector(\'[data-fo="s7dock"]\'),A=function(a,b){return !!(a&&b&&(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING))};!!f&&f.closest(\'[data-fo="gt1"]\')&&A(ed.querySelector(\'[data-fo="s7cap"]\'),f)&&A(ed.querySelector(\'[data-fo="s7coach"]\'),f)&&f.nextElementSibling===ed.querySelector(\'[data-fo="gt:ways"]\')&&!!ed.querySelector(\'[data-fo="gt:ways"] [data-fo="s7gbtn"]\')&&["Panel","Starts at","The mascot\'s own words","Talk button","Sounds","Suggested questions"].every(function(t){return f.textContent.indexOf(t)>=0})&&(TXO.s7dock||[]).length===30'));  // round 11: 11 new words of the panel (dock_speed, dock_readall…); round 21: back and forward 10 s (dock_back10, dock_fwd10)
-  await R('ui.tab="marker";renderEditor()');
+  await R('ui.tab="places";renderEditor()');
   await p.locator('input[data-gask="0|en"]').fill('When was it built?'); await R('startTour();ui.dockH="peek";renderGuide()'); await p.waitForTimeout(200);
   ok('Specific Marker: a suggested question, typed, on its chip', await R('ph.querySelector(\'[data-chip="0"]\').textContent') === 'When was it built?');
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
