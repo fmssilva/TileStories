@@ -83,6 +83,16 @@ deciding case by case:
   world (position, LOD, displacement, regions): the LivingRoom POI sets -- the Lamp's 12+ POIs, the Painting, the Camera. Add a POI or
   a block only when a case needs one; never change an existing POI's identity fields (id, name, category, summary, keywords).
 
+### Two maps before every plan: the structure and the Editor index
+* **Every round reads both maps in full before planning,** and its plan is checked against them:
+  - **the structure:** where every file lives (`10-structure.md` for Unity; the Lab's `PROTOTYPE_STRUCTURE.md` and its folders);
+  - **the Editor index:** where every Editor row lives. `proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md` is the one
+    tree of the POI Editor (its tabs, nodes and owners) for the Lab and Unity alike; `_5.1_Editor_Tab.md` says how Unity draws it.
+* **The plan names, for each new or moved piece,** the folder it goes in and the index node its Editor rows sit on.
+* **When the work does not fit the index** (no node fits, a node's owner looks wrong, a clearer place exists), never invent a
+  place: write the proposed index change, with why, in the plan and in the final report. The Architect owns the index: it
+  decides each proposal and edits the index.
+
 ### Every guide is "version 0", never a log
 * **What this covers:** every guide -- `.clinerules/` (the structure map `10-structure.md` included), `proj_guides/__AI_*.md`,
   `proj_guides/skills/`, the domain guides (`proj_guides/_x.y_*.md`) and their prototype READMEs. They describe how to work, what
@@ -116,7 +126,8 @@ Never report a feature, fix, rendering, visual, or behavioral task as completed 
 
 ### PLAN MODE
 Prepare a reviewed, on-disk-verified plan before writing code.
-1. **Re-ground:** read the relevant `.clinerules/` (00/10/20/30/40/50/60) and the structure map (`10-structure.md`).
+1. **Re-ground:** read the relevant `.clinerules/` (00/10/20/30/40/50/60) and the two maps (§2 "Two maps before every plan":
+   the structure and the Editor index).
 2. **Deep audit + compile:** open the files that actually exist for this task; a prior
    "we built X / X doesn't exist" claim is unverified until seen on disk. Find gaps, typos,
    and misalignments with the rules. Confirm the project compiles BEFORE changing anything; if the

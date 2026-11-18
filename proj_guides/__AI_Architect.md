@@ -37,6 +37,11 @@ in the brief, not in a guide.
 - Read fully: `.clinerules/00-process.md`, `20-code-quality.md`, `30-ui-content.md`, `40-testing.md`, `60-finishing.md`, and the
   current domain guide (e.g. `proj_guides/_3.1_POI_Card_Blocks.md`: TODOs, status table, the sections the block touched »» IF YOU DON'T HAVE A DOMAIN GUIDE FILE, STOP AND ASK THE USER TO ADD IT).
 - Read `10-structure.md` and `_5.1_Editor_Tab.md` only where the block touched them.
+- **You own the Editor index** (`proj_guides/_4.2_TileStories_Lab/lab_src/EDITOR_INDEX.md`, the one tree of the POI Editor;
+  `00-process.md` "Two maps before every plan"). Every brief names the index nodes the round adds rows to. Every review checks
+  that the round's Editor rows sit on their nodes and decides each index change the Worker proposed: accept it (edit the index in
+  place and record the decision), change it, or reject it with why. Ask the developer only when a proposal changes the tree's
+  shape (a new tab or top-level node, a move between tabs).
 - Read `proj_guides/skills/_Skills_Index.md`; open a skill whenever the work in hand matches its trigger (a Lab: `Feature_Prototyping.md`).
 - In the FIRST session of a new domain, also read `proj_guides/__Architect_Handoff.md` (written at the last domain's close-out).
 
