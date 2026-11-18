@@ -1,7 +1,15 @@
-# The TileStories Editor index (version 2.2.2, D31 and D-S7 applied, 2026-11-18)
+# The TileStories Editor index (version 2.3, the Editor as an outline, 2026-11-18)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.3** (2026-11-18) applies call 23 (`../_4.2_Lab_Merge_Plan.md` §2, "The Editor reads in 2 seconds"):
+- **The Editor is an outline** (§0.1): each tab opens on its level-1 nodes, each level-2 part one collapsed line with a count.
+- **Every node of the final tree is drawn now**, planned ones dimmed with their round; inside a node, each part not built yet is a **TODO** line naming its round (§0.1). Nothing is grouped into one "Later" line.
+- **Places shows three lists** (§4.3): The wall · Zones · POIs. The list replaces the POI picker and holds the POI order (Move earlier / Move later). Experiences and the Library show their lists the same way.
+- **Each tab has a first line** (§0.2) that says what it owns and where its border is. The wall's facts are in Places › The wall, never in the marker system.
+- **Global Scene is renamed Marker Config** (the developer's pick). The Lab renames it in P3.5a2; Unity's tab keeps its name until Unity resumes (§5.8).
+- **The two maps** (§8): every round reads the structure and this index before it plans; the Worker proposes index changes, the Architect decides them and edits the index.
 
 **Version 2.2.2** (2026-11-18) applies the developer's answers to the two decisions v2.2.1 opened (§6.0; asked in §10.7):
 - **D31-A: 1.1 keeps only what defines a visit length** (Shown as, About minutes; the audience's start visit length stays an audience column). Each behaviour column becomes a visit-length own value on its own feature's field: POIs at rest → each level's **Shown at rest** (2.2); Story length → the Story block's **Story length** (4.3); the Deep-dive block → the **Deep dive row**'s Shown (4.6); Pointers at most → 1.3 Pointing's **How many** (the "smaller cap wins" rule, DC42, retires); Longest tour → 1.3 Explore's **Longest tour**. Q14's interim tie-break is removed. B's `shortTour` and `deepDive` follow (steps' Shown, 3.3.8; Tell me more, 7.2).
@@ -65,7 +73,7 @@ The eight tabs and their order were accepted on 2026-11-17 (D2 + D7, call 19). T
    4. Sound and haptics [D] · UI sounds, haptics, feedback events, the audio mix
    5. Policy [R] · what plays at once, device tier and comfort, the visitor gate (read only), the second reviewer, the pack tier budgets and the Wi-Fi rule (the packs: 5.5, D22)
    6. On every wall [I] · App-level Media here; App media (several walls only); cross-wall routes [V]. (Looks shared by several walls sit in each domain's "On every wall" group, D27.)
-2. **Global Scene** [D] · the wall's marker system: what every marker shares
+2. **Marker Config** [D] (was "Global Scene") · the wall's marker system: how every marker looks and behaves
    1. Categories (and their interest labels)
    2. Hierarchy Levels (layers, picks, each level's own declared values)
    3. **Labels and tags** (was "Labels, Text & Fonts"; the marker label looks and **the one family of tag looks**, D25)
@@ -73,7 +81,7 @@ The eight tabs and their order were accepted on 2026-11-17 (D2 + D7, call 19). T
    5. Orientation · LOD · Zoom · Displacement
    6. Select, Filter & Search (behaviour, and the finding parts with their Aa)
    7. Test (was "Test & validate")
-3. **Places** [I] · one place at a time: the wall, then its zones, then its POIs (and their order)
+3. **Places** [I] · three lists: **The wall**, **Zones**, **POIs** (the list holds their order)
    1. The wall · identity, Tracking, standing spots, budget, rights, Start from a kit, **Media**, On the wall, Everything on this wall [V], **Questions** (about several places, D19), **Theme** (the app's default, or this wall's declared override, slot by slot, D23)
    2. A zone · its shape, **Media**, On the wall
    3. A POI · 1 Identity, 2 Position and shape, 3 Marker look, **4 Media**, 5 On the wall, 6 Buttons on tap, 7 Card, 8 Guide script (with its Questions), **9 Audiences and times** [V] (a review view, D26 amended), 10 Lenses
@@ -89,6 +97,29 @@ The eight tabs and their order were accepted on 2026-11-17 (D2 + D7, call 19). T
    - read only: Lines that play media [V]
 8. **Languages & Terms** · the wall's languages and its shared words
    1. Languages [D] · 2. Terms [D] · 3. Texts check [V]
+
+### 0.1 · How the Editor draws this tree (the outline, call 23)
+
+The developer must see in 2 seconds what each tab holds and how it is organised.
+- **A tab opens as an outline.** Under its first line (§0.2), its level-1 nodes are open, and each level-2 part is one collapsed line: its name, a short sub (what it holds), and a count where it lists things ("12 POIs", "7 parts"). Nothing deeper opens by itself. The Editor remembers what the developer opened. Open to level and Find stay as tools.
+- **A list tab shows its list.** Places opens on three headings, **The wall**, **Zones** and **POIs**, each list's items collapsed; a POI opens on its own sections (3.3.1-3.3.10), collapsed. Experiences opens on Shared rules, Routes, Games and Moments; the Library on its sections, with All media as a list. The list's order is the data's order (Move earlier / Move later, §2.3); there is no separate picker.
+- **The final tree is drawn now.** Every node in §4 is in the Editor, in its place, whether built or not. A **planned node** (nothing built) is dimmed and marked with the round that builds it ("PLANNED · P5.3"); opened, it lists its parts as TODO lines. A **partly built node** shows its built parts, then one **TODO** line for each part of its "Owns" column not built yet, naming its round. Planned nodes are never grouped into one "Later" line.
+- **The parts and their TODO lines come from this index.** The Lab's `editor/tree.js` places every part on its node; a TODO line's text is the part's name in the node's "Owns" cell. When a round builds a part, its TODO line goes.
+
+### 0.2 · Each tab's first line
+
+Each tab opens with one line under its name: what it owns and, where it borders another tab, what it does not.
+
+| Tab | Its first line |
+|---|---|
+| 1 App | The app around every wall: profiles, the design system, the screens, sound and policy. A wall's own values are in Places › The wall. |
+| 2 Marker Config | How every marker on this wall looks and behaves. A POI only picks from here; the wall itself (tracking, media, theme) is in Places › The wall. |
+| 3 Places | The wall, its zones and its POIs, one list each, in order: each place's own content. Their looks come from Marker Config, Detail Card and the Library. |
+| 4 Detail Card | The design every card and page follows. A place's blocks and words are in Places › its POI › Card. |
+| 5 Library | All the wall's media in one view, the media looks, and the packs, credits and authoring rules. A file is edited in its home's Media. |
+| 6 Experiences | Routes, games and moments across places, in an order or with a goal. The places themselves are in Places. |
+| 7 Guide | The mascot and everything it says or does on its own. What it says about one place is in Places › that POI › Guide script. |
+| 8 Languages & Terms | The wall's languages and its shared words. Every other word is edited where it is used. |
 
 ---
 
@@ -111,7 +142,7 @@ The eight tabs and their order were accepted on 2026-11-17 (D2 + D7, call 19). T
 **Two questions give the home:**
 1. **How low?** List the users (places, above), then take the lowest owner that holds them all: block → POI → zone (by containment) → wall → app → framework. EFFECTS §1 says the same for uses: "a use picks a preset at the smallest scope that holds everything it touches" (`EFFECTS_ORGANISATION.md:17`).
 2. **Which domain?** At that level, take the tab of the system that draws it:
-   - markers, their labels, tags and symbols → Global Scene;
+   - markers, their labels, tags and symbols → Marker Config;
    - cards and pages, and the parts only cards use → Detail Card;
    - the screens around the wall, the UI parts several screens share, the theme → App;
    - the mascot, and the UI only the guide draws → Guide;
@@ -126,7 +157,7 @@ The eight tabs and their order were accepted on 2026-11-17 (D2 + D7, call 19). T
 
 This is how the developer's code analogy maps:
 - **Places and Experiences are the entities' pages.** Each POI has its identity, media, card, script and words.
-- **Global Scene, Detail Card, App › Design system and Guide are the domains' shared parts.** They are the components a POI's page uses.
+- **Marker Config, Detail Card, App › Design system and Guide are the domains' shared parts.** They are the components a POI's page uses.
 - **No tab is a type folder.** Version 0 had two (one Library › Looks list, and "translations → Languages & Terms"). Both stay removed.
 
 ### 1.2 · Checked against every kind of thing
@@ -137,7 +168,7 @@ This is how the developer's code analogy maps:
 | Media component, with its configuration (D9) | the places whose Media here show it | that place → its Media. A route's page-only media → Experiences › the route (EFFECTS §8.14). A wall effect with no file is a component too (EFFECTS §8.17). | Yes |
 | A part of a media item | — | configuration → the component's home; presentation → its media look (5.2); placement → the Media here; a link → its source Media here. See §2.2's table and its "why" test. | Yes (new, A2 F6, A4 B.2) |
 | Media look ("3D viewer · Kids") | every component of that kind on the wall | the wall, media domain → Library › Media looks | Yes, with E1 |
-| Marker look, label look, tag look | the levels, POIs and On-tap layouts that pick it | the wall, marker domain → Global Scene › Markers, › Labels and tags (one tag family, D25) | Yes, with E1 |
+| Marker look, label look, tag look | the levels, POIs and On-tap layouts that pick it | the wall, marker domain → Marker Config › Markers, › Labels and tags (one tag family, D25) | Yes, with E1 |
 | Card-part look (element look, block layout, card motion, interaction, card effect) | blocks on every card and page | the wall's card design → Detail Card | Yes, with E1 |
 | On-tap look (layout, button group) | the levels, the POIs, the app's default | App › Screens › On tap (a layout picks its tag look from 2.3, D25) | Yes, with E1 |
 | **Look asset** (a file a look draws with: font, UI icon, marker symbol, ring sprite, edge strip, imported motion file, UI sound) | the looks that use it | the look's domain, at the wall or higher: fonts and UI icons → 1.2; symbols and ring sprites → 2.4; strips and motion files → 4.4; UI sounds → 1.4; the mascot's models and pictures → 7.1 | Yes, with E1 (new, A3 step 8b, F12) |
@@ -167,7 +198,7 @@ This is how the developer's code analogy maps:
 | What a visit length changes in a feature (which levels show at rest, how much of a story the card shows, the Deep dive row, how many pointers, the longest tour Explore lists) | that feature | the feature's own field, as Quick's, Classic's or Deep's own value: 2.2, 4.3, 4.6, 1.3 (D31, 2026-11-18; never a column in 1.1) | Yes (v2.2.2) |
 | A look several walls share | the walls that pick it | the "On every wall" group of its domain's look list (D27) | Yes, E1 |
 | Cue, kind, gesture, action type, record schema | every use | code → help where it is chosen | Yes |
-| Marker defaults (per-category, per-level tables) | every marker of the wall | Global Scene | Yes |
+| Marker defaults (per-category, per-level tables) | every marker of the wall | Marker Config | Yes |
 | Route, game, moment | itself; it references places | Experiences › it | Yes |
 | Hunt target | one game | a zone (EFFECTS §8.1) → Places › the zone | E5 |
 | App policy, the visitor gate | every wall | App › Policy | E3 |
@@ -199,7 +230,7 @@ The developer's addition (2026-11-17): "For UI components we can also have tabs 
 | App › Design system | **[D]** (+ V9, a view) | tokens, look assets (fonts, UI icons), the shared UI components |
 | App › Screens | **[I] + [D]** | the app's screens (instances); On tap also defines its looks [D] |
 | App › On every wall | **[I]** | App-level Media here and App media |
-| Global Scene | **[D]** | the marker system: looks, tables, defaults, symbols |
+| Marker Config | **[D]** | the marker system: looks, tables, defaults, symbols |
 | Places | **[I]** | the wall, zones and POIs: picks, uses, cards, content, media, facts |
 | Detail Card | **[D]** | element looks, block kinds, block layouts, card motions and effects, card controls, templates |
 | Library › All media | **[V]** | every home's media |
@@ -398,6 +429,7 @@ D1 was accepted in call 19. Version 2 adds the rows the audits found. "Retired" 
 | moving a home to a higher owner | **Move up** ("Move to App" across walls) | changes `home` (guess) | **Never for list order.** W's ↑ (`W:24_tab_app.js:364-373`) becomes **Move earlier / Move later** (A2 F8) |
 | a home that no longer holds every user | **Outside its home** | computed | -- |
 | a place that shows or plays a thing | **User** | -- | routes, games, the Guide, audiences, views are **readers** (§1.1) |
+| the tab of the wall's marker system | **Marker Config** (call 23) | the Lab's tab id stays `global` (internal) | "Global Scene" (W's and Unity's name: Unity keeps it until Unity resumes); "Markers", "Marker Settings" ("Settings" is the visitor's screen), "Presets" (retired), "Styles" (too narrow) |
 | a property a definition lets an instance set | **Declared property**; "Overridden · Reset" | the kind's or look's option list | -- |
 | the value a setting has on every wall unless a wall overrides it; a new wall starts with it | **App default** ("This wall uses: the app's default (Premium)") | at the App node of its domain | "provisional" app picks (DC30); a wall's other value is a **declared override** (D23) |
 | a file | **Media file** | `D.media[]`, `media:<id>` | "Element" for a file (M:275) |
@@ -601,10 +633,10 @@ Anything with a position → Places (E5): a point the visitor sees as a marker �
 | Lowest common owner | Home |
 |---|---|
 | one POI, zone or the wall | Places › that place, in its foldout (3.1; 3.2; 3.3.1-3.3.10) |
-| the list of places and their order | the Places tree |
+| the list of places and their order | the Places lists (The wall · Zones · POIs) |
 | one route, game or moment | Experiences › it |
 | the mascot, or the guide's rules | Guide |
-| every marker of the wall (a system, a default, a table) | Global Scene |
+| every marker of the wall (a system, a default, a table) | Marker Config |
 | every card or page (chrome, sections, a block kind's defaults) | Detail Card |
 | the screens around the wall, the UI several screens share, what plays at once, every wall | App: the audiences' and visit lengths' definitions 1.1 (their values of other fields, a visit length's behaviours included, are own values on those fields, §1.4, D31); the theme, tokens and shared UI 1.2; screens 1.3; sounds and haptics 1.4; policy 1.5; media and Media here on every wall 1.6 |
 | the wall's media as a whole (what downloads when, how it is labelled and credited, how it is generated) | Library: packs 5.5 (their tier budgets stay in 1.5); labels, credits, partners 5.6; authoring 5.7 |
@@ -615,8 +647,8 @@ Tie-breaks for Q14:
   - **Must it be the same on every wall** (policy rules, the visitor gate, the screens and their parts)? → App only; no wall override. Exception, E3: a wall may be **quieter**. A policy number a wall lowers (its budget value, quiet hours) is that wall's override, in 3.1; 1.5 holds the rule and the app default.
   - **Otherwise:** the **app default** lives in App, in the node of its domain (the theme's in 1.2; the On-tap layout's in 1.3). A **wall's own value** is a **declared override**, shown on the wall's node with "Overridden · Reset" (Reset returns to the app default). It overrides **slot by slot** (§1.1): a wall that sets All keeps the app's Playful value unless it also sets Playful's. The wall's node is Places › the wall for a value about the wall as a whole (3.1 Theme), or the wall-level defaults of its domain tab for a value of that system (2.4's default picks for marker, label, tag and On-tap looks; 2.2 per level). The data stays per wall; the app default is what a new wall starts with.
   - A setting with no app default (a wall fact: tracking, rights, standing spots) → Places › the wall.
-  - Domains with no App node (Global Scene, Detail Card, the Library) have no app default: a new wall starts from the framework's defaults (E4) or a Wall Kit (E2).
-- **Which wall-wide node?** A value of the marker system → Global Scene. A value of every card → Detail Card. A fact about the wall itself (identity, tracking, budget value, rights, standing spots) → Places › the wall. The AR view's zoom (range, gestures), which the markers follow → 2.5; its on-screen zoom buttons → 1.3.
+  - Domains with no App node (Marker Config, Detail Card, the Library) have no app default: a new wall starts from the framework's defaults (E4) or a Wall Kit (E2).
+- **Which wall-wide node?** A value of the marker system → Marker Config. A value of every card → Detail Card. A fact about the wall itself (identity, tracking, budget value, rights, standing spots) → Places › the wall. The AR view's zoom (range, gestures), which the markers follow → 2.5; its on-screen zoom buttons → 1.3.
 - **A block kind's defaults:** how its media shows (Fit, Scale Mode, Keep model, captions on, which controls show) → 5.2; the block's own defaults (hero motion pick, words on picture, rows, Place in AR's distance and height) → 4.3 (DC19). A source choice (Gallery's "Pictures from", Audio Guide's "Chapters") is the component's configuration (Q11), not a kind default.
 - **Account-wide settings** (authoring's providers, caps and spend) → 5.7, stored once and shown on every wall (E6). They are not App policy.
 - **Sound:** what plays at once, audio overlap, earbuds, the locked screen → 1.5. The app-wide audio mix and ducking rule, UI sounds, haptics, feedback events → 1.4. The guide's music settings (bed, volume, under the voice) → 7.1. Which feedback event or sound a moment plays is a pick at that moment's node: a card event → 4.1; a marker tap → the On-tap layout (1.3); a hunt's find → 6.2; a screen's event → that screen (1.3). Sounds played on the wall → their Media here (A1 B11, A3 D7, A4 #71).
@@ -748,8 +780,8 @@ v1 listed three of these "outside the tabs". Version 2 lists all the audits foun
 | **The scope bar** (was "the profile bar", v2.2) | **the editing scope for every tab** and what the phone previews (§1.4 Profile values). **Five edit tabs**, each starting at **All** (the base, the default; the Editor always opens on All): **Theme** (was "Look": All · Premium · Playful; no Auto, D-S6), **Mode** (All · Light · Dark), **Language** (All · EN · PT · …), **Audience** (All · Explorer · Family · Expert), **Visit length** (was "Time": All · Quick · Classic · Deep; Expert: Deep, locked). **Counts** on each tab ("Playful 12", "Family 9", "PT 3 missing"), each opening its view (V9, V8, V11, V1). **Preview only**, set apart and lighter: Text (Phone · S · M · L · XL), Motion (the visitor's Reduce Motion: Phone · Reduced, "now: Calm, by the wall", the wall's motion level), the Screen reader stand-in. **The tint colour** of each option's values (Editor state). **View only** (D-S1). **The Editing line**: "Editing: All (every profile)" or "Editing: Playful · Family", **Back to All**, **Differences N** (V10); on a peer tab it also says once what that tab can change ("PT changes only words; other edits apply to every language"), in place of a per-field mark (D-S7). **The tint**: off All, the Editor's frame and the line take the first off-All value's colour. **The toast** under the bar (D-S2: Undo, Use for all) | the stored own values (→ each field at its home); what a field may vary by (→ code, the framework's declaration); the visitor's real choice (→ `P`, 1.3 Settings); playing a visitor's own resolution, Auto included (→ 1.1 Try as a visitor); the options' definitions (→ 1.1, 8.1) | the scope in `ui` (never saved with the wall), beside the `P` stand-in | a toolbar on the POI Editor window; the scope in `SessionState`; the tint a USS class (§5.8) | `B:editor/kit.js:96-123`; `B:editor/app-tab.js:39-52` (Free colours already save into the bar's scope); `W:34_profiles.js:122-127`; `research/PROFILE_CONTEXT_EDITING.md` §7.1 |
 | Profile differences (V10, new in v2.2) | [V] the whole wall's own values: every field with one, by option, with filters, ↺ and Use for all in bulk; opened from the Editing line's "Differences N" | the values (→ each field at its home); one option's list (→ V8, V9, V11) | computed | new | `research/PROFILE_CONTEXT_EDITING.md` §7.6 |
 | The preview bar | Follow my edits, Start the app, Later launch, Device, Camera, Lab wall (Ribeira / Belém), the clock "Today is", the phone and network stand-ins (device tier, battery saver, offline, slow network), its Shown switch; it **shows** the phone's language and Reduce Motion read only (v2.2.1) | a feature's own demo (→ its row); the phone's language and Reduce Motion (→ the scope bar's Language and Motion, which set them: one value each, v2.2) | `LAB.phone`, `LAB` | none | `B:phone/preview-bar.js:10-24`; `B:guidance/editor.js:963`; `B:screen/device.js:31`; `B:world/markers.js:21`; W device, Play, HUD, keys help, camera sliders (shell:12-21; `W:12_device.js:119-127`) |
-| The Scene view | the Phone or Scene switch; Wall, Style, Precision and Life modes; drawing tools; handles (a model's offset, Compare's corners, Wall Life anchors); overlays (show regions, anchor error); "✦ Add effect" | **every value it writes** (→ Places: shapes, anchors, corners, offsets; Global Scene: style previews) | `ui` | Unity's own Scene view: Move and rotate markers, the Verified lock (`U:SpecificMarker/…MarkerSceneEdit.cs:16-167`); Focus in Scene (`…SpecificMarker.cs:180-185`) | call 14; W shell:5-30; A4 #36 |
-| Editor navigation | the steps bar; the accordion bar (Collapse all, One open at a time); Open to level, Find, category chips; Show each row's demo; each tab's json box (read only: what that tab stores); the file:// notice | a row's own demo content (→ its foldout, Q2b); Editor words (→ the Editor's code) | `ui` | none | `B:page/page.html:7-11`; `B:editor/accordion.js:23-35`; `B:editor/card-tab.js:11-12`; `B:editor/demo.js:62` |
+| The Scene view | the Phone or Scene switch; Wall, Style, Precision and Life modes; drawing tools; handles (a model's offset, Compare's corners, Wall Life anchors); overlays (show regions, anchor error); "✦ Add effect" | **every value it writes** (→ Places: shapes, anchors, corners, offsets; Marker Config: style previews) | `ui` | Unity's own Scene view: Move and rotate markers, the Verified lock (`U:SpecificMarker/…MarkerSceneEdit.cs:16-167`); Focus in Scene (`…SpecificMarker.cs:180-185`) | call 14; W shell:5-30; A4 #36 |
+| Editor navigation | **the outline** (§0.1: how each tab opens, what it remembers, the planned nodes and TODO lines) and each tab's first line (§0.2); the steps bar; the accordion bar (Collapse all, One open at a time); Open to level, Find, category chips; Show each row's demo; each tab's json box (read only: what that tab stores); the file:// notice | a row's own demo content (→ its foldout, Q2b); Editor words (→ the Editor's code) | `ui` | none | `B:page/page.html:7-11`; `B:editor/accordion.js:23-35`; `B:editor/card-tab.js:11-12`; `B:editor/demo.js:62` |
 | Unity-only chrome (DEV) | streaming path, marker prefab, the rig's wall-mesh field (the mesh itself is 3.1's data); Load and Clear Rig; the Play / Build gate; the dev-feature build check; Reset Hidden Messages; the Dev, Fonts and Log menus; Regenerate USS, Regenerate Default Media, Rebuild Font Atlases; the `.vtt` importer; generators (project-wide machinery, Q1-Q2a; an import for one component sits on its row, Q2b) | what they import or build (captions → their component, 3.3.4; fonts → 1.2; the theme's USS → 1.2) | Editor-only | `U:POIEditorToolWindow.cs:148-235, 561-595`; `E:DevFeatureBuildCheck.cs`; `E:DevTools/*`; `E:Fonts/*`; `E:Theme/ThemeUssGenerator.cs` | A3 W2b-W9, T3, T7, T10-T13 |
 | The assistant's panel (later) | the panel where the Claude / MCP assistant works (LAB ONLY) | its jobs, providers and spend (→ 5.7 Authoring, D22); its outputs (→ Drafts at their home's Media) | -- | -- | A4 #68 |
 
@@ -764,9 +796,9 @@ v1 listed three of these "outside the tabs". Version 2 lists all the audits foun
 | 1.5 Policy | [R] | **what plays at once:** showcase moments at once, loops in view, audio overlap (switch or queue), when earbuds disconnect, with the screen locked, the Android earbud check (A1 B11, A3 D7-D8); device tier, battery saver, lower the phone, freeze the frame, the budget rules; the second reviewer (Off; On for institutions); hand tracking used; the visitor gate (read only); the pack tier budgets, "offer before the visit on Wi-Fi", Showcase streaming; social switches for shared moments and visitor content, and its moderation (later; visitor content is never Media). | a wall's budget value and other quieter overrides, such as quiet hours (→ 3.1, E3); a kind's cost (→ code); a wall's marker effects on or off (→ 2.4); the mix (→ 1.4); the packs and the pack meter (→ 5.5, D22); the label rules (→ 5.6) | `D.app.policy` (proposed; M:233) | `EffectDirector`, `EffectGateRule`; `CCD:351, 355` | M (M:921-945); A1 #73-74; A3 D7-D8; A4 #52, #75 |
 | 1.6 On every wall | [I] | App-level Media here (uses that play on every wall); **App media**, the home of media shared by several walls (with one wall, it stays in the wall's Media, §1.5); cross-wall routes, a read-only list [V] (F23). | wall-level media (→ 3.1); routes (→ 6.1); looks several walls share (→ the "On every wall" group of each domain's look list, D27) | `app.json` (M:398) | `EffectUse` at App scope | M (M:942-944) |
 
-### 4.2 · Global Scene [D]
+### 4.2 · Marker Config [D]
 
-The wall's marker system. A POI only picks (Places).
+The wall's marker system: how every marker looks and behaves (was "Global Scene"). A POI only picks (Places). **Not the wall itself:** the wall's identity, tracking, standing spots, budget, rights, kit, media, questions and theme are Places › The wall (3.1). Its first line says so (§0.2).
 
 | Node | Role | Owns | Never owns (→ owner) | Data | Unity | From |
 |---|---|---|---|---|---|---|
@@ -780,13 +812,13 @@ The wall's marker system. A POI only picks (Places).
 
 ### 4.3 · Places [I]
 
-A tree: the wall, then its zones (shapes with no card), then its POIs (each opens a card). Picking a node shows its foldouts.
-- **The tree** owns the list of places and **the POI order** (Unity's ↑ ↓, `U:SpecificMarker/…SpecificMarker.cs:195-209`; guess: the visitor sees it as the "N." numbering; A3 S3).
+Three lists, one heading each (§0.1): **The wall** (one item, 3.1), **Zones** (shapes with no card, 3.2) and **POIs** (each opens a card, 3.3). The tab opens with the three headings open and their items collapsed; a POI opens on its sections 3.3.1-3.3.10, collapsed. There is no separate picker.
+- **The lists** own the list of places and **the POI order**: the POIs list's order, changed with Move earlier / Move later on each row (Unity's ↑ ↓, `U:SpecificMarker/…SpecificMarker.cs:195-209`; guess: the visitor sees it as the "N." numbering; A3 S3).
 - Every Media here is edited here, on its target (EFFECTS §5.9). Every media item made for a place is edited in that place's **Media**.
 
 | Node | Role | Owns | Never owns (→ owner) | Data | Unity | From |
 |---|---|---|---|---|---|---|
-| 3.1 The wall | [I] | name and config; **Tracking:** Immersal map id, reference photo, planes and photo poses (EFFECTS §8.5), georeference, GPS unlock radius, QR code, fine-lock reference photos per panel (with light and review date; never shown to visitors, so not Media), the **measured alignment error**, field-test results (read only); **safe standing spots**; Budget (value + meter); **Rights and permissions** (artwork licence, scanning permission); **quieter overrides** of 1.5's numbers (quiet hours; E3, Q14); Sources: the wall's general bibliography (guess; each media item's sources are in its record, §2.2); **Start from a kit** (applies a Wall Kit, "Compare with the kit"); **Media** (home `media/_wall/`, incl. the wall's own stock); **On the wall** Media here; Everything on this wall (V4); **Questions** (D19): the bank of questions about several places (quiz, guess, hints), read by the tour's quiz, rallies and Knowledge Check blocks; **Theme** (D23): "This wall uses: the app's default (Premium)", and the wall's declared overrides of the theme's closed choices (theme, mode, accent, roundness, density, glass, depth, motion level), **slot by slot** (§1.1): each slot (All, Playful's, Family's) "Overridden · Reset" on its own, and a slot the wall has not set shows the app's ("Playful differs: Doodle (from App) ↺") | the budget rules (→ 1.5); the marker system (→ Global Scene); look assets (→ their domain); the Lab's simulated error (→ 2.7); the themes and the app default (→ 1.2); a question about one place (→ 3.3.8) | `D.wall` (`WCD:11-12`); `D.wall.theme` (`B:editor/app-tab.js:82-86`); `D.wall.questions` (proposed); M `walls[]` (M:237-255) | `WallConfigData`, `ImmersalWallTracker`; `media_resources_path`, `default_media_library_resources_path` (`CCD:24-28`) | M; W `W:21_tab_global.js:5-9`; B `s1m` (`B:editor/texts.js:51-53`); A4 #79-83 |
+| 3.1 The wall | [I] | name and config; **Tracking:** Immersal map id, reference photo, planes and photo poses (EFFECTS §8.5), georeference, GPS unlock radius, QR code, fine-lock reference photos per panel (with light and review date; never shown to visitors, so not Media), the **measured alignment error**, field-test results (read only); **safe standing spots**; Budget (value + meter); **Rights and permissions** (artwork licence, scanning permission); **quieter overrides** of 1.5's numbers (quiet hours; E3, Q14); Sources: the wall's general bibliography (guess; each media item's sources are in its record, §2.2); **Start from a kit** (applies a Wall Kit, "Compare with the kit"); **Media** (home `media/_wall/`, incl. the wall's own stock); **On the wall** Media here; Everything on this wall (V4); **Questions** (D19): the bank of questions about several places (quiz, guess, hints), read by the tour's quiz, rallies and Knowledge Check blocks; **Theme** (D23): "This wall uses: the app's default (Premium)", and the wall's declared overrides of the theme's closed choices (theme, mode, accent, roundness, density, glass, depth, motion level), **slot by slot** (§1.1): each slot (All, Playful's, Family's) "Overridden · Reset" on its own, and a slot the wall has not set shows the app's ("Playful differs: Doodle (from App) ↺") | the budget rules (→ 1.5); the marker system (→ Marker Config); look assets (→ their domain); the Lab's simulated error (→ 2.7); the themes and the app default (→ 1.2); a question about one place (→ 3.3.8) | `D.wall` (`WCD:11-12`); `D.wall.theme` (`B:editor/app-tab.js:82-86`); `D.wall.questions` (proposed); M `walls[]` (M:237-255) | `WallConfigData`, `ImmersalWallTracker`; `media_resources_path`, `default_media_library_resources_path` (`CCD:24-28`) | M; W `W:21_tab_global.js:5-9`; B `s1m` (`B:editor/texts.js:51-53`); A4 #79-83 |
 | 3.2 A zone | [I] | name, shape (area, line, point: a hunt target, a sound area, any shape or point with no card); **Media** (`media/zones/<zone>/`); **On the wall** | a card or a Guide script (zones have none: a line about a zone → 7.4) | `D.wall.zones[]` (proposed; M:256) | `WallZone` | M, new |
 | 3.3.1 POI · Identity | [I] | name and summary (**every language**, DC34); **what the place is:** category, level, keywords (and one-POI synonyms), **Readiness** (Ready / Coming soon), **Condition** (has one, level, %, unknown), **Solemn point** (A1 #45); **whether it takes part** in search, the minimap and pointers; reactions on or off (later, guess) | the tables (→ 2.1, 2.2, 2.4); its marker's look (→ 3.3.3) | `pois[]` (`WCD:540-608`) | Marker Style › Category, Hierarchy Level; Outline › status; Summary & Keywords (`…SpecificMarker.cs:347-624`) | W `W:23_tab_specific.js:16-27`; U |
 | 3.3.2 Position and shape | [I] | position, facing, the Verified lock, lat / lon (derived), region shapes, knots | the shape types (→ code); a shape's look pick (→ 3.3.3) | `poi.position`, `poi.world.shapes`, `editor_rotation_*` | Position (`U:SpecificMarker/…PositionTabs.cs:59-123`), `MarkerSceneEdit.cs` | W `W:23_tab_specific.js:20, 63-96`; U |
@@ -1348,7 +1380,7 @@ Builders read the maps, not only this index. **Cite this table in every brief.**
 
 | Area | Today | With version 2 |
 |---|---|---|
-| The window's tabs | Global Scene, Specific Marker, Detail Card | the eight tabs (D7); Specific Marker → **Places**, with the wall and zone nodes and a **Media** foldout per place |
+| The window's tabs | Global Scene, Specific Marker, Detail Card | the eight tabs (D7); Global Scene → **Marker Config** (call 23); Specific Marker → **Places**, with The wall · Zones · POIs lists and a **Media** foldout per place; each tab opens as the outline (§0.1) |
 | Global Scene | marker looks in `MarkerDesign.cs`, `Effects.cs` | nothing moves. The Category Symbols table is shown as 2.1; the level's "Aa" button is renamed "Label style"; the looks gain "Used by N · N overrides" and "based on vN" |
 | Fonts | a wall font library for the labels (`WCD:66`) and the theme's FontLibrary (`ThemeAsset.cs:115`) | one font library in 1.2; 2.3 picks from it |
 | Symbols | the wall's icon library in `Assets/Apps/<Wall>/MarkerAssets/` (`WCD:87`) | stays: it is 2.4's Symbols (a look asset home outside `media/`) |
@@ -1392,8 +1424,8 @@ Builders read the maps, not only this index. **Cite this table in every brief.**
 | D21 | Shared rules; the tile album | **A.** **Experiences › 0 · Shared rules**. The album's sets become a **Collection** game (6.2); its screen is **App › Screens › Album** (on per theme). |
 | D22 | What else the Library holds | **A.** Library **5.5 Packs**, **5.6 Labels, credits and partners**, **5.7 Authoring**. App › Policy keeps only the tier budgets and the Wi-Fi rule. |
 | D23 | A wall's theme | **A hybrid, changed by the developer** ("deciding the defaults of the app's general configs could stay in the App, not in Places"). (1) The theme's definitions **and the app default** (Premium / Playful, light / dark, depth, motion level, and the other closed choices) are edited in **App › Design system**. (2) **Places › the wall › Theme** only shows "This wall uses: the app's default (Premium)", plus a declared override when a wall needs another value ("Overridden · Reset"). (3) The data stays per wall (`D.wall.theme`); the app default is the value a new wall starts with. Q14 states the pattern for every setting: **the app default lives in App; a wall's own value is a declared override shown on the wall.** |
-| D24 | May a theme pick the markers' look? | **A. No.** Global Scene › Markers' default picks get one column per theme. **Amended in v2.2** (below). |
-| D25 | Where the Tag look lives | **A.** One tag family in Global Scene; 2.3 is renamed **"Labels and tags"**; On-tap layouts pick from it. |
+| D24 | May a theme pick the markers' look? | **A. No.** Marker Config › Markers' default picks get one column per theme. **Amended in v2.2** (below). |
+| D25 | Where the Tag look lives | **A.** One tag family in Marker Config; 2.3 is renamed **"Labels and tags"**; On-tap layouts pick from it. |
 | D26 | Words and stories by audience or visit length | **A.** A part may declare audience words (its Aa gets one column per audience). The POI's node 9 becomes **"Audiences and times"**, for a place's story by visit length (its **story length**). **Amended in v2.2** (below). |
 | D27 | Looks shared by several walls | **A.** An **"On every wall"** group inside each domain's look list. |
 | D28 | Who owns the first run | **A.** **App › Screens › Onboarding** owns the whole first-run flow. Guide › First pages becomes a reference row. |
@@ -1416,7 +1448,7 @@ Builders read the maps, not only this index. **Cite this table in every brief.**
 | D16 amended | Words in place, every language | On the bar's Language **All**: every language's box, side by side (unchanged). On a language: **that box only, with the source as a grey line** above it. The Texts check still edits the same value. |
 | D24 amended | The markers' per-theme defaults | The "one column per theme" is **the All view** of a field that varies by theme (and audience): Playful → Storybook is Playful's own value of 2.4's default pick. A theme still never picks another domain's look. |
 | D26 amended | Words and stories by audience or visit length | A word **varies by audience and visit length**, declared by its part or block kind, and is edited **with the bar**: no column per audience, no second home. The values live on the blocks and steps (3.3.7, 3.3.8) and at each part's Aa; **3.3.9 "Audiences and times" becomes the place's review view** (V12: what each audience and visit length reads and sees here, with bulk Check and Draft). |
-| D30 answered | Per-theme defaults outside Global Scene | **Yes, in every domain** (D-S5): each domain's default-look picks (2.4, 4.1, 4.4, 5.2, 1.3 On tap, 7.1) and its declared component options vary by theme (and audience). A look's own values never do. |
+| D30 answered | Per-theme defaults outside Marker Config | **Yes, in every domain** (D-S5): each domain's default-look picks (2.4, 4.1, 4.4, 5.2, 1.3 On tap, 7.1) and its declared component options vary by theme (and audience). A look's own values never do. |
 
 - **D31 and D-S7 (2026-11-18)**, answered by the developer after the v2.2.1 re-check. Applied in v2.2.2; the questions as asked are kept in §10.7, the re-route is §10.8.
 
@@ -1441,7 +1473,7 @@ These are clarifications, sharper boundaries, glossary and citation fixes, and n
 8. **Sound** (DC41): 1.5 what plays at once, overlap, earbuds, the locked screen; 1.4 UI sounds, haptics, feedback events (was "the moments table"), the mix and ducking; 4.1 the card's sound picks (A1 B11, A3 D7-D8, A5 F10-F11, A4 #71).
 9. **Detail Card's lines:** Card layout and Open one at a time → 4.1; sections, Bar Groups, families, block order, the section style → 4.2; jump motion, the Placed model chip, Expand Row → 4.6; light and moving card effects → 4.4; every media presentation value (captions on, counter, Fit, Scale Mode) → 5.2 (A3 D11-D26; A1 B5, B10).
 10. **Places:** Identity owns what the place is (category, level, Condition, Readiness, Solemn); 3.3.3 holds picks only; 3.1 gains Tracking (incl. the **measured** alignment error), standing spots, rights, Start from a kit; the tree owns the POI order. *Choice:* the measured alignment error goes to 3.1 (A2 F13), not 2.7 (A5): it is measured per wall on a device; 2.7 keeps the Lab's simulated error.
-11. **Global Scene:** a category row is a vocabulary, not a look; levels hold their own declared values; label looks in 2.3 (a point look names one; a level's Label style and a POI's pick override it, in that order); the region fill's nested media options in 2.4; Symbols in 2.4; how the marker itself reacts to a tap in 2.4, what appears around it in 1.3 (A3 G6, G24-G26; A2 F5, F10, C6).
+11. **Marker Config:** a category row is a vocabulary, not a look; levels hold their own declared values; label looks in 2.3 (a point look names one; a level's Label style and a POI's pick override it, in that order); the region fill's nested media options in 2.4; Symbols in 2.4; how the marker itself reacts to a tap in 2.4, what appears around it in 1.3 (A3 G6, G24-G26; A2 F5, F10, C6).
 12. **Coming soon** follows call 14: the badge and line on the wall 1.3, the card's soon state and page text 4.6. *Choice:* A4 #32 over A2 F9 ("all to 4.6"), because the badge and line show in the world view. The **coach mark** → 7.4 (A2 F27, A4 #28). **Zoom buttons** → 1.3 (A3 G36).
 13. **Wall Life** is split (kind, piece, look, use); the per-row Reduce motion is removed (call 18); DC23 and DC29 settled (A2 F24-F25, F35; A4 #12).
 14. **Wall Kits** live in 5.4 and are applied from 3.1 (E2 amended, F20); cross-wall routes are edited in 6.1 and listed in 1.6 (F23).
@@ -1468,10 +1500,10 @@ Found by the verification (§10). Neither changes the tab list. The answers are 
 - **B:** App › On every wall holds every shared vocabulary entry. One place to look, but it brings back a type bucket in App.
 - **C:** decide when the second wall arrives. Until then each list is per wall (true today).
 
-#### D30 · Per-theme defaults outside Global Scene
+#### D30 · Per-theme defaults outside Marker Config
 **Answered 2026-11-17 (D-S5 A, applied in v2.2):** every domain's default-look picks and declared component options vary by theme (and audience), set with the scope bar; a look's own values never vary by theme, and another value is another named look. The developer's wider model, the scope bar, came from this question (`research/PROFILE_CONTEXT_EDITING.md` v2; §1.4 Profile values, §4.0).
 
-**The feature:** D24 says a theme never picks another domain's looks; instead, Global Scene's default picks get one column per theme (Premium → Classic markers, Playful → Storybook). Other domains have the same need: Playful may want a doodle edge on cards (Detail Card), or a sketchier gallery look (Library › Media looks). The decision named only markers.
+**The feature:** D24 says a theme never picks another domain's looks; instead, Marker Config's default picks get one column per theme (Premium → Classic markers, Playful → Storybook). Other domains have the same need: Playful may want a doodle edge on cards (Detail Card), or a sketchier gallery look (Library › Media looks). The decision named only markers.
 **Question:** do other domains' defaults also get one column per theme?
 - **A (Recommended):** **yes, the same pattern everywhere:** each domain's default-look row (4.1 for the card, 4.4's default card effects, 5.2's default media looks, 1.3's default On-tap layout) gets one column per theme. **Why:** one rule for every domain, and the theme stays tokens only.
 - **B:** markers only. Elsewhere Playful must come from the theme's tokens (colours, shapes, the doodle icon set) alone.
@@ -1535,9 +1567,9 @@ Kept for the record: each explains the feature first, then the options. The answ
 
 #### D24 · May a theme choose the markers' look?
 **Answer (2026-11-17): A.**
-**The feature:** in W, choosing the Playful theme also dresses every marker in the "Storybook" point look (`W:32_design.js:306`). A theme sets the app's colours, type and shapes; marker looks belong to Global Scene.
+**The feature:** in W, choosing the Playful theme also dresses every marker in the "Storybook" point look (`W:32_design.js:306`). A theme sets the app's colours, type and shapes; marker looks belong to Marker Config.
 **Question:** may a theme pick a marker look?
-- **A (Recommended):** **no;** Global Scene › Markers' default picks get one column per theme (Premium → Classic, Playful → Storybook). **Why:** the marker system keeps its defaults in one table, and a theme stays tokens only.
+- **A (Recommended):** **no;** Marker Config › Markers' default picks get one column per theme (Premium → Classic, Playful → Storybook). **Why:** the marker system keeps its defaults in one table, and a theme stays tokens only.
 - **B:** yes, a theme may pick looks of other domains (W today). Simple, but the theme becomes a second home for marker defaults.
 - **C:** an audience picks it (App › Profiles), not the theme.
 
@@ -1545,8 +1577,8 @@ Kept for the record: each explains the feature first, then the options. The answ
 **Answer (2026-11-17): A.**
 **The feature:** a Tag is a small label or card anchored on the wall beside a marker. W shows it at two moments: at rest (a level's tag layer, planned) and when the marker is tapped (On tap's tag looks: label, chip, card, immersive, panel).
 **Question:** one family of tag looks, or two, and where?
-- **A (Recommended):** **one family in Global Scene › Labels, Text & Fonts** (renamed "Labels and tags"); levels use it at rest, and On-tap layouts pick a tag look from it. **Why:** one tag looks the same at rest and on tap; a tag is the marker's label grown bigger.
-- **B:** two families: tags at rest in Global Scene, tags on tap in App › On tap (v1's inventory).
+- **A (Recommended):** **one family in Marker Config › Labels, Text & Fonts** (renamed "Labels and tags"); levels use it at rest, and On-tap layouts pick a tag look from it. **Why:** one tag looks the same at rest and on tap; a tag is the marker's label grown bigger.
+- **B:** two families: tags at rest in Marker Config, tags on tap in App › On tap (v1's inventory).
 - **C:** one family in App › On tap; levels pick from it.
 
 #### D26 · Words and stories that change by audience or visit length
@@ -1590,7 +1622,8 @@ Kept for the record: each explains the feature first, then the options. The answ
 
 ## 8 · How to use this index (for agents and the developer)
 
-1. **Before you add an Editor row, find its home with §3** (Q0-Q14). Name its node in §4. If no node fits, or two fit, **update this index first**, then build.
+0. **Every round reads this index and the structure map before it plans** (`.clinerules/00-process.md`, "Two maps before every plan"). The plan names, for each new or moved piece, its folder and the node its Editor rows sit on.
+1. **Before you add an Editor row, find its home with §3** (Q0-Q14). Name its node in §4. If no node fits, two fit, or a clearer place exists, **write the proposed index change, with why, in the plan and the final report**, and never invent a place. **The Architect owns this index:** it decides each proposal (accept and edit the index, change it, or reject it with why) and asks the developer only when a proposal changes the tree's shape (a new tab or top-level node, a move between tabs).
 2. **Check §5.6 before following a planning document.** If it says an old home, follow the new one.
 3. **One home per thing.** A row never copies another node's data. Other tabs show a reference ("Edit in Places › the Paço ›") or a view (§1.6).
 4. **Definitions and instances.** An instance sets only declared properties (D17); anything else is "Save as a new look…".
@@ -1601,7 +1634,7 @@ Kept for the record: each explains the feature first, then the options. The answ
 8. **Editor words** (labels and help the author reads) are one language, app-agnostic, and never in Aa or the Texts check.
 9. **A design question becomes an option with a default,** placed by this tree (the framework rule).
 10. **When a decision of §6.2 is taken,** update this file: move it to §6.0, replace its PROPOSED marks and provisional homes, and cite it. Re-run §10's test items that touch it.
-11. Keep `PROTOTYPE_STRUCTURE.md` (code homes) and this file (Editor homes) in step.
+11. Keep `PROTOTYPE_STRUCTURE.md` (code homes) and this file (Editor homes) in step. The Lab's `editor/tree.js` draws this tree: a node added or moved here is added or moved there in the same round, with its TODO lines (§0.1).
 
 ---
 
@@ -1688,7 +1721,7 @@ Four items still need one fact before they route, as A5 warned: A5 21, 22 and 36
 | Exceptions and views agree with the tree | E3 ("a wall may be quieter") had no route; E7 left out audiences and visit lengths; Q14 said "every wall → App" with no App node named | Q14's tie-break states E3; E7 lists 1.1; Q14's App and Library rows name their nodes |
 | Tree at the top, per-tab tables, inventory agree | the decisions' nodes (D18-D28) were PROPOSED in all three | aligned; no PROPOSED or pending mark left |
 | Internal references | §8.1, §8.5, §8.11 and §8.14 pointed at this file's §8 (they mean EFFECTS §8); §5.2's "(§1.6)" for json boxes cited a rule §1.6 does not have | fixed (§9.1, last row) |
-| Tab order | App · Global Scene · Places · Detail Card · Library · Experiences · Guide · Languages & Terms in §0, §1.4 and §4 | correct |
+| Tab order | App · Marker Config · Places · Detail Card · Library · Experiences · Guide · Languages & Terms in §0, §1.4 and §4 | correct |
 
 ### 10.4 · What the fixes changed (all clarifications, sharper boundaries, tie-breaks, or rows inside existing nodes)
 
@@ -1901,7 +1934,7 @@ The after-score is this reader's own re-routing of the fixed text, not a third r
 |---|---|---|---|---|
 | 26 | A "Deep dive" row on the card, shown only on Deep | Q7: a part used only in cards → a control, 4.6 (the Deep dive row); the value for Deep: Q14 "a value for one … visit length" → the same field's Shown, with the bar on Deep | **4.6**, the Deep dive row's Shown (base Off, Deep's own value On) | **Yes.** 1.1 never owns it (→ 4.6); 3.3.7 owns the Shown of a place's blocks and rows, and 4.6 says the Deep dive row is not a block a place adds |
 | 27 | At most 2 pointers on Quick | Q7 one screen: Pointing is the Main AR screen's (1.3); Q14's D31 bullet names the same field | **1.3**, Pointing's How many, Quick's own value 2 | **Yes.** 1.1 never owns the cap (→ 1.3); DC42 is settled with one cap; no "smaller wins" rule is left |
-| 28 | Only the top levels' POIs at rest on Quick | Q8's first test: a level is a vocabulary row, not a look → Q14: every marker of the wall → Global Scene; Q14's D31 bullet → each level's Shown at rest | **2.2**, each lower level's Shown at rest, Quick's own value Off | **Yes.** 1.1 never owns it (→ 2.2); 2.5 never owns it (→ 2.2); 3.3.1's "takes part in" is a per-POI fact, not a visit length's |
+| 28 | Only the top levels' POIs at rest on Quick | Q8's first test: a level is a vocabulary row, not a look → Q14: every marker of the wall → Marker Config; Q14's D31 bullet → each level's Shown at rest | **2.2**, each lower level's Shown at rest, Quick's own value Off | **Yes.** 1.1 never owns it (→ 2.2); 2.5 never owns it (→ 2.2); 3.3.1's "takes part in" is a per-POI fact, not a visit length's |
 
 **Result: 3 of 3 land on exactly one node**, now by the rule rather than by an interim tie-break. Each is an own value of a visit length on its feature's field, so V11 lists it and the bar's "Quick N" count includes it.
 
