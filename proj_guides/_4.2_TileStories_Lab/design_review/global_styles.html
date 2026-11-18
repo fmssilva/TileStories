@@ -1,0 +1,291 @@
+<title>Global Styles Approvals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column; each proposal is a card with today → proposed samples in Premium light and dark, then its options. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--ref:#454B58;--ref-bg:#E4E7ED;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--ref:#C4C9D5;--ref-bg:#292C34;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--ref:#C4C9D5;--ref-bg:#292C34;--code:#292826;color-scheme:dark}
+/* the two app samples: Premium light and Premium dark, the theme's own values (core/theme.js) */
+.pl{--s-bg:#F4F0E8;--s-surf:#FFFFFF;--s-surf2:#F4F0E8;--s-ink:#14110D;--s-ink2:#3D362D;--s-acc:#1E3A8A;--s-line:#6F665A;--s-hair:#D9D2C6;--s-shadow:rgba(20,17,13,.20)}
+.pd{--s-bg:#100F0D;--s-surf:#26231F;--s-surf2:#302D28;--s-ink:#F6F1E8;--s-ink2:#D9D1C3;--s-acc:#F2B544;--s-line:#9A9181;--s-hair:#3C3A37;--s-shadow:rgba(0,0,0,.40)}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.calls{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 16px}
+.calls li{margin:8px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.4em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.r-ref{color:var(--ref);background:var(--ref-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.flag{color:var(--warn);font-weight:700}
+/* sample parts */
+.pic{width:64px;height:48px;background:linear-gradient(135deg,#2E5C9A 0 25%,#F4F0E8 25% 50%,#2E5C9A 50% 75%,#F4F0E8 75%);background-size:16px 16px;position:relative;overflow:hidden}
+.pic.dim::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.08)}
+.ans{border-radius:12px;padding:0 12px;min-height:40px;display:inline-flex;align-items:center;background:var(--s-surf);color:var(--s-ink);font-weight:600}
+.ans.h{border:1px solid var(--s-hair)}
+.ans.l{border:1px solid var(--s-line);min-height:48px}
+.ratio{font-size:12px;color:var(--s-ink2);width:100%}
+.tsz{display:inline-block;padding:2px 6px;border-radius:6px;background:var(--s-surf);color:var(--s-ink);font-variant-numeric:tabular-nums;font-size:12px}
+.tsz.bad{outline:1px dashed var(--s-line)}
+.sp{display:flex;flex-direction:column;gap:3px;width:100%}
+.sp span{display:block;height:8px;background:var(--s-acc);border-radius:2px}
+.sp em{font-style:normal;font-size:12px;color:var(--s-ink2)}
+.rb{width:44px;height:32px;border:2px solid var(--s-line);background:var(--s-surf);display:grid;place-items:center;font-size:11px;color:var(--s-ink2)}
+.sh{width:56px;height:36px;background:var(--s-surf);border-radius:8px;display:grid;place-items:center;font-size:11px;color:var(--s-ink2)}
+.tint{width:36px;height:36px;border-radius:6px;display:grid;place-items:center;font-size:11px;color:var(--s-ink)}
+.viewer{background:#0B0A09;border-radius:8px;padding:10px 12px;width:100%;line-height:1.35}
+.viewer .t1{color:#F1EEE8;font-weight:600}
+.viewer .t2{color:#BDB6AA;font-size:12px}
+.viewer .t2b{color:#F1EEE8;font-size:12px}
+.nest{background:var(--s-surf);padding:10px;border-radius:12px;width:100%}
+.nest .in{padding:8px 10px;border-radius:8px;font-size:12px}
+.nest .rim{background:var(--s-surf);border:1px solid var(--s-hair);box-shadow:0 4px 16px var(--s-shadow)}
+.nest .flat{background:var(--s-surf2)}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.mark{font-size:13px;font-weight:700}
+.q{font-size:12px;color:var(--s-ink2)}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+@media (max-width:420px){.pair{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<header>
+<p class="kicker">Merge P3.3b &middot; the blocks onto the global styles &middot; call 24</p>
+<h1>Global styles to approve</h1>
+<p class="lede">P3.3b moves the card's blocks and panels onto W's global styles (the App design system and Playful, built as the theme's tokens and the component registry). A read-only audit counted every design value the blocks still write themselves. Mapping them one to one would carry B's inconsistencies into the app. These twelve proposals adjust the global styles so the whole card reads as one system. None changes a value you approved in calls 9, 15, 17 or 22.</p>
+</header>
+
+<section class="summary" aria-label="Summary">
+<div class="stats">
+<div class="stat"><div class="sv">184</div><div class="sl">values the ratchet counts in P3.3b's files (100 colours, 44 sizes under 13 px, 35 durations, 5 curves)</div></div>
+<div class="stat"><div class="sv">415</div><div class="sl">other design values it does not count (88 sizes, 102 radii, 22 shadows, about 203 off-grid spaces)</div></div>
+<div class="stat"><div class="sv">12</div><div class="sl">proposals: 10 to approve, 2 to confirm</div></div>
+<div class="stat"><div class="sv">0</div><div class="sl">approved values changed</div></div>
+</div>
+<p style="margin:0 0 6px"><strong>How to answer:</strong> in the chat, by id.</p>
+<ul class="how">
+<li>"All as recommended" approves every recommended option (green).</li>
+<li>Or name the changes, for example "G5 Large" or "G2 Quiet".</li>
+<li>Each recommended option becomes the default; the other good options stay as Editor options where the card says so.</li>
+</ul>
+</section>
+
+<h2>Already settled by the Architect (no answer needed)</h2>
+<ul class="calls">
+<li><strong>The hero's own rules</strong> are moved in P3.3b, with the blocks (they were in neither round's list).</li>
+<li><strong>The block's own title and text</strong> (<code>.bprev .bt</code>, <code>h3</code>, <code>p</code>) are block content: P3.3b.</li>
+<li><strong>The demo cards</strong> ("Demo Components") are Lab pages, developer-only since P3.3a: marked Lab-only, outside the visitor's count.</li>
+<li><strong>The term popup's styles</strong> move from the Editor folder into the card's styles, so the ratchet can see them.</li>
+<li><strong>The ratchet's two false matches</strong> (<code>#fade</code>, and years like "1580s" read as durations) are fixed: 14 counts drop at no cost.</li>
+<li><strong>Tests that pin a block's old value</strong> are updated in P3.3b.</li>
+</ul>
+
+<h2>The proposals</h2>
+<div class="items">
+
+<article class="item" id="G1">
+<div class="ih"><span class="iid">G1</span><h3>One Media frame for every picture</h3><span class="rec r-ok">Recommended: (a)</span></div>
+<p class="prob">Block pictures are framed 20 different ways: five radii (6 to 14, plus a 999 px arch), four dark grounds, and no dim. The dark-mode dim you approved (<code>--ts-picture-dim</code>, call 17 F27) is read by nothing, so photos glare next to dimmed UI. The video poster fakes its own dim at 85 % opacity, in light mode too.</p>
+<div class="cmp">
+<figure><figcaption>Today</figcaption><div class="pair"><div class="smp pl"><span class="pic" style="border-radius:6px"></span><span class="pic" style="border-radius:14px"></span><span class="pic" style="border-radius:10px;opacity:.85"></span></div><div class="smp pd"><span class="pic" style="border-radius:6px"></span><span class="pic" style="border-radius:14px"></span><span class="pic" style="border-radius:10px;opacity:.85"></span></div></div></figure>
+<figure><figcaption>Proposed: one frame, the dim in dark</figcaption><div class="pair"><div class="smp pl"><span class="pic" style="border-radius:12px"></span><span class="pic" style="border-radius:12px"></span><span class="pic" style="border-radius:12px"></span></div><div class="smp pd"><span class="pic dim" style="border-radius:12px"></span><span class="pic dim" style="border-radius:12px"></span><span class="pic dim" style="border-radius:12px"></span></div></div></figure>
+</div>
+<ul class="opts">
+<li class="best"><b>(a)</b> A registry part <strong>Media frame</strong>: one radius, the letterbox ground, the dim overlay, and the arch, bleed and caption as options. Every picture uses it. Editor options: Dim Off / <u>Standard</u>; Shape <u>Rounded</u> / Arch; Bleed <u>Off</u> / On.</li>
+<li><b>(b)</b> Write the dim as a rule on each of the 20 picture classes.</li>
+</ul>
+<div class="meta"><div><strong>Unity:</strong> a rounded element with the picture and one tinted overlay child; the arch is a mask sprite.</div><div><strong>Approved values:</strong> uses F27 exactly. The poster's 85 % is B's own value and goes.</div></div>
+</article>
+
+<article class="item" id="G2">
+<div class="ih"><span class="iid">G2</span><h3>Control edges you can see, and 48 pt targets</h3><span class="rec r-ok">Recommended: (a)</span></div>
+<p class="prob">An answer or option button is outlined only by the hairline colour. On white that edge is about 1.5 to 1; the design system's rule is 3 to 1 for edges. W's own chip has the same faint edge. Ten block controls are also 36 to 44 pt tall, under the 48 pt target.</p>
+<div class="cmp">
+<figure><figcaption>Today: the hairline edge</figcaption><div class="pair"><div class="smp pl"><span class="ans h">Manuel I</span><span class="ans h">João V</span><span class="ratio">edge about 1.5 : 1</span></div><div class="smp pd"><span class="ans h">Manuel I</span><span class="ans h">João V</span><span class="ratio">edge about 1.4 : 1</span></div></div></figure>
+<figure><figcaption>Proposed: the control edge, 48 pt</figcaption><div class="pair"><div class="smp pl"><span class="ans l">Manuel I</span><span class="ans l">João V</span><span class="ratio">edge about 5.6 : 1</span></div><div class="smp pd"><span class="ans l">Manuel I</span><span class="ans l">João V</span><span class="ratio">edge about 4.9 : 1</span></div></div></figure>
+</div>
+<ul class="opts">
+<li class="best"><b>(a)</b> A new role <code>--ts-control-edge</code> (the existing line colour) for any control whose edge is its only outline: answers, options, choices, segmented, chips. The hairline stays for dividers and panel rims. Editor option "Control edges": <u>Clear</u> / Quiet (today's look).</li>
+<li><b>(b)</b> Keep Quiet everywhere and reword the rule: 3 to 1 only for icons and focus rings.</li>
+<li><b>(c)</b> No edge; make the unpicked fill one step darker so the shape reads by its fill.</li>
+</ul>
+<div class="meta"><div><strong>Targets:</strong> taken from the registry's parts (chip, choice, segmented, icon button already reach 48). No new token.</div><div><strong>Unity:</strong> one alias in <code>Theme.default.uss</code>; the choice and chip views use it as their border colour.</div><div><strong>Approved values:</strong> none changed. <span class="flag">This also changes W's chip in Clear.</span></div></div>
+</article>
+
+<article class="item" id="G3">
+<div class="ih"><span class="iid">G3</span><h3>A closed type scale: 27 sizes become the theme's sizes, plus three roles</h3><span class="rec r-ok">Recommended: (a) + (b)</span></div>
+<p class="prob">The blocks use 27 font sizes, 8 of them half-pixels, and 44 sizes under the 13 pt floor. The theme has 14 sizes and type roles that bundle size, weight and line height, but the blocks ignore them, so the Text size knob reaches only part of the card.</p>
+<div class="cmp">
+<figure><figcaption>Today: 27 sizes (dashed: under 13)</figcaption><div class="pair"><div class="smp pl"><span class="tsz bad">9.5</span><span class="tsz bad">10</span><span class="tsz bad">10.5</span><span class="tsz bad">11</span><span class="tsz bad">11.5</span><span class="tsz bad">12</span><span class="tsz">13.5</span><span class="tsz">14.5</span><span class="tsz">15.5</span><span class="tsz">16.5</span><span class="tsz">18.5</span><span class="tsz">21</span><span class="tsz">25</span><span class="tsz">30</span><span class="q">… and 13 more</span></div><div class="smp pd"><span class="tsz bad">9.5</span><span class="tsz bad">10</span><span class="tsz bad">11</span><span class="tsz bad">12</span><span class="tsz">13.5</span><span class="tsz">14.5</span><span class="tsz">16.5</span><span class="tsz">18.5</span><span class="tsz">21</span><span class="tsz">25</span><span class="q">…</span></div></div></figure>
+<figure><figcaption>Proposed: the theme's sizes and roles</figcaption><div class="pair"><div class="smp pl"><span class="tsz">13 eyebrow</span><span class="tsz">14 caption</span><span class="tsz">15 chip</span><span class="tsz">16 body</span><span class="tsz">17 open</span><span class="tsz">19 lede</span><span class="tsz">20 heading</span><span class="tsz">22 quote</span><span class="tsz">28 display</span><span class="tsz">34 stat (new)</span><span class="tsz">64 ornament (new)</span></div><div class="smp pd"><span class="tsz">13</span><span class="tsz">14</span><span class="tsz">15</span><span class="tsz">16</span><span class="tsz">17</span><span class="tsz">19</span><span class="tsz">20</span><span class="tsz">22</span><span class="tsz">28</span><span class="tsz">34</span><span class="tsz">64</span></div></div></figure>
+</div>
+<ul class="opts">
+<li class="best"><b>(a)</b> Snap each size to the nearest theme size and write the font through the type roles (a token pass, no redesign).</li>
+<li class="best"><b>(b)</b> Add what the blocks need and the table lacks: <strong>Stat</strong> 34 (Quick Facts numbers, the quiz score), <strong>Ornament</strong> 64 (the picture initial, the quote mark), and a role <strong>Label caps</strong> (13, bold, tracked) shared by B's eight small-caps labels.</li>
+<li><b>(c)</b> Keep the half-sizes. Not recommended: the Playful step rounds them again.</li>
+</ul>
+<div class="meta"><div><span class="flag">Layout pass needed:</span> raising 11-12 px labels to 13 widens seven dense widgets (the Status scale's five cells, the viewer's counter discs, the Hold ring's label, two chips). Each gets a wrap or a second line.</div><div><strong>Unity:</strong> three ThemeAsset lengths and USS classes; the text step is applied to the tokens in C#.</div><div><strong>Approved values:</strong> none changed (the 13 floor is call 15's).</div></div>
+</article>
+
+<article class="item" id="G4">
+<div class="ih"><span class="iid">G4</span><h3>Spacing on the 4 pt grid, and a card gutter the Density knob reaches</h3><span class="rec r-ok">Recommended: (a), gutter 20</span></div>
+<p class="prob">About 203 spaces are off the grid (6, 10, 14, 22 px). The blocks write pixels, so the Compact density (Expert's default) does not reach them: an Expert sees the same block padding as an Explorer.</p>
+<div class="cmp">
+<figure><figcaption>Today: B's 6-point rhythm</figcaption><div class="pair"><div class="smp pl"><div class="sp"><span style="width:6px"></span><span style="width:10px"></span><span style="width:14px"></span><span style="width:22px"></span><em>6 · 10 · 14 · 22 · gutter 20</em></div></div><div class="smp pd"><div class="sp"><span style="width:6px"></span><span style="width:10px"></span><span style="width:14px"></span><span style="width:22px"></span><em>Compact: no change</em></div></div></div></figure>
+<figure><figcaption>Proposed: the theme's steps</figcaption><div class="pair"><div class="smp pl"><div class="sp"><span style="width:4px"></span><span style="width:8px"></span><span style="width:12px"></span><span style="width:16px"></span><span style="width:24px"></span><em>4 · 8 · 12 · 16 · 24 · gutter 20</em></div></div><div class="smp pd"><div class="sp"><span style="width:4px"></span><span style="width:8px"></span><span style="width:12px"></span><span style="width:16px"></span><em>Compact: one step down, gutter 16</em></div></div></div></figure>
+</div>
+<ul class="opts">
+<li class="best"><b>(a)</b> Snap to the nearest step (no jump over 2 px) and add one card metric <code>--ts-card-gutter</code> = 20, with 16 in Compact. Today's look stays.</li>
+<li><b>(b)</b> Gutter 16, like Explore and the app screens. Every block reflows: a redesign, better left to P6.</li>
+</ul>
+<div class="meta"><div><span class="flag">One related question:</span> Compact sets the small step to 6 px, also off the grid. It was proposed, not marked approved. Recommended: 4 px. Say "G4 keep 6" to keep it.</div><div><strong>Unity:</strong> the gutter goes in <code>CardTokens.uss</code>, with a density-class override.</div><div><strong>Approved values:</strong> none changed; "no extra space step" (call 15 B1) is kept, since the gutter is a card metric.</div></div>
+</article>
+
+<article class="item" id="G5">
+<div class="ih"><span class="iid">G5</span><h3>Radii: one set, and the Roundness knob reaches every block</h3><span class="rec r-ok">Recommended: (c), Medium</span></div>
+<p class="prob">102 radii; only seven block selectors follow the Roundness knob, through two hand-written overrides. Twelve block cards use 14, between the theme's 12 and 20. Thirteen pills use 999 px, which the rules forbid.</p>
+<div class="cmp">
+<figure><figcaption>Today</figcaption><div class="pair"><div class="smp pl"><span class="rb" style="border-radius:6px">6</span><span class="rb" style="border-radius:10px">10</span><span class="rb" style="border-radius:14px">14</span><span class="rb" style="border-radius:999px">999</span></div><div class="smp pd"><span class="rb" style="border-radius:8px">8</span><span class="rb" style="border-radius:12px">12</span><span class="rb" style="border-radius:14px">14</span><span class="rb" style="border-radius:999px">999</span></div></div></figure>
+<figure><figcaption>Proposed: small · card · pill</figcaption><div class="pair"><div class="smp pl"><span class="rb" style="border-radius:6px">s 6</span><span class="rb" style="border-radius:12px">card 12</span><span class="rb" style="border-radius:20px">card L 20</span><span class="rb" style="border-radius:24px">pill</span></div><div class="smp pd"><span class="rb" style="border-radius:6px">s 6</span><span class="rb" style="border-radius:12px">card 12</span><span class="rb" style="border-radius:20px">card L 20</span><span class="rb" style="border-radius:24px">pill</span></div></div></figure>
+</div>
+<ul class="opts">
+<li><b>(a)</b> Snap 14 and 10 to medium, 8 and 6 to small, pills to the pill radius; delete the overrides.</li>
+<li><b>(b)</b> Block cards take the large radius (20), as the design system's Roundness table says for cards: rounder, a visible change.</li>
+<li class="best"><b>(c)</b> (a), plus an Editor option "Block cards": <u>Medium</u> (today's look) / Large (the spec's), through one alias <code>--ts-radius-card</code>.</li>
+</ul>
+<div class="meta"><div><strong>Unity:</strong> USS lengths and one ThemeAsset alias; the arch is a mask.</div><div><strong>Approved values:</strong> none of the numbered calls. Large follows your design system's Roundness table.</div></div>
+</article>
+
+<article class="item" id="G6">
+<div class="ih"><span class="iid">G6</span><h3>Shadows: three recipes, one ring, one text halo</h3><span class="rec r-ok">Recommended: (a)</span></div>
+<p class="prob">The theme has the shadow colours but not their shape. B writes eight different shadows, four ring sizes and a two-layer text shadow by hand.</p>
+<div class="cmp">
+<figure><figcaption>Today: eight hand-made shadows</figcaption><div class="pair"><div class="smp pl"><span class="sh" style="box-shadow:0 8px 20px rgba(0,0,0,.25)">deck</span><span class="sh" style="box-shadow:0 2px 10px rgba(0,0,0,.12)">step</span><span class="sh" style="box-shadow:0 14px 34px rgba(0,0,0,.32)">panel</span></div><div class="smp pd"><span class="sh" style="box-shadow:0 8px 20px rgba(0,0,0,.25)">deck</span><span class="sh" style="box-shadow:0 2px 8px rgba(0,0,0,.35)">pin</span><span class="sh" style="box-shadow:0 12px 28px rgba(0,0,0,.28)">popup</span></div></div></figure>
+<figure><figcaption>Proposed: floating · raised · overlay</figcaption><div class="pair"><div class="smp pl"><span class="sh" style="box-shadow:0 2px 8px rgba(20,17,13,.20)">1</span><span class="sh" style="box-shadow:0 4px 16px rgba(20,17,13,.32)">2</span><span class="sh" style="box-shadow:0 8px 32px rgba(20,17,13,.40)">3</span></div><div class="smp pd"><span class="sh" style="box-shadow:0 2px 8px rgba(0,0,0,.20)">1</span><span class="sh" style="box-shadow:0 4px 16px rgba(0,0,0,.32)">2</span><span class="sh" style="box-shadow:0 8px 32px rgba(0,0,0,.40)">3</span></div></div></figure>
+</div>
+<ul class="opts">
+<li class="best"><b>(a)</b> Name three recipes (floating, raised, overlay) on the three elevation colours, a <strong>halo ring</strong> and a <strong>text halo</strong>; every block takes the nearest. The design system's "Shadows" option (Off / <u>Standard</u> / Strong) picks the set.</li>
+<li><b>(b)</b> Keep the shapes inline, as W's components do now, and only map the colours.</li>
+</ul>
+<div class="meta"><div><strong>Unity:</strong> UI Toolkit has no shadows; each recipe is a 9-slice sprite tinted by its elevation colour (the registry already says so). The offsets stay Lab-only data.</div><div><strong>Approved values:</strong> none changed; dark panels keep "no shadow".</div></div>
+</article>
+
+<article class="item" id="G7">
+<div class="ih"><span class="iid">G7</span><h3>Motion: a loop family, an ease-in-out, and one entrance curve</h3><span class="rec r-ok">Recommended: (a)</span></div>
+<p class="prob">22 of 35 durations fit the theme's five. Thirteen do not: slow picture drifts (26-28 s), pulses and shines (1.8-2.6 s), the Animation element's draw. The card flip needs an ease-in-out the theme lacks. Every block's entrance uses a curve close to, but not equal to, the theme's ease.</p>
+<ul class="opts">
+<li class="best"><b>(a)</b> Add <strong>Pulse</strong> 1.8 s, <strong>Drift</strong> 26 s and <strong>Ease in-out</strong>; map the entrance curve to the theme's ease (a small visual change). Loops already obey Calm and Reduced.</li>
+<li><b>(b)</b> Leave the loops out of the theme as ambient motion, exempt from the ratchet.</li>
+<li><b>(c)</b> One "ambient" duration for every loop.</li>
+</ul>
+<div class="meta"><div><strong>Unity:</strong> tweens from the motion service; ease-in-out-cubic is a USS keyword, so no custom curve is needed.</div><div><strong>Approved values:</strong> 120 / 220 / 360 / 500 ms and the 200 ms fade stay. Three additions.</div></div>
+</article>
+
+<article class="item" id="G8">
+<div class="ih"><span class="iid">G8</span><h3>Washes: three tint steps instead of eight percentages</h3><span class="rec r-ok">Recommended: (a)</span></div>
+<p class="prob">Blocks tint the section colour or the accent at 7, 12, 14, 22, 30, 35, 40 and 70 %. The eye cannot tell most of these apart; they are one idea written eight ways.</p>
+<div class="cmp">
+<figure><figcaption>Today</figcaption><div class="pair"><div class="smp pl"><span class="tint" style="background:rgba(30,58,138,.07)">7</span><span class="tint" style="background:rgba(30,58,138,.12)">12</span><span class="tint" style="background:rgba(30,58,138,.14)">14</span><span class="tint" style="background:rgba(30,58,138,.22)">22</span><span class="tint" style="background:rgba(30,58,138,.30)">30</span><span class="tint" style="background:rgba(30,58,138,.35)">35</span><span class="tint" style="background:rgba(30,58,138,.40)">40</span></div><div class="smp pd"><span class="tint" style="background:rgba(242,181,68,.07)">7</span><span class="tint" style="background:rgba(242,181,68,.12)">12</span><span class="tint" style="background:rgba(242,181,68,.14)">14</span><span class="tint" style="background:rgba(242,181,68,.22)">22</span><span class="tint" style="background:rgba(242,181,68,.30)">30</span><span class="tint" style="background:rgba(242,181,68,.35)">35</span><span class="tint" style="background:rgba(242,181,68,.40)">40</span></div></div></figure>
+<figure><figcaption>Proposed: faint · wash · ring</figcaption><div class="pair"><div class="smp pl"><span class="tint" style="background:rgba(30,58,138,.07)">7</span><span class="tint" style="background:rgba(30,58,138,.14)">14</span><span class="tint" style="background:rgba(30,58,138,.30)">30</span></div><div class="smp pd"><span class="tint" style="background:rgba(242,181,68,.07)">7</span><span class="tint" style="background:rgba(242,181,68,.14)">14</span><span class="tint" style="background:rgba(242,181,68,.30)">30</span></div></div></figure>
+</div>
+<ul class="opts">
+<li class="best"><b>(a)</b> Three steps: <strong>faint</strong> 7 % (a block's ground), <strong>wash</strong> 14 % (selected, results, the "you" bubble), <strong>ring</strong> 30 % (a halo); each with the section colour or the accent.</li>
+<li><b>(b)</b> Keep each percentage.</li>
+<li><b>(c)</b> Pre-mix one tint per family and mode in the ThemeAsset (10 families × 3 steps).</li>
+</ul>
+<div class="meta"><div><strong>Unity:</strong> no colour mixing in USS; a C# helper <code>FamilyTint(family, step)</code> in the theme controller.</div><div><strong>Approved values:</strong> none changed; the result, correct and wrong fills are the same family.</div></div>
+</article>
+
+<article class="item" id="G9">
+<div class="ih"><span class="iid">G9</span><h3>Always-dark text: add the muted step</h3><span class="rec r-ok">Recommended: (a)</span></div>
+<p class="prob">The viewer and the video player always sit on near-black. Their words have two steps (the caption, then the credit and counter); the theme has a token for the first only. B's two-step hierarchy is better than W's single step here.</p>
+<div class="cmp">
+<figure><figcaption>Today: the credit's grey is hand-picked</figcaption><div class="pair"><div class="smp pl"><div class="viewer"><div class="t1">The Ribeira Palace, 1662</div><div class="t2">Terreiro do Paço · 3 / 8</div></div></div><div class="smp pd"><div class="viewer"><div class="t1">The Ribeira Palace, 1662</div><div class="t2">Terreiro do Paço · 3 / 8</div></div></div></div></figure>
+<figure><figcaption>(b) for comparison: one step for both</figcaption><div class="pair"><div class="smp pl"><div class="viewer"><div class="t1">The Ribeira Palace, 1662</div><div class="t2b">Terreiro do Paço · 3 / 8</div></div></div><div class="smp pd"><div class="viewer"><div class="t1">The Ribeira Palace, 1662</div><div class="t2b">Terreiro do Paço · 3 / 8</div></div></div></div></figure>
+</div>
+<ul class="opts">
+<li class="best"><b>(a)</b> Add <code>--ts-on-scrim-3</code> (#BDB6AA, about 9.8 to 1 on the player's black): the left sample, now a token.</li>
+<li><b>(b)</b> Use the caption's colour for both and lose the hierarchy.</li>
+</ul>
+<div class="meta"><div><strong>Unity:</strong> one ThemeAsset colour, the same in both modes.</div><div><strong>Approved values:</strong> none changed.</div></div>
+</article>
+
+<article class="item" id="G10">
+<div class="ih"><span class="iid">G10</span><h3>Panels inside a card sit flat</h3><span class="rec r-ok">Recommended: (a)</span></div>
+<p class="prob">B draws a block's inner surfaces flat and tonal, with no rim and no shadow. W's Playful spec says the same ("nested panels sit flat"), but W's Panel component draws a rim and a shadow by default, so a block built from it would stack card on card. Here B is right.</p>
+<div class="cmp">
+<figure><figcaption>The Panel's default today</figcaption><div class="pair"><div class="smp pl"><div class="nest"><div class="in rim">Quick facts</div></div></div><div class="smp pd"><div class="nest"><div class="in rim">Quick facts</div></div></div></div></figure>
+<figure><figcaption>Proposed inside a card: flat tonal</figcaption><div class="pair"><div class="smp pl"><div class="nest"><div class="in flat">Quick facts</div></div></div><div class="smp pd"><div class="nest"><div class="in flat">Quick facts</div></div></div></div></figure>
+</div>
+<ul class="opts">
+<li class="best"><b>(a)</b> The Panel's elevation defaults to <u>None</u> (flat, the second surface) when it sits inside a card; Raised stays an option.</li>
+<li><b>(b)</b> Keep the rim and shadow everywhere.</li>
+</ul>
+<div class="meta"><div><strong>Unity:</strong> a USS class on the panel inside the card view; no new token.</div><div><strong>Approved values:</strong> none changed.</div></div>
+</article>
+
+<article class="item" id="G11">
+<div class="ih"><span class="iid">G11</span><h3>Status colours follow your calls 17 and 22</h3><span class="rec r-ref">Confirm</span></div>
+<p class="prob">B paints Verified green and Draft amber, and marks the quiz's right and wrong answers by colour alone. You approved the accent badge for Verified (F18), the soft badge for Draft (F19), and "a wrong answer always with ✗" (R3). P3.3b applies them. This is a visible change of B's colour coding, so it is shown here.</p>
+<div class="cmp">
+<figure><figcaption>Today (B)</figcaption><div class="pair"><div class="smp pl"><span class="badge" style="background:#E3EFE5;color:#1F4A2A">Verified</span><span class="badge" style="background:#F6EBCF;color:#6B5313">Draft</span><span class="mark" style="color:#1F4A2A">1755</span><span class="mark" style="color:#8E1B12">1580</span></div><div class="smp pd"><span class="badge" style="background:#E3EFE5;color:#1F4A2A">Verified</span><span class="badge" style="background:#F6EBCF;color:#6B5313">Draft</span><span class="mark" style="color:#8FD19E">1755</span><span class="mark" style="color:#F2A38F">1580</span></div></div></figure>
+<figure><figcaption>Approved (calls 17, 22)</figcaption><div class="pair"><div class="smp pl"><span class="badge" style="background:var(--s-acc);color:#FFFFFF">Verified</span><span class="badge" style="background:var(--s-surf2);color:var(--s-ink2);border:1px solid var(--s-hair)">Draft</span><span class="mark" style="color:#17541B">✓ 1755</span><span class="mark" style="color:#8E1B12">✗ 1580</span></div><div class="smp pd"><span class="badge" style="background:var(--s-acc);color:#1A1206">Verified</span><span class="badge" style="background:var(--s-surf2);color:var(--s-ink2);border:1px solid var(--s-hair)">Draft</span><span class="mark" style="color:#8FD19E">✓ 1755</span><span class="mark" style="color:#F2A38F">✗ 1580</span></div></div></figure>
+</div>
+<div class="meta"><div><strong>Answer:</strong> "G11 ok", or say if B's green and amber should come back (that would reopen F18 / F19).</div></div>
+</article>
+
+<article class="item" id="G12">
+<div class="ih"><span class="iid">G12</span><h3>Smaller items</h3><span class="rec r-ok">Recommended: all</span></div>
+<ul class="opts">
+<li class="best"><b>Family ornament:</b> the tile sticker the Family audience shows is drawn in hand-picked blue and cream. Map it to the accent and the page ground, and keep the ornament per audience: a good option W lacks.</li>
+<li class="best"><b>Lines 1 or 2 px:</b> B's 1.5 px borders become 1 px (hairlines) or 2 px (chosen), the design system's two widths.</li>
+<li class="best"><b>Duplicates deleted:</b> the Roundness overrides, the text-size multiplications on sizes that are already tokens, the poster's 85 %.</li>
+</ul>
+<div class="meta"><div><strong>Approved values:</strong> none changed.</div></div>
+</article>
+
+</div>
+
+<p class="foot">Source: the P3.3b audit (read-only, 2026-11-18), which lists every value with its file and line; its counts match the build's ratchet in all ten style files. Contrast numbers are arithmetic on the theme's values, not measured on screen. After your answer, the approved items go into the P3.3b brief and the theme's "additions for the ThemeAsset"; the same review runs again in P3.4, P4 and P6 (call 24).</p>
+</div>
