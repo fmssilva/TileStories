@@ -19,22 +19,28 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5a2 (the Editor as an outline), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.3a (the card's chrome onto the components), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**A short round.** P3.5a (`5a9e438`) drew the eight tabs from one registry (`editor/tree.js`, `editor/plan.js`). This round changes
-how they open and what they show at first sight. The developer must understand each tab in 2 seconds.
+**P3.3 runs as two rounds.** COMPONENT_MAP §5 gives P3.3 about 30 files, so it is split:
+- **P3.3a (this round): the card's chrome.** The parts around the blocks that every card shares move onto the components of P3.2's
+  registry (`src/components/`).
+- **P3.3b (next): the blocks' token pass and the card's panels.** The blocks' and the elements' literals mapped to the nearest token
+  (COMPONENT_MAP §6 decision 7), the term popup, the viewer, Settings, See it as, Who's exploring, Explore, and the reach test's card
+  half completed.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
 - **The two maps, read in full before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
   - the structure: `PROTOTYPE_STRUCTURE.md` and the Lab's folders;
-  - the Editor index: `lab_src/EDITOR_INDEX.md` **v2.3**. This round's spec is its §0.1 (the outline), §0.2 (each tab's first line), §4.3
-    (Places as lists) and the glossary row "Marker Config".
-- **Also read:** `README.md`, `STATE_MAP.md`, and `EDITOR_MIGRATION_MAP.md` §2 (the registry) and §8 (how P3.5a was built).
+  - the Editor index: `lab_src/EDITOR_INDEX.md` **v2.3.1**. This round's nodes: **4.1 Card**, **4.2 Sections**, **4.6 Card Controls**,
+    and **1.2 Design system** (the components' rows). Read §0.1 (the outline, its TODO lines) too.
+- **Also read:** `COMPONENT_MAP.md` (§5 the P3.3 row, §6 decisions 1, 5 and 7), `THEME_MAP.md`, `DESIGN_REVIEW.md` (I6, I7, I14 and
+  improvement 1), `README.md`, `STATE_MAP.md`, `EDITOR_MIGRATION_MAP.md` §5.3 (the files P3.3 shares).
 - **Your plan names, for each new or moved piece,** its folder and its index node. If something does not fit the index, write the
   proposed index change, with why, in the plan and the final report. Do not edit `EDITOR_INDEX.md` yourself: the Architect owns it.
 
-**Plan call that applies:** `_4.2_Lab_Merge_Plan.md` §5, **call 23** (read its six bullets).
+**Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5, calls 7 (W's design wins for components), 9 (the metrics), 15 (the P3 theme
+gate), 17 (the P3 component gate) and 22 (the P3.2 approvals).
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0.
@@ -42,104 +48,100 @@ how they open and what they show at first sight. The developer must understand e
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
-- `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases. The POI picker is removed in the same round the list replaces it.
+- `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases. A duplicated family becomes one component with options, never an
+  alias of the old classes (PROTOTYPE_STRUCTURE).
 - `.clinerules/30-ui-content.md`.
 
-WORKER MODEL: Opus + effort High. Shared ground: every Editor tab's opening state, the shell, `tree.js`, `plan.js`, the self-test walks.
+WORKER MODEL: Opus + effort High. Shared ground: every card the visitor sees, `card/*.css`, the self-test walks.
 
-SUBAGENTS: read-only audits only (Sonnet). A useful one: list every test file that opens a tab and expects a foldout open or closed, or
-picks a POI with today's picker, before you change either.
+SUBAGENTS: read-only audits only (Sonnet). Useful ones: (1) list every class, inline style and literal of the chrome parts below, with
+file:line and the component and token each maps to; (2) list every test that asserts a chrome part's class, size or colour.
 
-WHAT (acceptance), the plan's P3.5a2 row and index §0.1-§0.2:
-1. **Each tab opens as an outline** (§0.1). At first open, under the tab's first line:
-   - its level-1 nodes are open;
-   - each level-2 part is one collapsed line: name, short sub, and a count where it lists things ("12 POIs", "7 parts");
-   - nothing deeper is open.
-
-   Details:
-   - A level-1 node that holds only rows, with no level-2 parts, stays one collapsed line with its count. That way the first sight never
-     shows fields.
-   - The Editor remembers, per tab, what the developer opened (in `ui`, never saved with the wall).
-   - Open to level, Find and Collapse all stay. Collapse all returns the tab to its outline.
-2. **Places shows three lists** (§4.3): **The wall**, **Zones** and **POIs**, as three headings.
-   - At first open the headings are open and their items are collapsed. A POI opens on its sections 3.3.1-3.3.10, also collapsed.
-   - Opening a POI makes it the phone's current POI, as the picker did.
-   - **The list replaces the POI picker.** Remove the picker and its code, with no alias.
-   - **The POIs list holds the order.** Each row has Move earlier / Move later (the glossary's words), as one Undo step. The phone's "N."
-     numbering follows the new order.
-   - The Lab has no zone data yet, so Zones shows the heading with its TODO lines (point 3).
-   - Experiences and the Library use the same outline: their lists appear where the Lab has the data, and TODO lines appear where it
-     does not.
-3. **The final tree, with its placeholders** (§0.1):
-   - Every node of index §4 is drawn in its place. Check that `tree.js` has every node of the §4 tables.
-   - A **planned node** stays dimmed with its round ("PLANNED · P5.3"). When opened, it lists its parts as TODO lines.
-   - A **partly built node** shows its built parts, then one **TODO** line for each part of its index "Owns" cell that is not built yet.
-     Each TODO line names the round that builds it: the plan's table (P3.3, P3.4, P3.5b, P4, P5.x, P6) or "Unity".
-   - Keep the TODO lines as data on the node in `tree.js`, never as text written in a module.
-   - The final report lists every TODO line whose round you inferred, not read, so the Architect can check it.
-   - Never group planned nodes into one "Later" line.
-4. **Each tab's first line** is §0.2's text, word for word (Editor words: one language). Where a tab already has an intro paragraph:
-   - keep what §0.2 does not say as that line's (i) help;
-   - drop what it repeats;
-   - say in the report which you did.
-5. **Global Scene → Marker Config.**
-   - Rename the tab's label and every Editor word, test and doc of the Lab that names the tab.
-   - The tab id stays `global` (the glossary).
-   - "Global Scene" joins the structure test's retired words for the Editor's labels. W's and Unity's own names in the docs stay as
-     they are.
-6. **DC37:** in 7.5 Ask the mascot, Ask about the view shows What's in view's state as a reference row ("Edit in Guide › 7.4 ›"),
-   never its own switch (index 7.5). Update test8s, test9e and test9g, and remove test10x's allowed duplicate.
-7. **The Experiences tab button looks dim** next to the others in the tab bar (the Architect's capture: `C:/Users/franc/AppData/Local/Temp/claude/40339de5183b80ad/2bab6f8c-33fb-4cd2-9e78-7d5d95377279/scratchpad/p35a_final/exp_L1_premium_light.png`). Find out why and fix it if it is a bug. If it is meant (a planned look), make it read as a tab that works.
+WHAT (acceptance), COMPONENT_MAP §5's P3.3 row, the chrome half:
+1. **The chrome parts onto the registry.** Each part below is drawn by a component of `src/components/` (or a new one there, with its
+   Playful frame, its demo and its reach entry, if none fits), with its options, and none keeps its own colour, size, radius, shadow or
+   duration:
+   - the sheet, the grabber and the peek row;
+   - the top band and the top bar; close and settings;
+   - the nav bar: its inline styles move to the stylesheet;
+   - the sticky action, the Locate label, the Open Row;
+   - the section opener, the block frame, the page foot and the page chrome;
+   - Contents;
+   - the card's states and cues.
+2. **Each part's Editor rows are born on their index node:** 4.6 Card Controls (one foldout per part: options, declared properties, Aa,
+   demo), 4.1 Card (Sheet, Card layout, **Next card peek**), 4.2 Sections (the section opener and Next up). The components' own rows sit
+   in 1.2 Design system › Components. A reference row, never a second switch, where a value lives elsewhere.
+3. **The TODO lines this round builds go** (index §0.1): 4.1's "Next card peek", and 4.6's "Page chrome, page foot, section opener,
+   block frame". 1.2's "Fonts and UI icons" stays for P3.3b. Say in the report which TODO lines you removed.
+4. **DESIGN_REVIEW's card items:**
+   - **I6** (the card's part): ✦, Azu, the Locate pin and Up next never float over the text above the section bar. The one bar itself is
+     P4; this round only makes the card's bottom clear.
+   - **I7:** "TEST · NOT IN THE APP · Demo Components" is developer-only: hidden in the visitor's view, shown in the Editor's.
+   - **I14:** the back button and the page chips reach the 48 pt target (`--ts-button-height-s` 40 visible, 48 hit area, call 22 N1).
+5. **The metrics follow COMPONENT_MAP §6 decision 1** (settled): W's where a fixed rule applies (13 pt minimum, the 48 target, nav bar
+   64, disc 48, labels 13, grabber 36×5), `CardTokens.uss` elsewhere.
+6. **The ratchet goes down by the chrome's share** and never up. Run `python tools/theme_ratchet.py --lower` at the end and report the
+   four counts before and after.
+7. **Carry-overs:**
+   - if you edit `core/theme.js`, drop the `awaiting` flags of call 22's R1-R3 and N1-N2;
+   - the Premium dark bubble tail hairline stays for P3.4 (the dock), and `--ts-picture-dim` on block pictures for P3.3b.
 
 LOOK:
-- Capture each of the eight tabs at first open, with the phone beside it, in Premium light and Playful dark.
-- Capture Places with one POI open, and the POIs list after a Move later.
-- Judge each capture as a designer: can a newcomer say what the tab holds in 2 seconds? Are the TODO lines quiet, never louder than built
-  rows? Do counts sit right-aligned on one line?
-- Count the clicks of the three P3.5a tasks, plus "open the Ribeira Palace's card blocks". None may get longer than in P3.5a.
+- Capture the card at Half and Full, a story page and a block page, in Premium light, Premium dark, Playful light and Playful dark,
+  each beside its capture at HEAD (`b6dc910`) so the change shows.
+- Judge each as a designer: does the chrome read as W's App design (call 7)? Is the card's bottom clear of the text (I6)? Do the back
+  button and the chips look like touch targets (I14)? Does Playful show its frames?
+- Count the clicks to reach each new 4.6 foldout from a fresh Detail Card tab.
 
-TESTS (real input, each with `MUTATE=1`), in test10x or a new test10y:
-- **[outline]:** for each tab, a real click on the tab button shows its level-1 nodes open, every level-2 part collapsed, nothing deeper
-  open, and the first line present. MUTATE opens one level-2 part by default, and the check must go red.
-- **[todo]:** every planned node, and every partly built node with unbuilt parts, has its TODO lines, each with a round. MUTATE drops one,
+TESTS (real input, each with `MUTATE=1`), in a new test file:
+- **[chrome]:** each part of WHAT 1 is drawn by its component (its class from the registry) in all four looks, and no part keeps its
+  own literal. MUTATE puts one literal back, and the check must go red.
+- **[rows]:** each part's foldout is on its index node with a demo that rings the part on the phone. MUTATE moves one, and the check
+  must go red.
+- **[targets]:** the back button, the page chips, close and settings each have a 48 pt hit area. MUTATE shrinks one, and the check must
+  go red.
+- **[clear]:** at Half and Full, nothing floating covers the text above the section bar (I6). MUTATE lifts one floating part over it,
   and the check must go red.
-- **[places]:** the three headings are there; opening a POI selects it on the phone; Move later moves it in the list and in the phone's
-  numbering, and Undo restores it. MUTATE breaks the order write, and the check must go red.
-- **[name]:** no Editor label says "Global Scene".
+- **[dev-only]:** I7's label is absent in the visitor's view and present in the Editor's.
 
 TEST PLAN:
-- **The machine is yours alone:** no FULL run this round.
+- **Check the power state first: the PC must be on mains.** If it is on battery, stop the timing checks and say so.
+- **No FULL run this round.**
 - **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words).
-- **Shared ground** (every tab's opening state), so the round closes on:
-  1. the self-test over every walk, with `bad=0` (update its baselines once if the outline changes what it walks, and say so);
+- **Shared ground** (every card), so the round closes on:
+  1. the self-test over every walk, with `bad=0` (update its baselines once if the chrome changes what it walks, and say so);
   2. `node run_tests.js --core`;
   3. every test file you edited that is not in the core set, rerun alone, one at a time.
 
-  A timing check that fails once is rerun alone before it is called red. Check the power state first: the PC must be on mains.
+  A timing check that fails once is rerun alone before it is called red.
 
 DOCS:
-- PROTOTYPE_STRUCTURE (the outline's rule in `plan.js`; TODO lines on `tree.js` nodes; how a round removes a TODO line when it builds the
-  part);
-- STATE_MAP (`ui`'s remembered opens; the POI order's data path);
-- EDITOR_MIGRATION_MAP §8 (what differs);
+- PROTOTYPE_STRUCTURE (the chrome's rows in `card/` and `components/`);
+- COMPONENT_MAP §5 (P3.3a done, P3.3b's list exact);
+- THEME_MAP (the chrome's literals done);
+- DESIGN_REVIEW (I6's card part, I7, I14 marked);
+- STATE_MAP if a new `D.card` field appears;
 - README if the baselines change;
 - the plan tracker.
 
 OUT OF SCOPE:
-- the scope bar and profile values (P3.5b);
-- the card's chrome and the dock (P3.3, P3.4);
-- zone data and any new data path beyond the POI order;
+- P3.3b: the blocks' and the elements' literals, the term popup, the viewer, Settings, See it as, Who's exploring, Explore,
+  `audiences/*`, `screen/*`, Fonts and UI icons;
+- the dock and the guide's panels (P3.4);
+- the one floating bar and the action bar (P4);
+- the scope bar (P3.5b);
 - Unity.
 
-Stop when the outline tests and their mutations pass, the self-test is `bad=0`, CORE and the reruns are green, the captures are judged
-and the docs are updated.
+Stop when the chrome and rows tests and their mutations pass, the self-test is `bad=0`, CORE and the reruns are green, the captures are
+judged and the docs are updated.
 
 Final report:
 - STEP 1's plan (short) and the learning summaries;
 - changes by area;
 - test counts;
+- the ratchet's four counts before and after;
 - capture paths with verdicts, and the click counts;
-- the inferred TODO rounds;
+- the TODO lines removed;
 - any proposed index change;
 - anything open;
 - one commit message.
