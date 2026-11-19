@@ -1,0 +1,266 @@
+<title>Global Styles Approvals 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like call 24's page; each proposal is a card with captures (or a drawn sample), then its options. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--ref:#454B58;--ref-bg:#E4E7ED;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--ref:#C4C9D5;--ref-bg:#292C34;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--ref:#C4C9D5;--ref-bg:#292C34;--code:#292826;color-scheme:dark}
+/* the drawn samples: Premium light and dark, the theme's own values (core/theme.js) */
+.pl{--s-bg:#F4F0E8;--s-surf:#FFFFFF;--s-surf2:#ECE6DA;--s-ink:#14110D;--s-ink2:#3D362D;--s-acc:#1E3A8A;--s-line:#6F665A;--s-hair:#D9D2C6;--s-on-acc:#FFFFFF}
+.pd{--s-bg:#100F0D;--s-surf:#26231F;--s-surf2:#302D28;--s-ink:#F6F1E8;--s-ink2:#D9D1C3;--s-acc:#F2B544;--s-line:#9A9181;--s-hair:#3C3A37;--s-on-acc:#14110D}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+/* drawn sample parts */
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--s-line);background:var(--s-surf);color:var(--s-ink);font-weight:600;font-size:13px;white-space:nowrap}
+.chip.on{background:var(--s-acc);color:var(--s-on-acc);border-color:var(--s-acc)}
+.chip i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
+.band{width:100%;height:56px;border-radius:8px;position:relative;overflow:hidden;background:var(--s-surf)}
+.band::before{content:"";position:absolute;inset:0 0 auto;height:56px}
+.band.card::before{background:linear-gradient(var(--s-surf2),var(--s-surf))}
+.band.app::before{background:linear-gradient(#000,var(--s-surf));opacity:.55}
+.band span{position:absolute;left:10px;bottom:6px;font-size:12px;color:var(--s-ink2)}
+.ring{width:40px;height:40px;border-radius:50%;background:var(--s-surf);display:grid;place-items:center;font-size:11px;color:var(--s-ink2)}
+.ring.r30{box-shadow:0 0 0 4px color-mix(in srgb,var(--s-acc) 30%,transparent)}
+.ring.r60{box-shadow:0 0 0 4px color-mix(in srgb,var(--s-acc) 60%,transparent)}
+.q{font-size:12px;color:var(--s-ink2);width:100%}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+@media (max-width:420px){.pair{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<header>
+<p class="kicker">Merge P3.3b1 and P3.3b2 &middot; the global styles, second review &middot; call 25</p>
+<h1>Global styles to approve, part 2</h1>
+<p class="lede">P3.3b1 built call 24's twelve global styles and moved the blocks onto them; P3.3b2 moved the card's states, cues and panels (Settings, See it as, Who's exploring, Explore). Doing that work showed twelve more places where the global styles should decide, so each part stops choosing on its own. Each card shows the captures from the Lab (v16 and v17), the problem, a recommendation and the other good options. Nothing here is built yet: P3.4 builds what you approve.</p>
+</header>
+
+<section class="summary" aria-label="Summary">
+<div class="stats">
+<div class="stat"><div class="sv">12</div><div class="sl">proposals, G13 to G24 (call 24 was G1 to G12)</div></div>
+<div class="stat"><div class="sv">3</div><div class="sl">from P3.3b1 (chips, the top band)</div></div>
+<div class="stat"><div class="sv">9</div><div class="sl">from P3.3b2 (cues, loaders, Settings)</div></div>
+<div class="stat"><div class="sv">2</div><div class="sl">touch a value you approved before (G18, G24); each says which</div></div>
+</div>
+<p style="margin:0 0 6px"><strong>How to answer:</strong> in the chat, by id.</p>
+<ul class="how">
+<li>"All as recommended" approves every recommended option (green).</li>
+<li>Or name the changes, for example "G20 Plain" or "G18 glass".</li>
+<li>Each recommended option becomes the default; the other good options stay as Editor options where the card says so.</li>
+</ul>
+</section>
+
+<h2>From P3.3b1: chips and the top band</h2>
+<div class="items">
+
+<article class="item" id="G13">
+<div class="ih"><span class="iid">G13</span><h3>The chosen page chip has two marks</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">A page's chips (Before and after, Gallery, Hotspots) show the section's dot, and the chosen one shows a ✓ as well. Every chip on a page belongs to the same section, so the dot tells the reader nothing there, and two marks compete for one state.</p>
+<div class="pair" style="margin-bottom:12px">
+<div class="smp pl"><span class="chip on">✓ <i></i> Gallery</span><span class="chip"><i></i> Hotspots</span><span class="q">Today: ✓ and the dot</span></div>
+<div class="smp pl"><span class="chip on">✓ Gallery</span><span class="chip">Hotspots</span><span class="q">A: the ✓ alone</span></div>
+</div>
+<ul class="opts">
+<li class="best"><b>A.</b> Page chips drop the dot; the ✓ marks the chosen one. Chips that mix sections (search, filters) keep their dot.</li>
+<li><b>B.</b> Keep the dot, drop the ✓ (the fill alone marks the choice: colour alone, so not recommended).</li>
+<li><b>C.</b> Keep both, as built.</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> the chip component's option "Section dot" (Show / Hide), default Hide on page chips. Unity: the chip's dot child hidden.</span></div>
+</article>
+
+<article class="item" id="G14">
+<div class="ih"><span class="iid">G14</span><h3>A row of chips that scrolls does not say so</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">With 48 pt chips the fourth chip of a page is cut at the screen edge, and nothing tells the reader the row scrolls (Premium light, the video page).</p>
+<div class="cmp narrow"><figure><figcaption>Today (v16)</figcaption><img src="global_styles_2/chips_clip.jpg" alt="A row of three page chips; the third, Hotspots, is cut at the right edge." width="390" height="60" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> A row that scrolls fades at its edge by default (the chip row's existing edge fade, on), with end padding so a cut chip reads as "more this way".</li>
+<li><b>B.</b> The row wraps onto a second line instead of scrolling.</li>
+<li><b>C.</b> As built.</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> the chip row's option "Edge fade", default On when the row overflows. Unity: a gradient mask on the ScrollView's edges.</span></div>
+</article>
+
+<article class="item" id="G15">
+<div class="ih"><span class="iid">G15</span><h3>One "fade to the card" role</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">The card's top band fades into the card's own ground, <code>--ts-sheet-open</code>. The theme's <code>--ts-top-fade</code> fades into the app's ground, which in dark is darker than the card, so P3.3a wrote its own gradient. Other parts that fade over the card would each write one too.</p>
+<div class="pair" style="margin-bottom:12px">
+<div class="smp pd"><div class="band app"><span>--ts-top-fade: darker than the card</span></div></div>
+<div class="smp pd"><div class="band card"><span>A: --ts-fade-card ends on the card</span></div></div>
+</div>
+<ul class="opts">
+<li class="best"><b>A.</b> A new gradient role, <code>--ts-fade-card</code>, from clear to the card's ground; <code>--ts-top-fade</code> stays for screens over the app's ground.</li>
+<li><b>B.</b> Each part writes its own gradient from <code>--ts-sheet-open</code>, as built.</li>
+</ul>
+<div class="meta"><span><strong>Unity:</strong> a gradient sprite tinted with the sheet colour, like the top fade's.</span></div>
+</article>
+</div>
+
+<h2>From P3.3b2: the cues</h2>
+<div class="items">
+
+<article class="item" id="G16">
+<div class="ih"><span class="iid">G16</span><h3>How strong is a cue's ring?</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">Call 24 made the ring tint 30 %, for a quiet selection. A cue (the bar's ring, a term's glow) has to catch the eye, and at 30 % it was invisible on the cream card. P3.3b2 drew the cues at twice the ring, 60 %, with no token for it.</p>
+<div class="pair" style="margin-bottom:12px">
+<div class="smp pl"><span class="ring r30">30 %</span><span class="q">The ring step: a selection</span></div>
+<div class="smp pl"><span class="ring r60">60 %</span><span class="q">A: a cue step</span></div>
+</div>
+<ul class="opts">
+<li class="best"><b>A.</b> A fourth tint step, <code>--ts-tint-cue</code> 60 %, beside faint 7, wash 14 and ring 30. Unity: <code>FamilyTint(family, cue)</code>.</li>
+<li><b>B.</b> No token; the rule "a cue takes twice the ring" is written in THEME_MAP.</li>
+<li><b>C.</b> Cues use the ring step, 30 % (quiet).</li>
+</ul>
+</article>
+
+<article class="item" id="G17">
+<div class="ih"><span class="iid">G17</span><h3>A cue under Reduce Motion</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">Reduced shortens every loop to 0.2 s, so a pulsing cue turns into a flash: worse for exactly the people who chose Reduced. P3.3b2 made the ring and the glow stand still for the cue's reading time instead.</p>
+<ul class="opts">
+<li class="best"><b>A.</b> A motion-table rule: under Reduced, a cue stands still (shown at full strength for its reading time, then fades out).</li>
+<li><b>B.</b> The 0.2 s pulse the tokens give.</li>
+<li><b>C.</b> A slow fade in and out (no movement, but still a loop).</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> the motion table in <code>core/theme.js</code> (Reduced column); Unity: the cue's animator skips its loop state under Reduce Motion.</span></div>
+</article>
+
+<article class="item" id="G18">
+<div class="ih"><span class="iid">G18</span><h3>The hint tip's surface</h3><span class="rec r-warn">Recommended: A (changes P3.3b2's build)</span></div>
+<p class="prob">B's tip was a dark pill; P3.3b2 drew it with the message component, which is light glass. On a light card the tip now reads like any status toast and is easy to miss. A cue should stand out from a status message.</p>
+<div class="cmp"><figure><figcaption>B (v16)</figcaption><img src="global_styles_2/tip_b.jpg" alt="A dark pill saying Jump to any part, above the nav bar." width="390" height="90" loading="lazy"></figure>
+<figure><figcaption>As built (v17)</figcaption><img src="global_styles_2/tip_a.jpg" alt="A light glass toast saying Jump to any part, above the nav bar." width="390" height="90" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> Card cues use an <b>Ink</b> message: the inverse surface (dark in light mode, light in dark mode). Status toasts stay light glass.</li>
+<li><b>B.</b> Light glass for both, as built.</li>
+<li><b>C.</b> The mascot's speech bubble for cues.</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> the message component's option "Surface" (Glass / Ink), with the cue's use set to Ink. Unity: a second message USS class.</span></div>
+</article>
+</div>
+
+<h2>From P3.3b2: the loaders and the done state</h2>
+<div class="items">
+
+<article class="item" id="G19">
+<div class="ih"><span class="iid">G19</span><h3>The skeleton's colour</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">The registry's skeleton used <code>--ts-surface-2</code>, which disappears on the cream card. P3.3b2 drew the shapes in <code>--ts-hair</code>, which also changes the kit's skeleton.</p>
+<div class="cmp"><figure><figcaption>As built, Premium light</figcaption><img src="global_styles_2/skel_l.jpg" alt="Grey skeleton bars and blocks on the cream card." width="390" height="339" loading="lazy"></figure>
+<figure><figcaption>As built, Premium dark</figcaption><img src="global_styles_2/skel_d.jpg" alt="Dark grey skeleton bars and blocks on the dark card." width="390" height="339" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> Approve <code>--ts-hair</code> for skeleton shapes everywhere.</li>
+<li><b>B.</b> A role, <code>--ts-skeleton</code>, only if a theme ever needs it to differ from the hairline (today it would be an alias, so not now).</li>
+</ul>
+</article>
+
+<article class="item" id="G20">
+<div class="ih"><span class="iid">G20</span><h3>The tiles loader</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">B's loader flipped a 3 × 3 grid of azulejos. W's is a row of plain squares. P3.3b2 merged them: W's row of five, drawn as azulejos (B's motif).</p>
+<div class="cmp"><figure><figcaption>B (v16)</figcaption><img src="global_styles_2/tiles_b.jpg" alt="A 3 by 3 grid of flipping blue-and-white tiles above Loading." width="270" height="160" loading="lazy"></figure>
+<figure><figcaption>W's plain squares</figcaption><img src="global_styles_2/tiles_a.jpg" alt="A row of five plain blue squares above Loading." width="270" height="160" loading="lazy"></figure>
+<figure><figcaption>As built (v17, dark)</figcaption><img src="global_styles_2/tiles_ad.jpg" alt="A row of five small azulejo tiles in amber above Loading, on the dark card." width="390" height="120" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> The loader's option "Tiles": <b>Azulejo</b> (default, as built) / Plain (W's).</li>
+<li><b>B.</b> Plain squares only.</li>
+<li><b>C.</b> B's 3 × 3 flip.</li>
+</ul>
+<div class="meta"><span><strong>Unity:</strong> five sprites (the azulejo tile, tinted) with a staggered scale; Plain is the same with a square sprite.</span></div>
+</article>
+
+<article class="item" id="G21">
+<div class="ih"><span class="iid">G21</span><h3>The done state</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">B's Saved button turned solid green. P3.3b2 used the button's done state from call 17 (F2): tonal, with ✓ and the word. Green is not in the theme's palette.</p>
+<div class="cmp"><figure><figcaption>B (v16)</figcaption><img src="global_styles_2/done_b.jpg" alt="A solid green Saved button with a tick, above the nav bar." width="390" height="90" loading="lazy"></figure>
+<figure><figcaption>As built (v17)</figcaption><img src="global_styles_2/done_a.jpg" alt="A tonal Saved button with a tick, above the nav bar." width="390" height="90" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> Keep F2's tonal done (approved in call 17).</li>
+<li><b>B.</b> A success colour role for done states (a new token, green in both modes).</li>
+</ul>
+</article>
+</div>
+
+<h2>From P3.3b2: Settings</h2>
+<div class="items">
+
+<article class="item" id="G22">
+<div class="ih"><span class="iid">G22</span><h3>Segmented controls at Text size L and XL</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">At Text L, "Português (Portugal)" and "Follow the phone" wrap inside the 40 pt segment, and the words crowd its edges.</p>
+<div class="cmp narrow"><figure><figcaption>As built, Text L</figcaption><img src="global_styles_2/segL.jpg" alt="Card settings at text size L: Português (Portugal) and Follow the phone break onto two lines inside their segments." width="390" height="440" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> A segment grows with its words (40 pt at least, the words wrap only at a space). If a word still does not fit, the group is drawn as a list of rows with a ✓.</li>
+<li><b>B.</b> At Text L and XL every segmented group is drawn as a list.</li>
+<li><b>C.</b> Shorter words ("Português", "Phone").</li>
+</ul>
+<div class="meta"><span><strong>Unity:</strong> the SegmentedView's height from its label's preferred height; the list fallback is the list component.</span></div>
+</article>
+
+<article class="item" id="G23">
+<div class="ih"><span class="iid">G23</span><h3>The case of group labels</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">Playful writes labels in sentence case ("See it as"), Premium in capitals. See it as now follows the look; Settings' group labels are still capitals in every look, because the guide inserts its own groups by finding those exact words.</p>
+<div class="cmp"><figure><figcaption>Settings, Playful (capitals)</figcaption><img src="global_styles_2/seg_play.jpg" alt="Playful card settings with group labels in capitals: LANGUAGE, WHO'S EXPLORING, TIME." width="390" height="440" loading="lazy"></figure>
+<figure><figcaption>See it as, Playful (sentence case)</figcaption><img src="global_styles_2/lens_play.jpg" alt="The See it as label in sentence case at the bottom of the hero." width="390" height="74" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> Every group label uses the Label caps role, which follows the look (Premium capitals, Playful sentence case). Settings follows in P3.4, when the sheet gets named slots for the guide's groups.</li>
+<li><b>B.</b> Capitals in every look.</li>
+</ul>
+</article>
+
+<article class="item" id="G24">
+<div class="ih"><span class="iid">G24</span><h3>Premium's chosen segment is hard to see</h3><span class="rec r-warn">Recommended: A (changes W's thumb, call 22)</span></div>
+<p class="prob">Premium uses W's raised thumb: a white segment on a pale track, with bold words. On the cream sheet the white thumb barely separates from the track. Playful uses the accent fill with a ✓, which reads at a glance.</p>
+<div class="cmp"><figure><figcaption>Premium light (v17)</figcaption><img src="global_styles_2/seg_prem.jpg" alt="Premium card settings: the chosen segment is a white pill on a very light track." width="390" height="440" loading="lazy"></figure>
+<figure><figcaption>Playful light (v17)</figcaption><img src="global_styles_2/seg_play.jpg" alt="Playful card settings: the chosen segment is filled with the accent and carries a tick." width="390" height="440" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> Keep the raised thumb and give it the control edge (G2: Clear, 3:1 or more on its ground), so it follows the Control edges option.</li>
+<li><b>B.</b> Premium takes the Accent fill with a ✓, like Playful (the segmented option "Selected" already offers it).</li>
+<li><b>C.</b> As built.</li>
+</ul>
+</article>
+</div>
+
+<p class="foot">Sources: the P3.3b1 and P3.3b2 builders' notes for this review, and the Architect's review of their captures. The captures come from the Lab at v16 (commit <code>d792f00</code>) and v17 (commit <code>71d08a3</code>). Ids continue call 24's (G1 to G12). Each approved item goes to P3.4 with its Editor row and a test.</p>
+</div>
