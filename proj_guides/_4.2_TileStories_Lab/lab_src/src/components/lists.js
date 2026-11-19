@@ -12,10 +12,10 @@ componentDef("list",{name:"List and row",family:"lists",cls:"ts-list",parts:["ts
   options:[{key:"dividers",label:"Dividers",values:["inset","full","none"],labels:["Inset","Full width","None"],def:"inset",
     help:"The line between two rows. Inset: under the words only (the leading part stands free). Full width: across the row. None: the rows' spacing alone."}],
   props:[["leading","icon tile / dot / picture (F9)"],["trailing","chevron / switch / badge / meta (F10)"],["tick","none / start / end (F11)"],["indent","a sub-row (F12)"],["lines","one (56) / two (72)"]],
-  // p: {rows:[{lead:{icon|dot|pic}, title, line, trail:{chev|sw (html)|badge (html)|meta}, tick, read, indent, attrs (the host's data hooks)}]}
+  // p: {rows:[{lead:{icon|dot|pic (a url)|crop (the host's crop of a bigger picture: its background style)}, title, line, trail:{chev|sw (html)|badge (html)|meta}, tick, read, indent, attrs (the host's data hooks)}]}
   html:function(p){return'<div class="'+compCls("list")+'" role="list">'+p.rows.map(function(r){var lead=r.lead||{},tr=r.trail||{},tick='<span class="ts-row__tick'+(r.read?" ts-row__tick--read":"")+'">'+(r.read?uiIcon("check"):"")+'</span>';
-      return'<div role="listitem" class="ts-row'+(r.line||lead.pic?" ts-row--two":"")+(r.indent?" ts-row--indent":"")+'"'+(r.attrs||"")+'>'+(r.tick==="start"?tick:"")+
-        (lead.icon?'<span class="ts-row__tile">'+uiIcon(lead.icon)+'</span>':lead.dot?'<span class="ts-row__dot"></span>':lead.pic?'<span class="ts-row__pic" style="background-image:url('+lead.pic+')"></span>':"")+
+      return'<div role="listitem" class="ts-row'+(r.line||lead.pic||lead.crop?" ts-row--two":"")+(r.indent?" ts-row--indent":"")+'"'+(r.attrs||"")+'>'+(r.tick==="start"?tick:"")+
+        (lead.icon?'<span class="ts-row__tile">'+uiIcon(lead.icon)+'</span>':lead.dot?'<span class="ts-row__dot"></span>':lead.pic?'<span class="ts-row__pic" style="background-image:url('+lead.pic+')"></span>':lead.crop?'<span class="ts-row__pic" style="'+lead.crop+'"></span>':"")+
         '<span class="ts-row__main"><span class="ts-row__text"><b>'+esc(r.title)+'</b>'+(r.line?'<small>'+esc(r.line)+'</small>':"")+'</span>'+
         '<span class="ts-row__trail">'+(tr.meta?'<small>'+esc(tr.meta)+'</small>':"")+(tr.badge||"")+(tr.sw||"")+(r.tick==="end"?tick:"")+(tr.chev?uiIcon("chev"):"")+'</span></span></div>'}).join("")+'</div>'},
   kit:function(){var K=ui.kit;

@@ -20,11 +20,11 @@ componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"Panel
     help:"Aurora: a slow coloured light on the dark panels (Ink, and the others in dark mode; off in light mode, where it would only tint). Its two lights are capped so the words keep 7:1 (call 15 B27 / B28)."},
     {key:"inCard",label:"Inside a card",values:["flat","raised"],labels:["Flat","Raised"],def:"flat",
       help:"A solid panel inside a card or a block (a block's facts, a quote box). Flat: the second surface, no rim and no shadow, so a block never stacks card on card (call 24 G10; Playful's own rule: nested panels sit flat). Raised: the rim and the raised shadow, as a panel on its own."}],
-  props:[["kind","glass / solid / photo / ink (F13)"],["anchor","points at the part it explains (F15)"],["nested","inside a card or a block (the host says so): Inside a card applies"],["content","eyebrow, title, words, buttons"]],
-  // p: {kind, eyebrow, title, body, pic, anchor, nested, html (more inside)}
+  props:[["kind","glass / solid / photo / ink (F13)"],["anchor","points at the part it explains (F15)"],["nested","inside a card or a block (the host says so): Inside a card applies"],["content","art (an icon or the mascot, first), eyebrow, title, words, buttons"]],
+  // p: {kind, lead (html: an icon or the mascot, first), eyebrow, title, body, pic, anchor, nested, html (more inside), attrs (the host's hooks)}
   html:function(p){var k=p.kind||"solid";
-    return'<div class="'+compCls("panel",[k,p.anchor?"anchor":"",p.nested?"nested":""])+'"'+(k==="photo"&&p.pic?' style="background-image:url('+p.pic+')"':"")+'>'+(k==="photo"?'<span class="ts-panel__shade"></span>':"")+
-      '<div class="ts-panel__in">'+(p.eyebrow?'<small class="ts-panel__eyebrow">'+esc(p.eyebrow)+'</small>':"")+(p.title?'<b class="ts-panel__title">'+esc(p.title)+'</b>':"")+(p.body?'<p class="ts-panel__body">'+esc(p.body)+'</p>':"")+(p.html||"")+'</div></div>'},
+    return'<div class="'+compCls("panel",[k,p.anchor?"anchor":"",p.nested?"nested":""])+'"'+(k==="photo"&&p.pic?' style="background-image:url('+p.pic+')"':"")+(p.attrs||"")+'>'+(k==="photo"?'<span class="ts-panel__shade"></span>':"")+
+      '<div class="ts-panel__in">'+(p.lead?'<span class="ts-panel__lead">'+p.lead+'</span>':"")+(p.eyebrow?'<small class="ts-panel__eyebrow">'+esc(p.eyebrow)+'</small>':"")+(p.title?'<b class="ts-panel__title">'+esc(p.title)+'</b>':"")+(p.body?'<p class="ts-panel__body">'+esc(p.body)+'</p>':"")+(p.html||"")+'</div></div>'},
   kit:function(){var P=function(p){return compHtml("panel",p)};
     return kitRow("Glass and solid",'<div class="ts-kit__pic" style="background-image:url('+IMG.g3+')">'+P({kind:"glass",title:L(KIT_SURF.glassT),body:L(KIT_SURF.glassL)})+'</div>'+P({kind:"solid",title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL),html:'<div class="ts-panel__btns">'+compHtml("button",{label:L(KIT_BTN.open)})+compHtml("button",{label:L(KIT_BTN.save),kind:"tonal"})+'</div>'}),"col")+
       kitRow("Photo card · words on the fixed shade",P({kind:"photo",pic:IMG.hero,eyebrow:L(KIT_SURF.relig),title:L(KIT_SURF.church),body:L(KIT_SURF.tap)}),"col")+

@@ -85,7 +85,7 @@ const url = labUrl('#probe');
   await R(reset); await W(400);
   await tap('#ph .xp-open');
   s = await st(); e = await ev();
-  ok('[order] the wall\'s Explore button: the Explore screen, the wall in the history', s.view === 'explore' && JSON.stringify(s.history) === '["card"]' && await R('!!scr.querySelector(".xp .xp-row")'), s);
+  ok('[order] the wall\'s Explore button: the Explore screen, the wall in the history', s.view === 'explore' && JSON.stringify(s.history) === '["card"]' && await R('!!scr.querySelector(".xp .ts-row[data-xpopen]")'), s);
   ok('[event] ...one screenChanged', e.length === 1 && e[0] === 'screen:explore', e);
   await tap('#scr [data-xpwall]');
   s = await st();

@@ -12,9 +12,9 @@ componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"Button
     help:"The corners of every button. Pill: half the height (Unity's --ts-pill-radius 24). Rounded: the theme's medium radius, which follows the wall's Roundness. Playful draws its own frame either way."}],
   props:[["kind","main / tonal / glass / outline / text / soft text"],["size","S 40 / M 48 / L 56"],["icon","an icon before the words"],["width","fit its words / full (F1)"],
     ["state","pressed / disabled / focus / done (F2: the tonal ground, an accent ✓, the done words)"],["surface","over-media: on a picture (F29), chosen by the host"]],
-  // p: {label, kind, size, icon, width, state, over, kit, act (the host's hook: data-act)}
+  // p: {label, kind, size, icon, width, state, over, kit, act (the host's hook: data-act), attrs (the host's data hooks)}
   html:function(p){var st=p.state||"",kind=st==="done"?"done":p.kind||"main";
-    return'<button type="button" class="'+compCls("button",[kind,p.size&&p.size!=="m"?p.size:"",p.width==="full"?"full":"",st&&st!=="done"?st:"",p.over?"over-media":""])+'"'+(st==="disabled"?" disabled":"")+(p.kit?' data-kit="button:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+'>'+
+    return'<button type="button" class="'+compCls("button",[kind,p.size&&p.size!=="m"?p.size:"",p.width==="full"?"full":"",st&&st!=="done"?st:"",p.over?"over-media":""])+'"'+(st==="disabled"?" disabled":"")+(p.kit?' data-kit="button:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.attrs||"")+'>'+
       (st==="done"?'<span class="ts-btn__mark">'+uiIcon("check")+'</span>':p.icon?uiIcon(p.icon):"")+'<span>'+esc(p.label)+'</span></button>'},
   kit:function(){var b=function(p){return compHtml("button",p)},o=L(KIT_BTN.open);
     return kitRow("Main · one per view",kitState(b({label:o}),"Normal")+kitState(b({label:o,state:"pressed"}),"Pressed")+kitState(b({label:o,state:"disabled"}),"Disabled")+kitState(b({label:o,state:"focus"}),"Focused"))+

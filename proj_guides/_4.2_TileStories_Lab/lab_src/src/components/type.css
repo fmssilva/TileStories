@@ -23,11 +23,12 @@
 .ts-state--loading{display:flex;flex-direction:column;gap:var(--ts-space-3)}
 .ts-state__skel{display:flex;align-items:center;gap:var(--ts-space-3)}
 .ts-state__skel>span{flex:1;display:flex;flex-direction:column;gap:var(--ts-space-2)}
-.ts-state__skel i{display:block;height:var(--ts-space-3);border-radius:var(--ts-radius-s);background:var(--ts-surface-2);animation:tsBreathe var(--ts-duration-slower) var(--ts-ease) infinite alternate}
+.ts-state__skel i{display:block;height:var(--ts-space-3);border-radius:var(--ts-radius-s);background:var(--ts-hair);animation:tsBreathe var(--ts-duration-slower) var(--ts-ease) infinite alternate}
 .ts-state__skel span i:last-child{width:60%}
 .ts-state__skel i.ts-state__pic{flex:none;width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border-radius:var(--ts-radius-m)}
 .ts-state__tiles{display:flex;gap:var(--ts-space-2)}
-.ts-state__tiles i{width:var(--ts-space-5);height:var(--ts-space-5);border-radius:var(--ts-radius-s);background:var(--ts-accent);animation:tsBreathe var(--ts-duration-slower) var(--ts-ease) infinite alternate}
+/* each tile an azulejo (B's merged look): the accent's corner quarters and centre dot on its wash (unity: sprite, a tile tinted the accent) */
+.ts-state__tiles i{width:var(--ts-space-5);height:var(--ts-space-5);border-radius:var(--ts-radius-s);background:radial-gradient(circle at 0 0,var(--ts-accent) 0 26%,transparent 28%),radial-gradient(circle at 100% 100%,var(--ts-accent) 0 26%,transparent 28%),radial-gradient(circle,var(--ts-accent) 0 16%,transparent 19%),var(--ts-result-fill);box-shadow:inset 0 0 0 var(--ts-line-width) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent);animation:tsBreathe var(--ts-duration-slower) var(--ts-ease) infinite alternate}
 .ts-state__tiles i:nth-child(2){animation-delay:var(--ts-duration-fast)}.ts-state__tiles i:nth-child(3){animation-delay:var(--ts-duration)}
 .ts-state__tiles i:nth-child(4){animation-delay:var(--ts-duration-slow)}.ts-state__tiles i:nth-child(5){animation-delay:var(--ts-duration-slower)}
 .ts-state__spin{box-sizing:border-box;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-round);border:var(--ts-segment-height) solid var(--ts-surface-2);
@@ -35,12 +36,25 @@
 /* tween: the skeleton and the tiles breathe, the spinner turns (Unity: C# tweens of the opacity and the rotation) */
 @keyframes tsBreathe{from{opacity:.45}to{opacity:1}}
 @keyframes tsSpin{to{rotate:360deg}}
-.ts-motion-reduced .ts-state__skel i,.ts-motion-reduced .ts-state__tiles i,.ts-motion-reduced .ts-state__spin{animation:none}
+/* a centred loader with its words under it (the card's tiles and spinner) */
+.ts-state--labelled{align-items:center;justify-content:center;gap:var(--ts-space-4);text-align:center}
+.ts-state__label{font:700 var(--ts-size-body)/1.25 var(--ts-font-body);color:var(--ts-ink)}
+/* the card's skeleton: its picture, then its eyebrow, title, lines and two blocks (the shapes to come) */
+.ts-state--card{gap:0}
+.ts-state--card i{display:block;flex:none;height:var(--ts-space-3);border-radius:var(--ts-radius-s);background:var(--ts-hair);animation:tsBreathe var(--ts-duration-slower) var(--ts-ease) infinite alternate}
+.ts-state--card i.ts-state__hero{height:46%;border-radius:0}
+.ts-state__page{display:flex;flex-direction:column;gap:var(--ts-space-3);padding:var(--ts-card-gutter)}
+.ts-state--card i.ts-state__ey{width:30%}
+.ts-state--card i.ts-state__h{width:72%;height:var(--ts-space-5);margin-bottom:var(--ts-space-1)}
+.ts-state--card i.ts-state__short{width:60%}
+.ts-state--card i.ts-state__block{height:var(--ts-thumb-size);margin-top:var(--ts-space-2);border-radius:var(--ts-radius-card)}
+.ts-motion-reduced .ts-state__skel i,.ts-motion-reduced .ts-state__tiles i,.ts-motion-reduced .ts-state__spin,.ts-motion-reduced .ts-state--card i{animation:none}
 
 /* ----- Empty ----- */
 .ts-state--empty{display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-5) var(--ts-space-4);text-align:center;color:var(--ts-ink)}
 .ts-state__disc{display:grid;place-items:center;width:var(--ts-thumb-size);height:var(--ts-thumb-size);border-radius:var(--ts-radius-round);background:var(--ts-surface-2);color:var(--ts-accent-text);
   border:var(--ts-outline-width) solid var(--ts-outline)}
 .ts-state__disc .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+.ts-state__art{display:grid;place-items:center}
 .ts-state--empty b{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
 .ts-state--empty p{margin:0 0 var(--ts-space-2);font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink-2)}

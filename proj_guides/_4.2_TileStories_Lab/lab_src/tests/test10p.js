@@ -40,7 +40,7 @@ const url = labUrl('#probe');
   // ---------- [click] ----------
   await R('setOverlay("settings",true);renderPhone(true);""'); await until('!!ph.querySelector(".vset .vlang")', 3000);
   await tap('.vset .vlang [data-vis="lang|pt"]'); await until('!!ph.querySelector(".vset")', 2000);
-  const c1 = await R('[P.profile.lang,langNow().why,ph.getAttribute("lang"),(ph.querySelector(".vset .vh b")||{}).textContent,withLang("pt",function(){return TXT("visitor_settings")})]');
+  const c1 = await R('[P.profile.lang,langNow().why,ph.getAttribute("lang"),(ph.querySelector(".vset .ts-sheet__head b")||{}).textContent,withLang("pt",function(){return TXT("visitor_settings")})]');
   ok('[click] Settings › Português (a real tap): P.profile.lang pt, "picked", the phone\'s lang pt-PT, the panel\'s title in Portuguese', c1[0] === 'pt' && c1[1] === 'picked' && c1[2] === 'pt-PT' && c1[3] === c1[4] && c1[3] !== 'Card settings', c1);
   await tap('.vset [data-gset="speed|1.5"]');
   const sp = await R('[].map.call(ph.querySelectorAll(".vset .vspeed button"),function(b){return b.textContent}).join(" ")');

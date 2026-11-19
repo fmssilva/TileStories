@@ -1,0 +1,11 @@
+/* Terms (card/terms.js): the underlined word, its popup and its page. The popup is the Panel, solid and anchored (F15: a panel that
+   points at the part it explains): not a dialog (it is not modal: the page stays live under it) and not a sheet (no stops; it belongs
+   to one word). Opens as Under the paragraph: the same panel nested in the text (Inside a card: Flat). The page is the card's page
+   (topbar, the elements), on the tokens already. Unity: PanelView, its anchor's tail a small sliced sprite. */
+.gterm{text-decoration:underline dotted;text-decoration-thickness:var(--ts-chosen-border);text-underline-offset:var(--ts-space-1);cursor:help}
+.gpop.ts-panel{position:absolute;left:var(--ts-card-gutter);right:var(--ts-card-gutter);z-index:var(--ts-layer-cue)}
+.gpop.ts-panel--solid{box-shadow:0 0 0 var(--ts-line-width) var(--ts-hair),var(--ts-shadow-overlay)   /* unity: sprite (card_shadow_3) */}
+.gpop .ts-panel__in{gap:var(--ts-space-1)}
+.gpop .ts-btn{align-self:flex-start;margin-left:calc(-1 * var(--ts-space-3))}
+.gpop.ts-panel.under{position:static;margin:var(--ts-bubble-tail) 0 var(--ts-space-3)}
+.gpop.under.ts-panel--inCard-flat::after{border-bottom-color:var(--ts-surface-2)}

@@ -43,7 +43,7 @@ var ED_NODES=[
   {id:"1.1",tab:"app",title:"Profiles",sub:"the audiences and the visit lengths a visitor picks, each defined once",fo:"ap:prof",
     todo:[["What an audience changes (V8): its own values across the wall","P3.5b"],["What a visit length changes (V11)","P3.5b"],["Interests: the emphasis rule (glow and ★ on markers, first among pointers)","P4"]]},
   {id:"1.2",tab:"app",title:"Design system",sub:"the theme and mode, depth and motion, the shared UI components, the ThemeAsset's additions",
-    todo:[["What a theme changes (V9): Premium's or Playful's own values across the wall","P3.5b"],["Fonts and UI icons, the look assets","P3.3b2"],["The action bar's look","P4"],["The Reconstruction label and its “How we know” sheet","P5.3"]]},
+    todo:[["What a theme changes (V9): Premium's or Playful's own values across the wall","P3.5b"],["Playful's doodles in UI icons (W's kids kit)","P4"],["The action bar's look","P4"],["The Reconstruction label and its “How we know” sheet","P5.3"]]},
   {id:"1.3",tab:"app",title:"Screens",sub:"the screens around the wall: Onboarding, Settings and You",
     todo:[["Start: loading lines, its words, its picture","P4"],["Onboarding's pages: hello, how long, the theme, interests, the camera","P4"],["Main AR screen: the action bar, the finding parts' places, Where am I, Help, Pointing, Zoom buttons","P4"],
       ["On tap: the default layout, the button order, its looks","P4"],["Coming soon on the wall","P4"],["Explore menu: entries, order, Longest tour","P4"],["Capture and share","after P6"],["Album: Collection games and stickers","P4"]]},
@@ -146,7 +146,7 @@ var ED_NODES=[
   {id:"8.3",tab:"words",title:"Texts check",sub:"every text of the wall in one list, for translators",fo:"w3"}];
 var ED_PLAN={
   "1.1":[{all:"ap:prof"}],
-  "1.2":[{fo:"ap:look"},{fo:"ap:depth"},{fo:"ap:comp"},{fo:"ap:adds"},{fo:"ap:free"}],
+  "1.2":[{fo:"ap:look"},{fo:"ap:depth"},{fo:"ap:fonts"},{fo:"ap:icons"},{fo:"ap:comp"},{fo:"ap:adds"},{fo:"ap:free"}],
   "1.3":[{fo:"n:onb",t:"Onboarding",s:"the first run: who's exploring, where it is asked, the first pages",parts:[{part:"s8onb"},{ref:"D.guidance.kinds",to:"7.4",label:"First pages",at:"gd:g:pages"}]},
     {fo:"n:setyou",t:"Settings and You",s:"what the visitor may change, and the words of its panel",parts:[{fo:"ap:set"},{part:"s8set"},{part:"s5settings"}]}],
   "1.4":[{part:"s4h"}],

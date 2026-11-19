@@ -347,7 +347,19 @@ because the option changes what it names. `tests/test11a` holds them on the phon
 `core/base.css`'s hero, elements and motion rules, and the block kinds' JS (`card/blocks.js`, `card/elements.js`, `card/pages.js`) write no colour,
 size, radius, shadow, duration or curve of their own. Kept and why: the Today Map's drawn water (authored art) and the swatches' five sample colours
 (content) sit in `DATA` regions the ratchet skips; the demo cards' frames (developer-only pages) in a `LAB ONLY` region; the Lab shell's and the
-Editor's rules in those files (`.ph`, `.ptool`, `.chip`, `.bcard`, the test tile) are the Lab's skin; a 3D turn's `perspective` (Unity: a scale).
+Editor's rules in those files (`.ph`, `.ptool`, `.chip`, `.bcard`, the Editor's block catalog, the test tile) are the Lab's skin, in `LAB ONLY` regions; a 3D turn's `perspective` (Unity: a scale).
+
+**The card's states, cues and panels (P3.3b2):** `card/states.*`, `card/hints.*`, `card/terms.*` (its CSS out of `editor/texts.css` into
+`card/terms.css`), Settings (`.vset` in `card/controls.css`, `phone/settings.js`), `audiences/*` and `screen/*` write no colour, size, radius,
+shadow, duration or curve of their own: their parts are the registry's, the rest reads the call 24 tokens and roles (the tint steps, the halo
+ring, the text halo, the overlay recipe, pulse and the swing curve, the type roles, the gutter). Kept and why: the Editor's Audiences coverage
+cells (`audiences.css`) and the preview bar's device buttons (`screen.css`) in `LAB ONLY` regions; the guide's own groups inside Settings
+(voice, speed, captions, music, tips, games) keep their `.vset .vo` pills, on the tokens, until P3.4 gives them the registry's parts. Two
+derived values, not new tokens: the cue's ring starts at twice the ring tint (`calc(var(--ts-tint-ring) * 2%)`: a cue must be seen; the halo
+ring's 30 % reads as a quiet selection), and the AR frame's corners at 1.5 x `--ts-chosen-border`. A script reads a token's resolved value
+with `themeVar()` / `themeMs()` (`core/theme.js`): the cues' sweep and slide one `--ts-duration-pulse` long on `--ts-ease-in-out`, so Reduced
+and Cuts reach them. The UI icons the states and panels added (list, frame, people, compass, expert) are one row of the ThemeAsset's additions
+(awaiting: Unity's `CardIcons.VectorGlyph`).
 
 ## 2 · Looks and modes
 

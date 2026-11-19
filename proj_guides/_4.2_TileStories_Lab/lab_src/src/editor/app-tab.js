@@ -117,11 +117,49 @@ function edApp(){var h="";
   h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, shadows, tints, glass, motion</span>',["new","NEW"],
     appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring"])+
     appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appTokenRows(["--ts-duration-pulse","--ts-duration-drift","--ts-ease-in-out"])+appMotionRows(),1);
+  h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
+  h+=fo("ap:icons",'UI icons <span class="sub">· the one line set on the 24 grid, drawn by uiIcon()</span>',["new","NEW"],appIcons,1);
   h+=fo("ap:comp",'Components <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
   h+=fo("ap:set",'Settings <span class="sub">· what the visitor may change: the language, the guide\'s voice, speed, captions, music, the mascot</span>',["new","NEW"],appSettingsRows,1);
   h+=fo("ap:adds",'Additions for the ThemeAsset <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
   h+=fo("ap:free",'Free colours <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
   return h}
+
+/* ----- The look assets (EDITOR_INDEX 1.2): Fonts and UI icons ----- */
+/* the faces: one library for the UI and the marker labels (core/theme.js's THEME_FONTS; Unity: FontKeyLibrary, _2.0); each face's role and its
+   Unity key; the display face is the look's closed choice (Premium: the theme's own type, Playful: its look option's), the body face the
+   same in every look; each Aa sample is drawn in that look and mode, in its role's font token (--ts-font-display, --ts-font-body) */
+var APP_FACE_NAME={fraunces_semibold:"Fraunces SemiBold",atkinson_next_regular:"Atkinson Hyperlegible Next Regular",atkinson_next_medium:"Atkinson Hyperlegible Next Medium",
+  atkinson_next_bold:"Atkinson Hyperlegible Next Bold",fredoka_semibold:"Fredoka SemiBold"};
+var APP_FACE_DISPLAY=["fraunces_semibold","atkinson_next_bold","fredoka_semibold"];
+var APP_LOOKS4=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]];
+// The path of a look's display face (Premium: the theme's base type; another look: its look option's own type)
+function appFacePath(look){if(look==="premium")return"D.theme.type.displayFont";var i=-1;D.theme.knobs.forEach(function(o,k){if(o.knob==="look"&&o.option===look)i=k});
+  var o=D.theme.knobs[i];if(o&&!o.type)o.type={};return"D.theme.knobs."+i+".type.displayFont"}
+// The display face a look draws (its own pick, else the theme's)
+function appFaceOf(look){var o=themeOption("look",look);return o&&o.type&&o.type.displayFont||D.theme.type.displayFont}
+// One Aa sample: the look and mode's own root, the role's font token
+function appAa(look,mode,role){return'<span class="ts-app ts-theme-'+D.theme.key+' ts-mode-'+mode+' ts-look-'+look+' apaa apaa--'+role+'" data-aa="'+look+'|'+mode+'|'+role+'">Aa</span>'}
+function appFonts(){var faces=Object.keys(THEME_FONTS),roles=function(k){var r=[];if(appFaceOf("premium")===k)r.push("display (Premium)");if(appFaceOf("playful")===k)r.push("display (Playful: its rounded face)");
+    if(/^atkinson_next_/.test(k))r.push(k==="atkinson_next_regular"?"body":k==="atkinson_next_medium"?"body, medium":"body, bold");return r.join(", ")||"in the library"};
+  return note("One library for every word the app draws: the card, the screens, the guide and the marker labels on the wall. A look picks its display face from it; the body face is the same in every look (Atkinson Hyperlegible Next, for reading outdoors).")+
+    row("Display face · Premium",pseg(appFacePath("premium"),APP_FACE_DISPLAY,APP_FACE_DISPLAY.map(function(k){return APP_FACE_NAME[k]})),"The titles' face under Premium: a closed choice of the theme (the library's display faces), edited for the look like the theme's other values.")+
+    row("Display face · Playful",pseg(appFacePath("playful"),APP_FACE_DISPLAY,APP_FACE_DISPLAY.map(function(k){return APP_FACE_NAME[k]})),"The titles' face under Playful: its rounded face by default (Fredoka), a closed choice of the theme.")+
+    '<table class="tbl apfaces"><thead><tr><th>Role</th>'+APP_LOOKS4.map(function(l){return'<th>'+esc(APP_OPT_LABEL[l[0]]||l[0])+' · '+l[1]+'</th>'}).join("")+'</tr></thead><tbody>'+
+      [["display","Display (titles)"],["body","Body (words)"]].map(function(r){return'<tr><td>'+esc(r[1])+'</td>'+APP_LOOKS4.map(function(l){return'<td>'+appAa(l[0],l[1],r[0])+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>'+
+    '<table class="tbl apfaces"><thead><tr><th>Face</th><th>Role</th><th>Unity font key</th></tr></thead><tbody>'+
+      faces.map(function(k){return'<tr data-face="'+k+'"><td>'+esc(APP_FACE_NAME[k]||k)+'</td><td>'+esc(roles(k))+'</td><td><code>'+esc(k)+'</code> · '+esc(THEME_FONTS[k].file)+(THEME_FONTS[k].proposed?" (an addition)":"")+'</td></tr>'}).join("")+'</tbody></table>'+
+    edRefRow("Marker labels' font",null,"2.4","g:1")}
+/* the UI icons: components/registry.js's UI_ICONS, each drawn by uiIcon() in the phone's look (the icon line its stroke) with its name */
+function appIcons(){var line=function(look){var o=themeOption("look",look),t=o&&o.tokens&&JSON.stringify(o.tokens).match(/"--ts-icon-stroke","value":"([^"]+)"/);
+    var base=(D.theme.card.lengths.filter(function(x){return x.name==="--ts-icon-stroke"})[0]||{}).value;return t?t[1]:base};
+  return note("Every icon of the visitor's UI comes from this one set: lines on the 24 grid, drawn at the theme's icon line (Unity: CardIcons.VectorGlyph, and sprites where a glyph has no vector). Playful's doodles are not in this Lab yet: they live in W's prototype (_4.1.2, js/35_kids_kit.js) and come with W's screens.")+
+    rowRo("Icon line","Premium "+line("premium")+" · Playful "+line("playful"),"--ts-icon-stroke: a card metric of the theme (CardTokens.uss); the look sets its own (Playful's thicker line). It changes with the look only.")+
+    '<div class="'+themeClasses()+' apicons" role="list">'+Object.keys(UI_ICONS).map(function(k){return'<span class="apicon" role="listitem" data-icon="'+k+'">'+uiIcon(k)+'<small>'+esc(k)+'</small></span>'}).join("")+'</div>'}
+/* the self-test's signature: a display face reaches the phone through the theme's font rule (applyTokens), not its markup */
+on("modelSig.sig",function(h){return sigWant(/displayFont/)?h+"#faces:"+JSON.stringify({premium:appFaceOf("premium"),playful:appFaceOf("playful")}):h});
+rowDemos(function(key){if(key==="D.theme.type.displayFont"||/^D\.theme\.knobs\.\d+\.type\.displayFont$/.test(key)){var pl=key!=="D.theme.type.displayFont";
+  return{stop:"half",wait:0,act:function(){setProfile("look",pl?"playful":"premium");renderAll(true)},ring:".hero"}}});
 
 /* ----- Additions for the ThemeAsset (App › Design system, EDITOR_INDEX 1.2; core/theme.js's themeAdditions): what Unity's
    Theme.default.asset and CardTokens.uss must take when the Lab's decisions are carried into Unity, each with its values and its state:
@@ -202,7 +240,7 @@ rowDemos({
   "D.app.theme.cards":{block:"Audio Guide",wait:0,ring:function(){return blockAt("Audio Guide").sel.split("|")[0]+" .audio"}},
   "D.app.theme.edges":{block:"Knowledge Check",wait:0,ring:function(){return blockAt("Knowledge Check").sel.split("|")[0]+" .kq"}},
   "D.app.theme.shadows":{block:"Hotspot Image",wait:0},
-  "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list"},
+  "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list .ts-list"},
   "D.app.theme.glass":{wall:true,wait:0,ring:".xp-open"},
   "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
   "D.app.motion.reduced":{stop:"half",wait:0,act:function(){setProfile("motion","reduced");renderAll(true);var g=scr.querySelector('[data-go="story"]');if(g)g.click()},ring:".hero|.gsec"}});

@@ -1,11 +1,26 @@
-/* v8g: the demo card button; the hints; How to use the card */
+/* v8g: the demo card button; the hints (card/hints.js: the cues' looks on the tokens); How to use the card */
+/* LAB ONLY { */
 .testtile.demoopen{margin:4px 0 18px}
-.hinttip{position:absolute;left:50%;z-index:12;transform:translateX(-50%);background:rgba(20,24,30,.92);color:#fff;font:700 calc(13px*var(--ts-text-step,1))/1 var(--body);padding:9px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);animation:hintin 3.2s ease forwards}
-@keyframes hintin{0%{opacity:0;transform:translate(-50%,6px)}12%,86%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
-.ts-motion-reduced .hinttip{animation:hintfade 3.2s linear forwards}
-@keyframes hintfade{0%,100%{opacity:0}10%,88%{opacity:1}}
-#navbar.hintring{animation:hintring 1.3s ease-out 1}
-@keyframes hintring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ts-accent,#1F4E9C) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
-.gterm.hintglow{animation:hintglow 2s ease 1;border-radius:3px}
-@keyframes hintglow{0%,100%{background:transparent}30%,60%{background:color-mix(in srgb,var(--ts-accent,#1F4E9C) 22%,transparent)}}
-.vset .vhow{display:block;width:100%;margin-top:14px;appearance:none;border:1px solid var(--ts-hair,rgba(0,0,0,.15));background:transparent;color:inherit;font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);padding:12px;border-radius:12px;text-align:left;cursor:pointer}
+/* } LAB ONLY */
+/* tween: the tip, the ring and the glow (Unity: MotionService tweens of opacity, translate, the ring element and the colour) */
+/* the tip over the bar: the message (a toast) in its place; it rises in, and fades out (hinttip--out) */
+.hinttip{position:absolute;left:50%;z-index:var(--ts-layer-cue);translate:-50% 0;pointer-events:none;white-space:nowrap;animation:hintin var(--ts-duration-slow) var(--ts-ease) both;
+  transition:opacity var(--ts-duration-fade) var(--ts-ease)}
+.hinttip--out{opacity:0}
+@keyframes hintin{from{opacity:0;translate:-50% var(--ts-space-2)}}
+/* tween: the fade */
+@keyframes hintfade{from{opacity:0}}
+.ts-motion-reduced .hinttip{animation-name:hintfade}
+/* the bar's ring: the halo ring at twice its ring tint (a cue must be seen) growing out once; Reduce Motion: the halo ring stands while the tip shows */
+.hintring{animation:hintring var(--ts-duration-pulse) var(--ts-ease) 1}
+/* tween: the ring grows out (Unity: a ring element, its size and alpha) */
+@keyframes hintring{from{box-shadow:0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 2%),transparent)}to{box-shadow:0 0 0 var(--ts-space-5) var(--ts-clear)}}
+.ts-motion-reduced .hintring{animation:none;box-shadow:var(--ts-shadow-ring)}
+/* the underlined word's glow: the accent's ring tint, in and out on the swing curve; Reduce Motion: the wash stands, then goes */
+.gterm.hintglow{animation:hintglow var(--ts-duration-pulse) var(--ts-ease-in-out) 1;border-radius:var(--ts-radius-s)}
+/* tween: the glow (Unity: the word's highlight colour) */
+@keyframes hintglow{0%,100%{background:var(--ts-clear)}30%,60%{background:color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent)}}
+.ts-motion-reduced .gterm.hintglow{animation:none;background:color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent)}
+/* How to use the card, in Settings: a row on the control edge */
+.vset .vhow{display:block;width:100%;min-height:var(--ts-touch-target);margin-top:var(--ts-space-4);appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-clear);color:var(--ts-ink);
+  font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);padding:var(--ts-space-3);border-radius:var(--ts-radius-m);text-align:left;cursor:pointer}

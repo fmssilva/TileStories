@@ -97,11 +97,11 @@ const url = labUrl('#probe');
   const r0 = await rad(); await tap('#ed [data-set="@D.app.theme.roundness"][data-v="sharp"]'); const r1 = await rad();
   ok('[knobs] Roundness = Sharp: the card\'s pictures\' corners change', r0 !== r1 && r1 !== 'none' && /ts-roundness-sharp/.test(await cls('ph')), [r0, r1]);
   await R('goScreen("explore",{stop:"closed"});renderPhone(false);""'); await W(300);
-  const gap = () => R('var e=scr.querySelector(".xp-list");e?getComputedStyle(e).rowGap:"none"');
+  const gap = () => R('var e=scr.querySelector(".xp .ts-list");e?getComputedStyle(e).paddingLeft:"none"');
   const g0 = await gap(); await tap('#ed [data-set="@D.app.theme.density"][data-v="compact"]'); await R('goScreen("explore",{stop:"closed"});renderPhone(false);""'); await W(300); const g1 = await gap();
-  ok('[knobs] Density = Compact: Explore\'s gaps one step down (--ts-space-3 12 px -> 8 px)', g0 === '12px' && g1 === '8px', [g0, g1]);
+  ok('[knobs] Density = Compact: Explore\'s list one step tighter (its side padding --ts-space-4: 16 px -> 12 px)', g0 === '16px' && g1 === '12px', [g0, g1]);
   await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300);
-  const glass = () => R('var e=ph.querySelector(".xp-open");e?getComputedStyle(e).backgroundColor+" | "+getComputedStyle(e).backdropFilter:"none"');
+  const glass = () => R('var e=ph.querySelector(".xp-open .ts-btn");e?getComputedStyle(e).backgroundColor+" | "+getComputedStyle(e).backdropFilter:"none"');
   const s0 = await glass(); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300); const s1 = await glass();
   ok('[knobs] Glass = Solid: the wall\'s Explore button with no blur, its glass the look\'s own (0.78 under Premium: merge plan call 15 C10), the blurred glass before (0.78, blur 28 px)', /0\.78\)/.test(s0) && /blur\(28px\)/.test(s0) && /0\.78\)/.test(s1) && /blur\(0px\)/.test(s1), [s0, s1]);
 

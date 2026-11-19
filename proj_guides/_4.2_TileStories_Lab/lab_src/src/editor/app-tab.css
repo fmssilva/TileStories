@@ -12,3 +12,9 @@
 /* Additions for the ThemeAsset: a value's swatch beside its text */
 .tsadds .tsw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;box-shadow:0 0 0 1px var(--u-edge)}
 .tsadds small{color:var(--u-dim)}
+/* 1.2 Fonts: the Aa samples, each in its look and mode's own root; UI icons: the grid, each icon with its name */
+.apaa{display:inline-grid;place-items:center;width:44px;height:34px;border-radius:4px;background:var(--ts-bg);color:var(--ts-ink);font-size:22px;line-height:1}
+.apaa--display{font-family:var(--ts-font-display);font-weight:600}.apaa--body{font-family:var(--ts-font-body)}
+.apfaces td{vertical-align:middle}.apfaces code{font-size:11px}
+.apicons{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:6px 0;padding:8px;border-radius:4px;background:var(--ts-surface);color:var(--ts-ink)}
+.apicon{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px}.apicon small{font:11px/1.2 system-ui;color:var(--ts-ink-2)}

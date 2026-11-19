@@ -9,11 +9,11 @@ var KIT_CTL={then:T("Then","Antes"),both:T("Both","Ambos"),now:T("Now","Agora"),
 componentDef("segmented",{name:"Segmented",family:"controls",cls:"ts-seg",unity:"SegmentedView (new; guess: Unity 6's ToggleButtonGroup restyled): card-settings__choice and ViewModeControl folded in",
   options:[{key:"selected",label:"Selected",values:["thumb","fill"],labels:["Raised thumb","Accent fill"],def:"thumb",varies:["theme"],
     help:"How the chosen segment shows it. Raised thumb: a lifted surface under bold words (W). Accent fill: the accent with a ✓. A look may pick its own (Playful: Accent fill)."}],
-  props:[["segments","2-5, each its words"],["chosen","the one picked"],["width","full in a row"]],
-  // p: {items:[words], cur, kit}
-  html:function(p){var fill=compOpt("segmented","selected")==="fill";
-    return'<div class="'+compCls("segmented")+'" role="radiogroup">'+p.items.map(function(w,i){var on=i===p.cur;
-      return'<button type="button" role="radio" aria-checked="'+on+'" class="ts-seg__item'+(on?" ts-seg__item--on":"")+'"'+(p.kit?' data-kit="segmented:'+i+'"':"")+'>'+(on&&fill?uiIcon("check"):"")+'<span>'+esc(w)+'</span></button>'}).join("")+'</div>'},
+  props:[["segments","2-5, each its words"],["chosen","the one picked"],["width","full in a row"],["disabled","not now (a locked choice shows its value)"]],
+  // p: {items:[words], cur, kit, label (the group's name, for the screen reader), attrs:[the host's data hooks, one per segment], disabled}
+  html:function(p){var fill=compOpt("segmented","selected")==="fill",at=p.attrs||[];
+    return'<div class="'+compCls("segmented")+'" role="radiogroup"'+(p.label?' aria-label="'+esc(p.label)+'"':"")+'>'+p.items.map(function(w,i){var on=i===p.cur;
+      return'<button type="button" role="radio" aria-checked="'+on+'" class="ts-seg__item'+(on?" ts-seg__item--on":"")+'"'+(p.kit?' data-kit="segmented:'+i+'"':"")+(at[i]||"")+(p.disabled?" disabled":"")+'>'+(on&&fill?uiIcon("check"):"")+'<span>'+esc(w)+'</span></button>'}).join("")+'</div>'},
   kit:function(){return kitRow("One of a few · tap",compHtml("segmented",{items:[L(KIT_CTL.then),L(KIT_CTL.both),L(KIT_CTL.now)],cur:ui.kit.seg,kit:1}),"col")+
     kitRow("Two",compHtml("segmented",{items:[L(KIT_CTL.light),L(KIT_CTL.dark)],cur:0}),"col")},
   act:function(arg){ui.kit.seg=+arg;return["segmented"]}});
@@ -22,8 +22,8 @@ componentDef("segmented",{name:"Segmented",family:"controls",cls:"ts-seg",unity:
 componentDef("switch",{name:"Switch",family:"controls",cls:"ts-switch",unity:"a Toggle restyled (track and knob); card-feedback__vote--on folded in",
   options:[{key:"mark",label:"✓ on the knob",values:["off","on"],labels:["Off","On"],def:"off",help:"A ✓ on the knob while the switch is on: the state told by a shape as well as the knob's side and the accent."}],
   props:[["on","its state"],["disabled","not now"]],
-  // p: {on, disabled, label (its words, for the screen reader), kit}
-  html:function(p){return'<button type="button" role="switch" aria-checked="'+!!p.on+'" aria-label="'+esc(p.label||"")+'" class="'+compCls("switch",[p.on?"on":""])+'"'+(p.disabled?" disabled":"")+(p.kit?' data-kit="switch:'+p.kit+'"':"")+'>'+
+  // p: {on, disabled, label (its words, for the screen reader), kit, attrs (the host's data hooks)}
+  html:function(p){return'<button type="button" role="switch" aria-checked="'+!!p.on+'" aria-label="'+esc(p.label||"")+'" class="'+compCls("switch",[p.on?"on":""])+'"'+(p.disabled?" disabled":"")+(p.kit?' data-kit="switch:'+p.kit+'"':"")+(p.attrs||"")+'>'+
     '<i class="ts-switch__knob">'+(p.on&&compOpt("switch","mark")==="on"?uiIcon("check"):"")+'</i></button>'},
   kit:function(){var K=ui.kit;return kitRow("Tap them",kitState(compHtml("switch",{on:K.sw[0],label:L(KIT_CTL.sound),kit:0}),"On")+kitState(compHtml("switch",{on:K.sw[1],label:L(KIT_CTL.tips),kit:1}),"Off")+
     kitState(compHtml("switch",{on:true,disabled:true}),"Disabled"))},

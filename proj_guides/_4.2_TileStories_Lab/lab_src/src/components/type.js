@@ -23,11 +23,15 @@ componentDef("type",{name:"Type roles",family:"type",cls:"ts-type",unity:"LineEl
 componentDef("states",{name:"Loading and empty",family:"type",cls:"ts-state",unity:"StateView (new): card-preview__loading, card-image--unavailable, results-empty folded in; the tiles loader on LookKit's TileRow",
   options:[{key:"loading",label:"Loading",values:["skeleton","tiles","spinner"],labels:["Skeleton","Tiles","Spinner"],def:"skeleton",
     help:"What shows while a part loads. Skeleton: the layout to come, breathing (the default). Tiles: a row of azulejos filling in. Spinner: for a part with no layout to sketch (a 3D model, a panorama). Under Reduce Motion each stands still."}],
-  props:[["form","loading / empty"],["empty","an icon, a title, words, a button"]],
-  // p: {form, icon, title, text, cta}
-  html:function(p){if(p.form==="empty")return'<div class="'+compCls("states",["empty"])+'"><span class="ts-state__disc">'+uiIcon(p.icon||"heart")+'</span><b>'+esc(p.title)+'</b><p>'+esc(p.text)+'</p>'+(p.cta||"")+'</div>';
-    var k=compOpt("states","loading");
-    return'<div class="'+compCls("states",["loading"])+'" role="status" aria-busy="true">'+(k==="tiles"?'<span class="ts-state__tiles"><i></i><i></i><i></i><i></i><i></i></span>':k==="spinner"?'<span class="ts-state__spin"></span>':
-      [0,1].map(function(){return'<span class="ts-state__skel"><i class="ts-state__pic"></i><span><i></i><i></i></span></span>'}).join(""))+'</div>'},
+  props:[["form","loading / empty"],["look","a use's own loader (the card's state row): skeleton / tiles / spinner; else the option"],["shape","the skeleton's shapes: a list (default) / a card (a picture, then its lines and blocks)"],
+    ["label","the words under a centred loader"],["empty","an icon, or art in its place (the mascot), a title, words, a button"]],
+  // p: {form, icon, art (html in place of the icon disc), title, text, cta, look, shape, label}
+  html:function(p){if(p.form==="empty")return'<div class="'+compCls("states",["empty"])+'">'+(p.art?'<span class="ts-state__art">'+p.art+'</span>':'<span class="ts-state__disc">'+uiIcon(p.icon||"heart")+'</span>')+
+      '<b>'+esc(p.title)+'</b>'+(p.text?'<p>'+esc(p.text)+'</p>':"")+(p.cta||"")+'</div>';
+    var k=p.look||compOpt("states","loading"),card=k==="skeleton"&&p.shape==="card";
+    var body=k==="tiles"?'<span class="ts-state__tiles"><i></i><i></i><i></i><i></i><i></i></span>':k==="spinner"?'<span class="ts-state__spin"></span>':
+      card?'<i class="ts-state__hero"></i><span class="ts-state__page"><i class="ts-state__ey"></i><i class="ts-state__h"></i><i></i><i class="ts-state__short"></i><i class="ts-state__block"></i><i class="ts-state__block"></i></span>':
+      [0,1].map(function(){return'<span class="ts-state__skel"><i class="ts-state__pic"></i><span><i></i><i></i></span></span>'}).join("");
+    return'<div class="'+compCls("states",["loading",card?"card":"",p.label?"labelled":""])+'" role="status" aria-busy="true">'+body+(p.label?'<b class="ts-state__label">'+esc(p.label)+'</b>':"")+'</div>'},
   kit:function(){return kitRow("Loading",compHtml("states",{}),"col")+
     kitRow("Empty",compHtml("states",{form:"empty",title:L(KIT_TYPE.emptyT),text:L(KIT_TYPE.emptyL),cta:compHtml("button",{label:L(KIT_TYPE.explore),kind:"tonal"})}),"col")}});

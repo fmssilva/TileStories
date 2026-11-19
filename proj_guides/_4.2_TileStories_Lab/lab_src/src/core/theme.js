@@ -408,6 +408,10 @@ D.wall.theme={};
 function wallThemeOf(app,wall){var r={};THEME_PICKS.forEach(function(k){r[k]=wall&&wall[k]!==undefined?wall[k]:app[k]});return r}
 // The one reader of the theme's picks: every module asks it, none reads D.app.theme or D.wall.theme for a value
 function wallTheme(){return wallThemeOf(D.app.theme,D.wall.theme)}
+// A token's value as the phone resolves it now (the look, the mode, the knobs, Reduced): what a script reads in place of a literal
+function themeVar(name){return getComputedStyle(ph).getPropertyValue(name).trim()}
+// A duration token in ms (a script's animate() or its frame loop reads its length here: Reduced and Cuts reach it)
+function themeMs(name){var v=themeVar(name),n=parseFloat(v)||0;return/ms$/.test(v)?n:n*1000}
 /* the font library (Unity: FontKeyLibrary): a key -> the face the Lab draws it with and Unity's file */
 var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraunces-SemiBold"},
   atkinson_next_regular:{css:'"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif',file:"AtkinsonHyperlegibleNext-Regular"},
@@ -491,6 +495,9 @@ function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&
   D.theme.knobs.forEach(function(o){if(!o.proposed)return;out.push({kind:"option",name:o.knob+": "+o.option,light:"",dark:"",state:"approved",note:o.note||"",unity:"a ThemeKnobOption (its rule .ts-"+o.knob+"-"+o.option+" in Theme.default.uss)"});
     THEME_KINDS.forEach(function(k){(o.shared&&o.shared[k]||[]).forEach(function(t){if(typeof t.proposed==="string")row(t.name,t,t," ("+o.option+")")})})});
   Object.keys(THEME_FONTS).forEach(function(k){if(THEME_FONTS[k].proposed)out.push({kind:"font",name:k,light:THEME_FONTS[k].file,dark:"",state:"approved",note:"a font key the Playful look swaps the display face to"})});
+  /* the UI icons (components/registry.js's UI_ICONS, EDITOR_INDEX 1.2's look assets): the glyphs Unity draws, the ones it lacks named */
+  if(typeof UI_ICONS!=="undefined"){var newIcons=UI_ICON_NEW.filter(function(k){return UI_ICONS[k]});
+    out.push({kind:"icons",name:"UI icons ("+Object.keys(UI_ICONS).length+", the 24 grid)",light:newIcons.join(", "),dark:"",state:"awaiting",note:"glyphs the card's states and panels draw that CardIcons has not yet: "+newIcons.join(", "),unity:"CardIcons.VectorGlyph (a Painter2D path per glyph, stroke --ts-icon-stroke); sprites where a glyph has no vector"})}
   return out}
 
 /* ----- the resolved table and contrast (the token test, the Editor's badge) ----- */

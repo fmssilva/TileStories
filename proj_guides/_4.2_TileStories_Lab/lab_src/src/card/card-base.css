@@ -1,9 +1,11 @@
 
 /* ---------- v3 additions ---------- */
+/* LAB ONLY { */
 .ph{transition:width .3s,height .3s}
 .stagebg{min-height:770px;align-items:flex-start}
 .fit{transform-origin:top center}
 .ph.land{background:#000}
+/* } LAB ONLY */
 .ph.land .camera{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.8) brightness(.8)}
 /* landscape: the card's sheet as a side sheet (its corners and elevation turned to its side; the drawer's width) */
 .ph.land .scr{left:auto;width:var(--ts-drawer-max-width);border-radius:var(--ts-radius-xl) 0 0 var(--ts-radius-xl);box-shadow:calc(-1 * var(--ts-space-2)) 0 var(--ts-space-5) var(--ts-elevation-3)   /* unity: sprite */}
@@ -15,11 +17,13 @@
   .hero{height:calc(var(--ts-media-height) * 2)}
   .el-pic .ts-media--bleed,.el-pic .ts-media--bleed-on.ts-media--wide{margin-left:0;margin-right:0;border-radius:var(--ts-radius-m)}
 }
+/* LAB ONLY { */
 .ptool{position:absolute;top:58px;right:10px;z-index:8;display:flex;gap:4px;background:rgba(20,22,26,.86);padding:5px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .ptool button{appearance:none;border:0;background:transparent;color:#EDEDED;font:600 calc(11px*var(--ts-text-step,1))/1 system-ui,sans-serif;padding:6px 8px;border-radius:999px;cursor:pointer}
 .ptool button[aria-pressed="true"]{background:#3C78B5;color:#fff}
 .ptool .lbl{font:600 calc(9px*var(--ts-text-step,1))/1 var(--mono);color:#9A9A9A;align-self:center;padding:0 4px 0 6px;letter-spacing:.08em}
 .ph.land .ptool{right:12px;top:12px}
+/* } LAB ONLY */
 /* card sections */
 .gsec{position:relative;padding:var(--ts-space-5) var(--ts-card-gutter) var(--ts-space-2)}
 /* a block on the card, and its own title and text (block content, merge P3.3b1: the type roles' tokens; the frame around it is P3.3a's) */
@@ -114,6 +118,7 @@
 .lined{display:flex;align-items:center;gap:var(--ts-space-2);color:var(--fam);margin:var(--ts-space-4) 0}
 .lined svg{flex:none}
 .lined::before,.lined::after{content:"";flex:1;height:var(--ts-line-width);background:currentColor;opacity:.55}
+/* LAB ONLY { */
 .filters{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0 8px}
 .filters input{max-width:180px}
 .chip{appearance:none;border:1px solid var(--u-edge);background:#2E2E2E;color:#DDD;font:calc(11px*var(--ts-text-step,1))/1 system-ui;height:20px;padding:0 8px;border-radius:999px;cursor:pointer}
@@ -128,4 +133,5 @@
 .assets{display:flex;gap:4px;flex-wrap:wrap}
 .assets button{appearance:none;width:52px;height:38px;border-radius:3px;border:2px solid transparent;padding:0;background:#222 center/cover;cursor:pointer}
 .assets button[aria-pressed="true"]{border-color:#E07A1F}
+/* } LAB ONLY */
 .ts-motion-reduced .flip .in2,.ts-motion-reduced .deck .cd,.ts-motion-reduced .hs .pin::before,.ts-motion-calm .hs .pin::before{transition:none;animation:none}

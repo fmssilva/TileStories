@@ -24,8 +24,11 @@ on("searchAnswer.q",function(q){var extra=[];D.wall.terms.forEach(function(t){va
 ph.addEventListener("click",function(e){var old=ph.querySelector(".gpop"),o=e.target.closest("[data-termopen]");
   if(o){e.stopPropagation();if(old)old.remove();ui.termOpen=o.dataset.termopen;goScreen("term");renderPhone(false);return}
   var g=e.target.closest(".gterm");if(!g){if(old)old.remove();return}
-  e.stopPropagation();if(old)old.remove();var t=byId(D.wall.terms,g.dataset.gterm),p=document.createElement("div");p.className="gpop";
-  p.innerHTML='<b>'+esc(g.textContent)+'</b><p>'+esc(g.dataset.gdef)+'</p>'+(t&&t.page&&t.page.length?'<button type="button" data-termopen="'+t.id+'">'+TXH("term_read_more")+' &#8250;</button>':'');
-  var r=g.getBoundingClientRect(),pr=ph.getBoundingClientRect(),sc=pr.width/ph.offsetWidth||1;p.style.top=Math.round((r.bottom-pr.top)/sc+6)+"px";ph.appendChild(p)},true);
+  /* the popup: the Panel, solid and anchored under the word (terms.css says why a panel) */
+  e.stopPropagation();if(old)old.remove();var t=byId(D.wall.terms,g.dataset.gterm),w=document.createElement("div");
+  w.innerHTML=compHtml("panel",{kind:"solid",anchor:true,title:g.textContent,body:g.dataset.gdef,attrs:' role="note"',
+    html:t&&t.page&&t.page.length?compHtml("button",{label:TXT("term_read_more"),kind:"text",size:"s",attrs:' data-termopen="'+t.id+'"'}):""});
+  var p=w.firstChild;p.classList.add("gpop");
+  var r=g.getBoundingClientRect(),pr=ph.getBoundingClientRect(),sc=pr.width/ph.offsetWidth||1;p.style.top=Math.round((r.bottom-pr.top)/sc+parseFloat(themeVar("--ts-space-1")))+"px";ph.appendChild(p)},true);
 
 screenDef("term",{name:"A term's page",draw:termScreen});

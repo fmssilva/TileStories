@@ -6,13 +6,8 @@
   "dashed border (Unity: a slot sprite)": 1
  },
  "src/audiences/audiences.css": {
-  "@keyframes untagged": 1,
-  "backdrop-filter (camera glass only)": 1,
-  "cubic-bezier (use named easing)": 1,
-  "gradient untagged": 1,
   "inherit": 2,
-  "outline": 2,
-  "transform: translate (use the translate property)": 1
+  "outline": 2
  },
  "src/card/blocks.css": {
   "mask": 2,
@@ -27,9 +22,6 @@
   "preserve-3d": 1,
   "soft box-shadow untagged": 1
  },
- "src/card/controls.css": {
-  "soft box-shadow untagged": 1
- },
  "src/card/elements.css": {
   "transform: translate (use the translate property)": 1
  },
@@ -38,21 +30,8 @@
   "dashed border (Unity: a slot sprite)": 1,
   "gradient untagged": 2
  },
- "src/card/hints.css": {
-  "@keyframes untagged": 4,
-  "inherit": 1,
-  "soft box-shadow untagged": 1,
-  "transform: translate (use the translate property)": 4
- },
  "src/card/states.css": {
-  "3D rotate": 3,
-  "@keyframes untagged": 10,
-  "filter drop-shadow/brightness/saturate": 2,
-  "gradient untagged": 3,
-  "inherit": 1,
-  "perspective": 1,
-  "soft box-shadow untagged": 8,
-  "transform: translate (use the translate property)": 9
+  "filter drop-shadow/brightness/saturate": 2
  },
  "src/core/base.css": {
   "3D rotate": 1,
@@ -73,8 +52,7 @@
  },
  "src/editor/texts.css": {
   "dashed border (Unity: a slot sprite)": 1,
-  "outline": 2,
-  "soft box-shadow untagged": 1
+  "outline": 2
  },
  "src/guidance/editor.css": {
   ":has()": 1,

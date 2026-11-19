@@ -19,7 +19,7 @@ const url = labUrl('#probe');
   ok('Court life: the Before/After (Architecture) steps aside; the fun fact (Court life) and the core stay', court.indexOf('b:b_ba') < 0 && court.indexOf('b:b_fun') >= 0 && court.indexOf('b:b_facts') >= 0 && court.indexOf('b:b_quiz') >= 0, court);
   ok('...the order of what stays is unchanged', JSON.stringify(court) === JSON.stringify(all.filter(r => court.indexOf(r) >= 0)));
   ok('...the fun fact carries the "Court life" badge', await R('var e=scr.querySelector(\'[data-ref="b:b_fun"] .lensbadge\');!!e&&e.textContent==="Court life"'));
-  ok('...and the chip is pressed', await R('scr.querySelector(\'[data-lens="court"]\').getAttribute("aria-pressed")') === 'true');
+  ok('...and the chip is pressed', await R('scr.querySelector(\'[data-lens="court"]\').getAttribute("aria-checked")') === 'true');
   // 3. the first block in view stays where it was on the screen
   await p.locator('#ph [data-lens=""]').click(); await R('var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');scr.style.overflowAnchor="none";scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-160'); await p.waitForTimeout(200);
   const before = await R('var top=scr.getBoundingClientRect().top,a=[].filter.call(scr.querySelectorAll("[data-ref]"),function(e){var r=e.getBoundingClientRect();return/^[rb]:/.test(e.dataset.ref)&&r.bottom>top+60&&!(D.wall.tags[e.dataset.ref]||[]).length&&e.getClientRects().length})[0];[a.dataset.ref,Math.round(a.getBoundingClientRect().top)]');
@@ -45,7 +45,7 @@ const url = labUrl('#probe');
   // 7. the chips' words: 4.5:1 or more, light and dark (pressed and not)
   for (const dark of [false, true]) {
     await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";P.lens="politics";renderAll(false)`);
-    const c = await R('var px=function(c){var m=c.match(/[\\d.]+/g).map(Number),k=c.indexOf("color(")===0?255:1;return[m[0]*k,m[1]*k,m[2]*k]},lum=function(a){return a.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(s,v,i){return s+v*[.2126,.7152,.0722][i]},0)},min=99;scr.querySelectorAll(".lensbar button,.lensbadge").forEach(function(e){var a=lum(px(getComputedStyle(e).color)),b=lum(px(getComputedStyle(e).backgroundColor)),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(r<min)min=r});Math.round(min*100)/100');
+    const c = await R('var px=function(c){var m=c.match(/[\\d.]+/g).map(Number),k=c.indexOf("color(")===0?255:1;return[m[0]*k,m[1]*k,m[2]*k]},lum=function(a){return a.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(s,v,i){return s+v*[.2126,.7152,.0722][i]},0)},min=99;scr.querySelectorAll(".lensbar .ts-chip,.lensbadge .ts-badge").forEach(function(e){var a=lum(px(getComputedStyle(e).color)),bg=getComputedStyle(e).backgroundColor,al=(bg.match(/[\\d.]+/g)||[]).map(Number),ga=al.length>3?al[3]:1,gr=px(getComputedStyle(scr).backgroundColor),bc=px(bg).map(function(v,i){return v*ga+gr[i]*(1-ga)}),b=lum(bc),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(r<min)min=r});Math.round(min*100)/100');
     ok(`${dark ? 'dark' : 'light'}: the chips and badges at 4.5:1 or more`, c >= 4.5, c);
   }
   await R('P.profile.mode="phone";P.lens="";renderAll(false)');

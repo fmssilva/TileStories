@@ -1,34 +1,36 @@
 /* Loading & states: every state in every look (D.card.states, stateShow). */
 D.card.states={loading:"skeleton",lost:"frame",empty:"mascot",offline:"banner",done:"button",after:"0.3"};
-var STATES=[["loading","Loading",["skeleton","spinner","mascot","tiles","scan"],["Skeleton","Spinner","Mascot","Azulejo tiles","AR scan"],"While the card or a page loads: nothing for the first moment (Show after), then the look; after 4 s it adds “Still loading”. Skeleton: the card's own shapes, shimmering. Azulejo tiles: nine tiles turn over one by one. AR scan: a scan line and points over the camera while the wall is read. Reduce Motion: still shapes and a static line."],
+var STATES=[["loading","Loading",["skeleton","spinner","mascot","tiles","scan"],["Skeleton","Spinner","Mascot","Azulejo tiles","AR scan"],"While the card or a page loads: nothing for the first moment (Show after), then the look; after 4 s it adds “Still loading”. Skeleton: the card's own shapes, breathing. Azulejo tiles: a row of tiles filling in. Spinner and tiles are the design system's loaders (App › Design system › Loading and empty), in the card's place. AR scan: a scan line and points over the camera while the wall is read. Reduce Motion: still shapes and a static line."],
  ["lost","Wall not found",["frame","mascot","simple"],["AR frame","Mascot","Simple"],"The camera cannot see the wall, or lost it: what to do, in one line. AR frame: four corners breathe where the tiles should be, and the phone tilts gently. It goes as soon as the wall is found."],
  ["empty","Nothing here",["mascot","simple"],["Mascot","Simple"],"A list with nothing to show (the Contents sheet's filters, a search): why, and one button that undoes it."],
  ["offline","Offline",["banner","mascot"],["Banner","Mascot"],"No connection: a slim banner under the top bar (what was opened still works), or the mascot with Try again where a page cannot load."],
  ["done","Done",["button","toast","mascot"],["On the button","Toast","Mascot bubble"],"After an action that saves (an answer, a vote, a collected item). On the button: the button itself turns into ✓ Saved for 1.6 s, where the eye already is. Toast: a pill over the bar. Mascot bubble: the mascot says it."]];
-function tiles9(){var h="";for(var i=0;i<9;i++)h+='<i style="--d:'+(i%3+Math.floor(i/3))*0.12+'s"></i>';return'<div class="st-tiles" aria-hidden="true">'+h+'</div>'}
 function stMascot(cls){return'<span class="st-mascot '+(cls||"")+'" aria-hidden="true">'+MASCOT+'</span>'}
 function stSheetBox(el){var top=parseFloat(scr.style.top)||0;el.style.top=top+"px";el.style.left=scr.offsetLeft+"px";el.style.width=scr.offsetWidth+"px";el.style.height=(ph.offsetHeight-top)+"px"}
-function stateShow(kind,ms){stateHide();var look=D.card.states[kind],el=document.createElement("div");el.className="stv st-"+kind+" look-"+look;el.setAttribute("role",kind==="done"?"status":"alert");var h="";
-  if(kind==="loading"){
-    if(look==="skeleton")h='<div class="sk sk-hero"></div><div class="sk-pad"><div class="sk sk-ey"></div><div class="sk sk-h"></div><div class="sk sk-l"></div><div class="sk sk-l s"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div>';
-    else if(look==="spinner")h='<div class="st-mid"><span class="st-spin" aria-hidden="true"></span><b>'+TXH("state_loading")+'</b></div>';
+/* one state's parts: the registry's (the states loader and empty, the message, the button's done, the bubble, the panel); the mascot's
+   loader and the AR looks are the card's own, on the tokens */
+function stateBody(kind,look){var btn=function(w){return compHtml("button",{label:w,kind:"tonal",attrs:' data-stclose="1"'})};
+  if(kind==="loading"){var h;
+    if(look==="skeleton"||look==="tiles"||look==="spinner")h=compHtml("states",{look:look,shape:"card",label:look==="skeleton"?"":TXT("state_loading")});
     else if(look==="mascot")h='<div class="st-mid">'+stMascot("hop")+'<b>'+TXH("state_loading")+'</b></div>';
-    else if(look==="tiles")h='<div class="st-mid">'+tiles9()+'<b>'+TXH("state_loading")+'</b></div>';
-    else h='<div class="st-scanline" aria-hidden="true"></div><div class="st-dots" aria-hidden="true">'+[[22,30],[64,22],[40,48],[78,56],[30,70],[58,78]].map(function(p,i){return'<i style="left:'+p[0]+'%;top:'+p[1]+'%;--d:'+i*0.25+'s"></i>'}).join("")+'</div><div class="st-pill">'+TXH("state_loading")+'</div>';
-    var slow='<div class="st-slow">'+TXH("state_slow")+'</div>';h=h.indexOf('<div class="st-mid">')===0?h.replace(/<\/div>$/,slow+'</div>'):h+slow}/* in the centred column, under Loading; else at the foot */
-  else if(kind==="lost"){var txt='<b>'+TXH("state_lost_title")+'</b><span>'+TXH("state_lost_line")+'</span>';
-    h=look==="frame"?'<div class="st-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="st-phone" aria-hidden="true"></div><div class="st-card">'+txt+'</div>':
-      look==="mascot"?'<div class="st-card">'+stMascot("look")+txt+'</div>':'<div class="st-card">'+sicon("visit",28)+txt+'</div>'}
-  else if(kind==="empty")h='<div class="st-mid">'+(look==="mascot"?stMascot("tilt"):sicon("visit",30))+'<b>'+TXH("state_empty_title")+'</b><span>'+TXH("state_empty_line")+'</span><button type="button" class="st-btn" data-stclose="1">'+TXH("state_empty_action")+'</button></div>';
-  else if(kind==="offline")h=look==="banner"?'<div class="st-banner"><span><b>'+TXH("state_offline_title")+'</b> · '+TXH("state_offline_line")+'</span><button type="button" data-stclose="1">'+TXH("state_retry")+'</button></div>':
-      '<div class="st-mid">'+stMascot("tilt")+'<b>'+TXH("state_offline_title")+'</b><span>'+TXH("state_offline_line")+'</span><button type="button" class="st-btn" data-stclose="1">'+TXH("state_retry")+'</button></div>';
-  else if(kind==="done")h=look==="button"?'<button type="button" class="st-morph"><span class="a">'+TXH("state_save_answer")+'</span><span class="b">✓ '+TXH("state_done")+'</span></button>':
-      look==="toast"?'<div class="st-toast">✓ '+TXH("state_done")+'</div>':'<div class="st-bubble">'+stMascot("hop")+'<span>'+TXH("state_done")+'!</span></div>';
-  el.innerHTML=h;ph.appendChild(el);
+    else h='<div class="st-scanline" aria-hidden="true"></div><div class="st-dots" aria-hidden="true">'+[[22,30],[64,22],[40,48],[78,56],[30,70],[58,78]].map(function(p,i){return'<i style="left:'+p[0]+'%;top:'+p[1]+'%;--d:'+i+'"></i>'}).join("")+'</div>'+
+      '<div class="st-place st-pill">'+compHtml("message",{form:"toast",text:TXT("state_loading")})+'</div>';
+    return h+'<div class="st-place st-slow">'+compHtml("message",{form:"toast",text:TXT("state_slow")})+'</div>'}
+  if(kind==="lost"){var art=look==="mascot"?stMascot("look"):look==="simple"?uiIcon("frame"):"",card='<div class="st-card">'+compHtml("panel",{kind:"solid",lead:art,title:TXT("state_lost_title"),body:TXT("state_lost_line")})+'</div>';
+    return look==="frame"?'<div class="st-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="st-phone" aria-hidden="true"></div>'+card:card}
+  if(kind==="empty")return compHtml("states",{form:"empty",art:look==="mascot"?stMascot("tilt"):"",icon:"sliders",title:TXT("state_empty_title"),text:TXT("state_empty_line"),cta:btn(TXT("state_empty_action"))});
+  if(kind==="offline")return look==="banner"?compHtml("message",{form:"banner",icon:"cloud",text:TXT("state_offline_title")+" · "+TXT("state_offline_line"),actions:[TXT("state_retry")]}):
+    compHtml("states",{form:"empty",art:stMascot("tilt"),title:TXT("state_offline_title"),text:TXT("state_offline_line"),cta:btn(TXT("state_retry"))});
+  /* done: on the button (Save answer, then the button's done state), a toast, or the mascot's bubble */
+  return look==="button"?'<span class="st-morph">'+compHtml("button",{label:TXT("state_save_answer")})+'</span>':look==="toast"?compHtml("message",{form:"toast",icon:"check",text:TXT("state_done")}):
+    '<div class="st-bubble">'+stMascot("hop")+compHtml("bubble",{text:TXT("state_done")+"!",tail:"left"})+'</div>'}
+function stateShow(kind,ms){stateHide();var look=D.card.states[kind],el=document.createElement("div");el.className="stv st-"+kind+" look-"+look;el.setAttribute("role",kind==="done"?"status":"alert");
+  el.innerHTML=stateBody(kind,look);ph.appendChild(el);
   if(kind==="loading"&&look!=="scan"||kind==="empty"||kind==="offline"&&look==="mascot")stSheetBox(el);
-  if(kind==="offline"&&look==="banner")el.style.top=(parseFloat(scr.style.top)||0)+(ui.stop==="full"?64:0)+"px";
-  if(kind==="done"){var nb=document.getElementById("navbar"),p=ph.getBoundingClientRect(),k=p.height/ph.offsetHeight,b=24;if(nb&&getComputedStyle(nb).display!=="none")b=Math.round((p.bottom-nb.getBoundingClientRect().top)/k)+14;el.style.bottom=b+"px";
-    if(look==="button")setTimeout(function(){var m=el.querySelector(".st-morph");if(m)m.classList.add("done")},700)}
+  /* the banner under the card's top bar at Full (its band: a touch target and its gap) */
+  if(kind==="offline"&&look==="banner")el.style.top=(parseFloat(scr.style.top)||0)+(ui.stop==="full"?parseFloat(themeVar("--ts-touch-target"))+parseFloat(themeVar("--ts-space-4")):0)+"px";
+  if(kind==="done"){var nb=document.getElementById("navbar"),p=ph.getBoundingClientRect(),k=p.height/ph.offsetHeight,b=parseFloat(themeVar("--ts-space-5"));if(nb&&getComputedStyle(nb).display!=="none")b=Math.round((p.bottom-nb.getBoundingClientRect().top)/k)+parseFloat(themeVar("--ts-space-3"));el.style.bottom=b+"px";
+    if(look==="button")setTimeout(function(){var m=el.querySelector(".st-morph");if(m){m.innerHTML=compHtml("button",{label:TXT("state_done"),state:"done"});m.classList.add("done")}},700)}
   if(kind==="loading")ui.stSlow=setTimeout(function(){el.classList.add("slow")},4000);
   ui.stTimer=setTimeout(stateHide,ms||(kind==="loading"?5600:kind==="done"?2600:4800))}
 function stateHide(){clearTimeout(ui.stTimer);clearTimeout(ui.stSlow);ph.querySelectorAll(".stv").forEach(function(x){x.remove()})}

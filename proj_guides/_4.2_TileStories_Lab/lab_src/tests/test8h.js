@@ -13,7 +13,7 @@ const LOOKS = { loading: ['skeleton', 'spinner', 'mascot', 'tiles', 'scan'], los
   // the lowest contrast of the state's words over the colour really behind them (its own box; over the camera, its own pill)
   await R(`window.stContrast=function(){var lum=function(c){var m=c.match(/[\\d.]+/g).map(Number);return [m[0],m[1],m[2]].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)};
     var bgOf=function(el){while(el&&el!==document.body){var c=getComputedStyle(el).backgroundColor,m=c.match(/[\\d.]+/g);if(m&&(m.length<4||+m[3]>.5))return c;el=el.parentElement}return "rgb(255,255,255)"};
-    var min=99,worst="";ph.querySelectorAll(".stv b,.stv span:not(.st-mascot),.stv .st-pill,.stv .st-toast,.stv button,.stv .st-slow").forEach(function(el){if(!el.textContent.trim()||!el.getClientRects().length||getComputedStyle(el).opacity==="0")return;
+    var min=99,worst="";ph.querySelectorAll(".stv b,.stv p,.stv span:not(.st-mascot):not(.st-place),.stv small,.stv button").forEach(function(el){if(!el.textContent.trim()||!el.getClientRects().length||getComputedStyle(el).opacity==="0")return;
       var a=lum(getComputedStyle(el).color),c=lum(bgOf(el)),r=(Math.max(a,c)+.05)/(Math.min(a,c)+.05);if(r<min){min=r;worst=el.className||el.tagName}});return [Math.round(min*100)/100,worst]}`);
   for (const dark of [false, true]) for (const k of Object.keys(LOOKS)) for (const l of LOOKS[k]) {
     await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";D.card.states.${k}="${l}";stateTry("${k}")`); await p.waitForTimeout(k === 'done' ? 1700 : 1000);
@@ -23,7 +23,7 @@ const LOOKS = { loading: ['skeleton', 'spinner', 'mascot', 'tiles', 'scan'], los
   }
   // the words are the state's own (Languages & Terms), the done button turns into Saved
   await R('P.profile.mode="phone";D.card.states.done="button";stateTry("done")'); await p.waitForTimeout(1700);
-  ok('On the button: the action turns into \u2713 Saved', await R('var m=ph.querySelector(".st-morph");m&&m.classList.contains("done")&&getComputedStyle(m.querySelector(".b")).opacity==="1"&&m.querySelector(".b").textContent.indexOf("Saved")>0'));
+  ok('On the button: the action turns into the done state of the button, ✓ Saved', await R('var m=ph.querySelector(".st-morph"),b=m&&m.querySelector(".ts-btn--done");!!b&&m.classList.contains("done")&&!!b.querySelector(".ts-btn__mark svg")&&b.textContent.indexOf("Saved")>=0'));
   await R('D.words.tx.state_lost_title={en:"Wall?",pt:"Parede?"};D.card.states.lost="frame";stateTry("lost")'); await p.waitForTimeout(900);
   ok('the words come from Languages & Terms', await R('ph.querySelector(".st-lost b").textContent') === 'Wall?');
   // Reduce Motion: nothing in a state moves

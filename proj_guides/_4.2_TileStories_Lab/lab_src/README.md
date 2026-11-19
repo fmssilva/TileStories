@@ -191,6 +191,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       lists, `core/content`'s `poiList`): each tab's first line (`EDITOR_INDEX.md` §0.2) and opening state by a real click, every node's TODO
       lines with their rounds, Places' three lists, a POI opened, Move later in the list and on the phone, Undo, no "Global Scene": every
       tab opens on it. `MUTATE=1` turns [outline], [todo], [places] and [name] red.
+    - `test11c` (about 150 s): the reach test's card half, the looks (`tests/reachcard.js`, COMPONENT_MAP §4): every card part on its
+      resolved tokens in Premium and Playful x light and dark, the fixed values fixed, no literal in their rules, §4's table and the test one
+      list: every card part stands on the theme through it.
     <!-- /core set -->
   - **Full tests, every 12-15 rounds and before a hand-off to Unity:** `tests/runtest8.ps1`, then `node run_tests.js` (every file,
     about 2 h at round 17's timings), then every mutation the tests name (`MUTATE=1`); the results replace `tests_baseline.json`
@@ -592,6 +595,23 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     Off every block shadow; [status] Verified and Draft badges, the quiz's ✓ and ✗; [dense] the Status scale, the viewer's counter, the
     Hold ring's word and the picture tags at Text L in the four looks; [rows] the new rows on 1.2 and their click counts. `MUTATE=1`:
     [tokens], [media], [edge], [floor], [knobs], [status], [dense] turn red.
+  - *The card's states, cues and panels, merge P3.3b2* (`card/states`, `card/hints`, `card/terms`, `phone/settings`, `audiences/*`,
+    `screen/explore`, `components/type`, `components/talk`, `components/lists`, `components/registry`'s icons, `editor/app-tab`'s Fonts and UI
+    icons): `tests/test11b.js` (about 4 min): [states] each loading look, the banner, the toast, the done button, the bubble, the empty
+    and lost states drawn by their registry parts in the four looks (real clicks on the Editor's looks and Try), on their tokens, and no
+    literal in `card/states.*`; [cues] the tip the message, the ring the halo ring, the glow the ring tint, the sweep and the slide one pulse
+    on the swing curve, Reduce Motion (a real click) turning the ring and the glow still, the tip a fade, the sweep and the slide skipped,
+    the AR scan's loops stopped under Reduced and Calm; [terms] the popup's CSS out of `editor/` and read by the ratchet, a real tap on a
+    word opening the anchored Panel on its tokens in the four looks; [panels] Settings, See it as at Text S (13 or more), Who's exploring
+    with the Family ornament, Explore, each by real taps on their tokens; [assets] 1.2's Fonts and UI icons reached by real clicks
+    (counted), each Aa in its look's font token, every icon uiIcon()'s, no inline <svg> icon in the round's files, the TODO line gone.
+    `MUTATE=1`: [states], [cues], [terms], [panels], [assets] turn red.
+    `tests/test11c.js` (about 2.5 min, in the core set) and `tests/test11d.js` (about 3 min): [reach-card] the reach test's card half
+    (COMPONENT_MAP §4; one module, `tests/reachcard.js`, in two files to stay near 3 min each): every card part of §4's table read with the
+    profile bar's real clicks, each value equal to its resolved token: 11c in Premium and Playful x light and dark, with the fixed values
+    the same in light and dark, a static scan of the listed parts' rules for literals, and §4's table and the parts one list; 11d at Text S
+    and L, as Family and Expert and under Reduced (a part §4 marks "--" for an option skipped there), the loops still under Reduced, each
+    value following its token when the token changes. `MUTATE=1` turns [reach-card] red in both.
   - *The component registry, merge P3.2* (`components/registry`, `buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`,
     `type`, `card`, `editor/app-tab`'s Components, `core/theme`'s D2-D9 and card metrics): `tests/test10v.js` [registry] the 27 components
     (P3.2's 20 and P3.3a's card parts, which have no app option: their home is the Detail Card) with their Unity homes, defaults and kit

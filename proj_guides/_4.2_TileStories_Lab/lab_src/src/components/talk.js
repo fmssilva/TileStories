@@ -30,12 +30,14 @@ componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubb
 componentDef("choice",{name:"Choice",family:"talk",cls:"ts-choice",unity:"ChoiceView (new): card-quiz__choice (--correct / --wrong, the marks, the explanation), card-poll__option (fill, percent)",
   options:[{key:"selected",label:"Selected",values:["ring","fill"],labels:["Ring and ✓","Accent fill and ✓"],def:"ring",varies:["theme"],
     help:"How a picked answer shows it before the result: the accent's ring and a ✓ (W's option card), or the accent fill and a ✓. A look may pick its own (Playful: Accent fill)."}],
-  props:[["layout","list / grid / true-false (F26)"],["result","✓ / ✗ marks and the line (F25a)"],["picture","picture answers (F25b)"],["fill","the poll's fill and percent (F25c)"]],
-  // p: {layout, items:[{text, pic, pct}], sel, correct, explain, poll, kit}
+  props:[["layout","list / grid / true-false (F26)"],["result","✓ / ✗ marks and the line (F25a)"],["picture","picture answers (F25b)"],["fill","the poll's fill and percent (F25c)"],
+    ["option","an icon tile and a line under the words (W's option card: the audience, the look, the time)"]],
+  // p: {layout, items:[{text, line, icon, pic, pct, attrs (the host's data hooks)}], sel, correct, explain, poll, kit}
   html:function(p){var lay=p.layout||"list",res=p.correct!=null&&p.sel>=0,mark=function(k){return'<span class="ts-choice__mark ts-choice__mark--'+k+'">'+uiIcon(k==="wrong"?"close":"check")+'</span>'};
     return'<div class="'+compCls("choice",[lay])+'" role="radiogroup">'+p.items.map(function(it,i){var st=res?(i===p.correct?"correct":i===p.sel?"wrong":""):i===p.sel?"on":"";
-      return'<button type="button" role="radio" aria-checked="'+(i===p.sel)+'" class="ts-choice__opt'+(st?" ts-choice__opt--"+st:"")+(p.poll?" ts-choice__opt--poll":"")+'"'+(p.kit?' data-kit="choice:'+p.kit+"."+i+'"':"")+(p.poll?' style="--p:'+it.pct+'%"':"")+'>'+
-        (p.poll?'<i class="ts-choice__fill"></i>':"")+(it.pic?'<span class="ts-choice__pic" style="background-image:url('+it.pic+')"></span>':"")+'<span class="ts-choice__text">'+esc(it.text)+'</span>'+
+      return'<button type="button" role="radio" aria-checked="'+(i===p.sel)+'" class="ts-choice__opt'+(st?" ts-choice__opt--"+st:"")+(p.poll?" ts-choice__opt--poll":"")+'"'+(p.kit?' data-kit="choice:'+p.kit+"."+i+'"':"")+(p.poll?' style="--p:'+it.pct+'%"':"")+(it.attrs||"")+'>'+
+        (p.poll?'<i class="ts-choice__fill"></i>':"")+(it.pic?'<span class="ts-choice__pic" style="background-image:url('+it.pic+')"></span>':"")+(it.icon?'<span class="ts-choice__icon">'+uiIcon(it.icon)+'</span>':"")+
+        '<span class="ts-choice__text">'+esc(it.text)+(it.line?'<small class="ts-choice__sub">'+esc(it.line)+'</small>':"")+'</span>'+
         (p.poll?'<b class="ts-choice__pct">'+esc(fmtNum(it.pct))+'%</b>':"")+(st==="correct"?mark("correct"):st==="wrong"?mark("wrong"):st==="on"||(p.poll&&i===p.sel)?mark("on"):"")+'</button>'}).join("")+'</div>'+
       (res&&p.explain?'<p class="ts-choice__line">'+esc(p.explain[p.sel===p.correct?0:1])+'</p>':"")},
   kit:function(){var K=ui.kit,men=[{text:L(KIT_TALK.m1)},{text:L(KIT_TALK.m2)},{text:L(KIT_TALK.m3)}];

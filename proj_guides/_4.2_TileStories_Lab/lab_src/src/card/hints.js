@@ -20,14 +20,20 @@ function cueEl(about){if(about==="grab")return document.getElementById("grab");
 var CUE_WHY={grab:"the card opened at Half",locate:"the Locate Button on the screen",navbar:"the Navigation Bar shows",ba:"a Before / After in view",strip:"a strip with more to the side in view",term:"an underlined word in view"};
 /* the cues' elements on the screen now, in words (the scheduler's context: plain data); the grabber only as the card opens at Half */
 function cueTargets(opening){var o={};Object.keys(CUE_WHY).forEach(function(k){if(k==="grab"&&!(opening&&ui.view==="card"&&ui.stop==="half"))return;if(cueEl(k))o[k]=CUE_WHY[k]});return o}
-/* ----- the looks (unchanged): each gives how long it plays (ms); the Locate label stays until it has been seen 4 s ----- */
+/* ----- the looks, on the tokens: each gives how long it plays (ms); the Locate label stays until it has been seen 4 s. The tip is the
+   message (a toast) in its place over the bar; the ring the halo ring growing out; the glow the accent's wash tint; the sweep and the
+   slide one pulse long on the swing curve (--ts-duration-pulse, --ts-ease-in-out: Reduced and Cuts reach them; the two skip under Reduce
+   Motion, the scheduler's reduce:"skip"); the ring and the tip become fades under Reduce Motion (hints.css) ----- */
 function hintNavbar(nb){var p=ph.getBoundingClientRect(),k=p.height/ph.offsetHeight,r=nb.getBoundingClientRect(),tip=document.createElement("div");
-  tip.className="hinttip";tip.setAttribute("role","status");tip.textContent=TXT("hint_navbar");tip.style.bottom=Math.round((p.bottom-r.top)/k+10)+"px";ph.appendChild(tip);
-  nb.classList.remove("hintring");void nb.offsetWidth;nb.classList.add("hintring");setTimeout(function(){tip.remove();nb.classList.remove("hintring")},3200);return 3400}
-function hintSweep(ba){var x0=parseFloat(ba.style.getPropertyValue("--x"))||50,t0=performance.now(),stop=false;ba.addEventListener("pointerdown",function(){stop=true},{once:true});
-  (function f(){var t=Math.min(1,(performance.now()-t0)/1400);if(stop)return;ba.style.setProperty("--x",(x0-12*Math.sin(2*Math.PI*t)).toFixed(1)+"%");if(t<1)requestAnimationFrame(f);else ba.style.setProperty("--x",x0+"%")})();return 1600}
-function hintStrip(st){st.animate([{transform:"none"},{transform:"translateX(-40px)",offset:.45},{transform:"none"}],{duration:1100,easing:"ease-in-out"});return 1400}
-function hintTerm(tm){tm.classList.remove("hintglow");void tm.offsetWidth;tm.classList.add("hintglow");setTimeout(function(){tm.classList.remove("hintglow")},2100);return 2200}
+  tip.className="hinttip";tip.setAttribute("role","status");tip.innerHTML=compHtml("message",{form:"toast",text:TXT("hint_navbar")});tip.style.bottom=Math.round((p.bottom-r.top)/k+parseFloat(themeVar("--ts-space-3")))+"px";ph.appendChild(tip);
+  nb.classList.remove("hintring");void nb.offsetWidth;nb.classList.add("hintring");setTimeout(function(){tip.classList.add("hinttip--out")},3200-themeMs("--ts-duration-fade"));
+  setTimeout(function(){tip.remove();nb.classList.remove("hintring")},3200);return 3400}
+function hintSweep(ba){var x0=parseFloat(ba.style.getPropertyValue("--x"))||50,t0=performance.now(),d=themeMs("--ts-duration-pulse"),stop=false;ba.addEventListener("pointerdown",function(){stop=true},{once:true});
+  (function f(){var t=Math.min(1,(performance.now()-t0)/d);if(stop)return;ba.style.setProperty("--x",(x0-12*Math.sin(2*Math.PI*t)).toFixed(1)+"%");if(t<1)requestAnimationFrame(f);else ba.style.setProperty("--x",x0+"%")})();return d+200}
+function hintStrip(st){var d=themeMs("--ts-duration-pulse"),x="translateX(-"+themeVar("--ts-space-6")+")";
+  st.animate([{transform:"none"},{transform:x,offset:.45},{transform:"none"}],{duration:d,easing:themeVar("--ts-ease-in-out")});return d+300}
+/* the glow is held at least 2 s (a reading time): under Reduce Motion it stands still for that long instead of pulsing */
+function hintTerm(tm){var hold=Math.max(themeMs("--ts-duration-pulse"),2000);tm.classList.remove("hintglow");void tm.offsetWidth;tm.classList.add("hintglow");setTimeout(function(){tm.classList.remove("hintglow")},hold);return hold+200}
 function cueLabel(){ui.locFolded=false;ui.locShown=0;var lb=locLabel();if(lb){lb.classList.remove("ts-locate__label--fold");locFit()}return Infinity}
 /* a cue starts (guidance/service.js): its look on its element; null when the element is not there; a moving cue under Reduce Motion plays nothing */
 function cueStart(c){var it=c.item,el=cueEl(it.about);if(!el)return null;if(it.reduce==="skip"&&motionOf("cue")!=="play")return 0;

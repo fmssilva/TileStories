@@ -48,6 +48,14 @@
   border:var(--ts-outline-width) solid var(--ts-outline);border-radius:var(--ts-radius-m);background:var(--ts-surface);color:var(--ts-ink);text-align:left;cursor:pointer;overflow:hidden;
   box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge);font:600 var(--ts-size-body)/1.3 var(--ts-font-body);transition:background-color var(--ts-duration) var(--ts-ease)}
 .ts-choice__text{position:relative;flex:1;min-width:0}
+/* the option card's icon tile and its line (W's audience cards) */
+.ts-choice__icon{position:relative;display:grid;place-items:center;flex:none;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);border-radius:var(--ts-radius-m);
+  background:var(--ts-result-fill);color:var(--ts-accent-text)}
+.ts-choice__icon .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+.ts-choice__sub{display:block;margin-top:var(--ts-space-1);font:400 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
+/* on the accent fill (the option's chosen state in Fill, and Playful's) the line and the tile take the fill's words */
+.ts-choice--selected-fill .ts-choice__opt--on .ts-choice__sub,.ts-look-playful .ts-choice__opt--on .ts-choice__sub{color:var(--ts-on-accent)}
+.ts-choice--selected-fill .ts-choice__opt--on .ts-choice__icon,.ts-look-playful .ts-choice__opt--on .ts-choice__icon{color:var(--ts-on-accent);background:color-mix(in srgb,var(--ts-on-accent) calc(var(--ts-tint-wash) * 1%),transparent)}
 .ts-choice__mark{position:relative;display:grid;place-items:center;flex:none;width:var(--ts-space-5);height:var(--ts-space-5);border-radius:var(--ts-radius-round)}
 .ts-choice__mark--on{background:var(--ts-accent);color:var(--ts-on-accent)}
 .ts-choice__mark--correct{background:var(--ts-correct);color:var(--ts-surface)}

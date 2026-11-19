@@ -10,8 +10,9 @@ function taggedCount(){return Object.keys(D.wall.tags).filter(function(k){return
 function lensName(id){var l=D.wall.lenses.filter(function(x){return x.id===id})[0];return l?L(l.name):id}
 function fitsLens(tags){return!P.lens||!tags||!tags.length||tags.indexOf(P.lens)>=0}
 /* the chip row: under the hero on the card, and at the top of the story page */
-function lensBar(){return'<div class="lensbar" role="toolbar" aria-label="'+TXH("lens_label")+'"><span class="lbl">'+TXH("lens_label")+'</span><div class="chips">'+
-  [["",TXT("lens_all")]].concat(D.wall.lenses.map(function(l){return[l.id,L(l.name)]})).map(function(c){return'<button type="button" data-lens="'+c[0]+'" aria-pressed="'+(P.lens===c[0])+'">'+esc(c[1])+'</button>'}).join("")+'</div></div>'}
+/* the registry's parts: the label the eyebrow role, a scrolling chip row of filter chips (one chosen) */
+function lensBar(){return'<div class="lensbar" role="toolbar" aria-label="'+TXH("lens_label")+'"><span class="lbl '+compCls("type",["eyebrow"])+'">'+TXH("lens_label")+'</span>'+
+  compHtml("chipRow",{layout:"scroll",chips:[["",TXT("lens_all")]].concat(D.wall.lenses.map(function(l){return[l.id,L(l.name)]})).map(function(c){return compHtml("chip",{label:c[1],on:P.lens===c[0],attrs:' data-lens="'+c[0]+'"'})})})+'</div>'}
 on("renderPhone.after",function(keep){lensApply()});
 function lensApply(){scr.querySelectorAll(".lensbar").forEach(function(b){b.remove()});scr.querySelectorAll(".lenshidden,.lensmark").forEach(function(e){e.classList.remove("lenshidden","lensmark")});scr.querySelectorAll(".lensbadge").forEach(function(e){e.remove()});
   if(!lensOn()){P.lens="";return}
@@ -21,15 +22,15 @@ function lensApply(){scr.querySelectorAll(".lensbar").forEach(function(b){b.remo
   var els=[].slice.call(scr.querySelectorAll("[data-ref]")).filter(function(e){return/^[rb]:/.test(e.dataset.ref)}),lastHead=null,headShown=false;
   els.forEach(function(e){var r=e.dataset.ref,isHead=r.indexOf("r:")===0&&(byId(D.poi.story,r.slice(2))||{}).kind==="heading";
     if(isHead){if(lastHead&&!headShown)lastHead.classList.add("lenshidden");lastHead=e;headShown=false;return}
-    var tg=D.wall.tags[r],show=fitsLens(tg);if(!show)e.classList.add("lenshidden");else{headShown=true;if(P.lens&&tg&&tg.indexOf(P.lens)>=0){var host=e.querySelector(":scope > .mv")||e;host.classList.add("lensmark");host.insertAdjacentHTML("afterbegin",'<span class="lensbadge">'+esc(lensName(P.lens))+'</span>')}}});
+    var tg=D.wall.tags[r],show=fitsLens(tg);if(!show)e.classList.add("lenshidden");else{headShown=true;if(P.lens&&tg&&tg.indexOf(P.lens)>=0){var host=e.querySelector(":scope > .mv")||e;host.classList.add("lensmark");host.insertAdjacentHTML("afterbegin",'<span class="lensbadge">'+compHtml("badge",{text:lensName(P.lens)})+'</span>')}}});
   if(lastHead&&!headShown&&P.lens)lastHead.classList.add("lenshidden");
   /* the chosen chip is always in view in its row */
-  scr.querySelectorAll(".lensbar .chips").forEach(function(c){var pr=c.querySelector("[aria-pressed=true]");if(pr)c.scrollLeft=Math.max(0,pr.offsetLeft-c.offsetLeft-12)})}
+  scr.querySelectorAll(".lensbar .ts-chiprow__in").forEach(function(c){var pr=c.querySelector("[aria-checked=true]");if(pr)c.scrollLeft=Math.max(0,pr.offsetLeft-c.offsetLeft-12)})}
 /* a tap on a chip: the lens changes in place; the first core block in view stays where it was on the screen */
 ph.addEventListener("click",function(e){var c=e.target.closest("[data-lens]");if(!c)return;e.stopPropagation();
   var top=scr.getBoundingClientRect().top,anchor=null,y=0;[].slice.call(scr.querySelectorAll("[data-ref]")).some(function(el){var r=el.getBoundingClientRect();if(r.bottom>top+60&&!(D.wall.tags[el.dataset.ref]||[]).length&&!el.classList.contains("lenshidden")){anchor=el;y=r.top;return true}});
   P.lens=c.dataset.lens;lensApply();if(anchor&&anchor.isConnected)scr.scrollTop+=anchor.getBoundingClientRect().top-y;
-  var bar=scr.querySelector(".lensbar [aria-pressed=true]");if(bar)bar.focus({preventScroll:true})},true);
+  var bar=scr.querySelector(".lensbar [aria-checked=true]");if(bar)bar.focus({preventScroll:true})},true);
 /* the guide plays the core steps and the lens's own */
 on("stepFits.ok",function(ok,st){return ok&&fitsLens(st.topics)});
 

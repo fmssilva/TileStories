@@ -1,59 +1,50 @@
-/* v8h: Loading & states. Words in --ts-ink on --ts-sheet-open / --ts-surface-2 (light and dark), the accent only on marks */
-.stv{position:absolute;z-index:13;color:var(--ts-ink);font-family:var(--body)}
-.stv b{font:700 calc(16px*var(--ts-text-step,1))/1.25 var(--body)}.stv span{font:400 calc(14px*var(--ts-text-step,1))/1.4 var(--body);color:var(--ts-ink-2)}
-.st-loading.look-skeleton,.st-loading.look-spinner,.st-loading.look-mascot,.st-loading.look-tiles,.st-empty,.st-offline.look-mascot{background:var(--ts-sheet-open);border-radius:22px 22px 0 0;overflow:hidden}
-.st-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:0 40px}
-/* skeleton: the card's own shapes */
-.sk{--sk:color-mix(in srgb,var(--ts-ink) 9%,var(--ts-sheet-open));background:linear-gradient(90deg,var(--sk) 0%,color-mix(in srgb,var(--ts-ink) 3%,var(--ts-sheet-open)) 45%,var(--sk) 90%);background-size:220% 100%;animation:shim 1.4s linear infinite;border-radius:10px}
-@keyframes shim{0%{background-position:120% 0}100%{background-position:-120% 0}}
-.sk-hero{height:46%;border-radius:0}.sk-pad{padding:20px}.sk-ey{width:30%;height:10px;margin-bottom:12px}.sk-h{width:72%;height:24px;margin-bottom:14px}.sk-l{height:12px;margin-bottom:9px}.sk-l.s{width:60%}.sk-card{height:86px;margin-top:16px;border-radius:16px}
-/* spinner */
-.st-spin{width:38px;height:38px;border-radius:50%;border:3.5px solid color-mix(in srgb,var(--ts-accent) 20%,transparent);border-top-color:var(--ts-accent);animation:spin .9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-/* the mascot */
-.st-mascot{display:block;width:64px;height:64px}.st-mascot svg{width:100%;height:100%}
-.st-mascot.hop{animation:sthop 1.1s ease-in-out infinite}@keyframes sthop{0%,100%{transform:translateY(0)}45%{transform:translateY(-12px) rotate(-4deg)}60%{transform:translateY(0) scaleY(.94)}}
-.st-mascot.look{animation:stlook 2.4s ease-in-out infinite}@keyframes stlook{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
-.st-mascot.tilt{transform:rotate(-10deg)}
-/* azulejo tiles: nine turn over in a wave */
-.st-tiles{display:grid;grid-template-columns:repeat(3,26px);gap:4px;perspective:300px}
-.st-tiles i{width:26px;height:26px;border-radius:4px;background:radial-gradient(circle at 0 0,var(--ts-accent) 0 7px,transparent 7.5px),radial-gradient(circle at 100% 100%,var(--ts-accent) 0 7px,transparent 7.5px),radial-gradient(circle,var(--ts-accent) 0 3px,transparent 3.5px),color-mix(in srgb,var(--ts-accent) 10%,var(--ts-sheet-open));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ts-accent) 30%,transparent);animation:tileflip 1.8s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes tileflip{0%,55%,100%{transform:rotateY(0)}25%{transform:rotateY(180deg)}}
-/* AR scan: over the camera */
+/* v8h: Loading & states (card/states.js): the registry's parts (the states loader and empty, the message, the button's done state, the
+   bubble, the panel) placed over the card or the camera; the mascot's loader and the AR looks (scan, lost) are the card's own, on the
+   tokens: over the camera the marks are --ts-on-scrim with the text halo (legible on any picture). Words in --ts-ink on --ts-sheet-open. */
+.stv{position:absolute;z-index:var(--ts-layer-cue);color:var(--ts-ink);font-family:var(--ts-font-body)}
+.st-loading.look-skeleton,.st-loading.look-spinner,.st-loading.look-mascot,.st-loading.look-tiles,.st-empty,.st-offline.look-mascot{background:var(--ts-sheet-open);border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0;overflow:hidden}
+.st-loading > .ts-state--card{position:absolute;inset:0}
+.st-mid,.st-loading > .ts-state--labelled,.stv > .ts-state--empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-3);padding:0 var(--ts-space-6);text-align:center}
+.st-mid b{font:700 var(--ts-size-body)/1.25 var(--ts-font-body)}
+/* the mascot (the card's own loader, the empty and offline art, the done bubble) */
+.st-mascot{display:block;width:var(--ts-thumb-size);height:var(--ts-thumb-size)}.st-mascot svg{width:100%;height:100%}
+/* tween: the hop and the look (Unity: MotionService loops, still under Calm and Reduced) */
+.st-mascot.hop{animation:sthop var(--ts-duration-pulse) var(--ts-ease-in-out) infinite}@keyframes sthop{0%,100%{translate:0 0;rotate:0deg;scale:1}45%{translate:0 -20%;rotate:-4deg}60%{translate:0 0;rotate:0deg;scale:1 .94}}
+.st-mascot.look{animation:stlook var(--ts-duration-pulse) var(--ts-ease-in-out) infinite}/* tween: a loop of the state (Unity: MotionService) */ @keyframes stlook{0%,100%{rotate:0deg}25%{rotate:-12deg}75%{rotate:12deg}}
+.st-mascot.tilt{rotate:-10deg}
+/* a message placed at the foot (Still loading; the scan's words over the camera) */
+.st-place{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:var(--ts-space-5);display:flex;justify-content:center;pointer-events:none}
+.st-slow{opacity:0;transition:opacity var(--ts-duration-slow) var(--ts-ease)}.stv.slow .st-slow{opacity:1}
+/* AR scan: over the camera, above the guide's button and the card's peek */
 .st-loading.look-scan,.st-lost{inset:0}
-.st-scanline{position:absolute;left:8%;right:8%;height:2px;top:20%;background:linear-gradient(90deg,transparent,#7fe3c4,transparent);box-shadow:0 0 14px 3px rgba(127,227,196,.55);animation:scan 2.2s ease-in-out infinite alternate}
-@keyframes scan{to{top:62%}}
-.st-dots i{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px #7fe3c4;opacity:0;animation:dot 1.6s ease-in-out infinite;animation-delay:var(--d)}
+.st-loading.look-scan .st-pill{bottom:calc(var(--ts-touch-target) * 4)}.st-loading.look-scan .st-slow{bottom:calc(var(--ts-touch-target) * 3)}
+/* tween: the scan line sweeps, the points blink (Unity: MotionService tweens of top and opacity) */
+.st-scanline{position:absolute;left:8%;right:8%;height:var(--ts-chosen-border);top:20%;background:linear-gradient(90deg,var(--ts-clear),var(--ts-on-scrim),var(--ts-clear));box-shadow:var(--ts-shadow-text);
+  animation:scan var(--ts-duration-pulse) var(--ts-ease-in-out) infinite alternate   /* unity: ramp (a tinted line sprite) */}
+/* tween: a loop of the state (Unity: MotionService) */ @keyframes scan{to{top:62%}}
+.st-dots i{position:absolute;width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-radius-round);background:var(--ts-on-scrim);box-shadow:var(--ts-shadow-text);opacity:0;
+  animation:dot var(--ts-duration-pulse) var(--ts-ease-in-out) infinite;animation-delay:calc(var(--ts-duration-slow) * var(--d))}
 @keyframes dot{40%,60%{opacity:1}}
-.st-pill{position:absolute;left:50%;bottom:190px;transform:translateX(-50%);background:rgba(20,24,30,.88);color:#fff;font:700 calc(13px*var(--ts-text-step,1))/1 var(--body);padding:9px 14px;border-radius:999px}
-.st-slow{position:absolute;left:24px;right:24px;bottom:18px;text-align:center;font:400 calc(13px*var(--ts-text-step,1))/1.35 var(--body);color:var(--ts-ink-2);opacity:0;transition:opacity .4s}
-.st-loading.look-scan .st-slow{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;color:#fff;background:rgba(20,24,30,.88);padding:8px 12px;border-radius:999px;bottom:148px}
-.st-mid .st-slow{position:static;margin-top:2px}
-.st-loading.look-skeleton .st-slow{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;background:var(--ts-sheet-open);padding:8px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-.stv.slow .st-slow{opacity:1}
-/* the wall not found */
+/* the wall not found: four corners breathe where the tiles should be, the phone tilts; the words on a panel */
 .st-frame{position:absolute;left:18%;right:18%;top:22%;height:30%}
-.st-frame i{position:absolute;width:34px;height:34px;border:3.5px solid #fff;filter:drop-shadow(0 0 6px rgba(0,0,0,.5));animation:breathe 1.8s ease-in-out infinite}
-.st-frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:10px 0 0 0}.st-frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
-.st-frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 10px}.st-frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 10px 0}
-@keyframes breathe{50%{transform:scale(1.08);opacity:.75}}
-.st-phone{position:absolute;left:50%;top:58%;width:30px;height:50px;margin-left:-15px;border:2.5px solid #fff;border-radius:7px;filter:drop-shadow(0 0 6px rgba(0,0,0,.5));animation:tiltp 2.6s ease-in-out infinite}
-@keyframes tiltp{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
-.st-card{position:absolute;left:20px;right:20px;bottom:28px;background:var(--ts-sheet-open);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.st-card svg{color:var(--ts-accent)}
-/* buttons, banner, toast, bubble, morph */
-.st-btn{margin-top:6px;appearance:none;border:1.5px solid var(--ts-accent);background:transparent;color:var(--ts-accent);font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);padding:11px 18px;border-radius:999px;cursor:pointer}
-.st-offline.look-banner{left:0;right:0}
-.st-banner{margin:0 12px;display:flex;align-items:center;gap:10px;background:var(--ts-ink);color:var(--ts-sheet-open);padding:10px 12px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.25);margin-top:8px;animation:drop .35s ease}
-.st-banner span{color:var(--ts-sheet-open);font-size:calc(13px*var(--ts-text-step,1))}.st-banner b{font-size:calc(13px*var(--ts-text-step,1))}.st-banner button{margin-left:auto;appearance:none;border:0;background:var(--ts-sheet-open);color:var(--ts-ink);font:700 calc(12px*var(--ts-text-step,1))/1 var(--body);padding:8px 10px;border-radius:999px;white-space:nowrap}
-@keyframes drop{from{transform:translateY(-12px);opacity:0}}
-.st-done{left:0;right:0;display:flex;justify-content:center;pointer-events:none}.st-done *{pointer-events:auto}
-.st-toast{background:var(--ts-ink);color:var(--ts-sheet-open);font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);padding:11px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:drop .3s ease}
-.st-bubble{display:flex;align-items:center;gap:8px}.st-bubble .st-mascot{width:46px;height:46px}.st-bubble span{background:var(--ts-sheet-open);color:var(--ts-ink);font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);padding:10px 14px;border-radius:16px 16px 16px 4px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.st-morph{position:relative;appearance:none;border:0;background:var(--ts-accent);color:var(--ts-sheet-open);font:700 calc(15px*var(--ts-text-step,1))/1 var(--body);height:46px;min-width:190px;padding:0 22px;border-radius:999px;overflow:hidden;transition:background .35s,min-width .35s;box-shadow:0 6px 18px rgba(0,0,0,.2)}
-.st-morph span{color:inherit;font:inherit;display:block;transition:transform .35s,opacity .35s}.st-morph .b{position:absolute;inset:0;display:grid;place-items:center;transform:translateY(100%);opacity:0}
-.st-morph.done{background:#1F6B3A;min-width:140px}.st-morph.done .a{transform:translateY(-100%);opacity:0}.st-morph.done .b{transform:none;opacity:1}
-.ts-app.ts-mode-dark .st-morph.done{background:#8CC99B;color:#0f1a12}
-/* Reduce Motion: still shapes, a static line */
+/* tween: the corners breathe, the phone tilts (Unity: MotionService tweens of scale and rotate) */
+.st-frame i{position:absolute;width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border:calc(var(--ts-chosen-border) * 1.5) solid var(--ts-on-scrim);filter:drop-shadow(0 0 var(--ts-space-2) var(--ts-text-halo));
+  animation:breathe var(--ts-duration-pulse) var(--ts-ease-in-out) infinite}
+.st-frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:var(--ts-radius-m) 0 0 0}.st-frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 var(--ts-radius-m) 0 0}
+.st-frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 var(--ts-radius-m)}.st-frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 var(--ts-radius-m) 0}
+/* tween: a loop of the state (Unity: MotionService) */ @keyframes breathe{50%{scale:1.08;opacity:.75}}
+.st-phone{position:absolute;left:calc(50% - var(--ts-space-6) / 2);top:58%;width:var(--ts-space-6);height:calc(var(--ts-space-6) * 1.6);border:var(--ts-chosen-border) solid var(--ts-on-scrim);border-radius:var(--ts-radius-s);
+  filter:drop-shadow(0 0 var(--ts-space-2) var(--ts-text-halo));animation:tiltp var(--ts-duration-pulse) var(--ts-ease-in-out) infinite}
+/* tween: a loop of the state (Unity: MotionService) */ @keyframes tiltp{0%,100%{rotate:-14deg}50%{rotate:14deg}}
+.st-card{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:var(--ts-space-6)}
+.st-card .ts-panel__in{align-items:center;text-align:center}
+.st-card .ts-panel__lead .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+/* the offline banner under the top bar; the done toast, button and bubble over the bar (tween: they drop in, the done state rises in) */
+.st-offline.look-banner{left:0;right:0;padding:var(--ts-space-2) var(--ts-space-3) 0;animation:drop var(--ts-duration-slow) var(--ts-ease)}
+@keyframes drop{from{translate:0 calc(-1 * var(--ts-space-3));opacity:0}}
+.st-done{left:0;right:0;display:flex;justify-content:center;padding:0 var(--ts-space-4);pointer-events:none}.st-done > *{pointer-events:auto;animation:drop var(--ts-duration-slow) var(--ts-ease)}
+.st-morph .ts-btn--done{animation:stin var(--ts-duration-slow) var(--ts-ease)}/* tween: a loop of the state (Unity: MotionService) */ @keyframes stin{from{opacity:0;translate:0 25%}}
+.st-bubble{display:flex;align-items:center;gap:var(--ts-space-2)}.st-bubble .st-mascot{flex:none;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m)}
+/* Reduce Motion and Calm: still shapes, a static line (every loop here is ambient) */
 .ts-motion-reduced .stv *,.ts-motion-reduced .stv,.ts-motion-calm .stv *,.ts-motion-calm .stv{animation:none!important}
-.ts-motion-reduced .st-scanline,.ts-motion-calm .st-scanline{top:42%}.ts-motion-reduced .st-dots i,.ts-motion-calm .st-dots i{opacity:1}.ts-motion-reduced .st-tiles i:nth-child(odd),.ts-motion-calm .st-tiles i:nth-child(odd){transform:rotateY(0)}
+.ts-motion-reduced .st-scanline,.ts-motion-calm .st-scanline{top:42%}.ts-motion-reduced .st-dots i,.ts-motion-calm .st-dots i{opacity:1}

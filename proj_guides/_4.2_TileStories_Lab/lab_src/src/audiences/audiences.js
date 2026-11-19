@@ -47,13 +47,14 @@ on("renderPhone.before",function(keep,cx){var a=cx.aud=audienceNow(),A=D.app.aud
   var hide=A.hidden||{};scr.querySelectorAll("[data-ref]").forEach(function(el){var h=!!hide[el.dataset.ref];el.classList.toggle("audhidden",h)});
   var ask=D.app.onboarding.askAudience==="card"&&!P.profile.asked&&ui.view==="card"&&ui.stop!=="closed"&&ui.stop!=="peek",ob=ph.querySelector(".onb:not(.onb-start)");if(!ask&&ob)ob.remove();else if(ask&&!ob)onbShow()});
 /* ----- the first card: "Who's exploring today?" One screen, three choices, Skip = Explorer ----- */
-var AUDICON={family:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="11" r="5"/><circle cx="28" cy="15" r="4"/><path d="M5 34c0-7 4-12 9-12s9 5 9 12M21 34c0-6 3-10 7-10s7 4 7 10"/></svg>',
-  explorer:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M25 15l-3 8-7 2 3-8z"/></svg>',
-  expert:'<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10"/><path d="M24.5 24.5L34 34M12 17h10M17 12v10"/></svg>'};
+/* each audience's UI icon (components/registry.js's UI_ICONS) */
+var AUDICON={family:"people",explorer:"compass",expert:"expert"};
 /* host: the first pages' layer (Where to ask = At the app's start): the same screen, drawn there (onb-start) */
 function onbShow(host){ph.querySelectorAll(".onb").forEach(function(o){o.remove()});var d=document.createElement("div");d.className="onb"+(host?" onb-start":"");d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",TXT("aud_title"));
-  d.innerHTML='<div class="onb-in"><b class="onb-t">'+TXH("aud_title")+'</b>'+PROFILE_AUDIENCES.map(function(a){return'<button type="button" class="onb-c onb-'+a+'" data-onb="'+a+'" aria-pressed="'+(audienceNow()===a)+'"><span class="onb-ic">'+AUDICON[a]+'</span><span class="onb-tx"><strong>'+TXH("aud_"+a)+'</strong><small>'+TXH("aud_"+a+"_line")+'</small></span></button>'}).join("")+
-    '<button type="button" class="onb-skip" data-onb="skip">'+TXH("aud_skip")+'</button><small class="onb-note">'+TXH("aud_note")+'</small></div>';d.tabIndex=-1;(host||ph).appendChild(d);d.focus({preventScroll:true})}
+  /* the registry's parts: the title role, the choice's option cards (an icon tile, the name, its line), Skip a text button, the note a caption */
+  d.innerHTML='<div class="onb-in"><b class="onb-t '+compCls("type",["title"])+'">'+TXH("aud_title")+'</b>'+
+    compHtml("choice",{items:PROFILE_AUDIENCES.map(function(a){return{text:TXT("aud_"+a),line:TXT("aud_"+a+"_line"),icon:AUDICON[a],attrs:' data-onb="'+a+'"'}}),sel:PROFILE_AUDIENCES.indexOf(audienceNow())})+
+    compHtml("button",{label:TXT("aud_skip"),kind:"text",attrs:' data-onb="skip"'})+'<small class="onb-note '+compCls("type",["caption"])+'">'+TXH("aud_note")+'</small></div>';d.tabIndex=-1;(host||ph).appendChild(d);d.focus({preventScroll:true})}
 /* an answer: the same P.profile field the bar and Settings write (setProfile), then the point audience.asked */
 ph.addEventListener("click",function(e){var b=e.target.closest("[data-onb]");if(!b)return;e.stopPropagation();var a=b.dataset.onb;P.profile.asked=true;setProfile("audience",a==="skip"?"explorer":a);var o=ph.querySelector(".onb");if(o)o.remove();emit("audience.asked",P.profile.audience,a==="skip");renderAll(true)},true);
 /* ----- Editor: App › Profiles (Who's exploring); Places › 4 · Audiences (coverage); the Guide script's time per step ----- */

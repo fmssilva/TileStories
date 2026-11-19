@@ -90,7 +90,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   const ord1 = await R('poiList().map(function(p){return p.id})'), u1 = await R('undoCan().undo');
   const lines1 = await R('[].map.call(ed.querySelectorAll(\'[data-node="3.3"] > .inner > details[data-fo^="poi:"] > summary\'),function(s){return s.firstChild.textContent.trim()})');
   await R('goScreen("explore");renderPhone(false);""'); await W(400);
-  const ex1 = await R('[].map.call(scr.querySelectorAll("[data-xpopen]"),function(r){return r.dataset.xpopen+"|"+r.querySelector(".te-ct b").textContent})');
+  const ex1 = await R('[].map.call(scr.querySelectorAll("[data-xpopen]"),function(r){return r.dataset.xpopen+"|"+r.querySelector(".ts-row__text b").textContent})');
   const want1 = ord0.slice(); want1.splice(ord0.indexOf('torreao'), 1); want1.splice(ord0.indexOf('torreao') + 1, 0, 'torreao');
   ok(`[places] Move later on the Torreão (a real click): it moves one place later in the wall's order (${ord1.join(', ')}), one Undo step`, JSON.stringify(ord1) === JSON.stringify(want1) && u1 === u0 + 1, { ord0, ord1, u0, u1 });
   ok('[places] ...the list says it (3. The Torreão) and the phone\'s Explore numbers its rows in the new order', lines1[ord1.indexOf('torreao')] === (ord1.indexOf('torreao') + 1) + '. The Torreão' &&

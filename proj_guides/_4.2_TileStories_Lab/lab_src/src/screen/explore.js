@@ -9,14 +9,16 @@ LAB.noCamera=false;
 function cameraOn(){return!LAB.noCamera}
 /* the points with a card, in the wall's order (core/content.js's poiList), each numbered by its place in it ("1. The Ribeira Palace":
    Places › POIs' order, Move earlier / Move later) */
-function exploreScreen(){var ps=poiList();
-  return'<div class="xp"><div class="xp-h"><div><b>'+TXH("explore_title")+'</b><small>'+TXH("explore_line")+'</small></div>'+
-   (cameraOn()?'<button type="button" class="xp-wall" data-xpwall="1" aria-label="'+TXH("explore_wall")+'" title="'+TXH("explore_wall")+'">&#10005;</button>':"")+'</div>'+
-   '<div class="xp-list" role="list">'+ps.map(function(p,i){var h=pointOf(p.id).hero||{};
-    return'<button type="button" role="listitem" class="te-card xp-row" data-xpopen="'+p.id+'" style="--i:'+i+'"><i class="te-th" style="'+teThumb(p.id)+'"></i><span class="te-ct"><b>'+fmtNum(i+1)+'. '+esc(L(h.title||p.name))+'</b><small>'+esc(L(h.eyebrow||""))+'</small></span></button>'}).join("")+'</div></div>'}
+/* the registry's parts: the title role and its line, the close (an icon button), the points as a list of rows (a picture, the name, its
+   eyebrow, a chevron) */
+function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size"))||64;
+  return'<div class="xp"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("explore_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("explore_line")+'</small></div>'+
+   (cameraOn()?compHtml("iconButton",{icon:"close",aria:TXT("explore_wall"),attrs:' data-xpwall="1" title="'+TXH("explore_wall")+'"'}):"")+'</div>'+
+   '<div class="xp-list">'+compHtml("list",{rows:ps.map(function(p,i){var h=pointOf(p.id).hero||{};
+    return{lead:{crop:teThumb(p.id,B)},title:fmtNum(i+1)+". "+L(h.title||p.name),line:L(h.eyebrow||""),trail:{chev:1},attrs:' data-xpopen="'+p.id+'" tabindex="0"'}})})+'</div></div>'}
 screenDef("explore",{name:"Explore (without the camera)",draw:exploreScreen});
 /* the wall's way in: a button at the wall's bottom right (the ✦ at its bottom left), while the wall shows alone: no card, no overlay, no tour */
-function exploreBtn(){return'<button type="button" class="xp-open" data-xpgo="1"><span aria-hidden="true">&#9776;</span>'+TXH("explore_open")+'</button>'}
+function exploreBtn(){return'<div class="xp-open">'+compHtml("button",{label:TXT("explore_open"),kind:"glass",icon:"list",attrs:' data-xpgo="1"'})+'</div>'}
 on("renderPhone.after",function(){ph.classList.toggle("on-explore",ui.view==="explore");var o=ph.querySelector(".xp-open");if(o)o.remove();if(ui.view==="card"&&ui.stop==="closed"&&cameraOn()&&!ui.overlays.length&&!G.on)ph.insertAdjacentHTML("beforeend",exploreBtn())});
 /* the preview bar's Camera / No camera: without the camera Explore is home; with it, the wall */
 on("ptool.html",function(h){return h+'<button type="button" data-pt="camera" aria-pressed="'+LAB.noCamera+'" title="'+TXH("pbar_tip_camera")+'">'+TXH(LAB.noCamera?"pbar_nocamera":"pbar_camera")+'</button>'});

@@ -11,65 +11,17 @@
   "durations": 0,
   "small_type": 2
  },
- "audiences/audiences.css": {
-  "colours": 13,
-  "curves": 1,
-  "durations": 3,
-  "small_type": 4
- },
- "audiences/lenses.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 3,
-  "small_type": 2
- },
- "card/card-base.css": {
-  "colours": 17,
-  "curves": 0,
-  "durations": 2,
-  "small_type": 5
- },
- "card/controls.css": {
-  "colours": 3,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 2
- },
  "card/effects.js": {
   "colours": 3,
   "curves": 0,
   "durations": 0,
   "small_type": 1
  },
- "card/hero.css": {
-  "colours": 13,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 2
- },
- "card/hints.css": {
-  "colours": 6,
-  "curves": 0,
-  "durations": 4,
-  "small_type": 0
- },
- "card/hints.js": {
-  "colours": 0,
-  "curves": 1,
-  "durations": 1,
-  "small_type": 0
- },
  "card/page-open.js": {
   "colours": 0,
   "curves": 5,
   "durations": 0,
   "small_type": 0
- },
- "card/states.css": {
-  "colours": 21,
-  "curves": 0,
-  "durations": 16,
-  "small_type": 1
  },
  "core/assets.js": {
   "colours": 5,
@@ -270,16 +222,10 @@
   "small_type": 1
  },
  "phone/sheet.css": {
-  "colours": 13,
+  "colours": 10,
   "curves": 0,
-  "durations": 3,
-  "small_type": 3
- },
- "screen/screen.css": {
-  "colours": 4,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 0
+  "durations": 2,
+  "small_type": 1
  },
  "world/camera-ask.css": {
   "colours": 0,

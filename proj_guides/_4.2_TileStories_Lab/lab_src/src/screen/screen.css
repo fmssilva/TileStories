@@ -1,30 +1,22 @@
-/* screen/: the device buttons on the preview bar (W's), Explore and the wall's way into it. Explore is built from What next?'s point
-   cards (guide/tour-end.css: .te-card, .te-th, .te-ct); its own look comes with W's Explore screen (P4). */
+/* screen/: the device buttons on the preview bar (W's), Explore and the wall's way into it. */
+/* LAB ONLY { */
 .ptool .devbtns{display:inline-flex;gap:2px;padding:2px;border-radius:6px;background:#1E1E1E}
 .ptool .devbtns button{appearance:none;border:0;background:transparent;color:#9A9A9A;width:30px;height:24px;padding:0;border-radius:4px;display:grid;place-items:center;cursor:pointer}
 .ptool .devbtns button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
 .ptool .devbtns button[aria-pressed="true"]{background:#3C78B5;color:#fff}
 .ptool .devbtns button.land svg{rotate:90deg}
-/* Explore and the wall's way into it, on the theme's tokens (W's design: the app's page ground, the display face, the space and radius
-   scales the density and roundness knobs set; the button over the camera on the app glass the glass knob sets) */
-.xp{min-height:100%;box-sizing:border-box;padding:56px var(--ts-space-4) var(--ts-space-5);background:var(--ts-bg);color:var(--ts-ink)}
+/* } LAB ONLY */
+/* Explore and the wall's way into it, from the registry (screen/explore.js): the title role, an icon button, the list of rows, the glass
+   button; on the app's page ground, its space and radius the density and roundness knobs set */
+.xp{min-height:100%;box-sizing:border-box;padding:calc(var(--ts-touch-target) + var(--ts-space-2)) var(--ts-space-4) var(--ts-space-5);background:var(--ts-bg);color:var(--ts-ink)}
 .xp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-3);margin:0 var(--ts-space-1) var(--ts-space-4)}
-.xp-h b{display:block;font:600 var(--ts-size-display)/1.15 var(--ts-font-display)}
-.xp-h small{display:block;margin-top:var(--ts-space-2);font:500 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
-.xp-wall{flex:none;appearance:none;width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:var(--ts-radius-round);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-surface);color:var(--ts-ink);font:600 var(--ts-size-body)/1 var(--ts-font-body);cursor:pointer}
-.xp-list{display:flex;flex-direction:column;gap:var(--ts-space-3)}
-.xp .xp-row{width:100%;height:72px;padding:var(--ts-space-3) var(--ts-space-4) var(--ts-space-3) var(--ts-space-3);cursor:pointer;background:var(--ts-surface);border-radius:var(--ts-radius-l)}
-.xp .xp-row .te-th{width:52px;height:52px;border-radius:var(--ts-radius-m)}
-.xp .xp-row .te-ct b{font-size:var(--ts-size-body)}
-.xp .xp-row .te-ct small{font-size:var(--ts-size-eyebrow)}
-.xp-open{position:absolute;right:var(--ts-space-4);bottom:var(--ts-space-5);z-index:6;display:flex;align-items:center;gap:var(--ts-space-2);height:var(--ts-touch-target);padding:0 var(--ts-space-4) 0 var(--ts-space-3);border-radius:var(--ts-pill-radius);
-  border:var(--ts-line-width) solid var(--ts-app-glass-edge);background:var(--ts-app-glass);color:var(--ts-ink);font:700 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;
-  box-shadow:0 6px 18px var(--ts-elevation-1);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));
-  /* unity: camera-glass (the camera-blur shader, its radius --ts-app-glass-blur); unity: sprite (the soft shadow, a 9-slice sprite) */}
-.xp-open span{font-size:var(--ts-size-body)}
+.xp-h small{display:block;margin-top:var(--ts-space-2)}
+.xp-list .ts-row{cursor:pointer}
+.xp-open{position:absolute;right:var(--ts-space-4);bottom:var(--ts-space-5);z-index:6}
+.xp-open .ts-btn{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge),var(--ts-shadow-floating)   /* unity: sprite (the soft shadow, a 9-slice sprite) */}
 /* Explore is a screen of its own, the whole screen in landscape too (the card's side sheet is the card's) */
 .ph.on-explore,.ph.on-explore .scr{background:var(--ts-bg)}
 .ph.land.on-explore .scr{left:0;width:auto;border-radius:0}
-.ph.land.on-explore .xp{padding-top:24px}
+.ph.land.on-explore .xp{padding-top:var(--ts-space-5)}
 /* the phone's screen never scrolls the Lab's page behind it (a real phone has none): a scroll that reaches its end stays in it */
 .ph .scr{overscroll-behavior:contain}
