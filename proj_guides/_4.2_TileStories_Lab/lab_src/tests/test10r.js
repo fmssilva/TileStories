@@ -17,7 +17,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const LAB = path.join(__dirname, '..'), SRC = path.join(LAB, 'src');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-let src = fs.readFileSync(path.join(SRC, 'services', 'motion.js'), 'utf8');
+let src = fs.readFileSync(path.join(SRC, 'services', 'motion.js'), 'utf8').replace(/\r\n/g, '\n');
 if (process.env.MUTATE) {
   const mut = [['pick==="phone"&&phoneReduce?"the phone"', 'false?"the phone"'],
     ['level:["play","play","reduced"]},\n  "travel"', 'level:["play","off","reduced"]},\n  "travel"'],
