@@ -33,7 +33,7 @@ const url = labUrl('#probe');
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   const MUT = !!process.env.MUTATE;
   if (MUT) {
-    await R('DH_FROM=0;tsMs=function(){return 16};tsEase=function(u){return u>0?1:0};PO_MS=0;dhUseOf=function(){return null};fcBar=function(){};D.guide.cue="spotlight";' +
+    await R('DH_FROM=0;tsMs=function(){return 16};tsEase=function(u){return u>0?1:0};poMs=function(){return 0};dhUseOf=function(){return null};fcBar=function(){};D.guide.cue="spotlight";' +
       'var __m=document.createElement("style");__m.textContent="#ph.touring.gspotting .scr{filter:brightness(.8)}";document.head.appendChild(__m);""');
     console.log('MUTATION: the hand starts on its target, the scroll jumps, no opening zoom, no block in use, no bar and the rest dimmed, reduced motion ignored');
   }

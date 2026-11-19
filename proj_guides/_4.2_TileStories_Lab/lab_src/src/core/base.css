@@ -18,6 +18,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--ts-text
   --u-bg:#383838; --u-dark:#282828; --u-field:#2A2A2A; --u-edge:#1B1B1B; --u-text:#D2D2D2; --u-dim:#9A9A9A;
   --u-btn:#585858; --u-btn-hi:#676767; --u-sel:#2C5D87; --u-help:#9DB7DA; --u-warn:#E8B04A; --u-new:#7FD38F;
   --u-global:#1F3B66; --u-specific:#1E5A2A; --u-card:#5A3A12;
+  --u-line:#3A3A3A; --u-panel:#383838;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark; --bg:#0D1118; --ink:#E6EBF3; --muted:#A3AEC2; --accent:#86A9EC; --rule:#263044; } }
 :root[data-theme="dark"]{ color-scheme:dark; --bg:#0D1118; --ink:#E6EBF3; --muted:#A3AEC2; --accent:#86A9EC; --rule:#263044; }
@@ -57,7 +58,9 @@ button:focus-visible:where(:not(.ts-app *)),select:focus-visible:where(:not(.ts-
 /* } LAB ONLY */
 h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance}
 /* the focus ring on the phone's controls: Lab-only above; here the phone's (P3.4b2: onto a token; same value meanwhile) */
-:where(.ts-app) button:focus-visible,:where(.ts-app) select:focus-visible,:where(.ts-app) input:focus-visible,:where(.ts-app) textarea:focus-visible,:where(.ts-app) summary:focus-visible{outline:2px solid #6FA8FF;outline-offset:2px}
+/* the focus ring on the phone (P3.4b2): a control reached by the keyboard or switch control, in the accent at the focus tint (App › 1.2
+   Focus ring: Accent, the accent itself; Halo, the cue's tint). Unity: a 2 pt outline element in FamilyTint(accent, step), USS :focus */
+:where(.ts-app) button:focus-visible,:where(.ts-app) select:focus-visible,:where(.ts-app) input:focus-visible,:where(.ts-app) textarea:focus-visible,:where(.ts-app) summary:focus-visible{outline:var(--ts-chosen-border) solid color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-focus) * 1%),transparent);outline-offset:var(--ts-chosen-border)}
 /* the app's colours are the theme's tokens (core/theme.js: one class per mode and knob on every .ts-app root); --fam is a
    per-element parameter, the current section's colour (sections, blocks), and --famtint its wash */
 .cv{--fam:var(--ts-family-stories);--famtint:color-mix(in srgb,var(--fam) calc(var(--ts-tint-faint) * 1%),transparent);color:var(--ts-ink);font-family:var(--body)}
@@ -200,7 +203,8 @@ h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance
 .fadeband{height:calc(var(--ts-media-height) - var(--ts-space-6) - var(--ts-space-5) - var(--ts-space-3));background-size:cover;background-position:center 30%;position:relative}
 .fadeband::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--fh,var(--ts-thumb-size));background:linear-gradient(to bottom,var(--ts-clear),var(--ts-sheet-open))   /* unity: ramp */}
 .toneband{height:calc(var(--ts-media-height) - var(--ts-space-6) - var(--ts-space-5) + var(--ts-space-1));background-size:cover;background-position:center;position:relative}
-.toneband .tn{position:absolute;inset:0}
+/* Tone's shade: the hero's ramp (its glow, the top shade at half, clear), its reach the effect's Spread (--tn-w, --tn-h, set by card/effects.js) */
+.toneband .tn{position:absolute;inset:0;background:radial-gradient(var(--tn-w) var(--tn-h) at 12% 100%,var(--ts-hero-glow),color-mix(in srgb,var(--ts-top-shade) 50%,transparent) 45%,var(--ts-clear) 80%)   /* unity: ramp (hero_scrim.png) */}
 .toneband .w{position:absolute;left:var(--ts-space-3);bottom:var(--ts-space-3);color:var(--ts-on-scrim);font:600 var(--ts-size-quote)/1.1 var(--ts-font-display);text-shadow:var(--ts-shadow-text)}
 .drift{animation:drift linear infinite}
 /* tween: a strip drifting by (a loop: still under Calm and Reduced) */

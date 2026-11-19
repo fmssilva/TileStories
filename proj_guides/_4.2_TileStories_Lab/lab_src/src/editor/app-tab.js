@@ -7,7 +7,7 @@
    Unity: the POI Editor's App tab; a knob a list of the ThemeAsset's ThemeKnobOptions, the wall's pick a config.json field. */
 var APP_OPT_LABEL={premium:"Premium",playful:"Playful",heritage:"Heritage",azulejo:"Azulejo",terracotta:"Terracotta",garden:"Garden",cobalt:"Cobalt",
   sharp:"Sharp",soft:"Soft",round:"Round",comfortable:"Comfortable",compact:"Compact",blur:"Blurred camera",solid:"Solid tint",follow:"Follow the phone",calm:"Calm",reduced:"Reduced",
-  clear:"Clear",quiet:"Quiet",medium:"Medium",large:"Large",off:"Off",standard:"Standard",strong:"Strong"};
+  clear:"Clear",quiet:"Quiet",medium:"Medium",large:"Large",off:"Off",standard:"Standard",strong:"Strong",accent:"Accent",halo:"Halo"};
 var APP_KNOB_HELP={
   look:"The app's look, every screen together. Premium: the theme as Unity has it. Playful: rounder type (Fredoka titles), text one step larger, a fine outline and hard shadows, its own warm colours, and it picks the Cobalt accent, Round corners and Solid glass. More looks come as options of the same list.",
   roundness:"The corners of blocks, pictures, buttons and sheets: three radius sets (Sharp 4 / 8 / 12 / 16, Soft 6 / 12 / 20 / 30, Round 8 / 16 / 24 / 32).",
@@ -15,6 +15,7 @@ var APP_KNOB_HELP={
   edges:"The edge of a control whose edge is its only outline: an answer, an option, a choice, the segmented control, a chip. Clear: the line colour, 3:1 or more on its ground (the design system's rule for edges). Quiet: the hairline, softer (the tonal fill still shows the shape). Dividers and panel rims keep the hairline either way.",
   cards:"The corner of a block's card (the audio player, the quiz, a dialogue's bubble, a timeline or related tile, a callout). Pictures keep the Media frame's corner (Design system › Components › Media frame). Medium: the Roundness set's medium radius. Large: its large radius, as the design system's Roundness table has cards. Either follows Roundness.",
   shadows:"The depth under a raised part: a block card over the page, a pin, a popup. Off: everything flat. Standard: three recipes (floating, raised, overlay) on the elevation colours. Strong: the same, deeper. Dark panels have none in any set; a picture's text halo and a chosen ring stay.",
+  focus:"The ring round a button, a field or a row that the keyboard or a switch control has reached (a tap shows none). Accent: the look's accent colour, 3:1 and more on every ground. Halo: the cue's halo ring, the accent at the cue's tint (60 %), softer. Unity: a 2 pt outline element on the focused control.",
   glass:"The surface of the buttons and panels over the camera. Blurred camera: a light tint over the camera blurred behind it. Solid tint: a stronger tint with no blur (cheaper on older phones).",
   motion:"Follow the phone: the visitor's Reduce Motion decides. Calm: no loop the visitor did not start (a picture's slow zoom and pan, the pulses, the floating pins, the mascot's idle, a video's loop, a 3D model's spin); the transitions stay. Reduced: nothing travels for any visitor (no reveals, no parallax, no loops; a transition fades or cuts, the row below)."};
 /* the theme's fixed values the Global Styles approvals added (merge plan call 24): read only (a fixed value, not an option: it changes
@@ -28,6 +29,7 @@ var APP_TOKEN_ROWS={"--ts-card-gutter":["Card gutter","The card's side margin: b
   "--ts-tint-cue":["Tint: cue","At 60 %: a cue that has to catch the eye (the Navigation Bar's ring); call 25 G16."],
   "--ts-duration-pulse":["Pulse","A pulse, a shine, an Animation element's draw: 1.8 s a cycle. A loop: still under Calm and Reduced."],
   "--ts-duration-drift":["Drift","A picture's slow pan or zoom: 26 s each way. A loop: still under Calm and Reduced."],
+  "--ts-duration-long":["Long","A one-shot that leads the eye to a place: the guide's glint on a found point, the mascot's walk to it, the demo finger's tap (its drag one and a half). 1.1 s; under Reduce Motion a 0.2 s fade, with Cuts at once. Call 26."],
   "--ts-ease-in-out":["Ease in and out","A turn that starts and ends at rest (the flip card), a loop's swing: Unity's ease-in-out-cubic."],
   "--ts-on-scrim-3":["Muted words on dark","The always-dark viewer's and player's third step (a credit, a counter): #BDB6AA in both modes, 9.8:1 on the player's black."]};
 // Read-only rows for the theme's fixed values: the value now (the bar's profile), its role
@@ -115,9 +117,9 @@ function edApp(){var h="";
   h+=fo("ap:look",'Theme and mode <span class="sub">· the app\'s default: its mode, accent and theme (a wall may override each, Places › 3.1)</span>',["new","NEW"],
     row("Default mode",pseg("D.app.theme.mode",["light","follow","dark"],["Light","Follow the phone","Dark"]),"The mode a visitor sees until they pick one in Settings (their pick wins on their phone). Light by default: the app is used outdoors, in sunlight first. Follow the phone: the phone's own light or dark appearance.")+
     appAccentRow()+appKnobRow("look","Theme")+appTokenRows(["--ts-on-scrim-3"]),1);
-  h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, shadows, tints, glass, motion</span>',["new","NEW"],
-    appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-tint-cue"])+
-    appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appTokenRows(["--ts-duration-pulse","--ts-duration-drift","--ts-ease-in-out"])+appMotionRows(),1);
+  h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, the focus ring, shadows, tints, glass, motion</span>',["new","NEW"],
+    appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("focus","Focus ring")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-tint-cue"])+
+    appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appTokenRows(["--ts-duration-pulse","--ts-duration-drift","--ts-duration-long","--ts-ease-in-out"])+appMotionRows(),1);
   h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
   h+=fo("ap:icons",'UI icons <span class="sub">· the one line set on the 24 grid, drawn by uiIcon()</span>',["new","NEW"],appIcons,1);
   h+=fo("ap:comp",'Components <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
@@ -241,6 +243,7 @@ rowDemos({
   "D.app.theme.cards":{block:"Audio Guide",wait:0,ring:function(){return blockAt("Audio Guide").sel.split("|")[0]+" .audio"}},
   "D.app.theme.edges":{block:"Knowledge Check",wait:0,ring:function(){return blockAt("Knowledge Check").sel.split("|")[0]+" .kq"}},
   "D.app.theme.shadows":{block:"Hotspot Image",wait:0},
+  "D.app.theme.focus":{stop:"half",wait:0,act:function(){var b=ph.querySelector(".ts-navbar button");if(b)b.focus({focusVisible:true})},ring:".ts-navbar"},
   "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list .ts-list"},
   "D.app.theme.glass":{wall:true,wait:0,ring:".xp-open"},
   "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},

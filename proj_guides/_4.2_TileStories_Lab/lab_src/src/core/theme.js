@@ -54,7 +54,10 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-tint-faint",value:7,proposed:true,note:"call 24 G8: a block's ground",unity:"C# FamilyTint(family, TintStep.Faint) in ThemeController"},
     {name:"--ts-tint-wash",value:14,proposed:true,note:"call 24 G8: selected, a result, the dialogue's own bubble",unity:"C# FamilyTint(family, TintStep.Wash)"},
     {name:"--ts-tint-ring",value:30,proposed:true,note:"call 24 G8: a halo, a timeline's line",unity:"C# FamilyTint(family, TintStep.Ring)"},
-    {name:"--ts-tint-cue",value:60,proposed:true,note:"call 25 G16: a cue that has to catch the eye (the bar's ring, a term's glow, the guide's focus ring)",unity:"C# FamilyTint(family, TintStep.Cue)"}],
+    {name:"--ts-tint-cue",value:60,proposed:true,note:"call 25 G16: a cue that has to catch the eye (the bar's ring, a term's glow, the guide's focus ring)",unity:"C# FamilyTint(family, TintStep.Cue)"},
+    /* the focus ring (P3.4b2): the outline round a phone control under the keyboard or switch control is the accent at this tint; the
+       Focus ring option resolves it (Accent: 100, the accent itself; Halo: the cue's tint, the cue's halo ring) */
+    {name:"--ts-tint-focus",value:100,proposed:true,note:"the focus ring: the accent at this tint (Focus ring: Accent 100, Halo = --ts-tint-cue)",unity:"C# FamilyTint(accent, step) for the focus outline element (a 2 pt border, the keyboard and switch control's focus)"}],
   /* call 25 G15: a fade over the card ends on the card's own ground (--ts-top-fade ends on the app's, darker than the card in dark). A
      gradient role: its two stops, clear then the card's ground; a use writes the direction (linear-gradient(to top, var(--ts-fade-card))) */
   gradients:[
@@ -80,7 +83,8 @@ D.theme={key:"default",defaultMode:"light",
     /* call 24 G7: the loops (a pulse, a picture's slow drift): they keep obeying Calm and Reduced, which stop every loop the visitor did
        not start (services/motion.js, motionOf("ambient loop")); Reduced lists them at the fade's 0.2 s only so no duration escapes it */
     {name:"--ts-duration-pulse",value:"1.8s",proposed:true,note:"call 24 G7: a pulse, a shine, a draw (a loop: still under Calm and Reduced)",unity:"MotionService tween length"},
-    {name:"--ts-duration-drift",value:"26s",proposed:true,note:"call 24 G7: a picture's slow pan or zoom (a loop: still under Calm and Reduced)",unity:"MotionService tween length"}],
+    {name:"--ts-duration-drift",value:"26s",proposed:true,note:"call 24 G7: a picture's slow pan or zoom (a loop: still under Calm and Reduced)",unity:"MotionService tween length"},
+    {name:"--ts-duration-long",value:"1.1s",proposed:true,note:"call 26: a one-shot that leads the eye to a place (the guide's glint, the mascot's walk to it, the demo finger)",unity:"MotionService constant (a tween length)"}],
   easings:[
     {name:"--ts-ease",value:"ease-out-cubic"},{name:"--ts-ease-emphasis",value:"ease-out-back",proposed:true},
     {name:"--ts-ease-in-out",value:"ease-in-out-cubic",proposed:true,note:"call 24 G7: a turn that starts and ends at rest (the flip card), a loop's swing",unity:"USS keyword ease-in-out-cubic"}]},
@@ -383,6 +387,16 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-shadow-floating",value:"0 3px 12px var(--ts-elevation-1)"},{name:"--ts-shadow-raised",value:"0 6px 24px var(--ts-elevation-2)"},
        {name:"--ts-shadow-overlay",value:"0 12px 40px var(--ts-elevation-3)"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  /* P3.4b2: Focus ring, the role --ts-tint-focus (Accent, the default: the look's accent itself; Halo: the accent at the cue's tint, the
+     cue's halo ring); the outline round a phone control under the keyboard or switch control (core/base.css) */
+  {knob:"focus",option:"accent",proposed:true,note:"the focus ring in the look's accent (3:1 and more on every ground)",
+   shared:{},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
+  {knob:"focus",option:"halo",proposed:true,note:"the focus ring as the cue's halo: the accent at the cue's tint (60 %)",
+   shared:{
+     tints:[
+       {name:"--ts-tint-focus",value:"--ts-tint-cue"}]},
+   modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   {knob:"motion",option:"follow",proposed:true,note:"the phone's Reduce Motion decides",
    shared:{},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
@@ -395,19 +409,19 @@ D.theme={key:"default",defaultMode:"light",
    shared:{
      durations:[
        {name:"--ts-duration",value:"0.2s"},{name:"--ts-duration-fast",value:"0.2s"},{name:"--ts-duration-slow",value:"0.2s"},
-       {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"},{name:"--ts-duration-pulse",value:"0.2s"},{name:"--ts-duration-drift",value:"0.2s"}]},
+       {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"},{name:"--ts-duration-pulse",value:"0.2s"},{name:"--ts-duration-drift",value:"0.2s"},{name:"--ts-duration-long",value:"0.2s"}]},
    cut:{
      durations:[
        {name:"--ts-duration",value:"0s"},{name:"--ts-duration-fast",value:"0s"},{name:"--ts-duration-slow",value:"0s"},
-       {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"},{name:"--ts-duration-pulse",value:"0s"},{name:"--ts-duration-drift",value:"0s"}]},
+       {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"},{name:"--ts-duration-pulse",value:"0s"},{name:"--ts-duration-drift",value:"0s"},{name:"--ts-duration-long",value:"0s"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]}],
  type:{"displayFont": "fraunces_semibold", "displayWeight": 600, "bodyFont": "atkinson_next_regular", "bodyMediumFont": "atkinson_next_medium", "bodyBoldFont": "atkinson_next_bold"}};
 /* the theme's picks (EDITOR_INDEX D23): the app's default (D.app.theme, App › 1.2 Design system: what every wall shows and a new wall
    starts with; the Default Mode light: sunlight first, rule D1; follow = the phone's appearance) and the wall's declared override
    (D.wall.theme, Places › 3.1 The wall › Theme: empty until the wall sets one), resolved slot by slot (P3.5b adds the profile slots).
    Unity: the app's config and WallConfigData (guess) */
-var THEME_PICKS=["mode","look","accent","roundness","density","glass","motion","edges","cards","shadows"];
-D.app.theme={mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"};
+var THEME_PICKS=["mode","look","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
+D.app.theme={mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"};
 D.wall.theme={};
 // The picks a wall shows: the app's default with the wall's own over it, one slot at a time (pure: Node-testable)
 function wallThemeOf(app,wall){var r={};THEME_PICKS.forEach(function(k){r[k]=wall&&wall[k]!==undefined?wall[k]:app[k]});return r}
@@ -424,7 +438,7 @@ var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraun
   atkinson_next_bold:{css:'"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif',file:"AtkinsonHyperlegibleNext-Bold"},
   fredoka_semibold:{css:'"Fredoka", "Fraunces", sans-serif',file:"Fredoka-SemiBold",proposed:true}};
 /* the knobs, in the order their options are laid (base -> look -> the others), and each knob's options in the Editor */
-var THEME_KNOBS=["look","accent","roundness","density","glass","motion","edges","cards","shadows"];
+var THEME_KNOBS=["look","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
 var THEME_KINDS=["colours","lengths","numbers","durations","easings","tints","shadows","gradients"];
 /* UI Toolkit's easing keywords as CSS curves (USS has a closed list; the Lab draws the same curve) */
 var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic":"cubic-bezier(.65,0,.35,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
@@ -440,7 +454,7 @@ function themeMode(){return profileNow().mode}
 // The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step. The
 // motion's class is the resolved level (services/motion.js: the knob's pick, the visitor's Reduced, the phone's), never the pick alone
 function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+" ts-text-"+r.text}
-var THEME_CLASS=/^ts-(app|theme|mode|look|accent|roundness|density|glass|motion|edges|cards|shadows|text)(-|$)/;
+var THEME_CLASS=/^ts-(app|theme|mode|look|accent|roundness|density|glass|motion|edges|cards|shadows|focus|text)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
 // Swap the classes on every marked root (ThemeController.SetMode): nothing is rebuilt

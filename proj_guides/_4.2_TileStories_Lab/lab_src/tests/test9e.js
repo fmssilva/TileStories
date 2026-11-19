@@ -206,7 +206,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // round 20 (the review): Wall (the Lab) moved to 6 · Preview & Test (a Lab stand-in), Knowledge's unnamed row is What is sent, Start the guide glows is new
   BEFORE.rows = BEFORE.rows.filter(r => r !== 'Wall (the Lab)|LAB.wall').map(r => r === '|' ? 'What is sent|' : r).concat(['Start the guide glows|D.guide.heroGlow']);
   // round 21: Speech on screen's new rows (where the words go during a tour, the teleprompter's height, a tip's bubble, the panels' look)
-  BEFORE.rows = BEFORE.rows.concat(['Words during a tour|D.guide.tourWords', 'Its height|D.guide.teleH', "A tip's bubble|D.guide.bubbleOut", "The panels in dark mode|D.guide.darkPanels"]);
+  BEFORE.rows = BEFORE.rows.concat(['Words during a tour|D.guide.tourWords', 'Its height|D.guide.teleH', "A tip's bubble|D.guide.bubbleOut", "The panels in dark mode|D.app.components.panel.light"]);
   // round 22: the dimming is now an option of Focus (Dim the rest became How dark); the tour's movement rows are new
   BEFORE.rows = BEFORE.rows.map(r => r === 'Dim the rest|D.guide.scrim' ? 'How dark|D.guide.scrim' : r).concat(["The visitor's hand|D.guide.hand", 'Show blocks in use|D.guide.inUse', 'The scroll|D.guide.scroll']);
   // merge P2.3a: 1 · The mascot › Voice and guide gathers the voice's rows and the music (Offered to visitors new, the link row Voice and

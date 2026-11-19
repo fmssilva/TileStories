@@ -44,15 +44,12 @@
   "outline": 2
  },
  "src/guidance/present.css": {
-  "@keyframes untagged": 14,
-  "cubic-bezier (use named easing)": 12,
+  "cubic-bezier (use named easing)": 1,
   "dashed border (Unity: a slot sprite)": 1,
   "filter drop-shadow/brightness/saturate": 2,
   "gradient untagged": 1,
   "inherit": 3,
-  "outline": 2,
-  "soft box-shadow untagged": 13,
-  "transform: translate (use the translate property)": 5
+  "outline": 2
  },
  "src/guide/demo-hand.css": {
   "@keyframes untagged": 1,

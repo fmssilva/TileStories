@@ -637,6 +637,16 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     round's start (f4aae3c, read from git); [dead] `.vseg`, `.gdmove`, the first `MASCOT` and `.bt-bar`'s `4s` gone, referenced nowhere;
     [lint] the Unity lint skips `LAB ONLY` and reads `DATA` (a fixture), and every rule it skips styles no phone element. `MUTATE=1` turns
     every check red (the old ratchet and lint from git, a phone rule wrapped in a region, a palette colour changed, the dead code back).
+    `tests/test11i.js` (about 1 min; Node and one browser walk): merge P3.4b2, the phone's literals on the tokens, G31 and G36, the focus
+    ring: [long] `--ts-duration-long` 1.1 s (0.2 s Reduced, 0 Cuts) and the glint, the mascot's walk and the demo finger reading it;
+    [motion] no duration, curve, colour or small-size literal in the round's files (the ratchet's patterns), the ratchet below the round's
+    start, and the changed values on the phone equal to their tokens (the page's opening 500 / closing 360 by a real tap); [focus] a real Tab
+    onto a phone button rings it in the accent, Halo (a real click on App › 1.2) in the accent at the cue's tint, the accent 3:1 on every
+    ground in the four looks; [floating] the beat card the Bubble's Floating form, no guide rule on its room or depth, 1.2's Form row moving
+    the other bubbles only; [darkpanels] `D.guide.darkPanels` gone, the guide's panel and teleprompter Aurora and the tour end None in dark,
+    1.2's row changing the guide's only, the Guide tab's reference row going to 1.2; [shadows] present.css's depth shadows on the tokens and
+    tagged, every `@keyframes` tagged, no shadow on the strip in dark; [clicks] the clicks to the two rows from a fresh tab (2 and 3).
+    `MUTATE=1` turns each group red.
     `tests/test11g.js` (about 20 s): call 27, where the mascot waits while the words scroll, on a 390 x 712 phone: [azu-place] A, a real tap on Next: while the card scrolls the mascot's place and laid-out box hold, it moves at most once after landing and rests over no told word; the row's default and a real click on it; B, with no free room beside the told words, it parks in the foot band standing behind the ✦ (its column over the ✦'s), no layer drawn over it, over no word seen. MUTATE=1 (the per-frame placement back) turns A red.
   - *The component registry, merge P3.2* (`components/registry`, `buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`,
     `type`, `card`, `editor/app-tab`'s Components, `core/theme`'s D2-D9 and card metrics): `tests/test10v.js` [registry] the 27 components

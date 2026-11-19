@@ -13,9 +13,12 @@ var KIT_TALK={azu:T("Azu","Azu"),tip:T("Tap a tile to hear its story.","Toque nu
 
 /* ----- Bubble and chat message ----- */
 componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubble",unity:"BubbleView (new): the coach tip, the guide's bubbles; the chat message lifted from card-dialogue__bubble(--visitor)",
-  options:[{key:"signed",label:"Signed ✦",values:["on","off"],labels:["On","Off"],def:"on",help:"The guide's ✦ and name at a bubble's start: who is speaking, also when the mascot is off screen."}],
+  options:[{key:"signed",label:"Signed ✦",values:["on","off"],labels:["On","Off"],def:"on",help:"The guide's ✦ and name at a bubble's start: who is speaking, also when the mascot is off screen."},
+    /* call 28 G31: a bubble that floats over the page on its own (the beat card) keeps a floating card's room and depth; a use picks it in code */
+    {key:"form",label:"Form",values:["speech","floating"],labels:["Speech bubble","Floating"],def:"speech",pick:function(p,v){return p.form||v},
+      help:"Speech bubble: a bubble in a thread (padding 12 / 16, a 4 pt gap, a hairline). Floating: a card that floats over the page on its own (padding 16, a 12 pt gap between its parts, the overlay shadow; call 28 G31). A use may pick its own form in code: the guide's beat card is always Floating, its ✦ signature kept."}],
   props:[["surface","solid (on the card) / glass (over the camera)"],["tail","up / down / left / right / none"],["anchor","a part, or the mascot's head (it flips)"],["actions","a chip, a close, Fewer like this?"],
-    ["speaker","the chat message's: the guide / the visitor / a note; typing"]],
+    ["speaker","the chat message's: the guide / the visitor / a note; typing"],["form","speech / floating: a use's own pick of the Form (the beat card: floating)"]],
   // p: {text, surface, tail, actions (html), chat: "guide" | "visitor" | "note" | "typing"}
   html:function(p){var signed=compOpt("bubble","signed")==="on";
     if(p.chat)return'<div class="'+compCls("bubble",["msg","msg-"+p.chat])+'">'+(p.chat==="typing"?'<span class="ts-bubble__dots"><i></i><i></i><i></i></span>':(p.chat==="guide"&&signed?'<small class="ts-bubble__sign">'+uiIcon("spark")+esc(L(KIT_TALK.azu))+'</small>':"")+'<span>'+esc(p.text)+'</span>')+'</div>';
@@ -25,6 +28,7 @@ componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubb
     return kitRow("Tails: down, up, left (one size, D8)",B({text:L(KIT_TALK.tip),tail:"down"})+B({text:L(KIT_TALK.remark),tail:"up"})+B({text:L(KIT_TALK.look),tail:"left"}),"col")+
       kitRow("Glass, over the camera; with actions",'<div class="ts-kit__pic" style="background-image:url('+IMG.g3+')">'+B({text:L(KIT_TALK.look),surface:"glass",tail:"down",
         actions:compHtml("chip",{label:L(KIT_TALK.showMe),kind:"suggestion"})+compHtml("button",{label:L(KIT_TALK.fewer),kind:"soft",size:"s"})})+'</div>',"col")+
+      kitRow("Floating, on its own over the page (G31: the beat card)",B({text:L(KIT_TALK.remark),form:"floating",actions:compHtml("button",{label:L(KIT_TALK.showMe),size:"s"})}),"col")+
       kitRow("Chat messages",'<div class="ts-bubble__thread">'+B({chat:"guide",text:L(KIT_TALK.q)})+B({chat:"visitor",text:L(KIT_TALK.me)})+B({chat:"note",text:L(KIT_TALK.note)})+B({chat:"typing"})+'</div>',"col")}});
 
 /* ----- Choice ----- */

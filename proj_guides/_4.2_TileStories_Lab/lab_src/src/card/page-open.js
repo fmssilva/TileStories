@@ -3,14 +3,15 @@
    (the Story, the Gallery, a page row) swapped the screen at once: there was no opening. Built once, for the visitor's tap and the
    tour's alike (the tour taps the same preview, guide/demo-hand.js): the page zooms out of the preview's rectangle to the whole screen
    (its top left on the preview's, one scale from the preview's width to the screen's, clipped to the preview's height and corners, a
-   quick fade in over its first quarter; 460 ms, cubic-bezier(.2,.8,.2,1)), the card staying still under it. Back (the page's ‹, its
+   quick fade in over its first quarter; the theme's slower duration, 0.5 s, on its ease), the card staying still under it. Back (the page's ‹, its
    Previous / Next to the card) plays the closing: the card where the visitor left it (its scroll kept, the old behaviour went back to
-   the top) and the page shrinking into the same preview, fading as it lands (380 ms); a preview no longer on the screen: the page
+   the top) and the page shrinking into the same preview, fading as it lands (the slow duration, 0.36 s, in and out); a preview no longer on the screen: the page
    shrinks a little and fades. Reduce Motion (services/motion.js, "transition"): a crossfade of the fade's duration (0.2 s), no zoom; Cuts: at once. PO.log keeps each one's rectangles for the checks.
    Unity: the page's root VisualElement (or a RectTransform) tweened from the preview's worldBound (translate and scale, DOTween,
    the same curve), the card's ScrollView kept under it; the same tap's handler opens it, the back button's closes it. */
 var PO={rec:null,last:null,log:[]};
-var PO_MS=460,PO_BACK_MS=380;
+// The opening's and the closing's length: the theme's slower (open) and slow (close) durations (the tour's hand waits on the same)
+function poMs(dir){return motionMs(dir==="open"?"slower":"slow")}
 function poRect(el){var p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth||1,r=el.getBoundingClientRect(),s=scr.getBoundingClientRect(),t=Math.max(r.top,s.top),b=Math.min(r.bottom,s.bottom);
   return{l:(r.left-p.left)/q,t:(t-p.top)/q,w:r.width/q,h:Math.max(0,b-t)/q,seen:b-t>24}}
 /* a tap: noted before any handler (the window's capture), used by the redraw it causes */
@@ -37,7 +38,8 @@ on("renderPhone.after",function(keep,cx){var o=cx.po;if(!o)return;var r=o.rec,g=
     scr.style.transformOrigin="0 0";
     var a=scr.animate([{transform:"translate("+x+"px,"+y+"px) scale("+s+")",clipPath:"inset(0px 0px "+clipB.toFixed(1)+"px 0px round "+rad+"px)",opacity:0},
       {transform:"translate("+(x*.7)+"px,"+(y*.7)+"px) scale("+(s+(1-s)*.3)+")",opacity:1,offset:.25},
-      {transform:"translate(0px,0px) scale(1)",clipPath:"inset(0px 0px 0px 0px round 0px)",opacity:1}],{duration:PO_MS,easing:"cubic-bezier(.2,.8,.2,1)"});
+      {transform:"translate(0px,0px) scale(1)",clipPath:"inset(0px 0px 0px 0px round 0px)",opacity:1}],{duration:poMs("open"),easing:motionEase("out")});
+    /* unity: the page's VisualElement under a mask sprite for its clipPath (UI Toolkit has no clip-path), its translate and scale tweened */
     a.onfinish=function(){scr.style.transformOrigin="";done()};PO.anims.push(a);return}
   /* the closing: the card where the visitor left it, the page shrinking into its preview */
   PO.last=null;if(r.top!=null)scr.scrollTop=r.top;else{var pi=r.ref&&scr.querySelector('[data-ref="'+r.ref+'"]');if(pi)scr.scrollTop=Math.max(0,pi.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-r.rel)}poKeep(r);
@@ -51,7 +53,8 @@ on("renderPhone.after",function(keep,cx){var o=cx.po;if(!o)return;var r=o.rec,g=
   if(T&&T.seen&&T.w>40){k=T.w/F.w;fr=[{transform:"translate(0px,0px) scale(1)",clipPath:"inset(0px 0px 0px 0px round 0px)",opacity:1},
       {opacity:1,offset:.6},{transform:"translate("+(T.l-F.l)+"px,"+(T.t-F.t)+"px) scale("+k+")",clipPath:"inset(0px 0px "+Math.max(0,F.h-T.h/k).toFixed(1)+"px 0px round "+(14/k).toFixed(1)+"px)",opacity:0}]}
   else{g.style.transformOrigin="50% 40%";fr=[{transform:"scale(1)",opacity:1},{transform:"scale(.92)",opacity:0}]}
-  var b=g.animate(fr,{duration:PO_BACK_MS,easing:"cubic-bezier(.3,0,.2,1)",fill:"forwards"});b.onfinish=end;PO.anims.push(b)});
+  /* unity: the same mask sprite and the translate and scale tween, played back into the preview */
+  var b=g.animate(fr,{duration:poMs("close"),easing:motionEase("inout"),fill:"forwards"});b.onfinish=end;PO.anims.push(b)});
 /* the card where the visitor left it: its preview back at the same height on the screen, held while the card settles (its pictures,
    its parts' heights) for 0.6 s, until the visitor scrolls */
 function poKeep(r){var it=r.ref&&scr.querySelector('[data-ref="'+r.ref+'"]');if(!it||r.rel==null)return;var t0=performance.now(),moved=false,

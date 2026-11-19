@@ -388,7 +388,7 @@ function gdDemoRun(my,steps,i){i=i||0;if(!gdDemoLive(my))return;if(i>=steps.leng
 function gdDemo(steps){var my=gdDemoBegin();gdDemoRun(my,steps.concat([{stop:true,wait:400}]))}
 function gdOnItems(kind){return gdItems().filter(function(x){return x.on&&x.groupOn&&(!kind||x.kind===kind)})}
 /* a tip on the bubble, swiped away as a finger does (the demo's own: no memory) */
-function gdDemoSwipe(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return;if(motionOf("travel")==="play"){b.style.transition="translate .3s ease, opacity .3s ease";b.style.translate=Math.round(ph.offsetWidth*.6)+"px 0px";b.style.opacity=".2"}setTimeout(function(){gdSwipe(1)},300)}
+function gdDemoSwipe(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return;if(motionOf("travel")==="play"){b.style.transition="translate var(--ts-duration-slow) var(--ts-ease), opacity var(--ts-duration-slow) var(--ts-ease)";b.style.translate=Math.round(ph.offsetWidth*.6)+"px 0px";b.style.opacity=".2"}setTimeout(function(){gdSwipe(1)},motionMs("slow"))}
 var GD_DEMO_ROWS={
   perMinute:function(){var n=gdLimitNow(D.guidance.perMinute),its=gdOnItems(),st=[];for(var k=0;k<=n&&its.length;k++){var it=its[k%its.length];
       if(k===n){st.push({count:Math.max(5,60-n*4),label:"At most "+n+" a minute, the next tip"});st.push({show:it.id,chip:"×10 · then the next tip: a new minute"})}

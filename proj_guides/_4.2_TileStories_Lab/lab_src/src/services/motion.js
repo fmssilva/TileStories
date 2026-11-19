@@ -60,7 +60,8 @@ function motionCalm(){var m=motionNow();return m.calm&&!m.reduce}
 function motionOf(kind){return motionOfFor(kind,motionNow(),D.app.motion.reduced)}
 // A scroll the app makes: smooth when it plays, else instant
 function scrollBehavior(){return motionOf("scroll to")==="play"?"smooth":"auto"}
-// A duration token as ms, as the phone has it now: "base" (--ts-duration), "fast", "slow", "slower", "fade" (Reduce Motion's dissolve);
+// A duration token as ms, as the phone has it now: "base" (--ts-duration), "fast", "slow", "slower", "fade" (Reduce Motion's dissolve),
+// "pulse", "long" (call 26: a one-shot that leads the eye);
 // under Reduced the knob's Reduced option (every duration the fade's), with Cuts its cut set (0)
 function motionMs(name){var n="--ts-duration"+(name&&name!=="base"?"-"+name:""),m=motionNow(),v=themeResolve(themeMode(),Object.assign({},themePicks(),{motion:motionLevelOf(m)}))[n];
   if(m.reduce&&D.app.motion.reduced==="cut")motionCutSet().forEach(function(t){if(t.name===n)v=t.value});

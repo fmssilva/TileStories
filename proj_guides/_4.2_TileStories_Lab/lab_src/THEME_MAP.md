@@ -330,10 +330,8 @@ regions themselves (a new region is an increase, so it shows in review). It stri
 comment styles nothing), counts `easing:"cubic-bezier(…)"` once, skips zero durations (`0s`, `0ms`, `duration:0`), and fails on a marker
 left open. Its json is written only when the file is missing; at `{}` it is strict (any literal or region fails); `--lower` only lowers
 (per file and kind the smaller of now and the json, a file at 0 leaves, none is added, an increase still fails).
-Counts (colours / sizes under 13 / durations / curves, regions): 376 / 73 / 82 / 45 (576) in 15 files before the regions and the counting
-fix; 24 / 10 / 71 / 37 (142), 27 regions in 27 files after. What is left: the phone's literals in `guidance/*`, `card/page-open.js`,
-`card/effects.js`, `core/assets.js` and base.css's phone focus ring (P3.4b2), and the mascot's CSS, `phone/sheet.css` and the
-Editor previews' few (P3.4b3).
+Counts (colours / sizes under 13 / durations / curves, regions): 15 / 3 / 32 / 12 (62), 27 regions in 23 files. What is left: the
+mascot's CSS, `phone/sheet.css` and the Editor previews' few (P3.4b3).
 | W Playful 9-slice frames (`--k-*`, `--kb-*`, `--kt-*` sprites per mode) and `--kq` | ~300 | Not tokens: the Playful look's sprite set (Unity: 9-sliced sprites the look references) | done for the registry (P3.2): `assets/playful/` (38 sprites), `components/frames.css`'s `--k-*` / `--kb-*` bundles; the pressed move is the outline's width, not `--kt-*` |
 | W `--P`, `--u`, `--kq` units; W `--ts` text scale; B `calc()` (36) and `color-mix()` (28) | 3,000+ | Dropped in the port: USS has no `calc()` or `color-mix()` (`_4.1.9d` §124); `applyTokens` writes resolved px and colours | done: `applyTokens` writes resolved values |
 
@@ -410,12 +408,25 @@ letterbox black at the author's Scrim. The scripts (`guide/focus.js`, `tour-scro
 Kept and why: the Editor's rows in those files (the automatic tour's table, the voice test's stars, Tell me more's step parts, Ask Azu's console
 and trace) in `LAB ONLY` regions; the dock's controls are registry parts (P3.4a2: the Icon button's M 44 / L 52 discs in their 48 pt targets, the chip, the
 Progress bar), their insets and the hide tab, the small chevron and Ink's handle on the space tokens and the touch target; the words area's
-height and its line heights grow with the text size (`calc(N * --ts-text-step)`, unitless line heights); the Looks' own sizes (the avatar
-discs, the Player's card, the capsule's height, the four Looks' Open top paddings) stay the dock's px, the ratchet counting what is under 13.
+height and its line heights grow with the text size (`calc(N * --ts-text-step)`, unitless line heights); the Looks' own sizes are on the size
+and space tokens (the avatar discs: the touch target, the medium and large icon buttons, the chrome disc, the small button, Ink's head avatar
+`--ts-space-6`; an avatar's art its disc less a space-1, in every Look; the ring's avatar the chrome disc a space-2 in; the Player's thumb the
+large icon button, its ask bar the medium one plus a space-4; the capsules composed: Ink's Mini and the Teleprompter's controls the large icon
+button plus a space-3, the Teleprompter's line the medium one plus a space-4, Paper's Mini a two-line row), the four Looks' Open top paddings
+composed as below.
 The controls row under the seek (P3.4a2, the finish) starts where the seek's 44 px hit area ends: its margin-top is composed, the seek's overhang (space-3 less a line width) less the Look's gap (Paper: space-1, 7 px; Ink: space-2, 3 px), so no control's target lies under the seek; and in Paper and Ink it reaches a space-2 into the panel's padding each side (seven 48 pt targets need 340 pt: Paper's row is 332, Ink's 336). The four Open top paddings are **composed clearances** of approved space tokens (Paper 28 = space-5 + space-1, Ink and Player 34 = space-6 +
 chosen-border, Ink's round-21 18 = space-4 + chosen-border, Teleprompter 64 = 2 x space-6): each is what its handle's 44 pt hit area needs
 above the head row, so they stay composed (no new metric; a Global Styles note). The
 guide's icons are `uiIcon()`'s (24 more glyphs, one row of the additions, awaiting Unity's `CardIcons.VectorGlyph`).
+
+### 1.6 · The third review's two builds and the phone's literals (merge plan calls 26 and 28, P3.4b2)
+| What | The theme has | Its Editor row | Unity |
+|---|---|---|---|
+| call 26 | `--ts-duration-long` 1.1 s: a one-shot that leads the eye to a place (the glint, its halo a fifth longer; the mascot's walk, its floor and Find it's walk; the demo finger, a tap a quarter longer, a drag half again); 0.2 s under Reduced, 0 with Cuts | App › 1.2 › Depth and motion › Long (read only) | a MotionService constant (a tween length) |
+| the focus ring | `--ts-tint-focus` (a tint, 100): the outline round a phone control under the keyboard or switch control is the accent at that tint (`core/base.css`, 2 pt at a 2 pt offset); the knob `focus`: Accent (default, 100) / Halo (`--ts-tint-cue`, 60: the cue's halo ring). The Lab's own ring (its LAB ONLY half) keeps #6FA8FF. The accent holds 3:1 on every ground in Premium and Playful, light and dark; the Halo is under 3:1 on some (tests/test11i lists them) | App › 1.2 › Depth and motion › Focus ring | a 2 pt outline element on the focused control, `FamilyTint(accent, step)` |
+| G31 | the bubble's option Form: Speech bubble (default) / Floating (padding space-4, gap space-3, `--ts-shadow-overlay`); a use may pick its own form (`pick`, `components/registry.js`): the beat card picks Floating, its ✦ signature kept; no guide rule sets its room or depth | App › 1.2 › Components › Bubble › Form | BubbleView's floating USS class, the card_shadow_3 sprite |
+| G36 | the panel's option Dark panels' light (None / Aurora, default Aurora) is picked per use: the uses that take it (`lit`: the guide's panel and teleprompter, `guide/panel-look.js`'s `pSkin()`) show it, every other panel is None; None is the old Ink glass exactly (the panel alone) | App › 1.2 › Components › Panel › Dark panels' light; the Guide tab a reference to it | one USS class per skin on the dock's and the teleprompter's root (sk-aurora, sk-dark) |
+| the phone's literals | `guidance/present.*`, `guidance/editor.js`'s demo swipe, `card/page-open.js` (`poMs()`: the opening the slower duration, the closing the slow one), `card/effects.js` (Tone's shade the hero's ramp, `.toneband .tn`), `core/assets.js` (the Today Map's pin on the Locate pin's teal classes) on the tokens; present.css's depth shadows on `--ts-shadow-*` (dark panels lose them, as the rest of the app; the tip's tail has none of its own), each tagged `unity: sprite`; its two gold glows (the glint held still, the found ring) keep their recipe, tagged as a glow sprite; every `@keyframes` tagged `tween:`; the moves on the `translate` property | -- | shadows: tinted 9-slice sprites; JS animations the lint cannot see carry a `unity:` comment (the page's mask sprite and its translate and scale tween; the glint's glow sprite) |
 
 ## 2 · Looks and modes
 

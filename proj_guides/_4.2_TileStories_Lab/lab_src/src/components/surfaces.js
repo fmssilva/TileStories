@@ -16,11 +16,13 @@ var KIT_SURF={relig:T("Religious · lost in 1755","Religioso · perdido em 1755"
 
 /* ----- Panel ----- */
 componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"PanelView (new): glass is the dense tint until the camera-blur shader exists (_4.1.7 §3.2)",
-  options:[{key:"light",label:"Dark panels' light",values:["none","aurora"],labels:["None","Aurora"],def:"none",
-    help:"Aurora: a slow coloured light on the dark panels (Ink, and the others in dark mode; off in light mode, where it would only tint). Its two lights are capped so the words keep 7:1 (call 15 B27 / B28)."},
+  /* call 28 G36: one option for the dark panels' light, picked per use: the uses that take it (lit: the guide's panel and teleprompter,
+     guide/panel-look.js) show the option; every other panel is None */
+  options:[{key:"light",label:"Dark panels' light",values:["none","aurora"],labels:["None","Aurora"],def:"aurora",pick:function(p,v){return p.lit?v:"none"},
+    help:"The light on the guide's panels when the app is dark: its panel (the Mini, the open panel) and its teleprompter, the uses that take this option. Aurora (the default): a slow coloured light drifting behind the words, its two lights capped so the words keep 7:1 (call 15 B27 / B28). None: the panel alone. Every other panel (the tour end, a term's popup, Ask about the view, a lost card) is always None. Off in light mode, where it would only tint."},
     {key:"inCard",label:"Inside a card",values:["flat","raised"],labels:["Flat","Raised"],def:"flat",
       help:"A solid panel inside a card or a block (a block's facts, a quote box). Flat: the second surface, no rim and no shadow, so a block never stacks card on card (call 24 G10; Playful's own rule: nested panels sit flat). Raised: the rim and the raised shadow, as a panel on its own."}],
-  props:[["kind","glass / solid / photo / ink (F13)"],["anchor","points at the part it explains (F15)"],["nested","inside a card or a block (the host says so): Inside a card applies"],["content","art (an icon or the mascot, first), eyebrow, title, words, buttons"]],
+  props:[["kind","glass / solid / photo / ink (F13)"],["lit","a use that takes the Dark panels' light (the guide's panel and teleprompter); every other panel is None (G36)"],["anchor","points at the part it explains (F15)"],["nested","inside a card or a block (the host says so): Inside a card applies"],["content","art (an icon or the mascot, first), eyebrow, title, words, buttons"]],
   // p: {kind, lead (html: an icon or the mascot, first), eyebrow, title, body, pic, anchor, nested, html (more inside), attrs (the host's hooks),
   //    hook (its class names), bare (the host's parts straight inside the panel, no padded column: a panel the host lays out itself)}
   html:function(p){var k=p.kind||"solid";
@@ -29,7 +31,7 @@ componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"Panel
   kit:function(){var P=function(p){return compHtml("panel",p)};
     return kitRow("Glass and solid",'<div class="ts-kit__pic" style="background-image:url('+IMG.g3+')">'+P({kind:"glass",title:L(KIT_SURF.glassT),body:L(KIT_SURF.glassL)})+'</div>'+P({kind:"solid",title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL),html:'<div class="ts-panel__btns">'+compHtml("button",{label:L(KIT_BTN.open)})+compHtml("button",{label:L(KIT_BTN.save),kind:"tonal"})+'</div>'}),"col")+
       kitRow("Photo card · words on the fixed shade",P({kind:"photo",pic:IMG.hero,eyebrow:L(KIT_SURF.relig),title:L(KIT_SURF.church),body:L(KIT_SURF.tap)}),"col")+
-      kitRow("Ink, always dark (F13)",P({kind:"ink",title:L(KIT_SURF.azu),body:L(KIT_SURF.azuL)}),"col")+
+      kitRow("Ink, always dark (F13), as the guide's panel: it takes the Dark panels' light (G36)",P({kind:"ink",lit:true,title:L(KIT_SURF.azu),body:L(KIT_SURF.azuL)}),"col")+
       kitRow("Inside a card (call 24 G10)",'<div class="ts-kit__page">'+P({kind:"solid",nested:true,title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL)})+'</div>',"col")+
       kitRow("Anchored to a part (F15)",'<p class="ts-kit__para">'+esc(L(KIT_SURF.para))+'</p>'+P({kind:"solid",anchor:true,body:L(KIT_SURF.term)}),"col")}});
 

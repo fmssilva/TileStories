@@ -7,6 +7,8 @@
    - options: what the author picks once for the app (App › Design system › Components, D.app.components.<id>.<key>; EDITOR_INDEX 1.2):
      each one a class on the part (ts-<cls>--<key>-<value>). An option that declares varies:["theme"] (EDITOR_INDEX §1.4, "may vary by")
      takes the look's own pick from the theme table (D.theme's look option, components: Playful's values), as the look picks its knobs.
+     An option with a per-use pick, pick(p, value) (call 28, the pattern of G18's Cue surface), lets a use decide in code what it takes:
+     the bubble's Form (the beat card picks Floating), the panel's Dark panels' light (only the guide's panels take it, the rest None).
    - cls: its root USS class (Unity's name); parts: other root classes it owns (the list's ts-row).
    - props: the declared properties a use sets (its kind, size, state, content: §1.4 "declared properties only"); every other value is
      the component's, read from the tokens.
@@ -28,12 +30,14 @@ function compLookPick(id,key){var op=compOption(id,key),look=themeOption("look",
   return op&&(op.varies||[]).indexOf("theme")>=0&&c&&c.hasOwnProperty(key)?c[key]:undefined}
 // The value of one option the phone shows: the look's pick, else the author's
 function compOpt(id,key){var p=compLookPick(id,key);return p!==undefined?p:D.app.components[id][key]}
-// The part's option classes (one per option: ts-<cls>--<key>-<value>)
-function compOptCls(id){var sp=COMPONENTS[id];return(sp.options||[]).map(function(op){return sp.cls+"--"+op.key+"-"+compOpt(id,op.key)}).join(" ")}
+// The value of one option for one use: the option's per-use pick when it declares one (pick(p, value)), else the option's value
+function compOptFor(id,key,p){var op=compOption(id,key),v=compOpt(id,key);return op&&op.pick?op.pick(p||{},v):v}
+// The part's option classes for one use (one per option: ts-<cls>--<key>-<value>)
+function compOptCls(id,p){var sp=COMPONENTS[id];return(sp.options||[]).map(function(op){return sp.cls+"--"+op.key+"-"+compOptFor(id,op.key,p)}).join(" ")}
 // A component's root classes: its own, its options', then the use's modifiers (ts-<cls>--<mod>, empty ones skipped), then the host's hook
 // (p.hook: the host's names for the part's place in its layout and its tests' handle, never its look; Unity: the element's name in the
 // host's UXML)
-function compCls(id,mods,p){var c=COMPONENTS[id].cls;return c+" "+compOptCls(id)+(mods||[]).filter(Boolean).map(function(m){return" "+c+"--"+m}).join("")+(p&&p.hook?" "+p.hook:"")}
+function compCls(id,mods,p){var c=COMPONENTS[id].cls;return c+" "+compOptCls(id,p)+(mods||[]).filter(Boolean).map(function(m){return" "+c+"--"+m}).join("")+(p&&p.hook?" "+p.hook:"")}
 // One part for one use
 function compHtml(id,p){return COMPONENTS[id].html(p||{})}
 

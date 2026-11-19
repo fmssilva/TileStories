@@ -51,7 +51,7 @@ const url = labUrl('#probe');
     D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="${(o && o.lang) || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="${(!!(o && o.dark)) ? 'dark' : 'phone'}";D.app.theme.mode="${o && o.dark ? 'dark' : 'light'}";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pause";D.guide.captions=true;D.guide.pWords="prompter";D.guide.look="ink";D.guide.voice.speed=1;P.guide.speed=null;
     D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.guide.mascot=true;D.guide.hl="comet";D.guide.trail=6;D.guide.glide=true;D.guide.highlight=true;
-    D.guide.tourWords="${(o && o.words) || 'tele'}";D.guide.teleH=184;D.guide.darkPanels="${(o && o.skin) === 'dark' ? 'dark' : 'aurora'}";D.guide.bubbleOut="beside";D.guide.ask="search";sampleFn=null;D.guide.voice.answers.spoken=false;
+    D.guide.tourWords="${(o && o.words) || 'tele'}";D.guide.teleH=184;D.app.components.panel.light="${(o && o.skin) === 'dark' ? 'none' : 'aurora'}";D.guide.bubbleOut="beside";D.guide.ask="search";sampleFn=null;D.guide.voice.answers.spoken=false;
     D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;G.gd.demo=false;gdChip(null);ui.view="card";ui.stop="full";renderAll(false);""`;
   const tourAt = (id, h) => R(`startTour({id:"${id}"});ui.dockH="${h}";renderGuide();""`);
   const HLP = '(function(){var o={};ph.querySelectorAll("[data-hlp]").forEach(function(e){o[e.dataset.hlp]=(o[e.dataset.hlp]||0)+1});return JSON.stringify(o)})()';
@@ -220,11 +220,12 @@ const url = labUrl('#probe');
   await until('!!ph.querySelector(".gbubble")||!!ph.querySelector(".mascot")', 4000); ed.bubSeen = await R('[!!ph.querySelector(".gbubble"),!!ph.querySelector(".gtele:not(.tl-out)")]');
   await pick('Words during a tour', 'Teleprompter'); ed.teleDemo = await demo('Words during a tour'); ed.teleSeen = await R('!!ph.querySelector(".gtele:not(.tl-out)")');
   await R('D.guide.teleH=150;renderEditor();""'); ed.hDemo = await demo('Its height'); ed.hSeen = await R('var t=ph.querySelector(".gtele:not(.tl-out)");t?Math.round(t.getBoundingClientRect().height/(ph.getBoundingClientRect().height/ph.offsetHeight)):0');
-  await pick('The panels in dark mode', 'Aurora'); ed.skDemo = await demo('The panels in dark mode'); ed.skSeen = await R('(ph.querySelector(".gdock")||{}).className||""');
+  /* call 28 G36: the panels in dark mode are the panel component's option (App › 1.2), shown here as a reference row to it */
+  ed.skRef = await R('var r=[].filter.call(ed.querySelectorAll(\'[data-fo="gt:speech"] .row.ref\'),function(x){var l=x.querySelector("label");return l&&l.textContent==="The panels in dark mode"})[0];r?r.querySelector("[data-gonode]").dataset.gonode:""');
   await pick('A tip\'s bubble', 'Above the mascot'); ed.boDemo = await demo('A tip\'s bubble'); ed.boSeen = await R('var b=ph.querySelector(".gdbub");b?b.dataset.tail:""');
-  ok('[editor] Speech on screen holds the highlighter\'s rows and the new ones; each changes what the visitor sees (the bubble instead of the strip, the strip again, its height 150 px, the Aurora panel, the tip\'s bubble above the mascot) and its ▸ plays it',
-    ed.rows.every(Boolean) && ed.bub === 'bubble' && /found/.test(ed.bubDemo) && ed.bubSeen[1] === false && /found/.test(ed.teleDemo) && ed.teleSeen && /found/.test(ed.hDemo) && Math.abs(ed.hSeen - 150) <= 1 && /found/.test(ed.skDemo) && /sk-aurora/.test(ed.skSeen) && /found/.test(ed.boDemo) && ed.boSeen === 'down', ed);
-  await R('D.guide.teleH=184;D.guide.darkPanels="aurora";D.guide.bubbleOut="beside";D.guide.tourWords="tele";if(G.on)stopTour();gdStop("test");""');
+  ok('[editor] Speech on screen holds the highlighter\'s rows and the new ones; each changes what the visitor sees (the bubble instead of the strip, the strip again, its height 150 px, the tip\'s bubble above the mascot) and its ▸ plays it',
+    ed.rows.every(Boolean) && ed.bub === 'bubble' && /found/.test(ed.bubDemo) && ed.bubSeen[1] === false && /found/.test(ed.teleDemo) && ed.teleSeen && /found/.test(ed.hDemo) && Math.abs(ed.hSeen - 150) <= 1 && ed.skRef === '1.2|ap:c:panel' && /found/.test(ed.boDemo) && ed.boSeen === 'down', ed);
+  await R('D.guide.teleH=184;D.app.components.panel.light="aurora";D.guide.bubbleOut="beside";D.guide.tourWords="tele";if(G.on)stopTour();gdStop("test");""');
   tsec('editor');
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));

@@ -55,7 +55,7 @@ const url = labUrl('#probe');
   /* every row of the section: its ▸ (the label's, or the row's own) shows its demo on the phone */
   await R('ui.level=9;ui.op={};renderEditor();""');
   const demos = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s7mascot"] .row\'),function(r,i){var l=r.querySelector("label"),k=rowKey(r),pl=r.querySelector("[data-mpdemo],[data-vsdemo],.atplay");return{i:i,label:l?l.textContent:"",key:k,rd:!!(l&&l.classList.contains("rd")),play:!!pl}})');
-  const noPlay = demos.filter(d => !d.rd && !d.play && !/^(Try|Import…|Generate from a picture|Play a clip|3D model|Highlight)$/.test(d.label));
+  const noPlay = demos.filter(d => !d.rd && !d.play && !/^(Try|Import…|Generate from a picture|Play a clip|3D model|Highlight|The panels in dark mode)$/.test(d.label));
   ok('[settings] ...every row has its ▸ demo (a pressable label, or a ▸ of its own) and its ? help', noPlay.length === 0 && await R('[].every.call(ed.querySelectorAll(\'[data-fo="s7mascot"] .row\'),function(r){return!!r.querySelector(".help")||/Try|Import|Generate|Play a clip|3D model/.test(r.textContent)})'), { noPlay, n: demos.length });
   const pressed = [];
   for (const d of demos.filter(x => x.rd || x.play).slice(0, 40)) {

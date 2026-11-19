@@ -39,6 +39,10 @@
 .ts-look-playful .ts-bubble--solid.ts-bubble--tail-up::after{border-bottom-color:var(--ts-outline)}
 .ts-look-playful .ts-bubble--solid.ts-bubble--tail-left::after{border-right-color:var(--ts-outline)}
 .ts-look-playful .ts-bubble--solid.ts-bubble--tail-right::after{border-left-color:var(--ts-outline)}
+/* call 28 G31, Form Floating: a bubble on its own over the page (the beat card) has a floating card's room and depth: its parts a space-3
+   apart inside a space-4, the overlay elevation (over Playful's frame too, after its rule). Unity: BubbleView's floating USS class, the
+   card_shadow_3 sprite */
+.ts-bubble.ts-bubble--form-floating{padding:var(--ts-space-4);gap:var(--ts-space-3);box-shadow:var(--ts-shadow-overlay)   /* unity: sprite */}
 
 /* ----- Choice ----- */
 .ts-choice{display:flex;flex-direction:column;gap:var(--ts-space-2);width:100%}

@@ -45,7 +45,7 @@ function profileResolve(prof,app,wall,env){var r={},A,look;
   var wm=wall.mode==="follow"?env.phoneMode:wall.mode,picks=[prof.mode,wm,env.themeMode];r.mode=env.modes[0];
   for(var i=0;i<picks.length;i++)if(env.modes.indexOf(picks[i])>=0){r.mode=picks[i];break}
   /* the knobs: the wall's option, the audience's named option over it, the look's own picks over both */
-  r.picks={};["accent","roundness","density","glass","motion","edges","cards","shadows"].forEach(function(k){var lp=env.looks[look].picks||{};r.picks[k]=lp[k]||A[k]||wall[k]});r.picks.look=look;
+  r.picks={};["accent","roundness","density","glass","motion","edges","cards","shadows","focus"].forEach(function(k){var lp=env.looks[look].picks||{};r.picks[k]=lp[k]||A[k]||wall[k]});r.picks.look=look;
   r.text=prof.text==="phone"||!TEXT_STEPS[prof.text]?"m":prof.text;r.step=TEXT_STEPS[r.text];
   /* the motion: the rule's home is the motion service (reduceMotionFor): {reduce, calm, why} */
   r.motion=reduceMotionFor(prof.motion,r.picks.motion,!!env.phoneReduce);

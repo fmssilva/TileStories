@@ -34,13 +34,6 @@
   "regions": 1,
   "small_type": 0
  },
- "card/effects.js": {
-  "colours": 3,
-  "curves": 0,
-  "durations": 0,
-  "regions": 0,
-  "small_type": 1
- },
  "card/elements.js": {
   "colours": 0,
   "curves": 0,
@@ -62,22 +55,8 @@
   "regions": 1,
   "small_type": 0
  },
- "card/page-open.js": {
-  "colours": 0,
-  "curves": 2,
-  "durations": 0,
-  "regions": 0,
-  "small_type": 0
- },
- "core/assets.js": {
-  "colours": 5,
-  "curves": 0,
-  "durations": 0,
-  "regions": 0,
-  "small_type": 0
- },
  "core/base.css": {
-  "colours": 1,
+  "colours": 0,
   "curves": 0,
   "durations": 0,
   "regions": 5,
@@ -93,22 +72,15 @@
  "guidance/editor.js": {
   "colours": 0,
   "curves": 0,
-  "durations": 2,
+  "durations": 0,
   "regions": 1,
   "small_type": 0
  },
  "guidance/present.css": {
   "colours": 0,
-  "curves": 12,
-  "durations": 27,
+  "curves": 0,
+  "durations": 0,
   "regions": 3,
-  "small_type": 6
- },
- "guidance/present.js": {
-  "colours": 0,
-  "curves": 11,
-  "durations": 10,
-  "regions": 0,
   "small_type": 0
  },
  "guide/autotour.css": {
