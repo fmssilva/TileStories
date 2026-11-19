@@ -57,10 +57,12 @@ button:focus-visible:where(:not(.ts-app *)),select:focus-visible:where(:not(.ts-
 .hint span{background:rgba(10,13,19,.72);color:#fff;font:500 calc(10px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.06em;padding:6px 9px;border-radius:999px}
 /* } LAB ONLY */
 h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance}
-/* the focus ring on the phone's controls: Lab-only above; here the phone's (P3.4b2: onto a token; same value meanwhile) */
-/* the focus ring on the phone (P3.4b2): a control reached by the keyboard or switch control, in the accent at the focus tint (App › 1.2
-   Focus ring: Accent, the accent itself; Halo, the cue's tint). Unity: a 2 pt outline element in FamilyTint(accent, step), USS :focus */
+/* the focus ring on the phone (the Lab's own is above): a control reached by the keyboard or switch control, the accent at the focus
+   tint (100: the accent itself, in both App › 1.2 Focus ring options). Unity: a 2 pt outline element in FamilyTint(accent, step), USS :focus */
 :where(.ts-app) button:focus-visible,:where(.ts-app) select:focus-visible,:where(.ts-app) input:focus-visible,:where(.ts-app) textarea:focus-visible,:where(.ts-app) summary:focus-visible{outline:var(--ts-chosen-border) solid color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-focus) * 1%),transparent);outline-offset:var(--ts-chosen-border)}
+/* the focus ring's halo (Focus ring = Halo, call 29): phone/shell.js lays this box on the ring's outer edge, so its soft shadow lies
+   outside the ring (never in the gap): the accent at --ts-tint-focus-halo */
+.ts-focushalo{position:absolute;z-index:var(--ts-layer-dialog);pointer-events:none;box-shadow:0 0 var(--ts-space-2) var(--ts-space-1) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-focus-halo) * 1%),transparent)   /* unity: sprite (a soft ring sprite in FamilyTint(accent, the halo's tint), a second element outside the focus outline) */}
 /* the app's colours are the theme's tokens (core/theme.js: one class per mode and knob on every .ts-app root); --fam is a
    per-element parameter, the current section's colour (sections, blocks), and --famtint its wash */
 .cv{--fam:var(--ts-family-stories);--famtint:color-mix(in srgb,var(--fam) calc(var(--ts-tint-faint) * 1%),transparent);color:var(--ts-ink);font-family:var(--body)}

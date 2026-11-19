@@ -17,6 +17,28 @@ function demoScreen(){var h=topbar("<b>"+esc(L(UI.demo))+"</b>")+'<div class="pg
   D.blocks.patterns.forEach(function(p){h+='<div class="item" data-ref="p:'+p.id+'"><span class="tag">Pattern · <b>'+esc(p.name)+'</b></span><div class="blk">'+p.rows.map(function(r,i){return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},i)}).join("")+'</div></div>'});
   return pipe("demoScreen.html",h+'</div>');}
 screenDef("demo",{name:"The demo (Blocks)",draw:demoScreen});
+/* ----- the focus ring's halo (Focus ring = Halo, call 29; Unity: a second outline element on the focused control, or a sprite) -----
+   One element (.ts-focushalo, core/base.css) in the root that draws the control (the phone, an Editor preview): over the control the keyboard or switch control
+   focuses, its box the control's grown by the ring (the outline's offset + width), so its soft shadow lies outside the ring, never in
+   the gap; it follows the control each frame (a scroll, a move) and goes with the focus. None while --ts-tint-focus-halo is 0 (Accent) */
+var FOCUS_HALO={el:null,on:null,raf:0};
+// The halo's tint on a control ("" or "0": no halo)
+function focusHaloTint(c){var t=getComputedStyle(c).getPropertyValue("--ts-tint-focus-halo").trim();return t&&t!=="0"?t:""}
+// Put the halo over the focused control: its box in the host's own px (the Lab scales the phone), its corners the ring's
+function focusHaloPlace(){var c=FOCUS_HALO.on,h=FOCUS_HALO.el;if(!c||!h||!c.isConnected||!focusHaloTint(c)){focusHaloOff();return}
+  var host=h.offsetParent||h.parentNode,hr=host.getBoundingClientRect(),k=hr.width/host.offsetWidth||1,r=c.getBoundingClientRect(),cs=getComputedStyle(c),
+    g=(parseFloat(cs.outlineOffset)||0)+(parseFloat(cs.outlineWidth)||0),px=function(v){return v+"px"},
+    corner=function(v){return/%$/.test(v)?v:parseFloat(v)>0?px(parseFloat(v)+g):"0"};
+  h.style.left=px((r.left-hr.left)/k-host.clientLeft-g);h.style.top=px((r.top-hr.top)/k-host.clientTop-g);
+  h.style.width=px(r.width/k+2*g);h.style.height=px(r.height/k+2*g);
+  h.style.borderRadius=[cs.borderTopLeftRadius,cs.borderTopRightRadius,cs.borderBottomRightRadius,cs.borderBottomLeftRadius].map(corner).join(" ");
+  FOCUS_HALO.raf=requestAnimationFrame(focusHaloPlace)}
+// Take the halo away (the focus left, the control went, the option is Accent)
+function focusHaloOff(){cancelAnimationFrame(FOCUS_HALO.raf);if(FOCUS_HALO.el)FOCUS_HALO.el.remove();FOCUS_HALO.el=FOCUS_HALO.on=null}
+document.addEventListener("focusin",function(e){var c=e.target,root=c&&c.closest&&c.closest(".ts-app");focusHaloOff();
+  if(!root||!c.matches("button,select,input,textarea,summary")||!c.matches(":focus-visible")||!focusHaloTint(c))return;
+  var h=document.createElement("div");h.className="ts-focushalo";h.setAttribute("aria-hidden","true");root.appendChild(h);FOCUS_HALO.el=h;FOCUS_HALO.on=c;focusHaloPlace()});
+document.addEventListener("focusout",function(e){if(e.target===FOCUS_HALO.on)focusHaloOff()});
 /* the phone: the features before (latest first) and after (in module order), sharing the call's notes cx */
 function renderPhone(keep){if(noDraw)return;var cx={};emitLatestFirst("renderPhone.before",keep,cx);var top=keep?scr.scrollTop:0;deviceFrame();
   themeMark(ph);

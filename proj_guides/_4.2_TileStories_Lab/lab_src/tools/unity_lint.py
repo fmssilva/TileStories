@@ -12,9 +12,11 @@ usage: python tools/unity_lint.py [--all] [--write-ratchet]   exit 1 on any stri
 Forbidden: backdrop-filter other than `none` (unless the rule is tagged /* unity: camera-glass */, the planned camera-blur shader),
 filter: drop-shadow/brightness/saturate, mask(-image), mix-blend-mode, clip-path, perspective,
 preserve-3d, rotateX/rotateY, cubic-bezier() (but the one whitelisted --k-back token, tagged /* unity: ease-out-back */),
-background-clip:text, border-image-outset, transform: translate, inherit, cqw, dashed borders, outline(-offset), conic-gradient,
-:has(), box-shadow with a blur (unless the rule is tagged /* unity: sprite */), @keyframes (unless tagged /* tween: */),
-gradients (unless tagged /* unity: ramp */ or /* unity: sprite */)."""
+background-clip:text, border-image-outset, transform: translate, inherit (unless the rule is tagged /* unity: inherits */: USS inherits
+the text's colour and font by itself), cqw, dashed borders, outline(-offset) other than `none` (`none` draws nothing), conic-gradient,
+:has(), box-shadow with a blur, a drop-shadow filter, a dashed border or an outline (each allowed when the rule is tagged
+/* unity: sprite */: Unity draws it as a sprite), @keyframes (unless tagged /* tween: */), gradients (unless tagged /* unity: ramp */
+or /* unity: sprite */)."""
 import json, re, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.dirname(HERE)
@@ -22,7 +24,9 @@ RULES = [(r"backdrop-filter\s*:\s*(?!none\b)", "backdrop-filter (camera glass on
     (r"(?<![-\w])mask(-image)?\s*:", "mask"), (r"-webkit-mask", "mask"), (r"mix-blend-mode", "mix-blend-mode"), (r"clip-path", "clip-path"),
     (r"perspective\s*[:(]", "perspective"), (r"preserve-3d", "preserve-3d"), (r"rotate[XY]\(", "3D rotate"), (r"cubic-bezier\(", "cubic-bezier (use named easing)"),
     (r"background-clip\s*:\s*text", "background-clip:text"), (r"border-image-outset", "border-image-outset (Unity: a sibling image, negative margins)"),
-    (r"(?<![-\w])transform\s*:\s*translate", "transform: translate (use the translate property)"), (r":\s*inherit\b", "inherit"), (r"\bcqw\b", "cqw"), (r"dashed", "dashed border (Unity: a slot sprite)"), (r"(?<![-\w])outline(-offset)?\s*:", "outline"), (r"conic-gradient", "conic-gradient")]
+    (r"(?<![-\w])transform\s*:\s*translate", "transform: translate (use the translate property)"), (r":\s*inherit\b", "inherit"), (r"\bcqw\b", "cqw"), (r"dashed", "dashed border (Unity: a slot sprite)"), (r"(?<![-\w])outline(-offset)?\s*:\s*(?!none\b)", "outline"), (r"conic-gradient", "conic-gradient")]
+# a rule that names its Unity path in a tag is not an item for these rules: the tag is the port's plan
+TAGGED = {"filter drop-shadow/brightness/saturate": "unity: sprite", "dashed border (Unity: a slot sprite)": "unity: sprite", "outline": "unity: sprite", "inherit": "unity: inherits"}
 def rules(css):
     for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", re.sub(r"@media[^{]*\{", "", css)): yield re.sub(r"/\*.*?\*/", "", m.group(1), flags=re.S).strip(), m.group(2), m.group(0)
 LAB_ONLY = re.compile(r"/\*\s*LAB ONLY \{.*?\}\s*LAB ONLY\s*\*/", re.S)   # the same markers as tools/theme_ratchet.py's REGIONS
@@ -35,6 +39,7 @@ def lint(path):
         for rx, name in RULES:
             b2 = re.sub(r"--k-back\s*:\s*cubic-bezier\([^)]*\)", "", body) if "unity: ease-out-back" in full else body   # the one whitelisted easing token
             if name.startswith("backdrop-filter") and "unity: camera-glass" in body: continue   # the planned Unity camera-blur shader
+            if name in TAGGED and tagged(TAGGED[name]): continue
             if re.search(rx, b2): out.append((name, sel[-90:]))
         for sh in re.findall(r"box-shadow\s*:\s*([^;}]*)", body):
             for part in re.split(r",(?![^(]*\))", sh):

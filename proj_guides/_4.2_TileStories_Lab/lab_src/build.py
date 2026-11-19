@@ -35,7 +35,7 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
 STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/card/card-base.css', 'src/phone/sheet.css', 'src/guide/tour.css', 'src/editor/texts.css', 'src/editor/accordion.css',
           'src/card/controls.css', 'src/card/blocks.css', 'src/card/elements.css', 'src/editor/marker-tab.css', 'src/card/hero.css',
           'src/phone/grabber.css', 'src/card/hints.css', 'src/card/states.css', 'src/card/terms.css', 'src/guide/readalong.css', 'src/guide/focus.css',
-          'src/mascot/azu2d.css', 'src/audiences/audiences.css', 'src/audiences/lenses.css', 'src/guide/person.css',
+          'src/mascot/azu2d.css', 'src/mascot/reactions.css', 'src/audiences/audiences.css', 'src/audiences/lenses.css', 'src/guide/person.css',
           'src/guide/dock.css', 'src/guide/controls.css', 'src/guide/voice-test.css', 'src/world/camera-ask.css', 'src/mascot/azu-gl.css',
           'src/world/guide-button.css', 'src/agent/agent.css', 'src/agent/scenes.css', 'src/world/markers.css',
           'src/mascot/azu3d.css', 'src/mascot/models.css', 'src/mascot/tile-styles.css', 'src/mascot/size.css', 'src/editor/demo.css',
@@ -102,10 +102,19 @@ def build():
     print('built', len(html), '+ assets/: %d files, %.1f MB' % (len(named), size / 1e6))
 
 
+# the checks, in this order: the structure check, the Unity lint, the theme's ratchet. The build runs them after it writes the page, and
+# tools/publish.py before it stages an upload (it refuses when one fails): one list, both readers
+CHECKS = [('the structure check', ['node', os.path.join(D, 'check_structure.js')]),
+          ('the Unity lint', [sys.executable, os.path.join(D, 'tools', 'unity_lint.py')]),
+          ('the theme ratchet', [sys.executable, os.path.join(D, 'tools', 'theme_ratchet.py')])]
+
+
+def run_checks():
+    """run every check (each prints its own lines); the names of the ones that failed, [] when all passed"""
+    return [name for name, cmd in CHECKS if subprocess.call(cmd, cwd=D)]
+
+
 if __name__ == '__main__':
     build()
     if '--no-check' not in sys.argv:
-        rc = subprocess.call(['node', os.path.join(D, 'check_structure.js')])
-        rc = subprocess.call([sys.executable, os.path.join(D, 'tools', 'unity_lint.py')]) or rc
-        rc = subprocess.call([sys.executable, os.path.join(D, 'tools', 'theme_ratchet.py')]) or rc
-        sys.exit(rc)
+        sys.exit(1 if run_checks() else 0)

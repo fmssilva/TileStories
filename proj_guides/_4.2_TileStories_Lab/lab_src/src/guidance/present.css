@@ -8,7 +8,7 @@
    phone's own request and Settings stand-ins and the Editor's demo chip keep the system's colours (never the app's). */
 .gdbub{position:absolute;z-index:14;width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:16px;
   box-shadow:var(--ts-shadow-overlay),0 0 0 var(--ts-line-width) var(--ts-hair)   /* unity: sprite */}
-.gdbub button{appearance:none;display:block;width:100%;min-height:44px;border:0;background:none;color:inherit;font:600 calc(14px*var(--ts-text-step,1))/1.38 var(--body);text-align:left;padding:11px 14px;cursor:pointer;border-radius:16px}
+.gdbub button{appearance:none;display:block;width:100%;min-height:44px;border:0;background:none;color:inherit;font:600 calc(14px*var(--ts-text-step,1))/1.38 var(--body);text-align:left;padding:11px 14px;cursor:pointer;border-radius:16px   /* unity: inherits (a Label takes its parent's colour by itself) */}
 /* round 15b: the signed bubble (no Azu beside it: Mascot Off, or Guide button = ✦ only): the ✦ button's own look at 20 px (W's action
    button: its ground, the strong line, the accent's ✦), inside the top-left corner, level with the first line; the words start 8 px after it. Unity: the child VisualElement's USS
    (position absolute, left 11 px, top 11 px, 20 × 20, border-radius 10, the ✦ sprite), picking-mode Ignore; the label's padding-left 39 px */
@@ -22,7 +22,7 @@
 .gdbub.gd-in{animation:gdin var(--ts-duration) var(--ts-ease)}
 .gdbub.gd-out{opacity:0;transform:scale(.97);transition:opacity var(--ts-duration-fade) var(--ts-ease),transform var(--ts-duration-fade) var(--ts-ease),translate var(--ts-duration-fade) var(--ts-ease)}
 @keyframes gdin{from{opacity:0;transform:scale(.94)}}   /* tween: MotionService, the bubble's scale .94 -> 1 and its opacity */
-.gdtail{position:absolute;width:14px;height:14px;background:var(--ts-sheet-open);rotate:45deg;border-radius:2px;pointer-events:none}
+.gdtail{position:absolute;width:14px;height:14px;background:var(--ts-sheet-open);rotate:45deg;border-radius:2px;pointer-events:none   /* unity: sprite (the bubble's tail sprite, tinted --ts-sheet-open) */}
 /* the tail has no shadow of its own: a recipe on a turned square bleeds into the bubble above it; the bubble's overlay shadow is the depth
    (Unity: the tail is part of the bubble's 9-slice sprite) */
 .gdbub[data-tail="down"] .gdtail{bottom:-6px}
@@ -75,11 +75,11 @@
    VisualElement with overflow hidden and the target's radius, a sweep texture child tweened on translate */
 .gdglint{position:absolute;z-index:11;border-radius:50%;overflow:hidden;pointer-events:none}
 .gdglint.gd-rect{z-index:13;border-radius:999px}
-.gdglint i{position:absolute;top:-30%;bottom:-30%;left:-70%;width:60%;rotate:18deg;background:linear-gradient(90deg,transparent,var(--ts-on-scrim),transparent)}
+.gdglint i{position:absolute;top:-30%;bottom:-30%;left:-70%;width:60%;rotate:18deg;background:linear-gradient(90deg,transparent,var(--ts-on-scrim),transparent)   /* unity: sprite (the sweep texture, tinted --ts-on-scrim) */}
 .gdglint.still{box-shadow:0 0 0 3px var(--ts-wall-mark),0 0 16px 5px var(--ts-wall-mark)   /* unity: sprite (a glow sprite tinted --ts-wall-mark: a glow, not depth) */}
 .gdglint.still i{display:none}
 /* the ghost finger: a translucent sprite with a dark edge (3:1 on the wall and the card); the tap's ripple a ring */
-.gdfinger{position:absolute;z-index:15;width:40px;height:52px;transform-origin:14px 4px;pointer-events:none;filter:drop-shadow(0 2px 3px var(--ts-glass-shadow))}
+.gdfinger{position:absolute;z-index:15;width:40px;height:52px;transform-origin:14px 4px;pointer-events:none;filter:drop-shadow(0 2px 3px var(--ts-glass-shadow))   /* unity: sprite (the finger sprite, its shadow drawn in it) */}
 .gdfinger svg{display:block;width:40px;height:52px;fill:var(--ts-on-scrim);stroke:var(--ts-chrome-glass-hero);stroke-width:1.6;stroke-linejoin:round}
 .gdfinger.still{opacity:.9}
 .gdripple{position:absolute;z-index:11;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid var(--ts-on-scrim);box-shadow:0 0 0 2px var(--ts-chrome-glass-hero);pointer-events:none;opacity:0}
@@ -197,7 +197,7 @@
 .gtoast.gdtoast-2{padding:10px 12px 10px 16px}
 /* Ask Azu's Show me card, under a how do I… answer (the agent's link cards' look: Unity, a Button like them) */
 .gdhows{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.gdhowc{appearance:none;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:1px 10px;text-align:left;width:100%;min-height:52px;border:1px solid var(--ts-accent);background:var(--ts-surface-2);color:var(--ts-ink);border-radius:12px;padding:8px 12px;cursor:pointer;font:inherit}
+.gdhowc{appearance:none;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:1px 10px;text-align:left;width:100%;min-height:52px;border:1px solid var(--ts-accent);background:var(--ts-surface-2);color:var(--ts-ink);border-radius:12px;padding:8px 12px;cursor:pointer;font:inherit   /* unity: inherits (a Label takes its parent's font by itself) */}
 .gdhowc-ic{grid-row:1/span 2;width:22px;height:28px;display:block}.gdhowc-ic svg{width:100%;height:100%;fill:var(--ts-accent-text)}
 .gdhowc b{font:700 calc(13.5px*var(--ts-text-step,1))/1.25 var(--body)}
 .gdhowc small{grid-column:2;font:500 var(--ts-size-eyebrow)/1.3 var(--body);color:var(--ts-ink-2)}
@@ -222,7 +222,7 @@
 :is(.gdbeat,.gdstrip).bt-player{border-radius:24px;border:1px solid var(--ts-hair)}
 /* Teleprompter: the panel, tighter corners */
 :is(.gdbeat,.gdstrip).bt-prompter{border-radius:22px}
-:is(.gdbeat,.gdstrip) :where(button){appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:is(.gdbeat,.gdstrip) :where(button){appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent   /* unity: inherits (a Label takes its parent's font and colour by itself) */}
 .gdbeat p{margin:0}
 /* the card is the Bubble with its Floating form (call 28 G31: the beat card picks it, guidance/present.js gdBeatHtml): its room, gap and
    overlay elevation are the component's (components/talk.css); here only its place, the full width over the dock */
@@ -282,7 +282,7 @@
 .bt-pin.you span{bottom:22px}.bt-pin.ans span{top:22px}
 .bt-track+.bt-ends{margin:0 4px}
 /* Show me: the block ringed, the card below the fold, the way back */
-.gdshowme{outline:3px solid var(--ts-accent);outline-offset:4px;border-radius:12px;transition:outline-color var(--ts-duration-slow) var(--ts-ease)}
+.gdshowme{outline:3px solid var(--ts-accent);outline-offset:4px;border-radius:12px;transition:outline-color var(--ts-duration-slow) var(--ts-ease)   /* unity: sprite (a 9-sliced ring sprite round the target, tinted --ts-accent) */}
 .gdshowback{position:absolute;z-index:16;left:50%;bottom:24px;translate:-50% 0;box-shadow:var(--ts-shadow-raised);appearance:none;border:0;cursor:pointer   /* unity: sprite */}
 /* while a beat shows: the dock's hide tab rests (the card sits on the dock), Azu stands on the card's edge */
 .gd-beating .gdock .gd-hide,.gd-beating .gbubble{visibility:hidden}
@@ -322,24 +322,17 @@
 .bt-wscore span{font:600 calc(14px*var(--ts-text-step,1))/20px var(--body);color:var(--ts-ink-2)}
 .bt-slip{font:500 calc(18px*var(--ts-text-step,1))/27px var(--body);color:var(--ts-ink);padding:10px 14px;border-radius:14px;background:var(--ts-surface-2);border-left:4px solid var(--ts-accent)}
 .bt-slip .slipw{background:var(--ts-highlight);color:var(--ts-ink);border-radius:4px;box-shadow:0 0 0 2px var(--ts-highlight);font-weight:700}
-/* DATA { Azu during the game, a mascot reaction (art: a Rive state in Unity, like mascot/azu2d.css's), not theme motion: a flinch at
-   a catch, a shake at a false alarm (Reduce Motion: neither) */
-.mascot.r-flinch>*{animation:gd-flinch .5s cubic-bezier(.3,1.4,.5,1)}
-@keyframes gd-flinch{0%,100%{translate:0 0;rotate:0deg;scale:1}25%{translate:4px -6px;rotate:8deg;scale:.94}60%{translate:-2px 1px;rotate:-3deg;scale:1}}   /* tween: the mascot's Rive state (a flinch) */
-.mascot.r-shake>*{animation:gd-shake .6s ease-in-out}
-@keyframes gd-shake{0%,100%{transform:none}20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}}   /* tween: the mascot's Rive state (a shake) */
-/* } DATA */
 /* ----- round 13, Find it on the wall: the seek ring in the middle (white with a dark halo: 3:1 on any part of the wall), gold when the point
    is in it; the found point's glint; Azu walking to it ----- */
 .gdseek{position:absolute;z-index:12;pointer-events:none;border-radius:50%;box-sizing:border-box;border:3px solid var(--ts-on-scrim);box-shadow:0 0 0 2px var(--ts-chrome-glass-hero),inset 0 0 0 2px var(--ts-chrome-glass-hero);transition:border-color var(--ts-duration) var(--ts-ease),transform var(--ts-duration) var(--ts-ease)}
-.gdseek i{position:absolute;inset:18%;border-radius:50%;border:2px dashed var(--ts-on-scrim);animation:gd-seek var(--ts-duration-pulse) linear infinite}
+.gdseek i{position:absolute;inset:18%;border-radius:50%;border:2px dashed var(--ts-on-scrim);animation:gd-seek var(--ts-duration-pulse) linear infinite   /* unity: sprite (the dashed ring sprite, tinted --ts-on-scrim) */}
 .gdseek.still i{animation:none}
 @keyframes gd-seek{to{transform:rotate(360deg)}}   /* tween: MotionService, the seek ring's rotate 0 -> 360 (linear, a loop) */
 .gdseek.near{border-color:var(--ts-wall-mark);transform:scale(1.04)}
 .gdseek.got{border-color:var(--ts-wall-mark);border-width:5px}
 .gdfound{position:absolute;z-index:13;width:68px;height:68px;pointer-events:none;border-radius:50%;box-sizing:border-box;border:4px solid var(--ts-wall-mark);box-shadow:0 0 0 2px var(--ts-chrome-glass-hero),0 0 24px 6px var(--ts-wall-mark);animation:gd-glint var(--ts-duration-long) var(--ts-ease) 2   /* unity: sprite (a glow sprite tinted --ts-wall-mark: a glow, not depth) */}
 .gdfound.still{animation:none}
-.gdfound.edge::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border:12px solid transparent;border-right:16px solid var(--ts-wall-mark);translate:-150% -50%;filter:drop-shadow(0 0 2px var(--ts-chrome-glass-hero))}
+.gdfound.edge::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border:12px solid transparent;border-right:16px solid var(--ts-wall-mark);translate:-150% -50%;filter:drop-shadow(0 0 2px var(--ts-chrome-glass-hero))   /* unity: sprite (the arrow sprite, its dark halo drawn in it) */}
 .gdfound.e-right::after{rotate:180deg;translate:50% -50%}.gdfound.e-up::after{rotate:90deg;translate:-50% -150%}.gdfound.e-down::after{rotate:-90deg;translate:-50% 50%}
 @keyframes gd-glint{0%{transform:scale(.3);opacity:0}40%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}   /* tween: MotionService, the found ring's scale .3 -> 1.15 -> 1 and its opacity, twice */
 .mascot.gd-findto{z-index:16;transition:top var(--ts-duration-long) var(--ts-ease-in-out),right var(--ts-duration-long) var(--ts-ease-in-out)!important}

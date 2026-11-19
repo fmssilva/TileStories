@@ -6,8 +6,9 @@
 //   ratchet's counts are lower than the round's start (24 / 10 / 71 / 37), and the changed values on the phone equal their tokens (the
 //   tip, the rings, the seek ring, the found ring, the beat card, the pip, Azu on the beat, the demo swipe; the page's opening and closing
 //   by a real tap on the Story and its Back);
-// [focus] a real Tab onto a phone button: its ring is the accent; after a real click on App › 1.2's Focus ring = Halo it is the accent at
-//   the cue's tint; the accent holds 3:1 on every ground in Premium and Playful, light and dark (the halo's ratios reported);
+// [focus] a real Tab onto a phone button: its ring is the accent; after a real click on App › 1.2's Focus ring = Halo it stays the full
+//   accent and the halo's tint is the cue's (call 29; tests/test11j measures the ring and the halo as seen); the accent holds 3:1 on every
+//   ground in Premium and Playful, light and dark;
 // [floating] the beat card is the Bubble with its Floating form (padding space-4, gap space-3, the overlay shadow, the ✦ eyebrow), no guide
 //   rule sets its padding, gap or shadow, and 1.2's Form row moves the other bubbles but never the beat card (the use's pick);
 // [darkpanels] D.guide.darkPanels is gone; in dark mode the guide's panel and teleprompter show Aurora and the tour end's panel None; a real
@@ -60,7 +61,8 @@ function literals(text) {
   const kf = [...pc.matchAll(/@keyframes\s+([\w-]+)\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}([^\n]*)/g)].map(m => [m[1], /\/\*\s*tween:/.test(m[2])]);
   const kfBad = kf.filter(k => !k[1]).map(k => k[0]);
   ok('[shadows] present.css\'s depth shadows are on --ts-shadow-* and each rule that draws one is tagged unity: sprite (the two gold glows keep their recipe, tagged)', shBad.length === 0 && depth.length >= 9, { bad: shBad, onTokens: depth.length });
-  ok('[shadows] every @keyframes of present.css has its own tween: tag on its line', kf.length >= 14 && kfBad.length === 0, { keyframes: kf.length, untagged: kfBad });
+  // 12: the flinch and the shake left for the reactions' home (mascot/reactions.css, P3.4b3; tests/test11j)
+  ok('[shadows] every @keyframes of present.css has its own tween: tag on its line', kf.length >= 12 && kfBad.length === 0, { keyframes: kf.length, untagged: kfBad });
   const dpLeft = fs.readdirSync(SRC, { recursive: true }).filter(f => /\.(js|css)$/.test(f)).filter(f => /darkPanels|DARK_PANELS|dkp-/.test(fs.readFileSync(path.join(SRC, f), 'utf8')));
   ok('[darkpanels] no module names D.guide.darkPanels, its list or its class any more', dpLeft.length === 0, dpLeft);
 
@@ -138,7 +140,7 @@ function literals(text) {
     await p.mouse.click(box.x, box.y); await W(150);
     let st = null;
     for (let i = 0; i < 6; i++) { await p.keyboard.press('Tab'); await W(120);
-      st = await J('var a=document.activeElement,s=a?getComputedStyle(a):null;JSON.stringify({inPh:!!(a&&ph.contains(a)),tag:a?a.tagName:"",fv:!!(a&&a.matches(":focus-visible")),col:s?s.outlineColor:"",w:s?s.outlineWidth:"",st:s?s.outlineStyle:"",accent:themeVar("--ts-accent"),tint:themeVar("--ts-tint-focus")})');
+      st = await J('var a=document.activeElement,s=a?getComputedStyle(a):null;JSON.stringify({inPh:!!(a&&ph.contains(a)),tag:a?a.tagName:"",fv:!!(a&&a.matches(":focus-visible")),col:s?s.outlineColor:"",w:s?s.outlineWidth:"",st:s?s.outlineStyle:"",accent:themeVar("--ts-accent"),tint:themeVar("--ts-tint-focus"),halo:themeVar("--ts-tint-focus-halo")})');
       if (st.inPh && st.tag === 'BUTTON') break }
     return st;
   };
@@ -152,15 +154,15 @@ function literals(text) {
   await R('ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderEditor();""'); await W(250);
   await tap('#ed [data-set="@D.app.theme.focus"][data-v="halo"]');
   const f2 = await focusRead();
-  ok('[focus] after a real click on App › 1.2 › Focus ring = Halo, the ring is the cue\'s halo (the accent at the cue\'s tint, 60 %)', f2 && f2.inPh && f2.fv && (f2.tint === 'var(--ts-tint-cue)' || +f2.tint === 60), f2);
-  ok('[focus] ...its colour is the accent at 0.6', f2 && near(rgb(f2.col), rgb(f2.accent), 0.6), f2);
+  ok('[focus] after a real click on App › 1.2 › Focus ring = Halo, the ring stays the full accent (--ts-tint-focus 100) and the halo\'s tint is the cue\'s (60 %)', f2 && f2.inPh && f2.fv && +f2.tint === 100 && (f2.halo === 'var(--ts-tint-cue)' || +f2.halo === 60), f2);
+  ok('[focus] ...its colour is the accent at 1', f2 && near(rgb(f2.col), rgb(f2.accent), 1), f2);
   await tap('#ed [data-set="@D.app.theme.focus"][data-v="accent"]');
   const ct = await J('var G4=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]],GR=["--ts-bg","--ts-surface","--ts-surface-2","--ts-sheet-open","--ts-panel","--ts-tonal","--ts-bar"],out={};' +
     'G4.forEach(function(lm){var look=themeOption("look",lm[0]),pk=Object.assign({look:lm[0]},look.picks||{}),t=themeResolve(lm[1],pk),a=themeRgba(t["--ts-accent"]),r={};' +
-    'GR.forEach(function(g){var c=themeRgba(t[g]);if(!c)return;var base=c[3]<1?themeOver(c,themeRgba(t["--ts-bg"])):c;r[g]=[+themeContrast(a,base).toFixed(2),+themeContrast([a[0],a[1],a[2],0.6],base).toFixed(2)]});out[lm.join(" ")]=r});JSON.stringify(out)');
-  const accentFail = [], haloFail = [];
-  Object.entries(ct).forEach(([k, r]) => Object.entries(r).forEach(([g, v]) => { if (v[0] < 3) accentFail.push(k + ' ' + g + ' ' + v[0]); if (v[1] < 3) haloFail.push(k + ' ' + g + ' ' + v[1]) }));
-  ok('[focus] the accent holds 3:1 on every ground the phone\'s controls sit on, in Premium and Playful, light and dark (linear light)', accentFail.length === 0, { accentFail, haloUnder3: haloFail, ratios: ct });
+    'GR.forEach(function(g){var c=themeRgba(t[g]);if(!c)return;var base=c[3]<1?themeOver(c,themeRgba(t["--ts-bg"])):c;r[g]=[+themeContrast(a,base).toFixed(2)]});out[lm.join(" ")]=r});JSON.stringify(out)');
+  const accentFail = [];
+  Object.entries(ct).forEach(([k, r]) => Object.entries(r).forEach(([g, v]) => { if (v[0] < 3) accentFail.push(k + ' ' + g + ' ' + v[0]) }));
+  ok('[focus] the accent holds 3:1 on every ground the phone\'s controls sit on, in Premium and Playful, light and dark (linear light)', accentFail.length === 0, { accentFail, ratios: ct });
 
   // [floating]
   const beat = 'D.guide.look="ink";startTour({id:"g3"});ui.dockH="mini";renderGuide();stopSpeech();gdBeatDraw({label:"Q",said:"Before we go on, a quick question!"});gdBeatBody(\'<div class="bt-chips">\'+gdBeatChip("goon","Go on","pri",8)+gdBeatChip("qfirst","A question first","",0)+\'</div>\',"");""';

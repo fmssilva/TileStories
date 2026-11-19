@@ -1,4 +1,6 @@
-/* v8w: the 3D Azu takes the shader's place and size; the Editor's generator table */
+/* v8w: the 3D Azu takes the shader's place and size (mascot/azu-gl.css's rules); here the Editor's Import, its result and the generator table */
+/* LAB ONLY { the Editor's own chrome (Guide › the mascot › Look's 3D model tools): never on the phone */
 .az3dimp{display:inline-flex;align-items:center;cursor:pointer}
 .az3dres{margin-top:6px}
 .az3dgen td,.az3dgen th{font-size:calc(11px*var(--ts-text-step,1));vertical-align:top}
+/* } LAB ONLY */

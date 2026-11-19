@@ -1,4 +1,7 @@
 /* v8x: the 3D model picker (the style picker's cards) */
+/* LAB ONLY { the Editor's own chrome (Guide › the mascot › Look's model cards): never on the phone */
 .az3dpick{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 .az3dpick img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:4px;background:#3A3F47}
+/* } LAB ONLY */
+/* the 3D Azu's still picture (the guide button's Azu, a picture of the model): on the phone */
 .azstill{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}

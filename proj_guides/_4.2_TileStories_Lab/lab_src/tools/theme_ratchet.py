@@ -1,23 +1,25 @@
-"""The theme's ratchet (merge P1b.1, THEME_MAP.md; durations and curves: merge P2.3b): what is not on the theme's tokens yet, counted per file, and the counts only go down.
-  colours     colour literals (#hex, rgb(), rgba(), hsl()) outside core/theme.js: the dock, the beats, the skins, the chips, the always-dark
-              surfaces keep their values until P3 ports them onto the tokens
-  small_type  phone font sizes under 13 px (the 13 pt floor, .clinerules/30-ui-content.md; _4.1.7 §2): a size a round touches comes
-              from the type tokens (--ts-size-*) and never under 13
-  durations   duration literals (0.3s, 200ms, an animate()'s duration:200) outside the theme's duration tokens (--ts-duration*, the
-              motion service's motionMs): P3 moves them onto the tokens (LANG_MOTION_MAP.md §2.3)
-  curves      easing curves written by hand (cubic-bezier(), an animate()'s easing:"...") outside the theme's easings (--ts-ease*, the
-              motion service's motionEase): P3 moves them onto the tokens
-  regions     the marked regions a file holds (below): a new one is an increase, so it shows in review
+"""The theme's ratchet (merge P1b.1, THEME_MAP.md section 1.2; P3.4b3 brought it to zero): a literal anywhere outside a marked region
+fails the build, and the regions are counted per file, a count that only goes down.
+  colours     colour literals (#hex, rgb(), rgba(), hsl()) outside core/theme.js: a colour comes from the theme's tokens (var(--ts-*))
+  small_type  phone font sizes under 13 px (the 13 pt floor, .clinerules/30-ui-content.md; _4.1.7 section 2): a size comes from the type
+              tokens (--ts-size-*) and is never under 13
+  durations   duration literals (0.3s, 200ms, an animate()'s duration:200): a length comes from the duration tokens (--ts-duration*, the
+              motion service's motionMs; LANG_MOTION_MAP.md section 2.3)
+  curves      easing curves written by hand (cubic-bezier(), an animate()'s easing:"..."): a curve comes from the easings (--ts-ease*, the
+              motion service's motionEase)
+  regions     the marked regions a file holds (below): tools/theme_ratchet.json holds each file's count; a new one is an increase, so
+              it shows in review
+The four literal kinds are 0 in every file: one of them anywhere fails the build (the json never holds them: nothing re-allows one).
 The Editor (src/editor/: its skin is the Lab's, never themed) is left out, and so are two marked regions of a file: a Lab-only part
 (between the comments `LAB ONLY {` and `} LAB ONLY`: what never ships in the app: the Editor, the Lab page around the phone, the device's
 case, developer-only screens and marks, the stand-ins for the phone's own OS UI; anything a visitor sees on the phone is never LAB ONLY)
-and data (between `DATA {` and `} DATA`: art, not styling: the mascot's palette and drawings, the swatches' sample colours, the Today
-Map's drawn water). Comments are not counted (a literal in a comment styles nothing); a zero duration (0s, 0ms) is no duration; an
-animate()'s easing:"cubic-bezier(...)" is one curve. A region marker left open, or closing nothing, fails.
-tools/theme_ratchet.json holds each file's counts, per kind. A count going up, or a file the json does not name having any, fails the
-build: with the json at {} any literal or region anywhere fails. The json is written only when the FILE is missing (the first run);
---lower only lowers: per file and kind the smaller of now and the json, a file at 0 leaves, no file is added, and an increase still fails.
-python tools/theme_ratchet.py [--lower]   (build.py runs it after the structure check and the Unity lint)"""
+and data (between `DATA {` and `} DATA`: art, not styling: the mascot's palette, drawings and reactions, the swatches' sample colours,
+the Today Map's drawn water). Comments are not counted (a literal in a comment styles nothing); a zero duration (0s, 0ms) is no
+duration; an animate()'s easing:"cubic-bezier(...)" is one curve. A region marker left open, or closing nothing, fails.
+tools/theme_ratchet.json holds each file's regions. A count going up, or a file the json does not name having one, fails the build: at
+{} any region anywhere fails. The json is written only when the FILE is missing (the first run); --lower only lowers: per file the
+smaller of now and the json, a file at 0 leaves, no file is added, and an increase still fails.
+python tools/theme_ratchet.py [--lower]   (build.py's checks run it after the structure check and the Unity lint)"""
 import io, json, os, re, sys
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(LAB, 'src')
@@ -84,16 +86,22 @@ def count(errors=None):
     return out
 
 
-KINDS = ('colours', 'small_type', 'durations', 'curves', 'regions')
+LITERALS = ('colours', 'small_type', 'durations', 'curves')
+KINDS = LITERALS + ('regions',)
+
+
+def regions_of(now):
+    """the json's shape: each file's regions (the literal kinds are never held: they are 0 everywhere)"""
+    return {f: {'regions': c['regions']} for f, c in now.items() if c['regions']}
 
 
 def lowered(now, base):
-    """--lower: per file and kind the smaller of now and base; a file at 0 leaves; a file base does not name is never added"""
+    """--lower: per file the smaller of now's regions and base's; a file at 0 leaves; a file base does not name is never added"""
     out = {}
     for f, b in base.items():
-        c = {k: min(now.get(f, {}).get(k, 0), b.get(k, 0)) for k in KINDS}
-        if any(c.values()):
-            out[f] = c
+        r = min(now.get(f, {}).get('regions', 0), b.get('regions', 0))
+        if r:
+            out[f] = {'regions': r}
     return out
 
 
@@ -101,29 +109,30 @@ def main():
     errors = []
     now = count(errors)
     if not os.path.exists(JSON):
-        json.dump(now, io.open(JSON, 'w', encoding='utf-8', newline='\n'), indent=1, sort_keys=True)
+        json.dump(regions_of(now), io.open(JSON, 'w', encoding='utf-8', newline='\n'), indent=1, sort_keys=True)
         print('theme ratchet: %s was missing: written from today\'s counts' % os.path.relpath(JSON, LAB))
     base = json.load(io.open(JSON, encoding='utf-8'))
     if '--lower' in sys.argv:
         base = lowered(now, base)
         json.dump(base, io.open(JSON, 'w', encoding='utf-8', newline='\n'), indent=1, sort_keys=True)
-    up, down = [], []
+    up, down, lit = [], [], []
     for f, c in now.items():
-        for k in KINDS:
-            was = base.get(f, {}).get(k, 0)
-            if c[k] > was:
-                up.append('%s %s %d (allowed %d)' % (f, k, c[k], was))
-            elif c[k] < was:
-                down.append('%s %s %d (was %d)' % (f, k, c[k], was))
+        lit += ['%s %s %d' % (f, k, c[k]) for k in LITERALS if c[k]]
+        was = base.get(f, {}).get('regions', 0)
+        if c['regions'] > was:
+            up.append('%s regions %d (allowed %d)' % (f, c['regions'], was))
+        elif c['regions'] < was:
+            down.append('%s regions %d (was %d)' % (f, c['regions'], was))
     for f, c in base.items():
         if f not in now:
             down.append('%s gone (was %s)' % (f, c))
     tot = lambda d, k: sum(v.get(k, 0) for v in d.values())
-    bad = up or errors
-    print('%s   theme ratchet: %d colour literals, %d phone sizes under 13 px, %d duration literals, %d easing curves and %d marked regions in %d files (allowed %d / %d / %d / %d / %d); %d increases, %d counts to lower%s' % (
+    bad = up or errors or lit
+    print('%s   theme ratchet: %d colour literals, %d phone sizes under 13 px, %d duration literals, %d easing curves (allowed 0 each) and %d marked regions in %d files (allowed %d); %d literals, %d region increases, %d counts to lower%s' % (
         'FAIL' if bad else 'ok', tot(now, 'colours'), tot(now, 'small_type'), tot(now, 'durations'), tot(now, 'curves'), tot(now, 'regions'), len(now),
-        tot(base, 'colours'), tot(base, 'small_type'), tot(base, 'durations'), tot(base, 'curves'), tot(base, 'regions'), len(up), len(down),
-        ' (python tools/theme_ratchet.py --lower)' if down else ''))
+        tot(base, 'regions'), len(lit), len(up), len(down), ' (python tools/theme_ratchet.py --lower)' if down else ''))
+    for x in lit:
+        print('  literal: ' + x + ' (outside a region: a token, or a LAB ONLY / DATA region when it is the Lab\'s or art)')
     for u in up:
         print('  up: ' + u)
     for e in errors:

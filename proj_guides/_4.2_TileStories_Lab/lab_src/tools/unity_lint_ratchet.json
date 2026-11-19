@@ -3,8 +3,7 @@
   "inherit": 1
  },
  "src/audiences/audiences.css": {
-  "inherit": 1,
-  "outline": 1
+  "inherit": 1
  },
  "src/card/blocks.css": {
   "mask": 2,
@@ -43,14 +42,6 @@
   "dashed border (Unity: a slot sprite)": 1,
   "outline": 2
  },
- "src/guidance/present.css": {
-  "cubic-bezier (use named easing)": 1,
-  "dashed border (Unity: a slot sprite)": 1,
-  "filter drop-shadow/brightness/saturate": 2,
-  "gradient untagged": 1,
-  "inherit": 3,
-  "outline": 2
- },
  "src/guide/demo-hand.css": {
   "@keyframes untagged": 1,
   "filter drop-shadow/brightness/saturate": 1,
@@ -65,7 +56,6 @@
   "gradient untagged": 5,
   "inherit": 1,
   "mask": 2,
-  "outline": 2,
   "soft box-shadow untagged": 6,
   "transform: translate (use the translate property)": 7
  },
@@ -127,21 +117,19 @@
   "inherit": 2,
   "transform: translate (use the translate property)": 7
  },
- "src/mascot/azu-gl.css": {
-  "cubic-bezier (use named easing)": 6
- },
  "src/mascot/azu2d.css": {
-  "3D rotate": 3,
-  "@keyframes untagged": 10,
-  "cubic-bezier (use named easing)": 5,
-  "perspective": 3,
-  "soft box-shadow untagged": 2,
-  "transform: translate (use the translate property)": 12
+  "3D rotate": 1,
+  "perspective": 1,
+  "transform: translate (use the translate property)": 6
+ },
+ "src/mascot/reactions.css": {
+  "3D rotate": 2,
+  "cubic-bezier (use named easing)": 4,
+  "perspective": 2,
+  "transform: translate (use the translate property)": 6
  },
  "src/phone/sheet.css": {
-  "@keyframes untagged": 1,
   "inherit": 1,
-  "soft box-shadow untagged": 1,
   "transform: translate (use the translate property)": 1
  },
  "src/world/camera-ask.css": {

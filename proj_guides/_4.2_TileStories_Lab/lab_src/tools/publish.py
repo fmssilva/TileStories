@@ -3,6 +3,8 @@
     python tools/publish.py                  the list's summary: each batch's files and size, the total
     python tools/publish.py --json <file>    also writes the files maps, one per publish: {"published/path": "absolute source path"}
     python tools/publish.py --stage <dir>    copies every file to <dir> at its published path (the published layout, for its proof)
+Before it writes the maps or stages a file, it runs the build's checks (build.py's CHECKS: the structure check, the Unity lint, the theme
+ratchet) and refuses, writing nothing, when one fails: an upload is never prepared from a tree the build would fail.
 
 The published layout (the page's relative URLs work from it and from tools/serve.py's folder, which has lab_src/ beside
 voicebench/ and music/: the page tries "voicebench/..." and "music/..." first, then "../"):
@@ -19,6 +21,8 @@ serve (SERVED), or a page not built, fails the list."""
 import json, os, shutil, sys
 
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # lab_src
+sys.path.insert(0, LAB)
+import build   # its CHECKS and run_checks(): the build's own checks, one list
 ROOT = os.path.dirname(LAB)                                         # the Lab's folder: lab_src, voicebench, music
 FILE_MAX, PUB_MAX, PUB_FILES = 16 * 10 ** 6, 64 * 10 ** 6, 255   # decimal MB: the safer reading of the limits
 # the extensions the artifact host serves (no .glb under any type: the models go as their .glb.js scripts); any other fails the list
@@ -81,6 +85,10 @@ def mb(fl):
 
 
 if __name__ == '__main__':
+    if '--json' in sys.argv or '--stage' in sys.argv:
+        failed = build.run_checks()
+        if failed:
+            sys.exit('publish: refused, nothing staged: %s failed (python build.py shows why)' % ', '.join(failed))
     fl = files()
     bs = batches(fl)
     assert not any('out-private' in s for _, s in fl)

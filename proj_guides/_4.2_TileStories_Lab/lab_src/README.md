@@ -67,13 +67,15 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   `assets/mascot/`, each model also as `<id>.glb.js` (a script registering its bytes: the one way the page loads a model; neither is committed; the pictures are in `assets/`), then runs the structure check (wrappers, re-assignments,
   second declarations, defaults set twice, references to the old root `S`: all 0) and the Unity lint (`tools/unity_lint.py`, a
   ratchet per CSS file in `tools/unity_lint_ratchet.json`; it skips `LAB ONLY` regions, the Lab's chrome never goes to Unity, and reads
-  `DATA`; `--write-ratchet` lowers it after a cleanup) and the theme's ratchet (`tools/theme_ratchet.py`: colour literals outside the
-  theme, phone sizes under 13 px, durations, curves and the marked regions themselves, per file in `tools/theme_ratchet.json`; comments
-  and zero durations are not counted; a new region is an increase; a marker left open fails); any one failing fails the build
-  (`PROTOTYPE_STRUCTURE.md`, "Rules"). **Lowering the theme's ratchet:** after a port, `python tools/theme_ratchet.py --lower` (per file
-  and kind the smaller of now and the json; a file at 0 leaves; it never adds a file nor raises a count, and an increase still fails).
-  The json is written from today's counts only when its file is missing; at `{}` every literal and region fails (THEME_MAP §1.2,
-  "The regions" and "The ratchet").
+  `DATA`; a rule that names its Unity path in a tag is not an item: `unity: sprite` on a blurred shadow, a drop-shadow filter, a dashed
+  border or an outline, `unity: ramp` on a gradient, `tween:` on a `@keyframes`, `unity: inherits` on `inherit`, and `outline:none` draws
+  nothing; `--write-ratchet` lowers it after a cleanup) and the theme's ratchet (`tools/theme_ratchet.py`: **a literal anywhere outside a
+  region fails the build**: a colour outside the theme, a phone size under 13 px, a duration or a curve, each 0 in every file; its json
+  `tools/theme_ratchet.json` holds only the marked regions per file, a new region an increase; comments and zero durations are not
+  counted; a marker left open fails); any one failing fails the build (`build.py`'s `CHECKS`, `PROTOTYPE_STRUCTURE.md`, "Rules").
+  **Lowering the regions:** `python tools/theme_ratchet.py --lower` (per file the smaller of now and the json; a file at 0 leaves; it never
+  adds a file nor raises a count). The json is written from today's regions only when its file is missing; at `{}` every region fails
+  (THEME_MAP §1.2, "The regions" and "The ratchet").
 - **Serve:** `python tools/serve.py` serves the Lab's folder on this computer: open http://localhost:8642/lab_src/tilestories-lab.html
   (`LAB_PORT=8643` picks another port: one per copy of the Lab, e.g. a `git worktree` running the full tier beside the next round; the tests,
   `run_tests.js` and the .ps1 scripts read the same variable. `--ensure` accepts a server only if it serves this folder, else it says which and exits 1.)
@@ -106,7 +108,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
 - **Publish** (a page plus its files, to the Lab's one artifact; the Architect publishes):
   1. `python build.py`, green (the structure check 0, the lint holding); `python ../voicebench/pack.py azure-ryan-duarte` when its
      lines changed (`../voicebench/README.md`, "Publishing").
-  2. `python tools/publish.py --json <file>`: the publish list, at the paths the page asks for: `tilestories-lab.html`, `assets/...`
+  2. `python tools/publish.py --json <file>`: first the build's three checks (`build.py`'s `CHECKS`: the structure check, the Unity lint,
+     the theme's ratchet); when one fails it refuses and writes nothing (the same for `--stage`). Then the publish list, at the paths the
+     page asks for: `tilestories-lab.html`, `assets/...`
      (the pictures, the mascot's thumbnails and its models as `<id>.glb.js`: the host serves no `.glb`), `voicebench/out/voicesets.js`, `packs.js`, a packed set's `pack-N.js` (its
      MP3s never), a set not packed one file each, `music/tracks.js` and its tracks; never `out-private`. A file whose extension the host
      does not serve (`SERVED`: no `.glb`) fails the list. It prints each publish's files
@@ -628,8 +632,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     Guide block 13 at Text S; [icons] no inline <svg> icon in the guide's files. `MUTATE=1` turns every group red.
     `tests/test11f.js` (about 1.5 min): merge P3.4a2, the guide's parts on the registry: [guide-parts] each part of the dock, the beat card, the toasts, the tour end, the game row, the ✦ menu and Ask about the view carries its component's class, and one option of its component (a real click on its row in App › 1.2) changes it on the phone; [reach-guide] those parts read their tokens in Premium and Playful x light and dark; [cchips] Ask about the view's suggestions are chips (44 px hit areas, the chip's ground and words, a real tap asks); [dock-xl] at Text XL the open dock's eyebrow overlaps no control and is whole, in the four Looks; [sicon] the section icons are uiIcon()'s; the finish adds [cchips]' chips whole and side by side, [ask-words] the Ask button's words whole (a full-width Button wraps them) and [beat-card] the beat card's floating padding, gap and overlay elevation. MUTATE=1 turns each red.
     `tests/test11h.js` (about 50 s; Node, Python and one browser walk): merge P3.4b1, the regions and the ratchet: [ratchet] the theme's
-    ratchet on a fixture in a temp copy (one literal of each kind; a literal in a comment, a zero duration not counted; `easing:"cubic-bezier(`
-    once; the json written only when missing; `{}` strict; `--lower` never raises; a new region an increase; an open marker fails);
+    ratchet on a fixture in a temp copy (one literal of each kind fails, named; a literal in a comment, a zero duration not counted;
+    `easing:"cubic-bezier(` once; the json the regions alone, written only when missing; `{}` strict; a json naming literal counts re-allows
+    none; `--lower` never raises; a new region an increase; an open marker fails);
     [regions] every region pair closed, and in ten phone states (the wall, the card, Settings, the tour and its dock, the tour's end, a
     beat with the Editor's chip, the OS alert and Settings stand-ins, Who's exploring, the Demo screen) no element inside the phone takes a
     style from a `LAB ONLY` rule but inside a Lab mark (a class or id only `LAB ONLY` rules name); [art] `mascot/azu2d.js`'s `DATA` region
@@ -641,11 +646,20 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     ring: [long] `--ts-duration-long` 1.1 s (0.2 s Reduced, 0 Cuts) and the glint, the mascot's walk and the demo finger reading it;
     [motion] no duration, curve, colour or small-size literal in the round's files (the ratchet's patterns), the ratchet below the round's
     start, and the changed values on the phone equal to their tokens (the page's opening 500 / closing 360 by a real tap); [focus] a real Tab
-    onto a phone button rings it in the accent, Halo (a real click on App › 1.2) in the accent at the cue's tint, the accent 3:1 on every
+    onto a phone button rings it in the accent, Halo (a real click on App › 1.2) the same full accent with the cue's tint as the halo's, the accent 3:1 on every
     ground in the four looks; [floating] the beat card the Bubble's Floating form, no guide rule on its room or depth, 1.2's Form row moving
     the other bubbles only; [darkpanels] `D.guide.darkPanels` gone, the guide's panel and teleprompter Aurora and the tour end None in dark,
     1.2's row changing the guide's only, the Guide tab's reference row going to 1.2; [shadows] present.css's depth shadows on the tokens and
     tagged, every `@keyframes` tagged, no shadow on the strip in dark; [clicks] the clicks to the two rows from a fresh tab (2 and 3).
+    `MUTATE=1` turns each group red.
+    `tests/test11j.js` (about 40 s; Node, Python and one browser walk): merge P3.4b3, the Halo ring, the reactions' home, the ratchet at
+    zero, publish running the checks: [halo] a real click on App › 1.2 › Focus ring = Halo and a real Tab onto a phone chip, in Premium and
+    Playful, light and dark: the ring the full accent (2 px, alpha 1), 3:1 and more as seen and on every ground; the halo one element on
+    the ring's outer edge, the render outside the ring tinted and the gap inside it untouched; Accent the default, no halo; [reactions]
+    every reaction rule and keyframe in `mascot/reactions.css`'s DATA region, once, none elsewhere; the 2D, the tile of light and the 3D
+    Azu on the same name, length, curve and count for each, the round's start's (git); [zero] the four literal kinds 0 in every file, the
+    json the regions alone, a literal added outside a region (a temp copy) failing even when a json names an allowance; [publish] on a temp
+    copy of the Lab, `publish.py --stage` stages when the checks pass and refuses (nothing staged, the check named) when the ratchet fails.
     `MUTATE=1` turns each group red.
     `tests/test11g.js` (about 20 s): call 27, where the mascot waits while the words scroll, on a 390 x 712 phone: [azu-place] A, a real tap on Next: while the card scrolls the mascot's place and laid-out box hold, it moves at most once after landing and rests over no told word; the row's default and a real click on it; B, with no free room beside the told words, it parks in the foot band standing behind the ✦ (its column over the ✦'s), no layer drawn over it, over no word seen. MUTATE=1 (the per-frame placement back) turns A red.
   - *The component registry, merge P3.2* (`components/registry`, `buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`,

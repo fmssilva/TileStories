@@ -1,163 +1,71 @@
 {
  "agent/agent.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "agent/scenes.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "audiences/audiences.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "card/card-base.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 3,
-  "small_type": 0
+  "regions": 3
  },
  "card/controls.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "card/elements.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 2,
-  "small_type": 0
+  "regions": 2
  },
  "card/hero.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "card/hints.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "core/base.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 5,
-  "small_type": 0
+  "regions": 5
  },
  "guidance/editor.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "guidance/editor.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "guidance/present.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 3,
-  "small_type": 0
+  "regions": 2
  },
  "guide/autotour.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "guide/tell-more.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "guide/voice-test.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
- },
- "mascot/azu-gl.css": {
-  "colours": 0,
-  "curves": 6,
-  "durations": 11,
-  "regions": 0,
-  "small_type": 0
+  "regions": 1
  },
  "mascot/azu2d.css": {
-  "colours": 3,
-  "curves": 6,
-  "durations": 19,
-  "regions": 0,
-  "small_type": 0
+  "regions": 1
  },
  "mascot/azu2d.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  },
  "mascot/azu3d.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 0,
-  "small_type": 1
+  "regions": 1
  },
  "mascot/models.css": {
-  "colours": 1,
-  "curves": 0,
-  "durations": 0,
-  "regions": 0,
-  "small_type": 0
+  "regions": 1
+ },
+ "mascot/reactions.css": {
+  "regions": 1
  },
  "mascot/tile-styles.css": {
-  "colours": 1,
-  "curves": 0,
-  "durations": 0,
-  "regions": 0,
-  "small_type": 1
+  "regions": 1
  },
  "phone/sheet.css": {
-  "colours": 10,
-  "curves": 0,
-  "durations": 2,
-  "regions": 1,
-  "small_type": 1
+  "regions": 1
  },
  "screen/screen.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "regions": 1,
-  "small_type": 0
+  "regions": 1
  }
 }

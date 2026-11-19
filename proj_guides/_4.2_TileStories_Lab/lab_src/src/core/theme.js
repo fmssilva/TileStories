@@ -55,9 +55,10 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-tint-wash",value:14,proposed:true,note:"call 24 G8: selected, a result, the dialogue's own bubble",unity:"C# FamilyTint(family, TintStep.Wash)"},
     {name:"--ts-tint-ring",value:30,proposed:true,note:"call 24 G8: a halo, a timeline's line",unity:"C# FamilyTint(family, TintStep.Ring)"},
     {name:"--ts-tint-cue",value:60,proposed:true,note:"call 25 G16: a cue that has to catch the eye (the bar's ring, a term's glow, the guide's focus ring)",unity:"C# FamilyTint(family, TintStep.Cue)"},
-    /* the focus ring (P3.4b2): the outline round a phone control under the keyboard or switch control is the accent at this tint; the
-       Focus ring option resolves it (Accent: 100, the accent itself; Halo: the cue's tint, the cue's halo ring) */
-    {name:"--ts-tint-focus",value:100,proposed:true,note:"the focus ring: the accent at this tint (Focus ring: Accent 100, Halo = --ts-tint-cue)",unity:"C# FamilyTint(accent, step) for the focus outline element (a 2 pt border, the keyboard and switch control's focus)"}],
+    /* the focus ring: the outline round a phone control under the keyboard or switch control is the accent at this tint (100 in both
+       Focus ring options: 3:1 and more on every ground); the Halo option adds a soft halo outside the ring at --ts-tint-focus-halo */
+    {name:"--ts-tint-focus",value:100,proposed:true,note:"the focus ring: the accent at this tint (100: the accent itself, in both Focus ring options)",unity:"C# FamilyTint(accent, step) for the focus outline element (a 2 pt border, the keyboard and switch control's focus)"},
+    {name:"--ts-tint-focus-halo",value:0,proposed:true,note:"call 29: the soft halo outside the focus ring, the accent at this tint (0: none, Focus ring Accent; Halo = --ts-tint-cue)",unity:"C# FamilyTint(accent, step) for a second outline element (or a sprite) outside the focus outline"}],
   /* call 25 G15: a fade over the card ends on the card's own ground (--ts-top-fade ends on the app's, darker than the card in dark). A
      gradient role: its two stops, clear then the card's ground; a use writes the direction (linear-gradient(to top, var(--ts-fade-card))) */
   gradients:[
@@ -387,15 +388,16 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-shadow-floating",value:"0 3px 12px var(--ts-elevation-1)"},{name:"--ts-shadow-raised",value:"0 6px 24px var(--ts-elevation-2)"},
        {name:"--ts-shadow-overlay",value:"0 12px 40px var(--ts-elevation-3)"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  /* P3.4b2: Focus ring, the role --ts-tint-focus (Accent, the default: the look's accent itself; Halo: the accent at the cue's tint, the
-     cue's halo ring); the outline round a phone control under the keyboard or switch control (core/base.css) */
+  /* Focus ring (call 29): the outline round a phone control under the keyboard or switch control is the accent ring in both (Accent,
+     the default: the ring alone; Halo: the same ring with a soft halo outside it at the cue's tint, --ts-tint-focus-halo); core/base.css
+     draws the ring, phone/shell.js's focus ring halo places the halo */
   {knob:"focus",option:"accent",proposed:true,note:"the focus ring in the look's accent (3:1 and more on every ground)",
    shared:{},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  {knob:"focus",option:"halo",proposed:true,note:"the focus ring as the cue's halo: the accent at the cue's tint (60 %)",
+  {knob:"focus",option:"halo",proposed:true,note:"the accent ring (as Accent) with a soft halo outside it at the cue's tint (60 %)",
    shared:{
      tints:[
-       {name:"--ts-tint-focus",value:"--ts-tint-cue"}]},
+       {name:"--ts-tint-focus-halo",value:"--ts-tint-cue"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   {knob:"motion",option:"follow",proposed:true,note:"the phone's Reduce Motion decides",
    shared:{},

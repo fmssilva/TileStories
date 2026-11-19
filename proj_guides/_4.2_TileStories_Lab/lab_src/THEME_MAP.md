@@ -320,18 +320,23 @@ ThemeAsset's "additions" list, named in the `--ts-*` scheme, to be approved by t
   however small. A rule that mixes the two is split (base.css's focus ring: the Lab's half in the region, the phone's half outside, both
   at the old weight with `:where()`). The Unity lint skips these regions too: the Lab's chrome never goes to Unity.
 - `/* DATA { … */ … /* } DATA */` holds only art: the mascot's palette and drawings (`mascot/azu2d.js`'s `AZ_ART`, `MASCOT`, `AZPROPS`),
-  its reactions' timings when they are a Rive state (guidance/present.css's flinch and shake), the swatches' sample colours, the Today
-  Map's drawn water. The Unity lint reads DATA like the rest.
+  its brows' ink (`mascot/azu2d.css`), its reactions in their one home (`mascot/reactions.css`: every reaction's keyframes, length and
+  curve, one rule naming the 2D drawing and the tile of light's and the 3D Azu's canvas, so all three play the same names; Unity: a Rive
+  state each), the swatches' sample colours, the Today Map's drawn water. What the mascot does that is a move (its walk, its turn, a
+  mood's change, its entrance, the peek's rise, the prop's entrance and pulse) is on the motion tokens, not DATA. The Unity lint reads DATA
+  like the rest.
 - `tests/test11h` proves the rule on the rendered page: no element inside the phone takes a style from a LAB ONLY rule, unless it sits in
   a Lab mark (a class or id only LAB ONLY rules name: the regions are the one list).
 
-**The ratchet** (`tools/theme_ratchet.py`) counts five kinds per file: colours, phone sizes under 13 px, durations, curves, and the
-regions themselves (a new region is an increase, so it shows in review). It strips `/* */` comments after the regions (a literal in a
-comment styles nothing), counts `easing:"cubic-bezier(…)"` once, skips zero durations (`0s`, `0ms`, `duration:0`), and fails on a marker
-left open. Its json is written only when the file is missing; at `{}` it is strict (any literal or region fails); `--lower` only lowers
-(per file and kind the smaller of now and the json, a file at 0 leaves, none is added, an increase still fails).
-Counts (colours / sizes under 13 / durations / curves, regions): 15 / 3 / 32 / 12 (62), 27 regions in 23 files. What is left: the
-mascot's CSS, `phone/sheet.css` and the Editor previews' few (P3.4b3).
+**The ratchet** (`tools/theme_ratchet.py`): **a literal anywhere outside a region fails the build.** It counts four literal kinds per
+file, colours, phone sizes under 13 px, durations and curves, and every one is 0 in every file (`src/editor/`, the Editor's skin, and the
+token table `core/theme.js` left out); its json (`tools/theme_ratchet.json`) holds only the regions, a fifth kind, per file (a new region
+is an increase, so it shows in review), and never re-allows a literal. So a new colour, size, duration or curve goes onto a token, or into
+a region when it is the Lab's own (`LAB ONLY`) or art (`DATA`). It strips `/* */` comments after the regions (a literal in a comment styles
+nothing), counts `easing:"cubic-bezier(…)"` once, skips zero durations (`0s`, `0ms`, `duration:0`), and fails on a marker left open. The
+json is written only when its file is missing; at `{}` any region fails; `--lower` only lowers the regions (per file the smaller of now
+and the json, a file at 0 leaves, none is added). Counts: 0 / 0 / 0 / 0, and 31 regions in 23 files. `tools/publish.py` runs it, with
+the structure check and the Unity lint, before it stages an upload.
 | W Playful 9-slice frames (`--k-*`, `--kb-*`, `--kt-*` sprites per mode) and `--kq` | ~300 | Not tokens: the Playful look's sprite set (Unity: 9-sliced sprites the look references) | done for the registry (P3.2): `assets/playful/` (38 sprites), `components/frames.css`'s `--k-*` / `--kb-*` bundles; the pressed move is the outline's width, not `--kt-*` |
 | W `--P`, `--u`, `--kq` units; W `--ts` text scale; B `calc()` (36) and `color-mix()` (28) | 3,000+ | Dropped in the port: USS has no `calc()` or `color-mix()` (`_4.1.9d` §124); `applyTokens` writes resolved px and colours | done: `applyTokens` writes resolved values |
 
@@ -419,11 +424,13 @@ chosen-border, Ink's round-21 18 = space-4 + chosen-border, Teleprompter 64 = 2 
 above the head row, so they stay composed (no new metric; a Global Styles note). The
 guide's icons are `uiIcon()`'s (24 more glyphs, one row of the additions, awaiting Unity's `CardIcons.VectorGlyph`).
 
-### 1.6 · The third review's two builds and the phone's literals (merge plan calls 26 and 28, P3.4b2)
+### 1.6 · The third review's two builds, the phone's literals and the Halo ring (merge plan calls 26, 28 and 29, P3.4b2-P3.4b3)
 | What | The theme has | Its Editor row | Unity |
 |---|---|---|---|
 | call 26 | `--ts-duration-long` 1.1 s: a one-shot that leads the eye to a place (the glint, its halo a fifth longer; the mascot's walk, its floor and Find it's walk; the demo finger, a tap a quarter longer, a drag half again); 0.2 s under Reduced, 0 with Cuts | App › 1.2 › Depth and motion › Long (read only) | a MotionService constant (a tween length) |
-| the focus ring | `--ts-tint-focus` (a tint, 100): the outline round a phone control under the keyboard or switch control is the accent at that tint (`core/base.css`, 2 pt at a 2 pt offset); the knob `focus`: Accent (default, 100) / Halo (`--ts-tint-cue`, 60: the cue's halo ring). The Lab's own ring (its LAB ONLY half) keeps #6FA8FF. The accent holds 3:1 on every ground in Premium and Playful, light and dark; the Halo is under 3:1 on some (tests/test11i lists them) | App › 1.2 › Depth and motion › Focus ring | a 2 pt outline element on the focused control, `FamilyTint(accent, step)` |
+| the focus ring | `--ts-tint-focus` (a tint, 100 in both options): the outline round a phone control under the keyboard or switch control is the accent itself (`core/base.css`, 2 pt at a 2 pt offset); the knob `focus`: Accent (default: the ring alone) / Halo (call 29: the same ring with a soft halo outside it, the accent at `--ts-tint-focus-halo` = `--ts-tint-cue`, 60; 0 under Accent). The halo is one element (`.ts-focushalo`, `phone/shell.js` places it) laid on the ring's outer edge, so its soft shadow never tints the gap inside the ring. The Lab's own ring (its LAB ONLY half) keeps #6FA8FF. The ring holds 3:1 on every ground in Premium and Playful, light and dark, in both options (6.5 to 11.3:1; tests/test11j measures it as seen) | App › 1.2 › Depth and motion › Focus ring | a 2 pt outline element on the focused control, `FamilyTint(accent, step)`; the halo a second outline element outside it (or a sprite) in `FamilyTint(accent, the halo's tint)` |
+| the reactions' home (call 26) | `mascot/reactions.css`, one DATA region: the blink, a poke's giggle, spin, jump, wink and blush, a tickle's laugh, the fall, eating and drinking, the prop used and the water drained, the game's flinch and shake, each with its keyframes, length and curve, played by the 2D Azu, the tile of light and the 3D Azu under the same names (lengths and curves as before); the walker's arrival plays the jump | -- | a Rive state each |
+| the mascot's moves and the wall's markers (P3.4b3) | the walk (`top` / `right`) slower + emphasis / in-out, the turn slow, a mood's change fade / duration, the peek's rise slower + emphasis, the tile of light's entrance the 2D's (pulse + emphasis), the prop's entrance slow + emphasis and its pulse the pulse token, the bubble duration + ease, the prop's and the bubble's shadows `--ts-shadow-raised` (`unity: sprite`); the wall's markers drawn as the camera's pins (`--ts-wall-mark` with `--ts-chrome-glass-hero` ink, the hero's chrome line, the top shade, the name on the hero's chrome glass at 13; no card: the plain white pin; found: the Locate teal over `--ts-duration-long`); the Editor's mascot previews LAB ONLY | -- | MotionService tweens; the pins' sprites |
 | G31 | the bubble's option Form: Speech bubble (default) / Floating (padding space-4, gap space-3, `--ts-shadow-overlay`); a use may pick its own form (`pick`, `components/registry.js`): the beat card picks Floating, its ✦ signature kept; no guide rule sets its room or depth | App › 1.2 › Components › Bubble › Form | BubbleView's floating USS class, the card_shadow_3 sprite |
 | G36 | the panel's option Dark panels' light (None / Aurora, default Aurora) is picked per use: the uses that take it (`lit`: the guide's panel and teleprompter, `guide/panel-look.js`'s `pSkin()`) show it, every other panel is None; None is the old Ink glass exactly (the panel alone) | App › 1.2 › Components › Panel › Dark panels' light; the Guide tab a reference to it | one USS class per skin on the dock's and the teleprompter's root (sk-aurora, sk-dark) |
 | the phone's literals | `guidance/present.*`, `guidance/editor.js`'s demo swipe, `card/page-open.js` (`poMs()`: the opening the slower duration, the closing the slow one), `card/effects.js` (Tone's shade the hero's ramp, `.toneband .tn`), `core/assets.js` (the Today Map's pin on the Locate pin's teal classes) on the tokens; present.css's depth shadows on `--ts-shadow-*` (dark panels lose them, as the rest of the app; the tip's tail has none of its own), each tagged `unity: sprite`; its two gold glows (the glint held still, the found ring) keep their recipe, tagged as a glow sprite; every `@keyframes` tagged `tween:`; the moves on the `translate` property | -- | shadows: tinted 9-slice sprites; JS animations the lint cannot see carry a `unity:` comment (the page's mask sprite and its translate and scale tween; the glint's glow sprite) |

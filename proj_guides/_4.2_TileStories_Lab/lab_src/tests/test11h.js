@@ -1,11 +1,11 @@
 // test11h (Node, Python and Playwright + the installed Edge): node tests/test11h.js -> PASS/FAIL per check. Merge round P3.4b1: the Lab's
 // chrome in LAB ONLY regions, the mascot's art in a DATA region, the dead code gone, a ratchet that counts right and refuses new literals
 // (THEME_MAP §1.2 "Regions", README "The theme's ratchet").
-// [ratchet] tools/theme_ratchet.py, run on a fixture in a temp copy (never in src/): one literal of each kind is counted; a literal in a
-//   comment is not; easing:"cubic-bezier(...)" is one curve; a zero duration (0ms, 0s, duration:0) is none; a new region is a fifth kind;
-//   the json is written only when its file is missing; a json at {} stays strict (any literal fails, nothing is written); --lower never
-//   raises (per file and kind the smaller count, a file at 0 leaves, none is added, an increase still fails); a new region is an increase;
-//   a marker left open fails;
+// [ratchet] tools/theme_ratchet.py, run on a fixture in a temp copy (never in src/): one literal of each kind is counted and fails,
+//   named (the four kinds are 0 everywhere since P3.4b3); a literal in a comment is not; easing:"cubic-bezier(...)" is one curve; a zero
+//   duration (0ms, 0s, duration:0) is none; the json holds the regions alone, written only when its file is missing; a json at {} stays
+//   strict (nothing is written); a json naming literal counts re-allows none; --lower never raises (per file the smaller region count, a
+//   file at 0 leaves, none is added); a new region is an increase; a marker left open fails;
 // [regions] on the rendered page, in the phone's states (the wall, the card, Settings, the tour and its dock, the tour's end, a guidance
 //   beat with the Editor's chip, the OS alert and OS Settings stand-ins, Who's exploring, the Demo screen): no element inside the phone
 //   (#ph's descendants: #ph itself is the device's case) takes a style from a rule inside a LAB ONLY region, unless it sits in a Lab mark
@@ -51,20 +51,26 @@ if (M) console.log('MUTATION: the ratchet of ' + START + ', .scr wrapped in LAB 
   put('c.css', '.c{transition-delay:0ms;animation-delay:0s;transition:opacity .0s}\n');
   put('d.css', '/* LAB ONLY { */ .lab{color:#fff;font-size:9px} /* } LAB ONLY */\n.d{margin:0}\n');
   const init = run(), j0 = read();
-  const want = { 'a.css': k(1, 1, 1, 1, 0), 'b.js': k(0, 0, 1, 1, 0), 'd.css': k(0, 0, 0, 0, 1) };
-  ok('[ratchet] the json\'s file missing: the first run writes it from today\'s counts and passes; one literal of each kind counted (a colour, a size under 13 px, a duration, a curve), a literal in a comment not, easing:"cubic-bezier(" once, 0ms / 0s / .0s / duration:0 not, a LAB ONLY region a fifth kind (its literals not)',
-    init.code === 0 && canon(j0) === canon(want), { code: init.code, json: j0 });
+  const lits = ['a.css colours 1', 'a.css small_type 1', 'a.css durations 1', 'a.css curves 1', 'b.js durations 1', 'b.js curves 1'];
+  const named = out => lits.every(l => out.indexOf('literal: ' + l + ' ') >= 0) && (out.match(/literal: /g) || []).length === lits.length;
+  ok('[ratchet] the json\'s file missing: the first run writes the regions alone (a LAB ONLY region counted, its literals not) and fails on the literals, each named: one of each kind (a colour, a size under 13 px, a duration, a curve), a literal in a comment not, easing:"cubic-bezier(" once, 0ms / 0s / .0s / duration:0 not',
+    init.code === 1 && canon(j0) === canon({ 'd.css': { regions: 1 } }) && named(init.out), { code: init.code, json: j0, out: init.out.slice(0, 600) });
   // a json at {} stays strict
   fs.writeFileSync(json, '{}');
   const strict = run();
-  ok('[ratchet] a json at {} stays strict: any literal or region fails, and nothing is written (no re-baseline)', strict.code === 1 && fs.readFileSync(json, 'utf8') === '{}' && /up: a\.css colours 1 \(allowed 0\)/.test(strict.out), { code: strict.code, json: fs.readFileSync(json, 'utf8').slice(0, 80), out: strict.out.slice(0, 200) });
-  // --lower only lowers
-  fs.writeFileSync(json, JSON.stringify({ 'a.css': k(0, 1, 5, 1, 0), 'd.css': k(0, 0, 0, 0, 1), 'gone.css': k(3, 0, 0, 0, 0) }));
+  ok('[ratchet] a json at {} stays strict: any literal or region fails, and nothing is written (no re-baseline)', strict.code === 1 && fs.readFileSync(json, 'utf8') === '{}' && /literal: a\.css colours 1 /.test(strict.out) && /up: d\.css regions 1 \(allowed 0\)/.test(strict.out), { code: strict.code, json: fs.readFileSync(json, 'utf8').slice(0, 80), out: strict.out.slice(0, 300) });
+  // a json naming literals (the old shape) allows none of them
+  fs.writeFileSync(json, JSON.stringify({ 'a.css': k(1, 1, 1, 1, 0), 'b.js': k(0, 0, 1, 1, 0), 'd.css': k(0, 0, 0, 0, 1) }));
+  const allow = run();
+  ok('[ratchet] a json that names literal counts re-allows none: every literal still fails, named', allow.code === 1 && named(allow.out), { code: allow.code, out: allow.out.slice(0, 400) });
+  // --lower only lowers the regions
+  fs.writeFileSync(json, JSON.stringify({ 'd.css': { regions: 3 }, 'gone.css': { regions: 1 } }));
   const low = run('--lower'), j1 = read();
-  ok('[ratchet] --lower never raises: a.css colours stays 0 (now 1: an increase, still printed and failing), its durations 5 -> 1, gone.css (now 0) leaves, b.js (not in the json) is not added',
-    low.code === 1 && /up: a\.css colours 1 \(allowed 0\)/.test(low.out) && canon(j1) === canon({ 'a.css': k(0, 1, 1, 1, 0), 'd.css': k(0, 0, 0, 0, 1) }), { code: low.code, json: j1 });
+  ok('[ratchet] --lower never raises: d.css regions 3 -> 1, gone.css (now 0) leaves, a.css and b.js (no region) are not added, and the literals still fail',
+    low.code === 1 && named(low.out) && canon(j1) === canon({ 'd.css': { regions: 1 } }), { code: low.code, json: j1 });
   // a new region is an increase
-  fs.writeFileSync(json, JSON.stringify(want));
+  fs.writeFileSync(json, JSON.stringify({ 'd.css': { regions: 1 } }));
+  put('a.css', '.a{margin:0}\n'); put('b.js', 'var b=0;\n');
   put('d.css', '/* LAB ONLY { */ .lab{color:#fff} /* } LAB ONLY */\n.d{margin:0}\n/* DATA { */ var ART="#fff"; /* } DATA */\n');
   const reg = run();
   ok('[ratchet] a new region (a DATA region added to d.css) is an increase: it fails and is named', reg.code === 1 && /up: d\.css regions 2 \(allowed 1\)/.test(reg.out), { code: reg.code, out: reg.out.slice(0, 300) });
