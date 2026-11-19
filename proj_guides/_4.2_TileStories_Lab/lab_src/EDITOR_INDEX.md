@@ -1,10 +1,12 @@
-# The TileStories Editor index (version 2.3.7, the phone's motion and shadows on tokens, 2026-11-19)
+# The TileStories Editor index (version 2.3.8, the Halo focus ring, 2026-11-19)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
 
+**Version 2.3.8** (2026-11-19) records round P3.4b3 (call 29), with no new node: 1.2's Focus ring value **Halo** is the accent ring itself (3:1 and more, as Accent) with a soft halo outside it at the cue's tint; it was the accent at the cue's tint (2.1:1 in light mode).
+
 **Version 2.3.7** (2026-11-19) records round P3.4b2 (calls 26 and 28), with no new node:
-- 1.2's Depth and motion gains **Focus ring** (Accent, the default: the look's accent; Halo: the accent at the cue's tint), the outline round a phone control under the keyboard or switch control, and the read-only token **Long** (`--ts-duration-long`, 1.1 s: the glint, the mascot's walk, the demo finger).
+- 1.2's Depth and motion gains **Focus ring** (Accent, the default: the look's accent; Halo: the same accent ring with a soft halo outside it at the cue's tint, call 29, v2.3.8), the outline round a phone control under the keyboard or switch control, and the read-only token **Long** (`--ts-duration-long`, 1.1 s: the glint, the mascot's walk, the demo finger).
 - 1.2 › Components › Bubble gains **Form** (Speech, the default, or Floating: a space-4 padding, a space-3 gap, the overlay shadow); the beat card picks Floating in code (G31).
 - 1.2 › Components › Panel's **Dark panels' light** is the one dark-panels option (G36): each use picks in code whether it takes it (the guide's panel and teleprompter do; every other panel is None). The guide's own row ("The panels in dark mode", it lived at 7.1 › Speech on screen) goes; 7.1 shows a reference to 1.2.
 
