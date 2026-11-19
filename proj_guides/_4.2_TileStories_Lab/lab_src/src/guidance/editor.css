@@ -1,5 +1,7 @@
 /* The Guide tab and its Guidance rows (the Editor, IMGUI in Unity): the tab's colour; an item's row in its foldout's summary: On, its name,
    its importance dots, how often, ▸ Show now; the read-back and the scheduler's lines. */
+/* LAB ONLY { the whole file: the Editor's Guide tab, never in the app (its skin is the Editor's: THEME_MAP §1.2, §4). Its one
+   rule on the phone, .gdchip, is the width of the Editor's ×10 demo chip (a Lab mark) and holds no literal */
 .utab.gd{background:#7A5A12}
 .gdi{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;flex:1 1 auto;min-width:0}
 .fo[data-fo^="gd:i:"] > summary > .sp{display:none}
@@ -58,7 +60,6 @@
 .gdring2{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1.2}.gdring2.sel{stroke:#FFFFFF;stroke-width:2.5}
 .gdsimpick{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:2px 0 4px;font-size:calc(11px*var(--ts-text-step,1));color:#AEB4BA}.gdsimpick:empty{display:none}.gdsimpick .ubtn.on{outline:1px solid #E2C36B}
 .gdghost{fill:none;stroke:#7E848A;stroke-width:1;stroke-dasharray:2 2}
-.gdmove{stroke:#8A8F95;stroke-width:1;stroke-dasharray:2 2}
 .gdhead{stroke:#F2F2F2;stroke-width:1.5}.gdheadk{fill:#F2F2F2}
 .gdleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:calc(11px*var(--ts-text-step,1));color:#AEB4BA;margin:2px 0 6px}
 .gdleg .gdsw.cue{background:transparent;border:2px solid #E2C36B;width:7px;height:7px}
@@ -160,3 +161,4 @@ details.fo[data-fo^="gd:f:"]>summary .sp{display:none}
 .row.gdwide{grid-template-columns:minmax(0,1fr) 22px;row-gap:4px}
 .row.gdwide>label{grid-column:1/-1}
 .gdwbox,.gdfindln,.gdjk,[data-gdland],[data-fo="m3"]>.inner>table.tbl{scroll-margin-top:24px}
+/* } LAB ONLY */

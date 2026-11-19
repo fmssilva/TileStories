@@ -65,9 +65,10 @@
 .azfab.gd-point:not(.gd-left) .marm{left:auto;right:-14px;transform-origin:0 50%}
 .azfab.gd-point:not(.gd-left) .marm::before{left:auto;right:-6px}
 .ts-motion-reduced .gdbub,.ts-motion-reduced .gdring,.ts-motion-reduced .gdpoint,.ts-motion-reduced .gdbub .gdw,.ts-motion-reduced .azfab.gd-point .azstill{animation:none!important;transition:none!important}
-/* the Editor's demo chip (never in the app, LAB: the Lab's own colours): the ×10 clock of a demo */
+/* LAB ONLY { the Editor's demo chip (never in the app: the Lab's own colours): the ×10 clock of a demo */
 .gdchip{position:absolute;z-index:20;left:50%;top:14px;translate:-50% 0;background:#16181C;color:#F4F1EA;font:700 calc(12.5px*var(--ts-text-step,1))/1 var(--body);padding:8px 12px;border-radius:999px;
   border:1px solid rgba(244,241,234,.3);box-shadow:0 6px 16px rgba(0,0,0,.35);white-space:nowrap;pointer-events:none}
+/* } LAB ONLY */
 /* round 6: the Glint (a light band sweeping once across the target, clipped to it; Reduce Motion: a still warm highlight). Unity: a
    VisualElement with overflow hidden and the target's radius, a sweep texture child tweened on translate */
 .gdglint{position:absolute;z-index:11;border-radius:50%;overflow:hidden;pointer-events:none}
@@ -100,7 +101,7 @@
    the card's tokens, set light and dark (no runtime mixing): Unity USS variables in the two theme style sheets. The phone's request and
    its Settings are stand-ins drawn as the system's (Unity: the platform's own UI, never drawn by the app) */
 .gdpages{position:absolute;inset:0;z-index:19;display:flex;flex-direction:column;background:var(--ts-sheet-open);color:var(--ts-ink)}
-.gdpages:focus,.gdpg-alert:focus,.gdpg-set:focus{outline:none}
+.gdpages:focus{outline:none}
 .gdpages.gd-out{opacity:0;transition:opacity .2s ease;pointer-events:none}
 .gdpg-top{position:relative;z-index:32;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:50px 20px 0}
 .gdpg-dots{display:flex;gap:6px;align-items:center}
@@ -137,7 +138,9 @@
 .gdpg-stage .onb{animation:none}
 .gdpages:not(.gd-still) .gdpg-stage .onb-in{animation:gdpgin .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes gdpgin{from{opacity:0;translate:0 18px}}
-/* the phone's own request (a stand-in): the dim, the system's alert, Allow / Don't Allow; and its Settings (a stand-in) */
+/* LAB ONLY { the phone's own request (a stand-in for the OS's alert: the app never draws it): the dim, the system's alert, Allow /
+   Don't Allow; and its Settings (a stand-in for the OS's Settings), in the system's colours, never the app's */
+.gdpg-alert:focus,.gdpg-set:focus{outline:none}
 .gdpg-sys{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .gdpg-scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
 .gdpg-alert{position:relative;width:270px;border-radius:14px;overflow:hidden;background:#F2F2F2;color:#000;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -164,6 +167,7 @@
 .gdpg-sw[aria-checked="true"] i{background:#248A3D}.gdpg-sw[aria-checked="true"] i::after{translate:20px 0}
 .gdpg-set .gdpg-standin{align-self:center;margin-top:auto;margin-bottom:28px}
 .ts-motion-reduced .gdpg-sw i,.ts-motion-reduced .gdpg-sw i::after{transition:none}
+/* } LAB ONLY */
 /* ----- round 9: Things to try, in the card's own look (Settings' and the Contents sheet's paper, hairlines and radius; the Contents
    sheet's tick). Unity: a UI Toolkit panel with the card's USS (background-color, border, border-radius 20px), a ListView of rows; the
    bar a VisualElement (width: the share done). The ✕ and Show me 44 px. ----- */
@@ -233,7 +237,7 @@
 .bt-chips{display:flex;flex-wrap:wrap;gap:8px}
 .bt-chip{position:relative;overflow:hidden}
 .bt-chip.bt-gone{opacity:0;transition:opacity .3s ease}
-.bt-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor;opacity:.45;transform-origin:left center;animation:bt-drain 4s linear forwards}
+.bt-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor;opacity:.45;transform-origin:left center;animation:bt-drain linear forwards}
 @keyframes bt-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .ts-motion-reduced .bt-bar{animation-name:bt-drain}
 /* the quiz */
@@ -319,11 +323,13 @@
 .bt-wscore span{font:600 calc(14px*var(--ts-text-step,1))/20px var(--body);color:var(--ts-ink-2)}
 .bt-slip{font:500 calc(18px*var(--ts-text-step,1))/27px var(--body);color:var(--ts-ink);padding:10px 14px;border-radius:14px;background:var(--ts-surface-2);border-left:4px solid var(--ts-accent)}
 .bt-slip .slipw{background:var(--ts-highlight);color:var(--ts-ink);border-radius:4px;box-shadow:0 0 0 2px var(--ts-highlight);font-weight:700}
-/* Azu during the game: a flinch at a catch, a shake at a false alarm (Reduce Motion: neither) */
+/* DATA { Azu during the game, a mascot reaction (art: a Rive state in Unity, like mascot/azu2d.css's), not theme motion: a flinch at
+   a catch, a shake at a false alarm (Reduce Motion: neither) */
 .mascot.r-flinch>*{animation:gd-flinch .5s cubic-bezier(.3,1.4,.5,1)}
 @keyframes gd-flinch{0%{transform:none}25%{transform:translate(4px,-6px) rotate(8deg) scale(.94)}60%{transform:translate(-2px,1px) rotate(-3deg)}100%{transform:none}}
 .mascot.r-shake>*{animation:gd-shake .6s ease-in-out}
 @keyframes gd-shake{0%,100%{transform:none}20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}}
+/* } DATA */
 /* ----- round 13, Find it on the wall: the seek ring in the middle (white with a dark halo: 3:1 on any part of the wall), gold when the point
    is in it; the found point's glint; Azu walking to it ----- */
 .gdseek{position:absolute;z-index:12;pointer-events:none;border-radius:50%;box-sizing:border-box;border:3px solid var(--ts-on-scrim);box-shadow:0 0 0 2px var(--ts-chrome-glass-hero),inset 0 0 0 2px var(--ts-chrome-glass-hero);transition:border-color .25s ease,transform .25s ease}

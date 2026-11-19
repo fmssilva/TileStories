@@ -3,27 +3,38 @@ function moveMascot(el){var m=ph.querySelector(".mascot");if(!m)return;var p=ph.
   if(el){var r=el.getBoundingClientRect();y=besideWords(m,Math.max(70,Math.min(ph.offsetHeight-210,(r.top-p.top)/k+10)),70,ph.offsetHeight-210,el)}m.style.top=y+"px";m.classList.remove("hop");void m.offsetWidth;m.classList.add("hop")}
 
 /* ----- the guide's floating controls, captions, mascot and Ask ----- */
-var MASCOT='<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="52" height="50" rx="10" fill="#F4EEE3" stroke="#1F4E9C" stroke-width="3"/><path d="M6 18H18A10 10 0 0 1 6 28ZM58 18V28A10 10 0 0 1 46 18Z" fill="#1F4E9C" opacity=".55"/><path d="M32 14C36 19 36 22 32 25C28 22 28 19 32 14Z" fill="#1F4E9C"/><circle cx="23" cy="36" r="4.5" fill="#1A1814"/><circle cx="41" cy="36" r="4.5" fill="#1A1814"/><circle cx="24.5" cy="34.5" r="1.4" fill="#fff"/><circle cx="42.5" cy="34.5" r="1.4" fill="#fff"/><path class="mouth" d="M26 46Q32 51 38 46" stroke="#1A1814" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="44" r="3" fill="#E79AB7" opacity=".6"/><circle cx="48" cy="44" r="3" fill="#E79AB7" opacity=".6"/></svg>';
-D.guide.life="lively";D.guide.azuTap="play";D.guide.lips=true;D.guide.moods=true;ui.m=ui.m||{};D.poi.solemn=false;
-/* Azu in 2.5D: a tile with its thickness behind it, light from the top left, feet and a soft shadow; the face's parts are named so they can move */
-MASCOT='<svg viewBox="0 0 64 74" aria-hidden="true"><defs><linearGradient id="azg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F4EEE3"/><stop offset="1" stop-color="#E2D6C1"/></linearGradient></defs>'+
-  '<ellipse class="az-shadow" cx="32" cy="70.5" rx="17" ry="2.6" fill="rgba(0,0,0,.2)"/>'+
-  '<g class="az-feet"><ellipse cx="23" cy="65" rx="6" ry="3.6" fill="#1F4E9C"/><ellipse cx="41" cy="65" rx="6" ry="3.6" fill="#1F4E9C"/></g>'+
-  '<g class="az-body"><rect x="9.5" y="11" width="52" height="50" rx="10" fill="#173E7E"/><rect x="6" y="8" width="52" height="50" rx="10" fill="url(#azg)" stroke="#1F4E9C" stroke-width="3"/>'+
-  '<path d="M6 18H18A10 10 0 0 1 6 28ZM58 18V28A10 10 0 0 1 46 18Z" fill="#1F4E9C" opacity=".55"/><path d="M32 14C36 19 36 22 32 25C28 22 28 19 32 14Z" fill="#1F4E9C"/>'+
-  '<path d="M12 12Q20 9.5 28 11" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>'+
+/* DATA { the mascot's art, not styling (Unity: the Rive file / the sprites): its palette, AZ_ART, and the drawings built from it:
+   Azu in 2.5D (MASCOT: a tile with its thickness behind it, light from the top left, feet and a soft shadow; the face's parts are named
+   so they can move), the open mouth's fill (azMouth2d), the props by date (AZPROPS: a glass, a cookie, a fan, a scarf). The theme's
+   ratchet skips this region; the Unity lint reads it */
+var AZ_ART={tileHi:"#FFFFFF",tile:"#F4EEE3",tileLo:"#E2D6C1",depth:"#173E7E",glaze:"#1F4E9C",ink:"#1A1814",light:"#fff",cheek:"#E79AB7",
+  shadow:"rgba(0,0,0,.2)",mouthOpen:"#7A2333",
+  water:{glass:"rgba(170,215,255,.35)",rim:"#5B8FD6",water:"#7FB8F0"},cookie:{dough:"#D9A55B",crust:"#9A6A2A",chip:"#5B3716"},
+  fan:{paper:"#F3D9A4",rib:"#A85A2A"},scarf:{wool:"#C8463A",edge:"#7E2A22",stripe:"#F4E3C7"}};
+var MASCOT='<svg viewBox="0 0 64 74" aria-hidden="true"><defs><linearGradient id="azg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+AZ_ART.tileHi+'"/><stop offset=".55" stop-color="'+AZ_ART.tile+'"/><stop offset="1" stop-color="'+AZ_ART.tileLo+'"/></linearGradient></defs>'+
+  '<ellipse class="az-shadow" cx="32" cy="70.5" rx="17" ry="2.6" fill="'+AZ_ART.shadow+'"/>'+
+  '<g class="az-feet"><ellipse cx="23" cy="65" rx="6" ry="3.6" fill="'+AZ_ART.glaze+'"/><ellipse cx="41" cy="65" rx="6" ry="3.6" fill="'+AZ_ART.glaze+'"/></g>'+
+  '<g class="az-body"><rect x="9.5" y="11" width="52" height="50" rx="10" fill="'+AZ_ART.depth+'"/><rect x="6" y="8" width="52" height="50" rx="10" fill="url(#azg)" stroke="'+AZ_ART.glaze+'" stroke-width="3"/>'+
+  '<path d="M6 18H18A10 10 0 0 1 6 28ZM58 18V28A10 10 0 0 1 46 18Z" fill="'+AZ_ART.glaze+'" opacity=".55"/><path d="M32 14C36 19 36 22 32 25C28 22 28 19 32 14Z" fill="'+AZ_ART.glaze+'"/>'+
+  '<path d="M12 12Q20 9.5 28 11" stroke="'+AZ_ART.light+'" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>'+
   '<g class="az-brows"><path class="az-brow l" d="M18.5 28.5Q23 26.5 27.5 28.5"/><path class="az-brow r" d="M36.5 28.5Q41 26.5 45.5 28.5"/></g>'+
-  '<g class="az-eyes"><g class="az-eye"><circle cx="23" cy="36" r="4.5" fill="#1A1814"/><circle cx="24.5" cy="34.5" r="1.4" fill="#fff"/></g><g class="az-eye"><circle cx="41" cy="36" r="4.5" fill="#1A1814"/><circle cx="42.5" cy="34.5" r="1.4" fill="#fff"/></g></g>'+
-  '<path class="mouth" d="M26 46Q32 51 38 46" stroke="#1A1814" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
-  '<circle class="az-cheek" cx="16" cy="44" r="3" fill="#E79AB7" opacity=".6"/><circle class="az-cheek" cx="48" cy="44" r="3" fill="#E79AB7" opacity=".6"/>'+
-  '<path class="az-armr" d="M58.5 40Q64 44 62 50" stroke="#1F4E9C" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></svg>';
+  '<g class="az-eyes"><g class="az-eye"><circle cx="23" cy="36" r="4.5" fill="'+AZ_ART.ink+'"/><circle cx="24.5" cy="34.5" r="1.4" fill="'+AZ_ART.light+'"/></g><g class="az-eye"><circle cx="41" cy="36" r="4.5" fill="'+AZ_ART.ink+'"/><circle cx="42.5" cy="34.5" r="1.4" fill="'+AZ_ART.light+'"/></g></g>'+
+  '<path class="mouth" d="M26 46Q32 51 38 46" stroke="'+AZ_ART.ink+'" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<circle class="az-cheek" cx="16" cy="44" r="3" fill="'+AZ_ART.cheek+'" opacity=".6"/><circle class="az-cheek" cx="48" cy="44" r="3" fill="'+AZ_ART.cheek+'" opacity=".6"/>'+
+  '<path class="az-armr" d="M58.5 40Q64 44 62 50" stroke="'+AZ_ART.glaze+'" stroke-width="4.5" fill="none" stroke-linecap="round"/></g></svg>';
+var AZPROPS={water:'<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M4 3H20L18 29H6Z" fill="'+AZ_ART.water.glass+'" stroke="'+AZ_ART.water.rim+'" stroke-width="2" stroke-linejoin="round"/><path class="az-water" d="M5.6 12H18.4L17.3 28H6.7Z" fill="'+AZ_ART.water.water+'"/></svg>',
+  cookie:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="'+AZ_ART.cookie.dough+'" stroke="'+AZ_ART.cookie.crust+'" stroke-width="2"/><circle cx="11" cy="12" r="2" fill="'+AZ_ART.cookie.chip+'"/><circle cx="20" cy="10" r="1.8" fill="'+AZ_ART.cookie.chip+'"/><circle cx="19" cy="20" r="2.2" fill="'+AZ_ART.cookie.chip+'"/><circle cx="11" cy="21" r="1.6" fill="'+AZ_ART.cookie.chip+'"/></svg>',
+  fan:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28L3 9A16 16 0 0 1 29 9Z" fill="'+AZ_ART.fan.paper+'" stroke="'+AZ_ART.fan.rib+'" stroke-width="2" stroke-linejoin="round"/><path d="M16 28L9.5 5.5M16 28V4M16 28L22.5 5.5" stroke="'+AZ_ART.fan.rib+'" stroke-width="1.6"/><circle cx="16" cy="27" r="2.2" fill="'+AZ_ART.fan.rib+'"/></svg>',
+  scarf:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8C12 4 20 4 27 8L25 13C19 10 13 10 7 13Z" fill="'+AZ_ART.scarf.wool+'" stroke="'+AZ_ART.scarf.edge+'" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 11L23 29H17L15 12Z" fill="'+AZ_ART.scarf.wool+'" stroke="'+AZ_ART.scarf.edge+'" stroke-width="1.8" stroke-linejoin="round"/><path d="M17.6 25H22.4M16.8 21H21.4" stroke="'+AZ_ART.scarf.stripe+'" stroke-width="1.6"/></svg>'};
+/* } DATA */
+D.guide.life="lively";D.guide.azuTap="play";D.guide.lips=true;D.guide.moods=true;ui.m=ui.m||{};D.poi.solemn=false;
 /* mouth shapes: a flipbook, as an animated character's visemes; the open ones are filled */
 var MOUTH={rest:"M26 46Q32 51 38 46",A:"M25.5 45Q32 56 38.5 45Q32 48 25.5 45Z",E:"M24.5 46Q32 51.5 39.5 46Q32 47.5 24.5 46Z",O:"M29 47.5a3 3.6 0 1 0 6 0a3 3.6 0 1 0 -6 0Z",M:"M27 47.5L37 47.5",
   big:"M24 44.5Q32 55 40 44.5Z",serious:"M27.5 48.5Q32 47 36.5 48.5",surprised:"M29 47a3 4.2 0 1 0 6 0a3 4.2 0 1 0 -6 0Z",thinking:"M27 48Q31 46.5 37 47.5",chew:"M27 47Q32 49.5 37 47"};
 var MOODS={smile:"Smile",big:"Delighted",surprised:"Surprised",thinking:"Thinking",serious:"Serious"};
 /* azMouth: the drawn mouth (azMouth2d), then every other Azu that follows it (azMouth.after) */
 function azMouth(m,shape){azMouth2d(m,shape);emit("azMouth.after",m,shape)}
-function azMouth2d(m,shape){var p=m&&m.querySelector(".mouth");if(!p)return;var d=MOUTH[shape]||MOUTH.rest,open=/Z$/.test(d);p.setAttribute("d",d);p.setAttribute("fill",open?"#7A2333":"none");p.setAttribute("stroke-width",open?"2":"3")}
+function azMouth2d(m,shape){var p=m&&m.querySelector(".mouth");if(!p)return;var d=MOUTH[shape]||MOUTH.rest,open=/Z$/.test(d);p.setAttribute("d",d);p.setAttribute("fill",open?AZ_ART.mouthOpen:"none");p.setAttribute("stroke-width",open?"2":"3")}
 function azMood(){var st=D.tour.guideSteps[G.i];if(!D.guide.moods)return"smile";if(D.poi.solemn)return st&&st.mood==="big"?"smile":(st&&st.mood==="surprised"?"thinking":"serious");return(st&&st.mood)||"smile"}
 function restShape(md){return{big:"big",serious:"serious",surprised:"surprised",thinking:"thinking"}[md]||"rest"}
 /* the demo point's moods: the loss in 1755 is serious, the fun fact surprising, the quiz thoughtful, the end delighted */
@@ -74,10 +85,6 @@ function propSpot(){var m=azuEl();if(!m||!m.getClientRects().length)return null;
   for(var i=0;i<c.length;i++)if(propFree(c[i][0],c[i][1],obs))return{x:Math.round(c[i][0]),y:Math.round(c[i][1])};return null}
 /* round 12 (Fun › On the tour's breather): the prop by date (a glass, a fan, a scarf; the cookie), and o: {quiet: no bubble (the words are
    in the beat card), auto: Azu uses it by itself once it is placed (no tap asked)} */
-var AZPROPS={water:'<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M4 3H20L18 29H6Z" fill="rgba(170,215,255,.35)" stroke="#5B8FD6" stroke-width="2" stroke-linejoin="round"/><path class="az-water" d="M5.6 12H18.4L17.3 28H6.7Z" fill="#7FB8F0"/></svg>',
-  cookie:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#D9A55B" stroke="#9A6A2A" stroke-width="2"/><circle cx="11" cy="12" r="2" fill="#5B3716"/><circle cx="20" cy="10" r="1.8" fill="#5B3716"/><circle cx="19" cy="20" r="2.2" fill="#5B3716"/><circle cx="11" cy="21" r="1.6" fill="#5B3716"/></svg>',
-  fan:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28L3 9A16 16 0 0 1 29 9Z" fill="#F3D9A4" stroke="#A85A2A" stroke-width="2" stroke-linejoin="round"/><path d="M16 28L9.5 5.5M16 28V4M16 28L22.5 5.5" stroke="#A85A2A" stroke-width="1.6"/><circle cx="16" cy="27" r="2.2" fill="#A85A2A"/></svg>',
-  scarf:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8C12 4 20 4 27 8L25 13C19 10 13 10 7 13Z" fill="#C8463A" stroke="#7E2A22" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 11L23 29H17L15 12Z" fill="#C8463A" stroke="#7E2A22" stroke-width="1.8" stroke-linejoin="round"/><path d="M17.6 25H22.4M16.8 21H21.4" stroke="#F4E3C7" stroke-width="1.6"/></svg>'};
 var AZUSE={water:"r-drink",cookie:"r-eat",fan:"r-giggle",scarf:"r-blush"};
 function azMoment(kind,then,words,o){o=o||{};G.moment=kind;G.momentQuiet=!!o.quiet;G.talkFrom=performance.now();words=words||TXT(kind==="cookie"?"mascot_hungry":"mascot_water");G.momentThen=then;G.propWaited=0;
   clearTimeout(G.momentT);clearInterval(G.propT);var t0=performance.now();

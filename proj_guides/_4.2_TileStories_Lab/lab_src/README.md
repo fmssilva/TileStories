@@ -66,9 +66,14 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   (about 2.7 MB, its words and faces embedded) and copies the 3D mascot's models and thumbnails from `proj_guides/mascote/3d` to
   `assets/mascot/`, each model also as `<id>.glb.js` (a script registering its bytes: the one way the page loads a model; neither is committed; the pictures are in `assets/`), then runs the structure check (wrappers, re-assignments,
   second declarations, defaults set twice, references to the old root `S`: all 0) and the Unity lint (`tools/unity_lint.py`, a
-  ratchet per CSS file in `tools/unity_lint_ratchet.json`) and the theme's ratchet (`tools/theme_ratchet.py`: colour literals outside
-  the theme and phone sizes under 13 px, per file in `tools/theme_ratchet.json`; `--lower` after a port); any one failing fails the build
-  (`PROTOTYPE_STRUCTURE.md`, "Rules").
+  ratchet per CSS file in `tools/unity_lint_ratchet.json`; it skips `LAB ONLY` regions, the Lab's chrome never goes to Unity, and reads
+  `DATA`; `--write-ratchet` lowers it after a cleanup) and the theme's ratchet (`tools/theme_ratchet.py`: colour literals outside the
+  theme, phone sizes under 13 px, durations, curves and the marked regions themselves, per file in `tools/theme_ratchet.json`; comments
+  and zero durations are not counted; a new region is an increase; a marker left open fails); any one failing fails the build
+  (`PROTOTYPE_STRUCTURE.md`, "Rules"). **Lowering the theme's ratchet:** after a port, `python tools/theme_ratchet.py --lower` (per file
+  and kind the smaller of now and the json; a file at 0 leaves; it never adds a file nor raises a count, and an increase still fails).
+  The json is written from today's counts only when its file is missing; at `{}` every literal and region fails (THEME_MAP §1.2,
+  "The regions" and "The ratchet").
 - **Serve:** `python tools/serve.py` serves the Lab's folder on this computer: open http://localhost:8642/lab_src/tilestories-lab.html
   (`LAB_PORT=8643` picks another port: one per copy of the Lab, e.g. a `git worktree` running the full tier beside the next round; the tests,
   `run_tests.js` and the .ps1 scripts read the same variable. `--ensure` accepts a server only if it serves this folder, else it says which and exits 1.)
@@ -166,7 +171,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       and 15), the card-level metrics CardTokens.uss's, the theme gate's items, the contrast in linear light, the one mode and the wall's
       picks by real clicks, with Undo: every screen draws with them.
     - `test10t` (1 s, Node) and `test10u` (about 60 s): the guide on the theme (`guide/*.css`, `guidance/present.css`, `world/*.css`,
-      `agent/agent.css`): no palette of its own, no literal outside its LAB parts, every colour it paints a resolved token in Premium and
+      `agent/agent.css`): no palette of its own, no literal outside its `LAB ONLY` regions, every colour it paints a resolved token in Premium and
       Playful x light and dark (real clicks on the profile bar), Glass Solid leaving the colour to the look: the guide runs over every screen.
     - `test10i` (1 s, Node), `test10j` (about 20 s) and `test10k` (about 30 s): the profile and the kit (`core/profile`, `editor/kit`,
       `phone/settings`): the resolution (Expert forces Deep, auto look, the age band, the order), the profile bar and Settings by real
@@ -622,6 +627,16 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     tap; [dock] no literal in the guide's panels' CSS and the dock's parts on their tokens in the four looks; [floor] the hero's Start and the
     Guide block 13 at Text S; [icons] no inline <svg> icon in the guide's files. `MUTATE=1` turns every group red.
     `tests/test11f.js` (about 1.5 min): merge P3.4a2, the guide's parts on the registry: [guide-parts] each part of the dock, the beat card, the toasts, the tour end, the game row, the ✦ menu and Ask about the view carries its component's class, and one option of its component (a real click on its row in App › 1.2) changes it on the phone; [reach-guide] those parts read their tokens in Premium and Playful x light and dark; [cchips] Ask about the view's suggestions are chips (44 px hit areas, the chip's ground and words, a real tap asks); [dock-xl] at Text XL the open dock's eyebrow overlaps no control and is whole, in the four Looks; [sicon] the section icons are uiIcon()'s; the finish adds [cchips]' chips whole and side by side, [ask-words] the Ask button's words whole (a full-width Button wraps them) and [beat-card] the beat card's floating padding, gap and overlay elevation. MUTATE=1 turns each red.
+    `tests/test11h.js` (about 50 s; Node, Python and one browser walk): merge P3.4b1, the regions and the ratchet: [ratchet] the theme's
+    ratchet on a fixture in a temp copy (one literal of each kind; a literal in a comment, a zero duration not counted; `easing:"cubic-bezier(`
+    once; the json written only when missing; `{}` strict; `--lower` never raises; a new region an increase; an open marker fails);
+    [regions] every region pair closed, and in ten phone states (the wall, the card, Settings, the tour and its dock, the tour's end, a
+    beat with the Editor's chip, the OS alert and Settings stand-ins, Who's exploring, the Demo screen) no element inside the phone takes a
+    style from a `LAB ONLY` rule but inside a Lab mark (a class or id only `LAB ONLY` rules name); [art] `mascot/azu2d.js`'s `DATA` region
+    builds `MASCOT` and `AZPROPS` from the palette `AZ_ART`, the page uses them, and every mouth shape and prop rasterised is 0 px from the
+    round's start (f4aae3c, read from git); [dead] `.vseg`, `.gdmove`, the first `MASCOT` and `.bt-bar`'s `4s` gone, referenced nowhere;
+    [lint] the Unity lint skips `LAB ONLY` and reads `DATA` (a fixture), and every rule it skips styles no phone element. `MUTATE=1` turns
+    every check red (the old ratchet and lint from git, a phone rule wrapped in a region, a palette colour changed, the dead code back).
     `tests/test11g.js` (about 20 s): call 27, where the mascot waits while the words scroll, on a 390 x 712 phone: [azu-place] A, a real tap on Next: while the card scrolls the mascot's place and laid-out box hold, it moves at most once after landing and rests over no told word; the row's default and a real click on it; B, with no free room beside the told words, it parks in the foot band standing behind the ✦ (its column over the ✦'s), no layer drawn over it, over no word seen. MUTATE=1 (the per-frame placement back) turns A red.
   - *The component registry, merge P3.2* (`components/registry`, `buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`,
     `type`, `card`, `editor/app-tab`'s Components, `core/theme`'s D2-D9 and card metrics): `tests/test10v.js` [registry] the 27 components
@@ -652,8 +667,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   - *The guide's palettes onto the theme, merge P3.1* (`guide/*.css`, `guidance/present.css`, `world/camera-ask.css`, `world/guide-button.css`,
     `agent/agent.css`, `guide/dock.js`, `guide/panel-look.js`): `tests/test10t.js` (Node, no browser) scans the guide's 27 files: [palettes]
     no palette of its own declared or read (the dock's `--ink`…, `--bt-*`, `--tl*`, `--sk*`, `--hl*`); [literals] no colour literal outside
-    their LAB parts (the phone's request and Settings stand-ins, the Editor's demo chip and tables, the spotlight's authored dim) and the
-    guide's share of the ratchet at that floor; [roles] every `--ts-*` read exists in the table, every other `var()` a named non-colour slot;
+    their `LAB ONLY` regions (read from the region-stripped text: the regions are the one list) and the guide's share of the ratchet 0; [roles] every `--ts-*` read exists in the table, every other `var()` a named non-colour slot;
     [darks] no visitor file keeps B's old dark grounds (I12); [glass] every blur the app glass's, tagged for Unity's camera-blur shader.
     `MUTATE=1` turns each red. `tests/test10u.js` (the guide's reach, real clicks on the profile bar): [reach] every colour the dock (four
     Looks, Mini and Open), the teleprompter, the ✦'s menu and the tour's end paint, in Premium and Playful x light and dark, is a resolved

@@ -519,7 +519,9 @@ function gdHelpHtml(){var Pl=GD_PRESET_IDS,now=gdPresetNow(),g=D.guidance,cell=f
 function gdWideRow(label,html,h){return rowCls("gdwide",label,html,h)}
 /* Mix along the visit: the 3 × 3 table (the kinds' weights at s = 0 / 0.3 / 1) and its curve (straight lines between the points). Unity:
    an IMGUI table of IntFields and a Painter2D curve in the POI Editor's window */
+/* LAB ONLY { the Editor timeline's lane colours (the Guide tab, IMGUI): never in the app */
 var GD_KIND_INK={app:"#E2C36B",content:"#8CC4F5",fun:"#EFA3C0"};
+/* } LAB ONLY */
 function gdMixCurve(){var W=480,H=170,l=46,r=96,t=12,b=26,X=function(s){return l+(W-l-r)*s},Y=function(v){return t+(H-t-b)*(1-v/100)},h='';
   [0,50,100].forEach(function(v){h+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gdgrid"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="gdax">'+v+' %</text>'});
   [[0,"arrival"],[0.3,"a third in"],[1,"the end"]].forEach(function(a){h+='<line x1="'+X(a[0])+'" x2="'+X(a[0])+'" y1="'+t+'" y2="'+(H-b)+'" class="gdgrid'+(a[0]===0.3?' dash':'')+'"/><text x="'+X(a[0])+'" y="'+(H-b+15)+'" text-anchor="'+(a[0]===1?"end":a[0]===0?"start":"middle")+'" class="gdax">'+a[1]+'</text>'});

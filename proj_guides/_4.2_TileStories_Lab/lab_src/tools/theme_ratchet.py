@@ -7,11 +7,16 @@
               motion service's motionMs): P3 moves them onto the tokens (LANG_MOTION_MAP.md §2.3)
   curves      easing curves written by hand (cubic-bezier(), an animate()'s easing:"...") outside the theme's easings (--ts-ease*, the
               motion service's motionEase): P3 moves them onto the tokens
+  regions     the marked regions a file holds (below): a new one is an increase, so it shows in review
 The Editor (src/editor/: its skin is the Lab's, never themed) is left out, and so are two marked regions of a file: a Lab-only part
-(between the comments `LAB ONLY {` and `} LAB ONLY`: the demo cards' frames, developer-only pages) and data (between `DATA {` and
-`} DATA`: content that is not styling, such as the swatches' sample colours and the Today Map's drawn water, authored art).
-tools/theme_ratchet.json holds each file's counts: a count
-going up, or a new file with any, fails the build; a lower count asks for the json to be lowered (python tools/theme_ratchet.py --lower).
+(between the comments `LAB ONLY {` and `} LAB ONLY`: what never ships in the app: the Editor, the Lab page around the phone, the device's
+case, developer-only screens and marks, the stand-ins for the phone's own OS UI; anything a visitor sees on the phone is never LAB ONLY)
+and data (between `DATA {` and `} DATA`: art, not styling: the mascot's palette and drawings, the swatches' sample colours, the Today
+Map's drawn water). Comments are not counted (a literal in a comment styles nothing); a zero duration (0s, 0ms) is no duration; an
+animate()'s easing:"cubic-bezier(...)" is one curve. A region marker left open, or closing nothing, fails.
+tools/theme_ratchet.json holds each file's counts, per kind. A count going up, or a file the json does not name having any, fails the
+build: with the json at {} any literal or region anywhere fails. The json is written only when the FILE is missing (the first run);
+--lower only lowers: per file and kind the smaller of now and the json, a file at 0 leaves, no file is added, and an increase still fails.
 python tools/theme_ratchet.py [--lower]   (build.py runs it after the structure check and the Unity lint)"""
 import io, json, os, re, sys
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,16 +30,35 @@ COLOUR = re.compile(r'(?<![&\w#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3
 # of a font: shorthand (its first px)
 # a duration literal: a number with ms or s (not inside a word, a colour or a variable name), or an animate() option's duration:N. Not a
 # duration: a decade ("the 1580s": four digits ending 0s), an SVG path's s command ("M12 20s-7-4.4": a number or a sign follows), a
-# word key's "g:10s"
-DURATION = re.compile(r'(?<![\w.#$-])(?<!\bg:)(?!\d{3}0s\b)(?:\d+\.?\d*|\.\d+)m?s\b(?![-\d.])|\bduration\s*:\s*\d')
+# word key's "g:10s"; a zero (0s, .0s, 0ms, duration:0): no duration
+DURATION = re.compile(r'(?<![\w.#$-])(?<!\bg:)(?!\d{3}0s\b)(?!0*\.?0+m?s\b)(?:\d+\.?\d*|\.\d+)m?s\b(?![-\d.])|\bduration\s*:\s*(?!0*\.?0+(?![\d.]))\d')
 # the regions left out: a Lab-only part, data
 REGIONS = re.compile(r'/\*\s*LAB ONLY \{.*?\}\s*LAB ONLY\s*\*/|/\*\s*DATA \{.*?\}\s*DATA\s*\*/', re.S)
-# an easing curve written by hand: cubic-bezier(), or an animate() option's easing:"..."
-CURVE = re.compile(r'''cubic-bezier\(|\beasing\s*:\s*["']''')
+# a region's markers one by one (each opening one has its closing one), and a comment (stripped after the regions)
+MARKS = re.compile(r'/\*\s*(LAB ONLY|DATA) \{|\}\s*(LAB ONLY|DATA)\s*\*/')
+COMMENT = re.compile(r'/\*.*?\*/', re.S)
+# an easing curve written by hand: cubic-bezier(), or an animate() option's easing:"..." (easing:"cubic-bezier(...)" is one curve)
+CURVE = re.compile(r'''cubic-bezier\(|\beasing\s*:\s*["'](?!cubic-bezier)''')
 SIZE = re.compile(r'font-size:\s*(?:calc\()?([0-9.]+)px|font:[^;{}"\'<>]*?\b([0-9.]+)px')
 
 
-def count():
+def unclosed(s):
+    """the region markers of a text that do not pair up: an opening one never closed (or opened inside another), a closing one that
+    closes nothing"""
+    bad, open_ = [], None
+    for m in MARKS.finditer(s):
+        if m.group(1):
+            if open_:
+                bad.append('%s { opened inside %s' % (m.group(1), open_))
+            open_ = m.group(1)
+        elif open_ != m.group(2):
+            bad.append('} %s closes nothing' % m.group(2))
+        else:
+            open_ = None
+    return bad + (['%s { never closed' % open_] if open_ else [])
+
+
+def count(errors=None):
     out = {}
     for root, _, files in os.walk(SRC):
         rel_root = os.path.relpath(root, SRC).replace('\\', '/')
@@ -46,25 +70,43 @@ def count():
             rel = (rel_root + '/' + f).lstrip('./')
             if rel in SKIP_FILES:
                 continue
-            s = REGIONS.sub('', io.open(os.path.join(root, f), encoding='utf-8').read())
+            raw = io.open(os.path.join(root, f), encoding='utf-8').read()
+            if errors is not None:
+                errors += ['%s: %s' % (rel, b) for b in unclosed(raw)]
+            r = len(REGIONS.findall(raw))
+            s = COMMENT.sub('', REGIONS.sub('', raw))
             c = len(COLOUR.findall(s))
             t = sum(1 for m in SIZE.finditer(s) if float(m.group(1) or m.group(2)) < 13)
             d = len(DURATION.findall(s))
             e = len(CURVE.findall(s))
-            if c or t or d or e:
-                out[rel] = {'colours': c, 'small_type': t, 'durations': d, 'curves': e}
+            if c or t or d or e or r:
+                out[rel] = {'colours': c, 'small_type': t, 'durations': d, 'curves': e, 'regions': r}
     return out
 
 
-KINDS = ('colours', 'small_type', 'durations', 'curves')
+KINDS = ('colours', 'small_type', 'durations', 'curves', 'regions')
+
+
+def lowered(now, base):
+    """--lower: per file and kind the smaller of now and base; a file at 0 leaves; a file base does not name is never added"""
+    out = {}
+    for f, b in base.items():
+        c = {k: min(now.get(f, {}).get(k, 0), b.get(k, 0)) for k in KINDS}
+        if any(c.values()):
+            out[f] = c
+    return out
 
 
 def main():
-    now = count()
-    base = json.load(io.open(JSON, encoding='utf-8')) if os.path.exists(JSON) else {}
-    if '--lower' in sys.argv or not base:
+    errors = []
+    now = count(errors)
+    if not os.path.exists(JSON):
         json.dump(now, io.open(JSON, 'w', encoding='utf-8', newline='\n'), indent=1, sort_keys=True)
-        base = now
+        print('theme ratchet: %s was missing: written from today\'s counts' % os.path.relpath(JSON, LAB))
+    base = json.load(io.open(JSON, encoding='utf-8'))
+    if '--lower' in sys.argv:
+        base = lowered(now, base)
+        json.dump(base, io.open(JSON, 'w', encoding='utf-8', newline='\n'), indent=1, sort_keys=True)
     up, down = [], []
     for f, c in now.items():
         for k in KINDS:
@@ -77,13 +119,16 @@ def main():
         if f not in now:
             down.append('%s gone (was %s)' % (f, c))
     tot = lambda d, k: sum(v.get(k, 0) for v in d.values())
-    print('%s   theme ratchet: %d colour literals, %d phone sizes under 13 px, %d duration literals and %d easing curves in %d files (allowed %d / %d / %d / %d); %d increases, %d counts to lower%s' % (
-        'FAIL' if up else 'ok', tot(now, 'colours'), tot(now, 'small_type'), tot(now, 'durations'), tot(now, 'curves'), len(now), tot(base, 'colours'), tot(base, 'small_type'),
-        tot(base, 'durations'), tot(base, 'curves'), len(up), len(down),
+    bad = up or errors
+    print('%s   theme ratchet: %d colour literals, %d phone sizes under 13 px, %d duration literals, %d easing curves and %d marked regions in %d files (allowed %d / %d / %d / %d / %d); %d increases, %d counts to lower%s' % (
+        'FAIL' if bad else 'ok', tot(now, 'colours'), tot(now, 'small_type'), tot(now, 'durations'), tot(now, 'curves'), tot(now, 'regions'), len(now),
+        tot(base, 'colours'), tot(base, 'small_type'), tot(base, 'durations'), tot(base, 'curves'), tot(base, 'regions'), len(up), len(down),
         ' (python tools/theme_ratchet.py --lower)' if down else ''))
     for u in up:
         print('  up: ' + u)
-    return 1 if up else 0
+    for e in errors:
+        print('  region marker: ' + e)
+    return 1 if bad else 0
 
 
 if __name__ == '__main__':

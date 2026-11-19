@@ -1,7 +1,9 @@
 """Unity feasibility lint for the Lab's CSS (proj_guides/_4.1.9d_Unity_Feasibility.md section 5), run by build.py after
 check_structure.js. Ported from _4.1.2_Prototype/lab_src/tests/unity_lint.py: the same rules and tags.
 usage: python tools/unity_lint.py [--all] [--write-ratchet]   exit 1 on any strict problem or any ratchet increase.
-  Every .css file under src/ is linted.
+  Every .css file under src/ is linted, but its LAB ONLY regions (/* LAB ONLY { */ ... /* } LAB ONLY */: the Lab's own chrome, the
+  Editor, the page around the phone, developer-only marks, the OS stand-ins) never go to Unity: they are skipped. DATA regions (art) are
+  linted like the rest.
   RATCHET  a file named in tools/unity_lint_ratchet.json: its items are counted per rule and compared with the json; a count going UP
            fails, a count going DOWN prints a reminder to lower the json (never raise it to make a build pass).
   STRICT   a file the json does not name (a new file, or one fully ported and taken out of the json): every item is a problem.
@@ -23,8 +25,9 @@ RULES = [(r"backdrop-filter\s*:\s*(?!none\b)", "backdrop-filter (camera glass on
     (r"(?<![-\w])transform\s*:\s*translate", "transform: translate (use the translate property)"), (r":\s*inherit\b", "inherit"), (r"\bcqw\b", "cqw"), (r"dashed", "dashed border (Unity: a slot sprite)"), (r"(?<![-\w])outline(-offset)?\s*:", "outline"), (r"conic-gradient", "conic-gradient")]
 def rules(css):
     for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", re.sub(r"@media[^{]*\{", "", css)): yield re.sub(r"/\*.*?\*/", "", m.group(1), flags=re.S).strip(), m.group(2), m.group(0)
+LAB_ONLY = re.compile(r"/\*\s*LAB ONLY \{.*?\}\s*LAB ONLY\s*\*/", re.S)   # the same markers as tools/theme_ratchet.py's REGIONS
 def lint(path):
-    with open(path, encoding="utf-8") as f: css = f.read()
+    with open(path, encoding="utf-8") as f: css = LAB_ONLY.sub("", f.read())
     out = []
     for m in re.finditer(r":has\(", css): out.append((":has()", css[max(0, m.start() - 60):m.start()].split("}")[-1].strip()[-60:]))
     for sel, body, full in rules(css):

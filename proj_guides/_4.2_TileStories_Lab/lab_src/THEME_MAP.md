@@ -310,7 +310,30 @@ ThemeAsset's "additions" list, named in the `--ts-*` scheme, to be approved by t
 | B and W always-dark grounds #16181C, #1C1A21, rgba(18,18,20,.88) (captions, ✦ menu, Ask about the view) | ~20 | Map: `--ts-app-glass` for panels over the wall; captions `--ts-chrome-glass-hero` + `--ts-on-scrim` (§2.3) | done in the guide: the ✦ menu, the Stop toast and Ask about the view on the app glass; captions, the Teleprompter's capsule and the marks over the camera on the hero's chrome |
 | B quiz verdict washes rgba(30,107,62,.12) / rgba(158,43,29,.1) and dark (present.css `--bt-okbg`, `--bt-nobg`) | 8 | PROPOSED `--ts-correct-fill`, `--ts-wrong-fill` (the answer's colour at 8-14 %; awaiting approval) | done (table, the beats) |
 | B iOS-style alert and settings sheet #2C2C2E, #1C1C1E, #000, #5AA9FF (guidance/present.css) | ~10 | LAB: it imitates the phone's own permission dialog, which is native in the app; never themed | LAB |
-| B and W Editor skin `--u-*` (B `core/base.css:8-11`, W `css/lab.css:7`; same names, `--u-dim` #9A9A9A vs #8E8E8E) and their Editor literals | ~150 | LAB: the Editor's look, never in the token table; one `--u-*` set | LAB |
+| B and W Editor skin `--u-*` (B `core/base.css`'s first LAB ONLY region, W `css/lab.css:7`; same names, `--u-dim` #9A9A9A vs #8E8E8E) and their Editor literals | ~150 | LAB: the Editor's look, never in the token table; one `--u-*` set | LAB |
+
+**The regions: what is not the app's styling.** A file marks two kinds of region with comments, and the theme's ratchet leaves both out:
+- `/* LAB ONLY { … */ … /* } LAB ONLY */` holds only what never ships in the app: the Editor (the Guide tab, the POI Editor, `--u-*`), the
+  Lab page around the phone (its palette, header, layout, the focus ring on its own controls), the device's case (`.ph`), the Game view
+  stand-in, developer-only screens and marks (`.testtile`, the Demo Components marks, the ×10 demo chip, the preview tools), and the
+  stand-ins for the phone's own OS UI (the permission alert, OS Settings). **Anything a visitor sees on the phone is never LAB ONLY**,
+  however small. A rule that mixes the two is split (base.css's focus ring: the Lab's half in the region, the phone's half outside, both
+  at the old weight with `:where()`). The Unity lint skips these regions too: the Lab's chrome never goes to Unity.
+- `/* DATA { … */ … /* } DATA */` holds only art: the mascot's palette and drawings (`mascot/azu2d.js`'s `AZ_ART`, `MASCOT`, `AZPROPS`),
+  its reactions' timings when they are a Rive state (guidance/present.css's flinch and shake), the swatches' sample colours, the Today
+  Map's drawn water. The Unity lint reads DATA like the rest.
+- `tests/test11h` proves the rule on the rendered page: no element inside the phone takes a style from a LAB ONLY rule, unless it sits in
+  a Lab mark (a class or id only LAB ONLY rules name: the regions are the one list).
+
+**The ratchet** (`tools/theme_ratchet.py`) counts five kinds per file: colours, phone sizes under 13 px, durations, curves, and the
+regions themselves (a new region is an increase, so it shows in review). It strips `/* */` comments after the regions (a literal in a
+comment styles nothing), counts `easing:"cubic-bezier(…)"` once, skips zero durations (`0s`, `0ms`, `duration:0`), and fails on a marker
+left open. Its json is written only when the file is missing; at `{}` it is strict (any literal or region fails); `--lower` only lowers
+(per file and kind the smaller of now and the json, a file at 0 leaves, none is added, an increase still fails).
+Counts (colours / sizes under 13 / durations / curves, regions): 376 / 73 / 82 / 45 (576) in 15 files before the regions and the counting
+fix; 24 / 10 / 71 / 37 (142), 27 regions in 27 files after. What is left: the phone's literals in `guidance/*`, `card/page-open.js`,
+`card/effects.js`, `core/assets.js` and base.css's phone focus ring (P3.4b2), and the mascot's CSS, `phone/sheet.css` and the
+Editor previews' few (P3.4b3).
 | W Playful 9-slice frames (`--k-*`, `--kb-*`, `--kt-*` sprites per mode) and `--kq` | ~300 | Not tokens: the Playful look's sprite set (Unity: 9-sliced sprites the look references) | done for the registry (P3.2): `assets/playful/` (38 sprites), `components/frames.css`'s `--k-*` / `--kb-*` bundles; the pressed move is the outline's width, not `--kt-*` |
 | W `--P`, `--u`, `--kq` units; W `--ts` text scale; B `calc()` (36) and `color-mix()` (28) | 3,000+ | Dropped in the port: USS has no `calc()` or `color-mix()` (`_4.1.9d` §124); `applyTokens` writes resolved px and colours | done: `applyTokens` writes resolved values |
 

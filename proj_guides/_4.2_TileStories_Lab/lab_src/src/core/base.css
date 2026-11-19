@@ -2,23 +2,28 @@
 /* Layout: the phone's Game view on the left, a Unity-skinned POI Editor on the right (always dark, like the real Editor);
    four steps on top walk the flow: define -> compose -> the block library -> use on a marker. Stacked on a phone. */
 :root{
-  --bg:#E9ECF2; --ink:#151B27; --muted:#556079; --accent:#1F4FA3; --rule:#CBD2DE;
   --display:"Fraunces", Georgia, serif;
   --body:"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--ts-text-step,1))/1.5 var(--body);padding-block:24px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* LAB ONLY { the Lab page around the phone, never in the app (THEME_MAP §1.2, §2.2): its palette (--bg --ink --muted --accent
+   --rule, light and the two dark copies) and the Editor's skin (--u-*: the Editor is never themed, §4); the page layout, its
+   header and steps; the focus ring on the Lab's own controls; the Game view (Unity's stand-in); the device's case (.ph: the bezel
+   and its shadow); the .hint label over the phone. The theme's ratchet and the Unity lint skip it */
+:root{
+  --bg:#E9ECF2; --ink:#151B27; --muted:#556079; --accent:#1F4FA3; --rule:#CBD2DE;
   --u-bg:#383838; --u-dark:#282828; --u-field:#2A2A2A; --u-edge:#1B1B1B; --u-text:#D2D2D2; --u-dim:#9A9A9A;
   --u-btn:#585858; --u-btn-hi:#676767; --u-sel:#2C5D87; --u-help:#9DB7DA; --u-warn:#E8B04A; --u-new:#7FD38F;
   --u-global:#1F3B66; --u-specific:#1E5A2A; --u-card:#5A3A12;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark; --bg:#0D1118; --ink:#E6EBF3; --muted:#A3AEC2; --accent:#86A9EC; --rule:#263044; } }
 :root[data-theme="dark"]{ color-scheme:dark; --bg:#0D1118; --ink:#E6EBF3; --muted:#A3AEC2; --accent:#86A9EC; --rule:#263044; }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--ts-text-step,1))/1.5 var(--body);padding-block:24px 48px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1380px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 header{display:flex;flex-direction:column;gap:8px}
 .kicker{font:500 calc(11px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance}
 .lede{margin:0;max-width:90ch;color:var(--muted);font-size:calc(14.5px*var(--ts-text-step,1))}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .steps button{appearance:none;display:flex;gap:10px;align-items:center;border:1px solid var(--rule);background:transparent;color:var(--ink);
@@ -27,7 +32,8 @@ h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance
 .steps button span{font-weight:400;color:var(--muted)}
 .steps button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .steps button[aria-pressed="true"] b{background:var(--accent);color:#fff}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #6FA8FF;outline-offset:2px}
+/* the focus ring on the Lab's controls (the phone's own is below; :where() keeps the one rule's old weight, 0-1-1, on both halves) */
+button:focus-visible:where(:not(.ts-app *)),select:focus-visible:where(:not(.ts-app *)),input:focus-visible:where(:not(.ts-app *)),textarea:focus-visible:where(:not(.ts-app *)),summary:focus-visible:where(:not(.ts-app *)){outline:2px solid #6FA8FF;outline-offset:2px}
 .grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:1000px){.grid{grid-template-columns:1fr}}
 
@@ -44,15 +50,19 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .ubtn[aria-pressed="true"]{background:#3C78B5;color:#fff}
 .ubtn.sm{height:19px;padding:0 6px;font-size:calc(11px*var(--ts-text-step,1))}
 .stagebg{background:#2B2D31;padding:14px 0;display:flex;justify-content:center}
+.ph{width:360px;max-width:calc(100vw - 48px);height:740px;border-radius:30px;overflow:hidden;position:relative;background:var(--ts-sheet-open);
+  box-shadow:0 0 0 7px #0F1012,0 18px 40px rgba(0,0,0,.45)}
+.hint{position:absolute;left:10px;right:10px;top:10px;z-index:5;pointer-events:none;display:flex;justify-content:center}
+.hint span{background:rgba(10,13,19,.72);color:#fff;font:500 calc(10px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.06em;padding:6px 9px;border-radius:999px}
+/* } LAB ONLY */
+h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance}
+/* the focus ring on the phone's controls: Lab-only above; here the phone's (P3.4b2: onto a token; same value meanwhile) */
+:where(.ts-app) button:focus-visible,:where(.ts-app) select:focus-visible,:where(.ts-app) input:focus-visible,:where(.ts-app) textarea:focus-visible,:where(.ts-app) summary:focus-visible{outline:2px solid #6FA8FF;outline-offset:2px}
 /* the app's colours are the theme's tokens (core/theme.js: one class per mode and knob on every .ts-app root); --fam is a
    per-element parameter, the current section's colour (sections, blocks), and --famtint its wash */
 .cv{--fam:var(--ts-family-stories);--famtint:color-mix(in srgb,var(--fam) calc(var(--ts-tint-faint) * 1%),transparent);color:var(--ts-ink);font-family:var(--body)}
-.ph{width:360px;max-width:calc(100vw - 48px);height:740px;border-radius:30px;overflow:hidden;position:relative;background:var(--ts-sheet-open);
-  box-shadow:0 0 0 7px #0F1012,0 18px 40px rgba(0,0,0,.45)}
 .scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:110px}
 .scr::-webkit-scrollbar{display:none}
-.hint{position:absolute;left:10px;right:10px;top:10px;z-index:5;pointer-events:none;display:flex;justify-content:center}
-.hint span{background:rgba(10,13,19,.72);color:#fff;font:500 calc(10px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.06em;padding:6px 9px;border-radius:999px}
 
 /* card */
 /* the hero: its picture on the letterbox ground under its own shade (call 17 F27: the hero keeps its shade, not the picture dim), the words
@@ -66,6 +76,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .sec{padding:26px 20px 8px}
 .sec .ey{font:700 var(--ts-size-eyebrow)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ts-family-about);display:flex;flex-direction:column;gap:8px}
 .sec .ey::before{content:"";width:22px;height:2px;background:currentColor}
+/* LAB ONLY { the Test tile (developer-only, never in a build: DevFeatureBuildGuard): "Test · not in the app" */
 .testtile{margin:16px 0 4px;border:2px dashed #E07A1F;background:repeating-linear-gradient(135deg,rgba(224,122,31,.12) 0 10px,rgba(224,122,31,.04) 10px 20px);
   border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;cursor:pointer;color:var(--ts-ink);width:100%;text-align:left;font:inherit;appearance:none}
 .testtile b{display:block;font:700 calc(11px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.08em;color:#B4570B}
@@ -73,6 +84,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .testtile strong{display:block;font:600 calc(16px*var(--ts-text-step,1))/1.25 var(--ts-font-display);margin-top:5px}
 .testtile span{font-size:calc(12.5px*var(--ts-text-step,1));color:var(--ts-ink-2)}
 .testtile em{margin-left:auto;font-style:normal;font-size:calc(20px*var(--ts-text-step,1));color:#B4570B}
+/* } LAB ONLY */
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:18px}
 .facts div small{display:block;font-size:var(--ts-size-eyebrow);color:var(--ts-ink-2)} .facts div b{font:600 calc(16px*var(--ts-text-step,1))/1.2 var(--ts-font-display)}
 .prev{margin-top:22px;border-top:1px solid var(--ts-hair);padding-top:20px;cursor:pointer;display:block;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit;appearance:none}
@@ -87,6 +99,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .layerhead{margin:var(--ts-space-6) var(--ts-card-gutter) var(--ts-space-1);font:600 var(--ts-size-heading)/1.2 var(--ts-font-display)}
 .layerhead small{display:block;font:400 var(--ts-size-eyebrow)/1.4 var(--ts-font-body);color:var(--ts-ink-2);margin-top:var(--ts-space-1)}
 .item{position:relative;transition:opacity var(--ts-duration),filter var(--ts-duration);padding:var(--ts-space-1) 0 var(--ts-space-2)}
+/* LAB ONLY { the Demo Components marks: the Editor pointing into a developer-only screen (the flash of a part shown, its tag,
+   EDITING on the part being edited, the rest dimmed) */
 .item.flash{animation:flash 1.1s ease}
 @keyframes flash{0%,100%{background:transparent}25%{background:rgba(224,122,31,.12)}}
 .focusing .item{opacity:.28;filter:saturate(.4)}
@@ -96,6 +110,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .item.focus .tag{background:#E07A1F;color:#fff;font-size:calc(11px*var(--ts-text-step,1));padding:7px 10px} .item.focus .tag b{color:#fff}
 .item.focus .tag::before{content:"EDITING";font-weight:700;letter-spacing:.1em;border-right:1px solid rgba(255,255,255,.5);padding-right:7px}
 .item.focus{box-shadow:inset 3px 0 0 #E07A1F}
+/* } LAB ONLY */
 
 /* elements: the type roles' tokens (call 24 G3), the 4 pt spaces and the card gutter (G4), the radius set (G5); every picture a Media
    frame (components/media.js: its corner, ground, dim, arch and bleed), a label on it a tag (the badge) */
@@ -205,6 +220,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 /* tween: opacity */
 @keyframes ts-blink{50%{opacity:.45}}
 
+/* LAB ONLY { the POI Editor (IMGUI in Unity: its own skin, never themed) and the Lab page's notes */
 /* ---------- POI Editor ---------- */
 .ed{background:var(--u-bg);border:1px solid #111;border-radius:8px;overflow:clip;color:var(--u-text);font:calc(12px*var(--ts-text-step,1))/1.35 system-ui,"Segoe UI",sans-serif;min-width:0}
 .edtitle{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#1F1F1F;border-bottom:1px solid #111;font-size:calc(12.5px*var(--ts-text-step,1))}
@@ -280,9 +296,6 @@ select.u{background-image:linear-gradient(45deg,transparent 50%,#bbb 50%),linear
 .foth .tin{width:330px;transform:scale(.14);transform-origin:0 0;padding:2px 18px}
 .picker{background:#2A2A2A;border:1px solid #1B1B1B;border-radius:4px;padding:6px;margin:4px 0}
 .verdict td:nth-child(3){white-space:normal}
-.vseg{display:flex;gap:2px} .vseg button{appearance:none;border:1px solid var(--u-edge);background:var(--u-btn);color:#E6E6E6;font:calc(10.5px*var(--ts-text-step,1))/1 system-ui;height:20px;padding:0 5px;border-radius:3px;cursor:pointer}
-.vseg button[aria-pressed="true"].k{background:#2F6B3A;color:#fff} .vseg button[aria-pressed="true"].p{background:#2F5A35;color:#D4F0D8;box-shadow:inset 0 0 0 1px #7FD38F}
-.vseg button[aria-pressed="true"].m{background:#3C78B5;color:#fff} .vseg button[aria-pressed="true"].r{background:#8A3A2A;color:#fff}
 .sum{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 2px;font-size:calc(12px*var(--ts-text-step,1))} .sum b{color:#fff}
 
 /* ---------- notes ---------- */
@@ -294,3 +307,4 @@ select.u{background-image:linear-gradient(45deg,transparent 50%,#bbb 50%),linear
 .card2 td:first-child{font-weight:600;white-space:nowrap}
 .card2 ol{margin:0;padding-left:20px;font-size:calc(14px*var(--ts-text-step,1));line-height:1.55} .card2 ol li{margin:0 0 8px}
 .card2 p{font-size:calc(14px*var(--ts-text-step,1));margin:0 0 8px}
+/* } LAB ONLY */

@@ -5,12 +5,12 @@
 //   --hl, --hltx, --trk, --chip, --line, --field, --surf, --surfsolid, --edge, --grab, --tpun, --card, --sq, --bar, --fade, --cap, --tab),
 //   the beats' --bt-*, the teleprompter's --tl* colours, the skins' --sk*, the highlighter's --hlc / --hla / --hlln / --hlt (no alias layer:
 //   every use reads a --ts-* role);
-// [literals] no colour literal in a guide file outside the LAB parts each file names (the phone's own request and Settings stand-ins, the
-//   Editor's demo chip and tables, the spotlight's authored dim), and the guide's share of the theme ratchet is at that floor;
+// [literals] no colour literal in a guide file outside its LAB ONLY regions (read from the region-stripped text: the regions are the one
+//   list of the Lab's parts, THEME_MAP §1.2), and the guide's share of the theme ratchet is 0;
 // [roles] every var() a guide file reads is a --ts-* token or one of the named non-colour slots (fonts, positions, sizes, the highlighter's
 //   word inks, a word's tail share), and every --ts-* it reads exists in the table (core/theme.js) or is a font token;
 // [darks] (DESIGN_REVIEW I12, call 10) no visitor file keeps B's old dark grounds (#0F1012, #221D45, #141312, #1C1A21, #16181C, #26232B,
-//   #1F1D1A, #1C1B19, #2C2834) outside the LAB parts and the phone's bezel;
+//   #1F1D1A, #1C1B19, #2C2834) outside the LAB ONLY regions (the phone's bezel is one: base.css's .ph);
 // [glass] (call 15 C10) the guide's glass panels blur by --ts-app-glass-blur (Glass Solid sets it to 0) and are tagged for Unity's
 //   camera-blur shader; no fixed blur radius is left.
 // MUTATE=1: a palette variable declared back in the dock, a literal in the teleprompter, an unknown --ts- name in the ✦'s CSS, B's old
@@ -49,17 +49,15 @@ FILES.forEach(f => { const s = text[f];
 ok(`[palettes] no palette of its own in the guide's ${FILES.length} files: the dock's, --bt-*, --tl*, --sk*, --hl* are neither declared nor read`, pal.length === 0, pal.slice(0, 8));
 
 // ---------- [literals] ----------
-// the LAB parts (never the app's colours; each with its reason): selectors whose rule may keep a literal
-const LAB = [/\.gdpg-(alert|abtn|set|setback|setrow|sw|scrim|standin)/, /\.gdchip/, // the phone's own request / Settings stand-ins, the Editor's demo chip
-  /\.atchk|\.atai|\.attbl|\.atin|\.atok|\.note\.atok/, /\.atmore|\.attbl/, /\.vstar/, // the Editor's own tables and the voice test's stars (LAB)
-  /\.ag(h|st|pre|con|out|call)\b|\.agcon/, // the agent's console (the Editor)
-  /\.gspot\.spotlight/]; // the spotlight's dim carries the author's How dark (D.guide.scrim): P3.4 makes it --ts-scrim with the spotlight
+// the LAB ONLY regions (and DATA, the art) are the Lab's parts: never the app's colours, each region with its reason in its opening comment
+const REGIONS = /\/\*\s*LAB ONLY \{[\s\S]*?\}\s*LAB ONLY\s*\*\/|\/\*\s*DATA \{[\s\S]*?\}\s*DATA\s*\*\//g;
+const bare = s => s.replace(REGIONS, '');
 const lits = [];
-FILES.forEach(f => rules(f, text[f]).forEach(r => { const n = (r.match(COL) || []).length; if (n && !LAB.some(x => x.test(r))) lits.push(f + ': ' + r.slice(0, 90)) }));
-ok('[literals] no colour literal in the guide\'s files outside their LAB parts (the stand-ins, the Editor\'s chip and tables, the spotlight\'s authored dim)', lits.length === 0, lits.slice(0, 6));
+FILES.forEach(f => rules(f, bare(text[f])).forEach(r => { const n = (r.match(COL) || []).length; if (n) lits.push(f + ': ' + r.slice(0, 90)) }));
+ok('[literals] no colour literal in the guide\'s files outside their LAB ONLY regions (the stand-ins, the Editor\'s chip and tables: the regions name them)', lits.length === 0, lits.slice(0, 6));
 const ratchet = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'theme_ratchet.json'), 'utf8'));
 const share = FILES.reduce((a, f) => a + ((ratchet[f] || {}).colours || 0), 0);
-ok(`[literals] the guide's share of the theme ratchet is its LAB floor (${share} colour literals; it was about 830 before P3.1)`, share > 0 && share <= 70, share);
+ok(`[literals] the guide's share of the theme ratchet is 0 (${share} colour literals; about 830 before P3.1): every colour left is in a LAB ONLY region`, share === 0, share);
 
 // ---------- [roles] ----------
 const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, on() {}, emit() {}, window: {}, console };
@@ -80,8 +78,8 @@ const OLD = /#(0F1012|221D45|141312|1C1A21|16181C|26232B|1F1D1A|1C1B19|2C2834)\b
 const visitor = [];
 (function list(d) { fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== 'editor') list(p) } else if (/\.(css|js)$/.test(e.name)) visitor.push(path.relative(SRC, p).replace(/\\/g, '/')) }) })(SRC);
 visitor.forEach(f => { const s = text[f] || fs.readFileSync(path.join(SRC, f), 'utf8');
-  rules(f, s).forEach(r => { if (OLD.test(r) && !LAB.some(x => x.test(r)) && !/^\.ph\{/.test(r) && !/\.gdedtoast/.test(r)) darks.push(f + ': ' + r.slice(0, 80)) }) });
-ok(`[darks] no visitor file (${visitor.length}) keeps B's old dark grounds (I12: the dark is call 10's, on the tokens); the LAB parts and the phone's bezel aside`, darks.length === 0, darks.slice(0, 6));
+  rules(f, bare(s)).forEach(r => { if (OLD.test(r)) darks.push(f + ': ' + r.slice(0, 80)) }) });
+ok(`[darks] no visitor file (${visitor.length}) keeps B's old dark grounds (I12: the dark is call 10's, on the tokens) outside its LAB ONLY regions`, darks.length === 0, darks.slice(0, 6));
 
 // ---------- [glass] ----------
 const glassRules = []; let fixed = [];
