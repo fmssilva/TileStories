@@ -19,88 +19,162 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.4a2, finish (the guide's parts on the registry, Azu during the tour), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.4b1 (the Lab's chrome and the art marked, the dead code gone, a strict ratchet), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**This round finishes P3.4a2.** The first builder stopped at its session budget with the work uncommitted in the tree. You start from that tree, not from HEAD.
-- **Do not redo the work.** Read its handoff first: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p34a2\HANDOFF.md`. It lists what was built, the tests, the docs already updated, and what is open.
-- The round's full brief (its WHAT 1-7, LOOK, TESTS, DOCS, OUT OF SCOPE) is beside it as `p34a2\BRIEF.md`. It still applies. This brief lists only what is left.
-- The builder's scratch folder is `scratchpad\p34a2\`: its capture script (`gshots.js`, `gshots2.js`), the "before" Lab at `333c855` (`before\`), and the old captures (`cb\` before, `ca\` after). Use your own folder `scratchpad\p34a2b\` for new files.
-- `git diff 333c855 -- .` from `lab_src` is the whole round so far (HEAD `5024cf0` only adds the brief).
+**P3.4b runs as three rounds** (the developer, call 26, 2026-11-19):
+- **P3.4b1 (this round), no visible change:**
+  - the Lab's own chrome goes in `LAB ONLY {}` regions;
+  - the mascot's art goes in `DATA {}` regions;
+  - the dead code goes;
+  - the ratchet counts right and refuses new literals.
+- **P3.4b2 (next):** the phone's ~80 literals in `guidance/*`, `card/page-open.js`, `card/effects.js` and `core/assets.js`, onto tokens, with `--ts-duration-long`; and present.css's Unity-lint items. These are visible, so they go through the developer's look.
+- **P3.4b3 (last):** the 62 literals no round owns (`mascot/azu2d.css`, `mascot/azu-gl.css`, `phone/sheet.css`, `mascot/tile-styles.css`, `azu3d.css`, `models.css`); the json strict at `{}`; publish runs the checks.
 
-**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
-- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` (v2.3.5; nodes 1.2, 4.6, 7.1, 7.2, 7.3, 7.5). The docs already carry the first builder's updates: read them as they are now.
-- Also read `COMPONENT_MAP.md` §4-§5 and `THEME_MAP.md` §1.5.
+**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src` (HEAD = the commit that briefs this round, after P3.4a2's `f4aae3c`, Lab v19).
+- **The two maps, read in full before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
+  - the structure: `PROTOTYPE_STRUCTURE.md` and the Lab's folders;
+  - the Editor index: `lab_src/EDITOR_INDEX.md`.
+    - This round adds no Editor row: the regions are code markers.
+    - Name the node only if a dead rule you delete was one's.
+- **The survey this round starts from:** a read-only map at HEAD `6e16b19`, before P3.4a, copied into the repo for you as `lab_src/tools/p34b_map.md`.
+  - §1: the per-file counts and "what the 515 really are".
+  - §2: the LAB and phone verdict for each file, with lines.
+  - §3: the mascot.
+  - §5: the ratchet's problems A-F and the smallest design.
+  - §7: the surprises.
+  - Its line numbers are from before P3.4a. **Re-run the literal listing on today's files first** (the survey's `literals.py` is beside it as `tools/p34b_literals.py`) and work from the new lines.
+- **Also read:** `THEME_MAP.md` §1.2, §2.2 and §4 (the Editor is never themed; `--u-*` is the Editor's skin), `COMPONENT_MAP.md` §5, `README.md`'s Levels, and `tools/theme_ratchet.py` and `tools/unity_lint.py` in full.
 
-**Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5, calls 7, 9, 15, 17, 22, 24, 25 and 27. A value approved in those calls changes only with the developer's yes. No new global token or role without a reason in the report.
+**Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5:
+- call 15: the P3 theme gate;
+- call 26: this split, the Lab chrome as LAB ONLY, `--ts-duration-long`.
+
+**The rule for a region, strict:**
+- `LAB ONLY` is only for what never ships in the app: the Editor (the Guide tab, the POI Editor, `--u-*`), the Lab page around the phone, the device's case, the Game view stand-in, developer-only screens and marks (`.testtile`, Demo Components' marks), and stand-ins for the phone's own OS UI (the permission alert, OS Settings).
+- **Anything a visitor sees on the phone is never LAB ONLY**, however small.
+- `DATA` is only for art: the mascot's palette and path data, its props, its reactions' timings when they are a Rive state.
+- If a rule mixes the two, split it. The global focus ring at base.css:30 is the known case: a LAB rule for the Lab's controls, and the phone's rule on its token, with no visible change on the phone (same colour, or a token of that exact value).
 
 **Setup:**
-- `npm install` is done. `python build.py` shows every check at 0 today: keep it so.
+- `npm install` is done. `python build.py` must show every check at 0.
 - No git writes, including no `git stash`: the Architect reviews and commits.
-- The Lab server on port 8642 is running; the "before" server on 8643 is stopped (start it again from `p34a2\before\` the way `gshots.js` expects, if you need it).
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
 - `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
-- `.clinerules/30-ui-content.md`.
 
-WORKER MODEL: Opus + effort High. Shared ground: the guide on every card, the registry (`components/*`), the self-test walks.
+WORKER MODEL: Opus + effort High. Shared ground: the build's checks (every round's build runs them), `core/base.css` (every page), the self-test walks.
 
-SUBAGENTS: read-only audits only (Sonnet). Useful: for test9s 07's two checks, the morph timing and the line clamp (below); the list of tests that pin the guide's markup with what each pins.
+SUBAGENTS: read-only audits only (Sonnet). Useful ones:
+1. re-list every literal in the P3.4b files on today's lines, with the survey's verdict carried over, and flag any line whose verdict changed because P3.4a moved it;
+2. confirm each dead rule is dead: no reference in `src/`, `tests/`, `tools/` or the built page (selectors built in JS strings too);
+3. list every test that reads the ratchet's json, a region marker, or a count this round changes.
 
 WHAT (acceptance):
 
-1. **test9s green three runs in a row on its own** (call 27). Today `07 panel` fails two checks every run:
-   - **[44 px], Paper glass Open:** the controls row's bottom probe lands on the next row since the dock's buttons became 48 pt Icon buttons (they were 44). Fix the layout, not the probe: the controls row owns its 48 pt targets (gap or row height on a space token), and nothing overlaps a target.
-   - **[4.5:1], Ink glass Open, step g5:** the teleprompter line before the told one ("Inside: a library…") measures 2.15-2.53 at 844 and 712. Find the cause before fixing it. Candidates the first builder named: the morph now on `--ts-duration-slow` (360 ms, was 320), so the check samples mid-fade; how g15lib reads a line clamp. If the measured line is a fading past line that is meant to be dim, say so and show where the contrast rule exempts it (call 15); do not weaken the check to pass.
-   - Then `test11g` (Azu A/B) green three runs in a row too: one of its first runs failed one check, and the cause is unknown. Find it.
-2. **Fix what the old captures show** (`p34a2\m_menu_pl.png`, `m_msg_pl.png`, `m_dock_pl.png`; top row before, bottom row after):
-   - **Ask about the view's Ask button** now truncates its words ("Ask about the Ribeira P…"); before, they fitted. A main Button shows its full words: it grows or wraps, per the Button component's rule.
-   - **The ✦ Guide button** shows only the ✦ in the after shot of the scrolled card (third column), where before it read "✦ Guide". Find out whether the scene differs or the label was lost; if lost, bring it back.
-   - **The beat card** (the quiz question, first column): a told line ("…hen King Manuel I found the old") and some purple marks now show just above the card, where before the card's top edge sat clean. Find the cause (the card's height, its fade, the told line's place) and fix it if it is this round's.
-   - The first builder fixed these after its captures; check each in the new captures: the toast's stacked offer (Continue full-row), Ink's handle, Paper's head wrapping, the words' line heights, the section icons' size, the chip's 48 pt minimum width, the seek's z-index.
-3. **The tests that pin the guide's markup, not yet run:** test9o, 9w, 9x, 9z, 9db, 8p, 8s, 9h, 9m, 9v, 9sb, 9sc, 9sd. Run each alone. A red that comes from this round's markup is fixed in the code if the behaviour broke, or in the test if only a pinned class changed (say which, with old and new values).
-4. **The docs** the first builder updated: check they match the final code, and add what the fixes change.
+1. **The Lab's chrome in `LAB ONLY` regions** (the survey's 360, re-counted):
+   - `guidance/editor.css`: one region around the whole file (its one phone rule, `.gdchip`, holds no literal: check it still holds none);
+   - `core/base.css`: the Lab page palette, `--u-*`, the page header, the Game view, the `.ph` case, `.hint`, `.testtile`, the Demo marks, the POI Editor (the survey's 4-5 blocks);
+   - `guidance/present.css`: `.gdchip`'s demo clock and the OS alert and OS Settings stand-ins;
+   - `guidance/editor.js`: `GD_KIND_INK` (the Editor timeline's colours).
+   - **The focus ring split** (above).
+   - Done when no phone rule sits in a region. The test below proves it on the rendered page, not by reading the CSS.
+2. **The mascot's art in `DATA`:**
+   - `mascot/azu2d.js`: one region at the top, holding a named palette (for example `AZ_ART`) and the `MASCOT` and `AZPROPS` strings built from it; `azMouth2d`'s mouth fill moves into the palette.
+   - `guidance/present.css`: Azu's flinch and shake (a mascot reaction).
+   - The mascot looks exactly as before: a pixel diff of Azu in its states, before and after, is 0.
+3. **The dead code gone:**
+   - the first `MASCOT` (azu2d.js, overwritten before use);
+   - `.vseg` (base.css);
+   - `.gdmove` (editor.css);
+   - `.bt-bar`'s `4s` (present.css, always set inline).
+   - Each is proved dead by the audit before it goes.
+4. **The ratchet counts right and refuses new literals** (`tools/theme_ratchet.py`; the survey's §5 design):
+   - It initialises only when the json **file** is missing, never when the json is `{}`. With `{}`, any literal in any file fails.
+   - `--lower` only lowers: per file and kind, `min(now, base)`. A file at 0 drops out, no file is added, and an increase still prints and fails.
+   - It strips `/* */` comments before counting.
+   - `easing:"cubic-bezier(` counts once.
+   - Zero durations (`0s`, `0ms`) do not count.
+   - It counts the regions per file as a fifth kind (`regions`), so a new `LAB ONLY` or `DATA` region is an increase and shows in review.
+   - Ship the counting changes with the json in the same change: every count goes down or stays the same.
+5. **The Unity lint skips `LAB ONLY` regions** (`tools/unity_lint.py`): the Lab's chrome never goes to Unity. `DATA` stays linted. Its count goes down by the regions' items. List them.
+6. **The tests that pin the old counts:**
+   - test10t.js:62 asserts the guide's colour share `> 0`. Make it hold at 0 (`>= 0`, and `=== 0` once the guide is done).
+   - test10t.js:53's list of LAB selectors repeats the regions: read the region-stripped text instead, so the list has one home.
+   - test11b.js:107 checks `SKIP_DIRS`. Keep `SKIP_DIRS` as it is: the region is the one mechanism.
+7. **Notes for P3.4b2 and P3.4b3** (do not build): the survey's §7 items still open (`--u-line` and `--u-panel` undefined, the reactions in two files, durations in constants such as `PO_MS`, JS animations the lint cannot see), each with a recommendation.
 
 LOOK:
-- Retake every capture in the round's LOOK list (`p34a2\BRIEF.md`), in the four looks (Premium light and dark, Playful light and dark), each beside its capture at `333c855`. This includes the scenes the first builder did not take or did not view: the 712 px tall block in A and in B (Azu's place), the open dock at Text M and XL, and the dark and Playful looks.
-- Make the before/after mosaics and **view every one yourself**. Judge each as a designer: does the guide read as one system with the card? Is any change bigger than "today's look, tidied", apart from the named fixes? Name each visible change with its cause.
+- No visible change is the point. Prove it with a pixel diff against P3.4a2's commit (`f4aae3c`):
+  - the phone: a card, the guide's beat, the tour end, Azu in its states, Settings;
+  - the Lab: the Editor's Guide tab, the POI Editor, the Demo screen, the device's case;
+  - the OS alert and OS Settings stand-ins, and the focus ring on a phone button and on a Lab button.
+  - All in Premium light and dark.
+- Any pixel that differs is named with its cause. Expected: none, apart from the focus ring if its colour moves onto a token of a different value. If it does, say so and keep the old value.
 
-TESTS:
-- `test11f` and `test11g` exist. Keep their checks real; each still turns red with `MUTATE=1`.
-- If a fix needs a new check (the Ask button's full words, the beat card's clean top), add it to `test11f` with its mutation.
+TESTS (real input, each with `MUTATE=1`, which must turn the check red), in a new test file (or two, if one would run over 4 minutes):
+- **[ratchet]** on a fixture in a temp copy (never in `src/`):
+  - one literal of each kind;
+  - a literal in a comment (not counted);
+  - `easing:"cubic-bezier(` (counted once);
+  - `0ms` (not counted);
+  - a `{}` json that stays strict;
+  - `--lower` that never raises;
+  - a new region counted as an increase.
+  - MUTATE brings back one of the old behaviours.
+- **[regions]:**
+  - on the rendered page, no element inside the phone (`#ph .ts-app` and its overlays) takes a style from a rule inside a `LAB ONLY` region;
+  - every region pair is closed.
+  - MUTATE wraps a phone rule in a region.
+- **[art]:** Azu's pixels unchanged in its states, and `MASCOT` built from the palette. MUTATE changes one palette colour.
+- **[dead]:** the removed selectors are referenced nowhere. MUTATE adds one back with a reference.
+- **[lint]:** the Unity lint skips `LAB ONLY` and still reads `DATA`. MUTATE moves one phone item into a region.
 
 TEST PLAN:
 - **Check the power state first: the PC must be on mains.** If it is on battery, stop the timing checks and say so.
 - **No FULL run this round.**
-- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words, 12 against 11). This round touches the guide, so rerun each alone once and say whether its red is still the old one.
-- The round closes on, in this order and after the last code change:
+- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words, 12 against 11), and, red since before P3.4a2: test9m (crashes at section 9), test9w ([today] poll, [pause] scroll), test9h ([room]).
+- **Shared ground**, so the round closes on:
   1. the self-test over every walk, with `bad=0`;
   2. `node run_tests.js --core`;
-  3. test9s and test11g, three runs in a row each; test11f, test10j, test10h, test10t and the WHAT 3 files, rerun alone, one at a time.
+  3. test10t, test11b and every other test file you edited that is not in the core set, rerun alone, one at a time.
 
   A timing check that fails once is rerun alone before it is called red.
 
-OUT OF SCOPE: as in `p34a2\BRIEF.md` (P3.4b1-b3, P4's bars, P3.5b, P6, Unity). The Looks' own px sizes in the dock (avatars, card, capsule) stay for P3.4b2; list them.
+DOCS:
+- THEME_MAP: the region rule (the strict one above), the ratchet's new counting and its fifth kind, the counts before and after;
+- README: the ratchet's and the lint's behaviour, how to lower, the new test file;
+- COMPONENT_MAP §5: P3.4b split into b1 (done), b2 and b3, each with its exact list;
+- PROTOTYPE_STRUCTURE: if a file's role changes;
+- DESIGN_REVIEW: the items this closes;
+- the plan tracker.
+
+OUT OF SCOPE:
+- P3.4b2: the phone's literals (present.css and .js, editor.js:391's swipe, page-open.js, effects.js, assets.js), `--ts-duration-long`, present.css's shadows and tween tags.
+- P3.4b3: azu2d.css, azu-gl.css, phone/sheet.css, tile-styles.css, azu3d.css, models.css; the json at `{}`; publish.py running the checks.
+- Consolidating the Editor's own colours onto `--u-*`: optional, and not this round.
+- P3.4a's and P3.4a2's files (`guide/*`, `world/guide-button.*`, `world/camera-ask.*`, `agent/*.css`, `components/*`, Settings' guide rules in present.css and present.js), apart from a region marker or a dead rule the audit proves.
+- Unity.
 
 Stop when:
-- test9s and test11g are green three times in a row each;
-- the WHAT 2 fixes are in and seen in the captures;
-- the WHAT 3 tests are run and green, or each red explained as a known one;
-- the self-test is `bad=0`; CORE and the reruns are green;
-- the ratchet is lowered or unchanged; the captures are judged;
-- the docs match the code.
+- the tests and their mutations pass;
+- the self-test is `bad=0`;
+- CORE and the reruns are green;
+- the pixel diffs show no change;
+- the ratchet is lowered;
+- the docs are updated.
 
-Final report (the whole round, both builders, so it can be committed as one):
-- the plan (short) and the learning summaries;
-- changes by area, with each guide part and the component it became;
+Final report:
+- STEP 1's plan (short) and the learning summaries;
+- the regions by file, with what each holds and why it is Lab-only or art;
+- the dead code removed, with its proof;
 - test counts;
-- the ratchet's four counts before (at `333c855`: 376 / 74 / 82 / 45) and after, and the Unity lint's items (309 before);
-- capture paths with verdicts, and the click counts for the new 7.1 row;
+- the ratchet's counts before and after (four kinds plus regions), and the Unity lint's items before and after;
+- the pixel-diff results;
 - the tests whose pinned values changed, with old and new values;
-- any proposed index change;
 - anything open;
-- the notes for the next Global Styles review (the first builder's list, plus yours);
+- the notes for P3.4b2 and P3.4b3;
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
