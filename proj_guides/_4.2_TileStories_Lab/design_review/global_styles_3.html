@@ -1,0 +1,253 @@
+<title>Global Styles Approvals 3</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like parts 1 and 2; each proposal is a card with captures (or a drawn sample), then its options. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+/* the drawn samples: Premium light and dark, the theme's own values (core/theme.js) */
+.pl{--s-bg:#F4F0E8;--s-surf:#FFFFFF;--s-surf2:#ECE6DA;--s-ink:#14110D;--s-ink2:#3D362D;--s-acc:#1E3A8A;--s-line:#6F665A;--s-hair:#D9D2C6;--s-on-acc:#FFFFFF}
+.pd{--s-bg:#100F0D;--s-surf:#26231F;--s-surf2:#302D28;--s-ink:#F6F1E8;--s-ink2:#D9D1C3;--s-acc:#F2B544;--s-line:#9A9181;--s-hair:#3C3A37;--s-on-acc:#14110D}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+/* drawn sample parts: icon button kinds */
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px;line-height:1;color:var(--s-ink)}
+.ib.main{background:var(--s-acc);color:var(--s-on-acc)}
+.ib.plain{background:transparent}
+.ib.outline{border:1px solid var(--s-line)}
+.ib.media{background:#F6F1E8;color:#14110D}
+.photo{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;background:linear-gradient(135deg,#6B5E4B,#2E2A24)}
+.q{font-size:12px;color:var(--s-ink2);width:100%}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+@media (max-width:420px){.pair{grid-template-columns:1fr}}
+</style>
+<div class="wrap">
+<header>
+<p class="kicker">Merge P3.4a and P3.4a2 &middot; the global styles, third review</p>
+<h1>Global styles to approve, part 3</h1>
+<p class="lede">P3.4a built call 25's twelve styles and put the guide's panels on tokens. P3.4a2 then drew every part of the guide (the panel, the beat card, the toasts, the tour end, the game row, the ✦ menu, Ask about the view) with the shared components. Both rounds found places where the components needed a new option, or where a value now looks different from before. Each card shows the captures from the Lab (before: v18, commit <code>333c855</code>; after: v19, commit <code>f4aae3c</code>), the problem, a recommendation and the other good options. Everything shown is already built as the recommendation, so "as recommended" changes nothing; another option is a change in a later round.</p>
+</header>
+
+<section class="summary" aria-label="Summary">
+<div class="stats">
+<div class="stat"><div class="sv">12</div><div class="sl">proposals, G25 to G36 (part 2 was G13 to G24)</div></div>
+<div class="stat"><div class="sv">4</div><div class="sl">from P3.4a (tokens and type)</div></div>
+<div class="stat"><div class="sv">8</div><div class="sl">from P3.4a2 (the guide's parts on the components)</div></div>
+<div class="stat"><div class="sv">0</div><div class="sl">change a value you approved before, if you take the recommendations</div></div>
+</div>
+<p style="margin:0 0 6px"><strong>How to answer:</strong> in the chat, by id.</p>
+<ul class="how">
+<li>"All as recommended" approves every recommended option (green).</li>
+<li>Or name the changes, for example "G29 B" or "G30 compact".</li>
+<li>Each recommended option becomes the default; the other good options stay as Editor options where the card says so.</li>
+</ul>
+</section>
+
+<h2>From P3.4a: tokens and type</h2>
+<div class="items">
+
+<article class="item" id="G25">
+<div class="ih"><span class="iid">G25</span><h3>A kind of token for gradients</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">G15 approved <code>--ts-fade-card</code>, a fade from clear to the card's ground. The theme had colour, size, duration and curve tokens, but no kind that holds a list of colour stops, so P3.4a added one: <code>gradients</code>. Today it holds the two fades (<code>--ts-top-fade</code> and <code>--ts-fade-card</code>).</p>
+<ul class="opts">
+<li class="best"><b>A.</b> Approve the token kind <b>Gradients</b>: a named list of stops, each stop a colour role and a position. A theme and a mode may change the stops. Unity draws it with one gradient painter (a vertical texture tinted from the roles).</li>
+<li><b>B.</b> No new kind: each fade is two colour roles plus a fixed rule written in THEME_MAP (the start clear, the end the named role).</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> 1.2 Design system › Depth and motion (the gradient roles, read-only rows today).</span></div>
+</article>
+
+<article class="item" id="G26">
+<div class="ih"><span class="iid">G26</span><h3>How strong is the Ink tip?</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">G18 made card cues an Ink message: the ink colour as the ground, the card's colour as the words. It reads well in all four looks, and it is now the strongest thing on the card while it shows. In Playful light it is navy on cream.</p>
+<div class="cmp"><figure><figcaption>Premium light</figcaption><img src="global_styles_3/tip_prem.jpg" alt="A near-black pill saying Jump to any part, above the nav bar, on the cream card." width="390" height="154" loading="lazy"></figure>
+<figure><figcaption>Playful light</figcaption><img src="global_styles_3/tip_play.jpg" alt="A navy pill saying Jump to any part, beside the mascot, above the Playful nav bar." width="390" height="154" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> Keep it as built. A cue is meant to catch the eye for its few seconds, and it leaves on its own.</li>
+<li><b>B.</b> A softer Ink: the second ink colour (<code>--ts-ink-2</code>) as the ground, still 4.5:1 or more for the words.</li>
+<li><b>C.</b> Playful only takes the accent's tonal fill (lighter), Premium keeps Ink.</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> the message component's option Cue surface (Ink / Glass), 1.2.</span></div>
+</article>
+
+<article class="item" id="G27">
+<div class="ih"><span class="iid">G27</span><h3>One option for small labels</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">G23 made group labels follow the look (Premium capitals, Playful sentence case). P3.4a built it as one type option, <b>Small labels</b>, which drives both the eyebrows (for example "AZU · STOP 3 OF 10") and every group's label. Should the two ever differ?</p>
+<ul class="opts">
+<li class="best"><b>A.</b> One option for both, as built: a look writes all its small labels one way.</li>
+<li><b>B.</b> Two options, Eyebrows and Group labels, each Capitals / Sentence case.</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> 1.2 › Type roles › Small labels. Unity: <code>ElementStyle.Capitals</code> per look.</span></div>
+</article>
+
+<article class="item" id="G28">
+<div class="ih"><span class="iid">G28</span><h3>The guide panel's clearances</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">The guide's panel needs room above its handle and between its rows. Each of these gaps is built from the approved space tokens, for example a space step minus a line, rather than a number of its own. There are six now.</p>
+<div class="vals">
+<div class="val"><b>28</b>above the handle, Mini</div>
+<div class="val"><b>34</b>above the handle, open</div>
+<div class="val"><b>64</b>the words area's top room</div>
+<div class="val"><b>18</b>the head row's room</div>
+<div class="val"><b>new</b>the controls row starts where the seek's touch area ends</div>
+<div class="val"><b>new</b>the controls row reaches a space-2 into the panel's padding</div>
+</div>
+<ul class="opts">
+<li class="best"><b>A.</b> They stay composed of the space tokens, as built: they follow density and a theme's spacing on their own, and add no new value to approve.</li>
+<li><b>B.</b> One new metric, "handle clearance", that the four handle gaps read; the two new gaps stay composed.</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> THEME_MAP §1.5 lists each with its formula. Unity: the same sums in the panel's USS.</span></div>
+</article>
+</div>
+
+<h2>From P3.4a2: the guide on the shared components</h2>
+<div class="items">
+
+<article class="item" id="G29">
+<div class="ih"><span class="iid">G29</span><h3>The size of the guide's Play button</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">Call 15 (D3) set the large icon button, 52, for "the one Play in view". The guide's panel drew its own, larger Play: 62 in the Player look, up to 68 in others. On the component, it is now 52 like every other Play.</p>
+<div class="cmp"><figure><figcaption>Before (v18)</figcaption><img src="global_styles_3/play_b.jpg" alt="The open guide panel's controls row with a large dark-blue Play disc." width="390" height="160" loading="lazy"></figure>
+<figure><figcaption>After (v19)</figcaption><img src="global_styles_3/play_a.jpg" alt="The same row with a slightly smaller Play disc, the same size as the app's other Play buttons." width="390" height="160" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> 52, the large icon button, as built: one Play size in the app.</li>
+<li><b>B.</b> A new extra-large icon button, 64, for the guide's Play only (a new token, <code>--ts-icon-button-xl</code>).</li>
+</ul>
+</article>
+
+<article class="item" id="G30">
+<div class="ih"><span class="iid">G30</span><h3>The ✦ menu as a list</h3><span class="rec r-warn">Recommended: A (the biggest visible change)</span></div>
+<p class="prob">The ✦ menu is now the list component used as a menu: 56 pt rows, each icon on a small tile, a hairline between rows. It is clearer and every row is a full touch target, but it is taller and covers more of the card.</p>
+<div class="cmp"><figure><figcaption>Before (v18)</figcaption><img src="global_styles_3/menu_b.jpg" alt="The ✦ menu: five compact rows with bare icons above the Guide button." width="390" height="420" loading="lazy"></figure>
+<figure><figcaption>After (v19)</figcaption><img src="global_styles_3/menu_a.jpg" alt="The ✦ menu: five taller rows with icons on tiles and hairlines between them." width="390" height="420" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> The list's menu rows, as built (56, icon tiles, hairlines).</li>
+<li><b>B.</b> A list option "Compact menu": 48 pt rows, bare icons, no hairlines (close to before). The ✦ menu would use it; other menus could too.</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> the list component, 1.2; the ✦ menu's entries stay in 7.2.</span></div>
+</article>
+
+<article class="item" id="G31">
+<div class="ih"><span class="iid">G31</span><h3>The beat card on the speech bubble</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">The beat card (the mascot's question during the tour) is now the bubble component, with its Signed option on, which adds "✦ AZU" above the question. The plain bubble was tighter and flat, so P3.4a2 gave the beat card its old padding, gap and shadow back as its own rule. A guide-only rule is what this round removes elsewhere.</p>
+<div class="cmp"><figure><figcaption>Before (v18)</figcaption><img src="global_styles_3/beat_b.jpg" alt="The beat card: AZU, the question, Go on and an outlined A question first, an underlined Skip the quiz." width="390" height="344" loading="lazy"></figure>
+<figure><figcaption>After (v19)</figcaption><img src="global_styles_3/beat_a.jpg" alt="The beat card: ✦ AZU, the question, Go on and a tonal A question first, Skip the quiz as a text button." width="390" height="344" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> A bubble option <b>Floating</b> (padding space-4, gap space-3, the overlay shadow), which the beat card uses; the ✦ signature stays.</li>
+<li><b>B.</b> The same, without the ✦ signature (Signed off).</li>
+<li><b>C.</b> As built: the beat card's own rule over the bubble.</li>
+</ul>
+<div class="meta"><span><strong>Also changed, by the components:</strong> the second answer is tonal (it was outlined) and Skip is a text button (it was underlined).</span></div>
+</article>
+
+<article class="item" id="G32">
+<div class="ih"><span class="iid">G32</span><h3>Three new kinds of icon button</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">The guide's buttons needed kinds the icon button did not have: plain (no ground: the transport controls, Aa, the chevrons), outline (a hairline ring: the keyboard) and main over media (a light disc, so it reads on a photo). They are built as kinds that each use picks, not as Editor rows.</p>
+<div class="pair">
+<div class="smp pl"><span class="ib main">▶</span><span class="ib plain">⏮</span><span class="ib outline">⌨</span><span class="q">Main · Plain · Outline</span></div>
+<div class="smp pd"><div class="photo"><span class="ib media">✕</span><span class="ib media">⚙</span></div><span class="q">Main over media: a light disc on a photo</span></div>
+</div>
+<ul class="opts">
+<li class="best"><b>A.</b> Approve the three kinds as built; each use picks its kind in code.</li>
+<li><b>B.</b> The same kinds, and each also becomes a 1.2 Editor row with its own colours.</li>
+</ul>
+</article>
+
+<article class="item" id="G33">
+<div class="ih"><span class="iid">G33</span><h3>Buttons: a full-width button wraps, a small one keeps its touch area</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">Two rules the guide needed. First, a full-width button with long words ("Ask about the Ribeira Palace") was cut off; it now wraps and grows taller. Second, the small button is drawn 40 tall but its touch area is the 48 pt target, like the chip's.</p>
+<div class="cmp"><figure><figcaption>Before (v18)</figcaption><img src="global_styles_3/ask_b.jpg" alt="Ask about the view: five squeezed suggestion buttons, and the Ask about the Ribeira Palace button on one line." width="390" height="324" loading="lazy"></figure>
+<figure><figcaption>After (v19)</figcaption><img src="global_styles_3/ask_a.jpg" alt="Ask about the view: one scrolling row of suggestion chips, and the Ask button's words on two lines." width="390" height="324" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> Both rules, as built.</li>
+<li><b>B.</b> A full-width button keeps one line and its words shrink one text step before they wrap.</li>
+</ul>
+<div class="meta"><span><strong>Unity:</strong> the button's label wraps (white-space normal) with a min height; the small button's touch area is a transparent child 48 tall.</span></div>
+</article>
+
+<article class="item" id="G34">
+<div class="ih"><span class="iid">G34</span><h3>The guide's suggestions are suggestion chips</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">The guide's suggested questions were filled pills; they are now W's suggestion chips (an outline, accent words) in a scrolling chip row, the same in the panel, the tour end and Ask about the view. A chip is at least 48 wide and never shrinks under its words.</p>
+<div class="cmp"><figure><figcaption>Before (v18), Playful light</figcaption><img src="global_styles_3/paper_b.jpg" alt="The open guide panel in Playful light with filled grey question pills." width="390" height="284" loading="lazy"></figure>
+<figure><figcaption>After (v19), Playful light</figcaption><img src="global_styles_3/paper_a.jpg" alt="The same panel with outlined question chips in the accent colour." width="390" height="284" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> Suggestion chips everywhere in the guide, as built.</li>
+<li><b>B.</b> The filled style for the guide's questions (a chip option "Filled suggestion").</li>
+</ul>
+</article>
+
+<article class="item" id="G35">
+<div class="ih"><span class="iid">G35</span><h3>A toast's actions</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">On the message component, a toast's undo-style action is a text button (Undo was filled), and a toast whose action is its point (Continue the tour) puts it full-width under the words, with the large corner.</p>
+<div class="cmp"><figure><figcaption>Before (v18)</figcaption><img src="global_styles_3/stop_b.jpg" alt="Tour stopped: a full-width Continue the tour button, Start again and What next? under it." width="390" height="184" loading="lazy"></figure>
+<figure><figcaption>After (v19)</figcaption><img src="global_styles_3/stop_a.jpg" alt="The same toast on the message component, nearly the same." width="390" height="184" loading="lazy"></figure>
+<figure><figcaption>Before (v18)</figcaption><img src="global_styles_3/tips_b.jpg" alt="Tips are off for this visit, with a filled Undo button." width="390" height="110" loading="lazy"></figure>
+<figure><figcaption>After (v19)</figcaption><img src="global_styles_3/tips_a.jpg" alt="The same toast with Undo as a text button in the accent colour." width="390" height="110" loading="lazy"></figure></div>
+<ul class="opts">
+<li class="best"><b>A.</b> As built: Undo-style actions are text buttons; the toast's one offer is a full-width main button under the words.</li>
+<li><b>B.</b> Every toast action is a filled small button beside the words, as Undo was.</li>
+</ul>
+</article>
+
+<article class="item" id="G36">
+<div class="ih"><span class="iid">G36</span><h3>Two options for the same dark panels</h3><span class="rec r-ok">Recommended: A</span></div>
+<p class="prob">The panel component has "Dark panels' light" (None / Aurora, default None). The guide has its own "The panels in dark mode" (Aurora / Ink glass, default Aurora) for its panel and teleprompter. They choose the same thing in two places.</p>
+<ul class="opts">
+<li class="best"><b>A.</b> One option, on the panel component, with a pick per use: the guide's panels Aurora (as today), other panels None. The guide's row goes; 7.2 shows a reference to 1.2. (The same pattern as G18's Cue surface.)</li>
+<li><b>B.</b> One option for every panel (Aurora or None everywhere).</li>
+<li><b>C.</b> Keep both rows.</li>
+</ul>
+<div class="meta"><span><strong>Where:</strong> 1.2 › Components › Panel; today also 7.2 › The Guide panel › In dark.</span></div>
+</article>
+</div>
+
+<p class="foot">Sources: the P3.4a and P3.4a2 builders' notes for this review, and the Architect's review of their captures. The captures come from the Lab at v18 (commit <code>333c855</code>) and v19 (commit <code>f4aae3c</code>), at 390 × 844, Premium light unless the caption says otherwise. Ids continue part 2's (G13 to G24). Apart from the recommendations, which are already built, each approved option goes to the next round with its Editor row and a test.</p>
+</div>
