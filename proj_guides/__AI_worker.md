@@ -19,128 +19,97 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.4b2 (the phone's literals onto tokens, G31 and G36, the focus ring), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.4b3 (the literals no round owns, the ratchet at zero, publish runs the checks, the Halo ring), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.4b is three rounds** (call 26). **P3.4b1 is done** (`d567131`):
-- the Lab's chrome is in `LAB ONLY {}` regions and the mascot's art in `DATA {}`;
-- the dead code is gone;
-- the ratchet is strict (24 / 10 / 71 / 37, plus 27 regions); the Unity lint is at 269.
+**P3.4b is three rounds** (call 26). This is the last.
+- **P3.4b1 is done** (`d567131`): the regions, the dead code, and a strict ratchet.
+- **P3.4b2 is done** (`cdb8305`, Lab v20; its look was approved in call 29): the phone's motion and shadows on tokens, the focus ring, G31, G36.
+- The ratchet is at 15 / 3 / 32 / 12 (27 regions). **Every one of those literals is in this round's files**, so this round brings the four literal kinds to 0.
 
-**This round, P3.4b2, is visible.** The developer looks at it before it closes, so the captures and their mosaics are part of the work, not an extra.
-
-**P3.4b3 (next, not this round):** `mascot/*.css`, `phone/sheet.css`, the literal kinds at 0, `publish.py` running the checks.
-
-**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src` (HEAD = the commit that briefs this round, after P3.4b1's `d567131`, Lab v19).
+**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src` (HEAD = the commit that briefs this round, after `8872c77`, Lab v20).
 - **The two maps, read in full before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
   - the structure: `PROTOTYPE_STRUCTURE.md` and the Lab's folders;
-  - the Editor index: `lab_src/EDITOR_INDEX.md`.
-    - This round adds **one row** (the focus ring, item 4) and **removes one** (the guide's own dark-panels row, item 6).
-    - Name both nodes in your report. The Architect writes the index's version note; you do not edit `EDITOR_INDEX.md`.
+  - the Editor index: `lab_src/EDITOR_INDEX.md` (v2.3.7). This round adds no Editor row; the Halo is a value of an existing row.
 - **Also read:**
-  - `THEME_MAP.md` §1.2 (the regions, the ratchet), §1.5, §2 and §4;
-  - `COMPONENT_MAP.md` §4 and §5 (P3.4b2's row is your list);
+  - `THEME_MAP.md` §1.2 (the regions and the ratchet), §2 and §4;
+  - `COMPONENT_MAP.md` §5 (P3.4b3's row is your list);
   - `README.md`'s Levels;
-  - `tools/p34b_map.md` (the survey: its §2 verdicts for the phone's lines, §7's surprises);
-  - `tools/p34b_literals.py`: run it on today's files first and work from its lines. The survey's lines are older.
+  - `tools/theme_ratchet.py`, `tools/unity_lint.py` and `tools/publish.py` in full;
+  - `tools/p34b_map.md` §3 (the mascot) and §7.
 - **The design calls**, from `_4.2_Lab_Merge_Plan.md` §5:
-  - call 15: the theme gate;
-  - call 25: G13-G24, including G18's pattern, a per-use pick on a component's option;
-  - call 26: this split, and `--ts-duration-long` at 1.1 s;
-  - call 28: G25-G36, **read G31 and G36 in full**.
-  - The approval page `design_review/global_styles_3.html` has G31's and G36's captures.
+  - call 26: the reactions' timings as DATA, in one copy;
+  - call 29: the Halo ring, **read it in full**.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0.
 - No git writes, including no `git stash`: the Architect reviews and commits.
-- Scratch folder for captures, mosaics and notes: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p34b2\`.
-- The Lab server runs on 8642; leave it running. For the before copy (`git archive d567131`), use port 8643, and stop that server when you finish.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p34b3\`.
+- The Lab server runs on 8642; leave it running. For the before copy (`git archive` of this round's HEAD), use port 8643, and stop that server when you finish.
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
 - `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
 
 WORKER MODEL: Opus + effort High.
-- Shared ground: `core/base.css`, `core/theme.js` (the tokens), the components (`components/*`), the self-test walks.
-- **Budget:** the work below is large. Do it in the order given. If your budget runs low, stop at a green point, write `p34b2\HANDOFF.md` (what is done, what is not, the exact next step), and report. Do not leave a red tree.
+- Shared ground: `core/base.css`, `core/theme.js`, the mascot (every screen with Azu), `tools/*`, the self-test walks.
+- **Budget:** work in the order below. If your budget runs low, stop at a green point, write `p34b3\HANDOFF.md` (what is done, what is not, the exact next step), and report.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. the phone's literals on today's lines, each with the token it maps to and whether the value changes;
-2. every test that pins a value this round changes (a duration, a shadow, a colour, `D.guide.darkPanels`, the beat card's rule);
-3. where the dock's Looks set their own px sizes.
+1. today's literals in this round's files, with lines, each with its verdict: art (DATA), a move (a token) or a wall marker's colour (a token);
+2. every test that reads the mascot's reaction classes, the 3D Azu's styles, the wall markers' colours or the ratchet's json;
+3. where `azu2d.css`'s and `azu-gl.css`'s reactions are the same reaction twice.
 
 WHAT (acceptance), in this order:
 
-1. **`--ts-duration-long`, 1.1 s** (call 26): a new duration token in `core/theme.js`, with its row in 1.2's Motion (Unity: a MotionService constant). The glint, the mascot's walk and the demo finger read it. No visible change.
-2. **The phone's motion literals onto the motion tokens:**
-   - `guidance/present.css` (27 durations, 12 curves) and `guidance/present.js` (10 durations, 11 curves);
-   - `guidance/editor.js:391`'s demo swipe (2);
-   - `card/page-open.js`: its 2 curves, and `PO_MS` 460 and `PO_BACK_MS` 380 onto `motionMs()`;
-   - `present.js`'s `1700:1000`.
-   - The seek ring's 2.4 s goes onto the pulse.
-   - **The rule:** a value maps to its token, and the token wins over the old value. **Every value that changes** goes in one table in your report: file, line, what moves, old value, new value, token.
-   - JS animations the lint cannot see (`page-open.js`'s `clipPath` and `translate`, `present.js`'s `boxShadow`): each gets a `unity:` comment tag naming its Unity path (a mask sprite, a scale, a sprite tint).
-3. **The phone's other literals:**
-   - present.css's 6 sizes under 13 px onto the type roles;
-   - `card/effects.js` (3 colours, 1 size);
-   - `core/assets.js` (the Today Map pin's 5 colours).
-4. **The phone's focus ring** (the developer, today):
-   - The outline around a phone button under keyboard or switch control becomes a token.
-   - **An Editor row on 1.2**, "Focus ring", with two values:
-     - **Accent**, the default: the look's accent colour;
-     - **Halo**: the cue's halo ring.
-   - The Lab's own ring (its LAB ONLY half in `base.css`) stays as it is.
-   - Check 3:1 against the grounds it sits on, in Premium and Playful, light and dark. If the accent fails somewhere, name it; do not pick a colour of your own.
-5. **G31: a Floating option on the bubble** (call 28, A):
-   - Floating = padding space-4, gap space-3, the overlay shadow.
-   - The beat card uses it, and the ✦ signature stays.
-   - The beat card's own rule over the bubble (P3.4a2's) goes.
-   - The option is a row on 1.2 › Components › Bubble, with its default; the beat card picks Floating in code.
-6. **G36: one dark-panels option, on the panel component** (call 28, A; the same pattern as G18's Cue surface):
-   - 1.2's Panel option "Dark panels' light" (None / Aurora) gets a per-use pick: the guide's panel and teleprompter take Aurora, as today; every other panel takes None.
-   - `D.guide.darkPanels` and its row on 7.2 go, and 7.2 shows a reference to 1.2.
-   - The guide's old "Ink glass" value: show what the guide's panels look like under None. If None differs from the old Ink glass, name the difference.
-   - Every reader of `D.guide.darkPanels` moves: `guide/panel-look.js`, `guide/teleprompter.js`'s signature, the row's demo, tests. Use no alias.
-7. **present.css's Unity-lint items:**
-   - its 13 phone shadows onto `--ts-shadow-*`, tagged `unity: sprite` (dark panels then lose them, as the rest of the app does);
-   - its 14 `@keyframes`, each with a `tween:` tag;
-   - its `translate` items.
-   - The Unity lint goes down; list the items before and after.
-8. **The dock's Looks' own px sizes** (P3.4a2's leftover): the avatars, the Player's card and the capsule, onto the size and space tokens. Any size that changes goes in the table.
-9. **Small, no visible change:** declare `--u-line` and `--u-panel` in base.css's `--u-*` set at the fallbacks they use today (`#3A3A3A`, and `editor/texts.css`'s fallback). They are inside the LAB ONLY region.
+1. **The Halo focus ring** (call 29).
+   - Today, Halo is the accent at the cue's tint, and it measures 2.1:1 in light mode.
+   - It becomes the accent ring itself (2 pt, the full accent, as Accent) with a soft halo **outside** it at the cue's tint.
+   - Accent stays as it is and stays the default.
+   - Unity: the halo is a second outline element, or a sprite.
+2. **The mascot's reactions, one DATA home.**
+   - `mascot/azu2d.css` (3 / 0 / 19 / 6) and `mascot/azu-gl.css` (0 / 0 / 11 / 6) hold the same reactions twice.
+   - `guidance/present.css` holds the flinch and the shake (its DATA region, with 1 curve).
+   - Make one file the reactions' home, inside a `DATA` region: the keyframes, their timings and their curves (a Rive state each in Unity). The 2D and the GL Azu read the same names.
+   - What is a move rather than a reaction (the mascot's walk, its hop, a fade) goes onto the motion tokens.
+   - Azu looks and moves as before: pixel-diff Azu's states, and compare each reaction's length and curve before and after in a table.
+3. **`phone/sheet.css`'s literals** (10 / 1 / 2 / 0: the wall markers) onto tokens. The `.mk` restructure stays in P4: only the literals here.
+4. **The Editor previews' literals**: `mascot/tile-styles.css`, `azu3d.css`, `models.css` (4 in all).
+   - If one is the Editor's own chrome, it is LAB ONLY. If the phone shows it, it goes onto a token.
+5. **The ratchet at zero:**
+   - The four literal kinds are 0 in every file. Only the regions stay counted in the json (P3.4b1's recommendation).
+   - The ratchet's rule from now on: a literal anywhere outside a region fails the build. State it in THEME_MAP §1.2.
+6. **`tools/publish.py` runs the three checks** (the structure check, the Unity lint, the theme ratchet) before it stages an upload, and refuses to stage when any fails.
+7. **The leftovers named by P3.4b2:**
+   - `present.css`'s untagged lint items (the `.gdfinger` and `.gdfound.edge` drop-shadow filters, the glint's gradient, `.gdtail`, the seek's dashed border, inherit ×3, outline ×2): each gets its Unity path as a tag, or goes onto a token.
+   - The Unity lint goes down; list each item before and after.
+8. **The survey's files go:** delete `tools/p34b_map.md` and `tools/p34b_literals.py` once the ratchet is at 0. The ratchet is the one count from now on.
 
-LOOK (the developer's gate):
-- Before = `d567131` on 8643, after = the working tree on 8642. 390×844, Premium and Playful, light and dark.
-- **Mosaics**, before beside after, in the scratch folder, one per subject:
-  - the beat card (G31);
-  - the guide's panel and teleprompter in dark mode, plus one other panel in dark mode (G36);
-  - the focus ring on a phone button, both values, light and dark;
-  - the dock in its four Looks (item 8);
-  - a guide beat with its shadows (item 7);
-  - the Today Map pin and the effects (item 3).
-- **Timing changes** cannot be seen in a still. List each in the table with old and new value, and name the three the developer is most likely to notice.
+LOOK:
+- Before = this round's HEAD on 8643, after = the working tree on 8642. 390×844, Premium and Playful, light and dark.
+- **Mosaics**, before beside after, in the scratch folder:
+  - the focus ring, Accent and the new Halo, in the four looks;
+  - Azu in its moods and reactions (stills at a reaction's peak);
+  - the wall with its markers;
+  - the Editor's mascot previews.
+- **Timing changes** go in one table: file, what moves, old, new, token or DATA. Name the ones the developer is most likely to notice.
 - Look at every mosaic yourself before the report, and name any difference you did not expect.
 
-TESTS (real input, each with `MUTATE=1`, which must turn the check red), in a new test file (or two, if one would run over 4 minutes):
-- **[long]** `--ts-duration-long` is 1.1 s and the glint, the walk and the finger read it.
-- **[motion]** no duration or curve literal is left in the phone's half of the round's files. The ratchet's counts are lower, and every changed value equals its token. MUTATE puts one literal back.
-- **[focus]** a real Tab onto a phone button:
-  - the ring is the accent;
-  - after the Editor row is set to Halo, it is the halo;
-  - 3:1 on the grounds.
-  - MUTATE puts the old #6FA8FF back.
-- **[floating]**
-  - the beat card is the bubble with Floating: padding space-4, gap space-3, the overlay shadow, the ✦ eyebrow;
-  - no guide rule styles it.
-  - MUTATE restores the guide's rule.
-- **[darkpanels]**
-  - `D.guide.darkPanels` is gone;
-  - in dark mode, the guide's panel and teleprompter show Aurora and another panel shows None;
-  - changing 1.2's row changes the guide's pick only where it should;
-  - 7.2 shows the reference.
-  - MUTATE brings the guide's row back.
-- **[shadows]** present.css's phone shadows are tokens tagged `unity: sprite`, and every `@keyframes` has a `tween:` tag. MUTATE removes one tag.
-- **Editor clicks:** count the clicks to the two new or changed rows from a fresh tab; say each count.
+TESTS (real input, each with `MUTATE=1`, which must turn the check red), in a new test file:
+- **[halo]** a real Tab onto a phone button with the row on Halo:
+  - the ring is the full accent and measures 3:1 or more on the grounds, in the four looks;
+  - the halo is outside the ring.
+  - MUTATE brings back the ring at the cue's tint.
+- **[reactions]**
+  - one home for every reaction, in a DATA region;
+  - the 2D and GL Azu use the same names;
+  - no reaction keyframe outside it.
+  - MUTATE adds a copy in a second file.
+- **[zero]**
+  - the ratchet's four kinds are 0 in every file;
+  - a literal added outside a region fails the build, on a temp copy.
+  - MUTATE adds one.
+- **[publish]** `publish.py --stage` refuses when a check fails, on a temp copy. MUTATE skips a check.
 
 TEST PLAN:
 - **Check the power state before every timed run** (`(Get-CimInstance Win32_Battery).BatteryStatus`, 2 = mains). If it is on battery, stop the timing checks and say so.
@@ -148,51 +117,49 @@ TEST PLAN:
 - **Known reds, not yours unless you touch them:**
   - test9i (4), test9l (3), test9p (1), test9q (2);
   - test8h (s5states words, 12 against 11);
+  - test9x [promise] (pt, the card 4 px over the line, also red on `d567131`);
   - red since before P3.4a2: test9m (crashes at section 9), test9w ([today] poll, [pause] scroll), test9h ([room]).
 - **Shared ground**, so the round closes on:
   1. the self-test over every walk, with `bad=0`;
   2. `node run_tests.js --core`;
-  3. test10t, test11b, test11f, test11g, test11h and every other test file you edited that is not in the core set, rerun alone, one at a time.
+  3. test10t, test11b, test11h, test11i and every other test file you edited that is not in the core set, rerun alone, one at a time.
 
   A timing check that fails once is rerun alone before it is called red.
-- `python build.py --lower` after the work: every count goes down or stays the same.
 
 DOCS:
-- THEME_MAP: `--ts-duration-long`; the focus ring's token; the shadows' Unity path;
-- COMPONENT_MAP §4 and §5: the bubble's Floating option, the panel's per-use pick, b2 done;
-- STATE_MAP: `D.guide.darkPanels` gone, the new focus-ring state;
-- LANG_MOTION_MAP: the motion moves;
-- README: the new test file;
-- PROTOTYPE_STRUCTURE: any file's role that changes;
+- THEME_MAP: the ratchet at 0 and its rule, the Halo ring, the reactions' home;
+- README: the ratchet, `publish.py`'s checks, the new test file;
+- COMPONENT_MAP §5: P3.4b done;
+- PROTOTYPE_STRUCTURE: the mascot files' roles, the survey's files gone;
+- LANG_MOTION_MAP: the reactions;
 - DESIGN_REVIEW: the items this closes;
-- the merge plan's "P3.4b2 done" under item 26;
+- the merge plan's "P3.4b3 done" under item 26;
 - the plan tracker.
 
 OUT OF SCOPE:
-- P3.4b3: `mascot/azu2d.css`, `azu-gl.css`, `azu3d.css`, `models.css`, `tile-styles.css`, `phone/sheet.css`; the reactions' one DATA home; the literal kinds at `{}`; `publish.py` running the checks.
-- The survey files in `tools/` (they stay until b3).
-- Any approved value changing outside this list. If a token's value looks wrong, write it as a note for the next Global Styles review; do not change it.
+- `phone/sheet.css`'s `.mk` restructure (P4).
+- The Editor's own colours onto `--u-*` (optional; not this round).
+- Any approved value changing outside this list. If a token looks wrong, write it as a note for the next Global Styles review.
 - Unity.
 
 Stop when:
-- items 1-9 are done;
+- items 1-8 are done;
 - the tests and their mutations pass;
 - the self-test is `bad=0`;
 - CORE and the reruns are green;
 - the mosaics are made and looked at;
-- the ratchet and the lint are lowered;
+- the ratchet is at 0 for the four kinds and the lint is lowered;
 - the docs are updated.
 
 Final report:
 - STEP 1's plan (short) and the learning summaries;
-- the changed-values table, with the three timings most likely to be noticed;
+- the Halo's contrast results;
+- the reactions' home and the timing table;
 - the mosaics' paths, each with one line on what changed;
-- the focus ring's contrast results;
-- G31 and G36 as built, with the Editor nodes and click counts;
 - test counts and the pinned values that changed (old and new);
 - the ratchet's counts and the Unity lint's items, before and after;
 - anything open;
-- notes for P3.4b3 and for the next Global Styles review;
+- notes for the next Global Styles review;
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
