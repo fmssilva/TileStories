@@ -12,10 +12,11 @@ componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"Button
     help:"The corners of every button. Pill: half the height (Unity's --ts-pill-radius 24). Rounded: the theme's medium radius, which follows the wall's Roundness. Playful draws its own frame either way."}],
   props:[["kind","main / tonal / glass / outline / text / soft text"],["size","S 40 / M 48 / L 56"],["icon","an icon before the words"],["width","fit its words / full (F1)"],
     ["state","pressed / disabled / focus / done (F2: the tonal ground, an accent ✓, the done words)"],["surface","over-media: on a picture (F29), chosen by the host"]],
-  // p: {label, kind, size, icon, width, state, over, kit, act (the host's hook: data-act), attrs (the host's data hooks)}
+  // p: {label, kind, size, icon, width, state, over, kit, act (the host's hook: data-act), attrs (the host's data hooks), hook (its class names),
+  //    after (the host's live child inside it: a countdown bar)}
   html:function(p){var st=p.state||"",kind=st==="done"?"done":p.kind||"main";
-    return'<button type="button" class="'+compCls("button",[kind,p.size&&p.size!=="m"?p.size:"",p.width==="full"?"full":"",st&&st!=="done"?st:"",p.over?"over-media":""])+'"'+(st==="disabled"?" disabled":"")+(p.kit?' data-kit="button:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.attrs||"")+'>'+
-      (st==="done"?'<span class="ts-btn__mark">'+uiIcon("check")+'</span>':p.icon?uiIcon(p.icon):"")+'<span>'+esc(p.label)+'</span></button>'},
+    return'<button type="button" class="'+compCls("button",[kind,p.size&&p.size!=="m"?p.size:"",p.width==="full"?"full":"",st&&st!=="done"?st:"",p.over?"over-media":""],p)+'"'+(st==="disabled"?" disabled":"")+(p.kit?' data-kit="button:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.attrs||"")+'>'+
+      (st==="done"?'<span class="ts-btn__mark">'+uiIcon("check")+'</span>':p.icon?uiIcon(p.icon):"")+'<span>'+esc(p.label)+'</span>'+(p.after||"")+'</button>'},
   kit:function(){var b=function(p){return compHtml("button",p)},o=L(KIT_BTN.open);
     return kitRow("Main · one per view",kitState(b({label:o}),"Normal")+kitState(b({label:o,state:"pressed"}),"Pressed")+kitState(b({label:o,state:"disabled"}),"Disabled")+kitState(b({label:o,state:"focus"}),"Focused"))+
       kitRow("Tonal, glass, outline · the others",kitState(b({label:L(KIT_BTN.save),kind:"tonal",icon:"heart"}),"Tonal")+kitState(b({label:L(KIT_BTN.map),kind:"glass",icon:"map"}),"Glass")+kitState(b({label:L(KIT_BTN.map),kind:"outline"}),"Outline"))+
@@ -31,15 +32,17 @@ componentDef("iconButton",{name:"Icon button",family:"buttons",cls:"ts-ibtn",uni
   options:[{key:"shape",label:"Shape",values:["circle","rounded"],labels:["Circle","Rounded square"],def:"circle",help:"The disc of every icon button. Rounded square: the theme's medium radius."},
     {key:"surface",label:"Surface",values:["glass","solid"],labels:["Glass","Solid"],def:"glass",varies:["theme"],
      help:"Glass: the app glass over the camera (blurred, or a dense tint with Glass Solid). Solid: the action button's opaque ground. A look may pick its own (Playful: Solid)."}],
-  props:[["size","S 36 / M 44 / L 52, always in a 48 pt target"],["kind","plain / main (F4: the one Play in view, the accent)"],["state","pressed / selected (✓) / disabled / more (+N)"],
+  props:[["size","S 36 / M 44 / L 52, always in a 48 pt target"],["kind","glass (the disc) / plain (the glyph on its panel, no disc: a player's transport) / outline (a hairline ring) / main (F4: the one Play in view, the accent)"],["state","pressed / selected (✓) / disabled / more (+N)"],
     ["label","words under it"],["surface","over-media: on a picture (F3), chosen by the host"]],
-  // p: {icon, label (under it), aria, size, kind, state, more, over, kit, act (the host's hook: data-act), go (the router's: data-go), attrs (the host's data hooks)}
+  // p: {icon, label (under it), aria, size, kind, state, more (words in the disc: +2, Aa), over, kit, act (the host's hook: data-act), go (the router's: data-go),
+  //    attrs (the host's data hooks), hook (its class names), fill (the glyph filled: a transport mark)}
   html:function(p){var st=p.state||"";
-    return'<button type="button" class="'+compCls("iconButton",[p.size&&p.size!=="m"?p.size:"",p.kind==="main"?"main":"",st,p.over?"over-media":""])+'" aria-label="'+esc(p.aria||p.label||p.icon)+'"'+(st==="selected"?' aria-pressed="true"':"")+(st==="disabled"?" disabled":"")+(p.kit?' data-kit="iconButton:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.go?' data-go="'+p.go+'"':"")+(p.attrs||"")+'>'+
-      '<span class="ts-ibtn__disc">'+(p.more?'<b>'+esc(p.more)+'</b>':uiIcon(p.icon))+(st==="selected"?'<i class="ts-ibtn__mark">'+uiIcon("check")+'</i>':"")+'</span>'+(p.label?'<span class="ts-ibtn__label">'+esc(p.label)+'</span>':"")+'</button>'},
+    return'<button type="button" class="'+compCls("iconButton",[p.size&&p.size!=="m"?p.size:"",p.kind&&p.kind!=="glass"?p.kind:"",st,p.over?"over-media":""],p)+'" aria-label="'+esc(p.aria||p.label||p.icon)+'"'+(st==="selected"?' aria-pressed="true"':"")+(st==="disabled"?" disabled":"")+(p.kit?' data-kit="iconButton:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.go?' data-go="'+p.go+'"':"")+(p.attrs||"")+'>'+
+      '<span class="ts-ibtn__disc">'+(p.more?'<b>'+esc(p.more)+'</b>':uiIcon(p.icon,p.fill?"fill":""))+(st==="selected"?'<i class="ts-ibtn__mark">'+uiIcon("check")+'</i>':"")+'</span>'+(p.label?'<span class="ts-ibtn__label">'+esc(p.label)+'</span>':"")+'</button>'},
   kit:function(){var b=function(p){return compHtml("iconButton",p)};
     return kitRow("Actions · with their words",b({icon:"book",label:L(KIT_BTN.card)})+b({icon:"spark",label:L(KIT_BTN.here3d)})+b({icon:"tour",label:L(KIT_BTN.then)})+b({more:"+2",label:"+2"}))+
       kitRow("States",kitState(b({icon:"book"}),"Normal")+kitState(b({icon:"book",state:"pressed"}),"Pressed")+kitState(b({icon:"heart",state:ui.kit.fav?"selected":"",kit:"fav",aria:L(KIT_BTN.fav)}),"Selected: tap")+kitState(b({icon:"play",state:"disabled"}),"Disabled"))+
       kitRow("Sizes and the main kind (F4)",kitState(b({icon:"close",size:"s",aria:L(KIT_BTN.close)}),"S 36")+kitState(b({icon:"back",aria:L(KIT_BTN.back)}),"M 44")+kitState(b({icon:"sound",size:"l"}),"L 52")+kitState(b({icon:"play",size:"l",kind:"main",aria:L(KIT_BTN.play)}),"Main"))+
+      kitRow("Plain and outline: on a panel (a player's transport)",kitState(b({icon:"prev",kind:"plain",fill:true}),"Plain")+kitState(b({icon:"keyboard",kind:"outline"}),"Outline")+kitState(b({more:"Aa",kind:"plain"}),"Words"))+
       kitRow("Over a picture (F3)",'<div class="ts-kit__pic" style="background-image:url('+IMG.g2+')">'+b({icon:"close",size:"s",over:true,aria:L(KIT_BTN.close)})+b({icon:"more",size:"s",over:true})+'</div>')},
   act:function(arg){var a=firstAnswer("kit.iconButton",arg);if(a)return a;if(arg==="fav")ui.kit.fav=!ui.kit.fav;return["iconButton"]}});

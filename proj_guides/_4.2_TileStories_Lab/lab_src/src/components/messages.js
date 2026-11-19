@@ -16,11 +16,14 @@ function kitOf(n,m,w){return L(w||KIT_MSG.of).replace("{n}",fmtNum(n)).replace("
 componentDef("message",{name:"Toast and banner",family:"messages",cls:"ts-message",unity:"ToastView (new) on its own layer, over the sheet and under the dialogs",
   options:[{key:"cue",label:"Cue surface",values:["ink","glass"],labels:["Ink","Glass"],def:"ink",help:"A card cue told by a message (the Navigation Bar's tip, every cue that uses one): Ink, the inverse surface (dark in light mode, light in dark mode), so a cue stands out from a status message (call 25 G18). Glass: the toast's own light glass. Status toasts are always glass."},
     {key:"place",label:"Toasts appear",values:["bottom","top"],labels:["At the bottom","At the top"],def:"bottom",help:"Where a toast shows: at the bottom, above the bar (W), or at the top, for screens whose bottom the dock or a sheet holds (F17)."}],
-  props:[["form","toast (it confirms; it goes by itself) / banner (it guides; it stays)"],["icon","an icon before the words"],["actions","a banner's one or two text buttons (F16)"],["cue","a card cue's message: it takes the Cue surface (G18)"]],
-  // p: {form, icon, text, actions:[label], cue (a card cue: the Cue surface)}
+  props:[["form","toast (it confirms; it goes by itself) / banner (it guides; it stays)"],["icon","an icon before the words"],["actions","a banner's one or two text buttons (F16); a toast's offer (Continue, Undo), with a quieter line under it"],["cue","a card cue's message: it takes the Cue surface (G18)"]],
+  // p: {form, icon, text, sub (a smaller line under the words), actions:[label | {label, kind, attrs, hook}], quiet:[the same, a quieter line under
+  //    them], cue (a card cue: the Cue surface), stack (its offer a full row under the words), role (the host's: status / alertdialog), attrs, hook}
   html:function(p){var b=p.form==="banner";
-    return'<div class="'+compCls("message",[b?"banner":"toast",p.cue?"cue":""])+'" role="'+(b?"status":"alert")+'">'+(p.icon?'<span class="ts-message__icon">'+uiIcon(p.icon)+'</span>':"")+'<span class="ts-message__text">'+esc(p.text)+'</span>'+
-      (b&&p.actions?'<span class="ts-message__acts">'+p.actions.map(function(a){return compHtml("button",{label:a,kind:"text"})}).join("")+'</span>':"")+'</div>'},
+    var act=function(a){return compHtml("button",typeof a==="string"?{label:a,kind:"text"}:Object.assign({kind:"text"},a))};
+    return'<div class="'+compCls("message",[b?"banner":"toast",p.cue?"cue":"",p.actions&&!b?"acts":"",p.stack?"stack":""],p)+'" role="'+(p.role||(b?"status":"alert"))+'"'+(p.attrs||"")+'>'+(p.icon?'<span class="ts-message__icon">'+uiIcon(p.icon)+'</span>':"")+
+      '<span class="ts-message__text">'+esc(p.text)+(p.sub?'<small class="ts-message__sub">'+esc(p.sub)+'</small>':"")+'</span>'+
+      (p.actions?'<span class="ts-message__acts">'+p.actions.map(act).join("")+'</span>':"")+(p.quiet?'<span class="ts-message__quiet">'+p.quiet.map(act).join('<i class="ts-message__dot" aria-hidden="true"></i>')+'</span>':"")+'</div>'},
   kit:function(){return kitRow("A toast · tap",'<div class="ts-kit__screen">'+compHtml("button",{label:L(KIT_MSG.showT),kind:"tonal",kit:"toast"})+
       (ui.kit.toast?'<div class="ts-message__place ts-message__place--'+compOpt("message","place")+'">'+compHtml("message",{form:"toast",icon:"check",text:L(KIT_MSG.saved)})+'</div>':"")+'</div>',"col")+
     kitRow("A card cue (G18: the Cue surface)",compHtml("message",{form:"toast",cue:true,text:L(KIT_MSG.cueTip)}),"col")+
@@ -51,7 +54,7 @@ componentDef("progress",{name:"Progress",family:"messages",cls:"ts-progress",uni
     else if(f==="segments")h='<span class="ts-progress__segs">'+Array.apply(null,Array(p.m)).map(function(_,i){return'<i class="'+(i<p.n-1?"ts-progress__read":i===p.n-1?"ts-progress__on":"")+'"></i>'}).join("")+'</span>'+(words?cnt():"");
     else if(f==="ring")h='<span class="ts-progress__ring"><svg class="ts-progress__svg" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" pathLength="100"></circle><circle class="ts-progress__arc" cx="18" cy="18" r="15.5" pathLength="100" style="stroke-dasharray:'+Math.round(p.v*100)+' 100"></circle></svg>'+uiIcon(p.icon||"spark")+'</span>'+(words?cnt():"");
     else h=cnt();
-    return'<div class="'+compCls("progress",[f])+'" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round((p.v!=null?p.v:p.n/p.m)*100)+'">'+h+'</div>'},
+    return'<div class="'+compCls("progress",[f],p)+'" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round((p.v!=null?p.v:p.n/p.m)*100)+'">'+h+'</div>'},
   kit:function(){var P=function(p){return compHtml("progress",p)},c=ui.kit.count;
     return kitRow("Bar",'<div class="ts-progress__head"><b>'+esc(L(KIT_MSG.ready))+'</b><b>64%</b></div>'+P({form:"bar",v:0.64}),"col")+
       kitRow("Dots (F21) and segments (F22)",P({form:"dots",n:2,m:4})+P({form:"segments",n:3,m:5}),"col")+

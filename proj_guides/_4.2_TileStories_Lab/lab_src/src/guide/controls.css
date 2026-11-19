@@ -1,18 +1,5 @@
 /* The Stop's toast and its question: the dock's dark, the action in the dock's gold, 44 px targets. Unity: a VisualElement above the
    dock (or the Navigation Bar), shown for 5 s by schedule.Execute; no blur. */
-.gtoast,.gstopask{position:absolute;left:12px;right:12px;z-index:17;display:flex;align-items:center;gap:var(--ts-space-2);justify-content:space-between;background:var(--ts-app-glass);color:var(--ts-ink);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-chip-radius);padding:var(--ts-space-1) var(--ts-space-1) var(--ts-space-1) var(--ts-space-4);font:600 var(--ts-size-chip)/1.3 var(--ts-font-body);box-shadow:var(--ts-shadow-overlay);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));animation:gbin var(--ts-duration) ease/* unity: camera-glass (the app glass: the camera-blur shader, Glass Solid 0) */}
-.gtoast button,.gstopask button{appearance:none;border:0;min-height:44px;padding:0 var(--ts-space-4);border-radius:var(--ts-radius-m);background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer}
-.gstopask{flex-wrap:wrap;padding:var(--ts-space-3) var(--ts-space-2) var(--ts-space-2) var(--ts-space-4)}.gstopask b{font-weight:700}.gstopask div{display:flex;gap:var(--ts-space-2);margin-left:auto}
-.gstopask button[data-gstop=no]{background:var(--ts-tonal);color:var(--ts-ink)}
+/* P3.4a2: the toast and the question are the Message (components/messages.js); here only their place over the phone's foot */
+.gtoast,.gstopask{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);z-index:17}
 .ts-motion-reduced .gtoast,.ts-motion-reduced .gstopask{animation:none}
-/* round 17b: the Stop toast offers the one way back (the same words as the ✦ menu, the hero and the invitation): "Tour stopped" and Start
-   again (the outline, the quieter one) on the first row, Continue the tour (step N of M) the full width under them (the gold, the main one).
-   Unity: the toast's two rows, a flex-wrap row and a full-width Button */
-.gtoast.gtsv{flex-wrap:wrap;row-gap:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-2) var(--ts-space-2) var(--ts-space-4)}
-.gtoast.gtsv .gtcont{order:3;flex:1 1 100%;padding:0 var(--ts-space-3)}
-.gtoast.gtsv .gtagain{background:transparent;color:var(--ts-ink);border:var(--ts-line-width) solid var(--ts-line);padding:0 var(--ts-space-3)}
-/* round 17c (the developer): the gold Continue full width, under it one quiet line of two text buttons (Start again · What next?), each 44 px */
-.gtoast.gtsv .gtquiet{order:4;flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:var(--ts-chosen-border);margin:-4px 0 -2px}
-.gtoast.gtsv .gtquiet button{background:transparent;border:0;color:var(--ts-ink-2);font:600 var(--ts-size-caption)/1 var(--ts-font-body);padding:0 var(--ts-space-3);min-height:44px;min-width:44px;border-radius:var(--ts-radius-m);text-decoration:underline;text-decoration-color:var(--ts-line);text-underline-offset:4px}
-.gtoast.gtsv .gtquiet button:focus-visible{outline:var(--ts-space-1) solid var(--ts-accent);outline-offset:-2px}
-.gtoast.gtsv .gtquiet .gtdot{width:3px;height:3px;border-radius:50%;background:var(--ts-line);flex:none}

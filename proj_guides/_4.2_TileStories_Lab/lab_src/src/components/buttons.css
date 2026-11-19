@@ -14,8 +14,16 @@
 .ts-btn--text,.ts-btn--soft{min-width:0;padding:0 var(--ts-space-2);background:var(--ts-clear);color:var(--ts-accent-text)}
 .ts-btn--soft{color:var(--ts-ink-2)}
 .ts-btn--s{height:var(--ts-button-height-s);padding:0 var(--ts-space-4);font-size:var(--ts-size-caption)}
+/* P3.4a2 (the finish): the S button's 40 pt drawing sits in a 48 pt target, as the chip's 32 and the icon button's discs do (the guide's
+   toasts, the game row and the tour end's actions use it where they were 44 tall). Unity: the Button's own padding round its drawing */
+.ts-btn--s{position:relative}.ts-btn--s::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--ts-touch-target);translate:0 -50%}
 .ts-btn--l{height:var(--ts-button-height-l);padding:0 var(--ts-space-6);font-size:var(--ts-size-body-open)}
 .ts-btn--full{display:flex;width:100%}
+/* P3.4a2: a Button's words are never cut. A full-width Button cannot grow sideways, so where its words are longer than its row they wrap
+   to a second line and it grows down (its size's height the least). Unity: ButtonView's Label white-space normal, the height auto with
+   the size's min-height */
+.ts-btn--full{height:auto;min-height:var(--ts-touch-target);white-space:normal;text-align:center;line-height:1.2;padding-block:var(--ts-space-1)}
+.ts-btn--full.ts-btn--s{min-height:var(--ts-button-height-s)}.ts-btn--full.ts-btn--l{min-height:var(--ts-button-height-l)}
 .ts-btn:active,.ts-btn--pressed{scale:.97}
 .ts-btn:disabled,.ts-btn--disabled{opacity:.45;cursor:default;scale:1}
 .ts-btn--focus,.ts-btn:focus-visible{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-sheet-open),0 0 0 var(--ts-space-1) var(--ts-accent)}
@@ -65,3 +73,10 @@
 .ts-motion-reduced .ts-ibtn:active .ts-ibtn__disc{scale:1}
 /* Playful: the ink outline and the hard shadow come from the tokens (0 in Premium); a press sinks the disc */
 .ts-look-playful .ts-ibtn:active .ts-ibtn__disc,.ts-look-playful .ts-ibtn--pressed .ts-ibtn__disc{scale:1;translate:var(--ts-outline-width) var(--ts-outline-width);box-shadow:none}
+/* P3.4a2: plain, the glyph on its panel with no disc ground (a player's transport: the guide's dock); outline, a hairline ring and no ground;
+   main over a picture, the light disc and the dark glyph (the media chrome's one Play) */
+.ts-ibtn--plain .ts-ibtn__disc,.ts-ibtn--outline .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ts-ibtn--outline .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair)}
+.ts-ibtn--plain.ts-ibtn--over-media .ts-ibtn__disc,.ts-ibtn--outline.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-clear);color:var(--ts-on-scrim)}
+.ts-ibtn--main.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero);box-shadow:none}
+.ts-look-playful .ts-ibtn--plain .ts-ibtn__disc,.ts-look-playful .ts-ibtn--outline .ts-ibtn__disc{border-color:var(--ts-clear)}

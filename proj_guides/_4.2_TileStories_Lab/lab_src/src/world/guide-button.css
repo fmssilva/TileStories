@@ -33,10 +33,8 @@
 .azbub.byfab{border-radius:var(--ts-radius-m) var(--ts-radius-m) var(--ts-radius-m) var(--ts-radius-s);max-width:230px}
 /* the ✦'s menu: the app glass (a panel over the card or the camera follows the mode), 44 px items, their icons in the accent */
 .gbmenu{position:absolute;z-index:var(--ts-layer-cue);display:flex;flex-direction:column;gap:var(--ts-chosen-border);min-width:224px;max-width:300px;padding:var(--ts-space-1);border-radius:var(--ts-radius-l);background:var(--ts-app-glass);border:var(--ts-line-width) solid var(--ts-app-glass-edge);box-shadow:var(--ts-shadow-overlay);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));animation:gbin var(--ts-duration) ease/* unity: camera-glass (the app glass: the camera-blur shader, Glass Solid 0) */}
-.gbmenu button{appearance:none;border:0;display:flex;align-items:center;gap:var(--ts-space-3);min-height:44px;padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-m);background:transparent;color:var(--ts-ink);font:600 var(--ts-size-chip)/1.2 var(--ts-font-body);text-align:left;cursor:pointer}
-.gbmenu button:hover,.gbmenu button:focus-visible{background:var(--ts-surface-2)}
-.gbmenu svg{width:20px;height:20px;flex:none;stroke:var(--ts-accent-text)}
-.gbmenu small{display:block;font:500 var(--ts-size-eyebrow)/1.25 var(--ts-font-body);color:var(--ts-ink-2);margin-top:var(--ts-chosen-border)}
+/* P3.4a2: the entries are the List's rows (components/lists.js); the menu keeps its glass and its place by the ✦ */
+.gbmenu .ts-row{padding:0 var(--ts-space-3);border-radius:var(--ts-radius-m)}
 .ts-motion-reduced .gbtn-wrap *,.ts-motion-reduced .gbmenu{animation:none!important;transition:none!important}
 
 /* (guidance round 7) the band of the card's paper behind the ✦ and Azu on the card: the words scroll away under it, never under the ✦ (Unity: a
@@ -50,3 +48,5 @@
 .vmusic .vvol input{flex:1;accent-color:var(--ts-accent);height:var(--ts-touch-target)}
 .vcredits{margin-top:var(--ts-space-3)}
 .vcredits p{margin:0 0 var(--ts-space-1);font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink-2)}
+/* P3.4a2: the menu is the List (components/lists.css, loaded after this file): its place, its glass and its inset are the ✦'s */
+.gbmenu.ts-list{position:absolute;padding:var(--ts-space-1);background:var(--ts-app-glass);box-shadow:var(--ts-shadow-overlay)}

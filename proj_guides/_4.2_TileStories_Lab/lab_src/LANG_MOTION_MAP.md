@@ -159,6 +159,7 @@ the dock's light shapes, whose rule lost to their own selector); Calm stops ever
 | The teleprompter's lines rising, in and out | `guide/teleprompter.js:34-46` | transition | no rise, a fade | **fade** | -- |
 | The dock's morphs (Compact ⇄ Mini, the ✦ into the dock), the bars | `guide/dock.js:82`, `:191-200` | transition | a 200 ms fade | **fade** | -- |
 | The focus: the spotlight, the zoom to a spot | `guide/focus.js:27`, `:66` | travel | a fade, no zoom travel | **fade** | -- |
+| The mascot's move to the told line, once the tour's scroll lands (it holds while the words scroll; a move begun just before a scroll stops where it is as the scroll starts; call 27) | `guide/dock.js` (`azuPlace`), `guide/focus.css` | travel | a cut: it is at its place at once | **cut** | `MascotService.PlaceBesideTold` on `TourScroller.Landed`, no tween under `ReduceMotionRule.Reduced` |
 | The visitor's hand (taps, drags, swipes), its trail | `guide/demo-hand.js:54`, `:62`, `:84` | hand | no hand: the action happens | **no hand** (the result shown; the caption says what was done) | -- |
 | The tour's end: its scroll and ring | `guide/tour-end.js:64`, `:186` | scroll to | instant, the ring at once | **instant** | -- |
 | Ask during a game: Show me | `guide/game-ask.js:213`, `:266` | scroll to | instant | **instant** | -- |

@@ -74,28 +74,41 @@ on("hlBoxes.add",function(out){if(!G.on||!dockOn()||!hlSaying(G.tpText))return;p
 /* ----- the parts every Look shares ----- */
 function dkAv(c){return'<span class="gd-av'+(c?" "+c:"")+'" aria-hidden="true">'+mascotStill()+'</span>'}
 function dkBars(n){if(!D.guide.pBars)return"";var h="";for(var i=0;i<n;i++)h+="<i></i>";return'<span class="gd-bars" aria-hidden="true">'+h+'</span>'}
-function dkPP(c){var p=G.paused;return'<button type="button" class="'+c+'" data-g="'+(p?"play":"pause")+'" aria-label="'+(p?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+uiIcon(p?"play":"pause","fill")+'</button>'}
-function dkStopB(c){return'<button type="button" class="'+c+'" data-g="stop" aria-label="'+TXH("guide_ctrl_stop")+'">'+uiIcon("stop","fill")+'</button>'}
-function dkStep(k,c){return'<button type="button" class="'+c+'" data-g="'+k+'" aria-label="'+TXH("guide_ctrl_"+k)+'">'+uiIcon(k,"fill")+'</button>'}
+/* P3.4a2: every control is a registry part (components/buttons.js, chips.js): the Icon button, plain on the panel (the transport), outline
+   (the keyboard), main (Play, Pause: the one accent fill); M 44 in its 48 pt target, Play L 52 (call 15 D3); the dock keeps only its
+   hooks (gd-*: its place in each Look's layout, the tests' handles) and data-g / data-dock, its behaviour. In the Teleprompter's capsule
+   (media chrome) the parts are over media. Unity: IconButtonView in the dock's UXML, the element names gd-* */
+function dkIB(hook,p){return compHtml("iconButton",Object.assign({kind:"plain",hook:hook,over:/\bgd-capsule-in\b/.test(hook)},p))}
+function dkPP(c,size){var p=G.paused;return dkIB(c,{icon:p?"play":"pause",fill:true,kind:"main",size:size||"m",aria:p?TXT("guide_ctrl_play"):TXT("guide_ctrl_pause"),attrs:' data-g="'+(p?"play":"pause")+'"'})}
+function dkStopB(c){return dkIB(c,{icon:"stop",fill:true,aria:TXT("guide_ctrl_stop"),attrs:' data-g="stop"'})}
+function dkStep(k,c){return dkIB(c,{icon:k,fill:true,aria:TXT("guide_ctrl_"+k),attrs:' data-g="'+k+'"'})}
 /* a speed as the visitor reads it, in the language's own form (1.5 or 1,5: services/language.js's fmtNum) */
 function spd(v){return fmtNum(+(+v).toFixed(2))}
 /* the speed chip: shown when the panel has it and the speeds offer a choice (AudioSpeedRule.OffersChoice: Off has only normal speed) */
-function dkSpeed(){if(D.guide.pSpeed===false||voiceSpeeds().length<2)return"";var v=guideSpeed();return'<button type="button" class="gd-speed" data-g="speed" aria-label="'+esc(fmt(TXT("dock_speed"),spd(v)))+'">'+spd(v)+'×</button>'}
+function dkSpeed(over){if(D.guide.pSpeed===false||voiceSpeeds().length<2)return"";var v=guideSpeed();return compHtml("chip",{kind:"suggestion",value:spd(v)+"×",over:over,hook:"gd-speed",attrs:' data-g="speed" aria-label="'+esc(fmt(TXT("dock_speed"),spd(v)))+'"'})}
 /* round 21: back 10 s and forward 10 s beside Play (guide/controls.js's seekBy, on the tour's timeline) */
-function dkSkip(k,c){return'<button type="button" class="gd-skip '+(c||"")+'" data-g="'+k+'" aria-label="'+TXH(k==="back10"?"dock_back10":"dock_fwd10")+'">'+uiIcon(k)+'</button>'}
-function dkCtl(c){return'<div class="gd-ctl'+(c?" "+c:"")+'">'+dkSpeed()+dkStep("prev","gd-pn")+dkSkip("back10")+dkPP("gd-play")+dkSkip("fwd10")+dkStep("next","gd-pn")+dkStopB("gd-stopb")+'</div>'}
-function dkKb(){return'<button type="button" class="gd-kb" data-dock="type" aria-label="'+TXH("dock_type")+'">'+uiIcon("keyboard")+'</button>'}
+function dkSkip(k,c){return dkIB("gd-skip"+(c?" "+c:""),{icon:k,aria:TXT(k==="back10"?"dock_back10":"dock_fwd10"),attrs:' data-g="'+k+'"'})}
+/* c "gd-capsule": the Teleprompter's capsule, media chrome (its parts over media) */
+function dkCtl(c){var o=c==="gd-capsule"?" gd-capsule-in":"";return'<div class="gd-ctl'+(c?" "+c:"")+'">'+dkSpeed(!!o)+dkStep("prev","gd-pn"+o)+dkSkip("back10",o.trim())+dkPP("gd-play"+o,"l")+dkSkip("fwd10",o.trim())+dkStep("next","gd-pn"+o)+dkStopB("gd-stopb"+o)+'</div>'}
+function dkKb(){return dkIB("gd-kb",{icon:"keyboard",kind:"outline",aria:TXT("dock_type"),attrs:' data-dock="type"'})}
 /* Controls at Mini: Pause + Stop, Pause only, or Tap on the line (no buttons; the keyboard to ask by typing) */
-function dkMiniCtl(){var mc=D.guide.miniCtl;if(mc==="line")return dkKb();return'<div class="gd-mini">'+dkSkip("back10","gd-mc gd-mback")+dkPP("gd-mc gd-mpp")+(mc==="pausestop"?dkStopB("gd-mc gd-mstop"):"")+'</div>'}
-function dkOpenB(c){return'<button type="button" class="gd-grab '+(c||"gd-openb")+'" data-dock="cycle" aria-label="'+TXH("dock_open")+'">'+(c?dkAv():uiIcon("up"))+'</button>'}
-function dkHide(){return'<button type="button" class="gd-hide" data-dock="hide" aria-label="'+TXH("dock_hide")+'">'+uiIcon("down")+'</button>'}
+function dkMiniCtl(){var mc=D.guide.miniCtl,o=dkLook()==="prompter"?" gd-capsule-in":"";if(mc==="line")return dkKb();return'<div class="gd-mini">'+dkSkip("back10","gd-mc gd-mback"+o)+dkPP("gd-mc gd-mpp"+o)+(mc==="pausestop"?dkStopB("gd-mc gd-mstop"+o):"")+'</div>'}
+/* the open button: the up chevron (an icon button); the Player's is the mascot's face (its art is the button: the dock's own) */
+function dkOpenB(c,cap){return c?'<button type="button" class="gd-grab '+c+'" data-dock="cycle" aria-label="'+TXH("dock_open")+'">'+dkAv()+'</button>':dkIB("gd-grab gd-openb"+(cap?" gd-capsule-in":""),{icon:"up",aria:TXT("dock_open"),attrs:' data-dock="cycle"'})}
+/* the hide tab on the Mini's top edge: its tab of surface is the dock's (::before), the chevron an icon button */
+function dkHide(){return dkIB("gd-hide",{icon:"down",aria:TXT("dock_hide"),attrs:' data-dock="hide"'})}
 function dkHandle(h){return'<button type="button" class="gd-grab gd-handle" data-dock="cycle" aria-label="'+TXH(h==="full"?"dock_collapse":"dock_expand")+'"><i></i></button>'}
-function dkSmall(){return'<button type="button" class="gd-small" data-dock="mini" aria-label="'+TXH("dock_small")+'">'+uiIcon("down")+'</button>'}
-function dkAa(){return dkWordsOff()?"":'<button type="button" class="gd-aa" data-g="cc" aria-pressed="'+!!guideSetting("captions")+'" aria-label="'+TXH("dock_words")+'">Aa</button>'}
+function dkSmall(){return dkIB("gd-small",{icon:"down",aria:TXT("dock_small"),attrs:' data-dock="mini"'})}
+/* Aa: the words on or off (the button's own words, struck through when off) */
+function dkAa(){return dkWordsOff()?"":dkIB("gd-aa",{more:"Aa",aria:TXT("dock_words"),attrs:' data-g="cc" aria-pressed="'+!!guideSetting("captions")+'"'})}
 function dkWordsOff(){return D.guide.pWords==="off"}
-function dkAll(h,icon){var f=h==="full";return'<button type="button" class="gd-all'+(icon?" ic":"")+'" data-dock="readall" aria-pressed="'+f+'" aria-label="'+TXH(f?"dock_readless":"dock_readall")+'">'+(icon?uiIcon(icon):TXH(f?"dock_readless":"dock_readall"))+'</button>'}
-function dkChips(kb){var c=D.guide.chips?D.tour.guideAsks.map(function(q,i){return'<button type="button" data-chip="'+i+'">'+esc(L(q))+'</button>'}).join(""):"";return c||kb?'<div class="gd-chips">'+(kb?dkKb():"")+c+'</div>':""}
-function dkForm(){return'<form class="gd-form"><input data-visitor id="gq" class="gin" type="text" autocomplete="off" placeholder="'+TXH("dock_ask_ph")+'" aria-label="'+TXH("dock_type")+'"><button type="submit" class="gd-send" aria-label="'+TXH("dock_send")+'">'+uiIcon("send")+'</button></form>'}
+/* Read all: an icon button (Paper glass, Ink glass) or a text button (Player, Teleprompter) */
+function dkAll(h,icon){var f=h==="full",at=' data-dock="readall" aria-pressed="'+f+'"',w=TXT(f?"dock_readless":"dock_readall");
+  return icon?dkIB("gd-all ic",{icon:icon,aria:w,attrs:at}):compHtml("button",{label:w,kind:"text",hook:"gd-all",attrs:at})}
+/* the questions ready to tap: suggestion chips in a chip row that scrolls (its edge fade the row's option) */
+function dkChips(kb){var c=D.guide.chips?D.tour.guideAsks.map(function(q,i){return compHtml("chip",{kind:"suggestion",label:L(q),attrs:' data-chip="'+i+'"'})}):[];
+  return c.length||kb?compHtml("chipRow",{layout:"scroll",hook:"gd-chips",chips:(kb?[dkKb()]:[]).concat(c)}):""}
+function dkForm(){return'<form class="gd-form"><input data-visitor id="gq" class="gin" type="text" autocomplete="off" placeholder="'+TXH("dock_ask_ph")+'" aria-label="'+TXH("dock_type")+'"><button type="submit" class="'+compCls("iconButton",["main"],{hook:"gd-send"})+'" aria-label="'+TXH("dock_send")+'"><span class="ts-ibtn__disc">'+uiIcon("send")+'</span></button></form>'}
 function dkTalk(ts,label){return'<button type="button" class="gd-talk s-'+ts+'" data-talk="1" aria-label="'+TXH("dock_ask")+'"><i class="ring"></i><i class="ring r2"></i>'+(label?uiIcon("wave")+'<span>'+TXH("dock_voice")+'</span>':uiIcon("mic"))+'</button>'}
 function dkHint(ts){return'<div class="gd-hint'+(/listening|thinking|interrupted|notheard/.test(ts)?" on":"")+'" aria-live="polite">'+TXH(TALKW[ts])+'</div>'}
 function dkStatus(ts){return G.paused?TXH("dock_paused"):ts!=="idle"&&ts!=="speaking"?TXH(TALKW[ts]):TXH("dock_telling")}
@@ -106,26 +119,31 @@ function dkThread(){var now=-1;G.thread.forEach(function(m,i){if(m.who==="azu"&&
 /* the words area of Open: the teleprompter (Peek), the whole text (Full); Words Off: none (the words still light up in the block) */
 function dkWords(h,v){if(h==="full")return dkThread();if(dkWordsOff())return"";return dkWordsOn()?tpHtml(G.tpText||"",v):'<div class="gd-tp gd-tpoff" data-v="'+v+'"><p class="tp-now">&nbsp;</p></div>'}
 /* ----- the four Looks, drawn as the Architect's layouts (scratchpad gp/project: Main = Paper glass, InkGlass, Player, Prompter) ----- */
+/* the Mini's progress line: the Progress bar (its track and fill the component's; the dock places it on its edge) */
+function dkMProg(c){var T=dkTimes(),f=T.tot?dkElapsed(T)/T.tot:0;return compHtml("progress",{form:"bar",v:f,hook:"gd-mprog"+(c?" "+c:"")})}
 function dockMini(L){var n=D.tour.guideSteps.length,st=D.tour.guideSteps[G.i],lab=fmt(TXT("dock_stop_of"),G.i+1,n),ctl=dkMiniCtl(),line=dkWordsOn()?tpHtml(G.tpText||"","mini"):"";
-  if(L==="paper")return'<div class="gd-mrow gd-main">'+dkAv()+'<div class="gd-line" data-dock="playpause"><small class="gd-stop">'+esc(mascotName())+' · '+esc(lab)+dkBars(7)+'</small>'+(line||'<span class="gd-mt">'+esc(stepTitle(st))+'</span>')+'</div>'+ctl+dkOpenB()+'</div><span class="gd-mprog" aria-hidden="true"><b></b></span>'+dkQStar("m-paper")+dkHide();
-  if(L==="player")return'<span class="gd-mprog top" aria-hidden="true"><b></b></span>'+dkQStar("m-player")+'<div class="gd-mrow gd-main">'+dkOpenB("gd-avb")+'<div class="gd-line" data-dock="playpause"><b class="gd-mt">'+esc(stepTitle(st))+'</b><small class="gd-stop">'+esc(mascotName())+' · '+esc(lab)+' · '+dkTimeHtml("el")+'</small></div>'+ctl+dkStep("next","gd-mnext")+'</div>'+dkHide();
-  if(L==="prompter")return(line?'<div class="gd-pline">'+line+'</div>':"")+'<div class="gd-mrow gd-main gd-capsule"><span class="gd-line" data-dock="playpause"><small class="gd-stop vh">'+esc(lab+" · "+stepTitle(st))+'</small>'+dkBars(7)+'</span>'+ctl+dkOpenB()+dkQStar("m-cap")+'</div>'+dkHide();
+  if(L==="paper")return'<div class="gd-mrow gd-main">'+dkAv()+'<div class="gd-line" data-dock="playpause"><small class="gd-stop">'+esc(mascotName())+' · '+esc(lab)+dkBars(7)+'</small>'+(line||'<span class="gd-mt">'+esc(stepTitle(st))+'</span>')+'</div>'+ctl+dkOpenB()+'</div>'+dkMProg("")+dkQStar("m-paper")+dkHide();
+  if(L==="player")return dkMProg("top")+dkQStar("m-player")+'<div class="gd-mrow gd-main">'+dkOpenB("gd-avb")+'<div class="gd-line" data-dock="playpause"><b class="gd-mt">'+esc(stepTitle(st))+'</b><small class="gd-stop">'+esc(mascotName())+' · '+esc(lab)+' · '+dkTimeHtml("el")+'</small></div>'+ctl+dkStep("next","gd-mnext")+'</div>'+dkHide();
+  if(L==="prompter")return(line?'<div class="gd-pline">'+line+'</div>':"")+'<div class="gd-mrow gd-main gd-capsule"><span class="gd-line" data-dock="playpause"><small class="gd-stop vh">'+esc(lab+" · "+stepTitle(st))+'</small>'+dkBars(7)+'</span>'+ctl+dkOpenB(null,true)+dkQStar("m-cap")+'</div>'+dkHide();
   /* Ink glass: Azu inside its progress ring, the voice's bars, Pause, open */
   return'<div class="gd-mrow gd-main"><span class="gd-ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23" class="tr"/><circle cx="26" cy="26" r="23" class="pg"/></svg>'+dkAv()+dkQStar("m-ring")+'</span><span class="gd-line" data-dock="playpause"><small class="gd-stop vh">'+esc(lab+" · "+stepTitle(st))+'</small>'+dkBars(7)+'</span>'+ctl+dkOpenB()+'</div>'+dkHide()}
+/* the eyebrow ("Azu · Stop 3 of 10"): where it wraps (a large text size, a wide face), it breaks after "Azu ·", never inside "Stop 3 of
+   10" (its spaces non-breaking: a lone "10" on the second line read as a stray number). Unity: the Label's text with U+00A0 in the stop */
+function dkEye(lab,up){var a=mascotName(),b=lab;if(up){a=a.toUpperCase();b=b.toUpperCase()}return'<small class="gd-eye">'+esc(a)+' · '+esc(b).replace(/ /g,"&nbsp;")+'</small>'}
 function dockOpen(L,h,ts){var n=D.tour.guideSteps.length,st=D.tour.guideSteps[G.i],lab=fmt(TXT("dock_stop_of"),G.i+1,n),nm=stepTitle(st),stop='<span class="gd-stop">'+esc(lab)+(nm?" · "+esc(nm):"")+'</span>',typing=h==="peek"&&G.typing;
   if(L==="paper")return dkHandle(h)+'<div class="gd-head">'+dkAv()+'<div class="gd-who"><b>'+esc(mascotName())+dkBars(9)+'</b><small class="gd-status">'+dkStatus(ts)+'</small></div><span class="gd-sp"></span>'+dkAa()+dkAll(h,"lines")+dkSmall()+'</div>'+
     dkWords(h,"paper")+'<div class="gd-where"><div class="gd-lab">'+stop+dkTimeHtml("both")+'</div>'+dkSeek("segs")+'</div>'+dkCtl()+
     '<div class="gd-askrow"><span class="gd-askf">'+uiIcon("keyboard")+dkForm()+'</span>'+dkTalk(ts)+'</div>'+dkChips(false)+dkHint(ts);
-  if(L==="player")return dkHandle(h)+dkSmall()+'<div class="gd-card"><div class="gd-cardw"><small class="gd-eye">'+esc(mascotName().toUpperCase())+' · '+esc(lab.toUpperCase())+'</small>'+dkWords(h,"player")+'</div><div class="gd-side">'+dkAll(h)+dkAa()+'</div></div>'+
+  if(L==="player")return dkHandle(h)+dkSmall()+'<div class="gd-card"><div class="gd-cardw">'+dkEye(lab,true)+dkWords(h,"player")+'</div><div class="gd-side">'+dkAll(h)+dkAa()+'</div></div>'+
     '<div class="gd-where">'+dkSeek("line")+'<div class="gd-lab3">'+dkTimeHtml("el")+stop+dkTimeHtml("rem")+'</div></div>'+dkCtl()+dkChips(false)+
     '<div class="gd-askbar">'+dkForm()+dkTalk(ts,true)+'</div>'+dkHint(ts);
-  if(L==="prompter")return dkHandle(h)+'<div class="gd-head">'+dkAv()+'<small class="gd-eye">'+esc(mascotName().toUpperCase())+' · '+esc(lab.toUpperCase())+'</small><span class="gd-sp"></span>'+dkAll(h)+dkAa()+dkSmall()+'</div>'+dkWords(h,"prompter")+
+  if(L==="prompter")return dkHandle(h)+'<div class="gd-head">'+dkAv()+dkEye(lab,true)+'<span class="gd-sp"></span>'+dkAll(h)+dkAa()+dkSmall()+'</div>'+dkWords(h,"prompter")+
     '<div class="gd-where gd-hrow">'+dkTimeHtml("el")+dkSeek("hair")+dkTimeHtml("tot")+'</div><div class="gd-lab gd-lab1">'+stop+'</div>'+(typing||h==="full"?'<div class="gd-askrow">'+dkForm()+'</div>'+dkChips(false):dkChips(true))+
     '<div class="gd-botrow">'+dkCtl("gd-capsule")+dkTalk(ts)+'</div>'+dkHint(ts);
   /* Ink glass */
   /* round 21 (21.1, the developer: "too big, with too big elements"): a head row (the mascot, its name and the stop, Aa, Read all, small),
      the words full width at 18 px, the controls in one row */
-  return dkHandle(h)+'<div class="gd-head">'+dkAv()+'<small class="gd-eye">'+esc(mascotName())+' · '+esc(lab)+'</small><span class="gd-sp"></span>'+dkAa()+dkAll(h,"all")+dkSmall()+'</div>'+'<div class="gd-wrow">'+dkWords(h,"ink")+'</div>'+
+  return dkHandle(h)+'<div class="gd-head">'+dkAv()+dkEye(lab,false)+'<span class="gd-sp"></span>'+dkAa()+dkAll(h,"all")+dkSmall()+'</div>'+'<div class="gd-wrow">'+dkWords(h,"ink")+'</div>'+
     '<div class="gd-where gd-hrow">'+dkTimeHtml("el")+dkSeek("dots")+dkTimeHtml("tot")+'</div>'+dkCtl()+dkChips(false)+'<div class="gd-askrow">'+dkForm()+dkTalk(ts)+'</div>'+dkHint(ts)}
 function dockHtml(h){var L=dkLook(),ts=talkState();return h==="mini"?dockMini(L):dockOpen(L,h,ts)}
 /* ----- the progress, the time and the ring follow the voice (4 times a second); a drag on the bar holds them (guide/controls.js) ----- */
@@ -133,7 +151,7 @@ function dkTick(){var d=ph.querySelector(".gdock");if(!d||!G.on)return;var T=dkT
   if(!G.seekDrag){var sk=d.querySelector(".gd-seek");if(sk){sk.querySelectorAll("[data-gseg]").forEach(function(s){var j=+s.dataset.gseg;s.className=j<G.i?"done":j===G.i?"now":"";var b=s.firstChild;if(b)b.style.width=(j<G.i?100:j===G.i?sh*100:0).toFixed(1)+"%"});
       sk.setAttribute("aria-valuenow",Math.round(el));sk.setAttribute("aria-valuetext",mmss(el)+" / "+mmss(T.tot)+" · "+fmt(TXT("dock_stop_of"),G.i+1,D.tour.guideSteps.length));dkKnob(sk,G.i,sh)}
     d.querySelectorAll(".gd-time").forEach(function(t){var k=t.dataset.t;t.textContent=k==="both"?mmss(el)+" / "+mmss(T.tot):k==="el"?mmss(el):k==="rem"?"-"+mmss(T.tot-el):mmss(T.tot)})}
-  d.querySelectorAll(".gd-mprog b").forEach(function(b){b.style.width=(f*100).toFixed(1)+"%"});var pg=d.querySelector(".gd-ring .pg");if(pg)pg.style.strokeDasharray=(2*Math.PI*23*f).toFixed(1)+" 200"}
+  d.querySelectorAll(".gd-mprog .ts-progress__fill").forEach(function(b){b.style.width=(f*100).toFixed(1)+"%"});var pg=d.querySelector(".gd-ring .pg");if(pg)pg.style.strokeDasharray=(2*Math.PI*23*f).toFixed(1)+" 200"}
 /* the knob on a stop's segment, at the share given */
 function dkKnob(sk,j,sh){var s=sk.querySelector('[data-gseg="'+j+'"]'),k=sk.querySelector(".sk-knob");if(!s||!k)return;var a=sk.getBoundingClientRect(),r=s.getBoundingClientRect(),q=a.width/(sk.offsetWidth||1);if(!a.width)return;k.style.left=((r.left-a.left+sh*r.width)/q).toFixed(1)+"px"}
 setInterval(dkTick,250);
@@ -171,7 +189,8 @@ on("renderGuide.after",function(text){var old=ph.querySelector(".gdock"),oldR=ol
 function phRect(el){var pr=ph.getBoundingClientRect(),q=pr.height/(ph.offsetHeight||1),r=el.getBoundingClientRect();return{l:(r.left-pr.left)/q,t:(r.top-pr.top)/q,w:r.width/q,h:r.height/q}}
 /* where the ✦ is (or would be): the tour's ✦ at Compact, the card's, else its corner */
 function dkStarAt(){var b=ph.querySelector(".gbtn-wrap .gbtn");if(b&&b.getClientRects().length)return phRect(b);return{l:D.guide.gbSide==="right"?ph.offsetWidth-68:12,t:ph.offsetHeight-78,w:56,h:56}}
-var MORPH_MS=320;
+/* the morph's length: the slow duration (Reduce Motion: its own, the motion service's) */
+function dkMorphMs(){return themeMs("--ts-duration-slow")}
 function dkHold(d){d.classList.add("gd-in");if(G.morph.end-performance.now()>200){d.classList.add("gd-in0");setTimeout(function(){d.classList.remove("gd-in0")},Math.max(0,G.morph.end-performance.now()-200))}setTimeout(function(){d.classList.remove("gd-in","gd-in0")},Math.max(0,G.morph.end-performance.now())+30)}
 /* a morph's end: the panel on the screen now shows its own surface (a redraw during the morph made a new one) */
 function dkMorphEnd(my){if(G.morph===my)G.morph=null;var c=ph.querySelector(".gdock");if(c)c.classList.remove("gd-in","gd-in0")}
@@ -179,15 +198,15 @@ function dkMorph(from,d,L){var old=ph.querySelector(".gd-morph");if(old)old.remo
   var mo=motionOf("transition");if(mo!=="play"){var ms=motionMs("fade");if(ms&&d&&d.animate)d.animate([{opacity:0},{opacity:1}],{duration:ms,easing:motionEase("out-cubic")});if(!d&&ms)dkStarIn(ms);return}
   var s=document.createElement("div");s.className="gd-morph lk-"+L+(d?" grow":" shrink");s.setAttribute("aria-hidden","true");s.innerHTML='<span class="gd-mstar">'+uiIcon("sparkles","fill")+'</span>';
   var tok=function(n){return getComputedStyle(ph).getPropertyValue(n).trim()},btn=tok("--ts-action-button");
-  var cs=d&&getComputedStyle(d),surf=d?(L==="prompter"?getComputedStyle(ph).getPropertyValue("--ts-sheet-open"):cs.backgroundColor):null,rad=d?(L==="prompter"?"28px":cs.borderRadius):null,star=function(r){return{left:r.l+"px",top:r.t+"px",width:r.w+"px",height:r.h+"px",borderRadius:Math.min(r.w,r.h)/2+"px"}};
-  var go=function(a,b,ab,bb,ar,br){Object.assign(s.style,a,{background:ab,borderRadius:ar||a.borderRadius});ph.appendChild(s);s.style.transitionDuration=MORPH_MS+"ms";void s.offsetWidth;s.classList.add("go");Object.assign(s.style,b,{background:bb,borderRadius:br||b.borderRadius})};
-  var end=performance.now()+MORPH_MS,my=G.morph={end:end};
+  var cs=d&&getComputedStyle(d),surf=d?(L==="prompter"?getComputedStyle(ph).getPropertyValue("--ts-sheet-open"):cs.backgroundColor):null,rad=d?(L==="prompter"?themeVar("--ts-radius-xl"):cs.borderRadius):null,star=function(r){return{left:r.l+"px",top:r.t+"px",width:r.w+"px",height:r.h+"px",borderRadius:Math.min(r.w,r.h)/2+"px"}};
+  var go=function(a,b,ab,bb,ar,br){Object.assign(s.style,a,{background:ab,borderRadius:ar||a.borderRadius});ph.appendChild(s);s.style.transitionDuration=dkMorphMs()+"ms";void s.offsetWidth;s.classList.add("go");Object.assign(s.style,b,{background:bb,borderRadius:br||b.borderRadius})};
+  var end=performance.now()+dkMorphMs(),my=G.morph={end:end};
   if(d){d.classList.add("gd-in","gd-in0");setTimeout(function(){d.classList.remove("gd-in0")},from.w>80?60:120);var A=star(from),B={left:to.l+"px",top:to.t+"px",width:to.w+"px",height:to.h+"px"};if(from.w>80){A.borderRadius=rad}
-    go(A,B,from.w>80?surf:btn,surf,null,rad);setTimeout(function(){dkMorphEnd(my);s.remove()},MORPH_MS+20);return}
+    go(A,B,from.w>80?surf:btn,surf,null,rad);setTimeout(function(){dkMorphEnd(my);s.remove()},dkMorphMs()+20);return}
   /* closing: into the ✦ (once it is drawn: the tour's at Compact, the card's after the tour) */
-  Object.assign(s.style,{left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:"28px",background:tok("--ts-panel")});ph.appendChild(s);
-  requestAnimationFrame(function(){var tgt=dkStarAt();go({left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:"28px"},star(tgt),tok("--ts-panel"),btn);s.classList.add("into");
-    var w=ph.querySelector(".gbtn-wrap");if(w)w.classList.add("gd-arriving");setTimeout(function(){s.remove();var w2=ph.querySelector(".gbtn-wrap.gd-arriving");if(w2)w2.classList.remove("gd-arriving");dkMorphEnd(my)},MORPH_MS+20)})}
+  Object.assign(s.style,{left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:themeVar("--ts-radius-xl"),background:tok("--ts-panel")});ph.appendChild(s);
+  requestAnimationFrame(function(){var tgt=dkStarAt();go({left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:themeVar("--ts-radius-xl")},star(tgt),tok("--ts-panel"),btn);s.classList.add("into");
+    var w=ph.querySelector(".gbtn-wrap");if(w)w.classList.add("gd-arriving");setTimeout(function(){s.remove();var w2=ph.querySelector(".gbtn-wrap.gd-arriving");if(w2)w2.classList.remove("gd-arriving");dkMorphEnd(my)},dkMorphMs()+20)})}
 function dkStarIn(ms){var w=ph.querySelector(".gbtn-wrap");if(w&&w.animate)w.animate([{opacity:0},{opacity:1}],{duration:ms,easing:motionEase("out-cubic")})}
 /* the dock's markup reaches the phone's signature: its Look, its height at the start and its Open, its controls at Mini, its parts */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.(dockStart|miniCtl|chips|panel|look|pWords|pBars|pSpeed)/))return h;var keep=ui.dockH;ui.dockH=D.guide.dockStart;var x="#dock:"+D.guide.panel+"|"+ui.dockH+"|"+(ui.dockH==="compact"?"":dockHtml(ui.dockH))+"|"+dockHtml("peek");ui.dockH=keep;return h+x});
@@ -278,7 +297,7 @@ ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-gaskadd],[data-gaskdel],[data-docktry]");if(!t)return;e.stopPropagation();
   if(t.dataset.docktry){if(G.on)stopTour();D.guide.panel="dock";startTour();return}
   if(t.dataset.gaskadd)D.tour.guideAsks.push(T("",""));else D.tour.guideAsks.splice(+t.dataset.gaskdel,1);renderEditor()},true);
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(panel|dockStart|bubbles|talk|earcons|chips|swipeCompact|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(panel|dockStart|bubbles|talk|earcons|chips|swipeCompact|azuWait|"));
 
 /* Azu's place: never under the dock or the bubble; with the bubble on the welcome (the hero), it sits beside the bubble, just above the dock */
 function pointAt(tg){var m=ph.querySelector(".mascot");if(!m)return;if(G.moment)tg=null;var a=m.querySelector(".marm"),st=D.tour.guideSteps[G.i],b=ph.querySelector(".gbubble");
@@ -295,9 +314,48 @@ function pointAt(tg){var m=ph.querySelector(".mascot");if(!m)return;if(G.moment)
    covers a word: a smooth scroll lands a pixel or two from where Azu was placed, the words moved under it, and Azu stood there 1-5 px into
    a line. stay: only step off a word, from where it stands (paused: the visitor's own scroll). Unity: the same placement on the
    ScrollView's scroll end (and each frame of a scroll tween) */
-function azuPlace(m,ty,el,stay){var fb=freeHeight(),pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,lo=(fb.bottom-pr.top)/q-72,cur=parseFloat(m.style.top)||0,
-    y=stay?cur:Math.max(70,Math.min(lo,ty-27)),over=azuOver(m,cur,wordBoxes(el)).length;if(stay&&!over)return cur;
-  y=besideWords(m,y,70,lo,el);if(Math.abs(cur-y)>2||over)m.style.top=y+"px";return y}
+/* P3.4a2 (call 27): Where the mascot waits while the words scroll (D.guide.azuWait; Guide › 7.1 › Manner). The place is worked out every
+   frame, but while the tour scrolls (its glide, the step's own placing, or the scroll still moving since the last frame) the mascot holds
+   where it is: it moves once the scroll lands, or when the told line changes at rest; it never glides over the words being scrolled.
+   Beside the words (A, the default): level with the told line, beside it. By the ✦ (B): when no height beside the told words is free of
+   them, it parks above the ✦ in the foot band (the dock's right end where the dock stands for the ✦). Under Reduce Motion the move is a
+   cut (guide/focus.css). Unity: MascotService.PlaceBesideTold, called on the card ScrollView's scroll end (TourScroller.Landed) and on
+   the voice's line change (GuideVoiceService.LineChanged), never per frame of a scroll */
+D.guide.azuWait="beside";
+/* still scrolling: the tour's glide or its placing runs, the scroll moved since the last frame, or it has been still for less than the base
+   duration (the tour's own second placing starts a moment after its glide lands: one landing, not two) */
+function azuScrolling(){var st=scr.scrollTop,was=G.azSt,now=performance.now();G.azSt=st;
+  if(!!(typeof TS!=="undefined"&&TS.tw)||now<(G.autoScrollTill||0)||(was!=null&&Math.abs(st-was)>.5)){G.azStill=now;return true}return now-(G.azStill||0)<themeMs("--ts-duration")}
+/* a move begun just before the scroll (the told line changed as the visitor tapped Next) stops where it is when the scroll starts: the
+   mascot never glides while the words scroll (its 0.6 s travel would run on into the scroll). Unity: MascotService kills its top tween
+   on TourScroller.Started */
+on("tourScroll.start",function(){var m=ph.querySelector(".mascot");if(!m||!G.on)return;var t=m.offsetTop;if(Math.abs(t-(parseFloat(m.style.top)||0))<.5)return;
+  m.style.transition="none";m.style.top=t+"px";void m.offsetWidth;m.style.transition=""});
+/* B's place: in the foot band, standing behind the ✦ (its column over the ✦'s, its feet a space-2 down behind the ✦'s row, which is drawn
+   over them: clear of the told words' eyebrow above); where the dock stands
+   for the ✦, above the dock's right end. None when neither shows. Returns {y, right} in the phone's px. (The finish: it stood beside the
+   ✦, feet level, which in a tour is under the ✦ row's own Pause and its words: hidden there) */
+function azuPark(m){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,mr=m.getBoundingClientRect(),w=mr.width/q,h=mr.height/q,gap=parseFloat(themeVar("--ts-space-2")),
+    b=ph.querySelector(".gbtn-wrap .gbtn"),d=ph.querySelector(".gdock");
+  if(b&&b.getClientRects().length){var r=b.getBoundingClientRect(),row=b.closest(".gbtn-wrap")||b,rt=(row.getBoundingClientRect().top-pr.top)/q,cx=(r.left+r.width/2-pr.left)/q;
+    return{y:Math.round(rt+gap-h),right:Math.round(ph.offsetWidth-cx-w/2)}}
+  if(d&&d.getClientRects().length){var dr=d.getBoundingClientRect();return{y:Math.round((dr.top-pr.top)/q-h-gap),right:Math.round(ph.offsetWidth-(dr.right-pr.left)/q)}}
+  return null}
+function azuPlace(m,ty,el,stay){var fb=freeHeight(),pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,lo=(fb.bottom-pr.top)/q-72,cur=parseFloat(m.style.top)||0;
+  if(azuScrolling())return cur;
+  var y=stay?cur:Math.max(70,Math.min(lo,ty-27)),over=azuOver(m,cur,wordBoxes(el)).length;if(stay&&!over)return cur;
+  y=besideWords(m,y,70,lo,el);var park=D.guide.azuWait==="star"&&azuOver(m,y,wordBoxes(el)).length?azuPark(m):null;
+  /* the finish: no free height beside the told words and no park (A, or B with no ✦): it waits under the open panel (round 15's place: the
+     panel's top a space-5 above its head), never over a told word (a new tile no longer starts there, so the place is taken here) */
+  if(!park&&azuOver(m,y,wordBoxes(el)).length){var dk=ph.querySelector(".gdock");if(dk&&dk.getClientRects().length&&!dk.classList.contains("h-mini")){var dr=dk.getBoundingClientRect(),dy=(dr.top-pr.top)/q+parseFloat(themeVar("--ts-space-5"));if(dy+m.offsetHeight<=(dr.bottom-pr.top)/q)y=dy}}
+  if(park){y=park.y;m.style.right=park.right+"px"}else if(m.classList.contains("az-park"))m.style.right="";m.classList.toggle("az-park",!!park);
+  if(Math.abs(cur-y)>2||over)m.style.top=y+"px";return y}
+/* its row: on Guide › 7.1 The mascot › Manner; its demo the tour on a tall block (the ring on the mascot), so each value is seen */
+on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var r=rowEl(d,"s7mascot","Moods");
+  if(r)r.insertAdjacentHTML("afterend",row("Where the mascot waits while the words scroll",pseg("D.guide.azuWait",["beside","star"],["Beside the words","By the ✦"]),
+    "While the tour scrolls to the next part of the card, the mascot stays where it is and moves once the scroll lands (or when the told line changes), so it never glides over the words. Beside the words: it stands level with the told line, beside it. By the ✦: when there is no free room beside the told words, it waits by the ✦ at the foot of the screen."));
+  return d.innerHTML});
+rowDemos({"D.guide.azuWait":{tour:"g2",dock:"compact",ring:".mascot"}});
 /* not pointing (Azu points Off, a pause, Ask): placed by moveMascot as the step starts, before the block's scroll lands, Azu was never
    placed again. Now, playing, it follows the block as when it points (without the arm); paused, it only steps off a word scrolled under
    it. Never in a Moment, a beat of the tour or Find it on the wall (their own places), nor while it waits under the panel (round 15) */

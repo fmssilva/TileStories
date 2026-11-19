@@ -217,7 +217,8 @@ function gaShowBack(quiet){var A=G.ga,a=A.away;if(!a)return;A.away=null;ph.query
 
 /* ----- Off: the line on the game, never spoken over it (the game goes on); a voice the microphone paused goes on ----- */
 on("pauseTour.answer",function(){if(!D.guide.gaOn&&!G.explicitPause&&!G.ga.on&&G.on&&gaGame())return true});
-function gaNote(g,t){var host=gaHost(g);ph.querySelectorAll(".ga-note").forEach(function(x){x.remove()});if(!host)return;host.insertAdjacentHTML("beforeend",'<div class="ga-note" role="status">'+esc(t)+'</div>');var n=host.querySelector(":scope > .ga-note");
+/* P3.4a2: the note is the Message (a toast told as a cue: the Cue surface, Ink by default) */
+function gaNote(g,t){var host=gaHost(g);ph.querySelectorAll(".ga-note").forEach(function(x){x.remove()});if(!host)return;host.insertAdjacentHTML("beforeend",compHtml("message",{form:"toast",cue:true,text:t,role:"status",hook:"ga-note"}));var n=host.querySelector(":scope > .ga-note");
   clearTimeout(G.ga.noteT);G.ga.noteT=setTimeout(function(){if(n&&n.isConnected)n.remove()},3200);if(typeof gdLog==="function")gdLog("event","Ask during a game: “"+t+"”")}
 
 /* ----- the tour's controls during the pause: Play goes back; Stop ends the game and Ask as Stop does; Next and Previous end the pause ----- */
@@ -232,10 +233,11 @@ function gaDraw(){var A=G.ga,d=ph.querySelector(".gdock");
   if(d){d.classList.toggle("ga-on",A.on&&!A.left);var row=d.querySelector(".ga-row");if(row)row.remove()}
   ph.querySelectorAll(".ga-showback").forEach(function(x){if(!A.away)x.remove()});ph.classList.toggle("ga-pausing",A.on);
   if(!A.on){if(A.idle&&d&&G.askOpen&&(ui.dockH==="full"||ui.dockH==="peek")&&(A.where||A.choice)){var a0=d.querySelector(".gd-where,.gd-ctl,.gd-askrow,.gd-askbar,.gd-botrow");if(a0)a0.insertAdjacentHTML("beforebegin",gaRowHtml())}return}var g=A.g,host=gaHost(g);gaApply(g);
-  if(host){host.classList.add("ga-paused");if(!host.querySelector(":scope > .ga-chip"))host.insertAdjacentHTML("beforeend",'<button type="button" class="ga-chip" data-ga="back" aria-label="'+TXH("ga_paused")+' · '+TXH("ga_back")+'">'+uiIcon("pause","fill")+'<span>'+TXH("ga_paused")+'</span></button>')}
+  if(host){host.classList.add("ga-paused");if(!host.querySelector(":scope > .ga-chip"))host.insertAdjacentHTML("beforeend",compHtml("chip",{kind:"suggestion",icon:"pause",label:TXT("ga_paused"),hook:"ga-chip",attrs:' data-ga="back" aria-label="'+TXH("ga_paused")+' · '+TXH("ga_back")+'"'}))}
   if(A.away){if(!ph.querySelector(".ga-showback")){ph.insertAdjacentHTML("beforeend",'<button type="button" class="ga-showback" data-ga="back">'+TXH("ga_back")+'</button>')}var sb=ph.querySelector(".ga-showback"),dk=ph.querySelector(".gdock");if(sb)sb.style.bottom=(dk&&dk.getClientRects().length?Math.round(ph.offsetHeight-phRect(dk).t+12):24)+"px";return}
   if(d&&!A.left&&(ui.dockH==="full"||ui.dockH==="peek")){var at=d.querySelector(".gd-where,.gd-ctl,.gd-askrow,.gd-askbar,.gd-botrow");if(at)at.insertAdjacentHTML("beforebegin",gaRowHtml());else d.insertAdjacentHTML("beforeend",gaRowHtml());gaDockPlace(d)}}
-function gaRowHtml(){var A=G.ga,b=function(k,w,pri,bar){return'<button type="button" class="ga-btn'+(pri?" pri":"")+'" data-ga="'+k+'">'+esc(w)+bar+'</button>'},bar="";
+/* P3.4a2: the row's Buttons (components/buttons.js, S): the main one the accent, the other tonal; Back carries its countdown bar */
+function gaRowHtml(){var A=G.ga,b=function(k,w,pri,bar){return compHtml("button",{label:w,kind:pri?"main":"tonal",size:"s",hook:"ga-btn"+(pri?" pri":""),attrs:' data-ga="'+k+'"',after:bar})},bar="";
   if(A.backT&&A.backAt){var el=(performance.now()-A.backAt)/1000;bar='<i class="ga-bar" style="animation-duration:'+A.backS+'s;animation-delay:-'+el.toFixed(2)+'s"></i>'}
   if(A.choice)return'<div class="ga-row" role="group">'+b("tell",TXT("ga_tell"),false,"")+b("try",TXT("ga_try"),true,"")+'</div>';
   if(!A.on)return'<div class="ga-row" role="group">'+b("show",TXT("ga_showme"),true,"")+'</div>';

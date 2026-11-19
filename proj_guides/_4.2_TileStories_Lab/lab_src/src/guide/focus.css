@@ -24,3 +24,5 @@ img.gzimg{transform:none!important}
 .gtold.out{opacity:0;transition:opacity var(--ts-duration-slow) ease}
 .ts-motion-reduced .gtold.on,.ts-motion-calm .gtold.on{animation:none}
 @keyframes gtold{0%,100%{opacity:1}50%{opacity:.78}}
+/* call 27: under Reduce Motion the mascot's move to the told line (on the scroll's landing) is a cut, not a travel (LANG_MOTION_MAP: travel) */
+.ts-motion-reduced .mascot{transition:none}

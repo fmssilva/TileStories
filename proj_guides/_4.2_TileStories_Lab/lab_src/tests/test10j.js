@@ -107,12 +107,11 @@ const url = labUrl('#probe');
     }
     ok(`[xl] ${look}: the card at Full, scrolled through (${H} px): no text clipped`, n > 50 && [...new Set(cl)].length === 0, [...new Set(cl)].slice(0, 6));
     ok(`[xl] ${look}: ...no two texts overlapping`, [...new Set(ov)].length === 0, [...new Set(ov)].slice(0, 6));
-    /* the dock at Mini shows glyphs only: the one text box it had was the ±10 s glyph's SVG "10", drawn as lines since merge P3.4a
-       (uiIcon). The open dock at XL clips its eyebrow (also before P3.4a): P3.4b's dock geometry */
-    await R('goScreen("card",{stop:"half"});renderAll(false);startTour();""'); await W(1500);
+    /* the open dock (Peek): its eyebrow, its words, its times and its chips are real text boxes (merge P3.4a2: the eyebrow wraps at XL) */
+    await R('goScreen("card",{stop:"half"});renderAll(false);startTour();ui.dockH="peek";renderGuide();""'); await W(1500);
     const dk = { clip: [], over: [], n: 0 };
     for (const sel of ['.gdock', '.gbubble', '.gcap']) { const m = await R('var r=ph.querySelector("' + sel + '");r?' + measure + '(r):"{\\"clip\\":[],\\"over\\":[],\\"n\\":0}"'); const j = JSON.parse(m); dk.clip.push(...j.clip); dk.over.push(...j.over); dk.n += j.n }
-    ok(`[xl] ${look}: the dock in a tour (its panel, the bubble, the captions): no text clipped, none overlapping (${dk.n} text boxes)`, dk.clip.length === 0 && dk.over.length === 0, dk);
+    ok(`[xl] ${look}: the open dock in a tour (its panel, the bubble, the captions): no text clipped, none overlapping (${dk.n} text boxes, at least 5)`, dk.n >= 5 && dk.clip.length === 0 && dk.over.length === 0, dk);
     await R('if(G.on)stopTour();""');
   }
   ok('no page error', errs.length === 0, errs.slice(0, 3));

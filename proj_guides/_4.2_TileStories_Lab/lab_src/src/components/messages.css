@@ -64,3 +64,15 @@
 .ts-progress__ring circle{fill:none;stroke:var(--ts-hair);stroke-width:var(--ts-segment-height)}
 .ts-progress__ring circle.ts-progress__arc{stroke:var(--ts-accent);stroke-linecap:round;transition:stroke-dasharray var(--ts-duration) var(--ts-ease)}
 .ts-motion-reduced .ts-progress__fill,.ts-motion-reduced .ts-progress__dots i,.ts-motion-reduced .ts-progress__arc{transition:none}
+/* P3.4a2: a toast with an offer (the guide's Stop: Continue, then a quieter line, Start again · What next?) and a smaller line under its words */
+.ts-message--acts{flex-wrap:wrap;justify-content:center;column-gap:var(--ts-space-2);row-gap:0;padding:var(--ts-space-2) var(--ts-space-4)}
+.ts-message--acts .ts-message__text{flex:1 1 auto}
+.ts-message__text{display:flex;flex-direction:column;gap:var(--ts-space-1)}
+.ts-message__sub{font:400 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.ts-message__quiet{display:flex;align-items:center;justify-content:center;flex-basis:100%;gap:var(--ts-space-1)}
+.ts-message__quiet .ts-btn{color:var(--ts-ink-2);font-weight:600}
+.ts-message__dot{width:var(--ts-segment-height);height:var(--ts-segment-height);border-radius:var(--ts-radius-round);background:var(--ts-ink-3);flex:none}
+/* stack: the offer the full row under the words (the guide's Stop: Continue the tour), the large radius of a two-row toast */
+.ts-message--stack{flex-wrap:wrap;border-radius:var(--ts-radius-l)}
+.ts-message--stack .ts-message__acts{flex:1 1 100%}
+.ts-message--stack .ts-message__acts .ts-btn{flex:1}

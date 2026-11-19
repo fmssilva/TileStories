@@ -13,18 +13,17 @@
 .te-hd{flex:1 1 auto;min-width:0;font:700 var(--ts-size-body)/1.2 var(--ts-font-body);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .te-star{display:inline-flex;align-items:center;gap:var(--ts-space-1);flex:none;padding:var(--ts-space-1) var(--ts-space-2) var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-highlight);color:var(--ts-ink);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body)}
 .te-star svg{width:13px;height:13px;fill:var(--ts-accent);stroke:none}
-.te-chev{flex:none;width:44px;height:44px;border:0;border-radius:var(--ts-radius-l);background:transparent;color:var(--ts-ink-2);display:inline-flex;align-items:center;justify-content:center}
-.te-chev svg,.te-po>svg,.te-x svg{width:22px;height:22px}
+.te-chev{flex:none}
+.te-po>svg{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
 /* the rows that scroll sideways (the chips, the cards): inside the panel, never the page */
 .te-sc{display:flex;gap:var(--ts-space-2);overflow-x:auto;overflow-y:hidden;padding:0 var(--ts-space-4);scrollbar-width:none;scroll-padding:0 16px;scroll-snap-type:x proximity}
 .te-sc::-webkit-scrollbar{display:none}
 .te-qs{margin-top:var(--ts-space-1)}
-.te-q{flex:none;height:44px;padding:0 var(--ts-space-4);border-radius:var(--ts-radius-l);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);font:600 var(--ts-size-caption)/1 var(--ts-font-body);white-space:nowrap;scroll-snap-align:start}
+.te-q{flex:none;scroll-snap-align:start}
 .te-ask{display:flex;gap:var(--ts-space-2);margin:var(--ts-space-2) 0 0;padding:0 var(--ts-space-4)}
 .te-field{flex:1 1 auto;min-width:0;height:44px;box-sizing:border-box;padding:0 var(--ts-space-4);border-radius:var(--ts-radius-l);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);font:500 var(--ts-size-chip)/1 var(--ts-font-body)}
 .te-field::placeholder{color:var(--ts-ink-2);opacity:1}
-.te-mic{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ts-accent);color:var(--ts-on-accent);display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--ts-shadow-raised)}
-.te-mic svg{width:21px;height:21px}
+.te-mic{flex:none}
 .te-near{margin-top:var(--ts-space-2)}
 .te-card{flex:none;display:flex;align-items:center;gap:var(--ts-space-2);width:178px;height:60px;box-sizing:border-box;padding:var(--ts-space-2) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2);border-radius:var(--ts-chip-radius);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-sheet-open);color:var(--ts-ink);text-align:left;scroll-snap-align:start;box-shadow:var(--ts-shadow-floating)}
 .ts-app.ts-mode-dark .te-card{background:var(--ts-surface-2);box-shadow:none}
@@ -34,9 +33,7 @@
 .te-ct small{font:500 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .te-acts{display:flex;align-items:center;justify-content:center;gap:0;margin-top:var(--ts-space-1);padding:0 var(--ts-space-2);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .te-acts::-webkit-scrollbar{display:none}
-.te-acts button{flex:none;min-width:44px;height:44px;padding:0 var(--ts-space-3);border:0;border-radius:var(--ts-radius-l);background:transparent;color:var(--ts-ink-2);font:600 var(--ts-size-caption)/1 var(--ts-font-body)}
-.te-acts .te-fin{color:var(--ts-ink);font-weight:700}
-.te-acts .te-cont{background:var(--ts-accent);color:var(--ts-on-accent);font-weight:700;padding:0 var(--ts-space-3)}
+.te-acts .ts-btn{flex:none}
 .te-acts.te-pz{justify-content:flex-start;gap:var(--ts-space-1);padding:0 var(--ts-space-4)}.te-acts.te-pz button:not(.te-cont){color:var(--ts-ink)}
 .te-head .te-hx{margin-left:-6px}
 .te-acts .te-dot{width:3px;height:3px;border-radius:50%;background:var(--ts-ink-2);opacity:.55;flex:none;margin:0 var(--ts-line-width)}
@@ -57,8 +54,7 @@
 .te-face>svg{width:24px;height:24px}
 /* Azu's own art (the guide button's Azu), cropped to its head. Unity: the same sprite in a round mask, its uvRect on the head */
 .te-head-crop{position:absolute;left:50%;top:1px;width:60px;height:69px;margin-left:-30px}.te-head-crop svg,.te-head-crop img{width:100%;height:100%;display:block;object-fit:contain}
-.te-x{width:44px;height:44px;border:0;border-radius:var(--ts-radius-l);background:transparent;color:var(--ts-ink-2);display:inline-flex;align-items:center;justify-content:center;border-left:var(--ts-line-width) solid var(--ts-hair);border-radius:0 var(--ts-radius-l) var(--ts-radius-l) 0}
-.te-x svg{width:18px;height:18px}
+.te-x{border-left:var(--ts-line-width) solid var(--ts-hair)}
 /* a nearby point's invitation, above its card at Half: Azu and its words; a tap starts the tour */
 .teinv{position:absolute;left:12px;right:12px;z-index:var(--ts-layer-cue);display:flex;align-items:flex-end;gap:var(--ts-space-1);pointer-events:none;animation:teFade var(--ts-duration-slow) ease both}
 .teinv .te-iaz{flex:none;width:50px;height:56px;filter:drop-shadow(0 4px 8px var(--ts-glass-shadow))}.teinv .te-iaz svg,.teinv .te-iaz img{width:100%;height:100%;display:block}
@@ -81,3 +77,10 @@
 /* round 21 (21.7): the mascot inside the panel's top corner (its header makes room), the bubble above the panel, its tail down to the head */
 .tepanel.te-azin .te-head{padding-left:var(--ts-space-6)}
 .tebub.te-azdown{left:16px}.tebub.te-azdown .te-tail{left:22px;bottom:-5px;box-shadow:1px 1px 0 var(--ts-hair);border-radius:0 0 var(--ts-radius-s) 0}
+/* P3.4a2: the panel is the Panel (components/surfaces.css, loaded after this file): its place and its top corners are the tour end's */
+.tepanel.ts-panel{position:absolute;border-radius:var(--ts-radius-l) var(--ts-radius-l) 0 0}
+/* P3.4a2 (the finish): the questions' and the actions' rows scroll sideways, so they clip what passes their box: the 32 pt chips' and
+   the 40 pt S buttons' 48 pt targets reach past it. Each row's box takes the targets' room (padding) and gives it back (margin) below; the
+   questions' row keeps its top room (8 pt: the head's chevron target is above it). Unity: the ScrollView's content padding */
+.te-sc{padding-block:var(--ts-space-2);margin-bottom:calc(var(--ts-space-2) * -1)}/* its top room is new: above it, the head's chevron has its own 48 pt target */
+.te-acts{margin-top:0;padding-block:var(--ts-space-1);margin-bottom:calc(var(--ts-space-1) * -1)}

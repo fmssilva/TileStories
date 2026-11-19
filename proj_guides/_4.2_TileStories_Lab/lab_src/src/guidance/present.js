@@ -317,8 +317,9 @@ on("settingsSlot.guide",function(h){var Pl=gdPrefs();
   return h+'<div class="vtips">'+settingsSeg(TXT("settings_tips"),"vtipsel","gdpref","tips",[["all",TXT("settings_tips_all")],["essentials",TXT("settings_tips_ess")],["off",TXT("settings_tips_off")]],Pl.tips)+
     (Pl.tips==="off"?'<p class="vnote">'+TXH("settings_tips_off_note")+'</p>':"")+settingsSwitch(TXT("settings_tips_stay"),"vstay","gdpref","stay",!!Pl.stay)+
     '<button type="button" class="vagain" data-gdagain="1">'+TXH("settings_tips_again")+'</button></div>'});
-function gdToast(text,undo,more){ph.querySelectorAll(".gdtoast").forEach(function(x){x.remove()});clearTimeout(G.gd.toastT);var d=document.createElement("div");d.className="gtoast gdtoast"+(more?" gdtoast-2":"");d.setAttribute("role","status");
-  d.innerHTML='<span>'+esc(text)+(more?'<small class="gdtoast-try">'+esc(more)+'</small>':"")+'</span>'+(undo?'<button type="button" data-gdundo="1">'+TXH("gd_undo")+'</button>':"");ph.appendChild(d);G.gd.toastT=setTimeout(function(){d.remove()},6000);return d}
+/* P3.4a2: the toast is the Message (components/messages.js, a toast: its words, a smaller line, Undo its text action) */
+function gdToast(text,undo,more){ph.querySelectorAll(".gdtoast").forEach(function(x){x.remove()});clearTimeout(G.gd.toastT);var w=document.createElement("div");
+  w.innerHTML=compHtml("message",{form:"toast",text:text,sub:more||"",role:"status",hook:"gtoast gdtoast"+(more?" gdtoast-2":""),actions:undo?[{label:TXT("gd_undo"),attrs:' data-gdundo="1"'}]:null});var d=w.firstChild;ph.appendChild(d);G.gd.toastT=setTimeout(function(){d.remove()},6000);return d}
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdpref],[data-gdagain],[data-gdundo]");if(!t)return;e.stopPropagation();
   if(t.dataset.gdpref){var q=t.dataset.gdpref.split("|"),Pl=gdPrefs();Pl[q[0]]=q[0]==="stay"?q[1]==="true":q[1];gdLog("event","the visitor set "+(q[0]==="stay"?"Tips stay until I tap them "+(Pl.stay?"On":"Off"):"Tips: "+q[1]));if(q[0]==="tips"&&q[1]!=="all"&&G.gd.cur&&!G.gd.cur.pull&&!(q[1]==="essentials"&&G.gd.cur.item.essential))gdStop("the visitor changed Tips");renderPhone(true);return}
   if(t.dataset.gdagain){gdTipsAgain();renderPhone(true);gdToast(TXT("gd_tips_again_done"),true);return}
@@ -504,13 +505,19 @@ function gdBeatFreeze(B,on){if(!B||!!B.frozen===!!on)return;var now=performance.
   ph.querySelectorAll(".gdbeat .bt-bar").forEach(function(x){x.style.animationPlayState=x.dataset.ps||"";delete x.dataset.ps});
   if(c&&!c.done){if(c.pend){c.pend=false;c.fin()}else if(c.cut){c.cut=false;gdBeatVoice(B,c,c.k||0)}}}
 /* the card: its eyebrow, its line, its body (chips, the quiz, the slider) and foot */
-function gdBeatHtml(B){var L=gdBeatLook();return'<div class="gdbeat bt-'+L+(B.kind?" bk-"+B.kind:"")+(motionOf("transition")!=="play"?"":" bt-in")+'" role="dialog" aria-label="'+esc(B.label||"")+'" aria-live="polite">'+
-  '<small class="bt-eye">'+esc(B.eye||mascotName().toUpperCase())+'</small><p class="bt-line">'+gdBeatWords(B.said||"")+'</p><div class="bt-body"></div><div class="bt-foot"></div></div>'}
+/* P3.4a2: the card is the Bubble (components/talk.js, solid, no tail): its signature (the Bubble's Signed option: ✦ and the name) is the
+   card's eyebrow (bt-eye); the beat keeps its Look's surface and its place over the dock */
+function gdBeatHtml(B){var L=gdBeatLook();return compHtml("bubble",{surface:"solid",tail:"none",hook:"gdbeat bt-"+L+(B.kind?" bk-"+B.kind:"")+(motionOf("transition")!=="play"?"":" bt-in"),
+  attrs:' role="dialog" aria-label="'+esc(B.label||"")+'" aria-live="polite"',who:B.eye||mascotName().toUpperCase(),signHook:"bt-eye",
+  html:'<p class="bt-line">'+gdBeatWords(B.said||"")+'</p><div class="bt-body"></div><div class="bt-foot"></div>'})}
 function gdBeatDraw(B){var o=ph.querySelector(".gdbeat");if(o)o.remove();ph.insertAdjacentHTML("beforeend",gdBeatHtml(B));ph.classList.add("gd-beating");gdBeatPlace()}
 function gdBeatBody(h,foot){var b=ph.querySelector(".gdbeat .bt-body"),f=ph.querySelector(".gdbeat .bt-foot");if(b)b.innerHTML=h||"";if(f)f.innerHTML=foot||"";gdBeatPlace()}
 function gdBeatEye(t){var e=ph.querySelector(".gdbeat .bt-eye");if(e)e.textContent=t}
 /* a chip; a timed one carries its bar (it empties over its seconds: the 4 s Not now, the 8 s Go on) */
-function gdBeatChip(act,word,cls,secs){return'<button type="button" class="bt-chip'+(cls?" "+cls:"")+'" data-gdbt="'+act+'">'+esc(word)+(secs?'<i class="bt-bar" style="animation-duration:'+secs+'s"></i>':"")+'</button>'}
+/* P3.4a2: the card's answers are Buttons (components/buttons.js; 48 pt pills): the main one the accent (pri), the others tonal, Skip the
+   soft text one; a timed one carries its bar (the host's live child) */
+function gdBtBtn(attrs,word,cls,bar){return compHtml("button",{label:word,kind:/\bpri\b/.test(cls)?"main":/\bbt-skip\b/.test(cls)?"soft":"tonal",hook:"bt-chip"+(cls?" "+cls:""),attrs:attrs,after:bar||""})}
+function gdBeatChip(act,word,cls,secs){return gdBtBtn(' data-gdbt="'+act+'"',word,cls,secs?'<i class="bt-bar" style="animation-duration:'+secs+'s"></i>':"")}
 /* a timed wait: then() after s seconds (cancelled by any answer: a new wait or the card's end) */
 function gdBeatWait(s,then){var B=G.gd.bt;if(!B)return;gdBT(B,"waitT",function(){if(G.gd.bt===B)then()},s*1000)}
 /* the card's end: the beat ends (gdStop: its memory, its how), then the tour's next step (the hold released) */
@@ -621,7 +628,7 @@ function gdQuizShow(){var B=G.gd.bt;if(!B||B.kind!=="finale")return;gdBTClr(B,"w
   if(st){if(st.view&&ui.view!==st.view){goScreen(st.view);renderPhone(false)}
     /* the block found once the screen is drawn (a view just changed redraws), scrolled into view and ringed */
     var tries=0;(function ring(){var e=stepEl(st);if(!e&&tries++<8){setTimeout(ring,60);return}if(!e)return;var y=e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-90;scr.scrollTo({top:Math.max(0,y),behavior:scrollBehavior()});e.classList.add("gdshowme");setTimeout(function(){e.classList.remove("gdshowme")},4200)})()}
-  gdLog("event","Show me: the block of "+B.qs[B.k]);ph.insertAdjacentHTML("beforeend",'<button type="button" class="gdshowback bt-chip pri" data-gdbt="back">'+TXH("tour_back_quiz")+'</button>');
+  gdLog("event","Show me: the block of "+B.qs[B.k]);ph.insertAdjacentHTML("beforeend",gdBtBtn(' data-gdbt="back"',TXT("tour_back_quiz"),"gdshowback pri",""));
   gdBT(B,"stepT",function(){gdQuizBack()},4500)}
 function gdQuizBack(){var B=G.gd.bt;if(!B||!B.away)return;gdBTClr(B,"stepT");B.away=false;ph.querySelectorAll(".gdshowback").forEach(function(x){x.remove()});var c=ph.querySelector(".gdbeat");if(c)c.classList.remove("bt-away");gdBeatPlace();gdQuizNext()}
 function gdQuizSkip(){var B=G.gd.bt;if(!B||B.kind!=="finale")return;var Pl=G.gd.plan;if(Pl)Pl.quizDone=true;G.gd.owed=null;gdLog("event","Skip the quiz");gdBeatFinish("Skip the quiz","dismissed")}
@@ -662,7 +669,7 @@ function gdTailDraw(){var T=G.gd.tail,d=G.gd.ds,el=ph.querySelector(".gdstrip"),
   if(word)h+='<div class="tl-word" aria-label="'+esc(TXT("tour_word_card")+": "+d.word)+'"><span class="tl-ic" aria-hidden="true">'+GD_NOSAY+'</span><span class="tl-w"><small>'+esc(TXT("tour_word_card"))+'</small><b>'+esc(d.word)+'</b></span>'+
     (d.caught?'<span class="tl-pip'+(G.gd.pipNew?" tl-new":"")+'" role="status">'+esc(fmt(TXT("tour_word_caught"),d.caught))+'</span>':"")+'</div>';
   if(T&&T.msg)h+='<div class="tl-msg" role="status">'+esc(T.msg)+'</div>';
-  else if(T&&T.chips.length)h+='<div class="tl-chips">'+T.chips.map(function(c){var left=c[3]?Math.max(.1,c[3]-(now-T.at)/1000):0;return'<button type="button" class="bt-chip'+(c[2]?" "+c[2]:"")+'" data-gdtl="'+c[0]+'">'+esc(c[1])+(c[3]?'<i class="bt-bar" style="animation-duration:'+c[3]+'s;animation-delay:-'+(c[3]-left).toFixed(2)+'s"></i>':"")+'</button>'}).join("")+'</div>';
+  else if(T&&T.chips.length)h+='<div class="tl-chips">'+T.chips.map(function(c){var left=c[3]?Math.max(.1,c[3]-(now-T.at)/1000):0;return gdBtBtn(' data-gdtl="'+c[0]+'"',c[1],c[2]||"",c[3]?'<i class="bt-bar" style="animation-duration:'+c[3]+'s;animation-delay:-'+(c[3]-left).toFixed(2)+'s"></i>':"")}).join("")+'</div>';
   /* Heard it!: by the ✦ at Compact (its own place, beside it), else at the strip's end (Mascot Off at Mini) */
   var gb=ph.querySelector(".gbtn-wrap.intour"),byStar=gdHeardOn()&&ui.dockH==="compact"&&gb&&gb.getClientRects().length,hb=ph.querySelector(".gdheard");
   if(gdHeardOn()&&!byStar)h+='<button type="button" class="tl-heard" data-gdtl="heard">'+esc(TXT("tour_word_heard"))+'</button>';

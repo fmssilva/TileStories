@@ -78,9 +78,6 @@
   "outline": 1,
   "soft box-shadow untagged": 1
  },
- "src/guide/controls.css": {
-  "outline": 1
- },
  "src/guide/demo-hand.css": {
   "@keyframes untagged": 1,
   "filter drop-shadow/brightness/saturate": 1,
@@ -92,9 +89,9 @@
   "@keyframes untagged": 11,
   "clip-path": 1,
   "conic-gradient": 1,
-  "gradient untagged": 6,
+  "gradient untagged": 5,
   "inherit": 1,
-  "mask": 4,
+  "mask": 2,
   "outline": 2,
   "soft box-shadow untagged": 6,
   "transform: translate (use the translate property)": 7

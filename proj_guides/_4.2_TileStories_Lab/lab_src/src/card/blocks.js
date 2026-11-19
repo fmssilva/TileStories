@@ -139,7 +139,7 @@ var KPREV={
    if(lk==="chips")return '<div class="qchips">'+f.map(function(x){return'<span><small>'+esc(x[0])+'</small>'+esc(x[1])+'</span>'}).join("")+'</div>';
    if(lk==="big")return '<div class="qbig"><div><b>c. 1500</b><small>'+esc(f[f.length-2][0])+'</small></div><div><b>1755</b><small>'+esc(f[f.length-1][0])+'</small></div>'+(cat!=="no"?'<div class="wide"><small>'+esc(f[0][0])+'</small>'+esc(f[0][1])+'</div>':"")+'</div>';
    return '<div class="qf">'+f.map(function(x){return'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join("")+'</div>'},
- "Actions":function(){var lk=kopt("Actions","look"),a=[["pin",TXT("locate_label")],["book",L(T("Read the story","Ler a história"))],["chat",L(T("Share","Partilhar"))]];
+ "Actions":function(){var lk=kopt("Actions","look"),a=[["pin",TXT("locate_label")],["bookOpen",L(T("Read the story","Ler a história"))],["chat",L(T("Share","Partilhar"))]];
    if(lk==="circles")return '<div class="acirc">'+a.map(function(x){return'<button type="button"><i>'+sicon(x[0],20)+'</i><span>'+esc(x[1])+'</span></button>'}).join("")+'</div>';
    if(lk==="sticky")return '<div class="asticky"><button type="button">'+TXH("show_on_wall_button")+'</button><small>'+esc(L(T("Pinned at the card's foot (Card Controls › Sticky Action).","Fixo no fundo do cartão (Card Controls › Sticky Action).")))+'</small></div>';
    return '<div class="apills">'+a.map(function(x,i){return'<button type="button" class="'+(i===0?"focal":"")+'">'+sicon(x[0],16)+esc(x[1])+'</button>'}).join("")+'</div>'},

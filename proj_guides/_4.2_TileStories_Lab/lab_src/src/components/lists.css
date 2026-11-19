@@ -33,3 +33,6 @@
 .ts-motion-reduced .ts-tile:active{scale:1}
 .ts-look-playful .ts-tile{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-stitch-up)}
 .ts-look-playful .ts-tile:active{scale:1;border-image:var(--kb-stitch);translate:var(--ts-outline-width) var(--ts-outline-width)}
+/* P3.4a2: a row that acts on a tap (a menu's entry) is a button: the row's own look, the reset a button needs */
+.ts-row--button{appearance:none;width:100%;margin:0;border:0;background:var(--ts-clear);color:var(--ts-ink);text-align:start;cursor:pointer}
+.ts-row--button:active{background:var(--ts-surface-2)}

@@ -385,7 +385,13 @@ and `.gblock` are 13 at Text S), every space, border, radius and drop shadow a t
 motion token, the fonts `--ts-font-body` / `-display` (base.css's `--body` / `--display` no longer read here); the spotlight's scrim is the
 letterbox black at the author's Scrim. The scripts (`guide/focus.js`, `tour-scroll.js`, `dock.js`) read `themeVar` / `themeMs` / `motionEase`.
 Kept and why: the Editor's rows in those files (the automatic tour's table, the voice test's stars, Tell me more's step parts, Ask Azu's console
-and trace) in `LAB ONLY` regions; widths, heights and offsets of the dock's own geometry are still px (P3.4b, with the ratchet's refusal). The
+and trace) in `LAB ONLY` regions; the dock's controls are registry parts (P3.4a2: the Icon button's M 44 / L 52 discs in their 48 pt targets, the chip, the
+Progress bar), their insets and the hide tab, the small chevron and Ink's handle on the space tokens and the touch target; the words area's
+height and its line heights grow with the text size (`calc(N * --ts-text-step)`, unitless line heights); the Looks' own sizes (the avatar
+discs, the Player's card, the capsule's height, the four Looks' Open top paddings) stay the dock's px, the ratchet counting what is under 13.
+The controls row under the seek (P3.4a2, the finish) starts where the seek's 44 px hit area ends: its margin-top is composed, the seek's overhang (space-3 less a line width) less the Look's gap (Paper: space-1, 7 px; Ink: space-2, 3 px), so no control's target lies under the seek; and in Paper and Ink it reaches a space-2 into the panel's padding each side (seven 48 pt targets need 340 pt: Paper's row is 332, Ink's 336). The four Open top paddings are **composed clearances** of approved space tokens (Paper 28 = space-5 + space-1, Ink and Player 34 = space-6 +
+chosen-border, Ink's round-21 18 = space-4 + chosen-border, Teleprompter 64 = 2 x space-6): each is what its handle's 44 pt hit area needs
+above the head row, so they stay composed (no new metric; a Global Styles note). The
 guide's icons are `uiIcon()`'s (24 more glyphs, one row of the additions, awaiting Unity's `CardIcons.VectorGlyph`).
 
 ## 2 · Looks and modes

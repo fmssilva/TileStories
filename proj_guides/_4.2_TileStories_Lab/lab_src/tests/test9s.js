@@ -26,7 +26,7 @@ const CAP = process.env.CAP || '';
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   await R(require('./g15lib.js'));
   await R('window.__g0=JSON.stringify(D.guidance)');
-  if (process.env.MUTATE) { await R('var __m=document.createElement("style");__m.textContent="#ph .gdock .gd-chips [data-chip]{height:36px!important;min-height:0!important;max-height:36px!important}#ph .mascot{translate:-170px 24px!important}";document.head.appendChild(__m)'); console.log('MUTATION: the panel question chips 36 px tall; Azu drawn 170 px to the left, over the told block words'); }
+  if (process.env.MUTATE) { await R('var __m=document.createElement("style");__m.textContent="#ph .gdock .gd-chips [data-chip]{height:36px!important;min-height:0!important;max-height:36px!important}#ph .gdock .gd-chips [data-chip]::before{display:none!important}#ph .mascot{translate:-170px 24px!important}";document.head.appendChild(__m)'); console.log('MUTATION: the panel question chips 36 px tall; Azu drawn 170 px to the left, over the told block words'); }
 
   /* the state every surface starts from: a 390 px phone, the device voice muted (its words go on by time), the guidance quiet */
   const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=${o.H || 844};if(G.gd.pages)gdPagesEnd("test",false);if(G.on)stopTour();if(G.moment)azMomentEnd(false);ph.querySelectorAll(".azbub").forEach(function(x){x.remove()});gdBeatClose();gdStop("test");D.guidance=JSON.parse(window.__g0);
@@ -109,7 +109,8 @@ const CAP = process.env.CAP || '';
       if (process.env.QUICK && v.H === 712) continue;
       let ready = false; try { ready = await s.open(v); } catch (e) { ready = false; v.err = e.message; }
       await settle();
-      const a = await R('G15.audit()');
+      /* the phone at rest: an audit taken while the words rolled to their next line is taken again after the roll (g15lib's rolling) */
+      let a = await R('G15.audit()'); for (let k = 0; k < 4 && a.rolling; k++) { await W(450); a = await R('G15.audit()'); }
       const tag = `${s.nn}_${s.name}_${v.look}_${v.h}_${v.theme}${v.H === 712 ? '-712' : ''}`;
       if (CAP) { const r = await p.locator('#ph').boundingBox(); await p.screenshot({ path: path.join(CAP, tag + '.png'), clip: { x: r.x, y: r.y, width: r.width, height: r.height } }); }
       rows.push({ tag, v, ready, a });

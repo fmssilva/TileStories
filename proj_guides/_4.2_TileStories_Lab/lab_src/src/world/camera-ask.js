@@ -19,11 +19,15 @@ on("renderPhone.after",function(keep){var c=document.getElementById("camera");if
 function camLayer(){var o=ph.querySelector(".campins");if(o)o.remove();var b=ph.querySelector(".camask");if(b)b.remove();
   ph.classList.toggle("camopen",!!overlayOn("ask")&&ui.stop==="closed");if(D.wall.camCfg.on&&ui.view==="card"&&ui.stop==="closed"&&!G.on){var v=camView(),d=document.createElement("div");d.className="campins";if(!overlayOn("ask"))d.hidden=true;
   d.innerHTML=v.pois.map(function(p,i){var lit=G.cam.lit.indexOf(p.id)>=0,r=G.cam.route.indexOf(p.id);return'<button type="button" class="cpin'+(i===0?" central":"")+(lit?" lit":"")+(G.cam.lit.length&&!lit?" dim":"")+'" data-cpin="'+p.id+'" style="left:'+p.x.toFixed(0)+'px;top:'+p.y.toFixed(0)+'px"><i>'+(r>=0?r+1:"")+'</i><b>'+esc(p.name)+'</b></button>'}).join("");ph.appendChild(d);
-  var a=document.createElement("div");a.className="camask"+(overlayOn("ask")?" open":"");var cen=v.central;
+  /* P3.4a2: open, it is the Panel (glass, its parts laid out here: bare); its suggestions Chips in a chip row; Ask the Button, Close and Send
+     Icon buttons */
+  var op=overlayOn("ask"),cen=v.central,aw=document.createElement("div");
+  aw.innerHTML=op?compHtml("panel",{kind:"glass",bare:true,hook:"camask open"}):'<div class="camask"></div>';var a=aw.firstChild;
   a.innerHTML=(overlayOn("ask")?'<div class="ca-ans" aria-live="polite">'+(G.cam.busy?'<span class="ca-dots"><i></i><i></i><i></i></span>':esc(G.cam.answer||TXT("cam_hint")))+'</div>'+
-    (D.wall.camCfg.chips?'<div class="gd-chips ca-chips">'+["what","story","route","oldest","kids"].map(function(k){return'<button type="button" data-cchip="'+k+'">'+TXH("cam_chip_"+k)+'</button>'}).join("")+'</div>':"")+
-    '<form class="gd-form ca-form"><input data-visitor class="gin" id="caq" type="text" autocomplete="off" placeholder="'+TXH("dock_type")+'"><button type="submit" aria-label="'+TXH("dock_send")+'">&#10148;</button></form>':"")+
-    '<div class="ca-bar"><button type="button" class="ca-pill" data-camask="1">'+uiIcon("mic")+'<span>'+esc(cen?nameIn(TXT("cam_ask_about"),"{0}",cen.name):TXT("cam_ask"))+'</span></button>'+(overlayOn("ask")?'<button type="button" class="ca-x" data-camclose="1" aria-label="'+TXH("close")+'">&#10005;</button>':"")+'</div>';
+    (D.wall.camCfg.chips?compHtml("chipRow",{layout:"scroll",hook:"ca-chips",chips:["what","story","route","oldest","kids"].map(function(k){return compHtml("chip",{kind:"suggestion",label:TXT("cam_chip_"+k),attrs:' data-cchip="'+k+'"'})})}):"")+
+    '<form class="gd-form ca-form"><input data-visitor class="gin" id="caq" type="text" autocomplete="off" placeholder="'+TXH("dock_type")+'">'+compHtml("iconButton",{icon:"send",kind:"main",hook:"gd-send",aria:TXT("dock_send"),attrs:' type="submit"'}).replace('type="button" ','')+'</form>':"")+
+    '<div class="ca-bar">'+compHtml("button",{label:cen?nameIn(TXT("cam_ask_about"),"{0}",cen.name):TXT("cam_ask"),icon:"mic",kind:"main",size:"l",width:"full",hook:"ca-pill",attrs:' data-camask="1"'})+
+    (overlayOn("ask")?compHtml("iconButton",{icon:"close",hook:"ca-x",aria:TXT("close"),attrs:' data-camclose="1"'}):"")+'</div>';
   ph.appendChild(a)}emit("camLayer.after")}
 /* ----- the answers: the model gets the points in view (names, grid places, the middle one), the card, the audience; its tools light points and make routes ----- */
 function camContext(){var v=camView();return{in_view:v.pois.map(function(p){return{id:p.id,name:p.name,place:p.where,year:p.year,has_card:p.card}}),middle:v.central&&v.central.id,audience:audienceNow(),lens:P.lens||null,language:langLocale()}}

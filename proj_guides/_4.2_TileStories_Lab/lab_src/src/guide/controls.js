@@ -13,18 +13,23 @@ on("say.after",function(){if(!G.startWord)return;var k=G.startWord;G.startWord=0
 on("runStep.after",function(){var st=D.tour.guideSteps[G.i];if(st&&st.act==="end")G.resumeAt=null});
 /* ----- Stop: no question by default; the tour stops and a toast offers Continue the tour (step N of M) and Start again for 5 s (round 17b:
    the one offer's words). Ask first: the tour pauses and asks ----- */
-function stopUiHtml(kind){if(kind==="ask")return'<b>'+TXH("guide_stop_ask")+'</b><div><button type="button" data-gstop="yes">'+TXH("guide_stop_yes")+'</button><button type="button" data-gstop="no">'+TXH("guide_stop_no")+'</button></div>';
+/* P3.4a2: both are the Message (components/messages.js): the question a toast with its two answers (role alertdialog); the stopped toast its
+   words, Continue the main button the full row under them, then one quiet line (Start again · What next?) */
+function stopUiHtml(kind){if(kind==="ask")return compHtml("message",{form:"toast",text:TXT("guide_stop_ask"),role:"alertdialog",hook:"gstopask",attrs:' aria-label="'+TXH("guide_stop_ask")+'"',
+    actions:[{label:TXT("guide_stop_yes"),kind:"main",size:"s",attrs:' data-gstop="yes"'},{label:TXT("guide_stop_no"),kind:"tonal",size:"s",attrs:' data-gstop="no"'}]});
   var of=svOffer()||{n:G.i+1,of:Math.max(1,svTour().length)};
   /* round 17c (the developer): under the gold Continue, one quiet line: Start again and What next? (the tour's end panel, paused: guide/tour-end.js) */
-  return'<span>'+TXH("guide_stopped")+'</span><button type="button" class="gtcont" data-gstop="resume">'+esc(svLabel(of))+'</button><div class="gtquiet"><button type="button" class="gtagain" data-gstop="again">'+TXH("sv_again")+'</button>'+
-    (typeof teOpenPaused==="function"&&D.guide.teOn?'<i class="gtdot" aria-hidden="true"></i><button type="button" class="gtnext" data-gstop="next">'+TXH("te_title")+'</button>':"")+'</div>'}
+  return compHtml("message",{form:"toast",stack:true,text:TXT("guide_stopped"),role:"status",hook:"gtoast gtsv",attrs:' aria-label="'+TXH("guide_stopped")+'"',
+    actions:[{label:svLabel(of),kind:"main",size:"s",width:"full",hook:"gtcont",attrs:' data-gstop="resume"'}],
+    quiet:[{label:TXT("sv_again"),kind:"soft",size:"s",hook:"gtagain",attrs:' data-gstop="again"'}].concat(typeof teOpenPaused==="function"&&D.guide.teOn?[{label:TXT("te_title"),kind:"soft",size:"s",hook:"gtnext",attrs:' data-gstop="next"'}]:[])})}
 function hideStopUi(){clearTimeout(G.toastT);ph.querySelectorAll(".gtoast,.gstopask").forEach(function(x){x.remove()})}
 /* above whatever is at the foot of the phone: the dock, the guide's button, the Navigation Bar */
+/* the message's Place option (Toasts appear: at the bottom, at the top): at the top it sits under the card's top bar (F17) */
 function placeStopUi(d){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,top=ph.offsetHeight-12;
+  if(compOpt("message","place")==="top"){var sb=scr.getBoundingClientRect();d.style.bottom="auto";d.style.top=Math.round((sb.top-pr.top)/q)+"px";d.classList.add("gt-top");return}
   [ph.querySelector(".gdock"),ph.querySelector(".gbtn-wrap"),ph.querySelector(".gbubble"),document.getElementById("navbar")].forEach(function(e){if(!e||getComputedStyle(e).display==="none")return;var r=e.getBoundingClientRect();if(r.height&&r.top>pr.top+pr.height/2)top=Math.min(top,(r.top-pr.top)/q)});
   d.style.bottom=Math.round(ph.offsetHeight-top+10)+"px"}
-function stopUi(kind){hideStopUi();var d=document.createElement("div");d.className=kind==="ask"?"gstopask":"gtoast gtsv";d.setAttribute("role",kind==="ask"?"alertdialog":"status");d.setAttribute("aria-label",TXT(kind==="ask"?"guide_stop_ask":"guide_stopped"));
-  d.innerHTML=stopUiHtml(kind);ph.appendChild(d);placeStopUi(d);if(kind!=="ask")G.toastT=setTimeout(hideStopUi,5000);return d}
+function stopUi(kind){hideStopUi();var w=document.createElement("div");w.innerHTML=stopUiHtml(kind);var d=w.firstChild;ph.appendChild(d);placeStopUi(d);if(kind!=="ask")G.toastT=setTimeout(hideStopUi,5000);return d}
 on("stopTap.answer",function(){if(!G.on)return;if(D.guide.stopUndo==="ask"){G.explicitPause=true;pauseTour();G.explicitPause=false;stopUi("ask");return true}
   keepResume();stopTour();stopUi("toast");return true});
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gstop]");if(!t)return;e.stopPropagation();var k=t.dataset.gstop;

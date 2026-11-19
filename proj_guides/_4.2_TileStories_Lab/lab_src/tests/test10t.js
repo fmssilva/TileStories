@@ -86,6 +86,7 @@ ok(`[darks] no visitor file (${visitor.length}) keeps B's old dark grounds (I12:
 // ---------- [glass] ----------
 const glassRules = []; let fixed = [];
 FILES.filter(f => f.endsWith('.css')).forEach(f => text[f].split('}').forEach(r => { if (/backdrop-filter\s*:\s*blur/.test(r)) { glassRules.push(f + ' ' + r.trim().slice(0, 40)); if (!/blur\(calc\(var\(--ts-app-glass-blur\)/.test(r) || !/unity: camera-glass/.test(r) && !/unity: camera-glass/.test(text[f])) fixed.push(f + ': ' + r.trim().slice(0, 80)) } }));
-ok(`[glass] every blur in the guide (${glassRules.length} rules) is the app glass's (--ts-app-glass-blur: Glass Solid makes it 0) and tagged for Unity's camera-blur shader`, glassRules.length >= 5 && fixed.length === 0, fixed.slice(0, 4));
+// (merge P3.4a2: the Stop toast's and Ask about the view's glass are the Message's and the Panel's now, in components/*.css: 4 rules here)
+ok(`[glass] every blur in the guide (${glassRules.length} rules) is the app glass's (--ts-app-glass-blur: Glass Solid makes it 0) and tagged for Unity's camera-blur shader`, glassRules.length >= 4 && fixed.length === 0, fixed.slice(0, 4));
 console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);

@@ -35,3 +35,8 @@
 .ts-chiprow--edge-fade.ts-chiprow--over::after{content:"";position:absolute;top:0;right:0;bottom:0;width:var(--ts-space-6);pointer-events:none;
   background:linear-gradient(90deg,var(--ts-fade-card));transition:opacity var(--ts-duration-fade) var(--ts-ease)   /* unity: ramp (FadePainter) */}
 .ts-chiprow--edge-fade.ts-chiprow--over.ts-chiprow--end::after{opacity:0}
+/* P3.4a2: a value on a chip over a picture reads in the picture's words colour (the accent's would not hold 4.5:1 on the dark glass) */
+.ts-chip--over-media .ts-chip__value{color:var(--ts-on-scrim)}
+/* a chip of one short value (Speed's 1×) is never narrower than its 48 pt target, and never narrower than its words (in a row it does not
+   shrink: a scrolling row scrolls, a wrapping row wraps) */
+.ts-chip{min-width:var(--ts-touch-target);justify-content:center;flex-shrink:0}

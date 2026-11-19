@@ -19,7 +19,8 @@ componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubb
   // p: {text, surface, tail, actions (html), chat: "guide" | "visitor" | "note" | "typing"}
   html:function(p){var signed=compOpt("bubble","signed")==="on";
     if(p.chat)return'<div class="'+compCls("bubble",["msg","msg-"+p.chat])+'">'+(p.chat==="typing"?'<span class="ts-bubble__dots"><i></i><i></i><i></i></span>':(p.chat==="guide"&&signed?'<small class="ts-bubble__sign">'+uiIcon("spark")+esc(L(KIT_TALK.azu))+'</small>':"")+'<span>'+esc(p.text)+'</span>')+'</div>';
-    return'<div class="'+compCls("bubble",[p.surface==="glass"?"glass":"solid","tail-"+(p.tail||"none")])+'">'+(signed?'<small class="ts-bubble__sign">'+uiIcon("spark")+esc(L(KIT_TALK.azu))+'</small>':"")+'<p class="ts-bubble__text">'+esc(p.text)+'</p>'+(p.actions?'<div class="ts-bubble__acts">'+p.actions+'</div>':"")+'</div>'},
+    return'<div class="'+compCls("bubble",[p.surface==="glass"?"glass":"solid","tail-"+(p.tail||"none")],p)+'"'+(p.attrs||"")+'>'+(signed?'<small class="ts-bubble__sign'+(p.signHook?" "+p.signHook:"")+'">'+uiIcon("spark")+esc(p.who||L(KIT_TALK.azu))+'</small>':"")+
+      (p.html!=null?p.html:'<p class="ts-bubble__text">'+esc(p.text)+'</p>')+(p.actions?'<div class="ts-bubble__acts">'+p.actions+'</div>':"")+'</div>'},
   kit:function(){var B=function(p){return compHtml("bubble",p)};
     return kitRow("Tails: down, up, left (one size, D8)",B({text:L(KIT_TALK.tip),tail:"down"})+B({text:L(KIT_TALK.remark),tail:"up"})+B({text:L(KIT_TALK.look),tail:"left"}),"col")+
       kitRow("Glass, over the camera; with actions",'<div class="ts-kit__pic" style="background-image:url('+IMG.g3+')">'+B({text:L(KIT_TALK.look),surface:"glass",tail:"down",

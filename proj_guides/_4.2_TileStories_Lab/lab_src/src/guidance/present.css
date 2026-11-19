@@ -218,7 +218,12 @@
 :is(.gdbeat,.gdstrip).bt-prompter{border-radius:22px}
 :is(.gdbeat,.gdstrip) :where(button){appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .gdbeat p{margin:0}
-.bt-eye{font:700 calc(12px*var(--ts-text-step,1))/16px var(--body);letter-spacing:.1em;color:var(--ts-accent-text)}
+/* P3.4a2: the card is the Bubble, the full width of its place over the dock. It floats over the page, so it keeps a floating card's
+   room and depth (the Bubble's own are a speech bubble's in a thread: 12 / 16 padding, a 4 px gap, a hairline): its parts a space-3
+   apart inside a space-4, and the overlay elevation (Paper keeps its lit edge). Without them the card stood 28 px shorter and a line of
+   the page, cut at the card's top, showed above it. Unity: the beat card's USS padding and gap, the card_shadow_3 sprite */
+.gdbeat.ts-bubble{position:absolute;max-width:none;padding:var(--ts-space-4);gap:var(--ts-space-3)}
+.gdbeat.ts-bubble:not(.bt-paper){box-shadow:var(--ts-shadow-overlay)}
 .bt-line{font:600 calc(19px*var(--ts-text-step,1))/27px var(--body);color:var(--ts-ink)}
 .bt-line:empty{display:none}
 .btw{border-radius:4px}
@@ -226,8 +231,7 @@
 .bt-body:empty,.bt-foot:empty{display:none}
 .bt-body{display:flex;flex-direction:column;gap:12px}
 .bt-chips{display:flex;flex-wrap:wrap;gap:8px}
-.bt-chip{position:relative;overflow:hidden;min-height:48px;padding:0 20px!important;border-radius:24px;font:700 calc(15px*var(--ts-text-step,1))/1 var(--body)!important;background:var(--ts-surface-2)!important;color:var(--ts-ink)!important;border:1px solid var(--ts-hair)!important;display:inline-flex;align-items:center;justify-content:center}
-.bt-chip.pri{background:var(--ts-accent)!important;color:var(--ts-on-accent)!important;border-color:transparent!important}
+.bt-chip{position:relative;overflow:hidden}
 .bt-chip.bt-gone{opacity:0;transition:opacity .3s ease}
 .bt-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor;opacity:.45;transform-origin:left center;animation:bt-drain 4s linear forwards}
 @keyframes bt-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
@@ -251,7 +255,6 @@
 .bt-verdict{font:600 calc(16px*var(--ts-text-step,1))/23px var(--body);color:var(--ts-ink)}
 .bt-verdict.ok{color:var(--ts-correct)}
 .bt-foot{display:flex;justify-content:center;margin-top:-4px}
-.bt-chip.bt-skip{background:none!important;border:0!important;min-height:44px;font:600 calc(14px*var(--ts-text-step,1))/1 var(--body)!important;color:var(--ts-ink-2)!important;text-decoration:underline;text-underline-offset:3px}
 .bt-score{display:flex;align-items:baseline;gap:14px}
 .bt-score b{font:700 calc(56px*var(--ts-text-step,1))/1 var(--display,var(--body));color:var(--ts-ink)}
 .bt-score b small{font-size:calc(26px*var(--ts-text-step,1));color:var(--ts-ink-2);margin-left:2px}

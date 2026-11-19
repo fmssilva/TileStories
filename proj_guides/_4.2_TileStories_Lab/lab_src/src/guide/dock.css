@@ -7,8 +7,6 @@
 .gdock{position:absolute;z-index:var(--ts-layer-guide);box-sizing:border-box;display:flex;flex-direction:column;font-family:var(--ts-font-body);color:var(--ts-ink)}
 .gdock :where(button){appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;font:inherit;color:inherit;display:grid;place-items:center;flex:none;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* the icons: uiIcon() (the theme's icon line); the transport filled (ts-icon--fill) */
-.gdock .ts-icon{width:22px;height:22px}
-.gdock .ts-icon--fill{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
 .gdock .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .gdock p{margin:0}
 /* the parts every Look shares */
@@ -19,20 +17,16 @@
 .gd-bars i{display:block;width:3px;height:100%;border-radius:var(--ts-radius-s);background:currentColor;transform:scaleY(.18);will-change:transform}
 .gd-line{flex:1;min-width:0;cursor:pointer}
 .gd-mini{display:flex;gap:var(--ts-space-1);flex:none;align-items:center}
-.gd-mc{width:44px;height:44px;border-radius:50%}
-.gd-mpp{width:48px;height:48px;background:var(--ts-accent);color:var(--ts-on-accent)}
-.gd-mpp .ts-icon--fill{width:20px;height:20px}.gd-mstop .ts-icon--fill{width:18px;height:18px}
-.gd-openb{width:44px;height:44px;border-radius:50%}
-.gd-mprog{position:absolute;left:30px;right:30px;bottom:0;height:3px;border-radius:var(--ts-radius-s);background:var(--ts-hair);overflow:hidden}
-.gd-mprog b{display:block;height:100%;width:0;background:var(--ts-accent);transition:width var(--ts-duration) linear}
+.gd-mprog{position:absolute;left:var(--ts-space-6);right:var(--ts-space-6);bottom:0;width:auto}
 /* the hide chevron: a small tab on the Mini's top edge (44 px to tap), in the Look's own surface */
-.gd-hide{position:absolute!important;top:-36px;right:22px;width:44px;height:44px}
-.gd-hide::before{content:"";position:absolute;left:8px;right:8px;top:18px;bottom:0;border-radius:var(--ts-radius-m) var(--ts-radius-m) var(--ts-radius-s) var(--ts-radius-s);background:var(--ts-panel);box-shadow:0 -2px 8px var(--ts-elevation-1)}
-.gd-hide .ts-icon{position:relative;width:18px;height:18px;margin-top:var(--ts-space-4)}
+/* the hide tab: the icon button's 48 pt target; its tab of the Look's surface 8 px into the Mini (drawn by ::before), the chevron low in it */
+.gd-hide{position:absolute!important;top:calc(var(--ts-space-2) - var(--ts-touch-target));right:var(--ts-space-5)}
+.gd-hide::before{content:"";position:absolute;left:var(--ts-space-2);right:var(--ts-space-2);top:var(--ts-space-5);bottom:0;border-radius:var(--ts-radius-m) var(--ts-radius-m) var(--ts-radius-s) var(--ts-radius-s);background:var(--ts-panel);box-shadow:0 -2px 8px var(--ts-elevation-1)}
+.gd-hide .ts-ibtn__disc{translate:0 var(--ts-space-2)}
 /* Open's grabber (the handle) and its chevron back to Mini */
 .gd-handle{position:absolute!important;left:50%;top:-10px;width:96px;height:44px;margin-left:-48px}
 .gd-handle i{width:40px;height:4px;border-radius:var(--ts-radius-s);background:var(--ts-line)}
-.gd-small{position:absolute!important;top:6px;right:8px;width:44px;height:44px;border-radius:50%;color:var(--ts-ink-2)}
+.gd-small{position:absolute!important;top:var(--ts-space-1);right:var(--ts-space-2)}
 .gd-head .gd-small{position:static!important}
 /* the words like a teleprompter */
 .gd-tp{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
@@ -46,12 +40,13 @@
 .gd-tp.tp-mini .tp-now{font:400 var(--ts-size-chip)/var(--ts-size-heading) var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .gd-tp.tp-mini .tw{color:var(--ts-ink)!important}.gd-tp.tp-mini .tw.on{padding:0 var(--ts-space-1)}
 .gd-tpoff .tp-now{visibility:hidden}
-/* where we are: the time and the step, the progress bar (a 44 px hit area round a thin track), the knob */
+/* where we are: the time and the step, the progress bar (a 44 px hit area round a thin track, over the edge of the controls' 48 pt targets
+   under it: z-index 1), the knob */
 .gd-where{display:flex;flex-direction:column;gap:var(--ts-space-1)}
 .gd-lab{display:flex;justify-content:space-between;gap:var(--ts-space-3);font:400 var(--ts-size-eyebrow)/var(--ts-size-lede) var(--ts-font-body);color:var(--ts-ink-2)}
 .gd-stop{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .gd-time{font-variant-numeric:tabular-nums;white-space:nowrap}
-.gd-seek{position:relative;height:44px;margin:-11px 0;display:flex;align-items:center;cursor:pointer;touch-action:none;outline:none}
+.gd-seek{position:relative;z-index:1;height:var(--ts-icon-button-m);margin:calc(var(--ts-space-3) * -1 + var(--ts-line-width)) 0;display:flex;align-items:center;cursor:pointer;touch-action:none;outline:none}
 .gd-seek:focus-visible .sk-knob{box-shadow:0 0 0 3px var(--ts-ink)}
 .sk-track{display:flex;align-items:center;gap:var(--ts-space-1);width:100%}
 .sk-track i{display:block;position:relative;height:4px;border-radius:var(--ts-radius-s);background:var(--ts-hair);overflow:hidden}
@@ -60,22 +55,13 @@
 .gd-seek.dragging .sk-knob{transition:none;transform:scale(1.2)}
 /* the controls */
 .gd-ctl{display:flex;align-items:center;justify-content:space-between}
-.gd-pn{width:52px;height:52px;border-radius:50%;color:var(--ts-ink)}.gd-pn .ts-icon--fill{width:26px;height:26px}
-.gd-play{width:68px;height:68px;border-radius:50%;background:var(--ts-accent);color:var(--ts-on-accent)}.gd-play .ts-icon--fill{width:26px;height:26px}
-.gd-stopb{width:52px;height:52px;border-radius:50%;color:var(--ts-ink)}.gd-stopb .ts-icon--fill{width:20px;height:20px}
-.gd-speed{min-width:58px;height:44px;border-radius:var(--ts-radius-l)!important;border:var(--ts-line-width) solid var(--ts-hair)!important;font:700 var(--ts-size-chip)/1 var(--ts-font-body)!important;color:var(--ts-ink);padding:0 var(--ts-space-3)!important;font-variant-numeric:tabular-nums}
 /* asking: the questions ready to tap, typed, by voice */
-.gd-chips{display:flex;gap:var(--ts-space-2);overflow-x:auto;scrollbar-width:none;padding:var(--ts-line-width) 0}.gd-chips::-webkit-scrollbar{display:none}
-.gd-chips [data-chip]{height:44px;border-radius:var(--ts-radius-l);padding:0 var(--ts-space-4);font:600 var(--ts-size-caption)/1 var(--ts-font-body);background:var(--ts-surface-2);color:var(--ts-ink);white-space:nowrap}
-.gd-kb{width:44px;height:44px;border-radius:50%;border:var(--ts-line-width) solid var(--ts-hair)!important;color:var(--ts-ink)}
-.gd-kb svg{width:20px;height:20px}
 .gd-askrow{display:flex;gap:var(--ts-space-2);align-items:center}
 .gd-form{flex:1;min-width:0;display:flex;align-items:center;gap:var(--ts-space-1);height:52px;border-radius:var(--ts-pill-radius);background:var(--ts-surface-2);border:var(--ts-line-width) solid var(--ts-hair);padding:0 var(--ts-space-1) 0 var(--ts-space-4);box-sizing:border-box}
 .gd-form .gin{flex:1;min-width:0;border:0;background:transparent;outline:none;font:400 var(--ts-size-chip)/1 var(--ts-font-body);color:var(--ts-ink);padding:0;align-self:stretch}
 /* round 15 (44 px): the input fills its field (52 px; 44 px in Paper glass and the Player's bar), so a tap anywhere on the field types.
    Unity: the TextField stretched to its row (align-self: stretch, height 100 %) */
 .gd-form .gin::placeholder{color:var(--ts-ink-2);opacity:1}
-.gd-send{width:44px;height:44px;border-radius:50%;background:var(--ts-accent)!important;color:var(--ts-on-accent)}
 .gd-form:has(.gin:placeholder-shown) .gd-send{display:none}
 .gd-hint{font:600 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);color:var(--ts-ink-2);text-align:right;height:0;margin-top:-6px;overflow:hidden}
 .gd-hint.on{height:16px}
@@ -109,10 +95,7 @@
 .gm-azu.typing{display:flex;gap:var(--ts-space-1);padding:var(--ts-space-3) var(--ts-space-3)}.gm-azu.typing i{width:6px;height:6px;border-radius:50%;background:var(--ts-ink-2);animation:tkdot var(--ts-duration-slower) infinite}.gm-azu.typing i:nth-child(2){animation-delay:var(--ts-duration-fast)}.gm-azu.typing i:nth-child(3){animation-delay:var(--ts-duration-slow)}
 @keyframes tkdot{50%{opacity:.25;transform:translateY(-3px)}}
 .gd-side{display:flex;flex-direction:column;gap:var(--ts-space-1);flex:none}
-.gd-aa{width:44px;height:44px;border-radius:var(--ts-radius-l);font:700 var(--ts-size-chip)/1 var(--ts-font-body)!important;color:var(--ts-ink)}
-.gd-aa[aria-pressed=false]{text-decoration:line-through;text-decoration-thickness:2px}
-.gd-all{height:44px;border-radius:var(--ts-radius-l);padding:0 var(--ts-space-2)!important;font:700 var(--ts-size-caption)/1 var(--ts-font-body)!important;color:var(--ts-accent-text)}
-.gd-all.ic{width:44px;padding:0!important;color:var(--ts-ink)}
+.gd-aa[aria-pressed=false] b{text-decoration:line-through;text-decoration-thickness:var(--ts-chosen-border)}
 
 /* ===== A · Paper glass: the card's paper as glass ===== */
 .gdock.lk-paper{background:var(--ts-app-glass);border:var(--ts-line-width) solid var(--ts-app-glass-edge);box-shadow:0 14px 34px var(--ts-elevation-2),inset 0 1px 0 var(--ts-glass-hi);
@@ -123,20 +106,21 @@
 .lk-paper .gd-line .gd-stop{display:flex;align-items:center;gap:var(--ts-space-2);font:600 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);color:var(--ts-ink-2)}
 .lk-paper .gd-line .gd-bars{height:14px;gap:var(--ts-chosen-border)}
 .lk-paper .gd-mt{font:400 var(--ts-size-chip)/var(--ts-size-heading) var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lk-paper .gd-mstop{color:var(--ts-ink)}
 .gdock.lk-paper:not(.h-mini){left:12px;right:12px;bottom:16px;border-radius:var(--ts-radius-xl);padding:calc(var(--ts-space-5) + var(--ts-space-1)) var(--ts-space-4) var(--ts-space-4);gap:var(--ts-space-1)}
 .lk-paper .gd-handle{top:-16px}
+/* P3.4a2: the controls row owns its 48 pt targets: it starts where the seek's 44 px hit area ends (the seek overhangs its row by a
+   space-3 less a line, the panel's gap is a space-1), so no probe of a control lands on the seek. Unity: the controls row's margin-top */
+.lk-paper .gd-where+.gd-ctl{margin-top:calc(var(--ts-space-3) - var(--ts-line-width) - var(--ts-space-1))}
 /* round 15: Paper glass's Open was 2-9 px too tall for the block told on a 390 x 712 phone (its last line under the panel, Open and
    Listening: 0 px over the words told) and its handle's 44 px hit area took the top 6 px of Aa and the speaker button (44 px): its rows
    6 px closer (12 to 6 px), its top 4 px lower (24 to 28 px) and the handle's hit area 7 px higher (its bar 7 px nearer the edge) give
    the block 32 px and Aa its whole 44. Unity: the USS padding-top, the rows' margin and the handle's top */
-.lk-paper .gd-head{display:flex;align-items:center;gap:var(--ts-space-2);height:44px}
+.lk-paper .gd-head{display:flex;align-items:center;gap:var(--ts-space-2);min-height:var(--ts-icon-button-m)}
 .lk-paper .gd-head .gd-av{width:44px;height:44px}
-.lk-paper .gd-who{display:flex;flex-direction:column;min-width:0;white-space:nowrap}.lk-paper .gd-who b{display:flex;align-items:center;gap:var(--ts-space-2);font:700 var(--ts-size-chip)/var(--ts-size-lede) var(--ts-font-body)}.lk-paper .gd-who small{font:400 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);color:var(--ts-ink-2);overflow:hidden;text-overflow:ellipsis}
+.lk-paper .gd-who{display:flex;flex-direction:column;flex:0 1 auto;min-width:0;overflow-wrap:anywhere}.lk-paper .gd-who b{display:flex;align-items:center;gap:var(--ts-space-2);font:700 var(--ts-size-chip)/var(--ts-size-lede) var(--ts-font-body)}.lk-paper .gd-who small{font:400 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);color:var(--ts-ink-2);overflow:hidden;text-overflow:ellipsis}
 .lk-paper .gd-head .gd-bars{height:16px;gap:var(--ts-chosen-border)}
 .gd-sp{flex:1}
-.lk-paper .gd-head .gd-all,.lk-paper .gd-head .gd-aa{color:var(--ts-ink)}
-.lk-paper .gd-play{box-shadow:var(--ts-shadow-raised)}
+.lk-paper .gd-play .ts-ibtn__disc{box-shadow:var(--ts-shadow-raised)}
 .lk-paper .gd-askf{flex:1;min-width:0;display:flex;align-items:center;gap:var(--ts-space-2);height:48px;border-radius:var(--ts-pill-radius);background:var(--ts-surface-2);padding:0 var(--ts-space-1) 0 var(--ts-space-4);box-sizing:border-box}
 .lk-paper .gd-askf>svg{width:20px;height:20px;flex:none;stroke:var(--ts-ink-2)}
 .lk-paper .gd-askf .gd-form{background:none;border:0;padding:0;height:44px}
@@ -161,36 +145,30 @@
 .lk-ink .gd-wrow .gd-tp{flex:1}
 /* round 15 (44 px): the hide chevron's 44 px hit area took the top 4 px of Read all; the chevron 12 px higher (its hit area may pass the
    panel's edge; its drawing stays inside). Unity: its top */
-.lk-ink .gd-small{top:-6px}
-.lk-ink .gd-tp .tp-prev{font-size:var(--ts-size-caption);line-height:20px;-webkit-line-clamp:1}
-.lk-ink .gd-tp .tp-now{font-size:var(--ts-size-quote);line-height:30px;-webkit-line-clamp:3}
-.lk-ink .gd-side button{border:var(--ts-line-width) solid var(--ts-hair)}
+.lk-ink .gd-small{top:calc(var(--ts-space-2) * -1)}
+.lk-ink .gd-tp .tp-prev{font-size:var(--ts-size-caption);line-height:1.4;-webkit-line-clamp:1}
+.lk-ink .gd-tp .tp-now{font-size:var(--ts-size-quote);line-height:1.36;-webkit-line-clamp:3}
 .lk-ink .sk-track{gap:0}.lk-ink .sk-track i{height:2px;overflow:visible;border-radius:0}.lk-ink .sk-track b{height:4px;margin-top:-1px;border-radius:var(--ts-radius-s)}
 .lk-ink .sk-track i::after{content:"";position:absolute;left:0;top:-1px;width:4px;height:4px;border-radius:var(--ts-radius-s);background:var(--ts-ink-3)}
 .lk-ink .sk-track i.done::after,.lk-ink .sk-track i.now::after{background:var(--ts-accent)}
 .lk-ink .sk-knob{background:var(--ts-surface);box-shadow:0 0 0 5px var(--ts-highlight)}
 .lk-ink .gd-lab{color:var(--ts-ink-2)}
-.lk-ink .gd-pn{background:var(--ts-surface-2)}
-.lk-ink .gd-play{box-shadow:0 0 0 8px var(--ts-highlight)}
 .lk-ink .gd-talk{width:60px;height:60px;color:var(--ts-accent-text);border:var(--ts-chosen-border) solid var(--ts-accent)!important;box-shadow:0 0 0 6px var(--ts-panel),0 0 0 8px var(--ts-highlight)}
-.lk-ink .gd-hide{color:var(--ts-ink)}
 
 /* ===== C · Player sheet: a music player's mini bar and its sheet ===== */
 .gdock.lk-player{background:var(--ts-panel);box-shadow:0 -10px 30px var(--ts-elevation-1)}
 .gdock.lk-player.h-mini{left:0;right:0;bottom:0;height:96px;padding:var(--ts-space-3) var(--ts-space-3) var(--ts-space-5);border-top:var(--ts-line-width) solid var(--ts-hair);justify-content:center}
-.gd-mprog.top{left:0;right:0;top:0;bottom:auto;border-radius:0}
+.gd-mprog.top{left:0;right:0;top:0;bottom:auto}
 .lk-player .gd-avb{width:52px;height:52px;border-radius:var(--ts-radius-m);overflow:hidden}
 .lk-player .gd-avb .gd-av{width:52px;height:52px;border-radius:var(--ts-radius-m)}
 .lk-player .gd-line{display:flex;flex-direction:column;gap:var(--ts-chosen-border)}
 .lk-player .gd-mt{font:700 var(--ts-size-chip)/var(--ts-size-heading) var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lk-player .gd-line .gd-stop{font:400 var(--ts-size-eyebrow)/var(--ts-size-body-open) var(--ts-font-body);color:var(--ts-ink-2)}
-.lk-player .gd-mnext{width:44px;height:44px;border-radius:50%;color:var(--ts-ink)}
-.lk-player .gd-mstop{color:var(--ts-ink)}
 .gdock.lk-player:not(.h-mini){left:0;right:0;bottom:0;border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0;padding:calc(var(--ts-space-6) + var(--ts-chosen-border)) var(--ts-space-4) var(--ts-space-5);gap:var(--ts-space-3);box-shadow:0 -12px 36px var(--ts-elevation-1)}
 .lk-player .gd-card{background:var(--ts-surface);border-radius:var(--ts-radius-l);padding:var(--ts-space-3) var(--ts-space-4);display:flex;gap:var(--ts-space-3);align-items:flex-start}
 .lk-player .gd-cardw{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ts-space-1)}
 .gd-eye{font:700 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);letter-spacing:.1em;color:var(--ts-accent-text)}
-.lk-player .gd-tp .tp-now{font-size:var(--ts-size-lede);line-height:27px}
+.lk-player .gd-tp .tp-now{font-size:var(--ts-size-lede);line-height:1.4}
 .lk-player .gd-tp .tp-now::before{content:"“"}.lk-player .gd-tp .tp-now::after{content:"”"}
 .lk-player .gd-side{gap:var(--ts-chosen-border)}
 .lk-player .sk-track{gap:0}.lk-player .sk-track i{border-radius:0}.lk-player .sk-track i+i{box-shadow:inset 2px 0 0 var(--ts-panel)}
@@ -198,16 +176,12 @@
 .lk-player .sk-knob{width:20px;height:20px;margin:-10px 0 0 -10px;background:var(--ts-accent);box-shadow:var(--ts-shadow-floating)}
 .lk-player .gd-lab3{display:flex;justify-content:space-between;gap:var(--ts-space-2);font:400 var(--ts-size-eyebrow)/var(--ts-size-lede) var(--ts-font-body);color:var(--ts-ink-2)}
 .lk-player .gd-lab3 .gd-stop{text-align:center;flex:1}
-.lk-player .gd-speed,.lk-player .gd-stopb{border-radius:var(--ts-radius-m)!important;border:0!important;background:var(--ts-surface-2)}
-.lk-player .gd-stopb{width:60px;height:44px}.lk-player .gd-stopb .ts-icon--fill{width:18px;height:18px}
-.lk-player .gd-play{width:72px;height:72px}.lk-player .gd-play .ts-icon--fill{width:28px;height:28px}
-.lk-player .gd-chips [data-chip]{border:var(--ts-line-width) solid var(--ts-hair)}
 .lk-player .gd-askbar{display:flex;align-items:center;gap:var(--ts-space-2);height:60px;border-radius:var(--ts-radius-xl);background:var(--ts-surface-2);padding:0 var(--ts-space-2) 0 var(--ts-space-4);box-sizing:border-box}
 .lk-player .gd-askbar .gd-form{display:contents}
 .lk-player .gd-askbar .gin{color:var(--ts-ink);order:1}.lk-player .gd-askbar .gin::placeholder{color:var(--ts-ink-2)}
 .lk-player .gd-askbar .gd-talk{order:2;width:auto;height:44px;border-radius:var(--ts-radius-l);background:var(--ts-tonal);color:var(--ts-ink);padding:0 var(--ts-space-3)!important;display:flex;gap:var(--ts-space-1);font:700 var(--ts-size-caption)/1 var(--ts-font-body)}
 .lk-player .gd-askbar .gd-talk svg{width:18px;height:18px}
-.lk-player .gd-askbar .gd-send{order:3;width:44px;height:44px}
+.lk-player .gd-askbar .gd-send{order:3}
 
 /* ===== D · Teleprompter: no box, the words over the sheet's fade ===== */
 .gdock.lk-prompter{left:0;right:0;bottom:0;background:linear-gradient(180deg,transparent 0px,var(--ts-sheet-open) 56px,var(--ts-sheet-open) 100%)}
@@ -218,16 +192,13 @@
 .lk-prompter .gd-mrow.gd-capsule{height:60px;border-radius:var(--ts-radius-xl);padding:0 var(--ts-space-2) 0 var(--ts-space-3);gap:var(--ts-space-1);width:max-content;align-self:center}
 .lk-prompter .gd-mrow .gd-line{flex:none;display:flex;align-items:center;height:44px;padding:0 var(--ts-space-1)}
 .lk-prompter .gd-mrow .gd-bars{color:var(--ts-on-scrim-2)}
-.lk-prompter .gd-mpp{width:44px;height:44px;background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero);margin-left:var(--ts-space-2)}
-.lk-prompter .gd-mstop,.lk-prompter .gd-openb{color:var(--ts-on-scrim)}
-.lk-prompter .gd-hide{top:auto;bottom:30px;right:12px;right:16px;color:var(--ts-ink-2)}.lk-prompter .gd-hide::before{background:none;box-shadow:none;border:var(--ts-line-width) solid var(--ts-hair);border-radius:var(--ts-radius-m)}
+.lk-prompter .gd-hide{top:auto;bottom:var(--ts-space-6);right:var(--ts-space-4)}.lk-prompter .gd-hide::before{background:none;box-shadow:none;border:var(--ts-line-width) solid var(--ts-hair);border-radius:var(--ts-radius-m)}
 .gdock.lk-prompter:not(.h-mini){padding:calc(var(--ts-space-6) * 2) var(--ts-space-4) var(--ts-space-5);gap:var(--ts-space-3)}
 .gdock.lk-prompter.h-full{top:60px}
 .lk-prompter .gd-handle{top:20px}
 .lk-prompter .gd-head{display:flex;align-items:center;gap:var(--ts-space-2)}
 .lk-prompter .gd-head .gd-av{width:36px;height:36px}.lk-prompter .gd-head .gd-av svg,.lk-prompter .gd-head .gd-av img{width:32px;height:32px}
-.lk-prompter .gd-head .gd-eye{font-size:var(--ts-size-eyebrow);letter-spacing:.06em;color:var(--ts-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.lk-prompter .gd-head .gd-aa{border:var(--ts-line-width) solid var(--ts-hair)!important}
+.lk-prompter .gd-head .gd-eye{font-size:var(--ts-size-eyebrow);letter-spacing:.06em;color:var(--ts-ink-2);min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
 .lk-prompter .gd-tp{gap:var(--ts-space-1)}
 .lk-prompter .gd-tp .tp-prev,.lk-prompter .gd-tp .tp-next{font:400 var(--ts-size-lede)/var(--ts-size-display) var(--ts-font-display)}
 .lk-prompter .gd-tp .tp-now{font:600 var(--ts-size-title)/var(--ts-size-title-large) var(--ts-font-display)}
@@ -236,13 +207,8 @@
 .lk-prompter .sk-track{gap:0}.lk-prompter .sk-track i{height:2px;border-radius:0}.lk-prompter .sk-track i+i{box-shadow:inset 2px 0 0 var(--ts-panel)}
 .lk-prompter .sk-knob{width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--ts-accent);box-shadow:0 0 0 4px var(--ts-panel)}
 .lk-prompter .gd-lab1{margin-top:-10px;font-size:var(--ts-size-eyebrow)}
-.lk-prompter .gd-chips [data-chip]{border:var(--ts-line-width) solid var(--ts-hair)}
 .lk-prompter .gd-botrow{display:flex;align-items:center;gap:var(--ts-space-2)}
 .lk-prompter .gd-ctl.gd-capsule{flex:1;height:64px;padding:0 var(--ts-space-2)}
-.lk-prompter .gd-capsule .gd-pn,.lk-prompter .gd-capsule .gd-stopb{width:44px;height:44px;color:var(--ts-on-scrim)}
-.lk-prompter .gd-capsule .gd-pn .ts-icon--fill{width:22px;height:22px}
-.lk-prompter .gd-capsule .gd-play{width:50px;height:50px;background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero)}.lk-prompter .gd-capsule .gd-play .ts-icon--fill{width:20px;height:20px}
-.lk-prompter .gd-capsule .gd-speed{border:0!important;color:var(--ts-on-scrim);min-width:48px;padding:0 var(--ts-space-2)!important}
 .lk-prompter .gd-talk{width:64px;height:64px;box-shadow:var(--ts-shadow-raised)}
 .lk-prompter .gd-talk svg{width:26px;height:26px}
 
@@ -272,13 +238,13 @@
 .ts-motion-reduced .gdock>*{transition:none}
 /* Azu's state follows the talk: it leans in to listen, looks up to think */
 .mascot[data-state=listening] svg{transform:rotate(8deg) translateX(-3px)}.mascot[data-state=thinking] .az-eye{transform:translate(1px,-2px)}
-/* the words' area keeps one height in Open (Peek), whatever the line said now: the controls under it never move under a finger
+/* the words' area keeps one height in Open (Peek), whatever the line said now (it grows with the text size): the controls under it never move under a finger
    (Paper: a line, three, a line; Ink: a line and three; Player: three; Teleprompter: two, two, one) */
 .gdock.h-peek .gd-tp{overflow:hidden;flex:none}
-.lk-paper.h-peek .gd-tp{height:141px}.lk-paper .gd-tp .tp-prev,.lk-paper .gd-tp .tp-next{-webkit-line-clamp:1}.lk-paper .gd-tp .tp-now{-webkit-line-clamp:3}
-.lk-ink.h-peek .gd-tp{height:116px;flex:1 1 0;min-width:0}
-.lk-player.h-peek .gd-tp{height:81px}.lk-player .gd-tp .tp-now{-webkit-line-clamp:3}
-.lk-prompter.h-peek .gd-tp{height:154px}.lk-prompter .gd-tp .tp-prev,.lk-prompter .gd-tp .tp-next{-webkit-line-clamp:1}.lk-prompter .gd-tp .tp-now{-webkit-line-clamp:2}
+.lk-paper.h-peek .gd-tp{height:calc(141px * var(--ts-text-step,1))}.lk-paper .gd-tp .tp-prev,.lk-paper .gd-tp .tp-next{-webkit-line-clamp:1}.lk-paper .gd-tp .tp-now{-webkit-line-clamp:3}
+.lk-ink.h-peek .gd-tp{height:calc(116px * var(--ts-text-step,1));flex:1 1 0;min-width:0}
+.lk-player.h-peek .gd-tp{height:calc(81px * var(--ts-text-step,1))}.lk-player .gd-tp .tp-now{-webkit-line-clamp:3}
+.lk-prompter.h-peek .gd-tp{height:calc(154px * var(--ts-text-step,1))}.lk-prompter .gd-tp .tp-prev,.lk-prompter .gd-tp .tp-next{-webkit-line-clamp:1}.lk-prompter .gd-tp .tp-now{-webkit-line-clamp:2}
 /* Open sits over the card's words, so its fill is solid (a .97 fill let the card's lines read through it); the glass stays on
    the Mini. The Teleprompter's fade ends at 24 px, before its header. Unity: the Open state's background-color without alpha */
 .cv .gdock.lk-paper.h-peek,.cv .gdock.lk-paper.h-full{background-color:var(--ts-panel)}
@@ -302,33 +268,48 @@
    Open smaller and calmer, the words at 18 px (they were 22), the controls in one row with back 10 s and forward 10 s beside Play, every
    target 44 px; the Mini gets back 10 s before Pause. Ink glass's Open is 374 px (it was about 460): under half of an 844 phone,
    with room. Unity: the dock's UXML (a head row, the controls row's two new Buttons), its USS sizes ===== */
-.gd-skip{width:44px;height:44px;border-radius:50%;color:var(--ts-ink)}
-.gd-skip .ts-icon{width:25px;height:25px}
-.gd-ctl .gd-pn,.gd-ctl .gd-stopb{width:44px;height:44px}.gd-ctl .gd-pn .ts-icon--fill{width:21px;height:21px}.gd-ctl .gd-stopb .ts-icon--fill{width:16px;height:16px}
-.gd-ctl .gd-play{width:54px;height:54px}.gd-ctl .gd-play .ts-icon--fill{width:22px;height:22px}
-.gd-ctl .gd-speed{min-width:48px;padding:0 var(--ts-space-2)!important;font-size:var(--ts-size-eyebrow)!important}
-.lk-player .gd-ctl .gd-play{width:62px;height:62px}
 /* the Teleprompter Look's capsule shares its row with the microphone: back and forward 10 s take the place of Previous and Next there
    (the stops stay on its progress line and the keyboard) */
 .lk-prompter .gd-capsule .gd-pn{display:none}
-.lk-prompter .gd-capsule .gd-skip{color:var(--ts-on-scrim)}
 .gdock.lk-ink:not(.h-mini){padding:calc(var(--ts-space-4) + var(--ts-chosen-border)) var(--ts-space-4) var(--ts-space-3);gap:var(--ts-space-2);border-radius:var(--ts-radius-xl)}
-.lk-ink .gd-head{display:flex;align-items:center;gap:var(--ts-chosen-border);height:44px;margin-top:-2px}
-.lk-ink .gd-head .gd-av{width:30px;height:30px;margin-right:var(--ts-space-2)}.lk-ink .gd-head .gd-av svg,.lk-ink .gd-head .gd-av img{width:27px;height:27px}
-.lk-ink .gd-head .gd-eye{font:600 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lk-ink .gd-head{display:flex;align-items:center;gap:var(--ts-chosen-border);min-height:var(--ts-icon-button-m);margin-top:calc(var(--ts-chosen-border) * -1)}
+/* P3.4a2 (the finish): the head's three controls are 48 pt targets now (they were 44): the eyebrow keeps its one line at Text M in both
+   looks by the avatar's gap a space-1 and no spacer (the eyebrow itself fills the row) */
+.lk-ink .gd-head .gd-sp{display:none}
+.lk-ink .gd-head .gd-av{width:30px;height:30px;margin-right:var(--ts-space-1)}.lk-ink .gd-head .gd-av svg,.lk-ink .gd-head .gd-av img{width:27px;height:27px}
+.lk-ink .gd-head .gd-eye{font:600 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ts-ink-2);min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
 .lk-ink .gd-head .gd-small{position:static!important;color:var(--ts-ink-2)}
-.lk-ink .gd-head .gd-aa,.lk-ink .gd-head .gd-all{color:var(--ts-ink-2);border:0!important}
 .lk-ink .gd-wrow{margin:0;display:block}
-.lk-ink .gd-tp{gap:var(--ts-space-1)}.lk-ink .gd-tp .tp-prev{font-size:var(--ts-size-eyebrow);line-height:18px}
-.lk-ink .gd-tp .tp-now{font-size:var(--ts-size-lede);line-height:26px;-webkit-line-clamp:2}
-.lk-ink.h-peek .gd-tp{height:74px;flex:none}
+.lk-ink .gd-tp{gap:var(--ts-space-1)}.lk-ink .gd-tp .tp-prev{font-size:var(--ts-size-eyebrow);line-height:1.4}
+.lk-ink .gd-tp .tp-now{font-size:var(--ts-size-lede);line-height:1.4;-webkit-line-clamp:2}
+.lk-ink.h-peek .gd-tp{height:calc(74px * var(--ts-text-step,1));flex:none}
 .lk-ink .gd-lab{font-size:var(--ts-size-eyebrow);line-height:16px}
-.lk-ink .gd-pn{background:none}
-.lk-ink .gd-play{box-shadow:0 0 0 6px var(--ts-highlight)}
-.lk-ink .gd-form{height:48px}.lk-ink .gd-chips{-webkit-mask-image:linear-gradient(90deg,black calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,black calc(100% - 28px),transparent)}
+.lk-ink .gd-form{height:var(--ts-touch-target)}
 .lk-ink .gd-talk{width:48px;height:48px;box-shadow:0 0 0 4px var(--ts-panel),0 0 0 6px var(--ts-highlight)}
-.lk-ink .gd-chips [data-chip]{font-size:var(--ts-size-eyebrow);padding:0 var(--ts-space-3)}
 .gdock.lk-ink.h-full .gd-wrow{flex:1 1 0;min-height:0;display:flex}
-.gd-mini .gd-mback{width:44px;height:44px;color:var(--ts-ink)}
 .lk-ink .gd-hrow{flex-direction:row;align-items:center;gap:var(--ts-space-2)}
+.lk-ink .gd-where+.gd-ctl{margin-top:calc(var(--ts-space-3) - var(--ts-line-width) - var(--ts-space-2))}
 .lk-ink .gd-hrow .gd-seek{flex:1}.lk-ink .gd-hrow .gd-time{font:600 var(--ts-size-eyebrow)/var(--ts-size-body) var(--ts-font-body);color:var(--ts-ink-2);min-width:30px}.lk-ink .gd-hrow .gd-time[data-t=tot]{text-align:right}
+
+/* ===== P3.4a2: the controls are registry parts (components/buttons.js, chips.js, messages.js): the Icon button's disc, kind and size, the
+   chip, the progress bar; the dock sets only where they sit in each Look and the glyph's size in its transport row. Unity: IconButtonView,
+   ChipView and ProgressView in the dock's UXML ===== */
+.gd-ctl .ts-ibtn .ts-icon,.gd-mini .gd-mback .ts-icon,.gd-mnext .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+.gd-ctl .gd-stopb .ts-icon,.gd-mini .gd-mstop .ts-icon,.gd-mini .gd-mpp .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.lk-ink .gd-play .ts-ibtn__disc{box-shadow:0 0 0 calc(var(--ts-space-1) + var(--ts-chosen-border)) var(--ts-highlight)}
+.gd-askbar .gd-send,.gd-form .gd-send{flex:none}
+/* the eyebrow ("Azu · Stop 1 of 10") wraps at a large text size: the head grows (at least the 44 of its controls), the words are whole and
+   never under Aa, Read all or the chevron (Unity: the Label's white-space normal in a row whose height is auto) */
+.gd-head .gd-eye{align-self:center}
+/* the Progress bar (loaded after this file) keeps the Mini's edge line between its insets */
+.gd-mprog.ts-progress{width:auto}
+/* Ink glass Open: the handle's 44 px hit area ends at the panel's top padding (its bar low in it, inside the panel), so it never lies over
+   the head row: the eyebrow, wrapped at Text XL, and Aa stay free to read and tap */
+.lk-ink .gd-handle{top:calc(var(--ts-space-4) + var(--ts-chosen-border) - var(--ts-icon-button-m));place-items:end center;padding-bottom:var(--ts-space-2)}
+/* call 27, B (the finish): parked by the ✦, the mascot stands over the told words' fade at the foot (.gtele, layer 13: it hid Azu there)
+   and under the ✦'s row (15). Unity: the mascot's sort order in the foot band */
+.mascot.az-park{z-index:14}
+/* P3.4a2 (the finish): seven 48 pt targets (Speed, the transport, Play's 52) need 340 pt; Paper's and Ink's rows inside their padding
+   are 332 and 336 (they overflowed). The row reaches a space-2 into the panel's padding each side, its targets whole and none over
+   another. Unity: the controls row's negative horizontal margin */
+.lk-paper .gd-ctl,.lk-ink .gd-ctl{margin-inline:calc(var(--ts-space-2) * -1)}

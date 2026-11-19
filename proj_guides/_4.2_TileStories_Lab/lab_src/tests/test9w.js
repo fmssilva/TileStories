@@ -48,7 +48,8 @@ const url = labUrl('#probe');
   const kcView = async () => { await R('if(G.on)stopTour();G.te.open=false;teDraw&&teDraw();ui.view="card";ui.stop="full";renderPhone(false);""'); await W(300);
     await R('var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-170;""'); return until('!!ph.querySelector(".gbtn-wrap .gbtn")', 4000); };
   const typeQ = async q => { if (!await R('!!ph.querySelector("#gq")&&ph.querySelector("#gq").getClientRects().length>0')) { await tap('.gdock [data-dock="cycle"]'); await until('!!ph.querySelector("#gq")&&ph.querySelector("#gq").getClientRects().length>0', 2000); } await p.click('#ph #gq'); await p.keyboard.type(q); await p.keyboard.press('Enter'); };
-  const chipH = () => R('var c=ph.querySelector(".ga-chip");c?Math.round(c.getBoundingClientRect().height/(ph.getBoundingClientRect().height/ph.offsetHeight)):0');
+  /* merge P3.4a2: the paused chip is the Chip (32 pt drawn in its 48 pt target): its hit area's height, probed up and down from its centre */
+  const chipH = () => R('var c=ph.querySelector(".ga-chip");if(!c)0;else{var q=c.getBoundingClientRect(),k=ph.getBoundingClientRect().height/ph.offsetHeight,cx=q.left+q.width/2,cy=q.top+q.height/2,t=0;for(var d=0;d<=30;d++){var a=document.elementFromPoint(cx,cy-d*k),b=document.elementFromPoint(cx,cy+d*k);if(!(a&&(a===c||c.contains(a)))||!(b&&(b===c||c.contains(b))))break;t=d}Math.max(Math.round(q.height/k),2*t)}');
   const ga = () => R('JSON.stringify({on:G.ga.on,how:G.ga.how,kind:G.ga.g&&G.ga.g.kind,step:G.ga.step,chip:!!ph.querySelector(".ga-chip")})').then(JSON.parse);
   const resumedClock = () => R('new Promise(function(res){var t0=performance.now();(function f(){if(!G.ga.on||performance.now()-t0>12000)res(gaClock());else requestAnimationFrame(f)})()})');
   const backLines = await R('atIntroLines("gameback","en").map(function(x){return x.text})');
@@ -153,7 +154,7 @@ const url = labUrl('#probe');
   await typeQ('Is it about 250 years?'); await until('G.ga.step===2', 4000);
   const h2 = await R('[G.answer,[].map.call(ph.querySelectorAll(".gdbeat .bt-choice"),function(x){return x.classList.contains("ga-out")?1:0}).join(""),G.gd.bt.answered]');
   await typeQ('Which one is the answer?'); await until('G.ga.step===3', 4000);
-  const h3 = await R('[G.answer,[].map.call(ph.querySelectorAll(".ga-row button"),function(x){return x.textContent+":"+Math.round(x.getBoundingClientRect().height/(ph.getBoundingClientRect().height/ph.offsetHeight))}).join("|")]');
+  const h3 = await R('[G.answer,[].map.call(ph.querySelectorAll(".ga-row button"),function(x){var q=x.getBoundingClientRect(),k=ph.getBoundingClientRect().height/ph.offsetHeight,cy=q.top+q.height/2,cx=q.left+q.width/2,t=0;for(var d=0;d<=30;d++){var a=document.elementFromPoint(cx,cy-d*k),b=document.elementFromPoint(cx,cy+d*k);if(!(a&&(a===x||x.contains(a)))||!(b&&(b===x||x.contains(b))))break;t=d}return x.textContent+":"+Math.max(Math.round(q.height/k),2*t)}).join("|")]');
   await tap('.ga-row [data-ga="tell"]'); await until('!!ph.querySelector(".gdbeat .bt-verdict")', 4000);
   const told = await R('[(ph.querySelector(".gdbeat .bt-verdict")||{}).textContent,G.gd.bt&&G.gd.bt.right,G.gd.bt&&G.gd.bt.log&&G.gd.bt.log[0]&&G.gd.bt.log[0].told,!!ph.querySelector(".gdbeat .bt-choice.ok[data-i=\\"0\\"]"),G.ga.on]');
   ok('[ladder] hint 1 from the card\'s words: “Have a look at “Quick facts”: the answer is hiding there.”, a Show me chip, the question still open', /^Have a look at “Quick facts”: the answer is hiding there\.$/.test(h1[0]) && h1[1] === 'b:b_facts' && h1[2] && h1[3] == null, h1);

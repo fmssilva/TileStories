@@ -1,18 +1,15 @@
 /* Detail Card's organisation: the card's and the sections' settings (D.card.cardCfg, D.card.secCfg, D.card.sections, D.card.ctl), the card screen, the Navigation Bar, the section icons. */
-var SICON={info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',book:'<path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/>',
- image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M5 17l5-5 4 4 2-2 3 3"/><circle cx="15.5" cy="9" r="1.5"/>',headphones:'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>',
- play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/>',pin:'<path d="M12 21s-6.5-6.4-6.5-11.2A6.5 6.5 0 0 1 18.5 9.8C18.5 14.6 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>',
- star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',chat:'<path d="M4 5h16v10H9l-5 4z"/>',ar:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'};
-function sicon(k,sz){return '<svg viewBox="0 0 24 24" width="'+(sz||18)+'" height="'+(sz||18)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(SICON[k]||SICON.info)+'</svg>'}
+/* a section's icon: components/registry.js's UI icon (the one line set), at the use's size; an unknown key draws info */
+function sicon(k,sz){return uiIcon(SECTION_ICONS.indexOf(k)>=0?k:"info",null,sz||18)}
 var SCOLOURS=[["about","Terracotta"],["stories","Wine"],["media","Azulejo Blue"],["listen","River Green"],["play","Brick Red"],["visit","Indigo"],["accent2","Accent"]];
 D.card.cardCfg={enabled:true,openAt:"half",halfMax:0.40,peekNext:false,tapOutside:true,layout:"scroll",topBand:"fade",audioOverlap:"fade",keepAudio:true};
 D.card.secCfg={look:"open",start:"tiles",divider:"none",colour:"section",intensity:0.12,tint:120,order:"sections"};
 D.card.sections=[
  {id:"about",name:T("About","Sobre"),icon:"info",colour:"about",shown:true,start:"inherit",kinds:["Header","Quick Facts","Status","Inline","Actions"]},
- {id:"stories",name:T("Stories","Histórias"),icon:"book",colour:"stories",shown:true,start:"inherit",kinds:["Story","Timeline","Compare Points","Dialogue"]},
+ {id:"stories",name:T("Stories","Histórias"),icon:"bookOpen",colour:"stories",shown:true,start:"inherit",kinds:["Story","Timeline","Compare Points","Dialogue"]},
  {id:"media",name:T("Media","Multimédia"),icon:"image",colour:"media",shown:true,start:"inherit",kinds:["Gallery","Before and After","Hotspot Image","Video","3D Model","360 Panorama"]},
  {id:"listen",name:T("Listen","Ouvir"),icon:"headphones",colour:"listen",shown:true,start:"inherit",kinds:["Audio Guide"]},
- {id:"play",name:T("Play","Jogar"),icon:"play",colour:"play",shown:true,start:"inherit",kinds:["Knowledge Check","Poll","Collect","Feedback","Place In AR"]},
+ {id:"play",name:T("Play","Jogar"),icon:"playRound",colour:"play",shown:true,start:"inherit",kinds:["Knowledge Check","Poll","Collect","Feedback","Place In AR"]},
  {id:"visit",name:T("Visit","Visitar"),icon:"pin",colour:"visit",shown:true,start:"inherit",kinds:["Wall Locator","Today Map","Related","Practical Info","Sources","Contents"]}];
 D.card.ctl={bar:{on:true,pos:"bottom",indicator:"raised",depth:1,iconColour:"section",labels:"both",hide:false},jump:{motion:"smooth",opens:"full"},
  top:{title:true,settings:true},crumb:"pages",prevnext:true,openrow:"nudge",locate:{on:true,style:"pin_label",colour:"teal",size:1,float:true},sticky:"auto"};

@@ -47,14 +47,15 @@ function text(rootSel){var res=[];roots(rootSel||TEXTROOTS).forEach(function(rt)
     var B=bgs(own);var bases=B.glass?behind():[{r:0,g:0,b:0,a:1}];
     fcs.forEach(function(f0){var f1=Object.assign({},f0,{a:f0.a*o});B.alts.forEach(function(L){bases.forEach(function(bs){var bg=compose(L,bs),t=over(f1,bg),v=cr(t,bg);if(v<worst){worst=v;wb=bg}})})});
     res.push({t:n.nodeValue.trim().slice(0,28),in:name(rt),el:name(e),cr:+worst.toFixed(2),glass:B.glass,bg:wb?[Math.round(wb.r),Math.round(wb.g),Math.round(wb.b)]:null})}});return res}
-/* a target's hit area: probed 21.5 px each side of its centre (a larger hit area than its drawing counts; a layer over it does not) */
+/* a target's hit area: probed 20 px each side of its centre, and 44 x 44 drawn or, for a part drawn smaller, probed 21.5 px each side (merge
+   P3.4a2: the 32 pt chip in its 48 pt target: a larger hit area than its drawing counts; a layer over it does not) */
 var covered=[];function targets(){var out=[],seen=[];covered=[];roots(TEXTROOTS+",.mascot,.azfab").forEach(function(rt){var list=[].slice.call(rt.querySelectorAll(TARGET));if(rt.matches(".gdbub,.mascot,.azfab,.gbtn-wrap .gbtn")||rt.matches(TARGET))list.unshift(rt);
     if(rt.matches(".gbtn-wrap"))list=list.concat([].slice.call(rt.querySelectorAll(".gbtn")));
     list.forEach(function(e){if(seen.indexOf(e)>=0||!shown(e))return;var cs=getComputedStyle(e);if(cs.pointerEvents==="none"||e.disabled)return;if(e.tagName==="INPUT"&&e.type==="hidden")return;seen.push(e);
       var r=R(e),cx=r.l+r.w/2,cy=r.t+r.h/2;for(var a=e.parentElement;a&&a!==ph;a=a.parentElement){var ac=getComputedStyle(a);if(ac.overflowX!=="visible"||ac.overflowY!=="visible"){var q=R(a);if(cx<q.l||cx>q.r||cy<q.t||cy>q.b)return}}
       var c0=document.elementFromPoint(cx,cy);if(c0&&c0!==e&&!e.contains(c0)&&!c0.contains(e)){covered.push(name(e)+" under "+name(c0));return}
-      var pts=[[cx-20,cy],[cx+20,cy],[cx,cy-20],[cx,cy+20]],hit=pts.map(function(p){var h=document.elementFromPoint(p[0],p[1]);return!!h&&(h===e||e.contains(h))});
-      out.push({el:name(e),in:name(rt),w:+r.w.toFixed(1),h:+r.h.toFixed(1),ok:hit.every(Boolean)&&r.w>=43.5&&r.h>=43.5,hit:hit.map(function(x){return x?1:0}).join("")})})});return out}
+      var at=function(d){return[[cx-d,cy],[cx+d,cy],[cx,cy-d],[cx,cy+d]].map(function(p){var h=document.elementFromPoint(p[0],p[1]);return!!h&&(h===e||e.contains(h))})},hit=at(20),far=at(21.5);
+      out.push({el:name(e),in:name(rt),w:+r.w.toFixed(1),h:+r.h.toFixed(1),ok:hit.every(Boolean)&&((r.w>=43.5&&r.h>=43.5)||far.every(Boolean)),hit:hit.map(function(x){return x?1:0}).join("")})})});return out}
 /* the words being told: the told block's text in view, and the captions' current line */
 /* at a seam (a beat card showing) no step is being told; a game inside a step (the strip, the word card) is judged against it */
 function told(){var out=[],sv=R(scr);if(G.on&&!(G.gd&&G.gd.bt)&&typeof stepEl==="function"){var st=stepEl(D.tour.guideSteps[G.i]);if(st){var w=document.createTreeWalker(st,NodeFilter.SHOW_TEXT),n,rg=document.createRange();
@@ -101,5 +102,9 @@ function hero(){var h=scr.querySelector(".hero");if(!h)return null;var W=[],rg=d
   roots(COVER).forEach(function(e){if(e.closest(".gdock"))return;var r=coverRect(e),a=0;W.forEach(function(x){a+=deep(r,x.r)});if(a>.5)out.push({el:name(e),px:Math.round(a)})});
   return{n:W.length,words:W.map(function(x){return x.t}).filter(function(t,i,a){return a.indexOf(t)===i}),over:out,btn:!!(h.querySelector(".gstart")&&shown(h.querySelector(".gstart")))}}
 function focal(){var out=[];FOCAL.forEach(function(s){roots(s).forEach(function(e){if(out.indexOf(e)<0)out.push(e)})});return out.map(name)}
-function audit(){SAMPLES=null;var tg=targets();return{targets:tg,covered:covered.slice(),text:text(),words:overWords(),inside:inside(),focal:focal(),ph:[ph.offsetWidth,ph.offsetHeight]}}
-return{audit:audit,text:text,targets:targets,told:told,overWords:overWords,inside:inside,focal:focal,sign:sign,azuInk:azuInk,hero:hero,col:col,cr:cr}})();true`;
+/* merge P3.4a2: the words' roll (the teleprompter's line change: .gd-tp.tp-up, 24 px up from .35 opacity in a slow duration) is motion,
+   not a state: a text measured mid-roll is the line on its way to its place, so an audit that saw a roll (at its start or end) is taken
+   again once it has landed (test9s); the words at rest are held to 4.5:1 like every other */
+function rolling(){return document.getAnimations().some(function(a){return a.animationName==="tpup"&&a.playState==="running"&&a.effect&&a.effect.target&&ph.contains(a.effect.target)})}
+function audit(){SAMPLES=null;var r0=rolling(),tg=targets();var o={targets:tg,covered:covered.slice(),text:text(),words:overWords(),inside:inside(),focal:focal(),ph:[ph.offsetWidth,ph.offsetHeight]};o.rolling=r0||rolling();return o}
+return{audit:audit,rolling:rolling,text:text,targets:targets,told:told,overWords:overWords,inside:inside,focal:focal,sign:sign,azuInk:azuInk,hero:hero,col:col,cr:cr}})();true`;

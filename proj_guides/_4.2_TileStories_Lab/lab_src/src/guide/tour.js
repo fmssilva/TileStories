@@ -87,7 +87,9 @@ function runStep(){if(G.on&&firstAnswer("runStep.travel",D.tour.guideSteps[G.i])
   if(el){el.classList.add("gfocus");var y=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-80;tourScroll(Math.max(0,st.ref==="hero"?0:y))}
   if(st.act==="teaser")teaser(true);
   var text=stepText(st),target=st.act==="read"&&D.guide.highlight&&el?el.querySelector(".el-par,.el-lede"):null;if(target)wrapWords(target);
-  renderGuide(text);moveMascot(el);
+  /* call 27: a new step does not move the mascot now (it would glide over the words scrolling to the block): guide/dock.js's azuPlace places
+     it when the scroll lands; only a first tile is placed at once */
+  renderGuide(text);if(G.azNew)moveMascot(el);
   if(st.act==="try"&&D.guide.coach&&el)coach(el,st.wait);
   say(text,function(k){markWord(k,target)},function(){if(!G.on||G.paused)return;emit("tourStep.ended",st);
     if(st.act==="try"&&D.guide.coach){G.waiting=true;renderGuide(text);G.timer=setTimeout(function(){if(G.waiting){G.waiting=false;next()}},9000);return}
@@ -107,7 +109,7 @@ function coach(el,kind){var c=document.createElement("div");c.className="gcoach"
    a point drawn as a crop of the wall keeps its crop, round 16b); after it, the point's own picture again (heroPaint) */
 function teaser(on){var h=scr.querySelector(".hero");if(!h)return;h.classList.toggle("teasing",on&&motionOf("ambient loop")==="play");clearInterval(G.tz);
   var imgs=heroPics();if(on&&motionOf("ambient loop")==="play"&&imgs.length>1){var i=0;G.tz=setInterval(function(){if(!G.on||G.paused)return;i=(i+1)%imgs.length;if(i)h.style.backgroundImage="url("+imgs[i]+")";else heroPaint(h)},2600)}else if(!on)heroPaint(h)}
-function renderGuide(text){var typing=document.activeElement&&document.activeElement.id==="gq"?{v:document.activeElement.value,at:document.activeElement.selectionStart}:null;["gbar","gcap","mascot","gask","gresume"].forEach(function(c){var o=ph.querySelector("."+c);if(o)o.remove()});var pt=document.getElementById("ptool");if(pt)pt.style.display=G.on?"none":"";
+function renderGuide(text){var typing=document.activeElement&&document.activeElement.id==="gq"?{v:document.activeElement.value,at:document.activeElement.selectionStart}:null,oldM=ph.querySelector(".mascot"),oldTop=oldM&&oldM.style.top;["gbar","gcap","mascot","gask","gresume"].forEach(function(c){var o=ph.querySelector("."+c);if(o)o.remove()});var pt=document.getElementById("ptool");if(pt)pt.style.display=G.on?"none":"";
   if(!G.on){var nb0=document.getElementById("navbar");if(nb0&&ui.view==="card")nb0.style.display=D.card.ctl.bar.on&&ui.stop!=="peek"&&ui.stop!=="closed"?"":"none"}else{
   var nb=document.getElementById("navbar");if(nb)nb.style.display="none";var lp=ph.querySelector(".ts-locate");if(lp)lp.remove();
   var st=D.tour.guideSteps[G.i],t=text!=null?text:stepText(st);
@@ -117,7 +119,10 @@ function renderGuide(text){var typing=document.activeElement&&document.activeEle
    '<button type="button" data-g="prev" aria-label="'+TXH("guide_ctrl_prev")+'">&#9198;</button><button type="button" data-g="'+(G.paused?"play":"pause")+'" aria-label="'+(G.paused?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+(G.paused?"&#9654;":"&#10074;&#10074;")+'</button><button type="button" data-g="next" aria-label="'+TXH("guide_ctrl_next")+'">&#9197;</button>'+
    '<button type="button" data-g="mute" aria-pressed="'+!!P.guide.mute+'" aria-label="'+TXH("guide_ctrl_mute")+'">'+(P.guide.mute?"&#128263;":"&#128266;")+'</button><button type="button" data-g="cc" aria-pressed="'+guideSetting("captions")+'">'+TXH("guide_ctrl_captions")+'</button>'+
    (D.guide.ask!=="off"?'<button type="button" data-g="ask" class="askb">'+(TXH("guide_ask_button"))+'</button>':"")+'<button type="button" data-g="stop" aria-label="'+TXH("guide_ctrl_stop")+'">&#10005;</button></div>';ph.appendChild(bar);
-  if(guideSetting("mascot")){var m=document.createElement("div");m.className="mascot"+(motionOf("mascot")!=="play"?" still":"")+(G.utter||G.timer?" talk":"");m.innerHTML=MASCOT;m.style.top="120px";ph.appendChild(m);var el=st.ref==="hero"?scr.querySelector(".hero"):scr.querySelector('[data-ref="'+st.ref+'"]');moveMascot(el)}
+  if(guideSetting("mascot")){var m=document.createElement("div");m.className="mascot"+(motionOf("mascot")!=="play"?" still":"")+(G.utter||G.timer?" talk":"");m.innerHTML=MASCOT;m.style.top=oldTop||"120px";ph.appendChild(m);var el=st.ref==="hero"?scr.querySelector(".hero"):scr.querySelector('[data-ref="'+st.ref+'"]');
+    /* call 27: the new tile takes the old one's place and waits there (guide/dock.js's azuPlace moves it once the scroll lands or the told
+       line changes at rest); only a first tile is placed at once */
+    G.azNew=!oldTop;if(!oldTop)moveMascot(el)}
   /* paused: a Resume pill (with the dock, its own Play at Mini and the guide button's at Compact offer it) */
   if(G.paused&&!G.askOpen&&!dockOn()){var rs=document.createElement("button");rs.type="button";rs.className="gresume";rs.dataset.g="play";rs.textContent=TXT("guide_resume");ph.appendChild(rs)}
   if(G.askOpen){var a=document.createElement("div");a.className="gask";var ai=D.guide.ask==="ai";
@@ -129,7 +134,7 @@ function renderGuide(text){var typing=document.activeElement&&document.activeEle
 /* ----- hooks into the card: hero button, Guide block, gestures, take-over ----- */
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   if(D.guide.heroButton){var w=d.querySelector(".hero .w");if(w)w.insertAdjacentHTML("beforeend",'<button type="button" class="gstart" data-g="start">&#9654; '+TXH("guide_start")+' · '+esc(tourLength(tourMinutes()))+'</button>')}
-  if(D.guide.block){var ab=d.querySelector('[data-ref="sec:about"] .ts-opener');if(ab)ab.insertAdjacentHTML("afterend",'<div class="item" data-ref="b:b_guide"><button type="button" class="gblock" data-g="start"><span class="gm">'+(guideSetting("mascot")?mascotStill():sicon("play",48))+'</span><span><b>'+esc(nameIn(TXT("guide_block_title"),"{0}",L(D.poi.hero.title)))+'</b><small>'+esc(fmt(TXT("guide_block_line"),tourLength(tourMinutes())))+'</small></span></button></div>')}
+  if(D.guide.block){var ab=d.querySelector('[data-ref="sec:about"] .ts-opener');if(ab)ab.insertAdjacentHTML("afterend",'<div class="item" data-ref="b:b_guide"><button type="button" class="gblock" data-g="start"><span class="gm">'+(guideSetting("mascot")?mascotStill():sicon("playRound",48))+'</span><span><b>'+esc(nameIn(TXT("guide_block_title"),"{0}",L(D.poi.hero.title)))+'</b><small>'+esc(fmt(TXT("guide_block_line"),tourLength(tourMinutes())))+'</small></span></button></div>')}
   return d.innerHTML});
 ph.addEventListener("click",function(e){var t=e.target,g=t.closest("[data-g]");
   if(t.closest("[data-flip]"))gesture("flip");if(t.closest(".kq button"))gesture("answer");
