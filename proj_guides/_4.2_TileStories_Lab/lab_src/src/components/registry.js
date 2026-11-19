@@ -35,6 +35,17 @@ function compCls(id,mods){var c=COMPONENTS[id].cls;return c+" "+compOptCls(id)+(
 // One part for one use
 function compHtml(id,p){return COMPONENTS[id].html(p||{})}
 
+/* ----- the fits: a component whose form depends on its measured size (a chip row that overflows, a segmented group whose words do not
+   fit) registers one measure; they run whenever the phone's parts change (a draw, an overlay, the guide's layer: the observer's callback,
+   once per batch of changes, before the next paint) and after a profile change, next frame (Unity: the View's GeometryChangedEvent) ----- */
+var COMP_FITS=[];
+// Register one measure (fn(root))
+function compFit(fn){COMP_FITS.push(fn)}
+// Run every measure on the phone now (a fit toggles classes only, so it never wakes the observer again)
+function compFitAll(){COMP_FITS.forEach(function(fn){fn(ph)})}
+new MutationObserver(compFitAll).observe(ph,{childList:true,subtree:true});
+on("profileChanged",function(){requestAnimationFrame(compFitAll)});
+
 /* ----- the UI icons (EDITOR_INDEX 1.2's look assets: one line set on the 24 grid, drawn at --ts-icon-stroke; Unity: CardIcons.VectorGlyph
    and sprites) ----- */
 var UI_ICONS={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',back:'<path d="M15 5l-7 7 7 7"/>',chev:'<path d="M9 5l7 7-7 7"/>',
@@ -47,11 +58,20 @@ var UI_ICONS={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',close:'<path d="M6 6l12
   up:'<path d="M5 15l7-7 7 7"/>',spark:'<path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/>',
   list:'<path d="M4 6h16M4 12h16M4 18h16"/>',frame:'<path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4"/>',
   people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6M15 20c0-2.8 1.1-4.5 2.8-4.5S21 17.2 21 20"/>',
-  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',expert:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/>'};
+  compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',expert:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/>',
+  /* the guide's glyphs (P3.4a): the dock's transport and fields, the ✦ menu, the tour end */
+  down:'<path d="M5 9l7 7 7-7"/>',pause:'<rect x="6.5" y="5" width="3.5" height="14" rx="1.2"/><rect x="14" y="5" width="3.5" height="14" rx="1.2"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>',prev:'<path d="M6 5v14M19 5l-9 7 9 7z"/>',
+  next:'<path d="M18 5v14M5 5l9 7-9 7z"/>',mute:'<path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/>',keyboard:'<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M7 14h10"/>',
+  send:'<path d="M5 12h14M13 6l6 6-6 6"/>',all:'<path d="M7 10l5-5 5 5M7 14l5 5 5-5"/>',lines:'<path d="M4 7h16M4 12h16M4 17h10"/>',wave:'<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>',
+  back10:'<path d="M4.9 8.6A9 9 0 1 1 3 12.6M3.6 3.8l1.3 4.8 4.8-1.2M9.4 9.4v6.2M15 9.4c1.3 0 2 1.4 2 3.1s-.7 3.1-2 3.1-2-1.4-2-3.1.7-3.1 2-3.1z"/>',
+  fwd10:'<path d="M19.1 8.6A9 9 0 1 0 21 12.6M20.4 3.8l-1.3 4.8-4.8-1.2M8.4 9.4v6.2M14 9.4c1.3 0 2 1.4 2 3.1s-.7 3.1-2 3.1-2-1.4-2-3.1.7-3.1 2-3.1z"/>',
+  again:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/>',chat:'<path d="M5 6h14v9H9l-4 3.5z"/>',eye:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/>',
+  help:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.6v.4"/>',try:'<path d="M4 7.5l1.8 1.8L9.2 6M12.5 8h7.5M4 15.5l1.8 1.8 3.4-3.3M12.5 16h7.5"/>',
+  sparkles:'<path d="M11 3.2c.65 4.9 3.55 7.8 8.4 8.4-4.85.65-7.75 3.55-8.4 8.4-.65-4.85-3.55-7.75-8.4-8.4 4.85-.6 7.75-3.5 8.4-8.4ZM19 2.2c.25 1.45.95 2.15 2.4 2.4-1.45.25-2.15.95-2.4 2.4-.25-1.45-.95-2.15-2.4-2.4 1.45-.25 2.15-.95 2.4-2.4Z"/>'};
 // the glyphs this set added for the card's states and panels (P3.3b2), listed in the ThemeAsset's additions for Unity's CardIcons
-var UI_ICON_NEW=["list","frame","people","compass","expert"];
-// One icon (currentColor, the theme's icon line)
-function uiIcon(k){return'<svg class="ts-icon" viewBox="0 0 24 24" aria-hidden="true">'+(UI_ICONS[k]||"")+'</svg>'}
+var UI_ICON_NEW=["list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles"];
+// One icon (currentColor, the theme's icon line); mod "fill": the glyph filled as well (the dock's transport, the ✦ mark, the quiz star)
+function uiIcon(k,mod){return'<svg class="ts-icon'+(mod?" ts-icon--"+mod:"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(UI_ICONS[k]||"")+'</svg>'}
 
 /* ----- the kit page (Lab only: App › Design system's demo; W's kit pages) ----- */
 // One variant with its name under it

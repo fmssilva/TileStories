@@ -43,7 +43,7 @@ function gdMascot(){return gbAzu()?ph.querySelector(".azfab"):null}
    (Mascot Off; Guide button = ✦ only with the mascot on), so a bubble with no voice and no Azu still says who speaks; not a tap target, it
    covers no word (the words start after it). With Azu shown (beside the ✦, or the guide's Azu in a tour), nothing changes. Unity: a child
    VisualElement of the bubble (position absolute, the ✦ sprite, picking-mode Ignore), the label's padding-left past it */
-function gdSign(){return gdMascot()||G.on&&ph.querySelector(".mascot")?"":'<i class="gdsign" aria-hidden="true">'+GBSTAR+'</i>'}
+function gdSign(){return gdMascot()||G.on&&ph.querySelector(".mascot")?"":'<i class="gdsign" aria-hidden="true">'+uiIcon("sparkles","fill")+'</i>'}
 /* what a tip must keep clear of: the words on the wall (marker and point names, Azu's remark), the markers, the ✦, the bar, the preview
    bar, and during a tour the block being told */
 function gdObstacles(){var out=[];
@@ -247,7 +247,7 @@ function gdWalkCard(fromId){if(G.on)stopTour();setOverlay("settings",false);setO
 on("stopTour.after",function(){if(ui.howSaved){D.tour.guideSteps=ui.howSaved;ui.howSaved=null}});
 on("runStep.after",function(){var st=D.tour.guideSteps[G.i];if(G.on&&st&&st.sel){var el=ph.querySelector(st.sel);if(el){el.classList.add("gfocus");moveMascot(el)}}});
 on("clearGuideMarks.after",function(){ph.querySelectorAll(".gfocus").forEach(function(x){x.classList.remove("gfocus")})});
-on("settingsPanel.html",function(h){var g=gdGroupById("howto");return g&&g.on!==false&&g.inSettings?h.replace(/<\/div>$/,'<button type="button" class="vhow" data-howto="1">'+TXH("settings_how")+' &#8250;</button></div>'):h});
+on("settingsSlot.help",function(h){var g=gdGroupById("howto");return g&&g.on!==false&&g.inSettings?h+'<button type="button" class="vhow" data-howto="1">'+TXH("settings_how")+' &#8250;</button>':h});
 ph.addEventListener("click",function(e){if(e.target.closest("[data-howto]")){e.stopPropagation();gdWalk("Settings")}},true);
 
 /* ----- round 6, the look (_3.8 section 4). Focus per item: None / Glint / Ring / Spotlight.
@@ -313,11 +313,10 @@ function gdLineCount(text,form,btn){var key=ph.offsetWidth+"|"+form+"|"+(btn?1:0
 /* ----- Settings › The guide: Tips (All / Essentials only / Off: "You can always tap ✦ for help"), Tips stay until I tap them (Off by
    default), Show the tips again (the memory reset, an Undo toast, no popup). Unity: the Settings panel's toggles (PlayerPrefs-free: the
    guidance memory JSON), the toast a VisualElement with a scheduled hide ----- */
-on("settingsPanel.html",function(h){var d=document.createElement("div");d.innerHTML=h;var g=d.querySelector(".vguide");if(!g)return h;var Pl=gdPrefs(),
-    o=function(k,v,lab,cur){return'<button type="button" data-gdpref="'+k+'|'+v+'" aria-pressed="'+(String(cur)===v)+'">'+esc(lab)+'</button>'};
-  g.insertAdjacentHTML("beforeend",'<div class="vtips"><small>'+TXH("settings_tips")+'</small><div class="vo">'+o("tips","all",TXT("settings_tips_all"),Pl.tips)+o("tips","essentials",TXT("settings_tips_ess"),Pl.tips)+o("tips","off",TXT("settings_tips_off"),Pl.tips)+'</div>'+
-    (Pl.tips==="off"?'<p class="vnote">'+TXH("settings_tips_off_note")+'</p>':"")+'<small>'+TXH("settings_tips_stay")+'</small><div class="vo">'+o("stay","true",TXT("settings_on"),String(!!Pl.stay))+o("stay","false",TXT("settings_off"),String(!!Pl.stay))+'</div>'+
-    '<button type="button" class="vagain" data-gdagain="1">'+TXH("settings_tips_again")+'</button></div>');return d.innerHTML});
+on("settingsSlot.guide",function(h){var Pl=gdPrefs();
+  return h+'<div class="vtips">'+settingsSeg(TXT("settings_tips"),"vtipsel","gdpref","tips",[["all",TXT("settings_tips_all")],["essentials",TXT("settings_tips_ess")],["off",TXT("settings_tips_off")]],Pl.tips)+
+    (Pl.tips==="off"?'<p class="vnote">'+TXH("settings_tips_off_note")+'</p>':"")+settingsSwitch(TXT("settings_tips_stay"),"vstay","gdpref","stay",!!Pl.stay)+
+    '<button type="button" class="vagain" data-gdagain="1">'+TXH("settings_tips_again")+'</button></div>'});
 function gdToast(text,undo,more){ph.querySelectorAll(".gdtoast").forEach(function(x){x.remove()});clearTimeout(G.gd.toastT);var d=document.createElement("div");d.className="gtoast gdtoast"+(more?" gdtoast-2":"");d.setAttribute("role","status");
   d.innerHTML='<span>'+esc(text)+(more?'<small class="gdtoast-try">'+esc(more)+'</small>':"")+'</span>'+(undo?'<button type="button" data-gdundo="1">'+TXH("gd_undo")+'</button>':"");ph.appendChild(d);G.gd.toastT=setTimeout(function(){d.remove()},6000);return d}
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdpref],[data-gdagain],[data-gdundo]");if(!t)return;e.stopPropagation();
@@ -414,8 +413,7 @@ function gdTryHtml(){var V=P.gdVisitor,rows=gdTryDefs(),c=gdTryCount(V,rows),all
 on("renderPhone.after",function(){var o=ph.querySelector(".gdtry");if(o)o.remove();if(overlayOn("try")&&G.gd.tryOwner!=null&&G.gd.tryOwner!==G.demoSeq){setOverlay("try",false);G.gd.tryOwner=null}
   if(!overlayOn("try")||ui.view!=="card"||noDraw)return;ph.insertAdjacentHTML("beforeend",gdTryHtml())});
 /* Settings › The guide: Things to try › (the same sheet), after Show the tips again */
-on("settingsPanel.html",function(h){var d=document.createElement("div");d.innerHTML=h;var g=d.querySelector(".vtips");if(!g||!gdTryDefs().length)return h;
-  g.insertAdjacentHTML("beforeend",'<button type="button" class="vtry" data-gdtry="settings"><span>'+TXH("gd_try")+'</span><span aria-hidden="true">&#8250;</span></button>');return d.innerHTML});
+on("settingsSlot.guide",function(h){return gdTryDefs().length?h+'<button type="button" class="vtry" data-gdtry="settings"><span>'+TXH("gd_try")+'</span><span aria-hidden="true">&#8250;</span></button>':h});
 /* Show me: the visitor taken to the target (a marker: the wall; a cue: the card at its element; the guide's Pause: a tour at Mini; the ✦:
    where it shows, else the wall), then the gesture once; while it plays the scheduler is quiet (context.showing) */
 function gdTryShow(id,from){var it=gdTryItem(id);if(!it)return false;var why=gdPullGate();if(why){gdLog("skipped","Show me ("+it.label+"): "+why);return false}
@@ -596,7 +594,7 @@ function gdQuizMic(){return!!(window.SpeechRecognition||window.webkitSpeechRecog
 function gdQuizAsk(){var B=G.gd.bt;if(!B||B.kind!=="finale")return;var q=gdQuizQ(B,B.k),n=B.qs.length;B.answered=null;gdBeatEye(fmt(TXT("tour_q_of"),B.k+1,n).toUpperCase());
   var say=D.guidance.items.quizfinale.answers==="tapsay";
   gdBeatBody('<div class="bt-choices" role="group" aria-label="'+esc(L(q.q))+'">'+q.a.map(function(a,i){return'<button type="button" class="bt-choice" data-gdbt="ans" data-i="'+i+'"><span class="bt-mark" aria-hidden="true"></span><span>'+esc(L(a))+'</span></button>'}).join("")+'</div>'+
-    '<div class="bt-row"><span class="bt-hint">'+TXH(say?"tour_tapsay":"tour_tap")+'</span>'+(gdQuizMic()?'<button type="button" class="bt-mic" data-talk="1" aria-label="'+TXH("dock_ask")+'">'+MIC+'</button>':"")+gdBeatChip("unsure",TXT("tour_notsure"),"",0)+'</div>',gdQuizFoot());
+    '<div class="bt-row"><span class="bt-hint">'+TXH(say?"tour_tapsay":"tour_tap")+'</span>'+(gdQuizMic()?'<button type="button" class="bt-mic" data-talk="1" aria-label="'+TXH("dock_ask")+'">'+uiIcon("mic")+'</button>':"")+gdBeatChip("unsure",TXT("tour_notsure"),"",0)+'</div>',gdQuizFoot());
   gdBeatSay(L(q.q))}
 /* an answer: a tap (i), Not sure (-1), or the recogniser's text matched (guidance/scheduler.js's gdQuizMatch) */
 function gdQuizAns(i,how){var B=G.gd.bt;if(!B||B.kind!=="finale"||B.answered!=null)return;var q=gdQuizQ(B,B.k),ok=+q.ok,told=how==="told",right=!told&&i===ok;if(told)i=-1;B.answered=i;if(right)B.right++;
@@ -642,8 +640,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdbt]");if
 /* the card follows the dock (a height change, a new step drawn) */
 on("renderGuide.after",function(){if(ph.querySelector(".gdbeat"))gdBeatPlace()});
 /* Settings › The guide › Games on the tour (On / Off: the quiz and Guess the year; the breather is not a game) */
-on("settingsPanel.html",function(h){var d=document.createElement("div");d.innerHTML=h;var g=d.querySelector(".vtips");if(!g)return h;var Pl=gdPrefs(),cur=Pl.games||"on",o=function(v,lab){return'<button type="button" data-gdpref="games|'+v+'" aria-pressed="'+(cur===v)+'">'+esc(lab)+'</button>'};
-  g.insertAdjacentHTML("beforeend",'<div class="vgames"><small>'+TXH("settings_games")+'</small><div class="vo">'+o("on",TXT("settings_on"))+o("off",TXT("settings_off"))+'</div></div>');return d.innerHTML});
+on("settingsSlot.guide",function(h){var on=(gdPrefs().games||"on")==="on";return h+'<div class="vgames">'+settingsSwitch(TXT("settings_games"),"vgamesel","gdpref","games",on,on?"off":"on")+'</div>'});
 
 /* ----- round 13, the tail (`.gdstrip`): a beat's chips that stay up while the tour goes on (the quiz promise's Deal / No quiz, thanks;
    Don't say it!'s Let's play / Not now), and Don't say it!'s word card with its pip and, at Compact or with Mascot Off, its Heard it!

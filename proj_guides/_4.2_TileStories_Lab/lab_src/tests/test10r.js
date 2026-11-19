@@ -4,7 +4,7 @@
 // [rule] reduceMotionFor(pick, level, phoneReduce) over the level (follow, calm, reduced) x the visitor (phone, reduced) x the phone (on,
 //   off): reduced by the wall's level, the visitor's Reduced, or the phone when the visitor's pick is The phone's; calm is the level
 //   Calm; why names the first reason (the wall, the visitor, the phone; Calm alone: the wall; nothing: "");
-// [kinds] motionOfFor over every kind and level: every value one of play, fade, cut, still, off; Follow plays everything; Calm stops
+// [kinds] motionOfFor over every kind and level: every value one of play, fade, cut, still, hold, off; Follow plays everything; Calm stops
 //   only the ambient loops, a video's autoplay and a 3D model's spin (the transitions stay); Reduced: a transition, an entrance and a
 //   travel and a feedback flash fade (Under Reduce Motion = Fades) or cut (Cuts), a scroll jumps, the loops stop; the visitor's gate only ever picks a quieter
 //   form (no level louder than the one before); the six kinds P4.0's effect resolver reads exist (call 18); an unknown kind throws;
@@ -46,19 +46,19 @@ ok('[rule] the visitor\'s Reduced wins whatever the phone says ("the visitor"); 
 ok('[rule] Calm alone is not reduced (the transitions stay) and says "the wall"; Calm with the phone asking is reduced and calm', !F('phone', 'calm', false).reduce && F('phone', 'calm', false).calm && F('phone', 'calm', false).why === 'the wall' && F('phone', 'calm', true).reduce && F('phone', 'calm', true).calm);
 
 // ---------- [kinds] ----------
-const KINDS = Object.keys(cx.MOTION_KINDS), VALS = ['play', 'fade', 'cut', 'still', 'off'];
+const KINDS = Object.keys(cx.MOTION_KINDS), VALS = ['play', 'fade', 'cut', 'still', 'hold', 'off'];
 const M = { follow: { reduce: false, calm: false }, calm: { reduce: false, calm: true }, reduced: { reduce: true, calm: false } };
 const of = (k, lv, red) => cx.motionOfFor(k, M[lv], red || 'fade');
 const table = {}; KINDS.forEach(k => { table[k] = ['follow', 'calm', 'reduced'].map(lv => of(k, lv)).concat(of(k, 'reduced', 'cut')) });
-ok('[kinds] every kind\'s every value is play, fade, cut, still or off (' + KINDS.length + ' kinds)', KINDS.length >= 15 && KINDS.every(k => table[k].every(v => VALS.includes(v))), table);
+ok('[kinds] every kind\'s every value is play, fade, cut, still, hold or off (' + KINDS.length + ' kinds)', KINDS.length >= 15 && KINDS.every(k => table[k].every(v => VALS.includes(v))), table);
 ok('[kinds] Follow plays every kind', KINDS.every(k => table[k][0] === 'play'));
 const calmStops = KINDS.filter(k => table[k][1] !== 'play').sort();
 ok('[kinds] Calm stops only the ambient loops, a video\'s autoplay and a 3D model\'s spin; every other kind (transitions, entrances, travel, scrolls) plays', JSON.stringify(calmStops) === JSON.stringify(['3D auto-spin', 'ambient loop', 'video']), calmStops);
-ok('[kinds] Reduced, Fades (the default): a transition, an entrance, a travel and a feedback flash fade; a scroll and the voice\'s glide cut; the loops, a scroll effect, the finger, the hand off; the mascot and a cue still; a progress bar plays',
+ok('[kinds] Reduced, Fades (the default): a transition, an entrance, a travel and a feedback flash fade; a scroll and the voice\'s glide cut; the loops, a scroll effect, the finger, the hand off; the mascot still; a cue holds (call 25 G17: still for its reading time, then a fade); a progress bar plays',
   ['transition', 'entrance', 'travel', 'feedback'].every(k => table[k][2] === 'fade') && table['scroll to'][2] === 'cut' && table['follow the voice'][2] === 'cut' &&
-  ['ambient loop', 'scroll effect', 'follow the finger', 'hand', '3D auto-spin'].every(k => table[k][2] === 'off') && table.mascot[2] === 'still' && table.cue[2] === 'still' && table.progress[2] === 'play' && table.video[2] === 'still');
+  ['ambient loop', 'scroll effect', 'follow the finger', 'hand', '3D auto-spin'].every(k => table[k][2] === 'off') && table.mascot[2] === 'still' && table.cue[2] === 'hold' && table.progress[2] === 'play' && table.video[2] === 'still');
 ok('[kinds] Reduced, Cuts: the transition, the entrance, the travel and the feedback flash cut; nothing else changes with the option', ['transition', 'entrance', 'travel', 'feedback'].every(k => table[k][3] === 'cut') && KINDS.filter(k => !['transition', 'entrance', 'travel', 'feedback'].includes(k)).every(k => table[k][3] === table[k][2]));
-const loud = { play: 3, fade: 2, cut: 1, still: 1, off: 0 };
+const loud = { play: 3, fade: 2, cut: 1, still: 1, hold: 1, off: 0 };
 ok('[kinds] the visitor\'s gate only ever picks a quieter form: Follow >= Calm >= Reduced for every kind (call 18)', KINDS.every(k => loud[table[k][0]] >= loud[table[k][1]] && (table[k][1] === 'play' || loud[table[k][1]] >= loud[table[k][2]])), table);
 ok('[kinds] the six kinds P4.0\'s effect resolver reads exist: ambient loop, travel, cue, video, 3D auto-spin, scroll effect', ['ambient loop', 'travel', 'cue', 'video', '3D auto-spin', 'scroll effect'].every(k => KINDS.includes(k)));
 let threw = false; try { cx.motionOfFor('sparkle', M.follow, 'fade') } catch (e) { threw = /no motion kind "sparkle"/.test(e.message) }

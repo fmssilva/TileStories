@@ -25,15 +25,16 @@ function cueTargets(opening){var o={};Object.keys(CUE_WHY).forEach(function(k){i
    slide one pulse long on the swing curve (--ts-duration-pulse, --ts-ease-in-out: Reduced and Cuts reach them; the two skip under Reduce
    Motion, the scheduler's reduce:"skip"); the ring and the tip become fades under Reduce Motion (hints.css) ----- */
 function hintNavbar(nb){var p=ph.getBoundingClientRect(),k=p.height/ph.offsetHeight,r=nb.getBoundingClientRect(),tip=document.createElement("div");
-  tip.className="hinttip";tip.setAttribute("role","status");tip.innerHTML=compHtml("message",{form:"toast",text:TXT("hint_navbar")});tip.style.bottom=Math.round((p.bottom-r.top)/k+parseFloat(themeVar("--ts-space-3")))+"px";ph.appendChild(tip);
-  nb.classList.remove("hintring");void nb.offsetWidth;nb.classList.add("hintring");setTimeout(function(){tip.classList.add("hinttip--out")},3200-themeMs("--ts-duration-fade"));
-  setTimeout(function(){tip.remove();nb.classList.remove("hintring")},3200);return 3400}
+  tip.className="hinttip";tip.setAttribute("role","status");tip.innerHTML=compHtml("message",{form:"toast",cue:true,text:TXT("hint_navbar")});tip.style.bottom=Math.round((p.bottom-r.top)/k+parseFloat(themeVar("--ts-space-3")))+"px";ph.appendChild(tip);
+  nb.classList.remove("hintring");void nb.offsetWidth;nb.classList.add("hintring");setTimeout(function(){tip.classList.add("hinttip--out");nb.classList.add("hintring--out")},3200-themeMs("--ts-duration-fade"));
+  setTimeout(function(){tip.remove();nb.classList.remove("hintring","hintring--out")},3200);return 3400}
 function hintSweep(ba){var x0=parseFloat(ba.style.getPropertyValue("--x"))||50,t0=performance.now(),d=themeMs("--ts-duration-pulse"),stop=false;ba.addEventListener("pointerdown",function(){stop=true},{once:true});
   (function f(){var t=Math.min(1,(performance.now()-t0)/d);if(stop)return;ba.style.setProperty("--x",(x0-12*Math.sin(2*Math.PI*t)).toFixed(1)+"%");if(t<1)requestAnimationFrame(f);else ba.style.setProperty("--x",x0+"%")})();return d+200}
 function hintStrip(st){var d=themeMs("--ts-duration-pulse"),x="translateX(-"+themeVar("--ts-space-6")+")";
   st.animate([{transform:"none"},{transform:x,offset:.45},{transform:"none"}],{duration:d,easing:themeVar("--ts-ease-in-out")});return d+300}
 /* the glow is held at least 2 s (a reading time): under Reduce Motion it stands still for that long instead of pulsing */
-function hintTerm(tm){var hold=Math.max(themeMs("--ts-duration-pulse"),2000);tm.classList.remove("hintglow");void tm.offsetWidth;tm.classList.add("hintglow");setTimeout(function(){tm.classList.remove("hintglow")},hold);return hold+200}
+function hintTerm(tm){var hold=Math.max(themeMs("--ts-duration-pulse"),2000);tm.classList.remove("hintglow","hintglow--out");void tm.offsetWidth;tm.classList.add("hintglow");
+  setTimeout(function(){tm.classList.add("hintglow--out")},hold-themeMs("--ts-duration-fade"));setTimeout(function(){tm.classList.remove("hintglow","hintglow--out")},hold);return hold+200}
 function cueLabel(){ui.locFolded=false;ui.locShown=0;var lb=locLabel();if(lb){lb.classList.remove("ts-locate__label--fold");locFit()}return Infinity}
 /* a cue starts (guidance/service.js): its look on its element; null when the element is not there; a moving cue under Reduce Motion plays nothing */
 function cueStart(c){var it=c.item,el=cueEl(it.about);if(!el)return null;if(it.reduce==="skip"&&motionOf("cue")!=="play")return 0;

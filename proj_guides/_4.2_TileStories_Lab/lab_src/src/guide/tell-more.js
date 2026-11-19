@@ -75,7 +75,7 @@ function tmChip(){var c=ph.querySelector(".gtmore"),st=tmCur(),d=G.on&&!G.tm.pla
   if(!d){if(c)c.remove();return}var on=G.tm.want===G.i||G.tm.pace==="deep";
   if(!c){c=document.createElement("button");c.type="button";c.className="gtmore";c.dataset.tm="more";ph.appendChild(c)}
   c.classList.toggle("on",on);c.setAttribute("aria-pressed",String(on));
-  var h='<span class="tmi" aria-hidden="true">'+(on?'<svg viewBox="0 0 16 16"><path d="M3.5 8.4l3 3 6-6.4"/></svg>':'<svg viewBox="0 0 16 16"><path d="M8 3.5v9M3.5 8h9"/></svg>')+'</span><span class="tmt">'+TXH(on?"tm_more_on":"tm_more")+'</span>';if(c.innerHTML!==h)c.innerHTML=h;tmPlace(c)}
+  var h='<span class="tmi" aria-hidden="true">'+uiIcon(on?"check":"add")+'</span><span class="tmt">'+TXH(on?"tm_more_on":"tm_more")+'</span>';if(c.innerHTML!==h)c.innerHTML=h;tmPlace(c)}
 /* at Compact on the ✦'s row, beside the ✦ and its Pause (on the other side when the ✦ is on the right); else 10 px above the panel, its hide
    tab and Azu's bubble, whichever is highest */
 function tmPlace(c){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight||1,H=ph.offsetHeight,gb=ph.querySelector(".gbtn-wrap"),seen=function(e){return!!e&&e.getClientRects().length>0&&getComputedStyle(e).display!=="none"&&getComputedStyle(e).visibility!=="hidden"};

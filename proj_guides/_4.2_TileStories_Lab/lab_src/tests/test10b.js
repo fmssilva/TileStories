@@ -93,7 +93,7 @@ const url = labUrl('#probe');
   const d0 = await R('JSON.stringify(D)');
   await p.locator('#ph [data-gset="speed|1.25"]').first().click(); await W(200); await p.locator('#ph [data-gset="voice|device"]').first().click(); await W(200);
   await p.locator('#ph [data-prof="mode|dark"]').first().click(); await W(200);
-  const vis = JSON.parse(await R(`JSON.stringify({steps:undoPast.length,same:JSON.stringify(D)===${JSON.stringify(d0)},pg:P.guide,dg:[D.guide.voice.speed,D.guide.voice.set],speed:guideSpeed(),voice:voicePlan("line").set,dark:themeMode()==="dark"&&P.profile.mode==="dark",pressed:ph.querySelector('[data-gset="speed|1.25"]').getAttribute("aria-pressed")})`));
+  const vis = JSON.parse(await R(`JSON.stringify({steps:undoPast.length,same:JSON.stringify(D)===${JSON.stringify(d0)},pg:P.guide,dg:[D.guide.voice.speed,D.guide.voice.set],speed:guideSpeed(),voice:voicePlan("line").set,dark:themeMode()==="dark"&&P.profile.mode==="dark",pressed:ph.querySelector('[data-gset="speed|1.25"]').getAttribute("aria-checked")})`));
   ok('[never] a visitor\'s choices on the phone (Settings › The guide: 1.25×, the phone\'s voice; Dark; real taps) write P, never D, and take no step',
     vis.steps === 0 && vis.same && vis.pg.speed === 1.25 && vis.pg.voice === 'device' && vis.dg[0] === 1 && vis.dg[1] === 'azure-ryan-duarte' && vis.dark === true && vis.pressed === 'true', vis);
   ok('[visitor] the guide speaks at the visitor\'s speed and voice (the voice service: P.guide over D.guide.voice)', vis.speed === 1.25 && vis.voice === 'device', vis);

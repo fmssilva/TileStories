@@ -13,7 +13,7 @@ componentDef("chip",{name:"Chip",family:"chips",cls:"ts-chip",unity:"ChipView (n
   options:[{key:"selected",label:"Selected",values:["tint","fill"],labels:["Tint","Fill"],def:"tint",varies:["theme"],
      help:"How a selected filter chip shows it. Tint: an accent wash and ring (quiet: the main button stays the one accent fill in view, rule D5). Fill: the accent fill. Always bold too, never colour alone. A look may pick its own (Playful: Fill)."},
     {key:"check",label:"✓ when selected",values:["on","off"],labels:["On","Off"],def:"on",help:"A ✓ before the words of a selected filter chip: the state told by a shape as well as a colour."}],
-  props:[["kind","filter / suggestion (F5)"],["value","a value after the words (F6: Speed 1.25×)"],["dot","a category's dot"],["icon","an icon before the words"],["selected","a filter's state"],["surface","over-media: on a picture (F29)"]],
+  props:[["kind","filter / suggestion (F5)"],["value","a value after the words (F6: Speed 1.25×)"],["dot","a section's dot: shown where the chips mix sections (search, filters); a page's chips hide it, the ✓ alone marks the chosen one (call 25 G13: the use's Section dot)"],["icon","an icon before the words"],["selected","a filter's state"],["surface","over-media: on a picture (F29)"]],
   // p: {label, kind, on, value, dot (a colour token), icon, over, kit, act (the host's hook: data-act), attrs (the host's data hooks)}
   html:function(p){var sug=p.kind==="suggestion",on=!sug&&!!p.on;
     return'<button type="button" class="'+compCls("chip",[sug?"suggestion":"filter",on?"on":"",p.over?"over-media":""])+'"'+(sug?"":' role="checkbox" aria-checked="'+on+'"')+(p.kit?' data-kit="chip:'+p.kit+'"':"")+(p.act?' data-act="'+p.act+'"':"")+(p.attrs||"")+'>'+
@@ -27,10 +27,20 @@ componentDef("chip",{name:"Chip",family:"chips",cls:"ts-chip",unity:"ChipView (n
 
 /* ----- Chip row: scrolls with an edge fade (W's lens row), or wraps (F7: two or three questions read whole) ----- */
 componentDef("chipRow",{name:"Chip row",family:"chips",cls:"ts-chiprow",unity:"NavStrip + a FadePainter edge (scroll); a wrapping row as .facet-chips (wrap)",
-  options:[{key:"edge",label:"Edge",values:["fade","none"],labels:["Fade","None"],def:"fade",help:"A scrolling row's far edge: a fade that says there is more (Unity's FadePainter), or none."}],
+  options:[{key:"edge",label:"Edge fade",values:["fade","none"],labels:["On","Off"],def:"fade",help:"A row that scrolls (its chips do not fit) fades at its far edge, with room at its end, so a cut chip reads as more this way (call 25 G14; Unity's FadePainter on the ScrollView's edge). A row that fits shows no fade. Off: no fade."}],
   props:[["layout","scroll / wrap (F7)"],["chips","its chips (filters or suggestions)"]],
   // p: {layout, chips: [html]}
   html:function(p){return'<div class="'+compCls("chipRow",[p.layout==="wrap"?"wrap":"scroll"])+'"><div class="ts-chiprow__in">'+p.chips.join("")+'</div></div>'},
   kit:function(){var c=function(p){return compHtml("chip",p)},K=ui.kit;
-    return kitRow("Scroll (W's)",compHtml("chipRow",{layout:"scroll",chips:[KIT_CHIP.story,KIT_CHIP.media,KIT_CHIP.guides,KIT_CHIP.play,KIT_CHIP.visit,KIT_CHIP.history].map(function(w,i){return c({label:L(w),on:i===0})})}),"col")+
+    return kitRow("Scroll (W's)",compHtml("chipRow",{layout:"scroll",chips:[KIT_CHIP.story,KIT_CHIP.media,KIT_CHIP.guides,KIT_CHIP.play,KIT_CHIP.visit,KIT_CHIP.history,KIT_CHIP.family,KIT_CHIP.art,KIT_CHIP.who,KIT_CHIP.why].map(function(w,i){return c({label:L(w),on:i===0})})}),"col")+
+      kitRow("Fits: no fade (G14)",compHtml("chipRow",{layout:"scroll",chips:[KIT_CHIP.story,KIT_CHIP.media].map(function(w,i){return c({label:L(w),on:i===0})})}),"col")+
       kitRow("Wrap (F7)",compHtml("chipRow",{layout:"wrap",chips:[KIT_CHIP.who,KIT_CHIP.why,KIT_CHIP.fell].map(function(w){return c({label:L(w),kind:"suggestion"})})}),"col")}});
+/* call 25 G14: a scrolling row that overflows says so: ts-chiprow--over (the fade and the end padding), ts-chiprow--end once it is
+   scrolled to its end (the fade goes: nothing more that way). Measured after each draw and on the row's own scroll (Unity: the
+   ScrollView's content width against its viewport, the FadePainter's alpha) */
+function chipRowFit(r){var i=r.querySelector(".ts-chiprow__in");if(!i)return;var over=r.classList.contains("ts-chiprow--scroll")&&i.scrollWidth>i.clientWidth+1;
+  r.classList.toggle("ts-chiprow--over",over);r.classList.toggle("ts-chiprow--end",over&&i.scrollLeft+i.clientWidth>=i.scrollWidth-1)}
+// Every chip row under a root
+function chipRowsFit(root){(root||ph).querySelectorAll(".ts-chiprow").forEach(chipRowFit)}
+compFit(chipRowsFit);
+ph.addEventListener("scroll",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("ts-chiprow__in"))chipRowFit(t.parentNode)},true);

@@ -2,7 +2,7 @@
    control (W: the pills-as-radio of B's Settings go); an On / Off of the visitor's is a switch (52 x 32, call 15 D4-D6); the slider's
    knob is 28 (D7) and it may carry marks (F8: its ends' words and the answer's pin, for Guess the year). Unity: Components/SegmentedView
    (new; guess: ToggleButtonGroup restyled), a Toggle restyled as the switch, AudioScrubber lifted into Components/ as the slider. */
-var KIT_CTL={then:T("Then","Antes"),both:T("Both","Ambos"),now:T("Now","Agora"),light:T("Light","Claro"),dark:T("Dark","Escuro"),phone:T("Phone","Telemóvel"),
+var KIT_CTL={ptpt:T("Português (Portugal)","Português (Portugal)"),then:T("Then","Antes"),both:T("Both","Ambos"),now:T("Now","Agora"),light:T("Light","Claro"),dark:T("Dark","Escuro"),phone:T("Phone","Telemóvel"),
   sound:T("Sound on the wall","Som na parede"),tips:T("Tips from Azu","Dicas do Azu"),guess:T("Your guess","O seu palpite"),answer:T("1755","1755"),from:T("1500","1500"),to:T("1900","1900")};
 
 /* ----- Segmented: 2-5 segments, 40 pt high ----- */
@@ -13,9 +13,10 @@ componentDef("segmented",{name:"Segmented",family:"controls",cls:"ts-seg",unity:
   // p: {items:[words], cur, kit, label (the group's name, for the screen reader), attrs:[the host's data hooks, one per segment], disabled}
   html:function(p){var fill=compOpt("segmented","selected")==="fill",at=p.attrs||[];
     return'<div class="'+compCls("segmented")+'" role="radiogroup"'+(p.label?' aria-label="'+esc(p.label)+'"':"")+'>'+p.items.map(function(w,i){var on=i===p.cur;
-      return'<button type="button" role="radio" aria-checked="'+on+'" class="ts-seg__item'+(on?" ts-seg__item--on":"")+'"'+(p.kit?' data-kit="segmented:'+i+'"':"")+(at[i]||"")+(p.disabled?" disabled":"")+'>'+(on&&fill?uiIcon("check"):"")+'<span>'+esc(w)+'</span></button>'}).join("")+'</div>'},
+      return'<button type="button" role="radio" aria-checked="'+on+'" class="ts-seg__item'+(on?" ts-seg__item--on":"")+'"'+(p.kit?' data-kit="segmented:'+i+'"':"")+(at[i]||"")+(p.disabled?" disabled":"")+'>'+(on?uiIcon("check"):"")+'<span>'+esc(w)+'</span></button>'}).join("")+'</div>'},
   kit:function(){return kitRow("One of a few · tap",compHtml("segmented",{items:[L(KIT_CTL.then),L(KIT_CTL.both),L(KIT_CTL.now)],cur:ui.kit.seg,kit:1}),"col")+
-    kitRow("Two",compHtml("segmented",{items:[L(KIT_CTL.light),L(KIT_CTL.dark)],cur:0}),"col")},
+    kitRow("Two",compHtml("segmented",{items:[L(KIT_CTL.light),L(KIT_CTL.dark)],cur:0}),"col")+
+    kitRow("Long words (G22): a list of rows when a word does not fit",compHtml("segmented",{items:[L(KIT_CTL.ptpt),L(KIT_CTL.phone),"English"],cur:0}),"col")},
   act:function(arg){ui.kit.seg=+arg;return["segmented"]}});
 
 /* ----- Switch: 52 x 32, a 24 knob; the whole row is its target ----- */
@@ -47,3 +48,10 @@ ph.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.c
   var r=t.getBoundingClientRect(),put=function(x){ui.kit.slide=Math.max(0,Math.min(1,(x-r.left)/r.width));kitRedraw("slider")};put(e.clientX);
   var mv=function(ev){put(ev.clientX)},up=function(){document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up)};
   document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)});
+/* call 25 G22: a segment grows with its words (40 pt at least; the words wrap only at a space); a group where a word still does not fit
+   is drawn as a list of rows with a ✓ (ts-seg--list). Measured after each draw (Unity: SegmentedView's label preferred width against
+   its segment; the list is the list component) */
+function segFit(g){g.classList.remove("ts-seg--list");var over=[].some.call(g.querySelectorAll(".ts-seg__item span"),function(s){return s.scrollWidth>s.clientWidth+1});g.classList.toggle("ts-seg--list",over)}
+// Every segmented group under a root
+function segsFit(root){(root||ph).querySelectorAll(".ts-seg").forEach(segFit)}
+compFit(segsFit);

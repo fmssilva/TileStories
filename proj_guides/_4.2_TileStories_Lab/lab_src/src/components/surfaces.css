@@ -84,7 +84,7 @@
   background:linear-gradient(180deg,var(--ts-top-fade),var(--ts-clear))   /* unity: ramp (FadePainter, top_shade.png) */}
 .ts-topbar--surface-glass,.ts-topbar--band-glass{background:var(--ts-chrome-band);box-shadow:0 var(--ts-line-width) 0 var(--ts-hair);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))   /* unity: camera-glass */}
 /* a use's own fade (the card's top band): the ground solid under the row, then the fade below it */
-.ts-topbar--band-fade{padding-bottom:var(--ts-space-5);background:linear-gradient(180deg,var(--ts-sheet-open) calc(100% - var(--ts-space-5)),var(--ts-clear))   /* unity: ramp (FadePainter): it fades into the card's own ground, never darker than it */}
+.ts-topbar--band-fade{padding-bottom:var(--ts-space-5);background:linear-gradient(0deg,var(--ts-fade-card)) 0 100%/100% var(--ts-space-5) no-repeat,linear-gradient(var(--ts-sheet-open),var(--ts-sheet-open)) 0 0/100% calc(100% - var(--ts-space-5) + var(--ts-line-width)) no-repeat   /* unity: ramp (FadePainter): call 25 G15, it fades into the card's own ground (--ts-fade-card), never darker than it */}
 /* over a picture: no ground, only its buttons (the hero's dark discs) */
 .ts-topbar--over-media{background:var(--ts-clear);padding:0}
 .ts-topbar__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);min-height:var(--ts-touch-target)}

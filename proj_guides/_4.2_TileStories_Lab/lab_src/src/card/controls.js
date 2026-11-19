@@ -4,7 +4,7 @@ Object.assign(D.card.cardCfg,{fullHeight:"top",backBtn:"step",strips:"edge",open
 if(D.card.cardCfg.topBand==="clear")D.card.cardCfg.topBand="fade";
 Object.assign(D.card.secCfg,{glass:true,rim:true,motion:"reveal",divSec:"none",nextUp:true});
 Object.assign(D.card.ctl.bar,{shape:"floating",fill:"solid",chosenIcon:"filled",chosenColour:"section",minBlocks:8,showAt:"both",showFrom:"hero",more:6});
-Object.assign(D.card.ctl,{stickySlide:true,contents:{on:true,rows:"sections",ticks:true,chips:true},term:{opens:"popup",underline:"first"},pageChips:true,viewer:{counter:"chips"},player:{captions:true}});
+Object.assign(D.card.ctl,{stickySlide:true,contents:{on:true,rows:"sections",ticks:true,chips:true},term:{opens:"popup",underline:"first"},pageChips:true,pageChipDot:"hide",viewer:{counter:"chips"},player:{captions:true}});
 D.card.sections.forEach(function(s){if(s.shown===false)s.shown=false;else s.shown=true});
 /* the section icons: Unity's set (CardIcons.All) + the Lab's star and ar */
 Object.assign(SICON,{home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',map:'<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
@@ -77,7 +77,8 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   var pgr=d.querySelector('[data-fo="s5pager"]');if(pgr){var b4=pgr.querySelector(".badge");if(b4)b4.remove();if(!innerOf(d,"s5pager"))pgr.insertAdjacentHTML("beforeend",'<div class="inner"></div>');
     addRows(d,"s5pager",'<div class="note">No options. Under Pages it is always there ("2 of 6" between chevrons, and the next page\'s edge with its icon and name): the way between pages without a swipe (WCAG 2.5.7). Under Tabs it shows while the bar is off. Set Card › Look › Layout to Pages to see it.</div>')}
   addRows(d,"s5expand",edRefRow("Open one at a time","D.card.cardCfg.openOne","4.1","s1b"));
-  addRows(d,"s5pagechrome",row("Page chips",pseg("D.card.ctl.pageChips",["true","false"],["Shown","Hidden"]),"Under the page's top bar: one icon chip per block of the section; a swipe goes to the next one."));
+  addRows(d,"s5pagechrome",row("Page chips",pseg("D.card.ctl.pageChips",["true","false"],["Shown","Hidden"]),"Under the page's top bar: one icon chip per block of the section; a swipe goes to the next one.")+
+    row("Section dot",pseg("D.card.ctl.pageChipDot",["hide","show"],["Hide","Show"]),"The section's dot on each page chip. Every chip on a page belongs to the same section, so the dot tells nothing there: Hide (the default), and the ✓ alone marks the chosen one. Chips that mix sections (search, filters) always keep their dot (call 25 G13)."));
   addRows(d,"s5sticky",row("Slides away while reading",pseg("D.card.ctl.stickySlide",["true","false"],["On","Off"]),"It slides away while the visitor reads down, and comes back on a move up or at the top or the end."));
   addRows(d,"s5term",row("Opens as",pseg("D.card.ctl.term.opens",["popup","under"],["Popup by the word","Under the paragraph"]),"Where a tap on an underlined word shows its definition; a second tap closes it.")+
     prow("Underline a term",pseg("D.card.ctl.term.underline",["first","every"],["The first time on the card","Every time"]),"Repeated underlines clutter the body text."));
@@ -144,9 +145,11 @@ on("renderPhone.after",function(keep){var inCard=ui.view==="card",nb=document.ge
   if(nb&&inCard){nb.innerHTML=navbar();var vis=D.card.sections.filter(shownOnBar);
     if(D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&c.pos==="top"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
     nb.className=navBarCls()+(nb.classList.contains("hintring")?" hintring":"")}
+  /* Settings keeps its scroll across a redraw (a tap on one of its choices redraws the phone: the sheet stays where the visitor is) */
+  var vs=ph.querySelector(".vset"),vsTop=vs?vs.scrollTop:0;
   [".vset",".card-contents",".ts-sheet__head--peek"].forEach(function(k){var o=ph.querySelector(k);if(o)o.remove()});
   if(inCard&&ui.stop==="peek")ph.insertAdjacentHTML("beforeend",compHtml("sheet",{part:"head",peek:true,title:L(D.poi.hero.title),line:L(UI.where)}));
-  if(inCard&&overlayOn("settings")){ph.insertAdjacentHTML("beforeend",settingsPanel())}
+  if(inCard&&overlayOn("settings")){ph.insertAdjacentHTML("beforeend",settingsPanel());var nv=ph.querySelector(".vset");if(nv&&vsTop)nv.scrollTop=vsTop}
   if(inCard&&overlayOn("contents")&&D.card.ctl.contents.on){ph.insertAdjacentHTML("beforeend",contentsSheet())}});
 scr.addEventListener("scroll",function(){if(ui.view!=="card")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed")nb.style.display=scr.scrollTop<200?"none":"";
   var st=ph.querySelector(".card-sticky");if(st&&D.card.ctl.stickySlide){var y=scr.scrollTop,dir=y>(ui._lastY||0);st.classList.toggle("away",dir&&y>40&&y<scr.scrollHeight-scr.clientHeight-20);ui._lastY=y}},{passive:true});
@@ -194,6 +197,7 @@ var CTL_DEMOS={
   "D.card.ctl.bar.more":{stop:"full",past:true,wait:0,ring:"#navbar [data-navmore]|#navbar"},
   "D.card.ctl.jump.opens":{stop:"half",past:true,wait:0,act:function(){var b=ph.querySelector('#navbar [data-navsec="media"]');if(b)b.click()},ringAfter:700,ring:secSel("media")},
   "D.card.ctl.pageChips":{view:"story",wait:0,ring:".card-pagechips|.scr > .ts-topbar"},
+  "D.card.ctl.pageChipDot":{view:"story",wait:0,ring:".card-pagechips"},
   "D.card.ctl.stickySlide":{stop:"half",wait:0,act:function(){scr.scrollTop=420},ringAfter:300,ring:".card-sticky|#navbar"},
   "D.card.ctl.term.opens":{view:"story",wait:0,scroll:".gterm",act:function(){var g=scr.querySelector(".gterm");if(g)g.click()},ringAfter:200,ring:".gpop|.gterm"},
   "D.card.ctl.term.underline":{view:"story",wait:0,scroll:".gterm",ring:".gterm"},

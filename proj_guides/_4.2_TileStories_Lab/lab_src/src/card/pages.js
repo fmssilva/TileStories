@@ -3,7 +3,7 @@
 ui.pageKind="Timeline";ui.viewerAt=0;
 function pageChips(kind){if(!D.card.ctl.pageChips)return "";var sid=secOfKind(kind),sib=D.poi.card.concat(LAB.demoCard).filter(function(b,i,a){return secOfKind(b.kind)===sid&&a.findIndex(function(x){return x.kind===b.kind})===i});
   /* the chip row (components/chips.js): one filter chip per block of the page's section, the page's own selected; a chip reaches the 48 pt target */
-  return '<div class="card-pagechips">'+compHtml("chipRow",{layout:"scroll",chips:sib.map(function(b){return compHtml("chip",{label:kindName(b.kind),on:b.kind===kind,dot:"--ts-"+SEC_TOKEN_OF(secById(sid).colour),
+  return '<div class="card-pagechips">'+compHtml("chipRow",{layout:"scroll",chips:sib.map(function(b){return compHtml("chip",{label:kindName(b.kind),on:b.kind===kind,dot:D.card.ctl.pageChipDot==="show"?"--ts-"+SEC_TOKEN_OF(secById(sid).colour):"",
     attrs:' data-go="'+(b.kind==="Story"?"story":b.kind==="Gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'"'})})})+'</div>'}
 function kpageBody(k){var o=function(key){return kopt(k,key)};
   if(k==="Timeline")return '<div class="tl">'+[["c. 1500","The court moves to the river"],["1580s","The Torreão rises"],["1755","Earthquake, fire and tsunami"],["1758","The Pombaline plan"]].map(function(e){return'<div><b>'+e[0]+'</b><span>'+e[1]+'</span></div>'}).join("")+(o("now")==="true"?'<div><b>'+TXH("timeline_now")+'</b><span>The Praça do Comércio</span></div>':"")+'</div>';

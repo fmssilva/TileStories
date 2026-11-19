@@ -25,6 +25,7 @@ var APP_TOKEN_ROWS={"--ts-card-gutter":["Card gutter","The card's side margin: b
   "--ts-tint-faint":["Tint: faint","A section colour or the accent at 7 %: a block's ground (a flip card's face, a family callout)."],
   "--ts-tint-wash":["Tint: wash","At 14 %: a chosen option, a result, the dialogue's own bubble."],
   "--ts-tint-ring":["Tint: ring","At 30 %: a halo, a timeline's line, a step's link."],
+  "--ts-tint-cue":["Tint: cue","At 60 %: a cue that has to catch the eye (the Navigation Bar's ring); call 25 G16."],
   "--ts-duration-pulse":["Pulse","A pulse, a shine, an Animation element's draw: 1.8 s a cycle. A loop: still under Calm and Reduced."],
   "--ts-duration-drift":["Drift","A picture's slow pan or zoom: 26 s each way. A loop: still under Calm and Reduced."],
   "--ts-ease-in-out":["Ease in and out","A turn that starts and ends at rest (the flip card), a loop's swing: Unity's ease-in-out-cubic."],
@@ -115,7 +116,7 @@ function edApp(){var h="";
     row("Default mode",pseg("D.app.theme.mode",["light","follow","dark"],["Light","Follow the phone","Dark"]),"The mode a visitor sees until they pick one in Settings (their pick wins on their phone). Light by default: the app is used outdoors, in sunlight first. Follow the phone: the phone's own light or dark appearance.")+
     appAccentRow()+appKnobRow("look","Theme")+appTokenRows(["--ts-on-scrim-3"]),1);
   h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, shadows, tints, glass, motion</span>',["new","NEW"],
-    appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring"])+
+    appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-tint-cue"])+
     appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appTokenRows(["--ts-duration-pulse","--ts-duration-drift","--ts-ease-in-out"])+appMotionRows(),1);
   h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
   h+=fo("ap:icons",'UI icons <span class="sub">· the one line set on the 24 grid, drawn by uiIcon()</span>',["new","NEW"],appIcons,1);

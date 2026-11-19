@@ -1,5 +1,5 @@
 /* v8i: the captions' box (round 21: the light on its words, and on every place's, is guide/highlight.css's) */
 /* the captions' box is solid enough that the card behind never shows through the dimmer unread words */
 .gcap{background:var(--ts-chrome-glass-hero)}
-.gcap .gnovoice{display:block;font:600 calc(12px*var(--ts-text-step,1))/1.3 var(--body);color:var(--ts-on-scrim-2);margin-bottom:4px}.gcap .gnovoice[hidden]{display:none}
+.gcap .gnovoice{display:block;font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-on-scrim-2);margin-bottom:var(--ts-space-1)}.gcap .gnovoice[hidden]{display:none}
 .cv .el-par .gw:not(.done):not(.on),.cv .el-lede .gw:not(.done):not(.on){color:inherit}

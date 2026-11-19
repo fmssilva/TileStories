@@ -26,7 +26,6 @@
 D.guide.gaOn=true;D.guide.gaBack=true;D.guide.gaBackS=4;D.guide.gaH1=true;D.guide.gaH2=true;D.guide.gaH3=true;D.guide.gaStrict="normal";
 COMP.s7gask=["Guide","Asking during a game"];FOCUS.s7gask=["card",".gdock","full"];
 G.ga={on:false,lad:{},polled:{},started:{},k:0};
-var GA_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.4" height="13" rx="1.2"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.2"/></svg>';
 /* the block kinds' names when a block has no heading of its own (hint 1 names the place warmly) */
 var GA_KIND={"Quick Facts":"ga_kind_facts","Before and After":"ga_kind_ba","Gallery":"ga_kind_gallery","Timeline":"ga_kind_timeline",
   "Practical Info":"ga_kind_practical","Dialogue":"ga_kind_dialogue","Inline":"ga_kind_inline","Story":"ga_kind_story","Status":"ga_kind_status","Video":"ga_kind_video"};
@@ -233,7 +232,7 @@ function gaDraw(){var A=G.ga,d=ph.querySelector(".gdock");
   if(d){d.classList.toggle("ga-on",A.on&&!A.left);var row=d.querySelector(".ga-row");if(row)row.remove()}
   ph.querySelectorAll(".ga-showback").forEach(function(x){if(!A.away)x.remove()});ph.classList.toggle("ga-pausing",A.on);
   if(!A.on){if(A.idle&&d&&G.askOpen&&(ui.dockH==="full"||ui.dockH==="peek")&&(A.where||A.choice)){var a0=d.querySelector(".gd-where,.gd-ctl,.gd-askrow,.gd-askbar,.gd-botrow");if(a0)a0.insertAdjacentHTML("beforebegin",gaRowHtml())}return}var g=A.g,host=gaHost(g);gaApply(g);
-  if(host){host.classList.add("ga-paused");if(!host.querySelector(":scope > .ga-chip"))host.insertAdjacentHTML("beforeend",'<button type="button" class="ga-chip" data-ga="back" aria-label="'+TXH("ga_paused")+' · '+TXH("ga_back")+'">'+GA_PAUSE+'<span>'+TXH("ga_paused")+'</span></button>')}
+  if(host){host.classList.add("ga-paused");if(!host.querySelector(":scope > .ga-chip"))host.insertAdjacentHTML("beforeend",'<button type="button" class="ga-chip" data-ga="back" aria-label="'+TXH("ga_paused")+' · '+TXH("ga_back")+'">'+uiIcon("pause","fill")+'<span>'+TXH("ga_paused")+'</span></button>')}
   if(A.away){if(!ph.querySelector(".ga-showback")){ph.insertAdjacentHTML("beforeend",'<button type="button" class="ga-showback" data-ga="back">'+TXH("ga_back")+'</button>')}var sb=ph.querySelector(".ga-showback"),dk=ph.querySelector(".gdock");if(sb)sb.style.bottom=(dk&&dk.getClientRects().length?Math.round(ph.offsetHeight-phRect(dk).t+12):24)+"px";return}
   if(d&&!A.left&&(ui.dockH==="full"||ui.dockH==="peek")){var at=d.querySelector(".gd-where,.gd-ctl,.gd-askrow,.gd-askbar,.gd-botrow");if(at)at.insertAdjacentHTML("beforebegin",gaRowHtml());else d.insertAdjacentHTML("beforeend",gaRowHtml());gaDockPlace(d)}}
 function gaRowHtml(){var A=G.ga,b=function(k,w,pri,bar){return'<button type="button" class="ga-btn'+(pri?" pri":"")+'" data-ga="'+k+'">'+esc(w)+bar+'</button>'},bar="";

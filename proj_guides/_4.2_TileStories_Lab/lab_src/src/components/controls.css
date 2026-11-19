@@ -2,14 +2,24 @@
    SegmentedView, a Toggle restyled, AudioScrubber in Components/. */
 
 /* ----- Segmented ----- */
-.ts-seg{box-sizing:border-box;display:flex;gap:var(--ts-space-1);width:100%;height:var(--ts-button-height-s);padding:var(--ts-space-1);border:var(--ts-outline-width) solid var(--ts-outline);
+.ts-seg{box-sizing:border-box;display:flex;gap:var(--ts-space-1);width:100%;min-height:var(--ts-button-height-s);padding:var(--ts-space-1);border:var(--ts-outline-width) solid var(--ts-outline);
   border-radius:var(--ts-radius-l);background:var(--ts-surface-2);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge)}
-.ts-seg__item{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:0;padding:0 var(--ts-space-2);border:0;border-radius:var(--ts-chip-radius);
+.ts-seg__item{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:0;padding:var(--ts-space-1) var(--ts-space-2);text-align:center;border:0;border-radius:var(--ts-chip-radius);
   background:var(--ts-clear);color:var(--ts-ink-2);font:600 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;
   transition:background-color var(--ts-duration) var(--ts-ease),color var(--ts-duration) var(--ts-ease)}
-.ts-seg__item .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.ts-seg__item .ts-icon{flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size)}
+/* call 25 G22: the words wrap only at a space (a word is never broken); the ✓ shows with the Accent fill and in the list */
+.ts-seg__item span{min-width:0;overflow-wrap:normal;word-break:normal;line-height:1.2}
+.ts-seg--selected-thumb:not(.ts-seg--list) .ts-seg__item--on .ts-icon{display:none}
+/* the list of rows: one row a choice, the chosen one with its ✓ (Unity: the list component) */
+.ts-seg--list{flex-direction:column;gap:0;padding:0;border-radius:var(--ts-radius-m);background:var(--ts-clear)}
+.ts-seg--list .ts-seg__item{justify-content:flex-start;min-height:var(--ts-touch-target);padding:var(--ts-space-2) var(--ts-space-3);border-radius:0;text-align:left;color:var(--ts-ink)}
+.ts-seg--list .ts-seg__item+.ts-seg__item{box-shadow:0 calc(-1 * var(--ts-line-width)) 0 var(--ts-hair)}
+.ts-seg--list .ts-seg__item:not(.ts-seg__item--on)::before{content:"";flex:none;width:var(--ts-icon-size)}
+.ts-seg.ts-seg--list .ts-seg__item--on{background:var(--ts-clear);color:var(--ts-ink);box-shadow:none}
 /* the chosen one: a raised thumb (W) or the accent with a ✓ (sel-fill); bold either way */
-.ts-seg__item--on{font-weight:700;color:var(--ts-ink);background:var(--ts-surface);box-shadow:0 var(--ts-line-width) 0 var(--ts-elevation-1),0 0 0 var(--ts-line-width) var(--ts-hair)}
+/* call 25 G24: the raised thumb takes the control edge (Clear: 3:1 or more on its track; it follows the Control edges option) */
+.ts-seg__item--on{font-weight:700;color:var(--ts-ink);background:var(--ts-surface);box-shadow:0 var(--ts-line-width) 0 var(--ts-elevation-1),0 0 0 var(--ts-line-width) var(--ts-control-edge)}
 .ts-seg--selected-fill .ts-seg__item--on{background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:none}
 .ts-motion-reduced .ts-seg__item{transition:background-color var(--ts-duration-fade) linear,color var(--ts-duration-fade) linear}
 /* Playful: the track on the input frame */

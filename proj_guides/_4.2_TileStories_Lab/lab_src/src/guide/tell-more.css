@@ -1,14 +1,16 @@
 /* Tell me more (guidance round 17): the chip above the guide panel (at Compact on the ✦'s row), left; 44 px; its text 4.5:1 or more on its
    own fill, light and dark; queued (More coming): the warm fill of Stop's Resume. Unity: a USS class on a Button above the panel */
-.gtmore{position:absolute;left:16px;z-index:16;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 10px;border-radius:22px;
-  border:1px solid var(--ts-hair);background:var(--ts-panel);color:var(--ts-ink);font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);cursor:pointer;box-shadow:0 6px 18px var(--ts-glass-shadow);
-  animation:gbin .22s ease;-webkit-tap-highlight-color:transparent}
+.gtmore{position:absolute;left:16px;z-index:var(--ts-layer-cue);display:inline-flex;align-items:center;gap:var(--ts-space-2);min-height:44px;padding:0 var(--ts-space-4) 0 var(--ts-space-2);border-radius:var(--ts-radius-l);
+  border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-panel);color:var(--ts-ink);font:700 var(--ts-size-caption)/1 var(--ts-font-body);cursor:pointer;box-shadow:var(--ts-shadow-raised);
+  animation:gbin var(--ts-duration) ease;-webkit-tap-highlight-color:transparent}
 .gtmore .tmi{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ts-accent);flex:none}
-.gtmore .tmi svg{width:14px;height:14px;fill:none;stroke:var(--ts-on-accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gtmore .tmi svg{width:14px;height:14px;stroke:var(--ts-on-accent)}
 .gtmore.on{background:var(--ts-highlight);border-color:var(--ts-hair)}
-.gtmore:focus-visible{outline:3px solid var(--ts-accent);outline-offset:2px}
+.gtmore:focus-visible{outline:var(--ts-space-1) solid var(--ts-accent);outline-offset:2px}
 .ts-motion-reduced .gtmore{animation:none}
 /* the Editor: a step's deep part under its words in the step lists (generated: read only; written: its own boxes) */
+/* LAB ONLY { */
 .attbl .atmore,.tbl .atmore{margin-top:4px;padding:4px 6px;border-left:2px solid #2FB36B;background:rgba(47,179,107,.08);font-size:calc(11.5px*var(--ts-text-step,1));line-height:1.4;color:var(--u-dim);white-space:normal}
 .atmore small{font:700 calc(9px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-right:4px;color:#7FD6A4}
 .attbl .atmorelen{color:#7FD6A4;font-size:calc(11px*var(--ts-text-step,1))}
+/* } LAB ONLY */

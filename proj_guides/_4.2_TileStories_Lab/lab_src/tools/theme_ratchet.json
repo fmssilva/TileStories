@@ -1,16 +1,4 @@
 {
- "agent/agent.css": {
-  "colours": 8,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 7
- },
- "agent/scenes.css": {
-  "colours": 5,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 2
- },
  "card/effects.js": {
   "colours": 3,
   "curves": 0,
@@ -59,132 +47,6 @@
   "durations": 10,
   "small_type": 0
  },
- "guide/autotour.css": {
-  "colours": 12,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 7
- },
- "guide/controls.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 1,
-  "small_type": 0
- },
- "guide/demo-hand.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 2,
-  "small_type": 0
- },
- "guide/dock.css": {
-  "colours": 0,
-  "curves": 6,
-  "durations": 32,
-  "small_type": 8
- },
- "guide/dock.js": {
-  "colours": 0,
-  "curves": 1,
-  "durations": 0,
-  "small_type": 0
- },
- "guide/focus.css": {
-  "colours": 1,
-  "curves": 1,
-  "durations": 9,
-  "small_type": 1
- },
- "guide/focus.js": {
-  "colours": 0,
-  "curves": 1,
-  "durations": 2,
-  "small_type": 0
- },
- "guide/game-ask.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 4,
-  "small_type": 0
- },
- "guide/hero-start.css": {
-  "colours": 0,
-  "curves": 1,
-  "durations": 5,
-  "small_type": 0
- },
- "guide/highlight.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 1,
-  "small_type": 0
- },
- "guide/mascot-profile.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 1
- },
- "guide/panel-look.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 1,
-  "small_type": 0
- },
- "guide/person.css": {
-  "colours": 0,
-  "curves": 1,
-  "durations": 1,
-  "small_type": 0
- },
- "guide/readalong.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 1
- },
- "guide/teleprompter.css": {
-  "colours": 0,
-  "curves": 2,
-  "durations": 8,
-  "small_type": 2
- },
- "guide/tell-more.css": {
-  "colours": 4,
-  "curves": 0,
-  "durations": 1,
-  "small_type": 3
- },
- "guide/tour-end.css": {
-  "colours": 0,
-  "curves": 4,
-  "durations": 12,
-  "small_type": 3
- },
- "guide/tour-scroll.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 3,
-  "small_type": 0
- },
- "guide/tour-scroll.js": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 1,
-  "small_type": 0
- },
- "guide/tour.css": {
-  "colours": 0,
-  "curves": 2,
-  "durations": 10,
-  "small_type": 2
- },
- "guide/voice-test.css": {
-  "colours": 2,
-  "curves": 0,
-  "durations": 0,
-  "small_type": 0
- },
  "mascot/azu-gl.css": {
   "colours": 0,
   "curves": 6,
@@ -226,17 +88,5 @@
   "curves": 0,
   "durations": 2,
   "small_type": 1
- },
- "world/camera-ask.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 6,
-  "small_type": 2
- },
- "world/guide-button.css": {
-  "colours": 0,
-  "curves": 0,
-  "durations": 6,
-  "small_type": 4
  }
 }

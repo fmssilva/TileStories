@@ -1,13 +1,13 @@
 /* Ask during a game (guidance round 18, guide/game-ask.js): the quiet "Game paused" chip on the game, the paused game dimmed and still,
    a faded wrong choice, the panel's Back row (the panel's own primary style), Show me's way back, Off's line. Reduced motion: no fade */
 .kq.ga-paused,.poll.ga-paused{position:relative}
-#ph .ga-chip{position:absolute;z-index:3;top:-22px;width:auto;text-align:left;left:18px;height:44px;min-width:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;padding:0 16px 0 13px;margin:0;
-  border-radius:22px;border:1px solid var(--ts-hair);background:var(--ts-panel);color:var(--ts-ink-2);font:600 calc(14px*var(--ts-text-step,1))/1 var(--body);letter-spacing:.01em;cursor:pointer;
-  box-shadow:0 6px 16px var(--ts-glass-shadow);animation:ga-in .2s ease-out;-webkit-tap-highlight-color:transparent}
+#ph .ga-chip{position:absolute;z-index:3;top:-22px;width:auto;text-align:left;left:18px;height:44px;min-width:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--ts-space-2);padding:0 var(--ts-space-4) 0 var(--ts-space-3);margin:0;
+  border-radius:var(--ts-radius-l);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-panel);color:var(--ts-ink-2);font:600 var(--ts-size-caption)/1 var(--ts-font-body);letter-spacing:.01em;cursor:pointer;
+  box-shadow:var(--ts-shadow-raised);animation:ga-in var(--ts-duration) ease-out;-webkit-tap-highlight-color:transparent}
 #ph .ga-chip svg{width:16px;height:16px;fill:currentColor;flex:none}
 #ph .gdbeat>.ga-chip,#ph .gdstrip>.ga-chip{background:var(--ts-surface-2)}
 /* the back line on the chip, said as the game goes on */
-#ph .ga-chip.ga-line{height:auto;min-height:44px;max-width:calc(100% - 32px);padding:10px 16px;font:600 calc(14px*var(--ts-text-step,1))/19px var(--body);color:var(--ts-ink);text-align:left}
+#ph .ga-chip.ga-line{height:auto;min-height:44px;max-width:calc(100% - 32px);padding:var(--ts-space-2) var(--ts-space-4);font:600 var(--ts-size-caption)/var(--ts-size-lede) var(--ts-font-body);color:var(--ts-ink);text-align:left}
 @keyframes ga-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 #ph.ts-motion-reduced .ga-chip,#ph.ts-motion-reduced .ga-note{animation:none}
 /* the game still: its answers wait, its own hints and foot step aside while the panel is up */
@@ -19,23 +19,23 @@
 #ph .kq>.ga-chip.ga-top,#ph .poll>.ga-chip.ga-top{top:-22px;bottom:auto}
 .kq.ga-paused>button:not(.ga-chip),.poll.ga-paused>button:not(.ga-chip){opacity:.62}
 /* hint 2: one wrong choice out (no fade with Reduced Motion: at once) */
-.gdbeat .bt-choice.ga-out,.kq>button.ga-out{opacity:.34!important;text-decoration:line-through;text-decoration-thickness:1.5px;transition:opacity .45s ease}
+.gdbeat .bt-choice.ga-out,.kq>button.ga-out{opacity:.34!important;text-decoration:line-through;text-decoration-thickness:1.5px;transition:opacity var(--ts-duration-slower) ease}
 .ts-motion-reduced .gdbeat .bt-choice.ga-out,.ts-motion-reduced .kq>button.ga-out{transition:none}
 /* the panel while a game is paused: shorter than Full, the game in sight above it; the stops' bar and the suggestions step aside */
 .gdock.ga-on.h-full{top:var(--ga-top,46%)!important}
 .gdock.ga-on .gd-where,.gdock.ga-on .gd-chips,.gdock.ga-on .gd-thread>.ga-old{display:none!important}
-.ga-row{display:flex;gap:8px;align-items:center;flex:none}
-.gdock .ga-btn{position:relative;overflow:hidden;display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 18px!important;border-radius:22px;
-  font:700 calc(15px*var(--ts-text-step,1))/1 var(--body)!important;background:var(--ts-surface-2);color:var(--ts-ink);border:1px solid var(--ts-hair)!important;white-space:nowrap}
+.ga-row{display:flex;gap:var(--ts-space-2);align-items:center;flex:none}
+.gdock .ga-btn{position:relative;overflow:hidden;display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 var(--ts-space-4)!important;border-radius:var(--ts-radius-l);
+  font:700 var(--ts-size-chip)/1 var(--ts-font-body)!important;background:var(--ts-surface-2);color:var(--ts-ink);border:var(--ts-line-width) solid var(--ts-hair)!important;white-space:nowrap}
 .gdock .ga-btn.pri{flex:1 1 auto;background:var(--ts-accent);color:var(--ts-on-accent);border-color:transparent!important}
-.ga-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor;opacity:.45;transform-origin:left center;animation:ga-drain 4s linear forwards}
+.ga-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor;opacity:.45;transform-origin:left center;animation:ga-drain var(--ts-duration-pulse) linear forwards}
 @keyframes ga-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 /* Show me: the card at the block, the game waiting; the way back */
-.ga-showback{position:absolute;z-index:16;left:50%;bottom:24px;translate:-50% 0;min-height:48px;padding:0 22px;border:0;border-radius:24px;cursor:pointer;
-  background:var(--ts-ink);color:var(--ts-sheet-open);font:700 calc(15px*var(--ts-text-step,1))/1 var(--body);box-shadow:0 10px 24px var(--ts-glass-shadow);white-space:nowrap}
+.ga-showback{position:absolute;z-index:var(--ts-layer-cue);left:50%;bottom:24px;translate:-50% 0;min-height:48px;padding:0 var(--ts-space-5);border:0;border-radius:var(--ts-pill-radius);cursor:pointer;
+  background:var(--ts-ink);color:var(--ts-sheet-open);font:700 var(--ts-size-chip)/1 var(--ts-font-body);box-shadow:var(--ts-shadow-overlay);white-space:nowrap}
 /* Off: the line on the game, shown (the game's voice goes on) */
-.ga-note{position:absolute;z-index:3;top:-26px;left:16px;right:16px;box-sizing:border-box;min-height:44px;padding:11px 16px;border-radius:22px;text-align:center;
-  background:var(--ts-ink);color:var(--ts-sheet-open);font:600 calc(14px*var(--ts-text-step,1))/20px var(--body);box-shadow:0 8px 20px var(--ts-glass-shadow);animation:ga-in .2s ease-out}
+.ga-note{position:absolute;z-index:3;top:-26px;left:16px;right:16px;box-sizing:border-box;min-height:44px;padding:var(--ts-space-3) var(--ts-space-4);border-radius:var(--ts-radius-l);text-align:center;
+  background:var(--ts-ink);color:var(--ts-sheet-open);font:600 var(--ts-size-caption)/var(--ts-size-heading) var(--ts-font-body);box-shadow:var(--ts-shadow-raised);animation:ga-in var(--ts-duration) ease-out}
 /* round 21 (G.2): the chip clear of the block's eyebrow: its pause sign alone (44 px), or inside the quiz's top corner */
 #ph .ga-chip.ga-icon{width:44px;padding:0;justify-content:center}#ph .ga-chip.ga-icon>span{display:none}
 #ph .kq>.ga-chip.ga-inside,#ph .poll>.ga-chip.ga-inside{top:8px;bottom:auto;right:8px}

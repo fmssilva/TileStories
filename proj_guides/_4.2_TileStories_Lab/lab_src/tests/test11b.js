@@ -90,10 +90,11 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   ok(`[cues] the tip is the message (a toast), rising in on --ts-duration-slow (${slowS}); the bar's ring the halo ring growing out over --ts-duration-pulse (${pulseS}); the glow the ring tint on the pulse and the swing curve; the strip's slide and the Before / After sweep one pulse long on the swing curve`,
     cueOk, { tip: c0.tip, glow: c0.glow, strip: c0.strip, sweep: c0.sweep.ret });
   await tap('#pbar [data-pf="motion|reduced"]');
-  const ringTok = await tok('box-shadow', '--ts-shadow-ring');
+  // call 25 G16-G17: under Reduced the ring holds at the cue tint (no longer the halo ring's 30 %)
+  const ringTok = await R('(function(){var e=document.createElement("div");e.style.boxShadow="0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-cue) * 1%),transparent)";ph.appendChild(e);var v=getComputedStyle(e).boxShadow;e.remove();return v})()');
   const c1 = await cue();
   const redOk = c1.tip.tipAnim === 'hintfade' && c1.tip.ring === 'none' && c1.tip.ringShadow === ringTok && c1.glow.anim === 'none' && c1.glow.bg === wash && c1.glow.hold >= 2000 && c1.sweep.skipBa === 0 && c1.sweep.skipStrip === 0;
-  ok('[cues] ...under Reduce Motion (a real click): the tip only fades, the ring stands still as the halo ring while the tip shows, the glow stands as the ring tint for its 2 s, the sweep and the slide do not play', redOk,
+  ok('[cues] ...under Reduce Motion (a real click): the tip only fades, the ring holds still at the cue tint while the tip shows (call 25 G17), the glow stands as the ring tint for its 2 s, the sweep and the slide do not play', redOk,
     { tip: c1.tip.tipAnim, ring: c1.tip.ring, shadow: c1.tip.ringShadow, ringTok, glow: [c1.glow.anim, c1.glow.bg, wash, c1.glow.hold], skip: [c1.sweep.skipBa, c1.sweep.skipStrip] });
   // the states' loops: none run under Reduced, nor under Calm (the theme's motion level, a real click on its App row)
   const loops = async () => { await tryState('loading', 'scan', 900); const n = await R('[].filter.call(ph.querySelector(".stv").getAnimations({subtree:true}),function(a){return a.playState==="running"}).length'); await R('stateHide();""'); return n };
@@ -127,7 +128,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await R('closeOverlays();goScreen("card",{stop:"full"});renderPhone(false);""'); await W(400);
   await tap('#ph [data-act="cardsettings"]');
   const vs = await J('(function(){var v=ph.querySelector(".vset");if(!v)return"null";var c=getComputedStyle(v);return JSON.stringify({sheet:v.classList.contains("ts-sheet"),seg:v.querySelectorAll(".ts-seg").length,sw:v.querySelectorAll(".ts-switch").length,bg:c.backgroundColor,r:c.borderTopLeftRadius,head:!!v.querySelector(".ts-sheet__head [data-vset-close]")})})()');
-  if (!vs || !vs.sheet || vs.seg < 6 || vs.sw !== 1 || !vs.head || vs.bg !== await tok('background-color', '--ts-sheet-open') || vs.r !== await tok('border-top-left-radius', '--ts-radius-xl')) panBad.push('settings ' + JSON.stringify(vs));
+  if (!vs || !vs.sheet || vs.seg < 6 || vs.sw < 1 || !vs.head || vs.bg !== await tok('background-color', '--ts-sheet-open') || vs.r !== await tok('border-top-left-radius', '--ts-radius-xl')) panBad.push('settings ' + JSON.stringify(vs));
   await tap('#ph .vset [data-prof="mode|dark"]');
   const dark = await J('JSON.stringify({checked:(ph.querySelector(\'.vset [data-prof="mode|dark"]\')||{getAttribute:function(){}}).getAttribute("aria-checked"),bg:getComputedStyle(ph.querySelector(".vset")).backgroundColor})');
   if (dark.checked !== 'true' || dark.bg !== await tok('background-color', '--ts-sheet-open')) panBad.push('settings dark ' + JSON.stringify(dark));

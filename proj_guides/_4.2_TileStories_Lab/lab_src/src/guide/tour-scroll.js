@@ -23,7 +23,7 @@ function tourScroll(top,done){var max=Math.max(0,scr.scrollHeight-scr.clientHeig
   if(tw&&Math.sign(tw.to-tw.from)===Math.sign(top-tw.from)&&(now-tw.t0)<tw.ms*.4&&motionOf("scroll to")==="play"){tw.to=top;tw.ms=tsMs(top-tw.from);if(done)tw.done.push(done);G.autoScrollTill=tw.t0+tw.ms+120;tsCue(top>tw.from?"down":"up");return}
   tsStop();if(Math.abs(d)<2){if(done)done();return}
   var dir=d>0?"down":"up";emit("tourScroll.start",{dir:dir,dist:Math.abs(d),from:from,to:top});
-  if(motionOf("scroll to")!=="play"){G.autoScrollTill=now+420;tsCue(dir);scr.style.transition="opacity .14s";scr.style.opacity="0";
+  if(motionOf("scroll to")!=="play"){G.autoScrollTill=now+420;tsCue(dir);scr.style.transition="opacity "+themeVar("--ts-duration-fast");scr.style.opacity="0";
     TS.tw={from:from,to:top,t0:now,ms:300,done:done?[done]:[],fade:true};
     TS.tw.t=setTimeout(function(){scr.scrollTop=top;scr.style.opacity="";setTimeout(function(){if(TS.tw&&TS.tw.fade){var w=TS.tw;TS.tw=null;scr.style.transition="";tsCueOff();w.done.forEach(function(f){f()})}},160)},140);return}
   TS.tw={from:from,to:top,t0:now,ms:tsMs(d),done:done?[done]:[]};G.autoScrollTill=now+TS.tw.ms+120;tsCue(dir);TS.raf=requestAnimationFrame(tsTick)}
@@ -35,7 +35,7 @@ function tsStop(){var tw=TS.tw;TS.tw=null;if(TS.raf)cancelAnimationFrame(TS.raf)
 function tsBusy(){return!!TS.tw}
 /* the cue: a pill near the free screen's bottom (down) or top (up), its chevron pointing the way */
 function tsCue(dir){var c=ph.querySelector(".gscue");if(!c){c=document.createElement("div");c.className="gscue";c.setAttribute("aria-hidden","true");
-    c.innerHTML='<svg viewBox="0 0 24 14" width="20" height="12"><path d="M3 3l9 8 9-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';ph.appendChild(c)}
+    c.innerHTML=uiIcon("down");ph.appendChild(c)}
   var p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth||1,f=typeof freeHeight==="function"&&G.on?freeHeight():{top:scr.getBoundingClientRect().top,bottom:scr.getBoundingClientRect().bottom},
     top=Math.max(56,(f.top-p.top)/q+60),bot=Math.min(ph.offsetHeight-8,(f.bottom-p.top)/q)-12;
   c.dataset.dir=dir;c.classList.toggle("up",dir==="up");c.classList.toggle("still",motionOf("scroll to")!=="play");c.style.top=Math.round(dir==="down"?bot-26:top)+"px";clearTimeout(c._out);c.classList.remove("out");void c.offsetWidth;c.classList.add("on")}

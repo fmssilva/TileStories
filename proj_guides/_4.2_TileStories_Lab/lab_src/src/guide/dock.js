@@ -16,13 +16,8 @@ function stepTitle(st){if(!st)return"";if(st.ref==="hero")return pointName();
   var c=corpus().filter(function(x){return x.ref===st.ref})[0];return c?c.title:""}
 /* own words or a block's words: a block's words are read where they are; Azu's own words go in its bubble */
 function blockWords(t){var st=D.tour.guideSteps[G.i],el=st&&stepEl(st),n=function(x){return String(x||"").replace(/\s+/g," ").trim()};return!!(el&&t&&n(el.textContent).indexOf(n(t).slice(0,60))>=0)}
-var MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>',
-  KBD='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M7 14h10"/></svg>',
-  ICO={prev:'<path d="M7 6v12M18 6l-8 6 8 6z"/>',next:'<path d="M17 6v12M6 6l8 6-8 6z"/>',pause:'<path d="M8 5v14M16 5v14"/>',play:'<path d="M8 5l11 7-11 7z"/>',mute:'<path d="M4 9h4l5-4v14l-5-4H4zM17 9l4 6M21 9l-4 6"/>',sound:'<path d="M4 9h4l5-4v14l-5-4H4zM17 8a5 5 0 0 1 0 8"/>',stop:'<path d="M6 6l12 12M18 6 6 18"/>',halt:'<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>'};
-function ico(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>'}
 var TALKW={idle:"dock_tap_talk",listening:"dock_listening",thinking:"dock_thinking",speaking:"dock_tap_stop",interrupted:"dock_go_ahead",notheard:"dock_not_heard"};
 function talkState(){if(G.talk==="listening"||G.talk==="notheard"||G.talk==="interrupted")return G.talk;if(G.busy)return"thinking";if(G.on&&!G.paused&&(G.utter||G.timer))return"speaking";return"idle"}
-var HIDE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
 /* ----- round 11: the Looks. Each has two states on the dock's heights: Mini (its pill, capsule, mini player or one line) at Mini, and
    Open (its panel) at Peek and Full. Peek = Open (asking by typing focuses its field: the keyboard, ✦ › Ask); Full = Open with the whole
@@ -31,15 +26,7 @@ var HIDE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></
    is a swap of template and USS; the glass is a translucent fill with a light edge (no backdrop blur in 6.3), a gradient a ramp texture */
 var DLOOKS=[["paper","Paper glass"],["ink","Ink glass"],["player","Player sheet"],["prompter","Teleprompter"]];
 function dkLook(){var l=D.guide.look;return DLOOKS.some(function(x){return x[0]===l})?l:"ink"}
-/* the icons of the drawn Looks: filled transport glyphs, stroked chevrons */
-var FI={prev:'<path d="M18 5.5v13a1 1 0 0 1-1.55.83L7 13v5H5V6h2v5l9.45-6.33A1 1 0 0 1 18 5.5z"/>',next:'<path d="M6 5.5v13a1 1 0 0 0 1.55.83L17 13v5h2V6h-2v5L7.55 4.67A1 1 0 0 0 6 5.5z"/>',
-  pause:'<rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/>',play:'<path d="M8 5.6v12.8a1 1 0 0 0 1.53.85l10.2-6.4a1 1 0 0 0 0-1.7L9.53 4.75A1 1 0 0 0 8 5.6z"/>',
-  stop:'<rect x="5" y="5" width="14" height="14" rx="3"/>',up:'<polyline points="6 15 12 9 18 15"/>',down:'<polyline points="6 9 12 15 18 9"/>',
-  all:'<polyline points="7 10 12 5 17 10"/><polyline points="7 14 12 19 17 14"/>',lines:'<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/>',
-  send:'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>',
-  back10:'<path d="M5.6 9.2A7.4 7.4 0 1 1 4.6 13"/><polyline points="4.2 4.6 5.6 9.2 10.2 8"/><text x="12.6" y="15.6">10</text>',fwd10:'<path d="M18.4 9.2A7.4 7.4 0 1 0 19.4 13"/><polyline points="19.8 4.6 18.4 9.2 13.8 8"/><text x="11.4" y="15.6">10</text>',wave:'<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>'};
-function fi(k){return'<svg viewBox="0 0 24 24" aria-hidden="true" class="fi">'+FI[k]+'</svg>'}
-function si(k){return'<svg viewBox="0 0 24 24" aria-hidden="true" class="si">'+FI[k]+'</svg>'}
+/* the icons of the drawn Looks: uiIcon() (components/registry.js), the transport filled (uiIcon(k, "fill")), the chevrons a line */
 /* ----- the time: each stop's length from its words' timing (a recorded line's own word times, else the words at the voice's speed) ----- */
 function stopSecs(j){return stepSecs(D.tour.guideSteps[j])}
 /* a step's seconds (its recorded words' times, else its words at the visitor's speed): the bar's and the tour plan's (guidance round 12) */
@@ -53,8 +40,7 @@ function dkElapsed(T){var c=T.stops[G.i];return c?c.at+dkShare()*(c.len-.7):0}
 function mmss(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 /* ----- the progress bar: one segment a stop (its length the stop's), the knob where the voice is; a drag seeks (guide/controls.js) ----- */
 /* guidance round 12: the quiz's star at the end of the progress line, in every Look (Fun › On the tour's promise: gdQuizStar) */
-var QSTAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.3l-5.8 3.1 1.2-6.5L2.6 9.4l6.5-.8z"/></svg>';
-function dkQStar(c){var q=typeof gdQuizStar==="function"?gdQuizStar():"";return q?'<span class="gd-qstar'+(q==="pending"?" pend":"")+(c?" "+c:"")+'" role="img" aria-label="'+TXH("tour_star")+'" title="'+TXH("tour_star")+'">'+QSTAR+'</span>':""}
+function dkQStar(c){var q=typeof gdQuizStar==="function"?gdQuizStar():"";return q?'<span class="gd-qstar'+(q==="pending"?" pend":"")+(c?" "+c:"")+'" role="img" aria-label="'+TXH("tour_star")+'" title="'+TXH("tour_star")+'">'+uiIcon("star","fill")+'</span>':""}
 function dkSeek(kind){var T=dkTimes(),el=dkElapsed(T),n=D.tour.guideSteps.length,sh=dkShare(),qs=dkQStar("sk");
   return'<div class="gd-seg gd-seek sk-'+kind+(qs?" qs":"")+'" role="slider" tabindex="0" aria-label="'+TXH("dock_seek")+'" aria-valuemin="0" aria-valuemax="'+Math.round(T.tot)+'" aria-valuenow="'+Math.round(el)+'" aria-valuetext="'+esc(mmss(el)+" / "+mmss(T.tot)+" · "+fmt(TXT("dock_stop_of"),G.i+1,n))+'">'+
     '<span class="sk-track">'+T.stops.map(function(s,j){return'<i data-gseg="'+j+'" class="'+(j<G.i?"done":j===G.i?"now":"")+'" style="flex:'+s.len.toFixed(2)+' 1 0"><b style="width:'+(j<G.i?100:j===G.i?sh*100:0).toFixed(1)+'%"></b></i>'}).join("")+'</span>'+
@@ -88,29 +74,29 @@ on("hlBoxes.add",function(out){if(!G.on||!dockOn()||!hlSaying(G.tpText))return;p
 /* ----- the parts every Look shares ----- */
 function dkAv(c){return'<span class="gd-av'+(c?" "+c:"")+'" aria-hidden="true">'+mascotStill()+'</span>'}
 function dkBars(n){if(!D.guide.pBars)return"";var h="";for(var i=0;i<n;i++)h+="<i></i>";return'<span class="gd-bars" aria-hidden="true">'+h+'</span>'}
-function dkPP(c){var p=G.paused;return'<button type="button" class="'+c+'" data-g="'+(p?"play":"pause")+'" aria-label="'+(p?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+fi(p?"play":"pause")+'</button>'}
-function dkStopB(c){return'<button type="button" class="'+c+'" data-g="stop" aria-label="'+TXH("guide_ctrl_stop")+'">'+fi("stop")+'</button>'}
-function dkStep(k,c){return'<button type="button" class="'+c+'" data-g="'+k+'" aria-label="'+TXH("guide_ctrl_"+k)+'">'+fi(k)+'</button>'}
+function dkPP(c){var p=G.paused;return'<button type="button" class="'+c+'" data-g="'+(p?"play":"pause")+'" aria-label="'+(p?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+uiIcon(p?"play":"pause","fill")+'</button>'}
+function dkStopB(c){return'<button type="button" class="'+c+'" data-g="stop" aria-label="'+TXH("guide_ctrl_stop")+'">'+uiIcon("stop","fill")+'</button>'}
+function dkStep(k,c){return'<button type="button" class="'+c+'" data-g="'+k+'" aria-label="'+TXH("guide_ctrl_"+k)+'">'+uiIcon(k,"fill")+'</button>'}
 /* a speed as the visitor reads it, in the language's own form (1.5 or 1,5: services/language.js's fmtNum) */
 function spd(v){return fmtNum(+(+v).toFixed(2))}
 /* the speed chip: shown when the panel has it and the speeds offer a choice (AudioSpeedRule.OffersChoice: Off has only normal speed) */
 function dkSpeed(){if(D.guide.pSpeed===false||voiceSpeeds().length<2)return"";var v=guideSpeed();return'<button type="button" class="gd-speed" data-g="speed" aria-label="'+esc(fmt(TXT("dock_speed"),spd(v)))+'">'+spd(v)+'×</button>'}
 /* round 21: back 10 s and forward 10 s beside Play (guide/controls.js's seekBy, on the tour's timeline) */
-function dkSkip(k,c){return'<button type="button" class="gd-skip '+(c||"")+'" data-g="'+k+'" aria-label="'+TXH(k==="back10"?"dock_back10":"dock_fwd10")+'"><svg viewBox="0 0 24 24" aria-hidden="true" class="si sk10">'+FI[k]+'</svg></button>'}
+function dkSkip(k,c){return'<button type="button" class="gd-skip '+(c||"")+'" data-g="'+k+'" aria-label="'+TXH(k==="back10"?"dock_back10":"dock_fwd10")+'">'+uiIcon(k)+'</button>'}
 function dkCtl(c){return'<div class="gd-ctl'+(c?" "+c:"")+'">'+dkSpeed()+dkStep("prev","gd-pn")+dkSkip("back10")+dkPP("gd-play")+dkSkip("fwd10")+dkStep("next","gd-pn")+dkStopB("gd-stopb")+'</div>'}
-function dkKb(){return'<button type="button" class="gd-kb" data-dock="type" aria-label="'+TXH("dock_type")+'">'+KBD+'</button>'}
+function dkKb(){return'<button type="button" class="gd-kb" data-dock="type" aria-label="'+TXH("dock_type")+'">'+uiIcon("keyboard")+'</button>'}
 /* Controls at Mini: Pause + Stop, Pause only, or Tap on the line (no buttons; the keyboard to ask by typing) */
 function dkMiniCtl(){var mc=D.guide.miniCtl;if(mc==="line")return dkKb();return'<div class="gd-mini">'+dkSkip("back10","gd-mc gd-mback")+dkPP("gd-mc gd-mpp")+(mc==="pausestop"?dkStopB("gd-mc gd-mstop"):"")+'</div>'}
-function dkOpenB(c){return'<button type="button" class="gd-grab '+(c||"gd-openb")+'" data-dock="cycle" aria-label="'+TXH("dock_open")+'">'+(c?dkAv():si("up"))+'</button>'}
-function dkHide(){return'<button type="button" class="gd-hide" data-dock="hide" aria-label="'+TXH("dock_hide")+'">'+si("down")+'</button>'}
+function dkOpenB(c){return'<button type="button" class="gd-grab '+(c||"gd-openb")+'" data-dock="cycle" aria-label="'+TXH("dock_open")+'">'+(c?dkAv():uiIcon("up"))+'</button>'}
+function dkHide(){return'<button type="button" class="gd-hide" data-dock="hide" aria-label="'+TXH("dock_hide")+'">'+uiIcon("down")+'</button>'}
 function dkHandle(h){return'<button type="button" class="gd-grab gd-handle" data-dock="cycle" aria-label="'+TXH(h==="full"?"dock_collapse":"dock_expand")+'"><i></i></button>'}
-function dkSmall(){return'<button type="button" class="gd-small" data-dock="mini" aria-label="'+TXH("dock_small")+'">'+si("down")+'</button>'}
+function dkSmall(){return'<button type="button" class="gd-small" data-dock="mini" aria-label="'+TXH("dock_small")+'">'+uiIcon("down")+'</button>'}
 function dkAa(){return dkWordsOff()?"":'<button type="button" class="gd-aa" data-g="cc" aria-pressed="'+!!guideSetting("captions")+'" aria-label="'+TXH("dock_words")+'">Aa</button>'}
 function dkWordsOff(){return D.guide.pWords==="off"}
-function dkAll(h,icon){var f=h==="full";return'<button type="button" class="gd-all'+(icon?" ic":"")+'" data-dock="readall" aria-pressed="'+f+'" aria-label="'+TXH(f?"dock_readless":"dock_readall")+'">'+(icon?si(icon):TXH(f?"dock_readless":"dock_readall"))+'</button>'}
+function dkAll(h,icon){var f=h==="full";return'<button type="button" class="gd-all'+(icon?" ic":"")+'" data-dock="readall" aria-pressed="'+f+'" aria-label="'+TXH(f?"dock_readless":"dock_readall")+'">'+(icon?uiIcon(icon):TXH(f?"dock_readless":"dock_readall"))+'</button>'}
 function dkChips(kb){var c=D.guide.chips?D.tour.guideAsks.map(function(q,i){return'<button type="button" data-chip="'+i+'">'+esc(L(q))+'</button>'}).join(""):"";return c||kb?'<div class="gd-chips">'+(kb?dkKb():"")+c+'</div>':""}
-function dkForm(){return'<form class="gd-form"><input data-visitor id="gq" class="gin" type="text" autocomplete="off" placeholder="'+TXH("dock_ask_ph")+'" aria-label="'+TXH("dock_type")+'"><button type="submit" class="gd-send" aria-label="'+TXH("dock_send")+'">'+si("send")+'</button></form>'}
-function dkTalk(ts,label){return'<button type="button" class="gd-talk s-'+ts+'" data-talk="1" aria-label="'+TXH("dock_ask")+'"><i class="ring"></i><i class="ring r2"></i>'+(label?si("wave")+'<span>'+TXH("dock_voice")+'</span>':MIC)+'</button>'}
+function dkForm(){return'<form class="gd-form"><input data-visitor id="gq" class="gin" type="text" autocomplete="off" placeholder="'+TXH("dock_ask_ph")+'" aria-label="'+TXH("dock_type")+'"><button type="submit" class="gd-send" aria-label="'+TXH("dock_send")+'">'+uiIcon("send")+'</button></form>'}
+function dkTalk(ts,label){return'<button type="button" class="gd-talk s-'+ts+'" data-talk="1" aria-label="'+TXH("dock_ask")+'"><i class="ring"></i><i class="ring r2"></i>'+(label?uiIcon("wave")+'<span>'+TXH("dock_voice")+'</span>':uiIcon("mic"))+'</button>'}
 function dkHint(ts){return'<div class="gd-hint'+(/listening|thinking|interrupted|notheard/.test(ts)?" on":"")+'" aria-live="polite">'+TXH(TALKW[ts])+'</div>'}
 function dkStatus(ts){return G.paused?TXH("dock_paused"):ts!=="idle"&&ts!=="speaking"?TXH(TALKW[ts]):TXH("dock_telling")}
 /* the whole text (Full): the tour's lines so far and the questions and answers, the line said now marked */
@@ -129,7 +115,7 @@ function dockMini(L){var n=D.tour.guideSteps.length,st=D.tour.guideSteps[G.i],la
 function dockOpen(L,h,ts){var n=D.tour.guideSteps.length,st=D.tour.guideSteps[G.i],lab=fmt(TXT("dock_stop_of"),G.i+1,n),nm=stepTitle(st),stop='<span class="gd-stop">'+esc(lab)+(nm?" · "+esc(nm):"")+'</span>',typing=h==="peek"&&G.typing;
   if(L==="paper")return dkHandle(h)+'<div class="gd-head">'+dkAv()+'<div class="gd-who"><b>'+esc(mascotName())+dkBars(9)+'</b><small class="gd-status">'+dkStatus(ts)+'</small></div><span class="gd-sp"></span>'+dkAa()+dkAll(h,"lines")+dkSmall()+'</div>'+
     dkWords(h,"paper")+'<div class="gd-where"><div class="gd-lab">'+stop+dkTimeHtml("both")+'</div>'+dkSeek("segs")+'</div>'+dkCtl()+
-    '<div class="gd-askrow"><span class="gd-askf">'+KBD+dkForm()+'</span>'+dkTalk(ts)+'</div>'+dkChips(false)+dkHint(ts);
+    '<div class="gd-askrow"><span class="gd-askf">'+uiIcon("keyboard")+dkForm()+'</span>'+dkTalk(ts)+'</div>'+dkChips(false)+dkHint(ts);
   if(L==="player")return dkHandle(h)+dkSmall()+'<div class="gd-card"><div class="gd-cardw"><small class="gd-eye">'+esc(mascotName().toUpperCase())+' · '+esc(lab.toUpperCase())+'</small>'+dkWords(h,"player")+'</div><div class="gd-side">'+dkAll(h)+dkAa()+'</div></div>'+
     '<div class="gd-where">'+dkSeek("line")+'<div class="gd-lab3">'+dkTimeHtml("el")+stop+dkTimeHtml("rem")+'</div></div>'+dkCtl()+dkChips(false)+
     '<div class="gd-askbar">'+dkForm()+dkTalk(ts,true)+'</div>'+dkHint(ts);
@@ -191,7 +177,7 @@ function dkHold(d){d.classList.add("gd-in");if(G.morph.end-performance.now()>200
 function dkMorphEnd(my){if(G.morph===my)G.morph=null;var c=ph.querySelector(".gdock");if(c)c.classList.remove("gd-in","gd-in0")}
 function dkMorph(from,d,L){var old=ph.querySelector(".gd-morph");if(old)old.remove();var to=d?phRect(d):null;
   var mo=motionOf("transition");if(mo!=="play"){var ms=motionMs("fade");if(ms&&d&&d.animate)d.animate([{opacity:0},{opacity:1}],{duration:ms,easing:motionEase("out-cubic")});if(!d&&ms)dkStarIn(ms);return}
-  var s=document.createElement("div");s.className="gd-morph lk-"+L+(d?" grow":" shrink");s.setAttribute("aria-hidden","true");s.innerHTML='<span class="gd-mstar">'+GBSTAR+'</span>';
+  var s=document.createElement("div");s.className="gd-morph lk-"+L+(d?" grow":" shrink");s.setAttribute("aria-hidden","true");s.innerHTML='<span class="gd-mstar">'+uiIcon("sparkles","fill")+'</span>';
   var tok=function(n){return getComputedStyle(ph).getPropertyValue(n).trim()},btn=tok("--ts-action-button");
   var cs=d&&getComputedStyle(d),surf=d?(L==="prompter"?getComputedStyle(ph).getPropertyValue("--ts-sheet-open"):cs.backgroundColor):null,rad=d?(L==="prompter"?"28px":cs.borderRadius):null,star=function(r){return{left:r.l+"px",top:r.t+"px",width:r.w+"px",height:r.h+"px",borderRadius:Math.min(r.w,r.h)/2+"px"}};
   var go=function(a,b,ab,bb,ar,br){Object.assign(s.style,a,{background:ab,borderRadius:ar||a.borderRadius});ph.appendChild(s);s.style.transitionDuration=MORPH_MS+"ms";void s.offsetWidth;s.classList.add("go");Object.assign(s.style,b,{background:bb,borderRadius:br||b.borderRadius})};
@@ -202,7 +188,7 @@ function dkMorph(from,d,L){var old=ph.querySelector(".gd-morph");if(old)old.remo
   Object.assign(s.style,{left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:"28px",background:tok("--ts-panel")});ph.appendChild(s);
   requestAnimationFrame(function(){var tgt=dkStarAt();go({left:from.l+"px",top:from.t+"px",width:from.w+"px",height:from.h+"px",borderRadius:"28px"},star(tgt),tok("--ts-panel"),btn);s.classList.add("into");
     var w=ph.querySelector(".gbtn-wrap");if(w)w.classList.add("gd-arriving");setTimeout(function(){s.remove();var w2=ph.querySelector(".gbtn-wrap.gd-arriving");if(w2)w2.classList.remove("gd-arriving");dkMorphEnd(my)},MORPH_MS+20)})}
-function dkStarIn(ms){var w=ph.querySelector(".gbtn-wrap");if(w&&w.animate)w.animate([{opacity:0},{opacity:1}],{duration:ms,easing:"ease-out"})}
+function dkStarIn(ms){var w=ph.querySelector(".gbtn-wrap");if(w&&w.animate)w.animate([{opacity:0},{opacity:1}],{duration:ms,easing:motionEase("out-cubic")})}
 /* the dock's markup reaches the phone's signature: its Look, its height at the start and its Open, its controls at Mini, its parts */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.(dockStart|miniCtl|chips|panel|look|pWords|pBars|pSpeed)/))return h;var keep=ui.dockH;ui.dockH=D.guide.dockStart;var x="#dock:"+D.guide.panel+"|"+ui.dockH+"|"+(ui.dockH==="compact"?"":dockHtml(ui.dockH))+"|"+dockHtml("peek");ui.dockH=keep;return h+x});
 /* the bubble sits just above the dock, its tail towards Azu */

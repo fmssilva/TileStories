@@ -9,9 +9,9 @@
 .hl-box:where(:not(.gcap)){position:relative}
 /* a place drawn static by its own rules (the bubble's words) becomes the light's frame too; the classic captions stay absolute */
 .gbubble .gcap.hl-box,.gd-tp .tp-now.hl-box{position:relative}
-.hl-box>.hl-quad{position:absolute;left:-4px;top:-1px;padding:1px 4px;box-sizing:content-box;z-index:-1;pointer-events:none;border-radius:7px;opacity:0;
-  background:var(--ts-highlight);box-shadow:inset 0 -2px 0 var(--ts-accent);transition:opacity .18s ease-out;will-change:transform}
-.hl-box :is(.gw,.tw,.gdw,.btw){padding:1px .17em!important;margin:0 -.17em!important;border-radius:2px!important;box-shadow:none!important;transition:none!important;
+.hl-box>.hl-quad{position:absolute;left:-4px;top:-1px;padding:var(--ts-line-width) var(--ts-space-1);box-sizing:content-box;z-index:-1;pointer-events:none;border-radius:var(--ts-radius-s);opacity:0;
+  background:var(--ts-highlight);box-shadow:inset 0 -2px 0 var(--ts-accent);transition:opacity var(--ts-duration) ease-out;will-change:transform}
+.hl-box :is(.gw,.tw,.gdw,.btw){padding:var(--ts-line-width) .17em!important;margin:0 -.17em!important;border-radius:var(--ts-radius-s)!important;box-shadow:none!important;transition:none!important;
   background:color-mix(in srgb,var(--ts-highlight) calc(var(--t,0)*50%),transparent)!important;-webkit-text-fill-color:currentColor}
 .hl-box :is(.gw,.tw,.gdw,.btw).hl-un{color:var(--hlun,inherit)!important}
 .hl-box :is(.gw,.tw,.gdw,.btw):is(.hl-on,.hl-said){color:var(--hlink,inherit)!important}

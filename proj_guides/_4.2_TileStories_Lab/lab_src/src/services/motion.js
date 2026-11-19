@@ -16,7 +16,7 @@ D.app.motion={reduced:"fade"};
    did not start; the transitions stay: Unity's CardContainerSettings.reduce_motion today), Reduced (nothing travels) */
 var MOTION_LEVELS=["follow","calm","reduced"];
 /* the motion kinds (LANG_MOTION_MAP §2.2's families; P4.0's effect resolver reads the same names, merge plan call 18) and what each does
-   at each level: play | fade | cut | still | off; "reduced" = the author's Under Reduce Motion (fade or cut). The visitor's gate only
+   at each level: play | fade | cut | still | hold (a cue: still at full strength for its reading time, then a fade) | off; "reduced" = the author's Under Reduce Motion (fade or cut). The visitor's gate only
    ever picks a quieter form: no cell is louder than the one before it. */
 var MOTION_KINDS={
   "entrance":         {does:"a block or a page coming in (Rise, Slide In, Pop, by words, the tile-in, the onboarding pages)",level:["play","play","reduced"]},
@@ -30,7 +30,7 @@ var MOTION_KINDS={
   "follow the voice": {does:"the read-along's comet and the highlight gliding with the words (they step word by word)",level:["play","play","cut"]},
   "follow the finger":{does:"a picture tilting under the finger",level:["play","play","off"]},
   "hand":             {does:"the guide's hand showing a tap, a drag or a swipe (the action happens, the caption says it)",level:["play","play","off"]},
-  "cue":              {does:"the card's cues and the guidance's seek ring (shown with no travel; a cue marked Skip is skipped)",level:["play","play","still"]},
+  "cue":              {does:"the card's cues, the guide's focus ring and told bar, the guidance's seek ring: under Reduced a cue holds (call 25 G17: still at full strength for its reading time, then it fades out; never a loop, never a 0.2 s flash; a cue marked Skip is skipped)",level:["play","play","hold"]},
   "feedback":         {does:"a flash that answers the visitor (found, the haptic ring, a glint): a dissolve in place, of the fade's duration",level:["play","play","reduced"]},
   "progress":         {does:"a bar that tells time (the breather, a game's pip): kept, it is not decoration",level:["play","play","play"]},
   "mascot":           {does:"the mascot's moods, lip shapes, entrance and reactions (a still pose)",level:["play","play","still"]}};
@@ -56,7 +56,7 @@ function motionNow(){return profileNow().motion}
 function reduceMotion(){return motionNow().reduce}
 // The level Calm, and nothing reduced: only the loops the visitor did not start stop
 function motionCalm(){var m=motionNow();return m.calm&&!m.reduce}
-// What a motion kind does now: "play" | "fade" | "cut" | "still" | "off"
+// What a motion kind does now: "play" | "fade" | "cut" | "still" | "hold" | "off"
 function motionOf(kind){return motionOfFor(kind,motionNow(),D.app.motion.reduced)}
 // A scroll the app makes: smooth when it plays, else instant
 function scrollBehavior(){return motionOf("scroll to")==="play"?"smooth":"auto"}

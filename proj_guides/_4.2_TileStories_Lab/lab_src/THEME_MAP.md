@@ -353,13 +353,40 @@ Editor's rules in those files (`.ph`, `.ptool`, `.chip`, `.bcard`, the Editor's 
 `card/terms.css`), Settings (`.vset` in `card/controls.css`, `phone/settings.js`), `audiences/*` and `screen/*` write no colour, size, radius,
 shadow, duration or curve of their own: their parts are the registry's, the rest reads the call 24 tokens and roles (the tint steps, the halo
 ring, the text halo, the overlay recipe, pulse and the swing curve, the type roles, the gutter). Kept and why: the Editor's Audiences coverage
-cells (`audiences.css`) and the preview bar's device buttons (`screen.css`) in `LAB ONLY` regions; the guide's own groups inside Settings
-(voice, speed, captions, music, tips, games) keep their `.vset .vo` pills, on the tokens, until P3.4 gives them the registry's parts. Two
-derived values, not new tokens: the cue's ring starts at twice the ring tint (`calc(var(--ts-tint-ring) * 2%)`: a cue must be seen; the halo
-ring's 30 % reads as a quiet selection), and the AR frame's corners at 1.5 x `--ts-chosen-border`. A script reads a token's resolved value
+cells (`audiences.css`) and the preview bar's device buttons (`screen.css`) in `LAB ONLY` regions. One derived value, not a new token: the AR
+frame's corners at 1.5 x `--ts-chosen-border`. A script reads a token's resolved value
 with `themeVar()` / `themeMs()` (`core/theme.js`): the cues' sweep and slide one `--ts-duration-pulse` long on `--ts-ease-in-out`, so Reduced
 and Cuts reach them. The UI icons the states and panels added (list, frame, people, compass, expert) are one row of the ThemeAsset's additions
 (awaiting: Unity's `CardIcons.VectorGlyph`).
+
+### 1.5 · The global styles, second review (merge plan call 25, G13-G24)
+The second approvals (`../design_review/global_styles_2.html`, all 12 as recommended) are built in `core/theme.js`, `services/motion.js` and
+`src/components/`, in Premium and Playful x light and dark; App › Design system › Additions for the ThemeAsset lists each new token with its Unity
+path. `tests/test11e` holds them on the phone by real clicks.
+
+| G | What the theme has | Its Editor row | Unity |
+|---|---|---|---|
+| G13 | the page chips draw no section dot (the ✓ alone marks the chosen one); chips that mix sections (the kit's filters, search in P4) keep it | Detail Card › 4.6 › Page chips › Section dot (Hide / Show, default Hide) | the chip's dot child hidden |
+| G14 | the chip row's Edge fade (On / Off, default On) shows only when the row overflows (`ts-chiprow--over`, measured by `compFit`), with end padding (`--ts-space-6`); at the row's end the fade goes | App › 1.2 › Components › Chip row › Edge fade | a gradient mask (FadePainter) on the ScrollView's edge, its alpha from the scroll |
+| G15 | the kind `gradients`: `--ts-fade-card` (its stops: clear, then `--ts-sheet-open`; a use writes the direction); the card's top band and the chip row's edge read it; `--ts-top-fade` stays for screens over the app's ground | -- (a role) | a gradient sprite tinted with the sheet colour (FadePainter, like `top_shade.png`) |
+| G16 | `--ts-tint-cue` 60 (percent), the fourth tint step; the bar's ring reads it | Depth and motion › Tint (read only) | C# `FamilyTint(family, TintStep.Cue)` |
+| G17 | the motion table's `cue` row (`services/motion.js` `MOTION_KINDS`): Reduced = `hold`, the cue still at full strength for its reading time, then a fade (the bar's ring, the term's glow) | -- (the motion table) | the cue's animator skips its loop state under Reduce Motion and holds, then fades |
+| G18 | the message's option Cue surface: Ink (default: `--ts-ink` as the ground, `--ts-sheet-open` as the words: dark in light mode, light in dark mode) / Glass; a card cue's message (the hint tip) is a cue use; status toasts stay Glass | App › 1.2 › Components › Toast and banner › Cue surface | a second message USS class (`ts-message--cue-ink`) |
+| G19 | skeleton shapes on `--ts-hair` everywhere, the kit included | -- | StateView's shapes tinted the hairline |
+| G20 | the loader's option Tiles: Azulejo (default) / Plain (W's accent squares) | App › 1.2 › Components › Loading and empty › Tiles | five tinted sprites with a staggered scale; Plain a square sprite |
+| G21 | F2's tonal done: the tonal ground, an accent ✓, the done words (no success colour) | -- | ButtonView's done state |
+| G22 | the segmented grows with its words (40 pt at least, the words wrap only at a space); a group whose word still does not fit is drawn as a list of rows with a ✓ (`ts-seg--list`, measured by `compFit`) | -- (a fixed rule) | SegmentedView's height from its label's preferred height; the list fallback the list component |
+| G23 | Label caps follows the type option Small labels (Capitals / Sentence case; Playful picks Sentence case): Settings' group labels and the eyebrow | App › 1.2 › Components › Type roles › Small labels | `ElementStyle.Capitals` per look |
+| G24 | Premium's raised thumb has the control edge (`--ts-control-edge`), so Control edges reaches it (Clear: 3:1 or more on its track) | Depth and motion › Control edges | the thumb's border colour the control edge |
+
+**The guide's panels (P3.4a):** `guide/*.css`, `world/guide-button.css`, `world/camera-ask.css` and `agent/agent.css` write no colour, type size,
+duration or curve of their own (decision 7, the nearest token): every type size a `--ts-size-*` token (so the 13 pt floor reaches it: `.gstart`
+and `.gblock` are 13 at Text S), every space, border, radius and drop shadow a token or recipe, every z-index a layer, every duration and curve a
+motion token, the fonts `--ts-font-body` / `-display` (base.css's `--body` / `--display` no longer read here); the spotlight's scrim is the
+letterbox black at the author's Scrim. The scripts (`guide/focus.js`, `tour-scroll.js`, `dock.js`) read `themeVar` / `themeMs` / `motionEase`.
+Kept and why: the Editor's rows in those files (the automatic tour's table, the voice test's stars, Tell me more's step parts, Ask Azu's console
+and trace) in `LAB ONLY` regions; widths, heights and offsets of the dock's own geometry are still px (P3.4b, with the ratchet's refusal). The
+guide's icons are `uiIcon()`'s (24 more glyphs, one row of the additions, awaiting Unity's `CardIcons.VectorGlyph`).
 
 ## 2 · Looks and modes
 

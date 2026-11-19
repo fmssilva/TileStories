@@ -28,8 +28,8 @@ function zoomImg(img,reg){if(!img)return;var fade=motionOf("travel")!=="play",mo
   var set=function(){if(reg&&mode==="zoom"&&VIEWBOX){var v=viewOf(img,reg);img.style.objectViewBox="inset("+v[1].toFixed(1)+"px "+(v[4]-v[0]-v[2]).toFixed(1)+"px "+(v[5]-v[1]-v[3]).toFixed(1)+"px "+v[0].toFixed(1)+"px)";img.dataset.gz="1"}
     else{img.style.objectViewBox=VIEWBOX?"inset(0px 0px 0px 0px)":"";if(!reg)delete img.dataset.gz}
     img.classList.toggle("gzimg",!!reg)};
-  if(fade){img.style.transition="opacity .45s";img.style.opacity="0";clearTimeout(img._gzt);img._gzt=setTimeout(function(){set();img.style.opacity="1"},230)}
-  else{img.style.transition="object-view-box 1.5s cubic-bezier(.45,0,.25,1)";set()}}
+  if(fade){img.style.transition="opacity "+themeVar("--ts-duration-slower");img.style.opacity="0";clearTimeout(img._gzt);img._gzt=setTimeout(function(){set();img.style.opacity="1"},themeMs("--ts-duration"))}
+  else{img.style.transition="object-view-box "+themeVar("--ts-duration-pulse")+" "+themeVar("--ts-ease-in-out");set()}}
 function unzoomAll(){scr.querySelectorAll("img[data-gz]").forEach(function(i){zoomImg(i,null)})}
 /* the spot's box on the phone: the whole picture when zoomed, else the region where the picture shows it (object-fit: cover) */
 /* what is really seen of an element: its box cut by the boxes that clip it (a picture's frame, the scroller) */

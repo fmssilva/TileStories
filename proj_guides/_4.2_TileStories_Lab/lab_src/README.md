@@ -612,6 +612,15 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the same in light and dark, a static scan of the listed parts' rules for literals, and §4's table and the parts one list; 11d at Text S
     and L, as Family and Expert and under Reduced (a part §4 marks "--" for an option skipped there), the loops still under Reduced, each
     value following its token when the token changes. `MUTATE=1` turns [reach-card] red in both.
+    `tests/test11e.js` (about 1.5 min): merge P3.4a, call 25's global styles, the guide's Settings groups, the guide's panels: [chips] G13 the
+    page chips' ✓ without a dot (the Section dot row's real clicks), the kit's filter chips with theirs; G14 an overflowing row's edge fade and
+    end padding, gone at its end, none on a row that fits; [fade] G15 the top band on --ts-fade-card in light and dark; [cues] G16 the cue tint
+    60 on the bar's ring, G17 Reduced holding the ring still then fading it, G18 the tip on Ink and a toast on glass; [loaders] G19 the hairline
+    skeleton, G20 the Tiles option by real clicks, G21 the tonal done; [segmented] G22 no word broken at Text XL and a list of rows with a ✓
+    when a word does not fit, G24 the thumb's control edge at 3:1 on the rendered pixel; [labels] G23 Settings' labels capitals in Premium,
+    sentence case in Playful; [settings-guide] the guide's groups in the named slots on the segmented and the switch, each changed by a real
+    tap; [dock] no literal in the guide's panels' CSS and the dock's parts on their tokens in the four looks; [floor] the hero's Start and the
+    Guide block 13 at Text S; [icons] no inline <svg> icon in the guide's files. `MUTATE=1` turns every group red.
   - *The component registry, merge P3.2* (`components/registry`, `buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`,
     `type`, `card`, `editor/app-tab`'s Components, `core/theme`'s D2-D9 and card metrics): `tests/test10v.js` [registry] the 27 components
     (P3.2's 20 and P3.3a's card parts, which have no app option: their home is the Detail Card) with their Unity homes, defaults and kit

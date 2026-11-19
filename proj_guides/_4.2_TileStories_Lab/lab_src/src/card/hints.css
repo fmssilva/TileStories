@@ -11,16 +11,20 @@
 /* tween: the fade */
 @keyframes hintfade{from{opacity:0}}
 .ts-motion-reduced .hinttip{animation-name:hintfade}
-/* the bar's ring: the halo ring at twice its ring tint (a cue must be seen) growing out once; Reduce Motion: the halo ring stands while the tip shows */
+/* the bar's ring: the accent at the cue tint (call 25 G16: a cue must be seen) growing out once; under Reduced it holds (G17, the
+   motion table's cue row): still at full strength while the tip shows, then it fades out */
 .hintring{animation:hintring var(--ts-duration-pulse) var(--ts-ease) 1}
 /* tween: the ring grows out (Unity: a ring element, its size and alpha) */
-@keyframes hintring{from{box-shadow:0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 2%),transparent)}to{box-shadow:0 0 0 var(--ts-space-5) var(--ts-clear)}}
-.ts-motion-reduced .hintring{animation:none;box-shadow:var(--ts-shadow-ring)}
-/* the underlined word's glow: the accent's ring tint, in and out on the swing curve; Reduce Motion: the wash stands, then goes */
+@keyframes hintring{from{box-shadow:0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-cue) * 1%),transparent)}to{box-shadow:0 0 0 var(--ts-space-5) var(--ts-clear)}}
+.ts-motion-reduced .hintring{animation:none;box-shadow:0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-cue) * 1%),transparent)}
+.ts-motion-reduced .hintring.hintring--out{box-shadow:0 0 0 var(--ts-chosen-border) var(--ts-clear);transition:box-shadow var(--ts-duration-fade) linear}
+/* the underlined word's glow: the accent's ring tint, in and out on the swing curve; under Reduced it holds (G17): still for its reading
+   time, then it fades out */
 .gterm.hintglow{animation:hintglow var(--ts-duration-pulse) var(--ts-ease-in-out) 1;border-radius:var(--ts-radius-s)}
 /* tween: the glow (Unity: the word's highlight colour) */
 @keyframes hintglow{0%,100%{background:var(--ts-clear)}30%,60%{background:color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent)}}
 .ts-motion-reduced .gterm.hintglow{animation:none;background:color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent)}
+.ts-motion-reduced .gterm.hintglow.hintglow--out{background:var(--ts-clear);transition:background-color var(--ts-duration-fade) linear}
 /* How to use the card, in Settings: a row on the control edge */
 .vset .vhow{display:block;width:100%;min-height:var(--ts-touch-target);margin-top:var(--ts-space-4);appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-clear);color:var(--ts-ink);
   font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);padding:var(--ts-space-3);border-radius:var(--ts-radius-m);text-align:left;cursor:pointer}

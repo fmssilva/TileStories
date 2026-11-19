@@ -46,7 +46,7 @@ const url = labUrl('#probe');
   // ---------- [set] ----------
   await p.locator('[data-fo="gt:voice"] [data-sel="@D.guide.voice.set"]').first().selectOption('azure-sonia-raquel'); await W(300);
   const s1 = await R('[D.guide.voice.set,voicePlan("line").label,undoCan?undoCan().undo:null]');
-  await R('setOverlay("settings",true);renderPhone(true);""'); const sv = await R('var b=ph.querySelector(\'.vvoice [aria-pressed="true"]\');b&&b.textContent');
+  await R('setOverlay("settings",true);renderPhone(true);""'); const sv = await R('var b=ph.querySelector(\'.vvoice [aria-checked="true"]\');b&&b.textContent');
   await R('closeOverlays();renderPhone(true);""'); await tap('#undo');
   const s2 = await R('[D.guide.voice.set,voicePlan("line").label]');
   ok('[set] The voice set to Sonia · Raquel (a real pick): the line\'s voice Sonia · Raquel, Settings\' voice pressed; Undo: Ryan · Duarte', s1[0] === 'azure-sonia-raquel' && /Sonia/.test(s1[1]) && /Sonia/.test(sv || '') && s2[0] === 'azure-ryan-duarte' && /Ryan/.test(s2[1]), [s1, sv, s2]);

@@ -8,20 +8,22 @@ var KIT_MSG={saved:T("Saved to your favourites","Guardado nos favoritos"),showT:
   retry:T("Retry","Tentar de novo"),paused:T("Tour paused at stop 3 of 7.","Visita em pausa na paragem 3 de 7."),again:T("Start again","Recomeçar"),cont:T("Continue","Continuar"),
   verified:T("Verified","Verificado"),draft:T("Draft","Rascunho"),seen:T("Seen","Visto"),right:T("Right","Certo"),of3:T("3 of 3","3 de 3"),then:T("Then","Antes"),now:T("Now","Agora"),
   ready:T("Getting the wall ready","A preparar a parede"),answer:T("Answer before the bar runs out","Responda antes de a barra acabar"),
-  start:T("Start","Começar"),of:T("{n} of {m}","{n} de {m}"),question:T("Question {n} of {m}","Pergunta {n} de {m}")};
+  start:T("Start","Começar"),cueTip:T("Jump to any part","Salte para qualquer parte"),of:T("{n} of {m}","{n} de {m}"),question:T("Question {n} of {m}","Pergunta {n} de {m}")};
 // "2 of 4" in the visitor's language
 function kitOf(n,m,w){return L(w||KIT_MSG.of).replace("{n}",fmtNum(n)).replace("{m}",fmtNum(m))}
 
 /* ----- Toast and banner ----- */
 componentDef("message",{name:"Toast and banner",family:"messages",cls:"ts-message",unity:"ToastView (new) on its own layer, over the sheet and under the dialogs",
-  options:[{key:"place",label:"Toasts appear",values:["bottom","top"],labels:["At the bottom","At the top"],def:"bottom",help:"Where a toast shows: at the bottom, above the bar (W), or at the top, for screens whose bottom the dock or a sheet holds (F17)."}],
-  props:[["form","toast (it confirms; it goes by itself) / banner (it guides; it stays)"],["icon","an icon before the words"],["actions","a banner's one or two text buttons (F16)"]],
-  // p: {form, icon, text, actions:[label]}
+  options:[{key:"cue",label:"Cue surface",values:["ink","glass"],labels:["Ink","Glass"],def:"ink",help:"A card cue told by a message (the Navigation Bar's tip, every cue that uses one): Ink, the inverse surface (dark in light mode, light in dark mode), so a cue stands out from a status message (call 25 G18). Glass: the toast's own light glass. Status toasts are always glass."},
+    {key:"place",label:"Toasts appear",values:["bottom","top"],labels:["At the bottom","At the top"],def:"bottom",help:"Where a toast shows: at the bottom, above the bar (W), or at the top, for screens whose bottom the dock or a sheet holds (F17)."}],
+  props:[["form","toast (it confirms; it goes by itself) / banner (it guides; it stays)"],["icon","an icon before the words"],["actions","a banner's one or two text buttons (F16)"],["cue","a card cue's message: it takes the Cue surface (G18)"]],
+  // p: {form, icon, text, actions:[label], cue (a card cue: the Cue surface)}
   html:function(p){var b=p.form==="banner";
-    return'<div class="'+compCls("message",[b?"banner":"toast"])+'" role="'+(b?"status":"alert")+'">'+(p.icon?'<span class="ts-message__icon">'+uiIcon(p.icon)+'</span>':"")+'<span class="ts-message__text">'+esc(p.text)+'</span>'+
+    return'<div class="'+compCls("message",[b?"banner":"toast",p.cue?"cue":""])+'" role="'+(b?"status":"alert")+'">'+(p.icon?'<span class="ts-message__icon">'+uiIcon(p.icon)+'</span>':"")+'<span class="ts-message__text">'+esc(p.text)+'</span>'+
       (b&&p.actions?'<span class="ts-message__acts">'+p.actions.map(function(a){return compHtml("button",{label:a,kind:"text"})}).join("")+'</span>':"")+'</div>'},
   kit:function(){return kitRow("A toast · tap",'<div class="ts-kit__screen">'+compHtml("button",{label:L(KIT_MSG.showT),kind:"tonal",kit:"toast"})+
       (ui.kit.toast?'<div class="ts-message__place ts-message__place--'+compOpt("message","place")+'">'+compHtml("message",{form:"toast",icon:"check",text:L(KIT_MSG.saved)})+'</div>':"")+'</div>',"col")+
+    kitRow("A card cue (G18: the Cue surface)",compHtml("message",{form:"toast",cue:true,text:L(KIT_MSG.cueTip)}),"col")+
     kitRow("Banners: one action, two (F16)",compHtml("message",{form:"banner",icon:"cloud",text:L(KIT_MSG.offline),actions:[L(KIT_MSG.retry)]})+compHtml("message",{form:"banner",text:L(KIT_MSG.paused),actions:[L(KIT_MSG.again),L(KIT_MSG.cont)]}),"col")}});
 on("kit.button",function(arg){if(arg==="toast"){ui.kit.toast=!ui.kit.toast;return["message"]}});
 

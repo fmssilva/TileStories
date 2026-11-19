@@ -86,9 +86,9 @@
 /* the toast after Show the tips again (the Stop toast's look), above the Settings panel */
 .gtoast.gdtoast{z-index:30;top:56px;bottom:auto}
 /* Settings › The guide › Tips */
-.vset .vtips{margin-top:4px}
-.vset .vagain{display:block;width:100%;margin-top:14px;appearance:none;border:1px solid var(--ts-hair);background:transparent;color:inherit;font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);padding:12px;border-radius:12px;text-align:left;cursor:pointer}
-.vset .vnote{margin:6px 2px 0;font:500 calc(13px*var(--ts-text-step,1))/1.35 var(--body);color:var(--ts-ink-2)}
+/* Settings › The guide › Tips (the groups by the slot settingsSlot.guide): the note under Off, Show the tips again (a row on the control edge, as How to use the card) */
+.vset .vagain{display:block;width:100%;min-height:var(--ts-touch-target);margin-top:var(--ts-space-4);appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-clear);color:var(--ts-ink);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);padding:var(--ts-space-3);border-radius:var(--ts-radius-m);text-align:left;cursor:pointer}
+.vset .vnote{margin:var(--ts-space-2) 0 0;font:500 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
 /* the dock's conversation: the tips shown this visit, under Tips */
 .gm-tips{flex:none;align-self:stretch;padding:10px 12px;border-radius:14px;background:var(--ts-surface-2);border:1px solid var(--ts-hair);color:var(--ts-ink)}
 .gm-tips small{display:block;font:800 calc(11px*var(--ts-text-step,1))/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--ts-accent-text);margin-bottom:6px}
@@ -184,8 +184,8 @@
 .gdtry-row.done .gdtry-show{color:var(--ts-ink-2);font-weight:600}
 .ts-motion-reduced .gdtry{animation:none}
 /* Settings › The guide › Things to try › (the link: Show the tips again's look, a › at its end) */
-.vset .vtry{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:8px;appearance:none;border:1px solid var(--ts-hair);background:transparent;color:inherit;font:700 calc(14px*var(--ts-text-step,1))/1 var(--body);padding:12px;min-height:44px;border-radius:12px;text-align:left;cursor:pointer}
-.vset .vtry span:last-child{font-size:calc(18px*var(--ts-text-step,1));line-height:0;color:var(--ts-ink-2)}
+.vset .vtry{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:var(--ts-touch-target);margin-top:var(--ts-space-2);appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-clear);color:var(--ts-ink);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);padding:var(--ts-space-3);border-radius:var(--ts-radius-m);cursor:pointer}
+.vset .vtry span:last-child{font-size:var(--ts-size-heading);line-height:0;color:var(--ts-ink-2)}
 /* Fewer like this's toast: its second line (on an App group: Things to try) */
 .gdtoast .gdtoast-try{display:block;margin-top:3px;font:500 calc(13.5px*var(--ts-text-step,1))/1.35 var(--body);color:var(--ts-ink-2)}
 .gtoast.gdtoast-2{padding:10px 12px 10px 16px}
@@ -282,7 +282,6 @@
 .gd-beating .gdock .gd-hide,.gd-beating .gbubble{visibility:hidden}
 .mascot.gd-onbeat{z-index:16;top:var(--gd-bt-top)!important;transition:top .3s cubic-bezier(.2,.8,.3,1)}
 /* Settings › The guide › Games on the tour */
-.vgames{margin-top:6px}
 
 /* ----- round 13: the tail (`.gdstrip`): a beat's chips that stay up while the tour goes on, Don't say it!'s word card, its pip and Heard it!;
    above the dock (at Compact by the ✦), each piece opaque in the Look's colours, 44 px targets; 0 px over the words being told (moved up

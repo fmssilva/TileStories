@@ -1,18 +1,19 @@
 /* v8t: Ask Azu, the live agent: link cards, offered actions, the source line; the Editor's panel and console */
-.agsrc{font:600 calc(11.5px*var(--ts-text-step,1))/1.3 var(--body);opacity:.72;margin:6px 0 2px;letter-spacing:.01em}
-.agsrc.gen{display:table;opacity:1;background:var(--ts-surface-2);border:1px solid var(--ts-hair);border-radius:999px;padding:3px 9px}
-.aglinks{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.aglink{appearance:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 8px;text-align:left;width:100%;border:1px solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit}
-.aglink b{font:700 calc(13.5px*var(--ts-text-step,1))/1.25 var(--body)}
-.aglink small{grid-column:1;font:500 calc(12px*var(--ts-text-step,1))/1.3 var(--body);color:var(--ts-ink-2)}
-.aglink i{grid-row:1/span 2;grid-column:2;font-style:normal;font-size:calc(20px*var(--ts-text-step,1));opacity:.6}
+.agsrc{font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);opacity:.72;margin:var(--ts-space-1) 0 var(--ts-chosen-border);letter-spacing:.01em}
+.agsrc.gen{display:table;opacity:1;background:var(--ts-surface-2);border:var(--ts-line-width) solid var(--ts-hair);border-radius:var(--ts-pill-radius);padding:var(--ts-space-1) var(--ts-space-2)}
+.aglinks{display:flex;flex-direction:column;gap:var(--ts-space-1);margin-top:var(--ts-space-2)}
+.aglink{appearance:none;display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--ts-line-width) var(--ts-space-2);text-align:left;width:100%;border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-2) var(--ts-space-3);cursor:pointer;font:inherit}
+.aglink b{font:700 var(--ts-size-caption)/1.25 var(--ts-font-body)}
+.aglink small{grid-column:1;font:500 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.aglink i{grid-row:1/span 2;grid-column:2;font-style:normal;font-size:var(--ts-size-heading);opacity:.6}
 /* the cards and the source line are the panel's roles wherever they sit (the dock, Ask about the view), light and dark: 7:1 or more */
 .gdock .aglink i{opacity:1;color:var(--ts-ink-2)}
 .gdock .agsrc{opacity:1;color:var(--ts-ink-2)}
-.agchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.agchip{appearance:none;border:1px solid var(--ts-line);background:transparent;color:var(--ts-ink);font:600 calc(13px*var(--ts-text-step,1))/1 var(--body);padding:9px 12px;border-radius:999px;cursor:pointer}
-.agchip.confirm span{display:inline-block;margin-left:6px;padding:3px 8px;border-radius:999px;background:var(--ts-ink);color:var(--ts-sheet-open)}
+.agchips{display:flex;flex-wrap:wrap;gap:var(--ts-space-1);margin-top:var(--ts-space-2)}
+.agchip{appearance:none;border:var(--ts-line-width) solid var(--ts-line);background:transparent;color:var(--ts-ink);font:600 var(--ts-size-eyebrow)/1 var(--ts-font-body);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-pill-radius);cursor:pointer}
+.agchip.confirm span{display:inline-block;margin-left:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-ink);color:var(--ts-sheet-open)}
 /* the Editor (LAB: the Editor's own skin, never themed) */
+/* LAB ONLY { */
 .agh{margin:12px 0 4px;font-weight:700;color:#E6E6E6;border-top:1px solid var(--u-edge);padding-top:8px}
 .agst{margin:3px 0}.agst b.ok{color:#7FD08A}.agst b.no{color:var(--u-dim)}
 .agnow{margin:6px 0 4px}
@@ -26,3 +27,4 @@
 .agcall{font:calc(11px*var(--ts-text-step,1))/1.35 ui-monospace,Consolas,monospace;padding:3px 6px;border-radius:3px;background:rgba(127,208,138,.12)}
 .agcall.bad,.agcon .bad{background:rgba(230,110,100,.15);color:#F0A49B}
 .agmet{color:var(--u-dim);font-size:calc(11px*var(--ts-text-step,1));margin:4px 0}
+/* } LAB ONLY */

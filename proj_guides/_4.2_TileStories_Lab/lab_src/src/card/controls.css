@@ -5,14 +5,14 @@
 /* the visitor's Settings (phone/settings.js): the sheet component at Full, scrolling whole (the guide's groups join it), its head staying */
 .vset.ts-sheet--sized{z-index:var(--ts-layer-toast);display:block;overflow-y:auto;padding-top:0}
 .vset .ts-sheet__head{position:sticky;top:0;z-index:1;padding:var(--ts-space-4) 0 var(--ts-space-2);background:var(--ts-sheet-open)}
-.vset small{display:block;font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--ts-ink-2);margin:var(--ts-space-4) 0 var(--ts-space-2)}
-.vset small.vsub{font-weight:400;font-size:var(--ts-size-caption);letter-spacing:0;text-transform:none;margin:var(--ts-space-2) 0 0}
+/* a group's label is the Label caps role (components/type.css: its case follows the look's small labels, call 25 G23); here only its place */
+.vset small.ts-type--labelCaps{display:block;margin:var(--ts-space-4) 0 var(--ts-space-2)}
+.vset small.vsub{display:block;font:400 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2);margin:var(--ts-space-2) 0 0}
 .vset .vswitch{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-3);min-height:var(--ts-touch-target);font:400 var(--ts-size-body)/1.3 var(--ts-font-body)}
-/* the guide's groups in Settings (their markup is P3.4's): pills on the control edge */
-.vset .vo{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}
-.vset .vo button{appearance:none;min-height:var(--ts-button-height-s);padding:0 var(--ts-space-3);border:var(--ts-line-width) solid var(--ts-control-edge);border-radius:var(--ts-chip-radius);background:var(--ts-clear);color:var(--ts-ink);
-  font:600 var(--ts-size-caption)/1 var(--ts-font-body);cursor:pointer}
-.vset .vo button[aria-pressed=true]{border-color:var(--ts-ink);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-ink)}
+/* the guide's section in Settings (its groups by the slot settingsSlot.guide: the segmented and the switch, as every group): its title */
+.vset .vguide>h3{margin:var(--ts-space-6) 0 0;padding-top:var(--ts-space-4);box-shadow:0 calc(-1 * var(--ts-line-width)) 0 var(--ts-hair)}
+/* Playful: a group drawn as a list of rows (G22) leaves the input frame for the list's own rows */
+.ts-look-playful .ts-seg.ts-seg--list{border-image:none;border-width:0;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge)}
 .secdiv{margin:0 0 4px}.secdiv .el-div{margin:0 var(--ts-card-gutter)}
 #ph.strips-whole .el-car .fr,#ph.strips-whole .hstrip > *{flex-basis:100%!important}
 

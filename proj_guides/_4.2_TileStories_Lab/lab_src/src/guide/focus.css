@@ -1,26 +1,26 @@
 /* v8j: Focus. The spotlight: a hole in a soft scrim with a warm ring (the rest of the card at --scrim); it glides from block to spot */
 /* placed every frame (it stays on its block during a scroll); a change of target glides in 0.55 s, in the script */
-.gspot{position:absolute;z-index:10;border-radius:14px;pointer-events:none;opacity:0;transition:opacity .35s}
+.gspot{position:absolute;z-index:var(--ts-layer-sheet);border-radius:var(--ts-radius-m);pointer-events:none;opacity:0;transition:opacity var(--ts-duration-slow)}
 .gspot.on{opacity:1}
 img.gzimg{transform:none!important}
-.gspot.spotlight{box-shadow:0 0 0 2px var(--ts-accent),0 0 22px 4px var(--ts-highlight),0 0 0 2400px rgba(10,10,12,var(--scrim,.4))}
+.gspot.spotlight{box-shadow:0 0 0 2px var(--ts-accent),0 0 22px 4px var(--ts-highlight),0 0 0 100vmax color-mix(in srgb,var(--ts-video-letterbox) calc(var(--scrim,.4) * 100%),var(--ts-clear))}
 .gspot.round{border-radius:50%}
 /* Guidance's Spotlight on an Essential tip: the same cut-out, under the bubble and Azu */
-.gspot.gdspot{z-index:10;transition:opacity .3s}
+.gspot.gdspot{z-index:var(--ts-layer-sheet);transition:opacity var(--ts-duration-slow)}
 .gspot.ring{box-shadow:0 0 0 2px var(--ts-accent),0 0 22px 4px var(--ts-highlight)}
 .gspotting .gfocus{box-shadow:none}
 /* Azu's arm: from its side towards what is told; the hand a small tile-blue mitten */
-.marm{position:absolute;left:-18px;top:30px;width:26px;height:5px;border-radius:3px;background:var(--ts-accent);transform-origin:100% 50%;opacity:0;transition:opacity .25s,transform .4s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
-.marm.on{opacity:1}.marm::before{content:"";position:absolute;left:-6px;top:-3.5px;width:11px;height:11px;border-radius:50%;background:var(--ts-surface);border:2.5px solid var(--ts-accent);box-sizing:border-box}
-.mascot.pointing svg{transform:rotate(-7deg)}.mascot.still .marm{transition:opacity .25s}
+.marm{position:absolute;left:-18px;top:30px;width:26px;height:5px;border-radius:var(--ts-radius-s);background:var(--ts-accent);transform-origin:100% 50%;opacity:0;transition:opacity var(--ts-duration),transform var(--ts-duration-slow) var(--ts-ease-emphasis);pointer-events:none}
+.marm.on{opacity:1}.marm::before{content:"";position:absolute;left:-6px;top:-3.5px;width:11px;height:11px;border-radius:50%;background:var(--ts-surface);border:var(--ts-chosen-border) solid var(--ts-accent);box-sizing:border-box}
+.mascot.pointing svg{transform:rotate(-7deg)}.mascot.still .marm{transition:opacity var(--ts-duration)}
 /* Specific Marker > Guide script: a spot drawn on the step's picture */
-.cues .cue{margin:0 0 10px}.cuehd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:calc(12px*var(--ts-text-step,1))}.cuehd select{width:auto}
-.cuepic{position:relative;max-width:260px;cursor:crosshair;touch-action:none;user-select:none;border-radius:6px;overflow:hidden}.cuepic img{display:block;width:100%;height:auto;pointer-events:none}
-.cuepic i{position:absolute;border:2px solid var(--ts-on-scrim);box-shadow:0 0 0 999px var(--ts-top-shade);border-radius:4px;pointer-events:none}
+.cues .cue{margin:0 0 var(--ts-space-2)}.cuehd{display:flex;align-items:center;gap:var(--ts-space-1);flex-wrap:wrap;margin-bottom:var(--ts-space-1);font-size:var(--ts-size-eyebrow)}.cuehd select{width:auto}
+.cuepic{position:relative;max-width:260px;cursor:crosshair;touch-action:none;user-select:none;border-radius:var(--ts-radius-s);overflow:hidden}.cuepic img{display:block;width:100%;height:auto;pointer-events:none}
+.cuepic i{position:absolute;border:var(--ts-chosen-border) solid var(--ts-on-scrim);box-shadow:0 0 0 999px var(--ts-top-shade);border-radius:var(--ts-radius-s);pointer-events:none}
 /* round 22 (22.5): the left bar on the block being told: 4 px in the card's accent, in the left margin 6 px from the block; it fades in,
    breathes softly (opacity 1 to 0.78) while the block is told, fades out when the tour moves on. Reduce Motion: no breath */
-.gtold{position:absolute;z-index:10;width:4px;border-radius:2px;background:var(--ts-accent);pointer-events:none;opacity:0;transition:opacity .35s ease}
-.gtold.on{opacity:1;animation:gtold 2.6s ease-in-out .45s infinite}
-.gtold.out{opacity:0;transition:opacity .3s ease}
+.gtold{position:absolute;z-index:var(--ts-layer-sheet);width:4px;border-radius:var(--ts-radius-s);background:var(--ts-accent);pointer-events:none;opacity:0;transition:opacity var(--ts-duration-slow) ease}
+.gtold.on{opacity:1;animation:gtold var(--ts-duration-pulse) ease-in-out var(--ts-duration-slower) infinite}
+.gtold.out{opacity:0;transition:opacity var(--ts-duration-slow) ease}
 .ts-motion-reduced .gtold.on,.ts-motion-calm .gtold.on{animation:none}
 @keyframes gtold{0%,100%{opacity:1}50%{opacity:.78}}

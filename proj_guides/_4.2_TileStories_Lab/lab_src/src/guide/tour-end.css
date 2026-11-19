@@ -2,82 +2,82 @@
    --ts-ink, --ink2, --ts-surface-2, --ts-hair), at most 34 % of the phone's height; every target 44 px; Azu on its top edge with its bubble; the minimal
    pill (56 px); a nearby point's invitation above the card at Half. Unity: one USS file for the panel's VisualElements, the rise and the
    cards' stagger as USS transitions (translate, opacity, transition-delay), Reduced Motion: opacity only */
-.tepanel{position:absolute;left:0;right:0;z-index:14;max-height:34%;overflow:hidden;box-sizing:border-box;padding:10px 0 6px;background:var(--ts-sheet-open);color:var(--ts-ink);
-  border-radius:22px 22px 0 0;box-shadow:0 -12px 32px var(--ts-elevation-1),0 -1px 0 var(--ts-hair);font-family:var(--body)}
-.tepanel .te-grab{position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--ts-hair)}
-.tepanel button,.tepill button,.teinv button{appearance:none;font-family:var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tepanel button:focus-visible,.tepill button:focus-visible,.teinv button:focus-visible,.tepanel .te-field:focus-visible{outline:3px solid var(--ts-accent);outline-offset:-3px}
-.te-head{display:flex;align-items:center;gap:9px;height:44px;margin-top:4px;padding:0 4px 0 16px}
+.tepanel{position:absolute;left:0;right:0;z-index:var(--ts-layer-guide);max-height:34%;overflow:hidden;box-sizing:border-box;padding:var(--ts-space-2) 0 var(--ts-space-1);background:var(--ts-sheet-open);color:var(--ts-ink);
+  border-radius:var(--ts-radius-l) var(--ts-radius-l) 0 0;box-shadow:0 -12px 32px var(--ts-elevation-1),0 -1px 0 var(--ts-hair);font-family:var(--ts-font-body)}
+.tepanel .te-grab{position:absolute;top:6px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:var(--ts-radius-s);background:var(--ts-hair)}
+.tepanel button,.tepill button,.teinv button{appearance:none;font-family:var(--ts-font-body);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tepanel button:focus-visible,.tepill button:focus-visible,.teinv button:focus-visible,.tepanel .te-field:focus-visible{outline:var(--ts-space-1) solid var(--ts-accent);outline-offset:-3px}
+.te-head{display:flex;align-items:center;gap:var(--ts-space-2);height:44px;margin-top:var(--ts-space-1);padding:0 var(--ts-space-1) 0 var(--ts-space-4)}
 .te-ok{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--ts-correct)}
-.te-ok svg{width:14px;height:14px;fill:none;stroke:var(--ts-panel);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.te-hd{flex:1 1 auto;min-width:0;font:700 calc(15.5px*var(--ts-text-step,1))/1.2 var(--body);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.te-star{display:inline-flex;align-items:center;gap:4px;flex:none;padding:4px 9px 4px 7px;border-radius:999px;background:var(--ts-highlight);color:var(--ts-ink);font:700 calc(12.5px*var(--ts-text-step,1))/1 var(--body)}
+.te-ok svg{width:14px;height:14px;stroke:var(--ts-panel)}
+.te-hd{flex:1 1 auto;min-width:0;font:700 var(--ts-size-body)/1.2 var(--ts-font-body);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.te-star{display:inline-flex;align-items:center;gap:var(--ts-space-1);flex:none;padding:var(--ts-space-1) var(--ts-space-2) var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);background:var(--ts-highlight);color:var(--ts-ink);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body)}
 .te-star svg{width:13px;height:13px;fill:var(--ts-accent);stroke:none}
-.te-chev{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ts-ink-2);display:inline-flex;align-items:center;justify-content:center}
-.te-chev svg,.te-po>svg,.te-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.te-chev{flex:none;width:44px;height:44px;border:0;border-radius:var(--ts-radius-l);background:transparent;color:var(--ts-ink-2);display:inline-flex;align-items:center;justify-content:center}
+.te-chev svg,.te-po>svg,.te-x svg{width:22px;height:22px}
 /* the rows that scroll sideways (the chips, the cards): inside the panel, never the page */
-.te-sc{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:0 16px;scrollbar-width:none;scroll-padding:0 16px;scroll-snap-type:x proximity}
+.te-sc{display:flex;gap:var(--ts-space-2);overflow-x:auto;overflow-y:hidden;padding:0 var(--ts-space-4);scrollbar-width:none;scroll-padding:0 16px;scroll-snap-type:x proximity}
 .te-sc::-webkit-scrollbar{display:none}
-.te-qs{margin-top:4px}
-.te-q{flex:none;height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);font:600 calc(14px*var(--ts-text-step,1))/1 var(--body);white-space:nowrap;scroll-snap-align:start}
-.te-ask{display:flex;gap:8px;margin:8px 0 0;padding:0 16px}
-.te-field{flex:1 1 auto;min-width:0;height:44px;box-sizing:border-box;padding:0 16px;border-radius:22px;border:1px solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);font:500 calc(15px*var(--ts-text-step,1))/1 var(--body)}
+.te-qs{margin-top:var(--ts-space-1)}
+.te-q{flex:none;height:44px;padding:0 var(--ts-space-4);border-radius:var(--ts-radius-l);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);font:600 var(--ts-size-caption)/1 var(--ts-font-body);white-space:nowrap;scroll-snap-align:start}
+.te-ask{display:flex;gap:var(--ts-space-2);margin:var(--ts-space-2) 0 0;padding:0 var(--ts-space-4)}
+.te-field{flex:1 1 auto;min-width:0;height:44px;box-sizing:border-box;padding:0 var(--ts-space-4);border-radius:var(--ts-radius-l);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-surface-2);color:var(--ts-ink);font:500 var(--ts-size-chip)/1 var(--ts-font-body)}
 .te-field::placeholder{color:var(--ts-ink-2);opacity:1}
-.te-mic{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ts-accent);color:var(--ts-on-accent);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px var(--ts-elevation-1)}
-.te-mic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.te-near{margin-top:10px}
-.te-card{flex:none;display:flex;align-items:center;gap:10px;width:178px;height:60px;box-sizing:border-box;padding:7px 10px 7px 7px;border-radius:16px;border:1px solid var(--ts-hair);background:var(--ts-sheet-open);color:var(--ts-ink);text-align:left;scroll-snap-align:start;box-shadow:0 2px 8px var(--ts-elevation-1)}
+.te-mic{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--ts-accent);color:var(--ts-on-accent);display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--ts-shadow-raised)}
+.te-mic svg{width:21px;height:21px}
+.te-near{margin-top:var(--ts-space-2)}
+.te-card{flex:none;display:flex;align-items:center;gap:var(--ts-space-2);width:178px;height:60px;box-sizing:border-box;padding:var(--ts-space-2) var(--ts-space-2) var(--ts-space-2) var(--ts-space-2);border-radius:var(--ts-chip-radius);border:var(--ts-line-width) solid var(--ts-hair);background:var(--ts-sheet-open);color:var(--ts-ink);text-align:left;scroll-snap-align:start;box-shadow:var(--ts-shadow-floating)}
 .ts-app.ts-mode-dark .te-card{background:var(--ts-surface-2);box-shadow:none}
-.te-th{flex:none;width:44px;height:44px;border-radius:12px;background-color:var(--ts-surface-2);background-repeat:no-repeat;box-shadow:inset 0 0 0 1px var(--ts-hair)}
-.te-ct{display:flex;flex-direction:column;gap:3px;min-width:0}
-.te-ct b{font:700 calc(13.5px*var(--ts-text-step,1))/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.te-ct small{font:500 calc(12px*var(--ts-text-step,1))/1.2 var(--body);color:var(--ts-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.te-acts{display:flex;align-items:center;justify-content:center;gap:0;margin-top:4px;padding:0 10px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.te-th{flex:none;width:44px;height:44px;border-radius:var(--ts-radius-m);background-color:var(--ts-surface-2);background-repeat:no-repeat;box-shadow:inset 0 0 0 1px var(--ts-hair)}
+.te-ct{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
+.te-ct b{font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.te-ct small{font:500 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.te-acts{display:flex;align-items:center;justify-content:center;gap:0;margin-top:var(--ts-space-1);padding:0 var(--ts-space-2);white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .te-acts::-webkit-scrollbar{display:none}
-.te-acts button{flex:none;min-width:44px;height:44px;padding:0 11px;border:0;border-radius:22px;background:transparent;color:var(--ts-ink-2);font:600 calc(14px*var(--ts-text-step,1))/1 var(--body)}
+.te-acts button{flex:none;min-width:44px;height:44px;padding:0 var(--ts-space-3);border:0;border-radius:var(--ts-radius-l);background:transparent;color:var(--ts-ink-2);font:600 var(--ts-size-caption)/1 var(--ts-font-body)}
 .te-acts .te-fin{color:var(--ts-ink);font-weight:700}
-.te-acts .te-cont{background:var(--ts-accent);color:var(--ts-on-accent);font-weight:700;padding:0 14px}
-.te-acts.te-pz{justify-content:flex-start;gap:6px;padding:0 16px}.te-acts.te-pz button:not(.te-cont){color:var(--ts-ink)}
+.te-acts .te-cont{background:var(--ts-accent);color:var(--ts-on-accent);font-weight:700;padding:0 var(--ts-space-3)}
+.te-acts.te-pz{justify-content:flex-start;gap:var(--ts-space-1);padding:0 var(--ts-space-4)}.te-acts.te-pz button:not(.te-cont){color:var(--ts-ink)}
 .te-head .te-hx{margin-left:-6px}
-.te-acts .te-dot{width:3px;height:3px;border-radius:50%;background:var(--ts-ink-2);opacity:.55;flex:none;margin:0 1px}
+.te-acts .te-dot{width:3px;height:3px;border-radius:50%;background:var(--ts-ink-2);opacity:.55;flex:none;margin:0 var(--ts-line-width)}
 /* Azu on the panel's top edge, its bubble beside it (it fades a few seconds after it is said) */
 .teazu{position:absolute;left:14px;z-index:15;width:50px;height:56px;pointer-events:none;filter:drop-shadow(0 4px 8px var(--ts-glass-shadow))}
 .teazu svg,.teazu img{width:100%;height:100%;display:block;object-fit:contain}
-.tebub{position:absolute;left:70px;max-width:calc(100% - 92px);z-index:16;box-sizing:border-box;padding:11px 15px;border-radius:18px;background:var(--ts-sheet-open);color:var(--ts-ink);
-  font:600 calc(15px*var(--ts-text-step,1))/1.35 var(--body);box-shadow:0 10px 26px var(--ts-glass-shadow),0 0 0 1px var(--ts-hair);pointer-events:none;transition:opacity .4s ease}
-.tebub .te-tail{position:absolute;left:-5px;bottom:12px;width:12px;height:12px;background:inherit;transform:rotate(45deg);box-shadow:-1px 1px 0 var(--ts-hair);border-radius:0 0 0 3px}
+.tebub{position:absolute;left:70px;max-width:calc(100% - 92px);z-index:var(--ts-layer-cue);box-sizing:border-box;padding:var(--ts-space-3) var(--ts-space-4);border-radius:var(--ts-radius-l);background:var(--ts-sheet-open);color:var(--ts-ink);
+  font:600 var(--ts-size-chip)/1.35 var(--ts-font-body);box-shadow:0 10px 26px var(--ts-glass-shadow),0 0 0 1px var(--ts-hair);pointer-events:none;transition:opacity var(--ts-duration-slow) ease}
+.tebub .te-tail{position:absolute;left:-5px;bottom:12px;width:12px;height:12px;background:inherit;transform:rotate(45deg);box-shadow:-1px 1px 0 var(--ts-hair);border-radius:0 0 0 var(--ts-radius-s)}
 .tebub.noazu{left:16px}.tebub.noazu .te-tail{display:none}
 .tebub.te-out{opacity:0}
-.te-sign{font-style:normal;font-size:calc(11px*var(--ts-text-step,1));color:var(--ts-ink-2);margin-right:6px}
+.te-sign{font-style:normal;font-size:var(--ts-size-eyebrow);color:var(--ts-ink-2);margin-right:var(--ts-space-1)}
 /* the minimal pill */
-.tepill{position:absolute;z-index:14;display:flex;align-items:center;height:56px;box-sizing:border-box;padding:0 4px 0 6px;border-radius:28px;background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:0 10px 26px var(--ts-glass-shadow),0 0 0 1px var(--ts-hair)}
-.te-po{display:flex;align-items:center;gap:8px;height:56px;padding:0 8px 0 2px;border:0;background:transparent;color:inherit;font:700 calc(15px*var(--ts-text-step,1))/1 var(--body);border-radius:28px}
+.tepill{position:absolute;z-index:var(--ts-layer-guide);display:flex;align-items:center;height:56px;box-sizing:border-box;padding:0 var(--ts-space-1) 0 var(--ts-space-1);border-radius:var(--ts-radius-xl);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:0 10px 26px var(--ts-glass-shadow),0 0 0 1px var(--ts-hair)}
+.te-po{display:flex;align-items:center;gap:var(--ts-space-2);height:56px;padding:0 var(--ts-space-2) 0 var(--ts-chosen-border);border:0;background:transparent;color:inherit;font:700 var(--ts-size-chip)/1 var(--ts-font-body);border-radius:var(--ts-radius-xl)}
 .te-po>svg{width:18px;height:18px;color:var(--ts-ink-2)}
 .te-face{position:relative;display:inline-flex;flex:none;width:40px;height:40px;border-radius:50%;background:var(--ts-surface-2);align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 0 1px var(--ts-hair)}
 .te-face>svg{width:24px;height:24px}
 /* Azu's own art (the guide button's Azu), cropped to its head. Unity: the same sprite in a round mask, its uvRect on the head */
 .te-head-crop{position:absolute;left:50%;top:1px;width:60px;height:69px;margin-left:-30px}.te-head-crop svg,.te-head-crop img{width:100%;height:100%;display:block;object-fit:contain}
-.te-x{width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ts-ink-2);display:inline-flex;align-items:center;justify-content:center;border-left:1px solid var(--ts-hair);border-radius:0 22px 22px 0}
+.te-x{width:44px;height:44px;border:0;border-radius:var(--ts-radius-l);background:transparent;color:var(--ts-ink-2);display:inline-flex;align-items:center;justify-content:center;border-left:var(--ts-line-width) solid var(--ts-hair);border-radius:0 var(--ts-radius-l) var(--ts-radius-l) 0}
 .te-x svg{width:18px;height:18px}
 /* a nearby point's invitation, above its card at Half: Azu and its words; a tap starts the tour */
-.teinv{position:absolute;left:12px;right:12px;z-index:16;display:flex;align-items:flex-end;gap:6px;pointer-events:none;animation:teFade .3s ease both}
+.teinv{position:absolute;left:12px;right:12px;z-index:var(--ts-layer-cue);display:flex;align-items:flex-end;gap:var(--ts-space-1);pointer-events:none;animation:teFade var(--ts-duration-slow) ease both}
 .teinv .te-iaz{flex:none;width:50px;height:56px;filter:drop-shadow(0 4px 8px var(--ts-glass-shadow))}.teinv .te-iaz svg,.teinv .te-iaz img{width:100%;height:100%;display:block}
-.teinv button{pointer-events:auto;min-height:48px;max-width:calc(100% - 56px);box-sizing:border-box;padding:12px 16px;border:0;border-radius:18px 18px 18px 6px;background:var(--ts-sheet-open);color:var(--ts-ink);
-  font:600 calc(15px*var(--ts-text-step,1))/1.35 var(--body);text-align:left;box-shadow:0 10px 26px var(--ts-glass-shadow),0 0 0 1px var(--ts-hair)}
+.teinv button{pointer-events:auto;min-height:48px;max-width:calc(100% - 56px);box-sizing:border-box;padding:var(--ts-space-3) var(--ts-space-4);border:0;border-radius:var(--ts-radius-l) var(--ts-radius-l) var(--ts-radius-l) var(--ts-radius-s);background:var(--ts-sheet-open);color:var(--ts-ink);
+  font:600 var(--ts-size-chip)/1.35 var(--ts-font-body);text-align:left;box-shadow:0 10px 26px var(--ts-glass-shadow),0 0 0 1px var(--ts-hair)}
 /* the entrances: the panel rises (240 ms, ease-out), the chips and cards follow 40 ms apart; Reduced motion: a fade only */
-.tepanel.te-in{animation:teRise .24s cubic-bezier(.2,.8,.2,1) both}
-.tepanel.te-in .te-card,.tepanel.te-in .te-q{animation:teCard .3s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(140ms + var(--i,0) * 40ms)}
-.teazu.te-in{animation:teFade .3s ease .2s both}.tebub{animation:teBub .3s cubic-bezier(.2,.8,.2,1) .25s backwards}
-.tepill.te-in{animation:teRise .22s cubic-bezier(.2,.8,.2,1) both}
+.tepanel.te-in{animation:teRise var(--ts-duration) var(--ts-ease) both}
+.tepanel.te-in .te-card,.tepanel.te-in .te-q{animation:teCard var(--ts-duration-slow) var(--ts-ease) both;animation-delay:calc(var(--ts-duration-fast) + var(--i,0) * var(--ts-duration-fast))}
+.teazu.te-in{animation:teFade var(--ts-duration-slow) ease var(--ts-duration) both}.tebub{animation:teBub var(--ts-duration-slow) var(--ts-ease) var(--ts-duration) backwards}
+.tepill.te-in{animation:teRise var(--ts-duration) var(--ts-ease) both}
 @keyframes teRise{from{transform:translateY(100%);opacity:.4}to{transform:none;opacity:1}}
 @keyframes teCard{from{transform:translateX(18px);opacity:0}to{transform:none;opacity:1}}
 @keyframes teBub{from{transform:translateY(6px) scale(.97);opacity:0}to{transform:none;opacity:1}}
 @keyframes teFade{from{opacity:0}to{opacity:1}}
 .ts-motion-reduced .tepanel.te-in,.ts-motion-reduced .tepill.te-in,.ts-motion-reduced .teazu.te-in,.ts-motion-reduced .tebub,.ts-motion-reduced .teinv{animation:teFade var(--ts-duration-fade) ease backwards}
-.ts-motion-reduced .tepanel.te-in .te-card,.ts-motion-reduced .tepanel.te-in .te-q{animation:teFade var(--ts-duration-fade) ease both;animation-delay:0s}
+.ts-motion-reduced .tepanel.te-in .te-card,.ts-motion-reduced .tepanel.te-in .te-q{animation:teFade var(--ts-duration-fade) ease both;animation-delay:calc(0 * var(--ts-duration-fade))}
 /* the Editor: the parts' ▲▼ beside their On / Off */
-.teord{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.teord .del{min-width:26px;padding:0 6px}
-.note.tesub{margin:6px 0 2px 18px}
+.teord{display:inline-flex;gap:var(--ts-space-1);margin-left:var(--ts-space-2);vertical-align:middle}.teord .del{min-width:26px;padding:0 var(--ts-space-1)}
+.note.tesub{margin:var(--ts-space-1) 0 var(--ts-chosen-border) var(--ts-space-4)}
 /* round 21 (21.7): the mascot inside the panel's top corner (its header makes room), the bubble above the panel, its tail down to the head */
-.tepanel.te-azin .te-head{padding-left:70px}
-.tebub.te-azdown{left:16px}.tebub.te-azdown .te-tail{left:22px;bottom:-5px;box-shadow:1px 1px 0 var(--ts-hair);border-radius:0 0 3px 0}
+.tepanel.te-azin .te-head{padding-left:var(--ts-space-6)}
+.tebub.te-azdown{left:16px}.tebub.te-azdown .te-tail{left:22px;bottom:-5px;box-shadow:1px 1px 0 var(--ts-hair);border-radius:0 0 var(--ts-radius-s) 0}

@@ -1,21 +1,21 @@
 /* v8p: Ask about the view. Pins on the wall's points (Unity: the wall's markers, placed by WorldToScreenPoint); the middle one has a ring and its name */
 .camopen .wall .mk{display:none}
 .campins{position:absolute;inset:0;z-index:6;pointer-events:none}
-.cpin{position:absolute;transform:translate(-50%,-50%);appearance:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:auto;cursor:pointer;transition:opacity .3s}
-.cpin i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero);font:800 calc(12px*var(--ts-text-step,1))/1 var(--body);font-style:normal;box-shadow:0 0 0 3px var(--ts-chrome-line-hero),0 4px 12px var(--ts-top-shade)}
-.cpin b{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);font:700 calc(12px*var(--ts-text-step,1))/1 var(--body);padding:6px 9px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateY(-3px);transition:opacity .25s,transform .25s}
+.cpin{position:absolute;transform:translate(-50%,-50%);appearance:none;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-1);pointer-events:auto;cursor:pointer;transition:opacity var(--ts-duration-slow)}
+.cpin i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero);font:800 var(--ts-size-eyebrow)/1 var(--ts-font-body);font-style:normal;box-shadow:0 0 0 3px var(--ts-chrome-line-hero),0 4px 12px var(--ts-top-shade)}
+.cpin b{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-pill-radius);white-space:nowrap;opacity:0;transform:translateY(-3px);transition:opacity var(--ts-duration),transform var(--ts-duration)}
 .cpin.central i{width:30px;height:30px;box-shadow:0 0 0 4px var(--ts-on-scrim-2),0 0 0 9px var(--ts-chrome-line-hero),0 6px 16px var(--ts-top-shade)}
 .cpin.central b,.cpin.lit b{opacity:1;transform:none}
 .cpin.lit i{background:var(--ts-wall-mark);color:var(--ts-chrome-glass-hero);box-shadow:0 0 0 4px var(--ts-chrome-line-hero),0 0 22px 6px var(--ts-wall-mark)}
 .cpin.dim{opacity:.35}
 /* the Ask pill and its panel at the foot of the camera view: the app glass over the camera (it follows the mode, light first) */
-.camask{position:absolute;left:8px;right:8px;bottom:8px;z-index:14}
-.camask.open{background:var(--ts-app-glass);color:var(--ts-ink);border:1px solid var(--ts-app-glass-edge);border-radius:24px;padding:12px;box-shadow:0 10px 30px var(--ts-elevation-3);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))/* unity: camera-glass (the app glass: the camera-blur shader, Glass Solid 0) */}
-.ca-ans{font:500 calc(15px*var(--ts-text-step,1))/1.45 var(--body);min-height:42px;max-height:170px;overflow:auto;margin:2px 2px 10px}
-.ca-dots{display:inline-flex;gap:4px}.ca-dots i{width:6px;height:6px;border-radius:50%;background:var(--ts-ink-3);animation:tkdot 1s infinite}.ca-dots i:nth-child(2){animation-delay:.15s}.ca-dots i:nth-child(3){animation-delay:.3s}.ts-motion-reduced .ca-dots i,.ts-motion-calm .ca-dots i{animation:none}
-.ca-chips{margin-bottom:10px}.ca-form{margin-bottom:10px}
-.ca-bar{display:flex;gap:8px;align-items:center}
-.ca-pill{flex:1;appearance:none;border:0;height:52px;border-radius:999px;background:var(--ts-accent);color:var(--ts-on-accent);display:flex;align-items:center;justify-content:center;gap:10px;font:700 calc(15px*var(--ts-text-step,1))/1 var(--body);cursor:pointer;box-shadow:0 6px 18px var(--ts-elevation-1)}
-.ca-pill svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.camask{position:absolute;left:8px;right:8px;bottom:8px;z-index:var(--ts-layer-guide)}
+.camask.open{background:var(--ts-app-glass);color:var(--ts-ink);border:var(--ts-line-width) solid var(--ts-app-glass-edge);border-radius:var(--ts-pill-radius);padding:var(--ts-space-3);box-shadow:var(--ts-shadow-overlay);-webkit-backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px));backdrop-filter:blur(calc(var(--ts-app-glass-blur) * 1px))/* unity: camera-glass (the app glass: the camera-blur shader, Glass Solid 0) */}
+.ca-ans{font:500 var(--ts-size-chip)/1.45 var(--ts-font-body);min-height:42px;max-height:170px;overflow:auto;margin:var(--ts-chosen-border) var(--ts-chosen-border) var(--ts-space-2)}
+.ca-dots{display:inline-flex;gap:var(--ts-space-1)}.ca-dots i{width:6px;height:6px;border-radius:50%;background:var(--ts-ink-3);animation:tkdot var(--ts-duration-slower) infinite}.ca-dots i:nth-child(2){animation-delay:var(--ts-duration-fast)}.ca-dots i:nth-child(3){animation-delay:var(--ts-duration-slow)}.ts-motion-reduced .ca-dots i,.ts-motion-calm .ca-dots i{animation:none}
+.ca-chips{margin-bottom:var(--ts-space-2)}.ca-form{margin-bottom:var(--ts-space-2)}
+.ca-bar{display:flex;gap:var(--ts-space-2);align-items:center}
+.ca-pill{flex:1;appearance:none;border:0;height:52px;border-radius:var(--ts-pill-radius);background:var(--ts-accent);color:var(--ts-on-accent);display:flex;align-items:center;justify-content:center;gap:var(--ts-space-2);font:700 var(--ts-size-chip)/1 var(--ts-font-body);cursor:pointer;box-shadow:var(--ts-shadow-raised)}
+.ca-pill svg{width:22px;height:22px}
 .ca-pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ca-x{appearance:none;border:0;width:44px;height:44px;border-radius:50%;background:var(--ts-tonal);color:var(--ts-ink);font-size:calc(16px*var(--ts-text-step,1));cursor:pointer}
+.ca-x{appearance:none;border:0;width:44px;height:44px;border-radius:50%;background:var(--ts-tonal);color:var(--ts-ink);font-size:var(--ts-size-body);cursor:pointer}

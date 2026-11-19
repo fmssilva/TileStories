@@ -25,6 +25,7 @@
 .ts-kit__para{margin:0 0 var(--ts-space-2);padding:0 var(--ts-space-4) var(--ts-space-4);font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink)}
 .ts-kit__comp>.ts-kit__group .ts-kit__para{padding:0}
 .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);flex:none;fill:none;stroke:currentColor;stroke-width:var(--ts-icon-stroke);stroke-linecap:round;stroke-linejoin:round}
+.ts-icon--fill{fill:currentColor}
 /* the Media frame's samples (call 24 G1): a picture's ratio, a tag on it, the gutter a bleed runs past */
 .ts-kit__media{aspect-ratio:3/2}
 .ts-kit__media--tall{width:60%;aspect-ratio:3/4}

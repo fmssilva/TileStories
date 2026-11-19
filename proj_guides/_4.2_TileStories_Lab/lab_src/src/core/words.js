@@ -199,13 +199,14 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
    ["pbar_tip_start", "s0bar", "Start the app's tooltip.", "Start the app: a first run (the visitor reset, the first pages from Hello)", "Iniciar a app: uma primeira vez (o visitante do zero, as primeiras páginas desde o Olá)", "", "Start the app, tip"],
    ["pbar_tip_later", "s0bar", "Later launch's tooltip.", "A later launch: the same visitor opens the app again (no pages, Welcome back)", "Abrir de novo: o mesmo visitante volta a abrir a app (sem páginas, Bem-vindo de volta)", "", "Later launch, tip"],
  ["settings_guide", "s5settings", "The title of the guide's group (its voice, speed and captions).", "The guide", "O guia", "", "Guide group title"],
+ ["settings_voice", "s5settings", "Settings › The guide: the label of the voice's choices.", "Voice", "Voz", "", "The guide · voice label"],
+ ["settings_speed", "s5settings", "Settings › The guide: the label of the speed's choices.", "Speed", "Velocidade", "", "The guide · speed label"],
+ ["settings_cc", "s5settings", "Settings › The guide: the label of the captions' switch.", "Captions", "Legendas", "", "The guide · captions label"],
  
  ["settings_voice_dev", "s5settings", "The guide's voice: this phone's own.", "This phone's voice", "Voz do telemóvel", "", "Voice: the phone's"],
  
  
  
- ["settings_cc_on", "s5settings", "The guide's captions: on.", "Captions on", "Legendas ligadas", "", "Captions: on"],
- ["settings_cc_off", "s5settings", "The guide's captions: off.", "Captions off", "Legendas desligadas", "", "Captions: off"],
   /* guidance round 16: the automatic tour's link words (Guide › 7.2 The tour › Tour from the card) */
   ["at_time_min", "s7auto", "The tour's length in the teaser's opening line ({time}), from 2 minutes ({0} the minutes, from its words at the voice's speed; round 17).", "tour of about {0} minutes", "visita de uns {0} minutos", "", "Teaser · length"],
   ["at_time_short", "s7auto", "The tour's length in the teaser's opening line ({time}) for a short tour, under 2 minutes (round 16b's rule; round 17).", "short tour", "visita curta", "", "Teaser · short tour"],

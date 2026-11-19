@@ -1,12 +1,12 @@
 /* round 22 (22.1): the tour's scroll cue: a soft grey see-through pill, its chevron the way the page moves; it pulses gently while the
    tour scrolls (a small drift the way it goes), fades out when the scroll lands. Never a tap target. Reduce Motion: shown still */
-.gscue{position:absolute;left:50%;z-index:12;width:46px;height:26px;margin-left:-23px;border-radius:13px;display:flex;align-items:center;justify-content:center;
-  background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:0 2px 10px var(--ts-glass-shadow);pointer-events:none;opacity:0;transition:opacity .22s ease}
+.gscue{position:absolute;left:50%;z-index:12;width:46px;height:26px;margin-left:-23px;border-radius:var(--ts-radius-m);display:flex;align-items:center;justify-content:center;
+  background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:var(--ts-shadow-floating);pointer-events:none;opacity:0;transition:opacity var(--ts-duration) ease}
 .gscue svg{display:block}
 .gscue.up svg{transform:rotate(180deg)}
-.gscue.on{opacity:1;animation:gscue-dn .9s ease-in-out infinite}
+.gscue.on{opacity:1;animation:gscue-dn var(--ts-duration-slower) ease-in-out infinite}
 .gscue.on.up{animation-name:gscue-up}
-.gscue.out{opacity:0;transition:opacity .3s ease}
+.gscue.out{opacity:0;transition:opacity var(--ts-duration-slow) ease}
 .gscue.still,.ts-motion-reduced .gscue{animation:none!important}
 @keyframes gscue-dn{0%,100%{translate:0 0}50%{translate:0 4px}}
 @keyframes gscue-up{0%,100%{translate:0 0}50%{translate:0 -4px}}

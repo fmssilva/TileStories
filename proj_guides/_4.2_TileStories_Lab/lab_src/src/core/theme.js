@@ -53,7 +53,12 @@ D.theme={key:"default",defaultMode:"light",
   tints:[
     {name:"--ts-tint-faint",value:7,proposed:true,note:"call 24 G8: a block's ground",unity:"C# FamilyTint(family, TintStep.Faint) in ThemeController"},
     {name:"--ts-tint-wash",value:14,proposed:true,note:"call 24 G8: selected, a result, the dialogue's own bubble",unity:"C# FamilyTint(family, TintStep.Wash)"},
-    {name:"--ts-tint-ring",value:30,proposed:true,note:"call 24 G8: a halo, a timeline's line",unity:"C# FamilyTint(family, TintStep.Ring)"}],
+    {name:"--ts-tint-ring",value:30,proposed:true,note:"call 24 G8: a halo, a timeline's line",unity:"C# FamilyTint(family, TintStep.Ring)"},
+    {name:"--ts-tint-cue",value:60,proposed:true,note:"call 25 G16: a cue that has to catch the eye (the bar's ring, a term's glow, the guide's focus ring)",unity:"C# FamilyTint(family, TintStep.Cue)"}],
+  /* call 25 G15: a fade over the card ends on the card's own ground (--ts-top-fade ends on the app's, darker than the card in dark). A
+     gradient role: its two stops, clear then the card's ground; a use writes the direction (linear-gradient(to top, var(--ts-fade-card))) */
+  gradients:[
+    {name:"--ts-fade-card",value:"var(--ts-clear), var(--ts-sheet-open)",proposed:true,note:"call 25 G15: clear to the card's ground: the card's top band, a chip row's edge, the guide's fades over the card",unity:"a gradient sprite tinted with the sheet colour (FadePainter, like the top fade's top_shade.png)"}],
   /* call 24 G6: the shadow recipes on the elevation colours (dark panels keep none: those colours are clear in dark). Their geometry is
      Lab-only data: Unity has no box-shadow, so each recipe is a tinted 9-slice sprite; no offset goes into the ThemeAsset. The Shadows
      option (Off / Standard / Strong) picks the set; the halo ring and the text halo are not shadows of depth and stay in every set */
@@ -420,7 +425,7 @@ var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraun
   fredoka_semibold:{css:'"Fredoka", "Fraunces", sans-serif',file:"Fredoka-SemiBold",proposed:true}};
 /* the knobs, in the order their options are laid (base -> look -> the others), and each knob's options in the Editor */
 var THEME_KNOBS=["look","accent","roundness","density","glass","motion","edges","cards","shadows"];
-var THEME_KINDS=["colours","lengths","numbers","durations","easings","tints","shadows"];
+var THEME_KINDS=["colours","lengths","numbers","durations","easings","tints","shadows","gradients"];
 /* UI Toolkit's easing keywords as CSS curves (USS has a closed list; the Lab draws the same curve) */
 var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic":"cubic-bezier(.65,0,.35,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
 

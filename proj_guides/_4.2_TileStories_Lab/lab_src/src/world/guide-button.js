@@ -2,14 +2,10 @@
 D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=true;
 G.gb={shown:0,folded:false};
 COMP.s7gbtn=["Guide","Guide button"];
-var GBSTAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3.2c.65 4.9 3.55 7.8 8.4 8.4-4.85.65-7.75 3.55-8.4 8.4-.65-4.85-3.55-7.75-8.4-8.4 4.85-.6 7.75-3.5 8.4-8.4Z"/><path d="M19 2.2c.25 1.45.95 2.15 2.4 2.4-1.45.25-2.15.95-2.4 2.4-.25-1.45-.95-2.15-2.4-2.4 1.45-.25 2.15-.95 2.4-2.4Z"/></svg>',
-  GBFACE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.6" style="fill:var(--ts-surface);stroke:var(--ts-accent)" stroke-width="1.8"/><circle cx="9.2" cy="11" r="1.7" style="fill:var(--ts-ink)"/><circle cx="14.8" cy="11" r="1.7" style="fill:var(--ts-ink)"/><path d="M9.3 15q2.7 2.1 5.4 0" style="stroke:var(--ts-ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>',
-  GBICO={again:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/>',quiz:'<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',tour:'<path d="M8 5l11 7-11 7z"/>',ask:'<path d="M5 6h14v9H9l-4 3.5z"/>',view:'<path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6"/>',settings:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
-  how:'<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4"/><path d="M12 16.6v.4"/>',
-  /* round 9: Things to try, a checklist */
-  try:'<path d="M4 7.5l1.8 1.8L9.2 6"/><path d="M12.5 8h7.5"/><path d="M4 15.5l1.8 1.8 3.4-3.3"/><path d="M12.5 16h7.5"/>',
-  /* round 17c: What next? (a compass), after a tour ended on this point */
-  next:'<circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2 5.2-4.8 1.6 2-5.2z"/>'};
+/* the mascot's face for the ✦ (art: drawn in the theme's roles, not a line icon; Unity: a sprite) */
+var GBFACE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.6" style="fill:var(--ts-surface);stroke:var(--ts-accent)" stroke-width="1.8"/><circle cx="9.2" cy="11" r="1.7" style="fill:var(--ts-ink)"/><circle cx="14.8" cy="11" r="1.7" style="fill:var(--ts-ink)"/><path d="M9.3 15q2.7 2.1 5.4 0" style="stroke:var(--ts-ink)" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+/* the ✦ menu's glyphs (uiIcon(): components/registry.js) */
+var GBICO={again:"again",quiz:"star",tour:"play",ask:"chat",view:"eye",settings:"sliders",how:"help",try:"try",next:"compass"};
 /* guidance round 15b, the developer (2026-11-11): Mascot Off (Guide › 7.1 Azu › Mascot) is the ✦ alone: no Azu picture beside it, on the
    card and on the wall (Guide button = Azu only shows the ✦ then); a guide bubble with no Azu beside it carries a small ✦ (guidance/present.js) */
 function gbOn(){return D.guide.gbtn!=="azu"||guideSetting("mascot")===false}
@@ -23,9 +19,9 @@ var GBC=2*Math.PI*22.5;
 function gbHtml(tour){var c=D.guide,ic=c.gbIcon,word=ic==="word",p=tour?gbProgress():0,fold=!word&&(tour||c.gbFold&&G.gb.folded);
   return'<button type="button" class="gbtn ic-'+ic+(tour?" tour":"")+'" data-gbtn="1" aria-label="'+TXH(tour?"gb_toggle":"gb_name")+'"'+(tour?' aria-pressed="'+(ui.dockH!=="compact")+'"':' aria-haspopup="menu" aria-expanded="'+!!overlayOn("menu")+'"')+'>'+
     (tour&&!word?'<svg class="gb-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="22.5" class="tr"/><circle cx="26" cy="26" r="22.5" class="pg" style="stroke-dasharray:'+(GBC*p).toFixed(1)+' '+GBC.toFixed(1)+'"/></svg>':"")+
-    (word?"":'<span class="gb-ic">'+(ic==="face"?GBFACE:GBSTAR)+'</span>')+'<span class="gb-lab'+(fold?" fold":"")+'">'+TXH("gb_label")+'</span>'+(tour&&word?'<i class="gb-bar" style="width:'+(p*100).toFixed(1)+'%"></i>':"")+'</button>'}
+    (word?"":'<span class="gb-ic">'+(ic==="face"?GBFACE:uiIcon("sparkles","fill"))+'</span>')+'<span class="gb-lab'+(fold?" fold":"")+'">'+TXH("gb_label")+'</span>'+(tour&&word?'<i class="gb-bar" style="width:'+(p*100).toFixed(1)+'%"></i>':"")+'</button>'}
 function gbWrapHtml(tour){var wall=ui.stop==="closed"&&!tour,az=gbAzu()&&!tour?'<button type="button" class="azfab'+(wall?" onwall":"")+'" aria-label="'+TXH("fab_label")+'">'+mascotStill()+(mascotIsModel()?"":'<i class="marm"></i>')+'</button>':"",
-    pz=tour&&ui.dockH==="compact"?'<button type="button" class="gb-pause" data-g="'+(G.paused?"play":"pause")+'" aria-label="'+(G.paused?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+ico(G.paused?"play":"pause")+'</button>':"";
+    pz=tour&&ui.dockH==="compact"?'<button type="button" class="gb-pause" data-g="'+(G.paused?"play":"pause")+'" aria-label="'+(G.paused?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+uiIcon(G.paused?"play":"pause")+'</button>':"";
   return'<div class="gbtn-wrap side-'+D.guide.gbSide+(wall?" onwall":"")+(tour?" intour":"")+'">'+(gbOn()?gbHtml(tour):"")+pz+az+'</div>'}
 function fabLayer(){emitLatestFirst("fabLayer.before");ph.querySelectorAll(".gbtn-wrap:not(.intour),.gbmenu").forEach(function(x){x.remove()});
   if(ui.view!=="card"||G.on||G.gb.tour||ui.stop==="peek"||(overlayOn("ask")&&ui.stop==="closed")||(ui.stop!=="closed"&&heroStartSeen())){setOverlay("menu",false);gbBand();return}
@@ -61,7 +57,7 @@ function gbItems(){var wall=ui.stop==="closed",out=[],hw=gdGroupById("howto");if
   if(!G.on&&typeof teOffered==="function"&&teOffered())out.unshift("next");return out}
 function gbMenuHtml(){var c=camView().central;return'<div class="gbmenu" role="menu" aria-label="'+TXH("gb_name")+'">'+gbItems().map(function(k){
     var sv=k==="tour"&&!G.on?svOffer():null,t=k==="again"?TXH("sv_again"):k==="tour"?(sv?esc(svLabel(sv))+(sv.title?'<small>'+esc(sv.title)+'</small>':""):TXH("gb_start")+' · '+esc(tourLength(tourMinutes()))):k==="view"?esc(c?nameIn(TXT("gb_view_about"),"{0}",c.name):TXT("gb_view")):k==="how"?TXH("gd_how"):k==="try"?TXH("gd_try"):k==="quiz"?esc(fmt(TXT("tour_menu_quiz"),gdQuizOwed())):k==="next"?TXH("te_title"):TXH("gb_"+k);
-    return'<button type="button" role="menuitem" data-gbgo="'+k+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+GBICO[k]+'</svg><span>'+t+'</span></button>'}).join("")+'</div>'}
+    return'<button type="button" role="menuitem" data-gbgo="'+k+'">'+uiIcon(GBICO[k])+'<span>'+t+'</span></button>'}).join("")+'</div>'}
 function gbMenu(open){var was=overlayOn("menu");setOverlay("menu",open==null?!overlayOn("menu"):open);fabLayer();if(overlayOn("menu")&&!was)emit("menu.opened","the ✦")}
 function gbGo(k){setOverlay("menu",false);
   if(k==="tour"){if(!G.on&&svOffer())svContinue();else startTour();return}
@@ -102,22 +98,20 @@ setInterval(function(){if(G.on||ui.view!=="card"||ui.stop==="closed"||ui.stop===
 /* ----- the guide's settings, where the visitor's Settings live: the voice (the voices offered to visitors, each covering every line, and
    the phone's), its speed (the author's AudioSpeedRule preset: the chip's list), the captions, the music, the mascot; each only where the App's
    Settings offer it (D.app.settings.guide). The choices write P.guide, never D ----- */
-on("settingsPanel.html",function(h){var c=D.guide,off=D.app.settings.guide,now={voice:voicePlan("line").set,speed:String(guideSpeed()),captions:String(guideSetting("captions")),mascot:String(guideSetting("mascot"))},
-    o=function(k,v,lab){return'<button type="button" data-gset="'+k+'|'+v+'" aria-pressed="'+(now[k]===v)+'">'+esc(lab)+'</button>'};
-  var mu=musicPick(),mo=function(id,lab){return'<button type="button" data-gmus="'+id+'" aria-pressed="'+(mu===id)+'">'+esc(lab)+'</button>'},
-    music=off.music===false?"":'<div class="vmusic"><small>'+TXH("settings_music")+'</small><div class="vo vmus">'+mo("off",TXT("settings_music_off"))+musicTracks().map(function(t){return mo(t.id,L(t.name))}).join("")+'</div>'+(musicCredit(mu)?'<small class="vcredit">'+esc(musicCredit(mu))+'</small>':"")+
-      '<label class="vvol"><span>'+TXH("settings_music_vol")+'</span><input data-visitor type="range" min="0" max="100" step="5" data-gmusvol="1" value="'+Math.round(musicVol()*100)+'" aria-label="'+TXH("settings_music_vol")+'"></label>'+(musicCredits().length?'<div class="vcredits"><small>'+TXH("settings_music_credits")+'</small>'+musicCredits().map(function(c){return'<p>'+esc(c)+'</p>'}).join("")+'</div>':"")+'</div>';
-  var sp=voiceSpeeds(),g='<div class="vguide"><small>'+TXH("settings_guide")+'</small>'+
-    (off.voice!==false?'<div class="vo vvoice">'+voicesOffered().filter(function(id){return id!=="device"}).map(function(id){return o("voice",id,voiceSetVoices(id))}).join("")+o("voice","device",TXT("settings_voice_dev"))+'</div>':"")+
-    (off.speed!==false&&sp.length>1?'<div class="vo vspeed">'+sp.map(function(v){return o("speed",String(v),spd(v)+"×")}).join("")+'</div>':"")+
-    (off.captions!==false?'<div class="vo vcc">'+o("captions","true",TXT("settings_cc_on"))+o("captions","false",TXT("settings_cc_off"))+'</div>':"")+music+
-    (off.mascot===true?'<small>'+TXH("settings_mascot")+'</small><div class="vo vmascot">'+o("mascot","true",TXT("settings_on"))+o("mascot","false",TXT("settings_off"))+'</div>':"")+'</div>';
-  /* after the visitor's profile (the look, light or dark, the text, motion), before the feedback */
-  var i=h.indexOf("<small>"+TXH("settings_feedback"));if(i<0)i=h.indexOf("<small>");return i<0?h:h.slice(0,i)+g+h.slice(i)});
+on("settingsSlot.guide",function(h){var off=D.app.settings.guide,now={voice:voicePlan("line").set,speed:String(guideSpeed()),captions:guideSetting("captions"),mascot:guideSetting("mascot")};
+  var mu=musicPick(),
+    music=off.music===false?"":'<div class="vmusic">'+settingsSeg(TXT("settings_music"),"vmus","gmus","music",[["off",TXT("settings_music_off")]].concat(musicTracks().map(function(t){return[t.id,L(t.name)]})),mu)+(musicCredit(mu)?'<small class="vcredit">'+esc(musicCredit(mu))+'</small>':"")+
+      '<label class="vvol"><span>'+TXH("settings_music_vol")+'</span><input data-visitor type="range" min="0" max="100" step="5" data-gmusvol="1" value="'+Math.round(musicVol()*100)+'" aria-label="'+TXH("settings_music_vol")+'"></label>'+(musicCredits().length?'<div class="vcredits">'+settingsLabel(TXT("settings_music_credits"))+musicCredits().map(function(c){return'<p>'+esc(c)+'</p>'}).join("")+'</div>':"")+'</div>';
+  /* the guide's section: its title, then each group (the voice and the speed and the music the segmented; the captions and the
+     mascot the switch); the guidance adds its tips and games to the same slot after them (guidance/present.js) */
+  var sp=voiceSpeeds();return h+'<div class="vguide">'+compHtml("type",{role:"label",tag:"h3",text:TXT("settings_guide")})+
+    (off.voice!==false?settingsSeg(TXT("settings_voice"),"vvoice","gset","voice",voicesOffered().filter(function(id){return id!=="device"}).map(function(id){return[id,voiceSetVoices(id)]}).concat([["device",TXT("settings_voice_dev")]]),now.voice):"")+
+    (off.speed!==false&&sp.length>1?settingsSeg(TXT("settings_speed"),"vspeed","gset","speed",sp.map(function(v){return[String(v),spd(v)+"×"]}),now.speed):"")+
+    (off.captions!==false?settingsSwitch(TXT("settings_cc"),"vcc","gset","captions",!!now.captions):"")+music+
+    (off.mascot===true?settingsSwitch(TXT("settings_mascot"),"vmascot","gset","mascot",!!now.mascot):"")+'</div>'});
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gset]");if(!t)return;e.stopPropagation();var q=t.dataset.gset.split("|");P.guide[q[0]]=q[0]==="speed"?parseFloat(q[1]):pval(q[1]);if(q[0]==="speed")voiceSpeed(P.guide.speed);emit("profileChanged","guide."+q[0]);renderAll(true)},true);
 /* round 11: the visitor's music (Settings › The guide › Music): Off or a track's feeling, and its volume; it plays at once in a tour */
-ph.addEventListener("click",function(e){var t=e.target.closest("[data-gmus]");if(!t)return;e.stopPropagation();P.guide.music=t.dataset.gmus;emit("profileChanged","guide.music");musicApply();ph.querySelectorAll("[data-gmus]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.gmus===P.guide.music))});
-  var c=ph.querySelector(".vmusic .vcredit"),w=musicCredit(P.guide.music);if(c&&!w)c.remove();else if(w){if(!c){c=document.createElement("small");c.className="vcredit";ph.querySelector(".vmus").after(c)}c.textContent=w}},true);
+ph.addEventListener("click",function(e){var t=e.target.closest("[data-gmus]");if(!t)return;e.stopPropagation();P.guide.music=t.dataset.gmus.split("|")[1];emit("profileChanged","guide.music");musicApply();renderAll(true)},true);
 ph.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gmusvol)return;e.stopPropagation();P.guide.musicVol=+t.value;musicSet(false)},true);
 /* the ✦ and Azu as the card shows them reach the phone's signature */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.(gb|azuTap)/))return h;var m=overlayOn("menu");setOverlay("menu",false);var x="#gb:"+gbWrapHtml(false);setOverlay("menu",m);return h+x});
