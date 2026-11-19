@@ -19,169 +19,88 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.4a2 (the guide's parts on the registry, Azu during the tour), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.4a2, finish (the guide's parts on the registry, Azu during the tour), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**Where this round sits** (call 27, the developer, 2026-11-19):
-- P3.4a (Lab v18, commit `333c855`) built call 25's G13-G24 and put the guide's panels on tokens. The guide's parts are still the guide's own markup.
-- **P3.4a2 (this round)** finishes the guide.
-- Then **P3.4b1, b2 and b3** (call 26):
-  - b1: the Lab's chrome and the mascot's art in regions, and a strict ratchet;
-  - b2: the phone's literals in `guidance/*` and three card files;
-  - b3: the literals no round owns.
+**This round finishes P3.4a2.** The first builder stopped at its session budget with the work uncommitted in the tree. You start from that tree, not from HEAD.
+- **Do not redo the work.** Read its handoff first: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p34a2\HANDOFF.md`. It lists what was built, the tests, the docs already updated, and what is open.
+- The round's full brief (its WHAT 1-7, LOOK, TESTS, DOCS, OUT OF SCOPE) is beside it as `p34a2\BRIEF.md`. It still applies. This brief lists only what is left.
+- The builder's scratch folder is `scratchpad\p34a2\`: its capture script (`gshots.js`, `gshots2.js`), the "before" Lab at `333c855` (`before\`), and the old captures (`cb\` before, `ca\` after). Use your own folder `scratchpad\p34a2b\` for new files.
+- `git diff 333c855 -- .` from `lab_src` is the whole round so far (HEAD `5024cf0` only adds the brief).
 
-**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src` (HEAD = the commit that briefs this round, Lab v18).
-- **The two maps, read in full before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - the structure: `PROTOTYPE_STRUCTURE.md` and the Lab's folders;
-  - the Editor index: `lab_src/EDITOR_INDEX.md` (v2.3.5).
-    - This round's nodes: **1.2 Design system** (the components the guide's parts move onto), **7.1 The mascot** (Azu's place during the tour), **7.2 The tour**, **7.3 Games on the tour**, **7.5 Ask the mascot** (Ask about the view), and **4.6** (the card's sections, for SICON).
-    - Find each node in the index; do not guess.
-- **Also read:**
-  - P3.4a's report (its "Left open" list is this round's scope; recorded under call 25 in `_4.2_Lab_Merge_Plan.md` §5, and its call 27 bullet);
-  - `COMPONENT_MAP.md` §2-§5 (the registry, its components and their options, the reach test);
-  - `THEME_MAP.md` (the tokens, the composed-clearance note);
-  - `DESIGN_REVIEW.md`, `README.md`, `STATE_MAP.md`;
-  - the design system: `proj_guides/_4.1.7_App_Design_System.md` §2-§3 and `_4.1.9b_Playful_Look_Spec.md`.
-- **Your plan names, for each part,** the registry component it becomes (or why none fits), its folder and its index node. If something does not fit the index, write the proposed index change, with why, in the plan and the final report. Do not edit `EDITOR_INDEX.md` yourself: the Architect owns it.
+**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`.
+- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` (v2.3.5; nodes 1.2, 4.6, 7.1, 7.2, 7.3, 7.5). The docs already carry the first builder's updates: read them as they are now.
+- Also read `COMPONENT_MAP.md` §4-§5 and `THEME_MAP.md` §1.5.
 
-**Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5:
-- call 7: W's design wins for components;
-- call 9: the metrics;
-- call 15: the P3 theme gate;
-- call 17: the component gate;
-- call 22: the P3.2 approvals;
-- calls 24 and 25: the global styles;
-- **call 27: this round, and Azu's place during the tour.**
-
-A value approved in calls 9, 15, 17, 22, 24 or 25 changes only with the developer's yes. **No new global token or role without a reason in the report**; add any as `proposed:true` in the ThemeAsset additions, with its Unity path, and list it under "For the next Global Styles review".
+**Plan calls that apply:** `_4.2_Lab_Merge_Plan.md` §5, calls 7, 9, 15, 17, 22, 24, 25 and 27. A value approved in those calls changes only with the developer's yes. No new global token or role without a reason in the report.
 
 **Setup:**
-- `npm install` is done. `python build.py` must show every check at 0.
+- `npm install` is done. `python build.py` shows every check at 0 today: keep it so.
 - No git writes, including no `git stash`: the Architect reviews and commits.
+- The Lab server on port 8642 is running; the "before" server on 8643 is stopped (start it again from `p34a2\before\` the way `gshots.js` expects, if you need it).
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
 - `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
 - `.clinerules/30-ui-content.md`.
 
-WORKER MODEL: Opus + effort High. Shared ground:
-- the guide on every card;
-- the registry (`components/*`);
-- the self-test walks, including the guide walk.
+WORKER MODEL: Opus + effort High. Shared ground: the guide on every card, the registry (`components/*`), the self-test walks.
 
-SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. for each guide part below, the registry component it matches, the options it would need, and every test that pins its markup or class;
-2. the dock's px geometry (widths, heights, offsets, clearances) with the nearest token or metric for each;
-3. the SICON glyphs in `card/sections.js` against `uiIcon()`'s set: the ones already there, and the ones to add.
+SUBAGENTS: read-only audits only (Sonnet). Useful: for test9s 07's two checks, the morph timing and the line clamp (below); the list of tests that pin the guide's markup with what each pins.
 
 WHAT (acceptance):
 
-1. **Azu during the tour (test9s; call 27):**
-   - **A, the default:** Azu moves to the told line only when the scroll lands or the told line changes. It does not glide while the words scroll.
-     - P3.4a's trace (`scratchpad/p34a/p06.js`) shows the cause: `azuPlace` runs every frame from `guide/focus.js`'s loop, on a 0.6 s top transition.
-   - **B, the option:** when no free room is beside the told words, Azu parks by the ✦ in the foot band.
-   - One Editor row on 7.1 (the mascot), with A as its default. Its name and words follow the house style ("Where Azu waits while the words scroll", or better). Its demo shows both.
-   - Unity: name the path (where the MascotService places Azu, and the scroll-landed event it listens to).
-   - Done when test9s passes three runs in a row on its own, in both A and B.
-2. **The guide's parts on the registry** (call 7; P3.4a left them as the guide's own markup on tokens):
-   - the dock (its bar, its open panel, its buttons and icon buttons, its progress);
-   - the beat's bubble and its chips;
-   - the toasts;
-   - the tour end;
-   - the game layer;
-   - the ✦ menu (a list of rows);
-   - Ask about the view, including its **suggestion chips** (`data-cchip`). These have no chip style today, and have had none since before P3.4a: they become the chip component.
-   - Each part is drawn by `compHtml()` with the component's options. The guide keeps only its own behaviour.
-   - Where a part needs an option the component lacks, add the option to the component (with its Editor row on 1.2) rather than a guide-only class.
-   - **The look must not change**, apart from the fixes named here: "today's look, tidied", proved by captures before and after.
-3. **The dock's geometry on tokens:**
-   - widths, heights and offsets onto the space and size tokens;
-   - the four composed clearances (28, 34, 64, 18) either stay composed or become one metric. Recommend which in the report; do not invent an approved value.
-4. **The open dock at Text XL:** the eyebrow ("Azu · Stop 1 of 10") is clipped, and since P3.4a it sits under the Aa button.
-   - Fix it so the eyebrow wraps or truncates with its full words reachable, and never sits under a control, at every text size.
-   - test10j's [xl] check gets a real text-box requirement again. P3.4a dropped it because the "10" glyph became lines.
-5. **SICON on `uiIcon()`:** `card/sections.js`'s 32 section glyphs join `uiIcon()`'s set (one line set, one home). The section icons look the same.
-6. **The reach test's guide half** (`COMPONENT_MAP.md` §4):
-   - every guide part in WHAT 2 is reached by the reach test;
-   - an option on its component changes it on the phone.
-7. **Notes for the next Global Styles review** (do not build): any option this round added to a component, any value that looks wrong on its new component, and the dock metric (WHAT 3).
+1. **test9s green three runs in a row on its own** (call 27). Today `07 panel` fails two checks every run:
+   - **[44 px], Paper glass Open:** the controls row's bottom probe lands on the next row since the dock's buttons became 48 pt Icon buttons (they were 44). Fix the layout, not the probe: the controls row owns its 48 pt targets (gap or row height on a space token), and nothing overlaps a target.
+   - **[4.5:1], Ink glass Open, step g5:** the teleprompter line before the told one ("Inside: a library…") measures 2.15-2.53 at 844 and 712. Find the cause before fixing it. Candidates the first builder named: the morph now on `--ts-duration-slow` (360 ms, was 320), so the check samples mid-fade; how g15lib reads a line clamp. If the measured line is a fading past line that is meant to be dim, say so and show where the contrast rule exempts it (call 15); do not weaken the check to pass.
+   - Then `test11g` (Azu A/B) green three runs in a row too: one of its first runs failed one check, and the cause is unknown. Find it.
+2. **Fix what the old captures show** (`p34a2\m_menu_pl.png`, `m_msg_pl.png`, `m_dock_pl.png`; top row before, bottom row after):
+   - **Ask about the view's Ask button** now truncates its words ("Ask about the Ribeira P…"); before, they fitted. A main Button shows its full words: it grows or wraps, per the Button component's rule.
+   - **The ✦ Guide button** shows only the ✦ in the after shot of the scrolled card (third column), where before it read "✦ Guide". Find out whether the scene differs or the label was lost; if lost, bring it back.
+   - **The beat card** (the quiz question, first column): a told line ("…hen King Manuel I found the old") and some purple marks now show just above the card, where before the card's top edge sat clean. Find the cause (the card's height, its fade, the told line's place) and fix it if it is this round's.
+   - The first builder fixed these after its captures; check each in the new captures: the toast's stacked offer (Continue full-row), Ink's handle, Paper's head wrapping, the words' line heights, the section icons' size, the chip's 48 pt minimum width, the seek's z-index.
+3. **The tests that pin the guide's markup, not yet run:** test9o, 9w, 9x, 9z, 9db, 8p, 8s, 9h, 9m, 9v, 9sb, 9sc, 9sd. Run each alone. A red that comes from this round's markup is fixed in the code if the behaviour broke, or in the test if only a pinned class changed (say which, with old and new values).
+4. **The docs** the first builder updated: check they match the final code, and add what the fixes change.
 
 LOOK:
-- Capture these in the four looks (Premium light and dark, Playful light and dark), each beside its capture at `333c855`:
-  - the dock at rest and open, in its four looks (Ink, Paper, Player, Prompter);
-  - the open dock at Text M and XL;
-  - a beat with its bubble and chips;
-  - a toast;
-  - the tour end;
-  - the game layer;
-  - the ✦ menu (open it: the ✦ hides while the hero's Start shows, so scroll past the hero first; P3.4a's `gshots.js` has the scene);
-  - Ask about the view with its suggestion chips;
-  - a tour step on a tall block on a 712 px phone, in A and in B (Azu's place);
-  - the section icons.
-- Judge each as a designer:
-  - Does the guide read as one system with the card?
-  - Is any change bigger than "today's look, tidied", apart from the named fixes?
+- Retake every capture in the round's LOOK list (`p34a2\BRIEF.md`), in the four looks (Premium light and dark, Playful light and dark), each beside its capture at `333c855`. This includes the scenes the first builder did not take or did not view: the 712 px tall block in A and in B (Azu's place), the open dock at Text M and XL, and the dark and Playful looks.
+- Make the before/after mosaics and **view every one yourself**. Judge each as a designer: does the guide read as one system with the card? Is any change bigger than "today's look, tidied", apart from the named fixes? Name each visible change with its cause.
 
-TESTS (real input, each with `MUTATE=1`, which must turn the check red), in a new test file (or two, if one would run over 4 minutes):
-- **[azu-place]:**
-  - A: while the tour scrolls, Azu's box does not move between samples, and moves once after the scroll lands;
-  - B: with no free room beside the words, Azu sits by the ✦;
-  - in both, nothing is over the told words.
-  - MUTATE brings back the per-frame placement.
-- **[guide-parts]:** each part in WHAT 2 is a registry component (its root carries the component's class), and one option changes it on the phone. MUTATE draws one with the old markup.
-- **[cchips]:** Ask about the view's suggestions are chips: a ≥ 44 px target, the chip's ground and words, a real tap that asks. MUTATE strips the class.
-- **[dock-xl]:** at Text XL the open dock's eyebrow overlaps no control, and its words are reachable. MUTATE puts it back under Aa.
-- **[sicon]:** `card/sections.js` holds no inline glyph set, and each section icon is a `uiIcon()` icon. MUTATE adds one inline.
+TESTS:
+- `test11f` and `test11g` exist. Keep their checks real; each still turns red with `MUTATE=1`.
+- If a fix needs a new check (the Ask button's full words, the beat card's clean top), add it to `test11f` with its mutation.
 
 TEST PLAN:
 - **Check the power state first: the PC must be on mains.** If it is on battery, stop the timing checks and say so.
 - **No FULL run this round.**
-- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words, 12 against 11).
-  - This round touches the guide, so if one of these changes, say whether the red is still the old one.
-  - test9s is yours (WHAT 1).
-- **Shared ground** (the guide on every card, the registry), so the round closes on:
+- **Known reds, not yours unless you touch them:** test9i (4), test9l (3), test9p (1), test9q (2), test8h (s5states words, 12 against 11). This round touches the guide, so rerun each alone once and say whether its red is still the old one.
+- The round closes on, in this order and after the last code change:
   1. the self-test over every walk, with `bad=0`;
   2. `node run_tests.js --core`;
-  3. test9s (three runs in a row) and every test file you edited that is not in the core set, rerun alone, one at a time.
+  3. test9s and test11g, three runs in a row each; test11f, test10j, test10h, test10t and the WHAT 3 files, rerun alone, one at a time.
 
   A timing check that fails once is rerun alone before it is called red.
 
-DOCS:
-- COMPONENT_MAP: §4's guide half, §5 (P3.4a2 done);
-- THEME_MAP: the dock's tokens, and any new option;
-- PROTOTYPE_STRUCTURE: the moved parts and the new 7.1 row;
-- STATE_MAP: the new `D` field for Azu's place;
-- LANG_MOTION_MAP: Azu's move on landing (a travel, under Reduced);
-- DESIGN_REVIEW: the items this closes;
-- README: the new test files;
-- the plan tracker.
-
-OUT OF SCOPE:
-- P3.4b1-b3 (call 26): `guidance/*`'s literals, `core/base.css`, `core/assets.js`, `card/page-open.js`, `card/effects.js`, the mascot's CSS and art, `phone/sheet.css`, the ratchet's rules, the regions.
-- The one floating bar and the action bar (P4).
-- The scope bar and "What a theme changes" (P3.5b).
-- The quiz answers' markup, the block fonts as role classes, the audio's "1x" disc (P6).
-- Unity.
+OUT OF SCOPE: as in `p34a2\BRIEF.md` (P3.4b1-b3, P4's bars, P3.5b, P6, Unity). The Looks' own px sizes in the dock (avatars, card, capsule) stay for P3.4b2; list them.
 
 Stop when:
-- the tests and their mutations pass;
-- test9s is green three times in a row;
-- the self-test is `bad=0`;
-- CORE and the reruns are green;
-- the ratchet is lowered (or unchanged);
-- the captures are judged;
-- the docs are updated.
+- test9s and test11g are green three times in a row each;
+- the WHAT 2 fixes are in and seen in the captures;
+- the WHAT 3 tests are run and green, or each red explained as a known one;
+- the self-test is `bad=0`; CORE and the reruns are green;
+- the ratchet is lowered or unchanged; the captures are judged;
+- the docs match the code.
 
-Final report:
-- STEP 1's plan (short) and the learning summaries;
+Final report (the whole round, both builders, so it can be committed as one):
+- the plan (short) and the learning summaries;
 - changes by area, with each guide part and the component it became;
 - test counts;
-- the ratchet's four counts before and after, and the Unity lint's items;
+- the ratchet's four counts before (at `333c855`: 376 / 74 / 82 / 45) and after, and the Unity lint's items (309 before);
 - capture paths with verdicts, and the click counts for the new 7.1 row;
 - the tests whose pinned values changed, with old and new values;
 - any proposed index change;
 - anything open;
-- the notes for the next Global Styles review;
+- the notes for the next Global Styles review (the first builder's list, plus yours);
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
