@@ -1,0 +1,152 @@
+<title>What Shows, as Tags</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b6</p>
+<h1>What shows, as tags</h1>
+<p class="lede">What a visitor is shown is now a set of tags on the content. Blocks, story rows, guide steps and places each say which visit lengths and audiences they are for. With no tag, an item is for everyone, so you write the full version once and restrict it. Four old stores went into these tags, and the phone shows exactly what it showed before. Below: the captures, call 42's sentence option, and three points.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">0 px</div><div class="sl">changed on the phone, Fun · Quick and Expert · Deep (8 shots)</div></div>
+<div class="stat"><div class="sv">25/25</div><div class="sl">checks in the new test11s (9 red with MUTATE)</div></div>
+<div class="stat"><div class="sv">1.1 s</div><div class="sl">test9ja's template click, from 27.9 s: its cause found and fixed</div></div>
+<div class="stat"><div class="sv">bad=0</div><div class="sl">the self-tests of the app, places and guide tabs</div></div>
+</div>
+<ul class="how">
+<li><strong>One tag shape:</strong> a visit length (From Quick · From Classic · Deep only · Never) and the audiences (Expert · Fun). Topics join it in P4.</li>
+<li><strong>One reader</strong> answers "is this shown for these options?" for every kind. The phone and the Editor's dimmed rows both use it, so they cannot disagree.</li>
+<li><strong>What the old stores became:</strong>
+  <ul>
+  <li>a block hidden for an audience: its audiences tag;</li>
+  <li>a step's "Not on Quick" / "Deep only": its visit-length tag;</li>
+  <li>a step's Skip: <b>Never</b>, now the one way to leave a step out;</li>
+  <li>"A short tour" and "Deep dive": gone, because Quick and Deep now follow from the tags.</li>
+  </ul></li>
+<li><strong>The core run at e7ff2c5:</strong> 8 files red. All are explained and green again, except two reds that were already there before this round.</li>
+<li><strong>test9ja's cause:</strong> since b5, a template click looked up its Undo label by drawing every tab, the guidance simulator included. That took 25.8 s of the click's 27.9 s.</li>
+</ul>
+</div>
+
+<h2>1 · The Editor</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>A block's Shown, in its own slot</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Left: before, the quiz is hidden for Fun in a separate table, "Shown to each audience" (right). Middle: after, the quiz has its own Shown row (Visit length, Audiences), and its line in the list carries the chip "Expert only". The separate table is gone. Story rows and steps use the same widget. (For these captures, the quiz was tagged Expert only, row r3 From Classic, and the Torreão Fun only.)</p>
+<div class="wide"><img src="scope_bar_8/blocks.jpg" alt="3.3.7 The blocks before and after: after, Knowledge Check has the chip Expert only and a Shown row with Visit length From Quick, From Classic, Deep only, Never and Audiences Expert, Fun; on the right the old Shown to each audience table, the quiz Hidden for Fun." width="1800" height="638" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>The bar on Fun · Quick: what is left out is dimmed</h3><span class="rec r-ok">built</span></div>
+<p class="prob">In the Guide script, steps that this visit will not play are dimmed, with the reason in amber: "Not on Quick", "Its block: Not on Fun". A restricted step shows its chip ("Classic+", "Deep only"); a step for everyone shows nothing. Nothing to click: these are passive signals.</p>
+<div class="wide"><img src="scope_bar_8/steps.jpg" alt="The bar on Fun Quick; the Guide script's steps with steps 6, 9 and 10 dimmed and tagged Classic+ or Deep only with Not on Quick, and step 11 dimmed with Its block: Not on Fun." width="940" height="570" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>A place's Shown</h3><span class="rec r-ok">built</span></div>
+<p class="prob">A place is tagged in 3.3.1 Identity, and the place list shows its chip.</p>
+<div class="wide"><img src="scope_bar_8/places.jpg" alt="3.3.1 Identity with the Shown row; the POIs list with The Torreao marked Fun only." width="1808" height="261" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>Visit length: two rows gone</h3><span class="rec r-ok">built</span></div>
+<p class="prob">"A short tour" and "Deep dive" no longer exist. Their meaning is now in the tags, and their help text moved to the Shown row's help.</p>
+<div class="wide"><img src="scope_bar_8/times.jpg" alt="App, 1.1 Visit length before with About, A short tour, Deep dive; after with About only." width="1800" height="215" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>Call 42 (b): a long first sentence is kept whole</h3><span class="rec r-ok">built</span></div>
+<p class="prob">A new option beside the made tour's word limit: "A first sentence over the limit", Kept whole (the default) or Cut with "…". Expert's r2 is one sentence of 42 words. Kept whole, the guide says all of it, and its step shows "⚠ runs long: 2 words over the limit". Cut, it stops at "where…". No new voice lines were needed (569 of 569).</p>
+<div class="wide"><img src="scope_bar_8/long.jpg" alt="The made tour's list: Kept whole, step 4 with 42 words and runs long 2 words over the limit; Cut, 39 words ending now lived where…; the phones of each, the dock's caption Around 1500 Manuel I moved the court from the castle on…" width="1788" height="1077" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · Three points</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>A section's Shown is still a plain switch</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">Sections (About, Stories, Media, Play…) still have their own on/off switch for the whole card. It does not depend on visit length or audience, and it is not a tag. The brief named only blocks, rows, steps and places.</p>
+<ul class="opts">
+<li class="best"><b>Sections take the same tags, in b7 (recommended):</b> a section can then be Deep only or Expert only, with the same widget and chip. With no tag, it is for everyone, as now.</li>
+<li><b>Leave the switch:</b> a section is all or nothing; to restrict it, tag its blocks.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Azu over the words, when r2 is kept whole</h3><span class="rec r-warn">check</span></div>
+<p class="prob">In the "Kept whole" capture (1e, left phone), Azu sits over "India" and "trade" at the end of the paragraph. In the "Cut" capture, he sits beside it. The capture may have been taken mid-scroll. test9da only measures step 1. b7 measures it at r2's step and fixes it if it is real.</p>
+</div>
+<div class="item" id="d3">
+<div class="ih"><span class="iid">D3</span><h3>Small things for b7</h3><span class="rec r-warn">next</span></div>
+<ul class="opts">
+<li><b>The quiz step on Fun</b> reads "A block no longer on the card". The block still exists; it is only for Expert. It should show its name with "Its block: Not on Fun".</li>
+<li><b>The build does not parse JavaScript:</b> a syntax error passed it during this round. Add <code>node --check</code> on the source files to <code>build.py</code>.</li>
+<li><b>Still red, from before:</b> test9w (Poll and the pause scroll, call 27) and one test8l Editor check.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P3.5b6 (commit e059a53). The model: calls 21, 33, 34 and 42 in the merge plan. Captures on the Editor's dark skin and the phone at 390 × 844.</p>
+</div>
