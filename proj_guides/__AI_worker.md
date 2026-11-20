@@ -19,159 +19,194 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b4 (word boxes: a word is one box, in the bar's language; no data change), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b5 (words by audience: each content word is a Language · Audience cell, edited with the bar; the core run's reds), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited. Every edit lands only in those options' cells, and the phone shows it at once.
-- b1, b2a, b2b, b3a and b3b are done:
-  - the core, the bar, editing on any option;
-  - the ⚠, and Undo with options;
-  - design by Style and Mode only;
-  - the audiences Expert · Fun.
+**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited. Every edit lands only in those options' cells, and the phone shows it at once. b1 to b4 are done:
+- the core, the bar, and editing on any option;
+- the ⚠ and Undo with options;
+- design by Style and Mode only;
+- the audiences Expert · Fun;
+- each word as one box in the bar's language (b4).
 
-**This round, b4, makes Language a peer of the other dimensions in the Editor's word rows.**
-- **Today:** every word is drawn as two rows ("· EN" and "· PT"), whatever the bar's Language says.
-- **After b4:** a word is **one box, in the bar's language**. Switching the bar's Language between EN and PT switches every word box. This is the survey's hand test 5, written for the model of call 33: no "All", only options.
-- **No data change:** the words stay `{en, pt}` in `D`. Only the Editor's drawing and its writes change.
+**This round, b5, makes the content's words vary by Audience as well as Language.** It does this the same way as every other declared field (calls 33 g, 34, 35, 37 b):
+- **Today:** the content words are `{en, pt}`. Fun's own words are overrides (`D.words.ov`, `setOv`), edited in the 3.3.9 grid "What each audience reads". Fun inherits Expert's text field by field.
+- **After b5:** each content word is a cell table keyed `lang|audience` and read through `pv`. Its box (b4's `kWords`) edits the cell of the bar's Language and Audience. The 3.3.9 grid goes, because the bar replaces it (the survey's §7 point 5: per-audience columns are a pattern the bar replaces).
 
-**The model: calls 33 (the dimensions, no All), 35 (an edit reaches the bar's cell only) and 37 (b: an empty word shows nothing, with the ⚠) in `_4.2_Lab_Merge_Plan.md` §5.** Then the survey `lab_src/tools/p35b_map.md`:
-- §6.1 "b4", the file list and the risk;
-- §5, hand test 5;
-- §7, point 5: the "· EN / · PT" pairs are a pattern the bar replaces.
+**It also fixes the reds of the core run at ce9123a and the tests b4 left stale, and it counts every empty word on the bar** (call 41).
 
-**What a word box is**
-- **The box:**
-  - One box per word.
-  - It shows and edits the text of the bar's language: EN on EN, PT on PT.
-  - The edit writes only that language's text (call 35).
-  - The row's label carries no "· EN" or "· PT".
-  - Typing commits on `change`, as b2b made it for text fields.
-- **The other language under it:**
-  - Under the box, a muted, read-only line shows the same word in the other language, so the author translates against it.
-  - It is an Editor option with a default: 0 › Editor tools, a row **"The other language under a word"**, with the values **Shown** (the default) and Hidden. Use the kit's `pseg` and an `ui` value, like "Filling an empty field".
-  - When the other language is empty, the line says so in words.
-- **An empty box** (the bar's language has no text):
-  - The phone shows nothing (call 37 b).
-  - The row shows b2b's passive ⚠, and the bar's "⚠ n empty" counts it.
-  - This replaces any "PT missing" mark. If a "PT N missing" count exists elsewhere (`editor/words-tab.js`), make it read the same empties, or say why it stays.
-- **Clearing** works as b2b made it: Delete on the box, or the text emptied. It empties that language only.
-- **One widget for every word:** `kWords` in `editor/kit.js`, used by every place that draws a word today. Per the survey these are:
-  - `editor/texts.js` (`txInputs`);
-  - `editor/components.js` (`fieldsFor`);
-  - `guide/tour.js` (Says);
-  - `editor/marker-tab.js` (an Open Row's words, the Header title);
-  - `editor/card-tab.js` (the section names);
-  - `audiences/lenses.js` (the topic names);
-  - `guidance/editor.js` (the game words' EN / PT rows);
-  - `editor/words-tab.js`.
-  - Find any other "· EN / · PT" pair or two-language row in `src/` and move it too, or list it with why it stays (for example, a table that compares the two languages on purpose).
-- **Not in this round:** words by audience (b5) and by visit length. Fun's own words keep today's 3.3.9 grid, untouched.
+**The model:**
+- In `_4.2_Lab_Merge_Plan.md` §5, read calls 33, 34, 35, 37, 40 and 41 in full, plus the "P3.5b3b done" and "P3.5b4 done" texts under item 33.
+- Then the survey `lab_src/tools/p35b_map.md`: §6.1 "b5", for the files, the reader list and the risks, and §7 points 9 and 10.
+- **Visit length does not change words** (call 34). Ignore the survey's "and visit length".
+
+**Which words vary by audience**
+- **The content's words**, kind `words` (Language · Audience). These are what a visitor reads and hears about the place:
+  - the story's paragraphs and headings;
+  - the blocks' texts;
+  - the guide's Says and its steps' words;
+  - Tell me more;
+  - the games' and the quiz's words;
+  - the terms' definitions;
+  - the hero title;
+  - the topic names;
+  - the mascot's introduction.
+  - Start from the fields 3.3.9 lists today (`ovFields`), then add every content word b4 moved to `kWords`.
+- **The app's own words** stay Language only, kind `ui` (or the name you find fits `core/scope.js`). These are the interface: CardStrings, Settings, the buttons, the onboarding's question, and the audience and visit-length names.
+- **Decided in one place:** the kind of each word family is declared once, the way `SCOPE_KINDS` and `scopeDeclare` declare the other fields. List the split in the report: which families are content and which are interface.
+
+**The migration**
+- Every content word gets the four cells `en|expert`, `en|fun`, `pt|expert` and `pt|fun`.
+  - Expert's cells take today's text.
+  - Fun's cells take Fun's own words where they are written, and today's text elsewhere.
+  - So a Fun visitor and an Expert visitor read exactly what they read at HEAD. b3b's `test11p_base.json` already pins this field by field.
+- `D.words.ov` and its readers go: `ovMap`, `setOv`, `ovState`, `hashOf`, "Inherited", "Own words N of M".
+  - There is no default audience to inherit from (call 33 a). An edit on Expert never reaches Fun (call 35).
+  - "For everyone" copies a new text into the other audience's cell only where that cell is empty (b2b).
+- **Kept as a passive mark on the box:** an AI draft to review. It shows as a small "AI draft · to review" on that cell's box, and "Still right" clears it.
+- **Removed:** "Check: the default changed". It has no meaning without a default. Say so in the report.
+- One migration rule, in `scopeExpandAll`, as b3a and b3b did. No alias.
+
+**The readers** (the survey's widest set, §6.1 "b5"):
+- `core/words.js` `L`, and `services/language.js`;
+- b4 made `wordFor` return the language or nothing. Now it reads the cell: no fallback to another language or another audience (call 41 a);
+- `card/blocks.js` `wordIn`: its `o.en` fallback goes;
+- `guide/tour.js`, `guidance/editor.js`, `guide/autotour.js`, `agent/*`, `card/terms.js`;
+- `guide/voice-test.js` and `services/voice-coverage.js`: the voice coverage stays 100 % for each audience. Run `voicebench/export_script.js`. Its line count and characters must stay as at HEAD.
+- **No reader may iterate a word's keys** (survey §7 point 9).
+
+**The bar's empty count covers every word** (call 41 b):
+- `wordsEmptyAll` and the Texts check's list (`locRefs`) become one list of every word: content and interface, every language, and every audience for content.
+- The hero title, the topic names, Tell me more, After the gesture, the suggested questions, and the games' and quiz's words join it, so they also appear in the Texts check (8.3).
+- An empty word cell shows nothing on the phone, gets its row's ⚠, and counts on the bar.
+
+**The core run's reds at ce9123a, and b4's stale tests** (the list is in `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\core_out_ce9123a\REDS.md`). These are items of this round. For each one, give the cause and say whether you fixed the code or the check.
+1. **Probably fixed by b268ded** (the 12 recorded lines): test10p [locale], test10q [editor] [set] [offer], test10f [voice]. Rerun each alone to confirm.
+2. **To explain or fix:**
+   - test10f [list] ×2 (the published layout; green in the main folder at b2b);
+   - test10j [xl] premium / playful (the open dock in a tour: text clipped or overlapping);
+   - test10l (crashed at load, `:29`);
+   - test10m (TimeoutError, `:31` from `:60`);
+   - test10t (crashed after 3 passes);
+   - test10u [glass] C10 ("Playful (it picks Glass Solid)": stale since b3a, or a real change?);
+   - test8n "the quiz promised: scrolled to Test yourself" (Expert now sees the quiz; Expert's opt-in offer stays, call 40 b);
+   - test9da (TimeoutError, `:27` from `:150`);
+   - test9u [deep] ("no deep part where there is nothing deeper … the quiz …").
+3. **Stale since b4** (b4's report; the inputs are now one box per word):
+   - test9r: the "label:Its name · EN/PT" key needs an entry in the RENAMED map; also the `[data-tx]` count per Says row, and the `mascot_joke_2|pt` locator;
+   - test9k (the jokes' `[data-tx]` count, now one per joke);
+   - test9t (`:467` fills `[data-tx="…|pt"]`);
+   - test9x (`:76` loops the en / pt inputs);
+   - test9ja (`:195`).
+   - A check that needs PT moves the bar to PT with `tests/bar.js`, as a person would.
+- Rewrite each check to the end state, after this round's change to the words. Never just delete it.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`, the kit's rules (`editor/kit.js`);
-  - `lab_src/EDITOR_INDEX.md` v2.3.12: the nodes that hold words, and 0 › Editor tools. Update it to **v2.3.13**, with its top note.
+  - `PROTOTYPE_STRUCTURE.md`: the rules of `core/scope.js`, `core/words.js`, and `kWords`;
+  - `lab_src/EDITOR_INDEX.md` v2.3.13: 3.3.9, 8.x (Languages & Terms), and the nodes with content words. Update it to **v2.3.14**, with its top note. Name 3.3.9's removal.
 - **Then read:**
+  - `STATE_MAP.md`, "The cells" and the audiences;
   - `LANG_MOTION_MAP.md`;
-  - `STATE_MAP.md`, "The cells";
-  - in `src/`: `editor/kit.js` (`row`, `rowWarn`, `pseg`, `scopeBarAt`, any `kWords`), `editor/shell.js` (the `data-field` writes at about :124), `core/scope.js` (the kinds: words vary by Language), `services/language.js`, and the files listed above;
-  - the self-test's texts walk, `editor/selftest-texts.js`: it reads the old boxes (the survey's risk).
-- **CORE is running** on a worktree at ce9123a, at the same time as this round, as the rule says. Do not wait for it and do not touch its folder. The Architect folds its reds into the next round.
+  - in `src/`: `core/scope.js`, `core/words.js`, `services/language.js`, `audiences/audiences.js`, `editor/kit.js` (`kWords`, `rowWarn`, `scopeBarAt`), `editor/words-tab.js` (`locRefs`, `wordsEmptyAll`), `card/blocks.js`, and the readers above.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0, the theme ratchet included.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b4\`.
-- **Ports:**
-  - The Lab server runs on 8642; leave it running.
-  - **8643 is CORE's:** for the "before" captures, serve a `git archive` of HEAD on **8644**.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b5\`.
+- The Lab server runs on 8642; leave it running.
+  - For the "before" captures, serve a `git archive` of HEAD on 8643.
   - Stop every server you start when you finish.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md`, step 3 (the tiers) and step 5.
+- `proj_guides/skills/Feature_Prototyping.md`, step 3 (the tiers, and the paragraph on rounds that change shared code) and step 5.
 - `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases.
 - The Lab README, "Levels".
-- The memories behind the Editor's rules, as `EDITOR_INDEX.md` states them:
-  - fast, with no per-field clicks;
-  - texts on their UI element;
-  - the Editor names things, not ids.
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `editor/kit.js`, `editor/shell.js`, `core/scope.js`.
-- **Budget:** work in the order below. If your budget runs low, stop at a green point and write `p35b4\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
+- **Shared ground:** `core/scope.js`, `core/words.js`, `services/language.js`, `editor/kit.js`.
+- **Budget:** this is the widest round yet. Work in the order below. If your budget runs low, stop at a green point and write `p35b5\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
+  - A good green point: items 1-3 done, item 4's reds left.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. Every place in `src/` that draws a word in two languages: "· EN" / "· PT", `data-field` with a language, two inputs for `.en` and `.pt`, `lang` loops in an Editor draw. Give file:line, and the node it draws in.
-2. What the self-test's texts walk (`selftest-texts.js`) and `tests/test9o.js` / `tests/test9se.js` read from the word rows.
+1. Every reader of a content word's `{en, pt}`, and of `D.words.ov`, `ovMap`, `setOv` and `ovState`, with file:line. Split them into content and interface.
+2. For each red in item 4: the failing line and what it reads, from a run of the file alone. Batch them, and keep it read-only.
 
 WHAT (acceptance), in this order:
-1. **One box per word**, in the bar's language, through one widget `kWords`, used by every word in the Editor. Count the word rows drawn with "· EN" or "· PT" across every tab: 0, apart from the exceptions you list.
-2. **The other language under a word**, with its 0 › Editor tools row (Shown, the default / Hidden).
-3. **Empty words** show nothing on the phone, the row's ⚠, and the bar's count. No "PT missing" mark left beside that.
-4. **The self-test's texts walk** reads the new boxes.
+1. **Content words are Language · Audience cells**, declared by kind in one place, read through `pv`, and edited by `kWords` at the bar's options. The interface words stay Language only.
+2. **The migration:**
+   - Fun and Expert read exactly what they read at HEAD (`test11p`'s base).
+   - `D.words.ov` and 3.3.9 are gone, with no alias.
+   - The AI-draft mark is on the box.
+3. **Every word is in one list:** the bar's count, the Texts check and the row ⚠ read the same list.
+4. **The reds:** items 1-3 above, each with its cause.
 5. **Docs:**
-   - EDITOR_INDEX v2.3.13;
-   - LANG_MOTION_MAP (the word box);
-   - PROTOTYPE_STRUCTURE (`kWords`);
+   - EDITOR_INDEX v2.3.14;
+   - STATE_MAP (the word cells, the migration);
+   - LANG_MOTION_MAP;
+   - PROTOTYPE_STRUCTURE;
    - README (the new test);
-   - the merge plan's "P3.5b4 done" under item 33;
+   - the merge plan's "P3.5b5 done" under item 33;
    - the plan tracker.
 
-LOOK (captures at the Editor's width, the Editor on its dark skin, and the phone at 390×844; mosaics in the scratch folder):
-- **Before (HEAD on 8644) and after, for each node below on EN and on PT:**
-  - the Story paragraph (`D.poi.story`);
-  - a tour step's Says;
-  - a game's words;
-  - a section's name;
-  - a topic name.
-- The other language Hidden.
-- An emptied PT word, with its ⚠, and the phone on PT showing nothing there.
+LOOK (captures at the Editor's width on its dark skin, and the phone at 390×844; mosaics in the scratch folder):
+- **Before (HEAD on 8643) and after:**
+  - the Story paragraph on Expert · EN, Fun · EN and Fun · PT;
+  - a guide step's Says on Fun;
+  - 3.3.9's place: gone in the after captures.
+- An edit on Fun · PT (real keys): the phone on Fun · PT shows it at once, and Expert · PT keeps its text.
+- An empty Fun word: its ⚠, the bar's count, and the phone on Fun showing nothing there.
+- The Texts check (8.3) with the newly listed words.
+- Name every pixel of the phone that differs, and its cause.
 
 TESTS. Feature tier only (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **New `tests/test11q.js`:**
-  - [box] on EN, the Story paragraph is one box with the EN text, and the PT text is under it, read-only. On PT it is the reverse. Typing on PT (real keys) changes only `.pt`, and the phone on PT shows it at once.
-  - [pairs] across every tab, no word row is drawn with "· EN" or "· PT" (the listed exceptions apart).
-  - [other] the Editor tools row Hidden removes the line under every box; Shown brings it back.
-  - [empty] a PT word emptied (Delete) shows nothing on the phone on PT, a ⚠ on its row, and +1 on the bar's count. EN is untouched.
-  - [widget] every word input in the Editor is drawn by `kWords` (for example, a data attribute only `kWords` writes).
+- **New `tests/test11r.js`:**
+  - [cells] the content words are four-cell tables read through `pv`; the interface words have two cells (Language only);
+  - [edit] on Fun · PT (the bar by real clicks), typing in the Story paragraph's box changes only `pt|fun`. The phone on Fun · PT shows it at once, and Expert · PT is unchanged;
+  - [fill] For everyone copies a new text into the other audience's empty cell only;
+  - [same] every content word on Expert and on Fun, in EN and PT, equals `test11p_base.json`;
+  - [list] the bar's count, the Texts check and the row ⚠ agree on a set of emptied words, one from each newly listed family;
+  - [none] no `D.words.ov`, `setOv`, `ovMap` or `ovState` left in `src/`, no reader that iterates a word's keys, and no `o.en` fallback;
   - MUTATE:
-    - a box that writes both languages;
-    - a kept "· PT" row;
-    - the other-language line ignoring Hidden.
+    - an edit that writes both audiences;
+    - Fun falling back to Expert's cell;
+    - a newly listed family left out of the bar's count.
 - **Rerun alone:**
-  - test9o and test9se (the survey's list);
-  - test11n (the ⚠ and the fill);
-  - test11m (the bar).
-- **The self-tests:** `tests/runtest8.ps1 -tabs app` and the tabs whose words you moved (name them), each bad=0.
+  - test11p, test11q, test11n and test11k;
+  - test11l, if your cells touch its combinations;
+  - test8l (the words' half, per the survey);
+  - test10n (the coverage);
+  - and every file of item 4.
+- **The self-tests:** `tests/runtest8.ps1 -tabs app`, the words tab (the texts walk), and the tabs whose words you moved. Each must be bad=0.
 - **Nothing else.** List the test files you expect the next core run to turn red, with the check and why.
-- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait. CORE runs alongside you, so expect a higher load and wait for it.
+- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
   - A timing check that fails once is rerun alone before it is called red.
 
 OUT OF SCOPE:
-- Words by audience or visit length (b5).
-- What shows, as tags (b6).
-- The guide's tips and Show less (b7).
-- Adding a language.
-- The CORE run's reds (the next round).
+- What shows, as tags (b6), including Expert's own quiz offer's opt-in logic beyond its words.
+- The guide's tips, Show less and the guidance presets (b7).
+- Adding a language or an audience.
 - The scope bar's height.
-- Topics (P4).
+- Topics as a dimension (P4).
 - G38 and G39.
 - Unity.
 
 Stop when:
 - items 1-5 are done;
-- test11q and its mutations pass;
+- test11r and its mutations pass;
 - the reruns are green;
 - the self-tests are bad=0;
-- the captures are named;
+- the captures and the pixel diff are named;
 - the docs are updated.
 
 Final report:
 - STEP 1's plan (short), and the learning summaries;
 - the files changed, by item;
-- every word place moved to `kWords`, and every exception (with why);
+- the content / interface split;
+- what 3.3.9's removal took away, and where each part went;
+- for each red: the cause, and whether you fixed the code or the check;
 - test counts, and the files you expect the core run to turn red;
-- the mosaics' paths;
+- the pixel-diff results and the mosaics' paths;
 - anything open;
 - the time the round took, and how much of it was tests;
 - one commit message.
