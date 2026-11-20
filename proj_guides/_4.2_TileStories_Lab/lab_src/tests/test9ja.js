@@ -31,24 +31,24 @@ const url = labUrl('#probe');
   lap('before 1');
   // ---------- 1. the scheduler's new rules alone (gdPick on a fake clock) ----------
   const pk = (mod, now, id) => R(`D.guidance=JSON.parse(window.__g0);var V={visits:1,visit:{n:1,at:0,lastEnd:null,items:{opening:{shown:1,last:0,end:9000,dismissed:0}},ev:{}},ever:{items:{opening:{shown:1,done:false,by:""}}},used:{}},
-    C={on:true,breathing:15,demo:false,showing:null,remark:null,speaking:false,panel:null,movedAt:null,onWall:true,where:"",marker:{id:"painting",name:"Ribeira Palace",x:200,y:400},gbtn:{name:"the ✦",x:40,y:700},stillSince:0,returning:false,aud:"explorer",tips:"all"};
+    C={on:true,breathing:15,demo:false,showing:null,remark:null,speaking:false,panel:null,movedAt:null,onWall:true,where:"",marker:{id:"painting",name:"Ribeira Palace",x:200,y:400},gbtn:{name:"the ✦",x:40,y:700},stillSince:0,returning:false,aud:"expert",tips:"all"};
     V.visit.lastEnd=9000;var T=D.guidance.items.tapmarker;${mod || ''};var items=gdItems();${id ? `gdWhyNot(items,V,C,${now},"${id}")` : `var r=gdPick(items,V,C,${now});[r.item?r.item.id:null,r.why]`}`);
   await R(base);
   const P = {};
   P.all = await pk('', 30000); P.ess = await pk('C.tips="essentials"', 30000); P.off = await pk('C.tips="off"', 30000);
   P.essOpen = await R('var V={visits:1,visit:{n:1,at:0,items:{},ev:{}},ever:{items:{}},used:{}},C={on:true,breathing:15,onWall:true,where:"",stillSince:0,tips:"essentials"};var r=gdPick(gdItems(),V,C,0);[r.item&&r.item.id,r.why]');
-  P.aud = await pk('T.aud="family"', 30000, 'tapmarker'); P.audOk = await pk('T.aud="family";C.aud="family"', 30000);
+  P.aud = await pk('T.aud="fun"', 30000, 'tapmarker'); P.audOk = await pk('T.aud="fun";C.aud="fun"', 30000);
   P.visit = await pk('T.visitIs="returning"', 30000, 'tapmarker'); P.used = await pk('T.hasUsed="view"', 30000, 'tapmarker'); P.notUsed = await pk('T.notUsed="view";V.used.view=1', 30000, 'tapmarker');
   P.latest = await pk('T.notAfter=25', 30000, 'tapmarker'); P.event = await pk('T.when="event";T.event="menu"', 30000, 'tapmarker'); P.eventOk = await pk('T.when="event";T.event="menu";V.visit.ev.menu=25000', 30000);
   P.never = await pk('T.afterDismiss="never";V.ever.items.tapmarker={shown:1,dismissed:1,done:false}', 300000, 'tapmarker'); P.visitD = await pk('T.afterDismiss="visit";V.visit.items.tapmarker={shown:1,last:0,end:1000,dismissed:1,how:"dismissed"}', 300000, 'tapmarker');
   P.must = await pk('C.marker=null', 30000, 'tapmarker'); P.mustNo = await pk('C.marker=null;T.mustSee=false', 30000);
   ok('pick: Settings › Tips: All shows Tap a marker; Essentials only holds it (the opening, Essential, still shows); Off holds everything', P.all[0] === 'tapmarker' && P.ess[0] === null && /Essentials only/.test(P.ess[1]) && P.essOpen[0] === 'opening' && P.off[0] === null && /turned Tips Off/.test(P.off[1]), [P.all, P.ess, P.off, P.essOpen]);
-  ok('pick: Only if: the audience, a returning visit, has used, has not used, the latest second', /only for Family/.test(P.aud) && P.audOk[0] === 'tapmarker' && /only on a returning visit/.test(P.visit) && /only once Ask about the view opened/.test(P.used) && /only until/.test(P.notUsed) && /not after 25 s/.test(P.latest), [P.aud, P.audOk, P.visit, P.used, P.notUsed, P.latest]);
+  ok('pick: Only if: the audience, a returning visit, has used, has not used, the latest second', /only for Fun/.test(P.aud) && P.audOk[0] === 'tapmarker' && /only on a returning visit/.test(P.visit) && /only once Ask about the view opened/.test(P.used) && /only until/.test(P.notUsed) && /not after 25 s/.test(P.latest), [P.aud, P.audOk, P.visit, P.used, P.notUsed, P.latest]);
   ok('pick: When on an event (the ✦ menu opened 5 s ago: yes; never: it waits)', /waits for the visitor opened the ✦ menu/.test(P.event) && P.eventOk[0] === 'tapmarker', [P.event, P.eventOk]);
   ok('pick: After a dismissal: Never again, Not again this visit', /never again/.test(P.never) && /not again this visit/.test(P.visitD), [P.never, P.visitD]);
   ok('pick: Must be on screen: Yes waits for its marker; No shows without it', /no marker in view/.test(P.must) && P.mustNo[0] === 'tapmarker', [P.must, P.mustNo]);
-  const words = await R('var it=Object.assign({},D.guidance.items.tapmarker,{says:["wall_tip","gd_askview"],saysAud:{family:"gd_how_open"}});D.words.tx.__y={en:"{point} in {year}",pt:"{point} em {year}"};' +
-    '[[0,1,2,3].map(function(n){return gdLine(it,false,{n:n,aud:"explorer"})}),gdLine(it,false,{aud:"family"}),gdLine(Object.assign({},it,{saysBack:"gd_opening_back"}),true,{}),gdLine(Object.assign({},it,{says:"__y"}),false,{point:"Ribeira Palace",year:1500})]');
+  const words = await R('var it=Object.assign({},D.guidance.items.tapmarker,{says:["wall_tip","gd_askview"],saysAud:{fun:"gd_how_open"}});D.words.tx.__y={en:"{point} in {year}",pt:"{point} em {year}"};' +
+    '[[0,1,2,3].map(function(n){return gdLine(it,false,{n:n,aud:"expert"})}),gdLine(it,false,{aud:"fun"}),gdLine(Object.assign({},it,{saysBack:"gd_opening_back"}),true,{}),gdLine(Object.assign({},it,{says:"__y"}),false,{point:"Ribeira Palace",year:1500})]');
   ok('Says: variants in turn, never the same twice in a row; an audience\'s own line; the returning visitor\'s; the {point} and {year} slots', words[0].every((w, i) => i === 0 || w !== words[0][i - 1]) && words[1] === await R('TXT("gd_how_open")') && words[2] === await R('TXT("gd_opening_back")') && words[3] === 'Ribeira Palace in 1500', words);
 
   lap('before 2');
@@ -242,7 +242,7 @@ const url = labUrl('#probe');
   lap('before 14');
   // ---------- 14. drag ≡ to reorder: the tie-break changes ----------
   await R(base + 'D.guidance.items.askview.notBefore=0;var c=gdDupItem("askview");D.words.tx[[].concat(c.says)[0]].en="Ask me anything.";window.__cp=c.id;');
-  const tie = () => R('var V={visits:1,visit:{n:1,at:0,items:{opening:{shown:1,last:0,end:1000}},ev:{}},ever:{items:{opening:{shown:1}}},used:{}},C={on:true,breathing:15,onWall:true,where:"",gbtn:{name:"the ✦",x:40,y:700},marker:null,stillSince:0,tips:"all",aud:"explorer"};V.visit.lastEnd=1000;var r=gdPick(gdItems(),V,C,120000);[r.item&&r.item.id,gdGroupById("wall").items.join(",")]');
+  const tie = () => R('var V={visits:1,visit:{n:1,at:0,items:{opening:{shown:1,last:0,end:1000}},ev:{}},ever:{items:{opening:{shown:1}}},used:{}},C={on:true,breathing:15,onWall:true,where:"",gbtn:{name:"the ✦",x:40,y:700},marker:null,stillSince:0,tips:"all",aud:"expert"};V.visit.lastEnd=1000;var r=gdPick(gdItems(),V,C,120000);[r.item&&r.item.id,gdGroupById("wall").items.join(",")]');
   const tb0 = await tie();
   await editor({ gt4: true, 'gd:app': true, 'gd:g:wall': true });
   const h = p.locator(`[data-gddrag="${await R('window.__cp')}"]`); await h.scrollIntoViewIfNeeded(); const hb = await h.boundingBox(); const ab = await p.locator('[data-gddrag="askview"]').boundingBox();

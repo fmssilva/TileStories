@@ -45,13 +45,13 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
     R.render(scene,cam);st.frames++;raf=requestAnimationFrame(frame)}
   return{
     load:function(){if(st.loading)return st.loading;if(isSelfTest()){st.failed=true;st.err="not loaded in the self-test";return st.loading=Promise.resolve()}var m=az3dModel();st.loading=lib().then(function(){view();return get(m)})
-      .then(function(g){use(g,m.name);st.model=m.id;st.ready=true;az3dPlace();if(ed.querySelector('[data-fo="s7mascot"]'))renderEditor()}).catch(function(e){st.failed=true;st.err=String(e&&e.message||e);console.warn("Azu3D",e);if(ed.querySelector('[data-fo="s7mascot"]'))renderEditor()});return st.loading},
+      .then(function(g){use(g,m.name);st.model=m.id;st.ready=true;az3dPlace();if(ed.querySelector('[data-fo="s7mascot"]'))renderEditorLater()}).catch(function(e){st.failed=true;st.err=String(e&&e.message||e);console.warn("Azu3D",e);if(ed.querySelector('[data-fo="s7mascot"]'))renderEditorLater()});return st.loading},
     /* Import: a GLB from the developer's computer, checked against the contract; it replaces the built-in one when it has clips */
     importFile:function(file){return lib().then(function(){if(!cv)view();return file.arrayBuffer()}).then(parse).then(function(g){var info=check(g);if(g.animations.length){use(g,file.name);st.model=az3dModel().id;st.ready=true;az3dPlace()}st.lastImport={name:file.name,info:info};return info})
       .catch(function(e){st.lastImport={name:file.name,err:String(e&&e.message||e)};return null})},
     /* the Editor picked another model: parse it (once) and draw it; an imported file stays until the next pick */
     sync:function(){var m=az3dModel();if(!st.ready||st.swapping||st.model===m.id)return;st.swapping=true;
-      get(m).then(function(g){use(g,m.name);st.model=m.id;st.swapping=false;if(ed.querySelector('[data-fo="s7mascot"]'))renderEditor()}).catch(function(e){st.swapping=false;st.model=m.id;st.err=String(e&&e.message||e);console.warn("Azu3D",e)})},
+      get(m).then(function(g){use(g,m.name);st.model=m.id;st.swapping=false;if(ed.querySelector('[data-fo="s7mascot"]'))renderEditorLater()}).catch(function(e){st.swapping=false;st.model=m.id;st.err=String(e&&e.message||e);console.warn("Azu3D",e)})},
     canvas:function(){return st.ready?cv:null},start:function(){if(st.ready&&!raf)raf=requestAnimationFrame(frame)},
     /* a continuous mouth (mascot/mouth.js: Azure's facial curves, or the loudness): the morphs ease to these each frame */
     mouthTo:function(o,w,r){st.to={Open:o||0,Wide:w||0,Round:r||0}},
@@ -95,7 +95,7 @@ function az3dReport(r){if(r.err)return esc(r.name+": not a GLB the loader can re
   p.push(i.front?"the front arm is its own mesh":"no front-arm mesh (name one Azu_ArmFront) so the arm cannot be drawn in front of the card");p.push("size "+i.size.map(function(v){return v.toFixed(2)}).join(" × ")+" (1 = one tile; Unity scales it to 0.15 m on the wall)");
   return esc(r.name+": "+p.join(" · ")+".")}
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-az3d]");if(!t)return;e.stopPropagation();if(!G.on){goScreen("card");if(ui.stop==="closed")sheetTo("half");renderPhone(false);startTour();pauseTour()}Azu3D.force(t.dataset.az3d,3000)},true);
-ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.az3dimport||!t.files||!t.files[0])return;e.stopPropagation();Azu3D.importFile(t.files[0]).then(function(){renderEditor()})},true);
+ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.az3dimport||!t.files||!t.files[0])return;e.stopPropagation();Azu3D.importFile(t.files[0]).then(function(){renderEditorLater()})},true);
 /* choosing the source loads the model (once) */
 on("renderEditor.after",function(){if(az3dOn())Azu3D.load()});
 /* the row's demo: the guide's Azu drawn by that source */

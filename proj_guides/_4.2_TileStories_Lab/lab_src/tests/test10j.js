@@ -1,18 +1,19 @@
 // test10j (Playwright + the installed Edge): node tests/test10j.js -> PASS/FAIL per check. Merge round P1b.2: the one profile bar,
 // Settings and Forget on the one profile, and every text at XL (core/profile.js, editor/kit.js's profile bar, phone/settings.js,
 // core/theme.js's text steps).
-// [bar] by real clicks on the scope bar above the Editor: Look Playful, Mode Dark, Audience Expert, Time, Text XL, Motion Reduced,
+// [bar] by real clicks on the scope bar above the Editor: Look Playful, Mode Dark, Audience Fun, Time, Text XL, Motion Reduced,
 //   Language PT: each writes its P.profile field, swaps its one class on the phone through profileChanged and the tokens (the
-//   phone's title face, its sheet's colour, a paragraph's size x1.36, the reduce class), takes no Undo step; Expert leaves the
-//   Visit length tab free (no option disabled, the visitor's own still pressed: call 36 c), and the card hides Expert's hidden block;
-// [same] Settings (real taps on the card's chrome, then Family, Quick, XL...) writes the same P.profile fields the bar shows
+//   phone's title face, its sheet's colour, a paragraph's size x1.36, the reduce class), takes no Undo step; Fun leaves the
+//   Visit length tab free (no option disabled, the visitor's own still pressed: call 36 c), and the card shows the quiz (no audience
+//   hides it: Expert's hidden quiz did not carry, call 33 d; Fun's is Family's, shown);
+// [same] Settings (real taps on the card's chrome, then Fun, Quick, XL...) writes the same P.profile fields the bar shows
 //   pressed; the bar's pick shows pressed in Settings;
 // [forget] Detail Card › Saved answers › Forget (a real click): every P.profile field back to a new visitor's, D unchanged, the
 //   phone back on the defaults' classes;
 // [xl] text XL in Premium and Playful, light: the card at Full scrolled through and the dock in a tour: no text clipped (a box
 //   whose words overflow it, cut by overflow or ellipsis), no two texts overlapping, the hero's start button clear of the Locate
 //   pin (measured on the page, with the numbers in the message).
-// MUTATE=1: the bar writes the Lab's P.vis instead of P.profile, Settings' Family writes nothing, Forget keeps the profile and the
+// MUTATE=1: the bar writes the Lab's P.vis instead of P.profile, Settings' Fun writes nothing, Forget keeps the profile and the
 //   hero's button keeps one line and its old room: [bar], [same], [forget] and [xl] turn red.
 const { chromium, labUrl } = require('./pw');
 const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
@@ -29,7 +30,7 @@ const url = labUrl('#probe');
     await R('setProfile=function(k,v){P.vis[k]=v;emit("profileChanged",k)};var _f=profileForget;profileForget=function(){emit("profileChanged","forget")};' +
       'document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(\'[data-prof^="audience|"]\');if(b)e.stopImmediatePropagation()},true);' +
       'var st=document.createElement("style");st.textContent=".hero .hact.hs-row{padding-right:0!important}.hero .hact.hs-row .gstart{white-space:nowrap!important}";document.head.appendChild(st);""');
-    console.log('MUTATION: the bar writes P.vis, Settings\' Family is lost, Forget keeps the profile, the hero\'s button on one line with no room');
+    console.log('MUTATION: the bar writes P.vis, Settings\' Fun is lost, Forget keeps the profile, the hero\'s button on one line with no room');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});applyTokens();' +
@@ -58,22 +59,22 @@ const url = labUrl('#probe');
   ok('[bar] Language › PT: langNow().lang, the card in Portuguese', (await R('langNow().lang')) === 'pt' && /Paço|Ribeira/.test(await R('ph.querySelector(".hero").textContent')));
   await bar(p, 'lang', 'en');
   const len0 = await R('lengthNow()');
-  await bar(p, 'audience', 'expert');
+  await bar(p, 'audience', 'fun');
   const lg = await barGroup(p, 'length'), lock = JSON.stringify(lg.opts.map(o => 'length|' + o.v + (o.off ? ':off' : '') + (o.on ? ':on' : '')));
   const quiz = await R('var q=ph.querySelector(\'[data-ref="b:b_quiz"]\');q?getComputedStyle(q).display:"absent"');
-  ok('[bar] Audience › Expert: the Visit length tab stays free (no option disabled, the visitor\'s own still pressed, no lock: call 36 c), the quiz block hidden for Expert', lock === JSON.stringify(['quick', 'classic', 'deep'].map(v => 'length|' + v + (v === len0 ? ':on' : ''))) && (quiz === 'none' || quiz === 'absent'), { lock, len0, quiz });
-  await bar(p, 'audience', 'explorer'); await bar(p, 'length', 'quick');
-  ok('[bar] Explorer › Time › Quick: unlocked, P.profile.length quick', (await R('P.profile.length')) === 'quick' && (await R('lengthNow()')) === 'quick');
+  ok('[bar] Audience › Fun: the Visit length tab stays free (no option disabled, the visitor\'s own still pressed, no lock: call 36 c), the quiz block shown (no audience hides it)', lock === JSON.stringify(['quick', 'classic', 'deep'].map(v => 'length|' + v + (v === len0 ? ':on' : ''))) && quiz !== 'none' && quiz !== 'absent', { lock, len0, quiz });
+  await bar(p, 'audience', 'expert'); await bar(p, 'length', 'quick');
+  ok('[bar] Expert › Time › Quick: unlocked, P.profile.length quick', (await R('P.profile.length')) === 'quick' && (await R('lengthNow()')) === 'quick');
   ok('[bar] every pick is the visitor\'s: no Undo step taken (P, never D), the bar above the Editor\'s tabs', (await undoN()) === u0 && (await R('!!document.querySelector(".pbar + .utabs")')), await undoN());
 
   // ---------- [same] ----------
   await R(reset); await W(300);
   await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t10j","set");""');
   await tap('#ph [data-t10j="set"]');
-  await tap('#ph [data-prof="audience|family"]'); await tap('#ph [data-prof="length|deep"]'); await tap('#ph [data-prof="text|l"]'); await tap('#ph [data-prof="mode|dark"]');
+  await tap('#ph [data-prof="audience|fun"]'); await tap('#ph [data-prof="length|deep"]'); await tap('#ph [data-prof="text|l"]'); await tap('#ph [data-prof="mode|dark"]');
   const prof = await R('JSON.stringify(P.profile)'), pressed = JSON.stringify(await barPressed(p));
-  ok('[same] Settings › Family, Deep, L, Dark (real taps): the same P.profile fields, and the bar shows them pressed', /"audience":"family"/.test(prof) && /"length":"deep"/.test(prof) && /"text":"l"/.test(prof) && /"mode":"dark"/.test(prof) &&
-    ['audience|family', 'length|deep', 'text|l', 'mode|dark'].every(x => pressed.indexOf(x) >= 0), { prof, pressed });
+  ok('[same] Settings › Fun, Deep, L, Dark (real taps): the same P.profile fields, and the bar shows them pressed', /"audience":"fun"/.test(prof) && /"length":"deep"/.test(prof) && /"text":"l"/.test(prof) && /"mode":"dark"/.test(prof) &&
+    ['audience|fun', 'length|deep', 'text|l', 'mode|dark'].every(x => pressed.indexOf(x) >= 0), { prof, pressed });
   await bar(p, 'style', 'premium');
   ok('[same] the bar\'s Premium shows pressed in Settings (one field, two controls)', (await R('(ph.querySelector(\'[data-prof="style|premium"]\')||{}).getAttribute&&ph.querySelector(\'[data-prof="style|premium"]\').getAttribute("aria-checked")')) === 'true');
 

@@ -5,7 +5,7 @@
      style     premium | playful                     (the theme's style options)
      mode      light | dark | phone (a follow pick: the phone's own light or dark)
      lang      a wall language's code | phone (a follow pick: the phone's language) | "" (no pick: the wall's Opens in decides)
-     audience  family | explorer | expert            (the age band is derived: Family 7-11, Explorer and Expert 12+)
+     audience  expert | fun                          (the age band is derived: Fun 7-11, Expert 12+; call 38: Expert · Fun)
      length    quick | classic | deep                (the visit length)
      text      phone | s | m | l | xl                (phone = the phone's own size: the Lab previews it as m)
      motion    phone | reduced                       (the phone's Reduce Motion, or still; services/motion.js resolves it with the
@@ -22,23 +22,24 @@
    profile, pure (tests/test10i runs them in Node): base -> style -> mode -> knobs -> text step. The
    phone applies it once per profileChanged (core/theme.js swaps one class per dimension on every marked root).
    Unity: the visitor's profile (PlayerPrefs, guess) and a plain C# ProfileResolver over AudienceSettings / TimeSettings. */
-var PROFILE_AUDIENCES=["family","explorer","expert"],PROFILE_LENGTHS=["quick","classic","deep"],PROFILE_MODES=["phone","light","dark"],
+var PROFILE_AUDIENCES=["expert","fun"],PROFILE_LENGTHS=["quick","classic","deep"],PROFILE_MODES=["phone","light","dark"],
   PROFILE_TEXTS=["phone","s","m","l","xl"],PROFILE_MOTIONS=["phone","reduced"];
 /* the text steps, one multiplier each over every text, precomputed into the sizes (no calc() in USS) */
 var TEXT_STEPS={s:0.9,m:1,l:1.2,xl:1.36};
 /* each audience's content choices: the mascot's liveliness ("" = the guide's own: Guide › the mascot › Liveliness decides), the guidance
    level, the blocks it hides. Never a design value (call 37 a), the style nor the visit length (dimensions of their own, call 36 c) */
 D.app.audiences={
-  family:{mascotLife:"lively",guidancePreset:"family",hidden:{}},
-  explorer:{mascotLife:"",guidancePreset:"first",hidden:{}},
-  expert:{mascotLife:"calm",guidancePreset:"expert",hidden:{"b:b_quiz":1}}};
+  expert:{mascotLife:"",guidancePreset:"first",hidden:{}},
+  fun:{mascotLife:"lively",guidancePreset:"family",hidden:{}}};
+/* each audience's name in the Editor (English, the Editor's language; the phone's own words are aud_<id>, core/words.js) */
+var AUDN={expert:"Expert",fun:"Fun"};
 /* each visit length: about how long (shown to the visitor), the steps a Quick tour leaves out, the deep parts a Deep tour adds */
 D.app.times={quick:{minutes:10,shortTour:true,deepDive:false},classic:{minutes:30,shortTour:false,deepDive:false},deep:{minutes:60,shortTour:false,deepDive:true}};
-/* where Who's exploring is asked: at the app's start (the first pages), on the first card, or never (every visitor an Explorer) */
+/* where Who's exploring is asked: at the app's start (the first pages), on the first card, or never (every visitor on the default audience) */
 D.app.onboarding={askAudience:"card"};
 /* the visitor's defaults that have no other home (App › 1.1 Profiles › The visitor's defaults; the style and the mode are the wall's
    theme picks D.app.theme.style / .mode with the wall's override, the language its Opens in, D.wall.langs.opensIn) */
-D.app.defaultAudience="explorer";D.app.defaultLength="classic";
+D.app.defaultAudience="expert";D.app.defaultLength="classic";
 // The visitor's profile as a new visitor has it (Forget puts it back): each dimension's default option.
 // d: the author's data to read them from (D when omitted; Undo reads the D it replaced)
 function profileDefaults(d){d=d||D;var t=function(k){return d.wall.theme&&d.wall.theme[k]!==undefined?d.wall.theme[k]:d.app.theme[k]},l=d.wall.langs||{},m=t("mode");
@@ -51,7 +52,7 @@ P.profile=profileDefaults();P.profile.asked=true;   /* the Lab's visitor has ans
 // visitor default (App › 1.1). Pure: every input is an argument. wall = the wall's own defaults (wallThemeAt(null): its style and its Default Mode)
 function profileOptions(prof,app,wall,env){var r={},one=function(list,pick,def){return list.indexOf(pick)>=0?pick:list.indexOf(def)>=0?def:list[0]};
   r.audience=one(PROFILE_AUDIENCES,prof.audience,app.defaultAudience);
-  r.ageBand=r.audience==="family"?"7-11":"12+";
+  r.ageBand=r.audience==="fun"?"7-11":"12+";
   r.length=one(PROFILE_LENGTHS,prof.length,app.defaultLength);
   r.style=one(Object.keys(env.looks),prof.style,wall.style);
   /* the mode (ThemeModeRule.Shown): the visitor's, Phone = the phone's own; no pick: the wall's Default Mode (follow = the phone's), then the theme's */

@@ -136,7 +136,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   `--only=test8i,test9b` runs some, `--core` the core set and `--changed` lists a round's files (below, "Levels"); one file at a time (two at once slow each other past
   their timings), and a file that crashed at its start runs once more. Each test drives the page over the local server (`tests/pw.js`'s
   `labUrl`; its `chromium` gives every page and context one navigation limit, `NAV_TIMEOUT_MS` 120 s, set there only: the page
-  reaches "load" in 18-45 s, its voice sets' and music's scripts each redrawing the whole Editor before it) with real taps, drags and keys (Playwright with the installed Edge; `#probe` opens a handle on the page's state:
+  reaches "load" in about 5 s: its late arrivals, the voice sets' and music's scripts among them, fold into one Editor redraw after it, `editor/shell.js`'s renderEditorLater) with real taps, drags and keys (Playwright with the installed Edge; `#probe` opens a handle on the page's state:
   `window.LAB`, the Lab's root, whose `run` runs code in the page's scope, where `D`, `P`, `ui` and `LAB` are) and prints PASS / FAIL per check. Never run the self-test and `run_tests.js`
   together: each slows the other past its limits.
 - **Levels: what a round runs** (the developer, 2026-11-12: "Feature tests per round, each 4 rounds core tests, each 12 rounds full
@@ -685,18 +685,19 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     edits reach only the cell edited, Only this option one cell, "at" another option's cell; [cells] one per combination, the options
     data (an audience added gives an empty cell), scopeEmptyAll every empty cell of the fields set; [expand] plain values into every cell, "*" over a list, a wall field not set left
     absent. `MUTATE=1` (an empty cell falling back to another option's value, the fill copying over values) turns [read] and [write] red.
-    `tests/test11l.js` (about 60 s): merge P3.5b1, expand-all: [same] for all 72 combinations of today's options (style x mode x
-    audience x visit length x language) the phone's signature (the self-test's `modelSig`: card, demo, story, gallery; the root's theme
-    classes; the mascot) equals the one recorded on P3.5b3a's base commit with its audiences' design taken away through its own data
-    (`tests/test11l_base.json`; `RECORD=1` with `LAB_PORT` on a copy of that commit writes it), so Playful's picks as cells and the moved
-    fields show what they showed; [one] one cell written with Only this option (the divider for Playful · Dark, the accent for Premium ·
-    Dark, the mascot for Expert) changes exactly its own combinations, and put back all 72 match again. `MUTATE=1` (a section's start
+    `tests/test11l.js` (about 45 s): merge P3.5b1, expand-all: [same] for all 48 combinations of today's options (style x mode x
+    audience Expert · Fun x visit length x language) the phone's signature (the self-test's `modelSig`: card, demo, story, gallery; the
+    root's theme classes; the mascot) equals the one recorded on P3.5b3b's base commit with its three audiences turned into Expert · Fun
+    through its own data (Expert as its Explorer with Expert's words, Fun as its Family; `tests/test11l_base.json`; `RECORD=1` with
+    `LAB_PORT` on a copy of that commit writes it), so the migration changed nothing else; [one] one cell written with Only this option
+    (the divider for Playful · Dark, the accent for Premium · Dark, the mascot for Expert) changes exactly its own combinations, and put
+    back all 48 match again. `MUTATE=1` (a section's start
     read as the raw field, its move to `pv` skipped) turns [same] red.
     `tests/test11m.js` (about 25 s): merge P3.5b2a-b2b, the scope bar and the one profile, hand test 9 and call 21 by real clicks and
     taps: [bar] the five tabs list only their options, one default each, no All, Text size and Reduce motion apart with the rows "A pick
     in the phone's Settings" and "Filling an empty field", no view-only mark; [follow] the phone follows each tab, Expert not locked;
     [settings] a Settings pick moves the bar, and on Only previews it holds, its edits landing in the bar's cell (Back to the bar);
-    [phone] a follow pick shows as followed ("· Phone"), Family leaves the style and the visit length; [edit] off a default a click on
+    [phone] a follow pick shows as followed ("· Phone"), Fun leaves the style and the visit length; [edit] off a default a click on
     a row lands in that option's cell, one Undo step, Undo puts it back, a 1.1 default moves the bar; [words] Settings' groups in W's order in EN and PT, the bar's option words from the word table, no Appearance / Time /
     System / Follow the phone, the guide's Captions bar; [names] no `"look|`, `"Appearance"`, `appearance_`, `time_` or `profileBar`
     in src/, the knob `style`, the framework's two renamed keys retired. `MUTATE=1` (a Settings pick always held; an edit landing in
@@ -707,21 +708,33 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     "Undo"; [fill] For everyone fills only empty cells, Only this option writes one, a clear (Delete) is never copied; [warn] an
     emptied cell (Top band, Premium · Light) shows the ⚠ (passive, its tooltip the options and the style's value) and "⚠ 1 empty", the
     list names it and opens its row on those options, the phone shows the style's own Fade there, filling it (Glass) clears both; the Guide tab's draw within 10 % of the draw
-    without the ⚠ check; [indep] a new visitor and Family on Premium · Classic, Mode's default Phone, Expert not locked, the audience
+    without the ⚠ check; [indep] a new visitor and Fun on Premium · Classic, Mode's default Phone, Expert not locked, the audience
     changing neither the style nor the visit length, Settings' Style Premium · Playful, 1.1 without the audiences' Style and Visit
     length; [names] no `lengthLocked`, `length_locked`, `style_auto`, Style "auto", length follow pick or view-only line in src/.
-    `MUTATE=1` (the fill overwriting, Family setting the style, the Undo label without its options) turns [fill], [indep] and [undo] red.
+    `MUTATE=1` (the fill overwriting, Fun setting the style, the Undo label without its options) turns [fill], [indep] and [undo] red.
     `tests/test11o.js` (about 25 s): merge P3.5b3a, design only by Style and Mode (calls 33 h and 37), by real clicks and a real key:
     [playful] on Playful · Light, App › 1.2's Accent Garden, Roundness Sharp and Glass Blurred camera each reach the phone at once (its
-    class and token), in that cell alone, no style pick over a cell; [design] Family, Explorer and Expert (the bar) change no class,
+    class and token), in that cell alone, no style pick over a cell; [design] Expert and Fun (the bar) change no class,
     token or ornament of the phone in Premium and Playful, Light and Dark, and 1.1's audience table has no Roundness, Density nor
     Ornaments; [migrate] every moved field (the card's named looks, each section's start) declares Style · Mode with its four cells,
-    each Explorer's value, and a table still keyed by audience is re-keyed on load to Explorer's of its style; [empty] Delete on
+    each the shipped value, and a table still keyed by the three old audiences is re-keyed on load to Explorer's of its style; [empty] Delete on
     Accent (Playful · Dark) leaves the cell empty and the phone on Playful's own Cobalt, the ⚠ reading "Empty for Playful · Dark: uses
     the Playful style's value.", an empty component option shows its style's default, an empty word is "" with the "sees nothing" ⚠;
     [names] no audience roundness, density or ornaments, no style option's picks or reader of one over a cell, no `aud-` class in src/.
     `MUTATE=1` (a style's own option over the cell, Expert's Sharp, an empty design cell showing nothing) turns [playful], [design] and
     [empty] red.
+    `tests/test11p.js` (about 25 s): merge P3.5b3b, the audiences Expert · Fun and one Editor redraw on load (calls 33 d-e, 38, 39 a),
+    by real clicks and taps: [load] from navigation to the load event the Editor is drawn at most twice (counted on `#ed`), the late
+    arrivals fold into one draw after it, and every tab draws (a click on each); [names] the bar's Audience tab, 1.1's audience table
+    and visitor's defaults, Settings' Who's exploring? and onboarding show Expert · Fun / Especialista · Diversão with their lines,
+    Expert the default, Skip on it; [words] every field's words (the story, the guide's steps, the guidance lines) for Fun equal
+    Family's at HEAD and for Expert Expert's, EN and PT, against `tests/test11p_base.json` (recorded on the base commit's copy: Fun's
+    raw text exactly, Expert's as read, the glossary's mark on "corner tower" its one raw difference); [values] Fun = Family's values
+    at the base (Lively, the Family preset, every guidance item), Expert = Explorer's (the quiz shown), the quiz block shown for both on
+    the phone, the simulator's "Fun on a Solemn wall"; [rekey] an older config's explorer / family / expert cells re-key on load
+    (Expert takes Explorer's, Fun Family's, the old Expert's dropped), a table on Expert · Fun left as it is; [none] no family or
+    explorer audience in src/ but the one migration rule, nor in the page's lists. `MUTATE=1` (Fun falling back to Expert's words,
+    Expert's hidden quiz kept, each late arrival redrawing on its own) turns [words], [values] and [load] red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`,
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,
     `barLine` (the hold's line), `barBack` (every dimension back on its default, real clicks on the marked options). The 19 files that click the bar

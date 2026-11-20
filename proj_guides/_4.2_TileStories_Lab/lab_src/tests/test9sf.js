@@ -28,7 +28,7 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 3, REP0 = +proces
   /* the state every check starts from (test9s.js's): a 390 px phone, the device voice muted, the guidance quiet */
   const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.moment)azMomentEnd(false);ph.querySelectorAll(".azbub").forEach(function(x){x.remove()});gdBeatClose();gdStop("test");D.guidance=JSON.parse(window.__g0);
     D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="${o.lang || 'en'}";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="${(o.theme === 'dark') ? 'dark' : 'phone'}";D.app.theme.mode="${o.theme === 'dark' ? 'dark' : 'light'}";
-    D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.captions=true;D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.poi.solemn=false;P.profile.audience="explorer";D.guide.life="lively";
+    D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.captions=true;D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.poi.solemn=false;P.profile.audience="expert";D.guide.life="lively";
     D.guide.gbtn="${o.gbtn || 'both'}";D.guide.mascot=${o.mascot !== false};D.guide.look="ink";D.guide.voice.answers.spoken=false;
     G.gd.demo=false;gdChip(null);G.cam={open:false,answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("settings",false);setOverlay("menu",false);G.askOpen=false;
     D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;`;

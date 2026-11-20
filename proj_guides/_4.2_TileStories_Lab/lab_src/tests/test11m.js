@@ -6,13 +6,13 @@
 //   Text size and Reduce motion apart, under "Preview only", with the rows "A pick in the phone's Settings" and "Filling an empty
 //   field"; no hold line and no view-only mark;
 // [follow] the phone follows each tab: Style › Playful (its class and Fredoka titles), Mode › Dark, Language › PT (the card in
-//   Portuguese), Audience › Expert (the quiz hidden, the visit length its own: nothing locked), Visit length › Quick; the defaults again
+//   Portuguese), Audience › Fun (the quiz shown, no audience hides it; the visit length its own: nothing locked), Visit length › Quick; the defaults again
 //   by real clicks;
-// [settings] a pick in the phone's Settings (a real tap) moves the bar (Family pressed, no line); with "A pick in the phone's Settings"
+// [settings] a pick in the phone's Settings (a real tap) moves the bar (Fun pressed, no line); with "A pick in the phone's Settings"
 //   on Only previews, Settings' Dark darkens the phone and the bar stays on Light, its line says why, an Editor edit then lands in the
 //   bar's cell (Premium · Light), not the phone's; "Back to the bar" puts the phone back;
 // [phone] a follow pick in Settings shows on the bar as followed: Light or dark › Phone ("· Phone", the option it resolves to
-//   pressed), Language › Phone; Audience › Family leaves the style and the visit length as they were (no "· Family's");
+//   pressed), Language › Phone; Audience › Fun leaves the style and the visit length as they were (no "· Fun's");
 // [edit] off a default (Mode › Dark), a click on an Editor row (App › 1.2's accent) lands in the Premium · Dark cell, one Undo step,
 //   no view-only line or mark; Undo puts it back; a 1.1 default row moves the bar;
 // [words] Settings' groups in W's order and the words of call 33 in EN and PT (Settings / Definições, Who's exploring? / Quem explora?,
@@ -38,7 +38,7 @@ const fs = require('fs'), path = require('path');
     console.log('MUTATION: a Settings pick is always held (the bar never moves), and an edit lands in the phone\'s cell instead of the bar\'s');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.phone.lang=null;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
-    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});D.wall.langs.opensIn="phone";D.app.defaultAudience="explorer";D.app.defaultLength="classic";' +
+    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});D.wall.langs.opensIn="phone";D.app.defaultAudience="expert";D.app.defaultLength="classic";' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";ui.scopeHold=null;ui.scopeSettings="move";' +
     'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
@@ -46,14 +46,14 @@ const fs = require('fs'), path = require('path');
   const openSettings = async () => { await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t11m","set");""'); await tap('#ph [data-t11m="set"]') };
 
   // ---------- [bar] ----------
-  const want = { style: ['premium', 'playful'], mode: ['light', 'dark'], lang: ['en', 'pt'], audience: ['family', 'explorer', 'expert'], length: ['quick', 'classic', 'deep'] };
+  const want = { style: ['premium', 'playful'], mode: ['light', 'dark'], lang: ['en', 'pt'], audience: ['expert', 'fun'], length: ['quick', 'classic', 'deep'] };
   const groups = {}; for (const k of Object.keys(want)) groups[k] = await barGroup(p, k);
   const names = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar .ptabs .pgrp > .pl"),function(e){return e.textContent}))');
   ok('[bar] five tabs in the dimensions\' order, named Style, Mode, Language, Audience, Visit length', names === JSON.stringify(['Style', 'Mode', 'Language', 'Audience', 'Visit length']), names);
   ok('[bar] each tab lists only its options (no All, no Auto, no Phone), each with one default marked', Object.keys(want).every(k => JSON.stringify(groups[k].opts.map(o => o.v)) === JSON.stringify(want[k]) && groups[k].opts.filter(o => o.def).length === 1),
     Object.keys(want).map(k => k + ':' + groups[k].opts.map(o => o.v + (o.def ? '*' : '')).join(',')));
   const defs = JSON.stringify(await barDefaults(p));
-  ok('[bar] the defaults marked: Premium, Light, EN (this computer\'s language), Explorer, Classic', defs === JSON.stringify(['style|premium', 'mode|light', 'lang|en', 'audience|explorer', 'length|classic']), defs);
+  ok('[bar] the defaults marked: Premium, Light, EN (this computer\'s language), Expert, Classic', defs === JSON.stringify(['style|premium', 'mode|light', 'lang|en', 'audience|expert', 'length|classic']), defs);
   ok('[bar] no "All" anywhere on the bar', !(await R('/\\bAll\\b/.test(document.getElementById("pbar").textContent)')));
   const apart = await R('var a=document.querySelector("#pbar .papart");JSON.stringify([a&&a.querySelector(".pl").textContent,!!a.querySelector("[data-pgrp=text]"),!!a.querySelector("[data-pgrp=motion]"),!!a.querySelector("[data-pgrp=settings]"),!document.querySelector("#pbar .ptabs [data-pgrp=text]")])');
   ok('[bar] Text size and Reduce motion apart, under "Preview only", with the row "A pick in the phone\'s Settings"', apart === JSON.stringify(['Preview only', true, true, true, true]), apart);
@@ -68,18 +68,18 @@ const fs = require('fs'), path = require('path');
   ok('[follow] Mode › Dark: the phone\'s ts-mode-dark', (await R('P.profile.mode')) === 'dark' && /ts-mode-dark/.test(await cls()));
   await barBack(p); await bar(p, 'lang', 'pt');
   ok('[follow] Language › PT: the card in Portuguese', (await R('langNow().lang')) === 'pt' && /Paço/.test(await R('ph.querySelector(".hero").textContent')));
-  await barBack(p); await bar(p, 'audience', 'expert');
+  await barBack(p); await bar(p, 'audience', 'fun');
   const lg = await barGroup(p, 'length'), quiz = await R('var q=ph.querySelector(\'[data-ref="b:b_quiz"]\');q?getComputedStyle(q).display:"absent"');
-  ok('[follow] Audience › Expert: the visit length its own (Classic, nothing disabled, no lock), Expert\'s quiz hidden', JSON.stringify(lg.opts.map(o => o.v + (o.on ? ':on' : '') + (o.off ? ':off' : ''))) === JSON.stringify(['quick', 'classic:on', 'deep']) && !(await R('!!document.querySelector("#pbar .plock")')) && (quiz === 'none' || quiz === 'absent'), { lg, quiz });
+  ok('[follow] Audience › Fun: the visit length its own (Classic, nothing disabled, no lock), the quiz shown (Family\'s value; Expert\'s hidden quiz did not carry)', JSON.stringify(lg.opts.map(o => o.v + (o.on ? ':on' : '') + (o.off ? ':off' : ''))) === JSON.stringify(['quick', 'classic:on', 'deep']) && !(await R('!!document.querySelector("#pbar .plock")')) && quiz !== 'none' && quiz !== 'absent', { lg, quiz });
   await barBack(p); await bar(p, 'length', 'quick');
   ok('[follow] Visit length › Quick: the phone\'s visit length', (await R('lengthNow()')) === 'quick');
   await barBack(p);
-  ok('[follow] the defaults again (real clicks on the marked options): every tab on its default, no line', JSON.stringify(await barPressed(p)) === JSON.stringify(['style|premium', 'mode|light', 'lang|en', 'audience|explorer', 'length|classic', 'text|phone', 'motion|reduced']) && (await barLine(p)) === '', await barPressed(p));
+  ok('[follow] the defaults again (real clicks on the marked options): every tab on its default, no line', JSON.stringify(await barPressed(p)) === JSON.stringify(['style|premium', 'mode|light', 'lang|en', 'audience|expert', 'length|classic', 'text|phone', 'motion|reduced']) && (await barLine(p)) === '', await barPressed(p));
 
   // ---------- [settings] ----------
-  await openSettings(); await tap('#ph .vset [data-prof="audience|family"]');
+  await openSettings(); await tap('#ph .vset [data-prof="audience|fun"]');
   const pr1 = await barPressed(p), line1 = await barLine(p);
-  ok('[settings] Settings › Family (a real tap) moves the bar: Audience on Family, no line', pr1.indexOf('audience|family') >= 0 && line1 === '', { pr1, line1 });
+  ok('[settings] Settings › Fun (a real tap) moves the bar: Audience on Fun, no line', pr1.indexOf('audience|fun') >= 0 && line1 === '', { pr1, line1 });
   await barBack(p); await R('closeOverlays();renderPhone(true);""');
   await bar(p, 'settings', 'preview'); await openSettings(); await tap('#ph .vset [data-prof="mode|dark"]');
   const held = await barPressed(p), dk = /ts-mode-dark/.test(await cls()), line2 = await barLine(p);
@@ -101,9 +101,9 @@ const fs = require('fs'), path = require('path');
   await tap('#ph .vset [data-vis="lang|pt"]'); await tap('#ph .vset [data-vis="lang|phone"]');
   const lgp = await barGroup(p, 'lang');
   ok('[phone] Settings › Language › Phone: the bar\'s Language follows ("· Phone")', /Phone/.test(lgp.follow) && (await R('P.profile.lang')) === 'phone', lgp);
-  await tap('#ph .vset [data-prof="audience|family"]');
+  await tap('#ph .vset [data-prof="audience|fun"]');
   const sg = await barGroup(p, 'style'), ln = await barGroup(p, 'length');
-  ok('[phone] Settings › Family: Style stays on Premium and Visit length on Classic, no follow tag (the dimensions are independent)', sg.opts.filter(o => o.on)[0].v === 'premium' && !sg.follow && ln.opts.filter(o => o.on)[0].v === 'classic' && !ln.follow, { sg, ln });
+  ok('[phone] Settings › Fun: Style stays on Premium and Visit length on Classic, no follow tag (the dimensions are independent)', sg.opts.filter(o => o.on)[0].v === 'premium' && !sg.follow && ln.opts.filter(o => o.on)[0].v === 'classic' && !ln.follow, { sg, ln });
 
   // ---------- [edit] ----------
   await R(reset); await W(300); await R('ui.op={"n:1.2":true,"ap:look":true};renderEditor();""'); await W(200);

@@ -21,7 +21,7 @@
    Solemn day, and whether the phone is on a Solemn point (Places › Identity › Solemn point: on its card, or its point in the middle);
    a treasure found (hunt.found, world/camera-ask.js) retires the hunt's invitation. The memory keeps the variants seen (A joke: the
    least seen shows) and the pokes at an item's last start (a joke every third poke). The simulator gains the Moments between a tour's
-   steps, a scripted visitor's audience and Solemn points, and a sixth visitor, Family on a Solemn wall. */
+   steps, a scripted visitor's audience and Solemn points, and a sixth visitor, Fun on a Solemn wall. */
 var GD_VISIT_GAP=30*60000;
 function gdVisitMem(n,now){return{n:n,at:now,lastEnd:null,cueEnd:null,cards:0,items:{},starts:[],away:0,ignoredRun:0,breathMul:1,rest:{},fewer:{},heard:false,pokes:0,ev:{},tips:[]}}
 /* round 6: the visitor's own Tips (All / Essentials only / Off) and Tips stay until I tap them (WCAG 2.2.1), kept with the memory */
@@ -290,10 +290,10 @@ var GD_SIM_SCRIPTS=[
   {id:"expert",name:"Expert",says:"an expert: a returning visitor who has used everything (the card, a tour, Ask, Ask about the view, the ✦ menu, How to use the card); it pans across every point, opens the card at 8:00 for 60 s and ignores the tips",
     returning:true,used:["card","tour","ask","view","menu","wk_grab","wk_settings","wk_bar","wk_locate","wk_block"],
     ev:[[0,"at","square"],[60,"pan","torreao"],[140,"pan","river"],[230,"pan","castle"],[330,"pan","arcade"],[420,"pan","painting"],[480,"card",60],[700,"pan","square"],[900,"pan","torreao"],[1080,"pan","painting"]],react:{}},
-  /* round 7: a family on a wall with a Solemn point (Terreiro do Paço, marked Solemn for this visit): it in the middle 5 minutes, then a
+  /* round 7: a Fun visitor on a wall with a Solemn point (Terreiro do Paço, marked Solemn for this visit): it in the middle 5 minutes, then a
      Lively point (the Torreão, with a joke of its own); no Fun while the Solemn point is in the middle */
-  {id:"solemn",name:"Family on a Solemn wall",says:"a family (Who's exploring: Family) on the Ribeira wall, where Terreiro do Paço is marked Solemn for this visit: it holds the phone on it for 5 minutes, then pans to the Torreão (a point with a joke of its own), opens the card at 6:40 for 40 s, and looks round the wall; it ignores the tips",
-    aud:"family",solemn:["square"],ev:[[0,"at","square"],[300,"pan","torreao"],[400,"card",40],[470,"pan","river"],[600,"pan","castle"],[760,"pan","painting"],[900,"pan","torreao"],[1050,"pan","arcade"]],react:{}}];
+  {id:"solemn",name:"Fun on a Solemn wall",says:"a family (Who's exploring: Fun) on the Ribeira wall, where Terreiro do Paço is marked Solemn for this visit: it holds the phone on it for 5 minutes, then pans to the Torreão (a point with a joke of its own), opens the card at 6:40 for 40 s, and looks round the wall; it ignores the tips",
+    aud:"fun",solemn:["square"],ev:[[0,"at","square"],[300,"pan","torreao"],[400,"card",40],[470,"pan","river"],[600,"pan","castle"],[760,"pan","painting"],[900,"pan","torreao"],[1050,"pan","arcade"]],react:{}}];
 function gdSimScript(id){return GD_SIM_SCRIPTS.filter(function(x){return x.id===id})[0]||GD_SIM_SCRIPTS[0]}
 /* a visit simulated with these settings (set: {g, life}, a copy of D.guidance and Mascot > Liveliness; none: the Editor's now) */
 function gdSimulate(id,set){var sc=gdSimScript(id),keepG=D.guidance,keepL=D.guide.life;if(set){D.guidance=set.g;D.guide.life=set.life;G.gd.simSet=true}
@@ -382,7 +382,7 @@ function gdTipsUndo(){if(!G.gd.tipsUndo)return false;P.gdVisitor=JSON.parse(G.gd
    On a first run the pages run from Hello (gdPagesRun: First pages' On pages in order; Who's exploring only when Where to ask = At the
    app's start and not yet answered; the camera only while it is not allowed, and its own request even when its page is Off), the
    scheduler quiet (a gate); the wall ends the run: the Opening message says Straight to the wall's short line, then Tap a marker as The
-   start's. Skip skips the rest of the intro (Who's exploring unanswered is Explorer; the camera's own request still comes). The camera:
+   start's. Skip skips the rest of the intro (Who's exploring unanswered is the default audience; the camera's own request still comes). The camera:
    Allow the camera, then the phone's request (G.gd.camPerm: ask / allowed / denied, the phone's permission); refused, how to allow it with
    Open Settings (the phone's Settings, a stand-in) and Try again: the run never goes on to the wall without the camera. Show me how it
    works: How to use the card's bubble on the wall after the pages (it says the visit's first words). Later launches: no pages, the Opening
@@ -423,9 +423,9 @@ function gdPagesPreview(id,o){if(noDraw)return null;o=o||{};if(G.gd.pages)gdPage
 function gdPagesNext(how){var Pl=G.gd.pages;if(!Pl)return;if(how)Pl.how=true;var n=gdPageNow();
   if(n&&n.it&&!Pl.preview)gdLog("event","the first pages: "+n.it.label+" done"+(how?" (Show me how it works)":""));Pl.i++;Pl.cam=null;
   if(Pl.i>=Pl.run.length){gdPagesEnd("the run ended on the wall",true);return}if(/:direct$/.test(Pl.run[Pl.i]))Pl.cam="prompt";gdPagePaint(true)}
-/* Skip: the rest of the intro (an unanswered Who's exploring is Explorer); the camera's own request still comes when it is not allowed */
+/* Skip: the rest of the intro (an unanswered Who's exploring is the default audience); the camera's own request still comes when it is not allowed */
 function gdPagesSkip(){var Pl=G.gd.pages;if(!Pl)return;var n=gdPageNow();Pl.skipped=true;
-  if(D.app.onboarding.askAudience==="start"&&!P.profile.asked&&Pl.run.slice(Pl.i).some(function(id){return/^pg_aud/.test(id)})){P.profile.asked=true;if(!Pl.preview)gdLog("event","Who's exploring: skipped with the intro (Explorer)")}
+  if(D.app.onboarding.askAudience==="start"&&!P.profile.asked&&Pl.run.slice(Pl.i).some(function(id){return/^pg_aud/.test(id)})){P.profile.asked=true;if(!Pl.preview)gdLog("event","Who's exploring: skipped with the intro ("+AUDN[profileDefaults().audience]+")")}
   if(!Pl.preview)gdLog("event","Skip on "+(n&&n.it?n.it.label:"a page")+": the rest of the intro skipped");
   if(G.gd.camPerm!=="allowed"){var cid=n&&/^pg_camera/.test(n.id)?n.id:"pg_camera:direct";Pl.run=Pl.run.slice(0,Pl.i).concat([cid]);Pl.i=Pl.run.length-1;Pl.cam="prompt";gdPagePaint(true);return}
   gdPagesEnd("Skip: the intro skipped",true)}
@@ -451,7 +451,7 @@ function gdPagesDone(Pl,why){var V=P.gdVisitor,now=gdNow();V.pages={at:now,visit
 function gdPagesHow(){if(!gdWalk("Show me how it works (the first pages)"))return false;var op=gdItems().filter(function(x){return x.id==="opening"})[0],c=G.gd.cur;
   if(op&&c){gdMemStart(P.gdVisitor,op,gdNow(),c.text,null);gdLog("event","the Opening message: said by How to use the card's bubble (Show me how it works)")}return true}
 /* Who's exploring answered on its page (audiences/audiences.js's audience.asked): the next page */
-on("audience.asked",function(a,skip){var n=gdPageNow();if(!n||!n.it||n.it.page!=="aud")return;if(!G.gd.pages.preview)gdLog("event","Who's exploring at the app's start: "+(skip?"Skip (Explorer)":AUDN[a]||a));gdPagesNext()});
+on("audience.asked",function(a,skip){var n=gdPageNow();if(!n||!n.it||n.it.page!=="aud")return;if(!G.gd.pages.preview)gdLog("event","Who's exploring at the app's start: "+(skip?"Skip ("+AUDN[profileDefaults().audience]+")":AUDN[a]||a));gdPagesNext()});
 /* a newer Editor demo takes the phone: the pages close */
 setInterval(function(){var Pl=G.gd.pages;if(Pl&&Pl.seq!==G.demoSeq)gdPagesEnd("a newer demo took the phone",false)},250);
 /* ----- round 9 (_3.8 section 3.4), the visitor's pull: Things to try and Ask Azu's "how do I…?". Things to try opens from the ✦ menu

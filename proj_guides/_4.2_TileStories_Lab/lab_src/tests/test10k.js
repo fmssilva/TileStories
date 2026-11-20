@@ -1,7 +1,7 @@
 // test10k (Playwright + the installed Edge): node tests/test10k.js -> PASS/FAIL per check. Merge round P1b.2: the one Editor kit
 // (editor/kit.js), each widget by real input in the Editor: its row writes its path, its demo shows on the phone, and one Undo step
 // (the top bar's button) reverts it.
-// [seg] App › 1.1 › The visitor's defaults › Mode = Dark (a segment); [select] App › Profiles › Audience › Explorer's The mascot =
+// [seg] App › 1.1 › The visitor's defaults › Mode = Dark (a segment); [select] App › Profiles › Audience › Expert's The mascot =
 // Lively (a select: an audience's content choice; it holds no style, call 36 c, nor a design value, call 37 a); [slider] App › Profiles › Time › Quick's About, dragged (a range: the whole drag one step) and typed (its number field);
 // [swatch] App › Accent = Garden (a swatch row); [onoff] Specific Marker › Lenses: a block's topic On (a keyed On / Off, no checkbox);
 // [field] Detail Card › 6 · See it as is a fold, and a text field (a lens's name) writes as typed; [mark] App › Free colours on
@@ -39,10 +39,10 @@ const url = labUrl('#probe');
 
   // ---------- [select] ----------
   await open('app', { 'ap:prof': true, s8look: true });
-  s0 = await steps(); const sel = '#ed select[data-sel="@D.app.audiences.explorer.mascotLife"]';
+  s0 = await steps(); const sel = '#ed select[data-sel="@D.app.audiences.expert.mascotLife"]';
   await p.locator(sel).scrollIntoViewIfNeeded(); await p.selectOption(sel, 'lively'); await W(500);
-  ok('[select] Profiles › Audience › Explorer\'s The mascot = Lively: D.app.audiences.explorer.mascotLife, the phone\'s Explorer meets a lively mascot (guideLife), one step', (await R('D.app.audiences.explorer.mascotLife')) === 'lively' && (await R('guideLife()')) === 'lively' && (await steps()) === s0 + 1, await steps() - s0);
-  await undo(); ok('[select] ...Undo: the guide\'s own again (empty: Guide › the mascot › Liveliness)', (await R('D.app.audiences.explorer.mascotLife')) === '' && (await R('guideLife()===D.guide.life')));
+  ok('[select] Profiles › Audience › Expert\'s The mascot = Lively: D.app.audiences.expert.mascotLife, the phone\'s Expert meets a lively mascot (guideLife), one step', (await R('D.app.audiences.expert.mascotLife')) === 'lively' && (await R('guideLife()')) === 'lively' && (await steps()) === s0 + 1, await steps() - s0);
+  await undo(); ok('[select] ...Undo: the guide\'s own again (empty: Guide › the mascot › Liveliness)', (await R('D.app.audiences.expert.mascotLife')) === '' && (await R('guideLife()===D.guide.life')));
 
   // ---------- [slider] ----------
   await open('app', { 'ap:prof': true, 'ap:time': true });

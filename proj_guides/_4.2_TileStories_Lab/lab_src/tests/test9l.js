@@ -1,7 +1,7 @@
 // g8 checks (Playwright + the installed Edge): node test9l.js -> PASS/FAIL per check
 // Guidance, round 8 (_3.8 section 8): the first pages (the Page form), Start the app, Who's exploring's Where to ask. The scheduler's gate
 // and the pages' data alone (pure); the run in order by real taps (Start the app on the preview bar, Hello, the language chip, Let's go,
-// Who's exploring with Family setting the Family preset, the camera and the phone's request, the wall with the Opening message's short line,
+// Who's exploring with Fun setting the Family preset, the camera and the phone's request, the wall with the Opening message's short line,
 // then Tap a marker as round 1); each Skip and skipping all; Show me how it works; the camera allowed, refused (never the wall), Try again,
 // Open Settings; 44 px, 4.5:1 and 0 px over the words, light and dark; Where to ask's three values with the first card asking or not; a
 // later launch (no pages, Welcome back) and Remember across visits Off (the pages again); Reduce Motion and Mascot Off; Start the app in
@@ -21,7 +21,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('var __ca=gdCamAnswer;gdCamAnswer=function(ok){if(!ok&&G.gd.pages){G.gd.camPerm="denied";gdPagesNext();return}return __ca(ok)}'); console.log('MUTATION: a refused camera goes on to the wall'); }
   await R('window.__g0=JSON.stringify(D.guidance)');
-  const base = 'if(G.gd.pages)gdPagesEnd("test",false);D.guidance=JSON.parse(window.__g0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="explorer";P.profile.length="";D.app.onboarding.askAudience="card";P.profile.asked=true;D.guide.life="lively";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;G.gd.camPerm="allowed";gdChip(null);';
+  const base = 'if(G.gd.pages)gdPagesEnd("test",false);D.guidance=JSON.parse(window.__g0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="expert";P.profile.length="";D.app.onboarding.askAudience="card";P.profile.asked=true;D.guide.life="lively";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;G.gd.camPerm="allowed";gdChip(null);';
   /* the guidance's other kinds rest (only The start speaks), a first visit on the wall, the clock by hand */
   const fresh = async (extra) => { await R(base + 'gdGroupById("inview").on=false;D.guidance.items.gbhint.on=false;gdGroupById("card").on=false;gdKindById("fun").on=false;if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;' + (extra || '')); await W(100); };
   // round 14: an item's groups are folded: an item opened here shows its groups open too (each by its id, as the author opens them)
@@ -49,7 +49,7 @@ const url = labUrl('#probe');
   ok('The whole run takes under 30 s (Hello, Who\'s exploring, the camera: read at 4 words a second, 1.5 s to act)', pure[17] > 5 && pure[17] < 30 && pure[18] === 'pg_hello,pg_aud,pg_camera', pure.slice(17));
 
   lap('before 2');
-  // ---------- 2. the run in order, by real taps: Start the app, Hello, the chip, Let's go, Family, the camera, the wall ----------
+  // ---------- 2. the run in order, by real taps: Start the app, Hello, the chip, Let's go, Fun, the camera, the wall ----------
   await fresh('D.app.onboarding.askAudience="start";');
   await launch('first');
   const r1 = await R('[!!ph.querySelector(".gdpages"),P.gdVisitor.visits,G.gd.camPerm,P.profile.asked,(ph.querySelector(".gdpages .gdpg-t")||{}).textContent,(ph.querySelector(".gdpages .gdpg-l")||{}).textContent,ph.querySelectorAll(".gdpages .gdpg-dots i").length,[].map.call(ph.querySelectorAll(".gdpages .gdpg-foot button"),function(b){return b.textContent}).join("|")]');
@@ -63,11 +63,11 @@ const url = labUrl('#probe');
   ok('The language chip (a real click on PT): the app\'s language is Portuguese at once (the page, its buttons, the app around it); EN back', pt[0] === 'pt' && pt[1] === 'Sou o seu guia dos azulejos de Lisboa.' && pt[2] === 'Vamos lá' && pt[3] === 'true' && /Iniciar a app/.test(pt[4]) && await R('langNow().lang') === 'en', pt);
   await tap('[data-gdpg="next"]'); const a1 = await at('aud');
   const r2 = await R('[!!ph.querySelector(".gdpages .gdpg-stage .onb.onb-start"),ph.querySelectorAll(".gdpages .onb [data-onb]").length,(ph.querySelector(".gdpages .onb-t")||{}).textContent,ph.querySelectorAll(".onb").length,(ph.querySelector(".gdpages .gdpg-dots i.on")?[].indexOf.call(ph.querySelectorAll(".gdpages .gdpg-dots i"),ph.querySelector(".gdpages .gdpg-dots i.on")):-1)]');
-  ok('Let\'s go (a real click): Who\'s exploring, the first card\'s own screen in the pages (one home: three choices and Skip), step 2 of 3', a1 && r2[0] && r2[1] === 4 && r2[2] === "Who's exploring today?" && r2[3] === 1 && r2[4] === 1, r2);
-  await p.locator('#ph .gdpages .onb [data-onb="family"]').click(); const a2 = await at('camera');
+  ok('Let\'s go (a real click): Who\'s exploring, the first card\'s own screen in the pages (one home: two choices and Skip), step 2 of 3', a1 && r2[0] && r2[1] === 3 && r2[2] === "Who's exploring?" && r2[3] === 1 && r2[4] === 1, r2);
+  await p.locator('#ph .gdpages .onb [data-onb="fun"]').click(); const a2 = await at('camera');
   const r3 = await R('[P.profile.audience,P.profile.asked,gdPresetNow(),D.guidance.breathing,(ph.querySelector(".gdpages .gdpg-t")||{}).textContent,(ph.querySelector(".gdpages .gdpg-l")||{}).textContent,(ph.querySelector(".gdpages .gdpg-pri")||{}).textContent]');
-  ok('Family (a real click) sets the audience, and with it the guidance preset (Family: 12 s between two tips); then the camera: its title, “I need the camera to see the tiles. Nothing is recorded.”, Allow the camera',
-    a2 && r3[0] === 'family' && r3[1] === true && r3[2] === 'family' && r3[3] === 12 && r3[4] === 'Let me see the tiles' && r3[5] === 'I need the camera to see the tiles. Nothing is recorded.' && r3[6] === 'Allow the camera', r3);
+  ok('Fun (a real click) sets the audience, and with it the guidance preset (Family: 12 s between two tips); then the camera: its title, “I need the camera to see the tiles. Nothing is recorded.”, Allow the camera',
+    a2 && r3[0] === 'fun' && r3[1] === true && r3[2] === 'family' && r3[3] === 12 && r3[4] === 'Let me see the tiles' && r3[5] === 'I need the camera to see the tiles. Nothing is recorded.' && r3[6] === 'Allow the camera', r3);
   await tap('[data-gdpg="camera"]'); const a3 = await at('camera:prompt');
   const r4 = await R('[!!ph.querySelector(".gdpages .gdpg-alert"),(ph.querySelector(".gdpages .gdpg-alert p")||{}).textContent,(ph.querySelector(".gdpages .gdpg-standin")||{}).textContent,G.gd.camPerm]');
   ok('Allow the camera (a real click): the phone\'s own request (a stand-in, said so), with the app\'s line', a3 && r4[0] && r4[1] === 'To see the tiles you point at. Nothing is recorded.' && /stand-in/.test(r4[2]) && r4[3] === 'ask', r4);
@@ -91,11 +91,11 @@ const url = labUrl('#probe');
   const sk = await R('[P.profile.asked,P.profile.audience,!ph.querySelector(".gdpages .onb"),!ph.querySelector(\'.gdpages [data-gdpg="skip"]\')]');
   await tap('[data-gdpg="sys:allow"]'); await until('!ph.querySelector(".gdpages:not(.gd-out)")', 1500); await R('gdAdvance(1000)');
   const sk2 = await R(`[${opening},!!(P.gdVisitor.pages&&P.gdVisitor.pages.skipped)]`); await R('ui.view="card";ui.stop="half";renderPhone(false)'); const sk3 = await R('!ph.querySelector(".onb")');
-  ok('Skip on Hello (a real click) skips all the rest: no Who\'s exploring (Explorer, answered), straight to the phone\'s camera request (never the wall without it); Allow: the wall and the Opening message; the first card asks nothing', s1 && sk[0] && sk[1] === 'explorer' && sk[2] && sk[3] && sk2[0] && sk2[1] && sk3, [s1, sk, sk2, sk3]);
+  ok('Skip on Hello (a real click) skips all the rest: no Who\'s exploring (Expert, answered), straight to the phone\'s camera request (never the wall without it); Allow: the wall and the Opening message; the first card asks nothing', s1 && sk[0] && sk[1] === 'expert' && sk[2] && sk[3] && sk2[0] && sk2[1] && sk3, [s1, sk, sk2, sk3]);
   await fresh('D.app.onboarding.askAudience="start";'); await launch('first'); await tap('[data-gdpg="next"]'); await at('aud');
   await p.locator('#ph .gdpages .onb [data-onb="skip"]').click(); const s2 = await at('camera'); const s2b = await R('[P.profile.audience,P.profile.asked]');
   await tap('[data-gdpg="skip"]'); const s3 = await at('camera:prompt');
-  ok('Who\'s exploring\'s own Skip (a real click): Explorer, the next page; Skip on the camera\'s page: straight to the phone\'s request', s2 && s2b[0] === 'explorer' && s2b[1] && s3, [s2, s2b, s3]);
+  ok('Who\'s exploring\'s own Skip (a real click): Expert, the next page; Skip on the camera\'s page: straight to the phone\'s request', s2 && s2b[0] === 'expert' && s2b[1] && s3, [s2, s2b, s3]);
   await R('gdCamAnswer(true)');
   await fresh('D.guidance.remember=false;'); await launch('later'); await at('hello'); await tap('[data-gdpg="skip"]');
   const s4 = await until('!ph.querySelector(".gdpages:not(.gd-out)")', 1500);
@@ -158,9 +158,9 @@ const url = labUrl('#probe');
     await R('ui.view="card";ui.stop="half";renderPhone(false)'); where[w].push(await R('!!window.__askedStart'), await R('!!ph.querySelector(".onb:not(.onb-start)")'), await R('P.profile.audience'), await R('gdPresetNow()'));
     await R('window.__askedStart=0;ui.stop="closed";LAB.rowDemo=true;renderPhone(false)');
   }
-  ok('Where to ask = At the app\'s start (a real click): its demo shows Who\'s exploring in the first pages; a first run asks it there (Expert: the Expert preset) and the first card does not', where.start[0] === 'start' && /\|found\|/.test(where.start[1]) && where.start[2] && where.start[5] && !where.start[6] && where.start[7] === 'expert' && where.start[8] === 'expert', where.start);
+  ok('Where to ask = At the app\'s start (a real click): its demo shows Who\'s exploring in the first pages; a first run asks it there (Expert: First visit, Explorer\'s preset) and the first card does not', where.start[0] === 'start' && /\|found\|/.test(where.start[1]) && where.start[2] && where.start[5] && !where.start[6] && where.start[7] === 'expert' && where.start[8] === 'first', where.start);
   ok('Where to ask = On the first card (today\'s, the default): its demo shows the card\'s screen; a first run does not ask, the first card does', where.card[0] === 'card' && where.card[3] && !where.card[5] && where.card[6], where.card);
-  ok('Where to ask = Never: its demo says so; neither asks (Explorer)', where.never[0] === 'never' && /Never/.test(where.never[4]) && !where.never[5] && !where.never[6] && where.never[7] === 'explorer', where.never);
+  ok('Where to ask = Never: its demo says so; neither asks (Expert)', where.never[0] === 'never' && /Never/.test(where.never[4]) && !where.never[5] && !where.never[6] && where.never[7] === 'expert', where.never);
   await R('LAB.rowDemo=false;D.app.onboarding.askAudience="card";P.profile.asked=true');
 
   lap('before 7');

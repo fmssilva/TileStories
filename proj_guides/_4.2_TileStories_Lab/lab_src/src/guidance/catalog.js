@@ -15,7 +15,7 @@
    Round 7: the kind Fun (a bubble only, never spoken; never on a Solemn point: a fixed gate of the kind, no option breaks it) with
    Moments (the water break and the cookie, form Moment: Azu's prop and bubble, between two steps of a tour; their old timers are gone)
    and Play (A joke: after pokes on Azu, or rarely at a pause late in the visit, the least seen variant; {point}'s joke: one item a point
-   of the wall, its lines the point's own Jokes in Places › Guide script, a point with none says none; Treasure hunt?: Family
+   of the wall, its lines the point's own Jokes in Places › Guide script, a point with none says none; Treasure hunt?: Fun
    only, once a visit, after a card, a tap starts Ask about the view's hunt; Seasonal: one of its lines, the one whose window of dates
    holds today, a Solemn day's line (1 November, 1755) is a remembrance and rests every joke that day). */
 D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,learnIgnore:true,learnDismiss:true,fewer:true,remember:true,
@@ -47,8 +47,8 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
     {id:"fun",name:"Fun",spoken:"bubble",on:true,cap:4,gap:300,solemnOff:true,groups:[
       /* round 12: Fun › On the tour (it took Moments' place: the water break and the cookie moved in). Its own rhythm (the tour's, never
          Fun's visit cap): one beat per 75 s of narration (every, 60-120), at most 3 a tour (perTour; Short 2, Deep 5), the opening and the
-         finale included; who gets it (auds: Family, Explorer, Expert). Liveliness is Azu › Liveliness (Calm: only the items Calm too) */
-      {id:"ontour",name:"On the tour",mode:"all",on:true,weight:1,cap:0,gap:0,tour:true,life:"azu",every:75,perTour:3,perQuick:2,perDeep:5,auds:{family:true,explorer:true,expert:true},items:["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"]},
+         finale included; who gets it (auds: Expert, Fun). Liveliness is Azu › Liveliness (Calm: only the items Calm too) */
+      {id:"ontour",name:"On the tour",mode:"all",on:true,weight:1,cap:0,gap:0,tour:true,life:"azu",every:75,perTour:3,perQuick:2,perDeep:5,auds:{expert:true,fun:true},items:["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"]},
       {id:"play",name:"Play",mode:"all",on:true,weight:1,cap:0,gap:0,items:["joke","ptjoke","hunt","season"]}]}],
   items:{
     /* Opening message: the visit's first words, beside Azu at the ✦; Essential (skips the breathing room and the limits); once a visit */
@@ -164,13 +164,13 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
        inside a span of 1-2 steps: announced at the seam before the span (Let's play / Not now for 4 s; waiting is Let's play), the word
        card pinned beside Azu while the span is told, each slip (the word in the narration) opening a tap window from its start to its end +
        2.5 s; a tap on Azu in a window is a catch (flinch, blush, the pip, never stopping the voice), outside every window a playful
-       "Nope!"; the result at the next seam, with the first missed slip played back. Family and Explorer, Lively only, never with a screen
+       "Nope!"; the result at the next seam, with the first missed slip played back. Expert and Fun, Lively only, never with a screen
        reader (no button path: the game is not offered). The word per language is the author's (Places › Guide script: suggested
        from the tour's own text, Reviewed); a language without a reviewed word has no game. Find it on the wall: Between steps, the wall
        only (a tour of a card whose point is on the wall in view), the card lowered, a seek ring in the middle; the point settled in the
        middle 1.2 s is "That's it!"; a hint after 10 s from the point's direction; I give up (and after 20 s) Azu walks to it ----- */
     dontsay:{id:"dontsay",label:"Don't say it!",on:true,kind:"fun",group:"ontour",form:"beat",beat:"word",says:"tour_word",spoken:"kind",
-      place:"instep",answers:"tapazu",waits:4,needs:"word",scores:true,calm:false,game:true,srPath:false,auds:{family:true,explorer:true,expert:false},
+      place:"instep",answers:"tapazu",waits:4,needs:"word",scores:true,calm:false,game:true,srPath:false,auds:{expert:true,fun:true},
       tapWin:2.5,falseTaps:"nope",slipBack:true,importance:3,shows:"every",tourLen:"every"},
     findwall:{id:"findwall",label:"Find it on the wall",on:true,kind:"fun",group:"ontour",form:"beat",beat:"find",says:"tour_find",spoken:"kind",
       place:"between",answers:"aim",waits:4,needs:"wall",scores:false,calm:true,game:true,giveUp:20,hintAfter:10,
@@ -188,11 +188,11 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
     ptjoke:{id:"ptjoke",label:"{point}'s joke",on:true,kind:"fun",group:"play",perPoint:true,ptJokes:true,joke:true,form:"tip",says:[],spoken:"kind",
       about:"point",mustSee:true,goes:"beside",points:true,focus:"none",tap:"close",when:"settle",stillFor:1.2,screen:"wall",lively:true,
       importance:2,essential:false,shows:"visit",max:1,again:0,doneWhen:"",teaches:"",onScreen:"auto",duringTour:"never",along:"late"},
-    /* Treasure hunt? (an invitation): Family only, once a visit, after the visitor has opened a card; "Find {thing} on the wall" ({thing}:
+    /* Treasure hunt? (an invitation): Fun only, once a visit, after the visitor has opened a card; "Find {thing} on the wall" ({thing}:
        the point Ask about the view's hunt asks for, camHuntPick); its chip or a tap starts that hunt (G.cam.hunt, no copy); done when a
        treasure is found */
     hunt:{id:"hunt",label:"Treasure hunt?",on:true,kind:"fun",group:"play",form:"invitation",says:"gd_hunt",spoken:"kind",button:"hunt",
-      about:"nothing",mustSee:false,goes:"stays",points:false,focus:"none",tap:"hunt",when:"pause",screen:"wall",aud:"family",hasUsed:"card",
+      about:"nothing",mustSee:false,goes:"stays",points:false,focus:"none",tap:"hunt",when:"pause",screen:"wall",aud:"fun",hasUsed:"card",
       importance:3,essential:false,shows:"visit",max:1,again:0,doneWhen:"hunt",teaches:"hunt",onScreen:"auto",duringTour:"never",along:"kind"},
     /* Seasonal (one of these): each line has its window of dates (From, To: MM-DD, a window may run over the new year); the one that holds
        today shows (Test › Today is tries each). A Solemn day's line (1 November: the 1755 earthquake) is a remembrance, never
@@ -420,7 +420,7 @@ var GD_TEACH=[["","Nothing"],["card","Opening a card"],["view","Ask about the vi
   ["navbar","The Navigation Bar"],["locate","The Locate Button"],["ba","Dragging a Before / After"],["strip","Swiping a strip"],["pause","Pausing the guide"]];
 var GD_USED=[["","Any"],["card","a card opened"],["tour","a tour step heard"],["ask","a question asked"],["view","Ask about the view opened"],["menu","the ✦ menu opened"]];
 var GD_ABOUT_OPTS=[["nothing","Nothing"],["marker","The nearest marker"],["middle","The point in the middle (with a tour)"],["gbtn","The ✦"]];
-var GD_AUD=[["","Any"],["family","Family"],["explorer","Explorer"],["expert","Expert"]];
+var GD_AUD=[["","Any"],["expert","Expert"],["fun","Fun"]];
 var GD_VISIT_IS=[["","Any"],["first","A first visit"],["returning","A returning visit"]];
 var GD_SCREEN=[["wall","The wall"],["card","A card"],["any","Any"]];
 function gdNameOf(t,v){return((t.filter(function(x){return x[0]===v})[0])||[0,v])[1]}
@@ -435,7 +435,7 @@ var GD_TIP_DEF={dim:0.4,gesture:false,button:"none",event:"card",pokes:0,idleFor
 var GD_PAGE_DEF={page:"custom",title:"",says:"",buttons:[],langChip:false,azu:"none"};
 function gdIsTip(it){return!!it&&it.form!=="cue"&&it.form!=="walk"&&it.form!=="page"&&it.form!=="try"}
 /* round 12: a beat's own defaults (Fun › On the tour; the fields below, with the round's data at the end of this file) */
-var GD_BEAT_DEF={beat:"breather",place:"between",answers:"chips",waits:8,needs:"",pairs:"",scores:false,calm:false,auds:{family:true,explorer:true,expert:true},tourLen:"every",
+var GD_BEAT_DEF={beat:"breather",place:"between",answers:"chips",waits:8,needs:"",pairs:"",scores:false,calm:false,auds:{expert:true,fun:true},tourLen:"every",
   game:false,srPath:true,talkFor:0,beforeEnd:false,minNarr:0,minSteps:0,qMin:3,qn:3,showMe:true,expert:"optin",props:"fixed",variantOf:"",
   tapWin:2.5,falseTaps:"nope",slipBack:true,giveUp:20,hintAfter:10,
   when:"tour",duringTour:"between",screen:"any",about:"nothing",mustSee:false,goes:"stays",tap:"close",lively:false};
@@ -521,7 +521,7 @@ function gdPagesSecs(list){return Math.round((list||gdPageDefs().filter(function
 /* when a page is in the run, in words */
 function gdPageWhen(it){return it.page==="hello"?"first":it.page==="aud"?"only when App › Profiles › Who's exploring › Where to ask is At the app's start (now: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+")":
   it.page==="camera"?"only while the camera is not yet allowed (the phone's own permission)":it.page==="wall"?"last: the run ends on the wall":"in its place in the order"}
-function gdPageLook(it){if(it.page==="aud")return"The first card's own screen, reused (Family, Explorer, Expert; its Skip = Explorer): it sets the audience, and with it the guidance preset";
+function gdPageLook(it){if(it.page==="aud")return"The first card's own screen, reused (Expert, Fun; its Skip = the default audience): it sets the audience, and with it the guidance preset";
   if(it.page==="wall")return"No screen: the Opening message says this short line on the wall, then Tap a marker comes as The start's";
   var an={next:"the next page",how:"the next page, and How to use the card after the pages",camera:"the phone's own request"},b=(it.buttons||[]).filter(function(x){return x.word}).map(function(x){return"“"+TXT(x.word)+"” ("+(an[x.act]||x.act)+")"}),w=[];
   if(it.azu&&it.azu!=="none")w.push("The mascot "+(it.azu==="form"?"forms from a tile and waves (Reduce Motion: it appears; Mascot Off: no mascot)":"appears (Mascot Off: na mascote)"));if(it.langChip)w.push("the language as a chip (EN / PT: the app's language)");
@@ -577,7 +577,7 @@ function gdTryReadBack(it){var g=gdGroupOf(it);return it.label+" · App › "+(g
    Place in the tour (Opening: after the introduction / Between steps / Finale: before the last step; In a step comes in round 13), The
    visitor answers by (Nothing / Chips / Slider / Tap / Tap or say), Waits (3-12 s: then it carries on by itself; the quiz has no timer),
    Needs (what the point must hold: quiz questions, a year; a named warning when it lacks them), Pairs with (a promise and its payoff are
-   one), Scores, Calm too (allowed when Azu › Liveliness is Calm), Audiences (Family / Explorer / Expert), Tour length (Every length
+   one), Scores, Calm too (allowed when Azu › Liveliness is Calm), Audiences (Expert / Fun), Tour length (Every length
    / Not on Quick / Deep only), a game (its 4 s Not now chip; two Not nows end games for the visit), a button path (a screen reader may
    get it). The quiz's questions and the guesses are per step, in Places › Guide script (D.tour.tourQ, D.tour.tourGuess: words EN / PT,
    Draft with AI, a Reviewed tick per language); unreviewed ones never play. Unity: GuidanceItem's beat fields (GuidanceCatalog); the
@@ -589,7 +589,7 @@ var GD_ANSWERS=[["nothing","Nothing"],["chips","Chips"],["slider","Slider"],["ta
 var GD_ANSWERS_OF={promise:["chips","nothing"],finale:["tap","tapsay"],guess:["slider"],breather:["chips","nothing"],word:["tapazu"],find:["aim"]};
 var GD_NEEDS={"":"nothing of the point's",quiz:"its reviewed quiz questions (Places › Guide script)",year:"a step with a reviewed guess (Places › Guide script)",word:"a reviewed word in each language (Places › Guide script › Don't say it!)",wall:"a wall point to find, on the wall of the card's point (The point, below)"};
 var GD_TOURLEN=[["every","Every time"],["notquick","Not on Quick"],["deep","Deep only"]];
-var GD_AUDS=[["family","Family"],["explorer","Explorer"],["expert","Expert"]];
+var GD_AUDS=[["expert","Expert"],["fun","Fun"]];
 var GD_EXPERT=[["optin","An opt-in question"],["same","As the others"]];
 var GD_BEAT_KIND={promise:"the quiz's promise",finale:"the quiz",guess:"a guess",breather:"a breather",word:"a forbidden-word game",find:"a find on the wall"};
 

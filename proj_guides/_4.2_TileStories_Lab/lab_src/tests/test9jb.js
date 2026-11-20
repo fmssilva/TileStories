@@ -69,7 +69,7 @@ const url = labUrl('#probe');
   rest[1].forEach(x => missing.push(x));
   ok(`Every field of the item form pressed once by a real click (${real}), and every other value of its ${ctl.length} buttons and selects in the page (${rest[0]}): each sets its field`, missing.length === 0 && real >= 30 && ctl.length > 60 && rest[0] > 80, missing);
   // the form's own buttons: a variant, an audience's line, a returning line, a chip's ×, ▸ on a line
-  await R(base + 'D.guidance.items.tapmarker.aud="family";ui.tab="guide";ui.level=1;ui.op=' + JSON.stringify(op) + ';Object.keys(ui.op).forEach(function(k){var m=/^gd:i:(.+)$/.exec(k),it=m&&ui.op[k]&&D.guidance.items[m[1]];if(it)gdFormOf(it).groups.forEach(function(g){if(g)ui.op["gd:f:"+m[1]+":"+g.k]=true})});renderEditor()');
+  await R(base + 'D.guidance.items.tapmarker.aud="fun";ui.tab="guide";ui.level=1;ui.op=' + JSON.stringify(op) + ';Object.keys(ui.op).forEach(function(k){var m=/^gd:i:(.+)$/.exec(k),it=m&&ui.op[k]&&D.guidance.items[m[1]];if(it)gdFormOf(it).groups.forEach(function(g){if(g)ui.op["gd:f:"+m[1]+":"+g.k]=true})});renderEditor()');
   const clickIn = async sel => { const l = p.locator('[data-fo="gd:i:tapmarker"] ' + sel).first(); await l.scrollIntoViewIfNeeded(); await l.click(); await W(120); };
   await clickIn('[data-gdvaradd]'); const fv1 = await R('[].concat(D.guidance.items.tapmarker.says).length');
   { const l = p.locator('[data-fo="gd:i:tapmarker"] [data-gdvardel]').last(); await l.scrollIntoViewIfNeeded(); await l.click(); await W(120); } const fv2 = await R('[].concat(D.guidance.items.tapmarker.says).length');

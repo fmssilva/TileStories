@@ -14,12 +14,12 @@
 //   and its link opens the row with the bar on those options; the phone shows the style's own value there (Fade, call 37 b); filling the
 //   cell (Glass) takes the ⚠ and the count away and the phone shows it; the Guide tab's draw with the ⚠ check is within 10 % of the draw
 //   without it;
-// [indep] a new visitor (and Family, a real tap in Settings) opens on the visitor's defaults: Premium · Classic; Expert is not locked to
+// [indep] a new visitor (and Fun, a real tap in Settings) opens on the visitor's defaults: Premium · Classic; Expert is not locked to
 //   Deep (Quick by a real click); changing the audience changes neither the style nor the visit length; Settings' Style is Premium ·
 //   Playful (no Auto); Mode's visitor default is Phone; 1.1's audience table has no Style nor Visit length rows;
 // [names] no lengthLocked, length_locked, style_auto, Style "auto", length follow pick or view-only line left in src/; no audience holds
 //   a style or a visit length.
-// MUTATE=1: the fill overwrites cells that have a value, an audience (Family) still sets the style, the Undo label leaves the options out:
+// MUTATE=1: the fill overwrites cells that have a value, an audience (Fun) still sets the style, the Undo label leaves the options out:
 //   [fill], [indep] and [undo] turn red.
 const { chromium, labUrl } = require('./pw');
 const { bar, barPressed } = require('./bar');
@@ -35,12 +35,12 @@ const fs = require('fs'), path = require('path');
   const del = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); await l.focus(); await p.keyboard.press('Delete'); await W(300) };
   if (process.env.MUTATE) {
     await R('var _ss=scopeSet;scopeSet=function(pa,v,o){_ss(pa,v,o);if(scopeDims(pa)&&!scopeEmpty(v)&&!(o&&o.fill===false)&&ui.scopeFill!=="one")scopeCells(pa).forEach(function(c){getPath(pa)[c.key]=v})};' +
-      'var _po=profileOptions;profileOptions=function(a,b,c,d){var r=_po(a,b,c,d);if(r.audience==="family")r.style="playful";return r};' +
+      'var _po=profileOptions;profileOptions=function(a,b,c,d){var r=_po(a,b,c,d);if(r.audience==="fun")r.style="playful";return r};' +
       'var _ul=edUndoLabel;edUndoLabel=function(w,t){return _ul(w,t).replace(/ \\([^)]*\\)$/,"")};""');
-    console.log('MUTATION: the fill overwrites cells that have a value; Family sets the style; the Undo label without the options');
+    console.log('MUTATION: the fill overwrites cells that have a value; Fun sets the style; the Undo label without the options');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.phone.lang=null;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
-    'D.wall.theme={};D.wall.langs.opensIn="phone";D.app.defaultAudience="explorer";D.app.defaultLength="classic";' +
+    'D.wall.theme={};D.wall.langs.opensIn="phone";D.app.defaultAudience="expert";D.app.defaultLength="classic";' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";ui.scopeHold=null;ui.scopeSettings="move";ui.scopeFill="everyone";ui.scopeEmptyOpen=false;' +
     'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.level=1;emit("profileChanged","test");""';
   const open = async (tab, path) => { await R('ui.tab="' + tab + '";ui.op={};(edFindRow("' + path + '")||{fos:[]}).fos.forEach(function(id){ui.op[id]=true});renderAll(true);""'); await W(300) };
@@ -136,9 +136,9 @@ const fs = require('fs'), path = require('path');
   const d0 = await R('JSON.stringify([profileDefaults().style,profileDefaults().mode,profileDefaults().length,D.app.theme.mode])');
   ok('[indep] a new visitor opens on the visitor\'s defaults: Premium, Mode Phone (call 36 a), Classic', d0 === JSON.stringify(['premium', 'phone', 'classic', 'follow']), d0);
   await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t11n","set");""');
-  await tap('#ph [data-t11n="set"]'); await tap('#ph .vset [data-prof="audience|family"]');
+  await tap('#ph [data-t11n="set"]'); await tap('#ph .vset [data-prof="audience|fun"]');
   const fam = await R('JSON.stringify(profileDims(P.profile))');
-  ok('[indep] Settings › Family (a real tap): Family opens Premium · Classic, the phone Premium', JSON.parse(fam).audience === 'family' && JSON.parse(fam).style === 'premium' && JSON.parse(fam).length === 'classic' && /ts-style-premium/.test(await cls()), fam);
+  ok('[indep] Settings › Fun (a real tap): Fun opens Premium · Classic, the phone Premium', JSON.parse(fam).audience === 'fun' && JSON.parse(fam).style === 'premium' && JSON.parse(fam).length === 'classic' && /ts-style-premium/.test(await cls()), fam);
   const sty = await R('JSON.stringify([].map.call(ph.querySelectorAll(".vset [data-prof^=\\"style|\\"]"),function(e){return e.dataset.prof.split("|")[1]+":"+e.textContent.trim()}))');
   ok('[indep] Settings\' Style is Premium · Playful, no Auto', sty === JSON.stringify(['premium:Premium', 'playful:Playful']), sty);
   await R('closeOverlays();renderPhone(true);""');
@@ -146,15 +146,15 @@ const fs = require('fs'), path = require('path');
   const lgOff = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar [data-pgrp=length] button"),function(b){return b.disabled}))');
   await bar(p, 'length', 'quick');
   ok('[indep] Expert is not locked to Deep: Visit length › Quick (a real click) holds, none disabled, no lock tag', (await R('lengthNow()')) === 'quick' && lgOff === '[false,false,false]' && !(await R('!!document.querySelector("#pbar .plock")')), lgOff);
-  await bar(p, 'style', 'playful'); await bar(p, 'audience', 'family');
+  await bar(p, 'style', 'playful'); await bar(p, 'audience', 'fun');
   const after = JSON.parse(await R('JSON.stringify(profileDims(P.profile))'));
-  await bar(p, 'audience', 'explorer');
+  await bar(p, 'audience', 'expert');
   const after2 = JSON.parse(await R('JSON.stringify(profileDims(P.profile))'));
-  ok('[indep] changing the audience changes neither the style nor the visit length (Playful · Quick through Expert, Family, Explorer)', after.style === 'playful' && after.length === 'quick' && after2.style === 'playful' && after2.length === 'quick', { after, after2 });
-  await bar(p, 'style', 'premium'); await bar(p, 'audience', 'family');
+  ok('[indep] changing the audience changes neither the style nor the visit length (Playful · Quick through Expert, Fun, Expert)', after.style === 'playful' && after.length === 'quick' && after2.style === 'playful' && after2.length === 'quick', { after, after2 });
+  await bar(p, 'style', 'premium'); await bar(p, 'audience', 'fun');
   const fam2 = JSON.parse(await R('JSON.stringify(profileDims(P.profile))'));
-  ok('[indep] Family on Premium stays Premium (the audience never picks a style)', fam2.style === 'premium' && /ts-style-premium/.test(await cls()), fam2);
-  ok('[indep] no "· Family\'s" follow tag on the bar', !(await R('/Family\'s/.test(document.getElementById("pbar").textContent)')));
+  ok('[indep] Fun on Premium stays Premium (the audience never picks a style)', fam2.style === 'premium' && /ts-style-premium/.test(await cls()), fam2);
+  ok('[indep] no "· Fun\'s" follow tag on the bar', !(await R('/Fun\'s/.test(document.getElementById("pbar").textContent)')));
   await R('ui.tab="app";ui.op={"n:1.1":true,"ap:prof":true,"s8look":true};renderEditor();""'); await W(300);
   const audRows = await R('JSON.stringify([].map.call(ed.querySelectorAll(\'[data-fo="s8look"] .tbl tbody tr td:first-child\'),function(t){return t.textContent}))');
   ok('[indep] 1.1\'s audience table has no Style ("The theme it opens in") nor Visit length row', audRows.indexOf('Age band') >= 0 && !/theme it opens|visit length/i.test(audRows), audRows);

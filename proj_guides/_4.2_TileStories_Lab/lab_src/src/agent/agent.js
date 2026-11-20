@@ -18,9 +18,9 @@ function agProvName(p){return{claude:"Claude · the published Lab",gemini:"Gemin
 function applyProvider(){var p=agProvider();AG.fn=p?agentSample(p):null;sampleFn=AG.fn||(D.agent.provider==="offline"?null:AG.claude)}
 /* the live agent runs when the adapter is the page's model (a test's own stand-in keeps the earlier layers' paths) */
 function agLive(){if(sampleFn&&sampleFn===AG.claude&&AG.fn)sampleFn=AG.fn;return D.guide.ask==="ai"&&!!sampleFn&&sampleFn===AG.fn}
-(window.claude&&window.claude.use?window.claude.use("sample"):Promise.resolve(null)).then(function(s){AG.claude=s;applyProvider();renderEditor()}).catch(function(){});
+(window.claude&&window.claude.use?window.claude.use("sample"):Promise.resolve(null)).then(function(s){AG.claude=s;applyProvider();renderEditorLater()}).catch(function(){});
 /* this computer's keys: keys_local.py writes keys.local.js beside the page (git ignores it; the published Lab has none). The headless checks skip it unless asked (#probe-live) */
-if(labLocal()&&(location.hash.indexOf("#probe")!==0||location.hash.indexOf("live")>0)){var ks=document.createElement("script");ks.src="keys.local.js";ks.onload=function(){applyProvider();renderEditor()};ks.onerror=function(){};document.head.appendChild(ks)}
+if(labLocal()&&(location.hash.indexOf("#probe")!==0||location.hash.indexOf("live")>0)){var ks=document.createElement("script");ks.src="keys.local.js";ks.onload=function(){applyProvider();renderEditorLater()};ks.onerror=function(){};document.head.appendChild(ks)}
 
 /* ----- the adapter: every provider behind the sample capability's own call shape, timed, capped and logged ----- */
 function agentSample(p){return function(prompt,opts){opts=opts||{};var t0=performance.now(),st={provider:p,model:agModel(p),tin:0,tout:0,first:0,ms:0},ctl=new AbortController();
@@ -87,9 +87,12 @@ function agGo(id){if(id==="story"){goScreen("story",{stop:"full"});renderPhone(f
 /* the camera turns to a point: the pan that puts it in the middle (the phone moves in the app; the Lab pans the picture) */
 function agCenter(id){var p=D.wall.wallPois.filter(function(x){return x.id===id})[0];if(!p)return;var g=camGeom();
   if(g.dw>g.W)ui.camX=Math.max(0,Math.min(1,(g.W/2-p.u*g.dw)/(g.W-g.dw)));if(g.dh>g.H)ui.camY=Math.max(0,Math.min(1,(g.H*.45-p.v*g.dh)/(g.H-g.dh)));camPaint();camLayer()}
+/* the visitor as the live answers' prompt names them (call 33 f: the system prompt varies by audience): Expert's as written, Fun's
+   Family's (call 33 d: Fun is today's Family) */
+var AG_AUD_WORDS={expert:"an expert",fun:"a family"};
 function agPrompt(q,where,ctx){var lib=corpus().map(function(c){return'<doc id="'+c.ref+'" title="'+c.title+'">'+c.text+'</doc>'}).join("\n");
   return pipe("agPrompt.text","You are "+mascotName()+", the guide of TileStories, a heritage app for the tiled walls (azulejos) of Lisbon. You are warm, brief and exact.\n"+
-    "Answer in "+aiLanguage()+", in at most 3 short spoken sentences, for a "+ctx.audience+" visitor"+(ctx.lens?", through the lens: "+ctx.lens:"")+".\n"+
+    "Answer in "+aiLanguage()+", in at most 3 short spoken sentences, for "+(AG_AUD_WORDS[ctx.audience]||"a")+" visitor"+(ctx.lens?", through the lens: "+ctx.lens:"")+".\n"+
     (D.agent.ctx?"WHERE THE VISITOR IS (the app's state; you do not see the camera's picture"+(D.agent.photo&&where==="wall"?", except the photo attached":"")+"): "+JSON.stringify(ctx)+"\n":"")+
     "LIBRARY of this point (the Ribeira Palace):\n"+lib+"\n"+
     "RULES:\n- After a fact taken from the LIBRARY, cite it as [src:id]. A fact about a point in view (its name, its year) is the app\'s: cite the point, e.g. [src:poi:belem].\n"+

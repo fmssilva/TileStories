@@ -3,7 +3,7 @@
 // stood in).
 // [expert] the dimensions are independent (call 36 c): every audience, Expert too, takes the visitor's visit length, unlocked, else the
 //   visit length's own visitor default (Classic); a new audience keeps the visit length (setProfile changes one dimension);
-// [band] the age band comes from the audience: Family 7-11, Explorer and Expert 12+; an unknown audience is an Explorer;
+// [band] the age band comes from the audience: Fun 7-11, Expert 12+; an unknown audience is the default, Expert;
 // [look] the style is its own dimension: every audience opens on the style's visitor default (the wall's Premium, or Playful when the
 //   wall picks it), never an audience's own; the visitor's own style wins;
 // [mode] the visitor's mode (Phone = the phone's own, P3.5b2a), with no pick the wall's Default Mode (follow = the phone's), then the theme's;
@@ -12,7 +12,7 @@
 //   own); the text step multiplies the sizes after the style (Playful's 17 px body at XL is 23.1, Premium's 16 at XL 21.8), the colours
 //   come from the mode after the style; Reduce Motion: the visitor's, the phone's, or the wall's Reduced for everyone;
 // [forget] profileForget puts every field back to a new visitor's and leaves D as it was.
-// MUTATE=1: Expert locks Deep again, Family opens Playful again, a style's own option wins over the cell (the old precedence) with the
+// MUTATE=1: Expert locks Deep again, Fun opens Playful, a style's own option wins over the cell (the old precedence) with the
 //   text step before the style, and Forget keeps the audience: [expert], [look], [order] and [forget] turn red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const LAB = path.join(__dirname, '..');
@@ -24,10 +24,10 @@ cx.scopeExpandAll();   /* as core/boot.js does once every module has loaded: the
 const D = cx.D, P = cx.P;
 if (process.env.MUTATE) {
   vm.runInContext(`var _r=profileResolve;profileResolve=function(prof,app,wall,env){var r=_r(prof,app,wall,env);if(r.audience==="expert")r.length="deep";
-    if(r.audience==="family"&&!prof.style)r.style="playful";SCOPE_KNOB_SLOTS.forEach(function(k){var o=themeStyleOwn(r.style,k);if(o)r.picks[k]=o});return r};
+    if(r.audience==="fun"&&!prof.style)r.style="playful";SCOPE_KNOB_SLOTS.forEach(function(k){var o=themeStyleOwn(r.style,k);if(o)r.picks[k]=o});return r};
     var _t=themeResolve;themeResolve=function(mode,picks){var o=_t(mode,{style:"premium",accent:picks&&picks.accent,text:picks&&picks.text});if(picks&&picks.style==="playful"){var l=themeOption("style","playful");l.shared.lengths.forEach(function(t){o[t.name]=t.value})}return o};
     profileForget=function(){var a=P.profile.audience;P.profile=profileDefaults();P.profile.audience=a}`, cx);
-  console.log('MUTATION: Expert locks Deep, Family opens Playful, a style\'s own option over the cell, the text step before the style, Forget keeps the audience');
+  console.log('MUTATION: Expert locks Deep, Fun opens Playful, a style\'s own option over the cell, the text step before the style, Forget keeps the audience');
 }
 const env = (o) => Object.assign({ looks: { premium: {}, playful: {} }, modes: ['light', 'dark'], themeMode: 'light', phoneMode: 'light', phoneReduce: false }, o || {});
 const wall = (o) => Object.assign({ mode: 'light', style: 'premium', accent: 'heritage', roundness: 'soft', density: 'comfortable', glass: 'blur', motion: 'follow' }, o || {});
@@ -37,20 +37,20 @@ const R = (p, w, e) => cx.profileResolve(prof(p), D.app, () => wall(w), env(e));
 // ---------- [expert] ----------
 const ex = ['quick', 'classic', 'deep'].map(t => R({ audience: 'expert', length: t }));
 ok('[expert] Expert takes the visitor\'s visit length (Quick, Classic, Deep), never locked on Deep (call 36 c)', ex.map(r => r.length).join() === 'quick,classic,deep' && ex.every(r => !r.lengthLocked), ex.map(r => r.length));
-ok('[expert] Family and Explorer take the visitor\'s visit length too (Quick on an Explorer, Deep on a Family), unlocked',
-  R({ audience: 'explorer', length: 'quick' }).length === 'quick' && R({ audience: 'family', length: 'deep' }).length === 'deep' && !R({ audience: 'family' }).lengthLocked);
-ok('[expert] ...with no pick, the visit length\'s own visitor default (Classic, App › 1.1) for every audience', ['family', 'explorer', 'expert'].every(a => R({ audience: a, length: '' }).length === 'classic'), ['family', 'explorer', 'expert'].map(a => R({ audience: a, length: '' }).length));
-P.profile = prof({ audience: 'explorer', length: 'deep' }); cx.setProfile('audience', 'expert');
+ok('[expert] Fun takes the visitor\'s visit length too (Quick and Deep on a Fun), unlocked',
+  R({ audience: 'fun', length: 'quick' }).length === 'quick' && R({ audience: 'fun', length: 'deep' }).length === 'deep' && !R({ audience: 'fun' }).lengthLocked);
+ok('[expert] ...with no pick, the visit length\'s own visitor default (Classic, App › 1.1) for every audience', ['expert', 'fun'].every(a => R({ audience: a, length: '' }).length === 'classic'), ['expert', 'fun'].map(a => R({ audience: a, length: '' }).length));
+P.profile = prof({ audience: 'fun', length: 'deep' }); cx.setProfile('audience', 'expert');
 ok('[expert] a new audience keeps the visitor\'s visit length (setProfile changes one dimension) and emits profileChanged once', P.profile.length === 'deep' && R(P.profile).length === 'deep' && events.slice(-1)[0] === 'profileChanged:audience', [P.profile.length, events.slice(-1)]);
 
 // ---------- [band] ----------
-ok('[band] the age band: Family 7-11, Explorer 12+, Expert 12+', R({ audience: 'family' }).ageBand === '7-11' && R({ audience: 'explorer' }).ageBand === '12+' && R({ audience: 'expert' }).ageBand === '12+');
-ok('[band] an unknown audience is an Explorer (12+, Classic)', R({ audience: 'nobody' }).audience === 'explorer' && R({ audience: 'nobody' }).ageBand === '12+');
+ok('[band] the age band: Fun 7-11, Expert 12+', R({ audience: 'fun' }).ageBand === '7-11' && R({ audience: 'expert' }).ageBand === '12+');
+ok('[band] an unknown audience is the default, Expert (12+); no family or explorer audience', R({ audience: 'nobody' }).audience === 'expert' && R({ audience: 'nobody' }).ageBand === '12+' && R({ audience: 'family' }).audience === 'expert' && R({ audience: 'explorer' }).audience === 'expert');
 
 // ---------- [look] ----------
-ok('[look] every audience opens on the style\'s visitor default, the wall\'s Premium (Family is not Playful of its own: call 36 c)', ['family', 'explorer', 'expert'].every(a => R({ audience: a, style: '' }).style === 'premium'), ['family', 'explorer', 'expert'].map(a => R({ audience: a, style: '' }).style));
-ok('[look] ...and Playful for every audience when the wall picks Playful', ['family', 'explorer', 'expert'].every(a => R({ audience: a, style: '' }, { style: 'playful' }).style === 'playful'));
-ok('[look] the visitor\'s own style wins over the wall\'s (Premium on a Family, Playful on an Expert)', R({ audience: 'family', style: 'premium' }).style === 'premium' && R({ audience: 'expert', style: 'playful' }, { style: 'premium' }).style === 'playful');
+ok('[look] every audience opens on the style\'s visitor default, the wall\'s Premium (Fun is not Playful of its own: call 36 c)', ['expert', 'fun'].every(a => R({ audience: a, style: '' }).style === 'premium'), ['expert', 'fun'].map(a => R({ audience: a, style: '' }).style));
+ok('[look] ...and Playful for every audience when the wall picks Playful', ['expert', 'fun'].every(a => R({ audience: a, style: '' }, { style: 'playful' }).style === 'playful'));
+ok('[look] the visitor\'s own style wins over the wall\'s (Premium on a Fun, Playful on an Expert)', R({ audience: 'fun', style: 'premium' }).style === 'premium' && R({ audience: 'expert', style: 'playful' }, { style: 'premium' }).style === 'playful');
 
 // ---------- [mode] ----------
 ok('[mode] the visitor\'s Dark over the wall\'s Light; Phone = the phone\'s own (dark), whatever the wall says; no pick = the wall\'s Default Mode (Dark); follow = the phone\'s (dark)',
@@ -59,8 +59,8 @@ ok('[mode] the visitor\'s Dark over the wall\'s Light; Phone = the phone\'s own 
 // ---------- [order] ----------
 // the knobs resolved on the page's own cells (wallThemeAt: the app's default, each knob the cell of the options), as the phone does
 const RC = (p, e) => cx.profileResolve(prof(p), D.app, cx.wallThemeAt, env(e));
-const pe = RC({ audience: 'expert' }), pf = RC({ audience: 'family' }), py = RC({ style: 'playful' }), pyx = RC({ style: 'playful', audience: 'expert' });
-ok('[order] the knobs: the cell of the visitor\'s style and mode, whatever the audience (Expert and Family on Premium: Soft, Heritage, Blur; no audience Sharp)', ['soft', 'heritage', 'blur'].join() === [pe.picks.roundness, pe.picks.accent, pe.picks.glass].join() && JSON.stringify(pe.picks) === JSON.stringify(pf.picks), [pe.picks, pf.picks]);
+const pe = RC({ audience: 'expert' }), pf = RC({ audience: 'fun' }), py = RC({ style: 'playful' }), pyx = RC({ style: 'playful', audience: 'expert' });
+ok('[order] the knobs: the cell of the visitor\'s style and mode, whatever the audience (Expert and Fun on Premium: Soft, Heritage, Blur; no audience Sharp)', ['soft', 'heritage', 'blur'].join() === [pe.picks.roundness, pe.picks.accent, pe.picks.glass].join() && JSON.stringify(pe.picks) === JSON.stringify(pf.picks), [pe.picks, pf.picks]);
 ok('[order] ...Playful\'s cells hold its own Round, Cobalt, Solid (for an Expert too: the cell, nothing over it)', py.picks.roundness === 'round' && py.picks.accent === 'cobalt' && py.picks.glass === 'solid' && JSON.stringify(py.picks) === JSON.stringify(pyx.picks), [py.picks, pyx.picks]);
 const keepR = JSON.stringify(D.app.theme.roundness); D.app.theme.roundness['style:playful|mode:light'] = 'sharp';
 ok('[order] ...a Playful cell written Sharp shows Sharp on Playful (no style pick over a cell, call 33 h)', RC({ style: 'playful' }).picks.roundness === 'sharp', RC({ style: 'playful' }).picks.roundness);
@@ -83,6 +83,6 @@ ok('[order] the phone\'s classes: ts-style-playful, ts-mode-dark, ts-text-xl, ts
 const dBefore = JSON.stringify(D.app) + JSON.stringify(D.wall);
 P.profile = prof({ audience: 'expert', length: 'quick', style: 'playful', mode: 'dark', text: 'xl', motion: 'reduced', asked: true });
 cx.profileForget();
-ok('[forget] Forget: every P.profile field back to a new visitor\'s (Explorer, the audience\'s time, auto, phone, phone, phone, not asked)', JSON.stringify(P.profile) === JSON.stringify(cx.profileDefaults()), P.profile);
+ok('[forget] Forget: every P.profile field back to a new visitor\'s (Expert, the audience\'s time, auto, phone, phone, phone, not asked)', JSON.stringify(P.profile) === JSON.stringify(cx.profileDefaults()), P.profile);
 ok('[forget] ...and nothing in D changed', JSON.stringify(D.app) + JSON.stringify(D.wall) === dBefore);
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);

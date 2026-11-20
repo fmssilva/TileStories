@@ -22,7 +22,7 @@ function voiceLines(o){o=o||{};var out=[],seen={},keep={aud:P.profile.audience,t
       tours:function(fn){R.points.forEach(function(p){var nm=vsName(p.id),T=[];
         var w=p.id==="painting"?(atTour("painting").written||(!atIsGen(D.tour.guideSteps)?D.tour.guideSteps:null)):atTour(p.id).written;if(w)T.push({point:p,name:nm,steps:w,label:"The written tour of "+nm,aud:true});
         T.push({point:p,name:nm,steps:atSteps(p.id),label:"The tour of "+nm+" (from its card)",aud:false});
-        T.forEach(function(t){(t.aud?PROFILE_AUDIENCES:[P.profile.audience]).forEach(function(a){P.profile.audience=a;ovMap();t.an=t.aud&&a!=="explorer"?" · "+AUDN[a]:"";fn(t)});P.profile.audience=keep.aud;ovMap()})})}};
+        T.forEach(function(t){(t.aud?PROFILE_AUDIENCES:[P.profile.audience]).forEach(function(a){P.profile.audience=a;ovMap();t.an=t.aud&&a!==OV_BASE?" · "+AUDN[a]:"";fn(t)});P.profile.audience=keep.aud;ovMap()})})}};
     emit("voice.lines",R)})})}
   finally{P.profile.audience=keep.aud;G.tm=keep.tm;ovMap()}
   return out}

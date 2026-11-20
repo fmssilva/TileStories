@@ -6,7 +6,9 @@ D.wall.terms=[{id:"t1",words:"Torreão, corner tower, torre de canto",def:T("The
  {id:"t2",words:"Pombaline, Pombalino, Pombal",def:T("The rebuilding of Lisbon after 1755, under the Marquis of Pombal.","A reconstrução de Lisboa depois de 1755, com o Marquês de Pombal."),page:[]},
  {id:"t3",words:"chapel, church, capela, igreja",def:T("",""),page:[]}];
 ui.sel.term=null;ui.termOpen="t1";ui.txf="all";ui.txq="";
-(function(){var r4=byId(D.poi.story,"r4");if(r4){r4.c.text.en=r4.c.text.en.replace("the Torreão.","the [[Torreão]].");r4.c.text.pt=r4.c.text.pt.replace(", o Torreão.",", o [[Torreão]].")}})();
+/* the story's second paragraph marks the term (Expert's words, the texts themselves: "its corner tower"; Fun's own words mark the Torreão,
+   audiences/audiences.js) */
+(function(){var r4=byId(D.poi.story,"r4");if(r4){r4.c.text.en=r4.c.text.en.replace("its corner tower.","its [[corner tower]].");r4.c.text.pt=r4.c.text.pt.replace("o seu torreão.","o seu [[torreão]].")}})();
 function termWords(t){return t.words.split(",").map(function(w){return w.trim()}).filter(Boolean)}
 function termFor(word){var w=String(word).trim().toLowerCase();for(var i=0;i<D.wall.terms.length;i++)if(termWords(D.wall.terms[i]).some(function(x){return x.toLowerCase()===w}))return D.wall.terms[i];return null}
 var TERM_RE=/\[\[([^\[\]]+?)\]\]/g;

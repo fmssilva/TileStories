@@ -5,7 +5,7 @@ Object.assign(D.guide,{heroButton:true,block:true,music:false,captions:true,high
    and its speed are the voice service's (services/voice.js) */
 function guideSetting(k){return D.app.settings.guide[k]!==false&&P.guide[k]!=null?P.guide[k]:D.guide[k]}
 D.tour.guideSteps=[
- {id:"g0",view:"card",ref:"hero",act:"teaser",text:T("Welcome to the Ribeira Palace. For two and a half centuries the kings of Portugal lived here, right on the river. Let me show you what was here.","Bem-vindo ao Paço da Ribeira. Durante dois séculos e meio, os reis de Portugal viveram aqui, mesmo à beira do rio. Deixe-me mostrar-lhe o que aqui existia.")},
+ {id:"g0",view:"card",ref:"hero",act:"teaser",text:T("The Ribeira Palace: the royal residence for about two and a half centuries, until the earthquake of 1755. Let us go through what is known of it.","O Paço da Ribeira: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755. Vejamos o que se sabe dele.")},
  {id:"g1",view:"card",ref:"b:b_facts",act:"show",text:T("It was the royal home for about two hundred and fifty years, until it was lost on the first of November, 1755.","Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755.")},
  {id:"g2",view:"card",ref:"b:b_fun",act:"try",wait:"flip",text:T("Here is something surprising. Tap the card to flip it.","Aqui está algo surpreendente. Toque no cartão para o virar.")},
  {id:"g3",view:"story",ref:"r:r1",act:"open",text:T("Now the story. Two hundred and fifty years by the river.","Agora a história. Duzentos e cinquenta anos à beira-rio.")},
@@ -35,7 +35,7 @@ function stepText(st){if(st.text)return L(st.text);var r=byId(D.poi.story,st.ref
 D.guide.musicVol=15;D.guide.musicDuck=30;D.guide.musicTrack="exploration";
 var MUSIC_FULL=1/3;
 window.MUSICTRACKS=window.MUSICTRACKS||[];
-scriptFirst(["music/tracks.js","../music/tracks.js"],renderEditor);
+scriptFirst(["music/tracks.js","../music/tracks.js"],renderEditorLater);
 function musicTracks(){var seen={};return(window.MUSICTRACKS||[]).filter(function(t){if(!t||!t.id||seen[t.id])return false;seen[t.id]=1;return true})}
 /* a track whose licence asks for it (CC BY-SA) carries its credit line {en, pt}: shown under its choice and in Settings' Music credits */
 function musicCredit(id){var t=musicTrackById(id);return t&&t.credit?L(t.credit):""}

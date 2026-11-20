@@ -1,16 +1,17 @@
 // test11l (about 60 s): node tests/test11l.js -> PASS/FAIL per check. Merge round P3.5b1: expand-all, the scope's no-visible-change
 // proof (core/scope.js, call 33). Every declared field is in its cells (core/boot.js's scopeExpandAll), every reader asks pv.
-// [same] for EVERY combination of today's options (style Premium / Playful x mode light / dark x audience Family / Explorer / Expert x
-//   visit length Quick / Classic / Deep x language EN / PT: 72; the dimensions are independent, call 36 c), the phone's signature is the
-//   one the base commit's page had (tests/test11l_base.json): the four screens of the self-test's modelSig (the card with its bar, the
-//   demo, the story, the gallery), the root's theme classes (the knobs' picks) and the mascot's style and model;
+// [same] for EVERY combination of today's options (style Premium / Playful x mode light / dark x audience Expert / Fun x visit length
+//   Quick / Classic / Deep x language EN / PT: 48; the dimensions are independent, call 36 c), the phone's signature is the one the base
+//   commit's page had (tests/test11l_base.json): the four screens of the self-test's modelSig (the card with its bar, the demo, the
+//   story, the gallery), the root's theme classes (the knobs' picks) and the mascot's style and model;
 // [one] one changed cell changes only its own combinations: the divider between blocks for Playful · Dark (a design field, Style ·
 //   Mode, call 37 a), the accent for Premium · Dark, the mascot for Expert (each written with Only this option): exactly the
-//   combinations of that cell differ, every other is as before; put back, all 72 match again.
-// RECORD=1 (with LAB_PORT on the base commit's copy) writes tests/test11l_base.json instead of checking. The base is P3.5b3a's base
-//   commit, recorded with its audiences' design taken away through its own data (no audience roundness, density or ornaments: call
-//   37 a's end state, Family and Expert as Explorer's design), so the check proves that nothing else changed: Playful's picks as cells
-//   show what the picks showed, and the moved fields keep Explorer's value.
+//   combinations of that cell differ, every other is as before; put back, all 48 match again.
+// RECORD=1 (with LAB_PORT on the base commit's copy) writes tests/test11l_base.json instead of checking. The base is P3.5b3b's base
+//   commit (333db2c), recorded with its three audiences turned into Expert · Fun through its own data (call 33 d): Expert signs as its
+//   Explorer with Expert's words where Expert had its own (the base texts become them, the glossary marking "corner tower" as
+//   card/terms.js now does), Fun as its Family (its own words, and Explorer's where the base changed under it). So the check proves that
+//   the migration changed nothing else: Fun is Family entirely, Expert Explorer's values with Expert's words.
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');
@@ -32,29 +33,33 @@ const BASE = path.join(__dirname, 'test11l_base.json');
   // was Card settings / Definições do cartão; the visitor's Settings sheet itself is left out, renamed and reordered in P3.5b2a and
   // pinned by test11m: the base is recorded again without it, on P3.5b2a's base commit, whose phone is b1's); the profile's fields as the page names them (style / length, or the
   // base commit's look / time when recording), the mascot's style through pv where the page has it
-  await R(`window.__t11l=function(c){var pf=P.profile;if("style" in pf){pf.style=c[0];pf.length=c[3]}else{pf.look=c[0];pf.time=c[3]}pf.mode=c[1];pf.audience=c[2];pf.lang=c[4];
+  await R(`window.__t11l=function(c){var pf=P.profile;if("style" in pf){pf.style=c[0];pf.length=c[3]}else{pf.look=c[0];pf.time=c[3]}pf.mode=c[1];pf.audience=(window.__t11lAud||{})[c[2]]||c[2];pf.lang=c[4];
       emit("profileChanged","test");var _sp=settingsPanel;settingsPanel=function(){return""};var az=typeof pv==="function"?[pv("D.guide.azuStyle"),pv("D.guide.azuModel")]:[D.guide.azuStyle,D.guide.azuModel];
       var s=(modelSig()+"|"+themeClasses()+"|"+az.join(",")).replace(/ data-prof="[^"]*"/g,"").replace(/ [(]the look's[)]/g,"").replace(/ts-style-/g,"ts-look-").replace(/="Settings"/g,'="Card settings"').replace(/="Definições"/g,'="Definições do cartão"'),h=5381;settingsPanel=_sp;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)+"."+s.length};
     if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;
     P.profile.text="phone";P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;pointOpen("painting");goScreen("card",{stop:"half",reset:true});renderAll(false);""`);
+  if (process.env.RECORD) {
+    /* the base commit's three audiences as Expert · Fun, through its own data (call 33 d): each new audience signs as its old one, and
+       Expert's own words become the texts (Fun keeping what Family read where the text changes under it) */
+    await R(`if(PROFILE_AUDIENCES.indexOf("explorer")>=0){window.__t11lAud={expert:"explorer",fun:"family"};
+      ovFields().forEach(function(f){var e=ovEntry(f.id,"expert");if(!e)return;if(!ovEntry(f.id,"family"))setOv(f.id,"family",{en:f.get.en,pt:f.get.pt});
+        f.get.en=e.text.en.replace("its corner tower.","its [[corner tower]].");f.get.pt=e.text.pt.replace("o seu torreão.","o seu [[torreão]].");delete D.words.ov[f.id].expert});ovMap()}""`);
+  }
   const combos = [];
-  for (const s of ['premium', 'playful']) for (const m of ['light', 'dark']) for (const a of ['family', 'explorer', 'expert']) for (const n of ['quick', 'classic', 'deep']) for (const l of ['en', 'pt']) combos.push([s, m, a, n, l]);
+  for (const s of ['premium', 'playful']) for (const m of ['light', 'dark']) for (const a of ['expert', 'fun']) for (const n of ['quick', 'classic', 'deep']) for (const l of ['en', 'pt']) combos.push([s, m, a, n, l]);
   const sigs = () => J('JSON.stringify(' + JSON.stringify(combos) + '.map(function(c){return window.__t11l(c)}))').then(a => { const o = {}; combos.forEach((c, i) => o[c.join('|')] = a[i]); return o });
   /* settled: the page's late parts (the 3D mascot's model, the fonts) loaded, two runs alike */
   let now = await sigs();
   for (let i = 0; i < 6; i++) { await p.waitForTimeout(2000); const again = await sigs(); if (JSON.stringify(again) === JSON.stringify(now)) break; now = again }
   if (process.env.RECORD) {
-    /* a base that still has the audiences' design (P3.5b3a's base commit): taken away through its own data, then signed again */
-    await R('Object.keys(D.app.audiences).forEach(function(a){var A=D.app.audiences[a];if("ornaments" in A){A.roundness="";A.density="";A.ornaments="base"}});emit("profileChanged","test");""');
-    now = await sigs();
-    fs.writeFileSync(BASE, JSON.stringify({ recorded: 'P3.5b3a\'s base commit (eb3f4ff), its audiences\' design taken away through its data', combos: combos.length, sigs: now }, null, 1));
+    fs.writeFileSync(BASE, JSON.stringify({ recorded: 'P3.5b3b\'s base commit (333db2c), its three audiences as Expert · Fun through its data (call 33 d)', combos: combos.length, sigs: now }, null, 1));
     console.log('RECORDED ' + combos.length + ' combinations into tests/test11l_base.json'); await b.close(); process.exit(0);
   }
   const base = JSON.parse(fs.readFileSync(BASE, 'utf8')).sigs;
   const diff = (a, b) => Object.keys(b).filter(k => a[k] !== b[k]);
   // ---------- [same] ----------
   const d0 = diff(now, base);
-  ok('[same] every one of the ' + combos.length + ' combinations of today\'s options signs exactly as the base (card, demo, story, gallery, the theme classes, the mascot)', combos.length === 72 && Object.keys(base).length === 72 && d0.length === 0, d0.slice(0, 6));
+  ok('[same] every one of the ' + combos.length + ' combinations of today\'s options signs exactly as the base (card, demo, story, gallery, the theme classes, the mascot)', combos.length === 48 && Object.keys(base).length === 48 && d0.length === 0, d0.slice(0, 6));
   ok('[same] the combinations differ from each other (the signature sees the options: ' + new Set(Object.values(now)).size + ' distinct)', new Set(Object.values(now)).size >= 8);
   // ---------- [one] ----------
   const one = async (label, path, at, v, match) => {

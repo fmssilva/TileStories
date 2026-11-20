@@ -1,27 +1,28 @@
-# Plan tracker: Lab round P3.5b3a (design varies only by Style and Mode; the core run's reds)
+# Plan tracker: Lab round P3.5b3b (the audiences become Expert · Fun; one Editor redraw while the page loads)
 
-GATE: Lab. Brief: `__AI_worker.md` "And now". Model: calls 33, 35, 36, 37 (`_4.2_Lab_Merge_Plan.md` §5). Close on the feature tier.
+GATE: Lab. Brief: `__AI_worker.md` "And now". Model: calls 33 d-e, 37, 38, 39 (`_4.2_Lab_Merge_Plan.md` §5). Close on the feature tier.
+Scratch: `scratchpad/p35b3b/` (HEAD's copy `h/`, served on 8643).
 
 ## Plan (by the brief's items)
-1. [x] **Playful's picks become cells** (`core/theme.js`, `core/profile.js`, `editor/app-tab.js`): the style option's `picks` go; each
-   style option declares `own` (its own value of every knob: Premium the theme's, Playful Cobalt / Round / Solid). `D.app.theme`'s knob
-   slots are born as cells per style (`scopeFull`, the style's own). `profileResolve`: the knob = the cell (no `lp[k]||A[k]||W[k]`);
-   `profileEnv` without picks; `themeResolve` without `look.picks`; 1.2's "the look picks ...: applies with Premium" notes go.
-2. [x] **The audience's design goes**: `D.app.audiences` loses roundness, density, ornaments; 1.1's three rows and BEHAVIOUR's
-   regexp; `audiences.js` `dataset.orn` and the `aud-<a>` class; `audiences.css` sticker / off rules (lint ratchet entry gone). `SCOPE_FIELDS`:
-   the card's named looks become kind `design` (Style · Mode). Migration: `scopeExpandAll` re-keys a table keyed by other dimensions
-   (`scopeRekey`: each new cell takes the old cell of the same options, the visitor default (Explorer) for a dimension the field lost).
-3. [x] **Empty design cell = the style's own value** (`core/scope.js`, one place): a declaration carries the style's own value (knobs:
-   the style option's `own`; a component option: its `def` by style; the card's looks: their shipped value, `SCOPE_SHIPPED`); `pv` returns
-   it for an empty design cell, "" for words; `scopeCell` is the raw cell (the Editor's controls and the ⚠); the ⚠'s tooltip by kind.
-4. [x] **The core run's reds**: test10g [resolve], test10i, test10j [bar] (+ its theme reset), test10k [seg] (+ [select], [mark], stale
-   since b2b, never reached), test10x, test8l rewritten to the end state; test9n (the check: the ring waits for the redrawn Editor's
-   frame), test9r (the check: the bar is 68 px taller since b2b); `tests/pw.js` one navigation limit; the load event's cause named.
-5. [x] **Docs**: EDITOR_INDEX v2.3.11, STATE_MAP, THEME_MAP, PROTOTYPE_STRUCTURE, README (test11o, test11l, pw.js), merge plan
-   "P3.5b3a done", this file.
-
-## Tests (feature tier)
-- [x] new `tests/test11o.js` [playful] [design] [migrate] [empty] [names]: 16 / 16; MUTATE 6 red ([playful], [design], [empty])
-- [x] reruns alone, all green: test10g 43, 10i 20, 10j 21, 10k 16, 10x 40, 8l 31, 9n 37, 9r 28, 9da 67, 9se 12, 11n 31, 11k 45, 11l 7 (re-recorded, 72 combinations); MUTATE 11n 6 red, 11l 2 red, 10i 7 red, 11k 9 red
-- [x] `tests/runtest8.ps1 -tabs app`: ok=65 behaviour=161 bad=0 (the self-test's words map refreshed before each signature: `audiences.js` modelSig.before)
-- [x] LOOK: before (HEAD on 8643) / after captures, pixel diff named; Editor 1.1, 1.2 Accent on Playful · Dark, an emptied cell's ⚠
+0. [x] HEAD measured before any change (`p35b3b/lt.js`, 3 runs on 8643): load 17.0 / 25.4 / 22.2 s, 5 Editor redraws to load.
+1. [x] **Expert · Fun** (`core/profile.js`): `PROFILE_AUDIENCES=["expert","fun"]`, `D.app.audiences` {expert: Explorer's values
+   (mascot "", preset first, nothing hidden), fun: Family's (lively, family, hidden {})}, `defaultAudience="expert"`, age band Fun 7-11;
+   the one English name map `AUDN` moves beside `PROFILE_AUDIENCES` (app-tab's `APP_AUD_NAME`, scheduler's `AN` read it / `GD_AUD`).
+   Words: `aud_expert`/`aud_fun` (+ lines; PROPOSED for CardStrings), Skip = Expert. Every src reader (audit list): audiences.js, app-tab.js,
+   kit.js, settings.js, guidance (catalog `auds`, `GD_AUD(S)`, hunt `aud:"fun"`, service's "Fun on a Solemn wall", scheduler defaults,
+   present, editor's rows), scenes.js, voice-test, voice-coverage, size.js, help texts.
+2. [x] **The migration**: words: the base texts (content.js r2, r4; tour.js g0) become Expert's; Fun's own words = Family's (r2, g0, the
+   r9 AI draft) + Explorer's r4 (the base changed under it; stale against the new base); `OV_BASE="expert"`. Cells: `core/scope.js`
+   `SCOPE_RENAMED={audience:{explorer:"expert",family:"fun"}}` read only by `scopeRekey` (a table naming a renamed option is an older config:
+   each old cell to its new option, the old Expert's dropped), from `scopeExpandAll`.
+3. [x] **One redraw on load**: `editor/shell.js` `renderEditorLater()` (before the load event: held, one draw after it; after: one draw
+   after the task, asks folded); callers: voice.js (voice sets x2, voiceschanged), tour.js (music), agent.js (Claude, keys), kit.js (Mode),
+   guidance/editor.js (the simulator's foldout), azu3d.js (models, import). Kept apart, with why: settings.js Forget's 900 ms (a
+   feedback), shell.js Find (typing pause, caret), shell.js:70 (its check runs after the toggle's listeners), the AI drafts' answers
+   (a request the developer waits for, never at load).
+   Measure after (3 runs, mains, CPU < 40 %).
+4. [x] **Tests**: HEAD word dump -> `tests/test11p_base.json`; new `tests/test11p.js` ([names] [words] [values] [rekey] [load] [none] +
+   MUTATE); test11l re-recorded on HEAD's copy (48 combinations); the 37 files renamed / rewritten; test10h [look], test11b [panels]
+   rewritten; test11c / 11d / 11e plain reset checked. Reruns alone: 11o 11n 11m 11k 10h 11b 11l; `runtest8.ps1 -tabs app` bad=0.
+5. [x] **LOOK**: before (8643) / after captures, mosaics, pixel diff named; the Editor (dark skin).
+6. [x] **Docs**: EDITOR_INDEX v2.3.12, STATE_MAP, PROTOTYPE_STRUCTURE, README, merge plan "P3.5b3b done", this tracker.

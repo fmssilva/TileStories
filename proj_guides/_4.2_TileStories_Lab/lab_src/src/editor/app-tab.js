@@ -87,14 +87,13 @@ function appFreeRows(){var sc=appFreeScope(),t=themeResolve(sc.mode,themePicks()
         (f[4]?"Under "+f[2].replace("--ts-",""):"On "+f[2].replace("--ts-",""))+", in "+sc.mode+" mode: "+f[3]+":1 or more, measured in linear light as Unity renders.",false,
         lookMark(where,appFreeOwn(sc,f[0]),'data-tsreset="'+f[0]+'"'))}).join("")}
 /* ----- Profiles (THEME_MAP.md §3): the audiences and the times, defined once; a visitor picks one of each (core/profile.js) ----- */
-var APP_AUD_NAME={family:"Family",explorer:"Explorer",expert:"Expert"};
 /* an audience changes only content (call 37 a): its rows here are the mascot's liveliness and the guidance level, never a design value */
 function appAudienceTable(){var cell=function(a,f,opts){return psel("D.app.audiences."+a+"."+f,opts)};
-  var rows=[["Age band",function(a){return '<span class="ro">'+(a==="family"?"7-11":"12+")+'</span>'},"Derived, never set: Family is 7-11; Explorer and Expert are 12+."],
+  var rows=[["Age band",function(a){return '<span class="ro">'+(a==="fun"?"7-11":"12+")+'</span>'},"Derived, never set: Fun is 7-11, Expert 12+."],
     ["The mascot",function(a){return cell(a,"mascotLife",[["","The guide's"],["lively","Lively"],["calm","Calm"]])},"The mascot's liveliness for this audience; the guide's own (Guide › the mascot › Liveliness) when empty."],
     ["Guidance level",function(a){return cell(a,"guidancePreset",GD_PRESET_IDS)},"The guidance level this audience sets (Guide › 7.4 The mascot speaks up › Overall › Guidance level)."]];
   rows=pipe("appAudienceRows",rows);
-  return '<table class="tbl"><thead><tr><th style="width:22%"></th>'+PROFILE_AUDIENCES.map(function(a){return'<th>'+APP_AUD_NAME[a]+(a===D.app.defaultAudience?" (default)":"")+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
+  return '<table class="tbl"><thead><tr><th style="width:22%"></th>'+PROFILE_AUDIENCES.map(function(a){return'<th>'+AUDN[a]+(a===D.app.defaultAudience?" (default)":"")+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
     rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td>'+PROFILE_AUDIENCES.map(function(a){return'<td>'+r[1](a)+'</td>'}).join("")+'<td>'+help(r[2])+'</td></tr>'}).join("")+'</tbody></table>'}
 function appTimeTable(){var T=D.app.times,f=function(k,key){return pseg("D.app.times."+k+"."+key,["true","false"],["Yes","No"])};
   var rows=[["About",function(k){return pslider("D.app.times."+k+".minutes",5,120,5)},"About how long, in minutes: shown under Settings' visit length."],
@@ -113,7 +112,7 @@ function appDefaultRows(){var L=D.wall.langs||{},fb=(L.list||[]).filter(function
     row("Style",pseg("D.app.theme.style",themeOptions("style").map(function(o){return o.option}),themeOptions("style").map(function(o){return APP_OPT_LABEL[o.option]||o.option})),APP_KNOB_HELP.style+" The visitor's own pick wins over it (Settings, the scope bar). Every audience starts on it: the style has nothing to do with the audience. A wall may start on its own (Places › 3.1 Theme).")+
     row("Mode",pseg("D.app.theme.mode",["follow","light","dark"],["Phone","Light","Dark"]),"Light or dark until the visitor picks one in Settings (their pick wins on their phone). Phone by default: the phone's own light or dark appearance, as the visitor set it. Light or Dark: always that mode. A wall may start on its own (Places › 3.1 Theme).")+
     row("Language",pseg("D.wall.langs.opensIn",["phone","fallback"],["Phone",fb?fb.name||fb.code:"The fallback"]),"The language of a first open, before the visitor picks one in Settings (their pick wins after that). Phone: the phone's language when the wall has it (its exact locale or its code; Languages & Terms › Same language, another region), else the wall's fallback. The fallback: always the wall's fallback language (Languages & Terms). The Lab's phone: the preview bar's Phone language (This computer's by default).")+
-    row("Audience",pseg("D.app.defaultAudience",PROFILE_AUDIENCES,PROFILE_AUDIENCES.map(function(a){return APP_AUD_NAME[a]})),"Who a new visitor is until they answer Who's exploring? (or skip it). The audience changes neither the style nor the visit length: each starts on its own default.")+
+    row("Audience",pseg("D.app.defaultAudience",PROFILE_AUDIENCES,PROFILE_AUDIENCES.map(function(a){return AUDN[a]})),"Who a new visitor is until they answer Who's exploring? (or skip it). The audience changes neither the style nor the visit length: each starts on its own default.")+
     row("Visit length",pseg("D.app.defaultLength",PROFILE_LENGTHS,["Quick","Classic","Deep"]),"How long a new visitor's visit is until they pick one (Settings › How long do you have?), whatever their audience.")}
 /* a default's row writes its value, then the preview moves onto the new default (the bar with it); one Undo step (the Editor's write point) */
 on("setOpt.answer",function(key,v){var r=APP_DEFAULT_ROWS.filter(function(x){return key==="@"+x[1]})[0];if(!r)return;scopeSet(r[1],pval(v));
@@ -124,9 +123,9 @@ on("undo.applied",function(kind,was){var o=profileDefaults(JSON.parse(was)),n=pr
 /* the default audience shows what an audience changes, content (call 37 a): a story paragraph with each audience's own words */
 rowDemos({"D.app.defaultAudience":{view:"story",stop:"full",wait:0,scroll:'[data-ref="r:r2"]',ring:'[data-ref="r:r2"]'},"D.app.defaultLength":{stop:"half",wait:0,act:function(){setOverlay("settings",true);renderPhone(true)},ring:".vset .vlength|.vset"}});
 function appProfiles(){var r=profileNow();
-  return note("Who is visiting and for how long: the visitor picks one audience and one visit length (Who's exploring?, Settings, the scope bar above); each is defined once here. An audience changes only the content (the words, what shows, the mascot, the guidance), never the design. Now: "+esc(APP_AUD_NAME[r.audience])+" ("+r.ageBand+"), "+esc(r.length)+", "+esc(r.style)+".")+
+  return note("Who is visiting and for how long: the visitor picks one audience and one visit length (Who's exploring?, Settings, the scope bar above); each is defined once here. An audience changes only the content (the words, what shows, the mascot, the guidance), never the design. Now: "+esc(AUDN[r.audience])+" ("+r.ageBand+"), "+esc(r.length)+", "+esc(r.style)+".")+
     fo("ap:defaults",'The visitor\'s defaults <span class="sub">· the option of each dimension the phone starts on</span>',null,appDefaultRows,2)+
-    fo("s8look",'Audience <span class="sub">· Family, Explorer, Expert: what each changes in the content (never the design)</span>',null,appAudienceTable(),2)+
+    fo("s8look",'Audience <span class="sub">· Expert, Fun: what each changes in the content (never the design)</span>',null,appAudienceTable(),2)+
     fo("ap:time",'Visit length <span class="sub">· Quick, Classic, Deep</span>',null,appTimeTable(),2)+
     pipe("appProfiles.html","")}
 // The tab
@@ -266,7 +265,7 @@ rowDemos({
   "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
   "D.app.motion.reduced":{stop:"half",wait:0,act:function(){setProfile("motion","reduced");renderAll(true);var g=scr.querySelector('[data-go="story"]');if(g)g.click()},ring:".hero|.gsec"}});
 /* an audience's row: the phone previews that audience (P.profile, the profile bar shows it); a time's row: Settings, at that time. The
-   self-test's phone is an Explorer, so another audience's options are behaviour there: their demo shows them */
+   self-test's phone is an Expert (the default), so another audience's options are behaviour there: their demo shows them */
 rowDemos(function(key){var m=/^D\.app\.audiences\.(\w+)\./.exec(key);if(m)return{stop:"half",wait:0,act:function(){P.profile.audience=m[1];emit("profileChanged","audience")},ring:".hero|.gsec"};
   m=/^D\.app\.times\.(\w+)\./.exec(key);if(m)return{stop:"half",wait:0,act:function(){P.profile.length=m[1];emit("profileChanged","length");setOverlay("settings",true);renderPhone(true)},ring:".vset"}});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.defaultLength$|"));

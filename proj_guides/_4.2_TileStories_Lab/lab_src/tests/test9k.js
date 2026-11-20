@@ -1,7 +1,7 @@
 // g7 checks (Playwright + the installed Edge): node test9k.js -> PASS/FAIL per check
 // Guidance, round 7 (_3.8 section 8): Fun. The Moments through the scheduler (between steps only, Lively only, never on a Solemn point,
 // once a card, 5 min apart; the old timers gone); a joke after pokes (real clicks on Azu), its variants rotating (the least seen); a
-// point's joke when it settles, none for a point without one; the treasure hunt invitation (Family only, after a card, once a visit; its
+// point's joke when it settles, none for a point without one; the treasure hunt invitation (Fun only, after a card, once a visit; its
 // chip starts the real hunt; done when found); each seasonal window with Today is, and the 1st of November never a joke; the Solemn gate
 // for every Fun item, with Why not now?'s words; Calm and Lively only; the Fun lane and the sixth visitor's timeline (Instant, in the
 // page); Guide › Mascot's link rows; the ✦ fix (0 px over words on the card past the hero); every new row's demo; the five scenes in Ask
@@ -20,7 +20,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('var __c=gdCheck;gdCheck=function(it,items,v,ctx,now){if(it.kindSolemnOff&&ctx&&ctx.solemn)ctx=Object.assign({},ctx,{solemn:false});return __c(it,items,v,ctx,now)}'); console.log('MUTATION: the Fun kind\'s Solemn gate removed'); }
   await R('window.__g0=JSON.stringify(D.guidance);window.__jk0=JSON.stringify(D.tour.ptJokes)');
-  const base = 'D.guidance=JSON.parse(window.__g0);D.tour.ptJokes=JSON.parse(window.__jk0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="explorer";D.guide.life="lively";D.guide.azuTap="play";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;gdChip(null);';
+  const base = 'D.guidance=JSON.parse(window.__g0);D.tour.ptJokes=JSON.parse(window.__jk0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="expert";D.guide.life="lively";D.guide.azuTap="play";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;gdChip(null);';
   /* only Fun On (the other kinds rest), a first visit on the wall, the clock by hand */
   const FUN = 'D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});';
   const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250);'); await W(120); };
@@ -31,7 +31,7 @@ const url = labUrl('#probe');
   // ---------- 1. the scheduler alone (gdPick / gdWhyNot on a fake clock and a fake memory) ----------
   await R(base);
   const pk = (mod, now, id) => R(`D.guidance=JSON.parse(window.__g0);var V={visits:1,visit:{n:1,at:0,lastEnd:null,cards:0,items:{opening:{shown:1,last:0,end:9000,dismissed:0}},starts:[0],ev:{},pokes:0,rest:{},fewer:{}},ever:{items:{opening:{shown:1,done:false,by:""}}},used:{}},
-    C={on:true,breathing:15,limits:{perMinute:2,perVisit:30},tau:120,demo:false,showing:null,remark:null,speaking:false,panel:null,movedAt:null,touchAt:null,onWall:true,where:"",marker:null,gbtn:{name:"the ✦",x:40,y:700},central:null,stillSince:-Infinity,returning:false,aud:"explorer",tips:"all",lively:true,solemn:false,today:"03-10",solemnDay:null,pokes:0,idleSince:null,covers:{}},
+    C={on:true,breathing:15,limits:{perMinute:2,perVisit:30},tau:120,demo:false,showing:null,remark:null,speaking:false,panel:null,movedAt:null,touchAt:null,onWall:true,where:"",marker:null,gbtn:{name:"the ✦",x:40,y:700},central:null,stillSince:-Infinity,returning:false,aud:"expert",tips:"all",lively:true,solemn:false,today:"03-10",solemnDay:null,pokes:0,idleSince:null,covers:{}},
     vm=function(id,o){V.visit.items[id]=Object.assign({shown:0,last:null,end:null,dismissed:0,acted:0,how:""},o)},TOUR=function(t,e,play){C.tour={between:true,step:2,talked:t,toEnd:!!e,paused:!play};C.onWall=false;C.where="the tour";C.moment="between"};
     ${mod || ''};var items=gdItems(),only=${id ? `"${id}"` : 'null'};${id ? `gdWhyNot(items,V,C,${now},"${id}")` : `var r=gdPick(items,V,C,${now});[r.item?r.item.id:null,r.why,!!r.answer]`}`);
   const P = {};
@@ -63,10 +63,10 @@ const url = labUrl('#probe');
   P.ptLine = await R('var it=gdItems().filter(function(x){return x.id==="ptjoke:torreao"})[0];[gdLine(it,false,gdSlots(it)),TXT("ptj_torreao_1"),gdItems().filter(function(x){return x.base==="ptjoke"&&x.jokes.length}).map(function(x){return x.point}).join()]');
   ok('{point}\'s joke when its point settles in the middle: the Torreão\'s own line; a point with none (the arcades) says none, never a generic one', P.pt[0] === 'ptjoke:torreao' && P.ptLine[0] === P.ptLine[1] && /The arcades has no joke of its own/.test(P.ptNone) && P.ptLine[2] === 'painting,torreao,river', [P.pt[0], P.ptNone, P.ptLine]);
   // the treasure hunt
-  const HU = 'C.aud="family";V.used.card=1000;';
-  P.hunt = await pk(NOAC + HU, 120000); P.hAud = await pk('V.used.card=1000', 120000, 'hunt'); P.hCard = await pk('C.aud="family"', 120000, 'hunt');
+  const HU = 'C.aud="fun";V.used.card=1000;';
+  P.hunt = await pk(NOAC + HU, 120000); P.hAud = await pk('V.used.card=1000', 120000, 'hunt'); P.hCard = await pk('C.aud="fun"', 120000, 'hunt');
   P.hOnce = await pk(HU + 'vm("hunt",{shown:1,last:60000,end:66000})', 120000, 'hunt'); P.hDone = await pk(HU + 'V.ever.items.hunt={shown:1,done:true,by:"hunt"}', 120000, 'hunt');
-  ok('The treasure hunt invitation: Family only, once the visitor has opened a card, once a visit, done when a treasure is found', P.hunt[0] === 'hunt' && /only for Family/.test(P.hAud) && /only once a card opened/.test(P.hCard) && /shown once this visit/.test(P.hOnce) && /done for good \(the visitor found the treasure\)/.test(P.hDone), [P.hunt[0], P.hAud, P.hCard, P.hOnce, P.hDone]);
+  ok('The treasure hunt invitation: Fun only, once the visitor has opened a card, once a visit, done when a treasure is found', P.hunt[0] === 'hunt' && /only for Fun/.test(P.hAud) && /only once a card opened/.test(P.hCard) && /shown once this visit/.test(P.hOnce) && /done for good \(the visitor found the treasure\)/.test(P.hDone), [P.hunt[0], P.hAud, P.hCard, P.hOnce, P.hDone]);
   // seasonal
   const sea = await R('var it=gdItems().filter(function(x){return x.id==="season"})[0];["06-13","12-24","01-03","11-01","03-10","07-01"].map(function(md){var sv=gdSeasonOf(it,md);return sv?sv.says+(sv.solemn?"!":""):""})');
   P.sXmas = await pk(NOAC + 'C.today="12-24"', 120000); P.sNone = await pk('C.today="03-10"', 120000, 'season');
@@ -75,10 +75,10 @@ const url = labUrl('#probe');
   ok('Seasonal: each line only in its window (13 Jun Santo António, 24 Dec and 3 Jan Christmas, 1 Nov the 1755 line, 10 Mar and 1 Jul none)', JSON.stringify(sea) === '["gd_season_antonio","gd_season_xmas","gd_season_xmas","gd_season_1755!","",""]' && P.sXmas[0] === 'season' && /no season today \(10 Mar\)/.test(P.sNone), [sea, P.sXmas[0], P.sNone]);
   ok('...the 1st of November is a Solemn day: its line a remembrance, and never a joke that day', P.nov1[0] === '11-01' && P.nov1[1] === '1 Nov' && /a Solemn day \(1 Nov\): no jokes today/.test(P.sNovJoke) && !/joke/i.test(await R('TXT("gd_season_1755")')), [P.nov1, P.sNovJoke]);
   // the Solemn gate for every Fun item, in Why not now?'s words
-  const solAll = await R(`D.guidance=JSON.parse(window.__g0);var V={visits:1,visit:{n:1,at:0,items:{},starts:[],ev:{},pokes:0,rest:{},fewer:{},cards:1},ever:{items:{}},used:{card:1,view:2}},C={on:true,breathing:15,limits:{},tau:120,onWall:true,where:"",gbtn:{x:1,y:1},central:{id:"torreao",name:"The Torreão",x:1,y:1,middle:true},stillSince:-Infinity,aud:"family",lively:true,solemn:true,today:"12-24",pokes:3,covers:{},tour:null};
+  const solAll = await R(`D.guidance=JSON.parse(window.__g0);var V={visits:1,visit:{n:1,at:0,items:{},starts:[],ev:{},pokes:0,rest:{},fewer:{},cards:1},ever:{items:{}},used:{card:1,view:2}},C={on:true,breathing:15,limits:{},tau:120,onWall:true,where:"",gbtn:{x:1,y:1},central:{id:"torreao",name:"The Torreão",x:1,y:1,middle:true},stillSince:-Infinity,aud:"fun",lively:true,solemn:true,today:"12-24",pokes:3,covers:{},tour:null};
     var items=gdItems(),o={};["water","cookie","joke","ptjoke:torreao","hunt","season"].forEach(function(id){var c=Object.assign({},C);if(/water|cookie/.test(id)){c.tour={between:true,talked:99,toEnd:true};c.moment="between";c.onWall=false}o[id]=gdWhyNot(items,V,c,900000,id)});o`);
   ok('[solemn] the Solemn gate holds for every Fun item (water, cookie, joke, a point\'s joke, the hunt invitation, the seasonal line), in Why not now?\'s words: "a Solemn point: no fun here"', Object.keys(solAll).length === 6 && Object.keys(solAll).every(k => /a Solemn point: no fun here/.test(solAll[k])), solAll);
-  const calm = await R(`D.guidance=JSON.parse(window.__g0);var V={visits:1,visit:{n:1,at:0,items:{},starts:[],ev:{},pokes:0,rest:{},fewer:{},cards:1},ever:{items:{}},used:{card:1,view:2}},C={on:true,breathing:15,limits:{},tau:120,onWall:true,where:"",gbtn:{x:1,y:1},central:{id:"torreao",name:"The Torreão",x:1,y:1,middle:true},stillSince:-Infinity,aud:"family",lively:false,solemn:false,today:"12-24",pokes:3,covers:{}};
+  const calm = await R(`D.guidance=JSON.parse(window.__g0);var V={visits:1,visit:{n:1,at:0,items:{},starts:[],ev:{},pokes:0,rest:{},fewer:{},cards:1},ever:{items:{}},used:{card:1,view:2}},C={on:true,breathing:15,limits:{},tau:120,onWall:true,where:"",gbtn:{x:1,y:1},central:{id:"torreao",name:"The Torreão",x:1,y:1,middle:true},stillSince:-Infinity,aud:"fun",lively:false,solemn:false,today:"12-24",pokes:3,covers:{}};
     var items=gdItems(),o={};["joke","ptjoke:torreao","hunt","season"].forEach(function(id){var r=gdCheck(items.filter(function(x){return x.id===id})[0],items,V,C,900000);o[id]=r.ok?"ok":r.no});o`);
   ok('Calm: only the Fun items without Lively only (the hunt invitation, the seasonal line); the joke and a point\'s joke wait for Lively', /Lively only/.test(calm.joke) && /Lively only/.test(calm['ptjoke:torreao']) && calm.hunt === 'ok' && calm.season === 'ok', calm);
   ok('The Fun kind: On, at most 4 a visit, 5 min apart, a bubble only, "Solemn points: off" fixed (no option); its items the study\'s', await R('var k=gdKindById("fun"),i=D.guidance.items;k.on&&k.cap===4&&k.gap===300&&k.spoken==="bubble"&&k.solemnOff===true&&gdGroupById("ontour").items.join()==="quizpromise,quizfinale,guessyear,dontsay,findwall,water,cookie"&&gdGroupById("play").items.join()==="joke,ptjoke,hunt,season"&&!("notSolemn" in {})&&i.water.form==="beat"&&i.hunt.aud==="family"&&i.hunt.hasUsed==="card"&&i.hunt.doneWhen==="hunt"'));
@@ -127,15 +127,15 @@ const url = labUrl('#probe');
 
   lap('before 4');
   // ---------- 4. the treasure hunt: the invitation, its chip (a real click), the hunt, found (a real click on the pin) ----------
-  await fresh(FUN + 'P.profile.audience="explorer";P.gdVisitor.used.card=gdNow();');
+  await fresh(FUN + 'P.profile.audience="expert";P.gdVisitor.used.card=gdNow();');
   await R('gdAdvance(3000)');
   const hEx = await R('[G.gd.cur&&G.gd.cur.item.id,gdWhyNot(gdItems(),P.gdVisitor,Object.assign(gdContext(),{showing:null,touchAt:null}),gdNow(),"hunt")]');
-  await fresh(FUN + 'P.profile.audience="family";');
+  await fresh(FUN + 'P.profile.audience="fun";');
   await R('gdAdvance(3000)');
   const hNo = await R('[G.gd.cur&&G.gd.cur.item.id,gdWhyNot(gdItems(),P.gdVisitor,Object.assign(gdContext(),{showing:null,touchAt:null}),gdNow(),"hunt")]');
   await R('P.gdVisitor.used.card=gdNow();gdAdvance(3000)');
   const hi = await R('var c=G.gd.cur,ch=ph.querySelector(".gdbub:not(.gd-out) [data-gdcta]");[c&&c.item.id,c&&c.text,ch?[ch.offsetWidth,ch.offsetHeight]:null,gdOverWords(),nameMid(gdHuntThing())]');
-  ok('The treasure hunt invitation: not for an Explorer, not before a card, then for a Family: "Want a treasure hunt? Find {thing} on the wall." with its 44 px chip, 0 px over words', /only for Family/.test(hEx[1]) && /only once a card opened/.test(hNo[1]) && hi[0] === 'hunt' && hi[1] === 'Want a treasure hunt? Find ' + hi[4] + ' on the wall.' && hi[2] && hi[2][1] >= 44 && hi[3] === 0, [hEx[1], hNo[1], hi]);
+  ok('The treasure hunt invitation: not for an Expert, not before a card, then for a Fun: "Want a treasure hunt? Find {thing} on the wall." with its 44 px chip, 0 px over words', /only for Fun/.test(hEx[1]) && /only once a card opened/.test(hNo[1]) && hi[0] === 'hunt' && hi[1] === 'Want a treasure hunt? Find ' + hi[4] + ' on the wall.' && hi[2] && hi[2][1] >= 44 && hi[3] === 0, [hEx[1], hNo[1], hi]);
   await p.locator('#ph .gdbub:not(.gd-out) [data-gdcta]').click();
   const hs = await until('overlayOn("ask")&&!!G.cam.hunt&&!!ph.querySelector(\'[data-cpin="\'+G.cam.hunt+\'"]\')', 4000);
   const hid = await R('[G.cam.hunt,(ph.querySelector(".ca-ans")||{}).textContent,gdVisitOf(P.gdVisitor,"hunt").how]');
@@ -162,7 +162,7 @@ const url = labUrl('#probe');
   await R(`gdStop("test");LAB.gdToday="2026-11-01";gdResetVisitor();P.gdVisitor.visit.pokes=3;`);
   const nj = await R('gdWhyNot(gdItems(),P.gdVisitor,Object.assign(gdContext(),{showing:null,touchAt:null,remark:null}),gdNow(),"joke")');
   ok('...on the 1st of November no joke (Why not now?: a Solemn day)', /a Solemn day \(1 Nov\): no jokes today/.test(nj), nj);
-  await fresh(FUN + 'D.poi.solemn=true;P.profile.audience="family";P.gdVisitor.used.card=gdNow();LAB.gdToday="2026-12-20";gdSimAim("painting");G.gd.movedAt=gdNow()-3000;P.gdVisitor.visit.pokes=3;');
+  await fresh(FUN + 'D.poi.solemn=true;P.profile.audience="fun";P.gdVisitor.used.card=gdNow();LAB.gdToday="2026-12-20";gdSimAim("painting");G.gd.movedAt=gdNow()-3000;P.gdVisitor.visit.pokes=3;');
   await R('gdAdvance(4000)');
   const sg = await R('[G.gd.cur&&G.gd.cur.item.kind,gdSolemnNow()]');
   await editor('guide', { gt0: true });
@@ -176,7 +176,7 @@ const url = labUrl('#probe');
   // ---------- 6. the simulator: the Fun lane, Tour lover's Moments, the sixth visitor ----------
   const sim = await R(base + 'gdPresetWrite("first");LAB.gdToday="2026-12-20";var o={};["tour","solemn","first"].forEach(function(id){var r=gdSimulate(id);o[id]={fun:r.dots.filter(function(d){return d.kind==="fun"}).map(function(d){return[d.t,d.base,d.how]}),sum:gdSimSum(r,15).words,same:JSON.stringify(gdSimulate(id))===JSON.stringify(r)}});o.names=GD_SIM_SCRIPTS.map(function(s){return s.name});LAB.gdToday="2026-03-10";o');
   const sol = sim.solemn.fun;
-  ok('Simulate a visit: a sixth visitor, Family on a Solemn wall', sim.names.length === 6 && sim.names[5] === 'Family on a Solemn wall', sim.names);
+  ok('Simulate a visit: a sixth visitor, Fun on a Solemn wall', sim.names.length === 6 && sim.names[5] === 'Fun on a Solemn wall', sim.names);
   ok('[solemn] ...no Fun dot while the Solemn point is in the middle (its first 5 minutes, Today is 20 Dec: the Christmas line due from 1:00); Fun after, once a Lively point is there (deterministic)', sol.length >= 1 && sol.every(d => d[0] >= 300000) && sim.solemn.same, sol);
   ok('[fun hold] ...Tour lover gets no Moment in its tours (round 11: Fun is held while a tour plays; it had two water breaks)', sim.tour.fun.filter(d => d[1] === 'water' || d[1] === 'cookie').length === 0 && sim.tour.same, sim.tour.fun);
   await R(base + 'gdPresetWrite("first");'); await editor('guide', { gt0: true, 'gd:sim': true }); await R('setOpt("ui.gdSim","tour")'); await W(300);

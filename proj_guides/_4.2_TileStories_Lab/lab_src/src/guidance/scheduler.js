@@ -121,7 +121,7 @@ function gdCheck(it,items,visitor,ctx,now){var vm=gdVisitOf(visitor,it.id),em=gd
   if(it.screen==="wall"&&!ctx.onWall)return{no:"not on the wall ("+(ctx.where||"a card is open")+")"};
   if(it.screen==="card"&&!ctx.onCard&&it.form!=="cue")return{no:"only on a card ("+(ctx.where||"the wall")+")"};
   /* round 6: Only if (the audience, a first or returning visit, a feature used or not yet), and the latest second of the visit */
-  if(it.aud&&ctx.aud!==it.aud)return{no:"only for "+gdNameOf(GD_AUD,it.aud)+" (the audience is "+gdNameOf(GD_AUD,ctx.aud||"explorer")+")"};
+  if(it.aud&&ctx.aud!==it.aud)return{no:"only for "+gdNameOf(GD_AUD,it.aud)+" (the audience is "+gdNameOf(GD_AUD,ctx.aud||"expert")+")"};
   if(it.visitIs==="first"&&ctx.returning)return{no:"only on a first visit"};if(it.visitIs==="returning"&&!ctx.returning)return{no:"only on a returning visit"};
   var used=visitor.used||{};if(it.hasUsed&&used[it.hasUsed]==null)return{no:"only once "+gdNameOf(GD_USED,it.hasUsed)};if(it.notUsed&&used[it.notUsed]!=null)return{no:"only until "+gdNameOf(GD_USED,it.notUsed)+" (it was)"};
   if(+it.notAfter>0&&gdVisitT(v,now)>+it.notAfter*1000)return{no:"not after "+it.notAfter+" s of the visit"};
@@ -232,8 +232,8 @@ function gdPlanOn(items,visitor,ctx,T,steps){var n=steps.length,at=[],c=0;steps.
   var k0=0;for(var j=0;j<n;j++){if(steps[j].act==="intro"||steps[j].act==="teaser")k0=j;else break}
   var kf=n>1&&steps[n-1].act==="end"?n-2:n-1,content=steps.filter(function(st){return!/^(intro|teaser|end)$/.test(st.act)}).length;
   var cap=T.len==="quick"?+T.perQuick:T.len==="deep"?+T.perDeep:+T.perTour,every=Math.max(1,+T.every||75),budget=Math.max(0,Math.min(cap,Math.ceil(c/every)));
-  var Pl={n:n,narr:c,at:at,k0:k0,kf:kf,cap:cap,every:every,budget:budget,len:T.len||"classic",aud:T.aud||"explorer",lang:T.lang||"en",content:content,titles:steps.map(function(x){return x.title||""}),ids:steps.map(function(x){return x.id}),beats:[],why:{}};
-  var on=items.filter(function(it){return it.onTour}),vis=visitor&&visitor.visit&&visitor.visit.items||{},A=Pl.aud,AN={family:"Family",explorer:"Explorer",expert:"Expert"}[A]||A,LN={en:"English",pt:"Portuguese"}[Pl.lang]||Pl.lang;
+  var Pl={n:n,narr:c,at:at,k0:k0,kf:kf,cap:cap,every:every,budget:budget,len:T.len||"classic",aud:T.aud||"expert",lang:T.lang||"en",content:content,titles:steps.map(function(x){return x.title||""}),ids:steps.map(function(x){return x.id}),beats:[],why:{}};
+  var on=items.filter(function(it){return it.onTour}),vis=visitor&&visitor.visit&&visitor.visit.items||{},A=Pl.aud,AN=gdNameOf(GD_AUDS,A),LN={en:"English",pt:"Portuguese"}[Pl.lang]||Pl.lang;
   var qs=steps.filter(function(st){return st.q}),qd={};qs.forEach(function(st){qd[st.id]=1});
   var W=T.word||null,FD=T.find||null,ix=function(id){return Pl.ids.indexOf(id)};
   var gate=function(it){if(!it.on)return"Off";if(it.kindOn===false)return(it.kindName||"Fun")+" is Off";if(it.groupOn===false)return(it.groupName||"On the tour")+" is Off";

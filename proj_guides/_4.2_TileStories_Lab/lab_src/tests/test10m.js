@@ -12,8 +12,8 @@
 //   voice from a stale copy), its audio at that word's time.
 // [published] the published Lab (no key may be there, even if one were): an answer is the phone's voice, labelled "no live voice in the
 //   published Lab"; on this computer with a key the live voice is first.
-// [audience] the scope bar's Audience › Family and Settings' Family (real clicks): D unchanged, D.guidance included (its Guidance
-//   preset is read: gdInForce gives Family's values, D.guidance keeps the author's); back to Explorer: the author's values in force.
+// [audience] the scope bar's Audience › Fun and Settings' Fun (real clicks): D unchanged, D.guidance included (its Guidance
+//   preset is read: gdInForce gives the Family preset's values, D.guidance keeps the author's); back to Expert: the author's values in force.
 // MUTATE=1: Settings writes the author's set (D) instead of P, Forget keeps P.guide, Back to the game says the line on the device voice,
 //   the published page tries the live voice, the audience writes its preset into D: [every], [forget], [keep], [published] and [audience]
 //   turn red.
@@ -113,13 +113,13 @@ const url = labUrl('#probe');
   // ---------- [audience] ----------
   await R(base); await R('ui.tab="app";renderAll(false);""'); await W(300);
   const dOf = 'JSON.stringify(D)', db = await R(dOf), ex = await R('JSON.stringify(gdInForce())');
-  await bar(p, 'audience', 'family'); await R('renderPhone(false)'); await W(300);
+  await bar(p, 'audience', 'fun'); await R('renderPhone(false)'); await W(300);
   const da = await R(dOf), fam = await R('[audienceNow(),JSON.stringify(gdInForce())===JSON.stringify(GD_PRESETS.family),gdCtxBase().breathing,D.guidance.breathing]');
-  ok('[audience] the scope bar\'s Audience › Family (a real click): D unchanged, D.guidance included; Family\'s Guidance preset is in force (read, not written)', da === db && fam[0] === 'family' && fam[1] && fam[2] !== fam[3], fam);
-  await openGuideSettings(); await R('var v=ph.querySelector(".vset");if(v)v.scrollTop=0'); await tap('#ph [data-prof="audience|explorer"]'); await W(200); await tap('#ph [data-prof="audience|family"]'); await W(200);
+  ok('[audience] the scope bar\'s Audience › Fun (a real click): D unchanged, D.guidance included; Fun\'s Guidance preset is in force (read, not written)', da === db && fam[0] === 'fun' && fam[1] && fam[2] !== fam[3], fam);
+  await openGuideSettings(); await R('var v=ph.querySelector(".vset");if(v)v.scrollTop=0'); await tap('#ph [data-prof="audience|expert"]'); await W(200); await tap('#ph [data-prof="audience|fun"]'); await W(200);
   const ds = await R(dOf);
-  await tap('#ph [data-prof="audience|explorer"]'); await W(200); const back = await R('[audienceNow(),JSON.stringify(gdInForce())]');
-  ok('[audience] Settings\' Family, then Explorer (real taps): D still unchanged; Explorer has the author\'s own values in force again', ds === db && back[0] === 'explorer' && back[1] === ex, back[0]);
+  await tap('#ph [data-prof="audience|expert"]'); await W(200); const back = await R('[audienceNow(),JSON.stringify(gdInForce())]');
+  ok('[audience] Settings\' Fun, then Expert (real taps): D still unchanged; Expert has the author\'s own values in force again', ds === db && back[0] === 'expert' && back[1] === ex, back[0]);
   await R('setOverlay("settings",false);P.profile=profileDefaults();P.profile.asked=true;renderAll(false)');
 
   ok('no page errors', errs.length === 0, errs.slice(0, 4));

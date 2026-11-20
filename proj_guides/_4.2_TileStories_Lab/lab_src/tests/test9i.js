@@ -22,7 +22,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('gdMix=function(kind){return(GD_PRESETS.first.mix[kind]||[0,0,0]).slice()};gdTalk=function(){return GD_TALK.balanced}'); console.log('MUTATION: the Mix table and Talkativeness ignored (always First visit\'s mix, always Balanced)'); }
   const base = 'LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.poi.solemn=false;D.card.hints.on=true;' +
-    'LAB.gdToday="2026-03-10";P.profile.audience="explorer";D.app.onboarding.askAudience="card";P.profile.asked=true;gdPresetWrite("first");G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.demo=false;gdChip(null);if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);';
+    'LAB.gdToday="2026-03-10";P.profile.audience="expert";D.app.onboarding.askAudience="card";P.profile.asked=true;gdPresetWrite("first");G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.demo=false;gdChip(null);if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);';
   const edOpen = op => R(`ui.tab="guide";ui.level=1;ui.op=${op};renderEditor()`);
 
   // ---------- 1. the Mix along the visit: data, read by gdScore ----------
@@ -80,18 +80,17 @@ const url = labUrl('#probe');
   // the audiences' Guidance preset
   await R(base + 'ui.tab="app";ui.level=1;ui.op={"ap:prof":true,s8look:true};renderEditor()'); await W(200);
   const ar = await R('var tr=[].filter.call(ed.querySelectorAll(\'[data-fo="s8look"] tr\'),function(t){return(t.querySelector("td")||{}).textContent==="Guidance level"})[0];[tr?[].map.call(tr.querySelectorAll("select"),function(x){return x.dataset.sel+"="+x.value}):[],tr?tr.querySelector("td").textContent:""]');
-  ok('App › Profiles › Audience: a row Guidance level per audience (Family → Family, Explorer → First visit, Expert → Expert)', JSON.stringify(ar[0]) === JSON.stringify(['@D.app.audiences.family.guidancePreset=family', '@D.app.audiences.explorer.guidancePreset=first', '@D.app.audiences.expert.guidancePreset=expert']) && ar[1] === 'Guidance level', ar);
+  ok('App › Profiles › Audience: a row Guidance level per audience (Expert → First visit, Explorer\'s; Fun → Family)', JSON.stringify(ar[0]) === JSON.stringify(['@D.app.audiences.expert.guidancePreset=first', '@D.app.audiences.fun.guidancePreset=family']) && ar[1] === 'Guidance level', ar);
   // (the Editor off Looks per audience first: opening that foldout turns the phone to its part, the story page)
   await R('ui.tab="guide";ui.level=1;ui.op={};renderEditor()'); await W(500);
-  await R(base + 'P.profile.asked=false;ui.view="card";ui.stop="half";renderPhone(false)'); await until('!!ph.querySelector(\'.onb [data-onb="family"]\')', 3000);
-  await p.locator('.onb [data-onb="family"]').click(); await W(300);
+  await R(base + 'P.profile.asked=false;ui.view="card";ui.stop="half";renderPhone(false)'); await until('!!ph.querySelector(\'.onb [data-onb="fun"]\')', 3000);
+  await p.locator('.onb [data-onb="fun"]').click(); await W(300);
   const af = await R('[audienceNow(),gdPresetNow(),D.guidance.breathing,D.guidance.kinds[1].gap]');
   await R('setOverlay("settings",true);ui.stop="half";renderPhone(false)'); await until('!!ph.querySelector(\'[data-prof="audience|expert"]\')', 2000);
   await p.locator('[data-prof="audience|expert"]').first().click(); await W(300);
-  const ae = await R('[audienceNow(),gdPresetNow(),gdRoomNow(),D.guidance.talk]');
-  await R('setOverlay("settings",false);P.profile.audience="explorer";renderAll(true)'); await W(200);
-  const ax = await R('[audienceNow(),gdPresetNow(),D.guidance.breathing]');
-  ok('[aud] Who\'s exploring sets the preset: Family tapped on the first card → the Family preset (12 s, Content\'s gap 45 s); Expert in Settings → Expert (Quiet: 30 s in force); Explorer → First visit', JSON.stringify(af) === '["family","family",12,45]' && JSON.stringify(ae) === '["expert","expert",30,"quiet"]' && JSON.stringify(ax) === '["explorer","first",15]', { af, ae, ax });
+  const ae = await R('[audienceNow(),gdPresetNow(),gdRoomNow(),D.guidance.breathing]');
+  await R('setOverlay("settings",false);renderAll(true)'); await W(200);
+  ok('[aud] Who\'s exploring sets the preset: Fun tapped on the first card → the Family preset (12 s, Content\'s gap 45 s); Expert in Settings → First visit (15 s: Explorer\'s, the Expert preset did not carry)', JSON.stringify(af) === '["fun","family",12,45]' && JSON.stringify(ae) === '["expert","first",15,15]', { af, ae });
 
   // ---------- 4. Simulate a visit: each scripted visitor (Instant, in the page) ----------
   const sim = await R(base + 'var o={};GD_SIM_SCRIPTS.forEach(function(sc){var r=gdSimulate(sc.id),s=gdSimSum(r,15),t=r.dots.filter(function(d){return!d.cue&&d.t<900000});o[sc.id]={s:[s.tips,s.app,s.content,s.cues,s.perMin,s.over,s.first,s.appBefore],order:t.map(function(d){return d.base}),tours:r.quiet.filter(function(q){return q.cls==="tour"}).length,learned:r.learned.map(function(l){return gdClock(l.t)+" "+l.why}),first:r.dots[0]&&r.dots[0].text,same:JSON.stringify(gdSimulate(sc.id))===JSON.stringify(r)}});o');
@@ -169,19 +168,19 @@ const url = labUrl('#probe');
   ok('[x10] ...Talkativeness Chatty pressed: the demo starts where the timeline moved and names each item\'s move on the phone ("×10 · 0:18 · Ribeira Palace · was 4:18")', dm && dmc.some(c => /^×10 · Chatty: room 9 s, 3\/min · \d+:\d\d–\d+:\d\d$/.test(c)) && dmc.some(c => /^×10 · \d+:\d\d · .+ · (was \d+:\d\d|new)$/.test(c)), dmc.slice(0, 5));
   await R(base + 'ui.tab="app";ui.level=1;ui.op={"ap:prof":true,s8look:true};renderEditor()'); await W(200);
   const am = [];
-  for (const a of ['family', 'explorer', 'expert']) {
+  for (const a of ['expert', 'fun']) {
     await R('window.__chips=[];document.body.dataset.rowdemo=""'); await R(`showRowDemo("D.app.audiences.${a}.guidancePreset")`);
     const f = await until(`/\\|found\\|/.test(document.body.dataset.rowdemo||"")&&window.__chips.some(function(c){return c.indexOf("×10 · "+AUDN["${a}"]+" → ")===0})`, 5000); am.push([a, f, await R(`window.__chips.filter(function(c){return c.indexOf("×10 · "+AUDN["${a}"]+" → ")===0})[0]||""`)]);
   }
   await R('clearInterval(window.__chI)');
-  ok('...each audience\'s Guidance preset row has its demo: that preset simulated, two visit-minutes ×10 on the wall ("×10 · Family → Family")', am.every(x => x[1]) && /^×10 · Family → Family · /.test(am[0][2]) && /^×10 · Expert → Expert · /.test(am[2][2]), am);
+  ok('...each audience\'s Guidance preset row has its demo: that preset simulated, two visit-minutes ×10 on the wall ("×10 · Fun → Family")', am.every(x => x[1]) && /^×10 · Expert → First visit · /.test(am[0][2]) && /^×10 · Fun → Family · /.test(am[1][2]), am);
   const sd = await R('ui.tab="guide";ui.level=9;ui.op={};renderEditor();var r=rowsWithoutDemo(edTabSecIds("guide"));ui.level=1;ui.tab="card";renderEditor();r.concat(rowsWithoutDemo(["ap:prof"])).map(function(x){return x.key})');
   ok('...and the self-test\'s rule finds no row of the Guide tab or of App › Profiles without a demo', sd.length === 0, sd);
 
   // ---------- 7. the three scenes in Ask Azu's console, pressed as the developer does ----------
   await R(base + 'ui.level=1;ui.tab="guide";ui.op={gt3:true,s7agent:true};renderEditor();var f=ed.querySelector(\'[data-fo="s7agent"]\');if(f)f.open=true');
   const scenes = await R('AGSCENES.map(function(s,i){return[i,s.id,s.label]}).filter(function(x){return/^gd5_/.test(x[1])})');
-  ok('The console lists round 5\'s three guidance scenes (the Quiet preset; the Family audience; a first visit simulated)', JSON.stringify(scenes.map(s => s[1])) === JSON.stringify(['gd5_quiet', 'gd5_family', 'gd5_sim']), scenes.map(s => s[2]));
+  ok('The console lists round 5\'s three guidance scenes (the Quiet preset; the Fun audience; a first visit simulated)', JSON.stringify(scenes.map(s => s[1])) === JSON.stringify(['gd5_quiet', 'gd5_fun', 'gd5_sim']), scenes.map(s => s[2]));
   for (const [i, id, label] of scenes) {
     await R(`var s=ed.querySelector(".agscsel");s.value="${i}";s.dispatchEvent(new Event("change",{bubbles:true}))`); await W(150);
     const does = await R('ed.querySelector(".agscenes").textContent');
@@ -191,7 +190,7 @@ const url = labUrl('#probe');
     await R('gdStop("test");G.gd.demo=false;gdChip(null)');
   }
   const back = await R('[gdPresetNow(),audienceNow(),P.profile.asked,D.guidance.breathing]');
-  ok('...the scenes give back what they found (First visit, Explorer, the first card answered)', JSON.stringify(back) === '["first","explorer",true,15]', back);
+  ok('...the scenes give back what they found (First visit, Expert, the first card answered)', JSON.stringify(back) === '["first","expert",true,15]', back);
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close();

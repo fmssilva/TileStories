@@ -92,7 +92,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `lenses` | the point's topics (lenses) | `D.wall.lenses` | config.json WallConfigData (guess) | audiences/lenses |
 | `tags` | each block's, row's and step's topics | `D.wall.tags` | config.json WallConfigData (guess) | audiences/lenses |
 | `aud` | the audiences: gone, split by kind (below) | -- | -- | -- |
-| `aud.looks`, `aud.hide` | each audience's definition, content only (never a style nor a visit length, call 36 c; never a design value, call 37 a): the mascot's liveliness, its Guidance preset, its hidden blocks | `D.app.audiences.<family\|explorer\|expert>` | config.json app settings: AudienceSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Audience), audiences/audiences (Specific Marker › 4 · Audiences: the hidden blocks), mascot/size (Character) |
+| `aud.looks`, `aud.hide` | each audience's definition, content only (never a style nor a visit length, call 36 c; never a design value, call 37 a): the mascot's liveliness, its Guidance preset, its hidden blocks; two audiences (call 38): Expert (the default: Explorer's values, the guide's liveliness, First visit, nothing hidden) and Fun (Family's: Lively, the Family preset, nothing hidden) | `D.app.audiences.<expert\|fun>` | config.json app settings: AudienceSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Audience), audiences/audiences (Specific Marker › 4 · Audiences: the hidden blocks), mascot/size (Character) |
 | `aud.where` | where Who's exploring is asked: at the app's start, on the first card, never | `D.app.onboarding.askAudience` | `AudienceSettings.whereToAsk` (guess) | core/profile, audiences/audiences (App › Profiles › Who's exploring) |
 | (new, P3.5b2a) | the visitor's defaults with no other home: the audience and the visit length a new visitor starts on (App › 1.1 › The visitor's defaults; the style and the mode are `D.app.theme.style` / `.mode`, the language `D.wall.langs.opensIn`; `profileDefaults()` reads all five) | `D.app.defaultAudience`, `D.app.defaultLength` | `AudienceSettings` / `TimeSettings` default (guess) | core/profile, editor/app-tab |
 | `aud.seen` | the visitor answered Who's exploring (or skipped it) | `P.profile.asked` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | audiences/audiences, guidance/service |
@@ -100,7 +100,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `tx` | the texts: every visitor word, EN / PT | `D.words.tx` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) | card/languages, core/words, guidance/editor, guide/autotour, guide/mascot-profile |
 | `texts` | the Card Texts table (Shared Content) | `D.words.texts` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `glossary` | the Glossary table (Shared Content) | `D.words.glossary` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
-| `ov` | the texts written per audience (one entry per field and audience) | `D.words.ov` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | audiences/audiences |
+| `ov` | the texts written per audience (one entry per field and audience): Expert's words are the texts themselves (`OV_BASE`), Fun's its own words (Family's; Explorer's where Expert's became the text) | `D.words.ov` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | audiences/audiences |
 | `vis` | the visitor's Settings: split. The profile's part is `P.profile` (below), the guide's `P.guide` (above); left: haptics and sounds (`feedback`) | `P.vis` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, phone/feedback, phone/settings |
 | `vis.aud`, `vis.len`, `vis.mode`, `vis.text`, `vis.motion` | the visitor's profile: the audience, the visit length (`length`), the style (`style`), each on its own (call 36 c), the mode (phone: the phone's own), the text size (phone / S / M / L / XL), Reduce Motion (phone / reduced: the motion service resolves it with the wall's level); `asked` (Who's exploring answered) | `P.profile.{audience, length, style, mode, text, motion, asked}` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | core/profile (setProfile, profileForget), editor/kit (the scope bar), phone/settings, audiences/audiences (Who's exploring), guidance/scenes (the scenes' own visitors) |
 | `gdVisitor` | the guidance's memory of the visitor: this visit, every visit, what was used and seen, the prefs | `P.gdVisitor` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | guidance/editor, guidance/scenes, guidance/service |
@@ -219,8 +219,10 @@ uses the Playful style's value.", or "the visitor sees nothing here") and the ba
 list linking each to its row). The shipped defaults are expanded into their cells once every module has loaded (`scopeExpandAll`,
 `core/boot.js`): every combination holds the value the phone showed for it, and a design field's shipped value is recorded as every
 style's own (`SCOPE_SHIPPED`). **Migration** (`scopeRekey`, same pass): a table keyed by other dimensions than its declaration (an older
-config: the card's named looks were Style · Audience) is re-keyed: each new cell takes the old cell of the same options, the visitor's
-default option (Explorer) standing for a dimension the field no longer has, so nothing changes for the default visitor. Undo names a step
+config: the card's named looks were Style · Audience), or by an option a dimension renamed (`SCOPE_RENAMED`, the one rule: the three
+audiences became two, call 33 d: Explorer's cell is Expert's, Family's Fun's, the old Expert's is dropped), is re-keyed: each new cell takes
+the old cell of the same options, the visitor's default option (Expert) standing for a dimension the field no longer has, so nothing
+changes for the default visitor. Undo names a step
 that wrote a cell by the row, the value and the cell's options ("Undo: Accent → Garden (Premium · Dark)", `core/undo.js` steps `{d, label}`).
 Unity: the ProfileValues service (a cell table per field) over the ScopeDimensions asset.
 
@@ -229,12 +231,11 @@ Unity: the ProfileValues service (a cell table per field) over the ScopeDimensio
 | `D.app.theme.{accent, roundness, density, glass, motion, edges, cards, shadows, focus}` | design: Style · Mode | 4 each (36) | each style's own option (`core/theme.js`: the style option's `own`; Playful's Cobalt, Round, Solid, call 33 h) in that style's cells; no style pick over a cell |
 | `D.wall.theme.<same>` | design: Style · Mode | 4 each, when the wall sets it (absent = the app's, D23) | the wall's override, in every cell |
 | `D.app.components.<id>.<key>`, the 5 options that vary (iconButton surface, chip / segmented / choice selected, type eyebrow) | design: Style · Mode (`varies: "design"`) | 4 each (20) | Playful's component picks (the theme's look option `components`, gone) into the Playful cells: the option's `def` is one value per style |
-| `D.card.secCfg.{start, divSec, divider, motion}`, `D.card.sections.*.start`, `D.card.cardCfg.topBand` | design: Style · Mode (a named look; call 37 a moved it from Style · Audience) | 4 each | Explorer's value (the shipped one) in every cell; an older table keyed by audience re-keyed to Explorer's of its style |
-| `D.guide.azuStyle`, `D.guide.azuModel` | the row's own: Audience (who the visitor meets, whatever the style) | 3 each (6) | the guide's mascot in every cell; each audience's character (`D.app.audiences.<a>.character`, gone, all "Same as the guide") into its own cells |
+| `D.card.secCfg.{start, divSec, divider, motion}`, `D.card.sections.*.start`, `D.card.cardCfg.topBand` | design: Style · Mode (a named look; call 37 a moved it from Style · Audience) | 4 each | the shipped value in every cell; an older table keyed by the three audiences re-keyed to Explorer's of its style |
+| `D.guide.azuStyle`, `D.guide.azuModel` | the row's own: Audience (who the visitor meets, whatever the style) | 2 each (4: Expert, Fun) | the guide's mascot in every cell; each audience's character (`D.app.audiences.<a>.character`, gone, all "Same as the guide") into its own cells |
 
 **The stores that wait** (not declared yet; their readers keep them until their round):
-- The audiences' content choices (`mascotLife`, `guidancePreset`) and the audiences' keys (explorer / family / expert → Expert · Fun,
-  call 38): P3.5b3b. An audience holds no design value (call 37 a: its roundness, density and ornaments are gone) nor a `style` or `length`
+- The audiences' content choices (`mascotLife`, `guidancePreset`), keyed `expert` / `fun` (call 38), not cells yet. An audience holds no design value (call 37 a: its roundness, density and ornaments are gone) nor a `style` or `length`
   (call 36 c: the dimensions are independent; each starts on its own visitor default, App › 1.1).
 - The audience words `D.words.ov`: P3.5b5 (words by Language · Audience). Every `{en, pt}` word: P3.5b4-b5.
 - What shows (call 34: tags on the content, never cells): a block's `hidden` per audience, a step's `len` and Keep / Skip, a section's

@@ -4,12 +4,12 @@
 // ⚠ tooltip). Real clicks on the scope bar and the Editor, a real key for the clear.
 // [playful] with the bar on Playful · Light (real clicks), App › 1.2's Accent Garden, Roundness Sharp and Glass Blurred camera (real
 //   clicks) each show on the phone at once (its class and its token), in that cell alone; no style pick wins over a cell;
-// [design] the audience (Family, Explorer, Expert by real clicks on the bar) changes no class of the phone, no token and no ornament (the
+// [design] the audience (Expert and Fun by real clicks on the bar) changes no class of the phone, no token and no ornament (the
 //   eyebrow's sticker, the drop cap, the dividers), in Premium and Playful, Light and Dark; 1.1's audience table has no Roundness,
 //   Density nor Ornaments row;
 // [migrate] every field that moved from Style · Audience to Style · Mode (the card's named looks) holds one cell per style and mode, each
-//   the value Explorer's cell held (its shipped value: Tiles, None, Fade...); a table still keyed by audience (an older config) is
-//   re-keyed on load, each new cell taking Explorer's value of its style;
+//   the default audience's value (its shipped value: Tiles, None, Fade...); a table still keyed by the three old audiences (an older
+//   config) is re-keyed on load, each new cell taking Explorer's value of its style (core/scope.js's SCOPE_RENAMED: Explorer's is Expert's);
 // [empty] a cleared design cell (Delete on Accent, Playful · Dark) shows the Playful style's own Cobalt on the phone (its class and its
 //   token), its row ⚠ says "Empty for Playful · Dark: uses the Playful style's value.", nothing pressed; an empty component option shows
 //   the style's own value too; an empty word (a field of the kind words) is "" and its ⚠ says the visitor sees nothing;
@@ -74,10 +74,10 @@ const fs = require('fs'), path = require('path');
     await bar(p, 'style', st); await bar(p, 'mode', md);
     await R('goScreen("card",{stop:"full",reset:true});renderPhone(false);""'); await W(250);
     const seen = {};
-    for (const a of ['explorer', 'family', 'expert']) { await bar(p, 'audience', a); seen[a] = await look() }
-    if (seen.family !== seen.explorer || seen.expert !== seen.explorer) diff.push({ st, md, explorer: seen.explorer, family: seen.family !== seen.explorer ? seen.family : 'same', expert: seen.expert !== seen.explorer ? seen.expert : 'same' });
+    for (const a of ['expert', 'fun']) { await bar(p, 'audience', a); seen[a] = await look() }
+    if (seen.fun !== seen.expert) diff.push({ st, md, expert: seen.expert, fun: seen.fun });
   }
-  ok('[design] the audience changes no class, token or ornament on the phone (Family, Explorer, Expert by real clicks), in Premium and Playful, Light and Dark', diff.length === 0, diff.slice(0, 1));
+  ok('[design] the audience changes no class, token or ornament on the phone (Expert, Fun by real clicks), in Premium and Playful, Light and Dark', diff.length === 0, diff.slice(0, 1));
   await R('ui.tab="app";ui.op={"n:1.1":true,"ap:prof":true,"s8look":true};renderEditor();""'); await W(300);
   const audRows = await R('JSON.stringify([].map.call(ed.querySelectorAll(\'[data-fo="s8look"] .tbl tbody tr td:first-child\'),function(t){return t.textContent}))');
   ok('[design] 1.1\'s audience table: no Roundness, Density nor Ornaments row (Age band, The mascot, Guidance level: content only)', audRows.indexOf('Age band') >= 0 && audRows.indexOf('The mascot') >= 0 && !/Roundness|Density|Ornaments/.test(audRows), audRows);
@@ -88,9 +88,9 @@ const fs = require('fs'), path = require('path');
   const mig = JSON.parse(await R('JSON.stringify(' + JSON.stringify(MOVED) + '.concat(D.card.sections.map(function(s,i){return"D.card.sections."+i+".start"})).map(function(p){var t=getPath(p);' +
     'return[p,(scopeDims(p)||[]).join(),Object.keys(t).sort().join(),Object.keys(t).every(function(k){return t[k]===SCOPE_SHIPPED[p]}),SCOPE_SHIPPED[p]]}))'));
   const keys4 = 'style:playful|mode:dark,style:playful|mode:light,style:premium|mode:dark,style:premium|mode:light';
-  ok('[migrate] every moved field (the card\'s named looks, every section\'s start) declares Style · Mode and holds its four cells, each Explorer\'s (shipped) value', mig.length > 5 && mig.every(m => m[1] === 'style,mode' && m[2] === keys4 && m[3]), mig.filter(m => !(m[1] === 'style,mode' && m[2] === keys4 && m[3])).concat(mig.length ? [] : ['none']));
+  ok('[migrate] every moved field (the card\'s named looks, every section\'s start) declares Style · Mode and holds its four cells, each the default audience\'s (shipped) value', mig.length > 5 && mig.every(m => m[1] === 'style,mode' && m[2] === keys4 && m[3]), mig.filter(m => !(m[1] === 'style,mode' && m[2] === keys4 && m[3])).concat(mig.length ? [] : ['none']));
   const named = Object.fromEntries(mig.map(m => [m[0], m[4]]));
-  ok('[migrate] ...Explorer\'s values as the phone showed them: the start Tiles, the divider None, the top band Fade', named['D.card.secCfg.start'] === 'tiles' && named['D.card.secCfg.divider'] === 'none' && named['D.card.cardCfg.topBand'] === 'fade', named);
+  ok('[migrate] ...the default audience\'s values as the phone showed them: the start Tiles, the divider None, the top band Fade', named['D.card.secCfg.start'] === 'tiles' && named['D.card.secCfg.divider'] === 'none' && named['D.card.cardCfg.topBand'] === 'fade', named);
   const old = await R('var keep=JSON.stringify(D.card.cardCfg.topBand);D.card.cardCfg.topBand={"style:premium|audience:family":"glass","style:premium|audience:explorer":"fade","style:premium|audience:expert":"none","style:playful|audience:family":"none","style:playful|audience:explorer":"glass","style:playful|audience:expert":"fade"};' +
     'scopeExpandAll();var r=JSON.stringify(D.card.cardCfg.topBand);D.card.cardCfg.topBand=JSON.parse(keep);r');
   ok('[migrate] a table still keyed by audience (an older config) is re-keyed on load: each Style · Mode cell takes Explorer\'s value of its style (Premium Fade, Playful Glass)',
@@ -107,7 +107,7 @@ const fs = require('fs'), path = require('path');
   await R('undo();""'); await W(200);
   const comp = await R('var pa="D.app.components.chip.selected",t=getPath(pa),k=scopeKey(pa,{style:"playful",mode:"dark"}),keep=t[k];t[k]="";var v=[pv(pa,{style:"playful",mode:"dark"}),scopeOwn(pa,{style:"playful",mode:"dark"}),pv(pa,{style:"premium",mode:"dark"})];t[k]=keep;JSON.stringify(v)');
   ok('[empty] an empty component option shows the style\'s own value (the chip\'s Selected on Playful: its Playful default)', JSON.parse(comp)[0] !== '' && JSON.parse(comp)[0] === JSON.parse(comp)[1], comp);
-  const wd = await R('scopeDeclare("D.t11o.word","words");D.t11o={word:{}};var c={lang:"en",audience:"family"};JSON.stringify([pv("D.t11o.word",c),scopeIsDesign("D.t11o.word"),scopeEmptyTip("D.t11o.word",c)])');
+  const wd = await R('scopeDeclare("D.t11o.word","words");D.t11o={word:{}};var c={lang:"en",audience:"fun"};JSON.stringify([pv("D.t11o.word",c),scopeIsDesign("D.t11o.word"),scopeEmptyTip("D.t11o.word",c)])');
   ok('[empty] an empty word (a field of the kind words) is "" (nothing shows) and its ⚠ says the visitor sees nothing', JSON.parse(wd)[0] === '' && JSON.parse(wd)[1] === false && /the visitor sees nothing here/.test(JSON.parse(wd)[2]), wd);
   await R('SCOPE_FIELDS.pop();SCOPE_DIMS_OF={};SCOPE_FIELD_OF={};delete D.t11o;""');
 

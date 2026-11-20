@@ -79,7 +79,7 @@ function voiceIdLabel(id){if(id==="device")return"The phone's voice";var q=Strin
 
 /* ----- the device voices: the browser loads them lazily (the first getVoices() is empty) ----- */
 var VOICES=[];function loadVoices(){if(window.speechSynthesis)VOICES=speechSynthesis.getVoices()||[];return VOICES.length}
-if(window.speechSynthesis){loadVoices();var voicesSeen=false;speechSynthesis.addEventListener("voiceschanged",function(){loadVoices();if(!voicesSeen&&VOICES.length){voicesSeen=true;try{renderEditor()}catch(e){}}})}
+if(window.speechSynthesis){loadVoices();var voicesSeen=false;speechSynthesis.addEventListener("voiceschanged",function(){loadVoices();if(!voicesSeen&&VOICES.length){voicesSeen=true;renderEditorLater()}})}
 /* the voices for a language, best first: the exact accent (pt-PT, en-GB), then natural / neural voices, then the rest */
 function voicesFor(lang){var want=[langLocale(lang),String(lang).split("-")[0]],out=[];
   want.forEach(function(w){VOICES.forEach(function(v){if((v.lang||"").replace("_","-").indexOf(w)===0&&out.indexOf(v)<0)out.push(v)})});
@@ -93,7 +93,7 @@ on("stopSpeech.before",function(){if(G.voiceWait){clearInterval(G.voiceWait);G.v
 
 /* ----- the voice sets (voicebench/out: rendered with a provider's key; out-private: Edge, on this computer only, never published) ----- */
 window.VOICESETS=window.VOICESETS||[];
-(function(){scriptFirst(["voicebench/out/voicesets.js","../voicebench/out/voicesets.js"],renderEditor);if(labLocal())scriptFirst(["voicebench/out-private/voicesets.js","../voicebench/out-private/voicesets.js"],renderEditor);
+(function(){scriptFirst(["voicebench/out/voicesets.js","../voicebench/out/voicesets.js"],renderEditorLater);if(labLocal())scriptFirst(["voicebench/out-private/voicesets.js","../voicebench/out-private/voicesets.js"],renderEditorLater);
   /* the published Lab (one artifact, at most 511 files): a set's lines come packed, a few scripts of data URIs (voicebench/pack.py,
      out/packs.js lists them); from this computer's disk the MP3s beside the manifest are read directly. Unity: the VoiceSet asset's clips */
   if(!labLocal()){var l=document.createElement("script");l.src="voicebench/out/packs.js";l.onerror=function(){};

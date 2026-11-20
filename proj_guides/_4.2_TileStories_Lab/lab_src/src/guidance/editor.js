@@ -49,7 +49,7 @@ TX_DOM.hint_navbar="shown over the Navigation Bar in its cue";TX_DOM.gd_how="sho
 ["how_grab","how_settings","how_bar","how_locate","how_block"].forEach(function(k){TX_DOM[k]="said in How to use the card's walkthrough"});
 TX_DOM.mascot_joke_1="shown in A joke's bubble (Fun › Play), the least seen of its variants";TX_DOM.mascot_joke_2=TX_DOM.mascot_joke_1;TX_DOM.mascot_joke_3=TX_DOM.mascot_joke_1;
 TX_DOM.mascot_water="shown in the water break's bubble, between two tour steps";TX_DOM.mascot_hungry="shown in the cookie's bubble, before the tour's last step";
-TX_DOM.gd_hunt="shown in the treasure hunt invitation (Family, after a card)";TX_DOM.gd_season_antonio="shown as the seasonal line in its window of dates";TX_DOM.gd_season_xmas=TX_DOM.gd_season_antonio;TX_DOM.gd_season_1755=TX_DOM.gd_season_antonio;
+TX_DOM.gd_hunt="shown in the treasure hunt invitation (Fun, after a card)";TX_DOM.gd_season_antonio="shown as the seasonal line in its window of dates";TX_DOM.gd_season_xmas=TX_DOM.gd_season_antonio;TX_DOM.gd_season_1755=TX_DOM.gd_season_antonio;
 ["ptj_painting_1","ptj_torreao_1","ptj_river_1"].forEach(function(k){TX_DOM[k]="shown in its point's joke when the point settles in the middle"});
 TX_DOM.gd_fewer="shown after a long press on a tip";TX_DOM.gd_fewer_yes="shown after a long press on a tip";TX_DOM.gd_fewer_no="shown after a long press on a tip";
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guidance\\.|"));
@@ -164,7 +164,7 @@ function gdSaysGroup(it,p,k){var lpp=it.perPoint?row("Lines per point",pseg(p+"c
   var shown=[].concat(it.says||[]);Object.keys(it.saysAud||{}).forEach(function(a){shown.push(it.saysAud[a])});if(it.saysBack)shown.push(it.saysBack);
   return row("Says",gdSaysHtml(it),(it.pick==="least"?"One of these: the variant this visitor has seen least shows (ties: the first). ":"1 to 4 variants that come in turn, never the same twice in a row (a per-point item turns through them across its points). ")+"Each line once, in each language side by side (Languages &amp; Terms has the same words). The slots: {point} the point it is about, {year} that point's year, {button} the ✦ (or its word), {min} a tour's minutes"+(it.tap==="hunt"||it.button==="hunt"?", {thing} the point the treasure hunt asks for":"")+". ▸ shows the item saying it.")+
     lpp+
-    row("Per audience",gdAudHtml(it),"Optional: its own line for Family, Explorer or Expert (an empty line falls back to Says). ▸ shows it as that audience.")+
+    row("Per audience",gdAudHtml(it),"Optional: its own line for Expert or Fun (an empty line falls back to Says). ▸ shows it as that audience.")+
     row("Returning visitor",gdBackHtml(it),"Optional: the line a returning visitor gets (Welcome back…); an empty line falls back to Says.")+
     gdOtherWords(it,shown)+spoken}
 /* the item's words not in the list above (a card's own line, a chip's word…): Languages & Terms' table of them */
@@ -638,7 +638,7 @@ ed.addEventListener("pointerdown",function(e){var sv=e.target.closest&&e.target.
   document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up)},true);
 ed.addEventListener("keydown",function(e){var dt=e.target.closest&&e.target.closest("[data-gdsimdot]");if(dt&&(e.key==="Enter"||e.key===" ")){e.preventDefault();dt.dispatchEvent(new MouseEvent("click",{bubbles:true}))}},true);
 /* the simulator runs when its foldout opens */
-ed.addEventListener("toggle",function(e){var d=e.target;if(d.dataset&&d.dataset.fo==="gd:sim"&&d.open&&!d.querySelector("#gdsimtl")&&!edQuiet(d))setTimeout(renderEditor,0)},true);
+ed.addEventListener("toggle",function(e){var d=e.target;if(d.dataset&&d.dataset.fo==="gd:sim"&&d.open&&!d.querySelector("#gdsimtl")&&!edQuiet(d))renderEditorLater()},true);
 on("renderEditor.after",function(){gdSimTrack()});
 /* ----- round 5's rows' demos: the change re-runs the simulator; the phone plays the two visit-minutes where something moved, ×10 (each dot's
    item at its moment, the chip saying what moved); the old ×10 chip demos stay for the rows that had them ----- */
@@ -899,7 +899,7 @@ function gdSeqFo(){var inner='<div class="note">The In order sequences: How to u
 function gdPagesRunWords(){var g=gdGroupById("pages"),pl=gdPagesPlan(),sec=gdPagesSecs(pl),w=gdPageOf("wall");
   if(!g||g.on===false)return"First pages Off: a first run opens on the wall (the camera's own request first, while it is not allowed). Who's exploring: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+".";
   return"A first run now: "+pl.map(function(x){return x.label}).concat(["the wall"+(w&&w.on?" (its short line)":"")]).join(" → ")+" · about "+sec+" s"+(sec>GD_PAGE_RUN_MAX?": over "+GD_PAGE_RUN_MAX+" s, shorten a page or turn one Off":", under "+GD_PAGE_RUN_MAX+" s")+
-    ". Who's exploring: "+(D.app.onboarding.askAudience==="start"?"asked here":D.app.onboarding.askAudience==="card"?"asked on the first card, not here":"never asked (Explorer)")+" (App › Profiles › Who's exploring › Where to ask)."}
+    ". Who's exploring: "+(D.app.onboarding.askAudience==="start"?"asked here":D.app.onboarding.askAudience==="card"?"asked on the first card, not here":"never asked (the default audience)")+" (App › Profiles › Who's exploring › Where to ask)."}
 function gdPagesFo(g){var gp=gdGroupPath(g.id),its=g.items.map(function(id){return D.guidance.items[id]}).filter(function(x){return x&&!x.deleted});
   var body='<div class="note">'+esc("In order, at the app's start, on a first run only; the scheduler is quiet while it runs. Every page can be skipped: Skip skips the rest of the intro (the camera's own request still comes: the app never goes on to the wall without the camera). Later launches: no pages, the Opening message's Welcome back (Overall › Remember across visits Off: every launch is a first). No carousel of benefits, no account, no tutorial of the card before a card exists.")+'</div>'+
     row("On",pseg(gp+"on",["true","false"],["On","Off"]),"Off: no pages; a first run opens on the wall (the camera's own request still comes first while it is not allowed).")+
@@ -1152,7 +1152,7 @@ function gdDemoBeatField(id,f){var it=D.guidance.items[id];if(!it)return;if(!it.
   if(f==="answers"&&it.beat==="breather"&&it.answers==="nothing"){gdDemoBeat(id,gdBeatChipWords(id,f));return}
   if(it.beat==="promise"&&f==="expert"){var keep=P.profile.audience;P.profile.audience="expert";gdDemoBeat(id,gdBeatChipWords(id,f));P.profile.audience=keep;return}
   /* round 13: Don't say it!'s game rows: the span playing (a slip's window, a false tap's Nope!), the result with the slip played back */
-  if(it.beat==="word"&&(f==="tapWin"||f==="falseTaps"||f==="auds.family"||f==="auds.explorer")){gdDemoWord(f==="falseTaps"?"nope":"span",gdBeatChipWords(id,f));return}
+  if(it.beat==="word"&&(f==="tapWin"||f==="falseTaps"||f==="auds.expert"||f==="auds.fun")){gdDemoWord(f==="falseTaps"?"nope":"span",gdBeatChipWords(id,f));return}
   if(it.beat==="word"&&f==="slipBack"){gdDemoWord("result",gdBeatChipWords(id,f));return}
   if(it.beat==="find"&&(f==="giveUp"||f==="hintAfter")){gdDemoFind(f==="giveUp"?"giveup":"hint",gdBeatChipWords(id,f));return}
   gdDemoBeat(id,gdBeatChipWords(id,f))}

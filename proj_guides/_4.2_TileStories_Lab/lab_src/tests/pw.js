@@ -21,8 +21,9 @@ function labUrl(hash) {
   return 'http://localhost:' + PORT + '/lab_src/tilestories-lab.html' + (hash || '');
 }
 // The tests' one navigation limit (page.goto, reload, a click that navigates): every page and context a test opens takes it, so no file
-// sets its own. 120 s: the Lab's page reaches "load" in 18-45 s on this computer (the voice sets' and the music's scripts it adds before
-// load each redraw the whole Editor on their onload, 5-9 s each), and Playwright's own 30 s cut runs short. A goto with its own timeout keeps it
+// sets its own. 120 s: the Lab's page reaches "load" in about 5 s on this computer (its late arrivals, the voice sets' and the music's
+// scripts among them, fold into one Editor redraw after the load event: editor/shell.js's renderEditorLater), and the limit leaves room for
+// a slow machine or a busy CPU. A goto with its own timeout keeps it
 const NAV_TIMEOUT_MS = 120000;
 // chromium as Playwright's, but each browser it launches sets NAV_TIMEOUT_MS on every page and context it opens
 const chromium = Object.create(pw.chromium);

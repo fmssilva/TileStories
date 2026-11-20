@@ -13,6 +13,13 @@ function renderEditor(){if(noDraw)return;emitLatestFirst("renderEditor.before");
 /* a toggle that is the draw's own (a foldout drawn open), not the developer's */
 function edQuiet(d){return!!d._rt||performance.now()-lastRender<150}
 function renderAll(keep){if(noDraw)return;renderEditor();renderPhone(keep)}
+// A redraw asked for later: by something that arrives late (a script's onload, an event, a promise's answer) or after a click's task.
+// One renderEditor runs once, after the last ask: while the page loads, after its load event (the voice sets', the music's, the
+// browser's voices and the Claude connection: one whole-Editor draw for all of them, not one each); once loaded, after the current task,
+// every ask in between folded into it
+var edLaterT=0,edLaterHeld=false;
+function renderEditorLater(){if(document.readyState!=="complete"){if(!edLaterHeld){edLaterHeld=true;window.addEventListener("load",function(){edLaterHeld=false;renderEditorLater()},{once:true})}return}
+  clearTimeout(edLaterT);edLaterT=setTimeout(function(){edLaterT=0;renderEditor()},0)}
 /* ---------- a page opened from disk (file://) ---------- */
 /* it runs, but cannot load the 3D mascot's models nor read a picture back (Photo of the view, the mascot's measured figure): the
    moment one is asked for, one line above every tab says so (no silent fallback). Over http (tools/serve.py, the published Lab) never */

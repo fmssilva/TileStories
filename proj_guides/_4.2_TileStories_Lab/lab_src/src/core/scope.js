@@ -104,17 +104,29 @@ function scopeEmptyAll(){var out=[];SCOPE_FIELDS.forEach(function(f){scopeExpand
 function scopeFull(path,v){var t={};scopeCombos(scopeDims(path)).forEach(function(c){t[scopeKey(path,c)]=typeof v==="function"?v(c):v});return t}
 // On load: every declared field still holding a plain value (the shipped defaults, an older config, a restored list) is expanded into
 // its cells, the value the phone showed for every combination (recorded as its shipped value); a table keyed by other dimensions (an
-// older config: the card's named looks were Style · Audience until call 37 a) is re-keyed (scopeRekey); a field already in its cells,
-// or a wall field not set, is left as it is
+// older config: the card's named looks were Style · Audience until call 37 a) or by an option a dimension renamed (the three audiences
+// until call 33 d) is re-keyed (scopeRekey); a field already in its cells, or a wall field not set, is left as it is
 function scopeExpandAll(){var n=0;SCOPE_FIELDS.forEach(function(f){scopeExpandPaths(f[0]).forEach(function(p){var v=getPath(p);
     if(v===undefined)return;if(v!==null&&typeof v==="object"){if(scopeOtherKeys(p,v)){setPath(p,scopeRekey(p,v));n++}return}
     SCOPE_SHIPPED[p]=v;setPath(p,scopeFull(p,v));n++})});return n}
-/* a table whose keys name other dimensions than its field's declaration */
-function scopeOtherKeys(path,t){var d=scopeDims(path).join();return Object.keys(t).some(function(k){return k.split("|").map(function(x){return x.split(":")[0]}).join()!==d})}
-// Migrate a table keyed by other dimensions: each new cell takes the old cell of the same options, the visitor's default option (App ›
-// 1.1) standing for a dimension the field no longer has (Explorer for the audience: nothing changes for the default visitor); a
-// dimension the old keys lacked takes the same value in each of its options; with no old cell, the new cell is empty
-function scopeRekey(path,t){var d=scopeDims(path),def=profileDims(profileDefaults()),old=Object.keys(t).map(function(k){var o={};
-    k.split("|").forEach(function(x){var i=x.indexOf(":");o[x.slice(0,i)]=x.slice(i+1)});return{o:o,v:t[k]}});
+/* the options a dimension renamed (call 33 d: the three audiences became two): an older config's cell keyed by one is read as the cell
+   of its new option, and an option left out (the old Expert's own picks, which do not carry) is dropped. Read only by scopeRekey, on
+   load: no reader ever meets an old option */
+var SCOPE_RENAMED={audience:{explorer:"expert",family:"fun"}};
+/* a cell key's options, {dim: option} */
+function scopeKeyOpts(k){var o={};k.split("|").forEach(function(x){var i=x.indexOf(":");o[x.slice(0,i)]=x.slice(i+1)});return o}
+/* a table of an older config: its keys name other dimensions than its field's declaration, or an option a dimension renamed */
+function scopeOtherKeys(path,t){var d=scopeDims(path).join();return Object.keys(t).some(function(k){var o=scopeKeyOpts(k);
+  return Object.keys(o).join()!==d||Object.keys(o).some(function(dim){return SCOPE_RENAMED[dim]&&SCOPE_RENAMED[dim].hasOwnProperty(o[dim])})})}
+// Migrate a table of an older config: its renamed options first (SCOPE_RENAMED: Explorer's cell becomes Expert's, Family's Fun's; a
+// table that names one is old, so its own "expert" is the old Expert's and is dropped); then each new cell takes the old cell of the same
+// options, the visitor's default option (App › 1.1) standing for a dimension the field no longer has (Expert for the audience, Explorer's
+// before: nothing changes for the default visitor); a dimension the old keys lacked takes the same value in each of its options; with no
+// old cell, the new cell is empty
+function scopeRekey(path,t){var d=scopeDims(path),def=profileDims(profileDefaults()),keys=Object.keys(t),
+    renamed=function(dim){var m=SCOPE_RENAMED[dim];return m&&keys.some(function(k){return m.hasOwnProperty(scopeKeyOpts(k)[dim])})?m:null},
+    old=keys.map(function(k){var o=scopeKeyOpts(k);
+      Object.keys(o).forEach(function(dim){var m=renamed(dim);if(m)o[dim]=m.hasOwnProperty(o[dim])?m[o[dim]]:null});
+      return{o:o,v:t[k]}}).filter(function(x){return Object.keys(x.o).every(function(dim){return x.o[dim]!==null})});
   return scopeFull(path,function(c){var m=old.filter(function(x){return Object.keys(x.o).every(function(dim){return x.o[dim]===(d.indexOf(dim)>=0?c[dim]:def[dim])})})[0];
     return m&&!scopeEmpty(m.v)?m.v:""})}

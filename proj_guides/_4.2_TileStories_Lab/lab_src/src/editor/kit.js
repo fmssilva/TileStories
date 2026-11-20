@@ -201,4 +201,4 @@ document.addEventListener("click",function(e){var t=e.target.closest&&e.target.c
   var q=t.dataset.pf.split("|");scopeHoldBack();setProfile(q[0],q[1],"bar");
   /* light / dark only repaints the phone at once (every marked root swaps its class); the Editor then shows the new mode's cells,
      drawn after the click's task so the phone's swap stays instant. The rest redraws the Editor and the phone */
-  if(q[0]==="mode"){modeInPlace();setTimeout(renderEditor,0)}else renderAll(true)});
+  if(q[0]==="mode"){modeInPlace();renderEditorLater()}else renderAll(true)});

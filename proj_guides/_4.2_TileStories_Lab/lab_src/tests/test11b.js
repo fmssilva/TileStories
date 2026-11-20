@@ -27,8 +27,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();stateHide();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
-    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
+    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
+    'Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"half",reset:true});ui.tab="card";ui.level=9;ui.op={s5states:true};renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
@@ -143,17 +143,18 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await bar(p, 'text', 'm');
   await R('ui.tab="app";ui.level=9;ui.op={"n:1.3":true,"n:onb":true,"s8onb":true};renderEditor();""'); await tap('#ed [data-onbtry]'); await W(400);
   const who = await J('(function(){var o=ph.querySelector(".onb");if(!o)return"null";return JSON.stringify({opts:o.querySelectorAll(".ts-choice__opt[data-onb] .ts-choice__icon svg.ts-icon").length,skip:!!o.querySelector(".ts-btn--text[data-onb=skip]"),title:getComputedStyle(o.querySelector(".onb-t")).fontSize,bg:getComputedStyle(o).backgroundColor})})()');
-  if (!who || who.opts !== 3 || !who.skip || who.title !== await tok('font-size', '--ts-size-title') || who.bg !== await tok('background-color', '--ts-sheet-open')) panBad.push("who's exploring " + JSON.stringify(who));
-  await p.locator('#ph .onb [data-onb="family"]').click(); await W(400);
-  await R('goScreen("card",{stop:"full"});renderAll(false);""'); await W(300);
-  const orn = await J('(function(){var e=scr.querySelector(".ts-opener__eyebrow");return JSON.stringify({orn:ph.dataset.orn,bg:e?getComputedStyle(e,"::before").backgroundImage+" | "+getComputedStyle(e,"::before").backgroundColor:null})})()');
-  const acc = await tok('color', '--ts-accent'), bgT = await tok('color', '--ts-bg');
-  if (orn.orn !== 'stickers' || !orn.bg || orn.bg.indexOf(acc) < 0 || orn.bg.indexOf(bgT) < 0) panBad.push('family ornament ' + JSON.stringify(orn) + ' accent ' + acc + ' bg ' + bgT);
-  await R('setProfile("audience","explorer");renderAll(true);goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(400);
+  if (!who || who.opts !== 2 || !who.skip || who.title !== await tok('font-size', '--ts-size-title') || who.bg !== await tok('background-color', '--ts-sheet-open')) panBad.push("who's exploring " + JSON.stringify(who));
+  await p.locator('#ph .onb [data-onb="fun"]').click(); await W(400);
+  /* a tap on Fun changes no design (call 37 a: the audience changes only content): no ornament, the opener's eyebrow and the phone's
+     classes as Expert's */
+  const eyeOf = async () => { await R('goScreen("card",{stop:"full"});renderAll(false);""'); await W(300); return J('(function(){var e=scr.querySelector(".ts-opener__eyebrow");return JSON.stringify({aud:audienceNow(),orn:ph.dataset.orn||"",cls:ph.className,bg:e?getComputedStyle(e,"::before").backgroundImage+" | "+getComputedStyle(e,"::before").backgroundColor:null})})()') };
+  const ornFun = await eyeOf(); await R('setProfile("audience","expert");""'); const ornExp = await eyeOf();
+  if (ornFun.aud !== 'fun' || ornExp.aud !== 'expert' || ornFun.orn || ornFun.bg === null || ornFun.bg !== ornExp.bg || ornFun.cls !== ornExp.cls) panBad.push('fun look ' + JSON.stringify([ornFun, ornExp]));
+  await R('setProfile("audience","expert");renderAll(true);goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(400);
   await tap('#ph .xp-open .ts-btn'); await W(300);
   const xp = await J('(function(){var x=scr.querySelector(".xp");if(!x)return"null";return JSON.stringify({rows:x.querySelectorAll(".ts-list .ts-row[data-xpopen]").length,pois:poiList().length,close:!!x.querySelector(".ts-ibtn[data-xpwall]"),bg:getComputedStyle(x).backgroundColor,title:getComputedStyle(x.querySelector(".xp-h b")).fontSize})})()');
   if (!xp || xp.rows !== xp.pois || !xp.close || xp.bg !== await tok('background-color', '--ts-bg') || xp.title !== await tok('font-size', '--ts-size-display')) panBad.push('explore ' + JSON.stringify(xp));
-  ok('[panels] Settings (a real tap on the card\'s disc: the sheet at Full, its segmented groups and the feedback switch, the sheet\'s ground and radius; a tap on Dark checks it), See it as at Text S (the chip row and chips, its label the eyebrow role, nothing under 13), Who\'s exploring (the Try row: three option cards with their icons, Skip a text button, the title role; a tap on Family puts the ornament on the accent and the page ground), Explore (a tap on the wall\'s button: one row per point in the list, the close an icon button, the page ground, the display title)',
+  ok('[panels] Settings (a real tap on the card\'s disc: the sheet at Full, its segmented groups and the feedback switch, the sheet\'s ground and radius; a tap on Dark checks it), See it as at Text S (the chip row and chips, its label the eyebrow role, nothing under 13), Who\'s exploring (the Try row: two option cards with their icons, Skip a text button, the title role; a tap on Fun changes no design: no ornament, the eyebrow and the classes as Expert\'s), Explore (a tap on the wall\'s button: one row per point in the list, the close an icon button, the page ground, the display title)',
     panBad.length === 0, panBad.slice(0, 5));
 
   // ---------- [assets] ----------
