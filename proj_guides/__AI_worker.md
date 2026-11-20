@@ -19,103 +19,99 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b5 (words by audience: each content word is a Language · Audience cell, edited with the bar; the core run's reds), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b6 (what shows, as tags: each block, story row, guide step and place says the visit lengths and audiences it is for), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited. Every edit lands only in those options' cells, and the phone shows it at once. b1 to b4 are done:
+**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited. Every edit lands only in those options' cells, and the phone shows it at once. b1 to b5 are done:
 - the core, the bar, and editing on any option;
 - the ⚠ and Undo with options;
 - design by Style and Mode only;
 - the audiences Expert · Fun;
-- each word as one box in the bar's language (b4).
+- each word as one box in the bar's language (b4);
+- the content's words by Language · Audience, one word list (b5).
 
-**This round, b5, makes the content's words vary by Audience as well as Language.** It does this the same way as every other declared field (calls 33 g, 34, 35, 37 b):
-- **Today:** the content words are `{en, pt}`. Fun's own words are overrides (`D.words.ov`, `setOv`), edited in the 3.3.9 grid "What each audience reads". Fun inherits Expert's text field by field.
-- **After b5:** each content word is a cell table keyed `lang|audience` and read through `pv`. Its box (b4's `kWords`) edits the cell of the bar's Language and Audience. The 3.3.9 grid goes, because the bar replaces it (the survey's §7 point 5: per-audience columns are a pattern the bar replaces).
+**This round, b6, makes "what shows" a set of tags on the content** (call 34). How it looks and how it is said are cells, one value per option. What shows is not: the author writes the full version once and restricts it.
+- **Today**, "what shows" lives in four places:
+  - `D.app.audiences[a].hidden[ref]`: the blocks hidden for an audience, edited in 3.3.7 Card › "Shown to each audience";
+  - a guide step's `len` ("notquick" / "deep"), edited in the step's "Visit length" row;
+  - a step's Keep / Skip (call 21);
+  - `D.app.times[t].shortTour` / `deepDive`, two flags per visit length (App › times; read by `stepFits` and Tell me more's `tmLover`).
+- **After b6**, each block, story row (paragraph), guide step and place carries **one tag set**:
+  - **its visit length:** From Quick (every visit) / From Classic / Deep only;
+  - **its audiences:** Expert, Fun (both by default).
+  - **No tag means every visit length and every audience.** A new block, row, step or place is for everyone by default.
+  - **Topics** join the same tag set in P4. Leave room for them in the shape, but build nothing for them.
+- **One reader** answers "is this item shown for these options?" for every kind, the way `pv` reads a cell.
+  - `stepFits`, the card's hidden blocks, the story's rows, Tell me more's deep parts and the places all go through it.
+  - **No reader looks at a visit length's flags.** `shortTour` and `deepDive` go: Quick is "items from Quick", and Deep adds the Deep-only items and Tell me more's deep parts.
+- **Visit length stays a bar dimension:** for the preview, and for the pace's numbers (places, pointers, tips per tour), which are cells.
 
-**It also fixes the reds of the core run at ce9123a and the tests b4 left stale, and it counts every empty word on the bar** (call 41).
+**It also does two more things:**
+- the first-sentence option of call 42 (b);
+- the stale tests b5 named, plus test9ja's toast.
 
 **The model:**
-- In `_4.2_Lab_Merge_Plan.md` §5, read calls 33, 34, 35, 37, 40 and 41 in full, plus the "P3.5b3b done" and "P3.5b4 done" texts under item 33.
-- Then the survey `lab_src/tools/p35b_map.md`: §6.1 "b5", for the files, the reader list and the risks, and §7 points 9 and 10.
-- **Visit length does not change words** (call 34). Ignore the survey's "and visit length".
+- In `_4.2_Lab_Merge_Plan.md` §5, read calls 21, 33, 34, 35, 37, 40, 41 and 42 in full, plus the "P3.5b4 done" and "P3.5b5 done" texts under item 33.
+- Then the survey `lab_src/tools/p35b_map.md`: §6.1 "b6", for the files and the risks, and §6.2 for the developer's answers.
+- **Call 34 replaces the survey where they differ.** "Shown by Audience" is not a set of cells; it is tags.
 
-**Which words vary by audience**
-- **The content's words**, kind `words` (Language · Audience). These are what a visitor reads and hears about the place:
-  - the story's paragraphs and headings;
-  - the blocks' texts;
-  - the guide's Says and its steps' words;
-  - Tell me more;
-  - the games' and the quiz's words;
-  - the terms' definitions;
-  - the hero title;
-  - the topic names;
-  - the mascot's introduction.
-  - Start from the fields 3.3.9 lists today (`ovFields`), then add every content word b4 moved to `kWords`.
-- **The app's own words** stay Language only, kind `ui` (or the name you find fits `core/scope.js`). These are the interface: CardStrings, Settings, the buttons, the onboarding's question, and the audience and visit-length names.
-- **Decided in one place:** the kind of each word family is declared once, the way `SCOPE_KINDS` and `scopeDeclare` declare the other fields. List the split in the report: which families are content and which are interface.
+**The migration** (one rule, in `scopeExpandAll` or beside it, as b3a and b5 did; no alias):
+- `D.app.audiences[a].hidden[ref]` becomes the block's audiences tag. A block hidden for Fun is tagged Expert only.
+- A step's `len` becomes its visit-length tag: "notquick" is From Classic, "deep" is Deep only.
+- **Keep / Skip** becomes the same tags: a skipped step is shown to no visit length. That leaves **one way to hide a step**.
+  - Read call 21 and say in the report what Skip became.
+- `D.app.times[*].shortTour` / `deepDive` go, along with App › times' two rows "A short tour" and "Deep dive". Name where their help text went.
+- The Story block's "Story length" (`tree.js` TODO) becomes its rows' visit-length tags.
+- **The phone must not change.** For each of the 6 combinations (Expert / Fun × Quick / Classic / Deep), the phone shows exactly what it shows at HEAD:
+  - the card's blocks and story rows;
+  - the guide's steps, in order;
+  - Tell me more's deep parts;
+  - the places.
+  - Pin it **first**: a `tests/test11s_base.json` taken at HEAD, before any change, the way b3b's `test11p_base.json` pinned the words.
 
-**The migration**
-- Every content word gets the four cells `en|expert`, `en|fun`, `pt|expert` and `pt|fun`.
-  - Expert's cells take today's text.
-  - Fun's cells take Fun's own words where they are written, and today's text elsewhere.
-  - So a Fun visitor and an Expert visitor read exactly what they read at HEAD. b3b's `test11p_base.json` already pins this field by field.
-- `D.words.ov` and its readers go: `ovMap`, `setOv`, `ovState`, `hashOf`, "Inherited", "Own words N of M".
-  - There is no default audience to inherit from (call 33 a). An edit on Expert never reaches Fun (call 35).
-  - "For everyone" copies a new text into the other audience's cell only where that cell is empty (b2b).
-- **Kept as a passive mark on the box:** an AI draft to review. It shows as a small "AI draft · to review" on that cell's box, and "Still right" clears it.
-- **Removed:** "Check: the default changed". It has no meaning without a default. Say so in the report.
-- One migration rule, in `scopeExpandAll`, as b3a and b3b did. No alias.
+**The Editor:** fast, with no per-field clicks (see the memory rule: modes, code declarations, passive signals).
+- **One widget** for the tags, in `editor/kit.js` (for example `kTags`), used by every kind: block, story row, step and place. It shows two chip groups:
+  - Visit length: From Quick · From Classic · Deep only;
+  - Audiences: Expert · Fun.
+  - It sits in the item's own foldout, where the step's "Visit length" row is today.
+- **Passive signals:**
+  - **A tag chip** on an item's row header, only when the item is restricted (for example "Classic+" or "Fun only"). An item for everyone shows nothing.
+  - **Dimmed in the Editor's lists, with a short reason** ("Not on Quick · Fun"), when an item is not shown at the bar's Visit length · Audience. The phone already follows the bar.
+- 3.3.7's "Shown to each audience" table goes; its job is now the tags on each block.
+- **Name every Editor node you add or remove** in EDITOR_INDEX **v2.3.15**, with its top note.
 
-**The readers** (the survey's widest set, §6.1 "b5"):
-- `core/words.js` `L`, and `services/language.js`;
-- b4 made `wordFor` return the language or nothing. Now it reads the cell: no fallback to another language or another audience (call 41 a);
-- `card/blocks.js` `wordIn`: its `o.en` fallback goes;
-- `guide/tour.js`, `guidance/editor.js`, `guide/autotour.js`, `agent/*`, `card/terms.js`;
-- `guide/voice-test.js` and `services/voice-coverage.js`: the voice coverage stays 100 % for each audience. Run `voicebench/export_script.js`. Its line count and characters must stay as at HEAD.
-- **No reader may iterate a word's keys** (survey §7 point 9).
+**Call 42 (b): a first sentence over the made tour's limit**
+- Today `atCapText` (`guide/autotour.js`) cuts a first sentence longer than `D.guide.atCap` (40 words) at the cap and adds "…". Expert's Story r2 is one sentence of 41 words, so its made step stops one word short.
+- **Add an Editor option** beside the made tour's word limit, "A first sentence over the limit": **Kept whole** (the default) / Cut with "…".
+- With Kept whole, a first sentence over the limit is said in full. Its step in the Guide script shows a passive ⚠, "runs long: N words over the limit".
+- test9u [deep] was rewritten in b5 to expect the cut. Bring it to the new end state.
 
-**The bar's empty count covers every word** (call 41 b):
-- `wordsEmptyAll` and the Texts check's list (`locRefs`) become one list of every word: content and interface, every language, and every audience for content.
-- The hero title, the topic names, Tell me more, After the gesture, the suggested questions, and the games' and quiz's words join it, so they also appear in the Texts check (8.3).
-- An empty word cell shows nothing on the phone, gets its row's ⚠, and counts on the bar.
-
-**The core run's reds at ce9123a, and b4's stale tests** (the list is in `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\core_out_ce9123a\REDS.md`). These are items of this round. For each one, give the cause and say whether you fixed the code or the check.
-1. **Probably fixed by b268ded** (the 12 recorded lines): test10p [locale], test10q [editor] [set] [offer], test10f [voice]. Rerun each alone to confirm.
-2. **To explain or fix:**
-   - test10f [list] ×2 (the published layout; green in the main folder at b2b);
-   - test10j [xl] premium / playful (the open dock in a tour: text clipped or overlapping);
-   - test10l (crashed at load, `:29`);
-   - test10m (TimeoutError, `:31` from `:60`);
-   - test10t (crashed after 3 passes);
-   - test10u [glass] C10 ("Playful (it picks Glass Solid)": stale since b3a, or a real change?);
-   - test8n "the quiz promised: scrolled to Test yourself" (Expert now sees the quiz; Expert's opt-in offer stays, call 40 b);
-   - test9da (TimeoutError, `:27` from `:150`);
-   - test9u [deep] ("no deep part where there is nothing deeper … the quiz …").
-3. **Stale since b4** (b4's report; the inputs are now one box per word):
-   - test9r: the "label:Its name · EN/PT" key needs an entry in the RENAMED map; also the `[data-tx]` count per Says row, and the `mascot_joke_2|pt` locator;
-   - test9k (the jokes' `[data-tx]` count, now one per joke);
-   - test9t (`:467` fills `[data-tx="…|pt"]`);
-   - test9x (`:76` loops the en / pt inputs);
-   - test9ja (`:195`).
-   - A check that needs PT moves the bar to PT with `tests/bar.js`, as a person would.
-- Rewrite each check to the end state, after this round's change to the words. Never just delete it.
+**The stale tests, and test9ja** (items of this round). For each one, give the cause and say whether you fixed the code or the check:
+- test8r, test9c, test9v, test9w and test9p still read or write step and quiz words as `.text.en` / `.pt` / `q.q.en`, which are cells since b5. Read through `wordFor` / `pv`; write through the bar (`tests/bar.js`) or `scopeWordSet`.
+- test10y [places] still expects 3.3.9 in the node list.
+- test10o may need vm stubs: `wordFor` now calls `scopeWordCell` and `audienceNow`.
+- **test9ja, "+ Add guidance… says so":**
+  - the Breather toast is read after its own 8-second timer has removed it. Red 3 times alone after b5, green at b5's parent.
+  - The file went from 147 s to 185-291 s.
+  - Find the cause, measured, not guessed: which step got slower, and why.
+- **The core run at e7ff2c5** is running on a worktree while you work. The Architect will send you its other reds by message. Take them as items of this round, with the same rules.
+- Rewrite each check to the end state. Never just delete it.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`: the rules of `core/scope.js`, `core/words.js`, and `kWords`;
-  - `lab_src/EDITOR_INDEX.md` v2.3.13: 3.3.9, 8.x (Languages & Terms), and the nodes with content words. Update it to **v2.3.14**, with its top note. Name 3.3.9's removal.
+  - `PROTOTYPE_STRUCTURE.md`: the rules of `core/scope.js`, `audiences/audiences.js` and the kit;
+  - `lab_src/EDITOR_INDEX.md` v2.3.14: 3.3.7, 3.3.8, App › times and the made tour's settings.
 - **Then read:**
   - `STATE_MAP.md`, "The cells" and the audiences;
-  - `LANG_MOTION_MAP.md`;
-  - in `src/`: `core/scope.js`, `core/words.js`, `services/language.js`, `audiences/audiences.js`, `editor/kit.js` (`kWords`, `rowWarn`, `scopeBarAt`), `editor/words-tab.js` (`locRefs`, `wordsEmptyAll`), `card/blocks.js`, and the readers above.
+  - in `src/`: `audiences/audiences.js` (`stepFits`, the card's hidden blocks, "Shown to each audience", the step's Visit length row), `core/profile.js` (`D.app.times`), `editor/app-tab.js:95-105`, `guide/tour.js` (Keep / Skip, `startTour.before`), `guide/tell-more.js` (`tmLover`), `guide/saved-place.js`, `guide/tour-end.js`, `guide/autotour.js` (`atCapText`), `editor/tree.js`, `editor/marker-tab.js`, `editor/kit.js`.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0, the theme ratchet included.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b5\`.
-- The Lab server runs on 8642; leave it running.
-  - For the "before" captures, serve a `git archive` of HEAD on 8643.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b6\`.
+- **Ports:**
+  - The Lab server runs on 8642; leave it running.
+  - **8643 is taken by the core run's worktree.** For the "before" captures, serve a `git archive` of HEAD on **8644**.
   - Stop every server you start when you finish.
 
 REQUIRED READING:
@@ -124,76 +120,74 @@ REQUIRED READING:
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `core/scope.js`, `core/words.js`, `services/language.js`, `editor/kit.js`.
-- **Budget:** this is the widest round yet. Work in the order below. If your budget runs low, stop at a green point and write `p35b5\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
-  - A good green point: items 1-3 done, item 4's reds left.
+- **Shared ground:** `core/scope.js`, `core/profile.js`, `audiences/audiences.js`, `editor/kit.js`.
+- **Budget:** work in the order below. If your budget runs low, stop at a green point and write `p35b6\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
+  - A good green point: items 1-3 done, items 4-5 left.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. Every reader of a content word's `{en, pt}`, and of `D.words.ov`, `ovMap`, `setOv` and `ovState`, with file:line. Split them into content and interface.
-2. For each red in item 4: the failing line and what it reads, from a run of the file alone. Batch them, and keep it read-only.
+1. Every reader and writer of `hidden`, `len`, Keep / Skip, `shortTour`, `deepDive`, `stepFits`, `tmLover` and the Story length, with file:line.
+2. For each stale test: the failing line and what it reads, from a run of the file alone. Keep it read-only.
 
 WHAT (acceptance), in this order:
-1. **Content words are Language · Audience cells**, declared by kind in one place, read through `pv`, and edited by `kWords` at the bar's options. The interface words stay Language only.
-2. **The migration:**
-   - Fun and Expert read exactly what they read at HEAD (`test11p`'s base).
-   - `D.words.ov` and 3.3.9 are gone, with no alias.
-   - The AI-draft mark is on the box.
-3. **Every word is in one list:** the bar's count, the Texts check and the row ⚠ read the same list.
-4. **The reds:** items 1-3 above, each with its cause.
-5. **Docs:**
-   - EDITOR_INDEX v2.3.14;
-   - STATE_MAP (the word cells, the migration);
-   - LANG_MOTION_MAP;
+1. **The base first:** `tests/test11s_base.json`, the phone's shown items for the 6 combinations at HEAD.
+2. **The tags:** one tag set on blocks, story rows, steps and places, with one reader. The migration is done; `hidden`, `len`, Keep / Skip, `shortTour` and `deepDive` are gone with no alias; the phone equals the base.
+3. **The Editor:** `kTags` on every kind, the passive chip and the dimmed rows; 3.3.7's table and App › times' two rows gone.
+4. **Call 42 (b):** the first-sentence option and its ⚠.
+5. **The stale tests and test9ja**, plus whatever the core run sends.
+6. **Docs:**
+   - EDITOR_INDEX v2.3.15;
+   - STATE_MAP (the tags, the migration);
    - PROTOTYPE_STRUCTURE;
    - README (the new test);
-   - the merge plan's "P3.5b5 done" under item 33;
+   - the merge plan's "P3.5b6 done" under item 33;
    - the plan tracker.
 
 LOOK (captures at the Editor's width on its dark skin, and the phone at 390×844; mosaics in the scratch folder):
-- **Before (HEAD on 8643) and after:**
-  - the Story paragraph on Expert · EN, Fun · EN and Fun · PT;
-  - a guide step's Says on Fun;
-  - 3.3.9's place: gone in the after captures.
-- An edit on Fun · PT (real keys): the phone on Fun · PT shows it at once, and Expert · PT keeps its text.
-- An empty Fun word: its ⚠, the bar's count, and the phone on Fun showing nothing there.
-- The Texts check (8.3) with the newly listed words.
+- **Before (HEAD on 8644) and after:**
+  - 3.3.7 on a block hidden for Fun;
+  - a step marked Not on Quick and a Deep-only step in 3.3.8;
+  - App › times.
+- **After only:**
+  - the tag widget on a block, a story row, a step and a place;
+  - the passive chip;
+  - the dimmed rows with the bar on Fun · Quick;
+  - the phone on Fun · Quick and Expert · Deep.
+- **Call 42 (b):** Expert's r2 step, Kept whole (its ⚠) and Cut with "…".
 - Name every pixel of the phone that differs, and its cause.
 
 TESTS. Feature tier only (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **New `tests/test11r.js`:**
-  - [cells] the content words are four-cell tables read through `pv`; the interface words have two cells (Language only);
-  - [edit] on Fun · PT (the bar by real clicks), typing in the Story paragraph's box changes only `pt|fun`. The phone on Fun · PT shows it at once, and Expert · PT is unchanged;
-  - [fill] For everyone copies a new text into the other audience's empty cell only;
-  - [same] every content word on Expert and on Fun, in EN and PT, equals `test11p_base.json`;
-  - [list] the bar's count, the Texts check and the row ⚠ agree on a set of emptied words, one from each newly listed family;
-  - [none] no `D.words.ov`, `setOv`, `ovMap` or `ovState` left in `src/`, no reader that iterates a word's keys, and no `o.en` fallback;
+- **New `tests/test11s.js`:**
+  - [same] for each of the 6 combinations, the phone's shown items equal `test11s_base.json`;
+  - [tags] blocks, story rows, steps and places carry one tag shape; a new block is for everyone; one reader answers for every kind;
+  - [edit] by real clicks, tagging a block Expert only hides it on the Fun phone at once and keeps it on Expert; tagging a step Deep only removes it from Classic's tour; one Undo puts each back;
+  - [signals] the chip shows on a restricted item only; with the bar on Fun · Quick, the hidden items are dimmed with their reason;
+  - [long] Kept whole says Expert's r2 in full, with its ⚠; Cut with "…" cuts it;
+  - [none] no `hidden[`, `.len ===`, `shortTour`, `deepDive` or Keep / Skip store left in `src/`;
   - MUTATE:
-    - an edit that writes both audiences;
-    - Fun falling back to Expert's cell;
-    - a newly listed family left out of the bar's count.
+    - a reader that ignores the audiences tag;
+    - Deep-only items shown on Classic;
+    - Kept whole that still cuts.
 - **Rerun alone:**
-  - test11p, test11q, test11n and test11k;
-  - test11l, if your cells touch its combinations;
-  - test8l (the words' half, per the survey);
-  - test10n (the coverage);
-  - and every file of item 4.
-- **The self-tests:** `tests/runtest8.ps1 -tabs app`, the words tab (the texts walk), and the tabs whose words you moved. Each must be bad=0.
+  - test11r, test11p, test11k and test11l;
+  - test8l (the steps' half), test8n, test9u;
+  - every file of item 5.
+- **The self-tests:** `tests/runtest8.ps1 -tabs app`, the places tab, and the tabs whose rows you moved. Each must be bad=0.
 - **Nothing else.** List the test files you expect the next core run to turn red, with the check and why.
-- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
+- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait. The core run on the worktree uses the CPU too.
   - A timing check that fails once is rerun alone before it is called red.
 
 OUT OF SCOPE:
-- What shows, as tags (b6), including Expert's own quiz offer's opt-in logic beyond its words.
-- The guide's tips, Show less and the guidance presets (b7).
+- Topics, their Editor and the phone's Interests (P4).
+- The guide's tips, Show less, the guidance presets and their per-profile columns (b7).
+- The mascot's introduction's review mark (b7, call 42 c).
 - Adding a language or an audience.
 - The scope bar's height.
-- Topics as a dimension (P4).
 - G38 and G39.
 - Unity.
 
 Stop when:
-- items 1-5 are done;
-- test11r and its mutations pass;
+- items 1-6 are done;
+- test11s and its mutations pass;
 - the reruns are green;
 - the self-tests are bad=0;
 - the captures and the pixel diff are named;
@@ -202,10 +196,11 @@ Stop when:
 Final report:
 - STEP 1's plan (short), and the learning summaries;
 - the files changed, by item;
-- the content / interface split;
-- what 3.3.9's removal took away, and where each part went;
-- for each red: the cause, and whether you fixed the code or the check;
-- test counts, and the files you expect the core run to turn red;
+- the tag shape and its one reader;
+- what each old store became (hidden, len, Keep / Skip, shortTour, deepDive, the Story length), and where each removed Editor row went;
+- for each stale test and core red: the cause, and whether you fixed the code or the check;
+- test9ja's cause, measured;
+- test counts, and the files you expect the next core run to turn red;
 - the pixel-diff results and the mosaics' paths;
 - anything open;
 - the time the round took, and how much of it was tests;
