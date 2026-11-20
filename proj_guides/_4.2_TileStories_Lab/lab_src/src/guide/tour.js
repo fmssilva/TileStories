@@ -5,7 +5,7 @@ Object.assign(D.guide,{heroButton:true,block:true,music:false,captions:true,high
    and its speed are the voice service's (services/voice.js) */
 function guideSetting(k){return D.app.settings.guide[k]!==false&&P.guide[k]!=null?P.guide[k]:D.guide[k]}
 D.tour.guideSteps=[
- {id:"g0",view:"card",ref:"hero",act:"teaser",text:T("The Ribeira Palace: the royal residence for about two and a half centuries, until the earthquake of 1755. Let us go through what is known of it.","O Paço da Ribeira: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755. Vejamos o que se sabe dele.")},
+ {id:"g0",view:"card",ref:"hero",act:"teaser",text:TAud({expert:T("The Ribeira Palace: the royal residence for about two and a half centuries, until the earthquake of 1755. Let us go through what is known of it.","O Paço da Ribeira: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755. Vejamos o que se sabe dele."),fun:T("Hi! I'm {name}. Kings and queens lived right here, by the river, for a very long time. Want to see their palace?","Olá! Sou o {name}. Reis e rainhas viveram aqui, junto ao rio, durante muito tempo. Queres ver o palácio deles?")})},
  {id:"g1",view:"card",ref:"b:b_facts",act:"show",text:T("It was the royal home for about two hundred and fifty years, until it was lost on the first of November, 1755.","Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755.")},
  {id:"g2",view:"card",ref:"b:b_fun",act:"try",wait:"flip",text:T("Here is something surprising. Tap the card to flip it.","Aqui está algo surpreendente. Toque no cartão para o virar.")},
  {id:"g3",view:"story",ref:"r:r1",act:"open",text:T("Now the story. Two hundred and fifty years by the river.","Agora a história. Duzentos e cinquenta anos à beira-rio.")},
@@ -183,7 +183,7 @@ ed.addEventListener("click",function(e){var k=e.target.closest("[data-gkeep],[da
 /* a skipped step is left out when the tour starts (the same filter as an audience's length) */
 on("stepFits.ok",function(ok,st){return ok&&!(st&&st.skip)});
 ed.addEventListener("click",function(e){var p=e.target.closest('[data-pick="gstep"]');if(!p||e.target.closest("textarea"))return;e.stopPropagation();ui.sel.gstep=p.dataset.id;renderEditor()},true);
-ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset.gtext)return;e.stopImmediatePropagation();var q=t.dataset.gtext.split("|"),st=byId(D.tour.guideSteps,q[0]);st.text[q[1]]=t.value},true);
+ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset.gtext)return;e.stopImmediatePropagation();var q=t.dataset.gtext.split("|"),st=byId(D.tour.guideSteps,q[0]);kWordSet(st.text,q[1],t.value)},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guide\\.(voice|speed|music|captions|highlight|coach|ask)|"));
 /* each row's demo (editor/demo.js): the tour at a step, the part the row changes ringed */
 rowDemos({"mp:musicnow":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},"D.guide.music":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},"D.guide.musicVol":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},"D.guide.musicDuck":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gbar"},

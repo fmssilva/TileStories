@@ -398,7 +398,8 @@ function atOpts(poi,lang){var p=pointOf(poi),hero=p.hero||{},cfg=D.guide,proper=
   return{name:wordIn(hero.title,lang),line:wordIn(hero.line||(poi==="painting"?UI.line:null),lang),says:function(b){return blockSays(b,lang)},W:function(k){return wordIn(D.words.tx[k],lang)},
     rules:cfg.atRule,cap:+cfg.atCap,teaserCap:+cfg.atTeaserCap,storyMax:+cfg.atStoryMax,hook:cfg.atHook,speed:typeof guideSpeed==="function"?guideSpeed():1,lowerOk:function(w){return!proper[w]},proper:proper,
     card:p.card||[],story:p.story||[],hero:hero,intro:function(set){return atIntroLines(set,lang)},introCap:+cfg.atIntroCap||20,seed:atSeed(pid),introForce:G.atIntroForce||null}}
-function atHash(o){return hashOf(o)}
+/* a made line's words in every language, as one number (the AI's rewrite is kept while the made line it rewrote is the same) */
+function atHash(t){var s=langCodes().map(function(l){return String(t&&t[l]||"")}).join(""),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}
 /* the tour made from a point's card, in every language (EN's steps, each language's line), with its stored AI lines while the box is ticked */
 function atSteps(poi,raw){poi=poi||ui.m&&ui.m.poi||"painting";var p=pointOf(poi),langs=langCodes(),by={};
   langs.forEach(function(l){by[l]=tourFromCard(p.card||[],p.story||[],l,atOpts(poi,l))});var base=by.en||by[langs[0]],ai=atTour(poi).ai||{};
@@ -434,7 +435,7 @@ function atMine(go){var poi=ui.m&&ui.m.poi||"painting",t=atTour(poi),has=t.writt
 function atRegen(id){var st=byId(D.tour.guideSteps,id);if(!st||!st.at)return;var g=atSteps().filter(function(x){return x.at.key===st.at.key})[0];
   if(!g){ui.atNote="“"+(L(st.text)||"").slice(0,30)+"…”: its block is no longer told by the card's rules, so the step stays as it is.";renderEditor();return}
   st.text=JSON.parse(JSON.stringify(g.text));st.act=g.act;st.view=g.view;st.ref=g.ref;if(g.wait)st.wait=g.wait;else delete st.wait;var mo=atMoreOf(g);if(mo)st.more=mo;else delete st.more;st.at.base=JSON.parse(JSON.stringify(st.text));ui.atNote=null;renderAll(true)}
-function atEdited(st){return!!(st.at&&st.at.base&&JSON.stringify(st.text)!==JSON.stringify(st.at.base))}
+function atEdited(st){return!!(st.at&&st.at.base&&langCodes().some(function(l){return wordFor(st.text,l)!==wordFor(st.at.base,l)}))}
 /* the blocks with something to tell that a made tour does not hold (and were not dismissed) */
 function atNewBlocks(){var poi=ui.m&&ui.m.poi||"painting",t=atTour(poi);if(!t.made||atSrc(poi)!=="written")return[];var w=D.tour.guideSteps,dis=t.dismissed||[];
   var inT=function(id){return w.some(function(s){return s.at&&s.at.block===id||s.ref==="b:"+id})};
@@ -456,7 +457,7 @@ function atAIRun(){if(!D.guide.autoAI)return;if(typeof sampleFn!=="function"||!s
     var prompt="You are "+mascotName()+", the warm, lively guide of a heritage app. Rewrite these lines of a narrated tour of "+wordIn((p.hero||{}).title,"en")+" so they sound fluid, entertaining and human, spoken aloud. Use ONLY the facts in the CARD below: never add a name, a date, a number or a fact it does not have. Keep each line's meaning, its instructions to the visitor (tap, drag) and its length (at most "+D.guide.atCap+" words; the teaser "+D.guide.atTeaserCap+", two sentences, with the minutes it says). European Portuguese for pt. Answer with JSON only: {\"steps\":[{\"id\":\"…\",\"en\":\"…\",\"pt\":\"…\"}]}.\n\nCARD (en): "+src.en+"\nCARD (pt): "+src.pt+"\n\nLINES:\n"+JSON.stringify(want.map(function(s){return{id:s.id,en:s.text.en,pt:s.text.pt}}));
     var done=function(){if(--left>0)return;ui.atAIBusy=false;ui.atAINote="Rewritten by the model: "+res.lines+" line"+(res.lines===1?"":"s")+" in "+pts.length+" tours"+(res.kept?"; "+res.kept+" kept as the template ("+res.why.slice(0,3).join("; ")+")":"")+". Each step shows its template line beside it.";renderAll(true)};
     Promise.resolve().then(function(){return sampleFn(prompt,{modelTier:"quick"})}).then(function(r){var txt=String(r&&r.text||""),m=txt.indexOf("{"),j=JSON.parse(txt.slice(m,txt.lastIndexOf("}")+1)),ai={};
-      (j.steps||[]).forEach(function(x){var st=byId(want,x.id);if(!st||!x.en||!x.pt)return;var cap=st.act==="teaser"?+D.guide.atTeaserCap:+D.guide.atCap+12,nw=newTokens([x.en,x.pt].join(" "),{en:src.en+" "+st.text.en+" "+atLinkWords("en"),pt:src.pt+" "+st.text.pt+" "+atLinkWords("pt")});
+      (j.steps||[]).forEach(function(x){var st=byId(want,x.id);if(!st||!x.en||!x.pt)return;var cap=st.act==="teaser"?+D.guide.atTeaserCap:+D.guide.atCap+12,nw=newTokens([x.en,x.pt].join(" "),[src.en,st.text.en,atLinkWords("en"),src.pt,st.text.pt,atLinkWords("pt")].join(" "));
         if(nw.length||atWords(x.en)>cap||atWords(x.pt)>cap){res.kept++;res.why.push((nw.length?"new words: "+nw.slice(0,3).join(", "):"over its cap"));return}ai[x.id]={base:atHash(st.text),en:String(x.en),pt:String(x.pt)};res.lines++});
       atTour(poi).ai=ai;done()}).catch(function(e){res.why.push("the model did not answer for "+(POINTS[poi].label||poi)+" ("+(e&&e.code||e&&e.message||"error")+")");res.kept+=want.length;done()})})}
 on("setOpt.answer",function(key,v){if(key==="@D.guide.autoAI"){D.guide.autoAI=v==="true";if(D.guide.autoAI)atAIRun();else ui.atAINote=null;renderAll(true);return true}

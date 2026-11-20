@@ -25,6 +25,8 @@ const D = { theme: { knobs: [{ knob: 'style', option: 'premium' }, { knob: 'styl
   wall: { langs: { list: [{ code: 'en' }, { code: 'pt' }] }, theme: {} }, app: { audiences: { expert: {}, fun: {} }, times: { quick: {}, classic: {}, deep: {} }, theme: {} }, t: {} };
 const cx = { D, P: {}, ui: {}, LAB: {}, console };
 vm.createContext(cx);
+/* core/scope.js declares the content's words from the element kinds' fields (core/catalogues.js FIELDS): none here */
+cx.FIELDS = {};
 ['core/util.js', 'core/scope.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
 let now = { style: 'premium', mode: 'light', lang: 'en', audience: 'expert', length: 'classic' };
 cx.scopeNow = () => Object.assign({}, now);
@@ -51,7 +53,8 @@ ok('[declare] the shipped declarations: the theme\'s 9 knobs (app and wall) desi
   S.scopeDims('D.app.theme.style') === null && S.scopeDims('D.card.secCfg.look') === null);
 
 // ---------- [key] ----------
-ok('[key] the fixed order, whatever the order of the options given', S.scopeKey('D.t.mixed', { audience: 'fun', style: 'playful' }) === 'style:playful|audience:fun' && S.scopeKey('D.t.words', { audience: 'fun', lang: 'pt', mode: 'dark' }) === 'lang:pt|audience:fun');
+ok('[key] the fixed order, whatever the order of the options given', S.scopeKey('D.t.mixed', { audience: 'fun', style: 'playful' }) === 'style:playful|audience:fun' && S.scopeKey('D.t.words', { audience: 'fun', lang: 'pt', mode: 'dark' }) === 'pt|fun');
+ok('[key] a word\'s key is its options alone (merge P3.5b5: "pt|fun"; an interface word, kind ui, its language: "pt", so {en, pt} is its cells)', (S.scopeDeclare('D.t.ui', 'ui'), S.scopeKey('D.t.ui', { lang: 'pt', audience: 'fun' }) === 'pt'));
 ok('[key] only the field\'s dimensions (the others given are ignored)', S.scopeKey('D.t.aud', now) === 'audience:expert' && S.scopeKey('D.t.design', now) === 'style:premium|mode:light');
 ok('[key] no key when an option it needs is missing or empty', S.scopeKey('D.t.design', { style: 'premium' }) === null && S.scopeKey('D.t.aud', { audience: '' }) === null);
 ok('[key] an undeclared path has no key', S.scopeKey('D.t.plain', now) === null);
@@ -77,11 +80,13 @@ D.t.aud = { 'audience:expert': '', 'audience:fun': 'kept' }; now.audience = 'exp
 set('D.t.aud', 'new');
 ok('[write] For everyone (the default): the current cell written', D.t.aud['audience:expert'] === 'new', D.t.aud);
 ok('[write] ...and a cell that has a value is never touched by the copy', D.t.aud['audience:fun'] === 'kept', D.t.aud);
-D.t.words = { 'lang:en|audience:expert': 'Hello' }; now = { style: 'premium', mode: 'light', lang: 'en', audience: 'expert', length: 'classic' };
+D.t.words = { 'en|expert': 'Hello' }; now = { style: 'premium', mode: 'light', lang: 'en', audience: 'expert', length: 'classic' };
 set('D.t.words', 'Hi');
-ok('[write] For everyone copies into every EMPTY cell of the field (4 cells: en/pt x expert/fun all "Hi")', S.scopeCells('D.t.words').every(c => c.value === 'Hi'), D.t.words);
+ok('[write] For everyone copies a word into the EMPTY cells of its language only (en: expert and fun "Hi"; pt stays empty, never another language)', D.t.words['en|expert'] === 'Hi' && D.t.words['en|fun'] === 'Hi' && !D.t.words['pt|expert'] && !D.t.words['pt|fun'], D.t.words);
 now.lang = 'pt'; set('D.t.words', 'Olá');
-ok('[write] a later edit reaches only the cell edited (pt·expert "Olá"; the 3 others keep "Hi")', D.t.words['lang:pt|audience:expert'] === 'Olá' && ['lang:en|audience:expert', 'lang:en|audience:fun', 'lang:pt|audience:fun'].every(k => D.t.words[k] === 'Hi'), D.t.words);
+ok('[write] a later edit in another language fills that language\'s empty cells; the en cells keep "Hi"', D.t.words['pt|expert'] === 'Olá' && D.t.words['pt|fun'] === 'Olá' && ['en|expert', 'en|fun'].every(k => D.t.words[k] === 'Hi'), D.t.words);
+now.audience = 'fun'; set('D.t.words', 'Oi');
+ok('[write] a later edit reaches only the cell edited (pt·fun "Oi"; the 3 others keep theirs)', D.t.words['pt|fun'] === 'Oi' && D.t.words['pt|expert'] === 'Olá' && ['en|expert', 'en|fun'].every(k => D.t.words[k] === 'Hi'), D.t.words);
 D.t.design = {}; now.lang = 'en';
 set('D.t.design', 'round', { fill: false });
 ok('[write] Only this option (fill false) writes one cell; the other three stay empty', D.t.design['style:premium|mode:light'] === 'round' && S.scopeCells('D.t.design').filter(c => c.empty).length === 3, D.t.design);
@@ -98,9 +103,9 @@ D.t.aud = {}; now.audience = 'expert'; cx.ui.scopeFill = 'one'; set('D.t.aud', '
 ok('[write] "Filling an empty field" (ui.scopeFill) is the default fill: Only this option writes the one cell (Fun stays empty)', D.t.aud['audience:expert'] === 'B' && pv('D.t.aud', { audience: 'fun' }) === '', D.t.aud);
 set('D.t.aud', 'C');
 ok('[write] ...and For everyone (the default) fills Fun\'s empty cell', D.t.aud['audience:fun'] === 'C', D.t.aud);
-D.t.words = { 'lang:en|audience:expert': 'Hi', 'lang:pt|audience:expert': 'Olá' }; now = { style: 'premium', mode: 'light', lang: 'en', audience: 'expert', length: 'classic' };
+D.t.words = { 'en|expert': 'Hi', 'pt|expert': 'Olá' }; now = { style: 'premium', mode: 'light', lang: 'en', audience: 'expert', length: 'classic' };
 set('D.t.words', '');
-ok('[write] a clear ("") empties its own cell only and is never copied: the empty cells stay empty, Olá stays', D.t.words['lang:en|audience:expert'] === '' && D.t.words['lang:pt|audience:expert'] === 'Olá' && S.scopeCells('D.t.words').filter(c => c.empty).length === 3, D.t.words);
+ok('[write] a clear ("") empties its own cell only and is never copied: the empty cells stay empty, Olá stays', D.t.words['en|expert'] === '' && D.t.words['pt|expert'] === 'Olá' && S.scopeCells('D.t.words').filter(c => c.empty).length === 3, D.t.words);
 ok('[write] scopeDims is remembered per path, and a new declaration is seen at once', S.scopeDims('D.t.late') === null && (S.scopeDeclare('D.t.late', ['audience']), JSON.stringify(S.scopeDims('D.t.late')) === '["audience"]'));
 
 // ---------- [cells] ----------
@@ -113,8 +118,8 @@ ok('[cells] the options are data: an audience added to its owner adds an empty c
 delete D.app.audiences.kids;
 ok('[cells] an undeclared path has no cells', S.scopeCells('D.t.plain').length === 0);
 const ea = S.scopeEmptyAll().map(e => e.path + '#' + e.key);
-ok('[cells] scopeEmptyAll lists every empty cell of the fields that are set (design\'s 2, words\' 3), never a field not set (D.t.mixed set full: none)',
-  ea.filter(k => /^D\.t\.design#/.test(k)).length === 2 && ea.filter(k => /^D\.t\.words#/.test(k)).length === 3 && !ea.some(k => /^D\.t\.mixed#/.test(k)) && !ea.some(k => /^D\.app\.theme/.test(k)), ea);
+ok('[cells] scopeEmptyAll lists every empty cell of the fields that are set (design\'s 2), never a field not set (D.t.mixed set full: none), never a word (the words are counted by the one word list, editor/words-tab.js wordsEmptyAll, merge P3.5b5)',
+  ea.filter(k => /^D\.t\.design#/.test(k)).length === 2 && ea.filter(k => /^D\.t\.words#/.test(k)).length === 0 && !ea.some(k => /^D\.t\.mixed#/.test(k)) && !ea.some(k => /^D\.app\.theme/.test(k)), ea);
 
 // ---------- [expand] ----------
 D.app.theme = { mode: 'light', style: 'premium', accent: 'heritage', roundness: { 'style:premium|mode:light': 'soft', 'style:premium|mode:dark': 'x' } };

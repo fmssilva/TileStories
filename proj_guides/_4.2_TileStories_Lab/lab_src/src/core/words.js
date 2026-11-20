@@ -1,15 +1,19 @@
 /* Words: T and L (a text in each language), the UI words, the framework's real strings and the Lab's own (D.words.tx, TXT, TXH), the language list, fmt. */
 function T(en,pt){return{en:en,pt:pt}}
+/* a content word written per audience (merge P3.5b5): TAud({expert: T(en, pt), fun: T(en, pt)}) is its Language · Audience cells,
+   {"en|expert": …, "en|fun": …, "pt|expert": …, "pt|fun": …} (core/scope.js: the cell key is the options alone). A content word written
+   with T alone is the same text for every audience, put in its cells on load (scopeExpandAll) */
+function TAud(by){var w={};Object.keys(by).forEach(function(a){Object.keys(by[a]).forEach(function(l){w[l+"|"+a]=by[a][l]})});return w}
 var UI={about:T("About","Sobre"),stories:T("Stories","Histórias"),media:T("Media","Multimédia"),listen:T("Listen","Ouvir"),play:T("Play","Jogar"),visit:T("Visit","Visitar"),
  read:T("Read the story · 4 min","Ler a história · 4 min"),line:T("Royal palace, lost in 1755","Palácio real, perdido em 1755"),where:T("Lisbon · c. 1500 to 1755","Lisboa · c. 1500 a 1755"),
  home:T("Royal home for","Casa real durante"),homev:T("About 250 years","Cerca de 250 anos"),lost:T("Lost","Perdido"),lostv:T("1 November 1755","1 de novembro de 1755"),
  demo:T("Block Components demo","Demo dos Block Components"),open:T("Open","Abrir"),more:T("Read more","Ler mais")};
 /* ---------- helpers ---------- */
-function L(o,f){var ans=firstAnswer("L.answer",o,f);return nameFill(ans!==undefined?ans:Lbase(o,f))}
+function L(o,f){return nameFill(Lbase(o,f))}
 /* round 19: the mascot's name is a setting (Guide › 7.1 The mascot › Who › Name; guide/mascot-profile.js's mascotName): a word that says
    {name} gets it here, in the language asked (L, TXT, card/blocks.js's wordIn). Unity: the localized string's {name} filled from MascotProfile */
 function nameFill(s,lang){return typeof s==="string"&&s.indexOf("{name}")>=0?s.replace(/\{name\}/g,mascotName(lang)):s}
-/* the words in the visitor's language, by the language service's one chain (services/language.js's wordFor), before any audience's own */
+/* the words in the visitor's language and audience: the word's one cell (services/language.js's wordFor; core/scope.js scopeWordCell) */
 function Lbase(o,f){if(o==null)return f==null?"":L(f);if(typeof o==="string")return o;return wordFor(o)}
 /* ----- every UI text: the framework's real ones (CardStrings.asset) + the ones only the Lab has so far: [key, owner, where, en, pt, fate, part] ----- */
 var REALSTR=__REALSTR__;
@@ -441,6 +445,6 @@ function nameJoin(before,mid,lang){var J=langPack("name.join",lang);if(!J)return
   var w=J[m[2].toLowerCase()][n[1]],up=/^\p{Lu}/u.test(m[2]);return[before.slice(0,m.index+m[1].length),(up?w.charAt(0).toUpperCase()+w.slice(1):w)+mid.slice(n[1].length)]}
 on("lang.packs",function(R){R.add("name.article",NAME_ART,null,"a point's name mid-sentence: its article lower-cased");R.add("name.join",{en:null,pt:NAME_JOIN},null,"a preposition joined to a name's article")});
 function nameIn(t,slot,name,lang){t=String(t);var out="",i=0,j;while((j=t.indexOf(slot,i))>=0){if(slotAtStart(t,j))out+=t.slice(i,j)+String(name==null?"":name);else{var pr=nameJoin(out+t.slice(i,j),nameMid(name,lang),lang);out=pr[0]+pr[1]}i=j+slot.length}return out+t.slice(i)}
-Object.defineProperty(UI,"read",{get:function(){var o={};langCodes().forEach(function(c){var w=D.words.tx.open_row_story[c];o[c]=w?fmt(D.words.tx.open_row_meta[c]||D.words.tx.open_row_meta.en,w,fmt(D.words.tx.reading_minutes[c]||D.words.tx.reading_minutes.en,4)):""});return o}});
+Object.defineProperty(UI,"read",{get:function(){var o={};langCodes().forEach(function(c){var w=D.words.tx.open_row_story[c];o[c]=w?fmt(wordFor(D.words.tx.open_row_meta,c),w,fmt(wordFor(D.words.tx.reading_minutes,c),4)):""});return o}});
 Object.defineProperty(UI,"open",{get:function(){return D.words.tx.open_block_button}});
 Object.defineProperty(UI,"demo",{get:function(){return D.words.tx.test_demo_title}});

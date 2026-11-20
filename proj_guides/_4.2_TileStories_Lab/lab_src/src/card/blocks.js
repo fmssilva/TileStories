@@ -103,11 +103,12 @@ function ring(p,col,label){var r=26,c=2*Math.PI*r;return '<svg viewBox="0 0 64 6
    with no block. Unity: the block's serialized fields, each falling back to the kind's defaults in the Block Library */
 function kindWords(b,kind){var base=KWORDS[kind||b&&b.kind]||{},own=b&&b.c||{},out={};Object.keys(base).forEach(function(k){out[k]=base[k]});
   Object.keys(own).forEach(function(k){var v=own[k];if(v!=null&&!(Array.isArray(v)&&!v.length))out[k]=v});return out}
-/* a word in one language, whatever its form (a text in each language, or one string for every language) */
 /* a block kind's name as the visitor reads it (Contents, the page's chips): the framework's word kind_<key> (CardStrings), in the
    language now; a kind with no word (B's own, until P6's rename to Unity's keys) as written */
 function kindName(k){var s=String(k||"").toLowerCase().replace(/&/g,"and").replace(/\s+/g,"_"),c=["kind_"+s,"kind_"+s.replace(/_and_/g,"_")];for(var i=0;i<c.length;i++)if(D.words.tx[c[i]])return TXT(c[i]);return String(k||"")}
-function wordIn(o,lang){return o==null?"":typeof o==="string"?nameFill(o,lang):nameFill(String(o[lang]||o.en||""),lang)}
+/* a word in one language, for the visitor's audience (its one cell, services/language.js wordFor: no other language or audience stands
+   in for an empty one), or one string for every language; aud: another audience (the voice's registry, the Editor's own labels) */
+function wordIn(o,lang,aud){return o==null?"":typeof o==="string"?nameFill(o,lang):nameFill(String(wordFor(o,lang,"",aud)),lang)}
 function kqHtml(w){var ok=w.ok||0;return'<div class="kq" data-kq><b>'+esc(L(w.q))+'</b>'+(w.choices||[]).map(function(c,i){return'<button type="button"'+(i===ok?' data-ok="1"':"")+'>'+esc(L(c))+'</button>'}).join("")+'</div>'}
 /* guidance round 16: a block's words as the guide's automatic tour reads them (guide/autotour.js), in one language, from the same place the
    preview draws them: a title, a text (its back on a flip card), the facts as [label, value], the events as [date, words], a caption and a

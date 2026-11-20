@@ -5,7 +5,7 @@
    MascotProfile (name per language, the first introduction, the look, the voice set, its speed, a line with no recording, the speech
    style) that every guide component reads; its words are CardStrings (mascot_called, guide_intro, intro_ask_*) */
 /* ----- the name: a word in each language (mascot_called, Languages & Terms too); the guide's words say {name} ----- */
-function mascotName(lang){var o=D.words.tx.mascot_called||{};lang=lang||langNow().lang;return String(o[lang]||o.en||"").trim()||"Azu"}
+function mascotName(lang){return String(wordFor(D.words.tx.mascot_called,lang||langNow().lang)).trim()||"Azu"}
 /* ----- the first introduction (guide_intro): what the mascot says the very first time it talks, before the tour's first step. {name} is
    its name, {ask} the control the visitor sees at that moment to ask (introAsk: the panel as it looks then), {0} the point (optional).
    A draft from AI plays only once Reviewed is ticked for its language; until then the visitor hears the last reviewed words ----- */
@@ -15,9 +15,9 @@ D.guide.introRev={en:true,pt:true};D.guide.introOk={};
 function introAsk(){if(typeof dockOn==="function"&&!dockOn())return"intro_ask_button";var h=ui.dockH&&G.on?ui.dockH:D.guide.dockStart||"mini";
   if(h==="compact")return"intro_ask_star";if(h==="peek"||h==="full"||h==="open")return"intro_ask_mic";return D.guide.look==="player"?"intro_ask_face":"intro_ask_arrow"}
 var INTRO_ASKS=["intro_ask_arrow","intro_ask_face","intro_ask_mic","intro_ask_star","intro_ask_button"];
-function introWords(lang){var o=D.words.tx.guide_intro||{},rev=D.guide.introRev||{},t=String(o[lang]||o.en||"");
+function introWords(lang){var rev=D.guide.introRev||{},t=String(wordFor(D.words.tx.guide_intro,lang));
   if(rev[lang]===false){var ok=D.guide.introOk[lang];t=ok!=null?ok:introDefault(lang)}return t}
-function introDefault(lang){try{var z=JSON.parse(TX0).guide_intro||{};return z[lang]||z.en||""}catch(e){return""}}
+function introDefault(lang){try{var z=JSON.parse(TX0).guide_intro||{};return z[lang]||""}catch(e){return""}}
 function introLine(lang,point,ask){var t=nameFill(introWords(lang),lang).replace(/\{ask\}/g,wordIn(D.words.tx[ask||introAsk()],lang));return nameIn(t,"{0}",point==null?pointName():point,lang)}
 /* the step the person (guide/person.js) and the plan (guidance/service.js) put first */
 function introStep(){var p=pointName();return{id:"intro",view:"card",ref:"hero",act:"intro",text:T(introLine("en",p),introLine("pt",p))}}
@@ -27,7 +27,7 @@ function introDraft(l){if(typeof sampleFn!=="function"||!sampleFn){ui.mpNote="AI
     ". Two short sentences, about 20 words in all (8 seconds aloud): warm, human, a little exciting, never robotic, never \"Now\". Say its name. Then invite the visitor to ask anything by tapping {ask} (keep {ask} exactly: the app puts the control's name there). Return JSON: {\"text\":\"…\"}.";
   sampleFn(prompt,{modelTier:"quick"}).then(function(r){var j=null;try{j=JSON.parse(String(r.text).replace(/^[^{]*/,"").replace(/[^}]*$/,""))}catch(x){}ui.mpBusy=null;
     if(!j||!j.text||j.text.indexOf("{ask}")<0){ui.mpNote="The draft did not come back with {ask}: nothing changed.";renderEditor();return}
-    if(D.guide.introRev[l]!==false)D.guide.introOk[l]=D.words.tx.guide_intro[l];D.words.tx.guide_intro[l]=String(j.text).trim();D.guide.introRev[l]=false;ui.mpNote="AI draft ("+l.toUpperCase()+"): not reviewed, so the visitor still hears the reviewed words.";renderEditor()})
+    if(D.guide.introRev[l]!==false)D.guide.introOk[l]=wordFor(D.words.tx.guide_intro,l);kWordSet(D.words.tx.guide_intro,l,String(j.text).trim());D.guide.introRev[l]=false;ui.mpNote="AI draft ("+l.toUpperCase()+"): not reviewed, so the visitor still hears the reviewed words.";renderEditor()})
   .catch(function(e){ui.mpBusy=null;ui.mpNote="The draft failed ("+(e&&e.message||"error")+").";renderEditor()})}
 /* ----- the rows: Who (made here), a line with no recording (Voice), speech on screen's note; the source foldout s7who, placed by GUIDE_PLAN ----- */
 COMP.s7who=["Guide","Who"];

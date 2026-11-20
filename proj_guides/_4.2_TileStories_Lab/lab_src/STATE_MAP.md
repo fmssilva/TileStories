@@ -97,10 +97,9 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | (new, P3.5b2a) | the visitor's defaults with no other home: the audience and the visit length a new visitor starts on (App › 1.1 › The visitor's defaults; the style and the mode are `D.app.theme.style` / `.mode`, the language `D.wall.langs.opensIn`; `profileDefaults()` reads all five) | `D.app.defaultAudience`, `D.app.defaultLength` | `AudienceSettings` / `TimeSettings` default (guess) | core/profile, editor/app-tab |
 | `aud.seen` | the visitor answered Who's exploring (or skipped it) | `P.profile.asked` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | audiences/audiences, guidance/service |
 | (new) times | each time's definition: about how long, a short tour (the steps Not on Quick left out), a deep dive (Deep only steps, Tell me more's deep parts) | `D.app.times.<quick\|classic\|deep>` | config.json app settings: TimeSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Time) |
-| `tx` | the texts: every visitor word, EN / PT | `D.words.tx` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) | card/languages, core/words, guidance/editor, guide/autotour, guide/mascot-profile |
+| `tx` | the texts: every interface word, its language cells (`{en, pt}`, the kind `ui`; the mascot's introduction a content word: its four cells) | `D.words.tx` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) | card/languages, core/words, guidance/editor, guide/autotour, guide/mascot-profile |
 | `texts` | the Card Texts table (Shared Content) | `D.words.texts` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `glossary` | the Glossary table (Shared Content) | `D.words.glossary` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
-| `ov` | the texts written per audience (one entry per field and audience): Expert's words are the texts themselves (`OV_BASE`), Fun's its own words (Family's; Explorer's where Expert's became the text) | `D.words.ov` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | audiences/audiences |
 | `vis` | the visitor's Settings: split. The profile's part is `P.profile` (below), the guide's `P.guide` (above); left: haptics and sounds (`feedback`) | `P.vis` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, phone/feedback, phone/settings |
 | `vis.aud`, `vis.len`, `vis.mode`, `vis.text`, `vis.motion` | the visitor's profile: the audience, the visit length (`length`), the style (`style`), each on its own (call 36 c), the mode (phone: the phone's own), the text size (phone / S / M / L / XL), Reduce Motion (phone / reduced: the motion service resolves it with the wall's level); `asked` (Who's exploring answered) | `P.profile.{audience, length, style, mode, text, motion, asked}` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | core/profile (setProfile, profileForget), editor/kit (the scope bar), phone/settings, audiences/audiences (Who's exploring), guidance/scenes (the scenes' own visitors) |
 | `gdVisitor` | the guidance's memory of the visitor: this visit, every visit, what was used and seen, the prefs | `P.gdVisitor` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | guidance/editor, guidance/scenes, guidance/service |
@@ -207,8 +206,9 @@ A value that varies by the visitor's options is a **declared field**: its value 
 combination of the options of the dimensions it varies by, keyed in the fixed order style, mode, lang, audience, length
 (`"style:premium|mode:light"`). Its **kind** says what it varies by and what an empty cell shows (call 37): **design** varies only
 by Style · Mode, and its empty cell shows the style's own value (`scopeOwn`: the declaration's, e.g. a style option's `own` knob values
-or a component option's `def` by style; else the field's shipped value); **words** vary by Language · Audience, and an empty word or
-picture shows nothing. The audience changes only content (the words, what shows, the mascot, the guidance), never a design value.
+or a component option's `def` by style; else the field's shipped value); **words** (the content's words) vary by Language · Audience,
+**ui** (the app's own words) by Language only, and an empty word or picture shows nothing. A word's cell key is its options alone
+(`"en|fun"`; an interface word's `"en"`, so `{en, pt}` is already its two cells). The audience changes only content (the words, what shows, the mascot, the guidance), never a design value.
 It is read with `pv(path)` (the phone's options, never another option's; an empty cell by its kind, decided there only; `scopeCell`
 is the raw cell the Editor's controls and the ⚠ read) and
 written with `scopeSet(path, v)`: the cell of the scope bar's options (`editor/kit.js` scopeBarAt, passed as `at`); with 0 › Editor tools ›
@@ -222,7 +222,15 @@ style's own (`SCOPE_SHIPPED`). **Migration** (`scopeRekey`, same pass): a table 
 config: the card's named looks were Style · Audience), or by an option a dimension renamed (`SCOPE_RENAMED`, the one rule: the three
 audiences became two, call 33 d: Explorer's cell is Expert's, Family's Fun's, the old Expert's is dropped), is re-keyed: each new cell takes
 the old cell of the same options, the visitor's default option (Expert) standing for a dimension the field no longer has, so nothing
-changes for the default visitor. Undo names a step
+changes for the default visitor. **A word on load** (`scopeWordExpand`, same pass, merge P3.5b5): a content word written by language
+(`{en, pt}`: the shipped `T()`, an older config, a word just added in the Editor: the pass also runs before each Editor draw and when a
+point opens) becomes its Language · Audience cells, each audience's cell its language's text, so every audience reads what it read; a
+word in its cells gets an empty cell for an option added since (a new language). Fun's own words are data (`core/words.js` `TAud`:
+the story's r2 and r4, the tour's g0); the old store `D.words.ov` and its readers are gone, with no alias. A word is read by its object
+through `scopeWordCell` (`services/language.js` wordFor, `card/blocks.js` wordIn, every `L`), exactly its cell, no key of the word
+looked at but that one; written through `scopeWordSet` (the word box: `editor/kit.js` kWordSet, the cell of the bar's language and
+audience; a word's language path through `scopeSet`), For everyone filling the other audiences' empty cells of the SAME language when
+the edit ends. An AI draft of a cell is marked with the word, `w.ai = {"<cell key>": {flags}}`, until Still right. Undo names a step
 that wrote a cell by the row, the value and the cell's options ("Undo: Accent → Garden (Premium · Dark)", `core/undo.js` steps `{d, label}`).
 Unity: the ProfileValues service (a cell table per field) over the ScopeDimensions asset.
 
@@ -233,11 +241,14 @@ Unity: the ProfileValues service (a cell table per field) over the ScopeDimensio
 | `D.app.components.<id>.<key>`, the 5 options that vary (iconButton surface, chip / segmented / choice selected, type eyebrow) | design: Style · Mode (`varies: "design"`) | 4 each (20) | Playful's component picks (the theme's look option `components`, gone) into the Playful cells: the option's `def` is one value per style |
 | `D.card.secCfg.{start, divSec, divider, motion}`, `D.card.sections.*.start`, `D.card.cardCfg.topBand` | design: Style · Mode (a named look; call 37 a moved it from Style · Audience) | 4 each | the shipped value in every cell; an older table keyed by the three audiences re-keyed to Explorer's of its style |
 | `D.guide.azuStyle`, `D.guide.azuModel` | the row's own: Audience (who the visitor meets, whatever the style) | 2 each (4: Expert, Fun) | the guide's mascot in every cell; each audience's character (`D.app.audiences.<a>.character`, gone, all "Same as the guide") into its own cells |
+| The content's words (merge P3.5b5): `D.poi.story.*.c.<f>` and `.slots.*.<f>`, `D.poi.card.*.c.<f>`, `D.wall.terms.*.page.*.c.<f>` (every word field of an element kind, `FIELDS` ltext / litems), `D.poi.card.*.orw`, `D.poi.hero.{title, eyebrow, line}`, `D.card.sections.*.name`, `D.tour.guideSteps.*.{text, more, after}` (and a written tour's, `D.tour.tours.*.written.*`), `D.tour.tourQ.*.{q, a.*, why, hint}`, `D.tour.tourGuess.*.q`, `D.tour.tourFind.thing`, `D.tour.guideAsks.*`, `D.guide.teQs.*.*`, `D.wall.terms.*.def`, `D.wall.lenses.*.name`, `D.words.tx.guide_intro` | words: Language · Audience | 4 each (en, pt × Expert, Fun) | today's text in every audience's cells; Fun's own words (`D.words.ov`, gone) in Fun's cells (r2, r4, g0; r9's unreviewed AI draft, never shown, did not carry) |
+| `D.words.tx.*` (the rest) | ui: Language | 2 each | nothing moved: `{en, pt}` is its cells |
 
 **The stores that wait** (not declared yet; their readers keep them until their round):
 - The audiences' content choices (`mascotLife`, `guidancePreset`), keyed `expert` / `fun` (call 38), not cells yet. An audience holds no design value (call 37 a: its roundness, density and ornaments are gone) nor a `style` or `length`
   (call 36 c: the dimensions are independent; each starts on its own visitor default, App › 1.1).
-- The audience words `D.words.ov`: P3.5b5 (words by Language · Audience). Every `{en, pt}` word: P3.5b4-b5.
+- Language only, as data keyed by language (not words): Don't say it!'s word and span (`D.tour.tourWord.<lang>`, picked from each
+  language's told text), the wall's point names (identity fields), a step's cue labels (`cues.*.at`), the glossary table.
 - What shows (call 34: tags on the content, never cells): a block's `hidden` per audience, a step's `len` and Keep / Skip, a section's
   Shown, `D.app.times.<k>.shortTour` / `deepDive`: P3.5b6.
 - The guidance's own per-audience columns (`auds`, `aud`, `saysAud`, `tourLen`, `perQuick` / `perDeep`): P3.5b7.

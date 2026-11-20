@@ -47,11 +47,15 @@ function profileDefaults(d){d=d||D;var t=function(k){return d.wall.theme&&d.wall
     text:"phone",motion:"phone",asked:false}}
 P.profile=profileDefaults();P.profile.asked=true;   /* the Lab's visitor has answered: Try (App › Profiles) asks again */
 
+// One dimension's option: the pick when it is one of the options, else the default, else the first
+function profileOne(list,pick,def){return list.indexOf(pick)>=0?pick:list.indexOf(def)>=0?def:list[0]}
+// The audience of a profile: the pick, else the visitor's default (every word's cell reads it: services/language.js wordFor)
+function profileAudience(prof,app){return profileOne(PROFILE_AUDIENCES,prof.audience,app.defaultAudience)}
 // The visitor's options resolved, in Unity's order (the dimensions only, never a value of a field): the audience, its age band, the
 // visit length, the style, the mode, the text step. Each dimension on its own (call 36 c): the visitor's pick, else that dimension's
 // visitor default (App › 1.1). Pure: every input is an argument. wall = the wall's own defaults (wallThemeAt(null): its style and its Default Mode)
-function profileOptions(prof,app,wall,env){var r={},one=function(list,pick,def){return list.indexOf(pick)>=0?pick:list.indexOf(def)>=0?def:list[0]};
-  r.audience=one(PROFILE_AUDIENCES,prof.audience,app.defaultAudience);
+function profileOptions(prof,app,wall,env){var r={},one=profileOne;
+  r.audience=profileAudience(prof,app);
   r.ageBand=r.audience==="fun"?"7-11":"12+";
   r.length=one(PROFILE_LENGTHS,prof.length,app.defaultLength);
   r.style=one(Object.keys(env.looks),prof.style,wall.style);
@@ -79,7 +83,7 @@ function profileEnv(){var looks={};themeOptions("style").forEach(function(o){loo
 // The profile the phone shows now (cheap: about 6 ms for 1000 calls, measured in the page)
 function profileNow(){return profileResolve(P.profile,D.app,wallThemeAt,profileEnv())}
 // The audience now, its definition, the visit length now, its definition (Reduce Motion as resolved: services/motion.js, motionNow)
-function audienceNow(){return profileNow().audience}
+function audienceNow(){return profileAudience(P.profile,D.app)}
 function audienceDef(){return D.app.audiences[audienceNow()]}
 function lengthNow(){return profileNow().length}
 function lengthDef(){return D.app.times[lengthNow()]}

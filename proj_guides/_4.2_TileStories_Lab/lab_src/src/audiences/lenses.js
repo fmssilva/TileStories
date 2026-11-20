@@ -57,7 +57,7 @@ on("edMarker.html",function(h){var t='<div class="note">This place\'s blocks, st
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.tag)return;e.stopImmediatePropagation();var q=t.dataset.tag.split("|"),list;
   if(q[0].indexOf("g:")===0){var st=byId(ui.fullSteps||D.tour.guideSteps,q[0].slice(2));list=st.topics=st.topics||[]}else list=D.wall.tags[q[0]]=D.wall.tags[q[0]]||[];
   var i=list.indexOf(q[1]);if(t.checked&&i<0)list.push(q[1]);if(!t.checked&&i>=0)list.splice(i,1);renderAll(true)},true);
-ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.lensn)return;e.stopImmediatePropagation();var q=t.dataset.lensn.split("|");D.wall.lenses[+q[0]].name[q[1]]=t.value;clearTimeout(ui.lensT);ui.lensT=setTimeout(function(){renderPhone(true)},250)},true);
+ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.lensn)return;e.stopImmediatePropagation();var q=t.dataset.lensn.split("|");kWordSet(D.wall.lenses[+q[0]].name,q[1],t.value);clearTimeout(ui.lensT);ui.lensT=setTimeout(function(){renderPhone(true)},250)},true);
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-lensadd],[data-lensdel]");if(!t)return;e.stopPropagation();
   if(t.dataset.lensadd){var n=D.wall.lenses.length+1;D.wall.lenses.push({id:"topic"+n,name:T("Topic "+n,"Tema "+n)})}
   else{var l=D.wall.lenses.splice(+t.dataset.lensdel,1)[0];Object.keys(D.wall.tags).forEach(function(k){D.wall.tags[k]=D.wall.tags[k].filter(function(x){return x!==l.id})});(ui.fullSteps||D.tour.guideSteps).forEach(function(s){if(s.topics)s.topics=s.topics.filter(function(x){return x!==l.id})});if(P.lens===l.id)P.lens=""}

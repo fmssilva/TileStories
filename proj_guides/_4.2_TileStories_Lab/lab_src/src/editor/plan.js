@@ -165,6 +165,8 @@ function edOpenRow(r){ui.tab=r.tab;ui.q="";r.fos.forEach(function(id){ui.op[id]=
   var c=ed.querySelector('[data-set="@'+r.path+'"],[data-sel="@'+r.path+'"],[data-num="@'+r.path+'"],[data-path="'+r.path+'"]'),row=c&&c.closest(".row");
   if(row){row.scrollIntoView({block:"center"});row.classList.add("row--found")}return!!row}
 /* a reference row's way there: its node's tab, the node open, the foldout it names open */
-ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gonode]");if(!b)return;e.stopPropagation();var q=b.dataset.gonode.split("|"),n=edNode(q[0]);if(!n)return;
+ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gonode]");if(!b)return;e.stopPropagation();edGoNode(b.dataset.gonode)});
+// Open an index node ("3.3.8", or "3.3.8|<foldout>"): its tab, the node and its parent open, the node scrolled to and marked
+function edGoNode(spec){var q=spec.split("|"),n=edNode(q[0]);if(!n)return;
   ui.tab=n.tab;ui.q="";var pth=q[1]&&edPathOf(q[1]);(pth?pth.path:[edNodeFo(n)]).concat(n.parent?[edNodeFo(edNode(n.parent))]:[]).forEach(function(id){ui.op[id]=true});if(q[1])ui.op[q[1]]=true;renderEditor();
-  var f=ed.querySelector('[data-fo="'+cssq(q[1]||edNodeFo(n))+'"]');if(f){f.scrollIntoView({block:"start"});f.classList.add("cur")}});
+  var f=ed.querySelector('[data-fo="'+cssq(q[1]||edNodeFo(n))+'"]');if(f){f.scrollIntoView({block:"start"});f.classList.add("cur")}}

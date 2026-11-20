@@ -21,6 +21,9 @@ input.u.miss{border-color:#C0392B}
 .tbl td.used{white-space:normal}
 .kicon.aa{background:#3C78B5;color:#fff}
 .kt{display:inline-block;font:700 9px/1 system-ui;padding:2px 4px;border-radius:3px;margin-right:3px}.kt.i{background:#3C78B5;color:#fff}.kt.c{background:#5C7A3A;color:#fff}
+/* a content word's row names its audience (a row per audience); the row's buttons stay on one line */
+.kt.a{background:#6B5A9A;color:#fff}
+.tbl.txt td:last-child .del{white-space:nowrap}
 .fate2{display:block;color:var(--u-dim);font-size:10.5px}
 em.missing{font-style:normal;color:#FF8A7A}
 .pfocus{outline:3px solid #E07A1F!important;outline-offset:3px;border-radius:10px}

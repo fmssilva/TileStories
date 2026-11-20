@@ -14,7 +14,7 @@ function stwTab(pass){var tab=pass.tab;ui.tab=tab;P.profile.lang=pass.lang;rende
   var acts=[];function lg(s){return langCodes().indexOf(s)>=0?s:null}
   var add=function(a){if(a.lang?a.lang===pass.lang:pass.first)acts.push(a)};
   ed.querySelectorAll("[data-tx]").forEach(function(x){var p=x.dataset.tx.split("|");add({el:x,key:"tx:"+x.dataset.tx,tx:p[0],lang:p[1],v:"Zz"+p[0],kind:"input"})});
-  ed.querySelectorAll("[data-loc]").forEach(function(x){var p=x.dataset.loc.split("|");add({el:x,key:"loc:"+x.dataset.loc,lang:lg(p[1]),v:"Zz",kind:"input"})});
+  ed.querySelectorAll("[data-loc]").forEach(function(x){var p=x.dataset.loc.split("|");add({el:x,key:"loc:"+x.dataset.loc,tx:p[0].indexOf("tx:")===0?p[0].slice(3):undefined,lang:lg(p[1]),aud:p[2]||null,v:"Zz",kind:"input"})});
   ed.querySelectorAll('[data-field^="demo:"],[data-field^="termpage:"]').forEach(function(x){var p=x.dataset.field.split("|");add({el:x,key:"demo:"+x.dataset.field,lang:lg(p[2]),v:p[3]==="lines"?"Zz1\nZz2\nZz3":"Zz",kind:"input"})});
   ed.querySelectorAll('[data-asset^="demo:"],[data-asset^="termpage:"]').forEach(function(x){if(x.getAttribute("aria-pressed")!=="true")add({el:x,key:"demo:"+x.dataset.asset,kind:"click"})});
   ed.querySelectorAll('[data-assets^="demo:"],[data-assets^="termpage:"]').forEach(function(x){add({el:x,key:"demo:"+x.dataset.assets,kind:"click"})});
@@ -24,15 +24,16 @@ function stwTab(pass){var tab=pass.tab;ui.tab=tab;P.profile.lang=pass.lang;rende
    drawn once per language and kept, after two fields in a row drew it the same (a tab whose signature ever differs draws it every time) */
 function stwBefore(T){var l=langNow().lang,c=T.sig||(T.sig={}),x=c[l];if(T.noCache)return modelSig();if(x&&x.n>=2)return x.s;var s=modelSig();
   if(!x)c[l]={s:s,n:1};else if(x.s===s)x.n++;else{T.noCache=true;G.stwNoCache=(G.stwNoCache||0)+1}return s}
-/* a field of one language is worked with the phone in that language for the moment (withLang: nothing emitted, put back after) */
-function stwAct(T,a,res){stateRestore(T.base);withLang(a.lang||null,function(){stwActIn(T,a,res)})}
+/* a field of one language is worked with the phone in that language for the moment (withLang: nothing emitted, put back after); a
+   content word's cell of one audience (the Texts check's row), with the phone on that audience too */
+function stwAct(T,a,res){stateRestore(T.base);var ka=P.profile.audience;if(a.aud)P.profile.audience=a.aud;try{withLang(a.lang||null,function(){stwActIn(T,a,res)})}finally{P.profile.audience=ka}}
 function stwActIn(T,a,res){var tab=T.tab,before=stwBefore(T),state=stateJson(),lab=a.key;
   try{if(a.kind==="click")a.el.click();else{a.el.value=a.v;a.el.dispatchEvent(new Event("input",{bubbles:true}))}}catch(err){res.push({tab:tab,key:a.key,v:a.v,label:lab,result:"ERROR "+err.message});return}
   var changed=modelSig()!==before,stateChanged=stateJson()!==state,k=a.tx,r;
   if(changed)r="changes the phone";else if(!stateChanged)r="NOT WIRED (state unchanged)";
   else if(k&&/^s7/.test(TXOWN[k])&&!TX_EXPECT[k])r="behaviour (shown during the tour)";else if(k&&TX_DOM[k])r="behaviour ("+TX_DOM[k]+")";
   else if(k&&!TX_EXPECT[k])r="elsewhere (its part is not drawn on the Lab's card)";
-  else if(/^loc:gstep:/.test(a.key))r="behaviour (shown during the tour)";
+  else if(/^loc:(gstep|gmore|gafter|gask|teq|quiz|guess|find):/.test(a.key))r="behaviour (shown during the tour)";
   else if(/^(term:|loc:term:)/.test(a.key)&&!termUses(byId(D.wall.terms,a.key.replace(/^loc:/,"").split(":")[1].split("|")[0])||{words:""}).n)r="elsewhere (no card text links this term)";
   else r="NO EFFECT (state changes, phone does not)";
   res.push({tab:tab,key:a.key,v:a.v||"",label:lab,result:r})}

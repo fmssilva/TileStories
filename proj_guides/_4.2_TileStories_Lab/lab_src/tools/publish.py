@@ -12,7 +12,9 @@ voicebench/ and music/: the page tries "voicebench/..." and "music/..." first, t
     assets/...                                lab_src/assets/ (the pictures; the mascot's thumbnails and its models as their
                                               <id>.glb.js scripts, build.py: the host serves no .glb, so the .glb files stay out)
     voicebench/out/voicesets.js, packs.js     the public voice sets (never out-private: Edge, this computer only)
-    voicebench/out/<set>/pack-N.js            a set packed by voicebench/pack.py (its MP3s are not published: too many files)
+    voicebench/out/<set>/pack-N.js            a set packed by voicebench/pack.py (its MP3s are not published: too many files); a set
+                                              of more than PACK_OVER lines is packed here first when its packs are missing or older
+                                              than its newest MP3 (packs_fresh: the packs are not in git, so a fresh worktree packs)
     voicebench/out/<set>/<line>.mp3           a set not packed: its files one by one
     music/tracks.js and its tracks            ../music
 The Artifact tool's limits: 16 MB a file, 64 MB and 255 files a publish; more go in another publish to the same url, so the list
@@ -24,6 +26,10 @@ LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # lab_src
 sys.path.insert(0, LAB)
 import build   # its CHECKS and run_checks(): the build's own checks, one list
 ROOT = os.path.dirname(LAB)                                         # the Lab's folder: lab_src, voicebench, music
+sys.path.insert(0, os.path.join(ROOT, 'voicebench'))
+sys.dont_write_bytecode = True   # no __pycache__ left in voicebench/
+import pack as voicepack   # voicebench/pack.py: a set's MP3s as a few scripts
+PACK_OVER = 100   # a set of more lines than this goes up as packs (a publish holds 255 files)
 FILE_MAX, PUB_MAX, PUB_FILES = 16 * 10 ** 6, 64 * 10 ** 6, 255   # decimal MB: the safer reading of the limits
 # the extensions the artifact host serves (no .glb under any type: the models go as their .glb.js scripts); any other fails the list
 SERVED = {'.html', '.css', '.js', '.mjs', '.wasm', '.json', '.map', '.txt', '.md', '.csv', '.xml',
@@ -31,8 +37,31 @@ SERVED = {'.html', '.css', '.js', '.mjs', '.wasm', '.json', '.map', '.txt', '.md
           '.mp3', '.wav', '.ogg', '.mp4', '.webm', '.pdf'}
 
 
+def packs_fresh():
+    """every set of more than PACK_OVER MP3s packed, its packs newer than its newest MP3, and out/packs.js listing them all: the packs
+    are made files (voicebench/pack.py, not in git), so a fresh worktree or a line recorded since the last pack is packed here"""
+    vo = os.path.join(ROOT, 'voicebench', 'out')
+    ids, stale = [], not os.path.isfile(os.path.join(vo, 'packs.js'))
+    for s in sorted(d for d in os.listdir(vo) if os.path.isdir(os.path.join(vo, d))):
+        sd = os.path.join(vo, s)
+        mp3 = [os.path.join(sd, f) for f in os.listdir(sd) if f.endswith('.mp3')]
+        if len(mp3) <= PACK_OVER:
+            continue
+        ids.append(s)
+        packs = [os.path.join(sd, f) for f in os.listdir(sd) if f.startswith('pack-') and f.endswith('.js')]
+        if not packs or min(map(os.path.getmtime, packs)) < max(map(os.path.getmtime, mp3)):
+            stale = True
+    if stale and ids:
+        names = []
+        for s in ids:
+            names += voicepack.pack(s)[0]
+        with open(os.path.join(vo, 'packs.js'), 'w', encoding='utf-8', newline='\n') as f:
+            f.write('window.VOICEPACKS=' + json.dumps(names) + ';\n')
+
+
 def files():
     """[(published path, source path)] in publish order"""
+    packs_fresh()
     out = []
     page = os.path.join(LAB, 'tilestories-lab.html')
     if not os.path.isfile(page):

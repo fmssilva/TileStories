@@ -32,7 +32,7 @@ function edMarkerV3(){var h="";
   h+=jsonBox("config.json · the marker's detail card (blocks + the story page)",markerJson());return h;}
 /* ----- Places: this point's card ----- */
 function edMarker(){var h="";
-  var sb='<div class="note">This card follows Detail Card. Hide a section only this point does not need.</div><div class="filters">'+D.card.sections.filter(function(s){return s.shown}).map(function(s){var off=D.poi.poiSec[s.id]==="hide";return'<button class="chip" type="button" data-poisec="'+s.id+'" aria-pressed="'+!off+'">'+esc(s.name.en)+(off?" · hidden here":"")+'</button>'}).join("")+'</div>';
+  var sb='<div class="note">This card follows Detail Card. Hide a section only this point does not need.</div><div class="filters">'+D.card.sections.filter(function(s){return s.shown}).map(function(s){var off=D.poi.poiSec[s.id]==="hide";return'<button class="chip" type="button" data-poisec="'+s.id+'" aria-pressed="'+!off+'">'+esc(wordIn(s.name,"en"))+(off?" · hidden here":"")+'</button>'}).join("")+'</div>';
   h+=fo("m0","Sections hidden on this card",["new","NEW"],sb,1);
   var cb='<div class="note">Blocks in order, each in its section. Everything says "As the block" until you override it for this point.</div><table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:80px">Preview</th><th>Block</th><th style="width:80px">Section</th><th style="width:74px"></th></tr></thead><tbody>';
   D.poi.card.forEach(function(b,i){var sec=secById(grpOf(b));cb+='<tr class="pick'+(ui.sel.cblock===b.id?" sel":"")+'" data-pick="cblock" data-id="'+b.id+'"><td class="uses">'+(i+1)+'</td><td>'+cardThumb(b)+'</td><td><b>'+esc(b.kind)+'</b>'+(b.pattern?' <span class="uses">· '+esc((patternById(b.pattern)||{}).name||"(missing)")+'</span>':'')+'</td><td class="uses">'+esc(sec?L(sec.name):"(missing)")+(b.grp!=="inherit"?" *":"")+'</td><td>'+mv2("cmove",i)+'</td></tr>';
@@ -50,7 +50,9 @@ function edMarker(){var h="";
   return pipe("edMarker.html",h);}
 ui.starter="rich";ui.pendingStarter=null;
 var STARTERS={simple:["Simple point",["Header","Quick Facts","Story","Gallery","Practical Info"]],rich:["Rich point",null],ar:["AR point",["Header","Quick Facts","Story","3D Model","Place In AR","Practical Info"]],scratch:["Start from scratch",[]]};
-var CARD0=JSON.stringify(D.poi.card);
+/* the card as shipped, in its cells: taken at the first Editor draw (core/boot.js has put every word in its cells by then: a copy taken
+   as the module loads would hold the words by language and read as edited) */
+var CARD0=null;on("renderEditor.before",function(){if(CARD0===null)CARD0=JSON.stringify(D.poi.card)});
 function storyMarks(){var out=[],seen=[];function walk(o,d){if(o==null||d>8)return;if(typeof o==="string"){var i=0,j;while((i=o.indexOf("[[",i))>=0){j=o.indexOf("]]",i+2);if(j<0)break;var m=o.slice(i+2,j),k=m.indexOf("|");out.push(k>=0?m.slice(k+1):m);i=j+2}return}if(typeof o!=="object"||seen.indexOf(o)>=0)return;seen.push(o);Object.keys(o).forEach(function(x){walk(o[x],d+1)})}walk(D.poi.story,0);return out}
 function cardWarnings(){var w=[],terms=D.wall.terms.map(function(t){return t.words.toLowerCase()}).join(",");
   D.poi.card.forEach(function(b){var bd=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b));if(bd.offered===false)w.push(b.kind+" is not shown: its kind is Off for this wall (Detail Card › Blocks).");else if(sec&&sec.shown===false)w.push(b.kind+" is not shown: its section "+L(sec.name)+" is Hidden.");else if(D.poi.poiSec[grpOf(b)]==="hide")w.push(b.kind+" is not shown: its section is hidden on this card.")});

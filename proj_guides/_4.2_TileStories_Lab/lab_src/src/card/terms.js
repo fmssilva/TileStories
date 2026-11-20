@@ -6,9 +6,6 @@ D.wall.terms=[{id:"t1",words:"Torreão, corner tower, torre de canto",def:T("The
  {id:"t2",words:"Pombaline, Pombalino, Pombal",def:T("The rebuilding of Lisbon after 1755, under the Marquis of Pombal.","A reconstrução de Lisboa depois de 1755, com o Marquês de Pombal."),page:[]},
  {id:"t3",words:"chapel, church, capela, igreja",def:T("",""),page:[]}];
 ui.sel.term=null;ui.termOpen="t1";ui.txf="all";ui.txq="";
-/* the story's second paragraph marks the term (Expert's words, the texts themselves: "its corner tower"; Fun's own words mark the Torreão,
-   audiences/audiences.js) */
-(function(){var r4=byId(D.poi.story,"r4");if(r4){r4.c.text.en=r4.c.text.en.replace("its corner tower.","its [[corner tower]].");r4.c.text.pt=r4.c.text.pt.replace("o seu torreão.","o seu [[torreão]].")}})();
 function termWords(t){return t.words.split(",").map(function(w){return w.trim()}).filter(Boolean)}
 function termFor(word){var w=String(word).trim().toLowerCase();for(var i=0;i<D.wall.terms.length;i++)if(termWords(D.wall.terms[i]).some(function(x){return x.toLowerCase()===w}))return D.wall.terms[i];return null}
 var TERM_RE=/\[\[([^\[\]]+?)\]\]/g;
@@ -16,8 +13,10 @@ function markupTerm(inner){var bar=inner.indexOf("|");return{shown:(bar>=0?inner
 function gloss(text){return pipe("gloss.html",esc(text).replace(TERM_RE,function(m,inner){var x=markupTerm(inner);if(!x.shown||!x.term)return m;var t=termFor(x.term),def=t?L(t.def):"";
   return def?'<span class="gterm" tabindex="0" data-gterm="'+t.id+'" data-gdef="'+esc(def)+'">'+x.shown+'</span>':x.shown}))}
 function plainTerms(text){return String(text).replace(TERM_RE,function(m,inner){return markupTerm(inner).shown||m})}
+/* every language and audience a text is read in (a term marked in any one of them is used) */
+function termCells(){var out=[];langCodes().forEach(function(l){PROFILE_AUDIENCES.forEach(function(a){out.push({lang:l,audience:a})})});return out}
 function termUses(t){var n=0,rows=[];D.poi.story.forEach(function(r){var txts=[];if(r.c&&r.c.text)txts.push(r.c.text);(r.slots||[]).forEach(function(s){if(s&&s.text)txts.push(s.text)});
-  txts.forEach(function(x){Object.keys(x).forEach(function(lg){var s=x[lg]||"",m;TERM_RE.lastIndex=0;while((m=TERM_RE.exec(s))){if(termFor(markupTerm(m[1]).term)===t){n++;if(rows.indexOf(r.id)<0)rows.push(r.id)}}})})});return{n:n,rows:rows}}
+  txts.forEach(function(x){termCells().forEach(function(c){var s=String(wordFor(x,c.lang,"",c.audience)),m;TERM_RE.lastIndex=0;while((m=TERM_RE.exec(s))){if(termFor(markupTerm(m[1]).term)===t){n++;if(rows.indexOf(r.id)<0)rows.push(r.id)}}})})});return{n:n,rows:rows}}
 function termScreen(){var t=byId(D.wall.terms,ui.termOpen)||D.wall.terms[0];if(!t)return "";var ws=termWords(t);
   var h=topbar(TXH("term_crumb")+" &#8250; <b>"+esc(ws[0]||"")+"</b>")+'<div class="pg"><div class="blk"><div class="el-eyebrow">'+TXH("term_eyebrow")+'</div><h3 class="el-title">'+esc(ws[0]||"")+'</h3><p class="el-lede">'+esc(L(t.def))+'</p>';
   (t.page||[]).forEach(function(r,i){h+='<div class="item" data-ref="tp:'+i+'">'+renderEl(r.kind,defStyle(r.kind),r.c,i)+'</div>'});return h+'</div></div>'}

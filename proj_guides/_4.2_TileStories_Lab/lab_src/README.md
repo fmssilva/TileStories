@@ -744,7 +744,19 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     on its row, +1 on the bar's "⚠ n empty", whose list names it and opens its row; EN untouched; no "missing" mark on a part's words;
     [widget] every input, text area and select bound to one language carries `data-kw` (the two tables that compare the languages on
     purpose and the Lab's browser voice per language apart), and only `editor/kit.js` writes it. `MUTATE=1` (a box writing both
-    languages, a "Name · PT" row kept, the line ignoring Hidden) turns [box], [pairs], [widget] and [other] red.
+    languages, a "Name · PT" row kept, the line ignoring Hidden) turns [box], [pairs], [widget] and [other] red. (Read on Expert, the
+    default audience: since P3.5b5 the paragraph's cells are `en|expert`, `pt|expert`, …)
+    `tests/test11r.js` (about 30 s): merge P3.5b5, words by audience (calls 33-35, 37 b, 41), by real clicks and keys: [cells] every
+    declared content word a four-cell table (en|expert, en|fun, pt|expert, pt|fun), each cell through `pv` the same as the phone's
+    reader (`wordFor`), every family declared once by its kind, the interface words two cells; [edit] the bar on Fun · PT, real keys in
+    the Story paragraph's box change only `pt|fun`, the phone on Fun · PT shows it at once, Expert · PT keeps its text, one Undo step;
+    [fill] For everyone fills the other audience's empty cell of the same language only, never a cell with words, Only this option
+    keeps it in its cell, a clear never copied; [same] every word `test11p_base.json` pins, Expert and Fun, EN and PT, as at HEAD;
+    [draft] the AI draft's mark on its cell's box only, Still right (a real click) clears it; [list] one word of each newly listed
+    family emptied for Fun · EN: the bar's count +8 and its list, the Texts check's Empty and each row's ⚠ agree, the phone on Fun shows
+    no hero title; [none] no `D.words.ov`, `setOv`, `ovMap`, `ovState`, `hashOf`, `OV_BASE` or `|| x.en` in src/, no reader iterating a
+    word's keys, 3.3.9 gone from the tree and the index. `MUTATE=1` (an edit writing both audiences), `2` (Fun falling back to Expert's
+    cell) and `3` (the topic names left out of the count), one a run, turn [edit] / [fill], [list] and [list] red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

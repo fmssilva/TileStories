@@ -7,7 +7,8 @@
 //   Expert (marked on the bar and 1.1, Skip opens on it);
 // [words]  every field's words (the story, the guide's steps, the guidance lines) for Fun equal Family's at HEAD and for Expert equal
 //   Expert's at HEAD, EN and PT, against tests/test11p_base.json (recorded on HEAD's copy with its own data): Fun's raw text exactly,
-//   Expert's as read (the one difference in the raw text is the glossary's mark on "corner tower", card/terms.js);
+//   Expert's as read (the one difference in the raw text is the glossary's mark on "corner tower"); since P3.5b5 each audience's words
+//   are its own cells of the word (Expert's the text's, Fun's its own where written: r2, r4, g0), no override store;
 // [values] the non-word values: Fun = Family's at HEAD (Lively, the Family preset, the quiz shown as Family's was, every guidance item
 //   as Family's, the treasure hunt), Expert = Explorer's (the guide's liveliness, First visit, the quiz shown, Don't say it! on); on
 //   the phone at Full (real clicks on the bar) the quiz block is shown for both;
@@ -50,7 +51,7 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   ok('[load] ...the late arrivals (voice sets, music, voices, Claude) fold into one draw after the load event', ld.all.filter(t => t > ld.loadAt).length === 1 && ld.sets > 0 && ld.tracks > 0, ld);
   if (MUT) await p.unroute(/tilestories-lab\.html/);
   if (MUT) {
-    await R('ovEntry=function(){return null};D.app.audiences.expert.hidden={"b:b_quiz":1};emit("profileChanged","test");""');
+    await R('var _wc=scopeWordCell;scopeWordCell=function(w,c){return _wc(w,{lang:c.lang,audience:"expert"})};D.app.audiences.expert.hidden={"b:b_quiz":1};emit("profileChanged","test");""');
     console.log('MUTATION: Fun falls back to Expert\'s words; Expert keeps its hidden quiz; each late arrival redraws on its own');
   }
   const tabs = await R('JSON.stringify(ED_TABS.map(function(t){return t.id}))').then(JSON.parse), drawn = [];
@@ -98,10 +99,10 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
 
   // ---------- [words] ----------
   const dump = JSON.parse(await R(`(function(){var keep=JSON.stringify(P.profile),r={};
-    PROFILE_AUDIENCES.forEach(function(a){r[a]={};["en","pt"].forEach(function(l){P.profile.audience=a;P.profile.lang=l;ovMap();var o={};
-      ovFields().forEach(function(f){o[f.id]=L(f.get)});
+    PROFILE_AUDIENCES.forEach(function(a){r[a]={};["en","pt"].forEach(function(l){P.profile.audience=a;P.profile.lang=l;var o={};
+      D.poi.story.forEach(function(x){if(x.c&&x.c.text&&typeof x.c.text==="object")o["r:"+x.id]=L(x.c.text)});D.tour.guideSteps.forEach(function(st){if(st.text)o["g:"+st.id]=L(st.text)});
       Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id];if(!it||!it.says)return;try{var k=gdLineKey(it,false,{aud:a,today:"06-15",n:0});o["gd:"+id]=k?TXT(k):""}catch(e){o["gd:"+id]="(error)"}});
-      r[a][l]=o})});P.profile=JSON.parse(keep);ovMap();return JSON.stringify(r)})()`));
+      r[a][l]=o})});P.profile=JSON.parse(keep);return JSON.stringify(r)})()`));
   const read = s => String(s).replace(/\[\[([^\[\]]+?)\]\]/g, '$1');
   for (const a of ['fun', 'expert']) for (const l of ['en', 'pt']) {
     const want = BASE[a][l], got = (dump[a] || {})[l] || {}, keys = Object.keys(want);
@@ -113,8 +114,8 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
       ok('[words] ...Expert\'s raw text differs only by the glossary\'s mark on its second paragraph (' + l.toUpperCase() + ')', raw.join() === 'r:r4' && /\[\[(corner tower|torreão)\]\]/.test(got['r:r4']), raw);
     }
   }
-  const ex = await R('JSON.stringify([D.poi.story.filter(function(r){return r.id==="r2"})[0].c.text.en.slice(0,25),Object.keys(D.words.ov).sort().map(function(k){return k+":"+Object.keys(D.words.ov[k]).join("+")})])').then(JSON.parse);
-  ok('[words] the texts themselves are Expert\'s (the base), Fun holds its own words (no Expert override left)', ex[0] === 'Around 1500 Manuel I move' && ex[1].every(x => /:fun$/.test(x)) && ex[1].length >= 4, ex);
+  const ex = await R('(function(){var own=[];D.poi.story.forEach(function(x){var t=x.c&&x.c.text;if(t&&t["en|fun"]!==undefined&&t["en|fun"]!==t["en|expert"])own.push("r:"+x.id)});D.tour.guideSteps.forEach(function(st){var t=st.text;if(t&&t["en|fun"]!==undefined&&t["en|fun"]!==t["en|expert"])own.push("g:"+st.id)});return JSON.stringify([byId(D.poi.story,"r2").c.text["en|expert"].slice(0,25),own.sort(),typeof D.words.ov])})()').then(JSON.parse);
+  ok('[words] Expert\'s cells hold the texts, Fun\'s cells its own words where written (r2, r4, g0); no override store (D.words.ov) left', ex[0] === 'Around 1500 Manuel I move' && ex[1].join() === 'g:g0,r:r2,r:r4' && ex[2] === 'undefined', ex);
 
   // ---------- [values] ----------
   const vals = JSON.parse(await R(`(function(){var keep=JSON.stringify(P.profile),r={};
@@ -160,7 +161,7 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   ok('[none] no family or explorer audience in src/ (the one migration rule SCOPE_RENAMED apart)', hits.length === 0, hits.slice(0, 6));
   const live = await R('JSON.stringify([PROFILE_AUDIENCES,Object.keys(D.app.audiences),Object.keys(AUDN),Object.keys(AUDICON),GD_AUDS.map(function(x){return x[0]}),GD_AUD.map(function(x){return x[0]}).filter(Boolean),' +
     'Object.keys(D.guidance.items).reduce(function(s,id){var it=D.guidance.items[id];Object.keys(it.auds||{}).forEach(function(k){if(s.indexOf(k)<0)s.push(k)});if(it.aud&&s.indexOf(it.aud)<0)s.push(it.aud);return s},[]).sort(),' +
-    'Object.keys(D.words.tx).filter(function(k){return/^aud_(family|explorer)/.test(k)}),Object.keys(D.words.ov).reduce(function(s,k){return s.concat(Object.keys(D.words.ov[k]))},[]).filter(function(a){return PROFILE_AUDIENCES.indexOf(a)<0}),' +
+    'Object.keys(D.words.tx).filter(function(k){return/^aud_(family|explorer)/.test(k)}),Object.keys(byId(D.poi.story,"r2").c.text).map(function(k){return k.split("|")[1]}).filter(function(a){return PROFILE_AUDIENCES.indexOf(a)<0}),' +
     'Object.keys(D.guide.azuStyle).concat(Object.keys(D.guide.azuModel)).filter(function(k){return!/^audience:(expert|fun)$/.test(k)}),D.app.defaultAudience])');
   ok('[none] the page\'s audience lists are Expert · Fun only (the profile, the definitions, the names, the icons, the guidance, the words, the cells), the default Expert',
     live === JSON.stringify([['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], [], [], [], 'expert']), live);

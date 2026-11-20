@@ -293,7 +293,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var f=innerOf(d,"m3");if(!f)return d.innerHTML;
   f.insertAdjacentHTML("beforeend",row("Suggested questions",'<div class="gasks">'+D.tour.guideAsks.map(function(q,i){return'<div class="btnrow">'+kWords(q,function(l){return'data-gask="'+i+'|'+l+'" aria-label="'+esc("Suggested question "+(i+1)+" ("+langNameEn(l)+")")+'"'})+'<button class="del" type="button" data-gaskdel="'+i+'">Remove</button></div>'}).join("")+
     '<button class="ubtn sm" type="button" data-gaskadd="1">+ Add a question</button></div>',"Chips in the guide panel, in the scope bar's language: questions a visitor might ask here. A tap asks the mascot."));return d.innerHTML});
-ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gask)return;e.stopImmediatePropagation();var q=t.dataset.gask.split("|");D.tour.guideAsks[+q[0]][q[1]]=t.value},true);
+ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gask)return;e.stopImmediatePropagation();var q=t.dataset.gask.split("|");kWordSet(D.tour.guideAsks[+q[0]],q[1],t.value)},true);
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-gaskadd],[data-gaskdel],[data-docktry]");if(!t)return;e.stopPropagation();
   if(t.dataset.docktry){if(G.on)stopTour();D.guide.panel="dock";startTour();return}
   if(t.dataset.gaskadd)D.tour.guideAsks.push(T("",""));else D.tour.guideAsks.splice(+t.dataset.gaskdel,1);renderEditor()},true);

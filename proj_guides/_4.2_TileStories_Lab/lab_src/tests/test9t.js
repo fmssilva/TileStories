@@ -64,6 +64,7 @@
 // MUTATE=1 also writes the name without its article, says one fact as round 16c did with no line of its own, gives the teaser one opening
 //   line and the Guide block its old title: the checks named [name], [one fact], [teaser] and [block] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
@@ -97,7 +98,7 @@ const url = labUrl('#probe');
   await p.click('[data-fo="s7auto"] [data-set="@D.tour.tours.painting.src"][data-v="card"]'); await W(400);
   const DATA = `(function(){var st=D.tour.guideSteps,lang=langNow().lang;return JSON.stringify({src:atSrc(),min:tourMinutes(),name:wordIn(D.poi.hero.title,"en"),namePt:wordIn(D.poi.hero.title,"pt"),hero:(scr.querySelector(".hero .gstart")||{}).textContent,
     card:D.poi.card.map(function(b){return{id:b.id,kind:b.kind}}),said:Object.keys(atSteps(null,true).said||{}),rules:D.guide.atRule,cap:D.guide.atCap,tcap:D.guide.atTeaserCap,
-    steps:st.map(function(s){return{id:s.id,act:s.act,ref:s.ref,view:s.view,wait:s.wait||"",en:s.text.en,pt:s.text.pt,link:s.at&&s.at.link||"",block:s.at&&s.at.block||null,kind:s.at&&s.at.kind||null}}),icap:+D.guide.atIntroCap,
+    steps:st.map(function(s){return{id:s.id,act:s.act,ref:s.ref,view:s.view,wait:s.wait||"",en:wordFor(s.text,"en"),pt:wordFor(s.text,"pt"),link:s.at&&s.at.link||"",block:s.at&&s.at.block||null,kind:s.at&&s.at.kind||null}}),icap:+D.guide.atIntroCap,
     other:(D.guide.atIntro.other||[]).map(function(k){return wordIn(D.words.tx[k],"en")}),
     page:langCodes().map(function(l){var g=atSteps(null,true),x=g.map(function(s){return Object.assign({},s,{text:s.text[l]})});x.said=g.said;return atCheck(x,l,Object.assign(atOpts(null,l),{rules:D.guide.atRule})).filter(function(c){return!c.ok}).map(function(c){return l+":"+c.rule})})})})()`;
   const d = JSON.parse(await R(DATA));
@@ -182,25 +183,25 @@ const url = labUrl('#probe');
   // ---------- 4. Make it mine, an edit kept through Regenerate, the changed blocks ----------
   await load(); await R(base);
   await R('pointOpen("torreao");ui.tab="places";ui.op={};ui.op.m3=true;ui.view="card";ui.stop="full";renderAll(false);""'); await W(300);
-  const t0 = JSON.parse(await R('JSON.stringify({src:atSrc(),gen:atSteps().map(function(s){return s.text.en})})'));
+  const t0 = JSON.parse(await R('JSON.stringify({src:atSrc(),gen:atSteps().map(function(s){return wordFor(s.text,"en")})})'));
   await p.click('[data-fo="m3"] [data-at="mine"]'); await W(400);
-  const t1 = JSON.parse(await R('JSON.stringify({src:atSrc(),made:!!atTour().made,mine:D.tour.guideSteps.map(function(s){return s.text.en}),gen:atIsGen(D.tour.guideSteps),pickable:ed.querySelectorAll(\'[data-fo="m3"] [data-pick="gstep"]\').length})'));
+  const t1 = JSON.parse(await R('JSON.stringify({src:atSrc(),made:!!atTour().made,mine:D.tour.guideSteps.map(function(s){return wordFor(s.text,"en")}),gen:atIsGen(D.tour.guideSteps),pickable:ed.querySelectorAll(\'[data-fo="m3"] [data-pick="gstep"]\').length})'));
   ok('[mine] Make it mine (a real click, Specific Marker › 3 · Guide script): the steps copied into the written tour, now the Torreão\'s, editable step by step', t0.src === 'card' && t1.src === 'written' && t1.made && !t1.gen && JSON.stringify(t1.mine) === JSON.stringify(t0.gen) && t1.pickable === t1.mine.length, { t0: t0.src, t1 });
   // edit step 2's words (its own textarea), then Regenerate step 4
   await p.click('[data-fo="m3"] [data-pick="gstep"][data-id="a:t_facts"]'); await W(300);
   await p.fill('[data-fo="m3"] textarea[data-gtext="a:t_facts|en"]', 'My own words about the Torreão.'); await W(200);
   await R('renderEditor();""');
   await p.click('[data-fo="m3"] [data-pick="gstep"][data-id="a:t_time"]'); await W(300);
-  await R('byId(D.tour.guideSteps,"a:t_time").text.en="Something else.";renderEditor();""');
+  await R('scopeWordSet(byId(D.tour.guideSteps,"a:t_time").text,{lang:"en",audience:audienceNow()},"Something else.",false);renderEditor();""');
   await p.click('[data-fo="m3"] [data-at="regen|a:t_time"]'); await W(300);
-  const t2 = JSON.parse(await R('JSON.stringify({facts:byId(D.tour.guideSteps,"a:t_facts").text.en,time:byId(D.tour.guideSteps,"a:t_time").text.en,gen:byId(atSteps(),"a:t_time").text.en,edited:atEdited(byId(D.tour.guideSteps,"a:t_facts"))})'));
+  const t2 = JSON.parse(await R('JSON.stringify({facts:wordFor(byId(D.tour.guideSteps,"a:t_facts").text,"en"),time:wordFor(byId(D.tour.guideSteps,"a:t_time").text,"en"),gen:byId(atSteps(),"a:t_time").text.en,edited:atEdited(byId(D.tour.guideSteps,"a:t_facts"))})'));
   ok('[mine] an edited step stays after Regenerate of another (the edit typed in its EN box; the Timeline\'s step regenerated from the card)', t2.facts === 'My own words about the Torreão.' && t2.edited && t2.time === t2.gen, t2);
   // the card changes: + Before and After (Specific Marker's own button): the notice names it; Add them; then + Dialogue and Dismiss
   await R('ui.op.mcard=true;renderEditor();""'); await p.click('[data-fo="mcard"] [data-cadd="Before and After"]'); await W(300);
   await R('ui.op.m3=true;renderEditor();""'); await W(200);
   const nt = await R('(ed.querySelector(\'[data-fo="m3"] .atnew b\')||{}).textContent||""');
   await p.click('[data-fo="m3"] [data-at="addnew"]'); await W(300);
-  const t3 = JSON.parse(await R('var b=D.poi.card.filter(function(x){return x.kind==="Before and After"})[0];JSON.stringify({ids:D.tour.guideSteps.map(function(s){return s.at&&s.at.block||s.id}),ba:b.id,card:D.poi.card.map(function(x){return x.id}),notice:!!ed.querySelector(\'[data-fo="m3"] .atnew\'),facts:byId(D.tour.guideSteps,"a:t_facts").text.en})'));
+  const t3 = JSON.parse(await R('var b=D.poi.card.filter(function(x){return x.kind==="Before and After"})[0];JSON.stringify({ids:D.tour.guideSteps.map(function(s){return s.at&&s.at.block||s.id}),ba:b.id,card:D.poi.card.map(function(x){return x.id}),notice:!!ed.querySelector(\'[data-fo="m3"] .atnew\'),facts:wordFor(byId(D.tour.guideSteps,"a:t_facts").text,"en")})'));
   const baAt = t3.ids.indexOf(t3.ba), endAt = t3.ids.indexOf('aend');
   ok('[mine] the changed-blocks notice names the new block in words ("1 new block not in the tour: the Before and After."); Add them puts its step in the card\'s order (last block: before the end); the edit kept', /^1 new block not in the tour: the Before and After\.$/.test(nt) && baAt === endAt - 1 && !t3.notice && t3.facts === 'My own words about the Torreão.', { nt, t3 });
   await R('ui.op.mcard=true;renderEditor();""'); await p.click('[data-fo="mcard"] [data-cadd="Dialogue"]'); await W(300); await R('ui.op.m3=true;renderEditor();""');
@@ -222,17 +223,17 @@ const url = labUrl('#probe');
   await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.view="card";ui.stop="full";renderAll(false);""'); await W(200);
   await R(`window.__calls=0;sampleFn=function(pr){window.__calls++;var m=JSON.parse(pr.slice(pr.indexOf("LINES:")+7));return Promise.resolve({text:"Here you are: "+JSON.stringify({steps:m.map(function(x){var en=x.id==="a:b_gal"?"In 1999 the square had three centuries.":x.id==="a0"?x.en:"Oh! "+x.en;return{id:x.id,en:en,pt:x.id==="a0"?x.pt:"Olhe! "+x.pt}})})})};
     pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.view="card";ui.stop="full";renderAll(false);""`); await W(300);
-  const a0 = JSON.parse(await R('JSON.stringify({calls:window.__calls,steps:D.tour.guideSteps.map(function(s){return s.text.en}),ai:D.guide.autoAI})'));
+  const a0 = JSON.parse(await R('JSON.stringify({calls:window.__calls,steps:D.tour.guideSteps.map(function(s){return wordFor(s.text,"en")}),ai:D.guide.autoAI})'));
   await p.click('[data-fo="s7auto"] [data-set="@D.guide.autoAI"][data-v="true"]');
   await until('/Rewritten by the model/.test((ed.querySelector(".atainote")||{}).textContent||"")', 4000); await W(300);
-  const a1 = JSON.parse(await R('JSON.stringify({calls:window.__calls,note:(ed.querySelector(".atainote")||{}).textContent,steps:D.tour.guideSteps.map(function(s){return{id:s.id,en:s.text.en,ai:!!(s.at&&s.at.ai),tpl:s.at&&s.at.tpl&&s.at.tpl.en}}),was:ed.querySelectorAll(\'[data-fo="s7auto"] .atai-was\').length})'));
+  const a1 = JSON.parse(await R('JSON.stringify({calls:window.__calls,note:(ed.querySelector(".atainote")||{}).textContent,steps:D.tour.guideSteps.map(function(s){return{id:s.id,en:wordFor(s.text,"en"),ai:!!(s.at&&s.at.ai),tpl:s.at&&s.at.tpl&&s.at.tpl.en}}),was:ed.querySelectorAll(\'[data-fo="s7auto"] .atai-was\').length})'));
   const aiN = a1.steps.filter(s => s.ai).length, gal = a1.steps.filter(s => s.id === 'a:b_gal')[0], teaser = a1.steps[0];
   ok('[ai] nothing changes and the model is not asked until the box is ticked (Off is the template tour)', a0.calls === 0 && !a0.ai && a0.steps.every(t => !/^Oh! /.test(t)), a0);
   ok('[ai] ticked (a real click): the stored lines play (a step\'s link and words, Azu\'s voice), each with its template line beside it in the list; the teaser the model left as it was stays the template', a1.calls === 4 && aiN >= 6 && a1.steps.filter(s => s.ai).every(s => /^Oh! /.test(s.en) && s.tpl && s.en === 'Oh! ' + s.tpl) && a1.was === aiN && !teaser.ai, { calls: a1.calls, aiN, was: a1.was, note: a1.note });
   ok('[ai] a line with a new number (1999) keeps the template, and the row says so', gal && !gal.ai && !/1999/.test(gal.en) && /kept as the template \(new words: 1999/.test(a1.note), { gal, note: a1.note });
   const one = a1.steps.filter(s => s.ai)[0];
   await p.click(`[data-fo="s7auto"] [data-at="tpl|${one.id}"]`); await W(300);
-  const a2 = JSON.parse(await R(`var s=byId(D.tour.guideSteps,"${one.id}");JSON.stringify({en:s.text.en,ai:!!s.at.ai,others:D.tour.guideSteps.filter(function(x){return x.at&&x.at.ai}).length})`));
+  const a2 = JSON.parse(await R(`var s=byId(D.tour.guideSteps,"${one.id}");JSON.stringify({en:wordFor(s.text,"en"),ai:!!s.at.ai,others:D.tour.guideSteps.filter(function(x){return x.at&&x.at.ai}).length})`));
   ok('[ai] Use the template line (a real click) brings that step\'s template back; the others keep theirs', !a2.ai && a2.en === one.tpl && a2.others === aiN - 1, a2);
   await R('sampleFn=null;D.guide.autoAI=false;ui.atAINote=null;D.tour.tours.painting.ai={};renderAll(false);""'); await W(200);
   await p.click('[data-fo="s7auto"] [data-set="@D.guide.autoAI"][data-v="true"]'); await W(300);
@@ -456,26 +457,28 @@ const url = labUrl('#probe');
   await load(); await R(base);
   await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.op["at:rules"]=true;ui.level=3;ui.view="card";ui.stop="full";renderAll(false);""');
   await until('!!ed.querySelector(\'[data-atinset="pics"]\')', 3000);
-  const g0 = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({ik:s.at.ik,en:s.text.en})'));
+  const g0 = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({ik:s.at.ik,en:wordFor(s.text,"en")})'));
   await p.fill(`[data-atinset="pics"] [data-tx="${g0.ik}|en"]`, 'Now look at this beauty:', { timeout: 4000 }); await R('document.activeElement.blur();""'); await W(300);
-  const g1 = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({ik:s.at.ik,en:s.text.en,phone:(D.tour.guideSteps.filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{text:{}}).text.en})'));
+  const g1 = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({ik:s.at.ik,en:wordFor(s.text,"en"),phone:wordFor((D.tour.guideSteps.filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{text:{}}).text,"en")})'));
   ok('[edit] an intro line edited in the Editor (typed in its EN box, Guide › 2 · The tour › Tour from the card › What each block says › A gallery or a picture) is said by the next generated tour, the phone\'s too, the caption kept after it',
     g1.ik === g0.ik && g1.en === 'Now look at this beauty: the square through three centuries.' && g1.phone === g1.en && g0.en !== g1.en, { g0, g1 });
   const n0 = await R('D.guide.atIntro.pics.length');
   await p.click('[data-atinset="pics"] [data-atin="add|pics"]', { timeout: 4000 }); await until(`D.guide.atIntro.pics.length===${n0 + 1}`, 2000);
   const nk = await R('D.guide.atIntro.pics[D.guide.atIntro.pics.length-1]');
-  await p.fill(`[data-atinset="pics"] [data-tx="${nk}|en"]`, 'A brand new line:', { timeout: 4000 }); await p.fill(`[data-atinset="pics"] [data-tx="${nk}|pt"]`, 'Uma linha nova:', { timeout: 4000 }); await R('document.activeElement.blur();""'); await W(300);
+  /* a word is one box in the scope bar's language (P3.5b4): EN typed, then the bar on PT (a real click, tests/bar.js) and PT typed */
+  await p.fill(`[data-atinset="pics"] [data-tx="${nk}|en"]`, 'A brand new line:', { timeout: 4000 }); await R('document.activeElement.blur();""'); await W(200);
+  await bar(p, 'lang', 'pt'); await p.fill(`[data-atinset="pics"] [data-tx="${nk}|pt"]`, 'Uma linha nova:', { timeout: 4000 }); await R('document.activeElement.blur();""'); await bar(p, 'lang', 'en'); await W(300);
   const added = JSON.parse(await R(`JSON.stringify({set:atIntroLines("pics","en").map(function(x){return x.text}),def:!!ed.querySelector('[data-atin="reset|pics"]')})`));
   await p.click('[data-atinset="pics"] [data-atin="del|pics|0"]'); await until(`D.guide.atIntro.pics.length===${n0}`, 2000);
   const removed = JSON.parse(await R('JSON.stringify(D.guide.atIntro.pics)'));
   await p.click('[data-atinset="pics"] [data-atin="reset|pics"]'); await until('JSON.stringify(D.guide.atIntro.pics)===JSON.stringify(AT_INTRO_DEF.pics)', 2000);
-  const back = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({en:s.text.en,def:atIntroIsDef("pics"),btn:!!ed.querySelector(\'[data-atin="reset|pics"]\')})'));
+  const back = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({en:wordFor(s.text,"en"),def:atIntroIsDef("pics"),btn:!!ed.querySelector(\'[data-atin="reset|pics"]\')})'));
   ok('[edit] + Add a line (a real click) adds a row to the set, said where the set picks it; Remove takes the first line out; Back to the defaults brings the set and its words back (the button then gone)',
     added.set.length === n0 + 1 && added.set[n0] === 'A brand new line:' && added.def && removed.length === n0 && removed.indexOf(g0.ik) < 0 && removed.indexOf(nk) >= 0 && back.def && !back.btn && back.en === g0.en, { added, removed, back });
   // the row's ▸ (a real click): the tour at that kind's step, that line said
   const playKey = await R('D.guide.atIntro.ba[1]');
   await p.click(`[data-atinset="ba"] [data-atin="say|ba|${playKey}"]`); await until('G.on&&!!D.tour.guideSteps[G.i]&&!!D.tour.guideSteps[G.i].at&&D.tour.guideSteps[G.i].at.lk==="ba"', 4000);
-  const pl = JSON.parse(await R('var s=D.tour.guideSteps[G.i];JSON.stringify({on:G.on,id:s&&s.id,ik:s&&s.at&&s.at.ik,line:wordIn(D.words.tx[D.guide.atIntro.ba[1]],"en"),en:s&&s.text.en})'));
+  const pl = JSON.parse(await R('var s=D.tour.guideSteps[G.i];JSON.stringify({on:G.on,id:s&&s.id,ik:s&&s.at&&s.at.ik,line:wordIn(D.words.tx[D.guide.atIntro.ba[1]],"en"),en:s&&wordFor(s.text,"en")})'));
   await R('if(G.on)stopTour();""'); await until('!G.on', 2000);
   const after = await R('var s=atSteps().filter(function(x){return x.at&&x.at.lk==="ba"})[0];s?s.at.ik:""');
   ok('[edit] the row\'s ▸ (a real click) plays the tour made from the card at that kind\'s step with that line said; the tour after it picks its own line again',

@@ -19,6 +19,7 @@
 // MUTATE=1: the set picked by its count, the old introduction, no room for the hero's words under a beat card, no mascot at the hero, the
 //   bubble's tail off the head, Guess the year at 8 s: the checks named [voice], [intro], [promise], [card], [tap here] and [guess] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar } = require('./bar');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe');
 (async () => {
@@ -73,7 +74,9 @@ const url = labUrl('#probe');
 
   // ---------- [name] a new name everywhere the visitor reads it, EN and PT; "Azu" nowhere in the Editor ----------
   await R('ui.tab="guide";ui.level=2;ui.op={s7mascot:true,s7who:true};renderEditor();""');
-  for (const l of ['en', 'pt']) { const i = p.locator(`#ed [data-tx="mascot_called|${l}"]`).first(); await i.scrollIntoViewIfNeeded(); await i.click({ clickCount: 3 }); await p.keyboard.type('Lumi'); await i.dispatchEvent('change'); }
+  /* a word is one box in the scope bar's language (P3.5b4): the bar on each language by a real click, the name typed in its box */
+  for (const l of ['en', 'pt']) { await bar(p, 'lang', l); await R('ui.tab="guide";ui.level=2;ui.op={s7mascot:true,s7who:true};renderEditor();""'); const i = p.locator(`#ed [data-tx="mascot_called|${l}"]`).first(); await i.scrollIntoViewIfNeeded(); await i.click({ clickCount: 3 }); await p.keyboard.type('Lumi'); await i.dispatchEvent('change'); }
+  await bar(p, 'lang', 'en');
   const nm = {};
   for (const l of ['en', 'pt']) {
     await R(base({ lang: l }) + 'D.guide.look="paper";ui.view="card";ui.stop="full";renderPhone(false);startTour();""'); await W(400);
@@ -128,7 +131,7 @@ const url = labUrl('#probe');
   ok('[audit] ...the live voice speaks in the chosen voice (Azure: Ryan and Duarte, no longer Sonia and Raquel)', live[0] === 'en-GB-RyanNeural' && live[1] === 'pt-PT-DuarteNeural', live);
 
   // ---------- [intro] the new words, warm, naming a control on the screen ----------
-  const iw = await R('var o=D.words.tx.guide_intro,set=currentSet(),dur=function(l){var t=introLine(l,"x","intro_ask_arrow"),f=set&&set.files[fnvKey(l+"|"+t)];return f&&f.words&&f.words.length?f.words[f.words.length-1][1]:null};[o.en,o.pt,dur("en"),dur("pt")]');
+  const iw = await R('var o=D.words.tx.guide_intro,set=currentSet(),dur=function(l){var t=introLine(l,"x","intro_ask_arrow"),f=set&&set.files[fnvKey(l+"|"+t)];return f&&f.words&&f.words.length?f.words[f.words.length-1][1]:null};[wordFor(o,"en"),wordFor(o,"pt"),dur("en"),dur("pt")]');
   const warm = t => !/\bNow\b|\bAgora\b|tap Ask|tocar em Perguntar|toque em Perguntar/.test(t) && /\{name\}/.test(t) && /\{ask\}/.test(t) && (t.match(/[.!?]/g) || []).length >= 2 && t.split(/\s+/).length <= 22;
   ok('[intro] the first introduction: warm, in the mascot\'s name, two short sentences, never "Now" nor "tap Ask", EN and PT; about 8 s aloud (its recording)', warm(iw[0]) && warm(iw[1]) && iw[2] > 4 && iw[2] <= 9.5 && iw[3] > 4 && iw[3] <= 9.5, iw);
   const ctl = [];await R('window.__stubMs=6000;""');

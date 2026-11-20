@@ -1173,7 +1173,7 @@ rowDemos({"P.gdVisitor.prefs.games":{stop:"half",act:function(){var my=gdDemoBeg
 function gdTqHtml(st){var id=st.id,q=D.tour.tourQ[id],g=D.tour.tourGuess[id],p="D.tour.tourQ."+id+".",gp="D.tour.tourGuess."+id+".",H=function(t,s,land){return'<div class="sub2"'+(land?' data-gdland="'+land+'"':"")+'>'+t+(s?' <span class="sub">· '+s+'</span>':"")+'</div>'};
   var h=H("Quiz question","Games on the tour › The quiz: from this step, once it was heard","q");
   if(!q)h+='<div class="btnrow"><button class="ubtn sm" type="button" data-tqadd="'+id+'">+ Add a question</button>'+langCodes().map(function(l){return'<button class="ubtn sm" type="button" data-tqai="'+id+'|'+l+'">'+(ui.tqBusy===id+"|"+l?"Drafting…":"Draft with AI ("+l.toUpperCase()+")")+'</button>'}).join("")+'</div>';
-  else{h+=[kWordsLang()].map(function(l){var flags=q.src==="ai"?newTokens([L1(q.q,l)].concat((q.a||[]).map(function(a){return L1(a,l)}),[L1(q.why,l)]).join(" "),{en:stepTextIn(st,"en"),pt:stepTextIn(st,"pt")}):[],ww=gdWhyWords(L1(q.why,l));
+  else{h+=[kWordsLang()].map(function(l){var flags=q.src==="ai"?newTokens([L1(q.q,l)].concat((q.a||[]).map(function(a){return L1(a,l)}),[L1(q.why,l)]).join(" "),langCodes().map(function(x){return stepTextIn(st,x)}).join(" ")):[],ww=gdWhyWords(L1(q.why,l));
       return'<div class="tqlang"><b>'+l.toUpperCase()+(q.src==="ai"?' '+badge("gdwb","AI draft"):"")+(q.rev&&q.rev[l]?' '+badge("new","REVIEWED"):' '+badge("","NOT REVIEWED: it never plays"))+'</b>'+
         row("Question",kWords(q.q,function(x){return'data-path="'+p+'q.'+x+'"'}),"The question, as the mascot asks it.",true)+
         (q.a||[]).map(function(a,k){return row("Answer "+(k+1),kWords(a,function(x){return'data-path="'+p+'a.'+k+'.'+x+'"'}),"A choice (2 or 3).",true)}).join("")+
@@ -1192,8 +1192,9 @@ function gdTqHtml(st){var id=st.id,q=D.tour.tourQ[id],g=D.tour.tourGuess[id],p="
     row("Unit",pseg(gp+"unit",["year","number"],["A year","A number"]),"A year (“Only 20 years off!”) or a number.",true)+
     '<div class="btnrow"><button class="ubtn sm" type="button" data-tgdel="'+id+'">Remove the guess</button></div>';
   return'<div class="tqbox">'+h+'</div>'}
-function L1(o,l){return o&&o[l]!=null?String(o[l]):""}
-function stepTextIn(st,l){if(st.text)return st.text[l]||"";var r=byId(D.poi.story,(st.ref||"").slice(2));return r&&r.c&&r.c.text?r.c.text[l]||"":""}
+/* a word in one language (its one cell for the scope bar's audience in the Editor, the visitor's on the phone: services/language.js wordFor) */
+function L1(o,l){return o?String(wordFor(o,l)):""}
+function stepTextIn(st,l){if(st.text)return String(wordFor(st.text,l));var r=byId(D.poi.story,(st.ref||"").slice(2));return r&&r.c&&r.c.text?String(wordFor(r.c.text,l)):""}
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var st=ui.sel.gstep&&byId(ui.fullSteps||D.tour.guideSteps,ui.sel.gstep),slot=st&&d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');
   if(slot&&!/^(intro|teaser|end)$/.test(st.act))slot.insertAdjacentHTML("beforeend",gdTqHtml(st));return d.innerHTML});
 /* Draft with AI: one question from the step's own text, in one language (sampleFn: the published Lab's model; never here offline) */
@@ -1202,8 +1203,8 @@ function gdTqDraft(id,l){var st=byId(ui.fullSteps||D.tour.guideSteps,id);if(!st)
   var prompt="Write one multiple-choice quiz question about this heritage text, for a visitor who has just heard it. Use ONLY facts that are in the text: add no names, dates, numbers, places or events. 2 or 3 short answers, exactly one right; a why line of 12 words or fewer. Language: "+lang+". Return JSON only: {\"q\":\"...\",\"a\":[\"...\",\"...\",\"...\"],\"ok\":0,\"why\":\"...\"}\n\nTEXT: "+stepTextIn(st,l);
   sampleFn(prompt,{modelTier:"quick"}).then(function(r){var j=null;try{j=JSON.parse(String(r.text).replace(/^[^{]*/,"").replace(/[^}]*$/,""))}catch(x){}ui.tqBusy=null;
     if(!j||!j.q||!Array.isArray(j.a)||j.a.length<2){ui.tqNote="The draft could not be read; try again.";renderEditor();return}
-    var q=D.tour.tourQ[id]||(D.tour.tourQ[id]={q:{},a:[],ok:0,why:{},src:"ai",rev:{}}),n=Math.min(3,j.a.length),other=(q.a||[]).some(function(a){return langCodes().some(function(x){return x!==l&&a&&a[x]})});
-    q.q[l]=String(j.q);for(var k=0;k<n;k++){q.a[k]=q.a[k]||{};q.a[k][l]=String(j.a[k])}if(!other){q.a.length=n;q.ok=Math.max(0,Math.min(n-1,+j.ok||0))}q.why[l]=String(j.why||"");q.src="ai";q.rev=q.rev||{};q.rev[l]=false;renderEditor()})
+    var q=D.tour.tourQ[id]||(D.tour.tourQ[id]={q:{},a:[],ok:0,why:{},src:"ai",rev:{}}),n=Math.min(3,j.a.length),other=(q.a||[]).some(function(a){return langCodes().some(function(x){return x!==l&&a&&wordFor(a,x)})});
+    kWordSet(q.q,l,String(j.q));for(var k=0;k<n;k++){q.a[k]=q.a[k]||{};kWordSet(q.a[k],l,String(j.a[k]))}if(!other){q.a.length=n;q.ok=Math.max(0,Math.min(n-1,+j.ok||0))}kWordSet(q.why,l,String(j.why||""));q.src="ai";q.rev=q.rev||{};q.rev[l]=false;renderEditor()})
     .catch(function(){ui.tqBusy=null;ui.tqNote="The AI could not answer; try again.";renderEditor()})}
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-tqai],[data-tqadd],[data-tqdel],[data-tqans],[data-tgadd],[data-tgdel]");if(!t)return;e.stopPropagation();var q;
   if(t.dataset.tqai){q=t.dataset.tqai.split("|");gdTqDraft(q[0],q[1]);return}

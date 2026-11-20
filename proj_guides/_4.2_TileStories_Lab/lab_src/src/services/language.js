@@ -54,11 +54,11 @@ function langNow(){if(LANG_FORCE)return{lang:LANG_FORCE,locale:langLocale(LANG_F
 function langLocale(code){code=code||langNow().lang;var l=(D.wall.langs.list||[]).filter(function(x){return x.code===code})[0];return l?langLocaleOf(l):langLocales(code)[0]}
 // A language's name: the wall's, else the Add list's, else its code
 function langName(code){code=code||langNow().lang;var l=(D.wall.langs.list||[]).filter(function(x){return x.code===code})[0],r=LANGPICK.filter(function(x){return x[0]===code})[0];return l&&l.name||r&&r[1]||String(code||"")}
-// The wall's languages, each with its readiness for visitors (Languages & Terms › Ready for visitors): its words (have of all, the
+// The wall's languages, each with its readiness for visitors (Languages & Terms › Ready for visitors): its words (have of all, a content word in every audience; the
 // retired ones left out), each published voice set's lines in it, the grammar pack's missing parts
 function langsOffered(){var keys=Object.keys(D.words.tx).filter(function(k){return typeof TXOWN==="undefined"||TXOWN[k]!=="retired"}),ok=function(v){return v!=null&&String(v).trim()!==""};
   return(D.wall.langs.list||[]).map(function(l){return{code:l.code,name:l.name,locale:langLocaleOf(l),
-    words:{have:keys.filter(function(k){return ok(D.words.tx[k][l.code])}).length,all:keys.length},
+    words:{have:keys.filter(function(k){return PROFILE_AUDIENCES.every(function(a){return ok(scopeWordCell(D.words.tx[k],{lang:l.code,audience:a}))})}).length,all:keys.length},
     voices:voiceSets().filter(function(s){return!s.private&&!VOICE_DEV_ONLY[s.provider]}).map(function(s){var c=voiceCoverageIn(s.id,l.code);return{id:s.id,name:voiceSetVoices(s.id),have:c.have,all:c.all}}),
     pack:langPackMissing(l.code)}})}
 // The AI's language: how a museum guide speaks it (the agent's pack), else its name and its locale
@@ -69,14 +69,14 @@ function langNameEn(code){try{return new Intl.DisplayNames(["en"],{type:"languag
 // error, nothing emitted
 function withLang(code,fn){var keep=LANG_FORCE;LANG_FORCE=code||null;try{return fn()}finally{LANG_FORCE=keep}}
 
-/* ----- words: a word's text in the language, or nothing (merge P3.5b4, call 37 b: an empty word shows the visitor nothing; the Editor's
-   word box marks it ⚠ so the author confirms it, editor/kit.js kWords). No other language stands in for it: Language is a dimension
-   like the others, each language its own cell. A blank text (only spaces) or an empty list is empty; a list per language (a block's
-   items) comes back as its list, an empty one as []. No entry at all (a word the code names that the table lacks): the key, so the
-   gap shows. Unity: CardStrings.Get with the fallback chain off for an entry that exists (PROPOSED) ----- */
-function wordFor(o,lang,key){if(o==null)return key||"";if(typeof o!=="object")return String(o);
-  lang=lang||langNow().lang;var v=o[lang];if(v!=null&&(Array.isArray(v)?v.length>0:String(v).trim()!==""))return v;
-  for(var k in o)if(Array.isArray(o[k]))return[];return ""}
+/* ----- words: a word's cell for the language and the audience, or nothing (merge P3.5b4-b5, calls 37 b, 41 a: an empty word shows the
+   visitor nothing; the Editor's word box marks it ⚠ so the author confirms it, editor/kit.js kWords). The cell is core/scope.js's
+   scopeWordCell: a content word's language · audience cell, an interface word's language cell; no other language or audience stands in for
+   it, and no key of the word is looked at but that cell's. A blank text (only spaces) is empty; a list per cell (a block's items) comes
+   back as its list, an empty one as []. No entry at all (a word the code names that the table lacks): the key, so the gap shows.
+   aud: the audience (the visitor's now when omitted). Unity: CardStrings.Get / the content table, the fallback chain off (PROPOSED) ----- */
+function wordFor(o,lang,key,aud){if(o==null)return key||"";if(typeof o!=="object")return String(o);
+  var v=scopeWordCell(o,{lang:lang||langNow().lang,audience:aud||audienceNow()});if(Array.isArray(v))return v;return v!=null&&String(v).trim()!==""?v:""}
 
 /* ----- numbers and lists in the language's own form (merge plan §5 call 13: always, no Editor row) ----- */
 // A number: o.decimals (at most), o.lang (the language now)

@@ -11,6 +11,7 @@
 // [glass] (call 15 C10) Glass Solid sets the blur to 0 and leaves the colour to the look: Paper glass's Mini under Playful (which picks
 //   Solid) shows Playful's own glass (cream in light, navy in dark) with no blur; under Premium with App › Depth and motion › Glass =
 //   Solid (a real click, one Undo step) the blur is 0 and the colour is Premium's, the same as with Blurred camera (blur 28 / 24 px).
+//   (the reset puts each style's own glass in its cells: Playful's Solid is its Playful cells since P3.5b3a, call 33 h)
 // MUTATE=1: the dock's Ink glass paints a literal near-black, the glass solid option lays its old tint again: [reach] and
 //   [glass] turn red.
 const { chromium, labUrl } = require('./pw');
@@ -31,7 +32,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: Ink glass paints #1C1A21 of its own; Glass Solid lays its old tint over the look\'s glass');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");G.te.open=false;closeOverlays();' +
-    'D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";D.app.theme.glass=scopeFull("D.app.theme.glass","blur");D.app.theme.accent=scopeFull("D.app.theme.accent","heritage");applyTokens();' +
+    'D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";D.app.theme.glass=scopeFull("D.app.theme.glass",function(c){return themeStyleOwn(c.style,"glass")});D.app.theme.accent=scopeFull("D.app.theme.accent","heritage");applyTokens();' +
     'D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.mascot=true;D.app.components.panel.light="aurora";D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;' +
     'pointOpen("painting");goScreen("card",{stop:"full",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderAll(false);""';
   await R(base); await W(500);

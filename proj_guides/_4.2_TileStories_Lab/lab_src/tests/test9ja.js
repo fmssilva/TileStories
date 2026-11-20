@@ -9,6 +9,7 @@
 // after guidance round 10: the one file reached its 600 s kill on a busy machine). MUTATE=1 node test9ja.js runs it with the Spotlight
 // offered on any item and a Delete with no Undo: the checks named [spot] and [undo] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const t00 = Date.now();
@@ -191,15 +192,23 @@ const url = labUrl('#probe');
   await p.locator('[data-gddup="askview"]').click(); await W(300);
   const dupId = await R('gdGroupById("wall").items[1]'); const d1 = await warns();
   await R(`ui.op["gd:i:${dupId}"]=true;ui.op["gd:f:${dupId}:says"]=true;renderEditor()`); // round 14: its words are in its Says group
-  const ins = await R(`[].map.call(ed.querySelectorAll('[data-fo="gd:i:${dupId}"] [data-tx]'),function(x){return x.dataset.tx})`);
-  for (const k of ins) { const l = p.locator(`[data-fo="gd:i:${dupId}"] [data-tx="${k}"]`); await l.scrollIntoViewIfNeeded(); await l.fill(k.endsWith('|pt') ? 'Pergunte-me o que quiser.' : 'Ask me anything.'); await l.press('Tab'); await W(250); }
+  /* a word is one box in the scope bar's language (P3.5b4): each language typed with the bar on it (a real click) */
+  for (const lg of ['en', 'pt']) {
+    await bar(p, 'lang', lg); await R(`ui.op["gd:i:${dupId}"]=true;ui.op["gd:f:${dupId}:says"]=true;renderEditor()`);
+    for (const k of await R(`[].map.call(ed.querySelectorAll('[data-fo="gd:i:${dupId}"] [data-tx]'),function(x){return x.dataset.tx})`)) { const l = p.locator(`[data-fo="gd:i:${dupId}"] [data-tx="${k}"]`); await l.scrollIntoViewIfNeeded(); await l.fill(k.endsWith('|pt') ? 'Pergunte-me o que quiser.' : 'Ask me anything.'); await l.press('Tab'); await W(250); }
+  }
+  await bar(p, 'lang', 'en');
   await W(400); const d2 = await R('[].map.call(ed.querySelectorAll("#gdwarns .gdwl"),function(x){return x.textContent})');
   wres.push(['a line said by two items', d1.some(x => /^dup: The “Ask about the view” says the same line as the “Ask about the view \(copy\)”/.test(x)), !d2.some(x => /same line/.test(x))]);
   // no words: the Blank template, then words typed
   await R(base + 'ui.gdAddIn="wall";'); await editor({ gt4: true, 'gd:app': true, 'gd:g:wall': true });
   await p.locator('[data-gdtpl="wall|blank"]').click(); await W(300);
   const bid = await R('var g=gdGroupById("wall");g.items[g.items.length-1]'); const n1 = await R('[].map.call(ed.querySelectorAll("#gdwarns .gdwl"),function(x){return x.textContent})');
-  for (const k of await R(`[].map.call(ed.querySelectorAll('[data-fo="gd:i:${bid}"] [data-tx]'),function(x){return x.dataset.tx})`)) { const l = p.locator(`[data-fo="gd:i:${bid}"] [data-tx="${k}"]`); await l.scrollIntoViewIfNeeded(); await l.fill(k.endsWith('|pt') ? 'Olá.' : 'Hello there.'); await l.press('Tab'); await W(250); }
+  for (const lg of ['en', 'pt']) {
+    await bar(p, 'lang', lg); await R(`ui.op["gd:i:${bid}"]=true;ui.op["gd:f:${bid}:says"]=true;renderEditor()`);
+    for (const k of await R(`[].map.call(ed.querySelectorAll('[data-fo="gd:i:${bid}"] [data-tx]'),function(x){return x.dataset.tx})`)) { const l = p.locator(`[data-fo="gd:i:${bid}"] [data-tx="${k}"]`); await l.scrollIntoViewIfNeeded(); await l.fill(k.endsWith('|pt') ? 'Olá.' : 'Hello there.'); await l.press('Tab'); await W(250); }
+  }
+  await bar(p, 'lang', 'en');
   await W(400); const n2 = await R('[].map.call(ed.querySelectorAll("#gdwarns .gdwl"),function(x){return x.textContent})');
   wres.push(['no words (Blank)', n1.some(x => /“New item” can never show: it has no words in English/.test(x)), !n2.some(x => /no words/.test(x))]);
   // round 11: Fun is held while a tour plays, so the two Moments (they come only between tour steps) are named as unable to show; nothing else

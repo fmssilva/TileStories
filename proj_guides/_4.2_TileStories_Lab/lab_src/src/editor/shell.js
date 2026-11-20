@@ -150,7 +150,7 @@ ed.addEventListener("input",function(e){var t=e.target;
   /* Find redraws the tab once the typing pauses (250 ms): a keystroke never draws the card's whole document by itself */
   if(t.dataset.q){ui.q=t.value;clearTimeout(findT);findT=setTimeout(function(){var f=ed.querySelector("[data-q]"),pos=f?f.selectionStart:0;renderEditor();var n=ed.querySelector("[data-q]");if(n){n.focus();n.setSelectionRange(pos,pos)}},FIND_WAIT);return}
   if(t.dataset.text){var w=t.dataset.text,obj=w==="motion"||w==="motionfile"?motionById(ui.sel.motion):w==="style"?styleById(ui.sel.style):patternById(t.dataset.pid);if(obj){if(w==="motionfile")obj.file=t.value;else obj.name=t.value;renderPhone(true);refreshJson()}return}
-  if(t.dataset.field){var q=t.dataset.field.split("|"),c=contentAt(q[0]);if(!c)return;if(q[2]){c[q[1]]=c[q[1]]||{};c[q[1]][q[2]]=q[3]==="lines"?t.value.split("\n"):t.value}else c[q[1]]=t.value;renderPhone(true);refreshJson()}});
+  if(t.dataset.field){var q=t.dataset.field.split("|"),c=contentAt(q[0]);if(!c)return;if(q[2]){c[q[1]]=c[q[1]]||{};kWordSet(c[q[1]],q[2],q[3]==="lines"?t.value.split("\n"):t.value)}else c[q[1]]=t.value;renderPhone(true);refreshJson()}});
 /* the tab buttons, from the tree's one list (editor/tree.js, ED_TABS), in the index's order; what the phone shows when a tab opens */
 var TAB_SHOW={places:["card"],card:["demo"],words:["story","r:r4"]};
 (function(){var tabs=document.querySelector(".utabs");if(!tabs)return;tabs.innerHTML=ED_TABS.map(function(t){return'<button class="utab '+t.cls+'" role="tab" type="button" data-tab="'+t.id+'" aria-selected="'+(t.id===ui.tab)+'">'+esc(t.label)+'</button>'}).join("")})();

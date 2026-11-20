@@ -16,10 +16,9 @@ function ownerName(o){var p=o.split(":");if(p[0]==="el")return "Blocks › Eleme
 function ownerPath(o){if(guideOwns(o))return guidePath(o);var p=o.split(":");if(p[0]==="el")return["s3","s3e","eg:"+KIND[p[1]].c,o];if(p[0]==="eg")return["s3","s3e",o];if(p[0]==="pt")return["s3","s3p",o];
   if(p[0]==="bd")return["s3","s3b","bs:"+secOfKind(p[1]),o];if(o==="g:10s"||o==="g:10f")return["g:10",o];if(p[0]==="g")return[o];var c=o.match(/^s(\d)/);return c?["s"+c[1],o]:[o]}
 function hasDemo(o){var p=o.split(":");if(p[0]==="el")return(FIELDS[p[1]]||[]).length>0;return p[0]==="bd"||p[0]==="pt"}
-function missingOf(obj){return D.wall.langs.list.filter(function(l){return !(obj&&obj[l.code])}).length}
 function langHead(){return D.wall.langs.list.map(function(l){return'<th>'+l.code.toUpperCase()+'</th>'}).join("")}
 /* a word of the table D.words.tx: one table cell, its box in the scope bar's language (kWords; its listener below writes that language) */
-function txInputs(k){var v=D.words.tx[k],long=Object.keys(v).some(function(c){return String(v[c]||"").length>34});
+function txInputs(k){var v=D.words.tx[k],long=langCodes().some(function(l){return String(wordFor(v,l)).length>34});
   return'<td>'+kWords(v,function(l){return'data-tx="'+k+'|'+l+'" aria-label="'+esc((TXP[k]||k)+" ("+langNameEn(l)+")")+'"'},{rows:long?2:0,cell:true})+'</td>'}
 /* Aa: the component's words, one row per word it shows, named by what it is on the phone; the (?) says where it shows (only: some of
    them, the ones a part does not draw itself: a guidance item's other words, round 14) */
@@ -122,9 +121,9 @@ ed.addEventListener("click",function(e){var t=e.target;
   var tpr=t.closest("[data-tprm]");if(tpr){e.stopPropagation();var qr=tpr.dataset.tprm.split("|"),tr=byId(D.wall.terms,qr[0]);tr.page.splice(+qr[1],1);ui.termOpen=tr.id;renderEditor();show("term");return}
   var tp=t.closest("[data-termpick]");if(tp&&!t.closest("input,textarea,button")){e.stopPropagation();ui.sel.term=ui.sel.term===tp.dataset.termpick?null:tp.dataset.termpick;if(ui.sel.term){ui.termOpen=ui.sel.term}renderEditor();return}},true);
 ed.addEventListener("input",function(e){var t=e.target;
-  if(t.dataset.tx){e.stopImmediatePropagation();var q=t.dataset.tx.split("|");D.words.tx[q[0]][q[1]]=t.value;renderPhone(true);refreshJsonV4();return}
-  if(t.dataset.loc){e.stopImmediatePropagation();var ql=t.dataset.loc.split("|"),o=refObj(ql[0]);if(!o)return;o[ql[1]]=t.value;t.classList.toggle("miss",!t.value);renderPhone(true);refreshJsonV4();return}
-  if(t.dataset.term){e.stopImmediatePropagation();var q2=t.dataset.term.split("|"),tm=byId(D.wall.terms,q2[0]);if(!tm)return;if(q2[1]==="words")tm.words=t.value;else tm.def[q2[2]]=t.value;renderPhone(true);refreshJsonV4();return}
+  if(t.dataset.tx){e.stopImmediatePropagation();var q=t.dataset.tx.split("|");kWordSet(D.words.tx[q[0]],q[1],t.value);renderPhone(true);refreshJsonV4();return}
+  if(t.dataset.loc){e.stopImmediatePropagation();var ql=t.dataset.loc.split("|"),o=refObj(ql[0]);if(!o)return;scopeWordSet(o,{lang:ql[1],audience:ql[2]||""},t.value,false);t.classList.toggle("miss",!t.value);renderPhone(true);refreshJsonV4();return}
+  if(t.dataset.term){e.stopImmediatePropagation();var q2=t.dataset.term.split("|"),tm=byId(D.wall.terms,q2[0]);if(!tm)return;if(q2[1]==="words")tm.words=t.value;else kWordSet(tm.def,q2[2],t.value);renderPhone(true);refreshJsonV4();return}
   if(t.dataset.termtry){e.stopImmediatePropagation();var tw=document.getElementById("termtry");if(tw)tw.textContent=tryWord(t.value);return}
   if(t.dataset.txq){e.stopImmediatePropagation();ui.txq=t.value;var tb=document.getElementById("txrows");if(tb)tb.innerHTML=txRows();return}},true);
 ed.addEventListener("change",function(e){var t=e.target;if(t.dataset.tx||t.dataset.term){var y=window.scrollY;renderEditor();window.scrollTo(0,y)}},true);

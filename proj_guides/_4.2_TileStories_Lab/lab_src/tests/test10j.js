@@ -94,7 +94,11 @@ const url = labUrl('#probe');
       if((s.webkitMaskImage||s.maskImage||"none")!=="none")return;
       var cutX=(s.overflowX!=="visible"||s.textOverflow==="ellipsis")&&e.scrollWidth>e.clientWidth+1,cutY=s.overflowY!=="visible"&&s.overflowY!=="auto"&&s.overflowY!=="scroll"&&e.scrollHeight>e.clientHeight+2;
       if(cutX||cutY)clip.push((e.className||e.tagName)+": "+e.textContent.trim().slice(0,24)+" ("+e.scrollWidth+"x"+e.scrollHeight+" in "+e.clientWidth+"x"+e.clientHeight+")");
-      var rg=document.createRange();rg.selectNodeContents(e);[].forEach.call(rg.getClientRects(),function(q){if(q.width>1&&q.height>1)texts.push({e:e,r:q})})});
+      /* a line its box clips away (the teleprompter's window of two lines, its next line below it) is not on the screen: only the rects
+         inside every clipping box around the text count */
+      var boxes=[];for(var a0=e;a0&&a0!==document.body;a0=a0.parentElement){var s0=getComputedStyle(a0);if(s0.overflowX!=="visible"||s0.overflowY!=="visible")boxes.push(a0.getBoundingClientRect())}
+      var inside=function(q){return boxes.every(function(c){return Math.min(q.bottom,c.bottom)-Math.max(q.top,c.top)>2&&Math.min(q.right,c.right)-Math.max(q.left,c.left)>2})};
+      var rg=document.createRange();rg.selectNodeContents(e);[].forEach.call(rg.getClientRects(),function(q){if(q.width>1&&q.height>1&&inside(q))texts.push({e:e,r:q})})});
     var over=[];for(var i=0;i<texts.length;i++)for(var j=i+1;j<texts.length;j++){var a=texts[i],b=texts[j];if(a.e===b.e||a.e.contains(b.e)||b.e.contains(a.e))continue;
       var w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);if(w>2&&h>2)over.push(a.e.textContent.trim().slice(0,18)+" / "+b.e.textContent.trim().slice(0,18))}
     return JSON.stringify({clip:clip.slice(0,8),over:over.slice(0,8),n:texts.length})})`;

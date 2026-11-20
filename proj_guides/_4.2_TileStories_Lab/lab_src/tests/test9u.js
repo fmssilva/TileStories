@@ -64,7 +64,10 @@ const url = labUrl('#probe');
     { torText: torText && torText.deep, torGal: torGal && torGal.deep, strays: strays.slice(0, 6) });
   const noDeep = []; for (const poi in TOURS) TOURS[poi].en.steps.forEach(s => { if (s.deep && (/^(teaser|end|open)$/.test(s.act) || s.kind === 'Knowledge Check' || s.kind === 'Timeline' || s.kind === 'Before and After')) noDeep.push(poi + ':' + s.id); });
   const ribPar = TOURS.painting.en.steps.filter(s => s.act === 'read' && /^a:r:/.test(s.id));
-  ok('[deep] no deep part where there is nothing deeper: the teaser, the end, the quiz, a timeline, a before and after, and the Ribeira story\'s paragraphs (each said whole)', !noDeep.length && ribPar.length >= 3 && ribPar.every(s => !s.deep && !s.cut), { noDeep, par: ribPar.map(s => s.id + ':' + !!s.deep) });
+  /* the Ribeira story's paragraphs: each said whole where it fits the made tour's cap (40 words a line); a first sentence over it is cut
+     at the cap with "…" (guide/autotour.js atCapText), never given a deep part. Since P3.5b3b Expert's words are the texts, and Expert's
+     r2 is one sentence of 41 words */
+  ok('[deep] no deep part where there is nothing deeper: the teaser, the end, the quiz, a timeline, a before and after, and the Ribeira story\'s paragraphs (each said whole, but Expert\'s r2: one sentence over the cap, cut at it with …)', !noDeep.length && ribPar.length >= 3 && ribPar.every(s => !s.deep && (!s.cut || /…$/.test(String(s.text)))) && ribPar.filter(s => s.cut).map(s => s.id).join() === 'a:r:r2', { noDeep, par: ribPar.map(s => s.id + ':' + !!s.deep + ':' + s.cut) });
   // the test's own fact keys (test9t's rule, written again): numbers, dates, decades, numbers in words, proper names
   const MON = { en: 'january february march april may june july august september october november december'.split(' '), pt: 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ') };
   const TITLE = /^(king|queen|saint|st|rei|rainha|d|dom|dona|são)$/i, ART = /^(the|a|an|o|os|as|um|uma)$/i, JOIN = /^(do|da|dos|das|de|of)$/;
@@ -133,7 +136,7 @@ const url = labUrl('#probe');
     await p.click(`[data-fo="m3"] tr.pick[data-pick="gstep"][data-id="${id}"] td:nth-child(2)`); await W(150);
     const ta = p.locator(`[data-gmore="${id}|en"]`); if (id === 'g1') { await ta.click(); await p.keyboard.type(MORE[id]); } else await ta.fill(MORE[id]);
   }
-  const typed = await R('JSON.stringify(["g1","g4","g9"].map(function(id){var s=byId(D.tour.guideSteps,id);return s&&s.more&&s.more.en}))');
+  const typed = await R('JSON.stringify(["g1","g4","g9"].map(function(id){var s=byId(D.tour.guideSteps,id);return s&&s.more&&wordFor(s.more,"en")}))');
   await R('ui.tab="guide";ui.view="card";ui.stop="full";renderAll(false);scr.scrollTop=0;""'); await W(300);
   await heroStart();
   const tap = async id => { await jump(id); await until('!!ph.querySelector(".gtmore")', 3000); await p.click('#ph .gtmore'); await until('G.tm.playing', 15000); const t = await R('G.tpText'); await until(`!G.tm.playing&&D.tour.guideSteps[G.i].id!=="${id}"`, 15000); return t; };

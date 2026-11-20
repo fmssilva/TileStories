@@ -11,6 +11,7 @@
 // round 13's (measured on master's build the same way: tests/guide_rows_r13.json's drawMs), not slower.
 // MUTATE=1 node test9r.js leaves Ask about the view out of its new place (GUIDE_PLAN): the checks named [moved] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar } = require('./bar');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe');
 const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json'), 'utf8'));
@@ -50,7 +51,10 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   // merge P2.3a: Visitor can choose the music (D.app.settings.guide.music, once D.guide.musicVis) is App › Settings › Music, outside this tab
   const RENAMED = { 'label:': 'label:What is sent', 'label:Library': 'label:What it reads', 'D.guide.voice': 'D.guide.voice.set', 'D.guide.voiceSet': 'D.guide.voice.set', 'D.guide.speed': 'D.guide.voice.speed',
     'D.guide.noRec': 'D.guide.voice.noRec', 'D.guide.voice_en': 'D.guide.voice.device.en', 'D.guide.voice_pt': 'D.guide.voice.device.pt', 'D.guide.musicVis': 'D.app.settings.guide.music',
-    'D.agent.voiceOut': 'D.guide.voice.answers.spoken', 'D.agent.liveVoice': 'D.guide.voice.live.provider', 'D.agent.elevenModel': 'D.guide.voice.live.model' };
+    'D.agent.voiceOut': 'D.guide.voice.answers.spoken', 'D.agent.liveVoice': 'D.guide.voice.live.provider', 'D.agent.elevenModel': 'D.guide.voice.live.model',
+    /* a word is one box in the scope bar's language (P3.5b4): the "· EN" / "· PT" rows are one row, and a word's PT picks are drawn with
+       the bar on PT (the tab is read on EN) */
+    'label:Its name · EN': 'label:Its name', 'label:Its name · PT': 'label:Its name', 'D.tour.tourWord.pt.pick': 'D.tour.tourWord.en.pick', 'D.tour.tourWord.pt.spanPick': 'D.tour.tourWord.en.spanPick' };
   /* the audiences Expert · Fun (call 33 d): a row of the old Family is Fun's, of the old Explorer Expert's */
   R13.keys.forEach(k => { const m = /^(.*\.auds\.)(family|explorer)$/.exec(k); if (m) RENAMED[k] = m[1] + (m[2] === 'family' ? 'fun' : 'expert') });
   const lostKeys = R13.keys.filter(k => !keySet.has(k) && TAKEN.indexOf(k) < 0 && k !== 'label:Where to ask' && !/^D\.guide\.(heroButton|block|tePicks|teBlock)\b/.test(k) && !(RENAMED[k] && keySet.has(RENAMED[k]))), lostFos = R13.foldouts.map(f => f.id).filter(id => !foSet.has(id) && !APART[id]);
@@ -101,12 +105,15 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   // ---------- 5. Says, one list ----------
   await p.locator('[data-fo="gd:f:joke:says"] > summary').click(); await W(150);
   const sl = await R('var g=ed.querySelector(\'[data-fo="gd:f:joke:says"]\');[[].map.call(g.querySelectorAll("tr[data-gdvark]"),function(r){return r.dataset.gdvark+"|"+r.querySelectorAll("[data-tx]").length+"|"+!!r.querySelector("[data-gdsay]")+"|"+!!r.querySelector("[data-gdvardel]")}),!!rowEl(ed,"gd:f:joke:says","Per audience"),!!rowEl(ed,"gd:f:joke:says","Returning visitor"),g.querySelectorAll(".ownpanel").length,!ed.querySelector(\'[data-fo="gd:i:joke"] .gdvt\')]');
-  ok('Says is one list: each line once, EN | PT side by side, with ▸ and Remove; Per audience and Returning visitor under it; no second Words table of the same lines',
-    sl[0].length === 3 && sl[0].every(x => /\|2\|true\|true$/.test(x)) && sl[1] && sl[2] && sl[3] === 0 && sl[4], sl);
+  ok('Says is one list: each line once, one box in the scope bar\'s language (P3.5b4), with ▸ and Remove; Per audience and Returning visitor under it; no second Words table of the same lines',
+    sl[0].length === 3 && sl[0].every(x => /\|1\|true\|true$/.test(x)) && sl[1] && sl[2] && sl[3] === 0 && sl[4], sl);
+  /* the PT words: the bar on PT (a real click, tests/bar.js), the same group's box now PT's */
+  await bar(p, 'lang', 'pt'); await W(300);
+  if (!(await R('!!ed.querySelector(\'[data-fo="gd:f:joke:says"]\')&&ed.querySelector(\'[data-fo="gd:f:joke:says"]\').open'))) { await p.locator('[data-fo="gd:f:joke:says"] > summary').click(); await W(150); }
   const pt = p.locator('[data-fo="gd:f:joke:says"] [data-tx="mascot_joke_2|pt"]');
   await pt.fill('O azul é a minha cor preferida. Obviamente.'); await pt.press('Tab'); await W(250);
   const w1 = await R('[D.words.tx.mascot_joke_2.pt,TXOWN.mascot_joke_2,+ed.querySelector(\'[data-fo="gd:f:joke:says"] .gdchg\').dataset.changed]');
-  await p.locator('.utab[data-tab="words"]').click(); await W(300);
+  await bar(p, 'lang', 'en'); await p.locator('.utab[data-tab="words"]').click(); await W(300);
   /* the outline (P3.5a2): 8.3 Texts check holds no part, so it opens on its line (a real click) */
   if (!(await R(`ed.querySelector('[data-fo="w3"]').open`))) { await p.locator('[data-fo="w3"] > summary').click(); await W(400); }
   const lw = await R('var i=ed.querySelector(\'input[data-loc="tx:mascot_joke_2|pt"]\'),tr=i&&i.closest("tr");[i?i.value:null,tr?tr.textContent:""]');

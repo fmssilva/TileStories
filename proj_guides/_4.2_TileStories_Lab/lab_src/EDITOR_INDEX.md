@@ -1,7 +1,27 @@
-# The TileStories Editor index (version 2.3.13, the word boxes, 2026-11-20)
+# The TileStories Editor index (version 2.3.14, words by audience, 2026-11-20)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.3.14** (2026-11-20) records round P3.5b5 (calls 33-35, 37 b, 41), with one node removed:
+- **The content's words vary by Language and Audience** (`core/scope.js`, the kind `words`): each content word (the story's and the
+  term pages' elements, the blocks' texts and Open Row words, the Header's title and line, a section's name, a step's Says, Tell me more
+  and After the gesture, the quiz, the guess and the find's words, the suggested questions and the tour's end questions, a term's
+  definition, a topic's name, the mascot's introduction) holds a cell per language and audience ("en|fun"); its word box edits the cell
+  of the bar's Language and Audience, nothing else; For everyone fills the other audience's empty cell of the same language. The app's
+  own words (the word table: CardStrings, Settings, the buttons, the onboarding's question, the audiences' and visit lengths' names, the
+  guidance's lines until P3.5b7) stay Language only (the kind `ui`). Fun and Expert read what they read before.
+- **3.3.9 Audiences and times is removed** (survey §7 point 5: per-audience columns are a pattern the bar replaces). Its words grid
+  goes: each audience's words are edited on their own boxes with the bar on that audience; "Inherited", "Own words N of M", Back to the
+  default and "Check: the default changed" go (there is no default audience: an edit on Expert never reaches Fun). **Draft with AI**
+  moves to 8.3 the Texts check (a content row of one audience); its draft shows on the word's box as a passive mark, **"AI draft · to
+  review"** with the words the draft has that the other audience's have not, cleared by **Still right**. The blocks each audience is
+  shown move to **3.3.7 Card › Shown to each audience** (the index's home of a block's Shown) until P3.5b6 makes them tags; a step's
+  Visit length stays in its slot of 3.3.8. Places' nodes are 3.3.1-3.3.8 and 3.3.10 (Lenses keeps its number).
+- **One word list** (`editor/words-tab.js` `locRefs`): the scope bar's **⚠ n empty** counts every empty word cell (every language,
+  every audience for a content word: "EN · Fun"), the Texts check (8.3) lists every word (a content word a row per audience; its
+  filter **Empty**), and each word box carries the same ⚠; the Header's title, the topic names, Tell me more, After the gesture, the
+  suggested questions and the quiz's, the guess's and the find's words joined the list.
 
 **Version 2.3.13** (2026-11-20) records round P3.5b4 (calls 33, 35, 37 b, 40 c), with no new node:
 - **A word is one box, in the scope bar's language** (`editor/kit.js` kWords): every word row of every tab (a part's words in its Aa
@@ -19,7 +39,7 @@ Use it before you add anything to the Editor. Each thing has exactly one home. E
   A part's Aa button counts its empty words ("⚠ n empty", it said "n missing"). 8.1's **Fallback language** is the language the phone
   opens in when the visitor's is not the wall's.
 - **Kept, comparing the languages on purpose:** 8.3 the Texts check (every text, every language side by side, for translators: its
-  "missing a language" count stays) and 3.3.9's audience words (P3.5b5 moves them).
+  "missing a language" count stays) and 3.3.9's audience words (P3.5b5 removes them).
 
 **Version 2.3.12** (2026-11-20) records round P3.5b3b (calls 33 d-e, 38, 39), with no new node:
 - **Two audiences, Expert · Fun** (EN; PT Especialista · Diversão; "Divertido" stays Playful's name). The scope bar's Audience tab, 1.1's audience table (two columns, Expert (default) and Fun), 1.1 The visitor's defaults (Audience = Expert), 1.3 Onboarding and Settings' "Who's exploring?" name them; Skip opens on the default. **Fun is Family entirely** (its words, Lively, the Family guidance level, its character, nothing hidden; the treasure hunt is Fun only); **Expert takes Expert's words where they were written and Explorer's everywhere else, and Explorer's other values** (the guide's liveliness, First visit, nothing hidden). Expert's words are the texts themselves (the base); Fun's are its own words (3.3.9, Places › 4 · Audiences). A cell keyed by audience re-keys an older config's three audiences on load (Explorer's cell → Expert, Family's → Fun, the old Expert's dropped).
@@ -430,7 +450,7 @@ A row of this table is the most a family may declare; each field declares its ow
 | V9 What a theme changes ("What Playful changes") (new, v2.2) | every own value of Premium or Playful, grouped by home (opened by the bar's "Playful 12") | App › Design system (1.2) | ↺ and Use for all, one by one or in bulk |
 | V10 Profile differences (new, v2.2) | the whole wall: every field with an own value, by option, with filters (opened by the Editing line's "Differences 21") | 0 · Editor tools (§4.0) | ↺ and Use for all, in bulk |
 | V11 What a visit length changes (new, v2.2) | the same for Quick, Classic or Deep (opened by the bar's "Quick 4"), including the behaviours D31 moved onto their fields (Shown at rest 2.2, Story length 4.3, the Deep dive row 4.6, How many and Longest tour 1.3) | App › Profiles (1.1) | ↺ and Use for all, one by one or in bulk |
-| V12 Audiences and times (new, v2.2, D26 amended) | what each audience and visit length reads and sees on one place: its blocks' and steps' own words and Shown | Places › the POI › 9 (3.3.9) | the same values, with bulk Check and Draft |
+| V12 Audiences and times (removed, v2.3.14) | none: each audience's words are its own cells, edited with the scope bar on that audience; the empty ones are the bar's ⚠ n empty and 8.3's Empty filter | (3.3.9 removed) | Draft with AI: 8.3, a content row of one audience |
 | 1.6's cross-wall routes | which routes cross walls | App › On every wall | nothing; edited in 6.1 (F23) |
 
 ### 1.7 · Verdict: does organising by domain suit the Editor?
@@ -904,9 +924,8 @@ Three lists, one heading each (§0.1): **The wall** (one item, 3.1, named by the
 | 3.3.4 Media | [I] | the files and components made for this POI (`media/pois/<poi>/`), incl. effects with no file; each file's **record** and each component's **configuration** (§2.2), with their words in every language; the "Map and directions" component; Add; Move up | where it plays (→ 3.3.5-3.3.7, Experiences); presentation (→ 5.2); look assets (→ their domain) | `D.media[]`, `D.library.components[]`, each with a `home` (proposed) | Media Library (new); `*Kind` (M:361-394) | M (M:275-319); W `W:23_tab_specific.js:46-54` |
 | 3.3.5 On the wall | [I] | this POI's Media here on the wall: the look it picks, intensity, placement (anchor shape, offset, corners), cue, links | configuration (→ 3.3.4); the Reduced form (→ the look, 5.2) | `D.wall.mediaHere[]` (proposed) | `EffectUse` | M; W Wall Life rows (`W:22_wall_life_rows.js:51-57, 82-83`) |
 | 3.3.6 Buttons on tap | [I] | the quick buttons when the marker is tapped: Automatic or By hand (D10); show or hide per POI; each button cell's look pick (In a card) | the base button order and the On-tap layout (→ 1.3 On tap) | surface `buttons` (M:410-412) | new | M; W `W:23_tab_specific.js:128-133` |
-| 3.3.7 Card | [I] | Sections hidden on this card; Card starter (apply); the blocks in order with their picks and **declared properties** (Unity: variant, display, emphasis, Component Overrides, Row options, row motion and tap; B: Section, Entrance, Tap, Frame, Reading time, Open Row words, Page chrome); each block's content in every language, **with its own versions per audience and visit length** (Family's, Quick's, Family + Quick's: own values set with the scope bar, D26 amended); each block's and row's **Shown** (varies by audience and visit length; replaces B's `hidden` per audience); its **Media here cells** and their links (Show it on the wall, default On); the Header's own title (default: the POI's name); a Knowledge Check's picks from its place's bank or the wall's (3.3.8, 3.1; A4 #59); the Sources block; the pages (Story, Gallery, Header); the card's warnings | kinds' defaults and card-part looks (→ 4.3, 4.4); media looks (→ 5.2); templates (→ 4.5); a file's caption, credit, licence, poster (→ 3.3.4); questions (→ 3.3.8, 3.1 Questions); the review of what each audience or visit length reads here (→ 3.3.9, V12); the audiences and visit lengths (→ 1.1) | `D.poi.card` (`B:core/content.js:3`), `D.poi.story`, `D.poi.hero`, each field with its `by` own values (§1.4; proposed); U `pois[].card`, `BlockInstanceData` (`CCD:402-451`) | Card Content, `CardStarter.cs`, `ComposedBlock.cs`, `ElementPreview.cs`, `ElementRowEditor.cs` | B `B:editor/marker-tab.js:17-109`; U |
+| 3.3.7 Card | [I] | Sections hidden on this card; Card starter (apply); the blocks in order with their picks and **declared properties** (Unity: variant, display, emphasis, Component Overrides, Row options, row motion and tap; B: Section, Entrance, Tap, Frame, Reading time, Open Row words, Page chrome); each block's content in every language, **with its own versions per audience and visit length** (Family's, Quick's, Family + Quick's: own values set with the scope bar, D26 amended); each block's and row's **Shown** (varies by audience and visit length; replaces B's `hidden` per audience; until P3.5b6 the table **Shown to each audience**, B's `hidden`); its **Media here cells** and their links (Show it on the wall, default On); the Header's own title (default: the POI's name); a Knowledge Check's picks from its place's bank or the wall's (3.3.8, 3.1; A4 #59); the Sources block; the pages (Story, Gallery, Header); the card's warnings | kinds' defaults and card-part looks (→ 4.3, 4.4); media looks (→ 5.2); templates (→ 4.5); a file's caption, credit, licence, poster (→ 3.3.4); questions (→ 3.3.8, 3.1 Questions); what each audience reads (its own cells of each word, with the scope bar: no review node); the audiences and visit lengths (→ 1.1) | `D.poi.card` (`B:core/content.js:3`), `D.poi.story`, `D.poi.hero`, each field with its `by` own values (§1.4; proposed); U `pois[].card`, `BlockInstanceData` (`CCD:402-451`) | Card Content, `CardStarter.cs`, `ComposedBlock.cs`, `ElementPreview.cs`, `ElementRowEditor.cs` | B `B:editor/marker-tab.js:17-109`; U |
 | 3.3.8 Guide script | [I] | the place's tour: its **source** (Written / From the card), steps (Does, Keep, Order, Says, mood, Spots it names, After the gesture, Tell me more; each step's **Shown**, which varies by audience and visit length and replaces B's per-step Time "Not on Quick" / "Deep only"; each step's words with their own versions per audience and visit length, set with the scope bar); **Questions** (the place's one bank: quiz, guess, each question's answers, hints and explanation); the place's game words (Don't say it!'s word and span; Find it's point, step and name); jokes; remarks about this place; Suggested questions; **the tour's end for this place** (its picks, its end block, its own questions) (A1 B3) | the tour's rules (→ 7.2); the games' rules (→ 7.3, 6.2); lines no single place owns (→ 7.4); questions about several places (→ 3.1 Questions) | `D.tour.guideSteps` (`B:guide/tour.js:7`), `D.tour.tours.<poi>.src`, `tourQ`, `tourGuess`, `tourWord`, `tourFind`, `ptJokes`, `D.guide.tePicks.<poi>`, `teBlock.<poi>` | GuideTour (new) | B `B:guide/tour.js:165-180`, `B:guide/autotour.js:497-541`, `B:guide/tour-end.js:280-288`, `B:guidance/editor.js:842-1279`, `B:guide/dock.js:287` |
-| 3.3.9 Audiences and times (D26 amended: a review view) | [V] (V12) | nothing of its own. What each audience and each visit length reads and sees on this place: every own value of its blocks' and steps' words and Shown (the story's Quick, Fun and Fun + Quick versions; W's stories by visit length and children's version), with their states (Check, Draft), bulk Check and Draft, ↺ and Use for all; "Edit in its block ›" | the values (→ 3.3.7 the blocks, 3.3.8 the steps); the audiences and visit lengths (→ 1.1); how much of a story each visit length shows where no own version is written (→ 4.3 Story length, D31); a part's words (→ that part's Aa) | computed; today B's `D.words.ov` (Fun's own words; Expert's are the texts themselves, `B:audiences/audiences.js` `OV_BASE`) and `D.app.audiences[a].hidden`, which move onto the fields (§1.4) | new | B `B:audiences/audiences.js:71-90`; W `W:01_data.js:167-176` |
 | 3.3.10 Lenses | [I] | which **topics** each block, row and step is about; how many have topics | the topics (→ 4.7) | `D.wall.tags` (`B:audiences/lenses.js:6`) | new | B `B:audiences/lenses.js:47-52` |
 
 ### 4.4 · Detail Card [D]
@@ -987,7 +1006,7 @@ the ids are this index's numbers), the planned nodes show the round that fills t
 names, order). The rows below are where each B item sits now; the scope bar's rows (§4.0, P3.5b) and the items marked P4 / P5.3 are not built.
 
 **The Lab's node foldouts** (a node kept from today's foldout keeps its id; the others are `n:<id>`): 1.1 `ap:prof`; 2.2 `g:6`, 2.3 `g:0`,
-2.6 `g:10`; 3.3.8 `m3`, 3.3.9 `m4`, 3.3.10 `m5`; 4.0 `s0`, 4.1 `s1`, 4.2 `s2`, 4.3 `s3`, 4.4 `s4`, 4.6 `s5`, 4.7 `s8`; 7.1 `s7mascot`, 7.2 `gt1`,
+2.6 `g:10`; 3.3.8 `m3`, 3.3.7's Shown to each audience `m4`, 3.3.10 `m5`; 4.0 `s0`, 4.1 `s1`, 4.2 `s2`, 4.3 `s3`, 4.4 `s4`, 4.6 `s5`, 4.7 `s8`; 7.1 `s7mascot`, 7.2 `gt1`,
 7.3 `gd:g:ontour`, 7.4 `gt4`, 7.5 `gt3`, 7.6 `gt0`; 8.1 `w1`, 8.2 `w2`, 8.3 `w3`. The Lab's tab ids: `app`, `global`, `places`, `card`,
 `library`, `exp`, `guide`, `words`.
 
@@ -1023,7 +1042,7 @@ names, order). The rows below are where each B item sits now; the scope bar's ro
 | Guide script › Solemn point (`B:mascot/azu2d.js:117`) | 3.3.1 Identity | #45 |
 | a step's mood, Spots it names, After the gesture; Suggested questions | 3.3.8, now named | #52, #54, #55, #61 (OK, words added) |
 | Guide script › steps, Says, Time, Tell me more, quiz, guess, hint, Don't say it! word, Find it, jokes | 3.3.8 | #46-#51, #53, #56-#60 OK |
-| Audiences (the words per audience, `D.words.ov`; the Hidden / Shown table, `D.app.audiences[a].hidden`) | 3.3.9, now a review view (V12); the values move onto the blocks and steps as own values (3.3.7, 3.3.8: words and **Shown**; D26 amended) | #62, #63 (OK; v2.2 moves the values) |
+| Audiences (the words per audience, once `D.words.ov`; the Hidden / Shown table, `D.app.audiences[a].hidden`) | the words: each word's own Language · Audience cells, edited with the bar (v2.3.14); the Hidden / Shown table: 3.3.7 Card › Shown to each audience until P3.5b6's tags | #62, #63 (OK) |
 | Lenses › the topic list | 4.7 (B draws it in Places today: B moves it) | #64 OK |
 | Lenses › the tag matrix | 3.3.10 (its words: "topics") | #65 OK |
 

@@ -299,7 +299,7 @@ ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
   if(b.dataset.teqadd){var l=(c.teQs[poi]=(c.teQs[poi]||[]).slice());if(l.length<3)l.push({en:"",pt:""});renderEditor();return}
   if(b.dataset.teqdel!=null){var l2=(c.teQs[poi]||[]).slice();l2.splice(+b.dataset.teqdel,1);c.teQs[poi]=l2;renderAll(true);return}
   if(b.dataset.teqplay!=null||b.dataset.tetpl){teDemo("D.guide.teQsSrc");return}if(b.dataset.tedemo){teDemo("asks");return}},true);
-ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.teqin)return;e.stopImmediatePropagation();var q=t.dataset.teqin.split("|"),c=teCfg(),l=(c.teQs[q[0]]=(c.teQs[q[0]]||[]).slice()),o=l[+q[1]]=Object.assign({},l[+q[1]]||{});o[q[2]]=t.value},true);
+ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.teqin)return;e.stopImmediatePropagation();var q=t.dataset.teqin.split("|"),c=teCfg(),l=(c.teQs[q[0]]=c.teQs[q[0]]||[]),o=l[+q[1]]=l[+q[1]]||{};kWordSet(o,q[2],t.value)},true);
 /* the phone's signature (the self-test): the end as configured for the open point, open and minimal */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.te[A-Z]/))return h;var c=teCfg(),poi=svPoi();if(!c.teOn)return h+"#te:off";
   return h+"#te:"+c.teStart+"|"+teShowcase(poi).ref+"|"+tePanelHtml(poi)+"|"+tePillHtml()});

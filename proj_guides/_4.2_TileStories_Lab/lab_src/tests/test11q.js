@@ -2,7 +2,7 @@
 // is one box in the scope bar's language (editor/kit.js's kWords), the other language under it (0 · Editor tools › "The other language
 // under a word"), an empty word shows the visitor nothing (services/language.js's wordFor) with the row's ⚠ and the bar's count
 // (editor/words-tab.js's wordsEmptyAll). Real clicks on the bar, real keys in the box, the phone read as drawn. The Story paragraph is the
-// Ribeira Palace's row r2 (Places › Pages › Story).
+// Ribeira Palace's row r2 (Places › Pages › Story), read on the default audience (Expert: its language · audience cells, merge P3.5b5).
 // [box] on EN the Story paragraph is one box with the EN text, labelled "Text" (no "· EN"), the PT text under it read only; on PT the
 //   reverse; typing on PT (real keys) changes only .pt and the phone on PT shows it at once; one Undo step puts it back;
 // [pairs] across every tab (every foldout open, every part's words open, a written step, a term and the Header page selected), no row is
@@ -12,7 +12,7 @@
 // [empty] the PT word emptied (Ctrl+A, Delete) shows nothing on the phone on PT, a ⚠ on its row ("Empty for PT"), +1 on the bar's
 //   "⚠ n empty", whose list names it and opens its row; EN untouched (its box, no ⚠, the phone on EN shows it); no "missing" mark left;
 // [widget] every Editor input, text area and select bound to one language carries data-kw (only kWords writes it: a static scan of src/),
-//   apart from the two tables that compare the languages on purpose (the Texts check's data-loc, 3.3.9's audience words data-ovt) and
+//   apart from the table that compares the languages on purpose (the Texts check's data-loc) and
 //   one setting per language that is not a word (7.x Voice in this browser, LAB ONLY: a browser voice for the language now).
 // MUTATE=1: a box that writes both languages, a "Name · PT" row drawn beside the boxes, the other-language line ignoring Hidden:
 //   [box], [pairs] / [widget] and [other] turn red.
@@ -28,7 +28,7 @@ const fs = require('fs'), path = require('path');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); await l.click(); await W(300) };
   if (process.env.MUTATE) {
-    await R('document.addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.kw&&t.dataset.field){var q=t.dataset.field.split("|"),c=contentAt(q[0]),o=kWordsOther(q[2]);if(c&&c[q[1]]&&o)c[q[1]][o]=t.value}});' +
+    await R('document.addEventListener("input",function(e){var t=e.target;if(t.dataset&&t.dataset.kw&&t.dataset.field){var q=t.dataset.field.split("|"),c=contentAt(q[0]),o=kWordsOther(q[2]);if(c&&c[q[1]]&&o)kWordSet(c[q[1]],o,t.value)}});' +
       'on("renderEditor.after",function(){var r=ed.querySelector(".row");if(r)r.insertAdjacentHTML("afterend",row("Name · PT",kFieldBare(\'data-path="D.card.sections.0.name.pt" value="Sobre"\'),""))});' +
       'var _kw=kWords;kWords=function(w,a,o){var k=ui.wordOther;ui.wordOther="shown";try{return _kw(w,a,o)}finally{ui.wordOther=k}};""');
     console.log('MUTATION: a box that writes both languages; a "Name · PT" row kept; the other-language line ignoring Hidden');
@@ -37,7 +37,7 @@ const fs = require('fs'), path = require('path');
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";ui.scopeHold=null;ui.scopeSettings="move";ui.scopeFill="everyone";ui.scopeEmptyOpen=false;ui.wordOther="shown";' +
     'LAB.ownAll=false;ui.level=1;ui.op={};emit("profileChanged","test");goLoc("story:r2");renderAll(true);show("story","r:r2");""';
   const BOX = l => '#ed [data-field="r2.c|text|' + l + '"]';
-  const text = () => R('JSON.stringify(byId(D.poi.story,"r2").c.text)').then(JSON.parse);
+  const text = () => R('(function(){var w=byId(D.poi.story,"r2").c.text,o={};langCodes().forEach(function(l){o[l]=scopeWordCell(w,{lang:l,audience:"expert"})});return JSON.stringify(o)})()').then(JSON.parse);
   const boxInfo = () => R('(function(){var b=ed.querySelectorAll(\'[data-field^="r2.c|text|"]\'),x=b[0],k=x&&x.closest(".kwords"),o=k&&k.querySelector("[data-kwother]"),r=x&&x.closest(".row"),lb=r&&r.querySelector("label");' +
     'return JSON.stringify({n:b.length,f:x&&x.dataset.field,kw:x&&x.dataset.kw,v:x&&x.value,ol:o&&o.dataset.kwother,ot:o&&o.textContent,oin:o?o.querySelectorAll("input,textarea,select,[contenteditable]").length:-1,' +
     'label:lb&&lb.firstChild?lb.firstChild.textContent:"",warn:!!(lb&&lb.querySelector(".rwarn")),tip:lb&&lb.querySelector(".rwarn")?lb.querySelector(".rwarn").title:""})})()').then(JSON.parse);
@@ -90,8 +90,8 @@ const fs = require('fs'), path = require('path');
   ok('[empty] the bar\'s "⚠ n empty" counts it: +1', n1 === n0 + 1, { n0, n1 });
   await tap('#pbar [data-pfempty]');
   const li = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar .pempties__row"),function(r){return r.textContent}))').then(JSON.parse);
-  const at = li.findIndex(x => /Story page › row \d+ › .*Text/.test(x) && /PT$/.test(x));
-  ok('[empty] the list names it (the Story page\'s row, its field, PT)', at >= 0, li.slice(0, 4));
+  const at = li.findIndex(x => /Story page › row \d+ › .*Text/.test(x) && /PT · Expert$/.test(x));
+  ok('[empty] the list names it (the Story page\'s row, its field, PT · Expert: a content word\'s cell)', at >= 0, li.slice(0, 4));
   if (at >= 0) { await R('ui.tab="app";renderEditor();""'); await tap('#pbar .pempties__row >> nth=' + at); }
   const back = await R('JSON.stringify({tab:ui.tab,box:!!ed.querySelector(\'[data-field="r2.c|text|pt"]\'),lang:scopeBarAt().lang})').then(JSON.parse);
   ok('[empty] its link opens the row: Places, the PT box, the bar on PT', back.tab === 'places' && back.box && back.lang === 'pt', back);
@@ -100,7 +100,7 @@ const fs = require('fs'), path = require('path');
   ok('[empty] EN untouched: its box holds the EN text, no ⚠, and the phone on EN shows it', e4.f === 'r2.c|text|en' && e4.v === st.en && !e4.warn && ph4.indexOf(st.en.slice(0, 30)) >= 0, { v: (e4.v || '').slice(0, 30), warn: e4.warn });
   const miss = await R('(function(){LAB.ownAll=true;ui.level=9;ui.op={};var out=[];ED_TABS.forEach(function(t){ui.tab=t.id;renderEditor();[].forEach.call(ed.querySelectorAll(".ownb em"),function(e){if(/missing/i.test(e.textContent))out.push(t.id+": "+e.textContent)})});LAB.ownAll=false;ui.level=1;return JSON.stringify(out)})()').then(JSON.parse);
   ok('[empty] no "missing" mark on any part\'s words (the Aa buttons read the same empties: "⚠ n empty")', miss.length === 0, miss.slice(0, 3));
-  await R('byId(D.poi.story,"r2").c.text.pt=' + JSON.stringify(st.pt) + ';""');
+  await R('byId(D.poi.story,"r2").c.text["pt|expert"]=' + JSON.stringify(st.pt) + ';""');
 
   // ---------- [pairs] and [widget] ----------
   const scan = await R('(function(){var codes=langCodes(),re=new RegExp("(^|[|.])("+codes.join("|")+")([|.]|$)"),lab=new RegExp("· ("+codes.map(function(c){return c.toUpperCase()}).join("|")+")$"),out={pairs:[],cols:[],loose:[],kw:0,rows:0};' +
@@ -109,7 +109,7 @@ const fs = require('fs'), path = require('path');
     'states.forEach(function(s){ui.sel.page=s.page;ui.sel.gstep=s.gstep;ui.sel.term=term;ui.sel.cblock=blk;ED_TABS.forEach(function(t){ui.op={};ui.tab=t.id;renderEditor();' +
     '  [].forEach.call(ed.querySelectorAll(".row > label"),function(l){out.rows++;var x=l.firstChild?l.firstChild.textContent.trim():"";if(lab.test(x))out.pairs.push(t.id+": "+x)});' +
     '  [].forEach.call(ed.querySelectorAll("th"),function(h){var tb=h.closest("table");if(new RegExp("^("+codes.join("|")+")$","i").test(h.textContent.trim())&&!(tb&&tb.querySelector("#txrows")))out.cols.push(t.id+": "+h.textContent)});' +
-    '  [].forEach.call(ed.querySelectorAll("input,textarea,select"),function(el){if(el.dataset.kw){out.kw++;return}if(el.dataset.loc||el.dataset.ovt||/^@D\\.guide\\.voice\\.device\\./.test(el.dataset.sel||""))return;' +
+    '  [].forEach.call(ed.querySelectorAll("input,textarea,select"),function(el){if(el.dataset.kw){out.kw++;return}if(el.dataset.loc||/^@D\\.guide\\.voice\\.device\\./.test(el.dataset.sel||""))return;' +
     '    var hit=[].filter.call(el.attributes,function(a){return/^data-/.test(a.name)&&re.test(a.value)})[0];if(hit)out.loose.push(t.id+": "+hit.name+"="+hit.value)})})});' +
     'LAB.ownAll=false;ui.level=1;ui.op={};ui.sel.page="story";renderEditor();return JSON.stringify(out)})()').then(JSON.parse);
   ok('[pairs] across every tab, no row labelled "· EN" / "· PT" (' + scan.rows + ' rows read)', scan.rows > 500 && scan.pairs.length === 0, scan.pairs.slice(0, 5));

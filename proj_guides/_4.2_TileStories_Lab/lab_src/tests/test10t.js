@@ -61,7 +61,9 @@ ok(`[literals] the guide's share of the theme ratchet is 0 (${share} colour lite
 
 // ---------- [roles] ----------
 const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, on() {}, emit() {}, window: {}, console };
-vm.createContext(cx); vm.runInContext(fs.readFileSync(path.join(SRC, 'core', 'theme.js'), 'utf8'), cx);
+// core/scope.js first (with the element kinds' fields it declares words from): the theme's knob slots and their cells are the scope's
+// (SCOPE_KNOB_SLOTS, scopeFull: merge P3.5b1), read as theme.js loads
+cx.FIELDS = {}; vm.createContext(cx); vm.runInContext(fs.readFileSync(path.join(SRC, 'core', 'scope.js'), 'utf8'), cx); vm.runInContext(fs.readFileSync(path.join(SRC, 'core', 'theme.js'), 'utf8'), cx);
 const known = new Set(['--ts-font-body', '--ts-font-display', '--ts-font-body-halo', '--ts-font-display-halo', '--ts-text-step']);
 const walk = set => cx.THEME_KINDS.forEach(k => (set && set[k] || []).forEach(t => known.add(t.name)));
 walk(cx.D.theme.shared); walk(cx.D.theme.card); cx.D.theme.modes.forEach(m => walk(m.tokens)); cx.D.theme.knobs.forEach(o => { walk(o.shared); (o.modes || []).forEach(m => walk(m.tokens)) });

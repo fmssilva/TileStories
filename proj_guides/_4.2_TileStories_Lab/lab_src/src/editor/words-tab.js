@@ -1,22 +1,41 @@
 /* The Languages & Terms tab (edWords): the words of each part, where each word is used, the term pages. */
 /* ----- the fourth tab: Languages & Terms ----- */
-/* every localized value of the wall, interface and content, as references to the ONE place it is stored */
-function locRefs(){var out=[];
-  Object.keys(TXO).forEach(function(o){TXO[o].forEach(function(k){out.push({ref:"tx:"+k,kind:"Interface",label:TXP[k],where:ownerName(o),go:o})})});
-  D.card.sections.forEach(function(s,i){out.push({ref:"sec:"+i,kind:"Content",label:"Section name",where:"Sections › "+s.name.en,go:"sec:"+s.id})});
-  D.poi.story.forEach(function(r,i){var add=function(kind,c,slot){(FIELDS[kind]||[]).forEach(function(f){if(f[1]==="ltext"&&c&&c[f[0]])out.push({ref:"story:"+r.id+":"+slot+":"+f[0],kind:"Content",label:(KIND[kind]?KIND[kind].n:kind)+" · "+f[2],where:"The Ribeira Palace › Story page › row "+(i+1),go:"story:"+r.id})})};
-    if(r.pattern){var p=patternById(r.pattern);if(p)p.rows.forEach(function(pr,j){add(pr.kind,r.slots[j],"s"+j)})}else add(r.kind,r.c,"c")});
-  D.wall.terms.forEach(function(t){out.push({ref:"term:"+t.id,kind:"Content",label:"Definition",where:"Terms › "+(termWords(t)[0]||""),go:"term:"+t.id})});
-  D.tour.guideSteps.forEach(function(st,j){if(st.text)out.push({ref:"gstep:"+st.id,kind:"Content",label:"Guide step "+(j+1),where:"The Ribeira Palace › Guide script",go:"gstep:"+st.id})});
+/* ----- the one list of every word of the wall (merge P3.5b5, call 41 b): the interface's words (the word table, by their parts) and the
+   content's (each family core/scope.js declares as words), each a reference to the ONE place it is stored. The scope bar's "⚠ n empty",
+   the Texts check (8.3) and every word box's ⚠ read this list and the same rule (kWordsWarnLang): a content word is checked in every
+   language and every audience, an interface word in every language. Each: {ref, kind: "Interface" | "Content", label, where, go (the
+   way to its row), w (the word), opt: "required" (⚠ when empty), "optional" (⚠ only while another language has it), "inherit" (an empty
+   box shows the part's own words: never ⚠)} ----- */
+function locRefs(){var out=[],add=function(ref,kind,label,where,go,w,opt){if(w&&typeof w==="object")out.push({ref:ref,kind:kind,label:label,where:where,go:go,w:w,opt:opt||"required"})},
+    place=pointName()||"This place",gs="node:3.3.8";
+  Object.keys(TXO).forEach(function(o){TXO[o].forEach(function(k){add("tx:"+k,scopeField("D.words.tx."+k)[1]==="words"?"Content":"Interface",TXP[k],ownerName(o),o,D.words.tx[k])})});
+  D.card.sections.forEach(function(s,i){add("sec:"+i,"Content","Section name","Sections › "+wordIn(s.name,"en"),"sec:"+s.id,s.name)});
+  add("hero:title","Content","Title",place+" › Header","row:D.poi.hero.title",D.poi.hero.title);
+  D.poi.story.forEach(function(r,i){var each=function(kind,c,slot){(FIELDS[kind]||[]).forEach(function(f){if((f[1]==="ltext"||f[1]==="litems")&&c&&c[f[0]])add("story:"+r.id+":"+slot+":"+f[0],"Content",(KIND[kind]?KIND[kind].n:kind)+" · "+f[2],place+" › Story page › row "+(i+1),"story:"+r.id,c[f[0]])})};
+    if(r.pattern){var p=patternById(r.pattern);if(p)p.rows.forEach(function(pr,j){each(pr.kind,r.slots[j],"s"+j)})}else each(r.kind,r.c,"c")});
+  D.wall.terms.forEach(function(t){add("term:"+t.id,"Content","Definition","Terms › "+(termWords(t)[0]||""),"term:"+t.id,t.def,"optional")});
+  (ui.fullSteps||D.tour.guideSteps).forEach(function(st,j){var wh=place+" › Guide script › step "+(j+1);add("gstep:"+st.id,"Content","Says",wh,"gstep:"+st.id,st.text);
+    add("gmore:"+st.id,"Content","Tell me more",wh,"gstep:"+st.id,st.more,"optional");add("gafter:"+st.id,"Content","After the gesture",wh,"gstep:"+st.id,st.after,"optional")});
+  D.tour.guideAsks.forEach(function(q,i){add("gask:"+i,"Content","Suggested question "+(i+1),place+" › Guide script",gs,q)});
+  Object.keys(D.guide.teQs||{}).forEach(function(poi){(D.guide.teQs[poi]||[]).forEach(function(q,i){add("teq:"+poi+":"+i,"Content","The tour's end · question "+(i+1),(POINTS[poi]&&POINTS[poi].label||poi)+" › Guide script",gs,q)})});
+  Object.keys(D.tour.tourQ||{}).forEach(function(id){var q=D.tour.tourQ[id],wh=place+" › Guide script › the quiz";add("quiz:"+id+":q","Content","Question",wh,gs,q.q);
+    (q.a||[]).forEach(function(a,k){add("quiz:"+id+":a:"+k,"Content","Answer "+(k+1),wh,gs,a)});add("quiz:"+id+":why","Content","Why",wh,gs,q.why);add("quiz:"+id+":hint","Content","Hint",wh,gs,q.hint,"optional")});
+  Object.keys(D.tour.tourGuess||{}).forEach(function(id){add("guess:"+id,"Content","Guess the year · question",place+" › Guide script",gs,D.tour.tourGuess[id].q)});
+  if(D.tour.tourFind)add("find:thing","Content","Find it on the wall · its name","Guide › Games on the tour","gd:i:findwall",D.tour.tourFind.thing);
+  D.wall.lenses.forEach(function(l,i){add("lens:"+i,"Content","Topic name","See it as › The wall's topics","node:4.7",l.name)});
   return out}
-function refObj(ref){var p=ref.split(":");if(p[0]==="tx")return D.words.tx[p[1]];if(p[0]==="sec")return D.card.sections[+p[1]].name;if(p[0]==="term"){var t=byId(D.wall.terms,p[1]);return t&&t.def}
-  if(p[0]==="gstep"){var g=byId(D.tour.guideSteps,p[1]);return g&&g.text}if(p[0]==="story"){var r=byId(D.poi.story,p[1]);if(!r)return null;var c=p[2]==="c"?r.c:r.slots[+p[2].slice(1)];return c&&c[p[3]]}return null}
-/* the wall's words empty in one language (the scope bar's "⚠ n empty", merge P3.5b4): every word of the list above whose text in that
-   language is empty, as the word box marks it (kWordsWarnLang: a definition is optional, so one empty in every language is the
-   search-only row, not an empty word); each with its name and the way to its row */
-function wordsEmptyAll(lang){if(!lang)return[];return locRefs().filter(function(r){var v=refObj(r.ref);return v&&kWordsWarnLang(v,lang,/^term:/.test(r.ref)?"optional":"required")})
-  .map(function(r){return{lang:lang,go:r.go,name:r.where+" › "+r.label}})}
-function goLoc(go){var p=go.split(":");if(p[0]==="sec"){goOwner("s2");ui.op["sec:"+p[1]]=true;renderEditor();return}
+// One entry of the list by its ref (the Texts check's box)
+function locRef(ref){return locRefs().filter(function(r){return r.ref===ref})[0]||null}
+function refObj(ref){var r=locRef(ref);return r?r.w:null}
+// The cells one entry is checked in: every language, and every audience for a content word ([{lang, audience}])
+function locCells(r){var out=[];langCodes().forEach(function(l){if(r.kind==="Content")PROFILE_AUDIENCES.forEach(function(a){out.push({lang:l,audience:a})});else out.push({lang:l})});return out}
+// One cell of an entry is an empty word, by the box's rule: required, empty; optional, empty while another language (the same audience)
+// has words; inherit, never
+function locCellEmpty(r,c){var e=function(l){var v=scopeWordCell(r.w,{lang:l,audience:c.audience});return v==null||(Array.isArray(v)?!v.length:String(v).trim()==="")};
+  if(r.opt==="inherit"||!e(c.lang))return false;if(r.opt==="optional")return langCodes().some(function(l){return!e(l)});return true}
+/* every empty word cell of the wall (the scope bar's "⚠ n empty"): [{lang, audience, go, name, ref}], each a link to its row on its options */
+function wordsEmptyAll(){var out=[];locRefs().forEach(function(r){locCells(r).forEach(function(c){if(locCellEmpty(r,c))out.push({lang:c.lang,audience:c.audience,go:r.go,ref:r.ref,name:r.where+" › "+r.label})})});return out}
+function goLoc(go){var p=go.split(":");if(p[0]==="node"){edGoNode(p.slice(1).join(":"));return}if(p[0]==="row"){var fr=edFindRow(p.slice(1).join(":")+"."+kWordsLang());if(!fr||!edOpenRow(fr))renderAll(true);return}if(p[0]==="sec"){goOwner("s2");ui.op["sec:"+p[1]]=true;renderEditor();return}
   if(p[0]==="story"){ui.tab="places";ui.op.mpages=true;ui.op["pg:story"]=true;ui.sel.page="story";ui.sel.row=p[1];renderEditor();show("story","r:"+p[1]);return}
   if(p[0]==="term"){ui.tab="words";ui.sel.term=p[1];renderEditor();return}if(p[0]==="gstep"){ui.tab="places";ui.op.m3=true;ui.sel.gstep=p[1];renderEditor();return}goOwner(go)}
 function tryWord(w){w=w.trim();if(!w)return "";var t=termFor(w);
@@ -27,14 +46,17 @@ function tryWord(w){w=w.trim();if(!w)return "";var t=termFor(w);
    (def?(u.n?"Card: underlined in "+u.rows.length+" text"+(u.rows.length>1?"s":"")+" of the Ribeira Palace's story; a tap shows the definition"+(t.page.length?" and Read more opens its page. ":". "):"Card: no card text marks it yet (write [["+ws[0]+"]]). "):"No definition: search only. ")+"Guide: Ask (search) reads the same row."}
 function txRows(){var ans=firstAnswer("txRows.answer");if(ans!==undefined)return ans;var q=ui.txq.trim().toLowerCase(),out="",f=ui.txf;
   if(f==="retired")return TXRET.map(function(k){return'<tr><td>'+esc(D.words.tx[k].en)+'</td><td colspan="'+D.wall.langs.list.length+'" class="uses">'+esc(TXF[k])+'</td><td></td></tr>'}).join("");
-  locRefs().forEach(function(r){var v=refObj(r.ref);if(!v)return;var m=missingOf(v),k=r.ref.slice(3);
-    if(f==="missing"&&!m)return;if(f==="new"&&!(r.kind==="Interface"&&TXNEW[k]))return;if(f==="interface"&&r.kind!=="Interface")return;if(f==="content"&&r.kind!=="Content")return;
-    if(q&&(JSON.stringify(v)+" "+r.label+" "+r.where).toLowerCase().indexOf(q)<0)return;
-    out+='<tr><td title="'+esc(r.where)+'"><span class="kt '+(r.kind==="Interface"?"i":"c")+'">'+(r.kind==="Interface"?"UI":"Content")+'</span> '+esc(r.label)+'<span class="fate2">'+esc(r.where)+'</span></td>'+
-     D.wall.langs.list.map(function(l){return'<td>'+kFieldCls((v[l.code]?'':'miss')+'" data-loc="'+r.ref+'|'+l.code+'" value="'+esc(v[l.code]||"")+'"')+'</td>'}).join("")+'<td><button class="del" type="button" data-goloc="'+esc(r.go)+'">Go to</button></td></tr>'});
+  locRefs().forEach(function(r){var k=r.ref.slice(3);if(f==="new"&&!(r.kind==="Interface"&&TXNEW[k]))return;if(f==="interface"&&r.kind!=="Interface")return;if(f==="content"&&r.kind!=="Content")return;
+    (r.kind==="Content"?PROFILE_AUDIENCES:[""]).forEach(function(a){var cell=function(l){var x=scopeWordCell(r.w,{lang:l,audience:a});return Array.isArray(x)?x.join("\n"):x==null?"":String(x)},
+        miss=locCells(r).filter(function(c){return(c.audience||"")===a&&locCellEmpty(r,c)}).length;
+      if(f==="missing"&&!miss)return;if(q&&(langCodes().map(cell).join(" ")+" "+r.label+" "+r.where).toLowerCase().indexOf(q)<0)return;
+      var ai=a&&r.w.ai&&langCodes().some(function(l){return r.w.ai[l+"|"+a]});
+      out+='<tr><td title="'+esc(r.where)+'"><span class="kt '+(r.kind==="Interface"?"i":"c")+'">'+(r.kind==="Interface"?"UI":"Content")+'</span> '+esc(r.label)+(a?' <span class="kt a">'+esc(AUDN[a])+'</span>':"")+(ai?' '+badge("warn","AI draft · to review"):"")+'<span class="fate2">'+esc(r.where)+'</span></td>'+
+       D.wall.langs.list.map(function(l){var v=cell(l.code);return'<td>'+kFieldCls((locCellEmpty(r,{lang:l.code,audience:a||undefined})?'miss':'')+'" data-loc="'+r.ref+'|'+l.code+(a?'|'+a:'')+'" value="'+esc(v)+'"')+'</td>'}).join("")+
+       '<td><button class="del" type="button" data-goloc="'+esc(r.go)+'">Go to</button>'+(a?'<button class="del" type="button" data-locai="'+esc(r.ref+"|"+a)+'" title="Draft '+esc(AUDN[a])+'\'s words with AI from the other audience\'s, then review them on the word\'s box">'+(ui.locAiBusy===r.ref+"|"+a?"Drafting…":"Draft with AI")+'</button>':"")+'</td></tr>'})});
   return out||'<tr><td colspan="'+(D.wall.langs.list.length+2)+'" class="uses">No text matches.</td></tr>'}
 function wordsJson(){return{languages:langCodes(),fallback_language:D.wall.langs.fallback,
-  terms:D.wall.terms.map(function(t){var o={words:termWords(t)};if(t.def.en||t.def.pt)o.definition=t.def;if(t.page.length)o.page=t.page.map(function(r){return{element:r.kind,content:r.c}});return o}),strings_changed:changedTexts()}}
+  terms:D.wall.terms.map(function(t){var o={words:termWords(t)};if(langCodes().some(function(l){return wordFor(t.def,l)}))o.definition=t.def;if(t.page.length)o.page=t.page.map(function(r){return{element:r.kind,content:r.c}});return o}),strings_changed:changedTexts()}}
 function termPageEditor(t){var h='<div class="sub2">Its page (optional) · opened by Read more under the definition</div><table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:28%">Element</th><th>Content</th><th style="width:30px"></th></tr></thead><tbody>';
   t.page.forEach(function(r,i){h+='<tr><td class="uses">'+(i+1)+'</td><td><span class="kicon">'+KIND[r.kind].ab+'</span>'+KIND[r.kind].n+'</td><td style="white-space:normal">'+fieldsFor(r.kind,r.c,"termpage:"+t.id+":"+i)+'</td><td><button class="del" type="button" data-tprm="'+t.id+'|'+i+'">&#128465;</button></td></tr>'});
   return h+'</tbody></table><div class="btnrow">'+["paragraph","picture","carousel","video","pull_quote","before_after"].map(function(k){return'<button class="ubtn sm" type="button" data-tpadd="'+t.id+'|'+k+'">+ '+KIND[k].n+'</button>'}).join("")+'</div>'}
@@ -57,10 +79,10 @@ function edWords(){var h="";
   tb+='</tbody></table><div class="btnrow"><button class="ubtn sm" type="button" data-termadd="1">+ Add term</button></div>'+
    row("Try a word",kField('data-termtry="1" placeholder="e.g. corner tower"'),"Shows what the search, the card and the Guide do with it.")+'<div class="note" id="termtry" aria-live="polite"></div>';
   h+=fo("w2",'Terms <span class="sub">· the glossary and the search\'s synonyms, one list</span>',["new","NEW"],tb,1);
-  var refs=locRefs(),miss=refs.filter(function(r){return missingOf(refObj(r.ref))>0}).length,uiN=refs.filter(function(r){return r.kind==="Interface"}).length;
-  var ck='<div class="note"><b>'+refs.length+'</b> texts: '+uiN+' interface words and '+(refs.length-uiN)+' content fields · <b'+(miss?' class="missing"':'')+'>'+miss+'</b> missing a language. Every row is the same value its part edits: change it here or there, both show it. Go to opens it in its part.</div>'+
-   '<div class="filters">'+kField('data-txq="1" placeholder="Find a text..." value="'+esc(ui.txq)+'"')+[["all","All"],["interface","Interface"],["content","Content"],["missing","Missing a language"],["new","New"],["retired","Retired ("+TXRET.length+")"],["app","App texts"]].map(function(f){return'<button class="chip" type="button" data-txf="'+f[0]+'" aria-pressed="'+(ui.txf===f[0])+'">'+f[1]+'</button>'}).join("")+'</div>'+
-   '<div class="txscroll"><table class="tbl txt"><thead><tr><th style="width:32%">Text · lives in</th>'+langHead()+'<th style="width:52px"></th></tr></thead><tbody id="txrows">'+txRows()+'</tbody></table></div>'+
+  var refs=locRefs(),miss=wordsEmptyAll().length,uiN=refs.filter(function(r){return r.kind==="Interface"}).length;
+  var ck='<div class="note"><b>'+refs.length+'</b> words: '+uiN+' interface words (one row, by language) and '+(refs.length-uiN)+' content words (a row per audience) · <b'+(miss?' class="missing"':'')+'>'+miss+'</b> empty (the scope bar\'s count). Every row is the same value its part edits: change it here or there, both show it. Go to opens it in its part; Draft with AI writes an audience\'s words from the other audience\'s, marked on the word\'s box until reviewed.</div>'+(ui.locAiNote?note(esc(ui.locAiNote),"warn"):"")+
+   '<div class="filters">'+kField('data-txq="1" placeholder="Find a text..." value="'+esc(ui.txq)+'"')+[["all","All"],["interface","Interface"],["content","Content"],["missing","Empty"],["new","New"],["retired","Retired ("+TXRET.length+")"],["app","App texts"]].map(function(f){return'<button class="chip" type="button" data-txf="'+f[0]+'" aria-pressed="'+(ui.txf===f[0])+'">'+f[1]+'</button>'}).join("")+'</div>'+
+   '<div class="txscroll"><table class="tbl txt"><thead><tr><th style="width:32%">Text · lives in</th>'+langHead()+'<th style="width:150px"></th></tr></thead><tbody id="txrows">'+txRows()+'</tbody></table></div>'+
    '<div class="note">Outside the Editor: export / import the same rows for a translator (CSV or XLIFF), with a status per text (machine draft, reviewed).</div>';
   h+=fo("w3",'Texts check <span class="sub">· every text of the wall in one list, for translators</span>',["new","NEW"],ck,1);
   h+=jsonBox("config.json · wall level (languages, terms)",wordsJson());
@@ -83,7 +105,25 @@ var TXDEF=JSON.parse(TX0);
 on("txPanel.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   d.querySelectorAll("tbody tr").forEach(function(r){var inp=r.querySelector("[data-tx]");if(!inp)return;var k=inp.dataset.tx.split("|")[0];
     if(JSON.stringify(D.words.tx[k])!==JSON.stringify(TXDEF[k])){var c=r.lastElementChild;if(c)c.insertAdjacentHTML("afterbegin",'<button class="del" type="button" data-txreset="'+k+'" title="Back to the framework\'s wording">&#8634;</button>')}});return d.innerHTML});
+/* ----- Draft with AI (8.3, a content row of one audience; it was 3.3.9's, merge P3.5b5): the audience's words in every language, rewritten
+   from the other audience's by the model (its facts only), written into that audience's cells and marked on each word's box "AI draft ·
+   to review" with the words the draft has that the source has not (names, dates, numbers: newTokens); Still right on the box clears the
+   mark. The model runs inside the published Lab only ----- */
+var AUDBRIEF={fun:"a family with children of about 6 to 12: warm and playful, short sentences, simple words",expert:"an expert visitor (a historian): precise and sober, dense, with the period's proper terms"};
+// The words of a draft that its source does not have: a number anywhere, or a capitalised word that does not start its sentence
+function newTokens(draft,base){var have=(" "+base+" ").toLowerCase(),out=[];
+  String(draft).split(/(?<=[.!?])\s+/).forEach(function(sen){(sen.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[]).forEach(function(w,i){if((/^\d/.test(w)||(i>0&&/^\p{Lu}/u.test(w)))&&have.indexOf(w.toLowerCase())<0&&out.indexOf(w)<0)out.push(w)})});return out}
+function locAiDraft(ref,a){var r=locRef(ref);if(!r||r.kind!=="Content")return;var from=PROFILE_AUDIENCES.filter(function(x){return x!==a})[0],ls=langCodes(),
+    src={};ls.forEach(function(l){src[l]=String(wordFor(r.w,l,"",from))});
+  if(!sampleFn){ui.locAiNote="AI is not available here (it runs inside the published Lab).";renderEditor();return}
+  ui.locAiNote="";ui.locAiBusy=ref+"|"+a;renderEditor();
+  var prompt="Rewrite this heritage text for "+(AUDBRIEF[a]||a)+". Use ONLY facts that are in the text: add no names, dates, numbers, places or events. Keep it about the same length or shorter. Return JSON only, one key per language code ("+ls.join(", ")+"), each in that language.\n\n"+ls.map(function(l){return l.toUpperCase()+" ("+aiLanguage(l)+"): "+src[l]}).join("\n");
+  sampleFn(prompt,{modelTier:"quick"}).then(function(res){var j=null;try{j=JSON.parse(String(res.text).replace(/^[^{]*/,"").replace(/[^}]*$/,""))}catch(x){}ui.locAiBusy=null;
+    if(!j){ui.locAiNote="The draft could not be read; try again.";renderEditor();return}
+    var all=ls.map(function(l){return src[l]}).join(" ");ls.forEach(function(l){if(!j[l])return;scopeWordSet(r.w,{lang:l,audience:a},String(j[l]),false);r.w.ai=r.w.ai||{};r.w.ai[l+"|"+a]={flags:newTokens(j[l],all)}});renderAll(true)})
+   .catch(function(){ui.locAiBusy=null;ui.locAiNote="The AI could not answer; try again.";renderEditor()})}
 ed.addEventListener("click",function(e){var t=e.target;
+  var la=t.closest("[data-locai]");if(la){e.stopPropagation();var qa=la.dataset.locai.split("|");locAiDraft(qa.slice(0,-1).join("|"),qa[qa.length-1]);return}
   var lm=t.closest("[data-lmove]");if(lm){e.stopPropagation();var q=lm.dataset.lmove.split("|"),i=+q[0],j=i+(+q[1]),a=D.wall.langs.list;if(j<0||j>=a.length)return;var x=a[i];a[i]=a[j];a[j]=x;renderAll(true);return}
   var tr=t.closest("[data-txreset]");if(tr){e.stopPropagation();var k=tr.dataset.txreset;D.words.tx[k]=JSON.parse(JSON.stringify(TXDEF[k]));renderAll(true);return}},true);
 /* each row's demo: a first open (no pick) in the language Opens in gives; a Brazilian phone (the preview bar at pt-BR); a language's

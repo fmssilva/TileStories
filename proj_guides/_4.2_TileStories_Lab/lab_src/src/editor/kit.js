@@ -145,27 +145,50 @@ ui.wordOther="shown";
 function kWordsLang(){return scopeBarAt().lang}
 // The language shown under a box: the fallback, else (the bar on the fallback) the first other language; "" with one language
 function kWordsOther(lang){var fb=D.wall.langs.fallback,cs=langCodes();if(fb&&fb!==lang&&cs.indexOf(fb)>=0)return fb;return cs.filter(function(c){return c!==lang})[0]||""}
-// A word's text in one language is empty (blank text, an empty list)
-function kWordsEmptyIn(w,l){var v=w&&w[l];return v==null||(Array.isArray(v)?v.length===0:String(v).trim()==="")}
+// The options a word box edits and shows: a language and the scope bar's audience (a content word's cell; an interface word reads its
+// language alone: core/scope.js scopeWord)
+function kWordAt(l){return{lang:l,audience:scopeBarAt().audience}}
+// A word's text in one language (for the bar's audience) is empty (blank text, an empty list)
+function kWordsEmptyIn(w,l){var v=w&&scopeWordCell(w,kWordAt(l));return v==null||(Array.isArray(v)?v.length===0:String(v).trim()==="")}
+/* a module's listener writes the word it drew: kWordSet(w, lang, text) writes the cell of that language and the bar's audience (merge
+   P3.5b5; core/scope.js scopeWordSet), never another; "Filling an empty field" (For everyone) is applied once the edit ends (the box's
+   change, below), so the other audiences' empty cells of that language take the finished text, never a first keystroke */
+function kWordSet(w,l,v){scopeWordSet(w,kWordAt(l),v,false)}
+/* the words the boxes of this draw edit (data-kwid: the box's index here), for the edit's end and the AI draft's mark */
+var KW_BOXES=[];
 // The ⚠ a word box carries: its language when it is empty and its kind wants it
 function kWordsWarnLang(w,l,kind){if(kind==="inherit"||!kWordsEmptyIn(w,l))return "";
   if(kind==="optional"&&langCodes().every(function(c){return kWordsEmptyIn(w,c)}))return "";return l}
 // The passive ⚠ of an empty word in one language: its tooltip says what the visitor sees
 function kWordsWarnOf(l){return ' <span class="rwarn" data-warn="word|'+esc(l)+'" title="'+esc("Empty for "+String(l).toUpperCase()+": the visitor sees nothing here. Type its words to fill it.")+'">&#9888;</span>'}
 // A word's box (the block above): the bar's language's control, its ⚠ mark, the other language's line
-function kWords(w,attrs,o){o=o||{};w=w||{};var l=kWordsLang(),ol=kWordsOther(l),v=w[l],kind=o.kind||"required",warn=kWordsWarnLang(w,l,kind),
-    a='data-kw="'+esc(l)+'" lang="'+esc(langLocale(l))+'" '+attrs(l),box;
+function kWords(w,attrs,o){o=o||{};w=w||{};var l=kWordsLang(),ol=kWordsOther(l),at=kWordAt(l),v=scopeWordCell(w,at),kind=o.kind||"required",warn=kWordsWarnLang(w,l,kind),
+    id=KW_BOXES.push(w)-1,a='data-kw="'+esc(l)+'" data-kwid="'+id+'" lang="'+esc(langLocale(l))+'" '+attrs(l),box;
   if(o.ctrl)box=o.ctrl(l,a);
   else{var text=o.lines?(Array.isArray(v)?v.join("\n"):String(v||"")):String(v==null?"":v);
     box=o.rows?kArea(a,text,o.rows):kField(a+' value="'+esc(text)+'"')}
-  var other="";if(ol&&ui.wordOther!=="hidden"){var ov=o.ctrl?(o.other?o.other(ol):""):w[ol],ot=Array.isArray(ov)?ov.join(" · "):String(ov==null?"":ov).trim();
+  var other="";if(ol&&ui.wordOther!=="hidden"){var ov=o.ctrl?(o.other?o.other(ol):""):scopeWordCell(w,kWordAt(ol)),ot=Array.isArray(ov)?ov.join(" · "):String(ov==null?"":ov).trim();
     other='<div class="kwords__other" data-kwother="'+esc(ol)+'" lang="'+esc(langLocale(ol))+'"'+(ot?' title="'+esc(ot)+'"':"")+'><span class="kwords__lang">'+esc(ol.toUpperCase())+'</span>'+
       (ot?'<span class="kwords__t">'+esc(ot)+'</span>':'<span class="kwords__t kwords__t--empty">'+esc(langNameEn(ol)+" is empty")+'</span>')+'</div>'}
-  return(o.cell&&warn?kWordsWarnOf(warn):"")+'<div class="kwords"'+(warn?' data-kwempty="'+esc(warn)+'"':"")+'>'+box+other+'</div>'}
+  return(o.cell&&warn?kWordsWarnOf(warn):"")+'<div class="kwords"'+(warn?' data-kwempty="'+esc(warn)+'"':"")+'>'+box+kWordsDraft(w,at,id)+other+'</div>'}
+/* the AI draft's mark (merge P3.5b5): a cell written by Draft with AI (Languages & Terms › 8.3 Texts check) and not yet reviewed shows
+   "AI draft · to review" on its box, with the words the draft has that the other audience's have not; "Still right" clears it. A
+   passive mark: the phone shows the cell like any other. Stored with the word, w.ai = {"<cell key>": {flags}} (Unity: the table
+   entry's metadata) */
+function kWordsDraft(w,at,id){var k=at.lang+"|"+at.audience,d=w.ai&&w.ai[k];if(!d)return "";var fl=d.flags||[];
+  return'<div class="kwords__draft" role="note" data-kwdraft="'+esc(k)+'"><span class="kwords__drafttag">AI draft · to review</span>'+(fl.length?'<span class="kwords__draftflags">Not in the other audience&#8217;s words: '+fl.map(esc).join(", ")+'</span>':"")+
+    '<button type="button" class="ubtn sm" data-kwok="'+id+'|'+esc(k)+'">Still right</button></div>'}
 // A table's one column of word boxes: its head names the bar's language
 function kWordsHead(label){return'<th>'+esc((label||"Words")+" · "+langNameEn(kWordsLang()))+'</th>'}
-/* a box's change (the edit's end) redraws once: its ⚠ and the bar's count follow the text */
-document.addEventListener("change",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.kw&&ed.contains(t))renderEditorLater()},true);
+/* a box's change (the edit's end): For everyone fills the other audiences' empty cells of its language with the finished text (after the
+   module's own listener wrote it, inside the same Undo step), then one redraw: its ⚠ and the bar's count follow the text */
+document.addEventListener("change",function(e){var t=e.target;if(!t||!t.dataset||!t.dataset.kw||!ed.contains(t))return;var w=KW_BOXES[+t.dataset.kwid],at=kWordAt(t.dataset.kw);
+  if(w&&ui.scopeFill!=="one")setTimeout(function(){scopeWordFill(w,at)},0);renderEditorLater()},true);
+/* Still right: the AI draft's mark cleared (the cell keeps its words) */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-kwok]");if(!b||!ed.contains(b))return;e.stopPropagation();var q=b.dataset.kwok.split("|"),w=KW_BOXES[+q[0]],k=q.slice(1).join("|");
+  setTimeout(function(){if(w&&w.ai){delete w.ai[k];if(!Object.keys(w.ai).length)delete w.ai}renderEditor()},0)},true);
+/* every draw starts its list of boxes; a word added since the last draw (a section, a question, a topic) is put in its cells first */
+on("renderEditor.before",function(){scopeExpandAll();KW_BOXES=[]});
 
 /* ---------- the scope bar (merge P3.5b2, calls 32-36; EDITOR_INDEX 0 · Editor tools; THEME_MAP.md §3-4): one line above the tabs ----------
    The five dimensions, fixed and in core/scope.js's order (Style · Mode · Language · Audience · Visit length), each tab listing only its
@@ -193,7 +216,7 @@ function scopeBarAt(){return profileDims(scopeBarProfile())}
 function scopeFollow(dim,p){return dim==="mode"&&p.mode==="phone"||dim==="lang"&&p.lang==="phone"?scopeWord("mode_phone"):""}
 // The list of empty cells (opened from "⚠ n empty"): each cell's field by its row's name (edFindRow: the tab, the foldouts, the label)
 function scopeEmptyList(cells,words){ui.scopeEmptyRows=cells.map(function(c){var r=edFindRow(c.path);return{path:c.path,ctx:c.ctx,row:r,
-    name:r?(r.title?r.title+" › ":"")+r.label:c.path,opts:scopeOptsName(c.path,c.ctx)}}).concat(words.map(function(x){return{ctx:{lang:x.lang},go:x.go,name:x.name,opts:x.lang.toUpperCase()}}));
+    name:r?(r.title?r.title+" › ":"")+r.label:c.path,opts:scopeOptsName(c.path,c.ctx)}}).concat(words.map(function(x){var c={lang:x.lang};if(x.audience)c.audience=x.audience;return{ctx:c,go:x.go,name:x.name,opts:x.lang.toUpperCase()+(x.audience?" · "+scopeOptName("audience",x.audience):"")}}));
   return '<div class="pempties" role="list" aria-label="Empty cells"><div class="pempties__h">Empty cells <span>· a design cell shows its style’s value, a word or a picture nothing; open one to fill it, or leave it empty on purpose</span></div>'+
     ui.scopeEmptyRows.map(function(e,i){return'<button type="button" role="listitem" class="pempties__row" data-pfgo="'+i+'"><span class="pempties__f">'+esc(e.name)+'</span><span class="pempties__o">'+esc(e.opts)+'</span></button>'}).join("")+'</div>'}
 // The bar's HTML: the five tabs and the empty count, the preview-only options and the Editor's two preferences apart, the hold's line
@@ -209,7 +232,7 @@ function scopeBar(){var p=scopeBarProfile(),now=profileDims(p),def=profileDims(p
       segOf(vals.map(function(v,i){return{attrs:'data-pf="'+k+'|'+v+'"',label:esc(words[i]),on:p[k]===v}}),"pseg")+'</div>'};
   var pref=function(k,label,tip,attr,vals,cur){return '<div class="pgrp pgrp--pick" data-pgrp="'+k+'" title="'+esc(tip)+'"><span class="pl">'+label+'</span>'+
       segOf(vals.map(function(o){return{attrs:attr+'="'+o[0]+'"',label:o[1],on:cur===o[0]}}),"pseg")+'</div>'};
-  var empty=scopeEmptyAll(),words=wordsEmptyAll(now.lang),n=empty.length+words.length,open=!!ui.scopeEmptyOpen&&n>0,
+  var empty=scopeEmptyAll(),words=wordsEmptyAll(),n=empty.length+words.length,open=!!ui.scopeEmptyOpen&&n>0,
     count=n?'<button type="button" class="pempty" data-pfempty="1" aria-expanded="'+open+'" title="Cells that hold nothing (a design cell shows the style\'s value; a word or a picture, nothing). Open the list">&#9888; '+n+' empty</button>':"",
     line=ui.scopeHold?'<div class="pline" role="status" data-hold="1"><b>The phone previews a pick in its Settings:</b> the bar keeps its options, and edits land in them <button type="button" class="pbtn" data-pfhold="back">Back to the bar</button></div>':"";
   return '<div class="ptabs">'+SCOPE_DIMS.map(tab).join("")+count+'</div>'+(open?scopeEmptyList(empty,words):"")+

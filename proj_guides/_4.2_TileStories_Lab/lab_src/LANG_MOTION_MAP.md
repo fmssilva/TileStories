@@ -234,22 +234,30 @@ D.app.settings.language = true           // the visitor may change the language 
 - **Writing:** `setProfile("lang", code)` (the one writer, from `core/profile.js`); `withLang(code, fn)` for the Lab's tools that
   render in another language for a moment (the voice script, the self-test, guidance's Editor), which puts the language back even
   on an error and emits nothing.
-- **Words:** `wordFor(o, lang)`: the language's text, or nothing (call 37 b: an empty word shows the visitor nothing; Language is a
-  dimension like the others, each language its own cell, so no other language stands in). A blank text or an empty list is empty (a
-  list comes back as `[]`); no entry at all gives the key, so the gap shows. `L()` and `TXT()` call it; the `L.answer` point (the
-  audience's own words) stays first. `wordIn` (`card/blocks.js`) still reads `o[lang]` then `o.en`: a direct reader, P3.5b5's.
-  Unity: `CardStrings.Get` with its fallback chain off for an entry that exists (PROPOSED).
+- **Words:** `wordFor(o, lang, key, aud)`: the word's one cell, or nothing (calls 37 b, 41 a: an empty word shows the visitor nothing;
+  Language and Audience are dimensions like the others, so no other language or audience stands in). The cell is `core/scope.js`'s
+  `scopeWordCell`: a content word (kind `words`, merge P3.5b5) is a cell table keyed by its language and audience (`"pt|fun"`), an
+  interface word (kind `ui`, the word table) by its language (`{en, pt}`); no key of the word is looked at but that cell's. The
+  audience is the visitor's (`audienceNow`, cheap: `core/profile.js` `profileAudience`). A blank text or an empty list is empty (a list
+  comes back as `[]`); no entry at all gives the key, so the gap shows. `L()`, `TXT()` and `wordIn` (`card/blocks.js`, no `o.en`) call
+  it, so the tour from the card, the voice's registry and the games read the visitor's audience too. Unity: `CardStrings.Get` and the
+  content table by locale and audience, the fallback chain off for an entry that exists (PROPOSED).
 - **The word box (the Editor, merge P3.5b4, `editor/kit.js` `kWords`):** a word is ONE box in the scope bar's language (the bar's
-  Language tab: EN shows and edits `.en`, PT `.pt`); its module's listener writes that language only (call 35). Under it, read only and
+  Language tab) and, for a content word, the bar's Audience (merge P3.5b5: on Fun · PT it shows and edits the `pt|fun` cell); its
+  module's listener writes that cell only through `kWordSet` (call 35), and when the edit ends "Filling an empty field" (For everyone)
+  copies the text into the other audiences' empty cells of the same language (never another language, never a cell with words). Under it, read only and
   muted, the same word in the other language (the fallback, or the first other language when the bar is on the fallback; "Portuguese
   is empty" when it has none): 0 · Editor tools › **The other language under a word** (Shown, the default / Hidden; `ui.wordOther`). An
   empty box shows the visitor nothing: its row carries the passive ⚠ ("Empty for PT: the visitor sees nothing here.") and the bar's
   "⚠ n empty" counts it (`wordsEmptyAll`: the wall's words of the Texts check's list, `locRefs`), each a link to its row with the bar on
   that language. A word's kind: required (⚠ when empty), optional (Tell me more, After the gesture, a hint, a term's definition, Don't
   say it!'s word: ⚠ only while another language has it) or inherit (the Open Row words: an empty box shows the block's own words).
-  Every word of the Editor is drawn by it (`data-kw`, written only there); the two tables that compare the languages on purpose stay:
-  the Texts check (Languages & Terms › 3, the translators' list) and 3.3.9's audience words (P3.5b5). Unity: one TextField on the bar's
-  language's entry of the LocalizedString, a muted Label under it.
+  Every word of the Editor is drawn by it (`data-kw`, written only there); the one table that compares the languages on purpose stays:
+  the Texts check (Languages & Terms › 8.3, the translators' list: a content word a row per audience, its filter Empty, and Draft with
+  AI for one audience's row). 3.3.9's audience words are gone (merge P3.5b5): the bar's Audience replaces them. A cell drafted with AI
+  carries a passive mark on its box, "AI draft · to review" and its flags, until Still right. The bar's "⚠ n empty" counts every empty
+  word cell (every language, every audience for a content word: one list, `locRefs`). Unity: one TextField on the bar's language and
+  audience's entry of the LocalizedString, a muted Label under it.
 - **Formatting:** `fmtNum(n, {decimals})` and `fmtList(items)`, by the locale (`Intl.NumberFormat`, `Intl.ListFormat`); `fmt()` keeps
   filling slots.
 - **Grammar packs:** `langPack(part, lang)` reads what each owner registered (`pipe("lang.packs", …)`: `core/words.js`'s

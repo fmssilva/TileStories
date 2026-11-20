@@ -619,8 +619,8 @@ D.tour.tourQ={
     why:T("Three centuries of the square, in pictures.","Três séculos da praça, em imagens."),src:"human",rev:{en:true,pt:true}}};
 D.tour.tourGuess={g4:{q:T("When do you think the king moved the court down to the river?","Quando acha que o rei mudou a corte para junto do rio?"),n:1500,from:1400,to:1700,unit:"year",src:"human",rev:{en:true,pt:true}}};
 /* a step's question / guess that plays in a language: its words there, at least two answers, the right one among them, and reviewed */
-function gdQOk(q,l){if(!q||!q.rev||!q.rev[l])return false;var t=function(o){return!!(o&&String(o[l]||"").trim())};return t(q.q)&&(q.a||[]).filter(t).length>=2&&(q.a||[]).length<=3&&t((q.a||[])[+q.ok])}
-function gdGuessOk(g,l){return!!(g&&g.rev&&g.rev[l]&&g.q&&String(g.q[l]||"").trim()&&isFinite(+g.n)&&+g.from<+g.n&&+g.n<+g.to)}
+function gdQOk(q,l){if(!q||!q.rev||!q.rev[l])return false;var t=function(o){return!!(o&&String(wordFor(o,l)).trim())};return t(q.q)&&(q.a||[]).filter(t).length>=2&&(q.a||[]).length<=3&&t((q.a||[])[+q.ok])}
+function gdGuessOk(g,l){return!!(g&&g.rev&&g.rev[l]&&g.q&&String(wordFor(g.q,l)).trim()&&isFinite(+g.n)&&+g.from<+g.n&&+g.n<+g.to)}
 /* the why line: 12 words or fewer (the study's rule; the Editor warns) */
 function gdWhyWords(t){return String(t||"").split(/\s+/).filter(Boolean).length}
 /* the point's reviewed questions in a language: their steps (the quiz needs qMin from at least two steps) */
@@ -684,7 +684,7 @@ function gdStepSecsIn(st,l){return l===langNow().lang&&typeof stepSecs==="functi
 function gdWordCount(w,l){if(!w)return 0;var n=0;gdSpanSteps(w.span).forEach(function(st){gdStepWords(st,l).forEach(function(t){if(gdWordHit(t,w.w,l))n++})});return n}
 /* the suggestions in a language, best first: each candidate {w, n, span, secs, flags: the research's rules it breaks} */
 function gdWordSuggest(l){var all=(ui.fullSteps||D.tour.guideSteps).filter(function(st){return!/^(intro|teaser|end)$/.test(st.act)}),stop={};langPack("word.stop",l).split(" ").forEach(function(x){stop[x]=1});
-  var names=[];(WALLS.ribeira.pois||[]).forEach(function(p){names.push(p.name&&p.name[l]||"")});D.poi.story.forEach(function(r){if(r.kind==="heading"&&r.c&&r.c.text)names.push(r.c.text[l]||"")});
+  var names=[];(WALLS.ribeira.pois||[]).forEach(function(p){names.push(p.name&&p.name[l]||"")});D.poi.story.forEach(function(r){if(r.kind==="heading"&&r.c&&r.c.text)names.push(String(wordFor(r.c.text,l)))});
   var nameW={};names.join(" ").split(/\s+/).forEach(function(x){var t=gdWordNorm(x);if(t)nameW[t]=1});
   var inSteps={};all.forEach(function(st){var seen={};gdStepWords(st,l).forEach(function(t){var x=gdWordNorm(t);if(x&&!seen[x]){seen[x]=1;inSteps[x]=(inSteps[x]||0)+1}})});
   var out=[],key={};
