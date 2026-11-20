@@ -119,7 +119,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   await p.click('[data-set="wallTheme.accent"][data-v="azulejo"]'); await W(250);
   const a2 = await ph(), mark = await R('var r=ed.querySelector(\'[data-set="wallTheme.accent"]\').closest(".row");!!r.querySelector(".sct.own")');
   ok('...Accent Azulejo there (a real click): the wall\'s own value wins on the phone, the app\'s default is unchanged, the row says Overridden · Reset', a2[0] === 'azulejo' && JSON.parse(a2[2]).accent === 'garden' && JSON.parse(a2[3]).accent === 'azulejo' && mark, a2);
-  await p.click('.utabs [data-tab="app"]'); await W(150); await R('ui.level=1;ui.op={"n:1.2":true,"ap:look":true};renderEditor()');
+  await p.click('.utabs [data-tab="app"]'); await W(150); await R('ui.level=1;ui.op={"n:1.1":true,"ap:prof":true,"ap:defaults":true};renderEditor()');
   await p.click('[data-set="@D.app.theme.mode"][data-v="dark"]'); await W(250);
   const a3 = await ph();
   ok('...slot by slot: App\'s Default mode Dark (a real click) reaches the phone (the wall set no mode), while the wall\'s accent still wins', a3[1] === 'dark' && a3[0] === 'azulejo', a3);

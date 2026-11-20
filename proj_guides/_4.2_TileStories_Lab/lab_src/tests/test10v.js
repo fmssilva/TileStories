@@ -25,7 +25,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) {
     await R('compOptCls=function(){return""};D.theme.shared.lengths.filter(function(t){return t.name==="--ts-switch-width"})[0].value="51px";applyTokens();' +
-      'var st=document.createElement("style");st.textContent=".ts-look-playful{--kb-chip-up:none;--kb-chip-on-up:none;--kb-btn-up:none;--kb-btn2-up:none}";document.head.appendChild(st);""');
+      'var st=document.createElement("style");st.textContent=".ts-style-playful{--kb-chip-up:none;--kb-chip-on-up:none;--kb-btn-up:none;--kb-btn2-up:none}";document.head.appendChild(st);""');
     console.log('MUTATION: the option classes dropped, the switch 51 px wide, Playful\'s frames not laid');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.rowDemo=true;' +

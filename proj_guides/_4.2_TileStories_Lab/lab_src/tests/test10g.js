@@ -120,7 +120,7 @@ const CALL10 = 'developer 2026-11-17, call 10';
 const W_DARK = { premium: { '--ts-sheet-open': '#1C1A17', '--ts-surface': '#26231F', '--ts-surface-2': '#302D28', '--ts-hair': '#3C3A37' },
   playful: { '--ts-surface': '#263070', '--ts-surface-2': '#263070', '--ts-bar': '#263070', '--ts-sheet-open': '#182050', '--ts-panel': '#182050',
     '--ts-app-glass': '#182050@0.97', '--ts-app-glass-edge': '#060A22', '--ts-outline': '#060A22', '--ts-action-button': '#263070', '--ts-tag': '#263070', '--ts-wall-label': '#10173A@0.94' } };
-const devSets = { premium: D.theme.modes.find(m => m.key === 'dark').tokens.colours, playful: cx.themeOption('look', 'playful').modes.find(m => m.key === 'dark').tokens.colours };
+const devSets = { premium: D.theme.modes.find(m => m.key === 'dark').tokens.colours, playful: cx.themeOption('style', 'playful').modes.find(m => m.key === 'dark').tokens.colours };
 ['premium', 'playful'].forEach(look => {
   const list = devSets[look], flagged = list.filter(t => t.proposed === 'developer 2026-11-17, call 10'), want = W_DARK[look];
   const off = Object.keys(want).filter(n => { const t = list.find(x => x.name === n); return !t || t.value !== want[n] || t.proposed !== CALL10 }).map(n => n + ' ' + JSON.stringify(list.find(x => x.name === n)));
@@ -155,25 +155,25 @@ ok('[card] --ts-touch-target moves up into the theme with CardTokens\' value (ca
 const all = []; const walkAll = set => cx.THEME_KINDS.forEach(k => (set && set[k] || []).forEach(t => all.push(t.name)));
 walkAll(D.theme.shared); walkAll(D.theme.card); D.theme.modes.forEach(m => walkAll(m.tokens)); D.theme.knobs.forEach(o => { walkAll(o.shared); o.modes.forEach(m => walkAll(m.tokens)) });
 ok('[call15] B1 / B6: no --ts-space-7 and no --ts-radius-pill anywhere in the table', !all.includes('--ts-space-7') && !all.includes('--ts-radius-pill'));
-const playful = cx.themeOption('look', 'playful'), pIcon = playful.shared.lengths.find(t => t.name === '--ts-icon-stroke');
-ok('[call15] B8: the icon line is a length, 2px (Unity\'s), Playful lays 3px over it; no number token of that name', cx.themeResolve('light', { look: 'premium' })['--ts-icon-stroke'] === '2px' &&
-  cx.themeResolve('dark', { look: 'playful' })['--ts-icon-stroke'] === '3px' && !!pIcon && pIcon.proposed === CALL15 && !(D.theme.shared.numbers || []).some(t => t.name === '--ts-icon-stroke'));
-const darkPrem = cx.themeResolve('dark', { look: 'premium' }), darkPlay = cx.themeResolve('dark', { look: 'playful' });
+const playful = cx.themeOption('style', 'playful'), pIcon = playful.shared.lengths.find(t => t.name === '--ts-icon-stroke');
+ok('[call15] B8: the icon line is a length, 2px (Unity\'s), Playful lays 3px over it; no number token of that name', cx.themeResolve('light', { style: 'premium' })['--ts-icon-stroke'] === '2px' &&
+  cx.themeResolve('dark', { style: 'playful' })['--ts-icon-stroke'] === '3px' && !!pIcon && pIcon.proposed === CALL15 && !(D.theme.shared.numbers || []).some(t => t.name === '--ts-icon-stroke'));
+const darkPrem = cx.themeResolve('dark', { style: 'premium' }), darkPlay = cx.themeResolve('dark', { style: 'playful' });
 ok('[call15] B16: the tonal button in dark is one step over the grouped box (#3A3631 on #302D28), flagged with the call', darkPrem['--ts-tonal'] === '#3A3631' && darkPrem['--ts-surface-2'] === '#302D28' &&
   D.theme.modes[1].tokens.colours.find(t => t.name === '--ts-tonal').proposed === CALL15, [darkPrem['--ts-tonal'], darkPrem['--ts-surface-2']]);
 const on = (fg, wash, ground) => cx.themeContrast(cx.themeRgba(fg), cx.themeOver(cx.themeRgba(wash), cx.themeRgba(ground)));
 const hlr = [['premium sheet', darkPrem, '--ts-sheet-open'], ['premium card', darkPrem, '--ts-surface'], ['premium panel', darkPrem, '--ts-panel'], ['playful sheet', darkPlay, '--ts-sheet-open'], ['playful card', darkPlay, '--ts-surface']].map(([n, v, g]) => [n, +on(v['--ts-ink'], v['--ts-highlight'], v[g]).toFixed(2)]);
 ok('[call15] B26: the highlight in dark is 10 % (14 % or less), and the words read on it keep 7:1 on the sheet, a card and Playful\'s navy (linear light)', darkPrem['--ts-highlight'] === '#F2B544@0.1' && hlr.every(x => x[1] >= 7), hlr);
 const aur = [['violet', '--ts-aurora-light'], ['sky', '--ts-aurora-light-2']].map(([n, k]) => [n, darkPrem[k], +on(darkPrem['--ts-ink-2'], darkPrem[k], darkPrem['--ts-panel']).toFixed(2), +on(darkPlay['--ts-ink-2'], darkPlay[k], darkPlay['--ts-panel']).toFixed(2)]);
-const lightAur = cx.themeResolve('light', { look: 'premium' });
+const lightAur = cx.themeResolve('light', { style: 'premium' });
 ok('[call15] B27 / B28: Aurora\'s lights at 20 % and 9 %, the second ink 7:1 where each peaks on the dark panel (Premium and Playful); none in light',
   darkPrem['--ts-aurora-light'] === '#8B5CF6@0.2' && darkPrem['--ts-aurora-light-2'] === '#38BDF8@0.09' && aur.every(x => x[2] >= 7 && x[3] >= 7) &&
   cx.themeRgba(lightAur['--ts-aurora-light'])[3] === 0 && cx.themeRgba(lightAur['--ts-aurora-light-2'])[3] === 0, aur);
 const solidOpt = cx.themeOption('glass', 'solid'), solidColours = solidOpt.modes.reduce((a, m) => a.concat(m.tokens.colours || []), []).concat(solidOpt.shared.colours || []);
-const solidPrem = cx.themeResolve('light', { look: 'premium', glass: 'solid' }), blurPrem = cx.themeResolve('light', { look: 'premium', glass: 'blur' });
+const solidPrem = cx.themeResolve('light', { style: 'premium', glass: 'solid' }), blurPrem = cx.themeResolve('light', { style: 'premium', glass: 'blur' });
 ok('[call15] C10: Glass Solid sets the blur to 0 and lays no colour: the glass is the look\'s (Premium\'s under Solid equals under Blur; Playful\'s own navy and cream show)',
   solidColours.length === 0 && solidPrem['--ts-app-glass-blur'] === 0 && blurPrem['--ts-app-glass-blur'] === 28 && solidPrem['--ts-app-glass'] === blurPrem['--ts-app-glass'] &&
-  cx.themeResolve('dark', { look: 'playful', glass: 'solid' })['--ts-app-glass'] === '#182050@0.97' && cx.themeResolve('light', { look: 'playful', glass: 'solid' })['--ts-app-glass'] === '#FFF8EC@0.96',
+  cx.themeResolve('dark', { style: 'playful', glass: 'solid' })['--ts-app-glass'] === '#182050@0.97' && cx.themeResolve('light', { style: 'playful', glass: 'solid' })['--ts-app-glass'] === '#FFF8EC@0.96',
   { solidColours, solid: solidPrem['--ts-app-glass'], blur: blurPrem['--ts-app-glass'] });
 ok('[call15] F27 (call 17): --ts-picture-dim is none in light and black at 8 % in dark', lightAur['--ts-picture-dim'] === '#000000@0' && darkPrem['--ts-picture-dim'] === '#000000@0.08');
 const adds = cx.themeAdditions(), awaiting = adds.filter(x => x.state === 'awaiting').map(x => x.name);
@@ -186,7 +186,7 @@ const sh = n => (D.theme.shared.lengths || []).concat(D.theme.shared.numbers || 
 const DD = { '--ts-icon-button-m': '44px', '--ts-icon-button-l': '52px', '--ts-switch-width': '52px', '--ts-switch-height': '32px', '--ts-switch-thumb': '24px', '--ts-slider-thumb': '28px', '--ts-bubble-tail': '12px' };
 const dOff = Object.keys(DD).filter(n => { const t = sh(n); return !t || t.value !== DD[n] || t.proposed !== true || t.awaiting || USS.indexOf(n + ':') >= 0 });
 ok('[D2-D9] the component sizes (call 15 D2-D8) are theme tokens with the approved values, flagged proposed (not in Theme.default.uss yet); D1 is --ts-chrome-disc 36',
-  dOff.length === 0 && cx.themeResolve('light', { look: 'premium' })['--ts-chrome-disc'] === '36px' && !sh('--ts-icon-button-s'), dOff);
+  dOff.length === 0 && cx.themeResolve('light', { style: 'premium' })['--ts-chrome-disc'] === '36px' && !sh('--ts-icon-button-s'), dOff);
 const layers = (D.theme.shared.numbers || []).filter(t => /^--ts-layer-/.test(t.name));
 ok('[D2-D9] D9: the layers’ draw order is one Lab-only scale (sheet < guide < cue < toast < dialog), never in the .uss nor the additions',
   layers.length === 5 && layers.every(t => t.lab === true && USS.indexOf(t.name) < 0) && layers.map(t => t.value).join() === [10, 14, 16, 18, 20].join(), layers.map(t => t.name + ' ' + t.value));
@@ -198,7 +198,7 @@ ok('[D2-D9] D10 stays dropped (no --ts-sheet-dim); one scrim at 0.7', !all.inclu
 const defOf = (f, key) => { const m = new RegExp('key:"' + key + '"[^}]*?def:\\{premium:"(\\w+)",playful:"(\\w+)"\\},varies:"design"').exec(fs.readFileSync(path.join(LAB, 'src', 'components', f), 'utf8')); return m ? m[1] + '/' + m[2] : null };
 const pc = { chip: defOf('chips.js', 'selected'), segmented: defOf('controls.js', 'selected'), choice: defOf('talk.js', 'selected'), iconButton: defOf('buttons.js', 'surface'), type: defOf('type.js', 'eyebrow') };
 ok('[resolve] Playful\'s own component options are its cells (Premium / Playful: the chip\'s and the segmented\'s Fill, the choice\'s Fill, Solid icon buttons, sentence-case eyebrows); no look option keeps a copy',
-  pc.chip === 'tint/fill' && pc.segmented === 'thumb/fill' && pc.choice === 'ring/fill' && pc.iconButton === 'glass/solid' && pc.type === 'caps/sentence' && !cx.themeOption('look', 'playful').components && !cx.themeOption('look', 'premium').components, pc);
+  pc.chip === 'tint/fill' && pc.segmented === 'thumb/fill' && pc.choice === 'ring/fill' && pc.iconButton === 'glass/solid' && pc.type === 'caps/sentence' && !cx.themeOption('style', 'playful').components && !cx.themeOption('style', 'premium').components, pc);
 
 // ---------- [contrast] in linear light ----------
 const BODY = ['--ts-ink', '--ts-ink-2'], OTHER = ['--ts-ink-3', '--ts-accent', '--ts-accent-text', '--ts-correct', '--ts-wrong'];
@@ -223,13 +223,13 @@ ok('[contrast] the helpers: black on white 21:1, a colour on itself 1:1, 50 % bl
   Math.abs(cx.themeContrast(BLACK, WHITE) - 21) < 0.01 && Math.abs(cx.themeContrast(WHITE, WHITE) - 1) < 1e-9 && mid[0] === 188, mid);
 
 // ---------- [resolve] ----------
-D.app.theme.accent = cx.scopeFull('D.app.theme.accent', 'garden'); D.app.theme.roundness = cx.scopeFull('D.app.theme.roundness', 'sharp'); D.app.theme.look = 'premium';
+D.app.theme.accent = cx.scopeFull('D.app.theme.accent', 'garden'); D.app.theme.roundness = cx.scopeFull('D.app.theme.roundness', 'sharp'); D.app.theme.style = 'premium';
 let p = cx.themePicks();
-ok('[resolve] Premium: the wall\'s picks show (garden, sharp)', p.look === 'premium' && p.accent === 'garden' && p.roundness === 'sharp' && cx.themeResolve('light', p)['--ts-accent'] === '#174F33' && cx.themeResolve('light', p)['--ts-radius-m'] === '8px', p);
-D.app.theme.look = 'playful'; p = cx.themePicks();
+ok('[resolve] Premium: the wall\'s picks show (garden, sharp)', p.style === 'premium' && p.accent === 'garden' && p.roundness === 'sharp' && cx.themeResolve('light', p)['--ts-accent'] === '#174F33' && cx.themeResolve('light', p)['--ts-radius-m'] === '8px', p);
+D.app.theme.style = 'playful'; p = cx.themePicks();
 const pv = cx.themeResolve('dark', p);
 ok('[resolve] Playful picks its own (cobalt, round, solid) over the wall\'s; its dark accent, radii, glass, face and text sizes', p.accent === 'cobalt' && p.roundness === 'round' && p.glass === 'solid' &&
   pv['--ts-accent'] === '#FFC83D' && pv['--ts-radius-m'] === '16px' && pv['--ts-app-glass'] === '#182050@0.97' && pv['--ts-size-body'] === '17px' && pv['--ts-ink'] === '#FFF8EC' &&
-  cx.themeOption('look', 'playful').type.displayFont === 'fredoka_semibold', [p, pv['--ts-accent'], pv['--ts-radius-m'], pv['--ts-app-glass'], pv['--ts-size-body']]);
+  cx.themeOption('style', 'playful').type.displayFont === 'fredoka_semibold', [p, pv['--ts-accent'], pv['--ts-radius-m'], pv['--ts-app-glass'], pv['--ts-size-body']]);
 console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);

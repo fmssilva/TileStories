@@ -1,7 +1,7 @@
 // test10j (Playwright + the installed Edge): node tests/test10j.js -> PASS/FAIL per check. Merge round P1b.2: the one profile bar,
 // Settings and Forget on the one profile, and every text at XL (core/profile.js, editor/kit.js's profile bar, phone/settings.js,
 // core/theme.js's text steps).
-// [bar] by real clicks on the profile bar above the Editor: Look Playful, Mode Dark, Audience Expert, Time, Text XL, Motion Reduced,
+// [bar] by real clicks on the scope bar above the Editor: Look Playful, Mode Dark, Audience Expert, Time, Text XL, Motion Reduced,
 //   Language PT: each writes its P.profile field, swaps its one class on the phone through profileChanged and the tokens (the
 //   phone's title face, its sheet's colour, a paragraph's size x1.36, the reduce class), takes no Undo step; Expert shows Time
 //   locked on Deep (the other two disabled, the tag says why), and the card hides Expert's hidden block;
@@ -32,7 +32,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: the bar writes P.vis, Settings\' Family is lost, Forget keeps the profile, the hero\'s button on one line with no room');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
-    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});scopeExpandAll();applyTokens();' +
+    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});scopeExpandAll();applyTokens();' +
     'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
   const cls = () => R('[].slice.call(ph.classList).filter(function(c){return/^ts-/.test(c)}).join(" ")');
@@ -42,7 +42,7 @@ const url = labUrl('#probe');
   const titleFace = () => R('var t=[].slice.call(ph.querySelectorAll(".hero *")).filter(function(x){return[].some.call(x.childNodes,function(n){return n.nodeType===3&&/Ribeira Palace/.test(n.textContent)})})[0];t?getComputedStyle(t).fontFamily:""');
   await bar(p, 'style', 'playful');
   const cl = await cls(), face = await titleFace();
-  ok('[bar] Look › Playful (a real click): P.profile.style, the phone\'s ts-look-playful and its picks (cobalt, round), the rounded titles (Fredoka)', (await R('P.profile.style')) === 'playful' && /ts-look-playful/.test(cl) && /ts-accent-cobalt/.test(cl) && /Fredoka/.test(face), { cl, face });
+  ok('[bar] Look › Playful (a real click): P.profile.style, the phone\'s ts-style-playful and its picks (cobalt, round), the rounded titles (Fredoka)', (await R('P.profile.style')) === 'playful' && /ts-style-playful/.test(cl) && /ts-accent-cobalt/.test(cl) && /Fredoka/.test(face), { cl, face });
   await bar(p, 'mode', 'dark');
   const sheet = await R('getComputedStyle(ph).getPropertyValue("--ts-sheet-open").trim()');
   ok('[bar] Mode › Dark: ts-mode-dark, and the phone\'s sheet is Playful\'s dark navy #182050 (W\'s, call 10)', (await R('P.profile.mode')) === 'dark' && /ts-mode-dark/.test(await cls()) && /rgb\(24, 32, 80\)/.test(sheet), sheet);
@@ -82,7 +82,7 @@ const url = labUrl('#probe');
   await tap('#ed [data-forget]');
   const pf = await R('JSON.stringify(P.profile)'), pd = await R('JSON.stringify(profileDefaults())'), dAfter = await R(dOf);
   ok('[forget] Forget (a real click): every P.profile field back to a new visitor\'s, and D unchanged (D.guidance included: an audience\'s Guidance preset is read, never written)',pf === pd && dAfter === dBefore, { pf });
-  ok('[forget] ...the phone back on the defaults\' classes (Premium, light, text M)', /ts-look-premium/.test(await cls()) && /ts-mode-light/.test(await cls()) && /ts-text-m\b/.test(await cls()), await cls());
+  ok('[forget] ...the phone back on the defaults\' classes (Premium, light, text M)', /ts-style-premium/.test(await cls()) && /ts-mode-light/.test(await cls()) && /ts-text-m\b/.test(await cls()), await cls());
 
   // ---------- [xl] measured ----------
   const measure = `(function(root){var vis=function(e){var s=getComputedStyle(e);return s.display!=="none"&&s.visibility!=="hidden"&&+s.opacity>0.05},clip=[],texts=[];

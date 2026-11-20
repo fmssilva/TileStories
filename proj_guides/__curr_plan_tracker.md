@@ -1,37 +1,28 @@
-# Plan tracker: Lab round P3.5b1 · the scope core (one resolver, one write, cells per option, no visible change)
+# Plan tracker: Lab round P3.5b2a · the scope bar (five dimensions and their names, one profile, view only off the defaults)
 
-Brief: `__AI_worker.md` "And now" (+ the coordinator's call-34 change: no "what shows" cells; Shown / hidden / Keep-Skip stay for b6).
-Lab: `_4.2_TileStories_Lab/lab_src`. No git writes. Close on: self-test bad=0, `run_tests.js --core`, test11k, test11l, the 19 bar
-tests and every other edited non-core test alone. Power before every timed run (2 = mains). Before copy: `git archive HEAD` in
-scratchpad `p35b1/before` on 8643 (stop it at the end). Build before: every check 0.
+Brief: `__AI_worker.md` "And now". Lab: `_4.2_TileStories_Lab/lab_src`. No git writes. Scratch: scratchpad `p35b2a/`.
+Close on: self-test bad=0 (walk on the defaults), `run_tests.js --core`, test11m, the 19 bar tests, every other edited non-core test alone.
 
-## Decisions (autonomous)
-- **Cells in place:** a declared field's value in D IS its cell table (`{"style:premium|mode:light": "heritage", ...}`), keyed by the
-  field's dimensions in the fixed order style, mode, lang, audience, length. A declared field holding a plain value is an error (pv throws).
-- **One read, one write for every path:** `pv(path)` = the cell for the phone's options (or "" when empty); an undeclared path reads
-  `getPath`. `scopeSet(path, v, {fill, at})` = the cell (fill: copy into empty cells only; default For everyone); undeclared = `setPath`.
-- **Options are data in their one owner:** style = the theme's look options, mode = the theme's modes, lang = the wall's languages,
-  audience = `D.app.audiences`' keys, length = `D.app.times`' keys.
-- **Kinds (call 33 g, call 34):** design = Style · Mode; words = Language · Audience. No "what shows" kind. Row declarations:
-  the card's named looks (secCfg start/divSec/divider/motion, sections.*.start, cardCfg.topBand) = Style · Audience (call 33 g's
-  D4 row); the mascot's character (azuStyle, azuModel) = Audience alone (1.1's column is one value per audience, whatever the style).
-- **Declared this round:** D.app.theme / D.wall.theme's 9 knobs (design; the wall field absent = the app's, D23), the 5 component
-  options with `varies` (design; Playful's component picks move into the Playful cells, compLookPick goes), the card's named looks,
-  the character (D.app.audiences.<a>.character moves into the cells; azCharApply goes).
-- **Stays this round (b3):** Playful's own KNOB picks and the audiences' named picks (roundness, density...) stay in R1's
-  chain `style pick > audience pick > cell`: moving the Style picks into the cells would let Expert's Sharp beat Playful's Round.
-- **Expansion:** `scopeExpandAll()` at boot's start and after a config load: every declared field's plain value into all its cells,
-  then the per-profile values into their own cells.
+## Model (decided)
+- One store `P.profile`. Its dimension values: style premium|playful|auto (the audience's own), mode light|dark|phone (the phone's
+  appearance), lang a code|phone (the phone's language)|"" (no pick), audience, length quick|classic|deep|"" (the audience's own).
+- `profileDefaults()` = the five visitor defaults, plain values: style = auto (the audience's own, else the wall's style `D.app.theme.style`), mode =
+  the wall's Default mode (follow -> "phone"), lang = Opens in (phone -> "phone", fallback -> the fallback's code), audience =
+  `D.app.defaultAudience`, length = `D.app.defaultLength`. A pick of an audience resets length to "" (as today).
+- Off a default = a dimension's resolved option differs from the defaults' resolved option (`profileOffDefaults()`).
+- The bar: `scopeBar` (kit.js), tabs Style · Mode · Language · Audience · Visit length (options only, default marked, the follow tag),
+  apart "Preview only": Text size, Reduce motion; the row "A pick in the phone's Settings" (`ui.scopeSettings` move|preview; preview
+  holds the bar: `ui.scopeHold`); the view-only line with "Back to the defaults".
+- View only (shell.js): while `barOff()` is not empty: a capture listener restores D after any Editor change and blocks typing.
 
 ## Steps
-- [x] 1. `core/scope.js` (dims, kinds, declarations, scopeKey, pv, scopeSet, scopeCells, scopeExpandAll) + `tests/test11k.js` (Node, MUTATE)
-- [x] 2. Readers through pv: profile.js (ctx split), theme.js (wallThemeAt), registry.js (compOpt), card controls/sections/blocks/chrome, selftest modelSig, mascot readers
-- [x] 3. Writes through scopeSet: card-tab.js @path rows, app-tab.js:71 wall theme, selftest curOf, kit pseg/psel/pslider read pv
-- [x] 4. Expansion + moves (components' Playful picks, character), tests that write declared fields directly -> scopeSet
-- [x] 5. Renames: P.profile.style / length, r.style / length / lengthLocked, lengthNow / lengthDef, word keys style_* / length_*, D.app.audiences.<a>.style / length, D.guide.panel captions
-- [x] 6. `tests/bar.js` + the 19 bar tests on it
-- [x] 7. azCharApply gone; the character read through pv
-- [x] 8. `tests/test11l.js` (baseline from HEAD on 8643, every combination; one cell changes one combination; MUTATE)
-- [x] 9. Pixel diff vs HEAD (390x844, Premium/Playful x light/dark, the listed screens)
-- [x] 10. Self-test bad=0, CORE, reruns
-- [x] 11. Docs: PROTOTYPE_STRUCTURE, STATE_MAP, THEME_MAP, README, merge plan item 33, this tracker
+1. [x] look -> style rename (knob, `.ts-look-*`, D.app/wall.theme.look, readers, tests, labpage.py).
+2. [x] core/profile.js: defaults, mode "phone", setProfile src, profileOff; language.js "phone" pick.
+3. [x] kit.js scopeBar + kit.css; bar.js mapping.
+4. [x] 1.1 "The visitor's defaults" five rows (Style, Mode moved from 1.2; Language from 8 Opens in; Audience, Visit length new); ref rows.
+5. [x] shell.js view only.
+6. [x] Words: Settings order and words, Phone, Settings title, Reduce motion, Who's exploring?, Captions bar; strings.py retirements.
+7. [x] Build 0; captures (bar, Settings matrix, dock picker, onboarding); pixel diff vs HEAD on 8643.
+8. [x] Tests: test11m (+MUTATE), test10j/10k[mark]/10h[mode]/10s rewrites, the 19 bar tests, [names].
+9. [ ] Self-test bad=0; CORE; reruns.
+10. [x] Docs: EDITOR_INDEX v2.3.9, THEME_MAP §3-4, LANG_MOTION_MAP, STATE_MAP, PROTOTYPE_STRUCTURE, README, merge plan item 33, tracker.

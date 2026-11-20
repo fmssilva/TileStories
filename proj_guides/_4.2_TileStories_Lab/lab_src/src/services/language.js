@@ -27,16 +27,16 @@ function langLocales(code){var r=LANGPICK.filter(function(x){return x[0]===code}
 function langLocaleOf(l){return l&&(l.locale||langLocales(l.code)[0])||""}
 
 /* ----- the resolver: which language the phone shows. Pure: every input is an argument (tests/test10o runs it in Node).
-   pick = P.profile.lang, langs = D.wall.langs, env = {phone: "pt-BR"} (the phone's language, a BCP-47 tag)
+   pick = P.profile.lang ("phone": the visitor follows the phone's language, whatever Opens in says; "": no pick), langs = D.wall.langs, env = {phone: "pt-BR"} (the phone's language, a BCP-47 tag)
    returns {lang, locale, fallback, why}: why "picked" | "phone" | "phone, another region" | "fallback" ----- */
 function langResolve(pick,langs,env){langs=langs||{};var list=(langs.list||[]).filter(function(l){return l&&l.code}),
     find=function(c){return list.filter(function(l){return l.code===c})[0]||null},fb=find(langs.fallback)||list[0]||null,
     out=function(l,why){return{lang:l?l.code:"",locale:langLocaleOf(l),fallback:fb?fb.code:"",why:l?why:"no language"}};
   /* 1. the visitor's pick, when the wall offers it */
-  if(pick&&find(pick))return out(find(pick),"picked");
+  var follow=pick==="phone";if(pick&&!follow&&find(pick))return out(find(pick),"picked");
   /* 2. the phone's language: the wall's exact locale or code; with near "use", the same language in another region */
   var ph=String(env&&env.phone||"").replace("_","-").toLowerCase();
-  if(langs.opensIn!=="fallback"&&ph){
+  if((follow||langs.opensIn!=="fallback")&&ph){
     var ex=list.filter(function(l){return l.code.toLowerCase()===ph||langLocaleOf(l).toLowerCase()===ph})[0];if(ex)return out(ex,"phone");
     var base=ph.split("-")[0],nr=langs.near!=="fallback"&&list.filter(function(l){return l.code.toLowerCase().split("-")[0]===base||langLocaleOf(l).toLowerCase().split("-")[0]===base})[0];
     if(nr)return out(nr,"phone, another region")}

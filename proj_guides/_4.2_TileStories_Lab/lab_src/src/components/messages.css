@@ -18,8 +18,8 @@
 /* the toast's place on its screen (F17), on its own layer */
 .ts-message__place{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:var(--ts-space-4);z-index:var(--ts-layer-toast);display:flex;justify-content:center}
 .ts-message__place--top{bottom:auto;top:var(--ts-space-4)}
-.ts-look-playful .ts-message{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
-.ts-look-playful .ts-message--cue-ink.ts-message--cue{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-playful .ts-message{border-style:solid;border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-panel-b-up)}
+.ts-style-playful .ts-message--cue-ink.ts-message--cue{border-image:none;border-color:var(--ts-outline);border-radius:var(--ts-pill-radius);background:var(--ts-ink);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
 /* ----- Badge and tag ----- */
 .ts-badge{box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-chip-radius);
@@ -37,7 +37,7 @@
 .ts-badge--tag{border:0;border-radius:var(--ts-radius-s);font-weight:600;background:var(--ts-tag);color:var(--ts-ink)}
 .ts-badge--tag-glass.ts-badge--tag,.ts-badge--tag.ts-badge--glass{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim)}
 .ts-badge__pic{min-height:var(--ts-thumb-size);align-items:flex-start;justify-content:space-between}
-.ts-look-playful .ts-badge--accent,.ts-look-playful .ts-badge--soft,.ts-look-playful .ts-badge--correct{box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-playful .ts-badge--accent,.ts-style-playful .ts-badge--soft,.ts-style-playful .ts-badge--correct{box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
 
 /* ----- Progress ----- */
 .ts-progress{display:flex;align-items:center;gap:var(--ts-space-3);width:100%;color:var(--ts-ink)}

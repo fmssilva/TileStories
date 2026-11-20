@@ -13,7 +13,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   ThemeKnobOptions; the wall picks one of each and its Default Mode in the Editor's **App** tab (`D.wall.theme`). New tokens, knobs and
   options are flagged PROPOSED (the additions for the ThemeAsset); a deviation the developer approved keeps Unity's name and is flagged
   with its call (merge plan §5 call 10: the dark mode is W's App dark, Premium's warm layered near-black, Playful's azulejo navy). One mode
-  for the whole app: the visitor's pick (Settings, the profile bar) › the wall's Default Mode › the theme's.
+  for the whole app: the visitor's pick (Settings, the scope bar; Phone = the phone's own) › the wall's Default Mode › the theme's.
 - **The components** (`src/components/`, `COMPONENT_MAP.md`; Unity: `Runtime/UI/Components/`): the UI parts every screen, the card and
   the guide share, W's App design on the tokens: button, icon button, chip and chip row, segmented, switch, slider, list and row, tile,
   panel, sheet and grabber, top bar, dialog, toast and banner, badge and tag, progress, bubble and chat message, choice, type roles,
@@ -22,7 +22,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   page (Lab only), every component in its states. Playful draws them on W's 9-slice frames (`assets/playful/`). The sizes the gates
   approved (call 15 D2-D9) and four still to approve: `design_review/p32_approvals.html`.
 - **The language** (`src/services/language.js`, `LANG_MOTION_MAP.md` §3.1): the visitor's pick is `P.profile.lang` (Settings ›
-  Language, the profile bar's Language with Auto, Hello's chip; Forget clears it); `langNow()` resolves it: the pick the wall offers, else
+  Language, the scope bar's Language with Auto, Hello's chip; Forget clears it); `langNow()` resolves it: the pick the wall offers, else
   (Languages & Terms › Opens in = The phone's language) the phone's language by its locale or code, then the same language in another
   region (Same language, another region = Use it), else the fallback. The preview bar's Phone button stands in for the phone (This
   computer's, en-GB, pt-PT, pt-BR, fr-FR). Each wall language has its locale (the voices, speech recognition, the AI, numbers: 1,5× in
@@ -46,10 +46,12 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   `ts-motion-follow` / `-calm` / `-reduced`. Every module names its motion kind and asks `motionOf(kind)` (play, fade, cut, still, off).
   Under Reduced a transition **fades** 0.2 s by default; **Under Reduce Motion: Cuts** makes it instant, and the theme's duration tokens
   follow. The preview bar's **Phone motion** (This computer's / moving / Reduce Motion) stands in for the phone's setting.
-- **The profile bar** (above the Editor's tabs, W's design; `editor/kit.js`): Look · Mode · Audience · Time · Text · Motion · Language.
-  Each pick is the visitor's (the same `P.profile` field Settings and Who's exploring write), previews on the phone at once and takes no
-  Undo step; it also scopes App › Free colours to the look and mode they save into. The device, camera, wall and focus switches stay on
-  the preview bar over the phone.
+- **The scope bar** (above the Editor's tabs; `editor/kit.js`'s `scopeBar`, merge P3.5b2a): five tabs, Style · Mode · Language ·
+  Audience · Visit length, each listing only its options with the visitor's default marked (a dot; App › 1.1 › The visitor's
+  defaults); apart, preview only, Text size and Reduce motion; the row "A pick in the phone's Settings" (Moves the bar / Only previews).
+  It is the one profile with the phone's Settings (`P.profile`): each pick previews on the phone at once and takes no Undo step; a
+  follow pick shows the option it resolves to ("Light · Phone", "Playful · Family's"). Off a default the Editor is view only, and one
+  line under the bar names why, with Back to the defaults. The device, camera, wall and focus switches stay on the preview bar.
 - **The Editor kit** (`src/editor/kit.js`, `THEME_MAP.md` §4): every Editor widget is built there (rows, segments, On / Off, selects,
   swatch rows, sliders with their number, fields, foldouts with a lazy body, badges, notes, the look-over-Premium mark: bold, a blue
   bar, ↺); no checkbox; `check_structure.js` counts a widget built anywhere else (0). **Colour is blended in sRGB by the Lab (CSS cannot do otherwise) and in linear light
@@ -176,9 +178,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       picks by real clicks, with Undo: every screen draws with them.
     - `test10t` (1 s, Node) and `test10u` (about 60 s): the guide on the theme (`guide/*.css`, `guidance/present.css`, `world/*.css`,
       `agent/agent.css`): no palette of its own, no literal outside its `LAB ONLY` regions, every colour it paints a resolved token in Premium and
-      Playful x light and dark (real clicks on the profile bar), Glass Solid leaving the colour to the look: the guide runs over every screen.
+      Playful x light and dark (real clicks on the scope bar), Glass Solid leaving the colour to the look: the guide runs over every screen.
     - `test10i` (1 s, Node), `test10j` (about 20 s) and `test10k` (about 30 s): the profile and the kit (`core/profile`, `editor/kit`,
-      `phone/settings`): the resolution (Expert forces Deep, auto look, the age band, the order), the profile bar and Settings by real
+      `phone/settings`): the resolution (Expert forces Deep, auto look, the age band, the order), the scope bar and Settings by real
       clicks on one `P.profile`, Forget, every text at XL measured (nothing clipped or overlapping on the card and the dock), each kit
       widget writing its path with its demo and one Undo step: every screen and every Editor row stands on them.
     - `test10l` (1 s, Node), `test10m` (about 45 s) and `test10n` (about 15 s): the voice service and its coverage (`services/voice`,
@@ -221,6 +223,11 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   - **Core and full run alongside the next round** (the developer, 2026-11-13): a round green on its feature tests is merged;
     the core or full run starts on a `git worktree` of `master` outside this folder, while the next round is built here. A red
     it finds becomes an item of the round then running, never a reason to hold it. Both check the CPU before each file.
+  - **A round that changes shared code still closes on its feature tests** (the developer, 2026-11-20, after P3.4b3, P3.5b1 and
+    P3.5b2a closed on CORE and ran about 3-4 h each): its own files and their mutation, plus at most 1-2 named files that test
+    the shared function it changed. "It touches `core/`, so it closes on CORE" is not a rule. The core run is pulled forward
+    instead, on the worktree alongside the next round. Test files a rename breaks wait for that run, never "every edited test
+    file rerun alone". The Architect reruns the round's own file once and does not repeat the builder's runs.
 - **The tests, by feature:**
   - *The sheet and the card's chrome* (`phone/sheet`, `phone/grabber`, `phone/redraw`, `card/chrome-pinned`, `card/locate`):
     `tests/test8f.js` checks the sheet's gestures, the pinned close and settings, the demo card's X, and that a change moves no
@@ -565,7 +572,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     by real taps: [every] Settings › The guide › Sonia · Raquel changes every speaker (a step, a tip, a beat, an answer, the tour's end,
     Back to the game; `voiceNow()`), D untouched, and the phone's voice moves them all to the device, the answer included; [forget] Forget
     clears `P.guide` and Ryan · Duarte speaks again; [keep] Pause / Play, 10 s back, the speed chip and Back to the game keep the recorded
-    source, the clip at its word; [published] no live voice in the published Lab, labelled; [audience] the profile bar's and Settings'
+    source, the clip at its word; [published] no live voice in the published Lab, labelled; [audience] the scope bar's and Settings'
     Family leave D unchanged, D.guidance included (its preset read by `gdInForce`). `MUTATE=1`: every group turns red. `tests/test10n.js`:
     [offer] every voice offered covers 100 %, one line short leaves the offer and Settings, ElevenLabs and Edge developer-only; [edit] a step's
     After the gesture typed (real keys) shows in Coverage with its owner; [composed] the live lines with how and owner, the bounded counts
@@ -592,7 +599,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   - *The card's chrome, merge P3.3a* (`components/card`, `components/surfaces`, `card/chrome`, `card/chrome-pinned`, `card/peek`,
     `card/sections`, `card/controls`, `card/contents`, `card/locate`, `card/pages`, `phone/sheet`, `editor/texts`, `editor/focus`):
     `tests/test10z.js` (about 95 s): [chrome] the 17 chrome parts each drawn by its registry component in Premium and Playful x light and
-    dark (real clicks on the profile bar), every colour, font size, corner and padding they paint a resolved token, the bar with no inline
+    dark (real clicks on the scope bar), every colour, font size, corner and padding they paint a resolved token, the bar with no inline
     style and no old class left; [rows] each part's foldout on its index node (4.1, 4.2, 4.6), opened by a real click, rings its part on
     the phone, 1.2's reference rows, the built TODO lines gone; [targets] the back button, the page chips, close and settings 48 pt each (a
     real click near the back's edge goes back); [clear] at Half and Full, 7 scrolls each, nothing floating over the words above the bar
@@ -621,7 +628,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     `MUTATE=1`: [states], [cues], [terms], [panels], [assets] turn red.
     `tests/test11c.js` (about 2.5 min, in the core set) and `tests/test11d.js` (about 3 min): [reach-card] the reach test's card half
     (COMPONENT_MAP §4; one module, `tests/reachcard.js`, in two files to stay near 3 min each): every card part of §4's table read with the
-    profile bar's real clicks, each value equal to its resolved token: 11c in Premium and Playful x light and dark, with the fixed values
+    scope bar's real clicks, each value equal to its resolved token: 11c in Premium and Playful x light and dark, with the fixed values
     the same in light and dark, a static scan of the listed parts' rules for literals, and §4's table and the parts one list; 11d at Text S
     and L, as Family and Expert and under Reduced (a part §4 marks "--" for an option skipped there), the loops still under Reduced, each
     value following its token when the token changes. `MUTATE=1` turns [reach-card] red in both.
@@ -678,8 +685,18 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     `RECORD=1` with `LAB_PORT` on a copy of that commit writes it); [one] one cell written with Only this option (the divider for Playful
     · Family, the accent for Premium · dark, the mascot for Premium · Expert) changes exactly its own combinations, and put back all 56
     match again. `MUTATE=1` (a section's start read as the raw field, its move to `pv` skipped) turns [same] red.
-    `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's profile bar (`#pbar`) by real clicks: `bar(p, k, v)`,
-    `barSel`, `barGroup` (a group's options, pressed and disabled, and its lock), `barPressed`, `barNote`. The 19 files that click the bar
+    `tests/test11m.js` (about 60 s): merge P3.5b2a, the scope bar and the one profile, hand test 9 and call 21 by real clicks and taps:
+    [bar] the five tabs list only their options, one default each, no All, Text size and Reduce motion apart; [follow] the phone follows
+    each tab; [settings] a Settings pick moves the bar, and on Only previews it holds (Back to the bar); [phone] a follow pick shows as
+    followed ("· Phone", "· Family's"); [view] off a default a click on a row changes nothing (no Undo step), typing is refused, a
+    foldout opens, Undo works, the line names the dimension, Back to the defaults then lets the same click land, a 1.1 default moves
+    the bar; [words] Settings' groups in W's order in EN and PT, the bar's option words from the word table, no Appearance / Time /
+    System / Follow the phone, the guide's Captions bar; [names] no `"look|`, `"Appearance"`, `appearance_`, `time_` or `profileBar`
+    in src/, the knob `style`, the framework's two renamed keys retired. `MUTATE=1` (a Settings pick always held; edits land off a
+    default) turns [settings] and [view] red.
+    `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`,
+    `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its lock and follow tags), `barPressed`, `barDefaults`,
+    `barLine` (the view-only line), `barBack` (Back to the defaults). The 19 files that click the bar
     (reachcard, test8f, 8l, 8z, 10h, 10j, 10k, 10m, 10s, 10u, 10v, 10w, 10z, 11a, 11b, 11e, 11f, 11i, 11j) go through it, so a change of
     the bar changes this file.
     `tests/test11g.js` (about 20 s): call 27, where the mascot waits while the words scroll, on a 390 x 712 phone: [azu-place] A, a real tap on Next: while the card scrolls the mascot's place and laid-out box hold, it moves at most once after landing and rests over no told word; the row's default and a real click on it; B, with no free room beside the told words, it parks in the foot band standing behind the ✦ (its column over the ✦'s), no layer drawn over it, over no word seen. MUTATE=1 (the per-frame placement back) turns A red.
@@ -692,7 +709,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     12, rows 56 / 72, the grabber 36 x 5, the dot 8, the bar 6, the dialog over the sheet; [theme] the look's picks and Playful's frames
     served. `MUTATE=1` drops the option classes, widens the switch to 51 px and unlays Playful's frames: [editor], [sizes] and [theme] turn
     red. `tests/test10w.js`, the reach test's first half: [list] every component in the test and every component class registered;
-    [reach] every colour, font size, corner and padding a resolved token in the four profiles (real clicks on the profile bar); [follows]
+    [reach] every colour, font size, corner and padding a resolved token in the four profiles (real clicks on the scope bar); [follows]
     each component changes with the mode and the look; [text] Text L x 1.2 on every text; [static] no literal in `components/*.css`.
     `MUTATE=1` (a literal chip ground and button radius, the tile off the kit page) turns [list], [reach], [follows] and [static] red.
     `tests/test10g.js` [D2-D9] and [card] pin call 15's sizes, the Lab-only layers, the four awaiting sizes and decision 1's winners.
@@ -707,14 +724,14 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     tokens at 0.2 s; the page opening, a tour step with the dock and the mascot hold only finite opacity animations of at most 0.2 s; the
     sheet's stop jumps), each one Undo step and Undo back; [cuts] Under Reduce Motion › Cuts: its ▸ opens the Story's page under Reduced
     with no animation, the tokens at 0 s, Undo; [phone] the preview bar's Phone motion with the visitor's pick The phone's ("the phone",
-    the profile bar says it, no Undo step); [bar] the profile bar's Motion › Reduced ("the visitor"), › Phone: moving again.
+    the scope bar says it, no Undo step); [bar] the scope bar's Motion › Reduced ("the visitor"), › Phone: moving again.
     `MUTATE=1`: [levels], [phone], [cuts] turn red.
   - *The guide's palettes onto the theme, merge P3.1* (`guide/*.css`, `guidance/present.css`, `world/camera-ask.css`, `world/guide-button.css`,
     `agent/agent.css`, `guide/dock.js`, `guide/panel-look.js`): `tests/test10t.js` (Node, no browser) scans the guide's 27 files: [palettes]
     no palette of its own declared or read (the dock's `--ink`…, `--bt-*`, `--tl*`, `--sk*`, `--hl*`); [literals] no colour literal outside
     their `LAB ONLY` regions (read from the region-stripped text: the regions are the one list) and the guide's share of the ratchet 0; [roles] every `--ts-*` read exists in the table, every other `var()` a named non-colour slot;
     [darks] no visitor file keeps B's old dark grounds (I12); [glass] every blur the app glass's, tagged for Unity's camera-blur shader.
-    `MUTATE=1` turns each red. `tests/test10u.js` (the guide's reach, real clicks on the profile bar): [reach] every colour the dock (four
+    `MUTATE=1` turns each red. `tests/test10u.js` (the guide's reach, real clicks on the scope bar): [reach] every colour the dock (four
     Looks, Mini and Open), the teleprompter, the ✦'s menu and the tour's end paint, in Premium and Playful x light and dark, is a resolved
     theme value; [follows] each part changes with the mode and with the look; [glass] call 15 C10: Playful's own glass shows under Glass
     Solid (cream / navy, no blur), and Premium's Glass › Solid (a real click, one Undo step) keeps Premium's colour with the blur at 0.

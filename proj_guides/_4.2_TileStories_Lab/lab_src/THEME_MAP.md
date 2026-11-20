@@ -1,7 +1,7 @@
 # The Theme Map: the Lab's look on Unity's tokens
 
 **Now** (the last column of the tables): what the Lab has today. P1b built the table, its test, the looks and knobs, the one
-mode, the card's table on `var(--ts-…)`, the profile model (`core/profile.js`), the one profile bar and the Editor kit (`editor/kit.js`); P3.1
+mode, the card's table on `var(--ts-…)`, the profile model (`core/profile.js`), the one scope bar and the Editor kit (`editor/kit.js`); P3.1
 the guide's palettes on the roles and the theme gate's approved items (merge plan §5 calls 15 and 17; App › Design system › Additions for
 the ThemeAsset lists them); P3.2 the component registry on the table (`src/components/`: call 15's D2-D9 sizes built, the card-level
 metrics the parts read in `D.theme.card` pinned to `CardTokens.uss`, COMPONENT_MAP decision 1 settled, Playful's component picks and its
@@ -484,23 +484,35 @@ Not a dark mode of the app: the Editor's skin (`--u-*`, always dark like Unity's
 One model for B's audiences (`audiences/audiences.js`: `P.vis.aud`, `P.vis.len`, `D.wall.aud`) and W's profiles (`js/34_profiles.js`:
 `D.profile`, `D.visitors`, `D.time`, `D.looks`): **three audiences** (W's `children` = Family, `adults` = Explorer, plus B's Expert),
 **three times** (B's Short / Standard / Deep = W's Quick / Classic / Deep), the look, the mode, text size and reduce motion. The
-visitor's choices are `P` (W kept them in `D.profile`: they move); the author's definitions are `D`. "The bar" is the one profile
-bar of the Lab (§4): Look · Mode · Audience · Time · Text · Motion · Language.
+visitor's choices are `P` (W kept them in `D.profile`: they move); the author's definitions are `D`. "The bar" is the Editor's scope
+bar (§4, merge P3.5b2a): the five dimensions Style · Mode · Language · Audience · Visit length, each listing only its options with the
+visitor's default marked, and apart, preview only, Text size and Reduce motion. The bar and the phone's Settings are **one profile**,
+`P.profile` (call 32 D1); a pick in Settings moves the bar (0 · Editor tools › "A pick in the phone's Settings": Moves the bar, the
+default / Only previews).
 
 **Style and Mode, call 33's names in the code (P3.5b1):** the visitor's style is `P.profile.style` (auto / premium / playful; its
 options are the theme's look options, `scopeOptions("style")`), the visit length `P.profile.length`, the mode `P.profile.mode`;
 `profileOptions` resolves them (`r.style`, `r.length`, `r.lengthLocked`, `r.mode`) and `core/scope.js` keys the cells by them
-(`style:premium|mode:light`). The theme's knob that picks a style is still named `look` (`themeOption("look", ...)`, the classes
-`.ts-look-<style>`: a CSS-wide rename, left for the round that renames what the visitor reads). "Theme" names only the token asset that
-holds the styles and modes; "Look" only a part's named look.
+(`style:premium|mode:light`). The theme's knob that picks a style is `style` too (`themeOption("style", ...)`, the classes
+`.ts-style-<style>`, the app's pick `D.app.theme.style`). "Theme" names only the token asset that holds the styles and modes; "Look"
+only a part's named look.
+
+**The visitor's defaults (call 33 e, P3.5b2a):** `profileDefaults()` is the start, each dimension's default option as a plain value
+(nothing special stored, no base): the style and the mode the wall's theme picks (`D.app.theme.style` / `.mode`, a wall's own in 3.1;
+the mode's `follow` is the pick `phone`), the language Opens in (`phone`, or the fallback's code), `D.app.defaultAudience`,
+`D.app.defaultLength`; their rows are App › 1.1 › The visitor's defaults, and the bar marks them. A follow pick (`style` auto: the
+audience's own; `length` "": the audience's own; `mode` / `lang` `phone`: the phone's own) resolves to an option. The style starts on
+`auto` (the audience's own, else the default style), and a pick of an audience puts the visit length back on its own (today's phone per
+audience, until P3.5b3). `profileOffDefaults()` lists the
+dimensions whose resolved option is not the default's: the Editor is view only while one is.
 
 | Field | Values | Default | Root | Unity home | Set in the Lab by | Now |
 |---|---|---|---|---|---|---|
 | Audience | `family` (shown "7-11"), `explorer` ("12+"), `expert` ("12+, Expert") | `explorer` | `P.profile.audience` (was B `P.vis.aud`, W `D.profile.visitors`) | the visitor's profile on the phone: PlayerPrefs (guess) | the bar's Audience; Settings; Who's exploring | done: `P.profile.audience` (the bar, Settings, Who's exploring) |
 | Age band | 7-11 / 12+ | from the audience | derived, not stored | -- | -- | done: derived (`profileResolve`) |
-| Visit length (the dimension `length`; its label still Time until P3.5b2a) | `quick`, `classic`, `deep` (B's Short / Standard / Deep renamed everywhere: the guide's steps Not on Quick, the guidance's per-tour caps); **Expert forces `deep`** (`_4.2_Lab_Merge_Plan.md` §5.1): the control shows Deep, locked, "Expert" | the audience's own time (Family `quick`, Explorer `classic`, Expert `deep`; from B's `looks.<a>.len`) | `P.profile.length` (was B `P.vis.len`, W `D.profile.time`); empty = the audience's | PlayerPrefs (guess) | the bar's Time; Settings | done: `P.profile.length`, Expert locked on Deep with its reason (the bar, Settings) |
-| Style (the dimension `style`; its label still Look until P3.5b2a) | `auto`, `premium`, `playful` (auto = the audience's look) | `auto` (Family → Playful; Explorer, Expert → Premium) | `P.profile.style` | PlayerPrefs (guess); the look itself is a ThemeAsset knob option | the bar's Look; Settings; onboarding's Pick a look | done: `P.profile.style` (the bar, Settings); onboarding's Pick a look: P4 |
-| Mode | `phone`, `light`, `dark` | `phone` = the wall's default | `P.profile.mode` (was B `P.vis.mode` + the resolved `P.dark`, W `D.profile.appearance` + `ui.forceMode`) | PlayerPrefs; resolved by `ThemeModeRule` | the bar's Mode; Settings | done: `P.profile.mode` |
+| Visit length (the dimension `length`; "How long do you have?" on the phone) | `quick`, `classic`, `deep` (B's Short / Standard / Deep renamed everywhere: the guide's steps Not on Quick, the guidance's per-tour caps); **Expert forces `deep`** (`_4.2_Lab_Merge_Plan.md` §5.1): the control shows Deep, locked, "Expert" | the audience's own time (Family `quick`, Explorer `classic`, Expert `deep`; from B's `looks.<a>.len`) | `P.profile.length` (was B `P.vis.len`, W `D.profile.time`); empty = the audience's | PlayerPrefs (guess) | the bar's Time; Settings | done: `P.profile.length`, Expert locked on Deep with its reason (the bar, Settings) |
+| Style (the dimension `style`; "Style" / "Estilo" on the phone) | `auto`, `premium`, `playful` (auto = the audience's own) | `auto`: the audience's own, else the visitor's default style (`D.app.theme.style`, Premium; Family → Playful) | `P.profile.style` | PlayerPrefs (guess); the look itself is a ThemeAsset knob option | the bar's Look; Settings; onboarding's Pick a look | done: `P.profile.style` (the bar, Settings); onboarding's Pick a look: P4 |
+| Mode ("Light or dark" / "Claro ou escuro" on the phone) | `phone` (the phone's own), `light`, `dark` | the visitor's default (the wall's Default mode; `follow` = `phone`) | `P.profile.mode` (was B `P.vis.mode` + the resolved `P.dark`, W `D.profile.appearance` + `ui.forceMode`) | PlayerPrefs; resolved by `ThemeModeRule` | the bar's Mode; Settings | done: `P.profile.mode` |
 | Wall's default mode | `light`, `follow`, `dark` | `light` | `D.wall.theme.mode` (was B `D.card.cardCfg.mode`, W `D.app.appearance`; the theme's own `D.theme.defaultMode` is the third layer) | `Theme.default.asset` `defaultMode` + the wall's Default Mode in config.json (guess) | Editor (App › Look and mode) | done: the wall's pick is `D.wall.theme.mode` (App › Look and mode) |
 | Text size | `phone`, `s` 0.9, `m` 1, `l` 1.2, `xl` 1.36; every text (W), never the paragraphs alone (B's `tx-large` 118 % / `tx-larger` 136 % on `.el-par` only: dropped, labels must grow too) | `phone` (W's `follow_phone_text`; the Lab previews it as `m`) | `P.profile.text` (was B `P.vis.text`, W `D.profile.text`) | PlayerPrefs + the OS font scale (guess); sizes precomputed per step (no `calc()` in USS) | the bar's Text; Settings | done: `P.profile.text`, every phone text (tokens precomputed per step; the other sizes x `--ts-text-step`, the ratchet's P3) |
 | Reduce motion | `phone`, `reduced` (the phone's setting always wins, `_4.1.7` §2: W's visitor `off` and author `full` **dropped**) | `phone` | `P.profile.motion` (was B `P.vis.motion` + `P.reduce`, W `prefs.motion`) | PlayerPrefs; the OS accessibility setting (guess) | the bar's Motion; Settings | done: `P.profile.motion`, resolved by `reduceMotion()` |
@@ -510,7 +522,7 @@ holds the styles and modes; "Look" only a part's named look.
 | Time definitions | minutes, levels at rest, card text layer, deep-dive block, longest tour, pointers (W `D.time`) | Quick 10, Classic 30, Deep 60 min | `D.app.times.<k>` | config.json app settings: TimeSettings (guess) | Editor (App › Profiles › Time) | done: `P.profile.length`, Expert locked on Deep with its reason (the bar, Settings) |
 | Where Who's exploring is asked | `start`, `card`, `never` (B `D.wall.aud.where`; W `D.app.onboarding.ask_visitors`) | `card` (B's today) | `D.app.onboarding.askAudience` | `AudienceSettings.whereToAsk` (B's comment) | Editor | done: `D.app.onboarding.askAudience` (App › Profiles › Who's exploring) |
 | Interests, the visitor's prefs | W `D.profile.interests`, `D.profile.prefs` (minimap, labels, pointers, life, sound, haptics); B `P.vis.feedback` | none; all on | `P.profile.interests`, `P.prefs` | PlayerPrefs (guess) | Settings (P4 for the wall's) | not yet: P4 (W's Settings) |
-| Language | `P.lang` (unchanged) | the wall's opening language | `P.lang` | PlayerPrefs | the bar's Language; Settings | done: the bar's Language, Settings |
+| Language | a wall language's code, `phone` (the phone's own), `""` (no pick) | the visitor's default (Opens in: `phone` or the fallback) | `P.profile.lang` | PlayerPrefs | the bar's Language; Settings (Phone and each language) | done |
 
 **Rules of the model.** Choices are a sum of dimensions, never their product (W): the theme resolves base → look → mode → knobs
 (accent, roundness, density, glass, motion) → text step, once per `profileChanged`. An audience never overrides a value one by one:
@@ -527,7 +539,7 @@ the one capture point, `core/undo.js`), with W's good widgets ported onto it.
 |---|---|---|---|---|
 | Row (label, control, help) | `row()` `shell.js:10` (~520) | `row()` `20_editor_kit.js:49` (~35) | **Merge:** B's row + W's options: indent (both), read-only (W `ro`, 13), a scope tag slot (W) | done: `row` (indent, the scope slot), `rowRo`, `rowCls` |
 | Help ? | `help()`, inline text (row's 3rd arg) | `helpBtn`/`helpText`, central `HELP` table | **Same:** B's inline text (one place per row; app-agnostic text rule unchanged) | done |
-| Segmented | `seg` / `pseg` (~300) | profile bar only | **Same (B):** 2-4 choices and every On / Off | done: `seg`, `segOf` |
+| Segmented | `seg` / `pseg` (~300) | scope bar only | **Same (B):** 2-4 choices and every On / Off | done: `seg`, `segOf` |
 | Select | `sel` / `psel` (64) | `fSelect` (81) | **Same:** 5 or more choices | done: `sel`, `kSelect`, `kSelectTag` |
 | Slider | `slider` / `pslider`: range + number box (84) | `fRange`: range + output, one undo step per drag (69) | **Merge:** B's (typed value) + W's one step per drag (B's capture point gives it) | done: one step per drag (test10k) |
 | Toggle | `seg` On / Off; 9 raw checkboxes | `fToggle` checkbox (41) | **Drop W's checkbox** (one boolean widget: On / Off) | done: `onOff` / `onOffKey`; no checkbox in the Editor |
@@ -555,7 +567,7 @@ the one capture point, `core/undo.js`), with W's good widgets ported onto it.
 **The one kit P1b builds** (`src/editor/`): row (indent, read-only, scope slot), help, segmented, select, slider (+ number, one
 step per drag), text, the swatch row (closed lists) and the developer-only colour row with its contrast badge, foldout (lazy body,
 header actions) inside the accordion, the reorderable list, the table, one badge set, the planned fold, the look-over-Premium mark
-(bold + blue bar + ↺) and the group reset, the profile bar, row and fold demos, undo / redo, search, the words bar, notes. Each widget
+(bold + blue bar + ↺) and the group reset, the scope bar, row and fold demos, undo / redo, search, the words bar, notes. Each widget
 is one UI Toolkit control in the POI Editor (Foldout, Toggle as a two-button segment, DropdownField, Slider + FloatField,
 TextField, ReorderableList / MultiColumnListView, Button).
 

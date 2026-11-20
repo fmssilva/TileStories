@@ -29,7 +29,7 @@ var SCOPE_FIELDS=[]
 function scopeDeclare(path,kind){SCOPE_FIELDS.push([path,kind])}
 // The options of one dimension, from its owner
 function scopeOptions(dim){
-  if(dim==="style")return D.theme.knobs.filter(function(o){return o.knob==="look"}).map(function(o){return o.option});
+  if(dim==="style")return D.theme.knobs.filter(function(o){return o.knob==="style"}).map(function(o){return o.option});
   if(dim==="mode")return D.theme.modes.map(function(m){return m.key});
   if(dim==="lang")return(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l&&l.code}).map(function(l){return l.code});
   if(dim==="audience")return Object.keys(D.app.audiences);

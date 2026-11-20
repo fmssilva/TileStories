@@ -23,13 +23,26 @@ on("renderEditor.after",function(){if(LAB.fileNote&&!ed.querySelector("[data-fil
    was before the change is kept (a click or a select: that change; typing and sliders: the field's whole edit, closed by its change
    or by leaving it) and, if the change left D different, it is one step. The self-test's walk (noDraw) takes none; the phone (P, ui) is
    not the Editor. The top bar's Undo / Redo and Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z), outside a text field, step through them */
-var edUndoBase=null,edUndoTyping=false,edUndoId=0;
-function edUndoOpen(typing){if(edUndoBase!==null&&typing&&!edUndoTyping)edUndoClose();if(edUndoBase===null){edUndoBase=JSON.stringify(D);edUndoTyping=!!typing;edUndoId++}return edUndoId}
-/* closes the step open now; with an id, only that step (a click's close, run after its task, never closes the typing begun since) */
-function edUndoClose(id){if(edUndoBase===null||(id!=null&&id!==edUndoId))return;var b=edUndoBase;edUndoBase=null;edUndoTyping=false;undoSnap(b)}
-["click","change"].forEach(function(t){document.addEventListener(t,function(e){if(noDraw||!ed.contains(e.target))return;var id=edUndoOpen(false);setTimeout(function(){edUndoClose(t==="click"?id:null)},0)},true)});
+var edUndoBase=null,edUndoTyping=false,edUndoId=0,edUndoView=false;
+function edUndoOpen(typing,t){if(edUndoBase!==null&&typing&&!edUndoTyping)edUndoClose();if(edUndoBase===null){edUndoBase=JSON.stringify(D);edUndoTyping=!!typing;edUndoView=edViewOnly(t)&&(ui.m&&ui.m.poi||"");edUndoId++}return edUndoId}
+/* closes the step open now; with an id, only that step (a click's close, run after its task, never closes the typing begun since).
+   Opened in view only: a change of D is put back instead (no step), and the Editor and the phone drawn again; opening another POI
+   (Places' list: it swaps the open POI's content in D) is navigation, never put back */
+function edUndoClose(id){if(edUndoBase===null||(id!=null&&id!==edUndoId))return;var b=edUndoBase;edUndoBase=null;edUndoTyping=false;
+  if(edUndoView!==false){if(b!==JSON.stringify(D)&&edUndoView===(ui.m&&ui.m.poi||"")){undoPut(D,JSON.parse(b));emit("configChanged","viewonly");renderAll(true)}return}undoSnap(b)}
+/* View only (merge P3.5b2a, call 33 i): while the scope bar is off a visitor default (editor/kit.js barOff: its line names why), no
+   Editor change reaches D. Typing is refused before it lands; a click or a pick that changed D anyway is put back at once (the D the
+   step kept), with no Undo step. Navigation (foldouts, help, Find, the outline, the tabs, a row's demo) changes only ui and works as
+   always; the top bar's Undo and Redo stay usable. The definitions the options come from stay editable (App › 1.1: the visitor's
+   defaults, each audience's and visit length's definition): they hold no cell, and their demo itself previews an audience or a visit
+   length. Unity: the POI Editor's GUI.enabled off for the rows while the bar is off its defaults */
+var ED_VIEW_FREE=/^@(D\.app\.(audiences|times)\.|D\.app\.default(Audience|Length)$|D\.app\.theme\.(style|mode)$|D\.wall\.langs\.opensIn$)/;
+// The Editor is view only now (t: the control an event reached; a definition's control stays editable)
+function edViewOnly(t){if(noDraw||!barOff().length)return false;var c=t&&t.closest&&t.closest("[data-set],[data-sel],[data-num]"),k=c?c.dataset.set||c.dataset.sel||c.dataset.num:"";return!ED_VIEW_FREE.test(k)}
+document.addEventListener("beforeinput",function(e){if(ed.contains(e.target)&&edViewOnly(e.target)&&!(e.target.closest&&e.target.closest("[data-q]")))e.preventDefault()},true);
+["click","change"].forEach(function(t){document.addEventListener(t,function(e){if(noDraw||!ed.contains(e.target))return;var id=edUndoOpen(false,e.target);setTimeout(function(){edUndoClose(t==="click"?id:null)},0)},true)});
 /* typing is its own step: a click's step not closed yet (its close waits for the task's end) is closed before the first key changes D */
-document.addEventListener("input",function(e){if(!noDraw&&ed.contains(e.target))edUndoOpen(true)},true);
+document.addEventListener("input",function(e){if(!noDraw&&ed.contains(e.target))edUndoOpen(true,e.target)},true);
 document.addEventListener("focusout",function(e){if(ed.contains(e.target))setTimeout(edUndoClose,0)},true);
 function undoBar(){var c=undoCan(),u=document.getElementById("undo"),r=document.getElementById("redo");
   if(u){u.disabled=!c.undo;u.title=c.undo?"Undo the last Editor change (Ctrl+Z) · "+c.undo+" to undo":"Nothing to undo"}if(r){r.disabled=!c.redo;r.title=c.redo?"Redo the change undone (Ctrl+Y) · "+c.redo+" to redo":"Nothing to redo"}}

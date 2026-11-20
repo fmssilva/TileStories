@@ -159,7 +159,7 @@ function literals(text) {
   ok('[focus] ...its colour is the accent at 1', f2 && near(rgb(f2.col), rgb(f2.accent), 1), f2);
   await tap('#ed [data-set="@D.app.theme.focus"][data-v="accent"]');
   const ct = await J('var G4=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]],GR=["--ts-bg","--ts-surface","--ts-surface-2","--ts-sheet-open","--ts-panel","--ts-tonal","--ts-bar"],out={};' +
-    'G4.forEach(function(lm){var look=themeOption("look",lm[0]),pk=Object.assign({look:lm[0]},look.picks||{}),t=themeResolve(lm[1],pk),a=themeRgba(t["--ts-accent"]),r={};' +
+    'G4.forEach(function(lm){var look=themeOption("style",lm[0]),pk=Object.assign({style:lm[0]},look.picks||{}),t=themeResolve(lm[1],pk),a=themeRgba(t["--ts-accent"]),r={};' +
     'GR.forEach(function(g){var c=themeRgba(t[g]);if(!c)return;var base=c[3]<1?themeOver(c,themeRgba(t["--ts-bg"])):c;r[g]=[+themeContrast(a,base).toFixed(2)]});out[lm.join(" ")]=r});JSON.stringify(out)');
   const accentFail = [];
   Object.entries(ct).forEach(([k, r]) => Object.entries(r).forEach(([g, v]) => { if (v[0] < 3) accentFail.push(k + ' ' + g + ' ' + v[0]) }));

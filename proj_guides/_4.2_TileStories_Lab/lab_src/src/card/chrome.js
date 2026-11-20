@@ -3,7 +3,7 @@
 /* the close and settings pair (the top bar over the hero: its buttons only) and the band after the hero (the top bar, compact, on the
    card's Top band pick: Detail Card › 4.1 › Card layout); the hooks data-act="cardclose" / "cardsettings" */
 var CARD_TOP_ACT={lead:"cardclose",trail:"cardsettings"};
-function cardTopAria(){return{lead:TXT("close"),trail:TXT("visitor_settings")}}
+function cardTopAria(){return{lead:TXT("close"),trail:TXT("settings_title")}}
 function cardPinnedPair(){return compHtml("topBar",{lead:"close",trail:"settings",surface:"over-media",act:CARD_TOP_ACT,aria:cardTopAria()})}
 function topBand(){var b=document.getElementById("topband");if(!b){b=document.createElement("div");b.id="topband";ph.appendChild(b)}
   var show=ui.view==="card"&&ui.stop==="full"&&scr.scrollTop>230;b.style.display=show?"":"none";

@@ -1,6 +1,6 @@
 // test10z (Playwright + the installed Edge): node tests/test10z.js -> PASS/FAIL per check. Merge round P3.3a: the card's chrome on the
 // components (COMPONENT_MAP §5's P3.3 row, the chrome half; components/surfaces.js, components/card.js; card/*, phone/sheet.js).
-// [chrome] in Premium and Playful x light and dark (real clicks on the profile bar), each chrome part of the card is drawn by its
+// [chrome] in Premium and Playful x light and dark (real clicks on the scope bar), each chrome part of the card is drawn by its
 //   registry component (its root class is the component's: the sheet, the grabber, the peek row and the next card's peek, the pinned
 //   pair, the top band and a page's top bar, the Navigation Bar (no inline style left on it or its items), the sticky action, the
 //   Locate pin, the Open Row, the section opener, the block frame (Cards), the page foot, the page chips, Next up and Contents), and
@@ -87,7 +87,7 @@ const url = labUrl('#probe');
   await R('closeOverlays();goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=900;barAfterHero();""'); await W(200);
   const inline = await R('var nb=document.getElementById("navbar");[nb.querySelectorAll("[style]").length,nb.style.top,nb.style.bottom,nb.style.alignItems,nb.style.paddingBottom].join("|")');
   const old = await R('[".chrome",".topband",".topbar",".locpin",".loclab",".sticky",".peekrow",".peeknext",".csheet",".pfoot",".pchips",".lt-tabs",".lt-pages",".pgedge",".nextup",".sstart",".glasslit",".rimlit",".navbar"].filter(function(s){return!!document.querySelector("#ph "+s)}).join(",")');
-  ok(`[chrome] the ${PARTS.length} chrome parts, each drawn by its registry component, in Premium and Playful x light and dark (real clicks on the profile bar)`, missing.length === 0, missing.slice(0, 8));
+  ok(`[chrome] the ${PARTS.length} chrome parts, each drawn by its registry component, in Premium and Playful x light and dark (real clicks on the scope bar)`, missing.length === 0, missing.slice(0, 8));
   ok('[chrome] ...every colour, font size, corner and padding they paint is a resolved theme value: no part keeps a literal of its own', strays.length === 0, { n: strays.length, first: [...new Set(strays.map(x => x.replace(/^\S+ /, '')))].slice(0, 14) });
   ok('[chrome] ...the Navigation Bar keeps no inline style (its items, its place), and no old class of the chrome is left on the phone', inline === '0||||' && old === '', { inline, old });
   await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await W(200);

@@ -1,7 +1,7 @@
 // v8z checks (Playwright + the installed Edge): node test8z.js -> PASS/FAIL per check
 // The mascot's size, and a character per audience, pressed in the Editor.
 const { chromium, labUrl } = require('./pw');
-const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
+const { bar, barBack } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -33,6 +33,7 @@ const url = labUrl('#probe');
   await p.waitForFunction(() => LAB.run('Azu3D.state().ready&&Azu3D.state().model==="mouse"'), null, { timeout: 60000 }).catch(() => {});
   const fam = await R('[pv("D.guide.azuStyle"),pv("D.guide.azuModel"),Azu3D.state().model,!!ph.querySelector(".mascot .az3d")]');
   ok('Preview as Family: the guide\'s Azu is the 3D mouse', fam[0] === 'glb' && fam[1] === 'mouse' && fam[2] === 'mouse' && fam[3], fam);
+  await barBack(p);  // the Editor edits on the visitor's defaults (P3.5b2a): back to them before the next pick
   await openAbove('[data-sel="azChar.expert"]'); await p.locator('[data-sel="azChar.expert"]').selectOption('light'); await W(300);
   await bar(p, 'audience', 'expert'); await W(600);
   ok('Preview as Expert (Tile of light): the shader\'s tile again', await R('pv("D.guide.azuStyle")==="light"&&!!ph.querySelector(".mascot .azgl:not(.az3d)")&&!ph.querySelector(".az3d")'));

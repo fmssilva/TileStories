@@ -18,7 +18,7 @@ DEVICES = ['phone_p', 'phone_l', 'tablet_p', 'tablet_l']
 # the profile set as the visitor's Settings sets them
 BASE = ('if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("review",false);gdStop("review");closeOverlays();D.guidance.on=false;D.card.hints.on=false;'
         'LAB.previewBar=false;LAB.noCamera=false;LAB.wall="ribeira";ui.camX=.4;ui.camY=.5;ui.camZoom=1;P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.lang="en";pointOpen("painting");'
-        'ui.device="{dev}";D.wall.theme.look="premium";P.profile.audience="{aud}";P.profile.time="";P.profile.look="{look}";P.profile.mode="{mode}";P.profile.text="{text}";emit("profileChanged","review");goScreen("card",{{stop:"closed",reset:true}});')
+        'ui.device="{dev}";D.wall.theme={{}};P.profile.audience="{aud}";P.profile.length="";P.profile.style="{look}";P.profile.mode="{mode}";P.profile.text="{text}";emit("profileChanged","review");goScreen("card",{{stop:"closed",reset:true}});')
 
 
 def ensure_server():

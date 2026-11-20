@@ -19,4 +19,4 @@
 .ts-media__caption{margin-top:var(--ts-space-2);font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink-2)}
 .ts-media__caption small{font-size:var(--ts-size-caption);color:var(--ts-ink-2)}
 /* Playful: the sticker outline over the picture and the hard shadow (its outline sprite in Unity); a fill keeps none */
-.ts-look-playful .ts-media:not(.ts-media--fill){border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}
+.ts-style-playful .ts-media:not(.ts-media--fill){border:var(--ts-outline-width) solid var(--ts-outline);box-shadow:var(--ts-outline-width) var(--ts-outline-width) 0 var(--ts-shadow-hard)}

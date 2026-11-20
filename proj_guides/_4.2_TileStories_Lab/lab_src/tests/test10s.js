@@ -9,14 +9,14 @@
 // [cuts] App › Depth and motion › Under Reduce Motion = Cuts (a real click): one Undo step; its demo opens the Story's page under
 //   Reduced and it cuts (no animation at all), the duration tokens at 0 s; Undo: Fades again, the tokens at 0.2 s;
 // [phone] the preview bar's Phone motion (real clicks: This computer's -> moving -> Reduce Motion): with the visitor's pick The
-//   phone's, the phone follows it (ts-motion-reduced, why "the phone", the profile bar says so), takes no Undo step; the visitor's
+//   phone's, the phone follows it (ts-motion-reduced, why "the phone"; the scope bar's Reduce motion stays on Phone), takes no Undo step; the visitor's
 //   Reduced wins over a phone that does not ask ("the visitor");
-// [bar] the profile bar's Motion › Reduced and › Phone (real clicks): P.profile.motion, the class, no Undo step; Follow with the
+// [bar] the scope bar's Motion › Reduced and › Phone (real clicks): P.profile.motion, the class, no Undo step; Follow with the
 //   phone off moves again.
 // MUTATE=1: the class ignores the resolved level (always follow), the phone's stand-in ignored, Cuts ignored by the modules:
 //   [levels], [phone], [cuts] turn red.
 const { chromium, labUrl } = require('./pw');
-const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
+const { bar, barPressed } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -83,8 +83,8 @@ const url = labUrl('#probe');
   await R(reset.replace('LAB.phone.reduce=false;', 'LAB.phone.reduce=null;')); await W(400);
   s0 = await steps();
   await tap('#ptool [data-pt="phoneReduce"]'); const ph1 = [await R('LAB.phone.reduce'), await level()];
-  await tap('#ptool [data-pt="phoneReduce"]'); const ph2 = [await R('LAB.phone.reduce'), await level(), await R('motionNow().why'), await barNote(p, 'motion')];
-  ok('[phone] the preview bar\'s Phone motion (real clicks): moving -> follow; Reduce Motion -> ts-motion-reduced, "the phone", the profile bar says it; no Undo step', ph1[0] === false && /ts-motion-follow/.test(ph1[1]) && ph2[0] === true && /ts-motion-reduced/.test(ph2[1]) && ph2[2] === 'the phone' && /the phone/.test(ph2[3]) && (await steps()) === s0, { ph1, ph2 });
+  await tap('#ptool [data-pt="phoneReduce"]'); const ph2 = [await R('LAB.phone.reduce'), await level(), await R('motionNow().why'), (await barPressed(p)).join(' ')];
+  ok('[phone] the preview bar\'s Phone motion (real clicks): moving -> follow; Reduce Motion -> ts-motion-reduced, "the phone", the Reduce motion of the scope bar still on Phone; no Undo step', ph1[0] === false && /ts-motion-follow/.test(ph1[1]) && ph2[0] === true && /ts-motion-reduced/.test(ph2[1]) && ph2[2] === 'the phone' && /motion\|phone/.test(ph2[3]) && (await steps()) === s0, { ph1, ph2 });
   const phAn = await anims();
   ok('[phone] ...the phone asking: nothing loops on the card', !phAn.some(a => a.inf), phAn.filter(a => a.inf).map(a => a.n));
   await tap('#ptool [data-pt="phoneReduce"]');
@@ -93,7 +93,7 @@ const url = labUrl('#probe');
   // ---------- [bar] ----------
   await R('LAB.phone.reduce=false;emit("profileChanged","phone");renderAll(true);""'); await W(300); s0 = await steps();
   await bar(p, 'motion', 'reduced');
-  ok('[bar] the profile bar\'s Motion › Reduced (a real click): P.profile.motion, ts-motion-reduced, "the visitor" over a phone that does not ask, no Undo step', (await R('P.profile.motion')) === 'reduced' && /ts-motion-reduced/.test(await level()) && (await R('motionNow().why')) === 'the visitor' && (await steps()) === s0);
+  ok('[bar] the scope bar\'s Motion › Reduced (a real click): P.profile.motion, ts-motion-reduced, "the visitor" over a phone that does not ask, no Undo step', (await R('P.profile.motion')) === 'reduced' && /ts-motion-reduced/.test(await level()) && (await R('motionNow().why')) === 'the visitor' && (await steps()) === s0);
   await bar(p, 'motion', 'phone'); await W(400); const bAn = await anims();
   ok('[bar] ...Motion › Phone with the phone off: Follow, the loops running again', /ts-motion-follow/.test(await level()) && bAn.some(a => a.inf), bAn.filter(a => a.inf).map(a => a.n));
 

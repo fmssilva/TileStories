@@ -1,5 +1,5 @@
 // test10u (Playwright + the installed Edge): node tests/test10u.js -> PASS/FAIL per check. Merge round P3.1: the guide's reach on the
-// phone (COMPONENT_MAP §4 "The guide" rows, §5 P3.1; tests/test10t is the static half). Real clicks on the profile bar switch the look
+// phone (COMPONENT_MAP §4 "The guide" rows, §5 P3.1; tests/test10t is the static half). Real clicks on the scope bar switch the look
 // (Premium / Playful) and the mode (light / dark); each of the guide's parts is drawn as the visitor sees it and every colour it paints is
 // read back from the computed style.
 // [reach] in each of the 4 profiles, every colour each part paints (words, grounds, borders) is one of the theme's resolved values for that
@@ -74,7 +74,7 @@ const url = labUrl('#probe');
     }
   }
   await R(reset);
-  ok(`[reach] every colour the guide's ${PARTS.length} parts paint, in Premium and Playful x light and dark (real clicks on the profile bar), is a resolved theme value`,
+  ok(`[reach] every colour the guide's ${PARTS.length} parts paint, in Premium and Playful x light and dark (real clicks on the scope bar), is a resolved theme value`,
     stray.length === 0 && PARTS.every(([n]) => drawn[n] === 4), { stray: stray.slice(0, 8), n: stray.length, drawn });
   const still = [];
   PARTS.forEach(([n]) => { const s = seen[n] || {};
@@ -92,12 +92,14 @@ const url = labUrl('#probe');
   await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await R('ui.tab="app";ui.op={"ap:depth":true};renderEditor();""'); await R(paperMini); await W(500);
   const blurL = await glassOf(); const s0 = await R('undoPast.length');
   await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidL = await glassOf(); const s1 = await R('undoPast.length');
-  // each mode is its own cell (call 33): Dark gets its Solid by its own click, with the bar on Dark
-  await bar(p, 'mode', 'dark'); await R('ui.tab="app";ui.op={"ap:depth":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidD = await glassOf();
+  // each mode is its own cell (call 33): Dark gets its Solid by its own click with the bar on Dark; off the defaults the Editor is view
+  // only (P3.5b2a), so Dark is made the visitor's default first (App › 1.1 › The visitor's defaults › Mode, a real click)
+  await R('ui.tab="app";ui.op={"ap:prof":true,"ap:defaults":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');
+  await R('ui.tab="app";ui.op={"ap:depth":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidD = await glassOf();
   ok('[glass] C10: under Premium, App › Depth and motion › Glass = Solid (a real click in light and one in dark, one Undo step each) sets the blur to 0 and keeps Premium\'s glass colour (the same as Blurred camera\'s, which blurs 28 px)',
     (await R('pv("D.app.theme.glass")')) === 'solid' && s1 === s0 + 1 && /blur\(28px\)/.test(blurL.blur) && solidL.bg === blurL.bg && solidL.bg === await want('#FBFAF7@0.78') && /blur\(0px\)/.test(solidL.blur) &&
     solidD.bg === await want('#1A1B1E@0.92') && /blur\(0px\)/.test(solidD.blur), { blurL, solidL, solidD, steps: [s0, s1] });
-  await R('undo();undo();""'); await R(base);
+  await R('undo();undo();undo();""'); await R(base);
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);

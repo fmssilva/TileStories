@@ -298,10 +298,10 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-accent",value:"#2638B8"},{name:"--ts-accent-text",value:"#2638B8"},{name:"--ts-on-accent",value:"#FFFFFF"}]}},{key:"dark",tokens:{
      colours:[
        {name:"--ts-accent",value:"#FFC83D"},{name:"--ts-accent-text",value:"#FFC83D"},{name:"--ts-on-accent",value:"#1B1446"}]}}]},
-  {knob:"look",option:"premium",proposed:true,note:"the base: the theme as Unity has it",
+  {knob:"style",option:"premium",proposed:true,note:"the base: the theme as Unity has it",
    shared:{},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
-  {knob:"look",option:"playful",proposed:true,note:"W's Playful: text x1.0625 (precomputed), a 2 pt outline, hard shadows, rounded titles",
+  {knob:"style",option:"playful",proposed:true,note:"W's Playful: text x1.0625 (precomputed), a 2 pt outline, hard shadows, rounded titles",
    shared:{
      lengths:[
        {name:"--ts-size-body",value:"17px"},{name:"--ts-size-body-open",value:"18px"},{name:"--ts-size-title",value:"25.5px"},
@@ -422,8 +422,8 @@ D.theme={key:"default",defaultMode:"light",
    starts with; the Default Mode light: sunlight first, rule D1; follow = the phone's appearance) and the wall's declared override
    (D.wall.theme, Places › 3.1 The wall › Theme: empty until the wall sets one), resolved slot by slot (P3.5b adds the profile slots).
    Unity: the app's config and WallConfigData (guess) */
-var THEME_PICKS=["mode","look","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
-D.app.theme={mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"};
+var THEME_PICKS=["mode","style","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
+D.app.theme={mode:"light",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"};
 D.wall.theme={};
 // The picks a wall shows for some options ({style, mode}): the app's default with the wall's own over it, one slot at a time; a knob
 // is a declared field (core/scope.js: design, Style · Mode), read as the cell of those options. opts null: only the wall's own
@@ -443,7 +443,7 @@ var THEME_FONTS={fraunces_semibold:{css:'"Fraunces", Georgia, serif',file:"Fraun
   atkinson_next_bold:{css:'"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif',file:"AtkinsonHyperlegibleNext-Bold"},
   fredoka_semibold:{css:'"Fredoka", "Fraunces", sans-serif',file:"Fredoka-SemiBold",proposed:true}};
 /* the knobs, in the order their options are laid (base -> look -> the others), and each knob's options in the Editor */
-var THEME_KNOBS=["look","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
+var THEME_KNOBS=["style","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
 var THEME_KINDS=["colours","lengths","numbers","durations","easings","tints","shadows","gradients"];
 /* UI Toolkit's easing keywords as CSS curves (USS has a closed list; the Lab draws the same curve) */
 var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic":"cubic-bezier(.65,0,.35,1)","ease-out-back":"cubic-bezier(.34,1.56,.64,1)",linear:"linear",ease:"ease","ease-in":"ease-in","ease-out":"ease-out","ease-in-out":"ease-in-out"};
@@ -459,7 +459,7 @@ function themeMode(){return profileNow().mode}
 // The classes of a root that draws the app (ThemeController.Apply): ts-app, the theme, the mode, one per knob, the text step. The
 // motion's class is the resolved level (services/motion.js: the knob's pick, the visitor's Reduced, the phone's), never the pick alone
 function themeClasses(){var r=profileNow();return "ts-app ts-theme-"+D.theme.key+" ts-mode-"+r.mode+THEME_KNOBS.map(function(k){return " ts-"+k+"-"+(k==="motion"?motionLevelOf(r.motion):r.picks[k])}).join("")+" ts-text-"+r.text}
-var THEME_CLASS=/^ts-(app|theme|mode|look|accent|roundness|density|glass|motion|edges|cards|shadows|focus|text)(-|$)/;
+var THEME_CLASS=/^ts-(app|theme|mode|style|accent|roundness|density|glass|motion|edges|cards|shadows|focus|text)(-|$)/;
 // Mark one root with the theme's classes (its old ones swapped)
 function themeMark(el){[].slice.call(el.classList).forEach(function(c){if(THEME_CLASS.test(c))el.classList.remove(c)});themeClasses().split(" ").forEach(function(c){el.classList.add(c)})}
 // Swap the classes on every marked root (ThemeController.SetMode): nothing is rebuilt
@@ -492,7 +492,7 @@ function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
 function themeTextRules(root){var css="";Object.keys(TEXT_STEPS).forEach(function(t){var f=TEXT_STEPS[t],sel=root+".ts-text-"+t;
     css+=sel+"{--ts-text-step:"+f+"}\n";if(f===1)return;
     css+=themeRule(sel,{lengths:themeSizes(D.theme.shared,f)});
-    themeOptions("look").forEach(function(o){css+=themeRule(root+".ts-look-"+o.option+".ts-text-"+t,{lengths:themeSizes(o.shared,f)})})});
+    themeOptions("style").forEach(function(o){css+=themeRule(root+".ts-style-"+o.option+".ts-text-"+t,{lengths:themeSizes(o.shared,f)})})});
   return css}
 // The type sizes of a token set times a step, rounded to a tenth of a pixel
 function themeSizes(set,f){return(set&&set.lengths||[]).filter(function(t){return/^--ts-size-/.test(t.name)}).map(function(t){return{name:t.name,value:themeStepped(t.value,f)}})}
@@ -528,8 +528,8 @@ function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&
 // Every token's value for a mode and the knobs' picks ({look, accent, ...}; missing = the wall's), laid in Unity's order
 function themeResolve(mode,picks){var out={},lay=function(set){THEME_KINDS.forEach(function(k){(set&&set[k]||[]).forEach(function(t){out[t.name]=t.value})})};
   lay(D.theme.shared);lay(D.theme.card);lay(themeModeSet(D.theme,mode));
-  var wd=wallThemeAt(null),look=themeOption("look",picks&&picks.look||wd.look),wt=wallThemeAt({style:look&&look.option,mode:mode});
-  THEME_KNOBS.forEach(function(k){var name=k==="look"?(look&&look.option):(picks&&picks[k])||(look&&look.picks&&look.picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
+  var wd=wallThemeAt(null),look=themeOption("style",picks&&picks.style||wd.style),wt=wallThemeAt({style:look&&look.option,mode:mode});
+  THEME_KNOBS.forEach(function(k){var name=k==="style"?(look&&look.option):(picks&&picks[k])||(look&&look.picks&&look.picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
     lay(o.shared);lay(themeModeSet(o,mode))});
   /* the text step last: every size times it */
   var f=picks&&TEXT_STEPS[picks.text];if(f&&f!==1)Object.keys(out).forEach(function(n){if(/^--ts-size-/.test(n))out[n]=themeStepped(out[n],f)});

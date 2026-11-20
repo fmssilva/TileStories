@@ -12,7 +12,7 @@
 /* the guide's section in Settings (its groups by the slot settingsSlot.guide: the segmented and the switch, as every group): its title */
 .vset .vguide>h3{margin:var(--ts-space-6) 0 0;padding-top:var(--ts-space-4);box-shadow:0 calc(-1 * var(--ts-line-width)) 0 var(--ts-hair)}
 /* Playful: a group drawn as a list of rows (G22) leaves the input frame for the list's own rows */
-.ts-look-playful .ts-seg.ts-seg--list{border-image:none;border-width:0;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge)}
+.ts-style-playful .ts-seg.ts-seg--list{border-image:none;border-width:0;box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-control-edge)}
 .secdiv{margin:0 0 4px}.secdiv .el-div{margin:0 var(--ts-card-gutter)}
 #ph.strips-whole .el-car .fr,#ph.strips-whole .hstrip > *{flex-basis:100%!important}
 

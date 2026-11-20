@@ -19,7 +19,7 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const LAB = path.join(__dirname, '..');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-const D = { theme: { knobs: [{ knob: 'look', option: 'premium' }, { knob: 'look', option: 'playful' }, { knob: 'accent', option: 'heritage' }], modes: [{ key: 'light' }, { key: 'dark' }] },
+const D = { theme: { knobs: [{ knob: 'style', option: 'premium' }, { knob: 'style', option: 'playful' }, { knob: 'accent', option: 'heritage' }], modes: [{ key: 'light' }, { key: 'dark' }] },
   wall: { langs: { list: [{ code: 'en' }, { code: 'pt' }] }, theme: {} }, app: { audiences: { expert: {}, fun: {} }, times: { quick: {}, classic: {}, deep: {} }, theme: {} }, t: {} };
 const cx = { D, P: {}, ui: {}, LAB: {}, console };
 vm.createContext(cx);
@@ -46,7 +46,7 @@ ok('[declare] the shipped declarations: the theme\'s 9 knobs (app and wall) desi
   ['accent', 'roundness', 'density', 'glass', 'motion', 'edges', 'cards', 'shadows', 'focus'].every(k => JSON.stringify(S.scopeDims('D.app.theme.' + k)) === '["style","mode"]' && JSON.stringify(S.scopeDims('D.wall.theme.' + k)) === '["style","mode"]') &&
   ['D.card.secCfg.start', 'D.card.sections.2.start', 'D.card.cardCfg.topBand'].every(p => JSON.stringify(S.scopeDims(p)) === '["style","audience"]') &&
   ['D.guide.azuStyle', 'D.guide.azuModel'].every(p => JSON.stringify(S.scopeDims(p)) === '["audience"]') &&
-  S.scopeDims('D.app.theme.look') === null && S.scopeDims('D.card.secCfg.look') === null);
+  S.scopeDims('D.app.theme.style') === null && S.scopeDims('D.card.secCfg.look') === null);
 
 // ---------- [key] ----------
 ok('[key] the fixed order, whatever the order of the options given', S.scopeKey('D.t.mixed', { audience: 'fun', style: 'playful' }) === 'style:playful|audience:fun' && S.scopeKey('D.t.words', { audience: 'fun', lang: 'pt', mode: 'dark' }) === 'lang:pt|audience:fun');
@@ -104,13 +104,13 @@ delete D.app.audiences.kids;
 ok('[cells] an undeclared path has no cells', S.scopeCells('D.t.plain').length === 0);
 
 // ---------- [expand] ----------
-D.app.theme = { mode: 'light', look: 'premium', accent: 'heritage', roundness: { 'style:premium|mode:light': 'soft', 'style:premium|mode:dark': 'x' } };
+D.app.theme = { mode: 'light', style: 'premium', accent: 'heritage', roundness: { 'style:premium|mode:light': 'soft', 'style:premium|mode:dark': 'x' } };
 D.wall.theme = { glass: 'solid' }; D.t.list = [{ v: 'a' }, { v: 'b' }];
 const n = S.scopeExpandAll();
 ok('[expand] a plain value of a declared field goes into every cell (accent: 4 x heritage)', S.scopeCells('D.app.theme.accent').every(c => c.value === 'heritage'), D.app.theme.accent);
 ok('[expand] a field already in cells is left as it is (roundness keeps its two cells)', Object.keys(D.app.theme.roundness).length === 2 && D.app.theme.roundness['style:premium|mode:dark'] === 'x');
 ok('[expand] a wall field set plain is expanded; a wall field not set stays absent (D23: the app\'s)', S.scopeCells('D.wall.theme.glass').every(c => c.value === 'solid') && !('accent' in D.wall.theme));
-ok('[expand] an undeclared slot stays plain (the wall\'s look and mode)', D.app.theme.mode === 'light' && D.app.theme.look === 'premium');
+ok('[expand] an undeclared slot stays plain (the wall\'s look and mode)', D.app.theme.mode === 'light' && D.app.theme.style === 'premium');
 ok('[expand] "*" walks a list (D.t.list.0.v, D.t.list.1.v)', pv('D.t.list.1.v', { style: 'playful', mode: 'dark' }) === 'b' && pv('D.t.list.0.v', { style: 'premium', mode: 'light' }) === 'a');
 ok('[expand] it counts what it expanded, and a second run expands nothing', n >= 4 && S.scopeExpandAll() === 0, n);
 ok('[expand] scopeFull: one value per cell from a function of the options (a component option\'s def per style)', JSON.stringify(S.scopeFull('D.t.design', c => c.style === 'playful' ? 'fill' : 'tint')) === JSON.stringify({ 'style:premium|mode:light': 'tint', 'style:premium|mode:dark': 'tint', 'style:playful|mode:light': 'fill', 'style:playful|mode:dark': 'fill' }));

@@ -6,7 +6,7 @@
 // [band] the age band comes from the audience: Family 7-11, Explorer and Expert 12+; an unknown audience is an Explorer;
 // [look] auto = the audience's look (Family Playful), else the wall's (Explorer, Expert: the wall's Premium, or Playful when the wall
 //   picks it); the visitor's own look wins over both;
-// [mode] the visitor's mode, then the wall's Default Mode (follow = the phone's), then the theme's;
+// [mode] the visitor's mode (Phone = the phone's own, P3.5b2a), with no pick the wall's Default Mode (follow = the phone's), then the theme's;
 // [order] base -> look -> mode -> knobs -> text step: the look's own picks win over the audience's named options, which win over the
 //   wall's; the text step multiplies the sizes after the look (Playful's 17 px body at XL is 23.1, Premium's 16 at XL 21.8), the
 //   colours come from the mode after the look; Reduce Motion: the visitor's, the phone's, or the wall's Reduced for everyone;
@@ -23,13 +23,13 @@ cx.scopeExpandAll();   /* as core/boot.js does once every module has loaded: the
 const D = cx.D, P = cx.P;
 if (process.env.MUTATE) {
   vm.runInContext(`var _r=profileResolve;profileResolve=function(prof,app,wall,env){var r=_r(prof,app,wall,env);if(PROFILE_LENGTHS.indexOf(prof.length)>=0)r.length=prof.length;
-    if(prof.style==="auto"&&env.looks[wall(null).look])r.style=wall(null).look;return r};
-    var _t=themeResolve;themeResolve=function(mode,picks){var o=_t(mode,{look:"premium",accent:picks&&picks.accent,text:picks&&picks.text});if(picks&&picks.look==="playful"){var l=themeOption("look","playful");l.shared.lengths.forEach(function(t){o[t.name]=t.value})}return o};
+    if(prof.style==="auto"&&env.looks[wall(null).style])r.style=wall(null).style;return r};
+    var _t=themeResolve;themeResolve=function(mode,picks){var o=_t(mode,{style:"premium",accent:picks&&picks.accent,text:picks&&picks.text});if(picks&&picks.style==="playful"){var l=themeOption("style","playful");l.shared.lengths.forEach(function(t){o[t.name]=t.value})}return o};
     profileForget=function(){var a=P.profile.audience;P.profile=profileDefaults();P.profile.audience=a}`, cx);
   console.log('MUTATION: the visitor\'s time over Expert, auto = the wall\'s look first, the text step before the look, Forget keeps the audience');
 }
-const env = (o) => Object.assign({ looks: { premium: { picks: {} }, playful: { picks: cx.themeOption('look', 'playful').picks } }, modes: ['light', 'dark'], themeMode: 'light', phoneMode: 'light', phoneReduce: false }, o || {});
-const wall = (o) => Object.assign({ mode: 'light', look: 'premium', accent: 'heritage', roundness: 'soft', density: 'comfortable', glass: 'blur', motion: 'follow' }, o || {});
+const env = (o) => Object.assign({ looks: { premium: { picks: {} }, playful: { picks: cx.themeOption('style', 'playful').picks } }, modes: ['light', 'dark'], themeMode: 'light', phoneMode: 'light', phoneReduce: false }, o || {});
+const wall = (o) => Object.assign({ mode: 'light', style: 'premium', accent: 'heritage', roundness: 'soft', density: 'comfortable', glass: 'blur', motion: 'follow' }, o || {});
 const prof = (o) => Object.assign(cx.profileDefaults(), o || {});
 const R = (p, w, e) => cx.profileResolve(prof(p), D.app, () => wall(w), env(e));
 
@@ -38,7 +38,7 @@ const ex = ['', 'quick', 'classic', 'deep'].map(t => R({ audience: 'expert', len
 ok('[expert] Expert forces Deep whatever the visitor picked ("", quick, classic, deep), and says it is locked', ex.every(r => r.length === 'deep' && r.lengthLocked), ex.map(r => r.length));
 ok('[expert] Family and Explorer take the visitor\'s time (Quick on an Explorer, Deep on a Family), unlocked',
   R({ audience: 'explorer', length: 'quick' }).length === 'quick' && R({ audience: 'family', length: 'deep' }).length === 'deep' && !R({ audience: 'family' }).lengthLocked);
-ok('[expert] ...else their own: Family Quick, Explorer Classic (App › Profiles › Audience › Time)', R({ audience: 'family' }).length === 'quick' && R({ audience: 'explorer' }).length === 'classic');
+ok('[expert] ...else their own (a pick of an audience puts the visit length on its own, ""): Family Quick, Explorer Classic (App › Profiles › Audience › Time)', R({ audience: 'family', length: '' }).length === 'quick' && R({ audience: 'explorer', length: '' }).length === 'classic');
 P.profile = prof({ audience: 'explorer', length: 'deep' }); cx.setProfile('audience', 'family');
 ok('[expert] a new audience starts from its own time (setProfile clears the time) and emits profileChanged once', P.profile.length === '' && R(P.profile).length === 'quick' && events.slice(-1)[0] === 'profileChanged:audience', [P.profile.length, events.slice(-1)]);
 
@@ -48,12 +48,12 @@ ok('[band] an unknown audience is an Explorer (12+, Classic)', R({ audience: 'no
 
 // ---------- [look] ----------
 ok('[look] auto: Family opens Playful (its look), Explorer and Expert the wall\'s Premium', R({ audience: 'family' }).style === 'playful' && R({ audience: 'explorer' }).style === 'premium' && R({ audience: 'expert' }).style === 'premium');
-ok('[look] auto: Explorer follows the wall\'s look when the wall picks Playful; Family keeps Playful when the wall picks Premium', R({ audience: 'explorer' }, { look: 'playful' }).style === 'playful' && R({ audience: 'family' }, { look: 'premium' }).style === 'playful');
-ok('[look] the visitor\'s own look wins over the audience\'s and the wall\'s (Premium on a Family, Playful on an Expert)', R({ audience: 'family', style: 'premium' }).style === 'premium' && R({ audience: 'expert', style: 'playful' }, { look: 'premium' }).style === 'playful');
+ok('[look] auto: Explorer follows the wall\'s look when the wall picks Playful; Family keeps Playful when the wall picks Premium', R({ audience: 'explorer' }, { style: 'playful' }).style === 'playful' && R({ audience: 'family' }, { style: 'premium' }).style === 'playful');
+ok('[look] the visitor\'s own look wins over the audience\'s and the wall\'s (Premium on a Family, Playful on an Expert)', R({ audience: 'family', style: 'premium' }).style === 'premium' && R({ audience: 'expert', style: 'playful' }, { style: 'premium' }).style === 'playful');
 
 // ---------- [mode] ----------
-ok('[mode] the visitor\'s Dark over the wall\'s Light; Phone = the wall\'s Default Mode (Dark); follow = the phone\'s (dark)',
-  R({ mode: 'dark' }).mode === 'dark' && R({ mode: 'phone' }, { mode: 'dark' }).mode === 'dark' && R({ mode: 'phone' }, { mode: 'follow' }, { phoneMode: 'dark' }).mode === 'dark' && R({ mode: 'phone' }).mode === 'light');
+ok('[mode] the visitor\'s Dark over the wall\'s Light; Phone = the phone\'s own (dark), whatever the wall says; no pick = the wall\'s Default Mode (Dark); follow = the phone\'s (dark)',
+  R({ mode: 'dark' }).mode === 'dark' && R({ mode: 'phone' }, { mode: 'light' }, { phoneMode: 'dark' }).mode === 'dark' && R({ mode: '' }, { mode: 'dark' }).mode === 'dark' && R({ mode: '' }, { mode: 'follow' }, { phoneMode: 'dark' }).mode === 'dark' && R({ mode: 'phone' }).mode === 'light');
 
 // ---------- [order] ----------
 const pe = R({ audience: 'expert' }), pf = R({ audience: 'family' });
@@ -70,7 +70,7 @@ ok('[order] Reduce Motion: the visitor\'s Reduced; Phone follows the phone\'s se
 // the app's theme classes follow the resolution: one class per dimension
 P.profile = prof({ audience: 'family', text: 'xl', mode: 'dark' }); D.wall.theme = wall(); cx.scopeExpandAll();
 const cls = cx.themeClasses();
-ok('[order] the phone\'s classes: ts-look-playful, ts-mode-dark, ts-text-xl, ts-roundness-round (one per dimension)', /ts-look-playful/.test(cls) && /ts-mode-dark/.test(cls) && /ts-text-xl/.test(cls) && /ts-roundness-round/.test(cls), cls);
+ok('[order] the phone\'s classes: ts-style-playful, ts-mode-dark, ts-text-xl, ts-roundness-round (one per dimension)', /ts-style-playful/.test(cls) && /ts-mode-dark/.test(cls) && /ts-text-xl/.test(cls) && /ts-roundness-round/.test(cls), cls);
 
 // ---------- [forget] ----------
 const dBefore = JSON.stringify(D.app) + JSON.stringify(D.wall);

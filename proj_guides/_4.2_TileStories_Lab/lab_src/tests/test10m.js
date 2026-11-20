@@ -12,7 +12,7 @@
 //   voice from a stale copy), its audio at that word's time.
 // [published] the published Lab (no key may be there, even if one were): an answer is the phone's voice, labelled "no live voice in the
 //   published Lab"; on this computer with a key the live voice is first.
-// [audience] the profile bar's Audience › Family and Settings' Family (real clicks): D unchanged, D.guidance included (its Guidance
+// [audience] the scope bar's Audience › Family and Settings' Family (real clicks): D unchanged, D.guidance included (its Guidance
 //   preset is read: gdInForce gives Family's values, D.guidance keeps the author's); back to Explorer: the author's values in force.
 // MUTATE=1: Settings writes the author's set (D) instead of P, Forget keeps P.guide, Back to the game says the line on the device voice,
 //   the published page tries the live voice, the audience writes its preset into D: [every], [forget], [keep], [published] and [audience]
@@ -115,7 +115,7 @@ const url = labUrl('#probe');
   const dOf = 'JSON.stringify(D)', db = await R(dOf), ex = await R('JSON.stringify(gdInForce())');
   await bar(p, 'audience', 'family'); await R('renderPhone(false)'); await W(300);
   const da = await R(dOf), fam = await R('[audienceNow(),JSON.stringify(gdInForce())===JSON.stringify(GD_PRESETS.family),gdCtxBase().breathing,D.guidance.breathing]');
-  ok('[audience] the profile bar\'s Audience › Family (a real click): D unchanged, D.guidance included; Family\'s Guidance preset is in force (read, not written)', da === db && fam[0] === 'family' && fam[1] && fam[2] !== fam[3], fam);
+  ok('[audience] the scope bar\'s Audience › Family (a real click): D unchanged, D.guidance included; Family\'s Guidance preset is in force (read, not written)', da === db && fam[0] === 'family' && fam[1] && fam[2] !== fam[3], fam);
   await openGuideSettings(); await R('var v=ph.querySelector(".vset");if(v)v.scrollTop=0'); await tap('#ph [data-prof="audience|explorer"]'); await W(200); await tap('#ph [data-prof="audience|family"]'); await W(200);
   const ds = await R(dOf);
   await tap('#ph [data-prof="audience|explorer"]'); await W(200); const back = await R('[audienceNow(),JSON.stringify(gdInForce())]');

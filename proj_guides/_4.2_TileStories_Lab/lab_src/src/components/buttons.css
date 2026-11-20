@@ -35,15 +35,15 @@
 .ts-motion-reduced .ts-btn:active,.ts-motion-reduced .ts-btn--pressed{scale:1}
 
 /* Playful: the button frames; main on the accent frame, the others on the paper one; a press sinks it into its shadow */
-.ts-look-playful .ts-btn{border-style:solid;border-width:var(--ts-outline-width);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up);
+.ts-style-playful .ts-btn{border-style:solid;border-width:var(--ts-outline-width);border-color:var(--ts-clear);border-radius:0;background:var(--ts-clear);box-shadow:none;border-image:var(--kb-btn2-up);
   color:var(--ts-ink);transition:translate var(--ts-duration-fast) var(--ts-ease-emphasis)}
-.ts-look-playful .ts-btn--main{border-image:var(--kb-btn-up);color:var(--ts-on-accent)}
-.ts-look-playful .ts-btn--text,.ts-look-playful .ts-btn--soft{border-image:none;border-width:0}
-.ts-look-playful .ts-btn--text{color:var(--ts-accent-text)}.ts-look-playful .ts-btn--soft{color:var(--ts-ink-2)}
-.ts-look-playful .ts-btn--over-media{border-image:none;border-width:0;border-radius:var(--ts-pill-radius);background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
-.ts-look-playful .ts-btn:active,.ts-look-playful .ts-btn--pressed{scale:1;border-image:var(--kb-btn2);translate:var(--ts-outline-width) var(--ts-outline-width)}
-.ts-look-playful .ts-btn--main:active,.ts-look-playful .ts-btn--main.ts-btn--pressed{border-image:var(--kb-btn)}
-.ts-look-playful .ts-btn--focus{box-shadow:0 0 0 var(--ts-space-1) var(--ts-accent)}
+.ts-style-playful .ts-btn--main{border-image:var(--kb-btn-up);color:var(--ts-on-accent)}
+.ts-style-playful .ts-btn--text,.ts-style-playful .ts-btn--soft{border-image:none;border-width:0}
+.ts-style-playful .ts-btn--text{color:var(--ts-accent-text)}.ts-style-playful .ts-btn--soft{color:var(--ts-ink-2)}
+.ts-style-playful .ts-btn--over-media{border-image:none;border-width:0;border-radius:var(--ts-pill-radius);background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-chrome-line-hero)}
+.ts-style-playful .ts-btn:active,.ts-style-playful .ts-btn--pressed{scale:1;border-image:var(--kb-btn2);translate:var(--ts-outline-width) var(--ts-outline-width)}
+.ts-style-playful .ts-btn--main:active,.ts-style-playful .ts-btn--main.ts-btn--pressed{border-image:var(--kb-btn)}
+.ts-style-playful .ts-btn--focus{box-shadow:0 0 0 var(--ts-space-1) var(--ts-accent)}
 
 /* ----- Icon button: a disc in a 48 pt target ----- */
 .ts-ibtn{box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--ts-space-1);min-width:var(--ts-touch-target);
@@ -72,11 +72,11 @@
 .ts-motion-reduced .ts-ibtn__disc{transition:background-color var(--ts-duration-fade) linear}
 .ts-motion-reduced .ts-ibtn:active .ts-ibtn__disc{scale:1}
 /* Playful: the ink outline and the hard shadow come from the tokens (0 in Premium); a press sinks the disc */
-.ts-look-playful .ts-ibtn:active .ts-ibtn__disc,.ts-look-playful .ts-ibtn--pressed .ts-ibtn__disc{scale:1;translate:var(--ts-outline-width) var(--ts-outline-width);box-shadow:none}
+.ts-style-playful .ts-ibtn:active .ts-ibtn__disc,.ts-style-playful .ts-ibtn--pressed .ts-ibtn__disc{scale:1;translate:var(--ts-outline-width) var(--ts-outline-width);box-shadow:none}
 /* P3.4a2: plain, the glyph on its panel with no disc ground (a player's transport: the guide's dock); outline, a hairline ring and no ground;
    main over a picture, the light disc and the dark glyph (the media chrome's one Play) */
 .ts-ibtn--plain .ts-ibtn__disc,.ts-ibtn--outline .ts-ibtn__disc{background:var(--ts-clear);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .ts-ibtn--outline .ts-ibtn__disc{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-hair)}
 .ts-ibtn--plain.ts-ibtn--over-media .ts-ibtn__disc,.ts-ibtn--outline.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-clear);color:var(--ts-on-scrim)}
 .ts-ibtn--main.ts-ibtn--over-media .ts-ibtn__disc{background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero);box-shadow:none}
-.ts-look-playful .ts-ibtn--plain .ts-ibtn__disc,.ts-look-playful .ts-ibtn--outline .ts-ibtn__disc{border-color:var(--ts-clear)}
+.ts-style-playful .ts-ibtn--plain .ts-ibtn__disc,.ts-style-playful .ts-ibtn--outline .ts-ibtn__disc{border-color:var(--ts-clear)}

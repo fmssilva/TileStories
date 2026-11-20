@@ -1,5 +1,5 @@
 // test11b (Playwright + the installed Edge): node tests/test11b.js -> PASS/FAIL per check. Merge round P3.3b2: the card's states, cues and
-// panels on the registry and the global styles (call 24), and 1.2's look assets. Real input: the profile bar (look, mode, text, motion), the
+// panels on the registry and the global styles (call 24), and 1.2's look assets. Real input: the scope bar (look, mode, text, motion), the
 // Editor's state rows and their Try buttons, the card's settings disc, a tap on an underlined word, the wall's Explore button, the App tab's rows.
 // [states] each loading look (skeleton, tiles, spinner), the offline banner, the done toast, the done button and the mascot's bubble is drawn
 //   by its registry part (states, message, button's done state, bubble) in Premium and Playful x light and dark, on its tokens;
@@ -28,7 +28,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();stateHide();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
     'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
+    'Object.assign(D.app.theme,{mode:"light",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"half",reset:true});ui.tab="card";ui.level=9;ui.op={s5states:true};renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
@@ -36,7 +36,9 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     console.log('MUTATION: the banner words #2B2B2B; the ring 1.3 s; the popup 14 px on white; the See it as label 12 px; no frame icon');
   }
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
-  const prof = async (look, mode, text) => { await bar(p, 'style', look); await bar(p, 'mode', mode); if (text) await bar(p, 'text', text) };
+  // a profile to look at and edit in: the Editor edits only on the visitor's defaults (P3.5b2a: off them it is view only), so each look
+  // and mode is made the default (App › 1.1 › The visitor's defaults), the scope bar then on it
+  const prof = async (look, mode, text) => { await R(`D.app.theme.style="${look}";D.app.theme.mode="${mode}";P.profile.style="${look}";P.profile.mode="${mode}";emit("profileChanged","test");renderAll(true);""`); await W(200); if (text) await bar(p, 'text', text) };
   // a token as the phone resolves it, read through the same property on a probe in the phone
   const tok = (prop, name) => R(`(function(){var e=document.createElement("div");e.style.setProperty(${JSON.stringify(prop)},"var(${name})");ph.appendChild(e);var v=getComputedStyle(e).getPropertyValue(${JSON.stringify(prop)});e.remove();return v})()`);
   const cs = (sel, prop, pseudo) => R(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});return e?getComputedStyle(e${pseudo ? ',' + JSON.stringify(pseudo) : ''}).getPropertyValue(${JSON.stringify(prop)}):"(none)"})()`);
@@ -65,7 +67,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await R('stateHide();""');
   const stLit = ['card/states.css', 'card/states.js'].map(f => [f, fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/<th style="width:\d+(px|%)">/g, '')])
     .map(([f, s]) => [f, (s.match(/#[0-9a-fA-F]{3,8}\b|rgba?\(|\b\d+(\.\d+)?px\b|\b\d*\.?\d+m?s\b(?![-\w])|cubic-bezier|["'>]✓ /g) || []).filter(x => !/^\d{3}0s$/.test(x))]).filter(x => x[1].length);
-  ok('[states] in Premium and Playful x light and dark (real clicks: the profile bar, the Editor\'s looks and Try), the loading skeleton, tiles and spinner are the states loader, the banner and the toast the message, the done button the button\'s done state, the mascot\'s words the bubble, the empty state the states empty with a button, the lost words a panel; each on its token',
+  ok('[states] in Premium and Playful x light and dark (real clicks: the scope bar, the Editor\'s looks and Try), the loading skeleton, tiles and spinner are the states loader, the banner and the toast the message, the done button the button\'s done state, the mascot\'s words the bubble, the empty state the states empty with a button, the lost words a panel; each on its token',
     stBad.length === 0, stBad.slice(0, 6));
   ok('[states] ...card/states.css and states.js write no colour, px size, duration, curve or ✓ of their own', stLit.length === 0, stLit);
 

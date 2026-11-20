@@ -2,7 +2,7 @@
 // and dark, the fixed values, the static scan, §4's table: in the core set) and tests/test11d.js (Text S and L, Family, Expert, Reduced,
 // the loops under Reduced, each value following its token). require('./reachcard')('looks' | 'more').
 // What it reads (merge round P3.3b2): every card part of §4's table (P3.3a's chrome, P3.3b1's blocks, the Media frame, the viewer and the player, this
-// round's states, cues and panels) is shown and read, with every profile option switched by the profile bar with real clicks (look,
+// round's states, cues and panels) is shown and read, with every profile option switched by the scope bar with real clicks (look,
 // mode, text size, audience, motion).
 // [reach-card] for each part, in each profile: each read value equals its token resolved for that profile (Playful's frames named where
 //   they replace a ground or a corner); a fixed value is the same in light and dark; under Reduced the part's loops stop;
@@ -92,7 +92,7 @@ const LOOKS = half === 'looks';
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(250) };
   await R('if(G.on)stopTour();closeOverlays();stateHide();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
     'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
+    'Object.assign(D.app.theme,{mode:"light",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"half",reset:true});ui.tab="card";ui.level=0;renderAll(false);""');
   await W(400);
   if (M) { await R('var st=document.createElement("style");st.textContent=".vset{background:#F8F6F2!important}";document.head.appendChild(st);""'); console.log('MUTATION: the Settings sheet\'s ground written #F8F6F2') }
@@ -106,7 +106,7 @@ const LOOKS = half === 'looks';
   const read = pt => J(`(function(){var res=function(prop,t){var e=document.createElement("div");e.style.setProperty(prop,t.indexOf("--")===0?"var("+t+")":t);ph.appendChild(e);var v=getComputedStyle(e).getPropertyValue(prop);e.remove();return v};
     return JSON.stringify(${JSON.stringify(pt.c)}.map(function(c){var e=ph.querySelector(c[0]);var a=c[3]&&typeof c[3].playful==="string"&&c[3].playful.indexOf("--")===0?res(c[1],c[3].playful):null;return[c[0],c[1],e?getComputedStyle(e).getPropertyValue(c[1]):"(missing)",res(c[1],c[2]),a]}))})()`);
   const readSel = list => J(`JSON.stringify(${JSON.stringify(list)}.map(function(c){var e=ph.querySelector(c[0]);return e?getComputedStyle(e).getPropertyValue(c[1]):"(missing)"}))`);
-  // the profiles, each set by the profile bar's real clicks
+  // the profiles, each set by the scope bar's real clicks
   const PROF = LOOKS ? [['style', 'premium', 'mode', 'light'], ['style', 'premium', 'mode', 'dark'], ['style', 'playful', 'mode', 'light'], ['style', 'playful', 'mode', 'dark']] :
     [['style', 'premium', 'mode', 'light', 'text', 's'], ['text', 'l'], ['text', 'm', 'audience', 'family'], ['audience', 'expert'], ['audience', 'explorer', 'motion', 'reduced']];
   const bad = [], fixedSeen = {}, redBad = [];
@@ -135,7 +135,7 @@ const LOOKS = half === 'looks';
   }
   const fixedBad = Object.keys(fixedSeen).filter(k => new Set(fixedSeen[k]).size !== 1).map(k => k + ' ' + JSON.stringify(fixedSeen[k]));
   await bar(p, 'motion', 'phone'); await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light');
-  ok(`[reach-card] every card part (${PARTS.length}), its ${PARTS.reduce((s, x) => s + x.c.length, 0)} values, in ${PROF.length} profiles set by the profile bar (${LOOKS ? 'Premium and Playful x light and dark' : 'Text S and L, Family, Expert, Reduced'}): each equals its token as resolved for that profile`, bad.length === 0, bad.slice(0, 8));
+  ok(`[reach-card] every card part (${PARTS.length}), its ${PARTS.reduce((s, x) => s + x.c.length, 0)} values, in ${PROF.length} profiles set by the scope bar (${LOOKS ? 'Premium and Playful x light and dark' : 'Text S and L, Family, Expert, Reduced'}): each equals its token as resolved for that profile`, bad.length === 0, bad.slice(0, 8));
   if (LOOKS) ok('[reach-card] ...the fixed values (the grabber over the hero, the hero\'s words and shade, the discs over the hero, the viewer) are the same in light and dark', fixedBad.length === 0, { fixedBad: fixedBad.slice(0, 4) });
   else ok('[reach-card] ...under Reduced the parts\' loops stop (the Open Row\'s nudge, Who\'s exploring\'s entrance, the skeleton, the ring; the tip only fades)', redBad.length === 0, { redBad: redBad.slice(0, 4) });
 

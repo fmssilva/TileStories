@@ -1,6 +1,6 @@
 // test11e (Playwright + the installed Edge): node tests/test11e.js -> PASS/FAIL per check. Merge round P3.4a: call 25's global styles
 // (G13-G24), the guide's groups in Settings by named slot, the guide's text at 13 at Text S, the guide's files on the tokens and its icons
-// on uiIcon(). Real input: the profile bar (look, mode, text, motion), the Editor's rows (the page chips' Section dot, the components'
+// on uiIcon(). Real input: the scope bar (look, mode, text, motion), the Editor's rows (the page chips' Section dot, the components'
 // options), the card's settings disc and every guide group's own segment or switch in Settings, a swipe of a chip row.
 // [chips] G13: the chosen page chip shows a ✓ and no dot (the use's Section dot, Hide by default; Show by a real click brings it back); the
 //   kit's filter chips keep their dot; G14: an overflowing row fades at its edge and pads its end, a row that fits does not, the fade goes
@@ -37,7 +37,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
     'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
+    'Object.assign(D.app.theme,{mode:"light",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});ui.tab="card";ui.level=9;renderAll(false);""';
   await R(reset); await W(500);
   if (M) {

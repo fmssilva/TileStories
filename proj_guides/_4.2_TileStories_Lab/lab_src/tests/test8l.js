@@ -31,7 +31,7 @@ const url = labUrl('#probe');
   await R('D.words.ov["r:r9"].family.reviewed=false');
   // 3. the looks per audience and a hidden block
   await R('ui.view="card";renderAll(false)');
-  const looks = await R('[themePicks().roundness,themePicks().look,ph.dataset.orn,getComputedStyle(scr.querySelector(".ts-opener__eyebrow"),"::before").content]');
+  const looks = await R('[themePicks().roundness,themePicks().style,ph.dataset.orn,getComputedStyle(scr.querySelector(".ts-opener__eyebrow"),"::before").content]');
   ok('Family: its look Playful (round corners, its type one step larger), tile stickers on the eyebrows (App › Profiles › Audience)', looks[0] === 'round' && looks[1] === 'playful' && looks[2] === 'stickers' && looks[3] !== 'none', looks);
   await R('P.profile.audience="expert";renderAll(false)');
   ok('Expert: the quiz is hidden; its named roundness Sharp; no ornaments', await R('getComputedStyle(scr.querySelector(\'[data-ref="b:b_quiz"]\')).display==="none"&&themePicks().roundness==="sharp"&&ph.dataset.orn==="off"'));
@@ -69,9 +69,9 @@ const url = labUrl('#probe');
     ok(`${dark ? 'dark' : 'light'}: the first card's words at 4.5:1 or more`, c >= 4.5, c);
   }
   await R('P.profile.mode="phone";P.profile.asked=true;renderAll(false)');
-  // 7. the profile bar: Audience
+  // 7. the scope bar: Audience
   await bar(p, 'audience', 'family'); await p.waitForTimeout(300);
-  ok('The profile bar: one tap previews as Family', await R('P.profile.audience') === 'family');
+  ok('The scope bar: one tap previews as Family', await R('P.profile.audience') === 'family');
   await R('P.profile.audience="explorer";renderAll(false)');
   // 8. the Editor: 6 · Audiences; Specific Marker > 4 · Audiences with its coverage, an override's editor, Draft with AI and its flags
   ok('Editor: App › 1.1 Profiles holds the audiences\' definitions, 1.3 Screens Who\'s exploring (its words) and Audience in Settings; Detail Card › 6 · See it as after Card Controls', await R('ui.tab="app";ui.level=9;ui.op={};renderEditor();var a=ed.querySelector(\'[data-fo="ap:prof"]\'),sc=ed.querySelector(\'[data-fo="n:1.3"]\'),ok1=!!a&&!!sc&&!!sc.querySelector(\'[data-fo="s8onb"]\')&&!!sc.querySelector(\'[data-fo="s8set"]\')&&!!a.querySelector(\'[data-fo="s8look"]\');ui.tab="card";ui.level=1;renderEditor();var s=ed.querySelector(\'[data-fo="s8"]\');ok1&&!!s&&ed.querySelector(\'[data-fo="s5"]\').nextElementSibling===s&&/See it as/.test(s.textContent)&&(TXO.s8onb||[]).length===9&&(TXO.s8set||[]).length===11'));

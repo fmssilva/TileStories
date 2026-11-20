@@ -3,7 +3,7 @@
    the Editor's one write point (core/undo.js). B's pattern, with W's good widgets ported onto it: the read-only row, the scope slot and the
    look-over-Premium mark (bold, a blue bar, ↺: only where a look keeps its own value over Premium, as a Prefab Variant does), the swatch
    row (a closed list), the developer-only colour row with its contrast badge, the foldout's lazy body and header actions, one badge set,
-   the planned fold, and the profile bar. W's checkbox is dropped: a boolean is a two-button segment (On / Off); W's per-POI override
+   the planned fold, and the scope bar. W's checkbox is dropped: a boolean is a two-button segment (On / Off); W's per-POI override
    marking is dropped (a POI picks a named style).
    check_structure.js counts a widget built outside this file (0 allowed).
    Unity: one UI Toolkit control each in the POI Editor: row = DrawEditorRow, seg = a two-to-four-button segment (a Toggle as On / Off),
@@ -106,29 +106,65 @@ function pseg(path,vals,labels){return seg("@"+path,vals,labels,String(pv(path))
 function psel(path,opts){return sel("@"+path,opts,String(pv(path)))}
 function pslider(path,min,max,step){return slider("@"+path,min,max,step,pv(path))}
 
-/* ---------- the profile bar (THEME_MAP.md §3-4; W's renderProfileBar): one line above the tabs ----------
-   Style (its label still Look) · Mode · Audience · Visit length (its label still Time) · Text · Motion · Language (Auto: no pick). Each choice is the visitor's (P.profile, the same field Settings and Who's
-   exploring write: setProfile), previews on the phone at once, and scopes the design rows: App › Free colours save into its look and
-   mode. The device and camera switches stay on the preview bar over the phone. Lab-only: the Editor's tool, never in Unity. */
-var PBAR_LABEL={style:{auto:"Auto",premium:"Premium",playful:"Playful"},mode:{phone:"Phone",light:"Light",dark:"Dark"},audience:{family:"Family 7-11",explorer:"Explorer",expert:"Expert"},
-  length:{quick:"Quick",classic:"Classic",deep:"Deep"},text:{phone:"Phone",s:"S",m:"M",l:"L",xl:"XL"},motion:{phone:"Phone",reduced:"Reduced"},lang:{"":"Auto"}};
-/* the motion the phone shows now (services/motion.js's level), beside the visitor's pick */
-var PBAR_MOTION={follow:"Moving",calm:"Calm",reduced:"Still"};
-function profileBar(){var r=profileNow(),p=P.profile,looks=["auto"].concat(themeOptions("look").map(function(o){return o.option})),langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code});
-  var grp=function(k,label,tip,vals,cur,lock,extra){return '<div class="pgrp" data-pgrp="'+k+'" title="'+esc(tip)+'"><span class="pl">'+label+'</span>'+
-      segOf(vals.map(function(v){return{attrs:'data-pf="'+k+'|'+v+'"',label:esc(PBAR_LABEL[k]&&PBAR_LABEL[k][v]||v.toUpperCase()),on:cur===v,off:lock&&cur!==v}}),"pseg")+(extra||"")+'</div>'};
-  return grp("style","Look","The visitor's look; the design rows save into it. Auto: the audience's ("+r.style+" now)",looks,p.style,false,p.style==="auto"?'<span class="pauto">'+esc(PBAR_LABEL.style[r.style]||r.style)+'</span>':"")+
-    grp("mode","Mode","The visitor's light or dark; colours save into the mode shown ("+r.mode+" now)",PROFILE_MODES,p.mode,false,p.mode==="phone"?'<span class="pauto">'+esc(PBAR_LABEL.mode[r.mode])+'</span>':"")+
-    grp("audience","Audience","Who's exploring (age band "+r.ageBand+"): App › Profiles › Audience is its definition",PROFILE_AUDIENCES,r.audience)+
-    grp("length","Time",r.lengthLocked?"Expert forces Deep: Expert content is denser and longer":"The visit's time (empty: the audience's own)",PROFILE_LENGTHS,r.length,r.lengthLocked,r.lengthLocked?'<span class="pauto plock">Expert: Deep</span>':"")+
-    grp("text","Text","Text size: every text, one step (S 0.9, M 1, L 1.2, XL 1.36); Phone previews as M",PROFILE_TEXTS,p.text)+
-    grp("motion","Motion","Reduce Motion: the phone's, or still. Now "+motionLevelOf(r.motion)+(r.motion.why?", by "+r.motion.why:"")+" (the wall's Motion level: App › Depth and motion; the phone's: the preview bar)",PROFILE_MOTIONS,p.motion,false,
-      '<span class="pauto">'+esc(PBAR_MOTION[motionLevelOf(r.motion)])+(r.motion.why?" · "+esc(r.motion.why):"")+'</span>')+
-    (langs.length>1?grp("lang","Language","The visitor's language. Auto: no pick, the wall's Opens in decides (Languages & Terms); now "+langNow().lang.toUpperCase()+", "+langNow().why,[""].concat(langs.map(function(l){return l.code})),p.lang,false,p.lang?"":'<span class="pauto">'+esc(langNow().lang.toUpperCase())+'</span>'):"")}
-function renderProfileBar(){var b=document.getElementById("pbar");if(!b){var t=document.querySelector(".utabs");if(!t)return;b=document.createElement("div");b.id="pbar";b.className="pbar";b.setAttribute("aria-label","The profile bar: the visitor's profile, previewed on the phone");t.before(b)}
-  b.innerHTML=profileBar()}
-on("renderEditor.after",renderProfileBar);on("profileChanged",renderProfileBar);
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pbar [data-pf]");if(!t||t.disabled)return;var q=t.dataset.pf.split("|");
-  setProfile(q[0],q[1]);
+/* ---------- the scope bar (merge P3.5b2a, calls 32-35; EDITOR_INDEX 0 · Editor tools; THEME_MAP.md §3-4): one line above the tabs ----------
+   The five dimensions, fixed and in core/scope.js's order (Style · Mode · Language · Audience · Visit length), each tab listing only its
+   options (no "All", no base: every option is equal, call 33 a), the visitor's default marked (App › 1.1 Profiles › The visitor's
+   defaults). It shows and writes the ONE profile, P.profile (call 32 D1): a pick here previews on the phone at once, and a pick in the
+   phone's Settings moves it (with "A pick in the phone's Settings" on Only previews, the bar holds its own options: ui.scopeHold). A
+   follow pick (Phone, the audience's own) shows the option it resolves to, tagged "· Phone" or "· Family's". Text size and Reduce motion
+   are preview only, set apart: not dimensions. Off a default the Editor is view only (call 33 i): the line under the bar names why,
+   with "Back to the defaults" (editor/shell.js blocks the edits). The options' words are the phone's own (the word table, in English,
+   the Editor's language; the visitor reads them in every language); the dimensions' names are the Editor's.
+   Unity: the POI Editor's scope bar (an Editor tool; its preference in EditorPrefs). */
+var SCOPE_TAB_NAME={style:"Style",mode:"Mode",lang:"Language",audience:"Audience",length:"Visit length"};
+// A word of the phone's table in English (the Editor's language)
+function scopeWord(k){var w=D.words.tx[k];return w?w.en:k}
+// One option's name on the bar: the phone's own word for it (a language: its code)
+function scopeOptName(dim,v){if(dim==="lang")return String(v).toUpperCase();return scopeWord({style:"style_",mode:"mode_",audience:"aud_",length:"length_",text:"text_"}[dim]+v)}
+// The profile the bar shows: P.profile, or the options it holds while the phone previews a Settings pick
+function scopeBarProfile(){return ui.scopeHold||P.profile}
+// Why the Editor is view only now: the dimensions off their default (their keys), ["settings"] while the bar holds; [] = editing
+function barOff(){return ui.scopeHold?["settings"]:profileOffDefaults()}
+// A dimension's follow tag: "Phone" (mode, language) or the audience's own ("Family's"), else ""
+function scopeFollow(dim,p){if(dim==="mode"&&p.mode==="phone"||dim==="lang"&&p.lang==="phone")return scopeWord("mode_phone");
+  /* the audience's own: tagged only when the audience has one (Explorer's style is the default style itself) */
+  var a=profileDims(p).audience,A=D.app.audiences[a]||{};if(dim==="style"&&p.style==="auto"&&A.style||dim==="length"&&!p.length&&A.length)return scopeWord("aud_"+a)+"'s";return ""}
+// The bar's HTML: the five tabs, the preview-only options and the Settings row apart, the view-only line
+function scopeBar(){var p=scopeBarProfile(),now=profileDims(p),def=profileDims(profileDefaults()),r=profileOptions(p,D.app,wallThemeAt(null),profileEnv()),
+    opts={style:themeOptions("style").map(function(o){return o.option}),mode:D.theme.modes.map(function(m){return m.key}),
+      lang:(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}).map(function(l){return l.code}),audience:PROFILE_AUDIENCES,length:PROFILE_LENGTHS};
+  var tab=function(k){var lock=k==="length"&&r.lengthLocked,f=scopeFollow(k,p);
+    return '<div class="pgrp" data-pgrp="'+k+'"><span class="pl">'+SCOPE_TAB_NAME[k]+'</span>'+
+      segOf(opts[k].map(function(v){return{attrs:'data-pf="'+k+'|'+v+'"'+(def[k]===v?' data-def="1" title="The visitor\'s default (App › 1.1 Profiles)"':""),label:esc(scopeOptName(k,v)),on:now[k]===v,off:lock&&now[k]!==v}}),"pseg")+
+      (lock?'<span class="pauto plock">'+esc(scopeWord("aud_expert"))+': '+esc(scopeOptName("length","deep"))+'</span>':f?'<span class="pauto" data-follow="'+k+'">· '+esc(f)+'</span>':"")+'</div>'};
+  var prev=function(k,label,vals,words){return '<div class="pgrp" data-pgrp="'+k+'"><span class="pl">'+label+'</span>'+
+      segOf(vals.map(function(v,i){return{attrs:'data-pf="'+k+'|'+v+'"',label:esc(words[i]),on:p[k]===v}}),"pseg")+'</div>'};
+  var off=barOff(),dimsNow=profileDims(P.profile),line=!off.length?"":'<div class="pline" role="status" data-viewonly="'+off.join(" ")+'"><b>View only:</b> '+
+      (off[0]==="settings"?"the phone previews a pick in its Settings; the bar keeps its options":
+        off.map(function(d){return SCOPE_TAB_NAME[d]+" is on "+esc(scopeOptName(d,dimsNow[d]))}).join(", "))+
+      (ui.scopeHold?' <button type="button" class="pbtn" data-pfhold="back">Back to the bar</button>':"")+
+      ' <button type="button" class="pbtn" data-pfback="1">Back to the defaults</button></div>';
+  return '<div class="ptabs">'+SCOPE_DIMS.map(tab).join("")+'</div>'+
+    '<div class="papart"><span class="pl pl--apart" title="Not dimensions: no value is ever written per text size or motion; they only change what the phone shows">Preview only</span>'+
+      prev("text","Text size",PROFILE_TEXTS,PROFILE_TEXTS.map(function(t){return scopeWord("text_"+t)}))+
+      prev("motion","Reduce motion",PROFILE_MOTIONS,[scopeWord("mode_phone"),scopeWord("reduce_on")])+
+      '<div class="pgrp pgrp--pick" data-pgrp="settings" title="Moves the bar (the default): the bar and the phone\'s Settings are one profile. Only previews: the phone shows the pick, the bar keeps its options and the Editor is view only until Back to the bar."><span class="pl">A pick in the phone\'s Settings</span>'+
+      segOf([["move","Moves the bar"],["preview","Only previews"]].map(function(o){return{attrs:'data-pfset="'+o[0]+'"',label:o[1],on:ui.scopeSettings===o[0]}}),"pseg")+'</div></div>'+line}
+/* 0 · Editor tools › "A pick in the phone's Settings": Moves the bar (default) | Only previews (an Editor preference, never in D) */
+ui.scopeSettings="move";ui.scopeHold=null;
+// Draw the bar above the tabs; the Editor's view-only class follows it
+function renderScopeBar(){var b=document.getElementById("pbar");if(!b){var t=document.querySelector(".utabs");if(!t)return;b=document.createElement("div");b.id="pbar";b.className="pbar";
+    b.setAttribute("aria-label","The scope bar: the options the Editor shows and the phone previews");t.before(b)}
+  b.innerHTML=scopeBar();ed.classList.toggle("ed--viewonly",barOff().length>0)}
+on("renderEditor.after",renderScopeBar);on("profileChanged",renderScopeBar);
+/* Only previews: the bar holds the profile as it was before the first Settings pick changes it */
+on("profileChanging",function(k,v,src){if(src==="settings"&&ui.scopeSettings==="preview"&&!ui.scopeHold)ui.scopeHold=JSON.parse(JSON.stringify(P.profile))});
+// Leave the hold: the profile's five dimensions back on the bar's options
+function scopeHoldBack(){if(!ui.scopeHold)return;var h=ui.scopeHold;ui.scopeHold=null;SCOPE_DIMS.forEach(function(k){P.profile[k]=h[k]});emit("profileChanged","bar")}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pbar [data-pf],#pbar [data-pfback],#pbar [data-pfhold],#pbar [data-pfset]");if(!t||t.disabled)return;
+  if(t.dataset.pfset){ui.scopeSettings=t.dataset.pfset;if(ui.scopeSettings==="move")scopeHoldBack();renderScopeBar();return}
+  if(t.dataset.pfhold){scopeHoldBack();renderAll(true);return}
+  if(t.dataset.pfback){ui.scopeHold=null;profileToDefaults();renderAll(true);return}
+  var q=t.dataset.pf.split("|");scopeHoldBack();setProfile(q[0],q[1],"bar");
   /* light / dark only repaints (every marked root swaps its class); the rest redraws the Editor and the phone */
   if(q[0]==="mode")modeInPlace();else renderAll(true)});

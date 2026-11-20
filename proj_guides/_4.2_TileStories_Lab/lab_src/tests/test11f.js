@@ -1,13 +1,13 @@
 // test11f (Playwright + the installed Edge): node tests/test11f.js -> PASS/FAIL per check. Merge round P3.4a2: the guide's parts on the
 // registry (call 7), Ask about the view's suggestion chips, the open dock's eyebrow at Text XL, the section icons on uiIcon(), and the
-// reach test's guide half (COMPONENT_MAP.md §4). Real input: the profile bar (look, mode, text), the Editor's component rows (App › 1.2),
+// reach test's guide half (COMPONENT_MAP.md §4). Real input: the scope bar (look, mode, text), the Editor's component rows (App › 1.2),
 // the ✦ and its menu, a tap on a suggestion chip.
 // [guide-parts] each part of WHAT 2 is a registry part (its root and its controls carry the component's class: the dock's controls, chips
 //   and Mini progress; the beat card and its answers; the Stop toast, its question and the tips toast; the tour end's panel, questions,
 //   actions and chevron; the game row; the ✦ menu; Ask about the view), and one option of its component, set by a real click on its
 //   Editor row, changes it on the phone (the icon button's Shape, the bubble's Signed, the message's Place, the panel's Dark panels' light,
 //   the button's Shape, the list's Dividers, the chip row's Edge fade);
-// [reach-guide] each of those parts, in Premium and Playful x light and dark (the profile bar), reads its token: a value equals the
+// [reach-guide] each of those parts, in Premium and Playful x light and dark (the scope bar), reads its token: a value equals the
 //   token resolved for that profile; and §4's guide rows name every part checked here;
 // [cchips] Ask about the view's suggestions are chips: a 44 px hit area or more (probed), the suggestion chip's ground and words, and a
 //   real tap on one asks;
@@ -37,7 +37,9 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     'LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";P.profile.motion="phone";' +
     'D.guide.voice.set="device";D.guide.panel="dock";D.guide.mascot=true;D.guide.chips=true;D.guide.pSpeed=true;D.guide.pWords="prompter";D.guide.captions=true;D.wall.camCfg.chips=true;' +
     'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});renderAll(false);""';
-  const pf = async (k, v) => { await bar(p, k, v); };
+  // a style or a mode to edit in: the Editor edits only on the visitor's defaults (P3.5b2a: off them it is view only), so the pick is
+  // made the default first (App › 1.1 › The visitor's defaults), then the scope bar's real click; text and motion are the bar's alone
+  const pf = async (k, v) => { if (k === 'style' || k === 'mode') await R(`D.app.theme.${k}="${v}";P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";emit("profileChanged","test");renderAll(true);""`); await bar(p, k, v) };
   await R(reset); await pf('style', 'premium'); await pf('mode', 'light'); await pf('text', 'm');
   if (M) {
     await R('gbMenuHtml=function(){return\'<div class="gbmenu" role="menu">\'+gbItems().map(function(k){return\'<button type="button" role="menuitem" data-gbgo="\'+k+\'">\'+uiIcon(GBICO[k])+\'<span>\'+TXH("gb_"+k)+\'</span></button>\'}).join("")+\'</div>\'};' +
@@ -86,7 +88,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     ['dock: the icon button\'s Shape', 'iconButton', 'shape', 'circle', 'rounded', async () => { await R(reset); await R(SC.dockOpen('ink')); await W(500) }, 'var e=ph.querySelector(".gdock .gd-play .ts-ibtn__disc");e?getComputedStyle(e).borderTopLeftRadius:"missing"'],
     ['beat card: the bubble\'s Signed', 'bubble', 'signed', 'on', 'off', () => show('beat'), 'ph.querySelector(".gdbeat .ts-bubble__sign")?"signed":"unsigned"'],
     ['Stop toast: the message\'s Place', 'message', 'place', 'bottom', 'top', () => show('stop'), 'var t=ph.querySelector(".gtoast");t?(t.getBoundingClientRect().top-ph.getBoundingClientRect().top<ph.getBoundingClientRect().height/2?"top":"bottom"):"missing"'],
-    ['the guide\'s panel: the panel\'s Dark panels\' light (dark mode; call 28 G36: the guide\'s panels take it, the tour end stays None)', 'panel', 'light', 'aurora', 'none', async () => { await R('P.profile.mode="dark";emit("profileChanged","mode");""'); await show('dockOpen') }, 'var e=ph.querySelector(".gdock");e?(e.className.match(/sk-\\w+/)||["none"])[0]:"missing"'],
+    ['the guide\'s panel: the panel\'s Dark panels\' light (dark mode; call 28 G36: the guide\'s panels take it, the tour end stays None)', 'panel', 'light', 'aurora', 'none', async () => { await R('D.app.theme.mode="dark";P.profile.mode="dark";emit("profileChanged","mode");""'); await show('dockOpen') }, 'var e=ph.querySelector(".gdock");e?(e.className.match(/sk-\\w+/)||["none"])[0]:"missing"'],
     ['game row: the button\'s Shape', 'button', 'shape', 'pill', 'rounded', () => show('game'), 'var e=ph.querySelector(".ga-row .ga-btn");e?getComputedStyle(e).borderTopLeftRadius:"missing"'],
     ['✦ menu: the list\'s Dividers', 'list', 'dividers', 'inset', 'none', menu, 'var e=ph.querySelectorAll(".gbmenu .ts-row")[1],m=e&&e.querySelector(".ts-row__main");m?getComputedStyle(m).borderTopWidth:"missing"'],
     ['Ask about the view: the chip row\'s Edge fade', 'chipRow', 'edge', 'fade', 'none', () => show('view'), 'var e=ph.querySelector(".ca-chips");e?getComputedStyle(e,"::after").content:"none"']
@@ -95,7 +97,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   for (const [name, id, key, d0, d1, open, read] of OPTS) {
     await opt(id, key, d1); await open(); const a = await R(read);
     await opt(id, key, d0); await open(); const z = await R(read);
-    if (name.indexOf('dark') >= 0) await R('P.profile.mode="phone";emit("profileChanged","mode");""');
+    // dark is made the visitor's default for this option (the Editor edits only on the defaults, P3.5b2a), then put back
+    if (name.indexOf('dark') >= 0) await R('D.app.theme.mode="light";P.profile.mode="phone";emit("profileChanged","mode");""');
     optSeen[name] = [a, z]; if (a === z || a === 'missing' || z === 'missing') optBad.push(name + ': ' + a + ' / ' + z);
   }
   ok('[guide-parts] ...one option of each part\'s component, set by a real click on its Editor row (App › 1.2), changes it on the phone (and its default puts it back)', optBad.length === 0, { optBad, optSeen });
@@ -122,7 +125,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     }
   }
   await R(reset); await pf('style', 'premium'); await pf('mode', 'light');
-  ok(`[reach-guide] every guide part of WHAT 2 (${RG.length} rows of §4), ${rgN} values in Premium and Playful x light and dark (the profile bar): each equals its token as resolved for that profile`, rgBad.length === 0 && rgN > 60, rgBad.slice(0, 8));
+  ok(`[reach-guide] every guide part of WHAT 2 (${RG.length} rows of §4), ${rgN} values in Premium and Playful x light and dark (the scope bar): each equals its token as resolved for that profile`, rgBad.length === 0 && rgN > 60, rgBad.slice(0, 8));
   const cm = fs.readFileSync(path.join(__dirname, '..', 'COMPONENT_MAP.md'), 'utf8'), t4 = cm.slice(cm.indexOf('## 4 · The reach test'), cm.indexOf('## 5 ·'));
   const g4 = t4.slice(t4.indexOf('| **The guide**')), rows4 = (g4.match(/^\| [^*|][^|]*\|/gm) || []).map(r => r.slice(2, -1).trim()), miss4 = RG.map(r => r[0]).filter(r => rows4.indexOf(r) < 0);
   ok('[reach-guide] ...§4\'s guide rows name every part read here', miss4.length === 0, miss4);

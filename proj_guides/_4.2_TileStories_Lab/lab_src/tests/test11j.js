@@ -94,7 +94,9 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(250) };
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
     'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});renderAll(false);""';
-  const pf = async (k, v) => { await bar(p, k, v) };
+  // a style or a mode to edit in: the Editor edits only on the visitor's defaults (P3.5b2a: off them it is view only), so the pick is
+  // made the default first (App › 1.1 › The visitor's defaults), then the scope bar's real click; text and motion are the bar's alone
+  const pf = async (k, v) => { if (k === 'style' || k === 'mode') await R(`D.app.theme.${k}="${v}";P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";emit("profileChanged","test");renderAll(true);""`); await bar(p, k, v) };
 
   // [halo]
   const def = await J('JSON.stringify({focus:pv("D.app.theme.focus")})');
@@ -149,7 +151,7 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   }
   // the ring's colour against every ground the phone's controls sit on (the theme's grounds), the four looks
   const ct = await J('var G4=[["premium","light"],["premium","dark"],["playful","light"],["playful","dark"]],GR=["--ts-bg","--ts-surface","--ts-surface-2","--ts-sheet-open","--ts-panel","--ts-tonal","--ts-bar"],out={};' +
-    'G4.forEach(function(lm){var look=themeOption("look",lm[0]),pk=Object.assign({look:lm[0],focus:"halo"},look.picks||{}),t=themeResolve(lm[1],pk),a=themeRgba(t["--ts-accent"]),tf=+t["--ts-tint-focus"]||(t["--ts-tint-focus"]==="--ts-tint-cue"?+t["--ts-tint-cue"]:100),r={};' +
+    'G4.forEach(function(lm){var look=themeOption("style",lm[0]),pk=Object.assign({style:lm[0],focus:"halo"},look.picks||{}),t=themeResolve(lm[1],pk),a=themeRgba(t["--ts-accent"]),tf=+t["--ts-tint-focus"]||(t["--ts-tint-focus"]==="--ts-tint-cue"?+t["--ts-tint-cue"]:100),r={};' +
     'GR.forEach(function(g){var c=themeRgba(t[g]);if(!c)return;var base=c[3]<1?themeOver(c,themeRgba(t["--ts-bg"])):c;r[g]=+themeContrast([a[0],a[1],a[2],tf/100],base).toFixed(2)});out[lm.join(" ")]=r});JSON.stringify(out)');
   const under = []; Object.entries(ct).forEach(([k, r]) => Object.entries(r).forEach(([g, v]) => { if (v < 3) under.push(k + ' ' + g + ' ' + v) }));
   ok('[halo] Focus ring = Halo (real click), a real Tab onto a phone chip, the four looks: the ring is the full accent (2 px, alpha 1, --ts-tint-focus 100) and holds 3:1 as seen (the ring\'s pixel against the gap\'s)', haloBad.filter(x => /ring/.test(x) && !/halo element/.test(x)).length === 0, { bad: haloBad, seen });

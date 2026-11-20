@@ -3,9 +3,9 @@
 // [click] Settings › Português (a real tap) changes every speaker and every label: P.profile.lang through setProfile, the phone's lang
 //   attribute pt-PT, the Settings panel's words, a step's caption, a tip, the card's words, the tour's end, the speed chip's "1,5×", the
 //   recognition's and the AI's locale (read through the probe: the agent's and the view's context, the AI's language);
-// [forget] Forget (Detail Card › 0 · Preview & Test, a real click) brings the opening language back (no pick: the phone's);
+// [forget] Forget (Detail Card › 0 · Preview & Test, a real click) brings the opening language back (the default: Phone);
 // [phone] the preview bar's phone language (real taps) at pt-BR with Opens in = The phone's: a first open is in Portuguese ("phone, another
-//   region"); Same language, another region = The fallback (a real click in Languages & Terms): English; Undo: Portuguese again; Opens in
+//   region"); Same language, another region = The fallback (a real click in Languages & Terms): English; Undo: Portuguese again; 1.1 › Language (Opens in, its one home)
 //   = The fallback: English, Undo back;
 // [locale] a language's locale (Languages & Terms, a real pick): pt-BR is the phone's lang attribute, the AI's and the recognition's
 //   locale; Undo: pt-PT; each language Ready for visitors (EN, PT);
@@ -35,12 +35,12 @@ const url = labUrl('#probe');
   }
   const BASE = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=true;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;';
   await R(BASE + 'profileForget();P.profile.asked=true;LAB.phone.lang="en-GB";pointOpen("painting");goScreen("card",{stop:"half",reset:true});renderAll(false);""');
-  ok('[click] the start: no pick, an en-GB phone: English, the phone\'s', await R('var n=langNow();n.lang==="en"&&n.why==="phone"&&P.profile.lang===""&&ph.getAttribute("lang")==="en-GB"'), await R('[langNow(),ph.getAttribute("lang")]'));
+  ok('[click] the start: the default pick Phone, an en-GB phone: English, the phone\'s', await R('var n=langNow();n.lang==="en"&&n.why==="phone"&&P.profile.lang==="phone"&&ph.getAttribute("lang")==="en-GB"'), await R('[langNow(),ph.getAttribute("lang")]'));
 
   // ---------- [click] ----------
   await R('setOverlay("settings",true);renderPhone(true);""'); await until('!!ph.querySelector(".vset .vlang")', 3000);
   await tap('.vset .vlang [data-vis="lang|pt"]'); await until('!!ph.querySelector(".vset")', 2000);
-  const c1 = await R('[P.profile.lang,langNow().why,ph.getAttribute("lang"),(ph.querySelector(".vset .ts-sheet__head b")||{}).textContent,withLang("pt",function(){return TXT("visitor_settings")})]');
+  const c1 = await R('[P.profile.lang,langNow().why,ph.getAttribute("lang"),(ph.querySelector(".vset .ts-sheet__head b")||{}).textContent,withLang("pt",function(){return TXT("settings_title")})]');
   ok('[click] Settings › Português (a real tap): P.profile.lang pt, "picked", the phone\'s lang pt-PT, the panel\'s title in Portuguese', c1[0] === 'pt' && c1[1] === 'picked' && c1[2] === 'pt-PT' && c1[3] === c1[4] && c1[3] !== 'Card settings', c1);
   await tap('.vset [data-gset="speed|1.5"]');
   const sp = await R('[].map.call(ph.querySelectorAll(".vset .vspeed button"),function(b){return b.textContent}).join(" ")');
@@ -64,7 +64,7 @@ const url = labUrl('#probe');
   await R('if(G.on)stopTour();closeOverlays();firstAnswer("teClose.answer");ui.tab="card";ui.op={s0:true,s0card:true};renderEditor();""');
   await tap('[data-forget]'); await W(300);
   const fg = await R('[P.profile.lang,langNow().lang,langNow().why,ph.getAttribute("lang")]');
-  ok('[forget] Forget (a real click): no pick, the opening language back (English, the phone\'s), the phone\'s lang en-GB', fg[0] === '' && fg[1] === 'en' && fg[2] === 'phone' && fg[3] === 'en-GB', fg);
+  ok('[forget] Forget (a real click): the default pick Phone, the opening language back (English, the phone\'s), the phone\'s lang en-GB', fg[0] === 'phone' && fg[1] === 'en' && fg[2] === 'phone' && fg[3] === 'en-GB', fg);
 
   // ---------- [phone] ----------
   await R(BASE + 'goScreen("card",{stop:"half",reset:true});renderAll(false);""');
@@ -77,8 +77,12 @@ const url = labUrl('#probe');
   ok('[phone] Same language, another region = The fallback (a real click): English', ph2[0] === 'fallback' && ph2[1] === 'en' && ph2[2] === 'fallback' && ph2[3], ph2);
   await tap('#undo'); const ph3 = await R('[D.wall.langs.near,langNow().lang]');
   ok('[phone] Undo: Use it again, Portuguese', ph3[0] === 'use' && ph3[1] === 'pt', ph3);
-  await tap('[data-set="@D.wall.langs.opensIn"][data-v="fallback"]'); const ph4 = await R('[D.wall.langs.opensIn,langNow().lang,!ed.querySelector(\'[data-set="@D.wall.langs.near"]\')]');
+  const ref = await R('!!ed.querySelector(\'.row.ref [data-gonode^="1.1"]\')');
+  await R('ui.tab="app";ui.op={"ap:prof":true,"ap:defaults":true};renderEditor();""'); await W(200);
+  await tap('[data-set="@D.wall.langs.opensIn"][data-v="fallback"]'); await R('ui.tab="words";ui.op={w1:true};renderEditor();""'); await W(200);
+  const ph4 = await R('[D.wall.langs.opensIn,langNow().lang,!ed.querySelector(\'[data-set="@D.wall.langs.near"]\')]');
   await tap('#undo'); const ph5 = await R('[D.wall.langs.opensIn,langNow().lang]');
+  ok('[phone] Languages & Terms shows Opens in as a reference to 1.1 (its one home)', ref);
   ok('[phone] Opens in = The fallback: English (and the region row hides); Undo: the phone\'s, Portuguese', ph4[0] === 'fallback' && ph4[1] === 'en' && ph4[2] && ph5[0] === 'phone' && ph5[1] === 'pt', [ph4, ph5]);
 
   // ---------- [locale] ----------

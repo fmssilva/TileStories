@@ -17,7 +17,7 @@ test10r, test10s; `.reduce` is gone). §1 and §2 below are the audit at `86fae7
 - **The language is one field with no service.** `P.lang` (`core/state.js:92`, `"en"`) appears 108 times in 35 files. The
   word table is one: `D.words.tx`, about 750 keys, each `{en, pt}` (173 framework words from Unity's `CardStrings.asset`, about 580
   of the Lab's own; `core/words.js:383-386`), read by `L()` / `TXT()`. Around it:
-  - **7 kinds of writer** of `P.lang` (Settings, the profile bar, the Card tab's preview language, Hello's language chip, deleting
+  - **7 kinds of writer** of `P.lang` (Settings, the scope bar, the Card tab's preview language, Hello's language chip, deleting
     a language, and the Lab's tools and scenes that switch it for a moment); only the first 2 emit `profileChanged`;
   - **Forget does not reset it** (`phone/settings.js:7`);
   - **the opening language is never resolved:** `D.wall.langs.opensIn` (`card/languages.js:6`, "The phone's language when the wall
@@ -67,7 +67,7 @@ test10r, test10s; `.reduce` is gone). §1 and §2 below are the audit at `86fae7
 | Writer | Where | Emits `profileChanged` |
 |---|---|---|
 | Settings › Language (the visitor) | `phone/settings.js:18` → `card/controls.js:146` | yes |
-| The profile bar's Language | `editor/kit.js:118` | yes |
+| The scope bar's Language | `editor/kit.js:118` | yes |
 | The Card tab's Preview language | `editor/card-tab.js:86` | **no** (`renderAll` only) |
 | Hello's language chip (`D.guidance.items.<hello>.langChip`) | `guidance/present.js:363`, `:390` | **no** |
 | Lab-only, for a moment: the voice script, the voice test's lines, guidance's Editor, the words self-test | `guide/voice-script.js:19`, `guide/voice-test.js:3`, `guidance/editor.js:711`, `editor/selftest-texts.js:22` | no (they put it back) |
@@ -123,7 +123,7 @@ Columns: **Reads** = where the language is read; **Bypass** = a place that decid
 - **The knob's class** `ts-motion-follow` / `ts-motion-reduced` (`core/theme.js:274-281`, `:308`) carries the knob's pick only
   (never the visitor's or the phone's), and its tokens (`--ts-duration*` at 0 s) are read by no CSS.
 - **The bypass:** `core/base.css:297` `@media (prefers-reduced-motion:reduce){.mv{…}}` stills the card's entrances by the browser's
-  setting, whatever the profile says (the profile bar's Phone cannot be previewed as "off" on a computer set to reduce).
+  setting, whatever the profile says (the scope bar's Phone cannot be previewed as "off" on a computer set to reduce).
 - **The phone's setting cannot be previewed:** the Lab reads the computer's own setting; there is no Lab switch for "the phone asks
   for reduced" (the same for the phone's language, §1.1).
 
@@ -203,7 +203,7 @@ module wrote its own. The service gives them one vocabulary (§3.2).
 | `services/motion.js` | the Reduce Motion rule, the families and what each does under it, durations and easings by name, the scroll behaviour | `core/profile.js:48` (the rule's line), `card/motion.js:3` (`easeCss`), the 10 scroll ternaries |
 
 ### 3.1 · The language service (done, P2.3a: `services/language.js`, test10o, test10p)
-**The visitor's part:** `P.profile.lang` (decision 1), so the profile bar, Settings, Hello's chip and Forget go through `setProfile`
+**The visitor's part:** `P.profile.lang` (decision 1), so the scope bar, Settings, Hello's chip and Forget go through `setProfile`
 like every other choice, and one `profileChanged("lang")` follows each change. `P.lang` goes, with no alias.
 
 **The authored part, `D.wall.langs`** (unchanged keys, one new field):
@@ -353,7 +353,7 @@ In the kit's widgets (`editor/kit.js`). **Done** = exists at `86fae77`.
 and Motion (`:25`: The phone's / Reduced) write `P.profile` through `setProfile`; Forget clears both (the language today survives
 it). Both have `data-visitor`.
 
-**The profile bar** (`editor/kit.js`): Language and Motion (done); Language is `P.profile.lang`. Its Motion group shows the level now
+**The scope bar** (`editor/kit.js`, merge P3.5b2a): Language (a tab: the wall's languages, the phone's follow tagged "· Phone") and Reduce motion (preview only: Phone · On) (done); Language is `P.profile.lang`, the visitor's default App › 1.1 › The visitor's defaults › Language (Opens in's one home: Phone or the fallback); Settings offers Phone (`P.profile.lang` "phone": the phone's language, whatever Opens in says) and each language; Reduce motion's title is "Reduce motion" / "Reduzir movimento", its values Phone / On (Telemóvel / Ligado). Its Motion group shows the level now
 and its why (`motionNow()`: "Still · the phone"), in its tip too (done).
 
 **The preview bar (LAB):** two new stand-ins for the phone, so the "phone" options can be previewed on any computer:
@@ -362,7 +362,7 @@ and its why (`motionNow()`: "Still · the phone"), in its tip too (done).
 `profileEnv()` reads them before `matchMedia` and `navigator.language`. They are developer-only and say so.
 
 **Rows that go (done: removed):** the Card tab's Preview language (`editor/card-tab.js:17`, `:86`): it writes the visitor's language, the same as
-the profile bar (decision 8).
+the scope bar (decision 8).
 
 ## 5 · The order of work inside P2.3
 After P2.1 + P2.2 (the voice service), and beside VOICE_MAP §5.3 (the voice's Editor and Settings, about 8 files). Sizes are guesses.
@@ -444,7 +444,7 @@ Each is "which default for this Editor option", with the recommendation.
 7. **Under Reduce Motion, a transition fades or cuts.** Recommended default: **Fades** (0.2 s dissolve: Apple's guidance for Reduce
    Motion replaces slides and zooms with dissolves; the Lab already does it in the page opening, the dock and the teleprompter);
    **Cuts** (0 s, what Unity's `About.uss` and `CardPagerView` do today) as the option.
-8. **The Card tab's Preview language.** Recommended: **remove it**; the profile bar's Language is the preview, and it writes the
+8. **The Card tab's Preview language.** Recommended: **remove it**; the scope bar's Language is the preview, and it writes the
    same field. Unity's developer-only `CardSettings.preview_language` stays Unity's (it is the POI Editor's bar).
 9. **P2.3's size, for the Architect.** Recommended: **two rounds** (accepted, call 13; P2.3a done). P2.3a: the voice's Editor and Settings (VOICE_MAP §5.3) with the
    App tab's Settings and the language service (they share Settings, the App tab and the profile's `lang`). P2.3b: the motion

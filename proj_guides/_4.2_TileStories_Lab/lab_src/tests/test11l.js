@@ -25,11 +25,14 @@ const BASE = path.join(__dirname, 'test11l_base.json');
     console.log('MUTATION: a section\'s start read as the raw field (its move to pv skipped)');
   }
   // the page's signature for one combination of the options (what a visitor sees: an internal attribute such as Settings' data-prof,
-  // renamed in this round, is left out, and so is the Lab-only kit page's "(the look's)" note, gone with the look's store it named, call 33 h); the profile's fields as the page names them (style / length, or the
+  // renamed in this round, is left out, and so is the Lab-only kit page's "(the look's)" note, gone with the look's store it named, call 33 h;
+  // P3.5b2a's renames are read back as the base had them: the style classes ts-style-* were ts-look-*, the gear's name Settings / Definições
+  // was Card settings / Definições do cartão; the visitor's Settings sheet itself is left out, renamed and reordered in P3.5b2a and
+  // pinned by test11m: the base is recorded again without it, on P3.5b2a's base commit, whose phone is b1's); the profile's fields as the page names them (style / length, or the
   // base commit's look / time when recording), the mascot's style through pv where the page has it
   await R(`window.__t11l=function(c){var pf=P.profile;if("style" in pf){pf.style=c[0];pf.length=c[3]}else{pf.look=c[0];pf.time=c[3]}pf.mode=c[1];pf.audience=c[2];pf.lang=c[4];
-      emit("profileChanged","test");var az=typeof pv==="function"?[pv("D.guide.azuStyle"),pv("D.guide.azuModel")]:[D.guide.azuStyle,D.guide.azuModel];
-      var s=(modelSig()+"|"+themeClasses()+"|"+az.join(",")).replace(/ data-prof="[^"]*"/g,"").replace(/ [(]the look's[)]/g,""),h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)+"."+s.length};
+      emit("profileChanged","test");var _sp=settingsPanel;settingsPanel=function(){return""};var az=typeof pv==="function"?[pv("D.guide.azuStyle"),pv("D.guide.azuModel")]:[D.guide.azuStyle,D.guide.azuModel];
+      var s=(modelSig()+"|"+themeClasses()+"|"+az.join(",")).replace(/ data-prof="[^"]*"/g,"").replace(/ [(]the look's[)]/g,"").replace(/ts-style-/g,"ts-look-").replace(/="Settings"/g,'="Card settings"').replace(/="Definições"/g,'="Definições do cartão"'),h=5381;settingsPanel=_sp;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)+"."+s.length};
     if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;
     P.profile.text="phone";P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;pointOpen("painting");goScreen("card",{stop:"half",reset:true});renderAll(false);""`);
   const combos = [];

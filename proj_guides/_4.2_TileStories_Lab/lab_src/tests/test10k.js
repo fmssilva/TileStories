@@ -1,17 +1,18 @@
 // test10k (Playwright + the installed Edge): node tests/test10k.js -> PASS/FAIL per check. Merge round P1b.2: the one Editor kit
 // (editor/kit.js), each widget by real input in the Editor: its row writes its path, its demo shows on the phone, and one Undo step
 // (the top bar's button) reverts it.
-// [seg] App › Look and mode › Default mode = Dark (a segment); [select] App › Profiles › Audience › Explorer's Look = Playful (a
+// [seg] App › 1.1 › The visitor's defaults › Mode = Dark (a segment); [select] App › Profiles › Audience › Explorer's Look = Playful (a
 // select); [slider] App › Profiles › Time › Quick's About, dragged (a range: the whole drag one step) and typed (its number field);
 // [swatch] App › Accent = Garden (a swatch row); [onoff] Specific Marker › Lenses: a block's topic On (a keyed On / Off, no checkbox);
-// [field] Detail Card › 6 · See it as is a fold, and a text field (a lens's name) writes as typed; [mark] App › Free colours with
-// the profile bar on Playful: a colour typed saves into Playful's own dark... light set, the row shows the look-over-Premium mark
+// [field] Detail Card › 6 · See it as is a fold, and a text field (a lens's name) writes as typed; [mark] App › Free colours on
+// Playful: with the scope bar on Playful off the default the row is view only (a colour typed is refused); with Playful the visitor's
+// default (1.1 › Style, a real click) a colour typed saves into Playful's own light set, the row shows the look-over-Premium mark
 // (bold, a blue bar, ↺), ↺ resets it to Premium's, each one Undo step; [check] no checkbox in the Editor, no widget outside the kit
 // (check_structure's count, read here from the page: every control carries the kit's class or is a kit segment).
 // MUTATE=1: Undo's capture point is switched off and the colour row saves into Premium whatever the bar's look: every [..] Undo
 //   check and [mark] turn red.
 const { chromium, labUrl } = require('./pw');
-const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
+const { bar, barLine, barBack } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -22,7 +23,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.click(sel); await W(350) };
   if (process.env.MUTATE) {
-    await R('undoSnap=function(){};appFreeScope=function(){var r=profileNow();return{look:r.style,mode:r.mode,opt:null,set:themeModeSet(D.theme,r.mode)}};""');
+    await R('undoSnap=function(){};appFreeScope=function(){var r=profileNow();return{style:r.style,mode:r.mode,opt:null,set:themeModeSet(D.theme,r.mode)}};""');
     console.log('MUTATION: no Undo step is taken, the free colours save into Premium whatever the bar\'s look');
   }
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
@@ -32,17 +33,17 @@ const url = labUrl('#probe');
   const steps = () => R('undoPast.length');
 
   // ---------- [seg] ----------
-  await open('app', { 'ap:look': true });
+  await open('app', { 'ap:prof': true, 'ap:defaults': true });
   let s0 = await steps(); await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');
-  ok('[seg] Default mode › Dark: D.app.theme.mode, the phone dark (its demo: the card at Full), one step', (await R('D.app.theme.mode')) === 'dark' && /ts-mode-dark/.test(await R('ph.className')) && (await R('ui.stop')) === 'full' && (await steps()) === s0 + 1, [await R('ui.stop'), await steps() - s0]);
+  ok('[seg] The visitor\'s defaults › Mode › Dark: D.app.theme.mode, the phone dark (its demo: the card at Full), one step', (await R('D.app.theme.mode')) === 'dark' && /ts-mode-dark/.test(await R('ph.className')) && (await R('ui.stop')) === 'full' && (await steps()) === s0 + 1, [await R('ui.stop'), await steps() - s0]);
   await undo(); ok('[seg] ...Undo: Light again', (await R('D.app.theme.mode')) === 'light' && /ts-mode-light/.test(await R('ph.className')));
 
   // ---------- [select] ----------
   await open('app', { 'ap:prof': true, s8look: true });
   s0 = await steps(); const sel = '#ed select[data-sel="@D.app.audiences.explorer.style"]';
   await p.locator(sel).scrollIntoViewIfNeeded(); await p.selectOption(sel, 'playful'); await W(500);
-  ok('[select] Profiles › Audience › Explorer\'s Look = Playful: D.app.audiences.explorer.style, the phone (an Explorer on auto) in Playful (its demo), one step', (await R('D.app.audiences.explorer.style')) === 'playful' && /ts-look-playful/.test(await R('ph.className')) && (await steps()) === s0 + 1, await steps() - s0);
-  await undo(); ok('[select] ...Undo: the wall\'s again, the phone Premium', (await R('D.app.audiences.explorer.style')) === '' && /ts-look-premium/.test(await R('ph.className')));
+  ok('[select] Profiles › Audience › Explorer\'s Look = Playful: D.app.audiences.explorer.style, the phone (an Explorer on auto) in Playful (its demo), one step', (await R('D.app.audiences.explorer.style')) === 'playful' && /ts-style-playful/.test(await R('ph.className')) && (await steps()) === s0 + 1, await steps() - s0);
+  await undo(); ok('[select] ...Undo: the wall\'s again, the phone Premium', (await R('D.app.audiences.explorer.style')) === '' && /ts-style-premium/.test(await R('ph.className')));
 
   // ---------- [slider] ----------
   await open('app', { 'ap:prof': true, 'ap:time': true });
@@ -76,17 +77,22 @@ const url = labUrl('#probe');
   // ---------- [mark] ----------
   await open('app', { 'ap:free': true });
   await bar(p, 'style', 'playful');
-  s0 = await steps(); const hex = '#ed input[type="text"][data-tscol="--ts-ink-2"]';
+  s0 = await steps(); const hex = '#ed input[type="text"][data-tscol="--ts-ink-2"]', own0 = (await R('JSON.stringify((themeModeSet(themeOption("style","playful"),"light").colours||[]).filter(function(t){return t.name==="--ts-ink-2"}))'));
+  await p.click(hex); await p.keyboard.press('End'); await p.keyboard.type('0'); await p.press(hex, 'Tab'); await W(400);
+  ok('[mark] the bar on Playful off the default: the row is view only (a colour typed is refused, no step), the line says why', (await R('JSON.stringify((themeModeSet(themeOption("style","playful"),"light").colours||[]).filter(function(t){return t.name==="--ts-ink-2"}))')) === own0 && (await steps()) === s0 && /Style is on Playful/.test(await barLine(p)), [await barLine(p), await steps() - s0, await R('JSON.stringify((themeModeSet(themeOption("style","playful"),"light").colours||[]).filter(function(t){return t.name==="--ts-ink-2"}))')]);
+  await barBack(p); await open('app', { 'ap:prof': true, 'ap:defaults': true });
+  await tap('#ed [data-set="@D.app.theme.style"][data-v="playful"]'); await open('app', { 'ap:free': true }); await R('P.profile.style="playful";emit("profileChanged","test");renderAll(true);""'); await W(300);
+  s0 = await steps();
   await p.fill(hex, '#3B3070'); await p.press(hex, 'Enter'); await p.press(hex, 'Tab'); await W(500);
-  const own = await R('JSON.stringify((themeModeSet(themeOption("look","playful"),"light").colours||[]).filter(function(t){return t.name==="--ts-ink-2"}).map(function(t){return t.value}))');
+  const own = await R('JSON.stringify((themeModeSet(themeOption("style","playful"),"light").colours||[]).filter(function(t){return t.name==="--ts-ink-2"}).map(function(t){return t.value}))');
   const prem = await R('themeModeSet(D.theme,"light").colours.filter(function(t){return t.name==="--ts-ink-2"})[0].value');
   const mark = await R('var r=ed.querySelector(\'[data-tscol="--ts-ink-2"]\').closest(".row");r&&r.classList.contains("own")&&!!r.querySelector(".sct.own[data-tsreset]")&&getComputedStyle(r.querySelector("label")).fontWeight>=700');
   ok('[mark] Free colours, the bar on Playful: Ink-2 typed saves into Playful\'s light set (Premium\'s kept), the row marked (bold, the blue bar, ↺), one step', own === '["#3B3070"]' && prem !== '#3B3070' && mark && (await steps()) === s0 + 1, { own, prem, mark, steps: await steps() - s0 });
   s0 = await steps(); await tap('#ed [data-tsreset="--ts-ink-2"]');
-  const gone = await R('(themeModeSet(themeOption("look","playful"),"light").colours||[]).some(function(t){return t.name==="--ts-ink-2"})'), nomark = await R('!ed.querySelector(\'[data-tscol="--ts-ink-2"]\').closest(".row").classList.contains("own")');
+  const gone = await R('(themeModeSet(themeOption("style","playful"),"light").colours||[]).some(function(t){return t.name==="--ts-ink-2"})'), nomark = await R('!ed.querySelector(\'[data-tscol="--ts-ink-2"]\').closest(".row").classList.contains("own")');
   ok('[mark] ...↺: Playful\'s own value gone (Premium\'s shows), no mark, one step', gone === false && nomark && (await steps()) === s0 + 1, { gone, nomark, steps: await steps() - s0 });
-  await undo(); ok('[mark] ...Undo: the look\'s own value back', (await R('(themeModeSet(themeOption("look","playful"),"light").colours||[]).some(function(t){return t.name==="--ts-ink-2"})')) === true);
-  await undo(); await bar(p, 'style', 'auto');
+  await undo(); ok('[mark] ...Undo: the look\'s own value back', (await R('(themeModeSet(themeOption("style","playful"),"light").colours||[]).some(function(t){return t.name==="--ts-ink-2"})')) === true);
+  await undo(); await undo(); await R('P.profile=profileDefaults();P.profile.asked=true;emit("profileChanged","test");renderAll(true);""');
 
   // ---------- [check] ----------
   const boxes = await R('var n=0,t=["card","places","guide","app","words"];t.forEach(function(x){ui.tab=x;ui.level=9;ui.op={};renderEditor();n+=ed.querySelectorAll(\'input[type="checkbox"]\').length});n');

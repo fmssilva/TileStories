@@ -36,7 +36,7 @@ function termPageEditor(t){var h='<div class="sub2">Its page (optional) · opene
 function edWords(){var h="";
   var lg=wordsLangTable()+wordsLangRows()+
    row("Fallback language",pseg("D.wall.langs.fallback",langCodes(),langCodes().map(function(c){return c.toUpperCase()})),"An empty text in the visitor's language shows this language's words.")+
-   row("Opens in",pseg("D.wall.langs.opensIn",["phone","fallback"],["The phone's language","The fallback"]),"The language of a first open, before the visitor picks one in Settings (their pick wins after that): the phone's language when the wall has it (its exact locale or its code), else the fallback. The Lab's phone: the preview bar's Phone language (This computer's by default).")+
+   edRefRow("Opens in","D.wall.langs.opensIn","1.1","ap:defaults")+
    (D.wall.langs.opensIn!=="fallback"?row("Same language, another region",pseg("D.wall.langs.near",["use","fallback"],["Use it","The fallback"]),"A phone in the same language but another region (a Brazilian phone, the wall in European Portuguese): Use it (Portuguese reads better than English for that visitor) or The fallback.",true):"")+
    '<div class="btnrow">'+kSelectTag('id="langpick" style="width:auto"')+LANGPICK.filter(function(x){return langCodes().indexOf(x[0])<0}).map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select><button class="ubtn sm" type="button" data-langadd="1">+ Add language</button></div>'+
    '<div class="note">A new language adds a field to every text of every part, every content field and every term, all empty (they show the fallback until translated), and a column to the Texts check.</div>';

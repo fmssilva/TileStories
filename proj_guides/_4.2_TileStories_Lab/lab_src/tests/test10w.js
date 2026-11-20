@@ -1,5 +1,5 @@
 // test10w (Playwright + the installed Edge): node tests/test10w.js -> PASS/FAIL per check. Merge round P3.2: the reach test's first half
-// (COMPONENT_MAP §4: every registry component; P3.3 and P3.4 add the card's chrome and the guide). Real clicks on the profile bar switch
+// (COMPONENT_MAP §4: every registry component; P3.3 and P3.4 add the card's chrome and the guide). Real clicks on the scope bar switch
 // the look (Premium / Playful), the mode (light / dark) and the text size; every part of every component on the kit page is read back
 // from the computed style.
 // [list] every registered component is in the test (its section on the kit page); a component class in components/*.css that no
@@ -7,7 +7,7 @@
 // [reach] in Premium and Playful x light and dark, every colour a part paints (words, grounds, borders) is a resolved theme value for
 //   that profile, and every font size, corner and padding is a resolved length token: no part keeps a value of its own;
 // [follows] each component's colours change with the mode (Premium and Playful) and with the look (light and dark);
-// [text] Text L (the profile bar) multiplies every part's font size by the step (1.2): the type reaches every part;
+// [text] Text L (the scope bar) multiplies every part's font size by the step (1.2): the type reaches every part;
 // [static] components/*.css hold no literal colour, size or duration (only var(--ts-*), 0, unitless factors; frames.css's sprite
 //   metadata and the kit page's LAB frame named).
 // MUTATE=1: the chip paints a literal ground, the button a literal radius, the kit forgets the tile: [reach], [list] and [static] turn red.
@@ -37,7 +37,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const onKit = JSON.parse(await R('JSON.stringify([].map.call(scr.querySelectorAll(".ts-kit__comp[data-comp]"),function(s){return s.dataset.comp}))'));
   const clsOf = JSON.parse(await R('JSON.stringify([].concat.apply([],COMP_ORDER.map(function(id){return[COMPONENTS[id].cls].concat(COMPONENTS[id].parts||[])})))'));
   const roots = new Set(); Object.keys(css).forEach(f => (css[f].match(/\.ts-[a-z0-9]+(?=[\s.:,{>+~\[)_-]|--)/g) || []).forEach(c => roots.add(c.slice(1).replace(/(__|--).*$/, ''))));
-  const KNOWN = ['ts-kit', 'ts-icon', 'ts-look', 'ts-mode', 'ts-motion', 'ts-app'];
+  const KNOWN = ['ts-kit', 'ts-icon', 'ts-style', 'ts-mode', 'ts-motion', 'ts-app'];
   const stray = [...roots].filter(c => !clsOf.includes(c) && !KNOWN.some(k => c === k || c.indexOf(k + '-') === 0));
   ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 28 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });
 
@@ -64,7 +64,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
       seen[id] = seen[id] || {}; seen[id][prof] = got.filter(x => x.k === 'color' || x.k === 'background').map(x => x.v).sort().join(',');
     }
   }
-  ok(`[reach] every colour, font size, corner and padding of the ${ids.length} components, in Premium and Playful x light and dark (real clicks on the profile bar), is a resolved theme value`, strays.length === 0, { n: strays.length, first: strays.slice(0, 10) });
+  ok(`[reach] every colour, font size, corner and padding of the ${ids.length} components, in Premium and Playful x light and dark (real clicks on the scope bar), is a resolved theme value`, strays.length === 0, { n: strays.length, first: strays.slice(0, 10) });
   const still = [];
   ids.forEach(id => { const s = seen[id] || {}; [['premium/light', 'premium/dark'], ['playful/light', 'playful/dark'], ['premium/light', 'playful/light'], ['premium/dark', 'playful/dark']].forEach(([a, c]) => { if (!s[a] || s[a] === s[c]) still.push(id + ': ' + a + ' = ' + c) }) });
   ok('[follows] each component\'s colours change with the mode (Premium, Playful) and with the look (light, dark): the profile reaches it through the tokens', still.length === 0, still.slice(0, 8));
@@ -80,7 +80,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const lit = [];
   Object.keys(css).forEach(f => {
     let s = css[f].replace(/\/\*[\s\S]*?\*\//g, '');
-    if (f === 'frames.css') s = s.replace(/\.ts-look-playful\{\s*--kb-[\s\S]*?\}/, '');   // the sprites' slice metadata (Unity: their import settings)
+    if (f === 'frames.css') s = s.replace(/\.ts-style-playful\{\s*--kb-[\s\S]*?\}/, '');   // the sprites' slice metadata (Unity: their import settings)
     if (f === 'kit.css') s = s.replace(/height:320px/, '');                                // LAB: the kit's frame
     s = s.replace(/var\(--ts-app-glass-blur\) \* 1px/g, '');                            // the blur token is a number (Unity: the shader's radius)
     s = s.replace(/var\(--ts-navbar-(height|disc-raised)\) \* 1px/g, '');               // CardTokens.uss's unitless nav bar numbers (NavBarView reads them in C#)

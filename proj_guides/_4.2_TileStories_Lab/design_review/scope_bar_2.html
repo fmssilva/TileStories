@@ -1,0 +1,180 @@
+<title>Scope Bar Built</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b2a</p>
+<h1>The scope bar, built</h1>
+<p class="lede">The Editor's bar now holds the five dimensions (Style, Mode, Language, Audience, Visit length) with their options only, and no "All". The phone's Settings and the bar share one choice. The visitor reads the new names. Below are the captures to approve, then four points to decide.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">5</div><div class="sl">dimensions on the bar</div></div>
+<div class="stat"><div class="sv">36/36</div><div class="sl">checks in the new test11m</div></div>
+<div class="stat"><div class="sv">bad=0</div><div class="sl">the self-test over every walk</div></div>
+<div class="stat"><div class="sv">0</div><div class="sl">phone pixels changed off the renamed words</div></div>
+</div>
+<ul class="how">
+<li><strong>One profile.</strong> A pick in the phone's Settings moves the bar. A new row, "A pick in the phone's Settings", sets Moves the bar (the default) or Only previews.</li>
+<li><strong>The visitor's defaults</strong> are five rows in 1.1 Profiles: the option each dimension starts on. The bar marks each one with a dot.</li>
+<li><strong>View only.</strong> While any dimension is off its default, the Editor shows that option's values but takes no edit. A line names why, with "Back to the defaults". Editing off the defaults comes in the next round (b2b).</li>
+</ul>
+</div>
+
+<h2>1 · The bar in the Editor</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>On the defaults: the Editor edits</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Style · Mode · Language · Audience · Visit length, then, set apart, the two preview-only rows (Text size, Reduce motion) and the Settings row. Each default is the highlighted option.</p>
+<div class="wide"><img src="scope_bar_2/bar_defaults.jpg" alt="The Editor's scope bar on the defaults: Style Premium, Mode Light, Language EN, Audience Explorer, Visit length Classic; below, Preview only with Text size and Reduce motion, and A pick in the phone's Settings set to Moves the bar. Under it, 1.1 Profiles with The visitor's defaults: five rows." width="940" height="505" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Off the defaults: view only, with the reason</h3><span class="rec r-ok">built</span></div>
+<p class="prob">On Playful · Dark, the line reads "View only: Style is on Playful, Mode is on Dark", with Back to the defaults. The rows dim and take no edit; Undo, navigation and search still work.</p>
+<div class="wide"><img src="scope_bar_2/bar_viewonly.jpg" alt="The bar on Playful and Dark: an amber line reads View only: Style is on Playful, Mode is on Dark, with a Back to the defaults button; the Editor's rows below are dimmed." width="940" height="542" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>A Settings pick moves the bar</h3><span class="rec r-ok">built</span></div>
+<p class="prob">On the phone, Family was picked in Settings. The bar moved to Family; its style and visit length follow the audience ("Family's" beside Playful and Quick), so the line names all three.</p>
+<div class="wide"><img src="scope_bar_2/bar_family.jpg" alt="The bar after Family was picked on the phone: Audience Family, Style Playful marked Family's, Visit length Quick marked Family's; the line reads View only: Style is on Playful, Audience is on Family, Visit length is on Quick." width="940" height="560" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>Only previews: the bar keeps its options</h3><span class="rec r-ok">built</span></div>
+<p class="prob">With the Settings row on Only previews, the phone shows its pick but the bar stays put. The line offers Back to the bar.</p>
+<div class="wide"><img src="scope_bar_2/bar_hold.jpg" alt="The bar with Only previews selected: the line reads View only: the phone previews a pick in its Settings; the bar keeps its options, with Back to the bar and Back to the defaults." width="940" height="542" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>The guide's panel option, renamed</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The old "Classic" panel now reads "Captions bar".</p>
+<div class="wide"><img src="scope_bar_2/dock_picker.jpg" alt="The Guide panel row in the Editor: Panel with Dock selected and Captions bar." width="940" height="110" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · What the visitor reads</h2>
+<div class="tw"><table>
+<thead><tr><th>Place</th><th>English</th><th>Português</th></tr></thead>
+<tbody>
+<tr><td>The sheet's title</td><td>Settings</td><td>Definições</td></tr>
+<tr><td>Rows, in the World prototype's order</td><td>Who's exploring? · How long do you have? · Style · Light or dark · Text size · Language · Reduce motion</td><td>Quem explora? · Quanto tempo tem? · Estilo · Claro ou escuro · Tamanho do texto · Idioma · Reduzir movimento</td></tr>
+<tr><td>Follow the phone</td><td>Phone</td><td>Telemóvel</td></tr>
+<tr><td>Reduce motion on</td><td>On</td><td>Ligado</td></tr>
+<tr><td>Onboarding's question</td><td>Who's exploring?</td><td>Quem explora?</td></tr>
+<tr><td>Gone</td><td colspan="2">Appearance / Aspeto · System for the mode · the "Time" row's name</td></tr>
+</tbody></table></div>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>Settings, top half: Playful and Premium, dark and light, EN and PT</h3><span class="rec r-ok">built</span></div>
+<div class="wide"><img src="scope_bar_2/settings_a.jpg" alt="Eight Settings sheets: top row in Playful (navy dark, cream light), bottom row in Premium (dark, light), each in English and Portuguese, showing Who's exploring, How long do you have, Style, Light or dark, Text size, Language." width="780" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">2b</span><h3>Settings, bottom half (unchanged rows)</h3><span class="rec r-ok">built</span></div>
+<div class="wide"><img src="scope_bar_2/settings_b.jpg" alt="The lower half of the same eight Settings sheets: Music volume, Music credits, Tips, Tips stay until I tap them, Show the tips again, Things to try, Games on the tour, Haptics and sounds, How to use the card." width="780" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">2c</span><h3>Onboarding's audience question</h3><span class="rec r-ok">built</span></div>
+<div class="cmp narrow"><figure><img src="scope_bar_2/onboarding.jpg" alt="Onboarding in English and Portuguese: Who's exploring? / Quem explora? with Family, Explorer (selected), Expert, Skip, and You can change this in Settings." width="390" height="422" loading="lazy"></figure></div>
+</div>
+</div>
+
+<h2>3 · Four points to decide</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">P1</span><h3>Mode: which option the visitor starts on</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">Call 33 said the phone starts on the phone's own mode. The builder kept today's Light, which has a written reason (a wall is read outdoors in daylight) and kept the phone's pixels identical. It is one click in 1.1 either way.</p>
+<ul class="opts">
+<li class="best"><b>Phone (recommended):</b> as decided in call 33. A visitor whose phone is dark opens dark, and Light stays one tap away in Settings.</li>
+<li><b>Light:</b> today's choice, for reading outdoors.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">P2</span><h3>Language: may the default be a named language?</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">Today the Language default offers only Phone (the phone's language, else the wall's fallback) or English. A wall in Portugal may want Português as its start whatever the phone says. That needs the wall's "Opens in" to accept a language.</p>
+<ul class="opts">
+<li class="best"><b>Yes, in b2b (recommended):</b> the row lists Phone and every wall language.</li>
+<li><b>No:</b> Phone or the fallback only.</li>
+</ul>
+</div>
+<div class="item" id="d3">
+<div class="ih"><span class="iid">P3</span><h3>Style keeps "Auto" until b3</h3><span class="rec r-ok">approve</span></div>
+<p class="prob">Settings shows Auto · Premium · Playful. Auto means "the audience's own style", which is what keeps Family opening in Playful today. Call 33 has no Auto; it goes in b3, when the audiences' own picks move and the audiences become Expert and Fun.</p>
+</div>
+<div class="item" id="d4">
+<div class="ih"><span class="iid">P4</span><h3>1.1's definitions stay editable in view only</h3><span class="rec r-ok">approve</span></div>
+<p class="prob">The five default rows and each audience's and visit length's definition hold no per-option values, so they stay editable while the rest is view only. Without it, the Quick row's own demo blocked typing in that same row. This bends the one round of view only (D7) a little, and is noted in the Editor index v2.3.9.</p>
+</div>
+</div>
+
+<h2>4 · Seen in the captures, for later</h2>
+<ul class="how">
+<li>In Playful, the Portuguese "Quem explora?" and the text size fall back to a list: Especialista and the larger font do not fit a segmented row. In Premium they fit. For P4, with the World prototype's Settings.</li>
+<li>The bar lost the motion note "Moving · Calm · Still"; App › Depth and motion still shows it.</li>
+</ul>
+<p class="foot">Built on the Lab after P3.5b1 (the scope core). The model: calls 33, 34 and 35 in the merge plan. Captures at 390 × 844 for the phone and on the Editor's dark skin.</p>
+</div>

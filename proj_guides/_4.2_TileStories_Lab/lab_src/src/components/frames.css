@@ -4,20 +4,20 @@
    Pressed = the flat sprite moved by the outline's width (the part sinks into its shadow). Unity: the same PNGs with -unity-slice-*
    (the slice numbers below are the sprite's import metadata, in its own px; the widths and the outset are 1 px = 1 pt), the pressed
    move a translate (unity: sprite). Only the components' own rules (src/components/*.css) use these bundles. */
-.ts-look-playful.ts-mode-light{
+.ts-style-playful.ts-mode-light{
   --k-btn:url("assets/playful/btn.svg");--k-btn-up:url("assets/playful/btn-up.svg");--k-btn2:url("assets/playful/btn2.svg");--k-btn2-up:url("assets/playful/btn2-up.svg");
   --k-chip:url("assets/playful/chip.svg");--k-chip-up:url("assets/playful/chip-up.svg");--k-chip-on:url("assets/playful/chip-on.svg");--k-chip-on-up:url("assets/playful/chip-on-up.svg");
   --k-panel:url("assets/playful/panel.svg");--k-panel-up:url("assets/playful/panel-up.svg");--k-panel-b:url("assets/playful/panel-b.svg");--k-panel-b-up:url("assets/playful/panel-b-up.svg");
   --k-stitch:url("assets/playful/stitch.svg");--k-stitch-up:url("assets/playful/stitch-up.svg");--k-input:url("assets/playful/input.svg");--k-input-up:url("assets/playful/input-up.svg");
   --k-sheet:url("assets/playful/sheet.svg")}
-.ts-look-playful.ts-mode-dark{
+.ts-style-playful.ts-mode-dark{
   --k-btn:url("assets/playful/btn-d.svg");--k-btn-up:url("assets/playful/btn-up-d.svg");--k-btn2:url("assets/playful/btn2-d.svg");--k-btn2-up:url("assets/playful/btn2-up-d.svg");
   --k-chip:url("assets/playful/chip-d.svg");--k-chip-up:url("assets/playful/chip-up-d.svg");--k-chip-on:url("assets/playful/chip-on-d.svg");--k-chip-on-up:url("assets/playful/chip-on-up-d.svg");
   --k-panel:url("assets/playful/panel-d.svg");--k-panel-up:url("assets/playful/panel-up-d.svg");--k-panel-b:url("assets/playful/panel-b-d.svg");--k-panel-b-up:url("assets/playful/panel-b-up-d.svg");
   --k-stitch:url("assets/playful/stitch-d.svg");--k-stitch-up:url("assets/playful/stitch-up-d.svg");--k-input:url("assets/playful/input-d.svg");--k-input-up:url("assets/playful/input-up-d.svg");
   --k-sheet:url("assets/playful/sheet-d.svg")}
 /* the bundles: source, slices (the sprite's px), widths, outset (the baked shadow), stretch (unity: sprite) */
-.ts-look-playful{
+.ts-style-playful{
   --kb-btn:var(--k-btn) 36 fill / 18px / 0 stretch;--kb-btn-up:var(--k-btn-up) 36 40 42 36 fill / 18px 20px 21px 18px / 0 2px 3px 0 stretch;
   --kb-btn2:var(--k-btn2) 36 fill / 18px / 0 stretch;--kb-btn2-up:var(--k-btn2-up) 36 40 42 36 fill / 18px 20px 21px 18px / 0 2px 3px 0 stretch;
   --kb-chip:var(--k-chip) 28 fill / 14px / 0 stretch;--kb-chip-up:var(--k-chip-up) 28 32 34 28 fill / 14px 16px 17px 14px / 0 2px 3px 0 stretch;

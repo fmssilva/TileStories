@@ -10,6 +10,8 @@ rows = yaml.safe_load(raw[raw.index('MonoBehaviour:'):])['MonoBehaviour']['rows'
 RETIRED = {
     'language_name_en': "now the language's Name (Languages & Terms > Languages)", 'language_name_pt': "now the language's Name (Languages & Terms > Languages)",
     'nav_more': 'retired with the Bottom Bar (its More slot)',
+    'visitor_settings': 'now settings_title, "Settings" (the sheet is the app\'s Settings, not the card\'s; PROPOSED for CardStrings)',
+    'settings_appearance': 'now settings_mode, "Light or dark" (PROPOSED for CardStrings)',
     'family_ar': 'retired: sections are the wall\'s own now (Add section)', 'family_community': 'retired: sections are the wall\'s own now (Add section)',
     'family_navigation': 'retired: sections are the wall\'s own now (Add section)', 'family_meta': 'retired: sections are the wall\'s own now (Add section)',
     'family_about': 'now the About section\'s own Name', 'family_stories': 'now the Stories section\'s own Name', 'family_media': 'now the Media section\'s own Name',
@@ -28,9 +30,8 @@ KIND = {'header': 'Header', 'status': 'Status', 'quick_facts': 'Quick Facts', 'a
         'feedback': 'Feedback', 'nav_contents': 'Contents', 'sources': 'Sources', 'story': 'Story'}
 
 P = {  # key -> (owner, part)
-    'close': ('s5top', 'Close button'), 'visitor_settings': ('s5top', 'Settings button'),
+    'close': ('s5top', 'Close button'),
     'language_switch': ('s5settings', 'Language group title'), 
-    'settings_appearance': ('s5settings', 'Appearance group title'),
     'mode_light': ('s5settings', 'Light option'), 'mode_dark': ('s5settings', 'Dark option'),
     'media_unavailable': ('eg:Media', 'Missing-media notice (every media element)'),
     'fun_fact_label': ('el:callout', 'Flip card › front heading'), 'fun_fact_hint': ('el:callout', 'Flip card › tap hint'),
