@@ -19,147 +19,173 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.4b3 (the literals no round owns, the ratchet at zero, publish runs the checks, the Halo ring), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b1 (the scope core: one resolver, one write, cells per option, no visible change), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.4b is three rounds** (call 26). This is the last.
-- **P3.4b1 is done** (`d567131`): the regions, the dead code, and a strict ratchet.
-- **P3.4b2 is done** (`cdb8305`, Lab v20; its look was approved in call 29): the phone's motion and shadows on tokens, the focus ring, G31, G36.
-- The ratchet is at 15 / 3 / 32 / 12 (27 regions). **Every one of those literals is in this round's files**, so this round brings the four literal kinds to 0.
+**P3.5b is the scope bar:** at the top of the Editor the author picks the options being edited (Style, Mode, Language, Audience, Visit length), every edit lands only in those options' cells, and the phone shows it at once.
+- It runs as eight rounds (call 32).
+- **This round, b1, builds the core and changes nothing visible.** The bar itself comes in b2a.
 
-**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src` (HEAD = the commit that briefs this round, after `8872c77`, Lab v20).
+**The model is call 33's. Read it in full; it replaces the survey's base-and-override model:**
+- **No "All" and no base profile.** Every option of a dimension is equal.
+- **A declared field holds one cell per combination of the options of the dimensions it varies by.** A field varying by Audience and Visit length has 2 × 3 = 6 cells.
+- **Reading:** the phone reads the cell for the visitor's current options, exactly.
+  - An empty cell resolves to *empty*, and its reader shows nothing.
+  - Never fall back to another option.
+- **Writing:** a write sets the current cell. With "Filling an empty field" on **For everyone** (the default), the same value is also copied into every other cell of that field that is empty.
+  - A cell that has a value is never touched by a copy.
+  - Later edits reach only the cell edited.
+- **The five dimensions are fixed, and their options are data** (an editable list per dimension; the Editor row comes later):
+  - **Style:** premium · playful;
+  - **Mode:** light · dark;
+  - **Language:** the wall's languages;
+  - **Audience:** today still explorer · family · expert (the move to Expert · Fun is b3's, because it is visible);
+  - **Visit length:** quick · classic · deep.
+- **What a field varies by is declared once, by kind** (call 33 (g)):
+  - design varies by Style · Mode;
+  - words by Language · Audience;
+  - what shows and how much by Audience · Visit length.
+  - A row may declare its own (D4's table).
+
+**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src` (HEAD = the commit that briefs this round, Lab v21).
 - **The two maps, read in full before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - the structure: `PROTOTYPE_STRUCTURE.md` and the Lab's folders;
-  - the Editor index: `lab_src/EDITOR_INDEX.md` (v2.3.7). This round adds no Editor row; the Halo is a value of an existing row.
+  - the structure: `PROTOTYPE_STRUCTURE.md`;
+  - the Editor index: `lab_src/EDITOR_INDEX.md` (v2.3.8). This round adds no Editor row.
+- **The survey this round starts from:** `lab_src/tools/p35b_map.md`.
+  - §1: the write paths, the 7 per-profile stores and their 15 resolvers, the 9 edits the phone never shows.
+  - §3: the data moves.
+  - §4: the tests.
+  - §6.1: b1's file list.
+  - §7: the surprises.
+  - Its model (`{all, by}`, a base) is replaced by call 33's; its file list and risks still hold.
 - **Also read:**
-  - `THEME_MAP.md` §1.2 (the regions and the ratchet), §2 and §4;
-  - `COMPONENT_MAP.md` §5 (P3.4b3's row is your list);
-  - `README.md`'s Levels;
-  - `tools/theme_ratchet.py`, `tools/unity_lint.py` and `tools/publish.py` in full;
-  - `tools/p34b_map.md` §3 (the mascot) and §7.
-- **The design calls**, from `_4.2_Lab_Merge_Plan.md` §5:
-  - call 26: the reactions' timings as DATA, in one copy;
-  - call 29: the Halo ring, **read it in full**.
+  - `research/PROFILE_CONTEXT_EDITING.md` v2 (the study; its "All" and base parts are superseded by call 33);
+  - `STATE_MAP.md`;
+  - `src/core/profile.js`, `src/core/state.js`, `src/core/undo.js`, `src/editor/shell.js`, `src/editor/kit.js`.
+- **The design calls**, `_4.2_Lab_Merge_Plan.md` §5: 20, 21, 32 and **33**.
 
 **Setup:**
-- `npm install` is done. `python build.py` must show every check at 0.
+- `npm install` is done. `python build.py` must show every check at 0, the theme ratchet at 0 included.
 - No git writes, including no `git stash`: the Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p34b3\`.
-- The Lab server runs on 8642; leave it running. For the before copy (`git archive` of this round's HEAD), use port 8643, and stop that server when you finish.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b1\`.
+- The Lab server runs on 8642; leave it running. For the before copy (`git archive` of HEAD), use port 8643, and stop that server when you finish.
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
 - `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
 
 WORKER MODEL: Opus + effort High.
-- Shared ground: `core/base.css`, `core/theme.js`, the mascot (every screen with Azu), `tools/*`, the self-test walks.
-- **Budget:** work in the order below. If your budget runs low, stop at a green point, write `p34b3\HANDOFF.md` (what is done, what is not, the exact next step), and report.
+- Shared ground: `core/*` (every page), the components' registry, the self-test walks.
+- **Budget:** work in the order below. If your budget runs low, stop at a green point, write `p35b1\HANDOFF.md` (done, not done, the exact next step), and report.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. today's literals in this round's files, with lines, each with its verdict: art (DATA), a move (a token) or a wall marker's colour (a token);
-2. every test that reads the mascot's reaction classes, the 3D Azu's styles, the wall markers' colours or the ratchet's json;
-3. where `azu2d.css`'s and `azu-gl.css`'s reactions are the same reaction twice.
+1. every direct reader of a per-profile value today (the map's 15 resolvers, plus any the map missed), with file:line;
+2. every reader of `P.profile.look` and `P.profile.time` (about 11 and 12);
+3. the 19 test files that click the Editor's profile bar, and how each drives it.
 
 WHAT (acceptance), in this order:
 
-1. **The Halo focus ring** (call 29).
-   - Today, Halo is the accent at the cue's tint, and it measures 2.1:1 in light mode.
-   - It becomes the accent ring itself (2 pt, the full accent, as Accent) with a soft halo **outside** it at the cue's tint.
-   - Accent stays as it is and stays the default.
-   - Unity: the halo is a second outline element, or a sprite.
-2. **The mascot's reactions, one DATA home.**
-   - `mascot/azu2d.css` (3 / 0 / 19 / 6) and `mascot/azu-gl.css` (0 / 0 / 11 / 6) hold the same reactions twice.
-   - `guidance/present.css` holds the flinch and the shake (its DATA region, with 1 curve).
-   - Make one file the reactions' home, inside a `DATA` region: the keyframes, their timings and their curves (a Rive state each in Unity). The 2D and the GL Azu read the same names.
-   - What is a move rather than a reaction (the mascot's walk, its hop, a fade) goes onto the motion tokens.
-   - Azu looks and moves as before: pixel-diff Azu's states, and compare each reaction's length and curve before and after in a table.
-3. **`phone/sheet.css`'s literals** (10 / 1 / 2 / 0: the wall markers) onto tokens. The `.mk` restructure stays in P4: only the literals here.
-4. **The Editor previews' literals**: `mascot/tile-styles.css`, `azu3d.css`, `models.css` (4 in all).
-   - If one is the Editor's own chrome, it is LAB ONLY. If the phone shows it, it goes onto a token.
-5. **The ratchet at zero:**
-   - The four literal kinds are 0 in every file. Only the regions stay counted in the json (P3.4b1's recommendation).
-   - The ratchet's rule from now on: a literal anywhere outside a region fails the build. State it in THEME_MAP §1.2.
-6. **`tools/publish.py` runs the three checks** (the structure check, the Unity lint, the theme ratchet) before it stages an upload, and refuses to stage when any fails.
-7. **The leftovers named by P3.4b2:**
-   - `present.css`'s untagged lint items (the `.gdfinger` and `.gdfound.edge` drop-shadow filters, the glint's gradient, `.gdtail`, the seek's dashed border, inherit ×3, outline ×2): each gets its Unity path as a tag, or goes onto a token.
-   - The Unity lint goes down; list each item before and after.
-8. **The survey's files go:** delete `tools/p34b_map.md` and `tools/p34b_literals.py` once the ratchet is at 0. The ratchet is the one count from now on.
+1. **`core/scope.js`, the one place a scoped value is read and written:**
+   - the five dimensions and their option lists, as data;
+   - the declarations by kind, and the per-field declarations;
+   - `scopeKey(field, ctx)`, the cell key of a field for a context (only the dimensions the field varies by, in a fixed order);
+   - `pv(path)`, the value for the phone's current options: the exact cell, or empty;
+   - `scopeSet(path, value, {fill})`, which writes the current cell and, with fill, copies into the empty cells only;
+   - `scopeCells(path)`, every cell of a field with its key and whether it is empty (for the ⚠ and the views later).
+   - Unity: one ProfileValues service (a cell table per field) and a ScopeDimensions asset; write the mapping as a comment.
+2. **The readers go through `pv`:** the 15 resolvers of the map's §1.3 and the card's readers (`card/controls.js`, `card/sections.js`, `card/blocks.js`, `card/chrome.js`), `core/theme.js`'s wall theme, and `components/registry.js`'s `compLookPick` / `compOpt`.
+   - No reader keeps its own per-profile lookup.
+3. **The writes go through `scopeSet`:**
+   - `editor/card-tab.js:77-85` (the `@path` rows);
+   - `editor/app-tab.js:71` (the wall theme);
+   - `editor/selftest.js` (`curOf`).
+   - With every option on its visitor default the Editor behaves as today.
+4. **The stores move to cells, with no visible change:**
+   - On load, each declared field's value today is expanded into its cells: every combination gets exactly the value the phone shows for it today (today's base copied into every cell, then each per-profile value into its own cells).
+   - Today's 7 stores keep only what is not yet declared. Move what this round's readers need; list what later rounds move.
+5. **The code's names follow call 33**, with no visible change:
+   - `P.profile.look` → `P.profile.style`, `P.profile.time` → `P.profile.length`, with every reader;
+   - the internal word keys `look_*` / `time_*` where they name the dimension (the words shown do not change: b2a renames what the visitor reads);
+   - the guide's `D.guide.panel` value `classic` → `captions`, its label unchanged until b2a.
+   - No alias: every reader moves.
+6. **The bar tests share one helper:** a new `tests/bar.js` drives the Editor's profile bar (today's bar, the same clicks). The 19 test files that click the bar use it, so b2a changes one file.
+7. **`mascot/size.js`'s `azCharApply`** (map §7.3: a phone draw writes author data outside Undo) stops writing `D.guide.*`. The mascot's character for an audience is read through `pv`, and the phone looks the same.
 
 LOOK:
-- Before = this round's HEAD on 8643, after = the working tree on 8642. 390×844, Premium and Playful, light and dark.
-- **Mosaics**, before beside after, in the scratch folder:
-  - the focus ring, Accent and the new Halo, in the four looks;
-  - Azu in its moods and reactions (stills at a reaction's peak);
-  - the wall with its markers;
-  - the Editor's mascot previews.
-- **Timing changes** go in one table: file, what moves, old, new, token or DATA. Name the ones the developer is most likely to notice.
-- Look at every mosaic yourself before the report, and name any difference you did not expect.
+- No visible change is the point. Prove it with a pixel diff against HEAD on 8643, at 390×844, Premium and Playful, light and dark:
+  - the wall;
+  - the card at Full;
+  - Settings;
+  - Who's exploring;
+  - the tour's dock;
+  - a block page;
+  - each of today's three audiences on the card and the tour;
+  - Quick and Deep on the tour.
+- Any pixel that differs is named with its cause. Expected: none.
 
-TESTS (real input, each with `MUTATE=1`, which must turn the check red), in a new test file:
-- **[halo]** a real Tab onto a phone button with the row on Halo:
-  - the ring is the full accent and measures 3:1 or more on the grounds, in the four looks;
-  - the halo is outside the ring.
-  - MUTATE brings back the ring at the cue's tint.
-- **[reactions]**
-  - one home for every reaction, in a DATA region;
-  - the 2D and GL Azu use the same names;
-  - no reaction keyframe outside it.
-  - MUTATE adds a copy in a second file.
-- **[zero]**
-  - the ratchet's four kinds are 0 in every file;
-  - a literal added outside a region fails the build, on a temp copy.
-  - MUTATE adds one.
-- **[publish]** `publish.py --stage` refuses when a check fails, on a temp copy. MUTATE skips a check.
+TESTS (real input where there is a screen; Node where it is the core; each with `MUTATE=1`, which must turn the check red):
+- **New `tests/test11k.js` (Node), the resolver table, about 40 rows:**
+  - a field varying by Audience reads the Fun cell for Fun;
+  - an empty cell is empty, never another option's;
+  - fill copies only into empty cells and never overwrites;
+  - Only this option writes one cell;
+  - a field that does not vary by a dimension ignores it;
+  - a cell key has a fixed order.
+  - MUTATE: a fallback to another option, and a copy that overwrites.
+- **New `tests/test11l.js`, expand-all:**
+  - with every declared field expanded into cells, `modelSig` is identical for every combination of today's options on the card, the story, the demo and the gallery;
+  - one changed cell changes only that combination.
+  - MUTATE: skip one reader's move.
+- **The 19 bar tests:** green through `tests/bar.js`.
+- **[names]:** no `profile.look`, `profile.time` or `D.guide.panel==="classic"` left in `src/`.
 
 TEST PLAN:
 - **Check the power state before every timed run** (`(Get-CimInstance Win32_Battery).BatteryStatus`, 2 = mains). If it is on battery, stop the timing checks and say so.
-- **No FULL run this round.**
+- **This round touches `core/`, so it closes on CORE.** No FULL.
 - **Known reds, not yours unless you touch them:**
   - test9i (4), test9l (3), test9p (1), test9q (2);
   - test8h (s5states words, 12 against 11);
-  - test9x [promise] (pt, the card 4 px over the line, also red on `d567131`);
-  - red since before P3.4a2: test9m (crashes at section 9), test9w ([today] poll, [pause] scroll), test9h ([room]).
+  - test9x [promise];
+  - test9m (crashes at section 9), test9w ([today] poll, [pause] scroll), test9h ([room]).
 - **Shared ground**, so the round closes on:
   1. the self-test over every walk, with `bad=0`;
   2. `node run_tests.js --core`;
-  3. test10t, test11b, test11h, test11i and every other test file you edited that is not in the core set, rerun alone, one at a time.
+  3. test11k, test11l, the 19 bar tests and every other test file you edited that is not in the core set, rerun alone.
 
   A timing check that fails once is rerun alone before it is called red.
 
 DOCS:
-- THEME_MAP: the ratchet at 0 and its rule, the Halo ring, the reactions' home;
-- README: the ratchet, `publish.py`'s checks, the new test file;
-- COMPONENT_MAP §5: P3.4b done;
-- PROTOTYPE_STRUCTURE: the mascot files' roles, the survey's files gone;
-- LANG_MOTION_MAP: the reactions;
-- DESIGN_REVIEW: the items this closes;
-- the merge plan's "P3.4b3 done" under item 26;
+- PROTOTYPE_STRUCTURE: `core/scope.js` and its rules;
+- STATE_MAP: the cells, the stores that moved and those that wait, the renamed keys;
+- THEME_MAP: Style's and Mode's names;
+- README: the new tests and `tests/bar.js`;
+- the merge plan's "P3.5b1 done" under item 33;
 - the plan tracker.
 
 OUT OF SCOPE:
-- `phone/sheet.css`'s `.mk` restructure (P4).
-- The Editor's own colours onto `--u-*` (optional; not this round).
-- Any approved value changing outside this list. If a token looks wrong, write it as a note for the next Global Styles review.
+- The bar's look and its tabs, View only, the visitor-facing names (b2a).
+- Editing off the defaults: the ⚠ on empty cells, the "Filling an empty field" row, ↺ (b2b).
+- The audiences becoming Expert and Fun, and the review views (b3).
+- Words in boxes (b4), words by audience (b5), Shown (b6), the guide's tips (b7).
+- Perspectives (W's Interests, the card's See it as): open, not this round.
+- G38 and G39 (call 31): the next round that touches the theme's look.
 - Unity.
 
 Stop when:
-- items 1-8 are done;
+- items 1-7 are done;
 - the tests and their mutations pass;
 - the self-test is `bad=0`;
 - CORE and the reruns are green;
-- the mosaics are made and looked at;
-- the ratchet is at 0 for the four kinds and the lint is lowered;
+- the pixel diffs show no change;
 - the docs are updated.
 
 Final report:
 - STEP 1's plan (short) and the learning summaries;
-- the Halo's contrast results;
-- the reactions' home and the timing table;
-- the mosaics' paths, each with one line on what changed;
+- the readers and writers moved, by file, and those left for later rounds, with the round each belongs to;
+- the stores moved and the cell counts per field kind;
 - test counts and the pinned values that changed (old and new);
-- the ratchet's counts and the Unity lint's items, before and after;
-- anything open;
-- notes for the next Global Styles review;
+- the pixel-diff results;
+- anything open, including any place call 33's model is hard to fit;
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
