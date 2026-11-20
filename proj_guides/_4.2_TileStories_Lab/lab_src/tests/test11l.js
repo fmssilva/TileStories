@@ -1,14 +1,16 @@
 // test11l (about 60 s): node tests/test11l.js -> PASS/FAIL per check. Merge round P3.5b1: expand-all, the scope's no-visible-change
 // proof (core/scope.js, call 33). Every declared field is in its cells (core/boot.js's scopeExpandAll), every reader asks pv.
 // [same] for EVERY combination of today's options (style Premium / Playful x mode light / dark x audience Family / Explorer / Expert x
-//   visit length Quick / Classic / Deep (Expert: Deep only, it locks it) x language EN / PT: 56), the phone's signature is the one the
-//   page had before the cells (tests/test11l_base.json, recorded from the round's base commit): the four screens of the self-test's
-//   modelSig (the card with its bar, the demo, the story, the gallery), the root's theme classes (the knobs' picks) and the mascot's
-//   style and model;
-// [one] one changed cell changes only its own combinations: the divider between blocks for Playful · Family, the accent for Premium ·
-//   dark, the mascot for Expert (each written with Only this option): exactly the combinations of that cell differ, every
-//   other is as before; put back, all 56 match again.
-// RECORD=1 (with LAB_PORT on the base commit's copy) writes tests/test11l_base.json instead of checking.
+//   visit length Quick / Classic / Deep x language EN / PT: 72; the dimensions are independent, call 36 c), the phone's signature is the
+//   one the base commit's page had (tests/test11l_base.json): the four screens of the self-test's modelSig (the card with its bar, the
+//   demo, the story, the gallery), the root's theme classes (the knobs' picks) and the mascot's style and model;
+// [one] one changed cell changes only its own combinations: the divider between blocks for Playful · Dark (a design field, Style ·
+//   Mode, call 37 a), the accent for Premium · Dark, the mascot for Expert (each written with Only this option): exactly the
+//   combinations of that cell differ, every other is as before; put back, all 72 match again.
+// RECORD=1 (with LAB_PORT on the base commit's copy) writes tests/test11l_base.json instead of checking. The base is P3.5b3a's base
+//   commit, recorded with its audiences' design taken away through its own data (no audience roundness, density or ornaments: call
+//   37 a's end state, Family and Expert as Explorer's design), so the check proves that nothing else changed: Playful's picks as cells
+//   show what the picks showed, and the moved fields keep Explorer's value.
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');
@@ -36,20 +38,23 @@ const BASE = path.join(__dirname, 'test11l_base.json');
     if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;
     P.profile.text="phone";P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;pointOpen("painting");goScreen("card",{stop:"half",reset:true});renderAll(false);""`);
   const combos = [];
-  for (const s of ['premium', 'playful']) for (const m of ['light', 'dark']) for (const a of ['family', 'explorer', 'expert']) for (const n of (a === 'expert' ? ['deep'] : ['quick', 'classic', 'deep'])) for (const l of ['en', 'pt']) combos.push([s, m, a, n, l]);
+  for (const s of ['premium', 'playful']) for (const m of ['light', 'dark']) for (const a of ['family', 'explorer', 'expert']) for (const n of ['quick', 'classic', 'deep']) for (const l of ['en', 'pt']) combos.push([s, m, a, n, l]);
   const sigs = () => J('JSON.stringify(' + JSON.stringify(combos) + '.map(function(c){return window.__t11l(c)}))').then(a => { const o = {}; combos.forEach((c, i) => o[c.join('|')] = a[i]); return o });
   /* settled: the page's late parts (the 3D mascot's model, the fonts) loaded, two runs alike */
   let now = await sigs();
   for (let i = 0; i < 6; i++) { await p.waitForTimeout(2000); const again = await sigs(); if (JSON.stringify(again) === JSON.stringify(now)) break; now = again }
   if (process.env.RECORD) {
-    fs.writeFileSync(BASE, JSON.stringify({ recorded: 'the page before the cells (P3.5b1\'s base commit)', combos: combos.length, sigs: now }, null, 1));
+    /* a base that still has the audiences' design (P3.5b3a's base commit): taken away through its own data, then signed again */
+    await R('Object.keys(D.app.audiences).forEach(function(a){var A=D.app.audiences[a];if("ornaments" in A){A.roundness="";A.density="";A.ornaments="base"}});emit("profileChanged","test");""');
+    now = await sigs();
+    fs.writeFileSync(BASE, JSON.stringify({ recorded: 'P3.5b3a\'s base commit (eb3f4ff), its audiences\' design taken away through its data', combos: combos.length, sigs: now }, null, 1));
     console.log('RECORDED ' + combos.length + ' combinations into tests/test11l_base.json'); await b.close(); process.exit(0);
   }
   const base = JSON.parse(fs.readFileSync(BASE, 'utf8')).sigs;
   const diff = (a, b) => Object.keys(b).filter(k => a[k] !== b[k]);
   // ---------- [same] ----------
   const d0 = diff(now, base);
-  ok('[same] every one of the ' + combos.length + ' combinations of today\'s options signs exactly as before the cells (card, demo, story, gallery, the theme classes, the mascot)', combos.length === 56 && Object.keys(base).length === 56 && d0.length === 0, d0.slice(0, 6));
+  ok('[same] every one of the ' + combos.length + ' combinations of today\'s options signs exactly as the base (card, demo, story, gallery, the theme classes, the mascot)', combos.length === 72 && Object.keys(base).length === 72 && d0.length === 0, d0.slice(0, 6));
   ok('[same] the combinations differ from each other (the signature sees the options: ' + new Set(Object.values(now)).size + ' distinct)', new Set(Object.values(now)).size >= 8);
   // ---------- [one] ----------
   const one = async (label, path, at, v, match) => {
@@ -60,7 +65,7 @@ const BASE = path.join(__dirname, 'test11l_base.json');
     ok(`[one] ${label}: exactly its ${want.length} combinations change, the other ${combos.length - want.length} are as before`, want.length > 0 && d.length === want.length && want.every(k => d.indexOf(k) >= 0), { changed: d.length, want: want.length, extra: d.filter(k => want.indexOf(k) < 0).slice(0, 3) });
   };
   const line = await R('D.blocks.effects.filter(function(f){return f.grp==="line"})[0].id');
-  await one('the divider between blocks for Playful · Family (' + line + ')', 'D.card.secCfg.divider', { style: 'playful', audience: 'family' }, line, c => c[0] === 'playful' && c[2] === 'family');
+  await one('the divider between blocks for Playful · Dark (' + line + ')', 'D.card.secCfg.divider', { style: 'playful', mode: 'dark' }, line, c => c[0] === 'playful' && c[1] === 'dark');
   await one('the accent for Premium · dark (Garden)', 'D.app.theme.accent', { style: 'premium', mode: 'dark' }, 'garden', c => c[0] === 'premium' && c[1] === 'dark');
   await one('the mascot for Expert (Tile; it varies by audience alone)', 'D.guide.azuStyle', { audience: 'expert' }, 'tile', c => c[2] === 'expert');
   const d1 = diff(await sigs(), base);

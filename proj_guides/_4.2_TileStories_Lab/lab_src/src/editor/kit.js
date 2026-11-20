@@ -104,20 +104,25 @@ function lookMark(where,own,resetAttrs){return own?'<span class="sct own" '+rese
    path is declared (core/scope.js; pvBar), and the Editor writes it with scopeSet at the bar's options (editor/card-tab.js). A declared
    field's empty cell shows nothing pressed, a select "Empty"; row() marks it ⚠ ---------- */
 function pval(v){return v==="true"?true:v==="false"?false:v}
-// A path's value as the bar shows it: a declared field's cell for the bar's options, else the value as it is
-function pvBar(path){return scopeDims(path)?pv(path,scopeBarAt()):pv(path)}
+// A path's value as the bar shows it: a declared field's raw cell for the bar's options ("" when empty: nothing pressed, even where
+// the phone shows the style's own value), else the value as it is
+function pvBar(path){return scopeDims(path)?scopeCell(path,scopeBarAt()):pv(path)}
 function pseg(path,vals,labels){return seg("@"+path,vals,labels,String(pvBar(path)))}
 function psel(path,opts){var v=pvBar(path);return sel("@"+path,v===""&&scopeDims(path)?[["","Empty"]].concat(opts):opts,String(v))}
 function pslider(path,min,max,step){return slider("@"+path,min,max,step,pvBar(path))}
 
 /* ---------- the ⚠ on an empty cell (merge P3.5b2b, call 33 c): a passive mark after a declared row's label when its cell for the bar's
-   options is empty (the visitor sees nothing there); no button, its tooltip names the options. The bar's "⚠ n empty" lists them all.
+   options is empty; no button, its tooltip names the options and what the phone shows (a design cell the style's own value, a word or
+   a picture nothing: scopeEmptyTip). The bar's "⚠ n empty" lists them all.
    Only a row whose control is on a declared path is checked (scopeDims is memoised), so the tab's draw stays within its budget.
    Unity: a warning icon (EditorGUIUtility.IconContent "console.warnicon.sml") beside the label, its tooltip the options ---------- */
 var ROW_PATH=/data-(?:set|sel|num)="@(D\.[^"]+)"|data-path="(D\.[^"]+)"/;
 function rowWarn(ctrl){if(typeof ctrl!=="string")return "";var m=ROW_PATH.exec(ctrl);if(!m)return "";var p=m[1]||m[2];
-  if(!scopeDims(p)||scopeTable(p)===undefined)return "";var at=scopeBarAt();if(pv(p,at)!=="")return "";
-  return ' <span class="rwarn" data-warn="'+esc(p)+'" title="'+esc("Empty for "+scopeOptsName(p,at)+": the visitor sees nothing here. Pick a value to fill it.")+'">&#9888;</span>'}
+  if(!scopeDims(p)||scopeTable(p)===undefined)return "";var at=scopeBarAt();if(scopeCell(p,at)!=="")return "";
+  return ' <span class="rwarn" data-warn="'+esc(p)+'" title="'+esc(scopeEmptyTip(p,at))+'">&#9888;</span>'}
+// The ⚠'s words for an empty cell, by the field's kind (core/scope.js decides what the phone shows): a design cell uses the style's own
+// value, a word or a picture shows nothing
+function scopeEmptyTip(p,at){return "Empty for "+scopeOptsName(p,at)+": "+(scopeIsDesign(p)?"uses the "+scopeOptName("style",at.style)+" style's value.":"the visitor sees nothing here. Pick a value to fill it.")}
 
 /* ---------- the scope bar (merge P3.5b2, calls 32-36; EDITOR_INDEX 0 · Editor tools; THEME_MAP.md §3-4): one line above the tabs ----------
    The five dimensions, fixed and in core/scope.js's order (Style · Mode · Language · Audience · Visit length), each tab listing only its
@@ -146,7 +151,7 @@ function scopeFollow(dim,p){return dim==="mode"&&p.mode==="phone"||dim==="lang"&
 // The list of empty cells (opened from "⚠ n empty"): each cell's field by its row's name (edFindRow: the tab, the foldouts, the label)
 function scopeEmptyList(cells){ui.scopeEmptyRows=cells.map(function(c){var r=edFindRow(c.path);return{path:c.path,ctx:c.ctx,row:r,
     name:r?(r.title?r.title+" › ":"")+r.label:c.path,opts:scopeOptsName(c.path,c.ctx)}});
-  return '<div class="pempties" role="list" aria-label="Empty cells"><div class="pempties__h">Empty cells <span>· the visitor sees nothing there; open one to fill it, or leave it empty on purpose</span></div>'+
+  return '<div class="pempties" role="list" aria-label="Empty cells"><div class="pempties__h">Empty cells <span>· a design cell shows its style’s value, a word or a picture nothing; open one to fill it, or leave it empty on purpose</span></div>'+
     ui.scopeEmptyRows.map(function(e,i){return'<button type="button" role="listitem" class="pempties__row" data-pfgo="'+i+'"><span class="pempties__f">'+esc(e.name)+'</span><span class="pempties__o">'+esc(e.opts)+'</span></button>'}).join("")+'</div>'}
 // The bar's HTML: the five tabs and the empty count, the preview-only options and the Editor's two preferences apart, the hold's line
 // and the list of empty cells
@@ -162,7 +167,7 @@ function scopeBar(){var p=scopeBarProfile(),now=profileDims(p),def=profileDims(p
   var pref=function(k,label,tip,attr,vals,cur){return '<div class="pgrp pgrp--pick" data-pgrp="'+k+'" title="'+esc(tip)+'"><span class="pl">'+label+'</span>'+
       segOf(vals.map(function(o){return{attrs:attr+'="'+o[0]+'"',label:o[1],on:cur===o[0]}}),"pseg")+'</div>'};
   var empty=scopeEmptyAll(),open=!!ui.scopeEmptyOpen&&empty.length>0,
-    count=empty.length?'<button type="button" class="pempty" data-pfempty="1" aria-expanded="'+open+'" title="Cells that hold nothing: the visitor sees nothing there. Open the list">&#9888; '+empty.length+' empty</button>':"",
+    count=empty.length?'<button type="button" class="pempty" data-pfempty="1" aria-expanded="'+open+'" title="Cells that hold nothing (a design cell shows the style\'s value; a word or a picture, nothing). Open the list">&#9888; '+empty.length+' empty</button>':"",
     line=ui.scopeHold?'<div class="pline" role="status" data-hold="1"><b>The phone previews a pick in its Settings:</b> the bar keeps its options, and edits land in them <button type="button" class="pbtn" data-pfhold="back">Back to the bar</button></div>':"";
   return '<div class="ptabs">'+SCOPE_DIMS.map(tab).join("")+count+'</div>'+(open?scopeEmptyList(empty):"")+
     '<div class="papart"><span class="pl pl--apart" title="Not dimensions: no value is ever written per text size or motion; they only change what the phone shows">Preview only</span>'+

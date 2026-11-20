@@ -2,9 +2,6 @@
  "src/agent/agent.css": {
   "inherit": 1
  },
- "src/audiences/audiences.css": {
-  "inherit": 1
- },
  "src/card/blocks.css": {
   "mask": 2,
   "transform: translate (use the translate property)": 3

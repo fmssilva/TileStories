@@ -5,8 +5,10 @@
    A DECLARED field holds one cell per combination of the options of the dimensions it varies by, in place in D: its value IS its cell
    table, {"style:premium|mode:light": "heritage", ...}. What a field varies by is declared once, by kind (SCOPE_KINDS: design = Style ·
    Mode, words = Language · Audience; call 34: what shows is a tag on the content, never a cell), or by the row itself (SCOPE_FIELDS).
-   Reading: pv(path) is the cell for the phone's options, exactly; an empty cell is "" (its reader shows nothing), never another
-   option's. Writing: scopeSet(path, v) writes the current cell; with fill (0 · Editor tools › "Filling an empty field": For everyone,
+   Reading: pv(path) is the cell for the phone's options, exactly, never another option's. An empty cell (call 37 b) is decided here by
+   the field's kind, in one place: a DESIGN cell shows the style's own value (scopeOwn: what the declaration names as the style's own,
+   e.g. Playful's Cobalt accent, the theme's token for that style and mode); any other cell (a word, a picture) is "" and shows nothing.
+   scopeCell(path) is the raw cell ("" when empty): the Editor's controls and the ⚠ read it. Writing: scopeSet(path, v) writes the current cell; with fill (0 · Editor tools › "Filling an empty field": For everyone,
    the default, ui.scopeFill) the same value goes into every other EMPTY cell of the field, and a cell that has a value is never touched;
    a clear ("") empties its own cell only, never copied. An undeclared path reads and writes as it is (getPath / setPath), so every
    Editor row reads with pv and writes with scopeSet (at the scope bar's options: editor/kit.js scopeBarAt).
@@ -16,18 +18,22 @@
 var SCOPE_DIMS=["style","mode","lang","audience","length"];
 /* the kinds: what a field of each kind varies by (call 33 g; call 34 keeps "what shows and how much" out of the cells) */
 var SCOPE_KINDS={design:["style","mode"],words:["lang","audience"]};
-/* the declared fields: a path ("*" = any one key or index) and its kind, or the dimensions the row declares itself (a named look varies
-   by Style and Audience: call 33 g, D4; the mascot's character, who the visitor meets, by Audience alone: 1.1's Character column, one
-   value per audience whatever the style). The components' options declare theirs on the option (varies, components/registry.js) */
+/* the declared fields: [a path ("*" = any one key or index), its kind or the dimensions the row declares itself, the style's own value].
+   Design varies only by Style and Mode (call 37 a): the theme's knobs and the card's named looks are design; the audience changes only
+   content. The mascot's character, who the visitor meets, varies by Audience alone (1.1's Character column, one value per audience
+   whatever the style). The style's own value (call 37 b), what an empty design cell shows: a function of the cell's options, a value per
+   style ({premium, playful}), or one value; none declared = the field's shipped value (scopeExpandAll records it). The components'
+   options declare theirs on the option (varies and def, components/registry.js) */
 var SCOPE_KNOB_SLOTS=["accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
 var SCOPE_FIELDS=[]
-  .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.app.theme."+k,"design"]}))
-  .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.wall.theme."+k,"design"]}))
-  .concat([["D.card.secCfg.start",["style","audience"]],["D.card.secCfg.divSec",["style","audience"]],["D.card.secCfg.divider",["style","audience"]],
-    ["D.card.secCfg.motion",["style","audience"]],["D.card.sections.*.start",["style","audience"]],["D.card.cardCfg.topBand",["style","audience"]],
+  .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.app.theme."+k,"design",function(c){return themeStyleOwn(c.style,k)}]}))
+  .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.wall.theme."+k,"design",function(c){return themeStyleOwn(c.style,k)}]}))
+  .concat([["D.card.secCfg.start","design"],["D.card.secCfg.divSec","design"],["D.card.secCfg.divider","design"],
+    ["D.card.secCfg.motion","design"],["D.card.sections.*.start","design"],["D.card.cardCfg.topBand","design"],
     ["D.guide.azuStyle",["audience"]],["D.guide.azuModel",["audience"]]]);
-// Declare one more field (its owner's module: a component option that varies); kind = a SCOPE_KINDS key or a list of dimensions
-function scopeDeclare(path,kind){SCOPE_FIELDS.push([path,kind]);SCOPE_DIMS_OF={}}
+// Declare one more field (its owner's module: a component option that varies); kind = a SCOPE_KINDS key or a list of dimensions; own =
+// the style's own value (see SCOPE_FIELDS)
+function scopeDeclare(path,kind,own){SCOPE_FIELDS.push([path,kind,own]);SCOPE_DIMS_OF={};SCOPE_FIELD_OF={}}
 // The options of one dimension, from its owner
 function scopeOptions(dim){
   if(dim==="style")return D.theme.knobs.filter(function(o){return o.knob==="style"}).map(function(o){return o.option});
@@ -41,10 +47,22 @@ function scopeMatch(tpl,path){var a=tpl.split("."),b=path.split(".");if(a.length
 // The dimensions a path varies by, in the fixed order, or null when the path declares nothing (memoised per path: every Editor row
 // asks it, editor/kit.js rowWarn; a declaration clears it)
 var SCOPE_DIMS_OF={};
-function scopeDims(path){if(SCOPE_DIMS_OF.hasOwnProperty(path))return SCOPE_DIMS_OF[path];var r=null;
-  for(var i=0;i<SCOPE_FIELDS.length;i++)if(scopeMatch(SCOPE_FIELDS[i][0],path)){var k=SCOPE_FIELDS[i][1],d=typeof k==="string"?SCOPE_KINDS[k]:k;
-    if(!d)throw new Error("scope: "+path+" declares an unknown kind "+k);r=SCOPE_DIMS.filter(function(x){return d.indexOf(x)>=0});break}
+function scopeDims(path){if(SCOPE_DIMS_OF.hasOwnProperty(path))return SCOPE_DIMS_OF[path];var f=scopeField(path),r=null;
+  if(f){var k=f[1],d=typeof k==="string"?SCOPE_KINDS[k]:k;if(!d)throw new Error("scope: "+path+" declares an unknown kind "+k);r=SCOPE_DIMS.filter(function(x){return d.indexOf(x)>=0})}
   return SCOPE_DIMS_OF[path]=r}
+// The declaration a path matches, or null (memoised per path; a declaration clears it)
+var SCOPE_FIELD_OF={};
+function scopeField(path){if(SCOPE_FIELD_OF.hasOwnProperty(path))return SCOPE_FIELD_OF[path];var r=null;
+  for(var i=0;i<SCOPE_FIELDS.length;i++)if(scopeMatch(SCOPE_FIELDS[i][0],path)){r=SCOPE_FIELDS[i];break}
+  return SCOPE_FIELD_OF[path]=r}
+/* a design field is one declared of the kind design: an empty cell of it shows the style's own value (call 37 b) */
+function scopeIsDesign(path){var f=scopeField(path);return!!f&&f[1]==="design"}
+/* the shipped value of a declared field with no own value declared (scopeExpandAll records it as it expands it): every style's own */
+var SCOPE_SHIPPED={};
+// The style's own value of a design field for some options (what its empty cell shows): its declaration's, else its shipped value
+function scopeOwn(path,ctx){var f=scopeField(path),o=f&&f[2];
+  if(typeof o==="function")return o(ctx);if(o!==null&&typeof o==="object")return o.hasOwnProperty(ctx.style)?o[ctx.style]:"";
+  if(o!==undefined)return o;return SCOPE_SHIPPED.hasOwnProperty(path)?SCOPE_SHIPPED[path]:""}
 // The cell key of a field for a context (only the dimensions the field varies by, in the fixed order), or null when ctx lacks one
 function scopeKey(path,ctx){var d=scopeDims(path);if(!d)return null;var parts=[];
   for(var i=0;i<d.length;i++){var v=ctx&&ctx[d[i]];if(v==null||v==="")return null;parts.push(d[i]+":"+v)}return parts.join("|")}
@@ -55,9 +73,11 @@ function scopeEmpty(v){return v==null||v===""}
 /* the table a declared path holds now: an object, or undefined (a wall field not set); a plain value is an error, never read as a cell */
 function scopeTable(path){var t=getPath(path);if(t===undefined||(t!==null&&typeof t==="object"&&!Array.isArray(t)))return t;
   throw new Error("scope: "+path+" holds a plain value ("+JSON.stringify(t)+"): a declared field holds cells; write it with scopeSet")}
-// The value for the phone's options (ctx: the options, the phone's now when omitted): the exact cell, or "" when it is empty
-function pv(path,ctx){if(!scopeDims(path))return getPath(path);var t=scopeTable(path);if(!t)return "";
-  var k=scopeKey(path,ctx||scopeNow());if(k===null)return "";var v=t[k];return scopeEmpty(v)?"":v}
+// The raw cell for some options (ctx: the phone's now when omitted): its value, or "" when it is empty (what the Editor shows)
+function scopeCell(path,ctx){var t=scopeTable(path);if(!t)return "";var k=scopeKey(path,ctx||scopeNow());if(k===null)return "";var v=t[k];return scopeEmpty(v)?"":v}
+// The value for the phone's options (ctx: the options, the phone's now when omitted): the exact cell; an empty one by the field's kind,
+// decided here only: a design cell shows the style's own value, any other cell "" (nothing)
+function pv(path,ctx){if(!scopeDims(path))return getPath(path);ctx=ctx||scopeNow();var v=scopeCell(path,ctx);return v===""&&scopeIsDesign(path)?scopeOwn(path,ctx):v}
 // Every combination of the options of some dimensions, as contexts
 function scopeCombos(dims){var out=[{}];dims.forEach(function(d){var next=[];out.forEach(function(c){scopeOptions(d).forEach(function(o){var n=Object.assign({},c);n[d]=o;next.push(n)})});out=next});return out}
 // Every cell of a field: its key, its options, its value and whether it is empty (the ⚠ and the review views read this)
@@ -83,6 +103,18 @@ function scopeEmptyAll(){var out=[];SCOPE_FIELDS.forEach(function(f){scopeExpand
 // A full table: the same value in every cell of the field, or v(options) per cell
 function scopeFull(path,v){var t={};scopeCombos(scopeDims(path)).forEach(function(c){t[scopeKey(path,c)]=typeof v==="function"?v(c):v});return t}
 // On load: every declared field still holding a plain value (the shipped defaults, an older config, a restored list) is expanded into
-// its cells, the value the phone showed for every combination; a field already in cells, or a wall field not set, is left as it is
+// its cells, the value the phone showed for every combination (recorded as its shipped value); a table keyed by other dimensions (an
+// older config: the card's named looks were Style · Audience until call 37 a) is re-keyed (scopeRekey); a field already in its cells,
+// or a wall field not set, is left as it is
 function scopeExpandAll(){var n=0;SCOPE_FIELDS.forEach(function(f){scopeExpandPaths(f[0]).forEach(function(p){var v=getPath(p);
-    if(v===undefined||(v!==null&&typeof v==="object"))return;setPath(p,scopeFull(p,v));n++})});return n}
+    if(v===undefined)return;if(v!==null&&typeof v==="object"){if(scopeOtherKeys(p,v)){setPath(p,scopeRekey(p,v));n++}return}
+    SCOPE_SHIPPED[p]=v;setPath(p,scopeFull(p,v));n++})});return n}
+/* a table whose keys name other dimensions than its field's declaration */
+function scopeOtherKeys(path,t){var d=scopeDims(path).join();return Object.keys(t).some(function(k){return k.split("|").map(function(x){return x.split(":")[0]}).join()!==d})}
+// Migrate a table keyed by other dimensions: each new cell takes the old cell of the same options, the visitor's default option (App ›
+// 1.1) standing for a dimension the field no longer has (Explorer for the audience: nothing changes for the default visitor); a
+// dimension the old keys lacked takes the same value in each of its options; with no old cell, the new cell is empty
+function scopeRekey(path,t){var d=scopeDims(path),def=profileDims(profileDefaults()),old=Object.keys(t).map(function(k){var o={};
+    k.split("|").forEach(function(x){var i=x.indexOf(":");o[x.slice(0,i)]=x.slice(i+1)});return{o:o,v:t[k]}});
+  return scopeFull(path,function(c){var m=old.filter(function(x){return Object.keys(x.o).every(function(dim){return x.o[dim]===(d.indexOf(dim)>=0?c[dim]:def[dim])})})[0];
+    return m&&!scopeEmpty(m.v)?m.v:""})}

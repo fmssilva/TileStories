@@ -8,7 +8,9 @@
 // [contrast] composed in linear light (ThemeContrastTests' LinearOver): Premium and Playful x light and dark x every accent option:
 //   body text (ink, ink-2) 7:1 on every ground, other text 4.5:1, the accent's own words on it 4.5:1, the hero's words over its
 //   scrim over pure white 7:1, the app glass's words over its glass over white and black 4.5:1;
-// [resolve] the look's picks (Playful: cobalt, round, solid) win over the wall's; the wall's pick shows under Premium.
+// [resolve] each knob is the cell of the phone's style and mode, nothing over it (call 33 h): Premium's cells set to Garden and Sharp
+//   show them; Playful's cells hold its own Cobalt, Round, Solid (its dark accent, radii, glass, face and text sizes); a Playful cell
+//   written Garden shows Garden on Playful.
 // [call10] the developer's approved deviations (merge plan §5 call 10: the dark mode is W's App dark): each keeps its Unity name, takes
 //   W's value (Premium: the warm layered near-black; Playful: the azulejo navy) and is flagged with the call; every other token stays Unity's.
 // [card] (merge P3.1, call 9) the card-level metrics the Lab reads (D.theme.card) equal Unity's CardTokens.uss: the pill and chip radii,
@@ -223,13 +225,20 @@ ok('[contrast] the helpers: black on white 21:1, a colour on itself 1:1, 50 % bl
   Math.abs(cx.themeContrast(BLACK, WHITE) - 21) < 0.01 && Math.abs(cx.themeContrast(WHITE, WHITE) - 1) < 1e-9 && mid[0] === 188, mid);
 
 // ---------- [resolve] ----------
-D.app.theme.accent = cx.scopeFull('D.app.theme.accent', 'garden'); D.app.theme.roundness = cx.scopeFull('D.app.theme.roundness', 'sharp'); D.app.theme.style = 'premium';
+const own = k => cx.scopeFull('D.app.theme.' + k, c => cx.themeStyleOwn(c.style, k));
+const P = cx.P;
+D.app.theme.accent = cx.scopeFull('D.app.theme.accent', c => c.style === 'premium' ? 'garden' : cx.themeStyleOwn(c.style, 'accent'));
+D.app.theme.roundness = cx.scopeFull('D.app.theme.roundness', c => c.style === 'premium' ? 'sharp' : cx.themeStyleOwn(c.style, 'roundness'));
+P.profile.style = 'premium'; P.profile.mode = 'light';
 let p = cx.themePicks();
-ok('[resolve] Premium: the wall\'s picks show (garden, sharp)', p.style === 'premium' && p.accent === 'garden' && p.roundness === 'sharp' && cx.themeResolve('light', p)['--ts-accent'] === '#174F33' && cx.themeResolve('light', p)['--ts-radius-m'] === '8px', p);
-D.app.theme.style = 'playful'; p = cx.themePicks();
+ok('[resolve] Premium: its cells show (Garden, Sharp)', p.style === 'premium' && p.accent === 'garden' && p.roundness === 'sharp' && cx.themeResolve('light', p)['--ts-accent'] === '#174F33' && cx.themeResolve('light', p)['--ts-radius-m'] === '8px', p);
+P.profile.style = 'playful'; P.profile.mode = 'dark'; p = cx.themePicks();
 const pv = cx.themeResolve('dark', p);
-ok('[resolve] Playful picks its own (cobalt, round, solid) over the wall\'s; its dark accent, radii, glass, face and text sizes', p.accent === 'cobalt' && p.roundness === 'round' && p.glass === 'solid' &&
+ok('[resolve] Playful: its cells hold its own Cobalt, Round, Solid; its dark accent, radii, glass, face and text sizes', p.accent === 'cobalt' && p.roundness === 'round' && p.glass === 'solid' &&
   pv['--ts-accent'] === '#FFC83D' && pv['--ts-radius-m'] === '16px' && pv['--ts-app-glass'] === '#182050@0.97' && pv['--ts-size-body'] === '17px' && pv['--ts-ink'] === '#FFF8EC' &&
   cx.themeOption('style', 'playful').type.displayFont === 'fredoka_semibold', [p, pv['--ts-accent'], pv['--ts-radius-m'], pv['--ts-app-glass'], pv['--ts-size-body']]);
+D.app.theme.accent['style:playful|mode:dark'] = 'garden'; p = cx.themePicks();
+ok('[resolve] ...a Playful cell written Garden shows Garden on Playful (no style pick over a cell)', p.accent === 'garden' && cx.themeResolve('dark', p)['--ts-accent'] === '#8FD19E', [p.accent, cx.themeResolve('dark', p)['--ts-accent']]);
+D.app.theme.accent = own('accent'); D.app.theme.roundness = own('roundness'); P.profile.style = 'premium'; P.profile.mode = 'phone';
 console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); process.exit(fails ? 1 : 0);

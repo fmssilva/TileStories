@@ -44,9 +44,9 @@ ok('[declare] a row\'s own dimensions, put in the fixed order (audience, style -
 ok('[declare] "*" matches one key or index (D.t.list.3.v), not two (D.t.list.3.x.v)', !!S.scopeDims('D.t.list.3.v') && !S.scopeDims('D.t.list.3.x.v') && !S.scopeDims('D.t.list.v'));
 ok('[declare] an undeclared path declares nothing (null)', S.scopeDims('D.t.plain') === null && S.scopeDims('D.app.theme.mode') === null);
 let threw = false; try { S.scopeDims('D.t.bad') } catch (e) { threw = /unknown kind/.test(e.message) } ok('[declare] an unknown kind is an error', threw);
-ok('[declare] the shipped declarations: the theme\'s 9 knobs (app and wall) design, the card\'s named looks by style and audience, the mascot\'s character by audience',
+ok('[declare] the shipped declarations: the theme\'s 9 knobs (app and wall) design, the card\'s named looks design too (Style · Mode, call 37 a), the mascot\'s character by audience',
   ['accent', 'roundness', 'density', 'glass', 'motion', 'edges', 'cards', 'shadows', 'focus'].every(k => JSON.stringify(S.scopeDims('D.app.theme.' + k)) === '["style","mode"]' && JSON.stringify(S.scopeDims('D.wall.theme.' + k)) === '["style","mode"]') &&
-  ['D.card.secCfg.start', 'D.card.sections.2.start', 'D.card.cardCfg.topBand'].every(p => JSON.stringify(S.scopeDims(p)) === '["style","audience"]') &&
+  ['D.card.secCfg.start', 'D.card.sections.2.start', 'D.card.cardCfg.topBand'].every(p => JSON.stringify(S.scopeDims(p)) === '["style","mode"]' && S.scopeIsDesign(p)) &&
   ['D.guide.azuStyle', 'D.guide.azuModel'].every(p => JSON.stringify(S.scopeDims(p)) === '["audience"]') &&
   S.scopeDims('D.app.theme.style') === null && S.scopeDims('D.card.secCfg.look') === null);
 

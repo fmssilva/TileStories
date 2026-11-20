@@ -9,7 +9,7 @@ var APP_OPT_LABEL={premium:"Premium",playful:"Playful",heritage:"Heritage",azule
   sharp:"Sharp",soft:"Soft",round:"Round",comfortable:"Comfortable",compact:"Compact",blur:"Blurred camera",solid:"Solid tint",follow:"Phone",calm:"Calm",reduced:"Reduced",
   clear:"Clear",quiet:"Quiet",medium:"Medium",large:"Large",off:"Off",standard:"Standard",strong:"Strong",accent:"Accent",halo:"Halo"};
 var APP_KNOB_HELP={
-  style:"The app's style, every screen together. Premium: the theme as Unity has it. Playful: rounder type (Fredoka titles), text one step larger, a fine outline and hard shadows, its own warm colours, and it picks the Cobalt accent, Round corners and Solid glass. More looks come as options of the same list.",
+  style:"The app's style, every screen together. Premium: the theme as Unity has it. Playful: rounder type (Fredoka titles), text one step larger, a fine outline and hard shadows, its own warm colours. Its own Cobalt accent, Round corners and Solid glass are Playful's values of the rows below: with the scope bar on Playful, those rows edit them like any other value. More styles come as options of the same list.",
   roundness:"The corners of blocks, pictures, buttons and sheets: three radius sets (Sharp 4 / 8 / 12 / 16, Soft 6 / 12 / 20 / 30, Round 8 / 16 / 24 / 32).",
   density:"Inner paddings and gaps, and the card's side gutter. Compact moves each space one step down (4 / 8 / 12 / 16 / 24) and the gutter to 16; the touch targets stay 48 pt.",
   edges:"The edge of a control whose edge is its only outline: an answer, an option, a choice, the segmented control, a chip. Clear: the line colour, 3:1 or more on its ground (the design system's rule for edges). Quiet: the hairline, softer (the tonal fill still shows the shape). Dividers and panel rims keep the hairline either way.",
@@ -41,17 +41,15 @@ var APP_FREE=[["--ts-ink","Ink (body text)","--ts-sheet-open",7],["--ts-ink-2","
   ["--ts-surface","A block's surface","--ts-ink",7,true],["--ts-surface-2","Chips and wells","--ts-ink",7,true]];
 
 
-// One knob's row: its options as a segmented control; the wall's look's own pick named when it overrides the wall's
-function appKnobRow(k,label){var opts=themeOptions(k),look=themeOption("style",D.app.theme.style),pick=k!=="style"&&look&&look.picks&&look.picks[k];
+// One knob's row: its options as a segmented control, the cell of the scope bar's style and mode (a style's own option is its cells')
+function appKnobRow(k,label){var opts=themeOptions(k);
   var ctrl=pseg("D.app.theme."+k,opts.map(function(o){return o.option}),opts.map(function(o){return APP_OPT_LABEL[o.option]||o.option}));
-  if(pick)ctrl+=note('The '+esc(APP_OPT_LABEL[look.option])+' look picks '+esc(APP_OPT_LABEL[pick]||pick)+': this row applies with Premium.');
   if(k==="style")ctrl+=note("The visitor's own style wins over it (Settings, the scope bar); every audience starts on it.");
   return(opts.some(function(o){return o.proposed})?prow:row)(label,ctrl,APP_KNOB_HELP[k])}
 // The accent's swatches (a closed list): each option's light and dark accent, drawn from the table
-function appAccentRow(){var look=themeOption("style",D.app.theme.style),pick=look&&look.picks&&look.picks.accent;
+function appAccentRow(){
   var sw=function(o,mode){var t=(themeModeSet(o,mode).colours||[]).filter(function(x){return x.name==="--ts-accent"})[0];return '<i style="background:'+themeCss(t.value,"colours")+'"></i>'};
-  var h=swatchRow("@D.app.theme.accent",themeOptions("accent").map(function(o){return{v:o.option,label:APP_OPT_LABEL[o.option]||o.option,swatches:sw(o,"light")+sw(o,"dark"),tip:"Light and dark",proposed:o.proposed}}),pv("D.app.theme.accent"));
-  if(pick)h+=note('The '+esc(APP_OPT_LABEL[look.option])+' look picks '+esc(APP_OPT_LABEL[pick])+': this row applies with Premium.');
+  var h=swatchRow("@D.app.theme.accent",themeOptions("accent").map(function(o){return{v:o.option,label:APP_OPT_LABEL[o.option]||o.option,swatches:sw(o,"light")+sw(o,"dark"),tip:"Light and dark",proposed:o.proposed}}),pvBar("D.app.theme.accent"));
   return row("Accent",h,"The one accent colour of the app: links, the focal action, the Open Row, the active chip. A closed list (the theme's accent knob), each measured in light and dark: text 7:1 on every ground, its own words 7:1 on it.")}
 /* ----- the wall's own theme (Places › 3.1 The wall › Theme, EDITOR_INDEX D23): "This wall uses the app's default", and each pick the
    wall declares over it, one slot at a time (Overridden · Reset). A pick the wall has not set follows App › 1.2 as it changes. The
@@ -90,12 +88,9 @@ function appFreeRows(){var sc=appFreeScope(),t=themeResolve(sc.mode,themePicks()
         lookMark(where,appFreeOwn(sc,f[0]),'data-tsreset="'+f[0]+'"'))}).join("")}
 /* ----- Profiles (THEME_MAP.md §3): the audiences and the times, defined once; a visitor picks one of each (core/profile.js) ----- */
 var APP_AUD_NAME={family:"Family",explorer:"Explorer",expert:"Expert"};
-function appAudienceTable(){var A=D.app.audiences,cell=function(a,f,opts){return psel("D.app.audiences."+a+"."+f,opts)},sg=function(a,f,vals,labels){return pseg("D.app.audiences."+a+"."+f,vals,labels)};
-  var wallOf=function(k){return[["","The wall's"]].concat(themeOptions(k).map(function(o){return[o.option,APP_OPT_LABEL[o.option]||o.option]}))};
+/* an audience changes only content (call 37 a): its rows here are the mascot's liveliness and the guidance level, never a design value */
+function appAudienceTable(){var cell=function(a,f,opts){return psel("D.app.audiences."+a+"."+f,opts)};
   var rows=[["Age band",function(a){return '<span class="ro">'+(a==="family"?"7-11":"12+")+'</span>'},"Derived, never set: Family is 7-11; Explorer and Expert are 12+."],
-    ["Roundness",function(a){return cell(a,"roundness",wallOf("roundness"))},"A named roundness this audience picks over the wall's (the look's own pick wins over both)."],
-    ["Density",function(a){return cell(a,"density",wallOf("density"))},"A named density this audience picks over the wall's."],
-    ["Ornaments",function(a){return sg(a,"ornaments",["stickers","base","off"],["Stickers","Base","Off"])},"Stickers: a tile on the eyebrows. Off: no drop cap, no ornaments, no dividers."],
     ["The mascot",function(a){return cell(a,"mascotLife",[["","The guide's"],["lively","Lively"],["calm","Calm"]])},"The mascot's liveliness for this audience; the guide's own (Guide › the mascot › Liveliness) when empty."],
     ["Guidance level",function(a){return cell(a,"guidancePreset",GD_PRESET_IDS)},"The guidance level this audience sets (Guide › 7.4 The mascot speaks up › Overall › Guidance level)."]];
   rows=pipe("appAudienceRows",rows);
@@ -126,11 +121,12 @@ on("setOpt.answer",function(key,v){var r=APP_DEFAULT_ROWS.filter(function(x){ret
 /* Undo or Redo of a default: a preview still on the old default moves onto the one put back */
 on("undo.applied",function(kind,was){var o=profileDefaults(JSON.parse(was)),n=profileDefaults(),ch=SCOPE_DIMS.filter(function(k){return o[k]!==n[k]&&P.profile[k]===o[k]});
   if(!ch.length)return;ch.forEach(function(k){P.profile[k]=n[k]});emit("profileChanged","defaults");renderAll(true)});
-rowDemos({"D.app.defaultAudience":{stop:"half",wait:0,ring:".hero|.gsec"},"D.app.defaultLength":{stop:"half",wait:0,act:function(){setOverlay("settings",true);renderPhone(true)},ring:".vset .vlength|.vset"}});
+/* the default audience shows what an audience changes, content (call 37 a): a story paragraph with each audience's own words */
+rowDemos({"D.app.defaultAudience":{view:"story",stop:"full",wait:0,scroll:'[data-ref="r:r2"]',ring:'[data-ref="r:r2"]'},"D.app.defaultLength":{stop:"half",wait:0,act:function(){setOverlay("settings",true);renderPhone(true)},ring:".vset .vlength|.vset"}});
 function appProfiles(){var r=profileNow();
-  return note("Who is visiting and for how long: the visitor picks one audience and one visit length (Who's exploring?, Settings, the scope bar above); each is defined once here. An audience picks named options, never a value one by one. Now: "+esc(APP_AUD_NAME[r.audience])+" ("+r.ageBand+"), "+esc(r.length)+", "+esc(r.style)+".")+
+  return note("Who is visiting and for how long: the visitor picks one audience and one visit length (Who's exploring?, Settings, the scope bar above); each is defined once here. An audience changes only the content (the words, what shows, the mascot, the guidance), never the design. Now: "+esc(APP_AUD_NAME[r.audience])+" ("+r.ageBand+"), "+esc(r.length)+", "+esc(r.style)+".")+
     fo("ap:defaults",'The visitor\'s defaults <span class="sub">· the option of each dimension the phone starts on</span>',null,appDefaultRows,2)+
-    fo("s8look",'Audience <span class="sub">· Family, Explorer, Expert: the named options each picks</span>',null,appAudienceTable(),2)+
+    fo("s8look",'Audience <span class="sub">· Family, Explorer, Expert: what each changes in the content (never the design)</span>',null,appAudienceTable(),2)+
     fo("ap:time",'Visit length <span class="sub">· Quick, Classic, Deep</span>',null,appTimeTable(),2)+
     pipe("appProfiles.html","")}
 // The tab
@@ -270,7 +266,7 @@ rowDemos({
   "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
   "D.app.motion.reduced":{stop:"half",wait:0,act:function(){setProfile("motion","reduced");renderAll(true);var g=scr.querySelector('[data-go="story"]');if(g)g.click()},ring:".hero|.gsec"}});
 /* an audience's row: the phone previews that audience (P.profile, the profile bar shows it); a time's row: Settings, at that time. The
-   self-test's phone is an Explorer, so another audience's look, time and options are behaviour there: their demo shows them */
+   self-test's phone is an Explorer, so another audience's options are behaviour there: their demo shows them */
 rowDemos(function(key){var m=/^D\.app\.audiences\.(\w+)\./.exec(key);if(m)return{stop:"half",wait:0,act:function(){P.profile.audience=m[1];emit("profileChanged","audience")},ring:".hero|.gsec"};
   m=/^D\.app\.times\.(\w+)\./.exec(key);if(m)return{stop:"half",wait:0,act:function(){P.profile.length=m[1];emit("profileChanged","length");setOverlay("settings",true);renderPhone(true)},ring:".vset"}});
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.audiences\\.\\w+\\.(ornaments|roundness|density)|D\\.app\\.defaultLength$|"));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.defaultLength$|"));

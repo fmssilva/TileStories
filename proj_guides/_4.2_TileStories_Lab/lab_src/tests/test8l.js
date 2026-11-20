@@ -29,31 +29,32 @@ const url = labUrl('#probe');
   await R('D.words.ov["r:r9"].family.reviewed=true;renderAll(false)');
   ok('...once Reviewed, it is', /huge earthquake shook/.test(await r9()));
   await R('D.words.ov["r:r9"].family.reviewed=false');
-  // 3. the looks per audience and a hidden block
-  await R('ui.view="card";renderAll(false)');
-  const looks = await R('[themePicks().roundness,themePicks().style,ph.dataset.orn,getComputedStyle(scr.querySelector(".ts-opener__eyebrow"),"::before").content]');
-  ok('Family: its look Playful (round corners, its type one step larger), tile stickers on the eyebrows (App › Profiles › Audience)', looks[0] === 'round' && looks[1] === 'playful' && looks[2] === 'stickers' && looks[3] !== 'none', looks);
-  await R('P.profile.audience="expert";renderAll(false)');
-  ok('Expert: the quiz is hidden; its named roundness Sharp; no ornaments', await R('getComputedStyle(scr.querySelector(\'[data-ref="b:b_quiz"]\')).display==="none"&&themePicks().roundness==="sharp"&&ph.dataset.orn==="off"'));
+  // 3. an audience changes no design (call 37 a): Family and Expert look as Explorer does; Expert hides a block (content)
+  const look = 'JSON.stringify([themePicks(),ph.className,getComputedStyle(scr.querySelector(".ts-opener__eyebrow"),"::before").backgroundImage,!!scr.querySelector(".secdiv")&&getComputedStyle(scr.querySelector(".secdiv")).display])';
+  await R('P.profile.audience="explorer";ui.view="card";renderAll(false)'); const lookEx = await R(look);
+  await R('P.profile.audience="family";renderAll(false)'); const lookFa = await R(look);
+  ok('Family: no design of its own: the style, the corners, the classes and the eyebrows as Explorer\'s (Premium, Soft, no sticker)', lookFa === lookEx && JSON.parse(lookFa)[0].style === 'premium' && JSON.parse(lookFa)[0].roundness === 'soft' && !/radial-gradient/.test(JSON.parse(lookFa)[2]), [lookEx, lookFa]);
+  await R('P.profile.audience="expert";renderAll(false)'); const lookXp = await R(look);
+  ok('Expert: the quiz is hidden; its corners and dividers as Explorer\'s (no Sharp, no Off of its own)', await R('getComputedStyle(scr.querySelector(\'[data-ref="b:b_quiz"]\')).display==="none"') && lookXp === lookEx, lookXp);
   // 4. the guide: length per audience, Azu's liveliness per audience
-  await R('P.profile.audience="family";P.profile.length="";renderAll(false);startTour()');
+  await R('P.profile.audience="family";P.profile.length="quick";renderAll(false);startTour()');
   // round 19 (21.10): the tour opens with the mascot's own introduction (its intro step, 1 · The mascot › Who); the family's welcome is the
   // tour's first step after it (g0)
   const fs = await R('var g0=D.tour.guideSteps.filter(function(s){return s.id==="g0"})[0];[D.tour.guideSteps.map(function(s){return s.id}).join(","),guideLife(),g0?L(g0.text).slice(0,20):""]');
-  ok('Family: Quick (no g5, g8, no deep step), Azu Lively, the guide\'s own welcome', !/g5|g8|g7x/.test(fs[0]) && fs[1] === 'lively' && /Hi! I'm Azu/.test(fs[2]), fs);
-  await R('stopTour();P.profile.audience="expert";renderAll(false);startTour()');
+  ok('Family on the visitor\'s Quick (no g5, g8, no deep step), Azu Lively, the guide\'s own welcome', !/g5|g8|g7x/.test(fs[0]) && fs[1] === 'lively' && /Hi! I'm Azu/.test(fs[2]), fs);
+  await R('stopTour();P.profile.audience="expert";P.profile.length="deep";renderAll(false);startTour()');
   const es = await R('[D.tour.guideSteps.map(function(s){return s.id}).join(","),guideLife()]');
-  ok('Expert: Deep (the extra step on what was lost), no quiz step, Azu Calm', /g7x/.test(es[0]) && !/g9/.test(es[0]) && es[1] === 'calm', es);
+  ok('Expert on the visitor\'s Deep (the extra step on what was lost), no quiz step, Azu Calm', /g7x/.test(es[0]) && !/g9/.test(es[0]) && es[1] === 'calm', es);
   await R('stopTour()');
   ok('After the tour the script is whole again (for the Editor)', await R('D.tour.guideSteps.length') === 12);
   // 5. the visitor's Settings: Audience and Length
-  await R('P.profile.audience="explorer";P.profile.length="";ui.view="card";setOverlay("settings",true);renderAll(false)'); await p.waitForTimeout(300);
+  await R('P.profile.audience="explorer";P.profile.length="classic";ui.view="card";setOverlay("settings",true);renderAll(false)'); await p.waitForTimeout(300);
   ok('Settings: Who\'s exploring and Time, with their words', await R('var v=ph.querySelector(".vset");!!v&&v.textContent.indexOf(TXT("settings_aud"))>=0&&v.textContent.indexOf(TXT("settings_length"))>=0&&!!v.querySelector(\'[data-prof="audience|family"]\')'));
   await p.locator('#ph [data-prof="audience|family"]').first().click(); await p.waitForTimeout(300);
-  ok('...a tap on Family changes the card', await R('P.profile.audience==="family"&&themePicks().roundness==="round"'));
+  ok('...a tap on Family changes the audience, not the design (the corners stay the style\'s)', await R('P.profile.audience==="family"&&themePicks().roundness==="soft"'));
   await p.locator('#ph [data-prof="length|deep"]').first().click(); await p.waitForTimeout(300);
-  ok('...and Time can differ from the audience\'s own', await R('lengthNow()') === 'deep');
-  await R('setOverlay("settings",false);P.profile.audience="explorer";P.profile.length="";renderAll(false)');
+  ok('...and the visit length is its own pick', await R('lengthNow()') === 'deep');
+  await R('setOverlay("settings",false);P.profile.audience="explorer";P.profile.length="classic";renderAll(false)');
   // 6. the first card: one screen, three choices, Skip = Explorer
   await R('P.profile.asked=false;ui.view="card";ui.stop="half";renderPhone(false)'); await p.waitForTimeout(500);
   ok('The first card asks: one screen, three choices and Skip', await R('var o=ph.querySelector(".onb");!!o&&o.querySelectorAll("[data-onb]").length===4&&o.textContent.indexOf(TXT("aud_title"))>=0'));
@@ -74,7 +75,8 @@ const url = labUrl('#probe');
   ok('The scope bar: one tap previews as Family', await R('P.profile.audience') === 'family');
   await R('P.profile.audience="explorer";renderAll(false)');
   // 8. the Editor: 6 · Audiences; Specific Marker > 4 · Audiences with its coverage, an override's editor, Draft with AI and its flags
-  ok('Editor: App › 1.1 Profiles holds the audiences\' definitions, 1.3 Screens Who\'s exploring (its words) and Audience in Settings; Detail Card › 6 · See it as after Card Controls', await R('ui.tab="app";ui.level=9;ui.op={};renderEditor();var a=ed.querySelector(\'[data-fo="ap:prof"]\'),sc=ed.querySelector(\'[data-fo="n:1.3"]\'),ok1=!!a&&!!sc&&!!sc.querySelector(\'[data-fo="s8onb"]\')&&!!sc.querySelector(\'[data-fo="s8set"]\')&&!!a.querySelector(\'[data-fo="s8look"]\');ui.tab="card";ui.level=1;renderEditor();var s=ed.querySelector(\'[data-fo="s8"]\');ok1&&!!s&&ed.querySelector(\'[data-fo="s5"]\').nextElementSibling===s&&/See it as/.test(s.textContent)&&(TXO.s8onb||[]).length===9&&(TXO.s8set||[]).length===11'));
+  // (Audience in Settings owns 9 words: P3.5b2b retired style_auto and length_locked, call 36 c)
+  ok('Editor: App › 1.1 Profiles holds the audiences\' definitions, 1.3 Screens Who\'s exploring (its words) and Audience in Settings; Detail Card › 6 · See it as after Card Controls', await R('ui.tab="app";ui.level=9;ui.op={};renderEditor();var a=ed.querySelector(\'[data-fo="ap:prof"]\'),sc=ed.querySelector(\'[data-fo="n:1.3"]\'),ok1=!!a&&!!sc&&!!sc.querySelector(\'[data-fo="s8onb"]\')&&!!sc.querySelector(\'[data-fo="s8set"]\')&&!!a.querySelector(\'[data-fo="s8look"]\');ui.tab="card";ui.level=1;renderEditor();var s=ed.querySelector(\'[data-fo="s8"]\');ok1&&!!s&&ed.querySelector(\'[data-fo="s5"]\').nextElementSibling===s&&/See it as/.test(s.textContent)&&(TXO.s8onb||[]).length===9&&(TXO.s8set||[]).length===9'));
   await R('ui.tab="places";ui.op.m4=true;renderEditor()');
   const cov = await R('var m=ed.querySelector(\'[data-fo="m4"]\');m?[m.querySelectorAll(".covc.over").length,m.querySelectorAll(".covc.draft").length,m.querySelectorAll(".covc.stale").length,m.querySelectorAll(".covc.hidden").length]:null');
   ok('Coverage: own words, an AI draft to review, a stale one, a hidden block', cov && cov[0] >= 4 && cov[1] === 1 && cov[2] === 1 && cov[3] === 1, cov);

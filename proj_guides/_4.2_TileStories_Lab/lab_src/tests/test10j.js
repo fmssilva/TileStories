@@ -3,8 +3,8 @@
 // core/theme.js's text steps).
 // [bar] by real clicks on the scope bar above the Editor: Look Playful, Mode Dark, Audience Expert, Time, Text XL, Motion Reduced,
 //   Language PT: each writes its P.profile field, swaps its one class on the phone through profileChanged and the tokens (the
-//   phone's title face, its sheet's colour, a paragraph's size x1.36, the reduce class), takes no Undo step; Expert shows Time
-//   locked on Deep (the other two disabled, the tag says why), and the card hides Expert's hidden block;
+//   phone's title face, its sheet's colour, a paragraph's size x1.36, the reduce class), takes no Undo step; Expert leaves the
+//   Visit length tab free (no option disabled, the visitor's own still pressed: call 36 c), and the card hides Expert's hidden block;
 // [same] Settings (real taps on the card's chrome, then Family, Quick, XL...) writes the same P.profile fields the bar shows
 //   pressed; the bar's pick shows pressed in Settings;
 // [forget] Detail Card › Saved answers › Forget (a real click): every P.profile field back to a new visitor's, D unchanged, the
@@ -32,7 +32,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: the bar writes P.vis, Settings\' Family is lost, Forget keeps the profile, the hero\'s button on one line with no room');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
-    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});scopeExpandAll();applyTokens();' +
+    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});applyTokens();' +
     'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
   const cls = () => R('[].slice.call(ph.classList).filter(function(c){return/^ts-/.test(c)}).join(" ")');
@@ -57,10 +57,11 @@ const url = labUrl('#probe');
   await bar(p, 'lang', 'pt');
   ok('[bar] Language › PT: langNow().lang, the card in Portuguese', (await R('langNow().lang')) === 'pt' && /Paço|Ribeira/.test(await R('ph.querySelector(".hero").textContent')));
   await bar(p, 'lang', 'en');
+  const len0 = await R('lengthNow()');
   await bar(p, 'audience', 'expert');
-  const lg = await barGroup(p, 'length'), lock = JSON.stringify(lg.opts.map(o => 'length|' + o.v + (o.off ? ':off' : '') + (o.on ? ':on' : '')).concat([lg.lock]));
+  const lg = await barGroup(p, 'length'), lock = JSON.stringify(lg.opts.map(o => 'length|' + o.v + (o.off ? ':off' : '') + (o.on ? ':on' : '')));
   const quiz = await R('var q=ph.querySelector(\'[data-ref="b:b_quiz"]\');q?getComputedStyle(q).display:"absent"');
-  ok('[bar] Audience › Expert: Time locked on Deep (Quick and Classic disabled, the tag says why), the quiz block hidden for Expert', lock === JSON.stringify(['length|quick:off', 'length|classic:off', 'length|deep:on', 'Expert: Deep']) && (quiz === 'none' || quiz === 'absent'), { lock, quiz });
+  ok('[bar] Audience › Expert: the Visit length tab stays free (no option disabled, the visitor\'s own still pressed, no lock: call 36 c), the quiz block hidden for Expert', lock === JSON.stringify(['quick', 'classic', 'deep'].map(v => 'length|' + v + (v === len0 ? ':on' : ''))) && (quiz === 'none' || quiz === 'absent'), { lock, len0, quiz });
   await bar(p, 'audience', 'explorer'); await bar(p, 'length', 'quick');
   ok('[bar] Explorer › Time › Quick: unlocked, P.profile.length quick', (await R('P.profile.length')) === 'quick' && (await R('lengthNow()')) === 'quick');
   ok('[bar] every pick is the visitor\'s: no Undo step taken (P, never D), the bar above the Editor\'s tabs', (await undoN()) === u0 && (await R('!!document.querySelector(".pbar + .utabs")')), await undoN());

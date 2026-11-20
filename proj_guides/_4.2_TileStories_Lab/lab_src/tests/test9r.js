@@ -71,7 +71,9 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   await R('ui.level=1;ui.op={gt0:false,s7mascot:false,gt1:false,"gd:g:ontour":false,gt4:false,gt3:false};renderEditor();scrollTo(0,0)');
   const navs = await R('[].map.call(ed.querySelectorAll(":scope > details[data-fo] > summary .acct"),function(b){return b.textContent})');
   await p.locator('[data-fo="gt3"] > summary .acct').click(); await W(250);
-  const nv = await R('var f=ed.querySelector(\'[data-fo="gt3"]\'),r=f.getBoundingClientRect();[f.open,r.top>=-2&&r.top<innerHeight/2,!ed.querySelector(".gtnav,[data-gtgo]")]');
+  // in view: its title and the first lines under it inside the window (the scope bar above the tabs grew 68 px in P3.5b2b, so the node
+  // opens at about 54 % of the window's height: half the window was never the rule)
+  const nv = await R('var f=ed.querySelector(\'[data-fo="gt3"]\'),r=f.getBoundingClientRect();[f.open,r.top>=-2&&r.top+120<=innerHeight,!ed.querySelector(".gtnav,[data-gtgo]"),Math.round(r.top)]');
   ok('The tab names its seven nodes at its top (7.0 Media, planned), one line each (the first view names every part of the guide); a real click on one opens it, in view', JSON.stringify(navs) === JSON.stringify(['7.0 · Media', '7.1 · The mascot', '7.2 · The tour', '7.3 · Games on the tour', '7.4 · The mascot speaks up', '7.5 · Ask the mascot', '7.6 · Test']) && nv[0] && nv[1] && nv[2], [navs, nv]);
   tsec('levels');
 

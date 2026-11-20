@@ -132,7 +132,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   ok('...Undo puts the wall\'s own Azulejo back (one step)', a5[0] === 'azulejo' && JSON.parse(a5[3]).accent === 'azulejo', a5);
   await R('undo();undo();undo()'); await W(250);
   const a6 = await ph();
-  ok('...three more Undo steps: the wall declares nothing and the app is back at Heritage and Light', a6[3] === '{}' && JSON.parse(a6[2]).accent === 'heritage' && JSON.parse(a6[2]).mode === 'light', a6);
+  ok('...three more Undo steps: the wall declares nothing and the app is back at Heritage and Phone (the Default mode follows the phone, call 36 a)', a6[3] === '{}' && JSON.parse(a6[2]).accent === 'heritage' && JSON.parse(a6[2]).mode === 'follow', a6);
   tsec('d23');
 
   // ---------- 6. Find (0 · Editor tools): typed in one go, one redraw once the typing pauses; the match opened ----------

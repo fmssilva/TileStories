@@ -19,6 +19,9 @@ function hashOf(o){var s=JSON.stringify([o&&o.en||"",o&&o.pt||""]),h=0;for(var i
 function ovFields(){var out=[];D.poi.story.forEach(function(r){if(r.c&&r.c.text&&typeof r.c.text==="object")out.push({id:"r:"+r.id,get:r.c.text,label:"Story · "+(KIND[r.kind]?KIND[r.kind].n:r.kind)+" · "+String(Lbase(r.c.text)).slice(0,38)+"…",ref:"r:"+r.id})});
   (ui.fullSteps||D.tour.guideSteps).forEach(function(st,j){if(st.text)out.push({id:"g:"+st.id,get:st.text,label:"Guide · step "+(j+1)+" · "+String(Lbase(st.text)).slice(0,34)+"…",ref:st.ref})});return out}
 var OVMAP=null;function ovMap(){OVMAP=new Map();ovFields().forEach(function(f){OVMAP.set(f.get,f.id)})}
+/* the self-test signs the phone on a D it put back (new objects): the map is drawn again first, so an audience's own words are seen
+   (the audience changes only content now, call 37 a: its words are what its rows change on the phone) */
+on("modelSig.before",function(){ovMap()});
 function ovEntry(id,a){return D.words.ov[id]&&D.words.ov[id][a]||null}
 function ovState(id,a){var e=ovEntry(id,a);if(a==="explorer"||!e)return"inherited";if(e.source==="ai"&&!e.reviewed)return"draft";var f=ovFields().filter(function(x){return x.id===id})[0];return f&&e.basedOn!==hashOf(f.get)?"stale":"over"}
 function setOv(id,a,text,source,reviewed){var f=ovFields().filter(function(x){return x.id===id})[0];D.words.ov[id]=D.words.ov[id]||{};D.words.ov[id][a]={text:text,source:source||"human",reviewed:reviewed!==false,basedOn:f?hashOf(f.get):""}}
@@ -38,12 +41,11 @@ on("L.answer",function(o,f){if(o&&typeof o==="object"&&audienceNow()!=="explorer
 function stepFits(st){var t=lengthDef(),ok=!audienceDef().hidden[st.ref]&&(st.len==="deep"?t.deepDive:st.len==="notquick"?!t.shortTour:true);return pipe("stepFits.ok",ok,st)}
 on("startTour.before",function(){if(!ui.howSaved&&!ui.fullSteps){ui.fullSteps=D.tour.guideSteps;D.tour.guideSteps=ui.fullSteps.filter(stepFits)}ovMap()});
 on("stopTour.after",function(){if(ui.fullSteps){D.tour.guideSteps=ui.fullSteps;ui.fullSteps=null}});
-/* ----- the card for an audience: its ornaments, its hidden blocks (its look, roundness and density are theme picks: core/profile.js) ----- */
+/* ----- the card for an audience: its hidden blocks only (an audience changes no design: call 37 a; the design varies by Style and Mode) ----- */
 on("renderPhone.before",function(keep,cx){var a=cx.aud=audienceNow(),A=D.app.audiences[a];
   /* the audience set, or its Guidance preset changed: the guidance writes that preset (audience.set) */
   var gp=a+"|"+(A.guidancePreset||"");if(ui.audGd!==gp){ui.audGd=gp;emit("audience.set",a,A.guidancePreset)}ovMap()});on("renderPhone.after",function(keep,cx){var a=cx.aud;
-  var A=D.app.audiences[a];PROFILE_AUDIENCES.forEach(function(x){ph.classList.toggle("aud-"+x,x===a&&x!=="explorer")});
-  ph.dataset.orn=A.ornaments;
+  var A=D.app.audiences[a];
   var hide=A.hidden||{};scr.querySelectorAll("[data-ref]").forEach(function(el){var h=!!hide[el.dataset.ref];el.classList.toggle("audhidden",h)});
   var ask=D.app.onboarding.askAudience==="card"&&!P.profile.asked&&ui.view==="card"&&ui.stop!=="closed"&&ui.stop!=="peek",ob=ph.querySelector(".onb:not(.onb-start)");if(!ask&&ob)ob.remove();else if(ask&&!ob)onbShow()});
 /* ----- the first card: "Who's exploring today?" One screen, three choices, Skip = Explorer ----- */

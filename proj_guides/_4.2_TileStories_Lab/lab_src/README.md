@@ -135,7 +135,8 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   stop and a scroll. `node run_tests.js` runs every test in `tests/` (not the `*_live` ones) and lists the failed checks:
   `--only=test8i,test9b` runs some, `--core` the core set and `--changed` lists a round's files (below, "Levels"); one file at a time (two at once slow each other past
   their timings), and a file that crashed at its start runs once more. Each test drives the page over the local server (`tests/pw.js`'s
-  `labUrl`) with real taps, drags and keys (Playwright with the installed Edge; `#probe` opens a handle on the page's state:
+  `labUrl`; its `chromium` gives every page and context one navigation limit, `NAV_TIMEOUT_MS` 120 s, set there only: the page
+  reaches "load" in 18-45 s, its voice sets' and music's scripts each redrawing the whole Editor before it) with real taps, drags and keys (Playwright with the installed Edge; `#probe` opens a handle on the page's state:
   `window.LAB`, the Lab's root, whose `run` runs code in the page's scope, where `D`, `P`, `ui` and `LAB` are) and prints PASS / FAIL per check. Never run the self-test and `run_tests.js`
   together: each slows the other past its limits.
 - **Levels: what a round runs** (the developer, 2026-11-12: "Feature tests per round, each 4 rounds core tests, each 12 rounds full
@@ -684,12 +685,13 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     edits reach only the cell edited, Only this option one cell, "at" another option's cell; [cells] one per combination, the options
     data (an audience added gives an empty cell), scopeEmptyAll every empty cell of the fields set; [expand] plain values into every cell, "*" over a list, a wall field not set left
     absent. `MUTATE=1` (an empty cell falling back to another option's value, the fill copying over values) turns [read] and [write] red.
-    `tests/test11l.js` (about 60 s): merge P3.5b1, expand-all: [same] for all 56 combinations of today's options (style x mode x
-    audience x visit length, Expert on Deep only, x language) the phone's signature (the self-test's `modelSig`: card, demo, story,
-    gallery; the root's theme classes; the mascot) equals the one recorded on the round's base commit (`tests/test11l_base.json`;
-    `RECORD=1` with `LAB_PORT` on a copy of that commit writes it); [one] one cell written with Only this option (the divider for Playful
-    · Family, the accent for Premium · dark, the mascot for Premium · Expert) changes exactly its own combinations, and put back all 56
-    match again. `MUTATE=1` (a section's start read as the raw field, its move to `pv` skipped) turns [same] red.
+    `tests/test11l.js` (about 60 s): merge P3.5b1, expand-all: [same] for all 72 combinations of today's options (style x mode x
+    audience x visit length x language) the phone's signature (the self-test's `modelSig`: card, demo, story, gallery; the root's theme
+    classes; the mascot) equals the one recorded on P3.5b3a's base commit with its audiences' design taken away through its own data
+    (`tests/test11l_base.json`; `RECORD=1` with `LAB_PORT` on a copy of that commit writes it), so Playful's picks as cells and the moved
+    fields show what they showed; [one] one cell written with Only this option (the divider for Playful · Dark, the accent for Premium ·
+    Dark, the mascot for Expert) changes exactly its own combinations, and put back all 72 match again. `MUTATE=1` (a section's start
+    read as the raw field, its move to `pv` skipped) turns [same] red.
     `tests/test11m.js` (about 25 s): merge P3.5b2a-b2b, the scope bar and the one profile, hand test 9 and call 21 by real clicks and
     taps: [bar] the five tabs list only their options, one default each, no All, Text size and Reduce motion apart with the rows "A pick
     in the phone's Settings" and "Filling an empty field", no view-only mark; [follow] the phone follows each tab, Expert not locked;
@@ -703,12 +705,23 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     clicks, keys and taps: [edit] on Playful · Dark, Shadows › Strong lands in that cell only and the phone shows it at once; [undo] the
     Undo button reads "Undo: Shadows → Strong (Playful · Dark)", Undo puts the cell back, Redo names it, an undeclared change reads
     "Undo"; [fill] For everyone fills only empty cells, Only this option writes one, a clear (Delete) is never copied; [warn] an
-    emptied cell (Top band, Premium · Explorer) shows the ⚠ (passive, its tooltip the options) and "⚠ 1 empty", the list names it and
-    opens its row on those options, the phone shows no band there, filling it clears both; the Guide tab's draw within 10 % of the draw
+    emptied cell (Top band, Premium · Light) shows the ⚠ (passive, its tooltip the options and the style's value) and "⚠ 1 empty", the
+    list names it and opens its row on those options, the phone shows the style's own Fade there, filling it (Glass) clears both; the Guide tab's draw within 10 % of the draw
     without the ⚠ check; [indep] a new visitor and Family on Premium · Classic, Mode's default Phone, Expert not locked, the audience
     changing neither the style nor the visit length, Settings' Style Premium · Playful, 1.1 without the audiences' Style and Visit
     length; [names] no `lengthLocked`, `length_locked`, `style_auto`, Style "auto", length follow pick or view-only line in src/.
     `MUTATE=1` (the fill overwriting, Family setting the style, the Undo label without its options) turns [fill], [indep] and [undo] red.
+    `tests/test11o.js` (about 25 s): merge P3.5b3a, design only by Style and Mode (calls 33 h and 37), by real clicks and a real key:
+    [playful] on Playful · Light, App › 1.2's Accent Garden, Roundness Sharp and Glass Blurred camera each reach the phone at once (its
+    class and token), in that cell alone, no style pick over a cell; [design] Family, Explorer and Expert (the bar) change no class,
+    token or ornament of the phone in Premium and Playful, Light and Dark, and 1.1's audience table has no Roundness, Density nor
+    Ornaments; [migrate] every moved field (the card's named looks, each section's start) declares Style · Mode with its four cells,
+    each Explorer's value, and a table still keyed by audience is re-keyed on load to Explorer's of its style; [empty] Delete on
+    Accent (Playful · Dark) leaves the cell empty and the phone on Playful's own Cobalt, the ⚠ reading "Empty for Playful · Dark: uses
+    the Playful style's value.", an empty component option shows its style's default, an empty word is "" with the "sees nothing" ⚠;
+    [names] no audience roundness, density or ornaments, no style option's picks or reader of one over a cell, no `aud-` class in src/.
+    `MUTATE=1` (a style's own option over the cell, Expert's Sharp, an empty design cell showing nothing) turns [playful], [design] and
+    [empty] red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`,
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,
     `barLine` (the hold's line), `barBack` (every dimension back on its default, real clicks on the marked options). The 19 files that click the bar
@@ -773,7 +786,8 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     more a section, by real clicks (a change and a press on the label ▸): the phone in that row's view and state, the part ringed (a
     type row, a colour row and its Open Row in view, a motion played once, a block's option with the block in view, a page option, a
     section, Card Controls, the loader after its wait, the Guide's simulator rows, a marker's block, Solemn point, Page of); the demo
-    starting within one frame of the change and ringing 60 ms later; Show each row's demo = Off. `MUTATE=1 node tests/test9n.js` drops
+    starting within one frame of the change and ringing 60 ms later, or right after the browser paints the change when that takes
+    longer (the redrawn Editor's frame); Show each row's demo = Off. `MUTATE=1 node tests/test9n.js` drops
     the Specific Marker tab from the NO DEMO check: the checks named [every tab] turn red.
 - **The live voice by hand:** with the keys on this computer, open the page over `python tools/serve.py` or from its file (not `#probe`), and ask
   (Ask the mascot › Voice of the answers: the voice's own by default, the set's provider and voices); it spends a few hundred characters an

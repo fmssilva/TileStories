@@ -14,8 +14,9 @@
    profileDefaults() is the start: each dimension's default option for the visitor (call 33 e: App › 1.1 Profiles › The visitor's
    defaults), plain values, nothing special stored (no base, no "All"). The dimensions are independent (call 36 c): each one resolves
    from the visitor's pick, else its own visitor default; an audience never sets the style nor the visit length.
-   D.app: the author's definitions (config.json app settings, guess: AudienceSettings, TimeSettings): D.app.audiences.<a> picks
-   named options (define, assign, place: never a value overridden one by one; its knob picks move into cells in P3.5b3), D.app.times.<k>
+   D.app: the author's definitions (config.json app settings, guess: AudienceSettings, TimeSettings): D.app.audiences.<a> holds
+   its content choices only (the mascot's liveliness, the guidance level, the hidden blocks: the audience changes no design, call 37 a;
+   design varies only by Style and Mode, in cells), D.app.times.<k>
    (the visit lengths), D.app.onboarding.askAudience.
    profileOptions() resolves the visitor's options (the dimensions core/scope.js keys its cells by) and profileResolve() the whole
    profile, pure (tests/test10i runs them in Node): base -> style -> mode -> knobs -> text step. The
@@ -25,12 +26,12 @@ var PROFILE_AUDIENCES=["family","explorer","expert"],PROFILE_LENGTHS=["quick","c
   PROFILE_TEXTS=["phone","s","m","l","xl"],PROFILE_MOTIONS=["phone","reduced"];
 /* the text steps, one multiplier each over every text, precomputed into the sizes (no calc() in USS) */
 var TEXT_STEPS={s:0.9,m:1,l:1.2,xl:1.36};
-/* each audience picks named options: "" = the wall's own (its roundness, its density) or the guide's own liveliness (Explorer: Guide ›
-   the mascot › Liveliness decides). Never the style nor the visit length: those are dimensions of their own (call 36 c) */
+/* each audience's content choices: the mascot's liveliness ("" = the guide's own: Guide › the mascot › Liveliness decides), the guidance
+   level, the blocks it hides. Never a design value (call 37 a), the style nor the visit length (dimensions of their own, call 36 c) */
 D.app.audiences={
-  family:{roundness:"",density:"",ornaments:"stickers",mascotLife:"lively",guidancePreset:"family",hidden:{}},
-  explorer:{roundness:"",density:"",ornaments:"base",mascotLife:"",guidancePreset:"first",hidden:{}},
-  expert:{roundness:"sharp",density:"",ornaments:"off",mascotLife:"calm",guidancePreset:"expert",hidden:{"b:b_quiz":1}}};
+  family:{mascotLife:"lively",guidancePreset:"family",hidden:{}},
+  explorer:{mascotLife:"",guidancePreset:"first",hidden:{}},
+  expert:{mascotLife:"calm",guidancePreset:"expert",hidden:{"b:b_quiz":1}}};
 /* each visit length: about how long (shown to the visitor), the steps a Quick tour leaves out, the deep parts a Deep tour adds */
 D.app.times={quick:{minutes:10,shortTour:true,deepDive:false},classic:{minutes:30,shortTour:false,deepDive:false},deep:{minutes:60,shortTour:false,deepDive:true}};
 /* where Who's exploring is asked: at the app's start (the first pages), on the first card, or never (every visitor an Explorer) */
@@ -60,18 +61,18 @@ function profileOptions(prof,app,wall,env){var r={},one=function(list,pick,def){
   return r}
 // The whole profile resolved, in Unity's order: base -> style -> mode -> knobs -> text step. Pure: every input is an argument.
 // prof = P.profile, app = D.app, wallAt(options) = the theme's picks for those options (wallThemeAt: the app's default, the wall's
-// override over it, each knob the cell of the options; wallAt(null) = the wall's own defaults only), env = {looks: {key: {picks}}, modes:
-// [keys], themeMode, phoneMode, phoneReduce}
-function profileResolve(prof,app,wallAt,env){var r=profileOptions(prof,app,wallAt(null),env),A=app.audiences[r.audience]||{},W=wallAt({style:r.style,mode:r.mode});
-  /* the knobs: the cell of the visitor's style and mode, the audience's named option over it, the style's own picks over both (the
-     style's and the audience's picks leave R1 together in P3.5b3: in cells, Expert's Sharp would beat Playful's Round) */
-  r.picks={};SCOPE_KNOB_SLOTS.forEach(function(k){var lp=env.looks[r.style].picks||{};r.picks[k]=lp[k]||A[k]||W[k]});r.picks.style=r.style;
+// override over it, each knob the cell of the options; wallAt(null) = the wall's own defaults only), env = {looks: {key: {}} (the style
+// options), modes: [keys], themeMode, phoneMode, phoneReduce}
+function profileResolve(prof,app,wallAt,env){var r=profileOptions(prof,app,wallAt(null),env),W=wallAt({style:r.style,mode:r.mode});
+  /* the knobs: the cell of the visitor's style and mode, and nothing over it (call 33 h: a style's own option is its cells' value; call
+     37 a: the audience changes no design) */
+  r.picks={};SCOPE_KNOB_SLOTS.forEach(function(k){r.picks[k]=W[k]});r.picks.style=r.style;
   /* the motion: the rule's home is the motion service (reduceMotionFor): {reduce, calm, why} */
   r.motion=reduceMotionFor(prof.motion,r.picks.motion,!!env.phoneReduce);
   return r}
 // The environment the browser gives the resolver: the theme's looks and modes, the phone's appearance and Reduce Motion (the preview
 // bar's stand-in first, LAB.phone.reduce: null = this computer's own)
-function profileEnv(){var looks={};themeOptions("style").forEach(function(o){looks[o.option]={picks:o.picks||{}}});var W=typeof window!=="undefined"?window:{};
+function profileEnv(){var looks={};themeOptions("style").forEach(function(o){looks[o.option]={}});var W=typeof window!=="undefined"?window:{};
   var mm=function(q){return!!(W.matchMedia&&W.matchMedia(q).matches)};
   return{looks:looks,modes:D.theme.modes.map(function(m){return m.key}),themeMode:D.theme.defaultMode,phoneMode:mm("(prefers-color-scheme: dark)")?"dark":"light",phoneReduce:LAB.phone&&LAB.phone.reduce!=null?!!LAB.phone.reduce:mm("(prefers-reduced-motion: reduce)")}}
 // The profile the phone shows now (cheap: about 6 ms for 1000 calls, measured in the page)

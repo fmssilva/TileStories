@@ -22,9 +22,9 @@ D.app.components={};
 var COMP_FAMILIES=[["buttons","Buttons"],["chips","Chips"],["controls","Controls"],["lists","Lists and tiles"],["surfaces","Surfaces"],["messages","Messages, badges, progress"],["talk","Bubbles and choices"],["type","Type and states"],["media","Media"],["card","Card parts"]];
 ui.kit={chips:[true,false,true,false],speed:1,seg:1,sw:[true,false],slide:0.46,fav:false,choice:-1,result:false,sheet:"",dialog:false,toast:false,done:false,count:0};
 // Register one component: its spec, and its options' defaults in the author's table (set here only); an option that varies is declared
-// to the scope, its default one value per style in its cells
+// to the scope, its default one value per style in its cells and as the style's own value (what an empty cell shows, call 37 b)
 function componentDef(id,spec){spec.id=id;COMPONENTS[id]=spec;COMP_ORDER.push(id);var o=D.app.components[id]=D.app.components[id]||{};
-  (spec.options||[]).forEach(function(op){var path="D.app.components."+id+"."+op.key;if(op.varies)scopeDeclare(path,op.varies);
+  (spec.options||[]).forEach(function(op){var path="D.app.components."+id+"."+op.key;if(op.varies)scopeDeclare(path,op.varies,op.def);
     if(!o.hasOwnProperty(op.key))o[op.key]=op.def!==null&&typeof op.def==="object"?scopeFull(path,function(c){return op.def[c.style]}):op.def})}
 // One option's definition
 function compOption(id,key){return(COMPONENTS[id].options||[]).filter(function(o){return o.key===key})[0]}

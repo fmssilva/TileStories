@@ -1,13 +1,5 @@
-/* Audiences: the ornaments an audience picks (Family: tile stickers on the eyebrows; Expert: no drop cap, no ornaments; its look,
-   roundness and density are theme picks, core/profile.js). A hidden block is not drawn. */
+/* Audiences: an audience changes only content (call 37 a), never a design value: a hidden block is not drawn. */
 .audhidden{display:none!important}
-/* the Family ornament: a small azulejo before each section's eyebrow, in the accent on the page ground (its geometry in percent of its
-   box: the corner quarter-circles and the centre dot), the accent's ring tint around it */
-.ph[data-orn=stickers] .ts-opener__eyebrow::before{content:"";display:inline-block;width:var(--ts-space-4);height:var(--ts-space-4);margin-right:var(--ts-space-2);vertical-align:-0.2em;border-radius:var(--ts-radius-s);
-  background:radial-gradient(circle at 0 0,var(--ts-accent) 0 22%,transparent 24%),radial-gradient(circle at 100% 100%,var(--ts-accent) 0 22%,transparent 24%),radial-gradient(circle,var(--ts-accent) 0 19%,transparent 23%),var(--ts-bg);
-  box-shadow:inset 0 0 0 var(--ts-line-width) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent)   /* unity: sprite (the ornament, tinted) */}
-.ph[data-orn=off] .dropcap::first-letter{float:none;font:inherit;padding:0;color:inherit}
-.ph[data-orn=off] .secdiv{display:none}
 /* Who's exploring: one screen over the card (the sheet's ground), the choice's three option cards, Skip a text button */
 .onb{position:absolute;inset:0;z-index:var(--ts-layer-dialog);background:var(--ts-sheet-open);display:flex;align-items:center;justify-content:center;padding:var(--ts-space-5);animation:onbin var(--ts-duration-slow) var(--ts-ease)}
 /* tween: it rises in */

@@ -37,14 +37,16 @@ lives, so a change goes to one place. Update it in the same round as every chang
   page. Its json, `tools/theme_ratchet.json`, holds only the regions per file: a count that only goes down (`--lower` never raises), a new
   region an increase, written only when its file is missing (at `{}` it is strict); `tests/test11j` holds the zero.
   The theme's picks are the app's default `D.app.theme` (App › 1.2) with the wall's declared override `D.wall.theme` (Places › 3.1) over
-  it, slot by slot, read only through `wallTheme()` (`core/theme.js`, D23).
+  it, slot by slot, read only through `wallTheme()` (`core/theme.js`, D23). Each knob is a design cell per style and mode: a style option
+  declares its own option of every knob (`own`: Playful's Cobalt, Round, Solid), the value its new cells take and its empty cell shows,
+  never a pick over a cell (call 33 h).
 - **The components** (`src/components/`, merge P3.2, `COMPONENT_MAP.md`; Unity: `Runtime/UI/Components/`, one View per component, the
   rule `UiRenderTargetGuardTests`): the area between the theme and the screens. Every UI part the screens, the card and the guide share
   is one component, registered by its family module with `componentDef(id, {name, family, cls, parts, unity, options, props, html, kit})`
   (`components/registry.js`, like `screenDef`): its **options** are what the author picks once for the app (`D.app.components.<id>.<key>`,
   App › Design system › Components, one Undo step each, a row's ▸ opening the kit page at the part), each a class on the part
   (`ts-<cls>--<key>-<value>`); an option that declares `varies: ["theme"]` (a list: theme, audience, length; the P3.5 scope bar reads it)
-  is a declared field of the scope (`core/scope.js`: one cell per style and mode, its `def` one value per style, Playful's own values its Playful cells; read through `pv`); its **props** are the
+  is a declared field of the scope (`core/scope.js`: one cell per style and mode, its `def` one value per style, Playful's own values its Playful cells and the style's own value an empty cell shows; read through `pv`); its **props** are the
   declared properties a use sets (kind, size, state, content: `EDITOR_INDEX.md` §1.4). A part's HTML comes only from `compHtml(id, props)`;
   its CSS (`components/<family>.css`) holds only `var(--ts-*)`, 0 and unitless factors (`tests/test10w`'s static scan), Unity's USS class
   names (`ts-btn--main`), and Playful's 9-slice frames (`components/frames.css`, the sprites in `assets/playful/`). **A component never
@@ -72,22 +74,29 @@ lives, so a change goes to one place. Update it in the same round as every chang
   **The dimensions are independent** (call 36 c): `profileOptions` resolves each from the visitor's pick, else its own visitor default
   (the audience, the visit length, the style, the mode, the text step); an audience never sets the style nor the visit length, nothing is
   locked. **The Editor edits on any option** (call 36 d): every edit lands in the cell of the bar's options (`scopeBarAt`); there is no
-  view only. `profileResolve` resolves the whole profile (base -> style -> mode -> knobs -> text step), applied once per `profileChanged`.
-  The author's definitions are `D.app` (an audience picks named options, never a value one by one). Resolved values (the visit length,
+  view only. `profileResolve` resolves the whole profile (base -> style -> mode -> knobs -> text step), applied once per `profileChanged`;
+  each knob is the cell of the visitor's style and mode, nothing over it. The author's definitions are `D.app`; **an audience changes
+  only content** (call 37 a: the words, what shows, the mascot, the guidance), never a design value. Resolved values (the visit length,
   the style, the mode, Reduce Motion) are computed, never stored; no module keeps an audience, a text size or a dark switch of its own.
 - **The scope** (`core/scope.js`, call 33, `STATE_MAP.md` "The cells"; Unity: one ProfileValues service over a ScopeDimensions
   asset): the one place a value that varies by the visitor's options is read and written. Five dimensions, fixed and in this order:
   style, mode, lang, audience, length; each one's options are data in their one owner (the theme's look options and modes, the wall's
-  languages, `D.app.audiences`, `D.app.times`). A **declared** field (by kind: design = Style · Mode, words = Language · Audience; or
-  its own row in `SCOPE_FIELDS`; a component option by its `varies`) holds **one cell per combination** of its dimensions' options,
-  in place in `D` (`{"style:premium|mode:light": "heritage", ...}`). **Every reader asks `pv(path)`** (the cell for the phone's options,
-  exactly; an empty cell is "" and shows nothing, never another option's; an undeclared path reads as it is) and **every Editor write
+  languages, `D.app.audiences`, `D.app.times`). A **declared** field (by kind: **design = Style · Mode only**, the theme's knobs, the
+  card's named looks, the components' options; words = Language · Audience; or its own dimensions in `SCOPE_FIELDS`, the mascot's
+  character by Audience) holds **one cell per combination** of its dimensions' options, in place in `D`
+  (`{"style:premium|mode:light": "heritage", ...}`), and names the style's own value (`SCOPE_FIELDS`' third item, a component option's
+  `def`, else its shipped value). **Every reader asks `pv(path)`** (the cell for the phone's options, exactly, never another option's;
+  **an empty cell by its kind, decided there only**: a design cell shows the style's own value, `scopeOwn`, a word or a picture "",
+  nothing; an undeclared path reads as it is; `scopeCell` is the raw cell the Editor's controls and the ⚠ read) and **every Editor write
   is `scopeSet(path, v, {at: scopeBarAt()})`** (the cell of the scope bar's options; with fill, 0 › Editor tools › "Filling an empty
   field" on For everyone, the default, `ui.scopeFill`, also every other EMPTY cell, never a cell that has a value; a clear empties its own
-  cell only, never copied). An empty cell shows nothing to the visitor: the Editor marks its row ⚠ (`row()`'s `rowWarn`) and the bar counts
-  every one (`scopeEmptyAll`, "⚠ n empty", its list linking each to its row: `edFindRow`, `edOpenRow`). Undo names a step that wrote a
+  cell only, never copied). The Editor marks an empty cell's row ⚠ (`row()`'s `rowWarn`, its tooltip by the kind: "Empty for Playful ·
+  Dark: uses the Playful style's value.", or the visitor sees nothing) and the bar counts every one (`scopeEmptyAll`, "⚠ n empty", its
+  list linking each to its row: `edFindRow`, `edOpenRow`). Undo names a step that wrote a
   cell: "Undo: Accent → Garden (Premium · Dark)". A declared field holding a plain value is an error, never read as a cell: the shipped defaults, a restored list or an
-  older config go through `scopeExpandAll()` (`core/boot.js` once every module has loaded; a section added or reset). What shows and
+  older config go through `scopeExpandAll()` (`core/boot.js` once every module has loaded; a section added or reset), which also re-keys a
+  table keyed by other dimensions (`scopeRekey`: each new cell the old cell of the same options, the visitor's default option, Explorer,
+  for a dimension the field no longer has). What shows and
   how much is never a cell (call 34: tags on the content, P3.5b6). No reader keeps its own per-profile lookup: a store that is not
   declared yet waits for its round (`STATE_MAP.md`, "The stores that wait"). Every text
   of the phone follows the text step: a size on a token is precomputed per step, a size not on a token yet is

@@ -92,7 +92,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `lenses` | the point's topics (lenses) | `D.wall.lenses` | config.json WallConfigData (guess) | audiences/lenses |
 | `tags` | each block's, row's and step's topics | `D.wall.tags` | config.json WallConfigData (guess) | audiences/lenses |
 | `aud` | the audiences: gone, split by kind (below) | -- | -- | -- |
-| `aud.looks`, `aud.hide` | each audience's definition (never a style nor a visit length: call 36 c): roundness, density, ornaments, the mascot's liveliness, its Guidance preset, its hidden blocks (named options it picks: define, assign, place) | `D.app.audiences.<family\|explorer\|expert>` | config.json app settings: AudienceSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Audience), audiences/audiences (Specific Marker › 4 · Audiences: the hidden blocks), mascot/size (Character) |
+| `aud.looks`, `aud.hide` | each audience's definition, content only (never a style nor a visit length, call 36 c; never a design value, call 37 a): the mascot's liveliness, its Guidance preset, its hidden blocks | `D.app.audiences.<family\|explorer\|expert>` | config.json app settings: AudienceSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Audience), audiences/audiences (Specific Marker › 4 · Audiences: the hidden blocks), mascot/size (Character) |
 | `aud.where` | where Who's exploring is asked: at the app's start, on the first card, never | `D.app.onboarding.askAudience` | `AudienceSettings.whereToAsk` (guess) | core/profile, audiences/audiences (App › Profiles › Who's exploring) |
 | (new, P3.5b2a) | the visitor's defaults with no other home: the audience and the visit length a new visitor starts on (App › 1.1 › The visitor's defaults; the style and the mode are `D.app.theme.style` / `.mode`, the language `D.wall.langs.opensIn`; `profileDefaults()` reads all five) | `D.app.defaultAudience`, `D.app.defaultLength` | `AudienceSettings` / `TimeSettings` default (guess) | core/profile, editor/app-tab |
 | `aud.seen` | the visitor answered Who's exploring (or skipped it) | `P.profile.asked` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | audiences/audiences, guidance/service |
@@ -205,30 +205,37 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 
 A value that varies by the visitor's options is a **declared field**: its value in `D` is its **cell table**, one cell per
 combination of the options of the dimensions it varies by, keyed in the fixed order style, mode, lang, audience, length
-(`"style:premium|mode:light"`). It is read with `pv(path)` (the phone's options; an empty cell is "", never another option's) and
+(`"style:premium|mode:light"`). Its **kind** says what it varies by and what an empty cell shows (call 37): **design** varies only
+by Style · Mode, and its empty cell shows the style's own value (`scopeOwn`: the declaration's, e.g. a style option's `own` knob values
+or a component option's `def` by style; else the field's shipped value); **words** vary by Language · Audience, and an empty word or
+picture shows nothing. The audience changes only content (the words, what shows, the mascot, the guidance), never a design value.
+It is read with `pv(path)` (the phone's options, never another option's; an empty cell by its kind, decided there only; `scopeCell`
+is the raw cell the Editor's controls and the ⚠ read) and
 written with `scopeSet(path, v)`: the cell of the scope bar's options (`editor/kit.js` scopeBarAt, passed as `at`); with 0 › Editor tools ›
 "Filling an empty field" on **For everyone** (the default, `ui.scopeFill`) the value also fills every EMPTY cell of the field, never one
 that has a value; on **Only this option** it writes that cell alone. A clear (an empty value: Delete on the control, or its text emptied)
-empties its own cell only and is never copied. An empty cell shows nothing to the visitor; the Editor marks its row ⚠ and the bar counts
-every empty cell (`scopeEmptyAll`: "⚠ n empty", a list linking each to its row). The shipped defaults are expanded into their cells once
-every module has loaded (`scopeExpandAll`, `core/boot.js`): every combination holds the value the phone showed for it. Undo names a step
+empties its own cell only and is never copied. The Editor marks an empty cell's row ⚠ (its tooltip by the kind: "Empty for Playful · Dark:
+uses the Playful style's value.", or "the visitor sees nothing here") and the bar counts every empty cell (`scopeEmptyAll`: "⚠ n empty", a
+list linking each to its row). The shipped defaults are expanded into their cells once every module has loaded (`scopeExpandAll`,
+`core/boot.js`): every combination holds the value the phone showed for it, and a design field's shipped value is recorded as every
+style's own (`SCOPE_SHIPPED`). **Migration** (`scopeRekey`, same pass): a table keyed by other dimensions than its declaration (an older
+config: the card's named looks were Style · Audience) is re-keyed: each new cell takes the old cell of the same options, the visitor's
+default option (Explorer) standing for a dimension the field no longer has, so nothing changes for the default visitor. Undo names a step
 that wrote a cell by the row, the value and the cell's options ("Undo: Accent → Garden (Premium · Dark)", `core/undo.js` steps `{d, label}`).
 Unity: the ProfileValues service (a cell table per field) over the ScopeDimensions asset.
 
 | Field | Varies by | Cells | What moved into the cells |
 |---|---|---|---|
-| `D.app.theme.{accent, roundness, density, glass, motion, edges, cards, shadows, focus}` | design: Style · Mode | 4 each (36) | the app's default value, in every cell |
+| `D.app.theme.{accent, roundness, density, glass, motion, edges, cards, shadows, focus}` | design: Style · Mode | 4 each (36) | each style's own option (`core/theme.js`: the style option's `own`; Playful's Cobalt, Round, Solid, call 33 h) in that style's cells; no style pick over a cell |
 | `D.wall.theme.<same>` | design: Style · Mode | 4 each, when the wall sets it (absent = the app's, D23) | the wall's override, in every cell |
 | `D.app.components.<id>.<key>`, the 5 options that vary (iconButton surface, chip / segmented / choice selected, type eyebrow) | design: Style · Mode (`varies: "design"`) | 4 each (20) | Playful's component picks (the theme's look option `components`, gone) into the Playful cells: the option's `def` is one value per style |
-| `D.card.secCfg.{start, divSec, divider, motion}`, `D.card.sections.*.start`, `D.card.cardCfg.topBand` | the row's own: Style · Audience (a named look, call 33 g) | 6 each (4 + 8 sections + 1 = 13 fields, 78) | the value, in every cell |
+| `D.card.secCfg.{start, divSec, divider, motion}`, `D.card.sections.*.start`, `D.card.cardCfg.topBand` | design: Style · Mode (a named look; call 37 a moved it from Style · Audience) | 4 each | Explorer's value (the shipped one) in every cell; an older table keyed by audience re-keyed to Explorer's of its style |
 | `D.guide.azuStyle`, `D.guide.azuModel` | the row's own: Audience (who the visitor meets, whatever the style) | 3 each (6) | the guide's mascot in every cell; each audience's character (`D.app.audiences.<a>.character`, gone, all "Same as the guide") into its own cells |
 
 **The stores that wait** (not declared yet; their readers keep them until their round):
-- Playful's own knob picks (`D.theme`'s look option `picks`: Cobalt, Round, Solid) and the audiences' named picks (`roundness`,
-  `density` of `D.app.audiences.<a>`; Expert's Sharp): one precedence chain in `profileResolve` (the style's pick > the audience's > the
-  cell); in cells, Expert's Sharp would beat Playful's Round. P3.5b3.
-- The audiences' other named picks (`ornaments`, `mascotLife`, `guidancePreset`): P3.5b3. An audience holds no `style` nor `length` (call 36 c:
-  the dimensions are independent; each starts on its own visitor default, App › 1.1).
+- The audiences' content choices (`mascotLife`, `guidancePreset`) and the audiences' keys (explorer / family / expert → Expert · Fun,
+  call 38): P3.5b3b. An audience holds no design value (call 37 a: its roundness, density and ornaments are gone) nor a `style` or `length`
+  (call 36 c: the dimensions are independent; each starts on its own visitor default, App › 1.1).
 - The audience words `D.words.ov`: P3.5b5 (words by Language · Audience). Every `{en, pt}` word: P3.5b4-b5.
 - What shows (call 34: tags on the content, never cells): a block's `hidden` per audience, a step's `len` and Keep / Skip, a section's
   Shown, `D.app.times.<k>.shortTour` / `deepDive`: P3.5b6.

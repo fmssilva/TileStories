@@ -10,8 +10,9 @@
    azulejo navy; calls 15 and 17, the theme and component gates): it keeps Unity's name (or a proposed one) and the test pins its value.
    D.theme.card holds CardTokens.uss's card-level metrics the Lab's parts read (the test pins them to that .uss). A proposed token the
    developer has not approved yet carries awaiting: true (App › Design system › Additions for the ThemeAsset lists every one).
-   The theme's picks are the app's default D.app.theme with the wall's override D.wall.theme over it, slot by slot (wallTheme(), D23) (WallConfigData, guess): its Default Mode and one option per knob. A look picks named options
-   of the other knobs (Playful: cobalt, round, solid), read at draw time; its pick wins over the wall's for that knob.
+   The theme's picks are the app's default D.app.theme with the wall's override D.wall.theme over it, slot by slot (wallTheme(), D23) (WallConfigData, guess): its Default Mode and one option per knob. Each knob is a design
+   field, one cell per style and mode (core/scope.js); a style declares its own option of every knob (own: Playful's Cobalt, Round,
+   Solid), which a new cell starts with and an empty cell shows (call 37 b), and never wins over a cell (call 33 h).
    applyTokens() writes the table into one style element as class rules (ThemeUssGenerator's shape: .ts-app.ts-theme-default.
    ts-mode-<mode>, the font rule, then one rule per knob option: .ts-<knob>-<option>), again on every configChanged. Every root
    that draws the app carries ts-app + its classes (themeMark): a mode or knob change swaps one class on each (themeSwap =
@@ -298,7 +299,9 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-accent",value:"#2638B8"},{name:"--ts-accent-text",value:"#2638B8"},{name:"--ts-on-accent",value:"#FFFFFF"}]}},{key:"dark",tokens:{
      colours:[
        {name:"--ts-accent",value:"#FFC83D"},{name:"--ts-accent-text",value:"#FFC83D"},{name:"--ts-on-accent",value:"#1B1446"}]}}]},
+  /* a style's own option of each knob (own): what that style's new cell takes and its empty cell shows, never over a cell (call 37 b) */
   {knob:"style",option:"premium",proposed:true,note:"the base: the theme as Unity has it",
+   own:{accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"},
    shared:{},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]},
   {knob:"style",option:"playful",proposed:true,note:"W's Playful: text x1.0625 (precomputed), a 2 pt outline, hard shadows, rounded titles",
@@ -321,7 +324,8 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-sheet-open",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-panel",value:"#182050",proposed:"developer 2026-11-17, call 10"},{name:"--ts-ink",value:"#FFF8EC"},{name:"--ts-ink-2",value:"#DCD6F5"},
        {name:"--ts-app-glass",value:"#182050@0.97",proposed:"developer 2026-11-17, call 10"},{name:"--ts-app-glass-edge",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-tonal",value:"#263070"},
        {name:"--ts-outline",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-shadow-hard",value:"#060A22"},{name:"--ts-action-button",value:"#263070",proposed:"developer 2026-11-17, call 10"},
-       {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"}]}}],picks:{"accent": "cobalt", "roundness": "round", "glass": "solid"},type:{"displayFont": "fredoka_semibold"},
+       {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"}]}}],type:{"displayFont": "fredoka_semibold"},
+   own:{accent:"cobalt",roundness:"round",density:"comfortable",glass:"solid",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"},
    /* (the component options' Playful values are the options' own Playful cells: src/components/, an option's def by style) */
    },
   {knob:"roundness",option:"sharp",proposed:true,
@@ -423,7 +427,10 @@ D.theme={key:"default",defaultMode:"light",
    (D.wall.theme, Places › 3.1 The wall › Theme: empty until the wall sets one), resolved slot by slot (P3.5b adds the profile slots).
    Unity: the app's config and WallConfigData (guess) */
 var THEME_PICKS=["mode","style","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
-D.app.theme={mode:"follow",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"};
+/* the style and the Default Mode are plain (no cell); each knob is born in its cells, every style's cells holding that style's own option */
+D.app.theme={mode:"follow",style:"premium"};SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});
+// A style's own option of one knob (the theme's: the style option's own), "" when it declares none
+function themeStyleOwn(style,k){var o=themeOption("style",style);return o&&o.own&&o.own[k]||""}
 D.wall.theme={};
 // The picks a wall shows for some options ({style, mode}): the app's default with the wall's own over it, one slot at a time; a knob
 // is a declared field (core/scope.js: design, Style · Mode), read as the cell of those options. opts null: only the wall's own
@@ -452,7 +459,7 @@ var THEME_EASE={"ease-out-cubic":"cubic-bezier(.33,1,.68,1)","ease-in-out-cubic"
 function themeOptions(knob){return D.theme.knobs.filter(function(o){return o.knob===knob})}
 // One option, or undefined
 function themeOption(knob,option){return themeOptions(knob).filter(function(o){return o.option===option})[0]}
-// The option of each knob the phone shows (core/profile.js: the look's own picks, the audience's, the wall's)
+// The option of each knob the phone shows (core/profile.js: the cell of the visitor's style and mode, the wall's over the app's)
 function themePicks(){return profileNow().picks}
 // The mode the phone shows (Unity's ThemeModeRule.Shown; core/profile.js): the visitor's pick, the wall's Default Mode, the theme's own
 function themeMode(){return profileNow().mode}
@@ -529,7 +536,7 @@ function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&
 function themeResolve(mode,picks){var out={},lay=function(set){THEME_KINDS.forEach(function(k){(set&&set[k]||[]).forEach(function(t){out[t.name]=t.value})})};
   lay(D.theme.shared);lay(D.theme.card);lay(themeModeSet(D.theme,mode));
   var wd=wallThemeAt(null),look=themeOption("style",picks&&picks.style||wd.style),wt=wallThemeAt({style:look&&look.option,mode:mode});
-  THEME_KNOBS.forEach(function(k){var name=k==="style"?(look&&look.option):(picks&&picks[k])||(look&&look.picks&&look.picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
+  THEME_KNOBS.forEach(function(k){var name=k==="style"?(look&&look.option):(picks&&picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
     lay(o.shared);lay(themeModeSet(o,mode))});
   /* the text step last: every size times it */
   var f=picks&&TEXT_STEPS[picks.text];if(f&&f!==1)Object.keys(out).forEach(function(n){if(/^--ts-size-/.test(n))out[n]=themeStepped(out[n],f)});

@@ -9,10 +9,11 @@
 //   names the same step; an undeclared change (1.1 › Visit length) reads "Undo" alone;
 // [fill] For everyone (the default) fills the empty cells only, never a cell that has a value; Only this option (a real click on the bar)
 //   writes the bar's cell alone; a clear (Delete on the control) empties its own cell and is never copied;
-// [warn] an emptied cell (Card › Top band on Premium · Explorer) shows the ⚠ on its row, its tooltip naming the options, and the bar's
-//   "⚠ 1 empty"; the list names it ("Card layout and top band › Top band", "Premium · Explorer") and its link opens the row with the bar
-//   on those options; the phone shows no top band there; filling the cell takes the ⚠ and the count away; the Guide tab's draw with the
-//   ⚠ check is within 10 % of the draw without it;
+// [warn] an emptied cell (Card › Top band on Premium · Light: a design field, Style · Mode, call 37 a) shows the ⚠ on its row, its
+//   tooltip naming the options, and the bar's "⚠ 1 empty"; the list names it ("Card layout and top band › Top band", "Premium · Light")
+//   and its link opens the row with the bar on those options; the phone shows the style's own value there (Fade, call 37 b); filling the
+//   cell (Glass) takes the ⚠ and the count away and the phone shows it; the Guide tab's draw with the ⚠ check is within 10 % of the draw
+//   without it;
 // [indep] a new visitor (and Family, a real tap in Settings) opens on the visitor's defaults: Premium · Classic; Expert is not locked to
 //   Deep (Quick by a real click); changing the audience changes neither the style nor the visit length; Settings' Style is Premium ·
 //   Playful (no Auto); Mode's visitor default is Phone; 1.1's audience table has no Style nor Visit length rows;
@@ -74,57 +75,57 @@ const fs = require('fs'), path = require('path');
   await tap('#undo');
 
   // ---------- [fill] ----------
-  const TB = 'D.card.cardCfg.topBand', TBB = '#ed [data-set="@' + TB + '"]';
-  await R(reset); await W(300); await open('card', TB);
+  const TB = 'D.card.cardCfg.topBand', TBB = '#ed [data-set="@' + TB + '"]', PL = 'style:premium|mode:light';
+  await R(reset); await W(300); await bar(p, 'mode', 'light'); await open('card', TB);
   await del(TBB + '[aria-pressed="true"]');
   const f0 = await cells(TB);
-  const others = o => Object.keys(o).filter(k => k !== 'style:premium|audience:explorer');
-  ok('[fill] a clear (Delete on Top band, Premium · Explorer) empties its own cell only: the five others keep Fade (never copied)', f0['style:premium|audience:explorer'] === '' && others(f0).every(k => f0[k] === 'fade'), f0);
-  await bar(p, 'style', 'playful'); await bar(p, 'audience', 'expert'); await open('card', TB);
+  const others = o => Object.keys(o).filter(k => k !== PL);
+  ok('[fill] a clear (Delete on Top band, Premium · Light) empties its own cell only: the three others keep Fade (never copied)', f0[PL] === '' && others(f0).length === 3 && others(f0).every(k => f0[k] === 'fade'), f0);
+  await bar(p, 'style', 'playful'); await bar(p, 'mode', 'dark'); await open('card', TB);
   await tap(TBB + '[data-v="glass"]');
   const f1 = await cells(TB);
-  ok('[fill] For everyone (the default): Glass on Playful · Expert also fills the empty cell (Premium · Explorer), never a cell that has a value',
-    f1['style:playful|audience:expert'] === 'glass' && f1['style:premium|audience:explorer'] === 'glass' && Object.keys(f1).filter(k => f1[k] === 'fade').length === 4, f1);
-  await tap('#ed [data-set="@' + TB + '"][data-v="fade"]');   // Playful · Expert back on Fade (a value: nothing empty to fill)
-  await bar(p, 'style', 'premium'); await bar(p, 'audience', 'explorer'); await open('card', TB);
+  ok('[fill] For everyone (the default): Glass on Playful · Dark also fills the empty cell (Premium · Light), never a cell that has a value',
+    f1['style:playful|mode:dark'] === 'glass' && f1[PL] === 'glass' && Object.keys(f1).filter(k => f1[k] === 'fade').length === 2, f1);
+  await tap('#ed [data-set="@' + TB + '"][data-v="fade"]');   // Playful · Dark back on Fade (a value: nothing empty to fill)
+  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await open('card', TB);
   await del(TBB + '[aria-pressed="true"]');
   await tap('#pbar [data-pffill="one"]');
-  await bar(p, 'style', 'playful'); await bar(p, 'audience', 'family'); await open('card', TB);
+  await bar(p, 'style', 'playful'); await bar(p, 'mode', 'light'); await open('card', TB);
   await tap(TBB + '[data-v="glass"]');
   const f2 = await cells(TB);
-  ok('[fill] Only this option (a real click on the bar): Glass on Playful · Family writes that cell alone; Premium · Explorer stays empty',
-    f2['style:playful|audience:family'] === 'glass' && f2['style:premium|audience:explorer'] === '' && (await R('ui.scopeFill')) === 'one', f2);
+  ok('[fill] Only this option (a real click on the bar): Glass on Playful · Light writes that cell alone; Premium · Light stays empty',
+    f2['style:playful|mode:light'] === 'glass' && f2[PL] === '' && (await R('ui.scopeFill')) === 'one', f2);
   await tap('#pbar [data-pffill="everyone"]');
   const fillRow = await R('var g=document.querySelector("#pbar [data-pgrp=fill]");JSON.stringify([g&&g.querySelector(".pl").textContent,[].map.call(g?g.querySelectorAll("button"):[],function(x){return x.textContent+(x.getAttribute("aria-pressed")==="true"?"*":"")})])');
   ok('[fill] the row "Filling an empty field": For everyone (the default, pressed again) / Only this option', fillRow === JSON.stringify(['Filling an empty field', ['For everyone*', 'Only this option']]), fillRow);
 
   // ---------- [warn] ----------
-  await bar(p, 'style', 'premium'); await bar(p, 'audience', 'explorer'); await open('card', TB);
+  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await open('card', TB);
   const wr = await R('var c=ed.querySelector(\'[data-set="@' + TB + '"]\'),r=c&&c.closest(".row"),w=r&&r.querySelector(".rwarn");JSON.stringify([!!w,w?w.title:"",w?w.tagName:"",!!(w&&w.closest("button"))])');
   const [hasW, wTip, wTag, wBtn] = JSON.parse(wr);
-  ok('[warn] the emptied cell (Premium · Explorer) shows the ⚠ on its row, passive (no button), its tooltip naming the options', hasW && /Premium · Explorer/.test(wTip) && wTag === 'SPAN' && !wBtn, wTip);
+  ok('[warn] the emptied cell (Premium · Light) shows the ⚠ on its row, passive (no button), its tooltip naming the options and the style\'s value', hasW && /Empty for Premium · Light: uses the Premium style's value/.test(wTip) && wTag === 'SPAN' && !wBtn, wTip);
   ok('[warn] no row of a filled cell shows a ⚠ (only Top band\'s row here)', (await R('ed.querySelectorAll(".rwarn").length')) === 1);
   const pressed = await R('ed.querySelectorAll(\'[data-set="@' + TB + '"][aria-pressed="true"]\').length');
   ok('[warn] the empty cell\'s row has nothing pressed', pressed === 0, pressed);
-  // the card at Full, scrolled past the hero: the top bar shows the band of the cell (Fade), or nothing when the cell is empty
+  // the card at Full, scrolled past the hero: the top bar shows the band of the cell, or the style's own (Fade) when the cell is empty
   const bandNow = async () => { await R('closeOverlays();goScreen("card",{stop:"full",reset:true});renderPhone(false);""'); await W(300); await R('scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));""'); await W(300);
     return R('[].filter.call(ph.querySelectorAll(".ts-topbar"),function(t){return getComputedStyle(t).visibility!=="hidden"}).map(function(t){return t.className}).join(" ")') };
-  const band = await bandNow(), bandBg = await R('var t=ph.querySelector(".ts-topbar--compact");t?getComputedStyle(t).backgroundImage:"?"');
-  ok('[warn] the phone shows nothing there: the top bar past the hero has no band of the cell (no band-fade, no band-glass)', /ts-topbar--compact/.test(band) && !/band-(fade|glass)/.test(band), band);
+  const band = await bandNow();
+  ok('[warn] the phone shows the style\'s own value there (a design cell, call 37 b): the top bar past the hero has the Fade band', /ts-topbar--compact/.test(band) && /band-fade/.test(band), band);
   const cnt = await R('var e=document.querySelector("#pbar [data-pfempty]");e?e.textContent:""');
   ok('[warn] the bar counts it: "⚠ 1 empty"', cnt === '\u26A0 1 empty', cnt);
-  await bar(p, 'style', 'playful'); await bar(p, 'audience', 'family'); await R('ui.tab="app";ui.op={};renderAll(true);""'); await W(200);
+  await bar(p, 'style', 'playful'); await bar(p, 'mode', 'dark'); await R('ui.tab="app";ui.op={};renderAll(true);""'); await W(200);
   await tap('#pbar [data-pfempty]');
   const list = await R('JSON.stringify([].map.call(document.querySelectorAll("#pbar .pempties__row"),function(r){return[r.querySelector(".pempties__f").textContent,r.querySelector(".pempties__o").textContent]}))');
-  ok('[warn] the list names the cell by its field and options: "Card layout and top band › Top band", "Premium · Explorer"', list === JSON.stringify([['Card layout and top band \u203A Top band', 'Premium \u00B7 Explorer']]), list);
+  ok('[warn] the list names the cell by its field and options: "Card layout and top band › Top band", "Premium · Light"', list === JSON.stringify([['Card layout and top band \u203A Top band', 'Premium \u00B7 Light']]), list);
   await tap('#pbar [data-pfgo="0"]'); await W(300);
   const went = await R('var c=ed.querySelector(\'[data-set="@' + TB + '"]\'),r=c&&c.closest(".row");JSON.stringify([ui.tab,!!r,!!(r&&r.classList.contains("row--found")),r?Math.round(r.getBoundingClientRect().top):-1,innerHeight])');
   const [wTab, wRow, wFound, wTop, wH] = JSON.parse(went), pr = await barPressed(p);
-  ok('[warn] its link opens the row (the Detail Card tab, the row marked and in view) with the bar on Premium · Explorer', wTab === 'card' && wRow && wFound && wTop >= 0 && wTop < wH && pr.indexOf('style|premium') >= 0 && pr.indexOf('audience|explorer') >= 0, { went, pr });
+  ok('[warn] its link opens the row (the Detail Card tab, the row marked and in view) with the bar on Premium · Light', wTab === 'card' && wRow && wFound && wTop >= 0 && wTop < wH && pr.indexOf('style|premium') >= 0 && pr.indexOf('mode|light') >= 0, { went, pr });
+  await tap(TBB + '[data-v="glass"]');
+  const noWarn = (await R('ed.querySelectorAll(".rwarn").length')) === 0 && (await R('!document.querySelector("#pbar [data-pfempty]")')), band2 = await bandNow();
+  ok('[warn] filling it (Glass, a real click) takes the ⚠ and the count away, and the phone shows the cell\'s Glass band', noWarn && /band-glass/.test(band2), { band2 });
   await tap(TBB + '[data-v="fade"]');
-  const noWarn = (await R('ed.querySelectorAll(".rwarn").length')) === 0 && (await R('!document.querySelector("#pbar [data-pfempty]")')), band2 = await bandNow(),
-    bandBg2 = await R('var t=ph.querySelector(".ts-topbar--compact");t?getComputedStyle(t).backgroundImage:"?"'), layers = s => (s.match(/gradient/g) || []).length;
-  ok('[warn] filling it (Fade, a real click) takes the ⚠ and the count away, and the phone\'s band is back (its fade painted over the bar)', noWarn && /band-fade/.test(band2) && layers(bandBg2) > layers(bandBg), { band2, layers: [layers(bandBg), layers(bandBg2)] });
   // the draw's budget: the Guide tab with the ⚠ check against the same draw without it (median of 7, after a warm-up)
   const tm = JSON.parse(await R('ui.tab="guide";ui.level=9;ui.op={};var med=function(){var a=[];for(var i=0;i<8;i++){var t=performance.now();edDraw("guide");a.push(performance.now()-t)}a.shift();a.sort(function(x,y){return x-y});return a[3]};' +
     'var withW=med(),keep=rowWarn;rowWarn=function(){return""};var without=med();rowWarn=keep;var withW2=med();ui.level=1;renderEditor();JSON.stringify([Math.min(withW,withW2),without])'));

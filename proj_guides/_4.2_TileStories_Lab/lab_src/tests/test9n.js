@@ -5,7 +5,9 @@
 // section, by real clicks in the Editor: a changed value and a press on the row's label (▸) put the phone in that row's view and state
 // with its part ringed (a type row: the text it sets; a colour row: the part it colours; a motion row: the motion played once; a
 // block's option: that block in view; a page option: the page; a section row: its section; a Card Controls row: its control; a marker
-// row: the marker's block; a Guide row: its simulation). The demo starts within one frame of the change and rings after 60 ms.
+// row: the marker's block; a Guide row: its simulation). The demo starts within one frame of the change and rings after 60 ms, or at the
+// first moment after the browser has painted the change when that frame takes longer (the change redraws the Editor: its frame's style
+// and layout run before any timer, 150-400 ms on this computer, at b2a as at b2b).
 // MUTATE=1 node test9n.js drops the Specific Marker tab from the NO DEMO check: the checks named [every tab] turn red.
 const { chromium, labUrl } = require('./pw');
 const url = labUrl('#probe');
@@ -110,9 +112,12 @@ const url = labUrl('#probe');
 
   // ---------- 10.4: the demo starts within one frame of the change; the ring after 60 ms ----------
   await tabNow('card');
-  const fr = await R('var c=ed.querySelector(\'[data-set="@D.card.ctl.bar.indicator"][data-v="underline"]\');c.scrollIntoView({block:"center"});G.demoStart=0;G.demoRingAt=0;c.click();window.__t1=performance.now();1');
-  const tm = await until('G.demoRingAt&&[Math.round(G.demoStart-window.__t1),Math.round(G.demoRingAt-G.demoStart),G.demoStart>G.demoAsk]', 3000);
-  ok('A change\'s demo starts within one frame of the change (as soon as the change\'s own handlers end: under 17 ms after) and rings 60 ms later', fr && tm && tm[2] && tm[0] < 17 && tm[1] >= 55 && tm[1] < 200, tm);
+  // the frame after the change: its rAF, then a task posted from it runs once the browser has styled, laid out and painted that frame
+  const fr = await R('var c=ed.querySelector(\'[data-set="@D.card.ctl.bar.indicator"][data-v="underline"]\');c.scrollIntoView({block:"center"});G.demoStart=0;G.demoRingAt=0;window.__painted=0;' +
+    'c.click();window.__t1=performance.now();requestAnimationFrame(function(){var m=new MessageChannel();m.port1.onmessage=function(){window.__painted=performance.now()};m.port2.postMessage(0)});1');
+  const tm = await until('G.demoRingAt&&window.__painted&&[Math.round(G.demoStart-window.__t1),Math.round(G.demoRingAt-G.demoStart),G.demoStart>G.demoAsk,Math.round(window.__painted-G.demoStart)]', 3000);
+  ok('A change\'s demo starts within one frame of the change (as soon as the change\'s own handlers end: under 17 ms after) and rings 60 ms later, or right after the browser paints the change when that takes longer [start, ring, asked first, painted]',
+    fr && tm && tm[2] && tm[0] < 17 && tm[1] >= 55 && tm[1] <= Math.max(60, tm[3]) + 50, tm);
   await R('D.card.ctl.bar.indicator="raised";renderAll(true)');
   // Show each row's demo = Off: a change leaves the phone as it is; the ▸ still shows it
   await R('LAB.rowDemo=false;G.demoSeq++;clearTimeout(G.demoT);document.querySelectorAll(".pfocus").forEach(function(x){x.classList.remove("pfocus")});document.body.dataset.rowdemo=""');

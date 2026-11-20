@@ -20,4 +20,16 @@ function labUrl(hash) {
   }
   return 'http://localhost:' + PORT + '/lab_src/tilestories-lab.html' + (hash || '');
 }
-module.exports = Object.assign(Object.create(pw), { labUrl });
+// The tests' one navigation limit (page.goto, reload, a click that navigates): every page and context a test opens takes it, so no file
+// sets its own. 120 s: the Lab's page reaches "load" in 18-45 s on this computer (the voice sets' and the music's scripts it adds before
+// load each redraw the whole Editor on their onload, 5-9 s each), and Playwright's own 30 s cut runs short. A goto with its own timeout keeps it
+const NAV_TIMEOUT_MS = 120000;
+// chromium as Playwright's, but each browser it launches sets NAV_TIMEOUT_MS on every page and context it opens
+const chromium = Object.create(pw.chromium);
+chromium.launch = async function (opts) {
+  const browser = await pw.chromium.launch(opts), newPage = browser.newPage.bind(browser), newContext = browser.newContext.bind(browser);
+  browser.newPage = async function (o) { const page = await newPage(o); page.setDefaultNavigationTimeout(NAV_TIMEOUT_MS); return page };
+  browser.newContext = async function (o) { const ctx = await newContext(o); ctx.setDefaultNavigationTimeout(NAV_TIMEOUT_MS); return ctx };
+  return browser;
+};
+module.exports = Object.assign(Object.create(pw), { labUrl, chromium, NAV_TIMEOUT_MS });
