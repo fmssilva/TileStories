@@ -1,0 +1,133 @@
+<title>Word Boxes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b4</p>
+<h1>Word boxes</h1>
+<p class="lede">In the Editor, every word is now one box, in the language on the scope bar. On EN you edit the English text; on PT, the Portuguese. The other language shows under the box, read-only, so you translate against it. An empty word shows nothing on the phone and gets a ⚠. Below are the captures, then two points.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">0</div><div class="sl">word rows left as "· EN" / "· PT" pairs (3030 rows read)</div></div>
+<div class="stat"><div class="sv">21/21</div><div class="sl">checks in the new test11q (6 red with MUTATE)</div></div>
+<div class="stat"><div class="sv">bad=0</div><div class="sl">the self-tests of six tabs, the words walk now in both languages</div></div>
+<div class="stat"><div class="sv">45 min</div><div class="sl">the round, 22 of them tests</div></div>
+</div>
+<ul class="how">
+<li><strong>One widget for every word:</strong> story texts, a step's Says, the games' and the quiz's words, section names, topic names, the mascot's name, terms.</li>
+<li><strong>The other language under a word</strong> is a new row on the bar: Shown (the default) / Hidden.</li>
+<li><strong>Kept as pairs on purpose:</strong> the Texts check (8.3), a translators' table that compares languages; the audiences' words grid (3.3.9), which b5 moves; and the browser voice per language.</li>
+<li><strong>The core run at ce9123a</strong> (b3b) found 12 files with reds. The 3 about voices were fixed by the 12 recorded lines; the other 9 go into b5, as you decided.</li>
+</ul>
+</div>
+
+<h2>1 · The Editor and the phone</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>The Story paragraph on EN and on PT</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Left: before, two boxes whatever the bar says. Right: after, one box in the bar's language, the other language muted under it. The phone matches the bar.</p>
+<div class="wide"><img src="scope_bar_6/story.jpg" alt="Before and after, on EN and on PT: before, the rows Text · EN and Text · PT; after, one row Text with the bar's language in the box and the other language under it, labelled PT or EN." width="1600" height="727" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>The games' words</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Don't say it!: before, both languages' full panels one after the other. After, only the bar's language's panel, each field with the other language under it. The suggested questions read the same way.</p>
+<div class="wide"><img src="scope_bar_6/game.jpg" alt="Before and after on EN and PT for the guide script's games: before, an EN and a PT panel for Don't say it!; after, one panel in the bar's language, each field with the other language under it; Find it on the wall and the suggested questions with the other language under each." width="1600" height="1002" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>An emptied PT word, and the bar's new row</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The bar on PT: the emptied paragraph shows a ⚠, the English is under it, and the phone on PT shows nothing there. On EN the text is untouched, and the line under it says "Portuguese is empty". The bar counts "⚠ 1 empty" and has the new row "The other language under a word".</p>
+<div class="wide"><img src="scope_bar_6/bar.jpg" alt="The scope bar on Premium, Light, PT, Expert, Classic with a 1 empty badge, and the rows Filling an empty field and The other language under a word: Shown, Hidden." width="940" height="120" loading="lazy"></div>
+<div class="cmp"><figure><img src="scope_bar_6/empty.jpg" alt="The Story paragraph emptied on PT: on PT an empty box with a warning sign, English under it, the phone without the first paragraph; on EN the text, the line Portuguese is empty, the phone unchanged." width="1222" height="1102" loading="lazy"></figure>
+<figure><img src="scope_bar_6/hidden.jpg" alt="The other language Hidden: on EN and on PT the Story paragraph is one box with no line under it." width="1222" height="1102" loading="lazy"></figure></div>
+</div>
+</div>
+
+<h2>2 · Two points</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>A missing translation shows nothing, not the other language</h3><span class="rec r-warn">confirm</span></div>
+<p class="prob">Before, a word missing in PT showed its English on the phone (the wall's "fallback language"). To show nothing, as calls 33 and 37 decided, the builder removed that fallback. Today's content has no half-translated word, so the phone looks the same. 8.1's Fallback language now means only "the language the phone opens in when the visitor's is not one of the wall's". The Editor's "Ready for visitors" check already asks for every word, so a gap shows as a ⚠ and as a language not ready.</p>
+<ul class="opts">
+<li class="best"><b>Keep it (recommended):</b> empty shows nothing; the ⚠ and the Ready check point to the gap. Unity's CardStrings follows (marked PROPOSED).</li>
+<li><b>Fall back to the other language:</b> the phone shows English where PT is missing; the ⚠ still shows in the Editor.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>The bar's "⚠ n empty" counts only part of the words</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">Each empty word has its ⚠ on its row, but the bar's count only covers the words the Texts check lists (story, section names, terms, a step's Says). The hero title, topic names, Tell me more, the questions, and the games' and quiz's words are not counted.</p>
+<ul class="opts">
+<li class="best"><b>Count them all, in b5 (recommended):</b> add them to the one word list, which also puts them in the Texts check.</li>
+<li><b>Leave it:</b> the row ⚠ is enough.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P3.5b4 (commit 3ab77cc). The model: calls 33, 35, 37 and 40 in the merge plan. Captures on the Editor's dark skin and the phone at 390 × 844.</p>
+</div>
