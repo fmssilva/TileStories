@@ -1,25 +1,27 @@
-// test11m (Playwright + the installed Edge): node tests/test11m.js -> PASS/FAIL per check. Merge round P3.5b2a: the scope bar
-// (editor/kit.js's scopeBar), the one profile (core/profile.js: P.profile, profileDefaults, profileOffDefaults), the visitor's defaults
-// (App › 1.1 Profiles › The visitor's defaults), view only off them (editor/shell.js), the phone's Settings in W's order and words
-// (phone/settings.js). The study's hand test 9 and call 21, by real clicks on the bar and real taps on the phone.
+// test11m (Playwright + the installed Edge): node tests/test11m.js -> PASS/FAIL per check. Merge rounds P3.5b2a and P3.5b2b: the scope
+// bar (editor/kit.js's scopeBar), the one profile (core/profile.js: P.profile, profileDefaults), the visitor's defaults (App › 1.1
+// Profiles › The visitor's defaults), editing on any option (editor/shell.js, editor/card-tab.js), the phone's Settings in W's order and
+// words (phone/settings.js). The study's hand test 9 and call 21, by real clicks on the bar and real taps on the phone.
 // [bar] the five tabs (Style, Mode, Language, Audience, Visit length) list only their options, each with one default marked, no "All";
-//   Text size and Reduce motion apart, under "Preview only"; on the defaults no view-only line;
+//   Text size and Reduce motion apart, under "Preview only", with the rows "A pick in the phone's Settings" and "Filling an empty
+//   field"; no hold line and no view-only mark;
 // [follow] the phone follows each tab: Style › Playful (its class and Fredoka titles), Mode › Dark, Language › PT (the card in
-//   Portuguese), Audience › Expert (Visit length locked on Deep, the quiz hidden), Visit length › Quick;
-// [settings] a pick in the phone's Settings (a real tap) moves the bar (Family pressed, the line names Audience); with "A pick in the
-//   phone's Settings" on Only previews, Settings' Dark darkens the phone and the bar stays on Light (view only, "Back to the bar" puts
-//   the phone back);
+//   Portuguese), Audience › Expert (the quiz hidden, the visit length its own: nothing locked), Visit length › Quick; the defaults again
+//   by real clicks;
+// [settings] a pick in the phone's Settings (a real tap) moves the bar (Family pressed, no line); with "A pick in the phone's Settings"
+//   on Only previews, Settings' Dark darkens the phone and the bar stays on Light, its line says why, an Editor edit then lands in the
+//   bar's cell (Premium · Light), not the phone's; "Back to the bar" puts the phone back;
 // [phone] a follow pick in Settings shows on the bar as followed: Light or dark › Phone ("· Phone", the option it resolves to
-//   pressed), Language › Phone, Audience › Family (Style and Visit length "· Family's");
-// [view] off a default (Mode › Dark), a click on an Editor row (App › 1.2's accent) changes nothing in D and takes no Undo step, typing
-//   is refused, a foldout still opens and Undo still works; the line names the dimension ("Mode is on Dark"); Back to the defaults (a
-//   real click) returns the bar and the line goes, and the same click then lands, one Undo step; a 1.1 default row moves the bar;
+//   pressed), Language › Phone; Audience › Family leaves the style and the visit length as they were (no "· Family's");
+// [edit] off a default (Mode › Dark), a click on an Editor row (App › 1.2's accent) lands in the Premium · Dark cell, one Undo step,
+//   no view-only line or mark; Undo puts it back; a 1.1 default row moves the bar;
 // [words] Settings' groups in W's order and the words of call 33 in EN and PT (Settings / Definições, Who's exploring? / Quem explora?,
 //   How long do you have? / Quanto tempo tem?, Style / Estilo, Light or dark / Claro ou escuro, Text size, Language / Idioma, Reduce
 //   motion / Reduzir movimento, Phone / Telemóvel), the bar's option words from the same table (each with its PT); no "Appearance",
 //   "Aspeto", "Time", "System" or "Follow the phone" on the phone; the guide's panel option "Captions bar", no "Classic" panel;
 // [names] no '"look|', '"Appearance"', 'appearance_', a word key 'time_', or 'profileBar' left in src/; the theme knob is "style".
-// MUTATE=1: a Settings pick no longer moves the bar (always held), and an edit lands while off a default: [settings] and [view] turn red.
+// MUTATE=1: a Settings pick no longer moves the bar (always held), and an edit lands in the phone's cell instead of the bar's:
+//   [settings] turns red.
 const { chromium, labUrl } = require('./pw');
 const { bar, barGroup, barPressed, barDefaults, barLine, barBack } = require('./bar');
 const fs = require('fs'), path = require('path');
@@ -32,8 +34,8 @@ const fs = require('fs'), path = require('path');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.click(sel); await W(300) };
   if (process.env.MUTATE) {
-    await R('on("profileChanging",function(k,v,src){if(src==="settings"&&!ui.scopeHold)ui.scopeHold=JSON.parse(JSON.stringify(P.profile))});edViewOnly=function(){return false};""');
-    console.log('MUTATION: a Settings pick is always held (the bar never moves), and the Editor edits while off a default');
+    await R('on("profileChanging",function(k,v,src){if(src==="settings"&&!ui.scopeHold)ui.scopeHold=JSON.parse(JSON.stringify(P.profile))});scopeBarAt=function(){return scopeNow()};""');
+    console.log('MUTATION: a Settings pick is always held (the bar never moves), and an edit lands in the phone\'s cell instead of the bar\'s');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.phone.lang=null;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
     'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});D.wall.langs.opensIn="phone";D.app.defaultAudience="explorer";D.app.defaultLength="classic";' +
@@ -55,7 +57,8 @@ const fs = require('fs'), path = require('path');
   ok('[bar] no "All" anywhere on the bar', !(await R('/\\bAll\\b/.test(document.getElementById("pbar").textContent)')));
   const apart = await R('var a=document.querySelector("#pbar .papart");JSON.stringify([a&&a.querySelector(".pl").textContent,!!a.querySelector("[data-pgrp=text]"),!!a.querySelector("[data-pgrp=motion]"),!!a.querySelector("[data-pgrp=settings]"),!document.querySelector("#pbar .ptabs [data-pgrp=text]")])');
   ok('[bar] Text size and Reduce motion apart, under "Preview only", with the row "A pick in the phone\'s Settings"', apart === JSON.stringify(['Preview only', true, true, true, true]), apart);
-  ok('[bar] on the defaults: no view-only line, the Editor not view only', (await barLine(p)) === '' && !(await R('ed.classList.contains("ed--viewonly")')));
+  ok('[bar] the row "Filling an empty field" beside it (For everyone, the default; Only this option)', (await R('var g=document.querySelector("#pbar .papart [data-pgrp=fill]");g?g.textContent:""')) === 'Filling an empty fieldFor everyoneOnly this option' && (await barGroup(p, 'fill')).opts.filter(o => o.on).map(o => o.v).join() === 'everyone');
+  ok('[bar] no hold line, no view-only mark: the Editor edits', (await barLine(p)) === '' && !(await R('/View only/.test(document.getElementById("pbar").textContent)||ed.classList.contains("ed--viewonly")')));
 
   // ---------- [follow] ----------
   const face = () => R('var t=[].slice.call(ph.querySelectorAll(".hero *")).filter(function(x){return[].some.call(x.childNodes,function(n){return n.nodeType===3&&/Ribeira Palace/.test(n.textContent)})})[0];t?getComputedStyle(t).fontFamily:""');
@@ -67,20 +70,25 @@ const fs = require('fs'), path = require('path');
   ok('[follow] Language › PT: the card in Portuguese', (await R('langNow().lang')) === 'pt' && /Paço/.test(await R('ph.querySelector(".hero").textContent')));
   await barBack(p); await bar(p, 'audience', 'expert');
   const lg = await barGroup(p, 'length'), quiz = await R('var q=ph.querySelector(\'[data-ref="b:b_quiz"]\');q?getComputedStyle(q).display:"absent"');
-  ok('[follow] Audience › Expert: Visit length locked on Deep (the others disabled, the tag says why), Expert\'s quiz hidden', JSON.stringify(lg.opts.map(o => o.v + (o.on ? ':on' : '') + (o.off ? ':off' : ''))) === JSON.stringify(['quick:off', 'classic:off', 'deep:on']) && /Expert/.test(lg.lock) && (quiz === 'none' || quiz === 'absent'), { lg, quiz });
+  ok('[follow] Audience › Expert: the visit length its own (Classic, nothing disabled, no lock), Expert\'s quiz hidden', JSON.stringify(lg.opts.map(o => o.v + (o.on ? ':on' : '') + (o.off ? ':off' : ''))) === JSON.stringify(['quick', 'classic:on', 'deep']) && !(await R('!!document.querySelector("#pbar .plock")')) && (quiz === 'none' || quiz === 'absent'), { lg, quiz });
   await barBack(p); await bar(p, 'length', 'quick');
   ok('[follow] Visit length › Quick: the phone\'s visit length', (await R('lengthNow()')) === 'quick');
   await barBack(p);
-  ok('[follow] Back to the defaults: every tab on its default again, no line', JSON.stringify(await barPressed(p)) === JSON.stringify(['style|premium', 'mode|light', 'lang|en', 'audience|explorer', 'length|classic', 'text|phone', 'motion|reduced']) && (await barLine(p)) === '', await barPressed(p));
+  ok('[follow] the defaults again (real clicks on the marked options): every tab on its default, no line', JSON.stringify(await barPressed(p)) === JSON.stringify(['style|premium', 'mode|light', 'lang|en', 'audience|explorer', 'length|classic', 'text|phone', 'motion|reduced']) && (await barLine(p)) === '', await barPressed(p));
 
   // ---------- [settings] ----------
   await openSettings(); await tap('#ph .vset [data-prof="audience|family"]');
   const pr1 = await barPressed(p), line1 = await barLine(p);
-  ok('[settings] Settings › Family (a real tap) moves the bar: Audience on Family, the line names it', pr1.indexOf('audience|family') >= 0 && /Audience is on Family/.test(line1), { pr1, line1 });
+  ok('[settings] Settings › Family (a real tap) moves the bar: Audience on Family, no line', pr1.indexOf('audience|family') >= 0 && line1 === '', { pr1, line1 });
   await barBack(p); await R('closeOverlays();renderPhone(true);""');
   await bar(p, 'settings', 'preview'); await openSettings(); await tap('#ph .vset [data-prof="mode|dark"]');
   const held = await barPressed(p), dk = /ts-mode-dark/.test(await cls()), line2 = await barLine(p);
-  ok('[settings] Only previews: Settings › Dark darkens the phone, the bar stays on Light, view only says why', dk && held.indexOf('mode|light') >= 0 && held.indexOf('mode|dark') < 0 && /previews a pick in its Settings/.test(line2), { held, line2 });
+  ok('[settings] Only previews: Settings › Dark darkens the phone, the bar stays on Light, its line says why', dk && held.indexOf('mode|light') >= 0 && held.indexOf('mode|dark') < 0 && /previews a pick in its Settings/.test(line2), { held, line2 });
+  await R('closeOverlays();ui.tab="app";ui.op={"n:1.2":true,"ap:look":true};renderEditor();""'); await W(300);
+  await tap('#ed [data-set="@D.app.theme.accent"][data-v="garden"]');
+  const hc = JSON.parse(await R('JSON.stringify(D.app.theme.accent)'));
+  ok('[settings] while the bar holds, an edit (App › Accent › Garden) lands in the bar\'s cell (Premium · Light), not the phone\'s (Dark)', hc['style:premium|mode:light'] === 'garden' && hc['style:premium|mode:dark'] !== 'garden', hc);
+  await tap('#undo');
   await tap('#pbar [data-pfhold]');
   ok('[settings] Back to the bar: the phone back on Light, no hold, no line', /ts-mode-light/.test(await cls()) && (await R('ui.scopeHold===null')) && (await barLine(p)) === '');
   await bar(p, 'settings', 'move'); await R('closeOverlays();renderPhone(true);""');
@@ -95,37 +103,23 @@ const fs = require('fs'), path = require('path');
   ok('[phone] Settings › Language › Phone: the bar\'s Language follows ("· Phone")', /Phone/.test(lgp.follow) && (await R('P.profile.lang')) === 'phone', lgp);
   await tap('#ph .vset [data-prof="audience|family"]');
   const sg = await barGroup(p, 'style'), ln = await barGroup(p, 'length');
-  ok('[phone] Settings › Family: Style on Playful "· Family\'s", Visit length on Quick "· Family\'s" (the audience\'s own, as today\'s phone)', sg.opts.filter(o => o.on)[0].v === 'playful' && /Family's/.test(sg.follow) && ln.opts.filter(o => o.on)[0].v === 'quick' && /Family's/.test(ln.follow), { sg, ln });
+  ok('[phone] Settings › Family: Style stays on Premium and Visit length on Classic, no follow tag (the dimensions are independent)', sg.opts.filter(o => o.on)[0].v === 'premium' && !sg.follow && ln.opts.filter(o => o.on)[0].v === 'classic' && !ln.follow, { sg, ln });
 
-  // ---------- [view] ----------
-  await R(reset); await W(300); await R('ui.op={"ap:look":true};renderEditor();""'); await W(200);
-  const acc0 = await R('pv("D.app.theme.accent")'), u0 = await R('undoPast.length'), d0 = await R('JSON.stringify(D)');
+  // ---------- [edit] ----------
+  await R(reset); await W(300); await R('ui.op={"n:1.2":true,"ap:look":true};renderEditor();""'); await W(200);
+  const acc0 = await R('JSON.stringify(D.app.theme.accent)'), u0 = await R('undoPast.length');
   await bar(p, 'mode', 'dark');
-  const line3 = await barLine(p), vo = await R('ed.classList.contains("ed--viewonly")');
   await tap('#ed [data-set="@D.app.theme.accent"][data-v="garden"]'); await W(200);
-  const same = (await R('JSON.stringify(D)')) === d0, u1 = await R('undoPast.length');
-  ok('[view] off a default (Mode › Dark): a click on App › Accent changes nothing in D, takes no Undo step', same && u1 === u0 && (await R('pv("D.app.theme.accent")')) === acc0, { same, u0, u1 });
-  ok('[view] the line names the dimension: "View only: Mode is on Dark", the Editor marked view only', /View only: Mode is on Dark/.test(line3) && vo, line3);
-  await R('ui.tab="app";ui.op={"ap:free":true};renderEditor();""'); await W(300);
-  const typed = await R('!!ed.querySelector(\'input[type=text][data-tscol="--ts-ink-2"]\')');
-  let typedOk = true; if (typed) { const before = await R('JSON.stringify(D)'), sel = '#ed input[type=text][data-tscol="--ts-ink-2"]'; await p.locator(sel).scrollIntoViewIfNeeded(); await p.click(sel); await p.keyboard.press('End'); await p.keyboard.type('0'); await W(200); await p.keyboard.press('Tab'); await W(300); typedOk = (await R('JSON.stringify(D)')) === before }
-  ok('[view] typing in an Editor field is refused (D unchanged)', typed && typedOk, { typed, typedOk });
-  const op = await R('var d=ed.querySelector("details[data-fo]:not([open]) > summary");d?d.parentElement.dataset.fo:""');
-  if (op) await tap(`#ed [data-fo="${op}"] > summary`);
-  ok('[view] navigation still works: a foldout opens (a real click; the Editor remembers it)', !!op && (await R(`ui.op[${JSON.stringify(op)}]===true&&!!ed.querySelector('[data-fo="${op}"][open]')`)), op);
-  await R('ui.tab="app";ui.op={"ap:look":true};renderEditor();""'); await W(200);
-  await barBack(p);
-  ok('[view] Back to the defaults (a real click): Mode on Light, the line gone', (await barLine(p)) === '' && (await barPressed(p)).indexOf('mode|light') >= 0);
-  await tap('#ed [data-set="@D.app.theme.accent"][data-v="garden"]'); await W(200);
-  const u2 = await R('undoPast.length');
-  ok('[view] on the defaults the same click lands: the accent Garden, one Undo step', (await R('pv("D.app.theme.accent")')) === 'garden' && u2 === u0 + 1, { u0, u2 });
-  await bar(p, 'mode', 'dark'); await tap('#undo');
-  ok('[view] Undo stays usable off a default: the accent back', (await R('pv("D.app.theme.accent")')) === acc0);
+  const acc1 = JSON.parse(await R('JSON.stringify(D.app.theme.accent)')), u1 = await R('undoPast.length');
+  ok('[edit] off a default (Mode › Dark), a click on App › Accent › Garden lands in the Premium · Dark cell only, one Undo step', acc1['style:premium|mode:dark'] === 'garden' && acc1['style:premium|mode:light'] === JSON.parse(acc0)['style:premium|mode:light'] && u1 === u0 + 1, { acc1, u0, u1 });
+  ok('[edit] no view-only line or mark (the Editor edits on every option), the phone on Garden', (await barLine(p)) === '' && !(await R('ed.classList.contains("ed--viewonly")')) && /ts-accent-garden/.test(await cls()));
+  await tap('#undo');
+  ok('[edit] Undo puts the cell back', (await R('JSON.stringify(D.app.theme.accent)')) === acc0);
   await barBack(p);
   await R('ui.op={"ap:prof":true,"ap:defaults":true};renderEditor();""'); await W(200);
   await tap('#ed [data-set="@D.app.theme.style"][data-v="playful"]');
   const dfs = await barDefaults(p);
-  ok('[view] 1.1 › The visitor\'s defaults › Style › Playful (a real click): the bar\'s default mark moves and the bar goes with it, no line', dfs.indexOf('style|playful') >= 0 && (await barPressed(p)).indexOf('style|playful') >= 0 && (await barLine(p)) === '', dfs);
+  ok('[edit] 1.1 › The visitor\'s defaults › Style › Playful (a real click): the bar\'s default mark moves and the bar goes with it', dfs.indexOf('style|playful') >= 0 && (await barPressed(p)).indexOf('style|playful') >= 0, dfs);
   await tap('#undo');
 
   // ---------- [words] ----------

@@ -10,9 +10,11 @@
 //   a declared field is an error, never read as a cell;
 // [write] scopeSet: For everyone (the default) writes the current cell and copies into the EMPTY cells only, never over a value; later
 //   edits reach only the cell edited; Only this option (fill false) writes one cell; "at" writes another option's cell; an undeclared
-//   path is written as it is; a field not set yet gets its table;
+//   path is written as it is; a field not set yet gets its table; the default fill is "Filling an empty field" (ui.scopeFill: Only this
+//   option writes one cell); a clear ("") empties its own cell only, never copied; scopeDims is remembered and a new declaration seen;
 // [cells] scopeCells: one cell per combination (2 x 2 for design), each with its key, options and emptiness; the options are data: an
-//   audience added to its owner gives every field varying by Audience a new, empty cell;
+//   audience added to its owner gives every field varying by Audience a new, empty cell; scopeEmptyAll lists every empty cell of the
+//   fields that are set (the bar's "n empty");
 // [expand] scopeExpandAll: every plain value of a declared field into all its cells (the same value), "*" walking a list; a field
 //   already in cells or a wall field not set is left alone; scopeFull fills a table per cell.
 // MUTATE=1: an empty cell falls back to another option's value, and the fill copies over cells that have a value: [read] and [write] turn red.
@@ -92,6 +94,14 @@ D.t.aud = 'plain'; threw = false; try { set('D.t.aud', 'x') } catch (e) { threw 
 ok('[write] writing into a declared field holding a plain value is an error', threw);
 D.t.aud = {}; now.audience = 'expert'; set('D.t.aud', 'A', { fill: false }); now.audience = 'fun';
 ok('[write] Only this option: Fun\'s cell stays empty and reads empty, Expert\'s reads A', pv('D.t.aud') === '' && pv('D.t.aud', { audience: 'expert' }) === 'A', D.t.aud);
+D.t.aud = {}; now.audience = 'expert'; cx.ui.scopeFill = 'one'; set('D.t.aud', 'B'); cx.ui.scopeFill = 'everyone';
+ok('[write] "Filling an empty field" (ui.scopeFill) is the default fill: Only this option writes the one cell (Fun stays empty)', D.t.aud['audience:expert'] === 'B' && pv('D.t.aud', { audience: 'fun' }) === '', D.t.aud);
+set('D.t.aud', 'C');
+ok('[write] ...and For everyone (the default) fills Fun\'s empty cell', D.t.aud['audience:fun'] === 'C', D.t.aud);
+D.t.words = { 'lang:en|audience:expert': 'Hi', 'lang:pt|audience:expert': 'Olá' }; now = { style: 'premium', mode: 'light', lang: 'en', audience: 'expert', length: 'classic' };
+set('D.t.words', '');
+ok('[write] a clear ("") empties its own cell only and is never copied: the empty cells stay empty, Olá stays', D.t.words['lang:en|audience:expert'] === '' && D.t.words['lang:pt|audience:expert'] === 'Olá' && S.scopeCells('D.t.words').filter(c => c.empty).length === 3, D.t.words);
+ok('[write] scopeDims is remembered per path, and a new declaration is seen at once', S.scopeDims('D.t.late') === null && (S.scopeDeclare('D.t.late', ['audience']), JSON.stringify(S.scopeDims('D.t.late')) === '["audience"]'));
 
 // ---------- [cells] ----------
 const dc = S.scopeCells('D.t.design');
@@ -102,6 +112,9 @@ D.app.audiences.kids = {};
 ok('[cells] the options are data: an audience added to its owner adds an empty cell to a field varying by Audience', S.scopeCells('D.t.aud').length === 3 && S.scopeCells('D.t.aud').filter(c => c.ctx.audience === 'kids')[0].empty && pv('D.t.aud', { audience: 'kids' }) === '');
 delete D.app.audiences.kids;
 ok('[cells] an undeclared path has no cells', S.scopeCells('D.t.plain').length === 0);
+const ea = S.scopeEmptyAll().map(e => e.path + '#' + e.key);
+ok('[cells] scopeEmptyAll lists every empty cell of the fields that are set (design\'s 2, words\' 3), never a field not set (D.t.mixed set full: none)',
+  ea.filter(k => /^D\.t\.design#/.test(k)).length === 2 && ea.filter(k => /^D\.t\.words#/.test(k)).length === 3 && !ea.some(k => /^D\.t\.mixed#/.test(k)) && !ea.some(k => /^D\.app\.theme/.test(k)), ea);
 
 // ---------- [expand] ----------
 D.app.theme = { mode: 'light', style: 'premium', accent: 'heritage', roundness: { 'style:premium|mode:light': 'soft', 'style:premium|mode:dark': 'x' } };

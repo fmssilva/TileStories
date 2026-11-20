@@ -22,7 +22,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   page (Lab only), every component in its states. Playful draws them on W's 9-slice frames (`assets/playful/`). The sizes the gates
   approved (call 15 D2-D9) and four still to approve: `design_review/p32_approvals.html`.
 - **The language** (`src/services/language.js`, `LANG_MOTION_MAP.md` §3.1): the visitor's pick is `P.profile.lang` (Settings ›
-  Language, the scope bar's Language with Auto, Hello's chip; Forget clears it); `langNow()` resolves it: the pick the wall offers, else
+  Language, the scope bar's Language, Hello's chip; Forget clears it); `langNow()` resolves it: the pick the wall offers, else
   (Languages & Terms › Opens in = The phone's language) the phone's language by its locale or code, then the same language in another
   region (Same language, another region = Use it), else the fallback. The preview bar's Phone button stands in for the phone (This
   computer's, en-GB, pt-PT, pt-BR, fr-FR). Each wall language has its locale (the voices, speech recognition, the AI, numbers: 1,5× in
@@ -34,8 +34,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   recording, the answers, the music); what the visitor may change in App › Settings (the language, the guide's voice, speed, captions,
   music, the mascot); the visitor's Settings › The guide shows exactly those.
 - **Profiles** (`src/core/profile.js`, `THEME_MAP.md` §3): one model for who is visiting, `P.profile` = the audience (Family 7-11,
-  Explorer 12+, Expert 12+), the time (Quick, Classic, Deep; **Expert forces Deep**, the Time control shows it locked and says why),
-  the look (auto = the audience's: Family opens Playful; the visitor's own pick wins over the wall's), the mode, the text size (Phone,
+  Explorer 12+, Expert 12+), the visit length (Quick, Classic, Deep), the style (Premium, Playful), the mode, each on its own: **the
+  dimensions are independent** (call 36 c), each the visitor's pick, else its visitor default (App › 1.1: Premium, Phone, Classic); an
+  audience never sets the style nor the visit length, and nothing is locked. The text size (Phone,
   S 0.9, M 1, L 1.2, XL 1.36, on **every** text: sizes on a token precomputed per step, the others `calc(Npx*var(--ts-text-step,1))`
   until P3 puts them on a token) and Reduce Motion. The author defines each audience (the named options it picks) and each time once,
   in **App › Profiles**, with Who's exploring (where it is asked). `profileResolve` resolves base -> look -> mode -> knobs -> text step,
@@ -50,8 +51,11 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   Audience · Visit length, each listing only its options with the visitor's default marked (a dot; App › 1.1 › The visitor's
   defaults); apart, preview only, Text size and Reduce motion; the row "A pick in the phone's Settings" (Moves the bar / Only previews).
   It is the one profile with the phone's Settings (`P.profile`): each pick previews on the phone at once and takes no Undo step; a
-  follow pick shows the option it resolves to ("Light · Phone", "Playful · Family's"). Off a default the Editor is view only, and one
-  line under the bar names why, with Back to the defaults. The device, camera, wall and focus switches stay on the preview bar.
+  follow pick shows the option it resolves to ("Light · Phone"). **The Editor edits on any option** (merge P3.5b2b, calls 35-36): every
+  edit lands in the cell of the bar's options; "Filling an empty field" (For everyone, the default / Only this option) says whether it
+  also fills the other options' empty cells; a cleared field (Delete on its control) empties its own cell only. An empty cell shows
+  nothing to the visitor: its row carries a passive ⚠ and the bar's "⚠ n empty" lists every one, each a link to its row on its options.
+  Undo names its step ("Undo: Accent → Garden (Premium · Dark)"). The device, camera, wall and focus switches stay on the preview bar.
 - **The Editor kit** (`src/editor/kit.js`, `THEME_MAP.md` §4): every Editor widget is built there (rows, segments, On / Off, selects,
   swatch rows, sliders with their number, fields, foldouts with a lazy body, badges, notes, the look-over-Premium mark: bold, a blue
   bar, ↺); no checkbox; `check_structure.js` counts a widget built anywhere else (0). **Colour is blended in sRGB by the Lab (CSS cannot do otherwise) and in linear light
@@ -205,8 +209,8 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     - `test11c` (about 150 s): the reach test's card half, the looks (`tests/reachcard.js`, COMPONENT_MAP §4): every card part on its
       resolved tokens in Premium and Playful x light and dark, the fixed values fixed, no literal in their rules, §4's table and the test one
       list: every card part stands on the theme through it.
-    - `test11k` (1 s, Node): the scope core (`core/scope.js`, call 33): an exact cell or empty, never another option's; the fill copies
-      into empty cells only; the cell key's fixed order: every value that varies by the visitor's options is read and written through it.
+    - `test11k` (1 s, Node): the scope core (`core/scope.js`, call 33): an exact cell or empty, never another option's; the fill ("Filling an
+      empty field") copies into empty cells only, a clear never; every empty cell listed; the cell key's fixed order: every value that varies by the visitor's options is read and written through it.
     - `test11l` (about 65 s): expand-all (`core/scope.js` with every reader moved): the phone signs the same for all of today's option
       combinations as on P3.5b1's base, and one written cell changes only its combinations: every phone screen reads its cells through it.
     <!-- /core set -->
@@ -675,9 +679,10 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     `tests/test11k.js` (1 s, Node): merge P3.5b1, the scope core (`core/scope.js`, call 33), about 40 rows: [declare] by kind (design =
     Style · Mode, words = Language · Audience) or the row's own dimensions, "*" one key or index, the shipped declarations; [key] only
     the field's dimensions, in the fixed order; [read] the Fun cell for Fun, an empty cell empty (never another option's), a dimension a
-    field does not vary by ignored, a plain value in a declared field an error; [write] For everyone fills the EMPTY cells only, later
+    field does not vary by ignored, a plain value in a declared field an error; [write] For everyone (the default fill, "Filling an empty
+    field") fills the EMPTY cells only, Only this option one cell, a clear its own cell only (never copied), later
     edits reach only the cell edited, Only this option one cell, "at" another option's cell; [cells] one per combination, the options
-    data (an audience added gives an empty cell); [expand] plain values into every cell, "*" over a list, a wall field not set left
+    data (an audience added gives an empty cell), scopeEmptyAll every empty cell of the fields set; [expand] plain values into every cell, "*" over a list, a wall field not set left
     absent. `MUTATE=1` (an empty cell falling back to another option's value, the fill copying over values) turns [read] and [write] red.
     `tests/test11l.js` (about 60 s): merge P3.5b1, expand-all: [same] for all 56 combinations of today's options (style x mode x
     audience x visit length, Expert on Deep only, x language) the phone's signature (the self-test's `modelSig`: card, demo, story,
@@ -685,18 +690,28 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     `RECORD=1` with `LAB_PORT` on a copy of that commit writes it); [one] one cell written with Only this option (the divider for Playful
     · Family, the accent for Premium · dark, the mascot for Premium · Expert) changes exactly its own combinations, and put back all 56
     match again. `MUTATE=1` (a section's start read as the raw field, its move to `pv` skipped) turns [same] red.
-    `tests/test11m.js` (about 60 s): merge P3.5b2a, the scope bar and the one profile, hand test 9 and call 21 by real clicks and taps:
-    [bar] the five tabs list only their options, one default each, no All, Text size and Reduce motion apart; [follow] the phone follows
-    each tab; [settings] a Settings pick moves the bar, and on Only previews it holds (Back to the bar); [phone] a follow pick shows as
-    followed ("· Phone", "· Family's"); [view] off a default a click on a row changes nothing (no Undo step), typing is refused, a
-    foldout opens, Undo works, the line names the dimension, Back to the defaults then lets the same click land, a 1.1 default moves
-    the bar; [words] Settings' groups in W's order in EN and PT, the bar's option words from the word table, no Appearance / Time /
+    `tests/test11m.js` (about 25 s): merge P3.5b2a-b2b, the scope bar and the one profile, hand test 9 and call 21 by real clicks and
+    taps: [bar] the five tabs list only their options, one default each, no All, Text size and Reduce motion apart with the rows "A pick
+    in the phone's Settings" and "Filling an empty field", no view-only mark; [follow] the phone follows each tab, Expert not locked;
+    [settings] a Settings pick moves the bar, and on Only previews it holds, its edits landing in the bar's cell (Back to the bar);
+    [phone] a follow pick shows as followed ("· Phone"), Family leaves the style and the visit length; [edit] off a default a click on
+    a row lands in that option's cell, one Undo step, Undo puts it back, a 1.1 default moves the bar; [words] Settings' groups in W's order in EN and PT, the bar's option words from the word table, no Appearance / Time /
     System / Follow the phone, the guide's Captions bar; [names] no `"look|`, `"Appearance"`, `appearance_`, `time_` or `profileBar`
-    in src/, the knob `style`, the framework's two renamed keys retired. `MUTATE=1` (a Settings pick always held; edits land off a
-    default) turns [settings] and [view] red.
+    in src/, the knob `style`, the framework's two renamed keys retired. `MUTATE=1` (a Settings pick always held; an edit landing in
+    the phone's cell, not the bar's) turns [settings] red.
+    `tests/test11n.js` (about 65 s): merge P3.5b2b, editing on any option and the dimensions independent (calls 33, 35, 36), by real
+    clicks, keys and taps: [edit] on Playful · Dark, Shadows › Strong lands in that cell only and the phone shows it at once; [undo] the
+    Undo button reads "Undo: Shadows → Strong (Playful · Dark)", Undo puts the cell back, Redo names it, an undeclared change reads
+    "Undo"; [fill] For everyone fills only empty cells, Only this option writes one, a clear (Delete) is never copied; [warn] an
+    emptied cell (Top band, Premium · Explorer) shows the ⚠ (passive, its tooltip the options) and "⚠ 1 empty", the list names it and
+    opens its row on those options, the phone shows no band there, filling it clears both; the Guide tab's draw within 10 % of the draw
+    without the ⚠ check; [indep] a new visitor and Family on Premium · Classic, Mode's default Phone, Expert not locked, the audience
+    changing neither the style nor the visit length, Settings' Style Premium · Playful, 1.1 without the audiences' Style and Visit
+    length; [names] no `lengthLocked`, `length_locked`, `style_auto`, Style "auto", length follow pick or view-only line in src/.
+    `MUTATE=1` (the fill overwriting, Family setting the style, the Undo label without its options) turns [fill], [indep] and [undo] red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`,
-    `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its lock and follow tags), `barPressed`, `barDefaults`,
-    `barLine` (the view-only line), `barBack` (Back to the defaults). The 19 files that click the bar
+    `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,
+    `barLine` (the hold's line), `barBack` (every dimension back on its default, real clicks on the marked options). The 19 files that click the bar
     (reachcard, test8f, 8l, 8z, 10h, 10j, 10k, 10m, 10s, 10u, 10v, 10w, 10z, 11a, 11b, 11e, 11f, 11i, 11j) go through it, so a change of
     the bar changes this file.
     `tests/test11g.js` (about 20 s): call 27, where the mascot waits while the words scroll, on a 390 x 712 phone: [azu-place] A, a real tap on Next: while the card scrolls the mascot's place and laid-out box hold, it moves at most once after landing and rests over no told word; the row's default and a real click on it; B, with no free room beside the told words, it parks in the foot band standing behind the ✦ (its column over the ✦'s), no layer drawn over it, over no word seen. MUTATE=1 (the per-frame placement back) turns A red.

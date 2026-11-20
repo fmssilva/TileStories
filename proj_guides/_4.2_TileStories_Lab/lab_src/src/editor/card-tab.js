@@ -74,15 +74,18 @@ function edCardDoc(part){var h="";if(part==="guide")return pipe("edCard.html",h,
   return pipe("edCard.html",h);}
 /* reuse the Blocks bodies (motion, interaction, effects, elements, patterns) by rendering edCardV3 and lifting them out */
 function extractInner(html,id){var d=document.createElement("div");d.innerHTML=html;var f=d.querySelector('[data-fo="'+id+'"] > .inner');return f?f.innerHTML:""}
-on("setOpt.answer",function(key,v){if(key[0]==="@"){var path=key.slice(1);scopeSet(path,pval(v));
+/* a row on a path of D ("@D.x.y"): its value goes into the cell of the scope bar's options (call 35); typing and a slider's drag write
+   that cell alone, and their change (the edit's end) fills the empty cells when "Filling an empty field" says For everyone */
+on("setOpt.answer",function(key,v){if(key[0]==="@"){var path=key.slice(1);scopeSet(path,pval(v),{at:scopeBarAt()});
     if(path.indexOf("D.card.sections.")===0){var sid=D.card.sections[+path.split(".")[3]].id;ui.sel.layer="section";ui.sel.section=sid;renderAll(true);show("card","sec:"+sid);return true}
     if(path.indexOf("D.card.blockDefs.")===0){renderAll(true);var b=D.poi.card.filter(function(x){return x.kind===ui.sel.blockDef})[0];show("card",b?"b:"+b.id:null);return true}
     renderAll(true);show("card");return true}});
 ed.addEventListener("change",function(e){var t=e.target,k=t.dataset.sel;if(!k)return;
   if(k[0]==="@"){e.stopImmediatePropagation();setOpt(k,t.value);return}},true);
-ed.addEventListener("input",function(e){var t=e.target;if(t.dataset.path){e.stopImmediatePropagation();scopeSet(t.dataset.path,t.value);renderPhone(true);refreshJsonV4();return}
-  if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();var v=parseFloat(t.value);if(isNaN(v))return;scopeSet(t.dataset.num.slice(1),v);ed.querySelectorAll('[data-num="'+t.dataset.num+'"]').forEach(function(o){if(o!==t)o.value=v});renderPhone(true);refreshJsonV4()}},true);
-ed.addEventListener("change",function(e){var t=e.target;if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();renderEditor();show("card")}},true);
+ed.addEventListener("input",function(e){var t=e.target;if(t.dataset.path){e.stopImmediatePropagation();scopeSet(t.dataset.path,t.value,{at:scopeBarAt(),fill:false});renderPhone(true);refreshJsonV4();return}
+  if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();var v=parseFloat(t.value);if(isNaN(v))return;scopeSet(t.dataset.num.slice(1),v,{at:scopeBarAt(),fill:false});ed.querySelectorAll('[data-num="'+t.dataset.num+'"]').forEach(function(o){if(o!==t)o.value=v});renderPhone(true);refreshJsonV4()}},true);
+ed.addEventListener("change",function(e){var t=e.target;if(t.dataset.path&&scopeDims(t.dataset.path)){scopeSet(t.dataset.path,t.value,{at:scopeBarAt()});renderEditor();return}
+  if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();var v=parseFloat(t.value);if(!isNaN(v))scopeSet(t.dataset.num.slice(1),v,{at:scopeBarAt()});renderEditor();show("card")}},true);
 /* ----- Detail Card tab: blocks as accordions, feedback, dividers pool, Card Controls ----- */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   /* 3 > Blocks: one foldout per block, grouped by section, options inside */

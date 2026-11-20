@@ -6,9 +6,10 @@
    table, {"style:premium|mode:light": "heritage", ...}. What a field varies by is declared once, by kind (SCOPE_KINDS: design = Style ·
    Mode, words = Language · Audience; call 34: what shows is a tag on the content, never a cell), or by the row itself (SCOPE_FIELDS).
    Reading: pv(path) is the cell for the phone's options, exactly; an empty cell is "" (its reader shows nothing), never another
-   option's. Writing: scopeSet(path, v) writes the current cell; with fill (the default, "For everyone") the same value goes into every
-   other EMPTY cell of the field, and a cell that has a value is never touched. An undeclared path reads and writes as it is (getPath /
-   setPath), so every Editor row reads with pv and writes with scopeSet.
+   option's. Writing: scopeSet(path, v) writes the current cell; with fill (0 · Editor tools › "Filling an empty field": For everyone,
+   the default, ui.scopeFill) the same value goes into every other EMPTY cell of the field, and a cell that has a value is never touched;
+   a clear ("") empties its own cell only, never copied. An undeclared path reads and writes as it is (getPath / setPath), so every
+   Editor row reads with pv and writes with scopeSet (at the scope bar's options: editor/kit.js scopeBarAt).
    Unity: one ProfileValues service (plain C#: a cell table per declared field, Get(field, options) / Set(field, value, fill)) over a
    ScopeDimensions asset (the five dimensions, each pointing at its options' owner: the ThemeAsset's styles and modes, the wall's
    languages, AudienceSettings, TimeSettings) and the field declarations (an attribute on the config field, by kind). */
@@ -26,7 +27,7 @@ var SCOPE_FIELDS=[]
     ["D.card.secCfg.motion",["style","audience"]],["D.card.sections.*.start",["style","audience"]],["D.card.cardCfg.topBand",["style","audience"]],
     ["D.guide.azuStyle",["audience"]],["D.guide.azuModel",["audience"]]]);
 // Declare one more field (its owner's module: a component option that varies); kind = a SCOPE_KINDS key or a list of dimensions
-function scopeDeclare(path,kind){SCOPE_FIELDS.push([path,kind])}
+function scopeDeclare(path,kind){SCOPE_FIELDS.push([path,kind]);SCOPE_DIMS_OF={}}
 // The options of one dimension, from its owner
 function scopeOptions(dim){
   if(dim==="style")return D.theme.knobs.filter(function(o){return o.knob==="style"}).map(function(o){return o.option});
@@ -37,10 +38,13 @@ function scopeOptions(dim){
   throw new Error("scope: no dimension "+dim)}
 /* a declaration's template matches a path segment by segment ("*" any one) */
 function scopeMatch(tpl,path){var a=tpl.split("."),b=path.split(".");if(a.length!==b.length)return false;for(var i=0;i<a.length;i++)if(a[i]!=="*"&&a[i]!==b[i])return false;return true}
-// The dimensions a path varies by, in the fixed order, or null when the path declares nothing
-function scopeDims(path){for(var i=0;i<SCOPE_FIELDS.length;i++)if(scopeMatch(SCOPE_FIELDS[i][0],path)){var k=SCOPE_FIELDS[i][1],d=typeof k==="string"?SCOPE_KINDS[k]:k;
-    if(!d)throw new Error("scope: "+path+" declares an unknown kind "+k);return SCOPE_DIMS.filter(function(x){return d.indexOf(x)>=0})}
-  return null}
+// The dimensions a path varies by, in the fixed order, or null when the path declares nothing (memoised per path: every Editor row
+// asks it, editor/kit.js rowWarn; a declaration clears it)
+var SCOPE_DIMS_OF={};
+function scopeDims(path){if(SCOPE_DIMS_OF.hasOwnProperty(path))return SCOPE_DIMS_OF[path];var r=null;
+  for(var i=0;i<SCOPE_FIELDS.length;i++)if(scopeMatch(SCOPE_FIELDS[i][0],path)){var k=SCOPE_FIELDS[i][1],d=typeof k==="string"?SCOPE_KINDS[k]:k;
+    if(!d)throw new Error("scope: "+path+" declares an unknown kind "+k);r=SCOPE_DIMS.filter(function(x){return d.indexOf(x)>=0});break}
+  return SCOPE_DIMS_OF[path]=r}
 // The cell key of a field for a context (only the dimensions the field varies by, in the fixed order), or null when ctx lacks one
 function scopeKey(path,ctx){var d=scopeDims(path);if(!d)return null;var parts=[];
   for(var i=0;i<d.length;i++){var v=ctx&&ctx[d[i]];if(v==null||v==="")return null;parts.push(d[i]+":"+v)}return parts.join("|")}
@@ -59,17 +63,23 @@ function scopeCombos(dims){var out=[{}];dims.forEach(function(d){var next=[];out
 // Every cell of a field: its key, its options, its value and whether it is empty (the ⚠ and the review views read this)
 function scopeCells(path){var d=scopeDims(path);if(!d)return[];var t=scopeTable(path)||{};
   return scopeCombos(d).map(function(c){var k=scopeKey(path,c);return{key:k,ctx:c,value:t[k],empty:scopeEmpty(t[k])}})}
-// Write one value: the current cell (opts.at: options over the phone's now, e.g. one audience's column); opts.fill (default true,
-// "For everyone"): the value also goes into every other empty cell. An undeclared path is written as it is.
+// Write one value: the current cell (opts.at: options over the phone's now: the scope bar's, or one audience's column); opts.fill
+// (default: "Filling an empty field", ui.scopeFill: For everyone true, Only this option false): the value also goes into every other
+// empty cell. A clear (an empty value) empties its own cell only: never copied. An undeclared path is written as it is.
 function scopeSet(path,v,opts){opts=opts||{};if(!scopeDims(path)){setPath(path,v);return}
   var t=scopeTable(path);if(!t){t={};setPath(path,t)}
   var k=scopeKey(path,Object.assign(scopeNow(),opts.at||{}));if(k===null)throw new Error("scope: no cell of "+path+" for the options now");
-  t[k]=v;if(opts.fill!==false)scopeCells(path).forEach(function(c){if(c.empty)t[c.key]=v})}
+  var fill=opts.fill!==undefined?opts.fill:ui.scopeFill!=="one";
+  t[k]=v;if(fill&&!scopeEmpty(v))scopeCells(path).forEach(function(c){if(c.empty)t[c.key]=v})}
 /* the concrete paths of one template ("*" walks every key of the object there) */
 function scopeExpandPaths(tpl){var segs=tpl.split("."),out=[];
   (function walk(i,pre,o){if(i===segs.length){out.push(pre.join("."));return}if(o==null||typeof o!=="object")return;
     var keys=segs[i]==="*"?Object.keys(o):[segs[i]];keys.forEach(function(k){if(segs[i]==="*"||k in o)walk(i+1,pre.concat(k),o[k])})})(1,[segs[0]],pathRoot(segs[0]));
   return out}
+// Every empty cell of every declared field that is set (a wall field not set follows the app: no cell of its own), in the
+// declarations' order: [{path, key, ctx}] (the scope bar's "⚠ n empty" and its list read this)
+function scopeEmptyAll(){var out=[];SCOPE_FIELDS.forEach(function(f){scopeExpandPaths(f[0]).forEach(function(p){if(scopeTable(p)===undefined)return;
+    scopeCells(p).forEach(function(c){if(c.empty)out.push({path:p,key:c.key,ctx:c.ctx})})})});return out}
 // A full table: the same value in every cell of the field, or v(options) per cell
 function scopeFull(path,v){var t={};scopeCombos(scopeDims(path)).forEach(function(c){t[scopeKey(path,c)]=typeof v==="function"?v(c):v});return t}
 // On load: every declared field still holding a plain value (the shipped defaults, an older config, a restored list) is expanded into

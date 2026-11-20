@@ -406,8 +406,8 @@ function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";
   if(later&&!P.gdVisitor.pages){P.gdVisitor.pages={at:gdNow(),visit:P.gdVisitor.visits,how:false,skipped:false,earlier:true}}
   gdVisitStart(later,later?"a later launch":"Start the app: a first run");
   var first=!P.gdVisitor.pages;if(!later)G.gd.camPerm="ask";
-  /* a first run: the audience not yet asked (Who's exploring asks again where it is asked) */
-  if(first){P.profile.asked=false;P.profile.audience="explorer";P.profile.length=""}
+  /* a first run: the audience not yet asked (Who's exploring asks again where it is asked), a new visitor's audience and visit length */
+  if(first){var nv=profileDefaults();P.profile.asked=false;P.profile.audience=nv.audience;P.profile.length=nv.length}
   goScreen("card",{stop:"closed"});renderPhone(false);
   if(!first){gdLog("event","a later launch: no pages (seen at visit "+P.gdVisitor.pages.visit+"); the Opening message says Welcome back");return true}
   gdPagesStart(gdPagesRun());return true}

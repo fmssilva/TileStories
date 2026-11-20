@@ -10,8 +10,11 @@ This is the code of this prototype, not the Unity project. The Lab's state lives
   times, the onboarding, `core/profile.js`; what the visitor may change, `D.app.settings`).
 - **`P`: the visitor's profile and choices.** `P.profile` is the one profile model (`core/profile.js`: who is visiting, the visit length
   (`length`), the style (`style`), the mode, the text size, motion: call 33's names; the ONE profile: the Editor's scope bar shows it and
-  a pick in the phone's Settings moves it, merge P3.5b2a; a new visitor's is `profileDefaults()`, the visitor's defaults, App › 1.1); the scope bar, Settings and Who's exploring write its same fields (`setProfile`), and
-  Forget clears it. Settings, the onboarding and the tour's own buttons write the rest. It never writes `D`. Where the visitor's choice and the author's default name the same thing, the visitor's
+  a pick in the phone's Settings moves it, merge P3.5b2a; a new visitor's is `profileDefaults()`, the visitor's defaults, App › 1.1). The
+  five dimensions are independent (call 36 c): each resolves from the visitor's pick, else its own visitor default; an audience never sets
+  the style nor the visit length, and nothing is locked. The scope bar, Settings and Who's exploring write its same fields (`setProfile`, one
+  field each), and Forget clears it. The Editor edits on any option (no view only, call 36 d): every edit lands in the cell of the scope
+  bar's options. Settings, the onboarding and the tour's own buttons write the rest. It never writes `D`. Where the visitor's choice and the author's default name the same thing, the visitor's
   sits in `P` over the author's in `D`, and only where the App's Settings offer it (`D.app.settings.guide`): `P.guide` over `D.guide`,
   read through `guideSetting(k)`, the voice and its speed through the voice service (`services/voice.js`'s `guideVoiceFor`).
 - **`ui`: what is happening now.** The phone's view and stop, the dock's height, the Editor's tab, selection and foldouts, timers.
@@ -89,7 +92,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `lenses` | the point's topics (lenses) | `D.wall.lenses` | config.json WallConfigData (guess) | audiences/lenses |
 | `tags` | each block's, row's and step's topics | `D.wall.tags` | config.json WallConfigData (guess) | audiences/lenses |
 | `aud` | the audiences: gone, split by kind (below) | -- | -- | -- |
-| `aud.looks`, `aud.hide` | each audience's definition: its style, its visit length (`D.app.audiences.<a>.style`, `.length`), roundness, density, ornaments, the mascot's liveliness, its Guidance preset, its hidden blocks (named options it picks: define, assign, place) | `D.app.audiences.<family\|explorer\|expert>` | config.json app settings: AudienceSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Audience), audiences/audiences (Specific Marker › 4 · Audiences: the hidden blocks), mascot/size (Character) |
+| `aud.looks`, `aud.hide` | each audience's definition (never a style nor a visit length: call 36 c): roundness, density, ornaments, the mascot's liveliness, its Guidance preset, its hidden blocks (named options it picks: define, assign, place) | `D.app.audiences.<family\|explorer\|expert>` | config.json app settings: AudienceSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Audience), audiences/audiences (Specific Marker › 4 · Audiences: the hidden blocks), mascot/size (Character) |
 | `aud.where` | where Who's exploring is asked: at the app's start, on the first card, never | `D.app.onboarding.askAudience` | `AudienceSettings.whereToAsk` (guess) | core/profile, audiences/audiences (App › Profiles › Who's exploring) |
 | (new, P3.5b2a) | the visitor's defaults with no other home: the audience and the visit length a new visitor starts on (App › 1.1 › The visitor's defaults; the style and the mode are `D.app.theme.style` / `.mode`, the language `D.wall.langs.opensIn`; `profileDefaults()` reads all five) | `D.app.defaultAudience`, `D.app.defaultLength` | `AudienceSettings` / `TimeSettings` default (guess) | core/profile, editor/app-tab |
 | `aud.seen` | the visitor answered Who's exploring (or skipped it) | `P.profile.asked` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | audiences/audiences, guidance/service |
@@ -99,7 +102,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `glossary` | the Glossary table (Shared Content) | `D.words.glossary` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `ov` | the texts written per audience (one entry per field and audience) | `D.words.ov` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | audiences/audiences |
 | `vis` | the visitor's Settings: split. The profile's part is `P.profile` (below), the guide's `P.guide` (above); left: haptics and sounds (`feedback`) | `P.vis` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, phone/feedback, phone/settings |
-| `vis.aud`, `vis.len`, `vis.mode`, `vis.text`, `vis.motion` | the visitor's profile: the audience, the visit length (`length`; empty: the audience's own; Expert forces Deep), the style (`style`; auto: the audience's), the mode (phone: the wall's Default Mode), the text size (phone / S / M / L / XL), Reduce Motion (phone / reduced: the motion service resolves it with the wall's level); `asked` (Who's exploring answered) | `P.profile.{audience, length, style, mode, text, motion, asked}` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | core/profile (setProfile, profileForget), editor/kit (the scope bar), phone/settings, audiences/audiences (Who's exploring), guidance/scenes (the scenes' own visitors) |
+| `vis.aud`, `vis.len`, `vis.mode`, `vis.text`, `vis.motion` | the visitor's profile: the audience, the visit length (`length`), the style (`style`), each on its own (call 36 c), the mode (phone: the phone's own), the text size (phone / S / M / L / XL), Reduce Motion (phone / reduced: the motion service resolves it with the wall's level); `asked` (Who's exploring answered) | `P.profile.{audience, length, style, mode, text, motion, asked}` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | core/profile (setProfile, profileForget), editor/kit (the scope bar), phone/settings, audiences/audiences (Who's exploring), guidance/scenes (the scenes' own visitors) |
 | `gdVisitor` | the guidance's memory of the visitor: this visit, every visit, what was used and seen, the prefs | `P.gdVisitor` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | guidance/editor, guidance/scenes, guidance/service |
 | `lang` | the visitor's language pick ("phone" = the phone's own, the default when Opens in is the phone's; "" = none: the wall's Opens in decides; services/language.js's `langNow()` resolves it, never stored) | `P.profile.lang` | -- (the visitor's profile on the phone, the app's, not per wall: PlayerPrefs through `DeviceStateStore.App`, a proposed change; guess) | core/profile (setProfile, profileForget), phone/settings (Settings › Language), editor/kit (the scope bar), guidance/present (Hello's chip), guidance/scenes, card/demo-card, editor/texts (a deleted language) |
 | `reduce` | Reduce Motion, as resolved: gone, computed by the motion service (`services/motion.js`: `reduceMotionFor` in `profileResolve`, read by `motionNow()` / `motionOf(kind)`: the visitor's Reduced, the phone's setting, or the wall's motion level Reduced for everyone), never stored; the app roots carry `ts-motion-<follow\|calm\|reduced>` | -- | the visitor's profile + the OS setting (guess); `ReduceMotionRule`, `MotionService` | -- |
@@ -118,6 +121,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `step` | the page's flow step (1-5) | `ui.step` | -- (runtime) | core/state, editor/shell |
 | `sel` | the Editor's selection (layer, kind, style, block, row, step, term...) | `ui.sel` | -- (runtime) | audiences/audiences, card/blocks, card/gallery, card/sections, card/terms, core/boot, core/content, core/state, editor/card-tab, editor/marker-tab, editor/selftest, editor/shell, editor/texts, editor/words-tab, guidance/editor, guide/autotour, guide/tour |
 | `op` | the Editor's foldouts the developer opened or closed, by foldout id (so each tab keeps its own: the outline, `EDITOR_INDEX.md` §0.1, is what a tab shows where nothing is set); Collapse all and Open to level forget only the drawn tab's; never saved with the wall | `ui.op` | -- (runtime; Unity: a Foldout's value per id) | card/sections, core/boot, core/state, editor/accordion, editor/card-tab, editor/demo, editor/guide-tab, editor/marker-tab, editor/plan, editor/selftest, editor/selftest-texts, editor/shell, editor/texts, editor/words-tab, guidance/editor |
+| `scopeSettings`, `scopeFill`, `scopeHold`, `scopeEmptyOpen` | the scope bar's Editor preferences (0 › Editor tools: "A pick in the phone's Settings" Moves the bar / Only previews, "Filling an empty field" For everyone / Only this option), the options it holds while the phone previews a Settings pick, its list of empty cells open | `ui.scopeSettings`, `ui.scopeFill`, `ui.scopeHold`, `ui.scopeEmptyOpen` | the POI Editor's EditorPrefs (the preferences); -- (the rest) | editor/kit (the bar), core/scope (scopeSet reads `scopeFill`) |
 | `settingsOpen` | gone: the Settings panel is the overlay "settings" | `ui.overlays` | -- (runtime) | screen/router (setOverlay) |
 | `contentsOpen` | gone: the Contents sheet is the overlay "contents" | `ui.overlays` | -- (runtime) | screen/router (setOverlay) |
 | `activeSec` | the section in view | `ui.activeSec` | -- (runtime) | card/contents, card/controls, card/sections, phone/sheet |
@@ -202,8 +206,13 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 A value that varies by the visitor's options is a **declared field**: its value in `D` is its **cell table**, one cell per
 combination of the options of the dimensions it varies by, keyed in the fixed order style, mode, lang, audience, length
 (`"style:premium|mode:light"`). It is read with `pv(path)` (the phone's options; an empty cell is "", never another option's) and
-written with `scopeSet(path, v)` (the current cell; "For everyone" also fills the EMPTY cells). The shipped defaults are expanded into
-their cells once every module has loaded (`scopeExpandAll`, `core/boot.js`): every combination holds the value the phone showed for it.
+written with `scopeSet(path, v)`: the cell of the scope bar's options (`editor/kit.js` scopeBarAt, passed as `at`); with 0 › Editor tools ›
+"Filling an empty field" on **For everyone** (the default, `ui.scopeFill`) the value also fills every EMPTY cell of the field, never one
+that has a value; on **Only this option** it writes that cell alone. A clear (an empty value: Delete on the control, or its text emptied)
+empties its own cell only and is never copied. An empty cell shows nothing to the visitor; the Editor marks its row ⚠ and the bar counts
+every empty cell (`scopeEmptyAll`: "⚠ n empty", a list linking each to its row). The shipped defaults are expanded into their cells once
+every module has loaded (`scopeExpandAll`, `core/boot.js`): every combination holds the value the phone showed for it. Undo names a step
+that wrote a cell by the row, the value and the cell's options ("Undo: Accent → Garden (Premium · Dark)", `core/undo.js` steps `{d, label}`).
 Unity: the ProfileValues service (a cell table per field) over the ScopeDimensions asset.
 
 | Field | Varies by | Cells | What moved into the cells |
@@ -218,7 +227,8 @@ Unity: the ProfileValues service (a cell table per field) over the ScopeDimensio
 - Playful's own knob picks (`D.theme`'s look option `picks`: Cobalt, Round, Solid) and the audiences' named picks (`roundness`,
   `density` of `D.app.audiences.<a>`; Expert's Sharp): one precedence chain in `profileResolve` (the style's pick > the audience's > the
   cell); in cells, Expert's Sharp would beat Playful's Round. P3.5b3.
-- The audiences' other named picks (`style`, `length` as each audience's default; `ornaments`, `mascotLife`, `guidancePreset`): P3.5b3.
+- The audiences' other named picks (`ornaments`, `mascotLife`, `guidancePreset`): P3.5b3. An audience holds no `style` nor `length` (call 36 c:
+  the dimensions are independent; each starts on its own visitor default, App › 1.1).
 - The audience words `D.words.ov`: P3.5b5 (words by Language · Audience). Every `{en, pt}` word: P3.5b4-b5.
 - What shows (call 34: tags on the content, never cells): a block's `hidden` per audience, a step's `len` and Keep / Skip, a section's
   Shown, `D.app.times.<k>.shortTour` / `deepDive`: P3.5b6.

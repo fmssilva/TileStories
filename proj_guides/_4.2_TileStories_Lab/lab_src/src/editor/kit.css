@@ -1,8 +1,9 @@
 /* The Editor kit's own looks (editor/kit.js): the scope bar, the scope slot and the look-over-Premium mark, a read-only
    value, a foldout's header actions. The Editor's skin is the Lab's (--u-*), never themed. */
-/* the scope bar (editor/kit.js scopeBar): the five tabs on the first line, the preview-only options and the Settings row set apart on
-   the second, the view-only line under them; on the Editor's own tokens (--u-*): the chosen option in the selection blue, the visitor's
-   default a dot under its name, a follow tag in the help colour */
+/* the scope bar (editor/kit.js scopeBar): the five tabs and "⚠ n empty" on the first line (its list of empty cells under it), the
+   preview-only options and the Editor's two preferences set apart on the second, the hold's line under them; on the Editor's own tokens
+   (--u-*): the chosen option in the selection blue, the visitor's default a dot under its name, a follow tag in the help colour, the
+   empty cells in the warning amber */
 .pbar{display:flex;flex-direction:column;gap:6px;padding:7px 10px 8px;background:var(--u-dark);border-bottom:1px solid var(--u-edge);font:600 11px/1.2 system-ui,"Segoe UI",sans-serif;color:var(--u-text)}
 .pbar .ptabs,.pbar .papart{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .pbar .papart{padding-top:6px;border-top:1px solid var(--u-line)}
@@ -16,13 +17,26 @@
 .pbar .seg.pseg button[data-def]::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--u-new)}
 .pbar .seg.pseg button:disabled{opacity:.35;cursor:not-allowed}
 .pbar .pauto{font-size:10px;color:var(--u-help);white-space:nowrap}
-.pbar .pauto.plock{color:var(--u-dim)}
 .pbar .pline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:5px 8px;border-radius:4px;border-left:3px solid var(--u-warn);background:var(--u-bg);color:var(--u-text);font-weight:500}
 .pbar .pline b{color:var(--u-warn)}
 .pbar .pbtn{appearance:none;font:600 11px/1.2 system-ui,"Segoe UI",sans-serif;color:var(--u-text);background:var(--u-btn);border:1px solid var(--u-edge);border-radius:4px;padding:3px 8px;cursor:pointer}
 .pbar .pbtn:hover{background:var(--u-btn-hi)}
-/* view only (editor/shell.js): every control of the Editor reads as not editable; navigation (foldouts, help, Find) stays as it is */
-#ed.ed--viewonly .row > div :is(button,input,select,textarea,.seg),#ed.ed--viewonly .tbl td :is(button,input,select,textarea){opacity:.55;cursor:not-allowed}
+/* "⚠ n empty" and its list: each empty cell one line, its field's name and its options, a link to the row */
+.pbar .pempty{appearance:none;font:700 11px/1.2 system-ui,"Segoe UI",sans-serif;color:var(--u-warn);background:none;border:1px solid rgba(232,176,74,.45);border-radius:10px;padding:2px 8px;cursor:pointer;white-space:nowrap}
+.pbar .pempty:hover,.pbar .pempty[aria-expanded=true]{background:rgba(232,176,74,.14)}
+.pbar .pempties{display:flex;flex-direction:column;gap:1px;padding:4px;border-radius:4px;border-left:3px solid var(--u-warn);background:var(--u-bg)}
+.pbar .pempties__h{padding:2px 6px 4px;color:var(--u-warn);font-weight:700}
+.pbar .pempties__h span{color:var(--u-dim);font-weight:500}
+.pbar .pempties__row{appearance:none;display:flex;justify-content:space-between;gap:12px;text-align:left;background:none;border:0;border-radius:3px;padding:4px 6px;color:var(--u-text);font:500 11px/1.25 system-ui,"Segoe UI",sans-serif;cursor:pointer}
+.pbar .pempties__row:hover{background:var(--u-btn)}
+.pbar .pempties__f{color:#9CC9F0;text-decoration:underline;text-underline-offset:2px}
+.pbar .pempties__o{color:var(--u-dim);white-space:nowrap}
+/* the ⚠ on a declared row whose cell for the bar's options is empty (passive: its tooltip names the options) */
+.row label .rwarn{display:inline-block;margin-left:5px;color:var(--u-warn);font-size:11px;line-height:1;vertical-align:0;cursor:help}
+/* a row opened from the list of empty cells: an amber edge for a moment */
+#ed .row.row--found{box-shadow:inset 3px 0 0 var(--u-warn);background:rgba(232,176,74,.08)}
+/* the Undo and Redo buttons name their step ("Undo: Accent → Garden (Premium · Dark)"): a long name ends in an ellipsis, whole in the tooltip */
+.edtool #undo,.edtool #redo{max-width:340px;overflow:hidden;text-overflow:ellipsis}
 /* the scope slot: where a row saves; the look-over-Premium mark: bold, a blue bar, ↺ */
 /* a row whose value runs to several lines keeps its label on the first line */
 .row.rtop{align-items:start}
@@ -55,5 +69,3 @@ details.fo.locked[data-node]>summary>*,details.fo.locked[data-node]>summary::bef
 /* the tabs the tree adds (editor/tree.js): Library and Experiences, in the tab colour family */
 .utab.lib{background:#3E4A6B}
 .utab.exp{background:#6B3E4E}   /* exp, not xp: the Explore screen's root is .xp (screen/screen.css) */
-/* App › 1.1's definitions (the visitor's defaults, the audiences, the visit lengths) stay editable in view only (editor/shell.js) */
-#ed.ed--viewonly [data-fo="ap:prof"] .row > div :is(button,input,select,textarea,.seg),#ed.ed--viewonly [data-fo="ap:prof"] .tbl td :is(button,input,select,textarea){opacity:1;cursor:pointer}

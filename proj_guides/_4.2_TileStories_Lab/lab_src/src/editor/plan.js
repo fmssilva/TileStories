@@ -141,6 +141,29 @@ function edPaths(){if(ED_PATHS)return ED_PATHS;var Pl={},walk=function(parts,pat
   Object.keys(ED_WAS).forEach(function(o){if(!Pl[o]&&Pl[ED_WAS[o]])Pl[o]=Pl[ED_WAS[o]]});return ED_PATHS=Pl}
 // The tab a foldout's node belongs to, and the foldouts to open on the way (null: the plan does not name it)
 function edPathOf(o){var p=edPaths()[o];if(!p)return null;var n=null;ED_NODES.forEach(function(x){if(edNodeFo(x)===p[0])n=x});return n?{tab:n.tab,path:p.slice()}:null}
+/* a row by the path of D its control writes (the scope bar's list of empty cells, the Undo step's name): the tab that draws it, its
+   label, the title of the foldout that holds it and the foldouts to open on the way. A tab is drawn whole (every foldout open, as Find
+   draws it), the current tab first, and every declared row it holds is remembered at once (a row's place is the tree's), so the list's
+   rows cost one draw per tab at most; a reference row is never the row */
+var ED_ROW_AT={};
+function edRowAt(c,tab){var r=c.closest(".row"),lb=r.querySelector("label"),fos=[],x=r.parentElement&&r.parentElement.closest("details[data-fo]"),sm=x&&x.querySelector(":scope > summary");
+  while(x){fos.unshift(x.dataset.fo);x=x.parentElement&&x.parentElement.closest("details[data-fo]")}
+  /* the foldout's title: its summary's first words (past an icon) */
+  var tw=sm&&document.createTreeWalker(sm,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.textContent.trim()?1:3}}),tn=tw&&tw.nextNode();
+  return{tab:tab,label:lb&&lb.firstChild?lb.firstChild.textContent.trim():"",title:tn?tn.textContent.trim():"",fos:fos}}
+function edFindRow(path){if(ED_ROW_AT.hasOwnProperty(path))return ED_ROW_AT[path];
+  var tabs=[ui.tab].concat(ED_TABS.map(function(t){return t.id}).filter(function(id){return id!==ui.tab})),lv=ui.level,op=ui.op,fq=ui.q;
+  ui.level=9;ui.op={};ui.q="";
+  try{tabs.some(function(tab){var d=document.createElement("div");d.innerHTML=edDrawAt(tab);
+    d.querySelectorAll('[data-set^="@D."],[data-sel^="@D."],[data-num^="@D."],[data-path^="D."]').forEach(function(c){var k=c.dataset.path||(c.dataset.set||c.dataset.sel||c.dataset.num).slice(1);
+      if(ED_ROW_AT[k]||!scopeDims(k)||c.closest(".row.ref")||!c.closest(".row"))return;ED_ROW_AT[k]=edRowAt(c,tab);ED_ROW_AT[k].path=k});
+    return!!ED_ROW_AT[path]})}
+  finally{ui.level=lv;ui.op=op;ui.q=fq}
+  return ED_ROW_AT[path]||(ED_ROW_AT[path]=null)}
+// Open a row found by edFindRow: its tab, the foldouts that hold it open, the row in view and marked for a moment (row--found)
+function edOpenRow(r){ui.tab=r.tab;ui.q="";r.fos.forEach(function(id){ui.op[id]=true});renderAll(true);
+  var c=ed.querySelector('[data-set="@'+r.path+'"],[data-sel="@'+r.path+'"],[data-num="@'+r.path+'"],[data-path="'+r.path+'"]'),row=c&&c.closest(".row");
+  if(row){row.scrollIntoView({block:"center"});row.classList.add("row--found")}return!!row}
 /* a reference row's way there: its node's tab, the node open, the foldout it names open */
 ed.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gonode]");if(!b)return;e.stopPropagation();var q=b.dataset.gonode.split("|"),n=edNode(q[0]);if(!n)return;
   ui.tab=n.tab;ui.q="";var pth=q[1]&&edPathOf(q[1]);(pth?pth.path:[edNodeFo(n)]).concat(n.parent?[edNodeFo(edNode(n.parent))]:[]).forEach(function(id){ui.op[id]=true});if(q[1])ui.op[q[1]]=true;renderEditor();

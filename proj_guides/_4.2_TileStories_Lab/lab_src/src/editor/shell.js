@@ -21,31 +21,40 @@ on("renderEditor.after",function(){if(LAB.fileNote&&!ed.querySelector("[data-fil
 /* ---------- Undo / Redo (core/undo.js): one step per Editor change ---------- */
 /* the Editor's one write point: every change of a row, a field, a table or a button passes through the Editor's own events. D as it
    was before the change is kept (a click or a select: that change; typing and sliders: the field's whole edit, closed by its change
-   or by leaving it) and, if the change left D different, it is one step. The self-test's walk (noDraw) takes none; the phone (P, ui) is
-   not the Editor. The top bar's Undo / Redo and Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z), outside a text field, step through them */
-var edUndoBase=null,edUndoTyping=false,edUndoId=0,edUndoView=false;
-function edUndoOpen(typing,t){if(edUndoBase!==null&&typing&&!edUndoTyping)edUndoClose();if(edUndoBase===null){edUndoBase=JSON.stringify(D);edUndoTyping=!!typing;edUndoView=edViewOnly(t)&&(ui.m&&ui.m.poi||"");edUndoId++}return edUndoId}
-/* closes the step open now; with an id, only that step (a click's close, run after its task, never closes the typing begun since).
-   Opened in view only: a change of D is put back instead (no step), and the Editor and the phone drawn again; opening another POI
-   (Places' list: it swaps the open POI's content in D) is navigation, never put back */
-function edUndoClose(id){if(edUndoBase===null||(id!=null&&id!==edUndoId))return;var b=edUndoBase;edUndoBase=null;edUndoTyping=false;
-  if(edUndoView!==false){if(b!==JSON.stringify(D)&&edUndoView===(ui.m&&ui.m.poi||"")){undoPut(D,JSON.parse(b));emit("configChanged","viewonly");renderAll(true)}return}undoSnap(b)}
-/* View only (merge P3.5b2a, call 33 i): while the scope bar is off a visitor default (editor/kit.js barOff: its line names why), no
-   Editor change reaches D. Typing is refused before it lands; a click or a pick that changed D anyway is put back at once (the D the
-   step kept), with no Undo step. Navigation (foldouts, help, Find, the outline, the tabs, a row's demo) changes only ui and works as
-   always; the top bar's Undo and Redo stay usable. The definitions the options come from stay editable (App › 1.1: the visitor's
-   defaults, each audience's and visit length's definition): they hold no cell, and their demo itself previews an audience or a visit
-   length. Unity: the POI Editor's GUI.enabled off for the rows while the bar is off its defaults */
-var ED_VIEW_FREE=/^@(D\.app\.(audiences|times)\.|D\.app\.default(Audience|Length)$|D\.app\.theme\.(style|mode)$|D\.wall\.langs\.opensIn$)/;
-// The Editor is view only now (t: the control an event reached; a definition's control stays editable)
-function edViewOnly(t){if(noDraw||!barOff().length)return false;var c=t&&t.closest&&t.closest("[data-set],[data-sel],[data-num]"),k=c?c.dataset.set||c.dataset.sel||c.dataset.num:"";return!ED_VIEW_FREE.test(k)}
-document.addEventListener("beforeinput",function(e){if(ed.contains(e.target)&&edViewOnly(e.target)&&!(e.target.closest&&e.target.closest("[data-q]")))e.preventDefault()},true);
+   or by leaving it) and, if the change left D different, it is one step, named by what it wrote (edUndoLabel). The self-test's walk
+   (noDraw) takes none; the phone (P, ui) is not the Editor. The top bar's Undo / Redo and Ctrl+Z / Ctrl+Y (Ctrl+Shift+Z), outside a
+   text field, step through them. Every option is editable (merge P3.5b2b, call 36 d): an edit lands in the cell of the scope bar's
+   options, whatever they are */
+var edUndoBase=null,edUndoTyping=false,edUndoId=0,edUndoAt=null;
+function edUndoOpen(typing,t){if(edUndoBase!==null&&typing&&!edUndoTyping)edUndoClose();if(edUndoBase===null){edUndoBase=JSON.stringify(D);edUndoTyping=!!typing;edUndoAt=t||null;edUndoId++}return edUndoId}
+/* closes the step open now; with an id, only that step (a click's close, run after its task, never closes the typing begun since) */
+function edUndoClose(id){if(edUndoBase===null||(id!=null&&id!==edUndoId))return;var b=edUndoBase,t=edUndoAt;edUndoBase=null;edUndoTyping=false;edUndoAt=null;
+  if(b===JSON.stringify(D))return;undoSnap(b,edUndoLabel(JSON.parse(b),t))}
+/* The step's name (call 36 e), when it wrote a declared field: "Accent → Garden (Premium · Dark)", the row's label, the value's words
+   (a cleared cell: "Empty") and the options of the cell written (the bar's, else the first cell that changed). An undeclared change has
+   no name (the button reads "Undo" as before). was: D before the step; t: the control the change came from */
+function edUndoLabel(was,t){var hit=null,at=scopeBarAt();
+  SCOPE_FIELDS.forEach(function(f){if(hit&&hit.bar)return;scopeExpandPaths(f[0]).forEach(function(p){if(hit&&hit.bar)return;var now=getPath(p),old=p.split(".").slice(1).reduce(function(o,k){return o==null?undefined:o[k]},was);
+    if(!now||typeof now!=="object")return;scopeCells(p).forEach(function(c){var o=old&&typeof old==="object"?old[c.key]:undefined;if(String(o==null?"":o)===String(c.value==null?"":c.value))return;
+      var bar=c.key===scopeKey(p,at);if(!hit||bar&&!hit.bar)hit={path:p,cell:c,bar:bar}})})});
+  if(!hit)return "";var v=hit.cell.value,words=scopeEmpty(v)?"Empty":String(v),r=t&&t.closest&&t.closest(".row"),lb=r&&r.querySelector("label"),name=lb&&lb.firstChild?lb.firstChild.textContent.trim():"";
+  var c=t&&t.closest&&t.closest("button[data-v],select");
+  if(!scopeEmpty(v)&&c){if(c.tagName==="SELECT"&&c.selectedOptions&&c.selectedOptions[0])words=c.selectedOptions[0].textContent.trim();else if(c.dataset.v===String(v))words=c.textContent.trim()}
+  if(!name){var f=edFindRow(hit.path);name=f?f.label:hit.path.split(".").pop()}
+  return name+" → "+words+" ("+scopeOptsName(hit.path,hit.cell.ctx)+")"}
 ["click","change"].forEach(function(t){document.addEventListener(t,function(e){if(noDraw||!ed.contains(e.target))return;var id=edUndoOpen(false,e.target);setTimeout(function(){edUndoClose(t==="click"?id:null)},0)},true)});
 /* typing is its own step: a click's step not closed yet (its close waits for the task's end) is closed before the first key changes D */
 document.addEventListener("input",function(e){if(!noDraw&&ed.contains(e.target))edUndoOpen(true,e.target)},true);
 document.addEventListener("focusout",function(e){if(ed.contains(e.target))setTimeout(edUndoClose,0)},true);
+/* Clearing a declared field (call 36 e: a cell is emptied on purpose by clearing the field): Delete or Backspace on its focused control (a
+   segment's button, a select) empties the cell of the bar's options, one step; a text field is cleared by emptying its text. A clear is
+   never copied (core/scope.js). Unity: the field's own clear (Delete on a selected field) */
+document.addEventListener("keydown",function(e){if(e.key!=="Delete"&&e.key!=="Backspace")return;var t=e.target;if(noDraw||!ed.contains(t)||!/^(BUTTON|SELECT)$/.test(t.tagName))return;
+  var k=t.dataset.set||t.dataset.sel||"";if(k[0]!=="@"||!scopeDims(k.slice(1)))return;e.preventDefault();var id=edUndoOpen(false,t);setOpt(k,"");edUndoClose(id)},true);
+// The Undo and Redo buttons: their state, and the step's name when it has one ("Undo: Accent → Garden (Premium · Dark)")
 function undoBar(){var c=undoCan(),u=document.getElementById("undo"),r=document.getElementById("redo");
-  if(u){u.disabled=!c.undo;u.title=c.undo?"Undo the last Editor change (Ctrl+Z) · "+c.undo+" to undo":"Nothing to undo"}if(r){r.disabled=!c.redo;r.title=c.redo?"Redo the change undone (Ctrl+Y) · "+c.redo+" to redo":"Nothing to redo"}}
+  if(u){u.disabled=!c.undo;u.textContent="\u21B6 Undo"+(c.undo&&c.undoLabel?": "+c.undoLabel:"");u.title=c.undo?(c.undoLabel?"Undo: "+c.undoLabel+" (Ctrl+Z)":"Undo the last Editor change (Ctrl+Z)")+" · "+c.undo+" to undo":"Nothing to undo"}
+  if(r){r.disabled=!c.redo;r.textContent="\u21B7 Redo"+(c.redo&&c.redoLabel?": "+c.redoLabel:"");r.title=c.redo?(c.redoLabel?"Redo: "+c.redoLabel+" (Ctrl+Y)":"Redo the change undone (Ctrl+Y)")+" · "+c.redo+" to redo":"Nothing to redo"}}
 on("undo.changed",undoBar);on("undo.applied",function(){renderAll(true)});
 document.getElementById("undo").addEventListener("click",function(){undo()});
 document.getElementById("redo").addEventListener("click",function(){redo()});

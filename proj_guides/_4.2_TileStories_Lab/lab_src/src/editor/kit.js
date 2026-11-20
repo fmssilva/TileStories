@@ -12,8 +12,9 @@
 /* ---------- rows ---------- */
 // The (?) help: its text opens under the row (shell.js's click)
 function help(t){return '<button class="help" type="button" data-help="'+esc(t)+'" aria-label="Help">?</button>'}
-// A row: label, control, help; ind = indented (a conditional row); mark = the scope slot after the label (lookMark)
-function row(label,ctrl,h,ind,mark){return '<div class="row'+(ind?" ind":"")+(mark?" scoped"+(mark.indexOf("sct own")>=0?" own":""):"")+'"><label>'+esc(label)+(mark||"")+'</label><div>'+ctrl+'</div>'+(h?help(h):"<span></span>")+'</div>'}
+// A row: label, control, help; ind = indented (a conditional row); mark = the scope slot after the label (lookMark); a declared
+// field's empty cell adds its ⚠ (rowWarn)
+function row(label,ctrl,h,ind,mark){return '<div class="row'+(ind?" ind":"")+(mark?" scoped"+(mark.indexOf("sct own")>=0?" own":""):"")+'"><label>'+esc(label)+(mark||"")+rowWarn(ctrl)+'</label><div>'+ctrl+'</div>'+(h?help(h):"<span></span>")+'</div>'}
 // A read-only row (W's ro): a value shown, never edited
 // A reference row (EDITOR_INDEX §1.1): a value whose home is another node, read only, and the way there ("Edit in … ›"); never a second control
 function refRow(label,value,goAttrs,goLabel,h){return '<div class="row ref"><label>'+esc(label)+'</label><div>'+(value!=null?'<span class="uses">'+esc(value)+'</span> ':"")+'<button class="ubtn sm" type="button" '+goAttrs+'>'+esc(goLabel)+' &#8250;</button></div>'+(h?help(h):"<span></span>")+'</div>'}
@@ -99,72 +100,100 @@ function note(html,kind){return '<div class="note'+(kind?" "+kind:"")+'">'+html+
 // value over Premium, bold + a blue bar + ↺ (its reset attribute deletes that value)
 function lookMark(where,own,resetAttrs){return own?'<span class="sct own" '+resetAttrs+' role="button" tabindex="0" title="'+esc(where)+' has its own value over Premium: ↺ resets it">'+esc(where)+' ↺</span>':'<span class="sct" title="Saved in '+esc(where)+' (the profile bar)">'+esc(where)+'</span>'}
 
-/* ---------- the path controls (a row's control on a path of D: "@D.x.y"): each reads with pv, the cell of the profile bar's options when
-   the path is declared (core/scope.js); the Editor writes it with scopeSet (editor/card-tab.js) ---------- */
+/* ---------- the path controls (a row's control on a path of D: "@D.x.y"): each reads the cell of the scope bar's options when the
+   path is declared (core/scope.js; pvBar), and the Editor writes it with scopeSet at the bar's options (editor/card-tab.js). A declared
+   field's empty cell shows nothing pressed, a select "Empty"; row() marks it ⚠ ---------- */
 function pval(v){return v==="true"?true:v==="false"?false:v}
-function pseg(path,vals,labels){return seg("@"+path,vals,labels,String(pv(path)))}
-function psel(path,opts){return sel("@"+path,opts,String(pv(path)))}
-function pslider(path,min,max,step){return slider("@"+path,min,max,step,pv(path))}
+// A path's value as the bar shows it: a declared field's cell for the bar's options, else the value as it is
+function pvBar(path){return scopeDims(path)?pv(path,scopeBarAt()):pv(path)}
+function pseg(path,vals,labels){return seg("@"+path,vals,labels,String(pvBar(path)))}
+function psel(path,opts){var v=pvBar(path);return sel("@"+path,v===""&&scopeDims(path)?[["","Empty"]].concat(opts):opts,String(v))}
+function pslider(path,min,max,step){return slider("@"+path,min,max,step,pvBar(path))}
 
-/* ---------- the scope bar (merge P3.5b2a, calls 32-35; EDITOR_INDEX 0 · Editor tools; THEME_MAP.md §3-4): one line above the tabs ----------
+/* ---------- the ⚠ on an empty cell (merge P3.5b2b, call 33 c): a passive mark after a declared row's label when its cell for the bar's
+   options is empty (the visitor sees nothing there); no button, its tooltip names the options. The bar's "⚠ n empty" lists them all.
+   Only a row whose control is on a declared path is checked (scopeDims is memoised), so the tab's draw stays within its budget.
+   Unity: a warning icon (EditorGUIUtility.IconContent "console.warnicon.sml") beside the label, its tooltip the options ---------- */
+var ROW_PATH=/data-(?:set|sel|num)="@(D\.[^"]+)"|data-path="(D\.[^"]+)"/;
+function rowWarn(ctrl){if(typeof ctrl!=="string")return "";var m=ROW_PATH.exec(ctrl);if(!m)return "";var p=m[1]||m[2];
+  if(!scopeDims(p)||scopeTable(p)===undefined)return "";var at=scopeBarAt();if(pv(p,at)!=="")return "";
+  return ' <span class="rwarn" data-warn="'+esc(p)+'" title="'+esc("Empty for "+scopeOptsName(p,at)+": the visitor sees nothing here. Pick a value to fill it.")+'">&#9888;</span>'}
+
+/* ---------- the scope bar (merge P3.5b2, calls 32-36; EDITOR_INDEX 0 · Editor tools; THEME_MAP.md §3-4): one line above the tabs ----------
    The five dimensions, fixed and in core/scope.js's order (Style · Mode · Language · Audience · Visit length), each tab listing only its
    options (no "All", no base: every option is equal, call 33 a), the visitor's default marked (App › 1.1 Profiles › The visitor's
    defaults). It shows and writes the ONE profile, P.profile (call 32 D1): a pick here previews on the phone at once, and a pick in the
    phone's Settings moves it (with "A pick in the phone's Settings" on Only previews, the bar holds its own options: ui.scopeHold). A
-   follow pick (Phone, the audience's own) shows the option it resolves to, tagged "· Phone" or "· Family's". Text size and Reduce motion
-   are preview only, set apart: not dimensions. Off a default the Editor is view only (call 33 i): the line under the bar names why,
-   with "Back to the defaults" (editor/shell.js blocks the edits). The options' words are the phone's own (the word table, in English,
-   the Editor's language; the visitor reads them in every language); the dimensions' names are the Editor's.
-   Unity: the POI Editor's scope bar (an Editor tool; its preference in EditorPrefs). */
+   follow pick (Phone) shows the option it resolves to, tagged "· Phone". Each dimension is independent (call 36 c). Every Editor edit
+   lands in the cell of the bar's options (call 35; scopeBarAt), whatever they are; "Filling an empty field" (call 33 b) says whether it
+   also fills the other options' empty cells. "⚠ n empty" (call 33 c) opens the list of every empty cell, each a link to its row on its
+   options. Text size and Reduce motion are preview only, set apart: not dimensions. The options' words are the phone's own (the word
+   table, in English, the Editor's language); the dimensions' names are the Editor's.
+   Unity: the POI Editor's scope bar (an Editor tool; its preferences in EditorPrefs). */
 var SCOPE_TAB_NAME={style:"Style",mode:"Mode",lang:"Language",audience:"Audience",length:"Visit length"};
 // A word of the phone's table in English (the Editor's language)
 function scopeWord(k){var w=D.words.tx[k];return w?w.en:k}
 // One option's name on the bar: the phone's own word for it (a language: its code)
 function scopeOptName(dim,v){if(dim==="lang")return String(v).toUpperCase();return scopeWord({style:"style_",mode:"mode_",audience:"aud_",length:"length_",text:"text_"}[dim]+v)}
+// The options of one cell of a field, by name ("Premium · Dark"): the field's dimensions only, in the fixed order
+function scopeOptsName(path,ctx){return(scopeDims(path)||[]).map(function(d){return scopeOptName(d,ctx[d])}).join(" · ")}
 // The profile the bar shows: P.profile, or the options it holds while the phone previews a Settings pick
 function scopeBarProfile(){return ui.scopeHold||P.profile}
-// Why the Editor is view only now: the dimensions off their default (their keys), ["settings"] while the bar holds; [] = editing
-function barOff(){return ui.scopeHold?["settings"]:profileOffDefaults()}
-// A dimension's follow tag: "Phone" (mode, language) or the audience's own ("Family's"), else ""
-function scopeFollow(dim,p){if(dim==="mode"&&p.mode==="phone"||dim==="lang"&&p.lang==="phone")return scopeWord("mode_phone");
-  /* the audience's own: tagged only when the audience has one (Explorer's style is the default style itself) */
-  var a=profileDims(p).audience,A=D.app.audiences[a]||{};if(dim==="style"&&p.style==="auto"&&A.style||dim==="length"&&!p.length&&A.length)return scopeWord("aud_"+a)+"'s";return ""}
-// The bar's HTML: the five tabs, the preview-only options and the Settings row apart, the view-only line
-function scopeBar(){var p=scopeBarProfile(),now=profileDims(p),def=profileDims(profileDefaults()),r=profileOptions(p,D.app,wallThemeAt(null),profileEnv()),
+// The bar's options (the five dimensions resolved): every Editor edit lands in their cell, and every row shows it
+function scopeBarAt(){return profileDims(scopeBarProfile())}
+// A dimension's follow tag: "Phone" (mode, language), else ""
+function scopeFollow(dim,p){return dim==="mode"&&p.mode==="phone"||dim==="lang"&&p.lang==="phone"?scopeWord("mode_phone"):""}
+// The list of empty cells (opened from "⚠ n empty"): each cell's field by its row's name (edFindRow: the tab, the foldouts, the label)
+function scopeEmptyList(cells){ui.scopeEmptyRows=cells.map(function(c){var r=edFindRow(c.path);return{path:c.path,ctx:c.ctx,row:r,
+    name:r?(r.title?r.title+" › ":"")+r.label:c.path,opts:scopeOptsName(c.path,c.ctx)}});
+  return '<div class="pempties" role="list" aria-label="Empty cells"><div class="pempties__h">Empty cells <span>· the visitor sees nothing there; open one to fill it, or leave it empty on purpose</span></div>'+
+    ui.scopeEmptyRows.map(function(e,i){return'<button type="button" role="listitem" class="pempties__row" data-pfgo="'+i+'"><span class="pempties__f">'+esc(e.name)+'</span><span class="pempties__o">'+esc(e.opts)+'</span></button>'}).join("")+'</div>'}
+// The bar's HTML: the five tabs and the empty count, the preview-only options and the Editor's two preferences apart, the hold's line
+// and the list of empty cells
+function scopeBar(){var p=scopeBarProfile(),now=profileDims(p),def=profileDims(profileDefaults()),
     opts={style:themeOptions("style").map(function(o){return o.option}),mode:D.theme.modes.map(function(m){return m.key}),
       lang:(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}).map(function(l){return l.code}),audience:PROFILE_AUDIENCES,length:PROFILE_LENGTHS};
-  var tab=function(k){var lock=k==="length"&&r.lengthLocked,f=scopeFollow(k,p);
+  var tab=function(k){var f=scopeFollow(k,p);
     return '<div class="pgrp" data-pgrp="'+k+'"><span class="pl">'+SCOPE_TAB_NAME[k]+'</span>'+
-      segOf(opts[k].map(function(v){return{attrs:'data-pf="'+k+'|'+v+'"'+(def[k]===v?' data-def="1" title="The visitor\'s default (App › 1.1 Profiles)"':""),label:esc(scopeOptName(k,v)),on:now[k]===v,off:lock&&now[k]!==v}}),"pseg")+
-      (lock?'<span class="pauto plock">'+esc(scopeWord("aud_expert"))+': '+esc(scopeOptName("length","deep"))+'</span>':f?'<span class="pauto" data-follow="'+k+'">· '+esc(f)+'</span>':"")+'</div>'};
+      segOf(opts[k].map(function(v){return{attrs:'data-pf="'+k+'|'+v+'"'+(def[k]===v?' data-def="1" title="The visitor\'s default (App › 1.1 Profiles)"':""),label:esc(scopeOptName(k,v)),on:now[k]===v}}),"pseg")+
+      (f?'<span class="pauto" data-follow="'+k+'">· '+esc(f)+'</span>':"")+'</div>'};
   var prev=function(k,label,vals,words){return '<div class="pgrp" data-pgrp="'+k+'"><span class="pl">'+label+'</span>'+
       segOf(vals.map(function(v,i){return{attrs:'data-pf="'+k+'|'+v+'"',label:esc(words[i]),on:p[k]===v}}),"pseg")+'</div>'};
-  var off=barOff(),dimsNow=profileDims(P.profile),line=!off.length?"":'<div class="pline" role="status" data-viewonly="'+off.join(" ")+'"><b>View only:</b> '+
-      (off[0]==="settings"?"the phone previews a pick in its Settings; the bar keeps its options":
-        off.map(function(d){return SCOPE_TAB_NAME[d]+" is on "+esc(scopeOptName(d,dimsNow[d]))}).join(", "))+
-      (ui.scopeHold?' <button type="button" class="pbtn" data-pfhold="back">Back to the bar</button>':"")+
-      ' <button type="button" class="pbtn" data-pfback="1">Back to the defaults</button></div>';
-  return '<div class="ptabs">'+SCOPE_DIMS.map(tab).join("")+'</div>'+
+  var pref=function(k,label,tip,attr,vals,cur){return '<div class="pgrp pgrp--pick" data-pgrp="'+k+'" title="'+esc(tip)+'"><span class="pl">'+label+'</span>'+
+      segOf(vals.map(function(o){return{attrs:attr+'="'+o[0]+'"',label:o[1],on:cur===o[0]}}),"pseg")+'</div>'};
+  var empty=scopeEmptyAll(),open=!!ui.scopeEmptyOpen&&empty.length>0,
+    count=empty.length?'<button type="button" class="pempty" data-pfempty="1" aria-expanded="'+open+'" title="Cells that hold nothing: the visitor sees nothing there. Open the list">&#9888; '+empty.length+' empty</button>':"",
+    line=ui.scopeHold?'<div class="pline" role="status" data-hold="1"><b>The phone previews a pick in its Settings:</b> the bar keeps its options, and edits land in them <button type="button" class="pbtn" data-pfhold="back">Back to the bar</button></div>':"";
+  return '<div class="ptabs">'+SCOPE_DIMS.map(tab).join("")+count+'</div>'+(open?scopeEmptyList(empty):"")+
     '<div class="papart"><span class="pl pl--apart" title="Not dimensions: no value is ever written per text size or motion; they only change what the phone shows">Preview only</span>'+
       prev("text","Text size",PROFILE_TEXTS,PROFILE_TEXTS.map(function(t){return scopeWord("text_"+t)}))+
       prev("motion","Reduce motion",PROFILE_MOTIONS,[scopeWord("mode_phone"),scopeWord("reduce_on")])+
-      '<div class="pgrp pgrp--pick" data-pgrp="settings" title="Moves the bar (the default): the bar and the phone\'s Settings are one profile. Only previews: the phone shows the pick, the bar keeps its options and the Editor is view only until Back to the bar."><span class="pl">A pick in the phone\'s Settings</span>'+
-      segOf([["move","Moves the bar"],["preview","Only previews"]].map(function(o){return{attrs:'data-pfset="'+o[0]+'"',label:o[1],on:ui.scopeSettings===o[0]}}),"pseg")+'</div></div>'+line}
-/* 0 · Editor tools › "A pick in the phone's Settings": Moves the bar (default) | Only previews (an Editor preference, never in D) */
-ui.scopeSettings="move";ui.scopeHold=null;
-// Draw the bar above the tabs; the Editor's view-only class follows it
+      pref("settings","A pick in the phone's Settings","Moves the bar (the default): the bar and the phone's Settings are one profile. Only previews: the phone shows the pick, the bar keeps its options (edits land in them) until Back to the bar.",
+        "data-pfset",[["move","Moves the bar"],["preview","Only previews"]],ui.scopeSettings)+
+      pref("fill","Filling an empty field","For everyone (the default): a value written for one option also goes into every other option's cell that is empty; a cell that has a value is never touched. Only this option: the value goes into the bar's cell alone. A cleared field (Delete on its control, or its text emptied) empties only its cell: a clear is never copied.",
+        "data-pffill",[["everyone","For everyone"],["one","Only this option"]],ui.scopeFill)+'</div>'+line}
+/* 0 · Editor tools › "A pick in the phone's Settings": Moves the bar (default) | Only previews; "Filling an empty field": For everyone
+   (default) | Only this option (core/scope.js's scopeSet reads it). Editor preferences, never in D */
+ui.scopeSettings="move";ui.scopeHold=null;ui.scopeFill="everyone";ui.scopeEmptyOpen=false;
+// Draw the bar above the tabs
 function renderScopeBar(){var b=document.getElementById("pbar");if(!b){var t=document.querySelector(".utabs");if(!t)return;b=document.createElement("div");b.id="pbar";b.className="pbar";
-    b.setAttribute("aria-label","The scope bar: the options the Editor shows and the phone previews");t.before(b)}
-  b.innerHTML=scopeBar();ed.classList.toggle("ed--viewonly",barOff().length>0)}
+    b.setAttribute("aria-label","The scope bar: the options the Editor edits and the phone previews");t.before(b)}
+  b.innerHTML=scopeBar()}
 on("renderEditor.after",renderScopeBar);on("profileChanged",renderScopeBar);
 /* Only previews: the bar holds the profile as it was before the first Settings pick changes it */
 on("profileChanging",function(k,v,src){if(src==="settings"&&ui.scopeSettings==="preview"&&!ui.scopeHold)ui.scopeHold=JSON.parse(JSON.stringify(P.profile))});
 // Leave the hold: the profile's five dimensions back on the bar's options
 function scopeHoldBack(){if(!ui.scopeHold)return;var h=ui.scopeHold;ui.scopeHold=null;SCOPE_DIMS.forEach(function(k){P.profile[k]=h[k]});emit("profileChanged","bar")}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pbar [data-pf],#pbar [data-pfback],#pbar [data-pfhold],#pbar [data-pfset]");if(!t||t.disabled)return;
+// Open one empty cell: the bar on its options (the hold left), its row opened in its tab and marked
+function scopeEmptyGo(e){ui.scopeHold=null;ui.scopeEmptyOpen=false;Object.keys(e.ctx).forEach(function(d){P.profile[d]=e.ctx[d]});emit("profileChanged","bar");
+  if(e.row)edOpenRow(e.row);else renderAll(true)}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pbar [data-pf],#pbar [data-pfhold],#pbar [data-pfset],#pbar [data-pffill],#pbar [data-pfempty],#pbar [data-pfgo]");if(!t||t.disabled)return;
   if(t.dataset.pfset){ui.scopeSettings=t.dataset.pfset;if(ui.scopeSettings==="move")scopeHoldBack();renderScopeBar();return}
+  if(t.dataset.pffill){ui.scopeFill=t.dataset.pffill;renderScopeBar();return}
+  if(t.dataset.pfempty){ui.scopeEmptyOpen=!ui.scopeEmptyOpen;renderScopeBar();return}
+  if(t.dataset.pfgo){var it=(ui.scopeEmptyRows||[])[+t.dataset.pfgo];if(it)scopeEmptyGo(it);return}
   if(t.dataset.pfhold){scopeHoldBack();renderAll(true);return}
-  if(t.dataset.pfback){ui.scopeHold=null;profileToDefaults();renderAll(true);return}
   var q=t.dataset.pf.split("|");scopeHoldBack();setProfile(q[0],q[1],"bar");
-  /* light / dark only repaints (every marked root swaps its class); the rest redraws the Editor and the phone */
-  if(q[0]==="mode")modeInPlace();else renderAll(true)});
+  /* light / dark only repaints the phone at once (every marked root swaps its class); the Editor then shows the new mode's cells,
+     drawn after the click's task so the phone's swap stays instant. The rest redraws the Editor and the phone */
+  if(q[0]==="mode"){modeInPlace();setTimeout(renderEditor,0)}else renderAll(true)});

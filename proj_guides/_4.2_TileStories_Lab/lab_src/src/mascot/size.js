@@ -11,7 +11,7 @@ function azCharOpts(){return[["light","Tile of light"],["tile","Tile (2.5D)"]].c
 // One audience's character, as 1.1's column names it ("light", "tile", "glb:<model id>")
 function azCharOf(a){var at=Object.assign(scopeNow(),{audience:a}),s=pv("D.guide.azuStyle",at);return s==="glb"?"glb:"+pv("D.guide.azuModel",at):s}
 // Set one audience's character (its cell; the model only for a 3D one)
-function azCharSet(a,c){var at={audience:a};if(c.indexOf("glb:")===0){scopeSet("D.guide.azuStyle","glb",{at:at});scopeSet("D.guide.azuModel",c.slice(4),{at:at})}else scopeSet("D.guide.azuStyle",c,{at:at})}
+function azCharSet(a,c){var at=Object.assign(scopeBarAt(),{audience:a});if(c.indexOf("glb:")===0){scopeSet("D.guide.azuStyle","glb",{at:at});scopeSet("D.guide.azuModel",c.slice(4),{at:at})}else scopeSet("D.guide.azuStyle",c,{at:at})}
 ed.addEventListener("change",function(e){var t=e.target,m=/^azChar\.(\w+)$/.exec(t.dataset.sel||"");if(!m)return;e.stopImmediatePropagation();azCharSet(m[1],t.value);renderAll(true)},true);
 /* the self-test's walk reads the column's value as it shows it */
 on("curOf.answer",function(key){var m=/^azChar\.(\w+)$/.exec(key);if(m)return azCharOf(m[1])});
@@ -27,4 +27,4 @@ on("appAudienceRows",function(rows){return rows.concat([["Character",function(a)
 /* the row's demo: the guide's Azu at that size */
 rowDemos({"D.guide.azuSize":{tour:"g1",ring:".mascot"}});
 /* the Character column's demo: the phone as that audience, the mascot in view (as 1.1's other audience rows) */
-rowDemos(function(key){var m=/^azChar\.(\w+)$/.exec(key);if(m)return{stop:"half",wait:0,act:function(){P.profile.audience=m[1];P.profile.length="";emit("profileChanged","audience")},ring:".hero|.gsec"}});
+rowDemos(function(key){var m=/^azChar\.(\w+)$/.exec(key);if(m)return{stop:"half",wait:0,act:function(){P.profile.audience=m[1];emit("profileChanged","audience")},ring:".hero|.gsec"}});

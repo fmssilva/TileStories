@@ -419,11 +419,11 @@ D.theme={key:"default",defaultMode:"light",
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]}],
  type:{"displayFont": "fraunces_semibold", "displayWeight": 600, "bodyFont": "atkinson_next_regular", "bodyMediumFont": "atkinson_next_medium", "bodyBoldFont": "atkinson_next_bold"}};
 /* the theme's picks (EDITOR_INDEX D23): the app's default (D.app.theme, App › 1.2 Design system: what every wall shows and a new wall
-   starts with; the Default Mode light: sunlight first, rule D1; follow = the phone's appearance) and the wall's declared override
+   starts with; the Default Mode Phone, "follow": the phone's own light or dark appearance, call 36 a) and the wall's declared override
    (D.wall.theme, Places › 3.1 The wall › Theme: empty until the wall sets one), resolved slot by slot (P3.5b adds the profile slots).
    Unity: the app's config and WallConfigData (guess) */
 var THEME_PICKS=["mode","style","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
-D.app.theme={mode:"light",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"};
+D.app.theme={mode:"follow",style:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"};
 D.wall.theme={};
 // The picks a wall shows for some options ({style, mode}): the app's default with the wall's own over it, one slot at a time; a knob
 // is a declared field (core/scope.js: design, Style · Mode), read as the cell of those options. opts null: only the wall's own
