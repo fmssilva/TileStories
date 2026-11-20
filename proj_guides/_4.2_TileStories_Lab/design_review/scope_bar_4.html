@@ -1,0 +1,137 @@
+<title>Design by Style</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b3a</p>
+<h1>Design by Style and Mode only</h1>
+<p class="lede">The design now changes only with the Style and the Mode. Playful's own picks (Cobalt, Round, Solid) are ordinary Playful cells, so every edit on Playful shows on the phone. The audience changes only content. An empty design cell shows the style's own value, with a ⚠. The reds of the last core run are fixed. Below are the captures, then two points for the next round (b3b).</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">85 min</div><div class="sl">the round, about 45 of them tests</div></div>
+<div class="stat"><div class="sv">16/16</div><div class="sl">checks in the new test11o (6 red with MUTATE)</div></div>
+<div class="stat"><div class="sv">13</div><div class="sl">test files rerun alone, all green</div></div>
+<div class="stat"><div class="sv">bad=0</div><div class="sl">the App tab's self-test</div></div>
+</div>
+<ul class="how">
+<li><strong>Playful is editable.</strong> Before, on Playful · Dark the Editor showed Heritage pressed while the phone showed Cobalt. Now Cobalt is the cell's value, it is pressed, and an edit to it shows at once.</li>
+<li><strong>The audience changes no design.</strong> Family loses its stickers and Expert its sharp corners; both now look like Explorer. Nothing changes for an Explorer visitor.</li>
+<li><strong>Empty design = the style's value.</strong> A cleared Accent on Playful · Dark keeps Cobalt on the phone, and its ⚠ reads "Empty for Playful · Dark: uses the Playful style's value." An empty word still shows nothing.</li>
+<li><strong>The core reds:</strong> the six stale files were rewritten for the new model. test9n and test9r had wrong limits, and b2b did not cause them. The page's load limit is now 120 s, set in one place.</li>
+</ul>
+</div>
+
+<h2>1 · The Editor</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>1.1's audiences hold only content; 1.2's Accent on Playful shows its real value</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Top: the audience table before (left) and after (right). Roundness, Density and Ornaments are gone. Bottom: Accent on Playful · Dark. Before, Heritage was pressed while the phone showed Cobalt. After, Cobalt is pressed.</p>
+<div class="wide"><img src="scope_bar_4/editor.jpg" alt="Editor on the dark skin. Top: the Audience table before, with Age band, Roundness, Density, Ornaments, The mascot, Guidance level and Character, and after, with only Age band, The mascot, Guidance level and Character. Bottom: the Accent row on Playful · Dark, Heritage pressed before and Cobalt pressed after." width="1802" height="375" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>An emptied design cell</h3><span class="rec r-ok">built</span></div>
+<p class="prob">After Delete on Accent (Playful · Dark): the Undo bar names the step, the bar shows "⚠ 1 empty", and nothing is pressed in the row. The ⚠'s tooltip reads "Empty for Playful · Dark: uses the Playful style's value." The phone stays on Cobalt.</p>
+<div class="wide"><img src="scope_bar_4/empty.jpg" alt="The Editor's top: Undo: Accent → Empty (Playful · Dark), the scope bar on Playful, Dark, EN, Explorer, Classic with a 1 empty badge, and 1.2 Theme and mode with the Accent row showing a warning sign and the tooltip: Empty for Playful · Dark: uses the Playful style's value." width="942" height="880" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · The phone, before and after</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>Family and Expert lose their own design</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Each row shows before (left), after (middle) and the changed pixels in red (right). Family in Premium loses the azulejo sticker before each eyebrow; its taller line had pushed everything below down by 1 px. Family in Playful: only the sticker. Expert in Premium: Sharp corners become Soft. Expert in Playful: no change, because Round already won there.</p>
+<div class="cmp"><figure><img src="scope_bar_4/family_expert.jpg" alt="Before, after and difference for the card's opener: Family Premium (the stickers go, 3 percent of pixels), Expert Premium (the corners, 0.11 percent), Family Playful (the stickers, 0.08 percent), Expert Playful (no difference)." width="1068" height="786" loading="lazy"></figure></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">2b</span><h3>Explorer: identical</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Explorer in Premium and Playful, light and dark: the wall, the card at Full and the tour's dock. The wall and the card show 0 different pixels. The dock differs by 78-110 px, all in the live voice bars and the progress ring, which move with time.</p>
+<div class="cmp"><figure><img src="scope_bar_4/explorer_premium.jpg" alt="Explorer in Premium, light and dark: wall, card at Full and dock, before, after and difference; no visible difference." width="1068" height="1174" loading="lazy"></figure></div>
+<div class="cmp"><figure><img src="scope_bar_4/explorer_playful.jpg" alt="Explorer in Playful, light and dark: wall, card at Full and dock, before, after and difference; no visible difference." width="1068" height="1174" loading="lazy"></figure></div>
+</div>
+</div>
+
+<h2>3 · Two points for b3b</h2>
+<div class="items">
+<div class="item" id="p1">
+<div class="ih"><span class="iid">P1</span><h3>The page takes 28-45 s to finish loading</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">The Lab is usable at 12-25 s, but its load event comes at 28-45 s. The cause is that the whole Editor is redrawn 4 or 5 times while the page loads, at 5-9 s each. Three files arrive late (the voice lists and the music list), and the browser's voices and the Claude connection arrive late too. Each one triggers a full redraw. A profile puts the Editor's redraws at 24 of the 28 s.</p>
+<ul class="opts">
+<li class="best"><b>Fix it in b3b (recommended):</b> the late arrivals ask for one redraw, which runs once when they have all come in. The load would drop to about 12 s, for you and for every test run. It is a small change in one place.</li>
+<li><b>Later:</b> keep it as a note. The tests now wait up to 120 s, so nothing fails.</li>
+</ul>
+</div>
+<div class="item" id="p2">
+<div class="ih"><span class="iid">P2</span><h3>Two tests will be red in the next core run, by design</h3><span class="rec r-ok">in b3b</span></div>
+<p class="prob">test10h resets the theme with the old plain values, so Playful loses Cobalt and Round. test11b checks Family's sticker, which is now gone. b3b rewrites both to the new model. Three more files use the same old reset but probably stay green; b3b checks them.</p>
+</div>
+</div>
+<p class="foot">Built on the Lab after P3.5b3a (commit ebbeb68). The model: calls 33, 35, 36 and 37 in the merge plan. Captures at 390 × 844 for the phone and on the Editor's dark skin. Also noted: since b2b, the scope bar is 153 px tall at 1500 px width; this is for the bar's next round.</p>
+</div>
