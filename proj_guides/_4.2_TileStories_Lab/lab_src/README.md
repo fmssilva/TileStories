@@ -203,6 +203,10 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     - `test11c` (about 150 s): the reach test's card half, the looks (`tests/reachcard.js`, COMPONENT_MAP §4): every card part on its
       resolved tokens in Premium and Playful x light and dark, the fixed values fixed, no literal in their rules, §4's table and the test one
       list: every card part stands on the theme through it.
+    - `test11k` (1 s, Node): the scope core (`core/scope.js`, call 33): an exact cell or empty, never another option's; the fill copies
+      into empty cells only; the cell key's fixed order: every value that varies by the visitor's options is read and written through it.
+    - `test11l` (about 65 s): expand-all (`core/scope.js` with every reader moved): the phone signs the same for all of today's option
+      combinations as on P3.5b1's base, and one written cell changes only its combinations: every phone screen reads its cells through it.
     <!-- /core set -->
   - **Full tests, every 12-15 rounds and before a hand-off to Unity:** `tests/runtest8.ps1`, then `node run_tests.js` (every file,
     about 2 h at round 17's timings), then every mutation the tests name (`MUTATE=1`); the results replace `tests_baseline.json`
