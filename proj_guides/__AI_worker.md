@@ -19,149 +19,140 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b3b (the audiences become Expert · Fun with their cells migrated; one Editor redraw while the page loads), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b4 (word boxes: a word is one box, in the bar's language; no data change), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited. Every edit lands only in those options' cells, and the phone shows it at once.
-- b1, b2a, b2b and b3a are done: the core, the bar, editing on any option, the ⚠, Undo with options, and design by Style and Mode only.
+- b1, b2a, b2b, b3a and b3b are done:
+  - the core, the bar, editing on any option;
+  - the ⚠, and Undo with options;
+  - design by Style and Mode only;
+  - the audiences Expert · Fun.
 
-**This round, b3b, turns the three audiences into two: Expert and Fun** (calls 33 d-e and 38). It also makes the page load with **one Editor redraw** instead of four or five (the developer's answer to the b3a review, P1).
+**This round, b4, makes Language a peer of the other dimensions in the Editor's word rows.**
+- **Today:** every word is drawn as two rows ("· EN" and "· PT"), whatever the bar's Language says.
+- **After b4:** a word is **one box, in the bar's language**. Switching the bar's Language between EN and PT switches every word box. This is the survey's hand test 5, written for the model of call 33: no "All", only options.
+- **No data change:** the words stay `{en, pt}` in `D`. Only the Editor's drawing and its writes change.
 
-**The model: calls 33, 37 and 38 in `_4.2_Lab_Merge_Plan.md` §5. Read them in full, plus the "P3.5b3a done" text under item 33.**
+**The model: calls 33 (the dimensions, no All), 35 (an edit reaches the bar's cell only) and 37 (b: an empty word shows nothing, with the ⚠) in `_4.2_Lab_Merge_Plan.md` §5.** Then the survey `lab_src/tools/p35b_map.md`:
+- §6.1 "b4", the file list and the risk;
+- §5, hand test 5;
+- §7, point 5: the "· EN / · PT" pairs are a pattern the bar replaces.
 
-**The two audiences**
-- **Ids and names:**
-  - EN: Expert · Fun. PT: Especialista · Diversão. "Divertido" stays Playful's name in Settings.
-  - Code ids: `expert` and `fun`.
-  - Descriptions:
-    - Fun keeps Family's: "Short stories, games and a playful guide" / "Histórias curtas, jogos e um guia brincalhão".
-    - Expert keeps today's: "Dates, sources and the details" / "Datas, fontes e os pormenores".
-  - Age band: Fun 7-11, Expert 12+.
-- **The visitor's default audience is Expert.** Onboarding's Skip means the default, so it opens on Expert.
-- **Fun is today's Family, entirely:** its words, mascot (Lively), guidance preset, character and what it hides. A Fun visitor sees exactly what a Family visitor sees at HEAD.
-- **Expert takes:**
-  - today's Expert words where they are written, and Explorer's words everywhere else;
-  - Explorer's values for everything that is not a word: the mascot (The guide's), the guidance preset (First visit), the character, and nothing hidden.
-  - Expert's own picks such as Calm, its preset and the hidden quiz (`hidden:{"b:b_quiz":1}`) do not carry over (call 33 d). Name each one you drop in the report.
-  - Expert's AI drafting brief (`AUDBRIEF.expert`) stays: it describes how Expert's words are written.
-- **Where the words live:**
-  - Today Explorer is the base text, and Family and Expert hold overrides (`ovMap` / `setOv`).
-  - After the round, Expert is the default and the base. Fun holds its own words.
-  - **Acceptance test:** for every field, the text a Fun visitor reads equals Family's text at HEAD, and the text an Expert visitor reads equals Expert's text at HEAD. Check this field by field in both languages, not on samples.
-  - Where Fun has no words of its own, it reads what Family read at HEAD: Explorer's text, not Expert's. Write those into Fun's cells, so Fun keeps them when Expert's base changes.
-  - Words by audience as cells is b5: keep today's override mechanism, with the two audiences.
-- **Cells keyed by audience** (the mascot's style and model, and any other field declared with Audience): reuse `scopeRekey` in `scopeExpandAll`.
-  - `audience:expert` takes Explorer's value, and `audience:fun` takes Family's.
-  - An older config with the three audiences re-keys on load by the same rule.
-  - One rule, in one place. No alias for `family` or `explorer`.
-- **Outside the audiences:**
-  - The guidance presets keep their own names (Family, First visit, Expert: guidance options, b7).
-  - The guidance service's scripted visitors:
-    - "Expert", the returning visitor, is a visitor and not the audience, so it stays;
-    - "Family on a Solemn wall" becomes "Fun on a Solemn wall", with `aud:"fun"`.
-  - The treasure hunt ("Family only") becomes Fun only.
-- **On screen:**
-  - the bar's Audience tab: Expert · Fun;
-  - 1.1's audience table: two columns, Expert (default) and Fun;
-  - the visitor's defaults: Audience = Expert;
-  - Settings' "Who's exploring?";
-  - onboarding;
-  - the words grid ("What each audience reads", `audiences.js`);
-  - the help texts that name Family or Explorer;
-  - CardStrings' audience words (mark them PROPOSED to Unity if they change).
-
-**One Editor redraw while the page loads**
-- **The cause** (b3a measured it): five things arrive late and each calls `renderEditor()`. A redraw takes 5-9 s, and the load event lands at 28-45 s. A CPU profile puts `renderEditor` at 24 of the 28 s.
-  - the scripts `voicebench/out/voicesets.js`, `out-private/voicesets.js` and `music/tracks.js`, each in its `onload`;
-  - `speechSynthesis` `voiceschanged` (`services/voice.js:82`);
-  - the `window.claude` promise (`agent/agent.js:21`).
-- **The fix:** these late arrivals ask for one redraw that runs once, after the last of them, through one shared helper.
-  - b2b's deferred redraw after a Mode change (a `setTimeout`) uses the same helper.
-  - Find any other "redraw later" in `src/` and make it use the helper too, or say why not.
-- **Measure** with `scratchpad\loadtime.js` (load and LAB in ms), on HEAD's copy and on yours, 3 runs each, on mains power.
-  - Expected: load at about 12 s.
-  - Also count the `renderEditor` calls from navigation to load.
-- The Editor must show what it showed before. A test or tool that waited for one of those redraws must still pass.
+**What a word box is**
+- **The box:**
+  - One box per word.
+  - It shows and edits the text of the bar's language: EN on EN, PT on PT.
+  - The edit writes only that language's text (call 35).
+  - The row's label carries no "· EN" or "· PT".
+  - Typing commits on `change`, as b2b made it for text fields.
+- **The other language under it:**
+  - Under the box, a muted, read-only line shows the same word in the other language, so the author translates against it.
+  - It is an Editor option with a default: 0 › Editor tools, a row **"The other language under a word"**, with the values **Shown** (the default) and Hidden. Use the kit's `pseg` and an `ui` value, like "Filling an empty field".
+  - When the other language is empty, the line says so in words.
+- **An empty box** (the bar's language has no text):
+  - The phone shows nothing (call 37 b).
+  - The row shows b2b's passive ⚠, and the bar's "⚠ n empty" counts it.
+  - This replaces any "PT missing" mark. If a "PT N missing" count exists elsewhere (`editor/words-tab.js`), make it read the same empties, or say why it stays.
+- **Clearing** works as b2b made it: Delete on the box, or the text emptied. It empties that language only.
+- **One widget for every word:** `kWords` in `editor/kit.js`, used by every place that draws a word today. Per the survey these are:
+  - `editor/texts.js` (`txInputs`);
+  - `editor/components.js` (`fieldsFor`);
+  - `guide/tour.js` (Says);
+  - `editor/marker-tab.js` (an Open Row's words, the Header title);
+  - `editor/card-tab.js` (the section names);
+  - `audiences/lenses.js` (the topic names);
+  - `guidance/editor.js` (the game words' EN / PT rows);
+  - `editor/words-tab.js`.
+  - Find any other "· EN / · PT" pair or two-language row in `src/` and move it too, or list it with why it stays (for example, a table that compares the two languages on purpose).
+- **Not in this round:** words by audience (b5) and by visit length. Fun's own words keep today's 3.3.9 grid, untouched.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`, the rules of `core/scope.js` and `core/profile.js`;
-  - `lab_src/EDITOR_INDEX.md` v2.3.11, sections 1.1 and 8 (Languages & Terms, the audiences' words). Update it to **v2.3.12**, with its top note.
+  - `PROTOTYPE_STRUCTURE.md`, the kit's rules (`editor/kit.js`);
+  - `lab_src/EDITOR_INDEX.md` v2.3.12: the nodes that hold words, and 0 › Editor tools. Update it to **v2.3.13**, with its top note.
 - **Then read:**
-  - `STATE_MAP.md`, "The cells" and the audiences;
-  - in `src/`: `core/profile.js` (`PROFILE_AUDIENCES`, the audiences' table at :25-34, `profileResolve`), `core/scope.js` (`scopeRekey`, `scopeExpandAll`), `audiences/audiences.js`, `core/words.js` (the audience words), `editor/app-tab.js` (1.1), `guidance/service.js`, `guidance/scheduler.js`, `guidance/present.js`, `guidance/catalog.js`, `agent/agent.js:21`, `services/voice.js:82`, and the scripts' loaders (find them).
+  - `LANG_MOTION_MAP.md`;
+  - `STATE_MAP.md`, "The cells";
+  - in `src/`: `editor/kit.js` (`row`, `rowWarn`, `pseg`, `scopeBarAt`, any `kWords`), `editor/shell.js` (the `data-field` writes at about :124), `core/scope.js` (the kinds: words vary by Language), `services/language.js`, and the files listed above;
+  - the self-test's texts walk, `editor/selftest-texts.js`: it reads the old boxes (the survey's risk).
+- **CORE is running** on a worktree at ce9123a, at the same time as this round, as the rule says. Do not wait for it and do not touch its folder. The Architect folds its reds into the next round.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0, the theme ratchet included.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b3b\`.
-- The Lab server runs on 8642; leave it running.
-  - For the "before" captures and the HEAD word dump, serve a `git archive` of HEAD on 8643.
-  - Stop that server when you finish, and any other you start.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b4\`.
+- **Ports:**
+  - The Lab server runs on 8642; leave it running.
+  - **8643 is CORE's:** for the "before" captures, serve a `git archive` of HEAD on **8644**.
+  - Stop every server you start when you finish.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md`, step 3 (the tiers, and the paragraph on rounds that change shared code) and step 5.
+- `proj_guides/skills/Feature_Prototyping.md`, step 3 (the tiers) and step 5.
 - `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases.
 - The Lab README, "Levels".
+- The memories behind the Editor's rules, as `EDITOR_INDEX.md` states them:
+  - fast, with no per-field clicks;
+  - texts on their UI element;
+  - the Editor names things, not ids.
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `core/profile.js`, `core/scope.js`, `core/words.js`, the Editor's redraw (`editor/`).
-- **Budget:** work in the order below. If your budget runs low, stop at a green point and write `p35b3b\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
+- **Shared ground:** `editor/kit.js`, `editor/shell.js`, `core/scope.js`.
+- **Budget:** work in the order below. If your budget runs low, stop at a green point and write `p35b4\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. Every reader of an audience id (`family`, `explorer`, `expert`, `PROFILE_AUDIENCES`, `AUDN`, `AUDICON`, `aud:`), in `src/` and `tests/`, with file:line. Separate "the audience" from other uses of the same word: the guidance presets, the scripted visitor "Expert", the component families in `registry.js`.
-2. Every caller of `renderEditor()` that runs on a late arrival (a script's `onload`, an event, a promise), with file:line.
+1. Every place in `src/` that draws a word in two languages: "· EN" / "· PT", `data-field` with a language, two inputs for `.en` and `.pt`, `lang` loops in an Editor draw. Give file:line, and the node it draws in.
+2. What the self-test's texts walk (`selftest-texts.js`) and `tests/test9o.js` / `tests/test9se.js` read from the word rows.
 
 WHAT (acceptance), in this order:
-1. **Expert · Fun.** Two audiences everywhere, with the ids, names, descriptions and default above. No `family` or `explorer` audience is left in `src/`, and no alias.
-2. **The migration.**
-   - Fun reads exactly Family's words and Expert exactly Expert's, field by field in EN and PT.
-   - The non-word values follow the rule above.
-   - Cells keyed by audience are re-keyed by `scopeRekey`, and an older three-audience config re-keys on load.
-3. **One redraw on load,** through one helper, measured before and after.
-4. **The tests that name the old audiences** (37 files under `tests/`, `bar.js` and `reachcard.js` among them). Update each to Expert · Fun in this round:
-   - Where the check's claim still holds with the new names, rename. Most uses mean "the default" (Explorer → Expert) or "the children's audience" (Family → Fun).
-   - Where a claim depended on Explorer differing from Expert, rewrite it for the end state. Never just delete it.
-   - Also rewrite test10h [look] and test11b [panels], which b3a left red on purpose (the plain theme reset; Family's sticker). Check the same plain reset in test11c, test11d (`reachcard.js`) and test11e.
+1. **One box per word**, in the bar's language, through one widget `kWords`, used by every word in the Editor. Count the word rows drawn with "· EN" or "· PT" across every tab: 0, apart from the exceptions you list.
+2. **The other language under a word**, with its 0 › Editor tools row (Shown, the default / Hidden).
+3. **Empty words** show nothing on the phone, the row's ⚠, and the bar's count. No "PT missing" mark left beside that.
+4. **The self-test's texts walk** reads the new boxes.
 5. **Docs:**
-   - EDITOR_INDEX v2.3.12;
-   - STATE_MAP (the two audiences, the migration);
-   - PROTOTYPE_STRUCTURE (the redraw helper);
+   - EDITOR_INDEX v2.3.13;
+   - LANG_MOTION_MAP (the word box);
+   - PROTOTYPE_STRUCTURE (`kWords`);
    - README (the new test);
-   - the merge plan's "P3.5b3b done" under item 33;
+   - the merge plan's "P3.5b4 done" under item 33;
    - the plan tracker.
 
-LOOK (captures at 390×844 and at the Editor's width; the Editor on its dark skin; mosaics in the scratch folder):
-- **The phone, before (HEAD on 8643) and after:**
-  - Family at HEAD next to Fun now: the wall, the card at Full, the guide's welcome. Expected: identical.
-  - Expert at HEAD next to Expert now, on the card: the words identical; name what differs (the mascot's liveliness, the quiz now shown).
-  - Explorer at HEAD next to Expert now, on the story's first paragraph: Expert's words where written.
-  - Settings' "Who's exploring?" and onboarding's question, in EN and PT, light.
-  - Name every pixel that differs and its cause.
-- **The Editor:** the bar's Audience tab; 1.1's audience table and the visitor's defaults; the words grid.
+LOOK (captures at the Editor's width, the Editor on its dark skin, and the phone at 390×844; mosaics in the scratch folder):
+- **Before (HEAD on 8644) and after, for each node below on EN and on PT:**
+  - the Story paragraph (`D.poi.story`);
+  - a tour step's Says;
+  - a game's words;
+  - a section's name;
+  - a topic name.
+- The other language Hidden.
+- An emptied PT word, with its ⚠, and the phone on PT showing nothing there.
 
 TESTS. Feature tier only (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **New `tests/test11p.js`:**
-  - [names] the bar, 1.1, Settings and onboarding show Expert · Fun (EN) and Especialista · Diversão (PT), with their descriptions; the default is Expert.
-  - [words] every field's text for Fun equals Family's at HEAD, and for Expert equals Expert's at HEAD, in EN and PT. Compare against a dump recorded on HEAD's copy and stored next to the test (as `test11l_base.json` does).
-  - [values] the non-word values: Fun = Family's (Lively, its preset, the quiz hidden as at HEAD); Expert = Explorer's (the quiz shown).
-  - [rekey] an older config with `explorer` / `family` / `expert` cells re-keys on load by the rule.
-  - [load] from navigation to load, `renderEditor` runs at most twice, and the Editor still shows every tab.
-  - [none] no `family` or `explorer` audience in `src/`.
-  - MUTATE: Fun falls back to Expert's words; Expert keeps its hidden quiz; each late arrival redraws on its own.
-- **Rerun alone:** test11o, test11n, test11m, test11k, test10h, test11b, and test11l.
-  - test11l's base must change (two audiences, 48 combinations). Say why, check its [one] claims first, and re-record it on HEAD's copy with HEAD's own data, as b3a did.
-- **The tab's self-test:** `tests/runtest8.ps1 -tabs app`, bad=0.
-- **Nothing else.** The other renamed test files are not rerun here. The Architect runs the CORE right after this round, on a worktree, alongside b4.
-  - List every test file you changed. For each one, say whether you only renamed or also rewrote a check, and why.
-- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
+- **New `tests/test11q.js`:**
+  - [box] on EN, the Story paragraph is one box with the EN text, and the PT text is under it, read-only. On PT it is the reverse. Typing on PT (real keys) changes only `.pt`, and the phone on PT shows it at once.
+  - [pairs] across every tab, no word row is drawn with "· EN" or "· PT" (the listed exceptions apart).
+  - [other] the Editor tools row Hidden removes the line under every box; Shown brings it back.
+  - [empty] a PT word emptied (Delete) shows nothing on the phone on PT, a ⚠ on its row, and +1 on the bar's count. EN is untouched.
+  - [widget] every word input in the Editor is drawn by `kWords` (for example, a data attribute only `kWords` writes).
+  - MUTATE:
+    - a box that writes both languages;
+    - a kept "· PT" row;
+    - the other-language line ignoring Hidden.
+- **Rerun alone:**
+  - test9o and test9se (the survey's list);
+  - test11n (the ⚠ and the fill);
+  - test11m (the bar).
+- **The self-tests:** `tests/runtest8.ps1 -tabs app` and the tabs whose words you moved (name them), each bad=0.
+- **Nothing else.** List the test files you expect the next core run to turn red, with the check and why.
+- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait. CORE runs alongside you, so expect a higher load and wait for it.
   - A timing check that fails once is rerun alone before it is called red.
 
 OUT OF SCOPE:
-- Words in boxes (b4) and words by audience as cells (b5).
-- What shows as tags (b6).
-- The guide's tips, Show less and the guidance presets' names (b7).
-- Adding, removing or renaming a dimension's options in the Editor.
+- Words by audience or visit length (b5).
+- What shows, as tags (b6).
+- The guide's tips and Show less (b7).
+- Adding a language.
+- The CORE run's reds (the next round).
 - The scope bar's height.
 - Topics (P4).
 - G38 and G39.
@@ -169,21 +160,18 @@ OUT OF SCOPE:
 
 Stop when:
 - items 1-5 are done;
-- test11p and its mutations pass;
+- test11q and its mutations pass;
 - the reruns are green;
-- `-tabs app` is bad=0;
-- the load is measured;
-- the captures and the pixel diff are named;
+- the self-tests are bad=0;
+- the captures are named;
 - the docs are updated.
 
 Final report:
 - STEP 1's plan (short), and the learning summaries;
 - the files changed, by item;
-- every Expert pick dropped, and every place the old names stayed on purpose (with why);
-- the load times before and after (3 runs each), and the `renderEditor` count;
-- test counts, and the test files changed (renamed or rewritten);
-- the files you expect the core run to turn red, with the check and why;
-- the pixel-diff results and the mosaics' paths;
+- every word place moved to `kWords`, and every exception (with why);
+- test counts, and the files you expect the core run to turn red;
+- the mosaics' paths;
 - anything open;
 - the time the round took, and how much of it was tests;
 - one commit message.
