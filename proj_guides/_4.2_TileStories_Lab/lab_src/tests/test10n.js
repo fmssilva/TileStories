@@ -49,14 +49,14 @@ const url = labUrl('#probe');
   ok('[offer] ElevenLabs and Edge are never offered; the Editor says developer-only', dev.length >= 1 && dev.every(x => x[1] < 0 && /developer-only, not offered to visitors/.test(x[2])), dev);
 
   // ---------- [edit] ----------
-  const OLD = await R('wordFor(byId(D.tour.guideSteps,"g6").after,"en")'), NEW = 'There it is: the palace, and the square that took its place.';
+  const OLD = await R('wordFor(byId(D.tour.guideSteps,"g6").after,"en")'), OLDW = await R('JSON.stringify(byId(D.tour.guideSteps,"g6").after)'), NEW = 'There it is: the palace, and the square that took its place.';
   await R('ui.tab="places";ui.sel.gstep="g6";ui.op.m3=true;renderEditor();""'); await W(300);
   const f = p.locator('#ed textarea[data-gafter="g6|en"]').first(); await f.scrollIntoViewIfNeeded().catch(() => {}); await f.click(); await f.fill(''); await p.keyboard.type(NEW); await W(400);
   const ed1 = await R('var m=voiceCoverage("").miss.filter(function(x){return x.text===' + JSON.stringify(NEW) + '});[wordFor(byId(D.tour.guideSteps,"g6").after,"en"),m.length,m[0]&&m[0].owner,m[0]&&m[0].lang,m[0]&&m[0].where]');
   await R('ui.tab="guide";ui.level=9;ui.op={};renderEditor();""'); await W(300);
   const row = await R('var l=ed.querySelector(".vsmiss");l?l.textContent:""');
   ok('[edit] an edited word (a step\'s After the gesture, typed in the Guide script, real keys) shows in Coverage at once: missing in Ryan · Duarte, with its owner (guide/tour), language and where, in the Editor\'s list too', ed1[0] === NEW && ed1[1] >= 1 && ed1[2] === 'guide/tour' && ed1[3] === 'en' && /step \d+( · \w+)? · after the gesture/.test(ed1[4] || '') && row.indexOf('guide/tour') >= 0 && row.indexOf(NEW) >= 0, { ed1, row: row.slice(0, 160) });
-  await R('byId(D.tour.guideSteps,"g6").after.en=' + JSON.stringify(OLD) + ';renderEditor();""');
+  await R('byId(D.tour.guideSteps,"g6").after=JSON.parse(' + JSON.stringify(OLDW) + ');renderEditor();""');
   ok('[edit] ...its old words back: covered again (no line missing)', await R('voiceCoverage("").miss.length') === 0);
 
   // ---------- [composed] ----------
