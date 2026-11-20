@@ -19,124 +19,170 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b3a (design varies only by Style and Mode: Playful's picks become cells, the audience's design picks go, an empty design cell shows the style's value; the core run's reds), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b3b (the audiences become Expert · Fun with their cells migrated; one Editor redraw while the page loads), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited, every edit lands only in those options' cells, and the phone shows it at once. b1, b2a and b2b are done: the core, the bar, editing on any option, the ⚠ and Undo with options.
+**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited. Every edit lands only in those options' cells, and the phone shows it at once.
+- b1, b2a, b2b and b3a are done: the core, the bar, editing on any option, the ⚠, Undo with options, and design by Style and Mode only.
 
-**This round, b3a, makes design depend only on Style and Mode** (calls 33 h and 37), **and fixes the reds of the core run at 607688b.** The audiences becoming Expert · Fun is the next round (b3b).
+**This round, b3b, turns the three audiences into two: Expert and Fun** (calls 33 d-e and 38). It also makes the page load with **one Editor redraw** instead of four or five (the developer's answer to the b3a review, P1).
 
-**The model: calls 33, 35, 36 and 37 in `_4.2_Lab_Merge_Plan.md` §5. Read them in full.**
-- **Playful's built-in picks become ordinary Playful cells** (call 33 h). Today on Playful, the style's own picks (Cobalt, Round, Solid) win over the Accent, Roundness and Glass cells, so an edit to those three on Playful does not show on the phone.
-  - Move each pick into the Playful cells of its field. The precedence chain (the style's pick, then the audience's pick, then the cell) goes, and the cell is the value.
-  - The phone looks the same for every combination.
-- **The audience changes no design** (call 37 a). The audience changes only content: the words, what shows, the mascot (its character and liveliness), and the guidance.
-  - 1.1's audience rows Roundness, Density and Ornaments go, with every reader. So do Expert's Sharp and Family's stickers.
-  - The fields declared as Style · Audience become Style · Mode: the card's named looks (`secCfg` start, divSec, divider and motion, a section's start, `cardCfg.topBand`), plus a block kind's default look, the dock and the highlight where they are declared.
-  - **Migration rule:** each moved field keeps the default audience's (Explorer's) value in every new cell. Nothing changes for an Explorer visitor; Family and Expert lose their own design. The developer then sets Playful's own values with the bar.
-- **An empty design cell shows the style's own value** (call 37 b): the theme's token for that style and mode.
-  - The ⚠'s tooltip says so, e.g. "Empty for Playful · Dark: uses the Playful style's value."
-  - An empty word or picture still shows nothing.
-  - The kind (design or words) decides this in `core/scope.js`, in one place.
+**The model: calls 33, 37 and 38 in `_4.2_Lab_Merge_Plan.md` §5. Read them in full, plus the "P3.5b3a done" text under item 33.**
 
-**The core run's reds** (at 607688b, on a worktree; the list is in the plan's item 37). They are items of this round:
-1. **Stale after b2b** (Expert's lock, Auto, the audience's own length, view only, Mode's default `follow`): test10g [resolve], test10i ([expert] ×3, [look] ×2, [order] ×4), test10j [bar], test10k [seg] "Undo: Light again", test10x (back at Heritage and Light), and test8l (non-core: Family Playful and Quick, Expert Deep). Rewrite each check to the new model, never just delete it. Where this round changes the same rule again (Playful's picks, the audience's design), write the check once, for the end state.
-2. **To explain** (both were green at b2a's core; b2b may have caused them):
-   - test9n, "A change's demo starts within one frame… rings 60 ms later": red twice alone, `[-62,335,true]`.
-   - test9r, "The tab names its seven nodes… a real click on one opens it, in view": `[true,false,true]`.
-   - b2b now redraws the Editor in a `setTimeout` after a Mode change; check that first. Fix the cause, or the check if the check is wrong, and say which.
-3. **The page's load against the 30 s navigation limit:** test9da and test9se crash at `page.goto: Timeout 30000ms`. The page reaches `load` in 18-33 s (LAB is ready at 10-13 s). Set the tests' navigation timeout in one place, `tests/pw.js`, never per file. Then say what makes the load event so late; do not change the page for it this round.
+**The two audiences**
+- **Ids and names:**
+  - EN: Expert · Fun. PT: Especialista · Diversão. "Divertido" stays Playful's name in Settings.
+  - Code ids: `expert` and `fun`.
+  - Descriptions:
+    - Fun keeps Family's: "Short stories, games and a playful guide" / "Histórias curtas, jogos e um guia brincalhão".
+    - Expert keeps today's: "Dates, sources and the details" / "Datas, fontes e os pormenores".
+  - Age band: Fun 7-11, Expert 12+.
+- **The visitor's default audience is Expert.** Onboarding's Skip means the default, so it opens on Expert.
+- **Fun is today's Family, entirely:** its words, mascot (Lively), guidance preset, character and what it hides. A Fun visitor sees exactly what a Family visitor sees at HEAD.
+- **Expert takes:**
+  - today's Expert words where they are written, and Explorer's words everywhere else;
+  - Explorer's values for everything that is not a word: the mascot (The guide's), the guidance preset (First visit), the character, and nothing hidden.
+  - Expert's own picks such as Calm, its preset and the hidden quiz (`hidden:{"b:b_quiz":1}`) do not carry over (call 33 d). Name each one you drop in the report.
+  - Expert's AI drafting brief (`AUDBRIEF.expert`) stays: it describes how Expert's words are written.
+- **Where the words live:**
+  - Today Explorer is the base text, and Family and Expert hold overrides (`ovMap` / `setOv`).
+  - After the round, Expert is the default and the base. Fun holds its own words.
+  - **Acceptance test:** for every field, the text a Fun visitor reads equals Family's text at HEAD, and the text an Expert visitor reads equals Expert's text at HEAD. Check this field by field in both languages, not on samples.
+  - Where Fun has no words of its own, it reads what Family read at HEAD: Explorer's text, not Expert's. Write those into Fun's cells, so Fun keeps them when Expert's base changes.
+  - Words by audience as cells is b5: keep today's override mechanism, with the two audiences.
+- **Cells keyed by audience** (the mascot's style and model, and any other field declared with Audience): reuse `scopeRekey` in `scopeExpandAll`.
+  - `audience:expert` takes Explorer's value, and `audience:fun` takes Family's.
+  - An older config with the three audiences re-keys on load by the same rule.
+  - One rule, in one place. No alias for `family` or `explorer`.
+- **Outside the audiences:**
+  - The guidance presets keep their own names (Family, First visit, Expert: guidance options, b7).
+  - The guidance service's scripted visitors:
+    - "Expert", the returning visitor, is a visitor and not the audience, so it stays;
+    - "Family on a Solemn wall" becomes "Fun on a Solemn wall", with `aud:"fun"`.
+  - The treasure hunt ("Family only") becomes Fun only.
+- **On screen:**
+  - the bar's Audience tab: Expert · Fun;
+  - 1.1's audience table: two columns, Expert (default) and Fun;
+  - the visitor's defaults: Audience = Expert;
+  - Settings' "Who's exploring?";
+  - onboarding;
+  - the words grid ("What each audience reads", `audiences.js`);
+  - the help texts that name Family or Explorer;
+  - CardStrings' audience words (mark them PROPOSED to Unity if they change).
+
+**One Editor redraw while the page loads**
+- **The cause** (b3a measured it): five things arrive late and each calls `renderEditor()`. A redraw takes 5-9 s, and the load event lands at 28-45 s. A CPU profile puts `renderEditor` at 24 of the 28 s.
+  - the scripts `voicebench/out/voicesets.js`, `out-private/voicesets.js` and `music/tracks.js`, each in its `onload`;
+  - `speechSynthesis` `voiceschanged` (`services/voice.js:82`);
+  - the `window.claude` promise (`agent/agent.js:21`).
+- **The fix:** these late arrivals ask for one redraw that runs once, after the last of them, through one shared helper.
+  - b2b's deferred redraw after a Mode change (a `setTimeout`) uses the same helper.
+  - Find any other "redraw later" in `src/` and make it use the helper too, or say why not.
+- **Measure** with `scratchpad\loadtime.js` (load and LAB in ms), on HEAD's copy and on yours, 3 runs each, on mains power.
+  - Expected: load at about 12 s.
+  - Also count the `renderEditor` calls from navigation to load.
+- The Editor must show what it showed before. A test or tool that waited for one of those redraws must still pass.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`, the rules of `core/scope.js`, `core/profile.js` and `core/theme.js`;
-  - `lab_src/EDITOR_INDEX.md` v2.3.10, sections 1.1 and 1.2. This round removes rows: update the index to **v2.3.11**, with its top note.
+  - `PROTOTYPE_STRUCTURE.md`, the rules of `core/scope.js` and `core/profile.js`;
+  - `lab_src/EDITOR_INDEX.md` v2.3.11, sections 1.1 and 8 (Languages & Terms, the audiences' words). Update it to **v2.3.12**, with its top note.
 - **Then read:**
-  - `STATE_MAP.md`, "The cells";
-  - `THEME_MAP.md`;
-  - in `src/`: `core/scope.js`, `core/profile.js` (`profileResolve`: `r.picks`, the order at about :66-70), `core/theme.js`, `components/registry.js` (`compOpt`), `editor/app-tab.js` (1.1, 1.2);
-  - `lab_src/tools/p35b_map.md` §6.1 "b3": the knob chain and its risks.
+  - `STATE_MAP.md`, "The cells" and the audiences;
+  - in `src/`: `core/profile.js` (`PROFILE_AUDIENCES`, the audiences' table at :25-34, `profileResolve`), `core/scope.js` (`scopeRekey`, `scopeExpandAll`), `audiences/audiences.js`, `core/words.js` (the audience words), `editor/app-tab.js` (1.1), `guidance/service.js`, `guidance/scheduler.js`, `guidance/present.js`, `guidance/catalog.js`, `agent/agent.js:21`, `services/voice.js:82`, and the scripts' loaders (find them).
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0, the theme ratchet included.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b3a\`.
-- The Lab server runs on 8642; leave it running. For the "before" captures, serve a `git archive` of HEAD on 8643, and stop that server when you finish.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b3b\`.
+- The Lab server runs on 8642; leave it running.
+  - For the "before" captures and the HEAD word dump, serve a `git archive` of HEAD on 8643.
+  - Stop that server when you finish, and any other you start.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md` step 3 (the tiers, and the paragraph on rounds that change shared code) and step 5.
+- `proj_guides/skills/Feature_Prototyping.md`, step 3 (the tiers, and the paragraph on rounds that change shared code) and step 5.
 - `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases.
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `core/profile.js`, `core/scope.js`, `core/theme.js`, `components/registry.js`.
-- **Budget:** work in the order below. If your budget runs low, stop at a green point, write `p35b3a\HANDOFF.md` (what is done, what is not, the exact next step), and report.
+- **Shared ground:** `core/profile.js`, `core/scope.js`, `core/words.js`, the Editor's redraw (`editor/`).
+- **Budget:** work in the order below. If your budget runs low, stop at a green point and write `p35b3b\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. Every reader of a style's built-in picks (`env.looks[...].picks`, `lp[k]`), of an audience's design picks (roundness, density, ornaments, the named looks per audience), and of the fields declared Style · Audience, with file:line.
+1. Every reader of an audience id (`family`, `explorer`, `expert`, `PROFILE_AUDIENCES`, `AUDN`, `AUDICON`, `aud:`), in `src/` and `tests/`, with file:line. Separate "the audience" from other uses of the same word: the guidance presets, the scripted visitor "Expert", the component families in `registry.js`.
+2. Every caller of `renderEditor()` that runs on a late arrival (a script's `onload`, an event, a promise), with file:line.
 
 WHAT (acceptance), in this order:
-1. **Playful's picks become cells.** No reader keeps a style's own pick over a cell. An edit to Accent, Roundness or Glass on Playful shows on the phone at once.
-2. **The audience's design goes.** The 1.1 rows and their readers go. The Style · Audience fields become Style · Mode, migrated by the rule above. No alias.
-3. **Empty design shows the style's value**, with the ⚠'s new tooltip. Words and pictures stay empty.
-4. **The core run's reds**, items 1-3 above.
+1. **Expert · Fun.** Two audiences everywhere, with the ids, names, descriptions and default above. No `family` or `explorer` audience is left in `src/`, and no alias.
+2. **The migration.**
+   - Fun reads exactly Family's words and Expert exactly Expert's, field by field in EN and PT.
+   - The non-word values follow the rule above.
+   - Cells keyed by audience are re-keyed by `scopeRekey`, and an older three-audience config re-keys on load.
+3. **One redraw on load,** through one helper, measured before and after.
+4. **The tests that name the old audiences** (37 files under `tests/`, `bar.js` and `reachcard.js` among them). Update each to Expert · Fun in this round:
+   - Where the check's claim still holds with the new names, rename. Most uses mean "the default" (Explorer → Expert) or "the children's audience" (Family → Fun).
+   - Where a claim depended on Explorer differing from Expert, rewrite it for the end state. Never just delete it.
+   - Also rewrite test10h [look] and test11b [panels], which b3a left red on purpose (the plain theme reset; Family's sticker). Check the same plain reset in test11c, test11d (`reachcard.js`) and test11e.
 5. **Docs:**
-   - EDITOR_INDEX v2.3.11;
-   - STATE_MAP (the kinds, the migration);
-   - THEME_MAP (no style's picks over cells);
-   - PROTOTYPE_STRUCTURE;
+   - EDITOR_INDEX v2.3.12;
+   - STATE_MAP (the two audiences, the migration);
+   - PROTOTYPE_STRUCTURE (the redraw helper);
    - README (the new test);
-   - the merge plan's "P3.5b3a done" under item 33;
+   - the merge plan's "P3.5b3b done" under item 33;
    - the plan tracker.
 
 LOOK (captures at 390×844 and at the Editor's width; the Editor on its dark skin; mosaics in the scratch folder):
-- **The phone, before and after (HEAD on 8643):**
-  - Explorer in Premium and Playful, light and dark: the wall, the card at Full, the tour's dock. Expected: identical.
-  - Family and Expert on the card in Premium and Playful. Expected: their own corners and ornaments gone, now Explorer's.
+- **The phone, before (HEAD on 8643) and after:**
+  - Family at HEAD next to Fun now: the wall, the card at Full, the guide's welcome. Expected: identical.
+  - Expert at HEAD next to Expert now, on the card: the words identical; name what differs (the mascot's liveliness, the quiz now shown).
+  - Explorer at HEAD next to Expert now, on the story's first paragraph: Expert's words where written.
+  - Settings' "Who's exploring?" and onboarding's question, in EN and PT, light.
   - Name every pixel that differs and its cause.
-- **The Editor:**
-  - 1.1 without the audiences' design rows;
-  - 1.2's Accent on Playful · Dark, showing Playful's value as an ordinary cell;
-  - an emptied design cell with its ⚠ tooltip.
+- **The Editor:** the bar's Audience tab; 1.1's audience table and the visitor's defaults; the words grid.
 
-TESTS. Feature tier only (README "Levels"). Real input where there is a screen, and each new check run with `MUTATE=1`, which must turn it red.
-- **New `tests/test11o.js`:**
-  - [playful] Accent, Roundness and Glass edited on Playful show on the phone; no style pick wins over a cell;
-  - [design] changing the audience changes no design class or token on the phone, in either style or mode;
-  - [migrate] every moved field's cells hold Explorer's value;
-  - [empty] an emptied design cell shows the style's token and the ⚠'s tooltip; an emptied word shows nothing;
-  - [names] no audience roundness, density or ornaments, and no `picks` read over a cell left in `src/`.
-  - MUTATE: a style pick over the cell, an audience that still sets a design class, and an empty design cell that shows nothing.
-- **Rerun alone:** the core-run reds you fixed (test10g, 10i, 10j, 10k, 10x, test8l, 9n, 9r, 9da, 9se), plus test11n and test11k, and test11l if your migration touches its combinations. When test11l's base must change, say why, check the [one] claims first, and re-record it on HEAD's copy.
+TESTS. Feature tier only (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
+- **New `tests/test11p.js`:**
+  - [names] the bar, 1.1, Settings and onboarding show Expert · Fun (EN) and Especialista · Diversão (PT), with their descriptions; the default is Expert.
+  - [words] every field's text for Fun equals Family's at HEAD, and for Expert equals Expert's at HEAD, in EN and PT. Compare against a dump recorded on HEAD's copy and stored next to the test (as `test11l_base.json` does).
+  - [values] the non-word values: Fun = Family's (Lively, its preset, the quiz hidden as at HEAD); Expert = Explorer's (the quiz shown).
+  - [rekey] an older config with `explorer` / `family` / `expert` cells re-keys on load by the rule.
+  - [load] from navigation to load, `renderEditor` runs at most twice, and the Editor still shows every tab.
+  - [none] no `family` or `explorer` audience in `src/`.
+  - MUTATE: Fun falls back to Expert's words; Expert keeps its hidden quiz; each late arrival redraws on its own.
+- **Rerun alone:** test11o, test11n, test11m, test11k, test10h, test11b, and test11l.
+  - test11l's base must change (two audiences, 48 combinations). Say why, check its [one] claims first, and re-record it on HEAD's copy with HEAD's own data, as b3a did.
 - **The tab's self-test:** `tests/runtest8.ps1 -tabs app`, bad=0.
-- **Nothing else.** List the test files you expect the next core run to turn red, with the check and why.
-- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait. A timing check that fails once is rerun alone before it is called red.
+- **Nothing else.** The other renamed test files are not rerun here. The Architect runs the CORE right after this round, on a worktree, alongside b4.
+  - List every test file you changed. For each one, say whether you only renamed or also rewrote a check, and why.
+- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
+  - A timing check that fails once is rerun alone before it is called red.
 
 OUT OF SCOPE:
-- The audiences becoming Expert · Fun and the migration of their cells (b3b).
-- Words in boxes (b4) and words by audience (b5).
+- Words in boxes (b4) and words by audience as cells (b5).
 - What shows as tags (b6).
-- The guide's tips and Show less (b7).
+- The guide's tips, Show less and the guidance presets' names (b7).
 - Adding, removing or renaming a dimension's options in the Editor.
+- The scope bar's height.
 - Topics (P4).
-- The page's load time itself (only name its cause).
 - G38 and G39.
 - Unity.
 
 Stop when:
 - items 1-5 are done;
-- test11o and its mutations pass;
+- test11p and its mutations pass;
 - the reruns are green;
 - `-tabs app` is bad=0;
+- the load is measured;
 - the captures and the pixel diff are named;
 - the docs are updated.
 
 Final report:
-- STEP 1's plan (short) and the learning summaries;
+- STEP 1's plan (short), and the learning summaries;
 - the files changed, by item;
-- for each core red: the cause, and whether you fixed the code or the check;
-- what makes the page's load event late;
-- test counts, and the files you expect the next core run to turn red;
+- every Expert pick dropped, and every place the old names stayed on purpose (with why);
+- the load times before and after (3 runs each), and the `renderEditor` count;
+- test counts, and the test files changed (renamed or rewritten);
+- the files you expect the core run to turn red, with the check and why;
 - the pixel-diff results and the mosaics' paths;
 - anything open;
 - the time the round took, and how much of it was tests;
