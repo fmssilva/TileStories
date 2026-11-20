@@ -84,6 +84,12 @@
          Once a round is green on its own tier it is merged. A core or full run then runs on a separate copy of the merged
          code (a `git worktree`, a branch of its own) while the next round is built. A red it finds becomes an item of the
          round then running.
+
+         A round that changes shared code (the core, the shell, a registry) still closes on its own tier: its feature's
+         checks, plus at most one or two named files that test the shared function it changed. It never closes on the core
+         run. Instead, the core run is pulled forward and started on the separate copy alongside the next round. Test files
+         a rename breaks wait for that run, and its reds become items of the round then running. The Architect reruns the
+         round's own file once; it does not repeat the builder's runs.
       Then publish it as an artifact. Save a record copy and a README entry in `_x.y.N_Prototype/`: the link, what it shows,
       what to judge.
    4. **Feed back.** Fold each answer and each correction the developer makes in the Lab into the spec the same round, as a rule
