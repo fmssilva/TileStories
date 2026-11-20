@@ -107,8 +107,8 @@ const url = labUrl('#probe');
     Q.qs.length >= 2 && Q.qs.length <= 3 && Q.qs.every(q => TPL.some(re => re.test(q))) && Q.qs.every(q => saidS.indexOf(nrm(q)) < 0), Q.qs);
   // the tour tells the callout "What was inside" word for word: its question is no longer offered
   const inside = await R('var r=byId(D.poi.story,"r5");wordIn(r.slots[1].text,"en")');
-  await R(`var s=byId(D.tour.guideSteps,"g5");window.__g5=s.text.en;s.text.en=${JSON.stringify(inside)};""`); await toEnd();
-  const Q2 = await R('JSON.stringify([].map.call(ph.querySelectorAll(".te-q"),function(x){return x.textContent}))'); await R('byId(D.tour.guideSteps,"g5").text.en=window.__g5;""');
+  await R(`var s=byId(D.tour.guideSteps,"g5");window.__g5=scopeWordCell(s.text,{lang:"en",audience:audienceNow()});scopeWordSet(s.text,{lang:"en",audience:audienceNow()},${JSON.stringify(inside)});""`); await toEnd();
+  const Q2 = await R('JSON.stringify([].map.call(ph.querySelectorAll(".te-q"),function(x){return x.textContent}))'); await R('scopeWordSet(byId(D.tour.guideSteps,"g5").text,{lang:"en",audience:audienceNow()},window.__g5);""');
   ok('[questions] a heading the tour told word for word gives no chip: "What was inside the Ribeira Palace?" offered, then gone once the tour says its words', Q.qs.indexOf('What was inside the Ribeira Palace?') >= 0 && JSON.parse(Q2).indexOf('What was inside the Ribeira Palace?') < 0, { before: Q.qs, after: Q2 });
   await toEnd(); const chip = await R('ph.querySelector(".te-q").textContent'); await R('window.__calls=[];window.__rs=0;if(!window.__rsOn){window.__rsOn=1;on("runStep.before",function(){window.__rs++})}""'); const top0 = await R('scr.scrollTop'); await p.click('#ph .te-q');
   const asked = await until('window.__calls.length>=1', 5000), aq = JSON.parse(await R('JSON.stringify({p:(window.__calls[0]||"").slice(-160),full:ui.dockH==="full"&&G.askOpen,panel:!!ph.querySelector(".tepanel"),offer:G.te.offer})'));

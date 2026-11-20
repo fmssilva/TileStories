@@ -26,9 +26,10 @@ function svWrite(poi,o){var v=JSON.stringify(o),s=svStore();if(!s){G.svMem[poi]=
 function svDrop(poi){delete G.svMem[poi];var s=svStore();if(!s)return;try{s.removeItem(SV_KEY+poi)}catch(e){}}
 /* now, by the app's clock: Test › Today is (that day, at the phone's time of day), else the phone's */
 function svNow(){var n=Date.now(),d=LAB.gdToday;if(!d)return n;var p=String(d).split("-"),t=new Date(n);return new Date(+p[0],+p[1]-1,+p[2],t.getHours(),t.getMinutes(),t.getSeconds()).getTime()}
-/* a point's tour as it is at rest (the open one's, or the one it would play), without its skipped steps */
+/* a point's tour as it is at rest (the open one's, or the one it would play), without the steps shown on no visit (tagged Never:
+   core/scope.js scopeShownSome, the one reader over every option) */
 function svTour(poi){poi=poi||svPoi();var st;if(poi===svPoi())st=ui.fullSteps||D.tour.guideSteps;else{var t=typeof atTour==="function"&&POINTS[poi]?atTour(poi):null;st=t&&t.src==="written"&&t.written?t.written:POINTS[poi]&&typeof atSteps==="function"?atSteps(poi):[]}
-  return(st||[]).filter(function(s){return!s.skip&&!/^(intro|recap)$/.test(s.act)})}
+  return(st||[]).filter(function(s){return scopeShownSome(s)&&!/^(intro|recap)$/.test(s.act)})}
 function svSrc(poi){return typeof atSrc==="function"?atSrc(poi):"written"}
 /* what is kept for a point: its step's place in the tour now, or why it is no longer offered (expired; changed: another source, the step gone) */
 function svState(poi){poi=poi||svPoi();var o=svRead(poi);if(!o)return null;if(o.visit===G.svVisit)return{o:o,thisVisit:true,age:svNow()-(+o.t||0)};var d=SV_DAYS[D.guide.svForget],age=svNow()-(+o.t||0);if(d&&age>d*864e5)return{o:o,expired:true,age:age};

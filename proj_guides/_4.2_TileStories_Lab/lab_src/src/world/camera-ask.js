@@ -9,9 +9,10 @@ D.wall.wallPois=[{id:"painting",name:T("The Ribeira Palace","O Paço da Ribeira"
   {id:"castle",name:T("The city on the hill","A cidade na colina"),u:.62,v:.45,cat:"city"},{id:"arcade",name:T("The arcades","As arcadas"),u:.80,v:.70,cat:"square"}];
 /* a point on the screen, through the camera (camGeom: the wall's picture as the phone sees it); a drag on the wall moves it, as moving the phone does */
 function poiScreen(p){var g=camGeom();return{x:g.ox+p.u*g.dw,y:g.oy+p.v*g.dh}}
-/* what the camera sees: the points on screen, each in a 3 x 3 grid cell, and the one nearest the middle */
-function camView(){var g=camGeom(),rows=["top","middle","bottom"],cols=["left","centre","right"],out=[];
-  var foot=g.H-(overlayOn("ask")?330:140);D.wall.wallPois.forEach(function(p){var s=poiScreen(p);if(s.x<8||s.x>g.W-8||s.y<60||s.y>foot)return;var c=Math.min(2,Math.floor(s.x/g.W*3)),r=Math.min(2,Math.floor(s.y/g.H*3));
+/* what the camera sees: the points on screen shown to this visitor (a place's tags: core/scope.js scopeShown, merge P3.5b6), each in a
+   3 x 3 grid cell, and the one nearest the middle */
+function camView(){var g=camGeom(),rows=["top","middle","bottom"],cols=["left","centre","right"],out=[],ctx=scopeNow();
+  var foot=g.H-(overlayOn("ask")?330:140);D.wall.wallPois.forEach(function(p){if(!scopeShown(p,ctx))return;var s=poiScreen(p);if(s.x<8||s.x>g.W-8||s.y<60||s.y>foot)return;var c=Math.min(2,Math.floor(s.x/g.W*3)),r=Math.min(2,Math.floor(s.y/g.H*3));
     out.push({id:p.id,name:L(p.name),x:s.x,y:s.y,where:r===1&&c===1?"middle":rows[r]+" "+cols[c],d:Math.hypot(s.x-g.W/2,s.y-g.H*.45),year:p.year||null,card:!!p.card})});
   out.sort(function(a,b){return a.d-b.d});return{pois:out,central:out[0]||null}}
 on("renderPhone.after",function(keep){var c=document.getElementById("camera");if(c)c.style.backgroundPosition=(ui.camX*100).toFixed(1)+"% 50%";camLayer()});

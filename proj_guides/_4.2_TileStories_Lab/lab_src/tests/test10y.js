@@ -7,7 +7,7 @@
 //   P3.5b, P4, P4.0, P5, P5.x, P6, after P6, after the merge, Unity); every planned node has at least one.
 // [places] Places by real clicks: the three headings (The wall, Zones, POIs) open, their items collapsed, Zones with its TODO lines; the
 //   POIs in the wall's order (core/content.js's poiList), numbered; the picker gone; opening a POI (a real click on its line) makes it the
-//   phone's current point (its card on the phone) and shows its sections 3.3.1-3.3.10, collapsed; Move later (a real click) moves it in the
+//   phone's current point (its card on the phone) and shows its sections 3.3.1-3.3.8 and 3.3.10, collapsed; Move later (a real click) moves it in the
 //   list and in the phone's Explore numbering, one Undo step, and Undo (a real click) puts it back.
 // [name] no Editor label of the eight tabs says "Global Scene" (Marker Config, call 23).
 // MUTATE=1: a level-2 part opens by default (Detail Card › 4.1 › Sheet), the engine drops each node's last TODO line, Move earlier / later
@@ -84,7 +84,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
       others=[].filter.call(ed.querySelectorAll('details[data-fo^="poi:"]'),function(d){return d!==it&&(d.open||d.querySelector("[data-node]"))}).length,hero=ph.querySelector(".hero");
     [ui.m.poi,it.open,secs,others,!!hero&&/Torre/.test(hero.textContent),ui.stop]`);
   ok('[places] Opening the Torreão (a real click on its line) makes it the phone\'s current point, its card on the phone (at Half)', op[0] === 'torreao' && op[4] && op[5] === 'half', op);
-  ok('[places] ...its line open on its sections 3.3.1-3.3.10, each collapsed; no other POI open or holding sections', op[1] && JSON.stringify(op[2].map(x => x[0])) === JSON.stringify(['3.3.1', '3.3.2', '3.3.3', '3.3.4', '3.3.5', '3.3.6', '3.3.7', '3.3.8', '3.3.9', '3.3.10']) && op[2].every(x => !x[1]) && op[3] === 0, op);
+  ok('[places] ...its line open on its sections 3.3.1-3.3.8 and 3.3.10, each collapsed; no other POI open or holding sections', op[1] && JSON.stringify(op[2].map(x => x[0])) === JSON.stringify(['3.3.1', '3.3.2', '3.3.3', '3.3.4', '3.3.5', '3.3.6', '3.3.7', '3.3.8', '3.3.10']) && op[2].every(x => !x[1]) && op[3] === 0, op);
   const u0 = await R('undoCan().undo'), ord0 = await R('poiList().map(function(p){return p.id})');
   await p.click('[data-poimove="torreao|1"]'); await W(500);
   const ord1 = await R('poiList().map(function(p){return p.id})'), u1 = await R('undoCan().undo');

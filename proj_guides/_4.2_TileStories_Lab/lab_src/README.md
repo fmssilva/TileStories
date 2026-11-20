@@ -757,6 +757,16 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     no hero title; [none] no `D.words.ov`, `setOv`, `ovMap`, `ovState`, `hashOf`, `OV_BASE` or `|| x.en` in src/, no reader iterating a
     word's keys, 3.3.9 gone from the tree and the index. `MUTATE=1` (an edit writing both audiences), `2` (Fun falling back to Expert's
     cell) and `3` (the topic names left out of the count), one a run, turn [edit] / [fill], [list] and [list] red.
+    `tests/test11s.js` (about 2 min): merge P3.5b6, what shows as tags (call 34; calls 21, 42 b): [same] for each of the 6 combinations
+    (Expert / Fun x Quick / Classic / Deep) the phone shows what it showed at the round's HEAD (`tests/test11s_base.json`, `RECORD=1`):
+    the card's blocks and story rows, the tour's steps in order, Tell me more's pace for a tour lover, the places (pins, Near); an older
+    config (a block and a row hidden for Fun, a skipped step) migrates on load and shows the same; [tags] one tag shape on blocks, rows,
+    steps and places, a new block (a real click) for everyone, the one reader alike for every kind and the phone following it for each;
+    [edit] real clicks on the quiz block's Fun and a step's Deep only hide them on the Fun phone and Classic's tour at once, one Undo
+    each; [signals] the chip on restricted items only, the rows the bar on Fun · Quick leaves out dimmed with their reason; [long] A
+    first sentence over the limit: Kept whole says Expert's r2 in full with its "runs long" mark, Cut with "…" cuts it; [none] no
+    hidden[, step len, shortTour, deepDive or Keep / Skip store in src/. `MUTATE=1` (the reader ignoring the audiences, Deep-only shown on
+    Classic, Kept whole cutting) turns [same], [tags], [edit] and [long] red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

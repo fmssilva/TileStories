@@ -9,7 +9,7 @@
 .atai-was{margin-top:4px;padding-top:4px;border-top:1px dashed #3A3F48;color:var(--u-dim);font-size:calc(12px*var(--ts-text-step,1))}
 .atai-was small,.atai-tag{display:inline-block;font-size:calc(10.5px*var(--ts-text-step,1));letter-spacing:.04em;text-transform:uppercase;color:#F2C14E;margin-right:4px}
 .atai-was .del{margin-left:4px}
-tr.gskipped td{opacity:.55;text-decoration:line-through}
+
 .attbl td{white-space:normal;overflow:visible;text-overflow:clip}
 .attbl th:first-child{width:28px}.attbl th:last-child{width:76px}
 .atchk{font-size:calc(12.5px*var(--ts-text-step,1));line-height:1.35}
@@ -27,4 +27,6 @@ tr.gskipped td{opacity:.55;text-decoration:line-through}
 .atin .btnrow{margin-top:6px}.atin tr.atinover td{padding-top:0}.atin tr.atinover .note{display:block;margin:0}
 .note.atinhead{margin-top:10px}
 .attbl tr.atskip td{color:var(--u-dim);font-style:italic}.attbl tr.atskip td:nth-child(2){font-style:normal}
+/* a made step whose first sentence runs over the limit, kept whole (call 42 b): a passive ⚠ in the list */
+.attbl .atlong{color:var(--u-warn);white-space:normal;cursor:help}
 /* } LAB ONLY */

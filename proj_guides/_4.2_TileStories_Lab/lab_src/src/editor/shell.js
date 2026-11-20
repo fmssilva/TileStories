@@ -42,12 +42,17 @@ function edUndoClose(id){if(edUndoBase===null||(id!=null&&id!==edUndoId))return;
    no name (the button reads "Undo" as before). was: D before the step; t: the control the change came from */
 function edUndoLabel(was,t){var hit=null,at=scopeBarAt();
   SCOPE_FIELDS.forEach(function(f){if(hit&&hit.bar)return;scopeExpandPaths(f[0]).forEach(function(p){if(hit&&hit.bar)return;var now=getPath(p),old=p.split(".").slice(1).reduce(function(o,k){return o==null?undefined:o[k]},was);
-    if(!now||typeof now!=="object")return;scopeCells(p).forEach(function(c){var o=old&&typeof old==="object"?old[c.key]:undefined;if(String(o==null?"":o)===String(c.value==null?"":c.value))return;
+    /* a field the step added (no value before: a new guidance item's word, a new section) is not a cell edited: its module names the
+       step, and no row is looked for (edFindRow draws every tab, seconds for a word the table has just gained) */
+    if(!now||typeof now!=="object"||old===undefined)return;scopeCells(p).forEach(function(c){var o=old&&typeof old==="object"?old[c.key]:undefined;if(String(o==null?"":o)===String(c.value==null?"":c.value))return;
       var bar=c.key===scopeKey(p,at);if(!hit||bar&&!hit.bar)hit={path:p,cell:c,bar:bar}})})});
   if(!hit)return "";var v=hit.cell.value,words=scopeEmpty(v)?"Empty":String(v),r=t&&t.closest&&t.closest(".row"),lb=r&&r.querySelector("label"),name=lb&&lb.firstChild?lb.firstChild.textContent.trim():"";
   var c=t&&t.closest&&t.closest("button[data-v],select");
   if(!scopeEmpty(v)&&c){if(c.tagName==="SELECT"&&c.selectedOptions&&c.selectedOptions[0])words=c.selectedOptions[0].textContent.trim();else if(c.dataset.v===String(v))words=c.textContent.trim()}
-  if(!name){var f=edFindRow(hit.path);name=f?f.label:hit.path.split(".").pop()}
+  /* no row around the control: the field's own control elsewhere (a table's cell, a word box) is looked up by its row (edFindRow draws
+     every tab once per path); a control that is not the field's (a template, a scene, a list's button) names the field by its key */
+  var own=t&&t.closest&&t.closest('[data-path^="'+hit.path+'"],[data-set="@'+hit.path+'"],[data-sel="@'+hit.path+'"],[data-num="@'+hit.path+'"]');
+  if(!name){var f=own?edFindRow(hit.path):null;name=f?f.label:hit.path.split(".").pop()}
   return name+" → "+words+" ("+scopeOptsName(hit.path,hit.cell.ctx)+")"}
 ["click","change"].forEach(function(t){document.addEventListener(t,function(e){if(noDraw||!ed.contains(e.target))return;var id=edUndoOpen(false,e.target);setTimeout(function(){edUndoClose(t==="click"?id:null)},0)},true)});
 /* typing is its own step: a click's step not closed yet (its close waits for the task's end) is closed before the first key changes D */

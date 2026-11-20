@@ -34,7 +34,7 @@ let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.lo
 const T0 = Date.now();
 
 // ---------- the Lab's table: core/theme.js run as the page runs it (its D, P and on stand in) ----------
-const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, ui: {}, on() {}, emit() {}, window: {}, console };
+const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, ui: {}, FIELDS: {}, on() {}, emit() {}, window: {}, console };   /* FIELDS: core/catalogues.js's element kinds (scope.js declares their words; none here) */
 vm.createContext(cx); ['core/util.js', 'core/scope.js', 'core/theme.js', 'core/profile.js', 'services/language.js', 'services/motion.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
 cx.scopeExpandAll();   /* as core/boot.js does: the declared fields in their cells */
 const D = cx.D;

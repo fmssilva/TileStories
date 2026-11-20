@@ -18,15 +18,18 @@ let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.lo
 let src = fs.readFileSync(path.join(LAB, 'src', 'services', 'language.js'), 'utf8');
 if (process.env.MUTATE) {
   const mut = [['nr=langs.near!=="fallback"&&list.filter', 'nr=list.filter'],
-    ['for(var k in o)if(Array.isArray(o[k]))return[];return ""}', 'var fb=o[D.wall.langs.fallback];if(fb!=null&&String(fb).trim()!=="")return fb;for(var k in o)if(Array.isArray(o[k]))return[];return ""}'],
+    ['return v!=null&&String(v).trim()!==""?v:""}', 'return v!=null&&String(v).trim()!==""?v:(scopeWordCell(o,{lang:D.wall.langs.fallback,audience:aud||audienceNow()})||"")}'],
     ['return p.by.hasOwnProperty(lang)?p.by[lang]:p.plain', 'return p.by.hasOwnProperty(lang)?p.by[lang]:p.by.en'],
     ['try{return fn()}finally{LANG_FORCE=keep}', 'var r=fn();LANG_FORCE=keep;return r']];
   mut.forEach(m => { if (src.indexOf(m[0]) < 0) { console.log('MUTATION NOT APPLIED: ' + m[0]); process.exit(1) } src = src.replace(m[0], m[1]) });
   console.log('MUTATION: another region always used, the fallback standing in for an empty word, English\'s pack for a language with none, withLang not put back');
 }
-const cx = { D: { wall: {}, app: {} }, P: { profile: { lang: '' } }, LAB: {}, console, Intl, navigator: { language: 'en-US' } };
+/* wordFor reads a word's cell (core/scope.js scopeWordCell, the real one: FIELDS stands in for core/catalogues.js's element kinds, none
+   here) for the audience now (core/profile.js audienceNow: the visitor's default, Expert, stands in) */
+const cx = { D: { wall: {}, app: {} }, P: { profile: { lang: '' } }, LAB: {}, FIELDS: {}, audienceNow: () => 'expert', console, Intl, navigator: { language: 'en-US' } };
 vm.createContext(cx);
 vm.runInContext(fs.readFileSync(path.join(LAB, 'src', 'core', 'ext.js'), 'utf8'), cx);
+vm.runInContext(fs.readFileSync(path.join(LAB, 'src', 'core', 'scope.js'), 'utf8'), cx);
 vm.runInContext(src, cx);
 const run = s => vm.runInContext(s, cx);
 const WALL = () => ({ list: [{ code: 'en', name: 'English', locale: 'en-GB' }, { code: 'pt', name: 'Português (Portugal)', locale: 'pt-PT' }], fallback: 'en', opensIn: 'phone', near: 'use' });

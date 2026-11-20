@@ -138,11 +138,14 @@ const url = labUrl('#probe');
   await quizTo('D.guide.ask="ai";window.__calls=[];sampleFn=function(pr){window.__calls.push(String(pr));return Promise.resolve({text:"For about 250 years the kings of Portugal lived here. They loved the light on the river."})};');
   await typeQ('Did the kings like it here?'); await until('window.__calls.length>0&&!G.busy', 5000);
   const ns3 = await R('[G.answer,' + spoil + ',/THE ANSWER, never to be said[^“]*“About 250 years”/.test(window.__calls[0]||"")]');
-  const ns4 = await R('var q=D.tour.tourQ.g1,g={kind:"quiz",q:q.q.pt,opts:q.a.map(function(a){return a.pt}),ok:q.ok,lad:{}},k=gaKeys(g);[gaSpoils("Os reis viveram aqui duzentos e cinquenta anos.",k),gaSpoils("Viveram aqui cerca de 250 anos.",k),gaSpoils("Os reis gostavam do rio.",k)]');
+  const ns4 = await R('var q=D.tour.tourQ.g1,g={kind:"quiz",q:wordFor(q.q,"pt"),opts:q.a.map(function(a){return wordFor(a,"pt")}),ok:q.ok,lad:{}},k=gaKeys(g);[gaSpoils("Os reis viveram aqui duzentos e cinquenta anos.",k),gaSpoils("Viveram aqui cerca de 250 anos.",k),gaSpoils("Os reis gostavam do rio.",k)]');
   await R('D.guide.ask="search";sampleFn=null;P.profile.lang="en";""');
   // round 21 (G.1): a question about something else is answered without the quiz's answer; when nothing else is left to say, the warm
   // after-the-quiz line (it was hint 1's where to look)
-  ok('[no spoiler] the quiz paused on “How long was the palace the royal home?”: “Who lived here?” answered with no 250 in figures or words (round 21: the warm “after the quiz” line, not hint 1\'s where to look), the question still open', ns1[0] === "I'd love to, but that would give our quiz away. Ask me again once you've answered!" && !ns1[1] && ns1[2] && ns1[3] == null, ns1);
+  // Expert's own story words (merge P3.5b3b: the texts are Expert's) answer “Who lived here?” with the court moving to the river, which
+  // holds no 250: so the answer is that passage, not the warm after-the-quiz line (kept for a question with nothing else to say)
+  const r2en = await R('wordFor(byId(D.poi.story,"r2").c.text,"en")');
+  ok('[no spoiler] the quiz paused on “How long was the palace the royal home?”: “Who lived here?” answered with no 250 in figures or words (Expert\'s story: Manuel I moved the court to the river), the question still open', ns1[0] === r2en && !/250|two hundred and fifty/i.test(ns1[0]) && !ns1[1] && ns1[2] && ns1[3] == null, ns1);
   ok('[no spoiler] the same in Portuguese: “Quem viveu aqui?” with no 250 nor “duzentos e cinquenta”', !!ns2[0] && !ns2[1] && ns2[2], ns2);
   ok('[no spoiler] the model\'s answer (stubbed) said without its sentence that gives the answer, the next one kept and (round 21) the warm line that the rest waits for the quiz; the model told the answer it must never say', ns3[0] === "They loved the light on the river. The rest would give our quiz away: ask me again once you've answered!" && !ns3[1] && ns3[2], ns3);
   ok('[no spoiler] the check in Portuguese, figures and words: “duzentos e cinquenta” and “250” caught, a sentence without them kept', ns4[0] === true && ns4[1] === true && ns4[2] === false, ns4);
@@ -170,7 +173,7 @@ const url = labUrl('#probe');
   const score = await R('JSON.stringify(G.gd.plan&&G.gd.plan.quizScore)');
   ok('[ladder] hint 1, the question\'s own written hint: “Here\'s a little clue: Think of where the king\'s ships were sailing home from.”; I\'ll try: back to the same question, unanswered', own === "Here's a little clue: Think of where the king's ships were sailing home from." && tried[0] === 1 && tried[1] == null && !tried[2], { own, tried });
   ok('[ladder] the told question never earns its star: the quiz\'s score for What next?\'s header 2 of 3 with the two others right', score === '{"right":2,"n":3}', score);
-  const pt = await R('var q=D.tour.tourQ.g4,g={kind:"quiz",q:q.q.pt,opts:q.a.map(function(a){return a.pt}),ok:q.ok,hint:q.hint.pt,lad:{}},k=gaSample("pt");[gaStepWords(1,g,"pt"),gaStepWords(1,k,"pt"),gaStepWords(2,k,"pt"),gaStepWords(3,k,"pt")]');
+  const pt = await R('var q=D.tour.tourQ.g4,g={kind:"quiz",q:wordFor(q.q,"pt"),opts:q.a.map(function(a){return wordFor(a,"pt")}),ok:q.ok,hint:wordFor(q.hint,"pt"),lad:{}},k=gaSample("pt");[gaStepWords(1,g,"pt"),gaStepWords(1,k,"pt"),gaStepWords(2,k,"pt"),gaStepWords(3,k,"pt")]');
   ok('[ladder] the words in Portuguese: its own hint, where to look, one wrong answer out, the choice', pt[0] === 'Aqui vai uma pequena pista: Pense de onde voltavam os navios do rei.' && pt[1] === 'Espreite “Duzentos e cinquenta anos à beira-rio”: a resposta está lá escondida.' && pt[2] === 'Não é D. José I, isso posso dizer-lhe.' && pt[3] === 'Quer que lhe diga? Assim esta não ganha a estrela.', pt);
   // the card's own quiz: the block found in the story, Show me there (the story page), back where the card was
   await playQuiz(); const kTop = await kqTop(); await tap('.gbtn-wrap .gbtn'); await until('!!ph.querySelector(".gbmenu")', 2000); await tap('.gbmenu [data-gbgo="ask"]'); await until('G.ga.on', 2000); await p.keyboard.type('Which king moved the court to the river?'); await p.keyboard.press('Enter'); await until('G.ga.step===1', 4000);
@@ -217,7 +220,7 @@ const url = labUrl('#probe');
   await R('if(G.ga.on)gaEnd("test");if(G.on)stopTour();LAB.rowDemo=false;D.guide.gaBack=false;ui.tab="places";ui.sel.gstep="g1";ui.op=Object.assign(ui.op||{},{m3:true});renderEditor();""'); await W(400);
   const hin = '#ed input[data-path="D.tour.tourQ.g1.hint.en"]'; const hasH = await p.locator(hin).count();
   if (hasH) { await p.fill(hin, 'Count the kings, not the stones.'); await p.locator(hin).press('Tab'); await p.click('#ed [data-gahrev="g1|en"][data-v="true"]'); }
-  const hrev = await R('[D.tour.tourQ.g1.hint&&D.tour.tourQ.g1.hint.en,D.tour.tourQ.g1.hrev&&D.tour.tourQ.g1.hrev.en]');
+  const hrev = await R('[D.tour.tourQ.g1.hint&&wordFor(D.tour.tourQ.g1.hint,"en"),D.tour.tourQ.g1.hrev&&D.tour.tourQ.g1.hrev.en]');
   await quizTo('D.tour.tourQ.g1.hint={en:"Count the kings, not the stones.",pt:""};D.tour.tourQ.g1.hrev={en:true,pt:false};'); await typeQ('How long was the palace the royal home?'); await until('G.ga.step===1', 4000); const hs = await R('G.answer');
   ok('[editor] Specific Marker › Guide script: a question\'s own hint typed (real keys) and Reviewed: the next ask about it says it', hasH && hrev[0] === 'Count the kings, not the stones.' && hrev[1] === true && hs === "Here's a little clue: Count the kings, not the stones.", { hasH, hrev, hs });
   await R('ui.tab="guide";renderEditor();""');

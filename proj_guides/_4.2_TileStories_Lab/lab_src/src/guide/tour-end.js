@@ -116,6 +116,8 @@ function teNear(poi,lang){poi=poi||svPoi();lang=lang||langNow().lang;var c=teCfg
   if(c.teNearRule==="d")list=picks.map(function(id){return byId(ps,id)}).concat(rest).sort(function(a,b){return teDist(a,me)-teDist(b,me)}).map(function(p){return{p:p,how:"near"}});
   /* the developer (2026-11-12): the points with a card and a tour always first, then the places without one, each in the order above */
   list=list.filter(function(x){return!!POINTS[x.p.id]}).concat(list.filter(function(x){return!POINTS[x.p.id]}));
+  /* only the places shown to this visitor (a place's tags, core/scope.js scopeShown: its visit lengths and audiences, merge P3.5b6) */
+  list=list.filter(function(x){return scopeShown(x.p)});
   return list.slice(0,Math.max(3,Math.min(5,+c.teNearN||3))).map(function(x){var p=x.p,cw=x.how==="cat"&&D.words.tx["te_why_"+p.cat]?wordIn(D.words.tx["te_why_"+p.cat],lang):"";
     return{id:p.id,name:wordIn(p.name,lang),how:x.how,why:cw||fmt(wordIn(D.words.tx[x.how==="pick"?"te_why_pick":"te_why_near"],lang),teLenWord(p.id,lang)),card:!!POINTS[p.id],d:Math.round(teDist(p,me))}})}
 /* a point's picture: its hero's crop of the wall (a point with no card: the wall around it), else its hero's picture. Unity: a uvRect */
@@ -256,7 +258,7 @@ function teRingSel(key){key=String(key||"");if(/teWhere|teBlock/.test(key)){var 
   if(/teSec\.qs|teQs|tq/.test(key))return".te-qs|.tepanel|.tepill";if(/teSec\.ask/.test(key))return".te-ask|.tepanel|.tepill";if(/teSec\.near|teNear|tePicks/.test(key))return".te-near|.tepanel|.tepill";
   if(/teSec\.act/.test(key))return".te-acts|.tepanel|.tepill";if(key==="asks")return".tebub|.teazu|.tepanel";if(/teStart/.test(key))return".tepill|.tepanel";return".tepanel|.tepill|.gdock|.gask"}
 /* each row's demo: the tour's last step played (its line said), then the end as configured, the part the row changes ringed */
-function teEndStep(){return(D.tour.guideSteps||[]).filter(function(s){return s.act==="end"&&!s.skip}).pop()||null}
+function teEndStep(){return(D.tour.guideSteps||[]).filter(function(s){return s.act==="end"&&scopeShownSome(s)}).pop()||null}
 function teDemo(key,o){o=o||{};if(G.on)stopTour();var st=teEndStep();goScreen("card",{stop:"full"});setOverlay("settings",false);P.introSeen=true;G.te.demoKey=key;G.te.lineForce=o.line||null;
   if(!st){renderPhone(false);G.te.demoKey=null;if(typeof gdChip==="function"){gdChip("This tour has no end step (Places › Guide script: Does = The end)");clearTimeout(G.teChipT);G.teChipT=setTimeout(function(){gdChip(null)},3200)}return}
   renderPhone(false);G.demoTour=true;try{startTour({id:st.id})}finally{G.demoTour=false}}

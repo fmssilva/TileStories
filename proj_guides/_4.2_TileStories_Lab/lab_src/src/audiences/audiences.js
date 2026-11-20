@@ -1,5 +1,6 @@
-/* Audiences: Who's exploring (the one question: Expert, Fun, Skip; call 38), the blocks each audience is shown (until P3.5b6's tags)
-   and the guide's steps per time. Each audience's words are the content words' cells (core/scope.js, merge P3.5b5: a content word is a Language · Audience cell table, edited with the scope bar). The model itself (P.profile, D.app.audiences, D.app.times, the resolution)
+/* Audiences: Who's exploring (the one question: Expert, Fun, Skip; call 38), and what shows (merge P3.5b6, call 34): the content's
+   tags applied on the phone (the card's blocks and story rows, the tour's steps) and edited in the Editor (each kind's tags, its chip,
+   its dimmed row). Each audience's words are the content words' cells (core/scope.js, merge P3.5b5: a content word is a Language · Audience cell table, edited with the scope bar). The model itself (P.profile, D.app.audiences, D.app.times, the resolution)
    is core/profile.js; the definitions' rows are App › Profiles (editor/app-tab.js), which this module fills with Who's exploring.
    Each audience's Guidance preset (App › Profiles › Audience › Guidance preset: Expert → First visit, Fun → Family):
    the audience set (Who's exploring, Settings, the profile bar) is the point audience.set, which the guidance joins to write that preset
@@ -12,18 +13,23 @@ COMP.s8onb=["Profiles","Who's exploring"];COMP.s8set=["Profiles","Audience in Se
 FOCUS.s8onb=["card",".hero","half"];FOCUS.s8set=["card",".hero","half"];FOCUS.s8look=["story",'[data-ref="r:r2"]',"full"];
 /* where Who's exploring is asked (round 8): the first pages, the first card, or never (every visitor on the default audience) */
 var AUD_WHERE=[["start","At the app's start"],["card","On the first card"],["never","Never (the default)"]];
-/* the guide's steps per time: a step may be left out on a short tour (Quick), or told only on a deep one (Deep) */
-(function(){var by=function(id){return byId(D.tour.guideSteps,id)};if(by("g5"))by("g5").len="notquick";if(by("g8"))by("g8").len="notquick";var j=D.tour.guideSteps.findIndex(function(s){return s.id==="g7"});
-  if(j>=0&&!by("g7x"))D.tour.guideSteps.splice(j+1,0,{id:"g7x",view:"story",ref:"r:r9",act:"show",len:"deep",text:T("What was lost with it: the library of some seventy thousand books and the royal archive, burnt in the fire that followed the earthquake.","O que se perdeu com ele: a biblioteca de cerca de setenta mil livros e o arquivo real, queimados no incêndio que se seguiu ao terramoto.")})})();
-function stepFits(st){var t=lengthDef(),ok=!audienceDef().hidden[st.ref]&&(st.len==="deep"?t.deepDive:st.len==="notquick"?!t.shortTour:true);return pipe("stepFits.ok",ok,st)}
+/* ----- what shows (merge P3.5b6, call 34): each block, story row, guide step and place carries its tags; core/scope.js has the one
+   reader (scopeShown), the one write (scopeTagSet) and the migration of the stores they replaced (scopeTagsMigrate). Unity: ShownRule
+   over each item's ShownTags ----- */
+// The item a ref names on the open point: a block ("b:<id>"), a story row ("r:<id>"), a step ("g:<id>"), a place ("p:<id>"); null for
+// any other ref (the hero, a section: nothing to restrict)
+function tagItem(ref){var m=/^([brgp]):(.+)$/.exec(String(ref||""));if(!m)return null;
+  return byId(m[1]==="b"?D.poi.card:m[1]==="r"?D.poi.story:m[1]==="g"?(ui.fullSteps||D.tour.guideSteps):(D.wall.wallPois||[]),m[2])||null}
+/* a step is told when its own tags and the block or row it shows are shown to this visitor; then the other modules' rules (stepFits.ok) */
+function stepFits(st){var ctx=scopeNow(),ok=scopeShown(st,ctx)&&scopeShown(tagItem(st.ref),ctx);return pipe("stepFits.ok",ok,st)}
 on("startTour.before",function(){if(!ui.howSaved&&!ui.fullSteps){ui.fullSteps=D.tour.guideSteps;D.tour.guideSteps=ui.fullSteps.filter(stepFits)}});
 on("stopTour.after",function(){if(ui.fullSteps){D.tour.guideSteps=ui.fullSteps;ui.fullSteps=null}});
-/* ----- the card for an audience: its hidden blocks only (an audience changes no design: call 37 a; the design varies by Style and Mode) ----- */
+/* ----- the card for an audience and a visit length: the blocks and story rows its tags leave out are not drawn (an audience changes no
+   design: call 37 a) ----- */
 on("renderPhone.before",function(keep,cx){var a=cx.aud=audienceNow(),A=D.app.audiences[a];
   /* the audience set, or its Guidance preset changed: the guidance writes that preset (audience.set) */
-  var gp=a+"|"+(A.guidancePreset||"");if(ui.audGd!==gp){ui.audGd=gp;emit("audience.set",a,A.guidancePreset)}});on("renderPhone.after",function(keep,cx){var a=cx.aud;
-  var A=D.app.audiences[a];
-  var hide=A.hidden||{};scr.querySelectorAll("[data-ref]").forEach(function(el){var h=!!hide[el.dataset.ref];el.classList.toggle("audhidden",h)});
+  var gp=a+"|"+(A.guidancePreset||"");if(ui.audGd!==gp){ui.audGd=gp;emit("audience.set",a,A.guidancePreset)}});on("renderPhone.after",function(keep,cx){
+  var ctx=scopeNow();scr.querySelectorAll('[data-ref^="b:"],[data-ref^="r:"]').forEach(function(el){el.classList.toggle("tagout",!scopeShown(tagItem(el.dataset.ref),ctx))});
   var ask=D.app.onboarding.askAudience==="card"&&!P.profile.asked&&ui.view==="card"&&ui.stop!=="closed"&&ui.stop!=="peek",ob=ph.querySelector(".onb:not(.onb-start)");if(!ask&&ob)ob.remove();else if(ask&&!ob)onbShow()});
 /* ----- the first card: "Who's exploring?" One screen, two choices, Skip = the default audience (Expert) ----- */
 /* each audience's UI icon (components/registry.js's UI_ICONS) */
@@ -46,22 +52,24 @@ edPart("s8set",function(){return comp("s8set","in the visitor's Settings: who's 
 on("edCard.html",function(h){var sec=fo("s8","See it as",["new","NEW"],'<div class="note">Who is visiting (the audiences, their time, Who\'s exploring) is the App tab\'s Profiles.</div>',1);
   var d=document.createElement("div");d.innerHTML=h;var g=d.querySelector('[data-fo="s7"]');if(g)g.insertAdjacentHTML("afterend",sec);else{var i=d.innerHTML.lastIndexOf('<div class="json">');d.innerHTML=d.innerHTML.slice(0,i)+sec+d.innerHTML.slice(i)}
   return d.innerHTML});
-function blockRefs(){var out=[];(D.poi.card||[]).forEach(function(b){out.push({ref:"b:"+b.id,label:(b.kind||"Block")+" · "+b.id.replace(/^b_/,"")})});return out}
-/* Places › 3.3.7 Card › Shown to each audience: each block, shown or hidden for each audience (D.app.audiences[a].hidden; P3.5b6 makes
-   it a tag on the block). A step's Visit length sits in its slot of 3.3.8 */
+/* ----- the tags in the Editor (EDITOR_INDEX §1.4 "Shown"): one widget, editor/kit.js kTags, in each item's own foldout (a block's in
+   3.3.7 The blocks, a story row's in 3.3.7 Pages › Story, a step's in 3.3.8, written by guide/tour.js; a place's in 3.3.1); the passive
+   chip on a restricted item's row and its row dimmed, with the reason, when the scope bar's Visit length · Audience leaves it out ----- */
 on("edMarker.html",function(h0){var d=document.createElement("div");d.innerHTML=h0;
-  var t='<div class="note">Which blocks each audience is shown on this point (a block hidden for one audience is not on its card).</div><table class="tbl cov"><thead><tr><th>Block</th>'+PROFILE_AUDIENCES.map(function(a){return'<th>'+AUDN[a]+'</th>'}).join("")+'</tr></thead><tbody>'+
-    blockRefs().map(function(b){return'<tr><td>'+esc(b.label)+'</td>'+PROFILE_AUDIENCES.map(function(a){var h=!!D.app.audiences[a].hidden[b.ref];return'<td><button type="button" class="covc '+(h?"hidden":"default")+'" data-ovh="'+b.ref+'|'+a+'">'+(h?"Hidden":"Shown")+'</button></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
-  var sec=fo("m4","Shown to each audience",["new","NEW"],t,1);var i=d.innerHTML.lastIndexOf('<div class="json">');var html=i<0?d.innerHTML+sec:d.innerHTML.slice(0,i)+sec+d.innerHTML.slice(i);
-  d.innerHTML=html;var st=ui.sel.gstep&&byId(ui.fullSteps||D.tour.guideSteps,ui.sel.gstep),slot=st&&d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');
-  if(slot)slot.insertAdjacentHTML("afterbegin",row("Visit length",kSelectTag('data-glen="'+st.id+'"')+[["","Every time"],["notquick","Not on Quick"],["deep","Deep only"]].map(function(o){return'<option value="'+o[0]+'"'+((st.len||"")===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>',"Which times tell this step: every one, all but Quick (App › Profiles › Time › A short tour), or Deep only (Deep dive)."));
+  d.querySelectorAll('tr.pick[data-pick="cblock"],tr.pick[data-pick="row"]').forEach(function(tr){var bk=tr.dataset.pick==="cblock",ref=(bk?"b:":"r:")+tr.dataset.id,it=tagItem(ref);if(!it)return;
+    var td=tr.children[bk?2:1],mk=kTagMarks(it);if(td&&mk){td.insertAdjacentHTML("beforeend",mk);td.classList.add("tagcell")}if(kTagWhy(it))tr.classList.add("tagdim");
+    if(bk?ui.sel.cblock!==it.id:ui.sel.row!==it.id)return;
+    for(var n=tr.nextElementSibling;n&&n.classList.contains("slot");n=n.nextElementSibling){if(n.querySelector(".picker"))continue;
+      var f=bk?n.querySelector(".fields"):n.lastElementChild;if(f)f.insertAdjacentHTML("afterbegin",kTagsRow(it,ref));break}});
   return d.innerHTML});
-ed.addEventListener("click",function(e){var t=e.target.closest("[data-ovh],[data-onbtry]");if(!t)return;e.stopPropagation();var q;
-  if(t.dataset.onbtry){audWhereShow();return}
-  if(t.dataset.ovh){q=t.dataset.ovh.split("|");var h=D.app.audiences[q[1]].hidden;if(h[q[0]])delete h[q[0]];else h[q[0]]=1;renderAll(true)}},true);
-ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset)return;
-  if(t.dataset.glen){e.stopImmediatePropagation();var st=byId(ui.fullSteps||D.tour.guideSteps,t.dataset.glen);if(t.value)st.len=t.value;else delete st.len}},true);
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|D\\.app\\.onboarding\\.askAudience|D\\.app\\.audiences\\.\\w+\\.(guidancePreset|character|mascotLife|hidden)|D\\.app\\.times\\."));
+/* a place's tags: Places › 3.3.1 Identity of the open POI (editor/tree.js places the part) */
+function tagPlaceNow(){return byId(D.wall.wallPois||[],ui.m&&ui.m.poi||"painting")}
+edPart("tags:place",function(){var p=tagPlaceNow();return p?kTagsRow(p,"p:"+p.id):""});
+/* a chip of the tags: the one write (scopeTagSet), one Undo step (the Editor's write point), the phone at once */
+ed.addEventListener("click",function(e){var b=e.target.closest("[data-tag]");if(!b)return;e.stopPropagation();if(b.disabled)return;var q=b.dataset.tag.split("|"),it=tagItem(q[0]);
+  if(it&&scopeTagSet(it,q[1],q[2]))renderAll(true)},true);
+ed.addEventListener("click",function(e){var t=e.target.closest("[data-onbtry]");if(!t)return;e.stopPropagation();audWhereShow()},true);
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|D\\.app\\.onboarding\\.askAudience|D\\.app\\.audiences\\.\\w+\\.(guidancePreset|character|mascotLife)|D\\.app\\.times\\."));
 /* each row's demo: the card as that audience sees it; the first-card question */
 /* Where to ask (and its Try): where the question appears now. At the app's start: the first pages from Who's exploring (Guide › Guidance ›
    First pages); On the first card: the card's screen; Never: no question, a chip says so */

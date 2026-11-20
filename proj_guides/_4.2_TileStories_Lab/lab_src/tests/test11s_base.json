@@ -1,0 +1,578 @@
+{
+ "now": {
+  "expert|quick": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_quiz",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r3",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g6",
+    "g7",
+    "g10"
+   ],
+   "pace": "short",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "expert|classic": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_quiz",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r3",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g8",
+    "g10"
+   ],
+   "pace": "short",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "expert|deep": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_quiz",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r3",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g7x",
+    "g8",
+    "g10"
+   ],
+   "pace": "deep",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "fun|quick": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_quiz",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r3",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g6",
+    "g7",
+    "g10"
+   ],
+   "pace": "short",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "fun|classic": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_quiz",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r3",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g8",
+    "g10"
+   ],
+   "pace": "short",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "fun|deep": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_quiz",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r3",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g7x",
+    "g8",
+    "g10"
+   ],
+   "pace": "deep",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  }
+ },
+ "old": {
+  "expert|quick": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_quiz",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r3",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g4",
+    "g6",
+    "g7",
+    "g10"
+   ],
+   "pace": "short",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "expert|classic": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_quiz",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r3",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g8",
+    "g10"
+   ],
+   "pace": "short",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "expert|deep": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_quiz",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r3",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g7x",
+    "g8",
+    "g10"
+   ],
+   "pace": "deep",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "fun|quick": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g4",
+    "g6",
+    "g7",
+    "g10"
+   ],
+   "pace": "short",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "fun|classic": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g8",
+    "g10"
+   ],
+   "pace": "short",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  },
+  "fun|deep": {
+   "blocks": [
+    "b:b_guide",
+    "b:b_facts",
+    "b:b_fun",
+    "b:b_story",
+    "b:b_ba",
+    "b:b_gal",
+    "b:b_audio",
+    "b:b_info"
+   ],
+   "rows": [
+    "r:r1",
+    "r:r2",
+    "r:r4",
+    "r:r5",
+    "r:r6",
+    "r:r7",
+    "r:r8",
+    "r:r9",
+    "r:r10",
+    "r:r11"
+   ],
+   "steps": [
+    "g0",
+    "g1",
+    "g2",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "g7x",
+    "g8",
+    "g10"
+   ],
+   "pace": "deep",
+   "pins": [
+    "painting",
+    "torreao",
+    "square"
+   ],
+   "near": [
+    "torreao",
+    "square",
+    "river"
+   ]
+  }
+ }
+}

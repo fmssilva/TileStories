@@ -88,7 +88,7 @@ const url = labUrl('#probe');
 
   // ---------- [xl] measured ----------
   const measure = `(function(root){var vis=function(e){var s=getComputedStyle(e);return s.display!=="none"&&s.visibility!=="hidden"&&+s.opacity>0.05},clip=[],texts=[];
-    root.querySelectorAll("*").forEach(function(e){if(!vis(e)||e.closest(".audhidden,#ptool")||(e.closest(".bc")&&!e.closest(".on")))return;var own=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1});if(!own)return;
+    root.querySelectorAll("*").forEach(function(e){if(!vis(e)||e.closest(".tagout,#ptool")||(e.closest(".bc")&&!e.closest(".on")))return;var own=[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim().length>1});if(!own)return;
       var s=getComputedStyle(e),r=e.getBoundingClientRect();if(r.width<2||r.height<2)return;
       /* a teaser that fades out by design (a mask: the Story preview's capfade) is cut on purpose, not clipped */
       if((s.webkitMaskImage||s.maskImage||"none")!=="none")return;

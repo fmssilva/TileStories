@@ -95,10 +95,9 @@ function appAudienceTable(){var cell=function(a,f,opts){return psel("D.app.audie
   rows=pipe("appAudienceRows",rows);
   return '<table class="tbl"><thead><tr><th style="width:22%"></th>'+PROFILE_AUDIENCES.map(function(a){return'<th>'+AUDN[a]+(a===D.app.defaultAudience?" (default)":"")+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
     rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td>'+PROFILE_AUDIENCES.map(function(a){return'<td>'+r[1](a)+'</td>'}).join("")+'<td>'+help(r[2])+'</td></tr>'}).join("")+'</tbody></table>'}
-function appTimeTable(){var T=D.app.times,f=function(k,key){return pseg("D.app.times."+k+"."+key,["true","false"],["Yes","No"])};
-  var rows=[["About",function(k){return pslider("D.app.times."+k+".minutes",5,120,5)},"About how long, in minutes: shown under Settings' visit length."],
-    ["A short tour",function(k){return f(k,"shortTour")},"Leaves out the guide's steps marked Not on Quick (Guide script › a step's Visit length)."],
-    ["Deep dive",function(k){return f(k,"deepDive")},"Adds the steps marked Deep only, and Tell me more offers its deep parts."]];
+/* the visit lengths, in order (merge P3.5b6: what each one shows is the content's tags, From Quick · From Classic · Deep only, edited on
+   each block, story row, step and place: editor/kit.js kTags; no visit length holds a flag of what it shows) */
+function appTimeTable(){var rows=[["About",function(k){return pslider("D.app.times."+k+".minutes",5,120,5)},"About how long, in minutes: shown under Settings' visit length. What each visit length shows is each item's own Shown (From Quick, From Classic, Deep only), in Places."]];
   return '<table class="tbl"><thead><tr><th style="width:22%"></th>'+PROFILE_LENGTHS.map(function(k){return'<th>'+{quick:"Quick",classic:"Classic",deep:"Deep"}[k]+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
     rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td>'+PROFILE_LENGTHS.map(function(k){return'<td>'+r[1](k)+'</td>'}).join("")+'<td>'+help(r[2])+'</td></tr>'}).join("")+'</tbody></table>'}
 /* ----- The visitor's defaults (merge P3.5b2a, call 33 e; EDITOR_INDEX 1.1): each dimension's option the phone starts on, one row each,

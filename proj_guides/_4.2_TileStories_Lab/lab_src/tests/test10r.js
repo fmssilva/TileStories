@@ -26,7 +26,7 @@ if (process.env.MUTATE) {
   mut.forEach(m => { if (src.indexOf(m[0]) < 0) { console.log('MUTATION NOT APPLIED: ' + m[0]); process.exit(1) } src = src.replace(m[0], m[1]) });
   console.log('MUTATION: the phone ignored, Calm stopping the transitions, Cuts ignored, an unknown kind played');
 }
-const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, on() {}, emit() {}, window: {}, console };
+const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, FIELDS: {}, on() {}, emit() {}, window: {}, console };   /* FIELDS: core/catalogues.js's element kinds (scope.js declares their words; none here) */
 vm.createContext(cx);
 ['core/ext.js', 'core/scope.js', 'core/theme.js', 'core/profile.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), cx));
 vm.runInContext(src, cx);

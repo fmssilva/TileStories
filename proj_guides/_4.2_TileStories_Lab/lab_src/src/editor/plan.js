@@ -79,8 +79,8 @@ function edNodeHtml(cx,n,body){var kids=edNodesOf(n.tab,n.id).map(function(k){re
   return fo(edNodeFo(n),edNodeTitle(n),null,inner||" ",1).replace("<span class=\"sp\"></span>","<span class=\"sp\"></span>"+cnt+(cx.badge[edNodeFo(n)]||cx.badge[(ED_PLAN[n.id]||[{}])[0].all]||""))}
 // A list node's items, each a level-2 line (its title, sub, count and the actions on its line); only the item being edited holds the
 // node's parts (they edit that item: the open point's D.poi, the one wall)
-function edItems(its,inner){return its.map(function(it){var h=fo(it.fo,esc(it.title)+(it.sub?' <span class="sub">· '+esc(it.sub)+'</span>':""),null,it.cur?inner||" ":" ",2,null,it.actions)
-    .replace("<span class=\"sp\"></span>","<span class=\"sp\"></span>"+(it.count?edCountTag(it.count):""));return it.cur?h.replace('data-fo="'+it.fo+'"','data-fo="'+it.fo+'" data-cur="1"'):h}).join("")}
+function edItems(its,inner){return its.map(function(it){var h=fo(it.fo,esc(it.title)+(it.sub?' <span class="sub">· '+esc(it.sub)+'</span>':"")+(it.marks||""),null,it.cur?inner||" ":" ",2,null,it.actions)
+    .replace("<span class=\"sp\"></span>","<span class=\"sp\"></span>"+(it.count?edCountTag(it.count):""));if(it.dim)h=kTagDimFo(h);return it.cur?h.replace('data-fo="'+it.fo+'"','data-fo="'+it.fo+'" data-cur="1"'):h}).join("")}
 /* a built node's TODO lines, after its parts (and after what a joiner put in it: the guide's sections are filled once placed); a list
    node's in the item being edited */
 function edTodos(t,tab){ED_NODES.forEach(function(n){if(n.tab!==tab||n.planned||!n.todo)return;var x=t.querySelector('[data-node="'+cssq(n.id)+'"]'),inn=x&&(n.list?x.querySelector(":scope > .inner > details[data-cur] > .inner"):x.querySelector(":scope > .inner"));

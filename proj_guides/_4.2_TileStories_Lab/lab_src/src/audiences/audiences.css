@@ -1,5 +1,5 @@
-/* Audiences: an audience changes only content (call 37 a), never a design value: a hidden block is not drawn. */
-.audhidden{display:none!important}
+/* What shows (merge P3.5b6): a block or a story row its tags leave out for this visitor (core/scope.js scopeShown) is not drawn. */
+.tagout{display:none!important}
 /* Who's exploring: one screen over the card (the sheet's ground), the choice's three option cards, Skip a text button */
 .onb{position:absolute;inset:0;z-index:var(--ts-layer-dialog);background:var(--ts-sheet-open);display:flex;align-items:center;justify-content:center;padding:var(--ts-space-5);animation:onbin var(--ts-duration-slow) var(--ts-ease)}
 /* tween: it rises in */
@@ -11,10 +11,6 @@
 .onb-note{text-align:center}
 .ts-motion-reduced .onb{animation:none}
 /* LAB ONLY { */
-/* Specific Marker > 4 · Audiences: the coverage cells */
-.cov .covc{appearance:none;border:1px solid transparent;border-radius:8px;padding:5px 8px;font:600 calc(11px*var(--ts-text-step,1))/1.2 var(--ui,inherit);cursor:pointer;width:100%;text-align:left;background:rgba(127,127,127,.12);color:inherit}
-.cov .covc.over{background:rgba(46,160,90,.18)}.cov .covc.stale{background:rgba(224,160,31,.25)}.cov .covc.draft{background:rgba(120,90,220,.22)}.cov .covc.hidden{background:rgba(200,60,60,.2)}.cov .covc.default{background:transparent;border-color:rgba(127,127,127,.3)}
-.cov .covc.sel{outline:2px solid #FFD98A}
 .ovx{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ovcol p{margin:4px 0;font-size:calc(12px*var(--ts-text-step,1))}.ovcol textarea{margin:4px 0}
 .ovflag{margin:6px 0;padding:6px 8px;border-radius:6px;background:rgba(224,160,31,.2);font-size:calc(12px*var(--ts-text-step,1))}.ovrev{display:flex;align-items:center;gap:6px;font-size:calc(12px*var(--ts-text-step,1))}
 /* } LAB ONLY */

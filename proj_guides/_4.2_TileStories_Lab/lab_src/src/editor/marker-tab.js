@@ -121,7 +121,8 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(m\.starter|"));
 edList("places:wall",function(){return[{fo:"wall:ribeira",title:"Ribeira",sub:"the wall this Lab edits",cur:true}]});
 edList("places:pois",function(){var cur=ui.m&&ui.m.poi||"painting",ps=poiList();
   return ps.map(function(p,i){var h=pointOf(p.id).hero||{},n=(pointOf(p.id).card||[]).length;
-    return{fo:"poi:"+p.id,title:(i+1)+". "+L(p.name),sub:L(h.eyebrow||""),count:n+(n===1?" block":" blocks"),cur:p.id===cur,
+    /* a place's tags (merge P3.5b6): its chip, and dimmed with the reason when the scope bar's options leave it out (editor/kit.js) */
+    return{fo:"poi:"+p.id,title:(i+1)+". "+L(p.name),sub:L(h.eyebrow||""),marks:kTagMarks(p),dim:!!kTagWhy(p),count:n+(n===1?" block":" blocks"),cur:p.id===cur,
       actions:'<span class="lmove">'+'<button class="ubtn sm" type="button" data-poimove="'+esc(p.id)+'|-1" title="Move earlier" aria-label="Move earlier"'+(i?"":" disabled")+'>&#8593;</button>'+
         '<button class="ubtn sm" type="button" data-poimove="'+esc(p.id)+'|1" title="Move later" aria-label="Move later"'+(i<ps.length-1?"":" disabled")+'>&#8595;</button></span>'}})});
 /* a POI's line opened by the developer: it becomes the current point; the other POIs' lines close (one point's sections at a time) */

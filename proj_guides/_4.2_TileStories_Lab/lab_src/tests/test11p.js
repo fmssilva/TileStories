@@ -51,7 +51,7 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   ok('[load] ...the late arrivals (voice sets, music, voices, Claude) fold into one draw after the load event', ld.all.filter(t => t > ld.loadAt).length === 1 && ld.sets > 0 && ld.tracks > 0, ld);
   if (MUT) await p.unroute(/tilestories-lab\.html/);
   if (MUT) {
-    await R('var _wc=scopeWordCell;scopeWordCell=function(w,c){return _wc(w,{lang:c.lang,audience:"expert"})};D.app.audiences.expert.hidden={"b:b_quiz":1};emit("profileChanged","test");""');
+    await R('var _wc=scopeWordCell;scopeWordCell=function(w,c){return _wc(w,{lang:c.lang,audience:"expert"})};byId(D.poi.card,"b_quiz").tags={aud:["fun"]};emit("profileChanged","test");""');
     console.log('MUTATION: Fun falls back to Expert\'s words; Expert keeps its hidden quiz; each late arrival redraws on its own');
   }
   const tabs = await R('JSON.stringify(ED_TABS.map(function(t){return t.id}))').then(JSON.parse), drawn = [];
@@ -121,15 +121,18 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   const vals = JSON.parse(await R(`(function(){var keep=JSON.stringify(P.profile),r={};
     PROFILE_AUDIENCES.forEach(function(a){P.profile.audience=a;emit("profileChanged","t");var auds={};
       Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id];if(it.auds)auds[id]=!!it.auds[a];if(it.aud)auds[id+".aud"]=it.aud===a});
-      r[a]={def:D.app.audiences[a],life:guideLife(),preset:D.app.audiences[a].guidancePreset,quizHidden:!!audienceDef().hidden["b:b_quiz"],items:auds}});
+      r[a]={def:D.app.audiences[a],life:guideLife(),preset:D.app.audiences[a].guidancePreset,quizHidden:!scopeShown(byId(D.poi.card,"b_quiz")),items:auds}});
     P.profile=JSON.parse(keep);emit("profileChanged","t");return JSON.stringify(r)})()`));
+  /* the base's audience definitions held the blocks each hid (empty for both); since P3.5b6 what shows is the content's tags, so the
+     definitions are compared without that store and the quiz's tags answer quizHidden */
+  ['expert', 'fun'].forEach(a => { delete BASE.values[a].def.hidden });
   const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
   ok('[values] Fun = Family\'s at HEAD: Lively, the Family preset, the quiz as Family\'s (shown), every guidance item as Family\'s (the treasure hunt its own)', same(vals.fun, BASE.values.fun) && vals.fun.items['hunt.aud'] === true, { now: vals.fun, head: BASE.values.fun });
   ok('[values] Expert = Explorer\'s at HEAD: the guide\'s liveliness, First visit, the quiz shown, Don\'t say it! on (Expert\'s Calm, Expert preset and hidden quiz dropped)', same(vals.expert, BASE.values.expert) && vals.expert.quizHidden === false && vals.expert.def.mascotLife === '', { now: vals.expert, head: BASE.values.expert });
   const quiz = {};
   for (const a of ['expert', 'fun']) {
     await bar(p, 'audience', a); await R('goScreen("card",{stop:"full",reset:true});renderPhone(false);""'); await W(400);
-    quiz[a] = await R('var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');q?(q.classList.contains("audhidden")?"hidden":"shown"):"none"');
+    quiz[a] = await R('var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');q?(q.classList.contains("tagout")?"hidden":"shown"):"none"');
   }
   ok('[values] on the phone at Full (real clicks on the bar): the quiz block shown for Expert and for Fun', quiz.expert === 'shown' && quiz.fun === 'shown', quiz);
   const sims = await R('JSON.stringify(GD_SIM_SCRIPTS.filter(function(s){return s.id==="solemn"||s.id==="expert"}).map(function(s){return s.id+":"+s.name+":"+(s.aud||"")}))');

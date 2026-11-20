@@ -45,7 +45,7 @@ const NEW = 'Uma frase nova, ainda sem áudio, que nenhum conjunto gravou.';
   ok('A recorded line plays its own file (no device voice)', r1[0] && r1[1] && r1[2] === 0, r1);
   ok('...Speaking now: "Recorded · Sonia · Raquel (Azure)"', r1[3] === 'Recorded · Sonia · Raquel (Azure)', r1[3]);
   // 3. a line the set lacks, no live key on this page: the device voice, and why
-  await R('window.KEEP=byId(D.tour.guideSteps,"g1").text.pt;byId(D.tour.guideSteps,"g1").text.pt=' + JSON.stringify(NEW)); await atStep('g1'); await W(700);
+  await R('window.KEEP=scopeWordCell(byId(D.tour.guideSteps,"g1").text,{lang:"pt",audience:audienceNow()});scopeWordSet(byId(D.tour.guideSteps,"g1").text,{lang:"pt",audience:audienceNow()},' + JSON.stringify(NEW) + ')'); await atStep('g1'); await W(700);
   const d1 = await R('[!G.recAudio,!!G.utter||!!G.timer,NOW()]');
   ok('A line not recorded, no live key here: the device voice says it', d1[0] && d1[1], d1);
   ok('...Speaking now: "The phone\'s voice (not recorded; no live key on this page)"', d1[2].indexOf("The phone's voice (not recorded; no live key on this page)") === 0, d1[2]);
@@ -82,7 +82,7 @@ const NEW = 'Uma frase nova, ainda sem áudio, que nenhum conjunto gravou.';
   const f1 = await R('[!G.recAudio,!!G.utter||!!G.timer,NOW()]');
   ok('The live voice refuses its key: the device voice says the line, and Speaking now says why', f1[0] && f1[1] && f1[2].indexOf("The phone's voice (not recorded; ElevenLabs failed)") === 0, f1);
   el.status = 200;
-  await R('stopTour();byId(D.tour.guideSteps,"g1").text.pt=KEEP');
+  await R('stopTour();scopeWordSet(byId(D.tour.guideSteps,"g1").text,{lang:"pt",audience:audienceNow()},KEEP)');
   // 7. a scroll-follow pause (the line's block scrolled away, none in view) pauses a recorded line where it is; Resume plays on; stop
   const follow = async () => { await R('window.STEPS=D.tour.guideSteps;D.tour.guideSteps=D.tour.guideSteps.filter(function(s){return s.id==="g1"||s.id==="g10"});D.guide.onScroll="follow";startTour()');
     await W(900); await R('window.scrollTo(0,0)'); const box = await p.locator('#ph').boundingBox(); await p.mouse.move(box.x + box.width / 2, box.y + 300);
@@ -93,13 +93,13 @@ const NEW = 'Uma frase nova, ainda sem áudio, que nenhum conjunto gravou.';
   ok('A scroll-follow pause pauses a recorded line (its audio paused where it was); Resume plays it on', sp[0] && sp[1] && sp[2] === true && sp[3] > 0 && sp2 === sp[3] && !sp3[0] && sp3[1] && sp3[2] > sp[3], [sp, sp2, sp3]);
   await R('window.A0=G.recAudio'); await p.locator('#ph [data-g="stop"]').first().click({ timeout: 4000 }).catch(() => {}); await W(300);
   ok('Stop silences a recorded line', await R('!G.on&&!G.recAudio&&!!A0&&A0.paused&&!G.utter'));
-  await R('D.tour.guideSteps=STEPS;byId(D.tour.guideSteps,"g1").text.pt=' + JSON.stringify(NEW)); await R('D.tour.guideSteps=D.tour.guideSteps.filter(function(s){return s.id==="g1"||s.id==="g10"});startTour()');
+  await R('D.tour.guideSteps=STEPS;scopeWordSet(byId(D.tour.guideSteps,"g1").text,{lang:"pt",audience:audienceNow()},' + JSON.stringify(NEW) + ')'); await R('D.tour.guideSteps=D.tour.guideSteps.filter(function(s){return s.id==="g1"||s.id==="g10"});startTour()');
   await until('G.recAudio&&G.utter&&G.utter.live&&G.recAudio.currentTime>.3', 8000);
   await R('window.scrollTo(0,0)'); { const box = await p.locator('#ph').boundingBox(); await p.mouse.move(box.x + box.width / 2, box.y + 300); for (let i = 0; i < 12; i++) { await p.mouse.wheel(0, 500); await W(60); } await until('G.paused', 6000); }
   const sl = await R('[G.paused,!!(G.utter&&G.utter.live),G.recAudio&&G.recAudio.paused,G.recAudio&&G.recAudio.currentTime]'); await W(500); const sl2 = await R('G.recAudio&&G.recAudio.currentTime');
   await p.locator('#ph [data-g="play"]').first().click({ timeout: 4000 }).catch(() => {}); await W(600); const sl3 = await R('[G.paused,G.recAudio&&!G.recAudio.paused,G.recAudio&&G.recAudio.currentTime]');
   ok('A scroll-follow pause pauses a live line too; Resume plays it on', sl[0] && sl[1] && sl[2] === true && sl2 === sl[3] && !sl3[0] && sl3[1] && sl3[2] > sl[3], [sl, sl2, sl3]);
-  await R('stopTour();D.tour.guideSteps=STEPS;byId(D.tour.guideSteps,"g1").text.pt=KEEP');
+  await R('stopTour();D.tour.guideSteps=STEPS;scopeWordSet(byId(D.tour.guideSteps,"g1").text,{lang:"pt",audience:audienceNow()},KEEP)');
   // 8. Voice = Device voice: as before (a recorded line is read by the device voice; no live voice for the tour); stop silences it
   await R('window.LABKEYS={};D.guide.voice.set="device";renderEditor();startTour()'); await W(900); const nd = el.n;
   const dv = await R('[!G.recAudio,!!G.utter||!!G.timer,NOW()]');

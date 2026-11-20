@@ -21,8 +21,10 @@ const url = labUrl('#probe');
   const tap = async sel => { const r = await box(sel); if (!r) return false; await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (process.env.MUTATE) { await R('var gdTourPlan0=gdTourPlan;gdTourPlan=function(i,v,c,T){return gdTourPlan0(i,v,c,Object.assign({},T,{perTour:99,perQuick:99,perDeep:99,every:1}))}'); console.log('MUTATION: the plan ignores the tour\'s cap and rhythm'); }
-  // the device voice, muted (its words go on by time); only Fun › On the tour speaks; no introduction; Ink glass at Mini
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";P.profile.audience="expert";P.profile.length="";D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;';
+  // the device voice, muted (its words go on by time); only Fun › On the tour speaks; no introduction; Ink glass at Mini; the quiz
+  // promise for Expert As the others (its Deal and star: the promise this file pins; Expert's own default, the opt-in question, is
+  // checked once in section 2)
+  const base = 'D.guidance.items.quizpromise.expert="same";D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";P.profile.audience="expert";P.profile.length="";D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;';
   await R('window.QK=JSON.stringify(D.tour.tourQ);window.GK=JSON.stringify(D.tour.tourGuess)');
   const fresh = async (x) => { await R(base + 'D.tour.tourQ=JSON.parse(window.QK);D.tour.tourGuess=JSON.parse(window.GK);D.guidance.items.guessyear.on=true;D.guidance.items.water.answers="chips";if(G.on)stopTour();gdBeatClose();G.gd.owed=null;G.gd.plan=null;G.gd.askFirst=null;gdResetVisitor();ui.view="card";ui.stop="full";renderAll(false);' + (x || '')); };
   // the tour moved to a step's seam (the steps up to it heard), then on: the beat planned there plays
@@ -64,6 +66,13 @@ const url = labUrl('#probe');
   tsec('pure');
 
   // ---------- 2. the promise and its star, in every Look ----------
+  // Expert's default (call 40 b): an opt-in question, "Want three tough questions at the end?", Yes please / No, thanks, no star pending
+  await fresh('D.guidance.items.quizpromise.expert="optin";'); await R('startTour()'); await until('gd12Kind("promise")', 30000);
+  const oiSaid = await R('G.gd.bt&&G.gd.bt.said||""');
+  await until('!!ph.querySelector(".gdstrip .bt-chip")', 15000);
+  const oi = await R('[' + JSON.stringify(oiSaid) + ',[].map.call(ph.querySelectorAll(".gdstrip .bt-chip"),function(x){return x.textContent}),!!ph.querySelector(".gdock .gd-qstar.pend")]');
+  ok("Expert's default promise is its opt-in question (Yes, please / No, thanks), with no star pending", oi[0] === await R('TXT("tour_promise_expert")') && oi[1].length === 2 && oi[1][0] === await R('TXT("tour_yes_please")') && !oi[2], oi);
+  await R('if(G.on)stopTour();gdBeatClose();D.guidance.items.quizpromise.expert="same";""');
   await fresh(); await R('startTour()');
   const p0 = await R('[gdPlanWords(G.gd.plan),G.gd.plan.beats.map(function(b){return b.id+":"+b.after})]');
   // round 13: the promise and its quiz count as one beat, so the demo tour gets the pair and one more (Guess the year); the quiz replaces the card's own quiz step (g9), so the finale is after g8
@@ -193,7 +202,7 @@ const url = labUrl('#probe');
   await R('gdPrefs().games="on";setOverlay("settings",false);renderPhone(true)');
   // round 14: On the tour is 3 · Games on the tour (gd:g:ontour, its id kept); the quiz's pair drawn as one (gd:pair:quizpromise); each item's groups open
   const ed1 = await R('ui.tab="guide";ui.op={gt4:true,"gd:fun":true,"gd:g:ontour":true,"gd:pair:quizpromise":true,"gd:var:water":true};["quizpromise","quizfinale","guessyear","water","cookie"].forEach(function(id){ui.op["gd:i:"+id]=true});Object.keys(ui.op).forEach(function(k){var m=/^gd:i:(.+)$/.exec(k),it=m&&ui.op[k]&&D.guidance.items[m[1]];if(it)gdFormOf(it).groups.forEach(function(g){if(g)ui.op["gd:f:"+m[1]+":"+g.k]=true})});renderEditor();var f=ed.querySelector(\'[data-fo="gd:g:ontour"]\');[!!f,f&&f.querySelector("#gdplan").textContent,[].map.call(f.querySelectorAll(":scope > .inner > .row > label"),function(l){return l.textContent}),gdGroupById("ontour").every,gdGroupById("ontour").perTour,gdGroupById("ontour").perQuick,gdGroupById("ontour").perDeep]');
-  ok('Guide › 3 · Games on the tour: On, Liveliness, Audiences, One beat per (75), At most a tour (3; Short 2, Deep 5), and "This tour\'s plan: …"', ed1[0] && /This tour's plan/.test(ed1[1]) && ['On', 'Liveliness', 'Expert', 'Fun', 'One beat per (s)', 'At most a tour', 'At most on Short', 'At most on Deep'].every(x => ed1[2].indexOf(x) >= 0) && ed1[3] === 75 && ed1[4] === 3 && ed1[5] === 2 && ed1[6] === 5, ed1);
+  ok('Guide › 3 · Games on the tour: On, Liveliness, Audiences, One beat per (75), At most a tour (3; Quick 2, Deep 5), and "This tour\'s plan: …"', ed1[0] && /This tour's plan/.test(ed1[1]) && ['On', 'Liveliness', 'Expert', 'Fun', 'One beat per (s)', 'At most a tour', 'At most on Quick', 'At most on Deep'].every(x => ed1[2].indexOf(x) >= 0) && ed1[3] === 75 && ed1[4] === 3 && ed1[5] === 2 && ed1[6] === 5, ed1);
   const ed2 = await R('var labs=[].map.call(ed.querySelectorAll(\'[data-fo="gd:i:quizfinale"] .row > label,[data-fo="gd:i:water"] .row > label,[data-fo="gd:i:quizpromise"] .row > label\'),function(l){return l.textContent});labs');
   ok('A beat\'s fields: Place in the tour, The visitor answers by, Waits, Questions, Scores, Show me, Calm too, its Audiences, Tour length, After narration, Prop, For Expert', ['Place in the tour', 'The visitor answers by', 'Waits (s)', 'Questions', 'Scores', 'Show me after a wrong answer', 'Calm too', 'For Fun', 'Tour length', 'After narration (s)', 'Prop', 'For Expert, it is'].every(x => ed2.indexOf(x) >= 0), ed2);
   // every new row's demo (a real click on its ▸)
@@ -213,8 +222,8 @@ const url = labUrl('#probe');
   // Specific Marker › 3 · Guide script: a step's question and guess; Draft with AI with sampleFn stubbed; Reviewed
   await R('ui.tab="places";ui.op.m3=true;ui.sel.gstep="g3";renderEditor()');
   await R('window.SF0=sampleFn;sampleFn=function(p){window.SFP=p;return Promise.resolve({text:\'{"q":"How long did the kings live by the river?","a":["About 250 years","About 25 years","About 2,500 years"],"ok":0,"why":"About 250 years, by the Tagus."}\'})}');
-  await p.locator('[data-tqai="g3|en"]').first().click(); await until('!!D.tour.tourQ.g3&&D.tour.tourQ.g3.q.en', 3000);
-  const dr = await R('var q=D.tour.tourQ.g3;[q.q.en,q.a.length,q.src,q.rev.en,!!ed.querySelector(".tqlang .badge.gdwb"),/ONLY facts/.test(window.SFP),/Now the story/.test(window.SFP),gdQOk(q,"en")]');
+  await p.locator('[data-tqai="g3|en"]').first().click(); await until('!!D.tour.tourQ.g3&&!!wordFor(D.tour.tourQ.g3.q,"en")', 3000);
+  const dr = await R('var q=D.tour.tourQ.g3;[wordFor(q.q,"en"),q.a.length,q.src,q.rev.en,!!ed.querySelector(".tqlang .badge.gdwb"),/ONLY facts/.test(window.SFP),/Now the story/.test(window.SFP),gdQOk(q,"en")]');
   ok('Draft with AI (sampleFn stubbed, a real click): the draft from the step\'s own text, marked AI draft, not reviewed (it never plays)', dr[0] === 'How long did the kings live by the river?' && dr[1] === 3 && dr[2] === 'ai' && dr[3] === false && dr[4] && dr[5] && dr[6] && dr[7] === false, dr);
   await p.locator('[data-tqrev="g3|en"][data-v="true"]').first().click(); await W(150);
   ok('Reviewed (a real tick): the English question can play now', await R('D.tour.tourQ.g3.rev.en===true&&gdQOk(D.tour.tourQ.g3,"en")&&!gdQOk(D.tour.tourQ.g3,"pt")'));

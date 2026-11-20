@@ -190,6 +190,36 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* every draw starts its list of boxes; a word added since the last draw (a section, a question, a topic) is put in its cells first */
 on("renderEditor.before",function(){scopeExpandAll();KW_BOXES=[]});
 
+/* ---------- what shows (merge P3.5b6, call 34; EDITOR_INDEX §1.4 "Shown"): an item's tags, ONE widget for every kind (a block, a story
+   row, a guide step, a place), in the item's own foldout. No per-field click: the author writes the full version once and restricts it.
+   kTags(item, ref): two groups, Visit length (From Quick · From Classic · Deep only · Never: one pick; Never is how a step is left out)
+   and Audiences (Expert · Fun: each a toggle; the last one pressed cannot be let go). Its buttons carry data-tag="<ref>|len|<v>" or
+   "<ref>|aud|<a>"; the owner's one listener writes them with scopeTagSet (audiences/audiences.js). Two passive signals, no click:
+   kTagChip(item), a chip on a restricted item's row header ("Classic+", "Deep only", "Never", "Fun only"; nothing for everyone), and
+   kTagWhy(item), why the item is not on the phone at the scope bar's Visit length · Audience ("Not on Quick · Fun"; "" when it is),
+   which dims its row (kTagRow) ----- */
+function kTagLenOpts(){var ls=scopeOptions("length");return ls.map(function(k,i){var n=scopeOptName("length",k);return[i?k:"",i&&i===ls.length-1?n+" only":"From "+n]}).concat([["none","Never"]])}
+function kTags(item,ref){var t=item&&item.tags||{},as=scopeOptions("audience"),aud=t.aud||as,r=esc(ref);
+  return'<div class="ktags" data-tags="'+r+'"><div class="ktags__g"><span class="ktags__k">Visit length</span>'+
+    segOf(kTagLenOpts().map(function(o){return{attrs:'data-tag="'+r+'|len|'+o[0]+'"',label:esc(o[1]),on:(t.len||"")===o[0]}}))+'</div>'+
+    '<div class="ktags__g"><span class="ktags__k">Audiences</span>'+segOf(as.map(function(a){var on=aud.indexOf(a)>=0,last=on&&aud.length<2;
+      return{attrs:'data-tag="'+r+'|aud|'+a+'"'+(last?' title="Its only audience: to leave it out of every visit, pick Never"':""),label:esc(scopeOptName("audience",a)),on:on,off:last}}))+'</div></div>'}
+// The row of the tags in an item's foldout (help: what each pick does)
+function kTagsRow(item,ref){return row("Shown",kTags(item,ref),"What shows: the visit lengths and audiences this is for. From Quick: every visit (the default). From Classic: left out of a Quick visit. Deep only: only on a Deep visit, which also offers Tell me more's deep parts first to a tour lover. Never: on no visit (it stays here, to bring back). Audiences: who it is for, both by default. Nothing picked means everyone; the phone follows the scope bar.")}
+function kTagChip(item){var t=item&&item.tags;if(!t)return"";var ls=scopeOptions("length"),p=[];
+  if(t.len==="none")p.push("Never");else if(t.len)p.push(scopeOptName("length",t.len)+(t.len===ls[ls.length-1]?" only":"+"));
+  if(t.aud&&t.len!=="none")p.push(t.aud.map(function(a){return scopeOptName("audience",a)}).join(", ")+" only");
+  return p.length?' <span class="tagchip" title="Shown: '+esc(p.join(" · "))+'">'+esc(p.join(" · "))+'</span>':""}
+// via: the part a step shows (a block or a story row), left out with it ("Its block: Not on Fun")
+function kTagWhy(item,via){var at=scopeBarAt(),off=scopeTagsOff(item,at);
+  if(!off.length)return via&&kTagWhy(via)?"Its "+(via.kind&&byId(D.poi.card,via.id)===via?"block":"row")+": "+kTagWhy(via):"";if(item.tags.len==="none")return"Never shown";
+  return"Not on "+off.map(function(d){return scopeOptName(d,at[d])}).join(" · ")}
+// An item's row header marks: its chip, and when the bar's options leave it out its reason (and the row's class tagdim, dimmed)
+function kTagMarks(item,via){var w=kTagWhy(item,via);return kTagChip(item)+(w?' <span class="tagwhy">'+esc(w)+'</span>':"")}
+function kTagRow(html,item,via){return kTagWhy(item,via)?html.replace(/^<tr class="/,'<tr class="tagdim '):html}
+// A list item's foldout dimmed (a place the bar's options leave out: editor/plan.js edItems)
+function kTagDimFo(html){return html.replace('<details class="fo','<details class="fo tagdim')}
+
 /* ---------- the scope bar (merge P3.5b2, calls 32-36; EDITOR_INDEX 0 · Editor tools; THEME_MAP.md §3-4): one line above the tabs ----------
    The five dimensions, fixed and in core/scope.js's order (Style · Mode · Language · Audience · Visit length), each tab listing only its
    options (no "All", no base: every option is equal, call 33 a), the visitor's default marked (App › 1.1 Profiles › The visitor's

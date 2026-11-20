@@ -12,6 +12,9 @@
 //   Explorer with Expert's words where Expert had its own (the base texts become them, the glossary marking "corner tower" as
 //   card/terms.js now does), Fun as its Family (its own words, and Explorer's where the base changed under it). So the check proves that
 //   the migration changed nothing else: Fun is Family entirely, Expert Explorer's values with Expert's words.
+//   Recorded again in P3.5b6, with two intended changes over that base and nothing else: since merge P3.5b5 the tour made from the card
+//   reads each audience's own words (Fun's 24 combinations sign with Fun's r2 and r4 in that tour: guide/autotour.js atRowSays, through
+//   wordIn); since P3.5b6 a first sentence over the made tour's limit is Kept whole (call 42 b: Expert's 24 sign with its r2 in full).
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');

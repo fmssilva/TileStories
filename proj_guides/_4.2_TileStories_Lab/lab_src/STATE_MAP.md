@@ -92,11 +92,11 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `lenses` | the point's topics (lenses) | `D.wall.lenses` | config.json WallConfigData (guess) | audiences/lenses |
 | `tags` | each block's, row's and step's topics | `D.wall.tags` | config.json WallConfigData (guess) | audiences/lenses |
 | `aud` | the audiences: gone, split by kind (below) | -- | -- | -- |
-| `aud.looks`, `aud.hide` | each audience's definition, content only (never a style nor a visit length, call 36 c; never a design value, call 37 a): the mascot's liveliness, its Guidance preset, its hidden blocks; two audiences (call 38): Expert (the default: Explorer's values, the guide's liveliness, First visit, nothing hidden) and Fun (Family's: Lively, the Family preset, nothing hidden) | `D.app.audiences.<expert\|fun>` | config.json app settings: AudienceSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Audience), audiences/audiences (Specific Marker › 4 · Audiences: the hidden blocks), mascot/size (Character) |
+| `aud.looks`, `aud.hide` | each audience's definition, content only (never a style nor a visit length, call 36 c; never a design value, call 37 a): the mascot's liveliness, its Guidance preset (what each audience is shown is the content's own tags, below); two audiences (call 38): Expert (the default: Explorer's values, the guide's liveliness, First visit) and Fun (Family's: Lively, the Family preset) | `D.app.audiences.<expert\|fun>` | config.json app settings: AudienceSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Audience), mascot/size (Character) |
 | `aud.where` | where Who's exploring is asked: at the app's start, on the first card, never | `D.app.onboarding.askAudience` | `AudienceSettings.whereToAsk` (guess) | core/profile, audiences/audiences (App › Profiles › Who's exploring) |
 | (new, P3.5b2a) | the visitor's defaults with no other home: the audience and the visit length a new visitor starts on (App › 1.1 › The visitor's defaults; the style and the mode are `D.app.theme.style` / `.mode`, the language `D.wall.langs.opensIn`; `profileDefaults()` reads all five) | `D.app.defaultAudience`, `D.app.defaultLength` | `AudienceSettings` / `TimeSettings` default (guess) | core/profile, editor/app-tab |
 | `aud.seen` | the visitor answered Who's exploring (or skipped it) | `P.profile.asked` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | audiences/audiences, guidance/service |
-| (new) times | each time's definition: about how long, a short tour (the steps Not on Quick left out), a deep dive (Deep only steps, Tell me more's deep parts) | `D.app.times.<quick\|classic\|deep>` | config.json app settings: TimeSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Time) |
+| (new) times | each visit length's definition, in order (the shortest first): about how long; what each shows is the content's tags (below), never a flag here | `D.app.times.<quick\|classic\|deep>` | config.json app settings: TimeSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Time) |
 | `tx` | the texts: every interface word, its language cells (`{en, pt}`, the kind `ui`; the mascot's introduction a content word: its four cells) | `D.words.tx` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) | card/languages, core/words, guidance/editor, guide/autotour, guide/mascot-profile |
 | `texts` | the Card Texts table (Shared Content) | `D.words.texts` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `glossary` | the Glossary table (Shared Content) | `D.words.glossary` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
@@ -244,13 +244,29 @@ Unity: the ProfileValues service (a cell table per field) over the ScopeDimensio
 | The content's words (merge P3.5b5): `D.poi.story.*.c.<f>` and `.slots.*.<f>`, `D.poi.card.*.c.<f>`, `D.wall.terms.*.page.*.c.<f>` (every word field of an element kind, `FIELDS` ltext / litems), `D.poi.card.*.orw`, `D.poi.hero.{title, eyebrow, line}`, `D.card.sections.*.name`, `D.tour.guideSteps.*.{text, more, after}` (and a written tour's, `D.tour.tours.*.written.*`), `D.tour.tourQ.*.{q, a.*, why, hint}`, `D.tour.tourGuess.*.q`, `D.tour.tourFind.thing`, `D.tour.guideAsks.*`, `D.guide.teQs.*.*`, `D.wall.terms.*.def`, `D.wall.lenses.*.name`, `D.words.tx.guide_intro` | words: Language · Audience | 4 each (en, pt × Expert, Fun) | today's text in every audience's cells; Fun's own words (`D.words.ov`, gone) in Fun's cells (r2, r4, g0; r9's unreviewed AI draft, never shown, did not carry) |
 | `D.words.tx.*` (the rest) | ui: Language | 2 each | nothing moved: `{en, pt}` is its cells |
 
+**What shows: the tags** (merge P3.5b6, call 34; `core/scope.js`). What shows is never a cell: the author writes the full version once
+and restricts it. Each block (`D.poi.card[i].tags`), story row (`D.poi.story[i].tags`), guide step (`D.tour.guideSteps[i].tags`, a written
+tour's `D.tour.tours.<poi>.written[i].tags`) and place (`D.wall.wallPois[i].tags`) carries one tag set `{len, aud}`: `len`, the visit
+length it is shown from (an option of `D.app.times` in their order: `"classic"` From Classic, the last option Deep only; From Quick is no
+key), or `"none"` (Never: on no visit, a step's old Skip); `aud`, the audiences it is for (a list, never empty; all of them is no key). No
+tags means every visit length and every audience, so a new item is for everyone. Topics join as `tags.topics` in P4 (today
+`D.wall.tags[ref]`, the lenses). One reader, `scopeShown(item, ctx)` (`scopeTagsOff` gives the dimensions that leave it out, the Editor's
+reason; `scopeShownSome` asks it over every option: a step at rest); one write, `scopeTagSet(item, dim, v)` (Editor › each item's Shown,
+`editor/kit.js` kTags). Its readers: the tour's steps (`audiences/audiences.js` stepFits: the step's tags and the block or row it shows),
+the card's blocks and the story's rows (the class `tagout`), Tell me more's tour lover (`guide/tell-more.js` tmLover: a Deep-only item
+shown), the places (`world/camera-ask.js` camView, `guide/tour-end.js` teNear), the saved place's and the tour end's steps at rest.
+**The migration** (`scopeTagsMigrate`, run first by `scopeExpandAll`, no alias): `D.app.audiences.<a>.hidden[ref]` leaves that audience
+out of the block's or row's `aud` (on every point that has it; hidden for both: Never); a step's `len` "notquick" becomes From Classic,
+"deep" Deep only; a step's `skip` (Keep / Skip, call 21) becomes Never; `D.app.times.<k>.shortTour` / `deepDive` go (Quick shows the
+items from Quick; Deep adds the Deep-only items and starts a tour lover's Tell me more deep). Unity: a ShownTags struct on
+BlockInstanceData, StoryRow, GuideStep and the POI, read by one ShownRule.
+
 **The stores that wait** (not declared yet; their readers keep them until their round):
 - The audiences' content choices (`mascotLife`, `guidancePreset`), keyed `expert` / `fun` (call 38), not cells yet. An audience holds no design value (call 37 a: its roundness, density and ornaments are gone) nor a `style` or `length`
   (call 36 c: the dimensions are independent; each starts on its own visitor default, App › 1.1).
 - Language only, as data keyed by language (not words): Don't say it!'s word and span (`D.tour.tourWord.<lang>`, picked from each
   language's told text), the wall's point names (identity fields), a step's cue labels (`cues.*.at`), the glossary table.
-- What shows (call 34: tags on the content, never cells): a block's `hidden` per audience, a step's `len` and Keep / Skip, a section's
-  Shown, `D.app.times.<k>.shortTour` / `deepDive`: P3.5b6.
+- A section's Shown (`D.card.sections.*.shown`, a point's `D.poi.poiSec`): a plain switch for every visitor, not a tag yet.
 - The guidance's own per-audience columns (`auds`, `aud`, `saysAud`, `tourLen`, `perQuick` / `perDeep`): P3.5b7.
 - The theme's token sets per look and mode (Free colours, the display face per look): the ThemeAsset itself is keyed by style and mode.
 

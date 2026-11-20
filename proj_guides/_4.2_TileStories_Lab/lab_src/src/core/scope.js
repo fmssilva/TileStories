@@ -101,6 +101,45 @@ function scopeCell(path,ctx){var t=scopeTable(path);if(!t)return "";var k=scopeK
 // The value for the phone's options (ctx: the options, the phone's now when omitted): the exact cell; an empty one by the field's kind,
 // decided here only: a design cell shows the style's own value, any other cell "" (nothing)
 function pv(path,ctx){if(!scopeDims(path))return getPath(path);ctx=ctx||scopeNow();var v=scopeCell(path,ctx);return v===""&&scopeIsDesign(path)?scopeOwn(path,ctx):v}
+/* ----- what shows (merge P3.5b6, call 34): never a cell. Each block, story row, guide step and place carries ONE tag set, item.tags =
+   {len, aud}: len, the visit length it is shown from (an option of D.app.times, in their order: "classic" = From Classic, the last one
+   = Deep only; the first, From Quick, is never stored), or "none" (Never: on no visit; a step's old Skip); aud, the audiences it is for (a
+   list, never empty; all of them is never stored). No tags, or no key, means every visit length and every audience: a new item is for
+   everyone. The author writes the full version once and restricts it. (Topics join the same set in P4, as tags.topics.)
+   One reader for every kind: scopeShown(item, ctx), as pv reads a cell; no reader looks at a visit length's own data.
+   Unity: a ShownTags struct on BlockInstanceData, StoryRow, GuideStep and the POI, read by one ShownRule.IsShown(tags, options) ----- */
+// The dimensions an item's tags leave it out of for these options (ctx: the phone's now when omitted): [] when it is shown; "length"
+// and / or "audience" (the Editor's reason reads it)
+function scopeTagsOff(item,ctx){var t=item&&item.tags,out=[];if(!t)return out;ctx=ctx||scopeNow();
+  if(t.len==="none")out.push("length");else if(t.len){var ls=scopeOptions("length");if(ls.indexOf(ctx.length)<ls.indexOf(t.len))out.push("length")}
+  if(t.aud&&t.aud.indexOf(ctx.audience)<0)out.push("audience");return out}
+// The one reader: is this item (a block, a story row, a step, a place; null = nothing to restrict) shown for these options?
+function scopeShown(item,ctx){return!scopeTagsOff(item,ctx).length}
+// Shown for at least one option (a step at rest: the saved place's numbering, the tour's end step): the reader over every audience and visit length
+function scopeShownSome(item){return scopeCombos(["audience","length"]).some(function(c){return scopeShown(item,c)})}
+// The one write of a tag (the Editor's chips): len = a visit length option or "none" ("" or the first option: From Quick, no key);
+// aud = one audience toggled (the last one left is kept: an item for no audience is Never, a visit length). No key for everyone
+function scopeTagSet(item,dim,v){var t=item.tags||{},ls=scopeOptions("length"),as=scopeOptions("audience");
+  if(dim==="len"){if(!v||v===ls[0])delete t.len;else t.len=v}
+  else if(dim==="aud"){var cur=t.aud||as.slice(),i=cur.indexOf(v);if(i>=0){if(cur.length<2)return false;cur.splice(i,1)}else cur.push(v);
+    cur=as.filter(function(a){return cur.indexOf(a)>=0});if(cur.length===as.length)delete t.aud;else t.aud=cur}
+  if(Object.keys(t).length)item.tags=t;else delete item.tags;return true}
+/* the migration (the one rule, run first by scopeExpandAll: a shipped default, an older config, a restored list): the stores the tags
+   replace become tags, then go. D.app.audiences.<a>.hidden[ref] (a block "b:" or a story row "r:" hidden for that audience, on every point
+   that has it) leaves that audience out of the item's aud (hidden for every audience: Never); a step's len, "notquick" (Not on Quick) its
+   From Classic, "deep" its Deep only; a step's skip (Keep / Skip, call 21) its Never; D.app.times.<k>.shortTour / deepDive go (Quick is
+   the items from Quick; Deep adds the Deep-only items and Tell me more's deep parts). Returns how many it changed */
+function scopeTagsMigrate(){var n=0,A=D.app&&D.app.audiences,TM=D.app&&D.app.times,pts=[D.poi].filter(Boolean);
+  /* each store is its domain's: one not loaded (a unit test's D) has nothing to migrate */
+  if(typeof POINTS!=="undefined")Object.keys(POINTS).forEach(function(k){if(pts.indexOf(POINTS[k])<0)pts.push(POINTS[k])});
+  if(A){var as=Object.keys(A);as.forEach(function(a){var h=A[a].hidden;if(!h)return;Object.keys(h).forEach(function(ref){var m=/^([br]):(.+)$/.exec(ref);if(!h[ref]||!m)return;
+      pts.forEach(function(p){var it=byId((m[1]==="b"?p.card:p.story)||[],m[2]);if(!it)return;var t=it.tags=it.tags||{},cur=(t.aud||as).filter(function(x){return x!==a});
+        if(cur.length)t.aud=cur;else{delete t.aud;t.len="none"}})});delete A[a].hidden;n++})}
+  if(TM){var ls=Object.keys(TM);
+    if(D.tour)[D.tour.guideSteps,ui.fullSteps].concat(Object.keys(D.tour.tours||{}).map(function(k){return D.tour.tours[k].written})).forEach(function(list){(list||[]).forEach(function(st){if(st.len===undefined&&st.skip===undefined)return;var t=st.tags=st.tags||{};
+      if(st.len==="notquick")t.len=ls[1];else if(st.len==="deep")t.len=ls[ls.length-1];if(st.skip)t.len="none";delete st.len;delete st.skip;n++})});
+    ls.forEach(function(k){var T=TM[k];if("shortTour" in T||"deepDive" in T){delete T.shortTour;delete T.deepDive;n++}})}
+  return n}
 // Every combination of the options of some dimensions, as contexts
 function scopeCombos(dims){var out=[{}];dims.forEach(function(d){var next=[];out.forEach(function(c){scopeOptions(d).forEach(function(o){var n=Object.assign({},c);n[d]=o;next.push(n)})});out=next});return out}
 // Every cell of a field: its key, its options, its value and whether it is empty (the ⚠ and the review views read this)
@@ -148,10 +187,11 @@ function scopeEmptyAll(){var out=[];SCOPE_FIELDS.forEach(function(f){if(SCOPE_WO
 // A full table: the same value in every cell of the field, or v(options) per cell
 function scopeFull(path,v){var t={};scopeCombos(scopeDims(path)).forEach(function(c){t[scopeKey(path,c)]=typeof v==="function"?v(c):v});return t}
 // On load: every declared field still holding a plain value (the shipped defaults, an older config, a restored list) is expanded into
-// its cells, the value the phone showed for every combination (recorded as its shipped value); a table keyed by other dimensions (an
+// its cells, the value the phone showed for every combination (recorded as its shipped value), the stores of what shows become tags
+// first (scopeTagsMigrate); a table keyed by other dimensions (an
 // older config: the card's named looks were Style · Audience until call 37 a) or by an option a dimension renamed (the three audiences
 // until call 33 d) is re-keyed (scopeRekey); a field already in its cells, or a wall field not set, is left as it is
-function scopeExpandAll(){var n=0,done={};SCOPE_FIELDS.forEach(function(f){scopeExpandPaths(f[0]).forEach(function(p){if(done[p])return;done[p]=1;var v=getPath(p);
+function scopeExpandAll(){var n=scopeTagsMigrate(),done={};SCOPE_FIELDS.forEach(function(f){scopeExpandPaths(f[0]).forEach(function(p){if(done[p])return;done[p]=1;var v=getPath(p);
     if(v===undefined)return;if(scopeIsWord(p)){if(scopeWordExpand(p,v))n++;return}
     if(v!==null&&typeof v==="object"){if(scopeOtherKeys(p,v)){setPath(p,scopeRekey(p,v));n++}return}
     SCOPE_SHIPPED[p]=v;setPath(p,scopeFull(p,v));n++})});return n}

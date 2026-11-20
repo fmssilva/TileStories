@@ -25,9 +25,9 @@ const url = labUrl('#probe');
   ok('Mute: the audio is silent and the words go on with its clock', mu[0] === true && k2 > mu[1], [mu, k2]);
   await p.locator('#ph [data-g="mute"]').click();
   // a line that is not rendered (an edited text) speaks with the device voice
-  await R('stopTour();var st=byId(D.tour.guideSteps,"g1");window.KEEP=st.text.pt;st.text.pt="Uma frase nova, ainda sem áudio.";startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});runStep()'); await p.waitForTimeout(600);
+  await R('stopTour();var st=byId(D.tour.guideSteps,"g1"),c={lang:"pt",audience:audienceNow()};window.KEEP=scopeWordCell(st.text,c);scopeWordSet(st.text,c,"Uma frase nova, ainda sem áudio.");startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});runStep()'); await p.waitForTimeout(600);
   ok('A line not rendered (its text changed): the device voice says it (never a stale recording)', await R('!G.recAudio&&(!!G.utter||!!G.timer)'));
-  await R('stopTour();byId(D.tour.guideSteps,"g1").text.pt=KEEP');
+  await R('stopTour();scopeWordSet(byId(D.tour.guideSteps,"g1").text,{lang:"pt",audience:audienceNow()},KEEP)');
   // the Editor: the recorded voice and its coverage; the blind test
   await R('ui.tab="guide";renderEditor()');
   ok('Narration: Recorded voice lists the sets, with the coverage of this point\'s lines', await R('var v=ed.querySelector(\'[data-fo="gt:voice"]\');!!v&&!!v.querySelector(\'select[data-sel="@D.guide.voice.set"]\')&&/\\d+ of \\d+ lines recorded/.test(v.innerHTML)'));

@@ -52,7 +52,7 @@ const url = labUrl('#probe');
   // ---------- 1. the deep parts as data: the four tours, EN and PT ----------
   const TOURS = JSON.parse(await R(`(function(){var out={};["painting","torreao","square","river"].forEach(function(poi){var p=pointOf(poi);out[poi]={};langCodes().forEach(function(l){var o=atOpts(poi,l),st=tourFromCard(p.card||[],p.story||[],l,o);
       out[poi][l]={name:o.name,have:" "+atNorm(atCardWords(p.card||[],p.story||[],p.hero,l)+" "+o.name+" "+atLinkWords(l))+" ",min:tourMinutes(poi),shortMin:atMins(atSecs(st.map(function(s){return s.text}),guideSpeed())),
-        steps:st.map(function(s){return{id:s.id,act:s.act,kind:s.at&&s.at.kind||null,text:s.text,link:s.at&&s.at.link||"",deep:s.at&&s.at.deepText||"",cut:!!(s.at&&s.at.cut)}})}})});return JSON.stringify(out)})()`));
+        steps:st.map(function(s){return{id:s.id,act:s.act,kind:s.at&&s.at.kind||null,text:s.text,link:s.at&&s.at.link||"",deep:s.at&&s.at.deepText||"",cut:!!(s.at&&s.at.cut),over:s.at&&s.at.over||0}})}})});return JSON.stringify(out)})()`));
   const dp = (poi, l) => TOURS[poi][l].steps.filter(s => s.deep);
   const tor = TOURS.torreao.en.steps, torText = tor.filter(s => s.id === 'a:t_text')[0], torGal = tor.filter(s => s.id === 'a:t_gal')[0], ribGal = TOURS.painting.en.steps.filter(s => s.kind === 'Gallery')[0];
   // round 17b: a gallery's deep part opens with a lead of its set (Azu's intro lines › A gallery's Tell me more) and says the captions one after another
@@ -64,10 +64,10 @@ const url = labUrl('#probe');
     { torText: torText && torText.deep, torGal: torGal && torGal.deep, strays: strays.slice(0, 6) });
   const noDeep = []; for (const poi in TOURS) TOURS[poi].en.steps.forEach(s => { if (s.deep && (/^(teaser|end|open)$/.test(s.act) || s.kind === 'Knowledge Check' || s.kind === 'Timeline' || s.kind === 'Before and After')) noDeep.push(poi + ':' + s.id); });
   const ribPar = TOURS.painting.en.steps.filter(s => s.act === 'read' && /^a:r:/.test(s.id));
-  /* the Ribeira story's paragraphs: each said whole where it fits the made tour's cap (40 words a line); a first sentence over it is cut
-     at the cap with "…" (guide/autotour.js atCapText), never given a deep part. Since P3.5b3b Expert's words are the texts, and Expert's
-     r2 is one sentence of 41 words */
-  ok('[deep] no deep part where there is nothing deeper: the teaser, the end, the quiz, a timeline, a before and after, and the Ribeira story\'s paragraphs (each said whole, but Expert\'s r2: one sentence over the cap, cut at it with …)', !noDeep.length && ribPar.length >= 3 && ribPar.every(s => !s.deep && (!s.cut || /…$/.test(String(s.text)))) && ribPar.filter(s => s.cut).map(s => s.id).join() === 'a:r:r2', { noDeep, par: ribPar.map(s => s.id + ':' + !!s.deep + ':' + s.cut) });
+  /* the Ribeira story's paragraphs: each said whole (the made tour's cap, 40 words a line), never given a deep part; a first sentence over
+     the cap is Kept whole by default (call 42 b, guide/autotour.js atCapText: D.guide.atLong), its step marked as running long: Expert's
+     words are the texts, and Expert's r2 is one sentence of 42 words, 2 over */
+  ok('[deep] no deep part where there is nothing deeper: the teaser, the end, the quiz, a timeline, a before and after, and the Ribeira story\'s paragraphs (each said whole; Expert\'s r2, one sentence over the cap, Kept whole: in full, 2 words over, never cut)', !noDeep.length && ribPar.length >= 3 && ribPar.every(s => !s.deep && !s.cut && !/…$/.test(String(s.text))) && ribPar.filter(s => s.over).map(s => s.id + ':' + s.over).join() === 'a:r:r2:2', { noDeep, par: ribPar.map(s => s.id + ':' + !!s.deep + ':' + s.cut + ':' + s.over) });
   // the test's own fact keys (test9t's rule, written again): numbers, dates, decades, numbers in words, proper names
   const MON = { en: 'january february march april may june july august september october november december'.split(' '), pt: 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ') };
   const TITLE = /^(king|queen|saint|st|rei|rainha|d|dom|dona|são)$/i, ART = /^(the|a|an|o|os|as|um|uma)$/i, JOIN = /^(do|da|dos|das|de|of)$/;

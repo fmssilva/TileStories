@@ -410,8 +410,9 @@ GDSCENES9[0].where="wall";GDSCENES9[1].where="wall";GDSCENES9[2].where="card";GD
 function gd12Keep(){G.gd.sc12={g:JSON.parse(JSON.stringify(D.guidance)),q:JSON.parse(JSON.stringify(D.tour.tourQ)),gs:JSON.parse(JSON.stringify(D.tour.tourGuess)),aud:P.profile.audience,len:P.profile.length,intro:P.introSeen,life:D.guide.life,solemn:D.poi.solemn,look:D.guide.look};
   if(G.on)stopTour();gdBeatClose();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("card",{stop:"full"});renderPhone(false)}
 function gd12Done(r){var k=G.gd.sc12;if(k){gdStop("the scene ended");if(G.on)stopTour();gdBeatClose();G.gd.owed=null;D.guidance=k.g;D.tour.tourQ=k.q;D.tour.tourGuess=k.gs;P.profile.audience=k.aud;P.profile.length=k.len;P.introSeen=k.intro;D.guide.life=k.life;D.poi.solemn=k.solemn;G.gd.sc12=null;goScreen("card",{stop:"full"});renderPhone(false)}return gdScDone(r)}
-/* the scene's start: a first visit, only Fun › On the tour On, Lively, no introduction (the tour starts at its welcome) */
-function gd12Only(ids){gdScSetup(10,true,"fun");D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});gdGroupById("play").on=false;gdGroupById("ontour").on=true;
+/* the scene's start: a first visit, only Fun › On the tour On, Lively, no introduction (the tour starts at its welcome); the visitor is
+   Expert with the quiz promise As the others (its Deal and star; Expert's own default, the opt-in question, is gd12_expert's) */
+function gd12Only(ids){D.guidance.items.quizpromise.expert="same";gdScSetup(10,true,"fun");D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});gdGroupById("play").on=false;gdGroupById("ontour").on=true;
   ["quizpromise","quizfinale","guessyear","water","cookie"].forEach(function(id){D.guidance.items[id].on=ids.indexOf(id)>=0});D.guide.life="lively";D.poi.solemn=false;P.introSeen=true;P.profile.audience="expert";goScreen("card",{stop:"full"});renderPhone(false)}
 /* the tour moved to a step's seam (the steps up to it heard), and on: the beat planned there plays */
 function gd12Seam(id){var j=D.tour.guideSteps.findIndex(function(s){return s.id===id});if(j<0||!G.on)return false;stopSpeech();clearTimeout(G.timer);G.timer=null;G.waiting=false;G.paused=false;G.i=j;
@@ -475,7 +476,7 @@ var GDSCENES12=[
       var why=gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"quizpromise");return gdScWait(function(){return G.i>=1},30000).then(function(moved){clearInterval(t);
         var ans="the tour "+(moved?"moved on to step "+(G.i+1):"did not move on")+"; a promise "+(seen?"showed":"never showed")+"; Why not now?: "+why+".";
         return gd12Done(moved&&!seen&&/too few reviewed questions/.test(why)?[true,"no promise without its questions",ans]:[false,"a promise was made without its questions",ans])})})}},
-  {id:"gd12_expert",label:"Guidance · On the tour: Expert's opt-in",setup:function(){gd12Keep()},arrange:function(){gd12Only(["quizpromise","quizfinale"]);P.profile.audience="expert"},
+  {id:"gd12_expert",label:"Guidance · On the tour: Expert's opt-in",setup:function(){gd12Keep()},arrange:function(){gd12Only(["quizpromise","quizfinale"]);D.guidance.items.quizpromise.expert="optin";P.profile.audience="expert"},
     q:T("nothing: an Expert visitor; the tour starts; after its welcome the mascot asks, and the visitor does not answer","nada: um visitante Especialista; a visita começa; depois das boas-vindas a mascote pergunta, e o visitante não responde"),
     expect:T("“Want three tough questions at the end?” with Yes, please / No, thanks; waiting means no (an opt-in): no star, no quiz in the plan.","“Quer três perguntas difíceis no fim?” com Sim, por favor / Não, obrigado; esperar quer dizer não (é opcional): nenhuma estrela, nenhum quiz no plano."),
     act:function(){this.arrange();startTour();return gdScWait(function(){return gd12Kind("promise")},30000).then(function(pr){var line=ph.querySelector(".gdbeat .bt-line"),lt=line?line.textContent:"",chips=[];

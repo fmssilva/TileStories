@@ -15,9 +15,9 @@
    defaults), plain values, nothing special stored (no base, no "All"). The dimensions are independent (call 36 c): each one resolves
    from the visitor's pick, else its own visitor default; an audience never sets the style nor the visit length.
    D.app: the author's definitions (config.json app settings, guess: AudienceSettings, TimeSettings): D.app.audiences.<a> holds
-   its content choices only (the mascot's liveliness, the guidance level, the hidden blocks: the audience changes no design, call 37 a;
-   design varies only by Style and Mode, in cells), D.app.times.<k>
-   (the visit lengths), D.app.onboarding.askAudience.
+   its content choices only (the mascot's liveliness, the guidance level: the audience changes no design, call 37 a; design varies only
+   by Style and Mode, in cells; what each audience is shown is the content's tags, core/scope.js scopeShown, merge P3.5b6),
+   D.app.times.<k> (the visit lengths, in order: an item tagged From Classic shows on Classic and every later one), D.app.onboarding.askAudience.
    profileOptions() resolves the visitor's options (the dimensions core/scope.js keys its cells by) and profileResolve() the whole
    profile, pure (tests/test10i runs them in Node): base -> style -> mode -> knobs -> text step. The
    phone applies it once per profileChanged (core/theme.js swaps one class per dimension on every marked root).
@@ -27,14 +27,16 @@ var PROFILE_AUDIENCES=["expert","fun"],PROFILE_LENGTHS=["quick","classic","deep"
 /* the text steps, one multiplier each over every text, precomputed into the sizes (no calc() in USS) */
 var TEXT_STEPS={s:0.9,m:1,l:1.2,xl:1.36};
 /* each audience's content choices: the mascot's liveliness ("" = the guide's own: Guide › the mascot › Liveliness decides), the guidance
-   level, the blocks it hides. Never a design value (call 37 a), the style nor the visit length (dimensions of their own, call 36 c) */
+   level. Never a design value (call 37 a), the style nor the visit length (dimensions of their own, call 36 c), nor what it is shown
+   (the content's own tags, call 34) */
 D.app.audiences={
-  expert:{mascotLife:"",guidancePreset:"first",hidden:{}},
-  fun:{mascotLife:"lively",guidancePreset:"family",hidden:{}}};
+  expert:{mascotLife:"",guidancePreset:"first"},
+  fun:{mascotLife:"lively",guidancePreset:"family"}};
 /* each audience's name in the Editor (English, the Editor's language; the phone's own words are aud_<id>, core/words.js) */
 var AUDN={expert:"Expert",fun:"Fun"};
-/* each visit length: about how long (shown to the visitor), the steps a Quick tour leaves out, the deep parts a Deep tour adds */
-D.app.times={quick:{minutes:10,shortTour:true,deepDive:false},classic:{minutes:30,shortTour:false,deepDive:false},deep:{minutes:60,shortTour:false,deepDive:true}};
+/* each visit length, in order (the shortest first): about how long (shown to the visitor). What each one shows is the content's tags
+   (From Quick, From Classic, Deep only: core/scope.js scopeShown), never a flag here */
+D.app.times={quick:{minutes:10},classic:{minutes:30},deep:{minutes:60}};
 /* where Who's exploring is asked: at the app's start (the first pages), on the first card, or never (every visitor on the default audience) */
 D.app.onboarding={askAudience:"card"};
 /* the visitor's defaults that have no other home (App › 1.1 Profiles › The visitor's defaults; the style and the mode are the wall's
@@ -82,11 +84,10 @@ function profileEnv(){var looks={};themeOptions("style").forEach(function(o){loo
   return{looks:looks,modes:D.theme.modes.map(function(m){return m.key}),themeMode:D.theme.defaultMode,phoneMode:mm("(prefers-color-scheme: dark)")?"dark":"light",phoneReduce:LAB.phone&&LAB.phone.reduce!=null?!!LAB.phone.reduce:mm("(prefers-reduced-motion: reduce)")}}
 // The profile the phone shows now (cheap: about 6 ms for 1000 calls, measured in the page)
 function profileNow(){return profileResolve(P.profile,D.app,wallThemeAt,profileEnv())}
-// The audience now, its definition, the visit length now, its definition (Reduce Motion as resolved: services/motion.js, motionNow)
+// The audience now, its definition, the visit length now (Reduce Motion as resolved: services/motion.js, motionNow)
 function audienceNow(){return profileAudience(P.profile,D.app)}
 function audienceDef(){return D.app.audiences[audienceNow()]}
 function lengthNow(){return profileNow().length}
-function lengthDef(){return D.app.times[lengthNow()]}
 // The mascot's liveliness: the audience's named pick, else the guide's own (Guide › the mascot)
 function guideLife(){return audienceDef().mascotLife||D.guide.life}
 // One visitor choice (the bar, Settings, Who's exploring): written to P.profile, then one profileChanged. src "settings": a pick in the

@@ -47,8 +47,9 @@ const url = labUrl('#probe');
   const fs = await R('var g0=D.tour.guideSteps.filter(function(s){return s.id==="g0"})[0];[D.tour.guideSteps.map(function(s){return s.id}).join(","),guideLife(),g0?L(g0.text).slice(0,20):""]');
   ok('Fun on the visitor\'s Quick (no g5, g8, no deep step), Azu Lively, its own welcome', !/g5|g8|g7x/.test(fs[0]) && fs[1] === 'lively' && /Hi! I'm Azu/.test(fs[2]), fs);
   await R('stopTour();P.profile.audience="expert";P.profile.length="deep";renderAll(false);startTour()');
-  const es = await R('[D.tour.guideSteps.map(function(s){return s.id}).join(","),guideLife(),D.guide.life]');
-  ok('Expert on the visitor\'s Deep (the extra step on what was lost), the quiz step too, Azu the guide\'s own liveliness (Explorer\'s values: no Calm of its own)', /g7x/.test(es[0]) && /g9/.test(es[0]) && es[1] === es[2], es);
+  const es = await R('[D.tour.guideSteps.map(function(s){return s.id}).join(","),guideLife(),D.guide.life,(G.gd.plan&&G.gd.plan.skip||[]).map(function(x){return x.id}).join()]');
+  /* the card's quiz step (g9) is the tour's, or Azu's quiz replaces it when Games on the tour plans the quiz's pair (the plan's skip) */
+  ok('Expert on the visitor\'s Deep (the extra step on what was lost), the quiz step too (or Azu\'s quiz in its place), Azu the guide\'s own liveliness (Explorer\'s values: no Calm of its own)', /g7x/.test(es[0]) && (/g9/.test(es[0]) || es[3] === 'g9') && es[1] === es[2], es);
   await R('stopTour()');
   ok('After the tour the script is whole again (for the Editor)', await R('D.tour.guideSteps.length') === 12);
   // 5. the visitor's Settings: Audience and Length
@@ -82,9 +83,10 @@ const url = labUrl('#probe');
   // (Audience in Settings owns 9 words: P3.5b2b retired style_auto and length_locked, call 36 c)
   ok('Editor: App › 1.1 Profiles holds the audiences\' definitions, 1.3 Screens Who\'s exploring (its words) and Audience in Settings; Detail Card › 6 · See it as after Card Controls', await R('ui.tab="app";ui.level=9;ui.op={};renderEditor();var a=ed.querySelector(\'[data-fo="ap:prof"]\'),sc=ed.querySelector(\'[data-fo="n:1.3"]\'),ok1=!!a&&!!sc&&!!sc.querySelector(\'[data-fo="s8onb"]\')&&!!sc.querySelector(\'[data-fo="s8set"]\')&&!!a.querySelector(\'[data-fo="s8look"]\');ui.tab="card";ui.level=1;renderEditor();var s=ed.querySelector(\'[data-fo="s8"]\');ok1&&!!s&&ed.querySelector(\'[data-fo="s5"]\').nextElementSibling===s&&/See it as/.test(s.textContent)&&(TXO.s8onb||[]).length===9&&(TXO.s8set||[]).length===9'));
   // 8b. the words per audience are the word's cells, edited with the bar (test11r); 3.3.9's grid is gone (merge P3.5b5): its Draft with AI
-  //     is the Texts check's (8.3, a content row of one audience), its review the box's mark; the blocks each audience is shown sit on 3.3.7
-  const gone = await R('ui.tab="places";ui.level=9;ui.op={};renderEditor();JSON.stringify([!!ed.querySelector("[data-ovc]"),!!ed.querySelector("[data-ovt]"),!!ed.querySelector(\'[data-fo="m4"]\'),(ed.querySelector(\'[data-fo="m4"] > summary\')||{}).textContent||""])').then(JSON.parse);
-  ok('3.3.9\'s words grid is gone; the blocks each audience is shown stay, as 3.3.7 Card › Shown to each audience', !gone[0] && !gone[1] && gone[2] && /Shown to each audience/.test(gone[3]), gone);
+  //     is the Texts check's (8.3, a content row of one audience), its review the box's mark; what each audience is shown is each block's
+  //     own tags (merge P3.5b6: its Shown in its slot of 3.3.7, no table)
+  const gone = await R('ui.tab="places";ui.level=9;ui.op={};ui.sel.cblock="b_quiz";renderEditor();JSON.stringify([!!ed.querySelector("[data-ovc]"),!!ed.querySelector("[data-ovt]"),!!ed.querySelector(\'[data-fo="m4"]\'),!!ed.querySelector(\'[data-fo="mcard"] .ktags[data-tags="b:b_quiz"]\')])').then(JSON.parse);
+  ok('3.3.9\'s words grid and 3.3.7\'s Shown to each audience table are gone; the block shows its own Shown (its tags) in its slot of 3.3.7', !gone[0] && !gone[1] && !gone[2] && gone[3], gone);
   await R('sampleFn=function(){return Promise.resolve({text:\'{"en":"In 1580 Vasco built a tower.","pt":"Em 1580 o Vasco construiu uma torre."}\'})};ui.tab="words";ui.level=1;ui.op={w3:true};ui.txf="content";ui.txq="Two centuries";renderEditor()');
   await p.locator('[data-locai="story:r3:c:text|fun"]').first().click(); await p.waitForTimeout(500);
   const fl = await R('var w=byId(D.poi.story,"r3").c.text;JSON.stringify([w["en|fun"],w["pt|fun"],w["en|expert"],w.ai&&w.ai["en|fun"]&&w.ai["en|fun"].flags])').then(JSON.parse);
@@ -95,12 +97,13 @@ const url = labUrl('#probe');
   await p.locator('#ed [data-kwok]').first().click(); await p.waitForTimeout(300);
   ok('...Still right: the mark of that cell cleared, PT’s kept until reviewed on PT, the words kept', await R('var w=byId(D.poi.story,"r3").c.text;!w.ai["en|fun"]&&!!w.ai["pt|fun"]&&w["en|fun"]==="In 1580 Vasco built a tower."'));
   await R('ui.txq="";P.profile.audience="expert";emit("profileChanged","bar");ui.tab="places";ui.level=9;ui.op={};renderAll(false)');
-  await p.locator('[data-ovh="b:b_quiz|fun"]').click(); await p.waitForTimeout(200);
-  ok('A tap on Shown hides the block for that audience', await R('!!D.app.audiences.fun.hidden["b:b_quiz"]'));
-  await p.locator('[data-ovh="b:b_quiz|fun"]').click(); await p.waitForTimeout(200);
-  ok('...a tap on Hidden shows it again', await R('!D.app.audiences.fun.hidden["b:b_quiz"]'));
-  await R('ui.sel.gstep="g5";ui.op.m3=true;renderEditor()'); await p.locator('select[data-glen="g5"]').selectOption('deep');
-  ok('Guide script: a step\'s Length', await R('byId(D.tour.guideSteps,"g5").len') === 'deep');
+  // what shows (merge P3.5b6): the block's own tags (3.3.7 › The blocks › its Shown) and a step's (3.3.8 › its Shown), by real clicks
+  await R('ui.sel.cblock="b_quiz";ui.op.mcard=true;renderEditor()'); await p.locator('[data-tag="b:b_quiz|aud|fun"]').click(); await p.waitForTimeout(200);
+  ok('A tap on Fun in the block\'s Shown leaves Fun out (the block tagged Expert only)', await R('JSON.stringify(byId(D.poi.card,"b_quiz").tags||null)') === '{"aud":["expert"]}');
+  await p.locator('[data-tag="b:b_quiz|aud|fun"]').click(); await p.waitForTimeout(200);
+  ok('...a second tap brings Fun back (no tags: everyone)', await R('!byId(D.poi.card,"b_quiz").tags'));
+  await R('ui.sel.gstep="g5";ui.op.m3=true;renderEditor()'); await p.locator('[data-tag="g:g5|len|deep"]').click(); await p.waitForTimeout(200);
+  ok('Guide script: a step\'s Shown, Deep only', await R('JSON.stringify(byId(D.tour.guideSteps,"g5").tags)') === '{"len":"deep"}');
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close();

@@ -14,7 +14,9 @@
    at load for a marker with no GuideScript asset; its link words are CardStrings keys (at_*); the AI lines are stored in the marker's
    GuideScript asset by the Editor; a line with no recorded clip goes to the TTS path Ask Azu's answers take (the device voice or
    ElevenLabs, as the voice settings say) */
-D.guide.autoAI=false;D.guide.atCap=40;D.guide.atTeaserCap=45;D.guide.atStoryMax=6;D.guide.atHook="auto";
+/* atLong (call 42 b): a first sentence over the step's word limit is Kept whole (said in full, its step marked ⚠ "runs long" in the
+   list: the guide never stops mid-sentence; the default) or Cut with "…" at the limit */
+D.guide.autoAI=false;D.guide.atCap=40;D.guide.atLong="whole";D.guide.atTeaserCap=45;D.guide.atStoryMax=6;D.guide.atHook="auto";
 /* each block kind's rule: what the guide does at a block of that kind (the first value the default; a kind with nothing to tell skips) */
 var AT_RULES={
  "Inline":{opts:[["read","Read its words (a flip card: try it)"],["show","Say its first sentence"],["skip","Skip"]]},
@@ -89,9 +91,10 @@ function atDeepText(d,lang,W){if(!d||!d.units||!d.units.length)return"";var u=d.
   if(d.kind==="pics"){var ph=atPicsSay(u,W,lang),l=d.lead&&d.lead.t?String(d.lead.t).trim():"",t=!l?fmt(W("at_more_pics"),ph):/\{0\}/.test(l)?fmt(l,ph):/[:,]$/.test(l)?l+" "+ph+".":l+" "+ph.charAt(0).toUpperCase()+ph.slice(1)+".";
     return t.charAt(0).toUpperCase()+t.slice(1)}
   if(d.kind==="facts")return fmt(W("at_more_facts"),u.join(", "));return u.join(" ")}
-/* a long text in its first sentences, up to the cap (a first sentence over it is cut at the cap with …) */
-function atCapText(t,cap){var ss=atSentences(t),out=[],n=0;for(var i=0;i<ss.length;i++){var w=atWords(ss[i]);if(out.length&&n+w>cap)break;out.push(ss[i]);n+=w}
-  var r=out.join(" ");if(atWords(r)>cap)r=(r.match(/\S+/g)||[]).slice(0,cap-1).join(" ").replace(/[,;:]$/,"")+"…";return{text:r,cut:r!==String(t).trim()}}
+/* a long text in its first sentences, up to the cap; a first sentence over it: whole (Kept whole), said in full, over = the words over
+   the cap; else cut at the cap with … (Cut with "…") */
+function atCapText(t,cap,whole){var ss=atSentences(t),out=[],n=0,over=0;for(var i=0;i<ss.length;i++){var w=atWords(ss[i]);if(out.length&&n+w>cap)break;out.push(ss[i]);n+=w}
+  var r=out.join(" ");if(atWords(r)>cap){if(whole)over=atWords(r)-cap;else r=(r.match(/\S+/g)||[]).slice(0,cap-1).join(" ").replace(/[,;:]$/,"")+"…"}return{text:r,cut:r!==String(t).trim(),over:over}}
 /* a list "A, B and C" in the language's own form, with the tour's own word for "and" where it has the language (services/language.js) */
 function atJoin(items,lang){return fmtList(items,{lang:lang,and:D.words.tx.at_and})}
 /* the automatic tour's grammar, per language (services/language.js's langPack): a language with none reads its facts plainly */
@@ -246,10 +249,10 @@ function tourFromCard(card,story,lang,o){
       rows.slice(1).forEach(function(r){if(n>=o.storyMax)return;var rs=atRowSays(r,lang),rid="a:r:"+r.id,rb={id:rid,view:"story",ref:"r:"+r.id},s2=null;
         if(rs.kind==="head"){lead=rs.text;return}
         /* a paragraph goes on with the story, with no intro line */
-        if(rs.kind==="par"){var c=atCapText(rs.text,o.cap);s2=add(Object.assign(rb,{act:"read"}),null,c.text,b,rl);if(s2){s2.at.cut=c.cut;deepOf(s2,"sents",restOf(rs.text,c.text))}}
+        if(rs.kind==="par"){var c=atCapText(rs.text,o.cap,o.whole);s2=add(Object.assign(rb,{act:"read"}),null,c.text,b,rl);if(s2){s2.at.cut=c.cut;if(c.over)s2.at.over=c.over;deepOf(s2,"sents",restOf(rs.text,c.text))}}
         else if(rs.kind==="ba"){var hd=rs.lead||lead,tx=fresh(atEnd(rs.text));s2=add(Object.assign(rb,{act:"try",wait:"drag"}),"ba",(hd?atEnd(hd)+" ":"")+tx+(/drag|arraste/i.test(tx)?"":" "+W("at_try_drag")),b,rl)}
-        else if(rs.kind==="show"){var l2=bare(rs.lead||lead),cc=atCapText(rs.text,o.cap-8);
-          s2=l2?add(Object.assign(rb,{act:"show"}),"callout",atEnd(l2+": "+lf(cc.text)),b,rl,{lw:"its heading “"+l2+"”"}):add(Object.assign(rb,{act:"show"}),"other",atEnd(cc.text),b,rl);if(s2){s2.at.cut=cc.cut;deepOf(s2,"sents",restOf(rs.text,cc.text))}}
+        else if(rs.kind==="show"){var l2=bare(rs.lead||lead),cc=atCapText(rs.text,o.cap-8,o.whole);
+          s2=l2?add(Object.assign(rb,{act:"show"}),"callout",atEnd(l2+": "+lf(cc.text)),b,rl,{lw:"its heading “"+l2+"”"}):add(Object.assign(rb,{act:"show"}),"other",atEnd(cc.text),b,rl);if(s2){s2.at.cut=cc.cut;if(cc.over)s2.at.over=cc.over;deepOf(s2,"sents",restOf(rs.text,cc.text))}}
         else if(rs.kind==="cap"){var cp=atEnd(rs.cap),l3=bare(lead);s2=l3?add(Object.assign(rb,{act:"show"}),"callout",atEnd(l3+": "+lf(cp)),b,rl,{lw:"its heading “"+l3+"”"}):add(Object.assign(rb,{act:"show"}),"pics",cp,b,rl,{lw:"its caption"})}
         if(s2){s2.at.key=rid;n++;lead="";lastView="story"}});return}
     if(k==="Quick Facts"){if(o.pre)return;var all=(w.facts||[]).filter(function(f){return f[0]&&f[1]}),fs=hookSrc==="fact"?all.slice(1):all.slice(),gone=hookSrc==="fact"&&all[0]?keysOf(atFact(all[0],lang,lf,true),true):[];
@@ -264,7 +267,7 @@ function tourFromCard(card,story,lang,o){
       var ps=fs.map(function(f,i){return atFact(f,lang,lf,!i)}),sen=ps.join(ps.some(function(x){return x.indexOf(": ")>=0})?"; ":", "),units=ps.map(function(x){return{t:x,k:keysOf(x,true)}});
       mk("show","facts",atEnd(sen.charAt(0).toUpperCase()+sen.slice(1)),null,{units:units,items:true,what:"facts"});deepOf(st,"facts",moreF);return}
     if(k==="Inline"){if(w.flip&&rl==="read"){mk("try","flip",(w.title?atEnd(w.title)+" ":"")+atEnd(w.text)+" "+W("at_try_flip"),{wait:"flip"});return}
-      if(rl==="read"&&b.c&&w.text){var ct=atCapText(w.text,o.cap);if(mk("read","text",ct.text)){st.at.cut=ct.cut;deepOf(st,"sents",restOf(w.text,ct.text))}return}
+      if(rl==="read"&&b.c&&w.text){var ct=atCapText(w.text,o.cap,o.whole);if(mk("read","text",ct.text)){st.at.cut=ct.cut;if(ct.over)st.at.over=ct.over;deepOf(st,"sents",restOf(w.text,ct.text))}return}
       var th=bare(w.title),fs1=atSentences(w.text)[0]||"";if(mk("show",th?"callout":"other",th?atEnd(th+": "+lf(fs1)):atEnd(fs1),null,{lw:th?"its title “"+th+"”":""}))deepOf(st,"sents",restOf(w.text,fs1));return}
     if(k==="Timeline"){/* its first and last events (or all, by its rule), less those whose fact was said, each with its date as said (around 1500, in 1755, in the 1580s) */
       var ev=(w.events||[]).filter(function(e){return e[0]&&e[1]}),gn=[];if(rl==="ends"&&ev.length>2)ev=[ev[0],ev[ev.length-1]];
@@ -396,7 +399,7 @@ function atIsGen(a){return!!(a&&a.length&&a.every(function(s){return s.act==="in
 function atBlockName(b){return b?"the "+b.kind:"a block no longer on the card"}
 function atOpts(poi,lang){var p=pointOf(poi),hero=p.hero||{},cfg=D.guide,proper=atProper(atCardWords(p.card||[],p.story||[],hero,lang,true)),pid=poi||ui.m&&ui.m.poi||"painting";
   return{name:wordIn(hero.title,lang),line:wordIn(hero.line||(poi==="painting"?UI.line:null),lang),says:function(b){return blockSays(b,lang)},W:function(k){return wordIn(D.words.tx[k],lang)},
-    rules:cfg.atRule,cap:+cfg.atCap,teaserCap:+cfg.atTeaserCap,storyMax:+cfg.atStoryMax,hook:cfg.atHook,speed:typeof guideSpeed==="function"?guideSpeed():1,lowerOk:function(w){return!proper[w]},proper:proper,
+    rules:cfg.atRule,cap:+cfg.atCap,whole:cfg.atLong!=="cut",teaserCap:+cfg.atTeaserCap,storyMax:+cfg.atStoryMax,hook:cfg.atHook,speed:typeof guideSpeed==="function"?guideSpeed():1,lowerOk:function(w){return!proper[w]},proper:proper,
     card:p.card||[],story:p.story||[],hero:hero,intro:function(set){return atIntroLines(set,lang)},introCap:+cfg.atIntroCap||20,seed:atSeed(pid),introForce:G.atIntroForce||null}}
 /* a made line's words in every language, as one number (the AI's rewrite is kept while the made line it rewrote is the same) */
 function atHash(t){var s=langCodes().map(function(l){return String(t&&t[l]||"")}).join(""),h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return String(h)}
@@ -474,21 +477,21 @@ function atChecksHtml(poi){var gen=atSteps(poi,true),rows=langCodes().map(functi
 function atListHtml(where){var poi=ui.m&&ui.m.poi||"painting",gen=atSteps(poi),secs=0,nm=POINTS[poi]&&POINTS[poi].label||poi,t=atTour(poi),spd=typeof guideSpeed==="function"?guideSpeed():1;
   /* round 17: both lengths, the short version's (the tour's length everywhere) and with every Tell me more heard */
   var deepT=function(st){var d=st.at&&st.at.deeps&&st.at.deeps[langNow().lang];return d&&d.text||""},nD=gen.filter(deepT).length,deepMin=atMins(atSecs(gen.map(function(s){return L(s.text)}).concat(gen.map(deepT).filter(Boolean)),spd));
-  var h='<div class="note">The tour made from '+esc(nameMid(L(pointOf(poi).hero.title)))+'\'s card: '+gen.length+' steps, '+(tourMinutes(poi)<2?"a short tour (under 2 minutes)":"about "+tourMinutes(poi)+" min")+(nD?'; with every Tell me more ('+nD+' step'+(nD===1?"":"s")+') about '+deepMin+' min':"")+'. Read only: <b>Make it mine</b> copies it into the written tour, to edit each step\'s words, what it does, keep or skip, and its order.</div>';
+  var h='<div class="note">The tour made from '+esc(nameMid(L(pointOf(poi).hero.title)))+'\'s card: '+gen.length+' steps, '+(tourMinutes(poi)<2?"a short tour (under 2 minutes)":"about "+tourMinutes(poi)+" min")+(nD?'; with every Tell me more ('+nD+' step'+(nD===1?"":"s")+') about '+deepMin+' min':"")+'. Read only: <b>Make it mine</b> copies it into the written tour, to edit each step\'s words, what it does, where it is shown, and its order.</div>';
   if(ui.atDecide===poi){var n=(t.written||[]).length;h+='<div class="decide"><b>Replace the '+n+' written steps of '+esc(nameMid(L(pointOf(poi).hero.title)))+' with the '+gen.length+' made from its card?</b><span>The written tour is kept nowhere else; the card\'s tour stays here, made again from the card.</span><div class="btnrow"><button class="ubtn sm" type="button" data-at="mine-go">Replace the written tour</button><button class="del" type="button" data-at="mine-no">Keep the written tour</button></div></div>'}
   h+='<div class="btnrow"><button class="ubtn sm" type="button" data-at="mine">Make it mine</button></div>';
   h+='<table class="tbl attbl"><thead><tr><th style="width:22px">#</th><th style="width:24%">Block</th><th style="width:62px">Does</th><th>Says</th><th style="width:58px">Length</th></tr></thead><tbody>'+gen.map(function(st,j){var tx=L(st.text),w=atWords(tx),s=Math.round(atSecs([tx],typeof guideSpeed==="function"?guideSpeed():1));
     var ai=st.at.ai?'<div class="atai-was"><small>Template line</small> '+esc(L(st.at.tpl))+' <button class="del" type="button" data-at="tpl|'+esc(st.id)+'">Use the template line</button></div>':"";
     var lk=st.at.link?'<div class="atlnk"><small>Intro</small> “'+esc(atLinkIn(st,langNow().lang))+'” <span>· '+esc(st.at.ls||"from its set")+'</span></div>':st.at.ek?'<div class="atlnk"><small>End line</small> <span>the end, line '+(st.at.ei+1)+'</span></div>':st.at.tk?'<div class="atlnk"><small>Opening</small> <span>the teaser\'s opening, line '+(st.at.ti+1)+'</span></div>':"";
     var dt=deepT(st),dw=atWords(dt),ds=Math.round(atSecs([dt],spd)),dm=dt?'<div class="atmore" data-atmore="'+esc(st.id)+'"><small>Tell me more</small> '+esc(dt)+'</div>':"";
-    return atSkipRows(gen,st,j)+'<tr data-atstep="'+esc(st.id)+'"><td class="uses">'+(j+1)+'</td><td>'+esc(atStepBlock(st))+'</td><td class="uses">'+st.act+(st.wait?" · "+st.wait:"")+'</td><td>'+(st.at.ai?'<small class="atai-tag">AI</small> ':"")+esc(tx)+lk+dm+ai+'</td><td class="uses">'+w+' w · '+s+' s'+(dt?'<br><span class="atmorelen">+'+dw+' w · '+ds+' s</span>':"")+'</td></tr>'}).join("")+'</tbody></table>';
+    return atSkipRows(gen,st,j)+'<tr data-atstep="'+esc(st.id)+'"><td class="uses">'+(j+1)+'</td><td>'+esc(atStepBlock(st))+'</td><td class="uses">'+st.act+(st.wait?" · "+st.wait:"")+'</td><td>'+(st.at.ai?'<small class="atai-tag">AI</small> ':"")+esc(tx)+(st.at.over?'<div class="atlong" title="Its first sentence is over the limit of '+esc(D.guide.atCap)+' words (Words a step): said whole, as A first sentence over the limit says">&#9888; runs long: '+st.at.over+' word'+(st.at.over===1?"":"s")+' over the limit</div>':"")+lk+dm+ai+'</td><td class="uses">'+w+' w · '+s+' s'+(dt?'<br><span class="atmorelen">+'+dw+' w · '+ds+' s</span>':"")+'</td></tr>'}).join("")+'</tbody></table>';
   var sk=gen.skipped||[];if(sk.length)h+='<div class="note">Not in the tour: '+sk.map(function(x){return esc(x.kind)+" ("+esc(x.why.replace(/^Skip \(?|\)$/g,"")||"skipped")+")"}).join(" · ")+'. Their rule is in Guide › 7.2 The tour › What each block says.</div>';
   return h+atChecksHtml(poi)}
 /* round 16c (the developer): a block with nothing new has no step; the list shows it, where the card has it, as skipped, named, with why */
 function atSkipRows(gen,st,j){var sd=gen.said||{},order=D.poi.card.map(function(b){return b.id}),at=function(s){return s.act==="teaser"?-1:s.act==="end"?1e9:order.indexOf(s.at&&s.at.block||"")};
   var prev=j>0?at(gen[j-1]):-2,here=at(st);return Object.keys(sd).map(function(id){return{id:id,i:order.indexOf(id)}}).filter(function(x){return x.i>=0&&x.i>prev&&x.i<here}).sort(function(a,b){return a.i-b.i}).map(function(x){var b=byId(D.poi.card,x.id),w=String(sd[x.id]||"nothing new");
     return'<tr class="atskip" data-atskip="'+esc(x.id)+'"><td class="uses">–</td><td>'+esc(b.kind)+'</td><td class="uses">skipped</td><td>No step: '+esc(w)+'.</td><td class="uses">0 w</td></tr>'}).join("")}
-function atGoneSteps(){var poi=ui.m&&ui.m.poi||"painting",t=atTour(poi);if(!t.made||atSrc(poi)!=="written")return[];return D.tour.guideSteps.filter(function(s){var id=s.at&&s.at.block||(s.ref&&s.ref.indexOf("b:")===0?s.ref.slice(2):null);return id&&!byId(D.poi.card,id)&&!s.skip})}
+function atGoneSteps(){var poi=ui.m&&ui.m.poi||"painting",t=atTour(poi);if(!t.made||atSrc(poi)!=="written")return[];return D.tour.guideSteps.filter(function(s){var id=s.at&&s.at.block||(s.ref&&s.ref.indexOf("b:")===0?s.ref.slice(2):null);return id&&!byId(D.poi.card,id)&&scopeShownSome(s)})}
 function atNoticeHtml(){var nb=atNewBlocks(),gone=atGoneSteps(),gh=gone.length?'<div class="note warn">'+gone.length+' step'+(gone.length===1?"'s block is":"s' blocks are")+' no longer on the card: '+gone.map(function(s){return esc(s.at&&s.at.kind?"the "+s.at.kind:"a block")}).join(", ")+'. '+(gone.length===1?"It stays":"They stay")+' in the tour until you skip '+(gone.length===1?"it":"them")+' (Keep › Skip) or Regenerate.</div>':"";if(!nb.length)return gh;return'<div class="decide atnew"><b>'+nb.length+' new block'+(nb.length===1?"":"s")+' not in the tour: '+nb.map(function(b){return esc(atBlockName(b).replace(/^the /,"the "))}).join(", ")+'.</b><span>The card changed after Make it mine. Add them puts their steps where the card has them.</span><div class="btnrow"><button class="ubtn sm" type="button" data-at="addnew">Add them</button><button class="del" type="button" data-at="dismiss">Dismiss</button></div></div>'+gh}
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var at=d.querySelector('[data-fo="s7voice"]');if(!at)return d.innerHTML;var poi=ui.m&&ui.m.poi||"painting",src=atSrc(poi),nm=L(pointOf(poi).hero.title),c=D.guide;
   var ai=!!c.autoAI,noModel=typeof sampleFn!=="function"||!sampleFn;
@@ -502,7 +505,8 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
       row("Header · the teaser",psel("D.guide.atHook",AT_HOOKS),"Step 0, always, said while the hero shows, before the first block: the point's name, one hook from the card and what the tour covers with its minutes in a line of the mascot's intro lines › The teaser's opening, picked by the point (\"Join me for a tour of about 2 minutes: its story, a before and after, and a question to finish.\"; under 2 minutes \"a short tour\"; the length's words in Aa, Teaser · length and Teaser · short tour). Two sentences at most. The hook's facts are said here first: no later step says them again.")+
       atIntroRowsHtml()+
       Object.keys(AT_RULES).map(function(k){return row(k,psel("D.guide.atRule."+k,AT_RULES[k].opts),atRuleHelp(k),true)}).join(""),3)+
-    row("Words a step",pslider("D.guide.atCap",20,60,1),"The longest a step's own words may be (40): a long text is said in its first sentences up to it (cut with … only when its first sentence is longer); a link adds a few words.")+
+    row("Words a step",pslider("D.guide.atCap",20,60,1),"The longest a step's own words may be (40): a long text is said in its first sentences up to it (a first sentence longer than it: A first sentence over the limit); a link adds a few words.")+
+    row("A first sentence over the limit",pseg("D.guide.atLong",["whole","cut"],["Kept whole","Cut with “…”"]),"Kept whole (the default): a first sentence longer than Words a step is said in full, so the guide never stops mid-sentence; its step in the list says ⚠ runs long, with how many words over. Cut with “…”: it is cut at the limit and ends with …; the rest is its Tell me more.")+
     row("Teaser words",pslider("D.guide.atTeaserCap",25,60,1),"The longest the teaser may be (45 words), its two sentences together.")+
     row("Story pages",pslider("D.guide.atStoryMax",2,12,1),"How many of the story's rows the tour tells (6), in order: the paragraphs read, a picture or a callout shown, a before and after tried; a heading leads the row after it.")+
     '<div class="note">Unity: GuideTourBuilder.FromCard(card, language, rules), plain C#, run by the POI Editor and at load for a marker with no Guide Script; its link words are CardStrings (at_*). A line with no recorded clip is spoken by the TTS path Ask the mascot\'s answers take (this device\'s voice, or ElevenLabs as Ask the mascot › Voice of the answers says); Narration › Speaking now says which.</div>';
@@ -546,13 +550,16 @@ ed.addEventListener("click",function(e){var b=e.target.closest("[data-at]");if(!
   if(q[0]==="regen"){atRegen(q[1]);return}if(q[0]==="addnew"){atAddNew();return}
   if(q[0]==="dismiss"){t.dismissed=(t.dismissed||[]).concat(atNewBlocks().map(function(x){return x.id}));renderEditor();return}
   if(q[0]==="tpl"){var a=(t.ai||{})[q[1]];if(a)a.off=true;renderAll(true);return}},true);
-/* the tour's state reaches the phone's signature: the open point's tour as it would play, and the demo card's tour (every kind's rule) */
+/* the tour's state reaches the phone's signature: the open point's tour as it would play, and the demo card's tour (every kind's rule);
+   for the self-test's walk of a tour row, every other point's tour made from its card too (a rule or a cap may change only another
+   point's: Kept whole leaves the open card's as it is under Words a step) */
 on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.(at|autoAI)|^@?D\.tour\.tours\./))return h;var a=function(st){return st.map(function(s){return s.id+":"+s.act+":"+L(s.text)}).join("|")};
   var src=atSrc(),cur=src==="card"?atSteps():D.tour.guideSteps,dc=tourFromCard(LAB.demoCard,POINTS.painting.story||D.poi.story,langNow().lang,atOpts(null,langNow().lang)),d0=tourFromCard(LAB.demoCard,[],langNow().lang,atOpts(null,langNow().lang));
   /* round 16b: the demo card's tour without the story's rows too (the story tells most dates, so a Timeline's rule shows only there), and what each leaves out */
   var lo=function(st){return(st.skipped||[]).map(function(x){return x.kind}).join()+"/"+Object.keys(st.said||{}).join()};
   var ins=AT_INTRO_SETS.map(function(x){return atIntroLines(x[0],langNow().lang).map(function(y){return y.text}).join("/")}).join("|");
-  return h+"#at:"+src+"#"+a(cur)+"#"+tourMinutes()+"#intro:"+ins+"#demo:"+a(dc)+"#"+lo(dc)+"#demo0:"+a(d0)+"#"+lo(d0)});
+  var others=!LAB._stKey?"":Object.keys(POINTS).filter(function(p){return p!==(ui.m&&ui.m.poi||"painting")}).map(function(p){return p+":"+a(atSteps(p))}).join("#");
+  return h+"#at:"+src+"#"+a(cur)+"#"+tourMinutes()+"#points:"+others+"#intro:"+ins+"#demo:"+a(dc)+"#"+lo(dc)+"#demo0:"+a(d0)+"#"+lo(d0)});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guide\\.autoAI|"));
 /* each row's demo: the tour made from the card at that block's step, the block ringed (a demo plays it where the written tour is the
    point's); a kind not on this card or skipped: the card, and a chip saying why */
@@ -565,6 +572,7 @@ rowDemos(function(key){var m=/^D\.guide\.atRule\.(.+)$/.exec(key);if(m)return{ac
   if(key==="D.guide.atHook")return{act:function(){atDemoAt("Header")},ring:".hero"};
   if(key==="D.guide.atTeaserCap")return{act:function(){atDemoAt("Header")},ring:".gdock|.gcap|.hero"};
   if(key==="D.guide.atStoryMax")return{act:function(){atDemoAt("Story")},ringAfter:400,ring:function(){return atRing()}};
+  if(key==="D.guide.atLong")return{act:function(){var g=atSteps(),lg=g.filter(function(s){return s.at&&(s.at.over||/…$/.test(L(s.text)))})[0]||g.slice(1).sort(function(a,b){return atWords(L(b.text))-atWords(L(a.text))})[0];atDemoAt(null,lg&&lg.id)},ringAfter:400,ring:function(){return atRing()}};
   if(key==="D.guide.atCap"){return{act:function(){var g=atSteps(),best=g.slice(1).sort(function(a,b){return atWords(L(b.text))-atWords(L(a.text))})[0];atDemoAt(null,best&&best.id)},ringAfter:400,ring:function(){return atRing()}}}
   if(key==="D.guide.autoAI")return{act:function(){atDemoAt("Header")},ring:".gdock|.gcap"};
   if(/^D\.tour\.tours\.[^.]+\.src$/.test(key))return{act:function(){if(G.on)stopTour();goScreen("card",{stop:"full"});P.introSeen=true;startTour()},ring:".gdock|.gcap"}});
