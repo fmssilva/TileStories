@@ -1,0 +1,171 @@
+<title>Words by Audience</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b5</p>
+<h1>Words by audience</h1>
+<p class="lede">The content's words now vary by Language and by Audience, edited on the scope bar like the design cells. On Fun you edit Fun's words, on Expert, Expert's. The app's own words (buttons, Settings) stay by language only. The old words grid (3.3.9) is gone. Below: the captures, what is still red, and four points.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">28/28</div><div class="sl">checks in the new test11r (mutations turn their checks red)</div></div>
+<div class="stat"><div class="sv">0 px</div><div class="sl">changed on the phone's Story, Expert and Fun, EN and PT</div></div>
+<div class="stat"><div class="sv">830</div><div class="sl">words in one list: 749 interface, 81 content (a row per audience)</div></div>
+<div class="stat"><div class="sv">2 h 20</div><div class="sl">the round, about 55 min of it tests</div></div>
+</div>
+<ul class="how">
+<li><strong>Content words</strong> (Language · Audience): story texts, blocks, the hero, section names, a step's Says, Tell me more and After the gesture, the quiz, the games' questions, suggested questions, terms, topic names, the mascot's introduction.</li>
+<li><strong>Interface words</strong> (Language only): the rest of the app's words. The guidance's lines stay here until b7.</li>
+<li><strong>Fun and Expert read exactly what they read before,</strong> checked word by word against a saved copy.</li>
+<li><strong>One word list</strong> feeds the bar's "⚠ n empty", the Texts check (8.3) and each row's ⚠.</li>
+<li><strong>The core run's reds:</strong> each one has a stated cause. Most were stale tests; one was a code fix (the publish script now repacks old voice packs).</li>
+</ul>
+</div>
+
+<h2>1 · The Editor and the phone</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>The Story paragraph on each audience</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Before: on Fun the box showed Expert's text, even though the phone showed Fun's own words. Now the box shows the words of the audience on the bar. The phone has not changed.</p>
+<div class="wide"><img src="scope_bar_7/story.jpg" alt="Before and after on Expert EN, Fun EN and Fun PT: before, all three boxes hold Expert's text; after, Fun's boxes hold Fun's own text, King Manuel thought his castle on the hill was too small, and its Portuguese." width="1892" height="358" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>A step's Says, on Fun</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The guide's first step, with the bar on Fun: before, the box held Expert's line; now it holds the line Fun hears.</p>
+<div class="wide"><img src="scope_bar_7/says.jpg" alt="The first step of the guide script on Fun EN, before and after: after, Says reads Hi! I'm {name}. Kings and queens lived right here, by the river." width="1892" height="315" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>An edit stays in its own audience</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Typed on Fun · PT, it changes only Fun's Portuguese. On Expert · PT the text is untouched. "Filling an empty field: For everyone" copies a new text only into the same language's empty cells, and a cleared field is never copied.</p>
+<div class="wide"><img src="scope_bar_7/edit.jpg" alt="The bar on Fun PT with E foi lindo! typed at the end of the paragraph; then the bar on Expert PT, where the paragraph is Expert's own, unchanged." width="940" height="588" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>An empty word on one audience</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The hero title is emptied on Fun · EN. The box gets its ⚠, and the bar shows "⚠ 1 empty", with "This place › Header › Title · EN · Fun" in its list. The Fun phone shows no title; Expert's still does. (The "Find it on the wall" label folds and unfolds on its own timer, for both audiences.)</p>
+<div class="wide"><img src="scope_bar_7/empty.jpg" alt="The hero title box empty with a warning on Fun EN, the bar's 1 empty list naming This place, Header, Title, EN, Fun; the Fun phone hero without a title, the Expert phone hero with The Ribeira Palace." width="940" height="806" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>The Texts check and the AI draft's mark</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The Texts check has a row per audience for content words, and its Empty filter lists the same words as the bar. Draft with AI moved here from 3.3.9: it writes one audience's words from the other's. On the word's box the draft shows "AI draft · to review", with what to check. Still right clears the mark and keeps the words.</p>
+<div class="wide"><img src="scope_bar_7/texts.jpg" alt="8.3 Texts check on Empty: 830 words, one empty, the row Content Title Fun with its EN box marked red and PT O Paco da Ribeira; below, a paragraph box with AI draft to review, Not in the other audience's words: Belem, 1756, and a Still right button." width="940" height="536" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1f</span><h3>3.3.9 is gone</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Places goes from 3.3.8 Guide script straight to 3.3.10 Lenses. Each part of 3.3.9 went somewhere:</p>
+<ul class="opts">
+<li><b>The words grid:</b> replaced by the bar's Audience plus the word box.</li>
+<li><b>"Own words N of M":</b> replaced by the bar's ⚠.</li>
+<li><b>Inherited and "Back to the default":</b> removed; there is no default audience now. Undo replaces them.</li>
+<li><b>Draft with AI:</b> moved to 8.3.</li>
+<li><b>Reviewed:</b> now the mark on the box.</li>
+<li><b>The table of blocks shown:</b> moved to 3.3.7 Card, until b6.</li>
+</ul>
+<div class="wide"><img src="scope_bar_7/nodes.jpg" alt="The Places tree before, with 3.3.9 Audiences and times between 3.3.8 and 3.3.10, and after, without it." width="1892" height="364" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · Still red</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">R1</span><h3>Two voice lines to record</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">When a visitor comes back to a saved place, the guide recaps "Where we were: …". For Fun, that recap now quotes Fun's own Story paragraph; before, it quoted Expert's by mistake. That makes one new line in EN and one in PT, so 571 of 573 lines are recorded. Until both are recorded, Settings does not offer the Sonia · Raquel voices, and 6 test files stay red (9x, 10n, 10q, 10m, 9da, and half of 10p).</p>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">R2</span><h3>Known, for the next rounds</h3><span class="rec r-warn">next</span></div>
+<ul class="opts">
+<li><b>test9ja:</b> the "Breather" notice has gone by the time the test reads it. The file now takes 185 to 291 s, against 147 s before. The cause was not found; the Editor's redraws were measured as no slower.</li>
+<li><b>Tests the next core run will find stale:</b> 8r, 9c, 9v, 9w and 9p still read words as <code>.en</code> / <code>.pt</code>; 10y still expects 3.3.9; 10o may need its stubs.</li>
+<li><b>test8l:</b> 2 reds that were already there before this round.</li>
+</ul>
+</div>
+</div>
+
+<h2>3 · Two points</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>A long first sentence in the tour the Lab writes</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">When the Lab writes the tour, each step keeps its text's first sentences up to 40 words. If even the first sentence is longer, the guide cuts it at 40 words and says "…". Expert's Story paragraph (r2) is one sentence of 41 words, so the guide now stops one word short with "…". A guide that stops mid-sentence sounds like a machine.</p>
+<ul class="opts">
+<li class="best"><b>Keep the sentence whole (recommended):</b> a new Editor option, "A first sentence over the limit": Kept whole (the default) or Cut with "…". When a sentence is kept whole, its step shows a ⚠ saying it runs long.</li>
+<li><b>Leave it:</b> cut with "…", as now.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>The mascot's introduction has its own review mark</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">The mascot's profile keeps its own "reviewed" flag for each language's introduction. Every other word now uses the box's "AI draft · to review" mark and Still right. That makes two ways of doing the same job.</p>
+<ul class="opts">
+<li class="best"><b>Use the box's mark, in b7 (recommended):</b> b7 already reworks the guide's words.</li>
+<li><b>Leave it.</b></li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P3.5b5 (commit d64069b). The model: calls 33, 35, 37, 40 and 41 in the merge plan. Captures on the Editor's dark skin and the phone at 390 × 844.</p>
+</div>
