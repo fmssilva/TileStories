@@ -1,0 +1,144 @@
+<title>Edit Any Option</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b2b</p>
+<h1>Edit any option</h1>
+<p class="lede">The Editor now edits on any option, and every edit stays in that option's cell. Undo names what it undoes and where. An empty cell shows a ⚠, and the five dimensions are independent: the audience no longer picks the style or the visit length. Below are the captures, then two points for the next round (b3).</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">55 min</div><div class="sl">the round, 12 of them tests (b2a: 2 h 40)</div></div>
+<div class="stat"><div class="sv">31/31</div><div class="sl">checks in the new test11n</div></div>
+<div class="stat"><div class="sv">bad=0</div><div class="sl">the App tab's self-test</div></div>
+<div class="stat"><div class="sv">0</div><div class="sl">per-field buttons added</div></div>
+</div>
+<ul class="how">
+<li><strong>View only is gone.</strong> On Playful · Dark, an edit lands in the Playful · Dark cell and the phone shows it at once.</li>
+<li><strong>Undo names the step:</strong> "Undo: Shadows → Strong (Playful · Dark)". There is no ↺ per field.</li>
+<li><strong>Filling an empty field</strong> (a bar row): For everyone copies a new value into the other empty cells only; Only this option writes one cell. A clear is never copied.</li>
+<li><strong>The core tests</strong> run now on a separate copy, alongside the next round, as the new rule says.</li>
+</ul>
+</div>
+
+<h2>1 · The Editor</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Undo, the ⚠ and the list of empty cells</h3><span class="rec r-ok">built</span></div>
+<p class="prob">From the top: the Undo bar after an edit on Playful · Dark; the Shadows row; the Accent row after its Playful · Dark cell was cleared (Delete), with a small amber ⚠ whose tooltip reads "Empty for Playful · Dark: the visitor sees nothing here. Pick a value to fill it."; the bar's "⚠ 1 empty" and the list it opens; the fill row on Only this option.</p>
+<div class="wide"><img src="scope_bar_3/editor.jpg" alt="Editor captures on the dark skin: the Undo button reading Undo: Shadows to Strong (Playful · Dark); the Shadows row; the Accent row with an amber warning sign; the scope bar with a 1 empty badge and a list naming Theme and mode › Accent, Playful · Dark; the row Filling an empty field with For everyone and Only this option." width="960" height="652" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>1.1 Profiles: the defaults, and the audiences without Style or Visit length</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Mode now starts on Phone. The audience table lost its Style and Visit length rows; it still holds Roundness, Density and Ornaments (point P1 below).</p>
+<div class="wide"><img src="scope_bar_3/profiles.jpg" alt="The App tab's 1.1 Profiles: The visitor's defaults with Style Premium, Mode Phone, Language Phone, Audience Explorer, Visit length Classic; the Audience table with Age band, Roundness (Expert: Sharp), Density, Ornaments (Family Stickers, Explorer Base, Expert Off), The mascot, Guidance level, Character." width="942" height="1090" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · The phone, before and after</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>Family opens in Premium · Classic now</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Each row: before (left), after (middle), the pixels that changed in red (right). Family's wall, half card and full card lose Playful's titles and outlined buttons. Expert's tour looks the same; it now has 10 steps (Classic) instead of 11 (Deep, locked).</p>
+<div class="cmp narrow"><figure><img src="scope_bar_3/family.jpg" alt="Before, after and difference for Family's wall, half card and full card, and Expert's tour: the after column is in Premium; the difference marks the titles and the buttons." width="625" height="1818" loading="lazy"></figure></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">2b</span><h3>Settings' Style: Premium · Playful, no Auto</h3><span class="rec r-ok">built</span></div>
+<p class="prob">In English and Portuguese, light and dark. Only the Style row changed.</p>
+<div class="cmp narrow"><figure><img src="scope_bar_3/settings.jpg" alt="Before, after and difference for Settings in four versions: the Style row loses Auto / Automático and reads Premium and Playful / Divertido." width="625" height="1818" loading="lazy"></figure></div>
+</div>
+</div>
+
+<h2>3 · Two points for b3</h2>
+<div class="items">
+<div class="item" id="p1">
+<div class="ih"><span class="iid">P1</span><h3>May the audience still change design details inside a style?</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">The audience no longer picks the Style. But 1.1 still gives each audience its own corners, density and ornaments (Expert: Sharp corners, no ornaments; Family: stickers), and call 33 let the card's named looks vary by Style and Audience.</p>
+<ul class="opts">
+<li class="best"><b>Yes, as ordinary cells (recommended):</b> these details become fields that vary by Style and Audience, edited with the bar like any other (for example Premium · Expert holds Sharp). Nothing is hidden: what the audience changes shows on the bar.</li>
+<li><b>No:</b> design varies only by Style and Mode. The audience changes only content (words, what shows, the mascot, the guidance). Family loses its stickers and Expert its sharp corners.</li>
+</ul>
+</div>
+<div class="item" id="p2">
+<div class="ih"><span class="iid">P2</span><h3>What does an empty design cell show?</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">An empty word or picture shows nothing. A colour, a corner or a shadow cannot show "nothing": today an emptied Accent falls back to the style's own colour.</p>
+<ul class="opts">
+<li class="best"><b>The style's own value, with the ⚠ (recommended):</b> words and media: empty shows nothing; design: empty shows the style's value, and the ⚠ says "uses the Playful style's value".</li>
+<li><b>Never empty:</b> a design field cannot be cleared; Delete does nothing on it.</li>
+</ul>
+</div>
+<div class="item" id="p3">
+<div class="ih"><span class="iid">P3</span><h3>Fixed first in b3: Playful's own picks hide three edits</h3><span class="rec r-ok">already decided</span></div>
+<p class="prob">On Playful, the style's built-in picks (Cobalt, Round, Solid) still win over the Accent, Roundness and Glass cells, so an edit to those three on Playful does not show on the phone. Call 33 (h) already decided they become ordinary Playful values; b3 does this first, so no edit is ever hidden.</p>
+</div>
+</div>
+<p class="foot">Built on the Lab after P3.5b2a. The model: calls 33, 35 and 36 in the merge plan. Captures at 390 × 844 for the phone and on the Editor's dark skin.</p>
+</div>
