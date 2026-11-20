@@ -3,13 +3,14 @@
 // [resolve] langResolve(pick, langs, env): the visitor's pick when the wall offers it; else, with Opens in = The phone's, the phone's
 //   language by its exact locale or code, then (Same language, another region = Use it) the same language in another region (pt-BR ->
 //   pt); else the fallback, else the first language; a wall language pt-BR beats pt for a Brazilian phone; an empty list gives no language;
-// [word] wordFor in Unity's order (CardStrings.Get): the language, the wall's fallback, any language the entry has (in its order), then
-//   the key; a blank text counts as missing; a string is itself;
+// [word] wordFor (merge P3.5b4, call 37 b): the language's text or nothing: an empty word (blank, an empty list) shows nothing, no other
+//   language stands in (neither the wall's fallback nor any other); a list comes back as its list (an empty one as []); no entry at
+//   all: the key; a string is itself;
 // [format] fmtNum and fmtList in the language's own form (1,5 in Portuguese), the tour's own "and" where it has the language, the serial
 //   comma only where the pack asks (English), Intl's own conjunction for a language with no "and" word;
 // [packs] a part a language has, the plain form for one without (never English's), the missing parts listed; withLang renders in another
 //   language for a moment and puts it back, even on an error.
-// MUTATE=1: Same language, another region ignored (always used), the fallback skipped in wordFor, a missing pack given English's,
+// MUTATE=1: Same language, another region ignored (always used), wordFor standing in the fallback for an empty word, a missing pack given English's,
 //   withLang not putting the language back on an error: [resolve], [word], [packs] turn red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const LAB = path.join(__dirname, '..');
@@ -17,11 +18,11 @@ let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.lo
 let src = fs.readFileSync(path.join(LAB, 'src', 'services', 'language.js'), 'utf8');
 if (process.env.MUTATE) {
   const mut = [['nr=langs.near!=="fallback"&&list.filter', 'nr=list.filter'],
-    ['var fb=D.wall.langs.fallback;if(fb&&ok(o[fb]))return o[fb];', ''],
+    ['for(var k in o)if(Array.isArray(o[k]))return[];return ""}', 'var fb=o[D.wall.langs.fallback];if(fb!=null&&String(fb).trim()!=="")return fb;for(var k in o)if(Array.isArray(o[k]))return[];return ""}'],
     ['return p.by.hasOwnProperty(lang)?p.by[lang]:p.plain', 'return p.by.hasOwnProperty(lang)?p.by[lang]:p.by.en'],
     ['try{return fn()}finally{LANG_FORCE=keep}', 'var r=fn();LANG_FORCE=keep;return r']];
   mut.forEach(m => { if (src.indexOf(m[0]) < 0) { console.log('MUTATION NOT APPLIED: ' + m[0]); process.exit(1) } src = src.replace(m[0], m[1]) });
-  console.log('MUTATION: another region always used, the fallback skipped, English\'s pack for a language with none, withLang not put back');
+  console.log('MUTATION: another region always used, the fallback standing in for an empty word, English\'s pack for a language with none, withLang not put back');
 }
 const cx = { D: { wall: {}, app: {} }, P: { profile: { lang: '' } }, LAB: {}, console, Intl, navigator: { language: 'en-US' } };
 vm.createContext(cx);
@@ -53,15 +54,12 @@ cx.D.wall.langs = WALL(); cx.P.profile.lang = 'pt';
 const WF = (o, lang, key) => { cx._o = [o, lang, key]; return run('wordFor(_o[0],_o[1],_o[2])') };
 ok('[word] the language asked', WF({ en: 'Close', pt: 'Fechar' }, 'pt') === 'Fechar');
 ok('[word] no language named: the language now (the visitor\'s pick)', WF({ en: 'Close', pt: 'Fechar' }) === 'Fechar');
-ok('[word] a blank text (spaces) in the language: the wall\'s fallback', WF({ en: 'Close', pt: '   ' }, 'pt') === 'Close');
-cx.D.wall.langs.fallback = 'pt';
-ok('[word] the wall\'s fallback before any other language (fallback pt, French asked)', WF({ en: 'Close', pt: 'Fechar' }, 'fr') === 'Fechar', WF({ en: 'Close', pt: 'Fechar' }, 'fr'));
-cx.D.wall.langs.fallback = 'en';
-ok('[word] neither the language nor the fallback: any language the entry has, in its order', WF({ de: 'Schliessen', it: 'Chiudi' }, 'fr') === 'Schliessen');
-ok('[word] blank everywhere: the key', WF({ en: ' ', pt: '' }, 'pt', 'close') === 'close');
+ok('[word] a blank text (spaces) in the language: nothing (the wall\'s fallback never stands in)', WF({ en: 'Close', pt: '   ' }, 'pt') === '', WF({ en: 'Close', pt: '   ' }, 'pt'));
+ok('[word] no text in the language: nothing (an empty word shows nothing, call 37 b)', WF({ en: 'Close' }, 'pt') === '' && WF({ de: 'Schliessen', it: 'Chiudi' }, 'fr') === '');
+ok('[word] blank everywhere: nothing, not the key (the entry exists)', WF({ en: ' ', pt: '' }, 'pt', 'close') === '');
 ok('[word] a string is itself', WF('Lisboa', 'pt') === 'Lisboa');
-ok('[word] nothing: the key, else ""', WF(null, 'pt', 'k') === 'k' && WF(undefined, 'pt') === '');
-ok('[word] a list per language (a block\'s items): the language\'s list, an empty one falls back', JSON.stringify(WF({ en: ['a', 'b'], pt: [] }, 'pt')) === '["a","b"]' && JSON.stringify(WF({ en: ['a'], pt: ['x', 'y'] }, 'pt')) === '["x","y"]');
+ok('[word] no entry at all: the key, else ""', WF(null, 'pt', 'k') === 'k' && WF(undefined, 'pt') === '');
+ok('[word] a list per language (a block\'s items): the language\'s list; an empty one is [] (no other language stands in)', JSON.stringify(WF({ en: ['a', 'b'], pt: [] }, 'pt')) === '[]' && JSON.stringify(WF({ en: ['a'], pt: ['x', 'y'] }, 'pt')) === '["x","y"]');
 
 // ---------- [format] ----------
 cx.D.wall.langs = WALL();

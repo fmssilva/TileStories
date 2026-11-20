@@ -18,11 +18,12 @@ function ownerPath(o){if(guideOwns(o))return guidePath(o);var p=o.split(":");if(
 function hasDemo(o){var p=o.split(":");if(p[0]==="el")return(FIELDS[p[1]]||[]).length>0;return p[0]==="bd"||p[0]==="pt"}
 function missingOf(obj){return D.wall.langs.list.filter(function(l){return !(obj&&obj[l.code])}).length}
 function langHead(){return D.wall.langs.list.map(function(l){return'<th>'+l.code.toUpperCase()+'</th>'}).join("")}
-function txInputs(k){var v=D.words.tx[k],long=Object.keys(v).some(function(c){return String(v[c]||"").length>34});return D.wall.langs.list.map(function(l){var a='class="u'+(v[l.code]?'':' miss')+'" data-tx="'+k+'|'+l.code+'" placeholder="'+esc(L(v))+' ('+D.wall.langs.fallback.toUpperCase()+')" aria-label="'+esc(TXP[k]+" · "+l.code.toUpperCase())+'"';
-  return'<td>'+(long?kAreaBare(a,v[l.code]||"",2):kFieldBare(a+' value="'+esc(v[l.code]||"")+'"'))+'</td>'}).join("")}
+/* a word of the table D.words.tx: one table cell, its box in the scope bar's language (kWords; its listener below writes that language) */
+function txInputs(k){var v=D.words.tx[k],long=Object.keys(v).some(function(c){return String(v[c]||"").length>34});
+  return'<td>'+kWords(v,function(l){return'data-tx="'+k+'|'+l+'" aria-label="'+esc((TXP[k]||k)+" ("+langNameEn(l)+")")+'"'},{rows:long?2:0,cell:true})+'</td>'}
 /* Aa: the component's words, one row per word it shows, named by what it is on the phone; the (?) says where it shows (only: some of
    them, the ones a part does not draw itself: a guidance item's other words, round 14) */
-function txPanel(o,only){var ks=only||TXO[o]||[];return pipe("txPanel.html",'<div class="ownpanel"><table class="tbl txt"><thead><tr><th style="width:30%">On the phone</th>'+langHead()+'<th style="width:22px"></th></tr></thead><tbody>'+ks.map(function(k){
+function txPanel(o,only){var ks=only||TXO[o]||[];return pipe("txPanel.html",'<div class="ownpanel"><table class="tbl txt"><thead><tr><th style="width:30%">On the phone</th>'+kWordsHead()+'<th style="width:22px"></th></tr></thead><tbody>'+ks.map(function(k){
   return '<tr><td>'+(TXNEW[k]?badge("new","NEW")+' ':'')+esc(TXP[k]||"Its words")+(TXF[k]?'<span class="fate">'+esc(TXF[k])+'</span>':'')+'</td>'+txInputs(k)+'<td>'+help(TXW[k])+'</td></tr>'}).join("")+'</tbody></table></div>')}
 function dmPanel(o){var p=o.split(":");
   if(p[0]==="el")return '<div class="ownpanel"><div class="sub2">Demo content</div>'+fieldsFor(p[1],LAB.demoC[p[1]]||{},"demo:"+p[1])+row("Reset",'<button class="ubtn sm" type="button" data-demoreset="'+p[1]+'">Back to the framework\'s demo</button>',"Demo content shows in the Editor\'s previews and on the demo card, never in the app. A marker\'s own content always wins.")+'</div>';
@@ -30,8 +31,8 @@ function dmPanel(o){var p=o.split(":");
     row("On the demo card",b?'<button class="ubtn sm" type="button" data-democard="'+b.id+'">Show it &#8250;</button>':'<span class="uses">Not on the Lab\'s demo card</span>',"A block\'s demo is its block on the demo card (Test › Demo card), with its own content.")+'</div>'}
   if(p[0]==="pt"){var pt=patternById(p[1]);return '<div class="ownpanel"><div class="btnrow"><span class="uses">Its elements\' demo content:</span> '+(pt?pt.rows.map(function(r){return'<button class="ubtn sm" type="button" data-goto="el:'+r.kind+'|dm">'+esc(KIND[r.kind].n)+' &#8250;</button>'}).join(""):"")+'</div></div>'}return ""}
 function ownbar(o){var ks=TXO[o]||[],dm=hasDemo(o);if(!ks.length&&!dm)return "";
-  var miss=ks.filter(function(k){return missingOf(D.words.tx[k])>0}).length,ot=LAB.ownAll||ui.op["own:tx|"+o],od=LAB.ownAll||ui.op["own:dm|"+o];
-  return '<div class="ownbar">'+(ks.length?'<button class="ownb" type="button" data-own="tx|'+o+'" aria-pressed="'+!!ot+'"><b>Aa</b> '+ks.length+' word'+(ks.length>1?"s":"")+(miss?' <em>'+miss+' missing</em>':'')+'</button>':'')+
+  var lg=kWordsLang(),miss=ks.filter(function(k){return!!kWordsWarnLang(D.words.tx[k],lg)}).length,ot=LAB.ownAll||ui.op["own:tx|"+o],od=LAB.ownAll||ui.op["own:dm|"+o];
+  return '<div class="ownbar">'+(ks.length?'<button class="ownb" type="button" data-own="tx|'+o+'" aria-pressed="'+!!ot+'"><b>Aa</b> '+ks.length+' word'+(ks.length>1?"s":"")+(miss?' <em title="Empty in '+esc(langNameEn(lg))+': the visitor sees nothing there">&#9888; '+miss+' empty</em>':'')+'</button>':'')+
    (dm?'<button class="ownb" type="button" data-own="dm|'+o+'" aria-pressed="'+!!od+'"><b>&#9635;</b> Demo content</button>':'')+'</div>'}
 function ownPanels(o){var ks=TXO[o]||[],dm=hasDemo(o),ot=LAB.ownAll||ui.op["own:tx|"+o],od=LAB.ownAll||ui.op["own:dm|"+o];return(ot&&ks.length?txPanel(o):"")+(od&&dm?dmPanel(o):"")}
 /* move rows between foldouts by their label (the rows the Editor already draws are reused, never redrawn) */
@@ -121,7 +122,7 @@ ed.addEventListener("click",function(e){var t=e.target;
   var tpr=t.closest("[data-tprm]");if(tpr){e.stopPropagation();var qr=tpr.dataset.tprm.split("|"),tr=byId(D.wall.terms,qr[0]);tr.page.splice(+qr[1],1);ui.termOpen=tr.id;renderEditor();show("term");return}
   var tp=t.closest("[data-termpick]");if(tp&&!t.closest("input,textarea,button")){e.stopPropagation();ui.sel.term=ui.sel.term===tp.dataset.termpick?null:tp.dataset.termpick;if(ui.sel.term){ui.termOpen=ui.sel.term}renderEditor();return}},true);
 ed.addEventListener("input",function(e){var t=e.target;
-  if(t.dataset.tx){e.stopImmediatePropagation();var q=t.dataset.tx.split("|");D.words.tx[q[0]][q[1]]=t.value;t.classList.toggle("miss",!t.value);renderPhone(true);refreshJsonV4();return}
+  if(t.dataset.tx){e.stopImmediatePropagation();var q=t.dataset.tx.split("|");D.words.tx[q[0]][q[1]]=t.value;renderPhone(true);refreshJsonV4();return}
   if(t.dataset.loc){e.stopImmediatePropagation();var ql=t.dataset.loc.split("|"),o=refObj(ql[0]);if(!o)return;o[ql[1]]=t.value;t.classList.toggle("miss",!t.value);renderPhone(true);refreshJsonV4();return}
   if(t.dataset.term){e.stopImmediatePropagation();var q2=t.dataset.term.split("|"),tm=byId(D.wall.terms,q2[0]);if(!tm)return;if(q2[1]==="words")tm.words=t.value;else tm.def[q2[2]]=t.value;renderPhone(true);refreshJsonV4();return}
   if(t.dataset.termtry){e.stopImmediatePropagation();var tw=document.getElementById("termtry");if(tw)tw.textContent=tryWord(t.value);return}

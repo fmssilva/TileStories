@@ -1,28 +1,33 @@
-# Plan tracker: Lab round P3.5b3b (the audiences become Expert · Fun; one Editor redraw while the page loads)
+# Plan tracker: Lab round P3.5b4 (word boxes: a word is one box, in the bar's language; no data change)
 
-GATE: Lab. Brief: `__AI_worker.md` "And now". Model: calls 33 d-e, 37, 38, 39 (`_4.2_Lab_Merge_Plan.md` §5). Close on the feature tier.
-Scratch: `scratchpad/p35b3b/` (HEAD's copy `h/`, served on 8643).
+GATE: Lab. Brief: `__AI_worker.md` "And now". Model: calls 33 (no All), 35 (an edit reaches the bar's cell only), 37 b (an empty
+word shows nothing, with the ⚠), 40 c (`_4.2_Lab_Merge_Plan.md` §5); survey `lab_src/tools/p35b_map.md` §6.1 b4, §5 test 5, §7.5.
+Close on the feature tier. Scratch: `scratchpad/p35b4/` (HEAD's copy `h/`, served on 8644; CORE's worktree on 8643 left alone).
 
 ## Plan (by the brief's items)
-0. [x] HEAD measured before any change (`p35b3b/lt.js`, 3 runs on 8643): load 17.0 / 25.4 / 22.2 s, 5 Editor redraws to load.
-1. [x] **Expert · Fun** (`core/profile.js`): `PROFILE_AUDIENCES=["expert","fun"]`, `D.app.audiences` {expert: Explorer's values
-   (mascot "", preset first, nothing hidden), fun: Family's (lively, family, hidden {})}, `defaultAudience="expert"`, age band Fun 7-11;
-   the one English name map `AUDN` moves beside `PROFILE_AUDIENCES` (app-tab's `APP_AUD_NAME`, scheduler's `AN` read it / `GD_AUD`).
-   Words: `aud_expert`/`aud_fun` (+ lines; PROPOSED for CardStrings), Skip = Expert. Every src reader (audit list): audiences.js, app-tab.js,
-   kit.js, settings.js, guidance (catalog `auds`, `GD_AUD(S)`, hunt `aud:"fun"`, service's "Fun on a Solemn wall", scheduler defaults,
-   present, editor's rows), scenes.js, voice-test, voice-coverage, size.js, help texts.
-2. [x] **The migration**: words: the base texts (content.js r2, r4; tour.js g0) become Expert's; Fun's own words = Family's (r2, g0, the
-   r9 AI draft) + Explorer's r4 (the base changed under it; stale against the new base); `OV_BASE="expert"`. Cells: `core/scope.js`
-   `SCOPE_RENAMED={audience:{explorer:"expert",family:"fun"}}` read only by `scopeRekey` (a table naming a renamed option is an older config:
-   each old cell to its new option, the old Expert's dropped), from `scopeExpandAll`.
-3. [x] **One redraw on load**: `editor/shell.js` `renderEditorLater()` (before the load event: held, one draw after it; after: one draw
-   after the task, asks folded); callers: voice.js (voice sets x2, voiceschanged), tour.js (music), agent.js (Claude, keys), kit.js (Mode),
-   guidance/editor.js (the simulator's foldout), azu3d.js (models, import). Kept apart, with why: settings.js Forget's 900 ms (a
-   feedback), shell.js Find (typing pause, caret), shell.js:70 (its check runs after the toggle's listeners), the AI drafts' answers
-   (a request the developer waits for, never at load).
-   Measure after (3 runs, mains, CPU < 40 %).
-4. [x] **Tests**: HEAD word dump -> `tests/test11p_base.json`; new `tests/test11p.js` ([names] [words] [values] [rekey] [load] [none] +
-   MUTATE); test11l re-recorded on HEAD's copy (48 combinations); the 37 files renamed / rewritten; test10h [look], test11b [panels]
-   rewritten; test11c / 11d / 11e plain reset checked. Reruns alone: 11o 11n 11m 11k 10h 11b 11l; `runtest8.ps1 -tabs app` bad=0.
-5. [x] **LOOK**: before (8643) / after captures, mosaics, pixel diff named; the Editor (dark skin).
-6. [x] **Docs**: EDITOR_INDEX v2.3.12, STATE_MAP, PROTOTYPE_STRUCTURE, README, merge plan "P3.5b3b done", this tracker.
+1. [x] **`kWords`** (`editor/kit.js` + `kit.css`): one box in the bar's language (`scopeBarAt().lang`), the module's own attributes
+   for that language (its listener writes that language only), `data-kw="<lang>"` written only here; a text box, a text area, a list
+   (one item a line) or a module's control (a select: the game word); the other language under it (fallback, else the first other),
+   read only, "EN is empty" in words; `data-kwempty` on an empty box -> `row()`'s ⚠ (rowWarn) or the cell's own ⚠ in a table; kinds:
+   required (⚠ when empty), optional (⚠ only when another language has it), inherit (an empty box shows the part's own words: no ⚠).
+   `kWordsHead()` the tables' one column. A change on a box redraws once (renderEditorLater: the ⚠ and the count).
+2. [x] **0 › Editor tools › "The other language under a word"** (Shown, the default / Hidden; `ui.wordOther`), the bar's third
+   preference beside "Filling an empty field" (the same `pref` widget: the bar is outside `#ed`, so not `pseg`'s `@path` write).
+3. [x] **Empty words show nothing** (`services/language.js` `wordFor`: the language's text or nothing, no per-word fallback; the
+   Fallback language stays the language the phone opens in when the visitor's is not offered); the bar's "⚠ n empty" counts the
+   wall's words empty in the bar's language (`wordsEmptyAll`, words-tab.js, from `locRefs`), each a link to its row; the Aa button's
+   "n missing" reads the same empties ("n empty"). The Texts check (8.3) stays the translators' table (every language side by side).
+4. [x] **Every word place on `kWords`**: texts.js `txInputs` (txPanel, guidance Says / jokes, autotour intro lines, tour-end
+   templates), components.js `fieldsFor` (ltext, litems), card-tab.js section names, marker-tab.js Open Row words (inherit) and the
+   Header title, guide/tour.js Says, tell-more.js (optional), person.js after the gesture (optional), dock.js suggested questions,
+   mascot-profile.js Name and First introduction, tour-end.js own questions, guidance/editor.js (the quiz's question / answers / why,
+   the guess's question, Don't say it!'s word and span (selects), the find's name), game-ask.js hint (optional), words-tab.js term
+   definition (optional), audiences/lenses.js topic names. Exceptions: the Texts check (8.3), 3.3.9's audience words grid (b5).
+5. [x] **The self-test's texts walk** (`selftest-texts.js`): each tab drawn once per language (the bar on it), each box walked in its
+   language.
+6. [x] **Tests**: new `tests/test11q.js` ([box] [pairs] [other] [empty] [widget] + MUTATE x3); test10o [word] rewritten (the chain);
+   reruns alone: test9o, test9se, test11n, test11m; self-tests: `-tabs app`, `-tabs words`, `-tabs places`, `-tabs guide`, `-tabs card`.
+7. [x] **LOOK**: before (HEAD on 8644) / after, EN and PT: the Story paragraph, a step's Says, a game's words, a section's name, a
+   topic name; the other language Hidden; an emptied PT word (⚠, the phone on PT showing nothing). Mosaics in the scratch folder.
+8. [x] **Docs**: EDITOR_INDEX v2.3.13; LANG_MOTION_MAP (the word box, wordFor); PROTOTYPE_STRUCTURE (`kWords`); README (test11q);
+   merge plan "P3.5b4 done" under item 33; this tracker.

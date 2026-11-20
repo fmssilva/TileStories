@@ -1,8 +1,6 @@
 /* The mascot's global settings in the Editor (Guide › 1 · The mascot › Who), round 19 */
 #ed .mpname{display:flex;gap:var(--ts-space-2);flex-wrap:wrap;align-items:center}
-#ed .mpl{display:flex;align-items:center;gap:var(--ts-space-1)}
-#ed .mpl input{width:120px}
-#ed .mplang{font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);letter-spacing:.06em;opacity:.7}
+#ed .mpname .kwords{width:240px;flex:none}
 #ed .mpintro{display:grid;gap:var(--ts-space-2)}
 #ed .mpil textarea{width:100%;margin-top:var(--ts-space-1)}
 #ed .mpnow{display:block;margin-top:var(--ts-space-1)}

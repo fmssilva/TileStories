@@ -676,8 +676,8 @@ function gdGroupOpts(){var o=[];D.guidance.kinds.forEach(function(k){k.groups.fo
    the item saying it, Remove, + Add a variant */
 function gdTxIn(k){return D.words.tx[k]?txInputs(k).replace(/<\/?td>/g,""):'<span class="gdvt empty">(no words)</span>'}
 function gdSaysHtml(it){var ks=[].concat(it.says||[]);
-  return'<div class="gdsays"><table class="tbl txt gdsayt"><thead><tr><th style="width:22px">#</th>'+langHead()+'<th style="width:104px"></th></tr></thead><tbody>'+ks.map(function(k,i){
-    return'<tr class="gdsrow" data-gdvark="'+esc(k)+'"><td class="gdvn">'+(i+1)+'</td>'+(D.words.tx[k]?txInputs(k):'<td colspan="'+langCodes().length+'"><span class="gdvt empty">(no words)</span></td>')+
+  return'<div class="gdsays"><table class="tbl txt gdsayt"><thead><tr><th style="width:22px">#</th>'+kWordsHead()+'<th style="width:104px"></th></tr></thead><tbody>'+ks.map(function(k,i){
+    return'<tr class="gdsrow" data-gdvark="'+esc(k)+'"><td class="gdvn">'+(i+1)+'</td>'+(D.words.tx[k]?txInputs(k):'<td><span class="gdvt empty">(no words)</span></td>')+
       '<td class="gdva"><button class="ubtn sm" type="button" data-gdsay="'+it.id+'|'+k+'" title="Show the item saying this line" aria-label="Show line '+(i+1)+' on the phone">&#9656;</button>'+
       (ks.length>1?'<button class="del" type="button" data-gdvardel="'+it.id+'|'+i+'">Remove</button>':"")+'</td></tr>'}).join("")+'</tbody></table>'+
     (ks.length<4?'<button class="ubtn sm" type="button" data-gdvaradd="'+it.id+'">+ Add a variant</button>':'<span class="uses">4 variants: the most</span>')+'</div>'}
@@ -844,7 +844,7 @@ function gdPtJokesHtml(it){var Pl=D.wall.wallPois||[],w=Pl.filter(function(p){re
 function gdJokesBlock(){var Pl=D.wall.wallPois||[],p=Pl.filter(function(x){return x.id===ui.gdJkPoint})[0]||Pl[0];if(!p)return"";var pid=p.id,ks=D.tour.ptJokes[pid]||[],n=function(x){return(D.tour.ptJokes[x.id]||[]).length};
   return'<div class="gdjk"><div class="sub2">Jokes <span class="sub">· 0-3 a point, each in every language: said when the point settles in the middle, once a visit (Guide › The mascot speaks up › Fun › Play › {point}\'s joke)</span></div>'+
     row("Point",sel("@ui.gdJkPoint",Pl.map(function(x){return[x.id,L(x.name)+" ("+n(x)+(n(x)===1?" joke)":" jokes)")]}),pid),"Whose jokes these are: in the app each point has its own place in Places, with its Guide script; the Lab's one marker page lists the wall's points here. A change shows that point's joke on the wall.")+
-    (ks.length?'<table class="tbl txt gdjkt"><thead><tr><th style="width:24%">Joke</th>'+langHead()+'<th style="width:96px"></th></tr></thead><tbody>'+ks.map(function(k,i){return'<tr><td>'+(i+1)+' · '+esc(L(p.name))+'</td>'+txInputs(k)+'<td><button class="ubtn sm" type="button" data-gdjkshow="'+pid+'|'+k+'" title="Show it on the wall">&#9656;</button> <button class="del" type="button" data-gdjkdel="'+pid+'|'+i+'">Remove</button></td></tr>'}).join("")+'</tbody></table>':'<div class="note">No joke for '+esc(L(p.name))+': none shows there (never a generic one in its place).</div>')+
+    (ks.length?'<table class="tbl txt gdjkt"><thead><tr><th style="width:24%">Joke</th>'+kWordsHead()+'<th style="width:96px"></th></tr></thead><tbody>'+ks.map(function(k,i){return'<tr><td>'+(i+1)+' · '+esc(L(p.name))+'</td>'+txInputs(k)+'<td><button class="ubtn sm" type="button" data-gdjkshow="'+pid+'|'+k+'" title="Show it on the wall">&#9656;</button> <button class="del" type="button" data-gdjkdel="'+pid+'|'+i+'">Remove</button></td></tr>'}).join("")+'</tbody></table>':'<div class="note">No joke for '+esc(L(p.name))+': none shows there (never a generic one in its place).</div>')+
     '<div class="btnrow">'+(ks.length<3?'<button class="ubtn sm" type="button" data-gdjkadd="'+pid+'">+ Add a joke</button>':'<span class="uses">3 jokes: the most</span>')+'</div>'+
     '<div class="note">Short and kind, about what is painted there: one line, two at most. A Solemn point never jokes (Fun is off there).</div></div>'}
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var f=innerOf(d,"m3");if(!f)return h;var sr=f.querySelector('[data-set="@D.poi.solemn"]'),at=sr&&sr.closest(".row"),b=gdJokesBlock();
@@ -922,7 +922,7 @@ function gdPageRow(it){var p="D.guidance.items."+it.id+".",scr=gdPagesPlan(),i=s
   return{sum:sum,groups:[
     {k:"identity",t:"Identity",s:it.label+" · "+(it.page==="hello"?"first":wall?"last":"between Hello and Straight to the wall"),html:row("Label",kField('data-path="'+p+'label" value="'+esc(it.label)+'"'),"Editor only: the page's name in these lists, the read-back, the Log and the scenes. The visitor never sees it.")+
       '<div class="note gdfix">'+esc("Its place: "+(it.page==="hello"?"first (Hello stays first: the visitor's first screen is the guide's hello)":wall?"last (Straight to the wall stays last: the run ends on the wall)":"between Hello and Straight to the wall: drag ≡ to move it")+".")+'</div>'},
-    {k:"says",t:"Says",s:it.page==="aud"?"Who's exploring's own screen":"its title, line and buttons, "+langCodes().map(function(l){return l.toUpperCase()}).join(" | "),html:
+    {k:"says",t:"Says",s:it.page==="aud"?"Who's exploring's own screen":"its title, line and buttons, in "+langNameEn(kWordsLang()),html:
       (it.page==="aud"?'<div class="note">Its words are Who\'s exploring\'s own (App › Profiles › Who\'s exploring): the same screen, one home, no copy.</div>':txPanel("gd:i:"+it.id))},
     {k:"show",t:"Show",s:wall?"the wall itself":"a page"+(it.page==="hello"||it.page==="custom"?" · The mascot: "+gdLow(gdNameOf(GD_PAGE_AZU,it.azu))+(it.langChip?" · the language chip":""):""),html:
       '<div class="note gdfix">'+esc((wall?"Form: the wall itself (no screen). ":"Form: Page (a title, a line, up to 2 buttons and Skip; fixed for the first pages). ")+gdPageLook(it)+".")+'</div>'+
@@ -1087,7 +1087,7 @@ function gdBeatRow(it){var p="D.guidance.items."+it.id+".",g=gdGroupOf(it),wn=gd
   var fixedPlace=!!it.pairs||it.beat==="guess"||it.beat==="word"||it.beat==="find",ans=A.length>1?it.answers:A[0];
   return{sum:sum,top:gdPointLine(it),groups:[
     {k:"identity",t:"Identity",s:it.label+" · in Games on the tour"+(vo?", a variant of "+vo.label:""),html:row("Label",kField('data-path="'+p+'label" value="'+esc(it.label)+'"'),"Editor only: the item's name in these lists, the plan, the Log and the scenes.")},
-    {k:"says",t:"Says",s:"what the mascot says and the chips' words, "+langCodes().map(function(l){return l.toUpperCase()}).join(" | "),html:txPanel("gd:i:"+it.id)},
+    {k:"says",t:"Says",s:"what the mascot says and the chips' words, in "+langNameEn(kWordsLang()),html:txPanel("gd:i:"+it.id)},
     {k:"place",t:"Place",s:gdNameOf(GD_PLACES,it.place)+" · now: "+(/^planned/.test(pw)?pw.replace(/^planned for /,""):"not planned"),html:
       (fixedPlace?'<div class="note">Place in the tour: '+esc(gdNameOf(GD_PLACES,it.place))+' ('+esc(GD_PLACE_WORDS[it.place])+(it.beat==="guess"?"; the seam before the step that holds the year":it.beat==="word"?"; its span is the word's (Places › Guide script)":it.beat==="find"?"; the seam after its step (The point)":"; fixed for the pair")+').</div>':
         row("Place in the tour",pseg(p+"place",GD_PLACES.map(function(x){return x[0]}),GD_PLACES.map(function(x){return x[1]})),"Opening: after the introduction, before the first step. Between steps: its own moment (below). Finale: before the tour's last step. In a step comes in round 13."))+
@@ -1173,11 +1173,11 @@ rowDemos({"P.gdVisitor.prefs.games":{stop:"half",act:function(){var my=gdDemoBeg
 function gdTqHtml(st){var id=st.id,q=D.tour.tourQ[id],g=D.tour.tourGuess[id],p="D.tour.tourQ."+id+".",gp="D.tour.tourGuess."+id+".",H=function(t,s,land){return'<div class="sub2"'+(land?' data-gdland="'+land+'"':"")+'>'+t+(s?' <span class="sub">· '+s+'</span>':"")+'</div>'};
   var h=H("Quiz question","Games on the tour › The quiz: from this step, once it was heard","q");
   if(!q)h+='<div class="btnrow"><button class="ubtn sm" type="button" data-tqadd="'+id+'">+ Add a question</button>'+langCodes().map(function(l){return'<button class="ubtn sm" type="button" data-tqai="'+id+'|'+l+'">'+(ui.tqBusy===id+"|"+l?"Drafting…":"Draft with AI ("+l.toUpperCase()+")")+'</button>'}).join("")+'</div>';
-  else{h+=langCodes().map(function(l){var flags=q.src==="ai"?newTokens([L1(q.q,l)].concat((q.a||[]).map(function(a){return L1(a,l)}),[L1(q.why,l)]).join(" "),{en:stepTextIn(st,"en"),pt:stepTextIn(st,"pt")}):[],ww=gdWhyWords(L1(q.why,l));
+  else{h+=[kWordsLang()].map(function(l){var flags=q.src==="ai"?newTokens([L1(q.q,l)].concat((q.a||[]).map(function(a){return L1(a,l)}),[L1(q.why,l)]).join(" "),{en:stepTextIn(st,"en"),pt:stepTextIn(st,"pt")}):[],ww=gdWhyWords(L1(q.why,l));
       return'<div class="tqlang"><b>'+l.toUpperCase()+(q.src==="ai"?' '+badge("gdwb","AI draft"):"")+(q.rev&&q.rev[l]?' '+badge("new","REVIEWED"):' '+badge("","NOT REVIEWED: it never plays"))+'</b>'+
-        row("Question",kField('data-path="'+p+'q.'+l+'" value="'+esc(L1(q.q,l))+'"'),"The question, as the mascot asks it.",true)+
-        (q.a||[]).map(function(a,k){return row("Answer "+(k+1),kField('data-path="'+p+'a.'+k+'.'+l+'" value="'+esc(L1(a,l))+'"'),"A choice (2 or 3).",true)}).join("")+
-        row("Why",kField('data-path="'+p+'why.'+l+'" value="'+esc(L1(q.why,l))+'"')+(ww>12?'<div class="ovflag">'+ww+' words: 12 or fewer.</div>':""),"The line after the answer: 12 words or fewer.",true)+
+        row("Question",kWords(q.q,function(x){return'data-path="'+p+'q.'+x+'"'}),"The question, as the mascot asks it.",true)+
+        (q.a||[]).map(function(a,k){return row("Answer "+(k+1),kWords(a,function(x){return'data-path="'+p+'a.'+k+'.'+x+'"'}),"A choice (2 or 3).",true)}).join("")+
+        row("Why",kWords(q.why,function(x){return'data-path="'+p+'why.'+x+'"'})+(ww>12?'<div class="ovflag">'+ww+' words: 12 or fewer.</div>':""),"The line after the answer: 12 words or fewer.",true)+
         (flags.length?'<div class="ovflag" role="note">Not in the step\'s text: <b>'+flags.map(esc).join("</b>, <b>")+'</b>. Check each before it ships.</div>':"")+
         '<div class="btnrow"><button class="ubtn sm" type="button" data-tqai="'+id+'|'+l+'">'+(ui.tqBusy===id+"|"+l?"Drafting…":"Draft with AI")+'</button><span class="ovrev">'+onOffKey("data-tqrev",id+"|"+l,!!(q.rev&&q.rev[l]),["Reviewed","Not yet"])+' it can play</span></div></div>'}).join("")+
     row("The right one",pseg(p+"ok",(q.a||[]).map(function(a,k){return String(k)}),(q.a||[]).map(function(a,k){return"Answer "+(k+1)})),"The right answer (the same in each language).",true)+
@@ -1185,7 +1185,7 @@ function gdTqHtml(st){var id=st.id,q=D.tour.tourQ[id],g=D.tour.tourGuess[id],p="
   if(ui.tqNote)h+='<div class="ovflag">'+esc(ui.tqNote)+'</div>';
   h+=H("Guess","Games on the tour › Guess the year: before this step, the visitor guesses the number this step says","guess");
   if(!g)h+='<div class="btnrow"><button class="ubtn sm" type="button" data-tgadd="'+id+'">+ Add a guess</button></div>';
-  else h+=langCodes().map(function(l){return row("Question · "+l.toUpperCase(),kField('data-path="'+gp+'q.'+l+'" value="'+esc(L1(g.q,l))+'"')+'<span class="ovrev">'+onOffKey("data-tgrev",id+"|"+l,!!(g.rev&&g.rev[l]),["Reviewed","Not yet"])+'</span>',"The guess's question in "+langNameEn(l)+".",true)}).join("")+
+  else h+=[kWordsLang()].map(function(l){return row("Question",kWords(g.q,function(x){return'data-path="'+gp+'q.'+x+'"'})+'<span class="ovrev">'+onOffKey("data-tgrev",id+"|"+l,!!(g.rev&&g.rev[l]),["Reviewed","Not yet"])+'</span>',"The guess's question in the bar's language ("+langNameEn(l)+"), reviewed in it.",true)}).join("")+
     row("The number",kField('type="number" data-path="'+gp+'n" value="'+esc(g.n)+'"'),"What this step says (the answer).",true)+
     row("Range from",kField('type="number" data-path="'+gp+'from" value="'+esc(g.from)+'"'),"The slider's start: a range where a good guess is possible.",true)+
     row("Range to",kField('type="number" data-path="'+gp+'to" value="'+esc(g.to)+'"'),"The slider's end.",true)+
@@ -1234,12 +1234,17 @@ function gdWordSpanOpts(l){var w=gdWordOf(l);if(!w)return[["","—"]];var all=(u
   for(var i=0;i<all.length;i++)[1,2].forEach(function(n){var sp=all.slice(i,i+n);if(sp.length<n)return;var o={w:w.w,span:sp.map(function(s){return s.id})},c=gdWordCount(o,l);if(!c)return;
     var secs=sp.reduce(function(a,s){return a+gdStepSecsIn(s,l)},0);out.push([o.span.join(","),gdSpanWords(o.span)+" · "+c+" time"+(c>1?"s":"")+" ("+gdMmss(secs)+")"])});
   if(!out.some(function(x){return x[0]===w.span.join(",")}))out.unshift([w.span.join(","),gdSpanWords(w.span)+" · "+gdWordCount(w,l)+" times"]);return out}
+/* Don't say it!'s word per language (each language its own word, picked from its own text): its words as one word ({lang: word}), and
+   a pick (the word, its span) as a word box: the bar's language's select, the other language's pick in words under it (kWords) */
+function gdWordWords(){var o={};langCodes().forEach(function(l){var w=gdWordOf(l);o[l]=w?w.w:""});return o}
+function gdWordBox(which,after){return kWords(gdWordWords(),function(l){return'data-sel="@D.tour.tourWord.'+l+'.'+which+'"'},{kind:"optional",
+  ctrl:function(l,a){var w=gdWordOf(l),opts=which==="pick"?gdWordPickOpts(l):gdWordSpanOpts(l);
+    return kSelectTag(a)+opts.map(function(o,i){return'<option value="'+esc(o[0])+'"'+((which==="pick"?!i:w&&o[0]===w.span.join(","))?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>'+(after?after(l):"")},
+  other:function(l){var w=gdWordOf(l);return w?(which==="pick"?"“"+w.w+"” · "+gdWordCount(w,l)+" time"+(gdWordCount(w,l)===1?"":"s"):gdSpanWords(w.span)):""}})}
 function gdWordRows(it,p){
-  return langCodes().map(function(l){var w=gdWordOf(l);return row("The word · "+l.toUpperCase(),kSelectTag('data-sel="@D.tour.tourWord.'+l+'.pick"')+gdWordPickOpts(l).map(function(o,i){return'<option value="'+esc(o[0])+'"'+(i?"":" selected")+'>'+esc(o[1])+'</option>'}).join("")+'</select>'+
-      '<div class="note">'+(w?(w.rev?"Reviewed":"NOT reviewed: no game in "+langNameEn(l))+' · <button class="ubtn sm gdedited" type="button" data-gdscript="word">Guide script ›</button>':"No word: no game in "+langNameEn(l))+'</div>',
-      "The word (suggested): from the tour's own text in "+langNameEn(l)+", a word of 4 letters or more said 2-4 times in a span of 1-2 steps (45-120 s), not in the span's first sentence, a noun the story is about; each with its count and span, and the rules it bends. Picking one needs the author's Reviewed tick (Places › Guide script) before it plays.")}).join("")+
-    langCodes().map(function(l){return row("The span · "+l.toUpperCase(),kSelectTag('data-sel="@D.tour.tourWord.'+l+'.spanPick"')+gdWordSpanOpts(l).map(function(o){var w=gdWordOf(l);return'<option value="'+esc(o[0])+'"'+(w&&o[0]===w.span.join(",")?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',
-      "The steps the game plays in: announced at the seam before them, its result at the seam after them. Its slips are the word's own times in them (2-4).",true)}).join("")+
+  return row("The word",gdWordBox("pick",function(l){var w=gdWordOf(l);return'<div class="note">'+(w?(w.rev?"Reviewed":"NOT reviewed: no game in "+langNameEn(l))+' · <button class="ubtn sm gdedited" type="button" data-gdscript="word">Guide script ›</button>':"No word: no game in "+langNameEn(l))+'</div>'}),
+      "The word (suggested): from the tour's own text in the bar's language, a word of 4 letters or more said 2-4 times in a span of 1-2 steps (45-120 s), not in the span's first sentence, a noun the story is about; each with its count and span, and the rules it bends. Each language has its own word. Picking one needs the author's Reviewed tick (Places › Guide script) before it plays.")+
+    row("The span",gdWordBox("spanPick"),"The steps the game plays in: announced at the seam before them, its result at the seam after them. Its slips are the word's own times in them (2-4).",true)+
     row("Tap window (s)",pslider(p+"tapWin",1,5,.5),"A tap on the mascot counts from the word's start to its end + this (2.5 s: outdoors, a phone in hand; to tune with the five visitors). Pause, a drag and Ask freeze it.")+
     row("False taps",pseg(p+"falseTaps",["nope","quiet"],["A playful Nope!","Counted quietly"]),"A tap when the word was not said: the mascot shakes its head and a tiny “Nope!” for 1 s, no voice (counted, never punished); or counted with nothing shown.")+
     row("Play my slip back",pseg(p+"slipBack",["true","false"],["On","Off"]),"On: at the result, the first slip the visitor missed is played back (the recorded clip from 1.2 s before the word to 0.3 s after; with the live or device voice, the phrase said again), the word lit.")+
@@ -1248,7 +1253,7 @@ function gdFindRows(it,p){var fd=D.tour.tourFind||{},pts=(WALLS.ribeira.pois||[]
     st=(ui.fullSteps||D.tour.guideSteps).filter(function(s){return!/^(intro|teaser|end)$/.test(s.act)}),all=ui.fullSteps||D.tour.guideSteps;
   return     row("The point",psel("D.tour.tourFind.point",pts.map(function(x){return[x.id,L(x.name)]})),"A detail of the card's wall that the tour's text names (the demo: the Torreão, step 4 says “its great corner tower on the left”). The wall only: the card's point and this one on the wall in view.")+
     row("After step",psel("D.tour.tourFind.after",st.map(function(s){return[s.id,(all.indexOf(s)+1)+" · "+(stepTitle(s)||s.id)]})),"The seam after this step: the step that names it.",true)+
-    langCodes().map(function(l){return row("Its name · "+l.toUpperCase(),kField('data-path="D.tour.tourFind.thing.'+l+'" value="'+esc(L1(fd.thing,l))+'"'),"{thing} in the line: “find "+(L1(fd.thing,l)||"…")+" on the real wall”.",true)}).join("")+
+    row("Its name",kWords(fd.thing,function(l){return'data-path="D.tour.tourFind.thing.'+l+'"'}),"{thing} in the line: “find "+(L1(fd.thing,kWordsLang())||"…")+" on the real wall”.",true)+
     row("Give up after (s)",pslider(p+"giveUp",10,40,1),"After this, the mascot walks to it and shows it (20 s: the arm tires); I give up does it at once.")+
     row("Hint after (s)",pslider(p+"hintAfter",3,20,1),"After this, a hint from the point's direction on the screen: “A little to the left…” (10 s).")+
     '<div class="note">Fixed: the card lowers and the wall comes back, the panel at Mini; a seek ring in the middle; the point settled in the ring 1.2 s (the phone still) is “That\'s it!” with a glint; never while the wall is lost (a system state wins); then back to the card, the tour goes on.</div>'}
@@ -1263,12 +1268,12 @@ ed.addEventListener("click",function(e){var t=e.target.closest("[data-gdwpick]")
 /* Places › Guide script: the point's word per language, and its find (a read line: edited in the beat's form) */
 function gdWordHtml(){var H=function(t,s){return'<div class="sub2">'+t+(s?' <span class="sub">· '+s+'</span>':"")+'</div>'};
   var h=H("Don't say it! · the word","each language its own, Reviewed before it plays");
-  h+=langCodes().map(function(l){var w=gdWordOf(l),n=w?gdWordCount(w,l):0,sug=gdWordSuggest(l),warn=!w?"no word: no game in "+langNameEn(l):n<2?"said "+(n?"once":"never")+" in its span: no game":n>4?"said "+n+" times in its span: too easy, too long (2-4)":"",
+  h+=[kWordsLang()].map(function(l){var w=gdWordOf(l),n=w?gdWordCount(w,l):0,sug=gdWordSuggest(l),warn=!w?"no word: no game in "+langNameEn(l):n<2?"said "+(n?"once":"never")+" in its span: no game":n>4?"said "+n+" times in its span: too easy, too long (2-4)":"",
       mine=w&&sug.filter(function(c){return c.w===w.w&&c.span.join(",")===w.span.join(",")})[0];
     return'<div class="tqlang"><b>'+l.toUpperCase()+(w&&w.src==="suggested"?' '+badge("gdwb","SUGGESTED"):w?' '+badge("gdwb","TYPED"):"")+(w&&w.rev?' '+badge("new","REVIEWED"):' '+badge("","NOT REVIEWED: no game"))+'</b>'+
-      row("The word",kSelectTag('data-sel="@D.tour.tourWord.'+l+'.pick"')+gdWordPickOpts(l).map(function(o,i){return'<option value="'+esc(o[0])+'"'+(i?"":" selected")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',"The word (suggested): picked from the suggestions (each: its count and span). Games on the tour › Don't say it! plays it.",true)+
-      row("Or type it",kField('data-path="D.tour.tourWord.'+l+'.w" value="'+esc(w?w.w:"")+'"'),"A word of your own (it needs Reviewed again; the count and the warnings follow it).",true)+
-      row("The span",kSelectTag('data-sel="@D.tour.tourWord.'+l+'.spanPick"')+gdWordSpanOpts(l).map(function(o){return'<option value="'+esc(o[0])+'"'+(w&&o[0]===w.span.join(",")?" selected":"")+'>'+esc(o[1])+'</option>'}).join("")+'</select>',"The 1-2 steps it plays in.",true)+
+      row("The word",gdWordBox("pick"),"The word (suggested): picked from the suggestions (each: its count and span). Games on the tour › Don't say it! plays it.",true)+
+      row("Or type it",kWords(gdWordWords(),function(x){return'data-path="D.tour.tourWord.'+x+'.w"'},{kind:"optional"}),"A word of your own (it needs Reviewed again; the count and the warnings follow it).",true)+
+      row("The span",gdWordBox("spanPick"),"The 1-2 steps it plays in.",true)+
       '<div class="note gdwcount">'+esc(w?"“"+w.w+"”: "+n+" time"+(n===1?"":"s")+" in "+gdSpanWords(w.span)+(mine?" ("+gdMmss(mine.secs)+")":""):"—")+'</div>'+
       (warn?'<div class="ovflag" role="note">&#9888; '+esc(warn)+'</div>':"")+(mine&&mine.flags.length?'<div class="note">Rules it bends: '+esc(mine.flags.join(" · "))+'</div>':"")+
       '<div class="note gdwsug">Suggestions: '+(sug.length?sug.slice(0,6).map(function(c){return'<button class="ubtn sm" type="button" data-gdwpick="'+l+'|'+esc(c.w)+'|'+c.span.join(",")+'" title="'+esc(c.flags.join(" · ")||"fits every rule")+'">'+esc(gdWordLine(c))+(c.flags.length?" · "+c.flags.length+" rule"+(c.flags.length>1?"s":"")+" bent":"")+'</button>'}).join(" "):"none: no word of 4 letters or more is said 2-4 times in a span of 1-2 steps")+'</div>'+

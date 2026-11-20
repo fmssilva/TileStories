@@ -586,8 +586,8 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   - *The language service and the voice's Editor and Settings, merge P2.3a* (`services/language`, `phone/settings`, `phone/preview-bar`,
     `editor/words-tab`, `editor/guide-voice`, `editor/app-tab`, `world/guide-button`): `tests/test10o.js` (Node, no browser): [resolve]
     `langResolve` over every rule (the pick offered or not, the phone's exact locale, its code, another region with Use it / The fallback,
-    Opens in = The fallback, a fallback the wall lacks, pt-BR as a wall language, an empty list); [word] `wordFor` in Unity's order (blank
-    counts as missing, a list per language); [format] `fmtNum` 1,5 / 1.5, `fmtList` with the tour's "and", the serial comma only in English,
+    Opens in = The fallback, a fallback the wall lacks, pt-BR as a wall language, an empty list); [word] `wordFor`: the language's text or nothing
+    (an empty word shows nothing, no other language stands in; blank is empty; a list per language, an empty one []; no entry: the key); [format] `fmtNum` 1,5 / 1.5, `fmtList` with the tour's "and", the serial comma only in English,
     French's own "et"; [packs] the plain form for a language with no pack, the missing parts, `withLang` put back even on an error, nothing
     emitted. `MUTATE=1`: [resolve], [word], [packs] turn red. `tests/test10p.js`: [click] Settings › Português by a real tap: the panel,
     the hero, a tour step's caption and the speed chip 1,5×, a tip, the tour's end, the phone's lang pt-PT, the recognition's and the AI's
@@ -735,7 +735,18 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     (Expert takes Explorer's, Fun Family's, the old Expert's dropped), a table on Expert · Fun left as it is; [none] no family or
     explorer audience in src/ but the one migration rule, nor in the page's lists. `MUTATE=1` (Fun falling back to Expert's words,
     Expert's hidden quiz kept, each late arrival redrawing on its own) turns [words], [values] and [load] red.
-    `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`,
+    `tests/test11q.js` (about 75 s): merge P3.5b4, the word boxes (calls 33, 35, 37 b), by real clicks and keys: [box] on EN the Story
+    paragraph (the Ribeira Palace's r2) is one box with the EN text, labelled "Text", the PT text under it read only, on PT the reverse;
+    typing on PT (real keys) changes only `.pt` and the phone on PT shows it at once, one Undo step; [pairs] across every tab (every
+    foldout and every part's words open, a written step, a term, the Header page) no row labelled "· EN" / "· PT" and no EN / PT column
+    but the Texts check's; [other] the bar's "The other language under a word" on Hidden (a real click) takes the line from under every
+    box (Places, the Guide tab), Shown brings it back; [empty] the PT word emptied (Ctrl+A, Delete) shows nothing on the phone on PT, a ⚠
+    on its row, +1 on the bar's "⚠ n empty", whose list names it and opens its row; EN untouched; no "missing" mark on a part's words;
+    [widget] every input, text area and select bound to one language carries `data-kw` (the two tables that compare the languages on
+    purpose and the Lab's browser voice per language apart), and only `editor/kit.js` writes it. `MUTATE=1` (a box writing both
+    languages, a "Name · PT" row kept, the line ignoring Hidden) turns [box], [pairs], [widget] and [other] red.
+    `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
+    (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,
     `barLine` (the hold's line), `barBack` (every dimension back on its default, real clicks on the marked options). The 19 files that click the bar
     (reachcard, test8f, 8l, 8z, 10h, 10j, 10k, 10m, 10s, 10u, 10v, 10w, 10z, 11a, 11b, 11e, 11f, 11i, 11j) go through it, so a change of

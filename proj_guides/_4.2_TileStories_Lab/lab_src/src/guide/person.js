@@ -94,10 +94,9 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   addRows(d,"s7mascot",row("Introduction",pseg("D.guide.intro",["first","every","off"],["First tour","Every tour","Off"]),"The mascot walks in and says who it is and how to ask, before the first step."));
   return d.innerHTML});
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var st=ui.sel.gstep&&byId(ui.fullSteps||D.tour.guideSteps,ui.sel.gstep);if(!st||st.act!=="try")return d.innerHTML;
-  var slot=d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');if(!slot)return d.innerHTML;var a=st.after||{en:"",pt:""};
-  slot.insertAdjacentHTML("beforeend",row("After the gesture · EN",kAreaTag('rows="2" data-gafter="'+st.id+'|en" placeholder="'+(st.wait==="flip"?"(reads the card’s back)":"")+'"')+esc(a.en||"")+'</textarea>',"What the guide says once the visitor has done it: what was revealed.")+
-    row("After the gesture · PT",kAreaTag('rows="2" data-gafter="'+st.id+'|pt"')+esc(a.pt||"")+'</textarea>',""));return d.innerHTML});
-ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gafter)return;e.stopImmediatePropagation();var q=t.dataset.gafter.split("|"),st=byId(ui.fullSteps||D.tour.guideSteps,q[0]);st.after=st.after||{en:"",pt:""};st.after[q[1]]=t.value},true);
+  var slot=d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');if(!slot)return d.innerHTML;var a=st.after||{};
+  slot.insertAdjacentHTML("beforeend",row("After the gesture",kWords(a,function(l){return'data-gafter="'+st.id+'|'+l+'" placeholder="'+(st.wait==="flip"?"(reads the card’s back)":"")+'"'},{rows:2,kind:"optional"}),"What the guide says once the visitor has done it: what was revealed."));return d.innerHTML});
+ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.gafter)return;e.stopImmediatePropagation();var q=t.dataset.gafter.split("|"),st=byId(ui.fullSteps||D.tour.guideSteps,q[0]);st.after=st.after||{};st.after[q[1]]=t.value},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(intro|insist|insistAfter|onScroll|"));
 /* each row's demo: the invitation at the flip card; a scroll by the visitor; Azu's introduction */
 rowDemos({"D.guide.insist":{tour:"g2",ring:".gcoach|.gfocus"},"D.guide.insistAfter":{tour:"g2",ring:".gcoach|.gfocus"},

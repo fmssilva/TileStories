@@ -117,12 +117,55 @@ function pslider(path,min,max,step){return slider("@"+path,min,max,step,pvBar(pa
    Only a row whose control is on a declared path is checked (scopeDims is memoised), so the tab's draw stays within its budget.
    Unity: a warning icon (EditorGUIUtility.IconContent "console.warnicon.sml") beside the label, its tooltip the options ---------- */
 var ROW_PATH=/data-(?:set|sel|num)="@(D\.[^"]+)"|data-path="(D\.[^"]+)"/;
-function rowWarn(ctrl){if(typeof ctrl!=="string")return "";var m=ROW_PATH.exec(ctrl);if(!m)return "";var p=m[1]||m[2];
+function rowWarn(ctrl){if(typeof ctrl!=="string")return "";var w=KW_EMPTY.exec(ctrl);if(w)return kWordsWarnOf(w[1]);var m=ROW_PATH.exec(ctrl);if(!m)return "";var p=m[1]||m[2];
   if(!scopeDims(p)||scopeTable(p)===undefined)return "";var at=scopeBarAt();if(scopeCell(p,at)!=="")return "";
   return ' <span class="rwarn" data-warn="'+esc(p)+'" title="'+esc(scopeEmptyTip(p,at))+'">&#9888;</span>'}
 // The ⚠'s words for an empty cell, by the field's kind (core/scope.js decides what the phone shows): a design cell uses the style's own
 // value, a word or a picture shows nothing
 function scopeEmptyTip(p,at){return "Empty for "+scopeOptsName(p,at)+": "+(scopeIsDesign(p)?"uses the "+scopeOptName("style",at.style)+" style's value.":"the visitor sees nothing here. Pick a value to fill it.")}
+
+/* ---------- a word (merge P3.5b4, calls 33, 35, 37 b; LANG_MOTION_MAP.md §3.1 "The word box"): ONE box in the scope bar's language.
+   Language is a dimension like the others: a word ({en, pt}, its data unchanged) shows and edits the text of the bar's language, and the
+   module's own attributes for that language (its data-* with the language in it) make its own listener write that language only (call
+   35). Under the box, read only and muted, the same word in the other language (the fallback, or the first other language when the bar is
+   on the fallback), so the author translates against it; 0 · Editor tools › "The other language under a word" (Shown, the default /
+   Hidden; ui.wordOther) hides it. An empty box shows the visitor nothing (services/language.js's wordFor: no per-word fallback): the row
+   carries the passive ⚠ (row()'s rowWarn reads the box's data-kwempty; a table cell draws its own) and the bar's "⚠ n empty" counts it
+   (editor/words-tab.js's wordsEmptyAll). Cleared by emptying its text: that language only.
+   w: the word ({lang: text}, a list per language for lines); attrs(lang): the module's attributes of the box in that language (its
+   data-*, a placeholder, an aria-label); o: rows (a text area of so many rows; none: a one-line field), lines (a list, one item a line),
+   cell (in a table cell: the ⚠ drawn in the cell), kind ("required", the default: ⚠ when empty; "optional": an empty word is off, so ⚠
+   only while another language has it; "inherit": an empty box shows the part's own words, never ⚠), ctrl(lang) (a module's control in
+   place of the text box: a select of the language's own picks) with other(lang) (that control's value in words, for the line under it).
+   data-kw="<lang>" is written only here (tests/test11q [widget]); a module never draws a word per language itself.
+   Unity: one TextField bound to the language's entry of the LocalizedString (the bar's language), a muted Label under it ---------- */
+var KW_EMPTY=/data-kwempty="([^"]+)"/;
+ui.wordOther="shown";
+// The language a word box edits: the scope bar's
+function kWordsLang(){return scopeBarAt().lang}
+// The language shown under a box: the fallback, else (the bar on the fallback) the first other language; "" with one language
+function kWordsOther(lang){var fb=D.wall.langs.fallback,cs=langCodes();if(fb&&fb!==lang&&cs.indexOf(fb)>=0)return fb;return cs.filter(function(c){return c!==lang})[0]||""}
+// A word's text in one language is empty (blank text, an empty list)
+function kWordsEmptyIn(w,l){var v=w&&w[l];return v==null||(Array.isArray(v)?v.length===0:String(v).trim()==="")}
+// The ⚠ a word box carries: its language when it is empty and its kind wants it
+function kWordsWarnLang(w,l,kind){if(kind==="inherit"||!kWordsEmptyIn(w,l))return "";
+  if(kind==="optional"&&langCodes().every(function(c){return kWordsEmptyIn(w,c)}))return "";return l}
+// The passive ⚠ of an empty word in one language: its tooltip says what the visitor sees
+function kWordsWarnOf(l){return ' <span class="rwarn" data-warn="word|'+esc(l)+'" title="'+esc("Empty for "+String(l).toUpperCase()+": the visitor sees nothing here. Type its words to fill it.")+'">&#9888;</span>'}
+// A word's box (the block above): the bar's language's control, its ⚠ mark, the other language's line
+function kWords(w,attrs,o){o=o||{};w=w||{};var l=kWordsLang(),ol=kWordsOther(l),v=w[l],kind=o.kind||"required",warn=kWordsWarnLang(w,l,kind),
+    a='data-kw="'+esc(l)+'" lang="'+esc(langLocale(l))+'" '+attrs(l),box;
+  if(o.ctrl)box=o.ctrl(l,a);
+  else{var text=o.lines?(Array.isArray(v)?v.join("\n"):String(v||"")):String(v==null?"":v);
+    box=o.rows?kArea(a,text,o.rows):kField(a+' value="'+esc(text)+'"')}
+  var other="";if(ol&&ui.wordOther!=="hidden"){var ov=o.ctrl?(o.other?o.other(ol):""):w[ol],ot=Array.isArray(ov)?ov.join(" · "):String(ov==null?"":ov).trim();
+    other='<div class="kwords__other" data-kwother="'+esc(ol)+'" lang="'+esc(langLocale(ol))+'"'+(ot?' title="'+esc(ot)+'"':"")+'><span class="kwords__lang">'+esc(ol.toUpperCase())+'</span>'+
+      (ot?'<span class="kwords__t">'+esc(ot)+'</span>':'<span class="kwords__t kwords__t--empty">'+esc(langNameEn(ol)+" is empty")+'</span>')+'</div>'}
+  return(o.cell&&warn?kWordsWarnOf(warn):"")+'<div class="kwords"'+(warn?' data-kwempty="'+esc(warn)+'"':"")+'>'+box+other+'</div>'}
+// A table's one column of word boxes: its head names the bar's language
+function kWordsHead(label){return'<th>'+esc((label||"Words")+" · "+langNameEn(kWordsLang()))+'</th>'}
+/* a box's change (the edit's end) redraws once: its ⚠ and the bar's count follow the text */
+document.addEventListener("change",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.kw&&ed.contains(t))renderEditorLater()},true);
 
 /* ---------- the scope bar (merge P3.5b2, calls 32-36; EDITOR_INDEX 0 · Editor tools; THEME_MAP.md §3-4): one line above the tabs ----------
    The five dimensions, fixed and in core/scope.js's order (Style · Mode · Language · Audience · Visit length), each tab listing only its
@@ -149,8 +192,8 @@ function scopeBarAt(){return profileDims(scopeBarProfile())}
 // A dimension's follow tag: "Phone" (mode, language), else ""
 function scopeFollow(dim,p){return dim==="mode"&&p.mode==="phone"||dim==="lang"&&p.lang==="phone"?scopeWord("mode_phone"):""}
 // The list of empty cells (opened from "⚠ n empty"): each cell's field by its row's name (edFindRow: the tab, the foldouts, the label)
-function scopeEmptyList(cells){ui.scopeEmptyRows=cells.map(function(c){var r=edFindRow(c.path);return{path:c.path,ctx:c.ctx,row:r,
-    name:r?(r.title?r.title+" › ":"")+r.label:c.path,opts:scopeOptsName(c.path,c.ctx)}});
+function scopeEmptyList(cells,words){ui.scopeEmptyRows=cells.map(function(c){var r=edFindRow(c.path);return{path:c.path,ctx:c.ctx,row:r,
+    name:r?(r.title?r.title+" › ":"")+r.label:c.path,opts:scopeOptsName(c.path,c.ctx)}}).concat(words.map(function(x){return{ctx:{lang:x.lang},go:x.go,name:x.name,opts:x.lang.toUpperCase()}}));
   return '<div class="pempties" role="list" aria-label="Empty cells"><div class="pempties__h">Empty cells <span>· a design cell shows its style’s value, a word or a picture nothing; open one to fill it, or leave it empty on purpose</span></div>'+
     ui.scopeEmptyRows.map(function(e,i){return'<button type="button" role="listitem" class="pempties__row" data-pfgo="'+i+'"><span class="pempties__f">'+esc(e.name)+'</span><span class="pempties__o">'+esc(e.opts)+'</span></button>'}).join("")+'</div>'}
 // The bar's HTML: the five tabs and the empty count, the preview-only options and the Editor's two preferences apart, the hold's line
@@ -166,19 +209,22 @@ function scopeBar(){var p=scopeBarProfile(),now=profileDims(p),def=profileDims(p
       segOf(vals.map(function(v,i){return{attrs:'data-pf="'+k+'|'+v+'"',label:esc(words[i]),on:p[k]===v}}),"pseg")+'</div>'};
   var pref=function(k,label,tip,attr,vals,cur){return '<div class="pgrp pgrp--pick" data-pgrp="'+k+'" title="'+esc(tip)+'"><span class="pl">'+label+'</span>'+
       segOf(vals.map(function(o){return{attrs:attr+'="'+o[0]+'"',label:o[1],on:cur===o[0]}}),"pseg")+'</div>'};
-  var empty=scopeEmptyAll(),open=!!ui.scopeEmptyOpen&&empty.length>0,
-    count=empty.length?'<button type="button" class="pempty" data-pfempty="1" aria-expanded="'+open+'" title="Cells that hold nothing (a design cell shows the style\'s value; a word or a picture, nothing). Open the list">&#9888; '+empty.length+' empty</button>':"",
+  var empty=scopeEmptyAll(),words=wordsEmptyAll(now.lang),n=empty.length+words.length,open=!!ui.scopeEmptyOpen&&n>0,
+    count=n?'<button type="button" class="pempty" data-pfempty="1" aria-expanded="'+open+'" title="Cells that hold nothing (a design cell shows the style\'s value; a word or a picture, nothing). Open the list">&#9888; '+n+' empty</button>':"",
     line=ui.scopeHold?'<div class="pline" role="status" data-hold="1"><b>The phone previews a pick in its Settings:</b> the bar keeps its options, and edits land in them <button type="button" class="pbtn" data-pfhold="back">Back to the bar</button></div>':"";
-  return '<div class="ptabs">'+SCOPE_DIMS.map(tab).join("")+count+'</div>'+(open?scopeEmptyList(empty):"")+
+  return '<div class="ptabs">'+SCOPE_DIMS.map(tab).join("")+count+'</div>'+(open?scopeEmptyList(empty,words):"")+
     '<div class="papart"><span class="pl pl--apart" title="Not dimensions: no value is ever written per text size or motion; they only change what the phone shows">Preview only</span>'+
       prev("text","Text size",PROFILE_TEXTS,PROFILE_TEXTS.map(function(t){return scopeWord("text_"+t)}))+
       prev("motion","Reduce motion",PROFILE_MOTIONS,[scopeWord("mode_phone"),scopeWord("reduce_on")])+
       pref("settings","A pick in the phone's Settings","Moves the bar (the default): the bar and the phone's Settings are one profile. Only previews: the phone shows the pick, the bar keeps its options (edits land in them) until Back to the bar.",
         "data-pfset",[["move","Moves the bar"],["preview","Only previews"]],ui.scopeSettings)+
       pref("fill","Filling an empty field","For everyone (the default): a value written for one option also goes into every other option's cell that is empty; a cell that has a value is never touched. Only this option: the value goes into the bar's cell alone. A cleared field (Delete on its control, or its text emptied) empties only its cell: a clear is never copied.",
-        "data-pffill",[["everyone","For everyone"],["one","Only this option"]],ui.scopeFill)+'</div>'+line}
+        "data-pffill",[["everyone","For everyone"],["one","Only this option"]],ui.scopeFill)+
+      pref("other","The other language under a word","Shown (the default): under each word's box, the same word in the other language, read only, to translate against. Hidden: the box alone.",
+        "data-pfother",[["shown","Shown"],["hidden","Hidden"]],ui.wordOther)+'</div>'+line}
 /* 0 · Editor tools › "A pick in the phone's Settings": Moves the bar (default) | Only previews; "Filling an empty field": For everyone
-   (default) | Only this option (core/scope.js's scopeSet reads it). Editor preferences, never in D */
+   (default) | Only this option (core/scope.js's scopeSet reads it); "The other language under a word": Shown (default) | Hidden
+   (kWords reads ui.wordOther). Editor preferences, never in D */
 ui.scopeSettings="move";ui.scopeHold=null;ui.scopeFill="everyone";ui.scopeEmptyOpen=false;
 // Draw the bar above the tabs
 function renderScopeBar(){var b=document.getElementById("pbar");if(!b){var t=document.querySelector(".utabs");if(!t)return;b=document.createElement("div");b.id="pbar";b.className="pbar";
@@ -191,10 +237,11 @@ on("profileChanging",function(k,v,src){if(src==="settings"&&ui.scopeSettings==="
 function scopeHoldBack(){if(!ui.scopeHold)return;var h=ui.scopeHold;ui.scopeHold=null;SCOPE_DIMS.forEach(function(k){P.profile[k]=h[k]});emit("profileChanged","bar")}
 // Open one empty cell: the bar on its options (the hold left), its row opened in its tab and marked
 function scopeEmptyGo(e){ui.scopeHold=null;ui.scopeEmptyOpen=false;Object.keys(e.ctx).forEach(function(d){P.profile[d]=e.ctx[d]});emit("profileChanged","bar");
-  if(e.row)edOpenRow(e.row);else renderAll(true)}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pbar [data-pf],#pbar [data-pfhold],#pbar [data-pfset],#pbar [data-pffill],#pbar [data-pfempty],#pbar [data-pfgo]");if(!t||t.disabled)return;
+  if(e.go){goLoc(e.go);renderPhone(true)}else if(e.row)edOpenRow(e.row);else renderAll(true)}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#pbar [data-pf],#pbar [data-pfhold],#pbar [data-pfset],#pbar [data-pffill],#pbar [data-pfother],#pbar [data-pfempty],#pbar [data-pfgo]");if(!t||t.disabled)return;
   if(t.dataset.pfset){ui.scopeSettings=t.dataset.pfset;if(ui.scopeSettings==="move")scopeHoldBack();renderScopeBar();return}
   if(t.dataset.pffill){ui.scopeFill=t.dataset.pffill;renderScopeBar();return}
+  if(t.dataset.pfother){ui.wordOther=t.dataset.pfother;renderEditor();return}
   if(t.dataset.pfempty){ui.scopeEmptyOpen=!ui.scopeEmptyOpen;renderScopeBar();return}
   if(t.dataset.pfgo){var it=(ui.scopeEmptyRows||[])[+t.dataset.pfgo];if(it)scopeEmptyGo(it);return}
   if(t.dataset.pfhold){scopeHoldBack();renderAll(true);return}

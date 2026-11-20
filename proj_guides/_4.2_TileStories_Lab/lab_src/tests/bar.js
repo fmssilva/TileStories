@@ -2,7 +2,7 @@
 // change of the bar changes this file only. The bar's tabs are the five dimensions (style, mode, lang, audience, length: core/scope.js's
 // order, P.profile's fields), each listing only its options (no "All"; a follow pick such as Phone is not on the bar: it is the phone's
 // Settings' own), then the preview-only text and motion, and the Editor's rows "A pick in the phone's Settings" (settings|move, preview)
-// and "Filling an empty field" (fill|everyone, one).
+// "Filling an empty field" (fill|everyone, one) and "The other language under a word" (other|shown, hidden).
 //   const { bar, barSel, barGroup, barPressed, barDefaults, barLine, barBack } = require('./bar');
 //   await bar(p, 'style', 'playful')      a real click on that option (scrolled into view first), then a short wait for the redraw
 //   barSel('mode', 'dark')                the option's selector, for a test that clicks it inside the page (a timed repaint)
@@ -10,7 +10,7 @@
 //   await barDefaults(p)                  the options marked as the visitor's default, as "k|v"
 //   await barLine(p)                      the hold's line ("The phone previews a pick in its Settings…"; '' when there is none)
 //   await barBack(p)                      every dimension back on its visitor's default, by real clicks on the marked options
-const sel = (k, v) => k === 'settings' ? `#pbar [data-pfset="${v}"]` : k === 'fill' ? `#pbar [data-pffill="${v}"]` : `#pbar [data-pf="${k}|${v}"]`;
+const sel = (k, v) => k === 'settings' ? `#pbar [data-pfset="${v}"]` : k === 'fill' ? `#pbar [data-pffill="${v}"]` : k === 'other' ? `#pbar [data-pfother="${v}"]` : `#pbar [data-pf="${k}|${v}"]`;
 // Click one option of the bar, as a person does
 async function bar(p, k, v, wait) {
   const l = p.locator(sel(k, v)).first();

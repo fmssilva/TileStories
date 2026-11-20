@@ -16,7 +16,8 @@ var LANGPICK=[["en","English",["en-GB","en-US","en-IE","en-AU"]],["pt","Portugu�
   ["ko","한국어",["ko-KR"]],["ca","Català",["ca-ES"]],["gl","Galego",["gl-ES"]],["eu","Euskara",["eu-ES"]]];
 /* the wall's languages (config.json WallConfigData: CardSettings.languages + the proposed language_locales, opens_in, near_region):
    list      each language: its code, its name, its locale (the BCP-47 tag the voices, speech recognition, the AI and the numbers use)
-   fallback  an empty word shows this language's
+   fallback  the language the phone opens in when the visitor's is not one of the wall's (never a word's stand-in: an empty word
+             shows nothing, call 37 b)
    opensIn   the first open: "phone" (the phone's language when the wall has it) | "fallback"
    near      a phone in the same language but another region (pt-BR, the wall pt-PT): "use" | "fallback" */
 D.wall.langs={list:[{code:"en",name:"English",locale:"en-GB"},{code:"pt",name:"Português (Portugal)",locale:"pt-PT"}],fallback:"en",opensIn:"phone",near:"use"};
@@ -68,12 +69,14 @@ function langNameEn(code){try{return new Intl.DisplayNames(["en"],{type:"languag
 // error, nothing emitted
 function withLang(code,fn){var keep=LANG_FORCE;LANG_FORCE=code||null;try{return fn()}finally{LANG_FORCE=keep}}
 
-/* ----- words: one fallback chain, Unity's (CardStrings.Get): the language, the wall's fallback, any language the entry has (in its
-   order), then the key. A blank text (only spaces) or an empty list counts as missing; a list per language (a block's items) comes back
-   as its list ----- */
-function wordFor(o,lang,key){if(o==null)return key||"";if(typeof o!=="object")return String(o);var ok=function(v){return v!=null&&(Array.isArray(v)?v.length>0:String(v).trim()!=="")};
-  lang=lang||langNow().lang;if(ok(o[lang]))return o[lang];var fb=D.wall.langs.fallback;if(fb&&ok(o[fb]))return o[fb];
-  for(var k in o)if(ok(o[k]))return o[k];return key||""}
+/* ----- words: a word's text in the language, or nothing (merge P3.5b4, call 37 b: an empty word shows the visitor nothing; the Editor's
+   word box marks it ⚠ so the author confirms it, editor/kit.js kWords). No other language stands in for it: Language is a dimension
+   like the others, each language its own cell. A blank text (only spaces) or an empty list is empty; a list per language (a block's
+   items) comes back as its list, an empty one as []. No entry at all (a word the code names that the table lacks): the key, so the
+   gap shows. Unity: CardStrings.Get with the fallback chain off for an entry that exists (PROPOSED) ----- */
+function wordFor(o,lang,key){if(o==null)return key||"";if(typeof o!=="object")return String(o);
+  lang=lang||langNow().lang;var v=o[lang];if(v!=null&&(Array.isArray(v)?v.length>0:String(v).trim()!==""))return v;
+  for(var k in o)if(Array.isArray(o[k]))return[];return ""}
 
 /* ----- numbers and lists in the language's own form (merge plan §5 call 13: always, no Editor row) ----- */
 // A number: o.decimals (at most), o.lang (the language now)

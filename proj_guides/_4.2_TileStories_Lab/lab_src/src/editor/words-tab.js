@@ -11,6 +11,11 @@ function locRefs(){var out=[];
   return out}
 function refObj(ref){var p=ref.split(":");if(p[0]==="tx")return D.words.tx[p[1]];if(p[0]==="sec")return D.card.sections[+p[1]].name;if(p[0]==="term"){var t=byId(D.wall.terms,p[1]);return t&&t.def}
   if(p[0]==="gstep"){var g=byId(D.tour.guideSteps,p[1]);return g&&g.text}if(p[0]==="story"){var r=byId(D.poi.story,p[1]);if(!r)return null;var c=p[2]==="c"?r.c:r.slots[+p[2].slice(1)];return c&&c[p[3]]}return null}
+/* the wall's words empty in one language (the scope bar's "⚠ n empty", merge P3.5b4): every word of the list above whose text in that
+   language is empty, as the word box marks it (kWordsWarnLang: a definition is optional, so one empty in every language is the
+   search-only row, not an empty word); each with its name and the way to its row */
+function wordsEmptyAll(lang){if(!lang)return[];return locRefs().filter(function(r){var v=refObj(r.ref);return v&&kWordsWarnLang(v,lang,/^term:/.test(r.ref)?"optional":"required")})
+  .map(function(r){return{lang:lang,go:r.go,name:r.where+" › "+r.label}})}
 function goLoc(go){var p=go.split(":");if(p[0]==="sec"){goOwner("s2");ui.op["sec:"+p[1]]=true;renderEditor();return}
   if(p[0]==="story"){ui.tab="places";ui.op.mpages=true;ui.op["pg:story"]=true;ui.sel.page="story";ui.sel.row=p[1];renderEditor();show("story","r:"+p[1]);return}
   if(p[0]==="term"){ui.tab="words";ui.sel.term=p[1];renderEditor();return}if(p[0]==="gstep"){ui.tab="places";ui.op.m3=true;ui.sel.gstep=p[1];renderEditor();return}goOwner(go)}
@@ -35,18 +40,18 @@ function termPageEditor(t){var h='<div class="sub2">Its page (optional) · opene
   return h+'</tbody></table><div class="btnrow">'+["paragraph","picture","carousel","video","pull_quote","before_after"].map(function(k){return'<button class="ubtn sm" type="button" data-tpadd="'+t.id+'|'+k+'">+ '+KIND[k].n+'</button>'}).join("")+'</div>'}
 function edWords(){var h="";
   var lg=wordsLangTable()+wordsLangRows()+
-   row("Fallback language",pseg("D.wall.langs.fallback",langCodes(),langCodes().map(function(c){return c.toUpperCase()})),"An empty text in the visitor's language shows this language's words.")+
+   row("Fallback language",pseg("D.wall.langs.fallback",langCodes(),langCodes().map(function(c){return c.toUpperCase()})),"The language the phone opens in when the visitor's is not one of the wall's. An empty word shows nothing in any language: the Editor marks it ⚠.")+
    edRefRow("Opens in","D.wall.langs.opensIn","1.1","ap:defaults")+
    (D.wall.langs.opensIn!=="fallback"?row("Same language, another region",pseg("D.wall.langs.near",["use","fallback"],["Use it","The fallback"]),"A phone in the same language but another region (a Brazilian phone, the wall in European Portuguese): Use it (Portuguese reads better than English for that visitor) or The fallback.",true):"")+
    '<div class="btnrow">'+kSelectTag('id="langpick" style="width:auto"')+LANGPICK.filter(function(x){return langCodes().indexOf(x[0])<0}).map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select><button class="ubtn sm" type="button" data-langadd="1">+ Add language</button></div>'+
-   '<div class="note">A new language adds a field to every text of every part, every content field and every term, all empty (they show the fallback until translated), and a column to the Texts check.</div>';
+   '<div class="note">A new language adds a box to every text of every part, every content field and every term, all empty (the visitor in it sees nothing there until they are written; each shows its ⚠), and a column to the Texts check.</div>';
   h+=fo("w1",'Languages <span class="sub">· the wall\'s languages, for every text</span>',["ext","EXTENDED"],lg,1);
   var tb='<div class="note">One row = one idea. Its words are equal in the search: a point holding any of them is found by all of them (Synonym Groups). A row with a definition is also a glossary term: a card text that writes <code>[[any of its words]]</code> shows it underlined, and a tap shows the definition. A term may have its own small page, built from the same elements as a block\'s page (Read more). The Guide\'s Ask reads the same rows.</div>'+
    '<table class="tbl"><thead><tr><th style="width:34%">Words</th><th>Definition ('+langNow().lang.toUpperCase()+')</th><th style="width:170px">Used by</th></tr></thead><tbody>';
   D.wall.terms.forEach(function(t){var u=termUses(t),def=L(t.def),ws=termWords(t);
     tb+='<tr class="pick'+(ui.sel.term===t.id?" sel":"")+'" data-termpick="'+t.id+'"><td><b>'+esc(ws[0]||"(empty)")+'</b>'+(ws.length>1?' <span class="uses">· '+esc(ws.slice(1).join(", "))+'</span>':'')+'</td><td class="uses">'+(def?esc(def):"— (search only)")+'</td><td class="used"><span class="chip2">Search</span>'+(def?'<span class="chip2'+(u.n?'':' off')+'">Card · '+u.rows.length+'</span>':'')+(t.page.length?'<span class="chip2">Page</span>':'')+'<span class="chip2">Guide</span></td></tr>';
     if(ui.sel.term===t.id||LAB.ownAll)tb+='<tr class="slot"><td colspan="3"><div class="fields">'+row("Words",kField('data-term="'+t.id+'|words" value="'+esc(t.words)+'"'),"Comma-separated, in any language. The first is the row's name; every word links and searches alike.")+
-      D.wall.langs.list.map(function(l){return row("Definition · "+l.code.toUpperCase(),kAreaTag('rows="2" data-term="'+t.id+'|def|'+l.code+'"')+esc(t.def[l.code]||"")+'</textarea>',l.code===langCodes()[0]?"Empty in every language: the row is for the search only.":"")}).join("")+
+      row("Definition",kWords(t.def,function(l){return'data-term="'+t.id+'|def|'+l+'"'},{rows:2,kind:"optional"}),"What a tap on the underlined word shows, in the bar's language. Empty in every language: the row is for the search only.")+
       (L(t.def)?termPageEditor(t):'')+
       '<div class="btnrow"><button class="del" type="button" data-termdel="'+t.id+'" '+(u.n?'disabled title="A card text still links it"':'')+'>Delete</button></div></div></td></tr>'});
   tb+='</tbody></table><div class="btnrow"><button class="ubtn sm" type="button" data-termadd="1">+ Add term</button></div>'+
