@@ -19,100 +19,67 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b6 (what shows, as tags: each block, story row, guide step and place says the visit lengths and audiences it is for), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b7 (the guidance's own per-profile columns become words, tags and pace cells; Show less; a section's tags), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited. Every edit lands only in those options' cells, and the phone shows it at once. b1 to b5 are done:
+**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited. Every edit lands only in those options' cells, and the phone shows it at once. b1 to b6 are done:
 - the core, the bar, and editing on any option;
 - the ⚠ and Undo with options;
 - design by Style and Mode only;
 - the audiences Expert · Fun;
 - each word as one box in the bar's language (b4);
-- the content's words by Language · Audience, one word list (b5).
+- the content's words by Language · Audience (b5);
+- what shows, as tags on blocks, story rows, steps and places (b6).
 
-**This round, b6, makes "what shows" a set of tags on the content** (call 34). How it looks and how it is said are cells, one value per option. What shows is not: the author writes the full version once and restricts it.
-- **Today**, "what shows" lives in four places:
-  - `D.app.audiences[a].hidden[ref]`: the blocks hidden for an audience, edited in 3.3.7 Card › "Shown to each audience";
-  - a guide step's `len` ("notquick" / "deep"), edited in the step's "Visit length" row;
-  - a step's Keep / Skip (call 21);
-  - `D.app.times[t].shortTour` / `deepDive`, two flags per visit length (App › times; read by `stepFits` and Tell me more's `tmLover`).
-- **After b6**, each block, story row (paragraph), guide step and place carries **one tag set**:
-  - **its visit length:** From Quick (every visit) / From Classic / Deep only;
-  - **its audiences:** Expert, Fun (both by default).
-  - **No tag means every visit length and every audience.** A new block, row, step or place is for everyone by default.
-  - **Topics** join the same tag set in P4. Leave room for them in the shape, but build nothing for them.
-- **One reader** answers "is this item shown for these options?" for every kind, the way `pv` reads a cell.
-  - `stepFits`, the card's hidden blocks, the story's rows, Tell me more's deep parts and the places all go through it.
-  - **No reader looks at a visit length's flags.** `shortTour` and `deepDive` go: Quick is "items from Quick", and Deep adds the Deep-only items and Tell me more's deep parts.
-- **Visit length stays a bar dimension:** for the preview, and for the pace's numbers (places, pointers, tips per tour), which are cells.
+**This round, b7, is the last of P3.5b.** The guidance (Azu's tips: section 7 of the Editor, `src/guidance/`) still has its own per-audience columns. b7 moves each of them into the framework (D3 A, call 33 f), the same way b5 did the words and b6 did what shows:
+- **The tips' words** (Says, the "+ Family" variants via `saysAud`): content words, kind `words` (Language · Audience). The "+ Family" buttons go, because the bar replaces them.
+  - b5 left the guidance's lines as `ui` "until b7". Move them now. Fun's own variant becomes the `|fun` cells; every other cell takes today's text.
+- **Which items and groups play for whom** (`auds`, `aud`, `tourLen`, `perQuick` / `perDeep`): **b6's tags** (`item.tags`, read by `scopeShown`).
+- **The pace's numbers** (At most a tour, `perTour` and the like): **cells by Visit length**, like the other pace numbers (call 34).
+- **"Returning visitor"** stops being a profile. It is the visit's history, so it stays a variant on the tip.
+- **Show less** (call 33 f): an app-guidance tip carries a Show less link. It opens a small panel with the Tips levels (All · Essentials only · Off, the current one marked). This is the same choice as in Settings; it is not in onboarding.
 
-**It also does two more things:**
-- the first-sentence option of call 42 (b);
-- the stale tests b5 named, plus test9ja's toast.
+**It also does these, from the reviews:**
+1. **A card section's Shown becomes the same tags** (call 43 a). The plain switch `D.card.sections.*.shown` (`poiSec`) migrates into `tags`, with the same `kTags` widget, chip and dimmed row as b6. With no tag, a section is for everyone.
+2. **Azu over the words** (call 43 b). With Expert's r2 kept whole (b6), a capture showed Azu over "India" and "trade" at the end of the paragraph. Measure it at r2's step, the way test9da measures g1 (0 px over any words). Fix it if it is real, and add the check.
+3. **The mascot's introduction** (`guide/mascot-profile.js`, `introRev`) uses the word box's AI-draft mark ("AI draft · to review", Still right), not its own per-language review flag (call 42 c).
+4. **The quiz step's label on Fun:** 3.3.8 reads "A block no longer on the card" for a step whose block exists but is Expert only. Show the block's name, with its reason ("Its block: Not on Fun").
+5. **`build.py` parses JavaScript:** run `node --check` on every file in `src/` and `tests/`, and fail the build on a syntax error. b6 found that a syntax error passed the build.
 
 **The model:**
-- In `_4.2_Lab_Merge_Plan.md` §5, read calls 21, 33, 34, 35, 37, 40, 41 and 42 in full, plus the "P3.5b4 done" and "P3.5b5 done" texts under item 33.
-- Then the survey `lab_src/tools/p35b_map.md`: §6.1 "b6", for the files and the risks, and §6.2 for the developer's answers.
-- **Call 34 replaces the survey where they differ.** "Shown by Audience" is not a set of cells; it is tags.
+- In `_4.2_Lab_Merge_Plan.md` §5, read calls 33 (in full: f, g), 34, 35, 41, 42 and 43, plus the "P3.5b5 done" and "P3.5b6 done" texts under item 33.
+- Then the survey `lab_src/tools/p35b_map.md`: §6.1 "b7" (files, tests, risks), §6.2 D3 and D4, and the table rows that name the guidance (`auds`, `tourLen`, `saysAud`, `perTour`).
+- **Calls 33 f and 34 replace the survey where they differ.** Shown is tags, not cells.
 
-**The migration** (one rule, in `scopeExpandAll` or beside it, as b3a and b5 did; no alias):
-- `D.app.audiences[a].hidden[ref]` becomes the block's audiences tag. A block hidden for Fun is tagged Expert only.
-- A step's `len` becomes its visit-length tag: "notquick" is From Classic, "deep" is Deep only.
-- **Keep / Skip** becomes the same tags: a skipped step is shown to no visit length. That leaves **one way to hide a step**.
-  - Read call 21 and say in the report what Skip became.
-- `D.app.times[*].shortTour` / `deepDive` go, along with App › times' two rows "A short tour" and "Deep dive". Name where their help text went.
-- The Story block's "Story length" (`tree.js` TODO) becomes its rows' visit-length tags.
-- **The phone must not change.** For each of the 6 combinations (Expert / Fun × Quick / Classic / Deep), the phone shows exactly what it shows at HEAD:
-  - the card's blocks and story rows;
-  - the guide's steps, in order;
-  - Tell me more's deep parts;
-  - the places.
-  - Pin it **first**: a `tests/test11s_base.json` taken at HEAD, before any change, the way b3b's `test11p_base.json` pinned the words.
+**The migration** (one rule, in `scopeExpandAll` or beside it, as b5 and b6 did; no alias):
+- **Simulate a visit must not change.** For each Audience × Visit length (6 combinations), the simulator gives exactly the timeline it gives at HEAD.
+  - test9i and test9q are deterministic. Pin it **first**: a `tests/test11t_base.json` taken at HEAD, before any change, the way b6 pinned the phone.
+- Every guidance word Fun and Expert hear at HEAD is the same after. Check it against a base, as b5's `test11p_base.json` did.
+- `auds`, `aud`, `tourLen`, `saysAud`, `perQuick`, `perDeep` and the "+ Family" buttons go, with no alias. Say in the report what each became.
 
-**The Editor:** fast, with no per-field clicks (see the memory rule: modes, code declarations, passive signals).
-- **One widget** for the tags, in `editor/kit.js` (for example `kTags`), used by every kind: block, story row, step and place. It shows two chip groups:
-  - Visit length: From Quick · From Classic · Deep only;
-  - Audiences: Expert · Fun.
-  - It sits in the item's own foldout, where the step's "Visit length" row is today.
-- **Passive signals:**
-  - **A tag chip** on an item's row header, only when the item is restricted (for example "Classic+" or "Fun only"). An item for everyone shows nothing.
-  - **Dimmed in the Editor's lists, with a short reason** ("Not on Quick · Fun"), when an item is not shown at the bar's Visit length · Audience. The phone already follows the bar.
-- 3.3.7's "Shown to each audience" table goes; its job is now the tags on each block.
-- **Name every Editor node you add or remove** in EDITOR_INDEX **v2.3.15**, with its top note.
-
-**Call 42 (b): a first sentence over the made tour's limit**
-- Today `atCapText` (`guide/autotour.js`) cuts a first sentence longer than `D.guide.atCap` (40 words) at the cap and adds "…". Expert's Story r2 is one sentence of 41 words, so its made step stops one word short.
-- **Add an Editor option** beside the made tour's word limit, "A first sentence over the limit": **Kept whole** (the default) / Cut with "…".
-- With Kept whole, a first sentence over the limit is said in full. Its step in the Guide script shows a passive ⚠, "runs long: N words over the limit".
-- test9u [deep] was rewritten in b5 to expect the cut. Bring it to the new end state.
-
-**The stale tests, and test9ja** (items of this round). For each one, give the cause and say whether you fixed the code or the check:
-- test8r, test9c, test9v, test9w and test9p still read or write step and quiz words as `.text.en` / `.pt` / `q.q.en`, which are cells since b5. Read through `wordFor` / `pv`; write through the bar (`tests/bar.js`) or `scopeWordSet`.
-- test10y [places] still expects 3.3.9 in the node list.
-- test10o may need vm stubs: `wordFor` now calls `scopeWordCell` and `audienceNow`.
-- **test9ja, "+ Add guidance… says so":**
-  - the Breather toast is read after its own 8-second timer has removed it. Red 3 times alone after b5, green at b5's parent.
-  - The file went from 147 s to 185-291 s.
-  - Find the cause, measured, not guessed: which step got slower, and why.
-- **The core run at e7ff2c5** is running on a worktree while you work. The Architect will send you its other reds by message. Take them as items of this round, with the same rules.
-- Rewrite each check to the end state. Never just delete it.
+**The Editor:** fast, with no per-field clicks (modes, code declarations, passive signals).
+- A tip's words use `kWords` (one box in the bar's language, the other language under it).
+- A tip's and a group's Shown use `kTags`, with the chip and the dimmed row with its reason, as b6 did.
+- A pace number edits the bar's Visit length cell.
+- **Name every Editor node or row you add, move or remove** in EDITOR_INDEX **v2.3.16**, with its top note.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`: the rules of `core/scope.js`, `audiences/audiences.js` and the kit;
-  - `lab_src/EDITOR_INDEX.md` v2.3.14: 3.3.7, 3.3.8, App › times and the made tour's settings.
+  - `PROTOTYPE_STRUCTURE.md`: the rules of `core/scope.js` (`scopeShown`, `scopeTagSet`, the word kinds), the kit (`kWords`, `kTags`);
+  - `lab_src/EDITOR_INDEX.md` v2.3.15: section 7 (the guidance), 3.3.7's sections, and Settings' Tips.
 - **Then read:**
-  - `STATE_MAP.md`, "The cells" and the audiences;
-  - in `src/`: `audiences/audiences.js` (`stepFits`, the card's hidden blocks, "Shown to each audience", the step's Visit length row), `core/profile.js` (`D.app.times`), `editor/app-tab.js:95-105`, `guide/tour.js` (Keep / Skip, `startTour.before`), `guide/tell-more.js` (`tmLover`), `guide/saved-place.js`, `guide/tour-end.js`, `guide/autotour.js` (`atCapText`), `editor/tree.js`, `editor/marker-tab.js`, `editor/kit.js`.
+  - `STATE_MAP.md` ("The cells", "What shows: the tags");
+  - in `src/`: `guidance/catalog.js`, `guidance/scheduler.js`, `guidance/service.js`, `guidance/editor.js`, `guidance/present.js`, `guidance/scenes.js`, `card/sections.js` and `poiSec`, `guide/mascot-profile.js`, `editor/kit.js`, `editor/plan.js`, `core/scope.js`, and test9da's measure.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0, the theme ratchet included.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b6\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b7\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
-  - **8643 is taken by the core run's worktree.** For the "before" captures, serve a `git archive` of HEAD on **8644**.
+  - For the "before" captures and the bases, serve a `git archive` of HEAD on 8644.
   - Stop every server you start when you finish.
+  - Never stop a process you did not start: name each one by its pid before stopping it.
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md`, step 3 (the tiers, and the paragraph on rounds that change shared code) and step 5.
@@ -120,66 +87,75 @@ REQUIRED READING:
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `core/scope.js`, `core/profile.js`, `audiences/audiences.js`, `editor/kit.js`.
-- **Budget:** work in the order below. If your budget runs low, stop at a green point and write `p35b6\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
-  - A good green point: items 1-3 done, items 4-5 left.
+- **Shared ground:** `core/scope.js`, `editor/kit.js`, `guidance/*`, `build.py`.
+- **Budget:** work in the order below. If your budget runs low, stop at a green point and write `p35b7\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
+  - A good green point: items 1-3 done, items 4-6 left.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. Every reader and writer of `hidden`, `len`, Keep / Skip, `shortTour`, `deepDive`, `stepFits`, `tmLover` and the Story length, with file:line.
-2. For each stale test: the failing line and what it reads, from a run of the file alone. Keep it read-only.
+1. Every reader and writer of `auds`, `aud`, `tourLen`, `saysAud`, `perTour`, `perQuick`, `perDeep`, "Returning visitor" and `D.card.sections.*.shown`, with file:line.
+2. For each guidance test (`test9p`, `9q`, `9t`, `9ja`, `9jb`, `9se`, `9i`): what it reads of those stores.
 
 WHAT (acceptance), in this order:
-1. **The base first:** `tests/test11s_base.json`, the phone's shown items for the 6 combinations at HEAD.
-2. **The tags:** one tag set on blocks, story rows, steps and places, with one reader. The migration is done; `hidden`, `len`, Keep / Skip, `shortTour` and `deepDive` are gone with no alias; the phone equals the base.
-3. **The Editor:** `kTags` on every kind, the passive chip and the dimmed rows; 3.3.7's table and App › times' two rows gone.
-4. **Call 42 (b):** the first-sentence option and its ⚠.
-5. **The stale tests and test9ja**, plus whatever the core run sends.
+1. **The bases first:** `tests/test11t_base.json` (Simulate a visit's timeline for the 6 combinations, and every guidance word on Expert and Fun, in EN and PT), taken at HEAD.
+2. **The guidance in the framework:**
+   - the words are cells;
+   - Shown is tags;
+   - the pace numbers are Visit length cells;
+   - the old columns and the "+ Family" buttons are gone with no alias;
+   - Returning visitor is a variant, not a profile;
+   - the timelines and words equal the base.
+3. **Show less** on an app-guidance tip, and its panel, the same choice as Settings' Tips.
+4. **A section's tags** (item 1 above), and the quiz step's label (item 4).
+5. **Azu over r2's words** (item 2), the mascot's introduction mark (item 3), and `node --check` in the build (item 5).
 6. **Docs:**
-   - EDITOR_INDEX v2.3.15;
-   - STATE_MAP (the tags, the migration);
+   - EDITOR_INDEX v2.3.16;
+   - STATE_MAP;
    - PROTOTYPE_STRUCTURE;
+   - LANG_MOTION_MAP (the tips' words);
    - README (the new test);
-   - the merge plan's "P3.5b6 done" under item 33;
+   - the merge plan's "P3.5b7 done" under item 33;
    - the plan tracker.
 
 LOOK (captures at the Editor's width on its dark skin, and the phone at 390×844; mosaics in the scratch folder):
 - **Before (HEAD on 8644) and after:**
-  - 3.3.7 on a block hidden for Fun;
-  - a step marked Not on Quick and a Deep-only step in 3.3.8;
-  - App › times.
+  - a tip in section 7 with its "+ Family" variant and its audience columns;
+  - a group's At most a tour;
+  - 3.3.7's sections.
 - **After only:**
-  - the tag widget on a block, a story row, a step and a place;
-  - the passive chip;
-  - the dimmed rows with the bar on Fun · Quick;
-  - the phone on Fun · Quick and Expert · Deep.
-- **Call 42 (b):** Expert's r2 step, Kept whole (its ⚠) and Cut with "…".
+  - a tip on Fun · Quick: its box, its Shown, its chip, a dimmed tip with its reason;
+  - Show less on the phone, and its panel;
+  - a section tagged Deep only, dimmed on Quick;
+  - the mascot's introduction with the AI mark;
+  - the quiz step's label on Fun;
+  - Expert's r2 step with Azu placed.
 - Name every pixel of the phone that differs, and its cause.
 
 TESTS. Feature tier only (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **New `tests/test11s.js`:**
-  - [same] for each of the 6 combinations, the phone's shown items equal `test11s_base.json`;
-  - [tags] blocks, story rows, steps and places carry one tag shape; a new block is for everyone; one reader answers for every kind;
-  - [edit] by real clicks, tagging a block Expert only hides it on the Fun phone at once and keeps it on Expert; tagging a step Deep only removes it from Classic's tour; one Undo puts each back;
-  - [signals] the chip shows on a restricted item only; with the bar on Fun · Quick, the hidden items are dimmed with their reason;
-  - [long] Kept whole says Expert's r2 in full, with its ⚠; Cut with "…" cuts it;
-  - [none] no `hidden[`, `.len ===`, `shortTour`, `deepDive` or Keep / Skip store left in `src/`;
+- **New `tests/test11t.js`:**
+  - [same] Simulate a visit's timeline for each of the 6 combinations, and every guidance word, equal `test11t_base.json`;
+  - [words] a tip's Says edited on Fun · PT by real keys changes only `pt|fun`; Expert keeps its words;
+  - [tags] a tip tagged Expert only does not play on Fun; a group's At most a tour edited on Quick changes only Quick;
+  - [less] Show less (a real tap) opens the panel, and a level picked there is the same value as Settings' Tips;
+  - [section] a section tagged Deep only is hidden on Quick and shown on Deep, with its chip and dimmed row;
+  - [azu] at r2's step, kept whole, Azu covers 0 px of words (light and dark);
+  - [none] no `auds`, `saysAud`, `tourLen`, `perQuick`, `perDeep` or "+ Family" left in `src/`;
   - MUTATE:
-    - a reader that ignores the audiences tag;
-    - Deep-only items shown on Classic;
-    - Kept whole that still cuts.
+    - a tip that ignores its tags;
+    - a pace number written to every visit length;
+    - Show less writing a value Settings does not read.
 - **Rerun alone:**
-  - test11r, test11p, test11k and test11l;
-  - test8l (the steps' half), test8n, test9u;
-  - every file of item 5.
-- **The self-tests:** `tests/runtest8.ps1 -tabs app`, the places tab, and the tabs whose rows you moved. Each must be bad=0.
-- **Nothing else.** List the test files you expect the next core run to turn red, with the check and why.
-- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait. The core run on the worktree uses the CPU too.
+  - test9p, 9q, 9t, 9ja, 9jb, 9se, 9i, 9da;
+  - test11s, 11r, 11p and 11l;
+  - test8l.
+- **The self-tests:** the app, guide and guidance tabs, and the tabs whose rows you moved. Each must be bad=0.
+- **Nothing else.** The Architect runs FULL after this round. List the test files you expect FULL to turn red, with the check and why.
+- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
   - A timing check that fails once is rerun alone before it is called red.
+  - The guidance tests are long (test9t about 270 s): run them alone, one at a time.
 
 OUT OF SCOPE:
 - Topics, their Editor and the phone's Interests (P4).
-- The guide's tips, Show less, the guidance presets and their per-profile columns (b7).
-- The mascot's introduction's review mark (b7, call 42 c).
+- The live answers' system prompt by audience, beyond moving its words if they are a declared word.
 - Adding a language or an audience.
 - The scope bar's height.
 - G38 and G39.
@@ -187,7 +163,7 @@ OUT OF SCOPE:
 
 Stop when:
 - items 1-6 are done;
-- test11s and its mutations pass;
+- test11t and its mutations pass;
 - the reruns are green;
 - the self-tests are bad=0;
 - the captures and the pixel diff are named;
@@ -196,11 +172,9 @@ Stop when:
 Final report:
 - STEP 1's plan (short), and the learning summaries;
 - the files changed, by item;
-- the tag shape and its one reader;
-- what each old store became (hidden, len, Keep / Skip, shortTour, deepDive, the Story length), and where each removed Editor row went;
-- for each stale test and core red: the cause, and whether you fixed the code or the check;
-- test9ja's cause, measured;
-- test counts, and the files you expect the next core run to turn red;
+- what each old guidance store became, and where each removed Editor row or button went;
+- the Azu measure at r2 (before and after, light and dark);
+- test counts, and the files you expect FULL to turn red;
 - the pixel-diff results and the mosaics' paths;
 - anything open;
 - the time the round took, and how much of it was tests;
