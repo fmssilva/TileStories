@@ -1,0 +1,139 @@
+<title>Expert and Fun</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b3b</p>
+<h1>Expert and Fun</h1>
+<p class="lede">The three audiences are now two: Expert (Especialista) and Fun (Diversão). Expert is the visitor's default. Fun is today's Family, unchanged. Expert keeps its own words and takes Explorer's everything else. The page now loads in about 5 s instead of 22-26 s. Below are the captures, then two decisions.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">5.5 s</div><div class="sl">the page's load (it was 22-26 s)</div></div>
+<div class="stat"><div class="sv">28/28</div><div class="sl">checks in the new test11p (6 red with MUTATE)</div></div>
+<div class="stat"><div class="sv">bad=0</div><div class="sl">the App tab's self-test</div></div>
+<div class="stat"><div class="sv">12</div><div class="sl">voice lines not recorded yet (point D1)</div></div>
+</div>
+<ul class="how">
+<li><strong>Fun = Family.</strong> Every word, in English and Portuguese, is checked field by field against Family's at the commit before. The wall and the card show 0 different pixels.</li>
+<li><strong>Expert = its own words + Explorer's rest.</strong> Expert's written texts (two story paragraphs and the guide's welcome) are now the default texts. It drops Expert's own choices: the calm mascot, the Expert guidance preset and the hidden quiz.</li>
+<li><strong>One Editor redraw while loading.</strong> Five late arrivals (the voice lists, the music, the browser's voices, the Claude connection) each redrew the whole Editor. Now they ask once, and the Editor draws once, after the load.</li>
+<li><strong>The core tests</strong> are running now on a separate copy. 37 test files were renamed to the new audiences.</li>
+</ul>
+</div>
+
+<h2>1 · The phone, before and after</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Fun next to Family, Expert next to Expert, and the default story</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Each row shows before (left), after (middle) and the changed pixels in red (right).
+<br>Top: Fun's wall and card are identical to Family's. The welcome differs only in which word the read-along has reached.
+<br>Middle: Expert's card is identical.
+<br>Bottom left: Expert now sees the Knowledge Check, because its hidden quiz did not carry over.
+<br>Bottom right: the default visitor's story now has Expert's words. The visitor used to be Explorer, so the words changed.</p>
+<div class="cmp"><figure><img src="scope_bar_5/phone.jpg" alt="Six before, after and difference rows: Fun's wall and card at Full (no difference); Fun's welcome (only the read-along word); Expert's card at Full (no difference); Expert's card at the quiz (the Knowledge Check now shown); the default story (Expert's paragraphs replace Explorer's)." width="1260" height="1378" loading="lazy"></figure></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Settings and onboarding: Expert · Fun / Especialista · Diversão</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Settings' "Who's exploring?" has two choices, and so does onboarding's question, with Expert selected. In English Settings, look at the bottom: the Voice row has lost the recorded voices. See D1.</p>
+<div class="cmp"><figure><img src="scope_bar_5/settings.jpg" alt="Before, after and difference: Settings in English and Portuguese with Who's exploring showing Expert and Fun, Especialista and Diversão; the English Voice row shows only This phone's voice; onboarding in English and Portuguese with two choices, Expert selected." width="1260" height="922" loading="lazy"></figure></div>
+</div>
+</div>
+
+<h2>2 · The Editor</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>The bar, 1.1 and the words grid</h3><span class="rec r-ok">built</span></div>
+<p class="prob">From the top: the bar's Audience tab; 1.1's audience table with two columns, Expert (default) and Fun; the visitor's default row; the words grid, "What each audience reads", with Expert's texts as the default and Fun's own words. Fun's "Check the default changed" on the third paragraph is correct. Fun still holds Explorer's old text there, and the default text above it is now Expert's.</p>
+<div class="wide"><img src="scope_bar_5/editor.jpg" alt="Editor on the dark skin, before, after and difference: the Audience tab with Family, Explorer, Expert then Expert, Fun; the Audience table; the default row; the words grid with Expert and Fun columns." width="1643" height="932" loading="lazy"></div>
+</div>
+</div>
+
+<h2>3 · Two decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>12 voice lines are missing, so Settings stops offering the recorded voices</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">Expert's texts are now the default ones. The recorded voices (Ryan · Duarte, Sonia · Raquel) never recorded those 12 lines: 6 EN and 6 PT, the tour's steps 4-5 and four saved-place recaps. The rule says a voice is offered only if it has every line. So Settings now offers only "This phone's voice", and the default visitor hears the device voice.</p>
+<ul class="opts">
+<li class="best"><b>Record them now (recommended):</b> 12 short lines with the same Azure voices, through the voicebench, which spends a little of the Azure credit. The recorded voices come back before b4.</li>
+<li><b>In b4:</b> the Lab keeps the device voice until then.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Expert's quiz offer</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">Expert had its own line before the quiz: "Want three tough questions at the end?". The visitor chooses to take the quiz. The quiz is now shown to Expert like to everyone, but this line and its opt-in stayed, since they are Expert's written words.</p>
+<ul class="opts">
+<li class="best"><b>Keep it (recommended):</b> Expert is offered the quiz in its own tone and may say no.</li>
+<li><b>Drop it:</b> Expert hears Explorer's plain promise, and the quiz simply comes at the end.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P3.5b3b (commit ce9123a). The model: calls 33, 37, 38 and 39 in the merge plan. Captures at 390 × 844 for the phone and on the Editor's dark skin. Not migrated, because the Lab has no path to load an older config: the older audiences' words and guidance lists. Only the cells re-key on load.</p>
+</div>
