@@ -12,6 +12,7 @@
 //   ...§4's table: every card row has its entry here, so a new part must join the test.
 // MUTATE=1: the Settings sheet's ground written as a literal (a part's link to its token broken): [reach-card] turns red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path');
 const SRC = path.join(__dirname, '..', 'src'), M = !!process.env.MUTATE;
 // a scene: what the phone shows for a part (run in the page)
@@ -90,8 +91,8 @@ const LOOKS = half === 'looks';
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(250) };
   await R('if(G.on)stopTour();closeOverlays();stateHide();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
-    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.look="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});' +
+    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
+    'Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"half",reset:true});ui.tab="card";ui.level=0;renderAll(false);""');
   await W(400);
   if (M) { await R('var st=document.createElement("style");st.textContent=".vset{background:#F8F6F2!important}";document.head.appendChild(st);""'); console.log('MUTATION: the Settings sheet\'s ground written #F8F6F2') }
@@ -106,8 +107,8 @@ const LOOKS = half === 'looks';
     return JSON.stringify(${JSON.stringify(pt.c)}.map(function(c){var e=ph.querySelector(c[0]);var a=c[3]&&typeof c[3].playful==="string"&&c[3].playful.indexOf("--")===0?res(c[1],c[3].playful):null;return[c[0],c[1],e?getComputedStyle(e).getPropertyValue(c[1]):"(missing)",res(c[1],c[2]),a]}))})()`);
   const readSel = list => J(`JSON.stringify(${JSON.stringify(list)}.map(function(c){var e=ph.querySelector(c[0]);return e?getComputedStyle(e).getPropertyValue(c[1]):"(missing)"}))`);
   // the profiles, each set by the profile bar's real clicks
-  const PROF = LOOKS ? [['look', 'premium', 'mode', 'light'], ['look', 'premium', 'mode', 'dark'], ['look', 'playful', 'mode', 'light'], ['look', 'playful', 'mode', 'dark']] :
-    [['look', 'premium', 'mode', 'light', 'text', 's'], ['text', 'l'], ['text', 'm', 'audience', 'family'], ['audience', 'expert'], ['audience', 'explorer', 'motion', 'reduced']];
+  const PROF = LOOKS ? [['style', 'premium', 'mode', 'light'], ['style', 'premium', 'mode', 'dark'], ['style', 'playful', 'mode', 'light'], ['style', 'playful', 'mode', 'dark']] :
+    [['style', 'premium', 'mode', 'light', 'text', 's'], ['text', 'l'], ['text', 'm', 'audience', 'family'], ['audience', 'expert'], ['audience', 'explorer', 'motion', 'reduced']];
   const bad = [], fixedSeen = {}, redBad = [];
   let look = 'premium', mode = 'light';
   // §4's cells: a part whose cell for an option is "--" has nothing that option changes, so that profile skips it
@@ -115,7 +116,7 @@ const LOOKS = half === 'looks';
   (CM4.slice(CM4.indexOf('## 4 · The reach test'), CM4.indexOf('## 5 ·')).match(/^\| [^*|].*$/gm) || []).forEach(r => { const c = r.split('|').slice(1, -1).map(x => x.trim()); CELLS[c[0]] = c });
   const COL = { text: 3, audience: 4, motion: 5 };
   for (const pr of PROF) {
-    for (let i = 0; i < pr.length; i += 2) { await tap(`#pbar [data-pf="${pr[i]}|${pr[i + 1]}"]`); if (pr[i] === 'look') look = pr[i + 1]; if (pr[i] === 'mode') mode = pr[i + 1] }
+    for (let i = 0; i < pr.length; i += 2) { await bar(p, pr[i], pr[i + 1]); if (pr[i] === 'style') look = pr[i + 1]; if (pr[i] === 'mode') mode = pr[i + 1] }
     const tag = pr.join(' ');
     for (const pt of PARTS) {
       if (pt.only === 'look' && pr[0] !== 'look') continue;
@@ -133,7 +134,7 @@ const LOOKS = half === 'looks';
     }
   }
   const fixedBad = Object.keys(fixedSeen).filter(k => new Set(fixedSeen[k]).size !== 1).map(k => k + ' ' + JSON.stringify(fixedSeen[k]));
-  await tap('#pbar [data-pf="motion|phone"]'); await tap('#pbar [data-pf="look|premium"]'); await tap('#pbar [data-pf="mode|light"]');
+  await bar(p, 'motion', 'phone'); await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light');
   ok(`[reach-card] every card part (${PARTS.length}), its ${PARTS.reduce((s, x) => s + x.c.length, 0)} values, in ${PROF.length} profiles set by the profile bar (${LOOKS ? 'Premium and Playful x light and dark' : 'Text S and L, Family, Expert, Reduced'}): each equals its token as resolved for that profile`, bad.length === 0, bad.slice(0, 8));
   if (LOOKS) ok('[reach-card] ...the fixed values (the grabber over the hero, the hero\'s words and shade, the discs over the hero, the viewer) are the same in light and dark', fixedBad.length === 0, { fixedBad: fixedBad.slice(0, 4) });
   else ok('[reach-card] ...under Reduced the parts\' loops stop (the Open Row\'s nudge, Who\'s exploring\'s entrance, the skeleton, the ring; the tip only fades)', redBad.length === 0, { redBad: redBad.slice(0, 4) });

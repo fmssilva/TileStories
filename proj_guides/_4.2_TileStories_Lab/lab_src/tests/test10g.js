@@ -32,8 +32,9 @@ let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.lo
 const T0 = Date.now();
 
 // ---------- the Lab's table: core/theme.js run as the page runs it (its D, P and on stand in) ----------
-const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, on() {}, emit() {}, window: {}, console };
-vm.createContext(cx); ['core/theme.js', 'core/profile.js', 'services/motion.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
+const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, ui: {}, on() {}, emit() {}, window: {}, console };
+vm.createContext(cx); ['core/util.js', 'core/scope.js', 'core/theme.js', 'core/profile.js', 'services/language.js', 'services/motion.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
+cx.scopeExpandAll();   /* as core/boot.js does: the declared fields in their cells */
 const D = cx.D;
 if (process.env.MUTATE) {
   const set = (list, name, f) => { const t = list.find(x => x.name === name); f(t, list) };
@@ -192,10 +193,12 @@ ok('[D2-D9] D9: the layers’ draw order is one Lab-only scale (sheet < guide < 
 const NEWS = { '--ts-button-height-s': '40px', '--ts-button-height-l': '56px', '--ts-row-height': '56px', '--ts-row-height-2': '72px' };
 ok('[D2-D9] the four sizes the registry found missing (W’s button S / L, the row’s one and two lines) are proposed and approved (call 22)', Object.keys(NEWS).every(n => sh(n) && sh(n).value === NEWS[n] && sh(n).proposed === true && !sh(n).awaiting));
 ok('[D2-D9] D10 stays dropped (no --ts-sheet-dim); one scrim at 0.7', !all.includes('--ts-sheet-dim') && cx.themeResolve('light', {})['--ts-scrim'] === '#000000@0.7');
-// the look's component picks (P3.2): Playful's own values of the options that vary by theme
-const pc = cx.themeOption('look', 'playful').components;
-ok('[resolve] Playful picks its own component options (the chip’s and the segmented’s Fill, the choice’s Fill, Solid icon buttons, sentence-case eyebrows); Premium picks none',
-  pc && pc.chip.selected === 'fill' && pc.segmented.selected === 'fill' && pc.choice.selected === 'fill' && pc.iconButton.surface === 'solid' && pc.type.eyebrow === 'sentence' && !cx.themeOption('look', 'premium').components, pc);
+// the component options' Playful values (P3.2; call 33 h, P3.5b1): each option that varies is a declared field, its def one value per
+// style (components/*.js), so Playful's own values are its Playful cells; the theme's look options keep none
+const defOf = (f, key) => { const m = new RegExp('key:"' + key + '"[^}]*?def:\\{premium:"(\\w+)",playful:"(\\w+)"\\},varies:"design"').exec(fs.readFileSync(path.join(LAB, 'src', 'components', f), 'utf8')); return m ? m[1] + '/' + m[2] : null };
+const pc = { chip: defOf('chips.js', 'selected'), segmented: defOf('controls.js', 'selected'), choice: defOf('talk.js', 'selected'), iconButton: defOf('buttons.js', 'surface'), type: defOf('type.js', 'eyebrow') };
+ok('[resolve] Playful\'s own component options are its cells (Premium / Playful: the chip\'s and the segmented\'s Fill, the choice\'s Fill, Solid icon buttons, sentence-case eyebrows); no look option keeps a copy',
+  pc.chip === 'tint/fill' && pc.segmented === 'thumb/fill' && pc.choice === 'ring/fill' && pc.iconButton === 'glass/solid' && pc.type === 'caps/sentence' && !cx.themeOption('look', 'playful').components && !cx.themeOption('look', 'premium').components, pc);
 
 // ---------- [contrast] in linear light ----------
 const BODY = ['--ts-ink', '--ts-ink-2'], OTHER = ['--ts-ink-3', '--ts-accent', '--ts-accent-text', '--ts-correct', '--ts-wrong'];
@@ -220,7 +223,7 @@ ok('[contrast] the helpers: black on white 21:1, a colour on itself 1:1, 50 % bl
   Math.abs(cx.themeContrast(BLACK, WHITE) - 21) < 0.01 && Math.abs(cx.themeContrast(WHITE, WHITE) - 1) < 1e-9 && mid[0] === 188, mid);
 
 // ---------- [resolve] ----------
-D.app.theme.accent = 'garden'; D.app.theme.roundness = 'sharp'; D.app.theme.look = 'premium';
+D.app.theme.accent = cx.scopeFull('D.app.theme.accent', 'garden'); D.app.theme.roundness = cx.scopeFull('D.app.theme.roundness', 'sharp'); D.app.theme.look = 'premium';
 let p = cx.themePicks();
 ok('[resolve] Premium: the wall\'s picks show (garden, sharp)', p.look === 'premium' && p.accent === 'garden' && p.roundness === 'sharp' && cx.themeResolve('light', p)['--ts-accent'] === '#174F33' && cx.themeResolve('light', p)['--ts-radius-m'] === '8px', p);
 D.app.theme.look = 'playful'; p = cx.themePicks();

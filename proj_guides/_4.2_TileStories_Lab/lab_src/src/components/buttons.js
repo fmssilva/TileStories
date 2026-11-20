@@ -30,7 +30,7 @@ componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"Button
 /* ----- Icon button: a disc in a 48 pt target; S 36 (the card's --ts-chrome-disc), M 44, L 52 (call 15 D1-D3) ----- */
 componentDef("iconButton",{name:"Icon button",family:"buttons",cls:"ts-ibtn",unity:"IconButtonView (new): the card's discs (close, settings, menu), the page bar's back, the blocks' Play",
   options:[{key:"shape",label:"Shape",values:["circle","rounded"],labels:["Circle","Rounded square"],def:"circle",help:"The disc of every icon button. Rounded square: the theme's medium radius."},
-    {key:"surface",label:"Surface",values:["glass","solid"],labels:["Glass","Solid"],def:"glass",varies:["theme"],
+    {key:"surface",label:"Surface",values:["glass","solid"],labels:["Glass","Solid"],def:{premium:"glass",playful:"solid"},varies:"design",
      help:"Glass: the app glass over the camera (blurred, or a dense tint with Glass Solid). Solid: the action button's opaque ground. A look may pick its own (Playful: Solid)."}],
   props:[["size","S 36 / M 44 / L 52, always in a 48 pt target"],["kind","glass (the disc) / plain (the glyph on its panel, no disc: a player's transport) / outline (a hairline ring) / main (F4: the one Play in view, the accent)"],["state","pressed / selected (✓) / disabled / more (+N)"],
     ["label","words under it"],["surface","over-media: on a picture (F3), chosen by the host"]],

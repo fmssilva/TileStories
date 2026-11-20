@@ -14,6 +14,7 @@
 // MUTATE=1: the dock's Ink glass paints a literal near-black, the glass solid option lays its old tint again: [reach] and
 //   [glass] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -30,7 +31,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: Ink glass paints #1C1A21 of its own; Glass Solid lays its old tint over the look\'s glass');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");G.te.open=false;closeOverlays();' +
-    'D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";D.app.theme.glass="blur";D.app.theme.accent="heritage";applyTokens();' +
+    'D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";D.app.theme.glass=scopeFull("D.app.theme.glass","blur");D.app.theme.accent=scopeFull("D.app.theme.accent","heritage");applyTokens();' +
     'D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.mascot=true;D.app.components.panel.light="aurora";D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;' +
     'pointOpen("painting");goScreen("card",{stop:"full",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderAll(false);""';
   await R(base); await W(500);
@@ -62,7 +63,7 @@ const url = labUrl('#probe');
   const PROFILES = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
   const seen = {}, stray = [], drawn = {};
   for (const [look, mode] of PROFILES) {
-    await tap(`#pbar [data-pf="look|${look}"]`); await tap(`#pbar [data-pf="mode|${mode}"]`); await W(300);
+    await bar(p, 'style', look); await bar(p, 'mode', mode); await W(300);
     const tok = await tokenColours(), prof = look + '/' + mode;
     for (const [name, open, sel] of PARTS) {
       await R(reset); if (typeof open === 'function') await open(); else await R(open); await W(600);
@@ -84,18 +85,19 @@ const url = labUrl('#probe');
   const glassOf = () => R('(function(){var d=ph.querySelector(".gdock");if(!d)return"null";var cs=getComputedStyle(d);return JSON.stringify({bg:cs.backgroundColor.replace(/\\s+/g,""),blur:cs.backdropFilter||cs.webkitBackdropFilter,tok:getComputedStyle(ph).getPropertyValue("--ts-app-glass").trim()})})()').then(JSON.parse);
   const want = v => R(`themeCss("${v}","colours").replace(/\\s+/g,"")`);
   const paperMini = 'D.guide.look="paper";if(G.on)stopTour();startTour({id:"g2"});ui.dockH="mini";renderGuide();""';
-  await tap('#pbar [data-pf="look|playful"]'); await tap('#pbar [data-pf="mode|light"]'); await R(paperMini); await W(500); const plL = await glassOf();
-  await tap('#pbar [data-pf="mode|dark"]'); await R(paperMini); await W(500); const plD = await glassOf();
+  await bar(p, 'style', 'playful'); await bar(p, 'mode', 'light'); await R(paperMini); await W(500); const plL = await glassOf();
+  await bar(p, 'mode', 'dark'); await R(paperMini); await W(500); const plD = await glassOf();
   ok('[glass] C10: Playful (it picks Glass Solid) shows its own glass on Paper glass\'s Mini (cream #FFF8EC at 96 % in light, navy #182050 at 97 % in dark), with no blur',
     plL.bg === await want('#FFF8EC@0.96') && plD.bg === await want('#182050@0.97') && /blur\(0px\)/.test(plL.blur) && /blur\(0px\)/.test(plD.blur), { plL, plD });
-  await tap('#pbar [data-pf="look|premium"]'); await tap('#pbar [data-pf="mode|light"]'); await R('ui.tab="app";ui.op={"ap:depth":true};renderEditor();""'); await R(paperMini); await W(500);
+  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await R('ui.tab="app";ui.op={"ap:depth":true};renderEditor();""'); await R(paperMini); await W(500);
   const blurL = await glassOf(); const s0 = await R('undoPast.length');
   await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidL = await glassOf(); const s1 = await R('undoPast.length');
-  await tap('#pbar [data-pf="mode|dark"]'); await R(paperMini); await W(500); const solidD = await glassOf();
-  ok('[glass] C10: under Premium, App › Depth and motion › Glass = Solid (a real click, one Undo step) sets the blur to 0 and keeps Premium\'s glass colour (the same as Blurred camera\'s, which blurs 28 px)',
-    (await R('D.app.theme.glass')) === 'solid' && s1 === s0 + 1 && /blur\(28px\)/.test(blurL.blur) && solidL.bg === blurL.bg && solidL.bg === await want('#FBFAF7@0.78') && /blur\(0px\)/.test(solidL.blur) &&
+  // each mode is its own cell (call 33): Dark gets its Solid by its own click, with the bar on Dark
+  await bar(p, 'mode', 'dark'); await R('ui.tab="app";ui.op={"ap:depth":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidD = await glassOf();
+  ok('[glass] C10: under Premium, App › Depth and motion › Glass = Solid (a real click in light and one in dark, one Undo step each) sets the blur to 0 and keeps Premium\'s glass colour (the same as Blurred camera\'s, which blurs 28 px)',
+    (await R('pv("D.app.theme.glass")')) === 'solid' && s1 === s0 + 1 && /blur\(28px\)/.test(blurL.blur) && solidL.bg === blurL.bg && solidL.bg === await want('#FBFAF7@0.78') && /blur\(0px\)/.test(solidL.blur) &&
     solidD.bg === await want('#1A1B1E@0.92') && /blur\(0px\)/.test(solidD.blur), { blurL, solidL, solidD, steps: [s0, s1] });
-  await R('undo();""'); await R(base);
+  await R('undo();undo();""'); await R(base);
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);

@@ -7,7 +7,7 @@ function cardTopAria(){return{lead:TXT("close"),trail:TXT("visitor_settings")}}
 function cardPinnedPair(){return compHtml("topBar",{lead:"close",trail:"settings",surface:"over-media",act:CARD_TOP_ACT,aria:cardTopAria()})}
 function topBand(){var b=document.getElementById("topband");if(!b){b=document.createElement("div");b.id="topband";ph.appendChild(b)}
   var show=ui.view==="card"&&ui.stop==="full"&&scr.scrollTop>230;b.style.display=show?"":"none";
-  b.innerHTML=compHtml("topBar",{lead:"close",trail:D.card.ctl.top.settings?"settings":"none",form:"compact",title:D.card.ctl.top.title?L(D.poi.hero.title):"",surface:D.card.cardCfg.topBand,act:CARD_TOP_ACT,aria:cardTopAria()});emit("topBand.after")}
+  b.innerHTML=compHtml("topBar",{lead:"close",trail:D.card.ctl.top.settings?"settings":"none",form:"compact",title:D.card.ctl.top.title?L(D.poi.hero.title):"",surface:pv("D.card.cardCfg.topBand"),act:CARD_TOP_ACT,aria:cardTopAria()});emit("topBand.after")}
 function stickyAction(){var s=ph.querySelector(".card-sticky");if(s)s.remove();var on=D.card.ctl.sticky==="shown"||(D.card.ctl.sticky==="auto"&&!(D.card.ctl.bar.on&&D.card.ctl.bar.pos==="bottom"));
   if(ui.view==="card"&&on&&(ui.stop==="half"||ui.stop==="full")){s=document.createElement("div");s.className="card-sticky";s.innerHTML=compHtml("button",{label:TXT("show_on_wall_button"),size:"l",width:"full",icon:"pin",act:"locate"});ph.appendChild(s)}}
 scr.addEventListener("scroll",function(){if(ui.view==="card"){topBand();requestAnimationFrame(cardFoot)}},{passive:true});

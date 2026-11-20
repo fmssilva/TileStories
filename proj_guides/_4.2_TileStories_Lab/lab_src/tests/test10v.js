@@ -14,6 +14,7 @@
 //   eyebrows; the Editor row says so), Premium the author's; Playful draws its 9-slice frames from assets/playful/ (each file served).
 // MUTATE=1: the option classes are dropped, the switch is 51 px wide, Playful's frames are not laid: [editor], [sizes] and [theme] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -28,12 +29,12 @@ const url = labUrl('#probe');
     console.log('MUTATION: the option classes dropped, the switch 51 px wide, Playful\'s frames not laid');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.rowDemo=true;' +
-    'P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.look="premium";P.profile.mode="light";' +
+    'P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.style="premium";P.profile.mode="light";' +
     'ui.kit.toast=true;ui.kit.dialog=true;ui.kit.sheet="";ui.kit.choice=1;ui.kit.result=false;goScreen("kit",{reset:true});ui.tab="app";ui.level=1;ui.op={"ap:comp":true};renderAll(false);""';
   await R(base); await W(500);
 
   // ---------- [registry] ----------
-  const reg = JSON.parse(await R('JSON.stringify(COMP_ORDER.map(function(id){var sp=COMPONENTS[id];return{id:id,unity:!!sp.unity,opts:(sp.options||[]).length,defs:(sp.options||[]).every(function(o){return D.app.components[id][o.key]===o.def&&o.values.indexOf(o.def)>=0}),props:(sp.props||[]).length,home:!!sp.home,sec:!!scr.querySelector(\'.ts-kit__comp[data-comp="\'+id+\'"]\')}}))'));
+  const reg = JSON.parse(await R('JSON.stringify(COMP_ORDER.map(function(id){var sp=COMPONENTS[id];return{id:id,unity:!!sp.unity,opts:(sp.options||[]).length,defs:(sp.options||[]).every(function(o){var d=o.def!==null&&typeof o.def==="object"?o.def[profileNow().style]:o.def;return pv("D.app.components."+id+"."+o.key)===d&&o.values.indexOf(d)>=0}),props:(sp.props||[]).length,home:!!sp.home,sec:!!scr.querySelector(\'.ts-kit__comp[data-comp="\'+id+\'"]\')}}))'));
   const IDS = ['button', 'iconButton', 'chip', 'chipRow', 'segmented', 'switch', 'slider', 'list', 'tile', 'panel', 'sheet', 'topBar', 'dialog', 'message', 'badge', 'progress', 'bubble', 'choice', 'type', 'states', 'media', 'navBar', 'locatePin', 'openRow', 'sectionOpener', 'blockFrame', 'pageFoot', 'nextUp'];
   // P3.3a's card parts have no app option: their variants are the card's declared properties, edited at their home (4.2 / 4.6)
   ok(`[registry] the ${IDS.length} components (P3.2's list and P3.3a's card parts), each with its Unity home, at least one option with its default (a card part: its home in Detail Card), its declared properties and its section on the kit page`,
@@ -43,7 +44,7 @@ const url = labUrl('#probe');
   // a part's drawing: every element's look and the pseudo parts (the words of its options line left out)
   const sig = id => R(`(function(){var s=scr.querySelector('.ts-kit__comp[data-comp="${id}"]');if(!s)return"none";var out=[];[].forEach.call(s.querySelectorAll("*"),function(e){if(e.closest(".ts-kit__name"))return;var c=getComputedStyle(e),a=getComputedStyle(e,"::after"),bf=getComputedStyle(e,"::before");
     out.push([e.tagName,c.backgroundColor,c.color,c.borderTopLeftRadius,c.fontWeight,c.textTransform,c.letterSpacing,c.boxShadow,c.display,c.opacity,c.borderImageSource,c.flexDirection,c.backdropFilter,c.top,c.borderTopWidth,c.borderTopColor,a.content,a.backgroundImage,bf.backgroundImage,e.childElementCount].join("|"))});return out.join("~")})()`);
-  const opts = JSON.parse(await R('JSON.stringify(COMP_ORDER.map(function(id){return{id:id,cls:COMPONENTS[id].cls,o:COMPONENTS[id].options.map(function(o){return{key:o.key,values:o.values,def:o.def}})}}))'));
+  const opts = JSON.parse(await R('JSON.stringify(COMP_ORDER.map(function(id){return{id:id,cls:COMPONENTS[id].cls,o:COMPONENTS[id].options.map(function(o){return{key:o.key,values:o.values,def:o.def!==null&&typeof o.def==="object"?o.def[profileNow().style]:o.def}})}}))'));
   const bad = []; let clicks = 0;
   for (const c of opts) {
     await p.click(`#ed [data-fo="ap:c:${c.id}"] > summary`); await W(150);
@@ -54,7 +55,7 @@ const url = labUrl('#probe');
       for (const v of o.values.filter(x => x !== o.def).concat([o.def])) {
         await R(`goScreen("kit");renderPhone(false);""`); const before = await sig(c.id), steps = await R('undoPast.length');
         await p.locator(`#ed [data-set="${path}"][data-v="${v}"]`).first().scrollIntoViewIfNeeded(); await p.click(`#ed [data-set="${path}"][data-v="${v}"]`); await W(260); clicks++;
-        const st = JSON.parse(await R(`JSON.stringify({v:D.app.components.${c.id}.${o.key},steps:undoPast.length,view:ui.view,cls:!!scr.querySelector('.ts-kit__comp[data-comp="${c.id}"] .${c.cls}--${o.key}-${v}'),ring:document.body.dataset.rowdemo||""})`));
+        const st = JSON.parse(await R(`JSON.stringify({v:pv("D.app.components.${c.id}.${o.key}"),steps:undoPast.length,view:ui.view,cls:!!scr.querySelector('.ts-kit__comp[data-comp="${c.id}"] .${c.cls}--${o.key}-${v}'),ring:document.body.dataset.rowdemo||""})`));
         const after = await sig(c.id);
         if (st.v !== v || st.steps !== steps + 1 || st.view !== 'kit' || !st.cls || after === before || st.ring.indexOf(`data-comp="${c.id}"`) < 0 && st.ring.indexOf('|found|') < 0)
           bad.push({ at: c.id + '.' + o.key + '=' + v, st, same: after === before });
@@ -114,17 +115,17 @@ const url = labUrl('#probe');
   // ---------- [theme] the look's picks and Playful's frames ----------
   await R('ui.kit.choice=1;ui.kit.result=false;ui.kit.dialog=false;ui.kit.sheet="";ui.op={"ap:comp":true,"ap:c:chip":true};renderAll(false);""');
   const picks = () => R(`JSON.stringify({chip:!!scr.querySelector(".ts-chip.ts-chip--selected-fill"),seg:!!scr.querySelector(".ts-seg.ts-seg--selected-fill"),choice:!!scr.querySelector(".ts-choice.ts-choice--selected-fill"),ibtn:!!scr.querySelector(".ts-ibtn.ts-ibtn--surface-solid"),eyebrow:!!scr.querySelector(".ts-type--eyebrow-sentence"),
-    note:/look picks Fill/.test((ed.querySelector('[data-fo="ap:c:chip"]')||{}).textContent||""),frame:getComputedStyle(scr.querySelector(".ts-chip:not(.ts-chip--suggestion):not(.ts-chip--on)")).borderImageSource,frameOn:getComputedStyle(scr.querySelector(".ts-chip--on")).borderImageSource})`).then(JSON.parse);
-  await p.click('#pbar [data-pf="look|premium"]'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); const prem = await picks();
-  await p.click('#pbar [data-pf="look|playful"]'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); const play = await picks();
-  await p.click('#pbar [data-pf="mode|dark"]'); await W(300); await R('goScreen("kit");renderPhone(false);""'); await W(200); const playD = await picks();
+    note:!!ed.querySelector('[data-fo="ap:c:chip"] [data-set="@D.app.components.chip.selected"][data-v="fill"][aria-pressed="true"]'),frame:getComputedStyle(scr.querySelector(".ts-chip:not(.ts-chip--suggestion):not(.ts-chip--on)")).borderImageSource,frameOn:getComputedStyle(scr.querySelector(".ts-chip--on")).borderImageSource})`).then(JSON.parse);
+  await bar(p, 'style', 'premium'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); const prem = await picks();
+  await bar(p, 'style', 'playful'); await W(300); await R('goScreen("kit");renderAll(false);""'); await W(300); const play = await picks();
+  await bar(p, 'mode', 'dark'); await W(300); await R('goScreen("kit");renderPhone(false);""'); await W(200); const playD = await picks();
   const files = (play.frame + play.frameOn + playD.frame).match(/assets\/playful\/[\w-]+\.svg/g) || [];
   const served = await R(`Promise.all(${JSON.stringify(files)}.map(function(f){return fetch(f).then(function(r){return r.status})}))`);
-  ok('[theme] the options that vary by theme take the look\'s pick (Playful: Fill chips, segments and answers, Solid icon buttons, sentence-case eyebrows; the Editor row says so); Premium shows the author\'s',
+  ok('[theme] the options that vary take the style\'s own cell (Playful: Fill chips, segments and answers, Solid icon buttons, sentence-case eyebrows; the Editor row shows Playful\'s Fill pressed with the bar on Playful); Premium shows its own',
     !prem.chip && !prem.seg && !prem.choice && !prem.ibtn && !prem.eyebrow && !prem.note && play.chip && play.seg && play.choice && play.ibtn && play.eyebrow && play.note, { prem, play });
   ok('[theme] Playful draws its 9-slice frames (assets/playful/: the chip and the selected chip, light and dark), each file served; Premium lays none',
     prem.frame === 'none' && /chip-up\.svg/.test(play.frame) && /chip-on-up\.svg/.test(play.frameOn) && /chip-up-d\.svg/.test(playD.frame) && files.length === 3 && served.every(s => s === 200), { prem: prem.frame, play: [play.frame, play.frameOn, playD.frame].map(x => x.slice(-40)), served });
-  await p.click('#pbar [data-pf="look|premium"]'); await p.click('#pbar [data-pf="mode|light"]'); await W(200);
+  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await W(200);
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);

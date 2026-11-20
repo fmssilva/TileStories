@@ -35,7 +35,7 @@ on("L.answer",function(o,f){if(o&&typeof o==="object"&&audienceNow()!=="explorer
 /* the guide's steps per time: a step may be left out on a short tour (Quick), or told only on a deep one (Deep) */
 (function(){var by=function(id){return byId(D.tour.guideSteps,id)};if(by("g5"))by("g5").len="notquick";if(by("g8"))by("g8").len="notquick";var j=D.tour.guideSteps.findIndex(function(s){return s.id==="g7"});
   if(j>=0&&!by("g7x"))D.tour.guideSteps.splice(j+1,0,{id:"g7x",view:"story",ref:"r:r9",act:"show",len:"deep",text:T("What was lost with it: the library of some seventy thousand books and the royal archive, burnt in the fire that followed the earthquake.","O que se perdeu com ele: a biblioteca de cerca de setenta mil livros e o arquivo real, queimados no incêndio que se seguiu ao terramoto.")})})();
-function stepFits(st){var t=timeDef(),ok=!audienceDef().hidden[st.ref]&&(st.len==="deep"?t.deepDive:st.len==="notquick"?!t.shortTour:true);return pipe("stepFits.ok",ok,st)}
+function stepFits(st){var t=lengthDef(),ok=!audienceDef().hidden[st.ref]&&(st.len==="deep"?t.deepDive:st.len==="notquick"?!t.shortTour:true);return pipe("stepFits.ok",ok,st)}
 on("startTour.before",function(){if(!ui.howSaved&&!ui.fullSteps){ui.fullSteps=D.tour.guideSteps;D.tour.guideSteps=ui.fullSteps.filter(stepFits)}ovMap()});
 on("stopTour.after",function(){if(ui.fullSteps){D.tour.guideSteps=ui.fullSteps;ui.fullSteps=null}});
 /* ----- the card for an audience: its ornaments, its hidden blocks (its look, roundness and density are theme picks: core/profile.js) ----- */

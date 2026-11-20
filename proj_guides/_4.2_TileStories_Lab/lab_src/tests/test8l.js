@@ -1,5 +1,6 @@
 // v8l checks (Playwright + the installed Edge): node test8l.js -> PASS/FAIL per check
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -35,7 +36,7 @@ const url = labUrl('#probe');
   await R('P.profile.audience="expert";renderAll(false)');
   ok('Expert: the quiz is hidden; its named roundness Sharp; no ornaments', await R('getComputedStyle(scr.querySelector(\'[data-ref="b:b_quiz"]\')).display==="none"&&themePicks().roundness==="sharp"&&ph.dataset.orn==="off"'));
   // 4. the guide: length per audience, Azu's liveliness per audience
-  await R('P.profile.audience="family";P.profile.time="";renderAll(false);startTour()');
+  await R('P.profile.audience="family";P.profile.length="";renderAll(false);startTour()');
   // round 19 (21.10): the tour opens with the mascot's own introduction (its intro step, 1 · The mascot › Who); the family's welcome is the
   // tour's first step after it (g0)
   const fs = await R('var g0=D.tour.guideSteps.filter(function(s){return s.id==="g0"})[0];[D.tour.guideSteps.map(function(s){return s.id}).join(","),guideLife(),g0?L(g0.text).slice(0,20):""]');
@@ -46,13 +47,13 @@ const url = labUrl('#probe');
   await R('stopTour()');
   ok('After the tour the script is whole again (for the Editor)', await R('D.tour.guideSteps.length') === 12);
   // 5. the visitor's Settings: Audience and Length
-  await R('P.profile.audience="explorer";P.profile.time="";ui.view="card";setOverlay("settings",true);renderAll(false)'); await p.waitForTimeout(300);
-  ok('Settings: Who\'s exploring and Time, with their words', await R('var v=ph.querySelector(".vset");!!v&&v.textContent.indexOf(TXT("settings_aud"))>=0&&v.textContent.indexOf(TXT("settings_time"))>=0&&!!v.querySelector(\'[data-prof="audience|family"]\')'));
+  await R('P.profile.audience="explorer";P.profile.length="";ui.view="card";setOverlay("settings",true);renderAll(false)'); await p.waitForTimeout(300);
+  ok('Settings: Who\'s exploring and Time, with their words', await R('var v=ph.querySelector(".vset");!!v&&v.textContent.indexOf(TXT("settings_aud"))>=0&&v.textContent.indexOf(TXT("settings_length"))>=0&&!!v.querySelector(\'[data-prof="audience|family"]\')'));
   await p.locator('#ph [data-prof="audience|family"]').first().click(); await p.waitForTimeout(300);
   ok('...a tap on Family changes the card', await R('P.profile.audience==="family"&&themePicks().roundness==="round"'));
-  await p.locator('#ph [data-prof="time|deep"]').first().click(); await p.waitForTimeout(300);
-  ok('...and Time can differ from the audience\'s own', await R('timeNow()') === 'deep');
-  await R('setOverlay("settings",false);P.profile.audience="explorer";P.profile.time="";renderAll(false)');
+  await p.locator('#ph [data-prof="length|deep"]').first().click(); await p.waitForTimeout(300);
+  ok('...and Time can differ from the audience\'s own', await R('lengthNow()') === 'deep');
+  await R('setOverlay("settings",false);P.profile.audience="explorer";P.profile.length="";renderAll(false)');
   // 6. the first card: one screen, three choices, Skip = Explorer
   await R('P.profile.asked=false;ui.view="card";ui.stop="half";renderPhone(false)'); await p.waitForTimeout(500);
   ok('The first card asks: one screen, three choices and Skip', await R('var o=ph.querySelector(".onb");!!o&&o.querySelectorAll("[data-onb]").length===4&&o.textContent.indexOf(TXT("aud_title"))>=0'));
@@ -69,7 +70,7 @@ const url = labUrl('#probe');
   }
   await R('P.profile.mode="phone";P.profile.asked=true;renderAll(false)');
   // 7. the profile bar: Audience
-  await p.locator('#pbar [data-pf="audience|family"]').click(); await p.waitForTimeout(300);
+  await bar(p, 'audience', 'family'); await p.waitForTimeout(300);
   ok('The profile bar: one tap previews as Family', await R('P.profile.audience') === 'family');
   await R('P.profile.audience="explorer";renderAll(false)');
   // 8. the Editor: 6 · Audiences; Specific Marker > 4 · Audiences with its coverage, an override's editor, Draft with AI and its flags

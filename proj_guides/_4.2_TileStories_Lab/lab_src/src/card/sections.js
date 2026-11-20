@@ -31,7 +31,7 @@ function sectionStart(sec){var st=startOf(sec);if(D.card.secCfg.look!=="open"||s
 /* a section's opener (components/card.js): its strip, its eyebrow and its tint, from the section and Sections' settings (4.2) */
 function sectionOpener(sec){var c=D.card.secCfg,st=startOf(sec),open=c.look==="open";
   return compHtml("sectionOpener",{name:L(sec.name),colour:c.colour==="section"?sec.colour:c.colour,strip:sectionStart(sec),tint:open&&st!=="plain"?c.intensity:0,depth:c.tint,
-    reveal:c.motion==="reveal"&&motionOf("entrance")==="play"})}
+    reveal:pv("D.card.secCfg.motion")==="reveal"&&motionOf("entrance")==="play"})}
 function cardRuns(){var vis=function(id){return shownOnCard(secById(id))};
   if(D.card.secCfg.order!=="sections"){var runs=[],list=D.poi.card.slice();if(D.card.secCfg.order==="placed_sources")list=list.filter(function(b){return b.kind!=="Sources"}).concat(list.filter(function(b){return b.kind==="Sources"}));
     list.forEach(function(b){var g=grpOf(b);if(!vis(g))return;if(runs.length&&runs[runs.length-1].sec.id===g)runs[runs.length-1].blocks.push(b);else runs.push({sec:secById(g),blocks:[b]})});return pipe("cardRuns.runs",runs)}
@@ -42,7 +42,7 @@ function cardScreen(){emitLatestFirst("cardScreen.before");var t=testTileShown()
     var col=colVar(sec.colour),cards=D.card.secCfg.look==="cards";
     h+='<div class="gsec item'+(cards?" "+compCls("blockFrame",["section",D.card.secCfg.glass?"glass":"","c-"+cardFam(sec.colour)]):"")+'" data-ref="sec:'+sec.id+'" style="--fam:'+col+';--famtint:color-mix(in srgb,'+col+' 8%,transparent)">'+sectionOpener(sec);
     if(si===0&&t)h+=testTile();
-    bl.forEach(function(b,i){if(i>0&&D.card.secCfg.divider!=="none"){var dv=effectById(D.card.secCfg.divider);if(dv)h+=lineSvg(dv)}h+=blockPreview(b,i)});h+='</div>'});
+    var divider=pv("D.card.secCfg.divider");bl.forEach(function(b,i){if(i>0&&divider!=="none"){var dv=effectById(divider);if(dv)h+=lineSvg(dv)}h+=blockPreview(b,i)});h+='</div>'});
   return pipe("cardScreen.html",h+'<div style="height:60px"></div>');}
 /* the Navigation Bar's items: the nav bar component (components/card.js), one per section shown on the bar, the chosen one the active
    section; with more sections than Items before More, the last is More (it opens Contents). Its look: the bar's classes, navBarDraw */
@@ -67,7 +67,7 @@ ed.addEventListener("click",function(e){var t=e.target;
   var sc=t.closest("[data-seccol]");if(sc){var q3=sc.dataset.seccol.split("|");secById(q3[0]).colour=q3[1];renderAll(true);show("card","sec:"+q3[0]);return}
   var sm=t.closest("[data-secmove]");if(sm){var i=+sm.dataset.secmove,j=i+(+sm.dataset.dir);if(j<0||j>=D.card.sections.length)return;swap(D.card.sections,i,j);renderAll(true);show("card");return}
   var sd=t.closest("[data-secdel]");if(sd&&!sd.disabled){D.card.sections.splice(+sd.dataset.secdel,1);renderAll(true);return}
-  var sa=t.closest("[data-secadd]");if(sa){var ns={id:nid("sec"),name:T("New section","Nova secção"),icon:"star",colour:"accent2",shown:true,start:"inherit",kinds:[]};D.card.sections.push(ns);ui.op["sec:"+ns.id]=true;renderAll(true);return}
+  var sa=t.closest("[data-secadd]");if(sa){var ns={id:nid("sec"),name:T("New section","Nova secção"),icon:"star",colour:"accent2",shown:true,start:"inherit",kinds:[]};D.card.sections.push(ns);scopeExpandAll();ui.op["sec:"+ns.id]=true;renderAll(true);return}
   var bd=t.closest("[data-blockdef]");if(bd){ui.sel.blockDef=bd.dataset.blockdef;ui.op["bd:"+ui.sel.blockDef]=true;renderEditor();var b=D.poi.card.filter(function(x){return x.kind===ui.sel.blockDef})[0];show("card",b?"b:"+b.id:null);return}
   var ps=t.closest("[data-poisec]");if(ps){var id=ps.dataset.poisec;D.poi.poiSec[id]=D.poi.poiSec[id]==="hide"?"show":"hide";renderAll(true);show("card");return}},true);
 ui.activeSec="about";ui.openSecs={about:true};

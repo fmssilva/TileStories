@@ -407,7 +407,7 @@ function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";
   gdVisitStart(later,later?"a later launch":"Start the app: a first run");
   var first=!P.gdVisitor.pages;if(!later)G.gd.camPerm="ask";
   /* a first run: the audience not yet asked (Who's exploring asks again where it is asked) */
-  if(first){P.profile.asked=false;P.profile.audience="explorer";P.profile.time=""}
+  if(first){P.profile.asked=false;P.profile.audience="explorer";P.profile.length=""}
   goScreen("card",{stop:"closed"});renderPhone(false);
   if(!first){gdLog("event","a later launch: no pages (seen at visit "+P.gdVisitor.pages.visit+"); the Opening message says Welcome back");return true}
   gdPagesStart(gdPagesRun());return true}
@@ -505,7 +505,7 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!ph.
 /* a step's seconds of narration (guide/dock.js's stepSecs: its recorded words' times, else its words at the visitor's speed) */
 function gdTourIn(steps){var l=langNow().lang,g=gdGroupById("ontour")||{},w=gdWordOf(l),fd=D.tour.tourFind;
   return{steps:steps.map(function(st){return{id:st.id,act:st.act,secs:stepSecs(st),title:stepTitle(st)||(gdQuizStep(st)?TXT("knowledge_check_heading"):""),q:gdQOk(D.tour.tourQ[st.id],l),guess:gdGuessOk(D.tour.tourGuess[st.id],l),quizBlock:gdQuizStep(st)}}),
-    len:timeNow(),aud:audienceNow(),lang:l,every:+g.every||75,perTour:+g.perTour||3,perQuick:+g.perQuick||2,perDeep:+g.perDeep||5,auds:g.auds||null,
+    len:lengthNow(),aud:audienceNow(),lang:l,every:+g.every||75,perTour:+g.perTour||3,perQuick:+g.perQuick||2,perDeep:+g.perDeep||5,auds:g.auds||null,
     /* round 13: the point's word in this language (Don't say it!) and its find (Find it on the wall) */
     word:w?{w:w.w,span:(w.span||[]).slice(),rev:!!w.rev,n:gdWordCount(w,l)}:null,find:fd&&fd.point?{after:fd.after,point:fd.point,onWall:gdFindOnWall(fd)}:null}}
 /* round 13: a step of the card's own quiz (a Knowledge Check block: "Test yourself"), which Azu's promised quiz replaces */

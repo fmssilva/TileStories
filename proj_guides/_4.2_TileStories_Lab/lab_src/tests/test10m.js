@@ -18,6 +18,7 @@
 //   the published page tries the live voice, the audience writes its preset into D: [every], [forget], [keep], [published] and [audience]
 //   turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
@@ -112,7 +113,7 @@ const url = labUrl('#probe');
   // ---------- [audience] ----------
   await R(base); await R('ui.tab="app";renderAll(false);""'); await W(300);
   const dOf = 'JSON.stringify(D)', db = await R(dOf), ex = await R('JSON.stringify(gdInForce())');
-  await tap('#pbar [data-pf="audience|family"]'); await R('renderPhone(false)'); await W(300);
+  await bar(p, 'audience', 'family'); await R('renderPhone(false)'); await W(300);
   const da = await R(dOf), fam = await R('[audienceNow(),JSON.stringify(gdInForce())===JSON.stringify(GD_PRESETS.family),gdCtxBase().breathing,D.guidance.breathing]');
   ok('[audience] the profile bar\'s Audience › Family (a real click): D unchanged, D.guidance included; Family\'s Guidance preset is in force (read, not written)', da === db && fam[0] === 'family' && fam[1] && fam[2] !== fam[3], fam);
   await openGuideSettings(); await R('var v=ph.querySelector(".vset");if(v)v.scrollTop=0'); await tap('#ph [data-prof="audience|explorer"]'); await W(200); await tap('#ph [data-prof="audience|family"]'); await W(200);

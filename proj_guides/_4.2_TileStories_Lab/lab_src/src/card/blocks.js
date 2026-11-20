@@ -208,7 +208,7 @@ on("modelSig.before",function(cx){var keep=ui.view,pk=ui.pageKind,look=D.card.se
   if(sigWant(/blockDefs|D\.card\.ctl\.(player|pageChips)|^o\.|^style\.|D\.poi\.card\.\d+\./)){viewAs("kpage");PAGE_KINDS.forEach(function(k){if(k!=="Story"&&k!=="Gallery"){ui.pageKind=k;x+=kpageScreen()}})}
   if(sigWant(/D\.card\.ctl\.viewer/)){viewAs("viewer");x+=viewerScreen()}
   if(sigWant(/D\.card\.secCfg\.(glass|rim)|frame/)){D.card.secCfg.look="cards";viewAs("card");x+="#cards#"+demoCardScreen();D.card.secCfg.look=look}
-  if(sigWant(/D\.card\.secCfg\.divSec/)){var st=D.card.secCfg.start;viewAs("card");D.card.secCfg.start="fade";x+="#fade#"+cardScreen();D.card.secCfg.start=st}
+  if(sigWant(/D\.card\.secCfg\.divSec/)){var st=pv("D.card.secCfg.start");viewAs("card");scopeSet("D.card.secCfg.start","fade",{fill:false});x+="#fade#"+cardScreen();scopeSet("D.card.secCfg.start",st,{fill:false})}
   if(sigWant(/D\.card\.ctl\.term/)){x+="#gloss#"+gloss("[[Torreão]] [[Torreão]]");ui._gseen={}}viewAs(keep);ui.pageKind=pk;cx.pages=x});on("modelSig.sig",function(s,cx){return s+cx.pages});
 var FOCUS8={s5viewer:["viewer",".viewer .vtop"],s5player:["kpage",".vplayer"],s5chip:["card",".hero"]};Object.keys(FOCUS8).forEach(function(k){FOCUS[k]=FOCUS8[k]});
 ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||d.dataset.fo!=="s5player"||!d.open)return;ui.pageKind="Video"},true);

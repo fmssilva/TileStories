@@ -20,6 +20,7 @@
 //   block's corner off the tokens, the ✗ taken away, the Status scale narrowed: [tokens], [media], [edge], [floor], [knobs], [status],
 //   [dense] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!process.env.MUTATE;
 (async () => {
@@ -31,7 +32,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.click(sel); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
-    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.look="auto";P.profile.mode="phone";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});' +
+    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
     'D.app.components.media.dim="standard";D.app.components.media.shape="rounded";D.app.components.media.bleed="off";D.card.blockDefs.Sources.o.look="confidence";D.card.blockDefs.Status.o.look="scale";' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);""';
   await R(reset); await W(500);
@@ -41,7 +42,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     console.log('MUTATION: --ts-on-scrim-3 #BDB6AB in dark; the Story picture 14 px; the quiz answers on the hairline; a 12 px block text; the audio card 14 px; no ✗; a narrow Status cell');
   }
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
-  const prof = async (look, mode, text) => { await tap(`#pbar [data-pf="look|${look}"]`); await tap(`#pbar [data-pf="mode|${mode}"]`); if (text) await tap(`#pbar [data-pf="text|${text}"]`) };
+  const prof = async (look, mode, text) => { await bar(p, 'style', look); await bar(p, 'mode', mode); if (text) await bar(p, 'text', text) };
   const demo = async () => { await R('closeOverlays();goScreen("democard",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(400) };
   const cv = names => J(`(function(){var c=getComputedStyle(ph),o={};${JSON.stringify(names)}.forEach(function(n){o[n]=c.getPropertyValue(n).trim()});return JSON.stringify(o)})()`);
   const rgb = h => { const n = parseInt(h.slice(1, 7), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255] };
@@ -133,7 +134,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     await R(go + ';renderAll(false);""'); await W(300); (await sizes()).forEach(([s, c]) => { if (s < 13 - 0.01) under.push(go.slice(0, 22) + ' ' + c + ' ' + s) });
   }
   await prof('playful', 'light', 's'); await demo(); (await sizes()).forEach(([s, c]) => { if (s < 13 - 0.01) under.push('playful ' + c + ' ' + s) });
-  await tap('#pbar [data-pf="text|m"]');
+  await bar(p, 'text', 'm');
   const FILES = ['card/blocks.css', 'card/card-base.css', 'card/elements.css', 'card/hero.css', 'components/media.css'], lit = [];
   FILES.forEach(f => { let s = fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
     if (f === 'card/card-base.css' || f === 'card/hero.css') s = s.split('\n').filter(x => !/^\.(ph|ptool|stagebg|fit|filters|chip|bgrid|bcard|sub2|fields|assets|testtile|ts-app\.ts-mode-dark \.testtile)\b|^header|^\.view|^#hint/.test(x.trim())).join('\n');
@@ -190,7 +191,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     await R('var h=scr.querySelector(".hold");if(h)h.classList.add("cover");""');
     (await dense()).forEach(x => denseBad.push(`${l}/${m} ${x}`)); (await viewerDense()).forEach(x => denseBad.push(`${l}/${m} viewer ${x}`));
   }
-  await tap('#pbar [data-pf="text|m"]');
+  await bar(p, 'text', 'm');
   ok('[dense] at Text L (real clicks), in the four looks: the Status scale\'s five cells, the viewer\'s counter (Progress dots in 48 pt targets and "2 of 4"), the Hold ring\'s word and the tags on pictures neither clip nor overflow', denseBad.length === 0, denseBad.slice(0, 6));
 
   // ---------- [rows] ----------

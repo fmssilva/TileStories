@@ -20,6 +20,7 @@
 // put back, #6FA8FF put back on the phone's ring, the guide's padding rule put back on the beat card, the guide's dark-panels row put back,
 // a tween: tag taken out: [long], [motion], [focus], [floating], [darkpanels] and [shadows] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe'), LABD = path.join(__dirname, '..'), SRC = path.join(LABD, 'src'), M = !!process.env.MUTATE;
 // the ratchet's patterns (tools/theme_ratchet.py: REGIONS, COMMENT, DURATION, CURVE, COLOUR, SIZE), as it reads a file
@@ -77,8 +78,8 @@ function literals(text) {
     'LAB.previewBar=false;LAB.rowDemo=false;LAB.phone.reduce=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";P.profile.motion="phone";' +
     'D.app.motion.reduced="fade";D.guide.voice.set="device";D.guide.panel="dock";D.guide.mascot=true;D.guide.look="ink";D.guide.tourWords="prompter";' +
     'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});emit("profileChanged","motion");renderAll(false);""';
-  const pf = async (k, v) => { await tap(`#pbar [data-pf="${k}|${v}"]`) };
-  await R(reset); await pf('look', 'premium'); await pf('mode', 'light'); await pf('text', 'm');
+  const pf = async (k, v) => { await bar(p, k, v) };
+  await R(reset); await pf('style', 'premium'); await pf('mode', 'light'); await pf('text', 'm');
   if (M) {
     await R('var __m=document.createElement("style");__m.id="__mut";__m.textContent="#ph .gdbub.gd-in{animation-duration:.25s!important}:where(.ts-app) button:focus-visible{outline-color:#6FA8FF!important}#ph .gdbeat.ts-bubble{padding:18px 18px 16px;gap:12px}";document.head.appendChild(__m);' +
       'D.theme.shared.durations.filter(function(t){return t.name==="--ts-duration-long"})[0].value="1.3s";applyTokens();' +

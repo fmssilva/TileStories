@@ -12,6 +12,7 @@
 //   metadata and the kit page's LAB frame named).
 // MUTATE=1: the chip paints a literal ground, the button a literal radius, the kit forgets the tile: [reach], [list] and [static] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'components');
 (async () => {
@@ -52,7 +53,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const PROFILES = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
   const strays = [], seen = {};
   for (const [look, mode] of PROFILES) {
-    await p.click(`#pbar [data-pf="look|${look}"]`); await p.click(`#pbar [data-pf="mode|${mode}"]`); await W(250); await R('goScreen("kit");renderPhone(false);""'); await W(300);
+    await bar(p, 'style', look); await bar(p, 'mode', mode); await W(250); await R('goScreen("kit");renderPhone(false);""'); await W(300);
     const tok = await tokens(), prof = look + '/' + mode;
     for (const id of ids) {
       const got = await read(id); if (!got) { strays.push(prof + ' ' + id + ': not drawn'); continue }
@@ -69,9 +70,9 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   ok('[follows] each component\'s colours change with the mode (Premium, Playful) and with the look (light, dark): the profile reaches it through the tokens', still.length === 0, still.slice(0, 8));
 
   // ---------- [text] ----------
-  await p.click('#pbar [data-pf="look|premium"]'); await p.click('#pbar [data-pf="mode|light"]'); await W(200);
+  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await W(200);
   const fonts = () => R('goScreen("kit");renderPhone(false);JSON.stringify([].map.call(scr.querySelectorAll(".ts-kit__comp[data-comp] *"),function(e){return e.closest(".ts-kit__name,.ts-kit__label,.ts-kit__state small")||!e.childNodes.length||![].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})?null:parseFloat(getComputedStyle(e).fontSize)}).filter(function(x){return x}))').then(JSON.parse);
-  const fM = await fonts(); await p.click('#pbar [data-pf="text|l"]'); await W(300); const fL = await fonts(); await p.click('#pbar [data-pf="text|m"]'); await W(200);
+  const fM = await fonts(); await bar(p, 'text', 'l'); await W(300); const fL = await fonts(); await bar(p, 'text', 'm'); await W(200);
   const offT = fM.map((v, i) => [v, fL[i]]).filter(([m, l]) => Math.abs(l - Math.round(m * 1.2 * 10) / 10) > 0.11);
   ok(`[text] Text L multiplies every one of the components' ${fM.length} text sizes by 1.2 (the precomputed step), none under 13 px at M`, fM.length > 150 && fM.length === fL.length && offT.length === 0 && Math.min.apply(null, fM) >= 13, { n: fM.length, off: offT.slice(0, 6), min: Math.min.apply(null, fM) });
 

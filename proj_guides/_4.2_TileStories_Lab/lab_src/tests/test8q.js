@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(500);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guide.azuStyle="light";ui.view="card";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guide.azuStyle=scopeFull("D.guide.azuStyle","light");ui.view="card";ui.stop="full";renderAll(false)');
   // 1. the tile of light draws in the guide's Azu
   await R('startTour()'); await p.waitForTimeout(900);
   const g1 = await R('var m=ph.querySelector(".mascot");[!!m.querySelector("canvas.azgl"),getComputedStyle(m.querySelector("svg")).display,AzuGL.pixel()]');
@@ -41,12 +41,12 @@ const url = labUrl('#probe');
   await R('setOverlay("ask",false);camLayer()');
   ok('Closing the panel sends Azu home (the walker goes)', await R('!ph.querySelector(".azwalker")'));
   // 6. Tile (2.5D): the drawing, no canvas
-  await R('D.guide.azuStyle="tile";ui.stop="full";renderPhone(false);startTour()'); await p.waitForTimeout(500);
+  await R('D.guide.azuStyle=scopeFull("D.guide.azuStyle","tile");ui.stop="full";renderPhone(false);startTour()'); await p.waitForTimeout(500);
   ok('Style Tile: the 2.5D drawing, no canvas', await R('var m=ph.querySelector(".mascot");!m.querySelector("canvas")&&getComputedStyle(m.querySelector("svg")).display!=="none"'));
-  await R('stopTour();D.guide.azuStyle="light"');
+  await R('stopTour();D.guide.azuStyle=scopeFull("D.guide.azuStyle","light")');
   // 7. Reduce Motion: the walk is a cut, the shader still
   await R('P.profile.motion="reduced";ui.stop="closed";renderPhone(false);setOverlay("ask",true);camLayer();azWalk("painting")'); await p.waitForTimeout(150);
-  const rm = await R('var w=ph.querySelector(".azwalker");[w?w.className:null,ui.stop,overlayOn("ask"),D.guide.azuStyle,G.on]'); ok('Reduce Motion: the walk is a cut (it is already there)', rm[0] && rm[0].indexOf('arrived') >= 0, rm);
+  const rm = await R('var w=ph.querySelector(".azwalker");[w?w.className:null,ui.stop,overlayOn("ask"),pv("D.guide.azuStyle"),G.on]'); ok('Reduce Motion: the walk is a cut (it is already there)', rm[0] && rm[0].indexOf('arrived') >= 0, rm);
   await R('P.profile.motion="phone";setOverlay("ask",false);camLayer()');
   // 8. the Editor
   ok('Editor: Mascot has Style, Walks to the wall and three Try', await R('ui.tab="guide";renderEditor();var f=ed.querySelector(\'[data-fo="s7mascot"]\');!!f&&/Tile of light/.test(f.textContent)&&/Walks to the wall/.test(f.textContent)&&f.querySelectorAll("[data-azqtry]").length===3'));

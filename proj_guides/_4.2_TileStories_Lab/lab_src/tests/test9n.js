@@ -71,7 +71,7 @@ const url = labUrl('#probe');
   await W(450); const acc = await inView(); S_.push(['...the ringed Open Row is in view on the sheet', acc, acc]);
   t('Card › Sheet › Tap outside closes ▸: a tap on the camera closes the card, the wall ringed', await label('card', 'D.card.cardCfg.tapOutside'), /^card\/closed$/, /#wall/);
   // 2 · Sections
-  t('Sections › Section start › Style = Wave (change, a select): the Stories section\'s start ringed', await change('card', 'D.card.secCfg.start', 'wave'), /^card\/full$/, /sec:stories"\] \.ts-opener__strip/); await R('D.card.secCfg.start="tiles"');
+  t('Sections › Section start › Style = Wave (change, a select): the Stories section\'s start ringed', await change('card', 'D.card.secCfg.start', 'wave'), /^card\/full$/, /sec:stories"\] \.ts-opener__strip/); await R('D.card.secCfg.start=scopeFull("D.card.secCfg.start","tiles")');
   t('Sections › Stories › Shown ▸ (a section row): that section ringed', await label('card', 'D.card.sections.1.shown'), /^card\/full$/, /sec:stories/);
   // 3 · Blocks & Components
   t('Blocks › Quick Facts › Look = Chips (change, a block\'s option): that block in view, ringed', await change('card', 'D.card.blockDefs.Quick Facts.o.look', 'chips'), /^card\/full$/, /b_facts/);
@@ -88,7 +88,7 @@ const url = labUrl('#probe');
   S_.push(['...the motion plays once (the change and its demo ask one play)', plays === 1, plays]); await R('motionById("rise").ease="out"');
   t('Motion › Rise › Comes in ▸: Rise ringed and played', await label('card', 'motion.from', '[data-fo="mo:rise"]', 'ui.sel.motion="rise";ui.op["mo:rise"]=true;ui.op["mt:entrance"]=true'), /^demo\//, /m:rise/);
   t('Feedback › Haptics ▸: a tap buzzes, the ring where the phone vibrates', await label('app', 'D.card.fb.haptics'), /^card\/full$/, /hapring/);
-  t('App › Depth and motion › Motion level = Reduced (change): the section start ringed', await change('app', 'D.app.theme.motion', 'reduced'), /^card\/full$/, /sec:stories/); await R('D.app.theme.motion="follow";P.profile.motion="phone"');
+  t('App › Depth and motion › Motion level = Reduced (change): the section start ringed', await change('app', 'D.app.theme.motion', 'reduced'), /^card\/full$/, /sec:stories/); await R('D.app.theme.motion=scopeFull("D.app.theme.motion","follow");P.profile.motion="phone"');
   // 5 · Card Controls
   t('Card Controls › Navigation Bar › Indicator = Pill (change): the bar ringed', await change('card', 'D.card.ctl.bar.indicator', 'pill'), /^card\/full$/, /#navbar/); await R('D.card.ctl.bar.indicator="raised"');
   t('Card Controls › Contents sheet › Rows ▸: the sheet open, ringed', await label('card', 'D.card.ctl.contents.rows'), /^card\/full$/, /card-contents/);

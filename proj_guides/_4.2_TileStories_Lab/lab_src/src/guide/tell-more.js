@@ -17,7 +17,7 @@ COMP.s7more=["Guide","Tell me more"];FOCUS.s7more=["card",".hero","full"];
 G.tm={pace:"short",more:0,skip:0,want:-1,playing:false,done:{},keys:{},said:{},tok:0,heard:[],log:[]};
 function tmLog(t){G.tm.log.push(t);if(G.tm.log.length>40)G.tm.log.shift()}
 /* a tour lover: the guide's length is Deep (Audiences › Looks per audience, or the visitor's own Settings) */
-function tmLover(){return timeDef().deepDive}
+function tmLover(){return lengthDef().deepDive}
 function tmStartPace(){var s=D.guide.tmStart;return s==="all"||s==="lover"&&tmLover()?"deep":"short"}
 /* a step's deep part in the visitor's language: a written step's own more words, else the tour from the card's; the units already heard in
    an earlier deep part of this tour left out (no fact twice, no sentence twice); null when there is none */

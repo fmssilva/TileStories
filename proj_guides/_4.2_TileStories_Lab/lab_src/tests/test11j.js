@@ -17,6 +17,7 @@
 // length), a literal added to the copy the zero count runs on (and the ratchet of the round's start, which honours a json's allowance), the theme
 // ratchet taken out of the copy's build.py CHECKS: [halo], [reactions], [zero] and [publish] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path'), os = require('os'), { execFileSync, spawnSync } = require('child_process');
 const url = labUrl('#probe'), LABD = path.join(__dirname, '..'), SRC = path.join(LABD, 'src'), M = !!process.env.MUTATE, PY = process.env.PYTHON || 'python';
 const START = 'c6fadbc', REPO_LAB = 'proj_guides/_4.2_TileStories_Lab/lab_src/';
@@ -93,10 +94,10 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(250) };
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
     'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});renderAll(false);""';
-  const pf = async (k, v) => { await tap(`#pbar [data-pf="${k}|${v}"]`) };
+  const pf = async (k, v) => { await bar(p, k, v) };
 
   // [halo]
-  const def = await J('JSON.stringify({focus:D.app.theme.focus})');
+  const def = await J('JSON.stringify({focus:pv("D.app.theme.focus")})');
   // a real Tab from above the See it as chips onto the first one; the chip's box, the outline, the halo element
   const focusChip = async () => {
     await R('ui.stop="full";renderAll(true);var c=scr.querySelector(".ts-chip");if(c)c.scrollIntoView({block:"center"});""'); await W(300);
@@ -126,7 +127,9 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   if (M) await R('D.theme.knobs.filter(function(o){return o.knob==="focus"&&o.option==="halo"})[0].shared.tints.push({name:"--ts-tint-focus",value:"--ts-tint-cue"});applyTokens();themeSwap();""');
   const haloBad = [], seen = {};
   for (const [look, mode] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) {
-    await R(reset); await pf('look', look); await pf('mode', mode);
+    await R(reset); await pf('style', look); await pf('mode', mode);
+    /* each style and mode is its own cell (call 33): Halo is picked with the bar on each of the four, by a real click */
+    await R('ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderEditor();""'); await W(250); await tap('#ed [data-set="@D.app.theme.focus"][data-v="halo"]');
     const f = await focusChip(); const key = look + ' ' + mode;
     if (!f || !f.fv) { haloBad.push(key + ': no focus-visible chip'); continue }
     const g = (parseFloat(f.off) + parseFloat(f.w)) * f.k, o = parseFloat(f.off) * f.k, w = parseFloat(f.w) * f.k, cx = (f.q.l + f.q.r) / 2;
@@ -152,7 +155,7 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   ok('[halo] Focus ring = Halo (real click), a real Tab onto a phone chip, the four looks: the ring is the full accent (2 px, alpha 1, --ts-tint-focus 100) and holds 3:1 as seen (the ring\'s pixel against the gap\'s)', haloBad.filter(x => /ring/.test(x) && !/halo element/.test(x)).length === 0, { bad: haloBad, seen });
   ok('[halo] ...and 3:1 or more on every ground the phone\'s controls sit on (the theme\'s grounds, the Halo option resolved)', under.length === 0, { under, ratios: ct });
   ok('[halo] the halo is outside the ring: one element on the ring\'s outer edge, the render outside the ring tinted and the gap inside it untouched', haloBad.filter(x => /halo|gap/.test(x)).length === 0, { bad: haloBad, seen });
-  await R(reset); await pf('look', 'premium'); await pf('mode', 'light');
+  await R(reset); await pf('style', 'premium'); await pf('mode', 'light');
   await R('ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderEditor();""'); await W(250);
   await tap('#ed [data-set="@D.app.theme.focus"][data-v="accent"]');
   const fa = await focusChip();

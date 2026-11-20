@@ -14,6 +14,7 @@
 // MUTATE=1: the mode never leaves light, the wall's picks are ignored and one module keeps a dark rule of its own: [mode], [one], [look],
 //   [accent] and [knobs] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -28,7 +29,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: the mode never leaves light, the wall\'s picks ignored, a module\'s own .dark rule');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";P.profile.mode="phone";P.profile.motion="phone";' +
-    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});applyTokens();pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
+    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});scopeExpandAll();applyTokens();pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
   await R(reset); await W(500);
   const cls = el => R(`[].slice.call((${el}).classList).filter(function(c){return/^ts-/.test(c)}).join(" ")`);
   const look = () => R('var c=getComputedStyle(ph),s=getComputedStyle(scr);JSON.stringify({bg:s.backgroundColor==="rgba(0, 0, 0, 0)"?c.backgroundColor:s.backgroundColor,ink:c.color})').then(JSON.parse);
@@ -46,7 +47,7 @@ const url = labUrl('#probe');
   await tap('#ph [data-prof="mode|light"]');
   ok('[mode] Settings › Light: light again (the same classes as before)', (await cls('ph')) === c0, await cls('ph'));
   await R('closeOverlays();P.profile.mode="phone";emit("profileChanged","mode");renderPhone(true);""'); await W(300);
-  await tap('#pbar [data-pf="mode|dark"]'); const c2 = await cls('ph'); await tap('#pbar [data-pf="mode|phone"]'); const c3 = await cls('ph');
+  await bar(p, 'mode', 'dark'); const c2 = await cls('ph'); await bar(p, 'mode', 'phone'); const c3 = await cls('ph');
   ok('[mode] the profile bar\'s Mode (the visitor\'s mode, above the Editor): Dark, then Phone, the same one class', JSON.stringify(diff(c0, c2)) === JSON.stringify(d1) && c3 === c0, { c2, c3 });
   await R('P.profile.mode="phone";renderAll(true);""'); await W(300);
   await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');

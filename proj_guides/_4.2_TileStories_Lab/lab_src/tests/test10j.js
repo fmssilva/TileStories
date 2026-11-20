@@ -15,6 +15,7 @@
 // MUTATE=1: the bar writes the Lab's P.vis instead of P.profile, Settings' Family writes nothing, Forget keeps the profile and the
 //   hero's button keeps one line and its old room: [bar], [same], [forget] and [xl] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -31,7 +32,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: the bar writes P.vis, Settings\' Family is lost, Forget keeps the profile, the hero\'s button on one line with no room');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
-    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});applyTokens();' +
+    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow"});scopeExpandAll();applyTokens();' +
     'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
   const cls = () => R('[].slice.call(ph.classList).filter(function(c){return/^ts-/.test(c)}).join(" ")');
@@ -39,41 +40,41 @@ const url = labUrl('#probe');
   const u0 = await undoN(), c0 = await cls();
   // ---------- [bar] ----------
   const titleFace = () => R('var t=[].slice.call(ph.querySelectorAll(".hero *")).filter(function(x){return[].some.call(x.childNodes,function(n){return n.nodeType===3&&/Ribeira Palace/.test(n.textContent)})})[0];t?getComputedStyle(t).fontFamily:""');
-  await tap('#pbar [data-pf="look|playful"]');
+  await bar(p, 'style', 'playful');
   const cl = await cls(), face = await titleFace();
-  ok('[bar] Look › Playful (a real click): P.profile.look, the phone\'s ts-look-playful and its picks (cobalt, round), the rounded titles (Fredoka)', (await R('P.profile.look')) === 'playful' && /ts-look-playful/.test(cl) && /ts-accent-cobalt/.test(cl) && /Fredoka/.test(face), { cl, face });
-  await tap('#pbar [data-pf="mode|dark"]');
+  ok('[bar] Look › Playful (a real click): P.profile.style, the phone\'s ts-look-playful and its picks (cobalt, round), the rounded titles (Fredoka)', (await R('P.profile.style')) === 'playful' && /ts-look-playful/.test(cl) && /ts-accent-cobalt/.test(cl) && /Fredoka/.test(face), { cl, face });
+  await bar(p, 'mode', 'dark');
   const sheet = await R('getComputedStyle(ph).getPropertyValue("--ts-sheet-open").trim()');
   ok('[bar] Mode › Dark: ts-mode-dark, and the phone\'s sheet is Playful\'s dark navy #182050 (W\'s, call 10)', (await R('P.profile.mode')) === 'dark' && /ts-mode-dark/.test(await cls()) && /rgb\(24, 32, 80\)/.test(sheet), sheet);
   await R('goScreen("card",{stop:"full"});renderPhone(false);""'); await W(300);
   const parM = await R('var e=ph.querySelector(".el-par,.bprev p");e?parseFloat(getComputedStyle(e).fontSize):0');
-  await tap('#pbar [data-pf="text|xl"]');
+  await bar(p, 'text', 'xl');
   const parXL = await R('var e=ph.querySelector(".el-par,.bprev p");e?parseFloat(getComputedStyle(e).fontSize):0');
   ok('[bar] Text › XL: ts-text-xl, a paragraph of the card x1.36 (every text, not the paragraphs alone)', /ts-text-xl/.test(await cls()) && parM > 0 && Math.abs(parXL / parM - 1.36) < 0.02, { parM, parXL });
-  await tap('#pbar [data-pf="motion|reduced"]'); await tap('#pbar [data-pf="motion|phone"]');
-  const red0 = await R('ph.classList.contains("ts-motion-reduced")'); await tap('#pbar [data-pf="motion|reduced"]'); const red1 = await R('ph.classList.contains("ts-motion-reduced")');
+  await bar(p, 'motion', 'reduced'); await bar(p, 'motion', 'phone');
+  const red0 = await R('ph.classList.contains("ts-motion-reduced")'); await bar(p, 'motion', 'reduced'); const red1 = await R('ph.classList.contains("ts-motion-reduced")');
   ok('[bar] Motion › Reduced: P.profile.motion and the phone still (its ts-motion-reduced class); Phone: moving again', !red0 && red1 && (await R('P.profile.motion')) === 'reduced');
-  await tap('#pbar [data-pf="lang|pt"]');
+  await bar(p, 'lang', 'pt');
   ok('[bar] Language › PT: langNow().lang, the card in Portuguese', (await R('langNow().lang')) === 'pt' && /Paço|Ribeira/.test(await R('ph.querySelector(".hero").textContent')));
-  await tap('#pbar [data-pf="lang|en"]');
-  await tap('#pbar [data-pf="audience|expert"]');
-  const lock = await R('JSON.stringify([].map.call(document.querySelectorAll(\'#pbar [data-pgrp="time"] button\'),function(b){return b.dataset.pf+(b.disabled?":off":"")+(b.getAttribute("aria-pressed")==="true"?":on":"")}).concat([(document.querySelector(\'#pbar [data-pgrp="time"] .plock\')||{}).textContent]))');
+  await bar(p, 'lang', 'en');
+  await bar(p, 'audience', 'expert');
+  const lg = await barGroup(p, 'length'), lock = JSON.stringify(lg.opts.map(o => 'length|' + o.v + (o.off ? ':off' : '') + (o.on ? ':on' : '')).concat([lg.lock]));
   const quiz = await R('var q=ph.querySelector(\'[data-ref="b:b_quiz"]\');q?getComputedStyle(q).display:"absent"');
-  ok('[bar] Audience › Expert: Time locked on Deep (Quick and Classic disabled, the tag says why), the quiz block hidden for Expert', lock === JSON.stringify(['time|quick:off', 'time|classic:off', 'time|deep:on', 'Expert: Deep']) && (quiz === 'none' || quiz === 'absent'), { lock, quiz });
-  await tap('#pbar [data-pf="audience|explorer"]'); await tap('#pbar [data-pf="time|quick"]');
-  ok('[bar] Explorer › Time › Quick: unlocked, P.profile.time quick', (await R('P.profile.time')) === 'quick' && (await R('timeNow()')) === 'quick');
+  ok('[bar] Audience › Expert: Time locked on Deep (Quick and Classic disabled, the tag says why), the quiz block hidden for Expert', lock === JSON.stringify(['length|quick:off', 'length|classic:off', 'length|deep:on', 'Expert: Deep']) && (quiz === 'none' || quiz === 'absent'), { lock, quiz });
+  await bar(p, 'audience', 'explorer'); await bar(p, 'length', 'quick');
+  ok('[bar] Explorer › Time › Quick: unlocked, P.profile.length quick', (await R('P.profile.length')) === 'quick' && (await R('lengthNow()')) === 'quick');
   ok('[bar] every pick is the visitor\'s: no Undo step taken (P, never D), the bar above the Editor\'s tabs', (await undoN()) === u0 && (await R('!!document.querySelector(".pbar + .utabs")')), await undoN());
 
   // ---------- [same] ----------
   await R(reset); await W(300);
   await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t10j","set");""');
   await tap('#ph [data-t10j="set"]');
-  await tap('#ph [data-prof="audience|family"]'); await tap('#ph [data-prof="time|deep"]'); await tap('#ph [data-prof="text|l"]'); await tap('#ph [data-prof="mode|dark"]');
-  const prof = await R('JSON.stringify(P.profile)'), pressed = await R('JSON.stringify([].map.call(document.querySelectorAll(\'#pbar [aria-pressed="true"]\'),function(b){return b.dataset.pf}))');
-  ok('[same] Settings › Family, Deep, L, Dark (real taps): the same P.profile fields, and the bar shows them pressed', /"audience":"family"/.test(prof) && /"time":"deep"/.test(prof) && /"text":"l"/.test(prof) && /"mode":"dark"/.test(prof) &&
-    ['audience|family', 'time|deep', 'text|l', 'mode|dark'].every(x => pressed.indexOf(x) >= 0), { prof, pressed });
-  await tap('#pbar [data-pf="look|premium"]');
-  ok('[same] the bar\'s Premium shows pressed in Settings (one field, two controls)', (await R('(ph.querySelector(\'[data-prof="look|premium"]\')||{}).getAttribute&&ph.querySelector(\'[data-prof="look|premium"]\').getAttribute("aria-checked")')) === 'true');
+  await tap('#ph [data-prof="audience|family"]'); await tap('#ph [data-prof="length|deep"]'); await tap('#ph [data-prof="text|l"]'); await tap('#ph [data-prof="mode|dark"]');
+  const prof = await R('JSON.stringify(P.profile)'), pressed = JSON.stringify(await barPressed(p));
+  ok('[same] Settings › Family, Deep, L, Dark (real taps): the same P.profile fields, and the bar shows them pressed', /"audience":"family"/.test(prof) && /"length":"deep"/.test(prof) && /"text":"l"/.test(prof) && /"mode":"dark"/.test(prof) &&
+    ['audience|family', 'length|deep', 'text|l', 'mode|dark'].every(x => pressed.indexOf(x) >= 0), { prof, pressed });
+  await bar(p, 'style', 'premium');
+  ok('[same] the bar\'s Premium shows pressed in Settings (one field, two controls)', (await R('(ph.querySelector(\'[data-prof="style|premium"]\')||{}).getAttribute&&ph.querySelector(\'[data-prof="style|premium"]\').getAttribute("aria-checked")')) === 'true');
 
   // ---------- [forget] ----------
   const dOf = 'JSON.stringify(D)', dBefore = await R(dOf);
@@ -96,7 +97,7 @@ const url = labUrl('#probe');
       var w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);if(w>2&&h>2)over.push(a.e.textContent.trim().slice(0,18)+" / "+b.e.textContent.trim().slice(0,18))}
     return JSON.stringify({clip:clip.slice(0,8),over:over.slice(0,8),n:texts.length})})`;
   for (const look of ['premium', 'playful']) {
-    await R(reset); await R(`P.profile.text="xl";P.profile.look="${look}";emit("profileChanged","text");goScreen("card",{stop:"full",reset:true});renderAll(false);""`); await W(500);
+    await R(reset); await R(`P.profile.text="xl";P.profile.style="${look}";emit("profileChanged","text");goScreen("card",{stop:"full",reset:true});renderAll(false);""`); await W(500);
     const g = await R('var a=ph.querySelector(".hero .gstart"),l=document.querySelector(".ts-locate");if(!a||!l)"none";else{var r=a.getBoundingClientRect(),q=l.getBoundingClientRect();JSON.stringify({btn:[r.left,r.right,r.top,r.bottom].map(Math.round),pin:[q.left,q.right,q.top,q.bottom].map(Math.round),gap:Math.round(q.left-r.right)})}');
     const gj = g === 'none' ? null : JSON.parse(g);
     ok(`[xl] ${look}: the hero's start button clear of the Locate pin (the pin's column kept)`, !!gj && (gj.gap >= 4 || gj.pin[3] <= gj.btn[2] || gj.pin[2] >= gj.btn[3]), g);

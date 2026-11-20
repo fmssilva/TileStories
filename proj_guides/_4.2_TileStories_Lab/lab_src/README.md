@@ -661,6 +661,23 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     json the regions alone, a literal added outside a region (a temp copy) failing even when a json names an allowance; [publish] on a temp
     copy of the Lab, `publish.py --stage` stages when the checks pass and refuses (nothing staged, the check named) when the ratchet fails.
     `MUTATE=1` turns each group red.
+    `tests/test11k.js` (1 s, Node): merge P3.5b1, the scope core (`core/scope.js`, call 33), about 40 rows: [declare] by kind (design =
+    Style · Mode, words = Language · Audience) or the row's own dimensions, "*" one key or index, the shipped declarations; [key] only
+    the field's dimensions, in the fixed order; [read] the Fun cell for Fun, an empty cell empty (never another option's), a dimension a
+    field does not vary by ignored, a plain value in a declared field an error; [write] For everyone fills the EMPTY cells only, later
+    edits reach only the cell edited, Only this option one cell, "at" another option's cell; [cells] one per combination, the options
+    data (an audience added gives an empty cell); [expand] plain values into every cell, "*" over a list, a wall field not set left
+    absent. `MUTATE=1` (an empty cell falling back to another option's value, the fill copying over values) turns [read] and [write] red.
+    `tests/test11l.js` (about 60 s): merge P3.5b1, expand-all: [same] for all 56 combinations of today's options (style x mode x
+    audience x visit length, Expert on Deep only, x language) the phone's signature (the self-test's `modelSig`: card, demo, story,
+    gallery; the root's theme classes; the mascot) equals the one recorded on the round's base commit (`tests/test11l_base.json`;
+    `RECORD=1` with `LAB_PORT` on a copy of that commit writes it); [one] one cell written with Only this option (the divider for Playful
+    · Family, the accent for Premium · dark, the mascot for Premium · Expert) changes exactly its own combinations, and put back all 56
+    match again. `MUTATE=1` (a section's start read as the raw field, its move to `pv` skipped) turns [same] red.
+    `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's profile bar (`#pbar`) by real clicks: `bar(p, k, v)`,
+    `barSel`, `barGroup` (a group's options, pressed and disabled, and its lock), `barPressed`, `barNote`. The 19 files that click the bar
+    (reachcard, test8f, 8l, 8z, 10h, 10j, 10k, 10m, 10s, 10u, 10v, 10w, 10z, 11a, 11b, 11e, 11f, 11i, 11j) go through it, so a change of
+    the bar changes this file.
     `tests/test11g.js` (about 20 s): call 27, where the mascot waits while the words scroll, on a 390 x 712 phone: [azu-place] A, a real tap on Next: while the card scrolls the mascot's place and laid-out box hold, it moves at most once after landing and rests over no told word; the row's default and a real click on it; B, with no free room beside the told words, it parks in the foot band standing behind the ✦ (its column over the ✦'s), no layer drawn over it, over no word seen. MUTATE=1 (the per-frame placement back) turns A red.
   - *The component registry, merge P3.2* (`components/registry`, `buttons`, `chips`, `controls`, `lists`, `surfaces`, `messages`, `talk`,
     `type`, `card`, `editor/app-tab`'s Components, `core/theme`'s D2-D9 and card metrics): `tests/test10v.js` [registry] the 27 components

@@ -111,7 +111,7 @@ spelled three ways (`.dark`, `.cv.dark`, `#ph.dark`). About 455 hex and 370 `rgb
 | Dock controls | `guide/dock.css:20-76, 110-113, 311, 339` | prev / next, ±10 s, play, stop, speed chip, Aa, Read all, keyboard, send, hide chevron, grabber | -- |
 | Thread (whole text) | `guide/dock.css:100-108` | 3 bubbles (Azu, me, note) + typing | -- |
 | Teleprompter strip | `guide/teleprompter.css:6-43` | 5 states; skins 3 | `D.guide.tourWords`, `teleH` |
-| Classic panel | `guide/tour.css:14-36`, `guide/readalong.css:3` | captions bar `.gcap`, control bar `.gbar`, ask panel `.gask` | `D.guide.panel = classic` |
+| Classic panel | `guide/tour.css:14-36`, `guide/readalong.css:3` | captions bar `.gcap`, control bar `.gbar`, ask panel `.gask` | `D.guide.panel = captions` (its label Classic until P3.5b2a) |
 | Bubbles | `guide/dock.css:270-278`, `guidance/present.css:5-52`, `mascot/azu2d.css:39-40`, `guide/tour-end.css:51-74` | 6 (`.gbubble`, `.gdbub`, `.azbub`, `.tebub`, `.teinv button`, `.gcap`) with 5 radii and tail shapes | per item `goes`, `tail` |
 | Chips | see §1.4 | about 28 chip-like styles, 10 class names with "chip" | various |
 | Buttons | see §1.4 | 42 selectors, about 30 styles in 14 families | various |
@@ -269,7 +269,7 @@ Everything else a component needs is a theme token (`THEME_MAP` §1) or an exist
 - **Per-panel palettes:** the dock's 8, the beats' `--bt-*`, the teleprompter's `--tl*`, the highlighter's `--hl*` (one set of
   roles: the mode's tokens).
 - **The talk button's per-Look and per-skin skins** (one talk button; the panel style changes its surface only).
-- **The classic guide panel** (`D.guide.panel = classic`: `.gcap` bar, `.gbar`, `.gask`): its captions become the Captions part
+- **The classic guide panel** (`D.guide.panel = captions` (its label Classic until P3.5b2a): `.gcap` bar, `.gbar`, `.gask`): its captions become the Captions part
   and its controls repeat the Mini's (decision 4).
 - **Two of everything:** the second ghost finger `.gdfinger`, the second countdown `.ga-bar`, the second "back to the tour" pill,
   the three extra highlight recipes, the second bottom-sheet rule (`.vset,.csheet` becomes the sheet).
@@ -441,7 +441,7 @@ first; P3.3 and P3.4 depend on P3.2. P4's screens then take the same registry (t
 3. **The dock's four Looks.** **Recommended:** keep all four as the panel style (glass, sheet, prompter, ink), each built from W's
    panel and sheet; the Mini's form follows the style; one talk button; Aurora as the dark panels' light. Dropping Player or Teleprompter
    would lose a taste-dependent option (`Framework Completeness`).
-4. **The classic guide panel** (`D.guide.panel = classic`). **Recommended:** drop it; the dock covers its roles, and its captions
+4. **The classic guide panel** (`D.guide.panel = captions` (its label Classic until P3.5b2a)). **Recommended:** drop it; the dock covers its roles, and its captions
    become the Captions part. The other way keeps a second guide UI to port and test in every matrix.
 5. **The ✦ guide button and W's Azu in the action bar.** **Recommended:** one component with the ✦'s options, floating on the card
    and without the camera (P3), placed in the action bar's Azu slot when the bar shows (P4).

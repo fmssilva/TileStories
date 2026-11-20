@@ -33,7 +33,7 @@ componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubb
 
 /* ----- Choice ----- */
 componentDef("choice",{name:"Choice",family:"talk",cls:"ts-choice",unity:"ChoiceView (new): card-quiz__choice (--correct / --wrong, the marks, the explanation), card-poll__option (fill, percent)",
-  options:[{key:"selected",label:"Selected",values:["ring","fill"],labels:["Ring and ✓","Accent fill and ✓"],def:"ring",varies:["theme"],
+  options:[{key:"selected",label:"Selected",values:["ring","fill"],labels:["Ring and ✓","Accent fill and ✓"],def:{premium:"ring",playful:"fill"},varies:"design",
     help:"How a picked answer shows it before the result: the accent's ring and a ✓ (W's option card), or the accent fill and a ✓. A look may pick its own (Playful: Accent fill)."}],
   props:[["layout","list / grid / true-false (F26)"],["result","✓ / ✗ marks and the line (F25a)"],["picture","picture answers (F25b)"],["fill","the poll's fill and percent (F25c)"],
     ["option","an icon tile and a line under the words (W's option card: the audience, the look, the time)"]],

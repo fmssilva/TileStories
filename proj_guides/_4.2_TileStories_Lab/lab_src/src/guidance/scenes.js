@@ -193,8 +193,8 @@ var GDSCENES4=[
 GDSCENES4.forEach(function(s){s.where="card";AGSCENES.push(s)});
 /* ----- round 5: three more scenes (ids gd5_*): the Quiet preset, the Family audience in Who's exploring, a first visit simulated. Each keeps
    the settings it found (D.guidance, the audience, the first-card question) and gives them back after ----- */
-function gd5Keep(){G.gd.sc5={g:JSON.parse(JSON.stringify(D.guidance)),aud:P.profile.audience,len:P.profile.time,where:D.app.onboarding.askAudience,seen:P.profile.asked,sim:LAB.gdSim};if(G.on)stopTour();setWall("ribeira");gdStop("a scene");G.gd.demo=false;gdChip(null)}
-function gd5Done(r){var k=G.gd.sc5;if(k){P.profile.audience=k.aud;P.profile.time=k.len;D.app.onboarding.askAudience=k.where;P.profile.asked=k.seen;renderPhone(false);D.guidance=k.g;LAB.gdSim=k.sim;G.gd.sc5=null;var o=ph.querySelector(".onb");if(o)o.remove();renderAll(true)}return r}
+function gd5Keep(){G.gd.sc5={g:JSON.parse(JSON.stringify(D.guidance)),aud:P.profile.audience,len:P.profile.length,where:D.app.onboarding.askAudience,seen:P.profile.asked,sim:LAB.gdSim};if(G.on)stopTour();setWall("ribeira");gdStop("a scene");G.gd.demo=false;gdChip(null)}
+function gd5Done(r){var k=G.gd.sc5;if(k){P.profile.audience=k.aud;P.profile.length=k.len;D.app.onboarding.askAudience=k.where;P.profile.asked=k.seen;renderPhone(false);D.guidance=k.g;LAB.gdSim=k.sim;G.gd.sc5=null;var o=ph.querySelector(".onb");if(o)o.remove();renderAll(true)}return r}
 /* the Editor's Preset chosen: the change its select makes (setOpt), without the row's own demo (the scene shows its tip itself) */
 function gd5Preset(id){setOpt("@D.guidance.preset",id)}
 var GDSCENES5=[
@@ -205,7 +205,7 @@ var GDSCENES5=[
       var now=gdPresetNow(),roomQ=gdRoomNow(),q=gdSimulate("first"),s=gdSimSum(q,15),d=q.dots.filter(function(x){return!x.cue})[1];if(d)gdSimShow(d);
       return gdScWait(function(){return!!ph.querySelector(".gdbub:not(.gd-out)")},2500).then(function(shown){var ans="Preset now "+gdPresetName(now)+"; the room "+roomB+" s → "+roomQ+" s ("+gdForceWords(D.guidance.breathing," s",true).replace("In force: ","")+"); First visit: "+b.words+"; Quiet: "+s.words+"; the phone "+(shown?"shows its tip at "+gdClock(d.t):"shows nothing")+".";
         return gd5Done(now==="quiet"&&roomQ>roomB&&s.tips<b.tips&&s.perMin<=1&&shown?[true,"Quiet: "+s.tips+" tips in 15 min against "+b.tips+", the room "+roomQ+" s",ans]:[false,"Quiet did not make it quieter",ans])})}},
-  {id:"gd5_family",label:"Guidance · the Family audience: Who's exploring sets the Family preset",setup:function(){gd5Keep();gdPresetWrite("first");P.profile.audience="explorer";P.profile.time="";D.app.onboarding.askAudience="card";P.profile.asked=false;goScreen("card",{stop:"closed"});renderPhone(false)},
+  {id:"gd5_family",label:"Guidance · the Family audience: Who's exploring sets the Family preset",setup:function(){gd5Keep();gdPresetWrite("first");P.profile.audience="explorer";P.profile.length="";D.app.onboarding.askAudience="card";P.profile.asked=false;goScreen("card",{stop:"closed"});renderPhone(false)},
     q:T("nothing: it opens the card, and on the first card's Who's exploring it taps Family","nada: abre o cartão e, no Quem está a explorar do primeiro cartão, toca em Família"),
     expect:T("Family chosen: the Family preset is in force (12 s between two tips, Content's gap 45 s, the Mix 60 / 35 / 15 and 25 / 40 / 45), and the Editor's Preset reads Family.","Família escolhida: a predefinição Família fica em vigor (12 s entre duas dicas, o intervalo do Conteúdo 45 s, a Mistura 60 / 35 / 15 e 25 / 40 / 45), e a Predefinição do Editor diz Família."),
     act:function(){sheetTo("half");renderPhone(false);return gdScWait(function(){return!!ph.querySelector('.onb [data-onb="family"]')},2500).then(function(ok){var b=ph.querySelector('.onb [data-onb="family"]');if(b)gsTouch(b);
@@ -311,9 +311,9 @@ GDSCENES7.forEach(function(s){s.where="wall";AGSCENES.push(s)});
    the camera refused then allowed, a later launch (Welcome back, no pages). Each starts the app as the preview bar's Start the app does,
    taps the pages as a finger does (gsTouch) and checks the phone; it keeps what it changes (the guidance, Where to ask, the audience, the
    language, the camera's permission, Remember across visits) and gives it back after ----- */
-function gd8Keep(where){G.gd.sc8={g:JSON.parse(JSON.stringify(D.guidance)),where:D.app.onboarding.askAudience,seen:P.profile.asked,aud:P.profile.audience,len:P.profile.time,lang:P.profile.lang,cam:G.gd.camPerm};
+function gd8Keep(where){G.gd.sc8={g:JSON.parse(JSON.stringify(D.guidance)),where:D.app.onboarding.askAudience,seen:P.profile.asked,aud:P.profile.audience,len:P.profile.length,lang:P.profile.lang,cam:G.gd.camPerm};
   gdScSetup(10,false);D.app.onboarding.askAudience=where||"card";setProfile("lang","en")}
-function gd8Done(r){var k=G.gd.sc8;if(k){if(G.gd.pages)gdPagesEnd("the scene ended",false);gdStop("the scene ended");D.app.onboarding.askAudience=k.where;P.profile.asked=k.seen;P.profile.audience=k.aud;P.profile.time=k.len;setProfile("lang",k.lang);G.gd.camPerm=k.cam;
+function gd8Done(r){var k=G.gd.sc8;if(k){if(G.gd.pages)gdPagesEnd("the scene ended",false);gdStop("the scene ended");D.app.onboarding.askAudience=k.where;P.profile.asked=k.seen;P.profile.audience=k.aud;P.profile.length=k.len;setProfile("lang",k.lang);G.gd.camPerm=k.cam;
     renderPhone(false);D.guidance=k.g;G.gd.sc8=null;renderPhone(false)}return gdScDone(r)}
 /* the page showing (its kind, or the camera's state), and a tap on one of its controls */
 function gd8Page(){var L=ph.querySelector(".gdpages:not(.gd-out)");return L?L.dataset.page+(L.dataset.cam?":"+L.dataset.cam:""):""}
@@ -407,12 +407,12 @@ GDSCENES9[0].where="wall";GDSCENES9[1].where="wall";GDSCENES9[2].where="card";GD
    Expert's opt-in; the breather; guess the year. Each keeps what it changes (the guidance, the questions, the guesses, the audience, the
    introduction, Liveliness) and gives it back after; the tour runs with its own voice, and where a scene needs a later seam it moves the
    tour there (the steps between counted as heard, said in its question). Only Fun › On the tour is On ----- */
-function gd12Keep(){G.gd.sc12={g:JSON.parse(JSON.stringify(D.guidance)),q:JSON.parse(JSON.stringify(D.tour.tourQ)),gs:JSON.parse(JSON.stringify(D.tour.tourGuess)),aud:P.profile.audience,len:P.profile.time,intro:P.introSeen,life:D.guide.life,solemn:D.poi.solemn,look:D.guide.look};
+function gd12Keep(){G.gd.sc12={g:JSON.parse(JSON.stringify(D.guidance)),q:JSON.parse(JSON.stringify(D.tour.tourQ)),gs:JSON.parse(JSON.stringify(D.tour.tourGuess)),aud:P.profile.audience,len:P.profile.length,intro:P.introSeen,life:D.guide.life,solemn:D.poi.solemn,look:D.guide.look};
   if(G.on)stopTour();gdBeatClose();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("card",{stop:"full"});renderPhone(false)}
-function gd12Done(r){var k=G.gd.sc12;if(k){gdStop("the scene ended");if(G.on)stopTour();gdBeatClose();G.gd.owed=null;D.guidance=k.g;D.tour.tourQ=k.q;D.tour.tourGuess=k.gs;P.profile.audience=k.aud;P.profile.time=k.len;P.introSeen=k.intro;D.guide.life=k.life;D.poi.solemn=k.solemn;G.gd.sc12=null;goScreen("card",{stop:"full"});renderPhone(false)}return gdScDone(r)}
+function gd12Done(r){var k=G.gd.sc12;if(k){gdStop("the scene ended");if(G.on)stopTour();gdBeatClose();G.gd.owed=null;D.guidance=k.g;D.tour.tourQ=k.q;D.tour.tourGuess=k.gs;P.profile.audience=k.aud;P.profile.length=k.len;P.introSeen=k.intro;D.guide.life=k.life;D.poi.solemn=k.solemn;G.gd.sc12=null;goScreen("card",{stop:"full"});renderPhone(false)}return gdScDone(r)}
 /* the scene's start: a first visit, only Fun › On the tour On, Lively, no introduction (the tour starts at its welcome) */
 function gd12Only(ids){gdScSetup(10,true,"fun");D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});gdGroupById("play").on=false;gdGroupById("ontour").on=true;
-  ["quizpromise","quizfinale","guessyear","water","cookie"].forEach(function(id){D.guidance.items[id].on=ids.indexOf(id)>=0});D.guide.life="lively";D.poi.solemn=false;P.introSeen=true;P.profile.audience="explorer";P.profile.time="";goScreen("card",{stop:"full"});renderPhone(false)}
+  ["quizpromise","quizfinale","guessyear","water","cookie"].forEach(function(id){D.guidance.items[id].on=ids.indexOf(id)>=0});D.guide.life="lively";D.poi.solemn=false;P.introSeen=true;P.profile.audience="explorer";P.profile.length="";goScreen("card",{stop:"full"});renderPhone(false)}
 /* the tour moved to a step's seam (the steps up to it heard), and on: the beat planned there plays */
 function gd12Seam(id){var j=D.tour.guideSteps.findIndex(function(s){return s.id===id});if(j<0||!G.on)return false;stopSpeech();clearTimeout(G.timer);G.timer=null;G.waiting=false;G.paused=false;G.i=j;
   D.tour.guideSteps.slice(0,j+1).forEach(function(s){G.gd.heard[s.id]=1});renderGuide();next();return true}

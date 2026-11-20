@@ -45,7 +45,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   }
   await R('stopTour();P.profile.mode="phone";renderAll(false)');
   // b. the mouth on a recorded line: at a pause it rests (the curves do not hold it open); under Reduce Motion it does not move
-  await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.azuStyle="tile";D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="card";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
+  await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.azuStyle=scopeFull("D.guide.azuStyle","tile");D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="card";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
   const curves = await until('mouthNow().kind==="curves"&&G.recAudio&&G.recAudio.currentTime>.6', 8000);
   await R('G.explicitPause=true;pauseTour();G.explicitPause=false'); await W(200);
   const held = new Set(); for (let i = 0; i < 10; i++) { held.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await W(60); }

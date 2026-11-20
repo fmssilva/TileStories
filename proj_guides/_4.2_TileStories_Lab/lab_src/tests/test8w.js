@@ -82,7 +82,7 @@ const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu_tile.gl
   await p.close();
   await p2.goto(url, { waitUntil: 'domcontentloaded', timeout: 150000 }); await p2.waitForFunction(() => window.LAB, null, { timeout: 150000 }); // round 21: 150 s as the other files (a second page after the 3D import starts slower)
   const R2 = s => p2.evaluate(x => LAB.run(x), s);
-  await R2('D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;ui.view="card";ui.stop="half";D.guide.azuStyle="glb";renderAll(false);ui.tab="guide";renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\')&&(ed.querySelector(\'[data-fo="s7mascot"]\').open=true);startTour()');
+  await R2('D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;ui.view="card";ui.stop="half";D.guide.azuStyle=scopeFull("D.guide.azuStyle","glb");renderAll(false);ui.tab="guide";renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\')&&(ed.querySelector(\'[data-fo="s7mascot"]\').open=true);startTour()');
   await p2.waitForFunction(() => LAB.run('Azu3D.state().failed'), null, { timeout: 30000 }).catch(() => {});
   const off = await R2('[Azu3D.state().failed,!!ph.querySelector(".mascot"),!ph.querySelector(".az3d"),/Could not load three\\.js/.test(ed.textContent)]');
   ok('No network: the Editor says the model could not load, the guide keeps its Azu', off.every(Boolean), off);

@@ -69,7 +69,7 @@ const url = labUrl('#probe');
   }
   await R('P.profile.mode="phone";renderAll(false)');
   // 7. Classic, as before
-  await R('D.guide.panel="classic";startTour()'); await p.waitForTimeout(600);
+  await R('D.guide.panel="captions";startTour()'); await p.waitForTimeout(600);
   ok('Panel: Classic: the captions box and the bar, no dock', await R('!ph.querySelector(".gdock")&&!!ph.querySelector(".gbar")'));
   await R('stopTour();D.guide.panel="dock"');
   // 8. the Editor

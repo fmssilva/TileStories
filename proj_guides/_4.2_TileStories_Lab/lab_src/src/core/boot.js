@@ -1,4 +1,6 @@
 /* Starts the page (the #hash routes) and closes the shared scope. */
+/* every declared field in its cells (core/scope.js): the shipped defaults each module set, expanded once every module has loaded */
+scopeExpandAll();
 /* the theme's class rules first: every draw marks its roots with them (core/theme.js) */
 applyTokens();
 /* #selftest walks every tab; #selftest=guide,words only those (the texts come with "words") */

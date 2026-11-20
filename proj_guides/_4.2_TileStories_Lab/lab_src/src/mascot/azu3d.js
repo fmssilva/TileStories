@@ -61,7 +61,7 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
     fits:function(){if(!model)return null;var b=bounds(model),m=0;[b.min.x,b.max.x].forEach(function(x){[b.min.y,b.max.y].forEach(function(y){[b.min.z,b.max.z].forEach(function(z){var v=new T.Vector3(x,y,z).project(cam);m=Math.max(m,Math.abs(v.x),Math.abs(v.y))})})});return m},
     state:function(){return st},morphNow:function(name){var v=null;if(model)model.traverse(function(o){var i=o.morphTargetDictionary&&o.morphTargetDictionary[name];if(i!==undefined)v=o.morphTargetInfluences[i]});return v},
     pixel:function(){if(!R)return null;var g=R.getContext(),px=new Uint8Array(4);g.readPixels(128,128,1,1,g.RGBA,g.UNSIGNED_BYTE,px);return Array.from(px)}}})();
-function az3dOn(){return D.guide.azuStyle==="glb"}
+function az3dOn(){return pv("D.guide.azuStyle")==="glb"}
 /* the guide's state picks the clip: the same states the other sources show */
 function az3dWant(){var m=ph.querySelector(".mascot"),ts=m&&m.dataset.state,now=performance.now();
   if(G.azWalk||ph.querySelector(".azwalker:not(.arrived)"))return"walk";if(ts==="listening")return"listen";if(ts==="thinking"||(G.azThinkTill||0)>now)return"think";

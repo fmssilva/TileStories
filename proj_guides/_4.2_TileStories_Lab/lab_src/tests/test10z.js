@@ -17,6 +17,7 @@
 // MUTATE=1: the bar paints a literal ground, the Section opener's foldout moves to 4.2 and the Block frame's loses its demo, the icon
 //   buttons lose their 48 pt target, the foot band is gone, and the tile ignores the tab: every check turns red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -74,7 +75,7 @@ const url = labUrl('#probe');
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
   const missing = [], strays = [];
   for (const [look, mode] of LOOKS) {
-    await p.click(`#pbar [data-pf="look|${look}"]`); await p.click(`#pbar [data-pf="mode|${mode}"]`); await W(250);
+    await bar(p, 'style', look); await bar(p, 'mode', mode); await W(250);
     const tok = await tokens();
     for (const [name, comp, show, sel, rootOnly] of PARTS) {
       await R('closeOverlays();' + show + '""'); await W(150);
@@ -89,7 +90,7 @@ const url = labUrl('#probe');
   ok(`[chrome] the ${PARTS.length} chrome parts, each drawn by its registry component, in Premium and Playful x light and dark (real clicks on the profile bar)`, missing.length === 0, missing.slice(0, 8));
   ok('[chrome] ...every colour, font size, corner and padding they paint is a resolved theme value: no part keeps a literal of its own', strays.length === 0, { n: strays.length, first: [...new Set(strays.map(x => x.replace(/^\S+ /, '')))].slice(0, 14) });
   ok('[chrome] ...the Navigation Bar keeps no inline style (its items, its place), and no old class of the chrome is left on the phone', inline === '0||||' && old === '', { inline, old });
-  await p.click('#pbar [data-pf="look|premium"]'); await p.click('#pbar [data-pf="mode|light"]'); await W(200);
+  await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await W(200);
   console.log('TIME chrome ' + Math.round((Date.now() - T0) / 1000) + ' s');
 
   // ---------- [rows] ----------

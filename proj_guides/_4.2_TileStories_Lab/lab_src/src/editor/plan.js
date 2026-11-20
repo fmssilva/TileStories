@@ -40,7 +40,7 @@ function edRowByLabel(box,label){if(!box)return null;var rs=box.querySelectorAll
 function edOwnWords(cx,o){var box=cx.box[o];if(!box)return"";var b=box.querySelector(":scope > .ownbar");if(!b)return"";var h=b.outerHTML,n=b.nextElementSibling;b.remove();
   while(n&&n.classList.contains("ownpanel")){var x=n.nextElementSibling;h+=n.outerHTML;n.remove();n=x}return h}
 // A reference row: the value where it lives, read only, and the way there ("Edit in … ›"); never a second control (EDITOR_INDEX §1.1)
-function edRefRow(label,path,to,foId){var n=edNode(to),t=edTab(n.tab),v=path&&/^@?D\./.test(path)?getPath(path.replace(/^@/,"")):undefined;
+function edRefRow(label,path,to,foId){var n=edNode(to),t=edTab(n.tab),v=path&&/^@?D\./.test(path)?pv(path.replace(/^@/,"")):undefined;
   /* a value shown as the Editor shows it: a boolean as On / Off (the kit's one boolean widget) */
   return refRow(label,typeof v==="boolean"?(v?"On":"Off"):v!==undefined&&typeof v!=="object"?String(v):null,'data-gonode="'+esc(to)+(foId?'|'+esc(foId):"")+'"',"Edit in "+t.label+" › "+n.title,"Its one home is "+t.label+" › "+n.id+" "+n.title+": it is edited there, and shown here read only.")}
 function edBody(cx,parts){var h="";(parts||[]).forEach(function(p){

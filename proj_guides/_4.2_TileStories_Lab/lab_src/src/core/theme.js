@@ -322,8 +322,8 @@ D.theme={key:"default",defaultMode:"light",
        {name:"--ts-app-glass",value:"#182050@0.97",proposed:"developer 2026-11-17, call 10"},{name:"--ts-app-glass-edge",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-tonal",value:"#263070"},
        {name:"--ts-outline",value:"#060A22",proposed:"developer 2026-11-17, call 10"},{name:"--ts-shadow-hard",value:"#060A22"},{name:"--ts-action-button",value:"#263070",proposed:"developer 2026-11-17, call 10"},
        {name:"--ts-tag",value:"#263070",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label",value:"#10173A@0.94",proposed:"developer 2026-11-17, call 10"},{name:"--ts-wall-label-ink",value:"#FFFFFF"}]}}],picks:{"accent": "cobalt", "roundness": "round", "glass": "solid"},type:{"displayFont": "fredoka_semibold"},
-   /* the component options this look picks (src/components/: an option that declares it varies by theme; EDITOR_INDEX §1.4 D-S5): W's Playful */
-   components:{chip:{selected:"fill"},segmented:{selected:"fill"},choice:{selected:"fill"},iconButton:{surface:"solid"},type:{eyebrow:"sentence"}}},
+   /* (the component options' Playful values are the options' own Playful cells: src/components/, an option's def by style) */
+   },
   {knob:"roundness",option:"sharp",proposed:true,
    shared:{
      lengths:[
@@ -425,10 +425,13 @@ D.theme={key:"default",defaultMode:"light",
 var THEME_PICKS=["mode","look","accent","roundness","density","glass","motion","edges","cards","shadows","focus"];
 D.app.theme={mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard",focus:"accent"};
 D.wall.theme={};
-// The picks a wall shows: the app's default with the wall's own over it, one slot at a time (pure: Node-testable)
-function wallThemeOf(app,wall){var r={};THEME_PICKS.forEach(function(k){r[k]=wall&&wall[k]!==undefined?wall[k]:app[k]});return r}
-// The one reader of the theme's picks: every module asks it, none reads D.app.theme or D.wall.theme for a value
-function wallTheme(){return wallThemeOf(D.app.theme,D.wall.theme)}
+// The picks a wall shows for some options ({style, mode}): the app's default with the wall's own over it, one slot at a time; a knob
+// is a declared field (core/scope.js: design, Style · Mode), read as the cell of those options. opts null: only the wall's own
+// defaults (its look and its Default Mode, the slots that are no cell), which the profile needs before it knows the options
+function wallThemeAt(opts){var r={};THEME_PICKS.forEach(function(k){var cell=SCOPE_KNOB_SLOTS.indexOf(k)>=0;if(cell&&!opts)return;
+    var src=D.wall.theme[k]!==undefined?"D.wall.theme.":"D.app.theme.";r[k]=cell?pv(src+k,opts):getPath(src+k)});return r}
+// The one reader of the theme's picks for the phone's options now: every module asks it, none reads D.app.theme or D.wall.theme for a value
+function wallTheme(){return wallThemeAt(scopeNow())}
 // A token's value as the phone resolves it now (the look, the mode, the knobs, Reduced): what a script reads in place of a literal
 function themeVar(name){return getComputedStyle(ph).getPropertyValue(name).trim()}
 // A duration token in ms (a script's animate() or its frame loop reads its length here: Reduced and Cuts reach it)
@@ -525,7 +528,7 @@ function themeAdditions(){var out=[],seen={},tok=function(set,name){return set&&
 // Every token's value for a mode and the knobs' picks ({look, accent, ...}; missing = the wall's), laid in Unity's order
 function themeResolve(mode,picks){var out={},lay=function(set){THEME_KINDS.forEach(function(k){(set&&set[k]||[]).forEach(function(t){out[t.name]=t.value})})};
   lay(D.theme.shared);lay(D.theme.card);lay(themeModeSet(D.theme,mode));
-  var wt=wallTheme(),look=themeOption("look",picks&&picks.look||wt.look);
+  var wd=wallThemeAt(null),look=themeOption("look",picks&&picks.look||wd.look),wt=wallThemeAt({style:look&&look.option,mode:mode});
   THEME_KNOBS.forEach(function(k){var name=k==="look"?(look&&look.option):(picks&&picks[k])||(look&&look.picks&&look.picks[k])||wt[k],o=themeOption(k,name);if(!o)return;
     lay(o.shared);lay(themeModeSet(o,mode))});
   /* the text step last: every size times it */

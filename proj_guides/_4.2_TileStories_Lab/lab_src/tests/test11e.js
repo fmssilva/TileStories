@@ -24,6 +24,7 @@
 //   40 px with its words kept whole, labels forced to capitals, a literal put back in the dock's CSS, the guide slot emptied, the Start
 //   at 12 px, an inline <svg> in dock.js: every group turns red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!process.env.MUTATE;
 (async () => {
@@ -35,8 +36,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
-    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.look="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});' +
+    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
+    'Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});ui.tab="card";ui.level=9;renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
@@ -46,7 +47,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     console.log('MUTATION: page chips with their dot; the band on --ts-top-fade; the tip on glass; the skeleton on the surface; segments 40 px breaking words; labels in capitals; the guide slot emptied; Start 12 px; a literal and an <svg> in the scanned files');
   }
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
-  const prof = async (look, mode, text) => { await tap(`#pbar [data-pf="look|${look}"]`); await tap(`#pbar [data-pf="mode|${mode}"]`); if (text) await tap(`#pbar [data-pf="text|${text}"]`) };
+  const prof = async (look, mode, text) => { await bar(p, 'style', look); await bar(p, 'mode', mode); if (text) await bar(p, 'text', text) };
   const tok = (prop, name) => R(`(function(){var e=document.createElement("div");e.style.setProperty(${JSON.stringify(prop)},"var(${name})");ph.appendChild(e);var v=getComputedStyle(e).getPropertyValue(${JSON.stringify(prop)});e.remove();return v})()`);
   const cs = (sel, prop, pseudo) => R(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});return e?getComputedStyle(e${pseudo ? ',' + JSON.stringify(pseudo) : ''}).getPropertyValue(${JSON.stringify(prop)}):"(none)"})()`);
   const has = sel => R(`!!ph.querySelector(${JSON.stringify(sel)})`);
@@ -81,7 +82,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [cues] ----------
   await prof('premium', 'light');
   const cueTint = await R('themeResolve("light",{})["--ts-tint-cue"]');
-  await tap('#pbar [data-pf="motion|reduced"]');
+  await bar(p, 'motion', 'reduced');
   await R('goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=600;""'); await W(500);
   await R('hintNavbar(document.getElementById("navbar"));""'); await W(900);
   const want = await R('(function(){var e=document.createElement("div");e.style.boxShadow="0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-cue) * 1%),transparent)";ph.appendChild(e);var v=getComputedStyle(e).boxShadow;e.remove();return v})()');
@@ -89,7 +90,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const ink = await rgbOf('--ts-ink');
   await W(2700);
   const after = await J('(function(){var nb=document.getElementById("navbar");return JSON.stringify({ring:getComputedStyle(nb).boxShadow,tip:!!ph.querySelector(".hinttip")})})()');
-  await tap('#pbar [data-pf="motion|phone"]');
+  await bar(p, 'motion', 'phone');
   await R('ui.kit.toast=true;goScreen("kit");renderAll(false);""'); await W(400);
   const toastBg = await cs('.ts-kit__screen .ts-message--toast', 'background-color'), glass = await tok('background-color', '--ts-app-glass');
   ok('[cues] G16: --ts-tint-cue is 60 and the bar\'s ring is the accent at that tint', +cueTint === 60 && held.ring === want, { cueTint, ring: held.ring, want });
@@ -117,7 +118,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await prof('premium', 'light', 'xl'); await openSet();
   const xl = await J('(function(){var g=[].slice.call(ph.querySelectorAll(".vset .ts-seg"));return JSON.stringify({n:g.length,cut:g.filter(function(s){return!s.classList.contains("ts-seg--list")&&[].some.call(s.querySelectorAll(".ts-seg__item span"),function(x){return x.scrollWidth>x.clientWidth+1})}).map(function(s){return s.parentNode.className}),broken:g.filter(function(s){return[].some.call(s.querySelectorAll(".ts-seg__item span"),function(x){var w=x.textContent.split(/\\s+/);var r=document.createRange();r.selectNodeContents(x);return x.getClientRects().length&&[].some.call(w,function(word){return false})&&getComputedStyle(x).overflowWrap!=="normal"})}).length,lists:g.filter(function(s){return s.classList.contains("ts-seg--list")}).map(function(s){return{p:s.parentNode.className,dir:getComputedStyle(s).flexDirection,check:!!s.querySelector(".ts-seg__item--on svg.ts-icon")}})})})()');
   ok('[segmented] G22: at Text XL no segment\'s word is cut or broken (words wrap only at a space), and a group whose word does not fit is a list of rows with a ✓', xl.n >= 8 && !xl.cut.length && !xl.broken && xl.lists.length >= 1 && xl.lists.every(l => l.dir === 'column' && l.check), xl);
-  await tap('#pbar [data-pf="text|m"]'); await W(300);
+  await bar(p, 'text', 'm'); await W(300);
   const px = async (sel) => {
     const r2 = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});e.scrollIntoView({block:"center"});var b=e.getBoundingClientRect();return JSON.stringify({x:b.left,y:b.top,w:b.width,h:b.height})})()`); await W(150);
     const png = (await p.screenshot({ clip: { x: Math.floor(r2.x) - 6, y: Math.floor(r2.y + r2.h / 2) - 2, width: 12, height: 4 } })).toString('base64');
@@ -183,7 +184,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [floor] ----------
   await prof('premium', 'light', 's'); await R('closeOverlays();goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(400);
   const floor = await J('(function(){var f=function(s){var e=scr.querySelector(s);return e?parseFloat(getComputedStyle(e).fontSize):null};var gb=scr.querySelector(".gblock");if(gb)gb.scrollIntoView({block:"center"});return JSON.stringify({start:f(".gstart"),small:f(".gblock small"),b:f(".gblock b")})})()');
-  await tap('#pbar [data-pf="text|m"]');
+  await bar(p, 'text', 'm');
   ok('[floor] at Text S the hero\'s Start and the Guide block\'s words are 13 px or more', floor.start >= 13 - 0.01 && floor.small >= 13 - 0.01 && floor.b >= 13, floor);
 
   // ---------- [icons] ----------

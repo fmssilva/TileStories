@@ -107,7 +107,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   ok('...its Edit in › opens 4.1 Card at Card layout and top band, where its one control is', went[0] === 'card' && went[1] && went[2], went);
 
   // ---------- 5. D23 by real clicks: the app's default, the wall's override slot by slot, Reset ----------
-  const ph = () => R('var r=document.getElementById("ph");[/ts-accent-(\\w+)/.exec(r.className)&&/ts-accent-(\\w+)/.exec(r.className)[1],/ts-mode-(\\w+)/.exec(r.className)&&/ts-mode-(\\w+)/.exec(r.className)[1],JSON.stringify(D.app.theme),JSON.stringify(D.wall.theme)]');
+  const ph = () => R('var r=document.getElementById("ph");[/ts-accent-(\\w+)/.exec(r.className)&&/ts-accent-(\\w+)/.exec(r.className)[1],/ts-mode-(\\w+)/.exec(r.className)&&/ts-mode-(\\w+)/.exec(r.className)[1],JSON.stringify({accent:pv("D.app.theme.accent"),mode:D.app.theme.mode}),JSON.stringify(Object.keys(D.wall.theme).reduce(function(o,k){o[k]=pv("D.wall.theme."+k);return o},{})),pv("D.app.theme.accent",{style:"premium",mode:"light"})]');
   await p.click('.utabs [data-tab="app"]'); await W(150); await R('ui.level=1;ui.op={"n:1.2":true,"ap:look":true};renderEditor()');
   const u0 = await R('undoCan().undo');
   await p.click('[data-set="@D.app.theme.accent"][data-v="garden"]'); await W(250);
@@ -126,7 +126,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   await p.click('.utabs [data-tab="places"]'); await W(200); await R('ui.level=1;ui.op={"n:3.1":true,"wall:theme":true};renderEditor()');
   await p.click('[data-set="wallTheme.accent"].sct.own'); await W(250);
   const a4 = await ph();
-  ok('...its Overridden · Reset (a real click) clears the wall\'s accent: the phone falls back to the app\'s Garden, and the wall declares nothing', a4[0] === 'garden' && a4[3] === '{}', a4);
+  ok('...its Overridden · Reset (a real click) clears the wall\'s accent: the phone falls back to the app\'s own value for the options it shows, and the wall declares nothing (the app\'s Garden was written in Light\'s cell: Dark keeps Heritage, call 33)', a4[0] === JSON.parse(a4[2]).accent && a4[0] === 'heritage' && a4[4] === 'garden' && a4[3] === '{}', a4);
   await R('undo()'); await W(250);
   const a5 = await ph();
   ok('...Undo puts the wall\'s own Azulejo back (one step)', a5[0] === 'azulejo' && JSON.parse(a5[3]).accent === 'azulejo', a5);

@@ -9,7 +9,7 @@ M3 = os.path.join(D, '..', '..', 'mascote', '3d')
 
 # the order is the load order: a module may use what an earlier one sets up at load, and the points are joined in this order
 MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', 'src/core/state.js', 'src/core/words.js',
-           'src/core/content.js', 'src/core/util.js', 'src/core/ext.js', 'src/core/undo.js', 'src/core/theme.js', 'src/core/profile.js', 'src/services/language.js', 'src/services/motion.js', 'src/screen/router.js', 'src/editor/components.js', 'src/editor/kit.js', 'src/editor/tree.js', 'src/editor/shell.js', 'src/editor/plan.js',
+           'src/core/content.js', 'src/core/util.js', 'src/core/ext.js', 'src/core/undo.js', 'src/core/scope.js', 'src/core/theme.js', 'src/core/profile.js', 'src/services/language.js', 'src/services/motion.js', 'src/screen/router.js', 'src/editor/components.js', 'src/editor/kit.js', 'src/editor/tree.js', 'src/editor/shell.js', 'src/editor/plan.js',
            'src/editor/json.js', 'src/editor/card-tab.js', 'src/editor/demo.js', 'src/editor/global-tab.js',
            'src/editor/selftest-texts.js', 'src/phone/shell.js', 'src/screen/device.js',
            'src/components/registry.js', 'src/components/buttons.js', 'src/components/chips.js', 'src/components/controls.js', 'src/components/lists.js',

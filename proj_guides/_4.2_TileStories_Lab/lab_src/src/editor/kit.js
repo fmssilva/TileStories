@@ -99,27 +99,28 @@ function note(html,kind){return '<div class="note'+(kind?" "+kind:"")+'">'+html+
 // value over Premium, bold + a blue bar + ↺ (its reset attribute deletes that value)
 function lookMark(where,own,resetAttrs){return own?'<span class="sct own" '+resetAttrs+' role="button" tabindex="0" title="'+esc(where)+' has its own value over Premium: ↺ resets it">'+esc(where)+' ↺</span>':'<span class="sct" title="Saved in '+esc(where)+' (the profile bar)">'+esc(where)+'</span>'}
 
-/* ---------- the path controls (a row's control on a path of D: "@D.x.y") ---------- */
+/* ---------- the path controls (a row's control on a path of D: "@D.x.y"): each reads with pv, the cell of the profile bar's options when
+   the path is declared (core/scope.js); the Editor writes it with scopeSet (editor/card-tab.js) ---------- */
 function pval(v){return v==="true"?true:v==="false"?false:v}
-function pseg(path,vals,labels){return seg("@"+path,vals,labels,String(getPath(path)))}
-function psel(path,opts){return sel("@"+path,opts,String(getPath(path)))}
-function pslider(path,min,max,step){return slider("@"+path,min,max,step,getPath(path))}
+function pseg(path,vals,labels){return seg("@"+path,vals,labels,String(pv(path)))}
+function psel(path,opts){return sel("@"+path,opts,String(pv(path)))}
+function pslider(path,min,max,step){return slider("@"+path,min,max,step,pv(path))}
 
 /* ---------- the profile bar (THEME_MAP.md §3-4; W's renderProfileBar): one line above the tabs ----------
-   Look · Mode · Audience · Time · Text · Motion · Language (Auto: no pick). Each choice is the visitor's (P.profile, the same field Settings and Who's
+   Style (its label still Look) · Mode · Audience · Visit length (its label still Time) · Text · Motion · Language (Auto: no pick). Each choice is the visitor's (P.profile, the same field Settings and Who's
    exploring write: setProfile), previews on the phone at once, and scopes the design rows: App › Free colours save into its look and
    mode. The device and camera switches stay on the preview bar over the phone. Lab-only: the Editor's tool, never in Unity. */
-var PBAR_LABEL={look:{auto:"Auto",premium:"Premium",playful:"Playful"},mode:{phone:"Phone",light:"Light",dark:"Dark"},audience:{family:"Family 7-11",explorer:"Explorer",expert:"Expert"},
-  time:{quick:"Quick",classic:"Classic",deep:"Deep"},text:{phone:"Phone",s:"S",m:"M",l:"L",xl:"XL"},motion:{phone:"Phone",reduced:"Reduced"},lang:{"":"Auto"}};
+var PBAR_LABEL={style:{auto:"Auto",premium:"Premium",playful:"Playful"},mode:{phone:"Phone",light:"Light",dark:"Dark"},audience:{family:"Family 7-11",explorer:"Explorer",expert:"Expert"},
+  length:{quick:"Quick",classic:"Classic",deep:"Deep"},text:{phone:"Phone",s:"S",m:"M",l:"L",xl:"XL"},motion:{phone:"Phone",reduced:"Reduced"},lang:{"":"Auto"}};
 /* the motion the phone shows now (services/motion.js's level), beside the visitor's pick */
 var PBAR_MOTION={follow:"Moving",calm:"Calm",reduced:"Still"};
 function profileBar(){var r=profileNow(),p=P.profile,looks=["auto"].concat(themeOptions("look").map(function(o){return o.option})),langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code});
   var grp=function(k,label,tip,vals,cur,lock,extra){return '<div class="pgrp" data-pgrp="'+k+'" title="'+esc(tip)+'"><span class="pl">'+label+'</span>'+
       segOf(vals.map(function(v){return{attrs:'data-pf="'+k+'|'+v+'"',label:esc(PBAR_LABEL[k]&&PBAR_LABEL[k][v]||v.toUpperCase()),on:cur===v,off:lock&&cur!==v}}),"pseg")+(extra||"")+'</div>'};
-  return grp("look","Look","The visitor's look; the design rows save into it. Auto: the audience's ("+r.look+" now)",looks,p.look,false,p.look==="auto"?'<span class="pauto">'+esc(PBAR_LABEL.look[r.look]||r.look)+'</span>':"")+
+  return grp("style","Look","The visitor's look; the design rows save into it. Auto: the audience's ("+r.style+" now)",looks,p.style,false,p.style==="auto"?'<span class="pauto">'+esc(PBAR_LABEL.style[r.style]||r.style)+'</span>':"")+
     grp("mode","Mode","The visitor's light or dark; colours save into the mode shown ("+r.mode+" now)",PROFILE_MODES,p.mode,false,p.mode==="phone"?'<span class="pauto">'+esc(PBAR_LABEL.mode[r.mode])+'</span>':"")+
     grp("audience","Audience","Who's exploring (age band "+r.ageBand+"): App › Profiles › Audience is its definition",PROFILE_AUDIENCES,r.audience)+
-    grp("time","Time",r.timeLocked?"Expert forces Deep: Expert content is denser and longer":"The visit's time (empty: the audience's own)",PROFILE_TIMES,r.time,r.timeLocked,r.timeLocked?'<span class="pauto plock">Expert: Deep</span>':"")+
+    grp("length","Time",r.lengthLocked?"Expert forces Deep: Expert content is denser and longer":"The visit's time (empty: the audience's own)",PROFILE_LENGTHS,r.length,r.lengthLocked,r.lengthLocked?'<span class="pauto plock">Expert: Deep</span>':"")+
     grp("text","Text","Text size: every text, one step (S 0.9, M 1, L 1.2, XL 1.36); Phone previews as M",PROFILE_TEXTS,p.text)+
     grp("motion","Motion","Reduce Motion: the phone's, or still. Now "+motionLevelOf(r.motion)+(r.motion.why?", by "+r.motion.why:"")+" (the wall's Motion level: App › Depth and motion; the phone's: the preview bar)",PROFILE_MOTIONS,p.motion,false,
       '<span class="pauto">'+esc(PBAR_MOTION[motionLevelOf(r.motion)])+(r.motion.why?" · "+esc(r.motion.why):"")+'</span>')+

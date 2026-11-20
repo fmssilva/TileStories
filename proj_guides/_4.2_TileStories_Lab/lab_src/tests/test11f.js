@@ -22,6 +22,7 @@
 // MUTATE=1: the ✦ menu drawn with its old markup, the chip class stripped from Ask's suggestions, the eyebrow put back on one line under
 //   Aa, a glyph set put back in sections.js: [guide-parts], [cchips], [dock-xl] and [sicon] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!process.env.MUTATE;
 (async () => {
@@ -36,8 +37,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     'LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";P.profile.motion="phone";' +
     'D.guide.voice.set="device";D.guide.panel="dock";D.guide.mascot=true;D.guide.chips=true;D.guide.pSpeed=true;D.guide.pWords="prompter";D.guide.captions=true;D.wall.camCfg.chips=true;' +
     'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});renderAll(false);""';
-  const pf = async (k, v) => { await tap(`#pbar [data-pf="${k}|${v}"]`); };
-  await R(reset); await pf('look', 'premium'); await pf('mode', 'light'); await pf('text', 'm');
+  const pf = async (k, v) => { await bar(p, k, v); };
+  await R(reset); await pf('style', 'premium'); await pf('mode', 'light'); await pf('text', 'm');
   if (M) {
     await R('gbMenuHtml=function(){return\'<div class="gbmenu" role="menu">\'+gbItems().map(function(k){return\'<button type="button" role="menuitem" data-gbgo="\'+k+\'">\'+uiIcon(GBICO[k])+\'<span>\'+TXH("gb_"+k)+\'</span></button>\'}).join("")+\'</div>\'};' +
       'var __o=camLayer;camLayer=function(){__o();ph.querySelectorAll("[data-cchip]").forEach(function(c){c.className=""})};' +
@@ -112,7 +113,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   ];
   const rgBad = []; let rgN = 0;
   for (const [look, mode] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) {
-    await R(reset); await pf('look', look); await pf('mode', mode);
+    await R(reset); await pf('style', look); await pf('mode', mode);
     for (const [row, sc, cs] of RG) {
       if (sc === 'menu') await menu(); else if (sc === 'mini') { await R(reset); await R(SC.dockMini('paper')); await W(500) } else if (sc === 'dock') { await R(reset); await R(SC.dockOpen('ink')); await W(500) } else await show(sc);
       const got = await J(`(function(){var res=function(prop,t){var e=document.createElement("div");e.style.setProperty(prop,"var("+t+")");ph.appendChild(e);var v=getComputedStyle(e).getPropertyValue(prop);e.remove();return v};
@@ -120,7 +121,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
       got.forEach(([sel, prop, v, t], k) => { const alt = cs[k][3]; if (look === 'playful' && alt && alt.playful === null) return; rgN++; if (v !== t) rgBad.push(`${look} ${mode} | ${sel} ${prop} ${v} (want ${t})`) });
     }
   }
-  await R(reset); await pf('look', 'premium'); await pf('mode', 'light');
+  await R(reset); await pf('style', 'premium'); await pf('mode', 'light');
   ok(`[reach-guide] every guide part of WHAT 2 (${RG.length} rows of §4), ${rgN} values in Premium and Playful x light and dark (the profile bar): each equals its token as resolved for that profile`, rgBad.length === 0 && rgN > 60, rgBad.slice(0, 8));
   const cm = fs.readFileSync(path.join(__dirname, '..', 'COMPONENT_MAP.md'), 'utf8'), t4 = cm.slice(cm.indexOf('## 4 · The reach test'), cm.indexOf('## 5 ·'));
   const g4 = t4.slice(t4.indexOf('| **The guide**')), rows4 = (g4.match(/^\| [^*|][^|]*\|/gm) || []).map(r => r.slice(2, -1).trim()), miss4 = RG.map(r => r[0]).filter(r => rows4.indexOf(r) < 0);

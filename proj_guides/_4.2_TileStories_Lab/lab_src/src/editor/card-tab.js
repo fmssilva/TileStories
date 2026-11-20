@@ -33,7 +33,7 @@ function edCardDoc(part){var h="";if(part==="guide")return pipe("edCard.html",h,
     var body=langCodes().map(function(lg,j){return row("Name · "+lg.toUpperCase(),kField('data-path="D.card.sections.'+i+'.name.'+lg+'" value="'+esc(sec.name[lg]||"")+'"'),j?"":"The word on the Navigation Bar and the section's eyebrow.")}).join("")+
      row("Icon",'<div class="assets">'+SECTION_ICONS.map(function(k){return'<button type="button" data-secicon="'+sec.id+'|'+k+'" aria-pressed="'+(sec.icon===k)+'" style="background:#2E2E2E;color:#EEE;display:grid;place-items:center;width:34px;height:30px">'+sicon(k,16)+'</button>'}).join("")+'</div>',"Its icon on the bar.")+
      row("Colour",'<div class="assets">'+SCOLOURS.map(function(c){return'<button type="button" class="cv '+themeClasses()+'" data-seccol="'+sec.id+'|'+c[0]+'" aria-pressed="'+(sec.colour===c[0])+'" title="'+c[1]+'" style="background:'+colVar(c[0])+';width:30px;height:26px"></button>'}).join("")+'</div>',"A theme colour: the bar icon, the eyebrow, the tint, the family colour of its elements.")+
-     row("Start",seg("@D.card.sections."+i+".start",["inherit","tiles","wave","arches","plain"],["As configured","Tiles","Wave","Arches","Plain"],sec.start),"Override the Sections config for this section only.")+
+     row("Start",seg("@D.card.sections."+i+".start",["inherit","tiles","wave","arches","plain"],["As configured","Tiles","Wave","Arches","Plain"],pv("D.card.sections."+i+".start")),"Override the Sections config for this section only.")+
      row("On the bar",seg("@D.card.sections."+i+".shown",["true","false"],["Shown","Hidden"],String(sec.shown)),"Hidden: the section and its blocks stay off every card.")+
      '<div class="sub2">Blocks this section holds by default</div><div class="filters">'+LIB.map(function(r){var mine=sec.kinds.indexOf(r[1])>=0;return'<button class="chip" type="button" data-seckind="'+sec.id+'|'+esc(r[1])+'" aria-pressed="'+mine+'">'+esc(r[1])+'</button>'}).join("")+'</div>'+
      '<div class="note">Each block kind lives in one section; tapping a block here moves it from its old section. A place can put one block elsewhere (Places › Card). The blocks themselves: Blocks.</div>'+
@@ -74,14 +74,14 @@ function edCardDoc(part){var h="";if(part==="guide")return pipe("edCard.html",h,
   return pipe("edCard.html",h);}
 /* reuse the Blocks bodies (motion, interaction, effects, elements, patterns) by rendering edCardV3 and lifting them out */
 function extractInner(html,id){var d=document.createElement("div");d.innerHTML=html;var f=d.querySelector('[data-fo="'+id+'"] > .inner');return f?f.innerHTML:""}
-on("setOpt.answer",function(key,v){if(key[0]==="@"){var path=key.slice(1);setPath(path,pval(v));
+on("setOpt.answer",function(key,v){if(key[0]==="@"){var path=key.slice(1);scopeSet(path,pval(v));
     if(path.indexOf("D.card.sections.")===0){var sid=D.card.sections[+path.split(".")[3]].id;ui.sel.layer="section";ui.sel.section=sid;renderAll(true);show("card","sec:"+sid);return true}
     if(path.indexOf("D.card.blockDefs.")===0){renderAll(true);var b=D.poi.card.filter(function(x){return x.kind===ui.sel.blockDef})[0];show("card",b?"b:"+b.id:null);return true}
     renderAll(true);show("card");return true}});
 ed.addEventListener("change",function(e){var t=e.target,k=t.dataset.sel;if(!k)return;
   if(k[0]==="@"){e.stopImmediatePropagation();setOpt(k,t.value);return}},true);
-ed.addEventListener("input",function(e){var t=e.target;if(t.dataset.path){e.stopImmediatePropagation();setPath(t.dataset.path,t.value);renderPhone(true);refreshJsonV4();return}
-  if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();var v=parseFloat(t.value);if(isNaN(v))return;setPath(t.dataset.num.slice(1),v);ed.querySelectorAll('[data-num="'+t.dataset.num+'"]').forEach(function(o){if(o!==t)o.value=v});renderPhone(true);refreshJsonV4()}},true);
+ed.addEventListener("input",function(e){var t=e.target;if(t.dataset.path){e.stopImmediatePropagation();scopeSet(t.dataset.path,t.value);renderPhone(true);refreshJsonV4();return}
+  if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();var v=parseFloat(t.value);if(isNaN(v))return;scopeSet(t.dataset.num.slice(1),v);ed.querySelectorAll('[data-num="'+t.dataset.num+'"]').forEach(function(o){if(o!==t)o.value=v});renderPhone(true);refreshJsonV4()}},true);
 ed.addEventListener("change",function(e){var t=e.target;if(t.dataset.num&&t.dataset.num[0]==="@"){e.stopImmediatePropagation();renderEditor();show("card")}},true);
 /* ----- Detail Card tab: blocks as accordions, feedback, dividers pool, Card Controls ----- */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;

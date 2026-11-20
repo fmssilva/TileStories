@@ -20,7 +20,7 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guide\\.(azuGlaze|
 /* Editor: Guide tab > Azu > Mascot source = Tile of light: Glaze, Pattern, Light, Corners, Preview */
 var azuPrev={key:null};
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;azuApply();
-  if(D.guide.azuStyle==="light"){var r=rowEl(d,"s7mascot","Mascot source");
+  if(pv("D.guide.azuStyle")==="light"){var r=rowEl(d,"s7mascot","Mascot source");
     /* drawn again only when the style changes (an Editor render is not a reason to draw) */
     var key=[D.guide.azuGlaze,D.guide.azuMotif,D.guide.azuLight,D.guide.azuShape].join("|");
     if(azuPrev.key!==key){azuPrev={key:key,rest:AzuGL.still(0),lit:AzuGL.still(1)}}var rest=azuPrev.rest,lit=azuPrev.lit;

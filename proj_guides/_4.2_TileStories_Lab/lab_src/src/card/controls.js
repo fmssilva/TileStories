@@ -11,7 +11,7 @@ var DOTS='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" ar
 function shownOnCard(s){return s&&s.shown!==false&&D.poi.poiSec[s.id]!=="hide"}
 function shownOnBar(s){return s&&s.shown===true&&D.poi.poiSec[s.id]!=="hide"}
 var SEC_STARTS=[["tiles","Tiles"],["wave","Wave"],["arches","Arches"],["skyline","Skyline"],["fade","Fade (the tint only)"],["plain","Plain (no edge, no tint)"],["own","Own strip picture"]];
-function startOpts(withInherit){var o=SEC_STARTS.slice();D.blocks.effects.filter(function(f){return f.grp==="edge"&&["e_wave","e_tiles","e_arches","e_skyline"].indexOf(f.id)<0}).forEach(function(f){o.push([f.id,f.name+" (Card effects)"])});return withInherit?[["inherit","As configured ("+D.card.secCfg.start+")"]].concat(o):o}
+function startOpts(withInherit){var o=SEC_STARTS.slice();D.blocks.effects.filter(function(f){return f.grp==="edge"&&["e_wave","e_tiles","e_arches","e_skyline"].indexOf(f.id)<0}).forEach(function(f){o.push([f.id,f.name+" (Card effects)"])});return withInherit?[["inherit","As configured ("+pv("D.card.secCfg.start")+")"]].concat(o):o}
 
 /* ----- the Editor: Card ----- */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
@@ -110,7 +110,8 @@ var SECTIONS0=JSON.stringify(D.card.sections);
 /* ----- the phone: stops, accent, roundness, strips ----- */
 on("stopTop.answer",function(st){var H=devH();if(st==="closed")return;if(devLand())return 0;if(st==="peek")return H-64;if(st==="full")return D.card.cardCfg.fullHeight==="strip"?42:0});
 /* sections on the card: the merged starts, the dividers between sections, Next Up, the order with Sources last */
-function startOf(sec){return sec.start==="inherit"?D.card.secCfg.start:sec.start}
+// A section's start for the phone's options (core/scope.js: a named look, its cells by style and audience); "inherit" = Sections' own
+function startOf(sec){var own=pv("D.card.sections."+D.card.sections.indexOf(sec)+".start");return own==="inherit"?pv("D.card.secCfg.start"):own}
 function ownStrip(){return '<div class="ownstrip" style="height:24px;background:repeating-linear-gradient(90deg,var(--fam) 0 12px,color-mix(in srgb,var(--fam) 35%,transparent) 12px 24px)"></div>'}
 on("cardScreen.before",function(){ui._gseen={}});
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;
@@ -119,7 +120,7 @@ on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML
   secs.forEach(function(x,i){var sid=x.dataset.ref.slice(4),sec=secById(sid);if(!sec)return;var st=startOf(sec);
     /* the rim: on the first block under Cards (one rim, never two: D5), the block frame's rim */
     if(D.card.secCfg.look==="cards"&&D.card.secCfg.rim&&i===0){var b0=x.querySelector(".bprev");if(b0)b0.classList.add("ts-frame","ts-frame--rim")}
-    if(i>0&&D.card.secCfg.look==="open"&&D.card.secCfg.divSec!=="none"&&(st==="fade"||st==="plain")){var f=effectById(D.card.secCfg.divSec),dv=document.createElement("div");dv.className="secdiv";dv.innerHTML=D.card.secCfg.divSec==="own"?ownStrip():f?(f.grp==="edge"?edgeSvg(f):lineSvg(f)):"";x.parentNode.insertBefore(dv,x)}
+    var divSec=pv("D.card.secCfg.divSec");if(i>0&&D.card.secCfg.look==="open"&&divSec!=="none"&&(st==="fade"||st==="plain")){var f=effectById(divSec),dv=document.createElement("div");dv.className="secdiv";dv.innerHTML=divSec==="own"?ownStrip():f?(f.grp==="edge"?edgeSvg(f):lineSvg(f)):"";x.parentNode.insertBefore(dv,x)}
     if(D.card.secCfg.nextUp&&D.card.cardCfg.layout!=="accordion"){var ri=-1;runs.forEach(function(r,k){if(r.sec.id===sid&&ri<0)ri=k});var nx=runs[ri+1],nb=nx&&nx.blocks[0];
       /* Next up (Sections › Next Up): its component (components/card.js); its button's hook data-act="nextsec:<id>" */
       x.insertAdjacentHTML("beforeend",nb?compHtml("nextUp",{eyebrow:TXT("nav_next_up"),title:L(nx.sec.name)+" · "+nb.kind,line:pages?"":fmt(TXT("nav_next_up_position"),D.poi.card.indexOf(nb)+1,total),button:{label:TXT("nav_next_button")+" ›",act:"nextsec:"+nx.sec.id}}):compHtml("nextUp",{end:TXT("nav_next_up_done")}))}});

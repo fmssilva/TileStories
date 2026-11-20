@@ -1,48 +1,37 @@
-# Plan tracker: Lab round P3.4b3 · the literals no round owns, the ratchet at zero, publish runs the checks, the Halo ring
+# Plan tracker: Lab round P3.5b1 · the scope core (one resolver, one write, cells per option, no visible change)
 
-Brief: `__AI_worker.md` "And now". Lab: `_4.2_TileStories_Lab/lab_src`. No git writes. No FULL run; close on the self-test over every
-walk (bad=0), `run_tests.js --core`, test10t, test11b, test11h, test11i and every other edited non-core test alone. Power: check
-before every timed run (2 = mains). Before: `git archive c6fadbc` in scratchpad `p34b3/before` on 8643 (stop it at the end).
-Ratchet before: 15 / 3 / 32 / 12, 27 regions in 23 files. Unity lint before: 226 items.
+Brief: `__AI_worker.md` "And now" (+ the coordinator's call-34 change: no "what shows" cells; Shown / hidden / Keep-Skip stay for b6).
+Lab: `_4.2_TileStories_Lab/lab_src`. No git writes. Close on: self-test bad=0, `run_tests.js --core`, test11k, test11l, the 19 bar
+tests and every other edited non-core test alone. Power before every timed run (2 = mains). Before copy: `git archive HEAD` in
+scratchpad `p35b1/before` on 8643 (stop it at the end). Build before: every check 0.
 
 ## Decisions (autonomous)
-- **Halo:** the ring stays the Accent ring in both options (`--ts-tint-focus` 100: Halo no longer lowers it). The halo is a new tint
-  `--ts-tint-focus-halo` (0 under Accent; Halo = `--ts-tint-cue`) drawn by ONE element per ts-app root, `.ts-focushalo`, placed by
-  `phone/shell.js` (not core/theme.js: the Node tests run theme.js without a DOM) over the focused control (its box grown by the ring: offset + width), its soft box-shadow outside it (`unity: sprite`).
-  Why an element: a box-shadow on the control would tint the 2 pt gap (inside the ring) and replace the control's own shadows (the
-  chip's edge and selected ring); a pseudo-element collides with `.ts-chip::before`, `.ts-btn--s::before`. Unity: a second outline element.
-- **Reactions' home:** a new `mascot/reactions.css`, one DATA region: every reaction's keyframes, length and curve (giggle, spin, jump,
-  laugh, fall, eat, drink, the blink, the prop's use and the water's drain, the flinch, the shake), each rule naming both drawings
-  (`:is(svg,.azgl)`; the flinch and shake keep `>*`), one rule for the jump and the walker's arrival, every keyframe tagged `tween:`.
-  azu-gl.css's copies and present.css's DATA go. The moves go onto tokens: the walk (`top`/`right`) slower + emphasis / in-out, the
-  turn slow, the mood change fade / duration, the peek's rise slower + emphasis, the prop's entrance slow + emphasis and its pulse the
-  pulse token, the bubble duration + ease, the GL entrance the 2D's (`azenter`, pulse + emphasis, one rule in person.css).
-  The brows' ink: a DATA region in azu2d.css (AZ_ART.ink's value; the brows outside `.mascot` stay unstroked as today).
-  The flinch and shake stay on `>*` (the mascot's arm moves with them, as before).
-  Shadows: the prop and the bubble on `--ts-shadow-raised` + `unity: sprite`.
-- **Wall markers:** drawn as the camera's pins (world/camera-ask.css's `.cpin`, the same screen): pin `--ts-wall-mark` with
-  `--ts-chrome-glass-hero` ink (a lit pin), ring `--ts-chrome-line-hero` (space-1), shadow the top shade (`unity: sprite`); the name on
-  `--ts-chrome-glass-hero` / `--ts-on-scrim` at `--ts-size-eyebrow`; dim the plain pin (`--ts-on-scrim`); found the Locate teal to clear
-  over `--ts-duration-long` + `--ts-ease`; the pin's pulse `--ts-duration-pulse` + in-out. (First tried the wall-label pair: the name
-  turned light beside the other points' dark names on the same wall; moved to the camera pins' roles.)
-- **Editor previews:** `.az3dgen` (11 px), `.az3dpick img`, `.azprev` (img, figcaption) are the Editor's chrome: LAB ONLY. `.azstill` stays.
-- **Ratchet:** the four kinds strict everywhere (any literal outside a region fails); the json holds the regions only.
-- **publish.py:** `build.py` gets `CHECKS` + `run_checks()`; `publish.py --stage/--json` runs it first and refuses on a failure.
-- **Lint tags:** the lint honours `unity: sprite` on drop-shadow filters, dashed borders and outlines, `unity: inherits` on `inherit`
-  (USS inherits text), and `outline:none` draws nothing. present.css: `.gdfinger`, `.gdfound.edge::after`, the glint, `.gdtail`,
-  the seek ring, `.gdshowme` tagged; inherit ×3 tagged or on a token.
-- **Tests:** new `tests/test11j.js` ([halo] [reactions] [zero] [publish]); test11i's Halo checks and test11h's ratchet fixture follow.
+- **Cells in place:** a declared field's value in D IS its cell table (`{"style:premium|mode:light": "heritage", ...}`), keyed by the
+  field's dimensions in the fixed order style, mode, lang, audience, length. A declared field holding a plain value is an error (pv throws).
+- **One read, one write for every path:** `pv(path)` = the cell for the phone's options (or "" when empty); an undeclared path reads
+  `getPath`. `scopeSet(path, v, {fill, at})` = the cell (fill: copy into empty cells only; default For everyone); undeclared = `setPath`.
+- **Options are data in their one owner:** style = the theme's look options, mode = the theme's modes, lang = the wall's languages,
+  audience = `D.app.audiences`' keys, length = `D.app.times`' keys.
+- **Kinds (call 33 g, call 34):** design = Style · Mode; words = Language · Audience. No "what shows" kind. Row declarations:
+  the card's named looks (secCfg start/divSec/divider/motion, sections.*.start, cardCfg.topBand) = Style · Audience (call 33 g's
+  D4 row); the mascot's character (azuStyle, azuModel) = Audience alone (1.1's column is one value per audience, whatever the style).
+- **Declared this round:** D.app.theme / D.wall.theme's 9 knobs (design; the wall field absent = the app's, D23), the 5 component
+  options with `varies` (design; Playful's component picks move into the Playful cells, compLookPick goes), the card's named looks,
+  the character (D.app.audiences.<a>.character moves into the cells; azCharApply goes).
+- **Stays this round (b3):** Playful's own KNOB picks and the audiences' named picks (roundness, density...) stay in R1's
+  chain `style pick > audience pick > cell`: moving the Style picks into the cells would let Expert's Sharp beat Playful's Round.
+- **Expansion:** `scopeExpandAll()` at boot's start and after a config load: every declared field's plain value into all its cells,
+  then the per-profile values into their own cells.
 
 ## Steps
-1. [x] Halo: theme.js token + knob + halo element; base.css rule; help notes; look (4 looks).
-2. [x] Reactions' home; moves on tokens; azu-gl.css / present.css copies gone; pixel diff + timing table.
-3. [x] sheet.css wall markers on tokens; look.
-4. [x] Editor previews LAB ONLY.
-5. [x] Ratchet strict, json regions only; THEME_MAP rule.
-6. [x] build.py CHECKS, publish.py runs them.
-7. [x] present.css leftovers + lint tags; lint before/after list.
-8. [x] delete tools/p34b_map.md, tools/p34b_literals.py.
-9. [x] Mosaics (before 8643 / after 8642), 4 looks.
-10. [x] tests/test11j.js + MUTATE; test11i, test11h updated.
-11. [x] Self-test all walks bad=0; `--core`; test10t, 11b, 11h, 11i, 11j alone.
-12. [x] Docs: THEME_MAP, README, COMPONENT_MAP §5, PROTOTYPE_STRUCTURE, LANG_MOTION_MAP, DESIGN_REVIEW, merge plan item 26, this tracker.
+- [x] 1. `core/scope.js` (dims, kinds, declarations, scopeKey, pv, scopeSet, scopeCells, scopeExpandAll) + `tests/test11k.js` (Node, MUTATE)
+- [x] 2. Readers through pv: profile.js (ctx split), theme.js (wallThemeAt), registry.js (compOpt), card controls/sections/blocks/chrome, selftest modelSig, mascot readers
+- [x] 3. Writes through scopeSet: card-tab.js @path rows, app-tab.js:71 wall theme, selftest curOf, kit pseg/psel/pslider read pv
+- [x] 4. Expansion + moves (components' Playful picks, character), tests that write declared fields directly -> scopeSet
+- [x] 5. Renames: P.profile.style / length, r.style / length / lengthLocked, lengthNow / lengthDef, word keys style_* / length_*, D.app.audiences.<a>.style / length, D.guide.panel captions
+- [x] 6. `tests/bar.js` + the 19 bar tests on it
+- [x] 7. azCharApply gone; the character read through pv
+- [x] 8. `tests/test11l.js` (baseline from HEAD on 8643, every combination; one cell changes one combination; MUTATE)
+- [x] 9. Pixel diff vs HEAD (390x844, Premium/Playful x light/dark, the listed screens)
+- [x] 10. Self-test bad=0, CORE, reruns
+- [x] 11. Docs: PROTOTYPE_STRUCTURE, STATE_MAP, THEME_MAP, README, merge plan item 33, this tracker

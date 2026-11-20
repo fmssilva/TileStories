@@ -61,25 +61,25 @@ var AzuGL=(function(){var cv=null,gl=null,U={},raf=0,st={morph:0,to:0,blink:0,mo
     still:function(morph,t){if(pv===null){var c=document.createElement("canvas");c.width=c.height=192;pv=make(c)||false}if(!pv)return null;paint(pv,t===undefined?4.5:t,morph,0,0,0);return pv.cv.toDataURL("image/png")},
     pixel:function(){if(!gl)return null;var px=new Uint8Array(4);gl.readPixels(96,96,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);return Array.from(px)}}})();
 /* Azu's state picks its form: listening, thinking and travelling turn it into light; moods tint it */
-function azuForm(){if(D.guide.azuStyle!=="light")return;var m=ph.querySelector(".mascot"),ts=m&&m.dataset.state,md=m&&m.dataset.mood;
+function azuForm(){if(pv("D.guide.azuStyle")!=="light")return;var m=ph.querySelector(".mascot"),ts=m&&m.dataset.state,md=m&&m.dataset.mood;
   AzuGL.set("to",G.azWalk?1:ts==="listening"?.85:(ts==="thinking"||(G.azThinkTill||0)>performance.now())?.6:md==="surprised"?.25:0);AzuGL.set("mood",md==="serious"?-1:md==="big"?.6:0)}
 setInterval(azuForm,120);
 /* the mouth: the same shapes the 2D Azu uses, as an opening */
 on("azMouth.after",function(m,shape){AzuGL.set("talk",{A:1,E:.55,O:.8,M:0,big:.7,chew:.4,surprised:.6}[shape]||0)});
 /* the guide's Azu: with Tile of light, the canvas replaces the drawing (the reactions move the canvas as they moved the drawing) */
-on("renderGuide.after",function(){if(D.guide.azuStyle!=="light")return;var m=ph.querySelector(".mascot"),c=AzuGL.canvas();if(!m||!c)return;
+on("renderGuide.after",function(){if(pv("D.guide.azuStyle")!=="light")return;var m=ph.querySelector(".mascot"),c=AzuGL.canvas();if(!m||!c)return;
   var sv=m.querySelector("svg");if(sv)sv.style.display="none";if(c.parentNode!==m)m.insertBefore(c,m.firstChild);m.classList.add("light");AzuGL.start()});
 /* ----- peek: Azu rises from behind the block being told (a box that clips at the block's top edge) ----- */
 function azPeek(el){var o=ph.querySelector(".azpeek");if(o)o.remove();el=el||stepEl(D.tour.guideSteps[G.i])||scr.querySelector('[data-ref^="b:"]');if(!el)return;var c=AzuGL.canvas();
   var box=document.createElement("div");box.className="azpeek";box.setAttribute("aria-hidden","true");var inner=document.createElement("div");inner.className="azpeek-in";
-  if(c&&D.guide.azuStyle==="light"){inner.appendChild(c);AzuGL.start()}else inner.innerHTML=MASCOT;box.appendChild(inner);
+  if(c&&pv("D.guide.azuStyle")==="light"){inner.appendChild(c);AzuGL.start()}else inner.innerHTML=MASCOT;box.appendChild(inner);
   /* in the scroller's content, just above the block's top edge: the block hides Azu until it rises (blocks clip their own overflow) */
   /* over the card, just above the block's top edge, following the block on the screen each frame (a sheet that moves, a scroll,
      a sticky section): the box clips Azu at the block's edge, so Azu rises from behind it */
   var mm=ph.querySelector(".mascot");if(mm)mm.style.visibility="hidden";
   ph.appendChild(box);var follow=function(){if(!box.isConnected)return;var r=el.getBoundingClientRect(),pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight;
     box.style.top=((r.top-pr.top)/q-52)+"px";box.style.left=((r.right-pr.left)/q-92)+"px";requestAnimationFrame(follow)};follow();requestAnimationFrame(function(){box.classList.add("up")});
-  setTimeout(function(){box.classList.remove("up");setTimeout(function(){box.remove();var m=ph.querySelector(".mascot");if(m){m.style.visibility="";if(c&&D.guide.azuStyle==="light")m.insertBefore(c,m.firstChild)}},700)},2600)}
+  setTimeout(function(){box.classList.remove("up");setTimeout(function(){box.remove();var m=ph.querySelector(".mascot");if(m){m.style.visibility="";if(c&&pv("D.guide.azuStyle")==="light")m.insertBefore(c,m.firstChild)}},700)},2600)}
 /* ----- walk into the wall: Azu leaves the panel as light, travels to the point on the wall, and becomes a tile there ----- */
 function azWalk(id,done){var poi=D.wall.wallPois.filter(function(p){return p.id===id})[0];if(!poi){done&&done();return}if(ui.stop!=="closed"){sheetTo("closed");renderPhone(false)}
   var o=ph.querySelector(".azwalker");if(o)o.remove();var w=document.createElement("div");w.className="azwalker";w.setAttribute("aria-hidden","true");var c=AzuGL.canvas();if(c){w.appendChild(c);AzuGL.start()}else w.innerHTML=MASCOT;ph.appendChild(w);
@@ -88,7 +88,7 @@ function azWalk(id,done){var poi=D.wall.wallPois.filter(function(p){return p.id=
     w.style.transform="translate("+(x-32).toFixed(1)+"px,"+(y-70).toFixed(1)+"px) scale("+s.toFixed(3)+")";if(k<1){requestAnimationFrame(step);return}
     G.azWalk=false;AzuGL.set("to",0);w.classList.add("arrived");done&&done()};if(motionOf("travel")!=="play")step(t0+dur);else requestAnimationFrame(step)}
 /* in Ask about the view, Azu walks to the first point the answer lights */
-on("camLight.after",function(ids){if(D.guide.azuStyle==="light"&&D.guide.azuWalk&&ids&&ids.length&&overlayOn("ask")){var w=ph.querySelector(".azwalker");if(!w||w.dataset.at!==ids[0])azWalk(ids[0],function(){var x=ph.querySelector(".azwalker");if(x)x.dataset.at=ids[0]})}});
+on("camLight.after",function(ids){if(pv("D.guide.azuStyle")==="light"&&D.guide.azuWalk&&ids&&ids.length&&overlayOn("ask")){var w=ph.querySelector(".azwalker");if(!w||w.dataset.at!==ids[0])azWalk(ids[0],function(){var x=ph.querySelector(".azwalker");if(x)x.dataset.at=ids[0]})}});
 D.guide.azuWalk=true;
 on("camLayer.after",function(){if(!overlayOn("ask")){var w=ph.querySelector(".azwalker");if(w)w.remove()}});
 

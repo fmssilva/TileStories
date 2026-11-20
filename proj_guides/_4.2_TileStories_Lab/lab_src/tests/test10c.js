@@ -32,7 +32,7 @@ const fileUrl = 'file:///' + path.join(__dirname, '..', 'tilestories-lab.html').
   ok('[local] over the local server the page is on this computer (labLocal)', await R('labLocal()'));
 
   // ---------- [glb] [photo] [figure] ----------
-  await R('P.guide.mute=true;P.introSeen=true;D.guidance.on=false;D.guide.azuStyle="glb";ui.view="card";ui.stop="half";renderAll(false);Azu3D.load();""');
+  await R('P.guide.mute=true;P.introSeen=true;D.guidance.on=false;D.guide.azuStyle=scopeFull("D.guide.azuStyle","glb");ui.view="card";ui.stop="half";renderAll(false);Azu3D.load();""');
   await p.waitForFunction(() => LAB.run('Azu3D.state().ready||Azu3D.state().failed'), null, { timeout: 30000 }).catch(() => {});
   const g = JSON.parse(await R('var s=Azu3D.state();JSON.stringify({ready:s.ready,failed:s.failed,err:s.err,parses:s.parses,model:s.model})'));
   ok('[glb] the 3D mascot\'s model loads over http (fetched from assets/mascot/, parsed, drawn)', g.ready && !g.failed && g.parses >= 1 && g.model === 'explorer', g);
@@ -51,7 +51,7 @@ const fileUrl = 'file:///' + path.join(__dirname, '..', 'tilestories-lab.html').
   await Q('P.guide.mute=true;D.guidance.on=false;ui.view="card";ui.stop="half";renderAll(false);Azu3D.load();""');
   await q.waitForFunction(() => LAB.run('Azu3D.state().ready||Azu3D.state().failed'), null, { timeout: 30000 }).catch(() => {});
   await q.waitForTimeout(400);
-  const f1 = JSON.parse(await Q('var n=document.querySelector("[data-filenote]");JSON.stringify([location.protocol,!!scr.querySelector(".hero"),ed.querySelectorAll(".row").length,labLocal(),D.guide.azuStyle,Azu3D.state().failed,n?n.textContent:null,ed.querySelectorAll("[data-filenote]").length])'));
+  const f1 = JSON.parse(await Q('var n=document.querySelector("[data-filenote]");JSON.stringify([location.protocol,!!scr.querySelector(".hero"),ed.querySelectorAll(".row").length,labLocal(),pv("D.guide.azuStyle"),Azu3D.state().failed,n?n.textContent:null,ed.querySelectorAll("[data-filenote]").length])'));
   const f1r = await Q('Azu3D.state().ready');
   ok('[file] opened from disk the page runs (the card, the Editor); its mascot, the 3D model (the default), loads from its script (assets/mascot/<id>.glb.js), with no line',
     f1[0] === 'file:' && f1[1] && f1[2] > 50 && f1[3] && f1[4] === 'glb' && f1[5] === false && f1r === true && f1[6] === null && f1[7] === 0, f1.concat([f1r]));

@@ -17,12 +17,13 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const LAB = path.join(__dirname, '..');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
 const events = [];
-const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, on() {}, emit(k, v) { events.push(k + ':' + v) }, window: {}, console };
-vm.createContext(cx); ['core/theme.js', 'core/profile.js', 'services/motion.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
+const cx = { LAB: {}, D: { wall: {}, app: {} }, P: {}, ui: {}, on() {}, emit(k, v) { events.push(k + ':' + v) }, window: {}, console };
+vm.createContext(cx); ['core/util.js', 'core/scope.js', 'core/theme.js', 'core/profile.js', 'services/motion.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', f), 'utf8'), cx));
+cx.scopeExpandAll();   /* as core/boot.js does once every module has loaded: the declared fields in their cells */
 const D = cx.D, P = cx.P;
 if (process.env.MUTATE) {
-  vm.runInContext(`var _r=profileResolve;profileResolve=function(prof,app,wall,env){var r=_r(prof,app,wall,env);if(PROFILE_TIMES.indexOf(prof.time)>=0)r.time=prof.time;
-    if(prof.look==="auto"&&env.looks[wall.look])r.look=wall.look;return r};
+  vm.runInContext(`var _r=profileResolve;profileResolve=function(prof,app,wall,env){var r=_r(prof,app,wall,env);if(PROFILE_LENGTHS.indexOf(prof.length)>=0)r.length=prof.length;
+    if(prof.style==="auto"&&env.looks[wall(null).look])r.style=wall(null).look;return r};
     var _t=themeResolve;themeResolve=function(mode,picks){var o=_t(mode,{look:"premium",accent:picks&&picks.accent,text:picks&&picks.text});if(picks&&picks.look==="playful"){var l=themeOption("look","playful");l.shared.lengths.forEach(function(t){o[t.name]=t.value})}return o};
     profileForget=function(){var a=P.profile.audience;P.profile=profileDefaults();P.profile.audience=a}`, cx);
   console.log('MUTATION: the visitor\'s time over Expert, auto = the wall\'s look first, the text step before the look, Forget keeps the audience');
@@ -30,25 +31,25 @@ if (process.env.MUTATE) {
 const env = (o) => Object.assign({ looks: { premium: { picks: {} }, playful: { picks: cx.themeOption('look', 'playful').picks } }, modes: ['light', 'dark'], themeMode: 'light', phoneMode: 'light', phoneReduce: false }, o || {});
 const wall = (o) => Object.assign({ mode: 'light', look: 'premium', accent: 'heritage', roundness: 'soft', density: 'comfortable', glass: 'blur', motion: 'follow' }, o || {});
 const prof = (o) => Object.assign(cx.profileDefaults(), o || {});
-const R = (p, w, e) => cx.profileResolve(prof(p), D.app, wall(w), env(e));
+const R = (p, w, e) => cx.profileResolve(prof(p), D.app, () => wall(w), env(e));
 
 // ---------- [expert] ----------
-const ex = ['', 'quick', 'classic', 'deep'].map(t => R({ audience: 'expert', time: t }));
-ok('[expert] Expert forces Deep whatever the visitor picked ("", quick, classic, deep), and says it is locked', ex.every(r => r.time === 'deep' && r.timeLocked), ex.map(r => r.time));
+const ex = ['', 'quick', 'classic', 'deep'].map(t => R({ audience: 'expert', length: t }));
+ok('[expert] Expert forces Deep whatever the visitor picked ("", quick, classic, deep), and says it is locked', ex.every(r => r.length === 'deep' && r.lengthLocked), ex.map(r => r.length));
 ok('[expert] Family and Explorer take the visitor\'s time (Quick on an Explorer, Deep on a Family), unlocked',
-  R({ audience: 'explorer', time: 'quick' }).time === 'quick' && R({ audience: 'family', time: 'deep' }).time === 'deep' && !R({ audience: 'family' }).timeLocked);
-ok('[expert] ...else their own: Family Quick, Explorer Classic (App › Profiles › Audience › Time)', R({ audience: 'family' }).time === 'quick' && R({ audience: 'explorer' }).time === 'classic');
-P.profile = prof({ audience: 'explorer', time: 'deep' }); cx.setProfile('audience', 'family');
-ok('[expert] a new audience starts from its own time (setProfile clears the time) and emits profileChanged once', P.profile.time === '' && R(P.profile).time === 'quick' && events.slice(-1)[0] === 'profileChanged:audience', [P.profile.time, events.slice(-1)]);
+  R({ audience: 'explorer', length: 'quick' }).length === 'quick' && R({ audience: 'family', length: 'deep' }).length === 'deep' && !R({ audience: 'family' }).lengthLocked);
+ok('[expert] ...else their own: Family Quick, Explorer Classic (App › Profiles › Audience › Time)', R({ audience: 'family' }).length === 'quick' && R({ audience: 'explorer' }).length === 'classic');
+P.profile = prof({ audience: 'explorer', length: 'deep' }); cx.setProfile('audience', 'family');
+ok('[expert] a new audience starts from its own time (setProfile clears the time) and emits profileChanged once', P.profile.length === '' && R(P.profile).length === 'quick' && events.slice(-1)[0] === 'profileChanged:audience', [P.profile.length, events.slice(-1)]);
 
 // ---------- [band] ----------
 ok('[band] the age band: Family 7-11, Explorer 12+, Expert 12+', R({ audience: 'family' }).ageBand === '7-11' && R({ audience: 'explorer' }).ageBand === '12+' && R({ audience: 'expert' }).ageBand === '12+');
 ok('[band] an unknown audience is an Explorer (12+, Classic)', R({ audience: 'nobody' }).audience === 'explorer' && R({ audience: 'nobody' }).ageBand === '12+');
 
 // ---------- [look] ----------
-ok('[look] auto: Family opens Playful (its look), Explorer and Expert the wall\'s Premium', R({ audience: 'family' }).look === 'playful' && R({ audience: 'explorer' }).look === 'premium' && R({ audience: 'expert' }).look === 'premium');
-ok('[look] auto: Explorer follows the wall\'s look when the wall picks Playful; Family keeps Playful when the wall picks Premium', R({ audience: 'explorer' }, { look: 'playful' }).look === 'playful' && R({ audience: 'family' }, { look: 'premium' }).look === 'playful');
-ok('[look] the visitor\'s own look wins over the audience\'s and the wall\'s (Premium on a Family, Playful on an Expert)', R({ audience: 'family', look: 'premium' }).look === 'premium' && R({ audience: 'expert', look: 'playful' }, { look: 'premium' }).look === 'playful');
+ok('[look] auto: Family opens Playful (its look), Explorer and Expert the wall\'s Premium', R({ audience: 'family' }).style === 'playful' && R({ audience: 'explorer' }).style === 'premium' && R({ audience: 'expert' }).style === 'premium');
+ok('[look] auto: Explorer follows the wall\'s look when the wall picks Playful; Family keeps Playful when the wall picks Premium', R({ audience: 'explorer' }, { look: 'playful' }).style === 'playful' && R({ audience: 'family' }, { look: 'premium' }).style === 'playful');
+ok('[look] the visitor\'s own look wins over the audience\'s and the wall\'s (Premium on a Family, Playful on an Expert)', R({ audience: 'family', style: 'premium' }).style === 'premium' && R({ audience: 'expert', style: 'playful' }, { look: 'premium' }).style === 'playful');
 
 // ---------- [mode] ----------
 ok('[mode] the visitor\'s Dark over the wall\'s Light; Phone = the wall\'s Default Mode (Dark); follow = the phone\'s (dark)',
@@ -67,13 +68,13 @@ ok('[order] the colours: the mode after the look (Playful dark: navy sheet #1820
 ok('[order] Reduce Motion: the visitor\'s Reduced; Phone follows the phone\'s setting; the wall\'s Reduced stills every visitor',
   R({ motion: 'reduced' }).motion.reduce && !R({ motion: 'phone' }).motion.reduce && R({ motion: 'phone' }, {}, { phoneReduce: true }).motion.reduce && R({ motion: 'phone' }, { motion: 'reduced' }).motion.reduce);
 // the app's theme classes follow the resolution: one class per dimension
-P.profile = prof({ audience: 'family', text: 'xl', mode: 'dark' }); D.wall.theme = wall();
+P.profile = prof({ audience: 'family', text: 'xl', mode: 'dark' }); D.wall.theme = wall(); cx.scopeExpandAll();
 const cls = cx.themeClasses();
 ok('[order] the phone\'s classes: ts-look-playful, ts-mode-dark, ts-text-xl, ts-roundness-round (one per dimension)', /ts-look-playful/.test(cls) && /ts-mode-dark/.test(cls) && /ts-text-xl/.test(cls) && /ts-roundness-round/.test(cls), cls);
 
 // ---------- [forget] ----------
 const dBefore = JSON.stringify(D.app) + JSON.stringify(D.wall);
-P.profile = prof({ audience: 'expert', time: 'quick', look: 'playful', mode: 'dark', text: 'xl', motion: 'reduced', asked: true });
+P.profile = prof({ audience: 'expert', length: 'quick', style: 'playful', mode: 'dark', text: 'xl', motion: 'reduced', asked: true });
 cx.profileForget();
 ok('[forget] Forget: every P.profile field back to a new visitor\'s (Explorer, the audience\'s time, auto, phone, phone, phone, not asked)', JSON.stringify(P.profile) === JSON.stringify(cx.profileDefaults()), P.profile);
 ok('[forget] ...and nothing in D changed', JSON.stringify(D.app) + JSON.stringify(D.wall) === dBefore);

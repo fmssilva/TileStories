@@ -7,7 +7,7 @@ var KIT_CTL={ptpt:T("Português (Portugal)","Português (Portugal)"),then:T("The
 
 /* ----- Segmented: 2-5 segments, 40 pt high ----- */
 componentDef("segmented",{name:"Segmented",family:"controls",cls:"ts-seg",unity:"SegmentedView (new; guess: Unity 6's ToggleButtonGroup restyled): card-settings__choice and ViewModeControl folded in",
-  options:[{key:"selected",label:"Selected",values:["thumb","fill"],labels:["Raised thumb","Accent fill"],def:"thumb",varies:["theme"],
+  options:[{key:"selected",label:"Selected",values:["thumb","fill"],labels:["Raised thumb","Accent fill"],def:{premium:"thumb",playful:"fill"},varies:"design",
     help:"How the chosen segment shows it. Raised thumb: a lifted surface under bold words (W). Accent fill: the accent with a ✓. A look may pick its own (Playful: Accent fill)."}],
   props:[["segments","2-5, each its words"],["chosen","the one picked"],["width","full in a row"],["disabled","not now (a locked choice shows its value)"]],
   // p: {items:[words], cur, kit, label (the group's name, for the screen reader), attrs:[the host's data hooks, one per segment], disabled}

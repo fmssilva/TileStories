@@ -7,7 +7,7 @@
 P.vis={feedback:true};setOverlay("settings",false);
 ed.addEventListener("click",function(e){var t=e.target;
   if(t.closest("[data-forget]")){e.stopPropagation();P.vis={feedback:true};P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
-  if(t.closest("[data-secreset]")){e.stopPropagation();D.card.sections=JSON.parse(SECTIONS0);renderAll(true);show("card");return}
+  if(t.closest("[data-secreset]")){e.stopPropagation();D.card.sections=JSON.parse(SECTIONS0);scopeExpandAll();renderAll(true);show("card");return}
   if(t.closest("[data-contents-try]")){e.stopPropagation();goScreen("card",{stop:"full"});setOverlay("contents",true);renderPhone(false);return}},true);
 /* the Navigation Bar: shape, fill, the chosen item, labels, More */
 /* the visitor's settings panel and the Contents sheet */
@@ -35,9 +35,9 @@ function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(
    compHtml("sheet",{part:"head",title:TXT("visitor_settings"),trail:compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-vset-close="1"'})})+
    (langs.length>1&&D.app.settings.language!==false?grp(TXT("language_switch"),"vlang","lang","vis",langs.map(function(l){return[l.code,l.name||l.code]}),langNow().lang):"")+
    grp(TXT("settings_aud"),"","audience","prof",PROFILE_AUDIENCES.map(function(a){return[a,TXT("aud_"+a)]}),r.audience)+
-   grp(TXT("settings_time"),"","time","prof",PROFILE_TIMES.map(function(t){return[t,TXT("time_"+t)]}),r.time,r.timeLocked)+
-   '<small class="vsub">'+(r.timeLocked?TXH("time_locked"):esc(fmt(TXT("time_minutes"),D.app.times[r.time].minutes)))+'</small>'+
-   grp(TXT("settings_look"),"","look","prof",looks.map(function(l){return[l,TXT("look_"+l)]}),pr.look)+
+   grp(TXT("settings_length"),"","length","prof",PROFILE_LENGTHS.map(function(t){return[t,TXT("length_"+t)]}),r.length,r.lengthLocked)+
+   '<small class="vsub">'+(r.lengthLocked?TXH("length_locked"):esc(fmt(TXT("length_minutes"),D.app.times[r.length].minutes)))+'</small>'+
+   grp(TXT("settings_style"),"","style","prof",looks.map(function(l){return[l,TXT("style_"+l)]}),pr.style)+
    grp(TXT("settings_appearance"),"","mode","prof",[["light",TXT("mode_light")],["dark",TXT("mode_dark")],["phone",TXT("mode_system")]],pr.mode)+
    grp(TXT("settings_text"),"","text","prof",PROFILE_TEXTS.map(function(t){return[t,TXT("text_"+t)]}),pr.text)+
    grp(TXT("settings_motion"),"","motion","prof",[["phone",TXT("mode_system")],["reduced",TXT("motion_reduced")]],pr.motion)+

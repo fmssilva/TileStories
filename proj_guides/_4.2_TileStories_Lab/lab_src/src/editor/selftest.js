@@ -4,8 +4,8 @@ function setCtx(el){var d=el.closest("details[data-fo]");while(d){var f=d.datase
   if(k[0]==="mo"){ui.sel.motion=k[1];return}if(k[0]==="fx"){ui.sel.effect=k[1];return}if(k[0]==="in"){ui.sel.inter=k[1];return}if(k[0]==="bd"){ui.sel.blockDef=k[1];return}
   d=d.parentElement&&d.parentElement.closest("details[data-fo]")}}
 ["click","input","change"].forEach(function(t){ed.addEventListener(t,function(e){if(e.target.closest("[data-set],[data-num],[data-sel],[data-text]"))setCtx(e.target)},true)});
-function curOf(key){var p=key.split("."),st=styleById(ui.sel.style);
-  if(key[0]==="@")return getPath(key.slice(1));
+function curOf(key){var p=key.split("."),st=styleById(ui.sel.style),own=firstAnswer("curOf.answer",key);if(own!==undefined)return own;
+  if(key[0]==="@")return pv(key.slice(1));
   if(p[0]==="motion")return(motionById(ui.sel.motion)||{})[p[1]];if(p[0]==="o")return st&&st.o[p[1]];if(p[0]==="fx")return(effectById(ui.sel.effect)||{o:{}}).o[p[1]];
   if(p[0]==="inter")return(interById(ui.sel.inter)||{o:{}}).o[p[1]];if(p[0]==="cb")return(byId(D.poi.card,ui.sel.cblock)||{})[p[1]];
   if(key==="style.uses")return st&&st.o.uses;if(p[0]==="style")return st&&st[p[1]];if(p[0]==="prow")return(patternById(p[1])||{rows:[]}).rows[+p[2]]&&patternById(p[1]).rows[+p[2]].style;
@@ -14,7 +14,7 @@ function curOf(key){var p=key.split("."),st=styleById(ui.sel.style);
 var BEHAVIOUR=/^@?(inter\.|m\.page|D\.card\.blockDefs\.[^.]+\.chrome|D\.card\.cardCfg\.(tapOutside|keepAudio|audioOverlap|peekNext|enabled)|D\.card\.fb\.|D\.card\.ctl\.jump\.|D\.card\.ctl\.bar\.hide|ui\.|test\.poi|focusOn|previewLang)/;
 /* the phone's signature for the self-test: each feature's piece is made before the older ones (latest first) and appended after them */
 function modelSig(){var cx={};emitLatestFirst("modelSig.before",cx);var keep=ui.view,out="";["card","demo","story","gallery"].forEach(function(v){viewAs(v);out+=(v==="card"?cardScreen()+navbar():v==="demo"?demoScreen():v==="story"?storyScreen():galleryScreen())+"#"});viewAs(keep);
-  return pipe("modelSig.sig",out+JSON.stringify({loc:D.card.ctl.locate,sticky:D.card.ctl.sticky,bar:[D.card.ctl.bar.on,D.card.ctl.bar.pos],openAt:stopTop(D.card.cardCfg.openAt),half:D.card.cardCfg.halfMax,band:D.card.cardCfg.topBand,top:D.card.ctl.top,dark:P.dark,lang:langNow().lang,peek:D.card.cardCfg.peekNext,on:D.card.cardCfg.enabled}),cx)}
+  return pipe("modelSig.sig",out+JSON.stringify({loc:D.card.ctl.locate,sticky:D.card.ctl.sticky,bar:[D.card.ctl.bar.on,D.card.ctl.bar.pos],openAt:stopTop(D.card.cardCfg.openAt),half:D.card.cardCfg.halfMax,band:pv("D.card.cardCfg.topBand"),top:D.card.ctl.top,dark:P.dark,lang:langNow().lang,peek:D.card.cardCfg.peekNext,on:D.card.cardCfg.enabled}),cx)}
 /* the page opened as the self-test (#selftest, #selftest=<tab>,<tab>), and the tabs it walks (null: all) */
 function isSelfTest(){return location.hash==="#selftest"||location.hash.indexOf("#selftest=")===0}
 function selfTestTabs(){var m=location.hash.match(/^#selftest=(.+)$/);return m?decodeURIComponent(m[1]).split(","):null}

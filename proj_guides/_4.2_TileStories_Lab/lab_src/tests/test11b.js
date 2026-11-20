@@ -15,6 +15,7 @@
 // MUTATE=1: the banner's own word colour back, a literal duration on the ring, the popup's old radius and ground, a 12 px See it as label,
 //   the frame icon taken out of UI_ICONS: [states], [cues], [terms], [panels], [assets] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!process.env.MUTATE;
 (async () => {
@@ -26,8 +27,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();stateHide();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
-    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.look="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
-    'Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});' +
+    'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="explorer";D.wall.theme={};' +
+    'Object.assign(D.app.theme,{mode:"light",look:"premium",accent:"heritage",roundness:"soft",density:"comfortable",glass:"blur",motion:"follow",edges:"clear",cards:"medium",shadows:"standard"});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"half",reset:true});ui.tab="card";ui.level=9;ui.op={s5states:true};renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
@@ -35,7 +36,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     console.log('MUTATION: the banner words #2B2B2B; the ring 1.3 s; the popup 14 px on white; the See it as label 12 px; no frame icon');
   }
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
-  const prof = async (look, mode, text) => { await tap(`#pbar [data-pf="look|${look}"]`); await tap(`#pbar [data-pf="mode|${mode}"]`); if (text) await tap(`#pbar [data-pf="text|${text}"]`) };
+  const prof = async (look, mode, text) => { await bar(p, 'style', look); await bar(p, 'mode', mode); if (text) await bar(p, 'text', text) };
   // a token as the phone resolves it, read through the same property on a probe in the phone
   const tok = (prop, name) => R(`(function(){var e=document.createElement("div");e.style.setProperty(${JSON.stringify(prop)},"var(${name})");ph.appendChild(e);var v=getComputedStyle(e).getPropertyValue(${JSON.stringify(prop)});e.remove();return v})()`);
   const cs = (sel, prop, pseudo) => R(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});return e?getComputedStyle(e${pseudo ? ',' + JSON.stringify(pseudo) : ''}).getPropertyValue(${JSON.stringify(prop)}):"(none)"})()`);
@@ -89,7 +90,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     c0.glow.anim === 'hintglow' && c0.glow.dur === pulseS && c0.glow.ease === easeIO && !!c0.strip && c0.strip.dur === pulseMs && c0.strip.ease === easeIO && c0.sweep.ret === pulseMs + 200;
   ok(`[cues] the tip is the message (a toast), rising in on --ts-duration-slow (${slowS}); the bar's ring the halo ring growing out over --ts-duration-pulse (${pulseS}); the glow the ring tint on the pulse and the swing curve; the strip's slide and the Before / After sweep one pulse long on the swing curve`,
     cueOk, { tip: c0.tip, glow: c0.glow, strip: c0.strip, sweep: c0.sweep.ret });
-  await tap('#pbar [data-pf="motion|reduced"]');
+  await bar(p, 'motion', 'reduced');
   // call 25 G16-G17: under Reduced the ring holds at the cue tint (no longer the halo ring's 30 %)
   const ringTok = await R('(function(){var e=document.createElement("div");e.style.boxShadow="0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-cue) * 1%),transparent)";ph.appendChild(e);var v=getComputedStyle(e).boxShadow;e.remove();return v})()');
   const c1 = await cue();
@@ -98,7 +99,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     { tip: c1.tip.tipAnim, ring: c1.tip.ring, shadow: c1.tip.ringShadow, ringTok, glow: [c1.glow.anim, c1.glow.bg, wash, c1.glow.hold], skip: [c1.sweep.skipBa, c1.sweep.skipStrip] });
   // the states' loops: none run under Reduced, nor under Calm (the theme's motion level, a real click on its App row)
   const loops = async () => { await tryState('loading', 'scan', 900); const n = await R('[].filter.call(ph.querySelector(".stv").getAnimations({subtree:true}),function(a){return a.playState==="running"}).length'); await R('stateHide();""'); return n };
-  const nRed = await loops(); await tap('#pbar [data-pf="motion|phone"]'); const nOn = await loops();
+  const nRed = await loops(); await bar(p, 'motion', 'phone'); const nOn = await loops();
   await R('ui.tab="app";ui.level=9;ui.op={"n:1.2":true,"ap:depth":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="calm"]'); const nCalm = await loops();
   await R('ui.tab="app";ui.level=9;ui.op={"n:1.2":true,"ap:depth":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.motion"][data-v="follow"]');
   ok('[cues] ...the AR scan\'s loops (the line, the points) run with motion and stop under Reduced and under Calm', nOn > 0 && nRed === 0 && nCalm === 0, { on: nOn, reduced: nRed, calm: nCalm });
@@ -137,7 +138,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const lens = await J('(function(){var l=scr.querySelector(".lensbar");if(!l)return"null";var b=l.querySelector(".lbl");return JSON.stringify({row:!!l.querySelector(".ts-chiprow .ts-chip[data-lens]"),chips:l.querySelectorAll(".ts-chip").length,lbl:parseFloat(getComputedStyle(b).fontSize),min:Math.min.apply(null,[].map.call(l.querySelectorAll("*"),function(e){return[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})?parseFloat(getComputedStyle(e).fontSize):99}))})})()');
   const eyeS = parseFloat(await tok('font-size', '--ts-size-eyebrow'));
   if (!lens || !lens.row || lens.chips < 4 || lens.lbl !== eyeS || lens.min < 13) panBad.push('see it as ' + JSON.stringify(lens) + ' eyebrow ' + eyeS);
-  await tap('#pbar [data-pf="text|m"]');
+  await bar(p, 'text', 'm');
   await R('ui.tab="app";ui.level=9;ui.op={"n:1.3":true,"n:onb":true,"s8onb":true};renderEditor();""'); await tap('#ed [data-onbtry]'); await W(400);
   const who = await J('(function(){var o=ph.querySelector(".onb");if(!o)return"null";return JSON.stringify({opts:o.querySelectorAll(".ts-choice__opt[data-onb] .ts-choice__icon svg.ts-icon").length,skip:!!o.querySelector(".ts-btn--text[data-onb=skip]"),title:getComputedStyle(o.querySelector(".onb-t")).fontSize,bg:getComputedStyle(o).backgroundColor})})()');
   if (!who || who.opts !== 3 || !who.skip || who.title !== await tok('font-size', '--ts-size-title') || who.bg !== await tok('background-color', '--ts-sheet-open')) panBad.push("who's exploring " + JSON.stringify(who));
