@@ -19,173 +19,171 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b1 (the scope core: one resolver, one write, cells per option, no visible change), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b2a (the scope bar: five dimensions with their names, one profile with Settings, the Editor view only off the defaults), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar:** at the top of the Editor the author picks the options being edited (Style, Mode, Language, Audience, Visit length), every edit lands only in those options' cells, and the phone shows it at once.
-- It runs as eight rounds (call 32).
-- **This round, b1, builds the core and changes nothing visible.** The bar itself comes in b2a.
+**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited, every edit lands only in those options' cells, and the phone shows the result at once.
+- b1 built the core: `core/scope.js`, with `pv` / `scopeSet` and a cell per option; there is no visible change.
+- **This round, b2a, builds the bar the developer sees, plus the names the visitor reads.** Editing off the defaults comes in b2b.
 
-**The model is call 33's. Read it in full; it replaces the survey's base-and-override model:**
-- **No "All" and no base profile.** Every option of a dimension is equal.
-- **A declared field holds one cell per combination of the options of the dimensions it varies by.** A field varying by Audience and Visit length has 2 × 3 = 6 cells.
-- **Reading:** the phone reads the cell for the visitor's current options, exactly.
-  - An empty cell resolves to *empty*, and its reader shows nothing.
-  - Never fall back to another option.
-- **Writing:** a write sets the current cell. With "Filling an empty field" on **For everyone** (the default), the same value is also copied into every other cell of that field that is empty.
-  - A cell that has a value is never touched by a copy.
-  - Later edits reach only the cell edited.
-- **The five dimensions are fixed, and their options are data** (an editable list per dimension; the Editor row comes later):
-  - **Style:** premium · playful;
-  - **Mode:** light · dark;
-  - **Language:** the wall's languages;
-  - **Audience:** today still explorer · family · expert (the move to Expert · Fun is b3's, because it is visible);
-  - **Visit length:** quick · classic · deep.
-- **What a field varies by is declared once, by kind** (call 33 (g)):
-  - design varies by Style · Mode;
-  - words by Language · Audience;
-  - what shows and how much by Audience · Visit length.
-  - A row may declare its own (D4's table).
+**The model: calls 33, 34 and 35 in `_4.2_Lab_Merge_Plan.md` §5. Read them in full; they replace the survey's All-and-base model.**
+- **No "All" and no base profile.** Each dimension's tab shows only its options, and every option is equal.
+- **The five dimensions and their names:**
 
-**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src` (HEAD = the commit that briefs this round, Lab v21).
-- **The two maps, read in full before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - the structure: `PROTOTYPE_STRUCTURE.md`;
-  - the Editor index: `lab_src/EDITOR_INDEX.md` (v2.3.8). This round adds no Editor row.
-- **The survey this round starts from:** `lab_src/tools/p35b_map.md`.
-  - §1: the write paths, the 7 per-profile stores and their 15 resolvers, the 9 edits the phone never shows.
-  - §3: the data moves.
-  - §4: the tests.
-  - §6.1: b1's file list.
-  - §7: the surprises.
-  - Its model (`{all, by}`, a base) is replaced by call 33's; its file list and risks still hold.
-- **Also read:**
-  - `research/PROFILE_CONTEXT_EDITING.md` v2 (the study; its "All" and base parts are superseded by call 33);
-  - `STATE_MAP.md`;
-  - `src/core/profile.js`, `src/core/state.js`, `src/core/undo.js`, `src/editor/shell.js`, `src/editor/kit.js`.
-- **The design calls**, `_4.2_Lab_Merge_Plan.md` §5: 20, 21, 32 and **33**.
+  | Dimension (EN / PT) | Options | What the phone asks |
+  |---|---|---|
+  | **Style** / Estilo | Premium · Playful | — |
+  | **Mode** | Light · Dark | "Light or dark" / "Claro ou escuro" ("Appearance / Aspeto" retires) |
+  | **Language** / Idioma | the wall's languages | — |
+  | **Audience** | today still Explorer · Family · Expert (b3 makes them Expert · Fun) | "Who's exploring?" / "Quem explora?" |
+  | **Visit length** / Duração da visita | Quick · Classic · Deep | "How long do you have?" / "Quanto tempo tem?" ("Time" retires) |
+
+  - **Text size** and **Reduce motion** / Reduzir movimento are preview only, set apart on the bar. They are not dimensions.
+  - The follow-the-phone value is **"Phone" / "Telemóvel"** everywhere.
+  - The sheet is **"Settings" / "Definições"**.
+  - The guide's old "Classic" panel reads **"Captions bar"** (b1 renamed its value to `captions`).
+- **Call 35: an edit reaches only the cell of the bar's options.** There is no multi-pick and no linked cells.
+- **D1 (call 32): one profile.** A real pick in the phone's Settings moves the bar to that option. A follow pick (Phone for Mode or Language, or the audience's own style or visit length) moves the bar to the option it resolves to. An Editor row 0 › Editor tools › "A pick in the phone's Settings" offers **Moves the bar** (default) / Only previews.
+- **Call 33 (e): each dimension's default option for the visitor** is a row in 1.1 Profiles. The defaults are what the phone starts on: today's default audience, Explorer (b3 makes it Expert), Classic, Premium, the phone's mode, and the phone's language else the wall's. A default stores nothing special.
+- **D7 (call 33 i): one round of view only.** While any dimension's tab is off its visitor default, the Editor is view only:
+  - rows show their cell for the bar's options but take no edit;
+  - one line under the bar names why, e.g. "View only: Mode is on Dark", with "Back to the defaults".
+  - On the defaults, the Editor edits as it does after b1.
+- **What the phone shows for each audience does not change this round.** An audience's own style and visit length picks keep working as today. They move in b3.
+
+**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round; b1 is at 07d2331.
+- **Read the two maps in full before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
+  - `PROTOTYPE_STRUCTURE.md`, including `core/scope.js`'s rules;
+  - `lab_src/EDITOR_INDEX.md` v2.3.8. This round adds rows and renames: update the index to **v2.3.9**, and write its top note.
+- **Then read:**
+  - `lab_src/tools/p35b_map.md` §6.1 "b2a". Its file list and risks hold, but its All parts are replaced by the model above.
+  - `STATE_MAP.md` "The cells".
+  - `src/core/scope.js`, `src/core/profile.js`, `src/editor/kit.js` (`profileBar`, about :117-133), `src/editor/shell.js`, `src/phone/settings.js`, `src/phone/preview-bar.js`, `src/editor/app-tab.js` (1.1).
+  - `tests/bar.js`. The 19 bar tests already use it, so the new bar changes that one file.
+- **The World prototype's onboarding and Settings, for the words and the order:** the captures in `design_review/scope_bar_1/` (W_settings_light_1, W_onboarding_light_1) and the page `design_review/scope_bar_1.html`.
 
 **Setup:**
-- `npm install` is done. `python build.py` must show every check at 0, the theme ratchet at 0 included.
-- No git writes, including no `git stash`: the Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b1\`.
-- The Lab server runs on 8642; leave it running. For the before copy (`git archive` of HEAD), use port 8643, and stop that server when you finish.
+- `npm install` is done. `python build.py` must show every check at 0, the theme ratchet included.
+- **No git writes**, including no `git stash`. The Architect reviews and commits.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b2a\`.
+- The Lab server runs on 8642; leave it running. For the before copy (a `git archive` of HEAD), use port 8643, and stop that server when you finish.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md` step 3 and step 5.
-- `.clinerules/00-process.md` Shared Core Rules: no shims, no aliases.
+- `proj_guides/skills/Feature_Prototyping.md` steps 3 and 5.
+- `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases.
+- The memories that the brief's rules come from:
+  - every word on the phone in EN and PT;
+  - names, not ids, in Editor messages;
+  - no per-field override buttons.
 
-WORKER MODEL: Opus + effort High.
-- Shared ground: `core/*` (every page), the components' registry, the self-test walks.
-- **Budget:** work in the order below. If your budget runs low, stop at a green point, write `p35b1\HANDOFF.md` (done, not done, the exact next step), and report.
+WORKER MODEL: Opus, effort High.
+- **Shared ground:** `core/profile.js`, `core/theme.js`, the Editor's kit and shell, and the self-test walks.
+- **Budget:** work in the order below. If your budget runs low, stop at a green point, write `p35b2a\HANDOFF.md` (what is done, what is not, the exact next step), and report.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. every direct reader of a per-profile value today (the map's 15 resolvers, plus any the map missed), with file:line;
-2. every reader of `P.profile.look` and `P.profile.time` (about 11 and 12);
-3. the 19 test files that click the Editor's profile bar, and how each drives it.
+1. Every word the visitor reads that names a dimension or its options: Settings, onboarding, Who's exploring, the dock's panel picker, Tell me more, the bar. Give file:line and the EN and PT text.
+2. Every test that clicks Settings' Theme, Appearance, Time or Audience rows, or reads their words.
 
 WHAT (acceptance), in this order:
 
-1. **`core/scope.js`, the one place a scoped value is read and written:**
-   - the five dimensions and their option lists, as data;
-   - the declarations by kind, and the per-field declarations;
-   - `scopeKey(field, ctx)`, the cell key of a field for a context (only the dimensions the field varies by, in a fixed order);
-   - `pv(path)`, the value for the phone's current options: the exact cell, or empty;
-   - `scopeSet(path, value, {fill})`, which writes the current cell and, with fill, copies into the empty cells only;
-   - `scopeCells(path)`, every cell of a field with its key and whether it is empty (for the ⚠ and the views later).
-   - Unity: one ProfileValues service (a cell table per field) and a ScopeDimensions asset; write the mapping as a comment.
-2. **The readers go through `pv`:** the 15 resolvers of the map's §1.3 and the card's readers (`card/controls.js`, `card/sections.js`, `card/blocks.js`, `card/chrome.js`), `core/theme.js`'s wall theme, and `components/registry.js`'s `compLookPick` / `compOpt`.
-   - No reader keeps its own per-profile lookup.
-3. **The writes go through `scopeSet`:**
-   - `editor/card-tab.js:77-85` (the `@path` rows);
-   - `editor/app-tab.js:71` (the wall theme);
-   - `editor/selftest.js` (`curOf`).
-   - With every option on its visitor default the Editor behaves as today.
-4. **The stores move to cells, with no visible change:**
-   - On load, each declared field's value today is expanded into its cells: every combination gets exactly the value the phone shows for it today (today's base copied into every cell, then each per-profile value into its own cells).
-   - Today's 7 stores keep only what is not yet declared. Move what this round's readers need; list what later rounds move.
-5. **The code's names follow call 33**, with no visible change:
-   - `P.profile.look` → `P.profile.style`, `P.profile.time` → `P.profile.length`, with every reader;
-   - the internal word keys `look_*` / `time_*` where they name the dimension (the words shown do not change: b2a renames what the visitor reads);
-   - the guide's `D.guide.panel` value `classic` → `captions`, its label unchanged until b2a.
-   - No alias: every reader moves.
-6. **The bar tests share one helper:** a new `tests/bar.js` drives the Editor's profile bar (today's bar, the same clicks). The 19 test files that click the bar use it, so b2a changes one file.
-7. **`mascot/size.js`'s `azCharApply`** (map §7.3: a phone draw writes author data outside Undo) stops writing `D.guide.*`. The mascot's character for an audience is read through `pv`, and the phone looks the same.
+1. **The bar, `scopeBar` in `editor/kit.js` (it replaces `profileBar`):**
+   - Five tabs (Style, Mode, Language, Audience, Visit length), each listing only its options, with the visitor default marked.
+   - Text size and Reduce motion set apart, labelled as preview only.
+   - Words from the word table, in EN and PT. Look on the Editor's own tokens.
+   - The theme knob's code name `look` becomes `style` with every reader, including the `.ts-look-*` classes. No alias.
+   - The `data-pf` keys follow the new names.
+   - `tests/bar.js` maps the new bar. The 19 bar tests stay green through it.
+2. **One profile (D1):**
+   - The bar and the phone read one store (`P.profile`).
+   - A Settings pick moves the bar, per the row "A pick in the phone's Settings" (0 › Editor tools, new, default Moves the bar).
+   - A follow pick moves the bar to the option it resolves to, and the bar shows that it follows (e.g. "Light · Phone").
+   - Settings and the bar never disagree.
+3. **The visitor defaults (call 33 e):** five rows in 1.1 Profiles, one per dimension, each picking the option the phone starts on (Mode and Language also offer Phone). The bar marks them.
+4. **View only off the defaults (D7):**
+   - A capture listener in `editor/shell.js` blocks edits while any tab is off its default.
+   - The line under the bar names the dimensions that are off, by their names, with "Back to the defaults".
+   - Undo and Redo stay usable. Navigation, foldouts, search and the outline still work.
+5. **The visitor-facing renames:**
+   - Settings' rows read Style, "Light or dark", Language, "Who's exploring?" and "How long do you have?", in W's order.
+   - The follow value reads "Phone".
+   - The sheet's title reads "Settings".
+   - Reduce motion's label follows the table.
+   - The dock's panel option reads "Captions bar".
+   - Onboarding asks only what it asks today, with the new words.
+   - EN and PT for every word.
+   - The word keys follow (`settings_style`, `length_*` from b1). No old key stays.
+6. **Docs:**
+   - EDITOR_INDEX v2.3.9 (the bar, the 1.1 default rows, the 0 › Editor tools row, the renames);
+   - THEME_MAP §3-4;
+   - `LANG_MOTION_MAP.md`;
+   - STATE_MAP (the one profile, the defaults);
+   - PROTOTYPE_STRUCTURE;
+   - README (the new test);
+   - the merge plan's "P3.5b2a done" under item 33;
+   - the plan tracker.
 
-LOOK:
-- No visible change is the point. Prove it with a pixel diff against HEAD on 8643, at 390×844, Premium and Playful, light and dark:
-  - the wall;
-  - the card at Full;
-  - Settings;
-  - Who's exploring;
-  - the tour's dock;
-  - a block page;
-  - each of today's three audiences on the card and the tour;
-  - Quick and Deep on the tour.
-- Any pixel that differs is named with its cause. Expected: none.
+LOOK (captures at 390×844 for the phone and at the Editor's width for the bar; write the mosaics into the scratch folder):
+- **The bar:** on the defaults; on Playful · Dark (view only, with its line); with Language on Phone; dark-skin Editor too.
+- **Settings:** Premium and Playful, light and dark, in EN and PT.
+- **The dock's panel picker**, showing "Captions bar".
+- **Onboarding's audience question** in EN and PT.
+- **A pixel diff of the phone against HEAD on 8643:**
+  - the wall, the card at Full, the tour's dock and a block page, each in Premium and Playful × light and dark;
+  - the three audiences on the card.
+  - Only the renamed words may differ. Name every pixel that differs and its cause.
 
-TESTS (real input where there is a screen; Node where it is the core; each with `MUTATE=1`, which must turn the check red):
-- **New `tests/test11k.js` (Node), the resolver table, about 40 rows:**
-  - a field varying by Audience reads the Fun cell for Fun;
-  - an empty cell is empty, never another option's;
-  - fill copies only into empty cells and never overwrites;
-  - Only this option writes one cell;
-  - a field that does not vary by a dimension ignores it;
-  - a cell key has a fixed order.
-  - MUTATE: a fallback to another option, and a copy that overwrites.
-- **New `tests/test11l.js`, expand-all:**
-  - with every declared field expanded into cells, `modelSig` is identical for every combination of today's options on the card, the story, the demo and the gallery;
-  - one changed cell changes only that combination.
-  - MUTATE: skip one reader's move.
-- **The 19 bar tests:** green through `tests/bar.js`.
-- **[names]:** no `profile.look`, `profile.time` or `D.guide.panel==="classic"` left in `src/`.
+TESTS (real input where there is a screen; each new check run with `MUTATE=1`, which must turn it red):
+- **New `tests/test11m.js`** (hand test 9 and call 21, by real clicks and taps):
+  - [bar] the five tabs list only their options, with the defaults marked, and no "All";
+  - [follow] the phone follows each tab (Style, Mode, Language, Audience, Visit length);
+  - [settings] a Settings pick moves the bar, and with "Only previews" it does not;
+  - [phone] a follow pick shows on the bar as followed;
+  - [view] off a default, a click on a row changes nothing, and the line names the dimension; "Back to the defaults" returns, and an edit then lands;
+  - [words] Settings' and the bar's words in EN and PT; no "Appearance", "Aspeto", "Time", "System" for Mode or Language, or "Classic" panel.
+  - MUTATE: the bar not moving on a Settings pick, and an edit landing while off a default.
+- Rewrite `test10j` ([bar], [same], [forget], [xl]) on one profile without All, plus `test10k` [mark], `test10h` [mode] and `test10s`, as the survey's §4 lists.
+- **[names]:** no `look|`, `"Appearance"`, `appearance_`, `time_`, or `profileBar` left in `src/`. The theme knob is `style`.
 
 TEST PLAN:
-- **Check the power state before every timed run** (`(Get-CimInstance Win32_Battery).BatteryStatus`, 2 = mains). If it is on battery, stop the timing checks and say so.
+- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. If it is on battery, stop the timing checks and say so.
 - **This round touches `core/`, so it closes on CORE.** No FULL.
-- **Known reds, not yours unless you touch them:**
+- **Known reds** (not yours unless you touch them):
   - test9i (4), test9l (3), test9p (1), test9q (2);
   - test8h (s5states words, 12 against 11);
   - test9x [promise];
-  - test9m (crashes at section 9), test9w ([today] poll, [pause] scroll), test9h ([room]).
-- **Shared ground**, so the round closes on:
-  1. the self-test over every walk, with `bad=0`;
-  2. `node run_tests.js --core`;
-  3. test11k, test11l, the 19 bar tests and every other test file you edited that is not in the core set, rerun alone.
-
-  A timing check that fails once is rerun alone before it is called red.
-
-DOCS:
-- PROTOTYPE_STRUCTURE: `core/scope.js` and its rules;
-- STATE_MAP: the cells, the stores that moved and those that wait, the renamed keys;
-- THEME_MAP: Style's and Mode's names;
-- README: the new tests and `tests/bar.js`;
-- the merge plan's "P3.5b1 done" under item 33;
-- the plan tracker.
+  - test9m (crashes at section 9), test9w ([today] poll, [pause] scroll), test9h ([room]);
+  - test10z [chrome] (1), test11e [dock] (1), test8j Spotlight (1).
+- **The round closes on:**
+  1. the self-test over every walk, with `bad=0`. The walk runs on the defaults.
+  2. `node run_tests.js --core`. It now includes test11k and test11l; test11l's base stays b1's.
+  3. test11m, the 19 bar tests, and every other test file you edited that is not in the core set, rerun alone.
+- A timing check that fails once is rerun alone before it is called red.
 
 OUT OF SCOPE:
-- The bar's look and its tabs, View only, the visitor-facing names (b2a).
 - Editing off the defaults: the ⚠ on empty cells, the "Filling an empty field" row, ↺ (b2b).
-- The audiences becoming Expert and Fun, and the review views (b3).
-- Words in boxes (b4), words by audience (b5), Shown (b6), the guide's tips (b7).
-- Perspectives (W's Interests, the card's See it as): open, not this round.
-- G38 and G39 (call 31): the next round that touches the theme's look.
+- The audiences becoming Expert · Fun and their picks moving (b3).
+- Words in boxes (b4) and words by audience (b5).
+- What shows as tags (b6).
+- The guide's tips and Show less (b7).
+- Topics and W's onboarding questions for style and visit length (P4).
+- G38 and G39 (call 31): only if this round touches the theme's look. It should not.
 - Unity.
 
 Stop when:
-- items 1-7 are done;
+- items 1-6 are done;
 - the tests and their mutations pass;
 - the self-test is `bad=0`;
 - CORE and the reruns are green;
-- the pixel diffs show no change;
+- the pixel diff shows only the renamed words;
 - the docs are updated.
 
 Final report:
 - STEP 1's plan (short) and the learning summaries;
-- the readers and writers moved, by file, and those left for later rounds, with the round each belongs to;
-- the stores moved and the cell counts per field kind;
+- the bar's and Settings' words, EN and PT, as built;
+- the files changed, by item;
 - test counts and the pinned values that changed (old and new);
-- the pixel-diff results;
-- anything open, including any place call 33's model is hard to fit;
+- the pixel-diff results and the mosaics' paths;
+- anything open, including any place where calls 33-35 are hard to fit;
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
