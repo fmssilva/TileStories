@@ -19,141 +19,124 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b2b (edit any option: view only goes, the ⚠ on empty cells, "Filling an empty field", Undo names the options, the dimensions independent), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b3a (design varies only by Style and Mode: Playful's picks become cells, the audience's design picks go, an empty design cell shows the style's value; the core run's reds), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited, every edit lands only in those options' cells, and the phone shows it at once.
-- b1 built the core (`core/scope.js`).
-- b2a built the bar, the one profile with Settings, the visitor's defaults in 1.1, and one round of view only off the defaults.
-- **This round, b2b, lets the author edit on any option, and makes the five dimensions independent of each other.**
+**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited, every edit lands only in those options' cells, and the phone shows it at once. b1, b2a and b2b are done: the core, the bar, editing on any option, the ⚠ and Undo with options.
 
-**The model: calls 33, 35 and 36 in `_4.2_Lab_Merge_Plan.md` §5. Read them in full.**
-- **Every option is equal; there is no "All" and no base.**
-- An edit writes only the cell of the bar's options (call 35). There is no multi-pick and there are no linked cells.
-- **"Filling an empty field"** (call 33 b) is an Editor row under 0 › Editor tools:
-  - **For everyone** (the default): a value written for one option is also copied into every other option's cell that is empty;
-  - **Only this option**: the value goes into that one cell.
-  - A cell that has a value is never touched by a copy.
-- **An empty cell shows nothing to the visitor** (call 33 c). The Editor shows the developer a ⚠ on it, as a passive signal, and one view lists every empty cell.
-- **No ↺ per field** (call 36 e). Undo is the one way back, and its label names the field and the options, e.g. "Undo: Accent → Garden (Premium · Dark)". A cell is emptied on purpose by clearing the field.
-- **The dimensions are independent** (call 36 c):
-  - the Style has nothing to do with the audience;
-  - Settings' Style is Premium · Playful, and "Auto" goes;
-  - an audience no longer picks its own style nor its own visit length: Family's Playful and Quick go, and so do Expert's Deep and its lock (`lengthLocked`);
-  - every dimension starts on its own visitor default (1.1).
-  - This is a visible change: Family now opens in Premium · Classic.
-- **Mode's visitor default becomes Phone** (call 36 a). Language stays Phone or the fallback (36 b).
+**This round, b3a, makes design depend only on Style and Mode** (calls 33 h and 37), **and fixes the reds of the core run at 607688b.** The audiences becoming Expert · Fun is the next round (b3b).
 
-**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round; b2a is at 0d95804.
+**The model: calls 33, 35, 36 and 37 in `_4.2_Lab_Merge_Plan.md` §5. Read them in full.**
+- **Playful's built-in picks become ordinary Playful cells** (call 33 h). Today on Playful, the style's own picks (Cobalt, Round, Solid) win over the Accent, Roundness and Glass cells, so an edit to those three on Playful does not show on the phone.
+  - Move each pick into the Playful cells of its field. The precedence chain (the style's pick, then the audience's pick, then the cell) goes, and the cell is the value.
+  - The phone looks the same for every combination.
+- **The audience changes no design** (call 37 a). The audience changes only content: the words, what shows, the mascot (its character and liveliness), and the guidance.
+  - 1.1's audience rows Roundness, Density and Ornaments go, with every reader. So do Expert's Sharp and Family's stickers.
+  - The fields declared as Style · Audience become Style · Mode: the card's named looks (`secCfg` start, divSec, divider and motion, a section's start, `cardCfg.topBand`), plus a block kind's default look, the dock and the highlight where they are declared.
+  - **Migration rule:** each moved field keeps the default audience's (Explorer's) value in every new cell. Nothing changes for an Explorer visitor; Family and Expert lose their own design. The developer then sets Playful's own values with the bar.
+- **An empty design cell shows the style's own value** (call 37 b): the theme's token for that style and mode.
+  - The ⚠'s tooltip says so, e.g. "Empty for Playful · Dark: uses the Playful style's value."
+  - An empty word or picture still shows nothing.
+  - The kind (design or words) decides this in `core/scope.js`, in one place.
+
+**The core run's reds** (at 607688b, on a worktree; the list is in the plan's item 37). They are items of this round:
+1. **Stale after b2b** (Expert's lock, Auto, the audience's own length, view only, Mode's default `follow`): test10g [resolve], test10i ([expert] ×3, [look] ×2, [order] ×4), test10j [bar], test10k [seg] "Undo: Light again", test10x (back at Heritage and Light), and test8l (non-core: Family Playful and Quick, Expert Deep). Rewrite each check to the new model, never just delete it. Where this round changes the same rule again (Playful's picks, the audience's design), write the check once, for the end state.
+2. **To explain** (both were green at b2a's core; b2b may have caused them):
+   - test9n, "A change's demo starts within one frame… rings 60 ms later": red twice alone, `[-62,335,true]`.
+   - test9r, "The tab names its seven nodes… a real click on one opens it, in view": `[true,false,true]`.
+   - b2b now redraws the Editor in a `setTimeout` after a Mode change; check that first. Fix the cause, or the check if the check is wrong, and say which.
+3. **The page's load against the 30 s navigation limit:** test9da and test9se crash at `page.goto: Timeout 30000ms`. The page reaches `load` in 18-33 s (LAB is ready at 10-13 s). Set the tests' navigation timeout in one place, `tests/pw.js`, never per file. Then say what makes the load event so late; do not change the page for it this round.
+
+**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`'s rules for `core/scope.js` and `core/profile.js`;
-  - `lab_src/EDITOR_INDEX.md` v2.3.9: the scope bar, 1.1, and 0 › Editor tools. This round adds rows: update the index to **v2.3.10**, with its top note.
+  - `PROTOTYPE_STRUCTURE.md`, the rules of `core/scope.js`, `core/profile.js` and `core/theme.js`;
+  - `lab_src/EDITOR_INDEX.md` v2.3.10, sections 1.1 and 1.2. This round removes rows: update the index to **v2.3.11**, with its top note.
 - **Then read:**
-  - `lab_src/tools/p35b_map.md` §6.1 "b2b". Its toast, marks, ↺ and "Use for all" are replaced by the model above.
-  - `STATE_MAP.md`, "The cells" and the one profile.
-  - In `src/`: `core/scope.js`, `core/profile.js` (`profileOptions` :50-60, `profileResolve`), `core/undo.js`, `editor/shell.js` (view only, `undoBar`), `editor/kit.js` (`row()`, `scopeBar`), `editor/app-tab.js` (1.1), `phone/settings.js`.
+  - `STATE_MAP.md`, "The cells";
+  - `THEME_MAP.md`;
+  - in `src/`: `core/scope.js`, `core/profile.js` (`profileResolve`: `r.picks`, the order at about :66-70), `core/theme.js`, `components/registry.js` (`compOpt`), `editor/app-tab.js` (1.1, 1.2);
+  - `lab_src/tools/p35b_map.md` §6.1 "b3": the knob chain and its risks.
 
 **Setup:**
 - `npm install` is done. `python build.py` must show every check at 0, the theme ratchet included.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b2b\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b3a\`.
 - The Lab server runs on 8642; leave it running. For the "before" captures, serve a `git archive` of HEAD on 8643, and stop that server when you finish.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md` step 3, **including its new paragraph on rounds that change shared code**, and step 5.
+- `proj_guides/skills/Feature_Prototyping.md` step 3 (the tiers, and the paragraph on rounds that change shared code) and step 5.
 - `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases.
-- The Lab README, "Levels", **including "A round that changes shared code still closes on its feature tests"**.
+- The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `core/profile.js`, `core/scope.js`, `core/undo.js`, the Editor's shell and kit.
-- **Budget:** work in the order below. If your budget runs low, stop at a green point, write `p35b2b\HANDOFF.md` (what is done, what is not, the exact next step), and report.
+- **Shared ground:** `core/profile.js`, `core/scope.js`, `core/theme.js`, `components/registry.js`.
+- **Budget:** work in the order below. If your budget runs low, stop at a green point, write `p35b3a\HANDOFF.md` (what is done, what is not, the exact next step), and report.
 
 SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. Every reader of an audience's `style`, `length` or `lengthLocked`, and of the follow picks `style: "auto"` and `length: ""`, with file:line.
-2. Every place that writes a declared field, to check that each goes through `scopeSet`, so the ⚠ and the fill hold everywhere.
+1. Every reader of a style's built-in picks (`env.looks[...].picks`, `lp[k]`), of an audience's design picks (roundness, density, ornaments, the named looks per audience), and of the fields declared Style · Audience, with file:line.
 
 WHAT (acceptance), in this order:
-
-1. **The dimensions independent (call 36 c, a):**
-   - In `core/profile.js`, `profileOptions` resolves each dimension from the visitor's pick, else that dimension's visitor default. The audience never sets the style or the visit length.
-   - These go, with every reader: `D.app.audiences.<a>.style`, `.length`, `lengthLocked`, `style: "auto"` and the length follow pick.
-   - 1.1's audience columns lose Style and Visit length.
-   - Settings' Style shows Premium · Playful.
-   - The bar's "Family's" marks go.
-   - Mode's visitor default is Phone.
-   - No alias.
-2. **Edit any option:**
-   - Remove b2a's view only: the `shell.js` capture, the line, and "Back to the defaults" as a view-only exit. Keep the "Only previews" hold and its "Back to the bar".
-   - Every edit lands in the bar's cell through `scopeSet`.
-3. **Undo names the options:** `undoSnap` takes the field's label and, for a declared field, the options of the cell written. The Undo bar reads, e.g., "Undo: Accent → Garden (Premium · Dark)". An undeclared field reads as today.
-4. **"Filling an empty field":**
-   - The row goes under 0 › Editor tools: For everyone (default) / Only this option. `scopeSet`'s `fill` reads it.
-   - Clearing a field empties only its cell; a clear is never copied.
-5. **The ⚠ on empty cells:**
-   - `row()` shows a small ⚠ on a declared row whose cell for the bar's options is empty. It is passive: no button, and its tooltip names the options.
-   - One view lists every empty cell by field name and options, each a link that opens the row with the bar set to those options. It is reached from a count on the bar, e.g. "⚠ 2 empty", shown only when any cell is empty.
-   - Names, not ids, in every message.
-   - Time the draw on the Guide tab: no row may slow the tab by more than 10 %.
-6. **Docs:**
-   - EDITOR_INDEX v2.3.10;
-   - STATE_MAP (no view only, the fill row, the independent dimensions);
+1. **Playful's picks become cells.** No reader keeps a style's own pick over a cell. An edit to Accent, Roundness or Glass on Playful shows on the phone at once.
+2. **The audience's design goes.** The 1.1 rows and their readers go. The Style · Audience fields become Style · Mode, migrated by the rule above. No alias.
+3. **Empty design shows the style's value**, with the ⚠'s new tooltip. Words and pictures stay empty.
+4. **The core run's reds**, items 1-3 above.
+5. **Docs:**
+   - EDITOR_INDEX v2.3.11;
+   - STATE_MAP (the kinds, the migration);
+   - THEME_MAP (no style's picks over cells);
    - PROTOTYPE_STRUCTURE;
-   - THEME_MAP (Style has no Auto);
    - README (the new test);
-   - the merge plan's "P3.5b2b done" under item 33;
+   - the merge plan's "P3.5b3a done" under item 33;
    - the plan tracker.
 
-LOOK (captures at 390×844 for the phone and at the Editor's width; the Editor on its dark skin; mosaics in the scratch folder):
+LOOK (captures at 390×844 and at the Editor's width; the Editor on its dark skin; mosaics in the scratch folder):
+- **The phone, before and after (HEAD on 8643):**
+  - Explorer in Premium and Playful, light and dark: the wall, the card at Full, the tour's dock. Expected: identical.
+  - Family and Expert on the card in Premium and Playful. Expected: their own corners and ornaments gone, now Explorer's.
+  - Name every pixel that differs and its cause.
 - **The Editor:**
-  - a row with an edit on Playful · Dark and its Undo label;
-  - a row showing the ⚠, with its tooltip;
-  - the bar's "⚠ n empty" and the list it opens;
-  - the "Filling an empty field" row;
-  - 1.1 without the audiences' Style and Visit length.
-- **The phone, before and after (the HEAD copy on 8643):**
-  - Family's first screen and card at Full;
-  - Expert's tour, Classic now;
-  - Settings' Style row in EN and PT, light and dark.
-  - Name every pixel that differs and its cause. Expected: only Family's style and the visit lengths, plus Settings' Style row.
+  - 1.1 without the audiences' design rows;
+  - 1.2's Accent on Playful · Dark, showing Playful's value as an ordinary cell;
+  - an emptied design cell with its ⚠ tooltip.
 
-TESTS. This is the feature tier only, per the new rule: real input where there is a screen, and each new check run with `MUTATE=1`, which must turn it red.
-- **New `tests/test11n.js`:**
-  - [edit] on Playful · Dark, an edit lands in that cell only, and the phone shows it at once;
-  - [undo] the Undo label names the field and the options; Undo puts the cell back;
-  - [fill] For everyone fills only empty cells, Only this option writes one, and a clear is never copied;
-  - [warn] an emptied cell shows the ⚠ and the bar's count; the list opens the row on those options; the phone shows nothing there;
-  - [indep] Family opens on the visitor defaults (Premium · Classic), Expert is not locked to Deep, and changing the audience changes neither the style nor the visit length;
-  - [names] no `lengthLocked`, no audience `style` / `length`, no Style "auto", and no view-only line left in `src/`.
-  - MUTATE: a fill that overwrites, an audience that still sets the style, and an Undo label without the options.
-- **The tab's self-test:** `tests/runtest8.ps1 -tabs app` (from PowerShell), bad=0.
-- **Two named files, rerun alone:** `test11m` (the bar) and `test11k` (the scope core).
-- **Nothing else.** Other test files that pin Family's Playful, Expert's Deep or view only wait for the core run. The Architect starts that run on a worktree alongside the next round. List the ones you expect to go red, with the check and why, so that run's reds are known in advance.
-- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. If it is on battery, stop the timing checks and say so.
-- A timing check that fails once is rerun alone before it is called red.
+TESTS. Feature tier only (README "Levels"). Real input where there is a screen, and each new check run with `MUTATE=1`, which must turn it red.
+- **New `tests/test11o.js`:**
+  - [playful] Accent, Roundness and Glass edited on Playful show on the phone; no style pick wins over a cell;
+  - [design] changing the audience changes no design class or token on the phone, in either style or mode;
+  - [migrate] every moved field's cells hold Explorer's value;
+  - [empty] an emptied design cell shows the style's token and the ⚠'s tooltip; an emptied word shows nothing;
+  - [names] no audience roundness, density or ornaments, and no `picks` read over a cell left in `src/`.
+  - MUTATE: a style pick over the cell, an audience that still sets a design class, and an empty design cell that shows nothing.
+- **Rerun alone:** the core-run reds you fixed (test10g, 10i, 10j, 10k, 10x, test8l, 9n, 9r, 9da, 9se), plus test11n and test11k, and test11l if your migration touches its combinations. When test11l's base must change, say why, check the [one] claims first, and re-record it on HEAD's copy.
+- **The tab's self-test:** `tests/runtest8.ps1 -tabs app`, bad=0.
+- **Nothing else.** List the test files you expect the next core run to turn red, with the check and why.
+- **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait. A timing check that fails once is rerun alone before it is called red.
 
 OUT OF SCOPE:
-- The audiences becoming Expert · Fun, their named design picks (Expert's Sharp, the ornaments), and the migration of their cells (b3).
+- The audiences becoming Expert · Fun and the migration of their cells (b3b).
 - Words in boxes (b4) and words by audience (b5).
 - What shows as tags (b6).
 - The guide's tips and Show less (b7).
 - Adding, removing or renaming a dimension's options in the Editor.
 - Topics (P4).
+- The page's load time itself (only name its cause).
 - G38 and G39.
 - Unity.
 
 Stop when:
-- items 1-6 are done;
-- test11n and its mutations pass;
+- items 1-5 are done;
+- test11o and its mutations pass;
+- the reruns are green;
 - `-tabs app` is bad=0;
-- test11m and test11k are green;
 - the captures and the pixel diff are named;
 - the docs are updated.
 
 Final report:
 - STEP 1's plan (short) and the learning summaries;
 - the files changed, by item;
-- the readers of the audiences' style and length that were removed;
-- test counts, and the test files you expect the core run to turn red (file, check, why);
+- for each core red: the cause, and whether you fixed the code or the check;
+- what makes the page's load event late;
+- test counts, and the files you expect the next core run to turn red;
 - the pixel-diff results and the mosaics' paths;
 - anything open;
 - the time the round took, and how much of it was tests;
