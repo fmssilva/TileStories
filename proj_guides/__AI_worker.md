@@ -19,161 +19,128 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b7 (the guidance's own per-profile columns become words, tags and pace cells; Show less; a section's tags), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b7b (Show less on the words' row; which guidance level is in force), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** At the top of the Editor, the author picks the options being edited. Every edit lands only in those options' cells, and the phone shows it at once. b1 to b6 are done:
-- the core, the bar, and editing on any option;
-- the ⚠ and Undo with options;
-- design by Style and Mode only;
-- the audiences Expert · Fun;
-- each word as one box in the bar's language (b4);
-- the content's words by Language · Audience (b5);
-- what shows, as tags on blocks, story rows, steps and places (b6).
+**P3.5b is the scope bar.** b1 to b7 are done (commit e9ee3fd). b7 moved the guidance (Azu's tips, `src/guidance/`) into the framework:
+- the tips' words are content words (Language · Audience);
+- Shown is tags;
+- At most a tour is a cell by Visit length;
+- App tips carry Show less.
 
-**This round, b7, is the last of P3.5b.** The guidance (Azu's tips: section 7 of the Editor, `src/guidance/`) still has its own per-audience columns. b7 moves each of them into the framework (D3 A, call 33 f), the same way b5 did the words and b6 did what shows:
-- **The tips' words** (Says, the "+ Family" variants via `saysAud`): content words, kind `words` (Language · Audience). The "+ Family" buttons go, because the bar replaces them.
-  - b5 left the guidance's lines as `ui` "until b7". Move them now. Fun's own variant becomes the `|fun` cells; every other cell takes today's text.
-- **Which items and groups play for whom** (`auds`, `aud`, `tourLen`, `perQuick` / `perDeep`): **b6's tags** (`item.tags`, read by `scopeShown`).
-- **The pace's numbers** (At most a tour, `perTour` and the like): **cells by Visit length**, like the other pace numbers (call 34).
-- **"Returning visitor"** stops being a profile. It is the visit's history, so it stays a variant on the tip.
-- **Show less** (call 33 f): an app-guidance tip carries a Show less link. It opens a small panel with the Tips levels (All · Essentials only · Off, the current one marked). This is the same choice as in Settings; it is not in onboarding.
+**This short round, b7b, fixes two things from b7's review (call 44).** The Architect runs FULL right after it.
 
-**It also does these, from the reviews:**
-1. **A card section's Shown becomes the same tags** (call 43 a). The plain switch `D.card.sections.*.shown` (`poiSec`) migrates into `tags`, with the same `kTags` widget, chip and dimmed row as b6. With no tag, a section is for everyone.
-2. **Azu over the words** (call 43 b). With Expert's r2 kept whole (b6), a capture showed Azu over "India" and "trade" at the end of the paragraph. Measure it at r2's step, the way test9da measures g1 (0 px over any words). Fix it if it is real, and add the check.
-3. **The mascot's introduction** (`guide/mascot-profile.js`, `introRev`) uses the word box's AI-draft mark ("AI draft · to review", Still right), not its own per-language review flag (call 42 c).
-4. **The quiz step's label on Fun:** 3.3.8 reads "A block no longer on the card" for a step whose block exists but is Expert only. Show the block's name, with its reason ("Its block: Not on Fun").
-5. **`build.py` parses JavaScript:** run `node --check` on every file in `src/` and `tests/`, and fail the build on a syntax error. b6 found that a syntax error passed the build.
+1. **Show less on the words' row (call 44 a).** Today the link is a block under the words, with a 44 px tall tap area. It makes an App tip's bubble one row taller. "Ask about the view" then no longer fits beside Azu, and the placement moves it up the wall onto Terreiro do Paço's marker (b7's `diff_ph_tip.png`).
+   - Put the link at the end of the words' row: "Ask me about anything you see. <u>Show less</u>". It wraps to its own row only when the row is full.
+   - Its tap area stays at least 44 × 44 px, but it must not make the row taller: let the hit area overflow, with negative margins or a pseudo-element.
+   - The bubble keeps its place beside Azu. Its height equals the same bubble without the link, whenever the link fits.
+   - The words are a `<button data-gdbub>` today (`gdBubHtml`, `guidance/present.js`). Change the bubble's layout only as far as the link needs. The CTA, the ✕ and the tail keep their places.
+   - Unity: name the path, e.g. a HorizontalLayoutGroup with wrap, or the link as a TMP link inside the words' text with its own hit rect.
+2. **Which guidance level is in force (call 44 b).** test9i has been red since f6ac0d3 (17 Nov) on [aud] and [talk]. `gdInForce` (`guidance/catalog.js`) makes the audience's level win whenever it differs from 7.4's Guidance level (`D.app.audiences.<a>.guidancePreset`: Expert → First visit, Fun → Family).
+   - So picking Quiet (or any level) in 7.4 changes nothing in Simulate a visit. The Editor shows one level while the phone uses another.
+   - Make **one rule** and state it in STEP 1's plan. Recommended, in the framework's way (call 34: a number that varies by an option is a cell by that option):
+     - The Guidance level is a value by Audience. 7.4's Guidance level row edits the bar audience's cell. With the bar on Fun it reads Family; on Expert, First visit.
+     - App › Profiles › Audience › Guidance level is the same value. Keep one owner, the lowest (domain-centric): the row lives in 7.4 and Profiles reads it back, or Profiles' row goes. Name which in EDITOR_INDEX.
+     - The rows a preset writes (Talkativeness, the room, the limits, each kind's cap and gap, the Mix) show the values in force for the bar's audience.
+     - A hand change makes that audience's level Custom. If that needs those numbers as cells by Audience, use the scope's cells (`scopeField`), with no new store.
+   - If the rule grows beyond a short round, stop after STEP 1. Write the plan to `p35b7b\PLAN.md` and report, before building item 2.
+   - The visitor's side must not change: Who's exploring → Fun still gives the Family values in force, and Expert in Settings gives First visit.
 
-**The model:**
-- In `_4.2_Lab_Merge_Plan.md` §5, read calls 33 (in full: f, g), 34, 35, 41, 42 and 43, plus the "P3.5b5 done" and "P3.5b6 done" texts under item 33.
-- Then the survey `lab_src/tools/p35b_map.md`: §6.1 "b7" (files, tests, risks), §6.2 D3 and D4, and the table rows that name the guidance (`auds`, `tourLen`, `saysAud`, `perTour`).
-- **Calls 33 f and 34 replace the survey where they differ.** Shown is tags, not cells.
-
-**The migration** (one rule, in `scopeExpandAll` or beside it, as b5 and b6 did; no alias):
-- **Simulate a visit must not change.** For each Audience × Visit length (6 combinations), the simulator gives exactly the timeline it gives at HEAD.
-  - test9i and test9q are deterministic. Pin it **first**: a `tests/test11t_base.json` taken at HEAD, before any change, the way b6 pinned the phone.
-- Every guidance word Fun and Expert hear at HEAD is the same after. Check it against a base, as b5's `test11p_base.json` did.
-- `auds`, `aud`, `tourLen`, `saysAud`, `perQuick`, `perDeep` and the "+ Family" buttons go, with no alias. Say in the report what each became.
-
-**The Editor:** fast, with no per-field clicks (modes, code declarations, passive signals).
-- A tip's words use `kWords` (one box in the bar's language, the other language under it).
-- A tip's and a group's Shown use `kTags`, with the chip and the dimmed row with its reason, as b6 did.
-- A pace number edits the bar's Visit length cell.
-- **Name every Editor node or row you add, move or remove** in EDITOR_INDEX **v2.3.16**, with its top note.
+**The model:** in `_4.2_Lab_Merge_Plan.md` §5, read calls 33 (f), 34, 43 and 44, and the "P3.5b7 done" text under item 33.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`: the rules of `core/scope.js` (`scopeShown`, `scopeTagSet`, the word kinds), the kit (`kWords`, `kTags`);
-  - `lab_src/EDITOR_INDEX.md` v2.3.15: section 7 (the guidance), 3.3.7's sections, and Settings' Tips.
+  - `PROTOTYPE_STRUCTURE.md`: `core/scope.js`'s rules (`scopeField`, the cells) and the guidance's part;
+  - `lab_src/EDITOR_INDEX.md` v2.3.16: 7.4 Overall (Guidance level, Talkativeness), and App › Profiles › Audience.
 - **Then read:**
-  - `STATE_MAP.md` ("The cells", "What shows: the tags");
-  - in `src/`: `guidance/catalog.js`, `guidance/scheduler.js`, `guidance/service.js`, `guidance/editor.js`, `guidance/present.js`, `guidance/scenes.js`, `card/sections.js` and `poiSec`, `guide/mascot-profile.js`, `editor/kit.js`, `editor/plan.js`, `core/scope.js`, and test9da's measure.
+  - in `src/`: `guidance/present.js` (`gdBubHtml`, `gdLessOn`, `gdLessOpen`), `guidance/present.css` (`.gdless`), the bubble placement it calls, `guidance/catalog.js` (`gdInForce`, `gdPresetOf`, `gdPresetWrite`, `gdTalk`), `guidance/service.js` (`gdCtxBase`, `audience.set`), `guidance/editor.js` (the Guidance level row, Custom), `audiences/audiences.js`, `editor/app-tab.js` (the Guidance level row);
+  - the tests `test9i.js` and `test11t.js`.
 
 **Setup:**
-- `npm install` is done. `python build.py` must show every check at 0, the theme ratchet included.
+- `python build.py` must show every check at 0: the theme ratchet, `js syntax` and the Unity lint.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b7\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b7b\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
-  - For the "before" captures and the bases, serve a `git archive` of HEAD on 8644.
+  - For "before" captures, serve a `git archive` of HEAD on 8644.
   - Stop every server you start when you finish.
   - Never stop a process you did not start: name each one by its pid before stopping it.
+- Keep `proj_guides/__curr_plan_tracker.md` current, step by step. A PC restart must not lose the round.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md`, step 3 (the tiers, and the paragraph on rounds that change shared code) and step 5.
+- `proj_guides/skills/Feature_Prototyping.md`, steps 3 and 5.
 - `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases.
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `core/scope.js`, `editor/kit.js`, `guidance/*`, `build.py`.
-- **Budget:** work in the order below. If your budget runs low, stop at a green point and write `p35b7\HANDOFF.md` (what is done, what is not, the exact next step). Then report.
-  - A good green point: items 1-3 done, items 4-6 left.
+- **Shared ground:** `guidance/*`, `core/scope.js` if item 2 needs cells.
+- **Budget:** item 1 first. A good green point is item 1 done with its checks. If the budget runs low, write `p35b7b\HANDOFF.md` and report.
 
-SUBAGENTS: read-only audits only (Sonnet). Useful ones:
-1. Every reader and writer of `auds`, `aud`, `tourLen`, `saysAud`, `perTour`, `perQuick`, `perDeep`, "Returning visitor" and `D.card.sections.*.shown`, with file:line.
-2. For each guidance test (`test9p`, `9q`, `9t`, `9ja`, `9jb`, `9se`, `9i`): what it reads of those stores.
+SUBAGENTS: none needed. If you use one, read-only only (Sonnet).
 
 WHAT (acceptance), in this order:
-1. **The bases first:** `tests/test11t_base.json` (Simulate a visit's timeline for the 6 combinations, and every guidance word on Expert and Fun, in EN and PT), taken at HEAD.
-2. **The guidance in the framework:**
-   - the words are cells;
-   - Shown is tags;
-   - the pace numbers are Visit length cells;
-   - the old columns and the "+ Family" buttons are gone with no alias;
-   - Returning visitor is a variant, not a profile;
-   - the timelines and words equal the base.
-3. **Show less** on an app-guidance tip, and its panel, the same choice as Settings' Tips.
-4. **A section's tags** (item 1 above), and the quiz step's label (item 4).
-5. **Azu over r2's words** (item 2), the mascot's introduction mark (item 3), and `node --check` in the build (item 5).
-6. **Docs:**
-   - EDITOR_INDEX v2.3.16;
+1. **Show less on the words' row.**
+   - With the link, "Ask about the view"'s bubble is beside Azu, where it was at HEAD before b7 (adbf8ad).
+   - When the link fits, the bubble's height equals the same bubble without the link.
+   - The link's tap area is at least 44 × 44 px.
+   - The panel and its levels work as in b7.
+2. **One guidance level in force**, by the rule in your plan:
+   - 7.4's Guidance level and Simulate a visit agree for the bar's audience;
+   - Quiet in 7.4 makes that audience's simulated visit quieter;
+   - test9i is green, updated to the rule where it pinned the old one.
+3. **Docs:**
+   - EDITOR_INDEX v2.3.17, with its top note and the rows you moved;
    - STATE_MAP;
    - PROTOTYPE_STRUCTURE;
-   - LANG_MOTION_MAP (the tips' words);
-   - README (the new test);
-   - the merge plan's "P3.5b7 done" under item 33;
-   - the plan tracker.
+   - README (the checks);
+   - the merge plan's "P3.5b7b done" under item 33;
+   - the tracker.
 
-LOOK (captures at the Editor's width on its dark skin, and the phone at 390×844; mosaics in the scratch folder):
-- **Before (HEAD on 8644) and after:**
-  - a tip in section 7 with its "+ Family" variant and its audience columns;
-  - a group's At most a tour;
-  - 3.3.7's sections.
-- **After only:**
-  - a tip on Fun · Quick: its box, its Shown, its chip, a dimmed tip with its reason;
-  - Show less on the phone, and its panel;
-  - a section tagged Deep only, dimmed on Quick;
-  - the mascot's introduction with the AI mark;
-  - the quiz step's label on Fun;
-  - Expert's r2 step with Azu placed.
-- Name every pixel of the phone that differs, and its cause.
+LOOK (the phone at 390×844, light and dark; the Editor at its width on its dark skin; mosaics in the scratch folder):
+- **Before (b7 HEAD on 8644) and after:**
+  - an App tip with Show less (the default wall);
+  - a long App tip where the link wraps;
+  - the panel;
+  - 7.4's Overall with the bar on Expert and on Fun;
+  - App › Profiles › Audience.
+- **The pixel diff:**
+  - the tip phone against adbf8ad (before b7);
+  - only the link's own pixels may differ.
+  - Name every other differing pixel and its cause.
 
 TESTS. Feature tier only (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **New `tests/test11t.js`:**
-  - [same] Simulate a visit's timeline for each of the 6 combinations, and every guidance word, equal `test11t_base.json`;
-  - [words] a tip's Says edited on Fun · PT by real keys changes only `pt|fun`; Expert keeps its words;
-  - [tags] a tip tagged Expert only does not play on Fun; a group's At most a tour edited on Quick changes only Quick;
-  - [less] Show less (a real tap) opens the panel, and a level picked there is the same value as Settings' Tips;
-  - [section] a section tagged Deep only is hidden on Quick and shown on Deep, with its chip and dimmed row;
-  - [azu] at r2's step, kept whole, Azu covers 0 px of words (light and dark);
-  - [none] no `auds`, `saysAud`, `tourLen`, `perQuick`, `perDeep` or "+ Family" left in `src/`;
+- **In `tests/test11t.js`:**
+  - [less] the bubble beside Azu, and the same height as without the link, when it fits;
+  - [less] the link's tap rect is at least 44 × 44;
+  - [level] Quiet picked in 7.4 (a real select) with the bar on Fun changes Fun's simulated visit only;
   - MUTATE:
-    - a tip that ignores its tags;
-    - a pace number written to every visit length;
-    - Show less writing a value Settings does not read.
-- **Rerun alone:**
-  - test9p, 9q, 9t, 9ja, 9jb, 9se, 9i, 9da;
-  - test11s, 11r, 11p and 11l;
-  - test8l.
-- **The self-tests:** the app, guide and guidance tabs, and the tabs whose rows you moved. Each must be bad=0.
-- **Nothing else.** The Architect runs FULL after this round. List the test files you expect FULL to turn red, with the check and why.
+    - the link on its own row;
+    - the audience's level ignored.
+- **Rerun alone:** test9i, 9ja, 9p, 9t, 11t, 11s.
+- **The self-tests:** the guide and app tabs. Each must be bad=0.
+- **Nothing else.** The Architect runs FULL after this round. List the files you expect FULL to turn red, with the check and why.
 - **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
   - A timing check that fails once is rerun alone before it is called red.
-  - The guidance tests are long (test9t about 270 s): run them alone, one at a time.
+  - Run the guidance tests alone, one at a time.
 
 OUT OF SCOPE:
-- Topics, their Editor and the phone's Interests (P4).
-- The live answers' system prompt by audience, beyond moving its words if they are a declared word.
-- Adding a language or an audience.
+- Topics (P4).
+- New presets.
 - The scope bar's height.
 - G38 and G39.
 - Unity.
 
 Stop when:
-- items 1-6 are done;
-- test11t and its mutations pass;
+- items 1-3 are done (or STEP 1's plan is reported, if item 2 is too big);
+- the new checks and their mutations pass;
 - the reruns are green;
 - the self-tests are bad=0;
-- the captures and the pixel diff are named;
-- the docs are updated.
+- the captures and the pixel diff are named.
 
 Final report:
-- STEP 1's plan (short), and the learning summaries;
+- STEP 1's plan (short), with the rule for item 2;
 - the files changed, by item;
-- what each old guidance store became, and where each removed Editor row or button went;
-- the Azu measure at r2 (before and after, light and dark);
+- where each moved or removed Editor row went;
 - test counts, and the files you expect FULL to turn red;
 - the pixel-diff results and the mosaics' paths;
 - anything open;
