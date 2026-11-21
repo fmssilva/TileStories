@@ -1,0 +1,136 @@
+<title>The Varies Mark</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b8, the last of the scope bar</p>
+<h1>"varies" on every row that varies</h1>
+<p class="lede">A row in the Editor shows only the value for the options on the scope bar (for example Premium · Light, or Fun · Quick). The other options may hold a different value, and until now nothing said so. Now every row whose value differs across its options carries a small "varies" mark after its name. It has no button and needs no click. Hover it to see each option's value in words. A word is marked when its Audience lines differ. English and Portuguese always differ, so Language alone never marks a word. FULL is running now on this commit.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">12</div><div class="sl">rows marked with the defaults: 8 on App, 4 on Guide, 0 on the other tabs</div></div>
+<div class="stat"><div class="sv">≤ 1.3 ms</div><div class="sl">the mark's own cost in any tab's draw</div></div>
+<div class="stat"><div class="sv">13/13</div><div class="sl">checks in the new test11u (5 red with MUTATE)</div></div>
+<div class="stat"><div class="sv">0 px</div><div class="sl">changed on the phone</div></div>
+</div>
+<ul class="how">
+<li><strong>One place in the code:</strong> the Editor's row puts the mark on its own, the same way it puts the ⚠ on an empty cell. No tab has its own code for it.</li>
+<li><strong>One mark per meaning:</strong>
+  <ul>
+  <li>"varies": the options hold different values.</li>
+  <li>⚠: the value for the bar's options is empty.</li>
+  <li>"Overridden · Reset": a wall's own choice over the app's.</li>
+  <li>A look's own colour over Premium, with ↺: only on 1.2's free colours, which never carry "varies".</li>
+  </ul></li>
+<li><strong>Tests:</strong> test11u 13/13; the reruns of the tests on the ⚠ and the marks, and test11t, are green. Every Editor tab's self-test has bad=0. Two reds, test10k and test10x, were already red before this round. test9p read a row's whole label, which now includes "varies"; it is fixed and green (61/61).</li>
+</ul>
+</div>
+
+<h2>1 · The mark</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>App › 1.2: Accent varies by Style</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Premium uses Heritage and Playful uses Cobalt, so Accent is marked. Its tooltip reads "Varies by Style · Mode: Premium · Light: Heritage, Premium · Dark: Heritage, Playful · Light: Cobalt, Playful · Dark: Cobalt".</p>
+<div class="wide"><img src="scope_bar_11/knobs.jpg" alt="App 1.2 Theme and mode before and after: after, the Accent row has a small outlined varies mark after its label." width="1802" height="190" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>The same row with every option equal shows nothing</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Top: the Chip's Selected differs by Style (Tint, Fill), so it is marked. Bottom: with every cell set to Tint, the mark disappears.</p>
+<div class="wide"><img src="scope_bar_11/chip.jpg" alt="The Chip's Selected row with the varies mark." width="1742" height="210" loading="lazy"></div>
+<div class="wide"><img src="scope_bar_11/chip_same.jpg" alt="The Chip's Selected row with every cell Tint: no mark." width="1742" height="210" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>7.4 Overall: the pace and the ratio</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The mark gets its own look: outlined, in the help text's colour. In b7c it borrowed the chip that names a scope option. The ratio's tooltip names each value in words ("App, At the start: …").</p>
+<div class="wide"><img src="scope_bar_11/talk.jpg" alt="7.4 Overall before and after: the pace and the ratio rows with the varies mark, now outlined." width="1802" height="930" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · To decide</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>A long name: the mark wraps and the row grows</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">In 7.3, "At most a tour", its ▶ and "varies" do not fit in the label column. The mark wraps to a second line, the row grows by about 13 px, and everything below moves down. In a tip's Says box, the mark sits above the box and adds a line too.</p>
+<div class="wide"><img src="scope_bar_11/tour.jpg" alt="7.3 Games on the tour before and after: after, At most a tour's varies mark wraps under the label, making the row taller and moving the rows below." width="1862" height="823" loading="lazy"></div>
+<div class="wide"><img src="scope_bar_11/says.jpg" alt="The quiz promise's Says before and after: after, the varies mark above the box adds a line." width="1586" height="119" loading="lazy"></div>
+<ul class="opts">
+<li class="best"><b>Never taller (recommended):</b> the mark never makes a row taller. If it fits after the name, it stays there. If it does not fit, it moves into the free space before the control, on the same line. In a word box, it sits beside "Says", not above the box.</li>
+<li><b>A small symbol instead of the word:</b> about 14 px, always beside the name, with the same tooltip. It is less clear at first sight.</li>
+<li><b>Leave it as built:</b> only rows with a long name grow.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>The ratio's table shows the ⚠ twice</h3><span class="rec r-warn">note</span></div>
+<p class="prob">When the ratio's App · At the start cell is empty, its ⚠ shows in the cell and again beside the row's name, because the row's ⚠ reads the first value in the table. This was already the case before this round, and it is small. It will be fixed along with D1.</p>
+</div>
+</div>
+<p class="foot">Built on the Lab after P3.5b8 (commit 172f60d). The model: calls 33 c, 45 and 46 in the merge plan. Captures on the Editor's dark skin.</p>
+</div>
