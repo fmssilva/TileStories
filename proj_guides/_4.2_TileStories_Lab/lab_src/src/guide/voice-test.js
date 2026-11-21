@@ -1,6 +1,6 @@
 /* The blind Voice test: the voice sets side by side, stars, saved. */
 LAB.vt={line:"",order:[],ratings:{},saved:false,results:null,note:""};
-COMP.s7vtest=["Guide","Voice test"];FOCUS.s7vtest=["card",".gblock","full"];
+COMP.s7vtest=["Guide","Voice test"];FOCUS.s7vtest=["main",".gblock","full"];
 /* ----- the lines of this point, for the coverage and the test ----- */
 function guideLines(lang){return withLang(lang,function(){var keepA=P.profile.audience,out=[],seen={};
   var add=function(id,label,t){t=String(t||"").trim();if(!t||seen[t])return;seen[t]=1;out.push({id:id,label:label,text:t})};

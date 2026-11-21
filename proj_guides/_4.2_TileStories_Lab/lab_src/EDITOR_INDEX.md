@@ -1,7 +1,33 @@
-# The TileStories Editor index (version 2.5.0, the world on the effects foundation, 2026-11-21)
+# The TileStories Editor index (version 2.6.0, the panorama and Main AR, 2026-11-21)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.6.0** (2026-11-21) records round P4.2 (the panorama is the wall the Lab opens on, Main AR, the camera, Explore, Coming
+soon), with five parts added on their nodes and no node moved:
+- **1.3 Screens › Main AR screen** (`editor/app-main.js`, the data `D.app.main`, `D.app.pointing`): Search (At the top / Off), Voice,
+  Filter button, Category filter (Behind the filter button / Always, under the search / Off), "Near …" (In the search field / Off),
+  Wall mini-map (Only when the wall is out of view / Always, bottom corner / Always, top corner / Off), Places on the map, Hint when the
+  wall is out of view (Help), Zoom buttons; **› Action bar**: Button 1-5 (Explore, the guide's ✦, Tours, Map, Settings; fewer than 2: no
+  bar); **› Pointing**: Point to (Off / The best few / All), How many, Pointer (Chip with the name / Dot / Arrow), How far (Degrees /
+  Off). The finding parts' own options and words stay 2.6's; the coach mark stays 7.4's.
+- **1.3 Screens › Explore menu** (`D.app.explore`): Places, Tours, Search (Games and Moments join when they open something, P4.3).
+- **1.5 Policy › What plays at once** (`editor/world-rows.js`): Showcase moments at once, Loops in view (`D.app.effectPolicy`: the
+  director's slots), The visitor gate (read only).
+- **3.1 The wall › Everything on this wall** (V4, read only): every use on the wall (the wall's and each place's), its look and where,
+  each with Go to.
+- **4.6 Card Controls › Loading and states**: the **Coming soon** state (What's coming / Simple) with its Try; its words (On its way, the
+  three slots, Back to the wall) are the state's.
+- **TODO lines retagged:** 1.3's Start, Onboarding and Album P4.3; Main AR's You, Saved and the album in the bar, the Mini player's place,
+  Names on the wall offered P4.3; On tap's button order and media buttons P5; Explore's Games, Moments, order by audience and Longest
+  tour P4.3; 1.5's Device tier, battery saver, the budget rules and 3.1's Quieter overrides (quiet hours) Unity (device facts); 1.5's
+  Showcase and loops, the visitor gate, 3.1's Everything on this wall and 4.6's soon state are built (their lines gone).
+- **Words:** Library › 5.2's Wall Life looks read their choice values in words (Template "Particles", Sprite "Birds": `core/effects.js`
+  `EFFECT_VALUES`, declared with the knobs).
+- Every new row's ▶ shows the main screen on the Lisbon 1755 panorama with its part ringed (the wall turned away for the mini-map and
+  the hint; Explore's rows: Explore).
+- Unity: the Main screen's settings (UI/Screen/Main, new) with NavBarView's items, MinimapView, SearchUIHost; the Explore screen's
+  sections; EffectDirector's showcase and loop counts; the card's StateView gains `soon`.
 
 **Version 2.5.0** (2026-11-21) records round P4.1 (W's world drawn on the effects foundation), with six parts added on their nodes and no
 node moved:

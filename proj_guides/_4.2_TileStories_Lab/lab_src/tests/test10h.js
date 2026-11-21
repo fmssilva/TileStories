@@ -30,7 +30,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: the mode never leaves light, the wall\'s picks ignored, a module\'s own .dark rule');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";P.profile.mode="phone";P.profile.motion="phone";' +
-    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();applyTokens();pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
+    'D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();applyTokens();pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);undoPast.length=0;undoFuture.length=0;emit("undo.changed");""';
   await R(reset); await W(500);
   const cls = el => R(`[].slice.call((${el}).classList).filter(function(c){return/^ts-/.test(c)}).join(" ")`);
   const look = () => R('var c=getComputedStyle(ph),s=getComputedStyle(scr);JSON.stringify({bg:s.backgroundColor==="rgba(0, 0, 0, 0)"?c.backgroundColor:s.backgroundColor,ink:c.color})').then(JSON.parse);
@@ -102,10 +102,10 @@ const url = labUrl('#probe');
   const gap = () => R('var e=scr.querySelector(".xp .ts-list");e?getComputedStyle(e).paddingLeft:"none"');
   const g0 = await gap(); await tap('#ed [data-set="@D.app.theme.density"][data-v="compact"]'); await R('goScreen("explore",{stop:"closed"});renderPhone(false);""'); await W(300); const g1 = await gap();
   ok('[knobs] Density = Compact: Explore\'s list one step tighter (its side padding --ts-space-4: 16 px -> 12 px)', g0 === '16px' && g1 === '12px', [g0, g1]);
-  await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300);
-  const glass = () => R('var e=ph.querySelector(".xp-open .ts-btn");e?getComputedStyle(e).backgroundColor+" | "+getComputedStyle(e).backdropFilter:"none"');
-  const s0 = await glass(); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300); const s1 = await glass();
-  ok('[knobs] Glass = Solid: the wall\'s Explore button with no blur, its glass the look\'s own (0.78 under Premium: merge plan call 15 C10), the blurred glass before (0.78, blur 28 px)', /0\.78\)/.test(s0) && /blur\(28px\)/.test(s0) && /0\.78\)/.test(s1) && /blur\(0px\)/.test(s1), [s0, s1]);
+  await R('goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(300);
+  const glass = () => R('var e=ph.querySelector(".mn-searchp");e?getComputedStyle(e).backgroundColor+" | "+getComputedStyle(e).backdropFilter:"none"');
+  const s0 = await glass(); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R('goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(300); const s1 = await glass();
+  ok('[knobs] Glass = Solid: Main AR\'s search field (a glass panel) with no blur, its glass the look\'s own (0.78 under Premium: merge plan call 15 C10), the blurred glass before (0.78, blur 28 px)', /0\.78\)/.test(s0) && /blur\(28px\)/.test(s0) && /0\.78\)/.test(s1) && /blur\(0px\)/.test(s1), [s0, s1]);
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

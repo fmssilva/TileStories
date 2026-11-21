@@ -13,11 +13,11 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url, { timeout: 90000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 60000 }); await p.waitForTimeout(600);
+  await p.goto(url, { timeout: 90000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 60000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(600);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('devLand=function(){return false};""'); console.log('MUTATION: landscape never recognised'); }
-  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=true;LAB.ptoolPos=null;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";P.profile.motion="reduced";pointOpen("painting");goScreen("card",{stop:"closed",reset:true});renderAll(false);""';
+  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=true;LAB.ptoolPos=null;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";P.profile.motion="reduced";pointOpen("painting");goScreen("main",{stop:"closed",reset:true});renderAll(false);""';
   await R(reset); await W(400);
   const press = async kind => { await p.click(`#ph #ptool [data-dev="${kind}"]`); await W(450) };
   const devNow = () => R('JSON.stringify({d:ui.device,w:ph.offsetWidth,h:ph.offsetHeight,land:ph.classList.contains("land"),tab:ph.classList.contains("tablet"),k:+((fit.style.transform.match(/scale\\(([\\d.]+)\\)/)||[0,1])[1]),r:(function(){var r=ph.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height),Math.round(r.bottom)]})(),pressed:[].map.call(ph.querySelectorAll("#ptool [data-dev]"),function(x){return x.dataset.dev+":"+x.getAttribute("aria-pressed")+(x.classList.contains("land")?":land":"")}),win:innerHeight})').then(JSON.parse);
@@ -33,7 +33,7 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
     ok(`[size] ${want}: ${w} x ${h}, its frame scaled to fit (never resized), ${land ? 'land' : 'portrait'}${d.tab ? ', tablet' : ''}`, d.w === w && d.h === h && d.land === land && d.tab === want.startsWith('tablet') && d.k > 0 && d.k <= 1 && Math.abs(d.r[0] - w * d.k) <= 1 && Math.abs(d.r[1] - h * d.k) <= 1 && d.r[2] <= d.win, d);
     if (i === order.length - 1) continue;   // the phone again: only the buttons
     // the card's stops (the marker tapped, then each stop)
-    await R('goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(300);
+    await R('goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(300);
     await p.click('#ph [data-marker="painting"]'); await W(500);
     const cfg = JSON.parse(await R('JSON.stringify({half:D.card.cardCfg.halfMax,full:D.card.cardCfg.fullHeight})'));
     const stops = {};

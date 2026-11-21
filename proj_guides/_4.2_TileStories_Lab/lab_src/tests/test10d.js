@@ -16,7 +16,7 @@ const url = labUrl('#probe');
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url, { timeout: 90000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 60000 }); await p.waitForTimeout(600);
+  await p.goto(url, { timeout: 90000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 60000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(600);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const tap = async sel => { await p.click(sel); await W(350) };
@@ -27,7 +27,7 @@ const url = labUrl('#probe');
   const ev = () => R('var e=window.__sc.slice();window.__sc.length=0;JSON.stringify(e)').then(JSON.parse);
   const st = () => R('JSON.stringify({view:ui.view,stop:ui.stop,history:ui.history,overlays:ui.overlays})').then(JSON.parse);
   if (process.env.MUTATE) { await R('var b0=back;back=function(){ui.overlays.length=0;return b0()};var s0=screenChanged;screenChanged=function(d){s0(d);s0(d)};cameraOn=function(){return true};""'); console.log('MUTATION: back ignores the overlays, every change told twice, the camera never off'); }
-  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";pointOpen("painting");goScreen("card",{stop:"closed",reset:true});renderAll(false);window.__sc.length=0;""';
+  const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";pointOpen("painting");goScreen("main",{stop:"closed",reset:true});renderAll(false);window.__sc.length=0;""';
   await R(reset); await W(400);
 
   // ---------- [routed] ----------
@@ -38,20 +38,20 @@ const url = labUrl('#probe');
   // ---------- [order] [event]: the card, a page, back ----------
   await tap('#ph [data-marker="painting"]');
   let s = await st(), e = await ev();
-  ok('[order] a tap on the marker: the card sheet opens at its stop over the wall (the same screen, nothing in the history)', s.view === 'card' && s.stop === await R('D.card.cardCfg.openAt') && s.history.length === 0 && s.overlays.length === 0, s);
-  ok('[event] ...one screenChanged (the sheet\'s stop)', e.length === 1 && /^stop:card:/.test(e[0]), e);
+  ok('[order] a tap on the marker: the card sheet opens at its stop over the wall (the same screen, nothing in the history)', s.view === 'main' && s.stop === await R('D.card.cardCfg.openAt') && s.history.length === 0 && s.overlays.length === 0, s);
+  ok('[event] ...one screenChanged (the sheet\'s stop)', e.length === 1 && /^stop:main:/.test(e[0]), e);
   await R('sheetTo("full");renderPhone(false);window.__sc.length=0;""'); await W(400);
   await R('scr.scrollTop=0;var t=scr.querySelector(\'[data-go="story"],[data-go="gallery"]\');t&&t.scrollIntoView({block:"center"});""'); await W(300);
   const pageSel = await R('var t=scr.querySelector(\'[data-go="story"],[data-go="gallery"]\');t?(t.dataset.go):""');
   await tap(`#scr [data-go="${pageSel}"]`);
   s = await st(); e = await ev();
-  ok('[order] a page opened by a tap: its screen, the card in the history', s.view === pageSel && JSON.stringify(s.history) === '["card"]', [pageSel, s]);
+  ok('[order] a page opened by a tap: its screen, the card in the history', s.view === pageSel && JSON.stringify(s.history) === '["main"]', [pageSel, s]);
   ok('[event] ...one screenChanged (screen)', e.length === 1 && e[0] === 'screen:' + pageSel, e);
-  await tap('#scr .ts-topbar [data-go="card"]');
+  await tap('#scr .ts-topbar [data-go="main"]');
   s = await st(); e = await ev();
-  ok('[order] the page\'s back arrow (go card): back to the card at its stop, the card out of the history (no loop)', s.view === 'card' && s.stop === 'full' && s.history.length === 0, s);
-  ok('[event] ...one screenChanged', e.length === 1 && e[0] === 'screen:card', e);
-  await R('goScreen("card");goScreen("card",{stop:"full"});setOverlay("menu",false);""'); e = await ev();
+  ok('[order] the page\'s back arrow (go card): back to the card at its stop, the card out of the history (no loop)', s.view === 'main' && s.stop === 'full' && s.history.length === 0, s);
+  ok('[event] ...one screenChanged', e.length === 1 && e[0] === 'screen:main', e);
+  await R('goScreen("main");goScreen("main",{stop:"full"});setOverlay("menu",false);""'); e = await ev();
   ok('[event] a change to the same state tells nothing', e.length === 0, e);
 
   // ---------- [overlays] [back] ----------
@@ -62,11 +62,11 @@ const url = labUrl('#probe');
   ok('[overlays] Settings by a real tap on the card\'s chrome: the overlay "settings", its panel shown', JSON.stringify(s.overlays) === '["settings"]' && await R('!!ph.querySelector(".vset")'), [setSel, s]);
   ok('[event] ...one screenChanged (open:settings)', e.length === 1 && e[0] === 'open:settings', e);
   let k = await R('back()'); s = await st(); e = await ev();
-  ok('[back] back with Settings open: Settings closes first, the card stays at its stop', k === 'settings' && s.overlays.length === 0 && s.view === 'card' && s.stop === 'half' && await R('!ph.querySelector(".vset")'), [k, s]);
+  ok('[back] back with Settings open: Settings closes first, the card stays at its stop', k === 'settings' && s.overlays.length === 0 && s.view === 'main' && s.stop === 'half' && await R('!ph.querySelector(".vset")'), [k, s]);
   ok('[event] ...one screenChanged (close:settings)', e.length === 1 && e[0] === 'close:settings', e);
   k = await R('back()'); s = await st(); e = await ev();
-  ok('[back] back again: the sheet closes, the wall', k === 'sheet' && s.view === 'card' && s.stop === 'closed', [k, s]);
-  ok('[event] ...one screenChanged (stop closed)', e.length === 1 && e[0] === 'stop:card:closed', e);
+  ok('[back] back again: the sheet closes, the wall', k === 'sheet' && s.view === 'main' && s.stop === 'closed', [k, s]);
+  ok('[event] ...one screenChanged (stop closed)', e.length === 1 && e[0] === 'stop:main:closed', e);
   ok('[back] back on the wall with nothing behind: nothing (null)', (await R('back()')) === null && (await ev()).length === 0);
   // the ✦ menu and Ask about the view on the wall
   await tap('#ph .gbtn');
@@ -78,18 +78,18 @@ const url = labUrl('#probe');
   await R('openOverlay("settings");renderPhone(true);window.__sc.length=0;""');
   ok('[overlays] two overlays in the order they opened', JSON.stringify((await st()).overlays) === '["ask","settings"]');
   k = await R('back()'); const k2 = await R('back()'); s = await st();
-  ok('[back] back twice: the top one first (settings), then ask', k === 'settings' && k2 === 'ask' && s.overlays.length === 0 && s.view === 'card', [k, k2, s]);
+  ok('[back] back twice: the top one first (settings), then ask', k === 'settings' && k2 === 'ask' && s.overlays.length === 0 && s.view === 'main', [k, k2, s]);
   await ev();
 
   // ---------- [order] Explore from the wall (the camera on) ----------
   await R(reset); await W(400);
-  await tap('#ph .xp-open');
+  await tap('#ph .mn-bar [data-navsec="explore"]');
   s = await st(); e = await ev();
-  ok('[order] the wall\'s Explore button: the Explore screen, the wall in the history', s.view === 'explore' && JSON.stringify(s.history) === '["card"]' && await R('!!scr.querySelector(".xp .ts-row[data-xpopen]")'), s);
+  ok('[order] the action bar\'s Explore: the Explore screen, the wall in the history', s.view === 'explore' && JSON.stringify(s.history) === '["main"]' && await R('!!scr.querySelector(".xp .ts-row[data-xpopen]")'), s);
   ok('[event] ...one screenChanged', e.length === 1 && e[0] === 'screen:explore', e);
   await tap('#scr [data-xpwall]');
   s = await st();
-  ok('[order] Explore\'s ✕ (with the camera): back to the wall, nothing in the history', s.view === 'card' && s.stop === 'closed' && s.history.length === 0, s);
+  ok('[order] Explore\'s ✕ (with the camera): back to the wall, nothing in the history', s.view === 'main' && s.stop === 'closed' && s.history.length === 0, s);
   await ev();
 
   // ---------- [explore] the non-AR path, end to end ----------
@@ -103,22 +103,22 @@ const url = labUrl('#probe');
   await tap('#scr [data-xpopen="torreao"]');
   s = await st(); e = await ev();
   const c1 = await R('JSON.stringify({title:L(D.poi.hero.title),hero:!!scr.querySelector(".hero"),top:scr.style.top,wall:(document.getElementById("wall")||{style:{}}).style.display,cam:document.getElementById("camera").style.backgroundImage})');
-  ok('[explore] a tap on the Torreão: its card at Full (no wall behind it), Explore in the history', s.view === 'card' && s.stop === 'full' && JSON.stringify(s.history) === '["explore"]' && JSON.parse(c1).title === 'The Torreão' && JSON.parse(c1).hero && JSON.parse(c1).top === '0px' && JSON.parse(c1).wall === 'none' && JSON.parse(c1).cam === 'none', [s, JSON.parse(c1)]);
-  ok('[event] ...one screenChanged (the screen and its stop together)', e.length === 1 && e[0] === 'screen:card', e);
+  ok('[explore] a tap on the Torreão: its card at Full (no wall behind it), Explore in the history', s.view === 'main' && s.stop === 'full' && JSON.stringify(s.history) === '["explore"]' && JSON.parse(c1).title === 'The Torreão' && JSON.parse(c1).hero && JSON.parse(c1).top === '0px' && JSON.parse(c1).wall === 'none' && JSON.parse(c1).cam === 'none', [s, JSON.parse(c1)]);
+  ok('[event] ...one screenChanged (the screen and its stop together)', e.length === 1 && e[0] === 'screen:main', e);
   await R('P.guide.mute=false;scr.scrollTop=0;""'); await W(300);
   await tap('#ph .hero .gstart');
   await p.waitForFunction(() => LAB.run('!!(G.on&&voiceNow()&&voiceNow().text)'), null, { timeout: 15000 }).catch(() => {});
   const say = JSON.parse(await R('JSON.stringify({on:!!G.on,say:voiceNow()&&{src:voiceNow().src,text:voiceNow().text},step:G.on&&D.tour.guideSteps[G.i]&&L(D.tour.guideSteps[G.i].text),poi:ui.m.poi,view:ui.view,cam:LAB.noCamera})'));
-  ok('[explore] the hero\'s Start (a real tap): the Torreão\'s tour plays and the guide speaks its line (the voice\'s source and the words)', say.on && say.say && !!say.say.src && say.say.text && say.say.text.length > 10 && say.poi === 'torreao' && say.view === 'card' && say.cam === true, say);
+  ok('[explore] the hero\'s Start (a real tap): the Torreão\'s tour plays and the guide speaks its line (the voice\'s source and the words)', say.on && say.say && !!say.say.src && say.say.text && say.say.text.length > 10 && say.poi === 'torreao' && say.view === 'main' && say.cam === true, say);
   await R('stopTour();P.guide.mute=true;""'); await W(300); await ev();
   k = await R('back()'); s = await st();
   ok('[explore] back from the card without the camera: Explore again (no wall, no closed stop to show)', k === 'sheet' && s.view === 'explore' && s.stop === 'closed' && s.history.length === 0, [k, s]);
-  await R('goScreen("card",{stop:"full"});renderPhone(false);""'); await W(300); await ev();
+  await R('goScreen("main",{stop:"full"});renderPhone(false);""'); await W(300); await ev();
   await R('sheetTo("closed");renderPhone(false);""'); s = await st(); e = await ev();
   ok('[explore] the card closed (its ✕, a swipe down) without the camera: Explore, told once', s.view === 'explore' && e.length === 1 && e[0] === 'screen:explore', [s, e]);
   await pbar('#ph #ptool [data-pt="camera"]');
   s = await st();
-  ok('[explore] Camera back on: the wall is home again', s.view === 'card' && s.stop === 'closed' && !(await R('LAB.noCamera')) && await R('getComputedStyle(document.getElementById("wall")).display!=="none"'), s);
+  ok('[explore] Camera back on: the wall is home again', s.view === 'main' && s.stop === 'closed' && !(await R('LAB.noCamera')) && await R('getComputedStyle(document.getElementById("wall")).display!=="none"'), s);
 
   ok('No page errors', errs.length === 0, errs.slice(0, 5));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

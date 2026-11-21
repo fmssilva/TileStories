@@ -19,7 +19,7 @@ ed.addEventListener("focusin",function(e){var f=e.target.dataset&&e.target.datas
    it owns, else nothing. A row's key is its option's path (@…), or, for a row with none, its first control's key (motion.dur, fx.h…:
    the part it edits is the foldout it sits in, as setCtx reads it). A change to the row, or a press on its label (▸), runs
    showRowDemo(key): the phone goes to the spec's view, sets its state, does its action and rings the part the row changes. A spec:
-   view ("card", "story", "democard", "demo"…) and stop (the sheet's stop, "full" when not given); block (a block kind: the card that
+   view ("main", "story", "democard", "demo"…) and stop (the sheet's stop, "full" when not given); block (a block kind: the card that
    holds it, the marker's or else the demo card, at Full, the block brought into view and ringed when no ring is given); page (a block
    kind: its full page open, the story, the gallery or its own page); past (the card scrolled past the hero: true or a scrollTop);
    wall (true: the wall; "open": Ask about the view open); tour (a step's id, or true: the start) and dock (the dock's height then);
@@ -34,8 +34,8 @@ function rdv(x){return typeof x==="function"?x():x}
 function showRowDemo(key){var sp=rowDemoOf(key);if(!sp||noDraw)return false;var my=G.demoSeq=(G.demoSeq||0)+1;clearTimeout(G.demoT);G.demoStart=performance.now();
   if(G.on)stopTour();if(typeof hideStopUi==="function")hideStopUi();setOverlay("settings",false);setOverlay("contents",false);setOverlay("menu",false);setOverlay("ask",false);var o=ph.querySelector(".onb");if(o)o.remove();
   var bk=rdv(sp.block),pk=rdv(sp.page),bv=bk?blockAt(bk):null,ring=sp.ring!=null?sp.ring:bv?bv.sel:null,scroll=sp.scroll!=null?sp.scroll:bv?bv.sel:null,past=rdv(sp.past);
-  if(sp.wall){goScreen("card",{stop:"closed"});setOverlay("ask",sp.wall==="open");renderPhone(false)}
-  else{if(pk)pageOpen(pk);else goScreen(bv?bv.view:rdv(sp.view)||"card",{stop:rdv(sp.stop)||"full"});renderPhone(false);if(past)scr.scrollTop=typeof past==="number"?past:900}
+  if(sp.wall){goScreen("main",{stop:"closed"});setOverlay("ask",sp.wall==="open");renderPhone(false)}
+  else{if(pk)pageOpen(pk);else goScreen(bv?bv.view:rdv(sp.view)||"main",{stop:rdv(sp.stop)||"full"});renderPhone(false);if(past)scr.scrollTop=typeof past==="number"?past:900}
   if(sp.tour){P.introSeen=!sp.intro;G.demoTour=true;startTour();G.demoTour=false;var j=typeof sp.tour==="string"?D.tour.guideSteps.findIndex(function(s){return s.id===sp.tour}):-1;if(j>0){stopSpeech();G.i=j;runStep()}if(sp.dock){ui.dockH=sp.dock;renderGuide()}}
   var go=function(){if(G.demoSeq!==my)return;var sc=rdv(scroll);if(sc){var e=phFind(sc),put=function(){if(G.demoSeq===my&&e&&scr.contains(e))scr.scrollTop=Math.max(0,e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-(ph.clientHeight-(parseFloat(scr.style.top)||0))/3)};
       put();setTimeout(put,380)}

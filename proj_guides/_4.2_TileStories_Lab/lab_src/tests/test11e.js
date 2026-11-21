@@ -38,7 +38,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
     'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
     'Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
-    'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});ui.tab="card";ui.level=9;renderAll(false);""';
+    'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"full",reset:true});ui.tab="card";ui.level=9;renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
     await R('var st=document.createElement("style");st.textContent=".ts-topbar--band-fade{background:linear-gradient(0deg,var(--ts-top-fade),var(--ts-clear))!important}.ts-message--cue{background:var(--ts-app-glass)!important}' +
@@ -72,7 +72,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [fade] ----------
   const fadeRes = [];
   for (const mode of ['light', 'dark']) {
-    await prof('premium', mode); await R('goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=900;""'); await W(700);
+    await prof('premium', mode); await R('goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=900;""'); await W(700);
     const sheet = await rgbOf('--ts-sheet-open'), top = await rgbOf('--ts-top-fade'), role = await tok('--x', '--ts-fade-card');
     const band = await cs('.ts-topbar--band-fade', 'background-image');
     fadeRes.push({ mode, sheet, top, role: role.trim(), band: band.slice(0, 160), ok: band.indexOf(sheet) >= 0 && band.indexOf(top) < 0 && /sheet-open|rgb/.test(role) });
@@ -83,7 +83,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await prof('premium', 'light');
   const cueTint = await R('themeResolve("light",{})["--ts-tint-cue"]');
   await bar(p, 'motion', 'reduced');
-  await R('goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=600;""'); await W(500);
+  await R('goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=600;""'); await W(500);
   await R('hintNavbar(document.getElementById("navbar"));""'); await W(900);
   const want = await R('(function(){var e=document.createElement("div");e.style.boxShadow="0 0 0 var(--ts-chosen-border) color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-cue) * 1%),transparent)";ph.appendChild(e);var v=getComputedStyle(e).boxShadow;e.remove();return v})()');
   const held = await J('(function(){var nb=document.getElementById("navbar"),t=ph.querySelector(".hinttip .ts-message");return JSON.stringify({hold:motionOf("cue"),ring:getComputedStyle(nb).boxShadow,anims:nb.getAnimations().length,tipBg:t&&getComputedStyle(t).backgroundColor,tipCls:t&&t.className})})()');
@@ -114,7 +114,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   ok('[loaders] G21: the done state is tonal (no success colour) with its ✓ and its words', done.has && done.mark && !!done.words && done.bg === tonal, { done, tonal });
 
   // ---------- [segmented] and [labels] ----------
-  const openSet = async () => { await R('closeOverlays();goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(300); await tap('[data-act="cardsettings"]'); await W(400) };
+  const openSet = async () => { await R('closeOverlays();goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(300); await tap('[data-act="cardsettings"]'); await W(400) };
   await prof('premium', 'light', 'xl'); await openSet();
   const xl = await J('(function(){var g=[].slice.call(ph.querySelectorAll(".vset .ts-seg"));return JSON.stringify({n:g.length,cut:g.filter(function(s){return!s.classList.contains("ts-seg--list")&&[].some.call(s.querySelectorAll(".ts-seg__item span"),function(x){return x.scrollWidth>x.clientWidth+1})}).map(function(s){return s.parentNode.className}),broken:g.filter(function(s){return[].some.call(s.querySelectorAll(".ts-seg__item span"),function(x){var w=x.textContent.split(/\\s+/);var r=document.createRange();r.selectNodeContents(x);return x.getClientRects().length&&[].some.call(w,function(word){return false})&&getComputedStyle(x).overflowWrap!=="normal"})}).length,lists:g.filter(function(s){return s.classList.contains("ts-seg--list")}).map(function(s){return{p:s.parentNode.className,dir:getComputedStyle(s).flexDirection,check:!!s.querySelector(".ts-seg__item--on svg.ts-icon")}})})})()');
   ok('[segmented] G22: at Text XL no segment\'s word is cut or broken (words wrap only at a space), and a group whose word does not fit is a list of rows with a ✓', xl.n >= 8 && !xl.cut.length && !xl.broken && xl.lists.length >= 1 && xl.lists.every(l => l.dir === 'column' && l.check), xl);
@@ -172,7 +172,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const dk = [];
   for (const [l, m] of LOOKS) {
     await prof(l, m);
-    await R('closeOverlays();goScreen("card",{stop:"full"});D.guide.panel="dock";D.guide.look="paper";P.guide.mute=true;D.guide.voice.set="device";startTour({id:"g2"});ui.dockH="peek";renderGuide();""'); await W(900);
+    await R('closeOverlays();goScreen("main",{stop:"full"});D.guide.panel="dock";D.guide.look="paper";P.guide.mute=true;D.guide.voice.set="device";startTour({id:"g2"});ui.dockH="peek";renderGuide();""'); await W(900);
     // the Play is the main icon button since merge P3.4 (f4aae3c): its disc holds the accent and its ink
     const r = await J('(function(){var pl=ph.querySelector(".gd-play"),pd=pl&&pl.querySelector(".ts-ibtn__disc"),d=ph.querySelector(".gdock"),c=function(e,k){return e?getComputedStyle(e).getPropertyValue(k):"(none)"};return JSON.stringify({play:c(pd,"background-color"),playInk:c(pd,"color"),ink:c(d,"color"),font:c(d,"font-family").slice(0,30),icon:!!(pl&&pl.querySelector("svg.ts-icon--fill"))})})()');
     const want = { play: await tok('background-color', '--ts-accent'), playInk: await tok('color', '--ts-on-accent'), ink: await tok('color', '--ts-ink'), font: (await tok('font-family', '--ts-font-body')).slice(0, 30) };
@@ -183,7 +183,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   ok('[dock] the dock\'s Play (the accent, its words, its filled uiIcon), its words and its face read their tokens in the four looks', dk.every(x => x.ok), dk.filter(x => !x.ok));
 
   // ---------- [floor] ----------
-  await prof('premium', 'light', 's'); await R('closeOverlays();goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(400);
+  await prof('premium', 'light', 's'); await R('closeOverlays();goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(400);
   const floor = await J('(function(){var f=function(s){var e=scr.querySelector(s);return e?parseFloat(getComputedStyle(e).fontSize):null};var gb=scr.querySelector(".gblock");if(gb)gb.scrollIntoView({block:"center"});return JSON.stringify({start:f(".gstart"),small:f(".gblock small"),b:f(".gblock b")})})()');
   await bar(p, 'text', 'm');
   ok('[floor] at Text S the hero\'s Start and the Guide block\'s words are 13 px or more', floor.start >= 13 - 0.01 && floor.small >= 13 - 0.01 && floor.b >= 13, floor);

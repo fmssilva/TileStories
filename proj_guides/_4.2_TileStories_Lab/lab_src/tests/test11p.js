@@ -60,7 +60,7 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
 
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.phone.lang=null;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
     'D.wall.theme={};D.wall.langs.opensIn="phone";P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";ui.scopeHold=null;ui.scopeSettings="move";' +
-    'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
+    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
   const openSettings = async () => { await R('var c=[].filter.call(ph.querySelectorAll("[data-act=cardsettings]"),function(i){return i.getClientRects().length&&getComputedStyle(i.closest(".ts-topbar")).visibility!=="hidden"})[0];c&&c.setAttribute("data-t11p","set");""'); await tap('#ph [data-t11p="set"]') };
   const NAMES = { en: { expert: ['Expert', 'Dates, sources and the details'], fun: ['Fun', 'Short stories, games and a playful guide'] },
@@ -134,7 +134,7 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   ok('[values] Expert = Explorer\'s at HEAD: the guide\'s liveliness, the quiz shown, Don\'t say it! on (Expert\'s Calm, Expert preset and hidden quiz dropped)', same(vals.expert, BASE.values.expert) && vals.expert.quizHidden === false && vals.expert.def.mascotLife === '', { now: vals.expert, head: BASE.values.expert });
   const quiz = {};
   for (const a of ['expert', 'fun']) {
-    await bar(p, 'audience', a); await R('goScreen("card",{stop:"full",reset:true});renderPhone(false);""'); await W(400);
+    await bar(p, 'audience', a); await R('goScreen("main",{stop:"full",reset:true});renderPhone(false);""'); await W(400);
     quiz[a] = await R('var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');q?(q.classList.contains("tagout")?"hidden":"shown"):"none"');
   }
   ok('[values] on the phone at Full (real clicks on the bar): the quiz block shown for Expert and for Fun', quiz.expert === 'shown' && quiz.fun === 'shown', quiz);

@@ -9,7 +9,7 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src);
   const W = ms => p.waitForTimeout(ms);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guide.voice.answers.spoken=false;gdGroupById("inview").on=false;ui.view="card";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guide.voice.answers.spoken=false;gdGroupById("inview").on=false;ui.view="main";ui.stop="full";renderAll(false)');
   await W(300);
   // 1. what answers here: nothing live in the headless Lab (no Claude, no key), so offline
   ok('Nothing live here: no model, the Editor says offline answers', await R('ui.tab="guide";renderEditor();agProvider()===null&&!AG.fn&&/nothing live here/.test(ed.textContent)'));
@@ -60,7 +60,7 @@ const url = labUrl('#probe');
   ok('Scripted + offline search: no model call', await R('AG.mockSeen===null'));
   await R('D.guide.ask="ai";stopTour()');
   // 10. the wall: points lit, the camera turns to a point; Off leaves a tool out; Confirm asks first
-  await R('LAB.wall="belem";ui.view="card";ui.stop="closed";ui.camX=.2;ui.camY=.5;ui.camZoom=1.4;D.agent.pol.make_route="off";renderAll(false);setOverlay("ask",true);camLayer();' +
+  await R('LAB.wall="belem";ui.view="main";ui.stop="closed";ui.camX=.2;ui.camY=.5;ui.camZoom=1.4;D.agent.pol.make_route="off";renderAll(false);setOverlay("ask",true);camLayer();' +
     'AG.mock={calls:[{name:"highlight_points",args:{poi_ids:["poi:belem","poi:jeronimos"]}},{name:"navigate_to",args:{target_id:"poi:jeronimos"}},{name:"start_tour",args:{}}],text:"The oldest is the Jerónimos Monastery; Belém Tower is in front of you."};camAsk("What is oldest?")');
   await W(500);
   const w1 = await R('[G.cam.lit.join(),camView().central&&camView().central.id,AG.mockSeen.tools.indexOf("make_route"),AG.mockSeen.tools.indexOf("highlight_points")>=0,(ph.querySelector(".camask .agchip.confirm")||{}).textContent||"",/"in_view"/.test(AG.mockSeen.prompt)]');
@@ -70,7 +70,7 @@ const url = labUrl('#probe');
   ok('...Start the tour (Confirm) is a button that asks first', /Start the tour\?|Começar a visita\?/.test(w1[4]) && /Yes|Sim/.test(w1[4]), w1);
   ok('...a point in view the answer names is its source (data from the app); one not in view is not', await R('G.cam.turn.source==="library"&&G.cam.turn.cites.indexOf("poi:belem")>=0&&G.cam.turn.cites.indexOf("poi:jeronimos")<0'), await R('[G.cam.turn.cites,G.cam.turn.ctx.in_view.map(function(v){return v.id})]'));
   await p.locator('#ph .camask .agchip.confirm').click(); await W(400);
-  ok('...a tap on Yes starts the tour', await R('G.on&&ui.view==="card"'));
+  ok('...a tap on Yes starts the tour', await R('G.on&&ui.view==="main"'));
   await R('stopTour();D.agent.pol.make_route="suggest";LAB.wall="ribeira";ui.stop="full";renderAll(false)');
   // 11. Gemini, with fetch faked: the tool's result goes back with its id, the key only in the header
   const gem = await R(`window.LABKEYS={gemini:"TESTKEY-123"};D.agent.provider="gemini";applyProvider();window.__calls=[];var of=window.fetch;window.__of=of;
@@ -104,7 +104,7 @@ const url = labUrl('#probe');
   ok('...a policy set in the Editor is the agent\'s', await R('D.agent.pol.navigate_to==="confirm"'));
   await R('D.agent.pol.navigate_to="auto";delete window.LABKEYS;D.agent.provider="mock";applyProvider();renderEditor();var f=ed.querySelector(\'[data-fo="s7agent"]\');f.open=true');
   // 14. the test console: runs on the phone as it is, shows the calls, the time, the tokens; saves an eval case
-  await R('ui.view="card";ui.stop="full";renderPhone(false);AG.mock={calls:[{name:"navigate_to",args:{target_id:"b:b_facts"}},{name:"navigate_to",args:{target_id:"b:zzz"}}],text:"Quick facts [src:b:b_facts]."};ed.querySelector("#agq").value="Facts?"');
+  await R('ui.view="main";ui.stop="full";renderPhone(false);AG.mock={calls:[{name:"navigate_to",args:{target_id:"b:b_facts"}},{name:"navigate_to",args:{target_id:"b:zzz"}}],text:"Quick facts [src:b:b_facts]."};ed.querySelector("#agq").value="Facts?"');
   await R('ed.querySelector("[data-agrun]").click()'); await W(500);
   const k1 = await R('var c=ed.querySelector(".agcon");[c.querySelectorAll(".agcall.ok").length,c.querySelectorAll(".agcall.bad").length,(c.querySelector(".agmet")||{}).textContent||"",/Quick facts/.test(c.querySelector(".agout").textContent)]');
   ok('Test console: the answer, each call valid or not, the model and its time and tokens', k1[0] === 1 && k1[1] === 1 && /Test double/.test(k1[2]) && / ms /.test(k1[2]) && / in \//.test(k1[2]) && k1[3], k1);

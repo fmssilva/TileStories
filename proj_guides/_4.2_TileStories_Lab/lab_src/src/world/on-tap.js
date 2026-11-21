@@ -23,25 +23,31 @@ function tapPicture(p){var b=placeBox(p),pl=D.wall.plane,pad=0.18,w=Math.max(40,
 
 /* open, close, act */
 function tapOpen(id){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();emit("tap.opened",id);return true}
-function tapClose(){ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc");if(l)l.remove();worldKick()}
+function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
 function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;tapClose();
-  if(a==="card"||a==="tour")doAction(a,p.card,"tap");else if(a==="ask")doAction("ask",null,"tap")}
+  if(a==="soon")soonOpen(p.id);else if(a==="card"||a==="tour")doAction(a,p.card,"tap");else if(a==="ask")doAction("ask",null,"tap")}
 
+/* a look whose tag or buttons sit on the wall, lifted off it (on_wall, depth_cm: W's floating panels): how far those parts move from where
+   they were laid out from the front as the phone turns (world/camera.js camLift: the parallax), null when nothing is lifted */
+function tapLift(p,o){var w=o.on_wall||{};if(!(w.tag||w.actions)||!(o.depth_cm>0))return null;var g=camGeom(),pl=D.wall.plane,k=g.dw/pl.w;
+  return camLift(g.ox+p.pos.x*k,g.oy+p.pos.y/pl.h*g.dh,o.depth_cm*pl.pxcm*k)}
 /* the layer: drawn for the open place at its place on the phone, each part from its component */
 function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
   var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;
-  var T=tapLookOf(p),o=T.o,s=worldToScreen(p.pos.x,p.pos.y),W=ph.offsetWidth,H=ph.offsetHeight,G=o.gap||0,above=o.place==="above"||o.place==="auto"&&s.y>H*0.46,
+  var T=tapLookOf(p),o=T.o,sw=worldToScreen(p.pos.x,p.pos.y),lift=tapLift(p,o),s=lift?{x:sw.x+lift.x,y:sw.y+lift.y}:sw,W=ph.offsetWidth,H=ph.offsetHeight,G=o.gap||0,above=o.place==="above"||o.place==="auto"&&s.y>H*0.46,
     name=L(p.name),cat=L(wallCat(p).label),sum=p.soon?TXT("tap_soon_line"):L(p.summary),tag=T.tag,act=T.act,inside=act&&act.kind==="in_tag"||tag&&tag.buttons&&!act,
     btns=tapButtons(p,act?act.max:3),form=T.r.fx.form,
     ib=function(b,lab){return compHtml("iconButton",{icon:b.icon,kind:b.a==="card"?"main":"",label:lab?TXT(b.word):"",aria:TXT(b.word),attrs:' data-tapact="'+b.a+'"',hook:"tap-b"})},
     at=function(dy){return"left:"+Math.max(16,Math.min(W-16,s.x)).toFixed(0)+"px;"+(above?"bottom:"+(H-s.y+dy+G).toFixed(0)+"px":"top:"+(s.y+dy+G).toFixed(0)+"px")},h="";
   /* the focus on the place */
-  if(o.focus==="spotlight")h+='<span class="tap-spot" style="--tx:'+s.x.toFixed(0)+'px;--ty:'+s.y.toFixed(0)+'px"></span>';
-  if(o.focus==="ring")h+='<span class="tap-ring" style="left:'+s.x.toFixed(0)+'px;top:'+s.y.toFixed(0)+'px"></span>';
-  if(o.focus==="pulse")h+='<span class="tap-ring tap-ring--pulse" style="left:'+s.x.toFixed(0)+'px;top:'+s.y.toFixed(0)+'px"></span>';
+  if(o.focus==="spotlight")h+='<span class="tap-spot" style="--tx:'+sw.x.toFixed(0)+'px;--ty:'+sw.y.toFixed(0)+'px"></span>';
+  if(o.focus==="ring")h+='<span class="tap-ring" style="left:'+sw.x.toFixed(0)+'px;top:'+sw.y.toFixed(0)+'px"></span>';
+  if(o.focus==="pulse")h+='<span class="tap-ring tap-ring--pulse" style="left:'+sw.x.toFixed(0)+'px;top:'+sw.y.toFixed(0)+'px"></span>';
+  /* the needle: a thin line from the place on the wall up to its lifted parts (seen from the side; from the front it has no length) */
+  if(lift)h+='<span class="tap-needle" style="left:'+sw.x.toFixed(1)+'px;top:'+sw.y.toFixed(1)+'px;height:'+Math.hypot(lift.x,lift.y).toFixed(1)+'px;transform:rotate('+(Math.atan2(lift.y,lift.x)*180/Math.PI-90).toFixed(1)+'deg)"></span>';
   /* the tag: the words, the picture, the row of buttons inside it when the look says so */
   var row=inside&&btns.length?'<div class="tap-row">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"",soon=p.soon?'<span class="tap-soon">'+esc(TXT("tap_soon"))+'</span>':"";
-  if(tag)h+='<div class="tap-tag tap-tag--'+tag.kind+'" style="'+at(tag.kind==="panel"?48:22)+'"'+(p.card&&!p.soon?' data-tapact="card"':"")+' role="group" aria-label="'+esc(name)+'">'+
+  if(tag)h+='<div class="tap-tag tap-tag--'+tag.kind+'" style="'+at(tag.kind==="panel"?48:22)+'"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(name)+'">'+
     compHtml("panel",{kind:"glass",bare:true,hook:"tap-tagp",html:(tag.kind==="immersive"||tag.kind==="card"||tag.kind==="panel"?'<span class="tap-pic" style="'+tapPicture(p)+'"></span>':"")+
       '<span class="tap-words">'+(tag.cat&&cat?'<small class="tap-cat">'+esc(cat)+'</small>':"")+'<b class="tap-name">'+esc(name)+'</b>'+soon+(tag.summary&&sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+'</span>'+row})+'</div>';
   /* the buttons around the place, in a capsule, a dock or the screen card's tiles */
@@ -52,7 +58,7 @@ function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui
   if(o.sheet&&o.sheet!=="none")h+='<div class="tap-sheet tap-sheet--'+o.sheet+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-sheetp",html:(o.sheet==="half"?'<span class="tap-pic tap-pic--ban" style="'+tapPicture(p)+'"></span>':"")+
     '<small class="tap-cat">'+esc(cat)+'</small><b class="tap-name">'+esc(name)+'</b>'+soon+(sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+
     (act&&act.kind==="tiles"&&btns.length?'<div class="tap-row tap-row--tiles">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"")+
-    (p.card&&!p.soon?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="card"'}):"")})+'</div>';
+    (p.soon?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="soon"'}):p.card?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="card"'}):"")})+'</div>';
   var d=document.createElement("div");d.className="tapc"+(form==="still"?" fx-still":form==="reduced"?" fx-reduced":"");d.dataset.tap=p.id;d.innerHTML=h;
   var w=document.getElementById("wall");ph.insertBefore(d,w?w.nextSibling:null);
   /* a centred part stays inside the phone's side margins (its own width, measured on the phone) */

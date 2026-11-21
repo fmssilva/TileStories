@@ -40,7 +40,7 @@ const url = labUrl('#probe');
   }
   const base = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");ph.querySelectorAll(".onb").forEach(function(o){o.remove()});closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:false};P.introSeen=true;P.profile.lang="en";' +
     'window.LABKEYS={};D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.live.provider="set";D.guide.voice.noRec="voice";D.guide.intro="off";D.guide.panel="dock";D.guide.dockStart="mini";P.profile=profileDefaults();P.profile.asked=true;' +
-    'pointOpen("painting");goScreen("card",{stop:"full",reset:true});renderAll(false);""';
+    'pointOpen("painting");goScreen("main",{stop:"full",reset:true});renderAll(false);""';
   await R(base); await W(300);
   const NOW = 'var n=voiceNow();n?[n.src,n.by,n.text]:null';
   /* each speaker, said by its own module's function; each returns voiceNow() as the line starts */
@@ -53,7 +53,7 @@ const url = labUrl('#probe');
     back: async () => { await R('G.ga.on=false;var g=gaSample();gaPause(g,"test");gaBack("test")'); await W(300); const r = await R(NOW); await R('voiceStop();G.ga.on=false'); return r }
   };
   const all = async () => { const o = {}; for (const k of Object.keys(speak)) { o[k] = await speak[k](); await R('voiceStop()'); } return o };
-  const openGuideSettings = async () => { await R('if(G.on)stopTour();setOverlay("menu",false);goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); await tap('#ph .gbtn'); await W(200); await tap('#ph [data-gbgo="settings"]'); await W(300) };
+  const openGuideSettings = async () => { await R('if(G.on)stopTour();setOverlay("menu",false);goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); await tap('#ph .gbtn'); await W(200); await tap('#ph [data-gbgo="settings"]'); await W(300) };
 
   // ---------- [every] ----------
   const d0 = await R('JSON.stringify(D.guide.voice)');

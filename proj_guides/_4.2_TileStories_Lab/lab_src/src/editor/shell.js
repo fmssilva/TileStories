@@ -88,7 +88,7 @@ ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||!d.datase
   else if(k[0]==="mo"){ui.sel.motion=k[1];ui.sel.layer="motion";markCur();show("demo","m:"+k[1])}
   else if(k[0]==="fx"){ui.sel.effect=k[1];ui.sel.layer="effect";markCur();show("demo","f:"+k[1])}
   else if(k[0]==="in"){ui.sel.inter=k[1];ui.sel.layer="inter";markCur();show("demo","i:"+k[1])}
-  else if(id==="mcard"){show("card")}else if(id==="mpages"){show("story")}},true);
+  else if(id==="mcard"){show("main")}else if(id==="mpages"){show("story")}},true);
 function markCur(){ed.querySelectorAll(".fo.cur").forEach(function(x){x.classList.remove("cur")});var s=ui.sel,id={motion:"mo:"+s.motion,effect:"fx:"+s.effect,pattern:"pt:"+s.pattern,inter:"in:"+s.inter,style:"el:"+s.kind}[s.layer];var el=ed.querySelector('[data-fo="'+id+'"]');if(el)el.classList.add("cur")}
 ed.addEventListener("click",function(e){var t=e.target;
   var hb=t.closest("[data-help]");if(hb){var nx=hb.parentNode.nextElementSibling;if(nx&&nx.dataset&&nx.dataset.h){nx.remove();return}var tip=document.createElement("div");tip.className="tip";tip.dataset.h="1";tip.textContent=hb.dataset.help;hb.parentNode.after(tip);return}
@@ -116,18 +116,18 @@ ed.addEventListener("click",function(e){var t=e.target;
   var sa=t.closest("[data-sadd]");if(sa){var kd=sa.dataset.sadd,nr={id:nid("r"),kind:kd,style:null,c:{}};D.poi.story.push(nr);ui.sel.row=nr.id;renderAll(true);show("story","r:"+nr.id);return}
   var sp=t.closest("[data-spadd]");if(sp){var pp=patternById(sp.dataset.spadd),r2={id:nid("r"),pattern:pp.id,slots:pp.rows.map(function(){return{}})};D.poi.story.push(r2);ui.sel.row=r2.id;renderAll(true);show("story","r:"+r2.id);return}
   var sm=t.closest("[data-smove]");if(sm){var i2=+sm.dataset.smove,dir=+sm.dataset.dir;if(dir===0)D.poi.story.splice(i2,1);else{var j2=i2+dir;if(j2<0||j2>=D.poi.story.length)return;swap(D.poi.story,i2,j2)}renderAll(true);return}
-  var cm=t.closest("[data-cmove]");if(cm){var i3=+cm.dataset.cmove,dir2=+cm.dataset.dir;if(dir2===0)D.poi.card.splice(i3,1);else{var j3=i3+dir2;if(j3<0||j3>=D.poi.card.length)return;swap(D.poi.card,i3,j3)}renderAll(true);show("card");return}
-  var ca=t.closest("[data-cadd]");if(ca){var nb={id:nid("b"),kind:ca.dataset.cadd,grp:"about",enter:"family",tap:"nothing",orow:"plain"};if(nb.kind==="Inline")nb.pattern="pt3";D.poi.card.push(nb);ui.sel.cblock=nb.id;renderAll(true);show("card","b:"+nb.id);return}
-  var pk=t.closest("[data-pick]");if(pk&&!t.closest("select,input,textarea,button")){if(pk.dataset.pick==="row"){ui.sel.row=pk.dataset.id;ui.sel.picker=null;renderEditor();show("story","r:"+ui.sel.row)}else{ui.sel.cblock=pk.dataset.id;renderEditor();show("card","b:"+ui.sel.cblock)}}});
+  var cm=t.closest("[data-cmove]");if(cm){var i3=+cm.dataset.cmove,dir2=+cm.dataset.dir;if(dir2===0)D.poi.card.splice(i3,1);else{var j3=i3+dir2;if(j3<0||j3>=D.poi.card.length)return;swap(D.poi.card,i3,j3)}renderAll(true);show("main");return}
+  var ca=t.closest("[data-cadd]");if(ca){var nb={id:nid("b"),kind:ca.dataset.cadd,grp:"about",enter:"family",tap:"nothing",orow:"plain"};if(nb.kind==="Inline")nb.pattern="pt3";D.poi.card.push(nb);ui.sel.cblock=nb.id;renderAll(true);show("main","b:"+nb.id);return}
+  var pk=t.closest("[data-pick]");if(pk&&!t.closest("select,input,textarea,button")){if(pk.dataset.pick==="row"){ui.sel.row=pk.dataset.id;ui.sel.picker=null;renderEditor();show("story","r:"+ui.sel.row)}else{ui.sel.cblock=pk.dataset.id;renderEditor();show("main","b:"+ui.sel.cblock)}}});
 function swap(a,i,j){var x=a[i];a[i]=a[j];a[j]=x}
 function setOpt(key,v){if(firstAnswer("setOpt.answer",key,v)!==undefined)return;
-  if(key==="test.on"){LAB.test.on=v==="true";renderEditor();goScreen("card");renderPhone(false);return}
+  if(key==="test.on"){LAB.test.on=v==="true";renderEditor();goScreen("main");renderPhone(false);return}
   if(key==="focusOn"){LAB.focusOn=v==="true";renderAll(true);return}
   if(key==="replay"){D.blocks.replay=v;renderAll(true);return}
   if(key==="ui.single"){ui.single=v==="true";renderEditor();return}
   /* Open to level: every foldout of this tab at that depth (what was opened or closed here is forgotten; the other tabs keep theirs) */
   if(key==="ui.level"){ui.level=+v;ed.querySelectorAll("details[data-fo]").forEach(function(d){delete ui.op[d.dataset.fo]});renderEditor();return}
-  if(key.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[key.slice(3)]=v;renderAll(true);show("card","b:"+b.id);return}
+  if(key.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[key.slice(3)]=v;renderAll(true);show("main","b:"+b.id);return}
   var m=motionById(ui.sel.motion),st=styleById(ui.sel.style),f=effectById(ui.sel.effect);
   if(key.indexOf("motion.")===0&&m){m[key.slice(7)]=v;renderAll(true);show("demo","m:"+m.id);playRef("m:"+m.id);return}
   if(key.indexOf("o.")===0&&st){st.o[key.slice(2)]=v;renderAll(true);show("demo","s:"+st.id);return}
@@ -137,9 +137,9 @@ function setOpt(key,v){if(firstAnswer("setOpt.answer",key,v)!==undefined)return;
 var replayT={};function replayRef(ref){if(noDraw)return;clearTimeout(replayT[ref]);replayT[ref]=setTimeout(function(){var it=scr.querySelector('[data-ref="'+ref+'"]');if(it)replayIn(it)},420)}
 var playRefT={};function playRef(ref){if(noDraw)return;clearTimeout(playRefT[ref]);playRefT[ref]=setTimeout(function(){var b=scr.querySelector('[data-ref="'+ref+'"] [data-play]');if(b)b.click()},380)}
 ed.addEventListener("change",function(e){var t=e.target,k=t.dataset.sel;if(t.dataset.num){numChange(t,true);return}if(!k)return;
-  if(k==="test.poi"){LAB.test.poi=t.value;goScreen("card");renderAll(false);return}
+  if(k==="test.poi"){LAB.test.poi=t.value;goScreen("main");renderAll(false);return}
   if(k==="family"){D.blocks.family=t.value;renderAll(true);return}
-  if(k.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[k.slice(3)]=t.value;renderAll(true);show("card","b:"+b.id);return}
+  if(k.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[k.slice(3)]=t.value;renderAll(true);show("main","b:"+b.id);return}
   var st=styleById(ui.sel.style);
   if(k==="style.enter"&&st){st.enter=t.value;renderAll(true);show("demo","s:"+st.id);replayRef("s:"+st.id);return}
   if(k==="style.scroll"&&st){st.scroll=t.value;renderAll(true);show("demo","s:"+st.id);return}
@@ -158,7 +158,7 @@ ed.addEventListener("input",function(e){var t=e.target;
   if(t.dataset.text){var w=t.dataset.text,obj=w==="motion"||w==="motionfile"?motionById(ui.sel.motion):w==="style"?styleById(ui.sel.style):patternById(t.dataset.pid);if(obj){if(w==="motionfile")obj.file=t.value;else obj.name=t.value;renderPhone(true);refreshJson()}return}
   if(t.dataset.field){var q=t.dataset.field.split("|"),c=contentAt(q[0]);if(!c)return;if(q[2]){c[q[1]]=c[q[1]]||{};kWordSet(c[q[1]],q[2],q[3]==="lines"?t.value.split("\n"):t.value)}else c[q[1]]=t.value;renderPhone(true);refreshJson()}});
 /* the tab buttons, from the tree's one list (editor/tree.js, ED_TABS), in the index's order; what the phone shows when a tab opens */
-var TAB_SHOW={places:["card"],card:["demo"],words:["story","r:r4"]};
+var TAB_SHOW={places:["main"],card:["demo"],words:["story","r:r4"]};
 (function(){var tabs=document.querySelector(".utabs");if(!tabs)return;tabs.innerHTML=ED_TABS.map(function(t){return'<button class="utab '+t.cls+'" role="tab" type="button" data-tab="'+t.id+'" aria-selected="'+(t.id===ui.tab)+'">'+esc(t.label)+'</button>'}).join("")})();
 document.querySelectorAll(".utab").forEach(function(t){t.addEventListener("click",function(){ui.tab=t.dataset.tab;renderEditor();var s=TAB_SHOW[ui.tab];if(s)show.apply(null,s)})});
 /* the steps bar (0 · Editor tools): each step opens its tab at its foldouts */
@@ -167,7 +167,7 @@ document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener(
   if(n===1){ui.op["mo:"+ui.sel.motion]=true;ui.tab="card";ui.sel.layer="motion";renderEditor();show("demo","m:"+ui.sel.motion)}
   if(n===2){ui.tab="card";ui.sel.layer="pattern";ui.op["pt:"+ui.sel.pattern]=true;renderEditor();show("demo","p:"+ui.sel.pattern)}
   if(n===3){ui.op["bd:"+ui.sel.blockDef]=true;ui.tab="card";renderEditor();show("demo")}
-  if(n===4){ui.tab="places";renderEditor();goScreen("card");renderPhone(false)}
+  if(n===4){ui.tab="places";renderEditor();goScreen("main");renderPhone(false)}
   if(n===5){ui.tab="places";renderEditor();goScreen("story");renderPhone(false)}
   if(window.innerWidth<1000)document.querySelector(".ed").scrollIntoView({behavior:"smooth"})})});
 function rowEl(d,fid,label){var f=innerOf(d,fid);if(!f)return null;var rows=f.querySelectorAll(":scope > .row");for(var i=0;i<rows.length;i++){var lb=rows[i].querySelector("label");if(lb&&lb.firstChild&&lb.firstChild.textContent===label)return rows[i]}return null}

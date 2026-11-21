@@ -71,7 +71,7 @@ edPart("wall:theme",function(){return fo("wall:theme",'Theme <span class="sub">Â
 on("setOpt.answer",function(key,v){var m=/^wallTheme\.(\w+)$/.exec(key);if(!m)return;var was=profileDefaults();if(v==="")delete D.wall.theme[m[1]];else scopeSet("D.wall.theme."+m[1],v,{at:scopeBarAt()});
   /* the wall's own style or mode is where its visitors start: a preview on the old start moves onto the new one */
   var now=profileDefaults(),ch=SCOPE_DIMS.filter(function(k){return was[k]!==now[k]&&P.profile[k]===was[k]});if(ch.length){ch.forEach(function(k){P.profile[k]=now[k]});emit("profileChanged","defaults")}
-  renderAll(true);show("card");return true});
+  renderAll(true);show("main");return true});
 /* each wall row's demo: the same part its app row shows */
 rowDemos(function(key){var m=/^wallTheme\.(\w+)$/.exec(key);if(m)return rowDemoOf("D.app.theme."+m[1])});
 /* the free colours save into the look and the mode of the profile bar (W's scope): Premium's are the theme's own; another look keeps
@@ -117,7 +117,7 @@ function appDefaultRows(){var L=D.wall.langs||{},fb=(L.list||[]).filter(function
     row("Visit length",pseg("D.app.defaultLength",PROFILE_LENGTHS,["Quick","Classic","Deep"]),"How long a new visitor's visit is until they pick one (Settings â€º How long do you have?), whatever their audience.")}
 /* a default's row writes its value, then the preview moves onto the new default (the bar with it); one Undo step (the Editor's write point) */
 on("setOpt.answer",function(key,v){var r=APP_DEFAULT_ROWS.filter(function(x){return key==="@"+x[1]})[0];if(!r)return;scopeSet(r[1],pval(v));
-  P.profile[r[0]]=profileDefaults()[r[0]];emit("profileChanged","defaults");renderAll(true);show("card");return true});
+  P.profile[r[0]]=profileDefaults()[r[0]];emit("profileChanged","defaults");renderAll(true);show("main");return true});
 /* Undo or Redo of a default: a preview still on the old default moves onto the one put back */
 on("undo.applied",function(kind,was){var o=profileDefaults(JSON.parse(was)),n=profileDefaults(),ch=SCOPE_DIMS.filter(function(k){return o[k]!==n[k]&&P.profile[k]===o[k]});
   if(!ch.length)return;ch.forEach(function(k){P.profile[k]=n[k]});emit("profileChanged","defaults");renderAll(true)});
@@ -262,7 +262,7 @@ rowDemos({
   "D.app.theme.shadows":{block:"Hotspot Image",wait:0},
   "D.app.theme.focus":{stop:"half",wait:0,act:function(){var b=ph.querySelector(".ts-navbar button");if(b)b.focus({focusVisible:true})},ring:".ts-navbar"},
   "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list .ts-list"},
-  "D.app.theme.glass":{wall:true,wait:0,ring:".xp-open"},
+  "D.app.theme.glass":{wall:true,wait:0,ring:".mn-bar"},
   "D.app.theme.motion":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
   "D.app.motion.reduced":{stop:"half",wait:0,act:function(){setProfile("motion","reduced");renderAll(true);var g=scr.querySelector('[data-go="story"]');if(g)g.click()},ring:".hero|.gsec"}});
 /* an audience's row: the phone previews that audience (P.profile, the profile bar shows it); a time's row: Settings, at that time. The

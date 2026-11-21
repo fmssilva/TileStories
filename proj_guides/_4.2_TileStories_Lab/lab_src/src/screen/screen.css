@@ -1,4 +1,4 @@
-/* screen/: the device buttons on the preview bar (W's), Explore and the wall's way into it. */
+/* screen/: the device buttons on the preview bar (W's) and Explore. */
 /* LAB ONLY { */
 .ptool .devbtns{display:inline-flex;gap:2px;padding:2px;border-radius:6px;background:#1E1E1E}
 .ptool .devbtns button{appearance:none;border:0;background:transparent;color:#9A9A9A;width:30px;height:24px;padding:0;border-radius:4px;display:grid;place-items:center;cursor:pointer}
@@ -6,14 +6,17 @@
 .ptool .devbtns button[aria-pressed="true"]{background:#3C78B5;color:#fff}
 .ptool .devbtns button.land svg{rotate:90deg}
 /* } LAB ONLY */
-/* Explore and the wall's way into it, from the registry (screen/explore.js): the title role, an icon button, the list of rows, the glass
+/* Explore, from the registry (screen/explore.js): the title role, an icon button, the list of rows, the glass
    button; on the app's page ground, its space and radius the density and roundness knobs set */
 .xp{min-height:100%;box-sizing:border-box;padding:calc(var(--ts-touch-target) + var(--ts-space-2)) var(--ts-space-4) var(--ts-space-5);background:var(--ts-bg);color:var(--ts-ink)}
 .xp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-3);margin:0 var(--ts-space-1) var(--ts-space-4)}
 .xp-h small{display:block;margin-top:var(--ts-space-2)}
 .xp-list .ts-row{cursor:pointer}
-.xp-open{position:absolute;right:var(--ts-space-4);bottom:var(--ts-space-5);z-index:6}
-.xp-open .ts-btn{box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-app-glass-edge),var(--ts-shadow-floating)   /* unity: sprite (the soft shadow, a 9-slice sprite) */}
+.xp-search{display:flex;align-items:center;gap:var(--ts-space-2);min-height:var(--ts-touch-target);margin:0 0 var(--ts-space-4);padding:0 var(--ts-space-4);border-radius:var(--ts-pill-radius)}
+.xp-search > .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size);flex:none;color:var(--ts-ink-2)}
+.xp-q{flex:1;min-width:0;height:var(--ts-touch-target);border:0;background:var(--ts-clear);color:var(--ts-ink);font:500 var(--ts-size-body)/1.2 var(--ts-font-body);outline:none}
+.xp-sec{display:flex;flex-direction:column;gap:var(--ts-space-2);margin-bottom:var(--ts-space-5)}
+.xp-sec > b{margin:0 var(--ts-space-1)}
 /* Explore is a screen of its own, the whole screen in landscape too (the card's side sheet is the card's) */
 .ph.on-explore,.ph.on-explore .scr{background:var(--ts-bg)}
 .ph.land.on-explore .scr{left:0;width:auto;border-radius:0}

@@ -98,8 +98,8 @@ window.addEventListener("pointerdown",function(e){if(!e.isTrusted||!ph.contains(
 ["pointerup","pointercancel"].forEach(function(ev){window.addEventListener(ev,function(e){if(e.isTrusted)DH.touching=false},true)});
 window.addEventListener("wheel",function(e){if(e.isTrusted&&DH.job&&ph.contains(e.target)&&DH.job.kind!=="travel")dhKill()},{capture:true,passive:true});
 /* ----- the tour's moves: a step in another view, reached as a visitor would (22.3) ----- */
-function dhWay(st){if(ui.view==="card"&&st.view==="story"){var g=scr.querySelector('.item[data-ref] [data-go="story"]');if(!g)return null;return{kind:"open story",el:g,item:g.closest(".item[data-ref]")}}
-  if(ui.view==="story"&&st.view==="card"){var b=scr.querySelector('.ts-topbar [data-go="card"]');return b?{kind:"back to the card",el:b}:null}return null}
+function dhWay(st){if(ui.view==="main"&&st.view==="story"){var g=scr.querySelector('.item[data-ref] [data-go="story"]');if(!g)return null;return{kind:"open story",el:g,item:g.closest(".item[data-ref]")}}
+  if(ui.view==="story"&&st.view==="main"){var b=scr.querySelector('.ts-topbar [data-go="main"]');return b?{kind:"back to the card",el:b}:null}return null}
 on("runStep.travel",function(st){if(!st||!G.on)return;if(G.trav&&G.trav.i===G.i&&G.trav.done)return;if(st.view===ui.view)return;
   var sh=G.trShown;if(!sh||Math.abs(sh.i-G.i)!==1||sh.view!==ui.view)return;var way=dhWay(st);if(!way)return;
   var tr=G.trav={i:G.i,done:false,way:way.kind,at:performance.now()};DH.log.push({travel:way.kind,i:G.i,at:tr.at});dhTravel(tr,way);return true});
@@ -145,7 +145,7 @@ on("runStep.after",function(){if(!G.on||!D.guide.inUse)return;var st=D.tour.guid
 on("pauseTour.answer",function(){if(DH.job&&DH.job.kind!=="travel")dhKill()});
 
 /* ----- Editor: 2 · The tour › The tour's movement (after Focus) ----- */
-COMP.s7move=["Guide","The tour's movement"];FOCUS.s7move=["card",'[data-ref="b:b_story"]',"full"];
+COMP.s7move=["Guide","The tour's movement"];FOCUS.s7move=["main",'[data-ref="b:b_story"]',"full"];
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var fc=d.querySelector('[data-fo="s7focus"]');if(!fc)return h;
   fc.insertAdjacentHTML("afterend",comp("s7move","the tour moves as a visitor would: the hand, the blocks in use, the scroll",
     row("The visitor's hand",pseg("D.guide.hand",["shown","off"],["Shown","Off"]),"Shown: when the tour taps something (a story's preview to open it, the page's ‹ to go back), a small see-through hand glides in from a little way off (88 px) with a short trail, presses, and a soft grey ripple marks the tap; then the app does what the visitor's own tap does (the page opening from the preview). It never covers the words being told, and goes away when the visitor touches the screen. Off: the same tap and opening, with no hand and no ripple. Reduce Motion: the ripple only.")+

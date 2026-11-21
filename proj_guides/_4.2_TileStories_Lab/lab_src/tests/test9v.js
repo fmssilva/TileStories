@@ -34,8 +34,8 @@ const url = labUrl('#probe');
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await R(src)) return true; await W(60); } return false; };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
-  const MUT = 'teAskEnter=function(){teClose(false);ui.view="card";ui.stop="full";startTour();pauseTour();G.askOpen=true;ui.dockH="full";renderGuide()};tePlayed=function(){return false};teAnswered=function(){return false};teDist=function(){return 0};teOpenPaused=function(){};""';
-  const load = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await W(400); if (process.env.MUTATE) await R(MUT); await R(require('./g15lib.js')); };
+  const MUT = 'teAskEnter=function(){teClose(false);ui.view="main";ui.stop="full";startTour();pauseTour();G.askOpen=true;ui.dockH="full";renderGuide()};tePlayed=function(){return false};teAnswered=function(){return false};teDist=function(){return 0};teOpenPaused=function(){};""';
+  const load = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await W(400); if (process.env.MUTATE) await R(MUT); await R(require('./g15lib.js')); };
   if (process.env.MUTATE) console.log('MUTATION: Ask restarts the tour, the quiz never played, the answered rule off, no distances, the Stop bar\'s What next? does nothing');
   const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;D.guidance.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";
     D.guide.voice.set="device";D.guide.look="ink";LAB.rowDemo=false;D.guide.music=false;P.guide.music=null;P.guide.speed=2;D.guide.voice.answers.spoken=false;G.gd.manual=true;D.guide.dockStart="mini";gdPrefs().games="off";
@@ -44,7 +44,7 @@ const url = labUrl('#probe');
   const reset = () => R(`Object.assign(D.guide,JSON.parse(${JSON.stringify(DEF)}));G.te.played={};""`);
   // the panel at rest: drawn, its entrance over, the scroll where the end put it
   const settled = () => until('!!ph.querySelector(".tepanel,.tepill")&&!document.getAnimations().some(function(a){var t=a.effect&&a.effect.target;return a.playState==="running"&&!!t&&!!t.closest&&!!t.closest(".tepanel,.tepill,.teazu")})&&(!G.te.sc||Math.abs(scr.scrollTop-G.te.scTop)<2||G.te.userScroll)', 6000);
-  const heroStart = async () => { await R('if(G.on)stopTour();G.te.open=false;ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(150); await p.click('#ph .hero .gstart'); await until('G.on', 3000); };
+  const heroStart = async () => { await R('if(G.on)stopTour();G.te.open=false;ui.view="main";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(150); await p.click('#ph .hero .gstart'); await until('G.on', 3000); };
   const toEnd = async () => { await heroStart(); await R('stopSpeech();G.paused=false;G.i=D.tour.guideSteps.length-1;runStep();""'); const got = await until('!G.on&&(!!ph.querySelector(".tepanel,.tepill")||G.te.open==="min")||G.askOpen', 25000); if (got) { await R('ph.scrollLeft=0;ph.scrollTop=0;var b=ph.querySelector(".tebub");window.__bub=b?b.textContent:"";""'); await settled(); } return got; };
   const box = sel => R(`(function(){var e=${sel};if(!e)return null;var r=e.getBoundingClientRect(),P=ph.getBoundingClientRect(),q=P.height/ph.offsetHeight;return{t:(r.top-P.top)/q,b:(r.bottom-P.top)/q,l:(r.left-P.left)/q,r:(r.right-P.left)/q,h:r.height/q,w:r.width/q}})()`);
   const scEl = 'G.te.sc?(G.te.sc.ref==="hero"?scr.querySelector(".hero .w"):scr.querySelector(\'[data-ref="\'+G.te.sc.ref+\'"]\')):null';
@@ -149,7 +149,7 @@ const url = labUrl('#probe');
   tsec('nearby');
 
   // ---------- 5. [minimal] and [written] (the Torreão: a tour from its card) ----------
-  const back = async () => { await R('if(G.on)stopTour();pointOpen("painting");setWall("ribeira");ui.view="card";ui.stop="full";renderPhone(false);""'); };
+  const back = async () => { await R('if(G.on)stopTour();pointOpen("painting");setWall("ribeira");ui.view="main";ui.stop="full";renderPhone(false);""'); };
   await back(); await toEnd(); await p.click('#ph .te-chev'); const pill = await box('ph.querySelector(".tepill")'); const noPanel = await R('!ph.querySelector(".tepanel")');
   await p.click('#ph .te-po'); const reopened = await until('!!ph.querySelector(".tepanel")', 2000); await settled();
   const hd = await box('ph.querySelector(".tepanel .te-head")'); const P0 = await R('JSON.stringify((function(){var P=ph.getBoundingClientRect(),q=P.height/ph.offsetHeight;return{x:P.left,y:P.top,q:q}})())').then(JSON.parse);
@@ -163,7 +163,7 @@ const url = labUrl('#probe');
   await R('teClose(false);""'); const xs = await R('G.te.open="min";teDraw();!!ph.querySelector(".tepill .te-x")'); await p.click('#ph .tepill .te-x'); const xClosed = await until('!ph.querySelector(".tepill")&&!G.te.open&&G.te.offer', 2000);
   ok('[minimal] the pill\'s × closes it (the offer kept for the ✦ menu)', xs && xClosed);
   const wr = await R('atSrc("painting")'); await back(); const w1 = (await toEnd()) && await whole();
-  await R('if(G.on)stopTour();pointOpen("torreao");ui.view="card";ui.stop="full";renderPhone(false);""'); const cs = await R('atSrc("torreao")'); const w2 = (await toEnd()) && await whole(); const h2 = await R('(ph.querySelector(".te-hd")||{}).textContent||""');
+  await R('if(G.on)stopTour();pointOpen("torreao");ui.view="main";ui.stop="full";renderPhone(false);""'); const cs = await R('atSrc("torreao")'); const w2 = (await toEnd()) && await whole(); const h2 = await R('(ph.querySelector(".te-hd")||{}).textContent||""');
   ok('[written] the written tour (the Ribeira Palace) and a tour from the card (the Torreão) end the same way: the showcase whole above the What next? panel', wr === 'written' && cs === 'card' && w1 && w1.ok && w2 && w2.ok && w2.ref === 'b:t_quiz' && /our complete/.test(h2), { wr, cs, w1, w2, h2 });
   await back(); tsec('minimal');
 

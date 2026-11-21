@@ -14,6 +14,6 @@ function initGrab(gb){gb.setAttribute("role","button");gb.tabIndex=0;
 function cueNudge(){var gb=document.getElementById("grab"),up=-parseFloat(getComputedStyle(ph).getPropertyValue("--ts-space-2"))||0,k=[{translate:"0 0"},{translate:"0 "+up+"px",offset:.4},{translate:"0 0"}],o={duration:motionMs("slower")*1.4,delay:motionMs("slow")*1.25,easing:motionEase("inout")};
   scr.animate(k,o);if(gb)gb.animate(k,o);return 1150}
 /* the half card's picture and the peek row open the card one stop too */
-ph.addEventListener("click",function(e){if(ui.view!=="card")return;var t=e.target;
+ph.addEventListener("click",function(e){if(ui.view!=="main")return;var t=e.target;
   if(ui.stop==="peek"&&t.closest(".ts-sheet__head--peek")){e.stopPropagation();stepStop();return}
   if(ui.stop==="half"&&t.closest(".hero")&&!t.closest("button,a,[data-go],[data-locate],[role=button]")){e.stopPropagation();stepStop()}},true);

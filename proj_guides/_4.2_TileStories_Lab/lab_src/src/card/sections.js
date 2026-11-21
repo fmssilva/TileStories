@@ -56,23 +56,23 @@ function navbar(){var c=D.card.ctl.bar,vis=D.card.sections.filter(shownOnBar),n=
 function navBarCls(){var c=D.card.ctl.bar;return COMPONENTS.navBar.barCls({indicator:c.indicator,chosenIcon:c.chosenIcon,chosenColour:c.chosenColour,iconColour:c.iconColour==="neutral"?"neutral":c.iconColour,
   labels:c.labels,shape:c.shape,fill:c.fill,position:c.pos,depth:c.depth})}
 on("renderPhone.after",function(keep){var nb=document.getElementById("navbar"),c=D.card.ctl.bar;
-  nb.style.display=ui.view==="card"&&c.on?"":"none";
+  nb.style.display=ui.view==="main"&&c.on?"":"none";
   var old=ph.querySelector(".ts-locate");if(old)old.remove();
   /* the Locate pin: its component (components/card.js) with the card's Locate Button settings (4.6); its place is card/locate.js's pinLift */
-  if(ui.view==="card"&&D.card.ctl.locate.on){var L2=D.card.ctl.locate;
+  if(ui.view==="main"&&D.card.ctl.locate.on){var L2=D.card.ctl.locate;
     ph.insertAdjacentHTML("beforeend",compHtml("locatePin",{style:L2.style,colour:L2.colour,size:L2.size,float:L2.float&&motionOf("ambient loop")==="play",label:TXT("locate_label")}))}});
 
 /* ----- the sections' events ----- */
 ed.addEventListener("click",function(e){var t=e.target;
   if(t.closest("[data-seckind],[data-secicon],[data-seccol],[data-secmove],[data-secdel],[data-secadd],[data-blockdef],[data-poisec]"))e.stopPropagation();
-  var sk=t.closest("[data-seckind]");if(sk){var q=sk.dataset.seckind.split("|"),sec=secById(q[0]);if(sec.kinds.indexOf(q[1])>=0)return;D.card.sections.forEach(function(s){s.kinds=s.kinds.filter(function(k){return k!==q[1]})});sec.kinds.push(q[1]);ui.sel.layer="section";ui.sel.section=sec.id;renderAll(true);show("card","sec:"+sec.id);return}
-  var si=t.closest("[data-secicon]");if(si){var q2=si.dataset.secicon.split("|");secById(q2[0]).icon=q2[1];renderAll(true);show("card");return}
-  var sc=t.closest("[data-seccol]");if(sc){var q3=sc.dataset.seccol.split("|");secById(q3[0]).colour=q3[1];renderAll(true);show("card","sec:"+q3[0]);return}
-  var sm=t.closest("[data-secmove]");if(sm){var i=+sm.dataset.secmove,j=i+(+sm.dataset.dir);if(j<0||j>=D.card.sections.length)return;swap(D.card.sections,i,j);renderAll(true);show("card");return}
+  var sk=t.closest("[data-seckind]");if(sk){var q=sk.dataset.seckind.split("|"),sec=secById(q[0]);if(sec.kinds.indexOf(q[1])>=0)return;D.card.sections.forEach(function(s){s.kinds=s.kinds.filter(function(k){return k!==q[1]})});sec.kinds.push(q[1]);ui.sel.layer="section";ui.sel.section=sec.id;renderAll(true);show("main","sec:"+sec.id);return}
+  var si=t.closest("[data-secicon]");if(si){var q2=si.dataset.secicon.split("|");secById(q2[0]).icon=q2[1];renderAll(true);show("main");return}
+  var sc=t.closest("[data-seccol]");if(sc){var q3=sc.dataset.seccol.split("|");secById(q3[0]).colour=q3[1];renderAll(true);show("main","sec:"+q3[0]);return}
+  var sm=t.closest("[data-secmove]");if(sm){var i=+sm.dataset.secmove,j=i+(+sm.dataset.dir);if(j<0||j>=D.card.sections.length)return;swap(D.card.sections,i,j);renderAll(true);show("main");return}
   var sd=t.closest("[data-secdel]");if(sd&&!sd.disabled){D.card.sections.splice(+sd.dataset.secdel,1);renderAll(true);return}
   var sa=t.closest("[data-secadd]");if(sa){var ns={id:nid("sec"),name:T("New section","Nova secção"),icon:"star",colour:"accent2",onBar:true,start:"inherit",kinds:[]};D.card.sections.push(ns);scopeExpandAll();ui.op["sec:"+ns.id]=true;renderAll(true);return}
-  var bd=t.closest("[data-blockdef]");if(bd){ui.sel.blockDef=bd.dataset.blockdef;ui.op["bd:"+ui.sel.blockDef]=true;renderEditor();var b=D.poi.card.filter(function(x){return x.kind===ui.sel.blockDef})[0];show("card",b?"b:"+b.id:null);return}
-  var ps=t.closest("[data-poisec]");if(ps){var id=ps.dataset.poisec;D.poi.poiSec[id]=D.poi.poiSec[id]==="hide"?"show":"hide";renderAll(true);show("card");return}},true);
+  var bd=t.closest("[data-blockdef]");if(bd){ui.sel.blockDef=bd.dataset.blockdef;ui.op["bd:"+ui.sel.blockDef]=true;renderEditor();var b=D.poi.card.filter(function(x){return x.kind===ui.sel.blockDef})[0];show("main",b?"b:"+b.id:null);return}
+  var ps=t.closest("[data-poisec]");if(ps){var id=ps.dataset.poisec;D.poi.poiSec[id]=D.poi.poiSec[id]==="hide"?"show":"hide";renderAll(true);show("main");return}},true);
 ui.activeSec="about";ui.openSecs={about:true};
 /* ----- card layouts: one scroll, tabs, pages, accordion ----- */
 on("cardScreen.html",function(h){var lay=D.card.cardCfg.layout;if(lay==="scroll")return h;
@@ -91,4 +91,4 @@ on("cardScreen.html",function(h){var lay=D.card.cardCfg.layout;if(lay==="scroll"
 /* the section pager (Card Controls › Section pager): previous and next as icon buttons S in the 48 pt target, what is between them its own */
 function cardPager(prev,next,mid){return'<div class="card-pager">'+compHtml("iconButton",{icon:"back",size:"s",aria:TXT("nav_pager_previous"),attrs:' data-pagesec="'+prev+'"'})+'<span class="card-pager__mid">'+mid+'</span>'+
   compHtml("iconButton",{icon:"chev",size:"s",aria:TXT("nav_pager_next"),attrs:' data-pagesec="'+next+'"'})+'</div>'}
-screenDef("card",{name:"The wall, with the card sheet over it",draw:cardScreen});
+screenDef("main",{name:"Main AR: the wall and its chrome, with the card sheet over it",draw:cardScreen});

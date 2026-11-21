@@ -3,8 +3,9 @@ function wallLayer(){var w=document.getElementById("wall");if(!w){w=document.cre
   w.innerHTML='<button class="mk" type="button" data-marker="painting" style="left:52%;top:30%" aria-label="The Ribeira Palace"><span>'+sicon("info",20)+'</span><b>The Ribeira Palace</b></button><button class="mk dim" type="button" style="left:22%;top:58%" aria-label="Lisbon Cathedral"><span>'+sicon("star",18)+'</span><b>Lisbon Cathedral</b></button>';
   emit("wallLayer.after",w);return w}
 IMG.belem="assets/belem_wall.jpg";
-LAB.wall="ribeira";ui.camY=.5;ui.camZoom=1;
-/* the walls the Lab can stand in front of: the card's own (the Ribeira painting) and a test wall with many points (the Belém
+/* the Lab opens on the authored wall, the Lisbon 1755 panorama (call 53 a), framed on the Ribeira Palace and the Twin-tower church */
+LAB.wall="lisbon";ui.camX=.82;ui.camY=.5;ui.camZoom=1.1;
+/* the Lab walls (B's two pictures, on the Wall switch after the panorama): the card's own (the Ribeira painting) and a test wall with many points (the Belém
    stretch of the Grande Panorama de Lisboa, Museu Nacional do Azulejo; photo CC0, Gerda Arendt, Wikimedia Commons) */
 var WALLS={ribeira:{img:function(){return IMG.g1},w:720,h:414,pois:D.wall.wallPois},
   belem:{img:function(){return IMG.belem},w:2400,h:1837,pois:[
@@ -17,16 +18,17 @@ var WALLS={ribeira:{img:function(){return IMG.g1},w:720,h:414,pois:D.wall.wallPo
 function curWall(){return WALLS[LAB.wall]||WALLS.ribeira}
 /* the camera: the wall's picture as the phone sees it, panned (camX, camY) and zoomed (camZoom: nearer the wall) */
 function camGeom(){var wl=curWall(),W=ph.offsetWidth,H=ph.offsetHeight,k=Math.max(W/wl.w,H/wl.h)*ui.camZoom,dw=wl.w*k,dh=wl.h*k;return{W:W,H:H,dw:dw,dh:dh,ox:(W-dw)*ui.camX,oy:(H-dh)*ui.camY}}
-function camPaint(){var c=document.getElementById("camera");if(c&&ui.view==="card"&&cameraOn()){var g=camGeom();c.style.backgroundImage="url("+curWall().img()+")";c.style.backgroundSize=g.dw.toFixed(0)+"px "+g.dh.toFixed(0)+"px";c.style.backgroundPosition=g.ox.toFixed(0)+"px "+g.oy.toFixed(0)+"px"}emit("camPaint.after")}
+/* the picture painted in the flat frame, the layer turned by the camera's pose (world/camera.js camPlace: from the side its box grows past the screen) */
+function camPaint(){var c=document.getElementById("camera");if(c&&ui.view==="main"&&cameraOn()){var g=camGeom(),m=camPlace(c);c.style.backgroundImage="url("+curWall().img()+")";c.style.backgroundSize=g.dw.toFixed(0)+"px "+g.dh.toFixed(0)+"px";c.style.backgroundPosition=(g.ox+m.x).toFixed(0)+"px "+(g.oy+m.y).toFixed(0)+"px"}emit("camPaint.after")}
 on("renderPhone.before",function(keep){D.wall.wallPois=curWall().pois});on("renderPhone.after",function(keep){camPaint();ph.classList.toggle("testwall",LAB.wall!=="ribeira");camLayer();fabLayer()});
 /* the Belém test wall's points are its markers, always shown (the card's wall keeps its own marker; the panorama's places are drawn by
    the world layer, world/world.js) */
-on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(pins&&LAB.wall==="belem"&&ui.stop==="closed"&&ui.view==="card")pins.hidden=false;
+on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(pins&&LAB.wall==="belem"&&ui.stop==="closed"&&ui.view==="main")pins.hidden=false;
   /* the guide's button opens Ask about the view (its menu names the middle point): no pill while the panel is closed */
   var a=ph.querySelector(".camask");if(a&&!overlayOn("ask"))a.remove()});
 /* drag (both ways) and zoom (the wheel, or two fingers) stand in for moving the phone; each move emits phone.moved (the guidance waits for the phone to be still) */
 var camPan=null,pinch=null,ptrs={};
-ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="card"||e.target.closest(".camask,.cpin,.mk,#ptool,button,.gbtn-wrap,.gbmenu,.gdbub,.gdock,.gdbeat,.gdstrip"))return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="main"||e.target.closest(".camask,.cpin,.mk,#ptool,button,input,.gbtn-wrap,.gbmenu,.gdbub,.gdock,.gdbeat,.gdstrip,.mn-searchp,.mn-resp,.mn-lens,.mn-bar,.mn-hint"))return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
   camDrag=null;var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:ui.camZoom};camPan=null}else camPan={x:e.clientX,y:e.clientY,cx:ui.camX,cy:ui.camY};e.stopPropagation()},true);
 ph.addEventListener("pointermove",function(e){if(!ptrs[e.pointerId])return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var g=camGeom(),q=ph.getBoundingClientRect().width/ph.offsetWidth;
   if(pinch){var ids=Object.keys(ptrs),a=ptrs[ids[0]],b=ptrs[ids[1]];if(a&&b){ui.camZoom=Math.max(1,Math.min(3.2,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d))}}
@@ -34,7 +36,7 @@ ph.addEventListener("pointermove",function(e){if(!ptrs[e.pointerId])return;ptrs[
   if(pinch||camPan)emit("phone.moved")
   camPaint();camLayer();e.stopPropagation()},true);
 ["pointerup","pointercancel"].forEach(function(t){ph.addEventListener(t,function(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=null;if(!Object.keys(ptrs).length)camPan=null},true)});
-ph.addEventListener("wheel",function(e){if(ui.stop!=="closed"||ui.view!=="card")return;e.preventDefault();ui.camZoom=Math.max(1,Math.min(3.2,ui.camZoom*(e.deltaY<0?1.1:1/1.1)));emit("phone.moved");camPaint();camLayer()},{capture:true,passive:false});
+ph.addEventListener("wheel",function(e){if(ui.stop!=="closed"||ui.view!=="main")return;e.preventDefault();ui.camZoom=Math.max(1,Math.min(3.2,ui.camZoom*(e.deltaY<0?1.1:1/1.1)));emit("phone.moved");camPaint();camLayer()},{capture:true,passive:false});
 /* camera-ask's own drag: the pan above replaces it */
 camDrag=null;
 /* Editor: Guide tab > Ask about the view gets the wall and What's in view's state (DC37, EDITOR_INDEX 7.5): the mascot's comments on the

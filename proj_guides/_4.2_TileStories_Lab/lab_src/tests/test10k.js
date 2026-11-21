@@ -26,7 +26,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: no Undo step is taken, the free colours save into Premium whatever the bar\'s look');
   }
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
-    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";emit("profileChanged","test");pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.level=1;renderAll(false);""';
+    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";emit("profileChanged","test");pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.level=1;renderAll(false);""';
   const open = async (tab, ops) => { await R(reset + `;ui.tab="${tab}";ui.op=${JSON.stringify(ops)};renderEditor();""`); await W(300) };
   const undo = async () => { if (await R('!document.getElementById("undo").disabled')) await tap('#undo'); else await R('undo();""'); await W(250) };
   const steps = () => R('undoPast.length');

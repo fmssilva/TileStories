@@ -836,6 +836,23 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     pick, the badge marks per condition, the fallback to the wall's default region look, the six Wall Life templates, the shutters on
     focus). `MUTATE=1` (a place's look read straight; the director ignoring the policy; Story opening nothing; a knob's label its code
     name; no corner smoothing and the inverse projection off; or one of them, `MUTATE=draw|life|tap|labels|regress`) turns every section red.
+    `tests/test11x.js` (about 55 s): merge P4.2, the panorama the Lab opens on, Main AR, the camera, B's markers, Explore and Coming soon
+    (`screen/main.js`, `world/pointing.js`, `world/camera.js`, `world/markers.js`, `screen/explore.js`, `card/states.js`): [open] the Lab
+    opens on the Lisbon 1755 panorama, screen `main` (no `card`); the Ribeira Palace is the point with B's card on it; a real click on its
+    point opens On tap and on Story the card at Half; the Wall switch goes panorama › Ribeira › Belém › panorama; [chrome] the search, the
+    bar (Explore, the ✦ in its middle slot, Settings) and the pointers in Premium and Playful, light and dark; by real clicks the search
+    finds a place (camera turned, On tap open) and hands a question to Ask about the view; the filter's chips dim the others and the
+    pointers follow; the bar's Explore and Settings; the zoom buttons; turned away, the hint and the mini-map, a tap on the map turns back;
+    a pointer turns the camera to its place; [camera] a side view turns the picture and moves the points; a lifted On-tap part (Floating
+    panels) moves apart from its place with the needle between, a flat one does not; a real click from the side hits its place; [markers]
+    B's two markers drawn by the point looks through the resolver, a level's pick changes the drawing, Locate's found ring plays (blinks
+    under Reduced); [explore] without the camera Explore is home (Places, Tours, no Games or Moments, no Ask row), its search filters, a
+    Places row opens the card at Full, a Tours row with the tour playing, closing goes back to Explore; [soon] a place not ready shows its
+    badge, a real click opens its card's Coming soon state, Back to the wall closes it; [regress] W's checks for the screens and the camera
+    (unproject inverts the projection from the side, the needle on its marker, pointing off / best / all, a bar of one button hidden, the
+    hint only when away). `MUTATE=1` (Story at Peek; no bar buttons; the camera ignoring its pose; a marker's look read straight; the camera
+    always on; Coming soon opening nothing; the inverse projection off; or one of them, `MUTATE=open|chrome|camera|markers|explore|soon|regress`)
+    turns every section red. The Lab's preview bar floats over the search: the test sets it aside for its real clicks.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

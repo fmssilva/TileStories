@@ -23,7 +23,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('gdRatioAt=function(){return 100};gdPace=function(){return 0}'); console.log('MUTATION: the ratio and the pace ignored (every weight 100, no pace)'); }
   const base = 'LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.poi.solemn=false;D.card.hints.on=true;' +
-    'LAB.gdToday="2026-03-10";P.profile.audience="expert";P.profile.length="classic";D.app.onboarding.askAudience="card";P.profile.asked=true;G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.demo=false;gdChip(null);if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);';
+    'LAB.gdToday="2026-03-10";P.profile.audience="expert";P.profile.length="classic";D.app.onboarding.askAudience="card";P.profile.asked=true;G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.demo=false;gdChip(null);if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);';
   const edOpen = op => R(`ui.tab="guide";ui.level=1;ui.op=${op};renderEditor()`);
   const EC = 'audience:expert|length:classic';
 
@@ -67,7 +67,7 @@ const url = labUrl('#probe');
   const ar = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s8look"] tbody tr\'),function(t){return(t.querySelector("td")||{}).textContent})');
   ok('App › Profiles › Audience has no Guidance level row (how much the mascot speaks is Guide › 7.4 › Overall › Talkativeness)', ar.indexOf('Guidance level') < 0 && ar.indexOf('The mascot') >= 0, ar);
   await R('ui.tab="guide";ui.level=1;ui.op={};renderEditor()'); await W(500);
-  await R(base + 'P.profile.asked=false;ui.view="card";ui.stop="half";renderPhone(false)'); await until('!!ph.querySelector(\'.onb [data-onb="fun"]\')', 3000);
+  await R(base + 'P.profile.asked=false;ui.view="main";ui.stop="half";renderPhone(false)'); await until('!!ph.querySelector(\'.onb [data-onb="fun"]\')', 3000);
   await p.locator('.onb [data-onb="fun"]').click(); await W(300);
   const af = await R('[audienceNow(),gdCtxBase().pace,gdItems().filter(function(x){return x.kind==="fun"})[0].kindRatio]');
   await R('setOverlay("settings",true);ui.stop="half";renderPhone(false)'); await until('!!ph.querySelector(\'[data-prof="audience|expert"]\')', 2000);

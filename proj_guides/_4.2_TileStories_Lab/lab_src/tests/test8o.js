@@ -10,7 +10,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   // round 21 (21.5): during a tour the words go to the teleprompter by default; this file checks the dock's bubble, still an option
   // (1 · The mascot › Speech on screen › Words during a tour = The bubble), so it chooses it
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;D.guide.tourWords="bubble";ui.view="card";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;D.guide.tourWords="bubble";ui.view="main";ui.stop="full";renderAll(false)');
   // 1. one panel: the dock, not the captions box over the bar; Azu's own words in a bubble, one sentence at a time
   await R('startTour()'); await p.waitForTimeout(1500);
   const d1 = await R('[!!ph.querySelector(".gdock.h-mini"),!!ph.querySelector(".gbar"),!!ph.querySelector(".gbubble .gcap"),D.tour.guideSteps[G.i].id]');

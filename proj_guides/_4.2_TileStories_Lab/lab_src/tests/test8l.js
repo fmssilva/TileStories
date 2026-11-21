@@ -35,7 +35,7 @@ const url = labUrl('#probe');
   await R('Object.assign(byId(D.poi.story,"r9").c.text,' + r9w + ');delete byId(D.poi.story,"r9").c.text.ai;P.profile.audience="fun";renderAll(false)');
   // 3. an audience changes no design (call 37 a): Fun looks as Expert does; neither hides a block (Expert's hidden quiz did not carry, call 33 d)
   const look = 'JSON.stringify([themePicks(),ph.className,getComputedStyle(scr.querySelector(".ts-opener__eyebrow"),"::before").backgroundImage,!!scr.querySelector(".secdiv")&&getComputedStyle(scr.querySelector(".secdiv")).display])';
-  await R('P.profile.audience="expert";ui.view="card";renderAll(false)'); const lookEx = await R(look);
+  await R('P.profile.audience="expert";ui.view="main";renderAll(false)'); const lookEx = await R(look);
   await R('P.profile.audience="fun";renderAll(false)'); const lookFa = await R(look);
   ok('Fun: no design of its own: the style, the corners, the classes and the eyebrows as Expert\'s (Premium, Soft, no sticker)', lookFa === lookEx && JSON.parse(lookFa)[0].style === 'premium' && JSON.parse(lookFa)[0].roundness === 'soft' && !/radial-gradient/.test(JSON.parse(lookFa)[2]), [lookEx, lookFa]);
   await R('P.profile.audience="expert";renderAll(false)'); const lookXp = await R(look);
@@ -53,7 +53,7 @@ const url = labUrl('#probe');
   await R('stopTour()');
   ok('After the tour the script is whole again (for the Editor)', await R('D.tour.guideSteps.length') === 12);
   // 5. the visitor's Settings: Audience and Length
-  await R('P.profile.audience="expert";P.profile.length="classic";ui.view="card";setOverlay("settings",true);renderAll(false)'); await p.waitForTimeout(300);
+  await R('P.profile.audience="expert";P.profile.length="classic";ui.view="main";setOverlay("settings",true);renderAll(false)'); await p.waitForTimeout(300);
   ok('Settings: Who\'s exploring and Time, with their words', await R('var v=ph.querySelector(".vset");!!v&&v.textContent.indexOf(TXT("settings_aud"))>=0&&v.textContent.indexOf(TXT("settings_length"))>=0&&!!v.querySelector(\'[data-prof="audience|fun"]\')'));
   await p.locator('#ph [data-prof="audience|fun"]').first().click(); await p.waitForTimeout(300);
   ok('...a tap on Fun changes the audience, not the design (the corners stay the style\'s)', await R('P.profile.audience==="fun"&&themePicks().roundness==="soft"'));
@@ -61,7 +61,7 @@ const url = labUrl('#probe');
   ok('...and the visit length is its own pick', await R('lengthNow()') === 'deep');
   await R('setOverlay("settings",false);P.profile.audience="expert";P.profile.length="classic";renderAll(false)');
   // 6. the first card: one screen, two choices, Skip = the default (Expert)
-  await R('P.profile.asked=false;ui.view="card";ui.stop="half";renderPhone(false)'); await p.waitForTimeout(500);
+  await R('P.profile.asked=false;ui.view="main";ui.stop="half";renderPhone(false)'); await p.waitForTimeout(500);
   ok('The first card asks: one screen, two choices and Skip', await R('var o=ph.querySelector(".onb");!!o&&o.querySelectorAll("[data-onb]").length===3&&o.textContent.indexOf(TXT("aud_title"))>=0'));
   await p.locator('#ph [data-onb="fun"]').click(); await p.waitForTimeout(300);
   ok('...a tap on Fun: the card as Fun, and never asked again', await R('P.profile.audience==="fun"&&P.profile.asked&&!ph.querySelector(".onb")'));

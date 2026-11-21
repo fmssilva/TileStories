@@ -41,7 +41,7 @@ const url = labUrl('#probe');
   const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;D.guidance.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";
     D.guide.voice.set="device";D.guide.look="ink";LAB.rowDemo=false;D.guide.music=false;P.guide.music=null;P.guide.speed=2;D.guide.voice.answers.spoken=false;G.gd.manual=true;D.guide.dockStart="mini";gdPrefs().games="off";""`;
   const jump = async id => { await R(`var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>=0){stopSpeech();G.paused=false;G.i=j;runStep()}""`); await until(`D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].id==="${id}"`, 3000); await W(250); };
-  const openPin = async id => { await R('if(G.on)stopTour();setWall("ribeira");renderPhone(false);""'); await W(300); await p.click(`#ph [data-cpin="${id}"]`); await until(`ui.m.poi==="${id}"&&ui.view==="card"`, 3000); await R('ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(300); };
+  const openPin = async id => { await R('if(G.on)stopTour();setWall("ribeira");renderPhone(false);""'); await W(300); await p.click(`#ph [data-cpin="${id}"]`); await until(`ui.m.poi==="${id}"&&ui.view==="main"`, 3000); await R('ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(300); };
   const heroStart = async () => { await R('scr.scrollTop=0;""'); await p.click('#ph .hero .gstart'); await until('G.on', 3000); await W(200); };
   const KEY = 'tilestories.tourPlace.';
   const visit = async (poi) => { await load(); await R(base); await openPin(poi || 'torreao'); };
@@ -104,7 +104,7 @@ const url = labUrl('#probe');
     return JSON.stringify({deep:t&&t.at.deepText||"",tl:tl&&tl.text||""})})()`));
   ok('[facts] no fact twice with every deep part heard (each line, then its deep part), the four points, EN and PT, by the test\'s own fact keys; a card made for it: the deep sentence with the date a later step says is left out ("It held the royal archive…" stays)',
     Object.values(dj).every(x => !x.length) && /royal archive/.test(made.deep) && !/1755/.test(made.deep) && /1755/.test(made.tl), { dj, made });
-  const listNote = await R('ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.level=3;pointOpen("torreao");ui.view="card";ui.stop="full";renderAll(false);var n=[].filter.call(ed.querySelectorAll(\'[data-fo="s7auto"] .note\'),function(x){return/^The tour made from/.test(x.textContent)})[0];var m=ed.querySelectorAll(\'[data-fo="s7auto"] .attbl .atmore\');JSON.stringify({note:n?n.textContent:"",more:[].map.call(m,function(x){return x.textContent}),len:[].map.call(ed.querySelectorAll(\'[data-fo="s7auto"] .attbl .atmorelen\'),function(x){return x.textContent}),hero:(scr.querySelector(".hero .gstart")||{}).textContent})');
+  const listNote = await R('ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.level=3;pointOpen("torreao");ui.view="main";ui.stop="full";renderAll(false);var n=[].filter.call(ed.querySelectorAll(\'[data-fo="s7auto"] .note\'),function(x){return/^The tour made from/.test(x.textContent)})[0];var m=ed.querySelectorAll(\'[data-fo="s7auto"] .attbl .atmore\');JSON.stringify({note:n?n.textContent:"",more:[].map.call(m,function(x){return x.textContent}),len:[].map.call(ed.querySelectorAll(\'[data-fo="s7auto"] .attbl .atmorelen\'),function(x){return x.textContent}),hero:(scr.querySelector(".hero .gstart")||{}).textContent})');
   const ln = JSON.parse(listNote), tm = TOURS.torreao.en;
   ok('[minutes] the tour\'s length is the short version\'s (tourMinutes = the short lines\' own sum, the hero\'s "· short"); the Editor\'s step list shows both lengths and each deep part under its step',
     tm.min === tm.shortMin && /· short$/.test(ln.hero) && /with every Tell me more \(2 steps\) about \d+ min/.test(ln.note) && ln.more.length === 2 && ln.len.length === 2 && /^\+\d+ w · \d+ s$/.test(ln.len[0]), { min: tm.min, short: tm.shortMin, ln });
@@ -130,14 +130,14 @@ const url = labUrl('#probe');
   await R('stopTour();""'); tsec('more');
 
   // ---------- 3. the pace, and a written step's Tell me more typed in the Editor (the Ribeira's written tour) ----------
-  await R('pointOpen("painting");D.tour.tours.painting.src="written";ui.tab="places";ui.op={};ui.op.m3=true;ui.level=3;ui.view="card";ui.stop="full";renderAll(false);""'); await W(300);
+  await R('pointOpen("painting");D.tour.tours.painting.src="written";ui.tab="places";ui.op={};ui.op.m3=true;ui.level=3;ui.view="main";ui.stop="full";renderAll(false);""'); await W(300);
   const MORE = { g1: 'Royal home for so long, it shaped the whole riverside.', g3: 'The story starts with a king who wanted to live by the water.', g4: 'The docks were full of ships and warehouses then.', g5: 'Visitors came from all over Europe to see it.', g8: 'Each picture shows the square from a different side.', g9: 'Take your time before you answer.' };
   for (const id of Object.keys(MORE)) {
     await p.click(`[data-fo="m3"] tr.pick[data-pick="gstep"][data-id="${id}"] td:nth-child(2)`); await W(150);
     const ta = p.locator(`[data-gmore="${id}|en"]`); if (id === 'g1') { await ta.click(); await p.keyboard.type(MORE[id]); } else await ta.fill(MORE[id]);
   }
   const typed = await R('JSON.stringify(["g1","g4","g9"].map(function(id){var s=byId(D.tour.guideSteps,id);return s&&s.more&&wordFor(s.more,"en")}))');
-  await R('ui.tab="guide";ui.view="card";ui.stop="full";renderAll(false);scr.scrollTop=0;""'); await W(300);
+  await R('ui.tab="guide";ui.view="main";ui.stop="full";renderAll(false);scr.scrollTop=0;""'); await W(300);
   await heroStart();
   const tap = async id => { await jump(id); await until('!!ph.querySelector(".gtmore")', 3000); await p.click('#ph .gtmore'); await until('G.tm.playing', 15000); const t = await R('G.tpText'); await until(`!G.tm.playing&&D.tour.guideSteps[G.i].id!=="${id}"`, 15000); return t; };
   const g1 = await tap('g1'); await tap('g3'); await tap('g4');
@@ -170,7 +170,7 @@ const url = labUrl('#probe');
   await jump('a:t_gal'); await until('!!ph.querySelector(".gtmore")', 3000);
   await R('heard("Tell me more");""'); const sp = await until('G.tm.playing', 15000), sp1 = JSON.parse(await R('JSON.stringify({calls:window.__calls,tp:G.tpText})'));
   await until('!G.tm.playing', 15000); await R('stopTour();""');
-  await R('ui.view="card";ui.stop="full";renderPhone(false);startTour();pauseTour();G.askOpen=true;ui.dockH="full";renderGuide();""'); await W(250);
+  await R('ui.view="main";ui.stop="full";renderPhone(false);startTour();pauseTour();G.askOpen=true;ui.dockH="full";renderGuide();""'); await W(250);
   await p.click('#ph #gq'); await p.keyboard.type('Who built the tower?'); await p.keyboard.press('Enter');
   const asked = await until('window.__calls>=1', 5000); await R('stopTour();""');
   ok('[ask] Ask Azu\'s "tell me more" typed (real keys in the panel\'s box) and spoken (the talk button\'s recogniser stand-in) says the step\'s deep part; the model (stubbed) is never asked for it; another question still goes to the model',
@@ -210,7 +210,7 @@ const url = labUrl('#probe');
   // the place kept in the storage is offered on the next visit: a reload before each way in
   await R('gdStop("test");G.gd.cur=null;D.guidance.on=false;""');
   await visit();
-  await R('ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=900;fabLayer();""'); await W(500); await R('fabLayer();""'); await until('!!ph.querySelector(".gbtn")', 3000);
+  await R('ui.view="main";ui.stop="full";renderPhone(false);scr.scrollTop=900;fabLayer();""'); await W(500); await R('fabLayer();""'); await until('!!ph.querySelector(".gbtn")', 3000);
   await p.click('#ph .gbtn'); await until('!!ph.querySelector(".gbmenu")', 2000); await p.click('#ph .gbmenu [data-gbgo="tour"]'); const cv3 = await recapCheck('the ✦ menu');
   await visit(); await W(300);
   await p.click('#ph .hero .gcont'); const cv2 = await recapCheck('the hero');
@@ -221,7 +221,7 @@ const url = labUrl('#probe');
   tsec('offer');
 
   // ---------- 5b. [one offer] round 17b: within the visit, a Stop is the same offer everywhere; Continue goes back to the sentence ----------
-  const stopAt5 = async () => { await R('if(G.on)stopTour();gdStop("test");G.gd.cur=null;D.guidance.on=false;ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(200);
+  const stopAt5 = async () => { await R('if(G.on)stopTour();gdStop("test");G.gd.cur=null;D.guidance.on=false;ui.view="main";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(200);
     await p.click('#ph .hero .gstart'); await until('G.on', 3000); await W(200);
     for (let k = 0; k < 4; k++) { const i = await R('G.i'); await R('ui.dockH="peek";renderGuide();""'); await p.click('#ph .gdock [data-g="next"]'); await until(`G.i!==${i}`, 3000); }
     await R('ui.dockH="mini";renderGuide();""'); await until('G.hl&&G.hl.k>=3', 8000);
@@ -240,7 +240,7 @@ const url = labUrl('#probe');
   await R('D.guidance.on=true;setWall("ribeira");D.guidance.kinds.forEach(function(k){k.on=k.id==="content"});gdResetVisitor();gdSimAim("torreao");renderPhone(false);gdStop("test");G.gd.cur=null;gdStart(gdItemNow("tourof"),"test",{pull:true,ms:60000});""');
   await until('!!ph.querySelector(".gdbub:not(.gd-out) [data-gdbub]")', 3000); await W(300);
   const wi = JSON.parse(await R('JSON.stringify({t:(ph.querySelector(".gdbub:not(.gd-out) [data-gdbub]")||{}).textContent||"",cta:[].map.call(ph.querySelectorAll(".gdbub:not(.gd-out) [data-gdcta]"),function(b){return b.textContent})})'));
-  await R('gdStop("test");G.gd.cur=null;D.guidance.on=false;ui.view="card";ui.stop="full";renderPhone(false);""');
+  await R('gdStop("test");G.gd.cur=null;D.guidance.on=false;ui.view="main";ui.stop="full";renderPhone(false);""');
   const wn = await R('svTour().length');
   ok('[one offer] within the visit, a Stop at step 5 (the panel\'s Stop, real taps): the Stop toast, the hero, the ✦ menu (a real tap) and A tour of {point}? all say "Continue the tour (step 5 of N)" and "Start again"',
     !!w1.id && wl === 'Continue the tour (step' + nb + '5 of' + nb + wn + ')' && wt.c === wl && wt.a === 'Start again' && wh.c === '▶ ' + wl && wh.a === 'Start again' && wm.indexOf('tour:' + wl) >= 0 && wm.indexOf('again:Start again') >= 0 &&

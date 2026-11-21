@@ -23,7 +23,7 @@ const url = labUrl('#probe');
   await R('window.__g0=JSON.stringify(D.guidance)');
   const base = 'if(G.gd.pages)gdPagesEnd("test",false);D.guidance=JSON.parse(window.__g0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="expert";P.profile.length="";D.app.onboarding.askAudience="card";P.profile.asked=true;D.guide.life="lively";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;G.gd.camPerm="allowed";gdChip(null);';
   /* the guidance's other kinds rest (only The start speaks), a first visit on the wall, the clock by hand */
-  const fresh = async (extra) => { await R(base + 'gdGroupById("inview").on=false;D.guidance.items.gbhint.on=false;gdGroupById("card").on=false;gdKindById("fun").on=false;if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;' + (extra || '')); await W(100); };
+  const fresh = async (extra) => { await R(base + 'gdGroupById("inview").on=false;D.guidance.items.gbhint.on=false;gdGroupById("card").on=false;gdKindById("fun").on=false;if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;' + (extra || '')); await W(100); };
   // round 14: an item's groups are folded: an item opened here shows its groups open too (each by its id, as the author opens them)
   const editor = async (tab, ops) => { await R(`ui.tab="${tab}";ui.level=1;ui.op=${JSON.stringify(ops)};Object.keys(ui.op).forEach(function(k){var m=/^gd:i:(.+)$/.exec(k),it=m&&ui.op[k]&&D.guidance.items[m[1]];if(it)gdFormOf(it).groups.forEach(function(g){if(g)ui.op["gd:f:"+m[1]+":"+g.k]=true})});renderEditor()`); await W(120); };
   const page = () => R('var L=ph.querySelector(".gdpages:not(.gd-out)");L?L.dataset.page+(L.dataset.cam?":"+L.dataset.cam:""):""');
@@ -75,14 +75,14 @@ const url = labUrl('#probe');
   await R('gdAdvance(1000)');
   const r5 = await R(`[G.gd.camPerm,${opening},G.gd.cur&&G.gd.cur.text,!!P.gdVisitor.pages,P.gdVisitor.visit.pages,ui.view,ui.stop]`);
   ok('Allow: the pages end on the wall; the Opening message says the short line “Point at the tiles and tap a glowing marker.”; the visitor\'s memory says the pages were seen',
-    gone && r5[0] === 'allowed' && r5[1] && r5[2] === 'Point at the tiles and tap a glowing marker.' && r5[3] && r5[4] === true && r5[5] === 'card' && r5[6] === 'closed', r5);
+    gone && r5[0] === 'allowed' && r5[1] && r5[2] === 'Point at the tiles and tap a glowing marker.' && r5[3] && r5[4] === true && r5[5] === 'main' && r5[6] === 'closed', r5);
   const log = await R('G.gd.log.filter(function(l){return l.what==="event"&&/first pages/.test(l.why)}).map(function(l){return l.why})');
   ok('The run in order (the Log): Hello → Who\'s exploring → The camera → the wall', /Hello → Who's exploring → The camera → the wall/.test(log[0] || '') && log.some(l => /Hello done/.test(l)) && log.some(l => /The camera done/.test(l)), log);
   // up to 75 s of the visit: Fun's pace (Talkativeness, merge P3.5b7c) holds the next tip after the opening's start
   await R('gdAdvance(9000);gdStop("test");G.gd.movedAt=null;for(var i=0;i<300&&!(G.gd.cur&&G.gd.cur.item.id==="tapmarker");i++)gdAdvance(250)');
   const tm = await R('[G.gd.cur&&G.gd.cur.item.id,Math.round(((G.gd.cur&&G.gd.cur.at)-gdVisitOf(P.gdVisitor,"opening").last)/1000)]');
   ok('Then Tap a marker, as round 1 does (at least 20 s after the Opening message, beside the nearest marker)', tm[0] === 'tapmarker' && tm[1] >= 20, tm);
-  await R('ui.view="card";ui.stop="half";renderPhone(false)');
+  await R('ui.view="main";ui.stop="half";renderPhone(false)');
   ok('Asked at the app\'s start: the first card does not ask again', await R('!ph.querySelector(".onb")'));
 
   lap('before 3');
@@ -91,7 +91,7 @@ const url = labUrl('#probe');
   await tap('[data-gdpg="skip"]'); const s1 = await at('camera:prompt');
   const sk = await R('[P.profile.asked,P.profile.audience,!ph.querySelector(".gdpages .onb"),!ph.querySelector(\'.gdpages [data-gdpg="skip"]\')]');
   await tap('[data-gdpg="sys:allow"]'); await until('!ph.querySelector(".gdpages:not(.gd-out)")', 1500); await R('gdAdvance(1000)');
-  const sk2 = await R(`[${opening},!!(P.gdVisitor.pages&&P.gdVisitor.pages.skipped)]`); await R('ui.view="card";ui.stop="half";renderPhone(false)'); const sk3 = await R('!ph.querySelector(".onb")');
+  const sk2 = await R(`[${opening},!!(P.gdVisitor.pages&&P.gdVisitor.pages.skipped)]`); await R('ui.view="main";ui.stop="half";renderPhone(false)'); const sk3 = await R('!ph.querySelector(".onb")');
   ok('Skip on Hello (a real click) skips all the rest: no Who\'s exploring (Expert, answered), straight to the phone\'s camera request (never the wall without it); Allow: the wall and the Opening message; the first card asks nothing', s1 && sk[0] && sk[1] === 'expert' && sk[2] && sk[3] && sk2[0] && sk2[1] && sk3, [s1, sk, sk2, sk3]);
   await fresh('D.app.onboarding.askAudience="start";'); await launch('first'); await tap('[data-gdpg="next"]'); await at('aud');
   await p.locator('#ph .gdpages .onb [data-onb="skip"]').click(); const s2 = await at('camera'); const s2b = await R('[P.profile.audience,P.profile.asked]');
@@ -156,7 +156,7 @@ const url = labUrl('#probe');
     where[w] = await R('[D.app.onboarding.askAudience,document.body.dataset.rowdemo,!!ph.querySelector(".gdpages .onb-start"),!!ph.querySelector(".onb:not(.onb-start)"),(ph.querySelector(".gdchip")||{}).textContent||""]');
     await R('if(G.gd.pages)gdPagesEnd("test",false)');
     await R(`gdStop("test");LAB.rowDemo=false;G.gd.camPerm="allowed";gdLaunch("first");`); if (await page()) { await R('while(G.gd.pages){var n=gdPageNow();if(n.it&&n.it.page==="aud"){window.__askedStart=1;P.profile.audience="expert";P.profile.asked=true;emit("audience.asked","expert",false)}else gdPagesNext()}'); }
-    await R('ui.view="card";ui.stop="half";renderPhone(false)'); where[w].push(await R('!!window.__askedStart'), await R('!!ph.querySelector(".onb:not(.onb-start)")'), await R('P.profile.audience'), await R('gdCtxBase().pace===gdPace({audience:"expert",length:lengthNow()})'));
+    await R('ui.view="main";ui.stop="half";renderPhone(false)'); where[w].push(await R('!!window.__askedStart'), await R('!!ph.querySelector(".onb:not(.onb-start)")'), await R('P.profile.audience'), await R('gdCtxBase().pace===gdPace({audience:"expert",length:lengthNow()})'));
     await R('window.__askedStart=0;ui.stop="closed";LAB.rowDemo=true;renderPhone(false)');
   }
   ok('Where to ask = At the app\'s start (a real click): its demo shows Who\'s exploring in the first pages; a first run asks it there (Expert: Expert\'s own pace in force) and the first card does not', where.start[0] === 'start' && /\|found\|/.test(where.start[1]) && where.start[2] && where.start[5] && !where.start[6] && where.start[7] === 'expert' && where.start[8] === true, where.start);

@@ -1,7 +1,7 @@
 /* The demo card: one block of every kind (LAB.demoCard), its screen and the demo tile. */
 /* ----- the demo card: a card of its own with every block once, seeded once from the Ribeira Palace, then independent of every marker ----- */
 function demoCardScreen(){var keep=D.poi.card,kt=LAB.test;D.poi.card=LAB.demoCard;LAB.test={on:true,poi:"painting"};inDemoCard=true;var h;try{h=cardScreen()}finally{D.poi.card=keep;LAB.test=kt;inDemoCard=false}
-  h=h.replace(/<i title="([^"]*)">&#10005;<\/i>/,'<i title="$1" data-go="card" role="button" style="cursor:pointer">&#10005;</i>');
+  h=h.replace(/<i title="([^"]*)">&#10005;<\/i>/,'<i title="$1" data-go="main" role="button" style="cursor:pointer">&#10005;</i>');
   return h.replace(/<small>[^<]*<\/small><h2>The Ribeira Palace<\/h2>/,"<small>"+TXH("democard_tag")+"</small><h2>"+TXH("democard_title")+"</h2>")}
 /* ----- the phone's own words for the test tile, the preview bar and the demo card ----- */
 var inDemoCard=false;
@@ -13,7 +13,7 @@ var DEMOCARD0=JSON.stringify(LAB.demoCard);
 /* captures: #dcshot=<kind> opens the demo card at that block, still */
 if(location.hash.indexOf("#dcshot=")===0)setTimeout(function(){var dk=decodeURIComponent(location.hash.slice(8)),pv=dk.split("|");P.profile.motion="reduced";LAB.previewBar=false;if(pv[1])setProfile("lang",pv[1]);goScreen("democard",{stop:"full"});renderAll(false);setTimeout(function(){var b=LAB.demoCard.filter(function(x){return x.kind===pv[0]})[0],el=b&&scr.querySelector('[data-ref="b:'+b.id+'"]');if(el)scr.scrollTop=Math.max(0,el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-70)},200)},50);
 /* ----- the demo: a tile first on every marker's card opens Demo Components; its top button opens the demo card ----- */
-delete FOCUS.s0tile;FOCUS.s0card=["card",".testtile","full"];
+delete FOCUS.s0tile;FOCUS.s0card=["main",".testtile","full"];
 /* the demo tile ("Test · not in the app", DESIGN_REVIEW I7) is developer-only: Off by default (Detail Card › 4.0 Test › Tile on every
    card), and even On it shows only in the Editor's view of the card (the Detail Card tab open), never in the visitor's (any other tab,
    the review captures). Unity: DevFeatureBuildGuard's rule, Editor-only */

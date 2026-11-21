@@ -32,7 +32,7 @@ const url = labUrl('#probe');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=true;LAB.noCamera=false;LAB.rowDemo=true;LAB.phone.reduce=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";D.app.theme.motion=scopeFull("D.app.theme.motion","follow");D.app.motion.reduced="fade";applyTokens();' +
-    'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:depth":true};emit("profileChanged","test");renderAll(false);""';
+    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:depth":true};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(500);
   const steps = () => R('undoPast.length');
   const undo = async () => { if (await R('!document.getElementById("undo").disabled')) await tap('#undo'); else await R('undo();""'); await W(300) };
@@ -41,8 +41,8 @@ const url = labUrl('#probe');
   // the animations running on the phone now: name, iterations, duration, the properties they move
   const anims = () => R('JSON.stringify(document.getAnimations().filter(function(a){var t=a.effect&&a.effect.target;return t&&ph.contains(t)&&a.playState==="running"}).map(function(a){var t=a.effect.getTiming(),k=a.effect.getKeyframes?a.effect.getKeyframes():[],pr={};k.forEach(function(f){Object.keys(f).forEach(function(x){if(!/^(offset|easing|composite|computedOffset)$/.test(x))pr[x]=1})});if(a.transitionProperty)pr[a.transitionProperty]=1;return{n:a.animationName||a.transitionProperty||"js",inf:t.iterations===Infinity,ms:Math.round(+t.duration||0),p:Object.keys(pr)}}))').then(JSON.parse);
   const quiet = list => list.filter(a => a.inf || a.ms > 200 || a.p.some(x => x !== 'opacity'));
-  const openStory = async () => { await R('goScreen("card",{stop:"half"});renderPhone(false);var g=scr.querySelector(\'[data-go="story"]\');if(g)g.scrollIntoView({block:"center"});""'); await W(250); await p.click('#ph [data-go="story"]'); return anims() };
-  const back = async () => { await W(700); await R('goScreen("card",{stop:"half"});renderAll(false);""'); await W(300) };
+  const openStory = async () => { await R('goScreen("main",{stop:"half"});renderPhone(false);var g=scr.querySelector(\'[data-go="story"]\');if(g)g.scrollIntoView({block:"center"});""'); await W(250); await p.click('#ph [data-go="story"]'); return anims() };
+  const back = async () => { await W(700); await R('goScreen("main",{stop:"half"});renderAll(false);""'); await W(300) };
 
   // ---------- [levels] ----------
   const f0 = await anims();
@@ -58,10 +58,10 @@ const url = labUrl('#probe');
   const rIdle = await anims(), rOpen = await openStory(), rLog = await R('JSON.stringify(PO.log[PO.log.length-1])');
   ok('[levels] ...Reduced: on the card nothing runs, and the page opening holds only finite opacity animations of at most 0.2 s (a dissolve, no zoom)', !quiet(rIdle).length && rOpen.length > 0 && !quiet(rOpen).length && /"fade":true/.test(rLog), { idle: quiet(rIdle), open: rOpen, log: rLog });
   await back();
-  await R('goScreen("card",{stop:"peek"});renderPhone(false);""'); await W(400); await R('sheetTo("full");renderPhone(true);""'); await W(60);
+  await R('goScreen("main",{stop:"peek"});renderPhone(false);""'); await W(400); await R('sheetTo("full");renderPhone(true);""'); await W(60);
   const sheetTop = await R('scr.offsetTop'), sheetT = await R('getComputedStyle(scr).transitionDuration.split(",").every(function(d){return parseFloat(d)===0})?"none":getComputedStyle(scr).transition');
   ok('[levels] ...Reduced: the sheet\'s stop jumps (Peek to Full: at the top at once, no transition of its top)', sheetTop === 0 && sheetT === 'none', [sheetTop, sheetT]);
-  await R('goScreen("card",{stop:"half"});renderAll(false);startTour();""'); await W(1800);
+  await R('goScreen("main",{stop:"half"});renderAll(false);startTour();""'); await W(1800);
   const rTour = await anims(), dock = await R('!!ph.querySelector(".gdock")');
   ok('[levels] ...Reduced: a tour step with the dock and the mascot holds only finite opacity animations of at most 0.2 s (no loop, no travel)', dock && !quiet(rTour).length, quiet(rTour));
   await R('if(G.on)stopTour();""'); await W(300);

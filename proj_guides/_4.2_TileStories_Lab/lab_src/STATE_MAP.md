@@ -158,6 +158,9 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `camX` | the camera's pan now | `ui.camX` | -- (runtime) | agent/agent, agent/scenes, guidance/scenes, guide/tour-end, world/camera-ask, world/markers, world/wall |
 | `camY` | the camera's tilt now | `ui.camY` | -- (runtime) | agent/agent, agent/scenes, guidance/scenes, guide/tour-end, world/markers, world/wall |
 | `camZoom` | the camera's zoom now | `ui.camZoom` | -- (runtime) | agent/scenes, guidance/editor, guidance/scenes, guide/tour-end, world/markers, world/wall |
+| -- | the camera's pose over the pan and zoom: yaw, pitch, roll in degrees (merge P4.2) | `ui.camYaw`, `ui.camPitch`, `ui.camRoll` | -- (runtime: the AR camera's pose) | world/camera, screen/main, world/pointing |
+| -- | Main AR now: the category filter's pick, the filter and the map opened, the search's words (merge P4.2) | `ui.catFilter`, `ui.catOpen`, `ui.mapOpen`, `ui.mainQ` | -- (runtime) | screen/main, world/world, world/pointing |
+| -- | Explore's search words; the place a Coming soon card stands for (merge P4.2) | `ui.xpQ`, `ui.soonPlace` | -- (runtime) | screen/explore, card/states |
 | `atNote` | the Editor's note on a tour step | `ui.atNote` | -- (runtime) | guide/autotour |
 | `atAINote` | the Editor's note on the AI tours | `ui.atAINote` | -- (runtime) | guide/autotour |
 | `atDecide` | the point whose written tour waits for a decision | `ui.atDecide` | -- (runtime) | guide/autotour |
@@ -195,6 +198,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | -- | the screens to go back to (back(): the top overlay, the sheet, then the screen before) | `ui.history` | -- (runtime: the screen stack) | screen/router |
 | -- | the overlays open, bottom first: settings, contents, menu (the guide's ✦ menu), ask (Ask about the view), try (Things to try) | `ui.overlays` | -- (runtime: the panels over the screen) | screen/router (setOverlay, closeOverlays, back) |
 | -- | the preview bar's Camera / No camera: a phone without the camera (Explore is home) | `LAB.noCamera` | Lab-only (in the app: the AR session's availability and the camera permission, cameraOn()) | screen/explore |
+| -- | the preview bar's Phone · Scene switch (Scene: the wall without the app's chrome, every shape outlined) | `LAB.screen` | Lab-only (Unity's Scene view) | screen/main, world/world |
 | `screen` | gone: the device (W's four) | `ui.device` | -- (runtime: Screen.width / height, Screen.orientation; the Device Simulator in the Editor) | screen/device |
 | `focusOn` | Focus on what I edit | `LAB.focusOn` | Lab-only | core/state, editor/shell |
 | `focusRef` | the part Focus rings | `LAB.focusRef` | Lab-only | core/state, editor/components, phone/shell |
@@ -297,6 +301,7 @@ The Editor's tree (`editor/tree.js`) places these rows on their index node now; 
 | Media: the media folder, the own stock media (`s1m`, read only) | Places › 3.1 The wall | (text) | P5.3 (the wall's Media) |
 | The wall's topics (`s8topics`) | Detail Card › 4.7 See it as | `D.wall.lenses` | -- (the path is the index's) |
 | Who's exploring (`s8onb`), Audience in Settings (`s8set`), the Settings panel's words (`s5settings`) | App › 1.3 Screens (Onboarding; Settings and You) | `D.app.onboarding`, `D.words.tx` | P4 (the App screens) |
+| -- | Main AR's parts, Pointing and the Explore menu (App › Screens; merge P4.2) | `D.app.main`, `D.app.pointing`, `D.app.explore` | the Main and Explore screens' settings (UI/Screen/Main, new) | screen/main, world/pointing, screen/explore, editor/app-main |
 | Solemn point | Places › 3.3.1 Identity | `D.poi.solemn` | -- |
 | This point's picks, The block (the tour's end per place) | Places › 3.3.8 Guide script | `D.guide.tePicks.<poi>`, `D.guide.teBlock.<poi>` | P4 (the place's records, guess) |
 | Start the guide (its Shown), the Guide block | Detail Card › 4.3 Blocks › The guide on a card | `D.guide.heroButton`, `D.guide.block` | -- |

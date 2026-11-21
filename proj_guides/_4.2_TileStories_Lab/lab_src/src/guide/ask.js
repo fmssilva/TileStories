@@ -1,12 +1,12 @@
 /* Ask the guide: the corpus, the search and the answer (ask). */
 /* ----- the content the guide (and Ask) can point to ----- */
 function corpus(){var out=[];
-  out.push({ref:"b:b_facts",view:"card",title:"Quick facts",text:L(UI.home)+" "+L(UI.homev)+". "+L(UI.lost)+" "+L(UI.lostv)+"."});
-  out.push({ref:"b:b_fun",view:"card",title:"Fun fact",text:L(T("The palace had its own opera house, opened in March 1755. It stood for only seven months.","O palácio tinha a sua própria ópera, inaugurada em março de 1755. Durou apenas sete meses."))});
-  out.push({ref:"b:b_story",view:"card",title:"Story preview",text:L(DEMO.title)+". "+L(DEMO.lede)});
-  out.push({ref:"b:b_ba",view:"card",title:"Before and after",text:L(T("A slider compares the palace before 1755 with the square today.","Um slider compara o palácio antes de 1755 com a praça hoje."))});
-  out.push({ref:"b:b_gal",view:"card",title:"Gallery",text:L(T("Pictures of the square through three centuries.","Imagens da praça ao longo de três séculos."))});
-  out.push({ref:"b:b_info",view:"card",title:"Practical info",text:L(T("Where: Praça do Comércio. Today an open square. Metro: Terreiro do Paço.","Onde: Praça do Comércio. Hoje uma praça aberta. Metro: Terreiro do Paço."))});
+  out.push({ref:"b:b_facts",view:"main",title:"Quick facts",text:L(UI.home)+" "+L(UI.homev)+". "+L(UI.lost)+" "+L(UI.lostv)+"."});
+  out.push({ref:"b:b_fun",view:"main",title:"Fun fact",text:L(T("The palace had its own opera house, opened in March 1755. It stood for only seven months.","O palácio tinha a sua própria ópera, inaugurada em março de 1755. Durou apenas sete meses."))});
+  out.push({ref:"b:b_story",view:"main",title:"Story preview",text:L(DEMO.title)+". "+L(DEMO.lede)});
+  out.push({ref:"b:b_ba",view:"main",title:"Before and after",text:L(T("A slider compares the palace before 1755 with the square today.","Um slider compara o palácio antes de 1755 com a praça hoje."))});
+  out.push({ref:"b:b_gal",view:"main",title:"Gallery",text:L(T("Pictures of the square through three centuries.","Imagens da praça ao longo de três séculos."))});
+  out.push({ref:"b:b_info",view:"main",title:"Practical info",text:L(T("Where: Praça do Comércio. Today an open square. Metro: Terreiro do Paço.","Onde: Praça do Comércio. Hoje uma praça aberta. Metro: Terreiro do Paço."))});
   D.poi.story.forEach(function(r){var t="";if(r.pattern)(r.slots||[]).forEach(function(s){t+=" "+L(s.text||"")+" "+L(s.title||"")+" "+L(s.cap||"")});else if(r.c)t=L(r.c.text||"")+" "+L(r.c.cap||"");
     t=t.trim();if(t)out.push({ref:"r:"+r.id,view:"story",title:"Story · "+(r.pattern?(patternById(r.pattern)||{}).name:KIND[r.kind].n),text:t})});
   return pipe("corpus.list",out)}

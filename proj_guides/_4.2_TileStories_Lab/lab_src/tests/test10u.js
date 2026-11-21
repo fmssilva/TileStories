@@ -34,7 +34,7 @@ const url = labUrl('#probe');
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");G.te.open=false;closeOverlays();' +
     'D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";D.app.theme.glass=scopeFull("D.app.theme.glass",function(c){return themeStyleOwn(c.style,"glass")});D.app.theme.accent=scopeFull("D.app.theme.accent","heritage");applyTokens();' +
     'D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.mascot=true;D.app.components.panel.light="aurora";D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;' +
-    'pointOpen("painting");goScreen("card",{stop:"full",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderAll(false);""';
+    'pointOpen("painting");goScreen("main",{stop:"full",reset:true});ui.tab="app";ui.level=1;ui.op={"ap:depth":true};renderAll(false);""';
   await R(base); await W(500);
   // the theme's resolved colours for the profile the phone shows, as the browser computes them (rgb / rgba strings)
   const tokenColours = () => R(`(function(){var v=themeResolve(themeMode(),Object.assign({},themePicks(),{text:profileNow().text})),s={};Object.keys(v).forEach(function(n){var c=themeRgba(String(v[n]));if(c)s[themeCss(v[n],"colours").replace(/\\s+/g,"")]=n});return JSON.stringify(s)})()`).then(JSON.parse);
@@ -58,7 +58,7 @@ const url = labUrl('#probe');
     ['dock: Player sheet Open', 'D.guide.look="player";startTour({id:"g2"});ui.dockH="peek";renderGuide();""', '.gdock'],
     ['dock: Teleprompter Open', 'D.guide.look="prompter";startTour({id:"g2"});ui.dockH="peek";renderGuide();""', '.gdock'],
     ['the teleprompter strip', 'D.guide.look="ink";D.guide.tourWords="tele";startTour({id:"g2"});ui.dockH="mini";renderGuide();""', '.gtele'],
-    ['the ✦ and its menu', async () => { await R('goScreen("card",{stop:"closed"});renderAll(false);""'); await until('!!ph.querySelector(".gbtn-wrap .gbtn")', 3000); await R('gbMenu(true);""'); await until('!!ph.querySelector(".gbmenu")', 2000) }, '.gbmenu'],
+    ['the ✦ and its menu', async () => { await R('goScreen("main",{stop:"closed"});renderAll(false);""'); await until('!!ph.querySelector(".gbtn-wrap .gbtn")', 3000); await R('gbMenu(true);""'); await until('!!ph.querySelector(".gbmenu")', 2000) }, '.gbmenu'],
     ['the tour\'s end', async () => { await R('D.guide.look="ink";startTour();stopSpeech();G.paused=false;G.i=D.tour.guideSteps.length-1;runStep();""'); await until('!!ph.querySelector(".tepanel")', 25000) }, '.tepanel']];
   const reset = 'if(G.on)stopTour();gdBeatClose();G.te.open=false;closeOverlays();renderAll(false);""';
   const PROFILES = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];

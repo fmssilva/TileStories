@@ -45,7 +45,7 @@ const fs = require('fs'), path = require('path');
   if (MUT.includes('warn')) { await R('kCtrlHasOtherPath=function(){return false};""'); console.log('MUTATION: the row-level ⚠ taken from a table\'s first path') }
   const reset = 'if(G.on)stopTour();gdStop("test");closeOverlays();LAB.previewBar=false;LAB.phone.lang=null;D.guidance.on=false;P.guide.mute=true;P.introSeen=true;LAB.rowDemo=false;' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";P.profile.lang="en";ui.scopeHold=null;ui.scopeSettings="move";ui.scopeFill="everyone";' +
-    'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.level=1;emit("profileChanged","test");""';
+    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.level=1;emit("profileChanged","test");""';
   const open = async pth => { await R('ui.level=1;ui.op={};var r=edFindRow("' + pth + '");ui.tab=r.tab;r.fos.forEach(function(id){ui.op[id]=true});renderAll(true);""'); await W(300) };
   // the mark on the row of a control (sel): [text, title, tag, inside a button, its classes]; null when the row has none
   const markOf = sel => R(`(function(){var c=ed.querySelector('${sel}'),r=c&&c.closest(".row,tr"),m=r&&r.querySelector("[data-varies]");return JSON.stringify(m?[m.textContent,m.title,m.tagName,!!m.closest("button")||m.hasAttribute("role"),m.className]:null)})()`).then(JSON.parse);

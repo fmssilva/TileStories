@@ -36,7 +36,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const reset = 'if(G.on)stopTour();if(typeof hideStopUi==="function")hideStopUi();gdBeatClose();closeOverlays();ph.querySelectorAll(".gdtoast,.tepanel,.tepill").forEach(function(x){x.remove()});G.te.open=false;' +
     'LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";P.profile.motion="phone";' +
     'D.guide.voice.set="device";D.guide.panel="dock";D.guide.mascot=true;D.guide.chips=true;D.guide.pSpeed=true;D.guide.pWords="prompter";D.guide.captions=true;D.wall.camCfg.chips=true;' +
-    'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});renderAll(false);""';
+    'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"full",reset:true});renderAll(false);""';
   // a style or a mode to edit in: the Editor edits only on the visitor's defaults (P3.5b2a: off them it is view only), so the pick is
   // made the default first (App › 1.1 › The visitor's defaults), then the scope bar's real click; text and motion are the bar's alone
   const pf = async (k, v) => { if (k === 'style' || k === 'mode') await R(`D.app.theme.${k}="${v}";P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";emit("profileChanged","test");renderAll(true);""`); await bar(p, k, v) };
@@ -57,7 +57,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     tips: 'gdToast("Tips are off",true,"Turn them on in Settings");""',
     end: 'stopTour();G.te.poi=svPoi();G.te.open="open";teDraw();""',
     game: 'D.guide.look="ink";startTour({id:"g3"});ui.dockH="peek";renderGuide();stopSpeech();""',
-    view: 'setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderAll(false);gbGo("view");""'
+    view: 'setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderAll(false);gbGo("view");""'
   };
   const show = async k => { await R(reset); await R(typeof SC[k] === 'function' ? SC[k]('ink') : SC[k]); await W(700);
     if (k === 'game') { await R('G.ga.choice=true;var d=ph.querySelector(".gdock .gd-ctl");d.insertAdjacentHTML("beforebegin",gaRowHtml());G.ga.choice=false;""'); }

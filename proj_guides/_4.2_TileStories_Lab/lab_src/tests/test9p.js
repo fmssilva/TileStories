@@ -26,7 +26,7 @@ const url = labUrl('#probe');
   // checked once in section 2)
   const base = 'D.guidance.items.quizpromise.expert="same";D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.look="ink";D.guide.life="lively";P.profile.audience="expert";P.profile.length="";D.poi.solemn=false;LAB.gdSR=false;D.guidance.on=true;gdKindById("app").on=false;gdKindById("content").on=false;gdGroupById("play").on=false;LAB.rowDemo=false;';
   await R('window.QK=JSON.stringify(D.tour.tourQ);window.GK=JSON.stringify(D.tour.tourGuess)');
-  const fresh = async (x) => { await R(base + 'D.tour.tourQ=JSON.parse(window.QK);D.tour.tourGuess=JSON.parse(window.GK);D.guidance.items.guessyear.on=true;D.guidance.items.water.answers="chips";if(G.on)stopTour();gdBeatClose();G.gd.owed=null;G.gd.plan=null;G.gd.askFirst=null;gdResetVisitor();ui.view="card";ui.stop="full";renderAll(false);' + (x || '')); };
+  const fresh = async (x) => { await R(base + 'D.tour.tourQ=JSON.parse(window.QK);D.tour.tourGuess=JSON.parse(window.GK);D.guidance.items.guessyear.on=true;D.guidance.items.water.answers="chips";if(G.on)stopTour();gdBeatClose();G.gd.owed=null;G.gd.plan=null;G.gd.askFirst=null;gdResetVisitor();ui.view="main";ui.stop="full";renderAll(false);' + (x || '')); };
   // the tour moved to a step's seam (the steps up to it heard), then on: the beat planned there plays
   const seam = id => R(`gd12Seam(${JSON.stringify(id)})`);
   await R('window.QK=JSON.stringify(D.tour.tourQ);window.GK=JSON.stringify(D.tour.tourGuess)');

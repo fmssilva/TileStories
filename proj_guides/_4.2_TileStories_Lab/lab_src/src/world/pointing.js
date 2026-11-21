@@ -1,0 +1,36 @@
+/* Pointing (merge P4.2, from the frozen World Lab's 24_tab_app.js pointers, howFar, edgePoint, clearPointers, stackPointers): on the
+   main screen, a pointer at the screen's edge for a place off the screen, in the direction to turn the phone; a tap turns the camera to
+   it. App › Screens › Main AR screen › Pointing (D.app.pointing): which places (off, the best N, all), how many, the pointer's look (a
+   chip with the name, a dot, an arrow; the arrow on the edge's side) and how far (off, or degrees to turn). The ranking: the higher level first, then the nearer
+   turn; the category filter leaves the others out. The pointers stay inside the screen, clear of the search and the action bar, and
+   never on one another (they slide along their edge). Unity: the pointer layer on the main screen (UI/Screen/Main). */
+D.app.pointing={others:"top",max:3,look:"chip",how_far:"off"};
+/* the places off the screen, ranked, each with its screen point (px; behind the phone: far off in its direction) */
+function pointersList(){var P=D.app.pointing,W=ph.offsetWidth,H=ph.offsetHeight;if(P.others==="off"||LAB.wall!=="lisbon")return[];
+  var lv=function(p){var i=D.wall.levels.indexOf(placeLevel(p));return i<0?9:i};
+  var out=D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())&&mainCatOk(p)}).map(function(p){var s=worldToScreen(p.pos.x,p.pos.y);return{p:p,s:s,d:Math.hypot(s.x-W/2,s.y-H/2)}})
+    .filter(function(o){return o.s.behind||o.s.x<0||o.s.x>W||o.s.y<0||o.s.y>H});
+  out.sort(function(a,b){return lv(a.p)-lv(b.p)||a.d-b.d});return P.others==="top"?out.slice(0,Math.max(1,+P.max||1)):out}
+/* how far to turn the phone: the angle from the screen's centre (W's degrees) */
+function pointerFar(o){var W=ph.offsetWidth,H=ph.offsetHeight;return fmtNum(Math.round(Math.atan(o.d/camFocal())*180/Math.PI))+"°"}
+/* where a ray from the screen's centre to an off-screen point leaves the screen (a margin inside it), and its angle */
+function pointerEdge(s){var W=ph.offsetWidth,H=ph.offsetHeight,m=parseFloat(themeVar("--ts-space-4"))||16,dx=s.x-W/2,dy=s.y-H/2,k=Math.min(Math.abs((W/2-m)/(dx||1e-6)),Math.abs((H/2-m)/(dy||1e-6)));
+  return{x:W/2+dx*k,y:H/2+dy*k,a:Math.atan2(dy,dx)*180/Math.PI}}
+function pointersHtml(){var P=D.app.pointing;return pointersList().map(function(o){var e=pointerEdge(o.s),cat=wallCat(o.p),name=L(o.p.name),side=e.x<ph.offsetWidth*0.3?" at-l":e.x>ph.offsetWidth*0.7?" at-r":"";
+  var arrow='<span class="mn-chev" style="transform:rotate('+e.a.toFixed(0)+'deg)">'+uiIcon("chev")+'</span>',dot='<i class="mn-cd" style="background:'+c32(cat.color,1)+'"></i>';
+  return'<button type="button" class="mn-ptr mn-ptr--'+P.look+side+'" data-mainptr="'+esc(o.p.id)+'" style="left:'+e.x.toFixed(0)+'px;top:'+e.y.toFixed(0)+'px" aria-label="'+esc(nameIn(TXT("main_ptr"),"{0}",name))+'">'+
+    (P.look==="dot"?dot:P.look==="arrow"?arrow:(side===" at-r"?"":arrow)+dot+'<span class="mn-pn">'+esc(name)+'</span>'+(P.how_far==="deg"?'<small>'+pointerFar(o)+'</small>':"")+(side===" at-r"?arrow:""))+'</button>'}).join("")}
+/* after layout: each pointer inside the band between the search and the bar, then slid along its edge off the one before it */
+function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr"));if(!ps.length)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,
+    top=root.querySelector(".mn-top"),bar=root.querySelector(".mn-bar"),gap=parseFloat(themeVar("--ts-space-2"))||8,
+    t0=(top?top.getBoundingClientRect().bottom-pr.top:0)/q+gap,b0=(bar?bar.getBoundingClientRect().top-pr.top:pr.height)/q-gap,placed=[];
+  ps.sort(function(a,b){return parseFloat(a.style.top)-parseFloat(b.style.top)}).forEach(function(el){var h=el.offsetHeight,w=el.offsetWidth,x=parseFloat(el.style.left),y=parseFloat(el.style.top),
+      W=ph.offsetWidth,m=gap,left=el.classList.contains("at-l")?x:el.classList.contains("at-r")?x-w:x-w/2;
+    left=Math.max(m,Math.min(W-m-w,left));y=Math.max(t0+h/2,Math.min(b0-h/2,y));
+    placed.forEach(function(r){if(left<r.r+gap&&left+w>r.l-gap&&y-h/2<r.b+gap&&y+h/2>r.t-gap)y=r.b+gap+h/2});
+    if(y+h/2>b0){el.hidden=true;return}
+    el.style.left=left.toFixed(0)+"px";el.style.top=(y-h/2).toFixed(0)+"px";el.classList.add("placed");placed.push({l:left,r:left+w,t:y-h/2,b:y+h/2})})}
+/* a tap on a pointer turns the camera to the place (frontal, the place at the centre); its On tap stays closed */
+ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mainptr]");if(!b)return;e.stopPropagation();var p=D.wall.pois.filter(function(x){return x.id===b.dataset.mainptr})[0];if(!p)return;
+  var g=camGeom(),pl=D.wall.plane,sx=g.W-g.dw,sy=g.H-g.dh;ui.camYaw=ui.camPitch=ui.camRoll=0;if(sx)ui.camX=Math.max(0,Math.min(1,(g.W/2-p.pos.x/pl.w*g.dw)/sx));if(sy)ui.camY=Math.max(0,Math.min(1,(g.H/2-p.pos.y/pl.h*g.dh)/sy));
+  feedback("tap");emit("phone.moved");camPaint();renderPhone(false)},true);

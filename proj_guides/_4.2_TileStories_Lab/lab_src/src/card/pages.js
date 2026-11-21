@@ -15,21 +15,21 @@ function kpageBody(k){var o=function(key){return kopt(k,key)};
   if(k==="Hotspot Image")return renderEl("hotspot",kstyle(k,"hotspot"),{},0,false)+'<ol class="hslist"><li>'+esc(L(T("The Torreão, the corner tower of the 1580s.","O Torreão, a torre de canto dos anos 1580.")))+'</li><li>'+esc(L(T("The royal chapel.","A capela real.")))+'</li></ol>';
   if(k==="Today Map")return KPREV["Today Map"]()+'<button type="button" class="arfocal">'+TXH("today_map_directions")+'</button>';
   return ""}
-function kpageScreen(){var k=ui.pageKind;ui._pk=k;var h=topbar(esc(L(secById(secOfKind(k)).name))+" &#8250; <b>"+esc(k)+"</b>")+pageChips(k)+'<div class="pg"><div class="blk">'+kpageBody(k)+'</div></div>'+pageFoot(["card",L(secById(secOfKind(k)).name)],["card",L(UI.visit)]);ui._pk=null;return h}
+function kpageScreen(){var k=ui.pageKind;ui._pk=k;var h=topbar(esc(L(secById(secOfKind(k)).name))+" &#8250; <b>"+esc(k)+"</b>")+pageChips(k)+'<div class="pg"><div class="blk">'+kpageBody(k)+'</div></div>'+pageFoot(["main",L(secById(secOfKind(k)).name)],["main",L(UI.visit)]);ui._pk=null;return h}
 on("storyScreen.html",function(h){var ch=kopt("Story","layout")==="chapters";
   h=h.replace('<div class="pg">',pageChips("Story")+(ch?'<div class="chapbar"><span class="on"></span><span></span><span></span><small>'+esc(fmt(TXT("story_chapter_of"),1,3))+'</small></div>':"")+'<div class="pg">');return h});
 on("galleryScreen.html",function(h){return h.replace('<div class="pg">',pageChips("Gallery")+'<div class="pg">')});
 function viewerScreen(){var imgs=D.poi.galleryImgs||["g1","g2","g3","before"],i=ui.viewerAt%imgs.length,c=D.card.ctl.viewer.counter;
   return '<div class="viewer"><div class="vtop"><button type="button" data-go="gallery" aria-label="'+TXH("page_back")+'">&#8249;</button>'+(c==="chips"?'<div class="vchips">'+imgs.map(function(x,j){return'<button type="button" data-vat="'+j+'" aria-pressed="'+(j===i)+'" aria-label="'+esc(fmt(TXT("viewer_position"),j+1,imgs.length))+'"><i></i></button>'}).join("")+'</div><span class="vcount">'+esc(fmt(TXT("viewer_position"),i+1,imgs.length))+'</span>':c==="count"?'<span class="vcount">'+esc(fmt(TXT("viewer_position"),i+1,imgs.length))+'</span>':"<span></span>")+'</div>'+
    compHtml("media",{cls:"vpic",pic:'<img alt="" src="'+IMG[imgs[i]]+'">',fill:true})+'<div class="vcapt">'+esc(L(DEMO.piccap))+' <small>Dirk Stoop</small><em>'+TXH("zoom_hint")+'</em></div></div>'}
-screenDef("kpage",{name:"A block's page",draw:kpageScreen,over:"card"});screenDef("viewer",{name:"The picture viewer",draw:viewerScreen,over:"card"});
+screenDef("kpage",{name:"A block's page",draw:kpageScreen,over:"main"});screenDef("viewer",{name:"The picture viewer",draw:viewerScreen,over:"main"});
 /* a page is drawn in the card screen's frame: the card's layers as for the card, then the page in the sheet and the card's own layers hidden */
 on("renderPhone.before",function(keep,cx){var s=SCREEN[ui.view];if(s&&s.over){cx.page=ui.view;cx.unview=viewAs(s.over)}});
 on("renderPhone.after",function(keep,cx){if(cx.page){cx.unview();scr.innerHTML=screenHtml();scr.style.top="0px";
     var nb=document.getElementById("navbar");if(nb)nb.style.display="none";[".ts-locate",".card-sticky",".vset",".card-contents",".ts-sheet__head--peek","#topband"].forEach(function(k){var o=ph.querySelector(k);if(o)o.style.display="none"});
     var w=document.getElementById("wall");if(w)w.style.display="none";var gb=document.getElementById("grab");if(gb)gb.style.display="none"}});
 document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t))return;var g=t.closest('[data-go="kpage"]');if(g&&!t.closest(".kq button")){e.stopPropagation();ui.pageKind=g.dataset.kind;goScreen("kpage");renderPhone(false);return}
-  var gp=t.closest('[data-go="story"][data-kind],[data-go="gallery"][data-kind]');if(gp&&ui.view!=="card"){e.stopPropagation();goScreen(gp.dataset.go);renderPhone(false);return}
+  var gp=t.closest('[data-go="story"][data-kind],[data-go="gallery"][data-kind]');if(gp&&ui.view!=="main"){e.stopPropagation();goScreen(gp.dataset.go);renderPhone(false);return}
   var vi=t.closest(".blk .el-pic img, .blk .fr img");if(vi&&ui.view==="gallery"){e.stopPropagation();var all=Array.prototype.slice.call(scr.querySelectorAll(".blk img"));ui.viewerAt=Math.max(0,all.indexOf(vi));goScreen("viewer");renderPhone(false);return}
   var va=t.closest("[data-vat]");if(va){e.stopPropagation();ui.viewerAt=+va.dataset.vat;renderPhone(false);return}
   var vp=t.closest(".viewer img");if(vp){e.stopPropagation();vp.classList.toggle("z2");return}},true);

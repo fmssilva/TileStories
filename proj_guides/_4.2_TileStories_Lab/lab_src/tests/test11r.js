@@ -153,9 +153,9 @@ const fs = require('fs'), path = require('path');
     ui.sel.gstep="g4";renderEditor();pick("quiz:g4:q",'[data-path="D.tour.tourQ.g4.q.en"]');pick("guess:g4",'[data-path="D.tour.tourGuess.g4.q.en"]');
     ui.tab="card";renderEditor();pick("lens:0",'[data-lensn="0|en"]');ui.tab="guide";renderEditor();pick("find:thing",'[data-path="D.tour.tourFind.thing.en"]');LAB.ownAll=false;ui.level=1;ui.op={};ui.sel.page="story";renderEditor();return JSON.stringify(out)})()`).then(JSON.parse);
   ok('[list] each row\'s box carries its ⚠ with the bar on Fun · EN (the same list, the same rule)', REFS.every(r => warn[r] === 'warn'), warn);
-  await R('goScreen("card",{stop:"half"});renderPhone(false);""'); await W(300);
+  await R('goScreen("main",{stop:"half"});renderPhone(false);""'); await W(300);
   const heroFun = await R('(function(){var h=ph.querySelector(".hero h2");return h?h.textContent.trim():"(no title)"})()');
-  await bar(p, 'audience', 'expert'); await R('goScreen("card",{stop:"half"});renderPhone(false);""'); await W(300);
+  await bar(p, 'audience', 'expert'); await R('goScreen("main",{stop:"half"});renderPhone(false);""'); await W(300);
   const heroExp = await R('(function(){var h=ph.querySelector(".hero h2");return h?h.textContent.trim():"(no title)"})()');
   ok('[list] the phone on Fun · EN shows no hero title (an empty word shows nothing), on Expert · EN still the Ribeira Palace', heroFun === '' && /Ribeira/.test(heroExp), { heroFun, heroExp });
 

@@ -17,18 +17,18 @@ const fs = require('fs'), path = require('path');
 const SRC = path.join(__dirname, '..', 'src'), M = !!process.env.MUTATE;
 // a scene: what the phone shows for a part (run in the page)
 const SC = {
-  half: 'goScreen("card",{stop:"half"});renderAll(false);scr.scrollTop=0',
-  peek: 'goScreen("card",{stop:"peek"});renderAll(false)',
-  full: 'goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=900',
-  sticky: 'D.card.ctl.sticky="shown";goScreen("card",{stop:"half"});renderAll(false)',
+  half: 'goScreen("main",{stop:"half"});renderAll(false);scr.scrollTop=0',
+  peek: 'goScreen("main",{stop:"peek"});renderAll(false)',
+  full: 'goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=900',
+  sticky: 'D.card.ctl.sticky="shown";goScreen("main",{stop:"half"});renderAll(false)',
   pageEnd: 'goScreen("story",{stop:"full"});renderAll(false);scr.scrollTop=scr.scrollHeight',
-  contents: 'goScreen("card",{stop:"full"});setOverlay("contents",true);renderPhone(false)',
-  settings: 'goScreen("card",{stop:"full"});setOverlay("settings",true);renderPhone(false)',
+  contents: 'goScreen("main",{stop:"full"});setOverlay("contents",true);renderPhone(false)',
+  settings: 'goScreen("main",{stop:"full"});setOverlay("settings",true);renderPhone(false)',
   term: 'goScreen("story",{stop:"full"});renderAll(false);var g=scr.querySelector(".gterm");if(g)g.scrollIntoView({block:"center"})', termPage: 'ui.termOpen="t1";goScreen("term",{stop:"full"});renderAll(false)',
   viewer: 'ui.viewerAt=1;goScreen("viewer",{stop:"full"});renderAll(false)', demo: 'goScreen("democard",{stop:"full"});renderAll(false)',
   video: 'ui.pageKind="Video";goScreen("kpage",{stop:"full"});renderAll(false)', explore: 'goScreen("explore");renderAll(false)', who: 'onbShow()',
-  banner: 'D.card.states.offline="banner";goScreen("card",{stop:"half"});renderAll(false);stateShow("offline",60000)',
-  skeleton: 'D.card.states.loading="skeleton";goScreen("card",{stop:"half"});renderAll(false);stateShow("loading",60000)',
+  banner: 'D.card.states.offline="banner";goScreen("main",{stop:"half"});renderAll(false);stateShow("offline",60000)',
+  skeleton: 'D.card.states.loading="skeleton";goScreen("main",{stop:"half"});renderAll(false);stateShow("loading",60000)',
   cue: 'cuePlace("navbar")'
 };
 // the parts: §4's row (its name, word for word), its scene, its checks [selector, property, token or expression, {playful: a frame's value}],
@@ -93,7 +93,7 @@ const LOOKS = half === 'looks';
   await R('if(G.on)stopTour();closeOverlays();stateHide();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
     'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
     'Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
-    'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"half",reset:true});ui.tab="card";ui.level=0;renderAll(false);""');
+    'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"half",reset:true});ui.tab="card";ui.level=0;renderAll(false);""');
   await W(400);
   if (M) { await R('var st=document.createElement("style");st.textContent=".vset{background:#F8F6F2!important}";document.head.appendChild(st);""'); console.log('MUTATION: the Settings sheet\'s ground written #F8F6F2') }
   // show one part's scene

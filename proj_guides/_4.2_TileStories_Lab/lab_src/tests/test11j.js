@@ -95,7 +95,7 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   const R = s => p.evaluate(x => LAB.run(x), s), W = ms => p.waitForTimeout(ms), J = s => R(s).then(JSON.parse);
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.locator(sel).first().click(); await W(250) };
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
-    'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});renderAll(false);""';
+    'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"full",reset:true});renderAll(false);""';
   // a style or a mode to edit in: the Editor edits only on the visitor's defaults (P3.5b2a: off them it is view only), so the pick is
   // made the default first (App › 1.1 › The visitor's defaults), then the scope bar's real click; text and motion are the bar's alone
   const pf = async (k, v) => { if (k === 'style' || k === 'mode') await R(`D.app.theme.${k}="${v}";P.profile=profileDefaults();P.profile.asked=true;P.profile.lang="en";emit("profileChanged","test");renderAll(true);""`); await bar(p, k, v) };

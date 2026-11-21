@@ -77,7 +77,7 @@ function literals(text) {
   const reset = 'if(G.on)stopTour();if(typeof hideStopUi==="function")hideStopUi();gdBeatClose();closeOverlays();ph.querySelectorAll(".gdtoast,.tepanel,.tepill,.gdglint,.gdfinger,.gdripple,.gdfound,.gdseek,.__t").forEach(function(x){x.remove()});G.te.open=false;' +
     'LAB.previewBar=false;LAB.rowDemo=false;LAB.phone.reduce=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;P.profile.lang="en";P.profile.motion="phone";' +
     'D.app.motion.reduced="fade";D.guide.voice.set="device";D.guide.panel="dock";D.guide.mascot=true;D.guide.look="ink";D.guide.tourWords="prompter";' +
-    'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"full",reset:true});emit("profileChanged","motion");renderAll(false);""';
+    'pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"full",reset:true});emit("profileChanged","motion");renderAll(false);""';
   const pf = async (k, v) => { await bar(p, k, v) };
   await R(reset); await pf('style', 'premium'); await pf('mode', 'light'); await pf('text', 'm');
   if (M) {
@@ -126,10 +126,10 @@ function literals(text) {
   await R(reset); await R('scr.scrollTop=0;var g=scr.querySelector(\'[data-go="story"]\');if(g)g.scrollIntoView({block:"center"});""'); await W(400);
   await p.locator('#scr [data-go="story"]').first().click(); await W(120);
   const po = await J('var a=PO.anims&&PO.anims[0];JSON.stringify({view:ui.view,ms:a?a.effect.getTiming().duration:-1,ease:a?a.effect.getTiming().easing:"",want:motionMs("slower"),wantEase:motionEase("out")})');
-  await W(700); await p.locator('#ph [data-go="card"]').first().click(); await W(120);
+  await W(700); await p.locator('#ph [data-go="main"]').first().click(); await W(120);
   const pc2 = await J('var a=PO.anims&&PO.anims[0];JSON.stringify({view:ui.view,ms:a?a.effect.getTiming().duration:-1,ease:a?a.effect.getTiming().easing:"",want:motionMs("slow"),wantEase:motionEase("inout")})');
   if (!(po.view === 'story' && po.ms === po.want && po.ms === 500 && cb(po.ease) === cb(po.wantEase))) motionBad.push('page opening ' + JSON.stringify(po));
-  if (!(pc2.view === 'card' && pc2.ms === pc2.want && pc2.ms === 360 && cb(pc2.ease) === cb(pc2.wantEase))) motionBad.push('page closing ' + JSON.stringify(pc2));
+  if (!(pc2.view === 'main' && pc2.ms === pc2.want && pc2.ms === 360 && cb(pc2.ease) === cb(pc2.wantEase))) motionBad.push('page closing ' + JSON.stringify(pc2));
   ok('[motion] the changed values on the phone equal their tokens (the tip in and out, the marker\'s ring, the seek ring on the pulse, the beat card, the pip, Azu on the beat, the demo swipe, the page\'s opening 500 and closing 360 by a real tap)', motionBad.length === 0, { bad: motionBad, mv, po, pc2 });
 
   // [focus]: a real Tab from the See it as label onto its first chip

@@ -26,11 +26,11 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/azu2d.js',
            'src/audiences/audiences.js', 'src/audiences/lenses.js', 'src/guide/person.js', 'src/guide/dock.js',
            'src/services/voice.js', 'src/guide/controls.js', 'src/guide/voice-test.js', 'src/guide/autotour.js', 'src/world/camera-ask.js', 'src/mascot/azu-gl.js',
-           'src/world/wall.js', 'src/world/guide-button.js', 'src/agent/agent.js', 'src/agent/tools.js', 'src/agent/console.js',
+           'src/world/wall.js', 'src/world/camera.js', 'src/world/guide-button.js', 'src/agent/agent.js', 'src/agent/tools.js', 'src/agent/console.js',
            'src/agent/scenes.js', 'src/mascot/azu3d.js', 'src/mascot/models.js', 'src/mascot/tile-styles.js',
            'src/mascot/size.js', 'src/world/markers.js', 'src/world/geometry.js', 'src/world/places.js', 'src/world/world.js', 'src/world/wall-life.js', 'src/world/on-tap.js', 'src/editor/world-rows.js', 'src/guide/guide-scenes.js', 'src/services/voice-live.js', 'src/mascot/mouth.js',
            'src/guidance/catalog.js', 'src/guidance/scheduler.js', 'src/guidance/service.js', 'src/guidance/present.js',
-           'src/guidance/editor.js', 'src/guidance/scenes.js', 'src/guide/tell-more.js', 'src/guide/saved-place.js', 'src/guide/tour-end.js', 'src/guide/game-ask.js', 'src/services/voice-coverage.js', 'src/editor/guide-voice.js', 'src/guide/mascot-profile.js', 'src/guide/hero-start.js', 'src/guide/teleprompter.js', 'src/guide/panel-look.js', 'src/guide/demo-hand.js', 'src/guide/tour-scroll.js', 'src/screen/explore.js', 'src/core/boot.js']
+           'src/guidance/editor.js', 'src/guidance/scenes.js', 'src/guide/tell-more.js', 'src/guide/saved-place.js', 'src/guide/tour-end.js', 'src/guide/game-ask.js', 'src/services/voice-coverage.js', 'src/editor/guide-voice.js', 'src/guide/mascot-profile.js', 'src/guide/hero-start.js', 'src/guide/teleprompter.js', 'src/guide/panel-look.js', 'src/guide/demo-hand.js', 'src/guide/tour-scroll.js', 'src/screen/main.js', 'src/world/pointing.js', 'src/editor/app-main.js', 'src/screen/explore.js', 'src/core/boot.js']
 # the cascade depends on this order: a new style goes at the end, or beside the rule it overrides
 STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/card/card-base.css', 'src/phone/sheet.css', 'src/guide/tour.css', 'src/editor/texts.css', 'src/editor/accordion.css',
           'src/card/controls.css', 'src/card/blocks.css', 'src/card/elements.css', 'src/editor/marker-tab.css', 'src/card/hero.css',
@@ -40,7 +40,7 @@ STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/card/card-base.css', '
           'src/world/guide-button.css', 'src/agent/agent.css', 'src/agent/scenes.css', 'src/world/markers.css', 'src/world/on-tap.css',
           'src/mascot/azu3d.css', 'src/mascot/models.css', 'src/mascot/tile-styles.css', 'src/mascot/size.css', 'src/editor/demo.css',
           'src/guidance/present.css', 'src/guidance/editor.css', 'src/guide/autotour.css', 'src/guide/tell-more.css',
-          'src/guide/saved-place.css', 'src/guide/tour-end.css', 'src/guide/game-ask.css', 'src/guide/mascot-profile.css', 'src/guide/hero-start.css', 'src/guide/highlight.css', 'src/guide/teleprompter.css', 'src/guide/panel-look.css', 'src/card/page-open.css', 'src/guide/demo-hand.css', 'src/guide/tour-scroll.css', 'src/screen/screen.css', 'src/components/frames.css', 'src/components/kit.css', 'src/components/buttons.css', 'src/components/chips.css', 'src/components/controls.css',
+          'src/guide/saved-place.css', 'src/guide/tour-end.css', 'src/guide/game-ask.css', 'src/guide/mascot-profile.css', 'src/guide/hero-start.css', 'src/guide/highlight.css', 'src/guide/teleprompter.css', 'src/guide/panel-look.css', 'src/card/page-open.css', 'src/guide/demo-hand.css', 'src/guide/tour-scroll.css', 'src/screen/screen.css', 'src/screen/main.css', 'src/components/frames.css', 'src/components/kit.css', 'src/components/buttons.css', 'src/components/chips.css', 'src/components/controls.css',
           'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/components/media.css', 'src/components/card.css', 'src/editor/app-tab.css', 'src/editor/kit.css']
 
 

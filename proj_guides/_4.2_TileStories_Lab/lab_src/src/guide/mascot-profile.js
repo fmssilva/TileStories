@@ -18,7 +18,7 @@ var INTRO_ASKS=["intro_ask_arrow","intro_ask_face","intro_ask_mic","intro_ask_st
 function introWords(lang){return String(wordFor(D.words.tx.guide_intro,lang))}
 function introLine(lang,point,ask){var t=nameFill(introWords(lang),lang).replace(/\{ask\}/g,wordIn(D.words.tx[ask||introAsk()],lang));return nameIn(t,"{0}",point==null?pointName():point,lang)}
 /* the step the person (guide/person.js) and the plan (guidance/service.js) put first */
-function introStep(){var p=pointName();return{id:"intro",view:"card",ref:"hero",act:"intro",text:T(introLine("en",p),introLine("pt",p))}}
+function introStep(){var p=pointName();return{id:"intro",view:"main",ref:"hero",act:"intro",text:T(introLine("en",p),introLine("pt",p))}}
 /* Draft with AI: two warm sentences in the mascot's name, naming {ask}, in one language (sampleFn: the published Lab's model; never in tests) */
 function introDraft(l){if(typeof sampleFn!=="function"||!sampleFn){ui.mpNote="AI is not available here (it runs inside the published Lab).";renderEditor();return}ui.mpBusy=l;renderEditor();
   var prompt="Write the first words a museum guide mascot says to a visitor, in "+aiLanguage(l)+". Its name is "+mascotName(l)+

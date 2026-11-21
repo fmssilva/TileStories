@@ -57,14 +57,14 @@ on("startTour.before",function(from){G.svNoSave=!!(G.demoTour||G.atForce||ui.how
 on("startTour.after",function(){G.svRecap=null;G.svNotice=false});
 on("runStep.before",function(){var st=G.on&&D.tour.guideSteps[G.i];if(!st)return;var T2=function(k,f){var o={};langCodes().forEach(function(l){o[l]=f?f(l):wordIn(D.words.tx[k],l)});return o};
   if(G.svRecap&&st.id===G.svRecap.id){var r=G.svRecap;G.svRecap=null;if(String(L(r.text)||"").trim())D.tour.guideSteps.splice(G.i,0,{id:"recap",view:st.view,ref:st.ref,act:"recap",text:T2(null,function(l){return r.text[l]||""})});return}
-  if(G.svNotice&&G.i===0){G.svNotice=false;D.tour.guideSteps.splice(0,0,{id:"svnote",view:"card",ref:"hero",act:"recap",text:T2("sv_changed")})}});
+  if(G.svNotice&&G.i===0){G.svNotice=false;D.tour.guideSteps.splice(0,0,{id:"svnote",view:"main",ref:"hero",act:"recap",text:T2("sv_changed")})}});
 on("runStep.after",function(){if(!G.on||!D.guide.svOn||G.svNoSave)return;var st=D.tour.guideSteps[G.i],poi=svPoi();if(!st)return;
   if(st.act==="end"){svDrop(poi);return}if(/^(intro|recap|teaser)$/.test(st.act))return;svWrite(poi,{id:st.id,src:svSrc(poi),t:svNow(),v:1,visit:G.svVisit})});
 /* ----- the ways in: the hero's action row (the ✦ menu: world/guide-button.js; the invitation: guidance/) ----- */
 on("cardScreen.html",function(h){if(!D.guide.heroButton||G.on||typeof inDemoCard!=="undefined"&&inDemoCard)return h;var of=svOffer();if(!of)return h;
   var d=document.createElement("div");d.innerHTML=h;var gs=d.querySelector(".hero .gstart");if(!gs)return h;gs.classList.add("gagain");gs.textContent=TXT("sv_again");
   var c=document.createElement("button");c.type="button";c.className="gcont";c.dataset.sv="cont";c.innerHTML='&#9654; '+esc(svLabel(of));gs.parentNode.insertBefore(c,gs);gs.parentNode.classList.add("svoff");return d.innerHTML});
-ph.addEventListener("click",function(e){var b=e.target.closest('[data-sv="cont"]');if(!b)return;e.stopPropagation();if(ui.view!=="card")goScreen("card");svContinue()},true);
+ph.addEventListener("click",function(e){var b=e.target.closest('[data-sv="cont"]');if(!b)return;e.stopPropagation();if(ui.view!=="main")goScreen("main");svContinue()},true);
 
 /* ----- the Editor: Guide › 7.2 The tour › Ways in › Continue the tour (round 17b: one foldout for the one offer; its rows' keys kept) ----- */
 function svAgo(ms){var m=Math.round(ms/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
@@ -86,7 +86,7 @@ ed.addEventListener("click",function(e){var b=e.target.closest("[data-svforget]"
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(svOn|svForget|"));
 /* each row's demo: a place kept at step 5 of the open point's tour, the card at its hero with the offer (Off: the plain Start, a chip says why) */
 function svDemo(){var poi=svPoi(),st=svTour(poi);if(G.on)stopTour();var s=st[Math.min(4,st.length-2)];if(D.guide.svOn&&s)svWrite(poi,{id:s.id,src:svSrc(poi),t:svNow(),v:1,visit:"an earlier visit"});
-  goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=0;if(typeof gdChip==="function"){var of=svOffer(poi);gdChip(of?svLabel(of)+" · "+(D.guide.svForget==="never"?"kept until the tour ends":"offered for "+D.guide.svForget+" day"+(D.guide.svForget==="1"?"":"s")):"Remember where the visitor stopped: Off");clearTimeout(G.svChipT);G.svChipT=setTimeout(function(){gdChip(null)},3200)}}
+  goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=0;if(typeof gdChip==="function"){var of=svOffer(poi);gdChip(of?svLabel(of)+" · "+(D.guide.svForget==="never"?"kept until the tour ends":"offered for "+D.guide.svForget+" day"+(D.guide.svForget==="1"?"":"s")):"Remember where the visitor stopped: Off");clearTimeout(G.svChipT);G.svChipT=setTimeout(function(){gdChip(null)},3200)}}
 rowDemos({"D.guide.svOn":{act:function(){svDemo()},ring:".hero .gcont|.hero .gstart|.hero"},"D.guide.svForget":{act:function(){svDemo()},ring:".hero .gcont|.hero"}});
 /* the voice registry (services/voice-coverage.js): Continue the tour on a later visit, "Where we were: …" at each step; Changed */
 on("voice.lines",function(R){var l=R.lang;R.tours(function(T){T.steps.forEach(function(st,j){if(!j||/^(intro|recap)$/.test(st.act))return;var t="";for(var i=j-1;i>=0&&!t;i--)t=atSentences(svWordsOf(T.steps[i],l)).filter(function(x){return atWords(x)>=5})[0]||"";

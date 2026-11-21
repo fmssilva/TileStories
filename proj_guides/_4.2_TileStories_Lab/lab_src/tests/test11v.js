@@ -44,7 +44,7 @@ const LAB = path.join(__dirname, '..');
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(labUrl('#probe'), { timeout: 120000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await p.waitForTimeout(600);
+  await p.goto(labUrl('#probe'), { timeout: 120000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(600);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   const J = src => R('JSON.stringify(' + src + ')').then(JSON.parse);
   if (MUT.includes('resolve')) { await R('effectGate=function(look,ctx){return{form:"full",how:"play"}};""'); console.log('MUTATION: the gate ignores the level and the floor') }
@@ -52,7 +52,7 @@ const LAB = path.join(__dirname, '..');
   if (MUT.includes('less')) { await R('document.head.insertAdjacentHTML("beforeend","<style>.gdbub button.gdless::before{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;width:max(100%,44px)!important;height:44px!important;translate:-50% -50%}</style>");""'); console.log('MUTATION: Show less\'s tap area the old 44 x 44 centred on it') }
   if (MUT.includes('p')) { await R('document.head.insertAdjacentHTML("beforeend","<style>.prop.prop--hid{display:inline!important}</style>");""'); console.log('MUTATION: P never hides') }
   const reset = 'if(G.on)stopTour();if(G.gd.cur)gdStop("test");closeOverlays();LAB.phone.lang=null;LAB.phone.reduce=null;D.guidance.on=false;P.guide.mute=true;P.introSeen=true;LAB.rowDemo=false;' +
-    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="phone";P.profile.lang="en";pointOpen("painting");goScreen("card",{stop:"closed",reset:true});ui.level=1;emit("profileChanged","test");renderAll(true);""';
+    'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="phone";P.profile.lang="en";pointOpen("painting");goScreen("main",{stop:"closed",reset:true});ui.level=1;emit("profileChanged","test");renderAll(true);""';
   await R(reset); await W(500);
 
   // ---------- [resolve] ----------
@@ -109,7 +109,7 @@ const LAB = path.join(__dirname, '..');
   await R(reset); await W(300);
 
   // ---------- [less] ----------
-  const showTip = async (id, look, o) => { await R(reset + ';D.guidance.on=true;D.guidance.lessLook="' + look + '";goScreen("card",{stop:"closed"});renderAll(true);gdDemoShow(gdItemNow("' + id + '"),120000,' + JSON.stringify(o || {}) + ');""'); await W(900) };
+  const showTip = async (id, look, o) => { await R(reset + ';D.guidance.on=true;D.guidance.lessLook="' + look + '";goScreen("main",{stop:"closed"});renderAll(true);gdDemoShow(gdItemNow("' + id + '"),120000,' + JSON.stringify(o || {}) + ');""'); await W(900) };
   const geo = () => J(`(function(){var b=ph.querySelector(".gdbub:not(.gd-out)"),w=b&&b.querySelector("[data-gdbub]"),l=b&&b.querySelector("button.gdless");if(!l)return null;
     var words=[],tw=document.createTreeWalker(w,NodeFilter.SHOW_TEXT),t,rg=document.createRange();while((t=tw.nextNode())){if(t.parentElement.closest(".gdlessgap"))continue;var re=/\\S+/g,m;while((m=re.exec(t.textContent))){rg.setStart(t,m.index);rg.setEnd(t,m.index+m[0].length);var r=rg.getClientRects()[0];if(r)words.push({w:m[0],x:r.left+r.width/2,y:r.top+r.height/2,r:r.right,t:r.top,b:r.bottom})}}
     var L=l.getBoundingClientRect(),last=words.reduce(function(a,x){return x.t>a?x.t:a},-1e9),lastLine=words.filter(function(x){return Math.abs(x.t-last)<2}),ws=getComputedStyle(w),ls=getComputedStyle(l);

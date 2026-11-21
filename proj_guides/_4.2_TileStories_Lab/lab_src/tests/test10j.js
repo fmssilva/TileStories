@@ -34,7 +34,7 @@ const url = labUrl('#probe');
   }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});applyTokens();' +
-    'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
+    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=1;ui.op={};emit("profileChanged","test");renderAll(false);""';
   await R(reset); await W(400);
   const cls = () => R('[].slice.call(ph.classList).filter(function(c){return/^ts-/.test(c)}).join(" ")');
   const undoN = () => R('undoPast.length');
@@ -47,7 +47,7 @@ const url = labUrl('#probe');
   await bar(p, 'mode', 'dark');
   const sheet = await R('getComputedStyle(ph).getPropertyValue("--ts-sheet-open").trim()');
   ok('[bar] Mode › Dark: ts-mode-dark, and the phone\'s sheet is Playful\'s dark navy #182050 (W\'s, call 10)', (await R('P.profile.mode')) === 'dark' && /ts-mode-dark/.test(await cls()) && /rgb\(24, 32, 80\)/.test(sheet), sheet);
-  await R('goScreen("card",{stop:"full"});renderPhone(false);""'); await W(300);
+  await R('goScreen("main",{stop:"full"});renderPhone(false);""'); await W(300);
   const parM = await R('var e=ph.querySelector(".el-par,.bprev p");e?parseFloat(getComputedStyle(e).fontSize):0');
   await bar(p, 'text', 'xl');
   const parXL = await R('var e=ph.querySelector(".el-par,.bprev p");e?parseFloat(getComputedStyle(e).fontSize):0');
@@ -103,7 +103,7 @@ const url = labUrl('#probe');
       var w=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),h=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);if(w>2&&h>2)over.push(a.e.textContent.trim().slice(0,18)+" / "+b.e.textContent.trim().slice(0,18))}
     return JSON.stringify({clip:clip.slice(0,8),over:over.slice(0,8),n:texts.length})})`;
   for (const look of ['premium', 'playful']) {
-    await R(reset); await R(`P.profile.text="xl";P.profile.style="${look}";emit("profileChanged","text");goScreen("card",{stop:"full",reset:true});renderAll(false);""`); await W(500);
+    await R(reset); await R(`P.profile.text="xl";P.profile.style="${look}";emit("profileChanged","text");goScreen("main",{stop:"full",reset:true});renderAll(false);""`); await W(500);
     const g = await R('var a=ph.querySelector(".hero .gstart"),l=document.querySelector(".ts-locate");if(!a||!l)"none";else{var r=a.getBoundingClientRect(),q=l.getBoundingClientRect();JSON.stringify({btn:[r.left,r.right,r.top,r.bottom].map(Math.round),pin:[q.left,q.right,q.top,q.bottom].map(Math.round),gap:Math.round(q.left-r.right)})}');
     const gj = g === 'none' ? null : JSON.parse(g);
     ok(`[xl] ${look}: the hero's start button clear of the Locate pin (the pin's column kept)`, !!gj && (gj.gap >= 4 || gj.pin[3] <= gj.btn[2] || gj.pin[2] >= gj.btn[3]), g);
@@ -115,7 +115,7 @@ const url = labUrl('#probe');
     ok(`[xl] ${look}: the card at Full, scrolled through (${H} px): no text clipped`, n > 50 && [...new Set(cl)].length === 0, [...new Set(cl)].slice(0, 6));
     ok(`[xl] ${look}: ...no two texts overlapping`, [...new Set(ov)].length === 0, [...new Set(ov)].slice(0, 6));
     /* the open dock (Peek): its eyebrow, its words, its times and its chips are real text boxes (merge P3.4a2: the eyebrow wraps at XL) */
-    await R('goScreen("card",{stop:"half"});renderAll(false);startTour();ui.dockH="peek";renderGuide();""'); await W(1500);
+    await R('goScreen("main",{stop:"half"});renderAll(false);startTour();ui.dockH="peek";renderGuide();""'); await W(1500);
     const dk = { clip: [], over: [], n: 0 };
     for (const sel of ['.gdock', '.gbubble', '.gcap']) { const m = await R('var r=ph.querySelector("' + sel + '");r?' + measure + '(r):"{\\"clip\\":[],\\"over\\":[],\\"n\\":0}"'); const j = JSON.parse(m); dk.clip.push(...j.clip); dk.over.push(...j.over); dk.n += j.n }
     ok(`[xl] ${look}: the open dock in a tour (its panel, the bubble, the captions): no text clipped, none overlapping (${dk.n} text boxes, at least 5)`, dk.n >= 5 && dk.clip.length === 0 && dk.over.length === 0, dk);

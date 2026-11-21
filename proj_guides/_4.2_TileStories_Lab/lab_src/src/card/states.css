@@ -39,6 +39,13 @@
 .st-card{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:var(--ts-space-6)}
 .st-card .ts-panel__in{align-items:center;text-align:center}
 .st-card .ts-panel__lead .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
+/* Coming soon: the place's card in its state, over the sheet (its box the sheet's), its picture, the badge, the words, what is coming */
+.stv.st-soon{border-radius:var(--ts-radius-xl) var(--ts-radius-xl) 0 0;overflow:auto;background:var(--ts-sheet-open)}
+.st-soon .st-soon-card{position:relative;left:auto;right:auto;bottom:auto;padding:var(--ts-space-4)}
+.st-soon .st-soon-card .ts-panel{display:flex;flex-direction:column;align-items:flex-start;gap:var(--ts-space-2);text-align:left}
+.st-soon .st-soon-card p{margin:0;color:var(--ts-ink-2);font-size:var(--ts-size-body)}
+.st-soon-pic{display:block;align-self:stretch;height:calc(var(--ts-touch-target) * 3);border-radius:var(--ts-radius-l);background-repeat:no-repeat;filter:grayscale(.35)}
+.st-soon .ts-list{align-self:stretch}
 /* the offline banner under the top bar; the done toast, button and bubble over the bar (tween: they drop in, the done state rises in) */
 .st-offline.look-banner{left:0;right:0;padding:var(--ts-space-2) var(--ts-space-3) 0;animation:drop var(--ts-duration-slow) var(--ts-ease)}
 @keyframes drop{from{translate:0 calc(-1 * var(--ts-space-3));opacity:0}}

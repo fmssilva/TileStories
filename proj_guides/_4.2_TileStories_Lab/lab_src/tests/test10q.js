@@ -29,7 +29,7 @@ const url = labUrl('#probe');
     await R('guideSetting=function(k){return P.guide[k]!=null?P.guide[k]:D.guide[k]};undo=function(){};var _t=TXT;TXT=function(k){return _t(k==="tour_word_none1"?"tour_word_none":k)};""');
     console.log('MUTATION: the mascot\'s offer ignored, Undo a no-op, the result said once as "{0} times"');
   }
-  const BASE = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;setProfile("lang","en");D.guide.voice.set=VOICE_DEFAULT;pointOpen("painting");goScreen("card",{stop:"half",reset:true});renderAll(false);';
+  const BASE = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;setProfile("lang","en");D.guide.voice.set=VOICE_DEFAULT;pointOpen("painting");goScreen("main",{stop:"half",reset:true});renderAll(false);';
 
   // ---------- [editor] ----------
   await R(BASE + 'ui.tab="guide";ui.op={s7mascot:true,"gt:voice":true};renderEditor();""'); await W(300);
@@ -68,7 +68,7 @@ const url = labUrl('#probe');
   // ---------- [mascot] ----------
   await R('closeOverlays();renderPhone(true);""'); await tap('[data-set="@D.app.settings.guide.mascot"][data-v="true"]');
   await R('setOverlay("settings",true);renderPhone(true);""'); const m0 = await R('!!ph.querySelector(".vmascot")');
-  await tap('.vset [data-gset="mascot|false"]'); await R('closeOverlays();goScreen("card",{stop:"full"});renderAll(false);startTour();""'); await W(800);
+  await tap('.vset [data-gset="mascot|false"]'); await R('closeOverlays();goScreen("main",{stop:"full"});renderAll(false);startTour();""'); await W(800);
   const m1 = await R('[P.guide.mascot,guideSetting("mascot"),!!ph.querySelector(".mascot"),gbAzu()]');
   await R('stopTour();ui.tab="card";ui.op={s0:true,s0card:true};renderEditor();""'); await tap('[data-forget]'); await R('P.profile.asked=true;closeOverlays();renderAll(true);""');
   const m2 = await R('[P.guide.mascot,guideSetting("mascot")]');

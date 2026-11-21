@@ -8,7 +8,7 @@ const url = labUrl('#probe');
   await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;ui.view="card";ui.stop="full";P.lens="";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;ui.view="main";ui.stop="full";P.lens="";renderAll(false)');
   const shown = () => R('[].filter.call(scr.querySelectorAll("[data-ref]"),function(e){return/^[rb]:/.test(e.dataset.ref)&&e.getClientRects().length>0}).map(function(e){return e.dataset.ref})');
   // 1. the chips: under the hero, Everything first, then the point's topics
   ok('The chips under the hero: See it as · Everything, Politics, Architecture, Court life', await R('var b=scr.querySelector(".lensbar");!!b&&b.previousElementSibling===scr.querySelector(".hero")&&[].map.call(b.querySelectorAll("[data-lens]"),function(x){return x.textContent}).join(",")==="Everything,Politics,Architecture,Court life"&&b.getAttribute("aria-label")===TXT("lens_label")'));
@@ -34,12 +34,12 @@ const url = labUrl('#probe');
   ok('...a heading whose rows all step aside goes with them ("One morning in November")', st2.indexOf('r:r8') < 0 && st2.indexOf('r:r9') < 0 && st2.indexOf('r:r3') >= 0, st2);
   await R('D.wall.tags=JSON.parse(KT);renderAll(false)');
   // 5. the guide plays the core steps and the lens's own
-  await R('P.lens="politics";ui.view="card";renderAll(false);startTour()');
+  await R('P.lens="politics";ui.view="main";renderAll(false);startTour()');
   const ids = await R('D.tour.guideSteps.map(function(s){return s.id}).join(",")');
   ok('The guide with Politics: no Court life step (g5) nor Architecture step (g6)', !/g5|g6/.test(ids) && /g4/.test(ids), ids);
   await R('stopTour();P.lens=""');
   // 6. below the minimum, no chips
-  await R('D.card.lensCfg.min=4;var keep=JSON.stringify(D.wall.tags);window.KEEPT=keep;D.wall.tags={"b:b_fun":["court"],"b:b_ba":["architecture"],"r:r5":["court"]};ui.view="card";renderAll(false)');
+  await R('D.card.lensCfg.min=4;var keep=JSON.stringify(D.wall.tags);window.KEEPT=keep;D.wall.tags={"b:b_fun":["court"],"b:b_ba":["architecture"],"r:r5":["court"]};ui.view="main";renderAll(false)');
   ok('Fewer tagged blocks than "Shown from": no chips', await R('!scr.querySelector(".lensbar")'));
   await R('D.wall.tags=JSON.parse(KEEPT);D.card.lensCfg.min=2;renderAll(false)');
   // 7. the chips' words: 4.5:1 or more, light and dark (pressed and not)

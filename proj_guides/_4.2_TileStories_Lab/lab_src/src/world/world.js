@@ -6,12 +6,13 @@
    (D.effects.picks), never a value set here. Unity: World/Markers (the point's sprite layers), World/Regions (a world mesh or line
    renderer per shape, guess), the art colours as Color32. */
 
-/* the panorama as a Lab wall (the authored wall's own picture: its places are D.wall.pois); its points for Ask about the view are the
-   places themselves (one list), read through the plane */
+/* the panorama, the wall the Lab opens on (the authored wall's own picture: its places are D.wall.pois); its points for Ask about the
+   view and the guide's wall games are the places themselves (one list), read through the plane: a place that is a point with a card
+   (the Ribeira Palace: point "painting") goes by that point's id, year and category, so the guide finds the card's point here too */
 WALLS.lisbon={img:function(){return"assets/wall/lisbon_1755.jpg"},w:1280,h:883,markers:[],get pois(){return worldPoints()}};
-function worldPoints(){var pl=D.wall.plane;return D.wall.pois.map(function(p){return{id:p.id,name:p.name,u:p.pos.x/pl.w,v:p.pos.y/pl.h,card:false}})}
+function worldPoints(){var pl=D.wall.plane;return D.wall.pois.map(function(p){var pt=p.point?(WALLS.ribeira.pois||[]).filter(function(q){return q.id===p.point})[0]:null;return{id:p.point||p.id,name:p.name,u:p.pos.x/pl.w,v:p.pos.y/pl.h,card:!!p.point,year:pt?pt.year:p.year||null,cat:pt?pt.cat:null}})}
 /* the world is drawn on the authored wall's own picture, at the wall, with the camera */
-function worldOn(){return LAB.wall==="lisbon"&&ui.view==="card"&&cameraOn()}
+function worldOn(){return LAB.wall==="lisbon"&&ui.view==="main"&&cameraOn()}
 
 /* ----- the art's fixed colours (Color32: the wall's paint does not follow light or dark; the app's own parts take the theme) ----- */
 var WALL_ART={ink:[227,189,114],shade:[8,16,28],night:[6,8,12],white:[255,255,255],black:[0,0,0],tin:[255,248,236],cobalt:[31,63,154],
@@ -43,13 +44,13 @@ function lookQuiet(o){return o.line.opacity<0.05&&o.fill.mode==="none"&&o.vertic
 var WORLD={raf:0,t0:0,focus:null,focusT0:0,busy:false,env:null,off:{}};
 function worldCanvas(){var c=document.getElementById("world");if(!c){c=document.createElement("canvas");c.id="world";c.className="world";var cam=document.getElementById("camera");ph.insertBefore(c,cam.nextSibling)}return c}
 /* the frame: the canvas the phone's size (x the screen's pixel ratio), the wall's plane drawn at the camera's place and scale */
-function worldEnv(){var c=worldCanvas(),g=camGeom(),pl=D.wall.plane,dpr=Math.min(2,window.devicePixelRatio||1),W=g.W,H=g.H;
-  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.width=W+"px";c.style.height=H+"px"}
-  var k=g.dw/pl.w;return{c:c,ctx:c.getContext("2d"),sc:k,dpr:dpr,g:g,pl:pl,W:W,H:H,base:[dpr*k,0,0,dpr*k,dpr*g.ox,dpr*g.oy]}}
-/* a wall point (plane units) on the phone (px) */
-function worldToScreen(x,y){var g=camGeom(),pl=D.wall.plane;return{x:g.ox+x/pl.w*g.dw,y:g.oy+y/pl.h*g.dh}}
-/* a phone point (px) on the wall (plane units) */
-function worldFromScreen(x,y){var g=camGeom(),pl=D.wall.plane;return{x:(x-g.ox)/g.dw*pl.w,y:(y-g.oy)/g.dh*pl.h}}
+function worldEnv(){var c=worldCanvas(),g=camGeom(),pl=D.wall.plane,m=camPlace(c),flat=camFlat(),dpr=Math.min(flat?2:1.5,window.devicePixelRatio||1),W=g.W+2*m.x,H=g.H+2*m.y;
+  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  var k=g.dw/pl.w;return{c:c,ctx:c.getContext("2d"),sc:k,dpr:dpr,g:g,pl:pl,W:g.W,H:g.H,m:m,base:[dpr*k,0,0,dpr*k,dpr*(g.ox+m.x),dpr*(g.oy+m.y)]}}
+/* a wall point (plane units), lifted z px off it, on the phone (px): the flat frame, then the camera's pose */
+function worldToScreen(x,y,z){var g=camGeom(),pl=D.wall.plane;return camProject(g.ox+x/pl.w*g.dw,g.oy+y/pl.h*g.dh,z||0)}
+/* a phone point (px) on the wall (plane units): back through the pose onto the wall's plane */
+function worldFromScreen(x,y){var g=camGeom(),pl=D.wall.plane,f=camUnproject(x,y);return{x:(f.x-g.ox)/g.dw*pl.w,y:(f.y-g.oy)/g.dh*pl.h}}
 /* an offscreen canvas the phone's size, one per use, kept (a frame never allocates one), cleared */
 function worldOff(k,e){var o=WORLD.off[k]||(WORLD.off[k]=document.createElement("canvas"));if(o.width!==e.c.width||o.height!==e.c.height){o.width=e.c.width;o.height=e.c.height}
   var x=o.getContext("2d");x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="source-over";x.filter="none";x.globalAlpha=1;x.clearRect(0,0,o.width,o.height);return o}
@@ -66,12 +67,15 @@ function worldDraw(now){var e=worldEnv(),x=e.ctx;WORLD.env=e;x.setTransform(1,0,
   var fp=WORLD.focus?D.wall.pois.filter(function(p){return p.id===WORLD.focus})[0]:null,fS=fp&&fp.world.shapes.filter(function(sh){return placePresence(fp)!=="point"})[0],fl=fS&&placeLook(fp,"region",fS);
   if(fl&&fl.o.motion.focus.preset==="spotlight")worldSpot(e,fp,fl.o.motion.focus.amount*placeFocus(fp,now,fl));
   D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;worldPlace(e,p,now,fp)});
-  lifeDraw(e,now,"over")}
+  lifeDraw(e,now,"over");if(LAB.screen==="scene")worldScene(e)}
+/* Lab only: the Scene view (W's Wall view) outlines every shape of every place, dashed, over what the visitor sees */
+function worldScene(e){var x=e.ctx,u=1/e.sc;x.save();x.setLineDash([4*u,4*u]);x.lineWidth=1.2*u;x.strokeStyle=c32(WALL_ART.white,0.6);
+  D.wall.pois.forEach(function(p){p.world.shapes.forEach(function(sh){var g=wallShape(sh,e.pl.pxcm);if(g.pts.length>1)x.stroke(wallPath(g.pts,g.closed))});if(!p.world.shapes.length){x.beginPath();x.arc(p.pos.x,p.pos.y,6*u,0,7);x.stroke()}});x.restore()}
 /* a place's reveal: 0..1 since the wall was shown and its level's delay */
 function placeStart(p){var l=placeLevel(p);return WORLD.t0+(l?l.reveal_delay_s:0)}
 /* a place's focus (the visitor tapped it): 0..1 over its region look's focus duration (at once when the look's form is still) */
 function placeFocus(p,now,rl){if(WORLD.focus!==p.id)return 0;var d=rl?rl.o.motion.focus.duration_s:0.4;if(!d||rl&&rl.fx.form==="still")return 1;var k=Math.max(0,Math.min(1,(now-WORLD.focusT0)/d));if(k<1)WORLD.busy=true;return 1-Math.pow(1-k,3)}
-function worldPlace(e,p,now,fp){var pres=placePresence(p),dim=fp&&fp!==p?0.55:1,x=e.ctx,start=placeStart(p);
+function worldPlace(e,p,now,fp){var pres=placePresence(p),dim=(fp&&fp!==p?0.55:1)*(mainCatOk(p)?1:0.3),x=e.ctx,start=placeStart(p);
   var regs=p.world.shapes.map(function(sh){return{sh:sh,r:placeLook(p,"region",sh)}}),showRegion=pres!=="point"&&regs.some(function(q){return!lookQuiet(q.r.o)});
   var f=placeFocus(p,now,regs[0]&&regs[0].r);
   if(showRegion)regs.forEach(function(q,si){var still=q.r.fx.form==="still",T=still?Infinity:now-(start+si*0.25);if(T<0){WORLD.busy=true;return}

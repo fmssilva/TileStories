@@ -99,18 +99,18 @@ on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h
 var STARTS_NAME={magazine:"Story -- magazine",short:"Story -- short",empty:"Empty"};
 D.poi.previewRows=[{link:"r1"},{link:"r7"},{kind:"paragraph"},{link:"r99"}];
 document.addEventListener("change",function(e){var t=e.target;if(!ed.contains(t))return;
-  if(t.dataset.sel==="m.page"&&t.value==="header"){e.stopPropagation();ui.sel.page="header";renderEditor();goScreen("card",{stop:"full"});renderPhone(false);return}
+  if(t.dataset.sel==="m.page"&&t.value==="header"){e.stopPropagation();ui.sel.page="header";renderEditor();goScreen("main",{stop:"full"});renderPhone(false);return}
   if(t.dataset.sel==="m.starter"){e.stopPropagation();if(t.value!=="custom"){ui.pendingStarter=t.value;renderEditor()}return}
   if(t.dataset.scheck){e.stopPropagation();var r=byId(D.poi.story,t.dataset.scheck);if(r){r.checked=t.checked;renderEditor()}}},true);
 ed.addEventListener("click",function(e){var t=e.target;
   if(t.closest("[data-starter-no]")){e.stopPropagation();ui.pendingStarter=null;renderEditor();return}
   if(t.closest("[data-starter-go]")){e.stopPropagation();var ks=STARTERS[ui.pendingStarter][1];ui.starter=ui.pendingStarter;ui.pendingStarter=null;
     if(ks===null)D.poi.card=JSON.parse(CARD0);else D.poi.card=ks.filter(function(k){return k!=="Header"}).map(function(k,j){var old=D.poi.card.filter(function(b){return b.kind===k})[0];return old||{id:"b_s"+j,kind:k,grp:"inherit",enter:"inherit",tap:"inherit",orow:"inherit",k_look:"inherit",frame:"inherit",minsMode:"auto",mins:5,orw:{en:"",pt:""}}});
-    CARD0=JSON.stringify(D.poi.card);renderAll(false);show("card");return}
+    CARD0=JSON.stringify(D.poi.card);renderAll(false);show("main");return}
   var dp=t.closest("[data-sdup]");if(dp){e.stopPropagation();var i=D.poi.story.findIndex(function(r){return r.id===dp.dataset.sdup}),cp=JSON.parse(JSON.stringify(D.poi.story[i]));cp.id=nid("r");cp.checked=false;D.poi.story.splice(i+1,0,cp);renderAll(true);show("story");return}
   var tp=t.closest("[data-tmpl]");if(tp){e.stopPropagation();tp.textContent=tp.dataset.tmpl==="reapply"?"Nothing missing":"Named · saved";return}
-  var pv=t.closest("[data-prv]");if(pv){e.stopPropagation();var q=pv.dataset.prv.split("|");if(q[0]==="del")D.poi.previewRows.splice(+q[1],1);else if(q[0]==="unlink")D.poi.previewRows[+q[1]]={kind:"pull_quote"};else if(q[0]==="link")D.poi.previewRows.push({link:"r9"});else D.poi.previewRows.push({kind:"paragraph"});renderAll(true);show("card");return}
-  var hp=t.closest("[data-heropic]");if(hp){e.stopPropagation();var q2=hp.dataset.heropic.split("|");D.poi.hero[q2[0]]=q2[1];renderAll(true);goScreen("card",{stop:"full"});renderPhone(false);return}},true);
+  var pv=t.closest("[data-prv]");if(pv){e.stopPropagation();var q=pv.dataset.prv.split("|");if(q[0]==="del")D.poi.previewRows.splice(+q[1],1);else if(q[0]==="unlink")D.poi.previewRows[+q[1]]={kind:"pull_quote"};else if(q[0]==="link")D.poi.previewRows.push({link:"r9"});else D.poi.previewRows.push({kind:"paragraph"});renderAll(true);show("main");return}
+  var hp=t.closest("[data-heropic]");if(hp){e.stopPropagation();var q2=hp.dataset.heropic.split("|");D.poi.hero[q2[0]]=q2[1];renderAll(true);goScreen("main",{stop:"full"});renderPhone(false);return}},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(m\.starter|"));
 /* ----- Places (EDITOR_INDEX §4.3, §0.1): three lists. The wall (one item, the wall this Lab edits); Zones (no data yet: its TODO
    lines, editor/tree.js); the POIs, the wall's points with a card in the wall's order (core/content.js's poiList: the data's order, so
@@ -128,7 +128,7 @@ edList("places:pois",function(){var cur=ui.m&&ui.m.poi||"painting",ps=poiList();
 /* a POI's line opened by the developer: it becomes the current point; the other POIs' lines close (one point's sections at a time) */
 ed.addEventListener("toggle",function(e){var d=e.target,id=d.dataset&&d.dataset.fo;if(!id||id.indexOf("poi:")!==0||!d.open||edQuiet(d))return;var pid=id.slice(4);
   Object.keys(ui.op).forEach(function(k){if(k.indexOf("poi:")===0&&k!==id)ui.op[k]=false});ui.op[id]=true;
-  if(!POINTS[pid]||pid===(ui.m&&ui.m.poi||"painting"))return;if(G.on)stopTour();pointOpen(pid);goScreen("card",{stop:"half"});renderAll(false)},true);
+  if(!POINTS[pid]||pid===(ui.m&&ui.m.poi||"painting"))return;if(G.on)stopTour();pointOpen(pid);goScreen("main",{stop:"half"});renderAll(false)},true);
 /* Move earlier / Move later: this POI and its neighbour in the list swap their places in the wall's order (the points with no card keep theirs) */
 function poiMove(id,dir){var W=D.wall.wallPois,ps=poiList(),i=ps.map(function(p){return p.id}).indexOf(id),j=i+dir;if(i<0||j<0||j>=ps.length)return false;
   var a=W.indexOf(ps[i]),b=W.indexOf(ps[j]);W[a]=ps[j];W[b]=ps[i];return true}
@@ -143,9 +143,9 @@ edPart("tpl:starters",function(){return fo("tpl:starters",'Card starters <span c
    (Entrance plays it once); Page of: that page; the Header page's focus point: the hero ----- */
 function mBlockSel(){var b=byId(D.poi.card,ui.sel.cblock);return b?'[data-ref="b:'+b.id+'"]':".gsec"}
 rowDemos({"m.starter":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
-  "m.page":{view:function(){return ui.sel.page==="gallery"?"gallery":ui.sel.page==="header"?"card":"story"},wait:0,ring:function(){return ui.sel.page==="header"?".hero":".scr > .ts-topbar"}},
+  "m.page":{view:function(){return ui.sel.page==="gallery"?"gallery":ui.sel.page==="header"?"main":"story"},wait:0,ring:function(){return ui.sel.page==="header"?".hero":".scr > .ts-topbar"}},
   "D.poi.hero.fx":{stop:"full",wait:0,ring:".hero"},"D.poi.hero.fy":{stop:"full",wait:0,ring:".hero"}});
-rowDemos(function(key){if(!/^cb\./.test(key))return;if(key==="cb.orow")return{view:"card",wait:0,scroll:function(){return mBlockSel()+" .ts-openrow|"+mBlockSel()},ring:function(){return mBlockSel()+" .ts-openrow|"+mBlockSel()}};
-  return{view:"card",wait:0,scroll:mBlockSel,act:key==="cb.enter"?function(){var e=scr.querySelector(mBlockSel());if(e)replayIn(e)}:null,ringAfter:60,ring:mBlockSel}});
+rowDemos(function(key){if(!/^cb\./.test(key))return;if(key==="cb.orow")return{view:"main",wait:0,scroll:function(){return mBlockSel()+" .ts-openrow|"+mBlockSel()},ring:function(){return mBlockSel()+" .ts-openrow|"+mBlockSel()}};
+  return{view:"main",wait:0,scroll:mBlockSel,act:key==="cb.enter"?function(){var e=scr.querySelector(mBlockSel());if(e)replayIn(e)}:null,ringAfter:60,ring:mBlockSel}});
 rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.(\w+)$/.exec(key),b=m&&D.poi.card[+m[1]];if(!b)return;var s='[data-ref="b:'+b.id+'"]';
-  var r=m[2]==="tap"?s+" .ts-openrow|"+s:s+"|.gsec";return{view:"card",wait:0,scroll:r,ring:r}});
+  var r=m[2]==="tap"?s+" .ts-openrow|"+s:s+"|.gsec";return{view:"main",wait:0,scroll:r,ring:r}});

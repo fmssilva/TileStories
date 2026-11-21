@@ -62,21 +62,21 @@ function gdResetVisitor(){gdVisitStart(false)}
 function gdLeave(ms){if(G.gd.cur)gdStop("the visitor left the app");var mins=Math.round(ms/60000);G.gd.t+=ms;
   if(ms>=GD_VISIT_GAP){gdLog("away","away "+mins+" min: the visit ended (a visit ends after 30 min away)");gdVisitStart(true,"after "+mins+" min away")}
   else{P.gdVisitor.visit.away=(P.gdVisitor.visit.away||0)+ms;G.gd.actAt=G.gd.t;gdLog("away","away "+mins+" min: the same visit goes on")}}
-/* the nearest marker with a card on the screen (its circle's centre, in the phone's pixels), clear of the screen's edges and foot */
-function gdMarker(){if(ui.view!=="card"||typeof wallMarkers!=="function")return null;var W=ph.offsetWidth,H=ph.offsetHeight,best=null;
-  wallMarkers().forEach(function(m){if(!m.card)return;var s=poiScreen(m);if(s.x<40||s.x>W-40||s.y<90||s.y>H-170)return;var d=Math.hypot(s.x-W/2,s.y-H*.45);
+/* the nearest marker with a card on the screen (a Lab wall's marker, the panorama's point with a card: wallCardPoints) (its circle's centre, in the phone's pixels), clear of the screen's edges and foot */
+function gdMarker(){if(ui.view!=="main"||typeof wallMarkers!=="function")return null;var W=ph.offsetWidth,H=ph.offsetHeight,best=null;
+  wallCardPoints().forEach(function(m){var s=poiScreen(m);if(s.x<40||s.x>W-40||s.y<90||s.y>H-170)return;var d=Math.hypot(s.x-W/2,s.y-H*.45);
     if(!best||d<best.d)best={id:m.id,name:L(m.name),x:s.x,y:s.y,d:d,middle:gdInMiddle(s.x,s.y)}});return best}
 /* the middle of the screen: the centre cell of a 3 × 3 grid (Ask about the view's own grid) */
 function gdInMiddle(x,y){var W=ph.offsetWidth,H=ph.offsetHeight;return x>=W/3&&x<=2*W/3&&y>=H/3&&y<=2*H/3}
 /* the ✦ wherever it shows outside a tour (on the wall the way into Ask about the view; on the card past the hero), and the point in the
    middle with its tour (a point with a card has one) */
-function gdGbtn(){if(ui.view!=="card"||G.on)return null;var g=ph.querySelector(".gbtn-wrap:not(.intour) .gbtn");if(!g||!g.getClientRects().length)return null;var B=gdPR(g);return{name:"the ✦",x:(B.l+B.r)/2,y:(B.t+B.b)/2,middle:false}}
-function gdCentral(){if(ui.view!=="card"||ui.stop!=="closed"||typeof camView!=="function")return null;var c=camView().central,W=ph.offsetWidth,H=ph.offsetHeight;
+function gdGbtn(){if(ui.view!=="main"||G.on)return null;var g=ph.querySelector(".gbtn-wrap:not(.intour) .gbtn");if(!g||!g.getClientRects().length)return null;var B=gdPR(g);return{name:"the ✦",x:(B.l+B.r)/2,y:(B.t+B.b)/2,middle:false}}
+function gdCentral(){if(ui.view!=="main"||ui.stop!=="closed"||typeof camView!=="function")return null;var c=camView().central,W=ph.offsetWidth,H=ph.offsetHeight;
   if(!c||c.x<40||c.x>W-40||c.y<90||c.y>H-170)return null;return{id:c.id,name:c.name,x:c.x,y:c.y,middle:c.where==="middle",tour:!!c.card,min:c.card?tourMinutes(c.id):null}}
 /* the moment, as the scheduler reads it */
-function gdOnWall(){return ui.view==="card"&&ui.stop==="closed"&&!G.on}
+function gdOnWall(){return ui.view==="main"&&ui.stop==="closed"&&!G.on}
 /* on a card: the sheet at Half or Full, or one of its pages (never the wall, Peek or the Demo Components page): where the cues live */
-function gdOnCard(){return ui.view==="card"?ui.stop==="half"||ui.stop==="full":ui.view!=="demo"}
+function gdOnCard(){return ui.view==="main"?ui.stop==="half"||ui.stop==="full":ui.view!=="demo"}
 /* the context's numbers (the page's moment and the simulator's both start from them): the pace for the visitor's options (Talkativeness,
    its cell by Audience × Visit length), the cue room, freshness, the learning, Lively, Solemn, Reduce Motion */
 function gdCtxBase(){var g=D.guidance,md=gdTodayMD();return{on:!!g.on,pace:gdPace(),cueRoom:+g.cueRoom||0,reduce:motionOf("cue")!=="play",tau:+g.freshTau,
@@ -84,7 +84,7 @@ function gdCtxBase(){var g=D.guidance,md=gdTodayMD();return{on:!!g.on,pace:gdPac
   today:md,solemnDay:gdSolemnDay(md)?gdDayWords(md):null}}
 /* round 7: on a Solemn point now: Places › Identity › Solemn point marks the marker's point (the Ribeira Palace): on its card, in a tour, or on
    the wall with that point in the middle (or no point in the middle); another point in the middle of the wall is not it */
-function gdSolemnNow(){if(!(ui.m&&D.poi.solemn))return false;if(ui.view==="card"&&ui.stop==="closed"&&!G.on){var c=gdCentral();return!c||c.id===(ui.m.poi||"painting")}return true}
+function gdSolemnNow(){if(!(ui.m&&D.poi.solemn))return false;if(ui.view==="main"&&ui.stop==="closed"&&!G.on){var c=gdCentral();return!c||c.id===(ui.m.poi||"painting")}return true}
 function gdContext(){var t=-Infinity,mv=G.gd.movedAt,wa=G.gd.wallAt,st=ph.querySelector(".stv"),sk=st&&(st.className.match(/\bst-(\w+)/)||[])[1];
   var speaking=!!(G.utter||G.timer||G.recAudio);
   var onCard=gdOnCard(),mo=G.gd.moment||null;
@@ -98,8 +98,8 @@ function gdContext(){var t=-Infinity,mv=G.gd.movedAt,wa=G.gd.wallAt,st=ph.queryS
     /* the tour: between two steps (as it moves on, nothing is said), its narration so far (since it started or the last Moment) and its last step next */
     plan:G.gd.plan,games:gdPrefs().games||"on",notNow:+P.gdVisitor.visit.notNow||0,sr:!!(LAB.gdSR),lang:langNow().lang,findOff:D.tour.tourFind&&!gdFindOnWall(D.tour.tourFind)?"the wall only: the card's point is not on the wall in view":null,
     tour:G.on?{paused:!!G.paused,between:mo==="between"||!!G.gd.between&&!speaking,step:G.i,stepId:D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].id,talked:Math.max(0,(performance.now()-(G.talkFrom||performance.now()))/1000),toEnd:!!(D.tour.guideSteps[G.i+1]&&D.tour.guideSteps[G.i+1].act==="end")}:null,
-    movedAt:mv,touchAt:G.gd.touchAt,cardAt:ui.view==="card"&&ui.stop!=="closed"?G.gd.cardAt:null,
-    onWall:gdOnWall(),where:ui.view!=="card"?"the phone shows "+ui.view:G.on?"the tour":ui.stop!=="closed"?"a card is open":"",
+    movedAt:mv,touchAt:G.gd.touchAt,cardAt:ui.view==="main"&&ui.stop!=="closed"?G.gd.cardAt:null,
+    onWall:gdOnWall(),where:ui.view!=="main"?"the phone shows "+ui.view:G.on?"the tour":ui.stop!=="closed"?"a card is open":"",
     marker:gdMarker(),gbtn:gdGbtn(),central:gdCentral(),covers:{},stillSince:Math.max(mv==null?t:mv,wa==null?t:wa),returning:P.gdVisitor.visits>1,tips:gdPrefs().tips,
     /* round 8: the first pages showing (the app's start): the scheduler is quiet */
     pages:G.gd.pages?(G.gd.pages.preview?"a page shown by the Editor":"the first pages"):null})}
@@ -120,12 +120,12 @@ function gdSlots(it,V,c,items){V=V||P.gdVisitor;var o=gdSlotsOf(it,V,c,items);o.
 /* the points in view as Ask about the view sees them once it is open (its panel hides the foot of the wall) */
 function gdViewOpen(){var k=overlayOn("ask");setOverlay("ask",true);try{return camView().pois}finally{setOverlay("ask",k)}}
 /* the hunt asks for a point in view (Ask about the view's own list), so the invitation names the same one; with no camera (the simulator) the wall's points */
-function gdHuntThing(){var Pl=ui.view==="card"&&typeof camView==="function"?gdViewOpen():(D.wall.wallPois||[]).map(function(p){return{id:p.id,name:L(p.name)}}),h=typeof camHuntPick==="function"&&Pl.length?camHuntPick(Pl):null;return h?h.name:""}
+function gdHuntThing(){var Pl=ui.view==="main"&&typeof camView==="function"?gdViewOpen():(D.wall.wallPois||[]).map(function(p){return{id:p.id,name:L(p.name)}}),h=typeof camHuntPick==="function"&&Pl.length?camHuntPick(Pl):null;return h?h.name:""}
 function gdSlotsOf(it,V,c,items){if(it.ptJokes)return{id:it.point,point:it.pointName||"",n:gdEverOf(V,it.id).shown||0,jokes:it.jokes,year:gdYearOf(it.point)};
   if(it.about==="point"){var n=(items||gdItems()).filter(function(o){return o.group===it.group}).reduce(function(a,o){return a+gdVisitOf(V,o.id).shown},0);
     return{id:it.point,point:it.pointName||"",card:!!it.card,n:n,year:gdYearOf(it.point)}}
   var nn=gdEverOf(V,it.id).shown||0;
-  if(it.about==="marker"){var mk=c===undefined&&ui.view==="card"?gdMarker():null;return mk?{id:mk.id,point:mk.name,year:gdYearOf(mk.id),n:nn}:{n:nn}}
+  if(it.about==="marker"){var mk=c===undefined&&ui.view==="main"?gdMarker():null;return mk?{id:mk.id,point:mk.name,year:gdYearOf(mk.id),n:nn}:{n:nn}}
   if(it.about!=="middle")return{n:nn};if(c===undefined)c=gdCentral();if(c&&c.tour)return{id:c.id,point:c.name,min:c.min,year:gdYearOf(c.id),n:nn};
   var p=(D.wall.wallPois||[]).filter(function(x){return x.card})[0];return{id:p&&p.id,point:p?L(p.name):"",min:tourMinutes(p&&p.id),year:p?gdYearOf(p.id):"",n:nn}}
 /* spoken (_3.8 decision 2): App as a bubble only; Content spoken once the visitor has heard the guide this visit, else a bubble */
@@ -204,7 +204,7 @@ function gdCueSeen(id){if(gdCueOn(id))gdStop("seen (4 s, or the pin tapped)","se
    On a card it walks the card (guidance/present.js's gdWalkCard, through the tour's steps); on the wall, one bubble says how the wall
    works and offers to open a card (gdHowWall). Its group Off: nothing (the entries are hidden too) */
 function gdWalk(from){var g=gdGroupById("howto");if(!g||g.on===false)return false;if(G.gd.cur)gdStop("the visitor asked for How to use the card");
-  if(ui.view==="card"&&ui.stop==="closed"&&!G.on){gdStart(gdHowWall(),"asked by the visitor ("+from+")",{pull:true,asked:true,ms:9000});return true}
+  if(ui.view==="main"&&ui.stop==="closed"&&!G.on){gdStart(gdHowWall(),"asked by the visitor ("+from+")",{pull:true,asked:true,ms:9000});return true}
   gdLog("shown","(pulled) How to use the card ("+from+"): "+g.items.filter(function(id){return D.guidance.items[id].on}).length+" steps on the card");gdWalkCard();return true}
 on("startTour.before",function(){G.gd.hold=false;if(G.gd.cur&&!G.gd.cur.pull)gdStop("the tour started")});on("runStep.before",function(){G.gd.between=false});on("stopTour.after",function(){G.gd.between=false});
 /* ----- round 7: the tour moves on to its next step (guide/tour.js's next asks next.answer): the scheduler is asked at that moment
@@ -408,7 +408,7 @@ function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";
   var first=!P.gdVisitor.pages;if(!later)G.gd.camPerm="ask";
   /* a first run: the audience not yet asked (Who's exploring asks again where it is asked), a new visitor's audience and visit length */
   if(first){var nv=profileDefaults();P.profile.asked=false;P.profile.audience=nv.audience;P.profile.length=nv.length}
-  goScreen("card",{stop:"closed"});renderPhone(false);
+  goScreen("main",{stop:"closed"});renderPhone(false);
   if(!first){gdLog("event","a later launch: no pages (seen at visit "+P.gdVisitor.pages.visit+"); the Opening message says Welcome back");return true}
   gdPagesStart(gdPagesRun());return true}
 function gdPagesStart(run,o){o=o||{};if(!run.length){gdPagesDone({how:false,skipped:false},"no page to show");return null}
@@ -417,7 +417,7 @@ function gdPagesStart(run,o){o=o||{};if(!run.length){gdPagesDone({how:false,skip
   if(!o.preview)gdLog("event","the first pages: "+run.map(gdPageName).join(" → ")+" → the wall (the scheduler is quiet while they run)");gdPagePaint(true);return G.gd.pages}
 /* an Editor's demo: one page shown, the run going on from it as the visitor would (no memory) */
 function gdPagesPreview(id,o){if(noDraw)return null;o=o||{};if(G.gd.pages)gdPagesEnd("another page shown",false);if(G.gd.cur)gdStop("a page shown");
-  if(G.on)stopTour();setOverlay("settings",false);setOverlay("menu",false);setOverlay("ask",false);goScreen("card",{stop:"closed"});renderPhone(false);
+  if(G.on)stopTour();setOverlay("settings",false);setOverlay("menu",false);setOverlay("ask",false);goScreen("main",{stop:"closed"});renderPhone(false);
   var run=gdPageDefs().filter(function(x){return x.page!=="wall"&&(x.on||x.id===id)}).map(function(x){return x.id}),i=run.indexOf(id);if(i<0){run=[id];i=0}
   return gdPagesStart(run,{i:i,cam:o.cam,preview:true})}
 function gdPagesNext(how){var Pl=G.gd.pages;if(!Pl)return;if(how)Pl.how=true;var n=gdPageNow();
@@ -513,7 +513,7 @@ function gdTourIn(steps){var l=langNow().lang,g=gdGroupById("ontour")||{},gp=gdG
 function gdQuizStep(st){var m=/^b:(.+)$/.exec(st&&st.ref||"");if(!m)return false;var b=byId(D.poi.card,m[1]);return!!(b&&b.kind==="Knowledge Check")}
 /* the wall only: the card's point and the find's point are both on the wall in view */
 function gdFindOnWall(fd){var W=(typeof curWall==="function"?curWall().pois:D.wall.wallPois)||[],me=ui.m&&ui.m.poi||"painting";return!!fd&&W.some(function(p){return p.id===me})&&W.some(function(p){return p.id===fd.point})}
-function gdPlanCtx(){return{solemn:gdSolemnNow()||!!(ui.m&&D.poi.solemn&&(G.on||ui.view==="card")),lively:guideLife()==="lively",sr:!!LAB.gdSR,games:gdPrefs().games||"on",notNow:+P.gdVisitor.visit.notNow||0}}
+function gdPlanCtx(){return{solemn:gdSolemnNow()||!!(ui.m&&D.poi.solemn&&(G.on||ui.view==="main")),lively:guideLife()==="lively",sr:!!LAB.gdSR,games:gdPrefs().games||"on",notNow:+P.gdVisitor.visit.notNow||0}}
 /* the steps a tour would play now (not started): the length and the lens (audiences/stepFits), the introduction when it is due */
 function gdStepsNow(){if(G.on&&!ui.howSaved)return D.tour.guideSteps;var st=(ui.fullSteps||D.tour.guideSteps).filter(function(x){return typeof stepFits!=="function"||stepFits(x)});
   if(D.guide.intro==="every"||(D.guide.intro==="first"&&!P.introSeen))st=[introStep()].concat(st);return st}

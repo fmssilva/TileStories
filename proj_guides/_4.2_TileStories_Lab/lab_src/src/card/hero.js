@@ -6,7 +6,7 @@ on("cardScreen.html",function(h){if(typeof inDemoCard!=="undefined"&&inDemoCard)
   var ey=D.poi.hero.eyebrow?L(D.poi.hero.eyebrow):L(UI.where),ln=D.poi.hero.line?L(D.poi.hero.line):L(UI.line);
   return h.replace("<small>"+esc(L(UI.where))+"</small><h2>","<small>"+esc(ey)+"</small><h2>").replace("</h2><p>"+esc(L(UI.line))+"</p>","</h2><p>"+esc(ln)+"</p>").replace(/<h2>The Ribeira Palace<\/h2>/,"<h2>"+esc(L(D.poi.hero.title))+"</h2>").replace(/(<div class="hero[^"]*" style="background-image:url\()[^)]*\)/,"$1"+IMG[D.poi.hero.pic]+");background-position:"+D.poi.hero.fx+"% "+D.poi.hero.fy+"%")});
 function heroH(){var H=devH();if(devLand())return 300;return Math.max(220,H-stopTop(ui.stop==="peek"||ui.stop==="closed"?"half":ui.stop))}
-function barAfterHero(){var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(!nb||ui.view!=="card"||!c.on||c.showFrom!=="hero"||ui.stop==="peek"||ui.stop==="closed")return;
+function barAfterHero(){var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(!nb||ui.view!=="main"||!c.on||c.showFrom!=="hero"||ui.stop==="peek"||ui.stop==="closed")return;
   var hero=scr.querySelector(".hero"),past=hero?scr.scrollTop>hero.offsetHeight-140:true;if(!past)nb.style.display="none";else if(D.poi.card.length>=c.minBlocks&&D.card.sections.filter(shownOnBar).length>=2)nb.style.display=""}
 on("renderPhone.after",function(keep){fitHero();heroPaint();barAfterHero();editorTools()});
 /* ----- guidance round 16b: a point's own picture, a crop of the wall painting around that point (the developer: the Torreão, the Terreiro
@@ -26,7 +26,7 @@ function heroCropBox(c,W,H){var z=kopt("Header","look")==="spotlight"?Math.max(1
   return{bw:bw,bh:bh,y:y,x:cx(0),x0:cx(12),x1:cx(-12)}}
 /* the hero's own picture, drawn again (after a redraw, and after the teaser's pictures); its width and height the screen's target ones
    (heroH: the phone may still be growing to its new size as it is drawn) */
-function heroPaint(h){h=h||scr.querySelector(".hero");if(!h||ui.view!=="card"&&ui.view!=="democard")return;var c=heroCropOf();h.classList.toggle("hcrop",!!c);
+function heroPaint(h){h=h||scr.querySelector(".hero");if(!h||ui.view!=="main"&&ui.view!=="democard")return;var c=heroCropOf();h.classList.toggle("hcrop",!!c);
   if(h.style.backgroundImage!=="none")h.style.backgroundImage="url("+IMG[D.poi.hero.pic]+")";if(!c)return;
   var W=devLand()?h.offsetWidth:devW(),H=ui.heroH||h.offsetHeight,b=heroCropBox(c,W,H),px=function(v){return v.toFixed(1)+"px"};
   h.style.backgroundSize=px(b.bw)+" "+px(b.bh);h.style.backgroundPosition=b.x+" "+px(b.y);h.style.setProperty("--hx0",b.x0);h.style.setProperty("--hx1",b.x1);h.style.setProperty("--hy",px(b.y))}
@@ -34,6 +34,6 @@ function heroPaint(h){h=h||scr.querySelector(".hero");if(!h||ui.view!=="card"&&u
 function heroPics(){return heroCropOf()||ui.m&&ui.m.poi&&ui.m.poi!=="painting"?[IMG[D.poi.hero.pic]]:[IMG[D.poi.hero.pic],IMG.g1,IMG.g3,IMG.g2]}
 scr.addEventListener("scroll",barAfterHero,{passive:true});
 /* ----- a change redraws in place: the hero keeps its height, what was on screen stays shown, the scroll stays ----- */
-function fitHero(){var hero=scr.querySelector(".hero");if(!hero||(ui.view!=="card"&&ui.view!=="democard"))return;
+function fitHero(){var hero=scr.querySelector(".hero");if(!hero||(ui.view!=="main"&&ui.view!=="democard"))return;
   if(ui.heroH){hero.style.transition="none";hero.style.height=ui.heroH+"px";void hero.offsetHeight;hero.style.transition=""}
   ui.heroH=heroH();hero.style.height=ui.heroH+"px"}

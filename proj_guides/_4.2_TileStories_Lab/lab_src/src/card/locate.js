@@ -30,11 +30,11 @@ var SEEN_MS=4000,SEEN=[];
 function seenLabel(o){SEEN.push(o)}
 setInterval(function(){if(document.hidden)return;SEEN.forEach(function(o){var lb=o.label();if(!lb||o.done()||!o.live())return;
   if(lb.style.visibility!=="hidden"&&!lb.classList.contains("ts-locate__label--fold")&&o.add(250)>=SEEN_MS)o.fold()})},250);
-seenLabel({label:locLabel,live:function(){return ui.view==="card"&&ui.stop!=="closed"&&ui.stop!=="peek"},done:function(){return ui.locFolded},add:function(ms){return ui.locShown+=ms},fold:foldLabel});
+seenLabel({label:locLabel,live:function(){return ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek"},done:function(){return ui.locFolded},add:function(ms){return ui.locShown+=ms},fold:foldLabel});
 on("renderPhone.after",function(keep){pinLift(false);
   var lb=locLabel();if(!lb)return;
   if(!gdCueOn("label"))lb.classList.add("ts-locate__label--fold");
   locFit()});/* while the sheet and the hero settle (650 ms after a stop change) the words are not in place: it waits */
-scr.addEventListener("scroll",function(){if(ui.view!=="card")return;pinLift(true);locFit()},{passive:true});
+scr.addEventListener("scroll",function(){if(ui.view!=="main")return;pinLift(true);locFit()},{passive:true});
 ph.addEventListener("click",function(e){if(e.target.closest(".ts-locate"))foldLabel()},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|D\\.card\\.ctl\\.locate\\.label"));

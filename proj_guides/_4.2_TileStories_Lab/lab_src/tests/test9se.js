@@ -38,8 +38,8 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
     D.guide.gbtn="${o.gbtn || 'both'}";D.guide.mascot=${o.mascot !== false};D.guide.look="ink";D.guide.voice.answers.spoken=false;
     G.gd.demo=false;gdChip(null);G.cam={open:false,answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("settings",false);setOverlay("menu",false);G.askOpen=false;
     D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;`;
-  const wall = 'setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderAll(false);';
-  const card = 'ui.view="card";ui.stop="full";renderAll(false);scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));';
+  const wall = 'setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderAll(false);';
+  const card = 'ui.view="main";ui.stop="full";renderAll(false);scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));';
   const show = (id) => `gdStart(gdItemNow("${id}"),"test",{pull:true,ms:60000});`;
   const LT = ['light', 'dark'];
 

@@ -99,8 +99,8 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     row("Try",'<div class="btnrow"><button class="del" type="button" data-azqtry="peek">Peek from behind a block</button><button class="del" type="button" data-azqtry="walk">Walk to the Torreão</button><button class="del" type="button" data-azqtry="think">Think</button></div>',"Peek: the mascot rises from behind the block’s top edge (a box that clips it).",true));
   return d.innerHTML});
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-azqtry]");if(!t)return;e.stopPropagation();var k=t.dataset.azqtry;
-  if(k==="peek"){if(!G.on){goScreen("card");if(ui.stop==="closed"||ui.stop==="peek")sheetTo("half");renderPhone(false)}azPeek()}
-  else if(k==="walk"){if(G.on)stopTour();goScreen("card");setOverlay("ask",true);sheetTo("closed");renderPhone(false);azWalk("torreao")}
+  if(k==="peek"){if(!G.on){goScreen("main");if(ui.stop==="closed"||ui.stop==="peek")sheetTo("half");renderPhone(false)}azPeek()}
+  else if(k==="walk"){if(G.on)stopTour();goScreen("main");setOverlay("ask",true);sheetTo("closed");renderPhone(false);azWalk("torreao")}
   else{if(!G.on)startTour();G.azThinkTill=performance.now()+3200}},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(azuStyle|azuWalk|"));
 /* the row's demo: a question on the wall, Azu walking to the point it lights */

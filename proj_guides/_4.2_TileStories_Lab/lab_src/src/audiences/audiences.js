@@ -9,7 +9,7 @@
    does not; On the first card, the card's own screen; Never, neither asks. An answer (a choice or Skip) is the point audience.asked.
    Unity: AudienceSettings.whereToAsk (an enum), read by the OnboardingController and the first card */
 COMP.s8onb=["Profiles","Who's exploring"];COMP.s8set=["Profiles","Audience in Settings"];COMP.s8look=["Profiles","Audience"];
-FOCUS.s8onb=["card",".hero","half"];FOCUS.s8set=["card",".hero","half"];FOCUS.s8look=["story",'[data-ref="r:r2"]',"full"];
+FOCUS.s8onb=["main",".hero","half"];FOCUS.s8set=["main",".hero","half"];FOCUS.s8look=["story",'[data-ref="r:r2"]',"full"];
 /* where Who's exploring is asked (round 8): the first pages, the first card, or never (every visitor on the default audience) */
 var AUD_WHERE=[["start","At the app's start"],["card","On the first card"],["never","Never (the default)"]];
 /* ----- what shows (merge P3.5b6, call 34): each block, story row, guide step and place carries its tags; core/scope.js has the one
@@ -31,7 +31,7 @@ on("renderPhone.before",function(keep,cx){var a=cx.aud=audienceNow(),A=D.app.aud
   /* the audience set: the point audience.set (the guidance logs it) */
   if(ui.audGd!==a){ui.audGd=a;emit("audience.set",a)}});on("renderPhone.after",function(keep,cx){
   var ctx=scopeNow();scr.querySelectorAll('[data-ref^="b:"],[data-ref^="r:"]').forEach(function(el){el.classList.toggle("tagout",!scopeShown(tagItem(el.dataset.ref),ctx))});
-  var ask=D.app.onboarding.askAudience==="card"&&!P.profile.asked&&ui.view==="card"&&ui.stop!=="closed"&&ui.stop!=="peek",ob=ph.querySelector(".onb:not(.onb-start)");if(!ask&&ob)ob.remove();else if(ask&&!ob)onbShow()});
+  var ask=D.app.onboarding.askAudience==="card"&&!P.profile.asked&&ui.view==="main"&&ui.stop!=="closed"&&ui.stop!=="peek",ob=ph.querySelector(".onb:not(.onb-start)");if(!ask&&ob)ob.remove();else if(ask&&!ob)onbShow()});
 /* ----- the first card: "Who's exploring?" One screen, two choices, Skip = the default audience (Expert) ----- */
 /* each audience's UI icon (components/registry.js's UI_ICONS) */
 var AUDICON={expert:"expert",fun:"people"};
@@ -76,6 +76,6 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.ca
    First pages); On the first card: the card's screen; Never: no question, a chip says so */
 function audWhereShow(){var w=D.app.onboarding.askAudience;P.profile.asked=false;
   if(w==="start"){gdPagesPreview("pg_aud");return}
-  if(w==="never"){P.profile.asked=true;goScreen("card",{stop:"half"});renderPhone(false);gdChip("Where to ask · Never: no question, every visitor is "+AUDN[D.app.defaultAudience]);setTimeout(function(){gdChip(null)},3200);return}
-  goScreen("card");if(ui.stop==="closed"||ui.stop==="peek")sheetTo("half");renderPhone(false)}
+  if(w==="never"){P.profile.asked=true;goScreen("main",{stop:"half"});renderPhone(false);gdChip("Where to ask · Never: no question, every visitor is "+AUDN[D.app.defaultAudience]);setTimeout(function(){gdChip(null)},3200);return}
+  goScreen("main");if(ui.stop==="closed"||ui.stop==="peek")sheetTo("half");renderPhone(false)}
 rowDemos({"D.app.onboarding.askAudience":{stop:"half",act:function(){audWhereShow()},ring:".onb|.gdchip"}});

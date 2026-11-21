@@ -29,7 +29,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const reset = 'if(G.on)stopTour();closeOverlays();stateHide();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;P.profile.lang="en";' +
     'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";P.profile.audience="expert";D.wall.theme={};' +
     'Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
-    'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"half",reset:true});ui.tab="card";ui.level=9;ui.op={s5states:true};renderAll(false);""';
+    'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"half",reset:true});ui.tab="card";ui.level=9;ui.op={s5states:true};renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
     await R('var st=document.createElement("style");st.textContent=".stv .ts-message--banner{color:#2B2B2B!important}.hintring{animation-duration:1.3s!important}.gpop{border-radius:14px!important;background:#FFFFFF!important}.lensbar .lbl{font-size:12px!important}";document.head.appendChild(st);delete UI_ICONS.frame;""');
@@ -81,8 +81,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     await R('cuePlace("term");""'); await W(1000);
     const glow = await J('(function(){var g=scr.querySelector(".gterm");var d=hintTerm(g);var c=getComputedStyle(g);return JSON.stringify({anim:c.animationName,dur:c.animationDuration,ease:c.animationTimingFunction,bg:c.backgroundColor,hold:d})})()');
     await W(2400);
-    const strip = await J('(function(){goScreen("card",{stop:"full"});renderPhone(false);var s=scr.querySelector(".el-car,.hstrip");if(!s){goScreen("story");renderPhone(false);s=scr.querySelector(".el-car,.hstrip")}if(!s)return"null";var r=hintStrip(s),a=s.getAnimations()[0],t=a&&a.effect.getTiming();return JSON.stringify({ret:r,dur:t&&t.duration,ease:t&&t.easing})})()');
-    const sweep = await J('(function(){var b=scr.querySelector("[data-ba]");if(!b){goScreen("card",{stop:"full"});renderPhone(false);b=scr.querySelector("[data-ba]")}return JSON.stringify({ret:b?hintSweep(b):null,skipBa:D.guidance.items.ba.reduce==="skip"&&motionOf("cue")!=="play"?0:1,skipStrip:D.guidance.items.strip.reduce==="skip"&&motionOf("cue")!=="play"?0:1})})()');
+    const strip = await J('(function(){goScreen("main",{stop:"full"});renderPhone(false);var s=scr.querySelector(".el-car,.hstrip");if(!s){goScreen("story");renderPhone(false);s=scr.querySelector(".el-car,.hstrip")}if(!s)return"null";var r=hintStrip(s),a=s.getAnimations()[0],t=a&&a.effect.getTiming();return JSON.stringify({ret:r,dur:t&&t.duration,ease:t&&t.easing})})()');
+    const sweep = await J('(function(){var b=scr.querySelector("[data-ba]");if(!b){goScreen("main",{stop:"full"});renderPhone(false);b=scr.querySelector("[data-ba]")}return JSON.stringify({ret:b?hintSweep(b):null,skipBa:D.guidance.items.ba.reduce==="skip"&&motionOf("cue")!=="play"?0:1,skipStrip:D.guidance.items.strip.reduce==="skip"&&motionOf("cue")!=="play"?0:1})})()');
     return { tip, glow, strip, sweep };
   };
   const pulseS = (await tok('animation-duration', '--ts-duration-pulse')), slowS = await tok('animation-duration', '--ts-duration-slow'), easeIO = await tok('animation-timing-function', '--ts-ease-in-out');
@@ -128,7 +128,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [panels] ----------
   const panBad = [];
   await prof('premium', 'light');
-  await R('closeOverlays();goScreen("card",{stop:"full"});renderPhone(false);""'); await W(400);
+  await R('closeOverlays();goScreen("main",{stop:"full"});renderPhone(false);""'); await W(400);
   await tap('#ph [data-act="cardsettings"]');
   const vs = await J('(function(){var v=ph.querySelector(".vset");if(!v)return"null";var c=getComputedStyle(v);return JSON.stringify({sheet:v.classList.contains("ts-sheet"),seg:v.querySelectorAll(".ts-seg").length,sw:v.querySelectorAll(".ts-switch").length,bg:c.backgroundColor,r:c.borderTopLeftRadius,head:!!v.querySelector(".ts-sheet__head [data-vset-close]")})})()');
   if (!vs || !vs.sheet || vs.seg < 6 || vs.sw < 1 || !vs.head || vs.bg !== await tok('background-color', '--ts-sheet-open') || vs.r !== await tok('border-top-left-radius', '--ts-radius-xl')) panBad.push('settings ' + JSON.stringify(vs));
@@ -136,7 +136,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const dark = await J('JSON.stringify({checked:(ph.querySelector(\'.vset [data-prof="mode|dark"]\')||{getAttribute:function(){}}).getAttribute("aria-checked"),bg:getComputedStyle(ph.querySelector(".vset")).backgroundColor})');
   if (dark.checked !== 'true' || dark.bg !== await tok('background-color', '--ts-sheet-open')) panBad.push('settings dark ' + JSON.stringify(dark));
   await tap('#ph .vset [data-vset-close]'); await prof('premium', 'light', 's');
-  await R('goScreen("card",{stop:"full"});renderAll(false);var h=scr.querySelector(".lensbar");if(h)h.scrollIntoView({block:"center"});""'); await W(300);
+  await R('goScreen("main",{stop:"full"});renderAll(false);var h=scr.querySelector(".lensbar");if(h)h.scrollIntoView({block:"center"});""'); await W(300);
   const lens = await J('(function(){var l=scr.querySelector(".lensbar");if(!l)return"null";var b=l.querySelector(".lbl");return JSON.stringify({row:!!l.querySelector(".ts-chiprow .ts-chip[data-lens]"),chips:l.querySelectorAll(".ts-chip").length,lbl:parseFloat(getComputedStyle(b).fontSize),min:Math.min.apply(null,[].map.call(l.querySelectorAll("*"),function(e){return[].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()})?parseFloat(getComputedStyle(e).fontSize):99}))})})()');
   const eyeS = parseFloat(await tok('font-size', '--ts-size-eyebrow'));
   if (!lens || !lens.row || lens.chips < 4 || lens.lbl !== eyeS || lens.min < 13) panBad.push('see it as ' + JSON.stringify(lens) + ' eyebrow ' + eyeS);
@@ -147,18 +147,18 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await p.locator('#ph .onb [data-onb="fun"]').click(); await W(400);
   /* a tap on Fun changes no design (call 37 a: the audience changes only content): no ornament, the opener's eyebrow and the phone's
      classes as Expert's */
-  const eyeOf = async () => { await R('goScreen("card",{stop:"full"});renderAll(false);""'); await W(300); return J('(function(){var e=scr.querySelector(".ts-opener__eyebrow");return JSON.stringify({aud:audienceNow(),orn:ph.dataset.orn||"",cls:ph.className,bg:e?getComputedStyle(e,"::before").backgroundImage+" | "+getComputedStyle(e,"::before").backgroundColor:null})})()') };
+  const eyeOf = async () => { await R('goScreen("main",{stop:"full"});renderAll(false);""'); await W(300); return J('(function(){var e=scr.querySelector(".ts-opener__eyebrow");return JSON.stringify({aud:audienceNow(),orn:ph.dataset.orn||"",cls:ph.className,bg:e?getComputedStyle(e,"::before").backgroundImage+" | "+getComputedStyle(e,"::before").backgroundColor:null})})()') };
   const ornFun = await eyeOf(); await R('setProfile("audience","expert");""'); const ornExp = await eyeOf();
   if (ornFun.aud !== 'fun' || ornExp.aud !== 'expert' || ornFun.orn || ornFun.bg === null || ornFun.bg !== ornExp.bg || ornFun.cls !== ornExp.cls) panBad.push('fun look ' + JSON.stringify([ornFun, ornExp]));
-  await R('setProfile("audience","expert");renderAll(true);goScreen("card",{stop:"closed"});renderPhone(false);""'); await W(400);
-  await tap('#ph .xp-open .ts-btn'); await W(300);
+  await R('setProfile("audience","expert");renderAll(true);goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(400);
+  await tap('#ph .mn-bar [data-navsec="explore"]'); await W(300);
   const xp = await J('(function(){var x=scr.querySelector(".xp");if(!x)return"null";return JSON.stringify({rows:x.querySelectorAll(".ts-list .ts-row[data-xpopen]").length,pois:poiList().length,close:!!x.querySelector(".ts-ibtn[data-xpwall]"),bg:getComputedStyle(x).backgroundColor,title:getComputedStyle(x.querySelector(".xp-h b")).fontSize})})()');
   if (!xp || xp.rows !== xp.pois || !xp.close || xp.bg !== await tok('background-color', '--ts-bg') || xp.title !== await tok('font-size', '--ts-size-display')) panBad.push('explore ' + JSON.stringify(xp));
   ok('[panels] Settings (a real tap on the card\'s disc: the sheet at Full, its segmented groups and the feedback switch, the sheet\'s ground and radius; a tap on Dark checks it), See it as at Text S (the chip row and chips, its label the eyebrow role, nothing under 13), Who\'s exploring (the Try row: two option cards with their icons, Skip a text button, the title role; a tap on Fun changes no design: no ornament, the eyebrow and the classes as Expert\'s), Explore (a tap on the wall\'s button: one row per point in the list, the close an icon button, the page ground, the display title)',
     panBad.length === 0, panBad.slice(0, 5));
 
   // ---------- [assets] ----------
-  await R('closeOverlays();goScreen("card",{stop:"half"});ui.tab="card";ui.level=0;ui.op={};renderAll(false);""'); await W(300);
+  await R('closeOverlays();goScreen("main",{stop:"half"});ui.tab="card";ui.level=0;ui.op={};renderAll(false);""'); await W(300);
   let clicks = 0; const click = async sel => { await tap(sel); clicks++ };
   await click('.utabs [data-tab="app"]');
   await click('#ed [data-fo="n:1.2"] > summary');

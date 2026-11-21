@@ -15,7 +15,7 @@ const url = labUrl('#probe');
   const edClick = async (sel, o) => { await openAbove(sel); await p.locator(sel).first().click(o); };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   // round 7: a change to an Editor row shows its demo on the phone; this test changes rows mid-scene, so it keeps the phone as it set it
-  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;sampleFn=null;ui.view="card";ui.stop="half";renderAll(false);ui.tab="guide";renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\').open=true;startTour();pauseTour()'); await W(800);
+  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;sampleFn=null;ui.view="main";ui.stop="half";renderAll(false);ui.tab="guide";renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\').open=true;startTour();pauseTour()'); await W(800);
   // 1. Size: the row, Medium by default; each choice resizes the guide's Azu (the drawing and the shader's canvas)
   const opts = await R('Array.from(ed.querySelectorAll(\'[data-set="@D.guide.azuSize"]\')).map(function(b){return b.textContent+(b.getAttribute("aria-pressed")==="true"?"*":"")})');
   ok('Mascot: Size offers Small, Medium (chosen) and Large', opts.join('|') === 'Small|Medium*|Large', opts);

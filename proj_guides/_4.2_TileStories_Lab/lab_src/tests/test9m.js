@@ -25,8 +25,8 @@ const url = labUrl('#probe');
   await R('window.__g0=JSON.stringify(D.guidance)');
   const base = 'if(G.gd.pages)gdPagesEnd("test",false);D.guidance=JSON.parse(window.__g0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="expert";D.app.onboarding.askAudience="card";P.profile.asked=true;D.guide.life="lively";D.guide.gbtn="both";D.guide.mascot=true;D.guide.ask="search";D.guide.voice.answers.spoken=false;D.agent.pol.show_how="auto";G.gd.demo=false;G.gd.camPerm="allowed";gdChip(null);setOverlay("try",false);G.gd.tryShow=null;';
   /* the push rests (only The start speaks), a first visit on the wall, the clock by hand */
-  const fresh = async (extra) => { await R(base + 'gdGroupById("inview").on=false;D.guidance.items.gbhint.on=false;gdGroupById("card").on=false;gdKindById("fun").on=false;if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null,turn:null};setOverlay("ask",false);G.agTurn=null;setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;ph.querySelectorAll(".gdtoast").forEach(function(x){x.remove()});' + (extra || '')); await W(100); };
-  const past = 'ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=900;fabLayer();';
+  const fresh = async (extra) => { await R(base + 'gdGroupById("inview").on=false;D.guidance.items.gbhint.on=false;gdGroupById("card").on=false;gdKindById("fun").on=false;if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null,turn:null};setOverlay("ask",false);G.agTurn=null;setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;ph.querySelectorAll(".gdtoast").forEach(function(x){x.remove()});' + (extra || '')); await W(100); };
+  const past = 'ui.view="main";ui.stop="full";renderPhone(false);scr.scrollTop=900;fabLayer();';
   const menuItems = 'var m=ph.querySelectorAll(".gbmenu [data-gbgo]");[[].map.call(m,function(b){return b.dataset.gbgo}).join(),[].map.call(m,function(b){return Math.round(b.getBoundingClientRect().height*ph.offsetHeight/ph.getBoundingClientRect().height)})]';
   const rowsNow = '[].map.call(ph.querySelectorAll(".gdtry .gdtry-row"),function(r){return r.dataset.gdtryrow+(r.classList.contains("done")?"+":"")})';
   /* where Show me played: its gesture, the screen, and the finger's end inside the target's box (its tip rests at the edge) */
@@ -170,7 +170,7 @@ const url = labUrl('#probe');
 
   lap('before 9');
   // ---------- 9. Settings › The guide's link; Fewer like this's toast; the rest as before ----------
-  await fresh('ui.view="card";ui.stop="half";renderPhone(false);setOverlay("settings",true);renderPhone(false)');
+  await fresh('ui.view="main";ui.stop="half";renderPhone(false);setOverlay("settings",true);renderPhone(false)');
   // Things to try is the guide's slot's own button after the Tips group (settingsSlot.guide, merge P3.4: no longer inside .vtips)
   const st = await R('var v=ph.querySelector(".vset"),t=v&&v.querySelector(".vtry"),a=v&&v.querySelector(".vtips .vagain");[!!t,t&&t.textContent.indexOf("Things to try")===0,!!(a&&t&&a.compareDocumentPosition(t)&4),Math.round(t.getBoundingClientRect().height*ph.offsetHeight/ph.getBoundingClientRect().height),v.querySelectorAll("[data-gdpref]").length]');
   await p.locator('#ph .vset [data-gdpref="tips|off"]').click(); await W(150); const st2 = await R('[gdPrefs().tips,!!ph.querySelector(".vset .vnote")]'); await R('gdPrefs().tips="all";renderPhone(true)');

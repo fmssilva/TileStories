@@ -5,10 +5,10 @@ const url = labUrl('#probe');
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(500);
+  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(500);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guide.azuStyle=scopeFull("D.guide.azuStyle","light");ui.view="card";ui.stop="full";renderAll(false)');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guide.azuStyle=scopeFull("D.guide.azuStyle","light");ui.view="main";ui.stop="full";renderAll(false)');
   // 1. the tile of light draws in the guide's Azu
   await R('startTour()'); await p.waitForTimeout(900);
   const g1 = await R('var m=ph.querySelector(".mascot");[!!m.querySelector("canvas.azgl"),getComputedStyle(m.querySelector("svg")).display,AzuGL.pixel()]');
@@ -22,7 +22,7 @@ const url = labUrl('#probe');
   // set and read in one call: the tour's own lip timer runs between two calls and would close the mouth again
   ok('The mouth opens with the words (the same shapes as the 2D Azu)', await R('azMouth(ph.querySelector(".mascot"),"A");AzuGL.get("talk")') === 1);
   // 3. peek: from behind the block's top edge
-  await R('stopTour();ui.view="card";ui.stop="full";renderPhone(false);var el=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(el)'); await p.waitForTimeout(900);
+  await R('stopTour();ui.view="main";ui.stop="full";renderPhone(false);var el=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(el)'); await p.waitForTimeout(900);
   const pk = await R('var x=ph.querySelector(".azpeek"),e=scr.querySelector(\'[data-ref="b:b_facts"]\');x?[Math.round(x.getBoundingClientRect().bottom-e.getBoundingClientRect().top),x.classList.contains("up"),getComputedStyle(x).overflow,!!x.querySelector("canvas")]:null');
   ok('Peek: Azu rises in a box whose bottom is the block\'s top edge (it clips), so it comes from behind the block', pk && Math.abs(pk[0]) <= 2 && pk[1] && pk[2] === 'hidden' && pk[3], pk);
   await p.waitForTimeout(3600);

@@ -14,7 +14,7 @@ const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu_tile.gl
   const openAbove = async sel => { for (let i = 0; i < 8; i++) { const m = await p.evaluate(s => LAB.run(`(function(){var b=document.querySelector(${JSON.stringify(s)});if(!b)return false;var ds=[];for(var d=b.closest("details");d;d=d.parentElement&&d.parentElement.closest("details"))ds.unshift(d);var c=ds.filter(function(d){return!d.open})[0];if(!c)return false;c.querySelector(":scope > summary").setAttribute("data-t21","1");return true})()`), sel); if (!m) return; await p.locator('summary[data-t21="1"]').first().click(); await p.evaluate(() => LAB.run('document.querySelectorAll("[data-t21]").forEach(function(x){x.removeAttribute("data-t21")});""')); await p.waitForTimeout(120); } };
   const edClick = async (sel, o) => { await openAbove(sel); await p.locator(sel).first().click(o); };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;sampleFn=null;ui.view="card";ui.stop="half";renderAll(false)');
+  await R('D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;sampleFn=null;ui.view="main";ui.stop="half";renderAll(false)');
   // 1. the Editor: Mascot source with 3D model (GLB); choosing it loads the model
   await R('ui.tab="guide";ui.op["gt:tools"]=true;renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\').open=true'); // round 14: Model tools opened too
   const src = await R('Array.from(ed.querySelectorAll(\'[data-set="@D.guide.azuStyle"]\')).map(function(b){return b.textContent})');
@@ -82,7 +82,7 @@ const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu_tile.gl
   await p.close();
   await p2.goto(url, { waitUntil: 'domcontentloaded', timeout: 150000 }); await p2.waitForFunction(() => window.LAB, null, { timeout: 150000 }); // round 21: 150 s as the other files (a second page after the 3D import starts slower)
   const R2 = s => p2.evaluate(x => LAB.run(x), s);
-  await R2('D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;ui.view="card";ui.stop="half";D.guide.azuStyle=scopeFull("D.guide.azuStyle","glb");renderAll(false);ui.tab="guide";renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\')&&(ed.querySelector(\'[data-fo="s7mascot"]\').open=true);startTour()');
+  await R2('D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;ui.view="main";ui.stop="half";D.guide.azuStyle=scopeFull("D.guide.azuStyle","glb");renderAll(false);ui.tab="guide";renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\')&&(ed.querySelector(\'[data-fo="s7mascot"]\').open=true);startTour()');
   await p2.waitForFunction(() => LAB.run('Azu3D.state().failed'), null, { timeout: 30000 }).catch(() => {});
   const off = await R2('[Azu3D.state().failed,!!ph.querySelector(".mascot"),!ph.querySelector(".az3d"),/Could not load three\\.js/.test(ed.textContent)]');
   ok('No network: the Editor says the model could not load, the guide keeps its Azu', off.every(Boolean), off);

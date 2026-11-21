@@ -22,7 +22,7 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('undoSnap=function(){return false}'); console.log('MUTATION: the Editor\'s changes take no step'); }
-  await R('P.guide.mute=true;P.introSeen=true;D.guidance.on=false;D.card.hints.on=false;ui.view="card";ui.stop="half";renderAll(false);""'); await W(500);
+  await R('P.guide.mute=true;P.introSeen=true;D.guidance.on=false;D.card.hints.on=false;ui.view="main";ui.stop="half";renderAll(false);""'); await W(500);
 
   // ---------- [roots] ----------
   const roots = JSON.parse(await R('JSON.stringify({S:typeof S,D:Object.keys(D),P:typeof P,ui:typeof ui,LAB:typeof LAB,run:typeof LAB.run})'));
@@ -50,7 +50,7 @@ const url = labUrl('#probe');
   await R('undo();""'); await W(200);
 
   // ---------- [undo] typing a field: one step; Ctrl+Z / Ctrl+Y outside it; inside it, the field's own ----------
-  await R('undoPast.length=0;undoFuture.length=0;emit("undo.changed");ui.tab="places";ui.level=9;ui.op={};ui.sel.page="header";renderEditor();ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(500);
+  await R('undoPast.length=0;undoFuture.length=0;emit("undo.changed");ui.tab="places";ui.level=9;ui.op={};ui.sel.page="header";renderEditor();ui.view="main";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(500);
   const title0 = await R('L(D.poi.hero.title)');
   const inp = p.locator('input[data-path="D.poi.hero.title.en"]').first();
   await inp.scrollIntoViewIfNeeded(); await inp.click(); await p.keyboard.press('End'); await p.keyboard.type(' Undo test', { delay: 30 }); await W(200);
@@ -71,7 +71,7 @@ const url = labUrl('#probe');
   await R('undo();""'); await W(200);
 
   // ---------- [undo] the wall's Default Mode (App tab): its Editor change also darkens the phone; undone, the phone is light again ----------
-  await R('undoPast.length=0;undoFuture.length=0;emit("undo.changed");P.profile.mode="phone";D.app.theme.mode="light";ui.tab="app";ui.level=9;ui.op={};ui.view="card";ui.stop="half";renderAll(false);""'); await W(300);
+  await R('undoPast.length=0;undoFuture.length=0;emit("undo.changed");P.profile.mode="phone";D.app.theme.mode="light";ui.tab="app";ui.level=9;ui.op={};ui.view="main";ui.stop="half";renderAll(false);""'); await W(300);
   const dk = p.locator('[data-set="@D.app.theme.mode"][data-v="dark"]').first();
   await dk.scrollIntoViewIfNeeded(); await dk.click(); await W(300);
   const m1 = await R('[D.app.theme.mode,themeMode(),ph.classList.contains("ts-mode-dark")].join()');
@@ -89,7 +89,7 @@ const url = labUrl('#probe');
   ok('[undo] at most 300 steps are kept', await R('var b=JSON.stringify(D);for(var i=0;i<310;i++)undoSnap(b.replace("\\"svForget\\":\\"7\\"","\\"svForget\\":\\""+i+"\\""));var n=undoPast.length;undoPast.length=0;undoFuture.length=0;emit("undo.changed");n===300'));
 
   // ---------- [never] the visitor's choices, a tap on the phone, the self-test's walk ----------
-  await R('ui.view="card";ui.stop="half";setOverlay("settings",true);renderAll(false);""'); await W(500);
+  await R('ui.view="main";ui.stop="half";setOverlay("settings",true);renderAll(false);""'); await W(500);
   const d0 = await R('JSON.stringify(D)');
   await p.locator('#ph [data-gset="speed|1.25"]').first().click(); await W(200); await p.locator('#ph [data-gset="voice|device"]').first().click(); await W(200);
   await p.locator('#ph [data-prof="mode|dark"]').first().click(); await W(200);

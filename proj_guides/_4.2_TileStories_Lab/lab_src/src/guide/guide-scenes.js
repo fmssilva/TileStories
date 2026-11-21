@@ -9,8 +9,8 @@ function gsWait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 function gsSize(sel){var e=ph.querySelector(sel);if(!e)return[0,0];var q=ph.getBoundingClientRect().height/ph.offsetHeight,r=e.getBoundingClientRect();return[Math.round(r.width/q),Math.round(r.height/q)]}
 function gsSpeaking(){return!!(G.utter||G.timer||G.recAudio)}
 /* the set-ups: the card at Full, the tour at a step (the dock at a height), or the card scrolled past the hero */
-function gsTour(id,h){setWall("ribeira");goScreen("card",{stop:"full"});P.introSeen=true;renderPhone(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id===id});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH=h||"mini";renderGuide()}
-function gsPast(){setWall("ribeira");goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=900;fabLayer()}
+function gsTour(id,h){setWall("ribeira");goScreen("main",{stop:"full"});P.introSeen=true;renderPhone(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id===id});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH=h||"mini";renderGuide()}
+function gsPast(){setWall("ribeira");goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=900;fabLayer()}
 /* the ✦ past the hero, once the card has settled (it may still be rising): set up again until it shows, at most 2 s */
 function gsGbtn(){var t0=performance.now();return new Promise(function(res){(function w(){if(ph.querySelector(".gbtn")||performance.now()-t0>2000){res(!!ph.querySelector(".gbtn"));return}if(!G.on){scr.scrollTop=900;fabLayer()}setTimeout(w,150)})()})}
 /* waits until the voice reaches word k of the line (or ms pass) */

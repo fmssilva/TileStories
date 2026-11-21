@@ -23,13 +23,13 @@ const url = labUrl('#probe');
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1600, height: 1100 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url, { timeout: 120000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 120000 }); await p.waitForTimeout(800);
+  await p.goto(url, { timeout: 120000 }); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 120000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(800);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
   const M = !!process.env.MUTATE;
 
   // ---------- [dev-only] first: a fresh page is the visitor's view ----------
-  const tileNow = () => R('goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=0;!!scr.querySelector(".testtile")');
+  const tileNow = () => R('goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=0;!!scr.querySelector(".testtile")');
   const fresh = await tileNow();
   if (M) { await R('testTileShown=function(){return!!LAB.test.on};""'); console.log('MUTATION: the tile ignores the tab'); }
   await p.click('.utabs [data-tab="card"]'); await W(300);
@@ -47,23 +47,23 @@ const url = labUrl('#probe');
   if (M) { await R('var st=document.createElement("style");st.textContent=".ts-navbar{background:#E0E0E0!important}";document.head.appendChild(st);""'); console.log('MUTATION: the bar paints a literal ground'); }
   await R('LAB.rowDemo=false;D.card.hints.on=false;D.guidance.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";ui.device="phone_p";pointOpen("painting");""');
   const PARTS = [
-    ['sheet', 'sheet', 'goScreen("card",{stop:"half"});renderPhone(false);', '#scr.ts-sheet.ts-sheet--placed', 1],
-    ['grabber', 'sheet', 'goScreen("card",{stop:"half"});renderPhone(false);', '#grab.ts-sheet__grab'],
-    ['peek row', 'sheet', 'goScreen("card",{stop:"peek"});renderPhone(false);', '.ts-sheet__head--peek'],
-    ['next card peek', 'chip', 'D.card.cardCfg.peekNext=true;goScreen("card",{stop:"peek"});renderPhone(false);', '.ts-peeknext .ts-chip'],
-    ['close and settings over the hero', 'topBar', 'D.card.cardCfg.peekNext=false;goScreen("card",{stop:"half"});renderPhone(false);', '#scr > .ts-topbar--over-media'],
-    ['top band', 'topBar', 'goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=900;topBand();', '#topband > .ts-topbar'],
-    ['Navigation Bar', 'navBar', 'goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=900;barAfterHero();', '#navbar.ts-navbar'],
-    ['sticky action', 'button', 'D.card.ctl.sticky="shown";goScreen("card",{stop:"half"});renderPhone(false);', '.card-sticky > .ts-btn'],
-    ['Locate pin', 'locatePin', 'D.card.ctl.sticky="auto";goScreen("card",{stop:"half"});renderPhone(false);scr.scrollTop=700;', '.ts-locate'],
-    ['Open Row', 'openRow', 'goScreen("card",{stop:"full"});renderPhone(false);', '#scr .ts-openrow'],
-    ['section opener', 'sectionOpener', 'goScreen("card",{stop:"full"});renderPhone(false);', '#scr .gsec > .ts-opener'],
-    ['Next up', 'nextUp', 'goScreen("card",{stop:"full"});renderPhone(false);', '#scr .ts-nextup'],
-    ['block frame (Cards)', 'blockFrame', 'D.card.secCfg.look="cards";goScreen("card",{stop:"full"});renderPhone(false);', '#scr .gsec.ts-frame--section', 1],
+    ['sheet', 'sheet', 'goScreen("main",{stop:"half"});renderPhone(false);', '#scr.ts-sheet.ts-sheet--placed', 1],
+    ['grabber', 'sheet', 'goScreen("main",{stop:"half"});renderPhone(false);', '#grab.ts-sheet__grab'],
+    ['peek row', 'sheet', 'goScreen("main",{stop:"peek"});renderPhone(false);', '.ts-sheet__head--peek'],
+    ['next card peek', 'chip', 'D.card.cardCfg.peekNext=true;goScreen("main",{stop:"peek"});renderPhone(false);', '.ts-peeknext .ts-chip'],
+    ['close and settings over the hero', 'topBar', 'D.card.cardCfg.peekNext=false;goScreen("main",{stop:"half"});renderPhone(false);', '#scr > .ts-topbar--over-media'],
+    ['top band', 'topBar', 'goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=900;topBand();', '#topband > .ts-topbar'],
+    ['Navigation Bar', 'navBar', 'goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=900;barAfterHero();', '#navbar.ts-navbar'],
+    ['sticky action', 'button', 'D.card.ctl.sticky="shown";goScreen("main",{stop:"half"});renderPhone(false);', '.card-sticky > .ts-btn'],
+    ['Locate pin', 'locatePin', 'D.card.ctl.sticky="auto";goScreen("main",{stop:"half"});renderPhone(false);scr.scrollTop=700;', '.ts-locate'],
+    ['Open Row', 'openRow', 'goScreen("main",{stop:"full"});renderPhone(false);', '#scr .ts-openrow'],
+    ['section opener', 'sectionOpener', 'goScreen("main",{stop:"full"});renderPhone(false);', '#scr .gsec > .ts-opener'],
+    ['Next up', 'nextUp', 'goScreen("main",{stop:"full"});renderPhone(false);', '#scr .ts-nextup'],
+    ['block frame (Cards)', 'blockFrame', 'D.card.secCfg.look="cards";goScreen("main",{stop:"full"});renderPhone(false);', '#scr .gsec.ts-frame--section', 1],
     ['page top bar', 'topBar', 'D.card.secCfg.look="open";goScreen("story");renderPhone(false);', '#scr > .ts-topbar'],
     ['page chips', 'chipRow', 'goScreen("story");renderPhone(false);', '.card-pagechips > .ts-chiprow'],
     ['page foot', 'pageFoot', 'goScreen("story");renderPhone(false);', '#scr .ts-pagefoot'],
-    ['Contents', 'sheet', 'goScreen("card",{stop:"full"});setOverlay("contents",true);renderPhone(false);', '.card-contents.ts-sheet'],
+    ['Contents', 'sheet', 'goScreen("main",{stop:"full"});setOverlay("contents",true);renderPhone(false);', '.card-contents.ts-sheet'],
   ];
   const tokens = () => R(`(function(){var v=themeResolve(themeMode(),Object.assign({},themePicks(),{text:profileNow().text})),c={},l={};Object.keys(v).forEach(function(n){var x=String(v[n]);if(themeRgba(x))c[themeCss(x,"colours").replace(/\\s+/g,"")]=n;else if(/^-?[0-9.]+(px|%)$/.test(x))l[x]=n});return JSON.stringify({c:c,l:l})})()`).then(JSON.parse);
   const readPart = (sel, rootOnly) => R(`(function(){var root=document.querySelector('${sel}');if(!root)return"null";var out=[];[root].concat(${rootOnly ? 1 : 0}?[]:[].slice.call(root.querySelectorAll("*"))).forEach(function(e){var cn=typeof e.className==="string"?e.className:"";
@@ -84,7 +84,7 @@ const url = labUrl('#probe');
       (await readPart(sel, rootOnly) || []).forEach(x => { const isC = x.k === 'color' || x.k === 'background'; if (isC ? !tok.c[x.v] : !tok.l[x.v]) strays.push(`${look}/${mode} ${name} ${x.el} ${x.k} ${x.v}`) });
     }
   }
-  await R('closeOverlays();goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=900;barAfterHero();""'); await W(200);
+  await R('closeOverlays();goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=900;barAfterHero();""'); await W(200);
   const inline = await R('var nb=document.getElementById("navbar");[nb.querySelectorAll("[style]").length,nb.style.top,nb.style.bottom,nb.style.alignItems,nb.style.paddingBottom].join("|")');
   const old = await R('[".chrome",".topband",".topbar",".locpin",".loclab",".sticky",".peekrow",".peeknext",".csheet",".pfoot",".pchips",".lt-tabs",".lt-pages",".pgedge",".nextup",".sstart",".glasslit",".rimlit",".navbar"].filter(function(s){return!!document.querySelector("#ph "+s)}).join(",")');
   ok(`[chrome] the ${PARTS.length} chrome parts, each drawn by its registry component, in Premium and Playful x light and dark (real clicks on the scope bar)`, missing.length === 0, missing.slice(0, 8));
@@ -99,7 +99,7 @@ const url = labUrl('#probe');
     s5crumb: '4.6', s5pagechrome: '4.6', s5prevnext: '4.6', s5opener: '4.6', s5frame: '4.6', s5loc: '4.6', s5sticky: '4.6' };
   const rowsBad = [];
   for (const [fo, node] of Object.entries(HOME)) {
-    await R('ui.tab="card";ui.level=1;ui.op={};renderEditor();closeOverlays();goScreen("card",{stop:"closed"});renderPhone(false);document.body.dataset.lastfocus="";""'); await W(120);
+    await R('ui.tab="card";ui.level=1;ui.op={};renderEditor();closeOverlays();goScreen("main",{stop:"closed"});renderPhone(false);document.body.dataset.lastfocus="";""'); await W(120);
     const at = await R(`var f=ed.querySelector('[data-fo="${fo}"]'),n=f&&f.parentElement.closest("[data-node]");f?[n?n.dataset.node:"",!!f.querySelector(":scope > .inner .row, :scope > .inner .note")]:null`);
     if (!at) { rowsBad.push(fo + ': not drawn'); continue }
     if (at[0] !== node) { rowsBad.push(`${fo}: on ${at[0]}, its home ${node}`); continue }
@@ -120,24 +120,24 @@ const url = labUrl('#probe');
       on=function(x,y){var t=document.elementFromPoint(x,y);return!!t&&(t===e||e.contains(t))};[Math.round(b.width/k),Math.round(b.height/k),on(cx,cy-d)&&on(cx,cy+d),e.querySelector(".ts-ibtn__disc")?Math.round(e.querySelector(".ts-ibtn__disc").getBoundingClientRect().height/k):0]}`);
     return r };
   const T = {
-    back: await hit('#scr > .ts-topbar [data-go="card"]', 'goScreen("story");renderPhone(false);'),
+    back: await hit('#scr > .ts-topbar [data-go="main"]', 'goScreen("story");renderPhone(false);'),
     chip: await hit('.card-pagechips .ts-chip', 'goScreen("story");renderPhone(false);'),
-    close: await hit('#scr [data-act="cardclose"]', 'goScreen("card",{stop:"half"});renderPhone(false);'),
-    settings: await hit('#scr [data-act="cardsettings"]', 'goScreen("card",{stop:"half"});renderPhone(false);'),
+    close: await hit('#scr [data-act="cardclose"]', 'goScreen("main",{stop:"half"});renderPhone(false);'),
+    settings: await hit('#scr [data-act="cardsettings"]', 'goScreen("main",{stop:"half"});renderPhone(false);'),
   };
   // the back button by a real click 20 pt below its centre: back to the card
   await R('closeOverlays();goScreen("story");renderPhone(false);""'); await W(300);
-  const bb = await p.locator('#scr > .ts-topbar [data-go="card"]').first().boundingBox(); await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2 + bb.height * 0.4); await W(700);
+  const bb = await p.locator('#scr > .ts-topbar [data-go="main"]').first().boundingBox(); await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2 + bb.height * 0.4); await W(700);
   const backTo = await R('ui.view');
   const tOk = t => t && t[2] && t[1] >= 48 - 0.5;
   ok('[targets] the back button, the page chips, the card\'s close and settings: a 48 pt hit area each (a point 22 pt from the centre lands on the part), the back disc 36 (I14), a real click near the back button\'s edge goes back',
-    tOk(T.back) && tOk(T.close) && tOk(T.settings) && T.chip && T.chip[2] && T.back[3] === 36 && backTo === 'card', { T, backTo });
+    tOk(T.back) && tOk(T.close) && tOk(T.settings) && T.chip && T.chip[2] && T.back[3] === 36 && backTo === 'main', { T, backTo });
 
   // ---------- [clear] ----------
   if (M) { await R('cardFoot=function(){var f=ph.querySelector(".ts-sheet__foot");if(f)f.remove();scr.style.paddingBottom=""};""'); console.log('MUTATION: the foot band is gone'); }
   const over = [];
   for (const stop of ['half', 'full']) for (const y of [0, 300, 700, 1200, 1700, 2400, 99999]) {
-    await R(`closeOverlays();goScreen("card",{stop:"${stop}"});renderPhone(false);""`); await W(200); await R(`scr.scrollTop=${y};""`); await W(700);
+    await R(`closeOverlays();goScreen("main",{stop:"${stop}"});renderPhone(false);""`); await W(200); await R(`scr.scrollTop=${y};""`); await W(700);
     const r = await R(`var FL=".gbtn-wrap:not(.intour) > *, .ts-locate, .card-sticky",out=[],texts=[],tw=document.createTreeWalker(scr,NodeFilter.SHOW_TEXT),n;
       while(n=tw.nextNode()){if(!n.textContent.trim())continue;var rg=document.createRange();rg.selectNodeContents(n);[].forEach.call(rg.getClientRects(),function(r){if(r.width&&r.height)texts.push({r:r,t:n.textContent.trim().slice(0,24)})})}
       var ft=ph.querySelector(".ts-sheet__foot"),fb=ft?ft.getBoundingClientRect().top:1e9,s=scr.getBoundingClientRect(),hero=scr.querySelector(".hero");

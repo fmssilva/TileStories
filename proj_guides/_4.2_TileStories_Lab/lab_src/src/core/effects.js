@@ -64,8 +64,13 @@ var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing
   part:"Template",sprite:"Sprite",speed_cm_s:"Speed (cm/s)",size_cm:"Size (cm)",every_min_s:"Every, from (s)",every_max_s:"Every, to (s)",delay_s:"Delay (s)",edge:"Screen edge",stay_s:"Stays (s)",
   hide_on_card:"Hides on a card",look:"Look",reveal:"Reveal",wipe_s:"Wipe (s)",feather_cm:"Feather (cm)",subject:"Subject",color:"Colour",amp_cm:"Sway (cm)",cover:"Covers the panel",
   angle_deg:"Angle (°)",dur_s:"Duration (s)",interior:"Shows the inside",close_on_unfocus:"Closes with the card"};
+/* a choice knob's values in words, declared with the knobs (call 53 d: Library › 5.2's Wall Life looks read "Particles", never "particles") */
+var EFFECT_VALUES={part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest"},
+  sprite:{birds:"Birds",tram:"Tram"},subject:{curtain:"Curtain"},look:{night:"Night"},reveal:{brush:"Brush stroke"},edge:{right:"Right",left:"Left"}};
 /* a knob's word label (its path for a nested one) */
 function effectLabel(path){return EFFECT_LABELS[path]||EFFECT_LABELS[path.split(".").pop()]||path}
+/* a knob's value in words (its declared word, else the value as it is: a number, a colour) */
+function effectValueWord(path,v){var m=EFFECT_VALUES[path]||EFFECT_VALUES[String(path).split(".").pop()];return m&&m[v]!=null?m[v]:String(v)}
 /* every look of a kind, or of every kind */
 function effectLooks(kind){if(kind)return EFFECT_KINDS[kind].looks();var out=[];Object.keys(EFFECT_KINDS).forEach(function(k){out=out.concat(EFFECT_KINDS[k].looks())});return out}
 /* a look by its id (the library: every kind's looks), or null */

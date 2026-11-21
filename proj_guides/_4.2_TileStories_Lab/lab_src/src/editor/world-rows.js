@@ -39,7 +39,7 @@ function wrKnob(base,o,k){var v=wrGet(o,k),p=base+"."+k,r=WR_RANGE[k],lab=effect
   if(typeof v==="boolean")return row(lab,pseg(p,["true","false"],["On","Off"]),WR_HELP);
   if(WR_OPTS[k])return row(lab,psel(p,WR_OPTS[k]),WR_HELP);
   if(v&&typeof v==="object")return"";
-  return rowRo(lab,Array.isArray(v)?"rgb("+v.join(", ")+")":String(v),"A knob of this look, fixed in the Lab.")}
+  return rowRo(lab,Array.isArray(v)?"rgb("+v.join(", ")+")":effectValueWord(k,v),"A knob of this look, fixed in the Lab.")}
 /* a look's foldout at its home: its knobs, its declared forms and its uses (Library › 5.2's lines) */
 function wrLookFo(l,keys,depth){var i=D.effects.looks.indexOf(l),base="D.effects.looks."+i+".o",us=effectUsesOf(l.id).length;
   return fo("wl:l:"+l.id,esc(l.name)+' <span class="sub">· used by '+us+'</span>',null,function(){return(keys||Object.keys(l.o)).map(function(k){return wrKnob(base,l.o,k)}).join("")+looksDecl(l)+looksUses(l)},depth)}
@@ -73,6 +73,17 @@ edPart("wall:onwall",function(){var cost=effectCost(effectWallUses());return fo(
   return rowRo("Budget",cost+" of "+D.wall.budget+" points","Every use on the wall (the wall's own and its places') counts its look's cost class; the build fails a wall over its budget.")+
     (D.wall.onWall||[]).map(function(u,i){return fo("ow:"+u.id,esc(u.name),null,function(){return wrUseRows("D.wall.onWall."+i,u)},3)}).join("")},2)});
 
+/* ----- App › 1.5 Policy: what plays at once (App policy, D.app.effectPolicy) and the visitor gate, read only ----- */
+edPart("pol:fx",function(){var g=motionNow();return fo("pol:fx",'What plays at once <span class="sub">· showcase moments, loops in view, the visitor gate</span>',null,function(){
+  return row("Showcase moments at once",pslider("D.app.effectPolicy.showcase",1,3,1),"How many showcase moments (a repaint, a window that opens) play at the same time on a wall (the director keeps the rest waiting).")+
+    row("Loops in view",pslider("D.app.effectPolicy.loops",1,6,1),"At most this many Wall Life loops play at once; a use past it waits for a slot.")+
+    rowRo("The visitor gate",g.reduce?"Reduced: nothing travels, every look its Reduced form":g.calm?"Calm: no loop the visitor did not start":"Full: every look as it is","What the visitor's Reduce Motion, the phone's setting and the wall's motion level allow now (the gate only ever picks a quieter form; App › Design system's motion level, the scope bar's Reduce motion).")},2)});
+/* ----- Places › 3.1 The wall › Everything on this wall (V4): every use on the wall, its look and where, read only, each with Go to ----- */
+edPart("wall:all",function(){var us=effectWallUses();return fo("wall:all",'Everything on this wall <span class="sub">· '+us.length+' uses, '+effectCost(us)+' of '+D.wall.budget+' points</span>',null,function(){
+  var own=(D.wall.onWall||[]).map(function(u){return refRow(u.name,(effectLook(u.look)||{name:u.look}).name+" · the wall",'data-gonode="3.1"',"Go to the wall","The wall's own Media here (On the wall, above).")}),
+    pl=D.wall.pois.map(function(p){return(p.world.onWall||[]).map(function(u){return refRow(u.name,(effectLook(u.look)||{name:u.look}).name+" · "+L(p.name),'data-gonode="3.3.5"',"Go to "+L(p.name),"This place's own Media here (Places › the POI › On the wall).")}).join("")});
+  return own.join("")+pl.join("")},2)});
+
 /* ----- Places › 3.3: the places on the wall in the POI list (after the points with a card), the one being edited holding 3.3.3 and
    3.3.5 (a point with a card edits the place it stands on: its place's point) ----- */
 function placeById(id){return D.wall.pois.filter(function(p){return p.id===id})[0]||null}
@@ -105,11 +116,14 @@ rowDemos(function(key){var tapK=/^D\.effects\.(looks\.(\d+)\.o\.|picks\.on tap)/
   if(isTap)return{wall:true,wait:0,act:function(){wrDemoWall();var p=wrTapLook(key);if(p)tapOpen(p.id)},ring:".tapc .tap-tag|.tapc"};
   var lk=/^D\.effects\.looks\.(\d+)\.o\./.exec(key);if(lk&&effectKindOf(D.effects.looks[+lk[1]])==="wall life")return;
   var pl=/^D\.wall\.pois\.(\d+)\./.exec(key);
+  if(/^D\.app\.effectPolicy\./.test(key))return{wall:true,wait:0,act:function(){wrDemoWall();worldReveal()},ring:"#world"};
   if(lk||/^D\.effects\.picks\.(point|region|marker effect)$/.test(key)||/^D\.wall\.(levels|onWall)\./.test(key)||pl)return{wall:true,wait:0,act:function(){wrDemoWall();if(pl){var p=D.wall.pois[+pl[1]];if(p&&p.card)tapOpen(p.id)}},ring:"#world"}});
 /* the self-test: a world row changes what the layer resolves and draws: each place's picks, presence and resolved looks, the wall's uses,
    and every marker and On-tap look as resolved (the drawing's inputs: an edit to a look no place picks yet shows as soon as one does) */
 function worldSig(){return JSON.stringify(["point","region","marker effect","on tap"].map(function(k){return effectLooks(k).map(function(l){var r=effectResolve({look:l.id});return[r.o,r.fx.form]})}).concat([D.effects.picks]))+JSON.stringify(D.wall.pois.map(function(p){return p.world}))+JSON.stringify(D.wall.pois.map(function(p){return[placePresence(p),placeLook(p,"point").o,p.world.shapes.map(function(sh){return placeLook(p,"region",sh).o}),placeLook(p,"on tap").o,(p.world.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]})]}).concat([(D.wall.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]}),D.wall.levels]))}
 on("modelSig.sig",function(h){return sigWant(/^@D\.(wall\.(pois|levels|onWall)|effects\.(picks|looks))/)?h+"#world:"+worldSig():h});
+/* App policy: the director's slots on the wall (how many showcases and loops it lets play at once) */
+on("modelSig.sig",function(h){return sigWant(/^@D\.app\.effectPolicy/)?h+"#policy:"+D.app.effectPolicy.showcase+"/"+D.app.effectPolicy.loops:h});
 /* the self-test's texts walk (Lab only) runs on timers under the headless page's virtual time, which a frame loop that never sleeps keeps
    from running out: a row's demo left on the Lisbon 1755 wall (its Wall Life loops forever) goes back to the card's wall first */
 on("selfTestWords.before",function(){if(LAB.wall==="lisbon")setWall("ribeira")});

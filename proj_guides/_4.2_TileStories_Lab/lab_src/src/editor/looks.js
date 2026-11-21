@@ -12,7 +12,7 @@ var LOOKS_RANGE={count:[1,20,1],speed_cm_s:[5,60,1],size_cm:[2,20,1],every_min_s
   wipe_s:[0,6,0.1],feather_cm:[0,10,0.5],strength:[0,1,0.05],amp_cm:[0,5,0.1],speed:[0.2,3,0.1],angle_deg:[0,120,5],dur_s:[0,3,0.1]};
 /* a form in words: "same", "still", or the knobs it changes, each by its word label (core/effects.js EFFECT_LABELS) */
 function looksForm(f,at){return f==="same"?"as it is":f==="still"?"still":Object.keys(f).map(function(k){var p=at?at+"."+k:k,v=f[k];
-  return v&&typeof v==="object"&&!Array.isArray(v)?looksForm(v,p):effectLabel(p)+" "+v}).join(", ")}
+  return v&&typeof v==="object"&&!Array.isArray(v)?looksForm(v,p):effectLabel(p)+" "+effectValueWord(p,v)}).join(", ")}
 function looksCue(id){var c=EFFECT_CUES.filter(function(x){return x.id===id})[0];return c?c.name:id}
 /* one look's declared forms, its cost and its cue, read only */
 function looksDecl(l){return rowRo("Calm · Reduced · still",looksForm(l.calm)+" · "+looksForm(l.reduced)+" · "+l.still,"What the visitor gate picks: Calm (no loop the visitor did not start), Reduced (no travel), and the still a look shows when it does not move. The gate only ever picks a quieter form (the visitor's Reduce Motion, Calm, the look and the audience).")+
@@ -24,7 +24,7 @@ function looksUses(l){var us=effectUsesOf(l.id);return '<div class="note">Used b
 function looksKnob(i,n,v){var p="D.effects.looks."+i+".o."+n,r=LOOKS_RANGE[n],k=effectLabel(n);
   if(typeof v==="number"&&r)return row(k,pslider(p,r[0],r[1],r[2]),"A knob of this look: every use takes the new value (one Undo step).");
   if(typeof v==="boolean")return row(k,pseg(p,["true","false"],["On","Off"]),"A knob of this look: every use takes the new value (one Undo step).");
-  return rowRo(k,Array.isArray(v)?"rgb("+v.join(", ")+")":String(v),"A knob of this look, fixed in the Lab.")}
+  return rowRo(k,Array.isArray(v)?"rgb("+v.join(", ")+")":effectValueWord(n,v),"A knob of this look, fixed in the Lab.")}
 /* a kind's body: its own looks in place, or each look a line to its home */
 function looksKind(kind){var k=EFFECT_KINDS[kind],own=LOOKS_OWN.indexOf(kind)>=0,home=edNode(k.home),pick=D.effects.picks[kind];
   return(pick?rowRo("Default look",(effectLook(pick)||{name:pick}).name,"The look a new use starts with ("+(own?"here":"its home")+").") :"")+

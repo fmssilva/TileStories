@@ -44,7 +44,7 @@ const BASE = path.join(__dirname, 'test11l_base.json');
       emit("profileChanged","test");var _sp=settingsPanel;settingsPanel=function(){return""};var az=typeof pv==="function"?[pv("D.guide.azuStyle"),pv("D.guide.azuModel")]:[D.guide.azuStyle,D.guide.azuModel];
       var s=(modelSig()+"|"+themeClasses()+"|"+az.join(",")).replace(/ data-prof="[^"]*"/g,"").replace(/ [(]the look's[)]/g,"").replace(/ts-style-/g,"ts-look-").replace(/="Settings"/g,'="Card settings"').replace(/="Definições"/g,'="Definições do cartão"'),h=5381;settingsPanel=_sp;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)+"."+s.length};
     if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;
-    P.profile.text="phone";P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;pointOpen("painting");goScreen("card",{stop:"half",reset:true});renderAll(false);""`);
+    P.profile.text="phone";P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;pointOpen("painting");goScreen("main",{stop:"half",reset:true});renderAll(false);""`);
   if (process.env.RECORD) {
     /* the base commit's three audiences as Expert · Fun, through its own data (call 33 d): each new audience signs as its old one, and
        Expert's own words become the texts (Fun keeping what Family read where the text changes under it) */

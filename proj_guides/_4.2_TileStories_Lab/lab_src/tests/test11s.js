@@ -25,13 +25,13 @@ const AUDS = ['expert', 'fun'], LENS = ['quick', 'classic', 'deep'];
 // what the phone shows for one audience and visit length (the same calls at HEAD and after: the phone's DOM and the tour as it starts)
 const SNAP = (a, l) => `(function(){if(G.on)stopTour();closeOverlays();P.profile.audience="${a}";P.profile.length="${l}";P.lens="";emit("profileChanged","test");
   var vis=function(sel){return[].filter.call(scr.querySelectorAll(sel),function(e){return e.getClientRects().length>0&&getComputedStyle(e).display!=="none"}).map(function(e){return e.dataset.ref})};
-  goScreen("card",{stop:"full"});renderAll(false);var blocks=vis('[data-ref^="b:"]');
+  goScreen("main",{stop:"full"});renderAll(false);var blocks=vis('[data-ref^="b:"]');
   goScreen("story",{stop:"full"});renderAll(false);var rows=vis('[data-ref^="r:"]');
-  goScreen("card",{stop:"half"});renderAll(false);var tm=D.guide.tmStart;D.guide.tmStart="lover";startTour();var steps=D.tour.guideSteps.map(function(s){return s.id}),pace=G.tm.pace;stopTour();D.guide.tmStart=tm;
-  goScreen("card",{stop:"closed"});renderAll(false);var pins=camView().pois.map(function(p){return p.id}),near=teNear("painting","en").map(function(x){return x.id});
-  goScreen("card",{stop:"half"});renderAll(false);
+  goScreen("main",{stop:"half"});renderAll(false);var tm=D.guide.tmStart;D.guide.tmStart="lover";startTour();var steps=D.tour.guideSteps.map(function(s){return s.id}),pace=G.tm.pace;stopTour();D.guide.tmStart=tm;
+  goScreen("main",{stop:"closed"});renderAll(false);var pins=camView().pois.map(function(p){return p.id}),near=teNear("painting","en").map(function(x){return x.id});
+  goScreen("main",{stop:"half"});renderAll(false);
   return JSON.stringify({blocks:blocks,rows:rows,steps:steps,pace:pace,pins:pins,near:near})})()`;
-const RESET = 'if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";pointOpen("painting");goScreen("card",{stop:"half",reset:true});renderAll(false);""';
+const RESET = 'if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";pointOpen("painting");goScreen("main",{stop:"half",reset:true});renderAll(false);""';
 // the older config, as a saved config held it before P3.5b6 (the stores the tags replace)
 const OLDCFG = 'D.app.audiences.fun.hidden={"b:b_quiz":1,"r:r3":1};byId(ui.fullSteps||D.tour.guideSteps,"g3").skip=true;""';
 
@@ -39,7 +39,7 @@ const OLDCFG = 'D.app.audiences.fun.hidden={"b:b_quiz":1,"r:r3":1};byId(ui.fullS
   const b = await chromium.launch({ executablePath: EDGE });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 120000 }); await p.waitForTimeout(2500);
+  await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 120000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(2500);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const snapAll = async () => { const o = {}; for (const a of AUDS) for (const l of LENS) o[a + '|' + l] = JSON.parse(await R(SNAP(a, l))); return o };
@@ -88,16 +88,16 @@ const OLDCFG = 'D.app.audiences.fun.hidden={"b:b_quiz":1,"r:r3":1};byId(ui.fullS
   await tap('#undo'); ok('[tags] ...one Undo takes it away', await R('D.poi.card.length') === n0);
   /* one tag set on one item of each kind: the reader answers alike, and the phone follows it for each */
   const T = '{len:"deep",aud:["fun"]}';
-  await R('byId(D.poi.card,"b_audio").tags=' + T + ';byId(D.poi.story,"r6").tags=' + T + ';byId(D.tour.guideSteps,"g2").tags=' + T + ';byId(D.wall.wallPois,"square").tags=' + T + ';renderAll(false);""');
-  const one = await R('var its=[byId(D.poi.card,"b_audio"),byId(D.poi.story,"r6"),byId(D.tour.guideSteps,"g2"),byId(D.wall.wallPois,"square")];JSON.stringify(its.map(function(it){return scopeCombos(["audience","length"]).filter(function(c){return scopeShown(it,c)}).map(function(c){return c.audience+"|"+c.length}).join()}))').then(JSON.parse);
+  await R('byId(D.poi.card,"b_audio").tags=' + T + ';byId(D.poi.story,"r6").tags=' + T + ';byId(D.tour.guideSteps,"g2").tags=' + T + ';byId(WALLS.ribeira.pois,"square").tags=' + T + ';renderAll(false);""');
+  const one = await R('var its=[byId(D.poi.card,"b_audio"),byId(D.poi.story,"r6"),byId(D.tour.guideSteps,"g2"),byId(WALLS.ribeira.pois,"square")];JSON.stringify(its.map(function(it){return scopeCombos(["audience","length"]).filter(function(c){return scopeShown(it,c)}).map(function(c){return c.audience+"|"+c.length}).join()}))').then(JSON.parse);
   ok('[tags] one reader for every kind: a block, a story row, a step and a place tagged Deep only · Fun are shown for fun|deep alone', one.every(x => x === 'fun|deep'), one);
   const fol = {};
   for (const k of ['fun|deep', 'expert|deep', 'fun|classic']) { const [a, l] = k.split('|'); const s = JSON.parse(await R(SNAP(a, l))); fol[k] = [s.blocks.indexOf('b:b_audio') >= 0, s.rows.indexOf('r:r6') >= 0, s.steps.indexOf('g2') >= 0, s.pins.indexOf('square') >= 0, s.near.indexOf('square') >= 0] }
   ok('[tags] ...and the phone follows it for each kind (the block on the card, the row in the story, the step in the tour, the place\'s pin and Near): all on Fun · Deep, none on Expert · Deep or Fun · Classic', fol['fun|deep'].every(Boolean) && !fol['expert|deep'].some(Boolean) && !fol['fun|classic'].some(Boolean), fol);
-  await R('delete byId(D.poi.card,"b_audio").tags;delete byId(D.poi.story,"r6").tags;delete byId(D.tour.guideSteps,"g2").tags;delete byId(D.wall.wallPois,"square").tags;""');
+  await R('delete byId(D.poi.card,"b_audio").tags;delete byId(D.poi.story,"r6").tags;delete byId(D.tour.guideSteps,"g2").tags;delete byId(WALLS.ribeira.pois,"square").tags;""');
 
   // ---------- [edit] ----------
-  await R(RESET); await R('ui.tab="places";ui.level=1;ui.op={"poi:painting":true,"n:3.3.7":true,"mcard":true};ui.sel.cblock=null;goScreen("card",{stop:"full"});renderAll(false);""'); await W(400);
+  await R(RESET); await R('ui.tab="places";ui.level=1;ui.op={"poi:painting":true,"n:3.3.7":true,"mcard":true};ui.sel.cblock=null;goScreen("main",{stop:"full"});renderAll(false);""'); await W(400);
   await tap('#ed tr.pick[data-pick="cblock"][data-id="b_quiz"]');
   const w0 = await R('JSON.stringify([!!ed.querySelector(\'.ktags[data-tags="b:b_quiz"]\'),[].map.call(ed.querySelectorAll(\'.ktags[data-tags="b:b_quiz"] button\'),function(b){return b.textContent+(b.getAttribute("aria-pressed")==="true"?"*":"")})])').then(JSON.parse);
   ok('[edit] the block\'s own foldout holds the tags: Visit length From Quick* · From Classic · Deep only · Never, Audiences Expert* · Fun*', w0[0] && JSON.stringify(w0[1]) === '["From Quick*","From Classic","Deep only","Never","Expert*","Fun*"]', w0);

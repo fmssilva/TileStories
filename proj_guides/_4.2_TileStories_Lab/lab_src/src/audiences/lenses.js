@@ -1,6 +1,6 @@
 /* Lenses: the See it as chips, the tags per block, story row and guide step. */
 D.card.lensCfg={on:true,story:true,min:2};P.lens="";
-COMP.s8lens=["Audiences","Lenses"];FOCUS.s8lens=["card",".lensbar","half"];
+COMP.s8lens=["Audiences","Lenses"];FOCUS.s8lens=["main",".lensbar","half"];
 /* the point's topics, and which blocks, story rows and guide steps belong to them (none = core, always shown) */
 D.wall.lenses=[{id:"politics",name:T("Politics","Política")},{id:"architecture",name:T("Architecture","Arquitetura")},{id:"court",name:T("Court life","Vida na corte")}];
 D.wall.tags={"r:r2":["politics"],"r:r4":["architecture","politics"],"r:r5":["court"],"r:r1":["architecture"],"r:r6":["architecture"],"b:b_fun":["court"],"b:b_ba":["architecture"]};
@@ -16,7 +16,7 @@ function lensBar(){return'<div class="lensbar" role="toolbar" aria-label="'+TXH(
 on("renderPhone.after",function(keep){lensApply()});
 function lensApply(){scr.querySelectorAll(".lensbar").forEach(function(b){b.remove()});scr.querySelectorAll(".lenshidden,.lensmark").forEach(function(e){e.classList.remove("lenshidden","lensmark")});scr.querySelectorAll(".lensbadge").forEach(function(e){e.remove()});
   if(!lensOn()){P.lens="";return}
-  if(ui.view==="card"){var h=scr.querySelector(".hero");if(h)h.insertAdjacentHTML("afterend",lensBar())}
+  if(ui.view==="main"){var h=scr.querySelector(".hero");if(h)h.insertAdjacentHTML("afterend",lensBar())}
   else if(ui.view==="story"&&D.card.lensCfg.story){var f=scr.querySelector('[data-ref^="r:"]');if(f)f.insertAdjacentHTML("beforebegin",lensBar())}
   /* the rows and blocks of another lens step aside; a heading goes with its rows; the lens's own get its badge */
   var els=[].slice.call(scr.querySelectorAll("[data-ref]")).filter(function(e){return/^[rb]:/.test(e.dataset.ref)}),lastHead=null,headShown=false;

@@ -27,7 +27,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // the shipped pace, read before the set-up writes 15 s into every cell (the checks' own clock)
   const PACE0 = await R('JSON.stringify(D.guidance.pace)').then(JSON.parse);
   const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;D.guidance.on=true;D.guidance.pace=scopeFull("D.guidance.pace",15);G.gd.demo=false;gdChip(null);';
-  const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250)'); await W(150); };
+  const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250)'); await W(150); };
   const cur = () => R('G.gd.cur?[G.gd.cur.item.id,Math.round(G.gd.cur.at),G.gd.cur.text]:null');
   const adv = async ms => { await R('gdAdvance(' + ms + ')'); };
   // run the clock until the item shows (or ms of the visit pass): the visit time it started
@@ -177,7 +177,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   await R('P.profile.motion="phone";renderPhone(false)');
 
   // ---------- 9. the wall's pill is gone; Marker Config links to the guidance ----------
-  await R('gdStop("test");ui.view="card";ui.stop="closed";renderPhone(false)');
+  await R('gdStop("test");ui.view="main";ui.stop="closed";renderPhone(false)');
   const pill = await R('[!!ph.querySelector(".walltip"),document.getElementById("wall").innerHTML.indexOf("walltip")<0,ui.wallTip===undefined]');
   ok('The wall hint\'s pill is gone (no .walltip on the wall, no wallTip state)', !pill[0] && pill[1] && pill[2], pill);
   await R('ui.tab="global";ui.level=1;ui.op={"g:11":true};renderEditor()');

@@ -20,7 +20,7 @@ const url = labUrl('#probe'), M = !!process.env.MUTATE;
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 1200) : '')); };
   const base = (look, wait) => `if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.lang="en";P.profile.motion="phone";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.mascot=true;D.guide.look="${look}";D.guide.cue="spotlight";D.guide.point=true;D.guide.miniCtl="pausestop";D.guide.azuWait="${wait}";
-    pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=712;goScreen("card",{stop:"full",reset:true});renderAll(false);""`;
+    pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=712;goScreen("main",{stop:"full",reset:true});renderAll(false);""`;
   if (M) { await R('azuScrolling=function(){G.azSt=scr.scrollTop;return false};var __rg=renderGuide;renderGuide=function(t){__rg(t);G.azNew=true};""'); console.log('MUTATION: the mascot placed every frame of the scroll again (no hold, the step\'s own move)'); }
   // the mascot's words cover now (px², the told block's words under its box) and its place
   const cover = 'var m=ph.querySelector(".mascot"),st=D.tour.guideSteps[G.i],el=st&&stepEl(st);m&&el?Math.round(azuCover(m,parseFloat(m.style.top),wordBoxes(el))):-1';

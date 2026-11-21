@@ -29,7 +29,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
     await R('ED_PLAN["1.3"][0].parts[1].fo="gd:g:pages";ED_PLACED=null;ED_PATHS=null');
     console.log('MUTATION 2: the First pages reference row names its target as fo (the key clash): the Guide drops First pages');
   }
-  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="card";ui.stop="closed";renderPhone(false)');
+  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="main";ui.stop="closed";renderPhone(false)');
 
   // ---------- 1. the tab buttons: the registry's, in the index's order ----------
   const tabs = await R('[[].map.call(document.querySelectorAll(".utabs .utab"),function(b){return b.dataset.tab+"|"+b.textContent}),ED_TABS.map(function(t){return t.id+"|"+t.label})]');

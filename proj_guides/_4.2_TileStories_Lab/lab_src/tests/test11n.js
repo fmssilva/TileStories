@@ -42,7 +42,7 @@ const fs = require('fs'), path = require('path');
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.phone.lang=null;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
     'D.wall.theme={};D.wall.langs.opensIn="phone";D.app.defaultAudience="expert";D.app.defaultLength="classic";' +
     'P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";ui.scopeHold=null;ui.scopeSettings="move";ui.scopeFill="everyone";ui.scopeEmptyOpen=false;' +
-    'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.level=1;emit("profileChanged","test");""';
+    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.level=1;emit("profileChanged","test");""';
   const open = async (tab, path) => { await R('ui.tab="' + tab + '";ui.op={};(edFindRow("' + path + '")||{fos:[]}).fos.forEach(function(id){ui.op[id]=true});renderAll(true);""'); await W(300) };
   const cls = () => R('[].slice.call(ph.classList).filter(function(c){return/^ts-/.test(c)}).join(" ")');
   const cells = pth => R('JSON.stringify(getPath("' + pth + '"))').then(JSON.parse);
@@ -108,7 +108,7 @@ const fs = require('fs'), path = require('path');
   const pressed = await R('ed.querySelectorAll(\'[data-set="@' + TB + '"][aria-pressed="true"]\').length');
   ok('[warn] the empty cell\'s row has nothing pressed', pressed === 0, pressed);
   // the card at Full, scrolled past the hero: the top bar shows the band of the cell, or the style's own (Fade) when the cell is empty
-  const bandNow = async () => { await R('closeOverlays();goScreen("card",{stop:"full",reset:true});renderPhone(false);""'); await W(300); await R('scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));""'); await W(300);
+  const bandNow = async () => { await R('closeOverlays();goScreen("main",{stop:"full",reset:true});renderPhone(false);""'); await W(300); await R('scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));""'); await W(300);
     return R('[].filter.call(ph.querySelectorAll(".ts-topbar"),function(t){return getComputedStyle(t).visibility!=="hidden"}).map(function(t){return t.className}).join(" ")') };
   const band = await bandNow();
   ok('[warn] the phone shows the style\'s own value there (a design cell, call 37 b): the top bar past the hero has the Fade band', /ts-topbar--compact/.test(band) && /band-fade/.test(band), band);

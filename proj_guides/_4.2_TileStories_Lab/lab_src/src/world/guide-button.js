@@ -24,7 +24,7 @@ function gbWrapHtml(tour){var wall=ui.stop==="closed"&&!tour,az=gbAzu()&&!tour?'
     pz=tour&&ui.dockH==="compact"?'<button type="button" class="gb-pause" data-g="'+(G.paused?"play":"pause")+'" aria-label="'+(G.paused?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+uiIcon(G.paused?"play":"pause")+'</button>':"";
   return'<div class="gbtn-wrap side-'+D.guide.gbSide+(wall?" onwall":"")+(tour?" intour":"")+'">'+(gbOn()?gbHtml(tour):"")+pz+az+'</div>'}
 function fabLayer(){emitLatestFirst("fabLayer.before");ph.querySelectorAll(".gbtn-wrap:not(.intour),.gbmenu").forEach(function(x){x.remove()});
-  if(ui.view!=="card"||G.on||G.gb.tour||ui.stop==="peek"||(overlayOn("ask")&&ui.stop==="closed")||(ui.stop!=="closed"&&heroStartSeen())){setOverlay("menu",false);gbBand();return}
+  if(ui.view!=="main"||G.on||G.gb.tour||ui.stop==="peek"||(overlayOn("ask")&&ui.stop==="closed")||(ui.stop!=="closed"&&heroStartSeen())){setOverlay("menu",false);gbBand();return}
   ph.insertAdjacentHTML("beforeend",gbWrapHtml(false));
   if(overlayOn("menu")){ph.insertAdjacentHTML("beforeend",gbMenuHtml());placeNear(ph.querySelector(".gbmenu"))}
   gbClear();gbBand();emit("fabLayer.after")}
@@ -40,7 +40,7 @@ function gbTourBand(){var w=ph.querySelector(".gbtn-wrap.intour"),d=ph.querySele
   var b=old||document.createElement("div"),t=Math.round(top-24);b.className="gbband tour";b.setAttribute("aria-hidden","true");b.style.top=t+"px";b.style.setProperty("--gbband",getComputedStyle(d).backgroundColor);if(!old)ph.insertBefore(b,d)}
 function gbBand(){cardFoot()}
 /* the label says "Guide" for 4 s of being seen, then folds into the ✦: the Locate Button's rule (card/locate.js's seenLabel) */
-seenLabel({label:function(){return ph.querySelector(".gbtn:not(.tour) .gb-lab")},live:function(){return D.guide.gbFold&&D.guide.gbIcon!=="word"&&ui.view==="card"&&ui.stop!=="peek"},
+seenLabel({label:function(){return ph.querySelector(".gbtn:not(.tour) .gb-lab")},live:function(){return D.guide.gbFold&&D.guide.gbIcon!=="word"&&ui.view==="main"&&ui.stop!=="peek"},
   done:function(){return G.gb.folded},add:function(ms){return G.gb.shown+=ms},fold:function(){G.gb.folded=true;var l=ph.querySelector(".gbtn:not(.tour) .gb-lab");if(l)l.classList.add("fold")}});
 /* the menu just above the ✦ and Azu, on their side */
 function placeNear(d){var w=ph.querySelector(".gbtn-wrap");if(!w)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,r=w.getBoundingClientRect();
@@ -49,7 +49,7 @@ function placeNear(d){var w=ph.querySelector(".gbtn-wrap");if(!w)return;var pr=p
    Guidance › How to use the card, In the ✦ menu: on the card it walks the card, on the wall one bubble says how the wall works), Things to
    try (round 9: Guide › Guidance › Overall › Things to try, In the ✦ menu: the checklist of the App items that teach; it opens whatever the
    visitor's Tips are, and while it has a row), the guide's settings ----- */
-function gbItems(){var wall=ui.stop==="closed",out=[],hw=gdGroupById("howto");if(!wall||LAB.wall==="ribeira"){out.push("tour");/* round 17b: the one offer (a Stop in this visit, or a place kept from an earlier visit): Continue the tour (the tour item) and Start again */if(!G.on&&svOffer())out.push("again")}out.push("ask");if(wall&&D.wall.camCfg.on)out.push("view");if(hw&&hw.on!==false&&hw.inMenu)out.push("how");
+function gbItems(){var wall=ui.stop==="closed",out=[],hw=gdGroupById("howto");if(!wall||wallCardPoints().some(function(p){return p.id===(ui.m&&ui.m.poi||"painting")})){out.push("tour");/* round 17b: the one offer (a Stop in this visit, or a place kept from an earlier visit): Continue the tour (the tour item) and Start again */if(!G.on&&svOffer())out.push("again")}out.push("ask");if(wall&&D.wall.camCfg.on)out.push("view");if(hw&&hw.on!==false&&hw.inMenu)out.push("how");
   if(D.guidance.tryMenu!==false&&gdTryDefs().length)out.push("try");
   /* guidance round 12: the tour stopped for good before its promised quiz: Your 3 questions (from the steps heard), for the rest of the visit */
   if(typeof gdQuizOwed==="function"&&gdQuizOwed())out.splice(1,0,"quiz");out.push("settings");
@@ -74,7 +74,7 @@ function gbGo(k){setOverlay("menu",false);
 /* a tour from a card at Half: the card rises to Full first (lowered again by the visitor, the tour goes on there) */
 /* a tour starting: the card's ✦, its Azu and their band go (the tour has its own ✦ above the dock); the redraw that puts the card at Full
    runs before G.on is set, so it is marked as the tour's (G.gb.tour): fabLayer draws no second ✦ and Azu behind the tour's (guidance round 7's look fix) */
-on("startTour.before",function(){var b=ph.querySelector(".gbtn-wrap .gbtn");G.morphFrom=b&&b.getClientRects().length?phRect(b):null;setOverlay("menu",false);ph.querySelectorAll(".gbtn-wrap,.gbmenu,.gbband").forEach(function(x){x.remove()});scr.style.paddingBottom="";if(ui.view==="card"&&ui.stop!=="full"){sheetTo("full");G.gb.tour=true;try{renderPhone(true)}finally{G.gb.tour=false}}});
+on("startTour.before",function(){var b=ph.querySelector(".gbtn-wrap .gbtn");G.morphFrom=b&&b.getClientRects().length?phRect(b):null;setOverlay("menu",false);ph.querySelectorAll(".gbtn-wrap,.gbmenu,.gbband").forEach(function(x){x.remove()});scr.style.paddingBottom="";if(ui.view==="main"&&ui.stop!=="full"){sheetTo("full");G.gb.tour=true;try{renderPhone(true)}finally{G.gb.tour=false}}});
 on("stopTour.after",function(){ph.querySelectorAll(".gbtn-wrap.intour,.gbband.tour").forEach(function(x){x.remove()});fabLayer()});
 /* ----- during a tour: the ✦ where the dock was (Compact), with the progress ring and a pause; a tap shows the dock again, the ✦ growing
    into it. Round 11: while the panel shows (Mini, Peek, Full) the ✦ is hidden: it became the panel (guide/dock.js's dkMorph) ----- */
@@ -96,7 +96,7 @@ function azuTapDo(act){if(act==="menu"){gbMenu();return}if(act==="dock"){ui.dock
 /* the card's scroll decides whether the hero's Start is still in sight */
 var fabT=0;scr.addEventListener("scroll",function(){if(G.on||ui.stop==="closed")return;clearTimeout(fabT);fabT=setTimeout(function(){var had=!!ph.querySelector(".gbtn-wrap"),want=!heroStartSeen();if(had!==want)fabLayer()},120)},{passive:true});
 /* and every 400 ms (a card still rising, a stop changed by a drag): the button follows what is on the screen */
-setInterval(function(){if(G.on||ui.view!=="card"||ui.stop==="closed"||ui.stop==="peek")return;var had=!!ph.querySelector(".gbtn-wrap"),want=!heroStartSeen();if(had!==want)fabLayer();else if(had){gbClear();gbBand()}},400);
+setInterval(function(){if(G.on||ui.view!=="main"||ui.stop==="closed"||ui.stop==="peek")return;var had=!!ph.querySelector(".gbtn-wrap"),want=!heroStartSeen();if(had!==want)fabLayer();else if(had){gbClear();gbBand()}},400);
 /* ----- the guide's settings, where the visitor's Settings live: the voice (the voices offered to visitors, each covering every line, and
    the phone's), its speed (the author's AudioSpeedRule preset: the chip's list), the captions, the music, the mascot; each only where the App's
    Settings offer it (D.app.settings.guide). The choices write P.guide, never D ----- */

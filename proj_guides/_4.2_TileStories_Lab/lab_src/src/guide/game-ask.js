@@ -24,7 +24,7 @@
    time summed while not paused), the chip and the Back button UI Toolkit elements (USS, 44 px), the voice an AudioSource paused and resumed
    at its word time (the device TTS from its word) ----- */
 D.guide.gaOn=true;D.guide.gaBack=true;D.guide.gaBackS=4;D.guide.gaH1=true;D.guide.gaH2=true;D.guide.gaH3=true;D.guide.gaStrict="normal";
-COMP.s7gask=["Guide","Asking during a game"];FOCUS.s7gask=["card",".gdock","full"];
+COMP.s7gask=["Guide","Asking during a game"];FOCUS.s7gask=["main",".gdock","full"];
 G.ga={on:false,lad:{},polled:{},started:{},k:0};
 /* the block kinds' names when a block has no heading of its own (hint 1 names the place warmly) */
 var GA_KIND={"Quick Facts":"ga_kind_facts","Before and After":"ga_kind_ba","Gallery":"ga_kind_gallery","Timeline":"ga_kind_timeline",
@@ -41,7 +41,7 @@ function gaGame(o){var B=G.gd&&G.gd.bt,l=langNow().lang,inTour=G.on&&!(G.te&&G.t
   if(G.on&&G.gd&&G.gd.ds&&G.gd.ds.on&&!B)return{kind:"word",label:"Don't say it!",key:"ds",q:"",opts:[],answered:false,lad:{}};
   if(B)return null;
   /* the card's own Knowledge Check (and Poll): in view and not answered; in a tour, only at its own step */
-  if(ui.view!=="card"&&ui.view!=="kpage"||ui.stop==="closed")return null;
+  if(ui.view!=="main"&&ui.view!=="kpage"||ui.stop==="closed")return null;
   var st=inTour?D.tour.guideSteps[G.i]:null,poi=svPoi(),sr=scr.getBoundingClientRect(),best=null;
   scr.querySelectorAll(".kq,.poll").forEach(function(el){if(best)return;var blk=el.closest('[data-ref^="b:"]'),bid=blk?blk.dataset.ref.slice(2):ui.view==="kpage"?(D.poi.card.filter(function(x){return x.kind===ui.pageKind})[0]||{}).id:null;if(!bid)return;
     if(inTour&&(!st||st.ref!=="b:"+bid))return;var r=el.getBoundingClientRect();if(!r.height||Math.min(r.bottom,sr.bottom)-Math.max(r.top,sr.top)<r.height*.5)return;
@@ -85,7 +85,7 @@ function gaHeadOf(r,l){if(r.kind==="heading"&&r.c&&r.c.text)return wordIn(r.c.te
 function gaUnits(l){var out=[];
   (D.poi.card||[]).forEach(function(b){if(/^(Knowledge Check|Poll)$/.test(b.kind))return;var w=blockSays(b,l)||{},p=[w.title,w.text,w.back,w.cap,w.q];
     (w.facts||[]).concat(w.events||[],w.rows||[]).forEach(function(f){p.push((f||[]).join(" "))});(w.lines||[]).concat(w.caps||[],w.points||[]).forEach(function(x){p.push(x)});
-    var t=p.filter(Boolean).join(" ").trim();if(t)out.push({ref:"b:"+b.id,view:"card",text:t,title:w.title||(GA_KIND[b.kind]?wordIn(D.words.tx[GA_KIND[b.kind]],l):b.kind)})});
+    var t=p.filter(Boolean).join(" ").trim();if(t)out.push({ref:"b:"+b.id,view:"main",text:t,title:w.title||(GA_KIND[b.kind]?wordIn(D.words.tx[GA_KIND[b.kind]],l):b.kind)})});
   var head=wordIn(DEMO.title,l);(D.poi.story||[]).forEach(function(r){var h=gaHeadOf(r,l);if(h)head=h;var t=gaRowText(r,l);if(t)out.push({ref:"r:"+r.id,view:"story",text:t,title:head})});return out}
 function gaWhere(g,l){l=l||langNow().lang;if(!g||g.ok==null||g.ok<0||!g.opts[g.ok])return null;var ans=gaToks(g.opts[g.ok]),qt=gaToks(g.q),best=null,bs=0,st=g.step&&byId(ui.fullSteps||D.tour.guideSteps,g.step);
   gaUnits(l).forEach(function(u){var ut=gaToks(u.text),a=ans.filter(function(s){return ut.indexOf(s)>=0}).length;if(!a)return;var sc=3*a+qt.filter(function(s){return ut.indexOf(s)>=0}).length+(st&&st.ref===u.ref?2:0);if(sc>bs){bs=sc;best=u}});

@@ -30,8 +30,8 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   if (process.env.MUTATE) { await R('resumeTourAt=function(pt){pt=pt||G.resumeAt;if(!pt)return;G.resumeAt=null;hideStopUi();if(G.on)stopTour();startTour()}'); console.log('MUTATION: the toast\'s Resume starts the tour again from the start (no step, no sentence)'); }
   // the device voice, muted: its words go on by time (one every ~350 ms), the same on every run
   const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.swipeCompact=true;D.guide.stopUndo="toast";D.guide.gbtn="both";D.guide.gbIcon="star";D.guide.gbSide="left";D.guide.gbFold=true;D.guide.azuTap="play";D.guide.life="lively";D.poi.solemn=false;D.guide.captions=true;G.resumeAt=null;hideStopUi();LAB.wall="ribeira";setOverlay("ask",false);setOverlay("settings",false);';
-  const tourAt = async (id, h) => { await R(base + `if(G.on)stopTour();ui.view="card";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="${h || 'mini'}";renderGuide()`); await W(500); };
-  const past = async () => { await R(base + 'if(G.on)stopTour();setOverlay("menu",false);ui.view="card";ui.stop="full";renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); };
+  const tourAt = async (id, h) => { await R(base + `if(G.on)stopTour();ui.view="main";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="${h || 'mini'}";renderGuide()`); await W(500); };
+  const past = async () => { await R(base + 'if(G.on)stopTour();setOverlay("menu",false);ui.view="main";ui.stop="full";renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); };
 
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   // ---------- the fixes ----------
@@ -45,7 +45,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   }
   await R('stopTour();P.profile.mode="phone";renderAll(false)');
   // b. the mouth on a recorded line: at a pause it rests (the curves do not hold it open); under Reduce Motion it does not move
-  await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.azuStyle=scopeFull("D.guide.azuStyle","tile");D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="card";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
+  await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.azuStyle=scopeFull("D.guide.azuStyle","tile");D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="main";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
   const curves = await until('mouthNow().kind==="curves"&&G.recAudio&&G.recAudio.currentTime>.6', 8000);
   await R('G.explicitPause=true;pauseTour();G.explicitPause=false'); await W(200);
   const held = new Set(); for (let i = 0; i < 10; i++) { held.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await W(60); }
@@ -56,7 +56,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   ok('b. ...under Reduce Motion, while it plays, the mouth does not move', still.size === 1 && await R('!!G.recAudio&&!G.recAudio.paused'), [...still]);
   await R('P.profile.motion="phone";stopTour();P.guide.mute=true;P.profile.lang="en";D.guide.voice.set="device"');
   // c. the wall's answers: the voice service's one order (an answer: live first), Speaking now says which; no camSay.source any more
-  await R(base + 'D.guide.voice.set=VOICE_DEFAULT;window.LABKEYS={};ui.view="card";ui.stop="closed";setOverlay("ask",true);renderPhone(false);ui.tab="guide";renderEditor()'); await R('camSay("Test answer on the wall.")'); await W(300);
+  await R(base + 'D.guide.voice.set=VOICE_DEFAULT;window.LABKEYS={};ui.view="main";ui.stop="closed";setOverlay("ask",true);renderPhone(false);ui.tab="guide";renderEditor()'); await R('camSay("Test answer on the wall.")'); await W(300);
   const c1 = await R('[extPoint("camSay.source").length,voiceNow()&&voiceNow().src,voiceNow()&&voiceNow().answer,(ed.querySelector(".saynow")||{}).textContent,ph.querySelector(".ca-ans").textContent]');
   ok('c. The wall\'s answer takes the one order: no live key here, so this device\'s voice, and Speaking now says why', c1[0] === 0 && c1[1] === 'device' && c1[2] === true && /The phone.s voice \(no .* key/.test(c1[3]) && c1[4] === 'Test answer on the wall.', c1);
   await R('window.LABKEYS={eleven:"k",elevenPT:"v",elevenEN:"v"};D.guide.voice.live.provider="eleven";D.guide.voice.live.ids={en:"voice-en",pt:"voice-pt"};camSay("Another answer on the wall.")'); await until('!!G.recAudio', 4000);
@@ -105,7 +105,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   ok('...Continue goes back to the step and the sentence it stopped at', rs[0] && rs[1] === at[0] && rs[2] >= at[2] && rs[2] < at[1] && !rs[3], [at, rs]);
   await tourAt('g3', 'mini'); await until('G.hl&&G.hl.k>=13', 9000); await tap('.gd-mini [data-g="stop"]'); await W(5300);
   ok('...the toast goes after 5 s; the point is kept: the ✦ offers Continue the tour', await R('!ph.querySelector(".gtoast")&&!!G.resumeAt'));
-  await R('ui.view="card";ui.stop="full";renderPhone(true);scr.scrollTop=900;fabLayer()'); await W(300); await tap('.gbtn'); await W(250);
+  await R('ui.view="main";ui.stop="full";renderPhone(true);scr.scrollTop=900;fabLayer()'); await W(300); await tap('.gbtn'); await W(250);
   const mi = await R('ph.querySelector(\'[data-gbgo="tour"]\').textContent');
   await tap('[data-gbgo="tour"]'); await W(300);
   ok('...its Continue the tour (step N of M) (the step\'s name under it) goes back to that step and sentence', /^Continue the tour \(step\s\d+\sof\s\d+\)./.test(mi) && await R(`G.on&&D.tour.guideSteps[G.i].id==="${at[0]}"&&G.hl.k>=${at[2]}&&G.hl.k<${at[1]}`), mi);
@@ -202,7 +202,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   const CR = 'var px=function(c){var m=c.match(/[\\d.]+/g).map(Number),k=c.indexOf("color(")===0?255:1;return{r:m[0]*k,g:m[1]*k,b:m[2]*k,a:m.length>3?m[3]:1}},lum=function(c){return[c.r,c.g,c.b].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)},over=function(f,b){return{r:f.r*f.a+b.r*(1-f.a),g:f.g*f.a+b.g*(1-f.a),b:f.b*f.a+b.b*(1-f.a),a:1}},cr=function(a,b){var x=lum(a),y=lum(b);return Math.round((Math.max(x,y)+.05)/(Math.min(x,y)+.05)*100)/100},cs=function(s){return getComputedStyle(ph.querySelector(s))},bgOf=function(s){var e=ph.querySelector(s);while(e){var c=px(getComputedStyle(e).backgroundColor);if(c.a>.5)return c;e=e.parentElement}return{r:255,g:255,b:255,a:1}};';
   for (const dark of [false, true]) {
     await past(); await R(`G.resumeAt={id:"g3",k:3,title:"Story"};P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true);scr.scrollTop=900;fabLayer();setOverlay("menu",true);fabLayer()`); await W(300);
-    for (let i = 0; i < 8 && !(await R('!!ph.querySelector(".gbtn .gb-ic svg")&&!!ph.querySelector(".gbmenu small")')); i++) { await R('ui.view="card";ui.stop="full";G.on&&stopTour();scr.scrollTop=900;setOverlay("menu",true);fabLayer()'); await W(300); }
+    for (let i = 0; i < 8 && !(await R('!!ph.querySelector(".gbtn .gb-ic svg")&&!!ph.querySelector(".gbmenu small")')); i++) { await R('ui.view="main";ui.stop="full";G.on&&stopTour();scr.scrollTop=900;setOverlay("menu",true);fabLayer()'); await W(300); }
     const a = await R(CR + 'var disc=px(cs(".gbtn").backgroundColor),card=bgOf("#scr .item")||px(getComputedStyle(scr).backgroundColor),rim=px(cs(".gbtn").borderTopColor),pg=bgOf("#scr");[cr(px(cs(".gb-ic svg").fill),disc),cr(px(cs(".gbtn").color),disc),Math.max(cr(disc,pg),cr(rim,pg)),cr(px(cs(".gbmenu button").color),px(cs(".gbmenu").backgroundColor)),cr(px(getComputedStyle(ph.querySelector(".gbmenu small")||ph.querySelector(".gbmenu button")).color),px(cs(".gbmenu").backgroundColor))]');
     await tourAt('g5', 'mini'); await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true)`); await W(300);
     const dk = { r: 22, g: 24, b: 28, a: 1 };

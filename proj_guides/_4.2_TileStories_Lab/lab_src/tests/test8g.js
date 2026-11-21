@@ -5,14 +5,14 @@ const url = labUrl('#probe');
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.waitForTimeout(400);
+  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 20000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(400);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const click = async sel => { const bx = await p.locator(sel).first().boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await p.waitForTimeout(500); };
   const view = () => R('ui.view');
 
   // 1. the demo: tile -> Demo Components -> demo card; X and Back return
-  await R('ui.view="card";ui.stop="full";LAB.test.on=true;LAB.previewBar=false;renderAll(false)'); await p.waitForTimeout(600);
+  await R('ui.view="main";ui.stop="full";LAB.test.on=true;LAB.previewBar=false;renderAll(false)'); await p.waitForTimeout(600);
   const tile = await R('var t=scr.querySelector(".testtile");t?[t.dataset.go,t.querySelector("strong").textContent]:null');
   ok('the card\'s tile says Demo Components and opens that page', tile && tile[0] === 'demo' && tile[1] === 'Demo Components', tile);
   await R('var t=scr.querySelector(".testtile");scr.scrollTop+=t.getBoundingClientRect().top-scr.getBoundingClientRect().top-200'); await p.waitForTimeout(300);
@@ -25,7 +25,7 @@ const url = labUrl('#probe');
   await click('.scr [data-act="cardclose"]');
   ok('demo card X -> back to Demo Components', await view() === 'demo');
   await click('.scr .ts-topbar [data-go]');
-  ok('Demo Components Back -> the card, at its stop', await view() === 'card' && await R('ui.stop') === 'full');
+  ok('Demo Components Back -> the card, at its stop', await view() === 'main' && await R('ui.stop') === 'full');
   await R('LAB.test.on=false;renderPhone(true)');
   ok('Tile on every card Off -> no tile', await R('!scr.querySelector(".testtile")'));
   await R('LAB.test.on=true;renderAll(true)');
@@ -60,7 +60,7 @@ const url = labUrl('#probe');
   await R('P.profile.motion="reduced"'); await cue('strip'); await p.waitForTimeout(2000);
   ok('Reduce Motion: the strip hint is skipped', await R('gdVisitOf(P.gdVisitor,"strip").shown===0&&/skipped under Reduce Motion/.test(gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"strip"))')); await R('P.profile.motion="phone"');
   // one at a time: the Locate label is showing -> the bar's tip waits until it folds
-  await R('gdStop("test");var v=P.gdVisitor.visit.items;delete v.label;delete v.navbar;gdVM("nudge").shown=1;ui.locFolded=false;ui.locShown=0;ui.view="card";ui.stop="closed";renderPhone(false)'); await p.waitForTimeout(300);
+  await R('gdStop("test");var v=P.gdVisitor.visit.items;delete v.label;delete v.navbar;gdVM("nudge").shown=1;ui.locFolded=false;ui.locShown=0;ui.view="main";ui.stop="closed";renderPhone(false)'); await p.waitForTimeout(300);
   await R('ph.querySelector("[data-marker]").click()'); await p.waitForTimeout(800); await R('scr.scrollTop=scr.querySelector(".hero").offsetHeight'); await p.waitForTimeout(2000);
   const LS = 'var lb=locLabel(),ls=!!lb&&!lb.classList.contains("ts-locate__label--fold")&&lb.style.visibility!=="hidden";';
   const w1 = await R(LS + '[ls,!!ph.querySelector(".hinttip"),getComputedStyle(document.getElementById("navbar")).display!=="none"]');
@@ -69,7 +69,7 @@ const url = labUrl('#probe');
   ok('one at a time: the bar\'s tip waits while the label shows, then comes', w1[0] && !w1[1] && w1[2] && !w2[0] && w2[1], { during: w1, after: w2 });
 
   // 3. How to use the card: from the settings panel only; the Guide's tour on the card's own controls
-  await R('ui.view="card";ui.stop="half";setOverlay("settings",true);renderPhone(false)'); await p.waitForTimeout(400);
+  await R('ui.view="main";ui.stop="half";setOverlay("settings",true);renderPhone(false)'); await p.waitForTimeout(400);
   ok('the settings panel ends with How to use the card', await R('var b=ph.querySelector(".vset .vhow");b?b.textContent.indexOf("How to use the card")===0:false'));
   // round 7: Settings has the guide's group (voice, speed, captions), so the panel scrolls to its last button
   await R('ph.querySelector(".vset .vhow").scrollIntoView({block:"nearest"})'); await click('.vset .vhow'); await p.waitForTimeout(400);

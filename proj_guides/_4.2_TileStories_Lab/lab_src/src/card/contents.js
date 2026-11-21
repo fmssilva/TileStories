@@ -1,7 +1,7 @@
 /* The Contents sheet and each block's reading time (contentsSheet, minsOf). */
 setOverlay("contents",false);
 /* a tap on the bar: the merged jump rule, and More (registered on the document so it runs before the older handlers) */
-document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t)||ui.view!=="card")return;
+document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t)||ui.view!=="main")return;
   if(t.closest("#navbar [data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
   var it=t.closest("#navbar [data-navsec]");if(!it)return;e.stopPropagation();var id=it.dataset.navsec;feedback("jump");ui.activeSec=id;ui.openSecs[id]=true;
   if(D.card.ctl.jump.opens==="full")sheetTo("full");renderPhone(true);

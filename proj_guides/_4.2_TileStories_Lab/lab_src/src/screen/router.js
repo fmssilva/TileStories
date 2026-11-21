@@ -3,9 +3,9 @@
    ui.history (the screens to go back to) and ui.overlays (the overlays open, bottom first); check_structure.js counts the writes
    anywhere else (0). Each change emits screenChanged once, through core/ext.js: {kind: "screen" | "stop" | "open" | "close",
    from, to, stop, was, id}.
-   - Screens, registered by their module (screenDef): card (the wall, with the card sheet over it), story, gallery, kpage (a
+   - Screens, registered by their module (screenDef): main (the Main AR screen: the wall, its chrome, with the card sheet over it), story, gallery, kpage (a
      block's own page), viewer (the picture viewer), term (a term's page), explore (the points without the camera), and the Lab's
-     demo and democard. `over: "card"` draws the page in the card screen's frame (the page's own layers hidden, card/pages.js).
+     demo and democard. `over: "main"` draws the page in the main screen's frame (the page's own layers hidden, card/pages.js).
    - The card sheet is the wall screen's base overlay: open while ui.stop is not "closed" (sheetTo moves it). Without the
      camera (cameraOn(), screen/explore.js) the card has no closed stop: closing it goes back to the screen it came from.
    - Overlays over a screen, in the order they opened (overlayDef): settings (the visitor's Settings), contents (the Contents
@@ -30,10 +30,10 @@ function goScreen(id,o){o=o||{};if(!SCREEN[id])throw new Error("No screen "+id+"
   if(o.draw)renderPhone(false)}
 /* the card sheet to a stop (closed, peek, half, full); without the camera, closing the card goes back to where it came from */
 function sheetTo(st){if(st===ui.stop)return;
-  if(st==="closed"&&ui.view==="card"&&!cameraOn()){goScreen(ui.history.length?ui.history[ui.history.length-1]:"explore",{stop:"closed"});return}
+  if(st==="closed"&&ui.view==="main"&&!cameraOn()){goScreen(ui.history.length?ui.history[ui.history.length-1]:"explore",{stop:"closed"});return}
   var was=ui.stop;ui.stop=st;screenChanged({kind:"stop",from:ui.view,to:ui.view,stop:st,was:was})}
 function overlayOn(id){return ui.overlays.indexOf(id)>=0}
-function topOverlay(){return ui.overlays.length?ui.overlays[ui.overlays.length-1]:ui.view==="card"&&ui.stop!=="closed"?"sheet":null}
+function topOverlay(){return ui.overlays.length?ui.overlays[ui.overlays.length-1]:ui.view==="main"&&ui.stop!=="closed"?"sheet":null}
 /* overlayOn(id): the overlay is open (the Editor's own isOpen is its foldouts'); an overlay opened or closed; setOverlay returns its state, so a chained assignment keeps its value */
 function setOverlay(id,on){on=!!on;if(!OVERLAY[id])throw new Error("No overlay "+id+" (overlayDef)");var i=ui.overlays.indexOf(id);if(on===(i>=0))return on;
   if(on)ui.overlays.push(id);else ui.overlays.splice(i,1);screenChanged({kind:on?"open":"close",id:id,from:ui.view,to:ui.view,stop:ui.stop});return on}
@@ -42,11 +42,11 @@ function closeOverlay(id){return setOverlay(id,false)}
 function closeOverlays(){ui.overlays.slice().reverse().forEach(closeOverlay)}
 /* the drawing of another screen's frame without a change (a page over the card's frame, a signature drawn off screen): ui.view is
    that screen until the returned function puts it back; no event, no history */
-function viewAs(id){var keep=ui.view;ui.view=id;return function(){ui.view=keep}}
+function viewAs(id){if(!SCREEN[id])throw new Error("No screen "+id+" (screenDef)");var keep=ui.view;ui.view=id;return function(){ui.view=keep}}
 /* back: the top overlay, else the sheet, else the screen before; returns what it closed or left (null: nothing to go back to) */
 function back(){var t=ui.overlays[ui.overlays.length-1];
   if(t){closeOverlay(t);renderPhone(true);return t}
-  if(ui.view==="card"&&ui.stop!=="closed"){sheetTo("closed");renderPhone(false);return "sheet"}
+  if(ui.view==="main"&&ui.stop!=="closed"){sheetTo("closed");renderPhone(false);return "sheet"}
   if(!ui.history.length)return null;var from=ui.view,to=ui.history.pop();ui.view=to;screenChanged({kind:"screen",from:from,to:to,stop:ui.stop,was:ui.stop,back:true});renderPhone(false);return from}
 function doAction(key,id,why){var a=ACTION[key];if(!a)throw new Error("No action view "+key+" (actionDef)");return a.run(id,why)}
 
@@ -57,6 +57,6 @@ overlayDef("ask",{name:"Ask about the view"});
 overlayDef("try",{name:"Things to try"});
 /* On tap's actions this Lab has (W's keys, data/ACTIONS): the card at its opening stop (from Explore, without the camera: Full) */
 actionDef("card",{name:"Open the card",run:function(id,why){if(id&&!pointOpen(id))return false;
-  goScreen("card",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");renderPhone(false);emit("card.opened",why||"marker");return true}});
-actionDef("tour",{name:"Start a tour here",run:function(id){if(id&&!pointOpen(id))return false;if(ui.view!=="card"||ui.stop==="closed")goScreen("card",{stop:"half"});renderPhone(false);startTour();return true}});
-actionDef("ask",{name:"Ask the guide",run:function(id,why){if(ui.view!=="card")goScreen("card",{stop:"closed"});openOverlay("ask");renderPhone(true);emit("view.opened",why||"an action");return true}});
+  goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");renderPhone(false);emit("card.opened",why||"marker");return true}});
+actionDef("tour",{name:"Start a tour here",run:function(id){if(id&&!pointOpen(id))return false;if(ui.view!=="main"||ui.stop==="closed")goScreen("main",{stop:cameraOn()?"half":"full"});renderPhone(false);startTour();return true}});
+actionDef("ask",{name:"Ask the guide",run:function(id,why){if(ui.view!=="main")goScreen("main",{stop:"closed"});openOverlay("ask");renderPhone(true);emit("view.opened",why||"an action");return true}});

@@ -199,14 +199,14 @@ const lintSels = []; lintSkipped.forEach(r => splitSel(r.sel).forEach(x => lintS
   // ---------- [regions] and [lint]: the phone's states ----------
   const BASE = 'ui.device="phone_p";DEVICES.phone_p.h=740;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");G.te.open=false;closeOverlays();' +
     'D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=true;LAB.rowDemo=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.lang="en";D.guide.voice.set="device";D.wall.camCfg.names="middle";' +
-    'pointOpen("painting");goScreen("card",{stop:"closed",reset:true});renderAll(false);""';
+    'pointOpen("painting");goScreen("main",{stop:"closed",reset:true});renderAll(false);""';
   const STATES = [
     ['the wall', '""', 600],
-    ['the card (Full)', 'goScreen("card",{stop:"full"});renderAll(false);""', 700],
-    ['Settings', 'goScreen("card",{stop:"half"});openOverlay("settings");renderAll(false);""', 700],
-    ['the tour and its dock (Mini, the mascot)', 'goScreen("card",{stop:"full"});renderAll(false);D.guide.look="ink";D.guide.mascot=true;startTour({id:"g2"});ui.dockH="mini";renderGuide();""', 2200],
-    ['the tour\'s end', 'goScreen("card",{stop:"full"});renderAll(false);D.guide.look="ink";startTour();stopSpeech();G.paused=false;G.i=D.tour.guideSteps.length-1;runStep();""', 3500],
-    ['a guidance beat with the Editor\'s ×10 chip', 'goScreen("card",{stop:"full"});renderAll(false);D.guidance.on=true;gdDemoShow(D.guidance.items.water,60000);""', 2200],
+    ['the card (Full)', 'goScreen("main",{stop:"full"});renderAll(false);""', 700],
+    ['Settings', 'goScreen("main",{stop:"half"});openOverlay("settings");renderAll(false);""', 700],
+    ['the tour and its dock (Mini, the mascot)', 'goScreen("main",{stop:"full"});renderAll(false);D.guide.look="ink";D.guide.mascot=true;startTour({id:"g2"});ui.dockH="mini";renderGuide();""', 2200],
+    ['the tour\'s end', 'goScreen("main",{stop:"full"});renderAll(false);D.guide.look="ink";startTour();stopSpeech();G.paused=false;G.i=D.tour.guideSteps.length-1;runStep();""', 3500],
+    ['a guidance beat with the Editor\'s ×10 chip', 'goScreen("main",{stop:"full"});renderAll(false);D.guidance.on=true;gdDemoShow(D.guidance.items.water,60000);""', 2200],
     ['the OS alert stand-in', 'gdPagesPreview("pg_camera");G.gd.pages.cam="prompt";gdPagePaint(false);""', 900],
     ['the OS Settings stand-in', 'gdPagesPreview("pg_camera");G.gd.pages.cam="settings";gdPagePaint(false);""', 900],
     ['Who\'s exploring', 'gdPagesPreview("pg_aud");""', 900],

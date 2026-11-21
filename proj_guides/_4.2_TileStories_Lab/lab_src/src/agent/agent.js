@@ -68,7 +68,7 @@ function mockSample(prompt,o){var m=AG.mock||{};AG.mockSeen={prompt:String(promp
   return(m.calls||[]).reduce(function(pr,c){return pr.then(function(){return agRunTool(o.tools,c.name,c.args)})},Promise.resolve()).then(function(){var t=m.text||"";o.onText({text:t,delta:t});return{text:t}})}
 
 /* ----- what the agent sees and can do: the app's context, the library, the targets it can name ----- */
-function agWhere(){return ui.view==="card"&&ui.stop==="closed"?"wall":"card"}
+function agWhere(){return ui.view==="main"&&ui.stop==="closed"?"wall":"card"}
 function agContext(where){var c={screen:where==="wall"?"camera, on the wall":ui.view==="story"?"the story":"the point's card",point:L(DEMO.title),audience:audienceNow(),lens:P.lens||null,language:langLocale()};
   if(where==="wall"){var v=camView();c.in_view=v.pois.map(function(p){return{id:"poi:"+p.id,name:p.name,place:p.where,year:p.year,has_card:p.card}});c.middle=v.central?"poi:"+v.central.id:null;c.wall=LAB.wall}
   return pipe("agContext.ctx",c,where)}
@@ -82,8 +82,8 @@ function agTitle(id){var t=agTargets().filter(function(x){return x.id===id})[0];
 function agGo(id){if(id==="story"){goScreen("story",{stop:"full"});renderPhone(false);return"Shown: the story"}
   if(id.indexOf("poi:")===0){var p=D.wall.wallPois.filter(function(x){return x.id===id.slice(4)})[0];if(!p)throw new Error("unknown point "+id);
     if(p.card&&agWhere()==="wall"){setOverlay("ask",false);sheetTo("half");renderPhone(false);return"Opened the card of "+L(p.name)}
-    if(agWhere()!=="wall"){goScreen("card",{stop:"closed"});renderPhone(false)}agCenter(p.id);if(G.cam.lit.indexOf(p.id)<0)camLight([p.id]);return"Centred on "+L(p.name)}
-  if(ui.view==="card"&&ui.stop==="closed"){setOverlay("ask",false);sheetTo("full");renderPhone(false)}return goTo(id)}
+    if(agWhere()!=="wall"){goScreen("main",{stop:"closed"});renderPhone(false)}agCenter(p.id);if(G.cam.lit.indexOf(p.id)<0)camLight([p.id]);return"Centred on "+L(p.name)}
+  if(ui.view==="main"&&ui.stop==="closed"){setOverlay("ask",false);sheetTo("full");renderPhone(false)}return goTo(id)}
 /* the camera turns to a point: the pan that puts it in the middle (the phone moves in the app; the Lab pans the picture) */
 function agCenter(id){var p=D.wall.wallPois.filter(function(x){return x.id===id})[0];if(!p)return;var g=camGeom();
   if(g.dw>g.W)ui.camX=Math.max(0,Math.min(1,(g.W/2-p.u*g.dw)/(g.W-g.dw)));if(g.dh>g.H)ui.camY=Math.max(0,Math.min(1,(g.H*.45-p.v*g.dh)/(g.H-g.dh)));camPaint();camLayer()}

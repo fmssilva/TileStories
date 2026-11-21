@@ -161,7 +161,7 @@ function gdScCues(keep){var g=gdGroupById("card");g.items.forEach(function(id){D
 /* the card at Full scrolled past the hero (the ✦ shows) with the Before / After still below the screen; then brought into view */
 function gdScBaTop(){var el=scr.querySelector("[data-ba]");return el?el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop:null}
 /* (placed again when the act starts: Ask Azu's console redraws the Editor after the set-up, and the card with it) */
-function gdScOnCard(){if(ui.view!=="card"||ui.stop!=="full"){goScreen("card",{stop:"full"});renderPhone(false)}var top=gdScBaTop(),h=scr.querySelector(".hero").offsetHeight;scr.scrollTop=Math.max(h+40,Math.min(h+120,(top||2000)-scr.clientHeight-40));fabLayer()}
+function gdScOnCard(){if(ui.view!=="main"||ui.stop!=="full"){goScreen("main",{stop:"full"});renderPhone(false)}var top=gdScBaTop(),h=scr.querySelector(".hero").offsetHeight;scr.scrollTop=Math.max(h+40,Math.min(h+120,(top||2000)-scr.clientHeight-40));fabLayer()}
 var GDSCENES4=[
   {id:"gd4_once",label:"Guidance · a hint and a tip never at once: the cue waits its room",setup:function(){gdScSetup(1,true,true);gdGroupById("inview").on=false;D.guide.life="lively";D.guide.azuTap="play";gdScCues(["ba"]);
       var e=gdEM("tapmarker");e.done=true;e.by="card";gdScOnCard()},
@@ -177,10 +177,10 @@ var GDSCENES4=[
         var ans="The ✦ "+(r.tip!=null?"shown":"not shown")+"; while it showed, the Before / After: “"+(r.during||"")+"”; after it: “"+(r.after||"")+"”; the sweep "+(gap!=null?gap+" s after the tip ended":"never")+"; "+r.both+" moments with both.";
         return gdScDone(r.tip!=null&&/one at a time: The ✦ is showing/.test(r.during||"")&&/the cue room \d+ s after a tip/.test(r.after||"")&&gap>=room&&r.both===0?[true,"the cue waits while the tip shows, then its room ("+gap+" s); never both at once",ans]:[false,"the cue came with the tip, or within its room",ans])})}},
   {id:"gd4_how",label:"Guidance · How does this work?: from the ✦ menu, on the card and on the wall",setup:function(){gdScSetup(1,true);G.gd.sc.how={on:D.guidance.on,mute:P.guide.mute,intro:P.introSeen};D.guidance.on=false;P.guide.mute=true;P.introSeen=true;
-      goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=scr.querySelector(".hero").offsetHeight+60;fabLayer()},
+      goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=scr.querySelector(".hero").offsetHeight+60;fabLayer()},
     q:T("nothing: Guidance set Off for the scene; on a card it taps the ✦, then How does this work?; then on the wall the same, and the bubble's Open a card","nada: a Orientação desligada para a cena; num cartão toca no ✦ e depois em Como funciona?; depois na parede o mesmo, e no Abrir um cartão da bolha"),
     expect:T("A pull, so no gate stops it (Guidance Off): on the card the walkthrough starts at the grabber (marked), and once its line is heard the Grabber nudge is done for good; on the wall one bubble says how the wall works, beside the nearest marker, 0 px over words, with Open a card, which opens the card.","Um pedido, por isso nenhuma regra o trava (Orientação desligada): no cartão a explicação começa pela pega (marcada) e, ouvida a sua frase, o Toque na pega fica feito; na parede uma bolha diz como a parede funciona, junto ao marcador mais próximo, 0 px sobre palavras, com Abrir um cartão, que abre o cartão."),
-    act:function(){var r={},k=G.gd.sc.how;if(ui.view!=="card"||ui.stop!=="full"){goScreen("card",{stop:"full"});renderPhone(false)}scr.scrollTop=scr.querySelector(".hero").offsetHeight+60;fabLayer();gsTouch(ph.querySelector(".gbtn"));r.item=!!ph.querySelector('[data-gbgo="how"]');var it=ph.querySelector('[data-gbgo="how"]');if(it)gsTouch(it);
+    act:function(){var r={},k=G.gd.sc.how;if(ui.view!=="main"||ui.stop!=="full"){goScreen("main",{stop:"full"});renderPhone(false)}scr.scrollTop=scr.querySelector(".hero").offsetHeight+60;fabLayer();gsTouch(ph.querySelector(".gbtn"));r.item=!!ph.querySelector('[data-gbgo="how"]');var it=ph.querySelector('[data-gbgo="how"]');if(it)gsTouch(it);
       r.walk=G.on&&D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].id==="how0";r.mark=!!ph.querySelector("#grab.gfocus");
       return gdScWait(function(){return gdEverOf(P.gdVisitor,"nudge").done},12000).then(function(d){r.done=d&&gdEverOf(P.gdVisitor,"nudge").by==="wk_grab";stopTour();sheetTo("closed");renderPhone(false);
         return gdScWait(function(){return!!ph.querySelector(".gbtn")},2000)}).then(function(){gsTouch(ph.querySelector(".gbtn"));var w=ph.querySelector('[data-gbgo="how"]');if(w)gsTouch(w);
@@ -205,7 +205,7 @@ var GDSCENES5=[
       var p1=gdPace(),q=gdSimulate("first"),s=gdSimSum(q,15),tips=q.dots.filter(function(x){return!x.cue&&!gdItemNow(x.base||x.id).essential}),close=tips.filter(function(x,i){return i>0&&x.t-tips[i-1].t<90000}).length,d=q.dots.filter(function(x){return!x.cue})[1];if(d)gdSimShow(d);
       return gdScWait(function(){return!!ph.querySelector(".gdbub:not(.gd-out)")},2500).then(function(shown){var ans="The pace "+p0+" s → "+p1+" s ("+scopeOptsName("D.guidance.pace",scopeBarAt())+"); shipped: "+b.words+"; at 90 s: "+s.words+"; "+close+" tips closer than 90 s; the phone "+(shown?"shows its tip at "+gdClock(d.t):"shows nothing")+".";
         return gd5Done(p1===90&&s.tips<b.tips&&close===0&&s.perMin<=1&&shown?[true,"a slower pace: "+s.tips+" tips in 15 min against "+b.tips,ans]:[false,"the slower pace did not make it quieter",ans])})}},
-  {id:"gd5_fun",label:"Guidance · the Fun audience: Who's exploring puts Fun's own pace and ratio in force",setup:function(){gd5Keep();P.profile.audience="expert";D.app.onboarding.askAudience="card";P.profile.asked=false;goScreen("card",{stop:"closed"});renderPhone(false)},
+  {id:"gd5_fun",label:"Guidance · the Fun audience: Who's exploring puts Fun's own pace and ratio in force",setup:function(){gd5Keep();P.profile.audience="expert";D.app.onboarding.askAudience="card";P.profile.asked=false;goScreen("main",{stop:"closed"});renderPhone(false)},
     q:T("nothing: it opens the card, and on the first card's Who's exploring it taps Fun","nada: abre o cartão e, no Quem explora do primeiro cartão, toca em Diversão"),
     expect:T("Fun chosen: Fun's own cells of Talkativeness are in force for this visit length (its pace, and its ratio with more Fun as the visit goes on), read by the scheduler; Expert's stay as they were.","Diversão escolhida: as células da Diversão na Loquacidade ficam em vigor para esta duração (o seu ritmo, e a sua proporção com mais Diversão ao longo da visita), lidas pelo escalonador; as do Especialista ficam como estavam."),
     act:function(){var ex=gdPace({audience:"expert",length:lengthNow()});sheetTo("half");renderPhone(false);return gdScWait(function(){return!!ph.querySelector('.onb [data-onb="fun"]')},2500).then(function(ok){var b=ph.querySelector('.onb [data-onb="fun"]');if(b)gsTouch(b);
@@ -222,7 +222,7 @@ GDSCENES5.forEach(function(s){s.where="wall";AGSCENES.push(s)});
 /* ----- round 6: four more scenes (ids gd6_*): the Spotlight on an Essential, the ghost finger on Before / After, Tips stay until tapped,
    and a screen reader on (nothing spoken, the tip in the dock). Each keeps what it changes (the guidance, the visitor's Tips settings, the
    screen reader, Reduce Motion) and gives it back after ----- */
-function gd6Keep(){G.gd.sc6={g:JSON.parse(JSON.stringify(D.guidance)),sr:LAB.gdSR,motion:P.profile.motion};if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("card",{stop:"closed"});renderPhone(false)}
+function gd6Keep(){G.gd.sc6={g:JSON.parse(JSON.stringify(D.guidance)),sr:LAB.gdSR,motion:P.profile.motion};if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("main",{stop:"closed"});renderPhone(false)}
 function gd6Done(r){var k=G.gd.sc6;if(k){gdStop("the scene ended");D.guidance=k.g;LAB.gdSR=k.sr;P.profile.motion=k.motion;gdPrefs().stay=false;if(G.on)stopTour();G.gd.sc6=null}return gdScDone(r)}
 /* why nothing showed, in the scheduler's words (a failed scene says it) */
 function gd6Why(){var l=G.gd.last;return l?String(l.why).slice(0,220):"nothing asked yet"}
@@ -263,7 +263,7 @@ GDSCENES6.forEach(function(s){s.where=s.id==="gd6_finger"?"card":"wall";AGSCENES
    a Solemn point (no fun), Christmas on the wall (Today is in December). Each keeps what it changes (the guidance, Today is, Solemn, the
    audience, the points' jokes, Liveliness) and gives it back after; only Fun (and the part of it the scene is about) is On ----- */
 function gd7Keep(){G.gd.sc7={g:JSON.parse(JSON.stringify(D.guidance)),today:LAB.gdToday,solemn:D.poi.solemn,aud:P.profile.audience,life:D.guide.life,tap:D.guide.azuTap,jk:JSON.parse(JSON.stringify(D.tour.ptJokes))};
-  if(G.on)stopTour();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("card",{stop:"closed"});renderPhone(false)}
+  if(G.on)stopTour();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("main",{stop:"closed"});renderPhone(false)}
 function gd7Done(r){var k=G.gd.sc7;if(k){gdStop("the scene ended");if(G.on)stopTour();D.guidance=k.g;LAB.gdToday=k.today;D.poi.solemn=k.solemn;P.profile.audience=k.aud;D.guide.life=k.life;D.guide.azuTap=k.tap;D.tour.ptJokes=k.jk;setOverlay("ask",false);G.gd.sc7=null;renderPhone(false)}return gdScDone(r)}
 /* the scene's start: a first visit whose opening was said 30 s ago, every kind but Fun resting, only the Fun items named On */
 function gd7Only(ids){gdScSetup(10,true,"fun");D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});["ontour","play"].forEach(function(g){gdGroupById(g).on=true});
@@ -312,7 +312,7 @@ GDSCENES7.forEach(function(s){s.where="wall";AGSCENES.push(s)});
    taps the pages as a finger does (gsTouch) and checks the phone; it keeps what it changes (the guidance, Where to ask, the audience, the
    language, the camera's permission, Remember across visits) and gives it back after ----- */
 function gd8Keep(where){G.gd.sc8={g:JSON.parse(JSON.stringify(D.guidance)),where:D.app.onboarding.askAudience,seen:P.profile.asked,aud:P.profile.audience,len:P.profile.length,lang:P.profile.lang,cam:G.gd.camPerm};
-  gdScSetup(10,false);D.app.onboarding.askAudience=where||"card";setProfile("lang","en")}
+  gdScSetup(10,false);D.app.onboarding.askAudience=where||"main";setProfile("lang","en")}
 function gd8Done(r){var k=G.gd.sc8;if(k){if(G.gd.pages)gdPagesEnd("the scene ended",false);gdStop("the scene ended");D.app.onboarding.askAudience=k.where;P.profile.asked=k.seen;P.profile.audience=k.aud;P.profile.length=k.len;setProfile("lang",k.lang);G.gd.camPerm=k.cam;
     renderPhone(false);D.guidance=k.g;G.gd.sc8=null;renderPhone(false)}return gdScDone(r)}
 /* the page showing (its kind, or the camera's state), and a tap on one of its controls */
@@ -334,7 +334,7 @@ var GDSCENES8=[
     expect:T("Skip skips the rest of the intro: no Who's exploring (the default, Expert), straight to the phone's camera request (never the wall without it), then the wall with the Opening message; the first card asks nothing.","Saltar salta o resto da introdução: sem Quem explora (o habitual, Especialista), logo o pedido da câmara do telemóvel (nunca a parede sem ela), depois a parede com a mensagem de abertura; o primeiro cartão não pergunta nada."),
     act:function(){var seen=[];gdLaunch("first");
       return gd8Wait("hello").then(function(){seen.push(gd8Page());gd8Tap('[data-gdpg="skip"]');return gd8Wait("camera:prompt")}).then(function(ok){seen.push(gd8Page());gd8Tap('[data-gdpg="sys:allow"]');return gdScWait(function(){return gdIs("opening")},4000)})
-        .then(function(op){var pg=P.gdVisitor.pages||{};goScreen("card",{stop:"half"});renderPhone(false);var asks=!!ph.querySelector(".onb");sheetTo("closed");renderPhone(false);
+        .then(function(op){var pg=P.gdVisitor.pages||{};goScreen("main",{stop:"half"});renderPhone(false);var asks=!!ph.querySelector(".onb");sheetTo("closed");renderPhone(false);
           var ans="the pages: "+seen.join(" → ")+"; skipped: "+(pg.skipped?"yes":"no")+"; the audience "+P.profile.audience+" (answered: "+(P.profile.asked?"yes":"no")+"); "+(op?"the Opening message: “"+G.gd.cur.text+"”":"no Opening message")+"; the first card asks: "+(asks?"yes":"no")+".";
           return gd8Done(seen.join(",")==="hello,camera:prompt"&&pg.skipped&&P.profile.audience==="expert"&&P.profile.asked&&op&&!asks?[true,"one Skip skipped the intro; the camera was still asked; the wall came after it",ans]:[false,"Skip did not skip the intro as it should",ans])})}},
   {id:"gd8_camera",label:"Guidance · the camera refused, then allowed: never the wall without it",setup:function(){gd8Keep("card")},
@@ -384,7 +384,7 @@ var GDSCENES9=[
       return gd9Played("tapmarker").then(function(ok){var s=G.gd.tryShow||{},on=gd9OnTarget();
         var ans="30 s with Tips Off: "+(none?"no tip ("+why.slice(0,90)+")":"a tip showed ("+(G.gd.cur&&G.gd.cur.item.label)+")")+"; Things to try "+(open?"opened, "+rows.length+" rows":"missing")+"; Show me "+(ok?"the "+s.gesture+" on "+s.where+", the finger "+(on?"on":"off")+" the marker":"did not play")+".";
         return gd9Done(none&&/Tips Off/.test(why)&&open&&rows.length>0&&ok&&s.gesture==="tap"&&on?[true,"Tips Off silenced the pushed tips; the pull still answered",ans]:[false,"Tips Off hid the pull, or a tip still came",ans])})})}},
-  {id:"gd9_howpause",label:"Guidance · How do I pause the guide? (Show me)",setup:function(){gdScSetup(10,true);gd9Keep();D.guide.ask="search";goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=900;fabLayer()},
+  {id:"gd9_howpause",label:"Guidance · How do I pause the guide? (Show me)",setup:function(){gdScSetup(10,true);gd9Keep();D.guide.ask="search";goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=900;fabLayer()},
     q:T("How do I pause the guide?","Como pauso o guia?"),
     expect:T("Offline (no key): the mascot answers from the app's own tip (“During the tour, tap ⏸ beside the talk button.”) with a Show me card; its tap starts the tour at Mini and the finger taps ⏸; the item is seen, not done.","Offline (sem chave): a mascote responde com a dica da própria app (“Durante a visita, toque em ⏸ ao lado do botão de falar.”) e um cartão Mostre-me; o toque começa a visita no Mini e o dedo toca em ⏸; o item fica visto, não feito."),
     act:function(){var g=ph.querySelector(".gbtn");if(g)gsTouch(g);var a=ph.querySelector('.gbmenu [data-gbgo="ask"]');if(a)gsTouch(a);var i=ph.querySelector("#gq"),fm=ph.querySelector(".gd-form");if(i&&fm){i.value=L(GDSCENES9[2].q);fm.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}))}
@@ -408,12 +408,12 @@ GDSCENES9[0].where="wall";GDSCENES9[1].where="wall";GDSCENES9[2].where="card";GD
    introduction, Liveliness) and gives it back after; the tour runs with its own voice, and where a scene needs a later seam it moves the
    tour there (the steps between counted as heard, said in its question). Only Fun › On the tour is On ----- */
 function gd12Keep(){G.gd.sc12={g:JSON.parse(JSON.stringify(D.guidance)),q:JSON.parse(JSON.stringify(D.tour.tourQ)),gs:JSON.parse(JSON.stringify(D.tour.tourGuess)),aud:P.profile.audience,len:P.profile.length,intro:P.introSeen,life:D.guide.life,solemn:D.poi.solemn,look:D.guide.look};
-  if(G.on)stopTour();gdBeatClose();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("card",{stop:"full"});renderPhone(false)}
-function gd12Done(r){var k=G.gd.sc12;if(k){gdStop("the scene ended");if(G.on)stopTour();gdBeatClose();G.gd.owed=null;D.guidance=k.g;D.tour.tourQ=k.q;D.tour.tourGuess=k.gs;P.profile.audience=k.aud;P.profile.length=k.len;P.introSeen=k.intro;D.guide.life=k.life;D.poi.solemn=k.solemn;G.gd.sc12=null;goScreen("card",{stop:"full"});renderPhone(false)}return gdScDone(r)}
+  if(G.on)stopTour();gdBeatClose();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);goScreen("main",{stop:"full"});renderPhone(false)}
+function gd12Done(r){var k=G.gd.sc12;if(k){gdStop("the scene ended");if(G.on)stopTour();gdBeatClose();G.gd.owed=null;D.guidance=k.g;D.tour.tourQ=k.q;D.tour.tourGuess=k.gs;P.profile.audience=k.aud;P.profile.length=k.len;P.introSeen=k.intro;D.guide.life=k.life;D.poi.solemn=k.solemn;G.gd.sc12=null;goScreen("main",{stop:"full"});renderPhone(false)}return gdScDone(r)}
 /* the scene's start: a first visit, only Fun › On the tour On, Lively, no introduction (the tour starts at its welcome); the visitor is
    Expert with the quiz promise As the others (its Deal and star; Expert's own default, the opt-in question, is gd12_expert's) */
 function gd12Only(ids){D.guidance.items.quizpromise.expert="same";gdScSetup(10,true,"fun");D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});gdGroupById("play").on=false;gdGroupById("ontour").on=true;
-  ["quizpromise","quizfinale","guessyear","water","cookie"].forEach(function(id){D.guidance.items[id].on=ids.indexOf(id)>=0});D.guide.life="lively";D.poi.solemn=false;P.introSeen=true;P.profile.audience="expert";goScreen("card",{stop:"full"});renderPhone(false)}
+  ["quizpromise","quizfinale","guessyear","water","cookie"].forEach(function(id){D.guidance.items[id].on=ids.indexOf(id)>=0});D.guide.life="lively";D.poi.solemn=false;P.introSeen=true;P.profile.audience="expert";goScreen("main",{stop:"full"});renderPhone(false)}
 /* the tour moved to a step's seam (the steps up to it heard), and on: the beat planned there plays */
 function gd12Seam(id){var j=D.tour.guideSteps.findIndex(function(s){return s.id===id});if(j<0||!G.on)return false;stopSpeech();clearTimeout(G.timer);G.timer=null;G.waiting=false;G.paused=false;G.i=j;
   D.tour.guideSteps.slice(0,j+1).forEach(function(s){G.gd.heard[s.id]=1});renderGuide();next();return true}
@@ -453,7 +453,7 @@ var GDSCENES12=[
     expect:T("Stopped before its quiz: the ✦ menu offers “Your 3 questions” (from the steps heard) for the rest of the visit; a tap plays the quiz on the card, and its score.","Parada antes das perguntas: o menu ✦ oferece “As suas 3 perguntas” (dos passos ouvidos) pelo resto da visita; um toque mostra as perguntas no cartão, e a pontuação."),
     act:function(){this.arrange();startTour();return gdScWait(function(){return!!G.gd.plan},3000).then(function(){G.gd.plan.quiz="on";var pb=gdPlanBeat("quizpromise");if(pb)pb.state="played";
       var j=D.tour.guideSteps.findIndex(function(s){return s.id==="g5"});D.tour.guideSteps.slice(0,j+1).forEach(function(s){G.gd.heard[s.id]=1});stopSpeech();G.i=j+1;runStep();
-      ui.dockH="peek";renderGuide();return gdScWait(function(){return!!ph.querySelector('.gdock [data-g="stop"]')},4000).then(function(){gd12Tap('.gdock [data-g="stop"]');return gdScWait(function(){return!G.on},3000).then(function(){var owed=gdQuizOwed();goScreen("card",{stop:"full"});renderPhone(false);scr.scrollTop=900;
+      ui.dockH="peek";renderGuide();return gdScWait(function(){return!!ph.querySelector('.gdock [data-g="stop"]')},4000).then(function(){gd12Tap('.gdock [data-g="stop"]');return gdScWait(function(){return!G.on},3000).then(function(){var owed=gdQuizOwed();goScreen("main",{stop:"full"});renderPhone(false);scr.scrollTop=900;
         /* past the hero the ✦ shows (its menu's Your 3 questions) */
         return gdScWait(function(){fabLayer();return!!ph.querySelector(".gbtn-wrap .gbtn")},3000)}).then(function(){var owed=gdQuizOwed();gbMenu(true);
         var item=ph.querySelector('.gbmenu [data-gbgo="quiz"]'),label=item?item.textContent:"";if(item)gsTouch(item);

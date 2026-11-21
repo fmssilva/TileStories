@@ -14,12 +14,12 @@ Object.defineProperty(D.card.ctl.locate,"label",{enumerable:true,get:function(){
 function inView(el){var r=el.getBoundingClientRect(),s=scr.getBoundingClientRect();return r.height>0&&r.top>=s.top-1&&r.bottom<=s.bottom-80}
 function firstIn(sel,f){return Array.prototype.filter.call(scr.querySelectorAll(sel),function(x){return(!f||f(x))&&inView(x)})[0]}
 function cueEl(about){if(about==="grab")return document.getElementById("grab");
-  if(about==="locate"){var lp=ph.querySelector(".ts-locate");return lp&&getComputedStyle(lp).display!=="none"&&!(ui.view==="card"&&ui.stop==="peek")?lp:null}
-  if(about==="navbar"){var nb=document.getElementById("navbar");return ui.view==="card"&&nb&&getComputedStyle(nb).display!=="none"?nb:null}
+  if(about==="locate"){var lp=ph.querySelector(".ts-locate");return lp&&getComputedStyle(lp).display!=="none"&&!(ui.view==="main"&&ui.stop==="peek")?lp:null}
+  if(about==="navbar"){var nb=document.getElementById("navbar");return ui.view==="main"&&nb&&getComputedStyle(nb).display!=="none"?nb:null}
   if(about==="ba")return firstIn("[data-ba]");if(about==="strip")return firstIn(".el-car,.hstrip",function(x){return x.scrollWidth>x.clientWidth+20});if(about==="term")return firstIn(".gterm");return null}
 var CUE_WHY={grab:"the card opened at Half",locate:"the Locate Button on the screen",navbar:"the Navigation Bar shows",ba:"a Before / After in view",strip:"a strip with more to the side in view",term:"an underlined word in view"};
 /* the cues' elements on the screen now, in words (the scheduler's context: plain data); the grabber only as the card opens at Half */
-function cueTargets(opening){var o={};Object.keys(CUE_WHY).forEach(function(k){if(k==="grab"&&!(opening&&ui.view==="card"&&ui.stop==="half"))return;if(cueEl(k))o[k]=CUE_WHY[k]});return o}
+function cueTargets(opening){var o={};Object.keys(CUE_WHY).forEach(function(k){if(k==="grab"&&!(opening&&ui.view==="main"&&ui.stop==="half"))return;if(cueEl(k))o[k]=CUE_WHY[k]});return o}
 /* ----- the looks, on the tokens: each gives how long it plays (ms); the Locate label stays until it has been seen 4 s. The tip is the
    message (a toast) in its place over the bar; the ring the halo ring growing out; the glow the accent's wash tint; the sweep and the
    slide one pulse long on the swing curve (--ts-duration-pulse, --ts-ease-in-out: Reduced and Cuts reach them; the two skip under Reduce
@@ -44,8 +44,8 @@ function cueStop(c){if(c.item.about==="locate"){var lb=locLabel();if(lb)lb.class
 /* the phone brought to where a cue shows (the Editor's demos, the scenes, the tests): the card opened at Half for the nudge and the label,
    at Full scrolled to its element for the others (the story page when the card has none) */
 function cuePlace(id){setOverlay("settings",false);if(G.on)stopTour();
-  if(id==="nudge"||id==="label"){goScreen("card",{stop:"closed"});renderPhone(false);sheetTo("half");renderPhone(false);if(id==="label")scr.scrollTop=260;return}
-  goScreen("card",{stop:"full"});renderPhone(false);var sel={navbar:null,ba:"[data-ba]",strip:".el-car,.hstrip",term:".gterm"}[id],el=sel&&scr.querySelector(sel);
+  if(id==="nudge"||id==="label"){goScreen("main",{stop:"closed"});renderPhone(false);sheetTo("half");renderPhone(false);if(id==="label")scr.scrollTop=260;return}
+  goScreen("main",{stop:"full"});renderPhone(false);var sel={navbar:null,ba:"[data-ba]",strip:".el-car,.hstrip",term:".gterm"}[id],el=sel&&scr.querySelector(sel);
   if(sel&&!el){goScreen("story");renderPhone(false);el=scr.querySelector(sel)}
   var go=function(){var e=sel&&scr.querySelector(sel);scr.scrollTop=e?e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-140:scr.querySelector(".hero").offsetHeight+60};
   /* and once the sheet and the hero have settled at their stop (650 ms), again if it moved out of view */
@@ -69,7 +69,7 @@ on("edCard.html",function(html){var d=document.createElement("div");d.innerHTML=
       row("How to use the card",'<div class="btnrow" style="margin:0"><span class="uses">'+(hw.on===false?"Off":[hw.inSettings?"In Settings":"",hw.inMenu?"in the ✦ menu":""].filter(Boolean).join(" and ")||"Hidden")+'</span>'+go("gd:g:howto","Edited in Guide › The mascot speaks up › Sequences › How to use the card")+'</div>',"The walkthrough of the card's controls, five steps through the guide's tour; only when asked (Settings, the ✦ menu's How does this work?), never on its own.");
     lc.insertAdjacentHTML("afterend",comp("s5hints","a view of Guide › The mascot speaks up › The card (cues) and How to use the card",body));var f=innerOf(d,"s5hints");if(f)f.insertAdjacentHTML("beforeend",ownbar("s5hints")+ownPanels("s5hints"))}
   return d.innerHTML});
-FOCUS.s5hints=["card","#grab","half"];
+FOCUS.s5hints=["main","#grab","half"];
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|LAB\\.test\\.on|test\\.on"));
 /* Tile on every card's demo: the card, its first section, the tile ringed (Off: the section without it) */
 /* one demo for the path row (Test, "LAB.test.on") and the components demo's switch (seg "test.on") */

@@ -34,14 +34,14 @@ const url = labUrl('#probe');
       'var _vc=voiceCoverage;voiceCoverage=function(id){var c=_vc(id);c.composed=[];return c};""');
     console.log('MUTATION: the offer ignores the coverage, the registry forgets owners, the result\'s sentences said as one');
   }
-  await R('if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.lang="en";D.guide.voice.set=VOICE_DEFAULT;pointOpen("painting");goScreen("card",{stop:"full",reset:true});renderAll(false);""');
+  await R('if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.lang="en";D.guide.voice.set=VOICE_DEFAULT;pointOpen("painting");goScreen("main",{stop:"full",reset:true});renderAll(false);""');
 
   // ---------- [offer] ----------
   const off = await R('voicesOffered().map(function(id){if(id==="device")return[id,1,1];var c=voiceCoverage(id);return[id,c.have,c.all]})');
   ok('[offer] every voice offered to visitors covers every line in every language (and the phone\'s voice is offered)', off.length >= 3 && off.every(x => x[1] === x[2]) && off.some(x => x[0] === 'azure-sonia-raquel') && off.some(x => x[0] === 'device'), off);
   await R('var s=voiceSets().filter(function(x){return x.id==="azure-sonia-raquel"})[0],l=voiceLines({lang:"pt"}).filter(function(x){return x.how!=="live"})[3];window.__k=fnvKey("pt|"+l.text);window.__f=s.files[__k];delete s.files[__k];renderAll(false)');
   const off2 = await R('[voicesOffered().indexOf("azure-sonia-raquel"),voiceOfferWords("azure-sonia-raquel")]');
-  await R('if(G.on)stopTour();setOverlay("menu",false);goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); await tap('#ph .gbtn'); await tap('#ph [data-gbgo="settings"]');
+  await R('if(G.on)stopTour();setOverlay("menu",false);goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=900;fabLayer()'); await W(400); await tap('#ph .gbtn'); await tap('#ph [data-gbgo="settings"]');
   const shown = await R('[!!ph.querySelector(\'[data-gset="voice|azure-sonia-raquel"]\'),!!ph.querySelector(\'[data-gset="voice|azure-ryan-duarte"]\'),!!ph.querySelector(\'[data-gset="voice|device"]\')]');
   ok('[offer] Sonia · Raquel one line short: it leaves the offer, the Editor says so, and Settings › The guide (real taps) no longer shows it', off2[0] < 0 && /^\d+ of \d+ lines · not offered to visitors/.test(off2[1]) && !shown[0] && shown[1] && shown[2], { off2, shown });
   await R('voiceSets().filter(function(x){return x.id==="azure-sonia-raquel"})[0].files[__k]=__f;setOverlay("settings",false);renderAll(false)');

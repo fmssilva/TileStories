@@ -19,8 +19,8 @@ on("cardScreen.html",function(h){if(!hsOn())return h;var d=document.createElemen
   /* the room the Locate Button's label asked for (card/locate.js's locRoom), kept across a redraw while the label shows */
   var w=d.querySelector(".hero .w");if(w&&G.locRoom&&!ui.locFolded)w.classList.add("hsroom");return d.innerHTML});
 /* the glow comes once the card has settled (the sheet's move ended: 900 ms after it moved), and stays until the button is tapped */
-function hsSettle(){clearTimeout(G.hs.t);if(G.hs.tapped||G.hs.glow||!hsGlowOn())return;var g=scr.querySelector(".hero .gstart");if(!g||ui.view!=="card"||ui.stop==="closed"||ui.stop==="peek")return;
-  var wait=Math.max(0,900-(performance.now()-(ui.movedAt||0)));G.hs.t=setTimeout(function(){var b=scr.querySelector(".hero .gstart");if(!b||G.hs.tapped||ui.view!=="card"||ui.stop==="closed")return;G.hs.glow=true;b.classList.add("hsglow")},wait)}
+function hsSettle(){clearTimeout(G.hs.t);if(G.hs.tapped||G.hs.glow||!hsGlowOn())return;var g=scr.querySelector(".hero .gstart");if(!g||ui.view!=="main"||ui.stop==="closed"||ui.stop==="peek")return;
+  var wait=Math.max(0,900-(performance.now()-(ui.movedAt||0)));G.hs.t=setTimeout(function(){var b=scr.querySelector(".hero .gstart");if(!b||G.hs.tapped||ui.view!=="main"||ui.stop==="closed")return;G.hs.glow=true;b.classList.add("hsglow")},wait)}
 on("renderPhone.after",function(){hsSettle()});
 /* On every new card: a card opened (a marker, a pin, an invitation, What next?) or another point's card made the open one glows again */
 function hsNewCard(){if(D.guide.heroGlow!=="card")return;clearTimeout(G.hs.t);G.hs.glow=false;G.hs.tapped=false;var b=scr.querySelector(".hero .gstart");if(b)b.classList.remove("hsglow");hsSettle()}
@@ -33,11 +33,11 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(heroGlow|"));
 /* its demo: a fresh visit, the Ribeira Palace's card opened (its Start glows once the card settles, or not when Off), a tap on Start
    (the glow goes; the tour does not start), then a second card, the Torreão's: it glows again On every new card, not Once per visit */
-function hsDemo(){var my=G.demoSeq,alive=function(){return G.demoSeq===my},open=function(id){ui.movedAt=performance.now();pointOpen(id);goScreen("card",{stop:"half"});renderPhone(false)};
+function hsDemo(){var my=G.demoSeq,alive=function(){return G.demoSeq===my},open=function(id){ui.movedAt=performance.now();pointOpen(id);goScreen("main",{stop:"half"});renderPhone(false)};
   clearTimeout(G.hs.t);G.hs.glow=false;G.hs.tapped=false;open("painting");
   setTimeout(function(){if(!alive())return;var b=scr.querySelector(".hero .gstart");G.hs.tapped=true;G.hs.glow=false;clearTimeout(G.hs.t);if(b){b.classList.remove("hsglow");b.classList.remove("hstap");void b.offsetWidth;b.classList.add("hstap")}document.body.dataset.hsdemo="tapped"},2600);
   setTimeout(function(){if(!alive())return;open("torreao");if(D.guide.heroGlow==="card")hsNewCard();document.body.dataset.hsdemo="second"},3800)}
-rowDemos({"D.guide.heroGlow":{view:"card",stop:"half",act:hsDemo,ring:".hero .gstart",ringAfter:1200}});
+rowDemos({"D.guide.heroGlow":{view:"main",stop:"half",act:hsDemo,ring:".hero .gstart",ringAfter:1200}});
 ph.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest(".hero .gstart");if(g){G.hs.tapped=true;G.hs.glow=false;clearTimeout(G.hs.t);g.classList.remove("hsglow");
     /* round 20: the tour's own tap handler (an earlier module) has already redrawn the phone with the glow on: the new button too */
     ph.querySelectorAll(".hero .gstart.hsglow").forEach(function(x){x.classList.remove("hsglow")});return}

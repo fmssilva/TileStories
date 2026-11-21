@@ -4,7 +4,7 @@
 //   level-1 node open when it holds a level-2 part or is a list, else one collapsed line; every level-2 part one collapsed line; nothing
 //   deeper open; each level-1 line that holds something has its count.
 // [todo] every planned node, and every partly built node, draws exactly its TODO lines (ED_NODES' todo), each with its round (P3.3, P3.4,
-//   P3.5b, P4, P4.0, P5, P5.x, P6, after P6, after the merge, Unity); every planned node has at least one.
+//   P3.5b, P4, P4.x, P5, P5.x, P6, after P6, after the merge, Unity); every planned node has at least one.
 // [places] Places by real clicks: the three headings (The wall, Zones, POIs) open, their items collapsed, Zones with its TODO lines; the
 //   POIs in the wall's order (core/content.js's poiList), numbered; the picker gone; opening a POI (a real click on its line) makes it the
 //   phone's current point (its card on the phone) and shows its sections 3.3.1-3.3.8 and 3.3.10, collapsed; Move later (a real click) moves it in the
@@ -20,7 +20,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage({ viewport: { width: 1600, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await p.waitForTimeout(800);
+  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(800);
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
@@ -29,7 +29,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
       'poiMove=function(){return true};ED_TABS[1].label="Global Scene";document.querySelector(\'.utab[data-tab="global"]\').textContent="Global Scene";""');
     console.log('MUTATION: Sheet opens by default, each node\'s last TODO line dropped, Move earlier / later writes nothing, the tab called Global Scene');
   }
-  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="card";ui.stop="closed";ui.level=1;ui.op={};renderPhone(false);""');
+  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="main";ui.stop="closed";ui.level=1;ui.op={};renderPhone(false);""');
 
   // ---------- [outline] each tab at first open, by a real click on its button ----------
   const FIRST = {}; INDEX.slice(INDEX.indexOf('### 0.2'), INDEX.indexOf('\n---', INDEX.indexOf('### 0.2'))).split(/\r?\n/).forEach(l => { const m = /^\| (\d) (.+?) \| (.+) \|$/.exec(l); if (m) FIRST[m[1]] = [m[2], m[3]] });
@@ -51,7 +51,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   tsec('outline');
 
   // ---------- [todo] every planned node and every partly built node draws its TODO lines, each with a round ----------
-  const ROUND = /^(P3\.3|P3\.3b[12]|P3\.4|P3\.5b|P4|P4\.0|P5|P5\.\d|P6|after P6|after the merge|Unity)$/;
+  const ROUND = /^(P3\.3|P3\.3b[12]|P3\.4|P3\.5b|P4|P4\.\d|P5|P5\.\d|P6|after P6|after the merge|Unity)$/;
   const data = await R('ED_NODES.filter(function(n){return n.planned||n.todo}).map(function(n){return{id:n.id,tab:n.tab,planned:n.planned||null,todo:(n.todo||[]).map(function(t){return t[0]+"|"+t[1]})}})');
   ok(`[todo] every planned node has its TODO lines in the registry (${data.filter(d => d.planned).length} planned nodes, ${data.length} nodes with TODO lines), each with a round of the plan`,
     data.filter(d => d.planned).every(d => d.todo.length > 0) && data.every(d => d.todo.every(x => ROUND.test(x.split('|')[1]) && x.split('|')[0].length > 2)), data.filter(d => d.planned && !d.todo.length || d.todo.some(x => !ROUND.test(x.split('|')[1]))).map(d => d.id));
@@ -101,7 +101,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   ok('[places] ...Undo (a real click) puts the order back, in the list and on the phone', JSON.stringify(ord2) === JSON.stringify(ord0) && JSON.stringify(ex2) === JSON.stringify(ord0), { ord2, ex2 });
   const firstOff = await R('var b=ed.querySelectorAll(\'[data-poimove$="|-1"]\'),c=ed.querySelectorAll(\'[data-poimove$="|1"]\');[b[0].disabled,c[c.length-1].disabled,b[0].getAttribute("aria-label"),c[0].getAttribute("aria-label")]');
   ok('[places] ...the first POI cannot move earlier nor the last later; the buttons say Move earlier / Move later', firstOff[0] && firstOff[1] && firstOff[2] === 'Move earlier' && firstOff[3] === 'Move later', firstOff);
-  await R('goScreen("card",{stop:"closed"});pointOpen("painting");ui.op={};renderAll(false);""');
+  await R('goScreen("main",{stop:"closed"});pointOpen("painting");ui.op={};renderAll(false);""');
   tsec('places');
 
   // ---------- [name] no Editor label says "Global Scene" ----------

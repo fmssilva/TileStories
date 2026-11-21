@@ -36,8 +36,8 @@ const CAP = process.env.CAP || '';
     D.guide.gbtn="both";D.guide.mascot=true;D.guide.look="${o.look || 'ink'}";D.guide.cue="spotlight";D.guide.zoom="zoom";D.agent.trace=false;D.guide.voice.answers.spoken=false;
     G.gd.demo=false;gdChip(null);G.cam={open:false,answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("settings",false);setOverlay("menu",false);G.askOpen=false;G.talk="idle";G.busy=false;
     D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;`;
-  const wall = 'setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderAll(false);';
-  const card = 'ui.view="card";ui.stop="full";renderAll(false);';
+  const wall = 'setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderAll(false);';
+  const card = 'ui.view="main";ui.stop="full";renderAll(false);';
   /* the tour started at a step (as Resume does), never jumped to it after the start: the start's own placing would race the step's */
   const tourAt = (id, h) => `${card}startTour({id:"${id}"});ui.dockH="${h}";renderGuide();`;
   const show = (id, o) => `gdStart(gdItemNow("${id}"),"test",${o || '{pull:true,ms:60000}'});`;

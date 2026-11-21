@@ -34,7 +34,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
     'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
     'D.app.components.media.dim="standard";D.app.components.media.shape="rounded";D.app.components.media.bleed="off";D.card.blockDefs.Sources.o.look="confidence";D.card.blockDefs.Status.o.look="scale";' +
-    'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("card",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);""';
+    'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
     await R('var t=D.theme.modes[1].tokens.colours.filter(function(x){return x.name==="--ts-on-scrim-3"})[0];t.value="#BDB6AB";applyTokens();' +
@@ -89,11 +89,11 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const noFrame = pl.filter(x => !x.ok), own = pl.filter(x => x.ok && !x.fill && x.r !== rm && x.r !== '0px');
   ok(`[media] every block picture of the demo card (${pl.length}: every kind) is drawn by the Media frame, none with a radius of its own (the frame's ${rm}, or none where its host clips it)`, pl.length >= 15 && noFrame.length === 0 && own.length === 0, { n: pl.length, noFrame: noFrame.slice(0, 4), own: own.slice(0, 4) });
   ok('[media] ...the dim: clear on every picture in light, black at 8 % (F27) on every picture in dark', pl.every(x => !x.ok || x.dim === 'rgba(0, 0, 0, 0)') && pd.length === pl.length && pd.every(x => !x.ok || x.dim === 'rgba(0, 0, 0, 0.08)'), { light: [...new Set(pl.map(x => x.dim))], dark: [...new Set(pd.map(x => x.dim))] });
-  await prof('premium', 'light'); await R('goScreen("card",{stop:"full"});renderAll(false);""'); await W(300);
+  await prof('premium', 'light'); await R('goScreen("main",{stop:"full"});renderAll(false);""'); await W(300);
   const story = () => J(`(function(){var f=scr.querySelector('[data-ref="b:b_story"] .story-pic'),h=f&&f.closest('.bprev');if(!f)return"null";var a=f.getBoundingClientRect(),c=h.getBoundingClientRect();return JSON.stringify({r:getComputedStyle(f).borderTopLeftRadius,rb:getComputedStyle(f).borderBottomLeftRadius,w:Math.round(a.width),hw:Math.round(c.width),dl:Math.round(c.left-a.left)})})()`);
   const s0 = await story();
-  await tap('#ed [data-set="@D.app.components.media.shape"][data-v="arch"]'); await R('goScreen("card",{stop:"full"});renderPhone(false);""'); await W(250); const s1 = await story();
-  await tap('#ed [data-set="@D.app.components.media.shape"][data-v="rounded"]'); await tap('#ed [data-set="@D.app.components.media.bleed"][data-v="on"]'); await R('goScreen("card",{stop:"full"});renderPhone(false);""'); await W(250); const s2 = await story();
+  await tap('#ed [data-set="@D.app.components.media.shape"][data-v="arch"]'); await R('goScreen("main",{stop:"full"});renderPhone(false);""'); await W(250); const s1 = await story();
+  await tap('#ed [data-set="@D.app.components.media.shape"][data-v="rounded"]'); await tap('#ed [data-set="@D.app.components.media.bleed"][data-v="on"]'); await R('goScreen("main",{stop:"full"});renderPhone(false);""'); await W(250); const s2 = await story();
   await tap('#ed [data-set="@D.app.components.media.bleed"][data-v="off"]');
   const gut = parseFloat((await cv(['--ts-card-gutter']))['--ts-card-gutter']);
   ok('[media] the app\'s Shape Arch (a real click) gives the Story\'s picture the arch (its top the round radius, its feet the medium); Bleed On takes it past the gutter to the card\'s edges, with no corner', !!s0 && s0.r === rm && s1.r === '50%' && s1.rb === rm && s2.r === '0px' && s2.w === s2.hw + 2 * gut && s2.dl === gut, { s0, s1, s2 });
@@ -130,7 +130,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [floor] ----------
   const sizes = () => J(`(function(){var out=[];[].forEach.call(scr.querySelectorAll("*"),function(e){if(e.closest("svg,.ptool,.testtile,.ts-kit")||!e.childNodes.length||![].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;var cs=getComputedStyle(e);if(cs.display==="none"||!e.getClientRects().length)return;out.push([parseFloat(cs.fontSize),(e.className&&e.className.baseVal===undefined?e.className:e.tagName).slice(0,30)])});return JSON.stringify(out)})()`);
   await prof('premium', 'light', 's'); const under = [];
-  for (const go of ['goScreen("democard",{stop:"full"})', 'goScreen("card",{stop:"full"})', 'ui.pageKind="Video";goScreen("kpage",{stop:"full"})', 'goScreen("viewer",{stop:"full"})']) {
+  for (const go of ['goScreen("democard",{stop:"full"})', 'goScreen("main",{stop:"full"})', 'ui.pageKind="Video";goScreen("kpage",{stop:"full"})', 'goScreen("viewer",{stop:"full"})']) {
     await R(go + ';renderAll(false);""'); await W(300); (await sizes()).forEach(([s, c]) => { if (s < 13 - 0.01) under.push(go.slice(0, 22) + ' ' + c + ' ' + s) });
   }
   await prof('playful', 'light', 's'); await demo(); (await sizes()).forEach(([s, c]) => { if (s < 13 - 0.01) under.push('playful ' + c + ' ' + s) });
@@ -169,7 +169,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [status] ----------
   await demo();
   const src = await J('(function(){var b=LAB.demoCard.filter(function(x){return x.kind==="Sources"})[0],e=scr.querySelector(\'[data-ref="b:\'+b.id+\'"]\');return JSON.stringify([].map.call(e.querySelectorAll(".srcs .ts-badge"),function(x){return[x.textContent,x.className]}))})()');
-  await R('goScreen("card",{stop:"full"});renderAll(false);var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');q.scrollIntoView({block:"center"});""'); await W(300);
+  await R('goScreen("main",{stop:"full"});renderAll(false);var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');q.scrollIntoView({block:"center"});""'); await W(300);
   await tap('[data-ref="b:b_quiz"] .kq button:not([data-ok])'); await tap('[data-ref="b:b_quiz"] .kq button[data-ok]');
   const kq = await J(`(function(){var no=scr.querySelector('[data-ref="b:b_quiz"] .kq button.no'),yes=scr.querySelector('[data-ref="b:b_quiz"] .kq button.ok'),c=getComputedStyle(ph);var a=function(e){var s=e&&getComputedStyle(e,"::after");return s?{c:s.content,bg:s.backgroundColor,d:s.display}:null};
     return JSON.stringify({no:a(no),yes:a(yes),noEdge:no&&getComputedStyle(no).borderTopColor,wrong:c.getPropertyValue("--ts-wrong").trim(),correct:c.getPropertyValue("--ts-correct").trim()})})()`);

@@ -34,7 +34,7 @@ const url = labUrl('#probe');
     console.log('MUTATION: numbers in one form, English\'s pack for French, another region always used, the UI words in English');
   }
   const BASE = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=true;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:true};P.introSeen=true;P.profile.asked=true;';
-  await R(BASE + 'profileForget();P.profile.asked=true;LAB.phone.lang="en-GB";pointOpen("painting");goScreen("card",{stop:"half",reset:true});renderAll(false);""');
+  await R(BASE + 'profileForget();P.profile.asked=true;LAB.phone.lang="en-GB";pointOpen("painting");goScreen("main",{stop:"half",reset:true});renderAll(false);""');
   ok('[click] the start: the default pick Phone, an en-GB phone: English, the phone\'s', await R('var n=langNow();n.lang==="en"&&n.why==="phone"&&P.profile.lang==="phone"&&ph.getAttribute("lang")==="en-GB"'), await R('[langNow(),ph.getAttribute("lang")]'));
 
   // ---------- [click] ----------
@@ -51,10 +51,10 @@ const url = labUrl('#probe');
   await tap('.gstart'); await until('G.on', 6000); await W(900); await R('ui.dockH="full";renderGuide();""'); await W(300);
   const st = await R('var s=D.tour.guideSteps[G.i];[(ph.querySelector(".gd-speed")||{}).textContent,ph.textContent.replace(/\\s+/g," "),withLang("pt",function(){return stepText(s)}).slice(0,40)]');
   ok('[click] a tour step (started by a real tap): the speed chip 1,5×, its caption in Portuguese', st[0] === '1,5×' && st[1] && st[1].indexOf(st[2].slice(0, 20)) >= 0, [st[0], st[2]]);
-  await R('stopTour();goScreen("card",{stop:"half"});D.guidance.on=true;renderAll(false);gdDemoItem("gbhint");""'); await until('!!ph.querySelector(".gdbub,.gbubble,.gd-bub")', 3000); await W(300);
+  await R('stopTour();goScreen("main",{stop:"half"});D.guidance.on=true;renderAll(false);gdDemoItem("gbhint");""'); await until('!!ph.querySelector(".gdbub,.gbubble,.gd-bub")', 3000); await W(300);
   const tip = await R('var e=ph.querySelector(".gdbub,.gbubble,.gd-bub");[e&&e.textContent.replace(/\\s+/g," ").trim(),langNow().lang]');
   ok('[click] a tip in Portuguese', tip[0] && /Toque|toque/.test(tip[0]), tip);
-  await R('D.guidance.on=false;' + 'goScreen("card",{stop:"full"});renderAll(false);startTour();firstAnswer("tourEnd.answer",D.tour.guideSteps[D.tour.guideSteps.length-1]);""'); await until('!!ph.querySelector(".tepanel")', 4000); await W(400);
+  await R('D.guidance.on=false;' + 'goScreen("main",{stop:"full"});renderAll(false);startTour();firstAnswer("tourEnd.answer",D.tour.guideSteps[D.tour.guideSteps.length-1]);""'); await until('!!ph.querySelector(".tepanel")', 4000); await W(400);
   const te = await R('var e=ph.querySelector(".tepanel");[e&&e.textContent.replace(/\\s+/g," ").slice(0,300),withLang("pt",function(){return TXT("te_ask_ph")}).split("{")[0].trim().slice(0,12)]');
   ok('[click] the tour\'s end in Portuguese', te[0] && /Pergunte|Visita|Começar/.test(te[0]), te);
   const loc = await R('[langLocale(),agContext("card").language,camContext().language,aiLanguage()]');
@@ -67,7 +67,7 @@ const url = labUrl('#probe');
   ok('[forget] Forget (a real click): the default pick Phone, the opening language back (English, the phone\'s), the phone\'s lang en-GB', fg[0] === 'phone' && fg[1] === 'en' && fg[2] === 'phone' && fg[3] === 'en-GB', fg);
 
   // ---------- [phone] ----------
-  await R(BASE + 'goScreen("card",{stop:"half",reset:true});renderAll(false);""');
+  await R(BASE + 'goScreen("main",{stop:"half",reset:true});renderAll(false);""');
   await tap('#ptool [data-pt="phoneLang"]'); await tap('#ptool [data-pt="phoneLang"]');
   const ph1 = await R('[LAB.phone.lang,langNow().lang,langNow().why,(ph.querySelector(".hero")||{}).textContent,(document.querySelector("#ptool [data-pt=phoneLang]")||{}).textContent]');
   ok('[phone] the preview bar\'s phone at pt-BR (real taps), Opens in = The phone\'s: a first open in Portuguese, "phone, another region"', ph1[0] === 'pt-BR' && ph1[1] === 'pt' && ph1[2] === 'phone, another region' && /Paço/.test(ph1[3]) && /pt-BR/.test(ph1[4]), ph1);
@@ -107,15 +107,15 @@ const url = labUrl('#probe');
   ok('[nopack] the automatic tour in French (no pack): a fact read plainly ("Lost: …"), a caption as written; English reads them its way', at[0] === 'Lost: 1 November 1755' && at[1] !== at[0] && at[2] === 'a painting of the palace' && at[3] !== at[2], at);
 
   // ---------- [sweep] ----------
-  await R(BASE + 'D.wall.langs.list=D.wall.langs.list.filter(function(x){return x.code!=="fr"});setProfile("lang","pt");pointOpen("painting");goScreen("card",{stop:"half",reset:true});renderAll(false);""');
+  await R(BASE + 'D.wall.langs.list=D.wall.langs.list.filter(function(x){return x.code!=="fr"});setProfile("lang","pt");pointOpen("painting");goScreen("main",{stop:"half",reset:true});renderAll(false);""');
   const EN = 'the and of with your you tap open close settings guide tour story stories more read play listen visit about next previous back start stop ask explore here what who where when how this that show hide full script media search done save answer level guess caught times nope heard try again now later skip continue resume welcome hello settings card contents gallery picture photo video audio facts quick timeline status intact altered damaged ruin lost fun fact before after on off yes no step steps map share menu wall camera view nearby points point things to do sound music captions speed voice phone look mode text motion reduced light dark follow system language who\'s exploring family explorer expert time classic deep'.split(' ');
   const SWEEP = `(function(){var EN=${JSON.stringify(EN)},bad=[];var w=document.createTreeWalker(ph,NodeFilter.SHOW_TEXT);var n;while((n=w.nextNode())){var e=n.parentElement;if(!e||e.closest("#ptool,.lab,[data-lab],.testtile,.demoblk,.st-test"))continue;var r=e.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(e).visibility==="hidden")continue;
     var ws=(n.textContent.toLowerCase().match(/[a-zà-ú']+/g)||[]).filter(function(x){return x.length>1});if(ws.length&&ws.every(function(x){return EN.indexOf(x)>=0}))bad.push(n.textContent.trim().slice(0,40))}return bad})()`;
   const seen = {}, put = (where, list) => { list.forEach(t => { (seen[t] = seen[t] || []).push(where) }) };
-  for (const [where, prep] of [['the card at Half', 'goScreen("card",{stop:"half"});renderAll(false)'], ['the card at Full', 'goScreen("card",{stop:"full"});renderAll(false);scr.scrollTop=600'], ['the card at Peek', 'goScreen("card",{stop:"peek"});renderAll(false)'],
-    ['the story page', 'goScreen("story");renderAll(false)'], ['Contents', 'goScreen("card",{stop:"full"});setOverlay("contents",true);renderPhone(false)'], ['Settings', 'closeOverlays();setOverlay("settings",true);renderPhone(true)'],
-    ['Explore', 'closeOverlays();goScreen("explore");renderAll(false)'], ['a tour step', 'closeOverlays();goScreen("card",{stop:"full"});renderAll(false);startTour()'], ['a tip', 'stopTour();goScreen("card",{stop:"half"});D.guidance.on=true;renderAll(false);gdDemoItem("gbhint")'],
-    ['the tour\'s end', 'D.guidance.on=false;goScreen("card",{stop:"full"});renderAll(false);startTour();firstAnswer("tourEnd.answer",D.tour.guideSteps[D.tour.guideSteps.length-1])']]) {
+  for (const [where, prep] of [['the card at Half', 'goScreen("main",{stop:"half"});renderAll(false)'], ['the card at Full', 'goScreen("main",{stop:"full"});renderAll(false);scr.scrollTop=600'], ['the card at Peek', 'goScreen("main",{stop:"peek"});renderAll(false)'],
+    ['the story page', 'goScreen("story");renderAll(false)'], ['Contents', 'goScreen("main",{stop:"full"});setOverlay("contents",true);renderPhone(false)'], ['Settings', 'closeOverlays();setOverlay("settings",true);renderPhone(true)'],
+    ['Explore', 'closeOverlays();goScreen("explore");renderAll(false)'], ['a tour step', 'closeOverlays();goScreen("main",{stop:"full"});renderAll(false);startTour()'], ['a tip', 'stopTour();goScreen("main",{stop:"half"});D.guidance.on=true;renderAll(false);gdDemoItem("gbhint")'],
+    ['the tour\'s end', 'D.guidance.on=false;goScreen("main",{stop:"full"});renderAll(false);startTour();firstAnswer("tourEnd.answer",D.tour.guideSteps[D.tour.guideSteps.length-1])']]) {
     await R(prep + ';""'); await W(where === 'a tour step' || where === 'the tour\'s end' ? 1500 : 500); put(where, await R(SWEEP));
   }
   const left = Object.keys(seen).map(t => t + ' (' + seen[t].join(', ') + ')');

@@ -12,7 +12,7 @@ const url = labUrl('#probe');
   // the voice: the browser has not loaded its voices yet (the first getVoices() is empty); the first step still speaks
   // the browser's voices arrive 700 ms after the tap (as on a fresh page, where the first getVoices() is empty)
   await R('window.__vAt=Infinity;var g0=speechSynthesis.getVoices.bind(speechSynthesis);speechSynthesis.getVoices=function(){return performance.now()<window.__vAt?[]:g0()};VOICES=[]');
-  await R('ui.view="card";ui.stop="full";renderPhone(false)'); await p.waitForTimeout(400);
+  await R('ui.view="main";ui.stop="full";renderPhone(false)'); await p.waitForTimeout(400);
   await R('window.__vAt=performance.now()+700');
   await p.locator('#ph .gstart').first().click(); await p.waitForTimeout(1800);
   const first = await R('[!!G.utter,!!G.timer,G.noVoice,VOICES.length]');

@@ -13,7 +13,7 @@
    the guide panel (the panel's own USS); the phrase in the Ask path's intent match before the model */
 D.guide.tmOn=true;D.guide.tmStart="none";
 var TM_ROW=3;
-COMP.s7more=["Guide","Tell me more"];FOCUS.s7more=["card",".hero","full"];
+COMP.s7more=["Guide","Tell me more"];FOCUS.s7more=["main",".hero","full"];
 G.tm={pace:"short",more:0,skip:0,want:-1,playing:false,done:{},keys:{},said:{},tok:0,heard:[],log:[]};
 function tmLog(t){G.tm.log.push(t);if(G.tm.log.length>40)G.tm.log.shift()}
 /* a tour lover: a visitor shown the Deep-only items (core/scope.js scopeShown, the one reader of what shows: Deep adds the Deep-only
@@ -105,7 +105,7 @@ ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(tmOn|tmStart|"));
 /* each row's demo: the tour at its first step with more to tell, at Mini: the chip (Tell me more); Start deep for: the deep part playing */
 function tmDemoAt(play){var gen=D.tour.guideSteps.some(function(s){return!!tmDeepOf(s)})?null:atSteps(),list=gen||D.tour.guideSteps,st=list.filter(function(s){return!!tmDeepOf(s)})[0];
-  if(!st){if(G.on)stopTour();goScreen("card",{stop:"full"});renderPhone(false);if(typeof gdChip==="function"){gdChip("No step of this tour has more to tell");clearTimeout(G.tmChipT);G.tmChipT=setTimeout(function(){gdChip(null)},3200)}return}
+  if(!st){if(G.on)stopTour();goScreen("main",{stop:"full"});renderPhone(false);if(typeof gdChip==="function"){gdChip("No step of this tour has more to tell");clearTimeout(G.tmChipT);G.tmChipT=setTimeout(function(){gdChip(null)},3200)}return}
   if(gen)atDemoAt(null,st.id);else{if(G.on)stopTour();goScreen(st.view,{stop:"full"});P.introSeen=true;G.demoTour=true;startTour({id:st.id});G.demoTour=false}
   ui.dockH="mini";renderGuide();if(play&&D.guide.tmOn){stopSpeech();G.tm.want=G.i;next()}}
 rowDemos({"D.guide.tmOn":{act:function(){tmDemoAt(false)},ringAfter:700,ring:".gtmore|.gdock"},"D.guide.tmStart":{act:function(){tmDemoAt(true)},ringAfter:700,ring:".gdock|.gcap"}});

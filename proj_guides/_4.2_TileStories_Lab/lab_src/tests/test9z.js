@@ -52,7 +52,7 @@ const url = labUrl('#probe');
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pause";D.guide.captions=true;D.guide.pWords="prompter";D.guide.look="ink";D.guide.voice.speed=1;P.guide.speed=null;
     D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;LAB.gdSR=false;D.guide.mascot=true;D.guide.hl="comet";D.guide.trail=6;D.guide.glide=true;D.guide.highlight=true;
     D.guide.tourWords="${(o && o.words) || 'tele'}";D.guide.teleH=184;D.app.components.panel.light="${(o && o.skin) === 'dark' ? 'none' : 'aurora'}";D.guide.bubbleOut="beside";D.guide.ask="search";sampleFn=null;D.guide.voice.answers.spoken=false;
-    D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;G.gd.demo=false;gdChip(null);ui.view="card";ui.stop="full";renderAll(false);""`;
+    D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;G.gd.demo=false;gdChip(null);ui.view="main";ui.stop="full";renderAll(false);""`;
   const tourAt = (id, h) => R(`startTour({id:"${id}"});ui.dockH="${h}";renderGuide();""`);
   const HLP = '(function(){var o={};ph.querySelectorAll("[data-hlp]").forEach(function(e){o[e.dataset.hlp]=(o[e.dataset.hlp]||0)+1});return JSON.stringify(o)})()';
 
@@ -126,7 +126,7 @@ const url = labUrl('#probe');
     (function f(){var m=ph.querySelector(".mascot"),tip=gbTailTip(),b=ph.querySelector(".gbubble.gb-head");if(m&&tip&&b&&m.getBoundingClientRect().width>10){var h=gbHead(m),dx=Math.max(h.l-tip.x,0,tip.x-h.r),dy=Math.max(h.t-tip.y,0,tip.y-h.b);out.push({d:Math.round(Math.hypot(dx,dy)*10)/10,mt:Math.round(phRect(m).t)})}if(performance.now()-t0<1800)requestAnimationFrame(f);else res(JSON.stringify(out))})()})`));
   const bmax = Math.max(...bw.map(x => x.d)), moved = bw.length ? Math.max(...bw.map(x => x.mt)) - Math.min(...bw.map(x => x.mt)) : 0;
   ok('[bubble] Words during a tour = The bubble: on every frame while the mascot walks to the next step\'s block, the bubble\'s tail is on its head (within 4 px)', bw.length >= 20 && moved > 40 && bmax <= 4, { frames: bw.length, moved, worst: bmax, over4: bw.filter(x => x.d > 4).slice(0, 5) });
-  await R(base()); await R('setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderAll(false);D.guidance.kinds.forEach(function(k){k.on=k.id==="app"});""'); await W(500);
+  await R(base()); await R('setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderAll(false);D.guidance.kinds.forEach(function(k){k.on=k.id==="app"});""'); await W(500);
   const hop = JSON.parse(await R(`new Promise(function(res){gdStart(gdItemNow("tapmarker"),"test",{pull:true,ms:60000});var out=[],t0=performance.now();
     (function f(){var az=ph.querySelector(".azfab"),b=ph.querySelector(".gdbub:not(.gd-out)"),tl=b&&b.querySelector(".gdtail");if(b&&az&&tl&&az.getBoundingClientRect().width>10){var A=gdPR(az),B=gdPR(b),T=gdPR(tl),side=b.dataset.tail,
         tip=side==="left"?{x:T.l,y:(T.t+T.b)/2}:side==="right"?{x:T.r,y:(T.t+T.b)/2}:side==="down"?{x:(T.l+T.r)/2,y:T.b}:{x:(T.l+T.r)/2,y:T.t},h=gdHeadOf(gdFigure(az)||A),dx=Math.max(h.l-tip.x,0,tip.x-h.r),dy=Math.max(h.t-tip.y,0,tip.y-h.b);
@@ -201,7 +201,7 @@ const url = labUrl('#probe');
   tsec('quiz ask');
 
   // ---------- [chip] ----------
-  await R(base()); await R('ui.view="card";ui.stop="full";renderPhone(false);gaStart(svPoi(),"b_quiz");var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-170;""');
+  await R(base()); await R('ui.view="main";ui.stop="full";renderPhone(false);gaStart(svPoi(),"b_quiz");var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-170;""');
   await until('!!ph.querySelector(".gbtn-wrap .gbtn")', 4000); await W(300); await tap('.gbtn-wrap .gbtn'); await until('!!ph.querySelector(".gbmenu")', 2000); await tap('.gbmenu [data-gbgo="ask"]'); await until('!!ph.querySelector(".kq > .ga-chip")', 3000); await W(700);
   const chip = JSON.parse(await R(`(function(){var c=ph.querySelector(".kq > .ga-chip");if(!c)return"{}";var host=c.parentNode,ey=gaEyebrow(host),A=gdPR(c),m=ph.querySelector(".mascot")||ph.querySelector(".azfab"),M=m?(gdFigure(m)||gdPR(m)):null;
     return JSON.stringify({gap:Math.round(gaChipGap(c,host)*10)/10,ey:ey?ey.textContent:"",cls:c.className,h:Math.round(A.b-A.t),w:Math.round(A.r-A.l),mascot:M?Math.round(Z9.inter(A,M)):0})})()`));

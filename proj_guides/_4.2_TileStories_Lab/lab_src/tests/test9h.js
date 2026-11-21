@@ -27,7 +27,7 @@ const url = labUrl('#probe');
     'D.guidance.on=true;D.guidance.pace=scopeFull("D.guidance.pace",15);D.guidance.cueRoom=5;D.card.hints.on=true;gdGroupById("card").items.forEach(function(id){var it=D.guidance.items[id];it.on=true;it.shows="visit"});var hw=gdGroupById("howto");hw.on=true;hw.inSettings=true;hw.inMenu=true;' +
     '["opening","tapmarker","askview","gbhint","tourof"].forEach(function(id){D.guidance.items[id].on=true});gdGroupById("inview").on=false;G.gd.demo=false;gdChip(null);';
   const opened = 'var o=gdVM("opening"),oe=gdEM("opening");o.shown=1;o.last=gdNow()-30000;o.end=gdNow()-21000;oe.shown=1;P.gdVisitor.visit.lastEnd=gdNow()-21000;var e=gdEM("tapmarker");e.done=true;e.by="card";';
-  const fresh = async (extra, manual) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);' + `G.gd.manual=${!!manual};G.gd.rate=1;` + 'gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.actAt=null;G.gd.scrollAt=null;' + opened + (extra || '')); await W(150);
+  const fresh = async (extra, manual) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);' + `G.gd.manual=${!!manual};G.gd.rate=1;` + 'gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.actAt=null;G.gd.scrollAt=null;' + opened + (extra || '')); await W(150);
     /* (round 11 review) the sheet may still be growing to its stop (184 px of 820 measured): wait until its height holds */
     await until('var h=Math.round(scr.getBoundingClientRect().height),o=window.__t9sh;window.__t9sh=h;o===h', 3000); };
   const CR = 'var px=function(c){var m=c.match(/[\\d.]+/g).map(Number);return{r:m[0],g:m[1],b:m[2]}},lum=function(c){return[c.r,c.g,c.b].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)},cr=function(a,b){var x=lum(a),y=lum(b);return Math.round((Math.max(x,y)+.05)/(Math.min(x,y)+.05)*100)/100};';
@@ -95,7 +95,7 @@ const url = labUrl('#probe');
   ok('[room] ...and after a cue, a tip waits it too (not the pace: a cue is small motion); 5.1 s after, the tip', P.m3[0] === null && /The ✦: the cue room 5 s after a cue: 2 s left/.test(P.m3[2]) && P.m4[0] === 'gbhint', [P.m3[2], P.m4[0]]);
   ok('[room] ...none between two cues (one at a time only); Cue room 0: none; a tip the card\'s opening ended (the visitor did what it asked) does not hold the opening\'s cue', P.m5[0] === 'navbar' && P.m6[0] === 'navbar' && P.m7[0] === 'nudge', [P.m5[0], P.m6[0], P.m7]);
   // on the page, the visit's clock moved by hand: The ✦'s tip on the card; a Before / After scrolls into view while it shows; the sweep waits, then its room
-  await fresh('gdGroupById("card").items.forEach(function(id){D.guidance.items[id].on=id==="ba"});ui.view="card";ui.stop="full";renderPhone(false);var el=scr.querySelector("[data-ba]"),top=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop,h=scr.querySelector(".hero").offsetHeight;scr.scrollTop=Math.max(h+40,top-scr.clientHeight-60);fabLayer();P.gdVisitor.visit.pokes=4;', true);
+  await fresh('gdGroupById("card").items.forEach(function(id){D.guidance.items[id].on=id==="ba"});ui.view="main";ui.stop="full";renderPhone(false);var el=scr.querySelector("[data-ba]"),top=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop,h=scr.querySelector(".hero").offsetHeight;scr.scrollTop=Math.max(h+40,top-scr.clientHeight-60);fabLayer();P.gdVisitor.visit.pokes=4;', true);
   const pg = await R('var r={both:0,x:[]},t0=gdNow(),ba=null,x0=null;while(gdNow()-t0<60000){gdAdvance(250);var c=G.gd.cur;' +
     'if(c&&c.item.id==="gbhint"&&r.tip==null){r.tip=c.at;var el=scr.querySelector("[data-ba]");scr.scrollTop=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-140;ba=el;x0=el.style.getPropertyValue("--x")}' +
     'if(c&&c.item.id==="gbhint"&&r.tip!=null&&gdNow()-r.tip>=2000&&!r.during)r.during=gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"ba");' +
@@ -108,7 +108,7 @@ const url = labUrl('#probe');
   await R('G.gd.manual=false');
 
   // ---------- 3. How to use the card, pulled: from Settings and from the ✦, no gate stopping it; a step seen retires its cue ----------
-  await fresh('D.guidance.on=false;ui.view="card";ui.stop="half";setOverlay("settings",true);renderPhone(false);');
+  await fresh('D.guidance.on=false;ui.view="main";ui.stop="half";setOverlay("settings",true);renderPhone(false);');
   await R('var v=ph.querySelector(".vset");v.scrollTop=v.scrollHeight'); await W(200);
   await p.locator('#ph .vset .vhow').click(); await W(400);
   const s1 = await R('[G.on,D.tour.guideSteps[G.i].id,D.tour.guideSteps[G.i].gd,!!ph.querySelector("#grab.gfocus"),ui.stop,!ph.querySelector(".vset"),D.guidance.on,G.gd.touchAt!=null&&gdNow()-G.gd.touchAt<800]');
@@ -118,7 +118,7 @@ const url = labUrl('#probe');
   ok('A step seen retires its cue: the grabber\'s line heard, the Grabber nudge is done for good (by its step), the step\'s memory "seen"', ret && rt[0] === 'wk_grab' && rt[1] === 1 && /Grabber nudge: done for good \(the visitor saw How to use the card's step “The grabber”\)/.test(rt[2]) && /How to use the card's step “The grabber”/.test(rt[3]), rt);
   await R('stopTour()'); await W(200);
   ok('...stopping it brings back the card\'s own guide steps', await R('!G.on&&D.tour.guideSteps[0].id==="g0"'));
-  await fresh('D.guidance.on=false;ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=scr.querySelector(".hero").offsetHeight+60;fabLayer();');
+  await fresh('D.guidance.on=false;ui.view="main";ui.stop="full";renderPhone(false);scr.scrollTop=scr.querySelector(".hero").offsetHeight+60;fabLayer();');
   await until('!!ph.querySelector("#ph .gbtn")||!!ph.querySelector(".gbtn")', 2000);
   await p.locator('#ph .gbtn').click(); await W(250);
   const mi = await R('[].map.call(ph.querySelectorAll(".gbmenu [data-gbgo]"),function(b){return b.dataset.gbgo}).join()');
@@ -144,9 +144,9 @@ const url = labUrl('#probe');
   await R('P.profile.lang="en";renderAll(true)'); await W(150);
   await p.locator('#ph .gdbub [data-gdcta]').click(); await W(400);
   const op = await R('[ui.view,ui.stop,!G.gd.cur||G.gd.cur.item.id!=="howto:wall",P.gdVisitor.used.card!=null,JSON.stringify(gdVisitOf(P.gdVisitor,"howto:wall"))]');
-  ok('...its chip opens the card of the marker Azu points at (a pull: no memory of its own)', op[0] === 'card' && op[1] !== 'closed' && op[2] && op[3] && /"shown":0/.test(op[4]), op);
+  ok('...its chip opens the card of the marker Azu points at (a pull: no memory of its own)', op[0] === 'main' && op[1] !== 'closed' && op[2] && op[3] && /"shown":0/.test(op[4]), op);
   await fresh('var g=gdGroupById("howto");g.inMenu=false;'); const h1 = await R('gbItems().join()');
-  await R('var g=gdGroupById("howto");g.inMenu=true;g.inSettings=false;ui.view="card";ui.stop="half";setOverlay("settings",true);renderPhone(false)'); const h2 = await R('!ph.querySelector(".vhow")');
+  await R('var g=gdGroupById("howto");g.inMenu=true;g.inSettings=false;ui.view="main";ui.stop="half";setOverlay("settings",true);renderPhone(false)'); const h2 = await R('!ph.querySelector(".vhow")');
   await R('var g=gdGroupById("howto");g.inSettings=true;g.on=false;setOverlay("settings",true);renderPhone(false)'); const h3 = await R('[!ph.querySelector(".vhow"),gbItems().indexOf("how")<0,gdWalk("test")===false]');
   await R('gdGroupById("howto").on=true;setOverlay("settings",false);renderPhone(false)');
   ok('Its entries follow the group: In the ✦ menu Hidden: no item; In Settings Hidden: no button; the group Off: neither, and nothing opens', h1 === 'tour,ask,view,try,settings' && h2 && h3.every(Boolean), [h1, h2, h3]);

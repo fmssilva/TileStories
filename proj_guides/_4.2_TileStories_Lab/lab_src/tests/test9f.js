@@ -24,7 +24,7 @@ const url = labUrl('#probe');
   // the set-up: the Ribeira wall, a first visit, the clock moved by hand (deterministic), the remarks and the ✦ hint resting
   const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;' +
     'P.profile.audience="expert";P.profile.length="classic";D.guidance.on=true;D.guidance.pace=scopeFull("D.guidance.pace",30);D.guidance.freshTau=120;D.guidance.learnIgnore=true;D.guidance.learnDismiss=true;D.guidance.fewer=true;D.guidance.remember=true;G.gd.demo=false;gdChip(null);';
-  const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250)'); await W(150); };
+  const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250)'); await W(150); };
   const cur = () => R('G.gd.cur?[G.gd.cur.item.id,Math.round(G.gd.cur.at),G.gd.cur.text,G.gd.cur.pull]:null');
   const runTill = async (id, ms, step) => R(`var t0=gdNow(),r=null;while(gdNow()-t0<${ms}){gdAdvance(${step || 250});if(G.gd.cur&&G.gd.cur.item.id==="${id}"&&!G.gd.cur.pull){r=Math.round(G.gd.cur.at);break}}r`);
   const CR = 'var px=function(c){var m=c.match(/[\\d.]+/g).map(Number);return{r:m[0],g:m[1],b:m[2],a:m.length>3?m[3]:1}},lum=function(c){return[c.r,c.g,c.b].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)},cr=function(a,b){var x=lum(a),y=lum(b);return Math.round((Math.max(x,y)+.05)/(Math.min(x,y)+.05)*100)/100};';
@@ -161,7 +161,7 @@ const url = labUrl('#probe');
   const tapT = await R('[G.on,ui.stop,gdEverOf(P.gdVisitor,"tourof").acted,!G.gd.cur,!G.timer||G.on]');
   const stepEnd = await until('gdEverOf(P.gdVisitor,"tourof").done', 30000); // ends as soon as the step is heard; the cap only matters on a busy machine
   ok('...a tap on it starts the tour of that point (startTour): acted; once a step is heard, it is done', tapT[0] === true && tapT[2] === 1 && tapT[3] && stepEnd, [tapT, stepEnd]);
-  await R('stopTour();ui.view="card";ui.stop="closed";renderPhone(false)');
+  await R('stopTour();ui.view="main";ui.stop="closed";renderPhone(false)');
 
   // ---------- 6. the bubble's controls, by the mouse as a finger: a tap, a swipe away, a long press ----------
   // the tip's words (merge P4.0, call 49 b: the bubble ends with Show less, a control of its own; a tap on the bubble is a tap on its words)

@@ -38,7 +38,7 @@ const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const AUDS = ['expert', 'fun'], LENS = ['quick', 'classic', 'deep'], LANGS = ['en', 'pt'];
 // the guidance's fixed ground (as test9i's): no demo, the date fixed, the visitor reset, the phone on the card closed
 const BASE = 'LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="light";P.profile.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.poi.solemn=false;D.card.hints.on=true;' +
-  'LAB.gdToday="2026-03-10";P.profile.audience="expert";P.profile.length="classic";D.app.onboarding.askAudience="card";P.profile.asked=true;G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.demo=false;gdChip(null);if(G.on)stopTour();closeOverlays();setWall("ribeira");pointOpen("painting");ui.view="card";ui.stop="closed";renderAll(false);""';
+  'LAB.gdToday="2026-03-10";P.profile.audience="expert";P.profile.length="classic";D.app.onboarding.askAudience="card";P.profile.asked=true;G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.demo=false;gdChip(null);if(G.on)stopTour();closeOverlays();setWall("ribeira");pointOpen("painting");ui.view="main";ui.stop="closed";renderAll(false);""';
 // Simulate a visit for one audience and visit length: every scripted visitor's dots (time, item, words, end, how) and skips; the
 // tour's plan the scheduler gives now (its cap, budget and beats)
 const SIM = (a, l) => `(function(){P.profile.audience="${a}";P.profile.length="${l}";emit("profileChanged","test");gdResetVisitor();var o={};
@@ -231,13 +231,13 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
 
   // ---------- [section] ----------
   await R(BASE); await bar(p, 'length', 'quick');
-  await R('ui.tab="card";ui.op["s2"]=true;ui.op["sec:stories"]=true;goScreen("card",{stop:"full"});renderAll(false);""'); await W(500);
+  await R('ui.tab="card";ui.op["s2"]=true;ui.op["sec:stories"]=true;goScreen("main",{stop:"full"});renderAll(false);""'); await W(500);
   await tap('#ed [data-tag="s:stories|len|deep"]');
   const secOn = () => R('var s=byId(D.card.sections,"stories");JSON.stringify([shownOnCard(s),shownOnBar(s),!!scr.querySelector(\'[data-ref="b:b_story"]\'),!!ph.querySelector(\'#navbar [data-navsec="stories"]\')])').then(JSON.parse);
   const sq = await secOn();
   const sdim = await R('var f=ed.querySelector(\'[data-fo="sec:stories"]\'),s=f.querySelector(":scope > summary");JSON.stringify([byId(D.card.sections,"stories").tags,f.classList.contains("tagdim"),(s.querySelector(".tagchip")||{}).textContent||"",(s.querySelector(".tagwhy")||{}).textContent||""])').then(JSON.parse);
   ok('[section] a real click tags Stories Deep only: on Quick it leaves the card and the bar (its Story block gone), its chip "Deep only", its row dimmed "Not on Quick"', JSON.stringify(sdim[0]) === '{"len":"deep"}' && sq[0] === false && sq[1] === false && sq[2] === false && sq[3] === false && sdim[1] && sdim[2] === 'Deep only' && sdim[3] === 'Not on Quick', [sq, sdim]);
-  await bar(p, 'length', 'deep'); await R('goScreen("card",{stop:"full"});renderPhone(false);""'); const sd = await secOn();
+  await bar(p, 'length', 'deep'); await R('goScreen("main",{stop:"full"});renderPhone(false);""'); const sd = await secOn();
   ok('[section] ...on Deep it is on the card and the bar', sd[0] && sd[1] && sd[2] && sd[3], sd);
   await tap('#undo'); ok('[section] ...one Undo: for everyone again', await R('!byId(D.card.sections,"stories").tags'));
   await bar(p, 'length', 'classic');
@@ -245,7 +245,7 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
   // ---------- [azu] ----------
   const inkOver = 'var m=ph.querySelector(".mascot").getBoundingClientRect(),a=0,w=document.createTreeWalker(scr,NodeFilter.SHOW_TEXT),n,rg=document.createRange();while((n=w.nextNode())){if(!/\\S/.test(n.nodeValue))continue;var cs=getComputedStyle(n.parentElement);if(cs.visibility==="hidden"||cs.display==="none"||cs.opacity==="0")continue;rg.selectNodeContents(n);[].forEach.call(rg.getClientRects(),function(r){var x=Math.min(r.right,m.right)-Math.max(r.left,m.left),y=Math.min(r.bottom,m.bottom)-Math.max(r.top,m.top);if(x>1&&y>1)a+=x*y})}Math.round(a)';
   for (const dark of [false, true]) {
-    await R(BASE + ';D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.tour.tours.painting.src="card";P.profile.mode="' + (dark ? 'dark' : 'light') + '";ui.view="card";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.ref==="r:r2"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="mini";renderGuide();""');
+    await R(BASE + ';D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.tour.tours.painting.src="card";P.profile.mode="' + (dark ? 'dark' : 'light') + '";ui.view="main";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.ref==="r:r2"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="mini";renderGuide();""');
     let last = null, same = 0; const s0 = Date.now(); while (Date.now() - s0 < 10000 && same < 3) { const y = await R('JSON.stringify([Math.round(ph.querySelector(".mascot").getBoundingClientRect().top),Math.round(scr.scrollTop)])'); same = y === last ? same + 1 : 0; last = y; await W(150); }
     let mx = 0, n = 0; const s1 = Date.now(); while (Date.now() - s1 < 8000) { mx = Math.max(mx, await R(inkOver)); n++; if (await R('!G.on||D.tour.guideSteps[G.i].ref!=="r:r2"')) break; await W(250) }
     const whole = await R('var s=D.tour.guideSteps[G.i];!!s&&s.ref==="r:r2"&&/where its trade arrived\\.$/.test(L(s.text))||D.guide.atLong==="whole"');

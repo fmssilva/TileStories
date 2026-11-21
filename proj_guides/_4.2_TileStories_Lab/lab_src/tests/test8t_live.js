@@ -9,7 +9,7 @@ const shots = process.argv[2] || '';
   await p.goto(url); await p.waitForFunction(() => window.LAB && window.LABKEYS, null, { timeout: 90000 }); await p.waitForTimeout(800);
   const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guide.voice.answers.spoken=false;gdGroupById("inview").on=false;P.profile.lang="pt";ui.view="card";ui.stop="full";renderAll(false);applyProvider();renderEditor()');
+  await R('D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guide.voice.answers.spoken=false;gdGroupById("inview").on=false;P.profile.lang="pt";ui.view="main";ui.stop="full";renderAll(false);applyProvider();renderEditor()');
   ok('The key from keys.local.js: Gemini answers here', await R('agProvider()==="gemini"&&sampleFn===AG.fn'), await R('agProvider()'));
   // the card
   await R('startTour();pauseTour();G.askOpen=true;ui.dockH="full";renderGuide();ask("O palácio tinha uma ópera? Mostra-me onde se fala disso.")');
@@ -18,7 +18,7 @@ const shots = process.argv[2] || '';
   ok('Card: an answer in Portuguese, from the library', !c[0] && c[1] && c[1].length > 10, c);
   if (shots) await p.locator('#ph').screenshot({ path: shots + '/live_card.png' });
   // the wall
-  await R('stopTour();LAB.wall="belem";ui.view="card";ui.stop="closed";ui.camX=.3;ui.camY=.5;ui.camZoom=1;renderAll(false);setOverlay("ask",true);camLayer();camAsk("Qual é o mais antigo que estou a ver? Mostra-mo.")');
+  await R('stopTour();LAB.wall="belem";ui.view="main";ui.stop="closed";ui.camX=.3;ui.camY=.5;ui.camZoom=1;renderAll(false);setOverlay("ask",true);camLayer();camAsk("Qual é o mais antigo que estou a ver? Mostra-mo.")');
   await p.waitForFunction(() => !LAB.run('AG.con.busy'), null, { timeout: 30000 }).catch(() => {});
   await p.waitForTimeout(400);
   const w = await R('[AG.con.err||"",G.cam.answer,G.cam.lit,AG.con.calls.map(function(k){return k.name+(k.ok?"":"!")}),AG.last&&[AG.last.model,AG.last.first,AG.last.ms,AG.last.tin,AG.last.tout]]');

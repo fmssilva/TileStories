@@ -5,7 +5,7 @@ D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pause";D.guide.sw
 /* round 11: the panel's Look and its parts */
 D.guide.look="ink";D.guide.pWords="prompter";D.guide.pBars=true;D.guide.pSpeed=true;
 ui.dockH="mini";G.talk="idle";G.thread=[];
-COMP.s7dock=["Guide","Guide panel"];FOCUS.s7dock=["card",".gblock","full"];
+COMP.s7dock=["Guide","Guide panel"];FOCUS.s7dock=["main",".gblock","full"];
 /* the demo point's suggested questions (the point's content; Places › Guide script) */
 D.tour.guideAsks=[T("What happened in 1755?","O que aconteceu em 1755?"),T("Who lived here?","Quem viveu aqui?"),T("Show me the palace","Mostra-me o palácio"),T("What was inside?","O que havia lá dentro?")];
 function dockOn(){return D.guide.panel==="dock"}

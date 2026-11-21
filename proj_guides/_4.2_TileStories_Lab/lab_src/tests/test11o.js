@@ -36,7 +36,7 @@ const fs = require('fs'), path = require('path');
   }
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;' +
     'D.wall.theme={};P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";ui.scopeHold=null;ui.scopeSettings="move";ui.scopeFill="everyone";ui.scopeEmptyOpen=false;' +
-    'pointOpen("painting");goScreen("card",{stop:"half",reset:true});ui.level=1;emit("profileChanged","test");""';
+    'pointOpen("painting");goScreen("main",{stop:"half",reset:true});ui.level=1;emit("profileChanged","test");""';
   const open = async (tab, pth) => { await R('ui.tab="' + tab + '";ui.op={};(edFindRow("' + pth + '")||{fos:[]}).fos.forEach(function(id){ui.op[id]=true});renderAll(true);""'); await W(300) };
   const tok = names => R('JSON.stringify(' + JSON.stringify(names) + '.map(function(n){return getComputedStyle(ph).getPropertyValue(n).trim()}))').then(JSON.parse);
   const cls = () => R('ph.className');
@@ -72,7 +72,7 @@ const fs = require('fs'), path = require('path');
   const diff = [];
   for (const st of ['premium', 'playful']) for (const md of ['light', 'dark']) {
     await bar(p, 'style', st); await bar(p, 'mode', md);
-    await R('goScreen("card",{stop:"full",reset:true});renderPhone(false);""'); await W(250);
+    await R('goScreen("main",{stop:"full",reset:true});renderPhone(false);""'); await W(250);
     const seen = {};
     for (const a of ['expert', 'fun']) { await bar(p, 'audience', a); seen[a] = await look() }
     if (seen.fun !== seen.expert) diff.push({ st, md, expert: seen.expert, fun: seen.fun });

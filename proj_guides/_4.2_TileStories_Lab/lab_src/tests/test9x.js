@@ -79,16 +79,16 @@ const url = labUrl('#probe');
   await bar(p, 'lang', 'en');
   const nm = {};
   for (const l of ['en', 'pt']) {
-    await R(base({ lang: l }) + 'D.guide.look="paper";ui.view="card";ui.stop="full";renderPhone(false);startTour();""'); await W(400);
+    await R(base({ lang: l }) + 'D.guide.look="paper";ui.view="main";ui.stop="full";renderPhone(false);startTour();""'); await W(400);
     const mini = await R('(ph.querySelector(".gd-stop")||{}).textContent||""');
     await R('ui.dockH="peek";renderGuide();""'); await W(200);
     const open = await R('[(ph.querySelector(".gd-who b")||{}).textContent||"",(ph.querySelector("#gq")||{}).placeholder||""]');
-    await R('stopTour();D.guide.look="player";ui.view="card";renderPhone(false);startTour();ui.dockH="peek";renderGuide();""'); await W(200);
+    await R('stopTour();D.guide.look="player";ui.view="main";renderPhone(false);startTour();ui.dockH="peek";renderGuide();""'); await W(200);
     const eye = await R('(ph.querySelector(".gd-eye")||{}).textContent||""');
-    await R(base({ lang: l }) + 'D.guidance.on=true;gd12Keep();gd12Only(["quizpromise","quizfinale"]);P.introSeen=false;ui.view="card";ui.stop="full";renderPhone(false);startTour();""');
+    await R(base({ lang: l }) + 'D.guidance.on=true;gd12Keep();gd12Only(["quizpromise","quizfinale"]);P.introSeen=false;ui.view="main";ui.stop="full";renderPhone(false);startTour();""');
     await until('gd12Kind("promise")', 30000);
     const beat = await R('(ph.querySelector(".gdbeat .bt-eye")||{}).textContent||""');
-    await R(base({ lang: l }) + 'gd12Keep();setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);""'); await W(200);
+    await R(base({ lang: l }) + 'gd12Keep();setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);""'); await W(200);
     const fab = await R('[(ph.querySelector(".azfab")||{getAttribute:function(){return""}}).getAttribute("aria-label"),TXT("cam_ask"),introLine(langNow().lang,"x","intro_ask_arrow"),TXT("te_len_view")]');
     nm[l] = { mini, open, eye, beat, fab };
   }
@@ -111,9 +111,9 @@ const url = labUrl('#probe');
   await R('ui.tab="guide";ui.level=9;ui.op={};renderEditor();""');
   const covRow = await R('var r=ed.querySelector(\'[data-fo="gt:voice"] .vscov\'),l=ed.querySelector(\'[data-fo="gt:voice"] .vslive\');[r&&r.textContent,l&&l.textContent,!!ed.querySelector(\'[data-fo="gt:voice"] .vsmiss\')]');
   ok('[voice] ...the Editor says it: "N of N lines recorded in Ryan · Duarte (Azure)", the live lines named, no list of lines for the device voice', /^(\d+) of \1 lines recorded in Ryan · Duarte \(Azure\)/.test(covRow[0] || '') && /Answers to the visitor/.test(covRow[1] || '') && !covRow[2], covRow);
-  await R(base() + 'P.introSeen=false;ui.view="card";ui.stop="full";renderPhone(false);startTour();""');
+  await R(base() + 'P.introSeen=false;ui.view="main";ui.stop="full";renderPhone(false);startTour();""');
   const in1 = await until('G.on&&D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].act==="intro"&&voiceNow()&&voiceNow().src', 4000) && await R('[voiceNow().src,voiceNow().by,voiceNow().text]');
-  await R(base() + 'D.guidance.on=true;gd12Keep();gd12Only(["quizpromise","quizfinale"]);P.introSeen=false;ui.view="card";ui.stop="full";renderPhone(false);startTour();""');
+  await R(base() + 'D.guidance.on=true;gd12Keep();gd12Only(["quizpromise","quizfinale"]);P.introSeen=false;ui.view="main";ui.stop="full";renderPhone(false);startTour();""');
   const pr0 = await until('gd12Kind("promise")&&voiceNow()&&voiceNow().text===TXT("tour_promise")', 30000) && await R('[voiceNow().src,voiceNow().by,voiceNow().text]');
   ok('[voice] the first introduction and the quiz promise are said by the recorded source, Ryan · Duarte (voiceNow().src)', in1 && in1[0] === 'recorded' && in1[1] === 'Ryan · Duarte (Azure)' && pr0 && pr0[0] === 'recorded', { in1, pr0 });
   tsec('voice');
@@ -136,7 +136,7 @@ const url = labUrl('#probe');
   ok('[intro] the first introduction: warm, in the mascot\'s name, two short sentences, never "Now" nor "tap Ask", EN and PT; about 8 s aloud (its recording)', warm(iw[0]) && warm(iw[1]) && iw[2] > 4 && iw[2] <= 9.5 && iw[3] > 4 && iw[3] <= 9.5, iw);
   const ctl = [];await R('window.__stubMs=6000;""');
   for (const [nmc, set, wantK, sel] of [['ink, Mini', 'D.guide.look="ink";D.guide.dockStart="mini";', 'intro_ask_arrow', '.gdock .gd-openb'], ['player, Mini', 'D.guide.look="player";D.guide.dockStart="mini";', 'intro_ask_face', '.gdock .gd-avb'], ['ink, Compact', 'D.guide.look="ink";D.guide.dockStart="compact";', 'intro_ask_star', '.gbtn.tour']]) {
-    await R(base() + set + 'P.introSeen=false;ui.view="card";ui.stop="full";renderPhone(false);startTour();""');
+    await R(base() + set + 'P.introSeen=false;ui.view="main";ui.stop="full";renderPhone(false);startTour();""');
     await until('G.on&&D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].act==="intro"', 3000); await W(500);
     ctl.push([nmc, await R(`var t=stepText(D.tour.guideSteps[G.i]),e=ph.querySelector('${sel}'),r=e&&e.getBoundingClientRect(),P=ph.getBoundingClientRect();[t.indexOf(TXT("${wantK}"))>=0,!!r&&r.width>20&&r.top>=P.top&&r.bottom<=P.bottom+1&&getComputedStyle(e).visibility!=="hidden",t.slice(-48)]`)]);
   }
@@ -147,7 +147,7 @@ const url = labUrl('#probe');
   // ---------- [promise] the card never covers the hero's title or line ----------
   const prm = {};await R('window.__stubMs=6000;""');
   for (const l of ['en', 'pt']) {
-    await R(base({ lang: l }) + 'D.guidance.on=true;gd12Keep();gd12Only(["quizpromise","quizfinale"]);P.introSeen=false;ui.view="card";ui.stop="full";renderPhone(false);startTour();""');
+    await R(base({ lang: l }) + 'D.guidance.on=true;gd12Keep();gd12Only(["quizpromise","quizfinale"]);P.introSeen=false;ui.view="main";ui.stop="full";renderPhone(false);startTour();""');
     await until('gd12Kind("promise")&&!!ph.querySelector(".gdbeat")', 30000);
     /* the card is placed and the card's scroll settles (the guide's smooth scroll): until the hero's line is clear, at most 4 s */
     await until('var b=ph.querySelector(".gdbeat"),q=ph.querySelector(".hero .w p");!!b&&!!q&&b.getBoundingClientRect().top>=q.getBoundingClientRect().bottom', 8000); await W(400);
@@ -159,7 +159,7 @@ const url = labUrl('#probe');
 
   // ---------- [tap here] the tail on the head ----------
   const tapHere = async (reduce) => {
-    await R(base({ reduce }) + 'D.guidance.on=true;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guidance.pace=scopeFull("D.guidance.pace",5);G.gd.demo=false;gdChip(null);setOverlay("ask",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;gdAdvance(250);""');
+    await R(base({ reduce }) + 'D.guidance.on=true;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guidance.pace=scopeFull("D.guidance.pace",5);G.gd.demo=false;gdChip(null);setOverlay("ask",false);setOverlay("menu",false);setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;gdAdvance(250);""');
     await W(300); await R('var t0=gdNow();while(gdNow()-t0<40000){gdAdvance(250);if(G.gd.cur&&G.gd.cur.item.id==="tapmarker")break}""'); await W(1300);
     /* the words: the words' button (an App tip carries Show less beside them, merge P3.5b7b, call 44 a; as test9ja reads them) */
     /* the test's own figure: the still picture's opaque pixels, as drawn (object-fit: contain); the head its top 40 %, middle 60 % */
@@ -178,7 +178,7 @@ const url = labUrl('#probe');
 
   // ---------- [card] the mascot beside Start, nothing over anything, the glow ----------
   const openCard = async (o) => {
-    await R(base(o) + 'D.card.hints.on=true;D.guidance.on=true;G.gd.manual=false;G.hs={glow:false,tapped:false,t:0};ui.locFolded=false;ui.locShown=0;G.locRoom=false;setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);gdResetVisitor();""'); await W(500);
+    await R(base(o) + 'D.card.hints.on=true;D.guidance.on=true;G.gd.manual=false;G.hs={glow:false,tapped:false,t:0};ui.locFolded=false;ui.locShown=0;G.locRoom=false;setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);gdResetVisitor();""'); await W(500);
     await tapEl('[data-marker="painting"]');
     /* the card settles, the Locate label's cue opens it (the guidance's own moment), the hero's words make room: then measured */
     await until('!!ph.querySelector(".ts-locate__label:not(.ts-locate__label--fold)")&&!!ph.querySelector(".hero .gstart.hsglow")', 8000); await W(900);
@@ -193,7 +193,7 @@ const url = labUrl('#probe');
   ok('[card] ...nothing over anything: the hero\'s eyebrow, title and line, the mascot, Start, Find it on the wall and its pin (0 px², the test\'s arithmetic); each text whole; each target 44 px', c1[9] && c1[2].length === 0 && c1[3] && c1[4] && c1[5] >= 44 && c1[6] >= 44, c1);
   ok('[card] ...Start the guide\'s calm "tap me" life once the card has settled: a soft glow and a slow pulse', c1[7] && c1[8] === 'hspulse', c1);
   await tapEl('.hero .gstart'); await W(400);
-  const c2 = await R('var a=G.on;stopTour();ui.view="card";ui.stop="half";renderPhone(false);[a,G.hs.tapped,!!ph.querySelector(".hero .gstart.hsglow")]'); await W(1200);
+  const c2 = await R('var a=G.on;stopTour();ui.view="main";ui.stop="half";renderPhone(false);[a,G.hs.tapped,!!ph.querySelector(".hero .gstart.hsglow")]'); await W(1200);
   const c3 = await R('!!ph.querySelector(".hero .gstart.hsglow")');
   ok('[card] ...a real tap on it starts the tour, and the glow is gone (not back once the card is drawn again)', c2[0] && c2[1] && !c2[2] && !c3, [c2, c3]);
   const c4 = await openCard({ lang: 'pt' });
@@ -205,7 +205,7 @@ const url = labUrl('#probe');
 
   // ---------- [guess] longer, longest the first time ----------
   /* the scene's start is a first visit (gd12Only); the second guess is the same visit's tour started again */
-  const guess = async (again) => { await R(again ? 'if(G.on)stopTour();gdBeatClose();ui.view="card";ui.stop="full";renderPhone(false);startTour();""' : 'if(G.on)stopTour();gdBeatClose();D.guidance.on=true;gd12Keep();gd12Only(["guessyear"]);ui.view="card";ui.stop="full";renderPhone(false);startTour();""'); await until('G.gd.plan', 8000);
+  const guess = async (again) => { await R(again ? 'if(G.on)stopTour();gdBeatClose();ui.view="main";ui.stop="full";renderPhone(false);startTour();""' : 'if(G.on)stopTour();gdBeatClose();D.guidance.on=true;gd12Keep();gd12Only(["guessyear"]);ui.view="main";ui.stop="full";renderPhone(false);startTour();""'); await until('G.gd.plan', 8000);
     await R('var b=G.gd.plan&&gdPlanBeat("guessyear");b&&gd12Seam(b.after);""'); await until('!!ph.querySelector(".gdbeat .bt-range")', 12000);
     return R('var B=G.gd.bt;[B&&B.kind,B&&B.waitS,B&&B.tm&&B.tm.waitT&&Math.round(B.tm.waitT.left/1000),!!(P.gdVisitor.visit&&P.gdVisitor.visit.guessed)]'); };
   await R(base() + 'gdResetVisitor();""');

@@ -32,15 +32,15 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 3, REP0 = +proces
     D.guide.gbtn="${o.gbtn || 'both'}";D.guide.mascot=${o.mascot !== false};D.guide.look="ink";D.guide.voice.answers.spoken=false;
     G.gd.demo=false;gdChip(null);G.cam={open:false,answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("settings",false);setOverlay("menu",false);G.askOpen=false;
     D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;`;
-  const wall = 'setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderAll(false);';
-  const card = 'ui.view="card";ui.stop="full";renderAll(false);scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));';
+  const wall = 'setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderAll(false);';
+  const card = 'ui.view="main";ui.stop="full";renderAll(false);scr.scrollTop=900;scr.dispatchEvent(new Event("scroll"));';
   const show = (id) => `gdStart(gdItemNow("${id}"),"test",{pull:true,ms:60000});`;
   const LT = ['light', 'dark'];
 
   // ---------- 3. Azu 0 px over the words after a quick step jump ----------
   const rows = [];
   for (let rep = REP0; rep < REP0 + REPS; rep++) for (const dark of [false, true]) for (const id of ['g1', 'g5', 'g7']) {
-    await R(base({}) + `ui.view="card";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="mini";renderGuide()`); await W(500);
+    await R(base({}) + `ui.view="main";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="mini";renderGuide()`); await W(500);
     await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";D.app.theme.mode="${dark ? 'dark' : 'light'}";renderAll(true)`);
     /* Azu standing still: its place and the scroll unchanged for three samples (at most 10 s) */
     let last = null, same = 0; const t0 = Date.now(); while (Date.now() - t0 < 10000 && same < 3) { const y = await R('JSON.stringify([Math.round(ph.querySelector(".mascot").getBoundingClientRect().top),Math.round(scr.scrollTop)])'); same = y === last ? same + 1 : 0; last = y; await W(150); }

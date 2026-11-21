@@ -23,7 +23,7 @@ const url = labUrl('#probe');
   const base = 'D.guidance=JSON.parse(window.__g0);D.tour.ptJokes=JSON.parse(window.__jk0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="expert";D.guide.life="lively";D.guide.azuTap="play";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;gdChip(null);';
   /* only Fun On (the other kinds rest), a first visit on the wall, the clock by hand */
   const FUN = 'D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});';
-  const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250);'); await W(120); };
+  const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250);'); await W(120); };
   // round 14: an item's groups are folded: an item opened here shows its groups open too (each by its id, as the author opens them)
   const editor = async (tab, ops) => { await R(`ui.tab="${tab}";ui.level=1;ui.op=${JSON.stringify(ops)};Object.keys(ui.op).forEach(function(k){var m=/^gd:i:(.+)$/.exec(k),it=m&&ui.op[k]&&D.guidance.items[m[1]];if(it)gdFormOf(it).groups.forEach(function(g){if(g)ui.op["gd:f:"+m[1]+":"+g.k]=true})});renderEditor()`); await W(120); };
 
@@ -152,7 +152,7 @@ const url = labUrl('#probe');
   await editor('guide', { gt0: true });
   await p.locator('input[data-sel="@LAB.gdToday"]').fill('2026-12-20'); await W(400);
   const td = await R('[LAB.gdToday,(ed.querySelector("#gdtoday")||{}).textContent]');
-  await R('gdStop("test");G.gd.demo=false;gdChip(null);' + FUN + 'gdResetVisitor();ui.view="card";ui.stop="closed";renderPhone(false);G.gd.movedAt=null;gdAdvance(2000)');
+  await R('gdStop("test");G.gd.demo=false;gdChip(null);' + FUN + 'gdResetVisitor();ui.view="main";ui.stop="closed";renderPhone(false);G.gd.movedAt=null;gdAdvance(2000)');
   const sx = await R('[G.gd.cur&&G.gd.cur.item.id,G.gd.cur&&G.gd.cur.text,TXT("gd_season_xmas"),G.gd.cur&&G.gd.cur.spoken]');
   ok('Preview & Test › Today is (a real date input): 20 Dec reads back with the Christmas line, and the phone says it (a bubble only)', td[0] === '2026-12-20' && /Today is 20 Dec/.test(td[1]) && /nearly Christmas/.test(td[1]) && sx[0] === 'season' && sx[1] === sx[2] && !sx[3], [td, sx]);
   const seasons = [];
@@ -205,7 +205,7 @@ const url = labUrl('#probe');
   lap('before 8');
   // ---------- 8. the ✦ fix: on the card past the hero, the ✦ and Azu cover 0 px of words, at every scroll ----------
   await fresh('');
-  await R('ui.view="card";ui.stop="full";renderPhone(false)');
+  await R('ui.view="main";ui.stop="full";renderPhone(false)');
   const star = await R(`var out=[],H=scr.scrollHeight;for(var k=0;k<14;k++){scr.scrollTop=Math.round(700+k*(H-700)/13);fabLayer();var w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w){out.push(null);continue}var band=ph.querySelector(".ts-sheet__foot"),bt=band?gdPR(band).t:1e9,a=0;
       var mine=[].map.call(w.children,function(x){return gdPR(x)}).filter(function(r){return r.b>r.t});
       scr.querySelectorAll("b,span,small,p,label,button,h1,h2,h3,h4,div,i,em,strong,a,li,td").forEach(function(x){if(x.children.length||!String(x.textContent).trim()||!gdSeen(x))return;var r=gdPR(x);r={l:r.l,t:r.t,r:r.r,b:Math.min(r.b,bt+20)};if(r.b<=r.t)return;mine.forEach(function(m){a+=gdOver(m,r)})});
@@ -215,7 +215,7 @@ const url = labUrl('#probe');
   await R('cuePlace("ba")'); await W(900); await R('fabLayer()');
   const capState = await R('var w=ph.querySelector(".gbtn-wrap:not(.intour)"),band=ph.querySelector(".ts-sheet__foot"),go=[].filter.call(scr.querySelectorAll("*"),function(x){return/^Go to this part/.test(x.textContent.trim())}).pop();if(!w||!go)null;else{var g=gdPR(go),bt=band?gdPR(band).t:1e9;[g.t>=bt||gdOver(g,gdPR(w.querySelector(".gbtn")))===0,Math.round(bt),Math.round(g.t),scr.style.paddingBottom]}');
   ok('...round 6\'s capture (Media, a Before / After in view): "Go to this part ›" is never under the ✦ (under the band, or clear); the card\'s foot grows by the band', !!capState && capState[0] && parseInt(capState[3]) > 110, capState);
-  await R('ui.view="card";ui.stop="closed";renderPhone(false)');
+  await R('ui.view="main";ui.stop="closed";renderPhone(false)');
   ok('...on the wall: no band', await R('!ph.querySelector(".ts-sheet__foot")&&!scr.style.paddingBottom'));
 
   lap('before 9');

@@ -105,7 +105,7 @@ edPart("s5settings",function(){return comp("s5settings","opened by the Top Bar's
 /* ----- writes that need more than the state ----- */
 /* the card's mode and motion level, undone or redone: shown as their Editor change showed them (the dark and still phone, P as resolved) */
 on("setOpt.answer",function(key,v){
-  if(key==="@D.card.ctl.bar.more"){D.card.ctl.bar.more=+v;renderAll(true);show("card");return true}});
+  if(key==="@D.card.ctl.bar.more"){D.card.ctl.bar.more=+v;renderAll(true);show("main");return true}});
 var SECTIONS0=JSON.stringify(D.card.sections);
 
 /* ----- the phone: stops, accent, roundness, strips ----- */
@@ -134,7 +134,7 @@ on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML
   return d.innerHTML});
 on("renderPhone.before",function(keep){ph.classList.toggle("strips-whole",D.card.cardCfg.strips==="whole");
 });
-on("renderPhone.after",function(keep){var inCard=ui.view==="card",nb=document.getElementById("navbar"),c=D.card.ctl.bar;
+on("renderPhone.after",function(keep){var inCard=ui.view==="main",nb=document.getElementById("navbar"),c=D.card.ctl.bar;
   if(nb&&inCard){nb.innerHTML=navbar();var vis=D.card.sections.filter(shownOnBar);
     if(D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&c.pos==="top"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
     nb.className=navBarCls()+(nb.classList.contains("hintring")?" hintring":"")}
@@ -144,10 +144,10 @@ on("renderPhone.after",function(keep){var inCard=ui.view==="card",nb=document.ge
   if(inCard&&ui.stop==="peek")ph.insertAdjacentHTML("beforeend",compHtml("sheet",{part:"head",peek:true,title:L(D.poi.hero.title),line:L(UI.where)}));
   if(inCard&&overlayOn("settings")){ph.insertAdjacentHTML("beforeend",settingsPanel());var nv=ph.querySelector(".vset");if(nv&&vsTop)nv.scrollTop=vsTop}
   if(inCard&&overlayOn("contents")&&D.card.ctl.contents.on){ph.insertAdjacentHTML("beforeend",contentsSheet())}});
-scr.addEventListener("scroll",function(){if(ui.view!=="card")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed")nb.style.display=scr.scrollTop<200?"none":"";
+scr.addEventListener("scroll",function(){if(ui.view!=="main")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed")nb.style.display=scr.scrollTop<200?"none":"";
   var st=ph.querySelector(".card-sticky");if(st&&D.card.ctl.stickySlide){var y=scr.scrollTop,dir=y>(ui._lastY||0);st.classList.toggle("away",dir&&y>40&&y<scr.scrollHeight-scr.clientHeight-20);ui._lastY=y}},{passive:true});
 ph.addEventListener("click",function(e){var t=e.target;
-  var ch=t.closest('[data-act="cardsettings"]');if(ch&&ui.view==="card"){e.stopPropagation();setOverlay("settings",!overlayOn("settings"));renderPhone(true);return}
+  var ch=t.closest('[data-act="cardsettings"]');if(ch&&ui.view==="main"){e.stopPropagation();setOverlay("settings",!overlayOn("settings"));renderPhone(true);return}
   if(t.closest("[data-vset-close]")){e.stopPropagation();setOverlay("settings",false);renderPhone(true);return}
   var vo=t.closest("[data-vis]");if(vo){e.stopPropagation();var p=vo.dataset.vis.split("|");if(p[0]==="lang"){setProfile("lang",p[1],"settings");renderAll(true);return}if(p[0]==="feedback")P.vis.feedback=p[1]==="true";emit("profileChanged",p[0]);renderAll(true);return}
   /* a profile choice in Settings: the same P.profile field as the profile bar (setProfile, core/profile.js) */
@@ -162,7 +162,7 @@ on("gloss.html",function(h){if(D.card.ctl.term.underline!=="first")return h;ui._
   return h.replace(/<span class="gterm" tabindex="0" data-gterm="([^"]*)" data-gdef="[^"]*">([\s\S]*?)<\/span>/g,function(m,id,w){if(ui._gseen[id])return w;ui._gseen[id]=1;return m})});
 on("storyScreen.before",function(){ui._gseen={}});
 ph.addEventListener("click",function(e){var g=e.target.closest(".gterm");if(!g||D.card.ctl.term.opens!=="under")return;setTimeout(function(){var p=ph.querySelector(".gpop");if(!p)return;var par=g.closest("p,.el-par,.el-lede")||g.parentNode;p.classList.add("under","ts-panel--nested");par.insertAdjacentElement("afterend",p)},0)});
-on("modelSig.before",function(cx){var keep=ui.view;viewAs("card");var x=(sigWant(/langs|vis/)?settingsPanel():"")+(sigWant(/D\.card\.ctl\.contents|mins/)?contentsSheet():"");viewAs(keep);cx.panels=x});
+on("modelSig.before",function(cx){var keep=ui.view;viewAs("main");var x=(sigWant(/langs|vis/)?settingsPanel():"")+(sigWant(/D\.card\.ctl\.contents|mins/)?contentsSheet():"");viewAs(keep);cx.panels=x});
 on("modelSig.sig",function(s,cx){return s+cx.panels+JSON.stringify({navbar:navBarCls(),full:stopTop("full"),peek:stopTop("peek"),theme:themeClasses(),strips:D.card.cardCfg.strips,
     bar:[D.card.ctl.bar.shape,D.card.ctl.bar.fill,D.card.ctl.bar.minBlocks<=D.poi.card.length,D.card.ctl.bar.showAt,D.card.ctl.bar.showFrom,D.card.ctl.bar.pos]})});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.card\\.cardCfg\\.(backBtn|openOne|earbuds|lockScreen|resume|audioOverlap)|D\\.card\\.ctl\\.(stickySlide|term\\.opens)|"));

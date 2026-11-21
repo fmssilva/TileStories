@@ -1,6 +1,6 @@
 /* Ask about the view: the points in view as text, the middle one, the model's tools to light points and draw routes, a treasure hunt (camLayer, camSay, camAsk). */
-D.wall.camCfg={on:true,chips:true};ui.camX=.4;G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);
-COMP.s7cam=["Guide","Ask about the view"];FOCUS.s7cam=["card",".camask","closed"];
+D.wall.camCfg={on:true,chips:true};G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);
+COMP.s7cam=["Guide","Ask about the view"];FOCUS.s7cam=["main",".camask","closed"];
 /* the wall's points: where each sits on the wall's picture (u, v: 0-1), its year when known, and whether it has a card (guidance round 16:
    the Torreão, the Terreiro do Paço and the Tagus have theirs, core/content.js's POINTS, each with its tour made from it); round 17c: its
    category (cat: the palace, the square, the river, the city), read by the tour's end's Explore nearby (guide/tour-end.js) */
@@ -8,7 +8,7 @@ D.wall.wallPois=[{id:"painting",name:T("The Ribeira Palace","O Paço da Ribeira"
   {id:"river",name:T("The Tagus and its ships","O Tejo e os seus navios"),u:.06,v:.55,card:true,cat:"river"},{id:"square",name:T("Terreiro do Paço","O Terreiro do Paço"),u:.40,v:.78,year:1500,card:true,cat:"square"},
   {id:"castle",name:T("The city on the hill","A cidade na colina"),u:.62,v:.45,cat:"city"},{id:"arcade",name:T("The arcades","As arcadas"),u:.80,v:.70,cat:"square"}];
 /* a point on the screen, through the camera (camGeom: the wall's picture as the phone sees it); a drag on the wall moves it, as moving the phone does */
-function poiScreen(p){var g=camGeom();return{x:g.ox+p.u*g.dw,y:g.oy+p.v*g.dh}}
+function poiScreen(p){var g=camGeom();return camProject(g.ox+p.u*g.dw,g.oy+p.v*g.dh,0)}
 /* what the camera sees: the points on screen shown to this visitor (a place's tags: core/scope.js scopeShown, merge P3.5b6), each in a
    3 x 3 grid cell, and the one nearest the middle */
 function camView(){var g=camGeom(),rows=["top","middle","bottom"],cols=["left","centre","right"],out=[],ctx=scopeNow();
@@ -18,7 +18,7 @@ function camView(){var g=camGeom(),rows=["top","middle","bottom"],cols=["left","
 on("renderPhone.after",function(keep){var c=document.getElementById("camera");if(c)c.style.backgroundPosition=(ui.camX*100).toFixed(1)+"% 50%";camLayer()});
 /* the pins and the Ask pill, on the wall when no card is open */
 function camLayer(){var o=ph.querySelector(".campins");if(o)o.remove();var b=ph.querySelector(".camask");if(b)b.remove();
-  ph.classList.toggle("camopen",!!overlayOn("ask")&&ui.stop==="closed");if(D.wall.camCfg.on&&ui.view==="card"&&ui.stop==="closed"&&!G.on){var v=camView(),d=document.createElement("div");d.className="campins";if(!overlayOn("ask"))d.hidden=true;
+  ph.classList.toggle("camopen",!!overlayOn("ask")&&ui.stop==="closed");if(D.wall.camCfg.on&&ui.view==="main"&&ui.stop==="closed"&&!G.on){var v=camView(),d=document.createElement("div");d.className="campins";if(!overlayOn("ask"))d.hidden=true;
   d.innerHTML=v.pois.map(function(p,i){var lit=G.cam.lit.indexOf(p.id)>=0,r=G.cam.route.indexOf(p.id);return'<button type="button" class="cpin'+(i===0?" central":"")+(lit?" lit":"")+(G.cam.lit.length&&!lit?" dim":"")+'" data-cpin="'+p.id+'" style="left:'+p.x.toFixed(0)+'px;top:'+p.y.toFixed(0)+'px"><i>'+(r>=0?r+1:"")+'</i><b>'+esc(p.name)+'</b></button>'}).join("");ph.appendChild(d);
   /* P3.4a2: open, it is the Panel (glass, its parts laid out here: bare); its suggestions Chips in a chip row; Ask the Button, Close and Send
      Icon buttons */
@@ -65,7 +65,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest("[data-camask],[d
   var p=D.wall.wallPois.filter(function(x){return x.id===id})[0];if(p&&p.card){setOverlay("ask",false);pointOpen(p.id);sheetTo("half");renderPhone(false);emit("card.opened","pin")}},true);
 ph.addEventListener("submit",function(e){var f=e.target.closest(".ca-form");if(!f)return;e.preventDefault();e.stopPropagation();var i=f.querySelector("#caq");if(i&&i.value.trim()){var q=i.value;i.value="";camAsk(q)}},true);
 /* a drag on the wall pans the camera (the Lab's stand-in for moving the phone) */
-var camDrag=null;ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="card"||e.target.closest(".camask,.cpin,.mk,#ptool,button"))return;camDrag={x:e.clientX,cx:ui.camX}},true);
+var camDrag=null;ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="main"||e.target.closest(".camask,.cpin,.mk,#ptool,button"))return;camDrag={x:e.clientX,cx:ui.camX}},true);
 ph.addEventListener("pointermove",function(e){if(!camDrag)return;var g=camGeom(),q=ph.getBoundingClientRect().width/ph.offsetWidth,dx=(e.clientX-camDrag.x)/q,span=g.dw-g.W;if(span<=0)return;ui.camX=Math.max(0,Math.min(1,camDrag.cx-dx/span));var c=document.getElementById("camera");if(c)c.style.backgroundPosition=(ui.camX*100).toFixed(1)+"% 50%";camLayer()},true);
 ph.addEventListener("pointerup",function(){camDrag=null},true);
 
@@ -77,7 +77,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
     row("Try",'<button class="del" type="button" data-camtry="1">Try</button>',"Closes the card and opens Ask about the view.")+
     '<table class="tbl"><thead><tr><th>The wall’s points</th><th>u</th><th>v</th><th>Year</th></tr></thead><tbody>'+D.wall.wallPois.map(function(p){return'<tr><td>'+esc(L(p.name))+'</td><td>'+p.u+'</td><td>'+p.v+'</td><td>'+(p.year||"")+'</td></tr>'}).join("")+'</tbody></table>'));
   var f=innerOf(d,"s7cam");if(f)f.insertAdjacentHTML("beforeend",ownbar("s7cam")+ownPanels("s7cam"));return d.innerHTML});
-ed.addEventListener("click",function(e){var t=e.target.closest("[data-camtry]");if(!t)return;e.stopPropagation();if(G.on)stopTour();goScreen("card",{stop:"closed"});setOverlay("ask",true);renderPhone(false)},true);
+ed.addEventListener("click",function(e){var t=e.target.closest("[data-camtry]");if(!t)return;e.stopPropagation();if(G.on)stopTour();goScreen("main",{stop:"closed"});setOverlay("ask",true);renderPhone(false)},true);
 on("modelSig.sig",function(h){return h+"#cam:"+D.wall.camCfg.on+D.wall.camCfg.chips});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|D\\.wall\\.camCfg\\.|LAB\\.wall"));
 /* each row's demo: the wall, the ✦'s menu with Ask about the view; the panel open with its suggestions */

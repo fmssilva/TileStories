@@ -80,12 +80,12 @@ const url = labUrl('#probe');
     'D.wall.wallPois.concat(WALLS.ribeira.markers).forEach(function(x){if(x.name&&x.name.pt)x.name.pt=x.name.pt.replace(/^O /,"")});D.poi.hero.title.pt="Paço da Ribeira";POINTS.square.hero.title.pt="Terreiro do Paço";' +
     'atIntroLines=function(set,lang){return(AT_INTRO_DEF[set]||[]).map(function(k,i){var o=atTxDef(k)||{};return{key:k,i:i,text:String(wordIn(o,lang)),name:/\\{point\\}/.test(o.en+o.pt),max:10}}).filter(function(x){return x.text})};' +
     'tourLength=function(m){return fmt(TXT("guide_duration"),m)};heroWords=function(){return null};heroCropOf=function(){return null};document.head.insertAdjacentHTML("beforeend","<style>#ph.touring .hero .hact,#ph.touring .hero .gstart{visibility:visible!important}</style>");' +
-    'var _tf=tourFromCard;tourFromCard=function(c,s,l,o){var st=_tf(c,s,l,o),sk=st.skipped,sd=st.said;st.shift();var g=st.findIndex(function(x){return x.at&&x.at.kind==="Gallery"});if(g>=0)st.splice(g,1);var qf=c.filter(function(b){return b.kind==="Quick Facts"&&sd&&sd[b.id]})[0];if(qf)st.splice(1,0,{id:"a:"+qf.id,view:"card",ref:"b:"+qf.id,act:"show",text:"First, the facts.",at:{key:"a:"+qf.id,block:qf.id,kind:"Quick Facts",body:"",units:[],gen:true}});' +
+    'var _tf=tourFromCard;tourFromCard=function(c,s,l,o){var st=_tf(c,s,l,o),sk=st.skipped,sd=st.said;st.shift();var g=st.findIndex(function(x){return x.at&&x.at.kind==="Gallery"});if(g>=0)st.splice(g,1);var qf=c.filter(function(b){return b.kind==="Quick Facts"&&sd&&sd[b.id]})[0];if(qf)st.splice(1,0,{id:"a:"+qf.id,view:"main",ref:"b:"+qf.id,act:"show",text:"First, the facts.",at:{key:"a:"+qf.id,block:qf.id,kind:"Quick Facts",body:"",units:[],gen:true}});' +
     'var ls=st.map(function(x,i){return x.at&&x.at.link?i:-1}).filter(function(i){return i>=0});if(ls.length>1){var a=st[ls[0]],z=st[ls[1]];z.text=z.text.replace(z.at.link,a.at.link);z.at.link=a.at.link}st.skipped=sk;st.said=sd;return st};""';
   // round 17b's mutation: the pictures as round 17's list ("In its pictures: a painting of …"), a block's words object by object
   const MUT17B = 'atPicPhrase=function(c){return c};var _adt=atDeepText;atDeepText=function(d,lang,W){if(d&&d.kind==="pics"&&d.units&&d.units.length)return fmt(W("at_more_pics"),atJoin(d.units.map(function(x){return x.t}),lang));return _adt(d,lang,W)};' +
     'kindWords=function(b){return b&&b.c&&Object.keys(b.c).length?b.c:KWORDS[b&&b.kind]||{}};""';
-  const load = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await W(600); await R('window.__tf=tourFromCard;""'); if (process.env.MUTATE) { await R(MUT); await R(MUT17B); }; };
+  const load = async () => { await p.goto('about:blank'); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await W(600); await R('window.__tf=tourFromCard;""'); if (process.env.MUTATE) { await R(MUT); await R(MUT17B); }; };
   await load();
   if (process.env.MUTATE) console.log('MUTATION: the teaser dropped, the Gallery\'s step left out, the second intro said as the first; the fact rule off, no short-tour words, the hero left at the top with its Start button, no crop; a Quick Facts step with nothing new, the PT names without their article, the Guide block\'s fixed 3 min, the intro lines from their defaults');
   const base = `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();LAB.previewBar=false;D.card.hints.on=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";D.app.theme.mode="light";
@@ -93,7 +93,7 @@ const url = labUrl('#probe');
   await R(base);
 
   // ---------- 1. the Ribeira card's tour, switched to From the card by the Guide tab's own row ----------
-  await R('ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.level=2;pointOpen("painting");ui.view="card";ui.stop="full";renderAll(false);""');
+  await R('ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.level=2;pointOpen("painting");ui.view="main";ui.stop="full";renderAll(false);""');
   const before = JSON.parse(await R('JSON.stringify({src:atSrc(),n:D.tour.guideSteps.length,first:D.tour.guideSteps[0].id,min:tourMinutes()})'));
   await p.click('[data-fo="s7auto"] [data-set="@D.tour.tours.painting.src"][data-v="card"]'); await W(400);
   const DATA = `(function(){var st=D.tour.guideSteps,lang=langNow().lang;return JSON.stringify({src:atSrc(),min:tourMinutes(),name:wordIn(D.poi.hero.title,"en"),namePt:wordIn(D.poi.hero.title,"pt"),hero:(scr.querySelector(".hero .gstart")||{}).textContent,
@@ -146,7 +146,7 @@ const url = labUrl('#probe');
   tsec('follows');
 
   // ---------- 3. the tour played through the real Guide button and Next ----------
-  await load(); await R(base); await R('D.tour.tours.painting.src="card";ui.tab="guide";ui.view="card";ui.stop="full";D.guidance.on=true;renderAll(false);""'); await W(400);
+  await load(); await R(base); await R('D.tour.tours.painting.src="card";ui.tab="guide";ui.view="main";ui.stop="full";D.guidance.on=true;renderAll(false);""'); await W(400);
   await p.click('#ph .hero .gstart'); await until('G.on&&!!G.gd.plan', 4000);
   const plan = JSON.parse(await R('var P=G.gd.plan;JSON.stringify({n:P?P.beats.length:0,beats:P?P.beats.map(function(b){return{id:b.id,after:b.after||null,seam:b.seam}}):[],ids:D.tour.guideSteps.map(function(s){return s.id}),gen:atIsGen(D.tour.guideSteps)})'));
   ok('[play] the games on the tour are planned on the tour made from the card (its beats at its own steps)', plan.gen && plan.n >= 1 && plan.beats.every(x => !x.after || plan.ids.indexOf(x.after) >= 0), plan);
@@ -182,7 +182,7 @@ const url = labUrl('#probe');
 
   // ---------- 4. Make it mine, an edit kept through Regenerate, the changed blocks ----------
   await load(); await R(base);
-  await R('pointOpen("torreao");ui.tab="places";ui.op={};ui.op.m3=true;ui.view="card";ui.stop="full";renderAll(false);""'); await W(300);
+  await R('pointOpen("torreao");ui.tab="places";ui.op={};ui.op.m3=true;ui.view="main";ui.stop="full";renderAll(false);""'); await W(300);
   const t0 = JSON.parse(await R('JSON.stringify({src:atSrc(),gen:atSteps().map(function(s){return wordFor(s.text,"en")})})'));
   await p.click('[data-fo="m3"] [data-at="mine"]'); await W(400);
   const t1 = JSON.parse(await R('JSON.stringify({src:atSrc(),made:!!atTour().made,mine:D.tour.guideSteps.map(function(s){return wordFor(s.text,"en")}),gen:atIsGen(D.tour.guideSteps),pickable:ed.querySelectorAll(\'[data-fo="m3"] [data-pick="gstep"]\').length})'));
@@ -220,9 +220,9 @@ const url = labUrl('#probe');
 
   // ---------- 5. Make it more fluid… with AI, the model stubbed ----------
   await load(); await R(base);
-  await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.view="card";ui.stop="full";renderAll(false);""'); await W(200);
+  await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.view="main";ui.stop="full";renderAll(false);""'); await W(200);
   await R(`window.__calls=0;sampleFn=function(pr){window.__calls++;var m=JSON.parse(pr.slice(pr.indexOf("LINES:")+7));return Promise.resolve({text:"Here you are: "+JSON.stringify({steps:m.map(function(x){var en=x.id==="a:b_gal"?"In 1999 the square had three centuries.":x.id==="a0"?x.en:"Oh! "+x.en;return{id:x.id,en:en,pt:x.id==="a0"?x.pt:"Olhe! "+x.pt}})})})};
-    pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.view="card";ui.stop="full";renderAll(false);""`); await W(300);
+    pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.view="main";ui.stop="full";renderAll(false);""`); await W(300);
   const a0 = JSON.parse(await R('JSON.stringify({calls:window.__calls,steps:D.tour.guideSteps.map(function(s){return wordFor(s.text,"en")}),ai:D.guide.autoAI})'));
   await p.click('[data-fo="s7auto"] [data-set="@D.guide.autoAI"][data-v="true"]');
   await until('/Rewritten by the model/.test((ed.querySelector(".atainote")||{}).textContent||"")', 4000); await W(300);
@@ -376,7 +376,7 @@ const url = labUrl('#probe');
     for (const l of ['en', 'pt']) {
       const T = TOURS[poi][l], m = minsOf(T.steps), t0 = T.steps[0].text;
       const tease = m < 2 ? (l === 'en' ? /\bshort tour\b/.test(t0) : /\bvisita curta\b/.test(t0)) && !/\d+ (minutes|minutos)/.test(t0) : t0.indexOf(l === 'en' ? 'tour of about ' + m + ' minutes' : 'visita de uns ' + m + ' minutos') >= 0;
-      await R(`P.profile.lang="${l}";if(G.on)stopTour();D.tour.tours.painting.src="card";pointOpen("${poi}");D.guide.block=true;ui.view="card";ui.stop="full";renderPhone(false);""`);
+      await R(`P.profile.lang="${l}";if(G.on)stopTour();D.tour.tours.painting.src="card";pointOpen("${poi}");D.guide.block=true;ui.view="main";ui.stop="full";renderPhone(false);""`);
       await until('!!scr.querySelector(".hero .gstart")', 3000);
       await until('!!scr.querySelector(".gblock small")', 3000);
       const hb = await R('(scr.querySelector(".hero .gstart")||{}).textContent||""'), page = await R(`tourMinutes("${poi}")`);
@@ -409,7 +409,7 @@ const url = labUrl('#probe');
   await load(); await R(base); await R(require('./g15lib.js'));
   const hw = {};
   for (const [poi, src] of [['painting', 'card'], ['torreao', 'card'], ['square', 'card'], ['river', 'card'], ['painting', 'written']]) {
-    await R(`if(G.on)stopTour();D.guide.dockStart="mini";D.tour.tours.painting.src="${src}";pointOpen("${poi}");ui.view="card";ui.stop="full";ui.tab="guide";renderAll(false);""`);
+    await R(`if(G.on)stopTour();D.guide.dockStart="mini";D.tour.tours.painting.src="${src}";pointOpen("${poi}");ui.view="main";ui.stop="full";ui.tab="guide";renderAll(false);""`);
     await until('!!scr.querySelector(".hero .gstart")', 3000);
     await p.click('#ph .hero .gstart');
     const atT = await until('G.on&&!!D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].act==="teaser"', 4000);
@@ -428,7 +428,7 @@ const url = labUrl('#probe');
   // ---------- 10. [crop] each new point's hero: a crop of the wall painting around its own point ----------
   const cr = {};
   for (const poi of ['torreao', 'square', 'river']) for (const stop of ['full', 'half']) {
-    await R(`if(G.on)stopTour();pointOpen("${poi}");ui.view="card";ui.stop="${stop}";renderPhone(false);""`);
+    await R(`if(G.on)stopTour();pointOpen("${poi}");ui.view="main";ui.stop="${stop}";renderPhone(false);""`);
     await until('var h=scr.querySelector(".hero");!!h&&Math.abs(h.offsetHeight-ui.heroH)<1', 3000);
     const g = JSON.parse(await R(`(function(){var h=scr.querySelector(".hero"),c=D.poi.hero.crop||{},pt=(WALLS[c.wall||"ribeira"].pois||[]).filter(function(x){return x.id===c.at})[0]||{};return JSON.stringify({W:h.offsetWidth,H:h.offsetHeight,size:h.style.backgroundSize,pos:h.style.backgroundPosition,img:getComputedStyle(h).backgroundImage,wall:"url(\\""+new URL(WALLS.ribeira.img(),location.href).href+"\\")",ribeira:"url(\\""+new URL(IMG.hero,location.href).href+"\\")",iw:WALLS.ribeira.w,ih:WALLS.ribeira.h,c:c,u:pt.u,v:pt.v})})()`));
     // the test's own arithmetic: covering the hero, the crop's height h of the picture at most and its width w (0.4) at most; the point at (fx, fy)
@@ -443,7 +443,7 @@ const url = labUrl('#probe');
   const fulls = ['torreao', 'square', 'river'].map(p => cr[p + ':full']);
   const distinct = fulls.every((a, i) => fulls.every((b, j) => i === j || Math.abs(parseFloat(a.pos.split('+')[1]) - parseFloat(b.pos.split('+')[1])) > 20 || a.pos.split(' ').pop() !== b.pos.split(' ').pop()));
   // kept during the teaser: the Torreão's tour started by its hero's button, 3 s into the teaser (the teaser's pictures change every 2.6 s)
-  await R('if(G.on)stopTour();pointOpen("torreao");ui.view="card";ui.stop="full";renderPhone(false);""'); await until('!!scr.querySelector(".hero .gstart")', 3000);
+  await R('if(G.on)stopTour();pointOpen("torreao");ui.view="main";ui.stop="full";renderPhone(false);""'); await until('!!scr.querySelector(".hero .gstart")', 3000);
   await p.click('#ph .hero .gstart'); await until('G.on&&!!D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].act==="teaser"', 4000);
   const tzAt = await R('performance.now()'); await until(`performance.now()-${tzAt}>3000`, 4000);
   const tz = JSON.parse(await R('var h=scr.querySelector(".hero"),cs=getComputedStyle(h);JSON.stringify({teaser:G.on&&D.tour.guideSteps[G.i].act==="teaser",wall:cs.backgroundImage==="url(\\""+new URL(WALLS.ribeira.img(),location.href).href+"\\")",crop:h.classList.contains("hcrop"),anim:cs.animationName})'));
@@ -455,7 +455,7 @@ const url = labUrl('#probe');
   // ---------- 11. [edit] Azu's intro lines in the Editor: an edited line said by the next tour; add, remove, back to the defaults; the ▸ ----------
   try {
   await load(); await R(base);
-  await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.op["at:rules"]=true;ui.level=3;ui.view="card";ui.stop="full";renderAll(false);""');
+  await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.op["at:rules"]=true;ui.level=3;ui.view="main";ui.stop="full";renderAll(false);""');
   await until('!!ed.querySelector(\'[data-atinset="pics"]\')', 3000);
   const g0 = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({ik:s.at.ik,en:wordFor(s.text,"en")})'));
   await p.fill(`[data-atinset="pics"] [data-tx="${g0.ik}|en"]`, 'Now look at this beauty:', { timeout: 4000 }); await R('document.activeElement.blur();""'); await W(300);
@@ -488,7 +488,7 @@ const url = labUrl('#probe');
 
   // ---------- 12. guidance round 17, Part A: the name with its article, one fact, the teaser's openings, the Guide block's title ----------
   await load(); await R(base);
-  const A = JSON.parse(await R(`(function(){var o={};pointOpen("painting");D.tour.tours.painting.src="card";ui.view="card";ui.stop="full";renderPhone(false);
+  const A = JSON.parse(await R(`(function(){var o={};pointOpen("painting");D.tour.tours.painting.src="card";ui.view="main";ui.stop="full";renderPhone(false);
     o.h2=(scr.querySelector(".hero h2")||{}).textContent;o.mk=wordIn(WALLS.ribeira.markers[0].name,"en");o.pin=wordIn(D.wall.wallPois[0].name,"en");var g=atSteps("painting",true);o.teaser=g[0].text.en;
     o.story=(g.filter(function(s){return s.act==="open"})[0]||{text:{}}).text.en;var it=Object.assign({},D.guidance.items.tourof,{saysBack:""});o.inv=gdLine(it,false,{point:o.pin,min:3,n:0});
     o.ask=nameIn(TXT("gb_view_about"),"{0}",o.pin);o.pill=nameIn(TXT("cam_ask_about"),"{0}",o.pin);
@@ -510,7 +510,7 @@ const url = labUrl('#probe');
   ok('[teaser] the teaser\'s opening is a set, picked by the point: the four tours open differently ("Join me for a tour of about 2 minutes", "Here\'s a short tour, made just for you", …), EN and PT, each a line of the set (the Editor\'s), the length still said', opOk('en') && opOk('pt'), op);
   const gb = {};
   for (const [poi, l] of [['painting', 'en'], ['torreao', 'en'], ['square', 'en'], ['river', 'en'], ['painting', 'pt'], ['square', 'pt']]) {
-    await R(`P.profile.lang="${l}";pointOpen("${poi}");D.guide.block=true;ui.view="card";ui.stop="full";renderPhone(false);""`); await until('!!scr.querySelector(".gblock b")', 3000);
+    await R(`P.profile.lang="${l}";pointOpen("${poi}");D.guide.block=true;ui.view="main";ui.stop="full";renderPhone(false);""`); await until('!!scr.querySelector(".gblock b")', 3000);
     gb[poi + ':' + l] = await R('(scr.querySelector(".gblock b")||{}).textContent||""');
   }
   await R('P.profile.lang="en";D.guide.block=false;pointOpen("painting");""');
@@ -540,7 +540,7 @@ const url = labUrl('#probe');
   }
   const leads = new Set(['painting', 'torreao', 'square', 'river'].map(poi => GM[poi + ':en'].lead));
   // the row's ▸ (a real click): the tour at the gallery, its deep part said with that line
-  await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.op["at:rules"]=true;ui.level=3;ui.view="card";ui.stop="full";renderAll(false);""');
+  await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.op["at:rules"]=true;ui.level=3;ui.view="main";ui.stop="full";renderAll(false);""');
   await until('!!ed.querySelector(\'[data-atinset="morepics"]\')', 3000);
   const mk2 = await R('D.guide.atIntro.morepics[1]');
   await p.click(`[data-atinset="morepics"] [data-atin="say|morepics|${mk2}"]`, { timeout: 4000 }); const gmPlay = await until('G.on&&G.tm.playing', 15000);
@@ -551,7 +551,7 @@ const url = labUrl('#probe');
     var pk=ui.pageKind,v=ui.view;PAGE_KINDS.forEach(function(k){ui.pageKind=k;try{kpageScreen()}catch(e){errs.push("page "+k+": "+e.message)}});ui.pageKind=pk;ui.view=v;
     var d=KPREV.Dialogue({kind:"Dialogue",id:"x",c:{title:own}}),d0=KPREV.Dialogue(),tl=kindWords({kind:"Timeline",c:{now:"Now X"}}),dl=kindWords({kind:"Dialogue",c:{lines:[T("Mine","Meu")]}});
     return JSON.stringify({errs:errs,d:d.indexOf("Your Majesty, the river front is finished.")>=0,d0:d0.indexOf("Your Majesty, the river front is finished.")>=0,tl:(tl.events||[]).length===KWORDS.Timeline.events.length&&tl.now==="Now X",dl:dl.lines.length===1&&L(dl.lines[0])==="Mine"})})()`));
-  await R('ui.view="kpage";ui.pageKind="Dialogue";renderPhone(false);""'); const dlgPage = await R('(scr.querySelector(".dlg")||{}).textContent||""'); await R('ui.view="card";renderPhone(false);""');
+  await R('ui.view="kpage";ui.pageKind="Dialogue";renderPhone(false);""'); const dlgPage = await R('(scr.querySelector(".dlg")||{}).textContent||""'); await R('ui.view="main";renderPhone(false);""');
   ok('[block words] every block kind\'s preview and full page, drawn with words of its own that lack a field, fall back field by field to its kind\'s (a Dialogue with no lines says its kind\'s; a Timeline\'s own Now keeps the kind\'s events; its own lines win), the Dialogue page with no block of its own too; no error',
     !BW.errs.length && BW.d && BW.d0 && BW.tl && BW.dl && /Your Majesty, the river front is finished\./.test(dlgPage), { BW, dlgPage: dlgPage.slice(0, 80) });
   tsec('round 17b');

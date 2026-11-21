@@ -41,7 +41,7 @@ const url = labUrl('#probe');
     D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;D.guide.intro="off";P.profile.motion="${(o && o.reduce)?"reduced":"phone"}";P.profile.mode="${(!!(o && o.dark)) ? 'dark' : 'phone'}";D.app.theme.mode="${o && o.dark ? 'dark' : 'light'}";
     D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.voice.speed=1;P.guide.speed=null;D.guide.music=false;P.guide.music=null;LAB.rowDemo=false;D.guide.mascot=true;
     D.guide.tourWords="tele";D.guide.hand="shown";D.guide.inUse=true;D.guide.scroll="natural";D.guide.cue="${MUT ? 'spotlight' : 'bar'}";
-    D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;G.gd.demo=false;gdChip(null);DH.log=[];DH.useLog=[];PO.log=[];ui.view="card";ui.stop="full";renderAll(false);""`;
+    D.guidance.on=true;D.guidance.kinds.forEach(function(k){k.on=false});G.gd.manual=true;G.gd.demo=false;gdChip(null);DH.log=[];DH.useLog=[];PO.log=[];ui.view="main";ui.stop="full";renderAll(false);""`;
   // the recorder: every frame, the hand's tip and opacity, the ripples, the pill, the scroll, the screen's rectangle, the words' boxes
   await R(`window.T10={on:false,f:[],start:function(){T10.f=[];T10.on=true;var t0=performance.now();(function tick(){if(!T10.on)return;var h=ph.querySelector(".dhand"),rp=ph.querySelector(".dhripple"),c=ph.querySelector(".gscue"),p=ph.getBoundingClientRect(),s=scr.getBoundingClientRect(),
       fl=scr.querySelector("[data-flip]"),words=dhWords().filter(function(w){return w.r-w.l>1});
@@ -79,10 +79,10 @@ const url = labUrl('#probe');
   const vis = JSON.parse(await R('JSON.stringify([T10c,PO.log,ui.view])'));
   ok('[opening] ...the same as a visitor\'s real tap on the preview (one click, the same opening from the same preview)', vis[2] === 'story' && vis[0].length === 1 && vis[1].length === 1 && vis[1][0].dir === 'open' && vis[1][0].ref === 'b:b_story' && !vis[1][0].fade, vis);
   // back: the closing into the preview, the card where it was
-  await R('scr.scrollTop=200;""'); await W(200); bx = await p.locator('#ph .ts-topbar [data-go="card"]').first().boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await W(150);
+  await R('scr.scrollTop=200;""'); await W(200); bx = await p.locator('#ph .ts-topbar [data-go="main"]').first().boundingBox(); await p.mouse.click(bx.x + bx.width / 2, bx.y + bx.height / 2); await W(150);
   const cl = JSON.parse(await R('JSON.stringify([PO.log.slice(-1)[0],!!ph.querySelector(".po-ghost"),ui.view])')); await W(700);
   const clAfter = JSON.parse(await R('(function(){var e=scr.querySelector(\'[data-ref="b:b_story"]\');return JSON.stringify([Math.round(e.getBoundingClientRect().top-scr.getBoundingClientRect().top),!!ph.querySelector(".po-ghost")])})()'));
-  ok('[opening] back plays the closing: the page shrinks into the preview, the card where the visitor left it (the preview 90 px down, as before)', cl[0] && cl[0].dir === 'close' && cl[1] && cl[2] === 'card' && Math.abs(clAfter[0] - 90) <= 3 && !clAfter[1], { cl, clAfter });
+  ok('[opening] back plays the closing: the page shrinks into the preview, the card where the visitor left it (the preview 90 px down, as before)', cl[0] && cl[0].dir === 'close' && cl[1] && cl[2] === 'main' && Math.abs(clAfter[0] - 90) <= 3 && !clAfter[1], { cl, clAfter });
   tsec('hand, opening');
 
   // a visitor's touch removes the hand (and pauses), Resume goes on
@@ -92,7 +92,7 @@ const url = labUrl('#probe');
   bx = await p.locator('#ph').boundingBox(); await p.mouse.move(bx.x + 8, bx.y + 300); await p.mouse.down(); await W(30);
   const gone = JSON.parse(await R('JSON.stringify([!!ph.querySelector(".dhand"),G.paused,!!G.trav,ui.view])')); await p.mouse.up(); await W(300);
   await R('resumeTour();""'); const on2 = await until('ui.view==="story"&&G.i===3&&!G.trav', 8000);
-  ok('[hand] a visitor\'s real touch on the card removes the hand at once and pauses the tour; Resume goes on to the story', seen && !gone[0] && gone[1] === true && !gone[2] && gone[3] === 'card' && on2, { seen, gone, on2 });
+  ok('[hand] a visitor\'s real touch on the card removes the hand at once and pauses the tour; Resume goes on to the story', seen && !gone[0] && gone[1] === true && !gone[2] && gone[3] === 'main' && on2, { seen, gone, on2 });
   tsec('touch');
 
   // ---------- [scroll]: the gallery (g8) to the quiz (g9), then back (Previous) ----------

@@ -27,7 +27,7 @@ const url = labUrl('#probe');
   if (process.env.MUTATE) { await R('var gdCheck0=gdCheck;gdCheck=function(it,items,v,ctx,now){if(it.kind==="fun"&&ctx.tour)ctx=Object.assign({},ctx,{tour:Object.assign({},ctx.tour,{paused:true})});return gdCheck0(it,items,v,ctx,now)}'); console.log('MUTATION: Fun is let through during a tour (the hold removed)'); }
   // the device voice, muted: its words go on by time, the same on every run; the guidance quiet unless a check asks for it
   const base = 'D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";D.guide.voice.set="device";D.guide.panel="dock";D.guide.dockStart="mini";D.guide.miniCtl="pausestop";D.guide.captions=true;D.guide.pWords="prompter";D.guide.pBars=true;D.guide.pSpeed=true;D.guide.chips=true;D.guide.voice.speed=1;P.guide.speed=null;D.guidance.on=false;D.guide.music=false;P.guide.music=null;P.guide.musicVol=null;';
-  const tourAt = async (look, id, h, dark) => { await R(base + `P.profile.mode="${(!!dark) ? 'dark' : 'phone'}";D.app.theme.mode=${dark ? '"dark"' : '"light"'};D.guide.look="${look}";if(G.on)stopTour();ui.view="card";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="${h || 'mini'}";renderGuide()`); await W(300);
+  const tourAt = async (look, id, h, dark) => { await R(base + `P.profile.mode="${(!!dark) ? 'dark' : 'phone'}";D.app.theme.mode=${dark ? '"dark"' : '"light"'};D.guide.look="${look}";if(G.on)stopTour();ui.view="main";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="${h || 'mini'}";renderGuide()`); await W(300);
     // round 22: the tour reaches its block as a visitor would (an eased scroll, the hand's travel): the panel is measured once it has landed
     await until('!tsBusy()&&!G.trav&&!DH.job&&performance.now()>=(G.autoScrollTill||0)', 6000); await W(400); };
 
@@ -126,7 +126,7 @@ const url = labUrl('#probe');
   tsec('controls');
 
   // ---------- 8. the ✦ grows into the panel and back ----------
-  await R(base + 'D.guide.look="ink";if(G.on)stopTour();setOverlay("menu",false);ui.view="card";ui.stop="full";renderAll(false);scr.scrollTop=900;fabLayer()'); await W(500);
+  await R(base + 'D.guide.look="ink";if(G.on)stopTour();setOverlay("menu",false);ui.view="main";ui.stop="full";renderAll(false);scr.scrollTop=900;fabLayer()'); await W(500);
   const star = await R('var b=ph.querySelector(".gbtn-wrap .gbtn").getBoundingClientRect();[b.left,b.top,b.width]');
   const g0 = await R('gbGo("tour");var s=ph.querySelector(".gd-morph"),r=s&&s.getBoundingClientRect();[!!s,r&&Math.round(r.left),r&&Math.round(r.width),!!ph.querySelector(".gbtn-wrap")]');
   await W(160); const g1 = await R('var s=ph.querySelector(".gd-morph"),r=s&&s.getBoundingClientRect();[!!s,r&&Math.round(r.width)]');
@@ -151,7 +151,7 @@ const url = labUrl('#probe');
   // round 12: the water break became a beat of Fun › On the tour (made for the tour: never held), so the hold is checked on the treasure hunt
   ok('[fun hold] Every Fun item is held while a tour plays (the treasure hunt, a joke): Why not now? says "held while a tour plays"; paused, not that reason', /held while a tour plays/.test(fun.water) && /held while a tour plays/.test(fun.joke) && !/held while a tour plays/.test(fun.paused), fun);
   ok('...the breather (round 12, a beat of the tour) is never held, so no "cannot show" warning', !/Fun is held while a tour plays/.test(fun.never), fun.never);
-  await R(base + 'D.guidance.on=true;gdGroupById("ontour").on=false;D.guidance.items.water.talkFor=1;D.guide.look="ink";if(G.on)stopTour();ui.view="card";ui.stop="full";renderAll(false);G.gd.manual=false;startTour()');
+  await R(base + 'D.guidance.on=true;gdGroupById("ontour").on=false;D.guidance.items.water.talkFor=1;D.guide.look="ink";if(G.on)stopTour();ui.view="main";ui.stop="full";renderAll(false);G.gd.manual=false;startTour()');
   let sawMoment = false; const t9 = Date.now(); while (Date.now() - t9 < 14000) { if (await R('!!G.moment||!!ph.querySelector(".azmoment")')) { sawMoment = true; break; } if (await R('G.i>=2')) break; await W(150); }
   ok('[fun hold] On the page: the tour moves on (its steps end) and no water break shows', !sawMoment && await R('G.i>=1'), [await R('G.i'), sawMoment]);
   await R('stopTour();D.guidance.on=false');
@@ -168,7 +168,7 @@ const url = labUrl('#probe');
   tsec('fun');
 
   // ---------- 10. the music bed ----------
-  await R(base + 'D.guide.look="ink";D.guide.music=true;D.guide.musicTrack="drone";D.guide.musicVol=40;D.guide.musicDuck=25;if(G.on)stopTour();ui.view="card";ui.stop="full";renderAll(false);startTour()');
+  await R(base + 'D.guide.look="ink";D.guide.music=true;D.guide.musicTrack="drone";D.guide.musicVol=40;D.guide.musicDuck=25;if(G.on)stopTour();ui.view="main";ui.stop="full";renderAll(false);startTour()');
   await until('G.music&&G.music.ducked', 4000); await R('pauseTour();G.music.ducked=true;musicSet(true)'); await until('Math.abs(musicLevel()-musicTarget())<0.003', 5000); // held ducked: the line's end would bring it back up; the gain ramps on the audio clock, so wait for it, not a fixed time
   const m1 = await R('[G.music.id,G.music.kind,+musicLevel().toFixed(4),+musicTarget().toFixed(4)]');
   await R('musicDuck(false)'); await until('Math.abs(musicLevel()-musicTarget())<0.005', 6000); const m2 = await R('[+musicLevel().toFixed(4)]');
@@ -180,7 +180,7 @@ const url = labUrl('#probe');
   ok('The visitor\'s own music (Settings: Calm, 60 %) plays even with the Music bed Off', await R('G.music&&G.music.id==="harvest-season"&&Math.abs(musicVol()-.6)<1e-6'));
   await R('stopTour();P.guide.music=null;P.guide.musicVol=null');
   // Settings › The guide › Music, and the credits
-  await R(base + 'D.app.settings.guide.music=true;ui.view="card";ui.stop="full";setOverlay("settings",true);renderPhone(true)'); await W(300);
+  await R(base + 'D.app.settings.guide.music=true;ui.view="main";ui.stop="full";setOverlay("settings",true);renderPhone(true)'); await W(300);
   const s1 = await R('var v=ph.querySelector(".vmusic");[!!v,[].map.call(ph.querySelectorAll("[data-gmus]"),function(b){return b.textContent}).join(","),!!ph.querySelector(".vmusic [data-gmusvol]"),!!ph.querySelector(".vmusic .vcredit"),(ph.querySelector(".vcredits")||{}).textContent||""]');
   ok('Settings › The guide › Music: Off and each track\'s feeling, a volume; Music credits lists every track that asks for one', s1[0] && /^Off,Exploration,Storyteller,Calm,Cinematic/.test(s1[1]) && s1[2] && !s1[3] && /Cabezón/.test(s1[4]) && !/RandomMind/.test(s1[4]), s1);
   await R('var v=ph.querySelector(".vset"),g=v.querySelector(".vmusic");v.scrollTop=g.offsetTop-60'); await W(200);

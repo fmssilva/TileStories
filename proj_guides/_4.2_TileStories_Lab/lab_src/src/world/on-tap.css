@@ -7,6 +7,7 @@
 .tapc .tap-spot{position:absolute;inset:0;pointer-events:none;/* unity: ramp (a radial ramp sprite centred on the place) */background:radial-gradient(circle at var(--tx) var(--ty),var(--ts-clear) 70px,var(--ts-scrim) 280px);opacity:.35}
 .tapc .tap-ring{position:absolute;width:var(--ts-touch-target);height:var(--ts-touch-target);translate:-50% -50%;border-radius:50%;border:var(--ts-line-width) solid var(--ts-on-scrim);pointer-events:none;
   animation:tapPop var(--ts-duration) var(--ts-ease) both}
+.tapc .tap-needle{position:absolute;width:var(--ts-line-width);margin-left:calc(var(--ts-line-width) / -2);transform-origin:50% 0;background:var(--ts-on-scrim);pointer-events:none;opacity:.8}
 .tapc .tap-ring--pulse{animation:tapPulse var(--ts-duration-pulse) var(--ts-ease) infinite}
 .tapc .tap-tag{position:absolute;translate:-50% 0;width:max-content;max-width:min(300px,calc(100% - 2 * var(--ts-space-4)));cursor:pointer;animation:tapRise var(--ts-duration) var(--ts-ease) both}
 .tapc .tap-tagp{display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l)}

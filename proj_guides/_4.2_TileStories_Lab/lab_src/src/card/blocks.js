@@ -208,10 +208,10 @@ on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML
 on("modelSig.before",function(cx){var keep=ui.view,pk=ui.pageKind,look=D.card.secCfg.look,x="";
   if(sigWant(/blockDefs|D\.card\.ctl\.(player|pageChips)|^o\.|^style\.|D\.poi\.card\.\d+\./)){viewAs("kpage");PAGE_KINDS.forEach(function(k){if(k!=="Story"&&k!=="Gallery"){ui.pageKind=k;x+=kpageScreen()}})}
   if(sigWant(/D\.card\.ctl\.viewer/)){viewAs("viewer");x+=viewerScreen()}
-  if(sigWant(/D\.card\.secCfg\.(glass|rim)|frame/)){D.card.secCfg.look="cards";viewAs("card");x+="#cards#"+demoCardScreen();D.card.secCfg.look=look}
-  if(sigWant(/D\.card\.secCfg\.divSec/)){var st=pv("D.card.secCfg.start");viewAs("card");scopeSet("D.card.secCfg.start","fade",{fill:false});x+="#fade#"+cardScreen();scopeSet("D.card.secCfg.start",st,{fill:false})}
+  if(sigWant(/D\.card\.secCfg\.(glass|rim)|frame/)){D.card.secCfg.look="cards";viewAs("main");x+="#cards#"+demoCardScreen();D.card.secCfg.look=look}
+  if(sigWant(/D\.card\.secCfg\.divSec/)){var st=pv("D.card.secCfg.start");viewAs("main");scopeSet("D.card.secCfg.start","fade",{fill:false});x+="#fade#"+cardScreen();scopeSet("D.card.secCfg.start",st,{fill:false})}
   if(sigWant(/D\.card\.ctl\.term/)){x+="#gloss#"+gloss("[[Torreão]] [[Torreão]]");ui._gseen={}}viewAs(keep);ui.pageKind=pk;cx.pages=x});on("modelSig.sig",function(s,cx){return s+cx.pages});
-var FOCUS8={s5viewer:["viewer",".viewer .vtop"],s5player:["kpage",".vplayer"],s5chip:["card",".hero"]};Object.keys(FOCUS8).forEach(function(k){FOCUS[k]=FOCUS8[k]});
+var FOCUS8={s5viewer:["viewer",".viewer .vtop"],s5player:["kpage",".vplayer"],s5chip:["main",".hero"]};Object.keys(FOCUS8).forEach(function(k){FOCUS[k]=FOCUS8[k]});
 ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||d.dataset.fo!=="s5player"||!d.open)return;ui.pageKind="Video"},true);
 /* block thumbnails: the kind's own preview, where it has one */
 on("libThumb.answer",function(name){var f=KPREV[name];if(!f||name==="Quick Facts")return;var h;try{h=f({kind:name,id:"thumb"})}catch(e){return}return noBtn('<div class="thumb cv '+themeClasses()+'"><div class="tin"><div class="bprev">'+h+'</div></div></div>')});
@@ -223,7 +223,7 @@ KOPT.Header=KOPT.Header.filter(function(o){return o[0]!=="listen"});delete D.car
    kind (blockRowDemo); the rows made in editor/card-tab.js (Entrance, Open Row, Page chrome) use it too. Unity: the row's preview
    action opens the reference card at that block (CardTestInput.IntoReach) ----- */
 var KOPT_PAGE={Story:["layout"],Video:["captions"],"Knowledge Check":["score","retry"],"3D Model":["room"]};
-function blockAt(kind){if(kind==="Header")return{view:"card",sel:".hero"};var b=D.poi.card.filter(function(x){return x.kind===kind})[0],v="card";
+function blockAt(kind){if(kind==="Header")return{view:"main",sel:".hero"};var b=D.poi.card.filter(function(x){return x.kind===kind})[0],v="main";
   if(!b){b=LAB.demoCard.filter(function(x){return x.kind===kind})[0];v="democard"}return{view:v,sel:(b?'[data-ref="b:'+b.id+'"]|':"")+'[data-ref="sec:'+secOfKind(kind)+'"]'}}
 function blockRowDemo(kind,field){var o=field.indexOf("o.")===0?field.slice(2):null,first=function(){return blockAt(kind).sel.split("|")[0]};
   if(o&&(KOPT_PAGE[kind]||[]).indexOf(o)>=0)return{page:kind,wait:0,ring:{layout:".chapbar|.pg .blk",captions:".vcap|.vplayer",room:".arfocal|.pg .blk",score:".kscore|.pg .blk",retry:".ubtn2|.pg .blk"}[o]};

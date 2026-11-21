@@ -90,7 +90,7 @@ const { chromium, labUrl } = require('./pw');
   const sb = await p.locator('#ph .tapc .tap-row [data-tapact="card"]').first().boundingBox();
   if (sb) await p.mouse.click(sb.x + sb.width / 2, sb.y + sb.height / 2); await W(900);
   const t2 = await J('[ui.view,ui.stop,D.card.cardCfg.openAt,ui.m&&ui.m.poi||"painting",!!ph.querySelector(".tapc")]');
-  ok('[tap] a real click on Story opens the card at its opening stop (' + t2[2] + '), the card that exists, and On tap closes', t2[0] === 'card' && t2[1] === t2[2] && t2[1] !== 'closed' && t2[3] === 'painting' && !t2[4], t2);
+  ok('[tap] a real click on Story opens the card at its opening stop (' + t2[2] + '), the card that exists, and On tap closes', t2[0] === 'main' && t2[1] === t2[2] && t2[1] !== 'closed' && t2[3] === 'painting' && !t2[4], t2);
   await R('setWall("lisbon");ui.camX=.92;ui.camZoom=1.1;camPaint();""'); await W(500); tw = await page(536, 300);
   await p.mouse.move(tw.x, tw.y); await p.mouse.down(); for (let i = 1; i <= 6; i++) await p.mouse.move(tw.x - i * 8, tw.y); await p.mouse.up(); await W(400);
   ok('[tap] a drag that starts on the place moves the wall and opens nothing', await R('!ui.tap'));

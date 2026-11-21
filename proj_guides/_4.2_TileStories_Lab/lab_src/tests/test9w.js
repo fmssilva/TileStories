@@ -36,16 +36,16 @@ const url = labUrl('#probe');
   await R('window.QK=JSON.stringify(D.tour.tourQ);window.GK=JSON.stringify(D.tour.tourGuess);window.CK=JSON.stringify(D.poi.card);""');
   const only = ids => `["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"].forEach(function(id){D.guidance.items[id].on=${JSON.stringify(ids)}.indexOf(id)>=0});`;
   const fresh = async (x) => { await R(base + 'if(G.ga.on)gaEnd("test");G.ga.lad={};G.ga.polled={};G.ga.started={};G.ga.idle=null;D.tour.tourQ=JSON.parse(window.QK);D.tour.tourGuess=JSON.parse(window.GK);D.poi.card=JSON.parse(window.CK);D.guidance.items.guessyear.on=true;D.guidance.items.water.answers="chips";' + only(['quizpromise', 'quizfinale', 'guessyear', 'water', 'cookie']) +
-    'if(G.ga.card)gaCardLeave();G.demoSeq=(G.demoSeq||0)+1;G.gd.demo=false;clearTimeout(G.gd.demoT);gdChip(null);if(G.on)stopTour();if(typeof hideStopUi==="function")hideStopUi();gdBeatClose();gdTailEnd();gdWordOff();G.gd.owed=null;G.gd.plan=null;G.gd.askFirst=null;gdResetVisitor();G.te.played={};G.te.open=false;ui.view="card";ui.stop="full";renderAll(false);' + (x || '') + '""'); };
+    'if(G.ga.card)gaCardLeave();G.demoSeq=(G.demoSeq||0)+1;G.gd.demo=false;clearTimeout(G.gd.demoT);gdChip(null);if(G.on)stopTour();if(typeof hideStopUi==="function")hideStopUi();gdBeatClose();gdTailEnd();gdWordOff();G.gd.owed=null;G.gd.plan=null;G.gd.askFirst=null;gdResetVisitor();G.te.played={};G.te.open=false;ui.view="main";ui.stop="full";renderAll(false);' + (x || '') + '""'); };
   const seam = id => R(`gd12Seam(${JSON.stringify(id)})`);
   const quizTo = async x => { await fresh(x); await R('startTour();G.gd.plan.quiz="on";gdPlanBeat("quizpromise").state="played";""'); await seam('g8'); return until('!!ph.querySelector(".gdbeat .bt-choice")&&G.gd.bt.lineSeq>0', 15000); };
   const guessTo = async x => { await fresh(x); await R('startTour();""'); const g = await R('var b=gdPlanBeat("guessyear");b?b.after:""'); if (!g) return false; await seam(g); return until('!!ph.querySelector(".gdbeat .bt-range")', 9000); };
   const settle = () => R('new Promise(function(res){var last=scr.scrollTop,t=performance.now(),t0=t;(function f(){var n=scr.scrollTop;if(n!==last){last=n;t=performance.now()}if(performance.now()-t>500||performance.now()-t0>4000)res(n);else requestAnimationFrame(f)})()})');
   const kqTop = () => R('var k=scr.querySelector(\'[data-ref="b:b_quiz"]\');Math.round(k.getBoundingClientRect().top-scr.getBoundingClientRect().top)');
-  const playQuiz = async x => { await fresh(x); await R('ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(150); await p.click('#ph .hero .gstart'); await until('G.on', 3000);
+  const playQuiz = async x => { await fresh(x); await R('ui.view="main";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(150); await p.click('#ph .hero .gstart'); await until('G.on', 3000);
     await R('stopSpeech();G.paused=false;G.i=D.tour.guideSteps.length-1;runStep();""'); await until('!!ph.querySelector(".tepanel")', 25000); await W(900);
     await p.click('#ph .te-acts [data-te="quiz"]'); await until('!ph.querySelector(".tepanel")', 4000); await settle(); return until('!!ph.querySelector(".gbtn-wrap .gbtn")', 4000); };
-  const kcView = async () => { await R('if(G.on)stopTour();G.te.open=false;teDraw&&teDraw();ui.view="card";ui.stop="full";renderPhone(false);""'); await W(300);
+  const kcView = async () => { await R('if(G.on)stopTour();G.te.open=false;teDraw&&teDraw();ui.view="main";ui.stop="full";renderPhone(false);""'); await W(300);
     await R('var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-170;""'); return until('!!ph.querySelector(".gbtn-wrap .gbtn")', 4000); };
   const typeQ = async q => { if (!await R('!!ph.querySelector("#gq")&&ph.querySelector("#gq").getClientRects().length>0')) { await tap('.gdock [data-dock="cycle"]'); await until('!!ph.querySelector("#gq")&&ph.querySelector("#gq").getClientRects().length>0', 2000); } await p.click('#ph #gq'); await p.keyboard.type(q); await p.keyboard.press('Enter'); };
   /* merge P3.4a2: the paused chip is the Chip (32 pt drawn in its 48 pt target): its hit area's height, probed up and down from its centre */
@@ -73,7 +73,7 @@ const url = labUrl('#probe');
   await playQuiz('D.guide.azuTap="menu";'); const hasAz = await until('!!ph.querySelector(".azfab")', 2000); await tap('.azfab'); await until('!!ph.querySelector(".gbmenu")', 2000); await tap('.gbmenu [data-gbgo="ask"]'); await W(300); today.kcAzu = await ga(); today.hasAz = hasAz;
   await R('gaBack("test");""'); await until('!G.ga.on', 8000);
   // What next?'s field: the tour's end, the card's quiz its showcase
-  await fresh(); await R('ui.view="card";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(150); await p.click('#ph .hero .gstart'); await until('G.on', 3000);
+  await fresh(); await R('ui.view="main";ui.stop="full";renderPhone(false);scr.scrollTop=0;""'); await W(150); await p.click('#ph .hero .gstart'); await until('G.on', 3000);
   await R('stopSpeech();G.paused=false;G.i=D.tour.guideSteps.length-1;runStep();""'); await until('!!ph.querySelector(".tepanel")', 25000); await W(900);
   await p.click('#ph #teq'); await p.keyboard.type('Which king moved the court to the river?'); await p.keyboard.press('Enter'); await W(400); today.next = await ga(); today.nextMode = await R('!!G.te.askMode'); today.nextAns = await R('G.answer');
   // the ✦ menu's Ask with the quiz not started: Ask over the card where it is, nothing paused
@@ -82,7 +82,7 @@ const url = labUrl('#probe');
   await R('if(G.ga.on)gaBack("test");""'); await until('!G.ga.on', 8000);
   // a Poll on the card outside a tour
   await fresh('D.poi.card.splice(1,0,{id:"b_poll",kind:"Poll",grp:"play",enter:"family",tap:"nothing",orow:"plain"});renderAll(false);');
-  await R('if(G.on)stopTour();ui.view="card";ui.stop="full";renderPhone(false);var q=scr.querySelector(\'[data-ref="b:b_poll"]\');scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-170;""'); await until('!!ph.querySelector(".gbtn-wrap .gbtn")', 4000);
+  await R('if(G.on)stopTour();ui.view="main";ui.stop="full";renderPhone(false);var q=scr.querySelector(\'[data-ref="b:b_poll"]\');scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-170;""'); await until('!!ph.querySelector(".gbtn-wrap .gbtn")', 4000);
   await tap('.gbtn-wrap .gbtn'); await until('!!ph.querySelector(".gbmenu")', 2000); await tap('.gbmenu [data-gbgo="ask"]'); await W(300); today.poll = await ga(); await R('if(G.ga.on)gaBack("test");""'); await until('!G.ga.on', 8000);
   ok('[today] the tour\'s quiz: the panel raised pauses it (no scroll), and its own microphone too; a question it hears (no choice matched) goes to Ask, the question unanswered',
     today.quizPanel.on && today.quizPanel.kind === 'quiz' && today.quizPanel.chip && today.quizScroll[0] === today.quizScroll[1] && today.quizMic.on && /microphone/.test(today.quizMic.how) && today.quizMicAsked[0] && today.quizMicAsked[1] == null && today.quizMicAsked[2], { panel: today.quizPanel, scroll: today.quizScroll, mic: today.quizMic, asked: today.quizMicAsked });
@@ -181,7 +181,7 @@ const url = labUrl('#probe');
   const away = await R('var e=scr.querySelector(".gdshowme"),r=e&&e.getBoundingClientRect(),s=scr.getBoundingClientRect();[ui.view,e&&e.dataset.ref,!!r&&r.top>=s.top-2&&r.top<s.bottom,G.ga.on,!!ph.querySelector(".ga-showback")]');
   await tap('.ga-showback'); await until('!G.ga.on', 8000); await W(700); const home = [await R('ui.view'), await kqTop(), await R('G.on')];
   ok('[ladder] the card\'s quiz: hint 1 names the story\'s part that holds Manuel I (“Two hundred and fifty years by the river”), Show me opens it ringed with the game still paused, Back to the game returns to the card where it was',
-    kh[0] === 'Have a look at “Two hundred and fifty years by the river”: the answer is hiding there.' && kh[1] === 'r:r2' && away[0] === 'story' && away[1] === 'r:r2' && away[2] && away[3] && away[4] && home[0] === 'card' && Math.abs(home[1] - kTop) < 3 && !home[2], { kh, away, home, kTop });
+    kh[0] === 'Have a look at “Two hundred and fifty years by the river”: the answer is hiding there.' && kh[1] === 'r:r2' && away[0] === 'story' && away[1] === 'r:r2' && away[2] && away[3] && away[4] && home[0] === 'main' && Math.abs(home[1] - kTop) < 3 && !home[2], { kh, away, home, kTop });
   // Guess the year's band, and hint 2 on the card's quiz (José I fades)
   await guessTo(); await typeQ('When did the king move the court?'); await until('G.ga.step===1||G.ga.step===2', 4000); const gs1 = await R('[G.ga.step,G.answer]');
   if (gs1[0] === 1) { await typeQ('When did the court move to the river?'); await until('G.ga.step===2', 4000); }

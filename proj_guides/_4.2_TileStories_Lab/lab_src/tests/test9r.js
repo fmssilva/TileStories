@@ -25,7 +25,7 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   if (process.env.MUTATE) { await R('ED_PLAN["7.5"][0].parts=ED_PLAN["7.5"][0].parts.filter(function(x){return x.fo!=="s7cam"});ED_PATHS=null;ED_PLACED=null'); console.log('MUTATION: Ask about the view left out of its new place'); }
-  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="card";ui.stop="closed";renderPhone(false)');
+  await R('LAB.rowDemo=false;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;ui.view="main";ui.stop="closed";renderPhone(false)');
   const guide = (level, op) => R(`ui.tab="guide";ui.level=${level};ui.op=${JSON.stringify(op || {})};renderEditor()`);
 
   // ---------- 1. the six sections, their names, the moved foldouts' parents ----------
