@@ -19,62 +19,50 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P4.0 (the effects foundation), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P4.1 (W's world on the foundation), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**The scope bar (P3.5b) is closed and the Lab is published as v21** (call 48). P4.0 opens P4. It lays one foundation under every effect before W's world and App screens are ported (P4). Model: call 18 and `_4.2_TileStories_Lab/research/EFFECTS_ORGANISATION.md` §1, §5, §7, §8.
+**P4.0 (commit 7b730f6) laid the effects foundation:**
+- every effect is a named look (`core/effects.js`) with Calm, Reduced, a still and a cost;
+- one resolver, `effectResolve`, and one visitor gate;
+- W's region, point, On tap and Wall Life styles came in as looks (`D.effects.looks`), with the wall's uses in `D.wall.onWall`;
+- the Library's 5.2 › Looks by kind.
 
-**The developer's direction (call 48 d):** the Lab is a prototype. It settles design and structure quickly so Unity can be built from it. Keep this round lean: build the shapes and move what exists onto them; no polish beyond what the acceptance asks.
+P4.1 brings W's world onto the phone and draws it through those looks. The developer chose this order (call 51).
 
-**What P4.0 builds:**
-1. **The five layers, one resolver:**
-   - **Look** (`EffectDefinition`): a named look of one effect kind, with:
-     - declared knobs;
-     - a Calm form, a Reduced form and a still;
-     - a cost class;
-     - a default cue.
-   - **Media here** (`EffectUse`): stores only the pick, an intensity (Soft / Normal / Strong; on the wall only, §8.4), a placement and a cue. Another look is a new named look, never per-value overrides.
-   - **Cue** (`EffectCue`): one list (wall found, in view, focus, tap, card open, tour step, guide line, time and date, Button §8.2).
-   - **App policy:** one showcase at a time, at most 3 loops in view, a wall budget.
-   - **The visitor gate:** Reduce Motion, Calm, the look and the audience can only pick a quieter variant. The Lab's Reduce Motion gates (count them in STEP 1) become this one gate.
-   - One resolver, `effectResolve(use, ctx)`, is the only place a played effect's values come from.
-2. **What exists today moves onto it, as data:**
-   - the card's effects and motions (`card/effects.js`, `card/motion.js`, `D.blocks.effects`);
-   - the markers' effects (`world/markers.js`).
-   - W's region, point, On tap and Wall Life styles come in as look definitions, read from the frozen W (`proj_guides/_4.1.2_Prototype/lab_src`). Their drawing on the wall comes in P4.
-   - What the phone shows must not change: captures before and after, pixel-equal or named.
-3. **The Library tab's look half** (the seventh tab, `EDITOR_INDEX.md`): the looks by kind, each with "Used by N" and a link to each use. Editing a look applies it everywhere, with Undo.
-4. **Build checks:**
-   - every look declares Calm, Reduced and a still;
-   - every look declares a cost class;
-   - a wall over its budget fails the build.
+**The developer's direction (call 48 d):** the Lab is a prototype. It settles design and structure quickly so Unity can be built from it. Keep the round lean: port, place on the shared parts, check, move on.
+
+**What P4.1 ports from the frozen W** (`proj_guides/_4.1.2_Prototype/lab_src/js`; read it, never edit it):
+1. **The wall and its geometry:** `04_geometry.js`, `06_render_wall.js`, the camera's pose and the wall picture as the non-AR background (EFFECTS §2: background + pose).
+2. **Markers and regions:** `05_render_regions.js`, `33_markers.js`. The point, region, line and whole-wall shapes, drawn with P4.0's looks through `effectResolve`, never with W's own values.
+3. **Wall Life:** `08_wall_life.js` and its loop (`09_handles_loop.js`), playing the wall's uses (`D.wall.onWall`) under the policy (one showcase, at most 3 loops in view) and the gate.
+4. **On tap:** `30_tap.js`, the marker's quick buttons. Story opens the card (the card that exists).
+5. **Input:** the parts of `10_input.js` the wall needs (tap, drag, pinch on the wall).
+6. **The Editor rows** for these, placed on their index nodes (`EDITOR_INDEX.md`: Global Scene 2.x for marker looks, Places 3.x for the wall, its zones, its POIs and On the wall, App 1.3 for On tap). Use the home's kit only (`editor/kit.js`), with the scope bar's declarations where a field varies by option.
+7. **W's regress checks for these parts,** ported into the Node runner (`run_tests.js`).
+
+The home already has `world/wall.js`, `world/markers.js`, `world/camera-ask.js` and `world/guide-button.js` (B's). Merge W's world into them at their lowest owner. Never keep two versions; never a shim or an alias. Where B and W differ, W's design wins (the merge plan §1), unless B's has a feature W lacks: then both stay, as an Editor option.
 
 **Ride-alongs (small, decided):**
-- **Call 49 a:** the Editor's PROPOSED tag becomes one letter, "P", with the same tooltip.
-  - When a row is tight, P is what hides. Never hide the real controls, the ▶ or "varies".
-  - "varies" then fits on App › 1.2 Roundness and Glass, so those rows no longer need the dot. Keep the dot only where even that does not fit, and name those rows.
-- **Call 49 b, Show less:**
-  - It is its own control at the end of the bubble's last line.
-  - Its tap area is its own and never covers the tip's words (`design_review/scope_bar_12.html` shows today's overlap).
-  - Its text is smaller and quieter, never under 4.5:1.
-  - **The Editor option, "Show less look":** a checkbox "☐ Fewer tips" (the default), a small outlined button, or today's link. Each has its ▶.
-  - **A second option:** "On help the visitor asked for", default Off. Off means a pulled tip (How does this work?) shows no Show less.
-  - The phone's words for the checkbox go in Languages & Terms, in EN and PT.
-- **Call 48 b:** the Portuguese tour word "palácio" moves its span to steps 6-7, where it is said twice for both audiences. No text changes. test9q and test9qs then go green.
+- **Wall Life's knob labels** in Library › 5.2 show code names (`count`, `speed_cm_s`, `every_min_s`, `every_max_s`). Give every knob a word label ("How many", "Speed (cm/s)", "Every, from (s)", "Every, to (s)") at its declaration. Do the same for any other knob found showing a code name.
+- **Three hit-area audits** check the old Show less: test9se, test9sc, test11t (P4.0's D1). Update them to judge the words by their own text, as test11v does (call 51 b).
+- **Fewer tips:** a tick opens the Tips levels, as built (call 51 a). Nothing to change; keep it tested.
+
+**The model:**
+- in `_4.2_Lab_Merge_Plan.md` §3, the P4 row;
+- §5, calls 18, 19 and 48-51 (50 is "P4.0 done");
+- `research/EFFECTS_ORGANISATION.md` §2, §7 and §8.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.3.20 (the Library tab, the glossary: Look, Media here, Cue).
-- **STEP 1's plan** covers:
-  - where each effect lives today (file, data, which gate);
-  - the data shapes, with their Unity names;
-  - what moves where;
-  - the Library tab's rows;
-  - the ride-alongs.
+- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.4.0.
+- **STEP 1's plan:**
+  - a table of W's parts above: W file, home file, what merges with B's, its index node, its Unity name;
+  - what stays for P4.2 (the App screens: Start, Onboarding, Main AR's chrome, Explore, Settings and You, Coming soon, the album).
 
 **Setup:**
-- `python build.py` must show every check at 0: the theme ratchet, `js syntax` and the Unity lint.
+- `python build.py` must show every check at 0: the theme ratchet, `js syntax`, the Unity lint, the effects check and the structure counts.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p40\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p41\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
@@ -88,56 +76,63 @@ REQUIRED READING:
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `core/`, `editor/kit.js`, `card/effects.js`, `world/markers.js`.
-- **Budget:** one round. If it runs low, stop at a green point and write `p40\HANDOFF.md`.
+- **Shared ground:** `world/`, `core/effects.js`, `editor/kit.js`, the router.
+- **Budget:** one long round. If it runs low, stop at a green point and write `p41\HANDOFF.md` with what is ported and what is left.
 
-SUBAGENTS: read-only only (Sonnet), e.g. to inventory W's styles.
+SUBAGENTS: read-only only (Sonnet), e.g. to inventory W's parts and its regress checks.
 
 WHAT (acceptance):
-1. **The resolver:** every played card effect, card motion and marker effect gets its values from `effectResolve`. A structure check counts the reads outside it at 0.
-2. **One visitor gate:** the old Reduce Motion gates are gone (a check), and the gate can only lower.
-3. **The looks:** W's styles are in as looks. Every look declares Calm, Reduced, a still and a cost class; the build fails without them.
-4. **The Library tab:** the looks by kind with "Used by N". An edit applies everywhere, with one Undo step.
-5. **The phone is unchanged** in the four looks, light and dark: captures before and after.
-6. **The ride-alongs are done:** P, Show less, and the PT word span.
-7. **Docs:**
-   - EDITOR_INDEX v2.4.0, with its top note;
+1. **The phone, on the wall:**
+   - the Ribeira wall shows W's markers and regions in their looks;
+   - Wall Life plays its uses;
+   - a marker's tap opens On tap, and its Story opens the card;
+   - all four looks, light and dark, plus Reduced and Calm (the gate lowers).
+2. **No values outside the resolver:** the structure counts stay at 0 with the new code.
+3. **The Editor:**
+   - every ported row is on its index node, with its ▶;
+   - no code name shows as a label;
+   - the self-test reaches the new rows.
+4. **W's regress checks** for these parts pass in the home.
+5. **The ride-alongs are done.**
+6. **Docs:**
+   - EDITOR_INDEX v2.5.0, with its top note;
    - PROTOTYPE_STRUCTURE;
    - README (the tests);
-   - the merge plan's "P4.0 done" under a new item;
+   - the merge plan's "P4.1 done";
    - the tracker.
 
-LOOK (the Editor on its dark skin, the phone in Premium and Playful, light and dark; mosaics in the scratch folder):
-- the Library tab;
-- App › 1.2 Roundness and Glass, with "varies" and P;
-- the "Tap here." tip with each Show less look, plus a long tip;
-- one card effect and one marker effect, before and after.
+LOOK (the phone in Premium and Playful, light and dark; the Editor on its dark skin; mosaics in the scratch folder):
+- the wall with its markers and regions, next to W's own capture of the same wall;
+- Wall Life playing (3 frames);
+- On tap open;
+- the Editor's new rows;
+- Library 5.2 with the word labels.
 
 TESTS. Feature tier (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **One new test file:**
-  - [resolve] a use's values come from the look plus intensity, and the gate only lowers;
-  - [library] an edit of a look reaches every use, in one Undo step;
-  - [build] a look without Calm fails;
-  - [less] the checkbox is at the end of the last line, its tap area never covers the words' middle, by a real tap on each;
-  - [p] P hides first on a tight row.
-- **Rerun alone:** test9q, test9qs, test9f, test9se, test9sc, test11u, test10z, test8j.
+- **One new test file for the world:**
+  - [draw] every marker and region drawn through its look;
+  - [life] the uses play under the policy and the gate lowers them;
+  - [tap] a real tap opens On tap, and Story opens the card;
+  - [labels] no knob shows a code name.
+- **Plus W's ported regress checks.**
+- **Rerun alone:** test9se, test9sc, test11t, test11v, test10z, test8j.
 - **The self-tests:** every tab, bad=0.
 - **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
 
 OUT OF SCOPE:
-- Drawing W's wall, its regions, Wall Life and On tap on the phone (P4).
-- The media records (P5.3).
-- Wall Kits.
+- The App screens (P4.2).
+- Media components and the Media Library (P5, P5.3).
+- The runtime director's showcase arbitration beyond the policy's counts.
 - Unity.
 
 Stop when:
-- items 1-7 are done;
+- items 1-6 are done, or a HANDOFF names what is left;
 - the new checks and their mutations pass;
 - the reruns are green, or explained;
 - the self-tests are bad=0.
 
 Final report:
-- STEP 1's plan (short), with the Unity names;
+- STEP 1's table (short);
 - the files changed;
 - the captures' paths;
 - the test counts, and the files you expect FULL to turn red;
