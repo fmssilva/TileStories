@@ -146,7 +146,7 @@ const fs = require('fs'), path = require('path');
   const tx = await R('JSON.stringify(' + JSON.stringify(REFS) + '.map(function(r){var x=ed.querySelector(\'#txrows [data-loc="\'+r+\'|en|fun"]\');return r+":"+(x?(x.classList.contains("miss")?"miss":"filled"):"none")}))').then(JSON.parse);
   ok('[list] the Texts check (8.3, Empty) lists each, its Fun row\'s EN box marked', tx.every(x => /:miss$/.test(x)), tx.filter(x => !/:miss$/.test(x)));
   await bar(p, 'audience', 'fun');
-  const warn = await R(`(function(){var out={},pick=function(k,sel){var x=ed.querySelector(sel),kw=x&&x.closest(".kwords"),r=x&&(x.closest(".row")||x.closest("td")),w=r&&r.querySelector(".rwarn");out[k]=x?(kw&&kw.hasAttribute("data-kwempty")&&!!w?"warn":"no warn"):"no box"};
+  const warn = await R(`(function(){var out={},pick=function(k,sel){var x=ed.querySelector(sel),kw=x&&x.closest(".kwords"),r=x&&(x.closest(".row")||x.closest("tr")),w=r&&r.querySelector(".rwarn");out[k]=x?(kw&&kw.hasAttribute("data-kwempty")&&!!w?"warn":"no warn"):"no box"};
     LAB.ownAll=true;ui.level=9;ui.op={};ui.tab="places";ui.sel.page="header";ui.sel.gstep="g7";renderEditor();pick("hero:title",'[data-path="D.poi.hero.title.en"]');pick("gmore:g7",'[data-gmore="g7|en"]');pick("gask:0",'[data-gask="0|en"]');
 
     ui.sel.gstep="g6";renderEditor();pick("gafter:g6",'[data-gafter="g6|en"]');

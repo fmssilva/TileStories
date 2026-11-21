@@ -1,7 +1,23 @@
-# The TileStories Editor index (version 2.3.19, "varies" on every row that varies, 2026-11-21)
+# The TileStories Editor index (version 2.3.20, "varies" never makes a row taller, 2026-11-21)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.3.20** (2026-11-21) records round P3.5b8b (call 47 b, c), with no row moved, removed or added:
+- **"varies" never makes a row taller:** a row is as tall with the mark as without it, on every tab, and covers neither the label's
+  words, its chips, its ▶ nor the control (`editor/kit.js` kVariesPlace, after each draw and when a foldout opens). The mark sits:
+  - **after the label's words** when the label column has room for it (Accent, The pace);
+  - else **at the edge**: in the free space before the control, its right edge 4 px before it, on the label's line (7.3 › At most a
+    tour: its words, the ▶ and the mark are wider than the column);
+  - else **a dot** in the help colour, centred in the space before the control, its tooltip the same (App › 1.2 › Depth and motion ›
+    Roundness and Glass: their words, PROPOSED and the ▶ fill the column).
+- **A word in a table:** its marks ("varies", then the ⚠) sit after the row's name in the label cell, on its line, never above the box
+  (7.4 › The quiz promise's Says); in a numbered table (a "#" cell), at the start of the box's cell, on the box's first line. The ⚠ of
+  an empty word in a table added a line too, and moved with it.
+- **The ratio's ⚠ shows once**, in its empty cell; a row of several fields takes no row-level ⚠.
+- Unity: DrawEditorRow measures the label's words (`EditorStyles.label.CalcSize`) against the label rect
+  (`EditorGUIUtility.labelWidth`) and picks the same spot: after the words, else right-aligned in the label rect's free end, else the
+  dot; a table's word: the mark in the name column's rect.
 
 **Version 2.3.19** (2026-11-21) records round P3.5b8 (call 46 c), with no row moved, removed or added:
 - **"varies" on every declared row** whose field holds different values across the options it varies by (`editor/kit.js`: `row()`

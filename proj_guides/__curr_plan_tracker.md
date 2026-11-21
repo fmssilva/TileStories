@@ -1,53 +1,44 @@
-# Plan tracker: Lab round P3.5b8 ("varies" on every Editor row whose declared field differs across its cells)
+# Plan tracker: Lab round P3.5b8b ("varies" never makes an Editor row taller, call 47)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P3.5b8" (call 46 c, d). HEAD c373670. No git writes.
-Scratch: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b8\`.
-Ports: 8642 (pid 15400) is NOT mine: leave it. My HEAD copy (git archive c373670, `p35b8/head/`, built there, mascot models copied) on
-8644, **pid 14588 (mine)**: stop it at the end.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P3.5b8b". HEAD ddb9e99. No git writes.
+Scratch: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b8b\`.
+Ports: 8642 (pid 15400) and 8643 (pid 18872, FULL's worktree, `wt_full_`) are NOT mine: leave them. My HEAD copy (git archive
+ddb9e99, `p35b8b/head/`, its page the tree's build at ddb9e99, mascot models copied) on 8644, **pid 2900 (mine)**: stop it at the end.
 
 ## STEP 1 (plan) -- done
-- The rule in one place (editor/kit.js): `row()` adds `rowVaries(ctrl, mark)` after the passed mark and before the ⚠: the row's word
-  boxes (`data-kwvaries`, every box of the row) else its control's path (`ROW_PATH`, the ⚠'s); none when the mark passed is a
-  `kVaries` (data-varies). `kVariesCells(p)` the cells when they differ (empty counts as "empty"); `kVaries(paths, ctrl)` the mark,
-  its tooltip "Varies by <dims>:" + a line per cell, the value in the control's words (`kVariesName`: the segment's / select's label).
-- Words (kWords): `kWordVariesCells(w, l)`: the Audience cells of the bar's language only (Language never marks a word); a row's box
-  marks the row beside its label; a table cell's box (o.cell) draws the mark in the cell before the box, like its ⚠.
-- Hand-passed: the ratio's table (6 paths, kept); Places › 3.1 › Theme's rows (`D.wall.theme.*`, a module's own segment, no path);
-  the pace's hand-passed mark goes.
-- Marks audit (one per meaning): "varies" `.rvaries` (the cells differ; help colour, outlined; it was `.sct`, the scope slot's chip);
-  ⚠ `.rwarn` (the bar's cell is empty); lookMark (`.sct` where it saves / `.sct.own` + ↺: a look's token over Premium, App › 1.2's
-  free colours only, a theme table, never a declared field: both stay, never on one row); `.sct.own` "Overridden · Reset" (a wall's
-  pick over the app's, D23: in the control). Not row marks: tag chips, "Not on …", the AI draft.
-- Rows seen (audit.js at level 9, HEAD defaults): App 8 rows vary (Accent, Roundness, Glass, 5 components' options), Guide 3 (At most a
-  tour, the pace, the ratio), 1 word (a 7.4 tip's Says, in a table cell); every other tab 0. The only row of several declared fields:
-  The ratio. Suggested questions (several word boxes in one row) is the one row of several words.
-- Cost: no memo needed (a declared row's cells are 4-6); measured per tab, with and without (rowVaries stubbed), within 10 % (or 2 ms).
+- Measured at HEAD (probe.js, level 9, every tab): App 8 marked rows, Roundness and Glass grow 24 -> 31 px (their PROPOSED chip
+  wraps); Guide: 7.3 At most a tour 24 -> 37.4 px (the mark wraps by 0.3 px), the quiz promise's Says cell 69.2 -> 87.6 px (the mark
+  floats above the box, +18.4); the cell's ⚠ alone also adds a line (+15 px). Rows below move by up to 31.9 px.
+- Free space before the control (marks hidden): Accent 92, Glass 38.5, Roundness 8.1 (only the gap), At most a tour 51.6; the mark
+  is 37.9 px. So Glass and Roundness have no room for the word anywhere on their line.
+- The CSS way: **one placement pass, the mark out of the label's flow while measured** (`kVariesPlace`, editor/kit.js): after every
+  Editor draw (shell.js renderEditor, after its listeners: the ▶ is demo.js's) and on a foldout's opening, each label mark is taken
+  out of flow (absolute, its static position), the label's lines read once, and it is put in the first spot that adds no line and
+  covers nothing:
+  1. **after the label** (in flow, as today) when the label's line has room for it (predicted width <= the label's room);
+  2. **at the edge**: absolute, its right edge 4 px before the control (over the gap), centred on the label's line, when 3 px clear
+     of the words, chips and the ▶;
+  3. **a dot**: the same mark as a 6 px outlined ring centred in the free space (the gap at least), its tooltip unchanged.
+  Unity: CalcSize of the label's words + labelWidth decide the same three spots in DrawEditorRow (no pass).
+- A word in a table: its marks ("varies", then the ⚠) sit after the row's name in the label cell (Says), on its line (the cell never
+  wraps), `kWordMarks(box)`: named tables (texts.js txPanel, lenses.js, the jokes in guidance/editor.js); a numbered table (a 22 px
+  "#" cell: guidance Says variants, autotour intro lines, tour-end questions) keeps kWords' o.cell, its marks now at the start of the
+  box's cell on the box's first line (.kwcell, flex) instead of floated above it. The cell's ⚠ alone added 15 px at HEAD: fixed too.
+- The ratio: `rowWarn` gives no row-level ⚠ to a control of several declared fields (each cell draws its own; kCtrlHasOtherPath).
 
 ## Steps
-- [x] 1 HEAD copy on 8644 (pid 14588), built; audit before (audit_before.json, draw times before).
-- [x] 2 kit.js (row, rowVaries, kVariesCells, kVariesName, kVaries, kWordVariesCells, kWordsVariesOf, kWords), kit.css (.rvaries),
-      guidance/editor.js (the pace's hand-passed mark gone), app-tab.js (3.1 Theme passes its own). build 0.
-- [x] 3 Look: captures before (8644) / after (8642): App 1.2, a 7.4 tip's word, 7.3 At most a tour, 7.4 Talkativeness, a row with all
-      cells the same; the phone 0 px. Mosaics.
-- [x] 4 Tests: test11u (new): [varies] design, word, At most a tour; [cost]; MUTATE (always shown; Language counted).
-- [x] 5 Reruns alone: test11t, test11n (the ⚠ on rows), test9i (data-varies), test11q (the word's ⚠), test11o (the accent's ⚠),
-      test10k / test10x (lookMark, Overridden); self-tests of every tab (bad=0). HEAD on 8644 for any red.
-- [x] 6 Docs: EDITOR_INDEX v2.3.19, PROTOTYPE_STRUCTURE, README, merge plan "P3.5b8 done", tracker (STATE_MAP names no marks:
-      unchanged); 8644 (pid 14588, mine) stopped, 8642 (pid 15400) left running; report.
-
-## Results so far
-- Look: `p35b8/shots/` (before_* on 8644, after_* on 8642; cap.js, mosaic.py): mosaic_app_knobs, mosaic_app_chip, mosaic_app_chip_same
-  (all cells Tint: no mark), mosaic_tip_expert / _fun (7.4 The quiz promise's Says), mosaic_at_most_tour, mosaic_talk,
-  mosaic_topband_same (no mark); every tooltip in shots/after_tips.txt. The phone: 0 px (Premium · Light, Playful · Dark) against HEAD.
-- Draw (level 9, ms, audit/cost.js): before (HEAD) app 10-17, global 1, places 173-272, card 888-1345, library 90-94, exp 0, guide 340,
-  words 38-40; after app 10.5, global 0.7, places 207, card 1157 (917 in another run), library 97, exp 0.5, guide 352, words 41; the
-  mark's own time inside: 0.48 / 0 / 0.76 / 2.26 / 0.3 / 0 / 1.38 / 0 ms.
-- test11u: 13 PASS 0 FAIL (47 s); MUTATE: 5 FAILED (the four [varies] "no mark" / "clears" checks and the EN/PT word), as planned.
-- Expected red at FULL: test9p.js:205 (reads "At most a tour" as the label's whole textContent; now "At most a tour varies":
-  the fix is l.firstChild.textContent). Audit by a Sonnet subagent, checked on disk.
-- The first reruns showed the mark's leading space ending the label's first text node ("Text "): test11q [box] x2 and test9i [pace]
-  red; the space removed (the CSS margin spaces it), rebuilt, and on the new build (reruns2.txt): test11u 13/0, MUTATE 5 FAILED,
-  test11q ALL PASS, test9i ALL PASS (153 s), test11n 32/0, test11o 17/0, test11r 29/0. Before it: test11t 45/0 (402 s); test10k 1 red
-  ([onoff] Lenses) and test10x 1 red ([once] 3.3.1 tags:place), the same FAIL lines on HEAD c373670 (8644: h_test10k / h_test10x.txt).
-- Self-tests (each tab, reruns.txt): app,global,places,library,exp bad=0; guide bad=0; words bad=0; card bad=0.
-- Round closed.
+- [x] 1 HEAD copy on 8644 (pid 2900); probe before (probe_head.json).
+- [x] 2 kit.js (kVariesPlace, kVariesSpot, kLabelRects, rowWarn + kCtrlHasOtherPath, kWords' cell marks, kWordMarks), kit.css,
+      shell.js (the call), texts.js (txInputs named), lenses.js, guidance/editor.js (jokes). build 0/0/0/0.
+- [x] 3 Look: captures before (8644) / before_off / after (8642), mosaics/ (6). Offsets of the rows below: App +7 (under Roundness),
+      +14 (under Glass) -> 0; Guide +13.5 (under At most a tour), +31.9 (under Says) -> 0; every tab's rows: after with marks = HEAD
+      without, max 0.0 px.
+- [x] 3b A numbered word table (guidance Says variants): its row took a second ⚠ from the box's data-kwempty: a cell-mode box
+      carries none (call 47 c, the ratio's rule). Rows 69.2 px with marks (HEAD 87.6).
+- [x] 4 test11u: [height] x3, [warn], [cost] with the pass: 17 PASS. MUTATE=height: [height] 2 red; MUTATE=warn: [warn] red;
+      MUTATE=1: 8 red ([varies] 5, [height] 2, [warn] 1). test11u's markOf and test11r's pick read the tr. [warn]'s set-up writes the
+      empty cell (an emptied number field writes nothing: shell.js numChange; open).
+- [x] 5 Reruns alone: test11q 23 PASS, 11r 29, 9p 62, 9i 34 green; 11n 30/31 (its [warn] timing 1.127) then green alone 31/31
+      (0.938). Self-tests: app ok=64 behaviour=132 bad=0; guide ok=97 behaviour=1278 bad=0.
+- [x] 6 Docs: EDITOR_INDEX v2.3.20, PROTOTYPE_STRUCTURE (kit.js line), README (test11u), merge plan "P3.5b8b done", this tracker.
+- [x] 7 Stopped 8644 (pid 2900, mine); 8642 and 8643 untouched.

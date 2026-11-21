@@ -17,13 +17,14 @@ function ownerPath(o){if(guideOwns(o))return guidePath(o);var p=o.split(":");if(
   if(p[0]==="bd")return["s3","s3b","bs:"+secOfKind(p[1]),o];if(o==="g:10s"||o==="g:10f")return["g:10",o];if(p[0]==="g")return[o];var c=o.match(/^s(\d)/);return c?["s"+c[1],o]:[o]}
 function hasDemo(o){var p=o.split(":");if(p[0]==="el")return(FIELDS[p[1]]||[]).length>0;return p[0]==="bd"||p[0]==="pt"}
 function langHead(){return D.wall.langs.list.map(function(l){return'<th>'+l.code.toUpperCase()+'</th>'}).join("")}
-/* a word of the table D.words.tx: one table cell, its box in the scope bar's language (kWords; its listener below writes that language) */
-function txInputs(k){var v=D.words.tx[k],long=langCodes().some(function(l){return String(wordFor(v,l)).length>34});
-  return'<td>'+kWords(v,function(l){return'data-tx="'+k+'|'+l+'" aria-label="'+esc((TXP[k]||k)+" ("+langNameEn(l)+")")+'"'},{rows:long?2:0,cell:true})+'</td>'}
+/* a word of the table D.words.tx: one table cell, its box in the scope bar's language (kWords; its listener below writes that language);
+   named: the table's row has a label cell, which shows the box's marks (kWordMarks), else (a numbered list) the cell does */
+function txInputs(k,named){var v=D.words.tx[k],long=langCodes().some(function(l){return String(wordFor(v,l)).length>34});
+  return'<td>'+kWords(v,function(l){return'data-tx="'+k+'|'+l+'" aria-label="'+esc((TXP[k]||k)+" ("+langNameEn(l)+")")+'"'},{rows:long?2:0,cell:!named})+'</td>'}
 /* Aa: the component's words, one row per word it shows, named by what it is on the phone; the (?) says where it shows (only: some of
    them, the ones a part does not draw itself: a guidance item's other words, round 14) */
 function txPanel(o,only){var ks=only||TXO[o]||[];return pipe("txPanel.html",'<div class="ownpanel"><table class="tbl txt"><thead><tr><th style="width:30%">On the phone</th>'+kWordsHead()+'<th style="width:22px"></th></tr></thead><tbody>'+ks.map(function(k){
-  return '<tr><td>'+(TXNEW[k]?badge("new","NEW")+' ':'')+esc(TXP[k]||"Its words")+(TXF[k]?'<span class="fate">'+esc(TXF[k])+'</span>':'')+'</td>'+txInputs(k)+'<td>'+help(TXW[k])+'</td></tr>'}).join("")+'</tbody></table></div>')}
+  var box=txInputs(k,true);return '<tr><td>'+(TXNEW[k]?badge("new","NEW")+' ':'')+esc(TXP[k]||"Its words")+(TXF[k]?'<span class="fate">'+esc(TXF[k])+'</span>':'')+kWordMarks(box)+'</td>'+box+'<td>'+help(TXW[k])+'</td></tr>'}).join("")+'</tbody></table></div>')}
 function dmPanel(o){var p=o.split(":");
   if(p[0]==="el")return '<div class="ownpanel"><div class="sub2">Demo content</div>'+fieldsFor(p[1],LAB.demoC[p[1]]||{},"demo:"+p[1])+row("Reset",'<button class="ubtn sm" type="button" data-demoreset="'+p[1]+'">Back to the framework\'s demo</button>',"Demo content shows in the Editor\'s previews and on the demo card, never in the app. A marker\'s own content always wins.")+'</div>';
   if(p[0]==="bd"){var b=LAB.demoCard.filter(function(x){return x.kind===p[1]})[0];return '<div class="ownpanel">'+

@@ -796,8 +796,15 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     quiz promise's Says, the same for Expert and Fun and differing only between EN and PT, is marked on neither language; its Fun line
     typed differently (real keys, the bar on Fun) marks it on Expert too, the tooltip naming both audiences' words; 7.3 › At most a tour
     with every visit length 3 has no mark, → on Quick (a real key) marks it, ← back clears it; The pace marks itself from its path, The
-    ratio passes its 6 paths (one mark each); [cost] on every tab (level 9) the mark's own time inside the draw is at most 10 % of it
-    (or 2 ms), each tab's draw printed. `MUTATE=1` (the mark ignoring the cells; a word counting its languages) turns [varies] red.
+    ratio passes its 6 paths (one mark each); merge P3.5b8b, the mark never makes a row taller (call 47; `editor/kit.js` kVariesPlace,
+    kWordMarks, rowWarn): [height] after a real key marks 7.3 › At most a tour on Quick, on every tab at level 9 every row and table row
+    that shows the mark is as tall as with every mark hidden and no row moves; no mark covers its label's words or chips, its ▶ or the
+    control; Accent's mark sits after its words, At most a tour's at the edge before its slider, Roundness's is a dot; the quiz promise's
+    Says has its mark in the row's label cell, on the line of "Says", the box's top unchanged; [warn] the ratio's App · At the start
+    emptied on the bar's options gives the ratio's row one ⚠, the cell's; [cost] on every tab (level 9) the mark's own time inside the draw is
+    at most 10 % of it (or 2 ms) and its placing pass at most 10 % (or 5 ms), each tab's draw printed. `MUTATE=1` (the mark ignoring the
+    cells and a word counting its languages; no placing pass; the row-level ⚠ from a table's first path; or one of them,
+    `MUTATE=varies|height|warn`) turns [varies], [height] and [warn] red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

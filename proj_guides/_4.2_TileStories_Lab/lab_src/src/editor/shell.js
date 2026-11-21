@@ -9,7 +9,8 @@ function renderEditor(){if(noDraw)return;emitLatestFirst("renderEditor.before");
   ed.innerHTML=edDraw(ui.tab);
   /* the foldouts this draw opens fire their own toggle event later (after the rest of the task, the phone's draw too): each is marked, so
      it is always quiet (edQuiet), however long the task ran */
-  lastRender=performance.now();ed.querySelectorAll("details[open]").forEach(function(d){d._rt=1});emit("renderEditor.after")}
+  lastRender=performance.now();ed.querySelectorAll("details[open]").forEach(function(d){d._rt=1});emit("renderEditor.after");
+  kVariesPlace(ed)}   /* "varies" placed last, once the listeners drew what the labels hold (the ▶: editor/kit.js) */
 /* a toggle that is the draw's own (a foldout drawn open), not the developer's */
 function edQuiet(d){return!!d._rt||performance.now()-lastRender<150}
 function renderAll(keep){if(noDraw)return;renderEditor();renderPhone(keep)}

@@ -117,11 +117,15 @@ function pslider(path,min,max,step){return slider("@"+path,min,max,step,pvBar(pa
    options is empty; no button, its tooltip names the options and what the phone shows (a design cell the style's own value, a word or
    a picture nothing: scopeEmptyTip). The bar's "⚠ n empty" lists them all.
    Only a row whose control is on a declared path is checked (scopeDims is memoised), so the tab's draw stays within its budget.
+   A control of several declared fields (a table: Guide › 7.4 › Talkativeness › The ratio) draws each empty cell's own ⚠ in its cell,
+   so its row takes none (call 47 c: one ⚠ per empty cell, never again beside the row's name).
    Unity: a warning icon (EditorGUIUtility.IconContent "console.warnicon.sml") beside the label, its tooltip the options ---------- */
-var ROW_PATH=/data-(?:set|sel|num)="@(D\.[^"]+)"|data-path="(D\.[^"]+)"/;
+var ROW_PATH=/data-(?:set|sel|num)="@(D\.[^"]+)"|data-path="(D\.[^"]+)"/,ROW_PATHS=new RegExp(ROW_PATH.source,"g");
 function rowWarn(ctrl){if(typeof ctrl!=="string")return "";var w=KW_EMPTY.exec(ctrl);if(w)return kWordsWarnOf(w[1]);var m=ROW_PATH.exec(ctrl);if(!m)return "";var p=m[1]||m[2];
-  if(!scopeDims(p)||scopeTable(p)===undefined)return "";var at=scopeBarAt();if(scopeCell(p,at)!=="")return "";
+  if(!scopeDims(p)||scopeTable(p)===undefined)return "";var at=scopeBarAt();if(scopeCell(p,at)!==""||kCtrlHasOtherPath(ctrl,p))return "";
   return ' <span class="rwarn" data-warn="'+esc(p)+'" title="'+esc(scopeEmptyTip(p,at))+'">&#9888;</span>'}
+// The control holds a field other than p (a table of several fields); asked only for a row whose first field's cell is empty
+function kCtrlHasOtherPath(ctrl,p){var m;ROW_PATHS.lastIndex=0;while((m=ROW_PATHS.exec(ctrl)))if((m[1]||m[2])!==p)return true;return false}
 /* ---------- "varies" (merge P3.5b8, call 46 c): a passive mark after a declared row's label when its field holds different values
    across the options it varies by (an empty cell counts as a value: "empty"), whatever the bar's options are; its tooltip lists each
    cell, the options by name (scopeOptsName) and the value in the control's own words (a segment's or a select's label), or "empty".
@@ -156,6 +160,46 @@ var KW_VARIES=/data-kwvaries="(\d+)"/g;
 function rowVaries(ctrl,mark){if(typeof ctrl!=="string"||mark&&mark.indexOf("data-varies")>=0)return "";
   if(ctrl.indexOf("data-kwvaries")>=0){var ids=[],m;KW_VARIES.lastIndex=0;while((m=KW_VARIES.exec(ctrl)))ids.push(+m[1]);return kWordsVariesOf(ids)}
   var r=ROW_PATH.exec(ctrl);return r?kVaries(r[1]||r[2],ctrl):""}
+/* ---------- where "varies" sits (merge P3.5b8b, call 47 b): it never makes a row taller, and covers neither the label's words, its
+   chips, its ▶ nor the control. kVariesPlace(root) runs after each Editor draw (editor/shell.js renderEditor, once the draw's listeners
+   have run: the ▶ is editor/demo.js's) and when the developer opens a foldout. It takes each row's mark out of its label's flow (the
+   label then lays out exactly as without it), reads the label's lines once, and puts the mark in the first spot that fits:
+   1. "after": after the label's words, in the flow, as drawn, when the mark's line has room for it in the label column;
+   2. "edge": its right edge VARIES_EDGE px before the control (over the gap), on the label's line (centred like the ▶), at least
+      VARIES_CLEAR px clear of the words, the chips and the ▶;
+   3. "dot": the same mark drawn as a small ring (.rv--dot), centred in the free space before the control (at least the row's gap),
+      its tooltip unchanged: a label column that its words, a chip and the ▶ fill (App › 1.2 › Roundness, PROPOSED).
+   Its spot is the mark's data-at. A mark the pass cannot see (a closed foldout's row) stays in the flow until its foldout opens.
+   Unity: no pass: DrawEditorRow knows the label's words' width (EditorStyles.label.CalcSize) and the label rect
+   (EditorGUIUtility.labelWidth), and picks the same spot: after the words, else right-aligned in the label rect's free end, else the
+   dot ---------- */
+var VARIES_EDGE=4,VARIES_CLEAR=3,VARIES_DOT=6;   /* VARIES_DOT: the dot's size, kit.css .rv--dot */
+function kVariesPlace(root){var ms=root.querySelectorAll(".row > label > .rvaries");if(!ms.length)return;
+  [].forEach.call(ms,function(m){m.classList.remove("rv--edge","rv--dot");m.style.left=m.style.top="";m.removeAttribute("data-at");m.classList.add("rv--out");m.parentNode.classList.add("rvl")});
+  var spots=[].map.call(ms,kVariesSpot);   /* every read first, then every write: one layout */
+  [].forEach.call(ms,function(m,i){var s=spots[i];if(!s||s.at==="after")m.classList.remove("rv--out");if(!s)return;m.setAttribute("data-at",s.at);if(s.at==="after")return;
+    m.classList.add("rv--"+s.at);m.style.left=s.x.toFixed(1)+"px";m.style.top=s.y.toFixed(1)+"px"})}
+// The client rects of a label's words and chips, the mark (m) left out
+function kLabelRects(lb,m){var out=[],rg=document.createRange();
+  [].forEach.call(lb.childNodes,function(n){var rs;if(n===m)return;if(n.nodeType===3){if(!n.textContent.trim())return;rg.selectNodeContents(n);rs=rg.getClientRects()}else if(n.nodeType===1)rs=n.getClientRects();else return;
+    [].forEach.call(rs,function(r){if(r.width>0)out.push(r)})});return out}
+// The spot of one mark (out of the flow: its box at its static place): {at:"after"}, or {at:"edge"|"dot", x, y} in the label's px;
+// null when its row is not laid out (a closed foldout)
+function kVariesSpot(m){var lb=m.parentNode,row=lb.parentNode,ctl=lb.nextElementSibling,L=lb.getBoundingClientRect();if(!L.width||!ctl)return null;
+  var C=ctl.getBoundingClientRect(),M=m.getBoundingClientRect(),ls=getComputedStyle(lb),ml=parseFloat(getComputedStyle(m).marginLeft)||0,
+    beside=C.left>L.left&&C.top<L.bottom-1,   /* the control on the label's line (a wide row draws it under its label) */
+    room=(beside?C.left-(parseFloat(getComputedStyle(row).columnGap)||0):row.getBoundingClientRect().right)-L.left-parseFloat(ls.paddingLeft)-parseFloat(ls.paddingRight),
+    rs=kLabelRects(lb,m),end=M.left-ml;
+  rs.forEach(function(r){if(r.bottom>M.top+1&&r.top<M.bottom-1)end=Math.max(end,r.right)});   /* the mark's line: its words and chips */
+  if(!beside||end-L.left-parseFloat(ls.paddingLeft)+ml+M.width<=room-0.5)return{at:"after"};
+  var pa=getComputedStyle(lb,"::after"),cy=L.top+L.height/2;   /* the ▶: the label's ::after (editor/demo.css), centred on its height */
+  if(pa.content&&pa.content!=="none"&&pa.position==="absolute"){var pw=parseFloat(pa.width)||0,ph=parseFloat(pa.height)||0,pr=L.right-(parseFloat(pa.right)||0);
+    rs.push({left:pr-pw,right:pr,top:cy-ph/2,bottom:cy+ph/2})}
+  var band=function(y0,y1){return rs.filter(function(r){return r.bottom>y0&&r.top<y1})},x1=C.left-VARIES_EDGE,x0=x1-M.width,y0=cy-M.height/2,y1=cy+M.height/2;
+  if(x0>=L.left&&band(y0,y1).every(function(r){return r.right+VARIES_CLEAR<=x0||r.left-VARIES_CLEAR>=x1}))return{at:"edge",x:x0-L.left,y:y0-L.top};
+  var free=L.left;band(cy-1,cy+1).forEach(function(r){free=Math.max(free,r.right)});
+  return{at:"dot",x:(free+C.left)/2-VARIES_DOT/2-L.left,y:cy-VARIES_DOT/2-L.top}}
+document.addEventListener("toggle",function(e){var d=e.target;if(d.open&&d.closest&&d.closest("#ed")&&!edQuiet(d))kVariesPlace(d)},true);   /* a foldout the developer opens: its rows' marks */
 // The ⚠'s words for an empty cell, by the field's kind (core/scope.js decides what the phone shows): a design cell uses the style's own
 // value, a word or a picture shows nothing
 function scopeEmptyTip(p,at){return "Empty for "+scopeOptsName(p,at)+": "+(scopeIsDesign(p)?"uses the "+scopeOptName("style",at.style)+" style's value.":"the visitor sees nothing here. Pick a value to fill it.")}
@@ -166,12 +210,14 @@ function scopeEmptyTip(p,at){return "Empty for "+scopeOptsName(p,at)+": "+(scope
    35). Under the box, read only and muted, the same word in the other language (the fallback, or the first other language when the bar is
    on the fallback), so the author translates against it; 0 · Editor tools › "The other language under a word" (Shown, the default /
    Hidden; ui.wordOther) hides it. An empty box shows the visitor nothing (services/language.js's wordFor: no per-word fallback): the row
-   carries the passive ⚠ (row()'s rowWarn reads the box's data-kwempty; a table cell draws its own) and the bar's "⚠ n empty" counts it
-   (editor/words-tab.js's wordsEmptyAll). Cleared by emptying its text: that language only.
+   carries the passive ⚠ (row()'s rowWarn reads the box's data-kwempty; a table's label cell reads it with kWordMarks; a numbered
+   table's cell draws its own, and its box carries no data-kwempty, so a row that holds the table takes no second ⚠: call 47 c) and the
+   bar's "⚠ n empty" counts it (editor/words-tab.js's wordsEmptyAll). Cleared by emptying its text: that language only.
    w: the word ({lang: text}, a list per language for lines); attrs(lang): the module's attributes of the box in that language (its
    data-*, a placeholder, an aria-label); o: rows (a text area of so many rows; none: a one-line field), lines (a list, one item a line),
-   cell (in a table cell: the ⚠ drawn in the cell), kind ("required", the default: ⚠ when empty; "optional": an empty word is off, so ⚠
-   only while another language has it; "inherit": an empty box shows the part's own words, never ⚠), ctrl(lang) (a module's control in
+   cell (in a numbered table's cell: its marks drawn in the cell, before the box), kind ("required", the default: ⚠ when empty;
+   "optional": an empty word is off, so ⚠ only while another language has it; "inherit": an empty box shows the part's own words, never
+   ⚠), ctrl(lang) (a module's control in
    place of the text box: a select of the language's own picks) with other(lang) (that control's value in words, for the line under it).
    data-kw="<lang>" is written only here (tests/test11q [widget]); a module never draws a word per language itself.
    Unity: one TextField bound to the language's entry of the LocalizedString (the bar's language), a muted Label under it ---------- */
@@ -200,8 +246,11 @@ function kWordsWarnOf(l){return ' <span class="rwarn" data-warn="word|'+esc(l)+'
 /* a word's "varies" (merge P3.5b8, call 46 c): its Audience cells in the box's language hold different texts (an empty one counts:
    "empty"). Each language always has its own words, so Language never marks a word: only the audiences of the bar's language are
    compared. An interface word (Language only) and a word not in its cells never vary. The mark sits beside the box's label like a
-   row's (row() reads the box's data-kwvaries; a row of several boxes, one mark listing each word that varies); in a table cell, before
-   the box, like the cell's ⚠. Its tooltip: each audience and its words */
+   row's (row() reads the box's data-kwvaries; a row of several boxes, one mark listing each word that varies). In a table the marks
+   ("varies", then the ⚠) sit beside the box's label, on its line, never above the box (call 47 b): a table whose rows are named (the
+   Aa words: "Says") puts them after the name in the label cell (kWordMarks, the box drawn as a row's); a numbered table, whose "#"
+   cell has no room, at the start of the box's cell, on the box's first line (o.cell; .kwcell). Its tooltip: each audience and its
+   words */
 // The audiences' texts of a word in one language when they differ ([{audience, text}]), else null
 function kWordVariesCells(w,l){if(!w||typeof w!=="object")return null;var out=[],seen={};
   scopeOptions("audience").forEach(function(a){var k=l+"|"+a;if(!w.hasOwnProperty(k))return;var v=w[k],t=Array.isArray(v)?v.join(" · "):String(v==null?"":v).trim();out.push({audience:a,text:t});seen[t]=1});
@@ -220,7 +269,12 @@ function kWords(w,attrs,o){o=o||{};w=w||{};var l=kWordsLang(),ol=kWordsOther(l),
   var other="";if(ol&&ui.wordOther!=="hidden"){var ov=o.ctrl?(o.other?o.other(ol):""):scopeWordCell(w,kWordAt(ol)),ot=Array.isArray(ov)?ov.join(" · "):String(ov==null?"":ov).trim();
     other='<div class="kwords__other" data-kwother="'+esc(ol)+'" lang="'+esc(langLocale(ol))+'"'+(ot?' title="'+esc(ot)+'"':"")+'><span class="kwords__lang">'+esc(ol.toUpperCase())+'</span>'+
       (ot?'<span class="kwords__t">'+esc(ot)+'</span>':'<span class="kwords__t kwords__t--empty">'+esc(langNameEn(ol)+" is empty")+'</span>')+'</div>'}
-  return(o.cell&&warn?kWordsWarnOf(warn):"")+(o.cell&&vary?kWordsVariesOf([id]):"")+'<div class="kwords"'+(warn?' data-kwempty="'+esc(warn)+'"':"")+(vary&&!o.cell?' data-kwvaries="'+id+'"':"")+'>'+box+kWordsDraft(w,at,id)+other+'</div>'}
+  var kw='<div class="kwords"'+(warn&&!o.cell?' data-kwempty="'+esc(warn)+'"':"")+(vary&&!o.cell?' data-kwvaries="'+id+'"':"")+'>'+box+kWordsDraft(w,at,id)+other+'</div>',
+    marks=o.cell?(vary?kWordsVariesOf([id]):"")+(warn?kWordsWarnOf(warn):""):"";
+  return marks?'<div class="kwcell"><span class="kwcell__m">'+marks+'</span>'+kw+'</div>':kw}
+/* the marks of the word boxes in a table cell's HTML (cellHtml), for the row's label cell: its "varies" and its ⚠, read as row() reads
+   a row's control (rowVaries, rowWarn); the label cell never wraps (.tbl td), so they add no line */
+function kWordMarks(cellHtml){return rowVaries(cellHtml)+rowWarn(cellHtml)}
 /* the AI draft's mark (merge P3.5b5): a cell written by Draft with AI (Languages & Terms › 8.3 Texts check) and not yet reviewed shows
    "AI draft · to review" on its box, with the words the draft has that the other audience's have not; "Still right" clears it. A
    passive mark: the phone shows the cell like any other. Stored with the word, w.ai = {"<cell key>": {flags}} (Unity: the table
