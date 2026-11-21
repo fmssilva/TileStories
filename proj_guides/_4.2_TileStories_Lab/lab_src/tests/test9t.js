@@ -385,7 +385,7 @@ const url = labUrl('#probe');
       const len = m < 2 ? (l === 'en' ? 'short' : 'curta') : m + ' min', lenOk = gbk === (l === 'en' ? 'Narrated tour · ' + len + ' · ask anything, any time' : 'Visita narrada · ' + len + ' · pergunte a qualquer momento') && mnu === (l === 'en' ? 'Start the tour · ' : 'Começar a visita · ') + len;
       const hero = m < 2 ? hb.endsWith(l === 'en' ? '· short' : '· curta') : hb.endsWith('· ' + m + ' min');
       const nm = T.name, mid = nm.replace(/^(The|O|A|Os|As)(?=\s)/, a => a.toLowerCase());
-      const inv = await R(`(function(){P.profile.lang="${l}";var it=Object.assign({},D.guidance.items.tourof,{saysAud:{},saysBack:""});return gdLine(it,false,{point:${JSON.stringify(nm)},min:tourMinutes("${poi}"),n:0})})()`);
+      const inv = await R(`(function(){P.profile.lang="${l}";var it=Object.assign({},D.guidance.items.tourof,{saysBack:""});return gdLine(it,false,{point:${JSON.stringify(nm)},min:tourMinutes("${poi}"),n:0})})()`);
       const want = m < 2 ? (l === 'en' ? 'A short tour of ' + mid + '?' : 'Uma visita curta ' + (/^o /.test(mid) ? 'ao ' + mid.slice(2) : /^a /.test(mid) ? 'à ' + mid.slice(2) : /^os /.test(mid) ? 'aos ' + mid.slice(3) : 'a ' + mid) + '?') : (l === 'en' ? nm + ' has a story. A tour of ' + m + ' minutes?' : nm + ' tem uma história. Uma visita de ' + m + ' minutos?');
       sh[poi + ':' + l] = { m, page, tease, hero, hb, inv, gbk, mnu, lenOk, ok: tease && hero && inv === want && (l !== 'en' || page === m), want };
     }
@@ -398,7 +398,7 @@ const url = labUrl('#probe');
     Object.values(sh).every(x => x.lenOk) && sh['torreao:en'].mnu === 'Start the tour · short' && sh['painting:en'].gbk.indexOf('· ' + sh['painting:en'].m + ' min') > 0, Object.keys(sh).map(k => [k, sh[k].mnu, sh[k].gbk, sh[k].lenOk]));
   // [article] the PT names carry their article: the hero, the marker, the invitation about the point in the middle (the real path: gdCentral)
   await R('P.profile.lang="pt";if(G.on)stopTour();D.guidance.on=true;ui.stop="closed";pointOpen("painting");setWall("ribeira");gdResetVisitor();gdSimAim("square");renderPhone(false);""'); await W(300);
-  const art = JSON.parse(await R('var c=gdCentral(),it=Object.assign({},D.guidance.items.tourof,{saysAud:{},saysBack:""});JSON.stringify({c:c&&c.name,inv:c?gdLine(it,false,{point:c.name,min:c.min,n:0}):"",min:c&&c.min,hero:wordIn(POINTS.square.hero.title||D.poi.hero.title,"pt"),rib:wordIn(D.poi.hero.title,"pt"),mk:(ph.querySelector("[data-mk=painting] b")||{}).textContent||"",tz:L(atSteps("square")[0].text),story:(atSteps("painting").filter(function(s){return s.act==="open"})[0]||{text:{}}).text.pt})'));
+  const art = JSON.parse(await R('var c=gdCentral(),it=Object.assign({},D.guidance.items.tourof,{saysBack:""});JSON.stringify({c:c&&c.name,inv:c?gdLine(it,false,{point:c.name,min:c.min,n:0}):"",min:c&&c.min,hero:wordIn(POINTS.square.hero.title||D.poi.hero.title,"pt"),rib:wordIn(D.poi.hero.title,"pt"),mk:(ph.querySelector("[data-mk=painting] b")||{}).textContent||"",tz:L(atSteps("square")[0].text),story:(atSteps("painting").filter(function(s){return s.act==="open"})[0]||{text:{}}).text.pt})'));
   await R('D.guidance.on=false;P.profile.lang="en";ui.stop="full";pointOpen("painting");""');
   ok('[article] the Portuguese names carry their article: the hero ("O Terreiro do Paço", "O Paço da Ribeira") and the marker as written, the teaser starting with it; mid-sentence lower case and joined to its preposition: the real invitation about the square in the middle "Uma visita curta ao Terreiro do Paço?"',
     art.c === 'O Terreiro do Paço' && art.min < 2 && art.inv === 'Uma visita curta ao Terreiro do Paço?' && art.hero === 'O Terreiro do Paço' && art.rib === 'O Paço da Ribeira' && art.mk === 'O Paço da Ribeira' && /^O Terreiro do Paço: /.test(art.tz) && !/ O Paço| O Terreiro/.test(art.story || ''), art);
@@ -490,7 +490,7 @@ const url = labUrl('#probe');
   await load(); await R(base);
   const A = JSON.parse(await R(`(function(){var o={};pointOpen("painting");D.tour.tours.painting.src="card";ui.view="card";ui.stop="full";renderPhone(false);
     o.h2=(scr.querySelector(".hero h2")||{}).textContent;o.mk=wordIn(WALLS.ribeira.markers[0].name,"en");o.pin=wordIn(D.wall.wallPois[0].name,"en");var g=atSteps("painting",true);o.teaser=g[0].text.en;
-    o.story=(g.filter(function(s){return s.act==="open"})[0]||{text:{}}).text.en;var it=Object.assign({},D.guidance.items.tourof,{saysAud:{},saysBack:""});o.inv=gdLine(it,false,{point:o.pin,min:3,n:0});
+    o.story=(g.filter(function(s){return s.act==="open"})[0]||{text:{}}).text.en;var it=Object.assign({},D.guidance.items.tourof,{saysBack:""});o.inv=gdLine(it,false,{point:o.pin,min:3,n:0});
     o.ask=nameIn(TXT("gb_view_about"),"{0}",o.pin);o.pill=nameIn(TXT("cam_ask_about"),"{0}",o.pin);
     var one={},open={};["painting","torreao","square","river"].forEach(function(poi){var p=pointOf(poi);langCodes().forEach(function(l){var st=tourFromCard(p.card||[],p.story||[],l,atOpts(poi,l)),f=st.filter(function(s){return s.at&&s.at.kind==="Quick Facts"})[0];
       one[poi+":"+l]=f?{set:f.at.lk,text:f.text,link:f.at.link}:null;var t=st[0].text,s2=atSentences(t).slice(1).join(" ");open[poi+":"+l]={line:st[0].at.tk,two:s2,mins:st[0].at.mins}})});

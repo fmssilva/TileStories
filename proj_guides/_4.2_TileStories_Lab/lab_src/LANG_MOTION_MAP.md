@@ -237,7 +237,12 @@ D.app.settings.language = true           // the visitor may change the language 
 - **Words:** `wordFor(o, lang, key, aud)`: the word's one cell, or nothing (calls 37 b, 41 a: an empty word shows the visitor nothing;
   Language and Audience are dimensions like the others, so no other language or audience stands in). The cell is `core/scope.js`'s
   `scopeWordCell`: a content word (kind `words`, merge P3.5b5) is a cell table keyed by its language and audience (`"pt|fun"`), an
-  interface word (kind `ui`, the word table) by its language (`{en, pt}`); no key of the word is looked at but that cell's. The
+  interface word (kind `ui`, the word table) by its language (`{en, pt}`); no key of the word is looked at but that cell's. **The
+  tips' words** (merge P3.5b7) are content words in the table: every word a guidance item owns (its Says and their variants, a returning
+  visit's line, its chips; declared one by one by `guidance/catalog.js`, a declaration naming the word in full winning over the table's
+  `ui`) holds four cells, so a tip's line for Fun is its word's `|fun` cells (the old "line per audience", `saysAud`, and its "+ Expert /
+  + Fun" buttons are gone) and `TXT(k)` reads the visitor's audience; the guidance's shared words (Overall's, a group's: Fewer like this?,
+  Show less, the Settings rows) stay `ui`. The voice registry lists each audience's cells (`R.auds`). The
   audience is the visitor's (`audienceNow`, cheap: `core/profile.js` `profileAudience`). A blank text or an empty list is empty (a list
   comes back as `[]`); no entry at all gives the key, so the gap shows. `L()`, `TXT()` and `wordIn` (`card/blocks.js`, no `o.en`) call
   it, so the tour from the card, the voice's registry and the games read the visitor's audience too. Unity: `CardStrings.Get` and the

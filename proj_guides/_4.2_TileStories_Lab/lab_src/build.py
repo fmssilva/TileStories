@@ -1,7 +1,7 @@
 """Builds the TileStories Lab (tilestories-lab.html): joins the modules in MODULES and the styles in STYLES, embeds the words and the faces, and puts the
 3D mascot's files in assets/ beside the page. It never rewrites code. python build.py -> tilestories-lab.html (not committed)
 and assets/mascot/ (copied, each model also as <id>.glb.js, the script the page loads it by; not committed), then the structure check (check_structure.js), the Unity lint (tools/unity_lint.py) and the theme's ratchet
-(tools/theme_ratchet.py): any one failing fails the build. The page with its assets/ is served by tools/serve.py and published as page + files (README.md).
+(tools/theme_ratchet.py), after node --check on every file of src/ and tests/: any one failing fails the build. The page with its assets/ is served by tools/serve.py and published as page + files (README.md).
 PROTOTYPE_STRUCTURE.md says what each module owns."""
 import base64, io, os, re, shutil, subprocess, sys
 D = os.path.dirname(os.path.abspath(__file__))
@@ -102,16 +102,42 @@ def build():
     print('built', len(html), '+ assets/: %d files, %.1f MB' % (len(named), size / 1e6))
 
 
-# the checks, in this order: the structure check, the Unity lint, the theme's ratchet. The build runs them after it writes the page, and
-# tools/publish.py before it stages an upload (it refuses when one fails): one list, both readers
-CHECKS = [('the structure check', ['node', os.path.join(D, 'check_structure.js')]),
+# the JavaScript syntax check: node --check on every file of src/ and tests/ (a syntax error fails the build, never only the page's
+# load); prints one line per file that fails and the count, returns 0 when every file parses. The shared scope's two halves
+# (src/core/open.js opens it, src/core/boot.js closes it) parse only together: they are checked as one file
+SCOPE_HALVES = (os.path.join('src', 'core', 'open.js'), os.path.join('src', 'core', 'boot.js'))
+
+
+def js_syntax():
+    import tempfile
+    bad, todo = [], []
+    for top in ('src', 'tests'):
+        for root, _, files in os.walk(os.path.join(D, top)):
+            todo += [os.path.join(root, f) for f in sorted(files) if f.endswith('.js') and os.path.relpath(os.path.join(root, f), D) not in SCOPE_HALVES]
+    with tempfile.TemporaryDirectory() as tmp:
+        joined = os.path.join(tmp, 'open+boot.js')
+        io.open(joined, 'w', encoding='utf-8').write('\n'.join(rd(h) for h in SCOPE_HALVES))
+        for q in todo + [joined]:
+            r = subprocess.run(['node', '--check', q], capture_output=True, text=True)
+            if r.returncode:
+                bad.append(q)
+                print('FAIL js syntax: ' + (os.path.relpath(q, D) if q != joined else ' + '.join(SCOPE_HALVES)) + '\n' + (r.stderr or '').strip())
+    print(('ok  ' if not bad else 'FAIL') + ' js syntax: %d files with a syntax error (allowed 0)' % len(bad))
+    return 1 if bad else 0
+
+
+# the checks, in this order: the JavaScript syntax, the structure check, the Unity lint, the theme's ratchet. The build runs them after it
+# writes the page, and tools/publish.py before it stages an upload (it refuses when one fails): one list, both readers; a check is a
+# command, or a function of this file
+CHECKS = [('the JavaScript syntax check', js_syntax),
+          ('the structure check', ['node', os.path.join(D, 'check_structure.js')]),
           ('the Unity lint', [sys.executable, os.path.join(D, 'tools', 'unity_lint.py')]),
           ('the theme ratchet', [sys.executable, os.path.join(D, 'tools', 'theme_ratchet.py')])]
 
 
 def run_checks():
     """run every check (each prints its own lines); the names of the ones that failed, [] when all passed"""
-    return [name for name, cmd in CHECKS if subprocess.call(cmd, cwd=D)]
+    return [name for name, cmd in CHECKS if (cmd() if callable(cmd) else subprocess.call(cmd, cwd=D))]
 
 
 if __name__ == '__main__':

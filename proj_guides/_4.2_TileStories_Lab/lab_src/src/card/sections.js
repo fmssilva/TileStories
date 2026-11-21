@@ -5,12 +5,12 @@ var SCOLOURS=[["about","Terracotta"],["stories","Wine"],["media","Azulejo Blue"]
 D.card.cardCfg={enabled:true,openAt:"half",halfMax:0.40,peekNext:false,tapOutside:true,layout:"scroll",topBand:"fade",audioOverlap:"fade",keepAudio:true};
 D.card.secCfg={look:"open",start:"tiles",divider:"none",colour:"section",intensity:0.12,tint:120,order:"sections"};
 D.card.sections=[
- {id:"about",name:T("About","Sobre"),icon:"info",colour:"about",shown:true,start:"inherit",kinds:["Header","Quick Facts","Status","Inline","Actions"]},
- {id:"stories",name:T("Stories","Histórias"),icon:"bookOpen",colour:"stories",shown:true,start:"inherit",kinds:["Story","Timeline","Compare Points","Dialogue"]},
- {id:"media",name:T("Media","Multimédia"),icon:"image",colour:"media",shown:true,start:"inherit",kinds:["Gallery","Before and After","Hotspot Image","Video","3D Model","360 Panorama"]},
- {id:"listen",name:T("Listen","Ouvir"),icon:"headphones",colour:"listen",shown:true,start:"inherit",kinds:["Audio Guide"]},
- {id:"play",name:T("Play","Jogar"),icon:"playRound",colour:"play",shown:true,start:"inherit",kinds:["Knowledge Check","Poll","Collect","Feedback","Place In AR"]},
- {id:"visit",name:T("Visit","Visitar"),icon:"pin",colour:"visit",shown:true,start:"inherit",kinds:["Wall Locator","Today Map","Related","Practical Info","Sources","Contents"]}];
+ {id:"about",name:T("About","Sobre"),icon:"info",colour:"about",onBar:true,start:"inherit",kinds:["Header","Quick Facts","Status","Inline","Actions"]},
+ {id:"stories",name:T("Stories","Histórias"),icon:"bookOpen",colour:"stories",onBar:true,start:"inherit",kinds:["Story","Timeline","Compare Points","Dialogue"]},
+ {id:"media",name:T("Media","Multimédia"),icon:"image",colour:"media",onBar:true,start:"inherit",kinds:["Gallery","Before and After","Hotspot Image","Video","3D Model","360 Panorama"]},
+ {id:"listen",name:T("Listen","Ouvir"),icon:"headphones",colour:"listen",onBar:true,start:"inherit",kinds:["Audio Guide"]},
+ {id:"play",name:T("Play","Jogar"),icon:"playRound",colour:"play",onBar:true,start:"inherit",kinds:["Knowledge Check","Poll","Collect","Feedback","Place In AR"]},
+ {id:"visit",name:T("Visit","Visitar"),icon:"pin",colour:"visit",onBar:true,start:"inherit",kinds:["Wall Locator","Today Map","Related","Practical Info","Sources","Contents"]}];
 D.card.ctl={bar:{on:true,pos:"bottom",indicator:"raised",depth:1,iconColour:"section",labels:"both",hide:false},jump:{motion:"smooth",opens:"full"},
  top:{title:true,settings:true},crumb:"pages",prevnext:true,openrow:"nudge",locate:{on:true,style:"pin_label",colour:"teal",size:1,float:true},sticky:"auto"};
 D.poi.poiSec={};D.words.texts=[["Open the story","Read the story","Ler a história"],["Close","Close","Fechar"],["Show on the wall","Find it on the wall","Encontre na parede"],["Minutes","min","min"]];
@@ -67,7 +67,7 @@ ed.addEventListener("click",function(e){var t=e.target;
   var sc=t.closest("[data-seccol]");if(sc){var q3=sc.dataset.seccol.split("|");secById(q3[0]).colour=q3[1];renderAll(true);show("card","sec:"+q3[0]);return}
   var sm=t.closest("[data-secmove]");if(sm){var i=+sm.dataset.secmove,j=i+(+sm.dataset.dir);if(j<0||j>=D.card.sections.length)return;swap(D.card.sections,i,j);renderAll(true);show("card");return}
   var sd=t.closest("[data-secdel]");if(sd&&!sd.disabled){D.card.sections.splice(+sd.dataset.secdel,1);renderAll(true);return}
-  var sa=t.closest("[data-secadd]");if(sa){var ns={id:nid("sec"),name:T("New section","Nova secção"),icon:"star",colour:"accent2",shown:true,start:"inherit",kinds:[]};D.card.sections.push(ns);scopeExpandAll();ui.op["sec:"+ns.id]=true;renderAll(true);return}
+  var sa=t.closest("[data-secadd]");if(sa){var ns={id:nid("sec"),name:T("New section","Nova secção"),icon:"star",colour:"accent2",onBar:true,start:"inherit",kinds:[]};D.card.sections.push(ns);scopeExpandAll();ui.op["sec:"+ns.id]=true;renderAll(true);return}
   var bd=t.closest("[data-blockdef]");if(bd){ui.sel.blockDef=bd.dataset.blockdef;ui.op["bd:"+ui.sel.blockDef]=true;renderEditor();var b=D.poi.card.filter(function(x){return x.kind===ui.sel.blockDef})[0];show("card",b?"b:"+b.id:null);return}
   var ps=t.closest("[data-poisec]");if(ps){var id=ps.dataset.poisec;D.poi.poiSec[id]=D.poi.poiSec[id]==="hide"?"show":"hide";renderAll(true);show("card");return}},true);
 ui.activeSec="about";ui.openSecs={about:true};

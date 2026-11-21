@@ -3,7 +3,7 @@
     python tools/publish.py                  the list's summary: each batch's files and size, the total
     python tools/publish.py --json <file>    also writes the files maps, one per publish: {"published/path": "absolute source path"}
     python tools/publish.py --stage <dir>    copies every file to <dir> at its published path (the published layout, for its proof)
-Before it writes the maps or stages a file, it runs the build's checks (build.py's CHECKS: the structure check, the Unity lint, the theme
+Before it writes the maps or stages a file, it runs the build's checks (build.py's CHECKS: the JavaScript syntax check, the structure check, the Unity lint, the theme
 ratchet) and refuses, writing nothing, when one fails: an upload is never prepared from a tree the build would fail.
 
 The published layout (the page's relative URLs work from it and from tools/serve.py's folder, which has lab_src/ beside

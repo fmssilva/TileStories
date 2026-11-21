@@ -80,7 +80,7 @@ function gdOnCard(){return ui.view==="card"?ui.stop==="half"||ui.stop==="full":u
 /* the context's numbers (the page's moment and the simulator's both start from them): the breathing room and the limits in force
    (Talkativeness: the row's value × its factor), the cue room, freshness, the learning, Lively, Solemn, Reduce Motion */
 function gdCtxBase(){var g=D.guidance,s=gdInForce(),md=gdTodayMD();return{on:!!g.on,breathing:gdRoomNow(s),cueRoom:+g.cueRoom||0,reduce:motionOf("cue")!=="play",limits:{perMinute:gdLimitNow(s.perMinute,s),perVisit:gdLimitNow(s.perVisit,s)},tau:+g.freshTau,
-  learn:{ignore:g.learnIgnore!==false,dismiss:g.learnDismiss!==false},lively:guideLife()==="lively",solemn:!!(ui.m&&D.poi.solemn),aud:audienceNow(),
+  learn:{ignore:g.learnIgnore!==false,dismiss:g.learnDismiss!==false},lively:guideLife()==="lively",solemn:!!(ui.m&&D.poi.solemn),aud:audienceNow(),len:lengthNow(),
   today:md,solemnDay:gdSolemnDay(md)?gdDayWords(md):null}}
 /* round 7: on a Solemn point now: Places › Identity › Solemn point marks the marker's point (the Ribeira Palace): on its card, in a tour, or on
    the wall with that point in the middle (or no point in the middle); another point in the middle of the wall is not it */
@@ -503,9 +503,10 @@ document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!ph.
    scheduler for its beat (gdCheck: the live gates) and holds the next step until it ends. Unity: GuideTour asks
    GuidanceService.PlanTour at Start; the seams are its StepEnded events ----- */
 /* a step's seconds of narration (guide/dock.js's stepSecs: its recorded words' times, else its words at the visitor's speed) */
-function gdTourIn(steps){var l=langNow().lang,g=gdGroupById("ontour")||{},w=gdWordOf(l),fd=D.tour.tourFind;
+function gdTourIn(steps){var l=langNow().lang,g=gdGroupById("ontour")||{},gp=gdGroupPath("ontour"),w=gdWordOf(l),fd=D.tour.tourFind;
   return{steps:steps.map(function(st){return{id:st.id,act:st.act,secs:stepSecs(st),title:stepTitle(st)||(gdQuizStep(st)?TXT("knowledge_check_heading"):""),q:gdQOk(D.tour.tourQ[st.id],l),guess:gdGuessOk(D.tour.tourGuess[st.id],l),quizBlock:gdQuizStep(st)}}),
-    len:lengthNow(),aud:audienceNow(),lang:l,every:+g.every||75,perTour:+g.perTour||3,perQuick:+g.perQuick||2,perDeep:+g.perDeep||5,auds:g.auds||null,
+    /* At most a tour: the group's cell for this tour's visit length (merge P3.5b7: a pace number varies by Visit length) */
+    len:lengthNow(),aud:audienceNow(),lang:l,every:+g.every||75,perTour:gp?+pv(gp+"perTour",{length:lengthNow()})||0:0,
     /* round 13: the point's word in this language (Don't say it!) and its find (Find it on the wall) */
     word:w?{w:w.w,span:(w.span||[]).slice(),rev:!!w.rev,n:gdWordCount(w,l)}:null,find:fd&&fd.point?{after:fd.after,point:fd.point,onWall:gdFindOnWall(fd)}:null}}
 /* round 13: a step of the card's own quiz (a Knowledge Check block: "Test yourself"), which Azu's promised quiz replaces */

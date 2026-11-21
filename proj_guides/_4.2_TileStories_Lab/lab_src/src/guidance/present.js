@@ -76,7 +76,23 @@ function gdBubHtml(c){var bt=gdBtnOf(c.item),cta=bt?'<button type="button" class
   /* round 17: the invitation to continue a kept place has its second way: Start again */
   if(c.slots&&c.slots.cont!=null&&c.item.tap==="tour")cta+='<button type="button" class="gdcta" data-gdcta="again">'+TXH("sv_again")+'<span aria-hidden="true">&#8250;</span></button>';
   var x=gdStays(c)?'<button type="button" class="gdx" data-gdx="1" aria-label="'+TXH("gd_dismiss")+'"><span aria-hidden="true">&#10005;</span></button>':"";
-  return gdSign()+'<button type="button" data-gdbub="1">'+(c.spoken?gdWords(c.text):esc(c.text))+'</button>'+cta+x+'<i class="gdtail"></i>'}
+  var less=gdLessOn(c)?'<button type="button" class="gdless" data-gdless="1" aria-haspopup="true">'+TXH("gd_less")+'</button>':"";
+  return gdSign()+'<button type="button" data-gdbub="1">'+(c.spoken?gdWords(c.text):esc(c.text))+'</button>'+cta+less+x+'<i class="gdtail"></i>'}
+/* ----- Show less (merge P3.5b7, call 33 f): an App tip (how to use the app, never Content's or Fun's, never a cue) carries a small link;
+   a tap opens the Tips levels in the bubble (All · Essentials only · Off, the current one marked), the same value Settings › The guide ›
+   Tips writes (gdTipsSet); never in the first pages. Unity: a Button on the tip's bubble that swaps its content for a SegmentedControl ----- */
+function gdLessOn(c){return!!c&&D.guidance.showLess!==false&&!c.cue&&c.item.kind==="app"&&(c.item.form==="tip"||c.item.form==="invitation")}
+function gdLessOpen(){var c=G.gd.cur,b=ph.querySelector(".gdbub:not(.gd-out)");if(!c||!b)return false;var cur=gdPrefs().tips;
+  c.ask=true;c.askUntil=gdNow()+8000;c.askReal=performance.now()+8000;b.classList.add("asking");
+  b.innerHTML='<div class="gdfewer gdlessp" role="group" aria-label="'+TXH("settings_tips")+'"><span class="gdfq">'+TXH("settings_tips")+'</span><span class="gdfb">'+
+    [["all","settings_tips_all"],["essentials","settings_tips_ess"],["off","settings_tips_off"]].map(function(o){return'<button type="button" data-gdlesspick="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+TXH(o[1])+'</button>'}).join("")+'</span></div><i class="gdtail"></i>';
+  gdPlace(c,false);if(!c.pull)gdLog("event","Show less on the "+c.item.label+": the Tips levels");return true}
+// A level picked in Show less's panel: the visitor's Tips (as Settings), then the tip back (All) or gone (a level that holds it)
+function gdLessPick(v){gdTipsSet(v,"Show less");if(G.gd.cur&&G.gd.cur.ask)gdKeep();renderPhone(true)}
+/* the visitor's Tips level: one value (P.gdVisitor.prefs.tips), written by Settings › The guide › Tips and by Show less; a level that
+   holds the tip showing stops it */
+function gdTipsSet(v,from){var Pl=gdPrefs();Pl.tips=v;gdLog("event","the visitor set Tips: "+v+(from?" ("+from+")":""));
+  if(v!=="all"&&G.gd.cur&&!G.gd.cur.pull&&!(v==="essentials"&&G.gd.cur.item.essential))gdStop("the visitor changed Tips")}
 /* the tip on the phone: its elements made once, then placed (again at each paint of the wall: the marker moves with the picture) */
 function gdPresent(c){gdClearEls();var it=c.item,az=gdMascot();
   /* a Moment: Azu's prop and bubble (as before); when it ends, the tour's next step it held goes on */
@@ -209,7 +225,7 @@ function gdFewer(){var c=G.gd.cur;if(!c)return;var g=gdGroupOf(c.item);if(c.pull
 /* round 9: the toast after Fewer like this; an App group's adds the way back to them (Things to try), never a Content or Fun group's */
 function gdFewerToast(it){var app=it.kind==="app"&&gdTryDefs().length>0;return gdToast(TXT("gd_fewer_done"),false,app?TXT("gd_fewer_try"):"")}
 function gdKeep(){var c=G.gd.cur,b=ph.querySelector(".gdbub:not(.gd-out)");if(!c||!b)return;c.ask=false;b.classList.remove("asking");b.innerHTML=gdBubHtml(c);c.until=Math.max(c.until,gdNow()+3000);gdPlace(c,false)}
-ph.addEventListener("pointerdown",function(e){var b=e.target.closest(".gdbub:not(.gd-out)");if(!b||!G.gd.cur||e.target.closest("[data-gdfewer]"))return;
+ph.addEventListener("pointerdown",function(e){var b=e.target.closest(".gdbub:not(.gd-out)");if(!b||!G.gd.cur||e.target.closest("[data-gdfewer],[data-gdless],[data-gdlesspick]"))return;
   var p={x:e.clientX,y:e.clientY,id:e.pointerId,moved:false,held:false,dx:0};G.gd.press=p;clearTimeout(G.gd.holdT);try{e.target.setPointerCapture(e.pointerId)}catch(x){}
   G.gd.holdT=setTimeout(function(){if(G.gd.press===p&&!p.moved){p.held=true;gdAskFewer()}},GD_HOLD)},true);
 ph.addEventListener("pointermove",function(e){var p=G.gd.press;if(!p||e.pointerId!==p.id||p.held)return;var q=ph.getBoundingClientRect().width/ph.offsetWidth,dx=(e.clientX-p.x)/q,dy=(e.clientY-p.y)/q;
@@ -228,6 +244,7 @@ function gdCta(act){var c=G.gd.cur;if(!c)return;var it=c.item,bt=gdBtnOf(it),w=b
   if(act==="show"){gdStop("tapped its button: "+w,"acted");if(M)setTimeout(function(){gdShowMe(it,M)},motionOf("travel")!=="play"?0:180);else gdWalk("Show me");return}
   gdStop("tapped: "+w,"acted");goScreen("card",{stop:D.card.cardCfg.openAt});feedback("open");renderPhone(false);emit("card.opened",it.cta?"How does this work?":"the tip's button")}
 ph.addEventListener("click",function(e){var f=e.target.closest("[data-gdfewer]");if(f){e.stopPropagation();if(f.dataset.gdfewer==="yes")gdFewer();else gdKeep();return}
+  var ls=e.target.closest("[data-gdless],[data-gdlesspick]");if(ls){e.stopPropagation();if(ls.dataset.gdlesspick)gdLessPick(ls.dataset.gdlesspick);else gdLessOpen();return}
   var ct=e.target.closest("[data-gdcta]");if(ct){e.stopPropagation();if(performance.now()<(G.gd.noClickUntil||0))return;gdCta(ct.dataset.gdcta);return}
   if(e.target.closest("[data-gdx]")){e.stopPropagation();gdStop("dismissed (its close button)","dismissed");return}
   var t=e.target.closest("[data-gdbub]");if(!t)return;e.stopPropagation();if(performance.now()<(G.gd.noClickUntil||0))return;gdTap()},true);
@@ -324,7 +341,7 @@ on("settingsSlot.guide",function(h){var Pl=gdPrefs();
 function gdToast(text,undo,more){ph.querySelectorAll(".gdtoast").forEach(function(x){x.remove()});clearTimeout(G.gd.toastT);var w=document.createElement("div");
   w.innerHTML=compHtml("message",{form:"toast",text:text,sub:more||"",role:"status",hook:"gtoast gdtoast"+(more?" gdtoast-2":""),actions:undo?[{label:TXT("gd_undo"),attrs:' data-gdundo="1"'}]:null});var d=w.firstChild;ph.appendChild(d);G.gd.toastT=setTimeout(function(){d.remove()},6000);return d}
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdpref],[data-gdagain],[data-gdundo]");if(!t)return;e.stopPropagation();
-  if(t.dataset.gdpref){var q=t.dataset.gdpref.split("|"),Pl=gdPrefs();Pl[q[0]]=q[0]==="stay"?q[1]==="true":q[1];gdLog("event","the visitor set "+(q[0]==="stay"?"Tips stay until I tap them "+(Pl.stay?"On":"Off"):"Tips: "+q[1]));if(q[0]==="tips"&&q[1]!=="all"&&G.gd.cur&&!G.gd.cur.pull&&!(q[1]==="essentials"&&G.gd.cur.item.essential))gdStop("the visitor changed Tips");renderPhone(true);return}
+  if(t.dataset.gdpref){var q=t.dataset.gdpref.split("|"),Pl=gdPrefs();if(q[0]==="tips")gdTipsSet(q[1]);else{Pl[q[0]]=q[0]==="stay"?q[1]==="true":q[1];gdLog("event","the visitor set "+(q[0]==="stay"?"Tips stay until I tap them "+(Pl.stay?"On":"Off"):q[0]+": "+q[1]))}renderPhone(true);return}
   if(t.dataset.gdagain){gdTipsAgain();renderPhone(true);gdToast(TXT("gd_tips_again_done"),true);return}
   if(t.dataset.gdundo){gdTipsUndo();t.closest(".gdtoast").remove();renderPhone(true)}},true);
 /* ----- the dock's conversation: the tips shown this visit, under Tips (guide/dock.js's dockThread.html) ----- */
@@ -540,7 +557,7 @@ function gdBeatNotNow(B){var t=gdNotNow(B.item);if(t){gdBeatBody("","");gdBeatSa
 /* round 13 (the developer's answer on round 12): the promise says its line on the card, then the card goes and its two chips stay up for
    4 s above the dock while step 1 starts (the tour no longer waits about 9 s); waiting is a Deal (Expert's opt-in: waiting is no) */
 function gdPromise(B){var it=B.item,ex=audienceNow()==="expert"&&it.expert==="optin",Pl=G.gd.plan;B.eye=mascotName().toUpperCase()+" · "+TXT("tour_star").toUpperCase();B.optin=ex;
-  B.said=ex?TXT("tour_promise_expert"):gdLine(it,false,{aud:""});if(Pl&&!ex)Pl.quiz="pending";gdBeatDraw(B);if(G.on&&!ex)renderGuide();
+  B.said=gdLine(it,false,{});if(Pl&&!ex)Pl.quiz="pending";gdBeatDraw(B);if(G.on&&!ex)renderGuide();
   var w=+it.waits||4,chips=ex?[["yes",TXT("tour_yes_please"),"pri",0],["no",TXT("tour_no_thanks"),"",w]]:[["deal",TXT("tour_deal"),"pri",w],["noquiz",TXT("tour_noquiz"),"",0]];
   gdBeatSay(B.said,function(){if(G.gd.bt!==B)return;var pull=B.c&&B.c.pull&&G.gd.demo;gdTailShow({kind:"promise",item:it,optin:ex,chips:chips,secs:w,wait:function(){gdPromiseAns(ex?"no":"deal",true)}});
     if(!pull)gdBeatFinish("the promise said: its chips stay "+w+" s while the tour goes on","");else{gdBeatClose();gdStop("the promise said (a demo)")}})}
@@ -552,7 +569,7 @@ function gdPromiseAns(a,waited){var T=G.gd.tail;if(!T||T.kind!=="promise")return
 function gdQuizStar(){var Pl=G.gd.plan;if(!G.on||!Pl)return"";var f=gdPlanBeat("quizfinale",Pl);if(!f)return"";if(Pl.quiz==="on"&&(f.state==="planned"||G.gd.bt&&G.gd.bt.kind==="finale"))return"on";if(Pl.quiz==="pending")return"pending";return""}
 /* --- the breather (and the cookie) --- */
 function gdBreather(B){var it=B.item,v=P.gdVisitor.visit,used=v.props||(v.props=[]),prop=gdPropOf(it,gdTodayMD(),used);B.prop=prop;if(used.indexOf(prop)<0)used.push(prop);
-  B.said=gdLine(it,false,{aud:""});gdBeatDraw(B);gdBeatBody("","");
+  B.said=gdLine(it,false,{});gdBeatDraw(B);gdBeatBody("","");
   var ask=function(){if(G.gd.bt!==B)return;B.stage="ask";gdBeatBody('<div class="bt-chips">'+gdBeatChip("goon",TXT("tour_goon"),"pri",+it.waits||8)+gdBeatChip("qfirst",TXT("tour_qfirst"),"",0)+'</div>',"");
     if(it.answers==="nothing"){gdBeatBody("","");gdBeatSay(TXT("tour_breather_ask"),function(){gdBeatFinish("the breather: it goes on (no chips)","")});return}
     var bars=ph.querySelectorAll(".gdbeat .bt-bar");bars.forEach(function(x){x.style.animationPlayState="paused"});
@@ -572,7 +589,7 @@ ph.addEventListener("click",function(e){if(!G.gd.askFirst||!G.on)return;var t=e.
 /* --- guess the year --- */
 function gdGuessOf(B){var Pl=G.gd.plan,b=B.c&&B.c.beat||gdPlanBeat("guessyear"),j=Pl&&b?Pl.ids.indexOf(b.after)+1:-1,id=j>0?Pl.ids[j]:null;return id?{step:id,g:D.tour.tourGuess[id]}:null}
 function gdGuess(B){var x=gdGuessOf(B);if(!x||!x.g){gdBeatFinish("no guess on the next step","");return}B.eye=mascotName().toUpperCase()+" · "+TXT("tour_guess_eye").toUpperCase();B.gs=x;var g=x.g,mid=Math.round((+g.from+ +g.to)/2);B.v=mid;B.touched=false;
-  B.said=gdLine(B.item,false,{aud:""});gdBeatDraw(B);
+  B.said=gdLine(B.item,false,{});gdBeatDraw(B);
   gdBeatBody('<p class="bt-q">'+esc(L(g.q))+'</p><div class="bt-slider"><output class="bt-val">'+mid+'</output><input data-visitor type="range" class="bt-range" min="'+g.from+'" max="'+g.to+'" step="1" value="'+mid+'" aria-label="'+esc(L(g.q))+'"><div class="bt-ends"><span>'+g.from+'</span><span>'+g.to+'</span></div></div>'+
     '<div class="bt-chips">'+gdBeatChip("tell",TXT("tour_tellme"),"pri",0)+gdBeatChip("notnow",TXT("tour_notnow"),"",4)+'</div>',"");
   gdBeatSay(B.said);gdBT(B,"notNowT",function(){var n=ph.querySelector('.gdbeat [data-gdbt="notnow"]');if(n&&G.gd.bt===B){n.classList.add("bt-gone");setTimeout(function(){if(n.isConnected)n.remove()},300)}},4000);
@@ -598,7 +615,7 @@ ph.addEventListener("input",function(e){var r=e.target.closest(".gdbeat .bt-rang
 function gdQuiz(B){var it=B.item,Pl=G.gd.plan,owed=B.c.owed;B.qs=owed?owed.qs:gdQuizQs(Pl);B.k=0;B.right=0;B.eye=mascotName().toUpperCase()+" · "+TXT("tour_star").toUpperCase();B.point=Pl&&Pl.point||"painting";
   if(B.qs.length<2){B.said=TXT("tour_quiz_few");if(Pl)Pl.quiz="off";gdBeatDraw(B);if(G.on)renderGuide();gdLog("event","the quiz: "+B.qs.length+" question(s) from the steps heard: saved for next time");
     gdBeatSay(B.said,function(){gdBT(B,"stepT",function(){gdBeatFinish("too few questions from the steps heard","")},1000)});return}
-  B.said=gdLine(it,false,{aud:""});gdBeatDraw(B);gdLog("event","the quiz: "+B.qs.length+" questions ("+B.qs.join(", ")+")");gdBeatSay(B.said,function(){gdQuizAsk()})}
+  B.said=gdLine(it,false,{});gdBeatDraw(B);gdLog("event","the quiz: "+B.qs.length+" questions ("+B.qs.join(", ")+")");gdBeatSay(B.said,function(){gdQuizAsk()})}
 function gdQuizQ(B,k){return D.tour.tourQ[B.qs[k]]}
 function gdQuizFoot(){return gdBeatChip("skip",TXT("tour_skipquiz"),"bt-skip",0)}
 function gdQuizMic(){return!!(window.SpeechRecognition||window.webkitSpeechRecognition)&&D.guidance.items.quizfinale.answers==="tapsay"}
@@ -709,7 +726,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdtl]");if
    Animator trigger, the blush a morph or a Rive input ----- */
 var GD_NOSAY='<svg viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-8l-4.5 3.5V16.5H4A1.5 1.5 0 0 1 2.5 15V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 3.5L19 18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function gdWordAnnounce(B){var it=B.item,w=gdWordOf(langNow().lang);if(!w){gdBeatFinish("no word in this language","");return}var Pl=G.gd.plan,b=B.c&&B.c.beat||gdPlanBeat("dontsay",Pl)||{span:w.span,endAfter:w.span[w.span.length-1]};
-  B.eye=mascotName().toUpperCase()+" · "+TXT("tour_word_eye").toUpperCase();B.said=gdLine(it,false,{aud:"",thing:w.w});gdBeatDraw(B);
+  B.eye=mascotName().toUpperCase()+" · "+TXT("tour_word_eye").toUpperCase();B.said=gdLine(it,false,{thing:w.w});gdBeatDraw(B);
   gdBeatBody('<div class="bt-word"><span class="tl-ic" aria-hidden="true">'+GD_NOSAY+'</span><b>'+esc(w.w)+'</b></div>',"");
   gdBeatSay(B.said,function(){if(G.gd.bt!==B)return;var pull=B.c&&B.c.pull&&G.gd.demo;gdWordStart(b);var wt=+it.waits||4;
     gdTailShow({kind:"word",item:it,chips:[["play",TXT("tour_letsplay"),"pri",wt],["notnow",TXT("tour_notnow"),"",0]],secs:wt,wait:function(){var d=G.gd.ds;if(d)d.play="yes";gdLog("event","Don't say it!: 4 s with no answer: Let's play");gdTailEnd()}});
@@ -761,7 +778,7 @@ function gdFindPoint(){var fd=D.tour.tourFind;if(!fd)return null;var W=(typeof c
 function gdFindR(){return Math.round(ph.offsetWidth/6)}
 function gdFindC(){return{x:ph.offsetWidth/2,y:ph.offsetHeight/2}}
 function gdFind(B){var it=B.item,fd=D.tour.tourFind,p=gdFindPoint();if(!fd||!p){gdBeatFinish("no point to find on this wall","");return}
-  var thing=L(fd.thing)||L(p.name);B.eye=mascotName().toUpperCase()+" · "+TXT("tour_find_eye").toUpperCase();B.said=gdLine(it,false,{aud:"",thing:thing});B.thing=thing;gdBeatDraw(B);
+  var thing=L(fd.thing)||L(p.name);B.eye=mascotName().toUpperCase()+" · "+TXT("tour_find_eye").toUpperCase();B.said=gdLine(it,false,{thing:thing});B.thing=thing;gdBeatDraw(B);
   gdBeatBody('<div class="bt-chips">'+gdBeatChip("giveup",TXT("tour_find_giveup"),"",0)+gdBeatChip("notnow",TXT("tour_notnow"),"",4)+'</div>',"");
   gdBT(B,"notNowT",function(){var n=ph.querySelector('.gdbeat [data-gdbt="notnow"]');if(n&&G.gd.bt===B){n.classList.add("bt-gone");setTimeout(function(){if(n.isConnected)n.remove();gdBeatPlace()},300)}},4000);
   /* the card lowers: the wall's view comes back, the panel stays at Mini */
@@ -806,10 +823,11 @@ on("camPaint.after",function(){var F=G.gd.find;if(F&&(F.state==="found"||F.state
    questions, Don't say it!'s result for every slip count its span can have, and its callback said after the score); only a year's
    distance stays live (merge plan §5 call 12) */
 on("voice.lines",function(R){var l=R.lang,O="guidance/present",tx=R.tx,game=function(k){return"Games on the tour · "+(TXP[k]||k)+" ("+ownerName(TXOWN[k]).replace(/^.*› /,"")+")"};
-  ["tour_promise","tour_promise_expert","tour_quiz_start","tour_quiz_few","tour_quiz_saved","tour_right_1","tour_right_2","tour_right_3","tour_right_4","tour_guess","tour_guess_wait","tour_keepgoing","tour_breather","tour_breather_ask","tour_continue","tour_back","tour_cookie",
-    "tour_find_found","tour_find_left","tour_find_right","tour_find_up","tour_find_down","tour_find_lost","tour_word_zero","tour_word_all1","tour_word_missed","tour_word_gotcha","tour_word_dream","tour_word_later"].forEach(function(k){if(D.words.tx[k])R.add(O,game(k),tx(k))});
+  /* each audience's own words (a guidance item's words are content words: merge P3.5b7) */
+  R.auds(function(){["tour_promise","tour_quiz_start","tour_quiz_few","tour_quiz_saved","tour_right_1","tour_right_2","tour_right_3","tour_right_4","tour_guess","tour_guess_wait","tour_keepgoing","tour_breather","tour_breather_ask","tour_continue","tour_back","tour_cookie",
+    "tour_find_found","tour_find_left","tour_find_right","tour_find_up","tour_find_down","tour_find_lost","tour_word_zero","tour_word_all1","tour_word_missed","tour_word_gotcha","tour_word_dream","tour_word_later"].forEach(function(k){if(D.words.tx[k])R.add(O,game(k),tx(k))})});
   /* the beats' own lines (the water break, the cookie, the breather…): their items' words */
-  Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id];if(!it||it.form!=="beat"||/^(dontsay|findwall)$/.test(it.id))return;gdLineKeys(it).forEach(function(k){R.add(O,"Games on the tour · "+it.label,gdLine(Object.assign({},it,{says:k,saysAud:null,saysBack:null,pick:null}),false,{aud:""}))})});
+  R.auds(function(){Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id];if(!it||it.form!=="beat"||/^(dontsay|findwall)$/.test(it.id))return;gdLineKeys(it).forEach(function(k){R.add(O,"Games on the tour · "+it.label,gdLine(Object.assign({},it,{says:k,saysBack:null,pick:null}),false,{}))})})});
   Object.keys(D.tour.tourQ||{}).forEach(function(id){var q=D.tour.tourQ[id];if(!q)return;var st=id.replace(/^g/,"");R.add(O,"The quiz · its question at step "+st,wordIn(q.q,l));var why=wordIn(q.why,l),an=wordIn((q.a||[])[+q.ok],l);
     if(an){R.add(O,"The quiz · a wrong answer at step "+st,tx("tour_wrong").replace("{answer}",an).replace("{why}",why));R.add(O,"The quiz · Not sure at step "+st,tx("tour_unsure").replace("{answer}",an).replace("{why}",why))}});
   var qn=Math.max(3,+(D.guidance.items.quizfinale&&D.guidance.items.quizfinale.qn)||3);for(var n=2;n<=qn;n++)for(var r=0;r<=n;r++)R.add(O,"The quiz · the score "+r+" of "+n,fmt(tx(gdScoreKey(r,n)),r,n));
@@ -817,7 +835,7 @@ on("voice.lines",function(R){var l=R.lang,O="guidance/present",tx=R.tx,game=func
   R.add(O,"Guess the year · how far the guess was (“Close! Only {0} years off.”, made from the guess)",wordFor(T("(the guess's distance)","(a distância do palpite)"),l),"live");
   /* Don't say it!: its announce, then its result for every count its span can have (the word's slips in the span, the most any audience
      hears), the false taps, and the quiz's callback, each its own sentence */
-  var ww=gdWordOf(l);if(ww){R.add(O,"Don't say it! · its announce",gdLine(D.guidance.items.dontsay,false,{aud:"",thing:ww.w}));var N=0;
+  var ww=gdWordOf(l);if(ww){R.auds(function(){R.add(O,"Don't say it! · its announce",gdLine(D.guidance.items.dontsay,false,{thing:ww.w}))});var N=0;
     R.tours(function(T){if(T.point.id!=="painting"||!T.aud)return;var c=0;T.steps.forEach(function(st){if(ww.span.indexOf(st.id)<0)return;(String(stepText(st)||"").match(/\S+/g)||[]).forEach(function(w){if(gdWordHit(w,ww.w,l))c++})});N=Math.max(N,c)});
     for(var s=1;s<=N;s++){R.add(O,"Don't say it! · the result: none caught of "+s,(s===1?tx("tour_word_none1"):fmt(tx("tour_word_none"),s)));if(s>1)R.add(O,"Don't say it! · the result: all "+s+" caught",fmt(tx("tour_word_all"),s));
       for(var c=1;c<s;c++)R.add(O,"Don't say it! · the result: "+c+" of "+s+" caught",fmt(tx("tour_word_some"),s,c));

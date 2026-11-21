@@ -12,7 +12,7 @@
 function vsPoints(){var W=typeof WALLS!=="undefined"&&WALLS.ribeira?WALLS.ribeira.pois:D.wall.wallPois;return(W||[]).filter(function(p){return p.card&&POINTS[p.id]})}
 function vsName(id,lang){var p=pointOf(id);return String(wordIn(p&&p.hero&&p.hero.title,lang||"en")||id)}
 /* every line: [{where, owner, lang, text, how, n}] (n: how many places say the same words); o.lang: one language only. Each owner joins
-   voice.lines with function(R): R.lang, R.points, R.name(id), R.tx(key), R.add(owner, where, text, how), R.tours(fn) */
+   voice.lines with function(R): R.lang, R.points, R.name(id), R.tx(key), R.add(owner, where, text, how), R.tours(fn), R.auds(fn) */
 function voiceLines(o){o=o||{};var out=[],seen={},keep={aud:P.profile.audience,tm:G.tm},langs=o.lang?[o.lang]:langCodes();
   try{langs.forEach(function(l){withLang(l,function(){
     var R={lang:l,points:vsPoints(),name:function(id){return vsName(id,l)},tx:function(k){return nameFill(wordIn(D.words.tx[k],l),l)},
@@ -22,7 +22,9 @@ function voiceLines(o){o=o||{};var out=[],seen={},keep={aud:P.profile.audience,t
       tours:function(fn){R.points.forEach(function(p){var nm=vsName(p.id),T=[];
         var w=p.id==="painting"?(atTour("painting").written||(!atIsGen(D.tour.guideSteps)?D.tour.guideSteps:null)):atTour(p.id).written;if(w)T.push({point:p,name:nm,steps:w,label:"The written tour of "+nm,aud:true});
         T.push({point:p,name:nm,steps:atSteps(p.id),label:"The tour of "+nm+" (from its card)",aud:false});
-        T.forEach(function(t){(t.aud?PROFILE_AUDIENCES:[P.profile.audience]).forEach(function(a){P.profile.audience=a;t.an=t.aud&&a!==D.app.defaultAudience?" · "+AUDN[a]:"";fn(t)});P.profile.audience=keep.aud})})}};
+        T.forEach(function(t){(t.aud?PROFILE_AUDIENCES:[P.profile.audience]).forEach(function(a){P.profile.audience=a;t.an=t.aud&&a!==D.app.defaultAudience?" · "+AUDN[a]:"";fn(t)});P.profile.audience=keep.aud})})},
+      /* each audience in turn, fn(a) with the audience set: a content word is heard in each audience's own cell (the guidance's lines) */
+      auds:function(fn){PROFILE_AUDIENCES.forEach(function(a){P.profile.audience=a;fn(a)});P.profile.audience=keep.aud}};
     emit("voice.lines",R)})})}
   finally{P.profile.audience=keep.aud;G.tm=keep.tm}
   return out}

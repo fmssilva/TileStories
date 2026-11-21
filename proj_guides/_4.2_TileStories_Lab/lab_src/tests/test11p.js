@@ -120,7 +120,8 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   // ---------- [values] ----------
   const vals = JSON.parse(await R(`(function(){var keep=JSON.stringify(P.profile),r={};
     PROFILE_AUDIENCES.forEach(function(a){P.profile.audience=a;emit("profileChanged","t");var auds={};
-      Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id];if(it.auds)auds[id]=!!it.auds[a];if(it.aud)auds[id+".aud"]=it.aud===a});
+      /* since P3.5b7 the items' tags answer (a beat's audiences, an item's Only if audience) */
+      Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id],on=scopeShown(it,{audience:a,length:"classic"});if(it.form==="beat")auds[id]=on;else if(it.tags&&it.tags.aud)auds[id+".aud"]=on});
       r[a]={def:D.app.audiences[a],life:guideLife(),preset:D.app.audiences[a].guidancePreset,quizHidden:!scopeShown(byId(D.poi.card,"b_quiz")),items:auds}});
     P.profile=JSON.parse(keep);emit("profileChanged","t");return JSON.stringify(r)})()`));
   /* the base's audience definitions held the blocks each hid (empty for both); since P3.5b6 what shows is the content's tags, so the
@@ -162,12 +163,12 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
     hits = [];
   files.forEach(f => fs.readFileSync(f, 'utf8').split('\n').forEach((line, i) => { if (/SCOPE_RENAMED\s*=/.test(line)) return; pats.forEach(r => { if (r.test(line)) hits.push(path.relative(SRC, f) + ':' + (i + 1) + ' ' + r) }) }));
   ok('[none] no family or explorer audience in src/ (the one migration rule SCOPE_RENAMED apart)', hits.length === 0, hits.slice(0, 6));
-  const live = await R('JSON.stringify([PROFILE_AUDIENCES,Object.keys(D.app.audiences),Object.keys(AUDN),Object.keys(AUDICON),GD_AUDS.map(function(x){return x[0]}),GD_AUD.map(function(x){return x[0]}).filter(Boolean),' +
-    'Object.keys(D.guidance.items).reduce(function(s,id){var it=D.guidance.items[id];Object.keys(it.auds||{}).forEach(function(k){if(s.indexOf(k)<0)s.push(k)});if(it.aud&&s.indexOf(it.aud)<0)s.push(it.aud);return s},[]).sort(),' +
+  const live = await R('JSON.stringify([PROFILE_AUDIENCES,Object.keys(D.app.audiences),Object.keys(AUDN),Object.keys(AUDICON),GD_AUDS.map(function(x){return x[0]}),scopeOptions("audience"),' +
+    'Object.keys(D.guidance.items).reduce(function(s,id){var it=D.guidance.items[id];(it.tags&&it.tags.aud||[]).forEach(function(k){if(s.indexOf(k)<0&&PROFILE_AUDIENCES.indexOf(k)<0)s.push(k)});return s},[]).sort(),' +
     'Object.keys(D.words.tx).filter(function(k){return/^aud_(family|explorer)/.test(k)}),Object.keys(byId(D.poi.story,"r2").c.text).map(function(k){return k.split("|")[1]}).filter(function(a){return PROFILE_AUDIENCES.indexOf(a)<0}),' +
     'Object.keys(D.guide.azuStyle).concat(Object.keys(D.guide.azuModel)).filter(function(k){return!/^audience:(expert|fun)$/.test(k)}),D.app.defaultAudience])');
   ok('[none] the page\'s audience lists are Expert · Fun only (the profile, the definitions, the names, the icons, the guidance, the words, the cells), the default Expert',
-    live === JSON.stringify([['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], [], [], [], 'expert']), live);
+    live === JSON.stringify([['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], [], [], [], [], 'expert']), live);
 
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log((fails ? 'FAILED ' + fails : 'ALL PASS') + '  (' + Math.round((Date.now() - T0) / 1000) + ' s)');

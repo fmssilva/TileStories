@@ -8,16 +8,14 @@
 function mascotName(lang){return String(wordFor(D.words.tx.mascot_called,lang||langNow().lang)).trim()||"Azu"}
 /* ----- the first introduction (guide_intro): what the mascot says the very first time it talks, before the tour's first step. {name} is
    its name, {ask} the control the visitor sees at that moment to ask (introAsk: the panel as it looks then), {0} the point (optional).
-   A draft from AI plays only once Reviewed is ticked for its language; until then the visitor hears the last reviewed words ----- */
-D.guide.introRev={en:true,pt:true};D.guide.introOk={};
+   A draft from AI is written in its cell with the word box's AI-draft mark ("AI draft · to review", Still right clears it: merge P3.5b7,
+   call 42 c), as every word's draft (editor/kit.js kWordsDraft): a passive mark, the phone says the cell as it is ----- */
 /* the control to name, as the screen looks when the introduction plays: the dock at Mini shows its arrow (Player sheet: the mascot's
    face opens it), Open shows the microphone, Compact the ✦; the classic panel (no dock) its Ask button */
 function introAsk(){if(typeof dockOn==="function"&&!dockOn())return"intro_ask_button";var h=ui.dockH&&G.on?ui.dockH:D.guide.dockStart||"mini";
   if(h==="compact")return"intro_ask_star";if(h==="peek"||h==="full"||h==="open")return"intro_ask_mic";return D.guide.look==="player"?"intro_ask_face":"intro_ask_arrow"}
 var INTRO_ASKS=["intro_ask_arrow","intro_ask_face","intro_ask_mic","intro_ask_star","intro_ask_button"];
-function introWords(lang){var rev=D.guide.introRev||{},t=String(wordFor(D.words.tx.guide_intro,lang));
-  if(rev[lang]===false){var ok=D.guide.introOk[lang];t=ok!=null?ok:introDefault(lang)}return t}
-function introDefault(lang){try{var z=JSON.parse(TX0).guide_intro||{};return z[lang]||""}catch(e){return""}}
+function introWords(lang){return String(wordFor(D.words.tx.guide_intro,lang))}
 function introLine(lang,point,ask){var t=nameFill(introWords(lang),lang).replace(/\{ask\}/g,wordIn(D.words.tx[ask||introAsk()],lang));return nameIn(t,"{0}",point==null?pointName():point,lang)}
 /* the step the person (guide/person.js) and the plan (guidance/service.js) put first */
 function introStep(){var p=pointName();return{id:"intro",view:"card",ref:"hero",act:"intro",text:T(introLine("en",p),introLine("pt",p))}}
@@ -27,19 +25,19 @@ function introDraft(l){if(typeof sampleFn!=="function"||!sampleFn){ui.mpNote="AI
     ". Two short sentences, about 20 words in all (8 seconds aloud): warm, human, a little exciting, never robotic, never \"Now\". Say its name. Then invite the visitor to ask anything by tapping {ask} (keep {ask} exactly: the app puts the control's name there). Return JSON: {\"text\":\"…\"}.";
   sampleFn(prompt,{modelTier:"quick"}).then(function(r){var j=null;try{j=JSON.parse(String(r.text).replace(/^[^{]*/,"").replace(/[^}]*$/,""))}catch(x){}ui.mpBusy=null;
     if(!j||!j.text||j.text.indexOf("{ask}")<0){ui.mpNote="The draft did not come back with {ask}: nothing changed.";renderEditor();return}
-    if(D.guide.introRev[l]!==false)D.guide.introOk[l]=wordFor(D.words.tx.guide_intro,l);kWordSet(D.words.tx.guide_intro,l,String(j.text).trim());D.guide.introRev[l]=false;ui.mpNote="AI draft ("+l.toUpperCase()+"): not reviewed, so the visitor still hears the reviewed words.";renderEditor()})
+    var w=D.words.tx.guide_intro,at=kWordAt(l);kWordSet(w,l,String(j.text).trim());w.ai=w.ai||{};w.ai[at.lang+"|"+at.audience]={flags:[]};ui.mpNote="";renderEditor()})
   .catch(function(e){ui.mpBusy=null;ui.mpNote="The draft failed ("+(e&&e.message||"error")+").";renderEditor()})}
 /* ----- the rows: Who (made here), a line with no recording (Voice), speech on screen's note; the source foldout s7who, placed by GUIDE_PLAN ----- */
 COMP.s7who=["Guide","Who"];
 function mpPlay(k){return'<span class="atin"><button class="atplay" type="button" data-mpdemo="'+k+'" title="Show it on the phone" aria-label="Show it on the phone">&#9656;</button></span>'}
 function mpTx(k,area){return kWords(D.words.tx[k],function(l){return'data-tx="'+k+'|'+l+'" aria-label="'+esc((TXP[k]||k)+" ("+langNameEn(l)+")")+'"'},{rows:area?3:0})}
-on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var s7=innerOf(d,"s7");if(!s7)return d.innerHTML;var rv=D.guide.introRev||{};
+on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var s7=innerOf(d,"s7");if(!s7)return d.innerHTML;
   var name=row("Name",'<div class="mpname">'+mpTx("mascot_called")+mpPlay("name")+'</div>',
       "The mascot's name, in the scope bar's language (each language its own). The guide's words say {name} and the visitor reads this name there: the guide panel and its ask field, the ✦'s name, Ask about the view's pill, the games' cards, the first introduction, What next?. The Editor always says “the mascot”. Unity: MascotProfile.displayName, a CardStrings entry per language.");
   var intro=row("First introduction",'<div class="mpintro">'+[kWordsLang()].map(function(l){return'<div class="mpil">'+mpTx("guide_intro",true)+
-        '<div class="btnrow"><button class="ubtn sm" type="button" data-mpai="'+l+'">'+(ui.mpBusy===l?"Drafting…":"Draft with AI")+'</button><span class="ovrev">'+onOffKey("data-mprev",l,rv[l]!==false,["Reviewed","Not yet"])+'</span>'+mpPlay("intro")+'</div>'+
-        '<div class="uses mpnow" data-mpnow="'+l+'">'+(rv[l]===false?"Not reviewed: the visitor hears the reviewed words. ":"")+"Said now: “"+esc(introLine(l,null))+'”</div></div>'}).join("")+'</div>'+(ui.mpNote?'<div class="note">'+esc(ui.mpNote)+'</div>':""),
-      "What the mascot says the very first time it talks, before the tour's first step (Moments › Introduction says when: the first tour or every tour). Two short sentences, about 8 s, warm and in its own name. {name}: its name; {ask}: the control the visitor sees at that moment to ask (the panel's arrow at Mini, the microphone when it is open, the ✦ at Compact, the Ask button of the classic panel; Languages & Terms › intro_ask_*); {0}: the point, if wanted. Draft with AI writes a draft in that language, never played until Reviewed is ticked (the AI runs inside the published Lab only). Recorded in the chosen voice: Voice › Coverage lists it if the words change.");
+        '<div class="btnrow"><button class="ubtn sm" type="button" data-mpai="'+l+'">'+(ui.mpBusy===l?"Drafting…":"Draft with AI")+'</button>'+mpPlay("intro")+'</div>'+
+        '<div class="uses mpnow" data-mpnow="'+l+'">'+"Said now: “"+esc(introLine(l,null))+'”</div></div>'}).join("")+'</div>'+(ui.mpNote?'<div class="note">'+esc(ui.mpNote)+'</div>':""),
+      "What the mascot says the very first time it talks, before the tour's first step (Moments › Introduction says when: the first tour or every tour). Two short sentences, about 8 s, warm and in its own name. {name}: its name; {ask}: the control the visitor sees at that moment to ask (the panel's arrow at Mini, the microphone when it is open, the ✦ at Compact, the Ask button of the classic panel; Languages & Terms › intro_ask_*); {0}: the point, if wanted. Draft with AI writes a draft in that language and the scope bar's audience, marked on its box “AI draft · to review” until Still right (the AI runs inside the published Lab only). Recorded in the chosen voice: Voice › Coverage lists it if the words change.");
   var where=row("Where the name shows",'<span class="uses">The guide panel (its name, “Ask '+esc(mascotName())+' anything”), the ✦'+"'"+'s name for screen readers, Ask about the view'+"'"+'s pill, the games'+"'"+' cards (“'+esc(mascotName().toUpperCase())+' · QUIZ”), the first introduction, What next?'+"'"+'s offers, Ask'+"'"+'s answers (the model is told its name).</span>'+mpPlay("where"),
       "Each place the visitor reads or hears the mascot's name, all from Name above ({name} in the words). The ▸ opens the guide panel, where the name shows.");
   s7.insertAdjacentHTML("beforeend",fo("s7who",'Who <span class="sub">· its name and its first words</span>',null,name+intro+where,2));
@@ -49,7 +47,6 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
   return d.innerHTML});
 function mpGo(id,t){return'<button class="ubtn sm" type="button" data-goto="'+id+'">'+esc(t)+' &#8250;</button>'}
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-mpai],[data-mpdemo]");if(!t)return;e.stopPropagation();if(t.dataset.mpai){introDraft(t.dataset.mpai);return}showRowDemo("mp:"+t.dataset.mpdemo)},true);
-ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.mprev)return;e.stopImmediatePropagation();var l=t.dataset.mprev;D.guide.introRev[l]=t.checked;if(t.checked){delete D.guide.introOk[l]}ui.mpNote="";renderEditor()},true);
 /* each row's demo: the name on the open panel; the introduction played; a line with no recording said (Speaking now names its voice) */
 rowDemos({"mp:name":{tour:"g1",dock:"peek",ring:".gd-who|.gd-eye|.gdock"},"mp:where":{tour:"g1",dock:"peek",ring:".gd-who|.gd-eye|.gdock"},"mp:intro":{tour:true,intro:true,ring:".mascot|.gdock"}});
 /* the voice registry (services/voice-coverage.js): the first introduction, for each control it may name, with each point when it says {0} */

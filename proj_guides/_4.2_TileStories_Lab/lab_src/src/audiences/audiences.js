@@ -18,7 +18,9 @@ var AUD_WHERE=[["start","At the app's start"],["card","On the first card"],["nev
    over each item's ShownTags ----- */
 // The item a ref names on the open point: a block ("b:<id>"), a story row ("r:<id>"), a step ("g:<id>"), a place ("p:<id>"); null for
 // any other ref (the hero, a section: nothing to restrict)
-function tagItem(ref){var m=/^([brgp]):(.+)$/.exec(String(ref||""));if(!m)return null;
+// A card section ("s:<id>"), a guidance item ("gi:<id>") or group ("gg:<id>") too (merge P3.5b7)
+function tagItem(ref){var m=/^(b|r|g|p|s|gi|gg):(.+)$/.exec(String(ref||""));if(!m)return null;
+  if(m[1]==="gi")return D.guidance.items[m[2]]||null;if(m[1]==="gg")return gdGroupById(m[2]);if(m[1]==="s")return byId(D.card.sections,m[2])||null;
   return byId(m[1]==="b"?D.poi.card:m[1]==="r"?D.poi.story:m[1]==="g"?(ui.fullSteps||D.tour.guideSteps):(D.wall.wallPois||[]),m[2])||null}
 /* a step is told when its own tags and the block or row it shows are shown to this visitor; then the other modules' rules (stepFits.ok) */
 function stepFits(st){var ctx=scopeNow(),ok=scopeShown(st,ctx)&&scopeShown(tagItem(st.ref),ctx);return pipe("stepFits.ok",ok,st)}

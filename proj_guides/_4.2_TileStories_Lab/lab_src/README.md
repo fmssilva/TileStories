@@ -114,7 +114,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
 - **Publish** (a page plus its files, to the Lab's one artifact; the Architect publishes):
   1. `python build.py`, green (the structure check 0, the lint holding); `python ../voicebench/pack.py azure-ryan-duarte` when its
      lines changed (`../voicebench/README.md`, "Publishing").
-  2. `python tools/publish.py --json <file>`: first the build's three checks (`build.py`'s `CHECKS`: the structure check, the Unity lint,
+  2. `python tools/publish.py --json <file>`: first the build's four checks (`build.py`'s `CHECKS`: the JavaScript syntax (`node --check` on every file of src/ and tests/), the structure check, the Unity lint,
      the theme's ratchet); when one fails it refuses and writes nothing (the same for `--stage`). Then the publish list, at the paths the
      page asks for: `tilestories-lab.html`, `assets/...`
      (the pictures, the mascot's thumbnails and its models as `<id>.glb.js`: the host serves no `.glb`), `voicebench/out/voicesets.js`, `packs.js`, a packed set's `pack-N.js` (its
@@ -767,6 +767,19 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     first sentence over the limit: Kept whole says Expert's r2 in full with its "runs long" mark, Cut with "…" cuts it; [none] no
     hidden[, step len, shortTour, deepDive or Keep / Skip store in src/. `MUTATE=1` (the reader ignoring the audiences, Deep-only shown on
     Classic, Kept whole cutting) turns [same], [tags], [edit] and [long] red.
+    `tests/test11t.js` (about 4 min): merge P3.5b7, the guidance's own columns into the framework (D3 A, call 33 f; calls 42 c, 43):
+    [same] for each of the 6 combinations Simulate a visit gives every scripted visitor its timeline at the round's HEAD and a tour's
+    plan is the same, and every guidance word Expert and Fun hear in EN and PT is the HEAD word (`tests/test11t_base.json`, `RECORD=1`
+    on a `git archive` of HEAD); an older config (Per audience lines, an item's audience, a beat's audiences and tour length, the three
+    caps, a section's shown) migrates on load and gives the same; [words] a tip's Says typed on Fun · PT by real keys writes its pt|fun
+    cell only, no Per audience line or "+ Expert / + Fun" button left; [tags] a real click tags Tap a marker Expert only: it never plays
+    on Fun (the simulator, the scheduler's reason), its chip and its dimmed row; At most a tour edited on Quick (a real key) changes
+    Quick's cell only; the group's Shown gates the tour's plan; [less] Show less on an App tip (real taps) opens the Tips levels, the
+    level picked is the one Settings › Tips shows and the scheduler reads, never on a Content or Fun tip; [section] Stories tagged Deep
+    only leaves the card and the bar on Quick, its chip and dimmed row, back on Deep; [azu] the mascot 0 px over the words at Expert's
+    r2 step (light, dark); [none] no `auds`, `saysAud`, `tourLen`, `perQuick`, `perDeep`, "+ Expert / + Fun" button, the introduction's
+    review flag or a section's `shown` in src/. `MUTATE=1` (a guidance item that ignores its tags, a pace number written to every visit
+    length, Show less writing a value Settings does not read) turns [same], [tags] and [less] red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

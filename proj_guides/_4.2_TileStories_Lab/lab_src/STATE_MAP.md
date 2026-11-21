@@ -58,7 +58,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `guidance` | the guidance catalogue: every tip, remark, walkthrough and page, its group, gaps and presets | `D.guidance` | new: GuidanceCatalog asset (guess) | guidance/catalog, guidance/editor, guidance/scenes, guidance/service |
 | `cardCfg` | the card's container: on, the opening stop, heights, layout, the top band, audio rules | `D.card.cardCfg` | config.json card_settings (CardConfigData.CardSettings) | card/controls, card/sections |
 | `secCfg` | the sections' look: open or cards, the start, dividers, colour, glass and rim | `D.card.secCfg` | config.json card_settings.sections (CardSectionSettings) | card/block-looks, card/blocks, card/sections |
-| `sections` | the sections: name, icon, colour, shown on the bar, start, their block kinds | `D.card.sections` | config.json card_settings.sections (CardSectionSettings) | card/sections, phone/settings |
+| `sections` | the sections: name, icon, colour, its tags (who sees it), on the bar (`onBar`), start, their block kinds | `D.card.sections` | config.json card_settings.sections (CardSectionSettings) | card/sections, phone/settings |
 | `ctl` | the card controls: the Navigation Bar, jump, Open Row, breadcrumb, Previous / Next, Locate, sticky action, contents, terms, viewer, player | `D.card.ctl` | config.json card_settings.components (CardComponentSettings) and .locate (CardLocateSettings) | card/controls, card/sections |
 | `blockDefs` | each block kind's defaults (entrance, tap, open row, page, chrome, options) | `D.card.blockDefs` | config.json card_settings: the Block Library (guess) | card/blocks |
 | (new, merge P3.2) | the UI components' options the author picks once for the app (a button's shape, the selected chip's style, the toasts' place...), each set by `componentDef` from its option's default | `D.app.components.<id>.<key>` | each component's options in Unity (`Runtime/UI/Components/<Name>View`; guess: one options asset, `config.json` app settings) | components/registry (the defaults), editor/app-tab (the rows) |
@@ -97,7 +97,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | (new, P3.5b2a) | the visitor's defaults with no other home: the audience and the visit length a new visitor starts on (App › 1.1 › The visitor's defaults; the style and the mode are `D.app.theme.style` / `.mode`, the language `D.wall.langs.opensIn`; `profileDefaults()` reads all five) | `D.app.defaultAudience`, `D.app.defaultLength` | `AudienceSettings` / `TimeSettings` default (guess) | core/profile, editor/app-tab |
 | `aud.seen` | the visitor answered Who's exploring (or skipped it) | `P.profile.asked` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | audiences/audiences, guidance/service |
 | (new) times | each visit length's definition, in order (the shortest first): about how long; what each shows is the content's tags (below), never a flag here | `D.app.times.<quick\|classic\|deep>` | config.json app settings: TimeSettings (guess) | core/profile (defaults), editor/app-tab (App › Profiles › Time) |
-| `tx` | the texts: every interface word, its language cells (`{en, pt}`, the kind `ui`; the mascot's introduction a content word: its four cells) | `D.words.tx` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) | card/languages, core/words, guidance/editor, guide/autotour, guide/mascot-profile |
+| `tx` | the texts: every interface word, its language cells (`{en, pt}`, the kind `ui`; the mascot's introduction and every word a guidance item owns content words: their four cells) | `D.words.tx` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) | card/languages, core/words, guidance/editor, guide/autotour, guide/mascot-profile |
 | `texts` | the Card Texts table (Shared Content) | `D.words.texts` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `glossary` | the Glossary table (Shared Content) | `D.words.glossary` | CardStrings.asset (CardStringTable; and the app's and the wall's tables) (guess) | card/sections |
 | `vis` | the visitor's Settings: split. The profile's part is `P.profile` (below), the guide's `P.guide` (above); left: haptics and sounds (`feedback`) | `P.vis` | -- (the visitor's profile on the phone: PlayerPrefs; guess) | card/controls, phone/feedback, phone/settings |
@@ -242,11 +242,14 @@ Unity: the ProfileValues service (a cell table per field) over the ScopeDimensio
 | `D.card.secCfg.{start, divSec, divider, motion}`, `D.card.sections.*.start`, `D.card.cardCfg.topBand` | design: Style · Mode (a named look; call 37 a moved it from Style · Audience) | 4 each | the shipped value in every cell; an older table keyed by the three audiences re-keyed to Explorer's of its style |
 | `D.guide.azuStyle`, `D.guide.azuModel` | the row's own: Audience (who the visitor meets, whatever the style) | 2 each (4: Expert, Fun) | the guide's mascot in every cell; each audience's character (`D.app.audiences.<a>.character`, gone, all "Same as the guide") into its own cells |
 | The content's words (merge P3.5b5): `D.poi.story.*.c.<f>` and `.slots.*.<f>`, `D.poi.card.*.c.<f>`, `D.wall.terms.*.page.*.c.<f>` (every word field of an element kind, `FIELDS` ltext / litems), `D.poi.card.*.orw`, `D.poi.hero.{title, eyebrow, line}`, `D.card.sections.*.name`, `D.tour.guideSteps.*.{text, more, after}` (and a written tour's, `D.tour.tours.*.written.*`), `D.tour.tourQ.*.{q, a.*, why, hint}`, `D.tour.tourGuess.*.q`, `D.tour.tourFind.thing`, `D.tour.guideAsks.*`, `D.guide.teQs.*.*`, `D.wall.terms.*.def`, `D.wall.lenses.*.name`, `D.words.tx.guide_intro` | words: Language · Audience | 4 each (en, pt × Expert, Fun) | today's text in every audience's cells; Fun's own words (`D.words.ov`, gone) in Fun's cells (r2, r4, g0; r9's unreviewed AI draft, never shown, did not carry) |
+| `D.words.tx.<k>`, every word a guidance item owns (its Says and their variants, a returning visit's line, its chips, titles and Things to try rows; `TXOWN` "gd:i:<id>", declared one by one by `guidance/catalog.js`, a new item's words too) | words: Language · Audience (merge P3.5b7) | 4 each | each language's text in both audiences' cells; an item's line for one audience (`saysAud`, gone) into that audience's cells of each of its Says words, the variant's word gone (the quiz promise's Expert words, "Want three tough questions at the end?", are tour_promise's Expert cells) |
+| `D.guidance.kinds.*.groups.*.perTour` (On the tour's At most a tour) | the row's own: Visit length | 3 (Quick 2, Classic 3, Deep 5) | `perTour` (Classic's), `perQuick` and `perDeep` (gone) into the cells of their visit length |
 | `D.words.tx.*` (the rest) | ui: Language | 2 each | nothing moved: `{en, pt}` is its cells |
 
 **What shows: the tags** (merge P3.5b6, call 34; `core/scope.js`). What shows is never a cell: the author writes the full version once
 and restricts it. Each block (`D.poi.card[i].tags`), story row (`D.poi.story[i].tags`), guide step (`D.tour.guideSteps[i].tags`, a written
-tour's `D.tour.tours.<poi>.written[i].tags`) and place (`D.wall.wallPois[i].tags`) carries one tag set `{len, aud}`: `len`, the visit
+tour's `D.tour.tours.<poi>.written[i].tags`), place (`D.wall.wallPois[i].tags`), card section (`D.card.sections[i].tags`), guidance
+item (`D.guidance.items.<id>.tags`) and guidance group (`D.guidance.kinds[k].groups[g].tags`) carries one tag set `{len, aud}`: `len`, the visit
 length it is shown from (an option of `D.app.times` in their order: `"classic"` From Classic, the last option Deep only; From Quick is no
 key), or `"none"` (Never: on no visit, a step's old Skip); `aud`, the audiences it is for (a list, never empty; all of them is no key). No
 tags means every visit length and every audience, so a new item is for everyone. Topics join as `tags.topics` in P4 (today
@@ -254,11 +257,16 @@ tags means every visit length and every audience, so a new item is for everyone.
 reason; `scopeShownSome` asks it over every option: a step at rest); one write, `scopeTagSet(item, dim, v)` (Editor › each item's Shown,
 `editor/kit.js` kTags). Its readers: the tour's steps (`audiences/audiences.js` stepFits: the step's tags and the block or row it shows),
 the card's blocks and the story's rows (the class `tagout`), Tell me more's tour lover (`guide/tell-more.js` tmLover: a Deep-only item
-shown), the places (`world/camera-ask.js` camView, `guide/tour-end.js` teNear), the saved place's and the tour end's steps at rest.
+shown), the places (`world/camera-ask.js` camView, `guide/tour-end.js` teNear), the saved place's and the tour end's steps at rest, the
+card's sections (`card/controls.js` shownOnCard / shownOnBar), the guidance's items and groups (`guidance/scheduler.js` gdCheck with the
+visit's length and audience, gdPlanOn with the tour's; the treasure hunt is Fun only).
 **The migration** (`scopeTagsMigrate`, run first by `scopeExpandAll`, no alias): `D.app.audiences.<a>.hidden[ref]` leaves that audience
 out of the block's or row's `aud` (on every point that has it; hidden for both: Never); a step's `len` "notquick" becomes From Classic,
 "deep" Deep only; a step's `skip` (Keep / Skip, call 21) becomes Never; `D.app.times.<k>.shortTour` / `deepDive` go (Quick shows the
-items from Quick; Deep adds the Deep-only items and starts a tour lover's Tell me more deep). Unity: a ShownTags struct on
+items from Quick; Deep adds the Deep-only items and starts a tour lover's Tell me more deep); a guidance item's Only if audience (`aud`),
+a beat's audiences (`auds`) and tour length (`tourLen`: Not on Quick its From Classic, Deep only its Deep only) and On the tour's
+audiences (`auds`) become their tags; a section's `shown` its tags (Hidden: Never) and `onBar` (On the card only: Off); the
+introduction's `D.guide.introRev` / `introOk` the word box's AI-draft mark. Unity: a ShownTags struct on
 BlockInstanceData, StoryRow, GuideStep and the POI, read by one ShownRule.
 
 **The stores that wait** (not declared yet; their readers keep them until their round):
@@ -266,8 +274,8 @@ BlockInstanceData, StoryRow, GuideStep and the POI, read by one ShownRule.
   (call 36 c: the dimensions are independent; each starts on its own visitor default, App › 1.1).
 - Language only, as data keyed by language (not words): Don't say it!'s word and span (`D.tour.tourWord.<lang>`, picked from each
   language's told text), the wall's point names (identity fields), a step's cue labels (`cues.*.at`), the glossary table.
-- A section's Shown (`D.card.sections.*.shown`, a point's `D.poi.poiSec`): a plain switch for every visitor, not a tag yet.
-- The guidance's own per-audience columns (`auds`, `aud`, `saysAud`, `tourLen`, `perQuick` / `perDeep`): P3.5b7.
+- A point's own hide of a section (`D.poi.poiSec`, Places › 3.3.7 › Sections on this card): the card's composition at that point, not
+  who sees it, so not a tag.
 - The theme's token sets per look and mode (Free colours, the display face per look): the ThemeAsset itself is keyed by style and mode.
 
 ## Editor homes that moved before their data (merge P3.5a, EDITOR_MIGRATION_MAP §6 Q7)

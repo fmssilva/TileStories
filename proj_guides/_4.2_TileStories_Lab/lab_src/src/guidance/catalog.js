@@ -21,6 +21,9 @@
 D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,learnIgnore:true,learnDismiss:true,fewer:true,remember:true,
   /* round 9: Things to try in the ✦ menu (Overall › The visitor's controls; Settings › The guide always links it) */
   tryMenu:true,
+  /* merge P3.5b7 (call 33 f): an App tip carries Show less, which opens the Tips levels (All · Essentials only · Off), the same value as
+     Settings › The guide › Tips (Overall › The visitor's controls) */
+  showLess:true,
   /* round 5: Talkativeness (Quiet / Balanced / Chatty), the preset last chosen (First visit: these values), the Mix along the visit (each kind's
      weight at s = 0 / 0.3 / 1; Fun's row weighs Fun's items since round 7) */
   talk:"balanced",preset:"first",mix:{app:[70,40,15],content:[25,50,60],fun:[5,10,25]},
@@ -46,9 +49,10 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
        scheduler's own gate, never an option. Moments: today's caps (once a card each, the group 5 min apart); Play: each on its own */
     {id:"fun",name:"Fun",spoken:"bubble",on:true,cap:4,gap:300,solemnOff:true,groups:[
       /* round 12: Fun › On the tour (it took Moments' place: the water break and the cookie moved in). Its own rhythm (the tour's, never
-         Fun's visit cap): one beat per 75 s of narration (every, 60-120), at most 3 a tour (perTour; Short 2, Deep 5), the opening and the
-         finale included; who gets it (auds: Expert, Fun). Liveliness is Azu › Liveliness (Calm: only the items Calm too) */
-      {id:"ontour",name:"On the tour",mode:"all",on:true,weight:1,cap:0,gap:0,tour:true,life:"azu",every:75,perTour:3,perQuick:2,perDeep:5,auds:{expert:true,fun:true},items:["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"]},
+         Fun's visit cap): one beat per 75 s of narration (every, 60-120), at most a tour by the visit length (perTour, a cell per visit
+         length: Quick 2, Classic 3, Deep 5; merge P3.5b7), the opening and the finale included; who gets it: its tags (none: everyone).
+         Liveliness is Azu › Liveliness (Calm: only the items Calm too) */
+      {id:"ontour",name:"On the tour",mode:"all",on:true,weight:1,cap:0,gap:0,tour:true,life:"azu",every:75,perTour:{"length:quick":2,"length:classic":3,"length:deep":5},items:["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"]},
       {id:"play",name:"Play",mode:"all",on:true,weight:1,cap:0,gap:0,items:["joke","ptjoke","hunt","season"]}]}],
   items:{
     /* Opening message: the visit's first words, beside Azu at the ✦; Essential (skips the breathing room and the limits); once a visit */
@@ -145,21 +149,21 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
        date a fan in June-September or a scarf in December-February, never the same prop twice in a visit), then Go on / A question first
        (8 s: Go on). The cookie, a breather variant before the last step (only in a tour without the breather). Guess the year: before
        the step that holds a year (Places › Guide script: its guess), a slider, Tell me, the answer after that step ----- */
-    quizpromise:{id:"quizpromise",label:"The quiz promise",on:true,kind:"fun",group:"ontour",form:"beat",beat:"promise",says:"tour_promise",saysAud:{expert:"tour_promise_expert"},spoken:"kind",
+    quizpromise:{id:"quizpromise",label:"The quiz promise",on:true,kind:"fun",group:"ontour",form:"beat",beat:"promise",says:"tour_promise",spoken:"kind",
       place:"opening",answers:"chips",waits:4,needs:"quiz",pairs:"quizfinale",scores:false,calm:true,game:true,minSteps:4,qMin:3,expert:"optin",
-      importance:4,shows:"every",tourLen:"every"},
+      importance:4,shows:"every"},
     quizfinale:{id:"quizfinale",label:"The quiz",on:true,kind:"fun",group:"ontour",form:"beat",beat:"finale",says:"tour_quiz_start",spoken:"kind",
       place:"finale",answers:"tapsay",waits:0,needs:"quiz",pairs:"quizpromise",scores:true,calm:true,game:true,qn:3,showMe:true,
-      importance:4,shows:"every",tourLen:"every"},
+      importance:4,shows:"every"},
     guessyear:{id:"guessyear",label:"Guess the year",on:true,kind:"fun",group:"ontour",form:"beat",beat:"guess",says:"tour_guess",spoken:"kind",
       place:"between",answers:"slider",waits:14,waitsFirst:4,needs:"year",scores:false,calm:true,game:true,
-      importance:3,shows:"every",tourLen:"every"},
+      importance:3,shows:"every"},
     water:{id:"water",label:"The breather",on:true,kind:"fun",group:"ontour",form:"beat",beat:"breather",prop:"water",props:"date",says:"tour_breather",spoken:"kind",
       place:"between",answers:"chips",waits:8,talkFor:60,minNarr:90,needs:"",scores:false,calm:false,game:false,
-      importance:3,shows:"visit",tourLen:"every"},
+      importance:3,shows:"visit"},
     cookie:{id:"cookie",label:"Cookie",on:true,kind:"fun",group:"ontour",form:"beat",beat:"breather",prop:"cookie",props:"fixed",says:"tour_cookie",spoken:"kind",
       place:"between",beforeEnd:true,variantOf:"water",answers:"chips",waits:8,needs:"",scores:false,calm:false,game:false,
-      importance:2,shows:"visit",tourLen:"every"},
+      importance:2,shows:"visit"},
     /* ----- round 13, Fun › On the tour (research_tour_entertainment.md 4.4, 4.7, 5.4). Don't say it!: In a step (its first use), a game
        inside a span of 1-2 steps: announced at the seam before the span (Let's play / Not now for 4 s; waiting is Let's play), the word
        card pinned beside Azu while the span is told, each slip (the word in the narration) opening a tap window from its start to its end +
@@ -170,11 +174,11 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
        only (a tour of a card whose point is on the wall in view), the card lowered, a seek ring in the middle; the point settled in the
        middle 1.2 s is "That's it!"; a hint after 10 s from the point's direction; I give up (and after 20 s) Azu walks to it ----- */
     dontsay:{id:"dontsay",label:"Don't say it!",on:true,kind:"fun",group:"ontour",form:"beat",beat:"word",says:"tour_word",spoken:"kind",
-      place:"instep",answers:"tapazu",waits:4,needs:"word",scores:true,calm:false,game:true,srPath:false,auds:{expert:true,fun:true},
-      tapWin:2.5,falseTaps:"nope",slipBack:true,importance:3,shows:"every",tourLen:"every"},
+      place:"instep",answers:"tapazu",waits:4,needs:"word",scores:true,calm:false,game:true,srPath:false,
+      tapWin:2.5,falseTaps:"nope",slipBack:true,importance:3,shows:"every"},
     findwall:{id:"findwall",label:"Find it on the wall",on:true,kind:"fun",group:"ontour",form:"beat",beat:"find",says:"tour_find",spoken:"kind",
       place:"between",answers:"aim",waits:4,needs:"wall",scores:false,calm:true,game:true,giveUp:20,hintAfter:10,
-      importance:3,shows:"every",tourLen:"every"},
+      importance:3,shows:"every"},
     /* ----- Fun › Play. A joke (it was Azu's joke every third poke): its variants Azu's jokes, the least seen shows; after 3 pokes on Azu
        since it last showed (as before), or rarely at a pause late in the visit (from 10:00, once a visit: latePause); Lively only; a
        bubble at the ✦; never in a tour. After pokes it answers the visitor (as Azu's bubble did): the breathing room and Fun's gap neither hold
@@ -192,7 +196,7 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
        the point Ask about the view's hunt asks for, camHuntPick); its chip or a tap starts that hunt (G.cam.hunt, no copy); done when a
        treasure is found */
     hunt:{id:"hunt",label:"Treasure hunt?",on:true,kind:"fun",group:"play",form:"invitation",says:"gd_hunt",spoken:"kind",button:"hunt",
-      about:"nothing",mustSee:false,goes:"stays",points:false,focus:"none",tap:"hunt",when:"pause",screen:"wall",aud:"fun",hasUsed:"card",
+      about:"nothing",mustSee:false,goes:"stays",points:false,focus:"none",tap:"hunt",when:"pause",screen:"wall",tags:{aud:["fun"]},hasUsed:"card",
       importance:3,essential:false,shows:"visit",max:1,again:0,doneWhen:"hunt",teaches:"hunt",onScreen:"auto",duringTour:"never",along:"kind"},
     /* Seasonal (one of these): each line has its window of dates (From, To: MM-DD, a window may run over the new year); the one that holds
        today shows (Test › Today is tries each). A Solemn day's line (1 November: the 1755 earthquake) is a remembrance, never
@@ -312,7 +316,7 @@ function gdCurve(p,s){s=Math.max(0,Math.min(1,+s||0));return s<=0.3?p[0]+(p[1]-p
    arguments): the scheduler's input, its tie-break and an In order group's sequence */
 function gdItems(defs){var out=[],s=gdInForce();D.guidance.kinds.forEach(function(k){var kv=s.kinds[k.id]||{cap:k.cap,gap:k.gap};k.groups.forEach(function(g){if((g.pulled||g.launch)&&!defs)return;g.items.forEach(function(id){var it=D.guidance.items[id];if(!it)return;
   /* a pulled group (How to use the card) is never the scheduler's: only the Editor's list (defs) holds its steps */
-  var o=Object.assign({},it,{groupMode:g.mode,groupName:g.name,groupOn:g.on!==false,groupPulled:!!g.pulled,groupWeight:g.weight==null?1:+g.weight,groupCap:+g.cap||0,groupGap:+g.gap||0,kindName:k.name,kindOn:k.on!==false,kindCap:gdLimitNow(kv.cap,s),kindGap:+kv.gap||0,kindSpoken:k.spoken,kindMix:gdMix(k.id,s),kindSolemnOff:k.solemnOff===true,onTour:!!g.tour,groupLife:g.life||""});
+  var o=Object.assign({},it,{groupMode:g.mode,groupName:g.name,groupOn:g.on!==false,groupPulled:!!g.pulled,groupWeight:g.weight==null?1:+g.weight,groupCap:+g.cap||0,groupGap:+g.gap||0,kindName:k.name,kindOn:k.on!==false,kindCap:gdLimitNow(kv.cap,s),kindGap:+kv.gap||0,kindSpoken:k.spoken,kindMix:gdMix(k.id,s),kindSolemnOff:k.solemnOff===true,onTour:!!g.tour,groupLife:g.life||"",groupTags:g.tags||null});
   /* a per-point item: one for each point of the wall in view, its id and label naming the point, each with its own memory */
   if(it.perPoint&&!defs)(D.wall.wallPois||[]).forEach(function(p){var n=L(p.name),x={id:it.id+":"+p.id,base:it.id,point:p.id,pointName:n,card:!!p.card,label:it.label.replace(/\{point\}/g,n)};if(it.ptJokes)x.jokes=gdPtJokes(p.id);out.push(Object.assign({},o,x))});
   else out.push(o)})})});return out}
@@ -332,13 +336,14 @@ function gdGroupById(id){var g=null;D.guidance.kinds.forEach(function(k){k.group
    point's tour; {button}: the ✦, or the word when the guide's button shows Azu's face or the word) */
 /* round 7: the key of the line it says: a seasonal line, the one whose window holds today; a point's joke, its own in turn (none: no line);
    with pick "least" (A joke), the variant this visitor has seen least (ties: the first) */
-function gdLineKey(it,returning,slots){slots=slots||{};var a=slots.aud!==undefined?slots.aud:audienceNow(),ak=it.saysAud&&it.saysAud[a];
+function gdLineKey(it,returning,slots){slots=slots||{};
   if(it.seasons){var sv=gdSeasonOf(it,slots.today||gdTodayMD());return sv?sv.says:""}
   if(it.ptJokes){var js=slots.jokes||it.jokes||gdPtJokes(it.point);return js.length?js[(+slots.n||0)%js.length]:""}
   /* round 8: right after the first pages the visit's first words are Straight to the wall's short line (slots.pagesLine: the page's Says) */
   if(slots.pagesLine&&!returning&&gdHasWords(slots.pagesLine))return slots.pagesLine;
-  /* round 6: the returning visitor's line, else the audience's own line (when it has words), else Says (its variants in turn) */
-  var k=returning&&it.saysBack&&gdHasWords(it.saysBack)?it.saysBack:ak&&gdHasWords(ak)?ak:it.says;
+  /* round 6: a returning visit's line (a variant on the tip: the visit's history, not who the visitor is), else Says (its variants in
+     turn). Each word is read in the visitor's audience: its line for an audience is the word's own cell (merge P3.5b7) */
+  var k=returning&&it.saysBack&&gdHasWords(it.saysBack)?it.saysBack:it.says;
   if(Array.isArray(k)){if(slots.card&&it.saysCard&&it.cardLine!==false)k=it.saysCard;else if(it.pick==="least"&&k.length){var sn=slots.seen||{},best=null;k.forEach(function(x){var c=+(sn[x]||0);if(!best||c<best.c)best={k:x,c:c}});k=best.k}else k=k[(+slots.n||0)%k.length]}
   return k}
 /* round 16b (the developer): a tour under 2 minutes is offered as a short one, with no minutes: a line with a {min} slot has its "_short"
@@ -420,14 +425,13 @@ var GD_TEACH=[["","Nothing"],["card","Opening a card"],["view","Ask about the vi
   ["navbar","The Navigation Bar"],["locate","The Locate Button"],["ba","Dragging a Before / After"],["strip","Swiping a strip"],["pause","Pausing the guide"]];
 var GD_USED=[["","Any"],["card","a card opened"],["tour","a tour step heard"],["ask","a question asked"],["view","Ask about the view opened"],["menu","the ✦ menu opened"]];
 var GD_ABOUT_OPTS=[["nothing","Nothing"],["marker","The nearest marker"],["middle","The point in the middle (with a tour)"],["gbtn","The ✦"]];
-var GD_AUD=[["","Any"],["expert","Expert"],["fun","Fun"]];
 var GD_VISIT_IS=[["","Any"],["first","A first visit"],["returning","A returning visit"]];
 var GD_SCREEN=[["wall","The wall"],["card","A card"],["any","Any"]];
 function gdNameOf(t,v){return((t.filter(function(x){return x[0]===v})[0])||[0,v])[1]}
 /* the gesture a target asks for (the ghost finger): a tap on a marker, a point or the ✦; a drag across a Before / After; a swipe on a strip */
 var GD_GESTURE={marker:"tap",middle:"tap",point:"tap",gbtn:"tap",ba:"drag",strip:"swipe",pause:"tap"};
 var GD_GESTURE_WORDS={tap:"a tap",drag:"a drag across",swipe:"a swipe"};
-var GD_TIP_DEF={dim:0.4,gesture:false,button:"none",event:"card",pokes:0,idleFor:0,aud:"",visitIs:"",hasUsed:"",notUsed:"",lively:false,notSolemn:false,notAfter:0,prop:"water",talkFor:0,beforeEnd:false,latePause:0,pick:"turn",
+var GD_TIP_DEF={dim:0.4,gesture:false,button:"none",event:"card",pokes:0,idleFor:0,visitIs:"",hasUsed:"",notUsed:"",lively:false,notSolemn:false,notAfter:0,prop:"water",talkFor:0,beforeEnd:false,latePause:0,pick:"turn",
   afterDismiss:"wait",expires:"target",onScreen:"auto",onScreenS:6,mustSee:true,spoken:"kind",points:false,focus:"none",goes:"stays",tap:"close",form:"tip",when:"pause",screen:"wall",stillFor:0,afterPrev:0,notBefore:0,
   importance:3,essential:false,shows:"visit",max:1,again:0,doneWhen:"",teaches:"",duringTour:"never",along:"kind",about:"nothing",saysBack:""};
 /* round 8: a page's own fields (the Page form): its kind (hello, aud, camera, wall, or a custom page), its title and line, up to 2 buttons
@@ -435,7 +439,7 @@ var GD_TIP_DEF={dim:0.4,gesture:false,button:"none",event:"card",pokes:0,idleFor
 var GD_PAGE_DEF={page:"custom",title:"",says:"",buttons:[],langChip:false,azu:"none"};
 function gdIsTip(it){return!!it&&it.form!=="cue"&&it.form!=="walk"&&it.form!=="page"&&it.form!=="try"}
 /* round 12: a beat's own defaults (Fun › On the tour; the fields below, with the round's data at the end of this file) */
-var GD_BEAT_DEF={beat:"breather",place:"between",answers:"chips",waits:8,needs:"",pairs:"",scores:false,calm:false,auds:{expert:true,fun:true},tourLen:"every",
+var GD_BEAT_DEF={beat:"breather",place:"between",answers:"chips",waits:8,needs:"",pairs:"",scores:false,calm:false,
   game:false,srPath:true,talkFor:0,beforeEnd:false,minNarr:0,minSteps:0,qMin:3,qn:3,showMe:true,expert:"optin",props:"fixed",variantOf:"",
   tapWin:2.5,falseTaps:"nope",slipBack:true,giveUp:20,hintAfter:10,
   when:"tour",duringTour:"between",screen:"any",about:"nothing",mustSee:false,goes:"stays",tap:"close",lively:false};
@@ -447,8 +451,17 @@ function gdFill(it){/* round 9: In Things to try (an App item): Yes when it Teac
   /* round 12: a beat of the tour gets its own fields first (GD_BEAT_DEF: place, answers, waits, needs, pairs, scores, calm too,
      audiences, tour length), then the tip's */
   if(it.form==="beat")Object.keys(GD_BEAT_DEF).forEach(function(k){if(it[k]===undefined)it[k]=JSON.parse(JSON.stringify(GD_BEAT_DEF[k]))});
-  Object.keys(GD_TIP_DEF).forEach(function(k){if(it[k]===undefined)it[k]=GD_TIP_DEF[k]});if(!it.saysAud)it.saysAud={};return it}
+  Object.keys(GD_TIP_DEF).forEach(function(k){if(it[k]===undefined)it[k]=GD_TIP_DEF[k]});return it}
 Object.keys(D.guidance.items).forEach(function(id){gdFill(D.guidance.items[id])});
+/* every word a guidance item owns is a content word (merge P3.5b7, D3 A): Language · Audience cells (core/scope.js), so its line for an
+   audience is its own cell, written with the scope bar on that audience; the guidance's shared words (Overall's, a group's) stay the
+   app's interface (Language only). A new item's words are declared as they are made (gdNewWord) */
+function gdDeclareWord(k){var p="D.words.tx."+k;if(!SCOPE_FIELDS.some(function(f){return f[0]===p}))scopeDeclare(p,"words")}
+Object.keys(TXOWN).forEach(function(k){if(/^gd:i:/.test(TXOWN[k]))gdDeclareWord(k)});
+/* who and when it plays, in words, from its tags (merge P3.5b7: core/scope.js's tags; none: every visit length and audience) */
+function gdTagWords(o){var t=o&&o.tags,w=[],ls=scopeOptions("length");if(!t)return w;if(t.len==="none")return["never (its Shown is Never)"];
+  if(t.len)w.push(t.len===ls[ls.length-1]?"on "+scopeOptName("length",t.len)+" only":"from "+scopeOptName("length",t.len));
+  if(t.aud)w.push("only for "+t.aud.map(function(a){return scopeOptName("audience",a)}).join(", "));return w}
 /* Spotlight is kept for Essential items and walkthrough steps (or it loses its force), and needs a target to cut out */
 function gdSpotOk(it){return!!it&&(it.form==="walk"||!!it.essential&&it.about!=="nothing")}
 function gdSpotWhy(it){return!it||it.form==="walk"?"":!it.essential?"Spotlight is kept for Essential items and walkthrough steps: this item is not Essential":it.about==="nothing"?"Spotlight needs a target to cut out: this item is about Nothing":""}
@@ -458,14 +471,14 @@ function gdIdleOf(it){return it.when==="idle"?(+it.idleFor||20):+it.idleFor||0}
 function gdGestureOf(it){return it&&it.gesture?GD_GESTURE[it.about]||null:null}
 function gdGestureWords(it){var g=gdGestureOf(it);return g?" The ghost finger shows "+GD_GESTURE_WORDS[g]+".":""}
 /* Only if, in words (only what differs from Any) */
-function gdOnlyWords(it){var w=[];if(it.screen==="card")w.push("only on a card");if(it.aud)w.push("only for "+gdNameOf(GD_AUD,it.aud));if(it.visitIs)w.push("only on "+gdNameOf(GD_VISIT_IS,it.visitIs).toLowerCase());
+function gdOnlyWords(it){var w=[];if(it.screen==="card")w.push("only on a card");w=w.concat(gdTagWords(it));if(it.visitIs)w.push("only on "+gdNameOf(GD_VISIT_IS,it.visitIs).toLowerCase());
   if(it.hasUsed)w.push("only once "+gdNameOf(GD_USED,it.hasUsed));if(it.notUsed)w.push("only until "+gdNameOf(GD_USED,it.notUsed));if(+it.notAfter>0)w.push("not after "+it.notAfter+" s of the visit");return w}
 /* the look, in words, after the read-back */
 function gdLookWords(it){var f=gdFocusNow(it),g=gdGestureOf(it),b=it.button&&it.button!=="none"?gdNameOf(GD_BUTTONS,it.button):"";
   return" Look: "+gdNameOf(GD_FORMS,it.form).toLowerCase()+", "+(it.goes==="walk"?"The mascot walks to it":it.goes==="beside"?"The mascot hops beside it":"The mascot stays")+(it.points?" and points":"")+", focus "+gdNameOf(GD_FOCUS,f)+
     (f!==it.focus?" (a Spotlight shows as a Ring: "+gdSpotWhy(it).replace(/^Spotlight /,"")+")":"")+(g?", the ghost finger shows "+GD_GESTURE_WORDS[g]:"")+(b?", its button “"+b+"”":"")+"."}
 /* every line an item can say (its variants, a point with a card's own, the returning visitor's, each audience's) */
-function gdLineKeys(it){var k=[].concat(it.says||[]);if(it.saysCard)k.push(it.saysCard);if(it.saysBack)k.push(it.saysBack);Object.keys(it.saysAud||{}).forEach(function(a){if(it.saysAud[a])k.push(it.saysAud[a])});return k.filter(function(x){return x&&D.words.tx[x]})}
+function gdLineKeys(it){var k=[].concat(it.says||[]);if(it.saysCard)k.push(it.saysCard);if(it.saysBack)k.push(it.saysBack);return k.filter(function(x){return x&&D.words.tx[x]})}
 
 /* why an item can never show (the named warnings of the Editor), in words; none: it can */
 function gdNever(it){var r=[],k=gdKindOf(it),g=gdGroupOf(it),ab=gdNameOf(GD_ABOUT_OPTS,it.about).toLowerCase();if(!gdIsTip(it))return r;
@@ -483,7 +496,7 @@ function gdNever(it){var r=[],k=gdKindOf(it),g=gdGroupOf(it),ab=gdNameOf(GD_ABOU
   /* round 11: Fun is held while a tour plays, so a Fun item that comes only between tour steps cannot show (until its When changes) */
   if(it.kind==="fun"&&it.when==="between")r.push("Fun is held while a tour plays, and it comes only between two tour steps: it cannot show until its When changes");
   if(it.ptJokes)return r;
-  var says=[].concat(it.says||[]).filter(function(x){return D.words.tx[x]});langCodes().forEach(function(l){if(!says.some(function(x){return String(D.words.tx[x][l]||"").trim()}))r.push("it has no words in "+langNameEn(l))});return r}
+  var says=[].concat(it.says||[]).filter(function(x){return D.words.tx[x]});langCodes().forEach(function(l){if(!says.some(function(x){return scopeOptions("audience").some(function(a){return String(wordFor(D.words.tx[x],l,"",a)||"").trim()})}))r.push("it has no words in "+langNameEn(l))});return r}
 /* + Add guidance's templates (_3.8 section 7): each a new item in the group it is added to, with its words (a Moment: form Moment, Azu's
    prop, between two tour steps; Fun › Moments is its home) */
 var GD_TEMPLATES=[
@@ -588,7 +601,6 @@ var GD_ANSWERS=[["nothing","Nothing"],["chips","Chips"],["slider","Slider"],["ta
 /* the answers a beat may offer (the quiz: tap always, voice an extra; a guess: its slider) */
 var GD_ANSWERS_OF={promise:["chips","nothing"],finale:["tap","tapsay"],guess:["slider"],breather:["chips","nothing"],word:["tapazu"],find:["aim"]};
 var GD_NEEDS={"":"nothing of the point's",quiz:"its reviewed quiz questions (Places › Guide script)",year:"a step with a reviewed guess (Places › Guide script)",word:"a reviewed word in each language (Places › Guide script › Don't say it!)",wall:"a wall point to find, on the wall of the card's point (The point, below)"};
-var GD_TOURLEN=[["every","Every time"],["notquick","Not on Quick"],["deep","Deep only"]];
 var GD_AUDS=[["expert","Expert"],["fun","Fun"]];
 var GD_EXPERT=[["optin","An opt-in question"],["same","As the others"]];
 var GD_BEAT_KIND={promise:"the quiz's promise",finale:"the quiz",guess:"a guess",breather:"a breather",word:"a forbidden-word game",find:"a find on the wall"};
@@ -635,13 +647,14 @@ function gdBeatNever(it){var r=[],langs=langCodes();
   if(it.needs==="wall"){var fd=D.tour.tourFind;if(!fd||!fd.point)r.push("Find it on the wall needs a wall point (Guide script › Find it on the wall); this point has none");
     else{var fp=(WALLS.ribeira.pois||[]).filter(function(p){return p.id===fd.point})[0];if(!fp)r.push("its wall point, "+fd.point+", is not on the card's wall");if(!byId(ui.fullSteps||D.tour.guideSteps,fd.after))r.push("its step, "+fd.after+", is not in the tour")}}
   if(it.pairs){var o=D.guidance.items[it.pairs];if(!o||o.deleted)r.push("its pair, "+it.pairs+", is gone: a promise and its payoff are one");else if(!o.on)r.push("its pair, the “"+o.label+"”, is Off: a promise and its payoff are one")}
-  var a=it.auds||{};if(!GD_AUDS.some(function(x){return a[x[0]]}))r.push("no audience gets it (Audiences)");
-  var g=gdGroupOf(it);if(g&&g.auds&&!GD_AUDS.some(function(x){return g.auds[x[0]]&&a[x[0]]}))r.push("no audience of On the tour gets it");
+  /* its tags and its group's (merge P3.5b7): Never, or no audience both let through */
+  var t=it.tags||{},g=gdGroupOf(it),gt=g&&g.tags||{};if(t.len==="none")r.push("its Shown is Never");if(gt.len==="none")r.push("On the tour's Shown is Never");
+  else if(gt.aud&&t.aud&&!t.aud.some(function(a){return gt.aud.indexOf(a)>=0}))r.push("no audience of On the tour gets it");
   return r}
 /* how often, in words: from its tour's plan */
 function gdBeatHowOften(it){return(it.shows==="visit"?"once a visit, ":"once a tour, ")+"in its tour's plan ("+gdNameOf(GD_PLACES,it.place)+")"}
 /* the read-back of a beat: what, where, its rhythm, who, what it needs, its pair */
-function gdBeatReadBack(it){var g=gdGroupOf(it),a=it.auds||{},w=[];
+function gdBeatReadBack(it){var g=gdGroupOf(it),as=it.tags&&it.tags.aud||scopeOptions("audience"),w=[];
   w.push(GD_BEAT_KIND[it.beat]||"a beat");w.push(GD_PLACE_WORDS[it.place]||"at a seam");
   if(+it.talkFor>0)w.push("after "+it.talkFor+" s of narration");if(it.beforeEnd)w.push("before the last step");if(+it.minNarr>0)w.push("only in a tour of "+it.minNarr+" s of narration or more");
   if(it.variantOf){var vo=D.guidance.items[it.variantOf];if(vo)w.push("a variant of “"+vo.label+"” (never both in a tour)")}
@@ -651,8 +664,8 @@ function gdBeatReadBack(it){var g=gdGroupOf(it),a=it.auds||{},w=[];
   w.push("answers by "+gdNameOf(GD_ANSWERS,it.answers).toLowerCase());w.push(it.beat==="word"||it.beat==="find"?"its Not now "+it.waits+" s":+it.waits>0?"waits "+it.waits+" s, then carries on":"no timer");
   if(it.needs)w.push("needs "+GD_NEEDS[it.needs]);if(it.pairs){var p=D.guidance.items[it.pairs];if(p)w.push("one pair with “"+p.label+"”")}
   if(it.scores)w.push("scores");if(it.game)w.push("a game (its 4 s Not now chip)");w.push(it.calm?"Calm too":"Lively only");
-  w.push("for "+GD_AUDS.filter(function(x){return a[x[0]]}).map(function(x){return x[1]+(x[0]==="expert"&&it.beat==="promise"&&it.expert==="optin"?" (an opt-in)":"")}).join(", ")||"nobody");
-  if(it.tourLen!=="every")w.push(gdNameOf(GD_TOURLEN,it.tourLen).toLowerCase());
+  w.push(it.tags&&it.tags.len==="none"?"never (its Shown is Never)":"for "+as.map(function(a){return scopeOptName("audience",a)+(a==="expert"&&it.beat==="promise"&&it.expert==="optin"?" (an opt-in)":"")}).join(", "));
+  if(it.tags&&it.tags.len&&it.tags.len!=="none")w=w.concat(gdTagWords({tags:{len:it.tags.len}}));
   return it.label+" · "+(g&&g.tour?"Games on the tour":"Fun › "+(g?g.name:"?"))+" · "+w.join(", ")+" · "+gdBeatHowOften(it)+" · never over a sentence, never on a Solemn point, never two seams in a row; the tour's rhythm, never Fun's visit cap."}
 
 /* ----- round 13, Don't say it! as data (research_tour_entertainment.md 5.4). Per point and per language: the word the author picked from
@@ -705,10 +718,11 @@ function gdWordLine(c){return c.w+": "+c.n+" times in "+gdSpanWords(c.span)+" ("
    and a joke's lines are its variants; the tour's invitation per point (A tour of {point}?, and Continue the tour of {point}? at each step) */
 function gdSpeaks(it){var k=gdKindById(it.kind);return it.spoken==="heard"||(it.spoken==="kind"||!it.spoken)&&!!k&&k.spoken==="heard"}
 on("voice.lines",function(R){var O="guidance/catalog",W=WALLS.ribeira.pois;
-  Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id];if(!it||it.id==="tourof"||it.form==="beat"||!gdSpeaks(it))return;
+  /* each audience's own words (an item's words are content words: merge P3.5b7) */
+  R.auds(function(){Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id];if(!it||it.id==="tourof"||it.form==="beat"||!gdSpeaks(it))return;
     var keys=it.seasons?it.seasons.map(function(s){return s.says}):gdLineKeys(it);
-    keys.forEach(function(k){var one=Object.assign({},it,{says:k,saysAud:null,saysBack:null,saysCard:null,seasons:null,ptJokes:null,pick:null}),raw=TXT(k);
+    keys.forEach(function(k){var one=Object.assign({},it,{says:k,saysBack:null,saysCard:null,seasons:null,ptJokes:null,pick:null}),raw=TXT(k);
       if(/\{(point|year)\}/.test(raw))W.forEach(function(p){if(k===it.saysCard&&!p.card)return;R.add(O,"The mascot's tip “"+it.label+"” on "+wordIn(p.name,"en"),gdLine(one,false,{point:String(wordIn(p.name,R.lang)),year:gdYearOf(p.id)}))});
-      else R.add(O,"The mascot's tip “"+it.label+"”",gdLine(one,false,{}))})});
+      else R.add(O,"The mascot's tip “"+it.label+"”",gdLine(one,false,{}))})})});
   var tf=D.guidance.items.tourof;if(tf)R.points.forEach(function(p){var nm=vsName(p.id),mn=tourMinutes(p.id),pn=R.name(p.id);R.add(O,"A tour of "+nm+"? (the invitation)",gdLine(tf,false,{point:pn,min:mn}));
     var n=svTour(p.id).length;for(var c=1;c<=n;c++)R.add(O,"Continue the tour of "+nm+"? (step "+c+" of "+n+")",gdLine(tf,false,{point:pn,min:mn,cont:c,of:n}))})});

@@ -38,19 +38,19 @@ const url = labUrl('#probe');
   const P = {};
   P.all = await pk('', 30000); P.ess = await pk('C.tips="essentials"', 30000); P.off = await pk('C.tips="off"', 30000);
   P.essOpen = await R('var V={visits:1,visit:{n:1,at:0,items:{},ev:{}},ever:{items:{}},used:{}},C={on:true,breathing:15,onWall:true,where:"",stillSince:0,tips:"essentials"};var r=gdPick(gdItems(),V,C,0);[r.item&&r.item.id,r.why]');
-  P.aud = await pk('T.aud="fun"', 30000, 'tapmarker'); P.audOk = await pk('T.aud="fun";C.aud="fun"', 30000);
+  P.aud = await pk('T.tags={aud:["fun"]}', 30000, 'tapmarker'); P.audOk = await pk('T.tags={aud:["fun"]};C.aud="fun"', 30000);
   P.visit = await pk('T.visitIs="returning"', 30000, 'tapmarker'); P.used = await pk('T.hasUsed="view"', 30000, 'tapmarker'); P.notUsed = await pk('T.notUsed="view";V.used.view=1', 30000, 'tapmarker');
   P.latest = await pk('T.notAfter=25', 30000, 'tapmarker'); P.event = await pk('T.when="event";T.event="menu"', 30000, 'tapmarker'); P.eventOk = await pk('T.when="event";T.event="menu";V.visit.ev.menu=25000', 30000);
   P.never = await pk('T.afterDismiss="never";V.ever.items.tapmarker={shown:1,dismissed:1,done:false}', 300000, 'tapmarker'); P.visitD = await pk('T.afterDismiss="visit";V.visit.items.tapmarker={shown:1,last:0,end:1000,dismissed:1,how:"dismissed"}', 300000, 'tapmarker');
   P.must = await pk('C.marker=null', 30000, 'tapmarker'); P.mustNo = await pk('C.marker=null;T.mustSee=false', 30000);
   ok('pick: Settings › Tips: All shows Tap a marker; Essentials only holds it (the opening, Essential, still shows); Off holds everything', P.all[0] === 'tapmarker' && P.ess[0] === null && /Essentials only/.test(P.ess[1]) && P.essOpen[0] === 'opening' && P.off[0] === null && /turned Tips Off/.test(P.off[1]), [P.all, P.ess, P.off, P.essOpen]);
-  ok('pick: Only if: the audience, a returning visit, has used, has not used, the latest second', /only for Fun/.test(P.aud) && P.audOk[0] === 'tapmarker' && /only on a returning visit/.test(P.visit) && /only once Ask about the view opened/.test(P.used) && /only until/.test(P.notUsed) && /not after 25 s/.test(P.latest), [P.aud, P.audOk, P.visit, P.used, P.notUsed, P.latest]);
+  ok('pick: its tags (Fun only), a returning visit, has used, has not used, the latest second', /only for Fun/.test(P.aud) && P.audOk[0] === 'tapmarker' && /only on a returning visit/.test(P.visit) && /only once Ask about the view opened/.test(P.used) && /only until/.test(P.notUsed) && /not after 25 s/.test(P.latest), [P.aud, P.audOk, P.visit, P.used, P.notUsed, P.latest]);
   ok('pick: When on an event (the ✦ menu opened 5 s ago: yes; never: it waits)', /waits for the visitor opened the ✦ menu/.test(P.event) && P.eventOk[0] === 'tapmarker', [P.event, P.eventOk]);
   ok('pick: After a dismissal: Never again, Not again this visit', /never again/.test(P.never) && /not again this visit/.test(P.visitD), [P.never, P.visitD]);
   ok('pick: Must be on screen: Yes waits for its marker; No shows without it', /no marker in view/.test(P.must) && P.mustNo[0] === 'tapmarker', [P.must, P.mustNo]);
-  const words = await R('var it=Object.assign({},D.guidance.items.tapmarker,{says:["wall_tip","gd_askview"],saysAud:{fun:"gd_how_open"}});D.words.tx.__y={en:"{point} in {year}",pt:"{point} em {year}"};' +
-    '[[0,1,2,3].map(function(n){return gdLine(it,false,{n:n,aud:"expert"})}),gdLine(it,false,{aud:"fun"}),gdLine(Object.assign({},it,{saysBack:"gd_opening_back"}),true,{}),gdLine(Object.assign({},it,{says:"__y"}),false,{point:"Ribeira Palace",year:1500})]');
-  ok('Says: variants in turn, never the same twice in a row; an audience\'s own line; the returning visitor\'s; the {point} and {year} slots', words[0].every((w, i) => i === 0 || w !== words[0][i - 1]) && words[1] === await R('TXT("gd_how_open")') && words[2] === await R('TXT("gd_opening_back")') && words[3] === 'Ribeira Palace in 1500', words);
+  const words = await R('var it=Object.assign({},D.guidance.items.tapmarker,{says:["wall_tip","gd_askview"]});D.words.tx.__y={en:"{point} in {year}",pt:"{point} em {year}"};D.words.tx.__z=TAud({expert:T("Expert words","x"),fun:T("Fun words","y")});var a0=P.profile.audience;' +
+    'var o=[[0,1,2,3].map(function(n){return gdLine(it,false,{n:n})})];P.profile.audience="fun";o.push(gdLine(Object.assign({},it,{says:"__z"}),false,{}));P.profile.audience=a0;o.push(gdLine(Object.assign({},it,{saysBack:"gd_opening_back"}),true,{}),gdLine(Object.assign({},it,{says:"__y"}),false,{point:"Ribeira Palace",year:1500}));o');
+  ok('Says: variants in turn, never the same twice in a row; an audience\'s own words (its word\'s cell); the returning visitor\'s; the {point} and {year} slots', words[0].every((w, i) => i === 0 || w !== words[0][i - 1]) && words[1] === 'Fun words' && words[2] === await R('TXT("gd_opening_back")') && words[3] === 'Ribeira Palace in 1500', words);
 
   lap('before 2');
   // ---------- 2. each Focus on the phone; the Spotlight offered only where it is allowed ----------
@@ -124,7 +124,7 @@ const url = labUrl('#probe');
   lap('before 6');
   // ---------- 6. Reduce Motion: no hop, a still glint, a still ring, the finger still at its end; the words stay ----------
   await fresh('P.profile.motion="reduced";renderPhone(false);var it=D.guidance.items.tapmarker;it.focus="glint";it.gesture=true;it.goes="walk";' + show('tapmarker')); await W(300);
-  const rm = await R('var az=ph.querySelector(".azfab"),g=ph.querySelector(".gdglint"),f=ph.querySelector(".gdfinger"),b=ph.querySelector(".gdbub");[az.getAnimations().length,/px/.test(az.style.translate),g.classList.contains("still"),g.getAnimations().length+g.querySelector("i").getAnimations().length,f.classList.contains("still"),f.getAnimations().length,f.dataset.endx!=null,b.classList.contains("gd-in"),b.textContent]');
+  const rm = await R('var az=ph.querySelector(".azfab"),g=ph.querySelector(".gdglint"),f=ph.querySelector(".gdfinger"),b=ph.querySelector(".gdbub");[az.getAnimations().length,/px/.test(az.style.translate),g.classList.contains("still"),g.getAnimations().length+g.querySelector("i").getAnimations().length,f.classList.contains("still"),f.getAnimations().length,f.dataset.endx!=null,b.classList.contains("gd-in"),b.querySelector("[data-gdbub]").textContent]');
   await fresh('P.profile.motion="reduced";renderPhone(false);' + show('tapmarker')); await W(200);
   const rr = await R('var r=ph.querySelector(".gdring");[!!r,r&&r.classList.contains("gd-pulse")]');
   ok('Reduce Motion: no walk or hop (Azu is there), the glint a still highlight, the ghost finger still at its end, the ring still, the words stay', rm[0] === 0 && rm[1] && rm[2] && rm[3] === 0 && rm[4] && rm[5] === 0 && rm[6] && !rm[7] && rm[8] === 'Tap here.' && rr[0] && !rr[1], [rm, rr]);
@@ -184,7 +184,7 @@ const url = labUrl('#probe');
   const wcase = [['its kind is Off', 'D.guidance.kinds[0].on=false', 'D.guidance.kinds[0].on=true', /^never: The “Tap a marker” can never show: its kind, App, is Off/],
     ['Only if contradicts itself', 'D.guidance.items.tapmarker.hasUsed="card";D.guidance.items.tapmarker.notUsed="card"', 'D.guidance.items.tapmarker.hasUsed="";D.guidance.items.tapmarker.notUsed=""', /Only if contradicts itself: has used and has not used/],
     ['Done when already true', 'D.guidance.items.tapmarker.hasUsed="card"', 'D.guidance.items.tapmarker.hasUsed=""', /Done when is already true/],
-    ['a line too long for 2 lines (Portuguese)', 'D.words.tx.wall_tip.pt="Toque aqui no marcador que brilha na parede para abrir a sua história completa com fotografias e muito mais"', 'D.words.tx.wall_tip.pt="Toque aqui."', /^long: The “Tap a marker” has a line too long for 2 lines in Portuguese/]];
+    ['a line too long for 2 lines (Portuguese)', 'D.words.tx.wall_tip["pt|expert"]=D.words.tx.wall_tip["pt|fun"]="Toque aqui no marcador que brilha na parede para abrir a sua história completa com fotografias e muito mais"', 'D.words.tx.wall_tip["pt|expert"]=D.words.tx.wall_tip["pt|fun"]="Toque aqui."', /^long: The “Tap a marker” has a line too long for 2 lines in Portuguese/]];
   const wres = [];
   for (const [nm, make, fix, re] of wcase) { await R(make); const a = await warns(); await R(fix); const c = await warns(); wres.push([nm, a.some(x => re.test(x)), !c.some(x => re.test(x))]); }
   // a line said twice: Duplicate (a real click), then the copy's words changed in its table (typed)
@@ -192,12 +192,14 @@ const url = labUrl('#probe');
   await p.locator('[data-gddup="askview"]').click(); await W(300);
   const dupId = await R('gdGroupById("wall").items[1]'); const d1 = await warns();
   await R(`ui.op["gd:i:${dupId}"]=true;ui.op["gd:f:${dupId}:says"]=true;renderEditor()`); // round 14: its words are in its Says group
-  /* a word is one box in the scope bar's language (P3.5b4): each language typed with the bar on it (a real click) */
-  for (const lg of ['en', 'pt']) {
-    await bar(p, 'lang', lg); await R(`ui.op["gd:i:${dupId}"]=true;ui.op["gd:f:${dupId}:says"]=true;renderEditor()`);
+  /* a word is one box in the scope bar's language (P3.5b4), and a guidance line is a content word (P3.5b7: Language · Audience), so the
+     copy says the same line in each audience's cells: each language typed with the bar on it, on each audience (real clicks) */
+  const aud0 = await R('audienceNow()');
+  for (const [au, lg] of [['expert', 'en'], ['expert', 'pt'], ['fun', 'en'], ['fun', 'pt']]) {
+    await bar(p, 'audience', au); await bar(p, 'lang', lg); await R(`ui.op["gd:i:${dupId}"]=true;ui.op["gd:f:${dupId}:says"]=true;renderEditor()`);
     for (const k of await R(`[].map.call(ed.querySelectorAll('[data-fo="gd:i:${dupId}"] [data-tx]'),function(x){return x.dataset.tx})`)) { const l = p.locator(`[data-fo="gd:i:${dupId}"] [data-tx="${k}"]`); await l.scrollIntoViewIfNeeded(); await l.fill(k.endsWith('|pt') ? 'Pergunte-me o que quiser.' : 'Ask me anything.'); await l.press('Tab'); await W(250); }
   }
-  await bar(p, 'lang', 'en');
+  await bar(p, 'audience', aud0); await bar(p, 'lang', 'en');
   await W(400); const d2 = await R('[].map.call(ed.querySelectorAll("#gdwarns .gdwl"),function(x){return x.textContent})');
   wres.push(['a line said by two items', d1.some(x => /^dup: The “Ask about the view” says the same line as the “Ask about the view \(copy\)”/.test(x)), !d2.some(x => /same line/.test(x))]);
   // no words: the Blank template, then words typed
@@ -228,7 +230,7 @@ const url = labUrl('#probe');
     const tb = p.locator(`[data-gdtpl="wall|${t[0]}"]`); const label = await tb.textContent({ timeout: 2500 }).catch(() => null); if (label == null) { tpl.push([t[1], null, []]); continue; } await tb.click(); await W(200);
     const nid = await R('var g=gdGroupById("wall");g.items[g.items.length-1]');
     await until(`!!G.gd.cur&&(G.gd.cur.item.base||G.gd.cur.item.id)==="${nid}"||/no words/.test(((ph.querySelector(".gdchip")||{}).textContent||""))||document.body.dataset.rowdemo.indexOf("${nid}")>=0`, 2500);
-    const r = await R(`var it=D.guidance.items["${nid}"],T=GD_TEMPLATES.filter(function(x){return x.id==="${t[0]}"})[0];[it.group,it.kind,Object.keys(T.f).every(function(k){return JSON.stringify(it[k])===JSON.stringify(T.f[k])}),TXOWN[[].concat(it.says)[0]],D.words.tx[[].concat(it.says)[0]].en===T.en,!!ed.querySelector('[data-fo="gd:i:${nid}"]')&&ed.querySelector('[data-fo="gd:i:${nid}"]').open,(document.getElementById("gdedtoast")||{}).textContent||""]`);
+    const r = await R(`var it=D.guidance.items["${nid}"],T=GD_TEMPLATES.filter(function(x){return x.id==="${t[0]}"})[0];[it.group,it.kind,Object.keys(T.f).every(function(k){return JSON.stringify(it[k])===JSON.stringify(T.f[k])}),TXOWN[[].concat(it.says)[0]],wordFor(D.words.tx[[].concat(it.says)[0]],"en")===T.en,!!ed.querySelector('[data-fo="gd:i:${nid}"]')&&ed.querySelector('[data-fo="gd:i:${nid}"]').open,(document.getElementById("gdedtoast")||{}).textContent||""]`);
     tpl.push([t[1], label, r]);
   }
   const offered = await R(`ui.gdAddIn="wall";renderEditor();var o=[].map.call(ed.querySelectorAll('[data-gdtpl^="wall|"]'),function(b){return b.dataset.gdtpl.slice(5)}).join(",");ui.gdAddIn=null;renderEditor();o`);

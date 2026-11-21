@@ -5,11 +5,12 @@ if(D.card.cardCfg.topBand==="clear")D.card.cardCfg.topBand="fade";
 Object.assign(D.card.secCfg,{glass:true,rim:true,motion:"reveal",divSec:"none",nextUp:true});
 Object.assign(D.card.ctl.bar,{shape:"floating",fill:"solid",chosenIcon:"filled",chosenColour:"section",minBlocks:8,showAt:"both",showFrom:"hero",more:6});
 Object.assign(D.card.ctl,{stickySlide:true,contents:{on:true,rows:"sections",ticks:true,chips:true},term:{opens:"popup",underline:"first"},pageChips:true,pageChipDot:"hide",viewer:{counter:"chips"},player:{captions:true}});
-D.card.sections.forEach(function(s){if(s.shown===false)s.shown=false;else s.shown=true});
 var SLIDERS='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
 var DOTS='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>';
-function shownOnCard(s){return s&&s.shown!==false&&D.poi.poiSec[s.id]!=="hide"}
-function shownOnBar(s){return s&&s.shown===true&&D.poi.poiSec[s.id]!=="hide"}
+/* a section on the card: its tags let the visitor's options in (merge P3.5b7: core/scope.js's one reader; Never leaves every card) and
+   this point does not hide it (Places › 3.3.7 › Sections on this card); on the bar too unless it is On the card only (onBar false) */
+function shownOnCard(s){return!!s&&scopeShown(s)&&D.poi.poiSec[s.id]!=="hide"}
+function shownOnBar(s){return shownOnCard(s)&&s.onBar!==false}
 var SEC_STARTS=[["tiles","Tiles"],["wave","Wave"],["arches","Arches"],["skyline","Skyline"],["fade","Fade (the tint only)"],["plain","Plain (no edge, no tint)"],["own","Own strip picture"]];
 function startOpts(withInherit){var o=SEC_STARTS.slice();D.blocks.effects.filter(function(f){return f.grp==="edge"&&["e_wave","e_tiles","e_arches","e_skyline"].indexOf(f.id)<0}).forEach(function(f){o.push([f.id,f.name+" (Card effects)"])});return withInherit?[["inherit","As configured ("+pv("D.card.secCfg.start")+")"]].concat(o):o}
 
@@ -40,7 +41,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     addRows(d,"s2next",row("Shown",pseg("D.card.secCfg.nextUp",["true","false"],["On","Off"]),"In the flow at a section's end: the next block's name, its place on the card (left out under Pages) and Next. At the card's end: \"You have reached the end\", no button."))}
   D.card.sections.forEach(function(sec,i){var id="sec:"+sec.id;
     setRow(d,id,"Start",row("Start",psel("D.card.sections."+i+".start",startOpts(true)),"Overrides All sections › Section start for this section only."));
-    setRow(d,id,"On the bar",row("Shown",pseg("D.card.sections."+i+".shown",["true","card","false"],["On the card and the bar","On the card only","Hidden"]),"On the card only: its blocks stay on the card, with no bar item. Hidden: the section and its blocks leave every card."))});
+    });
   var s2i=innerOf(d,"s2");if(s2i){var br=s2i.querySelector(":scope > .btnrow:last-of-type");var busy=D.card.sections.filter(shownOnBar).length;
     var html='<div class="btnrow"><button class="ubtn sm" type="button" data-secreset="1">Reset to the framework\'s sections</button></div>'+(busy>D.card.ctl.bar.more?'<div class="note warn">'+esc(L(D.poi.hero.title))+' shows '+busy+' sections and the bar holds '+D.card.ctl.bar.more+': the rest go under More.</div>':"");
     if(br)br.insertAdjacentHTML("afterend",html);else s2i.insertAdjacentHTML("beforeend",html)}
@@ -199,6 +200,6 @@ var CTL_DEMOS={
 ["indicator","labels","shape","fill","chosenIcon","chosenColour"].forEach(function(k){CTL_DEMOS["D.card.ctl.bar."+k]={stop:"full",past:true,wait:0,ring:barRing}});
 ["on","rows","ticks","chips"].forEach(function(k){CTL_DEMOS["D.card.ctl.contents."+k]={stop:"full",past:true,wait:0,act:function(){setOverlay("contents",true);renderPhone(true)},ringAfter:60,ring:{on:".card-contents|#navbar",rows:".card-contents",ticks:".card-contents .ts-row__tick|.card-contents",chips:".card-contents .ts-chiprow|.card-contents"}[k]}});
 rowDemos(CTL_DEMOS);
-/* each section's own Start and Shown: that section on the card (Hidden: the bar it left) */
-rowDemos(function(key){var m=/^D\.card\.sections\.(\d+)\.(start|shown)$/.exec(key),sec=m&&D.card.sections[+m[1]];if(!sec)return;var s=secSel(sec.id);
+/* each section's own Start and On the bar: that section on the card (On the card only: the bar it left) */
+rowDemos(function(key){var m=/^D\.card\.sections\.(\d+)\.(start|onBar)$/.exec(key),sec=m&&D.card.sections[+m[1]];if(!sec)return;var s=secSel(sec.id);
   return{stop:"full",wait:0,scroll:s+"|.gsec",ring:m[2]==="start"?s+" .ts-opener__strip|"+s:function(){return ph.querySelector(s)?s:barRing()}}});

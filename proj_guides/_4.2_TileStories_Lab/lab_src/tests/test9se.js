@@ -79,7 +79,7 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
   tsec('mascot off');
 
   // ---------- 2. a point's name mid-sentence: a lower-case article ----------
-  const L1 = (lang, key, slots) => `(function(){P.profile.lang="${lang}";var it=Object.assign({},D.guidance.items.inview,{says:["${key}"],saysAud:{},saysBack:""});return gdLine(it,false,${slots})})()`;
+  const L1 = (lang, key, slots) => `(function(){P.profile.lang="${lang}";var it=Object.assign({},D.guidance.items.inview,{says:["${key}"],saysBack:""});return gdLine(it,false,${slots})})()`;
   const en = await R(`[${L1('en', 'fab_comment_2', '{point:"The Torreão",n:0}')},${L1('en', 'gd_tourof', '{point:"The Torreão",min:3,n:0}')},${L1('en', 'fab_comment_1', '{point:"The Torreão",n:0}')},${L1('en', 'fab_comment_2', '{point:"Ribeira Palace",n:0}')},${L1('en', 'gd_hunt', '{thing:"The Tagus and its ships",n:0}')}]`);
   const pt = await R(`[${L1('pt', 'fab_comment_2', '{point:"O Torreão",n:0}')},${L1('pt', 'gd_tourof', '{point:"O Torreão",min:3,n:0}')},${L1('pt', 'fab_comment_1', '{point:"A ermida no alto",n:0}')},${L1('pt', 'fab_comment_2', '{point:"Os Jerónimos",n:0}')},${L1('pt', 'gd_tourof', '{point:"As arcadas",min:2,n:0}')}]`);
   await R('P.profile.lang="en"');

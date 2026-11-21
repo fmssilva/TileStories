@@ -35,14 +35,17 @@ var SCOPE_FIELDS=[]
   .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.wall.theme."+k,"design",function(c){return themeStyleOwn(c.style,k)}]}))
   .concat([["D.card.secCfg.start","design"],["D.card.secCfg.divSec","design"],["D.card.secCfg.divider","design"],
     ["D.card.secCfg.motion","design"],["D.card.sections.*.start","design"],["D.card.cardCfg.topBand","design"],
-    ["D.guide.azuStyle",["audience"]],["D.guide.azuModel",["audience"]]])
+    ["D.guide.azuStyle",["audience"]],["D.guide.azuModel",["audience"]],
+    /* the pace's numbers vary by Visit length (call 34): the guidance's At most a tour, one cell per visit length (merge P3.5b7) */
+    ["D.guidance.kinds.*.groups.*.perTour",["length"]]])
   /* the words (merge P3.5b5), each family declared here once by its kind. CONTENT (words: Language · Audience), what a visitor reads and
      hears about the place: the story's and the term pages' elements (every word field of an element kind, core/catalogues.js FIELDS:
      ltext and litems), the blocks' texts and Open Row words, the hero's title and line, the sections' names, the guide's steps (Says,
      Tell me more, After the gesture), the quiz (question, answers, why, hint), the guess's question, the find's name, the suggested
-     questions and the tour's end questions, the terms' definitions, the topic names and the mascot's introduction. INTERFACE (ui:
-     Language only), the app's own words: the word table (D.words.tx: CardStrings, Settings, the buttons, the onboarding's question, the
-     audiences' and visit lengths' names, the guidance's lines until P3.5b7). Language only too, as data keyed by language, not words:
+     questions and the tour's end questions, the terms' definitions, the topic names, the mascot's introduction and every word a
+     guidance item owns (its Says and their variants, a returning visit's line, its chips: declared by guidance/catalog.js, one per word,
+     merge P3.5b7). INTERFACE (ui: Language only), the app's own words: the word table (D.words.tx: CardStrings, Settings, the buttons,
+     the onboarding's question, the audiences' and visit lengths' names, the guidance's shared words). Language only too, as data keyed by language, not words:
      Don't say it!'s word and span (D.tour.tourWord, picked from each language's told text), the wall's point names (identity fields) */
   .concat((function(){var f=[];Object.keys(FIELDS).forEach(function(k){FIELDS[k].forEach(function(x){if((x[1]==="ltext"||x[1]==="litems")&&f.indexOf(x[0])<0)f.push(x[0])})});
     var out=[];f.forEach(function(n){["D.poi.story.*.c.","D.poi.story.*.slots.*.","D.poi.card.*.c.","D.wall.terms.*.page.*.c."].forEach(function(p){out.push([p+n,"words"])})});return out})())
@@ -71,10 +74,12 @@ var SCOPE_DIMS_OF={};
 function scopeDims(path){if(SCOPE_DIMS_OF.hasOwnProperty(path))return SCOPE_DIMS_OF[path];var f=scopeField(path),r=null;
   if(f){var k=f[1],d=typeof k==="string"?SCOPE_KINDS[k]:k;if(!d)throw new Error("scope: "+path+" declares an unknown kind "+k);r=SCOPE_DIMS.filter(function(x){return d.indexOf(x)>=0})}
   return SCOPE_DIMS_OF[path]=r}
-// The declaration a path matches, or null (memoised per path; a declaration clears it)
+// The declaration a path matches, or null (memoised per path; a declaration clears it): a declaration that names the path in full wins
+// over a template ("*"), so one word of the table can be declared apart from the rest (a guidance item's words, the introduction)
 var SCOPE_FIELD_OF={};
-function scopeField(path){if(SCOPE_FIELD_OF.hasOwnProperty(path))return SCOPE_FIELD_OF[path];var r=null;
-  for(var i=0;i<SCOPE_FIELDS.length;i++)if(scopeMatch(SCOPE_FIELDS[i][0],path)){r=SCOPE_FIELDS[i];break}
+function scopeField(path){if(SCOPE_FIELD_OF.hasOwnProperty(path))return SCOPE_FIELD_OF[path];var r=null,i;
+  for(i=0;i<SCOPE_FIELDS.length&&!r;i++)if(SCOPE_FIELDS[i][0]===path)r=SCOPE_FIELDS[i];
+  for(i=0;i<SCOPE_FIELDS.length&&!r;i++)if(scopeMatch(SCOPE_FIELDS[i][0],path))r=SCOPE_FIELDS[i];
   return SCOPE_FIELD_OF[path]=r}
 /* a design field is one declared of the kind design: an empty cell of it shows the style's own value (call 37 b) */
 function scopeIsDesign(path){var f=scopeField(path);return!!f&&f[1]==="design"}
@@ -139,6 +144,29 @@ function scopeTagsMigrate(){var n=0,A=D.app&&D.app.audiences,TM=D.app&&D.app.tim
     if(D.tour)[D.tour.guideSteps,ui.fullSteps].concat(Object.keys(D.tour.tours||{}).map(function(k){return D.tour.tours[k].written})).forEach(function(list){(list||[]).forEach(function(st){if(st.len===undefined&&st.skip===undefined)return;var t=st.tags=st.tags||{};
       if(st.len==="notquick")t.len=ls[1];else if(st.len==="deep")t.len=ls[ls.length-1];if(st.skip)t.len="none";delete st.len;delete st.skip;n++})});
     ls.forEach(function(k){var T=TM[k];if("shortTour" in T||"deepDive" in T){delete T.shortTour;delete T.deepDive;n++}})}
+  /* merge P3.5b7: the guidance's own columns. An item's Only if audience (aud), a beat's audiences (auds) and tour length (tourLen), the
+     On the tour group's audiences (auds) become their tags; the group's three caps (perTour, perQuick, perDeep) its At most a tour's
+     cells by visit length; an item's line per audience (saysAud) that audience's cells of each of its Says words (the variant's word
+     goes); a card section's Shown (shown: Hidden its Never, On the card only its onBar Off); the introduction's own review flag
+     (D.guide.introRev, introOk) the word box's AI-draft mark */
+  var GI=D.guidance,as2=A?Object.keys(A):[],ls2=TM?Object.keys(TM):[];
+  var audTag=function(o,on){var t=o.tags=o.tags||{},keep=as2.filter(function(a){return on.indexOf(a)>=0});if(!keep.length){delete t.aud;t.len="none"}else if(keep.length<as2.length)t.aud=(t.aud||as2).filter(function(a){return keep.indexOf(a)>=0})};
+  var tidy=function(o){if(o.tags&&!Object.keys(o.tags).length)delete o.tags};
+  if(GI&&GI.items&&as2.length){Object.keys(GI.items).forEach(function(id){var it=GI.items[id];if(!it)return;
+      if("aud" in it){if(it.aud)audTag(it,[it.aud]);delete it.aud;n++}
+      if("auds" in it){audTag(it,as2.filter(function(a){return it.auds&&it.auds[a]}));delete it.auds;n++}
+      if("tourLen" in it){var t=it.tags=it.tags||{};if(it.tourLen==="notquick")t.len=ls2[1];else if(it.tourLen==="deep")t.len=ls2[ls2.length-1];delete it.tourLen;n++}
+      if("saysAud" in it){Object.keys(it.saysAud||{}).forEach(function(a){var vk=it.saysAud[a],vw=vk&&D.words.tx[vk];if(!vw)return;
+          [].concat(it.says||[]).forEach(function(sk){var sw=D.words.tx[sk];if(!sw||sk===vk)return;scopeWordExpand("D.words.tx."+sk,sw);
+            scopeOptions("lang").forEach(function(l){var v=scopeWordCell(vw,{lang:l,audience:a});if(v!=null&&String(v).trim())sw[l+"|"+a]=v})});
+          var still=Object.keys(GI.items).some(function(x){var o=GI.items[x];return o&&o!==it&&[].concat(o.says||[],o.saysBack||[],o.saysCard||[]).indexOf(vk)>=0});
+          if(!still){delete D.words.tx[vk];Object.keys(TXO).forEach(function(o){var i=TXO[o].indexOf(vk);if(i>=0)TXO[o].splice(i,1)})}});delete it.saysAud;n++}
+      tidy(it)});
+    (GI.kinds||[]).forEach(function(k){(k.groups||[]).forEach(function(g){if("auds" in g){audTag(g,as2.filter(function(a){return g.auds&&g.auds[a]}));delete g.auds;tidy(g);n++}
+      if(("perQuick" in g||"perDeep" in g)&&ls2.length){var c={};ls2.forEach(function(x,i){c["length:"+x]=i===0&&"perQuick" in g?+g.perQuick:i===ls2.length-1&&"perDeep" in g?+g.perDeep:+g.perTour});g.perTour=c;delete g.perQuick;delete g.perDeep;n++}})})}
+  if(D.card&&D.card.sections)D.card.sections.forEach(function(s){if(!("shown" in s))return;if(s.shown===false){s.tags=s.tags||{};s.tags.len="none"}if(s.shown==="card")s.onBar=false;else if(!("onBar" in s))s.onBar=true;delete s.shown;n++});
+  if(D.guide&&D.guide.introRev){var iw=D.words.tx.guide_intro;Object.keys(D.guide.introRev).forEach(function(l){if(D.guide.introRev[l]!==false||!iw)return;scopeWordExpand("D.words.tx.guide_intro",iw);
+      iw.ai=iw.ai||{};as2.forEach(function(a){iw.ai[l+"|"+a]={flags:[]}})});delete D.guide.introRev;delete D.guide.introOk;n++}
   return n}
 // Every combination of the options of some dimensions, as contexts
 function scopeCombos(dims){var out=[{}];dims.forEach(function(d){var next=[];out.forEach(function(c){scopeOptions(d).forEach(function(o){var n=Object.assign({},c);n[d]=o;next.push(n)})});out=next});return out}

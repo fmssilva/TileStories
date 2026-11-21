@@ -20,7 +20,7 @@ const url = labUrl('#probe');
   const box = async sel => p.locator('#ph ' + sel).first().boundingBox();
   const tap = async sel => { const r = await box(sel); if (!r) return false; await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
-  if (process.env.MUTATE) { await R('var gdTourPlan0=gdTourPlan;gdTourPlan=function(i,v,c,T){return gdTourPlan0(i,v,c,Object.assign({},T,{perTour:99,perQuick:99,perDeep:99,every:1}))}'); console.log('MUTATION: the plan ignores the tour\'s cap and rhythm'); }
+  if (process.env.MUTATE) { await R('var gdTourPlan0=gdTourPlan;gdTourPlan=function(i,v,c,T){return gdTourPlan0(i,v,c,Object.assign({},T,{perTour:99,every:1}))}'); console.log('MUTATION: the plan ignores the tour\'s cap and rhythm'); }
   // the device voice, muted (its words go on by time); only Fun › On the tour speaks; no introduction; Ink glass at Mini; the quiz
   // promise for Expert As the others (its Deal and star: the promise this file pins; Expert's own default, the opt-in question, is
   // checked once in section 2)
@@ -33,18 +33,18 @@ const url = labUrl('#probe');
   const restoreQ = 'D.tour.tourQ=JSON.parse(window.QK);D.tour.tourGuess=JSON.parse(window.GK);';
 
   // ---------- 1. the plan, pure ----------
-  const plan = await R(`var it=gdItems(),V=gdNewMemory(0),c={solemn:false,lively:true,sr:false,games:"on",notNow:0},mk=function(n,secs,o){var st=[{id:"t0",act:"teaser",secs:10}];for(var j=1;j<n;j++)st.push({id:"s"+j,act:"show",secs:secs,q:j%2===1,guess:j===4});st.push({id:"e",act:"end",secs:5});return Object.assign({steps:st,len:"standard",aud:"expert",lang:"en",every:75,perTour:3,perQuick:2,perDeep:5,auds:null},o||{})},
+  const plan = await R(`var it=gdItems(),V=gdNewMemory(0),c={solemn:false,lively:true,sr:false,games:"on",notNow:0},mk=function(n,secs,o){var st=[{id:"t0",act:"teaser",secs:10}];for(var j=1;j<n;j++)st.push({id:"s"+j,act:"show",secs:secs,q:j%2===1,guess:j===4});st.push({id:"e",act:"end",secs:5});return Object.assign({steps:st,len:"standard",aud:"expert",lang:"en",every:75,perTour:3,auds:null},o||{})},
     sum=function(P){return P.beats.map(function(b){return b.id+"@"+b.seam})},gaps=function(P){var s=P.beats.map(function(b){return b.seam});return s.every(function(x,i){return!i||x-s[i-1]>=2})},o={};
     o.det=JSON.stringify(gdTourPlan(it,V,c,mk(10,30)))===JSON.stringify(gdTourPlan(it,V,c,mk(10,30)));
-    var Ls=gdTourPlan(it,V,c,mk(12,25)),Sh=gdTourPlan(it,V,c,mk(12,25,{len:"quick"})),Dp=gdTourPlan(it,V,c,mk(12,25,{len:"deep"})),Dl=gdTourPlan(it,V,c,mk(20,40,{len:"deep"})),Tn=gdTourPlan(it,V,c,mk(6,10));
+    var Ls=gdTourPlan(it,V,c,mk(12,25)),Sh=gdTourPlan(it,V,c,mk(12,25,{len:"quick",perTour:2})),Dp=gdTourPlan(it,V,c,mk(12,25,{len:"deep",perTour:5})),Dl=gdTourPlan(it,V,c,mk(20,40,{len:"deep",perTour:5})),Tn=gdTourPlan(it,V,c,mk(6,10));
     o.std=[Ls.budget,Ls.beats.length,sum(Ls)];o.short=[Sh.budget,Sh.beats.length];o.deep=[Dp.budget,Dp.beats.length];o.deepLong=[Dl.budget,Dl.beats.length];o.tiny=[Tn.budget,Tn.beats.length,Tn.why.water];
     o.gaps=[Ls,Sh,Dp,Dl].every(gaps);o.first=[Ls,Dp,Dl].every(function(P){return P.beats.every(function(b){return b.place==="opening"||P.at[b.seam]>=20})});
     o.pair=[Ls,Sh,Dp,Dl,Tn].every(function(P){var a=P.beats.some(function(b){return b.id==="quizpromise"}),f=P.beats.some(function(b){return b.id==="quizfinale"});return a===f});
     o.full=Sh.why.water||Sh.why.guessyear;o.sol=gdTourPlan(it,V,Object.assign({},c,{solemn:true}),mk(12,25));o.sol={n:o.sol.beats.length,w:o.sol.why.quizpromise};
-    var Ca=gdTourPlan(it,V,Object.assign({},c,{lively:false}),mk(20,40,{len:"deep"}));o.calm=[sum(Ca),Ca.why.water,Ca.why.cookie];
-    var srIt=it.map(function(x){return x.id==="water"?Object.assign({},x,{srPath:false}):x}),Sr=gdTourPlan(srIt,V,Object.assign({},c,{sr:true}),mk(20,40,{len:"deep"}));o.sr=Sr.why.water;
-    var Off=gdTourPlan(it,V,Object.assign({},c,{games:"off"}),mk(20,40,{len:"deep"}));o.games=[sum(Off),Off.why.quizpromise];
-    var Nn=gdTourPlan(it,V,Object.assign({},c,{notNow:2}),mk(20,40,{len:"deep"}));o.notnow=Nn.why.guessyear;o.words=gdPlanWords(Ls);o;`);
+    var Ca=gdTourPlan(it,V,Object.assign({},c,{lively:false}),mk(20,40,{len:"deep",perTour:5}));o.calm=[sum(Ca),Ca.why.water,Ca.why.cookie];
+    var srIt=it.map(function(x){return x.id==="water"?Object.assign({},x,{srPath:false}):x}),Sr=gdTourPlan(srIt,V,Object.assign({},c,{sr:true}),mk(20,40,{len:"deep",perTour:5}));o.sr=Sr.why.water;
+    var Off=gdTourPlan(it,V,Object.assign({},c,{games:"off"}),mk(20,40,{len:"deep",perTour:5}));o.games=[sum(Off),Off.why.quizpromise];
+    var Nn=gdTourPlan(it,V,Object.assign({},c,{notNow:2}),mk(20,40,{len:"deep",perTour:5}));o.notnow=Nn.why.guessyear;o.words=gdPlanWords(Ls);o;`);
   ok('The plan is deterministic: the same tour and memory give the same plan', plan.det);
   // round 13: the quiz's promise and the quiz count as one beat, so each plan holds one beat more than its room counts
   ok('[cap] Its rhythm by length: a 4:50 Standard tour has room for 3 beats (one per 75 s, capped at 3; the quiz pair as one: 4 in the plan), Short 2 (3), Deep 4 (its narration), a 13:25 Deep tour room for 5 (4 items fit: the cookie is a variant of the breather); a 1:05 tour 1 (the pair)', JSON.stringify([plan.std[0], plan.std[1], plan.short, plan.deep, plan.deepLong, plan.tiny[0]]) === JSON.stringify([3, 4, [2, 3], [4, 4], [5, 4], 1]) && plan.tiny[1] === 2, plan);
@@ -71,7 +71,7 @@ const url = labUrl('#probe');
   const oiSaid = await R('G.gd.bt&&G.gd.bt.said||""');
   await until('!!ph.querySelector(".gdstrip .bt-chip")', 15000);
   const oi = await R('[' + JSON.stringify(oiSaid) + ',[].map.call(ph.querySelectorAll(".gdstrip .bt-chip"),function(x){return x.textContent}),!!ph.querySelector(".gdock .gd-qstar.pend")]');
-  ok("Expert's default promise is its opt-in question (Yes, please / No, thanks), with no star pending", oi[0] === await R('TXT("tour_promise_expert")') && oi[1].length === 2 && oi[1][0] === await R('TXT("tour_yes_please")') && !oi[2], oi);
+  ok("Expert's default promise is its opt-in question (Yes, please / No, thanks), with no star pending", oi[0] === await R('wordFor(D.words.tx.tour_promise,"en","","expert")') && oi[1].length === 2 && oi[1][0] === await R('TXT("tour_yes_please")') && !oi[2], oi);
   await R('if(G.on)stopTour();gdBeatClose();D.guidance.items.quizpromise.expert="same";""');
   await fresh(); await R('startTour()');
   const p0 = await R('[gdPlanWords(G.gd.plan),G.gd.plan.beats.map(function(b){return b.id+":"+b.after})]');
@@ -202,13 +202,13 @@ const url = labUrl('#probe');
   await R('gdPrefs().games="on";setOverlay("settings",false);renderPhone(true)');
   // round 14: On the tour is 3 · Games on the tour (gd:g:ontour, its id kept); the quiz's pair drawn as one (gd:pair:quizpromise); each item's groups open
   const ed1 = await R('ui.tab="guide";ui.op={gt4:true,"gd:fun":true,"gd:g:ontour":true,"gd:pair:quizpromise":true,"gd:var:water":true};["quizpromise","quizfinale","guessyear","water","cookie"].forEach(function(id){ui.op["gd:i:"+id]=true});Object.keys(ui.op).forEach(function(k){var m=/^gd:i:(.+)$/.exec(k),it=m&&ui.op[k]&&D.guidance.items[m[1]];if(it)gdFormOf(it).groups.forEach(function(g){if(g)ui.op["gd:f:"+m[1]+":"+g.k]=true})});renderEditor();var f=ed.querySelector(\'[data-fo="gd:g:ontour"]\');[!!f,f&&f.querySelector("#gdplan").textContent,[].map.call(f.querySelectorAll(":scope > .inner > .row > label"),function(l){return l.textContent}),gdGroupById("ontour").every,gdGroupById("ontour").perTour,gdGroupById("ontour").perQuick,gdGroupById("ontour").perDeep]');
-  ok('Guide › 3 · Games on the tour: On, Liveliness, Audiences, One beat per (75), At most a tour (3; Quick 2, Deep 5), and "This tour\'s plan: …"', ed1[0] && /This tour's plan/.test(ed1[1]) && ['On', 'Liveliness', 'Expert', 'Fun', 'One beat per (s)', 'At most a tour', 'At most on Quick', 'At most on Deep'].every(x => ed1[2].indexOf(x) >= 0) && ed1[3] === 75 && ed1[4] === 3 && ed1[5] === 2 && ed1[6] === 5, ed1);
+  ok('Guide › 3 · Games on the tour: On, Liveliness, its Shown (the tags), One beat per (75), At most a tour by Visit length (Quick 2, Classic 3, Deep 5), and "This tour\'s plan: …"', ed1[0] && /This tour's plan/.test(ed1[1]) && ['On', 'Liveliness', 'Shown', 'One beat per (s)', 'At most a tour'].every(x => ed1[2].indexOf(x) >= 0) && ed1[2].indexOf('At most on Quick') < 0 && ed1[3] === 75 && JSON.stringify(ed1[4]) === '{"length:quick":2,"length:classic":3,"length:deep":5}', ed1);
   const ed2 = await R('var labs=[].map.call(ed.querySelectorAll(\'[data-fo="gd:i:quizfinale"] .row > label,[data-fo="gd:i:water"] .row > label,[data-fo="gd:i:quizpromise"] .row > label\'),function(l){return l.textContent});labs');
-  ok('A beat\'s fields: Place in the tour, The visitor answers by, Waits, Questions, Scores, Show me, Calm too, its Audiences, Tour length, After narration, Prop, For Expert', ['Place in the tour', 'The visitor answers by', 'Waits (s)', 'Questions', 'Scores', 'Show me after a wrong answer', 'Calm too', 'For Fun', 'Tour length', 'After narration (s)', 'Prop', 'For Expert, it is'].every(x => ed2.indexOf(x) >= 0), ed2);
+  ok('A beat\'s fields: Place in the tour, The visitor answers by, Waits, Questions, Scores, Show me, Calm too, its Shown (the tags), After narration, Prop, For Expert', ['Place in the tour', 'The visitor answers by', 'Waits (s)', 'Questions', 'Scores', 'Show me after a wrong answer', 'Calm too', 'Shown', 'After narration (s)', 'Prop', 'For Expert, it is'].every(x => ed2.indexOf(x) >= 0), ed2);
   // every new row's demo (a real click on its ▸)
   const keys = await R('var o=[];ed.querySelectorAll(\'[data-fo="gd:g:ontour"] .row\').forEach(function(r){var k=rowKey(r);if(k&&o.indexOf(k)<0)o.push(k)});var m=o.filter(function(k){return!rowDemoOf(k)});[o,m]');
   ok(`Every new row has its demo (${keys[0].length} rows of On the tour; none without)`, keys[0].length >= 50 && keys[1].length === 0, keys[1]);
-  const sample = ['D.guidance.kinds.2.groups.0.every', 'D.guidance.kinds.2.groups.0.auds.expert', 'D.guidance.items.quizpromise.waits', 'D.guidance.items.quizfinale.qn', 'D.guidance.items.guessyear.calm', 'D.guidance.items.water.props', 'D.guidance.items.cookie.place'];
+  const sample = ['D.guidance.kinds.2.groups.0.every', 'D.guidance.kinds.2.groups.0.life', 'D.guidance.items.quizpromise.waits', 'D.guidance.items.quizfinale.qn', 'D.guidance.items.guessyear.calm', 'D.guidance.items.water.props', 'D.guidance.items.cookie.place'];
   const shown = [];
   for (const k of sample) {
     await R('if(G.on)stopTour();gdBeatClose();document.body.dataset.rowdemo="";LAB.rowDemo=true;renderEditor()');
@@ -230,7 +230,7 @@ const url = labUrl('#probe');
   const mk = await R('sampleFn=window.SF0;[rowDemoOf("D.tour.tourQ.g4.ok"),rowDemoOf("D.tour.tourGuess.g4.unit"),BEHAVIOUR.test("@D.tour.tourQ.g4.ok")].map(function(x){return!!x})');
   ok('The Guide script\'s question and guess rows have their demos (the quiz on that question; the guess before its step)', mk.every(Boolean), mk);
   await R(restoreQ + 'ui.tab="guide";renderEditor()');
-  ok('The new words and their owners (tour_* on the beats, Games on the tour on the group)', await R('TXOWN.tour_promise==="gd:i:quizpromise"&&TXOWN.tour_score_all==="gd:i:quizfinale"&&TXOWN.tour_tellme==="gd:i:guessyear"&&TXOWN.tour_goon==="gd:i:water"&&TXOWN.tour_cookie==="gd:i:cookie"&&TXOWN.tour_notnow==="gd:g:ontour"&&TXOWN.settings_games==="gd:g:ontour"&&["tour_promise","tour_wrong","tour_nomore"].every(function(k){return D.words.tx[k].pt&&D.words.tx[k].en})'));
+  ok('The new words and their owners (tour_* on the beats, Games on the tour on the group)', await R('TXOWN.tour_promise==="gd:i:quizpromise"&&TXOWN.tour_score_all==="gd:i:quizfinale"&&TXOWN.tour_tellme==="gd:i:guessyear"&&TXOWN.tour_goon==="gd:i:water"&&TXOWN.tour_cookie==="gd:i:cookie"&&TXOWN.tour_notnow==="gd:g:ontour"&&TXOWN.settings_games==="gd:g:ontour"&&["tour_promise","tour_wrong","tour_nomore"].every(function(k){return wordFor(D.words.tx[k],"pt")&&wordFor(D.words.tx[k],"en")})'));
   tsec('editor');
 
   // ---------- 8. the scenes in Ask Azu's console ----------

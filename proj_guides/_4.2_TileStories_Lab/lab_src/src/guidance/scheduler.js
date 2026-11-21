@@ -82,6 +82,12 @@ function gdScoreWords(f,it){var w=["importance "+f.imp,(it.kindName||it.kind)+" 
 function gdZeroWhy(it,f){if(f.along===0)return"along the visit "+(it.along==="late"?"Late: nothing before a third of the visit (stage s "+gdN(f.s)+"; it grows after s 0.30)":"Early: nothing left at this stage (s "+gdN(f.s)+")");
   if(f.group===0)return"its group's weight is 0";return"score 0"}
 /* one item: {ok, why, score} or {no: why} */
+/* why its tags leave it out, in the scheduler's words (merge P3.5b7): off, the dimensions core/scope.js's scopeTagsOff names for the
+   context tc ({audience, length}): "only for Fun (the audience is Expert)", "from Classic (this visit is Quick)", "never (its Shown is Never)" */
+function gdTagsNo(t,off,tc){t=t||{};if(t.len==="none")return"never (its Shown is Never)";var w=[],ls=scopeOptions("length");
+  if(off.indexOf("audience")>=0)w.push("only for "+t.aud.map(function(a){return scopeOptName("audience",a)}).join(", ")+" (the audience is "+scopeOptName("audience",tc.audience)+")");
+  if(off.indexOf("length")>=0)w.push((t.len===ls[ls.length-1]?scopeOptName("length",t.len)+" only":"from "+scopeOptName("length",t.len))+" (this visit is "+scopeOptName("length",tc.length)+")");
+  return w.join(", ")}
 function gdCheck(it,items,visitor,ctx,now){var vm=gdVisitOf(visitor,it.id),em=gdEverOf(visitor,it.id),v=visitor.visit,why=[];
   if(!it.on)return{no:"Off"};
   if(it.kindOn===false)return{no:(it.kindName||it.kind)+" is Off"};
@@ -121,7 +127,8 @@ function gdCheck(it,items,visitor,ctx,now){var vm=gdVisitOf(visitor,it.id),em=gd
   if(it.screen==="wall"&&!ctx.onWall)return{no:"not on the wall ("+(ctx.where||"a card is open")+")"};
   if(it.screen==="card"&&!ctx.onCard&&it.form!=="cue")return{no:"only on a card ("+(ctx.where||"the wall")+")"};
   /* round 6: Only if (the audience, a first or returning visit, a feature used or not yet), and the latest second of the visit */
-  if(it.aud&&ctx.aud!==it.aud)return{no:"only for "+gdNameOf(GD_AUD,it.aud)+" (the audience is "+gdNameOf(GD_AUD,ctx.aud||"expert")+")"};
+  /* merge P3.5b7: its tags (core/scope.js, the one reader): the visit lengths and audiences it plays for */
+  var tc={audience:ctx.aud||"expert",length:ctx.len||lengthNow()},off=scopeTagsOff(it,tc);if(off.length)return{no:gdTagsNo(it.tags,off,tc)};
   if(it.visitIs==="first"&&ctx.returning)return{no:"only on a first visit"};if(it.visitIs==="returning"&&!ctx.returning)return{no:"only on a returning visit"};
   var used=visitor.used||{};if(it.hasUsed&&used[it.hasUsed]==null)return{no:"only once "+gdNameOf(GD_USED,it.hasUsed)};if(it.notUsed&&used[it.notUsed]!=null)return{no:"only until "+gdNameOf(GD_USED,it.notUsed)+" (it was)"};
   if(+it.notAfter>0&&gdVisitT(v,now)>+it.notAfter*1000)return{no:"not after "+it.notAfter+" s of the visit"};
@@ -231,19 +238,20 @@ function gdTourPlan(items,visitor,ctx,T){var all=T.steps||[],qb=all.filter(funct
 function gdPlanOn(items,visitor,ctx,T,steps){var n=steps.length,at=[],c=0;steps.forEach(function(st){c+=+st.secs||0;at.push(c)});
   var k0=0;for(var j=0;j<n;j++){if(steps[j].act==="intro"||steps[j].act==="teaser")k0=j;else break}
   var kf=n>1&&steps[n-1].act==="end"?n-2:n-1,content=steps.filter(function(st){return!/^(intro|teaser|end)$/.test(st.act)}).length;
-  var cap=T.len==="quick"?+T.perQuick:T.len==="deep"?+T.perDeep:+T.perTour,every=Math.max(1,+T.every||75),budget=Math.max(0,Math.min(cap,Math.ceil(c/every)));
+  var cap=+T.perTour,every=Math.max(1,+T.every||75),budget=Math.max(0,Math.min(cap,Math.ceil(c/every)));
   var Pl={n:n,narr:c,at:at,k0:k0,kf:kf,cap:cap,every:every,budget:budget,len:T.len||"classic",aud:T.aud||"expert",lang:T.lang||"en",content:content,titles:steps.map(function(x){return x.title||""}),ids:steps.map(function(x){return x.id}),beats:[],why:{}};
   var on=items.filter(function(it){return it.onTour}),vis=visitor&&visitor.visit&&visitor.visit.items||{},A=Pl.aud,AN=gdNameOf(GD_AUDS,A),LN={en:"English",pt:"Portuguese"}[Pl.lang]||Pl.lang;
   var qs=steps.filter(function(st){return st.q}),qd={};qs.forEach(function(st){qd[st.id]=1});
   var W=T.word||null,FD=T.find||null,ix=function(id){return Pl.ids.indexOf(id)};
   var gate=function(it){if(!it.on)return"Off";if(it.kindOn===false)return(it.kindName||"Fun")+" is Off";if(it.groupOn===false)return(it.groupName||"On the tour")+" is Off";
     if(ctx.solemn)return"a Solemn point: no beats on it";
-    if(T.auds&&!T.auds[A])return(it.groupName||"On the tour")+" is not for "+AN+" (its Audiences)";if(!(it.auds||{})[A])return"not for "+AN+" (its Audiences)";
+    /* merge P3.5b7: the group's tags and the beat's own (core/scope.js, the one reader) for this tour's audience and length */
+    var tc={audience:A,length:Pl.len},go=scopeTagsOff({tags:it.groupTags},tc),io=scopeTagsOff(it,tc);
+    if(go.length)return(it.groupName||"On the tour")+": "+gdTagsNo(it.groupTags,go,tc);if(io.length)return gdTagsNo(it.tags,io,tc);
     if(!it.calm&&(!ctx.lively||it.groupLife==="calm"))return(it.groupLife==="calm"?"On the tour's Liveliness is Calm":"Calm (The mascot › Liveliness)")+": only the items Calm too";
     if(ctx.sr&&it.srPath===false)return it.beat==="word"?"a screen reader is on: Don't say it! is not offered (no button path)":"a screen reader is on, and it has no button path";
     if(it.game&&ctx.games==="off")return"the visitor turned Games on the tour Off (Settings › The guide)";
     if(it.game&&(+ctx.notNow||0)>=2)return"two Not nows this visit: no more games";
-    if(it.tourLen==="notquick"&&Pl.len==="quick")return"Not on Quick (this tour is Quick)";if(it.tourLen==="deep"&&Pl.len!=="deep")return"Deep only (this tour is "+(Pl.len==="quick"?"Quick":"Classic")+")";
     if(it.shows==="visit"&&(vis[it.id]||{}).shown>0)return"once a visit: it played this visit";
     if(+it.minNarr>0&&c<+it.minNarr)return"a tour of "+gdMmss(c)+" of narration: it needs "+it.minNarr+" s or more";
     if(+it.minSteps>0&&content<+it.minSteps)return"a tour of "+content+" steps: it needs "+it.minSteps+" or more";

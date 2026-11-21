@@ -69,17 +69,16 @@ const url = labUrl('#probe');
   rest[1].forEach(x => missing.push(x));
   ok(`Every field of the item form pressed once by a real click (${real}), and every other value of its ${ctl.length} buttons and selects in the page (${rest[0]}): each sets its field`, missing.length === 0 && real >= 30 && ctl.length > 60 && rest[0] > 80, missing);
   // the form's own buttons: a variant, an audience's line, a returning line, a chip's ×, ▸ on a line
-  await R(base + 'D.guidance.items.tapmarker.aud="fun";ui.tab="guide";ui.level=1;ui.op=' + JSON.stringify(op) + ';Object.keys(ui.op).forEach(function(k){var m=/^gd:i:(.+)$/.exec(k),it=m&&ui.op[k]&&D.guidance.items[m[1]];if(it)gdFormOf(it).groups.forEach(function(g){if(g)ui.op["gd:f:"+m[1]+":"+g.k]=true})});renderEditor()');
+  await R(base + 'D.guidance.items.tapmarker.notSolemn=true;ui.tab="guide";ui.level=1;ui.op=' + JSON.stringify(op) + ';Object.keys(ui.op).forEach(function(k){var m=/^gd:i:(.+)$/.exec(k),it=m&&ui.op[k]&&D.guidance.items[m[1]];if(it)gdFormOf(it).groups.forEach(function(g){if(g)ui.op["gd:f:"+m[1]+":"+g.k]=true})});renderEditor()');
   const clickIn = async sel => { const l = p.locator('[data-fo="gd:i:tapmarker"] ' + sel).first(); await l.scrollIntoViewIfNeeded(); await l.click(); await W(120); };
   await clickIn('[data-gdvaradd]'); const fv1 = await R('[].concat(D.guidance.items.tapmarker.says).length');
   { const l = p.locator('[data-fo="gd:i:tapmarker"] [data-gdvardel]').last(); await l.scrollIntoViewIfNeeded(); await l.click(); await W(120); } const fv2 = await R('[].concat(D.guidance.items.tapmarker.says).length');
-  await clickIn('[data-gdaudadd="tapmarker|expert"]'); const fa1 = await R('!!D.guidance.items.tapmarker.saysAud.expert&&TXOWN[D.guidance.items.tapmarker.saysAud.expert]');
-  await clickIn('[data-gdauddel="tapmarker|expert"]'); const fa2 = await R('D.guidance.items.tapmarker.saysAud.expert===undefined');
+  const fa1 = await R('!document.querySelector(\'[data-fo="gd:i:tapmarker"] [data-gdaudadd],[data-fo="gd:i:tapmarker"] [data-gdauddel]\')&&"gd:i:tapmarker"'), fa2 = true;
   await clickIn('[data-gdbackadd]'); const fb1 = await R('!!D.words.tx[D.guidance.items.tapmarker.saysBack]');
   await clickIn('[data-gdbackdel]'); const fb2 = await R('D.guidance.items.tapmarker.saysBack');
-  await clickIn('[data-gdoff="tapmarker|aud"]'); const fc = await R('D.guidance.items.tapmarker.aud');
+  await clickIn('[data-gdoff="tapmarker|notSolemn"]'); const fc = await R('D.guidance.items.tapmarker.notSolemn===false?"":"kept"');
   await R('LAB.rowDemo=true'); await clickIn('[data-gdsay]'); await until('!!G.gd.cur&&G.gd.cur.pull', 2000); const fs = await R('[G.gd.cur&&G.gd.cur.item.id,G.gd.cur&&G.gd.cur.text]');
-  ok('...+ Add a variant and Remove; an audience\'s line (owned by the item) and Remove; a returning visitor\'s line and Remove; a chip\'s × clears its condition; ▸ shows the line on the phone', fv1 === 2 && fv2 === 1 && fa1 === 'gd:i:tapmarker' && fa2 && fb1 && fb2 === '' && fc === '' && fs[0] === 'tapmarker' && fs[1] === 'Tap here.', [fv1, fv2, fa1, fa2, fb1, fb2, fc, fs]);
+  ok('...+ Add a variant and Remove; no line per audience (its words are cells, merge P3.5b7); a returning visit\'s line and Remove; a chip\'s × clears its condition; ▸ shows the line on the phone', fv1 === 2 && fv2 === 1 && fa1 === 'gd:i:tapmarker' && fa2 && fb1 && fb2 === '' && fc === '' && fs[0] === 'tapmarker' && fs[1] === 'Tap here.', [fv1, fv2, fa1, fa2, fb1, fb2, fc, fs]);
 
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log((fails ? `${fails} FAILED` : 'ALL PASS') + ` (${Math.round((Date.now() - t00) / 1000)} s)`);
