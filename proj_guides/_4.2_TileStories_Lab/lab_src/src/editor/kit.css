@@ -1,4 +1,4 @@
-/* The Editor kit's own looks (editor/kit.js): the scope bar, the scope slot and the look-over-Premium mark, a read-only
+/* The Editor kit's own looks (editor/kit.js): the scope bar, the scope slot and the look-over-Premium mark, "varies", a read-only
    value, a foldout's header actions. The Editor's skin is the Lab's (--u-*), never themed. */
 /* the scope bar (editor/kit.js scopeBar): the five tabs and "⚠ n empty" on the first line (its list of empty cells under it), the
    preview-only options and the Editor's two preferences set apart on the second, the hold's line under them; on the Editor's own tokens
@@ -33,6 +33,10 @@
 .pbar .pempties__o{color:var(--u-dim);white-space:nowrap}
 /* the ⚠ on a declared row whose cell for the bar's options is empty (passive: its tooltip names the options) */
 .row label .rwarn{display:inline-block;margin-left:5px;color:var(--u-warn);font-size:11px;line-height:1;vertical-align:0;cursor:help}
+/* "varies" after a declared row's label (or a word's), when its cells differ (passive: its tooltip lists the cells): information, not a
+   warning, so the help colour, outlined, quieter than the ⚠ and apart from the scope slot's filled chip */
+.row label .rvaries,td > .rvaries{display:inline-block;margin-left:6px;padding:1px 5px 2px;border:1px solid rgba(157,183,218,.45);border-radius:8px;color:var(--u-help);font:600 9.5px/1.1 system-ui,"Segoe UI",sans-serif;letter-spacing:.02em;vertical-align:1px;white-space:nowrap;cursor:help}
+td > .rvaries{float:right;margin:0 0 3px 6px}
 /* a row opened from the list of empty cells: an amber edge for a moment */
 #ed .row.row--found{box-shadow:inset 3px 0 0 var(--u-warn);background:rgba(232,176,74,.08)}
 /* the Undo and Redo buttons name their step ("Undo: Accent → Garden (Premium · Dark)"): a long name ends in an ellipsis, whole in the tooltip */

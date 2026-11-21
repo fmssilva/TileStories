@@ -57,11 +57,13 @@ function appAccentRow(){
 var WALL_THEME_ROWS=[["mode","Default mode"],["style","Style"],["accent","Accent"],["roundness","Roundness"],["cards","Block cards"],["density","Density"],["edges","Control edges"],["shadows","Shadows"],["glass","Glass"],["motion","Motion level"]];
 function wallThemeOpts(k){return k==="mode"?["light","follow","dark"]:themeOptions(k).map(function(o){return o.option})}
 function wallThemeLabel(k,v){return k==="mode"?{light:"Light",follow:"Phone",dark:"Dark"}[v]||v:APP_OPT_LABEL[v]||v}
-// One pick's row: As the app (its value now) or one of the app's other values; its reset when the wall has its own
+// One pick's row: As the app (its value now) or one of the app's other values; its reset when the wall has its own; its "varies" when
+// the wall's own cells differ by Style · Mode (its control is the module's, not a path's: the row passes kVaries itself)
 function wallThemeRow(k,label){var app=pv("D.app.theme."+k),own=D.wall.theme[k]===undefined?undefined:pv("D.wall.theme."+k),vals=[""].concat(wallThemeOpts(k).filter(function(v){return v!==app})),
     labels=["As the app ("+wallThemeLabel(k,app)+")"].concat(vals.slice(1).map(function(v){return wallThemeLabel(k,v)})),
     mark=own!==undefined?' <span class="sct own" data-set="wallTheme.'+k+'" data-v="" role="button" tabindex="0" title="This wall has its own '+esc(label)+': Reset follows the app again">Overridden · Reset</span>':"";
-  return row(label,seg("wallTheme."+k,vals,labels,own===undefined?"":own)+mark,"The wall's own "+label.toLowerCase()+" over the app's default (App › 1.2 Design system). As the app: this wall follows the app's value, and any change of it there.")}
+  var ctrl=seg("wallTheme."+k,vals,labels,own===undefined?"":own)+mark;
+  return row(label,ctrl,"The wall's own "+label.toLowerCase()+" over the app's default (App › 1.2 Design system). As the app: this wall follows the app's value, and any change of it there.",false,kVaries("D.wall.theme."+k,ctrl))}
 function wallThemeRows(){var n=Object.keys(D.wall.theme).length;
   return note(n?"This wall overrides "+n+" of the app's theme picks; every other pick follows App › 1.2 Design system.":"This wall uses the app's default theme ("+esc(wallThemeLabel("style",D.app.theme.style))+", "+esc(wallThemeLabel("mode",D.app.theme.mode))+"): App › 1.2 Design system. A pick set here is this wall's own.")+
     WALL_THEME_ROWS.map(function(r){return wallThemeRow(r[0],r[1])}).join("")}

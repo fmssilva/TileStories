@@ -484,7 +484,7 @@ G.gd.sim={t:0,upto:GD_SIM_MS,playI:0,cache:{},set:null,prev:null,shown:null};
 function gdWideRow(label,html,h,mark){return rowCls("gdwide",label,html,h,mark)}
 /* ----- Overall › Talkativeness (merge P3.5b7c, call 45): how much the mascot speaks, two configs, each a cell by Audience × Visit length
    (guidance/catalog.js): the rows show and write the scope bar's cell (pvBar, scopeSet at the bar), "varies" when the cells differ
-   (editor/kit.js kVaries). Unity: two rows of GuidanceSettings in the POI Editor (an IntSlider; a 3 × 2 IntField table with a
+   (editor/kit.js: the pace's from its row, the ratio's table passes its 6 paths, kVaries). Unity: two rows of GuidanceSettings in the POI Editor (an IntSlider; a 3 × 2 IntField table with a
    Painter2D line chart), each value by Audience × Visit length ----- */
 /* LAB ONLY { the Editor timeline's lane colours (the Guide tab, IMGUI): never in the app */
 var GD_KIND_INK={app:"#E2C36B",content:"#8CC4F5",fun:"#EFA3C0"};
@@ -501,13 +501,15 @@ function gdRatioCurve(ctx){var W=480,H=150,l=46,r=96,t=12,b=26,X=function(s){ret
   return'<svg class="gdcurve" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="The ratio: each kind\'s weight from the start of the visit to its end">'+h+'</svg>'}
 /* every path of the ratio (its 6 fields) */
 function gdRatioPaths(){var o=[];GD_RATIO_KINDS.forEach(function(k){GD_RATIO_AT.forEach(function(c){o.push("D.guidance.ratio."+k[0]+"."+c[0])})});return o}
+/* each one's name in words, for its "varies" tooltip ("App, At the start") */
+function gdRatioNames(){var o={};GD_RATIO_KINDS.forEach(function(k){GD_RATIO_AT.forEach(function(c){o["D.guidance.ratio."+k[0]+"."+c[0]]=k[1]+", "+c[1]})});return o}
 function gdTalkHtml(){var at=scopeBarAt(),on=scopeOptsName("D.guidance.pace",at);
   var tb='<table class="tbl gdratiot"><thead><tr><th>Kind</th>'+GD_RATIO_AT.map(function(c){return'<th>'+c[1]+'</th>'}).join("")+'</tr></thead><tbody>'+GD_RATIO_KINDS.map(function(k){
       return'<tr><td><i class="gdsw" style="background:'+GD_KIND_INK[k[0]]+'"></i>'+k[1]+'</td>'+GD_RATIO_AT.map(function(c){var p="D.guidance.ratio."+k[0]+"."+c[0],v=pvBar(p);
         return'<td><span class="gdratioc">'+(v===""?'<span class="rwarn" title="'+esc(scopeEmptyTip(p,at))+'">&#9888;</span>':"")+kField('type="number" data-num="@'+p+'" min="0" max="100" step="5" value="'+esc(v)+'" aria-label="'+k[1]+' '+c[1]+'"')+'</span></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
   return'<div class="sub2 gdtalkh">Talkativeness <span>· by Audience × Visit length, the scope bar on '+esc(on)+'</span></div>'+
-    row("The pace (s)",pslider("D.guidance.pace",10,180,5),"The most often the mascot may speak: a tip at most every N seconds, from one tip's start to the next (an Essential item skips it; three ignored in a row double it for the visit). Each Audience × Visit length holds its own: set it with the scope bar on that option.",false,kVaries("D.guidance.pace"))+
-    gdWideRow("The ratio",tb+gdRatioCurve(at),"Which kind of tip comes first, from the start of the visit to its end: each kind's weight at the start and at the end, a straight line between (the visit's stage: 0 on arrival, 1 after 15 active minutes or every milestone done). A weight in each item's score, never a quota; an item's own Along the visit shapes it further. Each Audience × Visit length holds its own: set it with the scope bar on that option.",kVaries(gdRatioPaths()))+
+    row("The pace (s)",pslider("D.guidance.pace",10,180,5),"The most often the mascot may speak: a tip at most every N seconds, from one tip's start to the next (an Essential item skips it; three ignored in a row double it for the visit). Each Audience × Visit length holds its own: set it with the scope bar on that option.")+
+    gdWideRow("The ratio",tb+gdRatioCurve(at),"Which kind of tip comes first, from the start of the visit to its end: each kind's weight at the start and at the end, a straight line between (the visit's stage: 0 on arrival, 1 after 15 active minutes or every milestone done). A weight in each item's score, never a quota; an item's own Along the visit shapes it further. Each Audience × Visit length holds its own: set it with the scope bar on that option.",kVaries(gdRatioPaths(),null,gdRatioNames()))+
     '<div class="note gdtalkn">In plain words: the pace is the most often the mascot may speak; the ratio weighs which kind of tip comes first, from the start of the visit to its end. The visitor can always ask for fewer: Show less on an App tip, or Settings › The guide › Tips. What keeps a tip from repeating is its own rules (Shows, Again after, Only if, Done when) and the learning.</div>'}
 /* ----- the simulator in the Editor ----- */
 var GD_SIM_QUIET={tour:"a tour",pan:"panning",card:"a card open",panel:"a panel open"};

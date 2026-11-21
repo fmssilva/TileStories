@@ -1,7 +1,26 @@
-# The TileStories Editor index (version 2.3.18, Talkativeness: the pace and the ratio, 2026-11-21)
+# The TileStories Editor index (version 2.3.19, "varies" on every row that varies, 2026-11-21)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.3.19** (2026-11-21) records round P3.5b8 (call 46 c), with no row moved, removed or added:
+- **"varies" on every declared row** whose field holds different values across the options it varies by (`editor/kit.js`: `row()`
+  adds it from the control's path, as it adds the ⚠, so every tab has it): a small passive label after the row's label, no button and no
+  click, its tooltip one line per cell, the options by name and the value in the row's words, or "empty" ("Varies by Style · Mode:
+  Premium · Light: Tint …"). With the shipped defaults: **App › 1.2** 8 rows (Accent, Roundness, Glass; Icon button's Surface, Chip's,
+  Segmented's and Choice's Selected, Small labels), **Guide** 3 rows (7.3 › At most a tour; 7.4 › Talkativeness' The pace and The
+  ratio) and 1 word (7.4 › The quiz promise's Says); every other tab none.
+- **A word** is marked when its **Audience** cells differ in the scope bar's language (each language always has its own words, so
+  Language never marks it): beside the row's label like a row's, or, in a table cell (7.4's Says), in the cell above its box.
+- **A row of several fields** names its paths: 7.4 › The ratio (its 3 × 2 table, one mark, a line per field that varies); Places ›
+  3.1 The wall › Theme's rows (a module's own segment, `D.wall.theme.*`). A row of several words (3.3.8 › Suggested questions) is one mark
+  listing each word that varies.
+- **One mark per meaning** on a row: **varies** (the cells differ; the help colour, outlined), the **⚠** (the bar's cell is empty),
+  **the look's own value over Premium** with ↺ (App › 1.2's developer-only free colours: a look's token over Premium's, a theme table and
+  never a declared field, so never on a row with "varies") and a wall's **Overridden · Reset** (3.1 › Theme, the wall's pick over the
+  app's, D23). "varies" is no longer drawn as the scope slot's chip.
+- Unity: a small label (`EditorStyles.miniLabel`, "varies") after the field's label in `DrawEditorRow`, its tooltip the cells from
+  ProfileValues; a word's beside its TextField's label.
 
 **Version 2.3.18** (2026-11-21) records round P3.5b7c (call 45: how much the mascot speaks), with rows removed and one group added:
 - **7.4 › Overall › Talkativeness** (new group, its rows by **Audience × Visit length**, edited with the scope bar, each marked

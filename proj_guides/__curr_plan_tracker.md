@@ -1,56 +1,53 @@
-# Plan tracker: Lab round P3.5b7c (Talkativeness: the pace and the ratio, by Audience and Visit length; the presets go)
+# Plan tracker: Lab round P3.5b8 ("varies" on every Editor row whose declared field differs across its cells)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P3.5b7c" + the developer's correction (the coordinator, mid-round):
-**the defaults are chosen by design** for each Audience x Visit length (not to stay close to today's timelines); TIMELINES.md opens with
-the 6 cells' values and one line of why each; the before/after per kind (count in 15 min by kind, most in a minute) is information only.
-Scratch: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b7c\`.
-Ports: 8642 (pid 15400) is NOT mine: leave it. My HEAD copy (git archive c75408c, `p35b7c/head/`, built there, mascot models copied
-from proj_guides/mascote/3d) on 8644, **pid 9696 (mine)**: stop it at the end. No git writes. HEAD c75408c.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P3.5b8" (call 46 c, d). HEAD c373670. No git writes.
+Scratch: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b8\`.
+Ports: 8642 (pid 15400) is NOT mine: leave it. My HEAD copy (git archive c373670, `p35b8/head/`, built there, mascot models copied) on
+8644, **pid 14588 (mine)**: stop it at the end.
 
 ## STEP 1 (plan) -- done
-The model:
-- `D.guidance.pace` (s: a tip at most every N s, start to start; x2 / x4 after ignored tips, the learning; an Essential skips it) and
-  `D.guidance.ratio.<app|content|fun>.<start|end>` (a weight; the kind's weight along the visit a straight line start -> end; Steady its
-  value halfway) are declared fields `["audience","length"]` (`scopeDeclare` in guidance/catalog.js), read with `pv` (gdPace, gdRatio).
-- Gone: `talk`, `preset`, `breathing`, `perMinute`, `perVisit`, `mix`, `kinds.*.cap`/`gap`, GD_TALK*, GD_PRESET*, gdPreset*, gdInForce,
-  gdRoomNow, gdLimitNow, gdForceWords, gdMix, gdTalk; `D.app.audiences.*.guidancePreset`, 1.1's Guidance level row, gdDemoAudPreset.
-- Group caps / gaps stay (a group's gap its own; 0 none).
-- Migration (scope.js scopeTagsMigrate, the guidance part, first step of scopeExpandAll): per audience the old set in force (its
-  guidancePreset's package or D.guidance's own) -> pace = max(room in force, 60 / per-minute in force), ratio = the Mix at s 0 and s 1;
-  every visit length the same; then the old keys deleted.
-- Defaults by design (pace s; ratio App/Content/Fun start -> end):
-  Expert Quick 40, 60/35/5 -> 10/85/5; Expert Classic 50, 55/40/5 -> 10/80/10; Expert Deep 60, 50/45/5 -> 5/85/10;
-  Fun Quick 30, 60/25/15 -> 15/50/35; Fun Classic 35, 55/25/20 -> 10/45/45; Fun Deep 45, 50/30/20 -> 10/50/40.
-  (Fun Quick 25 first: 3 tips in a minute in a 10-min visit, crowding: 30.)
-- Editor 7.4 Overall: Guidance, **Talkativeness** (a group: the pace slider, the ratio 3 x 2 table + its lines), Cue room, Freshness,
-  the learning rows, Show less, Remember across visits. Kinds lose At most a visit and Gap. 7.6 Simulate a visit's "what moved" in pace/ratio words.
+- The rule in one place (editor/kit.js): `row()` adds `rowVaries(ctrl, mark)` after the passed mark and before the ⚠: the row's word
+  boxes (`data-kwvaries`, every box of the row) else its control's path (`ROW_PATH`, the ⚠'s); none when the mark passed is a
+  `kVaries` (data-varies). `kVariesCells(p)` the cells when they differ (empty counts as "empty"); `kVaries(paths, ctrl)` the mark,
+  its tooltip "Varies by <dims>:" + a line per cell, the value in the control's words (`kVariesName`: the segment's / select's label).
+- Words (kWords): `kWordVariesCells(w, l)`: the Audience cells of the bar's language only (Language never marks a word); a row's box
+  marks the row beside its label; a table cell's box (o.cell) draws the mark in the cell before the box, like its ⚠.
+- Hand-passed: the ratio's table (6 paths, kept); Places › 3.1 › Theme's rows (`D.wall.theme.*`, a module's own segment, no path);
+  the pace's hand-passed mark goes.
+- Marks audit (one per meaning): "varies" `.rvaries` (the cells differ; help colour, outlined; it was `.sct`, the scope slot's chip);
+  ⚠ `.rwarn` (the bar's cell is empty); lookMark (`.sct` where it saves / `.sct.own` + ↺: a look's token over Premium, App › 1.2's
+  free colours only, a theme table, never a declared field: both stay, never on one row); `.sct.own` "Overridden · Reset" (a wall's
+  pick over the app's, D23: in the control). Not row marks: tag chips, "Not on …", the AI draft.
+- Rows seen (audit.js at level 9, HEAD defaults): App 8 rows vary (Accent, Roundness, Glass, 5 components' options), Guide 3 (At most a
+  tour, the pace, the ratio), 1 word (a 7.4 tip's Says, in a table cell); every other tab 0. The only row of several declared fields:
+  The ratio. Suggested questions (several word boxes in one row) is the one row of several words.
+- Cost: no memo needed (a declared row's cells are 4-6); measured per tab, with and without (rowVaries stubbed), within 10 % (or 2 ms).
 
 ## Steps
-(Code: catalog, scheduler, service, scenes, audiences, profile, app-tab, scope migration, editor + kit.js kVaries / rowCls mark, editor.css; build 0. Sims: p35b7c/sim.js -> sim_old.json (8644) / sim_new.json (8642); summ.py.)
-- [x] 1.1 HEAD copy on 8644 (pid 9696), built.
-- [x] 1.2 `p35b7c/base_old.json` (RECORD=1 of test11t on the HEAD copy) + before captures (cap.js before).
-- [x] 2.1 catalog.js: the fields, defaults, declarations, readers; presets / talk / mix gone.
-- [x] 2.2 scheduler.js (the pace, no kind cap / gap), service.js (gdCtxBase, gdLearn, audience.set), scenes.js.
-- [x] 2.3 audiences.js, core/profile.js, editor/app-tab.js (1.1's row), core/scope.js (migration).
-- [x] 2.4 guidance/editor.js: Overall's Talkativeness, the help, kinds' rows, demos, simulator words.
-- [x] 2.5 build.py 0; look (captures after); grep [none].
-- [x] 2.6 TIMELINES.md (the 6 cells + why; before / after by kind); record the new test11t base.
-- [x] 3.1 test11t: [same] new base + migration, [pace], [ratio], [none]; MUTATE.
-- [x] 3.2 test9i rewritten; set-ups of 9e 9f 9g 9h 9l 9x 10m 11p moved; reruns alone (+9p 9q 9t 9ja 9jb 9se 9da 11s); HEAD on 8644 for any red.
-- [x] 3.3 self-tests guide, app (bad=0).
-- [x] 4 Docs: EDITOR_INDEX v2.3.18, STATE_MAP, PROTOTYPE_STRUCTURE, README, merge plan "P3.5b7c done", tracker; stop 8644; report.
+- [x] 1 HEAD copy on 8644 (pid 14588), built; audit before (audit_before.json, draw times before).
+- [x] 2 kit.js (row, rowVaries, kVariesCells, kVariesName, kVaries, kWordVariesCells, kWordsVariesOf, kWords), kit.css (.rvaries),
+      guidance/editor.js (the pace's hand-passed mark gone), app-tab.js (3.1 Theme passes its own). build 0.
+- [x] 3 Look: captures before (8644) / after (8642): App 1.2, a 7.4 tip's word, 7.3 At most a tour, 7.4 Talkativeness, a row with all
+      cells the same; the phone 0 px. Mosaics.
+- [x] 4 Tests: test11u (new): [varies] design, word, At most a tour; [cost]; MUTATE (always shown; Language counted).
+- [x] 5 Reruns alone: test11t, test11n (the ⚠ on rows), test9i (data-varies), test11q (the word's ⚠), test11o (the accent's ⚠),
+      test10k / test10x (lookMark, Overridden); self-tests of every tab (bad=0). HEAD on 8644 for any red.
+- [x] 6 Docs: EDITOR_INDEX v2.3.19, PROTOTYPE_STRUCTURE, README, merge plan "P3.5b8 done", tracker (STATE_MAP names no marks:
+      unchanged); 8644 (pid 14588, mine) stopped, 8642 (pid 15400) left running; report.
 
 ## Results so far
-- Captures: `p35b7c/shots/` (before_* on 8644, after_* on 8642; cap.js); mosaics mosaic_ov_expert_classic.png, mosaic_ov_fun_quick.png,
-  mosaic_prof_aud.png, mosaic_phone_tip2.png; zoom_top_fun1.png. Phone pixel diff: the opening (tip 1) 0 px for Expert and Fun, light and
-  dark; tip 2 (Tap a marker) differs only in the simulator chip's time (0:24 -> 0:50 Expert, 0:21 -> 0:35 Fun: the pace), 1369 / 1821 px
-  in (55,14)-(335,45).
-- TIMELINES.md written (p35b7c/, gen_timelines.py from sim_old.json / sim_new.json; both checked equal to base_old.json / the new base).
-- test11t: 44 PASS 0 FAIL (398 s); MUTATE: 13 FAILED, the new [pace] and [ratio] among them (414 s).
-- Tests moved: test9i rewritten; 9e, 9f, 9g, 9h, 9k, 9l, 9x, 10m, 11o, 11p set-ups / texts. Reruns: p35b7c/reruns.sh -> reruns.txt.
-- Docs: EDITOR_INDEX v2.3.18, STATE_MAP, PROTOTYPE_STRUCTURE, README, merge plan "P3.5b7c done" written.
-- Reruns alone (reruns1/2/3.txt, reruns.txt): test9i 33/0 (MUTATE 22 FAILED, [ratio] and [pace] among them), 9l 41/0, 10m 14/0,
-  11p 28/0, 9p 61/0, 9t 50/0, 9ja 50/0, 9jb ALL PASS, 9da 67/0, 11s 25/0; red the same on HEAD c75408c (h_*.txt, head_runs.txt, the same
-  FAIL lines): 9e 1, 9f 2 (+ its crash), 9g 2, 9h 4, 9x 1, 9q 4, 9se 2. Self-tests: guide bad=0, app bad=0.
-- test9l's Tap a marker wait lengthened (Fun's pace); gd5_sim's Fun bound 2 -> 3 (Expert · Classic's first visit: Fun 3, TIMELINES section 3).
-- Server 8644 (pid 9696) stopped. 8642 (pid 15400) left running. Round closed.
+- Look: `p35b8/shots/` (before_* on 8644, after_* on 8642; cap.js, mosaic.py): mosaic_app_knobs, mosaic_app_chip, mosaic_app_chip_same
+  (all cells Tint: no mark), mosaic_tip_expert / _fun (7.4 The quiz promise's Says), mosaic_at_most_tour, mosaic_talk,
+  mosaic_topband_same (no mark); every tooltip in shots/after_tips.txt. The phone: 0 px (Premium · Light, Playful · Dark) against HEAD.
+- Draw (level 9, ms, audit/cost.js): before (HEAD) app 10-17, global 1, places 173-272, card 888-1345, library 90-94, exp 0, guide 340,
+  words 38-40; after app 10.5, global 0.7, places 207, card 1157 (917 in another run), library 97, exp 0.5, guide 352, words 41; the
+  mark's own time inside: 0.48 / 0 / 0.76 / 2.26 / 0.3 / 0 / 1.38 / 0 ms.
+- test11u: 13 PASS 0 FAIL (47 s); MUTATE: 5 FAILED (the four [varies] "no mark" / "clears" checks and the EN/PT word), as planned.
+- Expected red at FULL: test9p.js:205 (reads "At most a tour" as the label's whole textContent; now "At most a tour varies":
+  the fix is l.firstChild.textContent). Audit by a Sonnet subagent, checked on disk.
+- The first reruns showed the mark's leading space ending the label's first text node ("Text "): test11q [box] x2 and test9i [pace]
+  red; the space removed (the CSS margin spaces it), rebuilt, and on the new build (reruns2.txt): test11u 13/0, MUTATE 5 FAILED,
+  test11q ALL PASS, test9i ALL PASS (153 s), test11n 32/0, test11o 17/0, test11r 29/0. Before it: test11t 45/0 (402 s); test10k 1 red
+  ([onoff] Lenses) and test10x 1 red ([once] 3.3.1 tags:place), the same FAIL lines on HEAD c373670 (8644: h_test10k / h_test10x.txt).
+- Self-tests (each tab, reruns.txt): app,global,places,library,exp bad=0; guide bad=0; words bad=0; card bad=0.
+- Round closed.

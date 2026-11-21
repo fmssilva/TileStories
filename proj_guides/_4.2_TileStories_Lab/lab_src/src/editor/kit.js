@@ -1,7 +1,8 @@
 /* The Editor kit (merge P1b.2, THEME_MAP.md §4): every widget the Editor draws is built here, as an HTML string with data attributes;
    one delegated listener per kind of change (editor/shell.js: setOpt, the selects, the numbers) or the module's own, and Undo comes from
    the Editor's one write point (core/undo.js). B's pattern, with W's good widgets ported onto it: the read-only row, the scope slot and the
-   look-over-Premium mark (bold, a blue bar, ↺: only where a look keeps its own value over Premium, as a Prefab Variant does), the swatch
+   look-over-Premium mark (bold, a blue bar, ↺: only where a look keeps its own value over Premium, as a Prefab Variant does), the passive
+   marks of a declared row ("varies", the ⚠), the swatch
    row (a closed list), the developer-only colour row with its contrast badge, the foldout's lazy body and header actions, one badge set,
    the planned fold, and the scope bar. W's checkbox is dropped: a boolean is a two-button segment (On / Off); W's per-POI override
    marking is dropped (a POI picks a named style).
@@ -12,9 +13,9 @@
 /* ---------- rows ---------- */
 // The (?) help: its text opens under the row (shell.js's click)
 function help(t){return '<button class="help" type="button" data-help="'+esc(t)+'" aria-label="Help">?</button>'}
-// A row: label, control, help; ind = indented (a conditional row); mark = the scope slot after the label (lookMark); a declared
-// field's empty cell adds its ⚠ (rowWarn)
-function row(label,ctrl,h,ind,mark){return '<div class="row'+(ind?" ind":"")+(mark?" scoped"+(mark.indexOf("sct own")>=0?" own":""):"")+'"><label>'+esc(label)+(mark||"")+rowWarn(ctrl)+'</label><div>'+ctrl+'</div>'+(h?help(h):"<span></span>")+'</div>'}
+// A row: label, control, help; ind = indented (a conditional row); mark = the scope slot after the label (lookMark, or a row's own
+// "varies" over several fields: kVaries); a declared field whose cells differ adds "varies" (rowVaries), its empty cell the ⚠ (rowWarn)
+function row(label,ctrl,h,ind,mark){return '<div class="row'+(ind?" ind":"")+(mark?" scoped"+(mark.indexOf("sct own")>=0?" own":""):"")+'"><label>'+esc(label)+(mark||"")+rowVaries(ctrl,mark)+rowWarn(ctrl)+'</label><div>'+ctrl+'</div>'+(h?help(h):"<span></span>")+'</div>'}
 // A read-only row (W's ro): a value shown, never edited
 // A reference row (EDITOR_INDEX §1.1): a value whose home is another node, read only, and the way there ("Edit in … ›"); never a second control
 function refRow(label,value,goAttrs,goLabel,h){return '<div class="row ref"><label>'+esc(label)+'</label><div>'+(value!=null?'<span class="uses">'+esc(value)+'</span> ':"")+'<button class="ubtn sm" type="button" '+goAttrs+'>'+esc(goLabel)+' &#8250;</button></div>'+(h?help(h):"<span></span>")+'</div>'}
@@ -96,8 +97,9 @@ var LAB_ONLY=["lab","LAB ONLY"];
 function labOnlyTag(){return badge(LAB_ONLY[0],LAB_ONLY[1],'title="The Lab\'s own tool: never in the app or the Unity Editor"')}
 // A note: info, or warn
 function note(html,kind){return '<div class="note'+(kind?" "+kind:"")+'">'+html+'</div>'}
-// The look-over-Premium mark (the one override mark, like a Prefab Variant's): where a row saves, and, when the look keeps its own
-// value over Premium, bold + a blue bar + ↺ (its reset attribute deletes that value)
+// The look-over-Premium mark (like a Prefab Variant's; App › 1.2's free colours, a theme table, never a declared field): where a row
+// saves, and, when the look keeps its own value over Premium, bold + a blue bar + ↺ (its reset attribute deletes that value). A
+// declared field's cells that differ are "varies" (rowVaries), never this mark
 function lookMark(where,own,resetAttrs){return own?'<span class="sct own" '+resetAttrs+' role="button" tabindex="0" title="'+esc(where)+' has its own value over Premium: ↺ resets it">'+esc(where)+' ↺</span>':'<span class="sct" title="Saved in '+esc(where)+' (the profile bar)">'+esc(where)+'</span>'}
 
 /* ---------- the path controls (a row's control on a path of D: "@D.x.y"): each reads the cell of the scope bar's options when the
@@ -120,14 +122,40 @@ var ROW_PATH=/data-(?:set|sel|num)="@(D\.[^"]+)"|data-path="(D\.[^"]+)"/;
 function rowWarn(ctrl){if(typeof ctrl!=="string")return "";var w=KW_EMPTY.exec(ctrl);if(w)return kWordsWarnOf(w[1]);var m=ROW_PATH.exec(ctrl);if(!m)return "";var p=m[1]||m[2];
   if(!scopeDims(p)||scopeTable(p)===undefined)return "";var at=scopeBarAt();if(scopeCell(p,at)!=="")return "";
   return ' <span class="rwarn" data-warn="'+esc(p)+'" title="'+esc(scopeEmptyTip(p,at))+'">&#9888;</span>'}
-/* ---------- "varies" (merge P3.5b7c): a passive mark after a declared row's label when its cells hold different values across the
-   options it varies by (row()'s mark); its tooltip lists each cell. No button: the scope bar picks the cell an edit lands in, and
-   0 · Editor tools › "Filling an empty field" (For everyone) fills only empty cells. paths: one field or several shown as one row (a
-   table). Unity: a small label after the row's label, its tooltip the cells ---------- */
-function kVaries(paths){paths=[].concat(paths);var vals={},tip=[];
-  paths.forEach(function(p){if(!scopeDims(p)||scopeTable(p)===undefined)return;var cs=scopeCells(p),seen={};cs.forEach(function(c){seen[scopeEmpty(c.value)?"":String(c.value)]=1});
-    if(Object.keys(seen).length<2)return;vals[p]=1;tip.push((paths.length>1?p.split(".").slice(-2).join(" ")+": ":"")+cs.map(function(c){return scopeOptsName(p,c.ctx)+" "+(scopeEmpty(c.value)?"empty":c.value)}).join(", "))});
-  return Object.keys(vals).length?'<span class="sct" data-varies="'+esc(paths.join(","))+'" title="'+esc("Varies: "+tip.join(" · "))+'">varies</span>':""}
+/* ---------- "varies" (merge P3.5b8, call 46 c): a passive mark after a declared row's label when its field holds different values
+   across the options it varies by (an empty cell counts as a value: "empty"), whatever the bar's options are; its tooltip lists each
+   cell, the options by name (scopeOptsName) and the value in the control's own words (a segment's or a select's label), or "empty".
+   No button and no click: the scope bar picks the cell an edit lands in, and 0 · Editor tools › "Filling an empty field" (For
+   everyone) fills only empty cells. One place, like the ⚠: row() adds it from the control's path (ROW_PATH, the ⚠'s), so every tab
+   has it without a line of its own; a row that shows several fields as one (Guide › 7.4 › Talkativeness › The ratio, a 3 × 2 table)
+   passes kVaries(its paths) as its mark, and row() then adds no second one. A word's box carries it too (kWords: by Audience only).
+   The marks a row can carry, one per meaning: "varies" (the cells differ), the ⚠ (the bar's cell is empty), lookMark's own value over
+   Premium with ↺ (a look's token over Premium's, App › 1.2's free colours: a theme table, never a declared field) and a wall's
+   "Overridden · Reset" (Places › 3.1 › Theme: the wall's own pick over the app's).
+   Unity: a small label (EditorStyles.miniLabel, "varies") after the field's label in DrawEditorRow, its tooltip the cells from
+   ProfileValues (one line each); a word's beside its TextField's label ---------- */
+// The cells of a declared field when they hold different values (null when they are all the same, or the path declares nothing)
+function kVariesCells(p){if(!scopeDims(p)||scopeTable(p)===undefined)return null;var cs=scopeCells(p),seen={};
+  cs.forEach(function(c){seen[scopeEmpty(c.value)?"":String(c.value)]=1});return Object.keys(seen).length>1?cs:null}
+// A value in the row's own words: its segment button's or its select option's label in the control (ctrl), else the value itself
+function kVariesName(p,v,ctrl){var s=String(v),at=-1,end="</button>";
+  if(typeof ctrl==="string"){at=ctrl.indexOf('data-set="@'+p+'" data-v="'+esc(s)+'"');
+    if(at<0){var q=ctrl.indexOf('data-sel="@'+p+'"');if(q>=0){at=ctrl.indexOf('<option value="'+esc(s)+'"',q);end="</option>"}}}
+  if(at<0&&typeof ctrl==="string"&&ctrl.indexOf('"@'+p+'"')<0)at=ctrl.indexOf('data-v="'+esc(s)+'"');   /* a module's own segment (Places › 3.1 › Theme) */
+  if(at<0)return s;var a=ctrl.indexOf(">",at)+1,b=ctrl.indexOf(end,a),t=ctrl.slice(a,b).replace(/<span class="prop"[^>]*>[^<]*<\/span>/g,"").replace(/<[^>]*>/g,"")
+    .replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").trim();return t||s}
+// The mark of one field or several shown as one row (paths), "" when none of them varies; ctrl: the row's control (the values' words);
+// names: each of several paths' name in words ({path: "App, at the start"}), else its last two keys
+function kVaries(paths,ctrl,names){paths=[].concat(paths);var on=[],tip=[];
+  paths.forEach(function(p){var cs=kVariesCells(p);if(!cs)return;on.push(p);var cell=function(c){return scopeOptsName(p,c.ctx)+(paths.length>1?" ":": ")+(scopeEmpty(c.value)?"empty":kVariesName(p,c.value,ctrl))};
+    tip.push(paths.length>1?(names&&names[p]||p.split(".").slice(-2).join(" "))+": "+cs.map(cell).join(", "):cs.map(cell).join("\n"))});
+  if(!on.length)return "";var by=scopeDims(on[0]).map(function(d){return SCOPE_TAB_NAME[d]}).join(" · ");
+  return '<span class="rvaries" data-varies="'+esc(paths.join(","))+'" title="'+esc("Varies by "+by+":\n"+tip.join("\n"))+'">varies</span>'}
+// The row's "varies": its word boxes' (each one that varies), else its control's path's; none when the row passes its own (mark)
+var KW_VARIES=/data-kwvaries="(\d+)"/g;
+function rowVaries(ctrl,mark){if(typeof ctrl!=="string"||mark&&mark.indexOf("data-varies")>=0)return "";
+  if(ctrl.indexOf("data-kwvaries")>=0){var ids=[],m;KW_VARIES.lastIndex=0;while((m=KW_VARIES.exec(ctrl)))ids.push(+m[1]);return kWordsVariesOf(ids)}
+  var r=ROW_PATH.exec(ctrl);return r?kVaries(r[1]||r[2],ctrl):""}
 // The ⚠'s words for an empty cell, by the field's kind (core/scope.js decides what the phone shows): a design cell uses the style's own
 // value, a word or a picture shows nothing
 function scopeEmptyTip(p,at){return "Empty for "+scopeOptsName(p,at)+": "+(scopeIsDesign(p)?"uses the "+scopeOptName("style",at.style)+" style's value.":"the visitor sees nothing here. Pick a value to fill it.")}
@@ -169,16 +197,30 @@ function kWordsWarnLang(w,l,kind){if(kind==="inherit"||!kWordsEmptyIn(w,l))retur
   if(kind==="optional"&&langCodes().every(function(c){return kWordsEmptyIn(w,c)}))return "";return l}
 // The passive ⚠ of an empty word in one language: its tooltip says what the visitor sees
 function kWordsWarnOf(l){return ' <span class="rwarn" data-warn="word|'+esc(l)+'" title="'+esc("Empty for "+String(l).toUpperCase()+": the visitor sees nothing here. Type its words to fill it.")+'">&#9888;</span>'}
-// A word's box (the block above): the bar's language's control, its ⚠ mark, the other language's line
+/* a word's "varies" (merge P3.5b8, call 46 c): its Audience cells in the box's language hold different texts (an empty one counts:
+   "empty"). Each language always has its own words, so Language never marks a word: only the audiences of the bar's language are
+   compared. An interface word (Language only) and a word not in its cells never vary. The mark sits beside the box's label like a
+   row's (row() reads the box's data-kwvaries; a row of several boxes, one mark listing each word that varies); in a table cell, before
+   the box, like the cell's ⚠. Its tooltip: each audience and its words */
+// The audiences' texts of a word in one language when they differ ([{audience, text}]), else null
+function kWordVariesCells(w,l){if(!w||typeof w!=="object")return null;var out=[],seen={};
+  scopeOptions("audience").forEach(function(a){var k=l+"|"+a;if(!w.hasOwnProperty(k))return;var v=w[k],t=Array.isArray(v)?v.join(" · "):String(v==null?"":v).trim();out.push({audience:a,text:t});seen[t]=1});
+  return out.length>1&&Object.keys(seen).length>1?out:null}
+// The mark of the boxes of one row (or one cell): ids, the boxes' indexes (KW_BOXES); one line per word that varies
+function kWordsVariesOf(ids){var l=kWordsLang(),tip=[];
+  ids.forEach(function(id){var cs=kWordVariesCells(KW_BOXES[id],l);if(!cs)return;
+    tip.push(cs.map(function(c){var t=c.text.length>60?c.text.slice(0,58)+"…":c.text;return scopeOptName("audience",c.audience)+": "+(t?"“"+t+"”":"empty")}).join("\n"))});
+  return tip.length?'<span class="rvaries" data-varies="word|'+esc(l)+'" title="'+esc("Varies by Audience ("+l.toUpperCase()+"):\n"+tip.join("\n\n"))+'">varies</span>':""}
+// A word's box (the block above): the bar's language's control, its ⚠ mark and its "varies", the other language's line
 function kWords(w,attrs,o){o=o||{};w=w||{};var l=kWordsLang(),ol=kWordsOther(l),at=kWordAt(l),v=scopeWordCell(w,at),kind=o.kind||"required",warn=kWordsWarnLang(w,l,kind),
-    id=KW_BOXES.push(w)-1,a='data-kw="'+esc(l)+'" data-kwid="'+id+'" lang="'+esc(langLocale(l))+'" '+attrs(l),box;
+    id=KW_BOXES.push(w)-1,vary=!!kWordVariesCells(w,l),a='data-kw="'+esc(l)+'" data-kwid="'+id+'" lang="'+esc(langLocale(l))+'" '+attrs(l),box;
   if(o.ctrl)box=o.ctrl(l,a);
   else{var text=o.lines?(Array.isArray(v)?v.join("\n"):String(v||"")):String(v==null?"":v);
     box=o.rows?kArea(a,text,o.rows):kField(a+' value="'+esc(text)+'"')}
   var other="";if(ol&&ui.wordOther!=="hidden"){var ov=o.ctrl?(o.other?o.other(ol):""):scopeWordCell(w,kWordAt(ol)),ot=Array.isArray(ov)?ov.join(" · "):String(ov==null?"":ov).trim();
     other='<div class="kwords__other" data-kwother="'+esc(ol)+'" lang="'+esc(langLocale(ol))+'"'+(ot?' title="'+esc(ot)+'"':"")+'><span class="kwords__lang">'+esc(ol.toUpperCase())+'</span>'+
       (ot?'<span class="kwords__t">'+esc(ot)+'</span>':'<span class="kwords__t kwords__t--empty">'+esc(langNameEn(ol)+" is empty")+'</span>')+'</div>'}
-  return(o.cell&&warn?kWordsWarnOf(warn):"")+'<div class="kwords"'+(warn?' data-kwempty="'+esc(warn)+'"':"")+'>'+box+kWordsDraft(w,at,id)+other+'</div>'}
+  return(o.cell&&warn?kWordsWarnOf(warn):"")+(o.cell&&vary?kWordsVariesOf([id]):"")+'<div class="kwords"'+(warn?' data-kwempty="'+esc(warn)+'"':"")+(vary&&!o.cell?' data-kwvaries="'+id+'"':"")+'>'+box+kWordsDraft(w,at,id)+other+'</div>'}
 /* the AI draft's mark (merge P3.5b5): a cell written by Draft with AI (Languages & Terms › 8.3 Texts check) and not yet reviewed shows
    "AI draft · to review" on its box, with the words the draft has that the other audience's have not; "Still right" clears it. A
    passive mark: the phone shows the cell like any other. Stored with the word, w.ai = {"<cell key>": {flags}} (Unity: the table

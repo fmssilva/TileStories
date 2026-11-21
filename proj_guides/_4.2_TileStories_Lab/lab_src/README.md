@@ -790,6 +790,14 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     src/ or in the page, App › 1.1 with no Guidance level row. `MUTATE=1` (a guidance item that ignores its tags, a pace number written to
     every visit length, Show less writing a value Settings does not read, Show less on a row of its own, the pace read from Expert's cell
     for everyone, the ratio ignored) turns [same], [tags], [less], [pace] and [ratio] red.
+    `tests/test11u.js` (about 1 min): merge P3.5b8, "varies" on every declared row (call 46 c; `editor/kit.js` rowVaries, kVaries,
+    kWordVariesCells): [varies] App › 1.2 › Chip › Selected with every cell Tint has no mark; Fill clicked with the bar on Playful marks
+    the row on Premium too, passive (a span, `.rvaries`), its tooltip naming the options and both values in the row's words; 7.4 › The
+    quiz promise's Says, the same for Expert and Fun and differing only between EN and PT, is marked on neither language; its Fun line
+    typed differently (real keys, the bar on Fun) marks it on Expert too, the tooltip naming both audiences' words; 7.3 › At most a tour
+    with every visit length 3 has no mark, → on Quick (a real key) marks it, ← back clears it; The pace marks itself from its path, The
+    ratio passes its 6 paths (one mark each); [cost] on every tab (level 9) the mark's own time inside the draw is at most 10 % of it
+    (or 2 ms), each tab's draw printed. `MUTATE=1` (the mark ignoring the cells; a word counting its languages) turns [varies] red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,
