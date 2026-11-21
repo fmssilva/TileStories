@@ -1,0 +1,145 @@
+<title>Guidance Joins The Bar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b7, the last of the scope bar</p>
+<h1>The guidance joins the scope bar</h1>
+<p class="lede">Azu's tips had their own per-audience columns: "+ Expert / + Fun" buttons, Expert and Fun switches, separate limits for a short and a deep tour. All of that now works like the rest of the Lab. A tip's words vary by Language · Audience, who sees a tip is a tag, and a tour's limit varies by visit length. The simulated visit plays exactly as before in all 6 combinations. App tips gain a "Show less" link. Below: the captures and three points, one of them a regression to fix before FULL.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">6 of 6</div><div class="sl">Audience × Visit length combinations whose simulated visit is unchanged, with every guidance word</div></div>
+<div class="stat"><div class="sv">29/29</div><div class="sl">checks in the new test11t (6 red with MUTATE)</div></div>
+<div class="stat"><div class="sv">0 px</div><div class="sl">of Azu over r2's words, kept whole, light and dark</div></div>
+<div class="stat"><div class="sv">1</div><div class="sl">phone regression: Show less pushes a tip up the wall (point D1)</div></div>
+</div>
+<ul class="how">
+<li><strong>What the old stores became:</strong>
+  <ul>
+  <li>a tip's Fun and Expert lines: that audience's cells of the same word (the "+ Expert / + Fun" buttons are gone);</li>
+  <li>a tip's or group's "only for this audience" and "tour length": their tags (Shown);</li>
+  <li>At most a tour, At most on Quick, At most on Deep: one number by visit length (Quick 2 · Classic 3 · Deep 5);</li>
+  <li>Returning visitor: no longer a profile, now "A returning visit", a variant of the tip;</li>
+  <li>a card section's on/off: its tags (Hidden becomes Never), plus "On the bar" for a section shown on the card only;</li>
+  <li>the mascot introduction's own review flag: the word box's "AI draft · to review" mark.</li>
+  </ul></li>
+<li><strong>The build now parses every JavaScript file.</strong> A syntax error fails it.</li>
+<li><strong>Azu over r2's words:</strong> measured through the whole step, at three text sizes: 0 px, before and after. The overlap in the last page's capture did not happen again, so nothing was changed. The new check stays in test11t.</li>
+<li><strong>Reruns:</strong> green, except reds that were already there before this round: test9i (the audience's guidance level, since 17 Nov), 9q, 11l and one 8l check. test9ja's warning check was out of date and is fixed: a copied tip now copies each audience's line, so the test types the new line on both.</li>
+</ul>
+</div>
+
+<h2>1 · The Editor</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>A tip: one word box, Shown as tags</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Left: before, a tip had "Per audience: + Expert + Fun" and an Audience row in Only if. Right: the bar on Fun · Quick. "Tap a marker" is tagged Expert only: its line carries the chip and the reason "Not on Fun". Says is one box in the bar's language; to write Fun's line, put the bar on Fun. Shown, the same widget as the blocks', is the first row of Only if.</p>
+<div class="wide"><img src="scope_bar_9/tip.jpg" alt="Section 7.4, the Tap a marker tip before and after: before, Per audience with + Expert and + Fun buttons and an Audience row; after, the chip Expert only and Not on Fun, Says as one box, Shown with Visit length and Audiences in Only if." width="1800" height="937" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Games on the tour: one limit, the group's Shown</h3><span class="rec r-ok">built</span></div>
+<p class="prob">"At most on Quick" and "At most on Deep" are gone. "At most a tour" edits the cell of the visit length chosen on the bar. The group's Expert and Fun switches became its Shown.</p>
+<div class="wide"><img src="scope_bar_9/group.jpg" alt="7.3 Games on the tour before and after: before, At most a tour, At most on Quick, At most on Deep and Expert/Fun switches; after, one At most a tour and a Shown row." width="1800" height="305" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>A card section takes the same tags (call 43 a)</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Stories tagged Deep only, with the bar on Quick: its line is dimmed with "Not on Quick". "On the bar" keeps the old "On the card only" choice.</p>
+<div class="wide"><img src="scope_bar_9/section.jpg" alt="4.2 Sections, Stories dimmed with Deep only and Not on Quick; Shown with Deep only pressed; On the bar with On the card and the bar." width="920" height="354" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>The mascot's introduction: the AI mark (call 42 c)</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The first introduction uses the same "AI draft · to review" mark, with Still right, as every other word.</p>
+<div class="wide"><img src="scope_bar_9/intro.jpg" alt="7.1 Who: the First introduction with the AI draft to review mark and the Still right button." width="920" height="304" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · The phone</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>Show less, and the regression it causes</h3><span class="rec r-warn">fix</span></div>
+<p class="prob">An App tip now carries "Show less". A tap opens the Tips levels (All · Essentials only · Off) in the bubble: the same value as Settings › Tips, never in onboarding. The panel sits well, beside Azu. But the link adds a full row (44 px, its tap area) under the words. "Ask about the view" no longer fits beside Azu, so the placement moves it up the wall, onto Terreiro do Paço's marker. Every other phone capture is 0 px changed.</p>
+<div class="wide"><img src="scope_bar_9/less.jpg" alt="Three phones: before, Ask me about anything you see beside Azu; after, the bubble with Show less under the words, moved up over Terreiro do Paço's marker; the panel Tips All, Essentials only, Off beside Azu." width="1202" height="878" loading="lazy"></div>
+<ul class="opts">
+<li class="best"><b>The link on the words' row when it fits (recommended):</b> "Ask me about anything you see. <u>Show less</u>". It goes to its own row only when the line is full, and its 44 px tap area overflows the row without making it taller. The bubble keeps its place beside Azu.</li>
+<li><b>A compact row under the words:</b> the bubble grows by about 20 px instead of 46. It may still move.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Expert's quiz opt-in follows Expert's words</h3><span class="rec r-warn">note</span></div>
+<p class="prob">The quiz promise's Expert line is now Expert's cell of the promise. If an author sets "For Expert, it is: As the others", Expert still hears Expert's line (the question with the Deal chips) until that line is rewritten with the bar on Expert. This is consistent with b5's words, so it stays as built.</p>
+</div>
+<div class="item" id="d3">
+<div class="ih"><span class="iid">D3</span><h3>A point's own sections are not tags</h3><span class="rec r-warn">note</span></div>
+<p class="prob">A point's own choice of card sections (Places › Card) stays as it is: it decides which sections a place has, not which visitor sees them. Only the section itself (4.2) has tags.</p>
+</div>
+</div>
+<p class="foot">Built on the Lab after P3.5b7 (commit e9ee3fd). The model: calls 33, 34, 42 and 43 in the merge plan. Captures on the Editor's dark skin and the phone at 390 × 844.</p>
+</div>
