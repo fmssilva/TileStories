@@ -19,50 +19,52 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P4.1 (W's world on the foundation), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P4.2 (the panorama, Main AR and Explore), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P4.0 (commit 7b730f6) laid the effects foundation:**
-- every effect is a named look (`core/effects.js`) with Calm, Reduced, a still and a cost;
-- one resolver, `effectResolve`, and one visitor gate;
-- W's region, point, On tap and Wall Life styles came in as looks (`D.effects.looks`), with the wall's uses in `D.wall.onWall`;
-- the Library's 5.2 › Looks by kind.
-
-P4.1 brings W's world onto the phone and draws it through those looks. The developer chose this order (call 51).
+**P4.1 (commit 7fcb458) ported W's world:** the panorama, its six places, Wall Life and On tap, all drawn through P4.0's looks, with the Editor rows on their nodes and test11w. The developer reviewed it (`design_review/world_1.html`, call 53). P4.2 makes that world the Lab's main screen.
 
 **The developer's direction (call 48 d):** the Lab is a prototype. It settles design and structure quickly so Unity can be built from it. Keep the round lean: port, place on the shared parts, check, move on.
 
-**What P4.1 ports from the frozen W** (`proj_guides/_4.1.2_Prototype/lab_src/js`; read it, never edit it):
-1. **The wall and its geometry:** `04_geometry.js`, `06_render_wall.js`, the camera's pose and the wall picture as the non-AR background (EFFECTS §2: background + pose).
-2. **Markers and regions:** `05_render_regions.js`, `33_markers.js`. The point, region, line and whole-wall shapes, drawn with P4.0's looks through `effectResolve`, never with W's own values.
-3. **Wall Life:** `08_wall_life.js` and its loop (`09_handles_loop.js`), playing the wall's uses (`D.wall.onWall`) under the policy (one showcase, at most 3 loops in view) and the gate.
-4. **On tap:** `30_tap.js`, the marker's quick buttons. Story opens the card (the card that exists).
-5. **Input:** the parts of `10_input.js` the wall needs (tap, drag, pinch on the wall).
-6. **The Editor rows** for these, placed on their index nodes (`EDITOR_INDEX.md`: Global Scene 2.x for marker looks, Places 3.x for the wall, its zones, its POIs and On the wall, App 1.3 for On tap). Use the home's kit only (`editor/kit.js`), with the scope bar's declarations where a field varies by option.
-7. **W's regress checks for these parts,** ported into the Node runner (`run_tests.js`).
-
-The home already has `world/wall.js`, `world/markers.js`, `world/camera-ask.js` and `world/guide-button.js` (B's). Merge W's world into them at their lowest owner. Never keep two versions; never a shim or an alias. Where B and W differ, W's design wins (the merge plan §1), unless B's has a feature W lacks: then both stay, as an Editor option.
+**What P4.2 builds** (call 14's screens line, the merge plan §5 item 14; call 53):
+1. **The Lab opens on W's panorama** (call 53 a).
+   - The Ribeira Palace is placed on it and carries B's card. B's two pictures stay as Lab walls on the Wall switch.
+   - The card opens at half from Story.
+   - Re-tune the guide's wall games and the tests that read the wall in the same round. Name each test file you change.
+2. **Main AR's chrome,** from W's `07_screens.js`, `11_play_hud.js` and `31_main.js`:
+   - the action bar, the finding parts, Where am I, Help, Pointing, Zoom;
+   - the router's screen `card` is renamed `main`, with no alias;
+   - W's Wall / Style / Precision / Life views become a Lab-only Phone | Scene switch.
+3. **W's camera** (call 53 c): yaw, pitch, roll, parallax and the needle (`04_geometry.js`, `06_render_wall.js`, `12_device.js`), merged with B's pan and zoom at its lowest owner (`world/`).
+4. **B's two markers move onto the point looks** (call 53 b): one marker drawing in the Lab. Their Locate ring keeps working, now through the resolver.
+5. **Explore and the non-AR path:**
+   - Explore shows Places and Tours. It hides Games and Moments until they open something, and hides wall-only features without the camera.
+   - One search field: places first, then questions handed to Ask.
+   - W's Experiences fold into App › Explore. Its Decisions tab is dropped.
+   - The P4 row's acceptance: Explore → card, with the guide, works without AR.
+6. **Coming soon** is a card state, not a screen: a place shows its badge, and its card says so.
 
 **Ride-alongs (small, decided):**
-- **Wall Life's knob labels** in Library › 5.2 show code names (`count`, `speed_cm_s`, `every_min_s`, `every_max_s`). Give every knob a word label ("How many", "Speed (cm/s)", "Every, from (s)", "Every, to (s)") at its declaration. Do the same for any other knob found showing a code name.
-- **Three hit-area audits** check the old Show less: test9se, test9sc, test11t (P4.0's D1). Update them to judge the words by their own text, as test11v does (call 51 b).
-- **Fewer tips:** a tick opens the Tips levels, as built (call 51 a). Nothing to change; keep it tested.
+- **Template and Sprite** in Library › 5.2's Wall Life looks show raw values ("particles", "birds"). Give them words at their declaration (call 53 d).
+- **TODO lines still tagged P4.0** for things P4.0 built or placed elsewhere (3.1: "Quieter overrides", "Everything on this wall (V4)"; 1.5 Policy: "Showcase moments at once, loops in view", "Device tier...", "The visitor gate (read only)"). Build each one that is a small row on data that exists (the policy's counts, the gate read only). Otherwise retag it with its real phase.
+
+**Left for P4.3** (call 53 e): Start, Onboarding (merged with B's First pages), Settings and You, and the album.
 
 **The model:**
 - in `_4.2_Lab_Merge_Plan.md` §3, the P4 row;
-- §5, calls 18, 19 and 48-51 (50 is "P4.0 done");
-- `research/EFFECTS_ORGANISATION.md` §2, §7 and §8.
+- §5, item 14 (the screens line), calls 18, 48 and 51-53;
+- `research/EFFECTS_ORGANISATION.md` §2 (background and pose).
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.4.0.
+- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.5.0.
 - **STEP 1's plan:**
-  - a table of W's parts above: W file, home file, what merges with B's, its index node, its Unity name;
-  - what stays for P4.2 (the App screens: Start, Onboarding, Main AR's chrome, Explore, Settings and You, Coming soon, the album).
+  - a table: W file, home file, what merges with B's, its index node, its Unity name;
+  - the list of test files that read the wall or the screen `card`, and what each needs.
 
 **Setup:**
-- `python build.py` must show every check at 0: the theme ratchet, `js syntax`, the Unity lint, the effects check and the structure counts.
+- `python build.py` must show every check at 0. That includes the effects check: the wall's budget stays 12, so a use that does not fit takes a lighter look.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p41\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p42\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
@@ -76,57 +78,54 @@ REQUIRED READING:
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `world/`, `core/effects.js`, `editor/kit.js`, the router.
-- **Budget:** one long round. If it runs low, stop at a green point and write `p41\HANDOFF.md` with what is ported and what is left.
+- **Shared ground:** `world/`, the router, `phone/`, `editor/tree.js`.
+- **Budget:** one long round. If it runs low, stop at a green point and write `p42\HANDOFF.md` with what is ported and what is left. Items 1, 2 and 4 come first.
 
-SUBAGENTS: read-only only (Sonnet), e.g. to inventory W's parts and its regress checks.
+SUBAGENTS: read-only only (Sonnet), e.g. to list the tests that read the wall or the screen `card`.
 
 WHAT (acceptance):
-1. **The phone, on the wall:**
-   - the Ribeira wall shows W's markers and regions in their looks;
-   - Wall Life plays its uses;
-   - a marker's tap opens On tap, and its Story opens the card;
-   - all four looks, light and dark, plus Reduced and Calm (the gate lowers).
-2. **No values outside the resolver:** the structure counts stay at 0 with the new code.
-3. **The Editor:**
-   - every ported row is on its index node, with its ▶;
-   - no code name shows as a label;
-   - the self-test reaches the new rows.
-4. **W's regress checks** for these parts pass in the home.
-5. **The ride-alongs are done.**
-6. **Docs:**
-   - EDITOR_INDEX v2.5.0, with its top note;
+1. **The Lab opens on the panorama.** The Ribeira Palace's Story opens B's card at half. B's pictures are on the Wall switch.
+2. **Main AR's chrome** is on the phone in the four looks, light and dark. `main` is the screen's name everywhere, with no alias.
+3. **The camera:** a side view shows parallax, and the needle points. A tap still hits the right place from the side.
+4. **One marker drawing:** B's markers are drawn through the point looks, and Locate's ring still plays.
+5. **Explore → card, with the guide, without AR,** with its test.
+6. **Coming soon** shows as a card state.
+7. **The ride-alongs are done.**
+8. **The Editor:** every new row is on its index node, with its ▶, and has no code-name label. The self-test reaches the new rows.
+9. **Docs:**
+   - EDITOR_INDEX v2.6.0, with its top note;
    - PROTOTYPE_STRUCTURE;
    - README (the tests);
-   - the merge plan's "P4.1 done";
+   - the merge plan's "P4.2 done";
    - the tracker.
 
 LOOK (the phone in Premium and Playful, light and dark; the Editor on its dark skin; mosaics in the scratch folder):
-- the wall with its markers and regions, next to W's own capture of the same wall;
-- Wall Life playing (3 frames);
-- On tap open;
-- the Editor's new rows;
-- Library 5.2 with the word labels.
+- Main AR on the panorama, next to W's own capture of the same screen;
+- a side view of the wall (the camera);
+- Explore, with and without the camera;
+- a Coming soon place;
+- the Editor's new rows.
 
 TESTS. Feature tier (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **One new test file for the world:**
-  - [draw] every marker and region drawn through its look;
-  - [life] the uses play under the policy and the gate lowers them;
-  - [tap] a real tap opens On tap, and Story opens the card;
-  - [labels] no knob shows a code name.
-- **Plus W's ported regress checks.**
-- **Rerun alone:** test9se, test9sc, test11t, test11v, test10z, test8j.
+- **One new test file:**
+  - [open] the Lab opens on the panorama, and Story opens the card at half;
+  - [chrome] Main AR's parts are there and each does what it says;
+  - [camera] a side view moves the layers apart, and a tap from the side hits its place;
+  - [markers] B's markers are drawn through the resolver;
+  - [explore] Explore → card with the guide, without AR;
+  - [soon] Coming soon is a card state.
+- **Plus W's ported regress checks** for the screens and the camera.
+- **Rerun alone:** test11w, test11v, test10z, test8j, and every file you re-tuned for the wall.
 - **The self-tests:** every tab, bad=0.
 - **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
 
 OUT OF SCOPE:
-- The App screens (P4.2).
+- Start, Onboarding, Settings and You, and the album (P4.3).
 - Media components and the Media Library (P5, P5.3).
-- The runtime director's showcase arbitration beyond the policy's counts.
 - Unity.
 
 Stop when:
-- items 1-6 are done, or a HANDOFF names what is left;
+- items 1-9 are done, or a HANDOFF names what is left;
 - the new checks and their mutations pass;
 - the reruns are green, or explained;
 - the self-tests are bad=0.
