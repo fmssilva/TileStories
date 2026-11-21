@@ -21,7 +21,7 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('var __ca=gdCamAnswer;gdCamAnswer=function(ok){if(!ok&&G.gd.pages){G.gd.camPerm="denied";gdPagesNext();return}return __ca(ok)}'); console.log('MUTATION: a refused camera goes on to the wall'); }
   await R('window.__g0=JSON.stringify(D.guidance)');
-  const base = 'if(G.gd.pages)gdPagesEnd("test",false);D.guidance=JSON.parse(window.__g0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="expert";P.profile.length="";D.app.onboarding.askAudience="card";P.profile.asked=true;D.guide.life="lively";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;G.gd.camPerm="allowed";gdChip(null);';
+  const base = 'if(G.gd.pages)gdPagesEnd("test",false);D.guidance=JSON.parse(window.__g0);D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;LAB.gdSR=false;LAB.gdToday="2026-03-10";D.poi.solemn=false;P.profile.audience="expert";P.profile.length="";D.app.onboarding.askAudience="card";D.app.onboarding.askStyle=false;D.app.onboarding.askLength=false;D.app.onboarding.askInterests=false;D.app.onboarding.layout="one";D.app.start.on=false;P.profile.asked=true;D.guide.life="lively";D.guide.gbtn="both";D.guide.mascot=true;G.gd.demo=false;G.gd.camPerm="allowed";gdChip(null);';
   /* the guidance's other kinds rest (only The start speaks), a first visit on the wall, the clock by hand */
   const fresh = async (extra) => { await R(base + 'gdGroupById("inview").on=false;D.guidance.items.gbhint.on=false;gdGroupById("card").on=false;gdKindById("fun").on=false;if(G.on)stopTour();stopSpeech();G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;' + (extra || '')); await W(100); };
   // round 14: an item's groups are folded: an item opened here shows its groups open too (each by its id, as the author opens them)
@@ -35,8 +35,8 @@ const url = labUrl('#probe');
 
   lap('before 1');
   // ---------- 1. alone: the gate, the order's rules, the run's pages, the short line ----------
-  const pure = await R(`var C={on:true,pages:"the first pages"},C2={on:true,pages:"a page shown by the Editor"},o=[gdGate(C,0),gdGate(C2,0),gdGate({on:true,pages:null,demo:false,tips:"all"},0)];
-    o.push(gdPagesRule(["pg_hello","pg_aud","pg_camera","pg_wall"]),gdPagesRule(["pg_aud","pg_hello","pg_camera","pg_wall"]),gdPagesRule(["pg_hello","pg_wall","pg_camera"]));
+  const pure = await R(`D.app.onboarding.askStyle=false;D.app.onboarding.askLength=false;D.app.onboarding.askInterests=false;var C={on:true,pages:"the first pages"},C2={on:true,pages:"a page shown by the Editor"},o=[gdGate(C,0),gdGate(C2,0),gdGate({on:true,pages:null,demo:false,tips:"all"},0)];
+    o.push(gdPagesRule(["pg_hello","pg_choose","pg_camera","pg_wall"]),gdPagesRule(["pg_choose","pg_hello","pg_camera","pg_wall"]),gdPagesRule(["pg_hello","pg_wall","pg_camera"]));
     var run=function(w,cam,seen){D.app.onboarding.askAudience=w;P.profile.asked=seen;G.gd.camPerm=cam;return gdPagesRun().join(",")};o.push(run("start","ask",false),run("card","ask",false),run("never","ask",false),run("start","allowed",false),run("start","ask",true));
     D.guidance.items.pg_camera.on=false;o.push(run("card","ask",false));D.guidance.items.pg_camera.on=true;gdGroupById("pages").on=false;o.push(run("card","ask",false),run("card","allowed",false));gdGroupById("pages").on=true;
     var op=D.guidance.items.opening;o.push(gdLineKey(op,false,{pagesLine:"gd_pg_wall"}),gdLineKey(op,true,{pagesLine:"gd_pg_wall"}),gdLineKey(op,false,{}));
@@ -44,9 +44,9 @@ const url = labUrl('#probe');
   ok('The scheduler is quiet while the first pages run (a gate, in words; a page the Editor shows too); none otherwise', /quiet while the first pages run \(the app's start\)/.test(pure[0]) && /quiet while a page shown by the Editor shows/.test(pure[1]) && pure[2] === null, pure.slice(0, 3));
   ok('The order\'s ends: Hello stays first, Straight to the wall last (in words); the default order keeps them', pure[3] === '' && /^Hello stays first/.test(pure[4]) && /^Straight to the wall stays last/.test(pure[5]), pure.slice(3, 6));
   ok('A first run\'s pages: Who\'s exploring only when asked at the app\'s start (not on the first card, not Never, not once answered); the camera only while not allowed; its page Off: the phone\'s request alone; the group Off: the request only when needed',
-    pure[6] === 'pg_hello,pg_aud,pg_camera' && pure[7] === 'pg_hello,pg_camera' && pure[8] === 'pg_hello,pg_camera' && pure[9] === 'pg_hello,pg_aud' && pure[10] === 'pg_hello,pg_camera' && pure[11] === 'pg_hello,pg_camera:direct' && pure[12] === 'pg_camera:direct' && pure[13] === '', pure.slice(6, 14));
+    pure[6] === 'pg_hello,pg_choose,pg_camera' && pure[7] === 'pg_hello,pg_camera' && pure[8] === 'pg_hello,pg_camera' && pure[9] === 'pg_hello,pg_choose' && pure[10] === 'pg_hello,pg_camera' && pure[11] === 'pg_hello,pg_camera:direct' && pure[12] === 'pg_camera:direct' && pure[13] === '', pure.slice(6, 14));
   ok('The Opening message right after the pages says Straight to the wall\'s short line (a returning visitor: Welcome back; otherwise its own line)', pure[14] === 'gd_pg_wall' && pure[15] === 'gd_opening_back' && pure[16] === 'gd_opening', pure.slice(14, 17));
-  ok('The whole run takes under 30 s (Hello, Who\'s exploring, the camera: read at 4 words a second, 1.5 s to act)', pure[17] > 5 && pure[17] < 30 && pure[18] === 'pg_hello,pg_aud,pg_camera', pure.slice(17));
+  ok('The whole run takes under 30 s (Hello, Who\'s exploring, the camera: read at 4 words a second, 1.5 s to act)', pure[17] > 5 && pure[17] < 30 && pure[18] === 'pg_hello,pg_choose,pg_camera', pure.slice(17));
 
   lap('before 2');
   // ---------- 2. the run in order, by real taps: Start the app, Hello, the chip, Let's go, Fun, the camera, the wall ----------
@@ -61,7 +61,7 @@ const url = labUrl('#probe');
   const pt = await R('[langNow().lang,(ph.querySelector(".gdpages .gdpg-l")||{}).textContent,(ph.querySelector(".gdpages .gdpg-pri")||{}).textContent,(ph.querySelector(\'.gdpages [data-gdpg="lang:pt"]\')||{}).getAttribute("aria-pressed"),(document.getElementById("ptool")||{}).textContent]');
   await tap('[data-gdpg="lang:en"]');
   ok('The language chip (a real click on PT): the app\'s language is Portuguese at once (the page, its buttons, the app around it); EN back', pt[0] === 'pt' && pt[1] === 'Sou o seu guia dos azulejos de Lisboa.' && pt[2] === 'Vamos lá' && pt[3] === 'true' && /Iniciar a app/.test(pt[4]) && await R('langNow().lang') === 'en', pt);
-  await tap('[data-gdpg="next"]'); const a1 = await at('aud');
+  await tap('[data-gdpg="next"]'); const a1 = await at('choose');
   const r2 = await R('[!!ph.querySelector(".gdpages .gdpg-stage .onb.onb-start"),ph.querySelectorAll(".gdpages .onb [data-onb]").length,(ph.querySelector(".gdpages .onb-t")||{}).textContent,ph.querySelectorAll(".onb").length,(ph.querySelector(".gdpages .gdpg-dots i.on")?[].indexOf.call(ph.querySelectorAll(".gdpages .gdpg-dots i"),ph.querySelector(".gdpages .gdpg-dots i.on")):-1)]');
   ok('Let\'s go (a real click): Who\'s exploring, the first card\'s own screen in the pages (one home: two choices and Skip), step 2 of 3', a1 && r2[0] && r2[1] === 3 && r2[2] === "Who's exploring?" && r2[3] === 1 && r2[4] === 1, r2);
   await p.locator('#ph .gdpages .onb [data-onb="fun"]').click(); const a2 = await at('camera');
@@ -77,7 +77,7 @@ const url = labUrl('#probe');
   ok('Allow: the pages end on the wall; the Opening message says the short line “Point at the tiles and tap a glowing marker.”; the visitor\'s memory says the pages were seen',
     gone && r5[0] === 'allowed' && r5[1] && r5[2] === 'Point at the tiles and tap a glowing marker.' && r5[3] && r5[4] === true && r5[5] === 'main' && r5[6] === 'closed', r5);
   const log = await R('G.gd.log.filter(function(l){return l.what==="event"&&/first pages/.test(l.why)}).map(function(l){return l.why})');
-  ok('The run in order (the Log): Hello → Who\'s exploring → The camera → the wall', /Hello → Who's exploring → The camera → the wall/.test(log[0] || '') && log.some(l => /Hello done/.test(l)) && log.some(l => /The camera done/.test(l)), log);
+  ok('The run in order (the Log): Hello → Who\'s exploring → The camera → the wall', /Hello → Choose → The camera → the wall/.test(log[0] || '') && log.some(l => /Hello done/.test(l)) && log.some(l => /The camera done/.test(l)), log);
   // up to 75 s of the visit: Fun's pace (Talkativeness, merge P3.5b7c) holds the next tip after the opening's start
   await R('gdAdvance(9000);gdStop("test");G.gd.movedAt=null;for(var i=0;i<300&&!(G.gd.cur&&G.gd.cur.item.id==="tapmarker");i++)gdAdvance(250)');
   const tm = await R('[G.gd.cur&&G.gd.cur.item.id,Math.round(((G.gd.cur&&G.gd.cur.at)-gdVisitOf(P.gdVisitor,"opening").last)/1000)]');
@@ -93,7 +93,7 @@ const url = labUrl('#probe');
   await tap('[data-gdpg="sys:allow"]'); await until('!ph.querySelector(".gdpages:not(.gd-out)")', 1500); await R('gdAdvance(1000)');
   const sk2 = await R(`[${opening},!!(P.gdVisitor.pages&&P.gdVisitor.pages.skipped)]`); await R('ui.view="main";ui.stop="half";renderPhone(false)'); const sk3 = await R('!ph.querySelector(".onb")');
   ok('Skip on Hello (a real click) skips all the rest: no Who\'s exploring (Expert, answered), straight to the phone\'s camera request (never the wall without it); Allow: the wall and the Opening message; the first card asks nothing', s1 && sk[0] && sk[1] === 'expert' && sk[2] && sk[3] && sk2[0] && sk2[1] && sk3, [s1, sk, sk2, sk3]);
-  await fresh('D.app.onboarding.askAudience="start";'); await launch('first'); await tap('[data-gdpg="next"]'); await at('aud');
+  await fresh('D.app.onboarding.askAudience="start";'); await launch('first'); await tap('[data-gdpg="next"]'); await at('choose');
   await p.locator('#ph .gdpages .onb [data-onb="skip"]').click(); const s2 = await at('camera'); const s2b = await R('[P.profile.audience,P.profile.asked]');
   await tap('[data-gdpg="skip"]'); const s3 = await at('camera:prompt');
   ok('Who\'s exploring\'s own Skip (a real click): Expert, the next page; Skip on the camera\'s page: straight to the phone\'s request', s2 && s2b[0] === 'expert' && s2b[1] && s3, [s2, s2b, s3]);
@@ -155,7 +155,7 @@ const url = labUrl('#probe');
     await until('/\\|(found|missing)\\|/.test(document.body.dataset.rowdemo||"")', 3000); await W(200);
     where[w] = await R('[D.app.onboarding.askAudience,document.body.dataset.rowdemo,!!ph.querySelector(".gdpages .onb-start"),!!ph.querySelector(".onb:not(.onb-start)"),(ph.querySelector(".gdchip")||{}).textContent||""]');
     await R('if(G.gd.pages)gdPagesEnd("test",false)');
-    await R(`gdStop("test");LAB.rowDemo=false;G.gd.camPerm="allowed";gdLaunch("first");`); if (await page()) { await R('while(G.gd.pages){var n=gdPageNow();if(n.it&&n.it.page==="aud"){window.__askedStart=1;P.profile.audience="expert";P.profile.asked=true;emit("audience.asked","expert",false)}else gdPagesNext()}'); }
+    await R(`gdStop("test");LAB.rowDemo=false;G.gd.camPerm="allowed";gdLaunch("first");`); if (await page()) { await R('while(G.gd.pages){var n=gdPageNow();if(n.it&&n.it.page==="choose"){window.__askedStart=1;P.profile.audience="expert";P.profile.asked=true;emit("audience.asked","expert",false)}else gdPagesNext()}'); }
     await R('ui.view="main";ui.stop="half";renderPhone(false)'); where[w].push(await R('!!window.__askedStart'), await R('!!ph.querySelector(".onb:not(.onb-start)")'), await R('P.profile.audience'), await R('gdCtxBase().pace===gdPace({audience:"expert",length:lengthNow()})'));
     await R('window.__askedStart=0;ui.stop="closed";LAB.rowDemo=true;renderPhone(false)');
   }
@@ -202,7 +202,7 @@ const url = labUrl('#probe');
   // ---------- 10. the Editor: Sequences, + Add guidance's Page template, the drag within the rules ----------
   await fresh(); await editor('guide', { gt4: true, 'gd:seq': true, 'gd:g:pages': true });
   const sq = await R('var s=ed.querySelector(\'[data-fo="gd:seq"]\');[!!s,!!s&&!!s.querySelector(\'[data-fo="gd:g:howto"]\'),!!s&&!!s.querySelector(\'[data-fo="gd:g:pages"]\'),!ed.querySelector(\'[data-fo="gd:app"] [data-fo="gd:g:howto"]\'),[].map.call(ed.querySelectorAll(\'[data-fo="gd:g:pages"] details[data-fo^="gd:i:"]\'),function(d){return d.dataset.fo.slice(5)}).join(","),(ed.querySelector("#gdpgrun")||{}).textContent]');
-  ok('Guide › 4 · Guidance › Sequences: How to use the card (moved from App) and First pages, its four pages in order, the run now and its time', sq[0] && sq[1] && sq[2] && sq[3] && sq[4] === 'pg_hello,pg_aud,pg_camera,pg_wall' && /under 30 s/.test(sq[5]), sq);
+  ok('Guide › 4 · Guidance › Sequences: How to use the card (moved from App) and First pages, its four pages in order, the run now and its time', sq[0] && sq[1] && sq[2] && sq[3] && sq[4] === 'pg_hello,pg_choose,pg_camera,pg_wall' && /under 30 s/.test(sq[5]), sq);
   await p.locator('[data-gdadd="pages"]').click(); await W(150);
   const tpl = await R('[].map.call(ed.querySelectorAll(".gdtpl [data-gdtpl]"),function(b){return b.textContent}).join("|")');
   await p.locator('[data-gdtpl="pages|page"]').click(); await W(300);
@@ -223,14 +223,14 @@ const url = labUrl('#probe');
   ok('A drag above Hello (a real drag): the drop line says why while it would break the order; the drop is undone, the field says “Hello stays first”', dl1 && dl1[0] && /Hello stays first/.test(dl1[1]) && o1[0] === np[0] && /Hello stays first.*undone/.test(o1[1]), [dl1, o1]);
   const dl2 = await drag(nid, 'pg_camera', true);
   const o2 = await R('[gdGroupById("pages").items.join(","),!ed.querySelector(".gdpgrule")]');
-  ok('A drag within the rules (the new page above the camera, a real drag): the order changes, no warning', dl2 && !dl2[0] && new RegExp('^pg_hello,pg_aud,' + nid + ',pg_camera,pg_wall$').test(o2[0]) && o2[1], [dl2, o2]);
+  ok('A drag within the rules (the new page above the camera, a real drag): the order changes, no warning', dl2 && !dl2[0] && new RegExp('^pg_hello,pg_choose,' + nid + ',pg_camera,pg_wall$').test(o2[0]) && o2[1], [dl2, o2]);
   const dl3 = await drag('pg_wall', 'pg_hello', false);
   ok('Straight to the wall dragged up (a real drag): undone, “Straight to the wall stays last”', dl3 && dl3[0] && /stays last/.test(dl3[1]) && await R('gdGroupById("pages").items[gdGroupById("pages").items.length-1]==="pg_wall"'), dl3);
 
   lap('before 11');
   // ---------- 11. every new row's demo ----------
   await R('if(G.gd.pages)gdPagesEnd("test",false);LAB.rowDemo=false;gdChip(null);gdStop("test")');
-  const keys = await R(`[gdGroupPath("pages")+"on","D.guidance.items.pg_hello.on","D.guidance.items.pg_hello.azu","D.guidance.items.pg_hello.langChip","D.guidance.items.pg_aud.on","D.guidance.items.pg_camera.on","D.guidance.items.pg_wall.on","D.guidance.items.${nid}.on","D.guidance.items.${nid}.azu","D.guidance.items.${nid}.buttons.0.act","D.app.onboarding.askAudience","LAB.gdLaunch"]`);
+  const keys = await R(`[gdGroupPath("pages")+"on","D.guidance.items.pg_hello.on","D.guidance.items.pg_hello.azu","D.guidance.items.pg_hello.langChip","D.guidance.items.pg_choose.on","D.guidance.items.pg_camera.on","D.guidance.items.pg_wall.on","D.guidance.items.${nid}.on","D.guidance.items.${nid}.azu","D.guidance.items.${nid}.buttons.0.act","D.app.onboarding.askAudience","LAB.gdLaunch"]`);
   const shown = [], miss = [];
   for (const k of keys) {
     await R('document.body.dataset.rowdemo=""'); await R(`showRowDemo("${k}")`);

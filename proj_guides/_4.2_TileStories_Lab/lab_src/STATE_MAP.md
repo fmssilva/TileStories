@@ -194,7 +194,6 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `test` | Preview & Test: the demo tile on or off (Off by default; shown only in the Editor's view, the Detail Card tab: `testTileShown`), its marker | `LAB.test` | Lab-only | card/demo-card, core/state, editor/shell |
 | `previewBar` | the preview bar shown | `LAB.previewBar` | Lab-only | card/demo-card, phone/preview-bar |
 | (new) `phone` | the preview bar's stand-ins for the phone's own settings (null: this computer's): its language, and its Reduce Motion (true / false) | `LAB.phone` (`{lang, reduce}`) | Lab-only (in the app: the phone's own language and its accessibility setting) | phone/preview-bar (defaults and the buttons) |
-| `ptoolPos` | the preview bar's place | `LAB.ptoolPos` | Lab-only | phone/preview-tools |
 | -- | the screens to go back to (back(): the top overlay, the sheet, then the screen before) | `ui.history` | -- (runtime: the screen stack) | screen/router |
 | -- | the overlays open, bottom first: settings, contents, menu (the guide's ✦ menu), ask (Ask about the view), try (Things to try) | `ui.overlays` | -- (runtime: the panels over the screen) | screen/router (setOverlay, closeOverlays, back) |
 | -- | the preview bar's Camera / No camera: a phone without the camera (Explore is home) | `LAB.noCamera` | Lab-only (in the app: the AR session's availability and the camera permission, cameraOn()) | screen/explore |

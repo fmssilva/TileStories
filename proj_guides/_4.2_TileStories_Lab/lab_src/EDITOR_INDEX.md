@@ -1,7 +1,31 @@
-# The TileStories Editor index (version 2.6.0, the panorama and Main AR, 2026-11-21)
+# The TileStories Editor index (version 2.7.0, Start, Onboarding, Settings and You, the album, 2026-11-21)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.7.0** (2026-11-21) records round P4.3 (W's remaining App screens: Start, Onboarding merged with B's First pages, Settings and
+You, the album; call 55), with five parts added on their nodes, one part filled and no node moved:
+- **1.3 Screens › Start** (`editor/app-screens.js`, `D.app.start`): Show Start, Loading lines; its words (Aa, owner `ap:start`).
+- **1.3 Screens › Onboarding › Choose** (`D.app.onboarding`): Ask the style, Ask how long, Ask interests, Quick icons, Layout (One page /
+  One question per page). Choose is the First pages' second page (`pg_choose`, Guide › 7.4 › First pages, by reference here as before);
+  B's Who's exploring page is its "who" question (Where to ask = At the app's start), so the pages are one set, defined once. Its words:
+  owner `ap:onb`.
+- **1.3 Screens › Settings and You:** App › Settings gains On the wall, Haptics and sounds, Help and about (`D.app.settings.wall`, `.sound`,
+  `.help`: the areas offered); **› You** (`D.app.you`): Stats, Saved.
+- **1.3 Screens › Album** (`D.app.album`): Album (Playful only / Every style / Off), Sticker when a place is found, Sets (read only until
+  6.2's Collection games).
+- **1.3 Screens › Main AR screen › Action bar:** the buttons gain You and The album; the default is Explore · ✦ · You (call 55 a).
+- **2.5 › Displacement** (Unity's section, until now an empty foldout; `D.wall.displacement`, Unity's `DisplacementSettings` names):
+  Enable Displacement, Algorithm (Candidate Position / Fixed Axis / Force Directed), Who Gives Way, Overlap Distance, Max Move, Enable
+  Leader Lines, Style, Min Length, Opacity.
+- **3.1 The wall's list:** its one item is the Lisbon 1755 panorama (`wall:lisbon`), the wall this Lab edits.
+- **TODO lines:** 1.3's Start, Onboarding's pages and the bar's You / album are built (their lines gone); retagged: Main AR's Mini
+  player's place P6; Explore's Games, Moments, order by audience and Longest tour after P6 (with Experiences); the Album's Collection games
+  (6.2) after P6; Settings and You's Downloads, Detail level, Sound of the place, hand gestures after P6.
+- Every new row's ▶ opens its screen with its part ringed (Start; the Choose page at its question; You; the album, or the sticker over
+  the wall; Displacement's: the wall).
+- Unity: UI/Screen/Onboarding (Start, Choose), UI/Screen/Gamification (You, the album), the Settings view's areas, WallConfigData's
+  `displacement` read by MarkerOverlapResolver.
 
 **Version 2.6.0** (2026-11-21) records round P4.2 (the panorama is the wall the Lab opens on, Main AR, the camera, Explore, Coming
 soon), with five parts added on their nodes and no node moved:

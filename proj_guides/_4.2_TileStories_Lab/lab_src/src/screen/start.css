@@ -1,0 +1,25 @@
+/* Start (screen/start.js) and the first pages' Choose page (screen/choose.js), on the tokens. Start's words sit over the wall's picture
+   under the scrim: the on-scrim roles in every style and mode. Unity: UI/Screen/Onboarding (USS on the theme's variables). */
+.st{position:absolute;inset:0;overflow:hidden;color:var(--ts-on-scrim)}
+.st-pic{position:absolute;inset:0;background-size:cover;background-position:30% center}
+.st-shade{position:absolute;inset:0;background:linear-gradient(to top,var(--ts-scrim-hero) 0,var(--ts-scrim-hero) 45%,var(--ts-clear) 92%)   /* unity: ramp (a vertical shade sprite) */}
+.st-in{position:absolute;left:var(--ts-space-5);right:var(--ts-space-5);bottom:calc(var(--ts-space-6) * 2);display:flex;flex-direction:column;align-items:center;gap:var(--ts-space-3);text-align:center}
+.st .ts-type--eyebrow,.st .st-t{color:var(--ts-on-scrim)}
+.st-t{font-size:var(--ts-size-hero)}
+.st-line{margin:0;max-width:calc(var(--ts-thumb-size) * 5);font:400 var(--ts-size-lede)/1.4 var(--ts-font-body);color:var(--ts-on-scrim-2)}
+.st .st-ld{margin:0;color:var(--ts-on-scrim)}
+.st .ts-state{color:var(--ts-on-scrim)}
+.st-go{align-self:stretch;margin-top:var(--ts-space-4)}
+.ph.on-start,.ph.on-start .scr{background:var(--ts-scrim)}
+.ph.on-start .scr{overflow:hidden}
+.ph.land.on-start .scr,.ph.land.on-you .scr,.ph.land.on-album .scr{left:0;width:auto;border-radius:0}
+.ph.land .st-in{left:25%;right:25%;bottom:var(--ts-space-6)}
+/* Choose: the welcome, the quick icons, each question a section; Let's go and Skip in the pages' foot (guidance/present.css) */
+.gdpg-chs{overflow-y:auto;justify-content:flex-start}
+.chs{display:flex;flex-direction:column;gap:var(--ts-space-5);width:100%;padding:var(--ts-space-2) 0 var(--ts-space-4);text-align:left}
+.chs-head{display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.chs-quick{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-bottom:var(--ts-space-2)}
+.chs-q{display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.chs-q > b small{font-weight:400;text-transform:none;letter-spacing:0;color:var(--ts-ink-2)}
+.chs-note,.chs-foot{color:var(--ts-ink-2)}
+.chs-foot{text-align:center}

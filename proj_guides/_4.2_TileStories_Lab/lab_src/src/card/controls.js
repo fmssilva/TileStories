@@ -142,7 +142,7 @@ on("renderPhone.after",function(keep){var inCard=ui.view==="main",nb=document.ge
   var vs=ph.querySelector(".vset"),vsTop=vs?vs.scrollTop:0;
   [".vset",".card-contents",".ts-sheet__head--peek"].forEach(function(k){var o=ph.querySelector(k);if(o)o.remove()});
   if(inCard&&ui.stop==="peek")ph.insertAdjacentHTML("beforeend",compHtml("sheet",{part:"head",peek:true,title:L(D.poi.hero.title),line:L(UI.where)}));
-  if(inCard&&overlayOn("settings")){ph.insertAdjacentHTML("beforeend",settingsPanel());var nv=ph.querySelector(".vset");if(nv&&vsTop)nv.scrollTop=vsTop}
+  if(settingsHost()&&overlayOn("settings")){ph.insertAdjacentHTML("beforeend",settingsPanel());var nv=ph.querySelector(".vset");if(nv&&vsTop)nv.scrollTop=vsTop}
   if(inCard&&overlayOn("contents")&&D.card.ctl.contents.on){ph.insertAdjacentHTML("beforeend",contentsSheet())}});
 scr.addEventListener("scroll",function(){if(ui.view!=="main")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed")nb.style.display=scr.scrollTop<200?"none":"";
   var st=ph.querySelector(".card-sticky");if(st&&D.card.ctl.stickySlide){var y=scr.scrollTop,dir=y>(ui._lastY||0);st.classList.toggle("away",dir&&y>40&&y<scr.scrollHeight-scr.clientHeight-20);ui._lastY=y}},{passive:true});

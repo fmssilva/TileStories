@@ -24,7 +24,7 @@ function gbWrapHtml(tour){var wall=ui.stop==="closed"&&!tour,az=gbAzu()&&!tour?'
     pz=tour&&ui.dockH==="compact"?'<button type="button" class="gb-pause" data-g="'+(G.paused?"play":"pause")+'" aria-label="'+(G.paused?TXH("guide_ctrl_play"):TXH("guide_ctrl_pause"))+'">'+uiIcon(G.paused?"play":"pause")+'</button>':"";
   return'<div class="gbtn-wrap side-'+D.guide.gbSide+(wall?" onwall":"")+(tour?" intour":"")+'">'+(gbOn()?gbHtml(tour):"")+pz+az+'</div>'}
 function fabLayer(){emitLatestFirst("fabLayer.before");ph.querySelectorAll(".gbtn-wrap:not(.intour),.gbmenu").forEach(function(x){x.remove()});
-  if(ui.view!=="main"||G.on||G.gb.tour||ui.stop==="peek"||(overlayOn("ask")&&ui.stop==="closed")||(ui.stop!=="closed"&&heroStartSeen())){setOverlay("menu",false);gbBand();return}
+  if(!(ui.view==="main"||ui.view==="explore"&&!cameraOn())||G.on||G.gb.tour||ui.stop==="peek"||(overlayOn("ask")&&ui.stop==="closed")||(ui.stop!=="closed"&&heroStartSeen())){setOverlay("menu",false);gbBand();return}
   ph.insertAdjacentHTML("beforeend",gbWrapHtml(false));
   if(overlayOn("menu")){ph.insertAdjacentHTML("beforeend",gbMenuHtml());placeNear(ph.querySelector(".gbmenu"))}
   gbClear();gbBand();emit("fabLayer.after")}
@@ -106,7 +106,7 @@ on("settingsSlot.guide",function(h){var off=D.app.settings.guide,now={voice:voic
       '<label class="vvol"><span>'+TXH("settings_music_vol")+'</span><input data-visitor type="range" min="0" max="100" step="5" data-gmusvol="1" value="'+Math.round(musicVol()*100)+'" aria-label="'+TXH("settings_music_vol")+'"></label>'+(musicCredits().length?'<div class="vcredits">'+settingsLabel(TXT("settings_music_credits"))+musicCredits().map(function(c){return'<p>'+esc(c)+'</p>'}).join("")+'</div>':"")+'</div>';
   /* the guide's section: its title, then each group (the voice and the speed and the music the segmented; the captions and the
      mascot the switch); the guidance adds its tips and games to the same slot after them (guidance/present.js) */
-  var sp=voiceSpeeds();return h+'<div class="vguide">'+compHtml("type",{role:"label",tag:"h3",text:TXT("settings_guide")})+
+  var sp=voiceSpeeds();return h+'<div class="vguide">'+settingsArea("sparkles","settings_guide","vguideh")+
     (off.voice!==false?settingsSeg(TXT("settings_voice"),"vvoice","gset","voice",voicesOffered().filter(function(id){return id!=="device"}).map(function(id){return[id,voiceSetVoices(id)]}).concat([["device",TXT("settings_voice_dev")]]),now.voice):"")+
     (off.speed!==false&&sp.length>1?settingsSeg(TXT("settings_speed"),"vspeed","gset","speed",sp.map(function(v){return[String(v),spd(v)+"×"]}),now.speed):"")+
     (off.captions!==false?settingsSwitch(TXT("settings_cc"),"vcc","gset","captions",!!now.captions):"")+music+

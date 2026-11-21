@@ -11,14 +11,16 @@
    Lab only: the preview bar's Phone · Scene switch (LAB.screen): Scene is W's Wall view, the wall without the app's chrome, every
    shape outlined. Unity: one UI Toolkit screen over the camera (UI/Screen/Main, new), NavBarView, MinimapView, SearchUIHost. */
 D.app.main={search:{at:"top",voice:true,filter:true},lenses:{at:"filter"},minimap:{at:"lost",dots:true},near:"search",
-  buttons:{items:["explore","azu","settings","",""]},hints:{tracking:true},zoom:{buttons:false}};
+  buttons:{items:["explore","azu","you","",""]},hints:{tracking:true},zoom:{buttons:false}};
 ui.catFilter="all";ui.catOpen=false;ui.mapOpen=false;ui.mainQ="";
-/* the action bar's catalogue: what each button is and where it goes (Unity: one ScriptableObject row each); You, Saved and the album
-   come with their screens (P4.3) */
+/* the action bar's catalogue: what each button is and where it goes (Unity: one ScriptableObject row each); the default bar is W's
+   Explore · ✦ · You (call 55 a): Settings lives inside You */
 var MAIN_BAR={explore:{icon:"list",word:"explore_open",go:function(){goScreen("explore");renderPhone(false)}},
   azu:{icon:"sparkles",word:"main_bar_guide",go:null},
   tours:{icon:"tour",word:"main_bar_tours",go:function(){goScreen("explore");renderPhone(false)}},
   map:{icon:"compass",word:"main_bar_map",go:function(){ui.mapOpen=!ui.mapOpen;renderPhone(false)}},
+  you:{icon:"user",word:"main_bar_you",go:function(){goScreen("you");renderPhone(false)}},
+  album:{icon:"grid",word:"album_title",go:function(){goScreen("album");renderPhone(false)}},
   settings:{icon:"gear",word:"main_bar_settings",go:function(){openOverlay("settings");renderPhone(true)}}};
 /* the chrome shows on the main screen with the camera, while no card, tour, tap or panel covers the wall (the ✦ menu keeps it) */
 function mainOn(){return ui.view==="main"&&ui.stop==="closed"&&cameraOn()&&LAB.screen!=="scene"&&!G.on&&!ui.tap&&!overlayOn("ask")&&!overlayOn("settings")&&!overlayOn("contents")}
@@ -47,7 +49,7 @@ function mainResultsHtml(){var q=ui.mainQ.trim();if(!q)return"";var hits=mainRes
 function mainLenses(){var M=D.app.main;if(M.lenses.at==="off"||M.lenses.at==="filter"&&!ui.catOpen&&ui.catFilter==="all"||LAB.wall!=="lisbon")return"";
   var cats=Object.keys(D.wall.cats);return compHtml("chipRow",{layout:"scroll",hook:"mn-lens",chips:[compHtml("chip",{label:TXT("main_cat_all"),on:ui.catFilter==="all",attrs:' data-maincat="all"'})].concat(cats.map(function(k){var c=D.wall.cats[k];return compHtml("chip",{label:L(c.label),on:ui.catFilter===k,attrs:' data-maincat="'+k+'"'})}))})}
 /* the mini-map: the wall's picture, the camera's window (the screen's corners back on the wall), the places' dots */
-function mainMinimap(){var M=D.app.main,at=M.minimap.at;if(at==="off"||at==="lost"&&!camAway()&&!ui.mapOpen)return"";var g=camGeom(),W=g.W,H=g.H,c=[[0,0],[W,0],[W,H],[0,H]].map(function(q){var f=camUnproject(q[0],q[1]);return[(f.x-g.ox)/g.dw*100,(f.y-g.oy)/g.dh*100]}),
+function mainMinimap(){var M=D.app.main,at=M.minimap.at,pm=prefOf("minimap");if(pm==="off")return"";if(pm==="always"&&at==="lost")at="bottom";if(at==="off"||at==="lost"&&!camAway()&&!ui.mapOpen)return"";var g=camGeom(),W=g.W,H=g.H,c=[[0,0],[W,0],[W,H],[0,H]].map(function(q){var f=camUnproject(q[0],q[1]);return[(f.x-g.ox)/g.dw*100,(f.y-g.oy)/g.dh*100]}),
     cl=function(v){return Math.max(-5,Math.min(105,v))},xs=c.map(function(q){return cl(q[0])}),ys=c.map(function(q){return cl(q[1])}),x0=Math.min.apply(null,xs),y0=Math.min.apply(null,ys);
   var dots=M.minimap.dots?mainPlaces().map(function(p){var u=p.place?p.place.pos.x/D.wall.plane.w*100:null,v=p.place?p.place.pos.y/D.wall.plane.h*100:null;if(u==null){var w=(D.wall.wallPois||[]).filter(function(q){return q.id===p.id})[0];u=w.u*100;v=w.v*100}
     return'<i class="mn-dot'+(mainCatOk(p.place)?"":" dim")+'" style="left:'+u.toFixed(1)+'%;top:'+v.toFixed(1)+'%"></i>'}).join(""):"";

@@ -1,24 +1,32 @@
-/* The visitor's Settings (settingsPanel), titled Settings / Definições: the profile (P.profile, core/profile.js: the ONE profile the
-   Editor's scope bar shows too, merge P3.5b2a; the same fields Who's exploring writes, through setProfile with src "settings") in the
-   World prototype's order and words (call 33 d): Who's exploring?, How long do you have?, Style, Light or dark, Text size, Language,
-   Reduce motion; a follow pick reads Phone / Telemóvel (Light or dark, Language, Reduce motion). Each group is one dimension on its
-   own (call 36 c): Style is Premium · Playful, and Who's exploring changes neither the style nor the visit length.
-   Then the visitor's feedback (P.vis: haptics and sounds; the guide's choices are P.guide: world/guide-button.js). The language shows
-   with 2 languages or more, when App › Settings offers it (D.app.settings.language). Forget (Detail Card › Saved answers) clears the
-   visitor's memory: the profile back on the defaults (the language with it), P.vis, the answers, the guide's choices (voice, speed,
-   captions, music, the mascot, mute); never D. */
+/* The visitor's Settings (settingsPanel), titled Settings / Definições, opened from You (and the card's gear): the World prototype's
+   areas (merge P4.3, call 14; W's 34_profiles.js settingsScreen), each a heading over its groups:
+   - Your visit: Who's exploring?, How long do you have?, Anything you love? (the wall's Topics as chips, P.profile.interests: the
+     card's See it as starts on the first one, audiences/lenses.js);
+   - Look and reading: Style, Light or dark, Text size, Language (2 languages or more, when App › Settings offers it);
+   - On the wall (App › Settings and You › On the wall): the wall mini-map (Auto / Always / Off), Names on the wall, Arrows to places off
+     the screen, Life on the tiles: the visitor's own, P.prefs, read by the main screen, the world, Pointing and Wall Life;
+   - Sound and motion: Haptics and sounds (App's Sound and motion offers it), Reduce motion (always: accessibility is never hidden);
+   - The guide: the guide's own slot (settingsSlot.guide: world/guide-button.js, guidance/present.js);
+   - Help and about (App's Help and about): See the welcome again (the first pages), Privacy, About, then the slot settingsSlot.help.
+   The profile is P.profile (core/profile.js: the ONE profile the Editor's scope bar shows too; setProfile with src "settings"), each
+   group one dimension on its own (call 36 c); a follow pick reads Phone / Telemóvel. Forget (Detail Card › Saved answers) clears the
+   visitor's memory: the profile back on the defaults (the language with it), P.vis, P.prefs, Saved, the album's finds, the answers,
+   the guide's choices (voice, speed, captions, music, the mascot, mute); never D. */
 P.vis={feedback:true};setOverlay("settings",false);
+function prefsDefaults(){return{minimap:"auto",labels:true,pointers:true,life:true}}
+P.prefs=prefsDefaults();
+/* a visitor preference, read by its feature (Pointing, the world, Wall Life, the mini-map) */
+function prefOf(k){return P.prefs[k]}
 ed.addEventListener("click",function(e){var t=e.target;
-  if(t.closest("[data-forget]")){e.stopPropagation();P.vis={feedback:true};P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
+  if(t.closest("[data-forget]")){e.stopPropagation();P.vis={feedback:true};P.prefs=prefsDefaults();P.favourites=[];P.found=[];P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
   if(t.closest("[data-secreset]")){e.stopPropagation();D.card.sections=JSON.parse(SECTIONS0);scopeExpandAll();renderAll(true);show("main");return}
   if(t.closest("[data-contents-try]")){e.stopPropagation();goScreen("main",{stop:"full"});setOverlay("contents",true);renderPhone(false);return}},true);
-/* the Navigation Bar: shape, fill, the chosen item, labels, More */
-/* the visitor's settings panel and the Contents sheet */
 /* the sheet at Full (as the Contents sheet) whose body scrolls; each group its label in the Label caps role (call 25 G23: it follows the
    look's small labels) and its control: an exclusive choice the segmented, the visitor's On / Off the switch. Other domains add their
-   groups by NAMED SLOT, never by finding words in the sheet: settingsSlot.guide (after the profile, before the feedback: the guide's
-   voice, speed, captions, music, the mascot, tips, games: world/guide-button.js, guidance/present.js) and settingsSlot.help (at the end:
-   How to use the card). Unity: the Settings view's slot elements, each filled by its domain's view */
+   groups by NAMED SLOT, never by finding words in the sheet: settingsSlot.guide (after Sound and motion: the guide's voice, speed,
+   captions, music, the mascot, tips, games: world/guide-button.js, guidance/present.js) and settingsSlot.help (Help and about's end:
+   How to use the card). Unity: the Settings view's slot elements, each filled by its domain's view; two columns in one ScrollView on a
+   tablet (W) */
 // One group's label: the Label caps role on a <small>
 function settingsLabel(t){return compHtml("type",{role:"labelCaps",tag:"small",text:t})}
 // One group: its label, then its control (cls names the group for its readers and its Editor demo)
@@ -29,18 +37,39 @@ function settingsSeg(title,cls,attr,key,items,cur,lock){return settingsGroup(tit
 // One On / Off: the switch on a row with its state's word; a tap writes the other state (attr: key|next, next by default !on)
 function settingsSwitch(title,cls,attr,key,on,next){return settingsGroup(title,"vswitch"+(cls?" "+cls:""),'<span>'+TXH(on?"settings_on":"settings_off")+'</span>'+
   compHtml("switch",{on:on,label:title,attrs:' data-'+attr+'="'+key+'|'+(next!==undefined?next:!on)+'"'}))}
-function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}),r=profileNow(),pr=P.profile;
-  /* each segment names its field: the profile's (data-prof: the same field the scope bar writes) or the visitor's own (data-vis) */
+// One area's heading: its icon and its name in the Label role (as The guide's own heading)
+function settingsArea(icon,word,cls){return'<h3 class="varea '+cls+'">'+uiIcon(icon)+'<span>'+TXH(word)+'</span></h3>'}
+// One row that opens something (Help and about): its words, a line, a chevron
+function settingsLink(cls,word,line,act){return'<button type="button" class="vlink '+cls+'"'+(act?' data-vhelp="'+act+'"':"")+'><span><b>'+TXH(word)+'</b>'+(line?'<small>'+TXH(line)+'</small>':"")+'</span>'+uiIcon("chev")+'</button>'}
+/* the screens Settings draws over: the main screen and You (the Lab's demo card has its own, phone/redraw.js) */
+function settingsHost(){return ui.view==="main"||ui.view==="you"}
+function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(function(l){return l.code}),r=profileNow(),pr=P.profile,R=P.prefs,AS=D.app.settings;
+  /* each segment names its field: the profile's (data-prof: the same field the scope bar writes), the visitor's own (data-vis) or a preference (data-vpref) */
   var grp=function(title,cls,key,attr,items,cur){return settingsSeg(title,cls,attr,key,items,cur)},phone=TXT("mode_phone");
-  var styles=themeOptions("style").map(function(o){return o.option});
+  var styles=themeOptions("style").map(function(o){return o.option}),ints=pr.interests||[];
+  var topics=D.wall.lenses&&D.wall.lenses.length?settingsGroup(TXT("onb_interests"),"vint",compHtml("chipRow",{layout:"wrap",chips:D.wall.lenses.map(function(l){return compHtml("chip",{label:L(l.name),on:ints.indexOf(l.id)>=0,attrs:' data-vint="'+l.id+'"'})})}))+'<small class="vsub">'+TXH("settings_int_line")+'</small>':"";
   return('<div class="'+compCls("sheet",["sized","full"])+' vset" role="dialog" aria-label="'+TXH("settings_title")+'">'+
    compHtml("sheet",{part:"head",title:TXT("settings_title"),trail:compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-vset-close="1"'})})+
+   '<section class="vsec" data-varea="visit">'+settingsArea("pin","settings_a_visit","vvisit")+
    grp(TXT("settings_aud"),"vaud","audience","prof",PROFILE_AUDIENCES.map(function(a){return[a,TXT("aud_"+a)]}),r.audience)+
    grp(TXT("settings_length"),"vlength","length","prof",PROFILE_LENGTHS.map(function(t){return[t,TXT("length_"+t)]}),r.length)+
-   '<small class="vsub">'+esc(fmt(TXT("length_minutes"),D.app.times[r.length].minutes))+'</small>'+
+   '<small class="vsub">'+esc(fmt(TXT("length_minutes"),D.app.times[r.length].minutes))+'</small>'+topics+'</section>'+
+   '<section class="vsec" data-varea="look">'+settingsArea("eye","settings_a_look","vlook")+
    grp(TXT("settings_style"),"vstyle","style","prof",styles.map(function(l){return[l,TXT("style_"+l)]}),r.style)+
    grp(TXT("settings_mode"),"vmode","mode","prof",[["phone",phone],["light",TXT("mode_light")],["dark",TXT("mode_dark")]],pr.mode)+
    grp(TXT("settings_text"),"vtext","text","prof",PROFILE_TEXTS.map(function(t){return[t,TXT("text_"+t)]}),pr.text)+
-   (langs.length>1&&D.app.settings.language!==false?grp(TXT("language_switch"),"vlang","lang","vis",[["phone",phone]].concat(langs.map(function(l){return[l.code,l.name||l.code]})),pr.lang==="phone"?"phone":langNow().lang):"")+
-   grp(TXT("settings_reduce"),"vreduce","motion","prof",[["phone",phone],["reduced",TXT("reduce_on")]],pr.motion)+
-   pipe("settingsSlot.guide","")+settingsSwitch(TXT("settings_feedback"),"vfeedback","vis","feedback",P.vis.feedback)+pipe("settingsSlot.help","")+'</div>')}
+   (langs.length>1&&AS.language!==false?grp(TXT("language_switch"),"vlang","lang","vis",[["phone",phone]].concat(langs.map(function(l){return[l.code,l.name||l.code]})),pr.lang==="phone"?"phone":langNow().lang):"")+'</section>'+
+   (AS.wall!==false?'<section class="vsec" data-varea="wall">'+settingsArea("map","settings_a_wall","vwall")+
+     grp(TXT("settings_minimap"),"vminimap","minimap","vpref",[["auto",TXT("settings_minimap_auto")],["always",TXT("settings_minimap_always")],["off",TXT("settings_off")]],R.minimap)+'<small class="vsub">'+TXH("settings_minimap_line")+'</small>'+
+     settingsSwitch(TXT("settings_labels"),"vlabels","vpref","labels",R.labels)+settingsSwitch(TXT("settings_pointers"),"vpointers","vpref","pointers",R.pointers)+settingsSwitch(TXT("settings_life"),"vlife","vpref","life",R.life)+'</section>':"")+
+   '<section class="vsec" data-varea="sound">'+settingsArea("sound","settings_a_sound","vsound")+
+   (AS.sound!==false?settingsSwitch(TXT("settings_feedback"),"vfeedback","vis","feedback",P.vis.feedback):"")+
+   grp(TXT("settings_reduce"),"vreduce","motion","prof",[["phone",phone],["reduced",TXT("reduce_on")]],pr.motion)+'</section>'+
+   pipe("settingsSlot.guide","")+
+   (AS.help!==false?'<section class="vsec" data-varea="help">'+settingsArea("info","settings_a_help","vhelp")+settingsLink("vwelcome","settings_welcome","settings_welcome_line","welcome")+
+     settingsLink("vprivacy","settings_privacy","settings_privacy_line","")+settingsLink("vabout","settings_about","settings_about_line","")+pipe("settingsSlot.help","")+'</section>':pipe("settingsSlot.help",""))+'</div>')}
+/* the visitor's own preferences and topics: P, never D (no Undo step); See the welcome again: the first pages again */
+ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".vset"))return;
+  var pf=t.closest("[data-vpref]");if(pf){e.stopPropagation();var q=pf.dataset.vpref.split("|"),k=q[0];P.prefs[k]=k==="minimap"?q[1]:q[1]==="true";emit("profileChanged","prefs");renderAll(true);return}
+  var it=t.closest("[data-vint]");if(it){e.stopPropagation();var id=it.dataset.vint,a=(P.profile.interests||[]).slice(),i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);setProfile("interests",a,"settings");renderAll(true);return}
+  var hp=t.closest("[data-vhelp]");if(hp){e.stopPropagation();if(hp.dataset.vhelp==="welcome"){setOverlay("settings",false);onbAgain()}}},true);

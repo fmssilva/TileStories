@@ -852,7 +852,22 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     (unproject inverts the projection from the side, the needle on its marker, pointing off / best / all, a bar of one button hidden, the
     hint only when away). `MUTATE=1` (Story at Peek; no bar buttons; the camera ignoring its pose; a marker's look read straight; the camera
     always on; Coming soon opening nothing; the inverse projection off; or one of them, `MUTATE=open|chrome|camera|markers|explore|soon|regress`)
-    turns every section red. The Lab's preview bar floats over the search: the test sets it aside for its real clicks.
+    turns every section red. The bar's You opens You (call 55 a); the preview bar is docked above the phone (call 55 d).
+    `tests/test11y.js` (about 100 s): merge P4.3, Start, Onboarding's Choose merged with the first pages, Settings and You, the album, the
+    wall's labels, Explore (`screen/start.js`, `screen/choose.js`, `phone/settings.js`, `screen/you.js`, `screen/album.js`,
+    `world/labels.js`, `screen/explore.js`): [start] "Start the app" shows Start, a real click on Start hands over to Hello; [onboard] the
+    first pages are one set (Hello, Choose, the camera, the wall), real clicks on Choose set the style, the audience, the visit length and
+    an interest, the scope bar shows them, Let's go answers Who's exploring; One question per page splits Choose and Who's exploring alone is
+    the first card's own screen; [you] the bar is Explore · ✦ · You, You opens, its Settings row opens W's areas with The guide among them,
+    On tap's Save lands in Saved and its row turns the phone to the place with its tap; [album] in Playful a real click on Story counts the
+    place found and shows the sticker, the album and the card's Collect show the same count, Collect opens the album, in Premium no album;
+    [labels] across the panorama (phone upright and turned, the four looks) no two labels overlap and none is cut at the screen's edge, with
+    Displacement Off some overlap, labelsPlace separates two labels on one spot; [explore] Explore lists every place with Coming soon on the
+    not-ready ones, a real click opens a soon state or a card; [regress] W's checks (Skip on Choose keeps the defaults and the camera's
+    request still comes, On the wall Off hides its area, the visitor's mini-map Off / Always, Names on the wall Off, Forget clears Saved and
+    the finds). `MUTATE=1` or one of `start|onboard|you|album|labels|explore|regress` (Start keeping the visitor; Choose out of the run; the
+    bar's You going nowhere; a card's opening finding nothing; the labels where their looks put them; Explore with only the places with a
+    card; the visitor's preferences ignored) turns its section red; run them one at a time (together, the first stops the run).
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

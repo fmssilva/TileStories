@@ -49,7 +49,7 @@ function gdSign(){return gdMascot()||G.on&&ph.querySelector(".mascot")?"":'<i cl
 function gdObstacles(){var out=[];
   ph.querySelectorAll("#wall .mk b,.campins .cpin b,.azbub").forEach(function(e){if(gdSeen(e))out.push({b:gdPR(e),w:6,text:1})});
   ph.querySelectorAll("#wall .mk span,.campins .cpin i").forEach(function(e){if(gdSeen(e))out.push({b:gdPR(e),w:4})});
-  ["#navbar","#ptool",".gbtn",".gb-pause"].forEach(function(s){var e=ph.querySelector(s);if(gdSeen(e))out.push({b:gdPR(e),w:4})});
+  ["#navbar",".gbtn",".gb-pause"].forEach(function(s){var e=ph.querySelector(s);if(gdSeen(e))out.push({b:gdPR(e),w:4})});
   var gf=scr.querySelector(".gfocus");if(G.on&&gdSeen(gf))out.push({b:gdPR(gf),w:8,told:1});return out}
 /* an item's target on the screen: its point, the box the bubble and Azu keep clear of, and whether Azu goes beside it */
 /* the ✦'s wrap: outside a tour, or (a pull in a tour) the one above the dock */
@@ -404,10 +404,14 @@ function gdPgSet(){var on=G.gd.camPerm==="allowed";return'<div class="gdpg-set" 
 function gdPagePaint(anim){var Pl=G.gd.pages,n=gdPageNow();if(!Pl||!n||noDraw)return;var it=n.it||D.guidance.items.pg_camera,kind=n.direct?"camera":it.page,Lr=gdPagesLayer();
   Lr.dataset.page=kind;Lr.dataset.cam=Pl.cam||"";Lr.classList.toggle("gd-still",motionOf("transition")!=="play");Lr.setAttribute("aria-label",it.label);
   var dots='<div class="gdpg-dots" role="img" aria-label="'+esc(fmt(TXT("gd_pg_dots"),Pl.i+1,Pl.run.length))+'">'+(Pl.run.length>1?Pl.run.map(function(x,i){return'<i'+(i===Pl.i?' class="on"':i<Pl.i?' class="done"':"")+'></i>'}).join(""):"")+'</div>';
-  var lang=it.langChip&&kind!=="aud"?'<div class="gdpg-lang" role="group" aria-label="'+TXH("gd_pg_lang")+'">'+langCodes().map(function(l){return'<button type="button" data-gdpg="lang:'+l+'" aria-pressed="'+(langNow().lang===l)+'">'+l.toUpperCase()+'</button>'}).join("")+'</div>':"";
+  var lang=it.langChip&&kind!=="choose"?'<div class="gdpg-lang" role="group" aria-label="'+TXH("gd_pg_lang")+'">'+langCodes().map(function(l){return'<button type="button" data-gdpg="lang:'+l+'" aria-pressed="'+(langNow().lang===l)+'">'+l.toUpperCase()+'</button>'}).join("")+'</div>':"";
   var top='<div class="gdpg-top">'+dots+lang+'</div>';
-  /* Who's exploring: the audiences' own screen, in the layer */
-  if(kind==="aud"){var ha=top+"|aud|"+langNow().lang+"|"+P.profile.audience;if(!anim&&Lr._html===ha&&Lr.querySelector(".onb"))return;Lr._html=ha;Lr.innerHTML=top+'<div class="gdpg-stage"></div>';onbShow(Lr.querySelector(".gdpg-stage"));return}
+  /* Choose (screen/choose.js): its questions, Let's go and Skip; Who's exploring alone is the audiences' own screen, in the layer */
+  if(kind==="choose"){var qs=n.q?[n.q]:Pl.chs;Lr.dataset.q=qs.join(",");
+    if(qs.length===1&&qs[0]==="aud"){var ha=top+"|aud|"+langNow().lang+"|"+P.profile.audience;if(!anim&&Lr._html===ha&&Lr.querySelector(".onb"))return;Lr._html=ha;Lr.innerHTML=top+'<div class="gdpg-stage"></div>';onbShow(Lr.querySelector(".gdpg-stage"));return}
+    var hc=top+'<div class="gdpg-body gdpg-chs">'+chooseHtml(qs)+'<div class="gdpg-foot">'+compHtml("button",{label:TXT("gd_pg_go"),kind:"main",width:"full",attrs:' data-gdpg="next"'})+'<button type="button" class="gdpg-skip" data-gdpg="skip">'+TXH("gd_pg_skip")+'</button></div></div>';
+    if(!anim&&Lr._html===hc)return;var sc=Lr.querySelector(".chs"),y=sc?sc.parentNode.scrollTop:0;Lr._html=hc;Lr.innerHTML=hc;var b2=Lr.querySelector(".gdpg-body");if(!anim){b2.scrollTop=y;return}
+    if(motionOf("transition")==="play"&&b2.animate)b2.animate([{opacity:0,translate:"0 18px"},{opacity:1,translate:"0 0"}],{duration:motionMs("slow"),easing:motionEase("out")});Lr.setAttribute("tabindex","-1");Lr.focus({preventScroll:true});return}
   var off=kind==="camera"&&(Pl.cam==="refused"||Pl.cam==="settings"),t=off?it.offTitle:n.direct?"":it.title,s=off?it.offSays:n.direct?"":it.says;
   var art=kind==="camera"?'<div class="gdpg-cam'+(off?" off":"")+'">'+(off?GD_CAMOFF_SVG:GD_CAM_SVG)+'</div>':gdPgAzu(it);
   var bs=off?[{word:it.offSettings,act:"settings"},{word:it.offRetry,act:"retry"}]:n.direct?[]:(it.buttons||[]).filter(function(b){return b&&b.word&&gdHasWords(b.word)}).slice(0,2);

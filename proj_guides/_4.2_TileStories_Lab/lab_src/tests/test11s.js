@@ -28,7 +28,7 @@ const SNAP = (a, l) => `(function(){if(G.on)stopTour();closeOverlays();P.profile
   goScreen("main",{stop:"full"});renderAll(false);var blocks=vis('[data-ref^="b:"]');
   goScreen("story",{stop:"full"});renderAll(false);var rows=vis('[data-ref^="r:"]');
   goScreen("main",{stop:"half"});renderAll(false);var tm=D.guide.tmStart;D.guide.tmStart="lover";startTour();var steps=D.tour.guideSteps.map(function(s){return s.id}),pace=G.tm.pace;stopTour();D.guide.tmStart=tm;
-  goScreen("main",{stop:"closed"});renderAll(false);var pins=camView().pois.map(function(p){return p.id}),near=teNear("painting","en").map(function(x){return x.id});
+  if(LAB.wall!=="ribeira")setWall("ribeira");goScreen("main",{stop:"closed"});renderAll(false);var pins=camView().pois.map(function(p){return p.id}),near=teNear("painting","en").map(function(x){return x.id});
   goScreen("main",{stop:"half"});renderAll(false);
   return JSON.stringify({blocks:blocks,rows:rows,steps:steps,pace:pace,pins:pins,near:near})})()`;
 const RESET = 'if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile=profileDefaults();P.profile.asked=true;P.profile.motion="reduced";pointOpen("painting");goScreen("main",{stop:"half",reset:true});renderAll(false);""';

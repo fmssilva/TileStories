@@ -209,7 +209,7 @@ const lintSels = []; lintSkipped.forEach(r => splitSel(r.sel).forEach(x => lintS
     ['a guidance beat with the Editor\'s ×10 chip', 'goScreen("main",{stop:"full"});renderAll(false);D.guidance.on=true;gdDemoShow(D.guidance.items.water,60000);""', 2200],
     ['the OS alert stand-in', 'gdPagesPreview("pg_camera");G.gd.pages.cam="prompt";gdPagePaint(false);""', 900],
     ['the OS Settings stand-in', 'gdPagesPreview("pg_camera");G.gd.pages.cam="settings";gdPagePaint(false);""', 900],
-    ['Who\'s exploring', 'gdPagesPreview("pg_aud");""', 900],
+    ['Who\'s exploring', 'gdPagesPreview("pg_choose");""', 900],
     ['the Demo screen', 'goScreen("demo",{stop:"full"});renderAll(false);""', 900]];
   const probe = (sels, marks) => R(`(function(){var sels=${JSON.stringify(sels)},marks=${JSON.stringify(marks)},bad=[],exempt=0,matched=0,bySel={};
     var isMark=function(e){for(var x=e;x&&x!==ph;x=x.parentElement){if(x.id&&marks.indexOf("#"+x.id)>=0)return true;for(var i=0;i<x.classList.length;i++)if(marks.indexOf("."+x.classList[i])>=0)return true}return false};

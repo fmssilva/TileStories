@@ -93,8 +93,10 @@ Object.assign(UI_ICONS,{info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M1
  water:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>'});
 // the glyphs a section may take (Detail Card › 4.6 › a section's Icon); an unknown one draws info
 var SECTION_ICONS=["info","bookOpen","image","headphones","playRound","pin","star","chat","ar","home","clock","map","camera","music","question","people","crown","ship","church","tower","tree","ticket","access","landmark","sparkle","heart","flag","sun","water","key","route"];
+// the app screens' glyphs (merge P4.3: You in the action bar, the album)
+Object.assign(UI_ICONS,{user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>',grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/>'});
 // the glyphs this set added for the card's states and panels (P3.3b2), listed in the ThemeAsset's additions for Unity's CardIcons
-var UI_ICON_NEW=["list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles"];
+var UI_ICON_NEW=["list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles","user","grid"];
 // One icon (currentColor, the theme's icon line); mod "fill": the glyph filled as well (the dock's transport, the ✦ mark, the quiz star);
 // px: a use's own size (the section icons' 14-48, as their sicon() had it; Unity: the VectorImage element's size)
 function uiIcon(k,mod,px){return'<svg class="ts-icon'+(mod?" ts-icon--"+mod:"")+'" viewBox="0 0 24 24"'+(px?' style="width:'+px+'px;height:'+px+'px"':"")+' aria-hidden="true">'+(UI_ICONS[k]||"")+'</svg>'}

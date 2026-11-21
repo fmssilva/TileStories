@@ -8,6 +8,7 @@
      demo and democard. `over: "main"` draws the page in the main screen's frame (the page's own layers hidden, card/pages.js).
    - The card sheet is the wall screen's base overlay: open while ui.stop is not "closed" (sheetTo moves it). Without the
      camera (cameraOn(), screen/explore.js) the card has no closed stop: closing it goes back to the screen it came from.
+   - The app's own screens (merge P4.3): start (Start, screen/start.js), you (You, screen/you.js), album (the album, screen/album.js).
    - Overlays over a screen, in the order they opened (overlayDef): settings (the visitor's Settings), contents (the Contents
      sheet), menu (the guide's ✦ menu), ask (Ask about the view), try (Things to try).
    - back(): the top overlay first, then the sheet, then the screen before; goScreen(id) to a screen already in the history returns
@@ -48,7 +49,8 @@ function back(){var t=ui.overlays[ui.overlays.length-1];
   if(t){closeOverlay(t);renderPhone(true);return t}
   if(ui.view==="main"&&ui.stop!=="closed"){sheetTo("closed");renderPhone(false);return "sheet"}
   if(!ui.history.length)return null;var from=ui.view,to=ui.history.pop();ui.view=to;screenChanged({kind:"screen",from:from,to:to,stop:ui.stop,was:ui.stop,back:true});renderPhone(false);return from}
-function doAction(key,id,why){var a=ACTION[key];if(!a)throw new Error("No action view "+key+" (actionDef)");return a.run(id,why)}
+/* place: the wall's place the visitor opened it from (On tap, Explore, You), so its card opening counts it found (screen/album.js) */
+function doAction(key,id,why,place){var a=ACTION[key];if(!a)throw new Error("No action view "+key+" (actionDef)");return a.run(id,why,place)}
 
 overlayDef("settings",{name:"Settings"});
 overlayDef("contents",{name:"Contents"});
@@ -56,7 +58,7 @@ overlayDef("menu",{name:"The guide's ✦ menu"});
 overlayDef("ask",{name:"Ask about the view"});
 overlayDef("try",{name:"Things to try"});
 /* On tap's actions this Lab has (W's keys, data/ACTIONS): the card at its opening stop (from Explore, without the camera: Full) */
-actionDef("card",{name:"Open the card",run:function(id,why){if(id&&!pointOpen(id))return false;
-  goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");renderPhone(false);emit("card.opened",why||"marker");return true}});
-actionDef("tour",{name:"Start a tour here",run:function(id){if(id&&!pointOpen(id))return false;if(ui.view!=="main"||ui.stop==="closed")goScreen("main",{stop:cameraOn()?"half":"full"});renderPhone(false);startTour();return true}});
+actionDef("card",{name:"Open the card",run:function(id,why,place){if(id&&!pointOpen(id))return false;
+  goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");renderPhone(false);emit("card.opened",why||"marker",place||null);return true}});
+actionDef("tour",{name:"Start a tour here",run:function(id,why,place){if(id&&!pointOpen(id))return false;if(place)albumFind(place);if(ui.view!=="main"||ui.stop==="closed")goScreen("main",{stop:cameraOn()?"half":"full"});renderPhone(false);startTour();return true}});
 actionDef("ask",{name:"Ask the guide",run:function(id,why){if(ui.view!=="main")goScreen("main",{stop:"closed"});openOverlay("ask");renderPhone(true);emit("view.opened",why||"an action");return true}});

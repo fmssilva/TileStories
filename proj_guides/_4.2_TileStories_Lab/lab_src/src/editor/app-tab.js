@@ -226,7 +226,10 @@ function appMotionRows(){var m=motionNow();
 /* ----- Settings (W's App › Settings and You; merge plan §5 calls 4 and 12): which choices the visitor's Settings offers. The visitor's
    own picks are P (P.profile.lang, P.guide), never D; a choice not offered keeps the author's (Guide › Voice and guide). P4 adds W's other
    Settings sections to this foldout ----- */
-var APP_SET_ROWS=[["language","The visitor may change the language","Settings › Language: one button per language of the wall (shown with 2 or more). Off: the language the wall opens in (Languages & Terms › Opens in) stays.",".vlang"],
+var APP_SET_ROWS=[["wall","On the wall","Settings › On the wall: the visitor's wall mini-map (Auto / Always / Off), Names on the wall, Arrows to places off the screen, Life on the tiles. Off: the area is not offered (the author's choices stand).",".vwall"],
+  ["sound","Haptics and sounds","Settings › Sound and motion: the visitor's Haptics and sounds switch. Off: the author's (App › 1.4); Reduce motion stays (accessibility is never hidden).",".vsound"],
+  ["help","Help and about","Settings › Help and about: See the welcome again (the first pages), Privacy, About, How to use the card.",".vhelp"],
+  ["language","The visitor may change the language","Settings › Language: one button per language of the wall (shown with 2 or more). Off: the language the wall opens in (Languages & Terms › Opens in) stays.",".vlang"],
   ["guide.voice","The voice","Settings › The guide: the voices offered to visitors (each covering every line in every language: Guide › Voice and guide › Offered to visitors) and the phone's voice. Off: the author's voice (Guide › Voice and guide › The voice).",".vvoice"],
   ["guide.speed","Speed","Settings › The guide: the speeds of the author's list (Voice and guide › Speeds), the panel's chip the same list. Off: the author's speed; the chip stays (Guide › The tour › Guide panel › Speed button).",".vspeed"],
   ["guide.captions","Captions","Settings › The guide: captions on or off (the panel's CC button writes the same choice). Off: the author's (Voice and guide › Captions).",".vcc"],

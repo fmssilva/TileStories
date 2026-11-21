@@ -3,7 +3,7 @@
    edit; each row's demo is the main screen on the Lisbon 1755 wall with its part ringed (Explore's: Explore). The finding parts' own
    options and words are Marker Config › Select, Filter & Search's; the coach mark is the guidance's (Guide › The mascot speaks up).
    Unity: the Main screen's settings (UI/Screen/Main, new), NavBarView's items, the Explore screen's sections. */
-var AM_BAR_OPTS=[["","None"],["explore","Explore"],["azu","The guide (✦)"],["tours","Tours"],["map","Map"],["settings","Settings"]];
+var AM_BAR_OPTS=[["","None"],["explore","Explore"],["azu","The guide (✦)"],["you","You"],["tours","Tours"],["map","Map"],["album","The album"],["settings","Settings"]];
 edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR screen <span class="sub">· what the visitor sees over the wall: finding, where am I, help, the bar</span>',null,function(){
   return note("The finding parts' options and words are Marker Config › Select, Filter & Search's; here: where they sit. The coach mark is the guide's (Guide › The mascot speaks up).")+
     row("Search",pseg(M+".search.at",["top","off"],["At the top","Off"]),"One field: it finds a place first (its On tap opens), then hands any other question to Ask about the view.")+
@@ -17,7 +17,7 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
     row("Zoom buttons",pseg(M+".zoom.buttons",["true","false"],["On","Off"]),"+ and − at the screen's edge, beside two fingers' zoom (Unity: the wall's zoom settings, Show On-Screen Buttons).")+
     fo("ap:bar",'Action bar <span class="sub">· '+esc(mainBarItems().map(function(k){return TXT(MAIN_BAR[k].word)}).join(" · "))+'</span>',null,function(){
       return note("The bar at the bottom of the main screen: 2 to 5 of the app's destinations, left to right. The guide's ✦ stands in its slot, raised. Fewer than 2: the bar does not show.")+
-        [0,1,2,3,4].map(function(i){return row("Button "+(i+1),psel(M+".buttons.items."+i,AM_BAR_OPTS),"What this place of the bar opens. You, Saved and the album come with their screens.")}).join("")},3)+
+        [0,1,2,3,4].map(function(i){return row("Button "+(i+1),psel(M+".buttons.items."+i,AM_BAR_OPTS),"What this place of the bar opens. The default is W's Explore · ✦ · You: Settings and Saved live inside You.")}).join("")},3)+
     fo("ap:point",'Pointing <span class="sub">· pointers to the places off the screen</span>',null,function(){var P="D.app.pointing";
       return row("Point to",pseg(P+".others",["off","top","all"],["Off","The best few","All"]),"Which places off the screen get a pointer at its edge. The best: the higher level first, then the nearer turn.")+
         row("How many",pslider(P+".max",1,8,1),"With The best few: at most this many.",true)+

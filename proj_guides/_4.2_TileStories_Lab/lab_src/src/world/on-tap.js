@@ -3,7 +3,7 @@
    chip, compact card, immersive card, floating panel), its quick buttons (radial, capsule, in the tag, dock, tiles) and its screen card
    (none, peek, half). Story opens the card (doAction "card", at its opening stop); Tour and Ask are the router's other actions. The parts
    are the shared components (panel, iconButton, button); the look's form (the gate) names the class its motion keys on (.fx-still,
-   .fx-reduced). The media buttons (3D, 360, Then & now) come with the media components (P5); Save with the visitor's favourites (P4.4).
+   .fx-reduced). The media buttons (3D, 360, Then & now) come with the media components (P5); Save writes the visitor's Saved (P.favourites, screen/you.js).
    Unity: OnTapLayout (the look), OnTapView (the parts on the phone's UI Toolkit layer over the camera). */
 
 /* the On-tap components the looks pick by key (W's catalogue: a tag's kind and what it shows; a button set's kind, how many, words) */
@@ -11,9 +11,9 @@ var TAP_TAGS={tag_comp_1:{name:"Label",kind:"label"},tag_comp_2:{name:"Chip",kin
   tag_comp_4:{name:"Immersive card",kind:"immersive",cat:true,summary:true,buttons:true},tag_comp_5:{name:"Floating panel",kind:"panel",cat:false,summary:true,buttons:true}};
 var TAP_ACTS={act_comp_1:{name:"Radial ring",kind:"radial",max:4,labels:true},act_comp_2:{name:"Capsule",kind:"capsule",max:4,labels:true},act_comp_3:{name:"Links in the tag",kind:"in_tag",max:4,labels:true},
   act_comp_4:{name:"Dock",kind:"dock",max:3,labels:true},act_comp_5:{name:"Tiles",kind:"tiles",max:6,labels:true}};
-/* the buttons a place offers, in the catalogue's order: Story (its card), Tour (its card's tour), Ask (the guide); a place whose story is
-   not written yet offers none (its tag says Coming soon) */
-var TAP_BUTTONS=[{a:"card",icon:"lines",word:"tap_story"},{a:"tour",icon:"tour",word:"tap_tour"},{a:"ask",icon:"spark",word:"tap_ask"}];
+/* the buttons a place offers, in the catalogue's order: Story (its card), Tour (its card's tour), Ask (the guide), Save (the visitor's
+   Saved, screen/you.js: it stays on the place, its heart filled); a place whose story is not written yet offers none (its tag says Coming soon) */
+var TAP_BUTTONS=[{a:"card",icon:"lines",word:"tap_story"},{a:"tour",icon:"tour",word:"tap_tour"},{a:"ask",icon:"spark",word:"tap_ask"},{a:"save",icon:"heart",word:"tap_save"}];
 function tapButtons(p,max){if(p.soon||!p.card)return[];return TAP_BUTTONS.slice(0,max)}
 /* the place's On-tap look, resolved, with its components */
 function tapLookOf(p){var r=placeLook(p,"on tap"),o=r.o;return{r:r,o:o,tag:TAP_TAGS[o.tag]||null,act:TAP_ACTS[o.actions]||null}}
@@ -24,8 +24,8 @@ function tapPicture(p){var b=placeBox(p),pl=D.wall.plane,pad=0.18,w=Math.max(40,
 /* open, close, act */
 function tapOpen(id){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();emit("tap.opened",id);return true}
 function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
-function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;tapClose();
-  if(a==="soon")soonOpen(p.id);else if(a==="card"||a==="tour")doAction(a,p.card,"tap");else if(a==="ask")doAction("ask",null,"tap")}
+function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;if(a==="save"){favToggle(p.id);tapPaint();return}tapClose();
+  if(a==="soon")soonOpen(p.id);else if(a==="card"||a==="tour")doAction(a,p.card,"tap",p.id);else if(a==="ask")doAction("ask",null,"tap")}
 
 /* a look whose tag or buttons sit on the wall, lifted off it (on_wall, depth_cm: W's floating panels): how far those parts move from where
    they were laid out from the front as the phone turns (world/camera.js camLift: the parallax), null when nothing is lifted */
@@ -37,7 +37,7 @@ function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui
   var T=tapLookOf(p),o=T.o,sw=worldToScreen(p.pos.x,p.pos.y),lift=tapLift(p,o),s=lift?{x:sw.x+lift.x,y:sw.y+lift.y}:sw,W=ph.offsetWidth,H=ph.offsetHeight,G=o.gap||0,above=o.place==="above"||o.place==="auto"&&s.y>H*0.46,
     name=L(p.name),cat=L(wallCat(p).label),sum=p.soon?TXT("tap_soon_line"):L(p.summary),tag=T.tag,act=T.act,inside=act&&act.kind==="in_tag"||tag&&tag.buttons&&!act,
     btns=tapButtons(p,act?act.max:3),form=T.r.fx.form,
-    ib=function(b,lab){return compHtml("iconButton",{icon:b.icon,kind:b.a==="card"?"main":"",label:lab?TXT(b.word):"",aria:TXT(b.word),attrs:' data-tapact="'+b.a+'"',hook:"tap-b"})},
+    ib=function(b,lab){var sv=b.a==="save",on=sv&&favOn(p.id),w=on?"tap_saved":b.word;return compHtml("iconButton",{icon:b.icon,kind:b.a==="card"?"main":"",label:lab?TXT(w):"",aria:TXT(w),attrs:' data-tapact="'+b.a+'"'+(sv?' aria-pressed="'+on+'"':""),hook:"tap-b"+(on?" tap-b--on":"")})},
     at=function(dy){return"left:"+Math.max(16,Math.min(W-16,s.x)).toFixed(0)+"px;"+(above?"bottom:"+(H-s.y+dy+G).toFixed(0)+"px":"top:"+(s.y+dy+G).toFixed(0)+"px")},h="";
   /* the focus on the place */
   if(o.focus==="spotlight")h+='<span class="tap-spot" style="--tx:'+sw.x.toFixed(0)+'px;--ty:'+sw.y.toFixed(0)+'px"></span>';

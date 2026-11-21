@@ -167,7 +167,9 @@ var KPREV={
    else h=kqHtml(kindWords(b,"Knowledge Check"));
    return '<div class="bt">'+TXH("knowledge_check_heading")+' · '+esc(fmt(TXT("knowledge_question_of"),1,3))+'</div>'+h},
  "Poll":function(b){var pw=kindWords(b,"Poll");return '<div class="poll"><b>'+esc(L(pw.q))+'</b>'+(pw.choices||[]).map(function(c){return'<button type="button">'+esc(L(c))+'</button>'}).join("")+'</div>'},
- "Collect":function(){return '<div class="collect"><span class="stamp">'+TILE.replace("<svg",'<svg width="40" height="40"')+'</span><div><b>'+TXH("collect_heading")+'</b><small>'+esc(fmt(TXT("collect_progress"),3,12))+'</small></div><button type="button">'+TXH("collect_add")+'</button></div>'},
+ /* Collect: the album's face on the card (screen/album.js, call 14): the wall's one collection, its count; the place is in it once its card
+   opened (In your story), its button opens the album */
+"Collect":function(){var c=albumCount(),got=c.got>0;return '<div class="collect" data-collect="'+c.got+'/'+c.all+'"><span class="stamp">'+TILE.replace("<svg",'<svg width="40" height="40"')+'</span><div><b>'+TXH("collect_heading")+'</b><small>'+esc(fmt(TXT("collect_progress"),fmtNum(c.got),fmtNum(c.all)))+'</small></div><button type="button" data-album="open">'+TXH(got?"collect_collected":"collect_add")+'</button></div>'},
  "Feedback":function(){if(kopt("Feedback","answer")==="stars")return '<div class="fbk"><b>'+TXH("feedback_stars_question")+'</b><div class="stars">'+[1,2,3,4,5].map(function(n){return'<button type="button" aria-label="'+esc(fmt(TXT("feedback_star"),n,5))+'">&#9734;</button>'}).join("")+'</div></div>';
    return '<div class="fbk"><b>'+TXH("feedback_thumbs_question")+'</b><div class="thumbs2"><button type="button">&#128077; '+TXH("feedback_thumb_up")+'</button><button type="button">&#128078; '+TXH("feedback_thumb_down")+'</button></div></div>'},
  "Place In AR":function(){return '<div class="placear">'+compHtml("media",{cls:"arstill",bg:IMG.g1,wide:true})+'<button type="button" class="arfocal">'+TXH("place_in_ar_button")+'</button><small>'+TXH("place_in_ar_not_localised")+'</small></div>'},

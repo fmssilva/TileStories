@@ -394,11 +394,11 @@ function gdTipsUndo(){if(!G.gd.tipsUndo)return false;P.gdVisitor=JSON.parse(G.gd
    the app settings intent) on Android; AR Foundation's ARCameraManager starts only once allowed ----- */
 G.gd.pages=null;G.gd.camPerm="allowed";
 function gdPagesRun(){var g=gdGroupById("pages"),on=!g||g.on!==false,need=G.gd.camPerm!=="allowed",out=[];
-  if(on)gdPageDefs().forEach(function(it){if(!it.on||it.page==="wall")return;if(it.page==="aud"&&!(D.app.onboarding.askAudience==="start"&&!P.profile.asked))return;if(it.page==="camera"&&!need)return;out.push(it.id)});
+  if(on)gdPageDefs().forEach(function(it){if(!it.on||it.page==="wall")return;if(it.page==="choose"){out.push.apply(out,chooseRun());return}if(it.page==="camera"&&!need)return;out.push(it.id)});
   if(need&&out.indexOf("pg_camera")<0)out.push("pg_camera:direct");return out}
 function gdPageName(id){var it=D.guidance.items[String(id).split(":")[0]];return it?it.label+(/:direct$/.test(id)?" (the phone's request only: its page is Off)":""):id}
 /* the page showing now: its id in the run, its item, and whether it is the camera's request alone */
-function gdPageNow(){var Pl=G.gd.pages;if(!Pl)return null;var id=Pl.run[Pl.i]||"";return{id:id,it:D.guidance.items[id.split(":")[0]]||null,direct:/:direct$/.test(id)}}
+function gdPageNow(){var Pl=G.gd.pages;if(!Pl)return null;var id=Pl.run[Pl.i]||"";return{id:id,it:D.guidance.items[id.split(":")[0]]||null,direct:/:direct$/.test(id),q:/^pg_choose:/.test(id)?id.split(":")[1]:""}}
 function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";
   if(G.gd.pages)gdPagesEnd("the app started again",false);if(G.gd.cur)gdStop("the app started");gdChip(null);G.gd.demo=false;
   if(G.on)stopTour();if(typeof hideStopUi==="function")hideStopUi();setOverlay("settings",false);setOverlay("contents",false);setOverlay("menu",false);setOverlay("ask",false);ph.querySelectorAll(".azbub,.gdtoast,.onb").forEach(function(x){x.remove()});
@@ -408,24 +408,26 @@ function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";
   var first=!P.gdVisitor.pages;if(!later)G.gd.camPerm="ask";
   /* a first run: the audience not yet asked (Who's exploring asks again where it is asked), a new visitor's audience and visit length */
   if(first){var nv=profileDefaults();P.profile.asked=false;P.profile.audience=nv.audience;P.profile.length=nv.length}
-  goScreen("main",{stop:"closed"});renderPhone(false);
-  if(!first){gdLog("event","a later launch: no pages (seen at visit "+P.gdVisitor.pages.visit+"); the Opening message says Welcome back");return true}
-  gdPagesStart(gdPagesRun());return true}
+  /* Start first (screen/start.js, App › 1.3 › Start), then the pages or the wall */
+  var go=function(){if(!first){gdLog("event","a later launch: no pages (seen at visit "+P.gdVisitor.pages.visit+"); the Opening message says Welcome back");return}gdPagesStart(gdPagesRun())};
+  if(startOn()){gdLog("event","Start: the app's first screen, then "+(first?"the first pages":"the wall"));startShow(go);return true}
+  goScreen("main",{stop:"closed"});renderPhone(false);go();return true}
 function gdPagesStart(run,o){o=o||{};if(!run.length){gdPagesDone({how:false,skipped:false},"no page to show");return null}
-  G.gd.pages={run:run,i:o.i||0,how:false,skipped:false,cam:o.cam||null,seq:G.demoSeq,at:gdNow(),preview:!!o.preview};
+  G.gd.pages={run:run,i:o.i||0,how:false,skipped:false,cam:o.cam||null,seq:G.demoSeq,at:gdNow(),preview:!!o.preview,chs:chooseQs(!!o.preview)};
   if(/:direct$/.test(run[G.gd.pages.i]))G.gd.pages.cam="prompt";
   if(!o.preview)gdLog("event","the first pages: "+run.map(gdPageName).join(" → ")+" → the wall (the scheduler is quiet while they run)");gdPagePaint(true);return G.gd.pages}
 /* an Editor's demo: one page shown, the run going on from it as the visitor would (no memory) */
 function gdPagesPreview(id,o){if(noDraw)return null;o=o||{};if(G.gd.pages)gdPagesEnd("another page shown",false);if(G.gd.cur)gdStop("a page shown");
   if(G.on)stopTour();setOverlay("settings",false);setOverlay("menu",false);setOverlay("ask",false);goScreen("main",{stop:"closed"});renderPhone(false);
-  var run=gdPageDefs().filter(function(x){return x.page!=="wall"&&(x.on||x.id===id)}).map(function(x){return x.id}),i=run.indexOf(id);if(i<0){run=[id];i=0}
+  var run=[];gdPageDefs().forEach(function(x){if(x.page==="wall"||!(x.on||x.id===id))return;if(x.page==="choose")run.push.apply(run,chooseRun(true).length?chooseRun(true):[x.id]);else run.push(x.id)});
+  var i=run.map(function(r){return r.split(":")[0]}).indexOf(id.split(":")[0]);if(run.indexOf(id)>=0)i=run.indexOf(id);if(i<0){run=[id];i=0}
   return gdPagesStart(run,{i:i,cam:o.cam,preview:true})}
-function gdPagesNext(how){var Pl=G.gd.pages;if(!Pl)return;if(how)Pl.how=true;var n=gdPageNow();
+function gdPagesNext(how){var Pl=G.gd.pages;if(!Pl)return;if(how)Pl.how=true;var n=gdPageNow();chooseDone(n);
   if(n&&n.it&&!Pl.preview)gdLog("event","the first pages: "+n.it.label+" done"+(how?" (Show me how it works)":""));Pl.i++;Pl.cam=null;
   if(Pl.i>=Pl.run.length){gdPagesEnd("the run ended on the wall",true);return}if(/:direct$/.test(Pl.run[Pl.i]))Pl.cam="prompt";gdPagePaint(true)}
 /* Skip: the rest of the intro (an unanswered Who's exploring is the default audience); the camera's own request still comes when it is not allowed */
 function gdPagesSkip(){var Pl=G.gd.pages;if(!Pl)return;var n=gdPageNow();Pl.skipped=true;
-  if(D.app.onboarding.askAudience==="start"&&!P.profile.asked&&Pl.run.slice(Pl.i).some(function(id){return/^pg_aud/.test(id)})){P.profile.asked=true;if(!Pl.preview)gdLog("event","Who's exploring: skipped with the intro ("+AUDN[profileDefaults().audience]+")")}
+  if(D.app.onboarding.askAudience==="start"&&!P.profile.asked&&Pl.run.slice(Pl.i).some(function(id){return/^pg_choose/.test(id)})&&Pl.chs.indexOf("aud")>=0){P.profile.asked=true;if(!Pl.preview)gdLog("event","Who's exploring: skipped with the intro ("+AUDN[profileDefaults().audience]+")")}
   if(!Pl.preview)gdLog("event","Skip on "+(n&&n.it?n.it.label:"a page")+": the rest of the intro skipped");
   if(G.gd.camPerm!=="allowed"){var cid=n&&/^pg_camera/.test(n.id)?n.id:"pg_camera:direct";Pl.run=Pl.run.slice(0,Pl.i).concat([cid]);Pl.i=Pl.run.length-1;Pl.cam="prompt";gdPagePaint(true);return}
   gdPagesEnd("Skip: the intro skipped",true)}
@@ -451,7 +453,7 @@ function gdPagesDone(Pl,why){var V=P.gdVisitor,now=gdNow();V.pages={at:now,visit
 function gdPagesHow(){if(!gdWalk("Show me how it works (the first pages)"))return false;var op=gdItems().filter(function(x){return x.id==="opening"})[0],c=G.gd.cur;
   if(op&&c){gdMemStart(P.gdVisitor,op,gdNow(),c.text,null);gdLog("event","the Opening message: said by How to use the card's bubble (Show me how it works)")}return true}
 /* Who's exploring answered on its page (audiences/audiences.js's audience.asked): the next page */
-on("audience.asked",function(a,skip){var n=gdPageNow();if(!n||!n.it||n.it.page!=="aud")return;if(!G.gd.pages.preview)gdLog("event","Who's exploring at the app's start: "+(skip?"Skip ("+AUDN[profileDefaults().audience]+")":AUDN[a]||a));gdPagesNext()});
+on("audience.asked",function(a,skip){var n=gdPageNow();if(!n||!n.it||n.it.page!=="choose")return;if(!G.gd.pages.preview)gdLog("event","Who's exploring at the app's start: "+(skip?"Skip ("+AUDN[profileDefaults().audience]+")":AUDN[a]||a));gdPagesNext()});
 /* a newer Editor demo takes the phone: the pages close */
 setInterval(function(){var Pl=G.gd.pages;if(Pl&&Pl.seq!==G.demoSeq)gdPagesEnd("a newer demo took the phone",false)},250);
 /* ----- round 9 (_3.8 section 3.4), the visitor's pull: Things to try and Ask Azu's "how do I…?". Things to try opens from the ✦ menu

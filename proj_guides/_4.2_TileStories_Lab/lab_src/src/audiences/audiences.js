@@ -35,11 +35,14 @@ on("renderPhone.before",function(keep,cx){var a=cx.aud=audienceNow(),A=D.app.aud
 /* ----- the first card: "Who's exploring?" One screen, two choices, Skip = the default audience (Expert) ----- */
 /* each audience's UI icon (components/registry.js's UI_ICONS) */
 var AUDICON={expert:"expert",fun:"people"};
-/* host: the first pages' layer (Where to ask = At the app's start): the same screen, drawn there (onb-start) */
+/* the one Who's exploring question: the choice's option cards (an icon tile, the name, its line), the current audience picked; its host
+   names each card's hook (this screen's data-onb, Choose's data-chs: screen/choose.js), so the question is defined once */
+function audChoice(hook){return compHtml("choice",{items:PROFILE_AUDIENCES.map(function(a){return{text:TXT("aud_"+a),line:TXT("aud_"+a+"_line"),icon:AUDICON[a],attrs:hook(a)}}),sel:PROFILE_AUDIENCES.indexOf(audienceNow())})}
+/* host: the first pages' layer (Where to ask = At the app's start, Choose asking only who): the same screen, drawn there (onb-start) */
 function onbShow(host){ph.querySelectorAll(".onb").forEach(function(o){o.remove()});var d=document.createElement("div");d.className="onb"+(host?" onb-start":"");d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",TXT("aud_title"));
   /* the registry's parts: the title role, the choice's option cards (an icon tile, the name, its line), Skip a text button, the note a caption */
   d.innerHTML='<div class="onb-in"><b class="onb-t '+compCls("type",["title"])+'">'+TXH("aud_title")+'</b>'+
-    compHtml("choice",{items:PROFILE_AUDIENCES.map(function(a){return{text:TXT("aud_"+a),line:TXT("aud_"+a+"_line"),icon:AUDICON[a],attrs:' data-onb="'+a+'"'}}),sel:PROFILE_AUDIENCES.indexOf(audienceNow())})+
+    audChoice(function(a){return' data-onb="'+a+'"'})+
     compHtml("button",{label:TXT("aud_skip"),kind:"text",attrs:' data-onb="skip"'})+'<small class="onb-note '+compCls("type",["caption"])+'">'+TXH("aud_note")+'</small></div>';d.tabIndex=-1;(host||ph).appendChild(d);d.focus({preventScroll:true})}
 /* an answer: the same P.profile field the bar and Settings write (setProfile), then the point audience.asked */
 ph.addEventListener("click",function(e){var b=e.target.closest("[data-onb]");if(!b)return;e.stopPropagation();var a=b.dataset.onb;P.profile.asked=true;setProfile("audience",a==="skip"?profileDefaults().audience:a);var o=ph.querySelector(".onb");if(o)o.remove();emit("audience.asked",P.profile.audience,a==="skip");renderAll(true)},true);
@@ -75,7 +78,7 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.ca
 /* Where to ask (and its Try): where the question appears now. At the app's start: the first pages from Who's exploring (Guide › Guidance ›
    First pages); On the first card: the card's screen; Never: no question, a chip says so */
 function audWhereShow(){var w=D.app.onboarding.askAudience;P.profile.asked=false;
-  if(w==="start"){gdPagesPreview("pg_aud");return}
+  if(w==="start"){gdPagesPreview(chooseRun(true).filter(function(id){return/aud/.test(id)})[0]||"pg_choose");return}
   if(w==="never"){P.profile.asked=true;goScreen("main",{stop:"half"});renderPhone(false);gdChip("Where to ask · Never: no question, every visitor is "+AUDN[D.app.defaultAudience]);setTimeout(function(){gdChip(null)},3200);return}
   goScreen("main");if(ui.stop==="closed"||ui.stop==="peek")sheetTo("half");renderPhone(false)}
 rowDemos({"D.app.onboarding.askAudience":{stop:"half",act:function(){audWhereShow()},ring:".onb|.gdchip"}});

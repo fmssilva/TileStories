@@ -46,7 +46,7 @@ D.guidance={on:true,cueRoom:5,freshTau:120,learnIgnore:true,learnDismiss:true,fe
       {id:"howto",name:"How to use the card",mode:"order",pulled:true,seq:true,on:true,inSettings:true,inMenu:true,items:["wk_grab","wk_settings","wk_bar","wk_locate","wk_block"]},
       /* round 8: the first pages (_3.8 section 6): In order, form Page, at the app's start (launch: never the scheduler's; it is quiet while they
          run); shown in the Editor's Sequences beside How to use the card (seq) */
-      {id:"pages",name:"First pages",mode:"order",launch:true,seq:true,on:true,items:["pg_hello","pg_aud","pg_camera","pg_wall"]},
+      {id:"pages",name:"First pages",mode:"order",launch:true,seq:true,on:true,items:["pg_hello","pg_choose","pg_camera","pg_wall"]},
       /* round 9: The guide (_3.8 section 3.1: Pause any time…), pulled only for now: its item is a row of Things to try and an answer of Ask
          Azu's how do I…, never on its own (its push, between two steps of a tour, waits for the developer's call). Last in the list: code that finds a
          group by its place (D.guidance.kinds.0.groups.N) keeps its N */
@@ -137,14 +137,16 @@ D.guidance={on:true,cueRoom:5,freshTau:120,learnIgnore:true,learnDismiss:true,fe
     wk_locate:{id:"wk_locate",label:"The Locate Button",on:true,kind:"app",group:"howto",form:"walk",says:"how_locate",ref:"sec:stories",sel:".ts-locate"},
     wk_block:{id:"wk_block",label:"A block and its page",on:true,kind:"app",group:"howto",form:"walk",says:"how_block",ref:"b:b_story",sel:null},
     /* ----- round 8, App › First pages (_3.8 section 6): the app's first run, in order, form Page (a title, a line, up to 2 buttons, and Skip),
-       under 30 s. Hello (Azu forms from a tile and waves; the language as a chip; Let's go, Show me how it works); Who's exploring (the
-       audiences' own screen, reused: only when App › Profiles › Who's exploring › Where to ask = At the app's start); The camera (asked when
+       under 30 s. Hello (Azu forms from a tile and waves; the language as a chip; Let's go, Show me how it works); Choose (merge P4.3: the
+       World prototype's onboarding, screen/choose.js: the style, Who's exploring (only when Where to ask = At the app's start: then
+       it is that screen's question), how long, interests; App › 1.3 › Onboarding says which and the layout; with no question it is
+       skipped); The camera (asked when
        needed: its line, Allow the camera, then the phone's own request; refused: how to allow it, Open Settings, Try again: never the wall
        without the camera); Straight to the wall (no screen: the Opening message says its short line, then Tap a marker as the start's).
        Skip on any page skips the rest of the intro (the camera's own request still comes). Later launches: no pages, Welcome back ----- */
     pg_hello:{id:"pg_hello",label:"Hello",on:true,kind:"app",group:"pages",form:"page",page:"hello",title:"gd_pg_hello_t",says:"gd_pg_hello",
       buttons:[{word:"gd_pg_go",act:"next"},{word:"gd_pg_how",act:"how"}],langChip:true,azu:"form"},
-    pg_aud:{id:"pg_aud",label:"Who's exploring",on:true,kind:"app",group:"pages",form:"page",page:"aud",title:"",says:"",buttons:[]},
+    pg_choose:{id:"pg_choose",label:"Choose",on:true,kind:"app",group:"pages",form:"page",page:"choose",title:"",says:"",buttons:[{word:"gd_pg_go",act:"next"}]},
     pg_camera:{id:"pg_camera",label:"The camera",on:true,kind:"app",group:"pages",form:"page",page:"camera",title:"gd_pg_cam_t",says:"gd_pg_cam",
       buttons:[{word:"gd_pg_cam_allow",act:"camera"}],usage:"gd_pg_cam_usage",offTitle:"gd_pg_off_t",offSays:"gd_pg_off",offSettings:"gd_pg_settings",offRetry:"gd_pg_retry"},
     pg_wall:{id:"pg_wall",label:"Straight to the wall",on:true,kind:"app",group:"pages",form:"page",page:"wall",title:"",says:"gd_pg_wall",buttons:[]},
@@ -489,17 +491,16 @@ function gdPageOf(kind){return gdPageDefs().filter(function(x){return x.page===k
 function gdPagesRule(ids){var k=ids.map(function(id){return(D.guidance.items[id]||{}).page}),h=k.indexOf("hello"),w=k.indexOf("wall");
   if(h>0)return"Hello stays first: the visitor's first screen is the guide's hello, before any question";
   if(w>=0&&w!==k.length-1)return"Straight to the wall stays last: the run ends on the wall, with the Opening message";return""}
-/* a page's words (in the visitor's language) and its time: its words read at 4 a second, and 1.5 s to act; Who's exploring 5 s (three
-   choices); the camera's own request 3 s more; the wall none (it is the wall itself) */
+/* a page's words (in the visitor's language) and its time: its words read at 4 a second, and 1.5 s to act; Choose 4 s a question; the camera's own request 3 s more; the wall none (it is the wall itself) */
 function gdPageWordsOf(it){return[it.title,it.says].concat((it.buttons||[]).map(function(b){return b.word})).filter(function(k){return k&&D.words.tx[k]}).map(function(k){return TXT(k)}).join(" ")}
-function gdPageSecs(it){if(it.page==="wall")return 0;if(it.page==="aud")return 5;var n=gdPageWordsOf(it).split(/\s+/).filter(Boolean).length;return Math.round((n/4+1.5+(it.page==="camera"?3:0))*10)/10}
-/* the screens of a first run now (its On pages, Who's exploring only when asked here; the camera, as on a new install), the wall aside */
-function gdPagesPlan(){var g=gdGroupById("pages");if(!g||g.on===false)return[];return gdPageDefs().filter(function(it){return it.on&&it.page!=="wall"&&(it.page!=="aud"||D.app.onboarding.askAudience==="start")})}
+function gdPageSecs(it){if(it.page==="wall")return 0;if(it.page==="choose")return 4*chooseQs(true).length;var n=gdPageWordsOf(it).split(/\s+/).filter(Boolean).length;return Math.round((n/4+1.5+(it.page==="camera"?3:0))*10)/10}
+/* the screens of a first run now (its On pages, Choose when it asks something; the camera, as on a new install), the wall aside */
+function gdPagesPlan(){var g=gdGroupById("pages");if(!g||g.on===false)return[];return gdPageDefs().filter(function(it){return it.on&&it.page!=="wall"&&(it.page!=="choose"||chooseQs(true).length)})}
 function gdPagesSecs(list){return Math.round((list||gdPageDefs().filter(function(x){return x.on})).reduce(function(a,x){return a+gdPageSecs(x)},0))}
 /* when a page is in the run, in words */
-function gdPageWhen(it){return it.page==="hello"?"first":it.page==="aud"?"only when App › Profiles › Who's exploring › Where to ask is At the app's start (now: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+")":
+function gdPageWhen(it){return it.page==="hello"?"first":it.page==="choose"?"when it asks something (App › Screens › Onboarding; Who's exploring only when Where to ask is At the app's start, now: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+")":
   it.page==="camera"?"only while the camera is not yet allowed (the phone's own permission)":it.page==="wall"?"last: the run ends on the wall":"in its place in the order"}
-function gdPageLook(it){if(it.page==="aud")return"The first card's own screen, reused (Expert, Fun; its Skip = the default audience): it sets the audience, and with it that audience's Talkativeness cells";
+function gdPageLook(it){if(it.page==="choose")return"The visitor's choices ("+chooseQs(true).join(", ")+"), "+(D.app.onboarding.layout==="each"?"one question per page":"on one page")+" (App › Screens › Onboarding); Who's exploring alone is the first card's own screen, reused; each answer sets the profile the scope bar and Settings show";
   if(it.page==="wall")return"No screen: the Opening message says this short line on the wall, then Tap a marker comes as The start's";
   var an={next:"the next page",how:"the next page, and How to use the card after the pages",camera:"the phone's own request"},b=(it.buttons||[]).filter(function(x){return x.word}).map(function(x){return"“"+TXT(x.word)+"” ("+(an[x.act]||x.act)+")"}),w=[];
   if(it.azu&&it.azu!=="none")w.push("The mascot "+(it.azu==="form"?"forms from a tile and waves (Reduce Motion: it appears; Mascot Off: no mascot)":"appears (Mascot Off: na mascote)"));if(it.langChip)w.push("the language as a chip (EN / PT: the app's language)");

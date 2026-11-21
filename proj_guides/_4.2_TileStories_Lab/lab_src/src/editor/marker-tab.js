@@ -118,7 +118,7 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(m\.starter|"));
    the wall's view) and closes the POI that was open: 3.3's nodes edit the open point's D.poi. Move earlier / Move later on a POI's line
    swap it with its neighbour in D.wall.wallPois (one Undo step, the Editor's write point). Unity: the Specific Marker list's order (↑ ↓)
    and its selected marker ----- */
-edList("places:wall",function(){return[{fo:"wall:ribeira",title:"Ribeira",sub:"the wall this Lab edits",cur:true}]});
+edList("places:wall",function(){return[{fo:"wall:lisbon",title:"Lisbon 1755 panorama",sub:"the wall this Lab edits: the Grande Panorama",cur:true}]});
 edList("places:pois",function(){var cur=ui.m&&ui.m.poi||"painting",ps=poiList();
   return ps.map(function(p,i){var h=pointOf(p.id).hero||{},n=(pointOf(p.id).card||[]).length;
     /* a place's tags (merge P3.5b6): its chip, and dimmed with the reason when the scope bar's options leave it out (editor/kit.js) */

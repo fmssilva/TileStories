@@ -16,7 +16,7 @@ function pointerFar(o){var W=ph.offsetWidth,H=ph.offsetHeight;return fmtNum(Math
 /* where a ray from the screen's centre to an off-screen point leaves the screen (a margin inside it), and its angle */
 function pointerEdge(s){var W=ph.offsetWidth,H=ph.offsetHeight,m=parseFloat(themeVar("--ts-space-4"))||16,dx=s.x-W/2,dy=s.y-H/2,k=Math.min(Math.abs((W/2-m)/(dx||1e-6)),Math.abs((H/2-m)/(dy||1e-6)));
   return{x:W/2+dx*k,y:H/2+dy*k,a:Math.atan2(dy,dx)*180/Math.PI}}
-function pointersHtml(){var P=D.app.pointing;return pointersList().map(function(o){var e=pointerEdge(o.s),cat=wallCat(o.p),name=L(o.p.name),side=e.x<ph.offsetWidth*0.3?" at-l":e.x>ph.offsetWidth*0.7?" at-r":"";
+function pointersHtml(){var P=D.app.pointing;if(!prefOf("pointers"))return"";return pointersList().map(function(o){var e=pointerEdge(o.s),cat=wallCat(o.p),name=L(o.p.name),side=e.x<ph.offsetWidth*0.3?" at-l":e.x>ph.offsetWidth*0.7?" at-r":"";
   var arrow='<span class="mn-chev" style="transform:rotate('+e.a.toFixed(0)+'deg)">'+uiIcon("chev")+'</span>',dot='<i class="mn-cd" style="background:'+c32(cat.color,1)+'"></i>';
   return'<button type="button" class="mn-ptr mn-ptr--'+P.look+side+'" data-mainptr="'+esc(o.p.id)+'" style="left:'+e.x.toFixed(0)+'px;top:'+e.y.toFixed(0)+'px" aria-label="'+esc(nameIn(TXT("main_ptr"),"{0}",name))+'">'+
     (P.look==="dot"?dot:P.look==="arrow"?arrow:(side===" at-r"?"":arrow)+dot+'<span class="mn-pn">'+esc(name)+'</span>'+(P.how_far==="deg"?'<small>'+pointerFar(o)+'</small>':"")+(side===" at-r"?arrow:""))+'</button>'}).join("")}

@@ -19,8 +19,8 @@ const DEV = { phone_p: [390, 844], phone_l: [844, 390], tablet_p: [820, 1180], t
   if (process.env.MUTATE) { await R('devLand=function(){return false};""'); console.log('MUTATION: landscape never recognised'); }
   const reset = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");closeOverlays();LAB.previewBar=true;LAB.ptoolPos=null;LAB.noCamera=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";P.profile.motion="reduced";pointOpen("painting");goScreen("main",{stop:"closed",reset:true});renderAll(false);""';
   await R(reset); await W(400);
-  const press = async kind => { await p.click(`#ph #ptool [data-dev="${kind}"]`); await W(450) };
-  const devNow = () => R('JSON.stringify({d:ui.device,w:ph.offsetWidth,h:ph.offsetHeight,land:ph.classList.contains("land"),tab:ph.classList.contains("tablet"),k:+((fit.style.transform.match(/scale\\(([\\d.]+)\\)/)||[0,1])[1]),r:(function(){var r=ph.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height),Math.round(r.bottom)]})(),pressed:[].map.call(ph.querySelectorAll("#ptool [data-dev]"),function(x){return x.dataset.dev+":"+x.getAttribute("aria-pressed")+(x.classList.contains("land")?":land":"")}),win:innerHeight})').then(JSON.parse);
+  const press = async kind => { await p.click(`#ptool [data-dev="${kind}"]`); await W(450) };
+  const devNow = () => R('JSON.stringify({d:ui.device,w:ph.offsetWidth,h:ph.offsetHeight,land:ph.classList.contains("land"),tab:ph.classList.contains("tablet"),k:+((fit.style.transform.match(/scale\\(([\\d.]+)\\)/)||[0,1])[1]),r:(function(){var r=ph.getBoundingClientRect();return[Math.round(r.width),Math.round(r.height),Math.round(r.bottom)]})(),pressed:[].map.call(document.querySelectorAll("#ptool [data-dev]"),function(x){return x.dataset.dev+":"+x.getAttribute("aria-pressed")+(x.classList.contains("land")?":land":"")}),win:innerHeight})').then(JSON.parse);
 
   const order = [['phone', 'phone_l'], ['phone', 'phone_p'], ['tablet', 'tablet_p'], ['tablet', 'tablet_l'], ['phone', 'phone_p']];
   let d0 = await devNow();

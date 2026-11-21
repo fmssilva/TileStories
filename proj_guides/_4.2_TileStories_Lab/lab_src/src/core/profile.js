@@ -37,8 +37,8 @@ var AUDN={expert:"Expert",fun:"Fun"};
 /* each visit length, in order (the shortest first): about how long (shown to the visitor). What each one shows is the content's tags
    (From Quick, From Classic, Deep only: core/scope.js scopeShown), never a flag here */
 D.app.times={quick:{minutes:10},classic:{minutes:30},deep:{minutes:60}};
-/* where Who's exploring is asked: at the app's start (the first pages), on the first card, or never (every visitor on the default audience) */
-D.app.onboarding={askAudience:"card"};
+/* where Who's exploring is asked (at the app's start: the first pages' Choose; on the first card; never) and what else Choose asks:
+   D.app.onboarding, screen/choose.js */
 /* the visitor's defaults that have no other home (App › 1.1 Profiles › The visitor's defaults; the style and the mode are the wall's
    theme picks D.app.theme.style / .mode with the wall's override, the language its Opens in, D.wall.langs.opensIn) */
 D.app.defaultAudience="expert";D.app.defaultLength="classic";
@@ -46,7 +46,7 @@ D.app.defaultAudience="expert";D.app.defaultLength="classic";
 // d: the author's data to read them from (D when omitted; Undo reads the D it replaced)
 function profileDefaults(d){d=d||D;var t=function(k){return d.wall.theme&&d.wall.theme[k]!==undefined?d.wall.theme[k]:d.app.theme[k]},l=d.wall.langs||{},m=t("mode");
   return{style:t("style"),mode:m==="follow"?"phone":m,lang:l.opensIn==="fallback"?l.fallback:"phone",audience:d.app.defaultAudience,length:d.app.defaultLength,
-    text:"phone",motion:"phone",asked:false}}
+    text:"phone",motion:"phone",asked:false,interests:[]}}
 P.profile=profileDefaults();P.profile.asked=true;   /* the Lab's visitor has answered: Try (App › Profiles) asks again */
 
 // One dimension's option: the pick when it is one of the options, else the default, else the first

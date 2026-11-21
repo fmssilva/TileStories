@@ -59,19 +59,19 @@ const { chromium, labUrl } = require('./pw');
   const o2 = await J('[ui.view,ui.stop,ui.m&&ui.m.poi||"painting",!!ph.querySelector(".tapc"),!!scr.querySelector(".hero")]');
   ok('[open] a real click on Story opens B\'s card (the Ribeira Palace) at Half', o2[0] === 'main' && o2[1] === 'half' && o2[2] === 'painting' && !o2[3] && o2[4], o2);
   await home(); const walls = [];
-  for (let i = 0; i < 3; i++) { await R('ui.ptoolPos=null;""'); await p.locator('#ph [data-pt="wall"]').first().click(); await W(400); walls.push(await R('LAB.wall')) }
+  for (let i = 0; i < 3; i++) { await p.locator('#ptool [data-pt="wall"]').first().click(); await W(400); walls.push(await R('LAB.wall')) }
   ok('[open] the Wall switch goes from the panorama to B\'s two pictures, Lab walls, and back', walls.join() === 'ribeira,belem,lisbon', walls);
 
   // ---------- [chrome] ----------
   // the Lab's preview bar floats over the phone's top (where the search is): out of the way for the real clicks below
-  await p.addStyleTag({ content: '#ph .ptool{display:none!important}' });
+  await p.addStyleTag({ content: '#ptool{display:none!important}' });
   const looks = [];
   for (const [st, md] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) {
     await prof(st, md); await home(); await W(500);
     looks.push(await J(`(function(){var bar=ph.querySelector(".mn-bar .ts-navbar"),g=ph.querySelector(".gbtn-wrap .gbtn"),slot=ph.querySelector('.mn-bar [data-navsec="azu"]');if(!bar||!g||!slot)return["${st} ${md}",false];var a=g.getBoundingClientRect(),s=slot.getBoundingClientRect();
       return["${st} ${md}",!!ph.querySelector(".mn-search .mn-q"),[].map.call(ph.querySelectorAll(".mn-bar [data-navsec]"),function(x){return x.dataset.navsec}).join(),Math.abs((a.left+a.right)/2-(s.left+s.right)/2)<3,ph.querySelectorAll(".mn-ptr").length]})()`));
   }
-  ok('[chrome] Main AR\'s parts in Premium and Playful, light and dark: the search, the bar (Explore, the guide, Settings) with the ✦ in its middle slot, the pointers', looks.every(l => l[1] === true && l[2] === 'explore,azu,settings' && l[3] === true && l[4] >= 1), looks);
+  ok('[chrome] Main AR\'s parts in Premium and Playful, light and dark: the search, the bar (Explore, the guide, You) with the ✦ in its middle slot, the pointers', looks.every(l => l[1] === true && l[2] === 'explore,azu,you' && l[3] === true && l[4] >= 1), looks);
   await prof('premium', 'light'); await home(); await W(400);
   await click('.mn-q'); await p.keyboard.type('twin'); await W(300);
   const rows = await J('[].map.call(ph.querySelectorAll(".mn-results [data-mainplace],.mn-results [data-mainask]"),function(r){return r.dataset.mainplace||"ask"})');
@@ -86,8 +86,8 @@ const { chromium, labUrl } = require('./pw');
   const fl = await J('[ui.catFilter,pointersList().every(function(o){return o.p.category==="category_2"}),ph.querySelectorAll(".mn-ptr").length]');
   ok('[chrome] the filter button shows the category chips; a chip dims the others and the pointers keep only its places', chips === 7 && fl[0] === 'category_2' && fl[1] && fl[2] < nPtr, [chips, fl, nPtr]);
   await home(); await W(300); await click('.mn-bar [data-navsec="explore"]'); await W(400); const ex = await R('ui.view');
-  await home(); await W(300); await click('.mn-bar [data-navsec="settings"]'); await W(400); const se = await R('overlayOn("settings")');
-  ok('[chrome] the bar\'s Explore opens Explore and its Settings opens Settings', ex === 'explore' && se, [ex, se]);
+  await home(); await W(300); await click('.mn-bar [data-navsec="you"]'); await W(400); const se = await R('ui.view');
+  ok('[chrome] the bar\'s Explore opens Explore and its You opens You (call 55 a: Explore · ✦ · You)', ex === 'explore' && se === 'you', [ex, se]);
   await home(); await R('D.app.main.zoom.buttons=true;renderPhone(false);""'); await W(300); const z0 = await R('ui.camZoom'); await click('[data-main="zin"]'); await W(200); const z1 = await R('ui.camZoom');
   ok('[chrome] the zoom buttons (On) zoom in', z1 > z0 * 1.2, [z0, z1]); await R('D.app.main.zoom.buttons=false;""');
   await home(); await R('camTurn(70,0,0);""'); await W(400); const aw = await J('[camAway(),!!ph.querySelector(".mn-hint"),!!ph.querySelector(".mn-map")]');
@@ -129,10 +129,10 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [explore] ----------
   await home(); await R('cameraSet(false);""'); await W(500);
   const xp = await J('[ui.view,[].map.call(ph.querySelectorAll(".xp [data-xpsec]"),function(s){return s.dataset.xpsec}),!!document.getElementById("world")&&getComputedStyle(document.getElementById("world")).display!=="none"]');
-  await click('.xp-q'); await p.keyboard.type('Ribe'); await W(300); const xq = await J('[[].map.call(ph.querySelectorAll(".xp [data-xpopen]"),function(r){return r.dataset.xpopen}),!!ph.querySelector("[data-xpask]")]');
-  ok('[explore] without the camera Explore is home: Places and Tours, no Games or Moments; the search filters them, no Ask row (it needs the camera); no wall drawn', xp[0] === 'explore' && xp[1].join() === 'place,tour' && !xp[2] && xq[0].join() === 'painting' && !xq[1], [xp, xq]);
+  await click('.xp-q'); await p.keyboard.type('Ribe'); await W(300); const xq = await J('[[].map.call(ph.querySelectorAll(".xp [data-xpplace]"),function(r){return r.dataset.xpplace}),!!ph.querySelector("[data-xpask]")]');
+  ok('[explore] without the camera Explore is home: Places and Tours, no Games or Moments; the search filters them, no Ask row (it needs the camera); no wall drawn', xp[0] === 'explore' && xp[1].join() === 'place,tour' && !xp[2] && xq[0].join() === 'ribeira_palace' && !xq[1], [xp, xq]);
   await R('ui.xpQ="";renderPhone(false);""'); await W(300);
-  await click('.xp [data-xpopen="painting"]'); await W(800); const xc = await J('[ui.view,ui.stop]');
+  await click('.xp [data-xpplace="ribeira_palace"]'); await W(800); const xc = await J('[ui.view,ui.stop]');
   await click('.scr .ts-topbar [data-act="close"], .scr .ts-topbar [aria-label="Close"]').catch(() => false); await W(400);
   if (await R('ui.view') !== 'explore') { await R('sheetTo("closed");""'); await W(300) }
   const xb = await J('[ui.view,ui.history.length]');

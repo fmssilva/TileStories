@@ -316,6 +316,8 @@ function gd8Keep(where){G.gd.sc8={g:JSON.parse(JSON.stringify(D.guidance)),where
 function gd8Done(r){var k=G.gd.sc8;if(k){if(G.gd.pages)gdPagesEnd("the scene ended",false);gdStop("the scene ended");D.app.onboarding.askAudience=k.where;P.profile.asked=k.seen;P.profile.audience=k.aud;P.profile.length=k.len;setProfile("lang",k.lang);G.gd.camPerm=k.cam;
     renderPhone(false);D.guidance=k.g;G.gd.sc8=null;renderPhone(false)}return gdScDone(r)}
 /* the page showing (its kind, or the camera's state), and a tap on one of its controls */
+/* the app started as a visitor starts it: Start shows first (screen/start.js), a touch on its Start goes on */
+function gd8Launch(k){gdLaunch(k);var b=ph.querySelector("[data-start]");if(b)gsTouch(b)}
 function gd8Page(){var L=ph.querySelector(".gdpages:not(.gd-out)");return L?L.dataset.page+(L.dataset.cam?":"+L.dataset.cam:""):""}
 function gd8Tap(sel){var e=ph.querySelector(".gdpages:not(.gd-out) "+sel);return e?gsTouch(e):false}
 function gd8Wait(page,ms){return gdScWait(function(){return gd8Page()===page},ms||2500)}
@@ -323,16 +325,16 @@ var GDSCENES8=[
   {id:"gd8_first",label:"Guidance · first run: Hello, Who's exploring, the camera, the wall",setup:function(){gd8Keep("start")},
     q:T("nothing: Start the app with Where to ask = At the app's start; it taps Let's go, Fun, Allow the camera, Allow","nada: Iniciar a app com Onde perguntar = No início da app; toca em Vamos lá, Diversão, Permitir a câmara, Permitir"),
     expect:T("Hello (The mascot forms from a tile and waves), Who's exploring (Fun puts its own pace in force), the camera and the phone's request, then the wall: the Opening message's short line.","Olá (a mascote forma-se de um azulejo e acena), Quem explora (Diversão põe o seu próprio ritmo em vigor), a câmara e o pedido do telemóvel, depois a parede: a linha curta da mensagem de abertura."),
-    act:function(){var seen=[],rec=function(){var p=gd8Page();if(p&&seen[seen.length-1]!==p)seen.push(p)};gdLaunch("first");
-      return gd8Wait("hello").then(function(){rec();gd8Tap('[data-gdpg="next"]');return gd8Wait("aud")}).then(function(){rec();var f=ph.querySelector('.gdpages .onb [data-onb="fun"]');if(f)gsTouch(f);return gd8Wait("camera")})
+    act:function(){var seen=[],rec=function(){var p=gd8Page();if(p&&seen[seen.length-1]!==p)seen.push(p)};gd8Launch("first");
+      return gd8Wait("hello").then(function(){rec();gd8Tap('[data-gdpg="next"]');return gd8Wait("choose")}).then(function(){rec();var f=ph.querySelector('.gdpages [data-chs="audience|fun"],.gdpages .onb [data-onb="fun"]');if(f)gsTouch(f);var g=ph.querySelector('.gdpages [data-gdpg="next"]');if(g)gsTouch(g);return gd8Wait("camera")})
         .then(function(){rec();gd8Tap('[data-gdpg="camera"]');return gd8Wait("camera:prompt")}).then(function(){rec();gd8Tap('[data-gdpg="sys:allow"]');return gdScWait(function(){return gdIs("opening")},4000)})
         .then(function(op){var line=op?G.gd.cur.text:"",short=TXT("gd_pg_wall"),pre=gdCtxBase().pace;
           var ans="the pages: "+seen.join(" → ")+"; the audience "+P.profile.audience+" (a tip at most every "+pre+" s); the camera "+G.gd.camPerm+"; then "+(op?"the Opening message: “"+line+"”":"no Opening message ("+gd6Why()+")")+".";
-          return gd8Done(seen.join(",")==="hello,aud,camera,camera:prompt"&&P.profile.audience==="fun"&&pre===gdPace({audience:"fun",length:lengthNow()})&&G.gd.camPerm==="allowed"&&line===short?[true,"the run in order, Fun's own pace in force, the camera allowed, the wall's short line",ans]:[false,"the first run did not go as it should",ans])})}},
+          return gd8Done(seen.join(",")==="hello,choose,camera,camera:prompt"&&P.profile.audience==="fun"&&pre===gdPace({audience:"fun",length:lengthNow()})&&G.gd.camPerm==="allowed"&&line===short?[true,"the run in order, Fun's own pace in force, the camera allowed, the wall's short line",ans]:[false,"the first run did not go as it should",ans])})}},
   {id:"gd8_skip",label:"Guidance · Skip every page: one Skip, the camera's own request, the wall",setup:function(){gd8Keep("start")},
     q:T("nothing: Start the app with Where to ask = At the app's start; it taps Skip on Hello, then Allow","nada: Iniciar a app com Onde perguntar = No início da app; toca em Saltar no Olá, depois em Permitir"),
     expect:T("Skip skips the rest of the intro: no Who's exploring (the default, Expert), straight to the phone's camera request (never the wall without it), then the wall with the Opening message; the first card asks nothing.","Saltar salta o resto da introdução: sem Quem explora (o habitual, Especialista), logo o pedido da câmara do telemóvel (nunca a parede sem ela), depois a parede com a mensagem de abertura; o primeiro cartão não pergunta nada."),
-    act:function(){var seen=[];gdLaunch("first");
+    act:function(){var seen=[];gd8Launch("first");
       return gd8Wait("hello").then(function(){seen.push(gd8Page());gd8Tap('[data-gdpg="skip"]');return gd8Wait("camera:prompt")}).then(function(ok){seen.push(gd8Page());gd8Tap('[data-gdpg="sys:allow"]');return gdScWait(function(){return gdIs("opening")},4000)})
         .then(function(op){var pg=P.gdVisitor.pages||{};goScreen("main",{stop:"half"});renderPhone(false);var asks=!!ph.querySelector(".onb");sheetTo("closed");renderPhone(false);
           var ans="the pages: "+seen.join(" → ")+"; skipped: "+(pg.skipped?"yes":"no")+"; the audience "+P.profile.audience+" (answered: "+(P.profile.asked?"yes":"no")+"); "+(op?"the Opening message: “"+G.gd.cur.text+"”":"no Opening message")+"; the first card asks: "+(asks?"yes":"no")+".";
@@ -340,7 +342,7 @@ var GDSCENES8=[
   {id:"gd8_camera",label:"Guidance · the camera refused, then allowed: never the wall without it",setup:function(){gd8Keep("card")},
     q:T("nothing: Start the app; Let's go, Allow the camera, Don't Allow; it waits 10 s (×10); Try again, Allow","nada: Iniciar a app; Vamos lá, Permitir a câmara, Não permitir; espera 10 s (×10); Tentar de novo, Permitir"),
     expect:T("Refused: “The camera is off”, how to allow it, Open Settings and Try again, no Skip; the wall never comes; Try again asks again; allowed, the wall and the Opening message.","Recusada: “A câmara está desligada”, como a ligar, Abrir Definições e Tentar de novo, sem Saltar; a parede nunca chega; Tentar de novo pede outra vez; permitida, a parede e a mensagem de abertura."),
-    act:function(){var off=null,wallBefore=null;gdLaunch("first");
+    act:function(){var off=null,wallBefore=null;gd8Launch("first");
       return gd8Wait("hello").then(function(){gd8Tap('[data-gdpg="next"]');return gd8Wait("camera")}).then(function(){gd8Tap('[data-gdpg="camera"]');return gd8Wait("camera:prompt")})
         .then(function(){gd8Tap('[data-gdpg="sys:deny"]');return gd8Wait("camera:refused")}).then(function(r){var L=ph.querySelector(".gdpages");off=[r,!!(L&&L.querySelector('[data-gdpg="settings"]')),!!(L&&L.querySelector('[data-gdpg="retry"]')),!(L&&L.querySelector('[data-gdpg="skip"]')),(L&&L.querySelector(".gdpg-t")||{}).textContent||""];
           return gdScWait(function(){return false},1000)}).then(function(){wallBefore=!!G.gd.cur||!G.gd.pages;gd8Tap('[data-gdpg="retry"]');return gd8Wait("camera:prompt")})
@@ -350,10 +352,10 @@ var GDSCENES8=[
   {id:"gd8_later",label:"Guidance · a later launch: Welcome back, no pages (Remember Off: the pages again)",setup:function(){gd8Keep("card")},
     q:T("nothing: a first run (Skip, Allow), then Later launch; then Remember across visits Off and Later launch again","nada: uma primeira vez (Saltar, Permitir), depois Abrir de novo; depois Lembrar entre visitas desligado e Abrir de novo outra vez"),
     expect:T("The later launch: no pages, the Opening message's “Welcome back! Tap a marker to begin.”; with Remember across visits Off every launch is a first: Hello again.","A abertura seguinte: sem páginas, a mensagem de abertura “Bem-vindo de volta! Toque num marcador para começar.”; com Lembrar entre visitas desligado cada abertura é a primeira: o Olá outra vez."),
-    act:function(){var later=null;gdLaunch("first");
+    act:function(){var later=null;gd8Launch("first");
       return gd8Wait("hello").then(function(){gd8Tap('[data-gdpg="skip"]');return gd8Wait("camera:prompt")}).then(function(){gd8Tap('[data-gdpg="sys:allow"]');return gdScWait(function(){return gdIs("opening")},4000)})
-        .then(function(){gdStop("the next launch");gdLaunch("later");return gdScWait(function(){return gdIs("opening")},4000)}).then(function(op){later=[!G.gd.pages&&!gd8Page(),op?G.gd.cur.text:"",P.gdVisitor.visits];
-          gdStop("the next launch");D.guidance.remember=false;gdLaunch("later");return gd8Wait("hello")}).then(function(again){
+        .then(function(){gdStop("the next launch");gd8Launch("later");return gdScWait(function(){return gdIs("opening")},4000)}).then(function(op){later=[!G.gd.pages&&!gd8Page(),op?G.gd.cur.text:"",P.gdVisitor.visits];
+          gdStop("the next launch");D.guidance.remember=false;gd8Launch("later");return gd8Wait("hello")}).then(function(again){
           var ans="a later launch: "+(later[0]?"no pages":"pages shown")+", the Opening message “"+later[1]+"” (visit "+later[2]+"); Remember across visits Off, a later launch: "+(again?"Hello again (a first run)":"no pages")+".";
           return gd8Done(later[0]&&later[1]===TXT("gd_opening_back")&&later[2]===2&&again?[true,"a later launch says Welcome back with no pages; with Remember Off the pages come again",ans]:[false,"the later launch did not go as it should",ans])})}}];
 GDSCENES8.forEach(function(s){s.where="wall";AGSCENES.push(s)});

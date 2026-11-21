@@ -41,7 +41,7 @@ function placeLook(p,kind,sh){return effectResolve({look:placeLookId(p,kind,sh)}
 function lookQuiet(o){return o.line.opacity<0.05&&o.fill.mode==="none"&&o.vertices.show_at==="none"}
 
 /* ----- the layer: its canvas, the camera's frame on it, the loop ----- */
-var WORLD={raf:0,t0:0,focus:null,focusT0:0,busy:false,env:null,off:{}};
+var WORLD={raf:0,t0:0,focus:null,focusT0:0,busy:false,env:null,off:{},labels:[],placed:[]};
 function worldCanvas(){var c=document.getElementById("world");if(!c){c=document.createElement("canvas");c.id="world";c.className="world";var cam=document.getElementById("camera");ph.insertBefore(c,cam.nextSibling)}return c}
 /* the frame: the canvas the phone's size (x the screen's pixel ratio), the wall's plane drawn at the camera's place and scale */
 function worldEnv(){var c=worldCanvas(),g=camGeom(),pl=D.wall.plane,m=camPlace(c),flat=camFlat(),dpr=Math.min(flat?2:1.5,window.devicePixelRatio||1),W=g.W+2*m.x,H=g.H+2*m.y;
@@ -66,7 +66,7 @@ function worldDraw(now){var e=worldEnv(),x=e.ctx;WORLD.env=e;x.setTransform(1,0,
   lifeDraw(e,now,"under");
   var fp=WORLD.focus?D.wall.pois.filter(function(p){return p.id===WORLD.focus})[0]:null,fS=fp&&fp.world.shapes.filter(function(sh){return placePresence(fp)!=="point"})[0],fl=fS&&placeLook(fp,"region",fS);
   if(fl&&fl.o.motion.focus.preset==="spotlight")worldSpot(e,fp,fl.o.motion.focus.amount*placeFocus(fp,now,fl));
-  D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;worldPlace(e,p,now,fp)});
+  WORLD.labels=[];D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;worldPlace(e,p,now,fp)});wallLabelsDraw(e);
   lifeDraw(e,now,"over");if(LAB.screen==="scene")worldScene(e)}
 /* Lab only: the Scene view (W's Wall view) outlines every shape of every place, dashed, over what the visitor sees */
 function worldScene(e){var x=e.ctx,u=1/e.sc;x.save();x.setLineDash([4*u,4*u]);x.lineWidth=1.2*u;x.strokeStyle=c32(WALL_ART.white,0.6);
@@ -84,7 +84,7 @@ function worldPlace(e,p,now,fp){var pres=placePresence(p),dim=(fp&&fp!==p?0.55:1
   if(!showRegion||pres==="both"){var a=Math.max(0,Math.min(1,(now-start)/0.4));if(pt.fx.form==="still")a=1;else if(a<1)WORLD.busy=true;
     drawWallPoint(x,p.pos.x,p.pos.y,1/e.sc*(small?0.75:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim})}
   var o=pt.o,kk=1/e.sc,lv=placeLevel(p),la=Math.max(0,Math.min(1,(now-start)/0.4))*dim;if(pt.fx.form==="still")la=dim;
-  if(lv&&lv.layers.label===false||o.label==="off"||o.label==="focus"&&!f)return;
+  if(!prefOf("labels")||lv&&lv.layers.label===false||o.label==="off"||o.label==="focus"&&!f)return;
   var Rm=o.size_pt/2*kk*(small?0.75:1),name=L(p.name);
   if(showRegion&&pres==="region"){var b=placeBox(p);drawWallLabel(e,name,b.x0,b.y0-(o.label_pt/2+10)*kk,kk,o,la,"left",p)}
   else if(o.label_pos==="below")drawWallLabel(e,name,p.pos.x,p.pos.y+Rm+(wallLabelPt(o)/2+10)*kk,kk,o,la,"center",p);
@@ -208,20 +208,33 @@ function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCa
   c.restore()}
 /* a label's size: the look's, never under 13 pt (the app's floor), following the text step */
 function wallLabelPt(o){var st=parseFloat(themeVar("--ts-text-step"))||1;return Math.max(13,o.label_pt*Math.min(1.35,Math.max(0.85,st)))}
-/* the label beside a point, the look's way: a glass chip or the words with a halo; it stays on the phone (a right-hand label that would run
-   off flips to the left, a centred one slides inside, one below goes above) */
-function drawWallLabel(e,text,x,y,k,P,alpha,anchor,p){if(alpha<=0||!text)return;var c=e.ctx,C=worldColours(),pt=wallLabelPt(P);
-  c.save();c.globalAlpha=alpha;c.font=(P.label_face==="display"?600:700)+" "+(pt*k)+"px "+themeVar(P.label_face==="display"?"--ts-font-display":"--ts-font-body");
-  var tw=c.measureText(text).width,padX=10*k,hg=(pt+12)*k,w=P.label_style==="chip"?tw+2*padX:tw+0.6*padX,lx=anchor==="center"?x-w/2:x,M=6*k,
-    right=lx+w,left=lx,maxX=(e.W-e.g.ox)/e.sc-M,minX=-e.g.ox/e.sc+M,maxY=(e.H-e.g.oy)/e.sc-M;
-  if(anchor==="left"&&p&&right>maxX){var fl=p.pos.x-(lx-p.pos.x)-w;lx=fl>=minX?fl:lx-(right-maxX)}
-  if(anchor==="left"&&lx<minX)lx=minX;
-  else if(anchor==="center"){if(right>maxX)lx-=right-maxX;else if(left<minX)lx+=minX-left;if(p&&y+hg/2>maxY)y=p.pos.y-(y-p.pos.y)}
-  c.textBaseline="middle";
-  if(P.label_style==="chip"){c.save();c.shadowColor=c32(WALL_ART.black,0.25);c.shadowBlur=6*k*e.sc*e.dpr;c.shadowOffsetY=1.5*k*e.sc*e.dpr;c.fillStyle=C.label;c.beginPath();c.roundRect(lx,y-hg/2,w,hg,hg/2);c.fill();c.restore();
-    c.fillStyle=C.labelInk;c.fillText(text,lx+padX,y+0.5*k)}
-  else{c.lineJoin="round";c.lineWidth=4*k;c.strokeStyle=C.mode==="light"?c32(WALL_ART.white,0.92):c32(WALL_ART.night,0.85);c.strokeText(text,lx+padX*0.3,y);c.fillStyle=C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1);c.fillText(text,lx+padX*0.3,y)}
-  c.restore()}
+/* a label beside a point, the look's way (a glass chip or the words with a halo), asked for, not drawn: worldDraw collects every label of
+   the frame and wallLabelsDraw places them all at once (world/labels.js: they make room for each other and stay inside the screen) */
+function drawWallLabel(e,text,x,y,k,P,alpha,anchor,p){if(alpha<=0||!text)return;var c=e.ctx,pt=wallLabelPt(P);
+  c.save();c.font=wallLabelFont(P,pt,k);var tw=c.measureText(text).width;c.restore();
+  var padX=10*k,hg=(pt+12)*k,w=P.label_style==="chip"?tw+2*padX:tw+0.6*padX,lx=anchor==="center"?x-w/2:x;
+  if(anchor==="center"&&p&&y+hg/2>(e.H-e.g.oy)/e.sc)y=p.pos.y-(y-p.pos.y);
+  WORLD.labels.push({text:text,P:P,k:k,alpha:alpha,p:p,pt:pt,padX:padX,box:{x:lx,y:y-hg/2,w:w,h:hg}})}
+function wallLabelFont(P,pt,k){return(P.label_face==="display"?600:700)+" "+(pt*k)+"px "+themeVar(P.label_face==="display"?"--ts-font-display":"--ts-font-body")}
+/* the screen's safe band in wall units: inside the phone, between the main screen's search and its action bar when they show */
+function wallLabelBand(e){var M=6,top=M,bot=e.H-M,sr=ph.querySelector(".mainc .mn-top"),br=ph.querySelector(".mainc .mn-bar");
+  if(sr)top=Math.max(top,sr.offsetTop+sr.offsetHeight+M);if(br)bot=Math.min(bot,br.offsetTop-M);
+  return{x0:(M-e.g.ox)/e.sc,x1:(e.W-M-e.g.ox)/e.sc,y0:(top-e.g.oy)/e.sc,y1:(bot-e.g.oy)/e.sc}}
+/* every label of the frame, placed (D.wall.displacement), then drawn, with its leader line when it moved */
+function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];if(!L0.length)return;var o=D.wall.displacement,u=1/e.sc,c=e.ctx,C=worldColours();
+  var items=L0.map(function(q,i){var lv=q.p?placeLevel(q.p):null;return{id:q.p?q.p.id:"l"+i,x:q.box.x,y:q.box.y,w:q.box.w,h:q.box.h,ax:q.p?q.p.pos.x:q.box.x,ay:q.p?q.p.pos.y:q.box.y,r:q.P.size_pt/2*q.k,pri:lv?D.wall.levels.indexOf(lv):9}});
+  var obs=items.filter(function(it,i){return L0[i].p&&placePresence(L0[i].p)!=="region"}).map(function(it){return{id:it.id,x:it.ax,y:it.ay,r:it.r}});
+  var res=labelsPlace(items,obs,wallLabelBand(e),o,u,{x0:-e.g.ox/e.sc,x1:(e.W-e.g.ox)/e.sc,y0:-e.g.oy/e.sc,y1:(e.H-e.g.oy)/e.sc});
+  L0.forEach(function(q,i){var r=res[i],P=q.P,k=q.k,b={x:r.x,y:r.y,w:q.box.w,h:q.box.h},y=b.y+b.h/2;WORLD.placed.push({id:items[i].id,text:q.text,x:(b.x*e.sc+e.g.ox),y:(b.y*e.sc+e.g.oy),w:b.w*e.sc,h:b.h*e.sc,hidden:r.hidden,off:!!r.off,moved:r.moved});if(r.hidden)return;
+    c.save();c.globalAlpha=q.alpha;
+    if(o.enabled&&o.leader_lines_enabled&&q.p&&r.moved>o.leader_line_min_distance_px){var tx=Math.max(b.x,Math.min(b.x+b.w,q.p.pos.x)),ty=Math.max(b.y,Math.min(b.y+b.h,q.p.pos.y));
+      c.save();c.globalAlpha=q.alpha*o.leader_line_opacity;c.strokeStyle=C.labelInk;c.lineWidth=1.2*k;if(o.leader_line_style==="dashed")c.setLineDash([3*k,3*k]);c.beginPath();c.moveTo(q.p.pos.x,q.p.pos.y);
+      if(o.leader_line_style==="elbow")c.lineTo(q.p.pos.x,ty);c.lineTo(tx,ty);c.stroke();c.restore()}
+    c.font=wallLabelFont(P,q.pt,k);c.textBaseline="middle";
+    if(P.label_style==="chip"){c.save();c.shadowColor=c32(WALL_ART.black,0.25);c.shadowBlur=6*k*e.sc*e.dpr;c.shadowOffsetY=1.5*k*e.sc*e.dpr;c.fillStyle=C.label;c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,b.h/2);c.fill();c.restore();
+      c.fillStyle=C.labelInk;c.fillText(q.text,b.x+q.padX,y+0.5*k)}
+    else{c.lineJoin="round";c.lineWidth=4*k;c.strokeStyle=C.mode==="light"?c32(WALL_ART.white,0.92):c32(WALL_ART.night,0.85);c.strokeText(q.text,b.x+q.padX*0.3,y);c.fillStyle=C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1);c.fillText(q.text,b.x+q.padX*0.3,y)}
+    c.restore()})}
 
 /* ----- a tap on the wall: the place under the finger (a point within half the touch target, else the smallest region it falls in) ----- */
 function worldHit(sx,sy){var best=null,bd=1e9,tt=(parseFloat(themeVar("--ts-touch-target"))||48)/2,w=worldFromScreen(sx,sy),pl=D.wall.plane;

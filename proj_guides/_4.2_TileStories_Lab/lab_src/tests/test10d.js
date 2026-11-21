@@ -93,9 +93,9 @@ const url = labUrl('#probe');
   await ev();
 
   // ---------- [explore] the non-AR path, end to end ----------
-  await pbar('#ph #ptool [data-pt="camera"]');
+  await pbar('#ptool [data-pt="camera"]');
   s = await st(); e = await ev();
-  const ex = await R('var w=document.getElementById("wall");JSON.stringify({noCam:LAB.noCamera,wall:w?getComputedStyle(w).display:"none",cam:document.getElementById("camera").style.backgroundImage,rows:[].map.call(scr.querySelectorAll("[data-xpopen]"),function(r){return r.dataset.xpopen}),want:poiList().map(function(p){return p.id}),x:!!scr.querySelector("[data-xpwall]"),label:(ph.querySelector(\'[data-pt="camera"]\')||{}).textContent})');
+  const ex = await R('var w=document.getElementById("wall");JSON.stringify({noCam:LAB.noCamera,wall:w?getComputedStyle(w).display:"none",cam:document.getElementById("camera").style.backgroundImage,rows:[].map.call(scr.querySelectorAll("[data-xpopen]"),function(r){return r.dataset.xpopen}),want:poiList().map(function(p){return p.id}),x:!!scr.querySelector("[data-xpwall]"),label:(document.querySelector(\'#ptool [data-pt="camera"]\')||{}).textContent})');
   const x = JSON.parse(ex);
   ok('[explore] the preview bar\'s No camera: Explore is home (no history), no wall drawn, no way back to it', s.view === 'explore' && s.history.length === 0 && x.noCam && x.wall === 'none' && x.cam === 'none' && !x.x && x.label === 'No camera', [s, x]);
   ok('[explore] ...every point with a card, in the wall\'s order (the Ribeira Palace, the Torreão, Terreiro do Paço, the Tagus)', x.rows.length === 4 && JSON.stringify(x.rows) === JSON.stringify(x.want) && x.rows[0] === 'painting', x.rows);
@@ -116,7 +116,7 @@ const url = labUrl('#probe');
   await R('goScreen("main",{stop:"full"});renderPhone(false);""'); await W(300); await ev();
   await R('sheetTo("closed");renderPhone(false);""'); s = await st(); e = await ev();
   ok('[explore] the card closed (its ✕, a swipe down) without the camera: Explore, told once', s.view === 'explore' && e.length === 1 && e[0] === 'screen:explore', [s, e]);
-  await pbar('#ph #ptool [data-pt="camera"]');
+  await pbar('#ptool [data-pt="camera"]');
   s = await st();
   ok('[explore] Camera back on: the wall is home again', s.view === 'main' && s.stop === 'closed' && !(await R('LAB.noCamera')) && await R('getComputedStyle(document.getElementById("wall")).display!=="none"'), s);
 

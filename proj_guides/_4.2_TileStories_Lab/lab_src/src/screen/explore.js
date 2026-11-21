@@ -1,6 +1,7 @@
 /* Explore: the app's list of what there is to see (merge P4.2, call 14; W's Explore sections on B's rows), and the non-AR path
    (.clinerules/30-ui-content.md: every core feature works without the camera). Its sections, each an option of App › Screens ›
-   Explore menu (D.app.explore): Places (the points that have a card, in the wall's order, a tap opens the card) and Tours (each place's
+   Explore menu (D.app.explore): Places (every place on the wall, call 55 c, in the wall's order: a tap opens its card, a place not ready
+   carries its Coming soon badge and opens its Coming soon state; on a Lab wall its points with a card) and Tours (each place's
    guided tour, a tap opens its card with the tour playing); Games and Moments come with what they open (Experiences, P4.3), and a wall-only feature (Ask about the view) is hidden without the camera. One search field filters the places and tours;
    with the camera, a question no place answers goes to Ask about the view. It is reached from the action bar (screen/main.js) and,
    without the camera, it is the app's home.
@@ -14,7 +15,10 @@ function cameraOn(){return!LAB.noCamera}
 /* the rows of a section that match the search's words */
 function xpMatch(name){var q=ui.xpQ.trim().toLowerCase();return!q||name.toLowerCase().indexOf(q)>=0}
 /* the title, the search field, the sections (each a list of rows: a picture, the name, its eyebrow, a chevron) */
-function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size"))||64,E=D.app.explore,rows=function(kind){return ps.map(function(p,i){var h=pointOf(p.id).hero||{},nm=L(h.title||p.name);if(!xpMatch(nm))return null;
+/* the wall's places, each a row: its picture, its name, its category, Coming soon's badge when it is not ready */
+function xpPlaceRows(){return D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}).map(function(p,i){var nm=L(p.name);if(!xpMatch(nm))return null;
+  return{lead:{crop:tapPicture(p)},title:fmtNum(i+1)+". "+nm,line:L(wallCat(p).label),trail:{badge:p.soon?compHtml("badge",{text:TXT("tap_soon")}):"",chev:1},attrs:' data-xpplace="'+p.id+'" tabindex="0"'}}).filter(Boolean)}
+function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size"))||64,E=D.app.explore,rows=function(kind){if(kind==="place"&&LAB.wall==="lisbon")return xpPlaceRows();return ps.map(function(p,i){var h=pointOf(p.id).hero||{},nm=L(h.title||p.name);if(!xpMatch(nm))return null;
     return kind==="tour"?{lead:{icon:"tour"},title:nameIn(TXT("explore_tour"),"{0}",nm),line:TXT("explore_tour_line"),trail:{chev:1},attrs:' data-xptour="'+p.id+'" tabindex="0"'}:
       {lead:{crop:teThumb(p.id,B)},title:fmtNum(i+1)+". "+nm,line:L(h.eyebrow||""),trail:{chev:1},attrs:' data-xpopen="'+p.id+'" tabindex="0"'}}).filter(Boolean)},
     sec=function(on,word,kind){if(!on)return"";var r=rows(kind);return r.length?'<section class="xp-sec" data-xpsec="'+kind+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(word)+'</b>'+compHtml("list",{rows:r})+'</section>':""},
@@ -29,12 +33,14 @@ on("renderPhone.after",function(){ph.classList.toggle("on-explore",ui.view==="ex
 /* the preview bar's Camera / No camera: without the camera Explore is home; with it, the wall */
 on("ptool.html",function(h){return h+'<button type="button" data-pt="camera" aria-pressed="'+LAB.noCamera+'" title="'+TXH("pbar_tip_camera")+'">'+TXH(LAB.noCamera?"pbar_nocamera":"pbar_camera")+'</button>'});
 function cameraSet(on){if(G.on)stopTour();LAB.noCamera=!on;closeOverlays();goScreen(on?"main":"explore",{stop:"closed",reset:true});renderPhone(false)}
-document.addEventListener("click",function(e){var t=e.target;if(!t.closest||!ph.contains(t))return;
+document.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
   if(t.closest('[data-pt="camera"]')){e.stopPropagation();e.preventDefault();cameraSet(LAB.noCamera);return}
+  if(!ph.contains(t))return;
   if(t.closest("[data-xpwall]")){e.stopPropagation();goScreen("main",{stop:"closed"});renderPhone(false);return}
   if(t.closest("[data-xpask]")){e.stopPropagation();var q=ui.xpQ.trim();ui.xpQ="";goScreen("main",{stop:"closed"});renderPhone(false);camAsk(q);return}
   var tr=t.closest("[data-xptour]");if(tr){e.stopPropagation();ui.xpQ="";doAction("tour",tr.dataset.xptour);return}
-  var r=t.closest("[data-xpopen]");if(r){e.stopPropagation();ui.xpQ="";doAction("card",r.dataset.xpopen,"explore")}},true);
+  var r=t.closest("[data-xpopen]");if(r){e.stopPropagation();ui.xpQ="";doAction("card",r.dataset.xpopen,"explore");return}
+  var pl=t.closest("[data-xpplace]");if(pl){e.stopPropagation();ui.xpQ="";var p=byId(D.wall.pois,pl.dataset.xpplace);if(!p)return;if(p.soon||!p.card)soonOpen(p.id);else doAction("card",p.card,"explore",p.id)}},true);
 /* the search field filters the sections as the visitor types (the field keeps its focus: only the list is drawn again) */
 ph.addEventListener("input",function(e){var t=e.target;if(!t.classList||!t.classList.contains("xp-q"))return;ui.xpQ=t.value;var d=document.createElement("div");d.innerHTML=exploreScreen();var nl=d.querySelector(".xp-list"),ol=ph.querySelector(".xp .xp-list");if(nl&&ol)ol.innerHTML=nl.innerHTML},true);
 /* the signature: Explore reaches the phone (the self-test's words) */
