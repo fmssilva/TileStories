@@ -19,75 +19,46 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b7c (Talkativeness: the pace and the ratio, by Audience and Visit length; the presets go), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b8 ("varies" on every row that varies), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** b1 to b7b are done (commit 624b8ac). This round, b7c, is the last before FULL. It simplifies how much Azu speaks (7.4 › Overall), as the developer decided in call 45.
+**P3.5b is the scope bar.** b1 to b7c are done (commit 0ebd374). This short round, b8, is the last before FULL. It comes from call 46 (c, d).
 
-**Why.** Today, three things decide how much and what kind of guidance a visitor gets:
-- the **Guidance level** presets in 7.4 (First visit, Returning, Family, Expert, Quiet, Chatty): packages that write about 20 numbers at once;
-- the **Talkativeness** multiplier (Quiet ×2 / ×0.4, Chatty ×0.6 / ×1.5) on top of those numbers;
-- each audience's own `guidancePreset` (App › 1.1 Profiles › Audience: Expert → "first", Fun → "family"). It wins over 7.4 (`gdInForce`, `guidance/catalog.js`), so a level picked in 7.4 changes nothing. test9i has been red since f6ac0d3.
+**Why.** A declared field holds one value per option of the dimensions it varies by (a design option by Style · Mode, a word by Language · Audience, At most a tour by Visit length, Talkativeness by Audience · Visit length). The Editor row shows only the cell of the scope bar's options. Nothing tells the author that the other options hold a different value. b7c built a passive mark for this, `kVaries` (`editor/kit.js`): a small "varies" label after the row's label, with a tooltip that lists each cell. Only the two Talkativeness rows use it. The developer wants it on every row that varies.
 
-The developer found this confusing and redundant. The scope bar already lets any field vary by Audience and Visit length, and the visitor already controls the total amount (Show less, Settings › Tips).
+**The rule (call 46 c):**
+- **"varies" shows after a row's label when that row's declared field holds different values across the options it varies by.** It is passive: no button and no click. Its tooltip lists each cell, naming the options in words (`scopeOptsName`) and showing the value, or "empty".
+- **One place, like the ⚠:** `row()` already adds the empty-cell ⚠ by itself from the control's path (`rowWarn`, `ROW_PATH`, `KW_EMPTY`). Add "varies" the same way, so every tab gets it without per-tab code.
+  - The Talkativeness rows' hand-passed `kVaries(...)` then goes, unless a row shows several fields as one (the ratio's table), which keeps passing its paths.
+  - Name every other row that shows several fields.
+- **A word** varies when its Audience cells differ. Each language always has its own words, so Language alone never marks a word "varies". Say how the word box shows it (beside its label, like a row).
+- **One mark per meaning:**
+  - The kit already has marks on declared rows: the ⚠ (empty cell); `lookMark`'s "own" (a look has its own value over Premium, with ↺); the `.sct` class.
+  - Audit them first (in STEP 1's plan) and make "varies" sit with them consistently, with no two marks saying the same thing on one row. If `lookMark` already says that a design row differs by Style, state which one stays and why.
+- **Unity:** a small label after the field's label in the POI Editor, its tooltip the cells. Name the path.
 
-**The decision (call 45):**
-1. **The presets go:** the Guidance level row, `GD_PRESETS`, `GD_PRESET_IDS`, Custom and its list of changes, and the help's preset table.
-2. **Talkativeness as a multiplier goes:** `GD_TALK`, `D.guidance.talk`, the factors and the "In force: …" words.
-3. **Each audience's `guidancePreset` goes**, with App › 1.1 Profiles › Audience › Guidance level and its demo.
-4. **"Talkativeness" becomes the name of one group in 7.4 › Overall** with two configs:
-   - **The pace:** "A tip at most every N s". It replaces the breathing room, At most a minute and At most a visit.
-   - **The ratio:** App / Content / Fun, **at the start and at the end of the visit**: 2 points, a straight line between them. It replaces the 3-point Mix (s = 0 / 0.3 / 1).
-     - It stays a **weight** in each item's score, as the Mix is today, **not a quota**.
-     - An item's own "Along the visit" shaping stays.
-5. **Each kind's cap and gap go** (`D.guidance.kinds.*.cap` / `gap`: App 20, Content 12 / 60 s, Fun 4 / 300 s), and so does At most a visit.
-   - What keeps a tip from repeating is the item's own rules (its own limits, Only if, Done when) and the learning (used, dismissed).
-   - If a kind then floods a simulated visit, **report it with numbers; do not add a cap back.**
-6. **Both configs are declared fields by Audience and Visit length** (`scopeDeclare`, cells, `pv`), like any other config field. They are edited with the bar, with the usual "varies" signal and For everyone. Read them with `pv` everywhere: no override and no second owner.
-7. **"Remember across visits" stays**, outside the group (it is memory, not amount). The visitor's Tips level (All · Essentials only · Off) and Show less are unchanged.
-
-**The default values.** For each Audience × Visit length, choose the pace and the ratio's cells so Simulate a visit stays **as close as possible** to what it gives today:
-- Expert today runs on the "first" package and Fun on "family", at Talkativeness Balanced.
-- The timelines cannot stay identical, because the caps and gaps go.
-- Keep the old base as `p35b7c\base_old.json`.
-- Write `p35b7c\TIMELINES.md`: for each of the 6 combinations, before and after, the number of tips in 15 min by kind (App, Content, Fun, and card cues), the most in any one minute, the first 5 tips with their times, and every place a kind comes more often than before.
-- Re-record `tests/test11t_base.json` from the new defaults. The developer approves the change at review.
-
-**The migration** (one rule, in `scopeExpandAll`'s first step, beside the guidance part; no alias):
-- From an old config, each audience's cells take the pace and the ratio it had in force: its `guidancePreset`'s package, or `D.guidance`'s own values, times its Talkativeness factor.
-- Then the old keys are deleted: `preset`, `talk`, `breathing`, `perMinute`, `perVisit`, `kinds.*.cap`/`gap`, the 3-point `mix`, `D.app.audiences.*.guidancePreset`.
-- No `auds`, `guidancePreset`, `GD_PRESETS`, `GD_TALK` or `gdPresetWrite` left in `src/`, the migration block excepted.
-
-**The Editor:** fast, with no per-field clicks.
-- 7.4 › Overall reads:
-  - **Talkativeness** (the pace and the ratio, a 3 × 2 table);
-  - Remember across visits;
-  - Show less;
-  - the rest of Overall that is not amount.
-- Help in plain words: the pace is the most often Azu may speak; the ratio weighs which kind of tip comes first, from the start of the visit to its end; the visitor can ask for fewer (Show less).
-- **Name every row you add, move or remove** in EDITOR_INDEX **v2.3.18**, with its top note. Name where each removed row went.
-- Unity: `GuidanceSettings` holds the pace and the ratio as values by Audience × Visit length. Name the path.
-
-**The model:** in `_4.2_Lab_Merge_Plan.md` §5, read calls 33 (f), 34, 35, 44 and 45; and `p35b7b\PLAN.md`, the earlier plan for item 2 (its list of raw readers and test set-ups still holds; its rule is replaced by call 45).
+**The model:** in `_4.2_Lab_Merge_Plan.md` §5, read calls 33 (c), 34, 45 and 46, and the "P3.5b7c done" text under item 33.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`: `core/scope.js` (`scopeDeclare`, `scopeField`, `pv`), the guidance's part;
-  - `lab_src/EDITOR_INDEX.md` v2.3.17: 7.4 Overall, App › 1.1 Profiles › Audience.
+  - `PROTOTYPE_STRUCTURE.md`: `editor/kit.js` (`row`, `rowWarn`, `kVaries`, `lookMark`) and `core/scope.js` (`scopeDims`, `scopeCells`, `scopeTable`, the word cells);
+  - `lab_src/EDITOR_INDEX.md` v2.3.18: its notes on the ⚠ and the marks.
 - **Then read:**
-  - in `src/`: `guidance/catalog.js` (`gdInForce`, `gdPresetOf`, `gdPresetWrite`, `gdTalk`, `gdRoomNow`, `gdLimitNow`, `gdMix`), `guidance/scheduler.js` (the room, the limits, the kinds' caps and gaps, the score), `guidance/service.js` (`gdCtxBase`), `guidance/editor.js` (Overall, the help, the demos), `guidance/scenes.js`, `audiences/audiences.js`, `editor/app-tab.js`, `core/profile.js`, `core/scope.js`;
-  - the tests that write those numbers: 9e, 9f, 9g, 9h, 9i, 9l, 9x, 10m, 11p, 11t.
+  - `editor/kit.js` (the row, the path controls, the word box);
+  - `core/scope.js`;
+  - `guidance/editor.js` (the two Talkativeness rows);
+  - the tests that check the ⚠ and the marks (grep `rwarn`, `data-warn`, `sct`, `data-varies` in `tests/`).
 
 **Setup:**
 - `python build.py` must show every check at 0: the theme ratchet, `js syntax` and the Unity lint.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b7c\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b8\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
-  - For the "before" captures and the old base, serve a `git archive` of HEAD on 8644.
+  - For "before" captures, serve a `git archive` of HEAD on 8644.
   - Stop every server you start when you finish.
   - Never stop a process you did not start: name each one by its pid before stopping it.
-- Keep `proj_guides/__curr_plan_tracker.md` current step by step.
+- Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md`, step 3 (the tiers, and the paragraph on rounds that change shared code) and step 5.
@@ -95,77 +66,73 @@ REQUIRED READING:
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `guidance/*`, `core/scope.js`, `core/profile.js`.
-- **Budget:** work in the order below. If it runs low, stop at a green point and write `p35b7c\HANDOFF.md`.
+- **Shared ground:** `editor/kit.js`, and `core/scope.js` if needed.
+- **Budget:** a short round. If it runs low, stop at a green point and write `p35b8\HANDOFF.md`.
 
-SUBAGENTS: read-only audits only (Sonnet). Useful: every reader and writer of `preset`, `talk`, `breathing`, `perMinute`, `perVisit`, `kinds.*.cap`/`gap`, `mix` and `guidancePreset`, with file:line.
+SUBAGENTS: read-only audits only (Sonnet). Useful: every declared path an Editor row shows, by tab, with how many cells differ today.
 
 WHAT (acceptance), in this order:
-1. **The old base first:** `p35b7c\base_old.json` from HEAD, and the before captures.
-2. **The model:**
-   - the presets, the multiplier and the audience's level are gone;
-   - Talkativeness holds the pace and the ratio as cells by Audience × Visit length;
-   - the scheduler reads only them, plus each item's own rules;
-   - the migration works;
-   - the defaults are chosen, with `TIMELINES.md` written and the new base recorded.
-3. **The Editor:** 7.4 Overall as above; App › 1.1's row is gone; the help and demos.
-4. **Docs:**
-   - EDITOR_INDEX v2.3.18;
-   - STATE_MAP;
+1. **The mark:**
+   - "varies" on every row whose declared field differs across its cells, on every tab, from `row()` (and the word box);
+   - none on a row whose cells are all the same;
+   - words by Audience only;
+   - the marks audited, one per meaning;
+   - the tooltip in words.
+2. **The cost:** each tab's draw stays within its budget, as the ⚠ does (memoise per path where needed). Give each tab's draw time before and after.
+3. **Docs:**
+   - EDITOR_INDEX v2.3.19, with its top note: the mark, where it shows, and which marks stay;
+   - STATE_MAP if it names the marks;
    - PROTOTYPE_STRUCTURE;
    - README (the tests);
-   - the merge plan's "P3.5b7c done" under item 33;
+   - the merge plan's "P3.5b8 done" under item 33;
    - the tracker.
 
-LOOK (the Editor at its width on its dark skin; the phone at 390×844; mosaics in the scratch folder):
-- 7.4 Overall before and after: the bar on Expert · Classic, and on Fun · Quick with one cell changed (its "varies" signal).
-- App › 1.1 Profiles › Audience, before and after.
-- The phone at the start of a simulated visit, Expert and Fun, before and after.
-- Name every phone pixel that differs, and its cause.
+LOOK (the Editor at its width on its dark skin; mosaics in the scratch folder):
+- **Before and after:**
+  - App › 1.4 (design options, the bar on Premium · Light);
+  - a word box on 7.4 (a tip whose Fun line differs);
+  - 7.3 At most a tour;
+  - 7.4 Overall's Talkativeness.
+- **A row with all cells the same**, showing no mark.
+- **The phone:** no change. Show the pixel diff of one phone capture against HEAD: 0 px.
 
 TESTS. Feature tier (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **In `tests/test11t.js`:**
-  - [same] against the new base;
-  - [pace] the pace edited with the bar on Fun · Quick (a real key) changes only that cell, and Fun · Quick's simulated visit has its tips at least N s apart;
-  - [ratio] raising Content's weight at the start (a real key) brings Content's first tip earlier in that combination only;
-  - [none] no presets, `GD_TALK`, `guidancePreset`, kinds' cap and gap left in `src/`; App › 1.1 has no Guidance level row;
+- **New checks:** in the test file that already checks the ⚠ on rows (name it), or a new `tests/test11u.js` if none fits.
+  - [varies] With every option's cell the same, a design option's row has no mark. Typing a different value with the bar on Playful (a real key or click) brings "varies" back to that row on Premium too, and its tooltip names both values.
+  - [varies] A word whose Fun line is typed differently (with the bar on Fun) is marked on Expert too. One that differs only between EN and PT is not marked.
+  - [varies] At most a tour changed on Quick marks the row; restoring it clears the mark.
+  - [cost] each tab's draw time against its budget.
   - MUTATE:
-    - the pace read from Expert's cell for everyone;
-    - the ratio ignored.
-- **test9i:** rewritten to the new model, where it pinned presets, Talkativeness and the audience's level. It must be green.
-- **The tests that wrote the old numbers** (9e, 9f, 9g, 9h, 9l, 9x, 10m, 11p): their set-ups move to the new fields.
-  - Rerun each alone. Each must be green, or explained as already red before this round, by running HEAD on 8644.
-- **Also rerun alone:** test9p, 9q, 9t, 9ja, 9jb, 9se, 9da, 11s.
-- **The self-tests:** the guide and app tabs. Each must be bad=0.
+    - the mark ignoring the cells (always shown);
+    - Language counted for words.
+- **Rerun alone:** test11t, and the tests that check the ⚠ or the marks (name them).
+- **The self-tests of every Editor tab:** each must be bad=0.
 - **Nothing else.** The Architect runs FULL after this round. List the files you expect FULL to turn red, with the check and why.
 - **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
   - A timing check that fails once is rerun alone before it is called red.
-  - Run the guidance tests alone, one at a time.
 
 OUT OF SCOPE:
-- Topics (P4).
-- The per-item rules.
-- The visitor's Tips levels.
-- The games on the tour's own rhythm (7.3: One beat per, At most a tour).
+- Talkativeness's values (approved, call 46 a).
+- The pace's rule (call 46 b).
 - The scope bar's height.
+- Topics (P4).
 - G38 and G39.
 - Unity.
 
 Stop when:
-- items 1-4 are done;
+- items 1-3 are done;
 - the new checks and their mutations pass;
-- test9i and the reruns are green (or explained as red before this round);
-- the self-tests are bad=0;
-- the captures and the pixel diff are named.
+- the reruns are green (or explained as red before this round, by running HEAD on 8644);
+- every tab's self-test is bad=0;
+- the captures are named.
 
 Final report:
-- STEP 1's plan (short);
+- STEP 1's plan (short), with the marks audit;
 - the files changed, by item;
-- what each old store became, and where each removed Editor row went;
-- the default values chosen per combination and why;
-- `TIMELINES.md`'s summary, with any kind that now comes more often;
+- how many rows show "varies" on each tab with the defaults;
+- each tab's draw time, before and after;
 - test counts, and the files you expect FULL to turn red;
-- the pixel-diff results and the mosaics' paths;
+- the mosaics' paths;
 - anything open;
 - the time the round took, and how much of it was tests;
 - one commit message.
