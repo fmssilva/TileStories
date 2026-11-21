@@ -1,0 +1,175 @@
+<title>World on the Wall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P4.1</p>
+<h1>W's world, on the effects foundation</h1>
+<p class="lede">The World Lab's wall now runs inside the merged Lab. That covers its places with their points and outlines, Wall Life (birds, tram, the mascot peeking, the curtain, the night repaint, the shutters) and On tap, the small card a tap on a place opens. Everything is drawn through P4.0's looks and its one resolver, so the visitor gate (Reduced, Calm) can lower any of it. The Editor has rows for each part, on its node of the index. For now the Lab still opens on the Ribeira painting. W's panorama is the third wall: press the Wall switch twice, to "Lisbon 1755".</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">6</div><div class="sl">W places on the panorama, each with its point and outline</div></div>
+<div class="stat"><div class="sv">6</div><div class="sl">Wall Life uses, played under the policy of at most 3 loops at once</div></div>
+<div class="stat"><div class="sv">12 / 12</div><div class="sl">the wall's effect budget: full, so one more use fails the build</div></div>
+<div class="stat"><div class="sv">28</div><div class="sl">checks in the new test11w; 10 turn red under MUTATE, in all 5 sections</div></div>
+</div>
+<ul class="how">
+<li><strong>Build:</strong> every check is at 0, including no look values read outside the resolver.</li>
+<li><strong>Tests:</strong> test11w passes 28/28, including W's own regress checks ported to the Lab. These reruns, each run alone, are green: test11v, test9se, test9sc, test11t, test10z, test8j, test8v, test10y and test10x. Every tab's self-test is bad=0.</li>
+<li><strong>Ride-alongs, done:</strong> Wall Life's sliders read in words. The three old hit-area audits now judge "Fewer tips" by its own text. Ticking Fewer tips still opens the Tips levels.</li>
+</ul>
+</div>
+
+<h2>1 · The wall</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>W's own capture beside the merged Lab</h3><span class="rec r-ok">built</span></div>
+<p class="prob">1: W's wall, with W's own App chrome. 2: the same wall in the Lab, before the App screens come in P4.2. 3: W's On tap. 4: the Lab's On tap. The outline, the points and the labels match W. The buttons differ: the Lab has Story, Tour and Ask, while 3D, 360° and Then &amp; now come with media in P5, and Save in P4.4.</p>
+<div class="wide"><img src="world_1/w_vs_home.jpg" alt="Four phones: W's wall with its search bar and tab bar, the Lab's same wall, W's On tap card with Story, 3D, Viewer and 360, and the Lab's On tap card with Story, Tour and Ask." width="1562" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>The four looks: Playful dark and light, Premium dark and light</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The region outline stays the same gold in every look, because it is the wall's ink. The label chips follow the theme.</p>
+<div class="wide"><img src="world_1/wall.jpg" alt="The panorama wall four times: navy chips, white chips, black chips, light glass chips, with the gold outline of the Twin-tower church." width="1560" height="844" loading="lazy"></div>
+<div class="wide"><img src="world_1/tap.jpg" alt="On tap open on the Twin-tower church in the four looks, the rest of the wall dimmed." width="1560" height="844" loading="lazy"></div>
+<p class="prob">On tap dims the rest of the wall strongly, because W's spotlight and the tap's vignette stack, as they do in W. In Premium light, the glass card over a busy wall is readable but light.</p>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>Wall Life playing, and the gate</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Three moments: the curtain, then the mascot peeking, then the birds and the tram. The mascot is still W's blue tile face, not Azu.</p>
+<div class="wide"><img src="world_1/life.jpg" alt="Three frames of the wall: the tile mascot appears at the right, then birds fly over the top and a yellow tram enters at the bottom left." width="1170" height="844" loading="lazy"></div>
+<p class="prob">The gate: the full wall, then Reduced, then Calm. Under Reduced and Calm the loops stand still and the visitors (mascot, tram) do not appear.</p>
+<div class="wide"><img src="world_1/gate.jpg" alt="The wall full with the mascot, then Reduced and Calm without it." width="1170" height="844" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · The Editor</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>The new rows, each on its node</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Marker Config › 2.4 Marker looks: each point look as a named look, with Used by and a link to its home.</p>
+<div class="wide sm2"><img src="world_1/markers.jpg" alt="Editor 2.4 Markers, Marker looks, Medallion open with its sliders and picks, Calm Reduced still, Cost cue, Used by 1." width="940" height="950" loading="lazy"></div>
+<p class="prob">Places › 3.1 The wall: what plays on it (look, intensity, cue). Under it, 3.3 POIs lists B's four places and then W's six places on the wall.</p>
+<div class="wide sm2"><img src="world_1/onwall.jpg" alt="Editor 3.1 The wall with Birds over the roofs: Look, Intensity Soft Normal Strong, Cue In view; 3.3 POIs with ten places." width="940" height="1050" loading="lazy"></div>
+<p class="prob">App › 1.3 Screens › On tap: the app's default pick and its four looks.</p>
+<div class="wide sm2"><img src="world_1/ontap.jpg" alt="Editor 1.3 Screens, On tap: Immersive card open with Focus, Tag, Tag place, Buttons, Screen card, Gap." width="940" height="710" loading="lazy"></div>
+<p class="prob">Library › 5.2: Birds' sliders now read in words. Template and Sprite still show their raw values ("particles", "birds"). That fix rides with P4.2.</p>
+<div class="wide sm2"><img src="world_1/labels.jpg" alt="Library 5.2 Birds over the roofs: How many 7, Speed (cm/s) 30, Every from (s) 6, Every to (s) 11." width="940" height="322" loading="lazy"></div>
+</div>
+</div>
+
+<h2>3 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>Which wall the Lab opens on</h3><span class="rec r-ok">recommended: panorama in P4.2</span></div>
+<p class="prob">W's places live on the panorama of Lisbon before 1755. B's card and its tour live on the Ribeira painting. If the Lab opened on the panorama today, the guide's wall games and about 20 tests would need re-tuning in the same round.</p>
+<ul class="opts">
+<li class="best"><b>Panorama by default in P4.2,</b> together with Main AR's chrome. One round re-tunes the guide and the tests.</li>
+<li><b>Keep Ribeira by default;</b> the panorama stays the third wall.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>B's two markers on the Ribeira painting</h3><span class="rec r-ok">recommended: move them in P4.2</span></div>
+<p class="prob">B's markers are still drawn the old way, so two marker drawings exist side by side. Their Locate ring and 12 test files read them.</p>
+<ul class="opts">
+<li class="best"><b>Move them onto the point looks in P4.2,</b> giving one drawing for every marker.</li>
+<li><b>Keep both</b> until Unity.</li>
+</ul>
+</div>
+<div class="item" id="d3">
+<div class="ih"><span class="iid">D3</span><h3>The camera's side views</h3><span class="rec r-ok">recommended: leave to Unity</span></div>
+<p class="prob">W had a camera that could look at the wall from the side (yaw, pitch, roll, parallax). The Lab keeps B's pan and zoom. On the phone, Unity's AR camera does this for real.</p>
+<ul class="opts">
+<li class="best"><b>Leave it to Unity.</b></li>
+<li><b>Port it in P4.2</b> to see parallax in the Lab.</li>
+</ul>
+</div>
+<div class="item" id="d4">
+<div class="ih"><span class="iid">D4</span><h3>Region outlines at rest</h3><span class="rec r-ok">recommended: per level</span></div>
+<p class="prob">The Lab shows outlines at rest according to each level's layers, so a level can switch them off. W's App screen showed only the points at rest.</p>
+<ul class="opts">
+<li class="best"><b>Per level,</b> as built.</li>
+<li><b>Points only at rest,</b> as W's App screen.</li>
+</ul>
+</div>
+<div class="item" id="d5">
+<div class="ih"><span class="iid">D5</span><h3>The wall's effect budget is full (12 / 12)</h3><span class="rec r-warn">to decide when the next use comes</span></div>
+<p class="prob">The six Wall Life uses, plus the places' and levels' picks, cost exactly the budget of 12. The number is still marked P, to be judged on a phone in Unity.</p>
+<ul class="opts">
+<li class="best"><b>Keep 12.</b> A new use means choosing a lighter one, or raising the budget at that point.</li>
+<li><b>Raise it now to 16.</b></li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P4.1 (commit 7fcb458). The Editor is on its dark skin. Some section titles appear out of place in the long Editor captures: those are the accordion's sticky headers, stitched by the capture, not a fault. Also open: test11t takes about 6.5 minutes (to split at the next FULL). A region's media fill is a tint stand-in until P5. A place on the wall has no Identity rows yet (3.3.1).</p>
+</div>
