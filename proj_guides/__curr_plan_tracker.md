@@ -1,44 +1,38 @@
-# Plan tracker: Lab round P3.5b7 (the guidance's own columns into the framework)
+# Plan tracker: Lab round P3.5b7b (Show less on the words' row; which guidance level is in force)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P3.5b7". Scratch: `scratchpad/p35b7/`. HEAD copy (git archive
-adbf8ad) at `scratchpad/p35b7/head/`, served on 8644 (pid 7568, mine; 8642 pid 15400 is not mine: leave it).
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P3.5b7b". Scratch: `scratchpad/p35b7b/` (full path:
+`C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b7b\`).
+Ports: 8642 (pid 15400) is NOT mine: leave it. My HEAD copy (git archive f604b6d, `p35b7b/head/`) on 8644, pid 3560 (mine): stop it at the end.
+No git writes. HEAD f604b6d (b7's code e9ee3fd; the pre-b7 layout adbf8ad: b7's own captures in `scratchpad/p35b7/shots/before_*`).
 
-## The model
-- **Words:** every word a guidance item owns (`TXOWN` "gd:i:<id>": Says, its variants, a returning visit's line, its chips) is a
-  content word (Language · Audience): `guidance/catalog.js` declares each (`scopeDeclare("D.words.tx.<k>","words")`, gdNewWord too);
-  `core/scope.js` scopeField: a path named in full wins over a template. The guidance's shared words (gd:overall, gd:g:*) stay `ui`.
-  `saysAud` goes: its line's text becomes that audience's cells of each Says key (quizpromise: Expert's cells of tour_promise =
-  tour_promise_expert's text; the variant key deleted). "Per audience" row and its "+ Expert / + Fun" buttons (data-gdaudadd) gone.
-- **Tags:** an item's `aud` (Only if › Audience), a beat's `auds` and `tourLen`, the On the tour group's `auds` → `tags {len, aud}`,
-  read by `scopeShown` (scheduler gdCheck with ctx.len, gdPlanOn's gate with the group's tags), written by kTags (refs `gi:<id>`,
-  `gg:<gid>` in audiences.js tagItem).
-- **Pace:** `perTour` a declared field by Visit length (`["D.guidance.kinds.*.groups.*.perTour",["length"]]`), cells quick 2,
-  classic 3, deep 5; `perQuick` / `perDeep` gone; gdTourIn passes the cell for the tour's length.
-- **Migration** (the one rule, core/scope.js beside scopeTagsMigrate, run first by scopeExpandAll): aud/auds/tourLen → tags,
-  group auds → tags, perTour/perQuick/perDeep → cells, saysAud → cells.
-- **Returning visitor:** stays a variant on the tip (saysBack, Only if › Visit), named the visit's history.
-- **Show less:** an App tip's bubble carries a Show less link → a small panel Tips All · Essentials only · Off (current marked),
-  writing `P.gdVisitor.prefs.tips` (the same value Settings › Tips writes). Editor: 7 › Overall › The visitor's controls row.
-- **Sections:** `D.card.sections.*.shown` → `tags` (Hidden → Never) + `onBar` (On the card only → false); kTags in 4.2's section
-  foldout, chip + dim. `D.poi.poiSec` (a point's own hide) stays.
+## STEP 1 (plan) -- done
+- Item 2's rule (one rule: the Guidance level and every value it writes are cells by Audience, `scopeDeclare` in
+  guidance/catalog.js; 7.4 edits the bar audience's cells; 1.1's Guidance level row goes; `guidancePreset` migrates) touches
+  about 8 src files and the setups of about 9 test files (9e, 9f, 9g, 9h, 9i, 9l, 9x, 10m, 11p write `D.guidance.breathing=5` and
+  the like, which a declared field refuses). **Beyond a short round:** per the brief, its plan is in `scratchpad/p35b7b/PLAN.md`
+  and item 2 is NOT built this round. Item 1 is built (the brief's "good green point").
 
-## Steps
-1. [x] Base: `tests/test11t.js` RECORD at HEAD (8644) → `tests/test11t_base.json` (6 sims + plans, words EN/PT × Expert/Fun).
-2. [x] Words (declare, migrate saysAud, readers), tags (aud/auds/tourLen/group), pace cells; [same] green.
-3. [x] Editor: Says without Per audience; Shown (kTags) on tips, beats, group; At most a tour by Visit length; chips + dim.
-4. [x] Show less + panel.
-5. [x] Section tags + onBar; quiz step label on Fun.
-6. [x] Azu over r2 measure (+fix); mascot intro AI mark; build.py node --check.
-7. [x] test11t full + MUTATE; reruns (9p 9q 9t 9ja 9jb 9se 9i 9da 11s 11r 11p 11l 8l); self-tests.
-8. [x] Captures before/after + pixel diff; docs (EDITOR_INDEX v2.3.16, STATE_MAP, PROTOTYPE_STRUCTURE, LANG_MOTION_MAP, README,
-   merge plan "P3.5b7 done", tracker).
+## Item 1: Show less on the words' row
+- [x] 1.1 present.js: `gdWordsHtml(c)` (the words + a spacer `.gdlessgap` of the link's width at their end, App tips only), used by
+      `gdBubHtml` and the renderPhone.after refresh; the link right after the words in the DOM; `gdLessAt(b)` (called by gdPlace)
+      lays the link over the spacer (at the words' left edge when it wrapped to its own row).
+- [x] 1.2 present.css: `.gdlessgap` (inline-block, hidden, nowrap, its ::before the word in the link's face), `.gdless` absolute
+      in the words' font, its ::before the 44 x 44 tap area (overflows, the row keeps its height).
+- [x] 1.3 editor.js: Show less row's help ("at the end of an App tip's words").
+- [x] 1.4 build.py: every check at 0.
+- [x] 1.5 Look: before (8644, f604b6d) / after (8642) captures, light and dark; long tip that wraps; the panel; pixel diff
+      against adbf8ad (b7's before_ph_tip.png) -- named.
+- [x] 1.6 test11t: [less] beside Azu + same height as without the link; [less] tap rect >= 44 x 44 (hit test + real tap at its
+      edge); [less] a long tip: the link wraps to its own row at the words' left edge; MUTATE: the link on its own row.
+- [x] 1.7 Reruns alone: test9i (red before: item 2, expected), 9ja, 9p, 9t, 11t (+MUTATE), 11s; self-tests guide, app.
+- [x] 1.8 Docs: EDITOR_INDEX v2.3.17 (the row's help only: no row moved), STATE_MAP (nothing changes: checked), PROTOTYPE_STRUCTURE
+      (present.js / present.css lines), README (test11t's checks), merge plan "P3.5b7b done" (item 1; item 2 planned), tracker.
+- [x] 1.9 Stop every server I started (8644); final report.
 
-## Notes (for a resume)
-- Azu over r2: measured 0 px at HEAD and after (light, dark; text default, L, XL; sampled every 250 ms through the step): not
-  reproduced, no fix; the check is test11t [azu]. Probe: scratchpad/p35b7/p_azu.js.
-- Stale tests rewritten: 9p (caps per length in T, rows), 9q (T, gate message), 9t, 9se (saysAud), 9ja (tags, cells), 9jb (no
-  Per audience), 11p (tags answer).
-- Results: test11t 29/29 (MUTATE: [same], [tags], [less] red); 9p, 9se, 9t, 9da, 9jb, 11s, 11r, 11p green; 11l, 9q, 8l red at HEAD
-  too (same checks); 9i 4 reds ([aud] and its cascades; HEAD's 9i crashes at that step); 9ja 1 red left ("a line said by two items"
-  does not clear: to explain). Self-tests: guide bad=0, places..app bad=0, card bad=0 (after the onBar demo). 8644 stopped.
-- Open: Show less makes an App tip one row taller and the placement solver moves Ask about the view's bubble up (shots/diff_ph_tip.png).
+## Results so far
+- Captures: `p35b7b/shots/` (before_* on 8644, after_* on 8642; cap.js; mosaic_phone_after.png, zoom_tip.png).
+- Pixel diff (pdiff.py): Show less Off = adbf8ad exactly (0 px); with the link, 4729 px in (227,704)-(319,781): the link and the
+  bubble's paper and shadow growing right by the link (68 px); left, top, height, tail, Azu, markers unchanged. Two rows: 470 px, the link only.
+- test11t: 34 PASS, 0 FAIL, 220 s; MUTATE: 8 FAILED (the 2 new [less] row checks among them).
+- Reruns: test9i 36/4 (the 4 reds are item 2: [aud], [talk] x2, the Fun scene), 9ja 50/0, 9p 61/0, 9t 50/0, 11s 25/0; self-tests guide bad=0, app bad=0.
+- Server 8644 (pid 3560) stopped. Round closed: item 1 built, item 2 planned (PLAN.md).

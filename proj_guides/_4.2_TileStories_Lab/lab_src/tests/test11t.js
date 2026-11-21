@@ -10,12 +10,15 @@
 // [tags]    a tip tagged Expert only does not play on Fun (the scheduler and the simulator); a beat's and the group's tags gate the tour's
 //           plan; a real click on the tags writes them; At most a tour edited on Quick changes only Quick's cell and Quick's plan;
 // [less]    Show less on an App tip (a real tap) opens the panel with the three levels, the current one marked; a level picked there is
-//           the value Settings › Tips shows and the scheduler reads;
+//           the value Settings › Tips shows and the scheduler reads; the link ends the words' row (merge P3.5b7b): Ask about the
+//           view's bubble keeps its place, tail and height as without the link (one row, and two rows with room), wraps to a row of
+//           its own at the words' left edge only when the last row is full; its tap area is the touch target (>= 44 x 44), hit at
+//           its edges and by a real tap above the link;
 // [section] a section tagged Deep only is left off the card on Quick and shown on Deep, with its chip and its dimmed row;
 // [azu]     at Expert's r2 step, kept whole, the mascot covers 0 px of the words (light and dark);
 // [none]    no auds, saysAud, tourLen, perQuick, perDeep or "+ Expert / + Fun" buttons left in src/ (the migration rule apart).
 // MUTATE=1: a tip that ignores its tags, a pace number written to every visit length, Show less writing a value Settings does not
-//   read: [tags] and [less] turn red.
+//   read, Show less on a row of its own: [tags] and [less] turn red.
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path');
 const BASE_FILE = path.join(__dirname, 'test11t_base.json');
@@ -62,9 +65,9 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
   const W = ms => p.waitForTimeout(ms);
   const tap = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); await l.click(); await W(350) };
   const { bar } = require('./bar');
-  const MUT = process.env.MUTATE ? 'var _so=scopeTagsOff;scopeTagsOff=function(i,c){return i&&i.groupName!==undefined?[]:_so(i,c)};var _ss=scopeSet;scopeSet=function(pa,v,o){if(/perTour$/.test(pa)){var t=getPath(pa)||{};Object.keys(t).forEach(function(k){t[k]=v});return}return _ss(pa,v,o)};gdLessPick=function(v){P.gdVisitor.prefs.tipsLess=v;if(G.gd.cur&&G.gd.cur.ask)gdKeep();renderPhone(true)};""' : '';
+  const MUT = process.env.MUTATE ? 'var _so=scopeTagsOff;scopeTagsOff=function(i,c){return i&&i.groupName!==undefined?[]:_so(i,c)};var _ss=scopeSet;scopeSet=function(pa,v,o){if(/perTour$/.test(pa)){var t=getPath(pa)||{};Object.keys(t).forEach(function(k){t[k]=v});return}return _ss(pa,v,o)};gdLessPick=function(v){P.gdVisitor.prefs.tipsLess=v;if(G.gd.cur&&G.gd.cur.ask)gdKeep();renderPhone(true)};var st=document.createElement("style");st.textContent=".gdbub .gdlessgap{display:block}";document.head.appendChild(st);""' : '';
   const mut = async () => { if (MUT) await R(MUT) };
-  if (MUT) { await mut(); console.log('MUTATION: a guidance item that ignores its tags; a pace number written to every visit length; Show less writing a value Settings does not read') }
+  if (MUT) { await mut(); console.log('MUTATION: a guidance item that ignores its tags; a pace number written to every visit length; Show less writing a value Settings does not read; Show less on a row of its own') }
   const BASEF = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8'));
   // the words: each base key compared (a word added since, Show less's, is not in the base)
   const diffW = (a, b) => Object.keys(b).map(k => [k, Object.keys(b[k]).filter(id => { const x = a[k] && a[k][id], y = b[k][id]; if (!x) return true; if (id === '(shared)') return Object.keys(y).some(w => x[w] !== y[w]);
@@ -145,6 +148,30 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
   ok('[less] Essentials only picked there is the value Settings › Tips shows and the scheduler reads', lv[0] === 'essentials' && /Essentials only/.test(lv[1]) && lv[2] === 'essentials', lv);
   const notOn = await R('P.gdVisitor.prefs.tips="all";gdDemoBegin();gdDemoShow(gdItemNow("inview"),8000);var a=!!ph.querySelector(".gdbub:not(.gd-out) [data-gdless]");gdDemoBegin();gdDemoShow(gdItemNow("joke"),8000);var b=!!ph.querySelector(".gdbub:not(.gd-out) [data-gdless]");gdStop("test");JSON.stringify([a,b])').then(JSON.parse);
   ok('[less] ...never on a Content or a Fun tip', !notOn[0] && !notOn[1], notOn);
+  // on the words' row (merge P3.5b7b, call 44 a): Ask about the view's bubble with the link against the same bubble without it
+  // (Show less Off: the bubble as it was before b7, adbf8ad), for its own line, a two-row line whose last row has room, and a line whose
+  // last row is full. Measures in the phone's own pixels (offsets in the bubble); the words' last row is the last client rect of its words
+  const W0 = await R('D.words.tx.gd_askview["en|expert"]');
+  const BUB = (text, less) => R(`D.words.tx.gd_askview["en|expert"]=${JSON.stringify(text)};D.guidance.showLess=${less};P.gdVisitor.prefs.tips="all";gdDemoBegin();gdDemoShow(gdItemNow("askview"),30000);""`)
+    .then(() => W(700)).then(() => R('var b=ph.querySelector(".gdbub:not(.gd-out)"),w=b.querySelector("[data-gdbub]"),l=b.querySelector(".gdless"),q=ph.getBoundingClientRect().width/ph.offsetWidth,rg=document.createRange(),sp=w.querySelector(".gdlessgap");rg.setStart(w,0);if(sp)rg.setEndBefore(sp);else rg.setEnd(w,w.childNodes.length);' +
+      'var rs=rg.getClientRects(),last=rs[rs.length-1],B=b.getBoundingClientRect(),ws=getComputedStyle(w);JSON.stringify({bub:[b.offsetLeft,b.offsetTop,b.offsetWidth,b.offsetHeight],tail:b.dataset.tail,rows:Math.round((w.offsetHeight-parseFloat(ws.paddingTop)-parseFloat(ws.paddingBottom))/parseFloat(ws.lineHeight)),' +
+      'lastTop:Math.round((last.top-B.top)/q),lastRight:Math.round((last.right-B.left)/q),x0:w.offsetLeft+parseFloat(ws.paddingLeft),lh:parseFloat(ws.lineHeight),less:l?[l.offsetLeft,l.offsetTop,l.offsetWidth,l.offsetHeight]:null,text:w.textContent})')).then(JSON.parse);
+  const TWO = 'Ask me about anything you see on the wall: a tower, a ship or a window.', LONG = 'Ask me about anything you see on the wall: a tower, a ship, a window or a person in the square below.';
+  await R(BASE); const fit = {};
+  for (const [k, t] of [['own', W0], ['two', TWO], ['long', LONG]]) { fit[k] = await BUB(t, true); fit[k + '_off'] = await BUB(t, false) }
+  await R(`D.words.tx.gd_askview["en|expert"]=${JSON.stringify(W0)};D.guidance.showLess=true;gdStop("test");""`);
+  const sameRow = f => f.less && Math.abs(f.less[1] - f.lastTop) <= 1 && f.less[0] > f.lastRight;
+  ok('[less] on the words\' row: Ask about the view\'s bubble keeps its place beside the mascot (the same left, top, height and tail as without the link, as before b7) and the link ends its one row after the last word', fit.own.bub[0] === fit.own_off.bub[0] && fit.own.bub[1] === fit.own_off.bub[1] && fit.own.bub[3] === fit.own_off.bub[3] && fit.own.tail === fit.own_off.tail && fit.own.rows === 1 && sameRow(fit.own) && fit.own.text === fit.own_off.text, [fit.own, fit.own_off]);
+  ok('[less] ...a two-row line whose last row has room: the same height and place as without the link, the link on the second row after its last word', fit.two.rows === 2 && fit.two.bub[1] === fit.two_off.bub[1] && fit.two.bub[3] === fit.two_off.bub[3] && sameRow(fit.two), [fit.two, fit.two_off]);
+  ok('[less] ...a line whose last row is full: the link wraps to a row of its own, at the words\' left edge, one line taller (and only then)', fit.long.rows === fit.long_off.rows + 1 && fit.long.bub[3] === fit.long_off.bub[3] + Math.round(fit.long.lh) && fit.long.less && Math.abs(fit.long.less[0] - fit.long.x0) <= 1 && fit.long.less[1] > fit.long.lastTop, [fit.long, fit.long_off]);
+  // the tap area: the link's ::before, at least 44 x 44 (the theme's touch target), hit-tested at its edges; a real tap near its top edge
+  await R(BASE); await R('P.gdVisitor.prefs.tips="all";gdDemoBegin();gdDemoShow(gdItemNow("askview"),30000);""'); await W(700);
+  const hit = await R('var l=ph.querySelector(".gdbub:not(.gd-out) .gdless"),cs=getComputedStyle(l,"::before"),q=ph.getBoundingClientRect().width/ph.offsetWidth,r=l.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,hw=parseFloat(cs.width)*q/2-1,hh=parseFloat(cs.height)*q/2-1,' +
+    'at=function(x,y){var e=document.elementFromPoint(x,y);return!!e&&e.closest("[data-gdless]")===l};JSON.stringify({w:parseFloat(cs.width),h:parseFloat(cs.height),tt:themeVar("--ts-touch-target"),box:[Math.round(r.width/q),Math.round(r.height/q)],edges:[at(cx,cy-hh),at(cx,cy+hh),at(cx-hw,cy),at(cx+hw,cy)],dy:hh})').then(JSON.parse);
+  ok('[less] the link\'s tap area is at least 44 x 44 (the theme\'s touch target, ' + hit.tt + '), larger than the link it centres on, and its four edges hit the link', hit.w >= 44 && hit.h >= 44 && hit.h === parseFloat(hit.tt) && hit.box[1] < 44 && hit.edges.every(Boolean), hit);
+  const lb = await p.locator('#ph .gdbub:not(.gd-out) [data-gdless]').first().boundingBox(); await p.mouse.click(lb.x + lb.width / 2, lb.y + lb.height / 2 - hit.dy + 2); await W(500);
+  ok('[less] ...a real tap ' + Math.round(hit.dy - 2) + ' px above the link\'s middle (outside its words, inside its tap area) opens the panel', await R('!!ph.querySelector(".gdbub:not(.gd-out) .gdlessp")'));
+  await R('gdStop("test");""');
 
   // ---------- [section] ----------
   await R(BASE); await bar(p, 'length', 'quick');

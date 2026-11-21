@@ -270,7 +270,7 @@ introduction's `D.guide.introRev` / `introOk` the word box's AI-draft mark. Unit
 BlockInstanceData, StoryRow, GuideStep and the POI, read by one ShownRule.
 
 **The stores that wait** (not declared yet; their readers keep them until their round):
-- The audiences' content choices (`mascotLife`, `guidancePreset`), keyed `expert` / `fun` (call 38), not cells yet. An audience holds no design value (call 37 a: its roundness, density and ornaments are gone) nor a `style` or `length`
+- The audiences' content choices (`mascotLife`, `guidancePreset`), keyed `expert` / `fun` (call 38), not cells yet. `guidancePreset` waits for its round (call 44 b): the Guidance level and every value it writes (`D.guidance.preset`, `talk`, `breathing`, `perMinute`, `perVisit`, `remember`, `mix.*.*`, `kinds.*.cap` / `gap`) become cells by Audience, 7.4 their one owner; until then `gdInForce` lets the audience's level win over 7.4's. An audience holds no design value (call 37 a: its roundness, density and ornaments are gone) nor a `style` or `length`
   (call 36 c: the dimensions are independent; each starts on its own visitor default, App › 1.1).
 - Language only, as data keyed by language (not words): Don't say it!'s word and span (`D.tour.tourWord.<lang>`, picked from each
   language's told text), the wall's point names (identity fields), a step's cue labels (`cues.*.at`), the glossary table.

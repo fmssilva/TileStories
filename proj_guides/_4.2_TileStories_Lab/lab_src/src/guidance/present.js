@@ -77,11 +77,23 @@ function gdBubHtml(c){var bt=gdBtnOf(c.item),cta=bt?'<button type="button" class
   if(c.slots&&c.slots.cont!=null&&c.item.tap==="tour")cta+='<button type="button" class="gdcta" data-gdcta="again">'+TXH("sv_again")+'<span aria-hidden="true">&#8250;</span></button>';
   var x=gdStays(c)?'<button type="button" class="gdx" data-gdx="1" aria-label="'+TXH("gd_dismiss")+'"><span aria-hidden="true">&#10005;</span></button>':"";
   var less=gdLessOn(c)?'<button type="button" class="gdless" data-gdless="1" aria-haspopup="true">'+TXH("gd_less")+'</button>':"";
-  return gdSign()+'<button type="button" data-gdbub="1">'+(c.spoken?gdWords(c.text):esc(c.text))+'</button>'+cta+less+x+'<i class="gdtail"></i>'}
-/* ----- Show less (merge P3.5b7, call 33 f): an App tip (how to use the app, never Content's or Fun's, never a cue) carries a small link;
-   a tap opens the Tips levels in the bubble (All · Essentials only · Off, the current one marked), the same value Settings › The guide ›
-   Tips writes (gdTipsSet); never in the first pages. Unity: a Button on the tip's bubble that swaps its content for a SegmentedControl ----- */
+  return gdSign()+'<button type="button" data-gdbub="1">'+gdWordsHtml(c)+'</button>'+less+cta+x+'<i class="gdtail"></i>'}
+/* the words' button's content: the line (one span a word when spoken) and, on a tip with Show less, the link's place at the end of the
+   words' row: a spacer the link's own width (its word, hidden: present.css .gdlessgap), so the row breaks before it only when it is
+   full; gdLessAt lays the link on it. The spacer holds no text (the button's words stay the line alone) */
+function gdWordsHtml(c){return(c.spoken?gdWords(c.text):esc(c.text))+(gdLessOn(c)?'<span class="gdlessgap" aria-hidden="true" data-w="'+TXH("gd_less")+'"></span>':"")}
+/* ----- Show less (merge P3.5b7, call 33 f; on the words' row, P3.5b7b, call 44 a): an App tip (how to use the app, never Content's or
+   Fun's, never a cue) carries a small link at the end of its words; a tap opens the Tips levels in the bubble (All · Essentials only ·
+   Off, the current one marked), the same value Settings › The guide › Tips writes (gdTipsSet); never in the first pages. Its 44 × 44
+   tap area overflows the row (present.css), so the bubble is as tall as without the link whenever the link fits on the words' last
+   row. Unity: a <link> run at the end of the words' Label (UI Toolkit rich text), its rect from the text layout, a 44 × 44 picking
+   VisualElement centred on it (PointerUpLinkTagEvent / a Clickable); the tap swaps the bubble's content for a SegmentedControl ----- */
 function gdLessOn(c){return!!c&&D.guidance.showLess!==false&&!c.cue&&c.item.kind==="app"&&(c.item.form==="tip"||c.item.form==="invitation")}
+// Lay Show less on its place: over its spacer in the words (offsets in the bubble, unscaled); a spacer that wrapped to a row of its own
+// starts that row at the words' left edge (its word space is a margin: no space before a row's first word)
+function gdLessAt(b){var l=b.querySelector(".gdless"),s=b.querySelector(".gdlessgap");if(!l||!s)return;var w=s.parentElement,ws=getComputedStyle(w),x0=w.offsetLeft+(parseFloat(ws.paddingLeft)||0),
+    ml=parseFloat(getComputedStyle(s).marginLeft)||0,x=s.offsetLeft;
+  l.style.left=(x-ml<=x0+1?x0:x)+"px";l.style.top=s.offsetTop+"px"}
 function gdLessOpen(){var c=G.gd.cur,b=ph.querySelector(".gdbub:not(.gd-out)");if(!c||!b)return false;var cur=gdPrefs().tips;
   c.ask=true;c.askUntil=gdNow()+8000;c.askReal=performance.now()+8000;b.classList.add("asking");
   b.innerHTML='<div class="gdfewer gdlessp" role="group" aria-label="'+TXH("settings_tips")+'"><span class="gdfq">'+TXH("settings_tips")+'</span><span class="gdfb">'+
@@ -146,7 +158,7 @@ function gdSolve(c,bw,bh){var it=c.item,W=ph.offsetWidth,H=ph.offsetHeight,az=gd
   if(M&&(gdOver(best.B,M.box)>0||best.A&&best.A!==home&&gdOver(best.A,M.box)>0))best.cover="no room beside "+M.name+" without covering it";
   var told=obs.filter(function(o){return o.told})[0];if(told&&gdOver(best.B,told.b)>0)best.cover="it would cover the block being told";
   return best}
-function gdPlace(c,first){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||!c)return;var it=c.item,az=gdMascot(),bw=b.offsetWidth,best=gdSolve(c,bw,b.offsetHeight),M=best.M,A=best.A;
+function gdPlace(c,first){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||!c)return;gdLessAt(b);var it=c.item,az=gdMascot(),bw=b.offsetWidth,best=gdSolve(c,bw,b.offsetHeight),M=best.M,A=best.A;
   b.style.left=Math.round(best.B.l)+"px";b.style.top=Math.round(best.B.t)+"px";b.dataset.tail=best.tail;b.dataset.side=best.side||"";
   /* the tail: towards Azu, or (Mascot Off) towards the target; none for a plain tip with no target */
   var to=best.head?{x:(best.head.l+best.head.r)/2,y:(best.head.t+best.head.b)/2}:A?{x:(A.l+A.r)/2,y:(A.t+A.b)/2}:best.at||null,tl=b.querySelector(".gdtail"),bh=b.offsetHeight;
@@ -202,7 +214,7 @@ setInterval(function(){var c=G.gd.cur,az=ph.querySelector(".azfab");if(!c||noDra
 /* the words may change in the Editor while the tip shows */
 on("renderPhone.after",function(){var c=G.gd.cur;if(!c)return;
   /* (and the language: the point's name in the visitor's language, its line kept) */
-  if(c.slots&&c.slots.id){var pp=(D.wall.wallPois||[]).filter(function(x){return x.id===c.slots.id})[0];if(pp)c.slots.point=L(pp.name)}var t=gdLine(c.item,c.ret,c.slots),b=ph.querySelector(".gdbub:not(.gd-out) button[data-gdbub]");if(b&&t!==c.text){c.text=t;if(c.spoken)b.innerHTML=gdWords(t);else b.textContent=t}
+  if(c.slots&&c.slots.id){var pp=(D.wall.wallPois||[]).filter(function(x){return x.id===c.slots.id})[0];if(pp)c.slots.point=L(pp.name)}var t=gdLine(c.item,c.ret,c.slots),b=ph.querySelector(".gdbub:not(.gd-out) button[data-gdbub]");if(b&&t!==c.text){c.text=t;b.innerHTML=gdWordsHtml(c)}
   var bo=gdBtnOf(c.item),ct=bo&&ph.querySelector(".gdbub:not(.gd-out) [data-gdcta]");if(ct)ct.innerHTML=TXH(bo.word)+'<span aria-hidden="true">&#8250;</span>';gdPlace(c,false)});
 /* ----- the bubble's controls: a tap does its action; a swipe away dismisses; a long press asks Fewer like this? ----- */
 function gdTap(){var c=G.gd.cur;if(!c)return;var it=c.item;if(c.pull&&G.gd.demo){gdStop("tapped (a demo)");return}

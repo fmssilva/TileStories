@@ -1,7 +1,14 @@
-# The TileStories Editor index (version 2.3.16, the guidance's columns into the framework, 2026-11-21)
+# The TileStories Editor index (version 2.3.17, Show less on the words' row, 2026-11-21)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.3.17** (2026-11-21) records round P3.5b7b's first item (call 44 a), with no row moved, removed or added:
+- **7.4 › Overall › Show less**: the link it turns on now ends an App tip's words, on their last row (a row of its own only when that
+  row is full), its tap area the touch target without making the bubble taller; the row's help says so.
+- **Planned, not built (call 44 b, its own round):** the Guidance level becomes a value by Audience, edited in **7.4 › Overall ›
+  Guidance level** with the scope bar (the rows it writes show the bar audience's values); **App › 1.1 Profiles › Audience's Guidance
+  level** row goes (1.1 does not own it: → 7.4, as its row below says).
 
 **Version 2.3.16** (2026-11-21) records round P3.5b7 (D3 A, calls 33 f, 34, 42 c, 43), with rows moved and removed, no node added:
 - **The guidance's words are content words** (Language · Audience): every word a guidance item owns. In **7.4 › an item › Says**, a

@@ -775,11 +775,14 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     cell only, no Per audience line or "+ Expert / + Fun" button left; [tags] a real click tags Tap a marker Expert only: it never plays
     on Fun (the simulator, the scheduler's reason), its chip and its dimmed row; At most a tour edited on Quick (a real key) changes
     Quick's cell only; the group's Shown gates the tour's plan; [less] Show less on an App tip (real taps) opens the Tips levels, the
-    level picked is the one Settings › Tips shows and the scheduler reads, never on a Content or Fun tip; [section] Stories tagged Deep
+    level picked is the one Settings › Tips shows and the scheduler reads, never on a Content or Fun tip; the link ends the words' row (merge
+    P3.5b7b, call 44 a): Ask about the view's bubble keeps its place, tail and height as without the link (one row, and two rows with
+    room), the link wraps to a row of its own at the words' left edge only when the last row is full, its tap area the touch target (at
+    least 44 x 44) hit at its four edges and by a real tap above the link; [section] Stories tagged Deep
     only leaves the card and the bar on Quick, its chip and dimmed row, back on Deep; [azu] the mascot 0 px over the words at Expert's
     r2 step (light, dark); [none] no `auds`, `saysAud`, `tourLen`, `perQuick`, `perDeep`, "+ Expert / + Fun" button, the introduction's
     review flag or a section's `shown` in src/. `MUTATE=1` (a guidance item that ignores its tags, a pace number written to every visit
-    length, Show less writing a value Settings does not read) turns [same], [tags] and [less] red.
+    length, Show less writing a value Settings does not read, Show less on a row of its own) turns [same], [tags] and [less] red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,
