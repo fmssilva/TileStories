@@ -19,117 +19,90 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b8b ("varies" never makes a row taller), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b9 (FULL repair, the last round of the scope bar), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** b8 (commit 172f60d) put a passive "varies" mark on every Editor row whose declared field differs across its cells (`editor/kit.js`: `row`, `rowVaries`, `.rvaries` in `kit.css`). Its review (`design_review/scope_bar_11.html`, D1) found one layout fault. This short round fixes it (call 47).
+**P3.5b is the scope bar.** Rounds b7 to b8b changed the model:
+- b7 and b7b took rows out (Show less text and lines, Water break after, the Fun kind's caps, the old Mascot section);
+- b7c replaced the guidance presets with Talkativeness (call 45 and 46: a pace and a ratio per Audience × Visit length; "breathing room" is now the pace, doubled after three ignored tips);
+- b8 and b8b put "varies" on every row that varies (calls 46 and 47), and that mark joins a row's label.
 
-**The fault.**
-- **A long label:** in 7.3, the label "At most a tour", its ▶ demo button and "varies" do not fit in the label column. The mark wraps to a second line, the row grows by about 13 px, and every row below moves down.
-- **A word box in a table cell** (7.4 › a tip's Says): the mark sits above the box and adds a line.
+FULL ran on b8 (commit 172f60d): 30 test files had failures; every file's mutation turned red (0 missed). The self-test was bad=0. This round makes FULL green on HEAD (b8b, commit 7b24892), or explains each red that stays.
 
-**The rule (call 47 b, c):**
-1. **"varies" never makes a row taller.** A row's height with the mark equals its height without it, on every tab, at the Editor's width.
-   - When the mark fits after the label (and its ▶), it stays there.
-   - When it does not fit, it goes into the free space before the control, on the same line (e.g. the label column's right edge, or overlapping the gap between the label and the control). It must never cover the label's words, the ▶ or the control.
-   - Choose one CSS way and state it in STEP 1's plan (e.g. the label as a flex row whose text may wrap but whose mark is absolutely placed, or a grid column). Do not shorten or truncate any label.
-2. **A word box:** the mark sits beside the box's label ("Says"), on its line, never above the box. The same applies to the word's ⚠ if it adds a line today: say whether it does, and fix it the same way only if it does.
-3. **The ratio table's ⚠ shows once**, in its cell, not again beside the row's name (`rowWarn` takes the table's first path). A row that passes its own mark for several fields (the ratio) takes no row-level ⚠ from its control.
-4. **Unity:** name the path (e.g. the label's rect with the mark right-aligned in the label column, `EditorGUIUtility.labelWidth`).
+**The reds** (the full lines are in `scratchpad\full_out_172f60d\files.txt`, lines 107 to 161; the line counts in `files.txt` lines 1 to 106):
+- **Probably stale after b7 to b8b** (a row taken out, a renamed row, a label that now holds "varies", a moved foldout): test9e, test9f, test9g, test9h, test9k, test9m (crashed at test9m.js:20), test9n, test9r, test9se, test9x, test9z, test9ea (108 rows vs 109), test9qs (gd13_pt), test8l, test11l.
+- **Red in earlier FULLs too:** test8h, test9l, test9q, test9w.
+- **Tooling and data:**
+  - test10n: voicebench/script.json has 573 lines, the registry 569 (lines taken out in b7 to b7c). Re-export with `export_script.js`; never generate audio (no credits);
+  - test10t: `guide/autotour.css` reads `--u-warn`;
+  - test11j: `publish.py --stage` gives a traceback;
+  - test10x: 3.3.1 tags:place drawn twice;
+  - test10k and test8m: the Lenses tag table and its On / Off.
+- **Looks, hit areas and timing:** test10a (Dim the rest), test8j (Spotlight), test10z (the Navigation Bar's inline style), test11e (the dock's tokens), test9sc (hit areas: tip-opening-wall has a button 366 × 6, mascotoff-wall a button 180.5 × 44).
+- **b8b's builder ran its tests at the same time as FULL's files phase,** so some timing reds may be load.
 
-**The model:** in `_4.2_Lab_Merge_Plan.md` §5, read calls 46 and 47, and the "P3.5b8 done" text under item 33.
+**The rule for each red file.** Rerun it alone on HEAD, then give it one class:
+1. **Stale:** the test checks something a later round changed on purpose. Update the test to today's model and cite the round or call that changed it. Keep the measure as strict: never loosen a threshold, never delete a check whose subject still exists. If its subject is gone, remove that check and name it.
+2. **Bug:** the Lab is wrong. Fix it in `src/` at its lowest owner (`.clinerules/00-process.md`, no shims, no aliases). A fix that changes what the visitor or the Editor sees needs a before / after capture.
+3. **Timing:** green when run alone twice. Make it robust only if it failed in an earlier FULL too (wait on the state, not a longer sleep); otherwise name it and leave it.
+4. **A decision:** if a fix needs a design choice (what a row should say, where a thing goes), do not choose. Write the question, its options and your recommendation in the report, and leave the file red.
+
+**The model:** in `_4.2_Lab_Merge_Plan.md` §5, read calls 40 to 47 and the "P3.5b7" to "P3.5b8b done" texts under item 33.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`: `editor/kit.js`'s row and marks;
-  - `lab_src/EDITOR_INDEX.md` v2.3.19: its top note on the marks.
-- **Then read:**
-  - `editor/kit.js` (`row`, `rowWarn`, `rowVaries`, `kVaries`, the word box);
-  - `editor/kit.css` (`.row`, `.rvaries`, `.rwarn`);
-  - `guidance/editor.js` (the ratio's row);
-  - `tests/test11u.js`.
-
-**FULL is running at the same time** on a git worktree, on port 8643. Do not touch port 8643, the worktree, or any process whose command line names `wt_full_`. Your timed runs share the CPU with it:
-- check the CPU before each run as usual;
-- run your tests one at a time;
-- rerun alone any timing check that fails once.
+- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.3.20.
+- STEP 1's plan is the table of the 30 files: file, failing check, class (after the alone rerun), the fix in one line.
 
 **Setup:**
 - `python build.py` must show every check at 0: the theme ratchet, `js syntax` and the Unity lint.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b8b\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b9\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
-  - For "before" captures, serve a `git archive` of HEAD on 8644.
+  - To tell whether a red was already red before b7, serve a `git archive` of an older commit on 8644 (for example 0ebd374^ for before b7c).
   - Stop every server you start when you finish.
   - Never stop a process you did not start: name each one by its pid before stopping it.
 - Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md`, steps 3 and 5.
-- `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases.
+- `.clinerules/00-process.md`, Shared Core Rules.
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `editor/kit.js` and `editor/kit.css`.
-- **Budget:** a short round. If it runs low, stop at a green point and write `p35b8b\HANDOFF.md`.
+- **Shared ground:** the tests, and whatever `src/` file a bug lives in.
+- **Budget:** a long round. If it runs low, stop at a green point and write `p35b9\HANDOFF.md` with the table's state.
 
 SUBAGENTS: none needed. If you use one, read-only only (Sonnet).
 
-WHAT (acceptance), in this order:
-1. **The rule:**
-   - every row with "varies" has the same height as without it, on every tab, at level 9, with the defaults and with a long-label row marked (7.3 At most a tour changed on Quick);
-   - nothing covers a label's words, the ▶ or the control;
-   - a word box's mark is beside its label;
-   - the ratio's ⚠ shows once.
+WHAT (acceptance):
+1. **Every one of the 30 files** is green alone on the final tree, or is in the report as a decision or a timing red, with its reason.
 2. **Docs:**
-   - EDITOR_INDEX v2.3.20, with its top note;
-   - PROTOTYPE_STRUCTURE;
-   - README (the tests);
-   - the merge plan's "P3.5b8b done" under item 33;
+   - README (the tests' notes, if a test's meaning changed);
+   - the merge plan's "P3.5b9 done" under item 33;
    - the tracker.
+   - EDITOR_INDEX and PROTOTYPE_STRUCTURE only if a fix changes what they describe.
 
-LOOK (the Editor at its width on its dark skin; mosaics in the scratch folder), before (HEAD on 8644) and after:
-- 7.3 At most a tour, marked;
-- the quiz promise's Says, marked;
-- App › 1.2 Accent;
-- 7.4 Overall's Talkativeness, with the ratio's App · At the start cell emptied.
-- The rows below the marked row: their tops are the same as on HEAD with the mark off. Give the pixel offsets.
-
-TESTS. Feature tier (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **In `tests/test11u.js`:**
-  - [height] for every row that shows "varies" on every tab at level 9 (after a real key makes 7.3 At most a tour differ on Quick), the row's height equals its height with the marks hidden;
-  - [height] the mark's rect does not intersect the label's text rect, the ▶ or the control;
-  - [height] the Says box's mark is on its label's line (the box's top is unchanged);
-  - [warn] the ratio's row has one ⚠ when a cell is empty: the cell's;
-  - MUTATE:
-    - the mark wrapping (the old inline placement);
-    - the row-level ⚠ taken from the table's first path.
-- **Rerun alone:** test11u, test11q, test11n, test11r, test9p, test9i.
-- **The self-tests:** the app and guide tabs. Each must be bad=0.
-- **Nothing else.** List the files you expect FULL's next run to turn red, with the check and why.
+TESTS. Run each changed test file alone. A check you rewrote must turn red with `MUTATE=1` if it has a mutation, or with a one-line break of its subject that you put back (say which).
+- **The self-tests:** every tab. Each must be bad=0.
 - **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
+- Run the files one at a time. Nothing else runs at the same time this round.
 
 OUT OF SCOPE:
-- The mark's meaning, its tooltip and where it shows (b8, approved).
-- The scope bar's height.
-- Topics (P4).
-- G38 and G39.
+- New features, and any change to an approved value or default.
+- Topics (P4), G38 and G39.
 - Unity.
 
 Stop when:
-- items 1-2 are done;
-- the new checks and their mutations pass;
-- the reruns are green (or explained as red before this round, by running HEAD on 8644);
+- item 1's table is complete;
 - the self-tests are bad=0;
-- the captures and the offsets are named.
+- `python build.py` is at 0.
 
 Final report:
-- STEP 1's plan (short), with the CSS way chosen;
+- the table of the 30 files (class, fix, green alone yes / no);
 - the files changed;
-- the offsets before and after;
-- test counts, and the files you expect FULL to turn red;
-- the mosaics' paths;
+- the decisions, each with its options and your recommendation;
+- the timing reds left;
 - anything open;
 - the time the round took, and how much of it was tests;
 - one commit message.
