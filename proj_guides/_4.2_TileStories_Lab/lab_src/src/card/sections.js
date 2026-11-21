@@ -1,6 +1,7 @@
 /* Detail Card's organisation: the card's and the sections' settings (D.card.cardCfg, D.card.secCfg, D.card.sections, D.card.ctl), the card screen, the Navigation Bar, the section icons. */
-/* a section's icon: components/registry.js's UI icon (the one line set), at the use's size; an unknown key draws info */
-function sicon(k,sz){return uiIcon(SECTION_ICONS.indexOf(k)>=0?k:"info",null,sz||18)}
+/* a section's icon: components/registry.js's UI icon (the one line set), at the use's size (sz); none for a component that sizes its
+   icons itself (the Navigation Bar: --ts-icon-size, no inline style); an unknown key draws info */
+function sicon(k,sz){return uiIcon(SECTION_ICONS.indexOf(k)>=0?k:"info",null,sz)}
 var SCOLOURS=[["about","Terracotta"],["stories","Wine"],["media","Azulejo Blue"],["listen","River Green"],["play","Brick Red"],["visit","Indigo"],["accent2","Accent"]];
 D.card.cardCfg={enabled:true,openAt:"half",halfMax:0.40,peekNext:false,tapOutside:true,layout:"scroll",topBand:"fade",audioOverlap:"fade",keepAudio:true};
 D.card.secCfg={look:"open",start:"tiles",divider:"none",colour:"section",intensity:0.12,tint:120,order:"sections"};
@@ -48,7 +49,7 @@ function cardScreen(){emitLatestFirst("cardScreen.before");var t=testTileShown()
    section; with more sections than Items before More, the last is More (it opens Contents). Its look: the bar's classes, navBarDraw */
 function navbar(){var c=D.card.ctl.bar,vis=D.card.sections.filter(shownOnBar),n=+c.more,act=vis.some(function(s){return s.id===ui.activeSec})?ui.activeSec:vis[0]&&vis[0].id,items=vis,more=false;
   if(vis.length>n){items=vis.slice(0,n-1);more=true}
-  return compHtml("navBar",{part:"items",items:items.map(function(s){return{id:s.id,label:L(s.name),icon:sicon(s.icon,18),colour:s.colour,on:s.id===act}}),more:more?{label:TXT("nav_more"),icon:DOTS}:null})}
+  return compHtml("navBar",{part:"items",items:items.map(function(s){return{id:s.id,label:L(s.name),icon:sicon(s.icon),colour:s.colour,on:s.id===act}}),more:more?{label:TXT("nav_more"),icon:DOTS}:null})}
 /* the bar's classes from the card's settings (Detail Card › 4.6 › Navigation Bar: D.card.ctl.bar); the host's own marks (a cue's ring) stay */
 function navBarCls(){var c=D.card.ctl.bar;return COMPONENTS.navBar.barCls({indicator:c.indicator,chosenIcon:c.chosenIcon,chosenColour:c.chosenColour,iconColour:c.iconColour==="neutral"?"neutral":c.iconColour,
   labels:c.labels,shape:c.shape,fill:c.fill,position:c.pos,depth:c.depth})}

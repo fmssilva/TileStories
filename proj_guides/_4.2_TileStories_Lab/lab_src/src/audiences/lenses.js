@@ -51,10 +51,11 @@ edPart("s8topics",function(){return fo("s8topics",'The wall\'s topics <span clas
 on("edMarker.html",function(h){var t='<div class="note">This place\'s blocks, story rows and guide steps, each tagged with the wall\'s topics it belongs to (Detail Card › See it as); untagged ones are core and always shown.</div>'+
   '<table class="tbl tagm"><thead><tr><th>Belongs to</th>'+D.wall.lenses.map(function(l){return'<th>'+esc(L(l.name))+'</th>'}).join("")+'</tr></thead><tbody>'+
   tagItems().concat((ui.fullSteps||D.tour.guideSteps).map(function(st,j){return{ref:"g:"+st.id,label:"Guide · step "+(j+1)}})).map(function(it){var tg=it.ref.indexOf("g:")===0?(byId(ui.fullSteps||D.tour.guideSteps,it.ref.slice(2)).topics||[]):(D.wall.tags[it.ref]||[]);
-    return'<tr><td>'+esc(it.label)+'</td>'+D.wall.lenses.map(function(l){return'<td>'+onOffKey("data-tag",it.ref+"|"+l.id,tg.indexOf(l.id)>=0,["Yes","No"])+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>'+
+    return'<tr><td>'+esc(it.label)+'</td>'+D.wall.lenses.map(function(l){return'<td>'+onOffKey("data-topic",it.ref+"|"+l.id,tg.indexOf(l.id)>=0,["Yes","No"])+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>'+
   '<div class="note">'+taggedCount()+' tagged on the card and the story'+(taggedCount()<D.card.lensCfg.min?": the chips need "+D.card.lensCfg.min+".":".")+'</div>';
   var sec=fo("m5","Lenses",["new","NEW"],t,1);var i=h.lastIndexOf('<div class="json">');return i<0?h+sec:h.slice(0,i)+sec+h.slice(i)});
-ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.tag)return;e.stopImmediatePropagation();var q=t.dataset.tag.split("|"),list;
+/* a topic's Yes / No: its own attribute, data-topic (data-tag is the Shown widget's, editor/kit.js kTags, whose click listener takes it) */
+ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.topic)return;e.stopImmediatePropagation();var q=t.dataset.topic.split("|"),list;
   if(q[0].indexOf("g:")===0){var st=byId(ui.fullSteps||D.tour.guideSteps,q[0].slice(2));list=st.topics=st.topics||[]}else list=D.wall.tags[q[0]]=D.wall.tags[q[0]]||[];
   var i=list.indexOf(q[1]);if(t.checked&&i<0)list.push(q[1]);if(!t.checked&&i>=0)list.splice(i,1);renderAll(true)},true);
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.lensn)return;e.stopImmediatePropagation();var q=t.dataset.lensn.split("|");kWordSet(D.wall.lenses[+q[0]].name,q[1],t.value);clearTimeout(ui.lensT);ui.lensT=setTimeout(function(){renderPhone(true)},250)},true);

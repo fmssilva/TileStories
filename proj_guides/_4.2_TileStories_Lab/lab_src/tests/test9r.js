@@ -54,12 +54,21 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
     'D.agent.voiceOut': 'D.guide.voice.answers.spoken', 'D.agent.liveVoice': 'D.guide.voice.live.provider', 'D.agent.elevenModel': 'D.guide.voice.live.model',
     /* a word is one box in the scope bar's language (P3.5b4): the "· EN" / "· PT" rows are one row, and a word's PT picks are drawn with
        the bar on PT (the tab is read on EN) */
-    'label:Its name · EN': 'label:Its name', 'label:Its name · PT': 'label:Its name', 'D.tour.tourWord.pt.pick': 'D.tour.tourWord.en.pick', 'D.tour.tourWord.pt.spanPick': 'D.tour.tourWord.en.spanPick' };
-  /* the audiences Expert · Fun (call 33 d): a row of the old Family is Fun's, of the old Explorer Expert's */
-  R13.keys.forEach(k => { const m = /^(.*\.auds\.)(family|explorer)$/.exec(k); if (m) RENAMED[k] = m[1] + (m[2] === 'family' ? 'fun' : 'expert') });
-  const lostKeys = R13.keys.filter(k => !keySet.has(k) && TAKEN.indexOf(k) < 0 && k !== 'label:Where to ask' && !/^D\.guide\.(heroButton|block|tePicks|teBlock)\b/.test(k) && !(RENAMED[k] && keySet.has(RENAMED[k]))), lostFos = R13.foldouts.map(f => f.id).filter(id => !foSet.has(id) && !APART[id]);
-  ok(`Every row key of round 13's tab is still here (${R13.keys.length} keys, ${R13.rows} rows then; ${now[2]} rows now), but Water break after (taken out by the developer: Games on the tour holds it) and the music's offer (App › Settings)`, lostKeys.length === 0, lostKeys);
-  ok(`[moved] ...and every foldout id (${R13.foldouts.length}), but the two taken apart: the old Mascot section (gt2, around one foldout: Mascot is 1 · Azu now) and Tour controls (s7tour, no row: its words in Guide panel)`, lostFos.length === 0 && !foSet.has('gt2') && !foSet.has('s7tour'), lostFos);
+    'label:Its name · EN': 'label:Its name', 'label:Its name · PT': 'label:Its name', 'D.tour.tourWord.pt.pick': 'D.tour.tourWord.en.pick', 'D.tour.tourWord.pt.spanPick': 'D.tour.tourWord.en.spanPick',
+    /* merge P3.5b7 (call 43 c): a returning visit stays a variant on the tip, its row named for the visit */
+    'label:Returning visitor': 'label:A returning visit' };
+  /* the rows later rounds took out on purpose (their subject is gone, not moved):
+     - merge P3.5b7 (e9ee3fd, calls 33 f, 43 c): who and when an item plays is its tags (an item's aud, auds and tourLen; a group's auds),
+       At most a tour a cell by Visit length (a group's perQuick / perDeep), a tip's words content words (the Says' Per audience row);
+     - merge P3.5b7c (0ebd374, call 45 a, b): the Guidance level and its presets (preset, talk), the breathing room, At most a minute and
+       At most a visit, each kind's cap and gap: Talkativeness's pace and ratio hold them */
+  const GONE = [/^D\.guidance\.items\.\w+\.(aud|auds\.\w+|tourLen)$/, /^D\.guidance\.kinds\.\d+\.groups\.\d+\.(auds\.\w+|perQuick|perDeep)$/, /^label:Per audience$/,
+    /^D\.guidance\.(preset|talk|breathing|perMinute|perVisit)$/, /^D\.guidance\.kinds\.\d+\.(cap|gap)$/];
+  /* and the two foldouts merge P3.5b7c took out with them: the help's preset tables (gd:help) and the 3-point Mix (gd:mix) */
+  const GONE_FO = ['gd:help', 'gd:mix'];
+  const lostKeys = R13.keys.filter(k => !keySet.has(k) && TAKEN.indexOf(k) < 0 && !GONE.some(re => re.test(k)) && k !== 'label:Where to ask' && !/^D\.guide\.(heroButton|block|tePicks|teBlock)\b/.test(k) && !(RENAMED[k] && keySet.has(RENAMED[k]))), lostFos = R13.foldouts.map(f => f.id).filter(id => !foSet.has(id) && !APART[id] && GONE_FO.indexOf(id) < 0);
+  ok(`Every row key of round 13's tab is still here (${R13.keys.length} keys, ${R13.rows} rows then; ${now[2]} rows now), but Water break after (taken out by the developer: Games on the tour holds it), the music's offer (App › Settings) and the rows P3.5b7 and P3.5b7c took out (the audiences' columns, the presets, the old limits)`, lostKeys.length === 0, lostKeys);
+  ok(`[moved] ...and every foldout id (${R13.foldouts.length}), but the two taken apart: the old Mascot section (gt2, around one foldout: Mascot is 1 · Azu now) and Tour controls (s7tour, no row: its words in Guide panel); and the help's tables and the Mix, gone with the presets (P3.5b7c), none drawn`, lostFos.length === 0 && !foSet.has('gt2') && !foSet.has('s7tour') && GONE_FO.every(id => !foSet.has(id)), lostFos);
   const empty = await R('var z=[],one=[];ed.querySelectorAll("details[data-fo]:not(.locked)").forEach(function(d){if(!d.querySelector(".row,[data-tx]"))z.push(d.dataset.fo)});ed.querySelectorAll(":scope > details[data-fo]:not(.locked)").forEach(function(d){if(d.querySelectorAll(".row").length<2)one.push(d.dataset.fo)});[z,one]');
   ok('No foldout without a row or a word to edit (Tour controls, Help and the Mix, the visitor\'s Details: rows now); no section with a single row', empty[0].length === 0 && empty[1].length === 0, empty);
   const nod = await R('rowsWithoutDemo(edTabSecIds("guide")).map(function(r){return r.key})');
@@ -104,21 +113,23 @@ const R13 = JSON.parse(fs.readFileSync(path.join(__dirname, 'guide_rows_r13.json
 
   // ---------- 5. Says, one list ----------
   await p.locator('[data-fo="gd:f:joke:says"] > summary').click(); await W(150);
-  const sl = await R('var g=ed.querySelector(\'[data-fo="gd:f:joke:says"]\');[[].map.call(g.querySelectorAll("tr[data-gdvark]"),function(r){return r.dataset.gdvark+"|"+r.querySelectorAll("[data-tx]").length+"|"+!!r.querySelector("[data-gdsay]")+"|"+!!r.querySelector("[data-gdvardel]")}),!!rowEl(ed,"gd:f:joke:says","Per audience"),!!rowEl(ed,"gd:f:joke:says","Returning visitor"),g.querySelectorAll(".ownpanel").length,!ed.querySelector(\'[data-fo="gd:i:joke"] .gdvt\')]');
-  ok('Says is one list: each line once, one box in the scope bar\'s language (P3.5b4), with ▸ and Remove; Per audience and Returning visitor under it; no second Words table of the same lines',
+  const sl = await R('var g=ed.querySelector(\'[data-fo="gd:f:joke:says"]\');[[].map.call(g.querySelectorAll("tr[data-gdvark]"),function(r){return r.dataset.gdvark+"|"+r.querySelectorAll("[data-tx]").length+"|"+!!r.querySelector("[data-gdsay]")+"|"+!!r.querySelector("[data-gdvardel]")}),!rowEl(ed,"gd:f:joke:says","Per audience"),!!rowEl(ed,"gd:f:joke:says","A returning visit"),g.querySelectorAll(".ownpanel").length,!ed.querySelector(\'[data-fo="gd:i:joke"] .gdvt\')]');
+  ok('Says is one list: each line once, one box in the scope bar\'s language (P3.5b4), with ▸ and Remove; no Per audience row (a line\'s audiences are its word\'s cells, P3.5b7), A returning visit under it; no second Words table of the same lines',
     sl[0].length === 3 && sl[0].every(x => /\|1\|true\|true$/.test(x)) && sl[1] && sl[2] && sl[3] === 0 && sl[4], sl);
   /* the PT words: the bar on PT (a real click, tests/bar.js), the same group's box now PT's */
   await bar(p, 'lang', 'pt'); await W(300);
   if (!(await R('!!ed.querySelector(\'[data-fo="gd:f:joke:says"]\')&&ed.querySelector(\'[data-fo="gd:f:joke:says"]\').open'))) { await p.locator('[data-fo="gd:f:joke:says"] > summary').click(); await W(150); }
   const pt = p.locator('[data-fo="gd:f:joke:says"] [data-tx="mascot_joke_2|pt"]');
   await pt.fill('O azul é a minha cor preferida. Obviamente.'); await pt.press('Tab'); await W(250);
-  const w1 = await R('[D.words.tx.mascot_joke_2.pt,TXOWN.mascot_joke_2,+ed.querySelector(\'[data-fo="gd:f:joke:says"] .gdchg\').dataset.changed]');
+  const w1 = await R('[wordFor(D.words.tx.mascot_joke_2,"pt"),TXOWN.mascot_joke_2,+ed.querySelector(\'[data-fo="gd:f:joke:says"] .gdchg\').dataset.changed]');
   await bar(p, 'lang', 'en'); await p.locator('.utab[data-tab="words"]').click(); await W(300);
   /* the outline (P3.5a2): 8.3 Texts check holds no part, so it opens on its line (a real click) */
   if (!(await R(`ed.querySelector('[data-fo="w3"]').open`))) { await p.locator('[data-fo="w3"] > summary').click(); await W(400); }
-  const lw = await R('var i=ed.querySelector(\'input[data-loc="tx:mascot_joke_2|pt"]\'),tr=i&&i.closest("tr");[i?i.value:null,tr?tr.textContent:""]');
+  // a guidance line is a content word since merge P3.5b7 (Language · Audience): the edit wrote the bar's audience's cell (Expert),
+  // the words tab shows it in its PT · Expert box
+  const lw = await R('var i=ed.querySelector(\'input[data-loc="tx:mascot_joke_2|pt|expert"]\'),tr=i&&i.closest("tr");[i?i.value:null,tr?tr.textContent:""]');
   ok('A real edit of a line\'s PT text is Languages & Terms\' own word (the same key, owned by the item): the words tab shows it; the group says 1 changed', w1[0] === 'O azul é a minha cor preferida. Obviamente.' && w1[1] === 'gd:i:joke' && w1[2] === 1 && lw[0] === w1[0] && /A joke/.test(lw[1]), [w1, lw]);
-  const go = p.locator('tr:has(input[data-loc="tx:mascot_joke_2|pt"]) [data-goloc]'); await go.scrollIntoViewIfNeeded(); await go.click(); await W(400);
+  const go = p.locator('tr:has(input[data-loc="tx:mascot_joke_2|pt|expert"]) [data-goloc]'); await go.scrollIntoViewIfNeeded(); await go.click(); await W(400);
   const gw = await R('var s=ed.querySelector(\'[data-fo="gd:f:joke:says"]\'),i=ed.querySelector(\'[data-fo="gd:i:joke"]\'),r=i&&i.getBoundingClientRect();[ui.tab,!!s&&s.open,!!i&&i.open,!!r&&r.top<innerHeight&&r.bottom>0]');
   ok('...its Go to (a real click) opens the Guide tab at the item, its Says group open (Languages & Terms\' owner link: Guide › Azu speaks up › Fun › Play › A joke)', gw[0] === 'guide' && gw[1] && gw[2] && gw[3] && await R('ownerName("gd:i:joke")==="Guide › The mascot speaks up › Fun › Play › A joke"'), gw);
   await p.locator('[data-fo="gd:f:joke:says"] [data-gdvaradd="joke"]').click(); await W(200);

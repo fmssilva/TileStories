@@ -43,7 +43,8 @@ const LOOKS = { loading: ['skeleton', 'spinner', 'mascot', 'tiles', 'scan'], los
   await p.locator('.stv [data-stclose]').click(); await p.waitForTimeout(300);
   ok('Clear filters closes Nothing here', await R('!ph.querySelector(".stv")'));
   // the Editor: one component after Hints, a Try per state
-  ok('Editor: Loading & states after Hints, a Try per state, its words', await R('var h=ed.querySelector(\'[data-fo="s5hints"]\'),s=ed.querySelector(\'[data-fo="s5states"]\');!!s&&h.nextElementSibling===s&&s.querySelectorAll("[data-sttry]").length===5&&(TXO.s5states||[]).length===11'));
+  // its words: 12 since merge P2 (e7a94bf) added the Done state's button, Save my answer (state_save_answer)
+  ok('Editor: Loading & states after Hints, a Try per state, its words', await R('var h=ed.querySelector(\'[data-fo="s5hints"]\'),s=ed.querySelector(\'[data-fo="s5states"]\');!!s&&h.nextElementSibling===s&&s.querySelectorAll("[data-sttry]").length===5&&(TXO.s5states||[]).length===12'));
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close();

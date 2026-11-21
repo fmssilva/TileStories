@@ -72,7 +72,9 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   // ---------- [publish] a temp copy of the Lab ----------
   const pub = (mutate, literal) => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'p34b3-pub-')), lab = path.join(root, 'lab_src');
+    // the Lab's layout: voicebench/ with pack.py (publish.py packs the voice sets with it, merge P3.5b5) and an empty out/, music/
     fs.mkdirSync(path.join(root, 'voicebench', 'out'), { recursive: true }); fs.mkdirSync(path.join(root, 'music'));
+    fs.copyFileSync(path.join(LABD, '..', 'voicebench', 'pack.py'), path.join(root, 'voicebench', 'pack.py'));
     fs.mkdirSync(path.join(lab, 'assets'), { recursive: true }); copyDir(SRC, path.join(lab, 'src')); copyDir(path.join(LABD, 'tools'), path.join(lab, 'tools'));
     ['build.py', 'check_structure.js', 'structure_baseline.json', 'tilestories-lab.html'].forEach(f => fs.copyFileSync(path.join(LABD, f), path.join(lab, f)));
     fs.copyFileSync(path.join(LABD, 'assets', fs.readdirSync(path.join(LABD, 'assets')).filter(f => /\.(jpg|png)$/.test(f))[0]), path.join(lab, 'assets', 'one.jpg'));

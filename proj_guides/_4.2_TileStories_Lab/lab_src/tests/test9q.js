@@ -60,7 +60,9 @@ const url = labUrl('#probe');
   tsec('pure');
 
   // ---------- 2. 13.0 on the page: the quiz step skipped, the promise's chips over step 1 ----------
-  await fresh(['quizpromise', 'quizfinale']); await R('startTour()');
+  // Deal / No quiz, thanks is the promise a Fun visitor hears: since the audiences became Expert · Fun (merge P3.5b3b, call 33 d) the
+  // base's Expert hears its own opt-in instead (call 40 b: Yes please / No thanks, waiting is no; test9p holds it)
+  await fresh(['quizpromise', 'quizfinale'], 'P.profile.audience="fun";'); await R('startTour()');
   const sk = await R('[D.tour.guideSteps.map(function(s){return s.id}).indexOf("g9"),gdPlanBeat("quizfinale").after,/is skipped/.test(gdPlanWords(G.gd.plan)),!!scr.querySelector(\'[data-ref="b:b_quiz"]\')]');
   ok('13.0: the tour skips the card\'s "Test yourself" step (g9) while the quiz is promised; the finale after g8; the block stays on the card', sk[0] < 0 && sk[1] === 'g8' && sk[2] && sk[3], sk);
   await until('gd12Kind("promise")', 20000); const t1 = Date.now(); await until('!!ph.querySelector(".gdstrip .bt-chip")', 15000);
@@ -118,7 +120,11 @@ const url = labUrl('#probe');
   await R('gdBeatClose();gdWordOff()'); await until('!G.gd.bt', 5000);
   const lines = await R('[fmt(TXT("tour_word_all"),3),fmt(TXT("tour_word_none"),3),fmt(TXT("tour_word_false"),4),TXT("tour_word_dream"),fmt(TXT("tour_word_callback"),2,3).replace("{thing}","palace")]');
   ok('The result lines by score, never mocking; the score said again in the quiz\'s callback', lines[0] === '3 times, and you caught me every time. Sharp ears!' && /didn't tap once/.test(lines[1]) && /Nice try/.test(lines[2]) && /pastéis de nata/.test(lines[3]) && lines[4] === 'And you caught me saying “palace” 2 of 3 times.', lines);
-  const cb = await R('G.gd.plan.wordScore={word:"palace",caught:2,n:2,falses:0};G.gd.plan.quiz="on";var it=D.guidance.items.quizfinale;gdStart(it,"t",{owed:{qs:["g1","g4"],n:2}});var B=G.gd.bt;B.right=2;B.k=1;B.answered=0;gdQuizScore();var l=G.gd.bt.said||"";gdBeatClose();gdStop("t");l');
+  // the callback is its own sentence after the score (gdQuizScore: gdBeatSay(score, then the callback)): read once it is said, the state
+  // waited on (the score's line can still be speaking when the call returns)
+  await R('G.gd.plan.wordScore={word:"palace",caught:2,n:2,falses:0};G.gd.plan.quiz="on";var it=D.guidance.items.quizfinale;gdStart(it,"t",{owed:{qs:["g1","g4"],n:2}});var B=G.gd.bt;B.right=2;B.k=1;B.answered=0;window.__qsB=B;gdQuizScore();""');
+  await until('/caught me/.test((window.__qsB&&window.__qsB.said)||"")', 8000);
+  const cb = await R('var l=(window.__qsB&&window.__qsB.said)||"";gdBeatClose();gdStop("t");l');
   ok('The quiz\'s score says the game once more (“…caught me saying “palace” 2 of 2 times.”)', /caught me saying “palace” 2 of 2 times/.test(cb), cb);
   tsec('word');
 

@@ -20,8 +20,11 @@ const url = labUrl('#probe');
   const reach = async (w) => { await p.waitForFunction(w => { const ix = LAB.run('cueIndex(D.tour.guideSteps[3].cues[' + w + '])'); return LAB.run('G.hl.k') >= ix; }, w, { timeout: 15000 }); await p.waitForTimeout(1700); };
   // 1. before a spot: the spotlight rings the block, the rest dimmed
   await go();
-  let s = await R('[T8.spot(),T8.rel(visRect(stepEl(D.tour.guideSteps[G.i]))),getComputedStyle(ph.querySelector(".gspot")).boxShadow]');
-  ok('Spotlight: on the block being told, the rest of the card dimmed', s[0] && s[0].every((v, i) => Math.abs(v - s[1][i]) <= 2) && /2400px/.test(s[2]) && /0\.4\)/.test(s[2]), s.slice(0, 2));
+  let s = await R('[T8.spot(),T8.rel(visRect(stepEl(D.tour.guideSteps[G.i]))),getComputedStyle(ph.querySelector(".gspot")).boxShadow,Math.max(ph.offsetWidth,ph.offsetHeight),D.guide.scrim]');
+  // the dim is the spotlight's last shadow (merge P3.1 / P3.4: on the tokens, 100vmax of --ts-video-letterbox mixed at the scrim, no
+  // fixed 2400 px): its spread covers the whole phone and its alpha is the authored scrim (How dark, 0.4)
+  const dim = (() => { const m = /(rgba?\([^)]*\)|color\([^)]*\))\s+0px\s+0px\s+0px\s+([\d.]+)px\s*$/.exec(s[2] || ''); if (!m) return null; const n = m[1].match(/[\d.]+/g).map(Number); return { alpha: n.length >= 4 ? n[n.length - 1] : 1, spread: +m[2] } })();
+  ok('Spotlight: on the block being told, the rest of the card dimmed', s[0] && s[0].every((v, i) => Math.abs(v - s[1][i]) <= 2) && !!dim && dim.spread >= s[3] && Math.abs(dim.alpha - s[4]) <= 0.01, [s[0], s[1], dim, s[2]]);
   // 2. at "palace", then "tower": the picture zooms to each spot, the spotlight rings the picture, Azu points
   await reach(0);
   s = await R('[T8.vbc(),T8.spot(),T8.rel(visRect(T8.img())),T8.img().classList.contains("gzimg")]');

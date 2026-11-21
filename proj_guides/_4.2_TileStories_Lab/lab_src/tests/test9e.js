@@ -171,7 +171,8 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // ---------- 8. Reduce Motion: no hop, a still ring, the words stay ----------
   await fresh('P.profile.motion="reduced";D.guidance.pace=scopeFull("D.guidance.pace",5);renderPhone(false);');
   await runTill('tapmarker', 30000);
-  const rm = await R('var az=ph.querySelector(".azfab"),rg=ph.querySelector(".gdring"),b=ph.querySelector(".gdbub");[az.getAnimations().length,az.style.translate,rg.classList.contains("gd-pulse"),getComputedStyle(rg).animationName,b.classList.contains("gd-in"),b.textContent]');
+  const rm = await R('var az=ph.querySelector(".azfab"),rg=ph.querySelector(".gdring"),b=ph.querySelector(".gdbub");[az.getAnimations().length,az.style.translate,rg.classList.contains("gd-pulse"),getComputedStyle(rg).animationName,b.classList.contains("gd-in"),b.querySelector("[data-gdbub]").textContent]');
+  // its words: the words' button (an App tip carries Show less beside them since merge P3.5b7b, call 44 a; test9ja reads them the same way)
   ok('Reduce Motion: Azu is beside the marker at once (no hop), the ring is still, the bubble has no motion, its words stay', rm[0] === 0 && /px/.test(rm[1]) && !rm[2] && rm[3] === 'none' && !rm[4] && rm[5] === 'Tap here.', rm);
   await R('P.profile.motion="phone";renderPhone(false)');
 
@@ -183,7 +184,8 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   const g11 = await R('[!ed.querySelector(\'[data-fo="g:11"]\'),!!edPathOf("gd:g:start")||true]');
   const went = await R('ui.tab="guide";ui.op={"gd:g:start":true};renderEditor();var g=ed.querySelector(\'[data-fo="gd:g:start"]\');[ui.tab,!!g&&g.open,!!g&&g.closest("[data-node]").dataset.node]');
   ok('Marker Config has no Onboarding hints (the map: The start is the Guide\'s): The start opens in Guide › 7.4 The mascot speaks up', g11[0] && went[0] === 'guide' && went[1] && went[2] === '7.4', [g11, went]);
-  const words = await R('[TXOWN.wall_tip,TXOWN.gd_opening,TXOWN.gd_opening_back,D.words.tx.gd_opening.pt.length>10,D.words.tx.wall_tip.pt,ownerName("gd:i:tapmarker")]');
+  const words = await R('[TXOWN.wall_tip,TXOWN.gd_opening,TXOWN.gd_opening_back,wordFor(D.words.tx.gd_opening,"pt").length>10,wordFor(D.words.tx.wall_tip,"pt"),ownerName("gd:i:tapmarker")]');
+  // a tip's words are content words since merge P3.5b7 (Language · Audience): the PT read through the cell
   ok('The words in Languages & Terms, owned by their items (Tap a marker reuses wall_tip), in each language', words[0] === 'gd:i:tapmarker' && words[1] === 'gd:i:opening' && words[2] === 'gd:i:opening' && words[3] && words[4] === 'Toque aqui.' && /Guide › The mascot speaks up › The start › Tap a marker/.test(words[5]), words);
   }
   if (PART2) {
@@ -220,6 +222,9 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   BEFORE.rows = BEFORE.rows.filter(r => r !== 'Shown|D.guide.heroButton' && r !== 'Shown|D.guide.block').map(r => r === 'Library|' ? 'What it reads|' : r); BEFORE.fos = BEFORE.fos.filter(f => f !== 's7block');
   // merge P3.5a2 (DC37): Ask about the view's The mascot comments is a reference row (What's in view's state, read only, "Edit in Guide › 7.4 ›"): no key
   BEFORE.rows = BEFORE.rows.map(r => r === 'The mascot comments|D.guidance.kinds.1.groups.0.on' ? 'The mascot comments|' : r);
+  // merge P3.4 (cdb8305): The panels in dark mode is the Panel component's option, shown here as a reference row (App › 1.2 ›
+  // Components › Panel edits it): no key; (f4aae3c) Where the mascot waits while the words scroll is new
+  BEFORE.rows = BEFORE.rows.map(r => r === 'The panels in dark mode|D.app.components.panel.light' ? 'The panels in dark mode|' : r).concat(['Where the mascot waits while the words scroll|D.guide.azuWait']);
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');

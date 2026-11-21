@@ -168,7 +168,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       a stopped tour, Previous, the ✦ and its menu on the card and the wall.
     - `test9n` (87 s): the Editor's shell (`editor/shell`, `editor/demo`, `editor/card-tab`): every row of every tab has its demo
       (NO DEMO), a sample of each kind of row by real clicks.
-    - `test9r` (71 s): the Guide tab (`editor/guide-tab`): its six sections (an accordion since round 20), every row key and foldout kept, the levels, the draw time.
+    - `test9r` (71 s): the Guide tab (`editor/guide-tab`): its six sections (an accordion since round 20), every row key and foldout kept (but the ones a later round took out, each named with its round: Water break after, the audiences' columns P3.5b7 made tags and words, the presets and old limits P3.5b7c made Talkativeness), the levels, the draw time.
     - `test9se` (201 s): the shared words (`core/words`' `nameIn`: a name's article mid-sentence) and Mascot Off's ✦ alone.
     - `test9t` (271 s): the tour from each card (`guide/autotour`, `core/content`'s `KWORDS` and `POINTS`, `card/blocks`'
       `blockSays`): the four points' tours, EN and PT, no fact twice, the links, the intro lines, the teaser, the play by real taps.
@@ -201,7 +201,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       (`services/language`, `phone/settings`, `editor/words-tab`, `editor/guide-voice`, `editor/app-tab`): every word, speaker and number reads
       the visitor's language through them.
     - `test10x` (about 45 s): the Editor's tree (`editor/tree`, `editor/plan`, every tab's module, `core/theme`'s `wallTheme`): the eight
-      tabs from one registry, every row on a node of its tab, the plan's order, the parity with `EDITOR_INDEX.md` §4, no retired word, a
+      tabs from one registry, every row on a node of its tab, every part the plan places drawn once on its node (a foldout by its id, a part that draws a row by its own mark), the plan's order, the parity with `EDITOR_INDEX.md` §4, no retired word, a
       reference row a link, and the app's default theme with a wall's override slot by slot (D23) by real clicks: every Editor row stands on it.
     - `test10y` (about 75 s): the Editor as an outline (`editor/plan`, `editor/accordion`, `editor/tree`'s TODO lines, `editor/marker-tab`'s
       lists, `core/content`'s `poiList`): each tab's first line (`EDITOR_INDEX.md` §0.2) and opening state by a real click, every node's TODO
@@ -675,7 +675,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     every reaction rule and keyframe in `mascot/reactions.css`'s DATA region, once, none elsewhere; the 2D, the tile of light and the 3D
     Azu on the same name, length, curve and count for each, the round's start's (git); [zero] the four literal kinds 0 in every file, the
     json the regions alone, a literal added outside a region (a temp copy) failing even when a json names an allowance; [publish] on a temp
-    copy of the Lab, `publish.py --stage` stages when the checks pass and refuses (nothing staged, the check named) when the ratchet fails.
+    copy of the Lab (its layout: `lab_src/`, `voicebench/` with `pack.py`, `music/`), `publish.py --stage` stages when the checks pass and refuses (nothing staged, the check named) when the ratchet fails.
     `MUTATE=1` turns each group red.
     `tests/test11k.js` (1 s, Node): merge P3.5b1, the scope core (`core/scope.js`, call 33), about 40 rows: [declare] by kind (design =
     Style · Mode, words = Language · Audience) or the row's own dimensions, "*" one key or index, the shipped declarations; [key] only

@@ -15,6 +15,10 @@
 //   Recorded again in P3.5b6, with two intended changes over that base and nothing else: since merge P3.5b5 the tour made from the card
 //   reads each audience's own words (Fun's 24 combinations sign with Fun's r2 and r4 in that tour: guide/autotour.js atRowSays, through
 //   wordIn); since P3.5b6 a first sentence over the made tour's limit is Kept whole (call 42 b: Expert's 24 sign with its r2 in full).
+//   Recorded again in P3.5b9 on the tree, with two intended changes over P3.5b6's base and nothing else (the two compared tag by tag on
+//   a copy of P3.5b6's commit, e059a53): since merge P3.5b7 the quiz promise Expert hears in the dock is its own words, tour_promise's
+//   Expert cell (calls 40 b, 43 c: "Want three tough questions at the end?"; Expert's 24 combinations); since P3.5b9 the Navigation
+//   Bar's section icons carry no inline size (the bar sizes them, --ts-icon-size: the same 18 px, every combination).
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');
@@ -55,7 +59,7 @@ const BASE = path.join(__dirname, 'test11l_base.json');
   let now = await sigs();
   for (let i = 0; i < 6; i++) { await p.waitForTimeout(2000); const again = await sigs(); if (JSON.stringify(again) === JSON.stringify(now)) break; now = again }
   if (process.env.RECORD) {
-    fs.writeFileSync(BASE, JSON.stringify({ recorded: 'P3.5b3b\'s base commit (333db2c), its three audiences as Expert · Fun through its data (call 33 d)', combos: combos.length, sigs: now }, null, 1));
+    fs.writeFileSync(BASE, JSON.stringify({ recorded: process.env.RECORD_NOTE || 'P3.5b3b\'s base commit (333db2c), its three audiences as Expert · Fun through its data (call 33 d)', combos: combos.length, sigs: now }, null, 1));
     console.log('RECORDED ' + combos.length + ' combinations into tests/test11l_base.json'); await b.close(); process.exit(0);
   }
   const base = JSON.parse(fs.readFileSync(BASE, 'utf8')).sigs;

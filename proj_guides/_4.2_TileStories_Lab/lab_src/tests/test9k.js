@@ -81,7 +81,9 @@ const url = labUrl('#probe');
   const calm = await R(`D.guidance=JSON.parse(window.__g0);var V={visits:1,visit:{n:1,at:0,items:{},starts:[],ev:{},pokes:0,rest:{},fewer:{},cards:1},ever:{items:{}},used:{card:1,view:2}},C={on:true,breathing:15,limits:{},tau:120,onWall:true,where:"",gbtn:{x:1,y:1},central:{id:"torreao",name:"The Torreão",x:1,y:1,middle:true},stillSince:-Infinity,aud:"fun",lively:false,solemn:false,today:"12-24",pokes:3,covers:{}};
     var items=gdItems(),o={};["joke","ptjoke:torreao","hunt","season"].forEach(function(id){var r=gdCheck(items.filter(function(x){return x.id===id})[0],items,V,C,900000);o[id]=r.ok?"ok":r.no});o`);
   ok('Calm: only the Fun items without Lively only (the hunt invitation, the seasonal line); the joke and a point\'s joke wait for Lively', /Lively only/.test(calm.joke) && /Lively only/.test(calm['ptjoke:torreao']) && calm.hunt === 'ok' && calm.season === 'ok', calm);
-  ok('The Fun kind: On, at most 4 a visit, 5 min apart, a bubble only, "Solemn points: off" fixed (no option); its items the study\'s', await R('var k=gdKindById("fun"),i=D.guidance.items;k.on&&k.cap===4&&k.gap===300&&k.spoken==="bubble"&&k.solemnOff===true&&gdGroupById("ontour").items.join()==="quizpromise,quizfinale,guessyear,dontsay,findwall,water,cookie"&&gdGroupById("play").items.join()==="joke,ptjoke,hunt,season"&&!("notSolemn" in {})&&i.water.form==="beat"&&i.hunt.aud==="fun"&&i.hunt.hasUsed==="card"&&i.hunt.doneWhen==="hunt"'));
+  // a kind's own cap and gap went with merge P3.5b7c (call 45 b: Talkativeness's pace and ratio say how often), and who an item is for
+  // is its tags since P3.5b7 (the hunt: Fun only)
+  ok('The Fun kind: On, no cap or gap of its own (Talkativeness), a bubble only, "Solemn points: off" fixed (no option); its items the study\'s; the hunt tagged Fun only', await R('var k=gdKindById("fun"),i=D.guidance.items;k.on&&!("cap" in k)&&!("gap" in k)&&k.spoken==="bubble"&&k.solemnOff===true&&gdGroupById("ontour").items.join()==="quizpromise,quizfinale,guessyear,dontsay,findwall,water,cookie"&&gdGroupById("play").items.join()==="joke,ptjoke,hunt,season"&&!("notSolemn" in {})&&i.water.form==="beat"&&!!i.hunt.tags&&String(i.hunt.tags.aud)==="fun"&&!("aud" in i.hunt)&&i.hunt.hasUsed==="card"&&i.hunt.doneWhen==="hunt"'));
 
   lap('before 2');
   // ---------- 2. on the page: the Moments in a real tour; the old timers gone ----------
@@ -174,15 +176,19 @@ const url = labUrl('#probe');
 
   lap('before 6');
   // ---------- 6. the simulator: the Fun lane, Tour lover's Moments, the sixth visitor ----------
-  const sim = await R(base + 'gdPresetWrite("first");LAB.gdToday="2026-12-20";var o={};["tour","solemn","first"].forEach(function(id){var r=gdSimulate(id);o[id]={fun:r.dots.filter(function(d){return d.kind==="fun"}).map(function(d){return[d.t,d.base,d.how]}),sum:gdSimSum(r,15).words,same:JSON.stringify(gdSimulate(id))===JSON.stringify(r)}});o.names=GD_SIM_SCRIPTS.map(function(s){return s.name});LAB.gdToday="2026-03-10";o');
+  // (the First visit preset these runs wrote went with the presets, merge P3.5b7c, call 45 a: the defaults, Talkativeness, are the base)
+  const sim = await R(base + 'LAB.gdToday="2026-12-20";var o={};["tour","solemn","first"].forEach(function(id){var r=gdSimulate(id);o[id]={fun:r.dots.filter(function(d){return d.kind==="fun"}).map(function(d){return[d.t,d.base,d.how]}),sum:gdSimSum(r,15).words,same:JSON.stringify(gdSimulate(id))===JSON.stringify(r)}});o.names=GD_SIM_SCRIPTS.map(function(s){return s.name});LAB.gdToday="2026-03-10";o');
   const sol = sim.solemn.fun;
   ok('Simulate a visit: a sixth visitor, Fun on a Solemn wall', sim.names.length === 6 && sim.names[5] === 'Fun on a Solemn wall', sim.names);
   ok('[solemn] ...no Fun dot while the Solemn point is in the middle (its first 5 minutes, Today is 20 Dec: the Christmas line due from 1:00); Fun after, once a Lively point is there (deterministic)', sol.length >= 1 && sol.every(d => d[0] >= 300000) && sim.solemn.same, sol);
   ok('[fun hold] ...Tour lover gets no Moment in its tours (round 11: Fun is held while a tour plays; it had two water breaks)', sim.tour.fun.filter(d => d[1] === 'water' || d[1] === 'cookie').length === 0 && sim.tour.same, sim.tour.fun);
-  await R(base + 'gdPresetWrite("first");'); await editor('guide', { gt0: true, 'gd:sim': true }); await R('setOpt("ui.gdSim","tour")'); await W(300);
+  await R(base + ''); await editor('guide', { gt0: true, 'gd:sim': true }); await R('setOpt("ui.gdSim","tour")'); await W(300);
   await p.locator('[data-set="ui.gdSim"][data-v="solemn"]').click(); await W(400);
   const lane = await R('var s=ed.querySelector("[data-gdsimsvg]"),labs=[].map.call(s.querySelectorAll(".gdlab"),function(x){return[x.textContent,+x.getAttribute("y")]}),fy=labs.filter(function(l){return l[0]==="Fun"})[0][1]-4;[LAB.gdSim,[].filter.call(s.querySelectorAll(".gddot .gdd"),function(c){return Math.abs(+c.getAttribute("cy")-fy)<2}).length,!!s.querySelector(".gdnone"),(ed.querySelector("#gdsimsum")||{}).textContent,(ed.querySelector(".gdleg")||{}).textContent]');
-  ok('...the Editor\'s timeline (the sixth visitor chosen by a real click): the Fun lane shows its dots, no "no Fun items yet", Fun in the summary and the legend', lane[0] === 'solemn' && lane[1] >= 1 && !lane[2] && /Fun \d/.test(lane[3]) && /Fun/.test(lane[4]), lane);
+  // the summary counts the first 15 min by kind: Fun is in it when a Fun dot falls in them (with Talkativeness's defaults, merge P3.5b7c,
+  // call 46 a, the Solemn visitor's first Fun tip may come later: then the lane shows it and the summary does not count it)
+  const fun15 = await R('gdSimulate("solemn").dots.some(function(d){return d.kind==="fun"&&d.t<=900000})');
+  ok('...the Editor\'s timeline (the sixth visitor chosen by a real click): the Fun lane shows its dots, no "no Fun items yet", Fun in the summary when it falls in its 15 min, and in the legend', lane[0] === 'solemn' && lane[1] >= 1 && !lane[2] && /Fun \d/.test(lane[3]) === fun15 && /Fun/.test(lane[4]), [lane, fun15]);
 
   lap('before 7');
   // ---------- 7. Guide › Mascot's link rows; the Mix's Fun row ----------

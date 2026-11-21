@@ -1,44 +1,49 @@
-# Plan tracker: Lab round P3.5b8b ("varies" never makes an Editor row taller, call 47)
+# Plan tracker: Lab round P3.5b9 (the FULL repair that closes the scope bar)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P3.5b8b". HEAD ddb9e99. No git writes.
-Scratch: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b8b\`.
-Ports: 8642 (pid 15400) and 8643 (pid 18872, FULL's worktree, `wt_full_`) are NOT mine: leave them. My HEAD copy (git archive
-ddb9e99, `p35b8b/head/`, its page the tree's build at ddb9e99, mascot models copied) on 8644, **pid 2900 (mine)**: stop it at the end.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P3.5b9". HEAD b5a6301 (the tree is b8b, 7b24892). No git writes.
+Scratch: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b9\`
+(`alone/` the reruns on HEAD; `fix1/`, `fix2/` the reruns after the fixes; `mut/` the last reruns, mutations and the self-test;
+`run_alone.ps1` checks mains and CPU before each file; `probe.js` a page probe; `b6/` a git archive of e059a53, served on 8644 for
+test11l's comparison, pid 24812, mine, stopped). Port 8642 (pid 15400) not mine: untouched.
 
-## STEP 1 (plan) -- done
-- Measured at HEAD (probe.js, level 9, every tab): App 8 marked rows, Roundness and Glass grow 24 -> 31 px (their PROPOSED chip
-  wraps); Guide: 7.3 At most a tour 24 -> 37.4 px (the mark wraps by 0.3 px), the quiz promise's Says cell 69.2 -> 87.6 px (the mark
-  floats above the box, +18.4); the cell's ⚠ alone also adds a line (+15 px). Rows below move by up to 31.9 px.
-- Free space before the control (marks hidden): Accent 92, Glass 38.5, Roundness 8.1 (only the gap), At most a tour 51.6; the mark
-  is 37.9 px. So Glass and Roundness have no room for the word anywhere on their line.
-- The CSS way: **one placement pass, the mark out of the label's flow while measured** (`kVariesPlace`, editor/kit.js): after every
-  Editor draw (shell.js renderEditor, after its listeners: the ▶ is demo.js's) and on a foldout's opening, each label mark is taken
-  out of flow (absolute, its static position), the label's lines read once, and it is put in the first spot that adds no line and
-  covers nothing:
-  1. **after the label** (in flow, as today) when the label's line has room for it (predicted width <= the label's room);
-  2. **at the edge**: absolute, its right edge 4 px before the control (over the gap), centred on the label's line, when 3 px clear
-     of the words, chips and the ▶;
-  3. **a dot**: the same mark as a 6 px outlined ring centred in the free space (the gap at least), its tooltip unchanged.
-  Unity: CalcSize of the label's words + labelWidth decide the same three spots in DrawEditorRow (no pass).
-- A word in a table: its marks ("varies", then the ⚠) sit after the row's name in the label cell (Says), on its line (the cell never
-  wraps), `kWordMarks(box)`: named tables (texts.js txPanel, lenses.js, the jokes in guidance/editor.js); a numbered table (a 22 px
-  "#" cell: guidance Says variants, autotour intro lines, tour-end questions) keeps kWords' o.cell, its marks now at the start of the
-  box's cell on the box's first line (.kwcell, flex) instead of floated above it. The cell's ⚠ alone added 15 px at HEAD: fixed too.
-- The ratio: `rowWarn` gives no row-level ⚠ to a control of several declared fields (each cell draws its own; kCtrlHasOtherPath).
+## The 30 files (class after the alone rerun; fix; green alone on the final tree)
+| file | class | fix | green |
+|---|---|---|---|
+| test10t | Stale (P3.5b6, call 42 b) | --u-warn joins the Editor's own colours | yes |
+| test10n | Stale data (P3.5b7-b7c) | script.json re-exported (569) | yes |
+| test10k | Bug (P3.5b6: data-tag shared by kTags and Lenses) | lenses.js `data-topic`; test selector | yes |
+| test8m | Bug (same) + Stale (P3.5b4 one box) | the same; 3 name boxes | yes |
+| test10x | Stale (P3.5b6: a row part) | [once] finds a row part by its own mark | yes |
+| test11j | Stale (P3.5b5: publish.py imports voicebench/pack.py) | the temp copy holds pack.py | yes |
+| test11l | Stale (P3.5b7: Expert's promise words) | base re-recorded (diffed tag by tag vs e059a53) | yes |
+| test9q | Stale (13.0: Fun's promise) + Decision D1 | 13.0 as Fun; the score waits for its callback | no (D1) |
+| test9qs | Decision D1 | - | no |
+| test9e | Stale (P3.5b7b, P3.5b7) | words' button; wordFor | yes |
+| test9r | Stale (P3.5b7, P3.5b7c) | GONE rows named; A returning visit; PT · Expert cell | yes |
+| test8l | Stale (P3.5b3b) | 7 words | yes |
+| test8h | Stale (P2, e7a94bf) | 12 words | yes |
+| test8j | Stale (P3.1 / P3.4 dim on tokens) | the dim's alpha and reach | yes |
+| test9m | Stale (P3.4 slot, Message; P3.5b7) + Bug (the scene's toast line) | scenes.js .ts-message__sub; selectors | yes |
+| test9n | Stale (P3.5b7, call 43 a) | sample On the bar | yes |
+| test9f | Stale (P3.5b7) + Decision D2 | wordFor | no (D2) |
+| test11e | Stale (P3.4 f4aae3c: the Play's disc) | read the disc | yes |
+| test9k | Stale (P3.5b7c, P3.5b7) | no cap / gap; hunt tags; preset call gone; 15-min summary | yes |
+| test9l | Stale (P3.5b7) + Timing (FULL's real clicks) | wordFor | yes |
+| test10z | Bug (P3.4: inline 18 px on the bar's icons) | sections.js sicon without a size there | yes |
+| test9se | Decision D2 | - | no |
+| test9sc | Decision D2 | - | no |
+| test9g | Stale (P3.5b7) | 80 rows (aud rows are tags); wordFor | yes |
+| test10a | Timing ([focus] FULL only; [opening] 12 frames) | - | no (timing) |
+| test9h | Stale (P3.5b7) + Decision D2 + Timing ([room]) | wordFor | no |
+| test9x | Stale (P3.5b7b) + Timing ([promise]) | words' button | no (timing) |
+| test9z | open (hop bubble, 21 px first frames) | - | no |
+| test9w | open (Poll, scroll; red in earlier FULLs) | - | no |
+| test9ea | Stale (P3.4 rows) | BEFORE rows | yes |
 
 ## Steps
-- [x] 1 HEAD copy on 8644 (pid 2900); probe before (probe_head.json).
-- [x] 2 kit.js (kVariesPlace, kVariesSpot, kLabelRects, rowWarn + kCtrlHasOtherPath, kWords' cell marks, kWordMarks), kit.css,
-      shell.js (the call), texts.js (txInputs named), lenses.js, guidance/editor.js (jokes). build 0/0/0/0.
-- [x] 3 Look: captures before (8644) / before_off / after (8642), mosaics/ (6). Offsets of the rows below: App +7 (under Roundness),
-      +14 (under Glass) -> 0; Guide +13.5 (under At most a tour), +31.9 (under Says) -> 0; every tab's rows: after with marks = HEAD
-      without, max 0.0 px.
-- [x] 3b A numbered word table (guidance Says variants): its row took a second ⚠ from the box's data-kwempty: a cell-mode box
-      carries none (call 47 c, the ratio's rule). Rows 69.2 px with marks (HEAD 87.6).
-- [x] 4 test11u: [height] x3, [warn], [cost] with the pass: 17 PASS. MUTATE=height: [height] 2 red; MUTATE=warn: [warn] red;
-      MUTATE=1: 8 red ([varies] 5, [height] 2, [warn] 1). test11u's markOf and test11r's pick read the tr. [warn]'s set-up writes the
-      empty cell (an emptied number field writes nothing: shell.js numChange; open).
-- [x] 5 Reruns alone: test11q 23 PASS, 11r 29, 9p 62, 9i 34 green; 11n 30/31 (its [warn] timing 1.127) then green alone 31/31
-      (0.938). Self-tests: app ok=64 behaviour=132 bad=0; guide ok=97 behaviour=1278 bad=0.
-- [x] 6 Docs: EDITOR_INDEX v2.3.20, PROTOTYPE_STRUCTURE (kit.js line), README (test11u), merge plan "P3.5b8b done", this tracker.
-- [x] 7 Stopped 8644 (pid 2900, mine); 8642 and 8643 untouched.
+- [x] 1 Reruns alone on HEAD (all 30), the table
+- [x] 2 Stale fixes in tests, each rerun alone
+- [x] 3 Bug fixes in src/ (lenses.js, sections.js, scenes.js), build 0, nav bar captures before / after identical
+- [x] 4 Data: script.json re-export
+- [x] 5 Mutations (10x MUTATE2, 11j, 9r, 11l, 9m, 10k, 11e, 10t: red), self-tests every tab bad=0 (10.9 min), build 0 (mut/)
+- [x] 6 Docs: README notes (9r, 10x, 11j), PROTOTYPE_STRUCTURE (sections.js, lenses.js), merge plan "P3.5b9 done", this tracker

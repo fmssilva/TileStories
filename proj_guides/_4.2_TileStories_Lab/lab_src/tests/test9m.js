@@ -171,15 +171,18 @@ const url = labUrl('#probe');
   lap('before 9');
   // ---------- 9. Settings › The guide's link; Fewer like this's toast; the rest as before ----------
   await fresh('ui.view="card";ui.stop="half";renderPhone(false);setOverlay("settings",true);renderPhone(false)');
-  const st = await R('var v=ph.querySelector(".vset"),t=v&&v.querySelector(".vtips .vtry"),a=v&&v.querySelector(".vtips .vagain");[!!t,t&&t.textContent.indexOf("Things to try")===0,!!(a&&t&&a.compareDocumentPosition(t)&4),Math.round(t.getBoundingClientRect().height*ph.offsetHeight/ph.getBoundingClientRect().height),v.querySelectorAll("[data-gdpref]").length]');
+  // Things to try is the guide's slot's own button after the Tips group (settingsSlot.guide, merge P3.4: no longer inside .vtips)
+  const st = await R('var v=ph.querySelector(".vset"),t=v&&v.querySelector(".vtry"),a=v&&v.querySelector(".vtips .vagain");[!!t,t&&t.textContent.indexOf("Things to try")===0,!!(a&&t&&a.compareDocumentPosition(t)&4),Math.round(t.getBoundingClientRect().height*ph.offsetHeight/ph.getBoundingClientRect().height),v.querySelectorAll("[data-gdpref]").length]');
   await p.locator('#ph .vset [data-gdpref="tips|off"]').click(); await W(150); const st2 = await R('[gdPrefs().tips,!!ph.querySelector(".vset .vnote")]'); await R('gdPrefs().tips="all";renderPhone(true)');
-  ok('Settings › The guide: Things to try › after Show the tips again (44 px); Tips, its other rows and Games on the tour (round 12) (Off by a real click, its note)', st[0] && st[1] && st[2] && st[3] >= 44 && st[4] === 7 && st2[0] === 'off' && st2[1], [st, st2]);
+  // the guide's rows are the Settings' own segment and switches since merge P3.4 (333c855): Tips' 3 choices, Tips stay, Games: 5 controls
+  ok('Settings › The guide: Things to try › after Show the tips again (44 px); Tips, its other rows and Games on the tour (round 12) (Off by a real click, its note)', st[0] && st[1] && st[2] && st[3] >= 44 && st[4] === 5 && st2[0] === 'off' && st2[1], [st, st2]);
   await fresh('G.gd.manual=true;P.gdVisitor.visit.lastEnd=null;var it=gdItems().filter(function(x){return x.id==="tapmarker"})[0];gdStart(it,"test")');
   await R('gdAskFewer()'); await p.locator('#ph [data-gdfewer="yes"]').click(); await W(150);
-  const fa = await R('var t=ph.querySelector(".gdtoast");[!!t,t&&t.querySelector("span").firstChild.textContent,t&&(t.querySelector(".gdtoast-try")||{}).textContent,!G.gd.cur,!!P.gdVisitor.visit.fewer.start,gdVM("tapmarker").how]');
+  const fa = await R('var t=ph.querySelector(".gdtoast"),w=t&&t.querySelector(".ts-message__text");[!!t,w&&w.firstChild.textContent,t&&(t.querySelector(".ts-message__sub")||{}).textContent,!G.gd.cur,!!P.gdVisitor.visit.fewer.start,gdVM("tapmarker").how]');
   await fresh('G.gd.manual=true;gdKindById("content").on=true;var it=gdItems().filter(function(x){return x.id==="tourof"})[0];gdStart(it,"test")');
   await R('gdAskFewer()'); await p.locator('#ph [data-gdfewer="yes"]').click(); await W(150);
-  const fc = await R('var t=ph.querySelector(".gdtoast");[!!t,!(t&&t.querySelector(".gdtoast-try")),!!P.gdVisitor.visit.fewer.tours]');
+  const fc = await R('var t=ph.querySelector(".gdtoast");[!!t,!(t&&t.querySelector(".ts-message__sub")),!!P.gdVisitor.visit.fewer.tours]');
+  // the toast is the Message since merge P3.4a2 (components/messages.js): its words .ts-message__text, its smaller line .ts-message__sub
   ok('Fewer like this on an App tip (Tap a marker): the toast and its line "You can always find these in Things to try."; on a Content item (A tour of …): the toast without it; each group rests for the visit as before',
     fa[0] && fa[1] === 'OK, fewer like this for now.' && fa[2] === 'You can always find these in Things to try.' && fa[3] && fa[4] && fa[5] === 'fewer' && fc.every(Boolean), [fa, fc]);
 
@@ -203,8 +206,9 @@ const url = labUrl('#probe');
   await p.locator('[data-fo="gd:overall"] [data-set="@D.guidance.tryMenu"][data-v="true"]').click(); const r2 = await until('!!ph.querySelector(".gdtry")', 4000);
   ok('...pressed by real clicks: Hidden, the ✦ menu without it; Shown, the menu with it, then the sheet', r1 && r2, [r1, r2]);
   await R('LAB.rowDemo=false;gdTryClose();gdChip(null);D.guidance=JSON.parse(window.__g0)');
+  // a feature's row and answer are content words since merge P3.5b7 (Language · Audience): their PT read through the cell
   ok('The words and their owners: Things to try\'s own (Overall), each feature\'s row and answer the item\'s that teaches it, in both languages; the Pause the guide row in App › The guide (pulled only)',
-    await R('TXOWN.gd_try==="gd:overall"&&TXOWN.gd_fewer_try==="gd:overall"&&TXOWN.gd_try_ba==="gd:i:ba"&&TXOWN.gd_tryhow_pause==="gd:i:pause"&&TXOWN.gd_try_card==="gd:i:tapmarker"&&["card","view","menu","locate","navbar","ba","strip","pause"].every(function(f){return D.words.tx["gd_try_"+f].pt&&D.words.tx["gd_tryhow_"+f].pt})&&gdGroupById("guide").pulled===true&&gdItems().every(function(x){return x.id!=="pause"})&&gdDefs().some(function(x){return x.id==="pause"})'));
+    await R('TXOWN.gd_try==="gd:overall"&&TXOWN.gd_fewer_try==="gd:overall"&&TXOWN.gd_try_ba==="gd:i:ba"&&TXOWN.gd_tryhow_pause==="gd:i:pause"&&TXOWN.gd_try_card==="gd:i:tapmarker"&&["card","view","menu","locate","navbar","ba","strip","pause"].every(function(f){return wordFor(D.words.tx["gd_try_"+f],"pt")&&wordFor(D.words.tx["gd_tryhow_"+f],"pt")})&&gdGroupById("guide").pulled===true&&gdItems().every(function(x){return x.id!=="pause"})&&gdDefs().some(function(x){return x.id==="pause"})'));
 
   lap('before 11');
   // ---------- 11. the four scenes in Ask Azu's console, pressed as the developer does ----------

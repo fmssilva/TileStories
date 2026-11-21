@@ -66,9 +66,9 @@ const url = labUrl('#probe');
 
   // ---------- [onoff] ----------
   await R(reset + ';ui.tab="places";ui.level=9;ui.op={};renderEditor();""'); await W(400);
-  const tag = await R('var b=ed.querySelector("[data-onoff][data-tag][data-v=\\"true\\"][aria-pressed=\\"false\\"]");b?b.dataset.tag:""');
+  const tag = await R('var b=ed.querySelector("[data-onoff][data-topic][data-v=\\"true\\"][aria-pressed=\\"false\\"]");b?b.dataset.topic:""');
   s0 = await steps();
-  if (tag) await tap(`#ed [data-onoff][data-tag="${tag}"][data-v="true"]`);
+  if (tag) await tap(`#ed [data-onoff][data-topic="${tag}"][data-v="true"]`);
   const q = tag.split('|');
   ok('[onoff] Specific Marker › Lenses: a block\'s topic On (a keyed On / Off segment, a real click): D.wall.tags has it, one step', !!tag && (await R(`(D.wall.tags["${q[0]}"]||[]).indexOf("${q[1]}")>=0`)) && (await steps()) === s0 + 1, tag);
   await undo(); ok('[onoff] ...Undo: off again', !(await R(`(D.wall.tags["${q[0]}"]||[]).indexOf("${q[1]}")>=0`)));

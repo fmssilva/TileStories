@@ -173,7 +173,8 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   for (const [l, m] of LOOKS) {
     await prof(l, m);
     await R('closeOverlays();goScreen("card",{stop:"full"});D.guide.panel="dock";D.guide.look="paper";P.guide.mute=true;D.guide.voice.set="device";startTour({id:"g2"});ui.dockH="peek";renderGuide();""'); await W(900);
-    const r = await J('(function(){var pl=ph.querySelector(".gd-play"),d=ph.querySelector(".gdock"),c=function(e,k){return e?getComputedStyle(e).getPropertyValue(k):"(none)"};return JSON.stringify({play:c(pl,"background-color"),playInk:c(pl,"color"),ink:c(d,"color"),font:c(d,"font-family").slice(0,30),icon:!!(pl&&pl.querySelector("svg.ts-icon--fill"))})})()');
+    // the Play is the main icon button since merge P3.4 (f4aae3c): its disc holds the accent and its ink
+    const r = await J('(function(){var pl=ph.querySelector(".gd-play"),pd=pl&&pl.querySelector(".ts-ibtn__disc"),d=ph.querySelector(".gdock"),c=function(e,k){return e?getComputedStyle(e).getPropertyValue(k):"(none)"};return JSON.stringify({play:c(pd,"background-color"),playInk:c(pd,"color"),ink:c(d,"color"),font:c(d,"font-family").slice(0,30),icon:!!(pl&&pl.querySelector("svg.ts-icon--fill"))})})()');
     const want = { play: await tok('background-color', '--ts-accent'), playInk: await tok('color', '--ts-on-accent'), ink: await tok('color', '--ts-ink'), font: (await tok('font-family', '--ts-font-body')).slice(0, 30) };
     dk.push({ look: l, mode: m, r, ok: r.play === want.play && r.playInk === want.playInk && r.ink === want.ink && r.font === want.font && r.icon });
     await R('stopTour();""');

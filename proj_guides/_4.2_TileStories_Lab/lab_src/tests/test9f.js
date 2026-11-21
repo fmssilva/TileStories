@@ -134,7 +134,8 @@ const url = labUrl('#probe');
     ok(`Ask about the view (${dark ? 'dark' : 'light'}): at 60 s or later, beside the ✦ (the way into Ask about the view): the ring round it, Azu pointing at it; 2 lines at most, 7:1, 0 px over words, not over the ✦ or the bar, 44 px`, tg[0] === 'askview' && tg[1] && tg[2] && tg[3] === 0 && tg[4] >= 60000 && l[0] <= 2 && l[1] >= 7 && l[2] === 0 && l[3] === 0 && l[4] === 0 && l[5] >= 44 && l[7] === 'Ask me about anything you see.', [tg, l]);
   }
   await R('P.profile.mode="phone";P.profile.lang="pt";renderAll(true)'); await W(200); const lpt = await R(look());
-  ok('...in Portuguese: its words from Languages & Terms, 2 lines at most', lpt[7] === await R('D.words.tx.gd_askview.pt') && lpt[0] <= 2 && lpt[2] === 0, lpt);
+  // the tip's PT words: its word's cell for the audience now (a guidance word is a content word, Language · Audience, since merge P3.5b7)
+  ok('...in Portuguese: its words from Languages & Terms, 2 lines at most', lpt[7] === await R('wordFor(D.words.tx.gd_askview,"pt")') && lpt[0] <= 2 && lpt[2] === 0, lpt);
   await R('P.profile.lang="en";renderAll(true)');
   await R('var b=ph.querySelector(".gdbub button[data-gdbub]");gsTouch(b)'); await W(300);
   const tapA = await R('[overlayOn("ask"),gdEverOf(P.gdVisitor,"askview").done,gdEverOf(P.gdVisitor,"askview").acted,P.gdVisitor.used.view!=null,!G.gd.cur]');

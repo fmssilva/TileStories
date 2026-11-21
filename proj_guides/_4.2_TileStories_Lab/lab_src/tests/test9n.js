@@ -74,7 +74,8 @@ const url = labUrl('#probe');
   t('Card › Sheet › Tap outside closes ▸: a tap on the camera closes the card, the wall ringed', await label('card', 'D.card.cardCfg.tapOutside'), /^card\/closed$/, /#wall/);
   // 2 · Sections
   t('Sections › Section start › Style = Wave (change, a select): the Stories section\'s start ringed', await change('card', 'D.card.secCfg.start', 'wave'), /^card\/full$/, /sec:stories"\] \.ts-opener__strip/); await R('D.card.secCfg.start=scopeFull("D.card.secCfg.start","tiles")');
-  t('Sections › Stories › Shown ▸ (a section row): that section ringed', await label('card', 'D.card.sections.1.shown'), /^card\/full$/, /sec:stories/);
+  // a section's Shown is its tags since merge P3.5b7 (call 43 a: the kTags widget, no keyed control); On the bar is the section's keyed row
+  t('Sections › Stories › On the bar ▸ (a section row): that section ringed', await label('card', 'D.card.sections.1.onBar'), /^card\/full$/, /sec:stories/);
   // 3 · Blocks & Components
   t('Blocks › Quick Facts › Look = Chips (change, a block\'s option): that block in view, ringed', await change('card', 'D.card.blockDefs.Quick Facts.o.look', 'chips'), /^card\/full$/, /b_facts/);
   await W(450); const qf = await inView(); S_.push(['...the block is in view on the sheet', qf, qf]); await R('D.card.blockDefs["Quick Facts"].o.look="grid"');

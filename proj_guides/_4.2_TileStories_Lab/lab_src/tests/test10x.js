@@ -64,10 +64,14 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
     ok(`[plan] ${t}: every row (${r[0]}) and editable table cell (${r[1]}) sits on a node of this tab; nothing in "Not placed yet"`, r[2].length === 0 && !r[3], r[2]);
     ok(`[plan] ${t}: the nodes drawn in ED_NODES' order (${r[5].join(' ')}), each node's placed parts in ED_PLAN's order`, JSON.stringify(r[4]) === JSON.stringify(r[5]) && r[6].length === 0, { drawn: r[4], order: r[6] });
     // every part ED_PLAN places on this tab is drawn exactly once, on its node (no silent drop, no copy); a part drawn only on a
-    // condition (a row by a key pattern, a foldout made here from rows, a tail) is not counted
+    // condition (a row by a key pattern, a foldout made here from rows, a tail) is not counted. A part is found by its foldout
+    // (data-fo = its id) or, when it draws a row and no foldout (merge P3.5b6: 3.3.1's tags:place, the place's Shown), by the first
+    // data-* mark of its own drawing (the row's kTags widget, data-tags="p:<place>")
     const once = await R(`var tab=${JSON.stringify(t)},bad=[];ED_NODES.filter(function(n){return n.tab===tab&&!n.planned}).forEach(function(n){
         (function walk(ps){(ps||[]).forEach(function(q){if(!q||typeof q!=="object")return;var id=q.all||(q.fo&&!q.parts?q.fo:null)||q.part||null;
-          if(id){var els=ed.querySelectorAll('[data-fo="'+cssq(id)+'"]'),at=els[0]&&els[0].closest("[data-node]");if(els.length!==1||!at||at.dataset.node!==n.id)bad.push(n.id+" "+id+" x"+els.length+(at?" on "+at.dataset.node:""))}
+          var sel=id?'[data-fo="'+cssq(id)+'"]':"";if(id&&q.part&&!q.all&&ED_PARTS[q.part]){var h=ED_PARTS[q.part](),tmp=document.createElement("div");tmp.innerHTML=h;
+            if(!tmp.querySelector(sel)){var mk=[].filter.call(tmp.querySelectorAll("*"),function(e){return[].some.call(e.attributes,function(a){return/^data-/.test(a.name)})})[0],a=mk&&[].filter.call(mk.attributes,function(a){return/^data-/.test(a.name)})[0];sel=a?"["+a.name+'="'+cssq(a.value)+'"]':sel}}
+          if(id){var els=ed.querySelectorAll(sel),at=els[0]&&els[0].closest("[data-node]");if(els.length!==1||!at||at.dataset.node!==n.id)bad.push(n.id+" "+id+" x"+els.length+(at?" on "+at.dataset.node:""))}
           walk(q.parts);walk(q.add)})})(ED_PLAN[n.id])});bad`);
     // a row by its key: a path of D (a key relative to the item picked, motion.* or o.*, is each item's own); no exception (DC37: 7.5's
     // Ask about the view shows What's in view's switch as a reference row)
