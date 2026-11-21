@@ -1,0 +1,147 @@
+<title>App Screens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P4.3, the last of P4</p>
+<h1>The App's screens around the wall</h1>
+<p class="lede">The Lab now has W's remaining App screens. Start opens the app. Choose, the first page, asks for the look, who is exploring and how long, and it is the same page as B's First pages: one set of pages, defined once. You holds the visit, the saved places, the album and Settings, and Settings uses W's areas, with The guide among them. The album counts a place as found when its card opens. The round also brings in your four calls on P4.2: the bar Explore · ✦ · You, labels that make room for each other, Explore with every place, and the Lab's preview bar outside the phone.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">5</div><div class="sl">new screens: Start, Choose, You, Settings in areas, the album</div></div>
+<div class="stat"><div class="sv">1</div><div class="sl">set of first pages: Choose replaces B's "Who's exploring?" page</div></div>
+<div class="stat"><div class="sv">~30</div><div class="sl">checks in the new test11y, each of its 7 sections red under its mutation</div></div>
+<div class="stat"><div class="sv">bad = 0</div><div class="sl">the self-test on every tab, after one fix</div></div>
+</div>
+<ul class="how">
+<li><strong>Build:</strong> every check is at 0. The wall's budget is still 12 of 12.</li>
+<li><strong>Tests:</strong> test11y passes. Eleven reruns are green, among them test11x, test11w, test11s (fixed) and test10z. One check in test9s is red, and it is red at the commit before this round too: the ✦ menu sits 4 px past the right edge on the Ribeira wall.</li>
+<li><strong>Now running:</strong> the FULL run that closes P4, on a separate copy. The Lab is then published as v22.</li>
+</ul>
+</div>
+
+<h2>1 · The screens</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Start: Premium and Playful, light and dark</h3><span class="rec r-ok">built</span></div>
+<p class="prob">W's opening screen: the panorama, the name, one line, the loading tiles and Start. In Premium the loading line ("Painting the tiles…") is too faint on the dark ground. That fix rides along with the next round.</p>
+<div class="wide"><img src="screens_1/start.jpg" alt="Four Start screens over the darkened panorama: Lisbon before 1755, TileStories, a line, five loading tiles and a Start button, in navy and yellow." width="1590" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Choose, the first page</h3><span class="rec r-ok">built</span></div>
+<p class="prob">One page asks for the look, who is exploring, how long and what the visitor loves. Each answer sets the scope bar's option, so the Editor follows it. An Editor option splits it into one question per page (the third phone shows the last of those pages).</p>
+<div class="wide sm2"><img src="screens_1/choose.jpg" alt="The Choose page in Premium light and Playful dark: Pick a look, Who's exploring, How long do you have; then the last page of the one-question-per-page layout with Let's go and Skip." width="1190" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>You, and Explore with every place</h3><span class="rec r-ok">built</span></div>
+<p class="prob">You (Premium "Your visit", Playful "Your adventure"): the visit's options with Change, then found, saved and stickers, the saved places (On tap's Save lands here), the album and Settings. Explore now lists all seven places, and the ones not ready carry Coming soon.</p>
+<div class="wide sm2"><img src="screens_1/you.jpg" alt="You in Premium light and Playful dark, with counts, saved places and Settings; Explore listing seven places, two marked Coming soon." width="1186" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>Settings in W's areas</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The areas are Your visit, Look and reading, The guide, and Sound and motion. The guide group is B's, now one area among W's. In Playful the wider letters make some segmented rows fall back to lists (Speed, Text size). That is the components' fit rule, and it works as built.</p>
+<div class="wide"><img src="screens_1/settings.jpg" alt="Settings in four looks: Your visit with Who's exploring, How long, Anything you love; Look and reading; The guide with voice, speed, captions and music." width="1590" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>The album, and the sticker</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The album groups the places in small sets ("Up on the hill, 1 of 3"). A place is painted in when its card opens. The sticker note says so on the wall. A Coming soon place does not count. The sticker shows the place's photo for now, not W's tile art or Azu cheering.</p>
+<div class="wide"><img src="screens_1/album.jpg" alt="The tile album in Premium light and Playful dark with found and empty slots; the wall with the New sticker! You found Castle hill note, in two looks." width="1590" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1f</span><h3>Labels make room, the bar is Explore · ✦ · You, and the preview bar is off the phone</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Left: before this round. The preview bar covers the search, and "Arched gate" and "Arcaded house" sit on each other. Right: after. The labels use 2.5 Displacement and stay between the search and the bar. A label whose place is under the chrome hides. The search now says "Search or ask".</p>
+<div class="wide sm2"><img src="screens_1/labels.jpg" alt="Before: the Lab's dark preview bar over the search, overlapping labels at the bottom left, a Settings button in the bar. After: a clear search, labels apart, You in the bar." width="790" height="844" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>When Start shows</h3><span class="rec r-ok">recommended: first run only</span></div>
+<p class="prob">Today Start shows at every launch, and the visitor taps Start each time. Behind it the app loads the wall either way.</p>
+<ul class="opts">
+<li class="best"><b>Start with its button on the first run only.</b> Later launches show it as a loading screen, which hands over by itself.</li>
+<li><b>At every launch, with the button,</b> as built.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Sounds and vibration</h3><span class="rec r-ok">recommended: two switches</span></div>
+<p class="prob">W had two switches, Sounds and Vibration. B had one, and that one is kept for now inside Sound and motion. The Editor's 1.4 Feedback already keeps the haptics and the sounds apart.</p>
+<ul class="opts">
+<li class="best"><b>Two switches,</b> as in W, matching 1.4.</li>
+<li><b>One switch,</b> as built.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P4.3 (commit f51150e). The Editor rows sit on 1.3 (Start, Onboarding › Choose, Settings and You, the album, the action bar), 2.5 Displacement and 3.1. The Architect's calls: Choose replaces B's "Who's exploring?" page with no alias; the First pages' foldout moves from Guide › 7.4 to 1.3 › Onboarding, its owner, in the next round; a Coming soon place is never "found"; the Lab places labels with Candidate Position, and Unity's three placement methods are all options. Still to build: Highlight my interests (W's glow), "Show the first tips again" in Help, and the two-column Settings for tablets.</p>
+</div>
