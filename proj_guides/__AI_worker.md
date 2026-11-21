@@ -19,40 +19,45 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b8 ("varies" on every row that varies), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P3.5b8b ("varies" never makes a row taller), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** b1 to b7c are done (commit 0ebd374). This short round, b8, is the last before FULL. It comes from call 46 (c, d).
+**P3.5b is the scope bar.** b8 (commit 172f60d) put a passive "varies" mark on every Editor row whose declared field differs across its cells (`editor/kit.js`: `row`, `rowVaries`, `.rvaries` in `kit.css`). Its review (`design_review/scope_bar_11.html`, D1) found one layout fault. This short round fixes it (call 47).
 
-**Why.** A declared field holds one value per option of the dimensions it varies by (a design option by Style · Mode, a word by Language · Audience, At most a tour by Visit length, Talkativeness by Audience · Visit length). The Editor row shows only the cell of the scope bar's options. Nothing tells the author that the other options hold a different value. b7c built a passive mark for this, `kVaries` (`editor/kit.js`): a small "varies" label after the row's label, with a tooltip that lists each cell. Only the two Talkativeness rows use it. The developer wants it on every row that varies.
+**The fault.**
+- **A long label:** in 7.3, the label "At most a tour", its ▶ demo button and "varies" do not fit in the label column. The mark wraps to a second line, the row grows by about 13 px, and every row below moves down.
+- **A word box in a table cell** (7.4 › a tip's Says): the mark sits above the box and adds a line.
 
-**The rule (call 46 c):**
-- **"varies" shows after a row's label when that row's declared field holds different values across the options it varies by.** It is passive: no button and no click. Its tooltip lists each cell, naming the options in words (`scopeOptsName`) and showing the value, or "empty".
-- **One place, like the ⚠:** `row()` already adds the empty-cell ⚠ by itself from the control's path (`rowWarn`, `ROW_PATH`, `KW_EMPTY`). Add "varies" the same way, so every tab gets it without per-tab code.
-  - The Talkativeness rows' hand-passed `kVaries(...)` then goes, unless a row shows several fields as one (the ratio's table), which keeps passing its paths.
-  - Name every other row that shows several fields.
-- **A word** varies when its Audience cells differ. Each language always has its own words, so Language alone never marks a word "varies". Say how the word box shows it (beside its label, like a row).
-- **One mark per meaning:**
-  - The kit already has marks on declared rows: the ⚠ (empty cell); `lookMark`'s "own" (a look has its own value over Premium, with ↺); the `.sct` class.
-  - Audit them first (in STEP 1's plan) and make "varies" sit with them consistently, with no two marks saying the same thing on one row. If `lookMark` already says that a design row differs by Style, state which one stays and why.
-- **Unity:** a small label after the field's label in the POI Editor, its tooltip the cells. Name the path.
+**The rule (call 47 b, c):**
+1. **"varies" never makes a row taller.** A row's height with the mark equals its height without it, on every tab, at the Editor's width.
+   - When the mark fits after the label (and its ▶), it stays there.
+   - When it does not fit, it goes into the free space before the control, on the same line (e.g. the label column's right edge, or overlapping the gap between the label and the control). It must never cover the label's words, the ▶ or the control.
+   - Choose one CSS way and state it in STEP 1's plan (e.g. the label as a flex row whose text may wrap but whose mark is absolutely placed, or a grid column). Do not shorten or truncate any label.
+2. **A word box:** the mark sits beside the box's label ("Says"), on its line, never above the box. The same applies to the word's ⚠ if it adds a line today: say whether it does, and fix it the same way only if it does.
+3. **The ratio table's ⚠ shows once**, in its cell, not again beside the row's name (`rowWarn` takes the table's first path). A row that passes its own mark for several fields (the ratio) takes no row-level ⚠ from its control.
+4. **Unity:** name the path (e.g. the label's rect with the mark right-aligned in the label column, `EditorGUIUtility.labelWidth`).
 
-**The model:** in `_4.2_Lab_Merge_Plan.md` §5, read calls 33 (c), 34, 45 and 46, and the "P3.5b7c done" text under item 33.
+**The model:** in `_4.2_Lab_Merge_Plan.md` §5, read calls 46 and 47, and the "P3.5b8 done" text under item 33.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"):
-  - `PROTOTYPE_STRUCTURE.md`: `editor/kit.js` (`row`, `rowWarn`, `kVaries`, `lookMark`) and `core/scope.js` (`scopeDims`, `scopeCells`, `scopeTable`, the word cells);
-  - `lab_src/EDITOR_INDEX.md` v2.3.18: its notes on the ⚠ and the marks.
+  - `PROTOTYPE_STRUCTURE.md`: `editor/kit.js`'s row and marks;
+  - `lab_src/EDITOR_INDEX.md` v2.3.19: its top note on the marks.
 - **Then read:**
-  - `editor/kit.js` (the row, the path controls, the word box);
-  - `core/scope.js`;
-  - `guidance/editor.js` (the two Talkativeness rows);
-  - the tests that check the ⚠ and the marks (grep `rwarn`, `data-warn`, `sct`, `data-varies` in `tests/`).
+  - `editor/kit.js` (`row`, `rowWarn`, `rowVaries`, `kVaries`, the word box);
+  - `editor/kit.css` (`.row`, `.rvaries`, `.rwarn`);
+  - `guidance/editor.js` (the ratio's row);
+  - `tests/test11u.js`.
+
+**FULL is running at the same time** on a git worktree, on port 8643. Do not touch port 8643, the worktree, or any process whose command line names `wt_full_`. Your timed runs share the CPU with it:
+- check the CPU before each run as usual;
+- run your tests one at a time;
+- rerun alone any timing check that fails once.
 
 **Setup:**
 - `python build.py` must show every check at 0: the theme ratchet, `js syntax` and the Unity lint.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b8\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b8b\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
@@ -61,76 +66,68 @@ GATE: Lab.
 - Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md`, step 3 (the tiers, and the paragraph on rounds that change shared code) and step 5.
+- `proj_guides/skills/Feature_Prototyping.md`, steps 3 and 5.
 - `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases.
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `editor/kit.js`, and `core/scope.js` if needed.
-- **Budget:** a short round. If it runs low, stop at a green point and write `p35b8\HANDOFF.md`.
+- **Shared ground:** `editor/kit.js` and `editor/kit.css`.
+- **Budget:** a short round. If it runs low, stop at a green point and write `p35b8b\HANDOFF.md`.
 
-SUBAGENTS: read-only audits only (Sonnet). Useful: every declared path an Editor row shows, by tab, with how many cells differ today.
+SUBAGENTS: none needed. If you use one, read-only only (Sonnet).
 
 WHAT (acceptance), in this order:
-1. **The mark:**
-   - "varies" on every row whose declared field differs across its cells, on every tab, from `row()` (and the word box);
-   - none on a row whose cells are all the same;
-   - words by Audience only;
-   - the marks audited, one per meaning;
-   - the tooltip in words.
-2. **The cost:** each tab's draw stays within its budget, as the ⚠ does (memoise per path where needed). Give each tab's draw time before and after.
-3. **Docs:**
-   - EDITOR_INDEX v2.3.19, with its top note: the mark, where it shows, and which marks stay;
-   - STATE_MAP if it names the marks;
+1. **The rule:**
+   - every row with "varies" has the same height as without it, on every tab, at level 9, with the defaults and with a long-label row marked (7.3 At most a tour changed on Quick);
+   - nothing covers a label's words, the ▶ or the control;
+   - a word box's mark is beside its label;
+   - the ratio's ⚠ shows once.
+2. **Docs:**
+   - EDITOR_INDEX v2.3.20, with its top note;
    - PROTOTYPE_STRUCTURE;
    - README (the tests);
-   - the merge plan's "P3.5b8 done" under item 33;
+   - the merge plan's "P3.5b8b done" under item 33;
    - the tracker.
 
-LOOK (the Editor at its width on its dark skin; mosaics in the scratch folder):
-- **Before and after:**
-  - App › 1.4 (design options, the bar on Premium · Light);
-  - a word box on 7.4 (a tip whose Fun line differs);
-  - 7.3 At most a tour;
-  - 7.4 Overall's Talkativeness.
-- **A row with all cells the same**, showing no mark.
-- **The phone:** no change. Show the pixel diff of one phone capture against HEAD: 0 px.
+LOOK (the Editor at its width on its dark skin; mosaics in the scratch folder), before (HEAD on 8644) and after:
+- 7.3 At most a tour, marked;
+- the quiz promise's Says, marked;
+- App › 1.2 Accent;
+- 7.4 Overall's Talkativeness, with the ratio's App · At the start cell emptied.
+- The rows below the marked row: their tops are the same as on HEAD with the mark off. Give the pixel offsets.
 
 TESTS. Feature tier (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **New checks:** in the test file that already checks the ⚠ on rows (name it), or a new `tests/test11u.js` if none fits.
-  - [varies] With every option's cell the same, a design option's row has no mark. Typing a different value with the bar on Playful (a real key or click) brings "varies" back to that row on Premium too, and its tooltip names both values.
-  - [varies] A word whose Fun line is typed differently (with the bar on Fun) is marked on Expert too. One that differs only between EN and PT is not marked.
-  - [varies] At most a tour changed on Quick marks the row; restoring it clears the mark.
-  - [cost] each tab's draw time against its budget.
+- **In `tests/test11u.js`:**
+  - [height] for every row that shows "varies" on every tab at level 9 (after a real key makes 7.3 At most a tour differ on Quick), the row's height equals its height with the marks hidden;
+  - [height] the mark's rect does not intersect the label's text rect, the ▶ or the control;
+  - [height] the Says box's mark is on its label's line (the box's top is unchanged);
+  - [warn] the ratio's row has one ⚠ when a cell is empty: the cell's;
   - MUTATE:
-    - the mark ignoring the cells (always shown);
-    - Language counted for words.
-- **Rerun alone:** test11t, and the tests that check the ⚠ or the marks (name them).
-- **The self-tests of every Editor tab:** each must be bad=0.
-- **Nothing else.** The Architect runs FULL after this round. List the files you expect FULL to turn red, with the check and why.
+    - the mark wrapping (the old inline placement);
+    - the row-level ⚠ taken from the table's first path.
+- **Rerun alone:** test11u, test11q, test11n, test11r, test9p, test9i.
+- **The self-tests:** the app and guide tabs. Each must be bad=0.
+- **Nothing else.** List the files you expect FULL's next run to turn red, with the check and why.
 - **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
-  - A timing check that fails once is rerun alone before it is called red.
 
 OUT OF SCOPE:
-- Talkativeness's values (approved, call 46 a).
-- The pace's rule (call 46 b).
+- The mark's meaning, its tooltip and where it shows (b8, approved).
 - The scope bar's height.
 - Topics (P4).
 - G38 and G39.
 - Unity.
 
 Stop when:
-- items 1-3 are done;
+- items 1-2 are done;
 - the new checks and their mutations pass;
 - the reruns are green (or explained as red before this round, by running HEAD on 8644);
-- every tab's self-test is bad=0;
-- the captures are named.
+- the self-tests are bad=0;
+- the captures and the offsets are named.
 
 Final report:
-- STEP 1's plan (short), with the marks audit;
-- the files changed, by item;
-- how many rows show "varies" on each tab with the defaults;
-- each tab's draw time, before and after;
+- STEP 1's plan (short), with the CSS way chosen;
+- the files changed;
+- the offsets before and after;
 - test counts, and the files you expect FULL to turn red;
 - the mosaics' paths;
 - anything open;
