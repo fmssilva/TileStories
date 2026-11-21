@@ -1,0 +1,181 @@
+<title>Talkativeness Defaults</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P3.5b7c, before FULL</p>
+<h1>How much Azu speaks: the pace and the ratio</h1>
+<p class="lede">Before this round, three things set how much Azu speaks: the Guidance level packages (First visit, Family, Expert…), the Talkativeness multiplier, and a level picked for each audience that silently overrode 7.4. All three are gone. 7.4 › Overall now has one group, <b>Talkativeness</b>, with two settings. Each setting holds its own value for every Audience × Visit length, edited with the scope bar like any other config. The 6 default values below were chosen by design, not copied from the old packages, and they need your approval.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">2</div><div class="sl">settings replace about 20: the pace, and the ratio of App / Content / Fun</div></div>
+<div class="stat"><div class="sv">6</div><div class="sl">Audience × Visit length combinations, each with its own values and a reason</div></div>
+<div class="stat"><div class="sv">2</div><div class="sl">at most, tips starting in any one minute, in all 36 simulated visits (1 on Expert · Deep)</div></div>
+<div class="stat"><div class="sv">44/44</div><div class="sl">checks in test11t (13 red with MUTATE); test9i rewritten, 33/33</div></div>
+</div>
+<ul class="how">
+<li><strong>The pace:</strong> the most often Azu may speak, as "a tip at most every N seconds". It replaces the breathing room, At most a minute and At most a visit. An Essential tip may skip it. After three ignored tips in a row, it doubles for the rest of the visit, as before.</li>
+<li><strong>The ratio:</strong> each kind's weight at the start of the visit and at the end, with a straight line between. It stays a weight in each tip's score, as you chose, not a quota. It replaces the 3-point Mix.</li>
+<li><strong>Gone:</strong> the Guidance level row and its packages, Custom, the Talkativeness multiplier, App › 1.1 Profiles › Audience › Guidance level, and each kind's own cap and gap. A tip is kept from repeating by its own rules (Shows, Again after, Only if, Done when) and by the learning.</li>
+<li><strong>Old configs</strong> are migrated: each audience keeps the pace and ratio it had in force.</li>
+<li><strong>"Remember across visits"</strong>, Show less and the visitor's Tips levels are unchanged.</li>
+</ul>
+</div>
+
+<h2>1 · The Editor</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>7.4 › Overall, the bar on Expert · Classic</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Left, before: Guidance level, Talkativeness, the breathing room, At most a minute, At most a visit, and the Mix in a foldout. Right, after: the Talkativeness group with the pace (50 s), and the ratio as a 3 × 2 table with its curve. Each row carries "varies", because its value differs across the 6 combinations. Hover the mark to see each value.</p>
+<div class="wide"><img src="scope_bar_10/overall_expert.jpg" alt="7.4 Overall before and after, the bar on Expert and Classic: before, Guidance level, Talkativeness, breathing room and limits; after, the Talkativeness group with The pace 50 and The ratio table App 55 to 10, Content 40 to 80, Fun 5 to 10, with a line chart." width="1872" height="693" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>The same, the bar on Fun · Quick</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The ratio shows Fun · Quick's own values: App 60 → 15, Content 25 → 50, Fun 15 → 35. In this capture the pace was set to 20 with a real key, to test that the edit lands in Fun · Quick's cell only. The other 5 cells stay as they were.</p>
+<div class="wide"><img src="scope_bar_10/overall_fun.jpg" alt="7.4 Overall before and after, the bar on Fun and Quick: after, The pace 20 with the varies mark and The ratio App 60 to 15, Content 25 to 50, Fun 15 to 35." width="1872" height="693" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>App › 1.1 Profiles › Audience</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The Guidance level row is gone. An audience no longer picks a package; its values live in 7.4's cells.</p>
+<div class="wide"><img src="scope_bar_10/profiles.jpg" alt="App 1.1 Profiles Audience before and after: before, rows Age band, The mascot, Guidance level, Character; after, the Guidance level row is gone." width="1804" height="221" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · The default values (to approve)</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>The pace and the ratio for each Audience × Visit length</h3><span class="rec r-warn">approve</span></div>
+<p class="prob">The ratio's values are weights: a higher number means that kind is more likely to come first. "Content passes App" is the point in the visit where Content's weight rises above App's (0 is arrival, 1 is after 15 active minutes).</p>
+<div class="tw"><table class="dt">
+<thead><tr><th>Audience · Visit length</th><th>The pace</th><th>App<br>start → end</th><th>Content<br>start → end</th><th>Fun<br>start → end</th><th>Content passes App</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Expert · Quick</td><td>40 s</td><td>60 → 10</td><td>35 → 85</td><td>5 → 5</td><td>0.25</td><td>A short visit for someone who knows what they want. The few App tips that matter come first, then the essential content takes over. 40 s leaves room on a 10-minute visit. Fun stays a trace.</td></tr>
+<tr><td>Expert · Classic</td><td>50 s</td><td>55 → 10</td><td>40 → 80</td><td>5 → 10</td><td>0.18</td><td>Calmer than a family, between Quick and Deep. Content leads from about a fifth of the way in, with a little Fun late.</td></tr>
+<tr><td>Expert · Deep</td><td>60 s</td><td>50 → 5</td><td>45 → 85</td><td>5 → 10</td><td>0.06</td><td>Time to read: the slowest pace, one tip a minute at most. Content is level with App almost from the start and dominant later.</td></tr>
+<tr><td>Fun · Quick</td><td>30 s</td><td>60 → 15</td><td>25 → 50</td><td>15 → 35</td><td>0.50</td><td>Lively but not crowded. At 25 s, three tips fell in one minute of a 10-minute visit, so the pace is 30 s. Fun grows to a third of the weight.</td></tr>
+<tr><td>Fun · Classic</td><td>35 s</td><td>55 → 10</td><td>25 → 45</td><td>20 → 45</td><td>0.46</td><td>A family's lively pace. Fun grows until it matches Content at the end.</td></tr>
+<tr><td>Fun · Deep</td><td>45 s</td><td>50 → 10</td><td>30 → 50</td><td>20 → 40</td><td>0.33</td><td>Time to read for a family: slower than Classic. Content leads late, with Fun close behind.</td></tr>
+</tbody></table></div>
+<p class="prob"><b>Before, for comparison:</b> Expert ran on the First visit package (15 s from one tip's end to the next, at most 2 a minute), and Fun on Family (12 s). Neither changed with the visit length.</p>
+</div>
+
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>What the visitor gets: 36 simulated visits, 15 minutes each</h3><span class="rec r-ok">measured</span></div>
+<p class="prob">The 6 scripted visitors (First visit, Fast learner, Idle, Tour lover, Expert returning, Fun on a Solemn wall) in each of the 6 combinations, before and after:</p>
+<div class="tw"><table class="dt">
+<thead><tr><th>Kind</th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>App tips</td><td>174</td><td>156</td></tr>
+<tr><td>Content tips</td><td>174</td><td>156</td></tr>
+<tr><td>Fun tips</td><td>93</td><td>68</td></tr>
+<tr><td>Card cues (not tips)</td><td>123</td><td>122</td></tr>
+</tbody></table></div>
+<ul class="how">
+<li><strong>Nothing floods</strong> without each kind's cap and gap. At most 2 tips start in any one minute, as before (1 on Expert · Deep).</li>
+<li><strong>Fun rises by one tip in 6 places,</strong> always late in the visit. For example, Expert · Quick, First visit: 2 → 3. Everywhere else, every kind comes as often or less.</li>
+<li><strong>The Fun audience gets less Fun than before</strong> on a first visit: 4 → 3 in 15 minutes. If Fun should stay at 4, raise its Fun weight at the start.</li>
+<li><strong>"Fun on a Solemn wall" gets 0 Fun tips</strong>, because the wall's mood keeps them out. It had 2 or 3 before.</li>
+</ul>
+</div>
+
+<div class="item" id="d3">
+<div class="ih"><span class="iid">D3</span><h3>The first tip after the opening comes one pace later</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">The opening ("Hi! Point me at the tiles…") starts the pace. So "Tap here." comes one pace after the visit starts: 0:40, 0:50 and 1:00 for Expert (0:24 before), and 0:30, 0:35 and 0:45 for Fun (0:21 before). On the phone, only the simulator's time label changed. The bubble, Azu and the markers are identical, light and dark.</p>
+<div class="wide"><img src="scope_bar_10/phone.jpg" alt="Four phones at the second tip, Tap here with Show less beside Azu over the Ribeira Palace marker: Expert Classic at 0:24 before and 0:50 after, Fun Classic at 0:21 before and 0:35 after; only the simulator chip's time differs." width="1608" height="554" loading="lazy"></div>
+<ul class="opts">
+<li class="best"><b>Keep it (recommended):</b> the opening already tells the visitor to tap a glowing marker. "Tap here." is a reminder for someone who has not done it yet, and one rule (one pace between any two tips) stays simple.</li>
+<li><b>The opening does not start the pace:</b> the first tip may come as soon as the opening closes, plus the Cue room (5 s), so around 0:14 for everyone. Then the pace runs.</li>
+</ul>
+</div>
+
+<div class="item" id="d4">
+<div class="ih"><span class="iid">D4</span><h3>"varies" on every row that varies</h3><span class="rec r-warn">decide</span></div>
+<p class="prob">The Lab had no visible sign that a row holds different values per option, so the builder added one: a small "varies" mark after the label, which lists each value when hovered. No button and no click, just a signal. Only the two Talkativeness rows use it for now. Every other row that varies (a word by Language · Audience, a design option by Style · Mode, At most a tour by Visit length) shows only the bar's value.</p>
+<ul class="opts">
+<li class="best"><b>On every row that varies, in a short round before FULL (recommended):</b> the same signal on every tab, so FULL tests it once.</li>
+<li><b>Only on Talkativeness:</b> leave it as built.</li>
+</ul>
+</div>
+</div>
+
+<h2>3 · Tests and notes</h2>
+<div class="items">
+<div class="item">
+<ul class="how">
+<li><strong>Green, each run alone:</strong> test11t 44/44; test9i 33/33 (rewritten); 9l, 10m, 11p, 9p, 9t, 9ja, 9jb, 9da and 11s. The guide and app tabs' self-tests: bad=0.</li>
+<li><strong>Red but already red before this round</strong> (same failures on the previous commit): 9e, 9f, 9g, 9h, 9x, 9q, 9se. Most are Show less's text from b7b ("Tap here.Show less") and rows removed in b7.</li>
+<li><strong>Expected red in FULL:</strong> test9k, which still checks Fun's old cap and gap. It may also hit 9m and 9s, which depend on the tips' timing.</li>
+<li><strong>"Steady"</strong>, an item's "Along the visit" shape, now holds its weight at the visit's midpoint (0.5) instead of the old middle point (0.3).</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P3.5b7c (commit 0ebd374). The model: calls 44 and 45 in the merge plan. Captures on the Editor's dark skin and the phone at 390 × 844.</p>
+</div>
