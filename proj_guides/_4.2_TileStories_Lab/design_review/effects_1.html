@@ -1,0 +1,113 @@
+<title>Effects Foundation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P4.0, the first of P4</p>
+<h1>One foundation under every effect</h1>
+<p class="lede">Every moving thing in the Lab (the card's motions and effects, the markers' rings, and W's region, point, On tap and Wall Life styles) is now a named <b>look</b>. Each look has a Calm form, a Reduced form, a still and a cost. One resolver gives every effect its values, and one visitor gate can only make an effect quieter. The phone looks the same as before. The Library tab now lists every look with the places that use it. The round also brings in your three decisions: "P", Fewer tips and the Portuguese tour word.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">80</div><div class="sl">looks in 15 kinds, each with Calm, Reduced, a still and a cost</div></div>
+<div class="stat"><div class="sv">9 → 1</div><div class="sl">Reduce Motion gates on effects, now one gate that only lowers</div></div>
+<div class="stat"><div class="sv">37 / 40</div><div class="sl">phone captures pixel-equal before and after (the other 3 are noise)</div></div>
+<div class="stat"><div class="sv">3 / 12</div><div class="sl">the wall's effect budget used</div></div>
+</div>
+<ul class="how">
+<li><strong>Build checks:</strong> a look without Calm, Reduced, a still or a cost fails the build, and so does a wall over its budget. A value read outside the resolver, or an old Reduce Motion gate, fails it too.</li>
+<li><strong>Tests:</strong> the new test11v passes 18/18 and turns red with MUTATE. test9q, test9qs (the Portuguese word game is back), test9f, test11u, test10z and test8j are green. Every tab's self-test is bad=0. Three old hit-area audits (test9se, test9sc, test11t) still check the old Show less and will be updated.</li>
+</ul>
+</div>
+
+<h2>1 · Fewer tips</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>The three looks of Show less, on Premium dark and light</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Top: the checkbox "Fewer tips", the default. Middle: a small outlined button. Bottom: today's link. Each sits at the end of the last line, 13 px against the words' 15, with its own tap area. A tap on the words' middle now does the tip. The look is an Editor option (7.4 › Overall), and so is "On help the visitor asked for" (Off).</p>
+<div class="wide sm2"><img src="effects_1/less_looks.jpg" alt="Tap here. bubbles in navy and cream: with a Fewer tips checkbox, with a small outlined Show less button, and with the underlined Show less link." width="928" height="656" loading="lazy"></div>
+<div class="wide sm"><img src="effects_1/less_long.jpg" alt="A two-line opening tip in four looks, each ending with the Fewer tips checkbox on its last line." width="426" height="512" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>P instead of PROPOSED</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Each Lab addition not yet in Unity shows a small P with the same tooltip. On a tight row, P hides first. Roundness now shows "varies" in place of its P. Glass keeps both. No row on any tab needs the dot any more.</p>
+<div class="wide"><img src="effects_1/depth_p.jpg" alt="App 1.2 Depth and motion: Roundness with varies, other rows with a small P tag, Glass with varies and P." width="886" height="635" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>Library › 5.2 › Looks by kind</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Every look of the wall by kind, with "used by N". A Wall Life look (Birds over the roofs, open here) is edited in place, and the edit reaches the wall's use, with one Undo step. Kinds that live elsewhere (the card's in 4.4, the markers' in 2.4, On tap in 1.3) show "Edit in its home ›". Their drawing on the wall comes in P4.</p>
+<div class="wide"><img src="effects_1/library.jpg" alt="The Library tab, 5.2 Media looks, Looks by kind: 15 kinds, Card effects Edges open with Tile Row, Wall Life open with Birds over the roofs and its sliders." width="940" height="1740" loading="lazy"></div>
+<p class="prob">One fault to fix in the next round: Birds' sliders show code names (count, speed_cm_s, every_min_s). They will read as words: How many, Speed, Every (from / to).</p>
+</div>
+</div>
+<p class="foot">Built on the Lab after P4.0 (commit 7b730f6). The model: call 18 and research/EFFECTS_ORGANISATION.md. The Editor is on its dark skin.</p>
+</div>
