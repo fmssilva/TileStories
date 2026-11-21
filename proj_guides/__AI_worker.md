@@ -19,90 +19,129 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P3.5b9 (FULL repair, the last round of the scope bar), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P4.0 (the effects foundation), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P3.5b is the scope bar.** Rounds b7 to b8b changed the model:
-- b7 and b7b took rows out (Show less text and lines, Water break after, the Fun kind's caps, the old Mascot section);
-- b7c replaced the guidance presets with Talkativeness (call 45 and 46: a pace and a ratio per Audience × Visit length; "breathing room" is now the pace, doubled after three ignored tips);
-- b8 and b8b put "varies" on every row that varies (calls 46 and 47), and that mark joins a row's label.
+**The scope bar (P3.5b) is closed and the Lab is published as v21** (call 48). P4.0 opens P4. It lays one foundation under every effect before W's world and App screens are ported (P4). Model: call 18 and `_4.2_TileStories_Lab/research/EFFECTS_ORGANISATION.md` §1, §5, §7, §8.
 
-FULL ran on b8 (commit 172f60d): 30 test files had failures; every file's mutation turned red (0 missed). The self-test was bad=0. This round makes FULL green on HEAD (b8b, commit 7b24892), or explains each red that stays.
+**The developer's direction (call 48 d):** the Lab is a prototype. It settles design and structure quickly so Unity can be built from it. Keep this round lean: build the shapes and move what exists onto them; no polish beyond what the acceptance asks.
 
-**The reds** (the full lines are in `scratchpad\full_out_172f60d\files.txt`, lines 107 to 161; the line counts in `files.txt` lines 1 to 106):
-- **Probably stale after b7 to b8b** (a row taken out, a renamed row, a label that now holds "varies", a moved foldout): test9e, test9f, test9g, test9h, test9k, test9m (crashed at test9m.js:20), test9n, test9r, test9se, test9x, test9z, test9ea (108 rows vs 109), test9qs (gd13_pt), test8l, test11l.
-- **Red in earlier FULLs too:** test8h, test9l, test9q, test9w.
-- **Tooling and data:**
-  - test10n: voicebench/script.json has 573 lines, the registry 569 (lines taken out in b7 to b7c). Re-export with `export_script.js`; never generate audio (no credits);
-  - test10t: `guide/autotour.css` reads `--u-warn`;
-  - test11j: `publish.py --stage` gives a traceback;
-  - test10x: 3.3.1 tags:place drawn twice;
-  - test10k and test8m: the Lenses tag table and its On / Off.
-- **Looks, hit areas and timing:** test10a (Dim the rest), test8j (Spotlight), test10z (the Navigation Bar's inline style), test11e (the dock's tokens), test9sc (hit areas: tip-opening-wall has a button 366 × 6, mascotoff-wall a button 180.5 × 44).
-- **b8b's builder ran its tests at the same time as FULL's files phase,** so some timing reds may be load.
+**What P4.0 builds:**
+1. **The five layers, one resolver:**
+   - **Look** (`EffectDefinition`): a named look of one effect kind, with:
+     - declared knobs;
+     - a Calm form, a Reduced form and a still;
+     - a cost class;
+     - a default cue.
+   - **Media here** (`EffectUse`): stores only the pick, an intensity (Soft / Normal / Strong; on the wall only, §8.4), a placement and a cue. Another look is a new named look, never per-value overrides.
+   - **Cue** (`EffectCue`): one list (wall found, in view, focus, tap, card open, tour step, guide line, time and date, Button §8.2).
+   - **App policy:** one showcase at a time, at most 3 loops in view, a wall budget.
+   - **The visitor gate:** Reduce Motion, Calm, the look and the audience can only pick a quieter variant. The Lab's Reduce Motion gates (count them in STEP 1) become this one gate.
+   - One resolver, `effectResolve(use, ctx)`, is the only place a played effect's values come from.
+2. **What exists today moves onto it, as data:**
+   - the card's effects and motions (`card/effects.js`, `card/motion.js`, `D.blocks.effects`);
+   - the markers' effects (`world/markers.js`).
+   - W's region, point, On tap and Wall Life styles come in as look definitions, read from the frozen W (`proj_guides/_4.1.2_Prototype/lab_src`). Their drawing on the wall comes in P4.
+   - What the phone shows must not change: captures before and after, pixel-equal or named.
+3. **The Library tab's look half** (the seventh tab, `EDITOR_INDEX.md`): the looks by kind, each with "Used by N" and a link to each use. Editing a look applies it everywhere, with Undo.
+4. **Build checks:**
+   - every look declares Calm, Reduced and a still;
+   - every look declares a cost class;
+   - a wall over its budget fails the build.
 
-**The rule for each red file.** Rerun it alone on HEAD, then give it one class:
-1. **Stale:** the test checks something a later round changed on purpose. Update the test to today's model and cite the round or call that changed it. Keep the measure as strict: never loosen a threshold, never delete a check whose subject still exists. If its subject is gone, remove that check and name it.
-2. **Bug:** the Lab is wrong. Fix it in `src/` at its lowest owner (`.clinerules/00-process.md`, no shims, no aliases). A fix that changes what the visitor or the Editor sees needs a before / after capture.
-3. **Timing:** green when run alone twice. Make it robust only if it failed in an earlier FULL too (wait on the state, not a longer sleep); otherwise name it and leave it.
-4. **A decision:** if a fix needs a design choice (what a row should say, where a thing goes), do not choose. Write the question, its options and your recommendation in the report, and leave the file red.
-
-**The model:** in `_4.2_Lab_Merge_Plan.md` §5, read calls 40 to 47 and the "P3.5b7" to "P3.5b8b done" texts under item 33.
+**Ride-alongs (small, decided):**
+- **Call 49 a:** the Editor's PROPOSED tag becomes one letter, "P", with the same tooltip.
+  - When a row is tight, P is what hides. Never hide the real controls, the ▶ or "varies".
+  - "varies" then fits on App › 1.2 Roundness and Glass, so those rows no longer need the dot. Keep the dot only where even that does not fit, and name those rows.
+- **Call 49 b, Show less:**
+  - It is its own control at the end of the bubble's last line.
+  - Its tap area is its own and never covers the tip's words (`design_review/scope_bar_12.html` shows today's overlap).
+  - Its text is smaller and quieter, never under 4.5:1.
+  - **The Editor option, "Show less look":** a checkbox "☐ Fewer tips" (the default), a small outlined button, or today's link. Each has its ▶.
+  - **A second option:** "On help the visitor asked for", default Off. Off means a pulled tip (How does this work?) shows no Show less.
+  - The phone's words for the checkbox go in Languages & Terms, in EN and PT.
+- **Call 48 b:** the Portuguese tour word "palácio" moves its span to steps 6-7, where it is said twice for both audiences. No text changes. test9q and test9qs then go green.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.3.20.
-- STEP 1's plan is the table of the 30 files: file, failing check, class (after the alone rerun), the fix in one line.
+- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.3.20 (the Library tab, the glossary: Look, Media here, Cue).
+- **STEP 1's plan** covers:
+  - where each effect lives today (file, data, which gate);
+  - the data shapes, with their Unity names;
+  - what moves where;
+  - the Library tab's rows;
+  - the ride-alongs.
 
 **Setup:**
 - `python build.py` must show every check at 0: the theme ratchet, `js syntax` and the Unity lint.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p35b9\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p40\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
-  - To tell whether a red was already red before b7, serve a `git archive` of an older commit on 8644 (for example 0ebd374^ for before b7c).
+  - For "before" captures, serve a `git archive` of HEAD on 8644.
   - Stop every server you start when you finish.
   - Never stop a process you did not start: name each one by its pid before stopping it.
 - Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md`, steps 3 and 5.
-- `.clinerules/00-process.md`, Shared Core Rules.
+- `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases, the lowest owner.
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** the tests, and whatever `src/` file a bug lives in.
-- **Budget:** a long round. If it runs low, stop at a green point and write `p35b9\HANDOFF.md` with the table's state.
+- **Shared ground:** `core/`, `editor/kit.js`, `card/effects.js`, `world/markers.js`.
+- **Budget:** one round. If it runs low, stop at a green point and write `p40\HANDOFF.md`.
 
-SUBAGENTS: none needed. If you use one, read-only only (Sonnet).
+SUBAGENTS: read-only only (Sonnet), e.g. to inventory W's styles.
 
 WHAT (acceptance):
-1. **Every one of the 30 files** is green alone on the final tree, or is in the report as a decision or a timing red, with its reason.
-2. **Docs:**
-   - README (the tests' notes, if a test's meaning changed);
-   - the merge plan's "P3.5b9 done" under item 33;
+1. **The resolver:** every played card effect, card motion and marker effect gets its values from `effectResolve`. A structure check counts the reads outside it at 0.
+2. **One visitor gate:** the old Reduce Motion gates are gone (a check), and the gate can only lower.
+3. **The looks:** W's styles are in as looks. Every look declares Calm, Reduced, a still and a cost class; the build fails without them.
+4. **The Library tab:** the looks by kind with "Used by N". An edit applies everywhere, with one Undo step.
+5. **The phone is unchanged** in the four looks, light and dark: captures before and after.
+6. **The ride-alongs are done:** P, Show less, and the PT word span.
+7. **Docs:**
+   - EDITOR_INDEX v2.4.0, with its top note;
+   - PROTOTYPE_STRUCTURE;
+   - README (the tests);
+   - the merge plan's "P4.0 done" under a new item;
    - the tracker.
-   - EDITOR_INDEX and PROTOTYPE_STRUCTURE only if a fix changes what they describe.
 
-TESTS. Run each changed test file alone. A check you rewrote must turn red with `MUTATE=1` if it has a mutation, or with a one-line break of its subject that you put back (say which).
-- **The self-tests:** every tab. Each must be bad=0.
+LOOK (the Editor on its dark skin, the phone in Premium and Playful, light and dark; mosaics in the scratch folder):
+- the Library tab;
+- App › 1.2 Roundness and Glass, with "varies" and P;
+- the "Tap here." tip with each Show less look, plus a long tip;
+- one card effect and one marker effect, before and after.
+
+TESTS. Feature tier (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
+- **One new test file:**
+  - [resolve] a use's values come from the look plus intensity, and the gate only lowers;
+  - [library] an edit of a look reaches every use, in one Undo step;
+  - [build] a look without Calm fails;
+  - [less] the checkbox is at the end of the last line, its tap area never covers the words' middle, by a real tap on each;
+  - [p] P hides first on a tight row.
+- **Rerun alone:** test9q, test9qs, test9f, test9se, test9sc, test11u, test10z, test8j.
+- **The self-tests:** every tab, bad=0.
 - **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
-- Run the files one at a time. Nothing else runs at the same time this round.
 
 OUT OF SCOPE:
-- New features, and any change to an approved value or default.
-- Topics (P4), G38 and G39.
+- Drawing W's wall, its regions, Wall Life and On tap on the phone (P4).
+- The media records (P5.3).
+- Wall Kits.
 - Unity.
 
 Stop when:
-- item 1's table is complete;
-- the self-tests are bad=0;
-- `python build.py` is at 0.
+- items 1-7 are done;
+- the new checks and their mutations pass;
+- the reruns are green, or explained;
+- the self-tests are bad=0.
 
 Final report:
-- the table of the 30 files (class, fix, green alone yes / no);
+- STEP 1's plan (short), with the Unity names;
 - the files changed;
+- the captures' paths;
+- the test counts, and the files you expect FULL to turn red;
 - the decisions, each with its options and your recommendation;
-- the timing reds left;
 - anything open;
 - the time the round took, and how much of it was tests;
 - one commit message.
