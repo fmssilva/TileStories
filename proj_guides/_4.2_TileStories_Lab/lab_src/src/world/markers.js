@@ -5,8 +5,15 @@ WALLS.ribeira.markers=[{id:"painting",u:.46,v:.52,name:T("The Ribeira Palace","O
   {id:"cathedral",u:.70,v:.47,name:T("Lisbon Cathedral","Sé de Lisboa"),icon:"star"}];
 WALLS.belem.markers=[];
 function wallMarkers(){return curWall().markers||[]}
+/* the markers' effects (Marker Config › 2.4, their looks in core/effects.js), each played as the resolver gives it: the pin's ring (the
+   wall's default pick of a marker effect, a loop: still under Calm and Reduced) and Locate's found ring (mk_found: its count, duration and
+   spread; Reduced: one blink of the fade; Calm: as it is). The class says the form, the custom properties the values (tokens by name) */
+function markerPin(){var r=effectResolve({look:D.effects.picks["marker effect"]});return{cls:r.fx.form==="still"?" fx-still":"",style:"--fx-period:var(--ts-duration-"+r.o.period+")"}}
+function markerFound(m){var r=effectResolve({look:"mk_found"});m.classList.remove("found","found--blink");if(r.fx.form==="still")return;void m.offsetWidth;
+  m.style.setProperty("--fx-n",r.o.count);if(r.fx.form==="reduced"){m.classList.add("found","found--blink");return}
+  m.style.setProperty("--fx-dur","var(--ts-duration-"+r.o.dur+")");m.style.setProperty("--fx-spread","var(--ts-"+r.o.spread+")");m.classList.add("found")}
 on("wallLayer.after",function(w){w.querySelectorAll(".mk").forEach(function(b){b.remove()});
-  w.insertAdjacentHTML("afterbegin",wallMarkers().map(function(m){var n=esc(L(m.name));return'<button class="mk'+(m.card?"":" dim")+'" type="button"'+(m.card?' data-marker="'+m.id+'"':"")+' data-mk="'+m.id+'" aria-label="'+n+'"><span>'+sicon(m.icon,m.card?20:18)+'</span><b>'+n+'</b></button>'}).join(""));
+  w.insertAdjacentHTML("afterbegin",wallMarkers().map(function(m){var n=esc(L(m.name));var fx=markerPin();return'<button class="mk'+(m.card?"":" dim")+fx.cls+'" type="button"'+(m.card?' data-marker="'+m.id+'"':"")+' data-mk="'+m.id+'" style="'+fx.style+'" aria-label="'+n+'"><span>'+sicon(m.icon,m.card?20:18)+'</span><b>'+n+'</b></button>'}).join(""));
   placeMarkers()});
 function placeMarkers(){var w=document.getElementById("wall");if(!w)return;var ms=wallMarkers();
   w.querySelectorAll("[data-mk]").forEach(function(b){var m=ms.filter(function(x){return x.id===b.dataset.mk})[0];if(!m)return;var s=poiScreen(m);b.style.left=s.x.toFixed(1)+"px";b.style.top=s.y.toFixed(1)+"px"})}

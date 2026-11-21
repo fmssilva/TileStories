@@ -1,0 +1,179 @@
+/* The effects foundation (merge P4.0, call 18; research/EFFECTS_ORGANISATION.md §1, §5, §7, §8): five layers, one resolver.
+   - Look (EffectDefinition): a named look of one kind: its declared knobs (the kind's list), a Calm form, a Reduced form and a still,
+     a cost class and a default cue. A form is "same" (the knobs as they are), "still" (it does not move: the still shows), or the
+     knobs it changes ({dur:"fade"}: Under Reduce Motion's fade, or 0 under Cuts). A look lives at its home's data (EDITOR_INDEX §4):
+     the card's motions and effects in D.blocks (4.4), every other look in D.effects.looks, its kind naming its Editor node.
+   - Media here (EffectUse): {look, intensity, placement, cue}: only the pick, an intensity (Soft / Normal / Strong, on the wall only,
+     §8.4), where it sits and when it plays. Another look is a new named look, never a value of the look overridden here.
+   - Cue (EffectCue): EFFECT_CUES, the one list.
+   - App policy: D.app.effectPolicy (one showcase at a time, at most 3 loops in view) and each wall's budget (D.wall.budget, 3.1).
+   - The visitor gate (EffectGateRule): Reduce Motion, Calm, the look and the audience can only pick a quieter form (services/motion.js
+     resolves the visitor's, the phone's and the wall's level, a look's or an audience's pick included; MOTION_KINDS says what each kind
+     does at that level). effectGate is the only place a played effect's form is decided.
+   effectResolve(use, ctx) (EffectResolver) is the only place a played effect's values come from (check_structure.js counts the reads
+   outside it: 0). Unity: EffectDefinition, EffectLibrary (EFFECT_KINDS and the looks), EffectUse, EffectCue, EffectResolver,
+   EffectGateRule (static, pure), EffectDirector (the policy at run time, P4). */
+
+/* ----- the cues: when a use plays (one list, §1 and §8.2; W's Wall Life triggers map onto them: reveal, loop and every -> in view,
+   focus and unfocus -> focus, lapse -> time and date). Unity: EffectCue ----- */
+var EFFECT_CUES=[{id:"found",name:"Wall found"},{id:"view",name:"In view"},{id:"focus",name:"Focus"},{id:"tap",name:"Tap"},
+  {id:"card",name:"Card open"},{id:"step",name:"Tour step"},{id:"line",name:"Guide line"},{id:"time",name:"Time and date"},{id:"button",name:"Button"}];
+/* the forms, loudest first: the gate only ever moves right */
+var EFFECT_FORMS=["full","calm","reduced","still"];
+/* the cost classes and their points against a wall's budget (PROPOSED values, call 18 §5.14) */
+var EFFECT_COSTS={none:0,light:1,medium:2,heavy:4};
+/* a use's intensity scales the look's strength knobs, on the wall only (PROPOSED values) */
+var EFFECT_INTENSITY={soft:0.6,normal:1,strong:1.4};
+
+/* ----- the kinds (the EffectLibrary's shelves): each kind's home node (EDITOR_INDEX §4), the surface it plays on, its motion kind
+   (services/motion.js MOTION_KINDS: a look may name its own, look.motion; none = it never moves), its declared knobs, where they sit
+   (at "o": look.o; else on the look itself), its duration knob (the Reduced form's "fade"), its strength knobs (intensity) and its
+   looks. Unity: EffectLibrary's kinds ----- */
+function effectBlocks(list,f){return function(){return(D.blocks[list]||[]).filter(f)}}
+function effectLib(kind){return function(){return((D.effects&&D.effects.looks)||[]).filter(function(l){return l.kind===kind})}}
+var EFFECT_KINDS={
+  "entrance":      {name:"Card motions · Entrance",home:"4.4",surface:"card",motion:"entrance",knobs:["from","dist","dur","ease","stagger","pieces","rot"],dur:"dur",looks:effectBlocks("motions",function(m){return m.type==="entrance"})},
+  "transition":    {name:"Card motions · Transition",home:"4.4",surface:"card",motion:"transition",knobs:["style","dur","ease"],dur:"dur",looks:effectBlocks("motions",function(m){return m.type==="transition"})},
+  "scroll":        {name:"Card motions · With the scroll",home:"4.4",surface:"card",motion:"scroll effect",knobs:["style","factor"],looks:effectBlocks("motions",function(m){return m.type==="scroll"})},
+  "emphasis":      {name:"Card motions · Emphasis",home:"4.4",surface:"card",motion:"ambient loop",knobs:["style","dur"],looks:effectBlocks("motions",function(m){return m.type==="emphasis"})},
+  "self":          {name:"Card motions · By itself",home:"4.4",surface:"card",motion:"ambient loop",knobs:["style","dur"],looks:effectBlocks("motions",function(m){return m.type==="self"})},
+  "imported":      {name:"Card motions · Imported animation",home:"4.4",surface:"card",motion:"entrance",knobs:["source","trigger","file"],looks:effectBlocks("motions",function(m){return m.type==="imported"})},
+  "edge":          {name:"Card effects · Edges",home:"4.4",surface:"card",motion:null,knobs:["h","colour"],at:"o",looks:effectBlocks("effects",function(f){return f.grp==="edge"})},
+  "line":          {name:"Card effects · Line dividers",home:"4.4",surface:"card",motion:null,knobs:["colour"],at:"o",looks:effectBlocks("effects",function(f){return f.grp==="line"})},
+  "light":         {name:"Card effects · Light",home:"4.4",surface:"card",motion:null,knobs:["h","spread"],at:"o",looks:effectBlocks("effects",function(f){return f.grp==="light"})},
+  "moving":        {name:"Card effects · Moving",home:"4.4",surface:"card",motion:"ambient loop",knobs:["speed"],at:"o",looks:effectBlocks("effects",function(f){return f.grp==="moving"})},
+  "point":         {name:"Marker looks · Point",home:"2.4",surface:"wall",motion:"entrance",knobs:["shape","size_pt","fill","cat","icon","icon_ratio","icon_stroke","rim_pt","rim","shadow","label","label_style","label_pt","label_face","label_pos","status","status_gap_pt","badge","badge_ratio","effect","effect_strength","intro"],at:"o",strength:["effect_strength"],looks:effectLib("point")},
+  "region":        {name:"Marker looks · Region",home:"2.4",surface:"wall",motion:"entrance",knobs:["line","vertices","fill","motion"],at:"o",looks:effectLib("region")},
+  "marker effect": {name:"Marker looks · Marker effects",home:"2.4",surface:"wall",motion:"ambient loop",knobs:["period","strength","count","spread","dur","style"],at:"o",dur:"dur",strength:["strength"],looks:effectLib("marker effect")},
+  "on tap":        {name:"On-tap looks",home:"1.3",surface:"screen",motion:"feedback",knobs:["focus","tag","place","actions","sheet","ask","on_wall","depth_cm","gap"],at:"o",looks:effectLib("on tap")},
+  "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus"],at:"o",strength:["strength","amp_cm"],looks:effectLib("wall life")}};
+/* every look of a kind, or of every kind */
+function effectLooks(kind){if(kind)return EFFECT_KINDS[kind].looks();var out=[];Object.keys(EFFECT_KINDS).forEach(function(k){out=out.concat(EFFECT_KINDS[k].looks())});return out}
+/* a look by its id (the library: every kind's looks), or null */
+function effectLook(id){var a=effectLooks();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+/* a look's kind: a card motion's is its type, a card effect's its group, every other look's its own kind */
+function effectKindOf(look){return look.kind||(look.type&&EFFECT_KINDS[look.type]?look.type:look.grp)}
+/* the knobs a look declares, as one object: {name: value} */
+function effectKnobs(look){var k=EFFECT_KINDS[effectKindOf(look)],src=k.at?look[k.at]||{}:look,o={};Object.keys(src).forEach(function(n){if(k.at||k.knobs.indexOf(n)>=0)o[n]=src[n]});return o}
+/* a deep merge of plain objects: a form's change to a nested knob keeps the rest (W's region looks: motion.idle.preset alone) */
+function effectMerge(a,b){var o=JSON.parse(JSON.stringify(a||{}));Object.keys(b||{}).forEach(function(n){var v=b[n];o[n]=v&&typeof v==="object"&&!Array.isArray(v)&&o[n]&&typeof o[n]==="object"&&!Array.isArray(o[n])?effectMerge(o[n],v):JSON.parse(JSON.stringify(v))});return o}
+
+/* ----- the visitor gate (EffectGateRule): pure, every input an argument (tests/test11v runs it in Node).
+   ctx = {motion: {reduce, calm} (profileResolve's, services/motion.js), reduced: "fade" | "cut" (Under Reduce Motion), floor: a form
+   the look or the audience asks for at least (optional)}. The motion kind's cell at the level: play -> the level's form (full, calm or
+   reduced: a look that keeps playing, a progress bar or a still edge, takes its form of that level), fade / cut / hold -> reduced,
+   still / off -> still; a look's form declared "still" is the still; a floor moves it right,
+   never left. Returns {form, how: the cell (play, fade, cut, hold, still, off)} ----- */
+function effectGate(look,ctx){var k=EFFECT_KINDS[effectKindOf(look)],mk=look.motion||k.motion,m=ctx.motion||{},
+    how=mk?motionOfFor(mk,m,ctx.reduced):"play",form=how==="play"?(m.reduce?"reduced":m.calm?"calm":"full"):how==="still"||how==="off"?"still":"reduced";
+  if(ctx.floor&&EFFECT_FORMS.indexOf(ctx.floor)>EFFECT_FORMS.indexOf(form)){form=ctx.floor;if(how==="play")how=form==="still"?"still":form==="reduced"?(ctx.reduced==="cut"?"cut":"fade"):"play"}
+  if(form!=="full"&&look[form]==="still")form="still";
+  return{form:form,how:how}}
+
+/* ----- the resolver (EffectResolver): the one place a played effect's values come from.
+   use = a Media here {look, intensity, placement, cue} (a card's pick is {look}); ctx as the gate's, plus fadeMs (Under Reduce Motion's
+   fade in ms, or a function that gives it). Returns a copy of the look with its knobs resolved (where the look keeps them, so a drawing
+   reads them as before) and fx = {form, how, cue, intensity, placement}; null for a look the library lacks ----- */
+function effectResolve(use,ctx){ctx=ctx||effectCtxNow();var look=use&&effectLook(use.look);if(!look)return null;
+  var kind=effectKindOf(look),k=EFFECT_KINDS[kind],g=effectGate(look,ctx),f=g.form==="calm"||g.form==="reduced"?look[g.form]:null,
+    v=effectMerge(effectKnobs(look),f&&typeof f==="object"?f:{}),inten=k.surface==="wall"&&use.intensity?use.intensity:"normal";
+  (k.strength||[]).forEach(function(n){if(typeof v[n]==="number")v[n]=Math.round(v[n]*EFFECT_INTENSITY[inten]*100)/100});
+  if(k.dur&&v[k.dur]==="fade")v[k.dur]=g.how==="cut"?0:typeof ctx.fadeMs==="function"?ctx.fadeMs():ctx.fadeMs||0;
+  var out=JSON.parse(JSON.stringify(look));if(k.at)out[k.at]=v;else Object.assign(out,v);
+  out.fx={form:g.form,how:g.how,cue:use.cue||look.cue,intensity:inten,placement:use.placement||null};return out}
+/* the page's context: the motion as resolved now (services/motion.js), Under Reduce Motion and its fade */
+function effectCtxNow(){return{motion:motionNow(),reduced:D.app.motion.reduced,fadeMs:function(){return motionMs("fade")}}}
+
+/* ----- the build's checks (tools/effects_check.js runs them in Node; tests/test11v too): pure -----
+   every look declares its Calm and Reduced forms, a still and a cost class of EFFECT_COSTS, and a cue of EFFECT_CUES; a wall's uses
+   (its Media here on the wall) stay within its budget. Returns the problems, one line each ([] = good) */
+function effectProblems(looks,uses,budget){var out=[],cues=EFFECT_CUES.map(function(c){return c.id}),seen={};
+  looks.forEach(function(l){var n=(l.name||l.id)+" ("+effectKindOf(l)+")";if(seen[l.id])out.push(n+": its id "+l.id+" is taken");seen[l.id]=1;
+    ["calm","reduced"].forEach(function(f){var v=l[f];if(v!=="same"&&v!=="still"&&!(v&&typeof v==="object"))out.push(n+": no "+(f==="calm"?"Calm":"Reduced")+" form")});
+    if(!l.still||typeof l.still!=="string")out.push(n+": no still");
+    if(!(l.cost in EFFECT_COSTS))out.push(n+": no cost class");
+    if(cues.indexOf(l.cue)<0)out.push(n+": no cue")});
+  var pts=0;(uses||[]).forEach(function(u){var l=looks.filter(function(x){return x.id===u.look})[0];if(!l)out.push("a use picks "+u.look+", which no look has");else pts+=EFFECT_COSTS[l.cost]||0});
+  if(budget!=null&&pts>budget)out.push("the wall's uses cost "+pts+", over its budget of "+budget);
+  return out}
+/* the points a list of uses costs */
+function effectCost(uses){return(uses||[]).reduce(function(n,u){var l=effectLook(u.look);return n+(l?EFFECT_COSTS[l.cost]||0:0)},0)}
+
+/* ----- every use of a look (Used by N, a link each): {where, node, ref} (the words name the place; node the Editor node it opens;
+   ref the part's data-ref there, when it has one) ----- */
+function effectUsesOf(id){var out=[],add=function(where,node,ref){out.push({where:where,node:node,ref:ref||null})};
+  Object.keys(D.blocks.styles||{}).forEach(function(k){D.blocks.styles[k].forEach(function(s){
+    ["enter","scroll","turn","self"].forEach(function(f){if(s[f]===id)add("Detail Card › Blocks › "+(KIND[k]?KIND[k].n:k)+" › "+s.name,"4.3","st:"+s.id)});
+    if(s.o&&s.o.uses===id)add("Detail Card › Blocks › "+(KIND[k]?KIND[k].n:k)+" › "+s.name,"4.3","st:"+s.id)})});
+  if(D.blocks.family===id)add("Detail Card › Motion and card effects › Motion family","4.4");
+  ((D.poi&&D.poi.card)||[]).forEach(function(b){if(b.enter===id)add("Places › the POI › Card › "+b.kind,"3.3.7","cb:"+b.id)});
+  var sc=D.card&&D.card.secCfg;if(sc&&typeof pv==="function"){["divider","divSec","start"].forEach(function(f){var v=pv("D.card.secCfg."+f);if((f==="start"?startLook(v):v)===id)add("Detail Card › Sections › "+({divider:"Between blocks",divSec:"Between sections",start:"Section start"})[f],"4.2")});
+    (D.card.sections||[]).forEach(function(s,i){if(startLook(pv("D.card.sections."+i+".start"))===id)add("Detail Card › Sections › "+L(s.name)+" › Start","4.2")})}
+  var picks=(D.effects&&D.effects.picks)||{};Object.keys(picks).forEach(function(k){if(picks[k]===id)add("Default pick · "+EFFECT_KINDS[k].name,EFFECT_KINDS[k].home)});
+  ((D.wall&&D.wall.onWall)||[]).forEach(function(u){if(u.look===id)add("Places › The wall › On the wall › "+u.name,"3.1")});
+  return out}
+
+/* ----- the looks with no older home (D.effects.looks): W's region, point and On tap styles and its Wall Life rows (read from the
+   frozen World Lab, _4.1.2_Prototype/lab_src/js: 01_data.js, 33_markers.js, 30_tap.js), and the markers' two effects the phone draws
+   today (the pin's ring and Locate's found ring, world/markers.js). Their drawing on the wall comes in P4. A colour of the art is a
+   Color32 ([r, g, b]), never a UI colour. ----- */
+var EFFECT_REGION_BASE={line:{width_cm:0.4,min_px:1.2,max_px:4,color_mode:"accent",color:[255,255,255],opacity:0.95,pattern:"solid",dash_cm:3,gap_cm:2,smooth:0.5,placement:"edge",offset_cm:0,glow:true,glow_width_cm:2,glow_intensity:0.7,double:false,double_gap_cm:1.5},
+  vertices:{show_at:"none",mark:"dot",size_cm:1.6,color_mode:"line",color:[255,255,255]},
+  fill:{mode:"none",color_mode:"accent",color:[255,255,255],opacity:0.18,feather_cm:2,dim:0.3,blend:"normal",grad:"radial",angle_deg:90,alpha_from:0.3,alpha_to:0,pattern:"azulejo",scale_cm:6,fit:"cover",media_play:"loop"},
+  motion:{intro:{preset:"draw_on",duration_s:0.9,segment_delay_s:0.12,direction:"cw"},idle:{preset:"breathe",period_s:4,count:1,intensity:0.35},focus:{preset:"spotlight",amount:0.55,duration_s:0.36}}};
+/* W's Reduce Motion for a region: the intro a 0.3 s fade, no idle, the focus at once; Calm: no idle */
+var EFFECT_REGION_REDUCED={motion:{intro:{preset:"fade",duration_s:0.3},idle:{preset:"none"},focus:{duration_s:0}}},EFFECT_REGION_CALM={motion:{idle:{preset:"none"}}};
+function effectRegion(id,name,o,cost){var k=effectMerge(EFFECT_REGION_BASE,o),idle=k.motion.idle.preset!=="none";
+  return{id:id,name:name,kind:"region",o:k,calm:idle?EFFECT_REGION_CALM:"same",reduced:EFFECT_REGION_REDUCED,still:"the region drawn at rest, its intro done",cost:cost,cue:"view"}}
+var EFFECT_POINT_BASE={shape:"disc",size_pt:32,fill:"glass",cat:"icon",icon:"line",icon_ratio:0.56,icon_stroke:1.6,rim_pt:1,rim:"light",shadow:0.5,label:"always",label_style:"chip",label_pt:14,label_face:"body",label_pos:"right",status:"ring",status_gap_pt:3,badge:false,badge_ratio:0.36,effect:"none",effect_strength:0.6,intro:"pop"};
+function effectPoint(id,name,o){var k=effectMerge(EFFECT_POINT_BASE,o),loop=k.effect!=="none";
+  return{id:id,name:name,kind:"point",o:k,calm:loop?{effect:"none"}:"same",reduced:{intro:"fade",effect:"none"},still:"the marker at rest",cost:loop?"light":"none",cue:"view"}}
+function effectTap(id,name,o){var loop=o.focus==="pulse";
+  return{id:id,name:name,kind:"on tap",o:effectMerge({place:"auto",ask:"off",on_wall:{focus:false,tag:false,actions:false},depth_cm:8,gap:0},o),calm:loop?{focus:"ring"}:"same",reduced:loop?{focus:"ring"}:"same",still:"the layout shown at once",cost:"light",cue:"tap"}}
+D.effects={looks:[
+  effectPoint("pt_glass","Glass chip",{}),
+  effectPoint("pt_dot","Pin dot",{shape:"dot",size_pt:16,fill:"category",cat:"fill",icon:"none",rim_pt:2,shadow:0.6,label_style:"halo",label_pt:13,status:"off"}),
+  effectPoint("pt_medallion","Medallion",{size_pt:44,fill:"surface",cat:"icon",rim:"light",rim_pt:1.5,icon_ratio:0.52,shadow:0.7,label_pos:"below",label_face:"display",label_pt:15,effect:"halo",effect_strength:0.8}),
+  effectPoint("pt_tile","Tile",{shape:"tile",size_pt:36,fill:"surface",cat:"icon",rim_pt:1,shadow:0.6}),
+  effectPoint("pt_tiledisc","Tile disc (ages 7–11)",{shape:"disc",size_pt:40,fill:"tin",cat:"ring",icon:"line",icon_ratio:0.58,icon_stroke:2.4,rim:"cobalt",rim_pt:3,shadow:0.6,effect:"pulse",effect_strength:0.6,status:"off",badge:true,badge_ratio:0.34,label_style:"chip",label_pt:14}),
+  effectRegion("rg_soft","Soft glow",{},"light"),
+  effectRegion("rg_hairline","Hairline",{line:{width_cm:0.3,opacity:0.9,glow_width_cm:1.2,glow_intensity:0.4,smooth:0.6},fill:{mode:"none"},motion:{idle:{preset:"none"},focus:{preset:"brighten",amount:2}}},"none"),
+  effectRegion("rg_brackets","Focus brackets",{line:{pattern:"brackets",width_cm:0.5,offset_cm:2,glow_intensity:0.6},fill:{opacity:0.08},motion:{intro:{preset:"fade",duration_s:0.5},idle:{preset:"none"},focus:{preset:"brighten",amount:2}}},"none"),
+  effectRegion("rg_route","Route",{line:{width_cm:0.35,opacity:0.45,smooth:0.5,glow_intensity:0.5},fill:{mode:"none"},motion:{intro:{preset:"draw_on",duration_s:1.2},idle:{preset:"comet",period_s:3.2,count:2,intensity:0.8},focus:{preset:"brighten",amount:2}}},"medium"),
+  effectRegion("rg_wash","Wash",{line:{opacity:0,glow:false},fill:{mode:"gradient",grad:"radial",color_mode:"fixed",color:[255,241,208],blend:"screen",alpha_from:0.5,alpha_to:0,feather_cm:3},motion:{intro:{preset:"fade",duration_s:0.6},idle:{preset:"sweep",period_s:8,intensity:0.35},focus:{preset:"brighten",amount:2}}},"medium"),
+  effectRegion("rg_media","Media window",{line:{width_cm:0.3,opacity:0.25,glow_width_cm:3,glow_intensity:0.6,smooth:0.5},fill:{mode:"media",opacity:0.94,feather_cm:1,fit:"cover",media_play:"on_tap"},motion:{intro:{preset:"fade",duration_s:0.6},idle:{preset:"none"},focus:{preset:"brighten",amount:2}}},"heavy"),
+  effectRegion("rg_quiet","Quiet (appears on tap)",{line:{width_cm:0.4,opacity:0,glow_width_cm:2,glow_intensity:0.6},vertices:{mark:"ring",size_cm:1.1},fill:{mode:"none"},motion:{intro:{preset:"fade",duration_s:0.5},idle:{preset:"none"},focus:{preset:"appear",amount:0.95,duration_s:0.36}}},"none"),
+  effectRegion("rg_spotlight","Spotlight (one hero)",{line:{width_cm:0.3,opacity:0.6,glow_intensity:0.5},fill:{mode:"spotlight",dim:0.3,feather_cm:8},motion:{intro:{preset:"fade",duration_s:0.6},idle:{preset:"none"},focus:{preset:"brighten",amount:2}}},"medium"),
+  effectRegion("rg_inner","Inner light",{line:{opacity:0,glow:false},fill:{mode:"tint",color_mode:"fixed",color:[244,183,64],blend:"normal",opacity:0.26,feather_cm:3},motion:{intro:{preset:"fade",duration_s:0.8},idle:{preset:"breathe",period_s:4,intensity:0.4},focus:{preset:"brighten",amount:2}}},"light"),
+  /* the markers' effects: the phone's pin ring (a loop: phone/sheet.css's pinp) and Locate's found ring (twice; Reduced: one blink of
+     the fade; Calm: as it is, a feedback the visitor asked for, services/motion.js "feedback"); W's four point effects, their periods
+     from 33_markers.js */
+  {id:"mk_pin",name:"Pin ring",kind:"marker effect",o:{period:"pulse",strength:1},calm:"still",reduced:"still",still:"the pin at rest",cost:"light",cue:"view"},
+  {id:"mk_found",name:"Found ring",kind:"marker effect",motion:"feedback",o:{style:"ring",count:2,spread:"space-6",dur:"long"},calm:"same",reduced:{style:"blink",count:1,dur:"fade"},still:"the pin, unchanged",cost:"light",cue:"button"},
+  {id:"mk_pulse",name:"Pulse",kind:"marker effect",o:{period:1.6,strength:0.6},calm:"still",reduced:"still",still:"the marker at rest",cost:"light",cue:"view"},
+  {id:"mk_halo",name:"Halo",kind:"marker effect",o:{period:2,strength:0.8},calm:"still",reduced:"still",still:"the marker at rest",cost:"light",cue:"view"},
+  {id:"mk_ripple",name:"Ripple",kind:"marker effect",o:{period:1.8,count:3,strength:0.6},calm:"still",reduced:"still",still:"the marker at rest",cost:"light",cue:"view"},
+  {id:"mk_beacon",name:"Beacon",kind:"marker effect",o:{period:2.4,strength:0.6},calm:"still",reduced:"still",still:"the marker at rest",cost:"medium",cue:"view"},
+  effectTap("tap_minimal","Minimal",{focus:"ring",tag:"tag_comp_2",actions:"act_comp_2",sheet:"none"}),
+  effectTap("tap_radial","Radial",{focus:"ring",tag:"tag_comp_2",actions:"act_comp_1",sheet:"peek"}),
+  effectTap("tap_immersive","Immersive card",{focus:"spotlight",tag:"tag_comp_4",actions:"act_comp_3",sheet:"none"}),
+  effectTap("tap_floating","Floating panels",{focus:"pulse",tag:"tag_comp_5",place:"below",actions:"act_comp_3",sheet:"none",on_wall:{focus:true,tag:true,actions:true},depth_cm:10}),
+  effectTap("tap_tiles","Sheet with tiles",{focus:"ring",tag:"tag_comp_1",actions:"act_comp_5",sheet:"peek",ask:"sheet"}),
+  effectTap("tap_card","Card only",{focus:"ring",tag:"none",actions:"none",sheet:"half"}),
+  /* W's Wall Life: one look per kind of its template (01_data.js KINDS) and its two rows' own timings; Reduce Motion: a repeating row
+     and a screen guest hide, a loop freezes, a reveal shows at once, a hinge snaps (08_wall_life.js) */
+  {id:"wl_birds",name:"Birds over the roofs",kind:"wall life",o:{part:"particles",sprite:"birds",count:7,speed_cm_s:30,every_min_s:6,every_max_s:11},calm:"still",reduced:"still",still:"hidden (a repeating row always hides)",cost:"medium",cue:"view"},
+  {id:"wl_guest",name:"Mascot peek",kind:"wall life",o:{part:"guest",edge:"right",stay_s:2.5,hide_on_card:true,every_min_s:14,every_max_s:22},calm:"still",reduced:"still",still:"hidden (a screen guest always hides)",cost:"light",cue:"view"},
+  {id:"wl_tram",name:"Tram passes",kind:"wall life",o:{part:"agent",sprite:"tram",size_cm:6,speed_cm_s:22,every_min_s:6,every_max_s:12},calm:"still",reduced:"still",still:"hidden (a repeating row always hides)",cost:"medium",cue:"view"},
+  {id:"wl_curtain",name:"Curtain in the wind",kind:"wall life",o:{part:"flat",subject:"curtain",color:[243,230,200],amp_cm:1.2,speed:1,cover:true},calm:"still",reduced:"still",still:"a still frame",cost:"light",cue:"view"},
+  {id:"wl_night",name:"Night repaint",kind:"wall life",motion:"transition",o:{part:"repaint",look:"night",reveal:"brush",wipe_s:2.4,feather_cm:2,strength:0.9,delay_s:0},calm:"same",reduced:{wipe_s:0},still:"the repainted panel, shown at once",cost:"heavy",cue:"view"},
+  {id:"wl_window",name:"Window opens",kind:"wall life",motion:"transition",o:{part:"hinged",angle_deg:70,dur_s:0.9,interior:true,close_on_unfocus:true},calm:"same",reduced:{dur_s:0},still:"the window shown open",cost:"medium",cue:"focus"}],
+  /* each kind's default look pick (Library › 5.2 for its own kinds; a marker kind's is 2.4's, the On-tap layout's 1.3's) */
+  picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin","on tap":"tap_immersive"}};
+/* App policy (App › 1.5): one showcase at a time, at most 3 loops in view (EffectDirector applies them at run time, P4) */
+D.app.effectPolicy={showcase:1,loops:3};
+/* the wall's Media here on the wall (Places › The wall › On the wall, 3.1): W's two rows, until P4 ports the wall; the wall's budget
+   in cost points (3.1, PROPOSED value) */
+D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"normal",placement:{anchor:"the roofs"},cue:"view"},
+  {id:"ow2",name:"Mascot peek",look:"wl_guest",intensity:"normal",placement:{anchor:"the screen's right edge"},cue:"view"}];
+D.wall.budget=12;

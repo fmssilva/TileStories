@@ -1,4 +1,4 @@
-/* The catalogues: element kinds and their options (KINDS, OPTS, OPTDEF), motion types and paths, the block library (LIB), the fields per kind; lookups by id and use counts. */
+/* The catalogues: element kinds and their options (KINDS, OPTS, OPTDEF), motion types and paths, the block library (LIB), the fields per kind; lookups by id (a look's uses: core/effects.js effectUsesOf). */
 /* ---------- the element kinds (the registry) ---------- */
 var KINDS=[
  {k:"title",n:"Title",c:"Text",ab:"Ti"},{k:"eyebrow",n:"Eyebrow",c:"Text",ab:"Ey"},{k:"heading",n:"Heading",c:"Text",ab:"He"},
@@ -82,8 +82,6 @@ function kindOfStyle(id){for(var k in D.blocks.styles){if(D.blocks.styles[k].som
 function defStyle(kind){var a=D.blocks.styles[kind]||[];for(var i=0;i<a.length;i++)if(a[i].def)return a[i];return a[0]}
 function motionById(id){return byId(D.blocks.motions,id)} function effectById(id){return byId(D.blocks.effects,id)} function patternById(id){return byId(D.blocks.patterns,id)} function interById(id){return byId(D.blocks.inter,id)}
 function styleUses(id){var n=0;D.blocks.patterns.forEach(function(p){p.rows.forEach(function(r){if(r.style===id)n++})});D.poi.story.forEach(function(r){if(!r.pattern&&(r.style===id||(!r.style&&defStyle(r.kind).id===id)))n++});return n}
-function motionUses(id){var n=0;for(var k in D.blocks.styles)D.blocks.styles[k].forEach(function(s){if(s.enter===id||s.scroll===id||s.turn===id)n++});D.poi.card.forEach(function(b){if(b.enter===id)n++});if(D.blocks.family===id)n++;return pipe("motionUses.count",n,id)}
-function effectUses(id){var n=0;D.blocks.styles.divider.forEach(function(s){if(s.o.uses===id)n++});return n}
 function patternUses(id){return D.poi.story.filter(function(r){return r.pattern===id}).length+D.poi.card.filter(function(b){return b.pattern===id}).length}
 /* ----- demo content of each element: what it shows in the Editor's previews and the demo card (never in the app) ----- */
 FIELDS.timeline=[["items","litems","Events (date · words, one per line)"]];FIELDS.scrolly=[["items","litems","Steps (one per line)"]];

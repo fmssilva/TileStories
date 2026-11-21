@@ -7,10 +7,10 @@ function topbar(crumb){var ans=firstAnswer("topbar.answer",crumb);if(ans!==undef
   return compHtml("topBar",{lead:"back",trail:"none",form:"compact",crumb:esc(L(D.poi.hero.title))+' &#8250; '+crumb,go:{lead:"card"},aria:{lead:TXT("page_back")}})}
 function layerHead(t,s){return '<div class="layerhead">'+t+'<small>'+s+'</small></div>'}
 function demoScreen(){var h=topbar("<b>"+esc(L(UI.demo))+"</b>")+'<div class="pg">';
-  h+=layerHead("Motion","Each motion on real parts. Motion Family: <b>"+esc((motionById(D.blocks.family)||{}).name)+"</b> · Replay: <b>"+(D.blocks.replay==="every"?"Every Pass":"Once")+"</b>.");
-  Object.keys(TYPES).forEach(function(t){D.blocks.motions.filter(function(m){return m.type===t}).forEach(function(m){h+=motionDemo(m)})});
+  h+=layerHead("Motion","Each motion on real parts. Motion Family: <b>"+esc((effectLook(D.blocks.family)||{}).name)+"</b> · Replay: <b>"+(D.blocks.replay==="every"?"Every Pass":"Once")+"</b>.");
+  Object.keys(TYPES).forEach(function(t){effectLooks(t).forEach(function(m){h+=motionDemo(m)})});
   h+=layerHead("Interaction","Try each one: tap, hold, drag, swipe, scroll, tilt.");D.blocks.inter.forEach(function(x){h+=interDemo(x)});
-  h+=layerHead("Effects","Edges, line dividers, light and moving effects (the Look Kit).");D.blocks.effects.forEach(function(f){h+=effectDemo(f)});
+  h+=layerHead("Effects","Edges, line dividers, light and moving effects (the Look Kit).");["edge","line","light","moving"].forEach(function(k){effectLooks(k).forEach(function(f){h+=effectDemo(f)})});
   h+=layerHead("Elements","Each element in each of its styles. ★ = the default a new row gets.");
   KINDS.forEach(function(K){(D.blocks.styles[K.k]||[]).forEach(function(st){h+='<div class="item" data-ref="s:'+st.id+'"><span class="tag">'+esc(K.n)+' · <b>'+esc(st.name)+(st.def?" ★":"")+'</b></span><div class="blk">'+renderEl(K.k,st,{},0)+'</div></div>'})});
   h+=layerHead("Patterns","Groups of elements with their styles; a marker fills the content.");
@@ -70,7 +70,7 @@ ph.addEventListener("click",function(e){var t=e.target;
   var tb=t.closest("[data-turn]");if(tb){var tv=tb.parentNode.previousElementSibling;if(tv&&tv.classList.contains("trv"))turn(tv,+tb.dataset.turn);return}
   var rp=t.closest("[data-reveal-play]");if(rp){var row=rp.closest(".fx").querySelector(".tilerow"),ts=row.querySelectorAll(".t");ts.forEach(function(x){x.style.transition="none"});row.classList.add("hidden");void row.offsetWidth;
     requestAnimationFrame(function(){ts.forEach(function(x){x.style.transition=""});requestAnimationFrame(function(){row.classList.remove("hidden")})});return}
-  var p=t.closest("[data-play]");if(p){var m=motionById(p.dataset.play),bx=p.closest(".mdemo");
+  var p=t.closest("[data-play]");if(p){var m=effectLook(p.dataset.play),bx=p.closest(".mdemo");
     if(m.type==="entrance")replayIn(bx);else if(m.type==="transition")turn(bx.querySelector(".trv"),1);
     else if(m.type==="scroll"){var mb=bx.querySelector(".mbox");mb.scrollTop=0;setTimeout(function(){mb.scrollTo({top:mb.scrollHeight,behavior:"smooth"})},60)}
     else if(m.type==="imported"){var a2=bx.querySelector("[data-anim]");if(a2){a2.classList.remove("play","loop");a2.querySelectorAll(".draw").forEach(function(d){d.style.strokeDashoffset=""});void a2.offsetWidth;a2.classList.add("play")}var d2=bx.querySelector("[data-door]");if(d2)d2.click()}

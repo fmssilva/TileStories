@@ -134,13 +134,13 @@ function gdSlotsOf(it,V,c,items){if(it.ptJokes)return{id:it.point,point:it.point
 function gdSpoken(it,o){if(LAB.gdSR)return false;if(o&&o.spoken!=null)return!!o.spoken;var h=!!P.gdVisitor.visit.heard;return it.spoken==="heard"?h:it.spoken==="kind"&&it.kindSpoken==="heard"&&h}
 /* a tip starts (the scheduler's choice, or pulled: an Editor demo, which never writes the memory) and ends */
 function gdStart(it,why,o){o=o||{};if(G.gd.cur)gdStop("another tip");if(it.form==="cue")return gdCueStart(it,why,o);var now=gdNow(),ret=o.ret!=null?!!o.ret:P.gdVisitor.visits>1&&!o.first,slots=gdSlots(it),key=o.text!=null?null:gdLineKey(it,ret,slots),text=o.text!=null?o.text:gdLine(it,ret,slots),spoken=gdSpoken(it,o);
-  G.gd.cur={item:it,answer:!!o.answer,beat:o.beat||null,react:!!o.react,owed:o.owed||null,at:now,until:now+(o.ms||gdOnScreen(it,text)),realMin:G.gd.manual?0:performance.now()+(G.gd.rate>1?Math.max(600,15000/G.gd.rate):0),pull:!!o.pull,why:why||"",text:text,slots:slots,ret:ret,spoken:spoken};
+  G.gd.cur={item:it,answer:!!o.answer,beat:o.beat||null,react:!!o.react,owed:o.owed||null,at:now,until:now+(o.ms||gdOnScreen(it,text)),realMin:G.gd.manual?0:performance.now()+(G.gd.rate>1?Math.max(600,15000/G.gd.rate):0),pull:!!o.pull,asked:!!o.asked,why:why||"",text:text,slots:slots,ret:ret,spoken:spoken};
   if(!o.pull){gdMemStart(P.gdVisitor,it,now,text,key,!!o.answer);gdSaid(it,text,now)}
   G.gd.skipKey="";gdLog("shown",(o.pull?"(pulled) ":"")+(why||it.label)+(spoken?" · spoken":""));gdPresent(G.gd.cur);if(spoken)gdVoice(G.gd.cur);return G.gd.cur}
 /* how: "acted", "dismissed", "fewer", "ignored", or "" (the moment ended it); round 1's true is a dismissal */
 /* a cue starts: its look on its element (card/hints.js's cueStart gives how long it plays; the Locate label: until seen); its memory
    (this visit, ever, the card it showed on) at its start, the label's once it has been seen; no bubble, no mascot, not a tip's start */
-function gdCueStart(it,why,o){var now=gdNow(),c={item:it,at:now,until:now,realMin:0,pull:!!o.pull,why:why||"",text:it.says?TXT(it.says):"",slots:{},cue:true},d=cueStart(c);
+function gdCueStart(it,why,o){var now=gdNow(),c={item:it,at:now,until:now,realMin:0,pull:!!o.pull,asked:!!o.asked,why:why||"",text:it.says?TXT(it.says):"",slots:{},cue:true},d=cueStart(c);
   if(d==null){gdLog("skipped",it.label+": its part is not on the screen");return null}
   G.gd.cur=c;if(!o.pull){gdMemStart(P.gdVisitor,it,now,"");if(it.says)gdSaid(it,c.text,now)}if(gdGestureOf(it))gdFinger(it,null,cueEl(it.about));
   G.gd.skipKey="";gdLog("shown",(o.pull?"(pulled) ":"")+(why||it.label)+" · a cue");if(!isFinite(d)&&o.ms)d=o.ms;
@@ -204,7 +204,7 @@ function gdCueSeen(id){if(gdCueOn(id))gdStop("seen (4 s, or the pin tapped)","se
    On a card it walks the card (guidance/present.js's gdWalkCard, through the tour's steps); on the wall, one bubble says how the wall
    works and offers to open a card (gdHowWall). Its group Off: nothing (the entries are hidden too) */
 function gdWalk(from){var g=gdGroupById("howto");if(!g||g.on===false)return false;if(G.gd.cur)gdStop("the visitor asked for How to use the card");
-  if(ui.view==="card"&&ui.stop==="closed"&&!G.on){gdStart(gdHowWall(),"asked by the visitor ("+from+")",{pull:true,ms:9000});return true}
+  if(ui.view==="card"&&ui.stop==="closed"&&!G.on){gdStart(gdHowWall(),"asked by the visitor ("+from+")",{pull:true,asked:true,ms:9000});return true}
   gdLog("shown","(pulled) How to use the card ("+from+"): "+g.items.filter(function(id){return D.guidance.items[id].on}).length+" steps on the card");gdWalkCard();return true}
 on("startTour.before",function(){G.gd.hold=false;if(G.gd.cur&&!G.gd.cur.pull)gdStop("the tour started")});on("runStep.before",function(){G.gd.between=false});on("stopTour.after",function(){G.gd.between=false});
 /* ----- round 7: the tour moves on to its next step (guide/tour.js's next asks next.answer): the scheduler is asked at that moment
@@ -250,7 +250,7 @@ function gdEnds(c,now,W){var it=c.item;if(it.onTour&&W.moment!==undefined)return
 /* a pull (_3.8 section 3.3: past every gate but one at a time): the item at once, the tip showing gives way; it writes no memory.
    Tap on Azu = Points to the ✦ pulls The ✦ (false when there is no ✦ or no Azu beside it to point) */
 function gdPull(id,why){var it=gdInstances(id)[0];if(!it)return false;if(it.about==="gbtn"&&!(ph.querySelector(".gbtn")&&typeof azuEl==="function"&&azuEl()&&gbAzu()&&gbOn()))return false;
-  if(G.gd.cur)gdStop("the visitor asked for "+it.label);var ab=ph.querySelector(".azbub");if(ab)ab.remove();gdStart(it,why||"asked by the visitor",{pull:true});return true}
+  if(G.gd.cur)gdStop("the visitor asked for "+it.label);var ab=ph.querySelector(".azbub");if(ab)ab.remove();gdStart(it,why||"asked by the visitor",{pull:true,asked:true});return true}
 function gdAdvance(ms){for(var k=0;k<ms;k+=250){G.gd.t+=Math.min(250,ms-k);gdTick()}}
 setInterval(function(){if(G.gd.manual||noDraw)return;G.gd.t+=250*G.gd.rate;gdTick()},250);
 gdLog("visit","a first visit");

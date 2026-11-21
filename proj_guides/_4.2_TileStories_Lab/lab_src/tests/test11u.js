@@ -16,7 +16,7 @@
 //   a tour on Quick, on every tab at level 9: every row (and table row) that shows the mark is as tall as with every mark hidden, and no
 //   row of the tab moves; the mark covers neither its label's words and chips, its ▶ nor the control (the next cell for a word); its spot:
 //   App › 1.2 Accent after its words, 7.3 At most a tour at the edge before its slider (its words, ▶ and mark too wide for the label
-//   column), Roundness a dot (its words, PROPOSED and ▶ fill the column); the quiz promise's Says: its mark in the row's label cell, on
+//   column), Roundness after its words (its P hides first, call 49 a: P is what a tight row gives up); the quiz promise's Says: its mark in the row's label cell, on
 //   the line of "Says", the box's top unchanged;
 // [warn] the ratio's App · At the start emptied on the bar's options: the ratio's row has one ⚠, the cell's, none beside the row's name.
 // [cost] on each tab (level 9, every foldout open) the mark's own time inside the draw is at most 10 % of it (or 2 ms), and its placing
@@ -155,8 +155,8 @@ const fs = require('fs'), path = require('path');
   ok('[height] after a real key marks 7.3 At most a tour on Quick, every row that shows "varies" on every tab (level 9) is as tall as with the marks hidden, and no row moves',
     pt4['length:quick'] === 4 && HT.guide.n >= 4 && HT.app.n >= 8 && Object.keys(HT).every(t => HT[t].taller.length === 0 && HT[t].moved === 0),
     { marked, taller: Object.keys(HT).filter(t => HT[t].taller.length || HT[t].moved).map(t => [t, HT[t].taller, HT[t].moved]) });
-  ok('[height] no mark covers its label\'s words or chips, its ▶ or the control; Accent after its words, At most a tour at the edge, Roundness a dot',
-    Object.keys(HT).every(t => HT[t].cover.length === 0) && sp['Accent'] === 'after' && sp['At most a tour'] === 'edge' && sp['Roundness'] === 'dot',
+  ok('[height] no mark covers its label\'s words or chips, its ▶ or the control; Accent after its words, At most a tour at the edge, Roundness after its words (its P hidden)',
+    Object.keys(HT).every(t => HT[t].cover.length === 0) && sp['Accent'] === 'after' && sp['At most a tour'] === 'edge' && sp['Roundness'] === 'after',
     { cover: [].concat(...Object.keys(HT).map(t => HT[t].cover)), spots: sp });
   const SY = HT.guide.says;
   ok('[height] the quiz promise\'s Says: its mark in the row\'s label cell, on the line of "Says"; the box\'s top unchanged',

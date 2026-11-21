@@ -25,7 +25,8 @@ function renderEl(kind,style,c,i,still){var a={kind:kind,style:style,c:c,i:i,sti
    case"picture_pair":var pi=c.imgs||["before","g2"];h='<figure class="el-pair'+(o.width==="bleed"?" bleed":"")+'">'+pi.slice(0,2).map(function(x){return compHtml("media",{cls:"fr",pic:'<img alt="" src="'+IMG[x]+'">',shape:elShape(o)})}).join("")+'</figure><div class="el-pic el-pic--cap"><figcaption>'+esc(C(c,"cap",DEMO.paircap))+'</figcaption></div>';break;
    case"carousel":var ci=c.imgs||["g1","g2","g3"];
      if(o.layout!=="one"||still)h='<div class="el-car">'+ci.map(function(x){return compHtml("media",{cls:"fr",pic:'<img alt="" src="'+IMG[x]+'">',shape:elShape(o)})}).join("")+'</div>';
-     else{var tm=motionById(style.turn||"t_slide");h='<div class="trv'+(tm&&tm.style==="deck"?" deck":"")+'" data-trv="'+(tm?tm.id:"t_slide")+'" data-imgs="'+ci.join(",")+'"></div><div class="ctrl"><button type="button" data-turn="-1" aria-label="'+TXH("carousel_prev")+'">&#8249;</button><button type="button" data-turn="1" aria-label="'+TXH("carousel_next")+'">&#8250;</button></div>'}
+     else{var tm=effectLook(style.turn||"t_slide");   /* the deck's stacked cards are the look's layout, not a played value: its turn resolves in card/motion.js turn() */
+     h='<div class="trv'+(tm&&tm.style==="deck"?" deck":"")+'" data-trv="'+(tm?tm.id:"t_slide")+'" data-imgs="'+ci.join(",")+'"></div><div class="ctrl"><button type="button" data-turn="-1" aria-label="'+TXH("carousel_prev")+'">&#8249;</button><button type="button" data-turn="1" aria-label="'+TXH("carousel_next")+'">&#8250;</button></div>'}
      if(c.cap)h+='<div class="el-pic el-pic--cap"><figcaption>'+esc(C(c,"cap"))+'</figcaption></div>';break;
    case"video":h=compHtml("media",{cls:"el-vid",pic:'<img alt="" src="'+IMG[c.img||"hero"]+'"'+scroll+'>',shape:elShape(o),bleed:elBleed(o),wide:true,over:'<i class="vplay">&#9654;</i><span class="vtag">'+compHtml("badge",{text:C(c,"cap",DEMO.vidcap),tag:true})+'</span>'});break;
    case"audio":h='<div class="audio" data-audio><button type="button" aria-label="'+TXH("audio_play")+'">&#9654;</button><div class="bar"><i></i></div><small>'+esc(C(c,"cap",T("Guided tour · 3:11","Visita guiada · 3:11")))+'</small></div>';break;
@@ -45,7 +46,7 @@ function renderEl(kind,style,c,i,still){var a={kind:kind,style:style,c:c,i:i,sti
    /* DATA { the swatches' five sample colours: content (a wall's visitor-facing colour list), not styling: the theme's ratchet skips this region */
     case"swatches":h='<div class="sw">'+[["#1F4E9C","Cobalt"],["#C99A3B","Ochre"],["#B4572E","Terracotta"],["#EFE9DC","Lime white"],["#4E7A6B","River green"]].map(function(s){return'<div><i class="'+(o.swsize==="s"?"sw-s":"")+'" style="background:'+s[0]+'"></i><small>'+s[1]+'</small></div>'}).join("")+'</div>';break;
     /* } DATA */
-   case"divider":var f=effectById(o.uses||"l_hair");h=f?(f.grp==="edge"?'<div class="el-edge">'+edgeSvg(f)+'</div>':lineSvg(f)):'<div class="el-div missing"></div>';break;
+   case"divider":var f=effectResolve({look:o.uses||"l_hair"});h=f?(f.grp==="edge"?'<div class="el-edge">'+edgeSvg(f)+'</div>':lineSvg(f)):'<div class="el-div missing"></div>';break;
    case"spacer":h='<div class="el-sp el-sp--'+(o.space||"m")+'"></div>';break;}
   return pipe("renderEl.final",pipe("renderEl.html",still?h:wrapMv(h,entranceOf(style),i),a),a);}
 /* ----- element options: the merged lists ----- */
@@ -121,7 +122,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   var en=innerOf(d,"s3e");if(en)en.insertAdjacentHTML("afterbegin",'<div class="note">An app may register its own element kinds; they appear here with their styles.</div>');
   d.querySelectorAll('[data-fo^="el:"] .inner').forEach(function(f){f.querySelectorAll(":scope > .row").forEach(function(r){var lb=r.querySelector("label");if(lb&&lb.textContent==="Proportion")lb.insertAdjacentHTML("beforeend",' '+propTag())})});
   var st=styleById(ui.sel.style);if(st&&(kindOfStyle(st.id)==="picture"||kindOfStyle(st.id)==="video")){var f=innerOf(d,"el:"+kindOfStyle(st.id)),ws=f&&Array.prototype.filter.call(f.querySelectorAll(":scope > .row"),function(r){var l=r.querySelector("label");return l&&l.textContent==="With the scroll"})[0];
-    if(ws)ws.insertAdjacentHTML("afterend",row("By itself",sel("style.self",[["none","None"]].concat(D.blocks.motions.filter(function(m){return m.type==="self"}).map(function(m){return[m.id,m.name]})),st.self||"none"),"A slow move with no scroll (Unity's Slow Zoom and Pan). Only the picture nearest the middle moves by itself.",true))}
+    if(ws)ws.insertAdjacentHTML("afterend",row("By itself",sel("style.self",[["none","None"]].concat(effectLooks("self").map(function(m){return[m.id,m.name]})),st.self||"none"),"A slow move with no scroll (Unity's Slow Zoom and Pan). Only the picture nearest the middle moves by itself.",true))}
   addRows(d,"s4m",'<div class="note fixed">Fixed rules: the stagger stops growing after 5 rows; only the picture nearest the middle moves by itself; Reduce Motion makes every part whole and still.</div>');
   var bt=d.querySelector('button[disabled][title^="Lab: an SVG"]');if(bt)bt.textContent="+ Import an edge (SVG or a tileable PNG strip)";
   if(D.card.ctl.openrow==="shine"&&D.card.secCfg.look==="cards"&&D.card.secCfg.rim)addRows(d,"s5openrow",'<div class="note warn">Rim light is on (Sections › All sections): the card already has its one glow (D5). Shine adds a second.</div>');

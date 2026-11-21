@@ -20,7 +20,7 @@ function row(label,ctrl,h,ind,mark){return '<div class="row'+(ind?" ind":"")+(ma
 // A reference row (EDITOR_INDEX §1.1): a value whose home is another node, read only, and the way there ("Edit in … ›"); never a second control
 function refRow(label,value,goAttrs,goLabel,h){return '<div class="row ref"><label>'+esc(label)+'</label><div>'+(value!=null?'<span class="uses">'+esc(value)+'</span> ':"")+'<button class="ubtn sm" type="button" '+goAttrs+'>'+esc(goLabel)+' &#8250;</button></div>'+(h?help(h):"<span></span>")+'</div>'}
 function rowRo(label,value,h){return row(label,'<span class="ro">'+esc(value)+'</span>',h)}
-// A row of a proposal from the audit: its label tagged PROPOSED
+// A row of a proposal from the audit: its label tagged P (a proposal)
 function prow(label,ctrl,h,ind){return row(label,ctrl,h,ind).replace("</label>",' '+propTag("Neither Unity nor the Lab had it: a proposal from the audit")+'</label>')}
 
 /* ---------- choices ---------- */
@@ -90,7 +90,9 @@ function kFirstLine(tab,text,h){return '<div class="edfirst" data-first="'+esc(t
 /* ---------- badges, notes, marks ---------- */
 // One badge set (the union of B's and W's): new, ext, test, lab (LAB ONLY), nat, bld, bro, warn, and the guidance's own kinds
 function badge(kind,text,attrs){return '<span class="badge'+(kind?" "+kind:"")+'"'+(attrs?" "+attrs:"")+'>'+text+'</span>'}
-function propTag(tip){return '<span class="prop" title="'+esc(tip||"A proposal: not in Unity yet")+'">PROPOSED</span>'}
+/* P: a proposal's tag (call 49 a: one letter, its tooltip says what it is); on a tight row it is what hides (kPropFit), never the
+   control, the ▶ or "varies" */
+function propTag(tip){return '<span class="prop" title="'+esc(tip||"A proposal: not in Unity yet")+'">P</span>'}
 /* Lab only (PROTOTYPE_STRUCTURE.md, "Lab-only"): an Editor part that looks like an app feature but is never ported to Unity (the
    DevFeatureBuildGuard idea) carries this badge; fo(id,title,LAB_ONLY,...) or labOnlyTag() beside a heading */
 var LAB_ONLY=["lab","LAB ONLY"];
@@ -168,15 +170,21 @@ function rowVaries(ctrl,mark){if(typeof ctrl!=="string"||mark&&mark.indexOf("dat
    2. "edge": its right edge VARIES_EDGE px before the control (over the gap), on the label's line (centred like the ▶), at least
       VARIES_CLEAR px clear of the words, the chips and the ▶;
    3. "dot": the same mark drawn as a small ring (.rv--dot), centred in the free space before the control (at least the row's gap),
-      its tooltip unchanged: a label column that its words, a chip and the ▶ fill (App › 1.2 › Roundness, PROPOSED).
+      its tooltip unchanged: a label column that its words, a chip and the ▶ fill. Before the dot, a row's P hides (kPropFit) and the
+      spot is measured again: P is what a tight row gives up first.
    Its spot is the mark's data-at. A mark the pass cannot see (a closed foldout's row) stays in the flow until its foldout opens.
    Unity: no pass: DrawEditorRow knows the label's words' width (EditorStyles.label.CalcSize) and the label rect
    (EditorGUIUtility.labelWidth), and picks the same spot: after the words, else right-aligned in the label rect's free end, else the
    dot ---------- */
 var VARIES_EDGE=4,VARIES_CLEAR=3,VARIES_DOT=6;   /* VARIES_DOT: the dot's size, kit.css .rv--dot */
-function kVariesPlace(root){var ms=root.querySelectorAll(".row > label > .rvaries");if(!ms.length)return;
+/* P on a tight row (call 49 a): shown again, then hidden wherever the label's words take another line only because of it */
+function kPropFit(root){var ps=root.querySelectorAll(".row > label > .prop");[].forEach.call(ps,function(p){p.classList.remove("prop--hid")});
+  [].forEach.call(ps,function(p){var lb=p.parentNode;if(!lb.offsetWidth)return;var h=lb.offsetHeight;p.classList.add("prop--hid");if(lb.offsetHeight>=h)p.classList.remove("prop--hid")})}
+function kVariesPlace(root){kPropFit(root);var ms=root.querySelectorAll(".row > label > .rvaries");if(!ms.length)return;
   [].forEach.call(ms,function(m){m.classList.remove("rv--edge","rv--dot");m.style.left=m.style.top="";m.removeAttribute("data-at");m.classList.add("rv--out");m.parentNode.classList.add("rvl")});
   var spots=[].map.call(ms,kVariesSpot);   /* every read first, then every write: one layout */
+  /* a mark that would be the dot: its row's P hides first, and its spot is measured again */
+  [].forEach.call(ms,function(m,i){var p=spots[i]&&spots[i].at==="dot"&&m.parentNode.querySelector(":scope > .prop:not(.prop--hid)");if(p){p.classList.add("prop--hid");spots[i]=kVariesSpot(m)}});
   [].forEach.call(ms,function(m,i){var s=spots[i];if(!s||s.at==="after")m.classList.remove("rv--out");if(!s)return;m.setAttribute("data-at",s.at);if(s.at==="after")return;
     m.classList.add("rv--"+s.at);m.style.left=s.x.toFixed(1)+"px";m.style.top=s.y.toFixed(1)+"px"})}
 // The client rects of a label's words and chips, the mark (m) left out

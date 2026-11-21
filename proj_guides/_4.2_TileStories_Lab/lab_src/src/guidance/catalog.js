@@ -26,6 +26,9 @@ D.guidance={on:true,cueRoom:5,freshTau:120,learnIgnore:true,learnDismiss:true,fe
   /* merge P3.5b7 (call 33 f): an App tip carries Show less, which opens the Tips levels (All · Essentials only · Off), the same value as
      Settings › The guide › Tips (Overall › The visitor's controls) */
   showLess:true,
+  /* merge P4.0 (call 49 b): its look, a checkbox "Fewer tips" (box) | a small outlined button (button) | a link (link); and whether a tip
+     the visitor asked for (How does this work?, a tap on Azu) carries it too (Off: it does not) */
+  lessLook:"box",lessOnAsked:false,
   /* merge P3.5b7c (call 45): Talkativeness, how much Azu speaks, two fields by Audience × Visit length (declared below): the pace (a tip
      at most every N s) and the ratio (each kind's weight at the start and at the end of the visit). The defaults, chosen per visitor:
      Expert calmer and leaning to Content, little Fun; Fun livelier, Fun growing as the visit goes on; Quick the few App tips first, then
@@ -638,7 +641,7 @@ function gdBeatReadBack(it){var g=gdGroupOf(it),as=it.tags&&it.tags.aud||scopeOp
    steps or more; never a common word). The slips at run time are the same matches (gdWordHit): the word, its plural, its possessive.
    Unity: a ForbiddenWord {word, spanFrom, spanTo, reviewed} per language on the GuideTour asset; the suggester plain C# over the steps'
    text (EditMode-tested on the Lab's cases) ----- */
-D.tour.tourWord={en:{w:"palace",span:["g3","g4"],src:"suggested",rev:true},pt:{w:"palácio",span:["g3","g4"],src:"suggested",rev:true}};
+D.tour.tourWord={en:{w:"palace",span:["g3","g4"],src:"suggested",rev:true},pt:{w:"palácio",span:["g6","g7"],src:"suggested",rev:true}};
 /* Find it on the wall (research 4.7): the point's one find, after the step that names it */
 D.tour.tourFind={after:"g3",point:"torreao",thing:T("the great corner tower","o grande torreão")};
 var GD_WORD_STOP={en:"about after again also around back before being came come could down each even every first from have here into just last later like little long made make many more most much must never next only other over right same some still such than that their them then there these they thing this those through under until very want were what when where which while will with would your years year hundred hundreds thousand fifty twenty three seven seventy half centuries century morning brand some people",

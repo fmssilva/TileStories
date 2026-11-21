@@ -2,7 +2,7 @@
 /* ---------- block previews on the card ---------- */
 /* a block on the card, from its effective settings: an own answer or the plain one, its frame, then the last touches */
 function blockPreviewHtml(b,i){emitLatestFirst("blockPreviewHtml.before",b,i);var out;
-  try{out=firstAnswer("blockPreviewHtml.answer",b,i);if(out===undefined){var m=b.enter==="family"?motionById(D.blocks.family):motionById(b.enter),h="",tap=b.tap==="page"?" tap":"";
+  try{out=firstAnswer("blockPreviewHtml.answer",b,i);if(out===undefined){var m=effectResolve({look:b.enter==="family"?D.blocks.family:b.enter}),h="",tap=b.tap==="page"?" tap":"";
   var or=b.tap==="page"?compHtml("openRow",{label:b.kind==="Story"?L(UI.read):L(UI.open),look:b.orow}):"";
   if(b.kind==="Quick Facts")h='<div class="qf">'+(kindWords(b).facts||[]).map(function(x){return'<div><small>'+esc(L(x[0]))+'</small><b>'+esc(L(x[1]))+'</b></div>'}).join("")+'</div>';
   if(b.kind==="Inline"&&b.c&&b.c.text&&!b.pattern){var iw=kindWords(b);h=(iw.title?'<div class="bt">'+esc(L(iw.title))+'</div>':"")+renderEl("paragraph",defStyle("paragraph"),{text:iw.text},0,true)}
@@ -184,7 +184,7 @@ var KPREV={
    return '<div class="bt">'+TXH("nav_menu")+'</div><div class="cblock">'+(ev?D.poi.card.slice(0,6).map(function(b,j){return'<div>'+esc(kindName(b.kind))+(tk&&j<2?' <em>&#10003;</em>':"")+'</div>'}).join(""):runs.map(function(r,k){return'<div><b>'+esc(L(r.sec.name))+'</b> <span>'+esc(fmt(TXT("nav_contents_section_read"),tk&&k===0?1:0,r.blocks.length))+'</span></div>'}).join(""))+'</div>'}};
 on("blockPreviewHtml.answer",function(b,i){var bd=D.card.blockDefs[b.kind]||{},f=KPREV[b.kind];
   if(b.kind==="Practical Info"||b.kind==="Inline"||!f)return;
-  var m=b.enter==="family"?motionById(D.blocks.family):motionById(b.enter),page=bd.page&&(b.tap==="page"||b.tap==="orow"),h=f(b);
+  var m=effectResolve({look:b.enter==="family"?D.blocks.family:b.enter}),page=bd.page&&(b.tap==="page"||b.tap==="orow"),h=f(b);
   /* the Open Row: its component (components/card.js), the block's own look (Plain, Nudge, Shine) or the card's (4.6) */
   var or=page?compHtml("openRow",{label:b.kind==="Story"?L(UI.read):L(UI.open),look:b.orow,attrs:b.tap==="orow"?' data-go="kpage" data-kind="'+esc(b.kind)+'"':""}):b.tap==="expand"?compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"}):"";
   var go=b.tap==="page"?' data-go="'+(b.kind==="Story"?"story":b.kind==="Gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'"':b.tap==="expand"?" data-expand":"";

@@ -6,12 +6,13 @@
 /* the wall's markers, drawn as the camera's pins (world/camera-ask.css's .cpin: the camera is their ground, the same in both modes): the
    pin the wall's gold with the hero chrome's dark as its ink (a lit pin), the hero's chrome line round it and the top shade under it; its
    name on the hero's chrome glass; a point with no card the plain pin (white); found by Locate, the Locate teal pulses out twice */
-.mk span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ts-wall-mark);color:var(--ts-chrome-glass-hero);box-shadow:0 0 0 var(--ts-space-1) var(--ts-chrome-line-hero),0 var(--ts-space-1) var(--ts-space-3) var(--ts-top-shade);animation:pinp var(--ts-duration-pulse) var(--ts-ease-in-out) infinite   /* unity: sprite (the pin's ring and its shadow sprite, tinted --ts-top-shade) */}
+.mk span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ts-wall-mark);color:var(--ts-chrome-glass-hero);box-shadow:0 0 0 var(--ts-space-1) var(--ts-chrome-line-hero),0 var(--ts-space-1) var(--ts-space-3) var(--ts-top-shade);animation:pinp var(--fx-period) var(--ts-ease-in-out) infinite   /* unity: sprite (the pin's ring and its shadow sprite, tinted --ts-top-shade) */}
 .mk b{background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);font:700 var(--ts-size-eyebrow)/1 var(--body);padding:6px 9px;border-radius:999px;white-space:nowrap}
 .mk.dim span{background:var(--ts-on-scrim);color:var(--ts-chrome-glass-hero);width:38px;height:38px}
-.mk.found span{animation:found var(--ts-duration-long) var(--ts-ease) 2}
-@keyframes found{0%{box-shadow:0 0 0 0 var(--ts-locate-teal-lo)}100%{box-shadow:0 0 0 var(--ts-space-6) var(--ts-clear)}}   /* tween: MotionService, the found ring's spread 0 -> space-6 and its teal to clear, twice */
-.ts-motion-reduced .mk span,.ts-motion-calm .mk span{animation:none}.ts-motion-reduced .mk.found span{animation-name:ts-blink;animation-duration:var(--ts-duration-fade)}
+.mk.found span{animation:found var(--fx-dur) var(--ts-ease) var(--fx-n)}
+@keyframes found{0%{box-shadow:0 0 0 0 var(--ts-locate-teal-lo)}100%{box-shadow:0 0 0 var(--fx-spread) var(--ts-clear)}}   /* tween: MotionService, the found ring's spread 0 -> its spread and its teal to clear, its count times */
+/* the markers' effects as the resolver gives them (world/markers.js): the pin still, or the found ring's Reduced form (one blink) */
+.mk.fx-still span{animation:none}.mk.found--blink span{animation:ts-blink var(--ts-duration-fade)}
 
 .scr{z-index:2}
 /* the sticky action (card/chrome.js: the button component, full width) at the card's foot; it slides away while reading */

@@ -76,24 +76,36 @@ function gdBubHtml(c){var bt=gdBtnOf(c.item),cta=bt?'<button type="button" class
   /* round 17: the invitation to continue a kept place has its second way: Start again */
   if(c.slots&&c.slots.cont!=null&&c.item.tap==="tour")cta+='<button type="button" class="gdcta" data-gdcta="again">'+TXH("sv_again")+'<span aria-hidden="true">&#8250;</span></button>';
   var x=gdStays(c)?'<button type="button" class="gdx" data-gdx="1" aria-label="'+TXH("gd_dismiss")+'"><span aria-hidden="true">&#10005;</span></button>':"";
-  var less=gdLessOn(c)?'<button type="button" class="gdless" data-gdless="1" aria-haspopup="true">'+TXH("gd_less")+'</button>':"";
+  var less=gdLessOn(c)?'<button type="button" class="gdless gdless--'+D.guidance.lessLook+'" data-gdless="1" aria-haspopup="true">'+gdLessBox()+TXH(gdLessWord())+'</button>':"";
   return gdSign()+'<button type="button" data-gdbub="1">'+gdWordsHtml(c)+'</button>'+less+cta+x+'<i class="gdtail"></i>'}
 /* the words' button's content: the line (one span a word when spoken) and, on a tip with Show less, the link's place at the end of the
    words' row: a spacer the link's own width (its word, hidden: present.css .gdlessgap), so the row breaks before it only when it is
    full; gdLessAt lays the link on it. The spacer holds no text (the button's words stay the line alone) */
-function gdWordsHtml(c){return(c.spoken?gdWords(c.text):esc(c.text))+(gdLessOn(c)?'<span class="gdlessgap" aria-hidden="true" data-w="'+TXH("gd_less")+'"></span>':"")}
+function gdWordsHtml(c){return(c.spoken?gdWords(c.text):esc(c.text))+(gdLessOn(c)?'<span class="gdlessgap gdless--'+D.guidance.lessLook+'" aria-hidden="true" data-w="'+TXH(gdLessWord())+'">'+gdLessBox()+'</span>':"")}
+/* Show less's look (Guide › 7.4 › Overall › Show less look, call 49 b): a checkbox "Fewer tips" (box, the default), a small outlined
+   button or a link (both "Show less"); its words in Languages & Terms (gd_less_box, gd_less) */
+function gdLessWord(){return D.guidance.lessLook==="box"?"gd_less_box":"gd_less"}
+function gdLessBox(){return D.guidance.lessLook==="box"?'<i class="gdless__box"></i>':""}
 /* ----- Show less (merge P3.5b7, call 33 f; on the words' row, P3.5b7b, call 44 a): an App tip (how to use the app, never Content's or
-   Fun's, never a cue) carries a small link at the end of its words; a tap opens the Tips levels in the bubble (All · Essentials only ·
-   Off, the current one marked), the same value Settings › The guide › Tips writes (gdTipsSet); never in the first pages. Its 44 × 44
-   tap area overflows the row (present.css), so the bubble is as tall as without the link whenever the link fits on the words' last
-   row. Unity: a <link> run at the end of the words' Label (UI Toolkit rich text), its rect from the text layout, a 44 × 44 picking
-   VisualElement centred on it (PointerUpLinkTagEvent / a Clickable); the tap swaps the bubble's content for a SegmentedControl ----- */
-function gdLessOn(c){return!!c&&D.guidance.showLess!==false&&!c.cue&&c.item.kind==="app"&&(c.item.form==="tip"||c.item.form==="invitation")}
+   Fun's, never a cue) carries its own small control at the end of its words' last line (call 49 b), in its look (gdLessWord); a tap
+   opens the Tips levels in the bubble (All · Essentials only · Off, the current one marked), the same value Settings › The guide › Tips
+   writes (gdTipsSet); never in the first pages; on a tip the visitor asked for (How does this work?, a tap on Azu) only when "On help
+   the visitor asked for" is On (D.guidance.lessOnAsked, Off by default). Its text is smaller and quieter than the words. Its tap area is
+   its own (gdLessAt): from the control to the words' right and bottom edges and on past them until it is the touch target, up to
+   just under the middle of the line above (no line above: the bubble's top), so it never covers a word's middle, and the bubble is as tall as without it whenever it fits on the words' last line. Unity: a VisualElement
+   (a Toggle, a small Button or a <link> run) laid after the words' Label's last line (its rect from the text layout), its picking rect
+   the same area; the tap swaps the bubble's content for a SegmentedControl ----- */
+function gdLessOn(c){return!!c&&D.guidance.showLess!==false&&!c.cue&&(!c.asked||D.guidance.lessOnAsked)&&c.item.kind==="app"&&(c.item.form==="tip"||c.item.form==="invitation")}
 // Lay Show less on its place: over its spacer in the words (offsets in the bubble, unscaled); a spacer that wrapped to a row of its own
 // starts that row at the words' left edge (its word space is a margin: no space before a row's first word)
 function gdLessAt(b){var l=b.querySelector(".gdless"),s=b.querySelector(".gdlessgap");if(!l||!s)return;var w=s.parentElement,ws=getComputedStyle(w),x0=w.offsetLeft+(parseFloat(ws.paddingLeft)||0),
-    ml=parseFloat(getComputedStyle(s).marginLeft)||0,x=s.offsetLeft;
-  l.style.left=(x-ml<=x0+1?x0:x)+"px";l.style.top=s.offsetTop+"px"}
+    ml=parseFloat(getComputedStyle(s).marginLeft)||0,x=s.offsetLeft,lx=x-ml<=x0+1?x0:x,lh=parseFloat(ws.lineHeight)||s.offsetHeight;
+  l.style.left=lx+"px";l.style.top=s.offsetTop+"px";
+  /* its tap area (present.css's ::before), never over a word's middle: up to 1 px under the middle of the line above (with no line above,
+     to the bubble's top edge: its padding holds no word); right and down to the words' edges, and on past them until it is the touch target tall and wide */
+  var tt=parseFloat(getComputedStyle(l).getPropertyValue("--ts-touch-target"))||0,top=s.offsetTop-w.offsetTop-(parseFloat(ws.paddingTop)||0),up=top>lh/2?lh/2-1:s.offsetTop,
+    rt=Math.max(0,w.offsetLeft+w.offsetWidth-lx-l.offsetWidth,tt-l.offsetWidth),dn=Math.max(0,w.offsetTop+w.offsetHeight-s.offsetTop-l.offsetHeight,tt-up-l.offsetHeight);
+  l.style.setProperty("--less-r",rt+"px");l.style.setProperty("--less-d",dn+"px");l.style.setProperty("--less-u",Math.max(0,up)+"px")}
 function gdLessOpen(){var c=G.gd.cur,b=ph.querySelector(".gdbub:not(.gd-out)");if(!c||!b)return false;var cur=gdPrefs().tips;
   c.ask=true;c.askUntil=gdNow()+8000;c.askReal=performance.now()+8000;b.classList.add("asking");
   b.innerHTML='<div class="gdfewer gdlessp" role="group" aria-label="'+TXH("settings_tips")+'"><span class="gdfq">'+TXH("settings_tips")+'</span><span class="gdfb">'+
@@ -670,7 +682,7 @@ on("heard.answer",function(q,err){var B=G.gd.bt;if(!B||B.kind!=="finale"||B.answ
   if(!q){if(h)h.textContent=TXT("tour_tap");return true}var qq=gdQuizQ(B,B.k),i=gdQuizMatch(q,qq.a.map(function(a){return L(a)}),langNow().lang);
   if(i<0){if(h)h.textContent="“"+q+"”: "+TXT("tour_tap");return true}gdQuizAns(i,"said: “"+q+"”");return true});
 /* the ✦ menu's Your 3 questions (the tour stopped for good before its quiz): the quiz on the card, a pull */
-function gdQuizPull(){var o=G.gd.owed;if(!o)return false;var it=gdItems().filter(function(x){return x.id==="quizfinale"})[0]||D.guidance.items.quizfinale;gdStart(it,"asked from the ✦ menu (the tour stopped before its quiz)",{pull:true,owed:o});return true}
+function gdQuizPull(){var o=G.gd.owed;if(!o)return false;var it=gdItems().filter(function(x){return x.id==="quizfinale"})[0]||D.guidance.items.quizfinale;gdStart(it,"asked from the ✦ menu (the tour stopped before its quiz)",{pull:true,asked:true,owed:o});return true}
 /* the card's taps */
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdbt]");if(!t)return;e.stopPropagation();var a=t.dataset.gdbt,B=G.gd.bt;if(B&&B.frozen)return;if(a==="back"){gdQuizBack();return}if(!B)return;
   if(B.kind==="promise"){gdPromiseAns(a,false);return}

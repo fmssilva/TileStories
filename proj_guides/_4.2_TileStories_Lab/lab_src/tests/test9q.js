@@ -10,6 +10,7 @@
 // every new row's demo (a real click on a sample), the Guide script's word with Reviewed. Its thirteen scenes in Ask Azu's console: test9qs.js.
 // MUTATE=1 node test9q.js makes the tap window ignore its end: the checks named [window] turn red.
 const { chromium, labUrl } = require('./pw');
+const { bar } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
@@ -53,7 +54,7 @@ const url = labUrl('#probe');
   ok('Its gates: a screen reader (not offered), Calm (Lively only), an audience its tags leave out (Expert only), said once (no game), not reviewed, no word, a span not in the tour, a language without its word', /screen reader.*not offered/.test(pl.gates[0]) && /Calm/.test(pl.gates[1]) && /only for Expert \(the audience is Fun\)/.test(pl.gates[2]) && /said once/.test(pl.gates[3]) && /not reviewed/.test(pl.gates[4]) && /no word in English/.test(pl.gates[5]) && /not all in this tour/.test(pl.gates[6]) && /no word in Portuguese/.test(pl.gates[7]), pl.gates);
   ok('Find it on the wall: Calm too, at the seam after its step; the wall only (its point not on the wall in view: no find); no point: no find', JSON.stringify(pl.find[0]) === '["findwall@7"]' && /the wall only/.test(pl.find[1]) && /no wall point/.test(pl.find[2]), pl.find);
   const sg = await R('var e=gdWordSuggest("en"),p=gdWordSuggest("pt");[gdWordLine(e[0]),e[0].flags,gdWordLine(p[0]),p[0].flags,e.filter(function(c){return c.w==="palace"}).length,e.some(function(c){return c.w.length<4}),[gdWordHit("palace\'s","palace","en"),gdWordHit("Palaces,","palace","en"),gdWordHit("palácio.","palácio","pt"),gdWordHit("place","palace","en")],gdWordCount(D.tour.tourWord.en,"en"),gdWordCount(D.tour.tourWord.pt,"pt")]');
-  ok('The word suggestions from the tour\'s own text, best first, with count and span: EN "palace: 2 times in steps 4-5", PT "palácio: 2 times in steps 4-5"; each rule it bends named (the demo tour\'s short span)', /^palace: 2 times in steps 4-5 \(0:\d\d\)$/.test(sg[0]) && /^palácio: 2 times in steps 4-5 \(0:\d\d\)$/.test(sg[2]) && sg[1].length === 1 && /short span/.test(sg[1][0]) && sg[3].length === 1 && sg[4] >= 2 && !sg[5], sg);
+  ok('The word suggestions from the tour\'s own text, best first, with count and span: EN "palace: 2 times in steps 4-5", PT "palácio: 2 times in steps 7-8" (g6-g7, where both audiences say it twice: call 48 b); each rule it bends named (the demo tour\'s short span)', /^palace: 2 times in steps 4-5 \(0:\d\d\)$/.test(sg[0]) && /^palácio: 2 times in steps 7-8 \(0:\d\d\)$/.test(sg[2]) && sg[1].length === 1 && /short span/.test(sg[1][0]) && sg[3].some(f => /short span/.test(f)) && sg[4] >= 2 && !sg[5], sg);
   ok('The slips\' matcher: the word, its possessive and plural; never a near word ("place"); the demo\'s words said 2 times in their spans', JSON.stringify(sg[6]) === '[true,true,true,false]' && sg[7] === 2 && sg[8] === 2, sg.slice(6));
   const wn = await R('var k=JSON.stringify(D.tour.tourWord);D.tour.tourWord.en.span=["g4"];var a=gdBeatNever(D.guidance.items.dontsay);D.tour.tourWord.en={w:"the",span:["g3","g4"],rev:true};var b=gdBeatNever(D.guidance.items.dontsay);D.tour.tourWord.pt.rev=false;var c=gdBeatNever(D.guidance.items.dontsay);D.tour.tourWord=JSON.parse(k);[a,b,c,gdBeatNever(D.guidance.items.dontsay)]');
   ok('The Editor\'s warnings: a count of 1 (no game), over 4 (too easy, too long), not reviewed; none for the demo\'s words', wn[0].some(x => /said once/.test(x)) && wn[1].some(x => /too easy, too long/.test(x)) && wn[2].some(x => /not reviewed/.test(x)) && wn[3].length === 0, wn);
@@ -149,7 +150,7 @@ const url = labUrl('#probe');
   await R('P.profile.lang="pt";renderAll(true)'); const lc = await until('!G.gd.ds', 2000);
   ok('The language changed mid-span: the game ends quietly (“Let\'s play another time.” on the strip, never said)', lc && await R('/Jogamos noutra altura|Let\'s play another time/.test((ph.querySelector(".gdstrip .tl-msg")||{}).textContent||"")'));
   // Portuguese with its own word
-  await fresh(['dontsay'], 'P.profile.lang="pt";renderAll(false)'); await R('startTour()'); await W(300); await seam('g2'); await until('gd12Kind("word")', 8000);
+  await fresh(['dontsay'], 'P.profile.lang="pt";renderAll(false)'); await R('startTour()'); await W(300); await seam('g5'); await until('gd12Kind("word")', 8000);   /* its span g6-g7 (call 48 b): announced at the seam after g5 */
   ok('Portuguese with its own word: the announce says “palácio”, its card shows it', await R('/não dizer “palácio”/.test(ph.querySelector(".gdbeat .bt-line").textContent)&&ph.querySelector(".gdbeat .bt-word b").textContent==="palácio"'));
   tsec('word edges');
 
@@ -191,7 +192,7 @@ const url = labUrl('#probe');
   await fresh(['quizpromise', 'quizfinale', 'guessyear', 'dontsay', 'findwall', 'water', 'cookie']);
   await R('ui.tab="guide";ui.op={gt4:true,"gd:fun":true,"gd:g:ontour":true,"gd:i:dontsay":true,"gd:i:findwall":true};Object.keys(ui.op).forEach(function(k){var m=/^gd:i:(.+)$/.exec(k),it=m&&ui.op[k]&&D.guidance.items[m[1]];if(it)gdFormOf(it).groups.forEach(function(g){if(g)ui.op["gd:f:"+m[1]+":"+g.k]=true})});renderEditor()'); // round 14: the items' groups open
   const ek = await R('var o=[];ed.querySelectorAll(\'[data-fo="gd:i:dontsay"] .row,[data-fo="gd:i:findwall"] .row\').forEach(function(r){var k=rowKey(r);if(k&&o.indexOf(k)<0)o.push(k)});var labs=[].map.call(ed.querySelectorAll(\'[data-fo="gd:i:dontsay"] .row > label,[data-fo="gd:i:findwall"] .row > label\'),function(l){return l.textContent});[o,o.filter(function(k){return!rowDemoOf(k)}),labs,ed.querySelector("#gdplan").textContent]');
-  ok('The new rows: The word (suggested) · The span · Tap window (2.5) · False taps · Play my slip back (On); The point · Says · Give up after (20) · Hint after (10); each with its demo', ['The word · EN', 'The word · PT', 'The span · EN', 'Tap window (s)', 'False taps', 'Play my slip back', 'The point', 'After step', 'Give up after (s)', 'Hint after (s)'].every(x => ek[2].indexOf(x) >= 0) && ek[1].length === 0 && await R('var d=D.guidance.items.dontsay,f=D.guidance.items.findwall;d.tapWin===2.5&&d.falseTaps==="nope"&&d.slipBack===true&&f.giveUp===20&&f.hintAfter===10'), [ek[1], ek[2].length]);
+  ok('The new rows: The word (suggested) · The span · Tap window (2.5) · False taps · Play my slip back (On); The point · Says · Give up after (20) · Hint after (10); each with its demo', ['The word', 'The span', 'Tap window (s)', 'False taps', 'Play my slip back', 'The point', 'After step', 'Give up after (s)', 'Hint after (s)'].every(x => ek[2].indexOf(x) >= 0) && ek[1].length === 0 && await R('var d=D.guidance.items.dontsay,f=D.guidance.items.findwall;d.tapWin===2.5&&d.falseTaps==="nope"&&d.slipBack===true&&f.giveUp===20&&f.hintAfter===10'), [ek[1], ek[2].length]);
   ok('The plan line names the pair as one and the skipped step', /the quiz's promise and the quiz count as one/.test(ek[3]) && /is skipped: the mascot's quiz replaces it/.test(ek[3]), ek[3]);
   const sample = ['D.guidance.items.dontsay.tapWin', 'D.guidance.items.dontsay.falseTaps', 'D.guidance.items.dontsay.slipBack', 'D.tour.tourWord.en.pick', 'D.guidance.items.findwall.giveUp', 'D.guidance.items.findwall.hintAfter', 'D.tour.tourFind.point'];
   const shown = [];
@@ -205,14 +206,19 @@ const url = labUrl('#probe');
   }
   ok('Each new row\'s ▸ pressed (a real click): its game on the phone, in a tour, now (the announce, the span with its word card, the result, the seek ring)', shown.every(s => /\|shown$/.test(s)), shown);
   await R('if(G.on)stopTour();gdBeatClose();gdTailEnd();LAB.rowDemo=false;ui.tab="places";ui.op={m3:true};renderEditor()');
-  const gs = await R('var b=ed.querySelector(".gdwbox");[!!b,b&&b.textContent.indexOf("palace: 2 times in steps 4-5")>=0,b&&b.textContent.indexOf("palácio: 2 times in steps 4-5")>=0,b&&b.querySelectorAll(\'[data-gdwrev]\').length,b&&/the great corner tower/.test(b.textContent)]');
+  /* the word box shows the scope bar's language (merge P3.5b4): English first, then Portuguese by a real click on the bar */
+  const gsEn = await R('var b=ed.querySelector(".gdwbox");[!!b,b&&/palace · steps 4-5 · 2 times/.test(b.textContent),b&&b.querySelectorAll(\'[data-gdwrev]\').length,b&&/the great corner tower/.test(b.textContent)]');
+  await bar(p, 'lang', 'pt');
+  const gsPt = await R('var b=ed.querySelector(".gdwbox");b&&/palácio · steps 7-8 · 2 times/.test(b.textContent)');
+  const gs = [gsEn[0], gsEn[1], gsPt, gsEn[2], gsEn[3]];
   ok('Specific Marker › Guide script: the word per language with its suggestions (count and span), a Reviewed tick each, the find\'s line', gs[0] && gs[1] && gs[2] && gs[3] === 2 && gs[4], gs);
   await p.locator('[data-gdwrev="pt"][data-v="false"]').first().click(); await W(200);
   ok('Reviewed unticked (a real click): no game in Portuguese (the plan says why), English still plays', await R('D.tour.tourWord.pt.rev===false&&(function(){var k=langNow().lang;P.profile.lang="pt";var w=gdPlanNow().why.dontsay;P.profile.lang=k;return/not reviewed/.test(w)})()&&D.tour.tourWord.en.rev===true'));
+  await bar(p, 'lang', 'en');
   await p.locator('select[data-sel="@D.tour.tourWord.en.pick"]').first().selectOption({ index: 1 }); await W(300);
   ok('Picking another suggestion (a real select): the word and its span change, and it needs Reviewed again', await R('var w=D.tour.tourWord.en;w.rev===false&&w.src==="suggested"&&(w.w!=="palace"||w.span.join(",")!=="g3,g4")'));
   await R('D.tour.tourWord=JSON.parse(window.WK);ui.tab="guide";renderEditor()');
-  ok('The new words and their owners (tour_word* on Don\'t say it!, tour_find* on Find it on the wall)', await R('TXOWN.tour_word==="gd:i:dontsay"&&TXOWN.tour_word_heard==="gd:i:dontsay"&&TXOWN.tour_letsplay==="gd:i:dontsay"&&TXOWN.tour_find==="gd:i:findwall"&&TXOWN.tour_find_giveup==="gd:i:findwall"&&/não dizer/.test(D.words.tx.tour_word.pt)&&/Baixe o cartão/.test(D.words.tx.tour_find.pt)'));
+  ok('The new words and their owners (tour_word* on Don\'t say it!, tour_find* on Find it on the wall)', await R('TXOWN.tour_word==="gd:i:dontsay"&&TXOWN.tour_word_heard==="gd:i:dontsay"&&TXOWN.tour_letsplay==="gd:i:dontsay"&&TXOWN.tour_find==="gd:i:findwall"&&TXOWN.tour_find_giveup==="gd:i:findwall"&&/não dizer/.test(D.words.tx.tour_word["pt|expert"])&&/Baixe o cartão/.test(D.words.tx.tour_find["pt|expert"])'));
   tsec('editor');
 
   ok('no page errors', errs.length === 0, errs.slice(0, 3));

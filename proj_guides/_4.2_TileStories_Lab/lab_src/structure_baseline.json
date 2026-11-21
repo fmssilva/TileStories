@@ -10,5 +10,7 @@
  "widgets": 0,
  "reduceClass": 0,
  "unplaced": 0,
- "sectionNumbers": 0
+ "sectionNumbers": 0,
+ "lookReads": 0,
+ "effectGates": 0
 }

@@ -1,6 +1,7 @@
 /* ===== v8: the merged options ===== */
 /* LAB ONLY { */
 .prop{font:600 calc(9px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.05em;padding:2px 4px;border-radius:3px;background:#4A3A12;color:#F2C14E;margin-left:4px;vertical-align:1px}
+.prop.prop--hid{display:none}
 /* } LAB ONLY */
 /* the visitor's Settings (phone/settings.js): the sheet component at Full, scrolling whole (the guide's groups join it), its head staying */
 .vset.ts-sheet--sized{z-index:var(--ts-layer-toast);display:block;overflow-y:auto;padding-top:0}

@@ -799,12 +799,25 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     ratio passes its 6 paths (one mark each); merge P3.5b8b, the mark never makes a row taller (call 47; `editor/kit.js` kVariesPlace,
     kWordMarks, rowWarn): [height] after a real key marks 7.3 › At most a tour on Quick, on every tab at level 9 every row and table row
     that shows the mark is as tall as with every mark hidden and no row moves; no mark covers its label's words or chips, its ▶ or the
-    control; Accent's mark sits after its words, At most a tour's at the edge before its slider, Roundness's is a dot; the quiz promise's
+    control; Accent's mark sits after its words, At most a tour's at the edge before its slider, Roundness's after its words (its P hidden); the quiz promise's
     Says has its mark in the row's label cell, on the line of "Says", the box's top unchanged; [warn] the ratio's App · At the start
     emptied on the bar's options gives the ratio's row one ⚠, the cell's; [cost] on every tab (level 9) the mark's own time inside the draw is
     at most 10 % of it (or 2 ms) and its placing pass at most 10 % (or 5 ms), each tab's draw printed. `MUTATE=1` (the mark ignoring the
     cells and a word counting its languages; no placing pass; the row-level ⚠ from a table's first path; or one of them,
     `MUTATE=varies|height|warn`) turns [varies], [height] and [warn] red.
+    `tests/test11v.js` (about 1.5 min): merge P4.0, the effects foundation (`core/effects.js`, `editor/looks.js`, `tools/effects_check.js`)
+    and call 49's ride-alongs: [resolve] a use's values from its look and the intensity (Strong scales a wall use's strength knob, never a
+    card use's); over every look x level x Fades / Cuts x floor (2400 cases) the gate is never louder than its floor nor than the level
+    before; Reduced gives Rise no travel and the fade's duration (Cuts: 0); a real click on the preview bar's Phone motion puts every
+    entrance on the card in its Reduced form and stills the wall's pin, and back; [library] Library › 5.2 › Looks by kind by real clicks:
+    15 kinds counted, Birds over the roofs used by 1, its How many typed (a real key) reaches the look and the wall's use, one Undo puts
+    both back, a kind homed elsewhere links to 4.4, a use's Go to opens Places › The wall; [build] the effects check passes on the tree,
+    fails a copy where Rise lacks Calm (named) and a wall over its budget; [less] "Tap here." in each Show less look and a long tip: the
+    control at the end of the last line, smaller than the words, 4.5:1 or more, a real tap on each word's middle never opens the Tips
+    levels, a real tap on the control does; a tip the visitor asked for shows none (On help the visitor asked for: Off), and does when On;
+    [p] the tag is P with its tooltip; Roundness hides its P, "varies" after its words; Glass keeps both; no row needs the dot. `MUTATE=1`
+    (the gate ignoring the level and the floor; the resolver reading copies taken at load; the check not asking for Calm; Show less's
+    old 44 x 44 tap area; P never hiding; or one of them, `MUTATE=resolve|library|build|less|p`) turns every section red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

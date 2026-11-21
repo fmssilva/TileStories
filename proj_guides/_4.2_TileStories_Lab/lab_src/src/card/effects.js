@@ -1,4 +1,5 @@
-/* Effects: the section edges and the line dividers (edgeSvg, lineSvg, effectArt). */
+/* Effects: the section edges and the line dividers (edgeSvg, lineSvg, effectArt). Each draws a card effect look (Detail Card › 4.4) as
+   the resolver gives it (core/effects.js effectResolve): its knobs, and its form (a moving effect stays still under Calm and Reduced). */
 function mtile(c){return TILE}
 
 /* ---------- effects: edges and line dividers ---------- */
@@ -23,14 +24,14 @@ function lineSvg(f){var col=colourVar(f.o.colour),m="";
   if(f.id==="l_scroll")m='<svg width="70" height="18" viewBox="0 0 70 18"><path d="M35 3L39 9L35 15L31 9Z" fill="currentColor"/><path d="M27 9C23 3 15 3 15 9C15 13 21 13 21 9 M43 9C47 3 55 3 55 9C55 13 49 13 49 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>';
   if(f.id==="l_dots")m='<svg width="70" height="16" viewBox="0 0 70 16"><circle cx="20" cy="8" r="2" fill="currentColor"/><circle cx="27" cy="8" r="2.6" fill="currentColor"/><path d="M35 1L37 6L42 6L38 9L40 14L35 11L30 14L32 9L28 6L33 6Z" fill="currentColor"/><circle cx="43" cy="8" r="2.6" fill="currentColor"/><circle cx="50" cy="8" r="2" fill="currentColor"/></svg>';
   return '<div class="lined" style="color:'+col+'">'+m+'</div>';}
-function effectArt(f){var ans=firstAnswer("effectArt.answer",f);if(ans!==undefined)return ans;if(f.grp==="edge")return '<div class="edgebox">'+edgeSvg(f)+'</div>';if(f.grp==="line")return '<div style="padding:4px 20px">'+lineSvg(f)+'</div>';
+// A card effect look drawn alone (the Editor's and the demo screen's sample): resolved first, so it shows the form it plays in now
+function effectArt(look){var f=effectResolve({look:look.id});if(!f)return "";var ans=firstAnswer("effectArt.answer",f);if(ans!==undefined)return ans;if(f.grp==="edge")return '<div class="edgebox">'+edgeSvg(f)+'</div>';if(f.grp==="line")return '<div style="padding:4px 20px">'+lineSvg(f)+'</div>';
   if(f.id==="x_fade")return '<div class="fadeband" style="background-image:url('+IMG.g1+');--fh:'+f.o.h+'px"></div>';
   if(f.id==="x_tone")return '<div class="toneband" style="background-image:url('+IMG.hero+')"><div class="tn" style="--tn-w:'+(130*f.o.spread)+'%;--tn-h:'+(75*f.o.spread)+'%"></div><div class="w">The Ribeira Palace</div></div>';
   if(f.id==="x_reveal"){var n=15,t="";for(var i=0;i<n;i++)t+='<span class="t" style="transition-delay:'+(i*45)+'ms;width:24px;height:24px;display:block">'+TILE.replace("<svg",'<svg width="24" height="24"')+'</span>';
     return '<div class="tilerow" style="gap:1px;padding:4px 0">'+t+'</div><div class="ctrl" style="padding:0 14px 12px"><button type="button" data-reveal-play>&#9654; Play the reveal</button><span style="font-size:var(--ts-size-eyebrow);color:var(--ts-ink-2);align-self:center">Replay: '+(D.blocks.replay==="every"?"Every Pass":"Once")+' (Motion)</span></div>';}
-  if(f.id==="x_drift"){var g=Object.assign({},effectById("e_mosaic"));return '<div style="overflow:hidden"><div class="drift" style="width:780px;display:flex;animation-duration:'+Math.max(4,390/Math.max(1,f.o.speed))+'s">'+edgeSvg(g).replace('class="edge"','class="edge" style="width:390px;flex:none;height:28px;color:var(--fam)"')+edgeSvg(g).replace('class="edge"','class="edge" style="width:390px;flex:none;height:28px;color:var(--fam)"')+'</div></div>';}
+  if(f.id==="x_drift"){var g=effectResolve({look:"e_mosaic"});return '<div style="overflow:hidden"><div class="'+(f.fx.form==="still"?"":"drift")+'" style="width:780px;display:flex;animation-duration:'+Math.max(4,390/Math.max(1,f.o.speed))+'s">'+edgeSvg(g).replace('class="edge"','class="edge" style="width:390px;flex:none;height:28px;color:var(--fam)"')+edgeSvg(g).replace('class="edge"','class="edge" style="width:390px;flex:none;height:28px;color:var(--fam)"')+'</div></div>';}
   return "";}
-/* ----- effects: light and the own strip ----- */
-D.blocks.effects.push({id:"e_own",grp:"edge",name:"Own strip picture",o:{h:24,colour:"family"}},{id:"x_glass",grp:"light",name:"Living glass",o:{}},{id:"x_rim",grp:"light",name:"Rim light",o:{}});
+/* ----- effects: light and the own strip (their looks in core/state.js) ----- */
 on("edgeSvg.answer",function(f){if(f.id!=="e_own")return;var h=f.o.h||24,p="";for(var x=0;x<390;x+=h)p+='<rect x="'+x+'" y="0" width="'+(h-2)+'" height="'+h+'" rx="3" fill="currentColor" opacity="'+((x/h)%2?.3:.75)+'"/>';return '<svg class="edge" viewBox="0 0 390 '+h+'" preserveAspectRatio="none" style="height:'+h+'px;color:'+colourVar(f.o.colour)+'">'+p+'</svg>'});
 on("effectArt.answer",function(f){if(f.id==="x_glass")return '<div class="gsec ts-frame ts-frame--section ts-frame--glass ts-frame--c-media" style="--fam:var(--ts-family-media);height:90px;border-radius:14px;margin:8px 14px"></div>';if(f.id==="x_rim")return '<div style="padding:10px 14px"><div class="bprev rimlit" style="--fam:var(--ts-family-stories);height:70px;margin:0"></div></div>'});

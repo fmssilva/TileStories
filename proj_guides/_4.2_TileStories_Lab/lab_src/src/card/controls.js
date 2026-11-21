@@ -12,7 +12,7 @@ var DOTS='<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" ar
 function shownOnCard(s){return!!s&&scopeShown(s)&&D.poi.poiSec[s.id]!=="hide"}
 function shownOnBar(s){return shownOnCard(s)&&s.onBar!==false}
 var SEC_STARTS=[["tiles","Tiles"],["wave","Wave"],["arches","Arches"],["skyline","Skyline"],["fade","Fade (the tint only)"],["plain","Plain (no edge, no tint)"],["own","Own strip picture"]];
-function startOpts(withInherit){var o=SEC_STARTS.slice();D.blocks.effects.filter(function(f){return f.grp==="edge"&&["e_wave","e_tiles","e_arches","e_skyline"].indexOf(f.id)<0}).forEach(function(f){o.push([f.id,f.name+" (Card effects)"])});return withInherit?[["inherit","As configured ("+pv("D.card.secCfg.start")+")"]].concat(o):o}
+function startOpts(withInherit){var o=SEC_STARTS.slice();effectLooks("edge").filter(function(f){return["e_wave","e_tiles","e_arches","e_skyline"].indexOf(f.id)<0}).forEach(function(f){o.push([f.id,f.name+" (Card effects)"])});return withInherit?[["inherit","As configured ("+pv("D.card.secCfg.start")+")"]].concat(o):o}
 
 /* ----- the Editor: Card ----- */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
@@ -34,7 +34,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   setRow(d,"s2start","Style",row("Style",psel("D.card.secCfg.start",startOpts(false)),"What marks where a section begins: an edge, the tint alone (Fade), or nothing (Plain). Any edge of Card effects can be one.")+
     row("Motion",pseg("D.card.secCfg.motion",["reveal","still"],["Reveal","Still"]),"Reveal: the start's tiles turn in one by one as the row rises from the Navigation Bar to a third of the way up; Replay follows Motion › Replay. Reduce Motion shows them whole.")+cardsNote);
   setRow(d,"s2div","Style",row("Between sections",psel("D.card.secCfg.divSec",[["none","None"],["l_hair","Hairline"],["l_tile","Tile Ornament"],["e_tiles","Tile Row"],["e_mosaic","Mosaic Strip"],["own","Own strip picture"]]),"Only before a Fade or Plain start: an edge start is the one ornament at its boundary.")+
-    row("Between blocks",psel("D.card.secCfg.divider",[["none","None"]].concat(D.blocks.effects.filter(function(f){return f.grp==="line"}).map(function(f){return[f.id,f.name]}))),"The line between two blocks of one section. Every line divider of Card effects.")+cardsNote);
+    row("Between blocks",psel("D.card.secCfg.divider",[["none","None"]].concat(effectLooks("line").map(function(f){return[f.id,f.name]}))),"The line between two blocks of one section. Every line divider of Card effects.")+cardsNote);
   setRow(d,"s2tint","Colour",row("Colour",pseg("D.card.secCfg.colour",["section","accent","neutral"],["Section colour","Accent","Neutral"]),"Neutral: a warm grey tint."));
   setRow(d,"s2tint","Intensity",row("Intensity",pslider("D.card.secCfg.intensity",0.04,0.20,0.01),"At 0.30 even white fails 7:1 over a dark tinted start, so 0.20 is the top."));
   var f2n=d.querySelector('[data-fo="s2next"]');if(f2n){var b2=f2n.querySelector(".badge");if(b2)b2.remove();if(!innerOf(d,"s2next"))f2n.insertAdjacentHTML("beforeend",'<div class="inner"></div>');
@@ -121,7 +121,7 @@ on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML
   secs.forEach(function(x,i){var sid=x.dataset.ref.slice(4),sec=secById(sid);if(!sec)return;var st=startOf(sec);
     /* the rim: on the first block under Cards (one rim, never two: D5), the block frame's rim */
     if(D.card.secCfg.look==="cards"&&D.card.secCfg.rim&&i===0){var b0=x.querySelector(".bprev");if(b0)b0.classList.add("ts-frame","ts-frame--rim")}
-    var divSec=pv("D.card.secCfg.divSec");if(i>0&&D.card.secCfg.look==="open"&&divSec!=="none"&&(st==="fade"||st==="plain")){var f=effectById(divSec),dv=document.createElement("div");dv.className="secdiv";dv.innerHTML=divSec==="own"?ownStrip():f?(f.grp==="edge"?edgeSvg(f):lineSvg(f)):"";x.parentNode.insertBefore(dv,x)}
+    var divSec=pv("D.card.secCfg.divSec");if(i>0&&D.card.secCfg.look==="open"&&divSec!=="none"&&(st==="fade"||st==="plain")){var f=effectResolve({look:divSec}),dv=document.createElement("div");dv.className="secdiv";dv.innerHTML=divSec==="own"?ownStrip():f?(f.grp==="edge"?edgeSvg(f):lineSvg(f)):"";x.parentNode.insertBefore(dv,x)}
     if(D.card.secCfg.nextUp&&D.card.cardCfg.layout!=="accordion"){var ri=-1;runs.forEach(function(r,k){if(r.sec.id===sid&&ri<0)ri=k});var nx=runs[ri+1],nb=nx&&nx.blocks[0];
       /* Next up (Sections › Next Up): its component (components/card.js); its button's hook data-act="nextsec:<id>" */
       x.insertAdjacentHTML("beforeend",nb?compHtml("nextUp",{eyebrow:TXT("nav_next_up"),title:L(nx.sec.name)+" · "+nb.kind,line:pages?"":fmt(TXT("nav_next_up_position"),D.poi.card.indexOf(nb)+1,total),button:{label:TXT("nav_next_button")+" ›",act:"nextsec:"+nx.sec.id}}):compHtml("nextUp",{end:TXT("nav_next_up_done")}))}});

@@ -7,7 +7,8 @@ function patThumb(p,cls){return noBtn('<div class="thumb tall'+(cls?" "+cls:"")+
 function pathBadge(id){var p=PATH[id]||"bld";return '<span class="mpath">'+({nat:"NATIVE",bld:"BUILD",imp:"IMPORT"}[p])+'</span>'}
 function motionSummary(m){var ans=firstAnswer("motionSummary.answer",m);if(ans!==undefined)return ans;if(m.type==="entrance")return "Entrance · "+(m.from==="scale"?"scales up":m.from==="none"?"fades":m.from==="wipe"?"wipes in":"from "+m.from)+(m.rot?" · tilts "+m.rot+"°":"")+" · "+m.dur+" ms"+(m.pieces!=="whole"?" · "+m.pieces+" one by one":"");
   if(m.type==="transition")return "Transition · "+({slide:"Swipe",cube:"Cube",deck:"Card Deck",flip:"Flip",fade:"Cross-fade",zoom:"Zoom"})[m.style]+" · "+m.dur+" ms";if(m.type==="scroll")return "With the scroll · "+m.factor;if(m.type==="imported")return ({lottie:"Lottie",rive:"Rive",video:"Video + alpha",unity:"Unity Animation"})[m.source]+" · "+m.file+" · "+({enter:"on view",loop:"loops",tap:"on tap",scrub:"with the scroll"})[m.trigger];return "Emphasis loop · "+m.dur+" ms";}
-function motionDemo(m){var ans=firstAnswer("motionDemo.answer",m);if(ans!==undefined)return ans;
+// A card motion look played alone (the demo screen): resolved first, so it plays the form it has now (core/effects.js)
+function motionDemo(look){var m=effectResolve({look:look.id});if(!m)return "";var ans=firstAnswer("motionDemo.answer",m);if(ans!==undefined)return ans;
   var head='<div class="mhead"><div><b>'+esc(m.name)+'</b>'+pathBadge(m.id)+'<small>'+esc(motionSummary(m))+'</small></div><button type="button" data-play="'+m.id+'">&#9654; Play</button></div>',body="";
   if(m.type==="entrance"){
     if(m.pieces==="words")body=wrapMv('<h3 class="el-title">'+esc(L(DEMO.title))+'</h3>',m,0);
@@ -19,7 +20,7 @@ function motionDemo(m){var ans=firstAnswer("motionDemo.answer",m);if(ans!==undef
     if(m.source==="video")body='<div class="anim" style="background:#1A1712;height:140px;position:relative;overflow:hidden" data-dust>'+Array(18).join("x").split("x").map(function(_,i){return'<i style="position:absolute;left:'+((i*53)%100)+'%;top:'+((i*37)%100)+'%;width:4px;height:4px;border-radius:50%;background:#F2C14E;box-shadow:0 0 8px #F2C14E;animation:pulse '+(1.2+(i%5)*.3)+'s ease-in-out infinite;opacity:.8"></i>'}).join("")+'<small style="position:absolute;bottom:8px;color:#EADBB0">Video with alpha over the card</small></div>';
     else if(m.source==="unity")body='<div class="anim" data-door style="perspective:600px;height:150px;display:flex;gap:2px;justify-content:center;align-items:center;background:#2A2016"><div class="door l" style="width:60px;height:110px;background:#7A4A22;transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);border:2px solid #C99A3B"></div><div class="door r" style="width:60px;height:110px;background:#7A4A22;transform-origin:right;transition:transform 1.2s cubic-bezier(.2,.8,.2,1);border:2px solid #C99A3B"></div></div>';
     else body='<div class="anim'+(m.trigger==="loop"?" loop":"")+'" data-anim="'+m.trigger+'">'+ANIMSVG+'<small>'+esc(motionSummary(m))+'</small></div>';}
-  else body='<div class="emrow">'+(m.style==="shine"?'<span class="shine" data-em>'+esc(L(UI.read))+' &#8250;</span>':m.style==="pulse"?'<span class="pulse" data-em>'+(TXH("locate_label"))+'</span>':'<span class="floatpin" data-em>'+PIN+'</span>')+'</div>';
+  else{var fxs=m.fx.form==="still"?" fx-still":"";body='<div class="emrow">'+(m.style==="shine"?'<span class="shine'+fxs+'" data-em>'+esc(L(UI.read))+' &#8250;</span>':m.style==="pulse"?'<span class="pulse'+fxs+'" data-em>'+(TXH("locate_label"))+'</span>':'<span class="floatpin'+fxs+'" data-em>'+PIN+'</span>')+'</div>';}
   return '<div class="item" data-ref="m:'+m.id+'"><div class="mdemo">'+head+body+'</div></div>';}
 function interDemo(x){var b="",o=x.o;
   if(x.id==="flip")b=renderEl("callout",{o:{tone:"family",calltap:"flip"}},{},0,false);
@@ -63,7 +64,7 @@ function edCardV3(){var h='';
   var mb=row("Motion Family",sel("family",motionOpts("entrance",false),D.blocks.family),"The card's default entrance.")+
    row("Replay",seg("replay",["every","once"],["Every Pass","Once"],D.blocks.replay),"Every Pass: scrolling down plays an entrance, scrolling back up undoes it, down again replays. Once: it stays. One choice for the whole card (Reveal follows it).")+
    '<div class="note fixed">One hard rule: Reduce Motion shows everything whole at once and stops loops. Everything else is yours; warnings are advice.</div>';
-  Object.keys(TYPES).forEach(function(t){var inner="";D.blocks.motions.filter(function(m){return m.type===t&&matchQ(m.name)}).forEach(function(m){var u=motionUses(m.id);
+  Object.keys(TYPES).forEach(function(t){var inner="";D.blocks.motions.filter(function(m){return m.type===t&&matchQ(m.name)}).forEach(function(m){var u=effectUsesOf(m.id).length;
      inner+=fo("mo:"+m.id,esc(m.name)+' <span class="sub">· '+esc(motionSummary(m))+' · used '+u+'</span>',[PATH[m.id]==="imp"?"bro":PATH[m.id]==="bld"?"bld":"nat",({nat:"NATIVE",bld:"BUILD",imp:"IMPORT"})[PATH[m.id]||"bld"]],motionBody(m)+'<div class="btnrow"><button class="del" type="button" data-del="motion" data-id="'+m.id+'" '+(u?"disabled title=\"In use\"":"")+'>Delete</button></div>',9,ui.sel.layer==="motion"&&ui.sel.motion===m.id)});
     inner+='<div class="btnrow"><button class="ubtn sm" type="button" data-add="motion" data-type="'+t+'">+ New '+TYPES[t].toLowerCase()+' preset</button></div>';
     mb+=fo("mt:"+t,TYPES[t]+' <span class="sub">· '+D.blocks.motions.filter(function(m){return m.type===t}).length+'</span>',null,inner,3)});
@@ -84,7 +85,7 @@ function edCardV3(){var h='';
      if(o.colour)fb+=row("Colour",seg("fx.colour",["family","accent","neutral"],["Family colour","Accent","Neutral"],o.colour),"",true);
      if(f.id==="x_fade")fb+=row("Height (pt)",slider("fx.h",20,160,1,o.h),"",true);if(f.id==="x_tone")fb+=row("Spread",slider("fx.spread",0.4,1.5,0.05,o.spread),"Its strength stays automatic.",true);if(f.id==="x_drift")fb+=row("Speed (pt/s)",slider("fx.speed",2,40,1,o.speed),"",true);
      if(f.id==="x_reveal")fb+='<div class="note">Replay follows Motion > Replay.</div>';
-     inner+=fo("fx:"+f.id,esc(f.name)+' <span class="sub">· used '+effectUses(f.id)+'</span>',["nat","NATIVE"],fb,9,ui.sel.layer==="effect"&&ui.sel.effect===f.id)});
+     inner+=fo("fx:"+f.id,esc(f.name)+' <span class="sub">· used '+effectUsesOf(f.id).length+'</span>',["nat","NATIVE"],fb,9,ui.sel.layer==="effect"&&ui.sel.effect===f.id)});
     eb+=fo("fg:"+gp[0],gp[1],null,inner,3)});
   eb+='<div class="btnrow"><button class="ubtn sm" type="button" disabled title="Lab: an SVG asset of the wall">+ Import an edge (SVG)</button></div>';
   b+=fo("effects","Effects",["ext","EXTENDED"],eb,2);

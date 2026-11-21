@@ -194,8 +194,8 @@ h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-ring) * 1%),transparent)}50%{box-shadow:0 0 0 var(--ts-space-3) var(--ts-clear)}}
 /* tween: a gentle bob */
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(-1 * var(--ts-space-2)))}}
-/* ambient loops: still under Reduced and Calm (services/motion.js "ambient loop") */
-.ts-motion-reduced .shine,.ts-motion-reduced .pulse,.ts-motion-calm .shine,.ts-motion-calm .pulse{animation:none}
+/* a look the resolver plays still (core/effects.js: its form is "still" under Calm or Reduced): no animation of its own */
+.fx-still{animation:none}
 
 /* the section effects the demos show (the opener's tiles, a fade into the card, the tone band, the drift) */
 .tilerow{display:flex;overflow:hidden;color:var(--fam)}
@@ -209,9 +209,8 @@ h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance
 .toneband .tn{position:absolute;inset:0;background:radial-gradient(var(--tn-w) var(--tn-h) at 12% 100%,var(--ts-hero-glow),color-mix(in srgb,var(--ts-top-shade) 50%,transparent) 45%,var(--ts-clear) 80%)   /* unity: ramp (hero_scrim.png) */}
 .toneband .w{position:absolute;left:var(--ts-space-3);bottom:var(--ts-space-3);color:var(--ts-on-scrim);font:600 var(--ts-size-quote)/1.1 var(--ts-font-display);text-shadow:var(--ts-shadow-text)}
 .drift{animation:drift linear infinite}
-/* tween: a strip drifting by (a loop: still under Calm and Reduced) */
+/* tween: a strip drifting by (a loop: card/effects.js draws it only when its look plays) */
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ts-motion-reduced .drift,.ts-motion-calm .drift{animation:none}
 
 /* motion states: every entrance on the theme's ease (call 24 G7: the old .2,.8,.2,1 is --ts-ease) and the slow duration by default */
 .mv{transition:transform var(--dur,var(--ts-duration-slow)) var(--ease,var(--ts-ease)) var(--delay,0ms),opacity var(--dur,var(--ts-duration-slow)) var(--ts-ease) var(--delay,0ms),clip-path var(--dur,var(--ts-duration-slow)) var(--ease,var(--ts-ease)) var(--delay,0ms)}
@@ -219,8 +218,8 @@ h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance
 .mv.pre.wipe{opacity:1;transform:none;clip-path:inset(0 100% 0 0)}
 .mv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
 .piece{display:inline-block;white-space:pre}
-/* an entrance under Reduced ("entrance": fade or cut): no travel, a dissolve of the fade's duration (Cuts: 0 s, at once) */
-.ts-motion-reduced .mv{transition:opacity var(--ts-duration-fade) var(--ts-ease)!important;transform:none!important;clip-path:none!important}
+/* an entrance in its Reduced form (core/effects.js: no travel, a dissolve of the fade's duration, or at once under Cuts): nothing on it but its opacity */
+.mv.fx-reduced{transform:none;clip-path:none}
 /* tween: opacity (a feedback flash under Reduced: it dissolves, or dims twice, in the fade's duration; no travel) */
 @keyframes ts-fade-out{0%,60%{opacity:1}100%{opacity:0}}
 /* tween: opacity */

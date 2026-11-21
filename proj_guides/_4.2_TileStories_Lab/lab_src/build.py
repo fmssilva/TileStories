@@ -1,6 +1,6 @@
 """Builds the TileStories Lab (tilestories-lab.html): joins the modules in MODULES and the styles in STYLES, embeds the words and the faces, and puts the
 3D mascot's files in assets/ beside the page. It never rewrites code. python build.py -> tilestories-lab.html (not committed)
-and assets/mascot/ (copied, each model also as <id>.glb.js, the script the page loads it by; not committed), then the structure check (check_structure.js), the Unity lint (tools/unity_lint.py) and the theme's ratchet
+and assets/mascot/ (copied, each model also as <id>.glb.js, the script the page loads it by; not committed), then the structure check (check_structure.js), the effects check (tools/effects_check.js: every look's Calm, Reduced, still and cost; the wall's budget), the Unity lint (tools/unity_lint.py) and the theme's ratchet
 (tools/theme_ratchet.py), after node --check on every file of src/ and tests/: any one failing fails the build. The page with its assets/ is served by tools/serve.py and published as page + files (README.md).
 PROTOTYPE_STRUCTURE.md says what each module owns."""
 import base64, io, os, re, shutil, subprocess, sys
@@ -9,8 +9,8 @@ M3 = os.path.join(D, '..', '..', 'mascote', '3d')
 
 # the order is the load order: a module may use what an earlier one sets up at load, and the points are joined in this order
 MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', 'src/core/state.js', 'src/core/words.js',
-           'src/core/content.js', 'src/core/util.js', 'src/core/ext.js', 'src/core/undo.js', 'src/core/scope.js', 'src/core/theme.js', 'src/core/profile.js', 'src/services/language.js', 'src/services/motion.js', 'src/screen/router.js', 'src/editor/components.js', 'src/editor/kit.js', 'src/editor/tree.js', 'src/editor/shell.js', 'src/editor/plan.js',
-           'src/editor/json.js', 'src/editor/card-tab.js', 'src/editor/demo.js', 'src/editor/global-tab.js',
+           'src/core/content.js', 'src/core/util.js', 'src/core/ext.js', 'src/core/undo.js', 'src/core/scope.js', 'src/core/theme.js', 'src/core/profile.js', 'src/services/language.js', 'src/services/motion.js', 'src/core/effects.js', 'src/screen/router.js', 'src/editor/components.js', 'src/editor/kit.js', 'src/editor/tree.js', 'src/editor/shell.js', 'src/editor/plan.js',
+           'src/editor/json.js', 'src/editor/card-tab.js', 'src/editor/demo.js', 'src/editor/global-tab.js', 'src/editor/looks.js',
            'src/editor/selftest-texts.js', 'src/phone/shell.js', 'src/screen/device.js',
            'src/components/registry.js', 'src/components/buttons.js', 'src/components/chips.js', 'src/components/controls.js', 'src/components/lists.js',
            'src/components/surfaces.js', 'src/components/messages.js', 'src/components/talk.js', 'src/components/type.js', 'src/components/media.js', 'src/components/card.js', 'src/card/motion.js', 'src/card/interactions.js',
@@ -131,6 +131,7 @@ def js_syntax():
 # command, or a function of this file
 CHECKS = [('the JavaScript syntax check', js_syntax),
           ('the structure check', ['node', os.path.join(D, 'check_structure.js')]),
+          ('the effects check', ['node', os.path.join(D, 'tools', 'effects_check.js')]),
           ('the Unity lint', [sys.executable, os.path.join(D, 'tools', 'unity_lint.py')]),
           ('the theme ratchet', [sys.executable, os.path.join(D, 'tools', 'theme_ratchet.py')])]
 

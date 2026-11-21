@@ -25,7 +25,7 @@ ph.addEventListener("click",function(e){var t=e.target;
   var lt=t.closest("[data-tabsec],[data-pagesec]");if(lt){ui.activeSec=lt.dataset.tabsec||lt.dataset.pagesec;feedback("jump");renderPhone(true);return}
   var ac=t.closest("[data-accsec]");if(ac){var id=ac.dataset.accsec;ui.openSecs[id]=!ui.openSecs[id];feedback("tap");renderPhone(true);return}
   /* a tap on the bar: card/contents.js (the jump rule and More) */
-  if(t.closest("[data-locate]")||t.closest('[data-act="locate"]')){feedback("locate");sheetTo("peek");renderPhone(false);var m=ph.querySelector('[data-marker="painting"]');if(m){m.classList.remove("found");void m.offsetWidth;m.classList.add("found")}return}
+  if(t.closest("[data-locate]")||t.closest('[data-act="locate"]')){feedback("locate");sheetTo("peek");renderPhone(false);var m=ph.querySelector('[data-marker="painting"]');if(m)markerFound(m);return}
   var kq=t.closest(".kq button");if(kq)feedback(kq.dataset.ok?"right":"wrong");
   if(t.closest(".bprev"))feedback("tap")},true);
 /* captures: #pshot=<stop>|<scroll px> */

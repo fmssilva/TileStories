@@ -164,7 +164,11 @@ const url = labUrl('#probe');
   await R('stopTour();ui.view="card";ui.stop="closed";renderPhone(false)');
 
   // ---------- 6. the bubble's controls, by the mouse as a finger: a tap, a swipe away, a long press ----------
-  const tipBox = async () => { await W(800); return p.locator('#ph .gdbub:not(.gd-out) button[data-gdbub]').boundingBox(); };
+  // the tip's words (merge P4.0, call 49 b: the bubble ends with Show less, a control of its own; a tap on the bubble is a tap on its words)
+  const tipBox = async () => { await W(800); return R('(function(){var w=ph.querySelector(".gdbub:not(.gd-out) button[data-gdbub]"),rg=document.createRange(),r=null;' +
+    '[].forEach.call(w.childNodes,function(n){if(n.nodeType===1&&n.classList.contains("gdlessgap"))return;rg.selectNode(n);var q=rg.getBoundingClientRect();if(!q.width)return;' +
+    'r=r?{l:Math.min(r.l,q.left),t:Math.min(r.t,q.top),r:Math.max(r.r,q.right),b:Math.max(r.b,q.bottom)}:{l:q.left,t:q.top,r:q.right,b:q.bottom}});' +
+    'return r&&{x:r.l,y:r.t,width:r.r-r.l,height:r.b-r.t}})()'); };
   await fresh('D.guidance.pace=scopeFull("D.guidance.pace",5);D.guidance.items.askview.on=false;D.guidance.items.tourof.on=false;'); await R('gdAdvance(10000)'); await runTill('tapmarker', 30000);
   let bb = await tipBox(); await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); await W(200);
   const t1 = await R('[!G.gd.cur,gdVM("tapmarker").how,gdVM("tapmarker").acted,G.gd.log.filter(function(l){return l.what==="ended"}).slice(-1)[0].why]');
