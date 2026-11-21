@@ -2,10 +2,19 @@
 // guidance's own per-profile columns become the framework's: a guidance item's words are content words (Language · Audience cells,
 // the "Per audience" lines and their "+ Expert / + Fun" buttons gone), what plays for whom is the item's and the group's tags
 // (core/scope.js scopeShown), At most a tour is a cell by Visit length; an App tip carries Show less; a card section's Shown is tags.
-// RECORD=1 writes tests/test11t_base.json (taken at the round's HEAD, adbf8ad, on a git archive served on 8644).
+// Merge round P3.5b7c (call 45): how much Azu speaks is Overall › Talkativeness, two fields by Audience × Visit length: the pace (a
+// tip at most every N s) and the ratio (each kind's weight at the start and at the end of the visit); the presets, the Talkativeness
+// multiplier, each audience's Guidance level and each kind's cap and gap are gone.
+// RECORD=1 writes tests/test11t_base.json from the shipped defaults (the developer approves the timelines; P3.5b7c's TIMELINES.md).
 // [same]    for each of the 6 combinations (Expert / Fun x Quick / Classic / Deep) Simulate a visit gives every scripted visitor the
-//           timeline it gave at HEAD, and a tour's plan is the same; every guidance word Expert and Fun hear, in EN and PT, is the same;
+//           base's timeline, and a tour's plan is the same; every guidance word Expert and Fun hear, in EN and PT, is the same;
 //           an older config (Per audience lines, an item's audience, a beat's audiences and tour length, the three caps) migrates on load;
+//           an older config's guidance level, Talkativeness, breathing room, limits, kinds' caps and gaps, Mix and each audience's
+//           Guidance level migrate into the pace's and the ratio's cells (each audience the set it had in force), the old keys gone;
+// [pace]    the pace typed with the bar on Fun · Quick (real keys) changes only that cell; Fun · Quick's simulated visits keep their tips
+//           at least that many seconds apart; every other combination's timelines stay the base's;
+// [ratio]   Content's weight at the start raised with the bar on Expert · Classic (real keys) brings Content's first tip earlier there,
+//           and only there;
 // [words]   a tip's Says typed on Fun · PT by real keys changes only its pt|fun cell; Expert keeps its words;
 // [tags]    a tip tagged Expert only does not play on Fun (the scheduler and the simulator); a beat's and the group's tags gate the tour's
 //           plan; a real click on the tags writes them; At most a tour edited on Quick changes only Quick's cell and Quick's plan;
@@ -16,9 +25,12 @@
 //           its edges and by a real tap above the link;
 // [section] a section tagged Deep only is left off the card on Quick and shown on Deep, with its chip and its dimmed row;
 // [azu]     at Expert's r2 step, kept whole, the mascot covers 0 px of the words (light and dark);
-// [none]    no auds, saysAud, tourLen, perQuick, perDeep or "+ Expert / + Fun" buttons left in src/ (the migration rule apart).
+// [none]    no auds, saysAud, tourLen, perQuick, perDeep or "+ Expert / + Fun" buttons left in src/ (the migration rule apart); no
+//           preset, Talkativeness multiplier, audience's Guidance level, kind's cap or gap (GD_PRESETS, GD_TALK, gdPresetWrite,
+//           guidancePreset) in src/ or in the page; App › 1.1 Profiles › Audience has no Guidance level row.
 // MUTATE=1: a tip that ignores its tags, a pace number written to every visit length, Show less writing a value Settings does not
-//   read, Show less on a row of its own: [tags] and [less] turn red.
+//   read, Show less on a row of its own, the pace read from Expert's cell for everyone, the ratio ignored: [tags], [less], [pace]
+//   and [ratio] turn red.
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path');
 const BASE_FILE = path.join(__dirname, 'test11t_base.json');
@@ -26,7 +38,7 @@ const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const AUDS = ['expert', 'fun'], LENS = ['quick', 'classic', 'deep'], LANGS = ['en', 'pt'];
 // the guidance's fixed ground (as test9i's): no demo, the date fixed, the visitor reset, the phone on the card closed
 const BASE = 'LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="light";P.profile.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.poi.solemn=false;D.card.hints.on=true;' +
-  'LAB.gdToday="2026-03-10";P.profile.audience="expert";P.profile.length="classic";D.app.onboarding.askAudience="card";P.profile.asked=true;gdPresetWrite("first");G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.demo=false;gdChip(null);if(G.on)stopTour();closeOverlays();setWall("ribeira");pointOpen("painting");ui.view="card";ui.stop="closed";renderAll(false);""';
+  'LAB.gdToday="2026-03-10";P.profile.audience="expert";P.profile.length="classic";D.app.onboarding.askAudience="card";P.profile.asked=true;G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.demo=false;gdChip(null);if(G.on)stopTour();closeOverlays();setWall("ribeira");pointOpen("painting");ui.view="card";ui.stop="closed";renderAll(false);""';
 // Simulate a visit for one audience and visit length: every scripted visitor's dots (time, item, words, end, how) and skips; the
 // tour's plan the scheduler gives now (its cap, budget and beats)
 const SIM = (a, l) => `(function(){P.profile.audience="${a}";P.profile.length="${l}";emit("profileChanged","test");gdResetVisitor();var o={};
@@ -65,9 +77,9 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
   const W = ms => p.waitForTimeout(ms);
   const tap = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); await l.click(); await W(350) };
   const { bar } = require('./bar');
-  const MUT = process.env.MUTATE ? 'var _so=scopeTagsOff;scopeTagsOff=function(i,c){return i&&i.groupName!==undefined?[]:_so(i,c)};var _ss=scopeSet;scopeSet=function(pa,v,o){if(/perTour$/.test(pa)){var t=getPath(pa)||{};Object.keys(t).forEach(function(k){t[k]=v});return}return _ss(pa,v,o)};gdLessPick=function(v){P.gdVisitor.prefs.tipsLess=v;if(G.gd.cur&&G.gd.cur.ask)gdKeep();renderPhone(true)};var st=document.createElement("style");st.textContent=".gdbub .gdlessgap{display:block}";document.head.appendChild(st);""' : '';
+  const MUT = process.env.MUTATE ? 'var _so=scopeTagsOff;scopeTagsOff=function(i,c){return i&&i.groupName!==undefined?[]:_so(i,c)};var _ss=scopeSet;scopeSet=function(pa,v,o){if(/perTour$/.test(pa)){var t=getPath(pa)||{};Object.keys(t).forEach(function(k){t[k]=v});return}return _ss(pa,v,o)};gdLessPick=function(v){P.gdVisitor.prefs.tipsLess=v;if(G.gd.cur&&G.gd.cur.ask)gdKeep();renderPhone(true)};var _gp=gdPace;gdPace=function(c){return _gp(Object.assign({},c||scopeNow(),{audience:"expert"}))};gdRatioAt=function(){return 100};var st=document.createElement("style");st.textContent=".gdbub .gdlessgap{display:block}";document.head.appendChild(st);""' : '';
   const mut = async () => { if (MUT) await R(MUT) };
-  if (MUT) { await mut(); console.log('MUTATION: a guidance item that ignores its tags; a pace number written to every visit length; Show less writing a value Settings does not read; Show less on a row of its own') }
+  if (MUT) { await mut(); console.log('MUTATION: a guidance item that ignores its tags; a pace number written to every visit length; Show less writing a value Settings does not read; Show less on a row of its own; the pace read from Expert\'s cell for everyone; the ratio ignored') }
   const BASEF = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8'));
   // the words: each base key compared (a word added since, Show less's, is not in the base)
   const diffW = (a, b) => Object.keys(b).map(k => [k, Object.keys(b[k]).filter(id => { const x = a[k] && a[k][id], y = b[k][id]; if (!x) return true; if (id === '(shared)') return Object.keys(y).some(w => x[w] !== y[w]);
@@ -90,7 +102,50 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
   ok('[same] an older config migrates on load: the hunt\'s audience its tags (Fun only), an empty one nothing, a beat\'s and the group\'s audiences and tour length nothing (everyone), the three caps one cell per visit length, Expert\'s line its cells (the variant\'s word gone), a section\'s Shown its tags and onBar', JSON.stringify(mig.slice(0, 13)) === JSON.stringify([{ aud: ['fun'] }, false, false, null, null, false, false, { 'length:quick': 2, 'length:classic': 3, 'length:deep': 5 }, false, false, false, null, false]) && mig[13] === false && mig[14] === 'Want three tough questions at the end?' && /^Just so you know/.test(mig[15]) && mig[16] === null && mig[17] === false && mig[20] === true && JSON.stringify(mig[18]) === '{"len":"none"}' && mig[19] === false, mig);
   await R('D.card.sections[1].onBar=true;delete D.card.sections[2].tags;""');
   const simO = await simAll(), wO = await wordsAll(), dso = diff(simO, BASEF.sim), dwo = diffW(wO, BASEF.words);
-  ok('[same] ...and with it the 6 timelines and every word are the HEAD ones', dso.length === 0 && dwo.length === 0, [dso, dwo]);
+  ok('[same] ...and with it the 6 timelines and every word are the base\'s', dso.length === 0 && dwo.length === 0, [dso, dwo]);
+  // an older config's guidance level, Talkativeness, room, limits, kinds' caps and gaps, Mix and audiences' levels (merge P3.5b7c)
+  const OLD7C = 'var g=D.guidance,A=D.app.audiences;delete g.pace;delete g.ratio;g.preset="first";g.talk="quiet";g.breathing=15;g.perMinute=2;g.perVisit=30;g.mix={app:[70,40,15],content:[25,50,60],fun:[5,10,25]};' +
+    'g.kinds[0].cap=20;g.kinds[0].gap=0;g.kinds[1].cap=12;g.kinds[1].gap=60;g.kinds[2].cap=4;g.kinds[2].gap=300;A.expert.guidancePreset="first";A.fun.guidancePreset="family";scopeExpandAll();""';
+  await R(BASE); await R(OLD7C);
+  const m7 = await R('var g=D.guidance,A=D.app.audiences,o={};["expert","fun"].forEach(function(a){["quick","classic","deep"].forEach(function(l){var c={audience:a,length:l};o[a+"|"+l]=[gdPace(c),gdRatio("app",c),gdRatio("content",c),gdRatio("fun",c)]})});' +
+    'JSON.stringify({cells:o,old:["preset","talk","breathing","perMinute","perVisit","mix"].filter(function(k){return k in g}),kinds:g.kinds.filter(function(k){return"cap" in k||"gap" in k}).length,aud:Object.keys(A).filter(function(a){return"guidancePreset" in A[a]}),' +
+    'phone:(P.profile.audience="fun",P.profile.length="quick",gdCtxBase().pace)})').then(JSON.parse);
+  const m7ok = ['quick', 'classic', 'deep'].every(l => JSON.stringify(m7.cells['expert|' + l]) === '[60,[70,15],[25,60],[5,25]]' && JSON.stringify(m7.cells['fun|' + l]) === '[30,[60,15],[25,45],[15,40]]');
+  ok('[same] an older config\'s levels migrate into the cells: Expert (its level the same as Overall\'s, First visit, with Talkativeness Quiet) a tip at most every 60 s, the Mix on arrival and at the end; Fun (Family) 30 s and Family\'s Mix; every visit length the same; the old keys, the kinds\' caps and gaps and the audiences\' levels gone; the phone reads Fun\'s cell', m7ok && m7.old.length === 0 && m7.kinds === 0 && m7.aud.length === 0 && m7.phone === 30, m7);
+
+  // ---------- [pace] ----------
+  await p.reload(); await load(); await mut(); await R(BASE);
+  const simOne = (a, l) => R(SIM(a, l)).then(JSON.parse);
+  await bar(p, 'audience', 'fun'); await bar(p, 'length', 'quick');
+  await R('ui.tab="guide";ui.op["gt4"]=true;ui.op["gd:overall"]=true;renderEditor();""'); await W(500);
+  const pc0 = await R('JSON.stringify(D.guidance.pace)').then(JSON.parse);
+  const pin = p.locator('#ed input.u[type="number"][data-num="@D.guidance.pace"]').first(); await pin.scrollIntoViewIfNeeded(); await pin.click(); await p.keyboard.press('Control+A'); await p.keyboard.type('60'); await p.keyboard.press('Tab'); await W(500);
+  const pc1 = await R('JSON.stringify(D.guidance.pace)').then(JSON.parse);
+  const others = Object.keys(pc0).filter(k => k !== 'audience:fun|length:quick');
+  ok('[pace] the pace typed with the bar on Fun · Quick (real keys: 60) writes its cell only: Fun · Quick ' + pc0['audience:fun|length:quick'] + ' → 60, the other 5 cells kept', pc1['audience:fun|length:quick'] === 60 && pc0['audience:fun|length:quick'] !== 60 && others.every(k => pc1[k] === pc0[k]), [pc0, pc1]);
+  const gaps = await R('P.profile.audience="fun";P.profile.length="quick";var tour={};gdItems().forEach(function(x){if(x.onTour)tour[x.id]=1});var o={};GD_SIM_SCRIPTS.forEach(function(sc){gdResetVisitor();var t=gdSimulate(sc.id).dots.filter(function(d){return!d.cue&&!tour[d.base||d.id]}).map(function(d){return d.t});o[sc.id]=t.slice(1).map(function(x,i){return x-t[i]})});JSON.stringify(o)').then(JSON.parse);
+  const minGap = Math.min(...Object.values(gaps).flat());
+  const base30 = Object.values(BASEF.sim['fun|quick']).filter(x => x.dots).map(x => x.dots.filter(d => !/^(nudge|label|navbar|ba|strip|term)$/.test(d[1])).map(d => d[0])).map(t => t.slice(1).map((x, i) => x - t[i])).flat();
+  ok('[pace] ...Fun · Quick\'s simulated visits (the 6 scripted visitors) keep every two tips at least 60 s apart (the closest ' + minGap / 1000 + ' s; at its shipped pace the base has tips ' + Math.min(...base30) / 1000 + ' s apart)', minGap >= 60000 && Math.min(...base30) < 60000, gaps);
+  const pOther = {}; for (const a of AUDS) for (const l of LENS) if (a + '|' + l !== 'fun|quick') pOther[a + '|' + l] = await simOne(a, l);
+  const dp = diff(pOther, Object.fromEntries(Object.keys(pOther).map(k => [k, BASEF.sim[k]])));
+  ok('[pace] ...every other combination\'s timelines are the base\'s', dp.length === 0, dp);
+  await tap('#undo'); ok('[pace] ...one Undo puts Fun · Quick\'s cell back', await R('D.guidance.pace["audience:fun|length:quick"]') === pc0['audience:fun|length:quick']);
+
+  // ---------- [ratio] ----------
+  await R(BASE); await bar(p, 'audience', 'expert'); await bar(p, 'length', 'classic');
+  await R('ui.tab="guide";ui.op["gt4"]=true;ui.op["gd:overall"]=true;renderEditor();""'); await W(500);
+  const firstC = (a, l) => R(`P.profile.audience="${a}";P.profile.length="${l}";gdResetVisitor();var d=gdSimulate("first").dots.filter(function(x){return!x.cue&&x.kind==="content"})[0];d?d.t:null`);
+  const fc0 = await firstC('expert', 'classic'), rc0 = await R('JSON.stringify(D.guidance.ratio.content.start)').then(JSON.parse);
+  await R('P.profile.audience="expert";P.profile.length="classic";""');
+  const rin = p.locator('#ed input[data-num="@D.guidance.ratio.content.start"]').first(); await rin.scrollIntoViewIfNeeded(); await rin.click(); await p.keyboard.press('Control+A'); await p.keyboard.type('90'); await p.keyboard.press('Tab'); await W(500);
+  const rc1 = await R('JSON.stringify(D.guidance.ratio.content.start)').then(JSON.parse), fc1 = await firstC('expert', 'classic');
+  ok('[ratio] Content\'s weight at the start typed with the bar on Expert · Classic (real keys: ' + rc0['audience:expert|length:classic'] + ' → 90) writes that cell only and brings Content\'s first tip earlier in a first visit: ' + (fc0 / 1000) + ' s → ' + (fc1 / 1000) + ' s', rc1['audience:expert|length:classic'] === 90 && Object.keys(rc0).filter(k => k !== 'audience:expert|length:classic').every(k => rc1[k] === rc0[k]) && fc1 != null && fc0 != null && fc1 < fc0, [rc0, rc1, fc0, fc1]);
+  const rOther = {}; for (const a of AUDS) for (const l of LENS) if (a + '|' + l !== 'expert|classic') rOther[a + '|' + l] = await simOne(a, l);
+  const dr = diff(rOther, Object.fromEntries(Object.keys(rOther).map(k => [k, BASEF.sim[k]])));
+  ok('[ratio] ...every other combination\'s timelines are the base\'s', dr.length === 0, dr);
+  await tap('#undo'); ok('[ratio] ...one Undo puts the cell back', await R('D.guidance.ratio.content.start["audience:expert|length:classic"]') === rc0['audience:expert|length:classic']);
+  await bar(p, 'audience', 'expert'); await bar(p, 'length', 'classic');
 
   // ---------- [words] ----------
   await p.reload(); await load(); await mut(); await R(BASE);
@@ -204,6 +259,17 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
     let t = fs.readFileSync(q, 'utf8'); if (/core[\\/]scope\.js$/.test(q)) t = t.replace(/\/\* the migration \(the one rule[\s\S]*?\n(?=\/\/ Every combination)/, '');
     t.split('\n').forEach((l, i) => { if (OLDRE.some(re => re.test(l))) hits.push(path.relative(SRC, q) + ':' + (i + 1)) }) } })(SRC);
   ok('[none] no auds, saysAud, tourLen, perQuick, perDeep, "+ Expert / + Fun" buttons, the introduction\'s review flag or a section\'s shown left in src/ (the migration rule in core/scope.js apart)', hits.length === 0, hits);
+  // merge P3.5b7c: the presets, the multiplier, the audience's level and the kinds' caps and gaps
+  const LVL = [/GD_PRESETS|GD_PRESET_IDS|GD_PRESET_WHY|gdPresetWrite|gdPresetOf|gdPresetNow|gdInForce/, /GD_TALK|gdTalk\b|gdRoomNow|gdLimitNow/, /guidancePreset/, /D\.guidance\.(preset|talk|breathing|perMinute|perVisit|mix)\b|kinds\.\d+\.(cap|gap)\b|\bkindCap\b|\bkindGap\b|\bkindMix\b/], hits2 = [];
+  (function walk(d) { for (const f of fs.readdirSync(d)) { const q = path.join(d, f); if (fs.statSync(q).isDirectory()) { walk(q); continue } if (!/\.(js|css)$/.test(f)) continue;
+    let t = fs.readFileSync(q, 'utf8'); if (/core[\\/]scope\.js$/.test(q)) t = t.replace(/\/\* the migration \(the one rule[\s\S]*?\n(?=\/\/ Every combination)/, '');
+    t.split('\n').forEach((l, i) => { if (LVL.some(re => re.test(l))) hits2.push(path.relative(SRC, q) + ':' + (i + 1)) }) } })(SRC);
+  ok('[none] no presets, Talkativeness multiplier, audience\'s Guidance level or kind\'s cap and gap left in src/ (GD_PRESETS, GD_TALK, gdPresetWrite, guidancePreset, D.guidance.breathing / perMinute / perVisit / mix, kindCap; the migration rule apart)', hits2.length === 0, hits2);
+  await R(BASE);
+  const live = await R('var g=D.guidance;JSON.stringify([["preset","talk","breathing","perMinute","perVisit","mix"].filter(function(k){return k in g}),g.kinds.filter(function(k){return"cap" in k||"gap" in k}).map(function(k){return k.id}),Object.keys(D.app.audiences).filter(function(a){return"guidancePreset" in D.app.audiences[a]}),typeof GD_PRESETS,typeof GD_TALK])').then(JSON.parse);
+  await R('ui.tab="app";ui.op["ap:prof"]=true;ui.op["s8look"]=true;renderEditor();""'); await W(400);
+  const audRows = await R('var f=ed.querySelector(\'[data-fo="s8look"]\');JSON.stringify(f?[].map.call(f.querySelectorAll("tbody tr td:first-child"),function(t){return t.textContent}):null)').then(JSON.parse);
+  ok('[none] ...nor in the page (D.guidance, its kinds, the audiences); App › 1.1 Profiles › Audience\'s rows: ' + JSON.stringify(audRows) + ', no Guidance level', JSON.stringify(live) === '[[],[],[],"undefined","undefined"]' && audRows && audRows.indexOf('Guidance level') < 0 && audRows.indexOf('The mascot') >= 0, [live, audRows]);
 
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');

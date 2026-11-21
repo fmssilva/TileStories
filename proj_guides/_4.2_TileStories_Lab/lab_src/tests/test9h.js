@@ -24,7 +24,7 @@ const url = labUrl('#probe');
   if (process.env.MUTATE) { await R('var __gp=gdPick;gdPick=function(items,v,ctx,now){if(ctx.showing){var r=__gp(items.filter(function(x){return x.form==="cue"}),v,Object.assign({},ctx,{showing:null}),now);if(r.item)return r}return __gp(items,v,ctx,now)}'); console.log('MUTATION: the cues skip the one-at-a-time gate'); }
   // the set-up: the cues On (and The ✦), the remarks resting, a first visit whose opening was said 30 s ago
   const base = 'LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.guide.azuTap="play";D.poi.solemn=false;' +
-    'D.guidance.on=true;D.guidance.breathing=15;D.guidance.cueRoom=5;D.card.hints.on=true;gdGroupById("card").items.forEach(function(id){var it=D.guidance.items[id];it.on=true;it.shows="visit"});var hw=gdGroupById("howto");hw.on=true;hw.inSettings=true;hw.inMenu=true;' +
+    'D.guidance.on=true;D.guidance.pace=scopeFull("D.guidance.pace",15);D.guidance.cueRoom=5;D.card.hints.on=true;gdGroupById("card").items.forEach(function(id){var it=D.guidance.items[id];it.on=true;it.shows="visit"});var hw=gdGroupById("howto");hw.on=true;hw.inSettings=true;hw.inMenu=true;' +
     '["opening","tapmarker","askview","gbhint","tourof"].forEach(function(id){D.guidance.items[id].on=true});gdGroupById("inview").on=false;G.gd.demo=false;gdChip(null);';
   const opened = 'var o=gdVM("opening"),oe=gdEM("opening");o.shown=1;o.last=gdNow()-30000;o.end=gdNow()-21000;oe.shown=1;P.gdVisitor.visit.lastEnd=gdNow()-21000;var e=gdEM("tapmarker");e.done=true;e.by="card";';
   const fresh = async (extra, manual) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);' + `G.gd.manual=${!!manual};G.gd.rate=1;` + 'gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.actAt=null;G.gd.scrollAt=null;' + opened + (extra || '')); await W(150);
@@ -37,7 +37,7 @@ const url = labUrl('#probe');
   // ---------- 1. each cue's rules alone on gdPick (pure, a fake clock) ----------
   await fresh();
   const pk = (mod, now, id) => R(`var items=gdItems(),V={visits:1,visit:{n:1,at:0,lastEnd:null,cueEnd:null,cards:1,items:{},starts:[],away:0,ignoredRun:0,breathMul:1,rest:{},fewer:{},heard:false,pokes:0},ever:{items:{}},used:{card:1000},met:false},
-    C={on:true,breathing:15,cueRoom:5,limits:{perMinute:2,perVisit:30},tau:120,learn:{ignore:true,dismiss:true},demo:false,showing:null,remark:null,speaking:false,state:null,panel:null,dockFull:false,tour:null,movedAt:null,touchAt:null,scrollAt:null,cardAt:null,
+    C={on:true,pace:15,cueRoom:5,tau:120,learn:{ignore:true,dismiss:true},demo:false,showing:null,remark:null,speaking:false,state:null,panel:null,dockFull:false,tour:null,movedAt:null,touchAt:null,scrollAt:null,cardAt:null,
       onWall:false,where:"a card is open",onCard:true,reduce:false,moment:null,cues:{},marker:null,gbtn:null,central:null,covers:{},stillSince:0,returning:false,pokes:0,idleSince:null,lively:true,solemn:false},
     it=function(id){return items.filter(function(x){return x.id===id})[0]},only=function(){var k=[].slice.call(arguments);items.forEach(function(x){x.on=k.indexOf(x.base||x.id)>=0})},
     vm=function(id,o){V.visit.items[id]=Object.assign({shown:0,last:null,end:null,dismissed:0,acted:0,how:""},o)},em=function(id,o){V.ever.items[id]=Object.assign({shown:0,done:false,by:""},o)},
@@ -76,9 +76,9 @@ const url = labUrl('#probe');
   P.w1 = await pk(NB + 'C.onCard=false;C.onWall=true;C.where=""', N, 'navbar');
   P.g1 = await pk(NB + 'items.forEach(function(x){if(x.group==="card")x.groupOn=false})', N, 'navbar');
   ok('...never on the wall; the group\'s On (D.card.hints.on): Off, no cue', /Navigation Bar: not on a card \(the wall\)/.test(P.w1[2]) && /Navigation Bar: The card \(cues\) is Off/.test(P.g1[2]), [P.w1[2], P.g1[2]]);
-  P.t1 = await pk(NB + 'C.limits.perVisit=1;vm("askview",{shown:1,last:100000,end:104000})', N, 'navbar');
-  P.t2 = await pk('only("gbhint");star();C.limits.perVisit=1;vm("navbar",{shown:1,last:100000,end:101000});vm("ba",{shown:1,last:100000,end:101000})', N, 'gbhint');
-  ok('A cue is not a tip: the tips\' limits do not hold it (at most 1 a visit, a tip shown: the cue still shows), and the cues shown do not count in them', P.t1[0] === 'navbar' && P.t2[0] === 'gbhint', [P.t1, P.t2[0]]);
+  P.t1 = await pk(NB + 'vm("askview",{shown:1,last:' + (N - 12000) + ',end:' + (N - 10000) + '});V.visit.lastEnd=' + (N - 10000) + ';V.visit.starts=[' + (N - 12000) + ']', N, 'navbar');
+  P.t2 = await pk('only("gbhint");star();vm("navbar",{shown:1,last:' + (N - 12000) + ',end:' + (N - 11000) + '});vm("ba",{shown:1,last:' + (N - 12000) + ',end:' + (N - 11000) + '})', N, 'gbhint');
+  ok('A cue is not a tip: the pace does not hold it (a tip started 12 s ago, the pace 15 s: the cue still shows), and the cues shown do not count in it (two cues 12 s ago: the tip shows)', P.t1[0] === 'navbar' && P.t2[0] === 'gbhint', [P.t1, P.t2[0]]);
   const steps = await R('var d=gdDefs().filter(function(x){return x.form==="walk"}),V=JSON.parse(JSON.stringify(P.gdVisitor)),c=gdContext();[gdItems().filter(function(x){return x.form==="walk"}).length,d.map(function(x){return x.id}).join(),gdCheck(d[0],gdItems(),V,c,gdNow()).no]');
   ok('The walkthrough\'s steps are never the scheduler\'s: not in its items, and pulled only if asked', steps[0] === 0 && steps[1] === 'wk_grab,wk_settings,wk_bar,wk_locate,wk_block' && /pulled only/.test(steps[2]), steps);
 
@@ -92,7 +92,7 @@ const url = labUrl('#probe');
   P.m5 = await pk(NB + 'V.visit.cueEnd=' + (N - 100), N, 'navbar'); P.m6 = await pk(NB + 'C.cueRoom=0;V.visit.lastEnd=' + (N - 1000), N, 'navbar');
   P.m7 = await pk('only("nudge");' + OPEN + 'V.visit.lastEnd=' + (N - 50) + ';V.visit.openEnd=V.visit.lastEnd', N, 'nudge');
   ok('[room] The cue room (5 s) after a tip: 3 s after, the cue waits (2 s left); 5.1 s after, it shows', P.m1[0] === null && /Navigation Bar: the cue room 5 s after a tip: 2 s left/.test(P.m1[2]) && P.m2[0] === 'navbar', [P.m1[2], P.m2[0]]);
-  ok('[room] ...and after a cue, a tip waits it too (not the 15 s breathing room: a cue is small motion); 5.1 s after, the tip', P.m3[0] === null && /The ✦: the cue room 5 s after a cue: 2 s left/.test(P.m3[2]) && P.m4[0] === 'gbhint', [P.m3[2], P.m4[0]]);
+  ok('[room] ...and after a cue, a tip waits it too (not the pace: a cue is small motion); 5.1 s after, the tip', P.m3[0] === null && /The ✦: the cue room 5 s after a cue: 2 s left/.test(P.m3[2]) && P.m4[0] === 'gbhint', [P.m3[2], P.m4[0]]);
   ok('[room] ...none between two cues (one at a time only); Cue room 0: none; a tip the card\'s opening ended (the visitor did what it asked) does not hold the opening\'s cue', P.m5[0] === 'navbar' && P.m6[0] === 'navbar' && P.m7[0] === 'nudge', [P.m5[0], P.m6[0], P.m7]);
   // on the page, the visit's clock moved by hand: The ✦'s tip on the card; a Before / After scrolls into view while it shows; the sweep waits, then its room
   await fresh('gdGroupById("card").items.forEach(function(id){D.guidance.items[id].on=id==="ba"});ui.view="card";ui.stop="full";renderPhone(false);var el=scr.querySelector("[data-ba]"),top=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop,h=scr.querySelector(".hero").offsetHeight;scr.scrollTop=Math.max(h+40,top-scr.clientHeight-60);fabLayer();P.gdVisitor.visit.pokes=4;', true);

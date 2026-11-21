@@ -2,8 +2,8 @@
    its choice to guidance/present.js. The clock (G.gd.t, ms of the visit) runs at G.gd.rate (×1; the Editor's ×10 demos and the scenes
    run it faster); with G.gd.manual a test moves it by hand (gdAdvance), so every check is deterministic. The memory (P.gdVisitor,
    _3.8 section 3.4), kept on the phone only: per item, this visit's and the ever counts, the last shown, the line used, done and by
-   what, dismissed, acted; per visit, its start, the time away, the tips started (at most n a minute), the ignored in a row and the
-   breathing room's factor, the groups resting, whether the guide was heard; per visitor, the visits, met the guide (the tour's
+   what, dismissed, acted; per visit, its start, the time away, the tips started (the pace counts from the last), the ignored in a row
+   and the pace's factor (breathMul), the groups resting, whether the guide was heard; per visitor, the visits, met the guide (the tour's
    introduction heard), the features used. A visit ends after 30 min away (gdLeave: Test > The visitor > Leave for 31 min);
    New visit keeps the ever part, Reset the visitor clears both; with Remember across visits Off every visit starts as a first visit.
    A tip ends acted (a tap, or the feature it teaches used), dismissed (swiped away, or Fewer like this?), ignored (its time ran out)
@@ -43,16 +43,16 @@ function gdMemStart(V,it,now,text,key,answer){var vm=gdVM(it.id,V),em=gdEM(it.id
 /* a cue's end writes the cue room's clock (never a tip's end or learning); a tip's end, how it ended and the learning */
 function gdMemEnd(V,c,how,now,log){var vm=gdVM(c.item.id,V);vm.end=now;vm.how=how;
   if(c.cue){V.visit.cueEnd=now;if(c.item.untilSeen&&how==="seen"){vm.shown++;gdEM(c.item.id,V).shown++}return}
-  /* round 7: a joke that answered pokes neither starts the breathing room nor counts as ignored */
+  /* round 7: a joke that answered pokes neither starts the pace nor counts as ignored */
   if(c.answer){if(how==="acted"||how==="dismissed"||how==="fewer")gdLearn(c,how,now,V,log);return}
-  /* round 12: a beat of the tour ends inside the tour's rhythm: no breathing room, no learning of the visit's tips */
+  /* round 12: a beat of the tour ends inside the tour's rhythm: no pace, no learning of the visit's tips */
   if(c.item.onTour){if(how==="acted"){vm.acted++;gdEM(c.item.id,V).acted++}return}
   V.visit.lastEnd=now;gdLearn(c,how,now,V,log)}
 /* a feature used: the items it retires are done for good (the items given, in the Editor's order) */
 function gdMemUsed(V,f,now,items){V.used[f]=now;items.forEach(function(it){if(it.doneWhen===f){var em=gdEM(it.id,V);if(!em.done){em.done=true;em.by=f}}})}
 /* a visit starts: a new visitor (Reset the visitor) or the same one back (New visit; a return after 30 min away); the clock goes on.
    With Remember across visits Off, the one back is a first visit again */
-function gdVisitStart(returning,why){if(G.gd.pages)gdPagesEnd("a new visit",false);if(G.gd.cur)gdStop("a new visit");var now=gdNow(),keep=returning&&gdInForce().remember!==false;
+function gdVisitStart(returning,why){if(G.gd.pages)gdPagesEnd("a new visit",false);if(G.gd.cur)gdStop("a new visit");var now=gdNow(),keep=returning&&D.guidance.remember!==false;
   if(keep){P.gdVisitor.visits++;P.gdVisitor.visit=gdVisitMem(P.gdVisitor.visits,now)}else P.gdVisitor=gdNewMemory(now);
   G.gd.wallAt=G.gd.onWall?now:null;G.gd.skipKey="";
   gdLog("visit",keep?"the visitor came back (visit "+P.gdVisitor.visits+")"+(why?", "+why:""):returning?"a first visit again (Remember across visits is Off)"+(why?", "+why:""):"a first visit")}
@@ -77,9 +77,9 @@ function gdCentral(){if(ui.view!=="card"||ui.stop!=="closed"||typeof camView!=="
 function gdOnWall(){return ui.view==="card"&&ui.stop==="closed"&&!G.on}
 /* on a card: the sheet at Half or Full, or one of its pages (never the wall, Peek or the Demo Components page): where the cues live */
 function gdOnCard(){return ui.view==="card"?ui.stop==="half"||ui.stop==="full":ui.view!=="demo"}
-/* the context's numbers (the page's moment and the simulator's both start from them): the breathing room and the limits in force
-   (Talkativeness: the row's value × its factor), the cue room, freshness, the learning, Lively, Solemn, Reduce Motion */
-function gdCtxBase(){var g=D.guidance,s=gdInForce(),md=gdTodayMD();return{on:!!g.on,breathing:gdRoomNow(s),cueRoom:+g.cueRoom||0,reduce:motionOf("cue")!=="play",limits:{perMinute:gdLimitNow(s.perMinute,s),perVisit:gdLimitNow(s.perVisit,s)},tau:+g.freshTau,
+/* the context's numbers (the page's moment and the simulator's both start from them): the pace for the visitor's options (Talkativeness,
+   its cell by Audience × Visit length), the cue room, freshness, the learning, Lively, Solemn, Reduce Motion */
+function gdCtxBase(){var g=D.guidance,md=gdTodayMD();return{on:!!g.on,pace:gdPace(),cueRoom:+g.cueRoom||0,reduce:motionOf("cue")!=="play",tau:+g.freshTau,
   learn:{ignore:g.learnIgnore!==false,dismiss:g.learnDismiss!==false},lively:guideLife()==="lively",solemn:!!(ui.m&&D.poi.solemn),aud:audienceNow(),len:lengthNow(),
   today:md,solemnDay:gdSolemnDay(md)?gdDayWords(md):null}}
 /* round 7: on a Solemn point now: Places › Identity › Solemn point marks the marker's point (the Ribeira Palace): on its card, in a tour, or on
@@ -152,13 +152,13 @@ function gdStop(why,how){var c=G.gd.cur;if(!c)return;if(how===true)how="dismisse
   if(c.spoken&&voiceSaying(c.text))stopSpeech();
   if(!c.pull)gdMemEnd(P.gdVisitor,c,how,now);
   gdLog("ended",c.item.label+": "+(why||"its time is up")+(how?" ("+how+")":""));gdUnpresent(why)}
-/* learning from the visitor (_3.8 section 3.3, 5): three ignored in a row double the breathing room for the visit (up to ×4), an acted
+/* learning from the visitor (_3.8 section 3.3, 5): three ignored in a row double the pace for the visit (up to ×4), an acted
    item resets it; a dismissed App item waits ×3 its Again after (the scheduler reads its how); a dismissed Content item rests its group
    5 min; Fewer like this? rests the group for the visit. Essential items (the opening) are greetings: their time running out is not ignoring */
-function gdLearn(c,how,now,V,log){V=V||P.gdVisitor;log=log||gdLog;var it=c.item,v=V.visit,vm=gdVM(it.id,V),em=gdEM(it.id,V),g=gdGroupOf(it),gn=g?g.name:it.group,br=gdRoomNow(gdInForce());
-  if(how==="acted"){vm.acted++;em.acted++;if(v.breathMul>1)log("learned","an acted tip: the breathing room back to "+br+" s");v.ignoredRun=0;v.breathMul=1;return}
+function gdLearn(c,how,now,V,log){V=V||P.gdVisitor;log=log||gdLog;var it=c.item,v=V.visit,vm=gdVM(it.id,V),em=gdEM(it.id,V),g=gdGroupOf(it),gn=g?g.name:it.group,br=gdPace();
+  if(how==="acted"){vm.acted++;em.acted++;if(v.breathMul>1)log("learned","an acted tip: the pace back to a tip at most every "+br+" s");v.ignoredRun=0;v.breathMul=1;return}
   if(how==="ignored"){if(it.essential)return;v.ignoredRun++;var m=D.guidance.learnIgnore!==false?Math.min(4,Math.pow(2,Math.floor(v.ignoredRun/3))):1;
-    if(m!==v.breathMul){v.breathMul=m;log("learned",v.ignoredRun+" ignored in a row: the breathing room ×"+m+" ("+br*m+" s) for the visit")}return}
+    if(m!==v.breathMul){v.breathMul=m;log("learned",v.ignoredRun+" ignored in a row: the pace ×"+m+" (a tip at most every "+br*m+" s) for the visit")}return}
   if(how==="dismissed"||how==="fewer"){vm.dismissed++;em.dismissed++;
     if(how==="fewer"){v.rest[it.group]=GD_FOREVER;v.fewer[it.group]=true;log("learned","Fewer like this: "+gn+" rests for the visit");return}
     if(D.guidance.learnDismiss===false)return;
@@ -173,9 +173,9 @@ on("phone.moved",function(){G.gd.movedAt=gdNow()});
 /* Azu poked (mascot/azu2d.js), counted this visit; the ✦ menu opened (world/guide-button.js): The ✦ is done */
 on("mascot.poked",function(){var v=P.gdVisitor.visit;v.pokes=(v.pokes||0)+1;(v.ev=v.ev||{}).poked=gdNow();gdLog("event",GD_EVENTS.poked+" ("+v.pokes+" this visit)")});
 on("menu.opened",function(how){gdUsed("menu",how)});
-/* an audience set (Who's exploring, the visitor's Settings, the profile bar: audiences/audiences.js): its Guidance preset is in force
-   from now (gdInForce reads it; nothing is written into D.guidance) */
-on("audience.set",function(a,p){if(!p||!GD_PRESETS[p])return;gdLog("event","the audience set: "+(AUDN[a]||a)+" (the "+gdPresetName(p)+" preset in force)")});
+/* an audience set (Who's exploring, the visitor's Settings, the profile bar: audiences/audiences.js): its cells of the pace and the ratio
+   are in force from now (pv reads them; nothing is written into D.guidance) */
+on("audience.set",function(a){gdLog("event","the audience set: "+(AUDN[a]||a)+" (a tip at most every "+gdPace()+" s)")});
 /* a feature used (a milestone of the stage): the items it retires are done for good; a tip that teaches it, showing now, was acted on */
 function gdUsed(f,how){var now=gdNow(),c=G.gd.cur,vv=P.gdVisitor.visit;(vv.ev=vv.ev||{})[f]=now;gdMemUsed(P.gdVisitor,f,now,gdItems());
   gdLog("event",GD_EVENTS[f]+(how?" ("+how+")":""));if(c&&!c.pull&&c.item.teaches===f)gdStop(GD_EVENTS[f],"acted")}
@@ -296,8 +296,8 @@ var GD_SIM_SCRIPTS=[
     aud:"fun",solemn:["square"],ev:[[0,"at","square"],[300,"pan","torreao"],[400,"card",40],[470,"pan","river"],[600,"pan","castle"],[760,"pan","painting"],[900,"pan","torreao"],[1050,"pan","arcade"]],react:{}}];
 function gdSimScript(id){return GD_SIM_SCRIPTS.filter(function(x){return x.id===id})[0]||GD_SIM_SCRIPTS[0]}
 /* a visit simulated with these settings (set: {g, life}, a copy of D.guidance and Mascot > Liveliness; none: the Editor's now) */
-function gdSimulate(id,set){var sc=gdSimScript(id),keepG=D.guidance,keepL=D.guide.life;if(set){D.guidance=set.g;D.guide.life=set.life;G.gd.simSet=true}
-  try{return gdSimRun(sc)}finally{D.guidance=keepG;D.guide.life=keepL;G.gd.simSet=false}}
+function gdSimulate(id,set){var sc=gdSimScript(id),keepG=D.guidance,keepL=D.guide.life;if(set){D.guidance=set.g;D.guide.life=set.life}
+  try{return gdSimRun(sc)}finally{D.guidance=keepG;D.guide.life=keepL}}
 function gdSimRun(sc){var items=gdItems(),base=gdCtxBase(),V=gdNewMemory(0),pois=D.wall.wallPois||[],cardP=pois.filter(function(p){return p.card})[0],cur=null,due=[],occ={},occB={},skipKey="";
   var res={id:sc.id,name:sc.name,dots:[],quiet:[],skips:[],speech:[],learned:[],ms:GD_SIM_MS},lg=function(what,why){res.learned.push({t:now,why:why})},now=0;
   var solemnAt=function(){var id=w.where==="wall"?w.point:cardP&&cardP.id;return(sc.solemn||[]).indexOf(id)>=0};

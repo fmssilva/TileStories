@@ -1,11 +1,12 @@
 // g2 checks (Playwright + the installed Edge): node test9f.js -> PASS/FAIL per check
 // Guidance, round 2 (_3.8 section 8): the full scheduler. 1. Each new gate, limit and learning rule alone, on a fake clock (a pure check
-// of gdPick); 2. the stage of the visit and the score (the kinds' weights at s = 0 / 0.3 / 1, Along the visit, freshness, fit, ties,
+// of gdPick; merge P3.5b7c: the pace, a tip at most every N s, replaces the breathing room and the limits; no kind's cap or gap); 2. the
+// stage of the visit and the score (the kinds' weights: the ratio, a straight line from the start to the end; Along the visit, freshness, fit, ties,
 // deterministic); 3. the learning on the page (three ignored, an acted tip, a dismissal, Fewer like this); 4. the memory (Remember
 // across visits Off, Leave for 31 min, Reset the visitor, each item's memory); 5. the two new items on the page (their look: 2 lines,
 // 7:1, 0 px over words, light, dark and Portuguese; their target, Azu, the ring; the tour invitation spoken once the guide has been
 // heard, with the word lit; their taps); 6. the bubble's tap, swipe and long press, by the mouse as a finger; 7. the 15-minute script
-// (App first, then Content; at most 2 a minute; none over a sentence; each pick logged with why); 8. Why not now? in the scheduler's
+// (App first, then Content; at most 2 a minute at a pace of 30 s; none over a sentence; each pick logged with why); 8. Why not now? in the scheduler's
 // own words; 9. every new Editor row's demo (the ×10 chip), the Log and the visitor; 10. the five new scenes in Ask Azu's console.
 // MUTATE=1 node test9f.js runs it with a score that ignores the stage of the visit (the kinds' weights and Along the visit held at ×1):
 // the checks named [the stage] turn red.
@@ -22,7 +23,7 @@ const url = labUrl('#probe');
   if (process.env.MUTATE) { await R('var __gs=gdScore;gdScore=function(it,items,v,ctx,now,st){var f=__gs(it,items,v,ctx,now,st);f.kind=1;f.along=1;f.score=f.imp*f.group*f.fresh*f.fit;return f}'); console.log('MUTATION: the score ignores the stage of the visit (the kinds\' weights and Along the visit held at ×1)'); }
   // the set-up: the Ribeira wall, a first visit, the clock moved by hand (deterministic), the remarks and the ✦ hint resting
   const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;' +
-    'D.guidance.on=true;D.guidance.breathing=15;D.guidance.perMinute=2;D.guidance.perVisit=30;D.guidance.freshTau=120;D.guidance.learnIgnore=true;D.guidance.learnDismiss=true;D.guidance.fewer=true;D.guidance.remember=true;G.gd.demo=false;gdChip(null);';
+    'P.profile.audience="expert";P.profile.length="classic";D.guidance.on=true;D.guidance.pace=scopeFull("D.guidance.pace",30);D.guidance.freshTau=120;D.guidance.learnIgnore=true;D.guidance.learnDismiss=true;D.guidance.fewer=true;D.guidance.remember=true;G.gd.demo=false;gdChip(null);';
   const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250)'); await W(150); };
   const cur = () => R('G.gd.cur?[G.gd.cur.item.id,Math.round(G.gd.cur.at),G.gd.cur.text,G.gd.cur.pull]:null');
   const runTill = async (id, ms, step) => R(`var t0=gdNow(),r=null;while(gdNow()-t0<${ms}){gdAdvance(${step || 250});if(G.gd.cur&&G.gd.cur.item.id==="${id}"&&!G.gd.cur.pull){r=Math.round(G.gd.cur.at);break}}r`);
@@ -31,7 +32,7 @@ const url = labUrl('#probe');
   // ---------- 1. the scheduler alone: each new gate, limit and learning rule by itself, on a fake clock ----------
   // the moment: a first visit 5 min in (s 0.33), on the wall, the opening said at 0-9 s; Ribeira Palace the nearest marker and the point in the middle; the ✦ on the screen
   const pk = (mod, now, id) => R(`var items=gdItems(),V={visits:1,visit:{n:1,at:0,lastEnd:9000,items:{opening:{shown:1,last:0,end:9000,dismissed:0,acted:0,how:"ignored"}},starts:[0],away:0,ignoredRun:0,breathMul:1,rest:{},fewer:{},heard:false},ever:{items:{opening:{shown:1,done:false,by:"",last:0}}},used:{},met:false},
-    C={on:true,breathing:15,limits:{perMinute:2,perVisit:30},tau:120,learn:{ignore:true,dismiss:true},demo:false,showing:null,remark:null,speaking:false,state:null,panel:null,dockFull:false,tour:null,movedAt:null,touchAt:null,cardAt:null,onWall:true,where:"",
+    C={on:true,pace:15,tau:120,learn:{ignore:true,dismiss:true},demo:false,showing:null,remark:null,speaking:false,state:null,panel:null,dockFull:false,tour:null,movedAt:null,touchAt:null,cardAt:null,onWall:true,where:"",
       marker:{id:"painting",name:"Ribeira Palace",x:200,y:400,middle:true},gbtn:{name:"the ✦",x:60,y:770,middle:false},central:{id:"painting",name:"Ribeira Palace",x:200,y:400,middle:true,tour:true,min:3},covers:{},stillSince:0,returning:false},
     it=function(id){return items.filter(function(x){return x.id===id})[0]},vm=function(id,o){V.visit.items[id]=Object.assign({shown:0,last:null,end:null,dismissed:0,acted:0,how:""},o)};${mod || ''};
     var r=gdPick(items,V,C,${now});[r.item?r.item.id:null,r.why${id ? `,gdWhyNot(items,V,C,${now},"${id}")` : ''}]`);
@@ -49,21 +50,19 @@ const url = labUrl('#probe');
   ok('pick: the dock at Full; a system state showing (Loading & states)', P.dock[0] === null && /dock is at Full/.test(P.dock[1]) && P.state[0] === null && /system state shows \(offline\)/.test(P.state[1]), [P.dock, P.state]);
   ok('pick: quiet in a tour: a Never item between steps; a Between steps item at a line waits; between steps it gets past the tour', /quiet in a tour \(During a tour: Never\)/.test(P.tourNever[2]) && /waits for a pause between two steps/.test(P.tourLine[2]) && !/quiet in a tour/.test(P.tourBetween[2]) && /not on the wall \(the tour\)/.test(P.tourBetween[2]), [P.tourNever[2], P.tourLine[2], P.tourBetween[2]]);
   ok('pick: never over its own target (the bubble would cover the marker: Tap a marker yields)', P.covers[0] !== 'tapmarker' && /Tap a marker: never over its own target: no room beside Ribeira Palace/.test(P.covers[2]), P.covers);
-  P.min2 = await pk('V.visit.starts=[' + (N - 50000) + ',' + (N - 20000) + '];V.visit.lastEnd=' + (N - 16000), N);
+  P.min2 = await pk('V.visit.starts=[' + (N - 50000) + ',' + (N - 10000) + '];V.visit.lastEnd=' + (N - 6000), N);
   P.min1 = await pk('V.visit.starts=[' + (N - 70000) + ',' + (N - 20000) + '];V.visit.lastEnd=' + (N - 16000), N);
-  P.visit = await pk('C.limits.perVisit=3;vm("tapmarker",{shown:2,last:100000,end:104000})', N);
-  P.cap = await pk('it("tapmarker").kindCap=2;it("askview").kindCap=2;vm("tapmarker",{shown:1,last:100000,end:104000})', N, 'askview');
-  P.gap = await pk('it("tourof").kindGap=60;vm("tourof",{shown:0,end:' + (N - 30000) + '})', N, 'tourof');
-  ok('limit: at most 2 a minute (two starts in the last 60 s: quiet, 10 s left; one: a tip)', P.min2[0] === null && /at most 2 a minute: 10 s left/.test(P.min2[1]) && P.min1[0] !== null, [P.min2, P.min1[0]]);
-  ok('limit: at most a visit (3 shown of 3)', P.visit[0] === null && /at most 3 a visit: shown 3 this visit/.test(P.visit[1]), P.visit);
-  ok('limit: a kind\'s cap (App: at most 2 a visit) and its gap (Content: 60 s, 30 s left)', /at most 2 App items a visit: shown 2/.test(P.cap[2]) && /Content's gap 60 s: 30 s left/.test(P.gap[2]), [P.cap[2], P.gap[2]]);
-  P.mul = await pk('V.visit.breathMul=2;V.visit.ignoredRun=3;V.visit.lastEnd=' + (N - 20000), N, 'tapmarker');
-  P.mulOk = await pk('V.visit.breathMul=2;V.visit.ignoredRun=3;V.visit.lastEnd=' + (N - 31000), N);
+  P.many = await pk('vm("tapmarker",{shown:2,last:100000,end:104000});vm("askview",{shown:1,last:150000,end:154000});V.visit.starts=[0,100000,150000]', N);
+  P.gap = await pk('vm("inview:painting",{shown:1,last:' + (N - 34000) + ',end:' + (N - 30000) + '});V.visit.starts=[0,' + (N - 34000) + ']', N, 'tourof');
+  ok('limit: the pace, a tip at most every 15 s from the last one\'s start (10 s ago: quiet, 5 s left; 20 s ago: a tip)', P.min2[0] === null && /the pace: a tip at most every 15 s: 5 s left/.test(P.min2[1]) && P.min1[0] !== null, [P.min2, P.min1[0]]);
+  ok('limit: no cap a visit and no gap of a kind (merge P3.5b7c): after 4 tips a tip still comes; a tour invitation 34 s after a remark is held by nothing of its kind', P.many[0] !== null && !/at most|gap/.test(P.gap[2]) && !('kindCap' in await R('gdItems()[0]')), [P.many, P.gap[2]]);
+  P.mul = await pk('V.visit.breathMul=2;V.visit.ignoredRun=3;V.visit.starts=[0,' + (N - 20000) + ']', N, 'tapmarker');
+  P.mulOk = await pk('V.visit.breathMul=2;V.visit.ignoredRun=3;V.visit.starts=[0,' + (N - 31000) + ']', N);
   P.dis = await pk('vm("tapmarker",{shown:1,last:' + (N - 34000) + ',end:' + (N - 30000) + ',how:"dismissed",dismissed:1});V.visit.lastEnd=' + (N - 30000), N, 'tapmarker');
   P.disOff = await pk('C.learn.dismiss=false;vm("tapmarker",{shown:1,last:' + (N - 34000) + ',end:' + (N - 30000) + ',how:"dismissed",dismissed:1});V.visit.lastEnd=' + (N - 30000), N, 'tapmarker');
   P.rest = await pk('V.visit.rest.tours=' + (N + 120000), N, 'tourof');
   P.fewer = await pk('V.visit.rest.start=1e15;V.visit.fewer.start=true', N, 'tapmarker');
-  ok('learning: three ignored in a row: the breathing room 30 s (×2); after 31 s a tip again', /breathing room 30 s \(×2: 3 ignored in a row\): 10 s left/.test(P.mul[2]) && P.mulOk[0] !== null, [P.mul[2], P.mulOk[0]]);
+  ok('learning: three ignored in a row: the pace 30 s (×2); 31 s after the last tip\'s start a tip again', /the pace: a tip at most every 30 s \(×2: 3 ignored in a row\): 10 s left/.test(P.mul[2]) && P.mulOk[0] !== null, [P.mul[2], P.mulOk[0]]);
   ok('learning: a dismissed App tip waits ×3 its Again after (75 s, 45 s left); After a dismissal Off: 25 s', /again after 75 s \(×3: it was dismissed\): 45 s left/.test(P.dis[2]) && !/again after/.test(P.disOff[2]), [P.dis[2], P.disOff[2]]);
   ok('learning: a dismissed Content item rests its group (120 s left); Fewer like this rests the group for the visit', /Tours rests 5 min after a dismissal: 120 s left/.test(P.rest[2]) && /Fewer like this: The start rests for the visit/.test(P.fewer[2]), [P.rest[2], P.fewer[2]]);
   P.det = [await pk('', 301234), await pk('', 301234)];
@@ -73,23 +72,23 @@ const url = labUrl('#probe');
   const st = await R('var V=function(o){return Object.assign({visits:1,visit:{at:0,away:0},used:{}},o)};[gdStage(V(),0).s,gdStage(V(),270000).s,gdStage(V(),900000).s,gdStage(V(),1800000).s,gdStage(V({used:{card:1,view:2}}),60000).s,gdStage(V({visits:2}),0).s,gdStage(V({visit:{at:0,away:120000}}),390000).s]');
   ok('the stage: s = active minutes / 15 (0, 4.5 min: 0.3, 15 min: 1, capped), or the share of the milestones (2 of 4: 0.5), a returning visitor from 5 min (0.33), time away not counted', st[0] === 0 && Math.abs(st[1] - 0.3) < 1e-9 && st[2] === 1 && st[3] === 1 && st[4] === 0.5 && Math.abs(st[5] - 1 / 3) < 1e-9 && Math.abs(st[6] - 0.3) < 1e-9, st);
   const sc = await R('var items=gdItems(),it=function(id){return Object.assign({},items.filter(function(x){return x.id===id})[0],{importance:1,along:"kind"})},V={visits:1,visit:{at:0,items:{}},ever:{items:{}},used:{}},C={tau:120},f=function(i,s){return gdScore(i,items,V,C,0,{s:s})};' +
-    'var a=it("askview"),c=it("tourof");[[0,.3,1].map(function(s){return Math.round(f(a,s).score*1000)/1000}),[0,.3,1].map(function(s){return Math.round(f(c,s).score*1000)/1000}),Math.round(f(a,.65).score*1000)/1000]');
-  ok('[the stage] the kinds\' weights at s = 0 / 0.3 / 1: App 70 / 40 / 15, Content 25 / 50 / 60 (straight lines between: App at 0.65 is 27.5)', JSON.stringify(sc[0]) === '[0.7,0.4,0.15]' && JSON.stringify(sc[1]) === '[0.25,0.5,0.6]' && sc[2] === 0.275, sc);
+    'var a=it("askview"),c=it("tourof");[[0,.5,1].map(function(s){return Math.round(f(a,s).score*1000)/1000}),[0,.5,1].map(function(s){return Math.round(f(c,s).score*1000)/1000}),Math.round(f(a,.6).score*1000)/1000]');
+  ok('[the stage] the kinds\' weights, the ratio of Expert · Classic at the start and at the end: App 55 → 10, Content 40 → 80 (a straight line: App 32.5 and Content 60 halfway, App 28 at s 0.6)', JSON.stringify(sc[0]) === '[0.55,0.325,0.1]' && JSON.stringify(sc[1]) === '[0.4,0.6,0.8]' && sc[2] === 0.28, sc);
   const al = await R('var items=gdItems(),V={visits:1,visit:{at:0,items:{}},ever:{items:{}},used:{}},C={tau:120},g=function(along,s){var i=Object.assign({},items.filter(function(x){return x.id==="tourof"})[0],{importance:1,along:along});var f=gdScore(i,items,V,C,0,{s:s});return Math.round(f.along*f.kind*1000)/1000};' +
     '[["late","early","steady","kind"].map(function(a){return[0,.3,1].map(function(s){return g(a,s)})})]');
-  ok('[the stage] Along the visit: Late 0 / 0 / ×1, Early ×1 / ×1 / 0, Steady the kind\'s middle (Content 50 %) all visit, As the kind the kind\'s weight', JSON.stringify(al[0]) === JSON.stringify([[0, 0, 0.6], [0.25, 0.5, 0], [0.5, 0.5, 0.5], [0.25, 0.5, 0.6]]), al);
+  ok('[the stage] Along the visit: Late 0 / 0 / ×1, Early ×1 / ×1 / 0, Steady the kind\'s weight halfway (Content 60 %) all visit, As the kind the kind\'s weight', JSON.stringify(al[0]) === JSON.stringify([[0, 0, 0.8], [0.4, 0.52, 0], [0.6, 0.6, 0.6], [0.4, 0.52, 0.8]]), al);
   const fr = await R('var items=gdItems(),i=items.filter(function(x){return x.id==="askview"})[0],C={tau:120},f=function(last,now,tau){var V={visits:1,visit:{at:0,items:{askview:{shown:1,last:last}}},ever:{items:{}},used:{}};return Math.round(gdScore(i,items,V,{tau:tau},now,{s:0}).fresh*1000)/1000},Vn={visits:1,visit:{at:0,items:{}},ever:{items:{}},used:{}};' +
     '[f(0,0,120),f(0,120000,120),f(0,240000,120),f(0,60000,60),Math.round(gdScore(i,items,Vn,C,0,{s:0}).fresh*1000)/1000]');
   ok('freshness 1 − e^(−t/τ): just shown 0, after τ (2 min) 0.632, after 2τ 0.865, τ = 60 s after 60 s 0.632; never shown 1', JSON.stringify(fr) === '[0,0.632,0.865,0.632,1]', fr);
   const fit = await R('var items=gdItems(),V={visits:1,visit:{at:0,items:{}},ever:{items:{}},used:{}},t=Object.assign({},items.filter(function(x){return x.id==="tourof"})[0],{teaches:"card"}),f=function(c,v){return gdScore(t,items,v||V,{tau:120,central:c},0,{s:1}).fit};' +
     'var Vd={visits:1,visit:{at:0,items:{}},ever:{items:{tapmarker:{shown:1,done:true,by:"card"}}},used:{}};[f({middle:true}),f({middle:false}),Math.round(f({middle:true},Vd)*100)/100,Math.round(f({middle:false},Vd)*100)/100]');
   ok('fit: ×1.5 with the target in the middle, ×1.3 when it teaches an open App tip (Tap a marker teaches a card): ×1.95 / ×1.3; once that tip is done ×1.5 / ×1', Math.abs(fit[0] - 1.95) < 1e-9 && Math.abs(fit[1] - 1.3) < 1e-9 && fit[2] === 1.5 && fit[3] === 1, fit);
-  const tie = await R('var items=gdItems(),a=Object.assign({},items.filter(function(x){return x.id==="askview"})[0]),b2=Object.assign({},a,{id:"askview2",label:"Ask (copy)"}),V={visits:1,visit:{at:0,lastEnd:null,items:{},starts:[]},ever:{items:{}},used:{}},C={on:true,breathing:15,limits:{},tau:120,onWall:true,gbtn:{x:1,y:1},stillSince:0,covers:{}};' +
+  const tie = await R('var items=gdItems(),a=Object.assign({},items.filter(function(x){return x.id==="askview"})[0]),b2=Object.assign({},a,{id:"askview2",label:"Ask (copy)"}),V={visits:1,visit:{at:0,lastEnd:null,items:{},starts:[]},ever:{items:{}},used:{}},C={on:true,pace:15,tau:120,onWall:true,gbtn:{x:1,y:1},stillSince:0,covers:{}};' +
     '[gdPick([a,b2],V,C,120000).item.id,gdPick([b2,a],V,C,120000).item.id,gdPick([a,b2],V,C,120000).score===gdPick([b2,a],V,C,120000).score]');
   ok('ties: two items with the same score: the Editor\'s order decides (either way round)', tie[0] === 'askview' && tie[1] === 'askview2' && tie[2], tie);
   const rank = await R('var items=gdItems(),a=Object.assign({},items.filter(function(x){return x.id==="askview"})[0],{importance:3}),c=Object.assign({},items.filter(function(x){return x.id==="tourof"})[0],{importance:3,along:"kind"}),V=function(min){return{visits:1,visit:{at:0,lastEnd:null,items:{},starts:[]},ever:{items:{}},used:{}}},' +
-    'C={on:true,breathing:15,limits:{},tau:120,onWall:true,gbtn:{x:1,y:1,middle:false},central:{id:"painting",name:"Ribeira Palace",x:1,y:1,middle:false,tour:true,min:3},stillSince:-Infinity,covers:{}};[gdPick([a,c],V(),C,60000).item.id,gdPick([a,c],V(),C,900000).item.id]');
-  ok('[the stage] the mix: both due, App wins on arrival (70 against 25), Content at the end (60 against 15)', rank[0] === 'askview' && rank[1] === 'tourof', rank);
+    'C={on:true,pace:15,tau:120,onWall:true,gbtn:{x:1,y:1,middle:false},central:{id:"painting",name:"Ribeira Palace",x:1,y:1,middle:false,tour:true,min:3},stillSince:-Infinity,covers:{}};[gdPick([a,c],V(),C,60000).item.id,gdPick([a,c],V(),C,900000).item.id]');
+  ok('[the stage] the ratio: both due, App wins on arrival (55 against 40), Content at the end (80 against 10)', rank[0] === 'askview' && rank[1] === 'tourof', rank);
 
   // ---------- 3. the learning on the page (the service's gdLearn, by how each tip ends) ----------
   await fresh();
@@ -165,7 +164,7 @@ const url = labUrl('#probe');
 
   // ---------- 6. the bubble's controls, by the mouse as a finger: a tap, a swipe away, a long press ----------
   const tipBox = async () => { await W(800); return p.locator('#ph .gdbub:not(.gd-out) button[data-gdbub]').boundingBox(); };
-  await fresh('D.guidance.breathing=5;D.guidance.items.askview.on=false;D.guidance.items.tourof.on=false;'); await R('gdAdvance(10000)'); await runTill('tapmarker', 30000);
+  await fresh('D.guidance.pace=scopeFull("D.guidance.pace",5);D.guidance.items.askview.on=false;D.guidance.items.tourof.on=false;'); await R('gdAdvance(10000)'); await runTill('tapmarker', 30000);
   let bb = await tipBox(); await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); await W(200);
   const t1 = await R('[!G.gd.cur,gdVM("tapmarker").how,gdVM("tapmarker").acted,G.gd.log.filter(function(l){return l.what==="ended"}).slice(-1)[0].why]');
   ok('A tap on the bubble: it does its action (Tap a marker: it closes) and counts as acted', t1[0] && t1[1] === 'acted' && t1[2] === 1 && /tapped \(acted\)/.test(t1[3]), t1);
@@ -199,7 +198,7 @@ const url = labUrl('#probe');
   const sh = script[0], app = sh.filter(s => s[2] === 'app'), con = sh.filter(s => s[2] === 'content'), firstC = con[0];
   const perMin = sh.reduce((m, s) => Math.max(m, sh.filter(x => x[0] > s[0] - 60000 && x[0] <= s[0]).length), 0);
   ok('[the stage] the 15-minute script: App first (the opening, Tap a marker, Ask about the view), then the tour invitation once the stage has grown (s 0.3 or more)', sh.length >= 5 && sh[0][1] === 'opening' && !!firstC && app.filter(s => s[0] < firstC[0]).length >= 3 && con.every(s => s[3] >= 0.3) && ['tapmarker', 'askview'].every(id => app.some(s => s[1] === id && s[0] < firstC[0])), sh);
-  ok('...at most 2 a minute; none over a sentence; each pick in the Log with its score', perMin <= 2 && script[1] === 0 && sh.every(s => s[4]), { perMin, over: script[1] });
+  ok('...at most 2 a minute (the pace 30 s); none over a sentence; each pick in the Log with its score', perMin <= 2 && script[1] === 0 && sh.every(s => s[4]), { perMin, over: script[1] });
   ok('...about the study\'s pace: 5 to 12 tips in 15 minutes', sh.length >= 5 && sh.length <= 12, sh.length);
 
   // ---------- 8. Why not now? in the scheduler's own words ----------
@@ -211,7 +210,7 @@ const url = labUrl('#probe');
     await p.locator('[data-gdwhynot]').click(); await W(60);
     wn.push(await R(`var shown=ed.querySelector("#gdwhynot").textContent,r=gdPick(gdItems(),P.gdVisitor,gdContext(),gdNow());[shown,r.why,r.why.split(" · ").indexOf(shown)>=0]`));
   }
-  ok('Why not now? (the Editor): each item\'s reason, word for word one of the scheduler\'s', wn.every(w => w[2]) && /Opening message: shown once this visit/.test(wn[0][0]) && /Tap a marker: 20 s after the Opening message: \d+ s left/.test(wn[1][0]) && /Ask about the view: not before 60 s of the visit: \d+ s left/.test(wn[2][0]) && /A tour of \{point\}: (breathing room 15 s|along the visit Late: nothing before a third)/.test(wn[3][0]), wn.map(w => w[0]));
+  ok('Why not now? (the Editor): each item\'s reason, word for word one of the scheduler\'s', wn.every(w => w[2]) && /Opening message: shown once this visit/.test(wn[0][0]) && /Tap a marker: 20 s after the Opening message: \d+ s left/.test(wn[1][0]) && /Ask about the view: not before 60 s of the visit: \d+ s left/.test(wn[2][0]) && /A tour of \{point\}: (the pace: a tip at most every 30 s|along the visit Late: nothing before a third)/.test(wn[3][0]), wn.map(w => w[0]));
   const wg = await R('setOverlay("settings",true);var a=gdWhyNow("tapmarker"),r=gdPick(gdItems(),P.gdVisitor,gdContext(),gdNow());setOverlay("settings",false);[a,r.why]');
   ok('...a gate: its words for every item (Settings open)', wg[0] === 'Tap a marker: ' + wg[1] && /quiet while Settings is open/.test(wg[1]), wg);
   const wf = await R('G.gd.manual=true;var r=null;for(var k=0;k<200&&!(r&&r.item);k++){G.gd.t+=250;r=gdPick(gdItems(),P.gdVisitor,gdContext(),gdNow())}var n=gdWhyNow(r.item.id),o=gdItems().filter(function(x){return x.id!==r.item.id}).map(function(x){return gdWhyNow(x.id)});[r.item.id,r.why,n,o]');
@@ -219,15 +218,15 @@ const url = labUrl('#probe');
 
   // ---------- 9. every new Editor row's demo; the Log; the rows' defaults ----------
   await R(base + 'G.gd.manual=false;G.gd.rate=1;gdResetVisitor();ui.tab="guide";ui.level=9;ui.op={};renderEditor()');
-  const defs = await R('var g=D.guidance,i=g.items;[g.perMinute,g.perVisit,g.freshTau,g.learnIgnore,g.learnDismiss,g.fewer,g.remember,g.kinds.map(function(k){return[k.id,k.on,k.cap,k.gap,k.groups.filter(function(x){return x.id!=="card"&&x.id!=="howto"&&x.id!=="pages"&&x.id!=="guide"}).map(function(x){return x.id+":"+x.weight}).join()]}),' +
+  const defs = await R('var g=D.guidance,i=g.items;[g.freshTau,g.learnIgnore,g.learnDismiss,g.fewer,g.remember,g.kinds.map(function(k){return[k.id,k.on,"cap" in k||"gap" in k,k.groups.filter(function(x){return x.id!=="card"&&x.id!=="howto"&&x.id!=="pages"&&x.id!=="guide"}).map(function(x){return x.id+":"+x.weight}).join()]}),' +
     '[i.askview.shows,i.askview.max,i.askview.again,i.askview.notBefore,i.askview.doneWhen,i.askview.about],[i.tourof.kind,i.tourof.group,i.tourof.shows,i.tourof.along,i.tourof.doneWhen,i.tourof.tap],Object.keys(i).filter(function(k){return!i[k].form||(i[k].form!=="cue"&&i[k].form!=="walk"&&i[k].form!=="page"&&i[k].form!=="try")}).map(function(k){return i[k].duringTour}).join()]');
-  ok('the new rows\' defaults: at most 2 a minute and 30 a visit, freshness over 120 s, the learning On, Fewer like this? offered, Remember On; App On cap 20 gap 0, Content On cap 12 gap 60 (round 7: Fun On cap 4 gap 300; round 12: its On the tour beats Between steps, where Moments were; round 13: Don\'t say it! and Find it on the wall too, at their seams), every group ×1; Ask about the view up to 2, again 90 s, not before 60 s; A tour of {point} Content › Tours, once a visit, Late; During a tour Never',
-    JSON.stringify(defs) === JSON.stringify([2, 30, 120, true, true, true, true, [['app', true, 20, 0, 'start:1,wall:1'], ['content', true, 12, 60, 'inview:1,tours:1'], ['fun', true, 4, 300, 'ontour:1,play:1']], ['upto', 2, 90, 60, 'view', 'gbtn'], ['content', 'tours', 'visit', 'late', 'tour', 'tour'], 'never,never,never,never,never,never,between,between,between,between,between,between,between,never,never,never,never']), defs);
-  const newRows = await R('var o=[];ed.querySelectorAll(\'[data-fo="gt4"] .row\').forEach(function(r){var k=rowKey(r);if(k&&o.indexOf(k)<0&&/^D\\.guidance\\.(perMinute|perVisit|freshTau|learnIgnore|learnDismiss|fewer|remember|kinds\\.|items\\.[a-z]+\\.(along|duringTour)|items\\.(askview|tourof)\\.)/.test(k))o.push(k)});o');
-  ok(`every new row has its demo (${newRows.length} rows: Overall's 7, the kinds' and groups' 10, each item's During a tour and Along the visit, the two new items' own)`, newRows.length >= 30 && (await R(`${JSON.stringify(newRows)}.filter(function(k){return!rowDemoOf(k)})`)).length === 0, newRows.length);
+  ok('the new rows\' defaults: freshness over 120 s, the learning On, Fewer like this? offered, Remember On; App, Content and Fun On, with no cap or gap of their own (merge P3.5b7c; round 7: Fun; round 12: its On the tour beats Between steps, where Moments were; round 13: Don\'t say it! and Find it on the wall too, at their seams), every group ×1; Ask about the view up to 2, again 90 s, not before 60 s; A tour of {point} Content › Tours, once a visit, Late; During a tour Never',
+    JSON.stringify(defs) === JSON.stringify([120, true, true, true, true, [['app', true, false, 'start:1,wall:1'], ['content', true, false, 'inview:1,tours:1'], ['fun', true, false, 'ontour:1,play:1']], ['upto', 2, 90, 60, 'view', 'gbtn'], ['content', 'tours', 'visit', 'late', 'tour', 'tour'], 'never,never,never,never,never,never,between,between,between,between,between,between,between,never,never,never,never']), defs);
+  const newRows = await R('var o=[];ed.querySelectorAll(\'[data-fo="gt4"] .row\').forEach(function(r){var k=rowKey(r);if(k&&o.indexOf(k)<0&&/^D\\.guidance\\.(pace|ratio\\.|freshTau|learnIgnore|learnDismiss|fewer|remember|kinds\\.|items\\.[a-z]+\\.(along|duringTour)|items\\.(askview|tourof)\\.)/.test(k))o.push(k)});o');
+  ok(`every new row has its demo (${newRows.length} rows: Overall's 7 with Talkativeness's pace and ratio, the kinds' On and the groups' rows, each item's During a tour and Along the visit, the two new items' own)`, newRows.length >= 24 && (await R(`${JSON.stringify(newRows)}.filter(function(k){return!rowDemoOf(k)})`)).length === 0, newRows.length);
   const seen = {}, missing = [];
-  const CHIP_RE = { 'D.guidance.perMinute': /×10 · At most 2 a minute, the next tip: \d+ s/, 'D.guidance.learnIgnore': /Breathing room ×2 after 3 ignored: \d+ s/, 'D.guidance.learnDismiss': /×30 · Dismissed: Again after ×3: \d+ s/,
-    'D.guidance.kinds.1.gap': /×10 · Content's gap: \d+ s/, 'D.guidance.freshTau': /after τ = 120 s: ×0\.63/, 'D.guidance.fewer': /Fewer like this\?/, 'D.guidance.remember': /On: Welcome back/ };
+  const CHIP_RE = { 'D.guidance.pace': /×10 · the pace: \d+ s/, 'D.guidance.learnIgnore': /The pace ×2 after 3 ignored: \d+ s/, 'D.guidance.learnDismiss': /×30 · Dismissed: Again after ×3: \d+ s/,
+    'D.guidance.freshTau': /after τ = 120 s: ×0\.63/, 'D.guidance.fewer': /Fewer like this\?/, 'D.guidance.remember': /On: Welcome back/ };
   for (const k of newRows) {
     await R('document.body.dataset.rowdemo="";window.__chips=[];clearInterval(window.__chI);window.__chI=setInterval(function(){var c=ph.querySelector(".gdchip");if(c&&window.__chips.indexOf(c.textContent)<0)window.__chips.push(c.textContent)},50)');
     const lb = await R(`var c=ed.querySelector('[data-fo="gt4"] .row [data-set="@${k}"],[data-fo="gt4"] .row [data-num="@${k}"]'),l=c&&c.closest(".row").querySelector("label.rd");if(l){l.scrollIntoView({block:"center"});var r=l.getBoundingClientRect();[r.left+12,r.top+r.height/2]}else null`);
@@ -236,18 +235,18 @@ const url = labUrl('#probe');
     if (!/\|found\|/.test(v)) missing.push(k + ' ' + v);
     // a limit or a learning row: until its countdown chip shows (at most 9 s / 4 s, as before; no fixed wait)
     const chipRe = CHIP_RE[k];
-    if (chipRe) { const t1 = Date.now(), cap = /perMinute|learnIgnore|learnDismiss|kinds\.1\.gap/.test(k) ? 9000 : 4000; while (Date.now() - t1 < cap) { if ((await R('window.__chips.slice()')).some(c => chipRe.test(c))) break; await W(100); } }
+    if (chipRe) { const t1 = Date.now(), cap = /pace|learnIgnore|learnDismiss/.test(k) ? 9000 : 4000; while (Date.now() - t1 < cap) { if ((await R('window.__chips.slice()')).some(c => chipRe.test(c))) break; await W(100); } }
     seen[k] = await R('window.__chips.slice()');
   }
   await R('clearInterval(window.__chI)');
   ok('...a press on each new row shows its demo on the phone: the tip (or its chip) ringed', missing.length === 0, { missing, shown: newRows.length - missing.length });
   const has = (k, re) => (seen[k] || []).some(c => re.test(c));
-  ok('...the limits and the learning on the ×10 clock with the countdown chip: at most a minute, three ignored (×2), a dismissal (×3), a kind\'s gap; freshness; Fewer like this?; Remember',
+  ok('...the pace and the learning on the ×10 clock with the countdown chip: the pace, three ignored (×2), a dismissal (×3); freshness; Fewer like this?; Remember',
     Object.keys(CHIP_RE).every(k => has(k, CHIP_RE[k])), seen);
   const along = await R('[gdAlongWords(D.guidance.items.tourof),gdReadBack(D.guidance.items.askview)]');
-  ok('...the read-back in words: Along the visit and During a tour, not before 60 s, until the visitor opens Ask about the view', /late: nothing for the first third, then growing to full/.test(along[0]) && /not before 60 s of the visit · at most about every 90 s, up to 2 times a visit, until the visitor opens Ask about the view · along the visit as the kind \(App: 70 % → 40 % → 15 %\) · during a tour never\./.test(along[1]), along);
+  ok('...the read-back in words: Along the visit and During a tour, not before 60 s, until the visitor opens Ask about the view', /late: nothing for the first third, then growing to full/.test(along[0]) && /not before 60 s of the visit · at most about every 90 s, up to 2 times a visit, until the visitor opens Ask about the view · along the visit as the kind \(App: 55 % at the start → 10 % at the end\) · during a tour never\./.test(along[1]), along);
   const kw = await R('[].map.call(ed.querySelectorAll(".note.gdmix"),function(n){return n.textContent})');
-  ok('...each kind\'s weight read back in words (App 70 / 40 / 15 %, Content 25 / 50 / 60 %; round 7: Fun 5 / 10 / 25 %), and no row says "a later round"', kw.length === 3 && /5 % on arrival, 10 % a third of the way in, 25 % at the end/.test(kw[2]) && /70 % on arrival, 40 % a third of the way in, 15 % at the end/.test(kw[0]) && /25 % on arrival, 50 % a third of the way in, 60 % at the end/.test(kw[1]) && !(await R('/later round/i.test(ed.querySelector(\'[data-fo="gt4"]\').textContent+ed.querySelector(\'[data-fo="gt0"]\').textContent)')), kw);
+  ok('...each kind\'s weight read back in words, the ratio on the bar\'s options (Expert · Classic: App 55 → 10 %, Content 40 → 80 %, Fun 5 → 10 %), and no row says "a later round"', kw.length === 3 && /: 5 % at the start, 10 % at the end/.test(kw[2]) && /: 55 % at the start, 10 % at the end/.test(kw[0]) && /: 40 % at the start, 80 % at the end/.test(kw[1]) && !(await R('/later round/i.test(ed.querySelector(\'[data-fo="gt4"]\').textContent+ed.querySelector(\'[data-fo="gt0"]\').textContent)')), kw);
   await R(base + 'G.gd.manual=true;gdStop("t");setWall("ribeira");gdResetVisitor();gdAdvance(60000);ui.tab="guide";ui.level=1;ui.op={gt0:true};renderEditor()'); await W(200);
   const lg = await R('var l=[].map.call(ed.querySelectorAll("#gdlog .gdl"),function(x){return x.textContent});[l.length,l.slice(0,6),ed.querySelectorAll("#gdmem tbody tr").length,gdDefs().length]');
   ok('the Log: the last decisions, the newest first, each with the visit\'s time, shown / skipped / ended and why (at most 30); the memory table, a row an item', lg[0] >= 4 && lg[0] <= 30 && lg[1].some(x => /^[0-2]:\d\dshown/.test(x)) && lg[1].some(x => /^[0-2]:\d\dended/.test(x)) && lg[1].some(x => /^[0-2]:\d\dskipped/.test(x)) && lg[2] === lg[3], lg);

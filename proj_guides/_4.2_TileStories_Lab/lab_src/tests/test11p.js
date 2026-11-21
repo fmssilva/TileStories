@@ -122,14 +122,16 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
     PROFILE_AUDIENCES.forEach(function(a){P.profile.audience=a;emit("profileChanged","t");var auds={};
       /* since P3.5b7 the items' tags answer (a beat's audiences, an item's Only if audience) */
       Object.keys(D.guidance.items).forEach(function(id){var it=D.guidance.items[id],on=scopeShown(it,{audience:a,length:"classic"});if(it.form==="beat")auds[id]=on;else if(it.tags&&it.tags.aud)auds[id+".aud"]=on});
-      r[a]={def:D.app.audiences[a],life:guideLife(),preset:D.app.audiences[a].guidancePreset,quizHidden:!scopeShown(byId(D.poi.card,"b_quiz")),items:auds}});
+      r[a]={def:D.app.audiences[a],life:guideLife(),quizHidden:!scopeShown(byId(D.poi.card,"b_quiz")),items:auds}});
     P.profile=JSON.parse(keep);emit("profileChanged","t");return JSON.stringify(r)})()`));
   /* the base's audience definitions held the blocks each hid (empty for both); since P3.5b6 what shows is the content's tags, so the
      definitions are compared without that store and the quiz's tags answer quizHidden */
   ['expert', 'fun'].forEach(a => { delete BASE.values[a].def.hidden });
+  /* merge P3.5b7c: no audience holds a Guidance level (how much the guide speaks is Talkativeness's cells by Audience × Visit length) */
+  ['expert', 'fun'].forEach(a => { delete BASE.values[a].preset; delete BASE.values[a].def.guidancePreset });
   const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
-  ok('[values] Fun = Family\'s at HEAD: Lively, the Family preset, the quiz as Family\'s (shown), every guidance item as Family\'s (the treasure hunt its own)', same(vals.fun, BASE.values.fun) && vals.fun.items['hunt.aud'] === true, { now: vals.fun, head: BASE.values.fun });
-  ok('[values] Expert = Explorer\'s at HEAD: the guide\'s liveliness, First visit, the quiz shown, Don\'t say it! on (Expert\'s Calm, Expert preset and hidden quiz dropped)', same(vals.expert, BASE.values.expert) && vals.expert.quizHidden === false && vals.expert.def.mascotLife === '', { now: vals.expert, head: BASE.values.expert });
+  ok('[values] Fun = Family\'s at HEAD: Lively, the quiz as Family\'s (shown), every guidance item as Family\'s (the treasure hunt its own)', same(vals.fun, BASE.values.fun) && vals.fun.items['hunt.aud'] === true, { now: vals.fun, head: BASE.values.fun });
+  ok('[values] Expert = Explorer\'s at HEAD: the guide\'s liveliness, the quiz shown, Don\'t say it! on (Expert\'s Calm, Expert preset and hidden quiz dropped)', same(vals.expert, BASE.values.expert) && vals.expert.quizHidden === false && vals.expert.def.mascotLife === '', { now: vals.expert, head: BASE.values.expert });
   const quiz = {};
   for (const a of ['expert', 'fun']) {
     await bar(p, 'audience', a); await R('goScreen("card",{stop:"full",reset:true});renderPhone(false);""'); await W(400);

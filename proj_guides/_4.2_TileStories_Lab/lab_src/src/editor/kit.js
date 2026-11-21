@@ -33,7 +33,7 @@ function onOff(attr,on,labels){labels=labels||["On","Off"];return segOf([{attrs:
 function kFieldBare(attrs){return '<input '+attrs+'>'}
 function kAreaBare(attrs,text,rows){return '<textarea rows="'+(rows||2)+'" '+attrs+'>'+esc(text==null?"":text)+'</textarea>'}
 // A row with a class of its own beside "row" (a wide row: the guidance's tables)
-function rowCls(cls,label,ctrl,h){return row(label,ctrl,h).replace('<div class="row','<div class="row '+cls)}
+function rowCls(cls,label,ctrl,h,mark){return row(label,ctrl,h,false,mark).replace('<div class="row','<div class="row '+cls)}
 // A list that folds (not a section foldout): its class, its summary and its body (HTML)
 function kFold(cls,summary,body){return '<details class="'+cls+'"><summary>'+summary+'</summary>'+body+'</details>'}
 // A keyed boolean (a module's own: data-ovrev="<id>"): On / Off as a segment; a pick reports a change event whose target's .checked is
@@ -120,6 +120,14 @@ var ROW_PATH=/data-(?:set|sel|num)="@(D\.[^"]+)"|data-path="(D\.[^"]+)"/;
 function rowWarn(ctrl){if(typeof ctrl!=="string")return "";var w=KW_EMPTY.exec(ctrl);if(w)return kWordsWarnOf(w[1]);var m=ROW_PATH.exec(ctrl);if(!m)return "";var p=m[1]||m[2];
   if(!scopeDims(p)||scopeTable(p)===undefined)return "";var at=scopeBarAt();if(scopeCell(p,at)!=="")return "";
   return ' <span class="rwarn" data-warn="'+esc(p)+'" title="'+esc(scopeEmptyTip(p,at))+'">&#9888;</span>'}
+/* ---------- "varies" (merge P3.5b7c): a passive mark after a declared row's label when its cells hold different values across the
+   options it varies by (row()'s mark); its tooltip lists each cell. No button: the scope bar picks the cell an edit lands in, and
+   0 · Editor tools › "Filling an empty field" (For everyone) fills only empty cells. paths: one field or several shown as one row (a
+   table). Unity: a small label after the row's label, its tooltip the cells ---------- */
+function kVaries(paths){paths=[].concat(paths);var vals={},tip=[];
+  paths.forEach(function(p){if(!scopeDims(p)||scopeTable(p)===undefined)return;var cs=scopeCells(p),seen={};cs.forEach(function(c){seen[scopeEmpty(c.value)?"":String(c.value)]=1});
+    if(Object.keys(seen).length<2)return;vals[p]=1;tip.push((paths.length>1?p.split(".").slice(-2).join(" ")+": ":"")+cs.map(function(c){return scopeOptsName(p,c.ctx)+" "+(scopeEmpty(c.value)?"empty":c.value)}).join(", "))});
+  return Object.keys(vals).length?'<span class="sct" data-varies="'+esc(paths.join(","))+'" title="'+esc("Varies: "+tip.join(" · "))+'">varies</span>':""}
 // The ⚠'s words for an empty cell, by the field's kind (core/scope.js decides what the phone shows): a design cell uses the style's own
 // value, a word or a picture shows nothing
 function scopeEmptyTip(p,at){return "Empty for "+scopeOptsName(p,at)+": "+(scopeIsDesign(p)?"uses the "+scopeOptName("style",at.style)+" style's value.":"the visitor sees nothing here. Pick a value to fill it.")}

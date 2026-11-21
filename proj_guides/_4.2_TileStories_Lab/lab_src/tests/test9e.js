@@ -24,7 +24,9 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) { await R('var __gc=gdCheck;gdCheck=function(it,items,v,ctx,now){var e=gdEverOf(v,it.id);if(e.done){var v2=JSON.parse(JSON.stringify(v));v2.ever.items[it.id].done=false;return __gc(it,items,v2,ctx,now)}return __gc(it,items,v,ctx,now)}'); console.log('MUTATION: the scheduler ignores Done when (a card opened no longer retires Tap a marker)'); }
   // the set-up: the Ribeira wall, a first visit, the clock moved by hand (deterministic), the remarks and the ✦ hint resting
-  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;D.guidance.on=true;D.guidance.breathing=15;G.gd.demo=false;gdChip(null);';
+  // the shipped pace, read before the set-up writes 15 s into every cell (the checks' own clock)
+  const PACE0 = await R('JSON.stringify(D.guidance.pace)').then(JSON.parse);
+  const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guide.gbtn="both";D.guide.mascot=true;D.guidance.on=true;D.guidance.pace=scopeFull("D.guidance.pace",15);G.gd.demo=false;gdChip(null);';
   const fresh = async (extra) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;' + (extra || '') + 'gdAdvance(250)'); await W(150); };
   const cur = () => R('G.gd.cur?[G.gd.cur.item.id,Math.round(G.gd.cur.at),G.gd.cur.text]:null');
   const adv = async ms => { await R('gdAdvance(' + ms + ')'); };
@@ -37,8 +39,8 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   if (process.env.MUTATE && PART2) { await R('ED_NODES.reverse();rowsWithoutDemo=function(){return[]}'); console.log('MUTATION (PART=2): the Guide tab\'s sections reversed; the NO DEMO check blind'); }
   if (!PART2) {
   // ---------- 1. the scheduler alone: gdPick on a fake clock, each rule by itself ----------
-  const pk = (mod, now) => R(`var items=gdItems(),V={visits:1,visit:{n:1,at:0,lastEnd:null,items:{}},ever:{items:{}},used:{}},C={on:true,breathing:15,demo:false,showing:null,remark:null,speaking:false,panel:null,movedAt:null,onWall:true,where:"",marker:{id:"painting",name:"Ribeira Palace",x:200,y:400},stillSince:0,returning:false};
-    var op=function(last,end){V.visit.items.opening={shown:1,last:last,end:end,dismissed:0};V.ever.items.opening={shown:1,done:false,by:""};V.visit.lastEnd=end};${mod || ''};var r=gdPick(items,V,C,${now});[r.item?r.item.id:null,r.why]`);
+  const pk = (mod, now) => R(`var items=gdItems(),V={visits:1,visit:{n:1,at:0,lastEnd:null,items:{}},ever:{items:{}},used:{}},C={on:true,pace:15,demo:false,showing:null,remark:null,speaking:false,panel:null,movedAt:null,onWall:true,where:"",marker:{id:"painting",name:"Ribeira Palace",x:200,y:400},stillSince:0,returning:false};
+    var op=function(last,end){V.visit.items.opening={shown:1,last:last,end:end,dismissed:0};V.ever.items.opening={shown:1,done:false,by:""};V.visit.lastEnd=end;V.visit.starts=[last]};${mod || ''};var r=gdPick(items,V,C,${now});[r.item?r.item.id:null,r.why]`);
   const P = {};
   P.first = await pk('', 0);
   P.off = await pk('C.on=false', 0);
@@ -53,7 +55,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   P.gap = await pk('op(0,9000)', 30000);
   P.still = await pk('op(0,9000);C.stillSince=29000', 30000);
   P.stillOk = await pk('op(0,9000);C.stillSince=28700', 30000);
-  P.breath = await pk('op(0,9000);V.visit.lastEnd=25000', 30000);
+  P.breath = await pk('op(0,9000);V.visit.starts=[0,25000]', 30000);
   P.essential = await pk('V.visit.lastEnd=-5000', 0);
   P.again = await pk('op(0,9000);V.visit.items.tapmarker={shown:1,last:24000,end:28000,dismissed:0};V.visit.lastEnd=10000', 40000);
   P.againOk = await pk('op(0,9000);V.visit.items.tapmarker={shown:1,last:24000,end:28000,dismissed:0};V.visit.lastEnd=10000', 53000);
@@ -68,7 +70,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   ok('pick: In order: Tap a marker waits for the Opening message', P.order[0] === null && /after the Opening message \(not shown yet/.test(P.order[1]), P.order);
   ok('pick: Tap a marker at least 20 s after the opening (10 s: no; 30 s: yes)', P.after[0] === null && /20 s after the Opening message: 10 s left/.test(P.after[1]) && P.gap[0] === 'tapmarker', [P.after, P.gap]);
   ok('pick: the phone still 1.2 s (1.0 s: no; 1.3 s: yes)', P.still[0] === null && /still 1.0 s/.test(P.still[1]) && P.stillOk[0] === 'tapmarker', [P.still, P.stillOk]);
-  ok('pick: the breathing room 15 s (an Essential item skips it)', P.breath[0] === null && /breathing room 15 s: 10 s left/.test(P.breath[1]) && P.essential[0] === 'opening', [P.breath, P.essential]);
+  ok('pick: the pace, a tip at most every 15 s from the last one\'s start (an Essential item skips it)', P.breath[0] === null && /the pace: a tip at most every 15 s: 10 s left/.test(P.breath[1]) && P.essential[0] === 'opening', [P.breath, P.essential]);
   ok('pick: again after 25 s (12 s after it ended: no; 25 s: yes)', P.again[0] === null && /again after 25 s: 13 s left/.test(P.again[1]) && P.againOk[0] === 'tapmarker', [P.again, P.againOk]);
   ok('pick: at most 3 a visit', P.max[0] === null && /shown 3 of 3 this visit/.test(P.max[1]), P.max);
   ok('pick [Done when]: a card opened retires Tap a marker for good', P.done[0] === null && /done for good/.test(P.done[1]), P.done);
@@ -98,15 +100,15 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   ok('...shown once in this visit', oc[0] === 1, oc);
 
   // ---------- 3. Tap a marker: 20 s after the opening, the phone still 1.2 s, never while the wall is dragged ----------
-  await fresh('D.guidance.breathing=5;'); const t0 = await R('gdVisitOf(P.gdVisitor,"opening").last');
+  await fresh('D.guidance.pace=scopeFull("D.guidance.pace",5);'); const t0 = await R('gdVisitOf(P.gdVisitor,"opening").last');
   const tA = await runTill('tapmarker', 40000);
-  ok('Tap a marker at least 20 s after the opening (breathing room 5 s, so the 20 s rule is the one that waits)', tA !== null && tA - t0 >= 20000 && tA - t0 <= 20500, [t0, tA]);
-  await fresh('D.guidance.breathing=5;');
+  ok('Tap a marker at least 20 s after the opening (the pace 5 s, so the 20 s rule is the one that waits)', tA !== null && tA - t0 >= 20000 && tA - t0 <= 20500, [t0, tA]);
+  await fresh('D.guidance.pace=scopeFull("D.guidance.pace",5);');
   await adv(19500); await R('emit("phone.moved")'); const mv = await R('Math.round(G.gd.movedAt)');
   const tB = await runTill('tapmarker', 10000);
   ok('...only after the phone has been still 1.2 s (moved at 19.5 s: it waits until 20.7 s)', tB !== null && tB - mv >= 1200 && tB - mv <= 1500, [mv, tB]);
   // a real drag on the wall (Playwright's mouse) while the visit's clock goes on: nothing while it moves
-  await fresh('D.guidance.breathing=5;');
+  await fresh('D.guidance.pace=scopeFull("D.guidance.pace",5);');
   await adv(19000);
   const ph = await p.locator('#ph').boundingBox(); let during = 0;
   await p.mouse.move(ph.x + 80, ph.y + 450); await p.mouse.down();
@@ -132,7 +134,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   ok('Ignored, Tap a marker comes again after 25 s, at most 3 a visit (then not in the next 4 min)', starts.length === 3 && gaps.every(g => g >= 25), [starts, ends, gaps]);
 
   // ---------- 5. never after a card opens: this visit, and the next, until Reset the visitor ----------
-  await fresh('D.guidance.breathing=5;');
+  await fresh('D.guidance.pace=scopeFull("D.guidance.pace",5);');
   await runTill('tapmarker', 30000); await W(600);
   const mkb = await p.locator('#ph [data-marker] span').boundingBox(); await p.mouse.click(mkb.x + mkb.width / 2, mkb.y + mkb.height / 2); await W(300);
   const op1 = await R('[ui.stop,!G.gd.cur,gdEverOf(P.gdVisitor,"tapmarker").done]');
@@ -152,13 +154,13 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   await fresh('gdGroupById("inview").on=true;D.guidance.items.tapmarker.on=false;'); await adv(2500);
   const r1 = await R('[G.gd.cur&&G.gd.cur.item.id,!!ph.querySelector(".gdbub.gd-more"),gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"inview:painting")]');
   ok('While a tip shows, Azu\'s remark waits (the point settled 2.5 s in the middle: no remark)', r1[0] === 'opening' && !r1[1] && /one at a time: the Opening message is showing/.test(r1[2]), r1);
-  const r2 = await R('var t0=gdNow();while(gdNow()-t0<40000){gdAdvance(250);if(G.gd.cur&&G.gd.cur.item.base==="inview")break}var c=G.gd.cur,e=gdVisitOf(P.gdVisitor,"opening").end;[c&&c.item.base,!!ph.querySelector(".gdbub.gd-more"),gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"askview"),c&&e!=null?Math.round((c.at-e)/1000):null]');
-  ok('...while Azu\'s remark shows, no tip starts (one at a time: the remark), and it came after the breathing room', r2[0] === 'inview' && r2[1] && /one at a time: [Tt]he Ribeira Palace in the middle is showing/.test(r2[2]) && r2[3] >= 15, r2);
+  const r2 = await R('var t0=gdNow();while(gdNow()-t0<40000){gdAdvance(250);if(G.gd.cur&&G.gd.cur.item.base==="inview")break}var c=G.gd.cur,e=gdVisitOf(P.gdVisitor,"opening").last;[c&&c.item.base,!!ph.querySelector(".gdbub.gd-more"),gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"askview"),c&&e!=null?Math.round((c.at-e)/1000):null]');
+  ok('...while Azu\'s remark shows, no tip starts (one at a time: the remark), and it kept the pace (15 s from the opening\'s start)', r2[0] === 'inview' && r2[1] && /one at a time: [Tt]he Ribeira Palace in the middle is showing/.test(r2[2]) && r2[3] >= 15, r2);
   await R('gdStop("test");gdGroupById("inview").on=false;D.guidance.items.tapmarker.on=true');
 
   // ---------- 7. Mascot Off: a plain bubble at the marker ----------
   for (const [nm, set] of [['Guide button = ✦ only', 'D.guide.gbtn="star";'], ['Mascot > Character Off', 'D.guide.mascot=false;']]) {
-    await fresh('D.guidance.breathing=5;' + set + 'fabLayer();'); const tt = await runTill('tapmarker', 30000); await W(300);
+    await fresh('D.guidance.pace=scopeFull("D.guidance.pace",5);' + set + 'fabLayer();'); const tt = await runTill('tapmarker', 30000); await W(300);
     const m = await R('var b=ph.querySelector(".gdbub"),B=gdPR(b),M=gdMarker();[b.classList.contains("plain"),!G.gd.az,Math.round(Math.max(0,B.l-M.x,M.x-B.r)+Math.max(0,B.t-M.y,M.y-B.b)),b.dataset.tail,!!ph.querySelector(".gdring"),gdOverWords(),!ph.querySelector(".gdpoint")]');
     ok(`Mascot Off (${nm}): a plain bubble at the marker, its tail to it, the ring; no character, nothing over the words`, tt !== null && m[0] && m[1] && m[2] < 90 && m[3] !== 'none' && m[4] && m[5] === 0 && m[6], m);
   }
@@ -167,7 +169,7 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   await R('D.guide.gbtn="both";D.guide.mascot=true;fabLayer()');
 
   // ---------- 8. Reduce Motion: no hop, a still ring, the words stay ----------
-  await fresh('P.profile.motion="reduced";D.guidance.breathing=5;renderPhone(false);');
+  await fresh('P.profile.motion="reduced";D.guidance.pace=scopeFull("D.guidance.pace",5);renderPhone(false);');
   await runTill('tapmarker', 30000);
   const rm = await R('var az=ph.querySelector(".azfab"),rg=ph.querySelector(".gdring"),b=ph.querySelector(".gdbub");[az.getAnimations().length,az.style.translate,rg.classList.contains("gd-pulse"),getComputedStyle(rg).animationName,b.classList.contains("gd-in"),b.textContent]');
   ok('Reduce Motion: Azu is beside the marker at once (no hop), the ring is still, the bubble has no motion, its words stay', rm[0] === 0 && /px/.test(rm[1]) && !rm[2] && rm[3] === 'none' && !rm[4] && rm[5] === 'Tap here.', rm);
@@ -237,9 +239,9 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // ---------- 11. 4 · Guidance: the rows, their defaults, each row's demo ----------
   await R(base + 'G.gd.manual=false;G.gd.rate=1;ui.tab="guide";ui.level=9;ui.op={};renderEditor()');
   const rows = await R('var o=[];ed.querySelectorAll(\'[data-fo="gt4"] .row, [data-fo="gt4"] summary [data-set]\').forEach(function(r){var k=r.matches(".row")?rowKey(r):r.dataset.set.slice(1);if(k&&o.indexOf(k)<0)o.push(k)});o');
-  const defs = await R('var i=D.guidance.items;[D.guidance.on,D.guidance.breathing,i.opening.essential,i.opening.shows,i.tapmarker.shows,i.tapmarker.max,i.tapmarker.again,i.tapmarker.doneWhen,i.tapmarker.stillFor,i.tapmarker.afterPrev,ed.querySelector(\'[data-fo="gd:i:tapmarker"] .gdrb\').textContent]');
-  ok('Guidance\'s defaults: On, breathing 15 s; Opening Essential once a visit; Tap a marker until done at most 3, again after 25 s, done when a card opens, still 1.2 s, 20 s after the opening; its read-back in words',
-    JSON.stringify(defs.slice(0, 10)) === JSON.stringify([true, 15, true, 'visit', 'until', 3, 25, 'card', 1.2, 20]) && /at most about every 25 s, up to 3 times a visit, until the visitor opens a card/.test(defs[10]), defs);
+  const defs = await R('var i=D.guidance.items;[D.guidance.on,' + PACE0['audience:expert|length:classic'] + ',i.opening.essential,i.opening.shows,i.tapmarker.shows,i.tapmarker.max,i.tapmarker.again,i.tapmarker.doneWhen,i.tapmarker.stillFor,i.tapmarker.afterPrev,ed.querySelector(\'[data-fo="gd:i:tapmarker"] .gdrb\').textContent]');
+  ok('Guidance\'s defaults: On, the pace 50 s (Expert · Classic, shipped); Opening Essential once a visit; Tap a marker until done at most 3, again after 25 s, done when a card opens, still 1.2 s, 20 s after the opening; its read-back in words',
+    JSON.stringify(defs.slice(0, 10)) === JSON.stringify([true, 50, true, 'visit', 'until', 3, 25, 'card', 1.2, 20]) && /at most about every 25 s, up to 3 times a visit, until the visitor opens a card/.test(defs[10]), defs);
   ok(`...every Guidance row has its demo (${rows.length} rows: Overall, each item's On, importance, Essential, Shows, At most, Again after, Done when)`, rows.length >= 14 && (await R(`${JSON.stringify(rows)}.filter(function(k){return!rowDemoOf(k)})`)).length === 0, rows);
   const shown = [], missing = [];
   for (const k of rows.filter(k => !/importance$/.test(k))) {

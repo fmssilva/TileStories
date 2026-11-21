@@ -2,9 +2,8 @@
    tags applied on the phone (the card's blocks and story rows, the tour's steps) and edited in the Editor (each kind's tags, its chip,
    its dimmed row). Each audience's words are the content words' cells (core/scope.js, merge P3.5b5: a content word is a Language · Audience cell table, edited with the scope bar). The model itself (P.profile, D.app.audiences, D.app.times, the resolution)
    is core/profile.js; the definitions' rows are App › Profiles (editor/app-tab.js), which this module fills with Who's exploring.
-   Each audience's Guidance preset (App › Profiles › Audience › Guidance preset: Expert → First visit, Fun → Family):
-   the audience set (Who's exploring, Settings, the profile bar) is the point audience.set, which the guidance joins to write that preset
-   (guidance/service.js). Unity: AudienceSettings.guidancePreset, a GuidancePreset reference.
+   The audience set (Who's exploring, Settings, the profile bar) is the point audience.set, which the guidance joins (guidance/service.js:
+   its log names the pace in force; how much Azu speaks is Talkativeness's cells by Audience × Visit length, merge P3.5b7c).
    Where Who's exploring is asked (D.app.onboarding.askAudience: At the app's start / On the first card / Never: the default). At the app's
    start the first pages ask it (guidance's First pages › Who's exploring shows this same screen: onbShow(host), no copy) and the first card
    does not; On the first card, the card's own screen; Never, neither asks. An answer (a choice or Skip) is the point audience.asked.
@@ -29,8 +28,8 @@ on("stopTour.after",function(){if(ui.fullSteps){D.tour.guideSteps=ui.fullSteps;u
 /* ----- the card for an audience and a visit length: the blocks and story rows its tags leave out are not drawn (an audience changes no
    design: call 37 a) ----- */
 on("renderPhone.before",function(keep,cx){var a=cx.aud=audienceNow(),A=D.app.audiences[a];
-  /* the audience set, or its Guidance preset changed: the guidance writes that preset (audience.set) */
-  var gp=a+"|"+(A.guidancePreset||"");if(ui.audGd!==gp){ui.audGd=gp;emit("audience.set",a,A.guidancePreset)}});on("renderPhone.after",function(keep,cx){
+  /* the audience set: the point audience.set (the guidance logs it) */
+  if(ui.audGd!==a){ui.audGd=a;emit("audience.set",a)}});on("renderPhone.after",function(keep,cx){
   var ctx=scopeNow();scr.querySelectorAll('[data-ref^="b:"],[data-ref^="r:"]').forEach(function(el){el.classList.toggle("tagout",!scopeShown(tagItem(el.dataset.ref),ctx))});
   var ask=D.app.onboarding.askAudience==="card"&&!P.profile.asked&&ui.view==="card"&&ui.stop!=="closed"&&ui.stop!=="peek",ob=ph.querySelector(".onb:not(.onb-start)");if(!ask&&ob)ob.remove();else if(ask&&!ob)onbShow()});
 /* ----- the first card: "Who's exploring?" One screen, two choices, Skip = the default audience (Expert) ----- */
@@ -71,7 +70,7 @@ edPart("tags:place",function(){var p=tagPlaceNow();return p?kTagsRow(p,"p:"+p.id
 ed.addEventListener("click",function(e){var b=e.target.closest("[data-tag]");if(!b)return;e.stopPropagation();if(b.disabled)return;var q=b.dataset.tag.split("|"),it=tagItem(q[0]);
   if(it&&scopeTagSet(it,q[1],q[2]))renderAll(true)},true);
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-onbtry]");if(!t)return;e.stopPropagation();audWhereShow()},true);
-BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|D\\.app\\.onboarding\\.askAudience|D\\.app\\.audiences\\.\\w+\\.(guidancePreset|character|mascotLife)|D\\.app\\.times\\."));
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.card\\.ctl\\.jump\\.","D\\.card\\.ctl\\.jump\\.|D\\.app\\.onboarding\\.askAudience|D\\.app\\.audiences\\.\\w+\\.(character|mascotLife)|D\\.app\\.times\\."));
 /* each row's demo: the card as that audience sees it; the first-card question */
 /* Where to ask (and its Try): where the question appears now. At the app's start: the first pages from Who's exploring (Guide › Guidance ›
    First pages); On the first card: the card's screen; Never: no question, a chip says so */
@@ -80,5 +79,3 @@ function audWhereShow(){var w=D.app.onboarding.askAudience;P.profile.asked=false
   if(w==="never"){P.profile.asked=true;goScreen("card",{stop:"half"});renderPhone(false);gdChip("Where to ask · Never: no question, every visitor is "+AUDN[D.app.defaultAudience]);setTimeout(function(){gdChip(null)},3200);return}
   goScreen("card");if(ui.stop==="closed"||ui.stop==="peek")sheetTo("half");renderPhone(false)}
 rowDemos({"D.app.onboarding.askAudience":{stop:"half",act:function(){audWhereShow()},ring:".onb|.gdchip"}});
-/* an audience's Guidance preset: that preset simulated (Guide › 7.6 Test › Simulate a visit), two visit-minutes ×10 on the wall */
-rowDemos(PROFILE_AUDIENCES.reduce(function(m,a){m["D.app.audiences."+a+".guidancePreset"]={wall:true,act:function(){gdDemoAudPreset(a)},ringAfter:600,ring:".gdchip|.gdbub"};return m},{}));

@@ -145,7 +145,7 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | `beforeDemo` | the view before the demo card | `ui.beforeDemo` | -- (runtime) | phone/redraw |
 | `termOpen` | the term whose page is open | `ui.termOpen` | -- (runtime) | card/terms, core/boot, editor/texts |
 | `guideMuteOnce` | the voice muted for one retry | `ui.guideMuteOnce` | -- (runtime) | services/voice |
-| `audGd` | the audience and its Guidance preset last announced (audience.set; the preset is read, gdInForce) | `ui.audGd` | -- (runtime) | audiences/audiences |
+| `audGd` | the audience last announced (audience.set; the guidance logs it, its Talkativeness cells read with pv) | `ui.audGd` | -- (runtime) | audiences/audiences |
 | `audCharApplied` | the audience's character last applied | `ui.audCharApplied` | -- (runtime) | mascot/size |
 | `ovT` | the per-audience text redraw timer | `ui.ovT` | -- (runtime) | audiences/audiences |
 | `lensT` | the lens name redraw timer | `ui.lensT` | -- (runtime) | audiences/lenses |
@@ -244,6 +244,8 @@ Unity: the ProfileValues service (a cell table per field) over the ScopeDimensio
 | The content's words (merge P3.5b5): `D.poi.story.*.c.<f>` and `.slots.*.<f>`, `D.poi.card.*.c.<f>`, `D.wall.terms.*.page.*.c.<f>` (every word field of an element kind, `FIELDS` ltext / litems), `D.poi.card.*.orw`, `D.poi.hero.{title, eyebrow, line}`, `D.card.sections.*.name`, `D.tour.guideSteps.*.{text, more, after}` (and a written tour's, `D.tour.tours.*.written.*`), `D.tour.tourQ.*.{q, a.*, why, hint}`, `D.tour.tourGuess.*.q`, `D.tour.tourFind.thing`, `D.tour.guideAsks.*`, `D.guide.teQs.*.*`, `D.wall.terms.*.def`, `D.wall.lenses.*.name`, `D.words.tx.guide_intro` | words: Language · Audience | 4 each (en, pt × Expert, Fun) | today's text in every audience's cells; Fun's own words (`D.words.ov`, gone) in Fun's cells (r2, r4, g0; r9's unreviewed AI draft, never shown, did not carry) |
 | `D.words.tx.<k>`, every word a guidance item owns (its Says and their variants, a returning visit's line, its chips, titles and Things to try rows; `TXOWN` "gd:i:<id>", declared one by one by `guidance/catalog.js`, a new item's words too) | words: Language · Audience (merge P3.5b7) | 4 each | each language's text in both audiences' cells; an item's line for one audience (`saysAud`, gone) into that audience's cells of each of its Says words, the variant's word gone (the quiz promise's Expert words, "Want three tough questions at the end?", are tour_promise's Expert cells) |
 | `D.guidance.kinds.*.groups.*.perTour` (On the tour's At most a tour) | the row's own: Visit length | 3 (Quick 2, Classic 3, Deep 5) | `perTour` (Classic's), `perQuick` and `perDeep` (gone) into the cells of their visit length |
+| `D.guidance.pace` (Talkativeness's pace: a tip at most every N s; merge P3.5b7c, call 45) | the row's own: Audience · Visit length | 6 (Expert 40 / 50 / 60, Fun 30 / 35 / 45 s) | each audience's set in force (its `guidancePreset`'s package, else Overall's own values, Talkativeness's factors applied): the tighter of the breathing room and 60 / At most a minute s, every visit length the same; `preset`, `talk`, `breathing`, `perMinute`, `perVisit`, `kinds.*.cap` / `gap` and the audiences' `guidancePreset` gone |
+| `D.guidance.ratio.<app, content, fun>.<start, end>` (Talkativeness's ratio: each kind's weight at the start and at the end of the visit) | the row's own: Audience · Visit length | 6 each (36) | the same set's Mix on arrival (start) and at the end (end); the 3-point `mix` gone |
 | `D.words.tx.*` (the rest) | ui: Language | 2 each | nothing moved: `{en, pt}` is its cells |
 
 **What shows: the tags** (merge P3.5b6, call 34; `core/scope.js`). What shows is never a cell: the author writes the full version once
@@ -270,7 +272,9 @@ introduction's `D.guide.introRev` / `introOk` the word box's AI-draft mark. Unit
 BlockInstanceData, StoryRow, GuideStep and the POI, read by one ShownRule.
 
 **The stores that wait** (not declared yet; their readers keep them until their round):
-- The audiences' content choices (`mascotLife`, `guidancePreset`), keyed `expert` / `fun` (call 38), not cells yet. `guidancePreset` waits for its round (call 44 b): the Guidance level and every value it writes (`D.guidance.preset`, `talk`, `breathing`, `perMinute`, `perVisit`, `remember`, `mix.*.*`, `kinds.*.cap` / `gap`) become cells by Audience, 7.4 their one owner; until then `gdInForce` lets the audience's level win over 7.4's. An audience holds no design value (call 37 a: its roundness, density and ornaments are gone) nor a `style` or `length`
+- The audiences' content choice (`mascotLife`), keyed `expert` / `fun` (call 38), not a cell yet. How much the guide speaks is
+  Talkativeness's cells above (call 45: no Guidance level, no audience's `guidancePreset`); Remember across visits (`D.guidance.remember`)
+  stays one value (memory, not amount). An audience holds no design value (call 37 a: its roundness, density and ornaments are gone) nor a `style` or `length`
   (call 36 c: the dimensions are independent; each starts on its own visitor default, App › 1.1).
 - Language only, as data keyed by language (not words): Don't say it!'s word and span (`D.tour.tourWord.<lang>`, picked from each
   language's told text), the wall's point names (identity fields), a step's cue labels (`cues.*.at`), the glossary table.

@@ -11,25 +11,18 @@
       "ignored"
      ],
      [
-      24000,
+      40000,
       "tapmarker",
       "Tap here.",
-      28000,
+      44000,
       "ignored"
      ],
      [
-      60000,
+      80000,
       "askview",
       "Ask me about anything you see.",
-      62000,
+      82000,
       "acted"
-     ],
-     [
-      84000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      91250,
-      "ignored"
      ],
      [
       120000,
@@ -39,94 +32,87 @@
       ""
      ],
      [
-      144000,
+      160000,
       "tapmarker",
       "Tap here.",
-      147000,
+      163000,
       "acted"
      ],
      [
-      147000,
+      163000,
       "nudge",
       "",
-      148250,
+      164250,
       "seen"
      ],
      [
-      148500,
+      164500,
       "label",
       "Find it on the wall",
-      152500,
+      168500,
       "seen"
      ],
      [
-      153000,
+      169000,
       "navbar",
       "Jump to any part",
-      156500,
-      "seen"
-     ],
-     [
-      160000,
-      "ba",
-      "",
-      161750,
-      "seen"
-     ],
-     [
-      168000,
-      "strip",
-      "",
-      169500,
+      172500,
       "seen"
      ],
      [
       176000,
-      "term",
+      "ba",
       "",
-      178250,
+      177750,
       "seen"
      ],
      [
-      198250,
-      "inview:castle",
-      "Look: the city on the hill! Tap to know more.",
-      204750,
-      "ignored"
+      184000,
+      "strip",
+      "",
+      185500,
+      "seen"
      ],
      [
-      219750,
-      "inview:arcade",
-      "In the middle: the arcades. Tap to hear more.",
-      226000,
-      "ignored"
+      192000,
+      "term",
+      "",
+      194250,
+      "seen"
      ],
      [
-      258250,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      265500,
-      "ignored"
-     ],
-     [
-      312750,
+      200000,
       "gbhint",
       "Need anything? Tap ✦.",
-      317250,
+      204500,
       "ignored"
      ],
      [
-      347250,
-      "tourof",
-      "The Ribeira Palace has a story. A tour of 3 minutes?",
-      350250,
-      "acted"
+      244000,
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
+      251250,
+      "ignored"
      ],
      [
-      535500,
+      284000,
+      "tourof",
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      285000,
+      ""
+     ],
+     [
+      324000,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      330000,
+      ""
+     ],
+     [
+      364000,
       "ptjoke:painting",
       "A palace by the river: the king went to work by boat.",
-      542750,
+      371250,
       "ignored"
      ],
      [
@@ -137,14 +123,35 @@
       "ignored"
      ],
      [
-      842750,
+      644000,
       "joke",
       "Careful! I chip easily.",
-      847250,
+      648500,
+      "ignored"
+     ],
+     [
+      724000,
+      "inview:arcade",
+      "That's the arcades right there. Want the story? Tap me.",
+      730500,
+      "ignored"
+     ],
+     [
+      884000,
+      "ptjoke:torreao",
+      "The Torreão had the best view in Lisbon. And the most stairs.",
+      891250,
+      "ignored"
+     ],
+     [
+      1044000,
+      "inview:castle",
+      "Look: the city on the hill! Tap to know more.",
+      1050500,
       "ignored"
      ]
     ],
-    "skips": 105
+    "skips": 75
    },
    "fast": {
     "dots": [
@@ -154,13 +161,6 @@
       "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story.",
       9000,
       "ignored"
-     ],
-     [
-      24000,
-      "tapmarker",
-      "Tap here.",
-      25000,
-      "acted"
      ],
      [
       25000,
@@ -184,59 +184,52 @@
       ""
      ],
      [
-      60000,
+      53250,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      67250,
+      60500,
       "ignored"
      ],
      [
-      84000,
+      93250,
       "askview",
       "Ask me about anything you see.",
-      85000,
+      94250,
       "acted"
      ],
      [
-      124000,
+      133250,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      131000,
+      140250,
       "ignored"
      ],
      [
-      146000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      153250,
-      "ignored"
-     ],
-     [
-      184000,
+      173250,
       "gbhint",
       "Need anything? Tap ✦.",
-      188500,
+      177750,
       "ignored"
      ],
      [
-      218500,
+      213250,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      220500,
+      215250,
       "acted"
      ],
      [
-      405750,
+      400500,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      413750,
+      408500,
       "ignored"
      ],
      [
-      428750,
+      440500,
       "inview:castle",
       "That's the city on the hill right there. Want the story? Tap me.",
-      436500,
+      448250,
       "ignored"
      ],
      [
@@ -247,14 +240,28 @@
       "ignored"
      ],
      [
-      600000,
+      624000,
       "joke",
       "Careful! I chip easily.",
-      604500,
+      628500,
+      "ignored"
+     ],
+     [
+      704000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      711250,
+      "ignored"
+     ],
+     [
+      904000,
+      "ptjoke:torreao",
+      "The Torreão had the best view in Lisbon. And the most stairs.",
+      911250,
       "ignored"
      ]
     ],
-    "skips": 65
+    "skips": 66
    },
    "idle": {
     "dots": [
@@ -266,77 +273,77 @@
       "ignored"
      ],
      [
-      24000,
+      40000,
       "tapmarker",
       "Tap here.",
-      28000,
+      44000,
       "ignored"
      ],
      [
-      60000,
+      80000,
       "askview",
       "Ask me about anything you see.",
-      65250,
-      "ignored"
-     ],
-     [
-      84000,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      88500,
+      85250,
       "ignored"
      ],
      [
       120000,
-      "tapmarker",
-      "Tap here.",
-      124000,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      124500,
       "ignored"
      ],
      [
-      154000,
+      200000,
+      "tapmarker",
+      "Tap here.",
+      204000,
+      "ignored"
+     ],
+     [
+      280000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      161250,
+      287250,
       "ignored"
      ],
      [
-      191250,
+      360000,
       "tapmarker",
       "Tap here.",
-      195250,
+      364000,
       "ignored"
      ],
      [
-      255250,
-      "askview",
-      "Ask me about anything you see.",
-      260500,
-      "ignored"
-     ],
-     [
-      320500,
+      520000,
       "tourof",
       "The Ribeira Palace has a story. A tour of 3 minutes?",
-      327500,
+      527000,
       "ignored"
      ],
      [
-      387500,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      394750,
+      680000,
+      "askview",
+      "Ask me about anything you see.",
+      685250,
       "ignored"
      ],
      [
-      694750,
+      840000,
       "joke",
       "Careful! I chip easily.",
-      699250,
+      844500,
+      "ignored"
+     ],
+     [
+      1000000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      1007250,
       "ignored"
      ]
     ],
-    "skips": 16
+    "skips": 15
    },
    "tour": {
     "dots": [
@@ -348,80 +355,73 @@
       "ignored"
      ],
      [
-      24000,
+      40000,
       "tapmarker",
       "Tap here.",
-      26000,
+      42000,
       ""
      ],
      [
-      206000,
+      222000,
       "label",
       "Find it on the wall",
-      210000,
+      226000,
       ""
      ],
      [
-      215000,
+      231000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      217000,
+      233000,
       "acted"
      ],
      [
-      397000,
+      413000,
       "label",
       "Find it on the wall",
-      401000,
+      417000,
       ""
      ],
      [
-      406000,
+      422000,
       "askview",
       "Ask me about anything you see.",
-      411250,
+      427250,
       "ignored"
      ],
      [
-      426250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      433500,
-      "ignored"
-     ],
-     [
-      466000,
+      462000,
       "gbhint",
       "Need anything? Tap ✦.",
-      470500,
+      466500,
       "ignored"
      ],
      [
-      501250,
-      "askview",
-      "Ask me about anything you see.",
-      506500,
+      502000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      509250,
       "ignored"
      ],
      [
-      564000,
+      582000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      566000,
+      584000,
       "acted"
      ],
      [
-      746000,
+      764000,
       "label",
       "Find it on the wall",
-      750000,
+      768000,
       ""
      ],
      [
-      755000,
-      "joke",
-      "Careful! I chip easily.",
-      759500,
+      773000,
+      "askview",
+      "Ask me about anything you see.",
+      778250,
       "ignored"
      ],
      [
@@ -432,21 +432,28 @@
       ""
      ],
      [
-      1004000,
+      969000,
+      "joke",
+      "Careful! I chip easily.",
+      973500,
+      "ignored"
+     ],
+     [
+      1009000,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      1006000,
+      1011000,
       "acted"
      ],
      [
-      1186000,
+      1191000,
       "label",
       "Find it on the wall",
-      1190000,
+      1195000,
       ""
      ]
     ],
-    "skips": 146
+    "skips": 149
    },
    "expert": {
     "dots": [
@@ -458,52 +465,45 @@
       "ignored"
      ],
      [
-      20500,
+      40000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      27750,
+      47250,
       "ignored"
      ],
      [
-      64000,
+      80000,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      71000,
+      87000,
       "ignored"
      ],
      [
-      86000,
+      120000,
       "ptjoke:torreao",
       "The Torreão had the best view in Lisbon. And the most stairs.",
-      93250,
+      127250,
       "ignored"
      ],
      [
-      144000,
+      200000,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      152000,
+      208000,
       "ignored"
      ],
      [
-      234000,
+      280000,
       "inview:castle",
       "In the middle: the city on the hill. Tap to hear more.",
-      241250,
+      287250,
       "ignored"
      ],
      [
-      334000,
+      360000,
       "inview:arcade",
       "That's the arcades right there. Want the story? Tap me.",
-      340500,
-      "ignored"
-     ],
-     [
-      424000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      431250,
+      366500,
       "ignored"
      ],
      [
@@ -529,20 +529,27 @@
      ],
      [
       541250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
       548500,
       "ignored"
      ],
      [
-      848500,
+      703500,
       "joke",
       "Careful! I chip easily.",
-      853000,
+      708000,
+      "ignored"
+     ],
+     [
+      1084000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      1091250,
       "ignored"
      ]
     ],
-    "skips": 42
+    "skips": 44
    },
    "solemn": {
     "dots": [
@@ -554,59 +561,45 @@
       "ignored"
      ],
      [
-      24000,
+      40000,
       "tapmarker",
       "Tap here.",
-      28000,
+      44000,
       "ignored"
      ],
      [
-      60000,
+      80000,
       "askview",
       "Ask me about anything you see.",
-      65250,
+      85250,
       "ignored"
      ],
      [
-      84000,
+      120000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      91250,
+      127250,
       "ignored"
      ],
      [
-      121250,
+      200000,
       "tapmarker",
       "Tap here.",
-      125250,
+      204000,
       "ignored"
      ],
      [
-      155250,
+      280000,
       "askview",
       "Ask me about anything you see.",
-      160500,
+      285250,
       "ignored"
      ],
      [
-      190500,
-      "tapmarker",
-      "Tap here.",
-      194500,
-      "ignored"
-     ],
-     [
-      270250,
-      "tourof",
-      "A short tour of Terreiro do Paço?",
-      275750,
-      "ignored"
-     ],
-     [
-      335750,
+      360000,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      342750,
+      367000,
       "ignored"
      ],
      [
@@ -652,52 +645,38 @@
       "seen"
      ],
      [
-      436250,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      440750,
-      "ignored"
-     ],
-     [
-      500750,
+      520000,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      508750,
+      528000,
       "ignored"
      ],
      [
-      568750,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      575250,
-      "ignored"
-     ],
-     [
-      635250,
+      680000,
       "inview:castle",
       "In the middle: the city on the hill. Tap to hear more.",
-      642500,
+      687250,
       "ignored"
      ],
      [
-      764000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      771250,
+      840000,
+      "tourof",
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      847000,
       "ignored"
      ],
      [
-      875250,
-      "joke",
-      "Careful! I chip easily.",
-      879750,
+      1000000,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      1004500,
       "ignored"
      ],
      [
-      1054000,
+      1160000,
       "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      1059500,
+      "That's the arcades right there. Want the story? Tap me.",
+      1166500,
       "ignored"
      ]
     ],
@@ -725,140 +704,147 @@
       "ignored"
      ],
      [
-      24000,
+      50000,
       "tapmarker",
       "Tap here.",
-      28000,
+      54000,
       "ignored"
      ],
      [
-      60000,
+      100000,
       "askview",
       "Ask me about anything you see.",
-      62000,
+      102000,
       "acted"
      ],
      [
-      84000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      91250,
+      150000,
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
+      157250,
       "ignored"
      ],
      [
-      120000,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      125000,
+      200000,
+      "inview:castle",
+      "That's the city on the hill right there. Want the story? Tap me.",
+      205000,
       ""
      ],
      [
-      144000,
+      250000,
       "tapmarker",
       "Tap here.",
-      147000,
+      253000,
       "acted"
      ],
      [
-      147000,
+      253000,
       "nudge",
       "",
-      148250,
+      254250,
       "seen"
      ],
      [
-      148500,
+      254500,
       "label",
       "Find it on the wall",
-      152500,
+      258500,
       "seen"
      ],
      [
-      153000,
+      259000,
       "navbar",
       "Jump to any part",
-      156500,
+      262500,
       "seen"
      ],
      [
-      160000,
+      266000,
       "ba",
       "",
-      161750,
+      267750,
       "seen"
      ],
      [
-      168000,
+      274000,
       "strip",
       "",
-      169500,
+      275500,
       "seen"
      ],
      [
-      176000,
+      282000,
       "term",
       "",
-      178250,
+      284250,
       "seen"
      ],
      [
-      198250,
-      "inview:castle",
-      "Look: the city on the hill! Tap to know more.",
-      204750,
+      304250,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      311500,
       "ignored"
      ],
      [
-      219750,
-      "inview:arcade",
-      "In the middle: the arcades. Tap to hear more.",
-      226000,
-      "ignored"
-     ],
-     [
-      258250,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      265500,
-      "ignored"
-     ],
-     [
-      312750,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      317250,
-      "ignored"
-     ],
-     [
-      347250,
+      354250,
       "tourof",
       "The Ribeira Palace has a story. A tour of 3 minutes?",
-      350250,
+      357250,
       "acted"
      ],
      [
-      535500,
+      542500,
       "ptjoke:painting",
       "A palace by the river: the king went to work by boat.",
-      542750,
+      549750,
       "ignored"
      ],
      [
-      564000,
+      592500,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      571000,
+      599500,
       "ignored"
      ],
      [
-      842750,
+      642500,
+      "inview:river",
+      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
+      650000,
+      ""
+     ],
+     [
+      692500,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      697000,
+      "ignored"
+     ],
+     [
+      792500,
       "joke",
       "Careful! I chip easily.",
-      847250,
+      797000,
+      "ignored"
+     ],
+     [
+      892500,
+      "ptjoke:torreao",
+      "The Torreão had the best view in Lisbon. And the most stairs.",
+      899750,
+      "ignored"
+     ],
+     [
+      992500,
+      "ptjoke:river",
+      "So many ships! Lisbon's first traffic jam.",
+      998000,
       "ignored"
      ]
     ],
-    "skips": 105
+    "skips": 112
    },
    "fast": {
     "dots": [
@@ -868,13 +854,6 @@
       "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story.",
       9000,
       "ignored"
-     ],
-     [
-      24000,
-      "tapmarker",
-      "Tap here.",
-      25000,
-      "acted"
      ],
      [
       25000,
@@ -898,73 +877,80 @@
       ""
      ],
      [
-      60000,
+      53250,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      67250,
+      60500,
       "ignored"
      ],
      [
-      84000,
+      103250,
       "askview",
       "Ask me about anything you see.",
-      85000,
+      104250,
       "acted"
      ],
      [
-      124000,
+      153250,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      131000,
+      160250,
       "ignored"
      ],
      [
-      146000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      153250,
-      "ignored"
-     ],
-     [
-      184000,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      188500,
-      "ignored"
-     ],
-     [
-      218500,
+      204000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      220500,
+      206000,
       "acted"
      ],
      [
-      405750,
+      391250,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      413750,
+      399250,
       "ignored"
      ],
      [
-      428750,
+      441250,
       "inview:castle",
       "That's the city on the hill right there. Want the story? Tap me.",
-      436500,
+      449000,
       "ignored"
      ],
      [
-      544000,
+      491250,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      495750,
+      "ignored"
+     ],
+     [
+      591250,
       "inview:arcade",
       "Look: the arcades! Tap to know more.",
-      549500,
+      596750,
       "ignored"
      ],
      [
-      600000,
+      691250,
       "joke",
       "Careful! I chip easily.",
-      604500,
+      695750,
+      "ignored"
+     ],
+     [
+      791250,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      798500,
+      "ignored"
+     ],
+     [
+      991250,
+      "ptjoke:torreao",
+      "The Torreão had the best view in Lisbon. And the most stairs.",
+      998500,
       "ignored"
      ]
     ],
@@ -980,77 +966,70 @@
       "ignored"
      ],
      [
-      24000,
+      50000,
       "tapmarker",
       "Tap here.",
-      28000,
+      54000,
       "ignored"
      ],
      [
-      60000,
+      100000,
       "askview",
       "Ask me about anything you see.",
-      65250,
+      105250,
       "ignored"
      ],
      [
-      84000,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      88500,
-      "ignored"
-     ],
-     [
-      120000,
+      150000,
       "tapmarker",
       "Tap here.",
-      124000,
+      154000,
       "ignored"
      ],
      [
-      154000,
+      250000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      161250,
+      257250,
       "ignored"
      ],
      [
-      191250,
+      350000,
       "tapmarker",
       "Tap here.",
-      195250,
+      354000,
       "ignored"
      ],
      [
-      255250,
-      "askview",
-      "Ask me about anything you see.",
-      260500,
+      450000,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      454500,
       "ignored"
      ],
      [
-      320500,
+      650000,
       "tourof",
       "The Ribeira Palace has a story. A tour of 3 minutes?",
-      327500,
+      657000,
       "ignored"
      ],
      [
-      387500,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      394750,
+      850000,
+      "askview",
+      "Ask me about anything you see.",
+      855250,
       "ignored"
      ],
      [
-      694750,
+      1050000,
       "joke",
       "Careful! I chip easily.",
-      699250,
+      1054500,
       "ignored"
      ]
     ],
-    "skips": 16
+    "skips": 14
    },
    "tour": {
     "dots": [
@@ -1062,88 +1041,81 @@
       "ignored"
      ],
      [
-      24000,
+      50000,
       "tapmarker",
       "Tap here.",
-      26000,
+      52000,
       ""
      ],
      [
-      206000,
+      232000,
       "label",
       "Find it on the wall",
-      210000,
+      236000,
       ""
      ],
      [
-      215000,
+      241000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      217000,
+      243000,
       "acted"
      ],
      [
-      397000,
+      423000,
       "label",
       "Find it on the wall",
-      401000,
+      427000,
       ""
      ],
      [
-      406000,
+      432000,
       "askview",
       "Ask me about anything you see.",
-      411250,
+      437250,
       "ignored"
      ],
      [
-      426250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      433500,
-      "ignored"
-     ],
-     [
-      466000,
+      482000,
       "gbhint",
       "Need anything? Tap ✦.",
-      470500,
+      486500,
       "ignored"
      ],
      [
-      501250,
+      532000,
       "askview",
       "Ask me about anything you see.",
-      506500,
+      537250,
       "ignored"
      ],
      [
-      564000,
+      632000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      566000,
+      634000,
       "acted"
      ],
      [
-      746000,
+      814000,
       "label",
       "Find it on the wall",
-      750000,
+      818000,
       ""
      ],
      [
-      755000,
+      823000,
       "joke",
       "Careful! I chip easily.",
-      759500,
+      827500,
       "ignored"
      ],
      [
-      960000,
-      "label",
-      "Find it on the wall",
-      964000,
-      ""
+      873000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      880250,
+      "ignored"
      ],
      [
       1004000,
@@ -1160,7 +1132,7 @@
       ""
      ]
     ],
-    "skips": 146
+    "skips": 122
    },
    "expert": {
     "dots": [
@@ -1172,52 +1144,45 @@
       "ignored"
      ],
      [
-      20500,
+      50000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      27750,
+      57250,
       "ignored"
      ],
      [
-      64000,
+      100000,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      71000,
+      107000,
       "ignored"
      ],
      [
-      86000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      93250,
-      "ignored"
-     ],
-     [
-      144000,
+      150000,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      152000,
+      158000,
       "ignored"
      ],
      [
-      234000,
+      250000,
       "inview:castle",
       "In the middle: the city on the hill. Tap to hear more.",
-      241250,
+      257250,
       "ignored"
      ],
      [
-      334000,
+      350000,
       "inview:arcade",
       "That's the arcades right there. Want the story? Tap me.",
-      340500,
+      356500,
       "ignored"
      ],
      [
-      424000,
+      450000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      431250,
+      457250,
       "ignored"
      ],
      [
@@ -1242,21 +1207,28 @@
       "seen"
      ],
      [
-      541250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      548500,
+      650000,
+      "joke",
+      "Careful! I chip easily.",
+      654500,
       "ignored"
      ],
      [
-      848500,
-      "joke",
-      "Careful! I chip easily.",
-      853000,
+      904000,
+      "ptjoke:torreao",
+      "The Torreão had the best view in Lisbon. And the most stairs.",
+      911250,
+      "ignored"
+     ],
+     [
+      1104000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      1111250,
       "ignored"
      ]
     ],
-    "skips": 42
+    "skips": 47
    },
    "solemn": {
     "dots": [
@@ -1268,59 +1240,38 @@
       "ignored"
      ],
      [
-      24000,
+      50000,
       "tapmarker",
       "Tap here.",
-      28000,
+      54000,
       "ignored"
      ],
      [
-      60000,
+      100000,
       "askview",
       "Ask me about anything you see.",
-      65250,
+      105250,
       "ignored"
      ],
      [
-      84000,
+      150000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      91250,
+      157250,
       "ignored"
      ],
      [
-      121250,
+      250000,
       "tapmarker",
       "Tap here.",
-      125250,
+      254000,
       "ignored"
      ],
      [
-      155250,
-      "askview",
-      "Ask me about anything you see.",
-      160500,
-      "ignored"
-     ],
-     [
-      190500,
-      "tapmarker",
-      "Tap here.",
-      194500,
-      "ignored"
-     ],
-     [
-      270250,
-      "tourof",
-      "A short tour of Terreiro do Paço?",
-      275750,
-      "ignored"
-     ],
-     [
-      335750,
+      350000,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      342750,
+      357000,
       "ignored"
      ],
      [
@@ -1366,56 +1317,35 @@
       "seen"
      ],
      [
-      436250,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      440750,
+      450000,
+      "askview",
+      "Ask me about anything you see.",
+      455250,
       "ignored"
      ],
      [
-      500750,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      508750,
-      "ignored"
-     ],
-     [
-      568750,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      575250,
-      "ignored"
-     ],
-     [
-      635250,
+      650000,
       "inview:castle",
-      "In the middle: the city on the hill. Tap to hear more.",
-      642500,
+      "Look: the city on the hill! Tap to know more.",
+      656500,
       "ignored"
      ],
      [
-      764000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      771250,
+      850000,
+      "tourof",
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      857000,
       "ignored"
      ],
      [
-      875250,
+      1053500,
       "joke",
       "Careful! I chip easily.",
-      879750,
-      "ignored"
-     ],
-     [
-      1054000,
-      "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      1059500,
+      1058000,
       "ignored"
      ]
     ],
-    "skips": 49
+    "skips": 46
    },
    "plan": {
     "cap": 3,
@@ -1440,24 +1370,10 @@
       "ignored"
      ],
      [
-      24000,
+      60000,
       "tapmarker",
       "Tap here.",
-      28000,
-      "ignored"
-     ],
-     [
-      60000,
-      "askview",
-      "Ask me about anything you see.",
-      62000,
-      "acted"
-     ],
-     [
-      84000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      91250,
+      64000,
       "ignored"
      ],
      [
@@ -1468,108 +1384,122 @@
       ""
      ],
      [
-      144000,
-      "tapmarker",
-      "Tap here.",
-      147000,
+      180000,
+      "inview:castle",
+      "That's the city on the hill right there. Want the story? Tap me.",
+      187750,
+      "ignored"
+     ],
+     [
+      243500,
+      "askview",
+      "Ask me about anything you see.",
+      245500,
       "acted"
      ],
      [
-      147000,
-      "nudge",
-      "",
-      148250,
-      "seen"
-     ],
-     [
-      148500,
-      "label",
-      "Find it on the wall",
-      152500,
-      "seen"
-     ],
-     [
-      153000,
-      "navbar",
-      "Jump to any part",
-      156500,
-      "seen"
-     ],
-     [
-      160000,
-      "ba",
-      "",
-      161750,
-      "seen"
-     ],
-     [
-      168000,
-      "strip",
-      "",
-      169500,
-      "seen"
-     ],
-     [
-      176000,
-      "term",
-      "",
-      178250,
-      "seen"
-     ],
-     [
-      198250,
-      "inview:castle",
-      "Look: the city on the hill! Tap to know more.",
-      204750,
+      303500,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      310750,
       "ignored"
      ],
      [
-      219750,
-      "inview:arcade",
-      "In the middle: the arcades. Tap to hear more.",
-      226000,
-      "ignored"
-     ],
-     [
-      258250,
+      363500,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      265500,
+      370750,
       "ignored"
      ],
      [
-      312750,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      317250,
-      "ignored"
-     ],
-     [
-      347250,
-      "tourof",
-      "The Ribeira Palace has a story. A tour of 3 minutes?",
-      350250,
+      423500,
+      "tapmarker",
+      "Tap here.",
+      426500,
       "acted"
      ],
      [
-      535500,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      542750,
-      "ignored"
+      426500,
+      "nudge",
+      "",
+      427750,
+      "seen"
      ],
      [
-      564000,
-      "inview:torreao",
-      "In the middle: the Torreão. Tap and I'll show you around.",
-      571000,
-      "ignored"
+      428000,
+      "label",
+      "Find it on the wall",
+      432000,
+      "seen"
      ],
      [
-      842750,
+      432500,
+      "navbar",
+      "Jump to any part",
+      436000,
+      "seen"
+     ],
+     [
+      439500,
+      "ba",
+      "",
+      441250,
+      "seen"
+     ],
+     [
+      447500,
+      "strip",
+      "",
+      449000,
+      "seen"
+     ],
+     [
+      455500,
+      "term",
+      "",
+      457750,
+      "seen"
+     ],
+     [
+      483500,
+      "tourof",
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      486500,
+      "acted"
+     ],
+     [
+      666500,
       "joke",
       "Careful! I chip easily.",
-      847250,
+      671000,
+      "ignored"
+     ],
+     [
+      726500,
+      "inview:arcade",
+      "That's the arcades right there. Want the story? Tap me.",
+      733000,
+      "ignored"
+     ],
+     [
+      786500,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      793750,
+      "ignored"
+     ],
+     [
+      906500,
+      "inview:torreao",
+      "In the middle: the Torreão. Tap and I'll show you around.",
+      913500,
+      "ignored"
+     ],
+     [
+      1047750,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      1052250,
       "ignored"
      ]
     ],
@@ -1583,13 +1513,6 @@
       "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story.",
       9000,
       "ignored"
-     ],
-     [
-      24000,
-      "tapmarker",
-      "Tap here.",
-      25000,
-      "acted"
      ],
      [
       25000,
@@ -1620,66 +1543,66 @@
       "ignored"
      ],
      [
-      84000,
+      123500,
       "askview",
       "Ask me about anything you see.",
-      85000,
+      124500,
       "acted"
      ],
      [
-      124000,
+      183500,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      131000,
+      190500,
       "ignored"
      ],
      [
-      146000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      153250,
-      "ignored"
-     ],
-     [
-      184000,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      188500,
-      "ignored"
-     ],
-     [
-      218500,
+      243500,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      220500,
+      245500,
       "acted"
      ],
      [
-      405750,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      413750,
-      "ignored"
-     ],
-     [
-      428750,
+      430750,
       "inview:castle",
-      "That's the city on the hill right there. Want the story? Tap me.",
-      436500,
+      "In the middle: the city on the hill. Tap to hear more.",
+      438000,
       "ignored"
      ],
      [
-      544000,
+      490750,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      495250,
+      "ignored"
+     ],
+     [
+      550750,
       "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      549500,
+      "That's the arcades right there. Want the story? Tap me.",
+      557250,
       "ignored"
      ],
      [
-      600000,
+      670750,
       "joke",
       "Careful! I chip easily.",
-      604500,
+      675250,
+      "ignored"
+     ],
+     [
+      790750,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      798000,
+      "ignored"
+     ],
+     [
+      910750,
+      "ptjoke:torreao",
+      "The Torreão had the best view in Lisbon. And the most stairs.",
+      918000,
       "ignored"
      ]
     ],
@@ -1695,77 +1618,63 @@
       "ignored"
      ],
      [
-      24000,
+      60000,
       "tapmarker",
       "Tap here.",
-      28000,
-      "ignored"
-     ],
-     [
-      60000,
-      "askview",
-      "Ask me about anything you see.",
-      65250,
-      "ignored"
-     ],
-     [
-      84000,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      88500,
+      64000,
       "ignored"
      ],
      [
       120000,
-      "tapmarker",
-      "Tap here.",
-      124000,
-      "ignored"
-     ],
-     [
-      154000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      161250,
+      127250,
       "ignored"
      ],
      [
-      191250,
+      180000,
       "tapmarker",
       "Tap here.",
-      195250,
+      184000,
       "ignored"
      ],
      [
-      255250,
+      300000,
+      "tapmarker",
+      "Tap here.",
+      304000,
+      "ignored"
+     ],
+     [
+      420000,
       "askview",
       "Ask me about anything you see.",
-      260500,
+      425250,
       "ignored"
      ],
      [
-      320500,
+      540000,
       "tourof",
       "The Ribeira Palace has a story. A tour of 3 minutes?",
-      327500,
+      547000,
       "ignored"
      ],
      [
-      387500,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      394750,
+      780000,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      784500,
       "ignored"
      ],
      [
-      694750,
+      1020000,
       "joke",
       "Careful! I chip easily.",
-      699250,
+      1024500,
       "ignored"
      ]
     ],
-    "skips": 16
+    "skips": 12
    },
    "tour": {
     "dots": [
@@ -1777,88 +1686,74 @@
       "ignored"
      ],
      [
-      24000,
+      60000,
       "tapmarker",
       "Tap here.",
-      26000,
+      62000,
       ""
      ],
      [
-      206000,
+      242000,
       "label",
       "Find it on the wall",
-      210000,
+      246000,
       ""
      ],
      [
-      215000,
+      251000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      217000,
+      253000,
       "acted"
      ],
      [
-      397000,
+      433000,
       "label",
       "Find it on the wall",
-      401000,
+      437000,
       ""
      ],
      [
-      406000,
+      442000,
       "askview",
       "Ask me about anything you see.",
-      411250,
+      447250,
       "ignored"
      ],
      [
-      426250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      433500,
-      "ignored"
-     ],
-     [
-      466000,
+      502000,
       "gbhint",
       "Need anything? Tap ✦.",
-      470500,
-      "ignored"
-     ],
-     [
-      501250,
-      "askview",
-      "Ask me about anything you see.",
       506500,
       "ignored"
      ],
      [
-      564000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      566000,
-      "acted"
-     ],
-     [
-      746000,
-      "label",
-      "Find it on the wall",
-      750000,
-      ""
-     ],
-     [
-      755000,
-      "joke",
-      "Careful! I chip easily.",
-      759500,
+      563500,
+      "askview",
+      "Ask me about anything you see.",
+      568750,
       "ignored"
      ],
      [
-      960000,
-      "label",
-      "Find it on the wall",
-      964000,
-      ""
+      683500,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      685500,
+      "acted"
+     ],
+     [
+      865500,
+      "joke",
+      "Careful! I chip easily.",
+      870000,
+      "ignored"
+     ],
+     [
+      925500,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      932750,
+      "ignored"
      ],
      [
       1004000,
@@ -1875,7 +1770,7 @@
       ""
      ]
     ],
-    "skips": 146
+    "skips": 120
    },
    "expert": {
     "dots": [
@@ -1887,13 +1782,6 @@
       "ignored"
      ],
      [
-      20500,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      27750,
-      "ignored"
-     ],
-     [
       64000,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
@@ -1901,31 +1789,24 @@
       "ignored"
      ],
      [
-      86000,
+      124000,
       "ptjoke:torreao",
       "The Torreão had the best view in Lisbon. And the most stairs.",
-      93250,
+      131250,
       "ignored"
      ],
      [
-      144000,
+      184000,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      152000,
+      192000,
       "ignored"
      ],
      [
-      234000,
+      304000,
       "inview:castle",
-      "In the middle: the city on the hill. Tap to hear more.",
-      241250,
-      "ignored"
-     ],
-     [
-      334000,
-      "inview:arcade",
-      "That's the arcades right there. Want the story? Tap me.",
-      340500,
+      "Look: the city on the hill! Tap to know more.",
+      310500,
       "ignored"
      ],
      [
@@ -1957,21 +1838,28 @@
       "seen"
      ],
      [
-      541250,
+      544000,
       "ptjoke:painting",
       "A palace by the river: the king went to work by boat.",
-      548500,
+      551250,
       "ignored"
      ],
      [
-      848500,
+      784000,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      791250,
+      "ignored"
+     ],
+     [
+      1024000,
       "joke",
       "Careful! I chip easily.",
-      853000,
+      1028500,
       "ignored"
      ]
     ],
-    "skips": 42
+    "skips": 44
    },
    "solemn": {
     "dots": [
@@ -1983,59 +1871,31 @@
       "ignored"
      ],
      [
-      24000,
+      60000,
       "tapmarker",
       "Tap here.",
-      28000,
+      64000,
       "ignored"
      ],
      [
-      60000,
-      "askview",
-      "Ask me about anything you see.",
-      65250,
-      "ignored"
-     ],
-     [
-      84000,
+      120000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      91250,
+      127250,
       "ignored"
      ],
      [
-      121250,
-      "tapmarker",
-      "Tap here.",
-      125250,
-      "ignored"
-     ],
-     [
-      155250,
+      180000,
       "askview",
       "Ask me about anything you see.",
-      160500,
+      185250,
       "ignored"
      ],
      [
-      190500,
-      "tapmarker",
-      "Tap here.",
-      194500,
-      "ignored"
-     ],
-     [
-      270250,
-      "tourof",
-      "A short tour of Terreiro do Paço?",
-      275750,
-      "ignored"
-     ],
-     [
-      335750,
-      "inview:torreao",
-      "In the middle: the Torreão. Tap and I'll show you around.",
-      342750,
+      303500,
+      "askview",
+      "Ask me about anything you see.",
+      308750,
       "ignored"
      ],
      [
@@ -2088,49 +1948,28 @@
       "ignored"
      ],
      [
-      500750,
+      556250,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      508750,
+      564250,
       "ignored"
      ],
      [
-      568750,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      575250,
+      796250,
+      "tourof",
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      803250,
       "ignored"
      ],
      [
-      635250,
-      "inview:castle",
-      "In the middle: the city on the hill. Tap to hear more.",
-      642500,
-      "ignored"
-     ],
-     [
-      764000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      771250,
-      "ignored"
-     ],
-     [
-      875250,
-      "joke",
-      "Careful! I chip easily.",
-      879750,
-      "ignored"
-     ],
-     [
-      1054000,
-      "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      1059500,
+      1036250,
+      "inview:torreao",
+      "In the middle: the Torreão. Tap and I'll show you around.",
+      1043250,
       "ignored"
      ]
     ],
-    "skips": 49
+    "skips": 36
    },
    "plan": {
     "cap": 5,
@@ -2155,154 +1994,161 @@
       "ignored"
      ],
      [
-      21000,
+      34000,
       "tapmarker",
       "Tap here.",
-      25000,
+      38000,
       "ignored"
      ],
      [
-      60000,
+      65500,
       "askview",
       "Ask me about anything you see.",
-      62000,
+      67500,
       "acted"
      ],
      [
-      83000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      90250,
+      99000,
+      "inview:river",
+      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
+      107000,
       "ignored"
      ],
      [
-      120000,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      125000,
+      129000,
+      "tapmarker",
+      "Tap here.",
+      132000,
+      "acted"
+     ],
+     [
+      132000,
+      "nudge",
+      "",
+      133250,
+      "seen"
+     ],
+     [
+      133500,
+      "label",
+      "Find it on the wall",
+      137500,
+      "seen"
+     ],
+     [
+      138000,
+      "navbar",
+      "Jump to any part",
+      141500,
+      "seen"
+     ],
+     [
+      145000,
+      "ba",
+      "",
+      146750,
+      "seen"
+     ],
+     [
+      153000,
+      "strip",
+      "",
+      154500,
+      "seen"
+     ],
+     [
+      161000,
+      "term",
+      "",
+      163250,
+      "seen"
+     ],
+     [
+      168250,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      172750,
+      "ignored"
+     ],
+     [
+      198250,
+      "inview:castle",
+      "That's the city on the hill right there. Want the story? Tap me.",
+      205000,
       ""
      ],
      [
-      143000,
-      "tapmarker",
-      "Tap here.",
-      146000,
-      "acted"
-     ],
-     [
-      146000,
-      "nudge",
-      "",
-      147250,
-      "seen"
-     ],
-     [
-      147500,
-      "label",
-      "Find it on the wall",
-      151500,
-      "seen"
-     ],
-     [
-      152000,
-      "navbar",
-      "Jump to any part",
-      155500,
-      "seen"
-     ],
-     [
-      159000,
-      "ba",
-      "",
-      160750,
-      "seen"
-     ],
-     [
-      167000,
-      "strip",
-      "",
-      168500,
-      "seen"
-     ],
-     [
-      175000,
-      "term",
-      "",
-      177250,
-      "seen"
-     ],
-     [
-      197000,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      203500,
-      "ignored"
-     ],
-     [
-      215500,
+      228250,
       "inview:arcade",
       "Look: the arcades! Tap to know more.",
-      221000,
+      233750,
       "ignored"
      ],
      [
-      257000,
+      258250,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      264250,
+      265500,
       "ignored"
      ],
      [
-      309250,
+      318250,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      325500,
+      "ignored"
+     ],
+     [
+      378250,
+      "hunt",
+      "Want a treasure hunt? Find the Torreão on the wall.",
+      384750,
+      "ignored"
+     ],
+     [
+      438250,
       "tourof",
-      "A short tour of Terreiro do Paço?",
-      312250,
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      441250,
       "acted"
      ],
      [
-      497500,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      504750,
-      "ignored"
-     ],
-     [
-      521250,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      525750,
-      "ignored"
-     ],
-     [
-      564000,
-      "inview:torreao",
-      "In the middle: the Torreão. Tap and I'll show you around.",
-      571000,
-      "ignored"
-     ],
-     [
-      654000,
-      "inview:castle",
-      "Look: the city on the hill! Tap to know more.",
-      660500,
-      "ignored"
-     ],
-     [
-      684750,
+      621250,
       "joke",
       "Careful! I chip easily.",
-      689250,
+      625750,
+      "ignored"
+     ],
+     [
+      764000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      771250,
       "ignored"
      ],
      [
       884000,
+      "inview:torreao",
+      "In the middle: the Torreão. Tap and I'll show you around.",
+      891000,
+      "ignored"
+     ],
+     [
+      944000,
       "ptjoke:torreao",
       "The Torreão had the best view in Lisbon. And the most stairs.",
-      891250,
+      950000,
+      ""
+     ],
+     [
+      1004000,
+      "ptjoke:river",
+      "So many ships! Lisbon's first traffic jam.",
+      1009500,
       "ignored"
      ]
     ],
-    "skips": 102
+    "skips": 95
    },
    "fast": {
     "dots": [
@@ -2312,13 +2158,6 @@
       "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story.",
       9000,
       "ignored"
-     ],
-     [
-      21000,
-      "tapmarker",
-      "Tap here.",
-      25000,
-      "acted"
      ],
      [
       25000,
@@ -2342,66 +2181,59 @@
       ""
      ],
      [
-      60000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      67250,
-      "ignored"
-     ],
-     [
-      81000,
-      "askview",
-      "Ask me about anything you see.",
-      82000,
-      "acted"
-     ],
-     [
-      123500,
+      53000,
       "hunt",
       "Want a treasure hunt? Find the Torreão on the wall.",
-      130000,
+      59500,
       "ignored"
      ],
      [
-      142000,
-      "inview:torreao",
-      "In the middle: the Torreão. Tap and I'll show you around.",
-      149000,
-      "ignored"
-     ],
-     [
-      183500,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      188000,
-      "ignored"
-     ],
-     [
-      212000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      214000,
+      83000,
+      "askview",
+      "Ask me about anything you see.",
+      84000,
       "acted"
      ],
      [
-      399250,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      407250,
-      "ignored"
-     ],
-     [
-      419250,
-      "ptjoke:river",
-      "So many ships! Lisbon's first traffic jam.",
-      420000,
+      113000,
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
+      120000,
       ""
      ],
      [
-      459250,
+      143000,
+      "inview:torreao",
+      "In the middle: the Torreão. Tap and I'll show you around.",
+      150000,
+      "ignored"
+     ],
+     [
+      173000,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      177500,
+      "ignored"
+     ],
+     [
+      204000,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      206000,
+      "acted"
+     ],
+     [
+      391250,
+      "inview:river",
+      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
+      399250,
+      "ignored"
+     ],
+     [
+      424000,
       "inview:castle",
       "That's the city on the hill right there. Want the story? Tap me.",
-      467000,
+      431750,
       "ignored"
      ],
      [
@@ -2412,28 +2244,28 @@
       "ignored"
      ],
      [
-      600000,
+      604000,
       "joke",
       "Careful! I chip easily.",
-      604500,
+      608500,
       "ignored"
      ],
      [
-      784500,
+      704000,
       "ptjoke:painting",
       "A palace by the river: the king went to work by boat.",
-      791750,
+      711250,
       "ignored"
      ],
      [
-      971750,
+      904000,
       "ptjoke:torreao",
       "The Torreão had the best view in Lisbon. And the most stairs.",
-      979000,
+      911250,
       "ignored"
      ]
     ],
-    "skips": 69
+    "skips": 62
    },
    "idle": {
     "dots": [
@@ -2445,10 +2277,10 @@
       "ignored"
      ],
      [
-      21000,
+      30000,
       "tapmarker",
       "Tap here.",
-      25000,
+      34000,
       "ignored"
      ],
      [
@@ -2459,63 +2291,63 @@
       "ignored"
      ],
      [
-      81000,
+      90000,
       "gbhint",
       "Need anything? Tap ✦.",
-      85500,
+      94500,
       "ignored"
      ],
      [
-      120000,
+      150000,
       "tapmarker",
       "Tap here.",
-      124000,
+      154000,
       "ignored"
      ],
      [
-      148000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      155250,
-      "ignored"
-     ],
-     [
-      180000,
+      210000,
       "tapmarker",
       "Tap here.",
-      184000,
+      214000,
       "ignored"
      ],
      [
-      232000,
+      270000,
       "askview",
       "Ask me about anything you see.",
-      237250,
+      275250,
       "ignored"
      ],
      [
-      285250,
+      390000,
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
+      397250,
+      "ignored"
+     ],
+     [
+      510000,
       "tourof",
       "The Ribeira Palace has a story. A tour of 3 minutes?",
-      292250,
+      517000,
       "ignored"
      ],
      [
-      340250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      347500,
-      "ignored"
-     ],
-     [
-      600000,
+      630000,
       "joke",
       "Careful! I chip easily.",
-      604500,
+      634500,
+      "ignored"
+     ],
+     [
+      750000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      757250,
       "ignored"
      ]
     ],
-    "skips": 16
+    "skips": 14
    },
    "tour": {
     "dots": [
@@ -2527,73 +2359,80 @@
       "ignored"
      ],
      [
-      21000,
+      30000,
       "tapmarker",
       "Tap here.",
-      23000,
-      ""
-     ],
-     [
-      203000,
-      "label",
-      "Find it on the wall",
-      207000,
+      32000,
       ""
      ],
      [
       212000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      214000,
-      "acted"
-     ],
-     [
-      394000,
       "label",
       "Find it on the wall",
-      398000,
+      216000,
       ""
      ],
      [
-      403500,
+      221000,
       "askview",
       "Ask me about anything you see.",
-      408750,
+      226250,
       "ignored"
      ],
      [
-      420750,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      427250,
-      "ignored"
-     ],
-     [
-      463500,
+      251000,
       "gbhint",
       "Need anything? Tap ✦.",
-      468000,
+      255500,
       "ignored"
      ],
      [
-      498750,
-      "askview",
-      "Ask me about anything you see.",
-      504000,
-      "ignored"
-     ],
-     [
-      564000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      566000,
+      281000,
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
+      283000,
       "acted"
      ],
      [
-      746000,
+      463000,
+      "label",
+      "Find it on the wall",
+      467000,
+      ""
+     ],
+     [
+      472000,
+      "askview",
+      "Ask me about anything you see.",
+      477250,
+      "ignored"
+     ],
+     [
+      502000,
+      "hunt",
+      "Want a treasure hunt? Find the Torreão on the wall.",
+      508500,
+      "ignored"
+     ],
+     [
+      532000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      539250,
+      "ignored"
+     ],
+     [
+      592000,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      594000,
+      "acted"
+     ],
+     [
+      774000,
       "joke",
       "Careful! I chip easily.",
-      750500,
+      778500,
       "ignored"
      ],
      [
@@ -2602,13 +2441,6 @@
       "Find it on the wall",
       964000,
       ""
-     ],
-     [
-      969000,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      976250,
-      "ignored"
      ],
      [
       1004000,
@@ -2625,7 +2457,7 @@
       ""
      ]
     ],
-    "skips": 152
+    "skips": 146
    },
    "expert": {
     "dots": [
@@ -2637,10 +2469,10 @@
       "ignored"
      ],
      [
-      17500,
+      30000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      24750,
+      37250,
       "ignored"
      ],
      [
@@ -2651,46 +2483,39 @@
       "ignored"
      ],
      [
-      82000,
+      93500,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      89000,
+      100500,
       "ignored"
      ],
      [
-      144000,
+      153500,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      152000,
+      161500,
       "ignored"
      ],
      [
-      234000,
+      213500,
+      "ptjoke:river",
+      "So many ships! Lisbon's first traffic jam.",
+      219000,
+      "ignored"
+     ],
+     [
+      273500,
       "inview:castle",
       "In the middle: the city on the hill. Tap to hear more.",
-      241250,
+      280750,
       "ignored"
      ],
      [
-      334000,
+      393500,
       "inview:arcade",
       "That's the arcades right there. Want the story? Tap me.",
-      340500,
+      400000,
       "ignored"
-     ],
-     [
-      424000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      431250,
-      "ignored"
-     ],
-     [
-      479250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      480000,
-      ""
      ],
      [
       493000,
@@ -2714,10 +2539,17 @@
       "seen"
      ],
      [
-      660000,
+      541250,
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
+      548500,
+      "ignored"
+     ],
+     [
+      661250,
       "joke",
       "Careful! I chip easily.",
-      664500,
+      665750,
       "ignored"
      ],
      [
@@ -2726,9 +2558,16 @@
       "The Torreão had the best view in Lisbon. And the most stairs.",
       911250,
       "ignored"
+     ],
+     [
+      1084000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      1091250,
+      "ignored"
      ]
     ],
-    "skips": 43
+    "skips": 45
    },
    "solemn": {
     "dots": [
@@ -2740,10 +2579,10 @@
       "ignored"
      ],
      [
-      21000,
+      30000,
       "tapmarker",
       "Tap here.",
-      25000,
+      34000,
       "ignored"
      ],
      [
@@ -2754,52 +2593,38 @@
       "ignored"
      ],
      [
-      81000,
+      90000,
+      "tapmarker",
+      "Tap here.",
+      94000,
+      "ignored"
+     ],
+     [
+      150000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      88250,
+      157250,
       "ignored"
      ],
      [
-      120000,
+      210000,
       "tapmarker",
       "Tap here.",
-      124000,
+      214000,
       "ignored"
      ],
      [
-      149000,
-      "tapmarker",
-      "Tap here.",
-      153000,
-      "ignored"
-     ],
-     [
-      180000,
+      270000,
       "askview",
       "Ask me about anything you see.",
-      185250,
+      275250,
       "ignored"
      ],
      [
-      270250,
-      "tourof",
-      "A short tour of Terreiro do Paço?",
-      275750,
-      "ignored"
-     ],
-     [
-      323750,
-      "inview:torreao",
-      "In the middle: the Torreão. Tap and I'll show you around.",
-      330750,
-      "ignored"
-     ],
-     [
-      378750,
+      390000,
       "gbhint",
       "Need anything? Tap ✦.",
-      383250,
+      394500,
       "ignored"
      ],
      [
@@ -2845,63 +2670,49 @@
       "seen"
      ],
      [
-      441000,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      447500,
-      "ignored"
-     ],
-     [
-      495500,
+      510000,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      503500,
+      518000,
       "ignored"
      ],
      [
-      604000,
+      630000,
       "inview:castle",
-      "In the middle: the city on the hill. Tap to hear more.",
-      611250,
+      "Look: the city on the hill! Tap to know more.",
+      636500,
       "ignored"
      ],
      [
-      659250,
-      "joke",
-      "Careful! I chip easily.",
-      663750,
+      750000,
+      "hunt",
+      "Want a treasure hunt? Find the Torreão on the wall.",
+      756500,
       "ignored"
      ],
      [
-      764000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      771250,
+      870000,
+      "tourof",
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      877000,
       "ignored"
      ],
      [
-      843750,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      851000,
+      990000,
+      "inview:torreao",
+      "In the middle: the Torreão. Tap and I'll show you around.",
+      997000,
       "ignored"
      ],
      [
-      1031000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      1038250,
-      "ignored"
-     ],
-     [
-      1086250,
+      1110000,
       "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      1091750,
+      "That's the arcades right there. Want the story? Tap me.",
+      1116500,
       "ignored"
      ]
     ],
-    "skips": 52
+    "skips": 45
    },
    "plan": {
     "cap": 2,
@@ -2925,154 +2736,154 @@
       "ignored"
      ],
      [
-      21000,
+      35000,
       "tapmarker",
       "Tap here.",
-      25000,
+      39000,
       "ignored"
      ],
      [
-      60000,
+      70000,
       "askview",
       "Ask me about anything you see.",
-      62000,
+      72000,
       "acted"
      ],
      [
-      83000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      90250,
+      105000,
+      "inview:river",
+      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
+      113000,
       "ignored"
      ],
      [
-      120000,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      125000,
-      ""
+      140000,
+      "tapmarker",
+      "Tap here.",
+      143000,
+      "acted"
      ],
      [
       143000,
-      "tapmarker",
-      "Tap here.",
-      146000,
-      "acted"
-     ],
-     [
-      146000,
       "nudge",
       "",
-      147250,
+      144250,
       "seen"
      ],
      [
-      147500,
+      144500,
       "label",
       "Find it on the wall",
-      151500,
+      148500,
       "seen"
      ],
      [
-      152000,
+      149000,
       "navbar",
       "Jump to any part",
-      155500,
+      152500,
       "seen"
      ],
      [
-      159000,
+      156000,
       "ba",
       "",
-      160750,
+      157750,
       "seen"
      ],
      [
-      167000,
+      164000,
       "strip",
       "",
-      168500,
+      165500,
       "seen"
      ],
      [
-      175000,
+      173500,
       "term",
       "",
-      177250,
+      175750,
       "seen"
      ],
      [
-      197000,
+      194000,
       "hunt",
       "Want a treasure hunt? Find the Torreão on the wall.",
-      203500,
+      200500,
       "ignored"
      ],
      [
-      215500,
+      229000,
       "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      221000,
+      "That's the arcades right there. Want the story? Tap me.",
+      235500,
       "ignored"
      ],
      [
-      257000,
+      264000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      264250,
+      271250,
       "ignored"
      ],
      [
-      309250,
+      334000,
       "tourof",
-      "A short tour of Terreiro do Paço?",
-      312250,
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      337000,
       "acted"
      ],
      [
-      497500,
+      522250,
       "ptjoke:painting",
       "A palace by the river: the king went to work by boat.",
-      504750,
+      529500,
       "ignored"
      ],
      [
-      521250,
+      557250,
       "gbhint",
       "Need anything? Tap ✦.",
-      525750,
+      561750,
       "ignored"
      ],
      [
-      564000,
+      592250,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      571000,
+      599250,
       "ignored"
      ],
      [
-      654000,
+      662250,
       "inview:castle",
-      "Look: the city on the hill! Tap to know more.",
-      660500,
+      "That's the city on the hill right there. Want the story? Tap me.",
+      670000,
       "ignored"
      ],
      [
-      684750,
+      732250,
       "joke",
       "Careful! I chip easily.",
-      689250,
+      736750,
       "ignored"
      ],
      [
-      884000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      891250,
+      824000,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      831250,
+      "ignored"
+     ],
+     [
+      964000,
+      "ptjoke:river",
+      "So many ships! Lisbon's first traffic jam.",
+      969500,
       "ignored"
      ]
     ],
-    "skips": 102
+    "skips": 106
    },
    "fast": {
     "dots": [
@@ -3082,13 +2893,6 @@
       "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story.",
       9000,
       "ignored"
-     ],
-     [
-      21000,
-      "tapmarker",
-      "Tap here.",
-      25000,
-      "acted"
      ],
      [
       25000,
@@ -3112,66 +2916,66 @@
       ""
      ],
      [
-      60000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      67250,
+      53000,
+      "hunt",
+      "Want a treasure hunt? Find the Torreão on the wall.",
+      59500,
       "ignored"
      ],
      [
-      81000,
-      "askview",
-      "Ask me about anything you see.",
-      82000,
-      "acted"
+      88000,
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
+      95250,
+      "ignored"
      ],
      [
       123500,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      130000,
-      "ignored"
-     ],
-     [
-      142000,
-      "inview:torreao",
-      "In the middle: the Torreão. Tap and I'll show you around.",
-      149000,
-      "ignored"
-     ],
-     [
-      183500,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      188000,
-      "ignored"
-     ],
-     [
-      212000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      214000,
+      "askview",
+      "Ask me about anything you see.",
+      124500,
       "acted"
      ],
      [
-      399250,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      407250,
+      158500,
+      "inview:torreao",
+      "In the middle: the Torreão. Tap and I'll show you around.",
+      165500,
       "ignored"
      ],
      [
-      419250,
-      "ptjoke:river",
-      "So many ships! Lisbon's first traffic jam.",
+      193500,
+      "ptjoke:torreao",
+      "The Torreão had the best view in Lisbon. And the most stairs.",
+      200000,
+      ""
+     ],
+     [
+      228500,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      230500,
+      "acted"
+     ],
+     [
+      415750,
+      "inview:river",
+      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
       420000,
       ""
      ],
      [
-      459250,
+      450750,
       "inview:castle",
       "That's the city on the hill right there. Want the story? Tap me.",
-      467000,
+      458500,
+      "ignored"
+     ],
+     [
+      485750,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      490250,
       "ignored"
      ],
      [
@@ -3182,28 +2986,21 @@
       "ignored"
      ],
      [
-      600000,
+      614000,
       "joke",
       "Careful! I chip easily.",
-      604500,
+      618500,
       "ignored"
      ],
      [
-      784500,
+      704000,
       "ptjoke:painting",
       "A palace by the river: the king went to work by boat.",
-      791750,
-      "ignored"
-     ],
-     [
-      971750,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      979000,
+      711250,
       "ignored"
      ]
     ],
-    "skips": 69
+    "skips": 64
    },
    "idle": {
     "dots": [
@@ -3215,77 +3012,77 @@
       "ignored"
      ],
      [
-      21000,
+      35000,
       "tapmarker",
       "Tap here.",
-      25000,
+      39000,
       "ignored"
      ],
      [
-      60000,
+      70000,
       "askview",
       "Ask me about anything you see.",
-      65250,
+      75250,
       "ignored"
      ],
      [
-      81000,
+      105000,
       "gbhint",
       "Need anything? Tap ✦.",
-      85500,
+      109500,
       "ignored"
      ],
      [
-      120000,
+      175000,
       "tapmarker",
       "Tap here.",
-      124000,
+      179000,
       "ignored"
      ],
      [
-      148000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      155250,
-      "ignored"
-     ],
-     [
-      180000,
+      245000,
       "tapmarker",
       "Tap here.",
-      184000,
+      249000,
       "ignored"
      ],
      [
-      232000,
+      315000,
       "askview",
       "Ask me about anything you see.",
-      237250,
+      320250,
       "ignored"
      ],
      [
-      285250,
+      455000,
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
+      462250,
+      "ignored"
+     ],
+     [
+      595000,
       "tourof",
       "The Ribeira Palace has a story. A tour of 3 minutes?",
-      292250,
+      602000,
       "ignored"
      ],
      [
-      340250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      347500,
-      "ignored"
-     ],
-     [
-      600000,
+      735000,
       "joke",
       "Careful! I chip easily.",
-      604500,
+      739500,
+      "ignored"
+     ],
+     [
+      875000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      882250,
       "ignored"
      ]
     ],
-    "skips": 16
+    "skips": 14
    },
    "tour": {
     "dots": [
@@ -3297,87 +3094,80 @@
       "ignored"
      ],
      [
-      21000,
+      35000,
       "tapmarker",
       "Tap here.",
-      23000,
+      37000,
       ""
      ],
      [
-      203000,
+      217000,
       "label",
       "Find it on the wall",
-      207000,
+      221000,
       ""
      ],
      [
-      212000,
+      226000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      214000,
+      228000,
       "acted"
      ],
      [
-      394000,
+      408000,
       "label",
       "Find it on the wall",
-      398000,
+      412000,
       ""
      ],
      [
-      403500,
+      417000,
       "askview",
       "Ask me about anything you see.",
-      408750,
+      422250,
       "ignored"
      ],
      [
-      420750,
+      452000,
       "hunt",
       "Want a treasure hunt? Find the Torreão on the wall.",
-      427250,
+      458500,
       "ignored"
      ],
      [
-      463500,
+      487000,
       "gbhint",
       "Need anything? Tap ✦.",
-      468000,
+      491500,
       "ignored"
      ],
      [
-      498750,
+      557000,
       "askview",
       "Ask me about anything you see.",
-      504000,
+      562250,
       "ignored"
      ],
      [
-      564000,
+      627000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      566000,
+      629000,
       "acted"
      ],
      [
-      746000,
+      809000,
       "joke",
       "Careful! I chip easily.",
-      750500,
+      813500,
       "ignored"
      ],
      [
-      960000,
-      "label",
-      "Find it on the wall",
-      964000,
-      ""
-     ],
-     [
-      969000,
+      844000,
       "ptjoke:painting",
       "A palace by the river: the king went to work by boat.",
-      976250,
+      851250,
       "ignored"
      ],
      [
@@ -3395,7 +3185,7 @@
       ""
      ]
     ],
-    "skips": 152
+    "skips": 122
    },
    "expert": {
     "dots": [
@@ -3407,60 +3197,53 @@
       "ignored"
      ],
      [
-      17500,
+      35000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      24750,
+      42250,
       "ignored"
      ],
      [
-      63500,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
       70000,
-      "ignored"
-     ],
-     [
-      82000,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      89000,
+      77000,
       "ignored"
      ],
      [
-      144000,
+      105000,
+      "ptjoke:torreao",
+      "The Torreão had the best view in Lisbon. And the most stairs.",
+      112250,
+      "ignored"
+     ],
+     [
+      175000,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      152000,
+      183000,
       "ignored"
      ],
      [
-      234000,
+      245000,
       "inview:castle",
       "In the middle: the city on the hill. Tap to hear more.",
-      241250,
+      252250,
       "ignored"
      ],
      [
-      334000,
-      "inview:arcade",
-      "That's the arcades right there. Want the story? Tap me.",
-      340500,
+      315000,
+      "hunt",
+      "Want a treasure hunt? Find the Torreão on the wall.",
+      321500,
       "ignored"
      ],
      [
-      424000,
+      455000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      431250,
+      462250,
       "ignored"
-     ],
-     [
-      479250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      480000,
-      ""
      ],
      [
       493000,
@@ -3484,21 +3267,21 @@
       "seen"
      ],
      [
-      660000,
-      "joke",
-      "Careful! I chip easily.",
-      664500,
+      595000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      602250,
       "ignored"
      ],
      [
-      904000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      911250,
+      735000,
+      "joke",
+      "Careful! I chip easily.",
+      739500,
       "ignored"
      ]
     ],
-    "skips": 43
+    "skips": 45
    },
    "solemn": {
     "dots": [
@@ -3510,66 +3293,45 @@
       "ignored"
      ],
      [
-      21000,
+      35000,
       "tapmarker",
       "Tap here.",
-      25000,
+      39000,
       "ignored"
      ],
      [
-      60000,
+      70000,
       "askview",
       "Ask me about anything you see.",
-      65250,
+      75250,
       "ignored"
      ],
      [
-      81000,
+      105000,
+      "tapmarker",
+      "Tap here.",
+      109000,
+      "ignored"
+     ],
+     [
+      175000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      88250,
+      182250,
       "ignored"
      ],
      [
-      120000,
+      245000,
       "tapmarker",
       "Tap here.",
-      124000,
+      249000,
       "ignored"
      ],
      [
-      149000,
-      "tapmarker",
-      "Tap here.",
-      153000,
-      "ignored"
-     ],
-     [
-      180000,
+      315000,
       "askview",
       "Ask me about anything you see.",
-      185250,
-      "ignored"
-     ],
-     [
-      270250,
-      "tourof",
-      "A short tour of Terreiro do Paço?",
-      275750,
-      "ignored"
-     ],
-     [
-      323750,
-      "inview:torreao",
-      "In the middle: the Torreão. Tap and I'll show you around.",
-      330750,
-      "ignored"
-     ],
-     [
-      378750,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      383250,
+      320250,
       "ignored"
      ],
      [
@@ -3615,63 +3377,49 @@
       "seen"
      ],
      [
-      441000,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      447500,
+      455000,
+      "inview:torreao",
+      "In the middle: the Torreão. Tap and I'll show you around.",
+      462000,
       "ignored"
      ],
      [
-      495500,
+      595000,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      503500,
-      "ignored"
+      600000,
+      ""
      ],
      [
-      604000,
+      735000,
       "inview:castle",
       "In the middle: the city on the hill. Tap to hear more.",
-      611250,
+      742250,
       "ignored"
      ],
      [
-      659250,
+      875000,
+      "tourof",
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      882000,
+      "ignored"
+     ],
+     [
+      1015000,
       "joke",
       "Careful! I chip easily.",
-      663750,
+      1019500,
       "ignored"
      ],
      [
-      764000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      771250,
-      "ignored"
-     ],
-     [
-      843750,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      851000,
-      "ignored"
-     ],
-     [
-      1031000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      1038250,
-      "ignored"
-     ],
-     [
-      1086250,
+      1155000,
       "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      1091750,
+      "That's the arcades right there. Want the story? Tap me.",
+      1161500,
       "ignored"
      ]
     ],
-    "skips": 52
+    "skips": 50
    },
    "plan": {
     "cap": 3,
@@ -3696,154 +3444,154 @@
       "ignored"
      ],
      [
-      21000,
+      45000,
       "tapmarker",
       "Tap here.",
-      25000,
+      49000,
       "ignored"
      ],
      [
-      60000,
+      90000,
       "askview",
       "Ask me about anything you see.",
-      62000,
+      92000,
       "acted"
      ],
      [
-      83000,
-      "inview:square",
-      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      90250,
-      "ignored"
-     ],
-     [
-      120000,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      125000,
-      ""
-     ],
-     [
-      143000,
+      135000,
       "tapmarker",
       "Tap here.",
-      146000,
+      138000,
       "acted"
      ],
      [
-      146000,
+      138000,
       "nudge",
       "",
-      147250,
+      139250,
       "seen"
      ],
      [
-      147500,
+      139500,
       "label",
       "Find it on the wall",
-      151500,
+      143500,
       "seen"
      ],
      [
-      152000,
+      144000,
       "navbar",
       "Jump to any part",
-      155500,
+      147500,
+      "seen"
+     ],
+     [
+      151000,
+      "ba",
+      "",
+      152750,
       "seen"
      ],
      [
       159000,
-      "ba",
+      "strip",
       "",
-      160750,
+      160500,
       "seen"
      ],
      [
       167000,
-      "strip",
-      "",
-      168500,
-      "seen"
-     ],
-     [
-      175000,
       "term",
       "",
-      177250,
+      169250,
       "seen"
      ],
      [
-      197000,
+      189000,
       "hunt",
       "Want a treasure hunt? Find the Torreão on the wall.",
-      203500,
+      195500,
       "ignored"
      ],
      [
-      215500,
+      234000,
       "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      221000,
-      "ignored"
+      "In the middle: the arcades. Tap to hear more.",
+      240000,
+      ""
      ],
      [
-      257000,
+      279000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      264250,
+      285000,
+      ""
+     ],
+     [
+      324000,
+      "inview:square",
+      "In the middle: Terreiro do Paço. Tap and I'll show you around.",
+      330000,
+      ""
+     ],
+     [
+      369000,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      373500,
       "ignored"
      ],
      [
-      309250,
+      414000,
       "tourof",
-      "A short tour of Terreiro do Paço?",
-      312250,
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      417000,
       "acted"
      ],
      [
-      497500,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      504750,
-      "ignored"
-     ],
-     [
-      521250,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      525750,
-      "ignored"
-     ],
-     [
-      564000,
-      "inview:torreao",
-      "In the middle: the Torreão. Tap and I'll show you around.",
-      571000,
-      "ignored"
-     ],
-     [
-      654000,
-      "inview:castle",
-      "Look: the city on the hill! Tap to know more.",
-      660500,
-      "ignored"
-     ],
-     [
-      684750,
+      603500,
       "joke",
       "Careful! I chip easily.",
-      689250,
+      608000,
+      "ignored"
+     ],
+     [
+      648500,
+      "inview:river",
+      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
+      650000,
+      ""
+     ],
+     [
+      693500,
+      "inview:castle",
+      "That's the city on the hill right there. Want the story? Tap me.",
+      700000,
+      ""
+     ],
+     [
+      764000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      771250,
       "ignored"
      ],
      [
       884000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      891250,
+      "inview:torreao",
+      "In the middle: the Torreão. Tap and I'll show you around.",
+      891000,
+      "ignored"
+     ],
+     [
+      974000,
+      "ptjoke:river",
+      "So many ships! Lisbon's first traffic jam.",
+      979500,
       "ignored"
      ]
     ],
-    "skips": 102
+    "skips": 96
    },
    "fast": {
     "dots": [
@@ -3853,13 +3601,6 @@
       "Hi! Point me at the tiles. When a marker glows, tap it and I'll tell you its story.",
       9000,
       "ignored"
-     ],
-     [
-      21000,
-      "tapmarker",
-      "Tap here.",
-      25000,
-      "acted"
      ],
      [
       25000,
@@ -3883,98 +3624,84 @@
       ""
      ],
      [
-      60000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      67250,
-      "ignored"
-     ],
-     [
-      81000,
-      "askview",
-      "Ask me about anything you see.",
-      82000,
-      "acted"
-     ],
-     [
-      123500,
+      53000,
       "hunt",
       "Want a treasure hunt? Find the Torreão on the wall.",
-      130000,
+      59500,
       "ignored"
      ],
      [
-      142000,
+      98000,
+      "inview:painting",
+      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
+      105250,
+      "ignored"
+     ],
+     [
+      143000,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      149000,
+      150000,
       "ignored"
      ],
      [
-      183500,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      188000,
-      "ignored"
-     ],
-     [
-      212000,
+      233000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      214000,
+      235000,
       "acted"
      ],
      [
-      399250,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      407250,
-      "ignored"
+      423500,
+      "askview",
+      "Ask me about anything you see.",
+      424500,
+      "acted"
      ],
      [
-      419250,
-      "ptjoke:river",
-      "So many ships! Lisbon's first traffic jam.",
-      420000,
-      ""
-     ],
-     [
-      459250,
+      468500,
       "inview:castle",
-      "That's the city on the hill right there. Want the story? Tap me.",
-      467000,
+      "In the middle: the city on the hill. Tap to hear more.",
+      475750,
       "ignored"
      ],
      [
-      544000,
+      513500,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      518000,
+      "ignored"
+     ],
+     [
+      558500,
       "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      549500,
+      "That's the arcades right there. Want the story? Tap me.",
+      565000,
       "ignored"
      ],
      [
-      600000,
+      648500,
       "joke",
       "Careful! I chip easily.",
-      604500,
+      653000,
       "ignored"
      ],
      [
-      784500,
+      738500,
       "ptjoke:painting",
       "A palace by the river: the king went to work by boat.",
-      791750,
+      745750,
       "ignored"
      ],
      [
-      971750,
+      904000,
       "ptjoke:torreao",
       "The Torreão had the best view in Lisbon. And the most stairs.",
-      979000,
+      911250,
       "ignored"
      ]
     ],
-    "skips": 69
+    "skips": 64
    },
    "idle": {
     "dots": [
@@ -3986,77 +3713,77 @@
       "ignored"
      ],
      [
-      21000,
+      45000,
       "tapmarker",
       "Tap here.",
-      25000,
+      49000,
       "ignored"
      ],
      [
-      60000,
+      90000,
       "askview",
       "Ask me about anything you see.",
-      65250,
+      95250,
       "ignored"
      ],
      [
-      81000,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      85500,
-      "ignored"
-     ],
-     [
-      120000,
+      135000,
       "tapmarker",
       "Tap here.",
-      124000,
+      139000,
       "ignored"
      ],
      [
-      148000,
+      225000,
+      "tapmarker",
+      "Tap here.",
+      229000,
+      "ignored"
+     ],
+     [
+      315000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      155250,
+      322250,
       "ignored"
      ],
      [
-      180000,
-      "tapmarker",
-      "Tap here.",
-      184000,
+      405000,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      409500,
       "ignored"
      ],
      [
-      232000,
-      "askview",
-      "Ask me about anything you see.",
-      237250,
-      "ignored"
-     ],
-     [
-      285250,
+      585000,
       "tourof",
       "The Ribeira Palace has a story. A tour of 3 minutes?",
-      292250,
+      592000,
       "ignored"
      ],
      [
-      340250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      347500,
-      "ignored"
-     ],
-     [
-      600000,
+      765000,
       "joke",
       "Careful! I chip easily.",
-      604500,
+      769500,
+      "ignored"
+     ],
+     [
+      945000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      952250,
+      "ignored"
+     ],
+     [
+      1125000,
+      "askview",
+      "Ask me about anything you see.",
+      1130250,
       "ignored"
      ]
     ],
-    "skips": 16
+    "skips": 15
    },
    "tour": {
     "dots": [
@@ -4068,87 +3795,80 @@
       "ignored"
      ],
      [
-      21000,
+      45000,
       "tapmarker",
       "Tap here.",
-      23000,
+      47000,
       ""
      ],
      [
-      203000,
+      227000,
       "label",
       "Find it on the wall",
-      207000,
+      231000,
       ""
      ],
      [
-      212000,
+      236000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      214000,
+      238000,
       "acted"
      ],
      [
-      394000,
+      418000,
       "label",
       "Find it on the wall",
-      398000,
+      422000,
       ""
      ],
      [
-      403500,
+      427000,
       "askview",
       "Ask me about anything you see.",
-      408750,
+      432250,
       "ignored"
      ],
      [
-      420750,
+      472000,
       "hunt",
       "Want a treasure hunt? Find the Torreão on the wall.",
-      427250,
+      478500,
       "ignored"
      ],
      [
-      463500,
+      517000,
       "gbhint",
       "Need anything? Tap ✦.",
-      468000,
+      521500,
       "ignored"
      ],
      [
-      498750,
-      "askview",
-      "Ask me about anything you see.",
-      504000,
-      "ignored"
-     ],
-     [
-      564000,
+      607000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      566000,
+      609000,
       "acted"
      ],
      [
-      746000,
+      789000,
       "joke",
       "Careful! I chip easily.",
-      750500,
+      793500,
       "ignored"
      ],
      [
-      960000,
-      "label",
-      "Find it on the wall",
-      964000,
-      ""
-     ],
-     [
-      969000,
+      834000,
       "ptjoke:painting",
       "A palace by the river: the king went to work by boat.",
-      976250,
+      841250,
+      "ignored"
+     ],
+     [
+      879000,
+      "askview",
+      "Ask me about anything you see.",
+      884250,
       "ignored"
      ],
      [
@@ -4166,7 +3886,7 @@
       ""
      ]
     ],
-    "skips": 152
+    "skips": 122
    },
    "expert": {
     "dots": [
@@ -4178,60 +3898,53 @@
       "ignored"
      ],
      [
-      17500,
+      45000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      24750,
+      52250,
       "ignored"
      ],
      [
-      63500,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      70000,
-      "ignored"
-     ],
-     [
-      82000,
+      90000,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      89000,
+      97000,
       "ignored"
      ],
      [
-      144000,
+      135000,
+      "ptjoke:torreao",
+      "The Torreão had the best view in Lisbon. And the most stairs.",
+      140000,
+      ""
+     ],
+     [
+      180000,
       "inview:river",
       "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      152000,
+      188000,
       "ignored"
      ],
      [
-      234000,
+      270000,
       "inview:castle",
       "In the middle: the city on the hill. Tap to hear more.",
-      241250,
+      277250,
       "ignored"
      ],
      [
-      334000,
+      360000,
       "inview:arcade",
       "That's the arcades right there. Want the story? Tap me.",
-      340500,
+      366500,
       "ignored"
      ],
      [
-      424000,
+      450000,
       "inview:painting",
       "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      431250,
+      457250,
       "ignored"
-     ],
-     [
-      479250,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      480000,
-      ""
      ],
      [
       493000,
@@ -4255,21 +3968,28 @@
       "seen"
      ],
      [
-      660000,
+      630000,
       "joke",
       "Careful! I chip easily.",
-      664500,
+      634500,
       "ignored"
      ],
      [
-      904000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      911250,
+      810000,
+      "hunt",
+      "Want a treasure hunt? Find the Torreão on the wall.",
+      816500,
+      "ignored"
+     ],
+     [
+      1084000,
+      "ptjoke:painting",
+      "A palace by the river: the king went to work by boat.",
+      1091250,
       "ignored"
      ]
     ],
-    "skips": 43
+    "skips": 46
    },
    "solemn": {
     "dots": [
@@ -4281,66 +4001,38 @@
       "ignored"
      ],
      [
-      21000,
+      45000,
       "tapmarker",
       "Tap here.",
-      25000,
+      49000,
       "ignored"
      ],
      [
-      60000,
+      90000,
       "askview",
       "Ask me about anything you see.",
-      65250,
+      95250,
       "ignored"
      ],
      [
-      81000,
+      135000,
       "inview:square",
       "In the middle: Terreiro do Paço. Tap and I'll show you around.",
-      88250,
+      142250,
       "ignored"
      ],
      [
-      120000,
+      225000,
       "tapmarker",
       "Tap here.",
-      124000,
+      229000,
       "ignored"
      ],
      [
-      149000,
-      "tapmarker",
-      "Tap here.",
-      153000,
-      "ignored"
-     ],
-     [
-      180000,
-      "askview",
-      "Ask me about anything you see.",
-      185250,
-      "ignored"
-     ],
-     [
-      270250,
-      "tourof",
-      "A short tour of Terreiro do Paço?",
-      275750,
-      "ignored"
-     ],
-     [
-      323750,
+      315000,
       "inview:torreao",
       "In the middle: the Torreão. Tap and I'll show you around.",
-      330750,
-      "ignored"
-     ],
-     [
-      378750,
-      "gbhint",
-      "Need anything? Tap ✦.",
-      383250,
+      322000,
       "ignored"
      ],
      [
@@ -4386,63 +4078,42 @@
       "seen"
      ],
      [
-      441000,
-      "hunt",
-      "Want a treasure hunt? Find the Torreão on the wall.",
-      447500,
+      436250,
+      "gbhint",
+      "Need anything? Tap ✦.",
+      440750,
       "ignored"
      ],
      [
-      495500,
-      "inview:river",
-      "In the middle: the Tagus and its ships. Tap and I'll show you around.",
-      503500,
-      "ignored"
-     ],
-     [
-      604000,
+      616250,
       "inview:castle",
-      "In the middle: the city on the hill. Tap to hear more.",
-      611250,
+      "Look: the city on the hill! Tap to know more.",
+      622750,
       "ignored"
      ],
      [
-      659250,
+      796250,
+      "tourof",
+      "The Ribeira Palace has a story. A tour of 3 minutes?",
+      803250,
+      "ignored"
+     ],
+     [
+      976250,
       "joke",
       "Careful! I chip easily.",
-      663750,
+      980750,
       "ignored"
      ],
      [
-      764000,
-      "inview:painting",
-      "In the middle: the Ribeira Palace. Tap and I'll show you around.",
-      771250,
-      "ignored"
-     ],
-     [
-      843750,
-      "ptjoke:painting",
-      "A palace by the river: the king went to work by boat.",
-      851000,
-      "ignored"
-     ],
-     [
-      1031000,
-      "ptjoke:torreao",
-      "The Torreão had the best view in Lisbon. And the most stairs.",
-      1038250,
-      "ignored"
-     ],
-     [
-      1086250,
+      1156250,
       "inview:arcade",
-      "Look: the arcades! Tap to know more.",
-      1091750,
+      "In the middle: the arcades. Tap to hear more.",
+      1162500,
       "ignored"
      ]
     ],
-    "skips": 52
+    "skips": 41
    },
    "plan": {
     "cap": 5,
@@ -4833,6 +4504,7 @@
     "gd_how": "How does this work?",
     "gd_how_wall": "Point me at the tiles. When a marker glows, tap it and I'll open its story.",
     "gd_how_open": "Open a card",
+    "gd_less": "Show less",
     "gd_fewer": "Fewer like this?",
     "gd_fewer_yes": "Fewer",
     "gd_fewer_no": "Keep",
@@ -5238,6 +4910,7 @@
     "gd_how": "How does this work?",
     "gd_how_wall": "Point me at the tiles. When a marker glows, tap it and I'll open its story.",
     "gd_how_open": "Open a card",
+    "gd_less": "Show less",
     "gd_fewer": "Fewer like this?",
     "gd_fewer_yes": "Fewer",
     "gd_fewer_no": "Keep",
@@ -5643,6 +5316,7 @@
     "gd_how": "Como funciona?",
     "gd_how_wall": "Aponte-me aos azulejos e toque num marcador aceso: abro a sua história.",
     "gd_how_open": "Abrir um cartão",
+    "gd_less": "Mostrar menos",
     "gd_fewer": "Menos dicas assim?",
     "gd_fewer_yes": "Menos",
     "gd_fewer_no": "Manter",
@@ -6048,6 +5722,7 @@
     "gd_how": "Como funciona?",
     "gd_how_wall": "Aponte-me aos azulejos e toque num marcador aceso: abro a sua história.",
     "gd_how_open": "Abrir um cartão",
+    "gd_less": "Mostrar menos",
     "gd_fewer": "Menos dicas assim?",
     "gd_fewer_yes": "Menos",
     "gd_fewer_no": "Manter",

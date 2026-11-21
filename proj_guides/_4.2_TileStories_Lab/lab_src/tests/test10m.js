@@ -35,7 +35,7 @@ const url = labUrl('#probe');
       'document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-forget]");if(t){var k=JSON.stringify(P.guide);setTimeout(function(){P.guide=JSON.parse(k)},0)}},true);' +
       'voiceRestore=function(k){if(!k)return;var l=VO.line;VO.line={text:k.text,kind:k.kind,onWord:k.onWord,onEnd:k.onEnd,from:k.k,why:[],plan:{order:[{src:"device",voice:""}]}};voiceNext(null)};' +
       'var _ve=voiceEnv;voiceEnv=function(){var e=_ve();e.published=false;return e};' +
-      'on("audience.set",function(a,p){if(p&&GD_PRESETS[p])gdPresetWrite(p)});""');
+      'on("audience.set",function(a){D.guidance.pace=scopeFull("D.guidance.pace",gdPace())});""');
     console.log('MUTATION: Settings writes D, Forget keeps P.guide, Back to the game on the device voice, the published page tries live, the audience writes D.guidance');
   }
   const base = 'if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdStop("test");ph.querySelectorAll(".onb").forEach(function(o){o.remove()});closeOverlays();LAB.previewBar=false;LAB.noCamera=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide={mute:false};P.introSeen=true;P.profile.lang="en";' +
@@ -112,14 +112,15 @@ const url = labUrl('#probe');
 
   // ---------- [audience] ----------
   await R(base); await R('ui.tab="app";renderAll(false);""'); await W(300);
-  const dOf = 'JSON.stringify(D)', db = await R(dOf), ex = await R('JSON.stringify(gdInForce())');
+  const inForce = 'JSON.stringify([gdCtxBase().pace,gdItems().map(function(x){return x.kindRatio})])';
+  const dOf = 'JSON.stringify(D)', db = await R(dOf), ex = await R(inForce);
   await bar(p, 'audience', 'fun'); await R('renderPhone(false)'); await W(300);
-  const da = await R(dOf), fam = await R('[audienceNow(),JSON.stringify(gdInForce())===JSON.stringify(GD_PRESETS.family),gdCtxBase().breathing,D.guidance.breathing]');
-  ok('[audience] the scope bar\'s Audience › Fun (a real click): D unchanged, D.guidance included; Fun\'s Guidance preset is in force (read, not written)', da === db && fam[0] === 'fun' && fam[1] && fam[2] !== fam[3], fam);
+  const da = await R(dOf), fam = await R('[audienceNow(),gdCtxBase().pace===gdPace({audience:"fun",length:lengthNow()}),gdCtxBase().pace,gdPace({audience:"expert",length:lengthNow()})]');
+  ok('[audience] the scope bar\'s Audience › Fun (a real click): D unchanged, D.guidance included; Fun\'s own Talkativeness cells are in force (read, not written)', da === db && fam[0] === 'fun' && fam[1] && fam[2] !== fam[3], fam);
   await openGuideSettings(); await R('var v=ph.querySelector(".vset");if(v)v.scrollTop=0'); await tap('#ph [data-prof="audience|expert"]'); await W(200); await tap('#ph [data-prof="audience|fun"]'); await W(200);
   const ds = await R(dOf);
-  await tap('#ph [data-prof="audience|expert"]'); await W(200); const back = await R('[audienceNow(),JSON.stringify(gdInForce())]');
-  ok('[audience] Settings\' Fun, then Expert (real taps): D still unchanged; Expert has the author\'s own values in force again', ds === db && back[0] === 'expert' && back[1] === ex, back[0]);
+  await tap('#ph [data-prof="audience|expert"]'); await W(200); const back = await R('[audienceNow(),' + inForce + ']');
+  ok('[audience] Settings\' Fun, then Expert (real taps): D still unchanged; Expert\'s own cells are in force again', ds === db && back[0] === 'expert' && back[1] === ex, back[0]);
   await R('setOverlay("settings",false);P.profile=profileDefaults();P.profile.asked=true;renderAll(false)');
 
   ok('no page errors', errs.length === 0, errs.slice(0, 4));

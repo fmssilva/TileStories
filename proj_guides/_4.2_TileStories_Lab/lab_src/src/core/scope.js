@@ -167,6 +167,30 @@ function scopeTagsMigrate(){var n=0,A=D.app&&D.app.audiences,TM=D.app&&D.app.tim
   if(D.card&&D.card.sections)D.card.sections.forEach(function(s){if(!("shown" in s))return;if(s.shown===false){s.tags=s.tags||{};s.tags.len="none"}if(s.shown==="card")s.onBar=false;else if(!("onBar" in s))s.onBar=true;delete s.shown;n++});
   if(D.guide&&D.guide.introRev){var iw=D.words.tx.guide_intro;Object.keys(D.guide.introRev).forEach(function(l){if(D.guide.introRev[l]!==false||!iw)return;scopeWordExpand("D.words.tx.guide_intro",iw);
       iw.ai=iw.ai||{};as2.forEach(function(a){iw.ai[l+"|"+a]={flags:[]}})});delete D.guide.introRev;delete D.guide.introOk;n++}
+  /* merge P3.5b7c (call 45): how much Azu speaks. The Guidance level (preset), Talkativeness (talk), the breathing room, At most a minute
+     and a visit, each kind's cap and gap, the 3-point Mix and each audience's guidancePreset become Talkativeness's two fields, cells by
+     Audience × Visit length: each audience takes the set it had in force (its guidancePreset's package when it named another than
+     Overall's level, else Overall's own values) with Talkativeness's factors applied; the pace is the tighter of the breathing room and
+     one tip per 60 / At most a minute s, the ratio the Mix on arrival (its start) and at the end (its end); every visit length the same.
+     Then the old keys go. The old packages and factors live here only, for this rule */
+  var oldKeys=["preset","talk","breathing","perMinute","perVisit","mix"];
+  if(GI&&as2.length&&ls2.length&&(oldKeys.some(function(k){return k in GI})||as2.some(function(a){return"guidancePreset" in A[a]}))){
+    var OLD_FIRST={talk:"balanced",breathing:15,perMinute:2,mix:{app:[70,40,15],content:[25,50,60],fun:[5,10,25]}},
+      OLD_SETS={first:OLD_FIRST,returning:{talk:"balanced",breathing:20,perMinute:2,mix:{app:[35,20,10],content:[55,65,65],fun:[10,15,25]}},
+        family:{talk:"balanced",breathing:12,perMinute:2,mix:{app:[60,35,15],content:[25,40,45],fun:[15,25,40]}},
+        expert:{talk:"quiet",breathing:15,perMinute:2,mix:{app:[40,20,10],content:[55,70,70],fun:[5,10,20]}},
+        quiet:Object.assign({},OLD_FIRST,{talk:"quiet"}),chatty:Object.assign({},OLD_FIRST,{talk:"chatty"})},
+      OLD_TALK={quiet:{room:2,limits:0.4},balanced:{room:1,limits:1},chatty:{room:0.6,limits:1.5}},
+      own={talk:GI.talk||OLD_FIRST.talk,breathing:"breathing" in GI?+GI.breathing:OLD_FIRST.breathing,perMinute:"perMinute" in GI?+GI.perMinute:OLD_FIRST.perMinute,mix:GI.mix||OLD_FIRST.mix},
+      kinds=Object.keys(own.mix).concat(Object.keys(OLD_FIRST.mix)).filter(function(k,i,l){return l.indexOf(k)===i});
+    var pace={},ratio={};kinds.forEach(function(k){ratio[k]={start:{},end:{}}});
+    as2.forEach(function(a){var p=A[a].guidancePreset,set=p&&p!==GI.preset&&OLD_SETS[p]?OLD_SETS[p]:own,f=OLD_TALK[set.talk]||OLD_TALK.balanced,
+        room=Math.round(+set.breathing*f.room),pm=+set.perMinute>0?Math.max(1,Math.round(+set.perMinute*f.limits)):0,pc=Math.max(room,pm?Math.round(60/pm):0);
+      ls2.forEach(function(l){var key="audience:"+a+"|length:"+l;pace[key]=pc;
+        kinds.forEach(function(k){var m=(set.mix[k]||[0,0,0]).map(Number);ratio[k].start[key]=m[0];ratio[k].end[key]=m[m.length-1]})});
+      delete A[a].guidancePreset});
+    GI.pace=pace;GI.ratio=ratio;oldKeys.forEach(function(k){delete GI[k]});n++}
+  if(GI&&GI.kinds)GI.kinds.forEach(function(k){if("cap" in k||"gap" in k){delete k.cap;delete k.gap;n++}});
   return n}
 // Every combination of the options of some dimensions, as contexts
 function scopeCombos(dims){var out=[{}];dims.forEach(function(d){var next=[];out.forEach(function(c){scopeOptions(d).forEach(function(o){var n=Object.assign({},c);n[d]=o;next.push(n)})});out=next});return out}

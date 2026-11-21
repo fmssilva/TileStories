@@ -31,7 +31,7 @@ const url = labUrl('#probe');
   // ---------- 1. the scheduler alone (gdPick / gdWhyNot on a fake clock and a fake memory) ----------
   await R(base);
   const pk = (mod, now, id) => R(`D.guidance=JSON.parse(window.__g0);var V={visits:1,visit:{n:1,at:0,lastEnd:null,cards:0,items:{opening:{shown:1,last:0,end:9000,dismissed:0}},starts:[0],ev:{},pokes:0,rest:{},fewer:{}},ever:{items:{opening:{shown:1,done:false,by:""}}},used:{}},
-    C={on:true,breathing:15,limits:{perMinute:2,perVisit:30},tau:120,demo:false,showing:null,remark:null,speaking:false,panel:null,movedAt:null,touchAt:null,onWall:true,where:"",marker:null,gbtn:{name:"the ✦",x:40,y:700},central:null,stillSince:-Infinity,returning:false,aud:"expert",tips:"all",lively:true,solemn:false,today:"03-10",solemnDay:null,pokes:0,idleSince:null,covers:{}},
+    C={on:true,pace:15,tau:120,demo:false,showing:null,remark:null,speaking:false,panel:null,movedAt:null,touchAt:null,onWall:true,where:"",marker:null,gbtn:{name:"the ✦",x:40,y:700},central:null,stillSince:-Infinity,returning:false,aud:"expert",tips:"all",lively:true,solemn:false,today:"03-10",solemnDay:null,pokes:0,idleSince:null,covers:{}},
     vm=function(id,o){V.visit.items[id]=Object.assign({shown:0,last:null,end:null,dismissed:0,acted:0,how:""},o)},TOUR=function(t,e,play){C.tour={between:true,step:2,talked:t,toEnd:!!e,paused:!play};C.onWall=false;C.where="the tour";C.moment="between"};
     ${mod || ''};var items=gdItems(),only=${id ? `"${id}"` : 'null'};${id ? `gdWhyNot(items,V,C,${now},"${id}")` : `var r=gdPick(items,V,C,${now});[r.item?r.item.id:null,r.why,!!r.answer]`}`);
   const P = {};
@@ -50,10 +50,10 @@ const url = labUrl('#probe');
   ok('...[solemn] never on a Solemn point (Fun\'s fixed gate, before the plan)', /a Solemn point: no fun here/.test(P.solW), P.solW);
   ok('...and as the tour moves on only a beat of its plan may play (the joke waits)', /only a beat of its plan/.test(P.onlyM), P.onlyM);
   // a joke
-  P.j3 = await pk('C.pokes=3', 30000); P.j2 = await pk('C.pokes=2', 30000, 'joke'); P.jSince = await pk('C.pokes=5;vm("joke",{shown:1,last:20000,end:24000,pk:3})', 60000, 'joke'); P.j6 = await pk('C.pokes=6;vm("joke",{shown:1,last:20000,end:24000,pk:3});V.visit.lastEnd=59000', 60000);
+  P.j3 = await pk('C.pokes=3', 30000); P.j2 = await pk('C.pokes=2', 30000, 'joke'); P.jSince = await pk('C.pokes=5;vm("joke",{shown:1,last:20000,end:24000,pk:3})', 60000, 'joke'); P.j6 = await pk('C.pokes=6;vm("joke",{shown:1,last:20000,end:24000,pk:3});V.visit.lastEnd=59000;V.visit.starts=[58000]', 60000);
   const NOAC = 'D.guidance.kinds[0].on=false;D.guidance.kinds[1].on=false;';
   P.jLate = await pk(NOAC, 660000); P.jEarly = await pk('', 300000, 'joke'); P.jDay = await pk('C.pokes=3;C.solemnDay="1 Nov"', 30000, 'joke'); P.jTour = await pk('C.pokes=3;C.tour={between:true,step:1,talked:5};C.onWall=false', 30000, 'joke');
-  ok('A joke after 3 pokes on Azu (not after 2), and again 3 pokes after it last showed; an answer to the pokes, so the breathing room does not hold it', P.j3[0] === 'joke' && P.j3[2] === true && /3 pokes on the mascot/.test(P.j3[1]) && /after 3 pokes on the mascot \(2 so far\)/.test(P.j2) && /\(2 so far since it last showed\)/.test(P.jSince) && P.j6[0] === 'joke' && P.j6[2] === true, [P.j3, P.j2, P.jSince, P.j6[0]]);
+  ok('A joke after 3 pokes on Azu (not after 2), and again 3 pokes after it last showed; an answer to the pokes, so the pace does not hold it (a tip started 2 s before)', P.j3[0] === 'joke' && P.j3[2] === true && /3 pokes on the mascot/.test(P.j3[1]) && /after 3 pokes on the mascot \(2 so far\)/.test(P.j2) && /\(2 so far since it last showed\)/.test(P.jSince) && P.j6[0] === 'joke' && P.j6[2] === true, [P.j3, P.j2, P.jSince, P.j6[0]]);
   ok('...and rarely at a pause late in the visit (from 10:00, once a visit), never in a tour, never on a Solemn day', P.jLate[0] === 'joke' && /a pause late in the visit/.test(P.jLate[1]) && P.jLate[2] === false && /from 10:00/.test(P.jEarly) && /a Solemn day \(1 Nov\): no jokes today/.test(P.jDay) && /quiet in a tour|held while a tour plays/.test(P.jTour), [P.jLate[0], P.jEarly, P.jDay, P.jTour]);  // round 11: the Fun hold comes first
   const rot = await R('var it=gdItems().filter(function(x){return x.id==="joke"})[0];[gdLine(it,false,{seen:{}}),gdLine(it,false,{seen:{mascot_joke_2:1}}),gdLine(it,false,{seen:{mascot_joke_2:1,mascot_joke_3:1}}),gdLine(it,false,{seen:{mascot_joke_2:2,mascot_joke_3:1,mascot_joke_1:1}}),TXT("mascot_joke_2"),TXT("mascot_joke_3"),TXT("mascot_joke_1")]');
   ok('...its variants rotate: the least seen shows (ties: the first, today\'s first joke)', rot[0] === rot[4] && rot[1] === rot[5] && rot[2] === rot[6] && rot[3] === rot[5], rot.slice(0, 4));
@@ -193,8 +193,8 @@ const url = labUrl('#probe');
   ok('Azu: no Moments or Water break after rows (round 14); 3 · Games on the tour holds them: its On (the old Moments row\'s key) and the breather\'s After narration (60 s)', ml[0] === 0 && ml[1] && ml[2] && ml[3] === 60, ml);
   await p.locator('[data-fo="gd:g:ontour"] > summary .acct').click(); await W(400);
   ok('...the tab\'s name for it at the top (a real click) opens 3 · Games on the tour, a section of its own', await R('var f=ed.querySelector(\'[data-fo="gd:g:ontour"]\');ui.tab==="guide"&&!!f&&f.open&&!f.parentElement.closest("[data-fo]")'));
-  await editor('guide', { gt4: true, 'gd:overall': true, 'gd:mix': true });
-  ok('The Mix\'s Fun row loses "no items yet"; the Fun kind reads its weight back', await R('var t=(ed.querySelector(".gdmixt")||{}).textContent||"";/Fun/.test(t)&&!/no items yet/.test(t)'));
+  await editor('guide', { gt4: true, 'gd:overall': true });
+  ok('Talkativeness\'s ratio has a Fun row (merge P3.5b7c: the Mix became the ratio); the Fun kind reads its weight back', await R('var t=(ed.querySelector(".gdratiot")||{}).textContent||"";/Fun/.test(t)&&!/no items yet/.test(t)'));
 
   lap('before 8');
   // ---------- 8. the ✦ fix: on the card past the hero, the ✦ and Azu cover 0 px of words, at every scroll ----------

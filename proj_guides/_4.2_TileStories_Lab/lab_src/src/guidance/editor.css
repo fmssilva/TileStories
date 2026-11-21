@@ -28,17 +28,14 @@
    simulator's timeline. Unity: IMGUI rows and tables in the POI Editor; the curve and the timeline drawn with Painter2D (generateVisualContent)
    in the Editor window, the dots as hit rects */
 .gdforce{font-size:calc(11px*var(--ts-text-step,1));color:#B9C4CF;margin-top:3px}
-.note.gdpreset{color:#E2E2E2}.note.gdpreset.custom{color:#F0D58A;border-left:2px solid #E2C36B;padding-left:8px}
-.note.gdtalk{color:#D8D8D8}
-.tbl.gdhelp td,.tbl.gdhelp th{font-size:calc(11px*var(--ts-text-step,1));padding:3px 5px;vertical-align:top;white-space:normal;overflow:visible;line-height:1.35}
-.tbl.gdhelp td:first-child,.tbl.gdhelp th:first-child{width:24%;color:var(--u-dim)}
-.tbl.gdhelp th.on{color:#F0D58A}
-.tbl.gdmixt td,.tbl.gdmixt th{font-size:calc(11.5px*var(--ts-text-step,1));padding:4px 6px;vertical-align:middle}
-.tbl.gdmixt td:first-child,.tbl.gdmixt th:first-child{width:34%}
-.tbl.gdmixt td{white-space:normal;overflow:visible}
-.tbl.gdmixt small{display:block;color:#AEB4BA;font-size:calc(10.5px*var(--ts-text-step,1));line-height:1.35;margin-top:2px}
-.gdmixc{display:inline-flex;align-items:center;gap:4px;color:#C9C9C9}
-.gdmixc input{width:56px}
+/* Overall › Talkativeness (merge P3.5b7c): its header, the ratio's 3 × 2 table, its note */
+.sub2.gdtalkh{margin-top:6px;color:#F0D58A;letter-spacing:.02em}.sub2.gdtalkh span{text-transform:none;letter-spacing:0;color:#AEB4BA;font-weight:400}
+.note.gdtalkn{color:#C9C9C9}
+.tbl.gdratiot td,.tbl.gdratiot th{font-size:calc(11.5px*var(--ts-text-step,1));padding:4px 6px;vertical-align:middle}
+.tbl.gdratiot td:first-child,.tbl.gdratiot th:first-child{width:34%}
+.tbl.gdratiot td{white-space:normal;overflow:visible}
+.gdratioc{display:inline-flex;align-items:center;gap:4px;color:#C9C9C9}
+.gdratioc input{width:56px}
 .gdsw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .gdcurve{display:block;width:100%;max-width:540px;height:auto;margin:10px 0 4px}
 .gdcurve .gdgrid{stroke:#4A4A4A;stroke-width:1}.gdcurve .gdgrid.dash{stroke-dasharray:3 3}

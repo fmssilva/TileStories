@@ -15,7 +15,8 @@
    defaults), plain values, nothing special stored (no base, no "All"). The dimensions are independent (call 36 c): each one resolves
    from the visitor's pick, else its own visitor default; an audience never sets the style nor the visit length.
    D.app: the author's definitions (config.json app settings, guess: AudienceSettings, TimeSettings): D.app.audiences.<a> holds
-   its content choices only (the mascot's liveliness, the guidance level: the audience changes no design, call 37 a; design varies only
+   its content choices only (the mascot's liveliness: the audience changes no design, call 37 a; how much the guide speaks is the
+   guidance's Talkativeness, cells by Audience × Visit length, merge P3.5b7c; design varies only
    by Style and Mode, in cells; what each audience is shown is the content's tags, core/scope.js scopeShown, merge P3.5b6),
    D.app.times.<k> (the visit lengths, in order: an item tagged From Classic shows on Classic and every later one), D.app.onboarding.askAudience.
    profileOptions() resolves the visitor's options (the dimensions core/scope.js keys its cells by) and profileResolve() the whole
@@ -26,12 +27,11 @@ var PROFILE_AUDIENCES=["expert","fun"],PROFILE_LENGTHS=["quick","classic","deep"
   PROFILE_TEXTS=["phone","s","m","l","xl"],PROFILE_MOTIONS=["phone","reduced"];
 /* the text steps, one multiplier each over every text, precomputed into the sizes (no calc() in USS) */
 var TEXT_STEPS={s:0.9,m:1,l:1.2,xl:1.36};
-/* each audience's content choices: the mascot's liveliness ("" = the guide's own: Guide › the mascot › Liveliness decides), the guidance
-   level. Never a design value (call 37 a), the style nor the visit length (dimensions of their own, call 36 c), nor what it is shown
+/* each audience's content choices: the mascot's liveliness ("" = the guide's own: Guide › the mascot › Liveliness decides). Never a design value (call 37 a), the style nor the visit length (dimensions of their own, call 36 c), nor what it is shown
    (the content's own tags, call 34) */
 D.app.audiences={
-  expert:{mascotLife:"",guidancePreset:"first"},
-  fun:{mascotLife:"lively",guidancePreset:"family"}};
+  expert:{mascotLife:""},
+  fun:{mascotLife:"lively"}};
 /* each audience's name in the Editor (English, the Editor's language; the phone's own words are aud_<id>, core/words.js) */
 var AUDN={expert:"Expert",fun:"Fun"};
 /* each visit length, in order (the shortest first): about how long (shown to the visitor). What each one shows is the content's tags

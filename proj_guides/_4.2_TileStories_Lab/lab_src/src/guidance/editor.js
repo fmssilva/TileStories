@@ -1,6 +1,6 @@
-/* Guidance in the Editor: Guide tab > 4 · Guidance. 1 · Overall: Guidance On / Off, Breathing room, At most a minute, At most a visit,
-   Freshness, the learning (Ignored three in a row, After a dismissal, Fewer like this?), Remember across visits, the long
-   press's words. 2 · App and 3 · Content: the kind's rows (On, At most a visit, Gap, its weight along the visit read back in words), its
+/* Guidance in the Editor: Guide tab > 4 · Guidance. 1 · Overall: Guidance On / Off, Talkativeness (the pace and the ratio, by Audience ×
+   Visit length, merge P3.5b7c), Show less, the cue room, Freshness, the learning (Ignored three in a row, After a dismissal, Fewer like this?), Remember across visits, the long
+   press's words. 2 · App and 3 · Content: the kind's rows (On, its weight along the visit read back in words), its
    groups (their On, weight, own cap a visit and own gap) and each item a row (On, its label, its importance dots, how often, ▸ Show now)
    that opens its fields: Label, Says per language, its own rows (What's in view: Lines per point and the points on the wall now; The ✦:
    After pokes on Azu, After idle), Essential, Shows, At most, Again after, Done when, During a tour, Along the visit, the fixed ones in
@@ -8,9 +8,7 @@
    (first or returning, the visits, the active minutes, the stage, the features used, each item's memory; New visit, Leave for 31 min,
    Reset the visitor); the Log of the last 30 decisions; round 5: Simulate a visit (a timeline 0-20 min, lanes App / Content / Fun /
    Quiet, a scripted visitor, ×1 ×10 ×30 or Instant, a tap or a scrub shows a dot's item on the phone, a skip's reason in the
-   scheduler's words, the summary, and what moved since the last change). Overall, round 5: Preset (Custom lists its changes),
-   Talkativeness (the values in force under each row), Mix along the visit (a 3 × 3 table and its curve), and the help's tables in
-   words. Each row's demo (rowDemos): an item's row puts the phone on the wall and shows
+   scheduler's words, the summary, and what moved since the last change). Each row's demo (rowDemos): an item's row puts the phone on the wall and shows
    the item now (a demo is pulled: it never writes the visitor's memory); a limit or a learning row shows its effect on a ×10 clock with
    the countdown chip. Marker Config's Onboarding hints link here (the wall hint's pill is gone). Unity: the POI Editor's Guide tab, its
    Guidance section drawn from GuidanceCatalog, each row's ▸ a Play-mode preview (PlayMode Live Config); Why not now? and the Log read
@@ -217,11 +215,11 @@ function gdTipForm(it){var p="D.guidance.items."+it.id+".",k=gdKindOf(it),g=gdGr
       row("Latest (s)",pslider(p+"notAfter",0,1200,30)+'<div class="gdforce">'+esc(+it.notAfter>0?"Not after "+gdClock(+it.notAfter*1000)+" into the visit":"No latest")+'</div>',"The latest moment of the visit (0: none).",true)},
     {k:"much",t:"How much",s:"importance "+it.importance+(it.essential?" · Essential":"")+" · "+gdLow(gdNameOf(GD_SHOWS,it.shows))+(it.doneWhen?" · done when "+(GD_EVENTS[it.doneWhen]||it.doneWhen):"")+(it.duringTour==="between"?" · between tour steps":""),html:
       row("Importance",gdDots(it),"1 to 5: when two are due, the higher scores more.")+
-      row("Essential",pseg(p+"essential",["true","false"],["Yes","No"]),"Yes: it skips the breathing room and the limits (never the gates: one at a time, never over a sentence, never while the phone moves or a panel is open), and goes before any other. For the visit's first words. Spotlight is kept for Essentials.")+
+      row("Essential",pseg(p+"essential",["true","false"],["Yes","No"]),"Yes: it skips the pace (never the gates: one at a time, never over a sentence, never while the phone moves or a panel is open), and goes before any other. For the visit's first words. Spotlight is kept for Essentials.")+
       row("Along the visit",pseg(p+"along",GD_ALONG.map(function(x){return x[0]}),GD_ALONG.map(function(x){return x[1]})),"How its weight follows the stage of the visit (s: 0 on arrival, 1 after 15 active minutes or every milestone done). As the kind; Steady; Early; Late. A weight in the score, never a quota.")+
-      row("Shows",pseg(p+"shows",GD_SHOWS.map(function(x){return x[0]}),GD_SHOWS.map(function(x){return x[1]})),"How often it may show: once ever; once a visit; up to n a visit; until done (its Done when), at most n a visit; or every time (only Again after and the breathing room limit it).")+
+      row("Shows",pseg(p+"shows",GD_SHOWS.map(function(x){return x[0]}),GD_SHOWS.map(function(x){return x[1]})),"How often it may show: once ever; once a visit; up to n a visit; until done (its Done when), at most n a visit; or every time (only Again after and the pace limit it).")+
       (it.shows==="upto"||it.shows==="until"?row("At most",pslider(p+"max",1,10,1),"Times a visit.",true):"")+
-      (it.shows==="once"||it.shows==="visit"?"":row("Again after (s)",pslider(p+"again",0,120,5),"Seconds after it ends before it may show again (its cooldown; 0: only the breathing room). The read-back says it as the visitor lives it: “at most about every 25 s”.",true))+
+      (it.shows==="once"||it.shows==="visit"?"":row("Again after (s)",pslider(p+"again",0,120,5),"Seconds after it ends before it may show again (its cooldown; 0: only the pace). The read-back says it as the visitor lives it: “at most about every 25 s”.",true))+
       row("Done when",pseg(p+"doneWhen",GD_DONE.map(function(x){return x[0]}),GD_DONE.map(function(x){return x[1]})),"The visitor's action that retires it for good (this visit and the next, until Reset the visitor): a tip gone once its feature is used. A tip showing when its feature is used counts as acted.")+
       row("Teaches",psel(p+"teaches",GD_TEACH),"The feature it teaches: one tap on it closes both, and it scores ×1.3 while an App tip about that feature is still open.")+
       row("After a dismissal",pseg(p+"afterDismiss",GD_AFTER_DISMISS.map(function(x){return x[0]}),GD_AFTER_DISMISS.map(function(x){return x[1]})),"Swiped away (or closed): Wait ×3 (an App tip waits ×3 its Again after; a Content item rests its group 5 min); Not again this visit; Never again.")+
@@ -236,8 +234,8 @@ function gdTipForm(it){var p="D.guidance.items."+it.id+".",k=gdKindOf(it),g=gdGr
     '<div class="note gdrb">'+esc(gdReadBack(it))+'</div>'+
     '<div class="btnrow gdacts"><button class="ubtn sm" type="button" data-gddup="'+it.id+'">Duplicate</button><button class="ubtn sm" type="button" data-gddel="'+it.id+'">Delete</button></div>';
   return{sum:sum,top:gdPointLine(it),groups:G,foot:foot}}
-/* a kind's weight along the visit, read back in words (its row of 1 · Overall › Mix along the visit) */
-function gdKindWords(k){var w=gdMix(k.id);return"Its weight along the visit: "+w[0]+" % on arrival, "+w[1]+" % a third of the way in, "+w[2]+" % at the end (s = 0 / 0.3 / 1, straight lines between): a weight in each item's score, never a quota; an item's Along the visit shapes it further. "+
+/* a kind's weight along the visit, read back in words (its row of Overall › Talkativeness › The ratio, on the scope bar's options) */
+function gdKindWords(k){var at=scopeBarAt(),w=gdRatio(k.id,at);return"Its weight along the visit ("+scopeOptsName("D.guidance.pace",at)+", Overall › Talkativeness › The ratio): "+w[0]+" % at the start, "+w[1]+" % at the end, a straight line between: a weight in each item's score, never a quota; an item's Along the visit shapes it further. "+
   (k.spoken==="bubble"?"Spoken: never, a bubble only.":"Spoken: once the visitor has heard the guide this visit (a tour step, an answer), else a bubble.")}
 function gdKindSub(k){return k.id==="app"?"how to use the app: a bubble, never spoken":k.id==="fun"?"play: a joke, each point's joke, the treasure hunt, a seasonal line; never on a Solemn point":"what is here and what next: spoken once the guide has been heard"}
 /* ----- 6 · Test: the read-outs ----- */
@@ -251,7 +249,7 @@ function gdVisitorMore(){var v=P.gdVisitor,vi=v.visit,now=gdNow(),st=gdStage(v,n
     rest=Object.keys(vi.rest||{}).filter(function(g){return vi.rest[g]>now}).map(function(g){var gg=gdGroupById(g);return(gg?gg.name:g)+(vi.fewer&&vi.fewer[g]?" (Fewer like this: the visit)":" ("+gdClock(vi.rest[g]-now)+")")});
   return(v.visits>1?"A returning visitor":"A first visit")+" · visits "+v.visits+" · active "+gdN(st.active,1)+" min"+(st.returning?" (the stage counts from 5 min)":"")+" · the stage s "+gdN(st.s)+
     " · met the guide: "+(v.met?"yes":"no")+" · heard the guide this visit: "+(vi.heard?"yes":"no")+" · pokes on the mascot: "+(vi.pokes||0)+" · features used: "+(used.join(", ")||"none")+
-    " · breathing room ×"+(vi.breathMul||1)+" ("+(vi.ignoredRun||0)+" ignored in a row) · resting: "+(rest.join(", ")||"none")+" · Remember across visits: "+(D.guidance.remember!==false?"On":"Off")+" · "+gdPagesSeenWords()}
+    " · the pace ×"+(vi.breathMul||1)+" ("+(vi.ignoredRun||0)+" ignored in a row) · resting: "+(rest.join(", ")||"none")+" · Remember across visits: "+(D.guidance.remember!==false?"On":"Off")+" · "+gdPagesSeenWords()}
 function gdMemTable(){var v=P.gdVisitor;return'<table class="tbl gdmem"><thead><tr><th>Item</th><th>Visit</th><th>Ever</th><th>Last shown</th><th>The line used</th><th>Acted</th><th>Dismissed</th><th>Done</th></tr></thead><tbody>'+
   gdDefs().map(function(it){var m=gdMemOf(it);return'<tr><td>'+esc(it.label)+(it.perPoint?" <small>(its points summed)</small>":"")+'</td><td>'+m.shown+'</td><td>'+m.ever+'</td><td>'+(m.last!=null?gdClock(m.last-v.visit.at):"")+'</td><td>'+esc(m.line)+'</td><td>'+m.acted+'</td><td>'+m.dismissed+'</td><td>'+(m.done?esc(GD_EVENTS[m.by]||m.by):"")+'</td></tr>'}).join("")+'</tbody></table>'}
 /* the Log: the last 30 decisions (shown, skipped, ended, and what the learning changed), the newest first, each with the visit's time */
@@ -275,7 +273,7 @@ on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     '<div class="sub2 gth">The visitor <span class="sub">· this phone\'s memory of the visitor</span></div>'+
     row("The visitor",'<div class="btnrow" style="margin:0"><button class="ubtn sm" type="button" data-gdvisit="new">New visit</button><button class="ubtn sm" type="button" data-gdvisit="leave">Leave for 31 min</button><button class="ubtn sm" type="button" data-gdvisit="reset">Reset the visitor</button></div>',"The visitor's memory, kept on the phone only. New visit: the same visitor comes back now (the opening says Welcome back; what is done stays done). Leave for 31 min: the visit's clock moves 31 minutes with the app away: a visit ends after 30 min away, so the visitor comes back to a new visit (the stage counts from 5 min). Reset the visitor: a first visit again, nothing remembered. With Remember across visits Off, every new visit is a first visit.")+
     '<div class="note gdvline" id="gdvisitorline">'+esc(gdVisitorShort())+'</div>'+
-    fo("gd:visitor",'Details <span class="sub">· the visits, the features used, the learning, each item\'s memory</span>',null,gdWideRow("The visit",'<div class="note" id="gdvisitor2">'+esc(gdVisitorMore())+'</div>',"This visit and this visitor as the phone keeps them: the visits, the active minutes and the stage, met and heard the guide, the pokes, the features used, the learning (the breathing room, the groups resting), Remember across visits, the first pages, Things to try.")+
+    fo("gd:visitor",'Details <span class="sub">· the visits, the features used, the learning, each item\'s memory</span>',null,gdWideRow("The visit",'<div class="note" id="gdvisitor2">'+esc(gdVisitorMore())+'</div>',"This visit and this visitor as the phone keeps them: the visits, the active minutes and the stage, met and heard the guide, the pokes, the features used, the learning (the pace doubled, the groups resting), Remember across visits, the first pages, Things to try.")+
       gdWideRow("Each item's memory",'<div class="note" id="gdvisitor">'+esc(gdVisitorLine())+'</div><div id="gdmem">'+gdMemTable()+'</div>',"Each item: shown this visit and ever, when it last showed and the line it used, acted, dismissed, and done (and by what). A per-point item sums its points."),3)+
     '<div class="sub2 gth">The visitor\'s settings <span class="sub">· stand-ins for the phone\'s own: Settings › The guide, the screen reader</span></div>'+
     row("Tips",pseg("P.gdVisitor.prefs.tips",["all","essentials","off"],["All","Essentials only","Off"]),"The visitor's own Settings › The guide › Tips (kept in its memory): All; Essentials only (the opening); Off (the ✦ and Ask still answer: “You can always tap ✦ for help”).")+
@@ -283,23 +281,16 @@ on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     row("Screen reader on",seg("ui.gdSR",["false","true"],["Off","On"],String(!!LAB.gdSR)),"A stand-in for VoiceOver / TalkBack on the phone: no tip is spoken (the bubble is announced politely, aria-live), and each still lands in the dock's conversation under Tips.")+
     gdSimHtml());
   /* 4 · Azu speaks up: Overall, App, Content, Fun (Play), Sequences; 3 · Games on the tour: Fun › On the tour's own rows and items */
-  var g=D.guidance,ov=row("Guidance",pseg("D.guidance.on",["true","false"],["On","Off"]),"On: the guide takes the initiative at a pause, one tip at a time, never over a sentence, never while the phone moves. Off: no tips; what the visitor asks for (the ✦ menu, Ask) still answers.")+gdPresetRow()+
-    row("Talkativeness",pseg("D.guidance.talk",GD_TALK_IDS,GD_TALK_IDS.map(function(x){return GD_TALK[x].name})),"One knob over the numbers: it scales the breathing room, At most a minute, At most a visit and each kind's At most a visit. Balanced: the rows' own values. Quiet: the room ×2, the limits ×0.4. Chatty: the room ×0.6, the limits ×1.5. Each row below shows the value in force. The factors, in a table, are in Help below.")+
-    '<div class="note gdtalk">'+esc(gdTalkWords())+'</div>'+gdHelpHtml()+
-    row("Breathing room (s)",pslider("D.guidance.breathing",5,60,1)+gdForceNote(g.breathing," s",true),"Seconds between any two tips, from the end of one to the start of the next (an Essential item skips it). Doubled after three ignored in a row (below).")+
-    row("Cue room (s)",pslider("D.guidance.cueRoom",0,30,1),"Seconds between a tip and a card cue (a hint on the card: the grabber's nudge, the bar's ring…), either way: from the end of a tip to a cue, and from the end of a cue to a tip. Shorter than the breathing room: a cue is a small movement on the element, no bubble, no mascot. Two cues follow each other with no room, one at a time. 0: none (still never at once).")+
-    row("At most a minute",pslider("D.guidance.perMinute",1,6,1)+gdForceNote(g.perMinute,"",false),"Tips that may start in any 60 s (an Essential item skips it). Talkative scripts meet it; most visits never do.")+
-    row("At most a visit",pslider("D.guidance.perVisit",5,60,1)+gdForceNote(g.perVisit,"",false),"Tips in one visit, all kinds together (an Essential item skips it). A kind has its own cap below.")+
-    row("Freshness (s)",pslider("D.guidance.freshTau",30,600,10),"Seconds (τ) to recover. An item just shown scores ×0, then recovers: 1 − e^(−t/τ) (after τ: ×0.63, after 2τ: ×0.86). So a tip that was just seen yields to another when both are due.")+gdMixHtml()+
-    row("Ignored three in a row",pseg("D.guidance.learnIgnore",["true","false"],["Double the breathing room","Off"]),"Three tips in a row whose time ran out (never tapped, never swiped): the breathing room doubles for the visit (six: ×4, no more). A tip acted on brings it back. The opening's time running out is not ignoring.")+
+  var g=D.guidance,ov=row("Guidance",pseg("D.guidance.on",["true","false"],["On","Off"]),"On: the guide takes the initiative at a pause, one tip at a time, never over a sentence, never while the phone moves. Off: no tips; what the visitor asks for (the ✦ menu, Ask) still answers.")+gdTalkHtml()+
+    row("Remember across visits",pseg("D.guidance.remember",["true","false"],["On","Off"]),"On: the visitor's memory stays on the phone from visit to visit (what is done stays done; the opening says Welcome back; the stage counts from 5 min). Off, for kiosks and demos: every visit starts as a first visit. A visit ends after 30 min away.")+
+    row("Show less",pseg("D.guidance.showLess",["true","false"],["On an App tip","Off"]),"A small Show less link at the end of an App tip's words (how to use the app: never a Content or Fun tip, never a cue), on their last row (a row of its own only when that row is full), its tap area 48 px without making the bubble taller. A tap opens the Tips levels, All · Essentials only · Off, the current one marked: the same choice as Settings › The guide › Tips, one value. Not in the first pages. Its word is below.")+
+    row("Cue room (s)",pslider("D.guidance.cueRoom",0,30,1),"Seconds between a tip and a card cue (a hint on the card: the grabber's nudge, the bar's ring…), either way: from the end of a tip to a cue, and from the end of a cue to a tip. Its own room, beside the pace: a cue is a small movement on the element, no bubble, no mascot. Two cues follow each other with no room, one at a time. 0: none (still never at once).")+
+    row("Freshness (s)",pslider("D.guidance.freshTau",30,600,10),"Seconds (τ) to recover. An item just shown scores ×0, then recovers: 1 − e^(−t/τ) (after τ: ×0.63, after 2τ: ×0.86). So a tip that was just seen yields to another when both are due.")+
+    row("Ignored three in a row",pseg("D.guidance.learnIgnore",["true","false"],["Double the pace","Off"]),"Three tips in a row whose time ran out (never tapped, never swiped): the pace doubles for the visit (a tip at most every 2N s) (six: ×4, no more). A tip acted on brings it back. The opening's time running out is not ignoring.")+
     row("After a dismissal",pseg("D.guidance.learnDismiss",["true","false"],["Wait longer","Off"]),"A tip swiped away: an App tip waits ×3 its Again after; a Content item rests its whole group 5 min.")+
     row("Fewer like this?",pseg("D.guidance.fewer",["true","false"],["Offered on a long press","Off"]),"A long press on a tip asks Fewer like this? Fewer: its group rests for the rest of the visit. Keep: the tip stays. Its words are below.")+
-    row("Show less",pseg("D.guidance.showLess",["true","false"],["On an App tip","Off"]),"A small Show less link at the end of an App tip's words (how to use the app: never a Content or Fun tip, never a cue), on their last row (a row of its own only when that row is full), its tap area 48 px without making the bubble taller. A tap opens the Tips levels, All · Essentials only · Off, the current one marked: the same choice as Settings › The guide › Tips, one value. Not in the first pages. Its word is below.")+
-    row("Remember across visits",pseg("D.guidance.remember",["true","false"],["On","Off"]),"On: the visitor's memory stays on the phone from visit to visit (what is done stays done; the opening says Welcome back; the stage counts from 5 min). Off, for kiosks and demos: every visit starts as a first visit. A visit ends after 30 min away.")+
     '<div class="sub2">The long press · its words (Languages &amp; Terms, owned here)</div>'+txPanel("gd:overall");
   var gs="";D.guidance.kinds.forEach(function(k,ki){var kp="D.guidance.kinds."+ki+".",inner=row("On",pseg(kp+"on",["true","false"],["On","Off"]),"Off: none of the "+k.name+" items show (each keeps its own On)."+(k.groups.some(function(x){return x.tour})?" Off turns the games on the tour off too (3 · Games on the tour).":""))+
-      row("At most a visit",pslider(kp+"cap",1,40,1)+gdForceNote(k.cap,"",false),"The "+k.name+" items in one visit, all together (an Essential item skips it). Talkativeness scales it (the value in force below).")+
-      row("Gap (s)",pslider(kp+"gap",0,k.id==="fun"?600:180,k.id==="fun"?10:5),"Seconds from the end of one "+k.name+" item to the start of the next (0: only the breathing room). An Essential item skips it.")+
       '<div class="note gdmix">'+esc(gdKindWords(k))+'</div>'+
       (k.solemnOff?'<div class="note gdsolemn"><b>Solemn points: off.</b> '+esc("Fun never shows on a Solemn point (Places › Identity › Solemn point): no game, no joke, no hunt invitation, no seasonal line. Fixed for the kind, not an option; Why not now? says “a Solemn point: no fun here”. Calm (a mascote › Liveliness) allows only its items without Lively only.")+'</div>':"");
     if(k.groups.some(function(g){return g.seq}))inner+='<div class="note gdseqnote">Its sequences (In order: '+esc(k.groups.filter(function(g){return g.seq}).map(function(g){return g.name}).join(", "))+') are in Sequences, below.</div>';
@@ -315,11 +306,11 @@ on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
         '<div class="note">'+(g.mode==="order"?"In order: an item waits until the one before it has shown this visit.":g.id==="card"?"Each cue on its own, at the moment its feature is in reach, taking turns with the tips (one at a time, the cue room between them). Card Controls › Hints shows them as a view.":"Each item on its own.")+' A row: On, its name, importance (●), how often, ▸ Show now; open it for its groups.</div>'+
         row("On",pseg(gp+"on",["true","false"],["On","Off"]),"Off: none of "+g.name+"'s items show (each keeps its own On)."+(g.id==="inview"?" Ask the mascot › Ask about the view › The mascot comments shows this switch's state, read only, with a link here.":""))+
         row("Weight",pslider(gp+"weight",0,2,0.1),"×: this group's items' scores against the others' (1: as they are; 0: they never win).")+
-        row("At most a visit",pslider(gp+"cap",0,40,1),"The "+g.name+" items in one visit, all together (0: no cap of its own; "+(g.id==="card"?"a cue is not a tip, so "+k.name+"'s cap does not count it":k.name+"'s "+k.cap+" still holds")+"). An Essential item skips it.")+
-        row("Gap (s)",pslider(gp+"gap",0,k.id==="fun"?600:120,k.id==="fun"?10:1),"Seconds from the end of one "+g.name+" item to the start of the next. 0: "+(g.id==="card"?"none: two cues follow each other with no room":"as the kind ("+k.name+"'s "+k.gap+" s)")+"; more: the group's own, in place of the kind's. The breathing room between any two tips ("+D.guidance.breathing+" s) still holds.")+
+        row("At most a visit",pslider(gp+"cap",0,40,1),"The "+g.name+" items in one visit, all together (0: no cap of its own). An Essential item skips it.")+
+        row("Gap (s)",pslider(gp+"gap",0,k.id==="fun"?600:120,k.id==="fun"?10:1),"Seconds from the end of one "+g.name+" item to the start of the next. 0: "+(g.id==="card"?"none: two cues follow each other with no room":"none of its own")+". The pace between any two tips (Overall › Talkativeness) still holds.")+
         items.map(gdItemRow).join(""),3)});
     gs+=fo("gd:"+k.id,esc(k.name)+' <span class="sub">· '+gdKindSub(k)+'</span>'+(k.solemnOff?' '+badge("gdsolb","Solemn points: off"):""),null,inner,2)});gs+=gdSeqFo();
-  var g4=innerOf(d,"gt4");if(g4)g4.innerHTML=fo("gd:overall",'Overall <span class="sub">· on, the breathing room, the limits, the learning and the memory</span>',null,ov,2)+gs;
+  var g4=innerOf(d,"gt4");if(g4)g4.innerHTML=fo("gd:overall",'Overall <span class="sub">· on, Talkativeness, the memory, the visitor\'s controls and the learning</span>',null,ov,2)+gs;
   var gg=innerOf(d,"gd:g:ontour");if(gg){gg.innerHTML=gdGamesHtml();var og=gdGroupById("ontour"),gf=gg.parentElement,gs2=gf&&gf.querySelector(":scope > summary .sp");
     /* the group's tags: its chip on its header, its foldout dimmed with its reason when the scope bar leaves it out (merge P3.5b7) */
     if(og&&gs2){gs2.insertAdjacentHTML("beforebegin",kTagMarks(og));if(kTagWhy(og))gf.classList.add("tagdim")}}
@@ -362,7 +353,7 @@ function gdDemoShow(it,ms,o){if(it.form==="cue"){cuePlace(it.id);return gdStart(
   /* a per-point item: the one of the point in the middle now */
   if(it.base){var m=gdItemNow(it.base);if(m)it=m}
   return gdStart(it,"the Editor's demo",Object.assign({pull:true,ms:ms},o||{}))}
-var GD_FIELD_CHIP={essential:function(it){return it.essential?"Essential: it skips the breathing room":"Not Essential: it waits for the breathing room ("+gdRoomNow()+" s)"},
+var GD_FIELD_CHIP={essential:function(it){return it.essential?"Essential: it skips the pace":"Not Essential: it keeps the pace (a tip at most every "+gdPace()+" s)"},
   doneWhen:function(it){return it.doneWhen?"Done when "+GD_EVENTS[it.doneWhen]+": then never again":"Never done: only Shows and Again after limit it"},
   importance:function(it){return"Importance "+it.importance+" of 5: when two are due, the higher scores more"}};
 function gdDemoItem(id,field){var my=gdDemoBegin(),it=gdItemNow(id);if(!it)return;
@@ -371,19 +362,19 @@ function gdDemoItem(id,field){var my=gdDemoBegin(),it=gdItemNow(id);if(!it)retur
 /* Shows and Again after: the item, the ×10 countdown to its next time, the item again, then how often in words */
 function gdDemoTwice(id){var my=gdDemoBegin(),it=gdItemNow(id);if(!it)return;
   if(!it.on){gdChip("Off: the "+it.label+" never shows");gdDemoEnd(my,3500);return}
-  var once=it.shows==="once"||it.shows==="visit",gap=+it.again>0?+it.again:gdRoomNow(),why=+it.again>0?"Again after "+it.again+" s":"Breathing room "+gdRoomNow()+" s";
+  var once=it.shows==="once"||it.shows==="visit",gap=+it.again>0?+it.again:gdPace(),why=+it.again>0?"Again after "+it.again+" s":"The pace "+gdPace()+" s";
   gdDemoShow(it,2600);gdChip("×10 · shown 1"+(it.shows==="upto"||it.shows==="until"?" of "+it.max:"")+" this visit");
   G.gd.demoT=setTimeout(function(){if(!gdDemoLive(my))return;gdStop("the demo");
     if(once){gdChip(it.shows==="once"?"Once ever: never again for this visitor":"Once a visit: again at the next visit");gdDemoEnd(my,3500);return}
     var left=gap;gdChip("×10 · "+why+": "+left+" s");G.gd.demoI=setInterval(function(){if(!gdDemoLive(my)){clearInterval(G.gd.demoI);return}left--;
       if(left>0){gdChip("×10 · "+why+": "+left+" s");return}clearInterval(G.gd.demoI);gdDemoShow(it,2600);
       gdChip("×10 · shown 2"+(it.shows==="upto"||it.shows==="until"?" of "+it.max:"")+" this visit");G.gd.demoT=setTimeout(function(){if(!gdDemoLive(my))return;gdStop("the demo");gdChip(gdHowOften(it));gdDemoEnd(my,3200)},2800)},100)},2800)}
-/* Overall: Guidance On shows the first tip (Off: a chip says none); Breathing room: one tip, the ×10 countdown, the next */
+/* Overall: Guidance On shows the first tip (Off: a chip says none); the pace: one tip, the ×10 countdown, the next */
 function gdDemoOverall(f){var my=gdDemoBegin(),its=gdItems().filter(function(x){return x.on});
   if(!D.guidance.on||!its.length){gdChip("Guidance Off: no tips (the ✦ and Ask still answer)");gdDemoEnd(my,3500);return}
   if(f==="on"||its.length<2){var c=gdDemoShow(its[0]);gdChip("Guidance On: a tip at a pause, one at a time");gdDemoEnd(my,Math.max(3500,c.until-c.at+300));return}
-  var left=gdRoomNow();gdDemoShow(its[0],2600);G.gd.demoT=setTimeout(function(){if(!gdDemoLive(my))return;gdStop("the demo");gdChip("×10 · Breathing room: "+left+" s");
-    G.gd.demoI=setInterval(function(){if(!gdDemoLive(my)){clearInterval(G.gd.demoI);return}left--;if(left>0){gdChip("×10 · Breathing room: "+left+" s");return}
+  var pace=gdPace(),left=Math.max(0,pace-3);gdDemoShow(its[0],2600);gdChip("×10 · a tip at most every "+pace+" s ("+scopeOptsName("D.guidance.pace",scopeNow())+")");G.gd.demoT=setTimeout(function(){if(!gdDemoLive(my))return;gdStop("the demo");gdChip("×10 · the pace: "+left+" s");
+    G.gd.demoI=setInterval(function(){if(!gdDemoLive(my)){clearInterval(G.gd.demoI);return}left--;if(left>0){gdChip("×10 · the pace: "+left+" s");return}
       clearInterval(G.gd.demoI);gdDemoShow(its[1],2600);gdChip("×10 · then the next tip");gdDemoEnd(my,3000)},100)},2800)}
 /* the round 2 demos: a sequence of steps on the ×10 clock (show an item, a chip, a countdown, an action), each step ended by a newer demo */
 function gdDemoRun(my,steps,i){i=i||0;if(!gdDemoLive(my))return;if(i>=steps.length){gdDemoEnd(my,0);return}var s=steps[i];
@@ -396,17 +387,12 @@ function gdOnItems(kind){return gdItems().filter(function(x){return x.on&&x.grou
 /* a tip on the bubble, swiped away as a finger does (the demo's own: no memory) */
 function gdDemoSwipe(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return;if(motionOf("travel")==="play"){b.style.transition="translate var(--ts-duration-slow) var(--ts-ease), opacity var(--ts-duration-slow) var(--ts-ease)";b.style.translate=Math.round(ph.offsetWidth*.6)+"px 0px";b.style.opacity=".2"}setTimeout(function(){gdSwipe(1)},motionMs("slow"))}
 var GD_DEMO_ROWS={
-  perMinute:function(){var n=gdLimitNow(D.guidance.perMinute),its=gdOnItems(),st=[];for(var k=0;k<=n&&its.length;k++){var it=its[k%its.length];
-      if(k===n){st.push({count:Math.max(5,60-n*4),label:"At most "+n+" a minute, the next tip"});st.push({show:it.id,chip:"×10 · then the next tip: a new minute"})}
-      else st.push({stop:true,show:it.id,ms:1800,chip:"×10 · tip "+(k+1)+" of at most "+n+" in this minute",wait:2000})}return st},
-  perVisit:function(){var its=gdOnItems(),all=gdItems().reduce(function(a,o){return a+gdVisitOf(P.gdVisitor,o.id).shown},0);
-    return[{show:its[0]&&its[0].id,chip:"At most "+gdLimitNow(D.guidance.perVisit)+" a visit: "+all+" shown so far this visit",wait:3000},{stop:true,chip:"After "+gdLimitNow(D.guidance.perVisit)+": quiet until the next visit (an Essential item still shows)",wait:2800}]},
   freshTau:function(){var tau=+D.guidance.freshTau,its=gdOnItems(),f=function(t){return gdN(1-Math.exp(-t/tau))},id=its[0]&&its[0].id;
     return[{show:id,chip:"Freshness: just shown, it scores ×0.00",wait:2200},{stop:true,chip:"×10 · after 30 s: ×"+f(30),wait:1000},{chip:"×10 · after τ = "+tau+" s: ×"+f(tau),wait:1000},{chip:"×10 · after 2τ: ×"+f(2*tau),wait:1000},{show:id,chip:"Fresh again: it scores in full",wait:2600}]},
-  learnIgnore:function(){var its=gdOnItems().filter(function(x){return!x.essential}),br=gdRoomNow();if(!its.length)return[{chip:"No tip to ignore"}];
-    if(D.guidance.learnIgnore===false)return[{show:its[0].id,chip:"Off: three ignored in a row change nothing",wait:3000},{stop:true,count:br,label:"Breathing room"}];
+  learnIgnore:function(){var its=gdOnItems().filter(function(x){return!x.essential}),br=gdPace();if(!its.length)return[{chip:"No tip to ignore"}];
+    if(D.guidance.learnIgnore===false)return[{show:its[0].id,chip:"Off: three ignored in a row change nothing",wait:3000},{stop:true,count:br,label:"The pace"}];
     var st=[];[0,1,2].forEach(function(k){st.push({stop:true,show:its[k%its.length].id,ms:1400,chip:"×10 · ignored "+(k+1)+" in a row (its time ran out)",wait:1700})});
-    st.push({stop:true,count:br*2,label:"Breathing room ×2 after 3 ignored"});st.push({show:its[0].id,chip:"A tap on a tip brings the breathing room back to "+br+" s"});return st},
+    st.push({stop:true,count:br*2,label:"The pace ×2 after 3 ignored"});st.push({show:its[0].id,chip:"A tap on a tip brings the pace back to "+br+" s"});return st},
   learnDismiss:function(){var it=gdOnItems("app").filter(function(x){return+x.again>0})[0]||gdOnItems()[0];if(!it)return[];var on=D.guidance.learnDismiss!==false;
     return[{show:it.id,ms:4000,chip:"A swipe away: dismissed",wait:1300},{fn:gdDemoSwipe,wait:700},{count:on?3*it.again:+it.again,label:on?"Dismissed: Again after ×3":"Off: Again after as it is"},
       {show:it.id,chip:on?"An App tip waits ×3; a Content item rests its group 5 min":"Off: a dismissal changes nothing"}]},
@@ -419,12 +405,7 @@ var GD_DEMO_ROWS={
     return[{chip:"×10 · Leave for 31 min: the visit ends",wait:1500},{show:op&&op.on?"opening":null,o:{ret:on},chip:on?"On: Welcome back (a returning visitor, the stage from 5 min)":"Off: a first visit again (nothing remembered)",wait:3400}]}};
 function gdDemoKind(ki,f){var k=D.guidance.kinds[ki];if(!k)return;var its=gdOnItems(k.id);
   if(f==="on"){if(!k.on||!its.length){gdDemo([{chip:k.name+" Off: none of its items show",wait:3200}]);return}gdDemo([{show:its[0].id,chip:k.name+" On: its items take part in the score",wait:3200}]);return}
-  if(!its.length){gdDemo([{chip:k.name+": no item is On",wait:3000}]);return}
-  if(f==="cap"){var n=its.reduce(function(a,o){return a+gdVisitOf(P.gdVisitor,o.id).shown},0);gdDemo([{show:its[0].id,chip:k.name+": at most "+gdLimitNow(k.cap)+" a visit ("+n+" so far)",wait:3200}]);return}
-  if(!(+k.gap>0)){gdDemo([{show:its[0].id,chip:k.name+": no gap of its own, only the breathing room",wait:3200}]);return}
-  /* the kind's gap holds for the items whose group has no gap of its own */
-  var kg=its.filter(function(x){return!(x.groupGap>0)});if(kg.length)its=kg;
-  gdDemo([{show:its[0].id,chip:"×10 · a "+k.name+" item",wait:2200},{stop:true,count:+k.gap,label:k.name+"'s gap"},{show:(its[1]||its[0]).id,chip:"×10 · then the next "+k.name+" item"}])}
+}
 function gdDemoGroup(ki,gi){var g=D.guidance.kinds[ki]&&D.guidance.kinds[ki].groups[gi];if(!g)return;var it=g.items.map(gdItemNow).filter(function(x){return x&&x.on})[0];
   if(!it){gdDemo([{chip:g.name+": no item is On",wait:3000}]);return}
   var r=gdCheck(it,gdItems(),P.gdVisitor,Object.assign(gdContext(),{onWall:true,stillSince:-Infinity,movedAt:null,touchAt:null,showing:null,speaking:false,demo:false,panel:null}),gdNow());
@@ -435,8 +416,8 @@ function gdDemoGroupField(ki,gi,f){var k=D.guidance.kinds[ki],g=k&&k.groups[gi];
   if(!its.length){gdDemo([{chip:g.name+": no item is On",wait:3000}]);return}var a=gdItemNow(its[0].base||its[0].id);
   if(f==="on"){gdDemo([{show:a.id,chip:g.name+" On: its items take part in the score",wait:3200}]);return}
   if(f==="cap"){var n=its.reduce(function(s,o){return s+gdVisitOf(P.gdVisitor,o.id).shown},0);
-    gdDemo([{show:a.id,chip:+g.cap>0?g.name+": at most "+g.cap+" a visit ("+n+" so far)":g.name+": no cap of its own ("+(g.id==="card"?"a cue is not a tip: "+k.name+"'s cap does not count it":k.name+"'s "+k.cap+" a visit holds")+")",wait:3200}]);return}
-  if(!(+g.gap>0)){gdDemo([{show:a.id,chip:g.id==="card"?g.name+": no gap: two cues follow each other, one at a time":g.name+": no gap of its own, as the kind ("+k.name+"'s "+k.gap+" s)",wait:3200}]);return}
+    gdDemo([{show:a.id,chip:+g.cap>0?g.name+": at most "+g.cap+" a visit ("+n+" so far)":g.name+": no cap of its own",wait:3200}]);return}
+  if(!(+g.gap>0)){gdDemo([{show:a.id,chip:g.id==="card"?g.name+": no gap: two cues follow each other, one at a time":g.name+": no gap of its own, only the pace",wait:3200}]);return}
   var b=its.filter(function(x){return x.id!==a.id})[0]||a;
   gdDemo([{show:a.id,chip:"×10 · a "+g.name+" item",wait:2200},{stop:true,count:+g.gap,label:g.name+"'s gap"},{show:b.id,chip:"×10 · then the next "+g.name+" item"}])}
 /* Lines per point: the remark of the point in the middle, with the line it says */
@@ -450,14 +431,14 @@ function gdDemoPokes(id){var it=gdItemNow(id),d=D.guidance.items[id];if(!it)retu
 function gdDemoIdle(id){var it=gdItemNow(id),d=D.guidance.items[id];if(!it)return;
   if(!(+d.idleFor>0)){gdDemo([{chip:"Not by idle (0)"+(+d.pokes>0?": only after "+d.pokes+" pokes on the mascot":""),wait:3000}]);return}
   gdDemo([{count:+d.idleFor,label:"Idle: no touch, the phone still"},{show:it.id,chip:"After "+d.idleFor+" s idle: the ✦ tip",wait:3400}])}
-function gdDemoAlong(id){var it=gdItemNow(id);if(!it)return;var kw=it.kindMix||gdMix(it.kind),w=function(s){return it.along==="steady"?kw[1]/100:gdCurve(kw,s)/100*gdCurve(GD_CURVE[it.along]||GD_CURVE.kind,s)},lab=(GD_ALONG.filter(function(a){return a[0]===it.along})[0]||[0,""])[1];
+function gdDemoAlong(id){var it=gdItemNow(id);if(!it)return;var kw=it.kindRatio||gdRatio(it.kind),w=function(s){return it.along==="steady"?gdRatioAt(kw,0.5)/100:gdRatioAt(kw,s)/100*gdCurve(GD_CURVE[it.along]||GD_CURVE.kind,s)},lab=(GD_ALONG.filter(function(a){return a[0]===it.along})[0]||[0,""])[1];
   gdDemo([{chip:"×10 · "+lab+": on arrival (s 0) ×"+gdN(w(0)),wait:1100},{chip:"×10 · "+lab+": a third in (s 0.3) ×"+gdN(w(0.3)),wait:1100},{chip:"×10 · "+lab+": at the end (s 1) ×"+gdN(w(1)),wait:1100},
     {show:it.on?id:null,chip:"Along the visit, "+lab.toLowerCase()+": "+gdAlongWords(it),wait:3200}])}
 function gdDemoTour(id){var it=gdItemNow(id);if(!it)return;var my=gdDemoBegin();gdChip(it.duringTour==="between"?"During a tour · Between steps: the "+it.label+" may show at a pause between two steps":"During a tour · Never: the "+it.label+" waits for the tour to end");gdDemoEnd(my,4200)}
 var GD_DEMOS={"D.guidance.on":{wall:true,act:function(){gdDemoOverall("on")},ringAfter:600,ring:".gdbub|.gdchip"},
-  "D.guidance.breathing":{wall:true,act:function(){gdDemoOverall("breathing")},ringAfter:600,ring:".gdbub|.gdchip"}};
+  "D.guidance.pace":{wall:true,act:function(){gdDemoOverall("pace")},ringAfter:600,ring:".gdbub|.gdchip"}};
 Object.keys(GD_DEMO_ROWS).forEach(function(f){GD_DEMOS["D.guidance."+f]={wall:true,act:function(){gdDemo(GD_DEMO_ROWS[f]())},ringAfter:600,ring:".gdbub|.gdchip"}});
-D.guidance.kinds.forEach(function(k,ki){var kp="D.guidance.kinds."+ki+".";["on","cap","gap"].forEach(function(f){GD_DEMOS[kp+f]={wall:true,wait:0,act:function(){gdDemoKind(ki,f)},ringAfter:60,ring:".gdbub|.gdchip"}});
+D.guidance.kinds.forEach(function(k,ki){var kp="D.guidance.kinds."+ki+".";["on"].forEach(function(f){GD_DEMOS[kp+f]={wall:true,wait:0,act:function(){gdDemoKind(ki,f)},ringAfter:60,ring:".gdbub|.gdchip"}});
   k.groups.forEach(function(g,gi){var gp=kp+"groups."+gi+".";if(g.launch){GD_DEMOS[gp+"on"]={wall:true,wait:0,act:function(){gdDemoPagesOn()},ringAfter:400,ring:".gdpages|.gdchip"};return}if(g.pulled&&g.id==="howto"){GD_DEMOS[gp+"on"]={act:function(){gdDemoHow("on")},ringAfter:1100,ring:".gfocus|.gdchip"};
       GD_DEMOS[gp+"inSettings"]={stop:"half",act:function(){gdDemoHow("settings")},ringAfter:500,ring:".vhow|.vset"};GD_DEMOS[gp+"inMenu"]={wall:true,act:function(){gdDemoHow("menu")},ringAfter:500,ring:'[data-gbgo="how"]|.gbmenu'};return}
     GD_DEMOS[kp+"groups."+gi+".weight"]={wall:true,wait:0,act:function(){gdDemoGroup(ki,gi)},ringAfter:60,ring:".gdbub|.gdchip"};
@@ -494,63 +475,44 @@ function gdDemoHow(f){var my=gdDemoBegin(),g=gdGroupById("howto");
 /* (round 7) an item's, a group's and a kind's demo show their tip in the same frame: no wait before or after (the Fun rows doubled the
    Guide tab's rows; a second a row was 3 minutes of the tests) */
 rowDemos(GD_DEMOS);
-/* ----- round 5: Overall's Preset, Talkativeness and the Mix along the visit; 6 · Test › Simulate a visit ----- */
-COMP["gd:mix"]=["Guide","The mascot speaks up › Overall › Mix along the visit"];FOCUS["gd:mix"]=["card","#wall","closed"];COMP["gd:help"]=["Guide","The mascot speaks up › Overall › Help"];FOCUS["gd:help"]=["card","#wall","closed"];
+/* ----- round 5: 6 · Test › Simulate a visit (Overall › Talkativeness's rows re-run it: merge P3.5b7c) ----- */
 COMP["gd:sim"]=["Guide","Test › Simulate a visit"];FOCUS["gd:sim"]=["card","#wall","closed"];
 /* the Editor's own state of the simulator: the scripted visitor, the speed (Instant: the whole 20 min at once) */
 LAB.gdSim="first";LAB.gdSpeed="instant";
 G.gd.sim={t:0,upto:GD_SIM_MS,playI:0,cache:{},set:null,prev:null,shown:null};
-/* the value in force under a row (Talkativeness) */
-function gdForceNote(v,unit,room){return'<div class="gdforce">'+esc(gdForceWords(v,unit,room))+'</div>'}
-function gdTalkWords(){var t=gdTalk();return D.guidance.talk==="balanced"||!GD_TALK[D.guidance.talk]?"Balanced: the rows' own values are in force.":t.name+": the breathing room ×"+t.room+", the limits ×"+t.limits+" (each row below shows its value in force)."}
-/* the Preset row: the preset in force (Custom once a value differs from the one last chosen: listed only then, it is a state, not a
-   choice), Custom's changes in words */
-function gdPresetRow(){var now=gdPresetNow(),base=D.guidance.preset,diff=gdPresetDiff(base),why=(GD_PRESET_WHY[now]||"");
-  return row("Guidance level",sel("@D.guidance.preset",GD_PRESET_IDS.concat(now==="custom"?[["custom","Custom"]]:[]),now),"A preset writes the Overall and kind values (Talkativeness, the breathing room, the limits, each kind's cap and gap, the Mix along the visit, Remember across visits), never the items. A change to any of them by hand makes it Custom, which lists its changes. Each audience sets its own (App › Profiles › Audience › Guidance preset). Each preset's values are in Help below.")+
-    '<div class="note gdpreset'+(now==="custom"?" custom":"")+'">'+esc(now==="custom"?"Custom, changed from "+gdPresetName(base)+": "+diff.join(" · ")+".":gdPresetName(now)+": "+why)+'</div>'}
-/* Help: the presets' table and Talkativeness's factors, read from their tables (GD_PRESETS, GD_TALK) */
-function gdHelpHtml(){var Pl=GD_PRESET_IDS,now=gdPresetNow(),g=D.guidance,cell=function(x){return'<td>'+esc(x)+'</td>'},mx=function(m){return(m||[0,0,0]).join(" / ")};
-  var rows=[["Talkativeness",function(p){return GD_TALK[p.talk].name}],["Breathing room",function(p){return p.breathing+" s"}],["At most a minute",function(p){return p.perMinute}],["At most a visit",function(p){return p.perVisit}],
-    ["App: at most a visit, gap",function(p){return p.kinds.app.cap+", "+p.kinds.app.gap+" s"}],["Content: at most a visit, gap",function(p){return p.kinds.content.cap+", "+p.kinds.content.gap+" s"}],["Fun: at most a visit, gap",function(p){return p.kinds.fun?p.kinds.fun.cap+", "+p.kinds.fun.gap+" s":"–"}],
-    ["Mix: App",function(p){return mx(p.mix.app)}],["Mix: Content",function(p){return mx(p.mix.content)}],["Mix: Fun",function(p){return mx(p.mix.fun)}],["Remember across visits",function(p){return p.remember?"On":"Off"}]];
-  var pt='<table class="tbl gdhelp"><thead><tr><th></th>'+Pl.map(function(p){return'<th'+(p[0]===now?' class="on"':'')+'>'+esc(p[1])+'</th>'}).join("")+'</tr></thead><tbody>'+
-    rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td>'+Pl.map(function(p){return cell(r[1](GD_PRESETS[p[0]]))}).join("")+'</tr>'}).join("")+'</tbody></table>'+
-    '<div class="note">'+Pl.map(function(p){return"<b>"+esc(p[1])+"</b>: "+esc(GD_PRESET_WHY[p[0]])}).join("<br>")+'</div>';
-  var force=function(id){var t=GD_TALK[id],l=function(v){v=+v||0;return v>0?Math.max(1,Math.round(v*t.limits)):0};return Math.round(+g.breathing*t.room)+" s · "+l(g.perMinute)+" a minute · "+l(g.perVisit)+" a visit · App "+l(g.kinds[0].cap)+", Content "+l(g.kinds[1].cap)+(g.kinds[2]?", Fun "+l(g.kinds[2].cap):"")};
-  var tt='<table class="tbl gdhelp"><thead><tr><th></th>'+GD_TALK_IDS.map(function(id){return'<th'+(id===g.talk?' class="on"':'')+'>'+GD_TALK[id].name+'</th>'}).join("")+'</tr></thead><tbody>'+
-    '<tr><td>The breathing room</td>'+GD_TALK_IDS.map(function(id){return cell("×"+GD_TALK[id].room)}).join("")+'</tr>'+
-    '<tr><td>The limits: At most a minute, At most a visit, each kind\'s At most a visit</td>'+GD_TALK_IDS.map(function(id){return cell("×"+GD_TALK[id].limits)}).join("")+'</tr>'+
-    '<tr><td>With the rows as they are now</td>'+GD_TALK_IDS.map(function(id){return cell(force(id))}).join("")+'</tr></tbody></table>'+
-    '<div class="note">Read in words: Quiet waits twice as long between two tips and allows fewer than half as many (rounded to a whole tip, at least 1); Chatty waits a little over half as long and allows half again as many. Judged with Simulate a visit: Chatty cannot add what there is not to say (the same tips, sooner); Quiet spaces them and its caps cut the remarks.</div>';
-  return fo("gd:help",'Help <span class="sub">· the guidance levels and Talkativeness, in words</span>',null,gdWideRow("The presets: what each writes",pt,"Each preset writes Talkativeness, the room, the limits, the kinds' caps and gaps, the Mix and Remember (never the items). Read from GD_PRESETS.")+gdWideRow("Talkativeness: its factors",tt,"How each level scales the breathing room and the limits, with the rows as they are now. Read from GD_TALK."),3)}
-/* a row whose content takes the row's whole width, its label above it (a table: Help, the Mix) */
-function gdWideRow(label,html,h){return rowCls("gdwide",label,html,h)}
-/* Mix along the visit: the 3 × 3 table (the kinds' weights at s = 0 / 0.3 / 1) and its curve (straight lines between the points). Unity:
-   an IMGUI table of IntFields and a Painter2D curve in the POI Editor's window */
+/* a row whose content takes the row's whole width, its label above it (a table: the ratio, a visit's details) */
+function gdWideRow(label,html,h,mark){return rowCls("gdwide",label,html,h,mark)}
+/* ----- Overall › Talkativeness (merge P3.5b7c, call 45): how much the mascot speaks, two configs, each a cell by Audience × Visit length
+   (guidance/catalog.js): the rows show and write the scope bar's cell (pvBar, scopeSet at the bar), "varies" when the cells differ
+   (editor/kit.js kVaries). Unity: two rows of GuidanceSettings in the POI Editor (an IntSlider; a 3 × 2 IntField table with a
+   Painter2D line chart), each value by Audience × Visit length ----- */
 /* LAB ONLY { the Editor timeline's lane colours (the Guide tab, IMGUI): never in the app */
 var GD_KIND_INK={app:"#E2C36B",content:"#8CC4F5",fun:"#EFA3C0"};
 /* } LAB ONLY */
-function gdMixCurve(){var W=480,H=170,l=46,r=96,t=12,b=26,X=function(s){return l+(W-l-r)*s},Y=function(v){return t+(H-t-b)*(1-v/100)},h='';
-  [0,50,100].forEach(function(v){h+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gdgrid"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="gdax">'+v+' %</text>'});
-  [[0,"arrival"],[0.3,"a third in"],[1,"the end"]].forEach(function(a){h+='<line x1="'+X(a[0])+'" x2="'+X(a[0])+'" y1="'+t+'" y2="'+(H-b)+'" class="gdgrid'+(a[0]===0.3?' dash':'')+'"/><text x="'+X(a[0])+'" y="'+(H-b+15)+'" text-anchor="'+(a[0]===1?"end":a[0]===0?"start":"middle")+'" class="gdax">'+a[1]+'</text>'});
-  var ends=[];GD_MIX_KINDS.forEach(function(k){var m=gdMix(k[0]),pts=[[0,m[0]],[0.3,m[1]],[1,m[2]]],c=GD_KIND_INK[k[0]];
-    h+='<polyline points="'+pts.map(function(p){return X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)}).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="2.5" stroke-linejoin="round"'+(k[0]==="fun"?' stroke-dasharray="5 4"':'')+'/>';
-    pts.forEach(function(p){h+='<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="3.5" fill="'+c+'"/>'});ends.push({y:Y(m[2]),c:c,t:k[1]+" "+m[2]+" %"})});
-  /* the end labels kept 12 px apart */
+/* the ratio's lines for some options: each kind from its start to its end weight (s 0 to 1), the end labels kept 12 px apart */
+function gdRatioCurve(ctx){var W=480,H=150,l=46,r=96,t=12,b=26,X=function(s){return l+(W-l-r)*s},Y=function(v){return t+(H-t-b)*(1-Math.min(100,v)/100)},h='';
+  [0,50,100].forEach(function(v){h+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" class="gdgrid"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" class="gdax">'+v+'</text>'});
+  [[0,"the start"],[1,"the end"]].forEach(function(a){h+='<line x1="'+X(a[0])+'" x2="'+X(a[0])+'" y1="'+t+'" y2="'+(H-b)+'" class="gdgrid"/><text x="'+X(a[0])+'" y="'+(H-b+15)+'" text-anchor="'+(a[0]===1?"end":"start")+'" class="gdax">'+a[1]+'</text>'});
+  var ends=[];GD_RATIO_KINDS.forEach(function(k){var m=gdRatio(k[0],ctx),c=GD_KIND_INK[k[0]];
+    h+='<line x1="'+X(0)+'" y1="'+Y(m[0]).toFixed(1)+'" x2="'+X(1)+'" y2="'+Y(m[1]).toFixed(1)+'" stroke="'+c+'" stroke-width="2.5"'+(k[0]==="fun"?' stroke-dasharray="5 4"':'')+'/>';
+    [[0,m[0]],[1,m[1]]].forEach(function(p){h+='<circle cx="'+X(p[0]).toFixed(1)+'" cy="'+Y(p[1]).toFixed(1)+'" r="3.5" fill="'+c+'"/>'});ends.push({y:Y(m[1]),c:c,t:k[1]+" "+m[1]})});
   ends.sort(function(a,b){return a.y-b.y});for(var i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<12)ends[i].y=ends[i-1].y+12;
   ends.forEach(function(e){h+='<text x="'+(W-r+8)+'" y="'+(e.y+4).toFixed(1)+'" fill="'+e.c+'" class="gdend">'+esc(e.t)+'</text>'});
-  return'<svg class="gdcurve" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="The Mix along the visit: each kind\'s weight from arrival to the end">'+h+'</svg>'}
-function gdMixHtml(){var cols=["On arrival (s 0)","A third in (s 0.3)","At the end (s 1)"];
-  var tb='<table class="tbl gdmixt"><thead><tr><th>Kind</th>'+cols.map(function(c){return'<th>'+c+'</th>'}).join("")+'</tr></thead><tbody>'+GD_MIX_KINDS.map(function(k){var m=gdMix(k[0]),has=D.guidance.kinds.some(function(x){return x.id===k[0]});
-    return'<tr><td><i class="gdsw" style="background:'+GD_KIND_INK[k[0]]+'"></i>'+k[1]+(has?'':'<small>no items yet: round 7 adds them, so it weighs nothing until then</small>')+'</td>'+[0,1,2].map(function(i){var p="@D.guidance.mix."+k[0]+"."+i;
-      return'<td><span class="gdmixc">'+kField('type="number" data-num="'+p+'" min="0" max="100" step="5" value="'+m[i]+'" aria-label="'+k[1]+' '+cols[i]+'"')+' %</span></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
-  return fo("gd:mix",'Mix along the visit <span class="sub">· each kind\'s weight at s = 0 / 0.3 / 1, and its curve</span>',null,
-    gdWideRow("The weights",tb+gdMixCurve(),"The kinds' weights along the visit (s: 0 on arrival, 1 after 15 active minutes or every milestone done): a weight in each item's score, never a quota. App tips also retire by themselves once learned. The order across kinds is this table, never a drag.")+
-    '<div class="note">Each row\'s weight is read back on its kind (App, Content, Fun). A change re-runs Simulate a visit (6 · Test) and its demo shows what moved.</div>',3)}
+  return'<svg class="gdcurve" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="The ratio: each kind\'s weight from the start of the visit to its end">'+h+'</svg>'}
+/* every path of the ratio (its 6 fields) */
+function gdRatioPaths(){var o=[];GD_RATIO_KINDS.forEach(function(k){GD_RATIO_AT.forEach(function(c){o.push("D.guidance.ratio."+k[0]+"."+c[0])})});return o}
+function gdTalkHtml(){var at=scopeBarAt(),on=scopeOptsName("D.guidance.pace",at);
+  var tb='<table class="tbl gdratiot"><thead><tr><th>Kind</th>'+GD_RATIO_AT.map(function(c){return'<th>'+c[1]+'</th>'}).join("")+'</tr></thead><tbody>'+GD_RATIO_KINDS.map(function(k){
+      return'<tr><td><i class="gdsw" style="background:'+GD_KIND_INK[k[0]]+'"></i>'+k[1]+'</td>'+GD_RATIO_AT.map(function(c){var p="D.guidance.ratio."+k[0]+"."+c[0],v=pvBar(p);
+        return'<td><span class="gdratioc">'+(v===""?'<span class="rwarn" title="'+esc(scopeEmptyTip(p,at))+'">&#9888;</span>':"")+kField('type="number" data-num="@'+p+'" min="0" max="100" step="5" value="'+esc(v)+'" aria-label="'+k[1]+' '+c[1]+'"')+'</span></td>'}).join("")+'</tr>'}).join("")+'</tbody></table>';
+  return'<div class="sub2 gdtalkh">Talkativeness <span>· by Audience × Visit length, the scope bar on '+esc(on)+'</span></div>'+
+    row("The pace (s)",pslider("D.guidance.pace",10,180,5),"The most often the mascot may speak: a tip at most every N seconds, from one tip's start to the next (an Essential item skips it; three ignored in a row double it for the visit). Each Audience × Visit length holds its own: set it with the scope bar on that option.",false,kVaries("D.guidance.pace"))+
+    gdWideRow("The ratio",tb+gdRatioCurve(at),"Which kind of tip comes first, from the start of the visit to its end: each kind's weight at the start and at the end, a straight line between (the visit's stage: 0 on arrival, 1 after 15 active minutes or every milestone done). A weight in each item's score, never a quota; an item's own Along the visit shapes it further. Each Audience × Visit length holds its own: set it with the scope bar on that option.",kVaries(gdRatioPaths()))+
+    '<div class="note gdtalkn">In plain words: the pace is the most often the mascot may speak; the ratio weighs which kind of tip comes first, from the start of the visit to its end. The visitor can always ask for fewer: Show less on an App tip, or Settings › The guide › Tips. What keeps a tip from repeating is its own rules (Shows, Again after, Only if, Done when) and the learning.</div>'}
 /* ----- the simulator in the Editor ----- */
 var GD_SIM_QUIET={tour:"a tour",pan:"panning",card:"a card open",panel:"a panel open"};
 /* the settings now, and the ones before the last change (what moved is between them) */
-function gdSimSig(){return JSON.stringify([D.guidance,D.guide.life,LAB.wall,langNow().lang,gdTodayMD(),D.tour.ptJokes,P.profile.audience])}
+function gdSimSig(){return JSON.stringify([D.guidance,D.guide.life,LAB.wall,langNow().lang,gdTodayMD(),D.tour.ptJokes,P.profile.audience,P.profile.length])}
 function gdSimTrack(){var k=G.gd.sim,sig=gdSimSig();if(k.set&&k.set.sig===sig)return;k.prev=k.set;k.set={sig:sig,g:JSON.parse(JSON.stringify(D.guidance)),life:D.guide.life}}
 function gdSimRes(sid,set){var k=G.gd.sim,key=sid+"|"+set.sig;if(!k.cache[key]){if(Object.keys(k.cache).length>24)k.cache={};k.cache[key]=gdSimulate(sid,set)}return k.cache[key]}
 function gdSimNow(sid){gdSimTrack();return gdSimRes(sid||LAB.gdSim,G.gd.sim.set)}
@@ -560,7 +522,13 @@ function gdSimDiff(a,b){var key=function(d){return d.id+"#"+d.n},A={},B={},o={mo
   a.dots.forEach(function(d){A[key(d)]=d});b.dots.forEach(function(d){B[key(d)]=d});
   b.dots.forEach(function(d){var k=key(d),p=A[k];if(!p){o.added.push(d);o.map[k]={add:true};f(d.t)}else if(Math.abs(p.t-d.t)>=1000){o.moved.push({d:d,from:p.t});o.map[k]={from:p.t};f(Math.min(p.t,d.t))}});
   a.dots.forEach(function(d){if(!B[key(d)]){o.gone.push(d);f(d.t)}});o.same=!o.moved.length&&!o.added.length&&!o.gone.length;return o}
-function gdSimChange(){var k=G.gd.sim;if(!k.prev||!k.set)return"";var w=gdPresetWords(gdPresetOf(k.prev.g),gdPresetOf(k.set.g));return w.length?w.join(" · "):k.prev.life!==k.set.life?"Liveliness "+k.set.life+", was "+k.prev.life:"a setting changed"}
+/* Talkativeness's values in a copy of D.guidance, for the phone's options: the pace and each kind's [start, end] */
+function gdTalkOf(g,ctx){var k=scopeKey("D.guidance.pace",ctx||scopeNow()),o={pace:+(g.pace||{})[k]||0};
+  GD_RATIO_KINDS.forEach(function(x){var r=(g.ratio||{})[x[0]]||{};o[x[0]]=[+(r.start||{})[k]||0,+(r.end||{})[k]||0]});return o}
+/* what differs between two sets of Talkativeness's values, in words ("the pace 20 s, was 25 s"; "Content at the start 40, was 25") */
+function gdTalkDiff(a,b){var w=[];if(a.pace!==b.pace)w.push("the pace "+b.pace+" s, was "+a.pace+" s");
+  GD_RATIO_KINDS.forEach(function(k){GD_RATIO_AT.forEach(function(c,i){if(a[k[0]][i]!==b[k[0]][i])w.push(k[1]+" "+c[1].toLowerCase()+" "+b[k[0]][i]+", was "+a[k[0]][i])})});return w}
+function gdSimChange(){var k=G.gd.sim;if(!k.prev||!k.set)return"";var w=gdTalkDiff(gdTalkOf(k.prev.g),gdTalkOf(k.set.g));return w.length?w.join(" · "):k.prev.life!==k.set.life?"Liveliness "+k.set.life+", was "+k.prev.life:"a setting changed"}
 function gdSimMovedWords(prev,cur){if(!prev||G.gd.sim.prev.sig===G.gd.sim.set.sig)return"";var df=gdSimDiff(prev,cur),a=gdSimSum(prev,15),b=gdSimSum(cur,15),lab=function(d){return d.label+(d.n>1?" ("+d.n+")":"")};
   if(df.same)return"Since the last change ("+gdSimChange()+"): nothing moved.";
   var w=df.moved.slice(0,4).map(function(m){return lab(m.d)+" "+gdClock(m.from)+" → "+gdClock(m.d.t)});if(df.moved.length>4)w.push("+"+(df.moved.length-4)+" more moved");
@@ -634,8 +602,7 @@ function gdSimPlay(){var k=G.gd.sim;if(k.playI){gdSimStop();return}if(LAB.gdSpee
 /* the playhead put at a time: a dot showing then goes on the phone */
 function gdSimSeek(t){var k=G.gd.sim;k.t=Math.max(0,Math.min(GD_SIM_MS,t));if(k.upto<k.t)k.upto=k.t;var a=gdSimAt(gdSimNow(),k.t);if(a.dot&&a.dot!==k.shown)gdSimShow(a.dot);gdSimDraw()}
 on("setOpt.answer",function(key,v){if(key==="ui.gdSim"||key==="ui.gdSpeed"){gdSimStop();LAB[key.slice(3)]=v;var k=G.gd.sim;if(key==="ui.gdSim"||v==="instant"){k.t=0;k.upto=GD_SIM_MS;k.shown=null}renderEditor();return true}
-  /* a preset chosen writes its values (Custom keeps them as they are) */
-  if(key==="@D.guidance.preset"){if(v!=="custom")gdPresetWrite(v);renderAll(true);return true}});
+});
 ed.addEventListener("click",function(e){var t=e.target;var pl=t.closest("[data-gdsimplay]");if(pl){e.stopPropagation();gdSimPlay();return}
   var dt=t.closest("[data-gdsimdot]");if(dt){e.stopPropagation();gdSimStop();var res=gdSimNow(),d=res.dots[+dt.dataset.gdsimdot];if(!d)return;G.gd.sim.pick=String(dt.dataset.gdsimn||"").split(",").map(Number);G.gd.sim.t=d.t;gdSimShow(d);gdSimDraw();return}
   var pi=t.closest("[data-gdsimpick]");if(pi){e.stopPropagation();var r2=gdSimNow(),d2=r2.dots[+pi.dataset.gdsimpick];if(!d2)return;G.gd.sim.t=d2.t;gdSimShow(d2);gdSimDraw();return}},true);
@@ -656,12 +623,10 @@ function gdDemoSim(o){o=o||{};var sid=LAB.gdSim||"first",sc=gdSimScript(sid),cur
   var st=[{chip:"×10 · "+(o.label||"Simulated")+" · "+gdClock(t0)+"–"+gdClock(t1)+(df&&df.same?" · nothing moved":""),wait:Math.max(900,dots.length?(dots[0].t-t0)/10:1600)}];
   dots.forEach(function(d,i){var m=df&&df.map[d.id+"#"+d.n],nx=dots[i+1];st.push({fn:function(){gdSimShow(d,true)},chip:"×10 · "+gdClock(d.t)+" · "+gdSimShort(d)+(m&&m.from!=null?" · was "+gdClock(m.from):m&&m.add?" · new":""),wait:Math.max(1300,nx?(nx.t-d.t)/10:1800)})});
   st.push({stop:true,chip:"×10 · 2 min: "+tips+" tip"+(tips===1?"":"s")+(was!=null&&was!==tips?" (were "+was+")":"")+(o.after?" · "+o.after:""),wait:2600});gdDemo(st)}
-/* an audience's Guidance preset (App › Profiles › Audience): that preset simulated against the settings now */
-function gdDemoAudPreset(a){var p=D.app.audiences[a].guidancePreset,g=JSON.parse(JSON.stringify(D.guidance)),keep=D.guidance;D.guidance=g;gdPresetWrite(p);D.guidance=keep;
-  var set={sig:"aud:"+p+"|"+JSON.stringify(g),g:g,life:D.app.audiences[a].mascotLife||D.guide.life};gdDemoSim({set:set,label:AUDN[a]+" → "+gdPresetName(p),after:gdSimSum(gdSimRes(LAB.gdSim||"first",set),15).tips+" in 15 min"})}
-var GD_DEMOS5={"D.guidance.preset":{wall:true,act:function(){gdDemoSim({label:"Preset "+gdPresetName(gdPresetNow())})},ringAfter:600,ring:".gdchip|.gdbub"},
-  "D.guidance.talk":{wall:true,act:function(){gdDemoSim({label:gdTalk().name+": room "+gdRoomNow()+" s, "+gdLimitNow(D.guidance.perMinute)+"/min"})},ringAfter:600,ring:".gdchip|.gdbub"}};
-GD_MIX_KINDS.forEach(function(k){[0,1,2].forEach(function(i){GD_DEMOS5["D.guidance.mix."+k[0]+"."+i]={wall:true,act:function(){gdDemoSim({label:"Mix "+k[1]+" s "+["0","0.3","1"][i]+": "+gdMix(k[0])[i]+" %"})},ringAfter:600,ring:".gdchip|.gdbub"}})});
+/* Talkativeness's ratio: a cell's change re-runs the simulator and the phone plays the two visit-minutes that moved (the pace's own demo
+   is the countdown, gdDemoOverall) */
+var GD_DEMOS5={};
+GD_RATIO_KINDS.forEach(function(k){GD_RATIO_AT.forEach(function(c){var p="D.guidance.ratio."+k[0]+"."+c[0];GD_DEMOS5[p]={wall:true,act:function(){gdDemoSim({label:k[1]+" "+c[1].toLowerCase()+": "+pv(p)})},ringAfter:600,ring:".gdchip|.gdbub"}})});
 rowDemos(GD_DEMOS5);
 /* ----- round 6: the full item form (_3.8 section 3.2's groups: Identity, Words, About, Show, When, How much; gdItemRow above), its named
    warnings, + Add guidance with its templates, Duplicate, Delete with an Undo toast (no popup), drag ≡ to reorder inside a group (the

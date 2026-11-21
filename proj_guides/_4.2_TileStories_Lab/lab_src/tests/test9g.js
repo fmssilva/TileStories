@@ -1,15 +1,16 @@
 // g3 checks (Playwright + the installed Edge): node test9g.js -> PASS/FAIL per check
 // Guidance, round 3 (_3.8 section 8): Azu's remarks and the ✦ hint become items of the one scheduler (their old timers gone).
 // 1. Each rule of the two items alone on gdPick (pure, a fake clock): Content › What's in view (one item a point of the wall: settles in
-// the middle 1.2 s, never while panning, once a visit for each point, the group's gap 7 s standing in for Content's, at most 12 a visit,
+// the middle 1.2 s, never while panning, once a visit for each point, the group's own gap 7 s, at most 12 a visit,
 // the 3 lines in turn and a point with a card's own, the group's On) and App › The wall › The ✦ (after 4 pokes or 25 s idle, Lively
 // only, never on a Solemn point, once a visit, done when the ✦ menu opens, wherever the ✦ is; never both it and Ask about the view in
-// the visit's first minute, the Editor's order); 2. a remark never within the breathing room of a tip, either way, and the yield;
+// the visit's first minute, the Editor's order); 2. a remark keeps the pace after a tip, either way (merge P3.5b7c: a tip at most every
+// N s, from one start to the next), and the yield;
 // 3. on the page: the remark's look (2 lines, 7:1, 0 px over words, light, dark, Portuguese), spoken once the guide has been heard,
 // its taps; the pokes (real clicks on Azu) and the idle (the visit's clock moved by hand); Tap on Azu shows The ✦ at once; the ✦ menu
 // ends it for the visit; the old timers gone; 4. the Editor: the link row in Ask about the view, every new row's demo (the ×10 chip),
 // Why not now? and the Log naming them, the words and their owners; 5. the two new scenes in Ask Azu's console.
-// MUTATE=1 node test9g.js runs it with the breathing room ignored for the remarks: the checks named [breathing] turn red.
+// MUTATE=1 node test9g.js runs it with the pace ignored for the remarks: the checks named [pace] turn red.
 const { chromium, labUrl } = require('./pw');
 const url = labUrl('#probe');
 (async () => {
@@ -20,11 +21,11 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(Math.min(ms, 500));
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await R(src)) return true; await W(60); } return false; };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  if (process.env.MUTATE) { await R('var __gc=gdCheck;gdCheck=function(it,items,v,ctx,now){if(it.base==="inview"){var v2=JSON.parse(JSON.stringify(v));v2.visit.lastEnd=null;return __gc(it,items,v2,ctx,now)}return __gc(it,items,v,ctx,now)}'); console.log('MUTATION: the breathing room ignored for the remarks (What\'s in view)'); }
+  if (process.env.MUTATE) { await R('var __gc=gdCheck;gdCheck=function(it,items,v,ctx,now){if(it.base==="inview"){var v2=JSON.parse(JSON.stringify(v));v2.visit.starts=[];return __gc(it,items,v2,ctx,now)}return __gc(it,items,v,ctx,now)}'); console.log('MUTATION: the pace ignored for the remarks (What\'s in view)'); }
   // the set-up: the Ribeira wall, a first visit whose opening was said 30 s ago, the clock moved by hand; the round's items On
   const base = 'D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="phone";P.profile.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.guide.azuTap="play";D.poi.solemn=false;' +
-    'D.guidance.on=true;D.guidance.breathing=15;D.guidance.perMinute=2;["opening","tapmarker","askview","gbhint","inview","tourof"].forEach(function(id){D.guidance.items[id].on=true});gdGroupById("inview").on=true;G.gd.demo=false;gdChip(null);';
-  const opened = 'var o=gdVM("opening"),oe=gdEM("opening");o.shown=1;o.last=gdNow()-30000;o.end=gdNow()-21000;oe.shown=1;P.gdVisitor.visit.lastEnd=gdNow()-21000;';
+    'D.guidance.on=true;D.guidance.pace=scopeFull("D.guidance.pace",15);["opening","tapmarker","askview","gbhint","inview","tourof"].forEach(function(id){D.guidance.items[id].on=true});gdGroupById("inview").on=true;G.gd.demo=false;gdChip(null);';
+  const opened = 'var o=gdVM("opening"),oe=gdEM("opening");o.shown=1;o.last=gdNow()-30000;o.end=gdNow()-21000;oe.shown=1;P.gdVisitor.visit.lastEnd=gdNow()-21000;P.gdVisitor.visit.starts=[gdNow()-30000];';
   const fresh = async (extra, manual = true) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="card";ui.stop="closed";renderPhone(false);' + `G.gd.manual=${manual};G.gd.rate=1;` + 'gdStop("test");ui.camX=.4;ui.camY=.5;ui.camZoom=1;renderPhone(false);gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.actAt=null;G.gd.onWall=false;' + opened + (extra || '') + (manual ? 'gdAdvance(250)' : '')); await W(150); };
   const CR = 'var px=function(c){var m=c.match(/[\\d.]+/g).map(Number);return{r:m[0],g:m[1],b:m[2],a:m.length>3?m[3]:1}},lum=function(c){return[c.r,c.g,c.b].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)},cr=function(a,b){var x=lum(a),y=lum(b);return Math.round((Math.max(x,y)+.05)/(Math.min(x,y)+.05)*100)/100};';
   const look = CR + 'var b=ph.querySelector(".gdbub:not(.gd-out)"),bt=b.querySelector("button"),cs=getComputedStyle(bt),lh=parseFloat(cs.lineHeight),lines=Math.round((bt.offsetHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/lh),B=gdPR(b),g=ph.querySelector(".gbtn"),G1=g?gdPR(g):null,nb=document.getElementById("navbar"),N=nb&&gdSeen(nb)?gdPR(nb):null,tg=G.gd.cur&&gdTarget(G.gd.cur.item);' +
@@ -37,7 +38,7 @@ const url = labUrl('#probe');
   // the moment: a first visit 5 min in, on the wall, the opening said at 0-9 s; Ribeira Palace the nearest marker and the point in the middle; the ✦ on the screen
   await fresh();
   const pk = (mod, now, id) => R(`var items=gdItems(),V={visits:1,visit:{n:1,at:0,lastEnd:9000,items:{opening:{shown:1,last:0,end:9000,dismissed:0,acted:0,how:"ignored"}},starts:[0],away:0,ignoredRun:0,breathMul:1,rest:{},fewer:{},heard:false,pokes:0},ever:{items:{opening:{shown:1,done:false,by:"",last:0}}},used:{},met:false},
-    C={on:true,breathing:15,limits:{perMinute:2,perVisit:30},tau:120,learn:{ignore:true,dismiss:true},demo:false,showing:null,remark:null,speaking:false,state:null,panel:null,dockFull:false,tour:null,movedAt:null,touchAt:null,cardAt:null,onWall:true,where:"",
+    C={on:true,pace:15,tau:120,learn:{ignore:true,dismiss:true},demo:false,showing:null,remark:null,speaking:false,state:null,panel:null,dockFull:false,tour:null,movedAt:null,touchAt:null,cardAt:null,onWall:true,where:"",
       marker:{id:"painting",name:"Ribeira Palace",x:200,y:400,middle:true},gbtn:{name:"the ✦",x:60,y:770,middle:false},central:{id:"painting",name:"Ribeira Palace",x:200,y:400,middle:true,tour:true,min:3},covers:{},stillSince:0,returning:false,pokes:0,idleSince:0,lively:true,solemn:false},
     it=function(id){return items.filter(function(x){return x.id===id})[0]},off=function(){[].forEach.call(arguments,function(id){items.forEach(function(x){if(x.id===id||x.base===id)x.on=false})})},
     vm=function(id,o){V.visit.items[id]=Object.assign({shown:0,last:null,end:null,dismissed:0,acted:0,how:""},o)},em=function(id,o){V.ever.items[id]=Object.assign({shown:0,done:false,by:""},o)};${mod || ''};
@@ -57,10 +58,10 @@ const url = labUrl('#probe');
   P.edge = await pk(ONLY_R + 'C.central.middle=false', N, RP);
   ok('...one item a point, once a visit for each point (Ribeira Palace said: not again; The Torreão in the middle: its own remark)', P.once[0] === null && /Ribeira Palace in the middle: shown once this visit/.test(P.once[2]) && P.other[0] === 'inview:torreao', [P.once[2], P.other[0]]);
   ok('...only its own point, and only in the middle (another point in the middle; the nearest point off the middle cell)', /not in the middle \(The Torreão is nearest\)/.test(P.notMid[2]) && /Ribeira Palace is the nearest, not in the middle yet/.test(P.edge[2]), [P.notMid[2], P.edge[2]]);
-  P.gap1 = await pk(ONLY_R + 'C.breathing=5;vm("inview:torreao",{shown:1,last:' + (N - 11000) + ',end:' + (N - 6000) + '});V.visit.lastEnd=' + (N - 6000) + ';V.visit.starts=[]', N, RP);
-  P.gap2 = await pk(ONLY_R + 'C.breathing=5;vm("inview:torreao",{shown:1,last:' + (N - 13000) + ',end:' + (N - 8000) + '});V.visit.lastEnd=' + (N - 8000) + ';V.visit.starts=[]', N, RP);
-  ok('...the group\'s gap 7 s, from the end of the last remark (breathing room set to 5 s: 6 s after, 1 s left; 8 s after, it shows: the group\'s gap stands in for Content\'s 60 s)', P.gap1[0] === null && /What's in view's gap 7 s: 1 s left/.test(P.gap1[2]) && P.gap2[0] === RP, [P.gap1[2], P.gap2[0]]);
-  const capMod = n => ONLY_R + 'items.forEach(function(x){x.kindCap=40});["torreao","river","square"].forEach(function(id,i){vm("inview:"+id,{shown:i<2?4:' + (n - 8) + ',last:100000,end:104000})})';
+  P.gap1 = await pk(ONLY_R + 'C.pace=5;vm("inview:torreao",{shown:1,last:' + (N - 11000) + ',end:' + (N - 6000) + '});V.visit.lastEnd=' + (N - 6000) + ';V.visit.starts=[]', N, RP);
+  P.gap2 = await pk(ONLY_R + 'C.pace=5;vm("inview:torreao",{shown:1,last:' + (N - 13000) + ',end:' + (N - 8000) + '});V.visit.lastEnd=' + (N - 8000) + ';V.visit.starts=[]', N, RP);
+  ok('...the group\'s gap 7 s, from the end of the last remark (the pace set to 5 s: 6 s after, 1 s left; 8 s after, it shows: the group\'s own gap, no gap of its kind)', P.gap1[0] === null && /What's in view's gap 7 s: 1 s left/.test(P.gap1[2]) && P.gap2[0] === RP, [P.gap1[2], P.gap2[0]]);
+  const capMod = n => ONLY_R + '["torreao","river","square"].forEach(function(id,i){vm("inview:"+id,{shown:i<2?4:' + (n - 8) + ',last:100000,end:104000})})';
   P.cap12 = await pk(capMod(12), N, RP); P.cap11 = await pk(capMod(11), N, RP);
   ok('...at most 12 a visit, the group together (12 shown: quiet; 11: it shows)', P.cap12[0] === null && /at most 12 What's in view a visit: shown 12/.test(P.cap12[2]) && P.cap11[0] === RP, [P.cap12[2], P.cap11[0]]);
   P.gOff = await pk(ONLY_R + 'items.forEach(function(x){if(x.base==="inview")x.groupOn=false})', N, RP);
@@ -89,20 +90,20 @@ const url = labUrl('#probe');
   P.pairC = await pk(pair + 'vm("askview",{shown:1,last:20000,end:25000});V.visit.lastEnd=25000;V.visit.starts=[0,20000]', 65000, 'gbhint');
   ok('...never both it and Ask about the view in the visit\'s first minute: both due, the Editor\'s order (Ask about the view first, though The ✦ scores more); after it, The ✦ waits for the minute; then it may show', P.pairA[0] === 'askview' && /The ✦: one about the ✦ in the visit's first minute: the Ask about the view goes first \(the Editor's order\)/.test(P.pairA[2]) && P.pairB[0] === null && /The ✦: one about the ✦ in the visit's first minute: the Ask about the view showed/.test(P.pairB[2]) && P.pairC[0] === 'gbhint', [P.pairA, P.pairB[2], P.pairC[0]]);
 
-  // ---------- 2. a remark never within the breathing room of a tip, either way; the yield ----------
-  P.tipRem = await pk('off("askview","gbhint","tourof");vm("tapmarker",{shown:1,last:' + (N - 14000) + ',end:' + (N - 10000) + '});V.visit.lastEnd=' + (N - 10000) + ';V.visit.starts=[]', N, RP);
-  P.tipRem2 = await pk('off("askview","gbhint","tourof");vm("tapmarker",{shown:1,last:' + (N - 20000) + ',end:' + (N - 16000) + '});V.visit.lastEnd=' + (N - 16000) + ';V.visit.starts=[]', N, RP);
-  ok('[breathing] a remark never within the breathing room after a tip (10 s after Tap a marker: 5 s left; 16 s: the remark)', P.tipRem[0] === null && /Ribeira Palace in the middle: breathing room 15 s: 5 s left/.test(P.tipRem[2]) && P.tipRem2[0] === RP, [P.tipRem[2], P.tipRem2[0]]);
-  P.remTip = await pk('off("askview","gbhint","tourof");vm("' + RP + '",{shown:1,last:' + (N - 14000) + ',end:' + (N - 10000) + '});V.visit.lastEnd=' + (N - 10000) + ';V.visit.starts=[]', N, 'tapmarker');
-  ok('...and a tip never within it after a remark (10 s after the remark: Tap a marker waits, 5 s left)', P.remTip[0] === null && /Tap a marker: breathing room 15 s: 5 s left/.test(P.remTip[2]), P.remTip[2]);
+  // ---------- 2. a remark keeps the pace after a tip, either way; the yield ----------
+  P.tipRem = await pk('off("askview","gbhint","tourof");vm("tapmarker",{shown:1,last:' + (N - 10000) + ',end:' + (N - 6000) + '});V.visit.lastEnd=' + (N - 6000) + ';V.visit.starts=[' + (N - 10000) + ']', N, RP);
+  P.tipRem2 = await pk('off("askview","gbhint","tourof");vm("tapmarker",{shown:1,last:' + (N - 16000) + ',end:' + (N - 12000) + '});V.visit.lastEnd=' + (N - 12000) + ';V.visit.starts=[' + (N - 16000) + ']', N, RP);
+  ok('[pace] a remark keeps the pace after a tip (10 s after Tap a marker started: 5 s left; 16 s: the remark)', P.tipRem[0] === null && /Ribeira Palace in the middle: the pace: a tip at most every 15 s: 5 s left/.test(P.tipRem[2]) && P.tipRem2[0] === RP, [P.tipRem[2], P.tipRem2[0]]);
+  P.remTip = await pk('off("askview","gbhint","tourof");vm("' + RP + '",{shown:1,last:' + (N - 10000) + ',end:' + (N - 6000) + '});V.visit.lastEnd=' + (N - 6000) + ';V.visit.starts=[' + (N - 10000) + ']', N, 'tapmarker');
+  ok('...and a tip keeps it after a remark (10 s after the remark started: Tap a marker waits, 5 s left)', P.remTip[0] === null && /Tap a marker: the pace: a tip at most every 15 s: 5 s left/.test(P.remTip[2]), P.remTip[2]);
   P.yield = await pk('off("askview","gbhint","tourof")', N, RP);
   ok('The yield: Tap a marker and the remark both due as the point settles: the tip shows (it scores more), the remark says why it waits', P.yield[0] === 'tapmarker' && /Ribeira Palace in the middle: it could show, but the Tap a marker goes first \(score \d+\.\d+ against \d+\.\d+\)/.test(P.yield[2]), P.yield);
-  // on the page, the visit's clock moved by hand: the tip first, the remark only after the breathing room from the tip's end, and the next tip after it
+  // on the page, the visit's clock moved by hand: the tip first, the remark only once the pace allows (from the tip's start), and the next tip after it
   await fresh('D.guidance.items.askview.on=false;D.guidance.items.gbhint.on=false;D.guidance.items.tourof.on=false;');
   const yl = await R('var r={},t0=gdNow();while(gdNow()-t0<120000){gdAdvance(250);var c=G.gd.cur;if(!c)continue;if(r.tip==null&&c.item.id==="tapmarker"){r.tip=c.at;r.during=gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"inview:painting")}' +
     'if(r.tip!=null&&r.rem==null&&c.item.base==="inview"){r.rem=c.at;r.tipEnd=gdVisitOf(P.gdVisitor,"tapmarker").end;r.id=c.item.id}if(r.rem!=null&&c.item.id==="tapmarker"&&c.at>r.rem){r.next=c.at;r.remEnd=gdVisitOf(P.gdVisitor,r.id).end;break}}' +
-    '[r.tip!=null,r.during,r.rem!=null&&r.tipEnd!=null?Math.round((r.rem-r.tipEnd)/1000):null,r.next!=null&&r.remEnd!=null?Math.round((r.next-r.remEnd)/1000):null,r.id]');
-  ok('[breathing] On the page: the tip first, the remark waits while it shows (one at a time) and comes 15 s or more after the tip ended; the next tip 15 s or more after the remark', yl[0] && /one at a time: the Tap a marker is showing/.test(yl[1]) && yl[2] >= 15 && yl[3] >= 15 && yl[4] === RP, yl);
+    '[r.tip!=null,r.during,r.rem!=null&&r.tip!=null?Math.round((r.rem-r.tip)/1000):null,r.next!=null&&r.rem!=null?Math.round((r.next-r.rem)/1000):null,r.id]');
+  ok('[pace] On the page: the tip first, the remark waits while it shows (one at a time) and starts 15 s or more after the tip started; the next tip 15 s or more after the remark', yl[0] && /one at a time: the Tap a marker is showing/.test(yl[1]) && yl[2] >= 15 && yl[3] >= 15 && yl[4] === RP, yl);
 
   // ---------- 3. on the page: the remark's look and taps; the pokes and the idle; Tap on Azu; the ✦ menu; the old timers gone ----------
   const toRem = 'var e=gdEM("tapmarker");e.done=true;e.by="card";D.guidance.items.askview.on=false;D.guidance.items.gbhint.on=false;';
@@ -238,7 +239,7 @@ const url = labUrl('#probe');
     const does = await R('ed.querySelector(".agscenes").textContent');
     await p.locator('[data-agscrun]').click();
     await until(`!!AG.sceneRes["${id}"]`, 60000); const r = await R(`AG.sceneRes["${id}"]`);
-    ok(`${id === 'gd3_yield' ? '[breathing] ' : ''}Scene "${label}": Set up and ask runs it, ✓`, /Does: nothing:/.test(does) && r && r.ok === true, r && [r.note, r.answer]);
+    ok(`${id === 'gd3_yield' ? '[pace] ' : ''}Scene "${label}": Set up and ask runs it, ✓`, /Does: nothing:/.test(does) && r && r.ok === true, r && [r.note, r.answer]);
     await R('gdStop("test");G.gd.rate=1;G.gd.manual=false');
   }
   ok('no page errors', errs.length === 0, errs.slice(0, 3));

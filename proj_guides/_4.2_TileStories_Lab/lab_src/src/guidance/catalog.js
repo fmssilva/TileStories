@@ -1,12 +1,10 @@
 /* Guidance, the catalog (_3.8 section 3.2): Overall → Kind → Group → Item, as data, in the study's shape (a round adds fields, never
-   renames). Overall: Guidance On, the breathing room, at most a minute and a visit, how fast freshness recovers, the learning rules, the
-   visitor's long press, Remember across visits. The kinds: App (a bubble, never spoken) with The start (In order: Opening message, Tap a
+   renames). Overall: Guidance On, Talkativeness (the pace and the ratio, by Audience and Visit length), how fast freshness recovers, the
+   learning rules, the visitor's long press, Remember across visits. The kinds: App (a bubble, never spoken) with The start (In order: Opening message, Tap a
    marker) and The wall (Ask about the view, The ✦); Content (spoken once the visitor has heard the guide this visit, else a bubble) with
    What's in view (one item a wall point: Azu's remarks, the 400 ms timer they had is gone) and Tours (A tour of {point}). Each kind has
-   its On, its cap a visit and its gap; each group its On, its weight, its own cap a visit and its own gap (0: none of its own; a group's
-   gap stands in for its kind's for its items); the kinds' weights along the visit are data (round 5: D.guidance.mix, Overall › Mix along the visit, read by gdScore through
-   each item's kindMix). Round 5 also adds Talkativeness (one knob over the room, the limits and the kinds' caps: GD_TALK) and the presets
-   (GD_PRESETS: each writes the Overall and kind values, never the items; Custom lists its changes). A per-point item
+   its On; each group its On, its weight, its own cap a visit and its own gap (0: none of its own); the kinds' weights along the visit
+   are the ratio (merge P3.5b7c: D.guidance.ratio, Overall › Talkativeness, read by gdScore through each item's kindRatio). A per-point item
    (perPoint) is one item for each point of the wall in view (gdItems: "The Ribeira Palace in the middle"), each with its own memory, edited
    once. An item's words are in Languages & Terms (D.words.tx), owned by the item's foldout (gd:i:<id>); the bubble's own words (Fewer like
    this?) by Overall (gd:overall). The events the items wait for or retire on are named in GD_EVENTS (the same names in Unity). Unity:
@@ -18,16 +16,25 @@
    of the wall, its lines the point's own Jokes in Places › Guide script, a point with none says none; Treasure hunt?: Fun
    only, once a visit, after a card, a tap starts Ask about the view's hunt; Seasonal: one of its lines, the one whose window of dates
    holds today, a Solemn day's line (1 November, 1755) is a remembrance and rests every joke that day). */
-D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,learnIgnore:true,learnDismiss:true,fewer:true,remember:true,
+/* the shipped cells of one Talkativeness field, one value an Audience × Visit length (their order: Expert Quick, Classic, Deep; Fun
+   Quick, Classic, Deep), keyed as core/scope.js keys a cell */
+function gdCells(eq,ec,ed,fq,fc,fd){return{"audience:expert|length:quick":eq,"audience:expert|length:classic":ec,"audience:expert|length:deep":ed,
+  "audience:fun|length:quick":fq,"audience:fun|length:classic":fc,"audience:fun|length:deep":fd}}
+D.guidance={on:true,cueRoom:5,freshTau:120,learnIgnore:true,learnDismiss:true,fewer:true,remember:true,
   /* round 9: Things to try in the ✦ menu (Overall › The visitor's controls; Settings › The guide always links it) */
   tryMenu:true,
   /* merge P3.5b7 (call 33 f): an App tip carries Show less, which opens the Tips levels (All · Essentials only · Off), the same value as
      Settings › The guide › Tips (Overall › The visitor's controls) */
   showLess:true,
-  /* round 5: Talkativeness (Quiet / Balanced / Chatty), the preset last chosen (First visit: these values), the Mix along the visit (each kind's
-     weight at s = 0 / 0.3 / 1; Fun's row weighs Fun's items since round 7) */
-  talk:"balanced",preset:"first",mix:{app:[70,40,15],content:[25,50,60],fun:[5,10,25]},
-  kinds:[{id:"app",name:"App",spoken:"bubble",on:true,cap:20,gap:0,groups:[
+  /* merge P3.5b7c (call 45): Talkativeness, how much Azu speaks, two fields by Audience × Visit length (declared below): the pace (a tip
+     at most every N s) and the ratio (each kind's weight at the start and at the end of the visit). The defaults, chosen per visitor:
+     Expert calmer and leaning to Content, little Fun; Fun livelier, Fun growing as the visit goes on; Quick the few App tips first, then
+     the essential content, at a pace that does not crowd a short visit; Deep slower, Content dominant late; Classic between */
+  pace:gdCells(40,50,60,30,35,45),
+  ratio:{app:{start:gdCells(60,55,50,60,55,50),end:gdCells(10,10,5,15,10,10)},
+    content:{start:gdCells(35,40,45,25,25,30),end:gdCells(85,80,85,50,45,50)},
+    fun:{start:gdCells(5,5,5,15,20,20),end:gdCells(5,10,10,35,45,40)}},
+  kinds:[{id:"app",name:"App",spoken:"bubble",on:true,groups:[
       {id:"start",name:"The start",mode:"order",on:true,weight:1,cap:0,gap:0,items:["opening","tapmarker"]},
       {id:"wall",name:"The wall",mode:"all",on:true,weight:1,cap:0,gap:0,items:["askview","gbhint"]},
       /* the card's Hints (round 4): one Cue a hint, motion on its element, no mascot; their moments and looks as before (card/hints.js) */
@@ -41,13 +48,12 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
          Azu's how do I…, never on its own (its push, between two steps of a tour, waits for the developer's call). Last in the list: code that finds a
          group by its place (D.guidance.kinds.0.groups.N) keeps its N */
       {id:"guide",name:"The guide",mode:"all",pulled:true,on:true,items:["pause"]}]},
-    {id:"content",name:"Content",spoken:"heard",on:true,cap:12,gap:60,groups:[
+    {id:"content",name:"Content",spoken:"heard",on:true,groups:[
       {id:"inview",name:"What's in view",mode:"all",on:true,weight:1,cap:12,gap:7,items:["inview"]},
       {id:"tours",name:"Tours",mode:"all",on:true,weight:1,cap:0,gap:0,items:["tourof"]}]},
-    /* round 7: Fun (play; a bubble only, never spoken; rare: at most 4 a visit, 5 min apart; judged with the simulator: at 6 and 2 min a first
-       visit heard 4 Fun lines in 15 min and 16 tips in all, too many). Never on a Solemn point: fixed for the kind (solemnOff), the
-       scheduler's own gate, never an option. Moments: today's caps (once a card each, the group 5 min apart); Play: each on its own */
-    {id:"fun",name:"Fun",spoken:"bubble",on:true,cap:4,gap:300,solemnOff:true,groups:[
+    /* round 7: Fun (play; a bubble only, never spoken; rare by its items' own rules and the ratio's weight). Never on a Solemn point: fixed
+       for the kind (solemnOff), the scheduler's own gate, never an option. Moments: today's caps (once a card each, the group 5 min apart); Play: each on its own */
+    {id:"fun",name:"Fun",spoken:"bubble",on:true,solemnOff:true,groups:[
       /* round 12: Fun › On the tour (it took Moments' place: the water break and the cookie moved in). Its own rhythm (the tour's, never
          Fun's visit cap): one beat per 75 s of narration (every, 60-120), at most a tour by the visit length (perTour, a cell per visit
          length: Quick 2, Classic 3, Deep 5; merge P3.5b7), the opening and the finale included; who gets it: its tags (none: everyone).
@@ -55,7 +61,7 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
       {id:"ontour",name:"On the tour",mode:"all",on:true,weight:1,cap:0,gap:0,tour:true,life:"azu",every:75,perTour:{"length:quick":2,"length:classic":3,"length:deep":5},items:["quizpromise","quizfinale","guessyear","dontsay","findwall","water","cookie"]},
       {id:"play",name:"Play",mode:"all",on:true,weight:1,cap:0,gap:0,items:["joke","ptjoke","hunt","season"]}]}],
   items:{
-    /* Opening message: the visit's first words, beside Azu at the ✦; Essential (skips the breathing room and the limits); once a visit */
+    /* Opening message: the visit's first words, beside Azu at the ✦; Essential (skips the pace); once a visit */
     opening:{id:"opening",label:"Opening message",on:true,kind:"app",group:"start",
       says:"gd_opening",saysBack:"gd_opening_back",spoken:"kind",
       about:"nothing",mustSee:true,form:"tip",goes:"stays",points:false,focus:"none",tap:"close",
@@ -181,7 +187,7 @@ D.guidance={on:true,breathing:15,cueRoom:5,perMinute:2,perVisit:30,freshTau:120,
       importance:3,shows:"every"},
     /* ----- Fun › Play. A joke (it was Azu's joke every third poke): its variants Azu's jokes, the least seen shows; after 3 pokes on Azu
        since it last showed (as before), or rarely at a pause late in the visit (from 10:00, once a visit: latePause); Lively only; a
-       bubble at the ✦; never in a tour. After pokes it answers the visitor (as Azu's bubble did): the breathing room and Fun's gap neither hold
+       bubble at the ✦; never in a tour. After pokes it answers the visitor (as Azu's bubble did): the pace and the Play group's gap neither hold
        it nor start from it; at a pause they do. Its first variant is today's first joke ("Careful! I chip easily.") ----- */
     joke:{id:"joke",label:"A joke",on:true,kind:"fun",group:"play",form:"tip",says:["mascot_joke_2","mascot_joke_3","mascot_joke_1"],pick:"least",joke:true,spoken:"kind",
       about:"nothing",mustSee:false,goes:"stays",points:false,focus:"none",tap:"close",when:"pokes",pokes:3,idleFor:0,latePause:600,screen:"any",lively:true,
@@ -245,78 +251,34 @@ var GD_CUE_NO={grab:"the grabber nudges only as the card opens at Half",locate:"
   ba:"no Before / After in view",strip:"no strip with more to the side in view",term:"no underlined word in view"};
 var GD_TOUR=[["never","Never"],["between","Between steps"]];
 var GD_ALONG=[["kind","As the kind"],["steady","Steady"],["early","Early"],["late","Late"]];
-/* the stage of the visit, s from 0 to 1: the kinds' weights at s = 0 / 0.3 / 1 (the Mix along the visit: data, D.guidance.mix, Overall ›
-   Mix along the visit), and the items' curves along the visit at the same three points (As the kind: the kind's weight alone; Early: it
-   fades after a third; Late: it grows from a third); Steady holds the kind's weight at its middle (s = 0.3) all visit. Straight lines
-   between the points. A kind with no row weighs nothing. */
-function gdMix(kind,g){var m=(g||D.guidance).mix,r=m&&m[kind];return r?r.map(Number):[0,0,0]}
-var GD_MIX_KINDS=[["app","App"],["content","Content"],["fun","Fun"]],GD_MIX_AT=["on arrival","a third in","at the end"];
-/* ----- Talkativeness (round 5, _3.8 section 3.3 point 6): one knob over the numbers. Balanced is the rows' own values; Quiet doubles the
-   breathing room and halves the limits; Chatty shortens the room to 0.6 and gives the limits half again. The limits: At most a minute, At
-   most a visit and each kind's At most a visit. The value in force is the row's × the factor (the room to the second; a limit to a whole
-   tip, at least 1; a cap of 0 stays none). Judged with the simulator (Test › Simulate a visit): with the limits ×0.5 a first
-   visit kept its 12 tips in 15 min (its items' own rules bind first: a remark once a visit for each point), only slower; at ×0.4 the
-   caps bite (Content 12 → 5: 10 tips, at most 1 a minute). Chatty cannot add what there is not to say: the same tips, sooner (3 a minute).
-   Unity: GuidanceCatalog.talkativeness, applied by GuidanceScheduler's state builder ----- */
-var GD_TALK={quiet:{name:"Quiet",room:2,limits:0.4},balanced:{name:"Balanced",room:1,limits:1},chatty:{name:"Chatty",room:0.6,limits:1.5}},GD_TALK_IDS=["quiet","balanced","chatty"];
-function gdTalk(g){return GD_TALK[(g||D.guidance).talk]||GD_TALK.balanced}
-// The breathing room and a limit in force: the author's values (the Editor), or s, the values in force (gdInForce: the phone)
-function gdRoomNow(s){s=s||D.guidance;return Math.round(+s.breathing*gdTalk(s).room)}
-function gdLimitNow(v,s){v=+v||0;return v>0?Math.max(1,Math.round(v*gdTalk(s).limits)):0}
-/* the value in force in words, under its row: "In force: 15 s × 2 = 30 s (Quiet)" */
-function gdForceWords(v,unit,room){var t=gdTalk(),f=room?t.room:t.limits,n=room?Math.round(+v*f):gdLimitNow(v);return"In force: "+(f===1?v+unit:v+unit+" × "+f+" = "+n+unit)+" ("+t.name+")"}
-/* ----- the presets (round 5, _3.8 section 7): each writes the Overall and kind values (Talkativeness, the breathing room, the limits, each
-   kind's cap and gap, the Mix, Remember across visits), never the items. One table, read back by the Editor's help. First visit is the
-   catalog's own values above (today's); the others, and why:
-   - Returning: the app is known (its tips are mostly done), so App weighs less and Content more, a little more room, App capped at 8;
-   - Family: a group that moves on fast and likes play: a shorter room (12 s), Content's gap 45 s, more Fun (its row, up to 6 a visit, 3 min apart);
-   - Expert: Quiet (the room ×2, the limits ×0.4), App at 40 / 20 / 10 (an expert learns fast), Content at 55 / 70 / 70, its gap 45 s;
-   - Quiet and Chatty: First visit with Talkativeness Quiet or Chatty.
-   Remember across visits is On in every preset (Off is for a kiosk or a demo: set by hand, which makes it Custom). The audiences choose
-   one (App › Profiles › Audience › Guidance preset). Unity: GuidancePreset assets (ScriptableObjects) ----- */
-var GD_PRESET_IDS=[["first","First visit"],["returning","Returning"],["family","Family"],["expert","Expert"],["quiet","Quiet"],["chatty","Chatty"]];
-/* the values a preset writes, read from a settings object (D.guidance, or a copy) */
-function gdPresetOf(g){g=g||D.guidance;var k={},m={};g.kinds.forEach(function(x){k[x.id]={cap:+x.cap,gap:+x.gap}});Object.keys(g.mix||{}).forEach(function(x){m[x]=g.mix[x].map(Number)});
-  return{talk:g.talk||"balanced",breathing:+g.breathing,perMinute:+g.perMinute,perVisit:+g.perVisit,remember:g.remember!==false,mix:m,kinds:k}}
-function gdPresetLike(p,o){var q=JSON.parse(JSON.stringify(p));Object.keys(o).forEach(function(x){q[x]=o[x]});return q}
-var GD_PRESETS=(function(){var first=gdPresetOf();return{first:first,
-  returning:{talk:"balanced",breathing:20,perMinute:2,perVisit:24,remember:true,mix:{app:[35,20,10],content:[55,65,65],fun:[10,15,25]},kinds:{app:{cap:8,gap:0},content:{cap:14,gap:45},fun:{cap:4,gap:300}}},
-  family:{talk:"balanced",breathing:12,perMinute:2,perVisit:30,remember:true,mix:{app:[60,35,15],content:[25,40,45],fun:[15,25,40]},kinds:{app:{cap:20,gap:0},content:{cap:12,gap:45},fun:{cap:6,gap:180}}},
-  expert:{talk:"quiet",breathing:15,perMinute:2,perVisit:24,remember:true,mix:{app:[40,20,10],content:[55,70,70],fun:[5,10,20]},kinds:{app:{cap:8,gap:0},content:{cap:16,gap:45},fun:{cap:2,gap:420}}},
-  quiet:gdPresetLike(first,{talk:"quiet"}),chatty:gdPresetLike(first,{talk:"chatty"})}})();
-/* each preset's why, in words (the Editor's help reads it back) */
-var GD_PRESET_WHY={first:"today's values: App first, then Content as the visit grows; a tip at most every 15 s, 2 a minute.",
-  returning:"the app is known (its tips are mostly done): App weighs less and Content more, 20 s between two tips, App capped at 8.",
-  family:"a group that moves on fast and likes play: 12 s between two tips, Content's gap 45 s, more Fun (15 / 25 / 40, up to 6 a visit, 3 min apart).",
-  expert:"Quiet (the room ×2, the limits ×0.4), App at 40 / 20 / 10 (an expert learns fast) and Content at 55 / 70 / 70.",
-  quiet:"First visit's values with Talkativeness Quiet: twice the room, the limits ×0.4.",chatty:"First visit's values with Talkativeness Chatty: the room ×0.6, the limits ×1.5.",custom:"values changed by hand."};
-function gdPresetName(id){var p=GD_PRESET_IDS.filter(function(x){return x[0]===id})[0];return p?p[1]:id==="custom"?"Custom":id}
-/* what differs between two sets of a preset's values, in words ("Breathing room 20 s, was 15 s"): b the values now, a the preset's */
-function gdPresetWords(a,b){var w=[],kn={app:"App",content:"Content",fun:"Fun"};
-  if(a.talk!==b.talk)w.push("Talkativeness "+(GD_TALK[b.talk]||{}).name+", was "+(GD_TALK[a.talk]||{}).name);
-  if(a.breathing!==b.breathing)w.push("Breathing room "+b.breathing+" s, was "+a.breathing+" s");
-  if(a.perMinute!==b.perMinute)w.push("At most a minute "+b.perMinute+", was "+a.perMinute);
-  if(a.perVisit!==b.perVisit)w.push("At most a visit "+b.perVisit+", was "+a.perVisit);
-  Object.keys(b.kinds).forEach(function(k){var x=a.kinds[k]||{},y=b.kinds[k];if(x.cap!==y.cap)w.push((kn[k]||k)+": At most a visit "+y.cap+", was "+x.cap);if(x.gap!==y.gap)w.push((kn[k]||k)+": Gap "+y.gap+" s, was "+x.gap+" s")});
-  GD_MIX_KINDS.forEach(function(k){var x=a.mix[k[0]]||[0,0,0],y=b.mix[k[0]]||[0,0,0];[0,1,2].forEach(function(i){if(x[i]!==y[i])w.push("Mix: "+k[1]+" "+GD_MIX_AT[i]+" "+y[i]+" %, was "+x[i]+" %")})});
-  if(a.remember!==b.remember)w.push("Remember across visits "+(b.remember?"On":"Off")+", was "+(a.remember?"On":"Off"));return w}
-/* the preset in force: the one last chosen while every value is still its own (or another whose values they all are: First visit with
-   Talkativeness Quiet is Quiet), else Custom; and Custom's changes in words, from the one last chosen */
-function gdPresetDiff(id){var p=GD_PRESETS[id||D.guidance.preset];return p?gdPresetWords(p,gdPresetOf()):["no preset chosen"]}
-function gdPresetNow(){var id=D.guidance.preset;if(GD_PRESETS[id]&&!gdPresetDiff(id).length)return id;var m=GD_PRESET_IDS.filter(function(x){return!gdPresetDiff(x[0]).length})[0];return m?m[0]:"custom"}
-/* the values in force on the phone (a read, never a write into D: the visitor's audience is P): the visitor's audience's Guidance preset
-   (App › Profiles › Audience) when it names another than the catalogue's own (Overall › Guidance level), else the author's values as edited */
-function gdInForce(){if(G.gd&&G.gd.simSet)return gdPresetOf();/* a simulation of a set of values (the Editor's demos) runs on them */var p=audienceDef().guidancePreset;return p&&p!==D.guidance.preset&&GD_PRESETS[p]?GD_PRESETS[p]:gdPresetOf()}
-/* a preset chosen by the author (Overall › Guidance level): it writes its values, never the items */
-function gdPresetWrite(id){var p=GD_PRESETS[id],g=D.guidance;if(!p)return false;g.talk=p.talk;g.breathing=p.breathing;g.perMinute=p.perMinute;g.perVisit=p.perVisit;g.remember=p.remember;
-  g.mix=JSON.parse(JSON.stringify(p.mix));g.kinds.forEach(function(k){var v=p.kinds[k.id];if(v){k.cap=v.cap;k.gap=v.gap}});g.preset=id;return true}
+/* ----- Talkativeness (merge P3.5b7c, call 45): how much Azu speaks, two configs, each a declared field by Audience × Visit length
+   (core/scope.js: edited with the scope bar, read with pv, one owner: Overall › Talkativeness):
+   - the pace, D.guidance.pace: a tip at most every N s, from one tip's start to the next's (an Essential item skips it; the learning
+     doubles it after three ignored in a row, gdLearn). What keeps a tip from repeating is the item's own rules (Shows, Again after, Only
+     if, Done when) and the learning, never a cap of its kind;
+   - the ratio, D.guidance.ratio.<kind>.start / .end: each kind's weight at the start and at the end of the visit (s from 0 to 1, the stage),
+     a straight line between them: a weight in each item's score (gdScore through the item's kindRatio), never a quota. An item's own Along
+     the visit (Early, Late, Steady) shapes it on top.
+   The visitor asks for fewer with Show less / Settings › Tips. Unity: GuidanceSettings.pace and .ratio, values by Audience × Visit length
+   (one ProfileValues table each), read by GuidanceScheduler's state builder ----- */
+scopeDeclare("D.guidance.pace",["audience","length"]);
+scopeDeclare("D.guidance.ratio.*.*",["audience","length"]);
+var GD_RATIO_KINDS=[["app","App"],["content","Content"],["fun","Fun"]],GD_RATIO_AT=[["start","At the start"],["end","At the end"]];
+// The pace for some options (the phone's now when omitted): seconds, 0 none
+function gdPace(ctx){return+pv("D.guidance.pace",ctx)||0}
+// A kind's ratio for some options: [its weight at the start, at the end] (a kind with no row weighs nothing)
+function gdRatio(kind,ctx){var p="D.guidance.ratio."+kind+".";return D.guidance.ratio&&D.guidance.ratio[kind]?[+pv(p+"start",ctx)||0,+pv(p+"end",ctx)||0]:[0,0]}
+// A ratio's weight at the stage s (0 to 1): the straight line from the start to the end
+function gdRatioAt(r,s){s=Math.max(0,Math.min(1,+s||0));return r[0]+(r[1]-r[0])*s}
+/* the items' own curves along the visit, at s = 0 / 0.3 / 1 (As the kind: the kind's weight alone; Early: it fades after a third; Late:
+   it grows from a third), straight lines between the points; Steady holds the kind's weight halfway through the visit (s = 0.5) */
 var GD_CURVE={kind:[1,1,1],early:[1,1,0],late:[0,0,1]};
 function gdCurve(p,s){s=Math.max(0,Math.min(1,+s||0));return s<=0.3?p[0]+(p[1]-p[0])*s/0.3:p[1]+(p[2]-p[1])*(s-0.3)/0.7}
 /* the items in the Editor's order (kind, group, item), each a copy with its group's and kind's values (the scheduler reads only its
    arguments): the scheduler's input, its tie-break and an In order group's sequence */
-function gdItems(defs){var out=[],s=gdInForce();D.guidance.kinds.forEach(function(k){var kv=s.kinds[k.id]||{cap:k.cap,gap:k.gap};k.groups.forEach(function(g){if((g.pulled||g.launch)&&!defs)return;g.items.forEach(function(id){var it=D.guidance.items[id];if(!it)return;
+function gdItems(defs){var out=[];D.guidance.kinds.forEach(function(k){var kr=gdRatio(k.id);k.groups.forEach(function(g){if((g.pulled||g.launch)&&!defs)return;g.items.forEach(function(id){var it=D.guidance.items[id];if(!it)return;
   /* a pulled group (How to use the card) is never the scheduler's: only the Editor's list (defs) holds its steps */
-  var o=Object.assign({},it,{groupMode:g.mode,groupName:g.name,groupOn:g.on!==false,groupPulled:!!g.pulled,groupWeight:g.weight==null?1:+g.weight,groupCap:+g.cap||0,groupGap:+g.gap||0,kindName:k.name,kindOn:k.on!==false,kindCap:gdLimitNow(kv.cap,s),kindGap:+kv.gap||0,kindSpoken:k.spoken,kindMix:gdMix(k.id,s),kindSolemnOff:k.solemnOff===true,onTour:!!g.tour,groupLife:g.life||"",groupTags:g.tags||null});
+  var o=Object.assign({},it,{groupMode:g.mode,groupName:g.name,groupOn:g.on!==false,groupPulled:!!g.pulled,groupWeight:g.weight==null?1:+g.weight,groupCap:+g.cap||0,groupGap:+g.gap||0,kindName:k.name,kindOn:k.on!==false,kindSpoken:k.spoken,kindRatio:kr,kindSolemnOff:k.solemnOff===true,onTour:!!g.tour,groupLife:g.life||"",groupTags:g.tags||null});
   /* a per-point item: one for each point of the wall in view, its id and label naming the point, each with its own memory */
   if(it.perPoint&&!defs)(D.wall.wallPois||[]).forEach(function(p){var n=L(p.name),x={id:it.id+":"+p.id,base:it.id,point:p.id,pointName:n,card:!!p.card,label:it.label.replace(/\{point\}/g,n)};if(it.ptJokes)x.jokes=gdPtJokes(p.id);out.push(Object.assign({},o,x))});
   else out.push(o)})})});return out}
@@ -370,9 +332,9 @@ function gdWhenWords(it){var w=[],o=[];if(+it.pokes>0)o.push("after "+it.pokes+"
   if(it.ptJokes)w.push("only a point with a joke of its own (Places › Guide script › Jokes)");if(it.joke)w.push("no joke on a Solemn day");return w}
 function gdKindSolemnOff(it){var k=gdKindOf(it);return!!(k&&k.solemnOff)}
 function gdClockW(s){s=Math.round(+s||0);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
-function gdAlongWords(it){var k=gdMix(it.kind),kn=(gdKindOf(it)||{}).name||"?";
-  if(it.along==="steady")return"steady: "+kn+"'s "+k[1]+" % all visit";if(it.along==="early")return"early: full for the first third, then fading to nothing";
-  if(it.along==="late")return"late: nothing for the first third, then growing to full";return"as the kind ("+kn+": "+k[0]+" % → "+k[1]+" % → "+k[2]+" %)"}
+function gdAlongWords(it){var k=gdRatio(it.kind),kn=(gdKindOf(it)||{}).name||"?";
+  if(it.along==="steady")return"steady: "+kn+"'s "+gdRatioAt(k,0.5)+" % all visit";if(it.along==="early")return"early: full for the first third, then fading to nothing";
+  if(it.along==="late")return"late: nothing for the first third, then growing to full";return"as the kind ("+kn+": "+k[0]+" % at the start → "+k[1]+" % at the end)"}
 /* How to use the card on the wall (the ✦ menu's How does this work? there): one bubble in the group's words, beside the nearest marker
    (Azu pointing, its ring), and a chip that offers to open a card; a pull, so it writes no memory */
 function gdHowWall(){var g=gdGroupById("howto");return{id:"howto:wall",label:"How does this work? (on the wall)",on:true,kind:"app",group:"howto",groupName:g.name,groupMode:"order",groupOn:g.on!==false,groupPulled:true,
@@ -534,7 +496,7 @@ function gdPagesSecs(list){return Math.round((list||gdPageDefs().filter(function
 /* when a page is in the run, in words */
 function gdPageWhen(it){return it.page==="hello"?"first":it.page==="aud"?"only when App › Profiles › Who's exploring › Where to ask is At the app's start (now: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+")":
   it.page==="camera"?"only while the camera is not yet allowed (the phone's own permission)":it.page==="wall"?"last: the run ends on the wall":"in its place in the order"}
-function gdPageLook(it){if(it.page==="aud")return"The first card's own screen, reused (Expert, Fun; its Skip = the default audience): it sets the audience, and with it the guidance preset";
+function gdPageLook(it){if(it.page==="aud")return"The first card's own screen, reused (Expert, Fun; its Skip = the default audience): it sets the audience, and with it that audience's Talkativeness cells";
   if(it.page==="wall")return"No screen: the Opening message says this short line on the wall, then Tap a marker comes as The start's";
   var an={next:"the next page",how:"the next page, and How to use the card after the pages",camera:"the phone's own request"},b=(it.buttons||[]).filter(function(x){return x.word}).map(function(x){return"“"+TXT(x.word)+"” ("+(an[x.act]||x.act)+")"}),w=[];
   if(it.azu&&it.azu!=="none")w.push("The mascot "+(it.azu==="form"?"forms from a tile and waves (Reduce Motion: it appears; Mascot Off: no mascot)":"appears (Mascot Off: na mascote)"));if(it.langChip)w.push("the language as a chip (EN / PT: the app's language)");

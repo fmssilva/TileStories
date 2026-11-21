@@ -6,13 +6,12 @@
       (Settings, Ask about the view, the ✦ menu, Contents) or the dock at Full; the phone moving (and 0.7 s after); a touch in the last
       0.8 s; the card's first 1.5 s; quiet in a tour except an item allowed Between steps, at a pause between two steps; never over its
       own target or the block being told (the service measures it: context.covers).
-   2. The limits (an Essential item skips them): the breathing room between any two (×2 after three ignored in a row, up to ×4); at most
-      n a minute and a visit; each kind's cap a visit and its gap; each group's own cap and gap (a group's gap stands in for its kind's);
-      each item's Shows and Again after (×3 after a dismissed App item); a group resting (5 min after a dismissed Content item; for the
+   2. The limits (an Essential item skips them): the pace, a tip at most every N s from one start to the next (Talkativeness, a cell by
+      Audience × Visit length; ×2 after three ignored in a row, up to ×4); each group's own cap and gap; each item's Shows and Again after (×3 after a dismissed App item); a group resting (5 min after a dismissed Content item; for the
       visit after Fewer like this?). Its own When and Only if: after n pokes on Azu or n s idle; Lively only; never on a Solemn point;
       a point of the wall settled in the middle; two items about the ✦ never both in the visit's first minute (the Editor's order).
    3. The stage of the visit: s = max(active minutes / 15, the share of the milestones done); a returning visitor starts at 5 min.
-   4. The score of each eligible item: importance × along the visit(s) × kind weight(s) (the Mix, data) × group weight × freshness × fit; the highest
+   4. The score of each eligible item: importance × along the visit(s) × kind weight(s) (the ratio, data) × group weight × freshness × fit; the highest
       shows (Essential first); ties: the Editor's order. Deterministic, so Why not now? can always answer.
    Round 7, Fun: never on a Solemn point (a fixed gate of the kind: it.kindSolemnOff, "a Solemn point: no fun here"; no option breaks it);
    no joke on a Solemn day (a seasonal line marked Solemn holds today: context.solemnDay); a Moment only as the tour moves on to its next
@@ -21,8 +20,8 @@
    counts, after pokes it is the visitor's own answer: ×1); a seasonal line only in its window of dates (context.today); a point's joke only
    for a point with a joke of its own.
    Round 12, Fun › On the tour: its items are made for the tour, so Fun's hold in a tour does not hold them; they play only at a seam of
-   the tour's plan (gdTourPlan: asked once as a tour starts, fixed, readable), never over a sentence, and Fun's visit cap, the breathing
-   room and the visit's limits neither hold nor count them (the tour's own rhythm does). At their seam the live gates still hold: a
+   the tour's plan (gdTourPlan: asked once as a tour starts, fixed, readable), never over a sentence, and the pace neither holds nor counts
+   them (the tour's own rhythm does). At their seam the live gates still hold: a
    Solemn point, the visitor's Games on the tour Off and two Not nows (a game), Calm (only the items Calm too), a screen reader (only an
    item with a button path).
    Unity: GuidanceScheduler, plain C# (Pick(state, now), WhyNot(state, now, id), PlanTour(state, tour)), EditMode tests on the same cases. */
@@ -67,9 +66,10 @@ function gdVisitT(v,now){return now-(v.at||0)-(v.away||0)}
 function gdShownOf(items,visitor,f){return items.filter(f).reduce(function(a,o){return a+gdVisitOf(visitor,o.id).shown},0)}
 function gdLastEndOf(items,visitor,f){var e=null;items.forEach(function(o){if(!f(o))return;var x=gdVisitOf(visitor,o.id).end;if(x!=null&&(e==null||x>e))e=x});return e}
 /* the score: importance × along the visit × kind weight × group weight × freshness × fit, each factor kept for the words */
-/* the kind's weight: its row of the Mix along the visit (D.guidance.mix, handed in with the item as kindMix: the scheduler reads only its arguments) */
-function gdScore(it,items,visitor,ctx,now,st){var kw=it.kindMix||[100,100,100],f={imp:+it.importance||0,s:st.s};
-  if(it.along==="steady"){f.kind=kw[1]/100;f.along=1}else{f.kind=gdCurve(kw,st.s)/100;f.along=gdCurve(GD_CURVE[it.along]||GD_CURVE.kind,st.s)}
+/* the kind's weight: its ratio, the straight line from the start to the end of the visit (D.guidance.ratio for the visitor's options, handed in
+   with the item as kindRatio: the scheduler reads only its arguments); Steady holds its weight halfway */
+function gdScore(it,items,visitor,ctx,now,st){var kw=it.kindRatio||[100,100],f={imp:+it.importance||0,s:st.s};
+  if(it.along==="steady"){f.kind=gdRatioAt(kw,0.5)/100;f.along=1}else{f.kind=gdRatioAt(kw,st.s)/100;f.along=gdCurve(GD_CURVE[it.along]||GD_CURVE.kind,st.s)}
   f.group=it.groupWeight==null?1:+it.groupWeight;
   var vm=gdVisitOf(visitor,it.id),em=gdEverOf(visitor,it.id),last=em.last!=null?em.last:vm.last,tau=(+ctx.tau||120)*1000;f.fresh=last==null?1:1-Math.exp(-Math.max(0,now-last)/tau);
   f.fit=1;f.fitWhy=[];var T=gdTargetCtx(it,ctx);if(T&&T.middle){f.fit*=1.5;f.fitWhy.push("in the middle")}
@@ -160,37 +160,31 @@ function gdCheck(it,items,visitor,ctx,now){var vm=gdVisitOf(visitor,it.id),em=gd
   /* two items about the ✦ never both in the visit's first minute */
   if(it.about==="gbtn"&&gdVisitT(v,now)<GD_FIRST_MS){var o2=items.filter(function(o){return o.id!==it.id&&o.about==="gbtn"&&gdVisitOf(visitor,o.id).shown>0})[0];
     if(o2)return{no:"one about the ✦ in the visit's first minute: the "+o2.label+" showed"}}
-  /* the cue room (Overall): between a tip and a cue, either way (a cue is small motion: a shorter room than the breathing room between
+  /* the cue room (Overall): between a tip and a cue, either way (a cue is small motion: a short room of its own, beside the pace between
      two tips); two cues follow each other with no room (one at a time). A tip that a card's opening ended (visitor.visit.openEnd: the visitor did
      what it asked) is answered, so the room does not count from it */
-  var room=+ctx.cueRoom||0,tip=function(o){return o.form!=="cue"&&!o.onTour};
-  /* round 7: a Fun item after pokes answers the visitor (as Azu's own bubble did): the breathing room, the cue room, at most a minute and the
-     kind's and group's gaps neither hold it nor start from it (one at a time, the gates and the caps still hold) */
+  var room=+ctx.cueRoom||0;
+  /* round 7: a Fun item after pokes answers the visitor (as Azu's own bubble did): the pace, the cue room and the group's gap neither hold
+     it nor start from it (one at a time and the gates still hold) */
   var answer=viaPokes&&it.kind==="fun";
-  if(answer&&it.kindCap>0){var kn0=items.filter(function(o){return o.kind===it.kind&&tip(o)}).reduce(function(a,o){return a+gdVisitOf(visitor,o.id).shown},0);if(kn0>=it.kindCap)return{no:"at most "+it.kindCap+" "+(it.kindName||it.kind)+" items a visit: shown "+kn0}}
   if(it.form==="cue"){var te=v.lastEnd;if(room>0&&te!=null&&now-te<room*1000&&te!==v.openEnd)return{no:"the cue room "+room+" s after a tip: "+gdLeft(room*1000-(now-te))}}
-  else if(!it.essential&&!answer){var mul=v.breathMul||1,br=ctx.breathing*mul,L=ctx.limits||{},starts=v.starts||[];
-    if(v.lastEnd!=null&&now-v.lastEnd<br*1000)return{no:"breathing room "+br+" s"+(mul>1?" (×"+mul+": "+(v.ignoredRun||0)+" ignored in a row)":"")+": "+gdLeft(br*1000-(now-v.lastEnd))};
-    if(room>0&&v.cueEnd!=null&&now-v.cueEnd<room*1000)return{no:"the cue room "+room+" s after a cue: "+gdLeft(room*1000-(now-v.cueEnd))};
-    if(+L.perMinute>0){var inMin=starts.filter(function(t){return now-t<60000});if(inMin.length>=+L.perMinute)return{no:"at most "+L.perMinute+" a minute: "+gdLeft(60000-(now-inMin[inMin.length-L.perMinute]))}}
-    /* the tips' limits count the tips (a cue is not a tip: it has its own Shows and the cue room) */
-    var all=items.filter(tip).reduce(function(a,o){return a+gdVisitOf(visitor,o.id).shown},0);if(+L.perVisit>0&&all>=+L.perVisit)return{no:"at most "+L.perVisit+" a visit: shown "+all+" this visit"};
-    if(it.kindCap>0){var kn=items.filter(function(o){return o.kind===it.kind&&tip(o)}).reduce(function(a,o){return a+gdVisitOf(visitor,o.id).shown},0);if(kn>=it.kindCap)return{no:"at most "+it.kindCap+" "+(it.kindName||it.kind)+" items a visit: shown "+kn}}}
+  /* the pace (Talkativeness): a tip at most every N s, from the last tip's start (the visit's starts: a cue, a beat of the tour and an answer
+     to pokes are not among them), ×2 after three ignored in a row (the learning) */
+  else if(!it.essential&&!answer){var mul=v.breathMul||1,pace=(+ctx.pace||0)*mul,starts=v.starts||[],last=starts.length?starts[starts.length-1]:null;
+    if(pace>0&&last!=null&&now-last<pace*1000)return{no:"the pace: a tip at most every "+pace+" s"+(mul>1?" (×"+mul+": "+(v.ignoredRun||0)+" ignored in a row)":"")+": "+gdLeft(pace*1000-(now-last))};
+    if(room>0&&v.cueEnd!=null&&now-v.cueEnd<room*1000)return{no:"the cue room "+room+" s after a cue: "+gdLeft(room*1000-(now-v.cueEnd))}}
   if(!it.essential&&!answer){
     if(it.groupCap>0){var gc=gdShownOf(items,visitor,function(o){return o.group===it.group});if(gc>=it.groupCap)return{no:"at most "+it.groupCap+" "+(it.groupName||it.group)+" a visit: shown "+gc}}
-    /* a group's own gap stands in for its kind's (the kind's gap is the tips') */
     if(it.groupGap>0){var ge=gdLastEndOf(items,visitor,function(o){return o.group===it.group});
-      if(ge!=null&&now-ge<it.groupGap*1000)return{no:(it.groupName||it.group)+"'s gap "+it.groupGap+" s: "+gdLeft(it.groupGap*1000-(now-ge))}}
-    else if(it.kindGap>0&&tip(it)){var ke=gdLastEndOf(items,visitor,function(o){return o.kind===it.kind&&tip(o)});
-      if(ke!=null&&now-ke<it.kindGap*1000)return{no:(it.kindName||it.kind)+"'s gap "+it.kindGap+" s: "+gdLeft(it.kindGap*1000-(now-ke))}}}
+      if(ge!=null&&now-ge<it.groupGap*1000)return{no:(it.groupName||it.group)+"'s gap "+it.groupGap+" s: "+gdLeft(it.groupGap*1000-(now-ge))}}}
   var tri=vm.how==="dismissed"&&it.kind==="app"&&!(ctx.learn&&ctx.learn.dismiss===false),ag=+it.again*(tri?3:1);
   if(ag>0&&vm.end!=null&&it.shows!=="once"&&it.shows!=="visit"&&now-vm.end<ag*1000)return{no:"again after "+ag+" s"+(tri?" (×3: it was dismissed)":"")+": "+gdLeft(ag*1000-(now-vm.end))};
   if(it.when==="visit")why.unshift("the visit started ("+(ctx.returning?"a returning visitor":"a first visit")+")");
   if(it.shows==="upto"||it.shows==="until")why.push("shown "+vm.shown+" of "+it.max+" this visit");
-  if(it.essential)why.push("Essential: it skips the breathing room");
+  if(it.essential)why.push("Essential: it skips the pace");
   var f=gdScore(it,items,visitor,ctx,now,gdStage(visitor,now));
   /* after pokes the item answers the visitor: Along the visit does not hold it back */
-  if(viaPokes&&f.along!==1){f.along=1;f.score=f.imp*f.along*f.kind*f.group*f.fresh*f.fit}if(answer)why.push("an answer to the pokes: the breathing room does not hold it");
+  if(viaPokes&&f.along!==1){f.along=1;f.score=f.imp*f.along*f.kind*f.group*f.fresh*f.fit}if(answer)why.push("an answer to the pokes: the pace does not hold it");
   if(!(f.score>0))return{no:gdZeroWhy(it,f)};
   why.push(gdScoreWords(f,it));return{ok:true,why:why.join(", "),score:f.score,f:f,answer:answer}}
 /* every item checked, in the Editor's order; the eligible ones in the order they would show: Essential first, then the score, then the Editor's order */

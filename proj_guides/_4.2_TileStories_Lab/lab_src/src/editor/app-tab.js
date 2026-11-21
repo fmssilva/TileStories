@@ -87,11 +87,11 @@ function appFreeRows(){var sc=appFreeScope(),t=themeResolve(sc.mode,themePicks()
         (f[4]?"Under "+f[2].replace("--ts-",""):"On "+f[2].replace("--ts-",""))+", in "+sc.mode+" mode: "+f[3]+":1 or more, measured in linear light as Unity renders.",false,
         lookMark(where,appFreeOwn(sc,f[0]),'data-tsreset="'+f[0]+'"'))}).join("")}
 /* ----- Profiles (THEME_MAP.md §3): the audiences and the times, defined once; a visitor picks one of each (core/profile.js) ----- */
-/* an audience changes only content (call 37 a): its rows here are the mascot's liveliness and the guidance level, never a design value */
+/* an audience changes only content (call 37 a): its row here is the mascot's liveliness, never a design value (how much Azu speaks is
+   Guide › 7.4 › Overall › Talkativeness, by Audience × Visit length with the scope bar) */
 function appAudienceTable(){var cell=function(a,f,opts){return psel("D.app.audiences."+a+"."+f,opts)};
   var rows=[["Age band",function(a){return '<span class="ro">'+(a==="fun"?"7-11":"12+")+'</span>'},"Derived, never set: Fun is 7-11, Expert 12+."],
-    ["The mascot",function(a){return cell(a,"mascotLife",[["","The guide's"],["lively","Lively"],["calm","Calm"]])},"The mascot's liveliness for this audience; the guide's own (Guide › the mascot › Liveliness) when empty."],
-    ["Guidance level",function(a){return cell(a,"guidancePreset",GD_PRESET_IDS)},"The guidance level this audience sets (Guide › 7.4 The mascot speaks up › Overall › Guidance level)."]];
+    ["The mascot",function(a){return cell(a,"mascotLife",[["","The guide's"],["lively","Lively"],["calm","Calm"]])},"The mascot's liveliness for this audience; the guide's own (Guide › the mascot › Liveliness) when empty."]];
   rows=pipe("appAudienceRows",rows);
   return '<table class="tbl"><thead><tr><th style="width:22%"></th>'+PROFILE_AUDIENCES.map(function(a){return'<th>'+AUDN[a]+(a===D.app.defaultAudience?" (default)":"")+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
     rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td>'+PROFILE_AUDIENCES.map(function(a){return'<td>'+r[1](a)+'</td>'}).join("")+'<td>'+help(r[2])+'</td></tr>'}).join("")+'</tbody></table>'}

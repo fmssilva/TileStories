@@ -65,9 +65,9 @@ const url = labUrl('#probe');
   const r2 = await R('[!!ph.querySelector(".gdpages .gdpg-stage .onb.onb-start"),ph.querySelectorAll(".gdpages .onb [data-onb]").length,(ph.querySelector(".gdpages .onb-t")||{}).textContent,ph.querySelectorAll(".onb").length,(ph.querySelector(".gdpages .gdpg-dots i.on")?[].indexOf.call(ph.querySelectorAll(".gdpages .gdpg-dots i"),ph.querySelector(".gdpages .gdpg-dots i.on")):-1)]');
   ok('Let\'s go (a real click): Who\'s exploring, the first card\'s own screen in the pages (one home: two choices and Skip), step 2 of 3', a1 && r2[0] && r2[1] === 3 && r2[2] === "Who's exploring?" && r2[3] === 1 && r2[4] === 1, r2);
   await p.locator('#ph .gdpages .onb [data-onb="fun"]').click(); const a2 = await at('camera');
-  const r3 = await R('[P.profile.audience,P.profile.asked,gdPresetNow(),D.guidance.breathing,(ph.querySelector(".gdpages .gdpg-t")||{}).textContent,(ph.querySelector(".gdpages .gdpg-l")||{}).textContent,(ph.querySelector(".gdpages .gdpg-pri")||{}).textContent]');
-  ok('Fun (a real click) sets the audience, and with it the guidance preset (Family: 12 s between two tips); then the camera: its title, “I need the camera to see the tiles. Nothing is recorded.”, Allow the camera',
-    a2 && r3[0] === 'fun' && r3[1] === true && r3[2] === 'family' && r3[3] === 12 && r3[4] === 'Let me see the tiles' && r3[5] === 'I need the camera to see the tiles. Nothing is recorded.' && r3[6] === 'Allow the camera', r3);
+  const r3 = await R('[P.profile.audience,P.profile.asked,gdCtxBase().pace,gdPace({audience:"fun",length:lengthNow()}),(ph.querySelector(".gdpages .gdpg-t")||{}).textContent,(ph.querySelector(".gdpages .gdpg-l")||{}).textContent,(ph.querySelector(".gdpages .gdpg-pri")||{}).textContent]');
+  ok('Fun (a real click) sets the audience, and with it Fun\'s own Talkativeness in force (its pace for this visit length); then the camera: its title, “I need the camera to see the tiles. Nothing is recorded.”, Allow the camera',
+    a2 && r3[0] === 'fun' && r3[1] === true && r3[2] === r3[3] && r3[2] > 0 && r3[4] === 'Let me see the tiles' && r3[5] === 'I need the camera to see the tiles. Nothing is recorded.' && r3[6] === 'Allow the camera', r3);
   await tap('[data-gdpg="camera"]'); const a3 = await at('camera:prompt');
   const r4 = await R('[!!ph.querySelector(".gdpages .gdpg-alert"),(ph.querySelector(".gdpages .gdpg-alert p")||{}).textContent,(ph.querySelector(".gdpages .gdpg-standin")||{}).textContent,G.gd.camPerm]');
   ok('Allow the camera (a real click): the phone\'s own request (a stand-in, said so), with the app\'s line', a3 && r4[0] && r4[1] === 'To see the tiles you point at. Nothing is recorded.' && /stand-in/.test(r4[2]) && r4[3] === 'ask', r4);
@@ -78,7 +78,8 @@ const url = labUrl('#probe');
     gone && r5[0] === 'allowed' && r5[1] && r5[2] === 'Point at the tiles and tap a glowing marker.' && r5[3] && r5[4] === true && r5[5] === 'card' && r5[6] === 'closed', r5);
   const log = await R('G.gd.log.filter(function(l){return l.what==="event"&&/first pages/.test(l.why)}).map(function(l){return l.why})');
   ok('The run in order (the Log): Hello → Who\'s exploring → The camera → the wall', /Hello → Who's exploring → The camera → the wall/.test(log[0] || '') && log.some(l => /Hello done/.test(l)) && log.some(l => /The camera done/.test(l)), log);
-  await R('gdAdvance(9000);gdStop("test");G.gd.movedAt=null;for(var i=0;i<100&&!(G.gd.cur&&G.gd.cur.item.id==="tapmarker");i++)gdAdvance(250)');
+  // up to 75 s of the visit: Fun's pace (Talkativeness, merge P3.5b7c) holds the next tip after the opening's start
+  await R('gdAdvance(9000);gdStop("test");G.gd.movedAt=null;for(var i=0;i<300&&!(G.gd.cur&&G.gd.cur.item.id==="tapmarker");i++)gdAdvance(250)');
   const tm = await R('[G.gd.cur&&G.gd.cur.item.id,Math.round(((G.gd.cur&&G.gd.cur.at)-gdVisitOf(P.gdVisitor,"opening").last)/1000)]');
   ok('Then Tap a marker, as round 1 does (at least 20 s after the Opening message, beside the nearest marker)', tm[0] === 'tapmarker' && tm[1] >= 20, tm);
   await R('ui.view="card";ui.stop="half";renderPhone(false)');
@@ -155,10 +156,10 @@ const url = labUrl('#probe');
     where[w] = await R('[D.app.onboarding.askAudience,document.body.dataset.rowdemo,!!ph.querySelector(".gdpages .onb-start"),!!ph.querySelector(".onb:not(.onb-start)"),(ph.querySelector(".gdchip")||{}).textContent||""]');
     await R('if(G.gd.pages)gdPagesEnd("test",false)');
     await R(`gdStop("test");LAB.rowDemo=false;G.gd.camPerm="allowed";gdLaunch("first");`); if (await page()) { await R('while(G.gd.pages){var n=gdPageNow();if(n.it&&n.it.page==="aud"){window.__askedStart=1;P.profile.audience="expert";P.profile.asked=true;emit("audience.asked","expert",false)}else gdPagesNext()}'); }
-    await R('ui.view="card";ui.stop="half";renderPhone(false)'); where[w].push(await R('!!window.__askedStart'), await R('!!ph.querySelector(".onb:not(.onb-start)")'), await R('P.profile.audience'), await R('gdPresetNow()'));
+    await R('ui.view="card";ui.stop="half";renderPhone(false)'); where[w].push(await R('!!window.__askedStart'), await R('!!ph.querySelector(".onb:not(.onb-start)")'), await R('P.profile.audience'), await R('gdCtxBase().pace===gdPace({audience:"expert",length:lengthNow()})'));
     await R('window.__askedStart=0;ui.stop="closed";LAB.rowDemo=true;renderPhone(false)');
   }
-  ok('Where to ask = At the app\'s start (a real click): its demo shows Who\'s exploring in the first pages; a first run asks it there (Expert: First visit, Explorer\'s preset) and the first card does not', where.start[0] === 'start' && /\|found\|/.test(where.start[1]) && where.start[2] && where.start[5] && !where.start[6] && where.start[7] === 'expert' && where.start[8] === 'first', where.start);
+  ok('Where to ask = At the app\'s start (a real click): its demo shows Who\'s exploring in the first pages; a first run asks it there (Expert: Expert\'s own pace in force) and the first card does not', where.start[0] === 'start' && /\|found\|/.test(where.start[1]) && where.start[2] && where.start[5] && !where.start[6] && where.start[7] === 'expert' && where.start[8] === true, where.start);
   ok('Where to ask = On the first card (today\'s, the default): its demo shows the card\'s screen; a first run does not ask, the first card does', where.card[0] === 'card' && where.card[3] && !where.card[5] && where.card[6], where.card);
   ok('Where to ask = Never: its demo says so; neither asks (Expert)', where.never[0] === 'never' && /Never/.test(where.never[4]) && !where.never[5] && !where.never[6] && where.never[7] === 'expert', where.never);
   await R('LAB.rowDemo=false;D.app.onboarding.askAudience="card";P.profile.asked=true');
