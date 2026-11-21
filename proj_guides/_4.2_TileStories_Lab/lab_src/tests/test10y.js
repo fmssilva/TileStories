@@ -75,9 +75,9 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   const pl = await R(`var h=[].map.call(ed.querySelectorAll(":scope > details[data-node]"),function(d){return[d.querySelector(":scope > summary .acct").textContent,d.open]}),
       items=[].map.call(ed.querySelectorAll('[data-node="3.3"] > .inner > details[data-fo^="poi:"]'),function(d){return[d.dataset.fo.slice(4),d.querySelector(":scope > summary").firstChild.textContent.trim(),d.open]}),
       zt=ed.querySelectorAll('[data-node="3.2"] .todo').length,wall=ed.querySelector('[data-fo="wall:ribeira"]');
-    [h,items,poiList().map(function(p){return p.id}),zt,!!wall&&!wall.open,!!ed.querySelector('[data-set="m.poi"],.ktree,[data-sel="m.poi"]')]`);
+    [h,items,poiList().map(function(p){return p.id}).concat(D.wall.pois.filter(function(p){return!p.point}).map(function(p){return p.id})),zt,!!wall&&!wall.open,!!ed.querySelector('[data-set="m.poi"],.ktree,[data-sel="m.poi"]')]`);
   ok('[places] Places (a real click): three headings, 3.1 The wall, 3.2 Zones, 3.3 POIs, each open', JSON.stringify(pl[0]) === JSON.stringify([['3.1 · The wall', true], ['3.2 · Zones', true], ['3.3 · POIs', true]]), pl[0]);
-  ok('[places] ...the wall one collapsed line; Zones its TODO lines (no zone data yet); the POIs in the wall\'s order, numbered, each collapsed; the picker gone',
+  ok('[places] ...the wall one collapsed line; Zones its TODO lines (no zone data yet); the POIs in the wall\'s order (the points with a card, then the places on the wall, merge P4.1), numbered, each collapsed; the picker gone',
     pl[4] && pl[3] > 0 && JSON.stringify(pl[1].map(x => x[0])) === JSON.stringify(pl[2]) && pl[1].every((x, i) => x[1].indexOf((i + 1) + '. ') === 0 && !x[2]) && !pl[5], pl);
   await p.click('[data-fo="poi:torreao"] > summary'); await W(700);
   const op = await R(`var it=ed.querySelector('[data-fo="poi:torreao"]'),secs=[].map.call(it.querySelectorAll(":scope > .inner > details[data-node]"),function(d){return[d.dataset.node,d.open]}),

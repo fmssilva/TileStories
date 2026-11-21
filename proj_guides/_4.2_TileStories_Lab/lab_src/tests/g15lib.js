@@ -54,6 +54,19 @@ var covered=[];function targets(){var out=[],seen=[];covered=[];roots(TEXTROOTS+
     list.forEach(function(e){if(seen.indexOf(e)>=0||!shown(e))return;var cs=getComputedStyle(e);if(cs.pointerEvents==="none"||e.disabled)return;if(e.tagName==="INPUT"&&e.type==="hidden")return;seen.push(e);
       var r=R(e),cx=r.l+r.w/2,cy=r.t+r.h/2;for(var a=e.parentElement;a&&a!==ph;a=a.parentElement){var ac=getComputedStyle(a);if(ac.overflowX!=="visible"||ac.overflowY!=="visible"){var q=R(a);if(cx<q.l||cx>q.r||cy<q.t||cy>q.b)return}}
       var c0=document.elementFromPoint(cx,cy);if(c0&&c0!==e&&!e.contains(c0)&&!c0.contains(e)){covered.push(name(e)+" under "+name(c0));return}
+      /* Show less (merge P4.0, call 49 b; call 51 b): its tap area is its own (its box grown right, up and down by --less-r, -u, -d, never
+         left over the words), judged as test11v does: the area the touch target or more, its far edges hitting it, no word's middle on it */
+      if(e.matches("button.gdless")){var ls=getComputedStyle(e),sq=ph.getBoundingClientRect().width/ph.offsetWidth,lr=(parseFloat(ls.getPropertyValue("--less-r"))||0)*sq,lu=(parseFloat(ls.getPropertyValue("--less-u"))||0)*sq,ld=(parseFloat(ls.getPropertyValue("--less-d"))||0)*sq,
+          ah=function(x,y){var h=document.elementFromPoint(x,y);return!!h&&(h===e||e.contains(h))},aw=(r.w+lr)/sq,aH=(r.h+lu+ld)/sq,edge=[ah(r.r+lr-3,cy),ah(cx,r.t-lu+3),ah(cx,r.b+ld-3),ah(r.l+Math.min(4,r.w/4),cy)],
+          bw=e.closest("[data-gdbub]"),onWord=0;
+        if(bw){var tw=document.createTreeWalker(bw,NodeFilter.SHOW_TEXT),tn,rg=document.createRange();while((tn=tw.nextNode())){if(e.contains(tn)||tn.parentElement.closest(".gdlessgap"))continue;var re=/\S+/g,m;
+          while((m=re.exec(tn.textContent))){rg.setStart(tn,m.index);rg.setEnd(tn,m.index+m[0].length);var q=rg.getClientRects()[0];if(q&&ah(q.left+q.width/2,q.top+q.height/2))onWord++}}}
+        out.push({el:name(e),in:name(rt),w:+aw.toFixed(1),h:+aH.toFixed(1),ok:aw>=43.5&&aH>=43.5&&edge.every(Boolean)&&!onWord,hit:edge.map(function(x){return x?1:0}).join("")+(onWord?" on "+onWord+" words":"")});return}
+      /* the words of a tip that carries Show less (call 51 b): judged by their own text, as test11v does: every word's middle reaches the
+         words (never the control at their end), and the words' box is the touch target or more */
+      var bb=e.closest(".gdbub"),lc=bb&&!e.matches("button.gdless")?bb.querySelector("button.gdless"):null;if(lc&&e.textContent.trim()){var tw2=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),tn2,rg2=document.createRange(),miss=[];while((tn2=tw2.nextNode())){if(lc.contains(tn2)||tn2.parentElement.closest(".gdlessgap"))continue;var re2=/\S+/g,m2;
+          while((m2=re2.exec(tn2.textContent))){rg2.setStart(tn2,m2.index);rg2.setEnd(tn2,m2.index+m2[0].length);var q2=rg2.getClientRects()[0];if(!q2)continue;var h2=document.elementFromPoint(q2.left+q2.width/2,q2.top+q2.height/2);if(!h2||!e.contains(h2)||lc.contains(h2))miss.push(m2[0])}}
+        out.push({el:name(e),in:name(rt),w:+r.w.toFixed(1),h:+r.h.toFixed(1),ok:r.w>=43.5&&r.h>=43.5&&!miss.length,hit:miss.length?"words missed: "+miss.join(" "):"every word"});return}
       var at=function(d){return[[cx-d,cy],[cx+d,cy],[cx,cy-d],[cx,cy+d]].map(function(p){var h=document.elementFromPoint(p[0],p[1]);return!!h&&(h===e||e.contains(h))})},hit=at(20),far=at(21.5);
       out.push({el:name(e),in:name(rt),w:+r.w.toFixed(1),h:+r.h.toFixed(1),ok:hit.every(Boolean)&&((r.w>=43.5&&r.h>=43.5)||far.every(Boolean)),hit:hit.map(function(x){return x?1:0}).join("")})})});return out}
 /* the words being told: the told block's text in view, and the captions' current line */

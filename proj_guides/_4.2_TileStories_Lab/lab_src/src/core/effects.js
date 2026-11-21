@@ -47,6 +47,25 @@ var EFFECT_KINDS={
   "marker effect": {name:"Marker looks · Marker effects",home:"2.4",surface:"wall",motion:"ambient loop",knobs:["period","strength","count","spread","dur","style"],at:"o",dur:"dur",strength:["strength"],looks:effectLib("marker effect")},
   "on tap":        {name:"On-tap looks",home:"1.3",surface:"screen",motion:"feedback",knobs:["focus","tag","place","actions","sheet","ask","on_wall","depth_cm","gap"],at:"o",looks:effectLib("on tap")},
   "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus"],at:"o",strength:["strength","amp_cm"],looks:effectLib("wall life")}};
+/* each knob's word label, declared with the knobs (the Editor never shows a knob's code name: Library › 5.2, the forms, 2.4, 1.3); a nested
+   knob by its path ("line.width_cm"). Unity: the knob's [Tooltip] / display name on EffectDefinition */
+var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing",stagger:"Stagger",pieces:"Pieces",rot:"Turn",style:"Style",factor:"Factor",source:"Source",
+  trigger:"Starts",file:"File",h:"Height",colour:"Colour",spread:"Spread",speed:"Speed",
+  shape:"Shape",size_pt:"Size (pt)",fill:"Fill",cat:"Category shows as",icon:"Icon",icon_ratio:"Icon size",icon_stroke:"Icon line (px)",rim_pt:"Rim (pt)",rim:"Rim colour",shadow:"Shadow",
+  label:"Label",label_style:"Label style",label_pt:"Label size (pt)",label_face:"Label face",label_pos:"Label position",status:"Condition ring",status_gap_pt:"Ring gap (pt)",badge:"Badge",
+  badge_ratio:"Badge size",effect:"Effect",effect_strength:"Effect strength",intro:"Appears",
+  line:"Line",vertices:"Vertex marks",motion:"Motion","line.width_cm":"Line width (cm)","line.opacity":"Line opacity","line.pattern":"Line style","line.smooth":"Corner smoothing",
+  "line.offset_cm":"Line offset (cm)","line.glow":"Glow","line.glow_width_cm":"Glow width (cm)","line.glow_intensity":"Glow strength","line.color_mode":"Line colour","line.double":"Double line",
+  "vertices.show_at":"Marks at","vertices.mark":"Mark","fill.mode":"Fill","fill.opacity":"Fill opacity","fill.feather_cm":"Fill feather (cm)","fill.color_mode":"Fill colour","fill.dim":"Dims the rest",
+  "motion.intro.preset":"Intro","motion.intro.duration_s":"Intro (s)","motion.idle.preset":"Idle","motion.idle.period_s":"Idle period (s)","motion.idle.intensity":"Idle strength",
+  "motion.focus.preset":"On focus","motion.focus.amount":"Focus amount","motion.focus.duration_s":"Focus (s)",
+  period:"Period",strength:"Strength",count:"How many",
+  focus:"Focus",tag:"Tag",place:"Tag place",actions:"Buttons",sheet:"Screen card",ask:"Ask field",on_wall:"Glued to the wall",depth_cm:"Depth (cm)",gap:"Gap",
+  part:"Template",sprite:"Sprite",speed_cm_s:"Speed (cm/s)",size_cm:"Size (cm)",every_min_s:"Every, from (s)",every_max_s:"Every, to (s)",delay_s:"Delay (s)",edge:"Screen edge",stay_s:"Stays (s)",
+  hide_on_card:"Hides on a card",look:"Look",reveal:"Reveal",wipe_s:"Wipe (s)",feather_cm:"Feather (cm)",subject:"Subject",color:"Colour",amp_cm:"Sway (cm)",cover:"Covers the panel",
+  angle_deg:"Angle (°)",dur_s:"Duration (s)",interior:"Shows the inside",close_on_unfocus:"Closes with the card"};
+/* a knob's word label (its path for a nested one) */
+function effectLabel(path){return EFFECT_LABELS[path]||EFFECT_LABELS[path.split(".").pop()]||path}
 /* every look of a kind, or of every kind */
 function effectLooks(kind){if(kind)return EFFECT_KINDS[kind].looks();var out=[];Object.keys(EFFECT_KINDS).forEach(function(k){out=out.concat(EFFECT_KINDS[k].looks())});return out}
 /* a look by its id (the library: every kind's looks), or null */
@@ -96,6 +115,8 @@ function effectProblems(looks,uses,budget){var out=[],cues=EFFECT_CUES.map(funct
   var pts=0;(uses||[]).forEach(function(u){var l=looks.filter(function(x){return x.id===u.look})[0];if(!l)out.push("a use picks "+u.look+", which no look has");else pts+=EFFECT_COSTS[l.cost]||0});
   if(budget!=null&&pts>budget)out.push("the wall's uses cost "+pts+", over its budget of "+budget);
   return out}
+/* every use on the wall: the wall's own (D.wall.onWall) and each place's (its world.onWall, world/places.js), what the budget counts */
+function effectWallUses(){var out=(D.wall.onWall||[]).slice();(D.wall.pois||[]).forEach(function(p){out=out.concat((p.world&&p.world.onWall)||[])});return out}
 /* the points a list of uses costs */
 function effectCost(uses){return(uses||[]).reduce(function(n,u){var l=effectLook(u.look);return n+(l?EFFECT_COSTS[l.cost]||0:0)},0)}
 
@@ -111,12 +132,16 @@ function effectUsesOf(id){var out=[],add=function(where,node,ref){out.push({wher
     (D.card.sections||[]).forEach(function(s,i){if(startLook(pv("D.card.sections."+i+".start"))===id)add("Detail Card › Sections › "+L(s.name)+" › Start","4.2")})}
   var picks=(D.effects&&D.effects.picks)||{};Object.keys(picks).forEach(function(k){if(picks[k]===id)add("Default pick · "+EFFECT_KINDS[k].name,EFFECT_KINDS[k].home)});
   ((D.wall&&D.wall.onWall)||[]).forEach(function(u){if(u.look===id)add("Places › The wall › On the wall › "+u.name,"3.1")});
+  ((D.wall&&D.wall.pois)||[]).forEach(function(p){var w=p.world||{},n=L(p.name);((w.onWall)||[]).forEach(function(u){if(u.look===id)add("Places › "+n+" › On the wall › "+u.name,"3.3.5","pl:"+p.id)});
+    if(w.point===id)add("Places › "+n+" › Marker look › Point","3.3.3","pl:"+p.id);if(w.region===id)add("Places › "+n+" › Marker look › Region","3.3.3","pl:"+p.id);if(w.tap===id)add("Places › "+n+" › Marker look › On tap","3.3.3","pl:"+p.id);
+    (w.shapes||[]).forEach(function(sh){if(sh.look===id)add("Places › "+n+" › Marker look › "+sh.name,"3.3.3","pl:"+p.id)})});
+  ((D.wall&&D.wall.levels)||[]).forEach(function(l){var n=L(l.name);if(l.point===id)add("Marker Config › Hierarchy Levels › "+n+" › Point look","2.2");if(l.region===id)add("Marker Config › Hierarchy Levels › "+n+" › Region look","2.2");if(l.tap===id)add("Marker Config › Hierarchy Levels › "+n+" › On-tap look","2.2")});
   return out}
 
 /* ----- the looks with no older home (D.effects.looks): W's region, point and On tap styles and its Wall Life rows (read from the
    frozen World Lab, _4.1.2_Prototype/lab_src/js: 01_data.js, 33_markers.js, 30_tap.js), and the markers' two effects the phone draws
-   today (the pin's ring and Locate's found ring, world/markers.js). Their drawing on the wall comes in P4. A colour of the art is a
-   Color32 ([r, g, b]), never a UI colour. ----- */
+   (the pin's ring and Locate's found ring, world/markers.js). The world layer draws them (world/world.js, world/wall-life.js,
+   world/on-tap.js). A colour of the art is a Color32 ([r, g, b]), never a UI colour. ----- */
 var EFFECT_REGION_BASE={line:{width_cm:0.4,min_px:1.2,max_px:4,color_mode:"accent",color:[255,255,255],opacity:0.95,pattern:"solid",dash_cm:3,gap_cm:2,smooth:0.5,placement:"edge",offset_cm:0,glow:true,glow_width_cm:2,glow_intensity:0.7,double:false,double_gap_cm:1.5},
   vertices:{show_at:"none",mark:"dot",size_cm:1.6,color_mode:"line",color:[255,255,255]},
   fill:{mode:"none",color_mode:"accent",color:[255,255,255],opacity:0.18,feather_cm:2,dim:0.3,blend:"normal",grad:"radial",angle_deg:90,alpha_from:0.3,alpha_to:0,pattern:"azulejo",scale_cm:6,fit:"cover",media_play:"loop"},
@@ -172,8 +197,8 @@ D.effects={looks:[
   picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin","on tap":"tap_immersive"}};
 /* App policy (App › 1.5): one showcase at a time, at most 3 loops in view (EffectDirector applies them at run time, P4) */
 D.app.effectPolicy={showcase:1,loops:3};
-/* the wall's Media here on the wall (Places › The wall › On the wall, 3.1): W's two rows, until P4 ports the wall; the wall's budget
-   in cost points (3.1, PROPOSED value) */
+/* the wall's own Media here on the wall (Places › The wall › On the wall, 3.1): W's two rows (each place's own: world/places.js); the
+   wall's budget in cost points (3.1, PROPOSED value): every use on the wall counts, effectWallUses */
 D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"normal",placement:{anchor:"the roofs"},cue:"view"},
   {id:"ow2",name:"Mascot peek",look:"wl_guest",intensity:"normal",placement:{anchor:"the screen's right edge"},cue:"view"}];
 D.wall.budget=12;

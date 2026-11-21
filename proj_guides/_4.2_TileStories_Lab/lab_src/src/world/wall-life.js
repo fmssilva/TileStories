@@ -1,0 +1,109 @@
+/* Wall Life (merge P4.1, from the frozen World Lab's 08_wall_life.js): the wall's uses of the Wall Life looks played on the wall: the
+   wall's own (D.wall.onWall, Places › The wall › On the wall) and each place's (its world.onWall, Places › the POI › On the wall), each
+   resolved (core/effects.js effectResolve: the look's knobs, the use's intensity, the gate's form) and drawn by its look's template
+   (repaint, flat animation, hinged piece, agent on a path, particles, screen guest). When each plays: its cue (In view: a repaint reveals
+   once, a flat animation loops, an agent, particles and a guest come every N-M s; Focus: a hinged piece opens on the place's tap and
+   closes with it). How much at once: the director (EffectDirector) holds App policy (D.app.effectPolicy: one showcase, at most N loops in
+   view): a loop waits for a free slot, a showcase for the one before it. The gate's still form: a repeating part and a guest hide, a
+   flat animation shows its still frame, a repaint and a hinged piece show their end at once. Unity: EffectDirector (the policy at run
+   time), each template a prefab (PSD Importer + 2D Animation, ProBuilder slab, Spline Animate, Particle System, UI Toolkit guest). */
+
+/* the wall's uses, the wall's own first, each with its place (null: the wall's) */
+function lifeUses(){var out=(D.wall.onWall||[]).map(function(u){return{u:u,p:null}});D.wall.pois.forEach(function(p){(p.world.onWall||[]).forEach(function(u){out.push({u:u,p:p})})});return out}
+/* a use's anchor shape on its place */
+function lifeShape(o){return o.p?o.p.world.shapes.filter(function(sh){return sh.key===(o.u.placement&&o.u.placement.anchor)})[0]||null:null}
+/* the template's way to play: once at the reveal, a loop, every N-M s, or on focus */
+function lifeTrigger(o,r){var part=r.o.part;if(part==="hinged"||o.u.cue==="focus")return"focus";if(part==="repaint")return"reveal";if(part==="flat")return"loop";return"every"}
+/* a showcase is a moment that transforms the wall (its look a transition: a repaint, a piece that opens); every other use is a loop */
+function lifeShowcase(r){return(r.motion||EFFECT_KINDS["wall life"].motion)==="transition"}
+/* how long one run lasts (s) */
+function lifeRunLen(o,r){var k=r.o.part,v=r.o,pl=D.wall.plane;if(k==="agent"){var sh=lifeShape(o);return sh?wallLen(wallShape(sh,pl.pxcm).pts)/(v.speed_cm_s*pl.pxcm)+0.6:4}
+  if(k==="particles")return(pl.w+60)/(v.speed_cm_s*pl.pxcm);if(k==="guest")return 0.7+v.stay_s+0.7;if(k==="flat")return 4;if(k==="hinged")return v.dur_s*2+2;return 2}
+/* is the use's anchor on the phone now (a wall's use: always) */
+function lifeInView(o){var sh=lifeShape(o);if(!sh)return true;var b=wallBox(sh.knots.map(function(q){return[q.x,q.y]})),a=worldToScreen(b.x0,b.y0),z=worldToScreen(b.x1,b.y1);return z.x>0&&a.x<ph.offsetWidth&&z.y>0&&a.y<ph.offsetHeight}
+
+var LIFE={run:{},showUntil:-1e9,img:null};
+function lifeReset(){LIFE.run={};LIFE.showUntil=-1e9}
+function lifeRand(a,b){return a+Math.random()*Math.max(0,b-a)}
+/* every use's state now (the director: App policy's slots): {o, r, trig, env 0..1, run 0..1 or -1, t, still, waiting}. The loops in view
+   share pol.loops slots: the runs already playing keep theirs, then the flat animations take theirs in order, then a run that is due
+   starts if a slot is free (else it waits); a showcase starts only once the one before it has ended */
+function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=function(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)};
+  lifeUses().forEach(function(o){var r=effectResolve(o.u);if(!r)return;var trig=lifeTrigger(o,r),still=r.fx.form==="still",id=o.u.id,
+      R=LIFE.run[id]||(LIFE.run[id]={next:-1,runStart:-1e9,openT:-1e9,closeT:-1e9}),start=(o.p?placeStart(o.p):WORLD.t0)+(r.o.delay_s||0),
+      st={o:o,r:r,R:R,trig:trig,start:start,env:0,run:-1,t:0,still:still,waiting:false,on:lifeInView(o)&&now>=start};
+    out.push(st);if(!st.on||still||trig!=="every")return;var rl=lifeRunLen(o,r);if(now-R.runStart<=rl){loops++;st.run=Math.max(0,Math.min(1,(now-R.runStart)/rl));st.env=1;st.t=now-R.runStart}});
+  out.forEach(function(st){var o=st.o,r=st.r,R=st.R,show=lifeShowcase(r),start=st.start;if(!st.on)return;
+    if(st.still){if(st.trig!=="every")st.env=1;return}
+    if(st.trig==="loop"){if(loops>=pol.loops){st.waiting=true;return}loops++;st.env=Math.min(1,(now-start)/0.5);st.run=((now-start)/lifeRunLen(o,r))%1;st.t=now-start;return}
+    if(st.trig==="reveal"){var d=r.o.wipe_s||0;if(R.runStart<0){if(show&&now<LIFE.showUntil){st.waiting=true;return}R.runStart=now;if(show)LIFE.showUntil=now+d}
+      st.env=d?Math.min(1,(now-R.runStart)/d):1;st.t=now-R.runStart;return}
+    if(st.trig==="focus"){var dd=r.o.dur_s||0,isF=o.p&&WORLD.focus===o.p.id,closeOn=r.o.close_on_unfocus!==false;
+      if(isF&&R.openT<WORLD.focusT0){if(show&&now<LIFE.showUntil){st.waiting=true;return}R.openT=now;R.runStart=now;if(show)LIFE.showUntil=now+dd}
+      if(!isF&&R.openT>R.closeT&&closeOn)R.closeT=now;var open=R.openT>R.closeT;
+      st.env=R.openT<0?0:dd?(open?ease((now-R.openT)/dd):1-ease((now-R.closeT)/dd)):(open?1:0);st.t=now-R.openT;return}
+    if(st.run<0)due.push(st)});
+  /* every N-M s: a due run starts in a free slot (a guest that hides on a card waits while one is open) */
+  due.forEach(function(st){var o=st.o,r=st.r,R=st.R,rl=lifeRunLen(o,r);if(R.next<0)R.next=st.start+lifeRand(0.5,2);if(now<R.next)return;
+    if(r.o.hide_on_card&&(ui.stop!=="closed"||ui.tap)){R.next=now+1.2;return}if(loops>=pol.loops){st.waiting=true;return}
+    loops++;R.runStart=now;R.next=now+rl+lifeRand(r.o.every_min_s,r.o.every_max_s);st.run=0;st.env=1;st.t=0});
+  return out}
+/* the states as data (the tests' and the Editor's view of what plays now) */
+function lifeNow(){var now=performance.now()/1000;return lifeStates(now).map(function(s){return{id:s.o.u.id,look:s.r.id,form:s.r.fx.form,trig:s.trig,env:Math.round(s.env*100)/100,run:s.run,waiting:s.waiting,loop:!lifeShowcase(s.r)}})}
+
+/* ----- one frame: the repaint and the flat animation under the places, the rest over them, the guest on the screen ----- */
+function lifeDraw(e,now,layer){if(!LIFE.img){LIFE.img=new Image();LIFE.img.onload=worldKick;LIFE.img.src=WALLS.lisbon.img()}
+  var sts=layer==="under"?(LIFE.cur=lifeStates(now)):LIFE.cur||[];
+  sts.forEach(function(s){var k=s.r.o.part,sh=lifeShape(s.o);if(s.env>0&&s.env<1||s.run>=0||s.trig==="loop"&&s.env>0||s.waiting)WORLD.busy=true;
+    if(layer==="under"){if(k==="repaint")lifeRepaint(e,s,sh);if(k==="flat")lifeFlat(e,s,sh)}
+    else{if(k==="hinged")lifeHinged(e,s,sh);if(k==="agent")lifeAgent(e,s,sh);if(k==="particles")lifeParticles(e,s,sh);if(k==="guest")lifeGuest(e,s)}})}
+var LIFE_LOOKS={night:"brightness(0.5) saturate(0.7) contrast(1.1)",cartoon:"saturate(2.2) contrast(1.5) brightness(1.05)",then:"sepia(0.85) contrast(1.15) brightness(0.95)"};
+/* the art's colours (Color32) */
+var LIFE_ART={night:[25,40,100],glow:[255,200,110],glowEnd:[255,160,60],warm:[247,199,122],deep:[90,46,18],fold:[90,60,30],frame:[60,40,25],
+  lit:[255,205,120],dark:[40,18,8],wood:[107,74,46],tram:[232,197,71],tramBand:[59,42,18],glass:[207,231,245],wire:[42,42,42],wheel:[34,34,34],
+  bird:[18,18,24],guest:[47,111,179],guestInk:[20,36,58]};
+function lifeRepaint(e,s,sh){if(!sh||s.env<=0||!LIFE.img.complete)return;var g=wallShape(sh,e.pl.pxcm);if(!g.closed)return;var v=s.r.o,pl=e.pl,o=worldOff("repaint",e),x=o.getContext("2d");
+  x.setTransform.apply(x,e.base);x.filter=LIFE_LOOKS[v.look]||"none";x.drawImage(LIFE.img,0,0,pl.w,pl.h);x.filter="none";
+  if(v.look==="night"){x.globalCompositeOperation="source-atop";x.fillStyle=c32(LIFE_ART.night,0.38);x.fillRect(0,0,pl.w,pl.h);x.globalCompositeOperation="lighter";
+    s.o.p.world.shapes.filter(function(q){return q.type==="points"}).forEach(function(W){W.knots.forEach(function(q){var gr=x.createRadialGradient(q.x,q.y,0,q.x,q.y,9);gr.addColorStop(0,c32(LIFE_ART.glow,0.95));gr.addColorStop(1,c32(LIFE_ART.glowEnd,0));x.fillStyle=gr;x.fillRect(q.x-10,q.y-10,20,20)})});
+    x.globalCompositeOperation="source-over"}
+  var b=wallBox(g.pts),fe=v.feather_cm*pl.pxcm*e.sc*e.dpr*0.5;x.globalCompositeOperation="destination-in";if(fe>0)x.filter="blur("+fe+"px)";x.fillStyle=c32(WALL_ART.black,1);x.fill(wallPath(g.pts,true));x.filter="none";
+  if(s.env<1&&v.reveal==="brush"){var rows=5,hh=(b.y1-b.y0)/rows,P=[];for(var i=0;i<=rows;i++){var y=b.y0+hh*(i+0.5),l=i%2?b.x1+8:b.x0-8,rr=i%2?b.x0-8:b.x1+8;P.push([l,y],[rr,y+hh*0.35])}
+    var part=wallSlice(P,0,P.length-1,s.env);x.globalCompositeOperation="destination-in";x.lineWidth=hh*1.5;x.lineCap="round";x.lineJoin="round";x.strokeStyle=c32(WALL_ART.black,1);
+    if(part.length>1)x.stroke(wallPath(part,false));else x.clearRect(-1e4,-1e4,2e4,2e4)}
+  else if(s.env<1){var wx=b.x0+(b.x1-b.x0+20)*s.env,gw=x.createLinearGradient(wx-20,0,wx,0);gw.addColorStop(0,c32(WALL_ART.black,1));gw.addColorStop(1,c32(WALL_ART.black,0));x.globalCompositeOperation="destination-in";x.fillStyle=gw;x.fillRect(b.x0-30,b.y0-30,b.x1-b.x0+60,b.y1-b.y0+60)}
+  var c=e.ctx;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=Math.min(1,v.strength);c.drawImage(o,0,0);c.restore()}
+function lifeFlat(e,s,sh){if(!sh||s.env<=0)return;var c=e.ctx,v=s.r.o,b=wallBox(sh.knots.map(function(q){return[q.x,q.y]})),w=b.x1-b.x0,hh=b.y1-b.y0,t=(s.still?0:s.t)*v.speed,amp=v.amp_cm*e.pl.pxcm*0.6;
+  c.save();c.globalAlpha=s.env;c.beginPath();c.rect(b.x0,b.y0,w,hh);c.clip();
+  if(v.cover){var gr=c.createRadialGradient(b.x0+w*.6,b.y0+hh*.4,1,b.x0+w*.6,b.y0+hh*.4,hh);gr.addColorStop(0,c32(LIFE_ART.warm,1));gr.addColorStop(1,c32(LIFE_ART.deep,1));c.fillStyle=gr;c.fillRect(b.x0,b.y0,w,hh)}
+  var edge=function(y){return b.x0+w*(0.52+0.1*Math.sin((y-b.y0)/hh*2.4+t*2.1))+amp*Math.sin((y-b.y0)/hh*5+t*3.3)};
+  c.beginPath();c.moveTo(b.x0,b.y0);c.lineTo(b.x0+w*0.5,b.y0);for(var i=0;i<=12;i++){var y=b.y0+hh*i/12;c.lineTo(edge(y),y)}c.lineTo(b.x0,b.y1);c.closePath();c.fillStyle=c32(v.color,1);c.fill();
+  c.strokeStyle=c32(LIFE_ART.fold,0.35);c.lineWidth=0.6;for(var k=1;k<=3;k++){c.beginPath();for(var j=0;j<=12;j++){var yy=b.y0+hh*j/12,xx=b.x0+(edge(yy)-b.x0)*k/4;j?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.stroke()}
+  c.restore();c.save();c.strokeStyle=c32(LIFE_ART.frame,0.8);c.lineWidth=0.8;c.strokeRect(b.x0,b.y0,w,hh);c.restore()}
+function lifeHinged(e,s,sh){if(!sh)return;var open=s.env;if(open<=0.001)return;var c=e.ctx,v=s.r.o,b=wallBox(sh.knots.map(function(q){return[q.x,q.y]})),w=b.x1-b.x0,hh=b.y1-b.y0,cy=(b.y0+b.y1)/2,a=open*v.angle_deg*Math.PI/180;
+  c.save();if(v.interior){var gr=c.createRadialGradient(b.x0+w/2,b.y0+hh*.55,1,b.x0+w/2,b.y0+hh*.55,hh*.8);gr.addColorStop(0,c32(LIFE_ART.lit,0.95*open));gr.addColorStop(1,c32(LIFE_ART.dark,1));c.fillStyle=gr}else c.fillStyle=c32(LIFE_ART.dark,1);
+  c.fillRect(b.x0,b.y0,w,hh);var hw=w/2,N=10,cosA=Math.cos(a),grow=1+0.22*Math.sin(a);
+  [-1,1].forEach(function(side){var hinge=side<0?b.x0:b.x1;for(var i=0;i<N;i++){var u0=i/N,u1=(i+1)/N,k=1+(grow-1)*(u0+u1)/2,x0=side<0?hinge+hw*cosA*u0:hinge-hw*cosA*u0,x1=side<0?hinge+hw*cosA*u1:hinge-hw*cosA*u1,
+    dx=Math.min(x0,x1),dw=Math.abs(x1-x0)+0.35,dh=hh*k,sx=side<0?b.x0+hw*u0:b.x1-hw*u1;
+    if(cosA>0&&LIFE.img.complete)c.drawImage(LIFE.img,sx/e.pl.w*LIFE.img.naturalWidth,b.y0/e.pl.h*LIFE.img.naturalHeight,hw/N/e.pl.w*LIFE.img.naturalWidth,hh/e.pl.h*LIFE.img.naturalHeight,dx,cy-dh/2,dw,dh);
+    else{c.fillStyle=c32(LIFE_ART.wood,1);c.fillRect(dx,cy-dh/2,dw,dh)}c.fillStyle=c32(WALL_ART.black,0.4*Math.sin(a)*(0.5+0.5*(u0+u1)/2));c.fillRect(dx,cy-dh/2,dw,dh)}});
+  c.restore()}
+function lifeAgent(e,s,sh){if(!sh||s.run<0)return;var P=wallShape(sh,e.pl.pxcm).pts;if(P.length<2)return;var c=e.ctx,v=s.r.o,run=s.run,q=wallPointAt(P,wallLen(P)*run),sz=v.size_cm*e.pl.pxcm,dir=q.tx>=0?1:-1,fade=Math.max(0,Math.min(1,Math.min(run,1-run)*10));
+  c.save();c.globalAlpha=fade;c.translate(q.x,q.y);c.scale(dir,1);c.shadowColor=c32(WALL_ART.black,0.45);c.shadowBlur=3*e.dpr;
+  var w=sz*1.7,hg=sz*0.95,bob=Math.sin(s.t*14)*0.25;c.translate(0,-hg/2-1+bob);c.fillStyle=c32(LIFE_ART.tram,1);c.beginPath();c.roundRect(-w/2,-hg/2,w,hg,sz*0.18);c.fill();
+  c.shadowBlur=0;c.fillStyle=c32(LIFE_ART.tramBand,1);c.fillRect(-w/2,hg*0.18,w,hg*0.12);c.fillStyle=c32(LIFE_ART.glass,1);for(var i=0;i<3;i++)c.fillRect(-w/2+w*(0.1+i*0.29),-hg*0.32,w*0.22,hg*0.36);
+  c.strokeStyle=c32(LIFE_ART.wire,1);c.lineWidth=0.6;c.beginPath();c.moveTo(0,-hg/2);c.lineTo(sz*0.3,-hg/2-sz*0.5);c.stroke();c.fillStyle=c32(LIFE_ART.wheel,1);[-w*0.3,w*0.3].forEach(function(x){c.beginPath();c.arc(x,hg/2,sz*0.12,0,7);c.fill()});
+  c.restore()}
+function lifeParticles(e,s,sh){if(s.run<0)return;var c=e.ctx,v=s.r.o,run=s.run,n=Math.round(v.count),pl=e.pl,b=sh?wallBox(sh.knots.map(function(q){return[q.x,q.y]})):{x0:0,x1:pl.w,y0:14,y1:90};
+  c.save();for(var i=0;i<n;i++){var sd=Math.sin(i*12.9898)*43758.5453,r1=sd-Math.floor(sd),r2=(r1*7.13)%1,x=-30+(pl.w+60)*run+(r1-0.5)*40-i*4,y=b.y0+(b.y1-b.y0)*r2+Math.sin(s.t*1.6+i)*3,sz=3+r1*2.5,flap=Math.sin(s.t*11+i*1.7);
+    c.strokeStyle=c32(LIFE_ART.bird,0.85);c.lineWidth=0.9;c.lineCap="round";c.beginPath();c.moveTo(x-sz,y-sz*0.55*flap);c.quadraticCurveTo(x-sz*0.4,y-sz*0.2,x,y);c.quadraticCurveTo(x+sz*0.4,y-sz*0.2,x+sz,y-sz*0.55*flap);c.stroke()}
+  c.restore()}
+/* the screen guest: a peek from the screen's edge (in screen px, not on the wall) */
+function lifeGuest(e,s){if(s.run<0)return;var c=e.ctx,v=s.r.o,dpr=e.dpr,W=e.c.width,H=e.c.height,r=30*dpr,tot=lifeRunLen(s.o,s.r),tt=s.run*tot,ease=function(q){q=Math.max(0,Math.min(1,q));return 1-Math.pow(1-q,3)},
+    k=ease(tt/0.7)-ease((tt-0.7-v.stay_s)/0.7),right=v.edge!=="left",x=right?W+r*1.2-k*r*2.4:-r*1.2+k*r*2.4,y=H*0.62;
+  c.save();c.setTransform(1,0,0,1,0,0);c.translate(x,y);if(!right)c.scale(-1,1);c.rotate(-0.25*(1-k));c.shadowColor=c32(WALL_ART.black,0.4);c.shadowBlur=8*dpr;
+  c.fillStyle=c32(LIFE_ART.guest,1);c.beginPath();c.roundRect(-r,-r,r*2,r*2,r*0.45);c.fill();c.shadowBlur=0;c.strokeStyle=c32(WALL_ART.white,0.55);c.lineWidth=2*dpr;c.beginPath();c.moveTo(-r,0);c.lineTo(r,0);c.moveTo(0,-r);c.lineTo(0,r);c.stroke();
+  c.fillStyle=c32(WALL_ART.white,1);[-0.38,0.12].forEach(function(ex){c.beginPath();c.arc(r*ex,-r*0.28,r*0.17,0,7);c.fill()});c.fillStyle=c32(LIFE_ART.guestInk,1);[-0.42,0.08].forEach(function(ex){c.beginPath();c.arc(r*ex,-r*0.26,r*0.08,0,7);c.fill()});
+  c.strokeStyle=c32(LIFE_ART.guestInk,1);c.lineWidth=2*dpr;c.beginPath();c.arc(-r*0.14,r*0.12,r*0.22,0.2,Math.PI-0.2);c.stroke();
+  var wave=Math.sin(tt*9)*0.5;c.strokeStyle=c32(LIFE_ART.guest,1);c.lineWidth=6*dpr;c.lineCap="round";c.beginPath();c.moveTo(-r*0.95,r*0.1);c.lineTo(-r*1.45,-r*0.5+wave*r*0.3);c.stroke();
+  c.restore()}

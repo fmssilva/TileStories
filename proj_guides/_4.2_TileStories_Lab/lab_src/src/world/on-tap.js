@@ -1,0 +1,65 @@
+/* On tap (merge P4.1, from the frozen World Lab's 30_tap.js): a tap on a place shows its On-tap look (core/effects.js, kind "on tap",
+   App › 1.3; a place's pick › its level's › the wall's default), resolved: its focus on the place (ring, pulse, spotlight), its tag (label,
+   chip, compact card, immersive card, floating panel), its quick buttons (radial, capsule, in the tag, dock, tiles) and its screen card
+   (none, peek, half). Story opens the card (doAction "card", at its opening stop); Tour and Ask are the router's other actions. The parts
+   are the shared components (panel, iconButton, button); the look's form (the gate) names the class its motion keys on (.fx-still,
+   .fx-reduced). The media buttons (3D, 360, Then & now) come with the media components (P5); Save with the visitor's favourites (P4.4).
+   Unity: OnTapLayout (the look), OnTapView (the parts on the phone's UI Toolkit layer over the camera). */
+
+/* the On-tap components the looks pick by key (W's catalogue: a tag's kind and what it shows; a button set's kind, how many, words) */
+var TAP_TAGS={tag_comp_1:{name:"Label",kind:"label"},tag_comp_2:{name:"Chip",kind:"chip",cat:true,summary:false},tag_comp_3:{name:"Compact card",kind:"card",cat:true,summary:true},
+  tag_comp_4:{name:"Immersive card",kind:"immersive",cat:true,summary:true,buttons:true},tag_comp_5:{name:"Floating panel",kind:"panel",cat:false,summary:true,buttons:true}};
+var TAP_ACTS={act_comp_1:{name:"Radial ring",kind:"radial",max:4,labels:true},act_comp_2:{name:"Capsule",kind:"capsule",max:4,labels:true},act_comp_3:{name:"Links in the tag",kind:"in_tag",max:4,labels:true},
+  act_comp_4:{name:"Dock",kind:"dock",max:3,labels:true},act_comp_5:{name:"Tiles",kind:"tiles",max:6,labels:true}};
+/* the buttons a place offers, in the catalogue's order: Story (its card), Tour (its card's tour), Ask (the guide); a place whose story is
+   not written yet offers none (its tag says Coming soon) */
+var TAP_BUTTONS=[{a:"card",icon:"lines",word:"tap_story"},{a:"tour",icon:"tour",word:"tap_tour"},{a:"ask",icon:"spark",word:"tap_ask"}];
+function tapButtons(p,max){if(p.soon||!p.card)return[];return TAP_BUTTONS.slice(0,max)}
+/* the place's On-tap look, resolved, with its components */
+function tapLookOf(p){var r=placeLook(p,"on tap"),o=r.o;return{r:r,o:o,tag:TAP_TAGS[o.tag]||null,act:TAP_ACTS[o.actions]||null}}
+/* the place's own picture: the wall's photo framed on its shapes (stands in for its hero picture) */
+function tapPicture(p){var b=placeBox(p),pl=D.wall.plane,pad=0.18,w=Math.max(40,b.x1-b.x0),h=Math.max(30,b.y1-b.y0),x0=b.x0-w*pad,y0=b.y0-h*pad,bw=w*(1+2*pad),bh=h*(1+2*pad);
+  return"background-image:url("+WALLS.lisbon.img()+");background-size:"+(pl.w/bw*100).toFixed(1)+"% "+(pl.h/bh*100).toFixed(1)+"%;background-position:"+(x0/(pl.w-bw)*100).toFixed(1)+"% "+(y0/(pl.h-bh)*100).toFixed(1)+"%"}
+
+/* open, close, act */
+function tapOpen(id){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();emit("tap.opened",id);return true}
+function tapClose(){ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc");if(l)l.remove();worldKick()}
+function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;tapClose();
+  if(a==="card"||a==="tour")doAction(a,p.card,"tap");else if(a==="ask")doAction("ask",null,"tap")}
+
+/* the layer: drawn for the open place at its place on the phone, each part from its component */
+function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui.tap||!worldOn()||ui.stop!=="closed")return;
+  var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;
+  var T=tapLookOf(p),o=T.o,s=worldToScreen(p.pos.x,p.pos.y),W=ph.offsetWidth,H=ph.offsetHeight,G=o.gap||0,above=o.place==="above"||o.place==="auto"&&s.y>H*0.46,
+    name=L(p.name),cat=L(wallCat(p).label),sum=p.soon?TXT("tap_soon_line"):L(p.summary),tag=T.tag,act=T.act,inside=act&&act.kind==="in_tag"||tag&&tag.buttons&&!act,
+    btns=tapButtons(p,act?act.max:3),form=T.r.fx.form,
+    ib=function(b,lab){return compHtml("iconButton",{icon:b.icon,kind:b.a==="card"?"main":"",label:lab?TXT(b.word):"",aria:TXT(b.word),attrs:' data-tapact="'+b.a+'"',hook:"tap-b"})},
+    at=function(dy){return"left:"+Math.max(16,Math.min(W-16,s.x)).toFixed(0)+"px;"+(above?"bottom:"+(H-s.y+dy+G).toFixed(0)+"px":"top:"+(s.y+dy+G).toFixed(0)+"px")},h="";
+  /* the focus on the place */
+  if(o.focus==="spotlight")h+='<span class="tap-spot" style="--tx:'+s.x.toFixed(0)+'px;--ty:'+s.y.toFixed(0)+'px"></span>';
+  if(o.focus==="ring")h+='<span class="tap-ring" style="left:'+s.x.toFixed(0)+'px;top:'+s.y.toFixed(0)+'px"></span>';
+  if(o.focus==="pulse")h+='<span class="tap-ring tap-ring--pulse" style="left:'+s.x.toFixed(0)+'px;top:'+s.y.toFixed(0)+'px"></span>';
+  /* the tag: the words, the picture, the row of buttons inside it when the look says so */
+  var row=inside&&btns.length?'<div class="tap-row">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"",soon=p.soon?'<span class="tap-soon">'+esc(TXT("tap_soon"))+'</span>':"";
+  if(tag)h+='<div class="tap-tag tap-tag--'+tag.kind+'" style="'+at(tag.kind==="panel"?48:22)+'"'+(p.card&&!p.soon?' data-tapact="card"':"")+' role="group" aria-label="'+esc(name)+'">'+
+    compHtml("panel",{kind:"glass",bare:true,hook:"tap-tagp",html:(tag.kind==="immersive"||tag.kind==="card"||tag.kind==="panel"?'<span class="tap-pic" style="'+tapPicture(p)+'"></span>':"")+
+      '<span class="tap-words">'+(tag.cat&&cat?'<small class="tap-cat">'+esc(cat)+'</small>':"")+'<b class="tap-name">'+esc(name)+'</b>'+soon+(tag.summary&&sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+'</span>'+row})+'</div>';
+  /* the buttons around the place, in a capsule, a dock or the screen card's tiles */
+  if(act&&btns.length&&act.kind==="radial"){var n=btns.length,R=64+G,toC=Math.atan2(H*0.45-s.y,W/2-s.x),span=Math.min(Math.PI*0.9,Math.PI*0.24*(n-1));
+    btns.forEach(function(b,k){var an=toC-span/2+span*k/Math.max(1,n-1);h+='<div class="tap-rad" style="left:'+(s.x+Math.cos(an)*R).toFixed(0)+'px;top:'+(s.y+Math.sin(an)*R).toFixed(0)+'px">'+ib(b,act.labels)+'</div>'})}
+  if(act&&btns.length&&act.kind==="capsule")h+='<div class="tap-cap" style="'+at(tag?(tag.kind==="chip"||tag.kind==="label"?92:200):22)+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-capp",html:btns.map(function(b){return ib(b,act.labels)}).join("")})+'</div>';
+  if(act&&btns.length&&act.kind==="dock")h+='<div class="tap-dock">'+btns.map(function(b){return ib(b,act.labels)}).join("")+'</div>';
+  if(o.sheet&&o.sheet!=="none")h+='<div class="tap-sheet tap-sheet--'+o.sheet+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-sheetp",html:(o.sheet==="half"?'<span class="tap-pic tap-pic--ban" style="'+tapPicture(p)+'"></span>':"")+
+    '<small class="tap-cat">'+esc(cat)+'</small><b class="tap-name">'+esc(name)+'</b>'+soon+(sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+
+    (act&&act.kind==="tiles"&&btns.length?'<div class="tap-row tap-row--tiles">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"")+
+    (p.card&&!p.soon?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="card"'}):"")})+'</div>';
+  var d=document.createElement("div");d.className="tapc"+(form==="still"?" fx-still":form==="reduced"?" fx-reduced":"");d.dataset.tap=p.id;d.innerHTML=h;
+  var w=document.getElementById("wall");ph.insertBefore(d,w?w.nextSibling:null);
+  /* a centred part stays inside the phone's side margins (its own width, measured on the phone) */
+  var m=parseFloat(themeVar("--ts-space-4"))||16;[].forEach.call(d.querySelectorAll(".tap-tag,.tap-cap"),function(el){var hw=el.offsetWidth/2,x=parseFloat(el.style.left);el.style.left=Math.max(m+hw,Math.min(W-m-hw,x)).toFixed(0)+"px"})}
+/* a button or the tag: its action (a tap on the layer's empty part closes it, as a tap on the wall does) */
+ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-tapact]");if(!b||!ui.tap)return;e.stopPropagation();e.preventDefault();feedback("tap");tapAct(b.dataset.tapact)},true);
+/* the layer follows the camera and every paint; it closes when the card opens, a tour starts or the wall is left */
+on("camPaint.after",function(){if(ui.tap)tapPaint()});
+on("renderPhone.after",function(){if(ui.tap&&(!worldOn()||ui.stop!=="closed"||G.on))tapClose();else if(ui.tap)tapPaint()});
+on("profileChanged",function(){if(ui.tap)tapPaint()});

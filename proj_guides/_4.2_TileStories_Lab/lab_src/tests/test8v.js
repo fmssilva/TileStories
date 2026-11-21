@@ -43,6 +43,9 @@ const url = labUrl('#probe');
   const w1 = await R('[LAB.wall,ui.view,ui.stop,ph.querySelector(\'[data-pt="wall"]\').textContent,ph.querySelectorAll(".cpin").length,ph.querySelectorAll("#wall .mk").length]');
   ok('The preview bar\'s Wall button: from any screen, one tap to the Belém test wall (its points, no card markers)', w0 === 'Ribeira wall' && w1[0] === 'belem' && w1[1] === 'card' && w1[2] === 'closed' && w1[3] === 'Belém wall' && w1[4] >= 2 && w1[5] === 0, [w0, w1]);
   await p.locator('#ptool [data-pt="wall"]').click(); await W(300);
+  const w2 = await R('[LAB.wall,ph.querySelector(\'[data-pt="wall"]\').textContent,ph.querySelectorAll("#wall .mk").length,!!document.getElementById("world")&&document.getElementById("world").style.display!=="none"]');
+  ok('...a tap on to the Lisbon 1755 wall (its places drawn by the world layer, no card markers)', w2[0] === 'lisbon' && w2[1] === 'Lisbon 1755 wall' && w2[2] === 0 && w2[3], w2);
+  await p.locator('#ptool [data-pt="wall"]').click(); await W(300);
   ok('...and a tap back to the card\'s wall with its markers', await R('LAB.wall==="ribeira"&&ph.querySelectorAll("#wall .mk").length===2'));
   // 6. the test scene, pressed in Ask Azu's console as the developer does
   await R('LAB.previewBar=false;ui.tab="guide";renderEditor();ed.querySelector(\'[data-fo="s7agent"]\').open=true');

@@ -1,7 +1,30 @@
-# The TileStories Editor index (version 2.4.0, the effects foundation, 2026-11-21)
+# The TileStories Editor index (version 2.5.0, the world on the effects foundation, 2026-11-21)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.5.0** (2026-11-21) records round P4.1 (W's world drawn on the effects foundation), with six parts added on their nodes and no
+node moved:
+- **2.4 Markers › Marker looks** (`editor/world-rows.js`): the wall's default picks (Point look, Region look, Marker effect:
+  `D.effects.picks`), then **Point looks**, **Region looks** and **Marker effects**, each look with its knobs (the region's 24 main
+  knobs), its declared forms and Used by. 2.4's TODO lines left: a region look's media fill (P5), the wall's default label and tag
+  picks (P4), Symbols (P4).
+- **2.2 Hierarchy Levels › The wall's levels**: each level's layers (Point, Region, Label), its Point, Region and On-tap look picks
+  (empty: the wall's or the app's default) and its Reveal delay (`D.wall.levels`).
+- **3.1 The wall › On the wall**: the wall's own Media here (`D.wall.onWall`: Look, Intensity, Cue) and its **Budget** (read only,
+  every use on the wall counted, the places' included). 3.1's Budget and On the wall TODO lines are gone.
+- **3.3 POIs**: the list holds the places on the wall after the points with a card (`D.wall.pois`, "on the wall"); the place being
+  edited holds **3.3.3 Marker look** (Shows as, Point, Region and On-tap look picks, each shape's own region look) and **3.3.5 On the
+  wall** (its Media here: Look, Intensity, Cue); a point with a card edits the place it stands on (the Ribeira Palace's). Both nodes
+  are built now (no PLANNED): 3.3.3 keeps Label look and Badge category and custom symbol (P4), 3.3.5 a Media here's placement and links (P4).
+- **1.3 Screens › On tap**: the app's default On-tap look and each On-tap look's Focus, Tag, Tag place, Buttons, Screen card and Gap,
+  with its forms and Used by. 1.3's TODO line left: the button order and the media buttons (P4).
+- **Labels:** every knob's word label is declared with the knobs (`core/effects.js` `EFFECT_LABELS`); Library › 5.2 and the forms read
+  them ("Wipe (s) 0", never `wipe_s`).
+- Every row's ▶ shows the Lisbon 1755 wall (the authored wall's picture, the preview bar's third wall) with the layer ringed; an On-tap
+  row opens On tap on a place that shows it.
+- Unity: MarkerVisualSettings presets and their Used by, the Hierarchy Levels table's look picks, the Specific Marker's look picks
+  and its EffectUse list, OnTapLayout presets in the App window.
 
 **Version 2.4.0** (2026-11-21) records round P4.0 (call 18, the effects foundation; call 49 a, b), with one part added and two rows added:
 - **Library › 5.2 Media looks › Looks by kind** (new part, `editor/looks.js`): every look of the effects foundation by its kind (15

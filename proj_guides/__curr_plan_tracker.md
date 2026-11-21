@@ -1,57 +1,55 @@
-# Plan tracker: Lab round P4.0 (the effects foundation)
+# Plan tracker: Lab round P4.1 (W's world on the effects foundation)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P4.0". HEAD 1531ef1. No git writes.
-Scratch: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p40\`
-(`before/` captures from a git archive of HEAD served on 8644; `after/` the same captures on this tree; `tests/` the runs).
-Port 8642 is not mine: untouched.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P4.1". HEAD 1e15a3a. No git writes.
+Scratch: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p41\`.
+Port 8642 is not mine (pid 15400): untouched.
 
 ## The plan (short)
-- `src/core/effects.js` (new, after services/motion.js): the five layers.
-  - Look = `EffectDefinition` (a look of one kind: its knobs, `calm`, `reduced`, `still`, `cost`, `cue`).
-  - Media here = `EffectUse` `{look, intensity, placement, cue}` (intensity on the wall only).
-  - Cue = `EffectCue` (`EFFECT_CUES`, one list).
-  - App policy = `D.app.policy.effects` (one showcase, 3 loops) + the wall's budget `D.wall.budget` (3.1).
-  - Visitor gate = `effectGate(look, ctx)` (`EffectGateRule`): reads services/motion.js's MOTION_KINDS cell, picks full / calm /
-    reduced / still, a floor can only lower.
-  - Resolver = `effectResolve(use, ctx)` (`EffectResolver`): the look's knobs, its form, the intensity.
-  - `EFFECT_KINDS` (the `EffectLibrary`'s kinds): each kind's home node, surface, motion kind, knobs, list.
-- Data: the card's looks stay in `D.blocks.motions` / `D.blocks.effects` (index 4.4's data), each gains calm / reduced / still /
-  cost / cue; the pushes of card/effects.js and card/motion.js move into core/state.js's literal. W's region, point, On tap and
-  Wall Life styles, and the markers' two effects (pin pulse, found ring), go into `D.effects.looks` (core/effects.js), with each
-  kind's default pick `D.effects.picks`; W's two wall rows become `D.wall.onWall` uses.
-- Call sites onto the resolver: card/motion.js, card/elements.js, card/blocks.js, card/sections.js, card/controls.js,
-  card/effects.js, phone/shell.js, world/markers.js, phone/sheet.js (found). The old gates out: base.css `.mv` / `.drift` /
-  `.shine,.pulse` reduced rules, sheet.css `.mk` reduced rule, the motionOf calls in card/motion.js.
-- Library › 5.2 Media looks: a "Looks by kind" foldout: every kind, each look with "Used by N" and its uses (Go to); the
-  Library's own kinds (Wall Life) editable in place (one Undo step), the others "Edit in its home ›".
-- Build checks: `tools/effects_check.js` (Node, in build.py's CHECKS): every look declares calm, reduced, still, cost; the wall's
-  uses within its budget. check_structure.js: look reads outside the resolver = 0; old gates in the effect files = 0.
-- Ride-alongs: P tag (kit.js propTag, kVariesPlace hides P first); Show less (present.js/css: own control at the line's end, its
-  tap area clear of the words; look Checkbox / Button / Link, "On help the visitor asked for" Off; words in 8.2 EN/PT); PT tour
-  word span on steps 6-7 (catalog.js).
-- Tests: tests/test11v.js ([resolve] [library] [build] [less] [p]) + MUTATE=1; reruns test9q, 9qs, 9f, 9se, 9sc, 11u, 10z, 8j;
-  self-tests every tab.
+- **The wall's places** (`world/places.js`, new; Unity `WallConfigData`): W's panorama is the authored wall (call 14, SCREENS_MAP
+  decision 1): `D.wall.pois` (W's six places: pos, category, level, status, world.shapes in wall px, world.onWall uses), the
+  Ribeira Palace placed on it with B's card, `D.wall.levels`, `D.wall.cats` (Color32), `D.wall.statusLevels`. The picture
+  `assets/wall/lisbon_1755.jpg` (from W's PANORAMA data URI). `WALLS.lisbon` = the panorama as a Lab wall; its B points (u, v)
+  derived from `D.wall.pois` (one list). Default wall stays Ribeira this round (decision D1).
+- **Geometry** (`world/geometry.js`, new, pure): W's 04 + 05's corner rounding (`wallShape`, offset, slice, window, pointAt, length,
+  bbox, `wallRound`).
+- **The world layer** (`world/world.js`, new): one canvas over the camera picture, placed by `camGeom`, one frame loop that sleeps
+  when nothing moves or the wall is not seen; regions and points drawn with their looks **through `effectResolve`** (pick chain:
+  shape › place › level › `D.effects.picks`); W's drawing (05 regions, 33 point marker, labels) with art colours as Color32 data and
+  the label chip on tokens; a tap on the wall hits a place (point radius or region polygon) -> On tap.
+- **Wall Life** (`world/wall-life.js`, new): W's 08 drawings (repaint, flat, hinged, agent, particles, guest) playing the wall's uses
+  (`D.wall.onWall` + each place's `world.onWall`), each resolved; the director (`EffectDirector`): `D.app.effectPolicy` (1 showcase,
+  3 loops in view); the gate's still form hides / stills.
+- **On tap** (`world/on-tap.js` + `.css`, new): the place's On-tap look (resolved): focus (ring, pulse, spotlight), tag (label,
+  chip, card, immersive, panel) on the panel component, the quick buttons (iconButton: Story, Tour, Ask) radial / capsule / in tag /
+  dock / tiles, the sheet peek / half; Story -> `doAction("card", id)`.
+- **Input**: B's drag / pinch / wheel on the camera (world/wall.js) kept; the tap on a place added.
+- **Effects**: `effectWallUses()` (wall + places) for the budget check and the director; structure check counts `D.effects.looks`
+  / `effectLook(s)` reads outside the resolver's homes too.
+- **Editor rows** (kit only): 2.4 Markers: the wall's default point / region / marker effect picks + the point and region looks read
+  only with Used by (W's drawing); 2.2 levels' picks; 3.1 The wall: On the wall (its uses: look, intensity, cue) + Budget meter;
+  3.3.3 Marker look of the open place (point, region, On-tap picks); 3.3.5 its On the wall; 1.3 On tap: the default layout. Each
+  with its demo (▶) and the self-test's signature.
+- **Ride-alongs**: knob labels declared with the knobs (`EFFECT_KINDS[k].labels`), looks.js reads them (and in the forms); the
+  Show less audits in test9se, test9sc (test9s.js part c), test11t judge the words by their own text (as test11v).
+- **Tests**: `tests/test11w.js` [draw] [life] [tap] [labels] [regress] (W's regress checks ported) + MUTATE; reruns test9se,
+  test9sc, test11t, test11v, test10z, test8j; self-tests every tab bad=0.
+- **Docs**: EDITOR_INDEX v2.5.0, PROTOTYPE_STRUCTURE, README (tests), STATE_MAP rows, merge plan "P4.1 done" (call 52), tracker.
 
-## Steps
-- [x] 1 core/effects.js + data (looks declared, W's looks, uses), build 0
-- [x] 2 Call sites onto the resolver, old gates out, structure checks, captures before / after equal
-- [x] 3 Library 5.2 Looks by kind
-- [x] 4 Build checks (effects_check.js)
-- [x] 5 Ride-alongs: P, Show less, PT span
-- [x] 6 test11v + mutations; reruns; self-tests
-- [x] 7 Docs: EDITOR_INDEX v2.4.0, PROTOTYPE_STRUCTURE, README, merge plan, this tracker
+## Steps (status: built, looked at, tested; see the round report)
+1. [x] Assets + places data + geometry + world layer (regions, points) + tap hit -> build 0
+2. [x] On tap + Story -> card
+3. [x] Wall Life + director + gate
+4. [x] Structure check tightening + effectWallUses
+5. [x] Editor rows + demos + self-test signatures
+6. [x] Ride-alongs (labels, audits)
+7. [x] Look: captures (Premium / Playful x light / dark, Reduced, Calm), W's own capture beside
+8. [x] test11w + mutations; reruns; self-tests
+9. [x] Docs
 
-## Notes as it goes
-- Captures before / after (`before/`, `after/`, 40 each: 4 looks x phone / Reduced x the wall + the card at 4 scrolls): 37 equal; the 3 that
-  differ are noise (`before2/` vs `before/` differs on the same card2100 ones; the wall one is the mascot's pose). An entrance's Reduced
-  form keeps `clip-path:none` (`.fx-reduced`), else the text antialiasing changed.
-- The found ring under Calm: the old `.ts-motion-calm .mk span` stopped it by accident (the gate's "feedback" plays under Calm); it now
-  plays (decision in the report). A look that keeps playing takes its level's form (a still edge: "reduced" under Reduced).
-- test11v: 18/0 (97 s); MUTATE=1: every section red (8 FAILED). Reruns alone (`tests/reruns1/`, `tests/reruns2/`): test9q 48/0 (after
-  stale fixes: the PT seam g5, the word box in the bar's language, the rows' labels, the words' audience cells), test9qs 15/0, test9f
-  60/0 (its taps land on the words, not on Show less), test11u 17/0, test10z 9/0, test8j 19/0; red, named: test9se 1 (the words
-  button's own ±20 px audit: Show less is inside its box), test9sc 2 (the same, and a two-line tip's Show less above its centre: the
-  line above), test11t 2 (the old Show less design: link wrap, 44 x 44 centred). Self-test every tab: ok=2515 behaviour=2391 bad=0.
-- Show less's tap area: the touch target (down and right past the words when needed), up only to under the line above's middle (a
-  one-line tip: the bubble's top).
-- Servers: 8644 (pid 18908, mine: HEAD's copy) stopped; 8642 (pid 15400) untouched.
+## Notes
+- test11w: 28 checks green; MUTATE=1: 10 red across all five sections.
+- Reruns alone: test11v ALL PASS (85 s), test9se ALL PASS (Show less judged by its own tap area and the tip's words by their text,
+  tests/g15lib.js), test9sc ALL PASS (258 s), test11t ALL PASS (its [less] judged by the control's own extents), test10z,
+  test8j, test8v (the third wall), test10x, test10y (the places in the POI list) ALL PASS.
+- Self-tests: card 700 / 80, guide 98 / 1281, places-to-exp 2719 / 1030, bad 0 (after two fixes: the world's offscreen canvases
+  kept, not one per frame; the texts walk leaves the Lisbon wall first; the signature covers every marker and On-tap look).

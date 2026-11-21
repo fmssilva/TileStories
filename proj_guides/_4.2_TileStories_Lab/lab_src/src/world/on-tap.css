@@ -1,0 +1,43 @@
+/* The world layer's canvas (world/world.js: under the card's markers, over the camera's picture; taps reach the phone) and On tap
+   (world/on-tap.js): its parts are the shared panel, icon button and button; this file only places them on the phone. Unity: the
+   world canvas is the wall's world-space content; On tap is OnTapView on the UI Toolkit layer over the camera. */
+.world{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+.tapc{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tapc > *{pointer-events:auto}
+.tapc .tap-spot{position:absolute;inset:0;pointer-events:none;/* unity: ramp (a radial ramp sprite centred on the place) */background:radial-gradient(circle at var(--tx) var(--ty),var(--ts-clear) 70px,var(--ts-scrim) 280px);opacity:.35}
+.tapc .tap-ring{position:absolute;width:var(--ts-touch-target);height:var(--ts-touch-target);translate:-50% -50%;border-radius:50%;border:var(--ts-line-width) solid var(--ts-on-scrim);pointer-events:none;
+  animation:tapPop var(--ts-duration) var(--ts-ease) both}
+.tapc .tap-ring--pulse{animation:tapPulse var(--ts-duration-pulse) var(--ts-ease) infinite}
+.tapc .tap-tag{position:absolute;translate:-50% 0;width:max-content;max-width:min(300px,calc(100% - 2 * var(--ts-space-4)));cursor:pointer;animation:tapRise var(--ts-duration) var(--ts-ease) both}
+.tapc .tap-tagp{display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l)}
+.tapc .tap-tag--label .tap-tagp,.tapc .tap-tag--chip .tap-tagp{border-radius:var(--ts-pill-radius);padding:var(--ts-space-2) var(--ts-space-4)}
+.tapc .tap-tag--card .tap-tagp{flex-direction:row;align-items:center;gap:var(--ts-space-3)}
+.tapc .tap-tag--immersive,.tapc .tap-tag--panel{width:260px}
+.tapc .tap-tag--immersive .tap-tagp,.tapc .tap-tag--panel .tap-tagp{padding:0;overflow:hidden}
+.tapc .tap-tag--immersive .tap-words,.tapc .tap-tag--panel .tap-words,.tapc .tap-tag--immersive .tap-row,.tapc .tap-tag--panel .tap-row{padding:0 var(--ts-space-3)}
+.tapc .tap-tag--immersive .tap-row,.tapc .tap-tag--panel .tap-row{padding-bottom:var(--ts-space-3)}
+.tapc .tap-pic{display:block;flex:none;width:56px;height:56px;border-radius:var(--ts-radius-m);background-color:var(--ts-surface-2)}
+.tapc .tap-tag--immersive .tap-pic,.tapc .tap-tag--panel .tap-pic,.tapc .tap-pic--ban{width:100%;height:120px;border-radius:0}
+.tapc .tap-words{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
+.tapc .tap-cat{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);text-transform:uppercase;letter-spacing:.06em}
+.tapc .tap-name{font:700 var(--ts-size-heading)/1.2 var(--ts-font-display);color:var(--ts-ink)}
+.tapc .tap-tag--label .tap-name,.tapc .tap-tag--chip .tap-name{font:700 var(--ts-size-body)/1.2 var(--ts-font-body)}
+.tapc .tap-sum{font:400 var(--ts-size-body)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
+.tapc .tap-soon{align-self:flex-start;font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);color:var(--ts-on-accent);background:var(--ts-accent);border-radius:var(--ts-pill-radius);padding:var(--ts-space-1) var(--ts-space-2)}
+.tapc .tap-row{display:flex;gap:var(--ts-space-2);justify-content:flex-start;padding-top:var(--ts-space-2)}
+.tapc .tap-rad{position:absolute;translate:-50% -50%;animation:tapPop var(--ts-duration) var(--ts-ease) both}
+.tapc .tap-cap{position:absolute;translate:-50% 0;animation:tapRise var(--ts-duration) var(--ts-ease) both}
+.tapc .tap-capp{display:flex;gap:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-pill-radius)}
+.tapc .tap-dock{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:var(--ts-space-6);display:flex;justify-content:center;gap:var(--ts-space-3);animation:tapUp var(--ts-duration) var(--ts-ease) both}
+.tapc .tap-sheet{position:absolute;left:var(--ts-space-2);right:var(--ts-space-2);bottom:var(--ts-space-2);animation:tapUp var(--ts-duration-slow) var(--ts-ease) both}
+.tapc .tap-sheetp{display:flex;flex-direction:column;gap:var(--ts-space-2);padding:var(--ts-space-4);border-radius:var(--ts-radius-l)}
+.tapc .tap-sheet--half .tap-sheetp{padding-top:0;overflow:hidden}
+.tapc .tap-sheet--half .tap-pic--ban{margin:0 calc(-1 * var(--ts-space-4))}
+/* the look's quieter forms (the gate, core/effects.js): Reduced fades in place, still shows at once */
+.tapc.fx-reduced .tap-tag,.tapc.fx-reduced .tap-rad,.tapc.fx-reduced .tap-cap,.tapc.fx-reduced .tap-dock,.tapc.fx-reduced .tap-sheet,.tapc.fx-reduced .tap-ring{animation:tapFade var(--ts-duration-fade) linear both}
+.tapc.fx-still *{animation:none}
+@keyframes tapRise{from{opacity:0;translate:-50% var(--ts-space-3)}to{opacity:1}}   /* tween: OnTapView, a part rising into place (opacity 0 -> 1, a small rise) */
+@keyframes tapPop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}   /* tween: OnTapView, a part popping in (scale .6 -> 1, opacity 0 -> 1) */
+@keyframes tapUp{from{opacity:0;translate:0 var(--ts-space-3)}to{opacity:1}}   /* tween: OnTapView, a bar or the screen card rising from the foot */
+@keyframes tapFade{from{opacity:0}to{opacity:1}}   /* tween: OnTapView, the Reduced form's fade */
+@keyframes tapPulse{0%{scale:.8;opacity:1}100%{scale:1.6;opacity:0}}   /* tween: OnTapView, the pulse focus's ring growing and fading, looped */

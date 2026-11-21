@@ -1,0 +1,240 @@
+/* The world layer (merge P4.1, from the frozen World Lab's 05_render_regions.js, 06_render_wall.js and 33_markers.js): the wall's places
+   drawn on the camera's picture, their regions and points in their looks, each look's values and form from the one resolver
+   (core/effects.js effectResolve: the gate's still, Calm and Reduced forms included); one canvas over the camera, placed by the camera
+   (world/wall.js camGeom), one frame loop that sleeps when nothing moves or the wall is not seen. A tap on a place opens On tap
+   (world/on-tap.js). Which look a place takes: a shape's own pick › the place's › its level's (D.wall.levels) › the wall's default pick
+   (D.effects.picks), never a value set here. Unity: World/Markers (the point's sprite layers), World/Regions (a world mesh or line
+   renderer per shape, guess), the art colours as Color32. */
+
+/* the panorama as a Lab wall (the authored wall's own picture: its places are D.wall.pois); its points for Ask about the view are the
+   places themselves (one list), read through the plane */
+WALLS.lisbon={img:function(){return"assets/wall/lisbon_1755.jpg"},w:1280,h:883,markers:[],get pois(){return worldPoints()}};
+function worldPoints(){var pl=D.wall.plane;return D.wall.pois.map(function(p){return{id:p.id,name:p.name,u:p.pos.x/pl.w,v:p.pos.y/pl.h,card:false}})}
+/* the world is drawn on the authored wall's own picture, at the wall, with the camera */
+function worldOn(){return LAB.wall==="lisbon"&&ui.view==="card"&&cameraOn()}
+
+/* ----- the art's fixed colours (Color32: the wall's paint does not follow light or dark; the app's own parts take the theme) ----- */
+var WALL_ART={ink:[227,189,114],shade:[8,16,28],night:[6,8,12],white:[255,255,255],black:[0,0,0],tin:[255,248,236],cobalt:[31,63,154],
+  under:[20,17,13],fx:[242,202,113],intact:[46,125,50],destroyed:[166,43,31],partial:[163,84,0],unknown:[94,94,94]};
+/* a Color32 and an alpha as a canvas colour */
+function c32(c,a){var h=function(v){v=Math.max(0,Math.min(255,Math.round(v)));return(v<16?"0":"")+v.toString(16)};return"#"+h(c[0])+h(c[1])+h(c[2])+h((a==null?1:Math.max(0,Math.min(1,a)))*255)}
+/* the categories' line icons on a 24 grid (Unity: one icon library sprite each) */
+var WALL_ICONS={crown:"M4 18h16M5 18 4 8l5 4 3-6 3 6 5-4-1 10",church:"M12 2.5v4M10 4.5h4M6 21V11l6-4.5 6 4.5v10M10 21v-3.5a2 2 0 0 1 4 0V21M3 21h18",
+  tower:"M6 21V10h12v11M6 10V5h2.4v2h2.4V5h2.4v2h2.4V5H18v5M10 21v-4.5h4V21M3 21h18",house:"M3.5 11.5 12 4l8.5 7.5M6 10v11h12V10M10 21v-6h4v6",
+  anchor:"M12 8a2.2 2.2 0 1 0 0-4.4A2.2 2.2 0 0 0 12 8zM12 8v13M8 11.5h8M4.5 14a7.5 7.5 0 0 0 15 0",bridge:"M2.5 9h19M3.5 9v12M20.5 9v12M3.5 16a4.25 4.25 0 0 1 8.5 0v5M12 21v-5a4.25 4.25 0 0 1 8.5 0",
+  unknown:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6M12 16.8v.2"};
+var wallIconPaths={};
+function wallIcon(k){return wallIconPaths[k]||(wallIconPaths[k]=new Path2D(WALL_ICONS[k]||WALL_ICONS.unknown))}
+function wallCat(p){return D.wall.cats[p.category]||{color:WALL_ART.white,icon:"unknown",label:T("","")}}
+
+/* ----- the places' picks ----- */
+function placeLevel(p){return D.wall.levels.filter(function(l){return l.key===p.level})[0]||null}
+/* how a place shows at rest: its own presence, else its level's layers (point, region or both) */
+function placePresence(p){if(p.world.presence)return p.world.presence;var l=placeLevel(p);return!l?"point":l.layers.region&&l.layers.point?"both":l.layers.region?"region":"point"}
+/* the look a place picks for a kind (point, region, on tap), a shape's own first for a region */
+function placeLookId(p,kind,sh){var l=placeLevel(p)||{},own=kind==="point"?p.world.point:kind==="region"?(sh&&sh.look)||p.world.region:p.world.tap,lv=kind==="point"?l.point:kind==="region"?l.region:l.tap;
+  return own||lv||D.effects.picks[kind]}
+/* the place's look, resolved now: its values in .o, its form in .fx */
+function placeLook(p,kind,sh){return effectResolve({look:placeLookId(p,kind,sh)})}
+/* a quiet look draws nothing at rest (no line, no fill, no marks): its shape still anchors the place's media and taps */
+function lookQuiet(o){return o.line.opacity<0.05&&o.fill.mode==="none"&&o.vertices.show_at==="none"}
+
+/* ----- the layer: its canvas, the camera's frame on it, the loop ----- */
+var WORLD={raf:0,t0:0,focus:null,focusT0:0,busy:false,env:null,off:{}};
+function worldCanvas(){var c=document.getElementById("world");if(!c){c=document.createElement("canvas");c.id="world";c.className="world";var cam=document.getElementById("camera");ph.insertBefore(c,cam.nextSibling)}return c}
+/* the frame: the canvas the phone's size (x the screen's pixel ratio), the wall's plane drawn at the camera's place and scale */
+function worldEnv(){var c=worldCanvas(),g=camGeom(),pl=D.wall.plane,dpr=Math.min(2,window.devicePixelRatio||1),W=g.W,H=g.H;
+  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.width=W+"px";c.style.height=H+"px"}
+  var k=g.dw/pl.w;return{c:c,ctx:c.getContext("2d"),sc:k,dpr:dpr,g:g,pl:pl,W:W,H:H,base:[dpr*k,0,0,dpr*k,dpr*g.ox,dpr*g.oy]}}
+/* a wall point (plane units) on the phone (px) */
+function worldToScreen(x,y){var g=camGeom(),pl=D.wall.plane;return{x:g.ox+x/pl.w*g.dw,y:g.oy+y/pl.h*g.dh}}
+/* a phone point (px) on the wall (plane units) */
+function worldFromScreen(x,y){var g=camGeom(),pl=D.wall.plane;return{x:(x-g.ox)/g.dw*pl.w,y:(y-g.oy)/g.dh*pl.h}}
+/* an offscreen canvas the phone's size, one per use, kept (a frame never allocates one), cleared */
+function worldOff(k,e){var o=WORLD.off[k]||(WORLD.off[k]=document.createElement("canvas"));if(o.width!==e.c.width||o.height!==e.c.height){o.width=e.c.width;o.height=e.c.height}
+  var x=o.getContext("2d");x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="source-over";x.filter="none";x.globalAlpha=1;x.clearRect(0,0,o.width,o.height);return o}
+/* start the loop (a change, a tap, the wall shown); it stops itself once a frame draws nothing that moves */
+function worldKick(){if(!WORLD.raf)WORLD.raf=requestAnimationFrame(worldFrame)}
+function worldFrame(){WORLD.raf=0;var c=document.getElementById("world");if(!worldOn()){if(c)c.style.display="none";return}
+  worldCanvas().style.display="";WORLD.busy=false;worldDraw(performance.now()/1000);if(WORLD.busy&&!document.hidden)worldKick()}
+/* the wall shown again: its places reveal again (the intro), the loop wakes */
+function worldReveal(){WORLD.t0=performance.now()/1000;lifeReset();worldKick()}
+
+/* ----- one frame: Wall Life under the places (a repaint, a flat animation), the places (regions, points, labels), Wall Life over them ----- */
+function worldDraw(now){var e=worldEnv(),x=e.ctx;WORLD.env=e;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.c.width,e.c.height);x.setTransform.apply(x,e.base);
+  lifeDraw(e,now,"under");
+  var fp=WORLD.focus?D.wall.pois.filter(function(p){return p.id===WORLD.focus})[0]:null,fS=fp&&fp.world.shapes.filter(function(sh){return placePresence(fp)!=="point"})[0],fl=fS&&placeLook(fp,"region",fS);
+  if(fl&&fl.o.motion.focus.preset==="spotlight")worldSpot(e,fp,fl.o.motion.focus.amount*placeFocus(fp,now,fl));
+  D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;worldPlace(e,p,now,fp)});
+  lifeDraw(e,now,"over")}
+/* a place's reveal: 0..1 since the wall was shown and its level's delay */
+function placeStart(p){var l=placeLevel(p);return WORLD.t0+(l?l.reveal_delay_s:0)}
+/* a place's focus (the visitor tapped it): 0..1 over its region look's focus duration (at once when the look's form is still) */
+function placeFocus(p,now,rl){if(WORLD.focus!==p.id)return 0;var d=rl?rl.o.motion.focus.duration_s:0.4;if(!d||rl&&rl.fx.form==="still")return 1;var k=Math.max(0,Math.min(1,(now-WORLD.focusT0)/d));if(k<1)WORLD.busy=true;return 1-Math.pow(1-k,3)}
+function worldPlace(e,p,now,fp){var pres=placePresence(p),dim=fp&&fp!==p?0.55:1,x=e.ctx,start=placeStart(p);
+  var regs=p.world.shapes.map(function(sh){return{sh:sh,r:placeLook(p,"region",sh)}}),showRegion=pres!=="point"&&regs.some(function(q){return!lookQuiet(q.r.o)});
+  var f=placeFocus(p,now,regs[0]&&regs[0].r);
+  if(showRegion)regs.forEach(function(q,si){var still=q.r.fx.form==="still",T=still?Infinity:now-(start+si*0.25);if(T<0){WORLD.busy=true;return}
+    drawWallRegion(e,p,q.sh,q.r,{T:T,t:now-WORLD.t0,f:f,alpha:dim,idle:!still})});
+  var pt=placeLook(p,"point"),small=pres==="both";
+  if(!showRegion||pres==="both"){var a=Math.max(0,Math.min(1,(now-start)/0.4));if(pt.fx.form==="still")a=1;else if(a<1)WORLD.busy=true;
+    drawWallPoint(x,p.pos.x,p.pos.y,1/e.sc*(small?0.75:1),p,pt,{a:a,f:showRegion?0:f,t:now,alpha:dim})}
+  var o=pt.o,kk=1/e.sc,lv=placeLevel(p),la=Math.max(0,Math.min(1,(now-start)/0.4))*dim;if(pt.fx.form==="still")la=dim;
+  if(lv&&lv.layers.label===false||o.label==="off"||o.label==="focus"&&!f)return;
+  var Rm=o.size_pt/2*kk*(small?0.75:1),name=L(p.name);
+  if(showRegion&&pres==="region"){var b=placeBox(p);drawWallLabel(e,name,b.x0,b.y0-(o.label_pt/2+10)*kk,kk,o,la,"left",p)}
+  else if(o.label_pos==="below")drawWallLabel(e,name,p.pos.x,p.pos.y+Rm+(wallLabelPt(o)/2+10)*kk,kk,o,la,"center",p);
+  else drawWallLabel(e,name,p.pos.x+Rm+6*kk,p.pos.y,kk,o,la,"left",p)}
+/* a place's box on the wall: its shapes that show, else its position */
+function placeBox(p){var xs=[],ys=[];p.world.shapes.forEach(function(sh){if(lookQuiet(placeLook(p,"region",sh).o))return;sh.knots.forEach(function(q){xs.push(q.x);ys.push(q.y)})});
+  if(!xs.length){xs.push(p.pos.x);ys.push(p.pos.y)}return{x0:Math.min.apply(null,xs),x1:Math.max.apply(null,xs),y0:Math.min.apply(null,ys),y1:Math.max.apply(null,ys)}}
+/* the spotlight focus: the wall dimmed around the tapped place's shapes, a soft edge (it hides an imprecise outline) */
+function worldSpot(e,p,dim){if(dim<=0)return;var o=worldOff("spot",e),x=o.getContext("2d"),pl=e.pl;
+  x.setTransform.apply(x,e.base);x.fillStyle=c32(WALL_ART.night,dim);x.fillRect(-pl.w,-pl.h,pl.w*3,pl.h*3);x.globalCompositeOperation="destination-out";x.filter="blur("+(6*e.dpr)+"px)";
+  var any=false;p.world.shapes.forEach(function(sh){var g=wallShape(sh,pl.pxcm);if(g.closed){x.fill(wallPath(wallOffset(g.pts,3*pl.pxcm,true),true));any=true}});
+  if(!any){x.beginPath();x.arc(p.pos.x,p.pos.y,30,0,7);x.fill()}
+  e.ctx.save();e.ctx.setTransform(1,0,0,1,0,0);e.ctx.drawImage(o,0,0);e.ctx.restore()}
+
+/* ----- a region (W's drawRegion): its line (with a contact shadow and a glow), its fill, its marks, its intro, idle and focus, the
+   values and form from its resolved look r. a = {T: s since its reveal (Infinity: at rest), t: the clock, f: focus 0..1, alpha, idle} ----- */
+function regionInk(L,p){return L.color_mode==="accent"?WALL_ART.ink:L.color_mode==="category"?wallCat(p).color:L.color}
+function drawWallRegion(e,p,sh,r,a){var x=e.ctx,sc=e.sc,dpr=e.dpr,u=1/sc,px=e.pl.pxcm,st=r.o,L=st.line,M=st.motion,col=regionInk(L,p),ease=function(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)},
+    smooth=function(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)},cl=function(v){return Math.max(0,Math.min(1,v))};
+  var g0=wallShape(sh,px),pts=sh.type==="points",g=g0;
+  if(!pts&&L.smooth>0&&g0.pts.length>2){var Pr=wallRound(g0.pts,g0.closed,L.smooth,px),kk=(Pr.length-1)/Math.max(1,g0.pts.length-1);g={pts:Pr,closed:g0.closed,seg:g0.seg.map(function(i){return Math.round(i*kk)}),mids:g0.mids}}
+  var half=L.width_cm*px/2,d=g.closed&&L.offset_cm>0?L.offset_cm*px+half:0,lp=d?wallOffset(g.pts,d,true):g.pts;
+  var T=a.T,dur=M.intro.duration_s,n=sh.knots.length,alpha=a.alpha==null?1:a.alpha,parts=[],fillA=1,vAlpha=function(){return 1};
+  if(T===Infinity)parts=[lp];
+  else if(M.intro.preset==="fade"||!dur){alpha*=dur?cl(T/dur):1;parts=[lp]}
+  else{var P0=M.intro.direction==="ccw"?lp.slice().reverse():lp;parts=[wallSlice(P0,0,P0.length-1,ease(T/dur))];fillA=smooth((T-dur*0.7)/(dur*0.3));vAlpha=function(i){return cl((T-(i/Math.max(1,n))*dur)/0.2)}}
+  if(T!==Infinity&&T<dur+0.5)WORLD.busy=true;
+  var idle=a.idle?M.idle.preset:"none",t=a.t,per=Math.max(0.2,M.idle.period_s||1),I=M.idle.intensity||0,fpz=M.focus.preset,f=a.f||0,wMul=1,gMul=1,aMul=1,fMul=1;
+  if(idle!=="none")WORLD.busy=true;
+  if(idle==="breathe"){var kb=0.5+0.5*Math.sin(t/per*Math.PI*2);gMul*=0.4+1.2*kb*I+(1-I)*0.6;aMul*=1-0.35*I*(1-kb);fMul=1-0.5*I*(1-kb)}
+  if(fpz==="brighten"||fpz==="lock_on"){wMul*=1+(M.focus.amount-1)*f;gMul*=1+(M.focus.amount-1)*f}
+  if(fpz==="spotlight"){wMul*=1+0.25*f;gMul*=1+0.5*f}
+  var lineOp=fpz==="appear"?L.opacity+(M.focus.amount-L.opacity)*f:L.opacity,vOp=fpz==="appear"?lineOp:1;
+  x.save();x.lineJoin="round";x.lineCap="round";
+  drawWallFill(e,p,st.fill,g,fillA*alpha*fMul*(fpz==="appear"?f:1+1.5*f),idle,t,I,per);
+  if(!pts){var lw=Math.max(L.min_px,Math.min(L.max_px,L.width_cm*px*sc))*wMul*u,dash=L.pattern==="dashed"?[L.dash_cm*px,L.gap_cm*px]:L.pattern==="dotted"?[0.01,Math.max(lw*2.4,1.2*px)]:[];
+    var stroke=function(Pp,w,al,glow){if(Pp.length<2)return;var path=wallPath(Pp,false);x.setLineDash(dash);x.lineWidth=w;
+      if(glow&&L.glow){x.save();x.strokeStyle=c32(WALL_ART.shade,0.3*al);x.shadowColor=c32(WALL_ART.shade,0.35*al);x.shadowBlur=1.2*px*sc*dpr;x.shadowOffsetY=0.25*px*sc*dpr;x.stroke(path);x.restore();
+        x.save();x.globalCompositeOperation="lighter";x.strokeStyle=c32(col,al*0.5);x.shadowColor=c32(col,cl(L.glow_intensity*gMul)*al);x.shadowBlur=L.glow_width_cm*px*sc*dpr*gMul;x.stroke(path);if(L.glow_intensity*gMul>0.6)x.stroke(path);x.restore()}
+      x.strokeStyle=c32(col,al);x.stroke(path)};
+    if(L.pattern==="brackets"){var xs=lp.map(function(q){return q[0]}),ys=lp.map(function(q){return q[1]}),pad=(L.offset_cm||0)*px*(1-0.6*f),
+        bx0=Math.min.apply(null,xs)-pad,bx1=Math.max.apply(null,xs)+pad,by0=Math.min.apply(null,ys)-pad,by1=Math.max.apply(null,ys)+pad,arm=Math.min(0.18*Math.min(bx1-bx0,by1-by0),60*u),
+        kq=T===Infinity?1:cl(T/(dur||1)),al=lineOp*alpha*aMul,A=arm*(0.4+0.6*ease(kq)),pb=new Path2D();
+      [[bx0,by0,1,1],[bx1,by0,-1,1],[bx1,by1,-1,-1],[bx0,by1,1,-1]].forEach(function(c){pb.moveTo(c[0],c[1]+c[3]*A);pb.lineTo(c[0],c[1]);pb.lineTo(c[0]+c[2]*A,c[1])});
+      x.setLineDash([]);x.lineWidth=lw;x.save();x.strokeStyle=c32(WALL_ART.shade,0.3*al*kq);x.shadowColor=c32(WALL_ART.shade,0.35*al*kq);x.shadowBlur=1.2*px*sc*dpr;x.shadowOffsetY=0.25*px*sc*dpr;x.stroke(pb);x.restore();
+      if(L.glow){x.save();x.globalCompositeOperation="lighter";x.shadowColor=c32(col,cl(L.glow_intensity*gMul)*al);x.shadowBlur=L.glow_width_cm*px*sc*dpr*gMul;x.strokeStyle=c32(col,al*kq*0.5);x.stroke(pb);x.restore()}
+      x.strokeStyle=c32(col,al*kq);x.stroke(pb)}
+    else parts.forEach(function(Pp){stroke(Pp,lw,lineOp*alpha*aMul,true)});
+    if(L.double&&T>=dur){var d2=d+(d>=0?1:-1)*L.double_gap_cm*px;stroke(wallOffset(g.pts,d2,g.closed),lw*0.6,lineOp*0.55*alpha*(T===Infinity?1:cl((T-dur)/0.4)),false)}
+    x.setLineDash([]);
+    if(idle==="comet"&&T>=dur){var Lt=wallLen(lp),tail=Math.min(Lt*0.3,14*px),cnt=Math.max(1,Math.round(M.idle.count||1));
+      for(var ci=0;ci<cnt;ci++){var head=(((t/per)+ci/cnt)%1)*(Lt+tail);for(var kq2=0;kq2<4;kq2++){var Pw=wallWindow(lp,head-tail*(kq2+1)/4,head-tail*kq2/4);if(Pw.length<2)continue;
+        x.lineWidth=lw*(1.6-kq2*0.25);x.strokeStyle=c32(WALL_ART.tin,(0.95-kq2*0.22)*I*alpha*Math.min(1,lineOp*1.2));x.shadowColor=c32(col,0.9*I);x.shadowBlur=6*dpr;x.stroke(wallPath(Pw,false));x.shadowBlur=0}}}}
+  var V=st.vertices;
+  if(pts||V.show_at!=="none"){var kp=sh.knots.map(function(q){return[q.x,q.y]}),vc=V.color_mode==="line"?col:V.color,mark=pts&&V.mark==="bracket"?"ring":V.mark;
+    x.save();if(L.glow){x.shadowColor=c32(vc,0.6*gMul);x.shadowBlur=4*dpr*gMul}
+    sh.knots.forEach(function(q,i){if(!pts&&V.show_at==="corners"&&wallCorner(sh,i)==="smooth")return;var va=vAlpha(i);if(va<=0)return;var s=V.size_cm*px*(0.6+0.4*ease(va));
+      if(pts&&(fpz==="brighten"||fpz==="lock_on"))s*=1+(M.focus.amount-1)*f*0.6;x.globalAlpha=alpha*va*aMul*vOp;wallMark(x,kp[i][0],kp[i][1],mark,s,c32(vc,1),u)});
+    x.restore()}
+  x.restore()}
+/* a vertex mark: a dot, a square, a diamond, a cross or a ring */
+function wallMark(x,px0,py0,mark,s,col,u){x.save();x.translate(px0,py0);x.fillStyle=col;x.strokeStyle=col;x.lineCap="round";x.lineWidth=Math.max(1.4*u,s*0.18);
+  if(mark==="dot"){x.beginPath();x.arc(0,0,s/2,0,7);x.fill()}else if(mark==="square")x.fillRect(-s/2,-s/2,s,s);
+  else if(mark==="diamond"){x.beginPath();x.moveTo(0,-s*.6);x.lineTo(s*.6,0);x.lineTo(0,s*.6);x.lineTo(-s*.6,0);x.closePath();x.fill()}
+  else if(mark==="cross"){x.beginPath();x.moveTo(-s/2,0);x.lineTo(s/2,0);x.moveTo(0,-s/2);x.lineTo(0,s/2);x.stroke()}
+  else{x.beginPath();x.arc(0,0,s/2,0,7);x.stroke()}x.restore()}
+/* a region's fill: tint, gradient, pattern, spotlight; media shows its stand-in tint until the media components (P5) */
+function drawWallFill(e,p,F,g,A,idle,t,I,per){var x=e.ctx,px=e.pl.pxcm,pl=e.pl,mode=F.mode;if(!g.closed||mode==="none"||A<=0)return;
+  var fc=F.color_mode==="category"?wallCat(p).color:F.color_mode==="accent"?WALL_ART.ink:F.color,path=wallPath(g.pts,true),b=wallBox(g.pts),blur=F.feather_cm>0?"blur("+(F.feather_cm*px*e.sc*e.dpr*0.35)+"px)":"none";
+  x.save();
+  if(mode==="spotlight"){var big=new Path2D();big.rect(-pl.w,-pl.h,pl.w*3,pl.h*3);big.addPath(path);x.filter=blur;x.fillStyle=c32(WALL_ART.night,Math.min(1,F.dim*(themeMode()==="light"?0.7:1))*A);x.fill(big,"evenodd")}
+  else if(mode==="tint"||mode==="media"){if(F.blend==="screen")x.globalCompositeOperation="screen";x.filter=blur;x.fillStyle=c32(fc,(mode==="media"?0.18:F.opacity)*A);x.fill(path)}
+  else if(mode==="gradient"){var gr;if(F.grad==="radial"){var cx=g.pts.reduce(function(s,q){return s+q[0]},0)/g.pts.length,cy=g.pts.reduce(function(s,q){return s+q[1]},0)/g.pts.length,R=Math.max.apply(null,g.pts.map(function(q){return Math.hypot(q[0]-cx,q[1]-cy)}));gr=x.createRadialGradient(cx,cy,0,cx,cy,R)}
+    else{var an=F.angle_deg*Math.PI/180,mx=(b.x0+b.x1)/2,my=(b.y0+b.y1)/2,hl=(Math.abs(Math.cos(an))*(b.x1-b.x0)+Math.abs(Math.sin(an))*(b.y1-b.y0))/2;gr=x.createLinearGradient(mx-Math.cos(an)*hl,my-Math.sin(an)*hl,mx+Math.cos(an)*hl,my+Math.sin(an)*hl)}
+    if(F.blend==="screen")x.globalCompositeOperation="screen";gr.addColorStop(0,c32(fc,F.alpha_from*A));gr.addColorStop(1,c32(fc,F.alpha_to*A));x.filter=blur;x.fillStyle=gr;x.fill(path)}
+  else if(mode==="pattern"){x.clip(path);var stp=Math.max(2,F.scale_cm*px);x.strokeStyle=c32(fc,F.opacity*A*2.2);x.lineWidth=Math.max(0.6,stp*0.07);x.beginPath();
+    for(var yy=b.y0;yy<b.y1+stp;yy+=stp)for(var xx=b.x0;xx<b.x1+stp;xx+=stp){x.rect(xx,yy,stp,stp);var c=stp/2,r=stp*0.28;x.moveTo(xx+c,yy+c-r);x.lineTo(xx+c+r,yy+c);x.lineTo(xx+c,yy+c+r);x.lineTo(xx+c-r,yy+c);x.closePath()}x.stroke()}
+  x.restore();
+  if(idle==="sweep"){var W=(b.x1-b.x0+b.y1-b.y0)*0.18,prog=(t/per)%1,sx=b.x0-W+(b.x1-b.x0+2*W)*prog;x.save();x.clip(path);var gs=x.createLinearGradient(sx-W,b.y0,sx+W,b.y0+W*0.6);
+    gs.addColorStop(0,c32(WALL_ART.white,0));gs.addColorStop(0.5,c32(WALL_ART.tin,0.45*I*A));gs.addColorStop(1,c32(WALL_ART.white,0));x.fillStyle=gs;x.fillRect(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);x.restore()}}
+
+/* ----- a point (W's drawMarker): the shape and its fill, the category, the icon, the rim, the shadow, the status ring, the badge and its
+   effect (a marker effect look, resolved: its period and strength; still under Calm and Reduced); k = pt -> the context's units;
+   st = {a: reveal 0..1, f: focus 0..1, t: clock, alpha} ----- */
+function worldColours(){var m=themeMode();return{mode:m,glass:themeVar("--ts-app-glass"),surface:themeVar("--ts-surface"),ink:themeVar("--ts-ink"),accent:themeVar("--ts-accent"),label:themeVar("--ts-app-glass"),labelInk:themeVar("--ts-ink")}}
+function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCat(p).color,1),a=st.a==null?1:st.a,f=st.f||0,t=st.t||0,still=r.fx.form==="still";
+  var fxl=P.effect!=="none"?effectResolve({look:"mk_"+P.effect}):null,fx=fxl&&fxl.fx.form!=="still"&&!still?fxl.o:null,FX=WALL_ART.fx,ease=function(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)};
+  if(fx)WORLD.busy=true;
+  var grow=P.intro==="pop"&&!still?0.6+0.4*ease(a):1,R=P.size_pt/2*k*grow*(1+0.14*f),es=fx?P.effect_strength*(fx.strength||1)/(fxl.o.strength||1):0;
+  if(fx&&P.effect==="pulse")R*=1+0.05*es*Math.sin(t*2*Math.PI/fx.period);
+  c.save();c.globalAlpha=Math.max(0,Math.min(1,a))*(st.alpha==null?1:st.alpha);c.translate(x,y);
+  if(fx&&P.effect==="halo"){var bh=0.5+0.5*Math.sin(t*2*Math.PI/fx.period);c.beginPath();c.arc(0,0,R*(1.45+0.08*bh),0,7);c.fillStyle=c32(FX,0.22*es*(0.7+0.3*bh));c.fill()}
+  if(fx&&P.effect==="ripple")for(var i=0;i<(fx.count||3);i++){var q=((t/fx.period)+i/(fx.count||3))%1;c.beginPath();c.arc(0,0,R*(1+q*1.4),0,7);c.strokeStyle=c32(FX,(1-q)*0.6*es);c.lineWidth=1.5*k;c.stroke()}
+  if(fx&&P.effect==="beacon"){var H=R*4.2,gb=c.createLinearGradient(0,-R,0,-R-H);gb.addColorStop(0,c32(FX,0.6*es));gb.addColorStop(1,c32(FX,0));c.fillStyle=gb;c.beginPath();c.moveTo(-R*0.45,-R*0.6);c.lineTo(R*0.45,-R*0.6);c.lineTo(R*0.06,-R-H);c.lineTo(-R*0.06,-R-H);c.closePath();c.fill();
+    var qb=(t/fx.period)%1;c.beginPath();c.arc(0,0,R*(1+qb*0.9),0,7);c.strokeStyle=c32(FX,(1-qb)*0.6*es);c.lineWidth=1.5*k;c.stroke()}
+  /* focus = lift: the marker grows 14 % and its contact shadow deepens and drops */
+  if(P.shape!=="none"&&P.shadow>0){c.beginPath();c.ellipse(0,R*(0.95+0.25*f),R*(0.75-0.1*f),R*0.22,0,0,7);c.fillStyle=c32(WALL_ART.black,0.22*P.shadow*(1-0.4*f));c.filter="blur("+(3*k)+"px)";c.fill();c.filter="none"}
+  var shape=new Path2D();if(P.shape==="tile")shape.roundRect(-R,-R,2*R,2*R,R*0.32);else if(P.shape==="diamond"){shape.moveTo(0,-R*1.12);shape.lineTo(R*1.12,0);shape.lineTo(0,R*1.12);shape.lineTo(-R*1.12,0);shape.closePath()}else if(P.shape!=="none")shape.arc(0,0,R,0,7);
+  var fillCol=P.cat==="fill"||P.fill==="category"?cat:P.fill==="accent"?C.accent:P.fill==="ink"?C.ink:P.fill==="surface"?C.surface:P.fill==="tin"?c32(WALL_ART.tin,1):C.glass;
+  if(P.shape!=="none"){c.save();if(P.shadow>0){c.shadowColor=c32(WALL_ART.black,(0.42+0.25*f)*P.shadow);c.shadowBlur=(10+6*f)*k;c.shadowOffsetY=(3+3*f)*k}c.fillStyle=fillCol;c.fill(shape);c.restore();
+    if(P.fill==="glass"){var gg=c.createLinearGradient(0,-R,0,R);gg.addColorStop(0,c32(WALL_ART.white,0.35));gg.addColorStop(0.45,c32(WALL_ART.white,0));gg.addColorStop(1,c32(WALL_ART.black,0.14));c.fillStyle=gg;c.fill(shape)}
+    if(P.fill==="glass"||P.fill==="surface"){c.save();c.clip(shape);c.beginPath();c.arc(0,R*0.08,R-1.2*k,Math.PI*1.15,Math.PI*1.85);c.strokeStyle=c32(WALL_ART.white,0.5);c.lineWidth=k;c.stroke();c.restore()}
+    if(P.cat==="ring"){var rw=2*k,ri=(P.rim_pt>0?P.rim_pt*k/2+1.6*k:0.4*k)+rw/2;c.save();c.clip(shape);c.lineWidth=rw;c.strokeStyle=cat;c.beginPath();if(P.shape==="tile")c.roundRect(-R+ri,-R+ri,2*(R-ri),2*(R-ri),Math.max(0,R*0.32-ri));else c.arc(0,0,R-ri,0,7);c.stroke();c.restore()}
+    if(P.rim_pt>0&&P.rim==="cobalt"){c.lineWidth=(P.rim_pt+3)*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke(shape)}
+    if(P.rim_pt>0){c.lineWidth=P.rim_pt*k;c.strokeStyle=P.rim==="accent"?C.accent:P.rim==="cobalt"?c32(WALL_ART.cobalt,1):P.rim==="category"?cat:c32(WALL_ART.white,C.mode==="light"?1:0.85);c.stroke(shape);
+      if(P.shape==="dot"){c.beginPath();c.arc(0,0,R+P.rim_pt*k/2+0.5*k,0,7);c.lineWidth=k;c.strokeStyle=c32(WALL_ART.under,0.6);c.stroke()}}}
+  if(P.icon==="line"||P.icon==="symbol"){var s=2*R*P.icon_ratio/24,base=P.fill==="tin"?c32(WALL_ART.cobalt,1):P.fill==="glass"||P.fill==="surface"?C.ink:c32(WALL_ART.white,1);
+    c.save();c.translate(-12*s,-12*s);c.scale(s,s);c.lineWidth=P.icon_stroke*(24/(2*R*P.icon_ratio))*k*1.1;c.lineCap="round";c.lineJoin="round";c.strokeStyle=P.cat==="icon"?(C.mode==="light"?c32(wallCat(p).color.map(function(v){return v*0.65}),1):cat):base;c.stroke(wallIcon(wallCat(p).icon));c.restore()}
+  if(P.cat==="dot"&&P.shape!=="none"){c.beginPath();c.arc(R*0.68,-R*0.68,R*0.24,0,7);c.fillStyle=cat;c.fill();c.lineWidth=1.2*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke()}
+  /* the status ring: the condition level's dash rhythm in the wall ink over a dark under-stroke (it reads on white and on cobalt) */
+  var sh=P.status==="ring"?D.wall.statusLevels.filter(function(z){return z.key===p.status})[0]:null;
+  if(sh){var Rr=Math.max(R*1.18,R+P.status_gap_pt*k),ring=function(){c.beginPath();if(P.shape==="tile")c.roundRect(-Rr,-Rr,2*Rr,2*Rr,Rr*0.34);else c.arc(0,0,Rr,0,7)};
+    c.setLineDash(sh.dash.map(function(v){return v*k}));c.lineCap="round";ring();c.lineWidth=3.5*k;c.strokeStyle=c32(WALL_ART.under,0.55);c.stroke();ring();c.lineWidth=2*k;c.strokeStyle=c32(WALL_ART.ink,1);c.stroke();c.setLineDash([])}
+  /* the badge: the condition's mark in a corner, a distinct mark per level, never colour alone */
+  var key=p.status;if(P.badge&&key){var br=Math.max(R*P.badge_ratio,8*k),bx=R*0.74,by=-R*0.74;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle=c32(key==="intact"?WALL_ART.intact:key==="destroyed"?WALL_ART.destroyed:key==="partial_damage"?WALL_ART.partial:WALL_ART.unknown,1);c.fill();
+    c.lineWidth=1.5*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke();c.fillStyle=c32(WALL_ART.white,1);c.lineWidth=Math.max(1.6*k,br*0.2);c.lineCap="round";c.lineJoin="round";c.beginPath();
+    if(key==="intact"){c.moveTo(bx-br*0.42,by+br*0.02);c.lineTo(bx-br*0.1,by+br*0.34);c.lineTo(bx+br*0.44,by-br*0.32);c.stroke()}
+    else if(key==="partial_damage"){c.arc(bx,by,br*0.5,0,7);c.stroke();c.beginPath();c.arc(bx,by,br*0.5,Math.PI/2,Math.PI*1.5);c.closePath();c.fill()}
+    else if(key==="destroyed"){c.save();c.beginPath();c.arc(bx,by,br-0.75*k,0,7);c.clip();c.beginPath();[[-0.1,-1],[0.16,-0.48],[-0.14,-0.06],[0.2,0.36],[0.02,1]].forEach(function(q){c.lineTo(bx+q[0]*br,by+q[1]*br)});c.stroke();c.restore()}
+    else{c.font="700 "+(br*1.3)+"px "+themeVar("--ts-font-body");c.textAlign="center";c.textBaseline="middle";c.fillText("?",bx,by+br*0.06)}}
+  c.restore()}
+/* a label's size: the look's, never under 13 pt (the app's floor), following the text step */
+function wallLabelPt(o){var st=parseFloat(themeVar("--ts-text-step"))||1;return Math.max(13,o.label_pt*Math.min(1.35,Math.max(0.85,st)))}
+/* the label beside a point, the look's way: a glass chip or the words with a halo; it stays on the phone (a right-hand label that would run
+   off flips to the left, a centred one slides inside, one below goes above) */
+function drawWallLabel(e,text,x,y,k,P,alpha,anchor,p){if(alpha<=0||!text)return;var c=e.ctx,C=worldColours(),pt=wallLabelPt(P);
+  c.save();c.globalAlpha=alpha;c.font=(P.label_face==="display"?600:700)+" "+(pt*k)+"px "+themeVar(P.label_face==="display"?"--ts-font-display":"--ts-font-body");
+  var tw=c.measureText(text).width,padX=10*k,hg=(pt+12)*k,w=P.label_style==="chip"?tw+2*padX:tw+0.6*padX,lx=anchor==="center"?x-w/2:x,M=6*k,
+    right=lx+w,left=lx,maxX=(e.W-e.g.ox)/e.sc-M,minX=-e.g.ox/e.sc+M,maxY=(e.H-e.g.oy)/e.sc-M;
+  if(anchor==="left"&&p&&right>maxX){var fl=p.pos.x-(lx-p.pos.x)-w;lx=fl>=minX?fl:lx-(right-maxX)}
+  if(anchor==="left"&&lx<minX)lx=minX;
+  else if(anchor==="center"){if(right>maxX)lx-=right-maxX;else if(left<minX)lx+=minX-left;if(p&&y+hg/2>maxY)y=p.pos.y-(y-p.pos.y)}
+  c.textBaseline="middle";
+  if(P.label_style==="chip"){c.save();c.shadowColor=c32(WALL_ART.black,0.25);c.shadowBlur=6*k*e.sc*e.dpr;c.shadowOffsetY=1.5*k*e.sc*e.dpr;c.fillStyle=C.label;c.beginPath();c.roundRect(lx,y-hg/2,w,hg,hg/2);c.fill();c.restore();
+    c.fillStyle=C.labelInk;c.fillText(text,lx+padX,y+0.5*k)}
+  else{c.lineJoin="round";c.lineWidth=4*k;c.strokeStyle=C.mode==="light"?c32(WALL_ART.white,0.92):c32(WALL_ART.night,0.85);c.strokeText(text,lx+padX*0.3,y);c.fillStyle=C.mode==="light"?c32(WALL_ART.under,1):c32(WALL_ART.white,1);c.fillText(text,lx+padX*0.3,y)}
+  c.restore()}
+
+/* ----- a tap on the wall: the place under the finger (a point within half the touch target, else the smallest region it falls in) ----- */
+function worldHit(sx,sy){var best=null,bd=1e9,tt=(parseFloat(themeVar("--ts-touch-target"))||48)/2,w=worldFromScreen(sx,sy),pl=D.wall.plane;
+  D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;var pres=placePresence(p);if(pres!=="region"){var s=worldToScreen(p.pos.x,p.pos.y),d=Math.hypot(s.x-sx,s.y-sy);if(d<=tt&&d<bd){bd=d;best=p}}});
+  if(best)return best;var area=1e12;
+  D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow())||placePresence(p)==="point")return;p.world.shapes.forEach(function(sh){var g=wallShape(sh,pl.pxcm);if(!g.closed||!wallInside(g.pts,w.x,w.y))return;var b=wallBox(g.pts),a=(b.x1-b.x0)*(b.y1-b.y0);if(a<area){area=a;best=p}})});
+  return best}
+/* a tap is a move under 10 px (BLOCKS_MAP's fixed rule): a drag of the wall never taps a place */
+var worldDown=null;
+ph.addEventListener("pointerdown",function(e){worldDown={x:e.clientX,y:e.clientY}},true);
+ph.addEventListener("click",function(e){if(!worldOn()||ui.stop!=="closed"||G.on||overlayOn("ask"))return;var t=e.target;if(!(t===document.getElementById("camera")||t.id==="world"||t.closest("#wall")&&!t.closest(".mk")))return;
+  if(worldDown&&Math.hypot(e.clientX-worldDown.x,e.clientY-worldDown.y)>=10)return;
+  var r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth,p=worldHit((e.clientX-r.left)/q,(e.clientY-r.top)/q);
+  if(p)tapOpen(p.id);else if(ui.tap)tapClose();e.stopPropagation()},true);
+
+/* ----- the phone: the layer follows every paint and every camera move; a profile change (mode, motion) redraws ----- */
+on("renderPhone.after",function(){var was=WORLD.on;WORLD.on=worldOn();if(WORLD.on&&!was)worldReveal();else worldKick()});
+on("camPaint.after",function(){worldKick()});
+on("profileChanged",function(){worldKick()});
+on("configChanged",function(){worldKick()});

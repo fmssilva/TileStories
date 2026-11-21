@@ -61,7 +61,7 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 6;
   const bub = {};
   for (const theme of LT) for (const [id, kind] of [['tapmarker', 'app'], ['inview', 'content']]) {
     await R(base({ theme, mascot: false }) + wall + `D.guidance.kinds.forEach(function(k){k.on=k.id==="${kind}"});` + show(id)); await until('!!ph.querySelector(".gdbub:not(.gd-out)")', 3000); await W(700);
-    const a = await R('var a=G15.audit();JSON.stringify({sign:G15.sign(),small:a.targets.filter(function(t){return!t.ok}).length,low:a.text.filter(function(t){return t.cr<4.5}).length,out:a.inside.length,focal:a.focal.length,lines:Math.round(ph.querySelector(".gdbub:not(.gd-out) [data-gdbub]").getBoundingClientRect().height)})');
+    const a = await R('var a=G15.audit();JSON.stringify({sign:G15.sign(),small:a.targets.filter(function(t){return!t.ok}).length,bad:a.targets.filter(function(t){return!t.ok}).map(function(t){return t.el+" "+t.w+"x"+t.h+" "+t.hit}),low:a.text.filter(function(t){return t.cr<4.5}).length,out:a.inside.length,focal:a.focal.length,lines:Math.round(ph.querySelector(".gdbub:not(.gd-out) [data-gdbub]").getBoundingClientRect().height)})');
     bub[theme + ' ' + id] = JSON.parse(a); await shot(`mascotoff_${id}_${theme}`);
   }
   const sg = Object.values(bub);

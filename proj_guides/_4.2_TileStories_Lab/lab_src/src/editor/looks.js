@@ -10,12 +10,9 @@ var LOOKS_OWN=["wall life"];
 /* a numeric knob's range in the Library (W's ranges where its Editor had them: 22_wall_life_rows.js) */
 var LOOKS_RANGE={count:[1,20,1],speed_cm_s:[5,60,1],size_cm:[2,20,1],every_min_s:[2,60,1],every_max_s:[2,90,1],delay_s:[0,5,0.1],stay_s:[0.5,10,0.5],
   wipe_s:[0,6,0.1],feather_cm:[0,10,0.5],strength:[0,1,0.05],amp_cm:[0,5,0.1],speed:[0.2,3,0.1],angle_deg:[0,120,5],dur_s:[0,3,0.1]};
-/* a knob's label in the Editor's words */
-var LOOKS_LABEL={part:"Template",sprite:"Sprite",count:"How many",speed_cm_s:"Speed (cm/s)",size_cm:"Size (cm)",every_min_s:"Every, from (s)",every_max_s:"Every, to (s)",
-  delay_s:"Delay (s)",edge:"Screen edge",stay_s:"Stays (s)",hide_on_card:"Hides on a card",look:"Look",reveal:"Reveal",wipe_s:"Wipe (s)",feather_cm:"Feather (cm)",
-  strength:"Strength",subject:"Subject",color:"Colour",amp_cm:"Sway (cm)",speed:"Speed",cover:"Covers the panel",angle_deg:"Angle (°)",dur_s:"Duration (s)",interior:"Shows the inside",close_on_unfocus:"Closes with the card"};
-/* a form in words: "same", "still", or the knobs it changes */
-function looksForm(f){return f==="same"?"as it is":f==="still"?"still":Object.keys(f).map(function(k){return k+" "+(typeof f[k]==="object"?JSON.stringify(f[k]):f[k])}).join(", ")}
+/* a form in words: "same", "still", or the knobs it changes, each by its word label (core/effects.js EFFECT_LABELS) */
+function looksForm(f,at){return f==="same"?"as it is":f==="still"?"still":Object.keys(f).map(function(k){var p=at?at+"."+k:k,v=f[k];
+  return v&&typeof v==="object"&&!Array.isArray(v)?looksForm(v,p):effectLabel(p)+" "+v}).join(", ")}
 function looksCue(id){var c=EFFECT_CUES.filter(function(x){return x.id===id})[0];return c?c.name:id}
 /* one look's declared forms, its cost and its cue, read only */
 function looksDecl(l){return rowRo("Calm · Reduced · still",looksForm(l.calm)+" · "+looksForm(l.reduced)+" · "+l.still,"What the visitor gate picks: Calm (no loop the visitor did not start), Reduced (no travel), and the still a look shows when it does not move. The gate only ever picks a quieter form (the visitor's Reduce Motion, Calm, the look and the audience).")+
@@ -24,7 +21,7 @@ function looksDecl(l){return rowRo("Calm · Reduced · still",looksForm(l.calm)+
 function looksUses(l){var us=effectUsesOf(l.id);return '<div class="note">Used by '+us.length+(us.length?": an edit here reaches every one.":".")+'</div>'+
   us.map(function(u){var n=edNode(u.node);return refRow(u.where,null,'data-gonode="'+esc(u.node)+'"',"Go to "+(n?n.id+" "+n.title:u.node),"Opens the Editor where this use picks the look.")}).join("")}
 /* a knob of an own look, edited in place: a slider (a number), On / Off (a switch), or its value read only */
-function looksKnob(i,n,v){var p="D.effects.looks."+i+".o."+n,r=LOOKS_RANGE[n],k=LOOKS_LABEL[n]||n;
+function looksKnob(i,n,v){var p="D.effects.looks."+i+".o."+n,r=LOOKS_RANGE[n],k=effectLabel(n);
   if(typeof v==="number"&&r)return row(k,pslider(p,r[0],r[1],r[2]),"A knob of this look: every use takes the new value (one Undo step).");
   if(typeof v==="boolean")return row(k,pseg(p,["true","false"],["On","Off"]),"A knob of this look: every use takes the new value (one Undo step).");
   return rowRo(k,Array.isArray(v)?"rgb("+v.join(", ")+")":String(v),"A knob of this look, fixed in the Lab.")}

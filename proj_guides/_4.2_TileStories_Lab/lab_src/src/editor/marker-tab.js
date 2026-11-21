@@ -122,13 +122,13 @@ edList("places:wall",function(){return[{fo:"wall:ribeira",title:"Ribeira",sub:"t
 edList("places:pois",function(){var cur=ui.m&&ui.m.poi||"painting",ps=poiList();
   return ps.map(function(p,i){var h=pointOf(p.id).hero||{},n=(pointOf(p.id).card||[]).length;
     /* a place's tags (merge P3.5b6): its chip, and dimmed with the reason when the scope bar's options leave it out (editor/kit.js) */
-    return{fo:"poi:"+p.id,title:(i+1)+". "+L(p.name),sub:L(h.eyebrow||""),marks:kTagMarks(p),dim:!!kTagWhy(p),count:n+(n===1?" block":" blocks"),cur:p.id===cur,
+    return{fo:"poi:"+p.id,title:(i+1)+". "+L(p.name),sub:L(h.eyebrow||""),marks:kTagMarks(p),dim:!!kTagWhy(p),count:n+(n===1?" block":" blocks"),cur:p.id===cur&&!(ui.m&&ui.m.place),
       actions:'<span class="lmove">'+'<button class="ubtn sm" type="button" data-poimove="'+esc(p.id)+'|-1" title="Move earlier" aria-label="Move earlier"'+(i?"":" disabled")+'>&#8593;</button>'+
-        '<button class="ubtn sm" type="button" data-poimove="'+esc(p.id)+'|1" title="Move later" aria-label="Move later"'+(i<ps.length-1?"":" disabled")+'>&#8595;</button></span>'}})});
+        '<button class="ubtn sm" type="button" data-poimove="'+esc(p.id)+'|1" title="Move later" aria-label="Move later"'+(i<ps.length-1?"":" disabled")+'>&#8595;</button></span>'}}).concat(wrPlaceItems())});
 /* a POI's line opened by the developer: it becomes the current point; the other POIs' lines close (one point's sections at a time) */
 ed.addEventListener("toggle",function(e){var d=e.target,id=d.dataset&&d.dataset.fo;if(!id||id.indexOf("poi:")!==0||!d.open||edQuiet(d))return;var pid=id.slice(4);
   Object.keys(ui.op).forEach(function(k){if(k.indexOf("poi:")===0&&k!==id)ui.op[k]=false});ui.op[id]=true;
-  if(pid===(ui.m&&ui.m.poi||"painting"))return;if(G.on)stopTour();pointOpen(pid);goScreen("card",{stop:"half"});renderAll(false)},true);
+  if(!POINTS[pid]||pid===(ui.m&&ui.m.poi||"painting"))return;if(G.on)stopTour();pointOpen(pid);goScreen("card",{stop:"half"});renderAll(false)},true);
 /* Move earlier / Move later: this POI and its neighbour in the list swap their places in the wall's order (the points with no card keep theirs) */
 function poiMove(id,dir){var W=D.wall.wallPois,ps=poiList(),i=ps.map(function(p){return p.id}).indexOf(id),j=i+dir;if(i<0||j<0||j>=ps.length)return false;
   var a=W.indexOf(ps[i]),b=W.indexOf(ps[j]);W[a]=ps[j];W[b]=ps[i];return true}

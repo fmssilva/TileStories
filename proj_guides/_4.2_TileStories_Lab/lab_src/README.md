@@ -359,7 +359,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     `guide/dock.css`, `guide/person.js` and `guide/dock.js`, `agent/agent.css`, `agent/scenes.css`, `guidance/present.css`, `audiences/audiences.css`):
     `tests/g15lib.js` holds the rules as arithmetic, measured on what the app really drew (installed in the page as `G15`): every guide
     target's hit area 44 × 44 (probed with `elementFromPoint` 20 px each side of its centre and its box at least 43.5 px, so a hit area
-    larger than its drawing counts and a layer over it does not; a target wholly under another layer is listed, not judged); every guide
+    larger than its drawing counts and a layer over it does not; a target wholly under another layer is listed, not judged; Show less by
+    its own tap area, grown right, up and down, and a tip's words by their own text: each word's middle reaches the words, never the
+    control, call 51 b); every guide
     text 4.5:1 against the fills really behind it (a gradient: each stop; a word painted by its background, the read-along: its stops; a
     glass panel with no opaque fill: over the card's paper, white and black); 0 px between each bubble, beat card, strip, Azu, the ✦ row,
     the panel (not at Full: it is the whole text) or a focus ring's stroke and the words being told (the told block's word boxes in view,
@@ -782,8 +784,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     Quick's cell only; the group's Shown gates the tour's plan; [less] Show less on an App tip (real taps) opens the Tips levels, the
     level picked is the one Settings › Tips shows and the scheduler reads, never on a Content or Fun tip; the link ends the words' row (merge
     P3.5b7b, call 44 a): Ask about the view's bubble keeps its place, tail and height as without the link (one row, and two rows with
-    room), the link wraps to a row of its own at the words' left edge only when the last row is full, its tap area the touch target (at
-    least 44 x 44) hit at its four edges and by a real tap above the link; [section] Stories tagged Deep
+    room), the link wraps to a row of its own at the words' left edge only when the last row is full (one row taller by its own line),
+    its tap area its own (grown right, up and down by --less-r, -u, -d, never left over the words; call 51 b), the touch target each way,
+    hit inside its four edges and by a real tap above the link; [section] Stories tagged Deep
     only leaves the card and the bar on Quick, its chip and dimmed row, back on Deep; [azu] the mascot 0 px over the words at Expert's
     r2 step (light, dark); [none] no `auds`, `saysAud`, `tourLen`, `perQuick`, `perDeep`, "+ Expert / + Fun" button, the introduction's
     review flag or a section's `shown` in src/; no preset, Talkativeness multiplier, audience's Guidance level or kind's cap and gap in
@@ -818,6 +821,21 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     [p] the tag is P with its tooltip; Roundness hides its P, "varies" after its words; Glass keeps both; no row needs the dot. `MUTATE=1`
     (the gate ignoring the level and the floor; the resolver reading copies taken at load; the check not asking for Calm; Show less's
     old 44 x 44 tap area; P never hiding; or one of them, `MUTATE=resolve|library|build|less|p`) turns every section red.
+    `tests/test11w.js` (about 30 s): merge P4.1, W's world on the effects foundation (`world/geometry.js`, `world/places.js`,
+    `world/world.js`, `world/wall-life.js`, `world/on-tap.js`, `editor/world-rows.js`), on the Lisbon 1755 wall: [draw] every shown
+    place's point and region looks come through `effectResolve` in one frame; the wall ink on the Twin-tower church's outline and its
+    point drawn; the outline's own pick of the quiet look takes the ink off, its pick back puts it back; the ink the same in light and
+    dark, the label chip following the theme; under Reduced every point and region look in its quieter form; [life] the uses play
+    (birds, guest, curtain, the night facade); never more loops at once than the policy (3, then 1 with a use waiting); Reduced and Calm
+    still every loop, Reduced shows the night facade at once, Calm keeps it; [tap] a real click on the Twin-tower church opens On tap in
+    its look (Immersive: the picture, Story, Tour, Ask); a real click on Story opens the card at its opening stop; a drag opens nothing;
+    a click on the empty wall closes it; the Arched gate shows a chip and a capsule; a pulse becomes its ring under Reduced; [labels]
+    every row of the world's parts (2.4, 2.2, 3.1, 3.3.3, 3.3.5, 1.3) and of Library 5.2's Wall Life looks has a word label, and the
+    forms read in words; [regress] the World Lab's regress checks for these parts, ported (the wall to the phone and back, corner
+    smoothing, the wall ink in both modes, brackets and spotlight looks, five point looks and the Glass chip default, every level's point
+    pick, the badge marks per condition, the fallback to the wall's default region look, the six Wall Life templates, the shutters on
+    focus). `MUTATE=1` (a place's look read straight; the director ignoring the policy; Story opening nothing; a knob's label its code
+    name; no corner smoothing and the inverse projection off; or one of them, `MUTATE=draw|life|tap|labels|regress`) turns every section red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

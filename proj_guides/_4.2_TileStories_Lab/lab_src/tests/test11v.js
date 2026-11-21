@@ -30,14 +30,15 @@ const LAB = path.join(__dirname, '..');
   // ---------- [build] (Node: the build's own check, on the tree and on a copy) ----------
   const check = src => spawnSync('node', [path.join(LAB, 'tools', 'effects_check.js')], { env: Object.assign({}, process.env, src ? { EFFECTS_SRC: src } : {}), encoding: 'utf8' });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p40-')), copy = (from, mut) => { fs.mkdirSync(path.join(tmp, from, 'core'), { recursive: true });
-    ['state.js', 'effects.js'].forEach(f => { let s = fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'); if (mut) s = mut(f, s); fs.writeFileSync(path.join(tmp, from, 'core', f), s) }); return path.join(tmp, from) };
+    ['state.js', 'effects.js'].forEach(f => { let s = fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'); if (mut) s = mut(f, s); fs.writeFileSync(path.join(tmp, from, 'core', f), s) });
+    fs.mkdirSync(path.join(tmp, from, 'world'), { recursive: true }); fs.copyFileSync(path.join(LAB, 'src', 'world', 'places.js'), path.join(tmp, from, 'world', 'places.js')); return path.join(tmp, from) };
   const unmut = (f, s) => MUT.includes('build') && f === 'effects.js' ? s.replace('["calm","reduced"].forEach', '["reduced"].forEach') : s;
   const r0 = check(copy('tree', unmut));
   ok('[build] tools/effects_check.js passes on the tree (every look declares Calm, Reduced, a still and a cost; the wall within its budget)', r0.status === 0 && /0 problems/.test(r0.stdout), r0.stdout.trim());
   const r1 = check(copy('nocalm', (f, s) => unmut(f, f === 'state.js' ? s.replace('{id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0,calm:"same",', '{id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0,') : s)));
   ok('[build] a look without Calm (Rise) fails the check, named', r1.status === 1 && /Rise \(entrance\): no Calm form/.test(r1.stdout), r1.stdout.trim().split('\n')[0]);
   const r2 = check(copy('budget', (f, s) => unmut(f, f === 'effects.js' ? s.replace('D.wall.budget=12;', 'D.wall.budget=2;') : s)));
-  ok('[build] a wall over its budget fails the check (its uses cost 3, the budget 2)', r2.status === 1 && /over its budget of 2/.test(r2.stdout), r2.stdout.trim().split('\n')[0]);
+  ok('[build] a wall over its budget fails the check (every use on the wall, the places included, cost 12, the budget 2)', r2.status === 1 && /over its budget of 2/.test(r2.stdout), r2.stdout.trim().split('\n')[0]);
   fs.rmSync(tmp, { recursive: true, force: true });
 
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });

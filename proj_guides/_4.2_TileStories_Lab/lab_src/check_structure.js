@@ -24,7 +24,9 @@
 // and one rule: no module or style is named after a version (v3.js, v8b.css...), so the layers cannot come back.
 //   lookReads - a look's values read outside the effects foundation (merge P4.0): motionById / effectById called, or D.blocks.motions /
 //              D.blocks.effects read, in a module other than core/effects.js (the resolver), core/catalogues.js and core/state.js (where
-//              they are defined) and the Editor (src/editor/: it edits the looks). A played effect's values come from effectResolve
+//              they are defined) and the Editor (src/editor/: it edits the looks); D.effects.looks read there too, and in a world module
+//              (src/world/: the wall's drawing, merge P4.1) a look read straight (effectLook(s), effectKnobs, effectMerge). A played
+//              effect's values come from effectResolve
 //   effectGates - an old Reduce Motion gate on an effect: motionOf / reduceMotion / motionCalm asked in an effect's module (card/motion.js,
 //              card/effects.js, world/markers.js), or a .ts-motion-reduced / .ts-motion-calm rule on an effect's class (an entrance .mv,
 //              .drift, .shine, .pulse, .floatpin, a marker .mk, a picture's .self-zoom / .self-pan) in a style: the visitor gate is
@@ -128,9 +130,10 @@ STYLES.forEach(f => { const css = fs.readFileSync(path.join(D, f), 'utf8'); (css
   const o = owner(n.start);
   if (n.type === 'CallExpression' && n.callee.type === 'Identifier') {
     if (/^(motionById|effectById)$/.test(n.callee.name) && !LOOK_HOMES.test(o)) lookReads.push(o + ': ' + n.callee.name + '()');
+    if (/^(effectLooks?|effectKnobs|effectMerge)$/.test(n.callee.name) && /^src\/world\//.test(o)) lookReads.push(o + ': ' + n.callee.name + '()');
     if (/^(motionOf|reduceMotion|motionCalm)$/.test(n.callee.name) && EFFECT_MODULES.test(o)) effectGates.push(o + ': ' + n.callee.name + '()');
   }
-  if (n.type === 'MemberExpression' && /^D\.blocks\.(motions|effects)$/.test(mpath(n) || '') && !LOOK_HOMES.test(o)) lookReads.push(o + ': ' + mpath(n));
+  if (n.type === 'MemberExpression' && /^D\.(blocks\.(motions|effects)|effects\.looks)$/.test(mpath(n) || '') && !LOOK_HOMES.test(o)) lookReads.push(o + ': ' + mpath(n));
   for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v.type === 'string') walk(v) }
 })(ast);
 // the router's state written outside src/screen/ (any assignment or ++/--, at any depth)

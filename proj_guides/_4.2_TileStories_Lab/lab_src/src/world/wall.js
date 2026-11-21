@@ -19,8 +19,9 @@ function curWall(){return WALLS[LAB.wall]||WALLS.ribeira}
 function camGeom(){var wl=curWall(),W=ph.offsetWidth,H=ph.offsetHeight,k=Math.max(W/wl.w,H/wl.h)*ui.camZoom,dw=wl.w*k,dh=wl.h*k;return{W:W,H:H,dw:dw,dh:dh,ox:(W-dw)*ui.camX,oy:(H-dh)*ui.camY}}
 function camPaint(){var c=document.getElementById("camera");if(c&&ui.view==="card"&&cameraOn()){var g=camGeom();c.style.backgroundImage="url("+curWall().img()+")";c.style.backgroundSize=g.dw.toFixed(0)+"px "+g.dh.toFixed(0)+"px";c.style.backgroundPosition=g.ox.toFixed(0)+"px "+g.oy.toFixed(0)+"px"}emit("camPaint.after")}
 on("renderPhone.before",function(keep){D.wall.wallPois=curWall().pois});on("renderPhone.after",function(keep){camPaint();ph.classList.toggle("testwall",LAB.wall!=="ribeira");camLayer();fabLayer()});
-/* the test wall's points are its markers, always shown (the card's wall keeps its own marker) */
-on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(pins&&LAB.wall!=="ribeira"&&ui.stop==="closed"&&ui.view==="card")pins.hidden=false;
+/* the Belém test wall's points are its markers, always shown (the card's wall keeps its own marker; the panorama's places are drawn by
+   the world layer, world/world.js) */
+on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(pins&&LAB.wall==="belem"&&ui.stop==="closed"&&ui.view==="card")pins.hidden=false;
   /* the guide's button opens Ask about the view (its menu names the middle point): no pill while the panel is closed */
   var a=ph.querySelector(".camask");if(a&&!overlayOn("ask"))a.remove()});
 /* drag (both ways) and zoom (the wheel, or two fingers) stand in for moving the phone; each move emits phone.moved (the guidance waits for the phone to be still) */
@@ -42,7 +43,7 @@ camDrag=null;
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   var gp=D.guidance?gdGroupPath("inview"):null;
   addRows(d,"s7cam",(gp?edRefRow("The mascot comments",gp+"on","7.4","gd:g:inview"):"")+
-    row("Wall (the Lab)",pseg("LAB.wall",["ribeira","belem"],["Ribeira painting","Belém panorama (11 points)"]),"Ribeira: the card’s own wall. Belém: a test wall from the Grande Panorama de Lisboa (Museu Nacional do Azulejo; photo CC0, Gerda Arendt) with 11 points. Drag pans, the wheel or two fingers zoom: the Lab’s stand-in for moving the phone nearer or farther."),"Try");
+    row("Wall (the Lab)",pseg("LAB.wall",["ribeira","belem","lisbon"],["Ribeira painting","Belém panorama (11 points)","Lisbon 1755 (the wall’s places)"]),"Ribeira: the card’s own wall. Belém: a test wall from the Grande Panorama de Lisboa (Museu Nacional do Azulejo; photo CC0, Gerda Arendt) with 11 points. Lisbon 1755: the authored wall’s own picture, its places drawn in their looks with their regions and Wall Life (Places › The wall). Drag pans, the wheel or two fingers zoom: the Lab’s stand-in for moving the phone nearer or farther."),"Try");
   return d.innerHTML});
 on("modelSig.sig",function(h){return h+"#wall:"+LAB.wall});
 /* each row's demo: the wall itself (The mascot comments is a reference row: no control, no demo) */

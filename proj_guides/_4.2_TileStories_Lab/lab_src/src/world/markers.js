@@ -22,11 +22,13 @@ on("camPaint.after",function(){placeMarkers()});
 on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(!pins||LAB.wall!=="ribeira")return;pins.hidden=false;
   if(!overlayOn("ask"))wallMarkers().forEach(function(m){var e=pins.querySelector('[data-cpin="'+m.id+'"]');if(e)e.remove()})});
 
-/* ----- the Wall switch on the preview bar: the card's wall or the Belém test wall, one tap from anywhere ----- */
+/* ----- the Wall switch on the preview bar: the card's wall, the Belém test wall, the Lisbon 1755 panorama (the authored wall's picture,
+   world/world.js), in turn, one tap from anywhere ----- */
+var WALL_CYCLE=["ribeira","belem","lisbon"];
 function setWall(w){if(G.on)stopTour();LAB.wall=w;goScreen("card",{stop:"closed"});setOverlay("ask",false);G.cam.lit=[];G.cam.route=[];G.cam.hunt=null;
-  ui.camX=w==="belem"?.35:.4;ui.camY=.5;ui.camZoom=1;renderAll(true)}
-on("ptool.html",function(h){var w=LAB.wall==="belem"?"belem":"ribeira";return h+'<button type="button" data-pt="wall" aria-pressed="'+(w!=="ribeira")+'" title="'+TXH("pbar_tip_wall")+'">'+TXH("pbar_wall_"+w)+'</button>'});
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="wall"]');if(!b)return;e.stopPropagation();e.preventDefault();setWall(LAB.wall==="belem"?"ribeira":"belem")},true);
+  ui.camX=w==="belem"?.35:w==="lisbon"?.92:.4;ui.camY=.5;ui.camZoom=w==="lisbon"?1.1:1;if(typeof tapClose==="function"&&ui.tap)tapClose();renderAll(true)}
+on("ptool.html",function(h){var w=WALL_CYCLE.indexOf(LAB.wall)>=0?LAB.wall:"ribeira";return h+'<button type="button" data-pt="wall" aria-pressed="'+(w!=="ribeira")+'" title="'+TXH("pbar_tip_wall")+'">'+TXH("pbar_wall_"+w)+'</button>'});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="wall"]');if(!b)return;e.stopPropagation();e.preventDefault();setWall(WALL_CYCLE[(WALL_CYCLE.indexOf(LAB.wall)+1)%WALL_CYCLE.length])},true);
 
 /* ----- the test scene: a finger drags the wall, the wheel zooms; each marker and pin must stay on its place in the picture ----- */
 function phPoint(e){var r=e.getBoundingClientRect(),p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth;return{x:(r.left+r.width/2-p.left)/q,y:(r.top+r.height/2-p.top)/q}}
