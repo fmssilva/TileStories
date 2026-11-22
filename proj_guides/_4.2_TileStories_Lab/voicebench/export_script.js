@@ -12,7 +12,7 @@ const lab = labUrl('#probe');
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
   const p = await b.newPage();
   await p.goto(lab); await p.waitForFunction(() => window.LAB, null, { timeout: 150000 });
-  const lines = await p.evaluate(() => LAB.run(`(function(){ui.view="card";renderPhone(false);return voiceLines().filter(function(x){return x.how!=="live"}).map(function(x,i){return{key:"l"+i,lang:x.lang,text:x.text,where:x.where,owner:x.owner}})})()`));
+  const lines = await p.evaluate(() => LAB.run(`(function(){ui.view="main";renderPhone(false);return voiceLines().filter(function(x){return x.how!=="live"}).map(function(x,i){return{key:"l"+i,lang:x.lang,text:x.text,where:x.where,owner:x.owner}})})()`));
   const old = fs.existsSync(path.join(__dirname, 'script.json')) ? JSON.parse(fs.readFileSync(path.join(__dirname, 'script.json'), 'utf8')) : [];
   fs.writeFileSync(path.join(__dirname, 'script.json'), JSON.stringify(lines, null, 1));
   console.log('lines', lines.length, '(before', old.length + ')', 'characters', lines.reduce((a, l) => a + l.text.length, 0));
