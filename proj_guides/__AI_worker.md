@@ -19,68 +19,91 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P5.1 (the reds left, then 3D and 360), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P5.3 (the reds left, then the Media Library v0), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P5.0 (commit 53381f1) merged Compare and the gallery, added On tap's media buttons, and sorted FULL's 44 reds:**
-- 28 are green;
-- 16 are still red, each explained in `scratchpad\p50\REDS.md`, with the next step for each in `scratchpad\p50\HANDOFF.md`.
+**What P5.1 did (commit 45f52f6):**
+- The 3D component (in the card, full screen, and on the wall), the rise, and the 360 component.
+- On tap's round buttons.
+- Azu over the words fixed in most cases.
 
-The developer is reviewing P5.0's captures in parallel. Their answers ride along with the next round, not this one.
+**The developer's review, call 62:**
+- the wall's budget is 13, marked P;
+- On tap's round buttons wrap to a second row;
+- the 8 new guide lines are rendered: commit 0fb1b4f, 575 of 575 lines in both Azure voices.
 
-**The developer's direction (call 48 d, and 2026-11-22 on tests):**
-- The Lab is a prototype. It settles design and structure quickly so Unity can be built from it. Keep the round lean.
-- A red is rerun alone, file by file. There is never a whole FULL to check a fix.
+**The developer's direction:**
+- The Lab is a prototype. Keep the round lean.
+- Tests must not eat the round (2026-11-22). A red is rerun alone, file by file, never by a whole FULL. 3D checks render few frames at a small size; never a full animation where one frame proves it. One timed run at a time.
 
-**STEP A, the reds P5.0 left** (from `p50\HANDOFF.md` and `p50\REDS.md`):
-1. **Real:**
-   - Azu stands over the words at steps g5 and g7 for about 1.5 s before it moves (test9da, test9sf, test9sg, test9k), in `guide/person.js`'s placement.
-   - The ✦ menu on the wall sits 4 px outside the phone (test9s).
-2. **Stale:** test9sc still opens B's old page ids (pages-who and the camera pages). Bring it to Choose and P4.3's pages.
-3. **Not traced:** test9x, test9h, test9f, test9p, test9ea, and one check of test9l. Trace each one: fix it, or explain it in `p51\REDS.md`.
-4. **Frame-rate bound** (test8q, test9b's audio clock, test9g, test9w): leave them, unless a cheap fix shows up.
-5. **The self-test walks P5.0 did not rerun:** App and Places. Run them first; bad=0.
+**STEP A, the reds P5.1 left** (`scratchpad\p51\REDS.md`, `HANDOFF.md`, `runE\`):
+1. **test11v:**
+   - (a) **[build]:** its mutation still rewrites the old `D.wall.budget=12;` literal. Bring it to the declared budget, and keep it able to fail.
+   - (b) **[library]:** a 30 s `scrollIntoViewIfNeeded` timeout on Wall Life's birds' count field in Library › Looks by kind, likely since the new "3D on the wall" kind. Trace it, and fix the Lab if the row cannot be reached.
+2. **test9l:**
+   - four first-run scenes say "no Opening message" since P5.1's STEP B. This is real until shown otherwise; trace it.
+   - the words-owner check is stale since call 57 c; bring it to the new owner.
+3. **The guide tab's self-test, bad=1:** "Tour of the Ribeira Palace › From the card" (`D.tour.tours.painting.src`). Rerun it alone, then fix the row's demo or the walk.
+4. **Rerun alone:**
+   - **test9x [voice] and test9da:** the voice sets are complete again, so they should go green.
+   - **test9h, test9f, test9k:** their known reds stay explained, unless a cheap fix shows up.
 
-**STEP B, the media (call 14's media line, the merge plan §5 item 14 line 219; call 58 c):**
-1. **3D:** one component.
-   - three.js pinned at 0.160.0.
-   - The 3D config lives in the card block. On tap and the wall read it by its key.
-   - Hosts: inline in a card block, full screen, and on the wall.
-   - "Show it on the wall" defaults On. On the wall: rotate On (yaw only, upright); zoom and move Off.
-   - "The lost building rising" is Off by default and On for showcase places: a simple rising clip first, drawn through `effectResolve` and the gate.
-   - The Lab's mascot `.glb.js` assets show how models load today. Use a simple stand-in model when no heritage model exists; that model is still the developer's call (line 220).
-2. **360:** one component, inline and full screen. It turns by dragging; turning the phone is an option.
-3. **On tap's media buttons** for 3D and 360, in P5.0's media row, each opening its full-screen host.
-4. **Their Editor rows** sit on their index nodes:
-   - the config on Places › 3.3.4 Media;
-   - the looks on Library › 5.2;
-   - the button order on 1.3.
+**Call 62's ride-alongs, and call 60 c's:**
+- **On tap's round buttons wrap to a second row** when they do not fit: Story, Tour, Ask and Save on top, the media buttons below. Every button is in view, with no sideways scroll. Each row keeps 44 px targets.
+- **The wall's labels make room for a standing 3D model:** the model's box joins the label placement (2.5 Displacement).
+- **"Start yaw" reads "Starting angle"** wherever it shows.
+- **Each gallery picture gets a focus point,** the centre by default. One at a time never crops a painting to its sky. The point is set on the picture, on 3.3.4.
+- **3.3.4's "Map and directions" TODO** is retagged to its real phase.
 
-   Use the scope bar's declarations where a field varies by option.
-5. **The cost:** 3D on the wall is an effect use. The wall's budget is 12 and full, so pick a lighter look elsewhere or say what would have to give. Never raise the budget silently.
+**STEP B, the Media Library v0** (the merge plan §3, the P5.3 row; call 18; `research/EFFECTS_ORGANISATION.md` and `research/MEDIA_SOURCING.md`):
+1. **`D.media` records,** one per file or component the Lab uses (the pictures, the model, the panorama, the voices' sets as one record each). Each record holds:
+   - provenance and licence;
+   - an AI record (made or changed by AI: which tool, which prompt, when);
+   - evidence and certainty;
+   - levels of detail where they apply;
+   - a still fallback for anything that moves;
+   - the disclosure label;
+   - the review state (Draft › In review › Approved);
+   - the pack tier.
+2. **`media:<id>` references:** the card's blocks, 3.3.4 and the wall's uses point at a record by its id, never by a file name. Move what exists onto them, with no alias.
+3. **The Reconstruction label component** and **"How we know":**
+   - every reconstruction (the rise, the model, a Then picture that is a reconstruction) shows its label on the phone;
+   - "How we know" opens its evidence.
+4. **The Library tab:**
+   - 5.1 All media lists every record, with its audits;
+   - the "Ready for visitors" line counts what is not yet approved;
+   - the pack meter sums each tier's size.
+   - Records are edited on the Library tab, the one home; the uses link to it.
 
-**Left for later:** the Media Library and its records (P5.3); the video player (P6).
+The acceptance in the P5.3 row: a test fails on an unapproved asset or on a moving asset without a still, and every reconstruction shows its label.
 
 **The model:**
-- `_4.2_Lab_Merge_Plan.md`: §3, the P5 row; §5, item 14 (lines 219-220); calls 18 and 58-59;
-- `research/R1_3d_models.md`, `research/R6_wall_effects_feasibility.md`, `research/EFFECTS_ORGANISATION.md`.
+- `_4.2_Lab_Merge_Plan.md`: §3, the P5.3 row; §5, calls 18 and 58-62;
+- `research/MEDIA_SOURCING.md`, `research/EFFECTS_ORGANISATION.md`, `research/R1_3d_models.md`.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.8.0. Read their rules, their top notes and the nodes this round touches.
+- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.9.0. Read their rules, their top notes and the nodes this round touches (5.1, 5.2, 3.3.4, 3.3.5).
 - **STEP 1's plan:**
-  - a table: W file (if any), home file, what merges with B's, its index node, its Unity name;
+  - the record's shape, with its Unity name;
+  - the list of every file name a use reads today;
   - the reds' plan.
 
 **Setup:**
 - `python build.py` must show every check at 0.
+- **A new build check:**
+  - an unapproved record used on a path a visitor can reach fails the build in the published stage, and warns in the Lab;
+  - so does a moving asset without a still.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p51\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p53\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
   - Stop every server you start when you finish.
   - Never stop a process you did not start: name each one by its pid before stopping it.
-- **One test run at a time.** Never run a timed test while another runs or while you capture: P5.0 broke this rule once.
+- **Tests:**
+  - One timed test run at a time.
+  - Never edit the Lab, or build it, while a test you started is running.
+  - When you hand back, no test of yours is still running.
 - Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
 
 REQUIRED READING:
@@ -89,56 +112,62 @@ REQUIRED READING:
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `media/`, `card/`, `world/`, `guide/person.js`, `editor/tree.js`, `tests/`.
-- **Budget:** one long round. STEP A comes first. If the budget runs low, stop at a green point and write `p51\HANDOFF.md`.
+- **Shared ground:** `media/`, `core/`, `card/`, `world/on-tap.js`, `editor/`, `tests/`, `build.py`.
+- **Budget:** one long round. STEP A comes first. If the budget runs low, stop at a green point and write `p53\HANDOFF.md`.
 
-SUBAGENTS: read-only only (Sonnet).
+SUBAGENTS: read-only only (Sonnet), e.g. to list every file name a use reads.
 
 WHAT (acceptance):
-1. **The reds:** Azu clear of the words, and the ✦ menu inside the phone, both fixed. test9sc is brought to P4.3. Each untraced red is fixed or explained. The App and Places walks are at bad=0.
-2. **3D:** one component, inline, full screen and on the wall, from one config by its key, in the four looks, light and dark. Reduced and Calm lower it through the gate.
-3. **360:** one component, inline and full screen.
-4. **On tap's 3D and 360 buttons.**
-5. **The Editor:** every new row is on its index node, with its ▶, and has no code-name label. The self-test reaches the new rows.
-6. **Docs:**
-   - EDITOR_INDEX v2.9.0, with its top note;
+1. **The reds:**
+   - test11v and test9l are green or explained;
+   - the guide self-test is bad=0;
+   - test9x [voice] and test9da are rerun.
+2. **The ride-alongs are done:** the second row, labels around the model, Starting angle, the focus point, and the TODO retag.
+3. **Records:** every medium the Lab uses has a record, and every use points at a `media:<id>`. No file name is read by a use.
+4. **The Reconstruction label and How we know** show on every reconstruction, in the four looks, light and dark.
+5. **The Library tab:** 5.1 All media, the "Ready for visitors" line and the pack meter.
+6. **The build check** fails on an unapproved asset and on a moving asset without a still.
+7. **The Editor:** every new row is on its index node, with its ▶, and has no code-name label. The self-test reaches the new rows.
+8. **Docs:**
+   - EDITOR_INDEX v2.10.0, with its top note;
    - PROTOTYPE_STRUCTURE;
    - README (the tests);
-   - the merge plan's "P5.1 done";
+   - the merge plan's "P5.3 done";
    - the tracker.
 
 LOOK (the phone in Premium and Playful, light and dark; the Editor on its dark skin, forced; mosaics in the scratch folder):
-- 3D inline, full screen and on the wall;
-- the rising clip in 3 frames;
-- 360 inline and full screen;
-- On tap with all four media buttons;
-- the step g5 and g7 placement, before and after;
-- the Editor's new rows.
+- On tap with its two rows;
+- the model on the wall with the labels clear of it;
+- the gallery's One at a time with a focus point;
+- the Reconstruction label and How we know;
+- Library › 5.1 All media, with a record open;
+- the Ready for visitors line and the pack meter.
 
 TESTS. Feature tier (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
 - **One new test file:**
-  - [3d] one config, three hosts: an edit on 3.3.4 reaches all three; a real drag rotates on the wall, yaw only;
-  - [rise] the rising clip plays on a showcase place, not on others, and the gate stills it;
-  - [360] a real drag turns it, inline and full screen;
-  - [ontap] the 3D and 360 buttons open their hosts.
-- **Rerun alone:** every file in STEP A, test11z, test11y, test11x, test10z, test8j.
+  - [records] every use resolves a `media:<id>`, and no use reads a file name;
+  - [label] every reconstruction shows its label, and How we know opens its evidence;
+  - [ready] an unapproved record shows on Ready for visitors and fails the published build check;
+  - [still] a moving asset without a still fails;
+  - [ontap] the buttons wrap to a second row, every one in view and 44 px;
+  - [focus] One at a time keeps a picture's focus point in view.
+- **Rerun alone:** every file in STEP A, test12a, test11z, test11y, test11x, test10z, test8j.
 - **The self-tests:** every tab, bad=0.
 - **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
 
 OUT OF SCOPE:
-- The Media Library (P5.3).
+- Generation jobs, the assistant, packs and offline (after the merge).
 - The video player (P6).
-- A real heritage model made in Blender (the developer's call).
 - Unity.
 
 Stop when:
-- items 1-6 are done, or a HANDOFF names what is left;
+- items 1-8 are done, or a HANDOFF names what is left;
 - the new checks and their mutations pass;
 - the reruns are green, or explained;
 - the self-tests are bad=0.
 
 Final report:
-- STEP 1's table (short);
+- STEP 1's plan (short);
 - the reds' outcome;
 - the files changed;
 - the captures' paths;
