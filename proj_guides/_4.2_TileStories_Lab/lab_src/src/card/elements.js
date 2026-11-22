@@ -27,8 +27,6 @@ function renderEl(kind,style,c,i,still){var a={kind:kind,style:style,c:c,i:i,sti
    case"audio":h='<div class="audio" data-audio><button type="button" aria-label="'+TXH("audio_play")+'">&#9654;</button><div class="bar"><i></i></div><small>'+esc(C(c,"cap",T("Guided tour · 3:11","Visita guiada · 3:11")))+'</small></div>';break;
    case"animation":h='<div class="anim'+(o.trigger==="loop"&&!still?" loop":"")+(still?" play":"")+'" data-anim="'+(o.trigger||"enter")+'">'+ANIMSVG+'<small>'+(c.file?esc(c.file)+' · ':'')+esc(({lottie:"Lottie",rive:"Rive",video:"Video + alpha",unity:"Unity Animation"})[o.source||"lottie"])+' · '+esc(({enter:"plays on view",loop:"loops",tap:"tap to play",scrub:"scrubs with the scroll"})[o.trigger||"enter"])+'</small></div>';break;
    case"hotspot":var still2=o.pulse==="still"?" still":"";h=compHtml("media",{cls:"hs",pic:'<img alt="" src="'+IMG[c.img||"g3"]+'">',over:'<button class="pin'+still2+'" type="button" data-hspot="0" style="left:38%;top:42%">1</button><button class="pin'+still2+'" type="button" data-hspot="1" style="left:72%;top:58%">2</button><div class="pop"></div>'});break;
-   case"model_3d":h=compHtml("media",{cls:"turn",attrs:" data-turnt",bg:IMG[c.img||"g1"],over:'<span class="hint2">'+compHtml("badge",{text:TXT("model_3d_hint"),tag:true})+'</span>'});break;
-   case"panorama":h=compHtml("media",{cls:"pano",attrs:" data-pano",bg:IMG[c.img||"hero"],over:'<span class="hint2">'+compHtml("badge",{text:TXT("panorama_360_drag_hint"),tag:true})+'</span>'});break;
    case"scrolly":h=still?'<figure class="el-pic">'+compHtml("media",{cls:"fr",pic:'<img alt="" src="'+IMG.g3+'">',wide:true})+'</figure>':'<div class="scrub" data-scrub>'+compHtml("media",{cls:"stick",fill:true,pic:'<img alt="" src="'+IMG.g3+'"><img alt="" src="'+IMG.before+'" style="opacity:0"><img alt="" src="'+IMG.g2+'" style="opacity:0">'})+
      [T("1662: the palace along the river.","1662: o palácio ao longo do rio."),T("Before 1755: the Torreão and the opera.","Antes de 1755: o Torreão e a ópera."),T("Today: the square that took its place.","Hoje: a praça que ficou no seu lugar.")].map(function(s,j){var it=c.items&&wordFor(c.items);return'<div class="step">'+esc(it&&it[j]!=null?it[j]:L(s))+'</div>'}).join("")+'<div class="scrub-end"></div></div>';break;
    /* DATA { the Today Map's drawn water: authored art (its colours stay in both modes), not styling: the theme's ratchet skips it */
@@ -59,15 +57,17 @@ Object.assign(OPTDEF,{
  speed:{l:"Speed button",v:["narration","wide","off"],vl:["Narration","Wide","Off"],h:"The speeds the visitor's button steps through: Narration 0.75-1.5x, Wide 0.5-2x. Off hides it."},
  acap:{l:"Captions",v:["on","off"],vl:["On at start","Off at start"],h:"The captions line under the player; the visitor can switch it."},
  fit:{l:"Fit",v:["yaw","sphere","rest","visible"],vl:["Yaw safe","Sphere","At rest","Visible"],h:"How large the model is drawn. Yaw safe: it stays whole as it turns. Visible: a scan is sized to what is seen."},
+ rotate:{l:"Visitor may turn it",v:["on","off"],vl:["On","Off"],h:"On: a drag turns the model (across in the card, both ways full screen). Off: it stands as set (its start yaw), and the hint says so."},
+ zoom:{l:"Visitor may zoom",v:["on","off"],vl:["On","Off"],h:"On: the wheel or a pinch brings it closer (1x to 3x). On the wall it never zooms: the visitor walks closer (its wall look)."},
  code:{l:"Show colour code",v:["off","on"],vl:["Off","On"],h:"The #RRGGBB under each name. A swatch's colour is content, so it is not bound by the no-free-colour rule; its words keep 7:1."},
  swlayout:{l:"Layout",v:["row","grid"],vl:["Row","Grid"],h:"Grid: two columns, with each swatch's note."}});
 OPTS.heading=["tone","size","align","rule"];OPTS.pull_quote=["variant","tone"];OPTS.callout=["tone","size","cshape","calltap"];OPTS.picture=["width","frame","ratio","pictap","noimg"];
 OPTS.picture_pair=["width","frame","pptap"];OPTS.carousel=["layout","marks","width","frame"];OPTS.video=["width","frame","vtap"];OPTS.audio=["alook","speed","acap"];
-OPTS.model_3d=["fit","spin"];OPTS.map=[];OPTS.swatches=["swsize","swlayout","code"];
-var ODEF={tone:"neutral",align:"start",cshape:"box",ratio:"auto",pictap:"viewer",noimg:"hide",frame:"rect",pptap:"viewer",marks:"dots",width:"inset",vtap:"here",speed:"narration",acap:"on",fit:"yaw",code:"off",swlayout:"row"};
+OPTS.model_3d=["fit","spin","rotate","zoom"];OPTS.map=[];OPTS.swatches=["swsize","swlayout","code"];
+var ODEF={tone:"neutral",align:"start",cshape:"box",ratio:"auto",pictap:"viewer",noimg:"hide",frame:"rect",pptap:"viewer",marks:"dots",width:"inset",vtap:"here",speed:"narration",acap:"on",fit:"yaw",rotate:"on",zoom:"on",code:"off",swlayout:"row"};
 Object.keys(D.blocks.styles).forEach(function(k){(D.blocks.styles[k]||[]).forEach(function(st){(OPTS[k]||[]).forEach(function(o){if(st.o[o]==null)st.o[o]=ODEF[o]!=null?ODEF[o]:OPTDEF[o].v[0]});if(st.o.pictap==="none"&&k==="picture"&&st.id==="st16")st.o.pictap="viewer"})});
 (D.blocks.styles.carousel||[]).forEach(function(st){st.o.width="bleed"});(D.blocks.styles.pull_quote||[]).forEach(function(st){st.o.tone="family"});
-D.blocks.styles.title[0].o.size="l";D.blocks.styles.lede[0].o.size="l";(D.blocks.styles.panorama||[]).forEach(function(st){st.o.gyro="off"});
+D.blocks.styles.title[0].o.size="l";D.blocks.styles.lede[0].o.size="l";
 D.blocks.styles.callout.push({id:"st46",name:"Postcard",o:{tone:"family",size:"m",cshape:"postcard",calltap:"none"},enter:"tilt",proposed:1});
 D.blocks.styles.list.push({id:"st47",name:"Steps",o:{marker:"steps"},enter:"family"});
 D.blocks.styles.carousel.push({id:"st48",name:"Grid",o:{layout:"grid",marks:"none",width:"inset",frame:"rect"},enter:"fade"},{id:"st49",name:"Filmstrip",o:{layout:"film",marks:"count",width:"inset",frame:"rect"},enter:"fade"});
@@ -93,8 +93,6 @@ on("renderEl.html",function(h,a){var kind=a.kind,o=(a.style&&a.style.o)||{};
   if(kind==="picture_pair"){if(o.frame==="arch")h=h.replace('class="el-pair','class="el-pair arch');if(o.pptap==="viewer")h=h.replace(/( fr"[^>]*>)/,'$1'+viewerTag())}
   if(kind==="video"){if(o.vtap==="player")h=h.replace('<i class="vplay">&#9654;</i>','<i class="vplay">&#9654;</i>'+viewerTag())}
   if(kind==="audio"){if(o.speed!=="off")h=h.replace('<div class="bar">','<button type="button" class="aspeed" aria-label="'+TXH("audio_speed")+'">1x</button><div class="bar">');if(o.acap==="on")h=h.replace(/(<\/small>)(<\/div>)/,'$1<p class="acapline">'+esc(L(T("For about 250 years the kings lived by the river…","Durante cerca de 250 anos os reis viveram junto ao rio…")))+'</p>$2')}
-  if(kind==="model_3d")h=h.replace(' turn"',' turn fit-'+(o.fit||"yaw")+'"');
-  if(kind==="panorama"&&o.gyro==="on")h=h.replace(TXH("panorama_360_drag_hint"),TXH("panorama_360_gyro_hint"));
   if(kind==="swatches"){if(o.swlayout==="grid")h=h.replace('class="sw"','class="sw grid"');if(o.code==="on")h=h.replace(/<i class="([^"]*)" style="background:(#[0-9A-Fa-f]{6})"><\/i><small>([^<]*)<\/small>/g,'<i class="$1" style="background:$2"></i><small>$3<code>$2</code></small>')}
   return h});
 /* the Lab's map look leaves: the map is an authored picture */

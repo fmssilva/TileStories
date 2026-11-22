@@ -52,4 +52,6 @@ D.wall.pois=(function(K){return[
     world:{presence:"",point:"",region:"",tap:"",shapes:[],onWall:[]}},
   {id:"ribeira_palace",name:T("The Ribeira Palace","O Paço da Ribeira"),summary:T("The king's palace on the river, before 1755.","O palácio do rei junto ao rio, antes de 1755."),
     category:"category_1",level:"level_1",status:"destroyed",pos:{x:395,y:357},card:"painting",point:"painting",
-    world:{presence:"point",point:"",region:"",tap:"",shapes:[],onWall:[]}}]})(wallKnot);
+    /* the lost building rises (merge P5.1): its card's 3D Model block (by its key) stands on the wall here, 24 cm tall, its look the
+       showcase's "The lost building rises" (Library › 5.2) */
+    world:{presence:"point",point:"",region:"",tap:"",shapes:[],onWall:[{id:"rp1",name:"The palace rises",look:"m3_rise",intensity:"normal",placement:{block:"b_3d",height_cm:24},cue:"view"}]}}]})(wallKnot);

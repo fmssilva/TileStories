@@ -11,10 +11,10 @@ function az3dBytes(m){return new Promise(function(res,rej){var R=window.AZ3D_GLB
   var e=document.createElement("script");e.src=m.glb+".js";e.onload=function(){e.remove();take()};e.onerror=function(){e.remove();rej(new Error(m.glb+".js: not found"))};document.head.appendChild(e)})}
 /* what a mascot GLB must hold (the contract of _3.7 section 1): the clips, the morphs, the front arm as its own mesh */
 var AZ3D_CLIPS=["idle","talk","listen","think","point","walk","wave"],AZ3D_MORPHS=["Blink","Open","Wide","Round"];
-var AZ3D_THREE="https://cdn.jsdelivr.net/npm/three@0.160.0/+esm",AZ3D_LOADER="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js/+esm";
 var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,model=null,mixer=null,acts={},raf=0,last=0,
     st={ready:false,failed:false,err:"",loading:null,clip:"",force:null,forceTill:0,mouth:{Open:0,Wide:0,Round:0},to:{Open:0,Wide:0,Round:0},blinkT:0,nextBlink:0,frames:0,src:"built-in",info:null};
-  function lib(){return T?Promise.resolve():Promise.all([import(AZ3D_THREE),import(AZ3D_LOADER)]).then(function(m){T=m[0];GL=m[1].GLTFLoader})}
+  /* three.js from the stage (media/stage.js: the one place it is loaded, pinned at 0.160.0); the mascot keeps its own renderer (its clips, morphs and mouth) */
+  function lib(){return T?Promise.resolve():stageLib().then(function(s){T=s.T;GL=s.GLTF})}
   function view(){cv=document.createElement("canvas");cv.className="azgl az3d";cv.width=cv.height=256;
     R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.setSize(256,256,false);R.outputColorSpace=T.SRGBColorSpace;
     scene=new T.Scene();cam=new T.PerspectiveCamera(28,1,.05,50);scene.add(new T.HemisphereLight(0xffffff,0x8090b0,1.7));var d=new T.DirectionalLight(0xffffff,1.5);d.position.set(-1.5,2.5,3);scene.add(d)}

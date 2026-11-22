@@ -65,7 +65,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest("[data-camask],[d
   var p=D.wall.wallPois.filter(function(x){return x.id===id})[0];if(p&&p.card){setOverlay("ask",false);pointOpen(p.id);sheetTo("half");renderPhone(false);emit("card.opened","pin")}},true);
 ph.addEventListener("submit",function(e){var f=e.target.closest(".ca-form");if(!f)return;e.preventDefault();e.stopPropagation();var i=f.querySelector("#caq");if(i&&i.value.trim()){var q=i.value;i.value="";camAsk(q)}},true);
 /* a drag on the wall pans the camera (the Lab's stand-in for moving the phone) */
-var camDrag=null;ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="main"||e.target.closest(".camask,.cpin,.mk,#ptool,button"))return;camDrag={x:e.clientX,cx:ui.camX}},true);
+var camDrag=null;ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="main"||e.target.closest(".camask,.cpin,.mk,#ptool,button,.ts-model-wall"))return;camDrag={x:e.clientX,cx:ui.camX}},true);
 ph.addEventListener("pointermove",function(e){if(!camDrag)return;var g=camGeom(),q=ph.getBoundingClientRect().width/ph.offsetWidth,dx=(e.clientX-camDrag.x)/q,span=g.dw-g.W;if(span<=0)return;ui.camX=Math.max(0,Math.min(1,camDrag.cx-dx/span));var c=document.getElementById("camera");if(c)c.style.backgroundPosition=(ui.camX*100).toFixed(1)+"% 50%";camLayer()},true);
 ph.addEventListener("pointerup",function(){camDrag=null},true);
 

@@ -17,9 +17,9 @@ COMP["gd:overall"]=["Guide","The mascot speaks up › Overall"];
 COMP["gd:i:opening"]=["Guide","The mascot speaks up › The start › Opening message"];COMP["gd:i:tapmarker"]=["Guide","The mascot speaks up › The start › Tap a marker"];
 COMP["gd:i:askview"]=["Guide","The mascot speaks up › The wall › Ask about the view"];COMP["gd:i:tourof"]=["Guide","The mascot speaks up › Tours › A tour of {point}"];
 COMP["gd:i:gbhint"]=["Guide","The mascot speaks up › The wall › The ✦"];COMP["gd:i:inview"]=["Guide","The mascot speaks up › What's in view › {point} in the middle"];
-FOCUS["gd:overall"]=["main","#wall","closed"];FOCUS["gd:app"]=["main","[data-marker]","closed"];FOCUS["gd:content"]=["main","[data-marker]","closed"];
-FOCUS["gd:g:start"]=["main","[data-marker]","closed"];FOCUS["gd:g:wall"]=["main",".gbtn-wrap","closed"];FOCUS["gd:g:tours"]=["main","[data-marker]","closed"];FOCUS["gd:g:inview"]=["main","#wall","closed"];
-FOCUS["gd:i:opening"]=["main",".gbtn-wrap","closed"];FOCUS["gd:i:tapmarker"]=["main","[data-marker]","closed"];FOCUS["gd:i:askview"]=["main",".gbtn-wrap","closed"];FOCUS["gd:i:tourof"]=["main","[data-marker]","closed"];
+FOCUS["gd:overall"]=["main","#wall","closed"];FOCUS["gd:app"]=["main",".mk|#world","closed"];FOCUS["gd:content"]=["main",".mk|#world","closed"];
+FOCUS["gd:g:start"]=["main",".mk|#world","closed"];FOCUS["gd:g:wall"]=["main",".gbtn-wrap","closed"];FOCUS["gd:g:tours"]=["main",".mk|#world","closed"];FOCUS["gd:g:inview"]=["main","#wall","closed"];
+FOCUS["gd:i:opening"]=["main",".gbtn-wrap","closed"];FOCUS["gd:i:tapmarker"]=["main",".mk|#world","closed"];FOCUS["gd:i:askview"]=["main",".gbtn-wrap","closed"];FOCUS["gd:i:tourof"]=["main",".mk|#world","closed"];
 FOCUS["gd:i:gbhint"]=["main",".gbtn-wrap","closed"];FOCUS["gd:i:inview"]=["main","#wall","closed"];
 /* round 4: App › The card (cues), each opened on the card at its element; App › How to use the card (its steps' words, the ✦ menu's) */
 var GD_CUE_SEL={nudge:"#grab",label:".ts-locate",navbar:"#navbar",ba:"[data-compare]",strip:".el-car,.hstrip",term:".gterm"};
@@ -698,7 +698,7 @@ function gdWarnsHtml(games){var w=G.gd.warns.filter(function(x){var it=D.guidanc
 /* ----- new words, new items: + Add guidance (a template), Duplicate; Delete (an Undo toast) ----- */
 function gdFreeId(pre,map){var n=1;while(map[pre+n])n++;return pre+n}
 function gdNewWord(owner,label,en,pt){var k=gdFreeId("gdw_",D.words.tx);gdDeclareWord(k);D.words.tx[k]={en:en||"",pt:pt||""};(TXO[owner]=TXO[owner]||[]).push(k);TXW[k]="A guidance item's line (Guide › The mascot speaks up).";GD_TXDEF[k]={en:en||"",pt:pt||""};TXF[k]="";TXP[k]=label;TXOWN[k]=owner;TX_DOM[k]="shown in the guide's tip";return k}
-function gdRegister(it){var g=gdGroupById(it.group);COMP["gd:i:"+it.id]=["Guide",it.group==="ontour"?"Games on the tour › "+it.label:"The mascot speaks up › "+(g?g.name:"?")+" › "+it.label];if(!GD_ITEM0[it.id])gdDefSnap(it.id);FOCUS["gd:i:"+it.id]=["main",it.about==="gbtn"?".gbtn-wrap":it.about==="nothing"?"#wall":"[data-marker]","closed"]}
+function gdRegister(it){var g=gdGroupById(it.group);COMP["gd:i:"+it.id]=["Guide",it.group==="ontour"?"Games on the tour › "+it.label:"The mascot speaks up › "+(g?g.name:"?")+" › "+it.label];if(!GD_ITEM0[it.id])gdDefSnap(it.id);FOCUS["gd:i:"+it.id]=["main",it.about==="gbtn"?".gbtn-wrap":it.about==="nothing"?"#wall":".mk|#world","closed"]}
 function gdNewItem(tid,gid){var T=GD_TEMPLATES.filter(function(x){return x.id===tid})[0],g=gdGroupById(gid);if(!T||!g)return null;var id=gdFreeId("gdn",D.guidance.items),it=JSON.parse(JSON.stringify(T.f));
   it.id=id;it.on=true;it.kind=gdKindOfGroup(gid);it.group=gid;gdFill(it);it.says=gdNewWord("gd:i:"+id,"Says",T.en,T.pt);D.guidance.items[id]=it;
   /* round 8: a page gets its title and one button (Next), and goes before Straight to the wall (the run ends there) */

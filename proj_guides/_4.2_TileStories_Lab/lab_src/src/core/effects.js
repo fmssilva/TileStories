@@ -46,6 +46,7 @@ var EFFECT_KINDS={
   "region":        {name:"Marker looks · Region",home:"2.4",surface:"wall",motion:"entrance",knobs:["line","vertices","fill","motion"],at:"o",looks:effectLib("region")},
   "marker effect": {name:"Marker looks · Marker effects",home:"2.4",surface:"wall",motion:"ambient loop",knobs:["period","strength","count","spread","dur","style"],at:"o",dur:"dur",strength:["strength"],looks:effectLib("marker effect")},
   "on tap":        {name:"On-tap looks",home:"1.3",surface:"screen",motion:"feedback",knobs:["focus","tag","place","actions","sheet","ask","on_wall","depth_cm","gap"],at:"o",looks:effectLib("on tap")},
+  "model on wall": {name:"3D on the wall",home:"5.2",surface:"wall",motion:"transition",knobs:["rotate","zoom","rise","rise_s"],at:"o",looks:effectLib("model on wall")},
   "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus"],at:"o",strength:["strength","amp_cm"],looks:effectLib("wall life")}};
 /* each knob's word label, declared with the knobs (the Editor never shows a knob's code name: Library › 5.2, the forms, 2.4, 1.3); a nested
    knob by its path ("line.width_cm"). Unity: the knob's [Tooltip] / display name on EffectDefinition */
@@ -63,10 +64,11 @@ var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing
   focus:"Focus",tag:"Tag",place:"Tag place",actions:"Buttons",sheet:"Screen card",ask:"Ask field",on_wall:"Glued to the wall",depth_cm:"Depth (cm)",gap:"Gap",
   part:"Template",sprite:"Sprite",speed_cm_s:"Speed (cm/s)",size_cm:"Size (cm)",every_min_s:"Every, from (s)",every_max_s:"Every, to (s)",delay_s:"Delay (s)",edge:"Screen edge",stay_s:"Stays (s)",
   hide_on_card:"Hides on a card",look:"Look",reveal:"Reveal",wipe_s:"Wipe (s)",feather_cm:"Feather (cm)",subject:"Subject",color:"Colour",amp_cm:"Sway (cm)",cover:"Covers the panel",
-  angle_deg:"Angle (°)",dur_s:"Duration (s)",interior:"Shows the inside",close_on_unfocus:"Closes with the card"};
+  angle_deg:"Angle (°)",dur_s:"Duration (s)",interior:"Shows the inside",close_on_unfocus:"Closes with the card",
+  rotate:"Visitor may turn it",zoom:"Visitor may zoom",rise:"Appears",rise_s:"Rise (s)"};
 /* a choice knob's values in words, declared with the knobs (call 53 d: Library › 5.2's Wall Life looks read "Particles", never "particles") */
 var EFFECT_VALUES={part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest"},
-  sprite:{birds:"Birds",tram:"Tram"},subject:{curtain:"Curtain"},look:{night:"Night"},reveal:{brush:"Brush stroke"},edge:{right:"Right",left:"Left"}};
+  sprite:{birds:"Birds",tram:"Tram"},rise:{none:"Stands there",rise:"Rises from the tiles",fade:"Fades in"},subject:{curtain:"Curtain"},look:{night:"Night"},reveal:{brush:"Brush stroke"},edge:{right:"Right",left:"Left"}};
 /* a knob's word label (its path for a nested one) */
 function effectLabel(path){return EFFECT_LABELS[path]||EFFECT_LABELS[path.split(".").pop()]||path}
 /* a knob's value in words (its declared word, else the value as it is: a number, a colour) */
@@ -197,7 +199,14 @@ D.effects={looks:[
   {id:"wl_tram",name:"Tram passes",kind:"wall life",o:{part:"agent",sprite:"tram",size_cm:6,speed_cm_s:22,every_min_s:6,every_max_s:12},calm:"still",reduced:"still",still:"hidden (a repeating row always hides)",cost:"medium",cue:"view"},
   {id:"wl_curtain",name:"Curtain in the wind",kind:"wall life",o:{part:"flat",subject:"curtain",color:[243,230,200],amp_cm:1.2,speed:1,cover:true},calm:"still",reduced:"still",still:"a still frame",cost:"light",cue:"view"},
   {id:"wl_night",name:"Night repaint",kind:"wall life",motion:"transition",o:{part:"repaint",look:"night",reveal:"brush",wipe_s:2.4,feather_cm:2,strength:0.9,delay_s:0},calm:"same",reduced:{wipe_s:0},still:"the repainted panel, shown at once",cost:"heavy",cue:"view"},
-  {id:"wl_window",name:"Window opens",kind:"wall life",motion:"transition",o:{part:"hinged",angle_deg:70,dur_s:0.9,interior:true,close_on_unfocus:true},calm:"same",reduced:{dur_s:0},still:"the window shown open",cost:"medium",cue:"focus"}],
+  {id:"wl_window",name:"Window opens",kind:"wall life",motion:"transition",o:{part:"hinged",angle_deg:70,dur_s:0.9,interior:true,close_on_unfocus:true},calm:"same",reduced:{dur_s:0},still:"the window shown open",cost:"medium",cue:"focus"},
+  /* 3D on the wall (merge P5.1, MEDIA_MAP §2.1, X13): the model of a place's 3D Model block standing at the place. It turns by a drag,
+     yaw only and upright, and it stays at its place (fixed rules); Visitor may zoom (Off by default, call 14: the visitor walks closer)
+     lets the wheel or a pinch grow it up to 3x where it stands. Stands: there when the
+     wall shows it. The lost building rises: a clip rising through the model over rise_s, then it stands (a showcase's: one model, a clip
+     in its shader, light); Calm: it fades in; Reduced: shown at once (the gate) */
+  {id:"m3_stand",name:"Stands",kind:"model on wall",o:{rotate:true,zoom:false,rise:"none",rise_s:0},calm:"same",reduced:"same",still:"the model standing at its place",cost:"light",cue:"view"},
+  {id:"m3_rise",name:"The lost building rises",kind:"model on wall",o:{rotate:true,zoom:false,rise:"rise",rise_s:1.6},calm:{rise:"fade"},reduced:"still",still:"the model standing at its place, risen",cost:"light",cue:"view"}],
   /* each kind's default look pick (Library › 5.2 for its own kinds; a marker kind's is 2.4's, the On-tap layout's 1.3's) */
   picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin","on tap":"tap_immersive"}};
 /* App policy (App › 1.5): one showcase at a time, at most 3 loops in view (EffectDirector applies them at run time, P4) */
@@ -206,4 +215,6 @@ D.app.effectPolicy={showcase:1,loops:3};
    wall's budget in cost points (3.1, PROPOSED value): every use on the wall counts, effectWallUses */
 D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"normal",placement:{anchor:"the roofs"},cue:"view"},
   {id:"ow2",name:"Mascot peek",look:"wl_guest",intensity:"normal",placement:{anchor:"the screen's right edge"},cue:"view"}];
-D.wall.budget=12;
+/* 13, PROPOSED and awaiting the developer (merge P5.1): W's six Wall Life uses (one per template) cost 12, the old budget, and the
+   Ribeira Palace's 3D on the wall (light) is the 13th point; the other way, a Wall Life use given up, loses one of W's templates */
+D.wall.budget=13;

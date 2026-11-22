@@ -78,7 +78,7 @@ var FIELDS={title:[["text","ltext","Text"]],eyebrow:[["text","ltext","Text"]],he
  callout:[["title","ltext","Title"],["text","ltext","Text"],["back","ltext","Back (Flip)"]],pull_quote:[["text","ltext","Quote"],["cite","text","Attribution"]],list:[["items","litems","Items (one per line)"]],
  picture:[["img","img","Picture"],["cap","ltext","Caption"],["credit","text","Credit"]],picture_pair:[["imgs","imgs","Pictures (two)"],["cap","ltext","Caption"]],carousel:[["imgs","imgs","Pictures"],["cap","ltext","Caption"]],
  video:[["img","img","Poster (the clip's frame)"],["cap","ltext","Caption"]],audio:[["cap","ltext","Title"]],animation:[["file","text","File"]],before_after:[["before","img","Before"],["after","img","After"]],
- hotspot:[["img","img","Picture"]],model_3d:[["img","img","Model (stand-in picture)"]],panorama:[["img","img","Panorama"]],scrolly:[],map:[],timeline:[],swatches:[],divider:[],spacer:[]};
+ hotspot:[["img","img","Picture"]],model_3d:[],panorama:[],scrolly:[],map:[],timeline:[],swatches:[],divider:[],spacer:[]};
 function styleById(id){for(var k in D.blocks.styles){var a=D.blocks.styles[k];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i]}return null}
 function kindOfStyle(id){for(var k in D.blocks.styles){if(D.blocks.styles[k].some(function(s){return s.id===id}))return k}return null}
 function defStyle(kind){var a=D.blocks.styles[kind]||[];for(var i=0;i<a.length;i++)if(a[i].def)return a[i];return a[0]}

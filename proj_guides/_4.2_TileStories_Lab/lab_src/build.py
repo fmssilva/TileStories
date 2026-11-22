@@ -20,7 +20,7 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/card/contents.js', 'src/card/effects.js', 'src/guide/tour.js', 'src/editor/texts.js',
            'src/phone/preview-bar.js', 'src/phone/settings.js', 'src/card/terms.js', 'src/card/controls.js',
            'src/phone/preview-tools.js', 'src/phone/grabber.js', 'src/card/blocks.js', 'src/card/demo-card.js',
-           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/media/compare.js', 'src/media/gallery.js', 'src/card/block-looks.js',
+           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/media/compare.js', 'src/media/gallery.js', 'src/media/stage.js', 'src/media/model.js', 'src/media/panorama.js', 'src/card/block-looks.js',
            'src/editor/marker-tab.js', 'src/card/hero.js', 'src/card/story.js', 'src/card/peek.js',
            'src/phone/redraw.js', 'src/card/chrome-pinned.js', 'src/card/locate.js', 'src/card/hints.js', 'src/card/states.js',
            'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/azu2d.js',
@@ -41,7 +41,7 @@ STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/card/card-base.css', '
           'src/mascot/azu3d.css', 'src/mascot/models.css', 'src/mascot/tile-styles.css', 'src/mascot/size.css', 'src/editor/demo.css',
           'src/guidance/present.css', 'src/guidance/editor.css', 'src/guide/autotour.css', 'src/guide/tell-more.css',
           'src/guide/saved-place.css', 'src/guide/tour-end.css', 'src/guide/game-ask.css', 'src/guide/mascot-profile.css', 'src/guide/hero-start.css', 'src/guide/highlight.css', 'src/guide/teleprompter.css', 'src/guide/panel-look.css', 'src/card/page-open.css', 'src/guide/demo-hand.css', 'src/guide/tour-scroll.css', 'src/screen/screen.css', 'src/screen/main.css', 'src/screen/start.css', 'src/screen/you.css', 'src/components/frames.css', 'src/components/kit.css', 'src/components/buttons.css', 'src/components/chips.css', 'src/components/controls.css',
-          'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/components/media.css', 'src/media/compare.css', 'src/media/gallery.css', 'src/components/card.css', 'src/editor/app-tab.css', 'src/editor/kit.css']
+          'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/components/media.css', 'src/media/compare.css', 'src/media/gallery.css', 'src/media/media.css', 'src/components/card.css', 'src/editor/app-tab.css', 'src/editor/kit.css']
 
 
 def rd(*p):
@@ -60,6 +60,14 @@ EMBED += [('__FONT_' + k + '__', os.path.join(D, 'media', 'FONT_' + k + '.txt'))
 MASCOT = ('azu', 'mouse', 'explorer', 'poet', 'soldier')
 COPY = [(os.path.join(M3, m + '.glb'), os.path.join('assets', 'mascot', m + '.glb')) for m in MASCOT]
 COPY += [(os.path.join(M3, 'thumbs', m + '.png'), os.path.join('assets', 'mascot', 'thumbs', m + '.png')) for m in MASCOT]
+# the media's stand-ins (merge P5.1): Unity's own samples (Runtime/Resources/TileStories/CardMedia), copied to assets/media/ (not
+# committed), so the Lab and Unity show the same model and panorama; the model also as its .glb.js (media/stage.js loads it as the
+# mascot's: the host serves no .glb). A model over 12 MB could not be published (16 MB a file as base64): the build refuses it
+CARDMEDIA = os.path.join(D, '..', '..', '..', 'TileStories', 'Assets', 'Framework', 'Runtime', 'Resources', 'TileStories', 'CardMedia')
+MEDIA_MODELS = ('azulejo_arch',)
+COPY += [(os.path.join(CARDMEDIA, 'models', m + '.glb'), os.path.join('assets', 'media', m + '.glb')) for m in MEDIA_MODELS]
+COPY += [(os.path.join(CARDMEDIA, 'panoramas', 'tiled_room_360.jpg'), os.path.join('assets', 'media', 'tiled_room_360.jpg'))]
+GLB_MAX = 12 * 1024 * 1024
 ASSET_REF = re.compile(r'assets/[\w./-]+\.(?:jpg|jpeg|png|glb|webp|mp3)')
 
 
@@ -76,8 +84,9 @@ def copy_assets():
 # model id (window.AZ3D_GLB), nothing else. mascot/azu3d.js loads the chosen model by <script> from it: the published artifact serves
 # no .glb, and a script loads from disk (file://) too. The .glb files stay for the local server and for Import.
 def glb_scripts():
-    for m in MASCOT:
-        glb = os.path.join(D, 'assets', 'mascot', m + '.glb')
+    for folder, m in [('mascot', m) for m in MASCOT] + [('media', m) for m in MEDIA_MODELS]:
+        glb = os.path.join(D, 'assets', folder, m + '.glb')
+        assert os.path.getsize(glb) <= GLB_MAX, glb + ': a model over 12 MB cannot be published (its .glb.js passes the host limit of 16 MB a file)'
         js = glb + '.js'
         if os.path.exists(js) and os.path.getmtime(js) >= os.path.getmtime(glb):
             continue

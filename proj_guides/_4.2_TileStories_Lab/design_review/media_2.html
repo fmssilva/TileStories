@@ -1,0 +1,153 @@
+<title>3D and 360</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P5.1</p>
+<h1>3D and 360</h1>
+<p class="lede">3D is now one component, drawn in the card, full screen and standing on the wall. It is built from one configuration, the card's 3D block, read by its key. A drag turns it. On the wall it only turns around its upright axis and stays at its place. On showcase places it can rise out of the wall. 360 is one component too, inline and full screen. On tap now has one row of round buttons, as you chose, and the map pin hides while a medium is full screen. The round started with the reds P5.0 left: Azu standing over the words is fixed in most cases.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">1 config</div><div class="sl">3D in the card, full screen and on the wall: one model, one stage, one WebGL context</div></div>
+<div class="stat"><div class="sv">9 → 3</div><div class="sl">of 18 tour cases with Azu over the words; the 3 left depend on the test's frame rate</div></div>
+<div class="stat"><div class="sv">13 / 13</div><div class="sl">the wall's effect budget, raised by 1 for 3D on the wall: your call (D1)</div></div>
+<div class="stat"><div class="sv">10</div><div class="sl">checks in the new test12a; its mutations turn [3d], [rise], [360] and [ontap] red</div></div>
+</div>
+<ul class="how">
+<li><strong>Reds fixed:</strong> the ✦ menu stays inside the phone. test9sc now walks the new first pages (Hello › Choose › camera). test9p is green.</li>
+<li><strong>Azu over the words, three causes fixed:</strong> it waited for the scroll to settle even with words under it; its move overshot 10-20 px into the words; and the wall kept redrawing under the full card, which also slowed the tour.</li>
+<li><strong>Still to read:</strong> a rerun batch of 8 test files and two self-test walks is running now. Its results will be reported before the next round starts.</li>
+<li><strong>The model</strong> is a stand-in, Unity's sample azulejo arch, until a heritage model is chosen.</li>
+</ul>
+</div>
+
+<h2>1 · What was built</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>3D: in the card, full screen, and on the wall</h3><span class="rec r-ok">built</span></div>
+<p class="prob">1-2: the card's 3D and 360 blocks in Premium light and Playful dark. 3-4: 3D full screen, opened from the block's ⤢ or On tap. The map pin is hidden there. 5-6: the same model standing on the wall above the Ribeira Palace. On the wall the "Twin-tower church" label sits over the model: the wall's labels do not yet make room for a model. That fix rides along with the next round.</p>
+<div class="wide"><img src="media_2/model.jpg" alt="Six phones: the card with a small 3D arch and a 360 strip, twice; the arch full screen on black, twice; the arch standing on the tile wall above the Ribeira Palace marker, twice." width="1900" height="670" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>The rise, and Wall Life around it</h3><span class="rec r-ok">built</span></div>
+<p class="prob">On a showcase place, the lost building rises out of the wall: the arch's two posts, then the arch, then the full model. The tram and the mascot pass by. Calm turns the rise into a fade, and Reduced shows the model at once.</p>
+<div class="wide sm2"><img src="media_2/rise.jpg" alt="Three frames: two checkered posts on the wall with a yellow tram passing, the arch half risen, the full arch with the tile mascot peeking at the right." width="1190" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>360: inline and full screen</h3><span class="rec r-ok">built</span></div>
+<p class="prob">A drag looks around. "Turning the phone" is an option on Library › 5.2. The room is Unity's sample, a tiled room, until a real panorama is chosen.</p>
+<div class="wide sm2"><img src="media_2/pano.jpg" alt="The card's 360 block in Premium light and Playful dark, then the 360 full screen showing a tiled wall dado and a terracotta floor." width="1590" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>On tap: one row of round buttons</h3><span class="rec r-warn">see D2</span></div>
+<p class="prob">As you chose, every button is round and in one row: Story, Tour, Ask, Save, Then &amp; now, Gallery, 3D, 360. A 390 px phone fits about five with their labels. The row scrolls sideways, so Gallery, 3D and 360 start out of view, and "Then &amp; now" is cut at the edge.</p>
+<div class="wide"><img src="media_2/ontap.jpg" alt="The wall with labels in two looks, then On tap on the Ribeira Palace in four looks: one row of round buttons Story, Tour, Ask, Save, Then and now, the last one cut at the card's edge." width="1900" height="670" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>The Editor: Places › the place › 3.3.4 Media › 3D and 360</h3><span class="rec r-ok">built</span></div>
+<p class="prob">3D: the model, a picture shown when 3D cannot run, where it starts turned, and "Show it on the wall". 360: the panorama and where it starts facing. The looks (the visitor may turn it, the visitor may zoom) are on Library › 5.2, and the button order is on 1.3. "Start yaw" will read "Starting angle".</p>
+<div class="wide sm2"><img src="media_2/editor.jpg" alt="Editor 3.3.4 Media: 3D with Model Azulejo arch, Fallback picture, Start yaw 30, Show it on the wall On; 360 with Panorama Tiled room and Start heading 0." width="942" height="420" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>The wall's effect budget</h3><span class="rec r-ok">recommended: 13</span></div>
+<p class="prob">Each effect on the wall has a cost, and the wall has a budget, so a phone never plays too much at once. The budget was 12 and full. 3D on the wall needs one more. The builder raised it to 13, marked P (to be judged on a real phone in Unity), and waits for your yes.</p>
+<ul class="opts">
+<li class="best"><b>Budget 13,</b> marked P.</li>
+<li><b>Keep 12, and drop one Wall Life use</b> (for example the curtain).</li>
+<li><b>Keep 12, and no 3D on the wall.</b></li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Eight round buttons in one row</h3><span class="rec r-ok">recommended: a second row</span></div>
+<p class="prob">With labels, about five round buttons fit across the card. Scrolling hides Gallery, 3D and 360, and a visitor may never find them.</p>
+<ul class="opts">
+<li class="best"><b>Round buttons wrap to a second row</b> when they do not fit: Story, Tour, Ask, Save on top, the media below. Every button is in view.</li>
+<li><b>One row that scrolls sideways,</b> as built.</li>
+<li><b>Icons without labels</b> (the label shows on a long press), all in one row.</li>
+</ul>
+</div>
+<div class="item" id="d3">
+<div class="ih"><span class="iid">D3</span><h3>The guide's lines for 3D and 360</h3><span class="rec r-ok">recommended: render the 8 lines</span></div>
+<p class="prob">The tour from the card now tells the 3D and 360 blocks, which adds 8 new lines. They have no recorded voice yet, so the recorded voices are no longer complete (567 of 575 lines), and the Lab stops offering them to visitors until the lines exist. Recording them uses the Azure voice credits, which is a small cost.</p>
+<ul class="opts">
+<li class="best"><b>Render the 8 lines</b> in both voices.</li>
+<li><b>Skip 3D and 360 in the tour</b> by default, with no new lines.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P5.1. The Editor is on its dark skin. The Architect's calls: "Visitor may move it" on the wall is a fixed rule (the model stays at its place), and zoom on the wall is an option, Off. Still open: four first-run scenes in test9l that lost their opening message; Map and directions (a TODO tagged P5.1 that was not in this round).</p>
+</div>

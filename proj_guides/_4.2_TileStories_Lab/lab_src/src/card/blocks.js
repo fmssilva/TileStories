@@ -158,8 +158,8 @@ var KPREV={
  "Before and After":function(b){return renderEl("before_after",kstyle("Before and After","before_after"),b&&b.c||{},0,true)},
  "Hotspot Image":function(){return renderEl("hotspot",kstyle("Hotspot Image","hotspot"),{},0,true)},
  "Video":function(){return renderEl("video",kstyle("Video","video"),{},0,true)},
- "3D Model":function(){return renderEl("model_3d",kstyle("3D Model","model_3d"),{},0,true)},
- "360 Panorama":function(){return renderEl("panorama",kstyle("360 Panorama","panorama"),{},0,true)},
+ "3D Model":function(b){return renderEl("model_3d",kstyle("3D Model","model_3d"),b&&b.c?Object.assign({key:b.id},b.c):{},0,true)},
+ "360 Panorama":function(b){return renderEl("panorama",kstyle("360 Panorama","panorama"),b&&b.c?Object.assign({key:b.id},b.c):{},0,true)},
  "Audio Guide":function(){return renderEl("audio",kstyle("Audio Guide","audio"),{},0,true)+(kopt("Audio Guide","chapters")==="true"?'<div class="achap"><small>'+TXH("video_chapters")+'</small><button type="button">0:00 '+esc(L(T("The river palace","O palácio do rio")))+'</button><button type="button">1:20 '+esc(L(T("The opera","A ópera")))+'</button><button type="button">2:30 1755</button></div>':"")},
  "Knowledge Check":function(b){var t=kopt("Knowledge Check","qtype"),late=kopt("Knowledge Check","appears")==="read",h;
    if(t==="tf")h='<div class="kq tf"><div class="tfcard">'+esc(L(T("The opera house stood for only seven months.","A ópera durou apenas sete meses.")))+'</div><div class="tfb"><button type="button" data-ok="1">'+TXH("knowledge_true")+'</button><button type="button">'+TXH("knowledge_false")+'</button></div><small>'+TXH("knowledge_swipe_hint")+'</small></div>';

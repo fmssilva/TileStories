@@ -873,12 +873,22 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     rule holds 0.02-0.98, a real drag moves the wipe inline (the card's Before and After block) and full screen (its ⤢) with both sources (Two
     pictures, The tiles on the wall), stopping at 0.02 and 0.98, Then's box as wide as the wipe, no clip-path, B's .ba gone; [gallery] the card's
     Gallery opens as a Peek strip, One at a time pages by a real swipe and a tap opens the viewer there, the viewer pages by a swipe; [ontap] On
-    tap shows Then & now and Gallery in their own row, a real click on each opens its full-screen host and its close goes back to the wall, a
-    place without the block shows no button, Off hides one; [start] a first run shows Start's button, a later launch a loading screen that hands
+    tap shows Then & now and Gallery as round buttons in the look's one row with Story, Tour, Ask and Save (call 60 a), a real click on each
+    opens its full-screen host and its close goes back to the wall, a place without the block shows no button, Off hides one; [start] a first run shows Start's button, a later launch a loading screen that hands
     over by itself; [sound] Settings › Sound and motion's Sounds and Vibration each silence only their channel of feedback(), each shown while
     App › 1.4 uses it; [onb] the first pages' foldout on App › 1.3 › Onboarding, 7.4 only its link. `MUTATE=1` or one of
     `compare|gallery|ontap|start|sound|onb` (the wipe unclamped; a swipe never turning; no media row; Start always with its button; the switches
     ignored; the first pages back on 7.4) turns its section red.
+    `tests/test12a.js` (about 3 min; WebGL by SwiftShader, three.js 0.160.0 from jsdelivr): merge P5.1, 3D and 360, On tap's one row, the Locate
+    pin under a full-screen medium (`media/stage.js`, `media/model.js`, `media/panorama.js`, `world/on-tap.js`, `card/peek.js`): [3d] the card's
+    3D Model block, its full screen and the model on the wall at the Ribeira Palace each draw the one model, parsed once; an edit of Start
+    yaw by its own field on Places › 3.3.4 reaches all three; a real drag on the wall's model turns it yaw only (the wall does not pan) and the
+    card shows the same yaw; [rise] the showcase's The lost building rises grows its drawn pixels over the clip, Stands shows at once, Calm
+    fades and Reduce Motion shows it at once (the gate); [360] a real drag turns the panorama, inline across and full screen both ways;
+    [ontap] 3D and 360 are round buttons in the one row, a real click on each opens its full-screen host, the close goes back to the wall,
+    3D Off hides it; [locate] the Locate pin shows at Half and hides under Compare, the viewer, 3D and 360 full screen, back on their close.
+    `MUTATE=1` or one of `3d|rise|360|ontap|locate` (the wall's own copy of the configuration; the gate ignored; a drag that never turns the
+    panorama; no 3D and 360 buttons; the pin over the full screen) turns its section red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

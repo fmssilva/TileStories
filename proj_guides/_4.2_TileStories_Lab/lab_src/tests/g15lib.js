@@ -52,7 +52,10 @@ function text(rootSel){var res=[];roots(rootSel||TEXTROOTS).forEach(function(rt)
 var covered=[];function targets(){var out=[],seen=[];covered=[];roots(TEXTROOTS+",.mascot,.azfab").forEach(function(rt){var list=[].slice.call(rt.querySelectorAll(TARGET));if(rt.matches(".gdbub,.mascot,.azfab,.gbtn-wrap .gbtn")||rt.matches(TARGET))list.unshift(rt);
     if(rt.matches(".gbtn-wrap"))list=list.concat([].slice.call(rt.querySelectorAll(".gbtn")));
     list.forEach(function(e){if(seen.indexOf(e)>=0||!shown(e))return;var cs=getComputedStyle(e);if(cs.pointerEvents==="none"||e.disabled)return;if(e.tagName==="INPUT"&&e.type==="hidden")return;seen.push(e);
-      var r=R(e),cx=r.l+r.w/2,cy=r.t+r.h/2;for(var a=e.parentElement;a&&a!==ph;a=a.parentElement){var ac=getComputedStyle(a);if(ac.overflowX!=="visible"||ac.overflowY!=="visible"){var q=R(a);if(cx<q.l||cx>q.r||cy<q.t||cy>q.b)return}}
+      var r=R(e),cx=r.l+r.w/2,cy=r.t+r.h/2,cl={l:-1e9,t:-1e9,r:1e9,b:1e9};for(var a=e.parentElement;a&&a!==ph;a=a.parentElement){var ac=getComputedStyle(a);if(ac.overflowX!=="visible"||ac.overflowY!=="visible"){var q=R(a);if(cx<q.l||cx>q.r||cy<q.t||cy>q.b)return;cl={l:Math.max(cl.l,q.l),t:Math.max(cl.t,q.t),r:Math.min(cl.r,q.r),b:Math.min(cl.b,q.b)}}}
+      /* P5.1: a target at the fold of a scrolling page (P4.3's Choose at 712 px: its last row cut by the page's edge) is judged on its part in
+         view: a probe point past its scroll clip is unseen and untappable until scrolled, never "covered" (the centre outside the clip: not judged) */
+      var seenAt=function(x,y){return x>=cl.l&&x<=cl.r&&y>=cl.t&&y<=cl.b};
       var c0=document.elementFromPoint(cx,cy);if(c0&&c0!==e&&!e.contains(c0)&&!c0.contains(e)){covered.push(name(e)+" under "+name(c0));return}
       /* Show less (merge P4.0, call 49 b; call 51 b): its tap area is its own (its box grown right, up and down by --less-r, -u, -d, never
          left over the words), judged as test11v does: the area the touch target or more, its far edges hitting it, no word's middle on it */
@@ -67,7 +70,7 @@ var covered=[];function targets(){var out=[],seen=[];covered=[];roots(TEXTROOTS+
       var bb=e.closest(".gdbub"),lc=bb&&!e.matches("button.gdless")?bb.querySelector("button.gdless"):null;if(lc&&e.textContent.trim()){var tw2=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),tn2,rg2=document.createRange(),miss=[];while((tn2=tw2.nextNode())){if(lc.contains(tn2)||tn2.parentElement.closest(".gdlessgap"))continue;var re2=/\S+/g,m2;
           while((m2=re2.exec(tn2.textContent))){rg2.setStart(tn2,m2.index);rg2.setEnd(tn2,m2.index+m2[0].length);var q2=rg2.getClientRects()[0];if(!q2)continue;var h2=document.elementFromPoint(q2.left+q2.width/2,q2.top+q2.height/2);if(!h2||!e.contains(h2)||lc.contains(h2))miss.push(m2[0])}}
         out.push({el:name(e),in:name(rt),w:+r.w.toFixed(1),h:+r.h.toFixed(1),ok:r.w>=43.5&&r.h>=43.5&&!miss.length,hit:miss.length?"words missed: "+miss.join(" "):"every word"});return}
-      var at=function(d){return[[cx-d,cy],[cx+d,cy],[cx,cy-d],[cx,cy+d]].map(function(p){var h=document.elementFromPoint(p[0],p[1]);return!!h&&(h===e||e.contains(h))})},hit=at(20),far=at(21.5);
+      var at=function(d){return[[cx-d,cy],[cx+d,cy],[cx,cy-d],[cx,cy+d]].map(function(p){if(!seenAt(p[0],p[1]))return true;var h=document.elementFromPoint(p[0],p[1]);return!!h&&(h===e||e.contains(h))})},hit=at(20),far=at(21.5);
       out.push({el:name(e),in:name(rt),w:+r.w.toFixed(1),h:+r.h.toFixed(1),ok:hit.every(Boolean)&&((r.w>=43.5&&r.h>=43.5)||far.every(Boolean)),hit:hit.map(function(x){return x?1:0}).join("")})})});return out}
 /* the words being told: the told block's text in view, and the captions' current line */
 /* at a seam (a beat card showing) no step is being told; a game inside a step (the strip, the word card) is judged against it */

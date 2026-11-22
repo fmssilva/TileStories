@@ -66,7 +66,10 @@ edPart("lv:looks",function(){return fo("lv:looks",'The wall\'s levels <span clas
       row("Reveal delay (s)",pslider(b+".reveal_delay_s",0,3,0.1),"Its places appear this long after the wall is found (lower levels later).")},3)}).join("")},2)});
 
 /* ----- Places › 3.1 The wall: its own Media here on the wall and the budget every use counts against ----- */
-function wrUseRows(b,u){return row("Look",psel(b+".look",wrLookOpts("wall life")),"The Wall Life look this use plays (Library › 5.2); another look is a new named look, never a value changed here.")+
+function wrUseRows(b,u){var kind=(effectLook(u.look)||{}).kind||"wall life",m3=kind==="model on wall";
+  return row("Look",psel(b+".look",wrLookOpts(kind)),(m3?"How the place's 3D model shows on the wall (Library › 5.2: Stands, or The lost building rises)":"The Wall Life look this use plays (Library › 5.2)")+"; another look is a new named look, never a value changed here.")+
+  (m3?row("Height (cm)",pslider(b+".placement.height_cm",10,60,1),"How tall the model stands on the wall (its placement; the model is its place's card's 3D Model block, Places › Media).")+
+    refRow("Model","the card's 3D Model block",'data-gonode="3.3.4"',"Edit in Places › Media","Its configuration (the model, the start yaw, Show it on the wall) is the card's 3D Model block, read by its key."):"")+
   row("Intensity",pseg(b+".intensity",["soft","normal","strong"],["Soft","Normal","Strong"]),"How strongly it plays on the wall (its look's strength knobs scaled).")+
   row("Cue",psel(b+".cue",EFFECT_CUES.map(function(c){return[c.id,c.name]})),"When it plays.")}
 edPart("wall:onwall",function(){var cost=effectCost(effectWallUses());return fo("wall:onwall",'On the wall <span class="sub">· its Media here, and the budget</span>',null,function(){
@@ -107,15 +110,25 @@ edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">·
     effectLooks("on tap").map(function(l){var i=D.effects.looks.indexOf(l),b="D.effects.looks."+i+".o";return fo("wl:l:"+l.id,esc(l.name)+' <span class="sub">· used by '+effectUsesOf(l.id).length+'</span>',null,function(){
       return row(effectLabel("focus"),psel(b+".focus",WR_OPTS.focus),WR_HELP)+row(effectLabel("tag"),psel(b+".tag",tags),WR_HELP)+row(effectLabel("place"),psel(b+".place",WR_OPTS.place),WR_HELP)+
         row(effectLabel("actions"),psel(b+".actions",acts),WR_HELP)+row(effectLabel("sheet"),psel(b+".sheet",WR_OPTS.sheet),WR_HELP)+row(effectLabel("gap"),pslider(b+".gap",0,20,1),WR_HELP)+looksDecl(l)+looksUses(l)},3)}).join("")+
-    '<div class="sub2 gth">Media buttons <span class="sub">· a row of small buttons beside the look\'s own, each shown when the place has its medium</span></div>'+
+    '<div class="sub2 gth">Media buttons <span class="sub">· round buttons in the look\'s one row, each shown when the place\'s card has its medium</span></div>'+
     row("Then & now",pseg("D.app.onTap.then_now",["auto","off"],["When the place has one","Off"]),"Opens the place's Compare full screen: its Before and After block (Places › its POI › Media). A place with none shows no button.")+
-    row("Gallery",pseg("D.app.onTap.gallery",["auto","off"],["When the place has one","Off"]),"Opens the place's pictures in the viewer, full screen (swipe, zoom). A place with no Gallery shows no button.")},2)});
+    row("Gallery",pseg("D.app.onTap.gallery",["auto","off"],["When the place has one","Off"]),"Opens the place's pictures in the viewer, full screen (swipe, zoom). A place with no Gallery shows no button.")+
+    row("3D",pseg("D.app.onTap.model_screen",["auto","off"],["When the place has one","Off"]),"Opens the place's 3D model full screen (a drag turns it): its card's 3D Model block (Places › its POI › Media). A place with none shows no button.")+
+    row("360",pseg("D.app.onTap.pano",["auto","off"],["When the place has one","Off"]),"Opens the place's 360 panorama full screen (a drag looks around): its card's 360 Panorama block (Places › its POI › Media). A place with none shows no button.")+
+    row("Button order",wrTapOrder(),"The order of the one row of buttons a tap on a place shows (Story, Tour, Ask, Save and the media buttons), at most 8; ‹ › moves a button. A button the place does not offer leaves no gap.")},2)});
+/* the order's control: each button by its name, ‹ › moving it (one Undo step each) */
+var WR_TAP_NAMES={card:"Story",tour:"Tour",ask:"Ask",save:"Save",then_now:"Then & now",gallery:"Gallery",model_screen:"3D",pano:"360"};
+function wrTapOrder(){var o=D.app.onTap.order;return'<div class="btnrow taporder">'+o.map(function(a,i){return'<span class="ro">'+(i+1)+". "+esc(WR_TAP_NAMES[a]||a)+'</span>'+
+  '<button class="ubtn sm" type="button" data-taporder="'+i+'|-1" aria-label="'+esc("Move "+(WR_TAP_NAMES[a]||a)+" earlier")+'"'+(i?"":" disabled")+'>&#8249;</button>'+
+  '<button class="ubtn sm" type="button" data-taporder="'+i+'|1" aria-label="'+esc("Move "+(WR_TAP_NAMES[a]||a)+" later")+'"'+(i<o.length-1?"":" disabled")+'>&#8250;</button>'}).join("")+'</div>'}
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-taporder]");if(!t)return;e.stopPropagation();var q=t.dataset.taporder.split("|"),i=+q[0],j=i+(+q[1]),o=D.app.onTap.order;
+  if(j<0||j>=o.length)return;var x=o[i];o[i]=o[j];o[j]=x;emit("configChanged");renderEditor();if(ui.tap)tapPaint()},true);
 
 /* ----- each row's demo: the Lisbon 1755 wall, the layer ringed; an On-tap row opens On tap on a place that shows it; a place's row on
    that place ----- */
 function wrDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon")}
 function wrTapLook(key){var m=/^D\.effects\.(?:looks\.(\d+)|picks\.on tap)/.exec(key),id=m&&m[1]?D.effects.looks[+m[1]].id:D.effects.picks["on tap"];var p=D.wall.pois.filter(function(q){return placeLookId(q,"on tap")===id&&q.card})[0]||D.wall.pois[0];return p}
-rowDemos(function(key){if(/^D\.app\.onTap\./.test(key))return{wall:true,wait:0,act:function(){wrDemoWall();var p=D.wall.pois.filter(function(q){return q.card&&tapMedia(q).length})[0]||D.wall.pois.filter(function(q){return q.card==="painting"})[0];if(p)tapOpen(p.id)},ring:".tapc .tap-media|.tapc"};
+rowDemos(function(key){if(/^D\.app\.onTap\./.test(key))return{wall:true,wait:0,act:function(){wrDemoWall();var p=D.wall.pois.filter(function(q){return q.card&&tapMedia(q).length})[0]||D.wall.pois.filter(function(q){return q.card==="painting"})[0];if(p)tapOpen(p.id)},ring:function(){var a=(/^D\.app\.onTap\.(\w+)$/.exec(key)||[])[1];return(a&&a!=="order"?'.tapc [data-tapact="'+a+'"]|':"")+".tapc"}};
   var tapK=/^D\.effects\.(looks\.(\d+)\.o\.|picks\.on tap)/.exec(key),isTap=tapK&&(!tapK[2]||effectKindOf(D.effects.looks[+tapK[2]])==="on tap");
   if(isTap)return{wall:true,wait:0,act:function(){wrDemoWall();var p=wrTapLook(key);if(p)tapOpen(p.id)},ring:".tapc .tap-tag|.tapc"};
   var lk=/^D\.effects\.looks\.(\d+)\.o\./.exec(key);if(lk&&effectKindOf(D.effects.looks[+lk[1]])==="wall life")return;
@@ -126,7 +139,7 @@ rowDemos(function(key){if(/^D\.app\.onTap\./.test(key))return{wall:true,wait:0,a
    and every marker and On-tap look as resolved (the drawing's inputs: an edit to a look no place picks yet shows as soon as one does) */
 function worldSig(){return JSON.stringify(["point","region","marker effect","on tap"].map(function(k){return effectLooks(k).map(function(l){var r=effectResolve({look:l.id});return[r.o,r.fx.form]})}).concat([D.effects.picks]))+JSON.stringify(D.wall.pois.map(function(p){return p.world}))+JSON.stringify(D.wall.pois.map(function(p){return[placePresence(p),placeLook(p,"point").o,p.world.shapes.map(function(sh){return placeLook(p,"region",sh).o}),placeLook(p,"on tap").o,(p.world.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]})]}).concat([(D.wall.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]}),D.wall.levels]))}
 on("modelSig.sig",function(h){return sigWant(/^@D\.(wall\.(pois|levels|onWall)|effects\.(picks|looks))/)?h+"#world:"+worldSig():h});
-on("modelSig.sig",function(h){return sigWant(/^@D\.app\.onTap/)?h+"#tapmedia:"+JSON.stringify(D.wall.pois.map(function(p){return tapMedia(p).map(function(m){return m.a})})):h});
+on("modelSig.sig",function(h){return sigWant(/^@D\.app\.onTap/)?h+"#tapbtns:"+JSON.stringify(D.wall.pois.map(function(p){return tapButtons(p).map(function(m){return m.a})})):h});
 /* App policy: the director's slots on the wall (how many showcases and loops it lets play at once) */
 on("modelSig.sig",function(h){return sigWant(/^@D\.app\.effectPolicy/)?h+"#policy:"+D.app.effectPolicy.showcase+"/"+D.app.effectPolicy.loops:h});
 /* the self-test's texts walk (Lab only) runs on timers under the headless page's virtual time, which a frame loop that never sleeps keeps

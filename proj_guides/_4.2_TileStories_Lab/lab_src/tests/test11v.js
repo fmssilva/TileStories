@@ -38,7 +38,7 @@ const LAB = path.join(__dirname, '..');
   const r1 = check(copy('nocalm', (f, s) => unmut(f, f === 'state.js' ? s.replace('{id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0,calm:"same",', '{id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0,') : s)));
   ok('[build] a look without Calm (Rise) fails the check, named', r1.status === 1 && /Rise \(entrance\): no Calm form/.test(r1.stdout), r1.stdout.trim().split('\n')[0]);
   const r2 = check(copy('budget', (f, s) => unmut(f, f === 'effects.js' ? s.replace('D.wall.budget=12;', 'D.wall.budget=2;') : s)));
-  ok('[build] a wall over its budget fails the check (every use on the wall, the places included, cost 12, the budget 2)', r2.status === 1 && /over its budget of 2/.test(r2.stdout), r2.stdout.trim().split('\n')[0]);
+  ok('[build] a wall over its budget fails the check (every use on the wall, the places included, cost 13, the budget 2)', r2.status === 1 && /over its budget of 2/.test(r2.stdout), r2.stdout.trim().split('\n')[0]);
   fs.rmSync(tmp, { recursive: true, force: true });
 
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -89,7 +89,7 @@ const LAB = path.join(__dirname, '..');
   await fold('lk:looks');
   const kinds = await J('[].map.call(ed.querySelectorAll(\'[data-fo^="lk:k:"] > summary\'),function(s){return s.textContent})');
   ok('[library] Looks by kind lists every kind (' + kinds.length + '), each with its looks counted and, when it lives elsewhere, its home',
-    kinds.length === 15 && kinds.some(k => /Wall Life looks · 6 looks$/.test(k)) && kinds.some(k => /Card motions · Entrance · 8 looks · lives in 4\.4/.test(k)) && kinds.some(k => /Marker effects · 6 looks · lives in 2\.4/.test(k)), kinds);
+    kinds.length === 16 && kinds.some(k => /Wall Life looks · 6 looks$/.test(k)) && kinds.some(k => /3D on the wall · 2 looks$/.test(k)) && kinds.some(k => /Card motions · Entrance · 8 looks · lives in 4\.4/.test(k)) && kinds.some(k => /Marker effects · 6 looks · lives in 2\.4/.test(k)), kinds);
   await fold('lk:k:wall-life'); await fold('lk:l:wl_birds');
   const bi = await R('D.effects.looks.findIndex(function(l){return l.id==="wl_birds"})'), sel = '#ed input.u[data-num="@D.effects.looks.' + bi + '.o.count"]';
   const used = await R('(ed.querySelector(\'[data-fo="lk:l:wl_birds"] > summary\')||{}).textContent');

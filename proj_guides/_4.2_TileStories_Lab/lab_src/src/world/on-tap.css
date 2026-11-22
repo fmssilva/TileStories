@@ -26,6 +26,14 @@
 .tapc .tap-sum{font:400 var(--ts-size-body)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
 .tapc .tap-soon{align-self:flex-start;font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);color:var(--ts-on-accent);background:var(--ts-accent);border-radius:var(--ts-pill-radius);padding:var(--ts-space-1) var(--ts-space-2)}
 .tapc .tap-row{display:flex;gap:var(--ts-space-2);justify-content:flex-start;padding-top:var(--ts-space-2)}
+/* the one row (call 60 a: up to 8 buttons): a tag holding more than 4 takes the phone's width, and a row wider than its tag scrolls
+   sideways, one row, each button whole (Unity: a horizontal ScrollView) */
+.tapc .tap-tag--many{width:calc(100% - 2 * var(--ts-space-4))}
+.tapc .tap-row{overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.tapc .tap-row > *{flex:0 0 auto;scroll-snap-align:start}
+.tapc .tap-row .ts-ibtn__label{white-space:nowrap}
+.tapc .tap-dock,.tapc .tap-capp{justify-content:safe center;overflow-x:auto;scrollbar-width:none;max-width:calc(100% - 2 * var(--ts-space-4))}
+.tapc .tap-dock > *,.tapc .tap-capp > *{flex:0 0 auto}
 .tapc .tap-rad{position:absolute;translate:-50% -50%;animation:tapPop var(--ts-duration) var(--ts-ease) both}
 .tapc .tap-cap{position:absolute;translate:-50% 0;animation:tapRise var(--ts-duration) var(--ts-ease) both}
 .tapc .tap-capp{display:flex;gap:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-pill-radius)}
@@ -43,7 +51,3 @@
 @keyframes tapFade{from{opacity:0}to{opacity:1}}   /* tween: OnTapView, the Reduced form's fade */
 @keyframes tapPulse{0%{scale:.8;opacity:1}100%{scale:1.6;opacity:0}}   /* tween: OnTapView, the pulse focus's ring growing and fading, looped */
 /* the media buttons' row (Then & now, Gallery): small tonal pills, in the tag, the screen card or their own glass */
-.tapc .tap-media{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);padding-top:var(--ts-space-2)}
-.tapc .tap-tag--immersive .tap-media,.tapc .tap-tag--panel .tap-media{padding:var(--ts-space-2) var(--ts-space-3) 0}
-.tapc .tap-cap--media .tap-media{padding:0}
-.tapc .tap-media > *{flex:0 0 auto;width:auto}

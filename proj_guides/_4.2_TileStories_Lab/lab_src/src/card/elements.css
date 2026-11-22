@@ -16,7 +16,6 @@
 .vbadge{position:absolute;right:var(--ts-space-2);top:var(--ts-space-2);z-index:2}
 .aspeed{appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-chip-radius);padding:var(--ts-space-1) var(--ts-space-2);min-height:var(--ts-chip-height);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);margin-right:var(--ts-space-2)}
 .acapline{width:100%;margin:var(--ts-space-2) 0 0;font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink)}
-.turn.fit-yaw{background-size:80%!important}.turn.fit-sphere{background-size:70%!important}.turn.fit-rest{background-size:90%!important}.turn.fit-visible{background-size:100%!important}
 .sw.grid{display:grid;grid-template-columns:1fr 1fr}.sw code{display:block;font:500 var(--ts-size-eyebrow)/1.2 var(--mono);color:var(--ts-ink-2)}
 .el-car.inset{margin:var(--ts-space-4) 0;padding:0}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-2);margin:var(--ts-space-3) 0}.cgrid .fr{aspect-ratio:1}

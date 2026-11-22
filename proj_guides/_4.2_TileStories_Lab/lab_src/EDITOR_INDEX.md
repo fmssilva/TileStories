@@ -1,7 +1,31 @@
-# The TileStories Editor index (version 2.8.0, Compare, the gallery, On tap's media buttons, 2026-11-22)
+# The TileStories Editor index (version 2.9.0, 3D and 360, On tap's one row, 2026-11-22)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.9.0** (2026-11-22) records round P5.1 (3D and 360, call 58 c; call 60's two ride-alongs), with four parts added on their
+nodes, one look kind added and no node moved:
+- **3.3.4 Media** gains two parts beside Then & now: **3D** (part `pl:m3d`, `media/model.js`): Model (Unity's sample arch, a stand-in),
+  Fallback picture, Start yaw, Show it on the wall (On); **360** (part `pl:pano`, `media/panorama.js`): Panorama, Start heading. Their home
+  is the card's 3D Model and 360 Panorama blocks' configuration (§2.2); the card's block, On tap and the wall read it by its key. A
+  model shown as its fallback says why on its row (loading, the self-test, a failure). TODO lines left: the files and their records,
+  Add · Move up (P5.3); the gallery's pictures (P5.3); Map and directions (P5.1, not built this round).
+- **5.2 Media looks:** the model_3d element's look gains Visitor may turn it and Visitor may zoom (On / On) beside Fit and Auto Spin (Auto
+  Spin stops under Calm and Reduced: an ambient loop); the panorama's look keeps Look around by (Dragging, the default / Turning the
+  phone); **Looks by kind › 3D on the wall** (a new look kind, `model on wall`, edited here like Wall Life): **Stands** and **The lost
+  building rises** (Visitor may turn it On, Visitor may zoom Off, Appears, Rise (s) 1.6; Calm: a fade, Reduced: at once). The model
+  never moves along the wall (a fixed rule). TODO lines left: the video player's options (P6), the wall reveal's looks and the sound of
+  the place's look (P4), each media kind's default look pick by theme and audience (P5.1, not built).
+- **3.3.5 On the wall:** a 3D use's rows are its look (the kind's own list), Height (cm) and a link to its model on 3.3.4. The Ribeira
+  Palace uses The lost building rises (its card's 3D Model, 24 cm). The wall's budget (3.1) is 13, PROPOSED and awaiting the
+  developer: W's six Wall Life uses (one per template) cost the old 12 and the 3D use is the 13th point (13 of 13).
+- **1.3 Screens › On tap:** the media buttons are round buttons in the look's one row with Story, Tour, Ask and Save, up to 8 (call 60
+  a; P5.0's pill row gone): Media buttons gains 3D and 360 (When the place has one / Off) and **Button order** (‹ › per button, one
+  Undo step each). 1.3's TODO line for them is gone.
+- Every new row's ▶: 3.3.4's show the card at its block (Show it on the wall: the wall, the rise replayed); 5.2's 3D on the wall the
+  wall; 1.3's open On tap with the button ringed.
+- Unity: ModelTurntableBlockView + CardPreviewStage, ArPlacementService (the wall), PanoramaBlockView with PanoramaGyroRule; PROPOSED
+  fields `start_yaw`, `on_wall` on model_3d, the look kind `model on wall` (EffectDefinition), OnTapLayout's one row and its order.
 
 **Version 2.8.0** (2026-11-22) records round P5.0 (Compare and the gallery, call 58 c; call 57's ride-alongs), with two parts added on
 their nodes, one node built, two parts moved to the node the index already named, and no node moved:

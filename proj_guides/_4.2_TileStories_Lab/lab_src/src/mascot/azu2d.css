@@ -1,6 +1,7 @@
 /* v8k: Azu. Tappable; 2.5D (its thickness, light from the top left, feet, a shadow); moods move the brows and eyes; its reactions
    (short, a Rive state each) live in mascot/reactions.css; its moves (the walk, the turn, a mood's change) are on the motion tokens */
-.mascot{pointer-events:auto;cursor:pointer;width:56px;height:64px;transition:top var(--ts-duration-slower) var(--ts-ease-emphasis),right var(--ts-duration-slower) var(--ts-ease-in-out)}
+/* its travel up and down eases out with no overshoot: the emphasis curve carried it past its place, 10-20 px into the words it steps beside */
+.mascot{pointer-events:auto;cursor:pointer;width:56px;height:64px;transition:top var(--ts-duration-slower) var(--ts-ease),right var(--ts-duration-slower) var(--ts-ease-in-out)}
 .mascot svg{width:56px;height:64px;overflow:visible;transform-origin:50% 92%;transition:transform var(--ts-duration-slow)}
 :is(.mascot,.azfab) .az-brow{stroke-width:2.4;fill:none;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:50% 50%;transition:opacity var(--ts-duration-fade),transform var(--ts-duration)}
 /* DATA { the brows' ink: the art's ink (mascot/azu2d.js's AZ_ART.ink; Unity: the Rive file) */

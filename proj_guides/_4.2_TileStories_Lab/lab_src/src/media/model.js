@@ -1,0 +1,175 @@
+/* 3D (merge P5.1, call 58 c, MEDIA_MAP §2.1; the merge plan §5 call 14's media line): ONE 3D component, its hosts never changing it:
+   - inline: the card's 3D Model block (a 4:3 Media frame) and its page; a horizontal drag turns it, the wheel zooms (the look's
+     Visitor may turn / zoom), Auto-spin turns it slowly until a touch and again 2 s after (TurntableRule: 12°/s); a vertical drag
+     scrolls the card;
+   - full screen: the screen "model" (always dark: the viewer's rule), opened by the inline host's ⤢ and by On tap's 3D button; a drag
+     turns it both ways (pitch held ±80°);
+   - the wall: the model stands at its place on the wall (W's "3D here", B's "See it in the room"): a use of the look kind "model on
+     wall" (core/effects.js: Stands, The lost building rises; Library › 5.2), on its place (Places › the POI › On the wall, 3.3.5), its
+     placement naming the card block by its key and its height; a drag turns it, yaw only and upright (a fixed rule on the wall); its
+     look says whether the visitor may turn it. Its rise (a clip rising through the model, then it stands) plays when the wall shows
+     it, through effectResolve and the gate: Calm a fade, Reduced the model shown at once.
+   ONE configuration, the card's 3D Model block (b.c: the model, its fallback picture, the start yaw, Show it on the wall; Places › 3.3.4
+   Media); On tap and the wall read it by its key (MEDIA_MAP decision 2), and ONE turntable state per block key, so a turn in the card
+   carries to the full screen and the wall. Drawn by the stage (media/stage.js): one renderer, each host a canvas, on demand. Until the
+   model is ready (and always in the self-test) the host shows the block's fallback picture; a model that fails says so on 3.3.4's row.
+   Unity: ModelTurntableBlockView + CardPreviewStage (inline, its takeover display the full screen, a RenderTexture), ArPlacementService
+   (the wall, a URP mesh at the POI), TurntableRule, ModelFitRule; PROPOSED fields start_yaw, on_wall on model_3d, the look kind. */
+
+/* the models the Lab holds: Unity's own sample (Runtime/Resources/TileStories/CardMedia/models), a stand-in until a heritage model is
+   made (the merge plan §5 item 14: the developer's call); build.py copies it to assets/media/ with its .glb.js */
+var MODEL_LIB=[{id:"azulejo_arch",name:"Azulejo arch (a stand-in)",glb:"assets/media/azulejo_arch.glb"}];
+/* TurntableRule's numbers: the spin's speed, its resume after a touch, the zoom's and the pitch's ranges */
+var MODEL_SPIN=12,MODEL_RESUME=2000,MODEL_ZOOM=[1,3],MODEL_PITCH=80,MODEL_SPIN_TICK=0.05;
+/* ModelFitRule, as a distance from the model's bounding sphere: Yaw safe (whole as it turns), Sphere (the sphere touches the frame), At
+   rest (its box as it rests, closer), Visible (a scan sized to what is seen, closer still) */
+var MODEL_FIT={yaw:1.08,sphere:1,rest:0.86,visible:0.74};
+/* ----- the rules (pure) ----- */
+/* a drag of dx, dy px turns the model: half a degree a px, the yaw wrapping 0-360, the pitch held ±80 (none on the wall: yaw only) */
+function modelTurn(st,dx,dy,yawOnly){var y=((st.yaw+dx*0.5)%360+360)%360,p=yawOnly?st.pitch:Math.max(-MODEL_PITCH,Math.min(MODEL_PITCH,st.pitch+dy*0.5));return{yaw:y,pitch:p,zoom:st.zoom}}
+/* a wheel step (or a pinch's ratio) zooms, held 1-3 */
+function modelZoomBy(st,f){return{yaw:st.yaw,pitch:st.pitch,zoom:Math.max(MODEL_ZOOM[0],Math.min(MODEL_ZOOM[1],st.zoom*f))}}
+/* the rise's clip at time t of d seconds: how much of the model is shown (0-1, eased out); d 0: all of it */
+function modelRiseAt(t,d){if(!(d>0))return 1;var k=Math.max(0,Math.min(1,t/d));return 1-Math.pow(1-k,3)}
+
+/* ----- the configuration: the card's 3D Model block, by its key ----- */
+/* a point's card (the open point's is D.poi's) */
+function modelCard(pointId){var cur=ui.m&&ui.m.poi||"painting";return pointId&&pointId!==cur&&POINTS[pointId]?POINTS[pointId].card||[]:D.poi.card}
+/* a point's 3D Model block (by its key when one is named), else null */
+function modelBlockOf(pointId,key){return modelCard(pointId).filter(function(b){return b.kind==="3D Model"&&(!key||b.id===key)})[0]||null}
+/* one configuration over the element's sample: {key, point, model, fallback, start_yaw, on_wall} */
+function modelCfg(c,pointId){c=c||{};var pt=pointId||c.point||(ui.m&&ui.m.poi)||"painting",b=c.model?null:modelBlockOf(pt,c.key);if(b)c=Object.assign({key:b.id},b.c||{});
+  return{key:c.key||"demo",point:pt,model:c.model||MODEL_LIB[0].id,fallback:c.fallback||"before",start_yaw:+c.start_yaw||0,on_wall:c.on_wall||"on"}}
+function modelEntry(id){return MODEL_LIB.filter(function(m){return m.id===id})[0]||null}
+/* the one turntable state of a block (its hosts share it): {yaw, pitch, zoom, touched} */
+var MODEL_STATE={};
+function modelState(cfg){var s=MODEL_STATE[cfg.key];if(!s||s.start!==cfg.start_yaw||s.model!==cfg.model)s=MODEL_STATE[cfg.key]={yaw:cfg.start_yaw,pitch:0,zoom:1,touched:0,start:cfg.start_yaw,model:cfg.model};return s}
+/* why a host shows its fallback picture now ("" when the model is drawn): the self-test, loading, or the failure in words */
+var MODEL_WHY={};
+
+/* ----- drawing: a scene per model (parsed once, media/stage.js), the camera fitted to the model's sphere (Yaw safe) ----- */
+var MODEL_SCENES={};
+function modelScene(id){var m=modelEntry(id);if(!m)return Promise.reject(new Error("no model "+id));
+  return MODEL_SCENES[id]||(MODEL_SCENES[id]=stageModel(m).then(function(g){var T=STAGE.T,sc=new T.Scene(),root=new T.Group(),mdl=g.scene;
+    sc.add(new T.HemisphereLight(0xffffff,0x8a7a66,1.6));var d=new T.DirectionalLight(0xffffff,1.4);d.position.set(-1.5,2.5,3);sc.add(d);
+    var box=new T.Box3().setFromObject(mdl),c=box.getCenter(new T.Vector3()),sz=box.getSize(new T.Vector3());mdl.position.sub(c);root.add(mdl);sc.add(root);
+    return{scene:sc,root:root,r:sz.length()/2,h:sz.y,cam:new T.PerspectiveCamera(30,1,0.01,100),clip:new T.Plane(new T.Vector3(0,-1,0),0)}}).catch(function(e){delete MODEL_SCENES[id];throw e}))}
+/* draw one host: its canvas, the configuration, the state (the camera fitted to the narrower of its two fields of view: a tall full
+   screen fits the model across); o.wall: upright, seen from a little above; o.rise: the clip shown (0-1) */
+function modelPaint(cv,cfg,st,o){o=o||{};return modelScene(cfg.model).then(function(Sn){if(!cv.isConnected||!stageFit(cv))return;var T=STAGE.T,R=stageRenderer(),pitch=o.wall?8:st.pitch,
+    host=cv.closest("[data-m3d]"),fit=MODEL_FIT[o.wall?"yaw":host&&host.dataset.fit||"yaw"]||1,half=Math.min(15,Math.atan(Math.tan(15*Math.PI/180)*cv.width/cv.height)*180/Math.PI),dist=Sn.r/Math.sin(half*Math.PI/180)*fit/(o.wall?1:st.zoom),a=pitch*Math.PI/180;
+  Sn.root.rotation.set(0,st.yaw*Math.PI/180,0);Sn.cam.aspect=cv.width/cv.height;Sn.cam.position.set(0,Math.sin(a)*dist,Math.cos(a)*dist);Sn.cam.lookAt(0,0,0);Sn.cam.updateProjectionMatrix();
+  var f=o.rise==null?1:o.rise;Sn.clip.constant=-Sn.h/2+Sn.h*f+1e-4;R.clippingPlanes=f<1?[Sn.clip]:[];stageDraw(cv,Sn.scene,Sn.cam);R.clippingPlanes=[];
+  if(host)host.classList.add("ts-model--ready");MODEL_WHY[cfg.key]=""})}
+/* every host canvas in the phone, drawn (a fallback stays where the model cannot be: the self-test never loads three.js) */
+function modelMountAll(onlyNew){ph.querySelectorAll("canvas[data-m3dcv]").forEach(function(cv){var host=cv.closest("[data-m3d]"),cfg=modelCfg(JSON.parse(host.dataset.cfg||"{}"));
+  if(!stageNear(host)||onlyNew&&host.classList.contains("ts-model--ready"))return;
+  if(isSelfTest()){MODEL_WHY[cfg.key]="the self-test shows the fallback picture";return}if(!MODEL_WHY[cfg.key])MODEL_WHY[cfg.key]="loading";
+  modelPaint(cv,cfg,modelState(cfg)).catch(function(e){MODEL_WHY[cfg.key]="the model did not load ("+String(e&&e.message||e)+")";if(ed.querySelector('[data-fo="pl:m3d"]'))renderEditorLater()})});
+  modelSpinKick()}
+STAGE_MOUNTS.push(modelMountAll);
+/* redraw every host of one block (a turn, a zoom, a spin tick) */
+function modelRedraw(key){ph.querySelectorAll('[data-m3d] canvas[data-m3dcv]').forEach(function(cv){var cfg=modelCfg(JSON.parse(cv.closest("[data-m3d]").dataset.cfg||"{}"));if(cfg.key===key&&!isSelfTest())modelPaint(cv,cfg,modelState(cfg)).catch(function(){})});
+  modelWallPaint(key)}
+
+/* ----- the component's frame (inline and full screen): the fallback picture under the canvas, the hint, ⤢ inline ----- */
+function modelHtml(cfg,o,host){o=o||{};var full=host==="full",lab=TXT(o.rotate==="off"?"model_look":"model_3d_hint");
+  var over='<canvas class="ts-model__cv" data-m3dcv="1" aria-hidden="true"></canvas><span class="ts-model__hint">'+compHtml("badge",{text:lab,tag:true})+'</span>'+
+    (!full?'<button type="button" class="ts-model__full" data-m3dfull="1" aria-label="'+TXH("model_full")+'">'+uiIcon("expand")+'</button>':"");
+  var attrs=' data-m3d="'+host+'" data-cfg="'+esc(JSON.stringify({key:cfg.key,point:cfg.point}))+'" data-rotate="'+(o.rotate||"on")+'" data-zoom="'+(o.zoom||"on")+'" data-spin="'+(o.spin||"on")+'" data-fit="'+(o.fit||"yaw")+'" data-start="'+cfg.start_yaw+'" data-onwall="'+cfg.on_wall+'" data-model="'+esc(cfg.model)+'" role="img" aria-label="'+TXH("model_name")+'"';
+  return compHtml("media",{cls:"ts-model ts-model--"+host,attrs:attrs,pic:'<img class="ts-model__fallback" alt="" src="'+IMG[cfg.fallback]+'">',over:over,fill:full,wide:!full})}
+/* the element kind model_3d draws the component (its look the element's style; its configuration the block's, by its key) */
+on("renderEl.answer",function(a){if(a.kind!=="model_3d")return;var c=a.c&&Object.keys(a.c).length?a.c:null,h=modelHtml(modelCfg(c),a.style&&a.style.o,"inline");return a.still?h:wrapMv(h,entranceOf(a.style||{}),a.i)});
+on("renderPhone.after",function(){modelMountAll();modelWallPlace()});
+
+/* ----- Auto-spin: the inline host turns slowly while in view, untouched for 2 s; never under Calm or Reduced (an ambient loop the
+   visitor did not start: the motion service) ----- */
+var MODEL_SPINNING=0;
+function modelSpinKick(){if(!MODEL_SPINNING&&!isSelfTest())MODEL_SPINNING=requestAnimationFrame(modelSpinTick)}
+function modelSpinTick(now){MODEL_SPINNING=0;if(motionOf("ambient loop")!=="play"){modelSpinTick.at=0;return}
+  /* a spin tick every 1/20 s, not every frame (the stage draws on demand: one render a tick) */
+  var any=false,last=modelSpinTick.at||now,dt=Math.min(0.2,(now-last)/1000),tick=!modelSpinTick.at||dt>=MODEL_SPIN_TICK;if(tick)modelSpinTick.at=now;
+  ph.querySelectorAll('[data-m3d="inline"].ts-model--ready[data-spin="on"]').forEach(function(h){var r=h.getBoundingClientRect(),sb=scr.getBoundingClientRect();if(r.bottom<sb.top||r.top>sb.bottom||ui.view!=="main"||ui.stop==="closed"||ui.stop==="peek")return;
+    var cfg=modelCfg(JSON.parse(h.dataset.cfg)),st=modelState(cfg);any=true;if(!tick||performance.now()-st.touched<MODEL_RESUME)return;st.yaw=(st.yaw+MODEL_SPIN*dt)%360;modelPaint(h.querySelector("canvas"),cfg,st).catch(function(){})});
+  if(any)MODEL_SPINNING=requestAnimationFrame(modelSpinTick);else modelSpinTick.at=0}
+
+/* ----- the gestures: a drag turns (inline: across only, the card scrolls on a vertical move; full screen: both ways; the wall: yaw
+   only), the wheel zooms (not on the wall) ----- */
+ph.addEventListener("pointerdown",function(e){var h=e.target.closest&&e.target.closest("[data-m3d],[data-m3dwall]");if(!h||e.target.closest("button"))return;
+  var wall=!!h.dataset.m3dwall,cfg=wall?modelWallCfg(h.dataset.m3dwall):modelCfg(JSON.parse(h.dataset.cfg||"{}")),may=h.dataset.rotate!=="off";if(!cfg||!may)return;
+  /* a drag on the wall's model turns it (the wall's own pan leaves .ts-model-wall alone: world/wall.js) */
+  if(wall)e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(x){}
+  var st=modelState(cfg),x0=e.clientX,y0=e.clientY,k=ph.getBoundingClientRect().width/ph.offsetWidth,moved=false;st.touched=performance.now();
+  var mv=function(ev){var dx=(ev.clientX-x0)/k,dy=(ev.clientY-y0)/k;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;x0=ev.clientX;y0=ev.clientY;
+      var n=modelTurn(st,dx,dy,wall||h.dataset.m3d==="inline");st.yaw=n.yaw;st.pitch=n.pitch;st.touched=performance.now();modelRedraw(cfg.key)},
+    up=function(){h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);st.touched=performance.now();if(moved){h.dataset.dragged="1";feedback("slide")}modelSpinKick()};
+  h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)},true);
+ph.addEventListener("wheel",function(e){var h=e.target.closest&&e.target.closest("[data-m3d],[data-m3dwall]");if(!h||h.dataset.zoom!=="on")return;e.preventDefault();var f=e.deltaY<0?1.1:1/1.1;
+  /* on the wall the model grows where it stands (its own zoom: the card's frame keeps its own) */
+  if(h.dataset.m3dwall){var w=MODEL_WALLZOOM[h.dataset.m3dwall]||1;MODEL_WALLZOOM[h.dataset.m3dwall]=Math.max(MODEL_ZOOM[0],Math.min(MODEL_ZOOM[1],w*f));modelWallPlace();return}
+  var cfg=modelCfg(JSON.parse(h.dataset.cfg||"{}")),st=modelState(cfg),n=modelZoomBy(st,f);st.zoom=n.zoom;st.touched=performance.now();modelRedraw(cfg.key)},{passive:false});
+/* the wall's own zoom per place (1-3), when its look lets the visitor zoom */
+var MODEL_WALLZOOM={};
+/* a drag's own click is swallowed (it turned the model, it did not tap the place under it) */
+ph.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest("[data-m3d],[data-m3dwall]");if(h&&h.dataset.dragged){delete h.dataset.dragged;e.stopPropagation();e.preventDefault()}},true);
+
+/* ----- the full-screen host ----- */
+ui.model=null;   // {point, key, from: "card" | "tap", place}: the 3D open full screen
+function modelOpen(pointId,from,place,key){var pt=pointId||(ui.m&&ui.m.poi)||"painting",b=modelBlockOf(pt,key);ui.model={point:pt,key:b?b.id:key||"",from:from||"card",place:place||null};goScreen("model");renderPhone(false);emit("model.opened",ui.model)}
+function modelScreen(){var m=ui.model||{},pt=m.point||(ui.m&&ui.m.poi)||"painting",b=modelBlockOf(pt,m.key),cfg=modelCfg(b?Object.assign({key:b.id},b.c):null,pt),st=kstyle("3D Model","model_3d");
+  return mediaViewHtml(TXT("model_title"),mediaViewName(m,pt),modelHtml(cfg,st&&st.o,"full"))}
+screenDef("model",{name:"3D, full screen",draw:modelScreen,over:"main"});
+/* On tap's 3D (the router's action view, W's key model_screen): the place's 3D full screen, over the wall */
+actionDef("model_screen",{name:"3D viewer",run:function(id,why,place){modelOpen(id,"tap",place);return true}});
+ph.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
+  if(t.closest("[data-m3dfull]")){e.stopPropagation();e.preventDefault();var h=t.closest("[data-m3d]"),c=JSON.parse(h.dataset.cfg||"{}");modelOpen(c.point,"card",null,c.key)}},true);
+
+/* ----- the wall host: each place's use of a "model on wall" look ----- */
+/* the wall's 3D uses: {p, u, r} (the place, its use, the use resolved: its look's knobs and the gate's form) */
+function modelWallUses(){var out=[];D.wall.pois.forEach(function(p){((p.world&&p.world.onWall)||[]).forEach(function(u){var r=effectResolve(u);if(r&&r.kind==="model on wall")out.push({p:p,u:u,r:r})})});return out}
+/* a place's model on the wall: its use's block by its key, when the block says Show it on the wall */
+function modelWallOf(placeId){var w=modelWallUses().filter(function(x){return x.p.id===placeId})[0];if(!w)return null;var b=modelBlockOf(w.p.card,w.u.placement&&w.u.placement.block);
+  return b&&(b.c||{}).on_wall!=="off"?{w:w,cfg:modelCfg(Object.assign({key:b.id},b.c),w.p.card)}:null}
+function modelWallCfg(placeId){var m=modelWallOf(placeId);return m?m.cfg:null}
+/* the rise, per place: {form, t0, d, how: "rise" | "fade" | "none"} once the wall has shown it this visit */
+var MODEL_RISE={};
+function modelWallRise(placeId,m){var R=MODEL_RISE[placeId];if(R)return R;var o=m.w.r.o,form=m.w.r.fx.form,how=form==="still"?"none":o.rise||"none";
+  R=MODEL_RISE[placeId]={form:form,how:how,t0:performance.now(),d:how==="none"?0:+o.rise_s||0};emit("model.rise",{place:placeId,how:how,form:form});return R}
+/* each model on the wall: a canvas over the wall at its place (its base on the place's point, its height the use's), drawn; it shows
+   while the wall is seen (not under the card at Full, nor over another screen) */
+function modelWallPlace(){var on=worldOn()&&ui.view==="main"&&ui.stop!=="full",keep={};
+  if(on)modelWallUses().forEach(function(w){var m=modelWallOf(w.p.id);if(!m)return;keep[w.p.id]=1;var cv=ph.querySelector('[data-m3dwall="'+w.p.id+'"]');
+    if(!cv){cv=document.createElement("canvas");cv.className="ts-model-wall";cv.dataset.m3dwall=w.p.id;cv.setAttribute("aria-hidden","true");var wl=document.getElementById("world");ph.insertBefore(cv,wl?wl.nextSibling:null)}
+    cv.dataset.rotate=w.r.o.rotate===false?"off":"on";cv.dataset.zoom=w.r.o.zoom?"on":"off";if(!w.r.o.zoom)delete MODEL_WALLZOOM[w.p.id];
+    var s=worldToScreen(w.p.pos.x,w.p.pos.y),g=camGeom(),pl=D.wall.plane,hpx=(+((w.u.placement||{}).height_cm)||40)*pl.pxcm*g.dw/pl.w*(MODEL_WALLZOOM[w.p.id]||1);
+    cv.style.left=(s.x-hpx/2).toFixed(1)+"px";cv.style.top=(s.y-hpx).toFixed(1)+"px";cv.style.width=cv.style.height=hpx.toFixed(1)+"px"});
+  ph.querySelectorAll("[data-m3dwall]").forEach(function(cv){if(!keep[cv.dataset.m3dwall])cv.remove()});
+  Object.keys(keep).forEach(function(id){modelWallPaint(null,id)})}
+/* draw the wall's models (one block's, one place's, or all); the rise runs its frames, then the model stands */
+function modelWallPaint(key,placeId){if(isSelfTest())return;ph.querySelectorAll("[data-m3dwall]").forEach(function(cv){var id=cv.dataset.m3dwall,m=modelWallOf(id);if(!m||placeId&&id!==placeId||key&&m.cfg.key!==key)return;
+  var R=modelWallRise(id,m),t=(performance.now()-R.t0)/1000,f=R.how==="rise"?modelRiseAt(t,R.d):1;cv.style.opacity=R.how==="fade"?String(modelRiseAt(t,R.d)):"";R.f=R.how==="fade"?modelRiseAt(t,R.d):f;
+  modelPaint(cv,m.cfg,modelState(m.cfg),{wall:true,rise:R.how==="rise"?f:1}).then(function(){if((R.how==="rise"||R.how==="fade")&&t<R.d)requestAnimationFrame(function(){modelWallPaint(null,id)})}).catch(function(e){MODEL_WHY[m.cfg.key]="the model did not load ("+String(e&&e.message||e)+")"})})}
+/* the rise plays again (the Editor's ▶ on its rows; the wall found again) */
+function modelWallReplay(){MODEL_RISE={};modelWallPlace()}
+on("camPaint.after",function(){if(ph.querySelector("[data-m3dwall]"))modelWallPlace()});
+/* the state for the tests and the Editor: each place's model on the wall, its rise and why a host shows its fallback */
+function modelNow(){return{parses:STAGE.parses,renders:STAGE.renders,why:MODEL_WHY,rise:MODEL_RISE,state:MODEL_STATE,wall:modelWallUses().map(function(w){return{place:w.p.id,look:w.u.look,form:w.r.fx.form}})}}
+
+/* ----- the Editor: the place's 3D, Places › 3.3.4 Media (its one configuration; the card's block, On tap and the wall read it) ----- */
+COMP["pl:m3d"]=["Places","Media"];
+edPart("pl:m3d",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="3D Model")i=j});
+  return fo("pl:m3d",'3D <span class="sub">· this place\'s model: the card\'s 3D Model block, On tap\'s 3D and the model on the wall</span>',null,function(){
+    if(i<0)return note("This place's card has no 3D Model block: add one in Card (below) to give it a 3D model.");
+    var b=D.poi.card[i],P="D.poi.card."+i+".c.",why=MODEL_WHY[b.id]||"";b.c=b.c||{};
+    return(why?note("Shown now: the fallback picture ("+why+")."):"")+
+      row("Model",psel(P+"model",MODEL_LIB.map(function(m){return[m.id,m.name]})),"The 3D model (a GLB). The Lab holds Unity's sample arch as a stand-in: the heritage model of a lost building is still to be made.")+
+      row("Fallback picture",psel(P+"fallback",ASSETS.map(function(a){return[a,IMG[a].split("/").pop()]})),"Shown while the model loads, where it cannot load, and in a still capture.",true)+
+      row("Start yaw",pslider(P+"start_yaw",0,359,1),"Which side faces the visitor first (degrees); every host starts there, and a turn carries from one host to the next.")+
+      row("Show it on the wall",pseg(P+"on_wall",["on","off"],["On","Off"]),"On: where a place on the wall uses this model (Places › that place › On the wall: Stands, or The lost building rises), it stands there. Off: the card and full screen only.")},2)});
+rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.c\.(model|fallback|start_yaw|on_wall)$/.exec(key);if(!m||(D.poi.card[+m[1]]||{}).kind!=="3D Model")return;
+  if(m[2]==="on_wall")return{wall:true,wait:0,act:function(){if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);modelWallReplay()},ring:"[data-m3dwall]|#world"};
+  return{wait:0,act:function(){goScreen("main",{stop:"full"});renderPhone(false);var e=scr.querySelector('[data-ref="b:'+D.poi.card[+m[1]].id+'"]');if(e)e.scrollIntoView({block:"center"})},ring:'[data-ref="b:'+D.poi.card[+m[1]].id+'"] [data-m3d]'}});
+/* the self-test's signature: the full-screen host and the wall's models (their place, look, form and the block's Show it on the wall) */
+on("modelSig.before",function(cx){if(!sigWant(/model_|start_yaw|on_wall|D\.poi\.card|onWall|D\.effects/))return;var un=viewAs("model");
+  try{cx.m3d=modelScreen()+JSON.stringify(modelWallUses().map(function(w){var m=modelWallOf(w.p.id);return[w.p.id,w.u.look,w.u.placement,w.r.o,w.r.fx.form,m?m.cfg:null]}))}finally{un()}});
+on("modelSig.sig",function(s,cx){return s+(cx.m3d||"")});

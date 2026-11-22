@@ -1,7 +1,7 @@
 /* The pictures (IMG: files in assets/ beside the page) and the shared icons (TILE, PIN, ANIMSVG). Served over http (tools/serve.py,
    the published Lab) a picture drawn on a canvas can be read back (Photo of the view); opened from disk (file://) it cannot, and the
    Editor says so at that moment (editor/shell.js's fileOnlyNotice). */
-var IMG={hero:"assets/paco_hero.jpg",g1:"assets/paco_gallery_1.jpg",g2:"assets/paco_gallery_2.jpg",g3:"assets/paco_gallery_3.jpg",before:"assets/paco_before_1755.jpg"};
+var IMG={hero:"assets/paco_hero.jpg",g1:"assets/paco_gallery_1.jpg",g2:"assets/paco_gallery_2.jpg",g3:"assets/paco_gallery_3.jpg",before:"assets/paco_before_1755.jpg",room360:"assets/media/tiled_room_360.jpg"};
 var ASSETS=["hero","g1","g2","g3","before"];
 var TILE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="currentColor" opacity=".16"/><path d="M0 0H7A7 7 0 0 1 0 7ZM24 0V7A7 7 0 0 1 17 0ZM24 24H17A7 7 0 0 1 24 17ZM0 24V17A7 7 0 0 1 7 24Z" fill="currentColor" opacity=".55"/><path d="M12 3.2C14.8 6.6 14.8 9.4 12 12C9.2 9.4 9.2 6.6 12 3.2ZM20.8 12C17.4 14.8 14.6 14.8 12 12C14.6 9.2 17.4 9.2 20.8 12ZM12 20.8C9.2 17.4 9.2 14.6 12 12C14.8 14.6 14.8 17.4 12 20.8ZM3.2 12C6.6 9.2 9.4 9.2 12 12C9.4 14.8 6.6 14.8 3.2 12Z" fill="currentColor"/></svg>';
 /* the Today Map's pin: the Locate pin's teal on its fixed locate tokens (components/card.css: the colour class and its parts) */

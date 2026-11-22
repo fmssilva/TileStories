@@ -3,27 +3,32 @@
    chip, compact card, immersive card, floating panel), its quick buttons (radial, capsule, in the tag, dock, tiles) and its screen card
    (none, peek, half). Story opens the card (doAction "card", at its opening stop); Tour and Ask are the router's other actions. The parts
    are the shared components (panel, iconButton, button); the look's form (the gate) names the class its motion keys on (.fx-still,
-   .fx-reduced). Save writes the visitor's Saved (P.favourites, screen/you.js). The media buttons (merge P5.0, W's tap_actions "auto": a
-   button shows only when the place has its medium): Then & now opens the place's Compare full screen (media/compare.js, its Before and
-   After block read by its key) and Gallery its pictures in the viewer (media/gallery.js); App › 1.3 › On tap's Media buttons turn each
-   Off. They sit in their own row of small pills (in the tag when it shows words, else in the screen card, else under the buttons), so the
-   look's action slots keep Story, Tour, Ask and Save; 3D and 360 join them with their components (P5.1).
+   .fx-reduced). Save writes the visitor's Saved (P.favourites, screen/you.js). The media buttons (W's tap_actions "auto": a button shows
+   only when the place's card has its medium): Then & now opens the place's Compare full screen (media/compare.js), Gallery its pictures
+   in the viewer (media/gallery.js), 3D its model (media/model.js) and 360 its panorama (media/panorama.js), each reading the card's block
+   by its key; App › 1.3 › On tap › Media buttons turns each Off. Every button is a round icon button in the one row of the look (call 60
+   a), Story, Tour, Ask, Save and the media's, in the app's Button order (App › 1.3 › On tap), up to 8.
    Unity: OnTapLayout (the look), OnTapView (the parts on the phone's UI Toolkit layer over the camera). */
 
 /* the On-tap components the looks pick by key (W's catalogue: a tag's kind and what it shows; a button set's kind, how many, words) */
 var TAP_TAGS={tag_comp_1:{name:"Label",kind:"label"},tag_comp_2:{name:"Chip",kind:"chip",cat:true,summary:false},tag_comp_3:{name:"Compact card",kind:"card",cat:true,summary:true},
   tag_comp_4:{name:"Immersive card",kind:"immersive",cat:true,summary:true,buttons:true},tag_comp_5:{name:"Floating panel",kind:"panel",cat:false,summary:true,buttons:true}};
-var TAP_ACTS={act_comp_1:{name:"Radial ring",kind:"radial",max:4,labels:true},act_comp_2:{name:"Capsule",kind:"capsule",max:4,labels:true},act_comp_3:{name:"Links in the tag",kind:"in_tag",max:4,labels:true},
-  act_comp_4:{name:"Dock",kind:"dock",max:3,labels:true},act_comp_5:{name:"Tiles",kind:"tiles",max:6,labels:true}};
+var TAP_ACTS={act_comp_1:{name:"Radial ring",kind:"radial",labels:true},act_comp_2:{name:"Capsule",kind:"capsule",labels:true},act_comp_3:{name:"Links in the tag",kind:"in_tag",labels:true},
+  act_comp_4:{name:"Dock",kind:"dock",labels:true},act_comp_5:{name:"Tiles",kind:"tiles",labels:true}};
+/* one row holds every button the place offers, up to 8 (call 60 a: the media's join Story, Tour, Ask and Save) */
+var TAP_ROW_MAX=8;
 /* the buttons a place offers, in the catalogue's order: Story (its card), Tour (its card's tour), Ask (the guide), Save (the visitor's
    Saved, screen/you.js: it stays on the place, its heart filled); a place whose story is not written yet offers none (its tag says Coming soon) */
 var TAP_BUTTONS=[{a:"card",icon:"lines",word:"tap_story"},{a:"tour",icon:"tour",word:"tap_tour"},{a:"ask",icon:"spark",word:"tap_ask"},{a:"save",icon:"heart",word:"tap_save"}];
-function tapButtons(p,max){if(p.soon||!p.card)return[];return TAP_BUTTONS.slice(0,max)}
-/* the media buttons a place offers: each On (App › 1.3 › On tap › Media buttons) and the place's card has its medium */
-D.app.onTap={then_now:"auto",gallery:"auto"};
-var TAP_MEDIA=[{a:"then_now",icon:"compare",word:"tap_then_now",has:function(p){return!!compareBlockOf(p.card)}},{a:"gallery",icon:"gallery",word:"tap_gallery",has:function(p){return galleryPics(p.card).length>0}}];
+/* the media buttons: each On (App › 1.3 › On tap › Media buttons) when the place's card has the medium */
+var TAP_MEDIA=[{a:"then_now",icon:"compare",word:"tap_then_now",has:function(p){return!!compareBlockOf(p.card)}},{a:"gallery",icon:"gallery",word:"tap_gallery",has:function(p){return galleryPics(p.card).length>0}},
+  {a:"model_screen",icon:"ar",word:"tap_3d",has:function(p){return!!modelBlockOf(p.card)}},{a:"pano",icon:"compass",word:"tap_360",has:function(p){return!!panoBlockOf(p.card)}}];
+/* the app's On tap: each media button's switch and the one row's order (App › 1.3 › On tap) */
+D.app.onTap={then_now:"auto",gallery:"auto",model_screen:"auto",pano:"auto",order:["card","tour","ask","save","then_now","gallery","model_screen","pano"]};
 function tapMedia(p){if(p.soon||!p.card)return[];return TAP_MEDIA.filter(function(m){return D.app.onTap[m.a]!=="off"&&m.has(p)})}
-function tapMediaRow(p,cls){var ms=tapMedia(p);return ms.length?'<div class="tap-media'+(cls?" "+cls:"")+'">'+ms.map(function(m){return compHtml("button",{label:TXT(m.word),icon:m.icon,kind:"tonal",size:"s",attrs:' data-tapact="'+m.a+'"'})}).join("")+'</div>':""}
+/* the place's buttons, in the app's order, at most 8; a place whose story is not written yet offers none (its tag says Coming soon) */
+function tapButtons(p){if(p.soon||!p.card)return[];var all=TAP_BUTTONS.concat(tapMedia(p)),ord=D.app.onTap.order;
+  return all.sort(function(a,b){return ord.indexOf(a.a)-ord.indexOf(b.a)}).slice(0,TAP_ROW_MAX)}
 /* the place's On-tap look, resolved, with its components */
 function tapLookOf(p){var r=placeLook(p,"on tap"),o=r.o;return{r:r,o:o,tag:TAP_TAGS[o.tag]||null,act:TAP_ACTS[o.actions]||null}}
 /* the place's own picture: the wall's photo framed on its shapes (stands in for its hero picture) */
@@ -35,7 +40,7 @@ function tapOpen(id){var p=D.wall.pois.filter(function(x){return x.id===id})[0];
 function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
 function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;if(a==="save"){favToggle(p.id);tapPaint();return}tapClose();
   if(a==="soon")soonOpen(p.id);else if(a==="card"||a==="tour")doAction(a,p.card,"tap",p.id);else if(a==="ask")doAction("ask",null,"tap");
-  else if(a==="then_now")doAction("then_now",p.card,"tap",p.id);else if(a==="gallery")galleryOpen(p.card,0,"tap")}
+  else if(a==="gallery")galleryOpen(p.card,0,"tap");else doAction(a,p.card,"tap",p.id)}
 
 /* a look whose tag or buttons sit on the wall, lifted off it (on_wall, depth_cm: W's floating panels): how far those parts move from where
    they were laid out from the front as the phone turns (world/camera.js camLift: the parallax), null when nothing is lifted */
@@ -46,7 +51,7 @@ function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui
   var p=D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;
   var T=tapLookOf(p),o=T.o,sw=worldToScreen(p.pos.x,p.pos.y),lift=tapLift(p,o),s=lift?{x:sw.x+lift.x,y:sw.y+lift.y}:sw,W=ph.offsetWidth,H=ph.offsetHeight,G=o.gap||0,above=o.place==="above"||o.place==="auto"&&s.y>H*0.46,
     name=L(p.name),cat=L(wallCat(p).label),sum=p.soon?TXT("tap_soon_line"):L(p.summary),tag=T.tag,act=T.act,inside=act&&act.kind==="in_tag"||tag&&tag.buttons&&!act,
-    btns=tapButtons(p,act?act.max:3),form=T.r.fx.form,
+    btns=tapButtons(p),form=T.r.fx.form,
     ib=function(b,lab){var sv=b.a==="save",on=sv&&favOn(p.id),w=on?"tap_saved":b.word;return compHtml("iconButton",{icon:b.icon,kind:b.a==="card"?"main":"",label:lab?TXT(w):"",aria:TXT(w),attrs:' data-tapact="'+b.a+'"'+(sv?' aria-pressed="'+on+'"':""),hook:"tap-b"+(on?" tap-b--on":"")})},
     at=function(dy){return"left:"+Math.max(16,Math.min(W-16,s.x)).toFixed(0)+"px;"+(above?"bottom:"+(H-s.y+dy+G).toFixed(0)+"px":"top:"+(s.y+dy+G).toFixed(0)+"px")},h="";
   /* the focus on the place */
@@ -56,22 +61,19 @@ function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui
   /* the needle: a thin line from the place on the wall up to its lifted parts (seen from the side; from the front it has no length) */
   if(lift)h+='<span class="tap-needle" style="left:'+sw.x.toFixed(1)+'px;top:'+sw.y.toFixed(1)+'px;height:'+Math.hypot(lift.x,lift.y).toFixed(1)+'px;transform:rotate('+(Math.atan2(lift.y,lift.x)*180/Math.PI-90).toFixed(1)+'deg)"></span>';
   /* the tag: the words, the picture, the row of buttons inside it when the look says so */
-  /* the media row's one place: the tag when it shows words, else the screen card, else its own glass under the buttons */
-  var mWhere=tag&&(tag.kind==="immersive"||tag.kind==="card"||tag.kind==="panel")?"tag":o.sheet&&o.sheet!=="none"?"sheet":"own";
   var row=inside&&btns.length?'<div class="tap-row">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"",soon=p.soon?'<span class="tap-soon">'+esc(TXT("tap_soon"))+'</span>':"";
-  if(tag)h+='<div class="tap-tag tap-tag--'+tag.kind+'" style="'+at(tag.kind==="panel"?48:22)+'"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(name)+'">'+
+  if(tag)h+='<div class="tap-tag tap-tag--'+tag.kind+(inside&&btns.length>4?" tap-tag--many":"")+'" style="'+at(tag.kind==="panel"?48:22)+'"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(name)+'">'+
     compHtml("panel",{kind:"glass",bare:true,hook:"tap-tagp",html:(tag.kind==="immersive"||tag.kind==="card"||tag.kind==="panel"?'<span class="tap-pic" style="'+tapPicture(p)+'"></span>':"")+
-      '<span class="tap-words">'+(tag.cat&&cat?'<small class="tap-cat">'+esc(cat)+'</small>':"")+'<b class="tap-name">'+esc(name)+'</b>'+soon+(tag.summary&&sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+'</span>'+(mWhere==="tag"?tapMediaRow(p):"")+row})+'</div>';
+      '<span class="tap-words">'+(tag.cat&&cat?'<small class="tap-cat">'+esc(cat)+'</small>':"")+'<b class="tap-name">'+esc(name)+'</b>'+soon+(tag.summary&&sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+'</span>'+row})+'</div>';
   /* the buttons around the place, in a capsule, a dock or the screen card's tiles */
-  if(act&&btns.length&&act.kind==="radial"){var n=btns.length,R=64+G,toC=Math.atan2(H*0.45-s.y,W/2-s.x),span=Math.min(Math.PI*0.9,Math.PI*0.24*(n-1));
+  if(act&&btns.length&&act.kind==="radial"){var n=btns.length,R=64+G+Math.max(0,n-4)*10,toC=Math.atan2(H*0.45-s.y,W/2-s.x),span=Math.min(Math.PI*(n>4?1.4:0.9),Math.PI*0.24*(n-1));
     btns.forEach(function(b,k){var an=toC-span/2+span*k/Math.max(1,n-1);h+='<div class="tap-rad" style="left:'+(s.x+Math.cos(an)*R).toFixed(0)+'px;top:'+(s.y+Math.sin(an)*R).toFixed(0)+'px">'+ib(b,act.labels)+'</div>'})}
   if(act&&btns.length&&act.kind==="capsule")h+='<div class="tap-cap" style="'+at(tag?(tag.kind==="chip"||tag.kind==="label"?92:200):22)+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-capp",html:btns.map(function(b){return ib(b,act.labels)}).join("")})+'</div>';
   if(act&&btns.length&&act.kind==="dock")h+='<div class="tap-dock">'+btns.map(function(b){return ib(b,act.labels)}).join("")+'</div>';
   if(o.sheet&&o.sheet!=="none")h+='<div class="tap-sheet tap-sheet--'+o.sheet+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-sheetp",html:(o.sheet==="half"?'<span class="tap-pic tap-pic--ban" style="'+tapPicture(p)+'"></span>':"")+
     '<small class="tap-cat">'+esc(cat)+'</small><b class="tap-name">'+esc(name)+'</b>'+soon+(sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+
-    (mWhere==="sheet"?tapMediaRow(p):"")+(act&&act.kind==="tiles"&&btns.length?'<div class="tap-row tap-row--tiles">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"")+
+    (act&&act.kind==="tiles"&&btns.length?'<div class="tap-row tap-row--tiles">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"")+
     (p.soon?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="soon"'}):p.card?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="card"'}):"")})+'</div>';
-  if(mWhere==="own"&&tapMedia(p).length)h+='<div class="tap-cap tap-cap--media" style="'+at(tag?(tag.kind==="chip"||tag.kind==="label"?(act&&act.kind==="capsule"?156:92):200):(act&&act.kind==="capsule"?86:22))+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-capp",html:tapMediaRow(p)})+'</div>';
   var d=document.createElement("div");d.className="tapc"+(form==="still"?" fx-still":form==="reduced"?" fx-reduced":"");d.dataset.tap=p.id;d.innerHTML=h;
   var w=document.getElementById("wall");ph.insertBefore(d,w?w.nextSibling:null);
   /* a centred part stays inside the phone's side margins (its own width, measured on the phone) */

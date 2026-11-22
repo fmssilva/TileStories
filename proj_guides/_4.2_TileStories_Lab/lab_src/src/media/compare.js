@@ -49,10 +49,8 @@ ph.addEventListener("keydown",function(e){var el=e.target.closest&&e.target.clos
 /* ----- the full-screen host ----- */
 ui.compare=null;   // {point, from: "card" | "tap", place: the wall's place tapped}: the Compare open full screen
 function compareOpen(pointId,from,place){ui.compare={point:pointId||(ui.m&&ui.m.poi)||"painting",from:from||"card",place:place||null};goScreen("compare");renderPhone(false);emit("compare.opened",ui.compare)}
-function compareScreen(){var pt=ui.compare&&ui.compare.point||(ui.m&&ui.m.poi)||"painting",b=compareBlockOf(pt),cfg=compareCfg(b&&b.c,pt),st=kstyle("Before and After","before_after"),pl=ui.compare&&ui.compare.place&&D.wall.pois.filter(function(q){return q.id===ui.compare.place})[0],
-    name=pl?L(pl.name):(POINTS[pt]||{}).label||"";
-  return'<div class="ts-compare-view"><div class="ts-compare-view__top"><span class="ts-compare-view__words"><small class="'+compCls("type",["eyebrow"])+'">'+TXH("compare_title")+'</small><b>'+esc(name)+'</b></span>'+
-    compHtml("iconButton",{icon:"close",kind:"glass",aria:TXT("close"),attrs:' data-cmpclose="1"'})+'</div>'+compareHtml(cfg,st&&st.o,"full")+'</div>'}
+function compareScreen(){var pt=ui.compare&&ui.compare.point||(ui.m&&ui.m.poi)||"painting",b=compareBlockOf(pt),cfg=compareCfg(b&&b.c,pt),st=kstyle("Before and After","before_after");
+  return mediaViewHtml(TXT("compare_title"),mediaViewName(ui.compare,pt),compareHtml(cfg,st&&st.o,"full"))}
 screenDef("compare",{name:"Compare, full screen",draw:compareScreen,over:"main"});
 /* On tap's Then & now (the router's action view, W's key): the place's Compare full screen, over the wall */
 actionDef("then_now",{name:"Then & now",run:function(id,why,place){compareOpen(id,"tap",place);return true}});
@@ -71,8 +69,7 @@ edPart("pl:media",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b
 rowDemos(function(key){if(/^D\.poi\.card\.\d+\.c\.(source|before|after)$/.test(key)&&/Before and After/.test((D.poi.card[+key.split(".")[3]]||{}).kind||""))
   return{wait:0,act:function(){goScreen("main",{stop:"full"});renderPhone(false);var e=scr.querySelector('[data-ref="b:b_ba"]');if(e)e.scrollIntoView({block:"center"})},ring:'[data-ref="b:b_ba"] [data-compare]|[data-ref="b:b_ba"]'}});
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
-  if(t.closest("[data-cmpfull]")){e.stopPropagation();e.preventDefault();var it=t.closest("[data-ref]"),pt=ui.m&&ui.m.poi||"painting";compareOpen(pt,"card");return}
-  if(t.closest("[data-cmpclose]")&&ui.view==="compare"){e.stopPropagation();e.preventDefault();ui.compare=null;back()}},true);
+  if(t.closest("[data-cmpfull]")){e.stopPropagation();e.preventDefault();var it=t.closest("[data-ref]"),pt=ui.m&&ui.m.poi||"painting";compareOpen(pt,"card")}},true);
 /* the self-test's signature: a Compare whose block names no labels (the fallback words before_label, after_label, compare_tiles), with
    both sources, and the full-screen host (compare_title) */
 on("modelSig.before",function(cx){if(!sigWant(/before_label|after_label|compare_|before_after/))return;var un=viewAs("compare");

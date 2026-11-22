@@ -7,7 +7,8 @@
 //           clip-path; B's former Before / After (.ba, [data-ba]) is gone.
 // [gallery] the card's Gallery opens as a Peek strip (the next picture peeking at the edge); One at a time pages by a real swipe (and a
 //           tap opens the viewer at that picture); the viewer pages by a real swipe.
-// [ontap]   On tap on the Ribeira Palace's place shows Then & now and Gallery in their own row beside Story, Tour, Ask and Save; a real click
+// [ontap]   On tap on the Ribeira Palace's place shows Then & now and Gallery as round buttons in the one row with Story, Tour, Ask and
+//           Save (call 60 a: P5.0's pill row is gone); a real click
 //           on each opens its full-screen host (Compare; the viewer with the place's pictures), the close goes back to the wall; a place
 //           with no Before and After block shows no Then & now; App › 1.3 › On tap's Off hides a button.
 // [start]   a first run shows Start with its button; a later launch shows Start with no button and it hands over to the wall by itself.
@@ -85,21 +86,22 @@ const { chromium, labUrl } = require('./pw');
   // ---------- [ontap] ----------
   const tapOn = async q => { await home(); await R(`var q=D.wall.pois.filter(function(x){return ${q}})[0];tapOpen(q.id);""`); await W(700) };
   await tapOn('x.card==="painting"&&!x.soon');
-  const acts = await J('[].map.call(ph.querySelectorAll(".tapc [data-tapact]"),function(b){return[b.dataset.tapact,!!b.closest(".tap-media")]})');
-  ok('[ontap] On tap on the Ribeira Palace\'s place: Then & now and Gallery in their own row, Story, Tour, Ask and Save kept', acts.filter(a => a[1]).map(a => a[0]).join() === 'then_now,gallery' && ['card', 'tour', 'ask', 'save'].every(k => acts.some(a => a[0] === k && !a[1])), acts);
+  /* each button: its action, whether it is a round icon button, its row (the one row: the same parent for all) */
+  const acts = await J('[].map.call(ph.querySelectorAll(".tapc [data-tapact]:not(.tap-tag)"),function(b){var r=b.getBoundingClientRect();return[b.dataset.tapact,b.classList.contains("ts-ibtn")||!!b.querySelector(".ts-ibtn")||!!b.closest(".ts-ibtn"),Math.abs(r.width-r.height)<=2,b.parentElement===ph.querySelector(".tapc button[data-tapact=\\"card\\"]").parentElement]})');
+  ok('[ontap] On tap on the Ribeira Palace\'s place: Then & now and Gallery are round buttons in the one row with Story, Tour, Ask and Save (no pill row)', ['then_now', 'gallery', 'card', 'tour', 'ask', 'save'].every(k => acts.some(a => a[0] === k && a[1] && a[3])) && !(await R('!!ph.querySelector(".tapc .tap-media")')), acts);
   await click('.tapc [data-tapact="then_now"]'); await W(700);
-  const t1 = await J('[ui.view,!!ph.querySelector(".ts-compare-view [data-compare=\\"full\\"]"),ui.compare&&ui.compare.from,!ui.tap]');
-  await click('[data-cmpclose]'); await W(500); const t2 = await J('[ui.view,ui.stop]');
+  const t1 = await J('[ui.view,!!ph.querySelector(".ts-media-view [data-compare=\\"full\\"]"),ui.compare&&ui.compare.from,!ui.tap]');
+  await click('[data-mvclose]'); await W(500); const t2 = await J('[ui.view,ui.stop]');
   ok('[ontap] a real click on Then & now opens the place\'s Compare full screen; its close goes back to the wall', t1[0] === 'compare' && t1[1] && t1[2] === 'tap' && t1[3] && t2[0] === 'main' && t2[1] === 'closed', [t1, t2]);
   await tapOn('x.card==="painting"&&!x.soon'); await click('.tapc [data-tapact="gallery"]'); await W(700);
   const t3 = await J('[ui.view,ui.gallery&&ui.gallery.from,ph.querySelectorAll(".viewer .vchips button").length,galleryPics("painting").length]');
   await click('[data-vback]'); await W(500); const t4 = await R('ui.view');
   ok('[ontap] a real click on Gallery opens the viewer with the place\'s pictures; its back goes to the wall', t3[0] === 'viewer' && t3[1] === 'tap' && t3[2] === t3[3] && t3[3] > 1 && t4 === 'main', [t3, t4]);
   await R('window._ba=D.poi.card.splice(D.poi.card.indexOf(' + BA + '),1)[0];""'); await tapOn('x.card==="painting"&&!x.soon');
-  const t5 = await J('[ui.tap&&ui.tap.id,[].map.call(ph.querySelectorAll(".tapc .tap-media [data-tapact]"),function(b){return b.dataset.tapact})]'); await R('D.poi.card.splice(3,0,_ba);""');
+  const t5 = await J('[ui.tap&&ui.tap.id,[].map.call(ph.querySelectorAll(".tapc [data-tapact]"),function(b){return b.dataset.tapact})]'); await R('D.poi.card.splice(3,0,_ba);""');
   await R('D.app.onTap.gallery="off";""'); await tapOn('x.card==="painting"&&!x.soon');
-  const t6 = await J('[].map.call(ph.querySelectorAll(".tapc .tap-media [data-tapact]"),function(b){return b.dataset.tapact})'); await R('D.app.onTap.gallery="auto";""');
-  ok('[ontap] a place with no Before and After shows no Then & now (its Gallery stays); App › 1.3 › On tap › Gallery Off hides that button', t5[1].indexOf('then_now') < 0 && t5[1].indexOf('gallery') >= 0 && t6.join() === 'then_now', [t5, t6]);
+  const t6 = await J('[].map.call(ph.querySelectorAll(".tapc [data-tapact]"),function(b){return b.dataset.tapact})'); await R('D.app.onTap.gallery="auto";""');
+  ok('[ontap] a place with no Before and After shows no Then & now (its Gallery stays); App › 1.3 › On tap › Gallery Off hides that button', t5[1].indexOf('then_now') < 0 && t5[1].indexOf('gallery') >= 0 && t6.indexOf('then_now') >= 0 && t6.indexOf('gallery') < 0, [t5, t6]);
 
   // ---------- [start] ----------
   await home(); await R('if(G.gd.pages)gdPagesEnd("test",false);gdResetVisitor();G.gd.camPerm="allowed";D.app.start.on=true;D.app.start.hold=1.5;gdLaunch("first");""'); await W(500);

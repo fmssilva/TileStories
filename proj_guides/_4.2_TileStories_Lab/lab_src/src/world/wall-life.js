@@ -9,7 +9,9 @@
    time), each template a prefab (PSD Importer + 2D Animation, ProBuilder slab, Spline Animate, Particle System, UI Toolkit guest). */
 
 /* the wall's uses, the wall's own first, each with its place (null: the wall's) */
-function lifeUses(){var out=(D.wall.onWall||[]).map(function(u){return{u:u,p:null}});D.wall.pois.forEach(function(p){(p.world.onWall||[]).forEach(function(u){out.push({u:u,p:p})})});return out}
+/* the wall's Wall Life uses (a place's 3D on the wall is media/model.js's: its look's kind tells them apart) */
+function lifeUses(){var out=(D.wall.onWall||[]).map(function(u){return{u:u,p:null}});D.wall.pois.forEach(function(p){(p.world.onWall||[]).forEach(function(u){out.push({u:u,p:p})})});
+  return out.filter(function(o){var r=effectResolve(o.u);return r&&r.kind==="wall life"})}
 /* a use's anchor shape on its place */
 function lifeShape(o){return o.p?o.p.world.shapes.filter(function(sh){return sh.key===(o.u.placement&&o.u.placement.anchor)})[0]||null:null}
 /* the template's way to play: once at the reveal, a loop, every N-M s, or on focus */

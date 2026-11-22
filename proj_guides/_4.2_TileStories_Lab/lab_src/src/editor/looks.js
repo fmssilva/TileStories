@@ -6,10 +6,10 @@
    its Used by from the uses' picks */
 
 /* the Library's own kinds (index 5.2 owns them): edited here */
-var LOOKS_OWN=["wall life"];
+var LOOKS_OWN=["wall life","model on wall"];
 /* a numeric knob's range in the Library (W's ranges where its Editor had them: 22_wall_life_rows.js) */
 var LOOKS_RANGE={count:[1,20,1],speed_cm_s:[5,60,1],size_cm:[2,20,1],every_min_s:[2,60,1],every_max_s:[2,90,1],delay_s:[0,5,0.1],stay_s:[0.5,10,0.5],
-  wipe_s:[0,6,0.1],feather_cm:[0,10,0.5],strength:[0,1,0.05],amp_cm:[0,5,0.1],speed:[0.2,3,0.1],angle_deg:[0,120,5],dur_s:[0,3,0.1]};
+  wipe_s:[0,6,0.1],rise_s:[0,4,0.1],feather_cm:[0,10,0.5],strength:[0,1,0.05],amp_cm:[0,5,0.1],speed:[0.2,3,0.1],angle_deg:[0,120,5],dur_s:[0,3,0.1]};
 /* a form in words: "same", "still", or the knobs it changes, each by its word label (core/effects.js EFFECT_LABELS) */
 function looksForm(f,at){return f==="same"?"as it is":f==="still"?"still":Object.keys(f).map(function(k){var p=at?at+"."+k:k,v=f[k];
   return v&&typeof v==="object"&&!Array.isArray(v)?looksForm(v,p):effectLabel(p)+" "+effectValueWord(p,v)}).join(", ")}

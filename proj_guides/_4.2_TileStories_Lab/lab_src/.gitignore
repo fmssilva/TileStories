@@ -8,3 +8,4 @@ tests_result*.json
 __pycache__/
 *.pyc
 assets/mascot/
+assets/media/

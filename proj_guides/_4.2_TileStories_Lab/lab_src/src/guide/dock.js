@@ -322,10 +322,11 @@ function pointAt(tg){var m=ph.querySelector(".mascot");if(!m)return;if(G.moment)
    cut (guide/focus.css). Unity: MascotService.PlaceBesideTold, called on the card ScrollView's scroll end (TourScroller.Landed) and on
    the voice's line change (GuideVoiceService.LineChanged), never per frame of a scroll */
 D.guide.azuWait="beside";
-/* still scrolling: the tour's glide or its placing runs, the scroll moved since the last frame, or it has been still for less than the base
-   duration (the tour's own second placing starts a moment after its glide lands: one landing, not two) */
+/* the scroll's state for the mascot: "moving" (the tour's glide or its placing runs, or the scroll moved since the last frame), "settling"
+   (still for less than the base duration: the tour's own second placing starts a moment after its glide lands, one landing, not two) or ""
+   at rest */
 function azuScrolling(){var st=scr.scrollTop,was=G.azSt,now=performance.now();G.azSt=st;
-  if(!!(typeof TS!=="undefined"&&TS.tw)||now<(G.autoScrollTill||0)||(was!=null&&Math.abs(st-was)>.5)){G.azStill=now;return true}return now-(G.azStill||0)<themeMs("--ts-duration")}
+  if(!!(typeof TS!=="undefined"&&TS.tw)||now<(G.autoScrollTill||0)||(was!=null&&Math.abs(st-was)>.5)){G.azStill=now;return"moving"}return now-(G.azStill||0)<themeMs("--ts-duration")?"settling":""}
 /* a move begun just before the scroll (the told line changed as the visitor tapped Next) stops where it is when the scroll starts: the
    mascot never glides while the words scroll (its 0.6 s travel would run on into the scroll). Unity: MascotService kills its top tween
    on TourScroller.Started */
@@ -342,7 +343,9 @@ function azuPark(m){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeigh
   if(d&&d.getClientRects().length){var dr=d.getBoundingClientRect();return{y:Math.round((dr.top-pr.top)/q-h-gap),right:Math.round(ph.offsetWidth-(dr.right-pr.left)/q)}}
   return null}
 function azuPlace(m,ty,el,stay){var fb=freeHeight(),pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,lo=(fb.bottom-pr.top)/q-72,cur=parseFloat(m.style.top)||0;
-  if(azuScrolling())return cur;
+  /* while the words move the mascot holds; once they land it waits out the settling only where it stands clear of them: a landing that
+     left words under it is stepped off at once (it stood on them for the settling and its 150 ms loop, about 0.5 s, before) */
+  var sc=azuScrolling();if(sc==="moving"||sc==="settling"&&!azuOver(m,cur,wordBoxes(el)).length)return cur;
   var y=stay?cur:Math.max(70,Math.min(lo,ty-27)),over=azuOver(m,cur,wordBoxes(el)).length;if(stay&&!over)return cur;
   y=besideWords(m,y,70,lo,el);var park=D.guide.azuWait==="star"&&azuOver(m,y,wordBoxes(el)).length?azuPark(m):null;
   /* the finish: no free height beside the told words and no park (A, or B with no ✦): it waits under the open panel (round 15's place: the

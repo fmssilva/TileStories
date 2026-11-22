@@ -62,9 +62,6 @@
 @keyframes pinp{0%,100%{box-shadow:var(--ts-shadow-floating),0 0 0 0 var(--ts-on-scrim)}50%{box-shadow:var(--ts-shadow-floating),0 0 0 var(--ts-space-2) var(--ts-clear)}}
 .hs .pop{position:absolute;z-index:3;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-3);font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);box-shadow:var(--ts-shadow-floating);display:none}
 .hs .pop.on{display:block}
-.turn{position:relative;aspect-ratio:4/3;margin:var(--ts-space-3) 0;cursor:grab;touch-action:none}
-.turn .hint2,.pano .hint2{position:absolute;z-index:2;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3)}.hint2 .ts-badge{white-space:normal;line-height:1.25}
-.pano{position:relative;height:calc(var(--ts-media-height) - var(--ts-space-6));margin:var(--ts-space-3) 0;cursor:grab;touch-action:none;background-repeat:repeat-x;background-size:auto 100%}
 .anim{display:grid;place-items:center;margin:var(--ts-space-3) 0;padding:var(--ts-space-3);border-radius:var(--ts-radius-card);background:var(--ts-surface-2)}
 .anim svg{width:calc(var(--ts-thumb-size) * 2);height:calc(var(--ts-thumb-size) * 2);color:var(--fam)}
 .anim .draw{stroke:currentColor;stroke-width:1.2;fill:none;stroke-dasharray:160;stroke-dashoffset:160}

@@ -88,7 +88,7 @@ var D={
   before_after:[{id:"st35",name:"Slider",o:{start:"50"},enter:"family",def:true}],
   hotspot:[{id:"st36",name:"Pulsing Pins",o:{pulse:"pulse"},enter:"family",def:true}],
   model_3d:[{id:"st37",name:"Turntable",o:{spin:"on"},enter:"pop",def:true}],
-  panorama:[{id:"st38",name:"Look Around",o:{gyro:"on"},enter:"fade",def:true}],
+  panorama:[{id:"st38",name:"Look Around",o:{gyro:"off"},enter:"fade",def:true}],
   scrolly:[{id:"st39",name:"Pinned Picture",o:{},enter:"none",def:true}],
   map:[{id:"st40",name:"Paper Map",o:{mlook:"paper"},enter:"family",def:true}],
   timeline:[{id:"st41",name:"Dots",o:{tdot:"dots"},enter:"tilt",def:true}],

@@ -20,14 +20,7 @@
   width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:var(--ts-radius-round);background:var(--ts-tag);color:var(--ts-ink);cursor:pointer}
 .ts-compare__full .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 .ts-style-playful .ts-compare__knob{border:var(--ts-outline-width) solid var(--ts-outline)}
-/* the full-screen host: always dark (the viewer's rule), the place's name over it, the wipe filling the phone */
-.ts-compare-view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ts-video-letterbox);color:var(--ts-on-scrim)}
-.ts-compare-view__top{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-3);
-  padding:calc(var(--ts-space-6) + var(--ts-space-4)) var(--ts-space-4) var(--ts-space-6);background:linear-gradient(to bottom,var(--ts-scrim-hero),var(--ts-clear))   /* unity: ramp (a vertical shade sprite) */;pointer-events:none}
-.ts-compare-view__top > *{pointer-events:auto}
-.ts-compare-view__words{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
-.ts-compare-view__words .ts-type--eyebrow{color:var(--ts-on-scrim-2)}
-.ts-compare-view__words b{font:600 var(--ts-size-title)/1.15 var(--ts-font-display);color:var(--ts-on-scrim)}
+/* the full-screen host: the shared frame (media/media.css .ts-media-view), the wipe filling it */
 .ts-compare--full{flex:1;min-height:0;width:100%;height:100%}
 .ts-compare--full .ts-compare__label{top:auto;bottom:calc(var(--ts-space-6) * 2)}
 .ts-compare img{-webkit-user-drag:none}

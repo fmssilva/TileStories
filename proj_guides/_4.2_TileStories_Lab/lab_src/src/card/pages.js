@@ -25,7 +25,7 @@ on("renderPhone.before",function(keep,cx){var s=SCREEN[ui.view];if(s&&s.over){cx
 on("renderPhone.after",function(keep,cx){ph.classList.toggle("on-page",!!cx.page);if(cx.page){cx.unview();scr.innerHTML=screenHtml();scr.style.top="0px";
     var nb=document.getElementById("navbar");if(nb)nb.style.display="none";[".ts-locate",".card-sticky",".vset",".card-contents",".ts-sheet__head--peek","#topband"].forEach(function(k){[].forEach.call(ph.querySelectorAll(k),function(o){o.style.display="none"})});
     var w=document.getElementById("wall");if(w)w.style.display="none";var gb=document.getElementById("grab");if(gb)gb.style.display="none"}});
-document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t))return;var g=t.closest('[data-go="kpage"]');if(g&&!t.closest(".kq button")){e.stopPropagation();ui.pageKind=g.dataset.kind;goScreen("kpage");renderPhone(false);return}
+document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t))return;var g=t.closest('[data-go="kpage"]');if(g&&!t.closest(".kq button,[data-m3d],[data-pano]")){e.stopPropagation();ui.pageKind=g.dataset.kind;goScreen("kpage");renderPhone(false);return}
   var gp=t.closest('[data-go="story"][data-kind],[data-go="gallery"][data-kind]');if(gp&&ui.view!=="main"){e.stopPropagation();goScreen(gp.dataset.go);renderPhone(false);return}
   },true);
 /* a block kind's full page on the phone (a row's demo, the spec's page): the story, the gallery, or its own page */

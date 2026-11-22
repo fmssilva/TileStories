@@ -1,0 +1,28 @@
+/* The media's shared parts (merge P5.1; every value a token): the full-screen frame every medium shares (Compare, 3D, 360), and the
+   3D and 360 components (media/model.js, media/panorama.js): a Media frame with the fallback picture under the stage's canvas, the hint,
+   the full-screen button; the model standing on the wall. The canvas is a picture in UI terms (Unity: the RenderTexture in an Image). */
+/* the full-screen frame: always dark (the viewer's rule), the place's name over a shade at the top, the medium filling the phone */
+.ts-media-view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ts-video-letterbox);color:var(--ts-on-scrim)}
+.ts-media-view__top{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:flex-start;justify-content:space-between;gap:var(--ts-space-3);
+  padding:calc(var(--ts-space-6) + var(--ts-space-4)) var(--ts-space-4) var(--ts-space-6);background:linear-gradient(to bottom,var(--ts-scrim-hero),var(--ts-clear))   /* unity: ramp (a vertical shade sprite) */;pointer-events:none}
+.ts-media-view__top > *{pointer-events:auto}
+.ts-media-view__words{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
+.ts-media-view__words .ts-type--eyebrow{color:var(--ts-on-scrim-2)}
+.ts-media-view__words b{font:600 var(--ts-size-title)/1.15 var(--ts-font-display);color:var(--ts-on-scrim)}
+/* 3D and 360: the frame, the fallback under the canvas (hidden once the stage has drawn), the hint at the foot, ⤢ in the corner */
+.ts-model,.ts-pano{user-select:none;-webkit-user-select:none;cursor:grab}
+.ts-model--inline{aspect-ratio:4/3;margin:var(--ts-space-3) 0;touch-action:pan-y}
+.ts-pano--inline{height:calc(var(--ts-media-height) - var(--ts-space-6));margin:var(--ts-space-3) 0;touch-action:pan-y}
+.ts-model--full,.ts-pano--full{flex:1;min-height:0;width:100%;height:100%;touch-action:none}
+.ts-model__fallback,.ts-pano__flat,.ts-model__cv,.ts-pano__cv{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.ts-model--ready .ts-model__fallback,.ts-pano--ready .ts-pano__flat{visibility:hidden}
+/* the model on its own stage: the surface behind it in a card, the dark around it full screen */
+.ts-model--inline.ts-model--ready{background:var(--ts-surface-2)}
+.ts-model__hint,.ts-pano__hint{position:absolute;z-index:2;left:var(--ts-space-3);right:calc(var(--ts-touch-target) + var(--ts-space-3));bottom:var(--ts-space-3);pointer-events:none}
+.ts-model__hint .ts-badge,.ts-pano__hint .ts-badge{white-space:normal;line-height:1.25}
+.ts-model--full .ts-model__hint,.ts-pano--full .ts-pano__hint{left:var(--ts-space-4);right:var(--ts-space-4);bottom:calc(var(--ts-space-6) * 2);text-align:center}
+.ts-model__full,.ts-pano__full{position:absolute;right:var(--ts-space-2);bottom:var(--ts-space-2);z-index:3;appearance:none;border:0;padding:0;display:grid;place-items:center;
+  width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:var(--ts-radius-round);background:var(--ts-tag);color:var(--ts-ink);cursor:pointer}
+.ts-model__full .ts-icon,.ts-pano__full .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+/* the model standing on the wall: over the wall's canvas, under the wall's chrome; a drag on it turns it */
+.ts-model-wall{position:absolute;z-index:2;touch-action:none;cursor:grab}

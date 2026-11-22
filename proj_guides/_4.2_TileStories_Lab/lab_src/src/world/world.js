@@ -54,10 +54,12 @@ function worldFromScreen(x,y){var g=camGeom(),pl=D.wall.plane,f=camUnproject(x,y
 /* an offscreen canvas the phone's size, one per use, kept (a frame never allocates one), cleared */
 function worldOff(k,e){var o=WORLD.off[k]||(WORLD.off[k]=document.createElement("canvas"));if(o.width!==e.c.width||o.height!==e.c.height){o.width=e.c.width;o.height=e.c.height}
   var x=o.getContext("2d");x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation="source-over";x.filter="none";x.globalAlpha=1;x.clearRect(0,0,o.width,o.height);return o}
-/* start the loop (a change, a tap, the wall shown); it stops itself once a frame draws nothing that moves */
+/* start the loop (a change, a tap, the wall shown); it stops itself once a frame draws nothing that moves, and while the card at Full
+   covers the wall (nothing of it is seen: the next phone draw, a stop change among them, starts it again). Unity: the wall's camera and
+   Wall Life pause while a full-screen view covers them */
 function worldKick(){if(!WORLD.raf)WORLD.raf=requestAnimationFrame(worldFrame)}
 function worldFrame(){WORLD.raf=0;var c=document.getElementById("world");if(!worldOn()){if(c)c.style.display="none";return}
-  worldCanvas().style.display="";WORLD.busy=false;worldDraw(performance.now()/1000);if(WORLD.busy&&!document.hidden)worldKick()}
+  worldCanvas().style.display="";WORLD.busy=false;worldDraw(performance.now()/1000);if(WORLD.busy&&!document.hidden&&ui.stop!=="full")worldKick()}
 /* the wall shown again: its places reveal again (the intro), the loop wakes */
 function worldReveal(){WORLD.t0=performance.now()/1000;lifeReset();worldKick()}
 

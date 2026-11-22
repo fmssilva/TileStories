@@ -9,10 +9,11 @@ var FOCUS={s0card:["democard",".hero"],s0tile:["main",".testtile","full"],s0bar:
  s5loc:["main",".ts-locate","half"],s5sticky:["main",".card-sticky, #navbar","half"],s5contents:["main",".card-contents","full",function(){setOverlay("contents",true);renderPhone(true)}],s5pager:["main",".card-pager, #navbar","full"],s5term:["story",".gterm"],s5termpage:["term",".el-title"],
  s7voice:["main",".gblock","full"],s7hero:["main",".gstart","full"],s7block:["main",".gblock","full"],s7cap:["main",".gblock","full"],s7coach:["main",".gblock","full"],
  s7tour:["main",".gblock","full"],s7resume:["main",".gblock","full"],s7mascot:["main",".gblock","full"],s7ask:["main",".gblock","full"],
- "g:10":["main","#wall","closed"],"g:11":["main","[data-marker]","closed"],w1:["main",'[data-act="cardsettings"]',"full"],w2:["story",".gterm"]};
+ "g:10":["main","#wall","closed"],"g:11":["main",".mk|#world","closed"],w1:["main",'[data-act="cardsettings"]',"full"],w2:["story",".gterm"]};
 /* a part's view, its stop and, for an overlay part (Contents), what opens it (act) */
 function focusPhone(view,sel,stop,act){if(view){var same=ui.view===view&&(!stop||ui.stop===stop);if(stop)goScreen(view,{stop:stop});else if(ui.view!==view)goScreen(view);if(!same)renderPhone(false)}if(act)act();
-  setTimeout(function(){var el=ph.querySelector(sel)||document.querySelector(sel);if(!el)return;
+  /* sel may name alternatives, "a|b", the first found (editor/demo.js phFind: the Lab walls' DOM markers, the panorama's canvas) */
+  setTimeout(function(){var o={},el=phFind(sel,o);if(!el)return;sel=o.sel;
     if(scr.contains(el)){var y=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-90;scr.scrollTo({top:Math.max(0,y),behavior:scrollBehavior()})}
     document.body.dataset.lastfocus=sel+"|found|"+(scr.contains(el)?Math.round(el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop):"overlay");el.classList.remove("pfocus");void el.offsetWidth;el.classList.add("pfocus");setTimeout(function(){el.classList.remove("pfocus")},1800)},80)}
 ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||!d.dataset.fo||!d.open||edQuiet(d))return;var id=d.dataset.fo,f=FOCUS[id],k=id.split(":");
