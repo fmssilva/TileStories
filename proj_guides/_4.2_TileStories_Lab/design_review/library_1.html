@@ -1,0 +1,132 @@
+<title>Media Library</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P5.3, the last of P5</p>
+<h1>The Media Library</h1>
+<p class="lede">Every picture, model, panorama, voice set and music track the Lab uses now has one record in Library › 5.1. The record holds where the file comes from, its licence, whether AI made or changed it, the evidence and how sure we are, a still for anything that moves, its review state and its pack. Every place that shows a medium now points at its record, never at a file name. A reconstruction always shows its "Reconstruction" label on the phone, and "How we know" opens its evidence. A file that is not approved cannot reach visitors: the published build fails on it.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">17</div><div class="sl">media records; 15 are in a pack, 12 of those approved</div></div>
+<div class="stat"><div class="sv">3</div><div class="sl">records waiting for your review (D1)</div></div>
+<div class="stat"><div class="sv">19</div><div class="sl">checks in the new test12b; each of its 6 sections turns red under its mutation</div></div>
+<div class="stat"><div class="sv">bad = 0</div><div class="sl">the Editor's self-test on every tab</div></div>
+</div>
+<ul class="how">
+<li><strong>Real faults found and fixed:</strong> four first-run scenes lost their opening message because the 360 block's frame used the same mark as the Start button, so a tap opened the 360 page. A written tour read as "From the card" when the app first loaded.</li>
+<li><strong>Reruns, each alone, green:</strong> test12a, test11z, test11y, test11x, test10z, test11v, test9l, and test9x's voice check (the 575 lines are complete again). test8j's one red (the spotlight on the block being told) is red before this round too.</li>
+<li><strong>Your calls from P5.1, done:</strong> On tap's buttons wrap to a second row. The wall's labels and pointers move clear of the standing model. "Start yaw" reads "Starting angle". Each gallery picture has a focus point.</li>
+<li><strong>Now running:</strong> the full test, on a separate copy, while you review. P5 is complete.</li>
+</ul>
+</div>
+
+<h2>1 · What was built</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>On tap: two rows, every button in view</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Story, Tour, Ask and Save sit on top, and Then &amp; now, Gallery, 3D and 360° below. Shown here in Premium light and dark, and Playful light and dark.</p>
+<div class="wide"><img src="library_1/ontap.jpg" alt="On tap on the Ribeira Palace in four looks: four round buttons on the first row, four media buttons on the second." width="1590" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>The Reconstruction label, and How we know</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Top: the 3D block, a reconstruction, carries its label in the corner. Bottom: a tap on the label of the "before 1755" picture opens How we know: what it is, why it counts as a reconstruction, how sure we are, and the source with its licence.</p>
+<div class="wide"><img src="library_1/recon_3d.jpg" alt="The card's 3D arch in four looks, each with a Reconstruction tag at its top left." width="1590" height="844" loading="lazy"></div>
+<div class="wide"><img src="library_1/howknow.jpg" alt="How we know sheets in four looks: Reconstruction, The square before the 1755 earthquake, the reasoning, How sure are we: Fairly sure, Source: Anonymous, Public domain, Close." width="1590" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>The model on the wall, and the gallery's focus point</h3><span class="rec r-ok">built</span></div>
+<p class="prob">On the wall, the labels and the edge pointers now stand clear of the model, and the model carries its Reconstruction label. In the gallery, One at a time keeps each picture's focus point in view, so the palace stays in the frame instead of only the sky.</p>
+<div class="wide sm"><img src="library_1/wall.jpg" alt="The tile wall with the 3D arch standing above the Ribeira Palace marker, a Reconstruction tag above it, the place labels clear of it." width="390" height="844" loading="lazy"></div>
+<div class="wide"><img src="library_1/gallery.jpg" alt="The card's gallery one at a time in four looks, showing the palace front drawing framed on its building, 1 of 3." width="1590" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>The Editor: Library › 5.1 All media, with a record open</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The orange line at the top is "Ready for visitors": 12 of 15 approved, and the 3 still to do. The 3D stand-in is open. It is In review, with a Showcase pack, made without AI, a reconstruction of low certainty, with its How we know in EN and PT and its still (the picture shown when 3D cannot run). Its uses link to where they are, and 5.5 Packs shows the pack meter, 122.5 MB in all.</p>
+<div class="wide sm2"><img src="library_1/editor_record.jpg" alt="Editor Library 5.1 All media: Ready for visitors line, the records by kind, the Azulejo arch stand-in open with Review, Pack tier, Source, Licence, Made with AI, Evidence, How sure are we, How we know, Disclosure label, Still." width="942" height="1074" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>The three records waiting for review</h3><span class="rec r-ok">recommended: approve the two stand-ins for the Lab</span></div>
+<p class="prob">Three records are not approved, so the published build would refuse them. They are the 3D arch stand-in (In review), the sample 360 room (Draft) and the ElevenLabs voice set (In review, a developer-only voice). Until you decide, publishing the Lab uses a normal build, which warns instead of failing.</p>
+<ul class="opts">
+<li class="best"><b>Approve the arch and the room as Lab stand-ins,</b> each still labelled as a stand-in, and keep the ElevenLabs set out of every pack.</li>
+<li><b>Keep all three unapproved</b> until the real heritage model and panorama arrive.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P5.3 (commit 57d0b81). The Editor is on its dark skin. The Architect's calls: records are edited only on Library › 5.1, and their uses link to it; the disclosure label is a fixed rule over the evidence and the AI record, never typed by hand; the 3D picture fallback is the record's still; the focus point lives on the picture's record, so every crop keeps it; looks assets (the mascot, Playful's frames, the fonts) stay with their own domains. Still open: the voice sets and music read their own ids rather than records ("used in 0" on 5.1) until 7.0 is built; the 3.3.4 Gallery pickers have no ▶.</p>
+</div>
