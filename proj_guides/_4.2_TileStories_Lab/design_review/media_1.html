@@ -1,0 +1,144 @@
+<title>Compare and Gallery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P5.0, the first of P5</p>
+<h1>Compare and the gallery</h1>
+<p class="lede">Then &amp; now and Before / After are now one component, Compare: one wipe and two sources. The sources are two pictures, or the picture against the tiles on the wall. It shows inline in the card and full screen. The gallery opens as a strip that peeks at the next picture, with "One at a time" as an option, and a full-screen viewer. On tap gained Then &amp; now and Gallery buttons. Before any of that, the round sorted the 44 red test files left by the last full test.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">28 / 44</div><div class="sl">red test files now green, 4 of them real Lab faults that were fixed</div></div>
+<div class="stat"><div class="sv">16</div><div class="sl">still red, each explained; the next round starts with them</div></div>
+<div class="stat"><div class="sv">2 → 1</div><div class="sl">compare components: B's Before / After and W's Then &amp; now merged</div></div>
+<div class="stat"><div class="sv">20</div><div class="sl">checks in the new test11z, each of its 6 sections red under its mutation</div></div>
+</div>
+<ul class="how">
+<li><strong>Real faults fixed:</strong> the phone was drawn at 90 % for a preview bar that was already hidden. The map pin's lift used the scale twice. One word was defined twice. A retired word was in Start's note.</li>
+<li><strong>Still red:</strong> Azu stands over the words for about 1.5 s at two tour steps. The ✦ menu sits 4 px outside the phone. One test still opens the old first pages. Six are not traced yet, and four depend on the frame rate. P5.1 starts with these, file by file.</li>
+<li><strong>Call 57, done:</strong> the Start button shows on the first run only. Sounds and Vibration are two switches. The first pages' settings now live in App › 1.3 › Onboarding.</li>
+<li><strong>Now building:</strong> P5.1 (3D and 360), started at once rather than waiting for this review. Your answers here ride along with the round after.</li>
+</ul>
+</div>
+
+<h2>1 · What was built</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Premium light: Compare inline, the gallery, Compare full screen, On tap</h3><span class="rec r-ok">built</span></div>
+<p class="prob">1-2: the card's Compare at two wipe positions, with the gallery strip under it. 3-4: Then &amp; now full screen, opened from On tap, with the wipe at each end. It stops at 2 % and 98 %. 5: On tap with Then &amp; now and Gallery in their own row above Story, Tour, Ask and Save.</p>
+<div class="wide"><img src="media_1/premium_light.jpg" alt="Five phones in Premium light: the card with a before/after wipe and a gallery strip, twice; the Twin-tower church full screen with the wipe at each end; On tap with Then and now and Gallery pills above four round buttons." width="1900" height="805" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Playful dark: the same parts</h3><span class="rec r-ok">built</span></div>
+<p class="prob">In Playful, the card's Compare shows its labels, "Before 1755" and "Today". In full screen the map pin at the bottom right covers "Today" (D2).</p>
+<div class="wide"><img src="media_1/playful_dark.jpg" alt="Five phones in Playful dark: the card's compare with Before 1755 and Today labels, the full-screen compare with the pin over Today, the gallery strip, the gallery one at a time with 2 of 4, On tap with its pills." width="1900" height="805" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>The gallery: the strip, One at a time, and the viewer</h3><span class="rec r-ok">built</span></div>
+<p class="prob">1: the strip opens peeking at the next picture. 2-3: One at a time, before and after a real swipe, with ‹ › buttons. 4: the full-screen viewer, with its place in the set (2 of 4), the caption and pinch to zoom. In One at a time, a wide painting is cropped to its sky. That fix rides along with the next round: each picture gets a focus point, the centre by default.</p>
+<div class="wide"><img src="media_1/gallery.jpg" alt="The gallery as a strip, one at a time showing only clouds of a painting, and the full-screen viewer on black with dots, 2 of 4 and a caption." width="1590" height="844" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>More: Premium light card, Playful light full screen, the viewer, On tap, Sound and motion</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The last phone shows call 57's two switches, Sounds and Vibration, in Settings › Sound and motion.</p>
+<div class="wide"><img src="media_1/more.jpg" alt="The card's media section, a full-screen compare, the picture viewer, On tap in Playful light, and Settings with Sounds and Vibration switches." width="1900" height="805" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>The Editor: Places › the place › 3.3.4 Media › Then &amp; now</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The source is Two pictures or The tiles on the wall, then the two pictures and the two labels in EN and PT. Its look (where the wipe starts, the labels, the full-screen button) is on Library › 5.2.</p>
+<div class="wide sm2"><img src="media_1/editor.jpg" alt="Editor 3.3.4 Media, Then and now: Source Two pictures or The tiles on the wall, Then picture, Now picture, Then label Before 1755, Now label Today with PT words." width="942" height="395" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>On tap's media buttons</h3><span class="rec r-ok">recommended: one row, side by side</span></div>
+<p class="prob">Then &amp; now and Gallery are each a full-width pill, stacked above Story, Tour, Ask and Save. With 3D and 360 coming in P5.1, four stacked pills would make the card tall.</p>
+<ul class="opts">
+<li class="best"><b>One row of small pills, side by side,</b> above the round buttons. It wraps to a second row only when they do not fit.</li>
+<li><b>Stacked pills,</b> as built.</li>
+<li><b>Round buttons in the same row</b> as Story, Tour, Ask and Save, up to 8 in one row.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>The map pin over full-screen media</h3><span class="rec r-ok">recommended: hide it there</span></div>
+<p class="prob">The green pin (Locate, "where is this on the wall") floats over full-screen Compare and the viewer, and covers the "Today" label and the caption.</p>
+<ul class="opts">
+<li class="best"><b>Hide the pin on full-screen media.</b> It comes back when the visitor closes it.</li>
+<li><b>Keep the pin,</b> and move the labels and the caption clear of it.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P5.0 (commit 53381f1). The Editor is on its dark skin. The Architect's calls: Compare and the gallery live in <code>src/media/</code>, one module per medium; test11l's new base is accepted, and its header records that it was taken on P4's last commit and again after this round; Start's loading line measured over 15:1 in all four looks, so the faint capture from the last review is not reproduced and nothing changed.</p>
+</div>
