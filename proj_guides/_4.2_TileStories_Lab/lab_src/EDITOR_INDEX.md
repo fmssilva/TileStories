@@ -1,7 +1,28 @@
-# The TileStories Editor index (version 2.10.0, the Media Library v0, 2026-11-22)
+# The TileStories Editor index (version 2.11.0, the blocks' High batch, 2026-11-22)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.11.0** (2026-11-22) records round P6.0 (the blocks' plan and round 23's High batch), with two rows added on 4.3 and one on 5.2, one
+row's values widened, two defaults changed and no node moved:
+- **4.3 Blocks › Compare Points** gains **Look** (Scale, the default / Ring; P): each point's condition as the five-step scale under its
+  name, or its ring with the step's word and what it measures under it (the Status block's own condition part, reused).
+- **4.3 Blocks › Audio Guide › Chapters** is **List rows** (the default) / **Chips** / **Hidden** (was Shown / Hidden): one 48 pt row per
+  chapter, its time at its end, or one chip each on a row that scrolls; a tap starts the player.
+- **5.2 Media looks › Interactive › Hotspot Picture** gains **Pin look** (Plate, the default / Section colour; P): the pin's disc and the
+  ink of its number; a tap on a pin shows its note and marks it chosen (a fixed rule, no row).
+- Defaults: **Status › Look** is Scale (call 16); **Tap** on Hotspot Image, 3D Model and 360 Panorama is **Only the Open Row** (call 16,
+  BLOCKS_MAP decision 2: the gesture kinds keep their own gestures). The tap rule (a move under 10 px is a tap) is the theme's token
+  `--ts-tap-slop` (1.2, awaiting, listed in Additions for the ThemeAsset), no row.
+- The Audio Guide's player (two rows), the Knowledge Check (one question at a time on the Choice component: the marks, the explanation
+  line, Next question) and the Wall Locator (marks at the wall's places, This place, You are here) change no row: their existing rows
+  (the element's Speed button and Captions; Question type, Score, Retry; Look) drive the new drawing. Score's and Retry's ▶ now show
+  the quiz answered to its end on the card (no longer the page).
+- **1.2 Design system › Components:** each component's foldout says **Used by N blocks** (call 65 b),
+  then one reference row per block, "Go to 4.3 Blocks › <the block>": the blocks whose preview on the card draws that component, so
+  the developer sees what an edit reaches before editing a shared part (as 5.2's looks show their uses).
+- Every new row's ▶: that block in view, ringed (`blockRowDemo`); Pin look the Hotspot Image's block.
+- Unity: `ComparePointsBlockView.look`, `AudioGuideBlockView.chaptersLook`, `HotspotPictureElement.pinLook`, `TapSlopRule`; all PROPOSED.
 
 **Version 2.10.0** (2026-11-22) records round P5.3 (the Media Library v0, call 18; call 60 c's and call 62's ride-alongs), with one node
 built, one node partly built, a record's home moved to the Library (the brief's call) and no node moved:

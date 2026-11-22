@@ -140,7 +140,7 @@ on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML
   if(D.guide.block){var ab=d.querySelector('[data-ref="sec:about"] .ts-opener');if(ab)ab.insertAdjacentHTML("afterend",'<div class="item" data-ref="b:b_guide"><button type="button" class="gblock" data-g="start"><span class="gm">'+(guideSetting("mascot")?mascotStill():sicon("playRound",48))+'</span><span><b>'+esc(nameIn(TXT("guide_block_title"),"{0}",L(D.poi.hero.title)))+'</b><small>'+esc(fmt(TXT("guide_block_line"),tourLength(tourMinutes())))+'</small></span></button></div>')}
   return d.innerHTML});
 ph.addEventListener("click",function(e){var t=e.target,g=t.closest("[data-g]");
-  if(t.closest("[data-flip]"))gesture("flip");if(t.closest(".kq button"))gesture("answer");
+  if(t.closest("[data-flip]"))gesture("flip");if(t.closest(".kq [data-kqa]"))gesture("answer");
   if(!g)return;e.stopPropagation();var k=g.dataset.g;
   if(k==="start"){if(ui.view!=="main"){goScreen("main")}startTour()}else if(k==="pause")pauseTour();else if(k==="play"){G.askOpen=false;resumeTour()}else if(k==="next"){stopSpeech();G.paused=false;next("skip")}else if(k==="prev"){if(firstAnswer("prevTap.answer")===undefined){stopSpeech();G.paused=false;prev()}}
   else if(k==="stop"){if(firstAnswer("stopTap.answer")===undefined)stopTour()}else if(k==="mute"){P.guide.mute=!P.guide.mute;emit("profileChanged","guide.mute");voiceMute(P.guide.mute);renderGuide()}else if(k==="cc"){P.guide.captions=!guideSetting("captions");emit("profileChanged","guide.captions");renderGuide()}

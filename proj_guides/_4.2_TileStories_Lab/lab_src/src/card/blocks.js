@@ -12,7 +12,7 @@ function blockPreviewHtml(b,i){emitLatestFirst("blockPreviewHtml.before",b,i);va
   if(b.kind==="Before and After")h=renderEl("before_after",kstyle("Before and After","before_after"),b.c||{},0,true);
   if(b.kind==="Gallery")h=galleryHtml(kstyle("Gallery","carousel"),{imgs:kindWords(b,"Gallery").imgs||galleryPics(null)},true);
   if(b.kind==="Audio Guide")h=renderEl("audio",defStyle("audio"),{},0,true);
-  if(b.kind==="Knowledge Check")h=kqHtml(kindWords(b));
+  if(b.kind==="Knowledge Check")h=kqHtml(kindWords(b),b.id);
   if(b.kind==="Practical Info"){var pr=kindWords(b).rows||[],dl=function(rs){return rs.map(function(x){return'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd>'}).join("")};h='<dl class="info">'+dl(pr.slice(0,1))+'</dl>'+(pr.length>1?'<div class="more"><dl class="info info--more">'+dl(pr.slice(1))+'</dl></div>':"")+compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"})}
   var inner='<div class="bprev'+tap+(b.tap==="expand"?" expand":"")+'" '+(b.tap==="page"?'data-go="'+(b.kind==="Story"?"story":"gallery")+'"':b.tap==="expand"?"data-expand":"")+'>'+h+or+'</div>';
   out='<div class="item" data-ref="b:'+b.id+'">'+wrapMv(inner,m,0)+'</div>'}out=pipe("blockPreviewHtml.frame",out,b)}finally{emit("blockPreviewHtml.done",b,i)}
@@ -30,7 +30,7 @@ var KOPT={
    ["words","Words on the picture",["halo","scrim","halo_only"],["Tone + Halo","Edge scrim","Halo only"],"How the hero's words stay at 4.5:1 over any picture. Tone + Halo: a shade only as dark as each word needs, and a soft halo. The shade's reach is Card effects › Tone.","halo"],
    ["zoom","Spotlight zoom",["1.5","2","3"],["1.5x","2x","3x"],"Spotlight crop only: how close the crop is; the marker sets the focus point.","2"],
    ["listen","Listen button",["true","false"],["Shown","Hidden"],"The compact Listen pill in the hero's actions row: it plays the card's first audio guide (Unity's Audio Guide › Hero Chip).","true"]],
- "Status":[["look","Look",["ring","scale"],["Ring","Scale"],"Ring: the condition as a ring and its words (never colour alone). Scale: every outline type in order of damage, this one marked.","ring"]],
+ "Status":[["look","Look",["scale","ring"],["Scale","Ring"],"Scale: the five steps in order of damage, this place's marked by its edge and a check. Ring: four arcs that count what survives (Lost: an empty ring), its word beside it. Never a percentage, never colour alone.","scale"]],
  "Quick Facts":[["look","Look",["grid","chips","big"],["Grid","Chips","Big numbers"],"Grid: label / value pairs on hairlines. Chips: one pill per fact. Big numbers: the numbers large (they count up once).","grid"],
    ["cat","Show category",["no","cat","catlevel"],["No","Category","Category and level"],"Adds the point's category (and its level on the wall) as the first fact.","no"]],
  "Actions":[["look","Look",["pills","circles","sticky"],["Pill row","Circles","Sticky"],"Sticky: the first button is pinned at the card's foot (Card Controls › Sticky Action decides where it shows).","pills"]],
@@ -41,13 +41,14 @@ var KOPT={
  "Timeline":[["look","Preview look",["strip","vertical"],["Strip","Vertical"],"The card shows a horizontal strip of event cards (or the vertical list); the page is always vertical.","strip"],
    ["now","Now point",["false","true"],["Off","On"],"A last point, Now, at today.","false"],
    ["pics","A picture per event",["true","false"],["On","Off"],"Each event card shows its own thumbnail.","true",1]],
+ "Compare Points":[["look","Look",["scale","ring"],["Scale","Ring"],"How each point's condition shows: the five-step scale under its name, or its ring with the step's word and what the ring measures under it (the same part as Status).","scale",1]],
  "Gallery":[["look","Look","el:carousel"],["from","Pictures from",["own","all"],["Its own","Every picture on the card"],"Every picture on the card: every visual medium the card holds, in block order; its page filters All / Pictures / Video / 360 / 3D.","own"]],
  "Before and After":[["look","Look","el:before_after"]],
  "Hotspot Image":[["look","Look","el:hotspot"]],
  "Video":[["look","Look","el:video"],["captions","Captions",["inherit","true","false"],["As the Video player","On at start","Off at start"],"Overrides Card Controls › Video player for this block.","inherit"]],
  "3D Model":[["look","Look","el:model_3d"],["room","See it in the room",["true","false"],["Shown","Hidden"],"On the 3D Model's page: a button to Place In AR with the same model.","true",1]],
  "360 Panorama":[["look","Look","el:panorama"]],
- "Audio Guide":[["look","Look","el:audio"],["chapters","Chapters",["true","false"],["Shown","Hidden"],"A time-coded list to jump inside a long narration, under the player.","true",1]],
+ "Audio Guide":[["look","Look","el:audio"],["chapters","Chapters",["rows","chips","off"],["List rows","Chips","Hidden"],"A time-coded list to jump inside a long narration, under the player. List rows: one 48 pt row per chapter, its time at the end. Chips: one chip each on a row that scrolls. A tap starts the audio there.","rows",1]],
  "Knowledge Check":[["qtype","Question type",["multi","tf","pic"],["Multiple choice","True or false (swipe)","Picture choice"],"How every question of the block asks.","multi"],
    ["appears","Appears",["card","read"],["With the card","After the card is read"],"After the card is read: it shows once the visitor has seen most of the card.","card"],
    ["score","Score",["none","end"],["None","At the end"],"At the end: \"3 of 4 right\" after the last question. Never a penalty.","none"],
@@ -68,6 +69,9 @@ Object.keys(D.card.blockDefs).forEach(function(k){var bd=D.card.blockDefs[k];bd.
   (KOPT[k]||[]).forEach(function(o){bd.o[o[0]]=typeof o[2]==="string"?(defStyle(o[2].slice(3))||{}).id:o[5]});
   bd.page=PAGE_KINDS.indexOf(k)>=0;if(bd.page&&bd.tap==="nothing")bd.tap="page";if(!bd.page&&bd.tap==="page")bd.tap="nothing"});
 D.card.blockDefs.Sources.tap="expand";D.card.blockDefs["Compare Points"].tap="nothing";
+/* the gesture kinds (a drag turns, a pin opens its note) open their page from their Open Row only, so the rest of the preview keeps its own
+   gestures (call 16, BLOCKS_MAP decision 2; a tap is a move under the tap slop, core/theme.js tapMoved). Unity: BlockKindDefinition.defaultTap */
+["Hotspot Image","3D Model","360 Panorama"].forEach(function(k){D.card.blockDefs[k].tap="orow"});
 function kopt(kind,key){var ans=firstAnswer("kopt.answer",kind,key);if(ans!==undefined)return ans;var bd=D.card.blockDefs[kind],v=bd&&bd.o?bd.o[key]:undefined;return typeof v==="boolean"?String(v):v}
 function kstyle(kind,el){var id=kopt(kind,"look");return styleById(id)||defStyle(el)}
 
@@ -96,7 +100,14 @@ function storyPic(){return compHtml("media",{cls:"story-pic",pic:'<img alt="" sr
 /* a small picture filling its tile (a timeline card, a related point, an answer): the frame with no corner of its own (its host clips it) */
 function tilePic(k){return compHtml("media",{pic:'<img alt="" src="'+mediaSrc(k)+'">',fill:true})}
 function hstrip(items){return '<div class="hstrip">'+items.join("")+'</div>'}
-function ring(p,col,label){var r=26,c=2*Math.PI*r;return '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="var(--ts-hair)" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-dasharray="'+(c*p/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 32 32)" stroke-linecap="round"/><text x="32" y="37" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ts-ink)">'+p+'%</text></svg>'}
+/* the condition part (merge P6.0, H6; call 17 F23 / F30): the Status block's own part, which Compare Points reuses. Scale: the five steps in
+   order, this place's marked by its edge, a check and its weight (never colour alone). Ring: four arcs counting what survives (Intact all four,
+   Lost none: an empty ring, never a full one), the step's word beside it and a line under it. No percentage (Unity's data has none).
+   Unity: StatusBlockView's ConditionScale part, reused by ComparePointsBlockView */
+var COND_STEPS=["intact","altered","damaged","ruin","lost"];
+function conditionHtml(step,look,line){var i=Math.max(0,COND_STEPS.indexOf(step)),word=TXT("status_"+COND_STEPS[i]),ln=line?'<small class="cond__line">'+esc(line)+'</small>':"";
+  if(look==="ring"){var left=COND_STEPS.length-1-i;return'<div class="cond cond--ring" data-cond="'+COND_STEPS[i]+'"><svg class="cond__ring" viewBox="0 0 36 36" aria-hidden="true">'+[0,1,2,3].map(function(a){return'<circle class="cond__arc'+(a<left?" cond__arc--on":"")+'" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="21 79" stroke-dashoffset="'+(-25*a-2)+'"/>'}).join("")+'</svg><div class="cond__words"><b class="cond__word">'+esc(word)+'</b>'+ln+'</div></div>'}
+  return'<div class="cond cond--scale" data-cond="'+COND_STEPS[i]+'" role="list">'+COND_STEPS.map(function(s,j){return'<span role="listitem" class="cond__step'+(j===i?' cond__step--on" aria-current="true':"")+'">'+(j===i?uiIcon("check"):"")+esc(TXT("status_"+s))+'</span>'}).join("")+'</div>'+ln}
 /* a block's words: its own (b.c: the wall's other points) or its kind's on the demo point's card (KWORDS, core/content.js), field by field
    (round 17b: a block's own words with no lines, facts, events… keep their kind's for that field; before, a Dialogue whose own words had no
    lines, or a page drawing its kind with no block, read lines of nothing and the page stopped). kind: the renderer's own kind, for a call
@@ -109,7 +120,48 @@ function kindName(k){var s=String(k||"").toLowerCase().replace(/&/g,"and").repla
 /* a word in one language, for the visitor's audience (its one cell, services/language.js wordFor: no other language or audience stands
    in for an empty one), or one string for every language; aud: another audience (the voice's registry, the Editor's own labels) */
 function wordIn(o,lang,aud){return o==null?"":typeof o==="string"?nameFill(o,lang):nameFill(String(wordFor(o,lang,"",aud)),lang)}
-function kqHtml(w){var ok=w.ok||0;return'<div class="kq" data-kq><b>'+esc(L(w.q))+'</b>'+(w.choices||[]).map(function(c,i){return'<button type="button"'+(i===ok?' data-ok="1"':"")+'>'+esc(L(c))+'</button>'}).join("")+'</div>'}
+/* the Knowledge Check (merge P6.0, H4; call 16; BLOCKS_MAP P6.4): one question at a time on the Choice component (components/talk.js): a tap
+   answers (its ✓ / ✗ marks and the explanation line: "Correct! …" / "Actually… …"), Next question goes on, the last answer shows the
+   score when Score is At the end and Try again when Retry is on. The questions: the block's first (q, choices, ok, why) and its more. The
+   visitor's answers this visit: ui.kq[block id] (the card and the page share them). Unity: KnowledgeCheckBlockView on ChoiceView, its
+   questions list and each question's explanation */
+function kqQuestions(w){return[{q:w.q,choices:w.choices||[],ok:w.ok||0,why:w.why,pics:w.pics}].concat(w.more||[])}
+function kqHtml(w,id,qt){var qs=kqQuestions(w),n=qs.length,st=(ui.kq||{})[id]||{i:0,sel:-1,right:0},q=qs[Math.min(st.i,n-1)],ans=st.sel>=0,ok=q.ok||0,last=st.i>=n-1;
+  var line=function(r){return TXT(r?"knowledge_correct":"knowledge_wrong")+(q.why?" "+L(q.why):"")},foot="";
+  if(ans&&!last)foot=compHtml("button",{label:TXT("knowledge_next"),kind:"tonal",attrs:" data-kqnext"});
+  else if(ans){if(kopt("Knowledge Check","score")==="end")foot='<b class="kq__score">'+esc(fmt(TXT("quiz_score"),st.right,n))+'</b>';if(kopt("Knowledge Check","retry")==="true")foot+=compHtml("button",{label:TXT("quiz_retry"),kind:"outline",attrs:" data-kqretry"})}
+  return'<div class="kq'+(qt==="tf"?" kq--tf":"")+'" data-kq="'+esc(id||"")+'">'+(n>1?'<small class="kq__of">'+esc(fmt(TXT("knowledge_question_of"),st.i+1,n))+'</small>':"")+'<b class="kq__q">'+esc(L(q.q))+'</b>'+
+    compHtml("choice",{layout:qt==="tf"?"tf":qt==="pic"?"grid":"list",items:q.choices.map(function(c,i){return{text:L(c),pic:q.pics?mediaSrc(q.pics[i]):"",attrs:(i===ok?' data-ok="1"':"")+' data-kqa="'+i+'"'}}),sel:ans?st.sel:-1,correct:ans?ok:null,explain:ans?[line(true),line(false)]:null})+
+    (qt==="tf"&&!ans?'<small class="kq__hint">'+TXH("knowledge_swipe_hint")+'</small>':"")+(foot?'<div class="kq__foot">'+foot+'</div>':"")+'</div>'}
+/* a quiz block's words wherever it is drawn (the card, the demo card, a point's card, its page) and its question type's own (True or false,
+   Picture choice: their sample statement and pictures until P6.4 gives them their fields) */
+function kqWordsOf(id){var b=D.poi.card.concat(LAB.demoCard).filter(function(x){return x.id===id})[0]||{kind:"Knowledge Check"},t=kopt("Knowledge Check","qtype");
+  if(t==="tf")return{q:T("The opera house stood for only seven months.","A ópera durou apenas sete meses."),choices:[TXT("knowledge_true"),TXT("knowledge_false")],ok:0,why:T("It opened in March 1755 and fell in November.","Abriu em março de 1755 e caiu em novembro.")};
+  if(t==="pic")return{q:T("Which picture shows the palace before 1755?","Que imagem mostra o palácio antes de 1755?"),choices:["","","",""],pics:["media:paco_before_1755","media:paco_gallery_2","media:paco_gallery_1","media:paco_gallery_3"],ok:0,why:T("The tower at the corner is the Torreão.","A torre do canto é o Torreão.")};
+  return kindWords(b,"Knowledge Check")}
+/* a tap in a quiz: an answer (once a question), Next question, Try again; only that quiz is drawn again */
+ph.addEventListener("click",function(e){var t=e.target,box=t.closest&&t.closest("[data-kq]");if(!box||!box.dataset.kq)return;var id=box.dataset.kq,K=ui.kq=ui.kq||{},st=K[id]||(K[id]={i:0,sel:-1,right:0}),a=t.closest("[data-kqa]");
+  if(a&&st.sel<0){st.sel=+a.dataset.kqa;if(a.dataset.ok)st.right++}else if(t.closest("[data-kqnext]")){st.i++;st.sel=-1}else if(t.closest("[data-kqretry]"))K[id]={i:0,sel:-1,right:0};else return;
+  box.outerHTML=kqHtml(kqWordsOf(id),id,kopt("Knowledge Check","qtype"))});
+/* the self-test's signature: the quiz at its end (its score and Try again follow their rows) */
+on("modelSig.before",function(cx){var keep=ui.kq,qt=kopt("Knowledge Check","qtype"),w=kqWordsOf("sig");ui.kq={sig:{i:kqQuestions(w).length-1,sel:0,right:1}};try{cx.kqEnd=kqHtml(w,"sig",qt)}finally{ui.kq=keep}});
+on("modelSig.sig",function(s,cx){return s+(cx.kqEnd||"")});
+/* the Wall Locator (merge P6.0, H5): the wall's places (D.wall.pois, P4.1) at their positions along the wall; this place's mark lit and
+   named This place (a child of its mark, above the strip); the visitor's own place a person mark named You are here (under the strip, only
+   while the camera sees this wall: visitorAlongWall, world/wall.js). Neighbours: the places beside this one in the wall's order, by name.
+   Unity: WallLocatorBlockView over WallConfigData's positions and the AR camera's pose */
+function wallLocatorHtml(look){var w=(D.wall.plane||{}).w||1,ps=(D.wall.pois||[]).slice().sort(function(a,b){return a.pos.x-b.pos.x}),here=ui.m.poi||"painting",mi=ps.findIndex(function(p){return p.point===here}),me=ps[mi];
+  var at=function(f){return Math.max(0,Math.min(100,f*100))},end=function(x){return x<15?"start":x>85?"end":""};
+  if(look==="neighbours"){var nb=function(p,dir){return'<span>'+(p?(dir<0?"&#8592; ":"")+esc(L(p.name))+(dir>0?" &#8594;":""):"")+'</span>'};
+    return'<div class="nbrs">'+nb(ps[mi-1],-1)+'<b>'+(me?esc(L(me.name)):"")+'</b>'+nb(mi>=0?ps[mi+1]:null,1)+'</div>'}
+  var h=ps.map(function(p){var x=at(p.pos.x/w),mine=p===me,e=end(x);return'<i class="wloc__mark'+(mine?" wloc__mark--this":"")+'" data-wloc="'+esc(p.id)+'" style="left:'+x.toFixed(1)+'%">'+(mine?'<span class="wloc__name'+(e?" wloc__name--"+e:"")+'">'+TXH("wall_locator_this")+'</span>':"")+'</i>'}).join("");
+  var you=visitorAlongWall();if(you!=null){var y=at(you),ey=end(y);h+='<span class="wloc__you'+(ey?" wloc__you--"+ey:"")+'" data-wloc="you" style="left:'+y.toFixed(1)+'%">'+uiIcon("user")+'<span class="wloc__name">'+TXH("wall_locator_you")+'</span></span>'}
+  return'<div class="wloc"><span class="wloc__track"></span>'+h+'</div>'}
+/* a recording's chapters (merge P6.0, H3; the Audio Guide and the Video's page): List rows (the list component, a row per chapter, its time
+   at its end) or Chips on a row that scrolls; a tap starts the player. Unity: the chapters' ListRowView / ChipView */
+function chaptersHtml(look,chs){if(look==="off"||!chs||!chs.length)return"";var rows=look!=="chips";
+  return'<div class="achap achap--'+(rows?"rows":"chips")+'"><small class="achap__label">'+TXH("video_chapters")+'</small>'+(rows?compHtml("list",{label:TXT("video_chapters"),rows:chs.map(function(c,i){return{title:L(c[1]),trail:{meta:c[0]},button:true,attrs:' data-achap="'+i+'"'}})}):
+    compHtml("chipRow",{layout:"scroll",chips:chs.map(function(c,i){return compHtml("chip",{kind:"suggestion",label:L(c[1]),value:c[0],attrs:' data-achap="'+i+'"'})})}))+'</div>'}
 /* guidance round 16: a block's words as the guide's automatic tour reads them (guide/autotour.js), in one language, from the same place the
    preview draws them: a title, a text (its back on a flip card), the facts as [label, value], the events as [date, words], a caption and a
    count, a question and its choices, the rows of practical info, the dialogue's lines, a before and after's two labels. A kind with no
@@ -125,16 +177,14 @@ function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang
   if(k==="Poll")return{q:x(w.q),choices:(w.choices||[]).map(x)};
   if(k==="Practical Info")return{rows:(w.rows||[]).map(function(r){return[x(r[0]),x(r[1])]})};
   if(k==="Dialogue")return{lines:(w.lines||[]).map(x)};
-  if(k==="Status")return{text:x(w.state)+(w.year?", "+w.year:"")};
+  if(k==="Status")return{text:x(D.words.tx["status_"+(w.step||"lost")])+(w.year?", "+w.year:"")};
   if(k==="Compare Points")return{points:(w.points||[]).map(x)};
   if(k==="Before and After"){var ba=b.c&&b.c.blabel?b.c:dc.before_after||{};return{labels:[x(ba.blabel),x(ba.alabel)]}}
   if(k==="Video")return{cap:x((b.c&&b.c.cap)||(dc.video||{}).cap).replace(/\s*·\s*\d+:\d+\s*$/,"")};
   if(k==="Audio Guide")return{cap:x((b.c&&b.c.cap)||(dc.audio||{}).cap).replace(/\s*·\s*\d+:\d+\s*$/,"")};
   return{}}
 var KPREV={
- "Status":function(b){var sw=kindWords(b,"Status"),lv=["status_intact","status_altered","status_damaged","status_ruin","status_lost"].map(function(k){return D.words.tx[k]});
-   if(kopt("Status","look")==="scale")return '<div class="bt">'+TXH("status_heading")+'</div><div class="scale5">'+lv.map(function(l,i){return'<span class="'+(i===4?"on":"")+'">'+esc(L(l))+'</span>'}).join("")+'</div>';
-   return '<div class="bt">'+TXH("status_heading")+'</div><div class="ringrow">'+ring(100,"var(--ts-family-play)")+'<div><b>'+esc(L(sw.state))+'</b><span>'+esc(fmt(TXT("status_percent"),100))+' · '+esc(sw.year)+'</span></div></div>'},
+ "Status":function(b){var sw=kindWords(b,"Status");var lk=kopt("Status","look");return '<div class="bt">'+TXH("status_heading")+'</div>'+conditionHtml(sw.step,lk,lk==="ring"?sw.year||"":"")},
  "Quick Facts":function(b){var lk=kopt("Quick Facts","look"),cat=kopt("Quick Facts","cat"),qw=kindWords(b,"Quick Facts"),f=(qw.facts||[]).map(function(x){return[L(x[0]),L(x[1])]});
    if(cat!=="no"&&qw.cat)f.unshift([TXT("facts_category"),L(qw.cat)+(cat==="catlevel"?" · "+TXT("facts_level_demo"):"")]);
    if(lk==="chips")return '<div class="qchips">'+f.map(function(x){return'<span><small>'+esc(x[0])+'</small>'+esc(x[1])+'</span>'}).join("")+'</div>';
@@ -152,20 +202,16 @@ var KPREV={
    if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,"media:paco_gallery_2"]);
    if(kopt("Timeline","look")==="vertical")return '<div class="tl">'+ev.map(function(e){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>';
    return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}))},
- "Compare Points":function(b){var cp=kindWords(b,"Compare Points").points||[];return '<div class="bt">'+TXH("compare_heading")+'</div><div class="cmp"><div>'+ring(100,"var(--ts-family-play)")+'<b>'+esc(L(cp[0]||""))+'</b></div><div>'+ring(20,"var(--ts-family-media)")+'<b>'+esc(L(cp[1]||""))+'</b></div></div>'},
- "Dialogue":function(b){var dw=kindWords(b,"Dialogue").lines||[];return '<div class="dlg"><p class="them">'+esc(L(dw[0]||""))+'</p><p class="you"><small>'+TXH("dialogue_you")+'</small>'+esc(L(dw[1]||""))+'</p><div class="dopts"><button type="button">'+esc(L(T("Ask about the opera","Perguntar pela ópera")))+'</button><button type="button">'+TXH("dialogue_continue")+'</button></div></div>'},
+ "Compare Points":function(b){var w=kindWords(b,"Compare Points"),lk=kopt("Compare Points","look"),st=w.steps||[];return '<div class="bt">'+TXH("compare_heading")+'</div><div class="cmp cmp--'+lk+'">'+(w.points||[]).map(function(p,i){return'<div class="cmp__pt"><b class="cond__name">'+esc(L(p))+'</b>'+conditionHtml(st[i],lk,lk==="ring"?TXT("status_heading"):"")+'</div>'}).join("")+'</div>'},
+ "Dialogue":function(b){var dw=kindWords(b,"Dialogue").lines||[];return '<div class="dlg"><p class="dlg-them">'+esc(L(dw[0]||""))+'</p><p class="dlg-you"><small>'+TXH("dialogue_you")+'</small>'+esc(L(dw[1]||""))+'</p><div class="dopts"><button type="button">'+esc(L(T("Ask about the opera","Perguntar pela ópera")))+'</button><button type="button">'+TXH("dialogue_continue")+'</button></div></div>'},
  "Gallery":function(b){var all=kopt("Gallery","from")==="all",gw=kindWords(b,"Gallery"),pt=b&&b.point||null;return galleryHtml(kstyle("Gallery","carousel"),{imgs:gw.imgs||galleryPics(pt),point:pt||""},true)+'<div class="fmt">'+esc(fmt(TXT("gallery_count"),all?9:gw.n||4))+(gw.cap?" · "+esc(L(gw.cap)):"")+(all?" · "+esc(L(T("every picture on the card","todas as imagens do cartão"))):"")+'</div>'},
  "Before and After":function(b){return renderEl("before_after",kstyle("Before and After","before_after"),b&&b.c||{},0,true)},
- "Hotspot Image":function(){return renderEl("hotspot",kstyle("Hotspot Image","hotspot"),{},0,true)},
+ "Hotspot Image":function(b){return renderEl("hotspot",kstyle("Hotspot Image","hotspot"),{spots:kindWords(b,"Hotspot Image").spots},0,true)},
  "Video":function(){return renderEl("video",kstyle("Video","video"),{},0,true)},
  "3D Model":function(b){return renderEl("model_3d",kstyle("3D Model","model_3d"),b&&b.c?Object.assign({key:b.id},b.c):{},0,true)},
  "360 Panorama":function(b){return renderEl("panorama",kstyle("360 Panorama","panorama"),b&&b.c?Object.assign({key:b.id},b.c):{},0,true)},
- "Audio Guide":function(){return renderEl("audio",kstyle("Audio Guide","audio"),{},0,true)+(kopt("Audio Guide","chapters")==="true"?'<div class="achap"><small>'+TXH("video_chapters")+'</small><button type="button">0:00 '+esc(L(T("The river palace","O palácio do rio")))+'</button><button type="button">1:20 '+esc(L(T("The opera","A ópera")))+'</button><button type="button">2:30 1755</button></div>':"")},
- "Knowledge Check":function(b){var t=kopt("Knowledge Check","qtype"),late=kopt("Knowledge Check","appears")==="read",h;
-   if(t==="tf")h='<div class="kq tf"><div class="tfcard">'+esc(L(T("The opera house stood for only seven months.","A ópera durou apenas sete meses.")))+'</div><div class="tfb"><button type="button" data-ok="1">'+TXH("knowledge_true")+'</button><button type="button">'+TXH("knowledge_false")+'</button></div><small>'+TXH("knowledge_swipe_hint")+'</small></div>';
-   else if(t==="pic")h='<div class="kq"><b>'+esc(L(T("Which picture shows the palace before 1755?","Que imagem mostra o palácio antes de 1755?")))+'</b><div class="kpic"><button type="button" data-ok="1">'+tilePic("media:paco_before_1755")+'</button><button type="button">'+tilePic("media:paco_gallery_2")+'</button><button type="button">'+tilePic("media:paco_gallery_1")+'</button><button type="button">'+tilePic("media:paco_gallery_3")+'</button></div></div>';
-   else h=kqHtml(kindWords(b,"Knowledge Check"));
-   return '<div class="bt">'+TXH("knowledge_check_heading")+' · '+esc(fmt(TXT("knowledge_question_of"),1,3))+'</div>'+h},
+ "Audio Guide":function(b){return renderEl("audio",kstyle("Audio Guide","audio"),{},0,true)+chaptersHtml(kopt("Audio Guide","chapters"),kindWords(b,"Audio Guide").chapters)},
+ "Knowledge Check":function(b){var id=b&&b.id||"";return '<div class="bt">'+TXH("knowledge_check_heading")+'</div>'+kqHtml(kqWordsOf(id),id,kopt("Knowledge Check","qtype"))},
  "Poll":function(b){var pw=kindWords(b,"Poll");return '<div class="poll"><b>'+esc(L(pw.q))+'</b>'+(pw.choices||[]).map(function(c){return'<button type="button">'+esc(L(c))+'</button>'}).join("")+'</div>'},
  /* Collect: the album's face on the card (screen/album.js, call 14): the wall's one collection, its count; the place is in it once its card
    opened (In your story), its button opens the album */
@@ -173,8 +219,7 @@ var KPREV={
  "Feedback":function(){if(kopt("Feedback","answer")==="stars")return '<div class="fbk"><b>'+TXH("feedback_stars_question")+'</b><div class="stars">'+[1,2,3,4,5].map(function(n){return'<button type="button" aria-label="'+esc(fmt(TXT("feedback_star"),n,5))+'">&#9734;</button>'}).join("")+'</div></div>';
    return '<div class="fbk"><b>'+TXH("feedback_thumbs_question")+'</b><div class="thumbs2"><button type="button">&#128077; '+TXH("feedback_thumb_up")+'</button><button type="button">&#128078; '+TXH("feedback_thumb_down")+'</button></div></div>'},
  "Place In AR":function(){return '<div class="placear">'+compHtml("media",{cls:"arstill",bg:mediaSrc("media:paco_gallery_1"),wide:true})+'<button type="button" class="arfocal">'+TXH("place_in_ar_button")+'</button><small>'+TXH("place_in_ar_not_localised")+'</small></div>'},
- "Wall Locator":function(){if(kopt("Wall Locator","look")==="neighbours")return '<div class="bt">'+TXH("wall_locator_heading")+'</div><div class="nbrs"><span>&#8592; Lisbon Cathedral</span><b>The Ribeira Palace</b><span>St George\'s Castle &#8594;</span></div>';
-   return '<div class="bt">'+TXH("wall_locator_heading")+'</div><div class="wstrip"><i style="left:12%"></i><i style="left:34%"></i><i class="me" style="left:58%"></i><i style="left:81%"></i><em style="left:46%">'+TXH("wall_locator_you")+'</em></div>'},
+ "Wall Locator":function(){return '<div class="bt">'+TXH("wall_locator_heading")+'</div>'+wallLocatorHtml(kopt("Wall Locator","look"))},
  "Today Map":function(){var h=kopt("Today Map","look")==="thennow"?'<div class="tnmap"><div><small>'+TXH("today_map_then")+'</small>'+tilePic("media:paco_gallery_3")+'</div><div><small>'+TXH("today_map_now")+'</small>'+renderEl("map",defStyle("map"),{},0,true)+'</div></div>':renderEl("map",defStyle("map"),{},0,true);
    return '<div class="bt">'+TXH("today_map_heading")+'</div>'+h+'<div class="fmt">'+esc(fmt(TXT("today_map_coordinates"),"38.7075","-9.1364"))+'</div>'},
  "Related":function(){var from=kopt("Related","from"),pts=from==="category"?["Ajuda Palace","Necessidades Palace","Queluz Palace"]:from==="nearest"?["Lisbon Cathedral","The Camera","St George's Castle"]:["Lisbon Cathedral","St George's Castle"];
@@ -224,13 +269,15 @@ KOPT.Header=KOPT.Header.filter(function(o){return o[0]!=="listen"});delete D.car
    Tap and Open Row ring its Open Row; Page chrome, Breadcrumb and Previous / Next open its page at that part. One builder for every
    kind (blockRowDemo); the rows made in editor/card-tab.js (Entrance, Open Row, Page chrome) use it too. Unity: the row's preview
    action opens the reference card at that block (CardTestInput.IntoReach) ----- */
-var KOPT_PAGE={Story:["layout"],Video:["captions"],"Knowledge Check":["score","retry"],"3D Model":["room"]};
+var KOPT_PAGE={Story:["layout"],Video:["captions"],"3D Model":["room"]};
 function blockAt(kind){if(kind==="Header")return{view:"main",sel:".hero"};var b=D.poi.card.filter(function(x){return x.kind===kind})[0],v="main";
   if(!b){b=LAB.demoCard.filter(function(x){return x.kind===kind})[0];v="democard"}return{view:v,sel:(b?'[data-ref="b:'+b.id+'"]|':"")+'[data-ref="sec:'+secOfKind(kind)+'"]'}}
 function blockRowDemo(kind,field){var o=field.indexOf("o.")===0?field.slice(2):null,first=function(){return blockAt(kind).sel.split("|")[0]};
   if(o&&(KOPT_PAGE[kind]||[]).indexOf(o)>=0)return{page:kind,wait:0,ring:{layout:".chapbar|.pg .blk",captions:".vcap|.vplayer",room:".arfocal|.pg .blk",score:".kscore|.pg .blk",retry:".ubtn2|.pg .blk"}[o]};
   if(field==="chrome"||field==="crumb")return{page:kind,wait:0,ring:field==="crumb"?".scr > .ts-topbar .ts-topbar__mid|.scr > .ts-topbar":".scr > .ts-topbar"};
   if(field==="prevnext")return{page:kind,wait:0,scroll:".ts-pagefoot|.pg",ring:".ts-pagefoot|.pg"};
+  /* the quiz's Score and Retry: the quiz answered to its end, its foot ringed */
+  if(kind==="Knowledge Check"&&(o==="score"||o==="retry"))return{block:kind,wait:0,ringAfter:60,act:function(){var b=D.poi.card.concat(LAB.demoCard).filter(function(x){return x.kind===kind})[0];if(!b)return;(ui.kq=ui.kq||{})[b.id]={i:kqQuestions(kqWordsOf(b.id)).length-1,sel:0,right:1};renderPhone(false)},ring:function(){return first()+" .kq__foot|"+blockAt(kind).sel}};
   var sp={block:kind,wait:0};
   if(field==="enter"){sp.act=function(){var e=phFind(blockAt(kind).sel);if(e)replayIn(e)};sp.ringAfter=60}
   if(field==="tap"||field==="orow")sp.ring=sp.scroll=function(){return first()+" .ts-openrow|"+blockAt(kind).sel};

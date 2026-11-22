@@ -4,7 +4,7 @@
  },
  "src/card/blocks.css": {
   "mask": 2,
-  "transform: translate (use the translate property)": 3
+  "transform: translate (use the translate property)": 1
  },
  "src/card/card-base.css": {
   "3D rotate": 2,

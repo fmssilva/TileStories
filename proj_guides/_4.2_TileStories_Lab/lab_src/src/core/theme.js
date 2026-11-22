@@ -28,6 +28,7 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-radius-l",value:"20px"},{name:"--ts-radius-xl",value:"30px"},{name:"--ts-radius-round",value:"50%"},{name:"--ts-space-1",value:"4px"},
     {name:"--ts-space-2",value:"8px"},{name:"--ts-space-3",value:"12px"},{name:"--ts-space-4",value:"16px"},{name:"--ts-space-5",value:"24px"},
     {name:"--ts-space-6",value:"32px"},{name:"--ts-touch-target",value:"48px",proposed:true,note:"call 15 B1: Unity's CardTokens.uss value, moved up into the theme"},
+    {name:"--ts-tap-slop",value:"10px",proposed:true,awaiting:true,note:"call 16 (BLOCKS_MAP decision 2): a tap is a move under 10 px, a fixed rule; every gesture host (3D, 360) reads it, so a drag never opens or taps",unity:"ThemeAsset length; TapSlopRule"},
     {name:"--ts-size-display",value:"28px",proposed:true},{name:"--ts-size-chip",value:"15px",proposed:true},
     {name:"--ts-size-eyebrow",value:"13px",proposed:true,note:"the 13 pt floor"},{name:"--ts-size-title-large",value:"32px",proposed:true},
     {name:"--ts-outline-width",value:"0px",proposed:true},
@@ -441,6 +442,9 @@ function wallThemeAt(opts){var r={};THEME_PICKS.forEach(function(k){var cell=SCO
 function wallTheme(){return wallThemeAt(scopeNow())}
 // A token's value as the phone resolves it now (the look, the mode, the knobs, Reduced): what a script reads in place of a literal
 function themeVar(name){return getComputedStyle(ph).getPropertyValue(name).trim()}
+// A tap or a drag: a pointer that moved less than the tap slop (--ts-tap-slop, a fixed rule) is a tap; every gesture host asks this.
+// Unity: TapSlopRule.IsDrag(delta) over the ThemeAsset's length
+function tapMoved(dx,dy){return Math.hypot(dx,dy)>=(parseFloat(themeVar("--ts-tap-slop"))||0)}
 // A duration token in ms (a script's animate() or its frame loop reads its length here: Reduced and Cuts reach it)
 function themeMs(name){var v=themeVar(name),n=parseFloat(v)||0;return/ms$/.test(v)?n:n*1000}
 /* the font library (Unity: FontKeyLibrary): a key -> the face the Lab draws it with and Unity's file */

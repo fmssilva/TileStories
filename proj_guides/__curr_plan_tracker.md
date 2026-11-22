@@ -1,32 +1,31 @@
-# Plan tracker: Lab round P5.3 (the reds left, then the Media Library v0)
+# Plan tracker: Lab round P6.0 (the blocks' plan, then the High batch)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P5.3". HEAD cb9502c. Scratch: `...scratchpad\p53\`.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P6.0". HEAD 21e9fd7. Scratch: `...scratchpad\p60\`.
 
 ## Step 1 (short)
-- **The record** (`D.media[]`, one per file the Lab uses; Unity: `MediaRecord` entries in a per-wall `MediaLibrary` asset):
-  `{id, kind (picture / model / panorama / voice set / music / camera stand-in), name, file, size, home, source {by, from, url},
-  licence, credit, ai {used, tool, prompt, when}, evidence {kind record | reconstruction, certainty high | medium | low, how (words)},
-  lods [{level, size}], moves, still (media:<id>), review (draft / review / approved), tier (essential / full / showcase / none),
-  focus [x, y] (pictures)}`. The disclosure label is a fixed rule over evidence and AI (`mediaLabel`), shown on the record.
-- **Uses read today** (by key into `IMG`, `MODEL_LIB`, `PANO_LIB`, `WALLS`): the card's blocks (`b_ba` before/after, `b_3d`
-  model/fallback, `b_360` pano, Gallery `imgs`, Timeline events' picture), story rows (`img`, `before`, `after`, `imgs`),
-  the hero (`pic`, `pic2`), the points' cards (`POINTS.*`), the terms page, the demo samples, the walls' photos, and the code's
-  own picks (`IMG.g1` ...). All move onto `media:<id>`, resolved only by `mediaSrc(ref)`; `IMG`, `ASSETS`, `MODEL_LIB`'s file and
-  `PANO_LIB` go (no alias).
-- **The reds' plan:** test11v (a) the mutation finds the declared budget by pattern and fails when it cannot; (b) rerun alone;
-  test9l the 4 scenes (trace) and the owner path; the guide self-test's From the card (trace); reruns alone.
+- STEP A's plan: `p60\P6_PLAN.md` (round 23's items re-checked with captures `p60\before\`, the batches P6.0-P6.6), copied into the
+  merge plan's "P6.0 done".
+- The two build checks: `tools/block_check.js` in `build.py`'s checks, over the reach table `tests/reachblocks.js` (one entry per
+  block kind: its parts' values, CSS homes and drawing functions) and the ratchet `tools/block_ratchet.json` (kinds not rebuilt yet).
+- The High batch, each at its lowest owner: `--ts-tap-slop` (theme, PROPOSED) read by every gesture host; the gesture kinds' Tap
+  default Only the Open Row; the hotspot pin's note and chosen state; the audio player in two rows on the components; the quiz on
+  the Choice component (explanation line, Next question); the Wall Locator from the wall's positions; one condition part for
+  Status and Compare.
 
 ## Steps
-- [x] A1. test11v [build]: the mutation lowers the declared budget whatever its number, and fails if it finds none. [library]: green alone (18 pass).
-- [x] A2. test9l: the 4 scenes' "no Opening message": the 360 block's `data-start` (its heading) matched Start's `[data-start]`, so the scene's touch opened the 360 block's page; the attribute is `data-heading`, the scene taps `[data-start="go"]`. The owner path brought to App › 1.3 › Onboarding. 48 pass, 0 fail.
-- [x] A3. Guide self-test bad=1: `atSrc()` with no point compared `undefined` to the open point, so before the written tour was recorded (the self-test's boot) it read From the card; it now defaults to the open point. bad=0.
-- [x] A4. Reruns alone (p53/runB): test9x 26/1 ([voice] green; [tap here] the known solver red), test9da 64/3 (the voice tap green; Azu over words at g5/g1, frame-rate bound), test9h 38/2 ([room] known; How does this work? 2108 px² over words, new, timing), test9f 58/2, test9k 49/2 (known).
-- [x] B1. `src/core/media.js` (records, pure rules) + `src/media/library.js` (phone label, How we know, Library rows): `D.media` records, `mediaRec`, `mediaSrc`, `mediaLabel`, `mediaRefs` (every use), `mediaProblems` (unapproved with a pack tier, moving without a still), `MEDIA_FIELDS`.
-- [x] B2. Move every use onto `media:<id>` (content, hero, terms, demo, walls, code picks); `IMG` / `ASSETS` gone; pickers list records.
-- [x] B3. The build check `tools/media_check.js` (warns in the Lab; `python build.py --published` fails).
-- [x] B4. The Reconstruction label component (`components/messages.js`, a badge) + How we know sheet on every reconstruction (the card's 3D block and the Then picture, the model on the wall).
-- [x] B5. Library tab: 5.1 All media (every record, its audits, a record open and edited), the Ready for visitors line, 5.5's pack meter; 3.3.4 links.
-- [x] B6. Ride-alongs: On tap's second row; labels clear of the wall's model; "Starting angle"; the gallery's focus point (3.3.4 › Gallery); the Map and directions TODO retagged.
-- [x] B7. Look: captures (Premium / Playful x light / dark; the Editor dark) in p53\shots.
-- [x] B8. Tests: test12b 19/0 ([records] [label] [ready] [still] [ontap] [focus]), each MUTATE red; reruns alone: test12a, test11z, test11y, test11x, test10z, test11v, test9l green, test8j red at HEAD too; self-tests bad=0 on every tab (card, guide, library, places+global+app+exp, words). Reds and their causes: p53/REDS.md.
-- [x] B9. Docs: EDITOR_INDEX v2.10.0, PROTOTYPE_STRUCTURE, README, merge plan "P5.3 done", this tracker.
+- [x] A1. Build green at HEAD; captures before (`p60\before\`), metrics; round 23 re-checked (a read-only Sonnet subagent for the
+  Medium / Low code evidence); `P6_PLAN.md` written.
+- [x] R1. Ride-along: the three records approved (`core/media.js`); test12b's [ready] sets a record unapproved itself; `build.py --published` passes.
+- [x] B1. The build checks: `tests/reachblocks.js`, `tools/block_check.js`, `tools/block_ratchet.json`, `build.py` CHECKS; the reach test reads the table.
+- [x] B2. H1: `--ts-tap-slop` (10 px), model / panorama / hotspot read it; 3D, 360, Hotspot default Tap = Only the Open Row.
+- [x] B3. H2: Hotspot pins: a tap shows its note (words in the block's content), the pin chosen; Pin look option (Library › 5.2, the element's look).
+- [x] B4. H3: the Audio player in two rows (Play, title and time, speed chip; the bar), captions below; chapters as rows (or chips).
+- [x] B5. H4: Knowledge Check on Choice: marks, explanation line, Next question, the counter, score.
+- [x] B6. H5: Wall Locator from the wall's positions: "This place" on the lit mark, "You" (person icon) on the visitor's; Neighbours by the wall's order.
+- [x] B7. H6: the condition part (scale default, ring counting what survives, a caption) in Status and Compare.
+- [x] B8. Ride-along: the Dialogue's "You" bubble (class collision with the You screen's `.you`).
+- [x] B9. Look: before / after mosaics (Premium, Playful, light, dark, PT, text L), in use; the Editor's new rows on the dark skin.
+- [x] B10. Tests: the new file (one section per High block, [literal], [reach]) and MUTATE=1; reruns alone: test12b, test12a, test11z, test10z, test8j, the blocks' own tests; self-tests (every tab) bad=0.
+- [x] B11. Docs: EDITOR_INDEX v2.11.0, PROTOTYPE_STRUCTURE, README (tests), merge plan "P6.0 done", this tracker.
+- [x] B12. Call 65 (the developer's addition): the [reuse] build check (`tools/block_check.js`, the json's `reuse` half) and App › 1.2 › Components' Used by N blocks (`editor/app-tab.js`); test12c [reuse] and its mutation; docs.
+- [ ] B13. test9w: two reds this round caused ([today]'s Poll part, [pause]'s scroll; green at HEAD): trace and fix (p60\HANDOFF.md).

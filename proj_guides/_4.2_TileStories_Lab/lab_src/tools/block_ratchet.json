@@ -1,0 +1,17 @@
+{
+ "literal": {
+  "Actions": 2,
+  "Collect": 2,
+  "Inline": 1,
+  "Story": 1
+ },
+ "reuse": {
+  "Actions": 7,
+  "Collect": 3,
+  "Dialogue": 3,
+  "Feedback": 5,
+  "Place In AR": 1,
+  "Poll": 3,
+  "Story": 2
+ }
+}

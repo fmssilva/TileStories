@@ -54,7 +54,7 @@ on("renderPhone.after",function(){panoMountAll()});
 /* ----- the gestures: a drag turns it (inline: once it has gone across, so a vertical swipe still scrolls the card), the wheel zooms ----- */
 ph.addEventListener("pointerdown",function(e){var h=e.target.closest&&e.target.closest("[data-pano]");if(!h||e.target.closest("button"))return;try{h.setPointerCapture(e.pointerId)}catch(x){}
   var cfg=panoCfg(JSON.parse(h.dataset.cfg||"{}")),st=panoState(cfg),x0=e.clientX,y0=e.clientY,k=ph.getBoundingClientRect().width/ph.offsetWidth,moved=false;
-  var mv=function(ev){var dx=(ev.clientX-x0)/k,dy=(ev.clientY-y0)/k;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;x0=ev.clientX;y0=ev.clientY;var n=panoView(st,dx,h.dataset.pano==="full"?dy:0);st.yaw=n.yaw;st.pitch=n.pitch;panoRedraw(cfg.key)},
+  var mv=function(ev){var dx=(ev.clientX-x0)/k,dy=(ev.clientY-y0)/k;if(!moved&&!tapMoved(dx,dy))return;moved=true;x0=ev.clientX;y0=ev.clientY;var n=panoView(st,dx,h.dataset.pano==="full"?dy:0);st.yaw=n.yaw;st.pitch=n.pitch;panoRedraw(cfg.key)},
     up=function(){h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);if(moved){h.dataset.dragged="1";feedback("slide")}};
   h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)},true);
 ph.addEventListener("wheel",function(e){var h=e.target.closest&&e.target.closest("[data-pano]");if(!h)return;e.preventDefault();var cfg=panoCfg(JSON.parse(h.dataset.cfg||"{}")),st=panoState(cfg),n=panoZoomBy(st,e.deltaY<0?1/1.1:1.1);st.fov=n.fov;panoRedraw(cfg.key)},{passive:false});

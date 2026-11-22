@@ -46,7 +46,7 @@ function gaGame(o){var B=G.gd&&G.gd.bt,l=langNow().lang,inTour=G.on&&!(G.te&&G.t
   scr.querySelectorAll(".kq,.poll").forEach(function(el){if(best)return;var blk=el.closest('[data-ref^="b:"]'),bid=blk?blk.dataset.ref.slice(2):ui.view==="kpage"?(D.poi.card.filter(function(x){return x.kind===ui.pageKind})[0]||{}).id:null;if(!bid)return;
     if(inTour&&(!st||st.ref!=="b:"+bid))return;var r=el.getBoundingClientRect();if(!r.height||Math.min(r.bottom,sr.bottom)-Math.max(r.top,sr.top)<r.height*.5)return;
     var poll=el.classList.contains("poll"),key=poi+"|"+bid;if(poll?G.ga.polled[key]:G.te&&G.te.played[key])return;var idle=!poll&&!inTour&&!G.ga.started[key];if(idle&&!(o&&o.any))return;
-    var bs=[].slice.call(el.querySelectorAll(":scope > button:not(.ga-chip), .tfb > button, .kpic > button")),qt=el.querySelector("b,.tfcard");
+    var bs=[].slice.call(el.querySelectorAll(":scope > button:not(.ga-chip), .ts-choice > button")),qt=el.querySelector("b,.tfcard");
     best={kind:poll?"poll":"kc",el:el,bid:bid,poi:poi,label:poll?"the card's poll":"the card's quiz",key:(poll?"poll:":"kc:")+key,q:qt?qt.textContent.trim():"",opts:bs.map(function(b){return b.textContent.trim()}),ok:poll?-1:bs.findIndex(function(b){return!!b.dataset.ok}),why:"",hint:"",answered:false,lad:G.ga.lad[(poll?"poll:":"kc:")+key]||(G.ga.lad[(poll?"poll:":"kc:")+key]={})}});
   if(best&&best.kind==="poll")best.q="";if(best)best.idle=best.kind==="kc"&&!inTour&&!G.ga.started[best.poi+"|"+best.bid];return best}
 function gaLadOf(B,id){var o=B.gaLad||(B.gaLad={});return o[id]||(o[id]={})}

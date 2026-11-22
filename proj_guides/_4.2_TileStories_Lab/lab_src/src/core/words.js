@@ -419,7 +419,7 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
   ["tour_word_nopes1", "gd:i:dontsay", "On the result card: one false alarm.", "1 false alarm", "1 alarme falso", "", "False taps (one)"],
   ["demo_choice_1", "s3e", "The Choice Point's demo screen: its first choice.", "Follow the king", "Seguir o rei", "", "Choice Point demo · first"],
   ["demo_choice_2", "s3e", "The Choice Point's demo screen: its second choice.", "Follow the library", "Seguir a biblioteca", "", "Choice Point demo · second"],
-  ["status_intact", "bd:Status", "The Status block's first level.", "Intact", "Intacto", "", "Level 1"],
+  ["wall_locator_this", "bd:Wall Locator", "Wall Locator, Strip: the name on this place's own mark (PROPOSED for CardStrings).", "This place", "Este local", "", "This-place mark"], ["status_intact", "bd:Status", "The Status block's first level.", "Intact", "Intacto", "", "Level 1"],
   ["status_altered", "bd:Status", "The Status block's second level.", "Altered", "Alterado", "", "Level 2"],
   ["status_damaged", "bd:Status", "The Status block's third level.", "Damaged", "Danificado", "", "Level 3"],
   ["status_ruin", "bd:Status", "The Status block's fourth level.", "Ruin", "Ruína", "", "Level 4"],

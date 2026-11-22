@@ -39,10 +39,10 @@ D.media=[
   mRec({id:"paco_before_1755",kind:"picture",name:"The square before the 1755 earthquake",file:"assets/paco_before_1755.jpg",size:87337,tier:"essential",
     source:{by:"Unknown",from:"Wikimedia Commons",url:COMMONS+"Terreiro_do_Pa%C3%A7o_antes_do_Terramoto_de_1755.png"},licence:"Public domain",credit:"Anonymous",
     evidence:{kind:"reconstruction",sure:"medium",how:T("An anonymous view of the square before the earthquake. Its maker and its date are not known, so it is a reconstruction: its palace front agrees with the painting of 1662 and the print of 1687.","Uma vista anónima da praça antes do terramoto. Não se sabe quem a fez nem quando, por isso é uma reconstituição: a frente do paço concorda com a pintura de 1662 e a gravura de 1687.")}}),
-  mRec({id:"azulejo_arch",kind:"model",name:"Azulejo arch (a stand-in)",file:"assets/media/azulejo_arch.glb",size:15476,tier:"showcase",review:"review",moves:true,still:"media:paco_before_1755",
+  mRec({id:"azulejo_arch",kind:"model",name:"Azulejo arch (a stand-in)",file:"assets/media/azulejo_arch.glb",size:15476,tier:"showcase",review:"approved",moves:true,still:"media:paco_before_1755",
     lods:[{level:"LOD0",size:15476}],source:{by:"Unity's sample (TileStories/CardMedia/models)",from:"the framework",url:""},licence:"The project's own",credit:"TileStories",
     evidence:{kind:"reconstruction",sure:"low",how:T("A stand-in for the lost palace: an arch from the framework's samples, not the palace itself. The heritage model will come from a partner's reconstruction.","Um substituto do paço perdido: um arco das amostras da framework, não o próprio paço. O modelo patrimonial virá da reconstituição de um parceiro.")}}),
-  mRec({id:"tiled_room_360",kind:"panorama",name:"Tiled room (a sample)",file:"assets/media/tiled_room_360.jpg",size:289114,review:"draft",tier:"full",
+  mRec({id:"tiled_room_360",kind:"panorama",name:"Tiled room (a sample)",file:"assets/media/tiled_room_360.jpg",size:289114,review:"approved",tier:"full",
     source:{by:"Unity's sample (TileStories/CardMedia)",from:"the framework",url:""},licence:"The project's own",credit:"TileStories",
     evidence:{kind:"record",sure:"high",how:T("A sample panorama of a tiled room, not a room of the palace.","Um panorama de amostra de uma sala azulejada, não uma sala do paço.")}}),
   mRec({id:"wall_lisbon_1755",kind:"stand",name:"Lisbon before 1755 (the camera's stand-in)",file:"assets/wall/lisbon_1755.jpg",size:292624,tier:"none",home:"_wall",
@@ -55,7 +55,7 @@ D.media=[
   mRec({id:"voice_azure_ryan_duarte",kind:"voice",name:"Ryan · Duarte (Azure)",file:"voicebench/out/azure-ryan-duarte/",size:46039517,home:"guide",set:"azure-ryan-duarte",
     source:{by:"The guide's written lines",from:"Azure Speech",url:""},licence:"Azure Speech terms (neural voices)",credit:"Voices: Microsoft Azure",
     ai:{used:true,tool:"Azure Speech, neural voices en-GB-RyanNeural and pt-PT-DuarteNeural",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}}),
-  mRec({id:"voice_eleven",kind:"voice",name:"ElevenLabs set",file:"voicebench/out/eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy/",size:2895717,home:"guide",review:"review",set:"eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy",
+  mRec({id:"voice_eleven",kind:"voice",name:"ElevenLabs set",file:"voicebench/out/eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy/",size:2895717,home:"guide",review:"approved",set:"eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy",
     source:{by:"The guide's written lines",from:"ElevenLabs",url:""},licence:"ElevenLabs terms (to be checked for commercial use)",credit:"Voices: ElevenLabs",
     ai:{used:true,tool:"ElevenLabs text to speech",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}})
 ].concat([["exploration",9446112,"exploration.mp3"],["bards-tale",3810344,"bards-tale.mp3"],["harvest-season",8568245,"harvest-season.mp3"],["rejoicing",4117555,"rejoicing.mp3"],["cabezon-duuiensela",4704971,"cabezon-duuiensela.ogg"]].map(function(t){

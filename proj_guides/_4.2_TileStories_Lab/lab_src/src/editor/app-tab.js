@@ -200,19 +200,29 @@ function appAdditions(){var L=themeAdditions(),n=function(s){return L.filter(fun
    editing the cell of the profile bar's style and mode), then what each use may set (its declared properties, EDITOR_INDEX §1.4) and its Unity home. Each row's demo opens the kit
    page at its part ----- */
 // One component's rows
-function appCompRows(id){var sp=COMPONENTS[id];
+function appCompRows(id,users){var sp=COMPONENTS[id];
   return(sp.options||[]).map(function(op){var path="D.app.components."+id+"."+op.key,
       ctrl=op.values.length>4?psel(path,op.values.map(function(v,i){return[v,op.labels[i]]})):pseg(path,op.values,op.labels);
-    return row(op.label,ctrl,op.help+(op.varies?" Varies by style and mode (EDITOR_INDEX §1.4): each keeps its own value; this row edits the profile bar's.":""))}).join("")+
+    return row(op.label,ctrl,op.help+(op.varies?" Varies by style and mode (EDITOR_INDEX §1.4): each keeps its own value; this row edits the profile bar's.":""))}).join("")+compUsedRows(id,users||{})+
     /* a card part has no app-wide option: its uses' settings are the card's (Detail Card), edited there; here, a reference to them */
     (sp.home?edRefRow("Its settings",null,sp.home.node,sp.home.fo):"")+
     rowRo("Each use sets",sp.props.map(function(p){return p[0]+": "+p[1]}).join(" · "),"The declared properties: what a screen, a block or the guide sets on its own use of the part (EDITOR_INDEX §1.4: declared properties only). Every other value is the component's, read from the theme.")+
     rowRo("Unity",sp.unity,"Its home in Unity: Runtime/UI/Components/ (the rule UiRenderTargetGuardTests: a component never names its host).")}
+/* call 65 b: the blocks that draw each component (Used by N blocks), so the developer sees what an edit reaches: every kind's preview on
+   the demo card (one block of every kind), read for the component's class once per change (configChanged, profileChanged drop it) and
+   only when a component's foldout is open (its body is lazy); each block a link to its own foldout on Detail Card › 4.3. Unity: the POI
+   Editor reads the Block Library's views for the component they use */
+var COMP_USERS=null;on("configChanged",function(){COMP_USERS=null});on("profileChanged",function(){COMP_USERS=null});
+function compBlockUsersNow(){return COMP_USERS||(COMP_USERS=compBlockUsers())}
+function compBlockUsers(){var out={};LAB.demoCard.forEach(function(b,i){var h="";try{h=blockPreview(b,i)}catch(e){h=""}
+  COMP_ORDER.forEach(function(id){var c=COMPONENTS[id].cls;if(c&&new RegExp('class="(?:[^"]*\\s)?'+c+'(?=[\\s"])').test(h)&&(out[id]=out[id]||[]).indexOf(b.kind)<0)out[id].push(b.kind)})});return out}
+function compUsedRows(id,users){var ks=users[id]||[];return'<div class="note" data-usedby="'+id+'">Used by '+ks.length+' block'+(ks.length===1?"":"s")+(ks.length?" on the card: an edit here reaches every one.":".")+'</div>'+
+  ks.map(function(k){return refRow(k,null,'data-gonode="4.3|bd:'+esc(k)+'"',"Go to 4.3 Blocks › "+k,"Opens the block on Detail Card › 4.3, where its own options are.")}).join("")}
 // The foldout: one sub-foldout per component
 /* a part's use rows (Detail Card's foldouts): the component that draws it, a reference to its own rows in 1.2, what this use sets */
 function compUseRows(id){var sp=COMPONENTS[id];return edRefRow("Drawn by: "+sp.name,null,"1.2","ap:c:"+id)+rowRo("This use sets",sp.props.map(function(p){return p[0]}).join(" · "),"Its declared properties (EDITOR_INDEX §1.4): what the card sets on its own use of the part; every other value is the component's, read from the theme.")}
 function appComponents(){return note("The app's UI kit: W's App design on the theme's tokens, with B's good options merged in and the approved options of the component gate (merge plan call 17). Each option is picked once for the app; each use sets only its declared properties. A row's ▸ opens the kit page (Lab only) at the part.")+
-  COMP_ORDER.map(function(id){return fo("ap:c:"+id,esc(COMPONENTS[id].name)+' <span class="sub">· '+esc(kitOptLine(id))+'</span>',null,appCompRows(id),2)}).join("")}
+  COMP_ORDER.map(function(id){return fo("ap:c:"+id,esc(COMPONENTS[id].name)+' <span class="sub">· '+esc(kitOptLine(id))+'</span>',null,function(){return appCompRows(id,compBlockUsersNow())},2)}).join("")}
 /* opening a component's foldout shows its part on the kit page (editor/focus.js) */
 COMP_ORDER.forEach(function(id){FOCUS["ap:c:"+id]=["kit",'.ts-kit__comp[data-comp="'+id+'"]',"full"]});
 rowDemos(function(key){var m=/^D\.app\.components\.(\w+)\./.exec(key);if(m&&COMPONENTS[m[1]]){var s='.ts-kit__comp[data-comp="'+m[1]+'"]';return{view:"kit",wait:0,scroll:s,ring:s}}});

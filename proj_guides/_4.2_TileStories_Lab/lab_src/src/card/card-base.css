@@ -34,30 +34,36 @@
 .bprev.expand .more{display:none} .bprev.expand.opened .more{display:block}
 .qf{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-3) var(--ts-space-4)}
 .qf small{display:block;font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2)} .qf b{font:600 var(--ts-size-body)/1.2 var(--ts-font-display)}
-.audio{display:flex;align-items:center;gap:var(--ts-space-3);background:var(--ts-surface-2);border-radius:var(--ts-radius-card);padding:var(--ts-space-3)}
-.audio button{appearance:none;width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:var(--ts-radius-round);border:0;background:var(--ts-accent);color:var(--ts-on-accent);font-size:var(--ts-size-chip);cursor:pointer;flex:none}
-.audio .bar{flex:1;height:var(--ts-segment-height);border-radius:var(--ts-radius-s);background:var(--ts-hair);position:relative;overflow:hidden}
-.audio .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ts-accent)}
-.audio.playing .bar i{animation:prog var(--ts-duration-drift) linear forwards}
+/* the audio player (merge P6.0, H3: two rows): Play, the title and its time, the speed chip; then the bar across the whole width; the
+   captions under it. Its progress plays while it plays (it tells time: kept under Reduced) */
+.audio{display:flex;flex-direction:column;gap:var(--ts-space-3);background:var(--ts-surface-2);border-radius:var(--ts-radius-card);padding:var(--ts-space-3)}
+.audio__top{display:flex;align-items:center;gap:var(--ts-space-3)}
+.audio__meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ts-space-1)}
+.audio__title{font:700 var(--ts-size-body)/1.25 var(--ts-font-body);color:var(--ts-ink)}
+.audio__time{font:400 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);font-variant-numeric:tabular-nums}
+.audio__seek .ts-progress{width:100%}
+.audio.playing .ts-progress__fill{animation:prog var(--ts-duration-drift) linear forwards}
 /* tween: the sample track's progress (Unity: the player's own position) */
-@keyframes prog{to{width:100%}}
-.audio small{font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2);white-space:nowrap}
-/* the Knowledge Check: its answers on the Choice's tokens (the control edge, the 48 pt target); a result is a fill, its edge and a mark,
-   ✓ for the right one and ✗ for a wrong one (call 22 R3): never a colour alone */
+@keyframes prog{from{width:0}to{width:100%}}
+.audio__cap{margin:0;font:400 var(--ts-size-caption)/1.45 var(--ts-font-body);color:var(--ts-ink)}
+/* the Knowledge Check (merge P6.0, H4): one question at a time on the Choice component (components/talk.js: the 48 pt rows, a result's fill,
+   edge and its mark, the explanation line: never a colour alone), its counter above, Next question or the score under it */
 .kq{border:var(--ts-line-width) solid var(--ts-hair);border-radius:var(--ts-radius-card);padding:var(--ts-space-4)}
-.kq b{display:block;font:600 var(--ts-size-body-open)/1.3 var(--ts-font-display);margin-bottom:var(--ts-space-3)}
-.kq button{display:flex;align-items:center;gap:var(--ts-space-3);box-sizing:border-box;width:100%;min-height:var(--ts-touch-target);text-align:left;appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-3) var(--ts-space-3);margin:var(--ts-space-2) 0;font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);cursor:pointer}
-.kq button.ok{border-color:var(--ts-correct);background:var(--ts-correct-fill);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-correct)} .kq button.no{border-color:var(--ts-wrong);background:var(--ts-wrong-fill);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-wrong)}
-.kq button.ok::after,.kq button.no::after{margin-left:auto;flex:none;display:grid;place-items:center;width:var(--ts-space-5);height:var(--ts-space-5);border-radius:var(--ts-radius-round);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);color:var(--ts-surface)}
-.kq button.ok::after{content:"\2713";background:var(--ts-correct)} .kq button.no::after{content:"\2717";background:var(--ts-wrong)}
-.kpic button.ok,.kpic button.no{position:relative}.kpic button .ts-media{flex:1;align-self:stretch} .kpic button.ok::after,.kpic button.no::after{position:absolute;top:var(--ts-space-2);right:var(--ts-space-2);z-index:2}
+.kq__of{display:block;font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);margin-bottom:var(--ts-space-1)}
+.kq__q{display:block;font:600 var(--ts-size-body-open)/1.3 var(--ts-font-display);margin-bottom:var(--ts-space-3)}
+.kq__foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-2);margin-top:var(--ts-space-3)}
 .info{display:grid;grid-template-columns:auto 1fr;gap:var(--ts-space-2) var(--ts-space-3);font:400 var(--ts-size-caption)/1.4 var(--ts-font-body)} .info dt{color:var(--ts-ink-2)} .info dd{margin:0;font-weight:600}
 /* interactive elements: each picture a Media frame (components/media.js); a label on it a tag (the badge); a disc or a pin on the action
    button's plate, its ink; the shadows the recipes */
 .hs{position:relative;margin:var(--ts-space-3) 0;aspect-ratio:4/3}
-.hs .pin{position:absolute;z-index:2;width:var(--ts-touch-target);height:var(--ts-touch-target);margin:calc(-.5 * var(--ts-touch-target)) 0 0 calc(-.5 * var(--ts-touch-target));padding:0;border:0;background:none;color:var(--fam);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);cursor:pointer;display:grid;place-items:center}
+.hs .pin{position:absolute;z-index:2;width:var(--ts-touch-target);height:var(--ts-touch-target);margin:calc(-.5 * var(--ts-touch-target)) 0 0 calc(-.5 * var(--ts-touch-target));padding:0;border:0;background:none;color:var(--ts-ink);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);cursor:pointer;display:grid;place-items:center}
 .hs .pin::before{content:"";position:absolute;left:50%;top:50%;width:var(--ts-space-6);height:var(--ts-space-6);translate:-50% -50%;z-index:-1;border-radius:var(--ts-radius-round);background:var(--ts-action-button);box-shadow:var(--ts-shadow-floating);animation:pinp var(--ts-duration-pulse) var(--ts-ease-in-out) infinite}
 .hs .pin span{position:relative}
+/* the Pin look (merge P6.0, H2): Plate, the action button's ground and the ink (both modes); Section colour, the section's colour and the
+   ink on it. A chosen pin (its note open) wears the accent's ring and stops breathing */
+.hs--section .pin{color:var(--ts-on-accent)}.hs--section .pin::before{background:var(--fam,var(--ts-accent))}
+.hs .pin--on::before{animation:none;box-shadow:var(--ts-shadow-floating),0 0 0 var(--ts-choice-border) var(--ts-accent)}
+.hs .pop b{margin-right:var(--ts-space-1)}
 /* tween: the pin's ring breathes (a loop: still under Calm and Reduced) */
 @keyframes pinp{0%,100%{box-shadow:var(--ts-shadow-floating),0 0 0 0 var(--ts-on-scrim)}50%{box-shadow:var(--ts-shadow-floating),0 0 0 var(--ts-space-2) var(--ts-clear)}}
 .hs .pop{position:absolute;z-index:3;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-3);font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);box-shadow:var(--ts-shadow-floating);display:none}

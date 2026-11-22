@@ -47,14 +47,19 @@ var PIC_CAPS={g1:T("A painting of the square with the palace and its corner towe
 var KWORDS={
  "Quick Facts":{facts:[[UI.home,UI.homev],[UI.lost,UI.lostv]],cat:T("Royal palace","Palácio real")},
  "Inline":{text:T("The palace had its own opera house, opened in March 1755.","O palácio tinha a sua própria ópera, inaugurada em março de 1755."),back:T("It stood for only seven months.","Durou apenas sete meses.")},
- "Knowledge Check":{q:T("Which king moved the court to the river?","Que rei mudou a corte para o rio?"),choices:[T("Manuel I","D. Manuel I"),T("Philip I","Filipe I"),T("José I","D. José I")],ok:0},
+ "Knowledge Check":{q:T("Which king moved the court to the river?","Que rei mudou a corte para o rio?"),choices:[T("Manuel I","D. Manuel I"),T("Philip I","Filipe I"),T("José I","D. José I")],ok:0,
+   why:T("Manuel I moved the court to the river around 1500.","D. Manuel I mudou a corte para o rio por volta de 1500."),
+   more:[{q:T("What stood at the palace's corner, over the water?","O que se erguia no canto do paço, sobre a água?"),choices:[T("The Torreão","O Torreão"),T("The opera house","A ópera"),T("The royal chapel","A capela real")],ok:0,why:T("The Torreão, the corner tower, rose in the 1580s.","O Torreão, a torre do canto, ergueu-se nos anos 1580.")},
+     {q:T("In which year was the palace lost?","Em que ano se perdeu o paço?"),choices:["1580","1755","1807"],ok:1,why:T("The earthquake, the fire and the tsunami of 1 November 1755.","O terramoto, o incêndio e o maremoto de 1 de novembro de 1755.")}]},
  "Practical Info":{rows:[[T("Where","Onde"),T("Praça do Comércio","Praça do Comércio")],[T("Today","Hoje"),T("An open square, always","Praça aberta, sempre")],[T("Metro","Metro"),T("Terreiro do Paço","Terreiro do Paço")]]},
  "Timeline":{events:[["c. 1500",T("The court moves to the river","A corte muda-se para o rio"),"media:paco_gallery_3"],["1580s",T("The Torreão rises","Ergue-se o Torreão"),"media:paco_before_1755"],["1755",T("Earthquake, fire and tsunami","Terramoto, incêndio e maremoto"),"media:paco_gallery_1"]],now:T("The Praça do Comércio","A Praça do Comércio")},
  "Gallery":{cap:T("The square through three centuries.","A praça ao longo de três séculos."),n:4},
  "Dialogue":{lines:[T("Your Majesty, the river front is finished.","Majestade, a frente do rio está concluída."),T("And the tower?","E o torreão?")]},
  "Poll":{q:T("Should the opera house be rebuilt?","Devia a ópera ser reconstruída?"),choices:[T("Yes","Sim"),T("No","Não"),T("Only as a museum","Só como museu")]},
- "Status":{state:T("Lost","Perdido"),year:"1755"},
- "Compare Points":{points:["Ribeira Palace","Lisbon Cathedral"]}};
+ "Status":{step:"lost",year:"1755"},
+ "Compare Points":{points:["Ribeira Palace","Lisbon Cathedral"],steps:["lost","altered"]},
+ "Hotspot Image":{spots:[[38,42,T("The Torreão: the corner tower of the 1580s.","O Torreão: a torre de canto da década de 1580.")],[72,58,T("The river front where the court landed.","A frente ribeirinha onde a corte desembarcava.")]]},
+ "Audio Guide":{chapters:[["0:00",T("The river palace","O palácio do rio")],["1:20",T("The opera","A ópera")],["2:30",T("1755","1755")]]}};
 /* the wall's other points with a card of their own (guidance round 16, the developer: every point gets a tour from its card): the
    Torreão, the Terreiro do Paço, the Tagus and its ships. Each has its hero and its blocks with their own words (b.c); the palace's are
    D.poi.card, D.poi.hero and D.poi.story, kept here while another point is open. Opening a point (its pin, Azu's remark, A tour of {point}, the

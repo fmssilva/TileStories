@@ -10,11 +10,16 @@
 //   ...a static scan: no rule of a listed part holds a literal colour, px size, duration or curve (the Lab's LAB ONLY and DATA regions
 //   left out; a part's documented exceptions named here);
 //   ...§4's table: every card row has its entry here, so a new part must join the test.
-// MUTATE=1: the Settings sheet's ground written as a literal (a part's link to its token broken): [reach-card] turns red.
+// [reach-blocks] (merge P6.0) every block kind's values (tests/reachblocks.js, one entry per kind of the block library) read on the demo card in
+//   each profile, each equal to its token resolved for that profile; the build (tools/block_check.js) fails a kind missing from the table.
+// MUTATE=1: the Settings sheet's ground written as a literal and the quiz's question at a literal size (a part's and a block's link to its
+//   token broken): [reach-card] and [reach-blocks] turn red.
 const { chromium, labUrl } = require('./pw');
 const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path');
 const SRC = path.join(__dirname, '..', 'src'), M = !!process.env.MUTATE;
+// the blocks' part (merge P6.0): every block kind's values, one entry per kind of the block library (the build fails a kind missing here)
+const BLOCKS = require('./reachblocks');
 // a scene: what the phone shows for a part (run in the page)
 const SC = {
   half: 'goScreen("main",{stop:"half"});renderAll(false);scr.scrollTop=0',
@@ -76,7 +81,7 @@ const PARTS = [
     css: [['card/elements.css', /\.el-/]] },
   { row: 'Media frame, carousel marks, over-media tags', sc: 'demo', c: [['.ts-media', 'border-top-left-radius', '--ts-radius-m'], ['.ts-media', 'background-color', '--ts-video-letterbox'], ['.ts-badge--tag', 'background-color', '--ts-tag']],
     css: [['components/media.css', /./]] },
-  { row: 'Buttons, chips, choices, badges, progress and sliders inside blocks', sc: 'demo', c: [['.kq button', 'border-top-color', '--ts-control-edge'], ['.kq button', 'font-size', '--ts-size-caption'], ['.kq button', 'border-top-left-radius', '--ts-radius-m']],
+  { row: 'Buttons, chips, choices, badges, progress and sliders inside blocks', sc: 'demo', c: [['.dopts button', 'border-top-color', '--ts-control-edge'], ['.kq .ts-choice__opt', 'font-size', '--ts-size-body'], ['.kq .ts-choice__opt', 'border-top-left-radius', '--ts-radius-m', { playful: '0px' }]],
     css: [['components/buttons.css', /\.ts-btn/], ['components/chips.css', /./], ['components/talk.css', /\.ts-choice/], ['components/controls.css', /./]] },
   { row: 'Video player', sc: 'video', c: [['.vplay', 'background-color', '--ts-action-button'], ['.vplay', 'border-top-left-radius', '--ts-radius-round']], css: [['card/blocks.css', /\.vplay|\.vbar/]] }
 ];
@@ -95,7 +100,7 @@ const LOOKS = half === 'looks';
     'Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"half",reset:true});ui.tab="card";ui.level=0;renderAll(false);""');
   await W(400);
-  if (M) { await R('var st=document.createElement("style");st.textContent=".vset{background:#F8F6F2!important}";document.head.appendChild(st);""'); console.log('MUTATION: the Settings sheet\'s ground written #F8F6F2') }
+  if (M) { await R('var st=document.createElement("style");st.textContent=".vset{background:#F8F6F2!important}#ph .kq__q{font-size:15px!important}";document.head.appendChild(st);""'); console.log('MUTATION: the Settings sheet\'s ground written #F8F6F2') }
   // show one part's scene
   const show = async pt => {
     await R('if(G.on)stopTour();closeOverlays();stateHide();ph.querySelectorAll(".onb,.gpop,.hinttip").forEach(function(x){x.remove()});D.card.ctl.sticky="auto";' + SC[pt.sc] + ';""'); await W(pt.sc === 'term' || pt.sc === 'cue' ? 800 : 250);
@@ -109,7 +114,7 @@ const LOOKS = half === 'looks';
   // the profiles, each set by the scope bar's real clicks
   const PROF = LOOKS ? [['style', 'premium', 'mode', 'light'], ['style', 'premium', 'mode', 'dark'], ['style', 'playful', 'mode', 'light'], ['style', 'playful', 'mode', 'dark']] :
     [['style', 'premium', 'mode', 'light', 'text', 's'], ['text', 'l'], ['text', 'm', 'audience', 'fun'], ['audience', 'expert'], ['audience', 'expert', 'motion', 'reduced']];
-  const bad = [], fixedSeen = {}, redBad = [];
+  const bad = [], fixedSeen = {}, redBad = [], blockBad = [];
   let look = 'premium', mode = 'light';
   // §4's cells: a part whose cell for an option is "--" has nothing that option changes, so that profile skips it
   const CM4 = fs.readFileSync(path.join(__dirname, '..', 'COMPONENT_MAP.md'), 'utf8'), CELLS = {};
@@ -132,10 +137,18 @@ const LOOKS = half === 'looks';
       if (pt.fixed && pr[0] === 'look') { const f = await readSel(pt.fixed); const k = pt.row + '|' + look; fixedSeen[k] = fixedSeen[k] || []; fixedSeen[k].push(f.join(' / ')) }
       if (pt.red && tag.indexOf('reduced') >= 0) { const r = await readSel(pt.red); r.forEach((v, k) => { if (v !== pt.red[k][2]) redBad.push(`${pt.row.slice(0, 28)} ${pt.red[k][0]} ${pt.red[k][1]} ${v} (want ${pt.red[k][2]})`) }) }
     }
+    // the blocks: the demo card (every kind once), each entry's values read in this profile, each its token resolved here (a Playful
+    // value its alternative, as for the parts above)
+    await R('if(G.on)stopTour();closeOverlays();stateHide();' + SC.demo + ';""'); await W(300);
+    (await J(`(function(){var res=function(prop,t){var e=document.createElement("div");e.style.setProperty(prop,t.indexOf("--")===0?"var("+t+")":t);ph.appendChild(e);var v=getComputedStyle(e).getPropertyValue(prop);e.remove();return v},out=[];
+      ${JSON.stringify(BLOCKS.map(e => ({ kind: e.kind, at: e.at || '', c: e.c })))}.forEach(function(e){var b=LAB.demoCard.filter(function(x){return x.kind===e.kind})[0],root=e.at?scr.querySelector(e.at):b&&scr.querySelector('[data-ref="b:'+b.id+'"]');
+        e.c.forEach(function(c){var el=root&&root.querySelector(c[0]),alt=c[3]&&typeof c[3].playful==="string"&&c[3].playful.indexOf("--")===0?res(c[1],c[3].playful):c[3]&&c[3].playful;out.push([e.kind,c[0],c[1],el?getComputedStyle(el).getPropertyValue(c[1]):"(missing)",res(c[1],c[2]),alt==null?null:alt])})});
+      return JSON.stringify(out)})()`)).forEach(([kind, sel, prop, v, t, alt]) => { const want = look === 'playful' && alt !== null ? alt : t; if (v !== want) blockBad.push(`${tag} | ${kind} | ${sel} ${prop} ${v} (want ${want})`) });
   }
   const fixedBad = Object.keys(fixedSeen).filter(k => new Set(fixedSeen[k]).size !== 1).map(k => k + ' ' + JSON.stringify(fixedSeen[k]));
   await bar(p, 'motion', 'phone'); await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light');
   ok(`[reach-card] every card part (${PARTS.length}), its ${PARTS.reduce((s, x) => s + x.c.length, 0)} values, in ${PROF.length} profiles set by the scope bar (${LOOKS ? 'Premium and Playful x light and dark' : 'Text S and L, Fun, Expert, Reduced'}): each equals its token as resolved for that profile`, bad.length === 0, bad.slice(0, 8));
+  ok(`[reach-blocks] every block kind (${BLOCKS.length}, tests/reachblocks.js), its ${BLOCKS.reduce((n, e) => n + e.c.length, 0)} values on the demo card, in the same ${PROF.length} profiles: each equals its token as resolved for that profile`, blockBad.length === 0, blockBad.slice(0, 8));
   if (LOOKS) ok('[reach-card] ...the fixed values (the grabber over the hero, the hero\'s words and shade, the discs over the hero, the viewer) are the same in light and dark', fixedBad.length === 0, { fixedBad: fixedBad.slice(0, 4) });
   else ok('[reach-card] ...under Reduced the parts\' loops stop (the Open Row\'s nudge, Who\'s exploring\'s entrance, the skeleton, the ring; the tip only fades)', redBad.length === 0, { redBad: redBad.slice(0, 4) });
 

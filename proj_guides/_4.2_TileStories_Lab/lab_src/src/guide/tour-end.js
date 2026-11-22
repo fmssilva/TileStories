@@ -34,7 +34,7 @@ function teBlocks(poi){return pointOf(poi).card||[]}
 function teName(poi,lang){var h=pointOf(poi).hero;return h&&h.title?wordIn(h.title,lang||langNow().lang):""}
 /* ----- the quiz played (the card's own Knowledge Check, by a tap on an answer; this visit) ----- */
 function tePlayed(poi,id){return!!G.te.played[(poi||svPoi())+"|"+id]}
-ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".kq button");if(!b)return;var blk=b.closest('[data-ref^="b:"]'),id=blk?blk.dataset.ref.slice(2):null;
+ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".kq [data-kqa]");if(!b)return;var blk=b.closest('[data-ref^="b:"]'),id=blk?blk.dataset.ref.slice(2):null;
   if(!id&&ui.view==="kpage"){var k=D.poi.card.filter(function(x){return x.kind===ui.pageKind})[0];id=k&&k.id}if(id)G.te.played[svPoi()+"|"+id]={right:!!b.dataset.ok}},true);
 /* the header's star: the games' quiz played in this tour (its score), else the card's quiz answered this visit */
 function teQuizNow(poi){var Pl=G.gd&&G.gd.plan;if(Pl&&Pl.quizScore&&(Pl.point||"painting")===poi)return{right:Pl.quizScore.right,n:Pl.quizScore.n};

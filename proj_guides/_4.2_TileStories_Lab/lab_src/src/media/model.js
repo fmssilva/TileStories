@@ -102,7 +102,7 @@ ph.addEventListener("pointerdown",function(e){var h=e.target.closest&&e.target.c
   /* a drag on the wall's model turns it (the wall's own pan leaves .ts-model-wall alone: world/wall.js) */
   if(wall)e.preventDefault();try{h.setPointerCapture(e.pointerId)}catch(x){}
   var st=modelState(cfg),x0=e.clientX,y0=e.clientY,k=ph.getBoundingClientRect().width/ph.offsetWidth,moved=false;st.touched=performance.now();
-  var mv=function(ev){var dx=(ev.clientX-x0)/k,dy=(ev.clientY-y0)/k;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;x0=ev.clientX;y0=ev.clientY;
+  var mv=function(ev){var dx=(ev.clientX-x0)/k,dy=(ev.clientY-y0)/k;if(!moved&&!tapMoved(dx,dy))return;moved=true;x0=ev.clientX;y0=ev.clientY;
       var n=modelTurn(st,dx,dy,wall||h.dataset.m3d==="inline");st.yaw=n.yaw;st.pitch=n.pitch;st.touched=performance.now();modelRedraw(cfg.key)},
     up=function(){h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);st.touched=performance.now();if(moved){h.dataset.dragged="1";feedback("slide")}modelSpinKick()};
   h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)},true);

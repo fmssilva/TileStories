@@ -24,9 +24,9 @@ function renderEl(kind,style,c,i,still){var a={kind:kind,style:style,c:c,i:i,sti
      else h='<figure class="el-pic'+(o.width==="bleed"?" bleed":"")+(o.frame==="arch"?" arch":"")+'">'+compHtml("media",{cls:"fr",pic:'<img alt="" src="'+mediaSrc(im)+'"'+scroll+'>',shape:elShape(o),bleed:elBleed(o),wide:true})+'<figcaption>'+esc(cap)+(c.credit?' · '+esc(c.credit):'')+'</figcaption></figure>';break;
    case"picture_pair":var pi=c.imgs||["media:paco_before_1755","media:paco_gallery_2"];h='<figure class="el-pair'+(o.width==="bleed"?" bleed":"")+'">'+pi.slice(0,2).map(function(x){return compHtml("media",{cls:"fr",pic:'<img alt="" src="'+mediaSrc(x)+'">',shape:elShape(o)})}).join("")+'</figure><div class="el-pic el-pic--cap"><figcaption>'+esc(C(c,"cap",DEMO.paircap))+'</figcaption></div>';break;
    case"video":h=compHtml("media",{cls:"el-vid",pic:'<img alt="" src="'+mediaSrc(c.img||"media:paco_hero")+'"'+scroll+'>',shape:elShape(o),bleed:elBleed(o),wide:true,over:'<i class="vplay">&#9654;</i><span class="vtag">'+compHtml("badge",{text:C(c,"cap",DEMO.vidcap),tag:true})+'</span>'});break;
-   case"audio":h='<div class="audio" data-audio><button type="button" aria-label="'+TXH("audio_play")+'">&#9654;</button><div class="bar"><i></i></div><small>'+esc(C(c,"cap",T("Guided tour · 3:11","Visita guiada · 3:11")))+'</small></div>';break;
+   case"audio":h=audioPlayerHtml(c,o);break;
    case"animation":h='<div class="anim'+(o.trigger==="loop"&&!still?" loop":"")+(still?" play":"")+'" data-anim="'+(o.trigger||"enter")+'">'+ANIMSVG+'<small>'+(c.file?esc(c.file)+' · ':'')+esc(({lottie:"Lottie",rive:"Rive",video:"Video + alpha",unity:"Unity Animation"})[o.source||"lottie"])+' · '+esc(({enter:"plays on view",loop:"loops",tap:"tap to play",scrub:"scrubs with the scroll"})[o.trigger||"enter"])+'</small></div>';break;
-   case"hotspot":var still2=o.pulse==="still"?" still":"";h=compHtml("media",{cls:"hs",pic:'<img alt="" src="'+mediaSrc(c.img||"media:paco_gallery_3")+'">',over:'<button class="pin'+still2+'" type="button" data-hspot="0" style="left:38%;top:42%">1</button><button class="pin'+still2+'" type="button" data-hspot="1" style="left:72%;top:58%">2</button><div class="pop"></div>'});break;
+   case"hotspot":h=hotspotHtml(c,o);break;
    case"scrolly":h=still?'<figure class="el-pic">'+compHtml("media",{cls:"fr",pic:'<img alt="" src="'+mediaSrc("media:paco_gallery_3")+'">',wide:true})+'</figure>':'<div class="scrub" data-scrub>'+compHtml("media",{cls:"stick",fill:true,pic:'<img alt="" src="'+mediaSrc("media:paco_gallery_3")+'"><img alt="" src="'+mediaSrc("media:paco_before_1755")+'" style="opacity:0"><img alt="" src="'+mediaSrc("media:paco_gallery_2")+'" style="opacity:0">'})+
      [T("1662: the palace along the river.","1662: o palácio ao longo do rio."),T("Before 1755: the Torreão and the opera.","Antes de 1755: o Torreão e a ópera."),T("Today: the square that took its place.","Hoje: a praça que ficou no seu lugar.")].map(function(s,j){var it=c.items&&wordFor(c.items);return'<div class="step">'+esc(it&&it[j]!=null?it[j]:L(s))+'</div>'}).join("")+'<div class="scrub-end"></div></div>';break;
    /* DATA { the Today Map's drawn water: authored art (its colours stay in both modes), not styling: the theme's ratchet skips it */
@@ -48,6 +48,7 @@ Object.assign(OPTDEF.layout,{v:["peek","one","grid","film","stack"],vl:["Peek st
 Object.assign(OPTDEF.gyro,{l:"Look around by",v:["off","on"],vl:["Dragging","Turning the phone"],h:"Turning the phone falls back to dragging when the phone has no gyroscope. In a preview, only a horizontal drag pans."});
 Object.assign(OPTDEF.space,{h:"16 / 32 / 48 pt, steps of the theme's spacing scale."});
 Object.assign(OPTDEF,{
+ pinlook:{l:"Pin look",v:["plate","section"],vl:["Plate","Section colour"],h:"Plate: each pin on the action button's ground, its number in the ink (both modes). Section colour: the section's colour, its number in the ink on it. A chosen pin (its note open) wears the accent's ring.",p:1},
  cshape:{l:"Shape",v:["box","postcard"],vl:["Box","Postcard"],h:"Postcard: a slightly tilted card with a white border (from Fun Fact's Postcard look); a named asymmetry (D7)."},
  noimg:{l:"With no picture",v:["hide","initial"],vl:["Hide","Show the next heading's initial"],h:"When a row has no picture yet: leave it out, or show the next heading's first letter in an arch (from Person)."},
  ratio:{l:"Proportion",v:["auto","3:2","4:3","1:1"],vl:["As the picture","3:2","4:3","1:1"],h:"As the picture: the frame takes the picture's own proportion, from 4:5 to 2:1.",p:1},
@@ -63,8 +64,8 @@ Object.assign(OPTDEF,{
  swlayout:{l:"Layout",v:["row","grid"],vl:["Row","Grid"],h:"Grid: two columns, with each swatch's note."}});
 OPTS.heading=["tone","size","align","rule"];OPTS.pull_quote=["variant","tone"];OPTS.callout=["tone","size","cshape","calltap"];OPTS.picture=["width","frame","ratio","pictap","noimg"];
 OPTS.picture_pair=["width","frame","pptap"];OPTS.carousel=["layout","marks","width","frame"];OPTS.video=["width","frame","vtap"];OPTS.audio=["alook","speed","acap"];
-OPTS.model_3d=["fit","spin","rotate","zoom"];OPTS.map=[];OPTS.swatches=["swsize","swlayout","code"];
-var ODEF={tone:"neutral",align:"start",cshape:"box",ratio:"auto",pictap:"viewer",noimg:"hide",frame:"rect",pptap:"viewer",marks:"dots",width:"inset",vtap:"here",speed:"narration",acap:"on",fit:"yaw",rotate:"on",zoom:"on",code:"off",swlayout:"row"};
+OPTS.model_3d=["fit","spin","rotate","zoom"];OPTS.hotspot=["pulse","pinlook"];OPTS.map=[];OPTS.swatches=["swsize","swlayout","code"];
+var ODEF={pinlook:"plate",tone:"neutral",align:"start",cshape:"box",ratio:"auto",pictap:"viewer",noimg:"hide",frame:"rect",pptap:"viewer",marks:"dots",width:"inset",vtap:"here",speed:"narration",acap:"on",fit:"yaw",rotate:"on",zoom:"on",code:"off",swlayout:"row"};
 Object.keys(D.blocks.styles).forEach(function(k){(D.blocks.styles[k]||[]).forEach(function(st){(OPTS[k]||[]).forEach(function(o){if(st.o[o]==null)st.o[o]=ODEF[o]!=null?ODEF[o]:OPTDEF[o].v[0]});if(st.o.pictap==="none"&&k==="picture"&&st.id==="st16")st.o.pictap="viewer"})});
 (D.blocks.styles.carousel||[]).forEach(function(st){st.o.width="bleed"});(D.blocks.styles.pull_quote||[]).forEach(function(st){st.o.tone="family"});
 D.blocks.styles.title[0].o.size="l";D.blocks.styles.lede[0].o.size="l";
@@ -78,6 +79,29 @@ D.blocks.patterns.push({id:"pt9",name:"Text",cat:"Text",rows:[{kind:"paragraph",
    the app's (Design system › Media frame) */
 function elShape(o){return o.frame==="arch"?"arch":o.frame?"rounded":""}
 function elBleed(o){return o.width==="bleed"?"bleed":o.width?"inset":""}
+/* the audio player (merge P6.0, H3; BLOCKS_MAP: two rows): Play (the icon button, main: the one Play in view), the title and its time, the
+   speed as a chip with its value (the speeds: Unity's AudioSpeedRule presets, services/voice.js; Off hides it); then the progress bar across
+   the whole width (the Progress component, named the seek bar); the captions under it. Unity: AudioPlayerView in two rows */
+function audioPlayBtn(playing){return compHtml("iconButton",{icon:playing?"pause":"play",kind:"main",size:"l",fill:true,aria:TXT(playing?"audio_pause":"audio_play"),attrs:" data-aplay"})}
+function audioPlayerHtml(c,o){var cap=C(c,"cap",T("Guided tour · 3:11","Visita guiada · 3:11")),m=/\s*·\s*(\d+:\d+)\s*$/.exec(cap),title=m?cap.slice(0,m.index):cap;
+  return'<div class="audio" data-audio data-speeds="'+esc(o.speed||"narration")+'"><div class="audio__top">'+audioPlayBtn(false)+'<div class="audio__meta"><b class="audio__title">'+esc(title)+'</b><small class="audio__time">0:00'+(m?" / "+esc(m[1]):"")+'</small></div>'+
+    (o.speed!=="off"?compHtml("chip",{kind:"suggestion",value:fmtNum(1)+"×",attrs:' data-aspeed aria-label="'+TXH("audio_speed")+'"'}):"")+'</div>'+
+    '<div class="audio__seek" aria-label="'+TXH("audio_seek")+'">'+compHtml("progress",{form:"bar",v:0})+'</div>'+
+    (o.acap==="on"?'<p class="audio__cap">'+esc(L(T("For about 250 years the kings lived by the river…","Durante cerca de 250 anos os reis viveram junto ao rio…")))+'</p>':"")+'</div>'}
+/* a tap on the player: Play / Pause (the progress runs while it plays); the speed chip steps through its speeds; a chapter starts it */
+function audioTap(t){var a=t.closest("[data-audio]")||(t.closest("[data-achap]")&&t.closest(".item,.blk")||document).querySelector("[data-audio]");if(!a)return false;
+  if(t.closest("[data-aspeed]")){var ch=t.closest("[data-aspeed]"),sp=AUDIO_SPEEDS[a.dataset.speeds]||AUDIO_SPEEDS.narration,v=parseFloat((ch.querySelector(".ts-chip__value")||{}).textContent)||1,nx=sp[(sp.indexOf(v)+1)%sp.length];
+    ch.outerHTML=compHtml("chip",{kind:"suggestion",value:fmtNum(nx)+"×",attrs:' data-aspeed aria-label="'+TXH("audio_speed")+'"'});return true}
+  var on=t.closest("[data-achap]")?true:!a.classList.contains("playing"),b=a.querySelector("[data-aplay]");a.classList.toggle("playing",on);if(b)b.outerHTML=audioPlayBtn(on);return true}
+/* the hotspot picture (merge P6.0, H2): numbered pins on the picture, each a button in the 48 pt target, its disc the Pin look (Plate: the
+   action button's ground and the ink; Section colour: the section's colour and the ink on it); a tap on a pin shows its note in the panel at
+   the picture's foot and marks the pin chosen (the accent's ring, aria-pressed); a second tap closes it. Its spots: the content's
+   [x %, y %, words]. Unity: HotspotImageBlockView, pins as Buttons, HotspotNote */
+function hotspotHtml(c,o){var sp=c.spots||KWORDS["Hotspot Image"].spots;
+  return compHtml("media",{cls:"hs hs--"+(o.pinlook||"plate"),pic:'<img alt="" src="'+mediaSrc(c.img||"media:paco_gallery_3")+'">',over:sp.map(function(p,i){return'<button class="pin'+(o.pulse==="still"?" still":"")+'" type="button" data-hspot="'+i+'" aria-pressed="false" data-note="'+esc(L(p[2]))+'" style="left:'+p[0]+'%;top:'+p[1]+'%"><span>'+(i+1)+'</span></button>'}).join("")+'<div class="pop" role="status"></div>'})}
+function hotspotTap(pin){var hs=pin.closest(".hs"),pop=hs.querySelector(".pop"),on=pin.getAttribute("aria-pressed")!=="true";
+  hs.querySelectorAll("[data-hspot]").forEach(function(p){p.setAttribute("aria-pressed","false");p.classList.remove("pin--on")});
+  if(on){pin.setAttribute("aria-pressed","true");pin.classList.add("pin--on");pop.innerHTML='<b>'+esc(pin.textContent)+'</b>'+esc(pin.dataset.note)}pop.classList.toggle("on",on)}
 /* "opens the viewer" on a picture: a tag (the badge component), top right */
 function viewerTag(){return'<span class="vbadge" aria-hidden="true">'+compHtml("badge",{text:"⤢",tag:true})+'</span>'}
 function stepsList(items){return '<ol class="el-steps">'+items.map(function(x,i){var p=String(x).split(": ");return'<li><i>'+(i+1)+'</i><div><b>'+esc(p[0])+'</b>'+(p[1]?'<span>'+esc(p[1])+'</span>':"")+'</div></li>'}).join("")+'</ol>'}
@@ -92,7 +116,6 @@ on("renderEl.html",function(h,a){var kind=a.kind,o=(a.style&&a.style.o)||{};
   if(kind==="picture"){if(o.ratio&&o.ratio!=="auto")h=h.replace(' fr"',' fr" style="aspect-ratio:'+o.ratio.replace(":","/")+'"');if(o.pictap==="viewer")h=h.replace(/( fr"[^>]*>)/,'$1'+viewerTag())}
   if(kind==="picture_pair"){if(o.frame==="arch")h=h.replace('class="el-pair','class="el-pair arch');if(o.pptap==="viewer")h=h.replace(/( fr"[^>]*>)/,'$1'+viewerTag())}
   if(kind==="video"){if(o.vtap==="player")h=h.replace('<i class="vplay">&#9654;</i>','<i class="vplay">&#9654;</i>'+viewerTag())}
-  if(kind==="audio"){if(o.speed!=="off")h=h.replace('<div class="bar">','<button type="button" class="aspeed" aria-label="'+TXH("audio_speed")+'">1x</button><div class="bar">');if(o.acap==="on")h=h.replace(/(<\/small>)(<\/div>)/,'$1<p class="acapline">'+esc(L(T("For about 250 years the kings lived by the river…","Durante cerca de 250 anos os reis viveram junto ao rio…")))+'</p>$2')}
   if(kind==="swatches"){if(o.swlayout==="grid")h=h.replace('class="sw"','class="sw grid"');if(o.code==="on")h=h.replace(/<i class="([^"]*)" style="background:(#[0-9A-Fa-f]{6})"><\/i><small>([^<]*)<\/small>/g,'<i class="$1" style="background:$2"></i><small>$3<code>$2</code></small>')}
   return h});
 /* the Lab's map look leaves: the map is an authored picture */

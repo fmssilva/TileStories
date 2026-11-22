@@ -17,6 +17,9 @@ var WALLS={ribeira:{media:"media:paco_gallery_1",img:function(){return mediaSrc(
 function curWall(){return WALLS[LAB.wall]||WALLS.ribeira}
 /* the camera: the wall's picture as the phone sees it, panned (camX, camY) and zoomed (camZoom: nearer the wall) */
 function camGeom(){var wl=curWall(),W=ph.offsetWidth,H=ph.offsetHeight,k=Math.max(W/wl.w,H/wl.h)*ui.camZoom,dw=wl.w*k,dh=wl.h*k;return{W:W,H:H,dw:dw,dh:dh,ox:(W-dw)*ui.camX,oy:(H-dh)*ui.camY}}
+/* the visitor's place along the authored wall (the Wall Locator's You, merge P6.0): the middle of what the camera sees, as a share of the
+   wall's width (0 to 1); null when the camera is off or sees another wall. Unity: the AR camera's pose projected on WallConfigData's plane */
+function visitorAlongWall(){if(!cameraOn()||LAB.wall!=="lisbon")return null;var g=camGeom();return g.dw?Math.max(0,Math.min(1,(g.W/2-g.ox)/g.dw)):null}
 /* the picture painted in the flat frame, the layer turned by the camera's pose (world/camera.js camPlace: from the side its box grows past the screen) */
 function camPaint(){var c=document.getElementById("camera");if(c&&ui.view==="main"&&cameraOn()){var g=camGeom(),m=camPlace(c);c.style.backgroundImage="url("+curWall().img()+")";c.style.backgroundSize=g.dw.toFixed(0)+"px "+g.dh.toFixed(0)+"px";c.style.backgroundPosition=(g.ox+m.x).toFixed(0)+"px "+(g.oy+m.y).toFixed(0)+"px"}emit("camPaint.after")}
 on("renderPhone.before",function(keep){D.wall.wallPois=curWall().pois});on("renderPhone.after",function(keep){camPaint();ph.classList.toggle("testwall",LAB.wall!=="ribeira");camLayer();fabLayer()});

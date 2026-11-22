@@ -38,7 +38,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await R(reset); await W(500);
   if (M) {
     await R('var t=D.theme.modes[1].tokens.colours.filter(function(x){return x.name==="--ts-on-scrim-3"})[0];t.value="#BDB6AB";applyTokens();' +
-      'var st=document.createElement("style");st.textContent=".story-pic{border-radius:14px!important}.kq button{border-color:var(--ts-hair)!important}.bprev p{font-size:12px!important}.audio{border-radius:14px!important}.kq button.no::after{content:none!important}.scale5 span{flex:0 0 36px!important;overflow:hidden}";document.head.appendChild(st);""');
+      'var st=document.createElement("style");st.textContent=".story-pic{border-radius:14px!important}.kq button{border-color:var(--ts-hair)!important}.bprev p{font-size:12px!important}.audio{border-radius:14px!important}.kq .ts-choice__mark--wrong{display:none!important}.cond__step{flex:0 0 36px!important;overflow:hidden}";document.head.appendChild(st);""');
     console.log('MUTATION: --ts-on-scrim-3 #BDB6AB in dark; the Story picture 14 px; the quiz answers on the hairline; a 12 px block text; the audio card 14 px; no ✗; a narrow Status cell');
   }
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
@@ -110,13 +110,13 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
       var d=x.getImageData(0,0,c.width,c.height).data,at=function(px){var o=(2*c.width+px)*4;return[d[o],d[o+1],d[o+2]]},lum=function(v){v=v.map(function(q){q/=255;return q<=0.04045?q/12.92:Math.pow((q+0.055)/1.055,2.4)});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]};
       var g=at(2),best=0,edge=null;for(var k=5;k<9;k++){var e=at(k),l1=lum(e),l2=lum(g),r=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);if(r>best){best=r;edge=e}}res(JSON.stringify({ground:g,edge:edge,ratio:Math.round(best*100)/100}))};i.src="data:image/png;base64,${png}"})`);
   };
-  const EDGE = [['.kq button:not(.ok):not(.no)', 'border'], ['.dopts button', 'border'], ['.poll button', 'border'], ['.apills button:not(.focal)', 'border'], ['.thumbs2 button', 'border'], ['.scale5 span:not(.on)', 'border'], ['.achap button', 'border']];
+  const EDGE = [['.dopts button', 'border'], ['.poll button', 'border'], ['.apills button:not(.focal)', 'border'], ['.thumbs2 button', 'border'], ['.cond__step:not(.cond__step--on)', 'border']];
   const edgeBad = [], ratios = [];
   for (const [l, m] of LOOKS) {
     await prof(l, m); await demo(); const ce = (await cv(['--ts-control-edge']))['--ts-control-edge'];
     const cols = await J(`JSON.stringify(${JSON.stringify(EDGE)}.map(function(q){var e=scr.querySelector(q[0]);return e?[q[0],getComputedStyle(e).borderTopColor]:[q[0],null]}))`);
     cols.forEach(([s, c]) => { if (c !== ce) edgeBad.push(`${l}/${m} ${s} ${c} (edge ${ce})`) });
-    const kit = await J('(function(){goScreen("kit");renderPhone(false);var q=function(s){var e=scr.querySelector(s);return e?getComputedStyle(e).boxShadow:null};var o={chip:q(".ts-chip:not(.ts-chip--on)"),seg:q(".ts-seg"),choice:q(".ts-choice__opt:not(.ts-choice__opt--on)")};goScreen("democard",{stop:"full"});renderPhone(false);return JSON.stringify(o)})()');
+    const kit = await J('(function(){goScreen("kit");renderPhone(false);var q=function(s){var e=scr.querySelector(s);return e?getComputedStyle(e).boxShadow:null};var o={chip:q(".ts-chip:not(.ts-chip--on)"),seg:q(".ts-seg"),choice:q(".ts-choice__opt:not(.ts-choice__opt--on)")};goScreen("democard",{stop:"full"});renderPhone(false);o.quiz=q(".kq .ts-choice__opt:not(.ts-choice__opt--on)");return JSON.stringify(o)})()');
     if (l === 'premium') Object.keys(kit).forEach(k => { if (!kit[k] || kit[k].indexOf(ce) < 0) edgeBad.push(`${l}/${m} ${k} ${kit[k]} (edge ${ce})`) });
     await W(250);
     const r = await px('.dopts button', 'left'); ratios.push([l + '/' + m, r && r.ratio]); if (!r || r.ratio < 3) edgeBad.push(`${l}/${m} rendered edge ${JSON.stringify(r)}`);
@@ -170,15 +170,15 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await demo();
   const src = await J('(function(){var b=LAB.demoCard.filter(function(x){return x.kind==="Sources"})[0],e=scr.querySelector(\'[data-ref="b:\'+b.id+\'"]\');return JSON.stringify([].map.call(e.querySelectorAll(".srcs .ts-badge"),function(x){return[x.textContent,x.className]}))})()');
   await R('goScreen("main",{stop:"full"});renderAll(false);var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');q.scrollIntoView({block:"center"});""'); await W(300);
-  await tap('[data-ref="b:b_quiz"] .kq button:not([data-ok])'); await tap('[data-ref="b:b_quiz"] .kq button[data-ok]');
-  const kq = await J(`(function(){var no=scr.querySelector('[data-ref="b:b_quiz"] .kq button.no'),yes=scr.querySelector('[data-ref="b:b_quiz"] .kq button.ok'),c=getComputedStyle(ph);var a=function(e){var s=e&&getComputedStyle(e,"::after");return s?{c:s.content,bg:s.backgroundColor,d:s.display}:null};
-    return JSON.stringify({no:a(no),yes:a(yes),noEdge:no&&getComputedStyle(no).borderTopColor,wrong:c.getPropertyValue("--ts-wrong").trim(),correct:c.getPropertyValue("--ts-correct").trim()})})()`);
+  await tap('[data-ref="b:b_quiz"] .kq button:not([data-ok])');
+  const kq = await J(`(function(){var no=scr.querySelector('[data-ref="b:b_quiz"] .kq .ts-choice__opt--wrong'),yes=scr.querySelector('[data-ref="b:b_quiz"] .kq .ts-choice__opt--correct'),c=getComputedStyle(ph),rgb=function(v){var d=document.createElement("i");d.style.color=v;ph.appendChild(d);var r=getComputedStyle(d).color;d.remove();return r};var a=function(e,k){var m=e&&e.querySelector(".ts-choice__mark--"+k);return m&&getComputedStyle(m).display!=="none"?{c:m.querySelector("svg")?(k==="wrong"?"✗":"✓"):"",bg:getComputedStyle(m).backgroundColor}:null};
+    return JSON.stringify({no:a(no,"wrong"),yes:a(yes,"correct"),noEdge:no&&getComputedStyle(no).boxShadow,wrong:rgb("var(--ts-wrong)"),correct:rgb("var(--ts-correct)")})})()`);
   ok('[status] Sources: Verified is the accent badge (F18), Draft the soft badge (F19): words on the badge component, never a colour of its own', src.length === 2 && /ts-badge--accent/.test(src[0][1]) && /ts-badge--soft/.test(src[1][1]) && !/#1F4A2A|#6B5313/i.test(fs.readFileSync(path.join(SRC, 'card/blocks.css'), 'utf8')), src);
-  ok('[status] the quiz (real taps): the wrong answer shows ✗ on --ts-wrong with its edge, the right one ✓ on --ts-correct: never a colour alone (call 22 R3)', !!kq.no && kq.no.c === '"✗"' && kq.no.bg === kq.wrong && kq.noEdge === kq.wrong && !!kq.yes && kq.yes.c === '"✓"' && kq.yes.bg === kq.correct, kq);
+  ok('[status] the quiz (real taps): the wrong answer shows ✗ on --ts-wrong with its edge, the right one ✓ on --ts-correct: never a colour alone (call 22 R3)', !!kq.no && kq.no.c === '✗' && kq.no.bg === kq.wrong && kq.noEdge.indexOf(kq.wrong) >= 0 && !!kq.yes && kq.yes.c === '✓' && kq.yes.bg === kq.correct, kq);
 
   // ---------- [dense] ----------
   const dense = () => J(`(function(){var out=[],box=function(e){return e.getBoundingClientRect()};
-    var sc=scr.querySelector(".scale5");if(sc){var B=box(sc);[].forEach.call(sc.children,function(s){var b=box(s);if(s.scrollWidth>s.clientWidth+1||b.right>B.right+0.5||b.left<B.left-0.5)out.push("scale "+s.textContent+" "+s.scrollWidth+"/"+s.clientWidth)})}else out.push("no scale");
+    var sc=scr.querySelector(".cond--scale");if(sc){var B=box(sc);[].forEach.call(sc.children,function(s){var b=box(s);if(s.scrollWidth>s.clientWidth+1||b.right>B.right+0.5||b.left<B.left-0.5)out.push("scale "+s.textContent+" "+s.scrollWidth+"/"+s.clientWidth)})}else out.push("no scale");
     [].forEach.call(scr.querySelectorAll(".ba .lb .ts-badge,.hint2 .ts-badge,.el-vid .vtag .ts-badge"),function(t){var f=t.closest(".ts-media"),b=box(t),F=box(f);if(t.scrollWidth>t.clientWidth+1||b.right>F.right+0.5||b.bottom>F.bottom+0.5)out.push("tag "+t.textContent.slice(0,20))});
     var h=scr.querySelector(".hold .ring");if(h){var a=getComputedStyle(h,"::after"),c=document.createElement("canvas").getContext("2d");c.font=a.fontWeight+" "+a.fontSize+" "+a.fontFamily;var w=c.measureText("Hold").width,room=parseFloat(a.width)-parseFloat(a.paddingLeft)-parseFloat(a.paddingRight);if(w>room)out.push("hold "+w+">"+room)}
     return JSON.stringify(out)})()`);

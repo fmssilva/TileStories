@@ -59,7 +59,7 @@ const url = labUrl('#probe');
   await R('D.guide.teWhere="pick";D.guide.teBlock={painting:"b_ba"};""'); const sc3 = (await toEnd()) && await whole();
   await R('D.guide.teWhere="hero";""'); const sc4 = (await toEnd()) && await whole();
   ok('[showcase] the quiz not played: the tour ends on it, whole between the top (47 px) and the panel', sc1 && sc1.ref === 'b:b_quiz' && sc1.ok, sc1);
-  ok('[showcase] the quiz played (a real tap on its right answer): the gallery, whole above the panel', played && sc2 && sc2.ref === 'b:b_gal' && sc2.ok, { played, sc2 });
+  ok('[showcase] the quiz played (a real tap on its right answer): the next in TE_SHOW\'s order, the 3D model (the card holds one since P5.1), whole above the panel', played && sc2 && sc2.ref === 'b:b_3d' && sc2.ok, { played, sc2 });
   ok('[showcase] a block picked (the Before and After) and the hero: each whole above the panel', sc3 && sc3.ref === 'b:b_ba' && sc3.ok && sc4 && sc4.ref === 'hero' && sc4.ok, { sc3, sc4 });
   ok('[header] the quiz played: its star and score in the header ("1 of 1")', /1 of 1/.test(star), star);
   await reset(); tsec('showcase');

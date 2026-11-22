@@ -59,14 +59,13 @@ function replayIn(root){var els=root.querySelectorAll(".mv");els.forEach(functio
 /* the preview bar's Focus (docked above the phone, outside it) */
 document.addEventListener("click",function(e){var pt=e.target.closest&&e.target.closest('#ptool [data-pt="focusOn"]');if(pt){e.stopPropagation();LAB.focusOn=!LAB.focusOn;renderAll(true)}},true);
 ph.addEventListener("click",function(e){var t=e.target;
-  var g=t.closest("[data-go]");if(g&&!t.closest(".kq")){goScreen(g.dataset.go,{draw:true});return}
+  var g=t.closest("[data-go]");if(g&&!t.closest(".kq,[data-hspot]")){goScreen(g.dataset.go,{draw:true});return}
   var ex=t.closest("[data-expand]");if(ex){ex.classList.toggle("opened");return}
-  var kq=t.closest(".kq button");if(kq){kq.classList.add(kq.dataset.ok?"ok":"no");return}
   var fl=t.closest("[data-flip]");if(fl){fl.classList.toggle("on");return}
-  var au=t.closest("[data-audio] button");if(au){var a=au.parentNode;a.classList.toggle("playing");au.innerHTML=a.classList.contains("playing")?"&#10073;&#10073;":"&#9654;";au.setAttribute("aria-label",a.classList.contains("playing")?TXT("audio_pause"):TXT("audio_play"));return}
+  if(t.closest("[data-aplay],[data-aspeed],[data-achap]")&&audioTap(t))return;
   var an=t.closest('[data-anim="tap"]');if(an){an.classList.remove("play");void an.offsetWidth;an.classList.add("play");return}
   var dr=t.closest("[data-door]");if(dr){var op=dr.dataset.open!=="1";dr.dataset.open=op?"1":"0";dr.querySelector(".l").style.transform=op?"rotateY(-75deg)":"";dr.querySelector(".r").style.transform=op?"rotateY(75deg)":"";return}
-  var hsp=t.closest("[data-hspot]");if(hsp){var pop=hsp.parentNode.querySelector(".pop");var notes=[T("The Torreão: the corner tower of the 1580s.","O Torreão: a torre de canto da década de 1580."),T("The river front where the court landed.","A frente ribeirinha onde a corte desembarcava.")];pop.textContent=L(notes[+hsp.dataset.hspot]);pop.classList.add("on");return}
+  var hsp=t.closest("[data-hspot]");if(hsp){hotspotTap(hsp);return}
   var ch=t.closest("[data-c]");if(ch){var box=ch.closest("[data-choice]");box.querySelectorAll("[data-c]").forEach(function(x){x.setAttribute("aria-pressed",String(x===ch))});box.querySelector("p").textContent=L(ch.dataset.c==="0"?T("Manuel I moved the court to the river around 1500.","D. Manuel I mudou a corte para o rio por volta de 1500."):T("The royal library held some 70,000 books, lost in 1755.","A biblioteca real guardava cerca de 70 000 livros, perdidos em 1755."));return}
   var tb=t.closest("[data-turn]");if(tb){var tv=tb.parentNode.previousElementSibling;if(tv&&tv.classList.contains("trv"))turn(tv,+tb.dataset.turn);return}
   var rp=t.closest("[data-reveal-play]");if(rp){var row=rp.closest(".fx").querySelector(".tilerow"),ts=row.querySelectorAll(".t");ts.forEach(function(x){x.style.transition="none"});row.classList.add("hidden");void row.offsetWidth;

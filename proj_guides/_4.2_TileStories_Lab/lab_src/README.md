@@ -73,7 +73,10 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   `assets/mascot/`, each model also as `<id>.glb.js` (a script registering its bytes: the one way the page loads a model; neither is committed; the pictures are in `assets/`), then runs the structure check (wrappers, re-assignments,
   second declarations, defaults set twice, references to the old root `S`: all 0), the effects check, the media check
   (`tools/media_check.js`: a record in a pack not approved, or a moving record without a still, warns here; `python build.py --published`,
-  the app's build, fails on it) and the Unity lint (`tools/unity_lint.py`, a
+  the app's build, fails on it), the blocks' check (`tools/block_check.js`: a block kind missing from the reach test's table
+  `tests/reachblocks.js`, a literal in a kind's own CSS rules or drawing functions, or a part App › 1.2 › Components already has drawn by hand there (its own
+  button, input, icon drawing, progress; call 65 a), fails the build; `tools/block_ratchet.json` holds the
+  kinds not rebuilt yet, a count that only goes down: `--lower`, `--list`) and the Unity lint (`tools/unity_lint.py`, a
   ratchet per CSS file in `tools/unity_lint_ratchet.json`; it skips `LAB ONLY` regions, the Lab's chrome never goes to Unity, and reads
   `DATA`; a rule that names its Unity path in a tag is not an item: `unity: sprite` on a blurred shadow, a drop-shadow filter, a dashed
   border or an outline, `unity: ramp` on a gradient, `tween:` on a `@keyframes`, `unity: inherits` on `inherit`, and `outline:none` draws
@@ -211,7 +214,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
       tab opens on it. `MUTATE=1` turns [outline], [todo], [places] and [name] red.
     - `test11c` (about 150 s): the reach test's card half, the looks (`tests/reachcard.js`, COMPONENT_MAP §4): every card part on its
       resolved tokens in Premium and Playful x light and dark, the fixed values fixed, no literal in their rules, §4's table and the test one
-      list: every card part stands on the theme through it.
+      list: every card part stands on the theme through it; [reach-blocks] every block kind's values (`tests/reachblocks.js`) on the demo card.
     - `test11k` (1 s, Node): the scope core (`core/scope.js`, call 33): an exact cell or empty, never another option's; the fill ("Filling an
       empty field") copies into empty cells only, a clear never; every empty cell listed; the cell key's fixed order: every value that varies by the visitor's options is read and written through it.
     - `test11l` (about 65 s): expand-all (`core/scope.js` with every reader moved): the phone signs the same for all of today's option
@@ -640,7 +643,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     scope bar's real clicks, each value equal to its resolved token: 11c in Premium and Playful x light and dark, with the fixed values
     the same in light and dark, a static scan of the listed parts' rules for literals, and §4's table and the parts one list; 11d at Text S
     and L, as Family and Expert and under Reduced (a part §4 marks "--" for an option skipped there), the loops still under Reduced, each
-    value following its token when the token changes. `MUTATE=1` turns [reach-card] red in both.
+    value following its token when the token changes. [reach-blocks] (merge P6.0): every block kind's values (`tests/reachblocks.js`, one entry
+    per kind of the block library; the build fails a kind missing there) read on the demo card in the same profiles, each equal to its token.
+    `MUTATE=1` (the Settings sheet's ground and the quiz's question written as literals) turns [reach-card] and [reach-blocks] red.
     `tests/test11e.js` (about 1.5 min): merge P3.4a, call 25's global styles, the guide's Settings groups, the guide's panels: [chips] G13 the
     page chips' ✓ without a dot (the Section dot row's real clicks), the kit's filter chips with theirs; G14 an overflowing row's edge fade and
     end padding, gone at its end, none on a row that fits; [fade] G15 the top band on --ts-fade-card in light and dark; [cues] G16 the cue tint
@@ -904,6 +909,22 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
     `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
     ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
+    `tests/test12c.js` (about 3 min; WebGL by SwiftShader): merge P6.0, round 23's High items on the demo card, by real input, and the P6
+    row's two build checks (`card/blocks.js`, `card/elements.js`, `world/wall.js`, `core/theme.js`'s `tapMoved`, `tools/block_check.js`,
+    `tests/reachblocks.js`): [tap] the gesture kinds open from their Open Row only, a press under the tap slop turns nothing, a real drag
+    turns the 3D preview and opens nothing; [hotspot] a pin's tap shows its note and marks it chosen, the card stays (with Tap = Open its
+    page too, by its control), a second tap closes it; every pin 48 pt and 4.5:1 in light and dark, Plate and Section colour; [audio] the
+    bar and the captions span the player, the speed is a chip, the chapters 48 pt rows that do not touch, Play plays and the speed steps,
+    nothing overflows at PT and text L; [quiz] a wrong answer's ✗ and the right one's ✓, the line "Actually… why", Next question to 2 of 3,
+    "Correct!"; [locator] each mark at its place on the wall (1 px), This place on the lit mark, You are here at the camera's place and
+    following it, gone without the camera; [status] the scale by default (Lost marked, no percentage), the Ring (by its control) empty for
+    Lost and full for Intact, Compare's caption per point in both looks; [literal] the tree passes, a written position in the Wall Locator
+    and a px in Status's CSS fail, named; [reach] a kind missing from the table and an entry with no value fail, named; [reuse] (call 65) the
+    tree passes, Status drawing its own button fails (allowed 0), Actions one past its ratchet fails; App › 1.2 › Components › Choice's
+    Used by N blocks equals the blocks drawing it on the card, a real click on a link opens its foldout on 4.3. `MUTATE=1` or one of
+    `tap|hotspot|audio|quiz|locator|status|literal|reach|reuse` (the gesture kinds open from the whole preview; a pin's tap shows nothing; the
+    player in one row; the quiz with no line and one question; the marks at written places; the ring counts the damage; the literal
+    patterns ignored; the reach check ignored; the reuse patterns ignored and no block counted as a user) turns its section red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

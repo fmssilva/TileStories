@@ -28,12 +28,13 @@ const LAB = path.join(__dirname, '..');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p53-')), copy = (name, mut) => { fs.mkdirSync(path.join(tmp, name, 'core'), { recursive: true });
     ['state.js', 'media.js'].forEach(f => { let s = fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'); if (f === 'media.js') { if (MUT.includes('ready')) s = s.replace('if(r.review!=="approved")', 'if(false)'); if (MUT.includes('still')) s = s.replace('if(r.moves&&!mediaRec(r.still))', 'if(false)'); if (mut) s = mut(s) } fs.writeFileSync(path.join(tmp, name, 'core', f), s) });
     return path.join(tmp, name) };
-  const tree = copy('tree'), lab = check(tree, ''), pub = check(tree, 'published');
-  ok('[ready] the media check on the tree: the Lab warns (exit 0), a published build fails (exit 1), each naming the records not approved (the stand-in model, In review)',
+  // the tree's records are all approved (call 64 a): the check is proven on a copy where the test sets the stand-in model In review itself
+  const tree = check(path.join(LAB, 'src'), 'published');
+  ok('[ready] the tree: every record approved, the published build passes (exit 0, "0 not ready")', tree.status === 0 && / 0 not ready for visitors/.test(tree.stdout), tree.stdout.trim());
+  const unap = copy('unapproved', s => s.replace('tier:"showcase",review:"approved",moves:true', 'tier:"showcase",review:"review",moves:true')), lab = check(unap, ''), pub = check(unap, 'published');
+  ok('[ready] the stand-in model set In review (a copy): the Lab warns (exit 0), a published build fails (exit 1), naming the record not approved',
     lab.status === 0 && /^warn media: Azulejo arch \(a stand-in\): In review, not approved/m.test(lab.stdout) && pub.status === 1 && /^FAIL media: Azulejo arch \(a stand-in\): In review, not approved/m.test(pub.stdout), [lab.status, pub.status, pub.stdout.trim().split('\n')]);
-  const allOk = check(copy('approved', s => s.replace(/review:"(draft|review)"/g, 'review:"approved"')), 'published');
-  ok('[ready] with every record approved the published build passes (exit 0, "0 not ready")', allOk.status === 0 && / 0 not ready for visitors/.test(allOk.stdout), allOk.stdout.trim());
-  const noStill = check(copy('nostill', s => s.replace(/review:"(draft|review)"/g, 'review:"approved"').replace('moves:true,still:"media:paco_before_1755"', 'moves:true,still:""')), 'published');
+  const noStill = check(copy('nostill', s => s.replace('moves:true,still:"media:paco_before_1755"', 'moves:true,still:""')), 'published');
   ok('[still] a moving record without a still (the model, every record approved) fails the published build, named', noStill.status === 1 && /FAIL media: Azulejo arch \(a stand-in\): it moves, and has no still/.test(noStill.stdout), noStill.stdout.trim().split('\n')[0]);
   fs.rmSync(tmp, { recursive: true, force: true });
 
@@ -104,13 +105,15 @@ const LAB = path.join(__dirname, '..');
   // ---------- [ready], on the page: the Library's line, a real click on Review › Approved, Undo ----------
   const ri = await R('D.media.findIndex(function(r){return r.id==="azulejo_arch"})');
   await R('ui.tab="library";ui.level=1;ui.op={"n:5.1":true,"ml:all":true,"ml:r:azulejo_arch":true};renderEditor();""'); await W(800);
+  await R('D.media[' + ri + '].review="review";renderEditor();""'); await W(400);  // the test sets the record unapproved itself (every record is approved, call 64 a)
   const line1 = await R('(ed.querySelector("[data-mlready]")||{}).textContent||""');
   await p.locator(`#ed [data-set="@D.media.${ri}.review"][data-v="approved"]`).first().click(); await W(600);
   const line2 = await R('(ed.querySelector("[data-mlready]")||{}).textContent||""');
   await p.keyboard.press('Control+z'); await W(500); await R('renderEditor();""'); await W(400);
   const line3 = await J('[(ed.querySelector("[data-mlready]")||{}).textContent||"",D.media[' + ri + '].review]');
   ok('[ready] Library › 5.1\'s Ready for visitors line counts what a pack holds that is not approved (the stand-in model In review); a real click on its Approved takes it off; Undo puts it back',
-    /12 of 15 approved/.test(line1) && /Azulejo arch \(a stand-in\): In review, not approved/.test(line1) && /13 of 15 approved/.test(line2) && !/Azulejo arch/.test(line2) && line3[1] === 'review' && /12 of 15/.test(line3[0]), { line1, line2, line3 });
+    /14 of 15 approved/.test(line1) && /Azulejo arch \(a stand-in\): In review, not approved/.test(line1) && /15 of 15 approved/.test(line2) && !/Azulejo arch/.test(line2) && line3[1] === 'review' && /14 of 15/.test(line3[0]), { line1, line2, line3 });
+  await R('D.media[' + ri + '].review="approved";renderEditor();""');
   await R('D.media[' + ri + '].still="";renderEditor();""'); await W(300);
   const line4 = await R('(ed.querySelector("[data-mlready]")||{}).textContent||""'); await R('D.media[' + ri + '].still="media:paco_before_1755";renderEditor();""');
   ok('[still] the model without a still shows on the Ready line', /Azulejo arch \(a stand-in\): it moves, and has no still/.test(line4), line4);

@@ -15,7 +15,7 @@ function poMs(dir){return motionMs(dir==="open"?"slower":"slow")}
 function poRect(el){var p=ph.getBoundingClientRect(),q=p.width/ph.offsetWidth||1,r=el.getBoundingClientRect(),s=scr.getBoundingClientRect(),t=Math.max(r.top,s.top),b=Math.min(r.bottom,s.bottom);
   return{l:(r.left-p.left)/q,t:(t-p.top)/q,w:r.width/q,h:Math.max(0,b-t)/q,seen:b-t>24}}
 /* a tap: noted before any handler (the window's capture), used by the redraw it causes */
-window.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||!ph.contains(t)||t.closest(".kq"))return;var g=t.closest("[data-go]");if(!g||!scr.contains(g))return;var to=g.dataset.go;
+window.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||!ph.contains(t)||t.closest(".kq,[data-hspot]"))return;var g=t.closest("[data-go]");if(!g||!scr.contains(g))return;var to=g.dataset.go;
   if(ui.view==="main"&&/^(story|gallery|kpage)$/.test(to)){var it=g.closest('.item[data-ref]')||g;PO.rec={dir:"open",to:to,from:poRect(it),ref:it.dataset.ref||null,top:scr.scrollTop,rel:it.getBoundingClientRect().top-scr.getBoundingClientRect().top}}
   else if(ui.view!=="main"&&to==="main"&&PO.last&&PO.last.view===ui.view)PO.rec={dir:"close",to:"main",ref:PO.last.ref,top:PO.last.top,rel:PO.last.rel};
   /* a page reached another way (the tour's jump to a step): back lands on the card at this page's preview */
