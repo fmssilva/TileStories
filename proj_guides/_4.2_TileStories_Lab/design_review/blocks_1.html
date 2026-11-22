@@ -1,0 +1,174 @@
+<title>Card Blocks Batch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P6.0, the first of P6</p>
+<h1>The card's blocks: the plan and the High batch</h1>
+<p class="lede">P6 rebuilds every block of the Detail Card only from the shared tokens and components (App › 1.2). This round re-checked round 23's list of faults against today's Lab and grouped what still applies into six rounds. It then rebuilt the five blocks with the gravest faults: the picture with numbered points, the audio guide, the quiz, the wall locator, and the condition of a place (Status and Compare Points). Three build checks now keep every block on the shared parts.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">5</div><div class="sl">blocks rebuilt on the shared parts, each with its own literal values at 0</div></div>
+<div class="stat"><div class="sv">3</div><div class="sl">new build checks: every block in the reach test, no literal values, no hand-drawn copy of a shared part</div></div>
+<div class="stat"><div class="sv">22</div><div class="sl">checks in the new test12c, every section red under MUTATE</div></div>
+<div class="stat"><div class="sv">P6.1-P6.6</div><div class="sl">the next rounds, each a batch of blocks</div></div>
+</div>
+<ul class="how">
+<li><strong>"Used by N blocks":</strong> each component on App › 1.2 › Components now lists the blocks that draw it, each with a link. Today: Open Row 12, Media frame 10, Choice 1.</li>
+<li><strong>The ratchet for the blocks not yet rebuilt:</strong> 6 literal values in 4 kinds, and 24 hand-drawn parts in 7 kinds (Actions 7, Feedback 5, Collect 3, Dialogue 3, Poll 3, Story 2, Place In AR 1). These numbers can only go down.</li>
+<li><strong>Tests:</strong> test12c 22/22. The reruns pass, each run alone: test12b, test12a, test11z, test10z, test8j, test11a and the reach tests. The self-test is bad=0 on every tab. One file is still red because of this round, test9w (2 checks), and the next round starts with it.</li>
+<li><strong>The records:</strong> all three media records are now approved, as you asked, and the published build passes.</li>
+<li><strong>The full test</strong> ran 88 of its 110 files, alongside this round and partly on battery, before I stopped it. 19 files had reds, and some of them were only load. They will be rerun one by one on a free machine.</li>
+</ul>
+</div>
+
+<h2>1 · The plan of P6</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Six batches, one round each</h3><span class="rec r-ok">planned</span></div>
+<p class="prob">From round 23's list, P3-P5 already fixed the 3D plate (M5) and dimmed the pictures in dark (M10), and the top band (M11) is no longer a block's. P5.1 and P3 partly fixed H1, H2 and H4. Everything else still applies:</p>
+<ul class="opts">
+<li><b>P6.0, now:</b> the High batch (below).</li>
+<li><b>P6.1, the shared rules:</b> a visitor's name for each block kind (no Editor names on the phone), a label row on every block, Open Row words per kind ("See all 4 pictures"), swipe strips starting at the margin and the gallery's dots following them, a chosen state after a tap (Poll and Feedback onto the Choice component), one block-spacing token.</li>
+<li><b>P6.2, About:</b> Header, Fun Fact flip (a cue that it turns), Story, Quick Facts in PT, Actions.</li>
+<li><b>P6.3, Stories, Visit, Navigation:</b> Timeline, Dialogue, Today Map, Related, Practical Info, Sources, Contents.</li>
+<li><b>P6.4, Play and Community:</b> Poll results, Collect's stamp, Feedback's line icons.</li>
+<li><b>P6.5, Media, Guides, AR:</b> Gallery, Before and After, Video, Place In AR. <b>P6.6:</b> closing.</li>
+</ul>
+</div>
+</div>
+
+<h2>2 · The High batch, before and after</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>Audio guide: two rows, captions below, chapters as rows</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Before: one squeezed row, a progress bar with no width, the captions in a narrow column, "1x" a second blue circle like Play, and chapter chips of 28 px. After: Play, the title and time, and a speed chip; a full-width bar; the captions below it; the chapters as 48 pt rows (chips or hidden are options). One fault to fix: in Premium the bar looks full at 0:00, because its track and its fill are too alike. Playful shows the fill correctly.</p>
+<div class="wide"><img src="blocks_1/before_audio_guide.jpg" alt="Before: the audio guide's single cramped row in six looks." width="1600" height="848" loading="lazy"></div>
+<div class="wide"><img src="blocks_1/after_audio_guide.jpg" alt="After: the audio guide in two rows with a full-width bar, captions below and chapters as list rows, in six looks including PT at text L." width="1600" height="883" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">2b</span><h3>Quiz: one question at a time, marks and a reason</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Before: right and wrong shown by colour alone, with no reason and no second question. After: built on the Choice component, with "Question 1 of 3". An answer shows ✓ and ✗ and one line saying why ("Actually… Manuel I moved the court to the river around 1500."), then Next question, then the score.</p>
+<div class="wide"><img src="blocks_1/before_knowledge_check.jpg" alt="Before: the knowledge check with coloured answers only." width="1600" height="1273" loading="lazy"></div>
+<div class="wide"><img src="blocks_1/after_knowledge_check.jpg" alt="After: the quiz with check and cross marks, an explanation line and Next question, in light, dark, Playful and PT." width="1600" height="1657" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">2c</span><h3>Picture with numbered points: a tap shows its note</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Before: a tap on a pin opened the block's page instead of its note, and the dark pin's number failed contrast (2.19:1). After: a tap shows that pin's note and marks it chosen, and every pin passes 8.3:1. The page opens only from "Go to this part". The pin's look, Plate or Section colour, is an option.</p>
+<div class="wide"><img src="blocks_1/before_hotspot_image.jpg" alt="Before: the hotspot image with small pins." width="1600" height="816" loading="lazy"></div>
+<div class="wide"><img src="blocks_1/after_hotspot_image.jpg" alt="After: the drawing with pins 1 and 2 and the note of pin 1 shown, in six looks." width="1600" height="816" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">2d</span><h3>Wall locator: "This place" and "You are here" where they really are</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Before: "You are here" sat under no mark, and no mark had a name. After: each place's mark sits at its real position on the wall. "This place" names the lit mark, and "You are here", with a person icon, sits at the camera's position; it hides without the camera. Neighbours (the places to either side) follow the wall's order.</p>
+<div class="wide"><img src="blocks_1/before_wall_locator.jpg" alt="Before: the wall locator with an unattached You are here." width="1600" height="499" loading="lazy"></div>
+<div class="wide"><img src="blocks_1/after_wall_locator.jpg" alt="After: a strip of marks with This place above the lit one and You are here under a person icon; Neighbours view with Arched gate, The Ribeira Palace, Twin-tower church." width="1600" height="679" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">2e</span><h3>Condition: Status and Compare Points share one part</h3><span class="rec r-warn">see D1</span></div>
+<p class="prob">Before: a full red ring meant "Lost, 100 % damaged", which reads as complete, and Compare's rings never said what they measured. After: one shared part. The 5-step scale (Intact, Altered, Damaged, Ruin, Lost) is the default, and the Ring view counts what survives, so Lost is an empty ring. Each ring has a caption. The scale is drawn as five boxes that look like buttons, although it only shows a fact (D1).</p>
+<div class="wide"><img src="blocks_1/before_status.jpg" alt="Before: the status ring full for Lost." width="1600" height="511" loading="lazy"></div>
+<div class="wide"><img src="blocks_1/after_status.jpg" alt="After: Condition as five boxes with Lost ticked, and the ring view with an empty ring for Lost, in four looks and PT." width="1600" height="586" loading="lazy"></div>
+<div class="wide"><img src="blocks_1/after_compare_points.jpg" alt="After: Compare Points with each place on its own five-step row, and the ring view with Lost empty and Altered mostly full, with captions." width="1600" height="925" loading="lazy"></div>
+</div>
+</div>
+
+<h2>3 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>How the condition scale is drawn</h3><span class="rec r-ok">recommended: a step bar, not buttons</span></div>
+<p class="prob">The 5-step scale only shows a fact, but its five boxes look like buttons the visitor could press. In PT, "Perdido" also drops to its own line.</p>
+<ul class="opts">
+<li class="best"><b>A step bar:</b> five joined segments filled up to the place's step, with the step's name under it. It reads as a measure, and it fits in PT.</li>
+<li><b>Keep the five boxes,</b> as built.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>The card's 5 steps and the wall's 4 outline levels</h3><span class="rec r-ok">recommended: one scale, mapped</span></div>
+<p class="prob">The card says a place's condition in 5 steps. On the wall, the marker's outline shows the condition in 4 levels. Today they are two separate scales.</p>
+<ul class="opts">
+<li class="best"><b>One scale:</b> the outline's 4 levels are drawn from the card's 5 steps (Ruin and Lost share the last), so a place never says two things.</li>
+<li><b>Keep two scales.</b></li>
+</ul>
+</div>
+<div class="item" id="d3">
+<div class="ih"><span class="iid">D3</span><h3>Two small values to approve</h3><span class="rec r-ok">recommended: approve both</span></div>
+<p class="prob">A new token, the tap slop: a press that moves less than 10 px counts as a tap, more is a drag. It stops a drag on the 3D or 360 from opening the page. And a new word for the locator: "This place" / "Este local".</p>
+<ul class="opts">
+<li class="best"><b>Approve both.</b></li>
+<li><b>Change them</b> (say how).</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P6.0 (commit 9d9c1c9). The plan in full: the merge plan's item 65. The Architect's calls: the pin's look lives with the picture element's look on Library › 5.2; the Choice component is unchanged (its edge is already the control edge); the reach test's parts stay in tests/reachblocks.js until P6.1's block registry; the year line leaves the Status scale and stays on the ring.</p>
+</div>
