@@ -19,60 +19,64 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P4.3 (Start, Onboarding, Settings and You, the album), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P5.0 (FULL's reds, then Compare and the gallery), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P4.2 (commit a9f419b) made W's world the Lab's main screen:**
-- the panorama with Main AR's chrome;
-- W's camera;
-- Explore without AR;
-- Coming soon as a card state;
-- one marker drawing.
+**P4 is closed** (f51150e). The Lab is published as v22 (call 58). The FULL run on P4's last commit gave:
+- the self-test bad=0 on every tab;
+- every mutation red;
+- **44 test files red.** Most of them still expect the Lab before P4: Settings without areas, B's "Who's exploring?" page (now Choose), Settings in the bar (now You), the preview bar on the phone (now docked above it). A few may be real faults:
+  - Azu's clips and mouth in test8w and test8x;
+  - Azu over the words in test9da, test9sf and test9sg;
+  - the phone's size in test8n.
 
-The developer reviewed it (`design_review/main_ar_1.html`, call 55). P4.3 is the last round of P4: it ports W's remaining App screens. After it, P4 closes with a FULL run and the Lab is published as v22. That is the Architect's work, not this round's.
+**The developer's choice (call 58 b):** P5.0 starts with the reds, then builds the media. It is not a repair-only round.
 
-**The developer's direction (call 48 d):** the Lab is a prototype. It settles design and structure quickly so Unity can be built from it. Keep the round lean: port, place on the shared parts, check, move on.
+**The developer's direction (call 48 d):** the Lab is a prototype. It settles design and structure quickly so Unity can be built from it. Keep the round lean.
 
-**What P4.3 builds.** The model is call 14's screens line (the merge plan §5, item 14) and the P4 row in §3. The W files are in `proj_guides/_4.1.2_Prototype/lab_src/js`; read them, never edit them.
-1. **Start:** the loading lines, its words and its picture (W's `07_screens.js`, `31_main.js`).
-2. **Onboarding, merged with B's First pages:**
-   - hello, how long, the theme, interests, the camera (W's `34_profiles.js`, `36_kids_flows.js`);
-   - B's First pages and Who's exploring? (the scope bar's audience and visit length) are the same pages, defined once;
-   - "Choose" is one page, with "one question per page" as an option.
-3. **Settings and You:**
-   - W's 5-area Settings, opened from You, as an overlay in W's look;
-   - B's Settings › The guide is already one of its groups (call 14, line 180), and W's other sections join it on the App tab;
-   - You holds Saved (the favourites: On tap's Save comes here) and the album.
-4. **The album:**
-   - on in Playful;
-   - a place counts as found when its card opens;
-   - B's Collect is the album's face on the card (call 14), as one collection;
-   - W's `35_kids_kit.js` and `36_kids_flows.js`, where they are the album's.
-5. **Call 55:**
-   - **(a) The action bar** becomes Explore · ✦ · You, as in W.
-   - **(b) The wall's labels** use Marker Config › 2.5 Displacement (labels make room for each other) and stay inside the screen. The P4.2 captures show "Arched gate" and "Arcaded house" over the Ribeira Palace, and "Dome…" cut at the right edge. The search's placeholder gets shorter, e.g. "Search or ask", in EN and PT.
-   - **(c) Explore lists every place on the wall.** A place not ready shows its Coming soon badge.
-   - **(d) The Lab's preview bar docks outside the phone** (Lab-only), so it never covers the search.
+**STEP A, the reds:**
+- The full list is in `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\full_out_f51150e\files.txt`.
+- Sort each red file into one of three groups:
+  - (1) **stale:** the test expects pre-P4 behaviour. Update the test to the P4 design, and never loosen what it guards.
+  - (2) **real:** the Lab is wrong. Fix it at its lowest owner.
+  - (3) **timing or flaky:** name it, and fix it if that is cheap.
+- Rerun each file alone. Write the table (file, group, what changed) in `p50\REDS.md`.
+- Add test11w, test11x and test11y to `tests_baseline.json`.
 
-**Small things left open by P4.2 (ride-alongs):**
-- **The ✦ on Explore without the camera:** P4.2 did not build it.
-- **The Places tab's list** (`wall:ribeira`, titled "Ribeira") still names the Ribeira picture as the wall this Lab edits. Retitle it to the panorama.
-- **test11s:** it needs `setWall("ribeira")` before its pin check (P4.2's report).
+**Call 57's ride-alongs:**
+- **Start shows with its button on the first run only.** Later launches show it as a loading screen that hands over by itself. "Show Start" stays an Editor option.
+- **Settings › Sound and motion** gets two switches, Sounds and Vibration, matching App › 1.4 Feedback.
+- **The First pages' foldout** moves from Guide › 7.4 to App › 1.3 › Onboarding, its owner. Guide › 7.4 keeps a link to it.
+- **Start's loading line in Premium** reaches 4.5:1.
+
+**STEP B, the media (call 14's media line, the merge plan §5 item 14 line 219; call 58 c):**
+1. **Compare:** Then & now and before / after are one component with two sources.
+   - Its hosts are inline in a card block and full screen.
+   - The wipe stops at 0.02-0.98.
+   - B's Before / After block and W's Then & now (`proj_guides/_4.1.2_Prototype/lab_src/js/02_media.js` and its tabs; read it, never edit it) become this one component, with no alias.
+2. **The gallery:**
+   - opens as a Peek strip;
+   - "One at a time" is an option;
+   - inline and full-screen hosts.
+3. **On tap's media buttons** for these two (P4.1 left them for P5), each opening its full-screen host.
+4. **Their Editor rows** sit on their index nodes, with the scope bar's declarations where a field varies by option, and with their looks through `effectResolve` where they move.
+
+**Left for P5.1** (call 58 c): the 3D component (three.js 0.160.0, its config in the card block, with On tap and the wall reading it by its key) and 360.
 
 **The model:**
-- in `_4.2_Lab_Merge_Plan.md`: §3, the P4 row; §5, items 14 and 33-34 (the scope bar's dimensions: Onboarding asks them); calls 48 and 53-55;
-- `SCREENS_MAP` where the Lab has it.
+- `_4.2_Lab_Merge_Plan.md`: §3, the P5 row; §5, item 14; calls 18 and 55-58;
+- `research/R3_features_organisation.md` and `research/EFFECTS_ORGANISATION.md` where they speak of media.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.6.0. Both are long, so read their rules, their top notes and the nodes this round touches (1.1, 1.3, 2.5, 4.x Collect, the Guide's first pages).
+- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.7.0. Read their rules, their top notes and the nodes this round touches.
 - **STEP 1's plan:**
-  - a table: W file, home file, what merges with B's, its index node, its Unity name;
-  - the list of test files that read the First pages, Settings, Collect or the bar, and what each needs.
+  - the reds' first sort;
+  - a table: W file, home file, what merges with B's, its index node, its Unity name.
 
 **Setup:**
-- `python build.py` must show every check at 0. The wall's effect budget stays 12.
+- `python build.py` must show every check at 0. The wall's budget stays 12.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p43\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p50\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
@@ -86,47 +90,46 @@ REQUIRED READING:
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `screen/`, `phone/`, `world/`, `editor/tree.js`, the guide's first pages.
-- **Budget:** one long round. If it runs low, stop at a green point and write `p43\HANDOFF.md` with what is ported and what is left. Items 5 and 3 come first.
+- **Shared ground:** `card/`, `world/on-tap.js`, `screen/`, `editor/tree.js`, `tests/`.
+- **Budget:** one long round. STEP A comes first. If the budget runs low, stop at a green point and write `p50\HANDOFF.md` with what is done and what is left.
 
-SUBAGENTS: read-only only (Sonnet), e.g. to list the tests that read the First pages, Settings, Collect or the bar.
+SUBAGENTS: read-only only (Sonnet), e.g. to sort the reds by their failure lines.
 
 WHAT (acceptance):
-1. **Start and Onboarding** run on the phone in the four looks, light and dark. Onboarding and B's First pages are one set of pages, and its answers set the scope bar's options.
-2. **Settings and You:** the bar's You opens You. Its Settings opens W's areas, with The guide among them. Save from On tap lands in Saved.
-3. **The album:** on in Playful; opening a place's card counts it as found; Collect on the card shows the same collection.
-4. **Call 55 (a)-(d)** is done, and P4.2's ride-alongs are done.
+1. **The 44 reds:** each is green, or explained in `p50\REDS.md` with its group. The real faults are fixed.
+2. **Call 57's ride-alongs** are done.
+3. **Compare:** one component, used by the card block and On tap's full screen, in the four looks, light and dark. Both of B's and W's former components are gone.
+4. **The gallery:** a Peek strip, One at a time as an option, inline and full screen.
 5. **The Editor:** every new row is on its index node, with its ▶, and has no code-name label. The self-test reaches the new rows.
 6. **Docs:**
-   - EDITOR_INDEX v2.7.0, with its top note;
+   - EDITOR_INDEX v2.8.0, with its top note;
    - PROTOTYPE_STRUCTURE;
    - README (the tests);
-   - the merge plan's "P4.3 done";
+   - the merge plan's "P5.0 done";
    - the tracker.
 
 LOOK (the phone in Premium and Playful, light and dark; the Editor on its dark skin, forced; mosaics in the scratch folder):
-- Start and each Onboarding page, next to W's own captures;
-- You, Settings and the album;
-- the main screen with the labels making room for each other (call 55 b), next to P4.2's capture;
-- Explore with every place;
+- Compare inline and full screen, at three wipe positions;
+- the gallery's strip and One at a time;
+- On tap with its media buttons;
+- Start on a later launch;
+- Settings › Sound and motion;
 - the Editor's new rows.
 
 TESTS. Feature tier (README "Levels"). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
 - **One new test file:**
-  - [start] Start shows, then hands over to Onboarding;
-  - [onboard] Onboarding's answers set the scope bar's options, and B's First pages are the same pages;
-  - [you] the bar is Explore · ✦ · You, You opens Settings, and Save lands in Saved;
-  - [album] opening a card counts a place, and Collect shows it;
-  - [labels] no two wall labels overlap and none is cut at the screen's edge, in the four looks;
-  - [explore] Explore lists every place, and the not-ready ones carry Coming soon.
-- **Plus W's ported regress checks** for these screens.
-- **Rerun alone:** test11x, test11w, test11s, test10z, test8j, and every file you change for the First pages, Settings, Collect or the bar.
+  - [compare] a real drag moves the wipe, stopping at 0.02 and 0.98, inline and full screen, with both sources;
+  - [gallery] the strip opens at Peek, and One at a time pages by a real swipe;
+  - [ontap] On tap's media buttons open their full-screen hosts;
+  - [start] a later launch hands over by itself, and the first run shows the button;
+  - [sound] the two switches each reach their feedback.
+- **Rerun alone:** every red file from FULL, test11x, test11y, test10z, test8j.
 - **The self-tests:** every tab, bad=0.
 - **Check the power state before every timed run:** `(Get-CimInstance Win32_Battery).BatteryStatus`; 2 means mains. Also check the CPU: if it is above about 40 %, wait.
 
 OUT OF SCOPE:
-- Media components and the Media Library (P5, P5.3).
-- The FULL run and the v22 publish (the Architect).
+- 3D and 360 (P5.1).
+- The Media Library and media records (P5.3).
 - Unity.
 
 Stop when:
@@ -137,6 +140,7 @@ Stop when:
 
 Final report:
 - STEP 1's table (short);
+- the reds' table, by group;
 - the files changed;
 - the captures' paths;
 - the test counts, and the files you expect FULL to turn red;
