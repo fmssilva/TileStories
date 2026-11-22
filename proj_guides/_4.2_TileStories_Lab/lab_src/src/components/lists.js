@@ -21,7 +21,7 @@ componentDef("list",{name:"List and row",family:"lists",cls:"ts-list",parts:["ts
         '<span class="ts-row__trail">'+(tr.meta?'<small>'+esc(tr.meta)+'</small>':"")+(tr.badge||"")+(tr.sw||"")+(r.tick==="end"?tick:"")+(tr.chev?uiIcon("chev"):"")+'</span></span></'+tg+'>'}).join("")+'</div>'},
   kit:function(){var K=ui.kit;
     return kitRow("Leading: icon tile, dot, picture (F9); trailing (F10)",compHtml("list",{rows:[{lead:{icon:"tour"},title:L(KIT_LIST.tours),line:L(KIT_LIST.toursLine),trail:{chev:1}},
-        {lead:{dot:1},title:L(KIT_LIST.stories),line:L(KIT_LIST.blocks),trail:{chev:1}},{lead:{pic:IMG.hero},title:L(KIT_LIST.palace),line:L(KIT_LIST.years),trail:{chev:1}},
+        {lead:{dot:1},title:L(KIT_LIST.stories),line:L(KIT_LIST.blocks),trail:{chev:1}},{lead:{pic:mediaSrc("media:paco_hero")},title:L(KIT_LIST.palace),line:L(KIT_LIST.years),trail:{chev:1}},
         {lead:{icon:"star"},title:L(KIT_LIST.games),trail:{badge:compHtml("badge",{text:L(KIT_LIST.newB)}),chev:1}},
         {lead:{icon:"sound"},title:L(KIT_LIST.sound),trail:{sw:compHtml("switch",{on:K.sw[0],label:L(KIT_LIST.sound),kit:0})}}]}),"col")+
       kitRow("Read ticks at the start (F11, default) and indent (F12)",compHtml("list",{rows:[{lead:{dot:1},title:L(KIT_LIST.stories)},{tick:"start",read:true,indent:true,title:L(KIT_LIST.before),trail:{meta:L(KIT_LIST.min4)}},
@@ -34,4 +34,4 @@ componentDef("tile",{name:"Tile",family:"lists",cls:"ts-tile",unity:"TileView (n
   props:[["thumb","its picture"],["name","its title"],["line","one line under it"]],
   // p: {pic, name, line}
   html:function(p){return'<button type="button" class="'+compCls("tile")+'"><span class="ts-tile__pic" style="background-image:url('+p.pic+')"></span><span class="ts-tile__text"><b>'+esc(p.name)+'</b><small>'+esc(p.line)+'</small></span></button>'},
-  kit:function(){return kitRow("Nearby",compHtml("tile",{pic:IMG.g2,name:L(KIT_LIST.square),line:L(KIT_LIST.away)})+compHtml("tile",{pic:IMG.g3,name:L(KIT_LIST.tower),line:L(KIT_LIST.tower2)}),"col")}});
+  kit:function(){return kitRow("Nearby",compHtml("tile",{pic:mediaSrc("media:paco_gallery_2"),name:L(KIT_LIST.square),line:L(KIT_LIST.away)})+compHtml("tile",{pic:mediaSrc("media:paco_gallery_3"),name:L(KIT_LIST.tower),line:L(KIT_LIST.tower2)}),"col")}});

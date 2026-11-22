@@ -26,7 +26,7 @@ componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubb
       (p.html!=null?p.html:'<p class="ts-bubble__text">'+esc(p.text)+'</p>')+(p.actions?'<div class="ts-bubble__acts">'+p.actions+'</div>':"")+'</div>'},
   kit:function(){var B=function(p){return compHtml("bubble",p)};
     return kitRow("Tails: down, up, left (one size, D8)",B({text:L(KIT_TALK.tip),tail:"down"})+B({text:L(KIT_TALK.remark),tail:"up"})+B({text:L(KIT_TALK.look),tail:"left"}),"col")+
-      kitRow("Glass, over the camera; with actions",'<div class="ts-kit__pic" style="background-image:url('+IMG.g3+')">'+B({text:L(KIT_TALK.look),surface:"glass",tail:"down",
+      kitRow("Glass, over the camera; with actions",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+B({text:L(KIT_TALK.look),surface:"glass",tail:"down",
         actions:compHtml("chip",{label:L(KIT_TALK.showMe),kind:"suggestion"})+compHtml("button",{label:L(KIT_TALK.fewer),kind:"soft",size:"s"})})+'</div>',"col")+
       kitRow("Floating, on its own over the page (G31: the beat card)",B({text:L(KIT_TALK.remark),form:"floating",actions:compHtml("button",{label:L(KIT_TALK.showMe),size:"s"})}),"col")+
       kitRow("Chat messages",'<div class="ts-bubble__thread">'+B({chat:"guide",text:L(KIT_TALK.q)})+B({chat:"visitor",text:L(KIT_TALK.me)})+B({chat:"note",text:L(KIT_TALK.note)})+B({chat:"typing"})+'</div>',"col")}});
@@ -47,7 +47,7 @@ componentDef("choice",{name:"Choice",family:"talk",cls:"ts-choice",unity:"Choice
       (res&&p.explain?'<p class="ts-choice__line">'+esc(p.explain[p.sel===p.correct?0:1])+'</p>':"")},
   kit:function(){var K=ui.kit,men=[{text:L(KIT_TALK.m1)},{text:L(KIT_TALK.m2)},{text:L(KIT_TALK.m3)}];
     return kitRow(L(KIT_TALK.q)+" · "+L(KIT_TALK.again),compHtml("choice",{items:men,sel:K.choice,correct:K.result?0:null,explain:[L(KIT_TALK.yes),L(KIT_TALK.why)],kit:"q"}),"col")+
-      kitRow("Picture answers (F25b), a grid (F26)",compHtml("choice",{layout:"grid",items:[{text:"1700",pic:IMG.before},{text:"1800",pic:IMG.g1}],sel:0}),"col")+
+      kitRow("Picture answers (F25b), a grid (F26)",compHtml("choice",{layout:"grid",items:[{text:"1700",pic:mediaSrc("media:paco_before_1755")},{text:"1800",pic:mediaSrc("media:paco_gallery_1")}],sel:0}),"col")+
       kitRow("The poll's result (F25c)",compHtml("choice",{items:[{text:L(KIT_TALK.rebuild),pct:64},{text:L(KIT_TALK.leave),pct:36}],sel:0,poll:true}),"col")+
       kitRow("True / false (F26)",compHtml("choice",{layout:"tf",items:[{text:L(KIT_TALK.tru)},{text:L(KIT_TALK.fal)}],sel:-1}),"col")},
   /* the quiz: a first tap picks (selected), a second shows the result, a third resets */

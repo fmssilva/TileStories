@@ -71,7 +71,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
 - **Build:** `npm install` once here (acorn, for `check_structure.js`; playwright-core, for the tests: `tests/pw.js`, `PW=<path>` names another copy). `python build.py` writes `tilestories-lab.html` here
   (about 2.7 MB, its words and faces embedded) and copies the 3D mascot's models and thumbnails from `proj_guides/mascote/3d` to
   `assets/mascot/`, each model also as `<id>.glb.js` (a script registering its bytes: the one way the page loads a model; neither is committed; the pictures are in `assets/`), then runs the structure check (wrappers, re-assignments,
-  second declarations, defaults set twice, references to the old root `S`: all 0) and the Unity lint (`tools/unity_lint.py`, a
+  second declarations, defaults set twice, references to the old root `S`: all 0), the effects check, the media check
+  (`tools/media_check.js`: a record in a pack not approved, or a moving record without a still, warns here; `python build.py --published`,
+  the app's build, fails on it) and the Unity lint (`tools/unity_lint.py`, a
   ratchet per CSS file in `tools/unity_lint_ratchet.json`; it skips `LAB ONLY` regions, the Lab's chrome never goes to Unity, and reads
   `DATA`; a rule that names its Unity path in a tag is not an item: `unity: sprite` on a blurred shadow, a drop-shadow filter, a dashed
   border or an outline, `unity: ramp` on a gradient, `tween:` on a `@keyframes`, `unity: inherits` on `inherit`, and `outline:none` draws
@@ -889,6 +891,19 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     3D Off hides it; [locate] the Locate pin shows at Half and hides under Compare, the viewer, 3D and 360 full screen, back on their close.
     `MUTATE=1` or one of `3d|rise|360|ontap|locate` (the wall's own copy of the configuration; the gate ignored; a drag that never turns the
     panorama; no 3D and 360 buttons; the pin over the full screen) turns its section red.
+    `tests/test12b.js` (about 2.5 min; WebGL by SwiftShader): merge P5.3, the Media Library v0, On tap's second row, the gallery's focus
+    point (`core/media.js`, `media/library.js`, `tools/media_check.js`, `world/on-tap.js`, `world/labels.js`, `world/pointing.js`,
+    `media/gallery.js`): [records] every use names a record by `media:<id>` and it resolves, no module reads a file name (no `IMG` / `ASSETS`,
+    no `assets/` path outside the records and the look assets), every picture the card draws is a record's file; [label] every
+    reconstruction on the card shows its Reconstruction label in Premium and Playful, light and dark, on top and 44 px to tap, none on a
+    record that is no reconstruction; a real tap opens How we know (How sure on demand, Close); the wall's model shows its own and the
+    labels and edge pointers keep clear of it; [ready] the media check warns in the Lab and fails a published build, naming the record;
+    every record approved, it passes; Library › 5.1's Ready for visitors line, a real click on Review › Approved and its Undo; 5.5's pack
+    meter; [still] a moving record without a still fails the published build and shows on the line; [ontap] 8 buttons wrap, Story, Tour,
+    Ask and Save on top, the media below, each inside the phone and 44 px, no sideways scroll; 5 keep one row; [focus] a real click on
+    the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
+    `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
+    ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

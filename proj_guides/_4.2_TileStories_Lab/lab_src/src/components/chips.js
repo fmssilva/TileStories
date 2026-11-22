@@ -23,7 +23,7 @@ componentDef("chip",{name:"Chip",family:"chips",cls:"ts-chip",unity:"ChipView (n
     return kitRow("Filters · tap them",[KIT_CHIP.family,KIT_CHIP.history,KIT_CHIP.art,KIT_CHIP.y1755].map(function(w,i){return c({label:L(w),on:K.chips[i],dot:dots[i],kit:"f"+i})}).join(""))+
       kitRow("Suggestions (F5)",c({label:L(KIT_CHIP.who),kind:"suggestion"})+c({label:L(KIT_CHIP.more),kind:"suggestion",icon:"spark"}))+
       kitRow("With its value (F6): tap it",c({label:L(KIT_CHIP.speed),kind:"suggestion",value:fmtNum(K.speed)+"×",kit:"speed"}))+
-      kitRow("Over a picture (F29)",'<div class="ts-kit__pic" style="background-image:url('+IMG.g1+')">'+c({label:L(KIT_CHIP.listen),kind:"suggestion",icon:"play",over:true})+'</div>')},
+      kitRow("Over a picture (F29)",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+c({label:L(KIT_CHIP.listen),kind:"suggestion",icon:"play",over:true})+'</div>')},
   act:function(arg){if(arg==="speed")ui.kit.speed=KIT_SPEEDS[(KIT_SPEEDS.indexOf(ui.kit.speed)+1)%KIT_SPEEDS.length];else ui.kit.chips[+arg.slice(1)]=!ui.kit.chips[+arg.slice(1)];return["chip","chipRow"]}});
 
 /* ----- Chip row: scrolls with an edge fade (W's lens row), or wraps (F7: two or three questions read whole) ----- */

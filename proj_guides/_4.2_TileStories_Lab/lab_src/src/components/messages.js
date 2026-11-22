@@ -41,8 +41,20 @@ componentDef("badge",{name:"Badge and tag",family:"messages",cls:"ts-badge",unit
   kit:function(){var b=function(p){return compHtml("badge",p)};
     return kitRow("Accent, soft, correct (F18)",b({text:L(KIT_MSG.verified)})+b({text:"3"})+b({text:L(KIT_MSG.draft),tone:"soft"})+b({text:L(KIT_MSG.seen),tone:"soft"})+b({text:L(KIT_MSG.right),tone:"correct"})+b({text:L(KIT_MSG.of3),tone:"correct"}))+
       kitRow("A count on a button",'<span class="ts-badge__on">'+compHtml("iconButton",{icon:"star"})+b({text:"3",dot:true})+'</span>')+
-      kitRow("Tags on a picture (F20)",'<div class="ts-kit__pic ts-badge__pic" style="background-image:url('+IMG.before+')">'+b({text:L(KIT_MSG.then),tag:true})+b({text:L(KIT_MSG.now),tag:true})+b({text:"2:10",tag:true})+'</div>')}});
+      kitRow("Tags on a picture (F20)",'<div class="ts-kit__pic ts-badge__pic" style="background-image:url('+mediaSrc("media:paco_before_1755")+')">'+b({text:L(KIT_MSG.then),tag:true})+b({text:L(KIT_MSG.now),tag:true})+b({text:"2:10",tag:true})+'</div>')}});
 
+/* ----- The Reconstruction label (merge P5.3, EFFECTS_ORGANISATION §4, D5: at first view, one tap opens How we know) ----- */
+componentDef("recon",{name:"Reconstruction label",family:"messages",cls:"ts-recon",unity:"ReconstructionLabelView (new): a tag on a reconstruction's frame, its tap the HowWeKnowSheet (media/library.js)",
+  options:[{key:"form",label:"Shows",values:["words","icon"],labels:["Its word","The icon alone"],def:"words",
+    help:"How the label reads on a reconstruction's picture or model: its word, “Reconstruction” (the default: a visitor reads it at first view, D5), or the icon alone, its word for screen readers. A frame under 120 px wide always takes the icon. Either way one tap opens How we know."}],
+  props:[["id","the record it labels (media:<id>): How we know opens its evidence"],["ai","the AI mark, when AI took part (EU AI Act Art. 50)"],["compact","a frame under 120 px wide: the icon alone"],["inert","inside a control (a quiz's answer): shown, not a button"]],
+  // p: {id, ai, compact, inert}
+  html:function(p){var w=TXT("recon_label"),tag=p.inert?"span":"button",mods=[p.compact?"compact":"",p.inert?"inert":""];
+    return'<'+tag+(p.inert?"":' type="button" data-howknow="'+esc(p.id)+'"')+' class="'+compCls("recon",mods,p)+'" aria-label="'+esc(w+(p.ai?" · "+TXT("recon_ai"):"")+(p.inert?"":" · "+TXT("howknow_title")))+'">'+
+      uiIcon("help")+'<span class="ts-recon__w">'+esc(w)+'</span>'+(p.ai?'<span class="ts-recon__ai">'+esc(TXT("recon_ai"))+'</span>':"")+'</'+tag+'>'},
+  kit:function(){var pic=function(h){return'<div class="ts-kit__pic ts-recon-host" style="background-image:url('+mediaSrc("media:paco_before_1755")+')" data-nolabel="1">'+h+'</div>'};
+    return kitRow("On a reconstruction (its word)",pic(compHtml("recon",{id:"paco_before_1755"})))+kitRow("With the AI mark",pic(compHtml("recon",{id:"paco_before_1755",ai:true})))+
+      kitRow("Compact (a small frame), inert (inside an answer)",pic(compHtml("recon",{id:"paco_before_1755",compact:true}))+pic(compHtml("recon",{id:"paco_before_1755",inert:true})))}});
 /* ----- Progress ----- */
 componentDef("progress",{name:"Progress",family:"messages",cls:"ts-progress",unity:"ProgressView (new): nav-progress*, poi-card-mini__fill, card-story__segment, card-gallery__dot folded in; the ring by a Painter2D arc",
   options:[{key:"count",label:"The count in words",values:["on","off"],labels:["On","Off"],def:"on",help:"“2 of 4” beside the dots and the segments (F28): what the dots say, for every visitor and the screen reader."}],

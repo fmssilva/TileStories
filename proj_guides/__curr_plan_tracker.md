@@ -1,28 +1,32 @@
-# Plan tracker: Lab round P5.1 (the reds left, then 3D and 360)
+# Plan tracker: Lab round P5.3 (the reds left, then the Media Library v0)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P5.1". HEAD a8d12c9. Scratch: `...scratchpad\p51\`. Plus the
-coordinator's call 60: (a) On tap's media buttons are round buttons in the one row with Story, Tour, Ask and Save (up to 8), the pill
-row gone; (b) the Locate pin hides while a medium is full screen.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P5.3". HEAD cb9502c. Scratch: `...scratchpad\p53\`.
 
-## Step 1 table (W file -> home, merge, index node, Unity)
-| W file | Home | Merges with B's | Index node | Unity |
-|---|---|---|---|---|
-| `js/30_tap.js` model_screen / model_wall (CSS cube), `js/01_data.js` p.actions.model {file, controls, moments} | `src/media/stage.js` (new: three.js 0.160.0 once, one WebGLRenderer, drawImage into each host's canvas) + `src/media/model.js` (new: one 3D component, hosts inline / full screen `model` / wall) + `media.css` | B's `model_3d` element (a dragged picture, `card/elements.js`, `card/interactions.js` `[data-turnt]`, `.turn` CSS): gone | config 3.3.4 Media (the card's 3D Model block `b.c`: model, fallback, start yaw, Show it on the wall); presentation 5.2 (the model_3d look: auto-spin, rotate, zoom; the wall's looks "model on wall": Stands / Rises); use 3.3.5 (the Ribeira Palace's use) | `ModelTurntableBlockView`, `CardPreviewStage`, `ArPlacementService`; PROPOSED fields `start_yaw`, `on_wall`, `rotate`, `zoom`, `move`, the look kind `model on wall` (`EffectDefinition`) |
-| `js/30_tap.js` pano (an unclamped drag) | `src/media/panorama.js` (new: one 360 component on the stage, hosts inline / full screen `pano`) | B's `panorama` element (a repeat-x strip, `[data-pano]`): gone | config 3.3.4 (the 360 Panorama block: picture, start heading); presentation 5.2 (the panorama look: Dragging / Turning the phone) | `PanoramaBlockView`, `PanoramaViewRule`, `PanoramaGyroRule` |
-| `js/30_tap.js` tap_actions auto | `world/on-tap.js`: one row of round buttons (Story, Tour, Ask, Save, Then & now, Gallery, 3D, 360), up to 8, in the button order | P5.0's pill row: gone (call 60 a) | 1.3 On tap › Media buttons (+ 3D, 360) and Button order | `OnTapLayout` |
+## Step 1 (short)
+- **The record** (`D.media[]`, one per file the Lab uses; Unity: `MediaRecord` entries in a per-wall `MediaLibrary` asset):
+  `{id, kind (picture / model / panorama / voice set / music / camera stand-in), name, file, size, home, source {by, from, url},
+  licence, credit, ai {used, tool, prompt, when}, evidence {kind record | reconstruction, certainty high | medium | low, how (words)},
+  lods [{level, size}], moves, still (media:<id>), review (draft / review / approved), tier (essential / full / showcase / none),
+  focus [x, y] (pictures)}`. The disclosure label is a fixed rule over evidence and AI (`mediaLabel`), shown on the record.
+- **Uses read today** (by key into `IMG`, `MODEL_LIB`, `PANO_LIB`, `WALLS`): the card's blocks (`b_ba` before/after, `b_3d`
+  model/fallback, `b_360` pano, Gallery `imgs`, Timeline events' picture), story rows (`img`, `before`, `after`, `imgs`),
+  the hero (`pic`, `pic2`), the points' cards (`POINTS.*`), the terms page, the demo samples, the walls' photos, and the code's
+  own picks (`IMG.g1` ...). All move onto `media:<id>`, resolved only by `mediaSrc(ref)`; `IMG`, `ASSETS`, `MODEL_LIB`'s file and
+  `PANO_LIB` go (no alias).
+- **The reds' plan:** test11v (a) the mutation finds the declared budget by pattern and fails when it cannot; (b) rerun alone;
+  test9l the 4 scenes (trace) and the owner path; the guide self-test's From the card (trace); reruns alone.
 
 ## Steps
-- [x] 1. STEP A: Azu over the words (guide/dock.js: step off at once when a landing left words under it; mascot/azu2d.css: no overshoot); the wall's loop sleeps at Full (world/world.js).
-- [x] 2. STEP A: the ✦ menu clamped inside the phone (world/guide-button.js placeNear).
-- [x] 3. STEP A: test9sc brought to Choose (test9s.js surfaces 30-32; g15lib.js: a probe past a scroll clip unseen).
-- [x] 4. STEP A: reruns alone (runB), the untraced reds traced or explained in p51\REDS.md; App and Places self-test walks bad=0.
-- [x] 5. Stage + 3D component (inline, full screen, wall), its config by key, the stand-in model (Unity's azulejo_arch.glb, build.py copies it to assets/media/ with its .glb.js).
-- [x] 6. The rise: look kind "model on wall" (Stands, Rises), through effectResolve and the gate; the Ribeira Palace's use; the budget.
-- [x] 7. 360 component (inline, full screen), drag, Turning the phone.
-- [x] 8. On tap: the one row of round buttons, 3D and 360, the button order (call 60 a); the Locate pin hidden under a full-screen medium (call 60 b).
-- [x] 9. Editor rows: 3.3.4, 5.2, 1.3, each with its ▶; TODO lines deleted; the self-test's signature.
-- [x] 10. Look: captures (Premium / Playful x light / dark; the Editor dark) in p51\shots.
-- [x] 11. Tests: the new file (test12a: [3d] [rise] [360] [ontap] [locate]) + MUTATE; test11z's [ontap]; reruns; self-tests.
-- [x] 12. Docs: EDITOR_INDEX v2.9.0, PROTOTYPE_STRUCTURE, README, merge plan "P5.1 done", this tracker.
-
-The reds left and their reasons: p51\REDS.md; what is open: the final report (voice lines to render, the budget at 13 PROPOSED, the 8-button row scrolling).
+- [x] A1. test11v [build]: the mutation lowers the declared budget whatever its number, and fails if it finds none. [library]: green alone (18 pass).
+- [x] A2. test9l: the 4 scenes' "no Opening message": the 360 block's `data-start` (its heading) matched Start's `[data-start]`, so the scene's touch opened the 360 block's page; the attribute is `data-heading`, the scene taps `[data-start="go"]`. The owner path brought to App › 1.3 › Onboarding. 48 pass, 0 fail.
+- [x] A3. Guide self-test bad=1: `atSrc()` with no point compared `undefined` to the open point, so before the written tour was recorded (the self-test's boot) it read From the card; it now defaults to the open point. bad=0.
+- [x] A4. Reruns alone (p53/runB): test9x 26/1 ([voice] green; [tap here] the known solver red), test9da 64/3 (the voice tap green; Azu over words at g5/g1, frame-rate bound), test9h 38/2 ([room] known; How does this work? 2108 px² over words, new, timing), test9f 58/2, test9k 49/2 (known).
+- [x] B1. `src/core/media.js` (records, pure rules) + `src/media/library.js` (phone label, How we know, Library rows): `D.media` records, `mediaRec`, `mediaSrc`, `mediaLabel`, `mediaRefs` (every use), `mediaProblems` (unapproved with a pack tier, moving without a still), `MEDIA_FIELDS`.
+- [x] B2. Move every use onto `media:<id>` (content, hero, terms, demo, walls, code picks); `IMG` / `ASSETS` gone; pickers list records.
+- [x] B3. The build check `tools/media_check.js` (warns in the Lab; `python build.py --published` fails).
+- [x] B4. The Reconstruction label component (`components/messages.js`, a badge) + How we know sheet on every reconstruction (the card's 3D block and the Then picture, the model on the wall).
+- [x] B5. Library tab: 5.1 All media (every record, its audits, a record open and edited), the Ready for visitors line, 5.5's pack meter; 3.3.4 links.
+- [x] B6. Ride-alongs: On tap's second row; labels clear of the wall's model; "Starting angle"; the gallery's focus point (3.3.4 › Gallery); the Map and directions TODO retagged.
+- [x] B7. Look: captures (Premium / Playful x light / dark; the Editor dark) in p53\shots.
+- [x] B8. Tests: test12b 19/0 ([records] [label] [ready] [still] [ontap] [focus]), each MUTATE red; reruns alone: test12a, test11z, test11y, test11x, test10z, test11v, test9l green, test8j red at HEAD too; self-tests bad=0 on every tab (card, guide, library, places+global+app+exp, words). Reds and their causes: p53/REDS.md.
+- [x] B9. Docs: EDITOR_INDEX v2.10.0, PROTOTYPE_STRUCTURE, README, merge plan "P5.3 done", this tracker.

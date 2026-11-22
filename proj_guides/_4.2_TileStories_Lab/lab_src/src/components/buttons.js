@@ -24,7 +24,7 @@ componentDef("button",{name:"Button",family:"buttons",cls:"ts-btn",unity:"Button
       kitRow("Sizes",kitState(b({label:L(KIT_BTN.small),size:"s"}),"S 40")+kitState(b({label:L(KIT_BTN.regular)}),"M 48")+kitState(b({label:L(KIT_BTN.large),size:"l"}),"L 56"))+
       kitRow("Width full (F1)",b({label:L(KIT_BTN.wall),width:"full"}),"col")+
       kitRow("Done (F2): tap it",b({label:L(ui.kit.done?KIT_BTN.added:KIT_BTN.add),kind:"tonal",icon:"add",state:ui.kit.done?"done":"",kit:"done"}))+
-      kitRow("Over a picture (F29)",'<div class="ts-kit__pic" style="background-image:url('+IMG.hero+')">'+b({label:L(KIT_BTN.start),size:"l",over:true,icon:"play"})+'</div>')},
+      kitRow("Over a picture (F29)",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_hero")+')">'+b({label:L(KIT_BTN.start),size:"l",over:true,icon:"play"})+'</div>')},
   act:function(arg){var a=firstAnswer("kit.button",arg);if(a)return a;if(arg==="done")ui.kit.done=!ui.kit.done;return["button"]}});
 
 /* ----- Icon button: a disc in a 48 pt target; S 36 (the card's --ts-chrome-disc), M 44, L 52 (call 15 D1-D3) ----- */
@@ -44,5 +44,5 @@ componentDef("iconButton",{name:"Icon button",family:"buttons",cls:"ts-ibtn",uni
       kitRow("States",kitState(b({icon:"book"}),"Normal")+kitState(b({icon:"book",state:"pressed"}),"Pressed")+kitState(b({icon:"heart",state:ui.kit.fav?"selected":"",kit:"fav",aria:L(KIT_BTN.fav)}),"Selected: tap")+kitState(b({icon:"play",state:"disabled"}),"Disabled"))+
       kitRow("Sizes and the main kind (F4)",kitState(b({icon:"close",size:"s",aria:L(KIT_BTN.close)}),"S 36")+kitState(b({icon:"back",aria:L(KIT_BTN.back)}),"M 44")+kitState(b({icon:"sound",size:"l"}),"L 52")+kitState(b({icon:"play",size:"l",kind:"main",aria:L(KIT_BTN.play)}),"Main"))+
       kitRow("Plain and outline: on a panel (a player's transport)",kitState(b({icon:"prev",kind:"plain",fill:true}),"Plain")+kitState(b({icon:"keyboard",kind:"outline"}),"Outline")+kitState(b({more:"Aa",kind:"plain"}),"Words"))+
-      kitRow("Over a picture (F3)",'<div class="ts-kit__pic" style="background-image:url('+IMG.g2+')">'+b({icon:"close",size:"s",over:true,aria:L(KIT_BTN.close)})+b({icon:"more",size:"s",over:true})+'</div>')},
+      kitRow("Over a picture (F3)",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_2")+')">'+b({icon:"close",size:"s",over:true,aria:L(KIT_BTN.close)})+b({icon:"more",size:"s",over:true})+'</div>')},
   act:function(arg){var a=firstAnswer("kit.iconButton",arg);if(a)return a;if(arg==="fav")ui.kit.fav=!ui.kit.fav;return["iconButton"]}});

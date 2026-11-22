@@ -1,8 +1,5 @@
-/* The pictures (IMG: files in assets/ beside the page) and the shared icons (TILE, PIN, ANIMSVG). Served over http (tools/serve.py,
-   the published Lab) a picture drawn on a canvas can be read back (Photo of the view); opened from disk (file://) it cannot, and the
-   Editor says so at that moment (editor/shell.js's fileOnlyNotice). */
-var IMG={hero:"assets/paco_hero.jpg",g1:"assets/paco_gallery_1.jpg",g2:"assets/paco_gallery_2.jpg",g3:"assets/paco_gallery_3.jpg",before:"assets/paco_before_1755.jpg",room360:"assets/media/tiled_room_360.jpg"};
-var ASSETS=["hero","g1","g2","g3","before"];
+/* The shared icons (TILE, PIN, ANIMSVG). The pictures and every other file are records of the Media Library (core/media.js), read by
+   their media:<id> through mediaSrc. */
 var TILE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="currentColor" opacity=".16"/><path d="M0 0H7A7 7 0 0 1 0 7ZM24 0V7A7 7 0 0 1 17 0ZM24 24H17A7 7 0 0 1 24 17ZM0 24V17A7 7 0 0 1 7 24Z" fill="currentColor" opacity=".55"/><path d="M12 3.2C14.8 6.6 14.8 9.4 12 12C9.2 9.4 9.2 6.6 12 3.2ZM20.8 12C17.4 14.8 14.6 14.8 12 12C14.6 9.2 17.4 9.2 20.8 12ZM12 20.8C9.2 17.4 9.2 14.6 12 12C14.8 14.6 14.8 17.4 12 20.8ZM3.2 12C6.6 9.2 9.4 9.2 12 12C9.4 14.8 6.6 14.8 3.2 12Z" fill="currentColor"/></svg>';
 /* the Today Map's pin: the Locate pin's teal on its fixed locate tokens (components/card.css: the colour class and its parts) */
 var PIN='<svg class="ts-locate--c-teal" viewBox="0 0 48 64" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" class="ts-locate__hi"/><stop offset="1" class="ts-locate__lo"/></linearGradient></defs><path class="ts-locate__body" d="M24 62C24 62 4 38.5 4 23.5C4 12.2 12.9 3 24 3s20 9.2 20 20.5C44 38.5 24 62 24 62Z" fill="url(#pg)"/><circle class="ts-locate__disc" cx="24" cy="23" r="11.5"/><circle class="ts-locate__dot" cx="24" cy="23" r="3.6"/></svg>';

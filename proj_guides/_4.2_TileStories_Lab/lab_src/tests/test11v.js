@@ -37,8 +37,9 @@ const LAB = path.join(__dirname, '..');
   ok('[build] tools/effects_check.js passes on the tree (every look declares Calm, Reduced, a still and a cost; the wall within its budget)', r0.status === 0 && /0 problems/.test(r0.stdout), r0.stdout.trim());
   const r1 = check(copy('nocalm', (f, s) => unmut(f, f === 'state.js' ? s.replace('{id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0,calm:"same",', '{id:"rise",name:"Rise",type:"entrance",from:"below",dist:18,dur:420,ease:"out",stagger:70,pieces:"whole",rot:0,') : s)));
   ok('[build] a look without Calm (Rise) fails the check, named', r1.status === 1 && /Rise \(entrance\): no Calm form/.test(r1.stdout), r1.stdout.trim().split('\n')[0]);
-  const r2 = check(copy('budget', (f, s) => unmut(f, f === 'effects.js' ? s.replace('D.wall.budget=12;', 'D.wall.budget=2;') : s)));
-  ok('[build] a wall over its budget fails the check (every use on the wall, the places included, cost 13, the budget 2)', r2.status === 1 && /over its budget of 2/.test(r2.stdout), r2.stdout.trim().split('\n')[0]);
+  // the mutation lowers the declared budget, whatever its number (13, call 62 a): it must find the one declaration, or the check fails
+  let budgetDecl = null; const r2 = check(copy('budget', (f, s) => unmut(f, f === 'effects.js' ? s.replace(/D\.wall\.budget=(\d+);/, (m, n) => { budgetDecl = +n; return 'D.wall.budget=2;' }) : s)));
+  ok('[build] a wall over its budget fails the check (the declared budget ' + budgetDecl + ' lowered to 2: every use on the wall, the places included, over it)', budgetDecl > 2 && r2.status === 1 && /over its budget of 2/.test(r2.stdout), r2.stdout.trim().split('\n')[0]);
   fs.rmSync(tmp, { recursive: true, force: true });
 
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });

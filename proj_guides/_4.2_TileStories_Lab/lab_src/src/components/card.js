@@ -28,7 +28,7 @@ componentDef("navBar",{name:"Navigation bar",family:"card",cls:"ts-navbar",home:
     return p.part==="items"?items:'<nav class="'+COMPONENTS.navBar.barCls(p)+'">'+items+'</nav>'},
   kit:function(){var it=function(on){return[["about","info","about"],["stories","bookOpen","stories"],["media","camera","media"],["listen","music","listen"],["play","question","play"]].map(function(x,i){return{id:x[0],label:L(KIT_CARD[x[0]]),icon:sicon(x[1],18),colour:x[2],on:i===on}})};
     return kitRow("Raised, filled, the section's colour",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(1),more:{label:L(KIT_CARD.more),icon:DOTS}})+'</div>',"col")+
-      kitRow("Pill, the accent, glass",'<div class="ts-kit__bar ts-kit__pic" style="background-image:url('+IMG.g2+')">'+compHtml("navBar",{items:it(0),indicator:"pill",chosenColour:"accent",fill:"glass"})+'</div>',"col")+
+      kitRow("Pill, the accent, glass",'<div class="ts-kit__bar ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_2")+')">'+compHtml("navBar",{items:it(0),indicator:"pill",chosenColour:"accent",fill:"glass"})+'</div>',"col")+
       kitRow("Underline, full width, labels on the chosen",'<div class="ts-kit__bar">'+compHtml("navBar",{items:it(2),indicator:"underline",shape:"full",labels:"chosen",chosenIcon:"plain"})+'</div>',"col")}});
 
 /* ----- Locate pin: the pin that lowers the card and shows the point on the wall; its label folds once seen (card/locate.js) ----- */
@@ -43,8 +43,8 @@ componentDef("locatePin",{name:"Locate pin",family:"card",cls:"ts-locate",home:{
     return'<div class="'+compCls("locatePin",["style-"+st,"c-"+c,"size-"+sz,p.float?"float":""])+'" data-locate="1" role="button" tabindex="0" aria-label="'+esc(p.label||"")+'">'+
       (st==="pin_label"?'<span class="ts-locate__label'+(p.folded?" ts-locate__label--fold":"")+'">'+esc(p.label)+'</span>':"")+'<span class="ts-locate__pin">'+pin+'</span></div>'},
   kit:function(){var P=function(p){return'<div class="ts-kit__state">'+compHtml("locatePin",Object.assign({label:L(KIT_CARD.find)},p))+'<small>'+esc(p.name)+'</small></div>'};
-    return kitRow("Styles and colours",'<div class="ts-kit__pic" style="background-image:url('+IMG.g1+')">'+P({style:"pin",name:"Pin"})+P({style:"glass",colour:"cyan",name:"Glass"})+P({style:"pin",colour:"accent",name:"Accent"})+'</div>')+
-      kitRow("With its label",'<div class="ts-kit__pic" style="background-image:url('+IMG.g1+')">'+P({style:"pin_label",colour:"green",name:"Pin and label"})+'</div>')}});
+    return kitRow("Styles and colours",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({style:"pin",name:"Pin"})+P({style:"glass",colour:"cyan",name:"Glass"})+P({style:"pin",colour:"accent",name:"Accent"})+'</div>')+
+      kitRow("With its label",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_1")+')">'+P({style:"pin_label",colour:"green",name:"Pin and label"})+'</div>')}});
 
 /* ----- Open Row: the line under a preview that opens its page (or expands it) ----- */
 componentDef("openRow",{name:"Open Row",family:"card",cls:"ts-openrow",home:{node:"4.6",fo:"s5openrow"},unity:"OpenRowView (OpenRowMotionRule: plain / nudge / shine; Reduce Motion: plain)",

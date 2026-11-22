@@ -28,7 +28,7 @@ function onScroll(box){var r=box.getBoundingClientRect();
     a.querySelectorAll(".draw").forEach(function(d){d.style.strokeDashoffset=160*(1-k)});var fi=a.querySelector(".fillin");if(fi)fi.style.opacity=Math.max(0,(k-.6)*2)*.85});}
 scr.addEventListener("scroll",function(){onScroll(scr)},{passive:true});
 function initTransitions(){scr.querySelectorAll(".trv").forEach(function(t){var imgs=t.dataset.imgs.split(",");t.dataset.i="0";
-  t.innerHTML=imgs.map(function(x,i){return'<div class="sl" style="opacity:'+(i?0:1)+'"><img alt="" src="'+IMG[x]+'"><span>'+(i+1)+' / '+imgs.length+'</span></div>'}).join("")})}
+  t.innerHTML=imgs.map(function(x,i){return'<div class="sl" style="opacity:'+(i?0:1)+'"><img alt="" src="'+mediaSrc(x)+'" style="object-position:'+mediaFocus(x)+'"><span>'+(i+1)+' / '+imgs.length+'</span></div>'}).join("")})}
 function turn(t,dir){var m=effectResolve({look:t.dataset.trv}),sl=t.querySelectorAll(".sl"),n=sl.length,i=+t.dataset.i,j=(i+dir+n)%n;var A=sl[i],B=sl[j];t.dataset.i=j;
   sl.forEach(function(s,k){if(k!==i&&k!==j)s.style.opacity=0});
   if(!m||m.fx.how==="cut"){A.style.opacity=0;B.style.opacity=1;return}
@@ -46,6 +46,6 @@ TYPES.self="By itself";PATH.self_zoom="nat";PATH.self_pan="nat";
 (D.blocks.styles.picture||[]).forEach(function(st){if(st.self==null)st.self="none"});(D.blocks.styles.video||[]).forEach(function(st){if(st.self==null)st.self="none"});
 on("motionSummary.answer",function(m){if(m.type==="self")return "By itself · "+({zoom:"1 to 1.06 and back",pan:"across its room and back"})[m.style]+" · "+Math.round(m.dur/1000)+" s"});
 on("motionDemo.answer",function(m){if(m.type!=="self")return;
-  return '<div class="item" data-ref="m:'+m.id+'"><div class="mdemo"><div class="mhead"><div><b>'+esc(m.name)+'</b>'+pathBadge(m.id)+'<small>'+esc(motionSummary(m))+'</small></div></div><figure class="el-pic"><div class="fr"><img alt="" src="'+IMG.hero+'" class="'+(m.fx.form==="still"?"":"self-"+m.style)+'" style="animation-duration:'+(m.dur/1000)+'s"></div></figure></div></div>'});
+  return '<div class="item" data-ref="m:'+m.id+'"><div class="mdemo"><div class="mhead"><div><b>'+esc(m.name)+'</b>'+pathBadge(m.id)+'<small>'+esc(motionSummary(m))+'</small></div></div><figure class="el-pic"><div class="fr"><img alt="" src="'+mediaSrc("media:paco_hero")+'" class="'+(m.fx.form==="still"?"":"self-"+m.style)+'" style="animation-duration:'+(m.dur/1000)+'s"></div></figure></div></div>'});
 on("motionBody.answer",function(m){if(m.type!=="self")return;return row("Name",kField('data-text="motion" value="'+esc(m.name)+'"'),"")+row("Loop (s)",slider("motion.dur",8000,60000,1000,m.dur),"One way, then back. Slower than 26 s per drift, at most 12 pt/s; stopped under Reduce Motion.")});
 on("renderEl.final",function(h,a){var style=a.style,still=a.still;if(!still&&style&&style.self&&style.self!=="none"){var m=effectResolve({look:style.self});if(m&&m.fx.form!=="still")h=h.replace(/<img alt="" src="([^"]*)"/,'<img alt="" src="$1" class="self-'+m.style+'" style="animation-duration:'+(m.dur/1000)+'s"')}return h});

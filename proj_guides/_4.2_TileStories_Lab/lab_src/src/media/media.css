@@ -26,3 +26,10 @@
 .ts-model__full .ts-icon,.ts-pano__full .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 /* the model standing on the wall: over the wall's canvas, under the wall's chrome; a drag on it turns it */
 .ts-model-wall{position:absolute;z-index:2;touch-action:none;cursor:grab}
+/* the label of a reconstruction standing on the wall (media/model.js): at the top of the model's box, over the wall */
+.ts-model-wall__label{position:absolute;z-index:2;height:0;pointer-events:none}
+.ts-model-wall__label .ts-recon{top:0;bottom:auto;left:0;pointer-events:auto}
+/* a 3D or 360 frame keeps its hint at the foot: the label of a reconstruction sits at its top left */
+.ts-model > .ts-recon,.ts-pano > .ts-recon{top:var(--ts-space-2);bottom:auto}
+/* while On tap is open over the wall, its panel is what the place shows: the model's label waits under it */
+.tapc ~ .ts-model-wall__label{visibility:hidden}

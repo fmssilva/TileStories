@@ -16,9 +16,9 @@
    Unity: ModelTurntableBlockView + CardPreviewStage (inline, its takeover display the full screen, a RenderTexture), ArPlacementService
    (the wall, a URP mesh at the POI), TurntableRule, ModelFitRule; PROPOSED fields start_yaw, on_wall on model_3d, the look kind. */
 
-/* the models the Lab holds: Unity's own sample (Runtime/Resources/TileStories/CardMedia/models), a stand-in until a heritage model is
-   made (the merge plan §5 item 14: the developer's call); build.py copies it to assets/media/ with its .glb.js */
-var MODEL_LIB=[{id:"azulejo_arch",name:"Azulejo arch (a stand-in)",glb:"assets/media/azulejo_arch.glb"}];
+/* the models are records of the Media Library (core/media.js, kind "model": Unity's sample arch, a stand-in until a heritage model is
+   made, the merge plan §5 item 14); build.py copies its file to assets/media/ with its .glb.js. A model moves, so its record names its
+   still: the picture every host shows while the model loads, where it cannot load, and in a still capture */
 /* TurntableRule's numbers: the spin's speed, its resume after a touch, the zoom's and the pitch's ranges */
 var MODEL_SPIN=12,MODEL_RESUME=2000,MODEL_ZOOM=[1,3],MODEL_PITCH=80,MODEL_SPIN_TICK=0.05;
 /* ModelFitRule, as a distance from the model's bounding sphere: Yaw safe (whole as it turns), Sphere (the sphere touches the frame), At
@@ -39,8 +39,10 @@ function modelCard(pointId){var cur=ui.m&&ui.m.poi||"painting";return pointId&&p
 function modelBlockOf(pointId,key){return modelCard(pointId).filter(function(b){return b.kind==="3D Model"&&(!key||b.id===key)})[0]||null}
 /* one configuration over the element's sample: {key, point, model, fallback, start_yaw, on_wall} */
 function modelCfg(c,pointId){c=c||{};var pt=pointId||c.point||(ui.m&&ui.m.poi)||"painting",b=c.model?null:modelBlockOf(pt,c.key);if(b)c=Object.assign({key:b.id},b.c||{});
-  return{key:c.key||"demo",point:pt,model:c.model||MODEL_LIB[0].id,fallback:c.fallback||"before",start_yaw:+c.start_yaw||0,on_wall:c.on_wall||"on"}}
-function modelEntry(id){return MODEL_LIB.filter(function(m){return m.id===id})[0]||null}
+  return{key:c.key||"demo",point:pt,model:c.model||"media:azulejo_arch",start_yaw:+c.start_yaw||0,on_wall:c.on_wall||"on"}}
+function modelEntry(ref){var r=mediaRec(ref);return r&&r.kind==="model"?{id:r.id,name:r.name,glb:r.file}:null}
+/* the still a model's hosts show under it (its record's) */
+function modelStill(cfg){var r=mediaRec(cfg.model);return r&&r.still||""}
 /* the one turntable state of a block (its hosts share it): {yaw, pitch, zoom, touched} */
 var MODEL_STATE={};
 function modelState(cfg){var s=MODEL_STATE[cfg.key];if(!s||s.start!==cfg.start_yaw||s.model!==cfg.model)s=MODEL_STATE[cfg.key]={yaw:cfg.start_yaw,pitch:0,zoom:1,touched:0,start:cfg.start_yaw,model:cfg.model};return s}
@@ -76,8 +78,8 @@ function modelRedraw(key){ph.querySelectorAll('[data-m3d] canvas[data-m3dcv]').f
 function modelHtml(cfg,o,host){o=o||{};var full=host==="full",lab=TXT(o.rotate==="off"?"model_look":"model_3d_hint");
   var over='<canvas class="ts-model__cv" data-m3dcv="1" aria-hidden="true"></canvas><span class="ts-model__hint">'+compHtml("badge",{text:lab,tag:true})+'</span>'+
     (!full?'<button type="button" class="ts-model__full" data-m3dfull="1" aria-label="'+TXH("model_full")+'">'+uiIcon("expand")+'</button>':"");
-  var attrs=' data-m3d="'+host+'" data-cfg="'+esc(JSON.stringify({key:cfg.key,point:cfg.point}))+'" data-rotate="'+(o.rotate||"on")+'" data-zoom="'+(o.zoom||"on")+'" data-spin="'+(o.spin||"on")+'" data-fit="'+(o.fit||"yaw")+'" data-start="'+cfg.start_yaw+'" data-onwall="'+cfg.on_wall+'" data-model="'+esc(cfg.model)+'" role="img" aria-label="'+TXH("model_name")+'"';
-  return compHtml("media",{cls:"ts-model ts-model--"+host,attrs:attrs,pic:'<img class="ts-model__fallback" alt="" src="'+IMG[cfg.fallback]+'">',over:over,fill:full,wide:!full})}
+  var attrs=' data-m3d="'+host+'" data-media="'+esc(mediaId(cfg.model)||"")+'" data-cfg="'+esc(JSON.stringify({key:cfg.key,point:cfg.point}))+'" data-rotate="'+(o.rotate||"on")+'" data-zoom="'+(o.zoom||"on")+'" data-spin="'+(o.spin||"on")+'" data-fit="'+(o.fit||"yaw")+'" data-start="'+cfg.start_yaw+'" data-onwall="'+cfg.on_wall+'" data-model="'+esc(cfg.model)+'" role="img" aria-label="'+TXH("model_name")+'"';
+  return compHtml("media",{cls:"ts-model ts-model--"+host,attrs:attrs,pic:'<img class="ts-model__fallback" alt="" src="'+mediaSrc(modelStill(cfg))+'">',over:over,fill:full,wide:!full})}
 /* the element kind model_3d draws the component (its look the element's style; its configuration the block's, by its key) */
 on("renderEl.answer",function(a){if(a.kind!=="model_3d")return;var c=a.c&&Object.keys(a.c).length?a.c:null,h=modelHtml(modelCfg(c),a.style&&a.style.o,"inline");return a.still?h:wrapMv(h,entranceOf(a.style||{}),a.i)});
 on("renderPhone.after",function(){modelMountAll();modelWallPlace()});
@@ -131,6 +133,10 @@ function modelWallUses(){var out=[];D.wall.pois.forEach(function(p){((p.world&&p
 function modelWallOf(placeId){var w=modelWallUses().filter(function(x){return x.p.id===placeId})[0];if(!w)return null;var b=modelBlockOf(w.p.card,w.u.placement&&w.u.placement.block);
   return b&&(b.c||{}).on_wall!=="off"?{w:w,cfg:modelCfg(Object.assign({key:b.id},b.c),w.p.card)}:null}
 function modelWallCfg(placeId){var m=modelWallOf(placeId);return m?m.cfg:null}
+/* each standing model's box on the wall, in wall units (its base on its place, as tall as wide: the canvas's square, and its
+   Reconstruction label's band over it): the labels keep clear of it (world/labels.js, call 62 d) */
+function modelWallBoxes(){if(!(worldOn()&&ui.view==="main"&&ui.stop!=="full"))return[];var pl=D.wall.plane,lift=(parseFloat(themeVar("--ts-touch-target"))||44)*pl.w/camGeom().dw;return modelWallUses().filter(function(w){return modelWallOf(w.p.id)}).map(function(w){
+  var h=(+((w.u.placement||{}).height_cm)||40)*pl.pxcm*(MODEL_WALLZOOM[w.p.id]||1);return{id:"m3d:"+w.p.id,box:{x:w.p.pos.x-h/2,y:w.p.pos.y-h-lift,w:h,h:h+lift}}})}
 /* the rise, per place: {form, t0, d, how: "rise" | "fade" | "none"} once the wall has shown it this visit */
 var MODEL_RISE={};
 function modelWallRise(placeId,m){var R=MODEL_RISE[placeId];if(R)return R;var o=m.w.r.o,form=m.w.r.fx.form,how=form==="still"?"none":o.rise||"none";
@@ -142,8 +148,13 @@ function modelWallPlace(){var on=worldOn()&&ui.view==="main"&&ui.stop!=="full",k
     if(!cv){cv=document.createElement("canvas");cv.className="ts-model-wall";cv.dataset.m3dwall=w.p.id;cv.setAttribute("aria-hidden","true");var wl=document.getElementById("world");ph.insertBefore(cv,wl?wl.nextSibling:null)}
     cv.dataset.rotate=w.r.o.rotate===false?"off":"on";cv.dataset.zoom=w.r.o.zoom?"on":"off";if(!w.r.o.zoom)delete MODEL_WALLZOOM[w.p.id];
     var s=worldToScreen(w.p.pos.x,w.p.pos.y),g=camGeom(),pl=D.wall.plane,hpx=(+((w.u.placement||{}).height_cm)||40)*pl.pxcm*g.dw/pl.w*(MODEL_WALLZOOM[w.p.id]||1);
-    cv.style.left=(s.x-hpx/2).toFixed(1)+"px";cv.style.top=(s.y-hpx).toFixed(1)+"px";cv.style.width=cv.style.height=hpx.toFixed(1)+"px"});
-  ph.querySelectorAll("[data-m3dwall]").forEach(function(cv){if(!keep[cv.dataset.m3dwall])cv.remove()});
+    cv.style.left=(s.x-hpx/2).toFixed(1)+"px";cv.style.top=(s.y-hpx).toFixed(1)+"px";cv.style.width=cv.style.height=hpx.toFixed(1)+"px";
+    /* a reconstruction standing on the wall shows its label over the top of its box (P5.3: every reconstruction; its tap, How we know) */
+    var rec=mediaRec(m.cfg.model),lb=ph.querySelector('[data-m3dlabel="'+w.p.id+'"]');
+    if(mediaIsRecon(rec)){if(!lb){ph.insertAdjacentHTML("beforeend",'<div class="ts-model-wall__label" data-m3dlabel="'+w.p.id+'">'+compHtml("recon",{id:rec.id,ai:mediaLabel(rec)==="reconstruction-ai"})+'</div>');lb=ph.querySelector('[data-m3dlabel="'+w.p.id+'"]')}
+      /* centred over the model's top, inside the phone's side margins (its own width, measured) */
+      var lw=lb.firstChild.offsetWidth||0,mg=parseFloat(themeVar("--ts-space-4"))||16;lb.style.left=Math.max(mg,Math.min(ph.offsetWidth-mg-lw,s.x-lw/2)).toFixed(0)+"px";lb.style.top=(s.y-hpx).toFixed(1)+"px"}else if(lb)lb.remove()});
+  ph.querySelectorAll("[data-m3dwall],[data-m3dlabel]").forEach(function(cv){if(!keep[cv.dataset.m3dwall||cv.dataset.m3dlabel])cv.remove()});
   Object.keys(keep).forEach(function(id){modelWallPaint(null,id)})}
 /* draw the wall's models (one block's, one place's, or all); the rise runs its frames, then the model stands */
 function modelWallPaint(key,placeId){if(isSelfTest())return;ph.querySelectorAll("[data-m3dwall]").forEach(function(cv){var id=cv.dataset.m3dwall,m=modelWallOf(id);if(!m||placeId&&id!==placeId||key&&m.cfg.key!==key)return;
@@ -162,11 +173,11 @@ edPart("pl:m3d",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.k
     if(i<0)return note("This place's card has no 3D Model block: add one in Card (below) to give it a 3D model.");
     var b=D.poi.card[i],P="D.poi.card."+i+".c.",why=MODEL_WHY[b.id]||"";b.c=b.c||{};
     return(why?note("Shown now: the fallback picture ("+why+")."):"")+
-      row("Model",psel(P+"model",MODEL_LIB.map(function(m){return[m.id,m.name]})),"The 3D model (a GLB). The Lab holds Unity's sample arch as a stand-in: the heritage model of a lost building is still to be made.")+
-      row("Fallback picture",psel(P+"fallback",ASSETS.map(function(a){return[a,IMG[a].split("/").pop()]})),"Shown while the model loads, where it cannot load, and in a still capture.",true)+
-      row("Start yaw",pslider(P+"start_yaw",0,359,1),"Which side faces the visitor first (degrees); every host starts there, and a turn carries from one host to the next.")+
+      row("Model",psel(P+"model",mediaOpts(["model"])),"The 3D model (a GLB record of Library › 5.1). The Lab holds Unity's sample arch as a stand-in: the heritage model of a lost building is still to be made.")+
+      edRefRow("Still · "+((mediaRec(modelStill(modelCfg(Object.assign({key:b.id},b.c))))||{name:"(none)"}).name),null,"5.1","ml:r:"+(mediaId(b.c.model||"media:azulejo_arch")||""))+
+      row("Starting angle",pslider(P+"start_yaw",0,359,1),"Which side faces the visitor first (degrees); every host starts there, and a turn carries from one host to the next.")+
       row("Show it on the wall",pseg(P+"on_wall",["on","off"],["On","Off"]),"On: where a place on the wall uses this model (Places › that place › On the wall: Stands, or The lost building rises), it stands there. Off: the card and full screen only.")},2)});
-rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.c\.(model|fallback|start_yaw|on_wall)$/.exec(key);if(!m||(D.poi.card[+m[1]]||{}).kind!=="3D Model")return;
+rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.c\.(model|start_yaw|on_wall)$/.exec(key);if(!m||(D.poi.card[+m[1]]||{}).kind!=="3D Model")return;
   if(m[2]==="on_wall")return{wall:true,wait:0,act:function(){if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);modelWallReplay()},ring:"[data-m3dwall]|#world"};
   return{wait:0,act:function(){goScreen("main",{stop:"full"});renderPhone(false);var e=scr.querySelector('[data-ref="b:'+D.poi.card[+m[1]].id+'"]');if(e)e.scrollIntoView({block:"center"})},ring:'[data-ref="b:'+D.poi.card[+m[1]].id+'"] [data-m3d]'}});
 /* the self-test's signature: the full-screen host and the wall's models (their place, look, form and the block's Show it on the wall) */

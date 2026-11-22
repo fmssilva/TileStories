@@ -9,7 +9,7 @@
 /* the panorama, the wall the Lab opens on (the authored wall's own picture: its places are D.wall.pois); its points for Ask about the
    view and the guide's wall games are the places themselves (one list), read through the plane: a place that is a point with a card
    (the Ribeira Palace: point "painting") goes by that point's id, year and category, so the guide finds the card's point here too */
-WALLS.lisbon={img:function(){return"assets/wall/lisbon_1755.jpg"},w:1280,h:883,markers:[],get pois(){return worldPoints()}};
+WALLS.lisbon={media:"media:wall_lisbon_1755",img:function(){return mediaSrc(this.media)},w:1280,h:883,markers:[],get pois(){return worldPoints()}};
 function worldPoints(){var pl=D.wall.plane;return D.wall.pois.map(function(p){var pt=p.point?(WALLS.ribeira.pois||[]).filter(function(q){return q.id===p.point})[0]:null;return{id:p.point||p.id,name:p.name,u:p.pos.x/pl.w,v:p.pos.y/pl.h,card:!!p.point,year:pt?pt.year:p.year||null,cat:pt?pt.cat:null}})}
 /* the world is drawn on the authored wall's own picture, at the wall, with the camera */
 function worldOn(){return LAB.wall==="lisbon"&&ui.view==="main"&&cameraOn()}
@@ -225,7 +225,7 @@ function wallLabelBand(e){var M=6,top=M,bot=e.H-M,sr=ph.querySelector(".mainc .m
 /* every label of the frame, placed (D.wall.displacement), then drawn, with its leader line when it moved */
 function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];if(!L0.length)return;var o=D.wall.displacement,u=1/e.sc,c=e.ctx,C=worldColours();
   var items=L0.map(function(q,i){var lv=q.p?placeLevel(q.p):null;return{id:q.p?q.p.id:"l"+i,x:q.box.x,y:q.box.y,w:q.box.w,h:q.box.h,ax:q.p?q.p.pos.x:q.box.x,ay:q.p?q.p.pos.y:q.box.y,r:q.P.size_pt/2*q.k,pri:lv?D.wall.levels.indexOf(lv):9}});
-  var obs=items.filter(function(it,i){return L0[i].p&&placePresence(L0[i].p)!=="region"}).map(function(it){return{id:it.id,x:it.ax,y:it.ay,r:it.r}});
+  var obs=items.filter(function(it,i){return L0[i].p&&placePresence(L0[i].p)!=="region"}).map(function(it){return{id:it.id,x:it.ax,y:it.ay,r:it.r}}).concat(modelWallBoxes());
   var res=labelsPlace(items,obs,wallLabelBand(e),o,u,{x0:-e.g.ox/e.sc,x1:(e.W-e.g.ox)/e.sc,y0:-e.g.oy/e.sc,y1:(e.H-e.g.oy)/e.sc});
   L0.forEach(function(q,i){var r=res[i],P=q.P,k=q.k,b={x:r.x,y:r.y,w:q.box.w,h:q.box.h},y=b.y+b.h/2;WORLD.placed.push({id:items[i].id,text:q.text,x:(b.x*e.sc+e.g.ox),y:(b.y*e.sc+e.g.oy),w:b.w*e.sc,h:b.h*e.sc,hidden:r.hidden,off:!!r.off,moved:r.moved});if(r.hidden)return;
     c.save();c.globalAlpha=q.alpha;

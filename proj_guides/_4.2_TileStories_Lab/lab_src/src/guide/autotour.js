@@ -394,7 +394,7 @@ function atCheck(steps,lang,src){var r=[],ok=function(name,cond,why){r.push({rul
 
 /* ----- a point's tour: its source, the steps made from its card (with the stored AI lines), its minutes ----- */
 function atTour(poi){poi=poi||ui.m&&ui.m.poi||"painting";return D.tour.tours[poi]=D.tour.tours[poi]||{src:"card"}}
-function atSrc(poi){var t=atTour(poi);return t.src==="written"&&(t.written||poi===(ui.m&&ui.m.poi||"painting")&&!atIsGen(D.tour.guideSteps))?"written":"card"}
+function atSrc(poi){poi=poi||ui.m&&ui.m.poi||"painting";var t=atTour(poi);return t.src==="written"&&(t.written||poi===(ui.m&&ui.m.poi||"painting")&&!atIsGen(D.tour.guideSteps))?"written":"card"}
 function atIsGen(a){return!!(a&&a.length&&a.every(function(s){return s.act==="intro"||s.at&&s.at.gen}))}
 function atBlockName(b){return b?"the "+b.kind:"a block no longer on the card"}
 function atOpts(poi,lang){var p=pointOf(poi),hero=p.hero||{},cfg=D.guide,proper=atProper(atCardWords(p.card||[],p.story||[],hero,lang,true)),pid=poi||ui.m&&ui.m.poi||"painting";

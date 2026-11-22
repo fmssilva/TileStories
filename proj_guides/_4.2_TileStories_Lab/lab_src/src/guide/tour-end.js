@@ -122,7 +122,7 @@ function teNear(poi,lang){poi=poi||svPoi();lang=lang||langNow().lang;var c=teCfg
     return{id:p.id,name:wordIn(p.name,lang),how:x.how,why:cw||fmt(wordIn(D.words.tx[x.how==="pick"?"te_why_pick":"te_why_near"],lang),teLenWord(p.id,lang)),card:!!POINTS[p.id],d:Math.round(teDist(p,me))}})}
 /* a point's picture: its hero's crop of the wall (a point with no card: the wall around it), else its hero's picture. Unity: a uvRect */
 function teThumb(id,B){B=B||44;var wl=teWall(),p=byId(wl.pois||[],id),h=POINTS[id]?pointOf(id).hero:null;
-  if(h&&!h.crop&&h.pic&&IMG[h.pic])return"background-image:url("+IMG[h.pic]+");background-size:cover;background-position:"+(h.fx!=null?h.fx:50)+"% "+(h.fy!=null?h.fy:50)+"%";
+  if(h&&!h.crop&&h.pic&&mediaSrc(h.pic))return"background-image:url("+mediaSrc(h.pic)+");background-size:cover;background-position:"+(h.fx!=null?h.fx:50)+"% "+(h.fy!=null?h.fy:50)+"%";
   if(!p)return"";var s=B/(wl.h*.34),bw=wl.w*s,bh=wl.h*s,x=Math.min(0,Math.max(B-bw,B/2-p.u*bw)),y=Math.min(0,Math.max(B-bh,B/2-p.v*bh));
   return"background-image:url("+wl.img()+");background-size:"+bw.toFixed(1)+"px "+bh.toFixed(1)+"px;background-position:"+x.toFixed(1)+"px "+y.toFixed(1)+"px"}
 /* ----- the panel's markup ----- */

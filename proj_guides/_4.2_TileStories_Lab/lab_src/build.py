@@ -8,7 +8,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 M3 = os.path.join(D, '..', '..', 'mascote', '3d')
 
 # the order is the load order: a module may use what an earlier one sets up at load, and the points are joined in this order
-MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', 'src/core/state.js', 'src/core/words.js',
+MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', 'src/core/state.js', 'src/core/media.js', 'src/core/words.js',
            'src/core/content.js', 'src/core/util.js', 'src/core/ext.js', 'src/core/undo.js', 'src/core/scope.js', 'src/core/theme.js', 'src/core/profile.js', 'src/services/language.js', 'src/services/motion.js', 'src/core/effects.js', 'src/screen/router.js', 'src/editor/components.js', 'src/editor/kit.js', 'src/editor/tree.js', 'src/editor/shell.js', 'src/editor/plan.js',
            'src/editor/json.js', 'src/editor/card-tab.js', 'src/editor/demo.js', 'src/editor/global-tab.js', 'src/editor/looks.js',
            'src/editor/selftest-texts.js', 'src/phone/shell.js', 'src/screen/device.js', 'src/screen/choose.js',
@@ -20,7 +20,7 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/card/contents.js', 'src/card/effects.js', 'src/guide/tour.js', 'src/editor/texts.js',
            'src/phone/preview-bar.js', 'src/phone/settings.js', 'src/card/terms.js', 'src/card/controls.js',
            'src/phone/preview-tools.js', 'src/phone/grabber.js', 'src/card/blocks.js', 'src/card/demo-card.js',
-           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/media/compare.js', 'src/media/gallery.js', 'src/media/stage.js', 'src/media/model.js', 'src/media/panorama.js', 'src/card/block-looks.js',
+           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/media/compare.js', 'src/media/gallery.js', 'src/media/stage.js', 'src/media/model.js', 'src/media/panorama.js', 'src/media/library.js', 'src/card/block-looks.js',
            'src/editor/marker-tab.js', 'src/card/hero.js', 'src/card/story.js', 'src/card/peek.js',
            'src/phone/redraw.js', 'src/card/chrome-pinned.js', 'src/card/locate.js', 'src/card/hints.js', 'src/card/states.js',
            'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/azu2d.js',
@@ -141,6 +141,7 @@ def js_syntax():
 CHECKS = [('the JavaScript syntax check', js_syntax),
           ('the structure check', ['node', os.path.join(D, 'check_structure.js')]),
           ('the effects check', ['node', os.path.join(D, 'tools', 'effects_check.js')]),
+          ('the media check', ['node', os.path.join(D, 'tools', 'media_check.js')]),
           ('the Unity lint', [sys.executable, os.path.join(D, 'tools', 'unity_lint.py')]),
           ('the theme ratchet', [sys.executable, os.path.join(D, 'tools', 'theme_ratchet.py')])]
 
@@ -151,6 +152,9 @@ def run_checks():
 
 
 if __name__ == '__main__':
+    # --published: the app's build (only approved records with their stills ship: the media check fails on any other); the Lab's warns
+    if '--published' in sys.argv:
+        os.environ['MEDIA_STAGE'] = 'published'
     build()
     if '--no-check' not in sys.argv:
         sys.exit(1 if run_checks() else 0)

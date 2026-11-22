@@ -252,7 +252,7 @@ const url = labUrl('#probe');
   ok('...pressed by real clicks: Azu Appears, the chip Hidden, Hello Off, ▸ Show now on the camera: each on the phone at once', real.every(Boolean), real);
   await R('LAB.rowDemo=false;if(G.gd.pages)gdPagesEnd("test",false);gdChip(null);D.guidance=JSON.parse(window.__g0)');
   // a page's words are content words (Language · Audience, merge P3.5b7): its PT read through its cell
-  ok('The words and their owners: each page\'s own (Languages & Terms), Skip and the progress the group\'s, the bar\'s Start the app', await R('TXOWN.gd_pg_hello==="gd:i:pg_hello"&&TXOWN.gd_pg_cam==="gd:i:pg_camera"&&TXOWN.gd_pg_wall==="gd:i:pg_wall"&&TXOWN.gd_pg_skip==="gd:g:pages"&&TXOWN.pbar_start==="s0bar"&&wordFor(D.words.tx.gd_pg_off,"pt").length>0&&!!TX_DOM.gd_pg_hello&&guidePath("gd:i:pg_hello").join(">")==="gt4>gd:seq>gd:g:pages>gd:i:pg_hello>gd:f:pg_hello:says"'));
+  ok('The words and their owners: each page\'s own (Languages & Terms), Skip and the progress the group\'s, the bar\'s Start the app', await R('TXOWN.gd_pg_hello==="gd:i:pg_hello"&&TXOWN.gd_pg_cam==="gd:i:pg_camera"&&TXOWN.gd_pg_wall==="gd:i:pg_wall"&&TXOWN.gd_pg_skip==="gd:g:pages"&&TXOWN.pbar_start==="s0bar"&&wordFor(D.words.tx.gd_pg_off,"pt").length>0&&!!TX_DOM.gd_pg_hello&&guidePath("gd:i:pg_hello").join(">")==="n:1.3>n:onb>gd:g:pages>gd:i:pg_hello>gd:f:pg_hello:says"'));
 
   lap('before 12');
   // ---------- 12. the four scenes in Ask Azu's console, pressed as the developer does ----------

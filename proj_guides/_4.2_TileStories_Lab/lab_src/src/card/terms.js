@@ -1,7 +1,7 @@
 /* Terms: the glossary words in the text, their popups and pages (D.wall.terms, gloss, termScreen). */
 /* ----- Terms: the glossary and the search's synonym groups, one list; a term may have its own small page ----- */
 D.wall.terms=[{id:"t1",words:"Torreão, corner tower, torre de canto",def:T("The corner tower added to the river front in the 1580s.","A torre de canto acrescentada à frente ribeirinha na década de 1580."),
-  page:[{kind:"picture",c:{img:"g3",cap:T("The Torreão at the corner of the river front, 1662.","O Torreão no canto da frente ribeirinha, 1662.")}},
+  page:[{kind:"picture",c:{img:"media:paco_gallery_3",cap:T("The Torreão at the corner of the river front, 1662.","O Torreão no canto da frente ribeirinha, 1662.")}},
    {kind:"paragraph",c:{text:T("Built for Philip I at the end of the 16th century, the tower stood at the corner of the palace, over the river. It fell with the palace in 1755.","Construído para Filipe I no fim do século XVI, o torreão erguia-se no canto do palácio, sobre o rio. Caiu com o palácio em 1755.")}}]},
  {id:"t2",words:"Pombaline, Pombalino, Pombal",def:T("The rebuilding of Lisbon after 1755, under the Marquis of Pombal.","A reconstrução de Lisboa depois de 1755, com o Marquês de Pombal."),page:[]},
  {id:"t3",words:"chapel, church, capela, igreja",def:T("",""),page:[]}];

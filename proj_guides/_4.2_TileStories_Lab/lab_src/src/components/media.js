@@ -21,7 +21,7 @@ componentDef("media",{name:"Media frame",family:"media",cls:"ts-media",unity:"Me
   html:function(p){var mods=[p.shape,p.bleed,p.wide?"wide":"",p.fill?"fill":""],style=(p.bg?"background-image:url("+p.bg+");":"")+(p.style||"");
     var fr='<div class="'+compCls("media",mods)+(p.cls?" "+p.cls:"")+'"'+(style?' style="'+style+'"':"")+(p.attrs||"")+'>'+(p.pic||"")+'<i class="ts-media__dim" aria-hidden="true"></i>'+(p.over||"")+'</div>';
     return p.caption?'<figure class="ts-media__fig">'+fr+'<figcaption class="ts-media__caption">'+esc(p.caption)+(p.credit?' <small>'+esc(p.credit)+'</small>':"")+'</figcaption></figure>':fr},
-  kit:function(){var img=function(k){return'<img alt="" src="'+IMG[k]+'">'},M=function(p){return compHtml("media",p)};
-    return kitRow("The app's frame · dim in dark, a caption",M({pic:img("g3"),cls:"ts-kit__media",caption:L(KIT_MEDIA.cap),credit:L(KIT_MEDIA.credit),wide:true,over:'<span class="ts-kit__mtag">'+compHtml("badge",{text:L(KIT_MEDIA.tag),tag:true})+'</span>'}),"col")+
-      kitRow("Arch · a use's own shape",M({pic:img("g1"),cls:"ts-kit__media ts-kit__media--tall",shape:"arch",caption:L(KIT_MEDIA.arch)}),"col")+
-      kitRow("Bleed · a wide picture to the edges",'<div class="ts-kit__gutter">'+M({bg:IMG.hero,cls:"ts-kit__media",bleed:"bleed",wide:true,caption:L(KIT_MEDIA.bleed)})+'</div>',"col")}});
+  kit:function(){var img=function(k){return'<img alt="" src="'+mediaSrc(k)+'">'},M=function(p){return compHtml("media",p)};
+    return kitRow("The app's frame · dim in dark, a caption",M({pic:img("media:paco_gallery_3"),cls:"ts-kit__media",caption:L(KIT_MEDIA.cap),credit:L(KIT_MEDIA.credit),wide:true,over:'<span class="ts-kit__mtag">'+compHtml("badge",{text:L(KIT_MEDIA.tag),tag:true})+'</span>'}),"col")+
+      kitRow("Arch · a use's own shape",M({pic:img("media:paco_gallery_1"),cls:"ts-kit__media ts-kit__media--tall",shape:"arch",caption:L(KIT_MEDIA.arch)}),"col")+
+      kitRow("Bleed · a wide picture to the edges",'<div class="ts-kit__gutter">'+M({bg:mediaSrc("media:paco_hero"),cls:"ts-kit__media",bleed:"bleed",wide:true,caption:L(KIT_MEDIA.bleed)})+'</div>',"col")}});

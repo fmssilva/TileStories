@@ -3,7 +3,7 @@
 // with 3D and 360 (world/on-tap.js, call 60 a), the Locate pin under a full-screen medium (card/peek.js, call 60 b). Real clicks, drags
 // and the wheel wherever there is a screen; an Editor edit by its own control.
 // [3d]     one configuration, three hosts: the card's 3D Model block (inline), its full screen (its ⤢) and the model standing on the wall at
-//          the Ribeira Palace each draw the model (pixels on their canvas), the model parsed once; an edit of Start yaw on Places › 3.3.4
+//          the Ribeira Palace each draw the model (pixels on their canvas), the model parsed once; an edit of Starting angle on Places › 3.3.4
 //          (its own number field) reaches all three (their pixels change, the one state's yaw is the new value); a real drag on the wall's
 //          model turns it, yaw only (the pitch stays 0, the wall does not pan), and the card shows the same yaw.
 // [rise]   the showcase place's look (The lost building rises) plays its clip (the model's drawn pixels grow over the rise), a place whose
@@ -53,7 +53,7 @@ const { chromium, labUrl } = require('./pw');
   await click('[data-mvclose]'); await W(300); await wall();
   const waOk = await until('!!ph.querySelector(\'[data-m3dwall="ribeira_palace"]\')&&(MODEL_RISE.ribeira_palace||{}).f===1', 20000); await W(300); const w1 = await pix('[data-m3dwall="ribeira_palace"]');
   ok('[3d] the card\'s block, its full screen and the wall each draw the one model (pixels on each canvas), parsed once', inOk && fuOk && waOk && i1 && i1.n > 50 && f1 && f1.n > 50 && w1 && w1.n > 50 && (await R('STAGE.parses')) === 1, { inOk, fuOk, waOk, i1, f1, w1, parses: await R('STAGE.parses') });
-  // the Editor's own control: Places › 3.3.4 Media › 3D › Start yaw (its number field), a real fill and Enter
+  // the Editor's own control: Places › 3.3.4 Media › 3D › Starting angle (its number field), a real fill and Enter
   await R('edGoNode("3.3.4");ui.op["pl:m3d"]=true;renderEditor();""'); await W(1200);
   const yawSel = await R('var i=D.poi.card.findIndex(function(b){return b.id==="b_3d"});\'input[type="number"][data-num="@D.poi.card.\'+i+\'.c.start_yaw"]\'');
   const fld = p.locator('#ed ' + yawSel).first(); let edited = false;
@@ -63,7 +63,7 @@ const { chromium, labUrl } = require('./pw');
   await click('[data-ref="b:b_3d"] [data-m3dfull]'); await until('!!ph.querySelector(\'[data-m3d="full"].ts-model--ready\')', 15000); await W(400); const f2 = await pix('[data-m3d="full"] canvas');
   const st2 = await J('[D.poi.card.filter(function(b){return b.id==="b_3d"})[0].c.start_yaw,MODEL_STATE.b_3d&&MODEL_STATE.b_3d.start,undoCan&&undoCan()]');
   await click('[data-mvclose]'); await W(300);
-  ok('[3d] an edit of Start yaw on Places › 3.3.4 (its own field) reaches all three hosts (each one\'s pixels change; the one state\'s yaw is 210)', edited && st2[0] === 210 && st2[1] === 210 && w2 && i2 && f2 && w2.h !== w1.h && i2.h !== i1.h && f2.h !== f1.h, { edited, st2, w: [w1 && w1.h, w2 && w2.h], i: [i1 && i1.h, i2 && i2.h], f: [f1 && f1.h, f2 && f2.h] });
+  ok('[3d] an edit of Starting angle on Places › 3.3.4 (its own field) reaches all three hosts (each one\'s pixels change; the one state\'s yaw is 210)', edited && st2[0] === 210 && st2[1] === 210 && w2 && i2 && f2 && w2.h !== w1.h && i2.h !== i1.h && f2.h !== f1.h, { edited, st2, w: [w1 && w1.h, w2 && w2.h], i: [i1 && i1.h, i2 && i2.h], f: [f1 && f1.h, f2 && f2.h] });
   await wall(); await W(1200);
   const cam0 = await J('[ui.camX,ui.camY]'), y0 = await J('[MODEL_STATE.b_3d.yaw,MODEL_STATE.b_3d.pitch]'), wb = await box('[data-m3dwall="ribeira_palace"]');
   if (wb) await drag(wb, 60, 40); await W(400);

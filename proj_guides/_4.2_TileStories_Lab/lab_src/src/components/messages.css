@@ -76,3 +76,24 @@
 .ts-message--stack{flex-wrap:wrap;border-radius:var(--ts-radius-l)}
 .ts-message--stack .ts-message__acts{flex:1 1 100%}
 .ts-message--stack .ts-message__acts .ts-btn{flex:1}
+/* the Reconstruction label (merge P5.3): a tag on the frame of a reconstruction, at its lower left, the hero's dark glass in both modes
+   (it sits on a picture); its tap target the touch target; its compact form the icon alone; inert inside a control (a quiz's answer) */
+.ts-recon{position:absolute;left:var(--ts-space-2);bottom:var(--ts-space-2);z-index:3;box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--ts-space-1);
+  margin:0;padding:var(--ts-space-1) var(--ts-space-2);border:0;border-radius:var(--ts-radius-s);background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);
+  font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);white-space:nowrap;cursor:pointer}
+.ts-recon::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,var(--ts-touch-target));height:max(100%,var(--ts-touch-target));translate:-50% -50%}
+.ts-recon .ts-icon{width:var(--ts-space-3);height:var(--ts-space-3)}
+.ts-recon--form-icon .ts-recon__w,.ts-recon--compact .ts-recon__w{display:none}
+.ts-recon--compact{left:var(--ts-space-1);bottom:var(--ts-space-1);padding:var(--ts-space-1)}
+.ts-recon--inert{cursor:default}
+.ts-recon--inert::before{content:none}
+.ts-recon__ai{padding:0 var(--ts-space-1);border-radius:var(--ts-radius-s);background:var(--ts-on-scrim);color:var(--ts-scrim)}
+.ts-recon-host{position:relative}
+/* How we know: a sheet over the phone, the scrim behind it; its words on the solid panel (7:1) */
+.ts-howknow{position:absolute;inset:0;z-index:60;display:flex;align-items:flex-end}
+.ts-howknow__scrim{position:absolute;inset:0;background:var(--ts-scrim)}
+.ts-howknow__panel{position:relative;box-sizing:border-box;width:100%;margin:var(--ts-space-3);max-height:calc(100% - 2 * var(--ts-space-6));overflow:auto}
+.ts-howknow__name{margin:0;font:700 var(--ts-size-body)/1.3 var(--ts-font-body);color:var(--ts-ink)}
+.ts-howknow__how,.ts-howknow__sure,.ts-howknow__src{margin:var(--ts-space-2) 0 0;font:400 var(--ts-size-body)/1.45 var(--ts-font-body);color:var(--ts-ink)}
+.ts-howknow__src{color:var(--ts-ink-2)}
+.ts-howknow__panel .ts-btn{margin-top:var(--ts-space-3)}

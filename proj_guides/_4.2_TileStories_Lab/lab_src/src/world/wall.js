@@ -2,13 +2,12 @@
 function wallLayer(){var w=document.getElementById("wall");if(!w){w=document.createElement("div");w.id="wall";w.className="wall";ph.insertBefore(w,ph.firstChild.nextSibling)}
   w.innerHTML='<button class="mk" type="button" data-marker="painting" style="left:52%;top:30%" aria-label="The Ribeira Palace"><span>'+sicon("info",20)+'</span><b>The Ribeira Palace</b></button><button class="mk dim" type="button" style="left:22%;top:58%" aria-label="Lisbon Cathedral"><span>'+sicon("star",18)+'</span><b>Lisbon Cathedral</b></button>';
   emit("wallLayer.after",w);return w}
-IMG.belem="assets/belem_wall.jpg";
 /* the Lab opens on the authored wall, the Lisbon 1755 panorama (call 53 a), framed on the Ribeira Palace and the Twin-tower church */
 LAB.wall="lisbon";ui.camX=.82;ui.camY=.5;ui.camZoom=1.1;
 /* the Lab walls (B's two pictures, on the Wall switch after the panorama): the card's own (the Ribeira painting) and a test wall with many points (the Belém
    stretch of the Grande Panorama de Lisboa, Museu Nacional do Azulejo; photo CC0, Gerda Arendt, Wikimedia Commons) */
-var WALLS={ribeira:{img:function(){return IMG.g1},w:720,h:414,pois:D.wall.wallPois},
-  belem:{img:function(){return IMG.belem},w:2400,h:1837,pois:[
+var WALLS={ribeira:{media:"media:paco_gallery_1",img:function(){return mediaSrc(this.media)},w:720,h:414,pois:D.wall.wallPois},
+  belem:{media:"media:wall_belem",img:function(){return mediaSrc(this.media)},w:2400,h:1837,pois:[
     {id:"belem",name:T("Belém Tower","Torre de Belém"),u:.344,v:.55,year:1514},{id:"jeronimos",name:T("Jerónimos Monastery","Mosteiro dos Jerónimos"),u:.92,v:.37,year:1501},
     {id:"bomsucesso",name:T("The convent with the dome","O convento da cúpula"),u:.61,v:.48},{id:"ermida",name:T("The chapel on the hill","A ermida no alto"),u:.707,v:.2},
     {id:"cadaval",name:T("A noble estate","Uma quinta nobre"),u:.164,v:.36},{id:"bridge",name:T("The stone bridge","A ponte de pedra"),u:.234,v:.566},

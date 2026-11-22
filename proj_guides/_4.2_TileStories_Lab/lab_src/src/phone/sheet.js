@@ -2,7 +2,7 @@
 /* ----- the wall, the marker and the sheet ----- */
 function stopTop(st){var ans=firstAnswer("stopTop.answer",st);if(ans!==undefined)return ans;var H=devH();if(st==="closed")return H+10;if(devLand())return 0;if(st==="peek")return H-200;if(st==="half")return Math.round(H*(1-D.card.cardCfg.halfMax));if(st==="full")return 0;return H+10}
 on("renderPhone.after",function(keep){var inWall=ui.view==="main";
-  document.getElementById("camera").style.backgroundImage=inWall&&cameraOn()?"url("+IMG.g1+")":"none";
+  document.getElementById("camera").style.backgroundImage=inWall&&cameraOn()?"url("+mediaSrc("media:paco_gallery_1")+")":"none";
   var w=wallLayer();w.style.display=inWall&&cameraOn()?"":"none";
   /* the card is the sheet component placed by its stop rule (components/surfaces.js): its corners, ground, elevation and the travel
      between stops are the component's; under Reduce Motion (the motion service) it cuts */

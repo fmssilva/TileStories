@@ -317,7 +317,7 @@ function gd8Done(r){var k=G.gd.sc8;if(k){if(G.gd.pages)gdPagesEnd("the scene end
     renderPhone(false);D.guidance=k.g;G.gd.sc8=null;renderPhone(false)}return gdScDone(r)}
 /* the page showing (its kind, or the camera's state), and a tap on one of its controls */
 /* the app started as a visitor starts it: Start shows first (screen/start.js), a touch on its Start goes on */
-function gd8Launch(k){gdLaunch(k);var b=ph.querySelector("[data-start]");if(b)gsTouch(b)}
+function gd8Launch(k){gdLaunch(k);var b=ph.querySelector('[data-start="go"]');if(b)gsTouch(b)}
 function gd8Page(){var L=ph.querySelector(".gdpages:not(.gd-out)");return L?L.dataset.page+(L.dataset.cam?":"+L.dataset.cam:""):""}
 function gd8Tap(sel){var e=ph.querySelector(".gdpages:not(.gd-out) "+sel);return e?gsTouch(e):false}
 function gd8Wait(page,ms){return gdScWait(function(){return gd8Page()===page},ms||2500)}

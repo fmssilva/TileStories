@@ -39,7 +39,7 @@ function cardRuns(){var vis=function(id){return shownOnCard(secById(id))};
   if(D.card.secCfg.order!=="sections"){var runs=[],list=D.poi.card.slice();if(D.card.secCfg.order==="placed_sources")list=list.filter(function(b){return b.kind!=="Sources"}).concat(list.filter(function(b){return b.kind==="Sources"}));
     list.forEach(function(b){var g=grpOf(b);if(!vis(g))return;if(runs.length&&runs[runs.length-1].sec.id===g)runs[runs.length-1].blocks.push(b);else runs.push({sec:secById(g),blocks:[b]})});return pipe("cardRuns.runs",runs)}
   return pipe("cardRuns.runs",D.card.sections.filter(function(s){return vis(s.id)}).map(function(s){return{sec:s,blocks:D.poi.card.filter(function(b){return grpOf(b)===s.id})}}))}
-function cardScreen(){emitLatestFirst("cardScreen.before");var t=testTileShown(),h=cardPinnedPair()+'<div class="hero" style="background-image:url('+IMG.hero+')"><div class="w"><small>'+esc(L(UI.where))+'</small><h2>The Ribeira Palace</h2><p>'+esc(L(UI.line))+'</p></div></div>';
+function cardScreen(){emitLatestFirst("cardScreen.before");var t=testTileShown(),h=cardPinnedPair()+'<div class="hero" style="background-image:url('+mediaSrc("media:paco_hero")+')"><div class="w"><small>'+esc(L(UI.where))+'</small><h2>The Ribeira Palace</h2><p>'+esc(L(UI.line))+'</p></div></div>';
   cardRuns().forEach(function(run,si){var sec=run.sec,bl=run.blocks;if(!bl.length&&!(si===0&&t))return;
     /* the section: its opener; under Sections › Look = Cards, its own sheet (the block frame's section form, its glass light) */
     var col=colVar(sec.colour),cards=D.card.secCfg.look==="cards";

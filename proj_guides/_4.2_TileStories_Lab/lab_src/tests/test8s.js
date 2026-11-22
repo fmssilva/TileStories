@@ -13,7 +13,7 @@ const url = labUrl('#probe');
   await R('gdGroupById("inview").on=true;["tapmarker","askview","gbhint","tourof"].forEach(function(id){D.guidance.items[id].on=false});G.gd.manual=false;gdStop("t");gdResetVisitor();var o=gdVM("opening"),oe=gdEM("opening");o.shown=1;o.last=gdNow()-30000;o.end=gdNow()-21000;oe.shown=1;P.gdVisitor.visit.lastEnd=gdNow()-21000');
   await p.waitForTimeout(400);
   // 1. the test wall: its points are the markers, on the picture
-  const w1 = await R('[D.wall.wallPois.length,ph.querySelectorAll(".cpin").length,!ph.querySelector(".campins").hidden,getComputedStyle(document.getElementById("camera")).backgroundImage.indexOf(IMG.belem)>=0]');
+  const w1 = await R('[D.wall.wallPois.length,ph.querySelectorAll(".cpin").length,!ph.querySelector(".campins").hidden,getComputedStyle(document.getElementById("camera")).backgroundImage.indexOf(mediaSrc("media:wall_belem"))>=0]');
   ok('The Belém test wall: 11 points, those in view shown as pins on the picture (its file in assets/)', w1[0] === 11 && w1[1] >= 2 && w1[2] && w1[3], w1);
   const pinAt = await R('var e=ph.querySelector(".cpin.central"),p=D.wall.wallPois.filter(function(x){return x.id===e.dataset.cpin})[0],s=poiScreen(p);[Math.round(parseFloat(e.style.left)-s.x),Math.round(parseFloat(e.style.top)-s.y)]');
   ok('...each pin sits where its point is on the picture', Math.abs(pinAt[0]) <= 1 && Math.abs(pinAt[1]) <= 1, pinAt);

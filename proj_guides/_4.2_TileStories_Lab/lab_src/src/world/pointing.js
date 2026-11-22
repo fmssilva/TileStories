@@ -23,11 +23,16 @@ function pointersHtml(){var P=D.app.pointing;if(!prefOf("pointers"))return"";ret
 /* after layout: each pointer inside the band between the search and the bar, then slid along its edge off the one before it */
 function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr"));if(!ps.length)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,
     top=root.querySelector(".mn-top"),bar=root.querySelector(".mn-bar"),gap=parseFloat(themeVar("--ts-space-2"))||8,
-    t0=(top?top.getBoundingClientRect().bottom-pr.top:0)/q+gap,b0=(bar?bar.getBoundingClientRect().top-pr.top:pr.height)/q-gap,placed=[];
+    t0=(top?top.getBoundingClientRect().bottom-pr.top:0)/q+gap,b0=(bar?bar.getBoundingClientRect().top-pr.top:pr.height)/q-gap,
+    /* a model standing on the wall and its label: a pointer that meets them goes over them (under them when there is no room above;
+       call 62 d), then slides off the pointers before it */
+    models=[].map.call(ph.querySelectorAll("[data-m3dwall],[data-m3dlabel] .ts-recon"),function(e){var r=e.getBoundingClientRect();return{l:(r.left-pr.left)/q,r:(r.right-pr.left)/q,t:(r.top-pr.top)/q,b:(r.bottom-pr.top)/q}}).filter(function(r){return r.r>r.l}),placed=[];
   ps.sort(function(a,b){return parseFloat(a.style.top)-parseFloat(b.style.top)}).forEach(function(el){var h=el.offsetHeight,w=el.offsetWidth,x=parseFloat(el.style.left),y=parseFloat(el.style.top),
       W=ph.offsetWidth,m=gap,left=el.classList.contains("at-l")?x:el.classList.contains("at-r")?x-w:x-w/2;
     left=Math.max(m,Math.min(W-m-w,left));y=Math.max(t0+h/2,Math.min(b0-h/2,y));
-    placed.forEach(function(r){if(left<r.r+gap&&left+w>r.l-gap&&y-h/2<r.b+gap&&y+h/2>r.t-gap)y=r.b+gap+h/2});
+    var hit=function(r){return left<r.r+gap&&left+w>r.l-gap&&y-h/2<r.b+gap&&y+h/2>r.t-gap};
+    models.forEach(function(r){if(hit(r))y=r.t-gap-h/2>=t0+h/2?r.t-gap-h/2:r.b+gap+h/2});
+    placed.forEach(function(r){if(hit(r))y=r.b+gap+h/2});
     if(y+h/2>b0){el.hidden=true;return}
     el.style.left=left.toFixed(0)+"px";el.style.top=(y-h/2).toFixed(0)+"px";el.classList.add("placed");placed.push({l:left,r:left+w,t:y-h/2,b:y+h/2})})}
 /* a tap on a pointer turns the camera to the place (frontal, the place at the centre); its On tap stays closed */

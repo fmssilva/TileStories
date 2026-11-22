@@ -11,7 +11,7 @@
    display the full screen), PanoramaViewRule (fov 70, 40-100; pitch ±85), PanoramaGyroRule, DeviceAttitude, EquirectRule. */
 
 /* the 2:1 pictures the Lab holds: Unity's own sample (CardMedia/panoramas), copied by build.py to assets/media/ */
-var PANO_LIB=[{id:"room360",name:"Tiled room (Unity's sample)"}];
+/* the panoramas are records of the Media Library (core/media.js, kind "panorama": Unity's sample room) */
 /* PanoramaViewRule's numbers: the field of view and its range, the pitch held */
 var PANO_FOV=70,PANO_FOVS=[40,100],PANO_PITCH=85;
 /* ----- the rule (pure): a drag of dx, dy px at the field of view fov turns the view (a px is fov/400 of a degree: the picture follows
@@ -22,7 +22,7 @@ function panoZoomBy(st,f){return{yaw:st.yaw,pitch:st.pitch,fov:Math.max(PANO_FOV
 /* ----- the configuration: the card's 360 Panorama block, by its key ----- */
 function panoBlockOf(pointId,key){return modelCard(pointId).filter(function(b){return b.kind==="360 Panorama"&&(!key||b.id===key)})[0]||null}
 function panoCfg(c,pointId){c=c||{};var pt=pointId||c.point||(ui.m&&ui.m.poi)||"painting",b=c.pano?null:panoBlockOf(pt,c.key);if(b)c=Object.assign({key:b.id},b.c||{});
-  return{key:c.key||"demo360",point:pt,pano:c.pano||PANO_LIB[0].id,start:+c.start||0}}
+  return{key:c.key||"demo360",point:pt,pano:c.pano||"media:tiled_room_360",start:+c.start||0}}
 /* one view state per block (its hosts share it), plus the phone's turn while Turning the phone is on */
 var PANO_STATE={};
 function panoState(cfg){var s=PANO_STATE[cfg.key];if(!s||s.start!==cfg.start||s.pano!==cfg.pano)s=PANO_STATE[cfg.key]={yaw:cfg.start,pitch:0,fov:PANO_FOV,start:cfg.start,pano:cfg.pano,gyro:null};return s}
@@ -31,7 +31,7 @@ function panoState(cfg){var s=PANO_STATE[cfg.key];if(!s||s.start!==cfg.start||s.
 var PANO_SCENE=null;
 function panoScene(){if(PANO_SCENE)return PANO_SCENE;var T=STAGE.T,sc=new T.Scene(),g=new T.SphereGeometry(10,64,32);g.scale(-1,1,1);
   var mesh=new T.Mesh(g,new T.MeshBasicMaterial({color:0xffffff}));sc.add(mesh);return PANO_SCENE={scene:sc,mesh:mesh,cam:new T.PerspectiveCamera(PANO_FOV,1,0.1,50)}}
-function panoPaint(cv,cfg,st){return stageTexture(IMG[cfg.pano]).then(function(tex){if(!cv.isConnected||!stageFit(cv))return;var Sn=panoScene(),T=STAGE.T,g=st.gyro||{a:0,b:0},
+function panoPaint(cv,cfg,st){return stageTexture(mediaSrc(cfg.pano)).then(function(tex){if(!cv.isConnected||!stageFit(cv))return;var Sn=panoScene(),T=STAGE.T,g=st.gyro||{a:0,b:0},
     y=(st.yaw+g.a)*Math.PI/180,p=Math.max(-PANO_PITCH,Math.min(PANO_PITCH,st.pitch+g.b))*Math.PI/180;
   Sn.mesh.material.map=tex;Sn.mesh.material.needsUpdate=true;Sn.cam.fov=st.fov;Sn.cam.aspect=cv.width/cv.height;Sn.cam.updateProjectionMatrix();
   Sn.cam.lookAt(Math.sin(y)*Math.cos(p),Math.sin(p),-Math.cos(y)*Math.cos(p));stageDraw(cv,Sn.scene,Sn.cam);
@@ -46,8 +46,8 @@ function panoRedraw(key){ph.querySelectorAll("[data-pano] canvas").forEach(funct
 function panoHtml(cfg,o,host){o=o||{};var full=host==="full",gyro=o.gyro==="on";
   var over='<canvas class="ts-pano__cv" aria-hidden="true"></canvas><span class="ts-pano__hint">'+compHtml("badge",{text:TXT(gyro?"panorama_360_gyro_hint":"panorama_360_drag_hint"),tag:true})+'</span>'+
     (!full?'<button type="button" class="ts-pano__full" data-panofull="1" aria-label="'+TXH("pano_full")+'">'+uiIcon("expand")+'</button>':"");
-  var attrs=' data-pano="'+host+'" data-cfg="'+esc(JSON.stringify({key:cfg.key,point:cfg.point}))+'" data-gyro="'+(gyro?"on":"off")+'" data-start="'+cfg.start+'" role="img" aria-label="'+TXH("pano_name")+'"';
-  return compHtml("media",{cls:"ts-pano ts-pano--"+host,attrs:attrs,pic:'<img class="ts-pano__flat" alt="" src="'+IMG[cfg.pano]+'">',over:over,fill:full,wide:!full})}
+  var attrs=' data-pano="'+host+'" data-cfg="'+esc(JSON.stringify({key:cfg.key,point:cfg.point}))+'" data-gyro="'+(gyro?"on":"off")+'" data-heading="'+cfg.start+'" role="img" aria-label="'+TXH("pano_name")+'"';
+  return compHtml("media",{cls:"ts-pano ts-pano--"+host,attrs:attrs,pic:'<img class="ts-pano__flat" alt="" src="'+mediaSrc(cfg.pano)+'">',over:over,fill:full,wide:!full})}
 on("renderEl.answer",function(a){if(a.kind!=="panorama")return;var c=a.c&&Object.keys(a.c).length?a.c:null,h=panoHtml(panoCfg(c),a.style&&a.style.o,"inline");return a.still?h:wrapMv(h,entranceOf(a.style||{}),a.i)});
 on("renderPhone.after",function(){panoMountAll()});
 
@@ -85,7 +85,7 @@ edPart("pl:pano",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.
   return fo("pl:pano",'360 <span class="sub">· this place\'s panorama: the card\'s 360 Panorama block and On tap\'s 360</span>',null,function(){
     if(i<0)return note("This place's card has no 360 Panorama block: add one in Card (below) to give it a 360 view.");
     var b=D.poi.card[i],P="D.poi.card."+i+".c.";b.c=b.c||{};
-    return row("Panorama",psel(P+"pano",PANO_LIB.map(function(m){return[m.id,m.name]})),"A 2:1 picture all around (equirectangular). The Lab holds Unity's sample room.")+
+    return row("Panorama",psel(P+"pano",mediaOpts(["panorama"])),"A 2:1 picture all around (equirectangular). The Lab holds Unity's sample room.")+
       row("Start heading",pslider(P+"start",0,359,1),"Where the view looks first (degrees round from the picture's middle); every host starts there.")},2)});
 rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.c\.(pano|start)$/.exec(key);if(!m||(D.poi.card[+m[1]]||{}).kind!=="360 Panorama")return;
   return{wait:0,act:function(){goScreen("main",{stop:"full"});renderPhone(false);var e=scr.querySelector('[data-ref="b:'+D.poi.card[+m[1]].id+'"]');if(e)e.scrollIntoView({block:"center"})},ring:'[data-ref="b:'+D.poi.card[+m[1]].id+'"] [data-pano]'}});

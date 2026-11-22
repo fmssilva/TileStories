@@ -57,6 +57,7 @@ overlayDef("contents",{name:"Contents"});
 overlayDef("menu",{name:"The guide's ✦ menu"});
 overlayDef("ask",{name:"Ask about the view"});
 overlayDef("try",{name:"Things to try"});
+overlayDef("howknow",{name:"How we know (a reconstruction's evidence)"});
 /* On tap's actions this Lab has (W's keys, data/ACTIONS): the card at its opening stop (from Explore, without the camera: Full) */
 actionDef("card",{name:"Open the card",run:function(id,why,place){if(id&&!pointOpen(id))return false;
   goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");renderPhone(false);emit("card.opened",why||"marker",place||null);return true}});

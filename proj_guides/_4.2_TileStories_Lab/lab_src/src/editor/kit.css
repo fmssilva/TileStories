@@ -112,3 +112,9 @@ td > .rwarn{margin-left:5px;color:var(--u-warn);font-size:11px;cursor:help}
 .tbl tr.tagdim > td,.tbl tr.tagdim > td b,.tbl tr.tagdim > td .uses{color:#7E7E7E}
 .tbl tr.tagdim > td > :not(.tagchip):not(.tagwhy):not(b):not(span){opacity:.45}
 details.fo.tagdim > summary,details.fo.tagdim > summary > .sub{color:#7E7E7E}
+/* the Media Library's own widgets (media/library.js): the pack meter, a picture's focus point (a click on it sets the point), a kind's heading */
+.ml-meter{display:inline-block;vertical-align:middle;width:120px;height:8px;border-radius:4px;background:var(--u-field);border:1px solid var(--u-line);overflow:hidden}
+.ml-meter > i{display:block;height:100%;background:var(--u-sel)}
+.ml-focus{position:relative;display:inline-block;vertical-align:middle;width:120px;height:80px;border:1px solid var(--u-line);border-radius:3px;background-size:100% 100%;cursor:crosshair}
+.ml-focus__dot{position:absolute;width:12px;height:12px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #000;pointer-events:none}
+.ml-kind{margin:8px 0 2px;font-weight:700;color:var(--u-dim)}

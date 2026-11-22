@@ -21,10 +21,10 @@ function compareBlockOf(pointId){var cur=ui.m&&ui.m.poi||"painting",card=pointId
   return(card||[]).filter(function(b){return b.kind==="Before and After"})[0]||null}
 /* one configuration: the block's content over the element's sample (LAB.demoC, Detail Card's demo content) */
 function compareCfg(c,pointId){var dc=LAB.demoC.before_after||{};c=c||{};
-  return{source:c.source||"pictures",before:c.before||dc.before||"before",after:c.after||dc.after||"g2",blabel:c.blabel||dc.blabel,alabel:c.alabel||dc.alabel,point:pointId||(ui.m&&ui.m.poi)||"painting"}}
+  return{source:c.source||"pictures",before:c.before||dc.before||"media:paco_before_1755",after:c.after||dc.after||"media:paco_gallery_2",blabel:c.blabel||dc.blabel,alabel:c.alabel||dc.alabel,point:pointId||(ui.m&&ui.m.poi)||"painting"}}
 /* Then: a picture, or the place's tiles cut from the wall's picture (W's: the place's box and a margin, world/on-tap.js tapPicture) */
 function compareThen(cfg){var pl=cfg.source==="tiles"?comparePlace(cfg.point):null;
-  return pl?'<span class="ts-compare__tiles" style="'+tapPicture(pl)+'"></span>':'<img alt="" src="'+IMG[cfg.before]+'">'}
+  return pl?'<span class="ts-compare__tiles" style="'+tapPicture(pl)+'"></span>':'<img alt="" src="'+mediaSrc(cfg.before)+'">'}
 /* the component: cfg (compareCfg), o (the look's options: start 25/50/75, labels on/off, full on/off), host "inline" | "full" */
 function compareHtml(cfg,o,host){o=o||{};var x=(+o.start||50)/100,full=host==="full",lab=function(w,side){var t=L(w)||TXT(side==="then"?(cfg.source==="tiles"?"compare_tiles":"before_label"):"after_label");
     return'<span class="ts-compare__label ts-compare__label--'+side+'">'+compHtml("badge",{text:t,tag:true})+'</span>'};
@@ -33,14 +33,14 @@ function compareHtml(cfg,o,host){o=o||{};var x=(+o.start||50)/100,full=host==="f
     '<span class="ts-compare__handle" aria-hidden="true"><span class="ts-compare__knob">'+uiIcon("compare")+'</span></span>'+
     (!full&&o.full!=="off"?'<button type="button" class="ts-compare__full" data-cmpfull="1" aria-label="'+TXH("compare_full")+'">'+uiIcon("expand")+'</button>':"");
   var attrs=' data-compare="'+host+'" data-src="'+cfg.source+'" role="slider" tabindex="0" aria-label="'+TXH("compare_name")+'" aria-valuemin="2" aria-valuemax="98" aria-valuenow="'+Math.round(x*100)+'"';
-  return compHtml("media",{cls:"ts-compare ts-compare--"+host+" ts-compare--"+cfg.source,attrs:attrs,style:"--x:"+(x*100)+"%",pic:'<img class="ts-compare__now" alt="" src="'+IMG[cfg.after]+'">',over:over,fill:full,wide:!full})}
+  return compHtml("media",{cls:"ts-compare ts-compare--"+host+" ts-compare--"+cfg.source,attrs:attrs,style:"--x:"+(x*100)+"%",pic:'<img class="ts-compare__now" alt="" src="'+mediaSrc(cfg.after)+'">',over:over,fill:full,wide:!full})}
 /* the element kind before_after draws the component (its look the element's style, its content the row's or the block's) */
 on("renderEl.answer",function(a){if(a.kind!=="before_after")return;var c=a.c&&Object.keys(a.c).length?a.c:null,h=compareHtml(compareCfg(c,a.c&&a.c.point),a.style&&a.style.o,"inline");
   return a.still?h:wrapMv(h,entranceOf(a.style||{}),a.i)});
 /* the wipe set at f (0-1, held by the rule) */
 function compareSet(el,f){f=Math.max(COMPARE_MIN,Math.min(COMPARE_MAX,f));el.style.setProperty("--x",(f*100).toFixed(1)+"%");el.setAttribute("aria-valuenow",Math.round(f*100));el.dataset.pos=f.toFixed(3);return f}
 /* a real drag: pointer down anywhere on the picture, the wipe follows the finger (the full-screen button is a button, not the picture) */
-ph.addEventListener("pointerdown",function(e){var el=e.target.closest&&e.target.closest("[data-compare]");if(!el||e.target.closest("[data-cmpfull]"))return;
+ph.addEventListener("pointerdown",function(e){var el=e.target.closest&&e.target.closest("[data-compare]");if(!el||e.target.closest("[data-cmpfull],[data-howknow]"))return;
   try{el.setPointerCapture(e.pointerId)}catch(x){}
   var mv=function(ev){var b=el.getBoundingClientRect();compareSet(el,compareWipe(ev.clientX-b.left,b.width))},up=function(){el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);feedback("slide")};
   mv(e);el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)},true);
@@ -59,7 +59,7 @@ COMP["pl:media"]=["Places","Media"];
 edPart("pl:media",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="Before and After")i=j});
   return fo("pl:media",'Media <span class="sub">· this place\'s components: its Then &amp; now</span>',null,function(){
     if(i<0)return note("This place's card has no Before and After block: add one in Card (below) to give it a Then & now.");
-    var b=D.poi.card[i],P="D.poi.card."+i+".c.",opts=ASSETS.map(function(a){return[a,IMG[a].split("/").pop()]});b.c=b.c||{};
+    var b=D.poi.card[i],P="D.poi.card."+i+".c.",opts=mediaOpts(["picture"]);b.c=b.c||{};
     return fo("pl:cmp",'Then &amp; now <span class="sub">· Compare: one wipe, two sources; the card\'s Before and After block and On tap\'s Then &amp; now</span>',null,function(){
       return row("Source",pseg(P+"source",["pictures","tiles"],["Two pictures","The tiles on the wall"]),"Two pictures: Then and Now. The tiles on the wall: this place's own tiles, cut from the wall's picture, as Then, with the Now picture over them.")+
         (b.c.source==="tiles"?"":row("Then picture",psel(P+"before",opts),"The picture under the wipe's left side.",true))+
@@ -73,5 +73,5 @@ ph.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
 /* the self-test's signature: a Compare whose block names no labels (the fallback words before_label, after_label, compare_tiles), with
    both sources, and the full-screen host (compare_title) */
 on("modelSig.before",function(cx){if(!sigWant(/before_label|after_label|compare_|before_after/))return;var un=viewAs("compare");
-  try{cx.cmp=compareHtml({source:"pictures",before:"before",after:"g2",point:"painting"},{},"inline")+compareHtml({source:"tiles",before:"before",after:"g2",point:"painting"},{},"inline")+compareScreen()}finally{un()}});
+  try{cx.cmp=compareHtml({source:"pictures",before:"media:paco_before_1755",after:"media:paco_gallery_2",point:"painting"},{},"inline")+compareHtml({source:"tiles",before:"media:paco_before_1755",after:"media:paco_gallery_2",point:"painting"},{},"inline")+compareScreen()}finally{un()}});
 on("modelSig.sig",function(s,cx){return s+(cx.cmp||"")});

@@ -8,3 +8,6 @@
   background:var(--ts-tag);color:var(--ts-ink);font:600 var(--ts-size-caption)/1 var(--ts-font-body)}
 /* a real drag moves the strip, the frame or the viewer, never the picture itself (the browser's own image drag cancels the gesture) */
 .ts-gallery img,.viewer img{-webkit-user-drag:none;user-select:none}
+/* One at a time crops each picture to its frame, keeping the picture's focus point in view (its record's, set on Places › 3.3.4: the
+   inline object-position; the centre by default) */
+.ts-gallery .trv .sl img{display:block;width:100%;height:100%;object-fit:cover}

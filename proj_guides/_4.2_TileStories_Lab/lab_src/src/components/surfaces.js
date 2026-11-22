@@ -29,8 +29,8 @@ componentDef("panel",{name:"Panel",family:"surfaces",cls:"ts-panel",unity:"Panel
     return'<div class="'+compCls("panel",[k,p.anchor?"anchor":"",p.nested?"nested":""],p)+'"'+(k==="photo"&&p.pic?' style="background-image:url('+p.pic+')"':"")+(p.attrs||"")+'>'+(k==="photo"?'<span class="ts-panel__shade"></span>':"")+
       (p.bare?(p.html||"")+'</div>':'<div class="ts-panel__in">'+(p.lead?'<span class="ts-panel__lead">'+p.lead+'</span>':"")+(p.eyebrow?'<small class="ts-panel__eyebrow">'+esc(p.eyebrow)+'</small>':"")+(p.title?'<b class="ts-panel__title">'+esc(p.title)+'</b>':"")+(p.body?'<p class="ts-panel__body">'+esc(p.body)+'</p>':"")+(p.html||"")+'</div></div>')},
   kit:function(){var P=function(p){return compHtml("panel",p)};
-    return kitRow("Glass and solid",'<div class="ts-kit__pic" style="background-image:url('+IMG.g3+')">'+P({kind:"glass",title:L(KIT_SURF.glassT),body:L(KIT_SURF.glassL)})+'</div>'+P({kind:"solid",title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL),html:'<div class="ts-panel__btns">'+compHtml("button",{label:L(KIT_BTN.open)})+compHtml("button",{label:L(KIT_BTN.save),kind:"tonal"})+'</div>'}),"col")+
-      kitRow("Photo card · words on the fixed shade",P({kind:"photo",pic:IMG.hero,eyebrow:L(KIT_SURF.relig),title:L(KIT_SURF.church),body:L(KIT_SURF.tap)}),"col")+
+    return kitRow("Glass and solid",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+P({kind:"glass",title:L(KIT_SURF.glassT),body:L(KIT_SURF.glassL)})+'</div>'+P({kind:"solid",title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL),html:'<div class="ts-panel__btns">'+compHtml("button",{label:L(KIT_BTN.open)})+compHtml("button",{label:L(KIT_BTN.save),kind:"tonal"})+'</div>'}),"col")+
+      kitRow("Photo card · words on the fixed shade",P({kind:"photo",pic:mediaSrc("media:paco_hero"),eyebrow:L(KIT_SURF.relig),title:L(KIT_SURF.church),body:L(KIT_SURF.tap)}),"col")+
       kitRow("Ink, always dark (F13), as the guide's panel: it takes the Dark panels' light (G36)",P({kind:"ink",lit:true,title:L(KIT_SURF.azu),body:L(KIT_SURF.azuL)}),"col")+
       kitRow("Inside a card (call 24 G10)",'<div class="ts-kit__page">'+P({kind:"solid",nested:true,title:L(KIT_SURF.solidT),body:L(KIT_SURF.solidL)})+'</div>',"col")+
       kitRow("Anchored to a part (F15)",'<p class="ts-kit__para">'+esc(L(KIT_SURF.para))+'</p>'+P({kind:"solid",anchor:true,body:L(KIT_SURF.term)}),"col")}});
@@ -49,7 +49,7 @@ componentDef("sheet",{name:"Sheet and grabber",family:"surfaces",cls:"ts-sheet",
     return(st==="full"?'<span class="ts-sheet__dim"></span>':"")+'<div class="'+compCls("sheet",["sized",st])+'">'+(grab?'<button type="button" class="ts-sheet__grab" aria-label="'+esc(st)+'"'+(p.kit?' data-kit="sheet:next"':"")+'><i></i></button>':"")+
       compHtml("sheet",{part:"head",title:p.title,line:p.line,trail:compHtml("iconButton",{icon:"close",size:"s",aria:L(KIT_SURF.close),kit:p.kit?"sheetx":""})})+'<div class="ts-sheet__body">'+(p.body||"")+'</div></div>'},
   kit:function(){var st=ui.kit.sheet||compOpt("sheet","opensAt");
-    return kitRow("Tap the grabber",'<div class="ts-kit__screen" style="background-image:url('+IMG.hero+')">'+compHtml("sheet",{stop:st,title:L(KIT_SURF.sheetT),line:L(KIT_SURF.sheetL),kit:1,
+    return kitRow("Tap the grabber",'<div class="ts-kit__screen" style="background-image:url('+mediaSrc("media:paco_hero")+')">'+compHtml("sheet",{stop:st,title:L(KIT_SURF.sheetT),line:L(KIT_SURF.sheetL),kit:1,
       body:compHtml("list",{rows:[{lead:{icon:"book"},title:L(KIT_SURF.stories),trail:{chev:1}},{lead:{icon:"tour"},title:L(KIT_LIST.tours),trail:{chev:1}}]})})+'</div>',"col")},
   act:function(arg){ui.kit.sheet=SHEET_STOPS[(SHEET_STOPS.indexOf(ui.kit.sheet||compOpt("sheet","opensAt"))+1)%3];return["sheet"]}});
 /* a sheet placed by its host (the card: #scr, its top set by the stop rule): the component's classes on the host's element, one per stop */
@@ -70,7 +70,7 @@ componentDef("topBar",{name:"Top bar",family:"surfaces",cls:"ts-topbar",unity:"P
       (large&&!over?'<b class="ts-topbar__title">'+esc(p.title)+'</b>':"")+'</div>'},
   kit:function(){return kitRow("On a page",'<div class="ts-kit__page">'+compHtml("topBar",{title:L(KIT_SURF.palace),crumb:esc(L(KIT_SURF.palace)+" › "+L(KIT_SURF.crumb))})+'<p class="ts-kit__para">'+esc(L(KIT_SURF.churchLine))+'</p></div>',"col")+
     kitRow("A band naming the open point: compact, close and settings",'<div class="ts-kit__page">'+compHtml("topBar",{title:L(KIT_SURF.palace),lead:"close",trail:"settings",form:"compact",surface:"glass"})+'</div>',"col")+
-    kitRow("Over a picture: its buttons only",'<div class="ts-kit__pic" style="background-image:url('+IMG.hero+')">'+compHtml("topBar",{lead:"close",trail:"settings",surface:"over-media"})+'</div>',"col")}});
+    kitRow("Over a picture: its buttons only",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_hero")+')">'+compHtml("topBar",{lead:"close",trail:"settings",surface:"over-media"})+'</div>',"col")}});
 
 /* ----- Dialog ----- */
 componentDef("dialog",{name:"Dialog",family:"surfaces",cls:"ts-dialog",unity:"DialogView (new) on the overlay layer (CardMenuOverlay's scrim and panel)",

@@ -94,7 +94,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
     row("Try",'<button class="del" type="button" data-fctry="g3">Try</button>',"Starts the tour at the step that names three spots in the 1662 drawing.")));
   return d.innerHTML});
 function stepPic(st){var el=stepEl(st),i=stepImg(el);if(i)return i.currentSrc||i.src;var r=st.ref&&st.ref.indexOf("r:")===0?byId(D.poi.story,st.ref.slice(2)):null,k=null;
-  (function walk(o){if(k||!o||typeof o!=="object")return;if(typeof o.img==="string"){k=o.img;return}for(var x in o)walk(o[x])})(r);return k&&IMG[k]?IMG[k]:null}
+  (function walk(o){if(k||!o||typeof o!=="object")return;if(typeof o.img==="string"){k=o.img;return}for(var x in o)walk(o[x])})(r);return k&&mediaSrc(k)?mediaSrc(k):null}
 function stepWords(st){var t=stepText(st),out=[],seen={};(t.match(/\S+/g)||[]).forEach(function(w){var c=cueWord(w);if(c.length>2&&!seen[c]){seen[c]=1;out.push(c)}});return out}
 on("edMarker.html",function(html){var d=document.createElement("div");d.innerHTML=html;var st=ui.sel.gstep&&byId(D.tour.guideSteps,ui.sel.gstep);if(!st)return d.innerHTML;
   var slot=d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');if(!slot)return d.innerHTML;

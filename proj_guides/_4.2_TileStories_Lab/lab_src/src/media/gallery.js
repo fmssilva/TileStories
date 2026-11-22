@@ -1,6 +1,6 @@
 /* The gallery (merge P5.0, call 58 c, MEDIA_MAP §2.4): B's carousel element, its Gallery page and its picture viewer as ONE component,
-   its pictures one list (galleryPics: the open point's D.poi.galleryImgs, Places › 3.3.7 › the Gallery page; another point's Gallery
-   block). Its look is the carousel element's named look (Library › 5.2 › Media › Carousel: Peek strip, the default, One at a time, Grid,
+   its pictures one list (galleryPics: the open point's D.poi.galleryImgs, records by media:<id>, Places › 3.3.4 › Gallery, each with its
+   focus point, the record's, kept in view by every crop; another point's Gallery block). Its look is the carousel element's named look (Library › 5.2 › Media › Carousel: Peek strip, the default, One at a time, Grid,
    Filmstrip, Stack; the marks), its viewer's options are Picture viewer's (Library › 5.2). Hosts, the component unchanged:
    - inline: the card's Gallery block and a story row. Peek strip opens it: a swipe strip, the next picture peeking at the edge (a native
      scroll with snap). One at a time: one frame that pages by a real swipe (or ‹ ›), its turn the look's Transition, played by
@@ -9,17 +9,19 @@
    - full screen: the viewer (screen "viewer", always dark: a fixed rule): a swipe or a chip turns it, a tap zooms 2x; opened by a tap
      on a picture inline or on the page, and by On tap's Gallery (world/on-tap.js).
    Unity: GalleryBlockView (CarouselElement; its variant one PROPOSED), PictureViewer, ZoomPanSurface. */
+/* the open point's pictures (Places › 3.3.4 › Gallery) */
+D.poi.galleryImgs=["media:paco_gallery_1","media:paco_gallery_2","media:paco_gallery_3","media:paco_before_1755"];
 ui.viewerAt=0;ui.gallery=null;   // the viewer's picture, and {point, from: "card" | "tap"} while it is open
 var GALLERY_SWIPE=40;   // px: a swipe is a horizontal move this long, more across than down (a tap is under 10 px: BLOCKS_MAP's rule)
 /* a point's pictures: the open point's own list, another point's Gallery block */
-function galleryPics(pointId){var cur=ui.m&&ui.m.poi||"painting";if(!pointId||pointId===cur)return D.poi.galleryImgs||["g1","g2","g3","before"];
+function galleryPics(pointId){var cur=ui.m&&ui.m.poi||"painting";if(!pointId||pointId===cur)return D.poi.galleryImgs;
   var b=((POINTS[pointId]||{}).card||[]).filter(function(x){return x.kind==="Gallery"})[0];return b&&b.c&&b.c.imgs||[]}
 /* the still look of each layout: Peek strip, Grid, Filmstrip, Stack, One at a time (its first frame) */
-function carouselStill(st,c){var o=st.o,ci=c.imgs||["g1","g2","g3","before"],arch=o.frame==="arch"?" arch":"",h;
+function carouselStill(st,c){var o=st.o,ci=c.imgs||D.poi.galleryImgs,arch=o.frame==="arch"?" arch":"",h;
   var marks=o.marks==="dots"?'<div class="cmarks">'+ci.map(function(x,i){return'<i class="'+(i===0?"on":"")+'"></i>'}).join("")+'</div>':o.marks==="count"?'<div class="cmarks n">'+esc(fmt(TXT("viewer_position"),1,ci.length))+'</div>':"";
-  var M=function(x,more,j){return compHtml("media",{cls:"fr"+(more&&more.cls?" "+more.cls:""),attrs:' data-gpic="'+j+'"',pic:'<img alt="" src="'+IMG[x]+'">',shape:elShape(o),over:more&&more.over})};
+  var M=function(x,more,j){return compHtml("media",{cls:"fr"+(more&&more.cls?" "+more.cls:""),attrs:' data-gpic="'+j+'"',pic:'<img alt="" src="'+mediaSrc(x)+'" style="object-position:'+mediaFocus(x)+'">',shape:elShape(o),over:more&&more.over})};
   if(o.layout==="grid")h='<div class="cgrid'+arch+'">'+ci.slice(0,4).map(function(x,i){return M(x,{over:i===3&&ci.length>4?'<em class="cmore">+'+(ci.length-3)+'</em>':""},i)}).join("")+'</div>';
-  else if(o.layout==="film")h='<div class="cfilm'+arch+'">'+M(ci[0],{cls:"big"},0)+'<div class="thumbsrow">'+ci.map(function(x,i){return compHtml("media",{cls:i===0?"on":"",bg:IMG[x],fill:true})}).join("")+'</div></div>';
+  else if(o.layout==="film")h='<div class="cfilm'+arch+'">'+M(ci[0],{cls:"big"},0)+'<div class="thumbsrow">'+ci.map(function(x,i){return compHtml("media",{cls:i===0?"on":"",bg:mediaSrc(x),fill:true})}).join("")+'</div></div>';
   else if(o.layout==="stack")h='<div class="cstack'+arch+'">'+ci.slice(0,2).map(function(x,i){return M(x,null,i)}).join("")+'<div class="fmt">'+esc(fmt(TXT("gallery_count"),ci.length))+'</div></div>';
   else if(o.layout==="one")h='<div class="cone'+arch+'">'+M(ci[0],null,0)+'<span class="carr l">&#8249;</span><span class="carr r">&#8250;</span></div>';
   else h='<div class="el-car'+(o.width==="inset"?" inset":"")+'">'+ci.map(function(x,i){return M(x,null,i)}).join("")+'</div>';
@@ -28,7 +30,7 @@ function carouselStill(st,c){var o=st.o,ci=c.imgs||["g1","g2","g3","before"],arc
 function galleryOne(st,ci){var tm=effectResolve({look:st.turn||"t_slide"});   /* the deck's stacked cards are the look's layout, not a played value */
   return'<div class="trv'+(tm&&tm.style==="deck"?" deck":"")+'" data-trv="'+(tm?tm.id:"t_slide")+'" data-imgs="'+ci.join(",")+'" data-swipe="1"></div><div class="ctrl"><button type="button" data-turn="-1" aria-label="'+TXH("carousel_prev")+'">&#8249;</button><button type="button" data-turn="1" aria-label="'+TXH("carousel_next")+'">&#8250;</button></div>'}
 /* the component inline: live (One at a time pages; the others are their still look, the strip scrolling), its caption under it */
-function galleryHtml(st,c,live){var o=st.o||{},ci=c.imgs||["g1","g2","g3"];
+function galleryHtml(st,c,live){var o=st.o||{},ci=c.imgs||D.poi.galleryImgs.slice(0,3);
   var h='<div class="ts-gallery ts-gallery--'+(o.layout||"peek")+'" data-gallery="'+(c.point||"")+'">'+(live&&o.layout==="one"?galleryOne(st,ci):carouselStill(st,c))+'</div>';
   return h+(c.cap?'<div class="el-pic el-pic--cap"><figcaption>'+esc(L(c.cap))+'</figcaption></div>':"")}
 on("renderEl.answer",function(a){if(a.kind!=="carousel")return;var c=a.c||{},st=a.style||{o:{}};if(!Object.keys(c).length)c=LAB.demoC.carousel||{};
@@ -41,7 +43,7 @@ ph.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.c
 function galleryOpen(pointId,at,from){ui.gallery={point:pointId||(ui.m&&ui.m.poi)||"painting",from:from||"card"};ui.viewerAt=at||0;goScreen("viewer");renderPhone(false);emit("gallery.opened",ui.gallery)}
 function viewerScreen(){var imgs=galleryPics(ui.gallery&&ui.gallery.point),i=ui.viewerAt%Math.max(1,imgs.length),c=D.card.ctl.viewer.counter;
   return '<div class="viewer" data-viewer="'+(ui.gallery&&ui.gallery.from||"page")+'"><div class="vtop"><button type="button" data-vback="1" aria-label="'+TXH("page_back")+'">&#8249;</button>'+(c==="chips"?'<div class="vchips">'+imgs.map(function(x,j){return'<button type="button" data-vat="'+j+'" aria-pressed="'+(j===i)+'" aria-label="'+esc(fmt(TXT("viewer_position"),j+1,imgs.length))+'"><i></i></button>'}).join("")+'</div><span class="vcount">'+esc(fmt(TXT("viewer_position"),i+1,imgs.length))+'</span>':c==="count"?'<span class="vcount">'+esc(fmt(TXT("viewer_position"),i+1,imgs.length))+'</span>':"<span></span>")+'</div>'+
-   compHtml("media",{cls:"vpic",pic:'<img alt="" src="'+IMG[imgs[i]]+'">',fill:true})+'<div class="vcapt">'+esc(L(DEMO.piccap))+' <small>Dirk Stoop</small><em>'+TXH("zoom_hint")+'</em></div></div>'}
+   compHtml("media",{cls:"vpic",pic:'<img alt="" src="'+mediaSrc(imgs[i])+'">',fill:true})+'<div class="vcapt">'+esc(L(DEMO.piccap))+' <small>Dirk Stoop</small><em>'+TXH("zoom_hint")+'</em></div></div>'}
 screenDef("viewer",{name:"The picture viewer",draw:viewerScreen,over:"main"});
 /* a tap on a picture (inline or on the page) opens the viewer there; a chip, a swipe or the arrows turn it; a tap on the picture zooms */
 document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t))return;
@@ -57,12 +59,25 @@ ph.addEventListener("pointerdown",function(e){var v=e.target.closest&&e.target.c
     if(n&&Math.abs(dx)>=GALLERY_SWIPE&&Math.abs(dx)>Math.abs(dy)){ui.viewerSwiped=true;ui.viewerAt=(ui.viewerAt+(dx<0?1:-1)+n)%n;feedback("slide");renderPhone(false);setTimeout(function(){ui.viewerSwiped=false},0)}};
   document.addEventListener("pointerup",up,true)},true);
 /* ----- the Gallery page and its pictures in the Editor ----- */
-function galleryScreen(){emitLatestFirst("galleryScreen.before");return pipe("galleryScreen.html",topbar(esc(L(secById("media").name))+" &#8250; <b>"+TXH("gallery_name")+"</b>")+'<div class="pg"><div class="blk">'+(D.poi.galleryImgs||["g1","g2","g3","before"]).map(function(g,i){return renderEl("picture",defStyle("picture"),{img:g,cap:T("Picture "+(i+1),"Imagem "+(i+1))},i)}).join("")+'</div></div>')}
+function galleryScreen(){emitLatestFirst("galleryScreen.before");return pipe("galleryScreen.html",topbar(esc(L(secById("media").name))+" &#8250; <b>"+TXH("gallery_name")+"</b>")+'<div class="pg"><div class="blk">'+(D.poi.galleryImgs).map(function(g,i){return renderEl("picture",defStyle("picture"),{img:g,cap:T("Picture "+(i+1),"Imagem "+(i+1))},i)}).join("")+'</div></div>')}
 on("edMarker.html",function(h){if(ui.sel.page!=="gallery")return h;var d=document.createElement("div");d.innerHTML=h;var pg=d.querySelector('[data-fo="mpages"] > .inner');
-  if(pg){var imgs=D.poi.galleryImgs||["g1","g2","g3","before"];pg.innerHTML=row("Page of",sel("m.page",[["story","Story · "+L(DEMO.title)],["gallery","Gallery"]],"gallery"),"Each block with a page has its content here.")+
-    fo("pg:gallery","Gallery · its pictures",["ext","EXTENDED"],row("Pictures",'<div class="assets">'+ASSETS.map(function(a){return'<button type="button" data-gal="'+a+'" aria-pressed="'+(imgs.indexOf(a)>=0)+'" style="background-image:url('+IMG[a]+')" aria-label="'+a+'"></button>'}).join("")+'</div>',"Tap to add or remove; the order is the tap order."),2)}
+  if(pg){pg.innerHTML=row("Page of",sel("m.page",[["story","Story · "+L(DEMO.title)],["gallery","Gallery"]],"gallery"),"Each block with a page has its content here.")+
+    edRefRow("Its pictures",null,"3.3.4","pl:gal")}
   return d.innerHTML});
 ed.addEventListener("change",function(e){var t=e.target;if(t.dataset.sel==="m.page"){e.stopImmediatePropagation();ui.sel.page=t.value;renderEditor();show(t.value==="gallery"?"gallery":"story")}},true);
-ed.addEventListener("click",function(e){var g=e.target.closest("[data-gal]");if(!g)return;e.stopPropagation();var a=D.poi.galleryImgs||["g1","g2","g3","before"],i=a.indexOf(g.dataset.gal);if(i>=0)a.splice(i,1);else a.push(g.dataset.gal);D.poi.galleryImgs=a;renderEditor();goScreen("gallery");renderPhone(false)},true);
+ed.addEventListener("click",function(e){var g=e.target.closest("[data-gal]");if(!g)return;e.stopPropagation();var a=D.poi.galleryImgs,i=a.indexOf(g.dataset.gal);if(i>=0)a.splice(i,1);else a.push(g.dataset.gal);D.poi.galleryImgs=a;renderEditor();goScreen("gallery");renderPhone(false)},true);
 
 screenDef("gallery",{name:"The gallery page",draw:galleryScreen});
+/* ----- the Editor: the place's gallery, Places › 3.3.4 Media › Gallery: its pictures (records, by media:<id>) and each picture's focus
+   point, set on the picture (a click where its subject is; the centre by default). The focus point is the picture's own (its record's
+   focus, Library › 5.1 shows it): One at a time and every cover crop keep it in view ----- */
+COMP["pl:gal"]=["Places","Media"];
+edPart("pl:gal",function(){var a=D.poi.galleryImgs;
+  return fo("pl:gal",'Gallery <span class="sub">· this place\'s pictures, each with its focus point: the Gallery block, its page and On tap\'s Gallery</span>',null,function(){
+    return row("Pictures",'<div class="assets">'+mediaPicRefs().map(function(r){var m=mediaRec(r);return'<button type="button" data-gal="'+esc(r)+'" aria-pressed="'+(a.indexOf(r)>=0)+'" style="background-image:url('+mediaSrc(r)+')" aria-label="'+esc(m.name)+'"></button>'}).join("")+'</div>',"Tap to add or remove; the order is the tap order. Each is a record of Library › 5.1.")+
+      a.map(function(r,j){var m=mediaRec(r);if(!m)return"";return row("Focus · "+(j+1),'<span class="ml-focus" data-mlfocus="'+esc(r)+'" role="img" aria-label="'+esc(m.name)+'" style="background-image:url('+mediaSrc(r)+')"><i class="ml-focus__dot" style="left:'+m.focus[0]+'%;top:'+m.focus[1]+'%"></i></span> <span class="ro">'+m.focus[0]+' % · '+m.focus[1]+' %</span>',
+        "Click the picture where its subject is: a crop keeps that point in view (One at a time). The centre by default.")}).join("")},2)});
+/* a click on the picture sets its focus point (one Undo step: the Editor's click) */
+ed.addEventListener("click",function(e){var f=e.target.closest&&e.target.closest("[data-mlfocus]");if(!f)return;e.stopPropagation();var r=mediaRec(f.dataset.mlfocus),b=f.getBoundingClientRect();if(!r||!b.width)return;
+  r.focus=[Math.round(Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100))),Math.round(Math.max(0,Math.min(100,(e.clientY-b.top)/b.height*100)))];renderEditor();renderPhone(true)},true);
+rowDemos({"pl:gal":{wait:0,act:function(){goScreen("main",{stop:"full"});renderPhone(false);var e=scr.querySelector('[data-ref="b:b_gal"]');if(e)e.scrollIntoView({block:"center"})},ring:'[data-ref="b:b_gal"] .ts-gallery'}});
