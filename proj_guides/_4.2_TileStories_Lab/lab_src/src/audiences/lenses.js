@@ -29,7 +29,7 @@ function lensApply(){scr.querySelectorAll(".lensbar").forEach(function(b){b.remo
 /* a tap on a chip: the lens changes in place; the first core block in view stays where it was on the screen */
 ph.addEventListener("click",function(e){var c=e.target.closest("[data-lens]");if(!c)return;e.stopPropagation();
   var top=scr.getBoundingClientRect().top,anchor=null,y=0;[].slice.call(scr.querySelectorAll("[data-ref]")).some(function(el){var r=el.getBoundingClientRect();if(r.bottom>top+60&&!(D.wall.tags[el.dataset.ref]||[]).length&&!el.classList.contains("lenshidden")){anchor=el;y=r.top;return true}});
-  P.lens=c.dataset.lens;lensApply();if(anchor&&anchor.isConnected)scr.scrollTop+=anchor.getBoundingClientRect().top-y;
+  P.lens=c.dataset.lens;lensApply();if(anchor&&anchor.isConnected)scr.scrollTop+=(anchor.getBoundingClientRect().top-y)/(ph.getBoundingClientRect().height/ph.offsetHeight);
   var bar=scr.querySelector(".lensbar [aria-checked=true]");if(bar)bar.focus({preventScroll:true})},true);
 /* the guide plays the core steps and the lens's own */
 on("stepFits.ok",function(ok,st){return ok&&fitsLens(st.topics)});

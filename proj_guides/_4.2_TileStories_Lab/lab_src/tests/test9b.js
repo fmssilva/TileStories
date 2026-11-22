@@ -13,7 +13,7 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.route('**/api.elevenlabs.io/**', r => { const n = TEXT.length, st = [], en = []; for (let i = 0; i < n; i++) { st.push(i * .06); en.push(i * .06 + .05); }
     r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ audio_base64: MP3.toString('base64'), alignment: { characters: TEXT.split(''), character_start_times_seconds: st, character_end_times_seconds: en } }) }); });
-  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(500);
+  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(800);   // B's wall, the one this file was written on (merge P4.2 opens on the Lisbon panorama)
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   const setup = async (src, set) => R('stopSpeech();D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=false;P.introSeen=true;P.profile.lang="pt";D.guide.azuStyle=scopeFull("D.guide.azuStyle","' + src + '");D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="' + set + '";ui.view="main";ui.stop="half";renderAll(false);if(!G.on)startTour();pauseTour()');

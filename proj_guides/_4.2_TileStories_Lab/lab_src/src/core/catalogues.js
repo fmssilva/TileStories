@@ -15,7 +15,7 @@ var CATS=["Text","Media","Interactive","Data","Structure"];
 var MEDIA={picture:1,picture_pair:1,carousel:1,video:1};
 var OPTS={title:["tone","size","align"],eyebrow:["tone","align"],heading:["tone","size","rule"],lede:["size","align"],paragraph:["dropcap"],
  callout:["tone","size","calltap"],pull_quote:["variant"],list:["marker"],picture:["width","frame","pictap"],picture_pair:["width"],carousel:["layout"],video:["width"],
- audio:["alook"],animation:["source","trigger"],before_after:["start"],hotspot:["pulse"],model_3d:["spin"],panorama:["gyro"],scrolly:[],map:["mlook"],timeline:["tdot"],swatches:["swsize"],
+ audio:["alook"],animation:["source","trigger"],before_after:["start","labels","full"],hotspot:["pulse"],model_3d:["spin"],panorama:["gyro"],scrolly:[],map:["mlook"],timeline:["tdot"],swatches:["swsize"],
  divider:["uses"],spacer:["space"]};
 var OPTDEF={
  tone:{l:"Tone",v:["neutral","family","accent"],vl:["Neutral","Family colour","Accent"],h:"Family colour = the colour of the bar group the block sits in. Every tone keeps text at 7:1 (a fixed rule)."},
@@ -33,7 +33,9 @@ var OPTDEF={
  alook:{l:"Look",v:["bar","chip"],vl:["Player Bar","Chip"],h:"A full player bar, or a small chip."},
  source:{l:"Source",v:["lottie","rive","video","unity"],vl:["Lottie","Rive","Video + alpha","Unity Animation"],h:"Where the animation is made. See In Unity below."},
  trigger:{l:"Plays",v:["enter","loop","tap","scrub"],vl:["On view","Loop","On tap","With scroll"],h:"With scroll scrubs the animation with the visitor's scroll."},
- start:{l:"Start at",v:["25","50","75"],vl:["25%","50%","75%"],h:"Where the slider rests before the first drag."},
+ start:{l:"Start at",v:["25","50","75"],vl:["25%","50%","75%"],h:"Where the wipe rests before the first drag. A drag stops it at 2% and 98% (a fixed rule: the handle never leaves the picture)."},
+ labels:{l:"Labels",v:["on","off"],vl:["Shown","Hidden"],h:"The two pictures' names on them (Then at the left, Now at the right), from the place's Media: its Then and Now labels."},
+ full:{l:"Full-screen button",v:["on","off"],vl:["Shown","Hidden"],h:"⤢ in the corner opens the same Compare full screen (always dark); On tap's Then & now opens it there too."},
  pulse:{l:"Pins",v:["pulse","still"],vl:["Pulse","Still"],h:"Pulsing pins invite a tap."},
  spin:{l:"Auto Spin",v:["on","off"],vl:["On","Off"],h:"Turns slowly until the visitor drags (off under Reduce Motion)."},
  gyro:{l:"Gyro",v:["on","off"],vl:["On","Off"],h:"Turning the phone looks around."},

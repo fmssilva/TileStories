@@ -123,7 +123,7 @@ on("tourScroll.start",function(o){if(!G.on||!dhShown()||motionOf("hand")!=="play
   dhAnim(j,520,function(u){var e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,y=y0+(y1-y0)*e,now=performance.now();dhPut(j,x,y,-12,u<.15?1-u:.86,Math.min(.62,u*4)*(u>.8?(1-u)*5:1));hist.push({x:x,y:y,t:now});while(hist.length&&now-hist[0].t>90)hist.shift();dhTrail(j,hist)},function(){dhSpriteOff(true);dhEnd(j)})});
 /* ----- blocks in use (22.4) ----- */
 function dhUseOf(el){if(!el)return null;var f=function(s){return el.matches(s)?el:el.querySelector(s)},e;
-  if((e=f("[data-ba]")))return{kind:"ba",el:e};if((e=f("[data-flip]")))return{kind:"flip",el:e};if((e=f("[data-turnt]")))return{kind:"turn",el:e};if((e=f("[data-pano]")))return{kind:"turn",el:e};
+  if((e=f("[data-compare]")))return{kind:"ba",el:e};if((e=f("[data-flip]")))return{kind:"flip",el:e};if((e=f("[data-turnt]")))return{kind:"turn",el:e};if((e=f("[data-pano]")))return{kind:"turn",el:e};
   e=f(".el-car");if(e&&e.scrollWidth>e.clientWidth+20)return{kind:"swipe",el:e};return null}
 function dhUse(w,ref){var j=dhJob("use"),el=w.el,r=dhRectIn(el),cy=(r.t+r.b)/2,cx=(r.l+r.r)/2,wd=r.r-r.l,rec={kind:w.kind,ref:ref,at:performance.now()};DH.useLog.push(rec);
   var fin=function(){rec.end=performance.now();dhEnd(j)};

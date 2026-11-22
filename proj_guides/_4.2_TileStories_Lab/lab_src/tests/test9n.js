@@ -41,7 +41,7 @@ const url = labUrl('#probe');
   await R('window.__fake=0;window.__drop=null;delete D.card.ctl.noDemoRow;delete ui.m.noDemoRow;ui.tab="card";renderEditor();document.getElementById("selftest").innerHTML=""');
   const want = ['card @D.card.blockDefs.Gallery.o.look', 'card @D.card.ctl.bar.indicator', 'card @D.card.ctl.noDemoRow', 'guide @ui.gdSim', 'places @D.poi.card.3.tap', 'places @ui.m.noDemoRow'];
   ok('[every tab] A row\'s demo taken away (Card Controls, a block\'s option, Guide › Preview & Test, a marker\'s block) or a row added with none (Detail Card, Specific Marker): each reported NO DEMO with its tab, counted as bad', JSON.stringify(st[0]) === JSON.stringify(want) && st[1] === want.length, st);
-  ok('...the Marker Config tab has no option rows (its sections are Unity\'s existing ones, shown locked)', per.global === 0, per.global);
+  ok('...the Marker Config tab holds the rows P4 ported (2.2 the levels, 2.4 the marker looks, 2.5 Displacement), each with its demo (the NO DEMO walk above)', per.global > 0, per.global);
   console.log('TIME NO DEMO ' + Math.round((Date.now() - T0) / 1000) + ' s');
 
   // ---------- 10.1: a sample of each kind of row, by real clicks: a change and a press on the label ----------
@@ -65,23 +65,23 @@ const url = labUrl('#probe');
   const S_ = [];   // [name, ok, info]
   const t = (name, r, viewRe, ringRe) => S_.push([name, isRing(r, ringRe) && viewRe.test(r[1]), r]);
   // Detail Card › 0 · Preview & Test
-  t('Preview & Test › Tile on every card ▸: the card, the tile ringed', await (async () => { await R('LAB.test.on=true'); const r = await label('card', 'LAB.test.on'); await R('LAB.test.on=false'); return r })(), /^card\/full$/, /testtile/);
-  t('Preview & Test › Preview bar Shown = Hidden (change): the card, its top ringed where the bar was', await change('card', 'LAB.previewBar', 'false'), /^card\//, /ts-topbar/); await R('LAB.previewBar=true;renderPhone(true)');
+  t('Preview & Test › Tile on every card ▸: the card, the tile ringed', await (async () => { await R('LAB.test.on=true'); const r = await label('card', 'LAB.test.on'); await R('LAB.test.on=false'); return r })(), /^main\/full$/, /testtile/);
+  t('Preview & Test › Preview bar Shown = Hidden (change): the card, its top ringed where the bar was', await change('card', 'LAB.previewBar', 'false'), /^main\//, /ts-topbar/); await R('LAB.previewBar=true;renderPhone(true)');
   // 1 · Card
-  t('Card › Sheet › Opens at = Peek (change): the card at Peek, the sheet\'s top ringed', await change('card', 'D.card.cardCfg.openAt', 'peek'), /^card\/peek$/, /#grab/); await R('D.card.cardCfg.openAt="half"');
-  t('App › Look and mode › Accent ▸ (a swatch row): the Open Row it colours, ringed', await label('app', 'D.app.theme.accent'), /^card\/full$/, /b_story"\] \.ts-openrow/);
+  t('Card › Sheet › Opens at = Peek (change): the card at Peek, the sheet\'s top ringed', await change('card', 'D.card.cardCfg.openAt', 'peek'), /^main\/peek$/, /#grab/); await R('D.card.cardCfg.openAt="half"');
+  t('App › Look and mode › Accent ▸ (a swatch row): the Open Row it colours, ringed', await label('app', 'D.app.theme.accent'), /^main\/full$/, /b_story"\] \.ts-openrow/);
   await W(450); const acc = await inView(); S_.push(['...the ringed Open Row is in view on the sheet', acc, acc]);
-  t('Card › Sheet › Tap outside closes ▸: a tap on the camera closes the card, the wall ringed', await label('card', 'D.card.cardCfg.tapOutside'), /^card\/closed$/, /#wall/);
+  t('Card › Sheet › Tap outside closes ▸: a tap on the camera closes the card, the wall ringed', await label('card', 'D.card.cardCfg.tapOutside'), /^main\/closed$/, /#wall/);
   // 2 · Sections
-  t('Sections › Section start › Style = Wave (change, a select): the Stories section\'s start ringed', await change('card', 'D.card.secCfg.start', 'wave'), /^card\/full$/, /sec:stories"\] \.ts-opener__strip/); await R('D.card.secCfg.start=scopeFull("D.card.secCfg.start","tiles")');
+  t('Sections › Section start › Style = Wave (change, a select): the Stories section\'s start ringed', await change('card', 'D.card.secCfg.start', 'wave'), /^main\/full$/, /sec:stories"\] \.ts-opener__strip/); await R('D.card.secCfg.start=scopeFull("D.card.secCfg.start","tiles")');
   // a section's Shown is its tags since merge P3.5b7 (call 43 a: the kTags widget, no keyed control); On the bar is the section's keyed row
-  t('Sections › Stories › On the bar ▸ (a section row): that section ringed', await label('card', 'D.card.sections.1.onBar'), /^card\/full$/, /sec:stories/);
+  t('Sections › Stories › On the bar ▸ (a section row): that section ringed', await label('card', 'D.card.sections.1.onBar'), /^main\/full$/, /sec:stories/);
   // 3 · Blocks & Components
-  t('Blocks › Quick Facts › Look = Chips (change, a block\'s option): that block in view, ringed', await change('card', 'D.card.blockDefs.Quick Facts.o.look', 'chips'), /^card\/full$/, /b_facts/);
+  t('Blocks › Quick Facts › Look = Chips (change, a block\'s option): that block in view, ringed', await change('card', 'D.card.blockDefs.Quick Facts.o.look', 'chips'), /^main\/full$/, /b_facts/);
   await W(450); const qf = await inView(); S_.push(['...the block is in view on the sheet', qf, qf]); await R('D.card.blockDefs["Quick Facts"].o.look="grid"');
   t('Blocks › Status › Frame ▸ (a block not on this card): the demo card at that block', await label('card', 'D.card.blockDefs.Status.frame'), /^democard\/full$/, /b:d\d+/);
   t('Blocks › Story › Page layout = Chapters (change, a page option): its page open, the chapter bar ringed', await change('card', 'D.card.blockDefs.Story.o.layout', 'chapters'), /^story\/full$/, /chapbar/); await R('D.card.blockDefs.Story.o.layout="scroll"');
-  t('Blocks › Story › Entrance ▸: the block in view, ringed', await label('card', 'D.card.blockDefs.Story.enter'), /^card\/full$/, /b_story/);
+  t('Blocks › Story › Entrance ▸: the block in view, ringed', await label('card', 'D.card.blockDefs.Story.enter'), /^main\/full$/, /b_story/);
   t('Elements › a style\'s Size ▸ (a type row): the demo screen at the text it sets, ringed', await label('card', 'o.size', '[data-fo^="el:"]', 'ui.sel.kind="heading";ui.sel.style="st5";ui.sel.layer="style"'), /^demo\//, /s:st5/);
   // 4 · Motion & Effects
   await R('window.__plays=0;if(!window.__pl){window.__pl=1;scr.addEventListener("click",function(e){if(e.target.closest("[data-play]"))window.__plays++},true)}');
@@ -90,23 +90,23 @@ const url = labUrl('#probe');
   t('Motion › Rise › Easing = Spring (change, a motion row): the demo screen at Rise, ringed', mo, /^demo\//, /m:rise/);
   S_.push(['...the motion plays once (the change and its demo ask one play)', plays === 1, plays]); await R('motionById("rise").ease="out"');
   t('Motion › Rise › Comes in ▸: Rise ringed and played', await label('card', 'motion.from', '[data-fo="mo:rise"]', 'ui.sel.motion="rise";ui.op["mo:rise"]=true;ui.op["mt:entrance"]=true'), /^demo\//, /m:rise/);
-  t('Feedback › Haptics ▸: a tap buzzes, the ring where the phone vibrates', await label('app', 'D.card.fb.haptics'), /^card\/full$/, /hapring/);
-  t('App › Depth and motion › Motion level = Reduced (change): the section start ringed', await change('app', 'D.app.theme.motion', 'reduced'), /^card\/full$/, /sec:stories/); await R('D.app.theme.motion=scopeFull("D.app.theme.motion","follow");P.profile.motion="phone"');
+  t('Feedback › Haptics ▸: a tap buzzes, the ring where the phone vibrates', await label('app', 'D.card.fb.haptics'), /^main\/full$/, /hapring/);
+  t('App › Depth and motion › Motion level = Reduced (change): the section start ringed', await change('app', 'D.app.theme.motion', 'reduced'), /^main\/full$/, /sec:stories/); await R('D.app.theme.motion=scopeFull("D.app.theme.motion","follow");P.profile.motion="phone"');
   // 5 · Card Controls
-  t('Card Controls › Navigation Bar › Indicator = Pill (change): the bar ringed', await change('card', 'D.card.ctl.bar.indicator', 'pill'), /^card\/full$/, /#navbar/); await R('D.card.ctl.bar.indicator="raised"');
-  t('Card Controls › Contents sheet › Rows ▸: the sheet open, ringed', await label('card', 'D.card.ctl.contents.rows'), /^card\/full$/, /card-contents/);
+  t('Card Controls › Navigation Bar › Indicator = Pill (change): the bar ringed', await change('card', 'D.card.ctl.bar.indicator', 'pill'), /^main\/full$/, /#navbar/); await R('D.card.ctl.bar.indicator="raised"');
+  t('Card Controls › Contents sheet › Rows ▸: the sheet open, ringed', await label('card', 'D.card.ctl.contents.rows'), /^main\/full$/, /card-contents/);
   t('Card Controls › Glossary popup › Opens as ▸: the story, a term tapped, its popup ringed', await label('card', 'D.card.ctl.term.opens'), /^story\/full$/, /gpop/);
-  t('Card Controls › Loading & states › Loader shows after ▸: the loader after that wait, ringed', await label('card', 'D.card.states.after'), /^card\/half$/, /stv/);
+  t('Card Controls › Loading & states › Loader shows after ▸: the loader after that wait, ringed', await label('card', 'D.card.states.after'), /^main\/half$/, /stv/);
   // App › Profiles (the audiences' rows, through the same runner)
-  t('App › Profiles › Who\'s exploring › Where to ask ▸: the card at Half, the question ringed', await label('app', 'D.app.onboarding.askAudience', null, 'ui.op["ap:prof"]=true;ui.op.s8onb=true'), /^card\/half$/, /onb|gdchip/);
+  t('App › Profiles › Who\'s exploring › Where to ask ▸: the card at Half, the question ringed', await label('app', 'D.app.onboarding.askAudience', null, 'ui.op["ap:prof"]=true;ui.op.s8onb=true'), /^main\/half$/, /onb|gdchip/);
   // Guide › 0 · Preview & Test (rows with no @ path: their first control's key)
-  t('Guide › Simulate a visit › The visitor (change): the phone plays its first two minutes ×10', await change('guide', 'ui.gdSim', 'expert'), /^card\/closed$/, /gdchip|gdbub/); await R('LAB.gdSim="first"');
-  t('Guide › The visitor › Screen reader on ▸: a tip announced, not spoken', await label('guide', 'ui.gdSR'), /^card\/closed$/, /gdbub|gdchip/);
-  t('Guide › Guide panel › Panel ▸ (round 9\'s row, the same runner)', await label('guide', 'D.guide.panel'), /^card\/full$/, /gdock|gbar/);
+  t('Guide › Simulate a visit › The visitor (change): the phone plays its first two minutes ×10', await change('guide', 'ui.gdSim', 'expert'), /^main\/closed$/, /gdchip|gdbub/); await R('LAB.gdSim="first"');
+  t('Guide › The visitor › Screen reader on ▸: a tip announced, not spoken', await label('guide', 'ui.gdSR'), /^main\/closed$/, /gdbub|gdchip/);
+  t('Guide › Guide panel › Panel ▸ (round 9\'s row, the same runner)', await label('guide', 'D.guide.panel'), /^main\/full$/, /gdock|gbar/);
   // Specific Marker
   await R('ui.sel.cblock="b_story"');
-  t('Specific Marker › The card › Story › Tap = Only the Open Row (change, a marker row): that block\'s Open Row ringed', await change('places', 'D.poi.card.3.tap', 'orow'), /^card\/full$/, /b_story"\] \.ts-openrow/); await R('D.poi.card[3].tap="inherit"');
-  t('Specific Marker › Guide script › Solemn point ▸: the tour, Azu\'s face ringed', await label('places', 'D.poi.solemn'), /^card\/full$/, /mascot/);
+  t('Specific Marker › The card › Story › Tap = Only the Open Row (change, a marker row): that block\'s Open Row ringed', await change('places', 'D.poi.card.3.tap', 'orow'), /^main\/full$/, /b_story"\] \.ts-openrow/); await R('D.poi.card[3].tap="inherit"');
+  t('Specific Marker › Guide script › Solemn point ▸: the tour, Azu\'s face ringed', await label('places', 'D.poi.solemn'), /^main\/full$/, /mascot/);
   t('Specific Marker › Pages › Page of = Gallery (change): the gallery page, its top bar ringed', await change('places', 'm.page', 'gallery'), /^gallery\//, /topbar/); await R('ui.sel.page="story"');
   S_.forEach(([n, c, i]) => ok(n, c, c ? undefined : i));
   console.log('TIME samples ' + Math.round((Date.now() - T0) / 1000) + ' s');

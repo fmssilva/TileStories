@@ -22,7 +22,7 @@ FOCUS["gd:g:start"]=["main","[data-marker]","closed"];FOCUS["gd:g:wall"]=["main"
 FOCUS["gd:i:opening"]=["main",".gbtn-wrap","closed"];FOCUS["gd:i:tapmarker"]=["main","[data-marker]","closed"];FOCUS["gd:i:askview"]=["main",".gbtn-wrap","closed"];FOCUS["gd:i:tourof"]=["main","[data-marker]","closed"];
 FOCUS["gd:i:gbhint"]=["main",".gbtn-wrap","closed"];FOCUS["gd:i:inview"]=["main","#wall","closed"];
 /* round 4: App › The card (cues), each opened on the card at its element; App › How to use the card (its steps' words, the ✦ menu's) */
-var GD_CUE_SEL={nudge:"#grab",label:".ts-locate",navbar:"#navbar",ba:"[data-ba]",strip:".el-car,.hstrip",term:".gterm"};
+var GD_CUE_SEL={nudge:"#grab",label:".ts-locate",navbar:"#navbar",ba:"[data-compare]",strip:".el-car,.hstrip",term:".gterm"};
 COMP["gd:g:card"]=["Guide","The mascot speaks up › The card (cues)"];FOCUS["gd:g:card"]=["main","#grab","half"];COMP["gd:g:howto"]=["Guide","The mascot speaks up › How to use the card"];FOCUS["gd:g:howto"]=["main",".chrome","half"];
 Object.keys(GD_CUE_SEL).forEach(function(id){COMP["gd:i:"+id]=["Guide","The mascot speaks up › The card › "+D.guidance.items[id].label];FOCUS["gd:i:"+id]=["main",GD_CUE_SEL[id].split(",")[0],id==="nudge"||id==="label"?"half":"full"]});
 gdGroupById("howto").items.forEach(function(id){var it=D.guidance.items[id];COMP["gd:i:"+id]=["Guide","The mascot speaks up › How to use the card › "+it.label];FOCUS["gd:i:"+id]=["main",it.sel||".hero","full"]});
@@ -35,7 +35,7 @@ on("guidePath.answer",function(o){if(o==="gd:g:ontour")return[o];if(o==="gd:over
   if(o.indexOf("gd:g:")===0)return["gt4",gdGroupFo(o.slice(5)),o];var f=/^gd:f:([^:]+):/.exec(o),fi=f&&D.guidance.items[f[1]];if(fi)return gdItemPath(fi).concat([o]);
   var m=o.match(/^gd:i:(.+)$/),it=m&&D.guidance.items[m[1]];if(it)return gdItemPath(it).concat(["gd:f:"+it.id+":says"])});
 /* round 14: an item's place in the tab: a game in 3 · Games on the tour (the quiz's pair as one), any other in 4 · Azu speaks up */
-function gdItemPath(it){if(it.group==="ontour"){var pa=gdPairOf(it),vb=gdVarBaseOf(it);return["gd:g:ontour"].concat(pa?["gd:pair:"+pa[0].id]:[],vb?["gd:var:"+vb.id]:[],["gd:i:"+it.id])}return["gt4",gdGroupFo(it.group),"gd:g:"+it.group,"gd:i:"+it.id]}
+function gdItemPath(it){if(it.group==="ontour"){var pa=gdPairOf(it),vb=gdVarBaseOf(it);return["gd:g:ontour"].concat(pa?["gd:pair:"+pa[0].id]:[],vb?["gd:var:"+vb.id]:[],["gd:i:"+it.id])}if(it.group==="pages")return guidePath("gd:g:pages").concat(["gd:i:"+it.id]);return["gt4",gdGroupFo(it.group),"gd:g:"+it.group,"gd:i:"+it.id]}
 /* round 8: the foldout a group sits in: its kind's, or Sequences for an In order sequence (How to use the card, First pages) */
 function gdGroupFo(gid){var g=gdGroupById(gid);return g&&g.seq?"gd:seq":"gd:"+(gdKindOfGroup(gid)||"app")}
 /* the self-test: a tip's words show on the wall, at its moment (behaviour); every guidance option is timing (behaviour) */
@@ -312,7 +312,8 @@ on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
         row("Gap (s)",pslider(gp+"gap",0,k.id==="fun"?600:120,k.id==="fun"?10:1),"Seconds from the end of one "+g.name+" item to the start of the next. 0: "+(g.id==="card"?"none: two cues follow each other with no room":"none of its own")+". The pace between any two tips (Overall › Talkativeness) still holds.")+
         items.map(gdItemRow).join(""),3)});
     gs+=fo("gd:"+k.id,esc(k.name)+' <span class="sub">· '+gdKindSub(k)+'</span>'+(k.solemnOff?' '+badge("gdsolb","Solemn points: off"):""),null,inner,2)});gs+=gdSeqFo();
-  var g4=innerOf(d,"gt4");if(g4)g4.innerHTML=fo("gd:overall",'Overall <span class="sub">· on, Talkativeness, the memory, the visitor\'s controls and the learning</span>',null,ov,2)+gs;
+  /* the plan's parts of 7.4 (its link to the first pages, App › 1.3) stay after the sections */
+  var g4=innerOf(d,"gt4");if(g4)g4.innerHTML=fo("gd:overall",'Overall <span class="sub">· on, Talkativeness, the memory, the visitor\'s controls and the learning</span>',null,ov,2)+gs+g4.innerHTML;
   var gg=innerOf(d,"gd:g:ontour");if(gg){gg.innerHTML=gdGamesHtml();var og=gdGroupById("ontour"),gf=gg.parentElement,gs2=gf&&gf.querySelector(":scope > summary .sp");
     /* the group's tags: its chip on its header, its foldout dimmed with its reason when the scope bar leaves it out (merge P3.5b7) */
     if(og&&gs2){gs2.insertAdjacentHTML("beforebegin",kTagMarks(og));if(kTagWhy(og))gf.classList.add("tagdim")}}
@@ -764,10 +765,14 @@ ed.addEventListener("pointerup",function(e){var d=G.gd.drag;if(!d)return;G.gd.dr
 on("renderEditor.before",function(){if(ui.tab==="guide")G.gd.warns=gdWarnings()});
 on("edGuide.html",function(h){var d=document.createElement("div");d.innerHTML=h;
   var g4=innerOf(d,"gt4");if(g4)g4.insertAdjacentHTML("afterbegin",gdWarnsHtml());var gg=innerOf(d,"gd:g:ontour");if(gg)gg.insertAdjacentHTML("afterbegin",gdWarnsHtml(true));
-  D.guidance.kinds.forEach(function(k){k.groups.forEach(function(g){if(g.pulled||g.id==="card")return;var f=innerOf(d,"gd:g:"+g.id);if(!f)return;
-    f.insertAdjacentHTML("beforeend",'<div class="gdadd"><button class="ubtn sm" type="button" data-gdadd="'+g.id+'" aria-expanded="'+(ui.gdAddIn===g.id)+'">+ Add guidance</button>'+
-      (ui.gdAddIn===g.id?'<div class="gdtpl" role="group" aria-label="Templates"><span>A new '+(g.launch?"page":"item")+' in '+esc(g.tour?"Games on the tour":g.name)+' from:</span>'+GD_TEMPLATES.filter(function(t){return!!t.page===!!g.launch}).map(function(t){return'<button class="ubtn sm" type="button" data-gdtpl="'+g.id+'|'+t.id+'">'+esc(t.name)+'</button>'}).join("")+'<button class="ubtn sm" type="button" data-gdadd="">Cancel</button></div>':"")+'</div>')})});
+  D.guidance.kinds.forEach(function(k){k.groups.forEach(function(g){if(g.pulled||g.id==="card")return;var f=innerOf(d,"gd:g:"+g.id);if(!f)return;f.insertAdjacentHTML("beforeend",gdAddHtml(g))})});
   return d.innerHTML});
+/* a group's + Add guidance and its templates (a page for the first pages) */
+function gdAddHtml(g){return'<div class="gdadd"><button class="ubtn sm" type="button" data-gdadd="'+g.id+'" aria-expanded="'+(ui.gdAddIn===g.id)+'">+ Add guidance</button>'+
+  (ui.gdAddIn===g.id?'<div class="gdtpl" role="group" aria-label="Templates"><span>A new '+(g.launch?"page":"item")+' in '+esc(g.tour?"Games on the tour":g.name)+' from:</span>'+GD_TEMPLATES.filter(function(t){return!!t.page===!!g.launch}).map(function(t){return'<button class="ubtn sm" type="button" data-gdtpl="'+g.id+'|'+t.id+'">'+esc(t.name)+'</button>'}).join("")+'<button class="ubtn sm" type="button" data-gdadd="">Cancel</button></div>':"")+'</div>'}
+/* the first pages' foldout drawn alone: its home is App › 1.3 Screens › Onboarding (call 57 c), the app's first run's owner; Guide › 7.4
+   links to it */
+edPart("gd:g:pages",function(){var g=gdGroupById("pages");return g?gdPagesFo(g,true):""});
 /* ----- each new row's demo: the item on the phone with the new value, and a chip that says it; a new item's own rows use the round-1 demos ----- */
 var GD_FORM_DEMO={prop:1,talkFor:1,beforeEnd:1,latePause:1,group:1,spoken:1,about:1,mustSee:1,form:1,goes:1,points:1,focus:1,dim:1,gesture:1,button:1,when:1,event:1,stillFor:1,afterPrev:1,screen:1,visitIs:1,hasUsed:1,notUsed:1,notSolemn:1,lively:1,notBefore:1,notAfter:1,teaches:1,afterDismiss:1,expires:1,onScreen:1,onScreenS:1};
 function gdFieldChip(it,f){var v=it[f],nm=function(t){return gdNameOf(t,v)},ctx=Object.assign(gdContext(),{demo:false,showing:null,remark:null,speaking:false,panel:null,touchAt:null,movedAt:null,cardAt:null,scrollAt:null,stillSince:-Infinity}),r=gdCheck(it,gdItems(),P.gdVisitor,ctx,gdNow()),now=r.ok?"now: it could show":"now: "+r.no;
@@ -878,13 +883,13 @@ function gdPagesRunWords(){var g=gdGroupById("pages"),pl=gdPagesPlan(),sec=gdPag
   if(!g||g.on===false)return"First pages Off: a first run opens on the wall (the camera's own request first, while it is not allowed). Who's exploring: "+gdNameOf(AUD_WHERE,D.app.onboarding.askAudience)+".";
   return"A first run now: "+pl.map(function(x){return x.label}).concat(["the wall"+(w&&w.on?" (its short line)":"")]).join(" → ")+" · about "+sec+" s"+(sec>GD_PAGE_RUN_MAX?": over "+GD_PAGE_RUN_MAX+" s, shorten a page or turn one Off":", under "+GD_PAGE_RUN_MAX+" s")+
     ". Who's exploring: "+(D.app.onboarding.askAudience==="start"?"asked here":D.app.onboarding.askAudience==="card"?"asked on the first card, not here":"never asked (the default audience)")+" (App › Profiles › Who's exploring › Where to ask)."}
-function gdPagesFo(g){var gp=gdGroupPath(g.id),its=g.items.map(function(id){return D.guidance.items[id]}).filter(function(x){return x&&!x.deleted});
+function gdPagesFo(g,add){var gp=gdGroupPath(g.id),its=g.items.map(function(id){return D.guidance.items[id]}).filter(function(x){return x&&!x.deleted});
   var body='<div class="note">'+esc("In order, at the app's start, on a first run only; the scheduler is quiet while it runs. Every page can be skipped: Skip skips the rest of the intro (the camera's own request still comes: the app never goes on to the wall without the camera). Later launches: no pages, the Opening message's Welcome back (Overall › Remember across visits Off: every launch is a first). No carousel of benefits, no account, no tutorial of the card before a card exists.")+'</div>'+
     row("On",pseg(gp+"on",["true","false"],["On","Off"]),"Off: no pages; a first run opens on the wall (the camera's own request still comes first while it is not allowed).")+
     '<div class="note gdpgrun'+(gdPagesSecs(gdPagesPlan())>GD_PAGE_RUN_MAX?" warn":"")+'" id="gdpgrun">'+esc(gdPagesRunWords())+'</div>'+
     (G.gd.pgRule?'<div class="note warn gdpgrule" role="status">&#9888; '+esc(G.gd.pgRule)+'. The drag was undone.</div>':"")+
     '<div class="sub2">Its words · every page\'s Skip and the progress (Languages &amp; Terms, owned here)</div>'+txPanel("gd:g:"+g.id)+
-    '<div class="note">Its pages, in this order (a row: On, the page, ▸ Show now; open it for its form). Drag ≡ to reorder: Hello stays first, Straight to the wall last.</div>'+its.map(gdItemRow).join("");
+    '<div class="note">Its pages, in this order (a row: On, the page, ▸ Show now; open it for its form). Drag ≡ to reorder: Hello stays first, Straight to the wall last.</div>'+its.map(gdItemRow).join("")+(add?gdAddHtml(g):"");
   return fo("gd:g:"+g.id,esc(g.name)+' <span class="sub">· the app\'s first run: Hello, Who\'s exploring, the camera, then the wall</span>',null,body,3)}
 /* a custom page's buttons (up to 2): what each does; its words are in the table above */
 function gdPageBtnsHtml(it){var p="D.guidance.items."+it.id+".",bs=it.buttons||[];

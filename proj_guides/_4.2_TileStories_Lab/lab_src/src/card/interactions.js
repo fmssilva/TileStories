@@ -1,8 +1,7 @@
-/* The interactive parts on the phone: scroll boxes, the before/after slider, the deck, hold, the panorama, scrub, tilt, page turns (initBoxes, dragX). */
+/* The interactive parts on the phone (Compare's wipe is media/compare.js's): scroll boxes, the deck, hold, the panorama, scrub, tilt, page turns (initBoxes, dragX). */
 function initBoxes(){scr.querySelectorAll(".mbox").forEach(function(bx){bx.addEventListener("scroll",function(){onScroll(bx)},{passive:true});onScroll(bx)});
   scr.querySelectorAll("[data-scrub]").forEach(function(sb){sb.addEventListener("scroll",function(){var st=sb.querySelectorAll(".step"),imgs=sb.querySelectorAll(".stick img"),top=sb.getBoundingClientRect().top+150,idx=0;
     st.forEach(function(s,i){if(s.getBoundingClientRect().top<top+40)idx=i});imgs.forEach(function(im,i){im.style.opacity=i===idx?1:0})},{passive:true})});
-  scr.querySelectorAll("[data-ba]").forEach(dragX(function(el,f){el.style.setProperty("--x",(f*100).toFixed(1)+"%")}));
   scr.querySelectorAll("[data-turnt]").forEach(dragX(function(el,f,dx){el.style.backgroundPositionX=(parseFloat(el.dataset.bx||50)+dx*.3)+"%"},true));
   scr.querySelectorAll("[data-pano]").forEach(dragX(function(el,f,dx){var v=(parseFloat(el.dataset.px||0)+dx);el.dataset.px=v;el.style.backgroundPositionX=v+"px"},true));
   scr.querySelectorAll("[data-tilt]").forEach(function(t){t.addEventListener("pointermove",function(e){if(motionOf("follow the finger")!=="play")return;var b=t.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;var s=(interById("tiltlook")||{o:{strength:12}}).o.strength;t.querySelector("img").style.transform="translate("+(-x*s)+"px,"+(-y*s)+"px)"})});

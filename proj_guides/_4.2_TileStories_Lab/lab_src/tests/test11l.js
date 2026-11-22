@@ -19,6 +19,10 @@
 //   a copy of P3.5b6's commit, e059a53): since merge P3.5b7 the quiz promise Expert hears in the dock is its own words, tour_promise's
 //   Expert cell (calls 40 b, 43 c: "Want three tough questions at the end?"; Expert's 24 combinations); since P3.5b9 the Navigation
 //   Bar's section icons carry no inline size (the bar sizes them, --ts-icon-size: the same 18 px, every combination).
+//   Recorded again in P5.0 on its tree, over a base recorded first on P4's last commit (5bab871, the copy FULL ran: P4's screens, the wall
+//   and the card's chrome, every one of the 48 combinations changed by them): P5.0's intended changes are the card's Before and After
+//   block and its story row drawn by Compare (media/compare.js) and the Gallery block by the gallery (media/gallery.js), in every
+//   combination; the signatures are hashes, so the two bases were compared combination by combination, not tag by tag.
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');

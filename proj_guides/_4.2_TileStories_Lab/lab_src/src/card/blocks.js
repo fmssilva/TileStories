@@ -9,8 +9,8 @@ function blockPreviewHtml(b,i){emitLatestFirst("blockPreviewHtml.before",b,i);va
   else if(b.kind==="Inline"){var p=patternById(b.pattern),fw=kindWords(b);h=p?p.rows.map(function(r,j){return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},j,true).replace('class="el-callout','class="el-callout')}).join(""):"";
     if(p&&p.rows[0].kind==="callout"&&(styleById(p.rows[0].style)||{o:{}}).o.calltap==="flip")h=renderEl("callout",styleById(p.rows[0].style),{text:fw.text,back:fw.back},0,false).replace(/^<div class="mv[^>]*>|<\/div>$/g,"")}
   if(b.kind==="Story")h=storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3><p>'+esc(L(DEMO.lede))+'</p>';
-  if(b.kind==="Before and After")h=renderEl("before_after",defStyle("before_after"),{},0,true);
-  if(b.kind==="Gallery")h=renderEl("carousel",defStyle("carousel"),{},0,true);
+  if(b.kind==="Before and After")h=renderEl("before_after",kstyle("Before and After","before_after"),b.c||{},0,true);
+  if(b.kind==="Gallery")h=galleryHtml(kstyle("Gallery","carousel"),{imgs:kindWords(b,"Gallery").imgs||galleryPics(null)},true);
   if(b.kind==="Audio Guide")h=renderEl("audio",defStyle("audio"),{},0,true);
   if(b.kind==="Knowledge Check")h=kqHtml(kindWords(b));
   if(b.kind==="Practical Info"){var pr=kindWords(b).rows||[],dl=function(rs){return rs.map(function(x){return'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd>'}).join("")};h='<dl class="info">'+dl(pr.slice(0,1))+'</dl>'+(pr.length>1?'<div class="more"><dl class="info info--more">'+dl(pr.slice(1))+'</dl></div>':"")+compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"})}
@@ -154,8 +154,8 @@ var KPREV={
    return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"g1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}))},
  "Compare Points":function(b){var cp=kindWords(b,"Compare Points").points||[];return '<div class="bt">'+TXH("compare_heading")+'</div><div class="cmp"><div>'+ring(100,"var(--ts-family-play)")+'<b>'+esc(L(cp[0]||""))+'</b></div><div>'+ring(20,"var(--ts-family-media)")+'<b>'+esc(L(cp[1]||""))+'</b></div></div>'},
  "Dialogue":function(b){var dw=kindWords(b,"Dialogue").lines||[];return '<div class="dlg"><p class="them">'+esc(L(dw[0]||""))+'</p><p class="you"><small>'+TXH("dialogue_you")+'</small>'+esc(L(dw[1]||""))+'</p><div class="dopts"><button type="button">'+esc(L(T("Ask about the opera","Perguntar pela ópera")))+'</button><button type="button">'+TXH("dialogue_continue")+'</button></div></div>'},
- "Gallery":function(b){var all=kopt("Gallery","from")==="all",gw=kindWords(b,"Gallery");return renderEl("carousel",kstyle("Gallery","carousel"),gw.imgs?{imgs:gw.imgs}:{},0,true)+'<div class="fmt">'+esc(fmt(TXT("gallery_count"),all?9:gw.n||4))+(gw.cap?" · "+esc(L(gw.cap)):"")+(all?" · "+esc(L(T("every picture on the card","todas as imagens do cartão"))):"")+'</div>'},
- "Before and After":function(){return renderEl("before_after",kstyle("Before and After","before_after"),{},0,true)},
+ "Gallery":function(b){var all=kopt("Gallery","from")==="all",gw=kindWords(b,"Gallery"),pt=b&&b.point||null;return galleryHtml(kstyle("Gallery","carousel"),{imgs:gw.imgs||galleryPics(pt),point:pt||""},true)+'<div class="fmt">'+esc(fmt(TXT("gallery_count"),all?9:gw.n||4))+(gw.cap?" · "+esc(L(gw.cap)):"")+(all?" · "+esc(L(T("every picture on the card","todas as imagens do cartão"))):"")+'</div>'},
+ "Before and After":function(b){return renderEl("before_after",kstyle("Before and After","before_after"),b&&b.c||{},0,true)},
  "Hotspot Image":function(){return renderEl("hotspot",kstyle("Hotspot Image","hotspot"),{},0,true)},
  "Video":function(){return renderEl("video",kstyle("Video","video"),{},0,true)},
  "3D Model":function(){return renderEl("model_3d",kstyle("3D Model","model_3d"),{},0,true)},

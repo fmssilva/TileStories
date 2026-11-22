@@ -418,5 +418,26 @@
   "failed": [],
   "crashed": "",
   "s": 154
+ },
+ "test11w.js": {
+  "pass": 28,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 33
+ },
+ "test11x.js": {
+  "pass": 29,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 61
+ },
+ "test11y.js": {
+  "pass": 30,
+  "fail": 0,
+  "failed": [],
+  "crashed": "",
+  "s": 109
  }
 }

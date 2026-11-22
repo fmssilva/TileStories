@@ -16,11 +16,11 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/components/surfaces.js', 'src/components/messages.js', 'src/components/talk.js', 'src/components/type.js', 'src/components/media.js', 'src/components/card.js', 'src/card/motion.js', 'src/card/interactions.js',
            'src/card/sections.js', 'src/phone/sheet.js', 'src/phone/feedback.js', 'src/editor/selftest.js',
            'src/editor/words-tab.js', 'src/editor/focus.js', 'src/editor/accordion.js', 'src/editor/guide-tab.js', 'src/editor/app-tab.js',
-           'src/card/chrome.js', 'src/card/gallery.js',
+           'src/card/chrome.js',
            'src/card/contents.js', 'src/card/effects.js', 'src/guide/tour.js', 'src/editor/texts.js',
            'src/phone/preview-bar.js', 'src/phone/settings.js', 'src/card/terms.js', 'src/card/controls.js',
            'src/phone/preview-tools.js', 'src/phone/grabber.js', 'src/card/blocks.js', 'src/card/demo-card.js',
-           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/card/block-looks.js',
+           'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/media/compare.js', 'src/media/gallery.js', 'src/card/block-looks.js',
            'src/editor/marker-tab.js', 'src/card/hero.js', 'src/card/story.js', 'src/card/peek.js',
            'src/phone/redraw.js', 'src/card/chrome-pinned.js', 'src/card/locate.js', 'src/card/hints.js', 'src/card/states.js',
            'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/azu2d.js',
@@ -41,7 +41,7 @@ STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/card/card-base.css', '
           'src/mascot/azu3d.css', 'src/mascot/models.css', 'src/mascot/tile-styles.css', 'src/mascot/size.css', 'src/editor/demo.css',
           'src/guidance/present.css', 'src/guidance/editor.css', 'src/guide/autotour.css', 'src/guide/tell-more.css',
           'src/guide/saved-place.css', 'src/guide/tour-end.css', 'src/guide/game-ask.css', 'src/guide/mascot-profile.css', 'src/guide/hero-start.css', 'src/guide/highlight.css', 'src/guide/teleprompter.css', 'src/guide/panel-look.css', 'src/card/page-open.css', 'src/guide/demo-hand.css', 'src/guide/tour-scroll.css', 'src/screen/screen.css', 'src/screen/main.css', 'src/screen/start.css', 'src/screen/you.css', 'src/components/frames.css', 'src/components/kit.css', 'src/components/buttons.css', 'src/components/chips.css', 'src/components/controls.css',
-          'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/components/media.css', 'src/components/card.css', 'src/editor/app-tab.css', 'src/editor/kit.css']
+          'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/components/media.css', 'src/media/compare.css', 'src/media/gallery.css', 'src/components/card.css', 'src/editor/app-tab.css', 'src/editor/kit.css']
 
 
 def rd(*p):

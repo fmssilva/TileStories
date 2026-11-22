@@ -90,7 +90,7 @@ ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest
     if(sx)ui.camX=Math.max(0,Math.min(1,(g.W/2-fx*g.dw)/sx));if(sy)ui.camY=Math.max(0,Math.min(1,(g.H/2-fy*g.dh)/sy));ui.mapOpen=false;emit("phone.moved");camPaint();renderPhone(false)}},true);
 
 /* ----- Lab only: the preview bar's Phone · Scene switch (LAB.screen) ----- */
-on("ptool.html",function(h){return h+'<button type="button" data-pt="scene" aria-pressed="'+(LAB.screen==="scene")+'" title="'+TXH("pbar_tip_scene")+'">'+TXH(LAB.screen==="scene"?"pbar_scene":"pbar_phone")+'</button>'});
+on("ptool.html",function(h){return h+'<button type="button" data-pt="scene" aria-pressed="'+(LAB.screen==="scene")+'" title="'+TXH("pbar_tip_scene")+'">'+TXH(LAB.screen==="scene"?"pbar_scene":"pbar_phone_scene")+'</button>'});
 function sceneSet(on){LAB.screen=on?"scene":"phone";if(on){if(ui.tap)tapClose();goScreen("main",{stop:"closed"});closeOverlays()}renderPhone(false);worldKick()}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="scene"]');if(!b)return;e.stopPropagation();e.preventDefault();sceneSet(LAB.screen!=="scene")},true);
 

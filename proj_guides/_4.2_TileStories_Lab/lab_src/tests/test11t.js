@@ -37,7 +37,7 @@ const BASE_FILE = path.join(__dirname, 'test11t_base.json');
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const AUDS = ['expert', 'fun'], LENS = ['quick', 'classic', 'deep'], LANGS = ['en', 'pt'];
 // the guidance's fixed ground (as test9i's): no demo, the date fixed, the visitor reset, the phone on the card closed
-const BASE = 'LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="light";P.profile.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.poi.solemn=false;D.card.hints.on=true;' +
+const BASE = 'if(LAB.wall!=="ribeira")setWall("ribeira");LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;P.profile.motion="phone";P.profile.mode="light";P.profile.lang="en";LAB.rowDemo=false;D.guide.gbtn="both";D.guide.mascot=true;D.guide.life="lively";D.poi.solemn=false;D.card.hints.on=true;' +
   'LAB.gdToday="2026-03-10";P.profile.audience="expert";P.profile.length="classic";D.app.onboarding.askAudience="card";P.profile.asked=true;G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.demo=false;gdChip(null);if(G.on)stopTour();closeOverlays();setWall("ribeira");pointOpen("painting");ui.view="main";ui.stop="closed";renderAll(false);""';
 // Simulate a visit for one audience and visit length: every scripted visitor's dots (time, item, words, end, how) and skips; the
 // tour's plan the scheduler gives now (its cap, budget and beats)
@@ -82,9 +82,10 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
   if (MUT) { await mut(); console.log('MUTATION: a guidance item that ignores its tags; a pace number written to every visit length; Show less writing a value Settings does not read; Show less on a row of its own; the pace read from Expert\'s cell for everyone; the ratio ignored') }
   const BASEF = JSON.parse(fs.readFileSync(BASE_FILE, 'utf8'));
   // the words: each base key compared (a word added since, Show less's, is not in the base)
-  const diffW = (a, b) => Object.keys(b).map(k => [k, Object.keys(b[k]).filter(id => { const x = a[k] && a[k][id], y = b[k][id]; if (!x) return true; if (id === '(shared)') return Object.keys(y).some(w => x[w] !== y[w]);
-    return JSON.stringify([x.lines, x.back, x.card]) !== JSON.stringify([y.lines, y.back, y.card]) || Object.keys(y.own).some(w => x.own[w] !== y.own[w]) }).map(id => [id, JSON.stringify(a[k] && a[k][id]).slice(0, 300), JSON.stringify(b[k][id]).slice(0, 300)])]).filter(x => x[1].length);
-  const diff = (a, b) => Object.keys(b).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(k => [k, Object.keys(b[k]).filter(f => JSON.stringify(a[k] && a[k][f]) !== JSON.stringify(b[k][f])).map(f => [f, JSON.stringify(a[k] && a[k][f]).slice(0, 300), JSON.stringify(b[k][f]).slice(0, 300)])]);
+  // B's Who's exploring page (pg_aud, no words of its own) became Choose's in merge P4.3: the base's item has no successor to compare
+  const diffW = (a, b) => Object.keys(b).map(k => [k, Object.keys(b[k]).filter(id => id !== 'pg_aud').filter(id => { const x = a[k] && a[k][id], y = b[k][id]; if (!x) return true; if (id === '(shared)') return Object.keys(y).some(w => x[w] !== y[w]);
+    return JSON.stringify([x.lines, x.back, x.card]) !== JSON.stringify([y.lines, y.back, y.card]) || Object.keys(y.own).some(w => x.own[w] !== y.own[w]) }).map(id => [id, String(JSON.stringify(a[k] && a[k][id])).slice(0, 300), String(JSON.stringify(b[k][id])).slice(0, 300)])]).filter(x => x[1].length);
+  const diff = (a, b) => Object.keys(b).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k])).map(k => [k, Object.keys(b[k]).filter(f => JSON.stringify(a[k] && a[k][f]) !== JSON.stringify(b[k][f])).map(f => [f, String(JSON.stringify(a[k] && a[k][f])).slice(0, 300), String(JSON.stringify(b[k][f])).slice(0, 300)])]);
 
   // ---------- [same] ----------
   await R(BASE); const sim = await simAll(); const ds = diff(sim, BASEF.sim);

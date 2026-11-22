@@ -1,0 +1,10 @@
+/* The gallery (media/gallery.js): its inline host's gestures and its pictures' affordance; the strip, the frames and the viewer keep
+   their shared rules (core/base.css .el-car and .trv, card/elements.css, card/blocks.css .viewer). Unity: GalleryBlockView's USS. */
+.ts-gallery .trv[data-swipe]{touch-action:pan-y;cursor:grab}
+.ts-gallery [data-gpic]{cursor:zoom-in}
+.viewer .vpic{touch-action:pan-y}
+/* One at a time: the frame's position on it ("2 / 4", each frame's own, card/motion.js initTransitions) */
+.ts-gallery .trv .sl > span{position:absolute;z-index:2;right:var(--ts-space-3);bottom:var(--ts-space-3);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-radius-s);
+  background:var(--ts-tag);color:var(--ts-ink);font:600 var(--ts-size-caption)/1 var(--ts-font-body)}
+/* a real drag moves the strip, the frame or the viewer, never the picture itself (the browser's own image drag cancels the gesture) */
+.ts-gallery img,.viewer img{-webkit-user-drag:none;user-select:none}

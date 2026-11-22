@@ -1,4 +1,4 @@
-/* The elements: renderEl, their options merged with Unity's, the steps list and the carousel. */
+/* The elements: renderEl, their options merged with Unity's, the steps list (the carousel is media/gallery.js's, Compare media/compare.js's). */
 function colourVar(c){return c==="accent"?"var(--ts-accent)":c==="neutral"?"var(--ts-ink-2)":"var(--fam)"}
 /* ---------- render one element ---------- */
 function C(c,k,f){return L(c&&c[k],f)}
@@ -23,16 +23,9 @@ function renderEl(kind,style,c,i,still){var a={kind:kind,style:style,c:c,i:i,sti
      else if(o.pictap==="tilt"&&!still)h=compHtml("media",{cls:"tilt",attrs:" data-tilt",pic:'<img alt="" src="'+IMG[im]+'">'});
      else h='<figure class="el-pic'+(o.width==="bleed"?" bleed":"")+(o.frame==="arch"?" arch":"")+'">'+compHtml("media",{cls:"fr",pic:'<img alt="" src="'+IMG[im]+'"'+scroll+'>',shape:elShape(o),bleed:elBleed(o),wide:true})+'<figcaption>'+esc(cap)+(c.credit?' · '+esc(c.credit):'')+'</figcaption></figure>';break;
    case"picture_pair":var pi=c.imgs||["before","g2"];h='<figure class="el-pair'+(o.width==="bleed"?" bleed":"")+'">'+pi.slice(0,2).map(function(x){return compHtml("media",{cls:"fr",pic:'<img alt="" src="'+IMG[x]+'">',shape:elShape(o)})}).join("")+'</figure><div class="el-pic el-pic--cap"><figcaption>'+esc(C(c,"cap",DEMO.paircap))+'</figcaption></div>';break;
-   case"carousel":var ci=c.imgs||["g1","g2","g3"];
-     if(o.layout!=="one"||still)h='<div class="el-car">'+ci.map(function(x){return compHtml("media",{cls:"fr",pic:'<img alt="" src="'+IMG[x]+'">',shape:elShape(o)})}).join("")+'</div>';
-     else{var tm=effectLook(style.turn||"t_slide");   /* the deck's stacked cards are the look's layout, not a played value: its turn resolves in card/motion.js turn() */
-     h='<div class="trv'+(tm&&tm.style==="deck"?" deck":"")+'" data-trv="'+(tm?tm.id:"t_slide")+'" data-imgs="'+ci.join(",")+'"></div><div class="ctrl"><button type="button" data-turn="-1" aria-label="'+TXH("carousel_prev")+'">&#8249;</button><button type="button" data-turn="1" aria-label="'+TXH("carousel_next")+'">&#8250;</button></div>'}
-     if(c.cap)h+='<div class="el-pic el-pic--cap"><figcaption>'+esc(C(c,"cap"))+'</figcaption></div>';break;
    case"video":h=compHtml("media",{cls:"el-vid",pic:'<img alt="" src="'+IMG[c.img||"hero"]+'"'+scroll+'>',shape:elShape(o),bleed:elBleed(o),wide:true,over:'<i class="vplay">&#9654;</i><span class="vtag">'+compHtml("badge",{text:C(c,"cap",DEMO.vidcap),tag:true})+'</span>'});break;
    case"audio":h='<div class="audio" data-audio><button type="button" aria-label="'+TXH("audio_play")+'">&#9654;</button><div class="bar"><i></i></div><small>'+esc(C(c,"cap",T("Guided tour · 3:11","Visita guiada · 3:11")))+'</small></div>';break;
    case"animation":h='<div class="anim'+(o.trigger==="loop"&&!still?" loop":"")+(still?" play":"")+'" data-anim="'+(o.trigger||"enter")+'">'+ANIMSVG+'<small>'+(c.file?esc(c.file)+' · ':'')+esc(({lottie:"Lottie",rive:"Rive",video:"Video + alpha",unity:"Unity Animation"})[o.source||"lottie"])+' · '+esc(({enter:"plays on view",loop:"loops",tap:"tap to play",scrub:"scrubs with the scroll"})[o.trigger||"enter"])+'</small></div>';break;
-   case"before_after":h=compHtml("media",{cls:"ba",attrs:" data-ba",style:"--x:"+(o.start||50)+"%",pic:'<img alt="" src="'+IMG[c.after||"g2"]+'"><img class="top" alt="" src="'+IMG[c.before||"before"]+'">',
-      over:'<span class="lb l">'+compHtml("badge",{text:L(c.blabel)||TXT("before_label"),tag:true})+'</span><span class="lb r">'+compHtml("badge",{text:L(c.alabel)||TXT("after_label"),tag:true})+'</span><div class="knob"></div>'});break;
    case"hotspot":var still2=o.pulse==="still"?" still":"";h=compHtml("media",{cls:"hs",pic:'<img alt="" src="'+IMG[c.img||"g3"]+'">',over:'<button class="pin'+still2+'" type="button" data-hspot="0" style="left:38%;top:42%">1</button><button class="pin'+still2+'" type="button" data-hspot="1" style="left:72%;top:58%">2</button><div class="pop"></div>'});break;
    case"model_3d":h=compHtml("media",{cls:"turn",attrs:" data-turnt",bg:IMG[c.img||"g1"],over:'<span class="hint2">'+compHtml("badge",{text:TXT("model_3d_hint"),tag:true})+'</span>'});break;
    case"panorama":h=compHtml("media",{cls:"pano",attrs:" data-pano",bg:IMG[c.img||"hero"],over:'<span class="hint2">'+compHtml("badge",{text:TXT("panorama_360_drag_hint"),tag:true})+'</span>'});break;
@@ -88,17 +81,7 @@ function elBleed(o){return o.width==="bleed"?"bleed":o.width?"inset":""}
 /* "opens the viewer" on a picture: a tag (the badge component), top right */
 function viewerTag(){return'<span class="vbadge" aria-hidden="true">'+compHtml("badge",{text:"⤢",tag:true})+'</span>'}
 function stepsList(items){return '<ol class="el-steps">'+items.map(function(x,i){var p=String(x).split(": ");return'<li><i>'+(i+1)+'</i><div><b>'+esc(p[0])+'</b>'+(p[1]?'<span>'+esc(p[1])+'</span>':"")+'</div></li>'}).join("")+'</ol>'}
-function carouselStill(st,c){var o=st.o,ci=c.imgs||["g1","g2","g3","before"],arch=o.frame==="arch"?" arch":"",h;
-  var marks=o.marks==="dots"?'<div class="cmarks">'+ci.map(function(x,i){return'<i class="'+(i===0?"on":"")+'"></i>'}).join("")+'</div>':o.marks==="count"?'<div class="cmarks n">'+esc(fmt(TXT("viewer_position"),1,ci.length))+'</div>':"";
-  var M=function(x,more){return compHtml("media",{cls:"fr"+(more&&more.cls?" "+more.cls:""),pic:'<img alt="" src="'+IMG[x]+'">',shape:elShape(o),over:more&&more.over})};
-  if(o.layout==="grid")h='<div class="cgrid'+arch+'">'+ci.slice(0,4).map(function(x,i){return M(x,{over:i===3&&ci.length>4?'<em class="cmore">+'+(ci.length-3)+'</em>':""})}).join("")+'</div>';
-  else if(o.layout==="film")h='<div class="cfilm'+arch+'">'+M(ci[0],{cls:"big"})+'<div class="thumbsrow">'+ci.map(function(x,i){return compHtml("media",{cls:i===0?"on":"",bg:IMG[x],fill:true})}).join("")+'</div></div>';
-  else if(o.layout==="stack")h='<div class="cstack'+arch+'">'+ci.slice(0,2).map(function(x){return M(x)}).join("")+'<div class="fmt">'+esc(fmt(TXT("gallery_count"),ci.length))+'</div></div>';
-  else if(o.layout==="one")h='<div class="cone'+arch+'">'+M(ci[0])+'<span class="carr l">&#8249;</span><span class="carr r">&#8250;</span></div>';
-  else h='<div class="el-car'+(o.width==="inset"?" inset":"")+'">'+ci.map(function(x){return M(x)}).join("")+'</div>';
-  return h+marks}
 on("renderEl.answer",function(a){var kind=a.kind,style=a.style,c=a.c,i=a.i,still=a.still,o=(style&&style.o)||{};c=c||{};
-  if(kind==="carousel"&&(still||o.layout!=="one")){if(!Object.keys(c).length)c=LAB.demoC.carousel||{};var hc=carouselStill(style,c)+(c.cap?'<div class="el-pic el-pic--cap"><figcaption>'+esc(L(c.cap))+'</figcaption></div>':"");return still?hc:wrapMv(hc,entranceOf(style),i)}
   if(kind==="list"&&o.marker==="steps"){if(!Object.keys(c).length)c=LAB.demoC.list||{};var it=(c.items&&wordFor(c.items))||wordFor(DEMO.list);var hl=stepsList(it);return still?hl:wrapMv(hl,entranceOf(style),i)}
   if(kind==="picture"&&c.img==="__none"){var hn=o.noimg==="initial"?'<figure class="el-pic arch noimg">'+compHtml("media",{cls:"fr",shape:"arch",pic:'<span>'+esc(L(DEMO.heading).charAt(0))+'</span>'})+'</figure>':"";return hn}});
 on("renderEl.html",function(h,a){var kind=a.kind,o=(a.style&&a.style.o)||{};

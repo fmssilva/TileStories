@@ -161,7 +161,7 @@ const url = labUrl('#probe');
     if (s.act === 'try') {
       // the panel at Mini, the block where the guide placed it: a finger's tap or drag at what the visitor sees (no scrolling by the test)
       await R('ui.dockH="mini";renderGuide();""'); await W(700);
-      const sel = s.wait === 'flip' ? '#ph .gfocus [data-flip]' : s.wait === 'answer' ? '#ph .gfocus .kq button[data-ok]' : '#ph .gfocus [data-ba]';
+      const sel = s.wait === 'flip' ? '#ph .gfocus [data-flip]' : s.wait === 'answer' ? '#ph .gfocus .kq button[data-ok]' : '#ph .gfocus [data-compare]';
       const r = await p.locator(sel).first().boundingBox(); s.box = r && [Math.round(r.y), Math.round(r.height)];
       // a point of the target the visitor can touch (not under the coach's hint or the panel): the first one elementFromPoint gives back
       const pt = await p.evaluate(q => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); for (const fy of [.5, .3, .7, .15, .85]) for (const fx of [.5, .2, .8, .1, .9]) { const x = b.left + b.width * fx, y = b.top + b.height * fy, h = document.elementFromPoint(x, y); if (h && (h === e || e.contains(h))) return [x, y]; } return null; }, sel);

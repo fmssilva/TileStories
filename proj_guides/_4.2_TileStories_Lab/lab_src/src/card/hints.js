@@ -16,7 +16,7 @@ function firstIn(sel,f){return Array.prototype.filter.call(scr.querySelectorAll(
 function cueEl(about){if(about==="grab")return document.getElementById("grab");
   if(about==="locate"){var lp=ph.querySelector(".ts-locate");return lp&&getComputedStyle(lp).display!=="none"&&!(ui.view==="main"&&ui.stop==="peek")?lp:null}
   if(about==="navbar"){var nb=document.getElementById("navbar");return ui.view==="main"&&nb&&getComputedStyle(nb).display!=="none"?nb:null}
-  if(about==="ba")return firstIn("[data-ba]");if(about==="strip")return firstIn(".el-car,.hstrip",function(x){return x.scrollWidth>x.clientWidth+20});if(about==="term")return firstIn(".gterm");return null}
+  if(about==="ba")return firstIn("[data-compare]");if(about==="strip")return firstIn(".el-car,.hstrip",function(x){return x.scrollWidth>x.clientWidth+20});if(about==="term")return firstIn(".gterm");return null}
 var CUE_WHY={grab:"the card opened at Half",locate:"the Locate Button on the screen",navbar:"the Navigation Bar shows",ba:"a Before / After in view",strip:"a strip with more to the side in view",term:"an underlined word in view"};
 /* the cues' elements on the screen now, in words (the scheduler's context: plain data); the grabber only as the card opens at Half */
 function cueTargets(opening){var o={};Object.keys(CUE_WHY).forEach(function(k){if(k==="grab"&&!(opening&&ui.view==="main"&&ui.stop==="half"))return;if(cueEl(k))o[k]=CUE_WHY[k]});return o}
@@ -45,7 +45,7 @@ function cueStop(c){if(c.item.about==="locate"){var lb=locLabel();if(lb)lb.class
    at Full scrolled to its element for the others (the story page when the card has none) */
 function cuePlace(id){setOverlay("settings",false);if(G.on)stopTour();
   if(id==="nudge"||id==="label"){goScreen("main",{stop:"closed"});renderPhone(false);sheetTo("half");renderPhone(false);if(id==="label")scr.scrollTop=260;return}
-  goScreen("main",{stop:"full"});renderPhone(false);var sel={navbar:null,ba:"[data-ba]",strip:".el-car,.hstrip",term:".gterm"}[id],el=sel&&scr.querySelector(sel);
+  goScreen("main",{stop:"full"});renderPhone(false);var sel={navbar:null,ba:"[data-compare]",strip:".el-car,.hstrip",term:".gterm"}[id],el=sel&&scr.querySelector(sel);
   if(sel&&!el){goScreen("story");renderPhone(false);el=scr.querySelector(sel)}
   var go=function(){var e=sel&&scr.querySelector(sel);scr.scrollTop=e?e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-140:scr.querySelector(".hero").offsetHeight+60};
   /* and once the sheet and the hero have settled at their stop (650 ms), again if it moved out of view */

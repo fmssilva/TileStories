@@ -113,9 +113,11 @@ const fs = require('fs'), path = require('path');
 
   // ---------- [names] ----------
   const SRC = path.join(__dirname, '..', 'src'), files = []; (function walk(d) { fs.readdirSync(d).forEach(f => { const q = path.join(d, f); if (fs.statSync(q).isDirectory()) walk(q); else if (/\.(js|css)$/.test(f)) files.push(q) }) })(SRC);
+  // core/effects.js's one picks:{ is D.effects.picks, the wall's default look per effect kind (merge P4.0, Unity's EffectDefaults), not a
+  // style option's picks; the style options are checked in the page below (no "picks" in themeOptions("style"))
   const pats = [/ornaments/, /data-orn/, /dataset\.orn/, /audiences\.\w+\.(roundness|density)\b/, /\b(look|o|lp|env\.looks\[[^\]]+\])\.picks\b/, /\bpicks:\{/, /lp\[k\]/, /\bA\[k\]\|\|W\[k\]/, /"aud-"\+/],
     hits = [];
-  files.forEach(f => { const s = fs.readFileSync(f, 'utf8'); pats.forEach(r => { if (r.test(s)) hits.push(path.relative(SRC, f) + ' ' + r) }) });
+  files.forEach(f => { const s = fs.readFileSync(f, 'utf8'); pats.forEach(r => { if (r.test(s) && !(r.source === '\\bpicks:\\{' && path.relative(SRC, f) === path.join('core', 'effects.js') && (s.match(/\bpicks:\{/g) || []).length === 1 && /picks:\{"point":/.test(s))) hits.push(path.relative(SRC, f) + ' ' + r) }) });
   ok('[names] no audience roundness, density or ornaments, no style option\'s picks or reader of one over a cell, no aud- class left in src/', hits.length === 0, hits);
   const live = await R('JSON.stringify([Object.keys(D.app.audiences).filter(function(a){var A=D.app.audiences[a];return"roundness"in A||"density"in A||"ornaments"in A}),themeOptions("style").filter(function(o){return"picks"in o}).map(function(o){return o.option}),' +
     'SCOPE_FIELDS.filter(function(f){var d=scopeDims(f[0].replace(/\\*/,"0"))||[];return d.indexOf("audience")>=0&&(d.indexOf("style")>=0||d.indexOf("mode")>=0)}).map(function(f){return f[0]})])');

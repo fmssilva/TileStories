@@ -3,7 +3,11 @@
    chip, compact card, immersive card, floating panel), its quick buttons (radial, capsule, in the tag, dock, tiles) and its screen card
    (none, peek, half). Story opens the card (doAction "card", at its opening stop); Tour and Ask are the router's other actions. The parts
    are the shared components (panel, iconButton, button); the look's form (the gate) names the class its motion keys on (.fx-still,
-   .fx-reduced). The media buttons (3D, 360, Then & now) come with the media components (P5); Save writes the visitor's Saved (P.favourites, screen/you.js).
+   .fx-reduced). Save writes the visitor's Saved (P.favourites, screen/you.js). The media buttons (merge P5.0, W's tap_actions "auto": a
+   button shows only when the place has its medium): Then & now opens the place's Compare full screen (media/compare.js, its Before and
+   After block read by its key) and Gallery its pictures in the viewer (media/gallery.js); App › 1.3 › On tap's Media buttons turn each
+   Off. They sit in their own row of small pills (in the tag when it shows words, else in the screen card, else under the buttons), so the
+   look's action slots keep Story, Tour, Ask and Save; 3D and 360 join them with their components (P5.1).
    Unity: OnTapLayout (the look), OnTapView (the parts on the phone's UI Toolkit layer over the camera). */
 
 /* the On-tap components the looks pick by key (W's catalogue: a tag's kind and what it shows; a button set's kind, how many, words) */
@@ -15,6 +19,11 @@ var TAP_ACTS={act_comp_1:{name:"Radial ring",kind:"radial",max:4,labels:true},ac
    Saved, screen/you.js: it stays on the place, its heart filled); a place whose story is not written yet offers none (its tag says Coming soon) */
 var TAP_BUTTONS=[{a:"card",icon:"lines",word:"tap_story"},{a:"tour",icon:"tour",word:"tap_tour"},{a:"ask",icon:"spark",word:"tap_ask"},{a:"save",icon:"heart",word:"tap_save"}];
 function tapButtons(p,max){if(p.soon||!p.card)return[];return TAP_BUTTONS.slice(0,max)}
+/* the media buttons a place offers: each On (App › 1.3 › On tap › Media buttons) and the place's card has its medium */
+D.app.onTap={then_now:"auto",gallery:"auto"};
+var TAP_MEDIA=[{a:"then_now",icon:"compare",word:"tap_then_now",has:function(p){return!!compareBlockOf(p.card)}},{a:"gallery",icon:"gallery",word:"tap_gallery",has:function(p){return galleryPics(p.card).length>0}}];
+function tapMedia(p){if(p.soon||!p.card)return[];return TAP_MEDIA.filter(function(m){return D.app.onTap[m.a]!=="off"&&m.has(p)})}
+function tapMediaRow(p,cls){var ms=tapMedia(p);return ms.length?'<div class="tap-media'+(cls?" "+cls:"")+'">'+ms.map(function(m){return compHtml("button",{label:TXT(m.word),icon:m.icon,kind:"tonal",size:"s",attrs:' data-tapact="'+m.a+'"'})}).join("")+'</div>':""}
 /* the place's On-tap look, resolved, with its components */
 function tapLookOf(p){var r=placeLook(p,"on tap"),o=r.o;return{r:r,o:o,tag:TAP_TAGS[o.tag]||null,act:TAP_ACTS[o.actions]||null}}
 /* the place's own picture: the wall's photo framed on its shapes (stands in for its hero picture) */
@@ -25,7 +34,8 @@ function tapPicture(p){var b=placeBox(p),pl=D.wall.plane,pad=0.18,w=Math.max(40,
 function tapOpen(id){var p=D.wall.pois.filter(function(x){return x.id===id})[0];if(!p)return false;ui.tap={id:id};WORLD.focus=id;WORLD.focusT0=performance.now()/1000;tapPaint();worldKick();emit("tap.opened",id);return true}
 function tapClose(){var was=ui.tap;ui.tap=null;WORLD.focus=null;var l=ph.querySelector(".tapc");if(l)l.remove();worldKick();if(was)emit("tap.closed",was.id)}
 function tapAct(a){var p=ui.tap&&D.wall.pois.filter(function(x){return x.id===ui.tap.id})[0];if(!p)return;if(a==="save"){favToggle(p.id);tapPaint();return}tapClose();
-  if(a==="soon")soonOpen(p.id);else if(a==="card"||a==="tour")doAction(a,p.card,"tap",p.id);else if(a==="ask")doAction("ask",null,"tap")}
+  if(a==="soon")soonOpen(p.id);else if(a==="card"||a==="tour")doAction(a,p.card,"tap",p.id);else if(a==="ask")doAction("ask",null,"tap");
+  else if(a==="then_now")doAction("then_now",p.card,"tap",p.id);else if(a==="gallery")galleryOpen(p.card,0,"tap")}
 
 /* a look whose tag or buttons sit on the wall, lifted off it (on_wall, depth_cm: W's floating panels): how far those parts move from where
    they were laid out from the front as the phone turns (world/camera.js camLift: the parallax), null when nothing is lifted */
@@ -46,10 +56,12 @@ function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui
   /* the needle: a thin line from the place on the wall up to its lifted parts (seen from the side; from the front it has no length) */
   if(lift)h+='<span class="tap-needle" style="left:'+sw.x.toFixed(1)+'px;top:'+sw.y.toFixed(1)+'px;height:'+Math.hypot(lift.x,lift.y).toFixed(1)+'px;transform:rotate('+(Math.atan2(lift.y,lift.x)*180/Math.PI-90).toFixed(1)+'deg)"></span>';
   /* the tag: the words, the picture, the row of buttons inside it when the look says so */
+  /* the media row's one place: the tag when it shows words, else the screen card, else its own glass under the buttons */
+  var mWhere=tag&&(tag.kind==="immersive"||tag.kind==="card"||tag.kind==="panel")?"tag":o.sheet&&o.sheet!=="none"?"sheet":"own";
   var row=inside&&btns.length?'<div class="tap-row">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"",soon=p.soon?'<span class="tap-soon">'+esc(TXT("tap_soon"))+'</span>':"";
   if(tag)h+='<div class="tap-tag tap-tag--'+tag.kind+'" style="'+at(tag.kind==="panel"?48:22)+'"'+(p.soon?' data-tapact="soon"':p.card?' data-tapact="card"':"")+' role="group" aria-label="'+esc(name)+'">'+
     compHtml("panel",{kind:"glass",bare:true,hook:"tap-tagp",html:(tag.kind==="immersive"||tag.kind==="card"||tag.kind==="panel"?'<span class="tap-pic" style="'+tapPicture(p)+'"></span>':"")+
-      '<span class="tap-words">'+(tag.cat&&cat?'<small class="tap-cat">'+esc(cat)+'</small>':"")+'<b class="tap-name">'+esc(name)+'</b>'+soon+(tag.summary&&sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+'</span>'+row})+'</div>';
+      '<span class="tap-words">'+(tag.cat&&cat?'<small class="tap-cat">'+esc(cat)+'</small>':"")+'<b class="tap-name">'+esc(name)+'</b>'+soon+(tag.summary&&sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+'</span>'+(mWhere==="tag"?tapMediaRow(p):"")+row})+'</div>';
   /* the buttons around the place, in a capsule, a dock or the screen card's tiles */
   if(act&&btns.length&&act.kind==="radial"){var n=btns.length,R=64+G,toC=Math.atan2(H*0.45-s.y,W/2-s.x),span=Math.min(Math.PI*0.9,Math.PI*0.24*(n-1));
     btns.forEach(function(b,k){var an=toC-span/2+span*k/Math.max(1,n-1);h+='<div class="tap-rad" style="left:'+(s.x+Math.cos(an)*R).toFixed(0)+'px;top:'+(s.y+Math.sin(an)*R).toFixed(0)+'px">'+ib(b,act.labels)+'</div>'})}
@@ -57,8 +69,9 @@ function tapPaint(){var old=ph.querySelector(".tapc");if(old)old.remove();if(!ui
   if(act&&btns.length&&act.kind==="dock")h+='<div class="tap-dock">'+btns.map(function(b){return ib(b,act.labels)}).join("")+'</div>';
   if(o.sheet&&o.sheet!=="none")h+='<div class="tap-sheet tap-sheet--'+o.sheet+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-sheetp",html:(o.sheet==="half"?'<span class="tap-pic tap-pic--ban" style="'+tapPicture(p)+'"></span>':"")+
     '<small class="tap-cat">'+esc(cat)+'</small><b class="tap-name">'+esc(name)+'</b>'+soon+(sum?'<span class="tap-sum">'+esc(sum)+'</span>':"")+
-    (act&&act.kind==="tiles"&&btns.length?'<div class="tap-row tap-row--tiles">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"")+
+    (mWhere==="sheet"?tapMediaRow(p):"")+(act&&act.kind==="tiles"&&btns.length?'<div class="tap-row tap-row--tiles">'+btns.map(function(b){return ib(b,true)}).join("")+'</div>':"")+
     (p.soon?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="soon"'}):p.card?compHtml("button",{label:TXT("tap_open_card"),icon:"up",kind:"main",width:"full",attrs:' data-tapact="card"'}):"")})+'</div>';
+  if(mWhere==="own"&&tapMedia(p).length)h+='<div class="tap-cap tap-cap--media" style="'+at(tag?(tag.kind==="chip"||tag.kind==="label"?(act&&act.kind==="capsule"?156:92):200):(act&&act.kind==="capsule"?86:22))+'">'+compHtml("panel",{kind:"glass",bare:true,hook:"tap-capp",html:tapMediaRow(p)})+'</div>';
   var d=document.createElement("div");d.className="tapc"+(form==="still"?" fx-still":form==="reduced"?" fx-reduced":"");d.dataset.tap=p.id;d.innerHTML=h;
   var w=document.getElementById("wall");ph.insertBefore(d,w?w.nextSibling:null);
   /* a centred part stays inside the phone's side margins (its own width, measured on the phone) */

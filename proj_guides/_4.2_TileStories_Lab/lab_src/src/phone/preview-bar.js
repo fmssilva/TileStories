@@ -21,4 +21,4 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 var PBAR_PHONE_REDUCE=[null,false,true];
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="phoneReduce"]');if(!b)return;e.stopPropagation();e.preventDefault();
   LAB.phone.reduce=PBAR_PHONE_REDUCE[(PBAR_PHONE_REDUCE.indexOf(LAB.phone.reduce)+1)%PBAR_PHONE_REDUCE.length];emit("profileChanged","phone");renderAll(true)},true);
-on("renderPhone.after",function(keep){var pt=document.getElementById("ptool");if(pt)pt.style.display=LAB.previewBar?"":"none"});
+

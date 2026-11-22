@@ -133,7 +133,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const lab = [];
   for (const [l, m] of LOOKS) {
     await prof(l, m); await openSet();
-    lab.push(await J(`(function(){var s=[].slice.call(ph.querySelectorAll(".vset small.ts-type--labelCaps"));return JSON.stringify({look:"${l}",n:s.length,tt:s.map(function(x){return getComputedStyle(x).textTransform}).filter(function(v,i,a){return a.indexOf(v)===i}),plain:[].filter.call(ph.querySelectorAll(".vset small:not(.ts-type):not(.vsub):not(.vcredit)"),function(x){return!x.closest(".ts-sheet__head")}).map(function(x){return x.className+":"+x.textContent.slice(0,20)})})})()`));
+    lab.push(await J(`(function(){var s=[].slice.call(ph.querySelectorAll(".vset small.ts-type--labelCaps"));return JSON.stringify({look:"${l}",n:s.length,tt:s.map(function(x){return getComputedStyle(x).textTransform}).filter(function(v,i,a){return a.indexOf(v)===i}),plain:[].filter.call(ph.querySelectorAll(".vset small:not(.ts-type):not(.vsub):not(.vcredit)"),function(x){return!x.closest(".vlink")&&!x.closest(".ts-sheet__head")}).map(function(x){return x.className+":"+x.textContent.slice(0,20)})})})()`));
   }
   ok('[labels] G23: every group label of Settings is the Label caps role: capitals in Premium, sentence case in Playful', lab.every(x => x.n >= 10 && !x.plain.length && x.tt.length === 1 && x.tt[0] === (x.look === 'premium' ? 'uppercase' : 'none')), lab);
 
@@ -141,9 +141,9 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await prof('premium', 'light'); await openSet();
   const slots = await J('(function(){var v=ph.querySelector(".vset"),g=function(s){return!!v.querySelector(s)};return JSON.stringify({slot:extPoint("settingsSlot.guide").length,help:extPoint("settingsSlot.help").length,old:extPoint("settingsPanel.html").length,'
     + 'voice:g(".vvoice .ts-seg"),speed:g(".vspeed .ts-seg"),cc:g(".vcc .ts-switch"),music:g(".vmus .ts-seg"),tips:g(".vtipsel .ts-seg"),stay:g(".vstay .ts-switch"),games:g(".vgamesel .ts-switch"),vo:v.querySelectorAll(".vo").length,'
-    + 'order:[".vguide",".vfeedback",".vhow"].map(function(s){var e=v.querySelector(s);return e?[].indexOf.call(v.querySelectorAll("*"),e):-1})})})()');
+    + 'order:[".vvibration",".vguide",".vhow"].map(function(s){var e=v.querySelector(s);return e?[].indexOf.call(v.querySelectorAll("*"),e):-1})})})()');
   const src = ['phone/settings.js', 'world/guide-button.js', 'guidance/present.js'].map(f => fs.readFileSync(path.join(SRC, f), 'utf8')).join('\n');
-  ok('[settings-guide] the guide\'s groups sit in the named slots, the voice, the speed, the music and the tips on the segmented, the captions, the tips staying and the games on the switch; the guide before the feedback, How to use the card after it; no module finds words in the sheet', slots.slot >= 4 && slots.help >= 1 && slots.old === 0 && slots.voice && slots.speed && slots.cc && slots.music && slots.tips && slots.stay && slots.games && slots.vo === 0 &&
+  ok('[settings-guide] the guide\'s groups sit in the named slots, the voice, the speed, the music and the tips on the segmented, the captions, the tips staying and the games on the switch; the guide after Sound and motion (its Vibration switch: merge P4.3, the areas), How to use the card after it; no module finds words in the sheet', slots.slot >= 4 && slots.help >= 1 && slots.old === 0 && slots.voice && slots.speed && slots.cc && slots.music && slots.tips && slots.stay && slots.games && slots.vo === 0 &&
     slots.order[0] >= 0 && slots.order[0] < slots.order[1] && slots.order[1] < slots.order[2] && !/indexOf\("<small>"/.test(src) && !/settingsPanel\.html/.test(src), slots);
   const taps = [];
   const tapSet = async (sel, read) => { const b4 = await R(read); if (!(await has('.vset ' + sel))) { taps.push([sel, 'missing']); return false } await tap('.vset ' + sel); await W(300); if (!(await has('.vset'))) await openSet(); const af = await R(read); taps.push([sel, b4, af]); return b4 !== af };

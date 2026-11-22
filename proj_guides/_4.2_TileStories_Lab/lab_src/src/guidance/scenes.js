@@ -159,7 +159,7 @@ GDSCENES3.forEach(function(s){s.where="wall";AGSCENES.push(s)});
 /* the cues rest in the scenes not about them (as the remarks do); a scene about them keeps only its own */
 function gdScCues(keep){var g=gdGroupById("card");g.items.forEach(function(id){D.guidance.items[id].on=keep.indexOf(id)>=0});g.on=true}
 /* the card at Full scrolled past the hero (the ✦ shows) with the Before / After still below the screen; then brought into view */
-function gdScBaTop(){var el=scr.querySelector("[data-ba]");return el?el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop:null}
+function gdScBaTop(){var el=scr.querySelector("[data-compare]");return el?el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop:null}
 /* (placed again when the act starts: Ask Azu's console redraws the Editor after the set-up, and the card with it) */
 function gdScOnCard(){if(ui.view!=="main"||ui.stop!=="full"){goScreen("main",{stop:"full"});renderPhone(false)}var top=gdScBaTop(),h=scr.querySelector(".hero").offsetHeight;scr.scrollTop=Math.max(h+40,Math.min(h+120,(top||2000)-scr.clientHeight-40));fabLayer()}
 var GDSCENES4=[
@@ -168,7 +168,7 @@ var GDSCENES4=[
     q:T("nothing: on a card scrolled past the hero, a visitor who has poked the mascot four times gets The ✦; while it shows, a Before / After scrolls into view (the clock stepped ×30)","nada: num cartão já depois do topo, um visitante que tocou quatro vezes na mascote recebe O ✦; enquanto aparece, um Antes / Depois entra no ecrã (o relógio a passos, ×30)"),
     expect:T("The ✦'s tip shows beside the ✦; the Before / After's sweep waits while it shows (one at a time), then waits the cue room (5 s) after the tip ends, and only then sweeps; never both at once.","A dica d'O ✦ aparece junto ao ✦; o varrimento do Antes / Depois espera enquanto ela está no ecrã (um de cada vez), depois espera o intervalo das pistas (5 s) a contar do fim da dica, e só então varre; nunca os dois ao mesmo tempo."),
     act:function(){var r={both:0},ba=null,x0=null;gdScOnCard();P.gdVisitor.visit.pokes=4;return gdScRun(60000,function(){var c=G.gd.cur,now=gdNow(),items=gdItems();
-        if(c&&!c.pull&&c.item.id==="gbhint"&&r.tip==null){r.tip=c.at;var top=gdScBaTop();if(top!=null)scr.scrollTop=top-140;ba=scr.querySelector("[data-ba]");x0=ba&&ba.style.getPropertyValue("--x")}
+        if(c&&!c.pull&&c.item.id==="gbhint"&&r.tip==null){r.tip=c.at;var top=gdScBaTop();if(top!=null)scr.scrollTop=top-140;ba=scr.querySelector("[data-compare]");x0=ba&&ba.style.getPropertyValue("--x")}
         if(r.tip!=null&&c&&c.item.id==="gbhint"&&!r.during&&now-r.tip>=2000)r.during=gdWhyNot(items,P.gdVisitor,gdContext(),now,"ba");
         if(r.tip!=null&&r.tipEnd==null&&!(c&&c.item.id==="gbhint")){r.tipEnd=gdVisitOf(P.gdVisitor,"gbhint").end;r.after=gdWhyNot(items,P.gdVisitor,gdContext(),now,"ba")}
         /* never at once: the sweep never moves while a bubble is on the screen */

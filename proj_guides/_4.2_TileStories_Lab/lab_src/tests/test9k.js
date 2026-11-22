@@ -13,7 +13,7 @@ const url = labUrl('#probe');
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(800);
+  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(800);   // B's wall: its points (the Torreão's joke) are D.wall.wallPois there (world/wall.js follows the wall shown)
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await R(src)) return true; await W(60); } return false; };
   const lap = n => { if (process.env.TIMING) console.log('TIME ' + n + ' ' + Math.round((Date.now() - t00) / 1000) + ' s'); };
@@ -60,7 +60,7 @@ const url = labUrl('#probe');
   // a point's joke
   const PT = 'V.used.card=1000;V.used.view=2000;C.central={id:"torreao",name:"The Torreão",x:180,y:360,middle:true,tour:false};';
   P.pt = await pk(NOAC + PT, 120000); P.ptNone = await pk(PT.replace(/torreao/g, 'arcade').replace('The Torreão', 'The arcades'), 120000, 'ptjoke:arcade');
-  P.ptLine = await R('var it=gdItems().filter(function(x){return x.id==="ptjoke:torreao"})[0];[gdLine(it,false,gdSlots(it)),TXT("ptj_torreao_1"),gdItems().filter(function(x){return x.base==="ptjoke"&&x.jokes.length}).map(function(x){return x.point}).join()]');
+  P.ptLine = await R('if(LAB.wall!=="ribeira"){setWall("ribeira");renderPhone(false)}var it=gdItems().filter(function(x){return x.id==="ptjoke:torreao"})[0];[gdLine(it,false,gdSlots(it)),TXT("ptj_torreao_1"),gdItems().filter(function(x){return x.base==="ptjoke"&&x.jokes.length}).map(function(x){return x.point}).join()]');
   ok('{point}\'s joke when its point settles in the middle: the Torreão\'s own line; a point with none (the arcades) says none, never a generic one', P.pt[0] === 'ptjoke:torreao' && P.ptLine[0] === P.ptLine[1] && /The arcades has no joke of its own/.test(P.ptNone) && P.ptLine[2] === 'painting,torreao,river', [P.pt[0], P.ptNone, P.ptLine]);
   // the treasure hunt
   const HU = 'C.aud="fun";V.used.card=1000;';

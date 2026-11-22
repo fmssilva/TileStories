@@ -91,8 +91,9 @@ const url = labUrl('#probe');
 
   lap('before 4');
   // ---------- 4. each Show me from the sheet: the visitor taken there, the gesture on its target, no memory ----------
-  const SM = [['ba', past, 'drag', 'card', 'full'], ['strip', past, 'swipe', 'card', 'full'], ['navbar', past, 'tap', 'card', 'full'], ['label', past, 'tap', 'card', 'half'], ['tapmarker', past, 'tap', 'card', 'closed'],
-    ['askview', '', 'tap', 'card', 'closed'], ['gbhint', past, 'tap', 'card', 'full'], ['pause', past, 'tap', 'card', 'full']];
+  // the card's screen is the router's "main" (merge P4.2: the Main AR screen with the card sheet over it)
+  const SM = [['ba', past, 'drag', 'main', 'full'], ['strip', past, 'swipe', 'main', 'full'], ['navbar', past, 'tap', 'main', 'full'], ['label', past, 'tap', 'main', 'half'], ['tapmarker', past, 'tap', 'main', 'closed'],
+    ['askview', '', 'tap', 'main', 'closed'], ['gbhint', past, 'tap', 'main', 'full'], ['pause', past, 'tap', 'main', 'full']];
   const sm = {};
   for (const [id, where, g, v, st] of SM) {
     await fresh(where + 'gdTryOpen("test")'); await W(150);

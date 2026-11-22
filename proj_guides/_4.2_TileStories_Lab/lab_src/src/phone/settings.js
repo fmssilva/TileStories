@@ -5,20 +5,23 @@
    - Look and reading: Style, Light or dark, Text size, Language (2 languages or more, when App › Settings offers it);
    - On the wall (App › Settings and You › On the wall): the wall mini-map (Auto / Always / Off), Names on the wall, Arrows to places off
      the screen, Life on the tiles: the visitor's own, P.prefs, read by the main screen, the world, Pointing and Wall Life;
-   - Sound and motion: Haptics and sounds (App's Sound and motion offers it), Reduce motion (always: accessibility is never hidden);
+   - Sound and motion (call 57 b, W's two switches): Sounds and Vibration, the visitor's own (P.vis.sounds, P.vis.vibration, read by
+     phone/feedback.js), each shown while App › 1.4 Feedback uses its channel (Sounds On, Haptics On: never a switch that does nothing)
+     and App's Settings offers the area; Reduce motion (always: accessibility is never hidden);
    - The guide: the guide's own slot (settingsSlot.guide: world/guide-button.js, guidance/present.js);
    - Help and about (App's Help and about): See the welcome again (the first pages), Privacy, About, then the slot settingsSlot.help.
    The profile is P.profile (core/profile.js: the ONE profile the Editor's scope bar shows too; setProfile with src "settings"), each
    group one dimension on its own (call 36 c); a follow pick reads Phone / Telemóvel. Forget (Detail Card › Saved answers) clears the
    visitor's memory: the profile back on the defaults (the language with it), P.vis, P.prefs, Saved, the album's finds, the answers,
    the guide's choices (voice, speed, captions, music, the mascot, mute); never D. */
-P.vis={feedback:true};setOverlay("settings",false);
+function visDefaults(){return{sounds:true,vibration:true}}
+P.vis=visDefaults();setOverlay("settings",false);
 function prefsDefaults(){return{minimap:"auto",labels:true,pointers:true,life:true}}
 P.prefs=prefsDefaults();
 /* a visitor preference, read by its feature (Pointing, the world, Wall Life, the mini-map) */
 function prefOf(k){return P.prefs[k]}
 ed.addEventListener("click",function(e){var t=e.target;
-  if(t.closest("[data-forget]")){e.stopPropagation();P.vis={feedback:true};P.prefs=prefsDefaults();P.favourites=[];P.found=[];P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
+  if(t.closest("[data-forget]")){e.stopPropagation();P.vis=visDefaults();P.prefs=prefsDefaults();P.favourites=[];P.found=[];P.kqDone={};P.guide={};profileForget();renderAll(true);t.textContent="Forgotten";setTimeout(function(){renderEditor()},900);return}
   if(t.closest("[data-secreset]")){e.stopPropagation();D.card.sections=JSON.parse(SECTIONS0);scopeExpandAll();renderAll(true);show("main");return}
   if(t.closest("[data-contents-try]")){e.stopPropagation();goScreen("main",{stop:"full"});setOverlay("contents",true);renderPhone(false);return}},true);
 /* the sheet at Full (as the Contents sheet) whose body scrolls; each group its label in the Label caps role (call 25 G23: it follows the
@@ -63,7 +66,8 @@ function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(
      grp(TXT("settings_minimap"),"vminimap","minimap","vpref",[["auto",TXT("settings_minimap_auto")],["always",TXT("settings_minimap_always")],["off",TXT("settings_off")]],R.minimap)+'<small class="vsub">'+TXH("settings_minimap_line")+'</small>'+
      settingsSwitch(TXT("settings_labels"),"vlabels","vpref","labels",R.labels)+settingsSwitch(TXT("settings_pointers"),"vpointers","vpref","pointers",R.pointers)+settingsSwitch(TXT("settings_life"),"vlife","vpref","life",R.life)+'</section>':"")+
    '<section class="vsec" data-varea="sound">'+settingsArea("sound","settings_a_sound","vsound")+
-   (AS.sound!==false?settingsSwitch(TXT("settings_feedback"),"vfeedback","vis","feedback",P.vis.feedback):"")+
+   (AS.sound!==false&&D.card.fb.sound?settingsSwitch(TXT("settings_sounds"),"vsounds","vis","sounds",P.vis.sounds!==false):"")+
+   (AS.sound!==false&&D.card.fb.haptics?settingsSwitch(TXT("settings_vibration"),"vvibration","vis","vibration",P.vis.vibration!==false):"")+
    grp(TXT("settings_reduce"),"vreduce","motion","prof",[["phone",phone],["reduced",TXT("reduce_on")]],pr.motion)+'</section>'+
    pipe("settingsSlot.guide","")+
    (AS.help!==false?'<section class="vsec" data-varea="help">'+settingsArea("info","settings_a_help","vhelp")+settingsLink("vwelcome","settings_welcome","settings_welcome_line","welcome")+

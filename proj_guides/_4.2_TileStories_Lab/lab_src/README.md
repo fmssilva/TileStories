@@ -868,6 +868,17 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the finds). `MUTATE=1` or one of `start|onboard|you|album|labels|explore|regress` (Start keeping the visitor; Choose out of the run; the
     bar's You going nowhere; a card's opening finding nothing; the labels where their looks put them; Explore with only the places with a
     card; the visitor's preferences ignored) turns its section red; run them one at a time (together, the first stops the run).
+    `tests/test11z.js` (about 65 s): merge P5.0, Compare and the gallery, On tap's media buttons, call 57's ride-alongs (`media/compare.js`,
+    `media/gallery.js`, `world/on-tap.js`, `screen/start.js`, `phone/settings.js`, `phone/feedback.js`, `editor/tree.js`): [compare] the wipe's
+    rule holds 0.02-0.98, a real drag moves the wipe inline (the card's Before and After block) and full screen (its ⤢) with both sources (Two
+    pictures, The tiles on the wall), stopping at 0.02 and 0.98, Then's box as wide as the wipe, no clip-path, B's .ba gone; [gallery] the card's
+    Gallery opens as a Peek strip, One at a time pages by a real swipe and a tap opens the viewer there, the viewer pages by a swipe; [ontap] On
+    tap shows Then & now and Gallery in their own row, a real click on each opens its full-screen host and its close goes back to the wall, a
+    place without the block shows no button, Off hides one; [start] a first run shows Start's button, a later launch a loading screen that hands
+    over by itself; [sound] Settings › Sound and motion's Sounds and Vibration each silence only their channel of feedback(), each shown while
+    App › 1.4 uses it; [onb] the first pages' foldout on App › 1.3 › Onboarding, 7.4 only its link. `MUTATE=1` or one of
+    `compare|gallery|ontap|start|sound|onb` (the wipe unclamped; a swipe never turning; no media row; Start always with its button; the switches
+    ignored; the first pages back on 7.4) turns its section red.
     `tests/bar.js` (a helper, no checks): the one place the tests drive the Editor's scope bar (`#pbar`) by real clicks: `bar(p, k, v)`
     (`k` a dimension, or `settings`, `fill`, `other` for the bar's three rows),
     `barSel`, `barGroup` (a tab's options, pressed, disabled, its default, its follow tag), `barPressed`, `barDefaults`,

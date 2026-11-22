@@ -3,12 +3,13 @@
    edit, and its demo opens the screen it changes with its part ringed. The words are each part's own (Aa: Languages & Terms by owner).
    Unity: the screens' settings in the app's config (UI/Screen/Onboarding, Gamification), WallConfigData.displacement. */
 COMP["ap:start"]=["Screens","Start"];COMP["ap:onb"]=["Screens","Choose"];COMP["ap:you"]=["Screens","You"];COMP["ap:album"]=["Screens","Album"];
-edPart("ap:start",function(){var SP="D.app.start";return fo("ap:start",'Start <span class="sub">· the app\'s first screen, every launch: the wall\'s picture, the name, Start</span>',null,function(){
-  return note("Start shows at every launch (Guide › 6 · Preview & Test › Start the app), then hands over: on a first run to the first pages (Hello › Choose › the camera), else to the wall. Its words: Aa below.")+
+edPart("ap:start",function(){var SP="D.app.start";return fo("ap:start",'Start <span class="sub">· the app\'s first screen, every launch: the wall\'s picture, the name, the loader</span>',null,function(){
+  return note("Start shows at every launch (Guide › 7.6 Test › Start the app). On a first run it shows its Start button, which hands over to the first pages (Hello › Choose › the camera); on a later launch it is a loading screen with no button that hands over to the wall by itself. Its words: Aa below.")+
     row("Show Start",pseg(SP+".on",["true","false"],["On","Off"]),"Off: the app opens on the first pages or the wall at once.")+
+    row("A later launch holds",pslider(SP+".hold",1,4,0.5),"Seconds the loading screen stays on a later launch before it hands over to the wall by itself (no button: the visitor has seen the welcome).",true)+
     row("Loading lines",pseg(SP+".lines",["true","false"],["On","Off"]),"A line of humour under the tiles loader while the app loads (W's “Painting the tiles… mind your head on the 3D.”).",true)+ownbar("ap:start")+ownPanels("ap:start")},2)});
 edPart("ap:onb",function(){var O="D.app.onboarding";return fo("ap:onb",'Choose <span class="sub">· the first pages\' questions: the style, who, how long, interests</span>',null,function(){
-  return note("The first pages' second page (Guide › 7.4 › First pages runs the sequence, its Skip and its memory). Each answer is the visitor's pick of the same profile the scope bar and Settings show. Who's exploring is asked here when Where to ask (above) is At the app's start; with no question the page is skipped.")+
+  return note("The first pages' second page (First pages, below, runs the sequence, its Skip and its memory). Each answer is the visitor's pick of the same profile the scope bar and Settings show. Who's exploring is asked here when Where to ask (above) is At the app's start; with no question the page is skipped.")+
     row("Ask the style",pseg(O+".askStyle",["true","false"],["On","Off"]),"Pick a look: Premium or Playful, the page restyling as it is picked (W's Ask the look).")+
     row("Ask how long",pseg(O+".askLength",["true","false"],["On","Off"]),"Quick, Classic or Deep, with their minutes (App › 1.1 › Visit lengths).")+
     row("Ask interests",pseg(O+".askInterests",["true","false"],["On","Off"]),"Anything you love? The wall's Topics as chips, optional: the card's See it as starts on the first one.")+
@@ -28,7 +29,7 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.app\\.start\\.on$|
 /* each row's demo: the screen it changes */
 function asDemoWall(){if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.tap)tapClose()}
 rowDemos(function(key){
-  if(/^D\.app\.start\./.test(key))return{wait:0,act:function(){if(G.gd.pages)gdPagesEnd("a demo",false);startShow(null)},ring:/lines/.test(key)?".st-ld|.st":".st"};
+  if(/^D\.app\.start\./.test(key))return{wait:0,act:function(){if(G.gd.pages)gdPagesEnd("a demo",false);startShow(null,!/hold/.test(key))},ring:/lines/.test(key)?".st-ld|.st":/hold/.test(key)?".ts-state|.st":".st"};
   if(/^D\.app\.onboarding\.(askStyle|askLength|askInterests|quick|layout)$/.test(key)){var q={askStyle:"style",askLength:"length",askInterests:"interests"}[key.split(".").pop()];
     return{wait:0,act:function(){var r=chooseRun(true);gdPagesPreview(q&&r.indexOf("pg_choose:"+q)>=0?"pg_choose:"+q:r[0]||"pg_choose")},ring:q?'.chs [data-chsq="'+q+'"]|.chs':/quick/.test(key)?".chs-quick|.chs":".chs|.gdpages"}}
   if(/^D\.app\.you\./.test(key))return{wait:0,act:function(){asDemoWall();goScreen("you");renderPhone(false)},ring:/saved/.test(key)?'[data-yousec="saved"]|.you':".you-stats|.you"};

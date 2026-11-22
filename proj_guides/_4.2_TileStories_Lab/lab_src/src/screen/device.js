@@ -21,8 +21,9 @@ function deviceFrame(){var d=dev(),grid=document.querySelector(".grid"),wide=ui.
   /* a new device takes its size at once (no transition: what is drawn next measures the new screen) */
   if(ph.style.width!==d.w+"px"||ph.style.height!==d.h+"px"){ph.style.transition="none";ph.style.width=d.w+"px";ph.style.height=d.h+"px";void ph.offsetWidth;ph.style.transition=""}
   ph.classList.toggle("land",devLand());ph.classList.toggle("tablet",d.kind==="tablet");
-  /* the preview bar docked above the phone (call 55 d) takes its height from the window's */
-  var pt=document.getElementById("ptool"),pth=pt&&pt.offsetHeight?pt.offsetHeight+10:0;
+  /* the preview bar docked above the phone (call 55 d) takes its height from the window's: shown or hidden first (Preview bar Shown), so
+     the phone is never scaled for a bar that is gone */
+  var pt=document.getElementById("ptool");if(pt)pt.style.display=LAB.previewBar?"":"none";var pth=pt&&pt.offsetHeight?pt.offsetHeight+10:0;
   var gw=grid?grid.getBoundingClientRect().width:1380,k=Math.min(1,(window.innerHeight-48-pth)/d.h,wide?Math.max(390,gw*.62)/d.w:1);
   fit.style.transform="scale("+k+")";fit.style.width=(d.w*k)+"px";fit.style.height=(d.h*k)+"px";fit.style.transformOrigin="top left";
   if(grid)grid.style.gridTemplateColumns=wide?"minmax(0,"+Math.ceil(d.w*k+30)+"px) minmax(0,1fr)":"";return k}

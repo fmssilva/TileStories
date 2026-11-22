@@ -67,7 +67,7 @@ const url = labUrl('#probe');
   const over = F.reduce((m, f) => { if (!f.hb || f.op < 0.05) return m; let a = 0; f.words.forEach(w => { a += inter(f.hb, w) }); return Math.max(m, a) }, 0);
   ok('[hand] the tour going on from the flip card to the story: the hand appears about 2 cm away (60-130 px from where it taps; the module says 88)', dist0 >= 60 && dist0 <= 130 && glE && glE.dist >= 60, { dist0: Math.round(dist0), glide: glE });
   ok('[hand] ...its tip ends on the target (within 6 px of the ripple, the ripple on the preview\'s picture centre within 6 px across)', tipErr <= 6 && ctrErr <= 6 && !!rpE, { tipErr, ctrErr, press: pressF && pressF.tip, rip: ripF && ripF.rip });
-  ok('[hand] ...then the same action a visitor\'s tap fires: one click on the story\'s preview (on the card), the story open at step 4', arrived && (await R('JSON.stringify(T10c)')) === '[{"trusted":false,"view":"card"}]' && po.length === 1 && po[0].dir === 'open' && po[0].ref === 'b:b_story', { arrived, clicks: await R('JSON.stringify(T10c)'), po });
+  ok('[hand] ...then the same action a visitor\'s tap fires: one click on the story\'s preview (on the card), the story open at step 4', arrived && (await R('JSON.stringify(T10c)')) === '[{"trusted":false,"view":"main"}]' && po.length === 1 && po[0].dir === 'open' && po[0].ref === 'b:b_story', { arrived, clicks: await R('JSON.stringify(T10c)'), po });
   ok('[hand] ...never over the words being told (the teleprompter, the panel, the captions) on any frame', over === 0 && shownF.length > 5, { over, frames: shownF.length });
   // [opening]: the screen's rectangle from the preview's, growing
   const opF = F.filter(f => f.view === 'story' && f.t >= (ripF ? ripF.t : 0)).slice(0, 12), fr = po[0] ? po[0].from : [0, 0, 0, 0];
@@ -116,9 +116,9 @@ const url = labUrl('#probe');
   await R(base()); await R('T10.start();startTour({id:"g2"});""'); await until('DH.useLog.length&&DH.useLog[0].end', 9000); await W(200);
   F = JSON.parse(await R('JSON.stringify(T10.stop())')); const flipU = JSON.parse(await R('JSON.stringify([DH.useLog,G.tryDone,scr.querySelector("[data-flip]").classList.contains("on")])'));
   ok('[blocks] the flip card: flipped by the hand and flipped back (the block\'s own tap), not counted as the visitor\'s try', flipU[0][0] && flipU[0][0].kind === 'flip' && F.some(f => f.flip === true) && flipU[2] === false && !flipU[1], { use: flipU[0], flippedOnce: F.some(f => f.flip === true), end: flipU[2], tryDone: flipU[1] });
-  await R(base()); await R('window.T10x=[];startTour({id:"g6"});(function f(){var e=scr.querySelector("[data-ba]");if(e)T10x.push(parseFloat(e.style.getPropertyValue("--x")));if(T10x.length<400&&G.on)requestAnimationFrame(f)})();""');
+  await R(base()); await R('window.T10x=[];startTour({id:"g6"});(function f(){var e=scr.querySelector("[data-compare]");if(e)T10x.push(parseFloat(e.style.getPropertyValue("--x")));if(T10x.length<400&&G.on)requestAnimationFrame(f)})();""');
   await until('DH.useLog.length&&DH.useLog[0].end', 9000); await W(200);
-  const bax = JSON.parse(await R('JSON.stringify([Math.max.apply(null,T10x),Math.min.apply(null,T10x),parseFloat(scr.querySelector("[data-ba]").style.getPropertyValue("--x")),DH.useLog])'));
+  const bax = JSON.parse(await R('JSON.stringify([Math.max.apply(null,T10x),Math.min.apply(null,T10x),parseFloat(scr.querySelector("[data-compare]").style.getPropertyValue("--x")),DH.useLog])'));
   ok('[blocks] the before and after: dragged across (past 70 % and 30 %) and back to where it was (50 %)', bax[0] > 70 && bax[1] < 30 && Math.abs(bax[2] - 50) <= 1 && bax[3][0].kind === 'ba', bax.slice(0, 3));
   // once per block per tour: Previous then Next back to it
   await R('stopSpeech();G.paused=false;prev();""'); await W(1500); await R('stopSpeech();G.paused=false;next();""'); await W(2600);

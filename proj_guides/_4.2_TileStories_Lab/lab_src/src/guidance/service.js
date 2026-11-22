@@ -410,7 +410,7 @@ function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";
   if(first){var nv=profileDefaults();P.profile.asked=false;P.profile.audience=nv.audience;P.profile.length=nv.length}
   /* Start first (screen/start.js, App › 1.3 › Start), then the pages or the wall */
   var go=function(){if(!first){gdLog("event","a later launch: no pages (seen at visit "+P.gdVisitor.pages.visit+"); the Opening message says Welcome back");return}gdPagesStart(gdPagesRun())};
-  if(startOn()){gdLog("event","Start: the app's first screen, then "+(first?"the first pages":"the wall"));startShow(go);return true}
+  if(startOn()){gdLog("event","Start: the app's first screen, then "+(first?"the first pages (its Start button)":"the wall (a loading screen that hands over by itself)"));startShow(go,first);return true}
   goScreen("main",{stop:"closed"});renderPhone(false);go();return true}
 function gdPagesStart(run,o){o=o||{};if(!run.length){gdPagesDone({how:false,skipped:false},"no page to show");return null}
   G.gd.pages={run:run,i:o.i||0,how:false,skipped:false,cam:o.cam||null,seq:G.demoSeq,at:gdNow(),preview:!!o.preview,chs:chooseQs(!!o.preview)};
@@ -487,7 +487,7 @@ on("ask.answer",function(q){if(G.agTurn&&G.agTurn.how)G.agTurn=null;if(!q||!Stri
 on("camAsk.answer",function(q,kind){if(G.cam.turn&&G.cam.turn.how)G.cam.turn=null;if(kind||!q||!String(q).trim()||agLive())return;var it=gdHowFind(q);if(!it)return;
   var t=gdTryHowLine(it);setOverlay("ask",true);G.cam.route=[];G.cam.lit=[];G.cam.hunt=null;G.cam.turn=gdHowTurn(q,it,t);gdTold(it.id,"Ask about the view, offline");camSay(t);return true});
 /* the features used, from the visitor's own touch (registered on the document, so a module that stops a tap from going on never hides it) */
-document.addEventListener("pointerdown",function(e){var b=!G.handAct&&ph.contains(e.target)&&e.target.closest("[data-ba]");G.gd.baDrag=b?{x:e.clientX,id:e.pointerId,used:false}:null},{capture:true,passive:true});
+document.addEventListener("pointerdown",function(e){var b=!G.handAct&&ph.contains(e.target)&&e.target.closest("[data-compare]");G.gd.baDrag=b?{x:e.clientX,id:e.pointerId,used:false}:null},{capture:true,passive:true});
 document.addEventListener("pointermove",function(e){var d=G.gd.baDrag;if(!d||d.used||e.pointerId!==d.id)return;if(Math.abs(e.clientX-d.x)>12){d.used=true;gdUsed("ba","dragged")}},{capture:true,passive:true});
 document.addEventListener("pointerup",function(){G.gd.baDrag=null},{capture:true,passive:true});
 scr.addEventListener("scroll",function(e){var t=e.target;if(G.handAct||t===scr||!t.matches||!t.matches(".el-car,.hstrip")||t._gdSwiped||t.scrollLeft<24)return;t._gdSwiped=true;gdUsed("strip","swiped")},{capture:true,passive:true});

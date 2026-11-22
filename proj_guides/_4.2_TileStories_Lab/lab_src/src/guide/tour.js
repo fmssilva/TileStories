@@ -148,7 +148,7 @@ ph.addEventListener("click",function(e){var t=e.target,g=t.closest("[data-g]");
   else if(k==="stopask"&&G.ctl)G.ctl.abort();
   else if(k==="mic"){var R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){G.answer=TXT("guide_no_mic");renderGuide();return}
     var rec=new R();rec.lang=langLocale();rec.onresult=function(ev){var q=ev.results[0][0].transcript;var i2=ph.querySelector("#gq");if(i2)i2.value=q;ask(q)};try{rec.start();G.answer=TXT("guide_listening");var a=ph.querySelector(".gans");if(a)a.textContent=G.answer}catch(err){}}},true);
-ph.addEventListener("pointerdown",function(e){if(e.target.closest("[data-ba]"))gesture("drag")},true);
+ph.addEventListener("pointerdown",function(e){if(e.target.closest("[data-compare]"))gesture("drag")},true);
 ["wheel","touchmove"].forEach(function(ev){scr.addEventListener(ev,function(){if(G.on&&!G.paused&&!G.waiting)pauseTour()},{passive:true})});
 on("renderPhone.after",function(keep){if(G.on)renderGuide()});
 

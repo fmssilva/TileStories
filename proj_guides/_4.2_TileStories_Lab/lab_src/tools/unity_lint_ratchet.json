@@ -8,7 +8,6 @@
  },
  "src/card/card-base.css": {
   "3D rotate": 2,
-  "clip-path": 1,
   "conic-gradient": 1,
   "filter drop-shadow/brightness/saturate": 2,
   "perspective": 1,

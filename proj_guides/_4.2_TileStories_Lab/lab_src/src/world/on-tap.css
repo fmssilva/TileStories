@@ -42,3 +42,8 @@
 @keyframes tapUp{from{opacity:0;translate:0 var(--ts-space-3)}to{opacity:1}}   /* tween: OnTapView, a bar or the screen card rising from the foot */
 @keyframes tapFade{from{opacity:0}to{opacity:1}}   /* tween: OnTapView, the Reduced form's fade */
 @keyframes tapPulse{0%{scale:.8;opacity:1}100%{scale:1.6;opacity:0}}   /* tween: OnTapView, the pulse focus's ring growing and fading, looped */
+/* the media buttons' row (Then & now, Gallery): small tonal pills, in the tag, the screen card or their own glass */
+.tapc .tap-media{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);padding-top:var(--ts-space-2)}
+.tapc .tap-tag--immersive .tap-media,.tapc .tap-tag--panel .tap-media{padding:var(--ts-space-2) var(--ts-space-3) 0}
+.tapc .tap-cap--media .tap-media{padding:0}
+.tapc .tap-media > *{flex:0 0 auto;width:auto}

@@ -29,7 +29,7 @@ const url = labUrl('#probe');
   ok('a tap leaves no focus ring on the grabber', await R('document.activeElement!==document.getElementById("grab")'));
 
   // 0c. the Locate Button rests at the foot; the Navigation Bar lifts it
-  const pin = () => R('var lp=ph.querySelector(".ts-locate"),nb=document.getElementById("navbar"),pr=ph.getBoundingClientRect(),k=fit.getBoundingClientRect().height/devH();[Math.round((pr.bottom-lp.getBoundingClientRect().bottom)/k),getComputedStyle(nb).display!=="none",Math.round(lp.getBoundingClientRect().bottom-nb.getBoundingClientRect().top)]');
+  const pin = () => R('var lp=ph.querySelector(".ts-locate"),nb=document.getElementById("navbar"),pr=ph.getBoundingClientRect(),k=pr.height/ph.offsetHeight;[Math.round((pr.bottom-lp.getBoundingClientRect().bottom)/k),getComputedStyle(nb).display!=="none",Math.round(lp.getBoundingClientRect().bottom-nb.getBoundingClientRect().top)]');
   await R('ui.view="main";ui.stop="half";D.card.ctl.sticky="off";renderPhone(false);scr.scrollTop=0'); await p.waitForTimeout(500);
   const pa = await pin();
   ok('no bar shown: the pin sits at the foot (22 px)', !pa[1] && pa[0] >= 18 && pa[0] <= 26, pa);

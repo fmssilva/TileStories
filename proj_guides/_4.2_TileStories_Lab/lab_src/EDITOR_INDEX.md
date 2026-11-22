@@ -1,7 +1,31 @@
-# The TileStories Editor index (version 2.7.0, Start, Onboarding, Settings and You, the album, 2026-11-21)
+# The TileStories Editor index (version 2.8.0, Compare, the gallery, On tap's media buttons, 2026-11-22)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.8.0** (2026-11-22) records round P5.0 (Compare and the gallery, call 58 c; call 57's ride-alongs), with two parts added on
+their nodes, one node built, two parts moved to the node the index already named, and no node moved:
+- **3.3.4 Media** (built, no longer PLANNED; part `pl:media`, `media/compare.js`): the place's **Then & now** (Compare: one component, two
+  sources): Source (Two pictures / The tiles on the wall), Then picture, Now picture, Then label, Now label (its words, kWords). Its home is
+  the place's Before and After block's configuration (§2.2's "Compare's two pictures and labels"); the card's block and On tap read it.
+  TODO lines left: the files and their records, Add · Move up (P5.3); the gallery's pictures, the 3D and 360 configurations and Map and
+  directions (P5.1).
+- **5.2 Media looks:** the before_after element's look gains Labels (Shown / Hidden) and Full-screen button (Shown / Hidden), Start at
+  keeps its 25 / 50 / 75 (the wipe stops at 2 % and 98 %: a fixed rule, no row); the carousel's looks keep Peek strip (the default) and
+  One at a time; **Picture viewer** (Counter) moves here from 4.6, as §4's 5.2 row says (its words stay 4.6's). TODO lines: the video
+  player's options (P6), the 3D and 360 presentation and a model's look on the wall (P5.1).
+- **1.3 Screens › On tap › Media buttons:** Then & now and Gallery (When the place has one / Off), a row of small buttons beside the look's
+  own. 1.3's TODO line becomes "the button order; the 3D and 360 buttons" (P5.1).
+- **1.3 Screens › Onboarding › First pages** (call 57 c): the first pages' foldout (`gd:g:pages`, its pages and + Add guidance) is drawn
+  here, its owner; **7.4** keeps a link to it ("First pages · Edit in App › Screens ›").
+- **1.3 Screens › Start › A later launch holds** (1-4 s, 2 s): a later launch shows Start as a loading screen with no button that hands
+  over by itself (call 57 a); Show Start stays.
+- **1.4 Sound and haptics:** the help names the visitor's switches (Settings › Sound and motion › Sounds, Vibration, call 57 b), each shown
+  while its channel is On.
+- Every new row's ▶: the place's Then & now rows show the card at its Before and After block; the media buttons open On tap on a place
+  that shows them; A later launch holds plays the loading screen.
+- Unity: BeforeAfterBlockView with PROPOSED `CompareWipeRule` and field `source`; GalleryBlockView's variant `one` PROPOSED; OnTapLayout's
+  media buttons; the Settings view's two switches.
 
 **Version 2.7.0** (2026-11-21) records round P4.3 (W's remaining App screens: Start, Onboarding merged with B's First pages, Settings and
 You, the album; call 55), with five parts added on their nodes, one part filled and no node moved:

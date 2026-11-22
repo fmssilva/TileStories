@@ -26,7 +26,7 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
       this.speakTextAsync=function(text,ok){run(text,0,ok,false)};
       this.speakSsmlAsync=function(ssml,ok){var t=ssml.replace(/^.*FacialExpression"\\/>/,"").replace(/<\\/voice><\\/speak>$/,"");run(t,ssml.indexOf(t),ok,/FacialExpression/.test(ssml))}}};`;
   await p.route('**/microsoft-cognitiveservices-speech-sdk@*/**', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: FAKE_SDK }));
-  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(500);
+  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(800);   // B's wall, the one this file was written on (merge P4.2 opens on the Lisbon panorama)
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   // round 21 (21.10): an Editor row inside closed foldouts (the accordions of rounds 20 and 21) is reached as the developer does: each
   // closed foldout above it opened by a real click on its header, from the outside in, then the row's own control clicked (edClick)

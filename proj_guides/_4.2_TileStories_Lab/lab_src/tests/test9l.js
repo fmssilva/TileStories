@@ -200,9 +200,13 @@ const url = labUrl('#probe');
 
   lap('before 10');
   // ---------- 10. the Editor: Sequences, + Add guidance's Page template, the drag within the rules ----------
-  await fresh(); await editor('guide', { gt4: true, 'gd:seq': true, 'gd:g:pages': true });
-  const sq = await R('var s=ed.querySelector(\'[data-fo="gd:seq"]\');[!!s,!!s&&!!s.querySelector(\'[data-fo="gd:g:howto"]\'),!!s&&!!s.querySelector(\'[data-fo="gd:g:pages"]\'),!ed.querySelector(\'[data-fo="gd:app"] [data-fo="gd:g:howto"]\'),[].map.call(ed.querySelectorAll(\'[data-fo="gd:g:pages"] details[data-fo^="gd:i:"]\'),function(d){return d.dataset.fo.slice(5)}).join(","),(ed.querySelector("#gdpgrun")||{}).textContent]');
-  ok('Guide › 4 · Guidance › Sequences: How to use the card (moved from App) and First pages, its four pages in order, the run now and its time', sq[0] && sq[1] && sq[2] && sq[3] && sq[4] === 'pg_hello,pg_choose,pg_camera,pg_wall' && /under 30 s/.test(sq[5]), sq);
+  // the first pages' foldout is App › 1.3 › Onboarding's (call 57 c); How to use the card stays in the Guide's Sequences
+  await fresh(); await editor('guide', { gt4: true, 'gd:seq': true });
+  const sq0 = await R('var s=ed.querySelector(\'[data-fo="gd:seq"]\');[!!s,!!s&&!!s.querySelector(\'[data-fo="gd:g:howto"]\'),!ed.querySelector(\'[data-fo="gd:app"] [data-fo="gd:g:howto"]\'),!ed.querySelector(\'[data-fo="gd:g:pages"]\')]');
+  await editor('app', { 'n:1.3': true, 'n:onb': true, 'gd:g:pages': true });
+  const sq1 = await R('[!!ed.querySelector(\'[data-fo="n:onb"] [data-fo="gd:g:pages"]\'),[].map.call(ed.querySelectorAll(\'[data-fo="gd:g:pages"] details[data-fo^="gd:i:"]\'),function(d){return d.dataset.fo.slice(5)}).join(","),(ed.querySelector("#gdpgrun")||{}).textContent]');
+  const sq = [sq0[0], sq0[1], sq1[0], sq0[2] && sq0[3], sq1[1], sq1[2]];
+  ok('Guide › 4 · Guidance › Sequences: How to use the card (moved from App); First pages on App › 1.3 › Onboarding (call 57 c), not here, its four pages in order, the run now and its time', sq[0] && sq[1] && sq[2] && sq[3] && sq[4] === 'pg_hello,pg_choose,pg_camera,pg_wall' && /under 30 s/.test(sq[5]), sq);
   await p.locator('[data-gdadd="pages"]').click(); await W(150);
   const tpl = await R('[].map.call(ed.querySelectorAll(".gdtpl [data-gdtpl]"),function(b){return b.textContent}).join("|")');
   await p.locator('[data-gdtpl="pages|page"]').click(); await W(300);
@@ -214,7 +218,7 @@ const url = labUrl('#probe');
   ok('...the new page on the phone: its title, line, its button and Skip', pv[0] === 'custom' && pv[1] === 'A new page' && pv[2] === 2, pv);
   await R('if(G.gd.pages)gdPagesEnd("test",false)');
   // a drag that would break the order's ends (the new page above Hello), then one within the rules (above the camera)
-  await editor('guide', { gt4: true, 'gd:seq': true, 'gd:g:pages': true });
+  await editor('app', { 'n:1.3': true, 'n:onb': true, 'gd:g:pages': true });   // the first pages on App › 1.3 › Onboarding (call 57 c)
   const drag = async (id, toId, before) => { const h = p.locator(`[data-gddrag="${id}"]`); await h.scrollIntoViewIfNeeded(); const a = await h.boundingBox(), t = await p.locator(`[data-fo="gd:i:${toId}"] > summary`).boundingBox();
     await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await p.mouse.down(); await p.mouse.move(a.x + a.width / 2, t.y + (before ? 4 : t.height - 4), { steps: 8 }); await W(80);
     const ln = await R('var l=ed.querySelector(".gddropline");l?[l.classList.contains("no"),l.dataset.why||""]:null'); await p.mouse.up(); await W(250); return ln; };
@@ -240,7 +244,7 @@ const url = labUrl('#probe');
   ok('Every new row\'s demo shows its part on the phone (the group, each page with its value, Where to ask, Start the app)', miss.length === 0 && shown.length === keys.length, { miss, shown });
   await R('if(G.gd.pages)gdPagesEnd("test",false);gdStop("test")');
   const real = [];
-  await R(base + 'LAB.rowDemo=true'); await editor('guide', { gt4: true, 'gd:seq': true, 'gd:g:pages': true, 'gd:i:pg_hello': true });
+  await R(base + 'LAB.rowDemo=true'); await editor('app', { 'n:1.3': true, 'n:onb': true, 'gd:g:pages': true, 'gd:i:pg_hello': true });
   await p.locator('[data-fo="gd:i:pg_hello"] [data-set="@D.guidance.items.pg_hello.azu"][data-v="appear"]').click(); real.push(await until('!!ph.querySelector(\'.gdpages .gdpg-art[data-azu="appear"]\')', 3000));
   await p.locator('[data-fo="gd:i:pg_hello"] [data-set="@D.guidance.items.pg_hello.langChip"][data-v="false"]').click(); real.push(await until('!!ph.querySelector(".gdpages")&&!ph.querySelector(".gdpages .gdpg-lang")', 3000));
   await p.locator('[data-fo="gd:i:pg_hello"] [data-set="@D.guidance.items.pg_hello.on"][data-v="false"]').click(); real.push(await until('!ph.querySelector(".gdpages:not(.gd-out)")&&/Off: the first run skips Hello/.test((ph.querySelector(".gdchip")||{}).textContent||"")', 3000));

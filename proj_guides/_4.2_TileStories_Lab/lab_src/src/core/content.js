@@ -4,7 +4,7 @@ D.poi.card=[
  {id:"b_facts",kind:"Quick Facts",grp:"about",enter:"family",tap:"nothing",orow:"plain"},
  {id:"b_fun",kind:"Inline",grp:"about",pattern:"pt6",enter:"pop",tap:"nothing",orow:"plain"},
  {id:"b_story",kind:"Story",grp:"stories",enter:"family",tap:"page",orow:"nudge",preview:"auto"},
- {id:"b_ba",kind:"Before and After",grp:"media",enter:"fade",tap:"nothing",orow:"plain"},
+ {id:"b_ba",kind:"Before and After",grp:"media",enter:"fade",tap:"nothing",orow:"plain",c:{source:"pictures",before:"before",after:"g2",blabel:T("Before 1755","Antes de 1755"),alabel:T("Today","Hoje")}},
  {id:"b_gal",kind:"Gallery",grp:"media",enter:"slide",tap:"page",orow:"plain"},
  {id:"b_audio",kind:"Audio Guide",grp:"listen",enter:"family",tap:"nothing",orow:"plain"},
  {id:"b_quiz",kind:"Knowledge Check",grp:"play",enter:"tilt",tap:"nothing",orow:"plain"},

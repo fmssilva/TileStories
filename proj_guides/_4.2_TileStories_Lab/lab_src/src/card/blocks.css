@@ -72,3 +72,5 @@
 .story-pic{height:calc(var(--ts-media-height) - var(--ts-space-6) - var(--ts-space-5) + var(--ts-space-1))}
 .bprev .bt.bt--stories{color:var(--ts-family-stories)}.story-pic + .bt{margin-top:var(--ts-space-3)}
 .info.info--more{margin-top:var(--ts-space-2)}
+/* a page over the main screen (Compare full screen, the viewer, a block's page: card/pages.js' on-page) shows no Locate pin */
+.ph.on-page .ts-locate{display:none}

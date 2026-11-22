@@ -57,7 +57,7 @@ const PARTS = [
     css: [['components/card.css', /\.ts-pagefoot|\.ts-nextup/]] },
   { row: 'Contents sheet (rows, ticks, minutes, filter chips)', sc: 'contents', c: [['.card-contents', 'background-color', '--ts-sheet-open', { playful: null }], ['.card-contents .ts-row b', 'font-size', '--ts-size-body'], ['.card-contents .ts-row__tick', 'background-color', '--ts-accent']],
     css: [['components/lists.css', /\.ts-row|\.ts-list/], ['phone/sheet.css', /\.card-contents/]] },
-  { row: 'Settings sheet (segmented, switches, rows)', sc: 'settings', c: [['.vset', 'background-color', '--ts-sheet-open', { playful: null }], ['.vset > small', 'font-size', '--ts-size-eyebrow'], ['.vset .ts-sheet__head b', 'font-size', '--ts-size-heading'], ['.vset .ts-seg__item', 'font-size', '--ts-size-chip']],
+  { row: 'Settings sheet (segmented, switches, rows)', sc: 'settings', c: [['.vset', 'background-color', '--ts-sheet-open', { playful: null }], ['.vset .vsec > small.ts-type--labelCaps', 'font-size', '--ts-size-eyebrow'], ['.vset .ts-sheet__head b', 'font-size', '--ts-size-heading'], ['.vset .ts-seg__item', 'font-size', '--ts-size-chip']],
     css: [['card/controls.css', /\.vset/], ['components/controls.css', /\.ts-seg|\.ts-switch/]] },
   { row: 'Term underline, popup, term page', sc: 'term', click: '#ph .gterm', only: 'look', c: [['.gterm', 'text-decoration-thickness', '--ts-chosen-border'], ['.gpop .ts-panel__title', 'font-size', '--ts-size-heading'], ['.gpop', 'background-color', '--ts-panel', { playful: CLEAR }]],
     css: [['card/terms.css', /./]] },

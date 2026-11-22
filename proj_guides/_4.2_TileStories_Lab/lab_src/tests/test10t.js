@@ -70,8 +70,8 @@ walk(cx.D.theme.shared); walk(cx.D.theme.card); cx.D.theme.modes.forEach(m => wa
 // the named non-colour slots a guide file may read: fonts, the dock's and the strip's positions and sizes, the highlighter's word inks
 // (each set to a --ts-* ink), a word's tail share, the band's measured ground, the spotlight's authored dim, the card's family wash,
 // and the Editor's own colours its LAB ONLY tables read (--u-*: the dim words, the edges, the buttons, and since merge P3.5b6 the ⚠ of
-// a made step kept whole over the limit, call 42 b)
-const SLOTS = ['body', 'display', 'mono', 'gd-bt-top', 'ga-top', 'tlh', 'tlb', 'tlpl', 'tlpr', 'tly', 'hlun', 'hlink', 't', 'gbband', 'scrim', 'famtint', 'u-dim', 'u-edge', 'u-btn', 'u-warn', 'i'];
+// a made step kept whole over the limit, call 42 b), and the reach of Less's hit area (--less-u, -r, -d: lengths gdLessAt measures)
+const SLOTS = ['body', 'display', 'mono', 'gd-bt-top', 'ga-top', 'tlh', 'tlb', 'tlpl', 'tlpr', 'tly', 'hlun', 'hlink', 't', 'gbband', 'scrim', 'famtint', 'u-dim', 'u-edge', 'u-btn', 'u-warn', 'i', 'less-u', 'less-r', 'less-d'];
 const unknown = [], other = [];
 FILES.forEach(f => (text[f].match(/var\(--([\w-]+)/g) || []).forEach(m => { const n = '--' + m.slice(6); if (/^--ts-/.test(n)) { if (!known.has(n)) unknown.push(f + ' ' + n) } else if (!SLOTS.includes(n.slice(2))) other.push(f + ' ' + n) }));
 ok('[roles] every --ts-* a guide file reads is in the table (or a font token)', unknown.length === 0, [...new Set(unknown)].slice(0, 6));

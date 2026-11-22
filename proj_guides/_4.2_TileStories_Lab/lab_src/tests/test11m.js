@@ -126,12 +126,13 @@ const fs = require('fs'), path = require('path');
   const wordsOf = async lang => { await R(reset); await R('P.profile.lang="' + lang + '";emit("profileChanged","test");renderAll(true);setOverlay("settings",true);renderPhone(true);""'); await W(300);
     return JSON.parse(await R('var v=ph.querySelector(".vset");JSON.stringify({title:(v.querySelector(".ts-sheet__head b")||v.querySelector(".ts-sheet__head")).textContent.trim(),labels:[].map.call(v.querySelectorAll("small.ts-type--labelCaps,small[class*=labelCaps]"),function(e){return e.textContent.trim()}),mode:[].map.call(v.querySelectorAll("[data-prof^=\\"mode|\\"]"),function(e){return e.textContent.trim()}),text:v.textContent})')) };
   const en = await wordsOf('en'), pt = await wordsOf('pt');
-  const ORDER_EN = ["Who's exploring?", 'How long do you have?', 'Style', 'Light or dark', 'Text size', 'Language', 'Reduce motion'],
-    ORDER_PT = ['Quem explora?', 'Quanto tempo tem?', 'Estilo', 'Claro ou escuro', 'Tamanho do texto', 'Idioma', 'Reduzir movimento'];
+  // W's areas (merge P4.3): Your visit (who, how long, interests), Look and reading (style, light or dark, text size, language); Reduce motion in Sound and motion, after them
+  const ORDER_EN = ["Who's exploring?", 'How long do you have?', 'Anything you love?', 'Style', 'Light or dark', 'Text size', 'Language'],
+    ORDER_PT = ['Quem explora?', 'Quanto tempo tem?', 'Algo de que goste?', 'Estilo', 'Claro ou escuro', 'Tamanho do texto', 'Idioma'];
   ok('[words] EN: "Settings", the groups in W\'s order (Who\'s exploring?, How long do you have?, Style, Light or dark, Text size, Language, Reduce motion), Light or dark: Phone, Light, Dark',
-    en.title === 'Settings' && JSON.stringify(en.labels.slice(0, 7)) === JSON.stringify(ORDER_EN) && JSON.stringify(en.mode) === JSON.stringify(['Phone', 'Light', 'Dark']), en.labels.slice(0, 8).concat([en.title], en.mode));
-  ok('[words] PT: "Definições", Quem explora?, Quanto tempo tem?, Estilo, Claro ou escuro, Tamanho do texto, Idioma, Reduzir movimento; Telemóvel, Claro, Escuro',
-    pt.title === 'Definições' && JSON.stringify(pt.labels.slice(0, 7)) === JSON.stringify(ORDER_PT) && JSON.stringify(pt.mode) === JSON.stringify(['Telemóvel', 'Claro', 'Escuro']), pt.labels.slice(0, 8).concat([pt.title], pt.mode));
+    en.title === 'Settings' && JSON.stringify(en.labels.slice(0, 7)) === JSON.stringify(ORDER_EN) && en.labels.indexOf('Reduce motion') > 6 && JSON.stringify(en.mode) === JSON.stringify(['Phone', 'Light', 'Dark']), en.labels.slice(0, 8).concat([en.title], en.mode));
+  ok('[words] PT: "Definições", Quem explora?, Quanto tempo tem?, Algo de que goste?, Estilo, Claro ou escuro, Tamanho do texto, Idioma, Reduzir movimento depois; Telemóvel, Claro, Escuro',
+    pt.title === 'Definições' && JSON.stringify(pt.labels.slice(0, 7)) === JSON.stringify(ORDER_PT) && pt.labels.indexOf('Reduzir movimento') > 6 && JSON.stringify(pt.mode) === JSON.stringify(['Telemóvel', 'Claro', 'Escuro']), pt.labels.slice(0, 8).concat([pt.title], pt.mode));
   const bad = [/Appearance/, /Aspeto/, /\bTime\b/, /\bTempo\b/, /System/, /Sistema/, /Follow the phone/, /Seguir o telem/, /Card settings/];
   ok('[words] no "Appearance", "Aspeto", "Time", "System" or "Follow the phone" in Settings, EN or PT', bad.every(r => !r.test(en.text) && !r.test(pt.text)), bad.filter(r => r.test(en.text) || r.test(pt.text)).map(String));
   const onb = await R('P.profile.lang="en";JSON.stringify([TXT("aud_title"),withLang("pt",function(){return TXT("aud_title")})])');
