@@ -1,0 +1,143 @@
+<title>Block Shared Rules</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P6.1</p>
+<h1>The blocks' shared rules, and blocks inside blocks</h1>
+<p class="lede">Every block kind now has one entry in a block registry. The entry holds its Unity key, the name a visitor reads, its label row, its "Go to this part" words and the parts the tests check. On top of that registry the round built the shared rules every later block round stands on. A block's row can now be an element, a component or another block, one level deep. The demo card's Story now ends with the quiz.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">27</div><div class="sl">block kinds keyed by Unity's keys in one registry, with no alias</div></div>
+<div class="stat"><div class="sv">24 → 13</div><div class="sl">hand-drawn parts left in blocks; Poll, Feedback and Collect now at 0</div></div>
+<div class="stat"><div class="sv">2</div><div class="sl">the nesting limit: a block inside a block, checked by the build</div></div>
+<div class="stat"><div class="sv">11</div><div class="sl">checks in the new test12d, every section red under MUTATE</div></div>
+</div>
+<ul class="how">
+<li><strong>Your calls from P6.0, done:</strong> the condition is a step bar. One scale feeds both the card's 5 steps and the wall outline's 4 levels. The audio bar shows its track at 0:00. The 10 px tap slop and "Este local" are approved.</li>
+<li><strong>test9w is green again:</strong> its two reds had one cause. After the card's own Ask closed, late re-scrolls ran on after the next screen opened. A new screen, or the visitor's own touch, now ends them.</li>
+<li><strong>Tests:</strong> feature tier only, each run alone, on mains power: test12d 11/11, test12c 22/22, test9w 31/31. The Detail Card and App self-tests are bad=0. Thirteen test files changed only for the rename (for example "3D Model" became "model_3d"). They wait for the next core run.</li>
+</ul>
+</div>
+
+<h2>1 · What was built</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Names for visitors, label rows, and the Story with its quiz</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Shown in PT, Premium light (top) and Playful dark (bottom). 1: Quick Facts, then "Sabia que?" and "A seguir: Histórias · História", which used to show Editor names. 2: the Timeline page. Its top bar and chips now say the visitor's words, but its events are still in English: that fix comes in P6.3. 3: the Story, with "Continuar a ler" and "Ler a história", ends with the embedded quiz "Teste-se · Pergunta 1 de 3". A tap inside the quiz never opens the Story's page. 4: the wall in PT, with the model labelled "Reconstituição".</p>
+<div class="wide"><img src="blocks_2/screens.jpg" alt="Eight phones in PT: Quick Facts and Up next, the Timeline page, the Story ending with a quiz, the wall, in Premium light and Playful dark." width="1590" height="1706" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>A tap leaves its trace</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The Poll and Feedback now use the Choice component. After a tap, the choice is marked with ✓ and a thank-you line appears. Collect's button turns into "Na sua história". Feedback's emoji become line icons in P6.4.</p>
+<div class="wide sm2"><img src="blocks_2/chosen.jpg" alt="Poll with Sim chosen and Obrigado pelo seu voto; Feedback with Útil chosen; Collect with Na sua história, in light and dark." width="1074" height="628" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>The audio bar at 0:00</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The track has its own colour, so the bar reads empty at 0:00 and fills as the guide plays, at 3:1 or more in every look.</p>
+<div class="wide sm"><img src="blocks_2/audio.jpg" alt="The audio guide at 0:00 in four looks with an empty grey track under the title." width="804" height="884" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>The condition step bar</h3><span class="rec r-warn">see D1</span></div>
+<p class="prob">Five joined segments, filled up to the place's step, with its word under the bar. Lost fills all five, and Altered fills two. That brings back the trouble round 23 found with the ring: a full bar reads as "complete", although Lost means nothing survives (D1). In Compare, Playful dark is faded in this capture. The place names (Ribeira Palace, Lisbon Cathedral) are still in English on PT.</p>
+<div class="wide sm2"><img src="blocks_2/status.jpg" alt="Status in PT: Estado, a fully filled bar, Perdido, in four looks." width="804" height="307" loading="lazy"></div>
+<div class="wide sm2"><img src="blocks_2/compare.jpg" alt="Compare Points in PT: Ribeira Palace with a full bar Perdido, Lisbon Cathedral with two segments Alterado; the Playful dark version faded." width="804" height="534" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>The Editor: a block layout with a block inside</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Detail Card › 4.3 › Block layouts › "Story close: a quiz". "+ Add a row" offers Element (Title, Paragraph, Picture, Carousel and the rest), Component (Button, Chip row) or Block (embedded, one level). The embedded Knowledge Check keeps its own options, on its kind.</p>
+<div class="wide sm2"><img src="blocks_2/editor_nest.jpg" alt="Editor block layout Story close: a quiz, row 1 a Block: Knowledge Check embedded; Add a row as Element, Component or Block." width="940" height="577" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>What the step bar fills</h3><span class="rec r-ok">recommended: mark the step</span></div>
+<p class="prob">Today the bar fills up to the damage, so Lost is a full bar. The ring view counts what survives, so Lost is an empty ring. The two views say opposite things, and a full bar reads as "complete".</p>
+<ul class="opts">
+<li class="best"><b>Mark the step:</b> the five segments stay quiet, and only the place's own step is lit, with its word under it. It reads as a position on a scale and never as "full".</li>
+<li><b>Fill by what survives:</b> Intact is a full bar and Lost an empty one, the same as the ring.</li>
+<li><b>Keep it,</b> filled up to the damage.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Values to approve</h3><span class="rec r-ok">recommended: approve all</span></div>
+<ul class="opts">
+<li class="best"><b>Approve:</b> <code>--ts-progress-track</code> (the track's own colour); <code>--ts-block-gap</code> 16 px (the one space between blocks); the word for the Inline block, "Text" / "Texto"; dates and times in the display face (Fraunces in Premium, Fredoka in Playful), because the body face has no zero without a slash.</li>
+<li><b>Change one</b> (say which).</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P6.1 (commit 2733b74). The Architect's calls: "Own words" starts from sample words so the row always shows a change; Collect's done state reuses "In your story"; a block holding a block shows its own Open Row before the embedded one; the registry holds data only, and the drawing functions move in each family's round. To fix later: the place names on PT in Compare and the Timeline's events (P6.3); filling an embedded block's words in place on Places › 3.3.7.</p>
+</div>
