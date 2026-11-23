@@ -19,13 +19,12 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P6.4 (the Play and Community blocks, designed anew; the Editor's in-place leftovers; a lighter self-test), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P6.5 (the Media, Guides and AR blocks, designed anew; the small fixes folded in), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- P6.3 redesigned the Stories, Visit and Navigation blocks and turned most of the Editor into edit-in-place (e9e6422).
-- 1286c2c restored 3.3.7's Shown row and made the self-test run in guarded slices.
-- The developer reviewed `design_review/blocks_4.html` and made call 77. Read it with calls 70, 73 and 75.
+- P6.4 redesigned Knowledge Check, Poll, Collect and Feedback, finished the Editor's edit-in-place work, hid the wall's 3D under the card and made the self-test light (512b6ea).
+- The developer reviewed `design_review/blocks_5.html` and made call 79. Read it with calls 70, 73, 75, 77 and 78.
 
 **The PC (call 77 c, read first):** this is a 16 GB laptop, and the developer had to restart it twice when test runs grew to 8 GB.
 - One heavy process at a time: one Edge or Playwright run, never two.
@@ -40,68 +39,63 @@ GATE: Lab.
 - **The default is the bold direction;** the other good ones stay as Editor options.
 - **The design gate** (`design-work-needs-math-and-eye-and-review-gates`): arithmetic checks *and* a designer's look. Write the bold version of each block first, then build it. Do not just tidy what exists.
 
-### A · The family: Play and Community
-The blocks: **Knowledge Check**, **Poll**, **Collect**, **Feedback**.
+### A · The family: Media, Guides and AR
+The blocks: **Gallery**, **Before and After**, **Video**, **3D Model**, **360 Panorama**, **Audio Guide**, **Place In AR**.
 
 For each block:
 1. **Look first:** today's block in the four looks, PT at text L.
 2. **Write 3 lines** on the immersive version.
-3. **Build it from the shared parts.** A missing part goes to App › 1.2 › Components or becomes an element, with its "Used by N". Nothing is drawn inside the block.
+3. **Build it from the shared parts** (P5's media components are the hosts). A missing part goes to App › 1.2 › Components or becomes an element, with its "Used by N". Nothing is drawn inside the block.
 4. **Keep the other strong directions** as options on 4.3, each with its ▶.
 
-What each block must solve (P6_PLAN):
-- **One question type for all four** (M6): Knowledge Check, Poll and Feedback ask in the same type role and use the same Choice component, with one chosen state.
-- **Poll:**
-  - its results are shown after a vote, as bars that read at a glance;
-  - the pick leaves a trace (M2).
-- **Collect:**
-  - the stamp becomes the album's stamp, the wall's tile, drawn by a shared part. Its own `<svg>` goes, so its 1 hand-drawn part reaches 0;
-  - collecting leaves a trace (M2) and links to the album (You).
-- **Feedback:**
-  - line icons from the shared set (M13), not colour emoji;
-  - a "Thank you" chosen state (M2).
-- **Knowledge Check:** keep P6.0's answer marks; align it with the one question type.
+What each block must solve (`scratchpad\p60\P6_PLAN.md`, the P6.5 rows):
+- **Video and 360 Panorama look different at rest.** Today both are a picture with a round button. Each must say what it is before the tap (motion for the video; the panorama's sweep and its drag hint for 360).
+- **Place In AR (M12):**
+  - its glow no longer outshines Actions' main button: one main Button rule, not two (`.arfocal` vs `.apills .focal`, `card/blocks.css`);
+  - its hand-drawn part goes, so the [reuse] ratchet reaches **0** in every kind.
+- **Gallery, Before and After, 3D Model, Audio Guide:** each one's pages (its media) edited in place in its 3.3.7 foldout, as the Story's are.
+- **One media frame:** the media kinds share one frame, caption and credit part, and one play/expand control.
 
-### B · The Editor: the in-place leftovers (call 75 d; `scratchpad\p63\HANDOFF.md` has each exact next step)
-1. **3.3.10 Lenses:** a "Topics" row inside each block, story row and guide step, beside Shown. The Yes/No matrix goes. 3.3.10 keeps the turn-on and "Shown from", with a tagged count that links back. Change the index node.
-2. **1.3 Settings and You › Settings:** each switch moves into the element it offers:
-   - voice, speed, captions, music and the mascot get "Visitor may change it" in Guide 7.1;
-   - sound, help and language go to their homes.
+### B · Folded in (call 79 b)
+1. **The old tests:** the core run on 512b6ea (`scratchpad\core_out_512b6ea\`) lists the reds. Fix each test that still clicks a table that became an accordion (`tr.pick[data-pick="gstep"]`, the old lens matrix, the fonts tables). Fix the test's selector, not the page. A red that is a real page bug gets fixed at its owner, named in the report.
+   The core run on 512b6ea (run alone, 32 min; its self-test bad=0) has **19 red files of 38**. The core tier had not finished since P5.3, so these reds come from P6.0 to P6.4, not only P6.4. `core.json` there has each file's failed lines.
+   - **Rerun each red file alone first.** Only what is red alone counts.
+   - **Then sort each red into one of two kinds:**
+     - **Stale:** the test points at a control that moved. Fix the selector or the expectation, and say what moved.
+     - **A real bug:** fix it at its owner.
+   - **The 19 files, and what the run said:**
+     - **Crashed before their checks** (a control no longer visible or found): test10k, test10n, test10p (`@D.wall.langs.list.1.locale`, now in 8.1's accordion), test9n (`m.page` = gallery).
+     - **Editor order and placement:** test10q (7.1's rows), test10x [once] (1.3 and 7.1 parts drawn twice or off their node), test9t [skip] and [mine] (the Guide script's steps), test9u [deep] and [minutes], test10u (a click timed out).
+     - **Components and their reach:** test10v and test10w (the registry now has 30 components, with Stamp and Question), test11c [reach-card] and [reach-blocks], test11l [same] (the 48 option combinations no longer sign as the base).
+     - **Possibly real bugs, look closely:**
+       - test10h [accent]: App › Accent no longer reaches the Story's Open Row;
+       - test10c [http]: an `assets/` file the page names does not answer;
+       - test10g [call15]: the additions list in App › Design system;
+       - test10b [roots];
+       - test9da: Azu over words on step g1 in dark (463 px);
+       - test8n: "Moving on" when a block scrolls away.
+2. **Words that wrap at text L:** Feedback's "Pouco útil" (two lines) and the guide button's "Visita com o guia · 3 min" ("min" alone on its line). Fix it at the owner (the Choice's or the pill's layout, or a non-breaking space between number and unit in the words' formatter), not per string.
+3. **Compare Points' place names:** it still keeps its own names. It reads them from `world/places.js` (`placeById`), as Related does.
 
-   Settings keeps a read-only "Settings shows" view, with links back.
-3. **4.7 topics and the Guide script's steps** (`src/guide/tour.js:178`): convert them to the accordion. `tools/inplace_check.js` then lists 0 tables with a picked row's slot; make that count a ratchet at 0.
-4. **1.2 Fonts:** fold its two tables into the Display face rows, and drop what they repeat.
-5. **1.3 Main AR's finding switches vs Marker Config › 2.6:** one home per finding part, with its switch inside it. Change the index if it prescribes the split.
-6. **The hooks** that target the rows you convert (`on("ed*.html")`, selectors, `audiences/*`, `guide/*`, `mascot/azu2d.js`, `editor/shell.js` steps): move each one into the foldout that draws the row. No hook may be left matching nothing. P6.3 lost Shown this way.
-
-### C · Two fixes
-1. **The wall's 3D model over the card.** As the card opens (Half), the wall's 3D object ("the lost building rises", with its Reconstruction label) is drawn over the hero's top line (`scratchpad\p63\frames\M.png`). Hide or clip it under the card's sheet at its owner (`media/stage.js` / `world/world.js`), with a Unity path (the card's canvas sorts above the AR layer).
-2. **The places self-test walk:** it peaks at ~2.7 GB with slices of 10, over the 1.5 GB budget, and its texts walk ran past 20 min.
-   - Find which tab's controls weigh the most (`-tabs places`, `-tabs app`, etc., one at a time).
-   - Fix the cost at its owner: a smaller or cost-based slice, or a control that rebuilds too much.
-   - Speed up the texts walk, or give it its own limit.
-   - Goal: every walk under its budget, and the no-`-tabs` run finishing in about 10 min.
-
-**Out of this round:** Place In AR's hand-drawn part (P6.5), the media blocks (P6.5).
+**Out of this round:** P6.6's closing (every kind's reach table, the whole demo card in the matrix, the FULL tier). Unity.
 
 **The model:**
-- `_4.2_Lab_Merge_Plan.md`: §3, the P6 row; §5, calls 16, 17, 64-77;
-- `scratchpad\p60\P6_PLAN.md` (the P6.4 rows: M2, M6, M13);
-- `scratchpad\p63\HANDOFF.md`;
-- `design_review/blocks_4.html`.
+- `_4.2_Lab_Merge_Plan.md`: §3, the P6 row; §5, calls 16, 17, 64-79;
+- `scratchpad\p60\P6_PLAN.md` (the P6.5 rows: M12, Video vs 360);
+- `design_review/blocks_5.html`.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan:** `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.15.0. Read §0.1 ("Edit in place") and the nodes this round touches: 1.2, 1.3, 2.6, 3.3.7, 3.3.10, 4.3, 4.7, 7.1.
+- **The two maps, read before you plan:** `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.16.0. Read §0.1 ("Edit in place") and the nodes this round touches: 1.2 Components, 3.3.7, 4.3, and each media kind's node.
 
 **Setup:**
 - `python build.py` must show every check at 0. The ratchets only go down.
 - **No git writes**, including `git stash` and `git worktree`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p64\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p65\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
   - Stop every server you start, by its pid. Never stop a process you did not start.
-- **No other test run shares the PC this round.** The Architect runs core after you finish.
+- **No other test run shares the PC this round.**
 - **Captures:** take them after the entrance motion has settled.
 - Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
 
@@ -112,51 +106,46 @@ REQUIRED READING:
 
 WORKER MODEL: Opus, effort High.
 - **Shared ground:** `card/`, `blocks/`, `components/`, `core/`, `world/`, `media/`, `editor/`, `guide/`, `audiences/`, `screen/`, `tests/`, `tools/`, `build.py`.
-- **Budget:** one long round. If it runs low, stop at a green point and write `p64\HANDOFF.md`.
-- **Order of work:** C.2 first (it makes every later self-test cheap), then B, then A, then C.1.
+- **Budget:** one long round. If it runs low, stop at a green point and write `p65\HANDOFF.md`.
+- **Order of work:** B.1 first (the core tier green again), then A, then B.2 and B.3.
 
 SUBAGENTS: read-only only (Sonnet).
 
 WHAT (acceptance):
-1. **The four blocks are designed anew** and built from the shared parts. Each has before and after captures in the four looks, PT at text L. The other directions stay as options with their ▶.
-2. **Collect's hand-drawn part is at 0.** Every ratchet is the same or lower.
-3. **B is done:**
-   - the in-place check counts 0 tables with a slot;
-   - no hook matches nothing.
-4. **C is done:**
-   - no 3D over the card;
-   - every self-test walk is under its budget;
-   - the full self-test takes about 10 min.
-5. **The Editor:** every new row is on its index node, and the self-test reaches it.
-6. **Docs:**
-   - EDITOR_INDEX v2.16.0 with its top note;
+1. **The seven blocks are designed anew** and built from the shared parts. Each has before and after captures in the four looks, PT at text L. The other directions stay as options with their ▶.
+2. **The [reuse] ratchet is at 0** (Place In AR's part gone); one main Button rule. Every ratchet is the same or lower.
+3. **B is done:** each core red named in B.1 passes when rerun alone; no wrap in B.2's two places at text L; Compare Points reads `places.js`.
+4. **The Editor:** every new row is on its index node, edited in place, and the self-test reaches it.
+5. **Docs:**
+   - EDITOR_INDEX v2.17.0 with its top note;
    - PROTOTYPE_STRUCTURE;
    - README;
-   - the merge plan's "P6.4 done";
+   - the merge plan's "P6.5 done";
    - the tracker.
 
 LOOK (Premium and Playful, light and dark, PT at text L; the Editor on its dark skin):
-- each block before (8644) and after;
-- the card opening over the wall, in 3 frames: no 3D over the title;
+- each block before (8644) and after, and after a tap where it has one;
+- Video and 360 side by side at rest;
+- Place In AR beside Actions' main button;
 - each Editor node changed, before and after.
 
 TESTS. Feature tier only, one run at a time, each under the guard:
 - the round's own test file and its MUTATE;
+- each core test fixed in B.1, rerun alone;
 - the full self-test, once at the end (`runtest8.ps1` with no `-tabs`), with its time and each walk's peak;
-- test12g.
+- test12h.
 
 Use real input where there is a screen. Leave no run going when you hand back. Send ONE final report.
 
 **The new file:**
 - one section per block (its measurable promises);
-- [question] one question type and one chosen state across the four;
-- [inplace] Topics in a block's foldout, by real input, reaching the phone, and 0 tables with a slot;
-- [settings] a "Visitor may change it" switch in 7.1 reaches the phone's Settings;
-- [stage] no wall 3D pixel over the card's hero when the card is half open.
+- [rest] Video and 360 differ at rest (a measurable difference, not only the icon);
+- [main] one main Button rule: Place In AR's and Actions' main button draw the same emphasis;
+- [wrap] "Pouco útil" and the guide pill's minutes each on one line at text L;
+- [compare] Compare Points' names are `places.js`'s (a renamed place reaches the block).
 
 OUT OF SCOPE:
-- P6.5's blocks.
-- The core and FULL tiers.
+- P6.6's closing and the FULL tier.
 - Unity.
 
 Final report:
