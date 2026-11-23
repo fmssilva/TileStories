@@ -1,0 +1,124 @@
+<title>Vocabularies Architecture</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · architecture note</p>
+<h1>Where categories and conditions live</h1>
+<p class="lede">You asked whether a place's condition on the card should use what the markers already define (the condition badge and the outline's line style), and whether these lists belong in Marker Config or somewhere more global. This page maps what exists today, names what is wrong, and recommends one structure.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">E7</div><div class="sl">the rule already in the Editor index: a wall's vocabularies are shared by definition, one home each</div></div>
+<div class="stat"><div class="sv">3</div><div class="sl">copies of the condition today: 5 steps, 4 line styles, and a 3-group badge with its own colours</div></div>
+<div class="stat"><div class="sv">0</div><div class="sl">Editor rows for categories or conditions: 2.1 and 2.4 are still planned</div></div>
+<div class="stat"><div class="sv">~9</div><div class="sl">places that read the category list, some with their own words</div></div>
+</div>
+<ul class="how">
+<li><strong>The rule is right.</strong> E7 says a category, a level or a condition is a <em>definition row</em>, not a look. It lives in one named home (categories in Marker Config › 2.1, the condition scale in 2.4), and every other place reads it by its key. Unity does the same: <code>category_styles</code> sits in the wall's marker config.</li>
+<li><strong>The code does not follow it yet.</strong> The trouble is not where the lists live. Each one is split into copies, cannot be edited, and is drawn twice in two ways.</li>
+</ul>
+</div>
+
+<h2>1 · What exists today</h2>
+<div class="tw"><table>
+<thead><tr><th>List</th><th>Defined in the code</th><th>Editor</th><th>Who reads it</th><th>What is wrong</th></tr></thead>
+<tbody>
+<tr><td><b>Categories</b> (Religious, Royal government…)</td><td><code>D.wall.cats</code>: words EN/PT, a colour, an icon name</td><td>2.1, planned only</td><td>markers, On tap, Explore, search chips, pointers, Coming soon</td><td>The icon is a canvas drawing, so the card and the lists cannot show it. Quick Facts and Related show demo words instead of the list.</td></tr>
+<tr><td><b>Condition</b> (Intact … Lost)</td><td><code>CONDITION</code>: 5 steps, each with an outline level. <code>D.wall.outlineLevels</code>: 4 line styles (full, dashed, short-dashed, dotted). The marker badge's own 3 groups and colours (<code>WALL_ART</code>).</td><td>2.4, planned only</td><td>the marker's outline, the marker's badge, the card's Status and Compare</td><td>Three copies. The badge counts 3 groups, not 5 steps, and has colours of its own. The card draws its own bar or ring, so it never shows the marker's badge or line.</td></tr>
+<tr><td><b>Levels</b> (Hub, Landmark, Detail)</td><td><code>D.wall.levels</code></td><td>2.2, built</td><td>markers, looks, pointers</td><td>Quick Facts shows a literal "Level 1".</td></tr>
+<tr><td><b>Topics</b></td><td><code>D.wall.lenses</code></td><td>4.7, built</td><td>the card's "See it as" chips</td><td>Fine.</td></tr>
+</tbody></table></div>
+
+<h2>2 · Recommendation</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">R1</span><h3>Keep the homes, and make each list one real definition</h3><span class="rec r-ok">recommended</span></div>
+<p class="prob">Categories stay in Marker Config › 2.1, and the condition in 2.4. That matches E7 and Unity, and it is where you already think of them. Each list becomes one table you can edit. Each row holds everything that row <em>means</em>:</p>
+<ul class="opts">
+<li><b>A category row:</b> its words (EN, PT), its colour role, and its symbol: one vector icon from the shared icon set that the wall, the card and the lists all draw.</li>
+<li><b>A condition row:</b> its words, its order (1-5), its outline level, its line style (full, dashed, dotted) and its badge symbol. The badge then counts the same 5 steps, and its 3 private colours and groups go away.</li>
+<li><b>"Used by"</b> on each list (markers, Status, Compare, Explore, filters, On tap), as the components and looks already show, with a link from each user back to the list (for example 4.3 › Status: "Its steps: Marker Config › 2.4 ›").</li>
+<li><b>A build check:</b> a block or screen that keeps its own copy of a list (its own words, colours or mapping) fails, like the [reuse] check.</li>
+</ul>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">R2</span><h3>The card's condition speaks the markers' language</h3><span class="rec r-ok">recommended</span></div>
+<p class="prob">Status and Compare draw the condition as the marker draws it: the step's badge, a short sample of its line (full for Intact, dotted for Lost), its word, and the year. A visitor who learned the wall's signs reads the card at once. The step bar and the ring stay as Editor options. Both read the same table, so they can never say the opposite of the wall.</p>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">R3</span><h3>Not a global "Vocabularies" tab</h3><span class="rec r-warn">not recommended</span></div>
+<p class="prob">A separate global tab for every list would pull categories and conditions away from the marker looks that draw them. It would also break E7's rule, "a list lives with the feature it was made for", and it is not how Unity is organised. What makes a list feel global is that every user reads it and shows where it comes from, not where it sits. Lists shared by several walls already have their "On every wall" group (D29).</p>
+</div>
+</div>
+<p class="foot">Evidence: a read-only map of the code (world/places.js, world/world.js, core/catalogues.js, card/blocks.js, screen/main.js, screen/explore.js, world/on-tap.js) and EDITOR_INDEX.md E7 (line 626), Q8 (line 988) and Q14 (line 1063). Nothing changes until you decide. P6.2 (the About blocks) is running and does not touch these lists. The work would be one round: 2.1 and 2.4 built as tables, the badge on 5 steps, shared vector symbols, Status and Compare in the markers' language, the check, and Quick Facts reading the real category and level.</p>
+</div>
