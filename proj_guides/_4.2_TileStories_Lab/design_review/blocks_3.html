@@ -1,0 +1,137 @@
+<title>About Blocks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P6.2</p>
+<h1>The About blocks, redesigned</h1>
+<p class="lede">The five About blocks are now built only from the shared parts: the Header, the Fun Fact, the Story, Quick Facts and Actions. No block keeps a literal value of its own any more. Only Dialogue and Place In AR still draw 4 parts by hand. The result is cleaner and calmer, but it is not yet the "wow", immersive card you asked for. Section 2 proposes how to get there.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">0</div><div class="sl">literal values left in any of the 27 block kinds (from 4)</div></div>
+<div class="stat"><div class="sv">13 → 4</div><div class="sl">hand-drawn parts left, now only in Dialogue and Place In AR</div></div>
+<div class="stat"><div class="sv">8</div><div class="sl">checks in the new test12e, each section red under MUTATE</div></div>
+<div class="stat"><div class="sv">75 min</div><div class="sl">the round, 22 of them tests</div></div>
+</div>
+<ul class="how">
+<li><strong>Tests:</strong> test12e 8/8, test12d 11/11, and the Detail Card self-test is bad=0.</li>
+<li><strong>Now running:</strong> the vocabularies round (your call on categories and conditions).</li>
+<li><strong>Captures:</strong> some panels caught a block mid-fade while its entrance played, such as Quick Facts in Premium dark and Playful (below). The blocks are fine at rest. From now on, the briefs ask for captures once the motion has settled.</li>
+</ul>
+</div>
+
+<h2>1 · What changed</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>The card's top, from the Header to the Story (PT, text L)</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Premium light and dark, then Playful light and dark. Quick Facts now shows one fact per row. "Sabia que?" shows the cue "Toque para ver". Actions has one main button with two quiet ones beside each other. The Story has one row, "Continuar a ler · faltam 4 min", and ends with its quiz.</p>
+<div class="wide"><img src="blocks_3/card_top_to_story.jpg" alt="The demo card's top in four looks, five phones each: the hero, Quick Facts and Status, the Fun Fact and Actions, Up next, the Story with its quiz." width="923" height="1614" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>The Header, before and after, at rest and scrolled</h3><span class="rec r-warn">small change</span></div>
+<p class="prob">Each look shows four phones: before and after at rest, then before and after scrolled. The title is larger, and the era line is in small capitals. The picture drifts slowly, and the words lift away faster than the picture as the card scrolls (the shared Parallax look). Both are still under Reduce Motion and Calm. At rest, it looks almost as it did.</p>
+<div class="wide sm2"><img src="blocks_3/ba_header.jpg" alt="The Header before and after at rest and scrolled, in four looks: a full-screen painting with the title at its foot." width="820" height="1786" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>The Fun Fact turns</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The front carries a turn icon and "Toque para ver". It turns by narrowing and widening (scale X, a tween in Unity, not a CSS 3D flip). The back sits on its own plate with a thin edge. A cross-fade is an option.</p>
+<div class="wide"><img src="blocks_3/inline_turn.jpg" alt="The Fun Fact at rest, mid-turn as a thin strip, and its back on a white plate, in Premium light and Playful dark." width="977" height="450" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>Actions and Quick Facts, before and after</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Actions: one main button across the block, with the quiet ones two by two, so "Partilhar" never sits alone. Quick Facts: label at the start, the serif value at the end, one line each in PT at text L. Two of the "after" panels caught the entrance fade.</p>
+<div class="wide sm"><img src="blocks_3/ba_actions.jpg" alt="Actions before and after in four looks: a wide main button and two quiet buttons." width="648" height="694" loading="lazy"></div>
+<div class="wide sm"><img src="blocks_3/ba_quick_facts.jpg" alt="Quick Facts before and after in four looks: facts in rows; two after panels faded mid-entrance." width="648" height="598" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>How to reach "wow"</h3><span class="rec r-ok">recommended: a design study before each family</span></div>
+<p class="prob">A builder that redesigns and builds in one pass plays safe: it tidies what exists. To get a card that feels immersive and new, the design has to be chosen before it is built.</p>
+<ul class="opts">
+<li class="best"><b>A design study first, for each family:</b> one quick round shows 2-3 bold directions as phone captures, from the hero to the blocks (a full-bleed hero that becomes the top bar, editorial type, the picture as the stage, depth and motion with meaning, Premium and Playful each with their own character). You pick, and the next round builds the chosen direction. Start with the About family again, beginning with the Header.</li>
+<li><b>Keep the current way:</b> design and build in one round, with the alternatives as options.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Three small calls</h3><span class="rec r-ok">recommended: as built</span></div>
+<ul class="opts">
+<li class="best"><b>As built:</b> the Header's category stays in its line until the vocabularies round. The Fun Fact keeps Unity's word "Toque para ver", with the new icon saying that it turns. "Faltam N min" shows the whole time until the Lab saves where a visitor stopped reading.</li>
+<li><b>Change one</b> (say which).</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P6.2 (commit e33f848). Open: the Header's thumbnail on 4.3 is blank; the guide's ✦ crosses the hero title as it enters.</p>
+</div>
