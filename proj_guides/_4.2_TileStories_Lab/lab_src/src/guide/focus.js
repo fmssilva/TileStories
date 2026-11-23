@@ -96,15 +96,14 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
 function stepPic(st){var el=stepEl(st),i=stepImg(el);if(i)return i.currentSrc||i.src;var r=st.ref&&st.ref.indexOf("r:")===0?byId(D.poi.story,st.ref.slice(2)):null,k=null;
   (function walk(o){if(k||!o||typeof o!=="object")return;if(typeof o.img==="string"){k=o.img;return}for(var x in o)walk(o[x])})(r);return k&&mediaSrc(k)?mediaSrc(k):null}
 function stepWords(st){var t=stepText(st),out=[],seen={};(t.match(/\S+/g)||[]).forEach(function(w){var c=cueWord(w);if(c.length>2&&!seen[c]){seen[c]=1;out.push(c)}});return out}
-on("edMarker.html",function(html){var d=document.createElement("div");d.innerHTML=html;var st=ui.sel.gstep&&byId(D.tour.guideSteps,ui.sel.gstep);if(!st)return d.innerHTML;
-  var slot=d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');if(!slot)return d.innerHTML;
+/* a step's Spots it names, in its foldout (Places › the POI › Guide script, guide/tour.js gstepFo) */
+on("gstep.last",function(out,st){
   var pic=stepPic(st),words=stepWords(st),cues=st.cues||[];
   var h=cues.map(function(c,i){var r=c.region||[.3,.3,.4,.4],cur=cueWord(L(c.at));
     return'<div class="cue"><div class="cuehd">When it says '+kSelectTag('data-cueat="'+st.id+'|'+i+'"')+(words.indexOf(cur)<0?'<option value="">(pick a word)</option>':"")+words.map(function(w){return'<option'+(w===cur?" selected":"")+'>'+esc(w)+'</option>'}).join("")+'</select> it shows this spot <button class="del" type="button" data-cuedel="'+st.id+'|'+i+'">Remove</button></div>'+
       (pic?'<div class="cuepic" data-cuepic="'+st.id+'|'+i+'"><img src="'+pic+'" alt="" draggable="false"><i style="left:'+r[0]*100+'%;top:'+r[1]*100+'%;width:'+r[2]*100+'%;height:'+r[3]*100+'%"></i></div>':'<div class="note">This step\'s block has no picture: the spotlight shows the whole block.</div>')+'</div>'}).join("");
-  slot.insertAdjacentHTML("beforeend",row("Spots it names",'<div class="cues">'+(h||'<span class="uses">None: the spotlight shows the whole block.</span>')+'<div class="btnrow"><button class="ubtn sm" type="button" data-cueadd="'+st.id+'">+ Add a spot</button>'+(cues.length?'<button class="ubtn sm" type="button" data-fctry="'+st.id+'">Try this step</button>':"")+'</div></div>',
-    "A word of what the guide says, and the spot in the picture it means: when the voice reaches the word, the picture zooms to the spot and the mascot points at it. Drag on the picture to draw the spot."));
-  return d.innerHTML});
+  return out+row("Spots it names",'<div class="cues">'+(h||'<span class="uses">None: the spotlight shows the whole block.</span>')+'<div class="btnrow"><button class="ubtn sm" type="button" data-cueadd="'+st.id+'">+ Add a spot</button>'+(cues.length?'<button class="ubtn sm" type="button" data-fctry="'+st.id+'">Try this step</button>':"")+'</div></div>',
+    "A word of what the guide says, and the spot in the picture it means: when the voice reaches the word, the picture zooms to the spot and the mascot points at it. Drag on the picture to draw the spot.")});
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-fctry],[data-cueadd],[data-cuedel]");if(!t)return;e.stopPropagation();
   if(t.dataset.fctry){var j=D.tour.guideSteps.findIndex(function(s){return s.id===t.dataset.fctry});if(G.on)stopTour();startTour();if(j>0){G.i=j;runStep()}return}
   if(t.dataset.cueadd){var st=byId(D.tour.guideSteps,t.dataset.cueadd);(st.cues=st.cues||[]).push({at:T("",""),region:[.3,.3,.4,.4]});renderEditor();return}

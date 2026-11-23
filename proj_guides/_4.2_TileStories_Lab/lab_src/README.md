@@ -138,7 +138,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   The old record copy (`../Block Components Lab.html`) stays as it is, a frozen reference.
 - **Prove it:** (`LAB_PORT` as under Serve: a second copy uses its own port.) `powershell -ExecutionPolicy Bypass -File tests/runtest8.ps1` opens the page headless over the local server with `#selftest`: every option,
   text and demo field must change the phone or be classed behaviour, and every row of every tab has its demo but the named
-  exemptions (`ROW_DEMO_EXEMPT`, each with its reason; guidance round 10) (it prints `bad=0` when all is well). It walks the eight tabs of the Editor's tree (`ED_TABS`, `editor/tree.js`) as three walks side by side (card / guide / places, words, global, app, library, exp; the texts walk every tab) and sums them (about 14 minutes at round 17b); the texts' walk goes in slices of 20 fields, each its own task, and draws the signature before a field once per tab and language (round 21: it had passed 40 min; `-tabs words` now about 4 min), its JSON pending (INCOMPLETE) until done;
+  exemptions (`ROW_DEMO_EXEMPT`, each with its reason; guidance round 10) (it prints `bad=0` when all is well). It walks the eight tabs of the Editor's tree (`ED_TABS`, `editor/tree.js`) as four walks one after another (card / guide / places, global, app, library, exp / words, whose walk also works every tab's texts) and sums them; each walk prints a TAB line per tab (its controls, the Editor's elements, seconds, heap) and the words walk a TEXTS line per tab and language; the texts' walk goes in slices of 20 fields, each its own task, and draws the signature before a field once per tab and language (round 21: it had passed 40 min; `-tabs words` now about 4 min), its JSON pending (INCOMPLETE) until done;
   `-tabs guide` walks one tab (`#selftest=guide`; add `words` for the texts); `-single` is the old one walk, many times slower.
   `tests/shots8b.ps1` captures the demo card at each kind (`#dcshot=<kind>`); `#pshot=<stop>|<scroll>` opens the card at a
   stop and a scroll. `node run_tests.js` runs every test in `tests/` (not the `*_live` ones) and lists the failed checks:
@@ -149,8 +149,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   `window.LAB`, the Lab's root, whose `run` runs code in the page's scope, where `D`, `P`, `ui` and `LAB` are) and prints PASS / FAIL per check. Never run the self-test and `run_tests.js`
   together: each slows the other past its limits.
 - **The self-test's runner is memory-safe** (`tests/runtest8.ps1`, its header): one walk at a time; the walk runs in slices
-  (`editor/selftest.js`, ten controls a task) and `tests/selftest_walk.js` drives the page until its JSON is written; Edge's
-  JavaScript heap is capped (2 GB); every 10 s the runner samples the walk's own Edge processes and the PC's free memory and stops the
+  (`editor/selftest.js`, ten controls a task; a full collection between slices, the runner exposing gc()) and a control that throws is
+  one ERROR result (the walk goes on, never left pending until its TIMEOUT); `tests/selftest_walk.js` drives the page until its JSON is
+  written; Edge's JavaScript heap is capped (2 GB); every 10 s the runner samples the walk's own Edge processes and the PC's free memory and stops the
   walk at 3 GB in one process or under 2 GB free ("MEMORY: <tabs> stopped at N MB after M min", exit 1); `-minutes` (20 by default)
   stops a longer walk ("TIMEOUT"); each walk prints "PEAK: <tabs> N MB" and fails over its 1.5 GB budget ("OVER BUDGET", exit 2).
 - **Levels: what a round runs** (the developer, 2026-11-12: "Feature tests per round, each 4 rounds core tests, each 12 rounds full
@@ -168,7 +169,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     - A walk holds one big tab alone: a walk's cost grows faster than its controls (the Guide tab alone is about 1300
       controls, 61 s, but `-tabs guide,words` took 65 min). Run `-tabs guide`, `-tabs words` and `-tabs card` as separate calls.
     - The pure logic checks run in Node, with no browser, where that is simple.
-  - **Core tests, every 4-5 rounds (about 30 min):** `tests/runtest8.ps1` with no `-tabs` (its three walks one after another, never
+  - **Core tests, every 4-5 rounds (about 30 min):** `tests/runtest8.ps1` with no `-tabs` (its four walks one after another, never
     side by side: three headless Edges at once swapped a 16 GB laptop until it froze; bad=0), then `node run_tests.js --core`: the core set, the files that test the shared modules (`core/`, the phone and
     the card's chrome, the Editor's shell, the guide's engine: the tour, the dock, the person, the tour from the card, the saved
     place), about 18 min at round 17b's timings (25 min at the baseline's). `run_tests.js --core` reads this list (one list, in one place):
@@ -918,6 +919,17 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
     `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
     ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
+    `tests/test12h.js` (about 1 min): merge P6.4, the Play and Community blocks designed anew, the Editor's in-place leftovers and the
+    wall's 3D under the card, by real input on the demo card, the card on the wall and the Editor's own controls (`card/blocks.js`,
+    `components/lists.js` Stamp, `components/type.js` Question, `components/registry.js` thumb icons, `screen/album.js`,
+    `audiences/lenses.js`, `editor/app-tab.js`, `guide/tour.js`, `media/model.js`, `tools/inplace_check.js`): [kc] one Progress segment
+    per question, a real answer's ✓ / ✗ and its line, Next lights the next; [poll] a real vote turns the answers into bars as wide as
+    their percents, the vote chosen with its ✓, the votes line; [collect] no own picture (the Stamp), a real Add turns the stamp and the
+    button, Open the album opens it; [feedback] the set's thumb icons, no emoji, a real tap and its thank-you line; [question] one
+    Question role and one chosen ring across the four; [inplace] a block's Topics row (a real click) reaches the phone's See it as, 3.3.10
+    links it, the check fails a slot table on a copy; [settings] 7.1's Visitor may change it (real clicks) takes the voice off the phone's
+    Settings and back, 1.3 Settings shows it read only; [stage] the card at Half covers the wall's 3D at every point of the hero's top
+    band. `MUTATE=1` or one of `kc|poll|collect|feedback|question|inplace|settings|stage` turns its section red.
     `tests/test12g.js` (about 4 min): merge P6.3, the Stories, Visit and Navigation blocks designed anew, the vocabularies' loose ends
     (call 75 a, b) and the Editor edited in place (call 75 d), by real input on the demo card and the Editor's own controls (`card/blocks.js`,
     `card/hero.js`, `card/contents.js`, `components/lists.js`, `components/talk.js`, `world/places.js`, `world/world.js`, `editor/*`,

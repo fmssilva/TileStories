@@ -1,8 +1,8 @@
 /* The Marker Config tab's document: the wall's markers and how a visitor finds them (edGlobal, GSECS: Unity's sections, placed on the
    nodes 2.2-2.6 by the tree, editor/tree.js; the tab's first line and its help are the tree's). */
 function edGlobal(){var h="";
-  var gc=function(id,sub){return fo(id,esc(COMP[id][1])+' <span class="sub">· '+sub+'</span>',null,ownbar(id)+' '+ownPanels(id),2)};
-  GSECS.forEach(function(g,i){var srch=i===GSECS.length-1,body=srch?row("Synonym Groups",'<button class="ubtn sm" type="button" data-goloc="term:t3">Languages &amp; Terms › Terms &#8250;</button>',"One list with the card\'s glossary. Keyword Fields stay here: only the search reads them.")+gc("g:10s","where the visitor types a search")+gc("g:10f","opens the filters, with how many are on"):i===9?dispRows():' ';
+  var gc=function(id,sub){return fo(id,esc(COMP[id][1])+' <span class="sub">· '+sub+'</span>',null,(FIND_ROWS[id]?FIND_ROWS[id]():"")+ownbar(id)+' '+ownPanels(id),2)};
+  GSECS.forEach(function(g,i){var srch=i===GSECS.length-1,body=srch?row("Synonym Groups",'<button class="ubtn sm" type="button" data-goloc="term:t3">Languages &amp; Terms › Terms &#8250;</button>',"One list with the card\'s glossary. Keyword Fields stay here: only the search reads them.")+gc("g:10s","where the visitor types a search")+gc("g:10f","opens the filters, with how many are on")+gc("g:10m","the whole wall as a thumbnail, the camera's window on it"):i===9?dispRows():' ';
    h+=fo("g:"+i,'<span class="acct">'+esc(g[0])+'</span> <span class="sub">· '+esc(g[1])+'</span>',srch||i===9?["ext","EXTENDED"]:["","EXISTING"],body,1)});
   return h}
 /* ----- Marker Config: Unity's sections, the top level only ----- */
@@ -10,3 +10,17 @@ var GSECS=[["Labels, Text & Fonts","the marker labels' words, sizes and fonts"],
  ["Badge","the second sign on a marker, and its table"],["Outline","the ring around a marker, and its levels"],["Marker effects","glow, pulse and the other marker effects, with their Test grid"],
  ["Hierarchy Levels","what shows at each level of the wall"],["LOD","how much detail shows with the distance"],["Zoom","how far the visitor zooms, and its steps"],
  ["Displacement","how labels make room for each other"],["Select, Filter & Search","selection, search, filters, results, minimap, voice, keyword fields"]];
+/* the finding parts' own switches (call 75 d: one home per finding part, its switch inside it): the Search box (shown and where, its
+   microphone, "Near …"), the Filters button (shown, and where the category chips sit), the Wall mini-map (when and where, its dots).
+   They write the main screen's data (D.app.main, W's main settings); each row's demo is the main screen with its part ringed
+   (editor/app-main.js). Unity: the Main screen's SearchBarView, FilterButtonView and MiniMapView options */
+var FIND_ROWS={"g:10s":function(){var M="D.app.main";
+    return row("Search",pseg(M+".search.at",["top","off"],["At the top","Off"]),"One field: it finds a place first (its On tap opens), then hands any other question to Ask about the view.")+
+      row("Voice",pseg(M+".search.voice",["true","false"],["On","Off"]),"A microphone in the field: it opens Ask about the view to talk.",true)+
+      row("“Near …”",pseg(M+".near",["search","off"],["In the search field","Off"]),"The place nearest the screen's centre names the search field: “Near Twin-tower church”.")},
+  "g:10f":function(){var M="D.app.main";
+    return row("Filter button",pseg(M+".search.filter",["true","false"],["On","Off"]),"Opens the category filter.")+
+      row("Category filter",psel(M+".lenses.at",[["filter","Behind the filter button"],["search","Always, under the search"],["off","Off"]]),"Chips of the wall's categories (2.1): the chosen one dims the other places on the wall, in the mini-map and among the pointers. Behind the filter button keeps the screen calm until the visitor asks.")},
+  "g:10m":function(){var M="D.app.main";
+    return row("Wall mini-map",psel(M+".minimap.at",[["lost","Only when the wall is out of view"],["bottom","Always, bottom corner"],["top","Always, top corner"],["off","Off"]]),"The whole wall as a thumbnail: a bright window shows what the camera sees; a tap turns there.")+
+      row("Places on the map",pseg(M+".minimap.dots",["true","false"],["On","Off"]),"A dot for each place on the mini-map.",true)}};

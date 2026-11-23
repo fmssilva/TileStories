@@ -54,13 +54,13 @@ blockKind("audio_guide",{family:"Guides",name:"Audio Guide",why:"The one audio o
 blockKind("place_in_ar",{family:"AR",name:"Place In AR",why:"Places a model in the world.",from:"button + AR",nameKey:"kind_place_in_ar",label:"auto",labelKey:"kind_place_in_ar",
   parts:{c: [['.placear small', 'color', '--ts-ink-2']], css: [['card/blocks.css', '\\.placear|\\.arfocal']], js: ['KPREV.place_in_ar']}});
 blockKind("knowledge_check",{family:"Play",name:"Knowledge Check",why:"Questions and answers.",from:"questions",nameKey:"kind_knowledge_check",label:"auto",labelKey:"knowledge_check_heading",openKey:"open_row_knowledge_check",
-  parts:{c: [['.kq__q', 'font-size', '--ts-size-body-open'], ['.ts-choice__opt', 'min-height', '--ts-touch-target']], css: [['card/card-base.css', '\\.kq|\\.kpic'], ['card/blocks.css', '\\.kq|\\.kpic|\\.kscore']], js: ['KPREV.knowledge_check', 'kqHtml']}});
+  parts:{c: [['.kq__q', 'font-size', '--ts-size-lede'], ['.ts-choice__opt', 'min-height', '--ts-touch-target']], css: [['card/card-base.css', '\\.kq|\\.kpic'], ['card/blocks.css', '\\.kq|\\.kpic|\\.kscore']], js: ['KPREV.knowledge_check', 'kqHtml']}});
 blockKind("poll",{family:"Play",name:"Poll",why:"Votes.",from:"options + bars",nameKey:"kind_poll",label:"auto",labelKey:"kind_poll",
-  parts:{c: [['.kq__q', 'font-size', '--ts-size-body-open'], ['.ts-choice__opt', 'min-height', '--ts-touch-target']], css: [['card/blocks.css', '\\.poll']], js: ['KPREV.poll']}});
+  parts:{c: [['.kq__q', 'font-size', '--ts-size-lede'], ['.ts-choice__opt', 'min-height', '--ts-touch-target']], css: [['card/blocks.css', '\\.poll']], js: ['KPREV.poll']}});
 blockKind("collect",{family:"Play",name:"Collect",why:"Stamps across points.",from:"stamp",nameKey:"kind_collect",label:"auto",labelKey:"collect_heading",
-  parts:{own: [['<svg', 'the stamp: the tile of the wall, a picture no component has (P6.4 makes it the stamp of the album)']], c: [['.collect small', 'color', '--ts-ink-2']], css: [['card/blocks.css', '\\.collect|\\.stamp']], js: ['KPREV.collect']}});
+  parts:{c: [['.collect .ts-type--caption', 'color', '--ts-ink-2'], ['.collect .ts-stamp', 'border-top-color', '--ts-hair']], css: [['card/blocks.css', '\\.collect']], js: ['KPREV.collect']}});
 blockKind("feedback",{family:"Community",name:"Feedback",why:"Thumbs / stars.",from:"buttons",nameKey:"kind_feedback",label:"auto",labelKey:"kind_feedback",
-  parts:{c: [['.kq__q', 'font-size', '--ts-size-body-open']], css: [['card/blocks.css', '\\.fbk|\\.thumbs2|\\.stars']], js: ['KPREV.feedback']}});
+  parts:{c: [['.kq__q', 'font-size', '--ts-size-lede']], css: [['card/blocks.css', '\\.fbk|\\.thumbs2|\\.stars']], js: ['KPREV.feedback']}});
 blockKind("wall_locator",{family:"Visit",name:"Wall Locator",why:"Where the point sits on the wall.",from:"Map element",nameKey:"kind_wall_locator",label:"auto",labelKey:"wall_locator_heading",
   parts:{c: [['.wloc__name', 'font-size', '--ts-size-eyebrow'], ['.wloc__mark--this', 'background-color', '--ts-family-visit']], css: [['card/blocks.css', '\\.wloc|\\.nbrs']], js: ['KPREV.wall_locator', 'wallLocatorHtml']}});
 blockKind("today_map",{family:"Visit",name:"Today Map",why:"Directions.",from:"Map element",nameKey:"kind_today_map",label:"auto",labelKey:"today_map_heading",openKey:"open_row_today_map",

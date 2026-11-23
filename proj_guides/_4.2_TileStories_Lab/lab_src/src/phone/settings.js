@@ -2,8 +2,8 @@
    areas (merge P4.3, call 14; W's 34_profiles.js settingsScreen), each a heading over its groups:
    - Your visit: Who's exploring?, How long do you have?, Anything you love? (the wall's Topics as chips, P.profile.interests: the
      card's See it as starts on the first one, audiences/lenses.js);
-   - Look and reading: Style, Light or dark, Text size, Language (2 languages or more, when App › Settings offers it);
-   - On the wall (App › Settings and You › On the wall): the wall mini-map (Auto / Always / Off), Names on the wall, Arrows to places off
+   - Look and reading: Style, Light or dark, Text size, Language (2 languages or more, when 8.1 › Visitor may change it is Yes);
+   - On the wall (offered by 1.3 Main AR › Visitor may change On the wall): the wall mini-map (Auto / Always / Off), Names on the wall, Arrows to places off
      the screen, Life on the tiles: the visitor's own, P.prefs, read by the main screen, the world, Pointing and Wall Life;
    - Sound and motion (call 57 b, W's two switches): Sounds and Vibration, the visitor's own (P.vis.sounds, P.vis.vibration, read by
      phone/feedback.js), each shown while App › 1.4 Feedback uses its channel (Sounds On, Haptics On: never a switch that does nothing)

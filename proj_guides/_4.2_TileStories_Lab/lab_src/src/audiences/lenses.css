@@ -6,6 +6,6 @@
 .lenshidden{display:none!important}
 .lensmark{position:relative}
 .lensbadge{position:absolute;z-index:2;top:var(--ts-space-2);left:var(--ts-space-2);pointer-events:none}
-.tagm td{text-align:center}.tagm td:first-child{text-align:left}
+
 /* Unity's UI Toolkit blurs only an element itself, never what is behind it: so no backdrop blur; the captions and the first-card screen are solid */
 .gcap,.onb{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

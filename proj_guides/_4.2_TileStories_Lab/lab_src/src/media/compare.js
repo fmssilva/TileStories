@@ -66,8 +66,9 @@ edPart("pl:media",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b
         row("Now picture",psel(P+"after",opts),"The picture the wipe uncovers at the right.",true)+
         row("Then label",kWords(b.c.blabel,function(){return'data-cmpw="blabel"'}),"Its name on the picture (Labels Shown, the element's look). Empty: “Before”, or “The tiles”.")+
         row("Now label",kWords(b.c.alabel,function(){return'data-cmpw="alabel"'}),"Empty: “After”.")},3)},2)});
-rowDemos(function(key){if(/^D\.poi\.card\.\d+\.c\.(source|before|after)$/.test(key)&&/Before and After/.test((D.poi.card[+key.split(".")[3]]||{}).kind||""))
-  return{wait:0,act:function(){goScreen("main",{stop:"full"});renderPhone(false);var e=scr.querySelector('[data-ref="b:b_ba"]');if(e)e.scrollIntoView({block:"center"})},ring:'[data-ref="b:b_ba"] [data-compare]|[data-ref="b:b_ba"]'}});
+/* each row's demo: the card at Full, its Before and After block (by its key, the block at that place in the card) in view and ringed */
+rowDemos(function(key){var b=/^D\.poi\.card\.\d+\.c\.(source|before|after)$/.test(key)&&D.poi.card[+key.split(".")[3]];if(!b||b.kind!=="before_after")return;var r='[data-ref="b:'+b.id+'"]';
+  return{wait:0,act:function(){goScreen("main",{stop:"full"});renderPhone(false);var e=scr.querySelector(r);if(e)e.scrollIntoView({block:"center"})},ring:r+' [data-compare]|'+r}});
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;
   if(t.closest("[data-cmpfull]")){e.stopPropagation();e.preventDefault();var it=t.closest("[data-ref]"),pt=ui.m&&ui.m.poi||"painting";compareOpen(pt,"card")}},true);
 /* the self-test's signature: a Compare whose block names no labels (the fallback words before_label, after_label, compare_tiles), with

@@ -449,7 +449,13 @@ function wallThemeAt(opts){var r={};THEME_PICKS.forEach(function(k){var cell=SCO
 // The one reader of the theme's picks for the phone's options now: every module asks it, none reads D.app.theme or D.wall.theme for a value
 function wallTheme(){return wallThemeAt(scopeNow())}
 // A token's value as the phone resolves it now (the look, the mode, the knobs, Reduced): what a script reads in place of a literal
-function themeVar(name){return getComputedStyle(ph).getPropertyValue(name).trim()}
+/* a token's value as the phone has it now. Read from the computed style once per state of what decides it (the phone's classes and
+   inline style, its frame's and the page's classes, the theme's rules: THEME_CSS_V, bumped by applyTokens), then kept: a read of the
+   computed style after any change to the page forces the browser to restyle all of it (the Editor's thousands of rows too), so the
+   signature's views (the self-test) and the gestures paid that restyle at every read */
+var THEME_CSS_V=0,THEME_VARS={k:"",v:{}};
+function themeVar(name){var fit=ph.parentElement,k=THEME_CSS_V+"|"+ph.className+"|"+ph.style.cssText+"|"+(fit?fit.className:"")+"|"+document.body.className;
+  if(THEME_VARS.k!==k)THEME_VARS={k:k,v:{}};var c=THEME_VARS.v;if(!c.hasOwnProperty(name))c[name]=getComputedStyle(ph).getPropertyValue(name).trim();return c[name]}
 // A tap or a drag: a pointer that moved less than the tap slop (--ts-tap-slop, a fixed rule) is a tap; every gesture host asks this.
 // Unity: TapSlopRule.IsDrag(delta) over the ThemeAsset's length
 function tapMoved(dx,dy){return Math.hypot(dx,dy)>=(parseFloat(themeVar("--ts-tap-slop"))||0)}
@@ -505,7 +511,7 @@ function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
   css=pipe("theme.rules",css,root);
   css+=themeTextRules(root);
   var st=document.getElementById("ts-theme");if(!st){st=document.createElement("style");st.id="ts-theme";document.head.appendChild(st)}
-  if(st.textContent!==css)st.textContent=css}
+  if(st.textContent!==css){st.textContent=css;THEME_CSS_V++}}
 // The text steps (core/profile.js, TEXT_STEPS), precomputed as Unity's USS needs them (no calc()): per step, and per look x step,
 // every --ts-size-* token times the step, and --ts-text-step itself (the sizes not on a token yet multiply by it: the ratchet's P3)
 function themeTextRules(root){var css="";Object.keys(TEXT_STEPS).forEach(function(t){var f=TEXT_STEPS[t],sel=root+".ts-text-"+t;

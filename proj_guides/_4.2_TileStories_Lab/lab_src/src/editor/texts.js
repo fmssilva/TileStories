@@ -9,12 +9,12 @@ var COMP={s5viewer:["Card Controls","Picture viewer"],s5player:["Card Controls",
  s5sticky:["Card Controls","Sticky Action"],s5term:["Card Controls","Glossary popup"],s5termpage:["Card Controls","Term page"],
  s7voice:["Guide","Music"],s7hero:["Guide","Start the guide"],s7block:["Guide","Guide block"],s7cap:["Guide","Captions"],s7coach:["Guide","Invite to try"],
  s7tour:["Guide","The tour › Guide panel › Tour controls"],s7resume:["Guide","Continue the tour"],s7mascot:["Guide","The mascot"],s7ask:["Guide","Ask the mascot › What the visitor sees"],
- s7agent:["Guide","Ask the mascot › What the visitor sees › the answers"],"g:10":["Marker Config","Select, Filter & Search"],"g:10s":["Marker Config","Search box"],"g:10f":["Marker Config","Filters button"],"g:11":["Marker Config","Onboarding hints"]};
+ s7agent:["Guide","Ask the mascot › What the visitor sees › the answers"],"g:10":["Marker Config","Select, Filter & Search"],"g:10s":["Marker Config","Search box"],"g:10f":["Marker Config","Filters button"],"g:10m":["Marker Config","Wall mini-map"],"g:11":["Marker Config","Onboarding hints"]};
 function ownerName(o){var p=o.split(":");if(p[0]==="el")return "Blocks › Elements › "+(KIND[p[1]]?KIND[p[1]].n:p[1]);if(p[0]==="eg")return "Blocks › Elements › "+p[1]+" (every one)";
   if(p[0]==="pt"){var pt=patternById(p[1]);return "Blocks › Block layouts › "+(pt?pt.name:"(missing)")}if(p[0]==="bd")return "Blocks › Blocks › "+p[1];
   if(o==="retired")return "(retired)";var c=COMP[o];return c?c[0]+" › "+c[1]:o}
 function ownerPath(o){if(guideOwns(o))return guidePath(o);var p=o.split(":");if(p[0]==="el")return["s3","s3e","eg:"+KIND[p[1]].c,o];if(p[0]==="eg")return["s3","s3e",o];if(p[0]==="pt")return["s3","s3p",o];
-  if(p[0]==="bd")return["s3","s3b","bs:"+secOfKind(p[1]),o];if(o==="g:10s"||o==="g:10f")return["g:10",o];if(p[0]==="g")return[o];var c=o.match(/^s(\d)/);return c?["s"+c[1],o]:[o]}
+  if(p[0]==="bd")return["s3","s3b","bs:"+secOfKind(p[1]),o];if(o==="g:10s"||o==="g:10f"||o==="g:10m")return["g:10",o];if(p[0]==="g")return[o];var c=o.match(/^s(\d)/);return c?["s"+c[1],o]:[o]}
 function hasDemo(o){var p=o.split(":");if(p[0]==="el")return(FIELDS[p[1]]||[]).length>0;return p[0]==="bd"||p[0]==="pt"}
 function langHead(){return D.wall.langs.list.map(function(l){return'<th>'+l.code.toUpperCase()+'</th>'}).join("")}
 /* a word of the table D.words.tx: one table cell, its box in the scope bar's language (kWords; its listener below writes that language);

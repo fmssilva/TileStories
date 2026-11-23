@@ -43,21 +43,36 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
   var f=innerOf(d,"s8lens");if(f)f.insertAdjacentHTML("beforeend",ownbar("s8lens")+ownPanels("s8lens"));return d.innerHTML});
 function tagItems(){var out=[];(D.poi.card||[]).forEach(function(b){out.push({ref:"b:"+b.id,label:"Card · "+(b.kind||"")+" · "+b.id.replace(/^b_/,"")})});
   D.poi.story.forEach(function(r){if(r.kind!=="heading")out.push({ref:"r:"+r.id,label:"Story · "+(r.pattern?((patternById(r.pattern)||{}).name||r.pattern):(KIND[r.kind]?KIND[r.kind].n:r.kind))+" · "+r.id})});return out}
-/* the wall's topics (Detail Card › 4.7 See it as: a vocabulary every place and route picks from), drawn alone: the Detail Card never
-   builds Places' document */
-edPart("s8topics",function(){return fo("s8topics",'The wall\'s topics <span class="sub">· the “See it as” chips each place tags its blocks with</span>',null,
-  '<table class="tbl"><thead><tr><th style="width:28%">Topic</th>'+kWordsHead("Its name")+'<th style="width:78px"></th></tr></thead><tbody>'+D.wall.lenses.map(function(l,i){var box=kWords(l.name,function(c){return'data-lensn="'+i+'|'+c+'" aria-label="'+esc("Topic "+l.id+" ("+langNameEn(c)+")")+'"'});return'<tr><td class="uses">'+esc(l.id)+kWordMarks(box)+'</td><td>'+box+'</td><td><button class="del" type="button" data-lensdel="'+i+'">Remove</button></td></tr>'}).join("")+
-  '</tbody></table><div class="btnrow"><button class="ubtn sm" type="button" data-lensadd="1">+ Add a topic</button></div>',2)});
-on("edMarker.html",function(h){var t='<div class="note">This place\'s blocks, story rows and guide steps, each tagged with the wall\'s topics it belongs to (Detail Card › See it as); untagged ones are core and always shown.</div>'+
-  '<table class="tbl tagm"><thead><tr><th>Belongs to</th>'+D.wall.lenses.map(function(l){return'<th>'+esc(L(l.name))+'</th>'}).join("")+'</tr></thead><tbody>'+
-  tagItems().concat((ui.fullSteps||D.tour.guideSteps).map(function(st,j){return{ref:"g:"+st.id,label:"Guide · step "+(j+1)}})).map(function(it){var tg=it.ref.indexOf("g:")===0?(byId(ui.fullSteps||D.tour.guideSteps,it.ref.slice(2)).topics||[]):(D.wall.tags[it.ref]||[]);
-    return'<tr><td>'+esc(it.label)+'</td>'+D.wall.lenses.map(function(l){return'<td>'+onOffKey("data-topic",it.ref+"|"+l.id,tg.indexOf(l.id)>=0,["Yes","No"])+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>'+
-  '<div class="note">'+taggedCount()+' tagged on the card and the story'+(taggedCount()<D.card.lensCfg.min?": the chips need "+D.card.lensCfg.min+".":".")+'</div>';
-  var sec=fo("m5","Lenses",["new","NEW"],t,1);var i=h.lastIndexOf('<div class="json">');return i<0?h+sec:h.slice(0,i)+sec+h.slice(i)});
-/* a topic's Yes / No: its own attribute, data-topic (data-tag is the Shown widget's, editor/kit.js kTags, whose click listener takes it) */
-ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.topic)return;e.stopImmediatePropagation();var q=t.dataset.topic.split("|"),list;
-  if(q[0].indexOf("g:")===0){var st=byId(ui.fullSteps||D.tour.guideSteps,q[0].slice(2));list=st.topics=st.topics||[]}else list=D.wall.tags[q[0]]=D.wall.tags[q[0]]||[];
-  var i=list.indexOf(q[1]);if(t.checked&&i<0)list.push(q[1]);if(!t.checked&&i>=0)list.splice(i,1);renderAll(true)},true);
+/* the wall's topics (Detail Card › 4.7 See it as: a vocabulary every place and route picks from; call 75 d, edit in place): one foldout
+   per topic, its line its name in EN · PT and how many of this place's blocks, rows and steps it tags; opened, its words and Remove.
+   Drawn alone: the Detail Card never builds Places' document */
+function lensUses(id){var n=0;Object.keys(D.wall.tags).forEach(function(k){if((D.wall.tags[k]||[]).indexOf(id)>=0)n++});(ui.fullSteps||D.tour.guideSteps).forEach(function(s){if((s.topics||[]).indexOf(id)>=0)n++});return n}
+edPart("s8topics",function(){return fo("s8topics",'The wall\'s topics <span class="sub">· the “See it as” chips each place tags its blocks with · '+D.wall.lenses.length+' topics</span>',null,function(){
+  return D.wall.lenses.map(function(l,i){var n=lensUses(l.id);
+    return fo("lens:"+l.id,'<b>'+esc(wordIn(l.name,"en"))+'</b> <span class="uses">· '+esc(wordIn(l.name,"pt"))+'</span> <span class="sub">· '+(n?n+" tagged on this place":"not used on this place")+'</span>',null,function(){
+      var box=kWords(l.name,function(c){return'data-lensn="'+i+'|'+c+'" aria-label="'+esc("Topic "+l.id+" ("+langNameEn(c)+")")+'"'});
+      return row("Its name",box+kWordMarks(box),"The chip's words, in every language.",true)+'<div class="btnrow"><button class="del" type="button" data-lensdel="'+i+'">Remove</button></div>'},3)}).join("")+
+    '<div class="btnrow"><button class="ubtn sm" type="button" data-lensadd="1">+ Add a topic</button></div>'},2)});
+/* a block's, story row's or guide step's Topics (call 75 d, edit in place: 3.3.10's matrix folded into each item), beside its Shown: one
+   chip per wall topic, pressed when the item is about it (several may be). It writes D.wall.tags[ref] (a block b:, a story row r:) or
+   the step's topics (g:). Unity: the block's, row's and step's topic list (keys of the wall's topics) */
+function itemTopics(ref){if(ref.indexOf("g:")===0){var st=byId(ui.fullSteps||D.tour.guideSteps,ref.slice(2));return st&&st.topics||[]}return D.wall.tags[ref]||[]}
+function kTopicsRow(ref){var tg=itemTopics(ref);return row("Topics",'<div class="filters ktopics">'+D.wall.lenses.map(function(l){return'<button class="chip" type="button" data-topic="'+esc(ref+"|"+l.id)+'" aria-pressed="'+(tg.indexOf(l.id)>=0)+'">'+esc(L(l.name))+'</button>'}).join("")+'</div>',
+  "The wall's topics this is about (Detail Card › 4.7 See it as). A visitor who picks one of them on the card keeps it, with the topic's badge; one who picks another sees it step aside. None: core, always shown.")}
+/* Places › 3.3.10 Lenses: the lenses' state for this place, read from 4.7, and what is tagged here, each a link to its own foldout (its
+   Topics row); the topics themselves are tagged in place */
+function lensTaggedHere(){var out=[];tagItems().forEach(function(it){var tg=D.wall.tags[it.ref]||[];if(tg.length)out.push({go:it.ref.indexOf("b:")===0?"cb:"+it.ref.slice(2):"story:"+it.ref.slice(2),label:it.label,tg:tg})});
+  (ui.fullSteps||D.tour.guideSteps).forEach(function(st,j){if((st.topics||[]).length)out.push({go:"gstep:"+st.id,label:"Guide · step "+(j+1),tg:st.topics})});return out}
+on("edMarker.html",function(h){var here=lensTaggedHere();
+  var t=note("Each block, story row and guide step says its topics in its own foldout: its Topics row, beside Shown (3.3.7 Card, 3.3.8 Guide script). Untagged ones are core and always shown.")+
+    edRefRow("Lenses","D.card.lensCfg.on","4.7","s8lens")+edRefRow("Shown from (tagged blocks and rows)","D.card.lensCfg.min","4.7","s8lens")+
+    '<div class="note'+(taggedCount()<D.card.lensCfg.min?" warn":"")+'">'+taggedCount()+' tagged on the card and the story'+(taggedCount()<D.card.lensCfg.min?": the chips need "+D.card.lensCfg.min+".":".")+'</div>'+
+    (here.length?'<div class="lenshere">'+here.map(function(x){return'<button class="del" type="button" data-goloc="'+esc(x.go)+'">'+esc(x.label)+' · '+esc(x.tg.map(lensName).join(", "))+' ›</button>'}).join("")+'</div>':"");
+  var sec=fo("m5",'Lenses <span class="sub">· '+here.length+' tagged here</span>',["new","NEW"],t,1);var i=h.lastIndexOf('<div class="json">');return i<0?h+sec:h.slice(0,i)+sec+h.slice(i)});
+/* a topic chip of an item's Topics row: pressed or let go, one Undo step */
+ed.addEventListener("click",function(e){var t=e.target.closest("[data-topic]");if(!t)return;e.stopPropagation();var q=t.dataset.topic.split("|"),list;
+  if(q[0].indexOf("g:")===0){var st=byId(ui.fullSteps||D.tour.guideSteps,q[0].slice(2));if(!st)return;list=st.topics=st.topics||[]}else list=D.wall.tags[q[0]]=D.wall.tags[q[0]]||[];
+  var i=list.indexOf(q[1]);if(i<0)list.push(q[1]);else list.splice(i,1);renderAll(true)},true);
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset||!t.dataset.lensn)return;e.stopImmediatePropagation();var q=t.dataset.lensn.split("|");kWordSet(D.wall.lenses[+q[0]].name,q[1],t.value);clearTimeout(ui.lensT);ui.lensT=setTimeout(function(){renderPhone(true)},250)},true);
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-lensadd],[data-lensdel]");if(!t)return;e.stopPropagation();
   if(t.dataset.lensadd){var n=D.wall.lenses.length+1;D.wall.lenses.push({id:"topic"+n,name:T("Topic "+n,"Tema "+n)})}

@@ -75,7 +75,7 @@ D.blocks.styles.callout.push({id:"st46",name:"Postcard",o:{tone:"family",size:"m
 D.blocks.styles.list.push({id:"st47",name:"Steps",o:{marker:"steps"},enter:"family"});
 D.blocks.styles.carousel.push({id:"st48",name:"Grid",o:{layout:"grid",marks:"none",width:"inset",frame:"rect"},enter:"fade"},{id:"st49",name:"Filmstrip",o:{layout:"film",marks:"count",width:"inset",frame:"rect"},enter:"fade"});
 var ptSteps=patternById("pt5");if(ptSteps)ptSteps.rows[1].style="st47";
-D.blocks.patterns.push({id:"pt9",name:"Text",cat:"Text",rows:[{kind:"paragraph",style:"st8"}]},{id:"pt10",name:"Text with headings",cat:"Text",rows:[{kind:"heading",style:"st5"},{kind:"paragraph",style:"st8"}]});
+D.blocks.patterns.push({id:"pt11",name:"Text",cat:"Text",rows:[{kind:"paragraph",style:"st8"}]},{id:"pt10",name:"Text with headings",cat:"Text",rows:[{kind:"heading",style:"st5"},{kind:"paragraph",style:"st8"}]});
 /* ----- drawing the new options ----- */
 /* a picture element's own shape and bleed for its Media frame (components/media.js): its Frame and its Width; a style that has none takes
    the app's (Design system › Media frame) */

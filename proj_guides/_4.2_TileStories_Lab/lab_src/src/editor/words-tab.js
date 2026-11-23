@@ -37,7 +37,8 @@ function locCellEmpty(r,c){var e=function(l){var v=scopeWordCell(r.w,{lang:l,aud
 function wordsEmptyAll(){var out=[];locRefs().forEach(function(r){locCells(r).forEach(function(c){if(locCellEmpty(r,c))out.push({lang:c.lang,audience:c.audience,go:r.go,ref:r.ref,name:r.where+" › "+r.label})})});return out}
 function goLoc(go){var p=go.split(":");if(p[0]==="node"){edGoNode(p.slice(1).join(":"));return}if(p[0]==="row"){var fr=edFindRow(p.slice(1).join(":")+"."+kWordsLang());if(!fr||!edOpenRow(fr))renderAll(true);return}if(p[0]==="sec"){goOwner("s2");ui.op["sec:"+p[1]]=true;renderEditor();return}
   if(p[0]==="story"){var sb=D.poi.card.filter(function(x){return x.kind==="story"})[0];ui.tab="places";ui.op.mcard=true;if(sb)ui.op["cb:"+sb.id]=true;ui.op["pg:story"]=true;ui.op["sr:"+p[1]]=true;ui.sel.row=p[1];renderEditor();show("story","r:"+p[1]);return}
-  if(p[0]==="term"){ui.tab="words";ui.sel.term=p[1];renderEditor();return}if(p[0]==="gstep"){ui.tab="places";ui.op.m3=true;ui.sel.gstep=p[1];renderEditor();return}goOwner(go)}
+  if(p[0]==="term"){ui.tab="words";ui.sel.term=p[1];renderEditor();return}if(p[0]==="gstep"){ui.tab="places";ui.op.m3=true;ui.op["gs:"+p[1]]=true;ui.sel.gstep=p[1];renderEditor();return}
+  if(p[0]==="cb"){ui.tab="places";ui.op.mcard=true;ui.op["cb:"+p[1]]=true;ui.sel.cblock=p[1];renderEditor();return}goOwner(go)}
 function tryWord(w){w=w.trim();if(!w)return "";var t=termFor(w);
   if(!t){var near=D.wall.terms.filter(function(x){return termWords(x).some(function(y){return y.toLowerCase().indexOf(w.toLowerCase())>=0})});
     return near.length?"Not a whole word of any row (close: "+near.map(function(x){return termWords(x)[0]}).join(", ")+").":"No row has this word: the search matches it only as written."}
@@ -62,7 +63,7 @@ function termPageEditor(t){var h='<div class="sub2">Its page (optional) · opene
   return h+'</tbody></table><div class="btnrow">'+["paragraph","picture","carousel","video","pull_quote","before_after"].map(function(k){return'<button class="ubtn sm" type="button" data-tpadd="'+t.id+'|'+k+'">+ '+KIND[k].n+'</button>'}).join("")+'</div>'}
 function edWords(){var h="";
   var lg=note("One foldout per language: its line shows its code, name, locale, role and whether it is ready for visitors; open it to set its locale, move it or delete it.")+wordsLangFolds()+
-   row("Fallback language",pseg("D.wall.langs.fallback",langCodes(),langCodes().map(function(c){return c.toUpperCase()})),"The language the phone opens in when the visitor's is not one of the wall's. An empty word shows nothing in any language: the Editor marks it ⚠.")+
+   row("Fallback language",pseg("D.wall.langs.fallback",langCodes(),langCodes().map(function(c){return c.toUpperCase()})),"The language the phone opens in when the visitor's is not one of the wall's. An empty word shows nothing in any language: the Editor marks it ⚠.")+appSetRow("language")+
    edRefRow("Opens in","D.wall.langs.opensIn","1.1","ap:defaults")+
    (D.wall.langs.opensIn!=="fallback"?row("Same language, another region",pseg("D.wall.langs.near",["use","fallback"],["Use it","The fallback"]),"A phone in the same language but another region (a Brazilian phone, the wall in European Portuguese): Use it (Portuguese reads better than English for that visitor) or The fallback.",true):"")+
    '<div class="btnrow">'+kSelectTag('id="langpick" style="width:auto"')+LANGPICK.filter(function(x){return langCodes().indexOf(x[0])<0}).map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join("")+'</select><button class="ubtn sm" type="button" data-langadd="1">+ Add language</button></div>'+

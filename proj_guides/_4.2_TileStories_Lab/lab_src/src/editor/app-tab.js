@@ -144,7 +144,7 @@ function edApp(){var h="";
   h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
   h+=fo("ap:icons",'UI icons <span class="sub">· the one line set on the 24 grid, drawn by uiIcon()</span>',["new","NEW"],appIcons,1);
   h+=fo("ap:comp",'Components <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);
-  h+=fo("ap:set",'Settings <span class="sub">· what the visitor may change: the language, the guide\'s voice, speed, captions, music, the mascot</span>',["new","NEW"],appSettingsRows,1);
+  h+=fo("ap:set",'Settings shows <span class="sub">· what the visitor may change, each switched in its own element (read only here)</span>',["new","NEW"],appSettingsRows,1);
   h+=fo("ap:adds",'Additions for the ThemeAsset <span class="sub">· App › Design system: every value Unity does not hold yet, and its approval</span>',["new","NEW"],appAdditions,1);
   h+=fo("ap:free",'Free colours <span class="sub">· the table\'s values in the bar\'s look and mode, with their contrast</span>',LAB_ONLY,appFreeRows,1);
   return h}
@@ -164,15 +164,17 @@ function appFacePath(look){if(look==="premium")return"D.theme.type.displayFont";
 function appFaceOf(look){var o=themeOption("style",look);return o&&o.type&&o.type.displayFont||D.theme.type.displayFont}
 // One Aa sample: the look and mode's own root, the role's font token
 function appAa(look,mode,role){return'<span class="ts-app ts-theme-'+D.theme.key+' ts-mode-'+mode+' ts-style-'+look+' apaa apaa--'+role+'" data-aa="'+look+'|'+mode+'|'+role+'">Aa</span>'}
-function appFonts(){var faces=Object.keys(THEME_FONTS),roles=function(k){var r=[];if(appFaceOf("premium")===k)r.push("display (Premium)");if(appFaceOf("playful")===k)r.push("display (Playful: its rounded face)");
-    if(/^atkinson_next_/.test(k))r.push(k==="atkinson_next_regular"?"body":k==="atkinson_next_medium"?"body, medium":"body, bold");return r.join(", ")||"in the library"};
+/* Fonts (call 75 d, edit in place): each face row holds what it draws, next to its pick: the display face of each look (its closed
+   choice, its Aa in light and dark, its Unity key and file), then the body face (the same in every look: its three weights, their keys,
+   its Aa in the four looks). No separate role or face table: every face of the library is a choice of a row or the body's */
+function appFaceKey(k){return'<code data-face="'+k+'">'+esc(k)+'</code> · '+esc(THEME_FONTS[k].file)+(THEME_FONTS[k].proposed?" (an addition)":"")}
+function appFonts(){var disp=function(look,label,h){return row(label,pseg(appFacePath(look),APP_FACE_DISPLAY,APP_FACE_DISPLAY.map(function(k){return APP_FACE_NAME[k]}))+
+      '<div class="apface">'+appAa(look,"light","display")+appAa(look,"dark","display")+'<small>'+appFaceKey(appFaceOf(look))+'</small></div>',h)},
+    body=Object.keys(THEME_FONTS).filter(function(k){return/^atkinson_next_/.test(k)});
   return note("One library for every word the app draws: the card, the screens, the guide and the marker labels on the wall. A look picks its display face from it; the body face is the same in every look (Atkinson Hyperlegible Next, for reading outdoors).")+
-    row("Display face · Premium",pseg(appFacePath("premium"),APP_FACE_DISPLAY,APP_FACE_DISPLAY.map(function(k){return APP_FACE_NAME[k]})),"The titles' face under Premium: a closed choice of the theme (the library's display faces), edited for the look like the theme's other values.")+
-    row("Display face · Playful",pseg(appFacePath("playful"),APP_FACE_DISPLAY,APP_FACE_DISPLAY.map(function(k){return APP_FACE_NAME[k]})),"The titles' face under Playful: its rounded face by default (Fredoka), a closed choice of the theme.")+
-    '<table class="tbl apfaces"><thead><tr><th>Role</th>'+APP_LOOKS4.map(function(l){return'<th>'+esc(APP_OPT_LABEL[l[0]]||l[0])+' · '+l[1]+'</th>'}).join("")+'</tr></thead><tbody>'+
-      [["display","Display (titles)"],["body","Body (words)"]].map(function(r){return'<tr><td>'+esc(r[1])+'</td>'+APP_LOOKS4.map(function(l){return'<td>'+appAa(l[0],l[1],r[0])+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table>'+
-    '<table class="tbl apfaces"><thead><tr><th>Face</th><th>Role</th><th>Unity font key</th></tr></thead><tbody>'+
-      faces.map(function(k){return'<tr data-face="'+k+'"><td>'+esc(APP_FACE_NAME[k]||k)+'</td><td>'+esc(roles(k))+'</td><td><code>'+esc(k)+'</code> · '+esc(THEME_FONTS[k].file)+(THEME_FONTS[k].proposed?" (an addition)":"")+'</td></tr>'}).join("")+'</tbody></table>'+
+    disp("premium","Display face · Premium","The titles' face under Premium: a closed choice of the theme (the library's display faces), edited for the look like the theme's other values. Its Aa in light and dark, and the Unity font key it maps to.")+
+    disp("playful","Display face · Playful","The titles' face under Playful: its rounded face by default (Fredoka), a closed choice of the theme. Its Aa in light and dark, and its Unity font key.")+
+    row("Body face",'<div class="apface">'+APP_LOOKS4.map(function(l){return appAa(l[0],l[1],"body")}).join("")+'<small>'+esc(APP_FACE_NAME.atkinson_next_regular.replace(/ Regular$/,""))+': '+body.map(function(k){return esc(APP_FACE_NAME[k].replace(/^Atkinson Hyperlegible Next /,""))+" "+appFaceKey(k)}).join(" · ")+'</small></div>',"The words' face, the same in every look and mode (its Aa in the four): Regular for reading, Medium and Bold for emphasis. Fixed: chosen for reading outdoors.")+
     edRefRow("Marker labels' font",null,"2.4","g:1")}
 /* the UI icons: components/registry.js's UI_ICONS, each drawn by uiIcon() in the phone's look (the icon line its stroke) with its name */
 function appIcons(){var line=function(look){var o=themeOption("style",look),t=o&&o.tokens&&JSON.stringify(o.tokens).match(/"--ts-icon-stroke","value":"([^"]+)"/);
@@ -236,20 +238,28 @@ rowDemos(function(key){var m=/^D\.app\.components\.(\w+)\./.exec(key);if(m&&COMP
 function appMotionRows(){var m=motionNow();
   return row("Under Reduce Motion, a transition",pseg("D.app.motion.reduced",["fade","cut"],["Fades","Cuts"]),"What a page opening, a carousel's turn, the dock's morph and an entrance do when Reduce Motion is on (the visitor's, the phone's, or Motion level Reduced). Fades: a 0.2 s dissolve, nothing travels (the default). Cuts: at once, no dissolve. A loop stops and a scroll jumps either way.")+
     note("Now on the phone: "+esc(APP_OPT_LABEL[motionLevelOf(m)])+(m.why?" ("+esc(m.why)+")":"")+". The profile bar's Motion and the preview bar's Phone motion preview the visitor's and the phone's.")}
-/* ----- Settings (W's App › Settings and You; merge plan §5 calls 4 and 12): which choices the visitor's Settings offers. The visitor's
-   own picks are P (P.profile.lang, P.guide), never D; a choice not offered keeps the author's (Guide › Voice and guide). P4 adds W's other
-   Settings sections to this foldout ----- */
-var APP_SET_ROWS=[["wall","On the wall","Settings › On the wall: the visitor's wall mini-map (Auto / Always / Off), Names on the wall, Arrows to places off the screen, Life on the tiles. Off: the area is not offered (the author's choices stand).",".vwall"],
-  ["sound","Haptics and sounds","Settings › Sound and motion: the visitor's Haptics and sounds switch. Off: the author's (App › 1.4); Reduce motion stays (accessibility is never hidden).",".vsound"],
-  ["help","Help and about","Settings › Help and about: See the welcome again (the first pages), Privacy, About, How to use the card.",".vhelp"],
-  ["language","The visitor may change the language","Settings › Language: one button per language of the wall (shown with 2 or more). Off: the language the wall opens in (Languages & Terms › Opens in) stays.",".vlang"],
-  ["guide.voice","The voice","Settings › The guide: the voices offered to visitors (each covering every line in every language: Guide › Voice and guide › Offered to visitors) and the phone's voice. Off: the author's voice (Guide › Voice and guide › The voice).",".vvoice"],
-  ["guide.speed","Speed","Settings › The guide: the speeds of the author's list (Voice and guide › Speeds), the panel's chip the same list. Off: the author's speed; the chip stays (Guide › The tour › Guide panel › Speed button).",".vspeed"],
-  ["guide.captions","Captions","Settings › The guide: captions on or off (the panel's CC button writes the same choice). Off: the author's (Voice and guide › Captions).",".vcc"],
-  ["guide.music","Music","Settings › The guide › Music: Off and each track's feeling, and a volume; the author's track is the default. Off: the author's music only.",".vmusic"],
-  ["guide.mascot","The mascot","Settings › The guide: the mascot on screen or not (the ✦ alone, the bubbles signed with it). Off by default: the author's (1 · The mascot › Look › Character).",".vmascot"]];
-function appSettingsRows(){return note("What the visitor's Settings offers. Reduce Motion and the text size are always offered (accessibility is never hidden).")+
-  APP_SET_ROWS.map(function(r){return row(r[1],pseg("D.app.settings."+r[0],["true","false"],["On","Off"]),r[2])}).join("")}
+/* ----- Settings (W's App › Settings and You; merge plan §5 calls 4 and 12; call 75 d, edit in place): which choices the visitor's Settings
+   offers. Each switch sits inside the element it offers (its home: [key, its label there, its help, the Settings group's ring, the node,
+   the foldout]): the guide's voice, speed, captions, music and mascot in Guide › 7.1 ("Visitor may change it"), Haptics and sounds in
+   1.4, Help and about with the first pages (1.3 Onboarding), On the wall on 1.3 Main AR, the language in 8.1. Settings keeps a read-only
+   view of them, each a link to its home. The visitor's own picks are P (P.profile.lang, P.guide), never D; a choice not offered keeps the
+   author's. Unity: AppSettingsConfig's visitor flags, edited where each element is */
+var APP_SET_ROWS=[["wall","Visitor may change On the wall","Settings › On the wall: the visitor's wall mini-map (Auto / Always / Off), Names on the wall, Arrows to places off the screen, Life on the tiles. No: the area is not offered (these rows stand).",".vwall","1.3","ap:main"],
+  ["sound","Visitor may change it","Settings › Sound and motion: the visitor's Haptics and sounds switch. No: these stand; Reduce motion stays (accessibility is never hidden).",".vsound","1.4","s4h"],
+  ["help","Help and about in Settings","Settings › Help and about: See the welcome again (these first pages), Privacy, About, How to use the card. No: the area is not offered.",".vhelp","1.3","gd:g:pages"],
+  ["language","Visitor may change it","Settings › Language: one button per language of the wall (shown with 2 or more). No: the language the wall opens in (Opens in) stays.",".vlang","8.1","w1"],
+  ["guide.voice","Visitor may change it","Settings › The guide: the voices offered to visitors (each covering every line in every language: Offered to visitors) and the phone's voice. No: this voice.",".vvoice","7.1","gt:voice"],
+  ["guide.speed","Visitor may change it","Settings › The guide: the speeds of this list, the panel's chip the same list. No: this speed; the chip stays (7.2 The tour › Guide panel › Speed button).",".vspeed","7.1","gt:voice"],
+  ["guide.captions","Visitor may change it","Settings › The guide: captions on or off (the panel's CC button writes the same choice). No: Captions as set here.",".vcc","7.1","s7cap"],
+  ["guide.music","Visitor may change it","Settings › The guide › Music: Off and each track's feeling, and a volume; this track is the default. No: this music only.",".vmusic","7.1","gt:voice"],
+  ["guide.mascot","Visitor may change it","Settings › The guide: the mascot on screen or not (the ✦ alone, the bubbles signed with it). No by default: Character as set here.",".vmascot","7.1","gt:look"]];
+var APP_SET_AREA={wall:"On the wall",sound:"Haptics and sounds",help:"Help and about",language:"Language","guide.voice":"The guide · voice","guide.speed":"The guide · speed","guide.captions":"The guide · captions","guide.music":"The guide · music","guide.mascot":"The guide · the mascot"};
+// one switch, drawn in its home (an edPart the tree places there, or its home's own drawing: appSetRow)
+function appSetRow(k){var r=APP_SET_ROWS.filter(function(x){return x[0]===k})[0];return r?row(r[1],pseg("D.app.settings."+r[0],["true","false"],["Yes","No"]),r[2]):""}
+APP_SET_ROWS.forEach(function(r){edPart("set:"+r[0],function(){return appSetRow(r[0])})});
+// Settings shows: each area, offered or not, read only, a link to the element that offers it
+function appSettingsRows(){return note("What the visitor's Settings offers. Each choice is switched inside the element it offers (Visitor may change it); here they are read only. Reduce Motion and the text size are always offered (accessibility is never hidden).")+
+  APP_SET_ROWS.map(function(r){return edRefRow(APP_SET_AREA[r[0]],"D.app.settings."+r[0],r[4],r[5])}).join("")}
 // a row's demo: the visitor's Settings opened at its group
 rowDemos(function(key){var r=APP_SET_ROWS.filter(function(x){return key==="D.app.settings."+x[0]})[0];if(!r)return;
   return{wait:0,act:function(){setOverlay("settings",true);renderPhone(true);var v=ph.querySelector(".vset"),g=v&&v.querySelector(r[3]);if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-60)},ring:r[3]+"|.vguide|.vset"}});

@@ -35,7 +35,7 @@ const LAB = path.join(__dirname, '..');
   // ---------- [inplace] the check, in Node, on the tree and on a copy of src/ ----------
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p63-'));
   let tool = fs.readFileSync(path.join(LAB, 'tools', 'inplace_check.js'), 'utf8');
-  if (MUT.includes('inplace')) { tool = tool.replace('process.exit(twice.length ? 1 : 0);', 'process.exit(0);'); console.log('MUTATION: the in-place check passes every copy') }
+  if (MUT.includes('inplace')) { tool = tool.replace('process.exit(twice.length || slots.length ? 1 : 0);', 'process.exit(0);'); console.log('MUTATION: the in-place check passes every copy') }
   fs.writeFileSync(path.join(tmp, 'inplace_check.js'), tool);
   const check = src => spawnSync('node', [path.join(tmp, 'inplace_check.js')], { env: Object.assign({}, process.env, { ACORN: path.join(LAB, 'node_modules', 'acorn'), INPLACE_SRC: src || path.join(LAB, 'src') }), encoding: 'utf8' });
   const cp = path.join(tmp, 'twice'); fs.cpSync(path.join(LAB, 'src'), cp, { recursive: true });

@@ -142,16 +142,19 @@ var MODEL_RISE={};
 function modelWallRise(placeId,m){var R=MODEL_RISE[placeId];if(R)return R;var o=m.w.r.o,form=m.w.r.fx.form,how=form==="still"?"none":o.rise||"none";
   R=MODEL_RISE[placeId]={form:form,how:how,t0:performance.now(),d:how==="none"?0:+o.rise_s||0};emit("model.rise",{place:placeId,how:how,form:form});return R}
 /* each model on the wall: a canvas over the wall at its place (its base on the place's point, its height the use's), drawn; it shows
-   while the wall is seen (not under the card at Full, nor over another screen) */
+   while the wall is seen (not under the card at Full, nor over another screen). It and its Reconstruction label belong to the wall's
+   layer: both sit before the card's screen (#scr) in the phone, so the card's sheet, rising to Peek or Half, always covers them and
+   the wall's 3D never draws over the hero (call 77 d). Unity: the card is a UI Toolkit panel sorted above the camera's world-space
+   content (the AR layer), so the model is under the sheet by draw order */
 function modelWallPlace(){var on=worldOn()&&ui.view==="main"&&ui.stop!=="full",keep={};
   if(on)modelWallUses().forEach(function(w){var m=modelWallOf(w.p.id);if(!m)return;keep[w.p.id]=1;var cv=ph.querySelector('[data-m3dwall="'+w.p.id+'"]');
-    if(!cv){cv=document.createElement("canvas");cv.className="ts-model-wall";cv.dataset.m3dwall=w.p.id;cv.setAttribute("aria-hidden","true");var wl=document.getElementById("world");ph.insertBefore(cv,wl?wl.nextSibling:null)}
+    if(!cv){cv=document.createElement("canvas");cv.className="ts-model-wall";cv.dataset.m3dwall=w.p.id;cv.setAttribute("aria-hidden","true");ph.insertBefore(cv,scr)}
     cv.dataset.rotate=w.r.o.rotate===false?"off":"on";cv.dataset.zoom=w.r.o.zoom?"on":"off";if(!w.r.o.zoom)delete MODEL_WALLZOOM[w.p.id];
     var s=worldToScreen(w.p.pos.x,w.p.pos.y),g=camGeom(),pl=D.wall.plane,hpx=(+((w.u.placement||{}).height_cm)||40)*pl.pxcm*g.dw/pl.w*(MODEL_WALLZOOM[w.p.id]||1);
     cv.style.left=(s.x-hpx/2).toFixed(1)+"px";cv.style.top=(s.y-hpx).toFixed(1)+"px";cv.style.width=cv.style.height=hpx.toFixed(1)+"px";
     /* a reconstruction standing on the wall shows its label over the top of its box (P5.3: every reconstruction; its tap, How we know) */
     var rec=mediaRec(m.cfg.model),lb=ph.querySelector('[data-m3dlabel="'+w.p.id+'"]');
-    if(mediaIsRecon(rec)){if(!lb){ph.insertAdjacentHTML("beforeend",'<div class="ts-model-wall__label" data-m3dlabel="'+w.p.id+'">'+compHtml("recon",{id:rec.id,ai:mediaLabel(rec)==="reconstruction-ai"})+'</div>');lb=ph.querySelector('[data-m3dlabel="'+w.p.id+'"]')}
+    if(mediaIsRecon(rec)){if(!lb){scr.insertAdjacentHTML("beforebegin",'<div class="ts-model-wall__label" data-m3dlabel="'+w.p.id+'">'+compHtml("recon",{id:rec.id,ai:mediaLabel(rec)==="reconstruction-ai"})+'</div>');lb=ph.querySelector('[data-m3dlabel="'+w.p.id+'"]')}
       /* centred over the model's top, inside the phone's side margins (its own width, measured) */
       var lw=lb.firstChild.offsetWidth||0,mg=parseFloat(themeVar("--ts-space-4"))||16;lb.style.left=Math.max(mg,Math.min(ph.offsetWidth-mg-lw,s.x-lw/2)).toFixed(0)+"px";lb.style.top=(s.y-hpx).toFixed(1)+"px"}else if(lb)lb.remove()});
   ph.querySelectorAll("[data-m3dwall],[data-m3dlabel]").forEach(function(cv){if(!keep[cv.dataset.m3dwall||cv.dataset.m3dlabel])cv.remove()});

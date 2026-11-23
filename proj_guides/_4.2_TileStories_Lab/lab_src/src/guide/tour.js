@@ -170,23 +170,35 @@ on("edCard.html",function(h){var c=D.guide;
    '<div class="note fixed">Fixed rules: one visible pause that stops voice, scroll and mascot (WCAG 2.2.2); any drag by the visitor pauses the tour and offers Resume; captions available; Reduce Motion = no auto-scroll animation, a still mascot.</div>';
   var sec=fo("s7",'Guide <span class="sub">· the narrated tour and Ask the guide</span>',["new","NEW"],gb,1);
   var i=h.lastIndexOf('<div class="json">');return h.slice(0,i)+sec+h.slice(i)});
-on("edMarker.html",function(h){var t='<div class="note">The tour of this point: one row per step, in order. Each step shows a block, says its words, and may wait for the visitor to try it.</div><table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:28%">Shows</th><th style="width:70px">Does</th><th>Says</th></tr></thead><tbody>';
-  /* the steps at rest (ui.fullSteps while a tour plays its filtered copy); each step's tags: its chip, and dimmed with the reason when
-     the scope bar's Visit length · Audience leaves it out (editor/kit.js kTagMarks, merge P3.5b6) */
-  var all=ui.fullSteps||D.tour.guideSteps;
-  all.forEach(function(st,j){var c=corpus().filter(function(x){return x.ref===st.ref})[0],via=tagItem(st.ref);t+=kTagRow('<tr class="pick'+(ui.sel.gstep===st.id?" sel":"")+'" data-pick="gstep" data-id="'+st.id+'"><td class="uses">'+(j+1)+'</td><td'+(kTagMarks(st,via)?' class="tagcell"':"")+'>'+esc(st.ref==="hero"?"The hero (teaser)":c?c.title:via&&via.kind?"The "+via.kind:st.at&&st.at.kind?"The "+st.at.kind+" (no longer on the card)":"A block no longer on the card")+kTagMarks(st,via)+'</td><td class="uses">'+st.act+(st.wait?" · "+st.wait:"")+'</td><td class="uses">'+esc(stepText(st))+'</td></tr>',st,via);
-    if(ui.sel.gstep===st.id)t+='<tr class="slot"><td></td><td colspan="3">'+gstepCtl(st,j,all)+(st.text?row("Says",kWords(st.text,function(lg){return'data-gtext="'+st.id+'|'+lg+'"'},{rows:2}),"What the guide says at this step, in the scope bar's language."):'<div class="note">Reads the block\'s own text.</div>')+'</td></tr>'});
-  t+='</tbody></table>';var sec=fo("m3","Guide script",["new","NEW"],t,1);var i=h.lastIndexOf('<div class="json">');return h.slice(0,i)+sec+h.slice(i)});
+/* the Guide script (3.3.8, call 75 d: edit in place): one foldout per step, in order. Its line is the table's (its number, what it shows,
+   what it does, the start of what it says, its Shown chip; dimmed with the reason when the scope bar leaves it out); opened, the step's
+   own rows right there. The modules that add the script's rows ("gscript.note", "gscript.top" above the steps, "gscript.list" the steps
+   themselves, "gscript.end" under them) and a step's rows join by name, never by finding a table in the drawn HTML:
+   "gstep.line" (marks on its line), "gstep.first" (rows above Does), "gstep.words" (rows after Says), "gstep.last" (rows at its end),
+   each called with the step. The selected step (ui.sel.gstep: a link, Find, a test) opens by itself. Unity: the GuideScript asset's
+   steps as a ReorderableList of foldouts */
+function gstepShows(st,via){var c=corpus().filter(function(x){return x.ref===st.ref})[0];
+  return st.ref==="hero"?"The hero (teaser)":c?c.title:via&&via.kind?"The "+via.kind:st.at&&st.at.kind?"The "+st.at.kind+" (no longer on the card)":"A block no longer on the card"}
+function gstepFo(st,j,all){var via=tagItem(st.ref),says=String(stepText(st)||"");
+  var title=(j+1)+'. <b>'+esc(gstepShows(st,via))+'</b> <span class="uses">· '+esc(st.act+(st.wait?" · "+st.wait:""))+'</span>'+(says?' <span class="sub">· '+esc(says.slice(0,56))+(says.length>56?"…":"")+'</span>':"")+kTagMarks(st,via)+pipe("gstep.line","",st);
+  var h=fo("gs:"+st.id,title,null,function(){return pipe("gstep.first","",st,j)+gstepCtl(st,j,all)+
+    (st.text?row("Says",kWords(st.text,function(lg){return'data-gtext="'+st.id+'|'+lg+'"'},{rows:2}),"What the guide says at this step, in the scope bar's language."):'<div class="note">Reads the block\'s own text.</div>')+
+    pipe("gstep.words","",st,j)+pipe("gstep.last","",st,j)},ui.sel.gstep===st.id?0:2,ui.sel.gstep===st.id);
+  return kTagWhy(st,via)?kTagDimFo(h):h}
+on("edMarker.html",function(h){var all=ui.fullSteps||D.tour.guideSteps;
+  /* the steps at rest (ui.fullSteps while a tour plays its filtered copy) */
+  var t=pipe("gscript.note",'<div class="note">The tour of this point: one foldout per step, in order. Each step shows a block, says its words, and may wait for the visitor to try it.</div>')+
+    pipe("gscript.top","")+pipe("gscript.list",all.map(function(st,j){return gstepFo(st,j,all)}).join(""))+pipe("gscript.end","");
+  var sec=fo("m3","Guide script",["new","NEW"],t,1);var i=h.lastIndexOf('<div class="json">');return h.slice(0,i)+sec+h.slice(i)});
 /* a written step's own controls (guidance round 16, the written tour edited step by step): what it does, where it is shown (its tags,
    one widget for every kind: editor/kit.js kTags; Never is the one way to leave a step out, call 21), its place in the tour */
 var GSTEP_ACTS=[["teaser","The teaser (on the hero)"],["show","Show the block and say its line"],["read","Read the block's own words"],["try","Wait for the visitor to try it"],["open","Open the block's page"],["end","The end (Ask me anything)"]];
 function gstepCtl(st,j,all){return row("Does",kSelectTag('data-gact="'+st.id+'"')+GSTEP_ACTS.map(function(a){return'<option value="'+a[0]+'"'+(st.act===a[0]?" selected":"")+'>'+esc(a[1])+'</option>'}).join("")+'</select>',"What the guide does at this step. Read lights the block's own words as they are said, so its line must be the block's words.")+
-  kTagsRow(st,"g:"+st.id)+
+  kTagsRow(st,"g:"+st.id)+kTopicsRow("g:"+st.id)+
   row("Order",'<div class="btnrow"><button class="del" type="button" data-gmv="'+st.id+'|-1"'+(j===0?" disabled":"")+'>Move earlier</button><button class="del" type="button" data-gmv="'+st.id+'|1"'+(j===all.length-1?" disabled":"")+'>Move later</button></div>',"Moves the step one place in the tour.")}
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.gact)return;e.stopImmediatePropagation();var st=byId(D.tour.guideSteps,t.dataset.gact);if(!st)return;st.act=t.value;if(st.act!=="try")delete st.wait;else st.wait=st.wait||"answer";renderEditor()},true);
 ed.addEventListener("click",function(e){var k=e.target.closest("[data-gmv]");if(!k)return;e.stopPropagation();
   var m=k.dataset.gmv.split("|"),i=D.tour.guideSteps.findIndex(function(s){return s.id===m[0]}),j=i+(+m[1]);if(i<0||j<0||j>=D.tour.guideSteps.length)return;swap(D.tour.guideSteps,i,j);renderEditor()},true);
-ed.addEventListener("click",function(e){var p=e.target.closest('[data-pick="gstep"]');if(!p||e.target.closest("textarea"))return;e.stopPropagation();ui.sel.gstep=p.dataset.id;renderEditor()},true);
 ed.addEventListener("input",function(e){var t=e.target;if(!t.dataset.gtext)return;e.stopImmediatePropagation();var q=t.dataset.gtext.split("|"),st=byId(D.tour.guideSteps,q[0]);kWordSet(st.text,q[1],t.value)},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guide\\.(voice|speed|music|captions|highlight|coach|ask)|"));
 /* each row's demo (editor/demo.js): the tour at a step, the part the row changes ringed */

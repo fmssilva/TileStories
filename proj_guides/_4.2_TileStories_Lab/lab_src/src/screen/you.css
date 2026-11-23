@@ -29,15 +29,9 @@
 .al-tile{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
 .al-tile small{font:500 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2);overflow-wrap:anywhere}
 .al-tile.got small{color:var(--ts-ink)}
-.al-sq{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:var(--ts-radius-m);border:var(--ts-line-width) dashed var(--ts-hair);background:var(--ts-surface-2);background-size:cover;color:var(--ts-ink-3)   /* unity: sprite (a dashed slot) */}
-.al-tile.got .al-sq{border-style:solid;border-color:var(--ts-accent)}
-.al-sq .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
-.al-tile.got .al-sq .ts-icon{position:absolute;right:var(--ts-space-1);bottom:var(--ts-space-1);padding:var(--ts-space-1);border-radius:50%;background:var(--ts-accent);color:var(--ts-on-accent)}
 /* the sticker: a small card at the top of the phone for a moment */
 .al-cel{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);top:calc(var(--ts-touch-target) * 2 + var(--ts-space-3));z-index:var(--ts-layer-toast);pointer-events:none}
 .al-cel .ts-panel__in{flex-direction:row;align-items:center;gap:var(--ts-space-3)}
-.al-cel-tile{position:relative;flex:none;width:var(--ts-thumb-size);height:var(--ts-thumb-size);border-radius:var(--ts-radius-m);background-size:cover}
-.al-cel-tile .ts-icon{position:absolute;right:calc(var(--ts-space-1) * -1);bottom:calc(var(--ts-space-1) * -1);width:var(--ts-icon-size);height:var(--ts-icon-size);padding:var(--ts-space-1);border-radius:50%;background:var(--ts-accent);color:var(--ts-on-accent)}
 .al-cel-tx{display:flex;flex-direction:column;gap:var(--ts-space-1)}
 .al-cel-tx b{font:700 var(--ts-size-body)/1.25 var(--ts-font-body);color:var(--ts-ink)}
 .al-cel-tx > small:last-child{font:500 var(--ts-size-caption)/1.25 var(--ts-font-body);color:var(--ts-ink-2)}

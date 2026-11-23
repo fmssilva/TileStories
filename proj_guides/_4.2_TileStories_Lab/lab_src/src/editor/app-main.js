@@ -1,21 +1,16 @@
-/* The main screen's Editor rows (merge P4.2, EDITOR_INDEX §4.1, App › Screens): Main AR screen (the finding parts' places, Where am I,
-   Help, the zoom buttons), its Action bar and Pointing, and the Explore menu. Every row is the kit's (editor/kit.js), one Undo step an
+/* The main screen's Editor rows (merge P4.2, EDITOR_INDEX §4.1, App › Screens): Main AR screen (Help, the zoom buttons, On the wall in
+   Settings), its Action bar and Pointing, and the Explore menu; the finding parts (their switches, places and words) are 2.6's
+   (editor/global-tab.js findRows). Every row is the kit's (editor/kit.js), one Undo step an
    edit; each row's demo is the main screen on the Lisbon 1755 wall with its part ringed (Explore's: Explore). The finding parts' own
    options and words are Marker Config › Select, Filter & Search's; the coach mark is the guidance's (Guide › The mascot speaks up).
    Unity: the Main screen's settings (UI/Screen/Main, new), NavBarView's items, the Explore screen's sections. */
 var AM_BAR_OPTS=[["","None"],["explore","Explore"],["azu","The guide (✦)"],["you","You"],["tours","Tours"],["map","Map"],["album","The album"],["settings","Settings"]];
-edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR screen <span class="sub">· what the visitor sees over the wall: finding, where am I, help, the bar</span>',null,function(){
-  return note("The finding parts' options and words are Marker Config › Select, Filter & Search's; here: where they sit. The coach mark is the guide's (Guide › The mascot speaks up).")+
+edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR screen <span class="sub">· what the visitor sees over the wall: where am I, help, the bar</span>',null,function(){
+  return note("The finding parts (the search box, the filters, the mini-map) are Marker Config › 2.6 Select, Filter & Search's: each with its switch, its place and its words. The coach mark is the guide's (Guide › The mascot speaks up).")+
     edRefRow("Its categories: the chips, the results' lines, the pointers' dot",null,"2.1","cat:table")+
-    row("Search",pseg(M+".search.at",["top","off"],["At the top","Off"]),"One field: it finds a place first (its On tap opens), then hands any other question to Ask about the view.")+
-    row("Voice",pseg(M+".search.voice",["true","false"],["On","Off"]),"A microphone in the field: it opens Ask about the view to talk.",true)+
-    row("Filter button",pseg(M+".search.filter",["true","false"],["On","Off"]),"Opens the category filter.",true)+
-    row("Category filter",psel(M+".lenses.at",[["filter","Behind the filter button"],["search","Always, under the search"],["off","Off"]]),"Chips of the wall's categories: the chosen one dims the other places on the wall, in the mini-map and among the pointers. Behind the filter button keeps the screen calm until the visitor asks.")+
-    row("“Near …”",pseg(M+".near",["search","off"],["In the search field","Off"]),"The place nearest the screen's centre names the search field: “Near Twin-tower church”.")+
-    row("Wall mini-map",psel(M+".minimap.at",[["lost","Only when the wall is out of view"],["bottom","Always, bottom corner"],["top","Always, top corner"],["off","Off"]]),"The whole wall as a thumbnail: a bright window shows what the camera sees; a tap turns there.")+
-    row("Places on the map",pseg(M+".minimap.dots",["true","false"],["On","Off"]),"A dot for each place on the mini-map.",true)+
+    edRefRow("The finding parts: the search box, the filters, the mini-map",null,"2.6","g:10")+
     row("Hint when the wall is out of view",pseg(M+".hints.tracking",["true","false"],["On","Off"]),"While the phone points away from the wall: “Point your phone at the tiles”.")+
-    row("Zoom buttons",pseg(M+".zoom.buttons",["true","false"],["On","Off"]),"+ and − at the screen's edge, beside two fingers' zoom (Unity: the wall's zoom settings, Show On-Screen Buttons).")+
+    row("Zoom buttons",pseg(M+".zoom.buttons",["true","false"],["On","Off"]),"+ and − at the screen's edge, beside two fingers' zoom (Unity: the wall's zoom settings, Show On-Screen Buttons).")+appSetRow("wall")+
     fo("ap:bar",'Action bar <span class="sub">· '+esc(mainBarItems().map(function(k){return TXT(MAIN_BAR[k].word)}).join(" · "))+'</span>',null,function(){
       return note("The bar at the bottom of the main screen: 2 to 5 of the app's destinations, left to right. The guide's ✦ stands in its slot, raised. Fewer than 2: the bar does not show.")+
         [0,1,2,3,4].map(function(i){return row("Button "+(i+1),psel(M+".buttons.items."+i,AM_BAR_OPTS),"What this place of the bar opens. The default is W's Explore · ✦ · You: Settings and Saved live inside You.")}).join("")},3)+

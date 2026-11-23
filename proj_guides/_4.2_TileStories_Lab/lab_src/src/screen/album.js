@@ -20,6 +20,8 @@ function albumOn(){var o=D.app.album.on;return o==="all"||o==="playful"&&profile
 function albumFound(id){return P.found.indexOf(id)>=0}
 /* the album's places that exist on this wall, set by set */
 function albumSets(){return D.app.album.sets.map(function(s){return{s:s,items:s.items.map(function(id){return byId(D.wall.pois,id)}).filter(Boolean)}}).filter(function(x){return x.items.length})}
+/* a place's stamp (components/lists.js Stamp): its tile of the wall once found, else the empty slot with its category's symbol (2.1) */
+function albumStamp(p,size){var got=albumFound(p.id);return compHtml("stamp",{style:got?tapPicture(p):"",got:got,symbol:wallCat(p).symbol,size:size,label:got?L(p.name):TXT("album_not_yet")})}
 function albumCount(){var all=0,got=0;albumSets().forEach(function(x){x.items.forEach(function(p){all++;if(albumFound(p.id))got++})});return{got:got,all:all}}
 /* a place found: once, when its card opens (never its Coming soon state); the sticker for a new find while the album shows */
 function albumFind(id){var p=id&&byId(D.wall.pois,id);if(!p||p.soon||albumFound(id))return false;P.found.push(id);emit("album.found",id);
@@ -27,7 +29,7 @@ function albumFind(id){var p=id&&byId(D.wall.pois,id);if(!p||p.soon||albumFound(
 on("card.opened",function(why,place){if(place)albumFind(place)});
 /* the sticker: the place's tile, the words, the set's count; it leaves after 2.6 s (W's: back to the wall) */
 function stickerHtml(id){var p=byId(D.wall.pois,id),set=albumSets().filter(function(x){return x.items.indexOf(p)>=0})[0],play=profileNow().style==="playful",n=set?set.items.filter(function(q){return albumFound(q.id)}).length:0;
-  return'<div class="al-cel" role="status" aria-live="polite">'+compHtml("panel",{kind:"solid",html:'<span class="al-cel-tile" style="'+tapPicture(p)+'">'+uiIcon("check")+'</span><span class="al-cel-tx"><small class="'+compCls("type",["eyebrow"])+'">'+TXH(play?"album_new_fun":"album_new")+'</small><b>'+esc(nameIn(TXT("album_found"),"{0}",L(p.name)))+'</b>'+
+  return'<div class="al-cel" role="status" aria-live="polite">'+compHtml("panel",{kind:"solid",html:albumStamp(p,"s")+'<span class="al-cel-tx"><small class="'+compCls("type",["eyebrow"])+'">'+TXH(play?"album_new_fun":"album_new")+'</small><b>'+esc(nameIn(TXT("album_found"),"{0}",L(p.name)))+'</b>'+
     (set?'<small>'+esc(fmt(TXT("album_in_set"),L(set.s.name),fmtNum(n),fmtNum(set.items.length)))+'</small>':"")+'</span>'})+'</div>'}
 function stickerPaint(){var o=ph.querySelector(".al-cel");if(o)o.remove();var s=ui.sticker;if(!s||Date.now()-s.at>2600){ui.sticker=null;return}
   ph.insertAdjacentHTML("beforeend",stickerHtml(s.id));var el=ph.querySelector(".al-cel");if(motionOf("transition")==="play"&&el.animate)el.animate([{opacity:0,translate:"0 -12px"},{opacity:1,translate:"0 0"}],{duration:motionMs("fade"),easing:motionEase("out")});
@@ -35,7 +37,7 @@ function stickerPaint(){var o=ph.querySelector(".al-cel");if(o)o.remove();var s=
 on("renderPhone.after",function(){if(ui.sticker)stickerPaint()});
 /* the album screen: a panel per set, its tiles */
 function albumHtml(){var play=profileNow().style==="playful",c=albumCount();
-  var tile=function(p){var got=albumFound(p.id);return'<div class="al-tile'+(got?" got":"")+'" role="img" aria-label="'+esc(got?L(p.name):TXT("album_not_yet"))+'"><span class="al-sq"'+(got?' style="'+tapPicture(p)+'"':"")+'>'+uiIcon(got?"check":"spark")+'</span><small>'+esc(got?L(p.name):L(wallCat(p).name))+'</small></div>'};
+  var tile=function(p){var got=albumFound(p.id);return'<div class="al-tile'+(got?" got":"")+'">'+albumStamp(p,"m")+'<small>'+esc(got?L(p.name):L(wallCat(p).name))+'</small></div>'};
   return'<div class="you al"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("album_title")+'</b><small class="'+compCls("type",["caption"])+'">'+esc(fmt(TXT(play?"album_count_fun":"album_count"),fmtNum(c.got),fmtNum(c.all)))+'</small></div>'+compHtml("iconButton",{icon:"close",aria:TXT("close"),attrs:' data-album="close"'})+'</div>'+
     '<p class="al-intro">'+TXH("album_intro")+'</p>'+albumSets().map(function(x){var n=x.items.filter(function(p){return albumFound(p.id)}).length;
       return compHtml("panel",{kind:"solid",attrs:' data-alset="'+x.s.id+'"',html:'<div class="al-head"><div><b class="'+compCls("type",["title"])+'">'+esc(L(x.s.name))+'</b><small class="'+compCls("type",["caption"])+'">'+esc(L(x.s.where))+'</small></div>'+compHtml("badge",{text:fmt(TXT("album_n_of"),fmtNum(n),fmtNum(x.items.length))})+'</div><div class="al-grid">'+x.items.map(tile).join("")+'</div>'})}).join("")+'</div>'}

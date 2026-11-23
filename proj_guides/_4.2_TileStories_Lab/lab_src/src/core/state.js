@@ -27,7 +27,7 @@ var D={
  wall:{},      /* config.json WallConfigData: the points, the languages, the terms, the audiences */
  words:{},     /* CardStrings.asset (the CardStringTable): core/words.js */
  app:{        /* config.json app settings (W's App tab): the audiences, the times, the onboarding (core/profile.js) */
-  /* what the visitor may change in Settings (W's D.app.settings; App › Settings): guide = the guide's choices in Settings › The guide,
+  /* what the visitor may change in Settings (W's D.app.settings; each switched in its element, App › 1.3 Settings shows them): guide = the guide's choices in Settings › The guide,
      each offered or not; language = Settings › Language (shown with 2 languages or more) */
   settings:{wall:true,sound:true,help:true,guide:{voice:true,speed:true,captions:true,music:true,mascot:false},language:true}},
  blocks:{family:"rise",replay:"every",   /* config.json card_settings: the Block Library */

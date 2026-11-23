@@ -6,9 +6,9 @@
    -lede) and Components/StateView (new; the tiles loader on LookKit's TileRow). */
 var KIT_TYPE={display:T("Lisbon, 1700","Lisboa, 1700"),title:T("Twin-tower church","Igreja de duas torres"),heading:T("Before the earthquake","Antes do terramoto"),
   body:T("A baroque church on the river square, lost in the 1755 earthquake.","Uma igreja barroca na praça do rio, perdida no terramoto de 1755."),label:T("Open the story","Abrir a história"),
-  chip:T("Architecture","Arquitetura"),caption:T("3 walks · 20–40 min","3 passeios · 20–40 min"),eyebrow:T("Religious · lost in 1755","Religioso · perdido em 1755"),labelCaps:T("Condition","Estado"),stat:T("1755","1755"),ornament:T("P","P"),
+  chip:T("Architecture","Arquitetura"),caption:T("3 walks · 20–40 min","3 passeios · 20–40 min"),eyebrow:T("Religious · lost in 1755","Religioso · perdido em 1755"),labelCaps:T("Condition","Estado"),stat:T("1755","1755"),ornament:T("P","P"),question:T("Which king moved the court to the river?","Que rei mudou a corte para o rio?"),
   emptyT:T("Nothing saved yet","Ainda nada guardado"),emptyL:T("Tap the heart on a place to keep it here.","Toque no coração de um lugar para o guardar aqui."),explore:T("Explore the wall","Explorar a parede")};
-var TYPE_ROLES=[["display","Display · 28"],["title","Title · 24"],["heading","Heading · 20"],["body","Body · 16"],["label","Label · 16 bold"],["chip","Chip · 15"],["caption","Caption · 14"],["eyebrow","Eyebrow · 13"],["labelCaps","Label caps · 13 bold, tracked"],["stat","Stat · 34"],["ornament","Ornament · 64"]];
+var TYPE_ROLES=[["display","Display · 28"],["title","Title · 24"],["heading","Heading · 20"],["body","Body · 16"],["label","Label · 16 bold"],["chip","Chip · 15"],["caption","Caption · 14"],["eyebrow","Eyebrow · 13"],["labelCaps","Label caps · 13 bold, tracked"],["stat","Stat · 34"],["ornament","Ornament · 64"],["question","Question · 19"]];
 
 /* a word joined by a hyphen never breaks at its hyphen ("beira-rio", "Sé-Catedral"): the Type roles' rule for every title; takes escaped
    text, returns it with each such word in a no-break span (Unity: TextCore's <nobr> tag) */

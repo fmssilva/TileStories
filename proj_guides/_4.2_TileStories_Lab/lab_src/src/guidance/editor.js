@@ -830,8 +830,8 @@ function gdJokesBlock(){var Pl=D.wall.wallPois||[],p=Pl.filter(function(x){retur
     (ks.length?'<table class="tbl txt gdjkt"><thead><tr><th style="width:24%">Joke</th>'+kWordsHead()+'<th style="width:96px"></th></tr></thead><tbody>'+ks.map(function(k,i){var box=txInputs(k,true);return'<tr><td>'+(i+1)+' · '+esc(L(p.name))+kWordMarks(box)+'</td>'+box+'<td><button class="ubtn sm" type="button" data-gdjkshow="'+pid+'|'+k+'" title="Show it on the wall">&#9656;</button> <button class="del" type="button" data-gdjkdel="'+pid+'|'+i+'">Remove</button></td></tr>'}).join("")+'</tbody></table>':'<div class="note">No joke for '+esc(L(p.name))+': none shows there (never a generic one in its place).</div>')+
     '<div class="btnrow">'+(ks.length<3?'<button class="ubtn sm" type="button" data-gdjkadd="'+pid+'">+ Add a joke</button>':'<span class="uses">3 jokes: the most</span>')+'</div>'+
     '<div class="note">Short and kind, about what is painted there: one line, two at most. A Solemn point never jokes (Fun is off there).</div></div>'}
-on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var f=innerOf(d,"m3");if(!f)return h;var sr=f.querySelector('[data-set="@D.poi.solemn"]'),at=sr&&sr.closest(".row"),b=gdJokesBlock();
-  if(at)at.insertAdjacentHTML("afterend",b);else f.insertAdjacentHTML("afterbegin",b);return d.innerHTML});
+/* the place's jokes, in its Guide script above the steps (guide/tour.js, "gscript.top") */
+on("gscript.top",function(t){return t+gdJokesBlock()});
 /* a point's joke on the wall now (a demo: no memory), the point turned to the middle */
 function gdJkShow(pid,k){var my=gdDemoBegin();gdOnWallNow();var ins=gdItems().filter(function(x){return x.id==="ptjoke:"+pid})[0],t=k?TXT(k):ins?gdLine(ins,false,gdSlots(ins)):"",p=(D.wall.wallPois||[]).filter(function(x){return x.id===pid})[0],nm=p?L(p.name):pid;
   if(!ins||!String(t).trim()){gdChip(nm+": no joke, so none shows (never a generic one)");gdDemoEnd(my,3200);return null}
@@ -1105,7 +1105,7 @@ function gdBeatRow(it){var p="D.guidance.items."+it.id+".",g=gdGroupOf(it),wn=gd
 /* Places › Guide script at a point's own field (round 14: an item's per-point line, the Needs note's link): the tab, the Guide
    script open, the step chosen when the field is a step's, the field in view and marked a moment. t: word, find, jokes, steps, q:<step>,
    guess:<step>, or 1 (the Guide script) */
-function gdScriptGo(t){var q=String(t||"1").split(":"),k=q[0],st=q[1];ui.tab="places";ui.op.m3=true;if(st)ui.sel.gstep=st;else if(k==="1")ui.sel.gstep=ui.sel.gstep||"g1";renderEditor();
+function gdScriptGo(t){var q=String(t||"1").split(":"),k=q[0],st=q[1];ui.tab="places";ui.op.m3=true;if(st){ui.sel.gstep=st;ui.op["gs:"+st]=true}else if(k==="1")ui.sel.gstep=ui.sel.gstep||"g1";renderEditor();
   var sel={word:".gdwbox",find:".gdfindln",jokes:".gdjk",steps:'[data-fo="m3"] > .inner > table.tbl',q:'[data-gdland="q"]',guess:'[data-gdland="guess"]'}[k],el=sel&&ed.querySelector(sel),f=el||ed.querySelector('[data-fo="m3"]');
   if(f){f.scrollIntoView({block:el&&el.getBoundingClientRect().height<innerHeight*0.6?"center":"start"});if(el){el.classList.add("gdland");setTimeout(function(){el.classList.remove("gdland")},2400)}}document.body.dataset.gdland=k+"|"+(el?"found":"m3");return!!el}
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-gdscript]");if(!t)return;e.stopPropagation();gdScriptGo(t.dataset.gdscript)},true);
@@ -1157,7 +1157,7 @@ function gdTqHtml(st){var id=st.id,q=D.tour.tourQ[id],g=D.tour.tourGuess[id],p="
       return'<div class="tqlang"><b>'+l.toUpperCase()+(q.src==="ai"?' '+badge("gdwb","AI draft"):"")+(q.rev&&q.rev[l]?' '+badge("new","REVIEWED"):' '+badge("","NOT REVIEWED: it never plays"))+'</b>'+
         row("Question",kWords(q.q,function(x){return'data-path="'+p+'q.'+x+'"'}),"The question, as the mascot asks it.",true)+
         (q.a||[]).map(function(a,k){return row("Answer "+(k+1),kWords(a,function(x){return'data-path="'+p+'a.'+k+'.'+x+'"'}),"A choice (2 or 3).",true)}).join("")+
-        row("Why",kWords(q.why,function(x){return'data-path="'+p+'why.'+x+'"'})+(ww>12?'<div class="ovflag">'+ww+' words: 12 or fewer.</div>':""),"The line after the answer: 12 words or fewer.",true)+
+        row("Why",kWords(q.why,function(x){return'data-path="'+p+'why.'+x+'"'})+(ww>12?'<div class="ovflag">'+ww+' words: 12 or fewer.</div>':""),"The line after the answer: 12 words or fewer.",true)+pipe("tq.why","",id,l)+
         (flags.length?'<div class="ovflag" role="note">Not in the step\'s text: <b>'+flags.map(esc).join("</b>, <b>")+'</b>. Check each before it ships.</div>':"")+
         '<div class="btnrow"><button class="ubtn sm" type="button" data-tqai="'+id+'|'+l+'">'+(ui.tqBusy===id+"|"+l?"Drafting…":"Draft with AI")+'</button><span class="ovrev">'+onOffKey("data-tqrev",id+"|"+l,!!(q.rev&&q.rev[l]),["Reviewed","Not yet"])+' it can play</span></div></div>'}).join("")+
     row("The right one",pseg(p+"ok",(q.a||[]).map(function(a,k){return String(k)}),(q.a||[]).map(function(a,k){return"Answer "+(k+1)})),"The right answer (the same in each language).",true)+
@@ -1175,8 +1175,8 @@ function gdTqHtml(st){var id=st.id,q=D.tour.tourQ[id],g=D.tour.tourGuess[id],p="
 /* a word in one language (its one cell for the scope bar's audience in the Editor, the visitor's on the phone: services/language.js wordFor) */
 function L1(o,l){return o?String(wordFor(o,l)):""}
 function stepTextIn(st,l){if(st.text)return String(wordFor(st.text,l));var r=byId(D.poi.story,(st.ref||"").slice(2));return r&&r.c&&r.c.text?String(wordFor(r.c.text,l)):""}
-on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var st=ui.sel.gstep&&byId(ui.fullSteps||D.tour.guideSteps,ui.sel.gstep),slot=st&&d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');
-  if(slot&&!/^(intro|teaser|end)$/.test(st.act))slot.insertAdjacentHTML("beforeend",gdTqHtml(st));return d.innerHTML});
+/* a step's own quiz question, at the end of its foldout (Places › the POI › Guide script, guide/tour.js gstepFo) */
+on("gstep.last",function(h,st){return/^(intro|teaser|end)$/.test(st.act)?h:h+gdTqHtml(st)});
 /* Draft with AI: one question from the step's own text, in one language (sampleFn: the published Lab's model; never here offline) */
 function gdTqDraft(id,l){var st=byId(ui.fullSteps||D.tour.guideSteps,id);if(!st)return;if(typeof sampleFn!=="function"||!sampleFn){ui.tqNote="AI is not available here (it runs inside the published Lab).";renderEditor();return}
   ui.tqBusy=id+"|"+l;ui.tqNote="";renderEditor();var lang=aiLanguage(l);
@@ -1263,7 +1263,8 @@ function gdWordHtml(){var H=function(t,s){return'<div class="sub2">'+t+(s?' <spa
   h+=H("Find it on the wall","after a step, a detail on the real wall")+
     '<div class="note gdfindln">'+(fd&&fp?esc("“"+(L(fd.thing)||L(fp.name))+"” ("+L(fp.name)+"), after step "+ai+(gdFindOnWall(fd)?"":" · not on the wall in view now: no find"))+' <button class="ubtn sm gdedited" type="button" data-goto="gd:f:findwall:point">Edited in Guide › Games on the tour › Find it on the wall › The point &#8250;</button>':"No find on this point.")+'</div>';
   return'<div class="tqbox gdwbox">'+h+'</div>'}
-on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var t=d.querySelector('[data-fo="m3"] > .inner > table.tbl');if(!t)return h;t.insertAdjacentHTML("afterend",gdWordHtml());return d.innerHTML});
+/* the place's Don't say it! word, under its Guide script's steps (guide/tour.js, "gscript.end"), before its suggested questions */
+on("gscript.end",function(e){return gdWordHtml()+e});
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.gdwrev)return;e.stopImmediatePropagation();var o=D.tour.tourWord[t.dataset.gdwrev];if(o){o.rev=t.checked;renderEditor()}},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.tour\\.tourWord\\.|D\\.tour\\.tourFind\\.|"));
 /* the demos: the announce at its seam (the word's rows), the game playing in its span, a false tap, the result with the slip played back;

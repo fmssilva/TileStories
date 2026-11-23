@@ -120,11 +120,9 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
     row("Try",'<div class="btnrow"><button class="del" type="button" data-aztry="poke">Poke</button><button class="del" type="button" data-aztry="tickle">Tickle</button><button class="del" type="button" data-aztry="fall">Knock over</button><button class="del" type="button" data-aztry="water">Water break</button><button class="del" type="button" data-aztry="cookie">Cookie</button></div>',
       "On the phone: a tap pokes, three quick taps tickle, a long press knocks the mascot over. They never pause the tour."));
   return d.innerHTML});
-on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var f=innerOf(d,"m3");if(!f)return d.innerHTML;
-  f.insertAdjacentHTML("afterbegin",row("Solemn point",pseg("D.poi.solemn",["false","true"],["No","Yes"]),"A memorial, a church, a tragedy: the mascot keeps a serious face, and no Fun shows on it (Guide › 7.3 Games on the tour and 4 · The mascot speaks up › Fun: no game, no joke, no hunt invitation, no seasonal line; fixed)."));
-  var st=ui.sel.gstep&&byId(D.tour.guideSteps,ui.sel.gstep),slot=st&&d.querySelector('[data-pick="gstep"][data-id="'+cssq(st.id)+'"] + tr.slot td:last-child');
-  if(slot)slot.insertAdjacentHTML("afterbegin",row("The mascot's mood",kSelectTag('data-azmood="'+st.id+'"')+Object.keys(MOODS).map(function(k){return'<option value="'+k+'"'+((st.mood||"smile")===k?" selected":"")+'>'+MOODS[k]+'</option>'}).join("")+'</select>',"The mascot's face during this step."));
-  return d.innerHTML});
+/* the place's Solemn point, first in its Guide script (3.3.1 borrows it), and each step's mood in its foldout (guide/tour.js gstepFo) */
+on("gscript.top",function(t){return row("Solemn point",pseg("D.poi.solemn",["false","true"],["No","Yes"]),"A memorial, a church, a tragedy: the mascot keeps a serious face, and no Fun shows on it (Guide › 7.3 Games on the tour and 4 · The mascot speaks up › Fun: no game, no joke, no hunt invitation, no seasonal line; fixed).")+t});
+on("gstep.first",function(h,st){return h+row("The mascot's mood",kSelectTag('data-azmood="'+st.id+'"')+Object.keys(MOODS).map(function(k){return'<option value="'+k+'"'+((st.mood||"smile")===k?" selected":"")+'>'+MOODS[k]+'</option>'}).join("")+'</select>',"The mascot's face during this step.")});
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.azmood)return;e.stopImmediatePropagation();byId(D.tour.guideSteps,t.dataset.azmood).mood=t.value;azApply()},true);
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-aztry]");if(!t)return;e.stopPropagation();var k=t.dataset.aztry;if(!G.on){startTour()}
   setTimeout(function(){if(k==="poke")azPoke();else if(k==="tickle")azTickle();else if(k==="fall")azFall();else{pauseTour();azMoment(k,function(){resumeTour()})}},G.on?50:900)},true);

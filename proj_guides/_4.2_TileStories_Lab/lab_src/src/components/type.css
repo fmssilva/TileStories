@@ -64,3 +64,6 @@
 .ts-state--empty p{margin:0 0 var(--ts-space-2);font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink-2)}
 /* a hyphenated word kept whole (typeNoBreak) */
 .ts-type--nobr{white-space:nowrap}
+/* the Question role (merge P6.4, M6: one question type for the Knowledge Check, the Poll and the Feedback; Unity: TypeRole.Question):
+   the lede's size in the look's display face, so a question reads as the block's focal line */
+.ts-type--question{display:block;font:600 var(--ts-size-lede)/1.25 var(--ts-font-display);color:var(--ts-ink);text-wrap:balance}

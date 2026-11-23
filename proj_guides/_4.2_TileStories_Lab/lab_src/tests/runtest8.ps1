@@ -1,5 +1,6 @@
 # The self-test, headless: powershell -ExecutionPolicy Bypass -File tests/runtest8.ps1 [-tabs guide,words] [-single] [-minutes 20]
-# No -tabs: every tab, as three walks ONE AFTER ANOTHER (card / guide / places,words,global,app,library,exp), summed (each tab starts from
+# No -tabs: every tab, as four walks ONE AFTER ANOTHER (card / guide / places,global,app,library,exp / words, whose walk also works every
+# tab's texts: the longest, in an Edge of its own), summed (each tab starts from
 # the same state, so the sum is the one walk's result; one walk of every tab, -single, is many times slower: each control costs more the
 # longer a walk runs). The walks never run side by side: three headless Edges at once took a 16 GB laptop into swap until it froze.
 # -tabs walks only those (the texts come with "words"), each tab list in its own Edge profile and files (dom_<tabs>.txt,
@@ -18,15 +19,15 @@ $d = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 if (-not $tabs -and -not $single -and $hash -eq "selftest") {
   & python "$d\tools\serve.py" --ensure | Out-Null
   $me = $MyInvocation.MyCommand.Path; $t0 = Get-Date; $lines = @(); $worst = 0
-  foreach ($t in @("card", "guide", "places,words,global,app,library,exp")) {
+  foreach ($t in @("card", "guide", "places,global,app,library,exp", "words")) {
     $lines += & powershell -ExecutionPolicy Bypass -File $me -tabs $t -minutes $minutes
     if ($LASTEXITCODE -gt $worst) { $worst = $LASTEXITCODE }
     if ($lines -match '^MEMORY:') { break }
   }
   $sum = $lines | Where-Object { $_ -match '^ok=(\d+) behaviour=(\d+) bad=(\d+)' } | ForEach-Object { , [int[]]@($Matches[1], $Matches[2], $Matches[3]) }
-  if (@($sum).Count -ne 3 -or ($lines -match '^TIMEOUT|^no json|^MEMORY:')) { $lines; "INCOMPLETE: a walk did not finish"; exit 1 }
+  if (@($sum).Count -ne 4 -or ($lines -match '^TIMEOUT|^no json|^MEMORY:')) { $lines; "INCOMPLETE: a walk did not finish"; exit 1 }
   $lines | Where-Object { $_ -notmatch 'ProtocolLaunch' }
-  "ok={0} behaviour={1} bad={2} (three walks, one after another, {3:N1} min)" -f ($sum | ForEach-Object { $_[0] } | Measure-Object -Sum).Sum, ($sum | ForEach-Object { $_[1] } | Measure-Object -Sum).Sum, ($sum | ForEach-Object { $_[2] } | Measure-Object -Sum).Sum, ((Get-Date) - $t0).TotalMinutes
+  "ok={0} behaviour={1} bad={2} (four walks, one after another, {3:N1} min)" -f ($sum | ForEach-Object { $_[0] } | Measure-Object -Sum).Sum, ($sum | ForEach-Object { $_[1] } | Measure-Object -Sum).Sum, ($sum | ForEach-Object { $_[2] } | Measure-Object -Sum).Sum, ((Get-Date) - $t0).TotalMinutes
   exit $worst
 }
 $sfx = ""
@@ -61,6 +62,9 @@ if ($m) {
   $o = $j | ConvertFrom-Json; if ($o.pending) { "INCOMPLETE: $($o.pending) had not finished" }
   "ok={0} behaviour={1} bad={2}{3}" -f $o.ok, $o.behaviour, $o.bad.Count, $(if ($tabs) { " (tabs: $tabs)" } else { "" })
   $o.bad | ForEach-Object { "{0} | {1} | {2} = {3} | {4}" -f $_.tab, $_.label, $_.key, $_.v, $_.result } | Select-Object -First 80
+  # what each tab cost (editor/selftest.js stTabStat, selftest-texts.js stwStat): the controls' walk per tab, the texts' per tab and language
+  if ($o.tabs) { $o.tabs.PSObject.Properties | ForEach-Object { "TAB: {0}, {1} controls, {2} elements, {3} s, heap {4} MB" -f $_.Name, $_.Value.controls, $_.Value.dom, $_.Value.s, $_.Value.heapMB } }
+  if ($o.textsBy) { $o.textsBy.PSObject.Properties | ForEach-Object { "TEXTS: {0}, {1} fields, {2} s, heap {3} MB" -f $_.Name, $_.Value.fields, $_.Value.s, $_.Value.heapMB } }
 } elseif ($hash -like "selftest*") { if ($out -match '^TIMEOUT') { "TIMEOUT: $name, the walk still pending after $minutes min" } else { "no json" }; exit 1 }
 "PEAK: $name $peak MB (one renderer), {0:N1} min" -f $took
 if ($peak -gt $budgetMB) { "OVER BUDGET: $name peaked at $peak MB, over the $budgetMB MB budget (a leak?)"; exit 2 }

@@ -46,15 +46,23 @@
 .cond__name{display:block;font:700 var(--ts-size-caption)/1.25 var(--ts-font-body);color:var(--ts-ink)}
 
 .ubtn2{appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-3) var(--ts-space-3);font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);min-height:var(--ts-touch-target)}
-.chosen__line{display:block;margin-top:var(--ts-space-2);font:600 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
+/* the line a pick leaves (M2, merge P6.4): a ✓ on the accent and its words */
+.chosen__line{display:flex;align-items:center;gap:var(--ts-space-2);margin-top:var(--ts-space-3);font:600 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink)}
+.chosen__line .ts-icon{flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size);padding:var(--ts-chosen-border);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent)}
 .fmt{font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-ink-2);margin-top:var(--ts-space-2)}
 /* the Audio Guide's chapters (merge P6.0, H3): List rows (the list component, each row the 48 pt target) or Chips on a scrolling row */
 .achap{margin-top:var(--ts-space-3)}.achap__label{display:block;font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);text-transform:uppercase;letter-spacing:var(--ts-open-eyebrow-tracking);color:var(--ts-ink-2);margin-bottom:var(--ts-space-1)}
 .achap .ts-row{min-height:var(--ts-touch-target);cursor:pointer}
 .kq--tf .kq__q{background:var(--ts-surface-2);border-radius:var(--ts-radius-card);padding:var(--ts-space-5) var(--ts-space-4);font-family:var(--ts-font-body)}
 .kq__hint{display:block;color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);margin-top:var(--ts-space-2)}
-.kq__score{display:block;font:700 var(--ts-size-lede)/1.2 var(--ts-font-display);margin:0 0 var(--ts-space-2)}
-.collect{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-3)}.collect .ts-btn{flex:1 0 100%}.collect div{flex:1}.collect small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}.stamp{color:var(--ts-family-play);flex:none;width:var(--ts-icon-button-l);height:var(--ts-icon-button-l)}.stamp svg{width:100%;height:100%}
+.kq__prog{margin-bottom:var(--ts-space-3)}
+.kq__score{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--ts-space-2);margin:0 0 var(--ts-space-2)}.kq__score small{font-size:var(--ts-size-heading);color:var(--ts-ink-2)}
+/* Collect (merge P6.4): the place's Stamp, its name, the album's count and bar, the button; Stamp: centred and large, Row: the stamp beside */
+.collect{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--ts-space-3) var(--ts-space-4)}
+.collect .ts-btn{grid-column:1 / -1}.collect .ts-btn + .ts-btn{margin-top:calc(var(--ts-space-3) * -1)}
+.collect__text{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
+.collect--stamp{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.collect--stamp .collect__text{width:100%;align-items:center}.collect--stamp .ts-progress{align-self:stretch}
 .stars{display:flex;gap:var(--ts-space-1)}
 .placear .arstill{height:calc(var(--ts-choice-picture) + var(--ts-space-5));margin-bottom:var(--ts-space-3)}.arfocal{display:block;width:100%;appearance:none;border:0;border-radius:var(--ts-radius-card);background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-chip)/1 var(--ts-font-body);padding:var(--ts-space-4);min-height:var(--ts-touch-target);margin:var(--ts-space-2) 0;box-shadow:var(--ts-shadow-ring)}.placear small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}
 /* the Wall Locator (merge P6.0, H5): the wall's places on a strip at their positions along the wall; this place's mark lit, its name a child

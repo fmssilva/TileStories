@@ -64,7 +64,8 @@ var KWORDS={
  /* the sources as an editorial footnote: author, title, year, how sure (Verified / Draft) and what the card took from each (P6.3) */
  "sources":{n:6,list:[{author:"Ayres de Carvalho",title:"D. João V e a arte do seu tempo",year:"1962",conf:"v",use:T("The palace's rooms and its library.","As salas do paço e a sua biblioteca.")},
    {author:"George Kubler",title:"Portuguese Plain Architecture",year:"1972",conf:"d",use:T("The river front and the Torreão.","A frente ribeirinha e o Torreão.")}]},
- "poll":{q:T("Should the opera house be rebuilt?","Devia a ópera ser reconstruída?"),choices:[T("Yes","Sim"),T("No","Não"),T("Only as a museum","Só como museu")]},
+ /* the votes the others cast so far (the app's count from its server; the Lab's sample), one per answer: the results after a vote */
+ "poll":{q:T("Should the opera house be rebuilt?","Devia a ópera ser reconstruída?"),choices:[T("Yes","Sim"),T("No","Não"),T("Only as a museum","Só como museu")],votes:[412,268,190]},
  "status":{year:"1755"},
  "compare_points":{points:[T("Ribeira Palace","Paço da Ribeira"),T("Lisbon Cathedral","Sé de Lisboa")],steps:["lost","altered"]},
  /* Related's hand-picked places, by their keys on the wall (Same category and Nearest come from the wall's places: card/blocks.js

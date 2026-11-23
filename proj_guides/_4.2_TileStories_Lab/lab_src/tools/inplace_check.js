@@ -3,8 +3,8 @@
 // there. So no Editor drawing draws the same list twice, once as a table's rows and once as foldouts: within one drawing (a function,
 // an edPart, a joiner), a list walked by .map / .forEach whose step writes a table row ("<tr") and walked again by a step that makes a
 // foldout (fo(...)) is a summary table above its accordion, and fails the build, named by its file and line. Strict, 0 allowed.
-// It also counts, for the record, the tables whose picked row opens a slot under it ("<tr class=\"slot\""): the older pattern the
-// Editor folds into accordions (EDITOR_INDEX §0.1); they are listed, not failed. INPLACE_SRC=<dir> reads another copy of src/
+// It also fails a table whose picked row opens a slot under it ("<tr class=\"slot\""): the older pattern the Editor folded into
+// accordions (EDITOR_INDEX §0.1); 0 allowed, each named by its file and line. INPLACE_SRC=<dir> reads another copy of src/
 // (tests/test12g's [inplace]).
 const fs = require('fs'), path = require('path');
 let acorn; try { acorn = require(process.env.ACORN || 'acorn') } catch (e) { console.log('inplace_check.js needs acorn: npm install in lab_src/. ' + e.message); process.exit(2) }
@@ -62,6 +62,6 @@ function steps(ast) { walk(ast, n => { if (n.type === 'CallExpression' && n.call
   });
 })(SRC);
 twice.forEach(c => console.log(`src/${c[0]}:${c[1]} ${c[2]}`));
-console.log(`${twice.length ? 'FAIL' : 'ok  '} in place: ${twice.length} lists drawn twice (a table and its accordion) in ${drawings} drawings of ${files} modules (allowed 0); ${slots.length} tables with a picked row's slot` +
+console.log(`${twice.length || slots.length ? 'FAIL' : 'ok  '} in place: ${twice.length} lists drawn twice (a table and its accordion) in ${drawings} drawings of ${files} modules (allowed 0); ${slots.length} tables with a picked row's slot (allowed 0)` +
   (slots.length ? ` (${slots.map(s => 'src/' + s[0] + ':' + s[1]).join(', ')})` : ''));
-process.exit(twice.length ? 1 : 0);
+process.exit(twice.length || slots.length ? 1 : 0);

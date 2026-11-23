@@ -7,7 +7,7 @@ function storyRowsHtml(){var t=note("The Story's page · "+D.poi.story.length+" 
   /* each row's tags (EDITOR_INDEX §1.4 "Shown"): its Shown row first in its foldout, the passive chip on its line, the line dimmed with
      its reason when the scope bar leaves it out (editor/kit.js kTags) */
   var tagged=function(r,h){var it=tagItem("r:"+r.id);return it&&kTagWhy(it)?kTagDimFo(h):h},marks=function(r){var it=tagItem("r:"+r.id);return it?" "+kTagMarks(it):""},
-    shown=function(r){var it=tagItem("r:"+r.id);return it?kTagsRow(it,"r:"+r.id):""};
+    shown=function(r){var it=tagItem("r:"+r.id);return(it?kTagsRow(it,"r:"+r.id):"")+(r.kind==="heading"?"":kTopicsRow("r:"+r.id))};
   D.poi.story.forEach(function(r,i){
    if(r.pattern){var p=patternById(r.pattern);
      t+=tagged(r,fo("sr:"+r.id,(i+1)+'. <span class="kicon p">Pt</span><b>'+(p?esc(p.name):'<span class="missing">(missing)</span>')+'</b> <span class="sub">· block layout · '+(p?p.rows.length:0)+' slots</span>'+marks(r),null,function(){
@@ -43,11 +43,11 @@ function nestEnsure(b){var p=b.pattern?patternById(b.pattern):null,n={};if(p)p.r
    pictures' home, an embedded block's words) and Move earlier / later / Delete */
 function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b)),asB=function(v,map){return "As the block ("+(map[v]||v)+")"},hostOf=D.blocks.patterns.filter(function(p){return p.host===b.kind});
   var title=cardThumb(b)+' '+(i+1)+'. <b>'+esc(blockKindName(b.kind))+'</b>'+(b.pattern?' <span class="uses">· '+esc((patternById(b.pattern)||{}).name||"(missing)")+'</span>':'')+' <span class="sub">· '+esc(sec?L(sec.name):"(missing)")+(b.grp!=="inherit"?" *":"")+(b.kind==="story"?" · its page, "+D.poi.story.length+" rows":"")+'</span>';
-  /* its tags (EDITOR_INDEX §1.4 "Shown"): the Shown row first, the passive chip on its line, dimmed with the reason when the scope bar
-     leaves it out */
+  /* its tags (EDITOR_INDEX §1.4 "Shown"): the Shown row first, then its Topics (audiences/lenses.js kTopicsRow), the passive chip on
+     its line, dimmed with the reason when the scope bar leaves it out */
   var it=tagItem("b:"+b.id);if(it)title+=" "+kTagMarks(it);
   var h=fo("cb:"+b.id,title,null,function(){
-    var x=(it?kTagsRow(it,"b:"+b.id):"")+row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
+    var x=(it?kTagsRow(it,"b:"+b.id):"")+kTopicsRow("b:"+b.id)+row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
       row("Entrance",sel("cb.enter",[["inherit",asB(d.enter,{family:"Family's"})]].concat(motionOpts("entrance",true)),b.enter),"How its preview comes into view.")+
       row("Tap",seg("cb.tap",["inherit","page","expand","nothing"],[asB(d.tap,{page:"page",expand:"expand",nothing:"nothing"}),"Open its page","Expand here","Nothing"],b.tap),"What a tap on its preview does.")+
       (eff(b,"tap")==="page"?row("Open Row",seg("cb.orow",["inherit","plain","nudge","shine"],[asB(d.orow,{}),"Plain","Nudge","Shine"],b.orow),"The words inviting the tap, and their motion."):"")+
@@ -95,8 +95,9 @@ on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h
     if(fl){var bd=D.card.blockDefs[b.kind]||{},k=KOPT[b.kind]||[],lk=k.filter(function(o){return o[0]==="look"})[0],x="",p="D.poi.card."+i+".";
       var tr=Array.prototype.filter.call(fl.querySelectorAll(":scope > .row"),function(r){return(r.querySelector("label")||{}).textContent==="Tap"})[0];
       if(tr)tr.outerHTML=row("Tap",bd.page?pseg(p+"tap",["inherit","page","orow","expand","nothing"],["As the block ("+bd.tap+")","Open its page","Only the Open Row","Expand here","Nothing"]):pseg(p+"tap",["inherit","expand","nothing"],["As the block ("+bd.tap+")","Expand here","Nothing"]),"");
+      /* a look picked per block only where the kind has more than one (an element with one named style offers no choice) */
       if(lk){var ch=typeof lk[2]==="string"?(D.blocks.styles[lk[2].slice(3)]||[]).map(function(st){return[st.id,st.name]}):lk[2].map(function(v,j){return[v,lk[3][j]]}),dv=kopt(b.kind,"look"),dn=(ch.filter(function(c){return c[0]===dv})[0]||[0,dv])[1];
-        x+=row("Look",psel(p+"k_look",[["inherit","As the block ("+dn+")"]].concat(ch)),"This block's look on this card only.")}
+        if(ch.length>1)x+=row("Look",psel(p+"k_look",[["inherit","As the block ("+dn+")"]].concat(ch)),"This block's look on this card only.")}
       if(b.kind==="story")x+=row("Preview",pseg(p+"preview",["inherit","auto","custom"],["As the block ("+kopt("story","preview")+")","Automatic","Custom"]),"Custom: pick the rows in 2 · Pages › Story › Preview rows.");
       x+=row("Frame",pseg(p+"frame",["inherit","normal","featured","quiet"],["As the block ("+bd.frame+")","Normal","Featured","Quiet"]),"Cards style only.")+
         row("Reading time",pseg(p+"minsMode",["auto","hand"],["Automatic","Set by hand"]),"Automatic: 200 words a minute, a picture 10 s (6 s in a carousel), a video 30 s.")+(b.minsMode==="hand"?row("Minutes",pslider(p+"mins",1,120,1),"",true):"");

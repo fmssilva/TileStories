@@ -36,3 +36,16 @@ componentDef("tile",{name:"Tile",family:"lists",cls:"ts-tile",unity:"TileView (n
   // p: {pic, name, line}
   html:function(p){return'<button type="button" class="'+compCls("tile")+'"><span class="ts-tile__pic" style="background-image:url('+p.pic+')"></span><span class="ts-tile__text"><b>'+esc(p.name)+'</b><small>'+esc(p.line)+'</small></span></button>'},
   kit:function(){return kitRow("Nearby",compHtml("tile",{pic:mediaSrc("media:paco_gallery_2"),name:L(KIT_LIST.square),line:L(KIT_LIST.away)})+compHtml("tile",{pic:mediaSrc("media:paco_gallery_3"),name:L(KIT_LIST.tower),line:L(KIT_LIST.tower2)}),"col")}});
+/* ----- Stamp (merge P6.4, M2: the album's stamp, the wall's tile): one place of the visitor's collection as a square tile of the wall
+   itself (the place's own crop of the wall's picture, world/on-tap.js tapPicture), drawn by every part that shows a collected place: the
+   album's grid, the sticker of a new find and the card's Collect block. Collected: the tile in full, its frame the accent and a ✓ seal at
+   its corner. Not yet: an empty slot on the hair line with the place's category symbol (2.1), never its picture. Sizes: s (the sticker's
+   thumb), m (fills its cell: the album), l (a hero tile: Collect). Unity: StampView (new; the wall's texture through a UV rect, the
+   seal a child VisualElement) ----- */
+componentDef("stamp",{name:"Stamp",family:"lists",cls:"ts-stamp",unity:"StampView (new): the place's tile of the wall texture (a UV rect), its frame, the ✓ seal; empty: the dashed slot and the category's VectorGlyph",
+  props:[["picture","the place's crop of the wall (tapPicture)"],["collected","full tile, accent frame, ✓ seal / an empty slot"],["symbol","the category's glyph on an empty slot"],["size","s / m / l"]],
+  // p: {style (the picture's css), got, symbol, size, label (its words for screen readers)}
+  html:function(p){var got=!!p.got;return'<span class="'+compCls("stamp",[p.size||"m"])+(got?" ts-stamp--got":"")+'" role="img" aria-label="'+esc(p.label||"")+'"'+(got&&p.style?' style="'+p.style+'"':"")+'>'+
+    (got?'<span class="ts-stamp__seal">'+uiIcon("check")+'</span>':uiIcon(p.symbol||"spark"))+'</span>'},
+  kit:function(){var pl=D.wall.pois.filter(function(x){return x.id==="ribeira_palace"})[0];
+    return kitRow("Collected and not yet (the album, the sticker, Collect)",(pl?compHtml("stamp",{style:tapPicture(pl),got:true,size:"l",label:L(pl.name)}):"")+compHtml("stamp",{symbol:"church",size:"l",label:TXT("album_not_yet")})+(pl?compHtml("stamp",{style:tapPicture(pl),got:true,size:"s",label:L(pl.name)}):""),"row")}});

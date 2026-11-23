@@ -1,48 +1,52 @@
-# Plan tracker: Lab round P6.3 (the Stories, Visit and Navigation blocks designed anew; the Editor edits in place)
+# Plan tracker: Lab round P6.4 (the Play and Community blocks designed anew; the Editor's in-place leftovers; a lighter self-test)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P6.3". HEAD 3c379b0 briefs it. Model: calls 70 d, 73, 75
-(`_4.2_Lab_Merge_Plan.md`), EDITOR_INDEX §0.1 "Edit in place, next to the thing", `design_review/blocks_3.html`, `vocabularies_2.html`.
-Scratch: `...scratchpad\p63\` (before: `p63\before\`, HEAD on 8644 from `p63\head\`; after: `p63\after\`; runs: `p63\runs\`).
-Order (brief): B, then C, then A, then D. Feature tests only; one timed run at a time, power / CPU / memory checked first.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P6.4". HEAD 7b795e0 briefs it. Model: calls 70 d, 73, 75, 77
+(`_4.2_Lab_Merge_Plan.md`), EDITOR_INDEX §0.1, `p63\HANDOFF.md`, `design_review/blocks_4.html`, `p60\P6_PLAN.md` (M2, M6, M13).
+Scratch: `...scratchpad\p64\` (HEAD built in `scratchpad\h4\` for 8644; before: `p64\before\`; after: `p64\after\`; runs: `p64\runs\`).
+Order (brief): C.2, then B, then A, then C.1. Feature tests only; one Edge at a time, every self-test through `tests/runtest8.ps1`,
+free memory > 3 GB and CPU < 40 % checked before each timed run (`p64\runs.sh`).
 
 ## Homes
-- B: `core/theme.js` (the steps' colours are Unity's status roles `--ts-status-0..4` plus a proposed deep red `--ts-status-5` and the
-  symbol's `--ts-on-status`, per mode; `--ts-alpha-faint` for Lost's line); `world/places.js`
-  (each condition step's `colour` names a role; `OUTLINE_LINES` gains a fifth style, Faint and broken, Lost's); `world/world.js` (the
-  badge disc and the ring read them); `card/blocks.js` (Status's badge takes the colour; Status reads `pointPlace().status`, the block
-  keeps only its year); `card/hero.js` (the Header's line: the place's category from 2.1 with its symbol, and its step); `editor/world-rows.js`
-  (2.4 row's Colour).
-- C: `editor/world-rows.js` (2.1 / 2.4: the accordion is the table); `editor/card-tab.js` + `card/sections.js` (a Section row in each 4.3
-  block; 4.2 lists its blocks as links); `editor/app-tab.js` (1.1 audiences / visit lengths one accordion each; Style and Mode move to 1.2
-  Theme and mode); `editor/marker-tab.js` (3.3.7: one accordion per block, placement + content + its page, the embedded block's words in
-  place); `editor/words-tab.js` (8.1 one accordion per language; 8.2 terms as accordions); `audiences/lenses.js` (3.3.10: Topics row in
-  each block / row / step); `tools/inplace_check.js` (the new build check, in `build.py`'s CHECKS).
-- A: `card/blocks.js` KPREV (Timeline, Dialogue, Today Map, Related, Practical Info, Sources, Contents) on the components
-  (`components/*`), CSS in `card/blocks.css` on tokens only; new options in KOPT; `core/content.js` KWORDS (PT words, place words);
-  `blocks/registry.js` (parts, own); `tools/block_ratchet.json` (Dialogue reuse 3 -> 0).
-- D: the Header's thumbnail on 4.3 (`libThumb`); the ✦ and the hero title (`world/guide-button.js` / `card/hero.js`).
-- Tests: `tests/test12g.js` (a section per block; [badge] [status] [inplace]) + MUTATE; self-tests card and global; test12f; test12d.
+- C.2: `editor/selftest.js` (a throwing control is an ERROR result, the walk goes on; the before-signature drawn once per context,
+  stBefore; each tab's cost in the JSON), `editor/selftest-texts.js` (the same per pass), `tests/runtest8.ps1` (prints TAB / TEXTS lines).
+- B.1: `audiences/lenses.js` (kTopicsRow; 3.3.10 = refs to 4.7 + tagged count with links; 4.7 topics one foldout each),
+  `editor/marker-tab.js` (Topics in each block / story row foldout), `guide/tour.js` (in each step).
+- B.2: `editor/app-tab.js` (APP_SET_ROWS with homes, appSetRow, edPart set:*; Settings shows = refs), `editor/tree.js` (7.1 parts, 1.3
+  Onboarding), `editor/app-main.js` (On the wall), `editor/card-tab.js` (sound in 1.4), `editor/words-tab.js` (language in 8.1).
+- B.3: `guide/tour.js` (gstepFo: one foldout per step; pipes gscript.note/top/list/end, gstep.line/first/words/last), the joiners in
+  `guide/autotour.js`, `guide/focus.js`, `guide/person.js`, `guide/tell-more.js`, `mascot/azu2d.js`, `guidance/editor.js`,
+  `guide/dock.js`, `guide/game-ask.js` (tq.why); `tools/inplace_check.js` (slot tables: a ratchet at 0).
+- B.4: `editor/app-tab.js` appFonts (each face row holds its Aa and key; no tables).
+- B.5: `editor/global-tab.js` FIND_ROWS (2.6's Search box, Filters button, Wall mini-map each with its switches), `editor/app-main.js`
+  (1.3 Main AR: a reference row), `editor/texts.js` (COMP g:10m).
+- A: `card/blocks.js` KPREV (Knowledge Check, Poll, Collect, Feedback) on the components; `components/*` (a Stamp part for the album, its
+  sticker and Collect); `core/content.js` KWORDS; `blocks/registry.js`; `screen/album.js`.
+- C.1: `media/stage.js` / `world/world.js` (the wall's 3D object under the card's sheet).
+- Tests: `tests/test12h.js` (+ MUTATE), test12g; the full self-test once.
 
 ## Steps
-- [x] S0 before captures on 8644: the 7 blocks x 4 looks (PT, L), marks sheet, Status, Header, the Editor nodes.
-- [x] S1 B: colour roles + step colour; badge disc + Status badge; Lost's own line; Status reads the place; Header reads 2.1.
-- [x] S2 C: 2.1 / 2.4 accordions; 4.2 / 4.3 Section row; 1.1 / 1.2 Style and Mode; 3.3.7 one accordion per block (the Header's and the
-      Story's page in place, Ends with + the embedded quiz's words); 1.1 audiences / visit lengths; 8.1 languages; 8.2 terms.
-- [ ] S2b C, left in `p63\HANDOFF.md` (budget): 3.3.10 Lenses' Topics rows, 1.3 Settings' switches, 4.7 topics, 1.2 Fonts' tables, 1.3 Main AR's finding
-      switches, the Guide script's step table (guide/tour.js:178).
-- [x] S3 C: `tools/inplace_check.js` at 0, in the build.
-- [x] S4 A: each block, its bold version written, then built; its options kept with their ▶.
-- [x] S5 D: the Header's thumbnail drawn; the ✦ over the hero title not reproduced (frames in `p63rames\`, HANDOFF).
-- [x] S6 look: after captures, mosaics, judged; fixes.
-- [x] S7 tests: test12g + MUTATE; self-tests card, global; test12f; test12d.
-- [x] S8 docs: EDITOR_INDEX v2.15.0, PROTOTYPE_STRUCTURE, README, merge plan "P6.3 done", this tracker.
-
-## Results
-- Build: every check at 0; the in-place check 0 lists drawn twice (1 slot table listed, guide/tour.js:178); blocks' [reuse] 4 -> 1
-  (Dialogue 3 -> 0; Place In AR 1 left for P6.5); literal 0.
-- test12g 20/20 (94 s); MUTATE=1 13 red, one or more in every section but [embed], whose mutation was fixed: MUTATE=embed 1 red.
-- test12f 18/18 and test12d 11/11 after bringing them to call 75's rules (each step its colour, Lost's own line, Status reads the place,
-  Related's new cards); the Detail Card self-test ok=914 behaviour=86 bad=0; the Marker Config self-test ok=1012 behaviour=7 bad=0.
-- Captures: `p63efore\`, `p63fter\` (mosaics `p63fter\M_*.png`), the card opening `p63rames\`.
-- Left: `p63\HANDOFF.md`.
-
+- [x] S0 build at 0 at HEAD; HEAD built for 8644 (`scratchpad\h4`).
+- [x] S1 C.2 measured: `-tabs places` hung (an uncaught error in one control stopped the slices: TIMEOUT); fixed (ERROR result, walk goes
+      on) -> 17 s, 658 MB; 11 bad found (Open Row, Look, pt9's Block layout, 3 media rows' demos).
+- [x] S1b C.2: the 11 places bads fixed (Story's Open Row in the signature; a one-style Look not offered; pt9's twin renamed pt11; the Then
+      & now rows' demos; open_block_button drawn by no kind on the card); the group walk measured per tab and per texts pass (11.6 min, 1740 MB:
+      the texts walk ~10 min, words 281 s, guide 194 s); the signature compares its views first (sigChanged); the runner's fourth walk
+      (words, with the texts); gc() between slices under the runner (the renderer grew while the JS heap stayed ~100 MB).
+- [x] S1c C.2: `-tabs words` re-measured (first try stopped by hand at 2.3 GB free, near the guard): with gc() 2051 -> 1383 MB, bad=0, 11.2
+      min; then the Editor out of the layout while worked and a field whose miss is never a fault judged on the views alone.
+- [x] S2 B.3 the Guide script one foldout per step, its hooks joined by name; the in-place check fails a slot table (0).
+- [x] S3 B.1 Topics rows (block, story row, step), 3.3.10 refs + tagged links, 4.7 topics as foldouts.
+- [x] S4 B.2 Settings' switches in their elements; Settings shows (read only).
+- [x] S5 B.4 Fonts folded into the face rows.
+- [x] S6 B.5 the finding parts' switches in 2.6.
+- [x] S7 before captures on 8644 (the four blocks x 4 looks, PT, L; the Editor nodes 1.2 Fonts, 1.3 Settings / Main AR, 2.6, 3.3.7, 3.3.8,
+      3.3.10, 4.3, 4.7, 7.1).
+- [x] S8a A built (Question role, Stamp component, thumb icons, Poll results, Collect stamp, Feedback icons; options Progress, Results, Look).
+- [x] S8 A: look (before / after / picked captures, mosaics `p64\mos\M_*.png`), fixes (the Poll's votes data, Collect's count after Add).
+- [x] S9a C.1 built: the wall's model canvas and its label inserted before #scr (media/model.js).
+- [x] S9 C.1 frames (`p64rames_before\`, `p64rames_after\`, `p64\mos\F.png`): no 3D over the hero after.
+- [x] S10 look: Editor nodes after (`p64fter\ed_*.png`, `p64\mos\E1.png`, `E2.png`), judged; two sub lines fixed.
+- [x] S11a tests: test12h 15/15, MUTATE=1 10 red (every section); test12g 21/21.
+- [x] S11b the full self-test: bad=0, 8.2 min; walks card 1.4 min / 482 MB, guide 1.7 / 391, places+global+app+library+exp 2.0 / 791,
+      words with the texts 3.1 / 840 (each under 1.5 GB).
+- [x] S12 docs: EDITOR_INDEX v2.16.0, PROTOTYPE_STRUCTURE, README, merge plan "P6.4 done", this tracker.

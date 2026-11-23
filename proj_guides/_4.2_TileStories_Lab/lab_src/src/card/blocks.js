@@ -43,9 +43,11 @@ ph.addEventListener("click",function(e){var j=e.target.closest&&e.target.closest
 /* a chosen state after a tap (M2): the visitor's pick on a Poll, a Feedback, a Collect, this visit (ui.chosen[block id]); the block is drawn
    again with it (Choice's selected, the icon button's selected, the Button's done state) and its line (Thank you) */
 function chosenOf(id){var v=(ui.chosen||{})[id];return v==null?-1:v}
+// the line a pick leaves (M2): a ✓ of the icon set and its words (Poll's thanks and votes, Feedback's thanks)
+function chosenLine(t){return'<small class="chosen__line">'+uiIcon("check")+'<span>'+esc(t)+'</span></small>'}
 ph.addEventListener("click",function(e){var t=e.target,box=t.closest&&t.closest("[data-chosen]"),pk=box&&t.closest("[data-pick]");if(!pk||!box.contains(pk))return;
   var id=box.dataset.chosen,b=D.poi.card.concat(LAB.demoCard).filter(function(x){return x.id===id})[0];if(!b||chosenOf(id)>=0&&b.kind!=="feedback"&&b.kind!=="sources")return;
-  (ui.chosen=ui.chosen||{})[id]=+pk.dataset.pick;box.outerHTML=KPREV[b.kind](b)});
+  (ui.chosen=ui.chosen||{})[id]=+pk.dataset.pick;if(b.kind==="collect"){var pl=pointPlace(b.point);if(pl)albumFind(pl.id)}box.outerHTML=KPREV[b.kind](b)});
 /* nested rows (call 68): a placed block's layout (b.pattern, a block layout of Blocks › Block layouts) drawn after its preview, each row an
    element, a component or another block (one level: BLOCK_NEST_MAX, the build's [nest]); an embedded block is drawn whole, its own look and
    its own gestures, inside data-nest so no tap in it reaches its host (phone/shell.js). Unity: a BlockView holding child VisualElements */
@@ -92,7 +94,10 @@ var KOPT={
  "knowledge_check":[["qtype","Question type",["multi","tf","pic"],["Multiple choice","True or false (swipe)","Picture choice"],"How every question of the block asks.","multi"],
    ["appears","Appears",["card","read"],["With the card","After the card is read"],"After the card is read: it shows once the visitor has seen most of the card.","card"],
    ["score","Score",["none","end"],["None","At the end"],"At the end: \"3 of 4 right\" after the last question. Never a penalty.","none"],
-   ["retry","Retry",["false","true"],["Off","On"],"Try again after the last question; children and groups want a second go.","false",1]],
+   ["retry","Retry",["false","true"],["Off","On"],"Try again after the last question; children and groups want a second go.","false",1],
+   ["progress","Progress",["bar","words"],["Segments","Words"],"Segments (the default): one segment per question over the question, the answered ones filled, and its count (Progress, App › 1.2). Words: “Question 1 of 3” as a small line.","bar"]],
+ "poll":[["results","Results",["bars","none"],["Bars after a vote","Thank you only"],"Bars after a vote (the default): once the visitor has voted, every answer shows its share as a bar with its percent (Choice's result), theirs keeping its ✓, and how many voted. Thank you only: their answer stays chosen with a thank-you, no shares.","bars"]],
+ "collect":[["look","Look",["stamp","row"],["Stamp","Row"],"Stamp (the default): this place's stamp large (its tile of the wall once in the album), the album's count as a bar and the button. Row: a small stamp beside the count, the button under them.","stamp"]],
  "feedback":[["answer","Answer with",["thumbs","stars"],["Thumbs","Stars"],"Thumbs: Helpful / Not helpful. Stars: 1 to 5. One answer, kept on the device.","thumbs"]],
  "place_in_ar":[["dist","Distance from the wall (cm)",[0,200,1],null,"How far in front of the wall the model stands.",10],
    ["size","Size",["real","height","times"],["Real size","A set height","Times the marker"],"How large the model stands in the room.","real"],
@@ -198,11 +203,13 @@ function wordIn(o,lang,aud){return o==null?"":typeof o==="string"?nameFill(o,lan
    visitor's answers this visit: ui.kq[block id] (the card and the page share them). Unity: KnowledgeCheckBlockView on ChoiceView, its
    questions list and each question's explanation */
 function kqQuestions(w){return[{q:w.q,choices:w.choices||[],ok:w.ok||0,why:w.why,pics:w.pics}].concat(w.more||[])}
-function kqHtml(w,id,qt){var qs=kqQuestions(w),n=qs.length,st=(ui.kq||{})[id]||{i:0,sel:-1,right:0},q=qs[Math.min(st.i,n-1)],ans=st.sel>=0,ok=q.ok||0,last=st.i>=n-1;
+function kqHtml(w,id,qt){var qs=kqQuestions(w),n=qs.length,st=(ui.kq||{})[id]||{i:0,sel:-1,right:0},q=qs[Math.min(st.i,n-1)],ans=st.sel>=0,ok=q.ok||0,last=st.i>=n-1,
+    of=n<2?"":kopt("knowledge_check","progress")==="words"?'<small class="kq__of">'+esc(fmt(TXT("knowledge_question_of"),st.i+1,n))+'</small>':
+      compHtml("progress",{form:"segments",n:st.i+1,m:n,label:TXT("knowledge_question_of").replace("{0}","{n}").replace("{1}","{m}"),hook:"kq__prog"});
   var line=function(r){return TXT(r?"knowledge_correct":"knowledge_wrong")+(q.why?" "+L(q.why):"")},foot="";
   if(ans&&!last)foot=compHtml("button",{label:TXT("knowledge_next"),kind:"tonal",attrs:" data-kqnext"});
-  else if(ans){if(kopt("knowledge_check","score")==="end")foot='<b class="kq__score">'+esc(fmt(TXT("quiz_score"),st.right,n))+'</b>';if(kopt("knowledge_check","retry")==="true")foot+=compHtml("button",{label:TXT("quiz_retry"),kind:"outline",attrs:" data-kqretry"})}
-  return'<div class="kq'+(qt==="tf"?" kq--tf":"")+'" data-kq="'+esc(id||"")+'">'+(n>1?'<small class="kq__of">'+esc(fmt(TXT("knowledge_question_of"),st.i+1,n))+'</small>':"")+'<b class="kq__q">'+esc(L(q.q))+'</b>'+
+  else if(ans){if(kopt("knowledge_check","score")==="end")foot='<div class="kq__score"><b class="'+compCls("type",["stat"])+'">'+esc(fmtNum(st.right))+'<small>/'+esc(fmtNum(n))+'</small></b><span class="'+compCls("type",["caption"])+'">'+esc(fmt(TXT("quiz_score"),st.right,n))+'</span></div>';if(kopt("knowledge_check","retry")==="true")foot+=compHtml("button",{label:TXT("quiz_retry"),kind:"outline",attrs:" data-kqretry"})}
+  return'<div class="kq'+(qt==="tf"?" kq--tf":"")+'" data-kq="'+esc(id||"")+'">'+of+'<b class="kq__q '+compCls("type",["question"])+'">'+esc(L(q.q))+'</b>'+
     compHtml("choice",{layout:qt==="tf"?"tf":qt==="pic"?"grid":"list",items:q.choices.map(function(c,i){return{text:L(c),pic:q.pics?mediaSrc(q.pics[i]):"",attrs:(i===ok?' data-ok="1"':"")+' data-kqa="'+i+'"'}}),sel:ans?st.sel:-1,correct:ans?ok:null,explain:ans?[line(true),line(false)]:null})+
     (qt==="tf"&&!ans?'<small class="kq__hint">'+TXH("knowledge_swipe_hint")+'</small>':"")+(foot?'<div class="kq__foot">'+foot+'</div>':"")+'</div>'}
 /* a quiz block's words wherever it is drawn (the card, the demo card, a point's card, its page) and its question type's own (True or false,
@@ -308,14 +315,30 @@ var KPREV={
  "panorama_360":function(b){return renderEl("panorama",kstyle("panorama_360","panorama"),b&&b.c?Object.assign({key:b.id},b.c):{},0,true)},
  "audio_guide":function(b){return renderEl("audio",kstyle("audio_guide","audio"),{},0,true)+chaptersHtml(kopt("audio_guide","chapters"),kindWords(b,"audio_guide").chapters)},
  "knowledge_check":function(b){var id=b&&b.id||"";return kqHtml(kqWordsOf(id),id,kopt("knowledge_check","qtype"))},
- "poll":function(b){var pw=kindWords(b,"poll"),id=b&&b.id||"",sel=chosenOf(id);
-   return '<div class="poll" data-chosen="'+esc(id)+'"><b class="kq__q">'+esc(L(pw.q))+'</b>'+compHtml("choice",{items:(pw.choices||[]).map(function(c,i){return{text:L(c),attrs:' data-pick="'+i+'"'}}),sel:sel})+(sel>=0?'<small class="chosen__line">'+TXH("poll_thanks")+'</small>':"")+'</div>'},
- /* Collect: the album's face on the card (screen/album.js, call 14): the wall's one collection, its count; the place is in it once its card
-   opened (In your story), its button opens the album */
-"collect":function(b){var c=albumCount(),id=b&&b.id||"",got=chosenOf(id)>=0;return '<div class="collect" data-collect="'+c.got+'/'+c.all+'" data-chosen="'+esc(id)+'"><span class="stamp">'+TILE+'</span><div><small>'+esc(fmt(TXT("collect_progress"),fmtNum(c.got),fmtNum(c.all)))+'</small></div>'+compHtml("button",{label:TXT(got?"collect_collected":"collect_add"),kind:"tonal",state:got?"done":"",attrs:got?' data-album="open"':' data-pick="0"'})+'</div>'},
- "feedback":function(b){var id=b&&b.id||"fbk",sel=chosenOf(id),done=sel>=0?'<small class="chosen__line">'+TXH("feedback_thanks")+'</small>':"";
-   if(kopt("feedback","answer")==="stars")return '<div class="fbk" data-chosen="'+esc(id)+'"><b class="kq__q">'+TXH("feedback_stars_question")+'</b><div class="stars">'+[1,2,3,4,5].map(function(n){return compHtml("iconButton",{icon:"star",aria:fmt(TXT("feedback_star"),n,5),state:n<=sel+1?"selected":"",attrs:' data-pick="'+(n-1)+'"'})}).join("")+'</div>'+done+'</div>';
-   return '<div class="fbk" data-chosen="'+esc(id)+'"><b class="kq__q">'+TXH("feedback_thumbs_question")+'</b>'+compHtml("choice",{layout:"tf",items:[{text:"\uD83D\uDC4D "+TXT("feedback_thumb_up"),attrs:' data-pick="0"'},{text:"\uD83D\uDC4E "+TXT("feedback_thumb_down"),attrs:' data-pick="1"'}],sel:sel})+done+'</div>'},
+ /* the Play and Community family (merge P6.4): one question type (the Question role, Knowledge Check, Poll and Feedback) on one Choice
+    with one chosen state (Choice's selected: the accent's ring and ✓); a pick always leaves its trace (M2) */
+ /* Poll, "the city votes": the question, then its answers (Choice); a vote turns them into the results, each answer's share as a bar with
+    its percent (Choice's poll fill), the visitor's keeping its ✓, and a line with how many voted (Results: Bars after a vote) */
+ "poll":function(b){var pw=kindWords(b,"poll"),id=b&&b.id||"",sel=chosenOf(id),ch=pw.choices||[],res=sel>=0&&kopt("poll","results")!=="none",
+     votes=ch.map(function(c,i){return(+(pw.votes||[])[i]||0)+(i===sel?1:0)}),tot=votes.reduce(function(a,v){return a+v},0);
+   return '<div class="poll'+(res?" poll--results":"")+'" data-chosen="'+esc(id)+'"><b class="kq__q '+compCls("type",["question"])+'">'+esc(L(pw.q))+'</b>'+
+     compHtml("choice",{items:ch.map(function(c,i){return{text:L(c),pct:tot?Math.round(votes[i]/tot*100):0,attrs:' data-pick="'+i+'"'}}),sel:sel,poll:res})+
+     (sel>=0?chosenLine(TXT("poll_thanks")+(res?" · "+fmt(TXT("poll_votes"),fmtNum(tot)):"")):"")+'</div>'},
+ /* Collect, "a stamp for your album" (the album's face on the card, screen/album.js, call 14): this place's stamp (components/lists.js
+    Stamp: its tile of the wall once in the album, else its slot with its category's symbol), the album's count as a bar, and the button;
+    a tap adds the place (the stamp turns, the Button's done state) and the album opens from it. Look: Stamp (large) or Row (small) */
+ "collect":function(b){var c=albumCount(),id=b&&b.id||"",pl=pointPlace(b&&b.point),got=chosenOf(id)>=0||!!pl&&albumFound(pl.id),row=kopt("collect","look")==="row";
+   var stamp=pl?compHtml("stamp",{style:got?tapPicture(pl):"",got:got,symbol:wallCat(pl).symbol,size:row?"s":"l",label:got?L(pl.name):TXT("album_not_yet")}):"";
+   return '<div class="collect collect--'+(row?"row":"stamp")+(got?" collect--got":"")+'" data-collect="'+c.got+'/'+c.all+'" data-chosen="'+esc(id)+'">'+stamp+
+     '<div class="collect__text">'+(pl?'<b class="'+compCls("type",["title"])+'">'+esc(L(pl.name))+'</b>':"")+'<span class="'+compCls("type",["caption"])+'">'+esc(fmt(TXT("collect_progress"),fmtNum(c.got),fmtNum(c.all)))+'</span>'+
+       compHtml("progress",{form:"bar",v:c.all?c.got/c.all:0})+'</div>'+
+     compHtml("button",{label:TXT(got?"collect_collected":"collect_add"),kind:"tonal",width:"full",state:got?"done":"",attrs:got?"":' data-pick="0"'})+
+     (got?compHtml("button",{label:TXT("collect_album"),kind:"text",width:"full",icon:"grid",attrs:' data-album="open"'}):"")+'</div>'},
+ /* Feedback, "was this useful?": the question, then Thumbs (Choice, the true-or-false layout, each answer with its line icon from the set,
+    M13) or Stars (icon buttons); a pick stays chosen and says thank you (M2) */
+ "feedback":function(b){var id=b&&b.id||"fbk",sel=chosenOf(id),done=sel>=0?chosenLine(TXT("feedback_thanks")):"";
+   if(kopt("feedback","answer")==="stars")return '<div class="fbk" data-chosen="'+esc(id)+'"><b class="kq__q '+compCls("type",["question"])+'">'+TXH("feedback_stars_question")+'</b><div class="stars">'+[1,2,3,4,5].map(function(n){return compHtml("iconButton",{icon:"star",aria:fmt(TXT("feedback_star"),n,5),state:n<=sel+1?"selected":"",attrs:' data-pick="'+(n-1)+'"'})}).join("")+'</div>'+done+'</div>';
+   return '<div class="fbk" data-chosen="'+esc(id)+'"><b class="kq__q '+compCls("type",["question"])+'">'+TXH("feedback_thumbs_question")+'</b>'+compHtml("choice",{layout:"tf",items:[{text:TXT("feedback_thumb_up"),icon:"thumbUp",attrs:' data-pick="0"'},{text:TXT("feedback_thumb_down"),icon:"thumbDown",attrs:' data-pick="1"'}],sel:sel})+done+'</div>'},
  "place_in_ar":function(){return '<div class="placear">'+compHtml("media",{cls:"arstill",bg:mediaSrc("media:paco_gallery_1"),wide:true})+'<button type="button" class="arfocal">'+TXH("place_in_ar_button")+'</button><small>'+TXH("place_in_ar_not_localised")+'</small></div>'},
  "wall_locator":function(){return wallLocatorHtml(kopt("wall_locator","look"))},
  /* Today Map (P6.3, "where it stands today"): the map edge to edge, then the place in words, never coordinates: its name on the display
@@ -381,7 +404,7 @@ on("modelSig.before",function(cx){var keep=ui.view,pk=ui.pageKind,look=D.card.se
   if(sigWant(/D\.card\.secCfg\.divSec/)){var st=pv("D.card.secCfg.start");viewAs("main");scopeSet("D.card.secCfg.start","fade",{fill:false});x+="#fade#"+cardScreen();scopeSet("D.card.secCfg.start",st,{fill:false})}
   if(sigWant(/D\.card\.ctl\.term/)){x+="#gloss#"+gloss("[[Torreão]] [[Torreão]]");ui._gseen={}}
   /* the Story's Open Row (its look) shows while nothing is half read: drawn with Continue reading Off (P6.2: On, the pill stands in its place) */
-  if(sigWant(/blockDefs\.story\.(orow|tap)|D\.card\.ctl\.orow/)){var rs=D.card.blockDefs.story.o.resume,sb=D.poi.card.filter(function(b){return b.kind==="story"})[0];D.card.blockDefs.story.o.resume="false";try{if(sb)x+="#storyrow#"+blockPreview(sb,0)}finally{D.card.blockDefs.story.o.resume=rs}}
+  if(sigWant(/blockDefs\.story\.(orow|tap)|D\.card\.ctl\.orow|^cb\.(orow|tap)$/)){var rs=D.card.blockDefs.story.o.resume,sb=D.poi.card.filter(function(b){return b.kind==="story"})[0];D.card.blockDefs.story.o.resume="false";try{if(sb)x+="#storyrow#"+blockPreview(sb,0)}finally{D.card.blockDefs.story.o.resume=rs}}
   viewAs(keep);ui.pageKind=pk;cx.pages=x});on("modelSig.sig",function(s,cx){return s+cx.pages});
 var FOCUS8={s5viewer:["viewer",".viewer .vtop"],s5player:["kpage",".vplayer"],s5chip:["main",".hero"]};Object.keys(FOCUS8).forEach(function(k){FOCUS[k]=FOCUS8[k]});
 ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||d.dataset.fo!=="s5player"||!d.open)return;ui.pageKind="video"},true);
