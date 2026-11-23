@@ -148,6 +148,11 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   reaches "load" in about 5 s: its late arrivals, the voice sets' and music's scripts among them, fold into one Editor redraw after it, `editor/shell.js`'s renderEditorLater) with real taps, drags and keys (Playwright with the installed Edge; `#probe` opens a handle on the page's state:
   `window.LAB`, the Lab's root, whose `run` runs code in the page's scope, where `D`, `P`, `ui` and `LAB` are) and prints PASS / FAIL per check. Never run the self-test and `run_tests.js`
   together: each slows the other past its limits.
+- **The self-test's runner is memory-safe** (`tests/runtest8.ps1`, its header): one walk at a time; the walk runs in slices
+  (`editor/selftest.js`, ten controls a task) and `tests/selftest_walk.js` drives the page until its JSON is written; Edge's
+  JavaScript heap is capped (2 GB); every 10 s the runner samples the walk's own Edge processes and the PC's free memory and stops the
+  walk at 3 GB in one process or under 2 GB free ("MEMORY: <tabs> stopped at N MB after M min", exit 1); `-minutes` (20 by default)
+  stops a longer walk ("TIMEOUT"); each walk prints "PEAK: <tabs> N MB" and fails over its 1.5 GB budget ("OVER BUDGET", exit 2).
 - **Levels: what a round runs** (the developer, 2026-11-12: "Feature tests per round, each 4 rounds core tests, each 12 rounds full
   tests", widened on 2026-11-16 to core every 4-5 rounds and full every 12-15; it replaces the levels 1 to 3 of 2026-11-06 to 11-09).
   The rule's home is `../../skills/Feature_Prototyping.md` step 3, items 5-6 (each feature's checks in two tiers, "all" and a tagged "core" subset
@@ -163,8 +168,8 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     - A walk holds one big tab alone: a walk's cost grows faster than its controls (the Guide tab alone is about 1300
       controls, 61 s, but `-tabs guide,words` took 65 min). Run `-tabs guide`, `-tabs words` and `-tabs card` as separate calls.
     - The pure logic checks run in Node, with no browser, where that is simple.
-  - **Core tests, every 4-5 rounds (about 30 min):** `tests/runtest8.ps1` with no `-tabs` (every walk side by side, about 14
-    min at round 17b: the card walk is the long one; bad=0), then `node run_tests.js --core`: the core set, the files that test the shared modules (`core/`, the phone and
+  - **Core tests, every 4-5 rounds (about 30 min):** `tests/runtest8.ps1` with no `-tabs` (its three walks one after another, never
+    side by side: three headless Edges at once swapped a 16 GB laptop until it froze; bad=0), then `node run_tests.js --core`: the core set, the files that test the shared modules (`core/`, the phone and
     the card's chrome, the Editor's shell, the guide's engine: the tour, the dock, the person, the tour from the card, the saved
     place), about 18 min at round 17b's timings (25 min at the baseline's). `run_tests.js --core` reads this list (one list, in one place):
     <!-- core set -->

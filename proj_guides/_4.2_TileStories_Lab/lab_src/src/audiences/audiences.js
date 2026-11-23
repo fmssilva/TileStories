@@ -56,16 +56,10 @@ edPart("s8set",function(){return comp("s8set","in the visitor's Settings: who's 
 on("edCard.html",function(h){var sec=fo("s8","See it as",["new","NEW"],'<div class="note">Who is visiting (the audiences, their time, Who\'s exploring) is the App tab\'s Profiles.</div>',1);
   var d=document.createElement("div");d.innerHTML=h;var g=d.querySelector('[data-fo="s7"]');if(g)g.insertAdjacentHTML("afterend",sec);else{var i=d.innerHTML.lastIndexOf('<div class="json">');d.innerHTML=d.innerHTML.slice(0,i)+sec+d.innerHTML.slice(i)}
   return d.innerHTML});
-/* ----- the tags in the Editor (EDITOR_INDEX §1.4 "Shown"): one widget, editor/kit.js kTags, in each item's own foldout (a block's in
-   3.3.7 The blocks, a story row's in 3.3.7 Pages › Story, a step's in 3.3.8, written by guide/tour.js; a place's in 3.3.1); the passive
-   chip on a restricted item's row and its row dimmed, with the reason, when the scope bar's Visit length · Audience leaves it out ----- */
-on("edMarker.html",function(h0){var d=document.createElement("div");d.innerHTML=h0;
-  d.querySelectorAll('tr.pick[data-pick="cblock"],tr.pick[data-pick="row"]').forEach(function(tr){var bk=tr.dataset.pick==="cblock",ref=(bk?"b:":"r:")+tr.dataset.id,it=tagItem(ref);if(!it)return;
-    var td=tr.children[bk?2:1],mk=kTagMarks(it);if(td&&mk){td.insertAdjacentHTML("beforeend",mk);td.classList.add("tagcell")}if(kTagWhy(it))tr.classList.add("tagdim");
-    if(bk?ui.sel.cblock!==it.id:ui.sel.row!==it.id)return;
-    for(var n=tr.nextElementSibling;n&&n.classList.contains("slot");n=n.nextElementSibling){if(n.querySelector(".picker"))continue;
-      var f=bk?n.querySelector(".fields"):n.lastElementChild;if(f)f.insertAdjacentHTML("afterbegin",kTagsRow(it,ref));break}});
-  return d.innerHTML});
+/* ----- the tags in the Editor (EDITOR_INDEX §1.4 "Shown"): one widget, editor/kit.js kTags, in each item's own foldout, drawn by its
+   owner (a block's and a story row's by 3.3.7's foldouts, editor/marker-tab.js; a step's in 3.3.8 by guide/tour.js; a place's in 3.3.1
+   here); the passive chip on a restricted item's line and the line dimmed, with the reason, when the scope bar's Visit length ·
+   Audience leaves it out ----- */
 /* a place's tags: Places › 3.3.1 Identity of the open POI (editor/tree.js places the part) */
 function tagPlaceNow(){return byId(D.wall.wallPois||[],ui.m&&ui.m.poi||"painting")}
 edPart("tags:place",function(){var p=tagPlaceNow();return p?kTagsRow(p,"p:"+p.id):""});

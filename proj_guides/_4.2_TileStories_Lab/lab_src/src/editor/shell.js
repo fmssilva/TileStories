@@ -163,7 +163,7 @@ var TAB_SHOW={places:["main"],card:["demo"],words:["story","r:r4"]};
 document.querySelectorAll(".utab").forEach(function(t){t.addEventListener("click",function(){ui.tab=t.dataset.tab;renderEditor();var s=TAB_SHOW[ui.tab];if(s)show.apply(null,s)})});
 /* the steps bar (0 · Editor tools): each step opens its tab at its foldouts */
 document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){var n=+b.dataset.step;ui.step=n;document.querySelectorAll("[data-step]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
-  ui.op={s0:false,s1:false,s2:n===2,s3:n<=3,s4:n===1,s5:false,s3e:n===1,s3p:n===2,s3b:n===3,s4m:n===1,"mt:entrance":n===1,"n:3.3":n>=4,"n:3.3.7":n>=4,mcard:n===4,mpages:n===5,"pg:story":n===5,m0:n===4};
+  ui.op={s0:false,s1:false,s2:n===2,s3:n<=3,s4:n===1,s5:false,s3e:n===1,s3p:n===2,s3b:n===3,s4m:n===1,"mt:entrance":n===1,"n:3.3":n>=4,"n:3.3.7":n>=4,mcard:n===4||n===5,"cb:b_story":n===5,"pg:story":n===5,m0:n===4};
   if(n===1){ui.op["mo:"+ui.sel.motion]=true;ui.tab="card";ui.sel.layer="motion";renderEditor();show("demo","m:"+ui.sel.motion)}
   if(n===2){ui.tab="card";ui.sel.layer="pattern";ui.op["pt:"+ui.sel.pattern]=true;renderEditor();show("demo","p:"+ui.sel.pattern)}
   if(n===3){ui.op["bd:"+ui.sel.blockDef]=true;ui.tab="card";renderEditor();show("demo")}

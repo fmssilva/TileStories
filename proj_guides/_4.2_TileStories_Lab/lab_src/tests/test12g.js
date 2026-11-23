@@ -18,14 +18,17 @@
 // [lost]     Lost has its own line (Faint and broken): its marker ring's dash and alpha differ from Ruin's.
 // [inplace]  the Editor's in-place check passes the tree and fails a copy that draws 2.1's table above its accordion, named; on the
 //            Editor, 2.1, 2.4 › Condition, 3.3.7 and 8.1 draw no table; 4.3's block Section row (a real pick) moves it and 4.2 links it.
+// [shown]    (an [inplace] check) 3.3.7's Story foldout holds its Shown row: Deep only (its button, a real click) and the scope bar's Quick
+//            (a real click) dim the Story's line with its reason and the phone leaves the Story out; one Undo restores it.
 // [embed]    3.3.7: Ends with (a real pick) embeds the quiz in the Story's foldout; its question typed there is the phone's.
 // MUTATE=1 (or a list of the sections): each section's promise broken in the page or the tool; each turns its section red.
 const { chromium, labUrl } = require('./pw');
+const { bar } = require('./bar');
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const LAB = path.join(__dirname, '..');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
-  const ALL = ['timeline', 'dialogue', 'map', 'related', 'info', 'sources', 'contents', 'badge', 'status', 'header', 'lost', 'inplace', 'embed'];
+  const ALL = ['timeline', 'dialogue', 'map', 'related', 'info', 'sources', 'contents', 'badge', 'status', 'header', 'lost', 'inplace', 'embed', 'shown'];
   const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ALL : process.env.MUTATE.split(',')) : [];
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
 
@@ -53,6 +56,7 @@ const LAB = path.join(__dirname, '..');
     info: 'ph.addEventListener("click",function(){setTimeout(function(){ui.opened={}},0)},true);', sources: 'var _ch=chosenOf;chosenOf=function(id){return/^d\\d+$/.test(id)&&LAB.demoCard.some(function(b){return b.id===id&&b.kind==="sources"})?-1:_ch(id)};',
     contents: 'cardJumpTo=function(){};', badge: 'var _cs2=conditionStep;conditionStep=function(k){var s=_cs2(k);return s&&Object.assign({},s,{colour:"--ts-ink"})};',
     status: 'statusStep=function(){return"lost"};', header: 'heroLineHtml=function(){return esc(L(T("Royal palace, lost in 1755","Palácio real, perdido em 1755")))};',
+    shown: 'kTagsRow=function(){return""};kTagDimFo=function(h){return h};',
     lost: 'D.wall.conditions.filter(function(c){return c.key==="lost"})[0].line="dotted";', embed: 'var _kw=kqWordsOf;kqWordsOf=function(id){return/_n\\d+$/.test(id||"")?kindWords({kind:"knowledge_check"}):_kw(id)};'
   };
   for (const k of MUT) if (M[k]) { await R(M[k] + '""'); console.log('MUTATION: ' + k) }
@@ -222,6 +226,19 @@ const LAB = path.join(__dirname, '..');
   ok('[embed] 3.3.7: Ends with (a real pick: Story close: a quiz) embeds the quiz; its question typed in the Story\'s own foldout is the one the phone\'s embedded quiz asks',
     !!hasEw && !!hasQ && eq === 'Who lived in the palace?', { hasEw, hasQ, eq });
   tsec('embed');
+
+  // ---------- [shown] the Story's Shown row in its own foldout (3.3.7), by real clicks ----------
+  await R('ui.sel.cblock="b_story";""'); await openEd('places', ['n:3.3', 'poi:painting', 'n:3.3.7', 'mcard', 'cb:b_story']);
+  const deep = p.locator('#ed [data-fo="cb:b_story"] [data-tag="b:b_story|len|deep"]').first(); const hasDeep = await deep.count();
+  if (hasDeep) { await deep.scrollIntoViewIfNeeded(); await deep.click(); await W(400) }
+  await bar(p, 'length', 'quick', 500); await R('goScreen("main",{stop:"full"});renderPhone(false);""'); await W(400);
+  const sh1 = await J(`(function(){var f=ed.querySelector('[data-fo="cb:b_story"]');return{dim:!!f&&f.classList.contains("tagdim"),why:f?((f.querySelector(":scope > summary .tagwhy")||{}).textContent||""):"",tags:JSON.stringify((D.poi.card.filter(function(b){return b.id==="b_story"})[0]||{}).tags||{}),onPhone:(function(e){return!!e&&!e.classList.contains("tagout")&&e.getBoundingClientRect().height>0})(scr.querySelector('[data-ref="b:b_story"]'))}})()`);
+  await R('undo();""'); await W(300); await R('goScreen("main",{stop:"full"});renderPhone(false);""'); await W(300);
+  const sh2 = await J(`(function(){var f=ed.querySelector('[data-fo="cb:b_story"]');return{dim:!!f&&f.classList.contains("tagdim"),onPhone:(function(e){return!!e&&!e.classList.contains("tagout")&&e.getBoundingClientRect().height>0})(scr.querySelector('[data-ref="b:b_story"]'))}})()`);
+  await bar(p, 'length', 'classic', 300);
+  ok('[inplace] 3.3.7\'s Story foldout holds its Shown row: Deep only (a real click) and the bar\'s Quick dim its line with the reason and leave it off the phone; one Undo restores it',
+    !!hasDeep && sh1.dim && !!sh1.why && !sh1.onPhone && !sh2.dim && sh2.onPhone, { hasDeep, sh1, sh2 });
+  tsec('shown');
 
   ok('no page error', errs.length === 0, errs.slice(0, 5));
   await b.close(); fs.rmSync(tmp, { recursive: true, force: true });

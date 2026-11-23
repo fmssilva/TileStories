@@ -278,7 +278,9 @@ like an app feature, it carries the **LAB ONLY** badge (`editor/shell.js`'s `LAB
 
 - **The scenes:** Ask Azu's test console and its scenes (`agent/console.js`, `agent/scenes.js`, `guide/guide-scenes.js`,
   `guidance/scenes.js`), with Save as eval case and Copy eval cases.
-- **The self-test:** `editor/selftest.js`, `editor/selftest-texts.js`, `tests/runtest8.ps1`, and its buttons under the page (Does every option work?).
+- **The self-test:** `editor/selftest.js` (the controls' walk, in slices of ten controls a task, so a walk never holds one renderer's
+  garbage), `editor/selftest-texts.js`, `tests/runtest8.ps1` (one walk at a time, under its memory guard and budget) with its page driver
+  `tests/selftest_walk.js`, and its buttons under the page (Does every option work?).
 - **The Lab's state:** the root `LAB` (`STATE_MAP.md`): Preview & Test's switches, the preview bar, the phone frame, the self-test's
   key, the voice test, the Lab's wall, the line about opening from disk.
 - **The local server:** `tools/serve.py` (the Lab's folder over http on this computer: the page, its `assets/`, `../voicebench/`, `../music/`;

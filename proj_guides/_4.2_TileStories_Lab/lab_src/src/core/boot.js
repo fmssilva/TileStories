@@ -5,7 +5,7 @@ scopeExpandAll();
 applyTokens();
 /* #selftest walks every tab; #selftest=guide,words only those (the texts come with "words") */
 /* round 21 (21.8): the texts' walk after the controls, in slices (editor/selftest-texts.js's selfTestWordsAsync); its JSON pending until done */
-if(isSelfTest()){G.stwAsync=true;var r0=selfTest(selfTestTabs());if(stWalks("words")){G.stwPending=true;showSelfTest(r0);selfTestWordsAsync(function(r1){G.stwPending=false;showSelfTest(r0.concat(r1))})}else showSelfTest(r0)}
+if(isSelfTest()){G.stwAsync=true;G.stwPending=true;showSelfTest([]);selfTest(selfTestTabs(),function(r0){if(stWalks("words")){showSelfTest(r0);selfTestWordsAsync(function(r1){G.stwPending=false;showSelfTest(r0.concat(r1))})}else{G.stwPending=false;showSelfTest(r0)}})}
 goScreen("main",{stop:"closed",reset:true});ui.tab="card";if(!isSelfTest())renderAll(false);
 if(location.hash==="#guide"){sheetTo("full");renderAll(false);startTour();G.i=4;runStep()}
 if(location.hash==="#words"){ui.tab="words";ui.sel.term="t1";renderEditor();goScreen("story");renderPhone(false)}

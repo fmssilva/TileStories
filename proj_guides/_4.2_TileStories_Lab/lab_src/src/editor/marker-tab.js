@@ -4,16 +4,20 @@
    words; opened, its style (picked by its picture) and its content fields (EN / PT), Move earlier / later and Delete. Drawn inside the Story
    block's own foldout on 3.3.7, never in a second place */
 function storyRowsHtml(){var t=note("The Story's page · "+D.poi.story.length+" rows. Each row's line shows its element, its style and its words; open it for its style and its content fields (EN / PT).");
+  /* each row's tags (EDITOR_INDEX §1.4 "Shown"): its Shown row first in its foldout, the passive chip on its line, the line dimmed with
+     its reason when the scope bar leaves it out (editor/kit.js kTags) */
+  var tagged=function(r,h){var it=tagItem("r:"+r.id);return it&&kTagWhy(it)?kTagDimFo(h):h},marks=function(r){var it=tagItem("r:"+r.id);return it?" "+kTagMarks(it):""},
+    shown=function(r){var it=tagItem("r:"+r.id);return it?kTagsRow(it,"r:"+r.id):""};
   D.poi.story.forEach(function(r,i){
    if(r.pattern){var p=patternById(r.pattern);
-     t+=fo("sr:"+r.id,(i+1)+'. <span class="kicon p">Pt</span><b>'+(p?esc(p.name):'<span class="missing">(missing)</span>')+'</b> <span class="sub">· block layout · '+(p?p.rows.length:0)+' slots</span>',null,function(){
-       return'<div class="btnrow">'+mv2("smove",i)+'</div>'+(p?p.rows.map(function(pr,j){var st=styleById(pr.style)||defStyle(pr.kind);r.slots[j]=r.slots[j]||{};
-         return'<div class="sub2">'+KIND[pr.kind].n+' · '+esc(st?st.name:"(missing)")+' · the block layout\'s style</div>'+fieldsFor(pr.kind,r.slots[j],r.id+".s"+j)}).join(""):"")},3,ui.sel.row===r.id)}
+     t+=tagged(r,fo("sr:"+r.id,(i+1)+'. <span class="kicon p">Pt</span><b>'+(p?esc(p.name):'<span class="missing">(missing)</span>')+'</b> <span class="sub">· block layout · '+(p?p.rows.length:0)+' slots</span>'+marks(r),null,function(){
+       return shown(r)+'<div class="btnrow">'+mv2("smove",i)+'</div>'+(p?p.rows.map(function(pr,j){var st=styleById(pr.style)||defStyle(pr.kind);r.slots[j]=r.slots[j]||{};
+         return'<div class="sub2">'+KIND[pr.kind].n+' · '+esc(st?st.name:"(missing)")+' · the block layout\'s style</div>'+fieldsFor(pr.kind,r.slots[j],r.id+".s"+j)}).join(""):"")},3,ui.sel.row===r.id))}
    else{var st2=(r.style&&styleById(r.style))||defStyle(r.kind),words=C(r.c,"text")||C(r.c,"cap");
-     t+=fo("sr:"+r.id,(i+1)+'. <span class="kicon">'+KIND[r.kind].ab+'</span><b>'+KIND[r.kind].n+'</b> <span class="uses">· '+esc(st2.name)+(r.style?"":" (default)")+'</span>'+(words?' <span class="sub">· '+esc(String(words).slice(0,48))+(String(words).length>48?"…":"")+'</span>':""),null,function(){
-       return row("Style",'<button class="ubtn sm" type="button" data-openpicker="'+r.id+'" style="height:auto;padding:2px 6px;display:flex;align-items:center;max-width:100%">'+thumb(r.kind,st2,"sm")+'<span style="overflow:hidden;text-overflow:ellipsis">'+esc(st2.name)+(r.style?"":" (default)")+' &#9662;</span></button>',"Its look: a named style of the "+KIND[r.kind].n+" element (Detail Card › Blocks › Elements).")+
+     t+=tagged(r,fo("sr:"+r.id,(i+1)+'. <span class="kicon">'+KIND[r.kind].ab+'</span><b>'+KIND[r.kind].n+'</b> <span class="uses">· '+esc(st2.name)+(r.style?"":" (default)")+'</span>'+(words?' <span class="sub">· '+esc(String(words).slice(0,48))+(String(words).length>48?"…":"")+'</span>':"")+marks(r),null,function(){
+       return shown(r)+row("Style",'<button class="ubtn sm" type="button" data-openpicker="'+r.id+'" style="height:auto;padding:2px 6px;display:flex;align-items:center;max-width:100%">'+thumb(r.kind,st2,"sm")+'<span style="overflow:hidden;text-overflow:ellipsis">'+esc(st2.name)+(r.style?"":" (default)")+' &#9662;</span></button>',"Its look: a named style of the "+KIND[r.kind].n+" element (Detail Card › Blocks › Elements).")+
          (ui.sel.picker===r.id?'<div class="picker"><div class="thumbs">'+[{id:"",name:defStyle(r.kind).name+" (default)"}].concat(D.blocks.styles[r.kind]).map(function(s){var real=s.id?s:defStyle(r.kind);return'<button class="sc" type="button" data-setstyle="'+r.id+'|'+s.id+'" aria-pressed="'+((r.style||"")===s.id)+'">'+thumb(r.kind,real)+'<span class="nm"><span>'+esc(s.name)+'</span></span></button>'}).join("")+'</div></div>':"")+
-         fieldsFor(r.kind,r.c,r.id+".c")+'<div class="btnrow">'+mv2("smove",i)+'</div>'},3,ui.sel.row===r.id)}});
+         fieldsFor(r.kind,r.c,r.id+".c")+'<div class="btnrow">'+mv2("smove",i)+'</div>'},3,ui.sel.row===r.id))}});
   t+='<div class="note">+ Add element</div><div class="btnrow">'+KINDS.map(function(K){return'<button class="ubtn sm" type="button" data-sadd="'+K.k+'">'+K.n+'</button>'}).join("")+'</div>';
   t+='<div class="note">+ Add block layout</div><div class="thumbs">'+D.blocks.patterns.filter(function(p){return!p.host}).map(function(p){return'<button class="sc" type="button" data-spadd="'+p.id+'">'+patThumb(p)+'<span class="nm"><span>'+esc(p.name)+'</span></span></button>'}).join("")+'</div>';
   return t}
@@ -39,8 +43,11 @@ function nestEnsure(b){var p=b.pattern?patternById(b.pattern):null,n={};if(p)p.r
    pictures' home, an embedded block's words) and Move earlier / later / Delete */
 function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b)),asB=function(v,map){return "As the block ("+(map[v]||v)+")"},hostOf=D.blocks.patterns.filter(function(p){return p.host===b.kind});
   var title=cardThumb(b)+' '+(i+1)+'. <b>'+esc(blockKindName(b.kind))+'</b>'+(b.pattern?' <span class="uses">· '+esc((patternById(b.pattern)||{}).name||"(missing)")+'</span>':'')+' <span class="sub">· '+esc(sec?L(sec.name):"(missing)")+(b.grp!=="inherit"?" *":"")+(b.kind==="story"?" · its page, "+D.poi.story.length+" rows":"")+'</span>';
-  return fo("cb:"+b.id,title,null,function(){
-    var x=row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
+  /* its tags (EDITOR_INDEX §1.4 "Shown"): the Shown row first, the passive chip on its line, dimmed with the reason when the scope bar
+     leaves it out */
+  var it=tagItem("b:"+b.id);if(it)title+=" "+kTagMarks(it);
+  var h=fo("cb:"+b.id,title,null,function(){
+    var x=(it?kTagsRow(it,"b:"+b.id):"")+row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
       row("Entrance",sel("cb.enter",[["inherit",asB(d.enter,{family:"Family's"})]].concat(motionOpts("entrance",true)),b.enter),"How its preview comes into view.")+
       row("Tap",seg("cb.tap",["inherit","page","expand","nothing"],[asB(d.tap,{page:"page",expand:"expand",nothing:"nothing"}),"Open its page","Expand here","Nothing"],b.tap),"What a tap on its preview does.")+
       (eff(b,"tap")==="page"?row("Open Row",seg("cb.orow",["inherit","plain","nudge","shine"],[asB(d.orow,{}),"Plain","Nudge","Shine"],b.orow),"The words inviting the tap, and their motion."):"")+
@@ -48,7 +55,8 @@ function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b
       (hostOf.length?row("Ends with",sel("cb.pattern",[["","Nothing"]].concat(hostOf.map(function(p){return[p.id,p.name]})),b.pattern||""),"A block inside this one, at its end (call 68): its words are filled in below."):"");
     var content=b.kind==="story"?fo("pg:story",'Its page <span class="sub">· '+D.poi.story.length+' rows, in order</span>',["ext","EXTENDED"],storyRowsHtml,3):
       b.kind==="gallery"?edRefRow("Its pictures",null,"3.3.4","pl:gal"):"";
-    return'<div class="fields">'+x+'</div>'+content+nestWordsHtml(b)+'<div class="btnrow">'+mv2("cmove",i)+'</div>'},2,ui.sel.cblock===b.id)}
+    return'<div class="fields">'+x+'</div>'+content+nestWordsHtml(b)+'<div class="btnrow">'+mv2("cmove",i)+'</div>'},2,ui.sel.cblock===b.id);
+  return it&&kTagWhy(it)?kTagDimFo(h):h}
 function edMarker(){var h="";
   var sb='<div class="note">This card follows Detail Card. Hide a section only this point does not need.</div><div class="filters">'+D.card.sections.filter(function(s){return scopeShownSome(s)}).map(function(s){var off=D.poi.poiSec[s.id]==="hide";return'<button class="chip" type="button" data-poisec="'+s.id+'" aria-pressed="'+!off+'">'+esc(wordIn(s.name,"en"))+(off?" · hidden here":"")+'</button>'}).join("")+'</div>';
   h+=fo("m0","Sections hidden on this card",["new","NEW"],sb,1);
