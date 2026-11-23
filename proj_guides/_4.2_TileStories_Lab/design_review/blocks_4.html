@@ -1,0 +1,199 @@
+<title>Stories and Visit Blocks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P6.3</p>
+<h1>Stories, Visit and Navigation, redesigned; the Editor edits in place</h1>
+<p class="lede">Seven blocks were redesigned from the shared parts: Timeline, Dialogue, Today Map, Related, Practical Info, Sources and Contents. The vocabularies' loose ends are done: each condition step has its own badge colour, Status reads the place, the Header reads the category and Lost has its own line. Most of the Editor now follows your rule: each list is its accordion, and every option sits inside the thing it configures.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">7</div><div class="sl">blocks redesigned, each keeping its old look as an option</div></div>
+<div class="stat"><div class="sv">4 → 1</div><div class="sl">hand-drawn parts left (only Place In AR, which is in P6.5)</div></div>
+<div class="stat"><div class="sv">0</div><div class="sl">lists drawn twice in the Editor, checked by a new build check</div></div>
+<div class="stat"><div class="sv">20</div><div class="sl">checks in the new test12g, 14 red under MUTATE, every section</div></div>
+</div>
+<ul class="how">
+<li><strong>Tests:</strong> test12g 20/20, test12f 18/18, test12d 11/11. Detail Card and Marker Config self-tests both bad=0.</li>
+<li><strong>Found in review, fixed:</strong> moving 3.3.7 to accordions silently dropped each block's "Shown" row (visit length and audiences). It is now drawn inside each block's and story row's foldout, with a test that presses it (test12g 21/21; commit 1286c2c).</li>
+<li><strong>Why the PC froze:</strong> the Editor's self-test ran every control in one long task, so the browser freed nothing and grew to 8 GB. It now runs in short slices, one walk at a time, under a memory guard that stops the test instead of freezing the PC. The card and guide walks now take 1.3 and 1.6 min. The places walk still peaks at 2.7 GB and needs smaller slices. This only affected the test runner, not the Lab as you use it.</li>
+</ul>
+</div>
+
+<h2>1 · The blocks</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Timeline: "the river of time"</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Each event is a tall picture with its date set large over it. A rail across the top lights the event you have swiped to. The PT events are in place, and the dates use lining figures. The Cards and Vertical looks stay as options.</p>
+<div class="wide"><img src="blocks_4/timeline.jpg" alt="Timeline before and after in four looks: small cards become tall pictures with large dates and a rail of dots." width="1400" height="1553" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Dialogue: "a scene at court"</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The speaker's line is a bubble signed with their name ("O mestre de obras"). The visitor's bubble fits its words, in the accent colour. The replies are chips. Its 3 hand-drawn parts are gone, and so is the colour tint that had no Unity path.</p>
+<div class="wide"><img src="blocks_4/dialogue.jpg" alt="Dialogue before and after in four looks: named speaker bubble, a small accent bubble for the visitor, replies as chips." width="1400" height="1553" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>Today Map: "where it stands today"</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The map runs edge to edge, then the place in words: "Praça do Comércio", "Baixa, Lisboa", and where the palace stood. Coordinates are never shown.</p>
+<div class="wide"><img src="blocks_4/today_map.jpg" alt="Today Map before (with raw coordinates) and after (the square's name large, its district, one line)." width="1400" height="1553" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>Related: "around it on the wall"</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Picture cards, each with its category's symbol on a disc, the category as a small heading and the place's PT name. The strip snaps to the edge.</p>
+<div class="wide"><img src="blocks_4/related.jpg" alt="Related before and after in four looks: picture cards with category symbol, category word and place name." width="1400" height="1553" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>Practical Info, Sources and Contents</h3><span class="rec r-ok">built</span></div>
+<p class="prob">
+<b>Practical Info:</b> one grid with an icon per row, so the values line up. See more stays open when the card redraws.<br>
+<b>Sources:</b> numbered notes, with the author in small capitals and the title in italics. A tapped note is marked and says what the card took from it.<br>
+<b>Contents:</b> one row per section, with its icon, "N de M lidos" and a chevron. A tap jumps to that section.
+</p>
+<div class="wide"><img src="blocks_4/practical_info.jpg" alt="Practical Info and Sources before and after in four looks." width="1400" height="1553" loading="lazy"></div>
+<div class="wide"><img src="blocks_4/nav_contents.jpg" alt="Contents before and after: plain rows become rows with section icons, read counts and chevrons." width="1400" height="1553" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · The vocabularies' loose ends</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>The badge has its colour back, from 2.4</h3><span class="rec r-warn">new tokens (D1)</span></div>
+<p class="prob">Left: as P6.2v left it. Right: now. Each step's row in 2.4 holds a colour: green, olive, amber, red, deep red. The marker's badge and Status's badge both take it. The symbol is 4.5:1 or more on its disc in all four looks. Lost has its own fifth line, "faint and broken", so it no longer looks like Ruin.</p>
+<div class="wide"><img src="blocks_4/marks.jpg" alt="Marks sheet: the five steps with single gold badges (left) and coloured badges (right), light and dark." width="1008" height="440" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">2b</span><h3>Status reads the place; the Header reads 2.1</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Status takes the step from Places › the POI and keeps only its year. Its badge is the step's colour, and its line sample is Lost's broken line. The Header's line shows the category's crown, then "Governo real · Perdido".</p>
+<div class="wide"><img src="blocks_4/status.jpg" alt="Status before (gold badge, dotted line) and after (deep-red badge, broken line) in four looks." width="1400" height="1553" loading="lazy"></div>
+<div class="wide"><img src="blocks_4/header.jpg" alt="The Header after in four looks: the hero with the crown and Governo real · Perdido under the title." width="1400" height="1553" loading="lazy"></div>
+</div>
+</div>
+
+<h2>3 · The Editor, edited in place</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">3a</span><h3>3.3.7: one foldout per block holds its place and its content</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Before, a table, with a block's content in a separate "Pages" foldout. Now each block is its own foldout. Its line shows the preview, kind and section. Opened, it holds the section, the tap, "Ends with" and its page's rows. The quiz a Story ends with is filled in right there.</p>
+<div class="wide"><img src="blocks_4/ed_3_3_7.jpg" alt="Editor 3.3.7 before (a table of blocks) and after (one foldout per block, the Story open with its page rows inside)." width="1400" height="716" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">3b</span><h3>2.1, 2.4 and the other lists</h3><span class="rec r-ok">built</span></div>
+<p class="prob">2.1 and 2.4 › Condition lost their summary tables. Each collapsed line shows the symbol, the name in EN and PT, the colour and the count of places. 4.3's blocks now open on a Section row. Style and Mode moved into 1.2. Audiences, visit lengths, languages (8.1) and terms (8.2) are accordions.</p>
+<div class="wide"><img src="blocks_4/ed_2_1.jpg" alt="Editor 2.1 before (a table then accordions) and after (accordions only, each line with symbol, words, colour, places)." width="1400" height="767" loading="lazy"></div>
+<div class="wide"><img src="blocks_4/ed_4_3.jpg" alt="Editor 4.3 before and after: the block opens on its Section row." width="1400" height="362" loading="lazy"></div>
+<div class="wide"><img src="blocks_4/ed_1_1.jpg" alt="Editor 1.1 before (matrices) and after (one accordion per audience and visit length)." width="1400" height="607" loading="lazy"></div>
+<div class="wide"><img src="blocks_4/ed_8_1.jpg" alt="Editor 8.1 before (a table and loose rows) and after (one accordion per language)." width="1400" height="358" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">3c</span><h3>Not done yet (out of budget)</h3><span class="rec r-warn">next round</span></div>
+<ul class="opts">
+<li><b>3.3.10 Lenses:</b> a "Topics" row inside each block, story row and guide step, in place of the Yes/No matrix.</li>
+<li><b>1.3 Settings:</b> each switch moves into the element it offers (voice, speed, captions, music, the mascot).</li>
+<li><b>4.7 topics</b> and <b>the Guide script's steps:</b> the last tables, turned into accordions.</li>
+<li><b>1.2 Fonts:</b> fold its two tables into the face rows.</li>
+<li><b>1.3 Main AR:</b> each finding part gets one home, with its switch inside it.</li>
+</ul>
+</div>
+</div>
+
+<h2>4 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>Three new theme tokens and Lost's colour</h3><span class="rec r-ok">recommended: approve</span></div>
+<p class="prob">The steps use Unity's existing status colours, plus three new tokens:
+<code>--ts-status-5</code> (deep red; a rose in dark mode, so it stays apart from Ruin's coral),
+<code>--ts-on-status</code> (the symbol's ink: white in light mode, dark in dark mode),
+<code>--ts-alpha-faint</code> (Lost's faint line).</p>
+<ul class="opts">
+<li class="best"><b>Approve all three, Lost in deep red:</b> the scale runs green to deep red, as you asked.</li>
+<li><b>Approve, Lost in Unity's grey:</b> grey reads as "gone" rather than "badly damaged".</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Two small calls</h3><span class="rec r-ok">recommended: as built</span></div>
+<ul class="opts">
+<li class="best"><b>As built:</b> the Header's line shows category and step without the year. A Story's embedded quiz keeps its words on that place's block, so each place can word its own quiz.</li>
+<li><b>Change one</b> (say which): add the year, or share the quiz's words across places.</li>
+</ul>
+</div>
+<div class="item" id="d3">
+<div class="ih"><span class="iid">D3</span><h3>Next</h3><span class="rec r-ok">recommended: P6.4 with the Editor's leftovers</span></div>
+<p class="prob">The "✦ crosses the hero title" from P6.2 could not be reproduced. The frames instead show the wall's 3D model (the lost building rising) drawn over the hero's top line while the card is half open. That one is a real bug: the wall's 3D should hide under the card.</p>
+<ul class="opts">
+<li class="best"><b>P6.4:</b> the Play and Community blocks (Poll, Collect, Feedback), designed anew, plus the Editor leftovers in 3c, the 3D model hidden under the card, and the places walk's slices. The core tests then run alone, after the round, never beside it.</li>
+<li><b>An Editor-only round first:</b> finish 3c, then P6.4.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P6.3 (commit e9e6422). Open: the guide's tour teaser still says "Royal palace, lost in 1755"; changing it means recording voice lines again. Compare Points still keeps its own place names. Two layouts share the id <code>pt9</code>.</p>
+</div>
