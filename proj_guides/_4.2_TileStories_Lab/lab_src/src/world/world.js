@@ -197,15 +197,15 @@ function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCa
     c.save();c.translate(-12*s,-12*s);c.scale(s,s);c.lineWidth=P.icon_stroke*(24/(2*R*P.icon_ratio))*k*1.1;c.lineCap="round";c.lineJoin="round";c.strokeStyle=P.cat==="icon"?(C.mode==="light"?c32(wallCat(p).color.map(function(v){return v*0.65}),1):cat):base;c.stroke(wallIcon(wallCat(p).icon));c.restore()}
   if(P.cat==="dot"&&P.shape!=="none"){c.beginPath();c.arc(R*0.68,-R*0.68,R*0.24,0,7);c.fillStyle=cat;c.fill();c.lineWidth=1.2*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke()}
   /* the status ring: the condition level's dash rhythm in the wall ink over a dark under-stroke (it reads on white and on cobalt) */
-  var sh=P.status==="ring"?D.wall.statusLevels.filter(function(z){return z.key===p.status})[0]:null;
+  var cs=conditionStep(p.status),lv=cs?cs.outline:-1,sh=P.status==="ring"&&cs?D.wall.outlineLevels[lv]:null;
   if(sh){var Rr=Math.max(R*1.18,R+P.status_gap_pt*k),ring=function(){c.beginPath();if(P.shape==="tile")c.roundRect(-Rr,-Rr,2*Rr,2*Rr,Rr*0.34);else c.arc(0,0,Rr,0,7)};
     c.setLineDash(sh.dash.map(function(v){return v*k}));c.lineCap="round";ring();c.lineWidth=3.5*k;c.strokeStyle=c32(WALL_ART.under,0.55);c.stroke();ring();c.lineWidth=2*k;c.strokeStyle=c32(WALL_ART.ink,1);c.stroke();c.setLineDash([])}
   /* the badge: the condition's mark in a corner, a distinct mark per level, never colour alone */
-  var key=p.status;if(P.badge&&key){var br=Math.max(R*P.badge_ratio,8*k),bx=R*0.74,by=-R*0.74;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle=c32(key==="intact"?WALL_ART.intact:key==="destroyed"?WALL_ART.destroyed:key==="partial_damage"?WALL_ART.partial:WALL_ART.unknown,1);c.fill();
+  var key=lv===0?"intact":lv===1||lv===2?"partial":lv===3?"lost":"";if(P.badge&&p.status){var br=Math.max(R*P.badge_ratio,8*k),bx=R*0.74,by=-R*0.74;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle=c32(key==="intact"?WALL_ART.intact:key==="lost"?WALL_ART.destroyed:key==="partial"?WALL_ART.partial:WALL_ART.unknown,1);c.fill();
     c.lineWidth=1.5*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke();c.fillStyle=c32(WALL_ART.white,1);c.lineWidth=Math.max(1.6*k,br*0.2);c.lineCap="round";c.lineJoin="round";c.beginPath();
     if(key==="intact"){c.moveTo(bx-br*0.42,by+br*0.02);c.lineTo(bx-br*0.1,by+br*0.34);c.lineTo(bx+br*0.44,by-br*0.32);c.stroke()}
-    else if(key==="partial_damage"){c.arc(bx,by,br*0.5,0,7);c.stroke();c.beginPath();c.arc(bx,by,br*0.5,Math.PI/2,Math.PI*1.5);c.closePath();c.fill()}
-    else if(key==="destroyed"){c.save();c.beginPath();c.arc(bx,by,br-0.75*k,0,7);c.clip();c.beginPath();[[-0.1,-1],[0.16,-0.48],[-0.14,-0.06],[0.2,0.36],[0.02,1]].forEach(function(q){c.lineTo(bx+q[0]*br,by+q[1]*br)});c.stroke();c.restore()}
+    else if(key==="partial"){c.arc(bx,by,br*0.5,0,7);c.stroke();c.beginPath();c.arc(bx,by,br*0.5,Math.PI/2,Math.PI*1.5);c.closePath();c.fill()}
+    else if(key==="lost"){c.save();c.beginPath();c.arc(bx,by,br-0.75*k,0,7);c.clip();c.beginPath();[[-0.1,-1],[0.16,-0.48],[-0.14,-0.06],[0.2,0.36],[0.02,1]].forEach(function(q){c.lineTo(bx+q[0]*br,by+q[1]*br)});c.stroke();c.restore()}
     else{c.font="700 "+(br*1.3)+"px "+themeVar("--ts-font-body");c.textAlign="center";c.textBaseline="middle";c.fillText("?",bx,by+br*0.06)}}
   c.restore()}
 /* a label's size: the look's, never under 13 pt (the app's floor), following the text step */

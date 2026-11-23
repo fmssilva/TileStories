@@ -1,4 +1,4 @@
-/* The catalogues: element kinds and their options (KINDS, OPTS, OPTDEF), motion types and paths, the block library (LIB), the fields per kind; lookups by id (a look's uses: core/effects.js effectUsesOf). */
+/* The catalogues: element kinds and their options (KINDS, OPTS, OPTDEF), motion types and paths, the fields per kind; lookups by id (a look's uses: core/effects.js effectUsesOf). */
 /* ---------- the element kinds (the registry) ---------- */
 var KINDS=[
  {k:"title",n:"Title",c:"Text",ab:"Ti"},{k:"eyebrow",n:"Eyebrow",c:"Text",ab:"Ey"},{k:"heading",n:"Heading",c:"Text",ab:"He"},
@@ -49,28 +49,12 @@ var OPTDEF={
 var TYPES={entrance:"Entrance",transition:"Transition",scroll:"With the scroll",emphasis:"Emphasis",imported:"Imported animation"};
 var PATH={rise:"nat",slide:"nat",pop:"nat",fade:"nat",tilt:"nat",wipe:"nat",words:"nat",letters:"nat",t_slide:"nat",t_cube:"bld",t_deck:"nat",t_flip:"bld",t_fade:"nat",t_zoom:"nat",
  parallax:"nat",zoom:"nat",scalein:"nat",shine:"nat",pulse:"nat",float:"nat",im_tile:"imp",im_ship:"imp",im_dust:"imp",im_door:"nat"};
-var LIB=[
- ["About","Header","keep","The hero: its own owner (motion, words on a picture).","hero picture, eyebrow, title, line, Tone"],
- ["About","Inline","new","NEW: elements and patterns placed straight on the card, no page. Takes over Rich Text, Pull Quote, Process Steps, Fun Fact, Person.","any elements / patterns"],
- ["About","Story","keep","Preview + its own page (chapters as an option, from Story Chapters).","a page of elements / patterns"],
- ["About","Quick Facts","keep","Structured pairs the hero and search read.","label / value pairs"],
- ["About","Status","keep","Data (open, closed, under works).","badge + line"],
- ["About","Actions","keep","Buttons with behaviour (the sticky action).","buttons"],
- ["Stories","Timeline","keep","Dated rows with their own order rule.","Timeline element"],
- ["Stories","Compare Points","keep","Reads another point's card.","Picture Pair + data"],
- ["Stories","Dialogue","keep","Turn-by-turn lines with taps.","lines + taps"],
- ["Media","Gallery","keep","The picture viewer (zoom included, from Zoom Image).","Carousel + viewer"],
- ["Media","Before and After","keep","The compare slider.","Before / After element"],
- ["Media","Hotspot Image","keep","Spots that open blocks.","Hotspot Picture element"],
- ["Media","Video","keep","The one video owner.","Video element"],
- ["Media","3D Model","keep","A turntable stage.","3D Model element"],
- ["Media","360 Panorama","keep","Drag and gyro.","360 element"],
- ["Guides","Audio Guide","keep","The one audio owner.","Audio element"],
- ["AR","Place In AR","keep","Places a model in the world.","button + AR"],
- ["Play","Knowledge Check","keep","Questions and answers.","questions"],["Play","Poll","keep","Votes.","options + bars"],["Play","Collect","keep","Stamps across points.","stamp"],
- ["Community","Feedback","keep","Thumbs / stars.","buttons"],
- ["Visit","Wall Locator","keep","Where the point sits on the wall.","Map element"],["Visit","Today Map","keep","Directions.","Map element"],["Visit","Related","keep","Other points.","cards"],["Visit","Practical Info","keep","Hours, prices: data.","label / value pairs"],
- ["Meta","Sources","keep","Credits and licences.","list"],["Navigation","Contents","keep","Rebuild planned on the bar's pattern.","list"]];
+/* the condition scale (call 67 a / b): the card's five steps in order of damage (their words status_<key>, CardStrings), each with the
+   wall's outline level it draws (0-3: Ruin and Lost share the last). One declaration, read by the Status and Compare Points blocks
+   (conditionHtml) and by the marker's outline (world/world.js drawWallPoint). Unity: StatusBlockView's ConditionScale; WallConfigData's
+   outline_levels drawn from it */
+var CONDITION=[{key:"intact",outline:0},{key:"altered",outline:1},{key:"damaged",outline:2},{key:"ruin",outline:3},{key:"lost",outline:3}];
+function conditionStep(key){var i=CONDITION.map(function(c){return c.key}).indexOf(key);return i<0?null:CONDITION[i]}
 var GONE="Became block layouts: Rich Text, Pull Quote, Process Steps, Fun Fact, Person. Merged: Story Chapters into Story, Zoom Image into Gallery, Show On Wall into the Locate Button, Swatches into an element. (Developer, 2026-10-31.)";
 var GROUPS=["about","stories","media","listen","play","visit"];
 /* content fields per kind (Places › a page) */

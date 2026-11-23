@@ -10,7 +10,7 @@
 //   ...a static scan: no rule of a listed part holds a literal colour, px size, duration or curve (the Lab's LAB ONLY and DATA regions
 //   left out; a part's documented exceptions named here);
 //   ...§4's table: every card row has its entry here, so a new part must join the test.
-// [reach-blocks] (merge P6.0) every block kind's values (tests/reachblocks.js, one entry per kind of the block library) read on the demo card in
+// [reach-blocks] (merge P6.0) every block kind's values (each kind's parts in the block registry, src/blocks/registry.js) read on the demo card in
 //   each profile, each equal to its token resolved for that profile; the build (tools/block_check.js) fails a kind missing from the table.
 // MUTATE=1: the Settings sheet's ground written as a literal and the quiz's question at a literal size (a part's and a block's link to its
 //   token broken): [reach-card] and [reach-blocks] turn red.
@@ -19,7 +19,7 @@ const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const fs = require('fs'), path = require('path');
 const SRC = path.join(__dirname, '..', 'src'), M = !!process.env.MUTATE;
 // the blocks' part (merge P6.0): every block kind's values, one entry per kind of the block library (the build fails a kind missing here)
-const BLOCKS = require('./reachblocks');
+const BLOCKS = require('../tools/block_registry');
 // a scene: what the phone shows for a part (run in the page)
 const SC = {
   half: 'goScreen("main",{stop:"half"});renderAll(false);scr.scrollTop=0',
@@ -31,7 +31,7 @@ const SC = {
   settings: 'goScreen("main",{stop:"full"});setOverlay("settings",true);renderPhone(false)',
   term: 'goScreen("story",{stop:"full"});renderAll(false);var g=scr.querySelector(".gterm");if(g)g.scrollIntoView({block:"center"})', termPage: 'ui.termOpen="t1";goScreen("term",{stop:"full"});renderAll(false)',
   viewer: 'ui.viewerAt=1;goScreen("viewer",{stop:"full"});renderAll(false)', demo: 'goScreen("democard",{stop:"full"});renderAll(false)',
-  video: 'ui.pageKind="Video";goScreen("kpage",{stop:"full"});renderAll(false)', explore: 'goScreen("explore");renderAll(false)', who: 'onbShow()',
+  video: 'ui.pageKind="video";goScreen("kpage",{stop:"full"});renderAll(false)', explore: 'goScreen("explore");renderAll(false)', who: 'onbShow()',
   banner: 'D.card.states.offline="banner";goScreen("main",{stop:"half"});renderAll(false);stateShow("offline",60000)',
   skeleton: 'D.card.states.loading="skeleton";goScreen("main",{stop:"half"});renderAll(false);stateShow("loading",60000)',
   cue: 'cuePlace("navbar")'
@@ -148,7 +148,7 @@ const LOOKS = half === 'looks';
   const fixedBad = Object.keys(fixedSeen).filter(k => new Set(fixedSeen[k]).size !== 1).map(k => k + ' ' + JSON.stringify(fixedSeen[k]));
   await bar(p, 'motion', 'phone'); await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light');
   ok(`[reach-card] every card part (${PARTS.length}), its ${PARTS.reduce((s, x) => s + x.c.length, 0)} values, in ${PROF.length} profiles set by the scope bar (${LOOKS ? 'Premium and Playful x light and dark' : 'Text S and L, Fun, Expert, Reduced'}): each equals its token as resolved for that profile`, bad.length === 0, bad.slice(0, 8));
-  ok(`[reach-blocks] every block kind (${BLOCKS.length}, tests/reachblocks.js), its ${BLOCKS.reduce((n, e) => n + e.c.length, 0)} values on the demo card, in the same ${PROF.length} profiles: each equals its token as resolved for that profile`, blockBad.length === 0, blockBad.slice(0, 8));
+  ok(`[reach-blocks] every block kind (${BLOCKS.length}, src/blocks/registry.js), its ${BLOCKS.reduce((n, e) => n + e.c.length, 0)} values on the demo card, in the same ${PROF.length} profiles: each equals its token as resolved for that profile`, blockBad.length === 0, blockBad.slice(0, 8));
   if (LOOKS) ok('[reach-card] ...the fixed values (the grabber over the hero, the hero\'s words and shade, the discs over the hero, the viewer) are the same in light and dark', fixedBad.length === 0, { fixedBad: fixedBad.slice(0, 4) });
   else ok('[reach-card] ...under Reduced the parts\' loops stop (the Open Row\'s nudge, Who\'s exploring\'s entrance, the skeleton, the ring; the tip only fades)', redBad.length === 0, { redBad: redBad.slice(0, 4) });
 

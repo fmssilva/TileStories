@@ -19,32 +19,32 @@
 D.guide.autoAI=false;D.guide.atCap=40;D.guide.atLong="whole";D.guide.atTeaserCap=45;D.guide.atStoryMax=6;D.guide.atHook="auto";
 /* each block kind's rule: what the guide does at a block of that kind (the first value the default; a kind with nothing to tell skips) */
 var AT_RULES={
- "Inline":{opts:[["read","Read its words (a flip card: try it)"],["show","Say its first sentence"],["skip","Skip"]]},
- "Story":{opts:[["read","Open it, then read its pages"],["show","Open it and say its title"],["skip","Skip"]]},
- "Quick Facts":{opts:[["facts","The two or three strongest, as one sentence"],["skip","Skip"]]},
- "Status":{opts:[["say","Say its condition"],["skip","Skip"]]},
- "Actions":{opts:[["skip","Skip (buttons, nothing to tell)"],["show","Show it"]]},
- "Timeline":{opts:[["ends","Its first and last dates"],["all","Every date"],["skip","Skip"]]},
- "Compare Points":{opts:[["show","Say the two points it compares"],["skip","Skip"]]},
- "Dialogue":{opts:[["show","Say its first line"],["skip","Skip"]]},
- "Gallery":{opts:[["show","Show it with its caption"],["skip","Skip"]]},
- "Before and After":{opts:[["try","Try it: the visitor drags"],["show","Show it with its two labels"],["skip","Skip"]]},
- "Hotspot Image":{opts:[["show","Show it: tap a spot"],["skip","Skip"]]},
- "Video":{opts:[["show","Show it with its caption"],["skip","Skip"]]},
- "3D Model":{opts:[["show","Show it: turn it with a finger"],["skip","Skip"]]},
- "360 Panorama":{opts:[["show","Show it: drag to look around"],["skip","Skip"]]},
- "Audio Guide":{opts:[["skip","Skip (the guide already speaks)"],["show","Show it"]]},
- "Place In AR":{opts:[["skip","Skip (an action)"],["show","Show it"]]},
- "Knowledge Check":{opts:[["try","Try it: the visitor answers"],["show","Say the question"],["skip","Skip"]]},
- "Poll":{opts:[["show","Say its question"],["skip","Skip"]]},
- "Collect":{opts:[["skip","Skip (a stamp, nothing to tell)"],["show","Show it"]]},
- "Feedback":{opts:[["skip","Skip (asks the visitor)"],["show","Show it"]]},
- "Wall Locator":{opts:[["skip","Skip (navigation)"],["show","Show it"]]},
- "Today Map":{opts:[["skip","Skip (navigation)"],["show","Show it"]]},
- "Related":{opts:[["skip","Skip (links)"],["show","Show it"]]},
- "Practical Info":{opts:[["skip","Skip (visit details, not the story)"],["show","Say its first row"]]},
- "Sources":{opts:[["skip","Skip (credits)"],["show","Show it"]]},
- "Contents":{opts:[["skip","Skip (navigation)"],["show","Show it"]]}};
+ "inline":{opts:[["read","Read its words (a flip card: try it)"],["show","Say its first sentence"],["skip","Skip"]]},
+ "story":{opts:[["read","Open it, then read its pages"],["show","Open it and say its title"],["skip","Skip"]]},
+ "quick_facts":{opts:[["facts","The two or three strongest, as one sentence"],["skip","Skip"]]},
+ "status":{opts:[["say","Say its condition"],["skip","Skip"]]},
+ "actions":{opts:[["skip","Skip (buttons, nothing to tell)"],["show","Show it"]]},
+ "timeline":{opts:[["ends","Its first and last dates"],["all","Every date"],["skip","Skip"]]},
+ "compare_points":{opts:[["show","Say the two points it compares"],["skip","Skip"]]},
+ "dialogue":{opts:[["show","Say its first line"],["skip","Skip"]]},
+ "gallery":{opts:[["show","Show it with its caption"],["skip","Skip"]]},
+ "before_after":{opts:[["try","Try it: the visitor drags"],["show","Show it with its two labels"],["skip","Skip"]]},
+ "hotspot_image":{opts:[["show","Show it: tap a spot"],["skip","Skip"]]},
+ "video":{opts:[["show","Show it with its caption"],["skip","Skip"]]},
+ "model_3d":{opts:[["show","Show it: turn it with a finger"],["skip","Skip"]]},
+ "panorama_360":{opts:[["show","Show it: drag to look around"],["skip","Skip"]]},
+ "audio_guide":{opts:[["skip","Skip (the guide already speaks)"],["show","Show it"]]},
+ "place_in_ar":{opts:[["skip","Skip (an action)"],["show","Show it"]]},
+ "knowledge_check":{opts:[["try","Try it: the visitor answers"],["show","Say the question"],["skip","Skip"]]},
+ "poll":{opts:[["show","Say its question"],["skip","Skip"]]},
+ "collect":{opts:[["skip","Skip (a stamp, nothing to tell)"],["show","Show it"]]},
+ "feedback":{opts:[["skip","Skip (asks the visitor)"],["show","Show it"]]},
+ "wall_locator":{opts:[["skip","Skip (navigation)"],["show","Show it"]]},
+ "today_map":{opts:[["skip","Skip (navigation)"],["show","Show it"]]},
+ "related":{opts:[["skip","Skip (links)"],["show","Show it"]]},
+ "practical_info":{opts:[["skip","Skip (visit details, not the story)"],["show","Say its first row"]]},
+ "sources":{opts:[["skip","Skip (credits)"],["show","Show it"]]},
+ "nav_contents":{opts:[["skip","Skip (navigation)"],["show","Show it"]]}};
 D.guide.atRule={};Object.keys(AT_RULES).forEach(function(k){D.guide.atRule[k]=AT_RULES[k].opts[0][0]});
 var AT_HOOKS=[["auto","Automatic: the story's first sentence, else the subtitle, else the first fact"],["line","The subtitle"],["fact","The first fact"],["story","The story's first sentence"]];
 D.tour.tours={painting:{src:"written"}};
@@ -208,8 +208,8 @@ function atPlace(kind){return kind?"by the "+kind:"in the teaser"}
    block with nothing new and why (round 16c: it has no step). A first pass without the Quick Facts finds the facts a later sentence
    tells (o.later) */
 function tourFromCard(card,story,lang,o){
-  if(!o.pre&&!o.later){var pre=tourFromCard(card,story,lang,Object.assign({},o,{pre:true})),fi=card.findIndex(function(b){return b.kind==="Quick Facts"}),later=[];
-    if(fi>=0)pre.forEach(function(s){var bi=s.at&&s.at.block?card.findIndex(function(b){return b.id===s.at.block}):-1;if(bi>fi&&s.at.kind!=="Timeline")(s.at.units||[]).forEach(function(u){if(u.k.length)later.push({k:u.k,at:atPlace(s.at.kind)})})});
+  if(!o.pre&&!o.later){var pre=tourFromCard(card,story,lang,Object.assign({},o,{pre:true})),fi=card.findIndex(function(b){return b.kind==="quick_facts"}),later=[];
+    if(fi>=0)pre.forEach(function(s){var bi=s.at&&s.at.block?card.findIndex(function(b){return b.id===s.at.block}):-1;if(bi>fi&&s.at.kind!=="timeline")(s.at.units||[]).forEach(function(u){if(u.k.length)later.push({k:u.k,at:atPlace(s.at.kind)})})});
     o=Object.assign({},o,{later:later})}
   var W=o.W,steps=[],said={},facts={},skipped=[],hookSrc="",lf=function(t){return atLowerFirst(t,lang,o.lowerOk)},nameKeys=atNameKeys(o.name,lang);
   var keysOf=function(t,item){return atFactKeys(t,lang,{proper:o.proper,not:item?null:nameKeys})};
@@ -233,7 +233,7 @@ function tourFromCard(card,story,lang,o){
   var restOf=function(full,shown){if(/…$/.test(shown))return[];return atSentences(full).slice(atSentences(shown).length).map(function(x){return{t:x,k:keysOf(x)}})};
   var rules=o.rules||{},rule=function(k){var r=AT_RULES[k];return r?(rules[k]||r.opts[0][0]):"skip"};
   /* the hook: the subtitle, the story's first sentence or the first fact, by the Editor's Hook */
-  var storyB=card.filter(function(b){return b.kind==="Story"&&rule("Story")!=="skip"})[0],factsB=card.filter(function(b){return b.kind==="Quick Facts"})[0];
+  var storyB=card.filter(function(b){return b.kind==="story"&&rule("story")!=="skip"})[0],factsB=card.filter(function(b){return b.kind==="quick_facts"})[0];
   var storyFirst=storyB?atSentences(o.says(storyB).text)[0]||"":"",ff=factsB?(o.says(factsB).facts||[])[0]:null,firstFact=ff?atFact(ff,lang,lf,true):"";
   var pick=o.hook==="line"?["line"]:o.hook==="fact"?["fact"]:o.hook==="story"?["story"]:["story","line","fact"],hook="";
   pick.some(function(k){var v=k==="line"?o.line:k==="story"?storyFirst:firstFact;if(v&&(k!=="story"||atWords(v)<=o.teaserCap-14)){hook=atSentences(v)[0];hookSrc=k;return true}return false});
@@ -244,7 +244,7 @@ function tourFromCard(card,story,lang,o){
     var id="a:"+b.id,base={id:id,view:"main",ref:"b:"+b.id},back=lastView==="story",st=null;
     var mk=function(act,set,body,extra,x){st=add(Object.assign({},base,{act:act},extra||{}),back?"back":set,body,b,rl,x);if(st)lastView=st.view;return st};
     var bare=function(t){return String(t||"").replace(/[.:!?…]+$/,"").trim()};
-    if(k==="Story"){var rows=story||[],first=rows[0];var open=add({id:id,view:first?"story":"main",ref:first?"r:"+first.id:"b:"+b.id,act:"open"},"story",atEnd(w.title),b,rl);if(open)lastView=open.view;
+    if(k==="story"){var rows=story||[],first=rows[0];var open=add({id:id,view:first?"story":"main",ref:first?"r:"+first.id:"b:"+b.id,act:"open"},"story",atEnd(w.title),b,rl);if(open)lastView=open.view;
       if(rl!=="read"||!first)return;var n=0,lead="";
       rows.slice(1).forEach(function(r){if(n>=o.storyMax)return;var rs=atRowSays(r,lang),rid="a:r:"+r.id,rb={id:rid,view:"story",ref:"r:"+r.id},s2=null;
         if(rs.kind==="head"){lead=rs.text;return}
@@ -255,7 +255,7 @@ function tourFromCard(card,story,lang,o){
           s2=l2?add(Object.assign(rb,{act:"show"}),"callout",atEnd(l2+": "+lf(cc.text)),b,rl,{lw:"its heading “"+l2+"”"}):add(Object.assign(rb,{act:"show"}),"other",atEnd(cc.text),b,rl);if(s2){s2.at.cut=cc.cut;if(cc.over)s2.at.over=cc.over;deepOf(s2,"sents",restOf(rs.text,cc.text))}}
         else if(rs.kind==="cap"){var cp=atEnd(rs.cap),l3=bare(lead);s2=l3?add(Object.assign(rb,{act:"show"}),"callout",atEnd(l3+": "+lf(cp)),b,rl,{lw:"its heading “"+l3+"”"}):add(Object.assign(rb,{act:"show"}),"pics",cp,b,rl,{lw:"its caption"})}
         if(s2){s2.at.key=rid;n++;lead="";lastView="story"}});return}
-    if(k==="Quick Facts"){if(o.pre)return;var all=(w.facts||[]).filter(function(f){return f[0]&&f[1]}),fs=hookSrc==="fact"?all.slice(1):all.slice(),gone=hookSrc==="fact"&&all[0]?keysOf(atFact(all[0],lang,lf,true),true):[];
+    if(k==="quick_facts"){if(o.pre)return;var all=(w.facts||[]).filter(function(f){return f[0]&&f[1]}),fs=hookSrc==="fact"?all.slice(1):all.slice(),gone=hookSrc==="fact"&&all[0]?keysOf(atFact(all[0],lang,lf,true),true):[];
       /* a fact said already, or told later by a sentence of the tour (all its keys in one), is left out */
       fs=fs.filter(function(f){var kk=keysOf(atFact(f,lang,lf,true),true),out=kk.length&&(kk.every(function(x){return atKnown(facts,x)})||(o.later||[]).some(function(L){return kk.every(function(x){return L.k.indexOf(x)>=0})}));if(out)gone=gone.concat(kk);return!out});
       /* round 17: the facts beyond three are the step's deep part (Tell me more) */
@@ -266,32 +266,32 @@ function tourFromCard(card,story,lang,o){
       if(fs.length===1){var one=atOneFact(fs[0],lang,lf,W);mk("show","fact1",atEnd(one.charAt(0).toUpperCase()+one.slice(1)),null,{units:[{t:one,k:keysOf(one,true)}],items:true,what:"facts"});deepOf(st,"facts",moreF);return}
       var ps=fs.map(function(f,i){return atFact(f,lang,lf,!i)}),sen=ps.join(ps.some(function(x){return x.indexOf(": ")>=0})?"; ":", "),units=ps.map(function(x){return{t:x,k:keysOf(x,true)}});
       mk("show","facts",atEnd(sen.charAt(0).toUpperCase()+sen.slice(1)),null,{units:units,items:true,what:"facts"});deepOf(st,"facts",moreF);return}
-    if(k==="Inline"){if(w.flip&&rl==="read"){mk("try","flip",(w.title?atEnd(w.title)+" ":"")+atEnd(w.text)+" "+W("at_try_flip"),{wait:"flip"});return}
+    if(k==="inline"){if(w.flip&&rl==="read"){mk("try","flip",(w.title?atEnd(w.title)+" ":"")+atEnd(w.text)+" "+W("at_try_flip"),{wait:"flip"});return}
       if(rl==="read"&&b.c&&w.text){var ct=atCapText(w.text,o.cap,o.whole);if(mk("read","text",ct.text)){st.at.cut=ct.cut;if(ct.over)st.at.over=ct.over;deepOf(st,"sents",restOf(w.text,ct.text))}return}
       var th=bare(w.title),fs1=atSentences(w.text)[0]||"";if(mk("show",th?"callout":"other",th?atEnd(th+": "+lf(fs1)):atEnd(fs1),null,{lw:th?"its title “"+th+"”":""}))deepOf(st,"sents",restOf(w.text,fs1));return}
-    if(k==="Timeline"){/* its first and last events (or all, by its rule), less those whose fact was said, each with its date as said (around 1500, in 1755, in the 1580s) */
+    if(k==="timeline"){/* its first and last events (or all, by its rule), less those whose fact was said, each with its date as said (around 1500, in 1755, in the 1580s) */
       var ev=(w.events||[]).filter(function(e){return e[0]&&e[1]}),gn=[];if(rl==="ends"&&ev.length>2)ev=[ev[0],ev[ev.length-1]];
       ev=ev.map(function(e){var c=/^c\.\s*/.test(e[0]),d=String(e[0]).replace(/^c\.\s*/,""),dec=/^(\d{3}0)s$/.exec(d),
           ds=c?fmt(W("at_date_circa"),d):/^\d{3,4}$/.test(d)?fmt(W("at_date_year"),d):dec?fmt(W("at_date_decade"),langPack("at.decadeYear",lang)?dec[1]:d):d,t=atEnd(ds+", "+lf(e[1]));return{t:t,k:keysOf(t,true)}})
         .filter(function(u){var out=u.k.length&&u.k.every(function(x){return atKnown(facts,x)});if(out)gn=gn.concat(u.k);return!out});
       if(!ev.length){dup[b.id]=whyOf(gn,"dates");return}
       mk("show","dates",atEnd(ev.map(function(u){return u.t.replace(/[.!?…]+$/,"")}).join("; ")),null,{units:ev.map(function(u){return{t:u.t,k:u.k}}),items:true,lw:ev.length>1?"its dates":"its date",what:"dates"});return}
-    if(k==="Gallery"){var gc=w.cap?fresh(atEnd(w.cap)):"";if(mk("show","pics",gc||fmt(W("at_pics"),w.n||""),null,{lw:gc?"its caption":""}))
+    if(k==="gallery"){var gc=w.cap?fresh(atEnd(w.cap)):"";if(mk("show","pics",gc||fmt(W("at_pics"),w.n||""),null,{lw:gc?"its caption":""}))
         /* round 17: its deep part, the other pictures' captions */
         deepOf(st,"pics",(w.caps||[]).filter(Boolean).map(function(c){var t=lf(atPicPhrase(String(c).replace(/[.!?…]+$/,"").trim(),lang));return{t:t,k:keysOf(t)}}));return}
-    if(k==="Before and After"){var lb=(w.labels||[]).filter(Boolean),pair=lb.length===2?fresh(atEnd(lb[0]+" "+W("at_and")+" "+lf(lb[1]))):"";
+    if(k==="before_after"){var lb=(w.labels||[]).filter(Boolean),pair=lb.length===2?fresh(atEnd(lb[0]+" "+W("at_and")+" "+lf(lb[1]))):"";
       if(rl==="try")mk("try","ba",(pair?pair+" ":"")+W("at_try_drag"),{wait:"drag"});else mk("show","ba",pair||W("at_show_look"));return}
-    if(k==="Knowledge Check"){if(!w.q)return;if(rl==="try")mk("try","quiz",atEnd(w.q)+" "+W("at_try_answer"),{wait:"answer"});else mk("show","quiz",atEnd(w.q));return}
-    if(k==="Poll"){if(w.q)mk("show","other",atEnd(w.q));return}
-    if(k==="Status"){if(w.text)mk("show","other",fmt(W("at_status"),lf(w.text)));return}
-    if(k==="Compare Points"){var p=w.points||[];if(p.length>1)mk("show","other",fmt(W("at_compare"),p[0],p[1]));return}
-    if(k==="Dialogue"){if(w.lines&&w.lines[0])mk("show","other",atEnd(w.lines[0]));return}
-    if(k==="Video"){mk("show","pics",(w.cap?atEnd(w.cap)+" ":"")+W("at_show_video"),null,{lw:w.cap?"its caption":""});return}
-    if(k==="Audio Guide"){mk("show","other",(w.cap?atEnd(w.cap)+" ":"")+W("at_show_look"));return}
-    if(k==="Hotspot Image"){mk("show","pics",W("at_show_spots"));return}
-    if(k==="3D Model"){mk("show","other",W("at_show_model"));return}
-    if(k==="360 Panorama"){mk("show","pics",W("at_show_360"));return}
-    if(k==="Practical Info"){var r0=(w.rows||[])[0];mk("show","other",r0?atEnd(r0[0]+": "+r0[1]):W("at_show_look"));return}
+    if(k==="knowledge_check"){if(!w.q)return;if(rl==="try")mk("try","quiz",atEnd(w.q)+" "+W("at_try_answer"),{wait:"answer"});else mk("show","quiz",atEnd(w.q));return}
+    if(k==="poll"){if(w.q)mk("show","other",atEnd(w.q));return}
+    if(k==="status"){if(w.text)mk("show","other",fmt(W("at_status"),lf(w.text)));return}
+    if(k==="compare_points"){var p=w.points||[];if(p.length>1)mk("show","other",fmt(W("at_compare"),p[0],p[1]));return}
+    if(k==="dialogue"){if(w.lines&&w.lines[0])mk("show","other",atEnd(w.lines[0]));return}
+    if(k==="video"){mk("show","pics",(w.cap?atEnd(w.cap)+" ":"")+W("at_show_video"),null,{lw:w.cap?"its caption":""});return}
+    if(k==="audio_guide"){mk("show","other",(w.cap?atEnd(w.cap)+" ":"")+W("at_show_look"));return}
+    if(k==="hotspot_image"){mk("show","pics",W("at_show_spots"));return}
+    if(k==="model_3d"){mk("show","other",W("at_show_model"));return}
+    if(k==="panorama_360"){mk("show","pics",W("at_show_360"));return}
+    if(k==="practical_info"){var r0=(w.rows||[])[0];mk("show","other",r0?atEnd(r0[0]+": "+r0[1]):W("at_show_look"));return}
     mk("show","other",W("at_show_look"))});
   /* the end: one line of recap (the subtitle, else the story's title, else the first fact: one not said yet, no fact said), then the end's
      line (round 16c: a set too, picked by the point: a thank-you and what to do next on the wall) */
@@ -334,12 +334,12 @@ function tourFromCard(card,story,lang,o){
   var es=steps[steps.length-1],el=es&&es.act==="end"?intro("end",true):null;if(el){es.at.ek=el.key;es.at.ei=el.i;es.text=(es.text?es.text+" ":"")+el.text;es.at.body=es.text}
   /* the teaser: the name, the hook, what the tour covers and how long (its minutes from the whole tour's words at the voice's speed) */
   var has=function(f){return steps.some(f)},cover=[];
-  if(has(function(s){return s.at&&s.at.kind==="Story"}))cover.push(W("at_cover_story"));
+  if(has(function(s){return s.at&&s.at.kind==="story"}))cover.push(W("at_cover_story"));
   if(has(function(s){return s.wait==="drag"}))cover.push(W("at_cover_ba"));
   if(has(function(s){return s.wait==="flip"}))cover.push(W("at_cover_flip"));
-  if(has(function(s){return s.at&&s.at.kind==="Timeline"}))cover.push(W("at_cover_dates"));
-  if(has(function(s){return s.at&&s.at.kind==="Gallery"}))cover.push(W("at_cover_pics"));
-  if(has(function(s){return s.at&&s.at.kind==="Quick Facts"&&s.at.body}))cover.push(W("at_cover_facts"));
+  if(has(function(s){return s.at&&s.at.kind==="timeline"}))cover.push(W("at_cover_dates"));
+  if(has(function(s){return s.at&&s.at.kind==="gallery"}))cover.push(W("at_cover_pics"));
+  if(has(function(s){return s.at&&s.at.kind==="quick_facts"&&s.at.body}))cover.push(W("at_cover_facts"));
   cover=cover.slice(0,has(function(s){return s.wait==="answer"})?2:3);if(has(function(s){return s.wait==="answer"}))cover.push(W("at_cover_quiz"));
   var nameLine=nameIn("{0}","{0}",o.name,lang),head=hook?atEnd(nameLine+": "+lf(hook).replace(/[.!?…]+$/,"")):atEnd(nameLine);
   if(atWords(head)>o.teaserCap-12)head=atCapText(head,o.teaserCap-12).text;
@@ -354,7 +354,7 @@ function tourFromCard(card,story,lang,o){
   var tease=function(n){if(!cover.length)return head;return head+" "+tlx(tl.text,n)};
   var rest=steps.slice(1).map(function(s){return s.text}),mins=atMins(atSecs([tease(2)].concat(rest),o.speed));
   for(var it=0;it<3;it++){var m2=atMins(atSecs([tease(mins)].concat(rest),o.speed));if(m2===mins)break;mins=m2}
-  teaser.text=tease(mins);teaser.at={key:"a0",block:null,kind:"Header",rule:"teaser",lk:null,body:teaser.text,gen:true,hook:hookSrc,mins:mins,tk:tl.key,ti:tl.i};
+  teaser.text=tease(mins);teaser.at={key:"a0",block:null,kind:"header",rule:"teaser",lk:null,body:teaser.text,gen:true,hook:hookSrc,mins:mins,tk:tl.key,ti:tl.i};
   steps.skipped=skipped;steps.said=dup;return steps}
 
 /* ----- the quality rules, checked (the Editor's line under the tour, and the tests): the teaser first at the hero (two sentences at most,
@@ -387,7 +387,7 @@ function atCheck(steps,lang,src){var r=[],ok=function(name,cond,why){r.push({rul
      before (the point's name counts as said by the teaser, for a list's item); a Quick Facts item's keys must not all come again in one
      later unit (the fuller telling is the later one's) */
   var nk=atNameKeys(name,lang),known={},units=[],twiceF=[],again=[];
-  steps.forEach(function(s,i){var item=s.at&&(s.at.kind==="Quick Facts"||s.at.kind==="Timeline"),ln=atLinkIn(s,lang),tx=ln&&String(s.text).indexOf(ln)===0?String(s.text).slice(ln.length).trim():s.text;atSentences(tx).forEach(function(x){(item?x.split(/[;,]\s+/):[x]).forEach(function(u){units.push({i:i,t:u,qf:item&&s.at.kind==="Quick Facts",k:atFactKeys(u,lang,{proper:src.proper,not:item?null:nk})})})})});
+  steps.forEach(function(s,i){var item=s.at&&(s.at.kind==="quick_facts"||s.at.kind==="timeline"),ln=atLinkIn(s,lang),tx=ln&&String(s.text).indexOf(ln)===0?String(s.text).slice(ln.length).trim():s.text;atSentences(tx).forEach(function(x){(item?x.split(/[;,]\s+/):[x]).forEach(function(u){units.push({i:i,t:u,qf:item&&s.at.kind==="quick_facts",k:atFactKeys(u,lang,{proper:src.proper,not:item?null:nk})})})})});
   nk.forEach(function(k){known[k]=1});units.forEach(function(u){if(u.i>0&&u.k.length&&u.k.every(function(k){return atKnown(known,k)}))twiceF.push(u.t);u.k.forEach(function(k){known[k]=1})});
   units.forEach(function(u,j){if(!u.qf||!u.k.length)return;if(units.slice(j+1).some(function(v){return v.i>u.i&&u.k.every(function(k){return v.k.indexOf(k)>=0})}))again.push(u.t)});
   ok("facts",!twiceF.length&&!again.length,(twiceF.length?"a fact said twice: “"+twiceF.join("”, “")+"”":"")+(again.length?(twiceF.length?"; ":"")+"a fact told again later: “"+again.join("”, “")+"”":""));return r}
@@ -534,10 +534,10 @@ function atIntroDemo(set,key){var poi=ui.m&&ui.m.poi||"painting";/* round 17c: A
 ed.addEventListener("click",function(e){var b=e.target.closest("[data-atin]");if(!b)return;e.stopPropagation();var q=b.dataset.atin.split("|");
   if(q[0]==="add"){atIntroAdd(q[1]);return}if(q[0]==="reset"){atIntroReset(q[1]);return}if(q[0]==="say"){atIntroDemo(q[1],q[2]);return}
   if(q[0]==="del"){var ks=(D.guide.atIntro[q[1]]||[]).slice();if(ks.length<2)return;ks.splice(+q[2],1);D.guide.atIntro[q[1]]=ks;renderAll(true);return}},true);
-function atRuleHelp(k){var o=AT_RULES[k].opts;return{"Inline":"A text block is read in its own words, the words lit as they are said (a long one in its first sentences); a flip card becomes a try step: the mascot says its front and waits for the flip, then reads its back.",
-  "Story":"The story opens with one of the mascot's story lines (\"Let's get to know the story of the Ribeira Palace: there's a lot to discover.\") and its title when not said yet, then its rows are told in order, up to Story pages: a paragraph goes on with no intro line, a callout, a picture or a before and after with its own.","Quick Facts":"The facts as one sentence after the mascot's facts line: the first two or three pairs, label and value (\"Royal home for about 250 years, lost 1 November 1755.\"), each fact not said yet and not told later by a sentence of the tour; one fact left: a line of One fact and the fact as a sentence (\"One thing worth knowing: it was lost on 1 November 1755.\"); the facts beyond three are its Tell me more; with none left, no step at all (the list says why).",
-  "Timeline":"Its first and last events (Every date: all of them), each with its date as said (around 1500, in 1755, in the 1580s), less those whose fact the tour said already, after the mascot's timeline line (\"The dates tell their own story: around 1500, …\"); none left: no step.","Before and After":"A try step: the mascot's before-and-after line, its two labels, then \"Drag across the picture and watch it change.\"; the guide waits for the drag (Invite to try).",
-  "Knowledge Check":"A try step: the mascot's quiz line (\"Let me ask you something.\"), the question and \"Tap the answer you think is right.\"; the guide waits for the answer."}[k]||(o[0][0]==="skip"?"Nothing to tell by default: "+o[0][1].replace(/^Skip \(|\)$/g,"")+". Show it: the mascot's line and its words.":"Shown with its own words: "+o[0][1].toLowerCase()+", after the mascot's line for its kind.")}
+function atRuleHelp(k){var o=AT_RULES[k].opts;return{"inline":"A text block is read in its own words, the words lit as they are said (a long one in its first sentences); a flip card becomes a try step: the mascot says its front and waits for the flip, then reads its back.",
+  "story":"The story opens with one of the mascot's story lines (\"Let's get to know the story of the Ribeira Palace: there's a lot to discover.\") and its title when not said yet, then its rows are told in order, up to Story pages: a paragraph goes on with no intro line, a callout, a picture or a before and after with its own.","quick_facts":"The facts as one sentence after the mascot's facts line: the first two or three pairs, label and value (\"Royal home for about 250 years, lost 1 November 1755.\"), each fact not said yet and not told later by a sentence of the tour; one fact left: a line of One fact and the fact as a sentence (\"One thing worth knowing: it was lost on 1 November 1755.\"); the facts beyond three are its Tell me more; with none left, no step at all (the list says why).",
+  "timeline":"Its first and last events (Every date: all of them), each with its date as said (around 1500, in 1755, in the 1580s), less those whose fact the tour said already, after the mascot's timeline line (\"The dates tell their own story: around 1500, …\"); none left: no step.","before_after":"A try step: the mascot's before-and-after line, its two labels, then \"Drag across the picture and watch it change.\"; the guide waits for the drag (Invite to try).",
+  "knowledge_check":"A try step: the mascot's quiz line (\"Let me ask you something.\"), the question and \"Tap the answer you think is right.\"; the guide waits for the answer."}[k]||(o[0][0]==="skip"?"Nothing to tell by default: "+o[0][1].replace(/^Skip \(|\)$/g,"")+". Show it: the mascot's line and its words.":"Shown with its own words: "+o[0][1].toLowerCase()+", after the mascot's line for its kind.")}
 on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h;var m3=innerOf(d,"m3");if(!m3)return d.innerHTML;var poi=ui.m&&ui.m.poi||"painting";
   if(atSrc(poi)==="card"){var tb=m3.querySelector(":scope > table.tbl"),nt=m3.querySelector(":scope > .note");var x=document.createElement("div");x.className="atlist";
     x.innerHTML='<div class="note">This point plays the tour made from its card (Guide › 7.2 The tour › Tour from the card).</div>'+atListHtml("marker");if(tb)tb.replaceWith(x);else m3.insertAdjacentElement("afterbegin",x);if(nt)nt.remove();return d.innerHTML}
@@ -564,15 +564,15 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guide\\.autoAI|"))
 /* each row's demo: the tour made from the card at that block's step, the block ringed (a demo plays it where the written tour is the
    point's); a kind not on this card or skipped: the card, and a chip saying why */
 function atRing(){var st=G.on&&D.tour.guideSteps[G.i];return st?(st.ref==="hero"?".hero":'[data-ref="'+st.ref+'"]'):".hero"}
-function atDemoAt(kind,id,force){if(G.on)stopTour();G.atIntroForce=force||null;var gen=atSteps(),j=id?gen.findIndex(function(s){return s.id===id}):!kind||kind==="Header"?0:gen.findIndex(function(s){return s.at&&s.at.kind===kind});
+function atDemoAt(kind,id,force){if(G.on)stopTour();G.atIntroForce=force||null;var gen=atSteps(),j=id?gen.findIndex(function(s){return s.id===id}):!kind||kind==="header"?0:gen.findIndex(function(s){return s.at&&s.at.kind===kind});
   if(j<0){var b=D.poi.card.filter(function(x){return x.kind===kind})[0];goScreen("main",{stop:"full"});renderPhone(false);if(b){var e=scr.querySelector('[data-ref="b:'+b.id+'"]');if(e)scr.scrollTop=Math.max(0,e.offsetTop-160)}
     if(typeof gdChip==="function"){gdChip(b?kind+": skipped by its rule (nothing to tell)":"No "+kind+" on this card: its rule applies where one is");clearTimeout(G.atChipT);G.atChipT=setTimeout(function(){gdChip(null)},3200)}return}
   G.atForce=true;goScreen("main",{stop:"full"});P.introSeen=true;if(force&&atIsGen(D.tour.guideSteps))D.tour.guideSteps=gen;startTour();var want=gen[j].id,k=D.tour.guideSteps.findIndex(function(s){return s.id===want});if(k>0){stopSpeech();G.i=k;runStep()}}
 rowDemos(function(key){var m=/^D\.guide\.atRule\.(.+)$/.exec(key);if(m)return{act:function(){atDemoAt(m[1])},ringAfter:400,ring:function(){return G.on?atRing():'[data-ref^="b:"]'}};
-  if(key==="D.guide.atHook")return{act:function(){atDemoAt("Header")},ring:".hero"};
-  if(key==="D.guide.atTeaserCap")return{act:function(){atDemoAt("Header")},ring:".gdock|.gcap|.hero"};
-  if(key==="D.guide.atStoryMax")return{act:function(){atDemoAt("Story")},ringAfter:400,ring:function(){return atRing()}};
+  if(key==="D.guide.atHook")return{act:function(){atDemoAt("header")},ring:".hero"};
+  if(key==="D.guide.atTeaserCap")return{act:function(){atDemoAt("header")},ring:".gdock|.gcap|.hero"};
+  if(key==="D.guide.atStoryMax")return{act:function(){atDemoAt("story")},ringAfter:400,ring:function(){return atRing()}};
   if(key==="D.guide.atLong")return{act:function(){var g=atSteps(),lg=g.filter(function(s){return s.at&&(s.at.over||/…$/.test(L(s.text)))})[0]||g.slice(1).sort(function(a,b){return atWords(L(b.text))-atWords(L(a.text))})[0];atDemoAt(null,lg&&lg.id)},ringAfter:400,ring:function(){return atRing()}};
   if(key==="D.guide.atCap"){return{act:function(){var g=atSteps(),best=g.slice(1).sort(function(a,b){return atWords(L(b.text))-atWords(L(a.text))})[0];atDemoAt(null,best&&best.id)},ringAfter:400,ring:function(){return atRing()}}}
-  if(key==="D.guide.autoAI")return{act:function(){atDemoAt("Header")},ring:".gdock|.gcap"};
+  if(key==="D.guide.autoAI")return{act:function(){atDemoAt("header")},ring:".gdock|.gcap"};
   if(/^D\.tour\.tours\.[^.]+\.src$/.test(key))return{act:function(){if(G.on)stopTour();goScreen("main",{stop:"full"});P.introSeen=true;startTour()},ring:".gdock|.gcap"}});

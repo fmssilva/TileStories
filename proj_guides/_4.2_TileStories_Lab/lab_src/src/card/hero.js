@@ -21,7 +21,7 @@ function heroCropOf(){var c=D.poi.hero.crop;if(!c||typeof WALLS==="undefined")re
 /* the crop at a hero H high: the picture's drawn size (covering the hero), and its offset as CSS: the point at fx of the hero's width
    whatever that width (a background-position percentage is of the hero less the picture: fx·100% + (fx − u)·width px = fx·W − u·width),
    clamped to the picture's edges (100% is the hero less the picture, 0 its left edge); the drift's two ends 12 px each way */
-function heroCropBox(c,W,H){var z=kopt("Header","look")==="spotlight"?Math.max(1,+kopt("Header","zoom")||1):1,s=Math.max(H/(c.ih*Math.min(1,c.h/z)),W/(c.iw*Math.min(1,c.w/z)));var bw=c.iw*s,bh=c.ih*s;
+function heroCropBox(c,W,H){var z=kopt("header","look")==="spotlight"?Math.max(1,+kopt("header","zoom")||1):1,s=Math.max(H/(c.ih*Math.min(1,c.h/z)),W/(c.iw*Math.min(1,c.w/z)));var bw=c.iw*s,bh=c.ih*s;
   var y=Math.min(0,Math.max(H-bh,H*c.fy-c.v*bh)),cx=function(d){return"clamp(100%, calc("+(c.fx*100).toFixed(1)+"% + "+((c.fx-c.u)*bw+d).toFixed(1)+"px), 0px)"};
   return{bw:bw,bh:bh,y:y,x:cx(0),x0:cx(12),x1:cx(-12)}}
 /* the hero's own picture, drawn again (after a redraw, and after the teaser's pictures); its width and height the screen's target ones

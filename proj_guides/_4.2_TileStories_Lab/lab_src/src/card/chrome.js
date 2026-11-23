@@ -29,8 +29,8 @@ function chromeOf(k){var bd=D.card.blockDefs[k]||{};return bd.chrome==="override
 on("topbar.answer",function(crumb){if((ui._pk?chromeOf(ui._pk).crumb:D.card.ctl.crumb)==="off")return compHtml("topBar",{lead:"back",trail:"none",form:"compact",crumb:"",go:{lead:"main"},aria:{lead:TXT("page_back")}})});
 /* the page foot: its component (components/card.js), the neighbouring pages */
 function pageFoot(prev,next){if(!(ui._pk?chromeOf(ui._pk).prevnext:D.card.ctl.prevnext))return "";return compHtml("pageFoot",{prev:prev,next:next,prevLabel:TXT("page_previous"),nextLabel:TXT("page_next")})}
-on("storyScreen.before",function(){ui._pk="Story"});on("storyScreen.html",function(h){h=h+pageFoot(["main",L(secById("about").name)],["gallery",TXT("gallery_name")]);ui._pk=null;return h});
-on("galleryScreen.before",function(){ui._pk="Gallery"});on("galleryScreen.html",function(h){h=h+pageFoot(["story",L(DEMO.title)],["main",L(secById("visit").name)]);ui._pk=null;return h});
+on("storyScreen.before",function(){ui._pk="story"});on("storyScreen.html",function(h){h=h+pageFoot(["main",L(secById("about").name)],["gallery",TXT("gallery_name")]);ui._pk=null;return h});
+on("galleryScreen.before",function(){ui._pk="gallery"});on("galleryScreen.html",function(h){h=h+pageFoot(["story",L(DEMO.title)],["main",L(secById("visit").name)]);ui._pk=null;return h});
 
 /* after a redraw the floating parts settle (the pin rides with the bar in its travel): the band follows them */
 on("renderPhone.after",function(){setTimeout(cardFoot,0);setTimeout(cardFoot,motionMs("slow")+60)});

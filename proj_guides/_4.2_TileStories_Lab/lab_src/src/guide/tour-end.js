@@ -24,8 +24,8 @@ D.guide.teNearN="3";D.guide.teNearRule="pcd";D.guide.tePicks={};Object.keys(POIN
 COMP.s7end=["Guide","The tour's end"];FOCUS.s7end=["main",".hero","full"];
 G.te={open:false,offer:false,poi:null,len:0,quiz:null,played:{},steps:null,ends:{},line:null,inv:null};
 /* the showcase: the first block of the card in this order (the one list; Unity: GuideTourEnd.ShowcaseOrder) */
-var TE_SHOW=[["play",["Knowledge Check","Poll"],"a game or the quiz the visitor has not played"],["model",["3D Model"],"a 3D model"],["video",["Video"],"a video"],
-  ["gallery",["Gallery"],"a gallery"],["ba",["Before and After"],"a before and after"]];
+var TE_SHOW=[["play",["knowledge_check","poll"],"a game or the quiz the visitor has not played"],["model",["model_3d"],"a 3D model"],["video",["video"],"a video"],
+  ["gallery",["gallery"],"a gallery"],["ba",["before_after"],"a before and after"]];
 var TE_SECS={qs:"Suggested questions",ask:"Ask right away",near:"Explore nearby",act:"Small actions"};
 /* the region the showcase sits in: below the card's close and settings, above the panel (and Azu's bubble when the block fits there too) */
 var TE_TOP=64,TE_FLY_MS=750,TE_FLY_Y=.3,TE_BUB_MS=3500;
@@ -38,12 +38,12 @@ ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
   if(!id&&ui.view==="kpage"){var k=D.poi.card.filter(function(x){return x.kind===ui.pageKind})[0];id=k&&k.id}if(id)G.te.played[svPoi()+"|"+id]={right:!!b.dataset.ok}},true);
 /* the header's star: the games' quiz played in this tour (its score), else the card's quiz answered this visit */
 function teQuizNow(poi){var Pl=G.gd&&G.gd.plan;if(Pl&&Pl.quizScore&&(Pl.point||"painting")===poi)return{right:Pl.quizScore.right,n:Pl.quizScore.n};
-  var q=teBlocks(poi).filter(function(b){return b.kind==="Knowledge Check"&&tePlayed(poi,b.id)});if(!q.length)return null;
+  var q=teBlocks(poi).filter(function(b){return b.kind==="knowledge_check"&&tePlayed(poi,b.id)});if(!q.length)return null;
   return{right:q.filter(function(b){return G.te.played[poi+"|"+b.id].right}).length,n:q.length}}
-function teQuizLeft(poi){return teBlocks(poi).filter(function(b){return b.kind==="Knowledge Check"&&!tePlayed(poi,b.id)})[0]||null}
+function teQuizLeft(poi){return teBlocks(poi).filter(function(b){return b.kind==="knowledge_check"&&!tePlayed(poi,b.id)})[0]||null}
 /* ----- 1. where the tour leaves the visitor ----- */
 function teBlockOf(poi){var v=(teCfg().teBlock||{})[poi],card=teBlocks(poi);return v&&byId(card,v)?v:(card[0]||{}).id||""}
-function teBlockName(b){if(!b)return"";var w=typeof blockSays==="function"?blockSays(b,langNow().lang)||{}:{},t=w.title||w.q||w.cap||"";return"the "+b.kind+(t?" “"+String(t).replace(/[.!?…]+$/,"")+"”":"")}
+function teBlockName(b){if(!b)return"";var w=typeof blockSays==="function"?blockSays(b,langNow().lang)||{}:{},t=w.title||w.q||w.cap||"";return"the "+blockKindName(b.kind)+(t?" “"+String(t).replace(/[.!?…]+$/,"")+"”":"")}
 function teShowcase(poi){poi=poi||svPoi();var c=teCfg(),card=teBlocks(poi);if(c.teWhere==="hero")return{ref:"hero",why:"the hero (Where the tour ends: The hero)"};
   if(c.teWhere==="pick"){var b=byId(card,teBlockOf(poi));if(b)return{ref:"b:"+b.id,id:b.id,kind:b.kind,why:"the block picked"+((c.teBlock||{})[poi]===b.id?"":" (none picked yet: the card's first block)")}}
   for(var g=0;g<TE_SHOW.length;g++){var x=TE_SHOW[g],hit=card.filter(function(k){return x[1].indexOf(k.kind)>=0&&!(x[0]==="play"&&tePlayed(poi,k.id))})[0];if(hit)return{ref:"b:"+hit.id,id:hit.id,kind:hit.kind,why:x[2]}}
@@ -80,10 +80,10 @@ function teProperName(t){var ws=String(t).trim().split(/\s+/);return ws.length<=
 function teCardBits(poi,lang){var p=pointOf(poi),out=[],add=function(k,t,ans,at){t=String(t||"").trim();if(t)out.push({k:k,t:t,ans:String(ans||"").trim(),at:at})},all=[];
   var heading=function(t,ans,at){t=String(t||"").trim().replace(/[.:]+$/,"");if(!t||atWords(t)>7)return;add(langPack("te.qw",lang).test(t)?"ask":"more",t,ans,at)};
   (p.card||[]).forEach(function(b){var w=typeof blockSays==="function"?blockSays(b,lang)||{}:{};
-    if(b.kind==="Quick Facts")(w.facts||[]).forEach(function(f){var y=/\b(1\d{3}|20\d\d)\b/.exec(f[1]);if(y)add("year",y[1],f[0]+" "+f[1],"b:"+b.id);else if(teProperName(f[1]))add("more",f[1],f[0]+" "+f[1],"b:"+b.id);all.push(f[1])});
-    if(b.kind==="Inline"&&w.title){heading(w.title,w.text,"b:"+b.id)}if(w.text)all.push(w.text);if(w.back)all.push(w.back);
-    if(b.kind==="Story"&&w.title){heading(w.title,w.text,"b:"+b.id)}
-    if(b.kind==="Timeline")(w.events||[]).forEach(function(e){if(/^\d{4}$/.test(String(e[0]).trim()))add("year",String(e[0]).trim(),e[1],"b:"+b.id);all.push(e[1])})});
+    if(b.kind==="quick_facts")(w.facts||[]).forEach(function(f){var y=/\b(1\d{3}|20\d\d)\b/.exec(f[1]);if(y)add("year",y[1],f[0]+" "+f[1],"b:"+b.id);else if(teProperName(f[1]))add("more",f[1],f[0]+" "+f[1],"b:"+b.id);all.push(f[1])});
+    if(b.kind==="inline"&&w.title){heading(w.title,w.text,"b:"+b.id)}if(w.text)all.push(w.text);if(w.back)all.push(w.back);
+    if(b.kind==="story"&&w.title){heading(w.title,w.text,"b:"+b.id)}
+    if(b.kind==="timeline")(w.events||[]).forEach(function(e){if(/^\d{4}$/.test(String(e[0]).trim()))add("year",String(e[0]).trim(),e[1],"b:"+b.id);all.push(e[1])})});
   var rows=p.story||[];rows.forEach(function(r,i){var txt=function(o){return o?wordIn(o,lang):""};
     if(r.kind==="heading"&&r.c){var nx=rows[i+1];heading(txt(r.c.text),nx&&nx.c&&nx.c.text?txt(nx.c.text):"","r:"+r.id)}
     if(r.kind==="paragraph"&&r.c)all.push(txt(r.c.text));

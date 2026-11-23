@@ -37,6 +37,8 @@ function compOptCls(id,p){var sp=COMPONENTS[id];return(sp.options||[]).map(funct
 // A component's root classes: its own, its options', then the use's modifiers (ts-<cls>--<mod>, empty ones skipped), then the host's hook
 // (p.hook: the host's names for the part's place in its layout and its tests' handle, never its look; Unity: the element's name in the
 // host's UXML)
+/* the components a block layout's row may be (call 68; Blocks › Block layouts' row picker) */
+var LAYOUT_COMPONENTS=["button","chipRow"];
 function compCls(id,mods,p){var c=COMPONENTS[id].cls;return c+" "+compOptCls(id,p)+(mods||[]).filter(Boolean).map(function(m){return" "+c+"--"+m}).join("")+(p&&p.hook?" "+p.hook:"")}
 // One part for one use
 function compHtml(id,p){return COMPONENTS[id].html(p||{})}

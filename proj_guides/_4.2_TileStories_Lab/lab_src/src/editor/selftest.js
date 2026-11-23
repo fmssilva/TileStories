@@ -8,7 +8,7 @@ function curOf(key){var p=key.split("."),st=styleById(ui.sel.style),own=firstAns
   if(key[0]==="@")return pv(key.slice(1));
   if(p[0]==="motion")return(motionById(ui.sel.motion)||{})[p[1]];if(p[0]==="o")return st&&st.o[p[1]];if(p[0]==="fx")return(effectById(ui.sel.effect)||{o:{}}).o[p[1]];
   if(p[0]==="inter")return(interById(ui.sel.inter)||{o:{}}).o[p[1]];if(p[0]==="cb")return(byId(D.poi.card,ui.sel.cblock)||{})[p[1]];
-  if(key==="style.uses")return st&&st.o.uses;if(p[0]==="style")return st&&st[p[1]];if(p[0]==="prow")return(patternById(p[1])||{rows:[]}).rows[+p[2]]&&patternById(p[1]).rows[+p[2]].style;
+  if(key==="style.uses")return st&&st.o.uses;if(p[0]==="style")return st&&st[p[1]];if(p[0]==="prow"){var lr=(patternById(p[1])||{rows:[]}).rows[+p[2]];return lr&&(lr.row?lr.kind:lr.style)}
   return{family:D.blocks.family,replay:D.blocks.replay,focusOn:LAB.focusOn,"test.poi":LAB.test.poi,"m.poi":ui.m&&ui.m.poi||"painting"}[key]}
 /* ----- self-test: every Editor control must change what the phone shows ----- */
 var BEHAVIOUR=/^@?(inter\.|m\.page|D\.card\.blockDefs\.[^.]+\.chrome|D\.card\.cardCfg\.(tapOutside|keepAudio|audioOverlap|peekNext|enabled)|D\.card\.fb\.|D\.card\.ctl\.jump\.|D\.card\.ctl\.bar\.hide|ui\.|test\.poi|focusOn|previewLang)/;

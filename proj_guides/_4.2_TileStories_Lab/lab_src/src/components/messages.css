@@ -43,7 +43,7 @@
 .ts-progress{display:flex;align-items:center;gap:var(--ts-space-3);width:100%;color:var(--ts-ink)}
 .ts-progress__head{display:flex;justify-content:space-between;gap:var(--ts-space-3);font:700 var(--ts-size-body)/1.2 var(--ts-font-body);color:var(--ts-ink)}
 .ts-progress__head span{font-weight:400;font-size:var(--ts-size-caption);color:var(--ts-ink-2)}
-.ts-progress__track{position:relative;flex:1;height:var(--ts-progress-height);border-radius:var(--ts-radius-s);background:var(--ts-surface-2);box-shadow:inset 0 0 0 var(--ts-line-width) var(--ts-line);overflow:hidden}
+.ts-progress__track{position:relative;flex:1;height:var(--ts-progress-height);border-radius:var(--ts-radius-s);background:var(--ts-progress-track);overflow:hidden}
 .ts-progress__fill{position:absolute;left:0;top:0;bottom:0;border-radius:var(--ts-radius-s);background:var(--ts-accent);transition:width var(--ts-duration) var(--ts-ease)}
 .ts-progress__secs{flex:none;font:700 var(--ts-size-caption)/1 var(--ts-font-body)}
 .ts-progress__count{flex:none;font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}

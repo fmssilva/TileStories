@@ -124,7 +124,7 @@ on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML
     var divSec=pv("D.card.secCfg.divSec");if(i>0&&D.card.secCfg.look==="open"&&divSec!=="none"&&(st==="fade"||st==="plain")){var f=effectResolve({look:divSec}),dv=document.createElement("div");dv.className="secdiv";dv.innerHTML=divSec==="own"?ownStrip():f?(f.grp==="edge"?edgeSvg(f):lineSvg(f)):"";x.parentNode.insertBefore(dv,x)}
     if(D.card.secCfg.nextUp&&D.card.cardCfg.layout!=="accordion"){var ri=-1;runs.forEach(function(r,k){if(r.sec.id===sid&&ri<0)ri=k});var nx=runs[ri+1],nb=nx&&nx.blocks[0];
       /* Next up (Sections › Next Up): its component (components/card.js); its button's hook data-act="nextsec:<id>" */
-      x.insertAdjacentHTML("beforeend",nb?compHtml("nextUp",{eyebrow:TXT("nav_next_up"),title:L(nx.sec.name)+" · "+nb.kind,line:pages?"":fmt(TXT("nav_next_up_position"),D.poi.card.indexOf(nb)+1,total),button:{label:TXT("nav_next_button")+" ›",act:"nextsec:"+nx.sec.id}}):compHtml("nextUp",{end:TXT("nav_next_up_done")}))}});
+      x.insertAdjacentHTML("beforeend",nb?compHtml("nextUp",{eyebrow:TXT("nav_next_up"),title:L(nx.sec.name)+" · "+kindName(nb.kind),line:pages?"":fmt(TXT("nav_next_up_position"),D.poi.card.indexOf(nb)+1,total),button:{label:TXT("nav_next_button")+" ›",act:"nextsec:"+nx.sec.id}}):compHtml("nextUp",{end:TXT("nav_next_up_done")}))}});
   var lp=d.querySelector(".card-pager");if(lp){var ids=runs.map(function(r){return r.sec.id}),k=ids.indexOf(ui.activeSec);if(k<0)k=0;var nxs=secById(ids[(k+1)%ids.length]);
     lp.outerHTML=cardPager(ids[(k-1+ids.length)%ids.length],ids[(k+1)%ids.length],'<b>'+esc(L(secById(ids[k]).name))+'</b> '+esc(fmt(TXT("nav_pager_position"),k+1,ids.length)));
     var lp2=d.querySelector(".card-pager");lp2.insertAdjacentHTML("afterend",'<div class="card-pgedge">'+compHtml("chip",{kind:"suggestion",label:L(nxs.name)+" ›",dot:"--ts-"+SEC_TOKEN_OF(nxs.colour),attrs:' data-pagesec="'+nxs.id+'"'})+'</div>')}
@@ -174,9 +174,9 @@ var CTL_DEMOS={
   "D.card.cardCfg.halfMax":{stop:"half",wait:0,ring:"#grab|.hero"},
   "D.card.cardCfg.fullHeight":{stop:"full",wait:0,ring:".scr > .ts-topbar|.hero"},
   "D.card.cardCfg.tapOutside":{stop:"half",wait:0,act:function(){var c=ph.querySelector("#camera");if(c)c.dispatchEvent(new MouseEvent("click",{bubbles:true}))},ringAfter:300,ring:function(){return ui.stop==="closed"?"#wall":".hero"}},
-  "D.card.cardCfg.openOne":{block:"Practical Info",wait:0,act:function(){var e=phFind(blockAt("Practical Info").sel),x=e&&e.querySelector("[data-expand]");if(x)x.click()}},
+  "D.card.cardCfg.openOne":{block:"practical_info",wait:0,act:function(){var e=phFind(blockAt("practical_info").sel),x=e&&e.querySelector("[data-expand]");if(x)x.click()}},
   "D.card.cardCfg.topBand":{stop:"full",past:true,wait:0,ring:"#topband .ts-topbar"},
-  "D.card.cardCfg.strips":{block:"Gallery",wait:0},
+  "D.card.cardCfg.strips":{block:"gallery",wait:0},
   "D.card.secCfg.glass":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},"D.card.secCfg.rim":{stop:"full",wait:0,scroll:".gsec",ring:".ts-frame--rim|.gsec"},
   "D.card.secCfg.order":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
   "D.card.secCfg.start":{stop:"full",wait:0,scroll:secSel("stories"),ring:secSel("stories")+" .ts-opener__strip|"+secSel("stories")},
@@ -196,7 +196,7 @@ var CTL_DEMOS={
   "D.card.ctl.term.underline":{view:"story",wait:0,scroll:".gterm",ring:".gterm"},
   "D.card.ctl.locate.style":{stop:"half",wait:0,ring:".ts-locate|.hero"},
   "D.card.ctl.viewer.counter":{view:"viewer",wait:0,ring:".vchips|.vtop span|.vtop"},
-  "D.card.ctl.player.captions":{page:"Video",wait:0,ring:".vcap|.vplayer"}};
+  "D.card.ctl.player.captions":{page:"video",wait:0,ring:".vcap|.vplayer"}};
 ["indicator","labels","shape","fill","chosenIcon","chosenColour"].forEach(function(k){CTL_DEMOS["D.card.ctl.bar."+k]={stop:"full",past:true,wait:0,ring:barRing}});
 ["on","rows","ticks","chips"].forEach(function(k){CTL_DEMOS["D.card.ctl.contents."+k]={stop:"full",past:true,wait:0,act:function(){setOverlay("contents",true);renderPhone(true)},ringAfter:60,ring:{on:".card-contents|#navbar",rows:".card-contents",ticks:".card-contents .ts-row__tick|.card-contents",chips:".card-contents .ts-chiprow|.card-contents"}[k]}});
 rowDemos(CTL_DEMOS);

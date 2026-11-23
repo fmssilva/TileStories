@@ -97,7 +97,7 @@ function audioTap(t){var a=t.closest("[data-audio]")||(t.closest("[data-achap]")
    action button's ground and the ink; Section colour: the section's colour and the ink on it); a tap on a pin shows its note in the panel at
    the picture's foot and marks the pin chosen (the accent's ring, aria-pressed); a second tap closes it. Its spots: the content's
    [x %, y %, words]. Unity: HotspotImageBlockView, pins as Buttons, HotspotNote */
-function hotspotHtml(c,o){var sp=c.spots||KWORDS["Hotspot Image"].spots;
+function hotspotHtml(c,o){var sp=c.spots||KWORDS["hotspot_image"].spots;
   return compHtml("media",{cls:"hs hs--"+(o.pinlook||"plate"),pic:'<img alt="" src="'+mediaSrc(c.img||"media:paco_gallery_3")+'">',over:sp.map(function(p,i){return'<button class="pin'+(o.pulse==="still"?" still":"")+'" type="button" data-hspot="'+i+'" aria-pressed="false" data-note="'+esc(L(p[2]))+'" style="left:'+p[0]+'%;top:'+p[1]+'%"><span>'+(i+1)+'</span></button>'}).join("")+'<div class="pop" role="status"></div>'})}
 function hotspotTap(pin){var hs=pin.closest(".hs"),pop=hs.querySelector(".pop"),on=pin.getAttribute("aria-pressed")!=="true";
   hs.querySelectorAll("[data-hspot]").forEach(function(p){p.setAttribute("aria-pressed","false");p.classList.remove("pin--on")});

@@ -103,7 +103,7 @@ h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance
 .blk{padding:0 var(--ts-card-gutter)}
 .layerhead{margin:var(--ts-space-6) var(--ts-card-gutter) var(--ts-space-1);font:600 var(--ts-size-heading)/1.2 var(--ts-font-display)}
 .layerhead small{display:block;font:400 var(--ts-size-eyebrow)/1.4 var(--ts-font-body);color:var(--ts-ink-2);margin-top:var(--ts-space-1)}
-.item{position:relative;transition:opacity var(--ts-duration),filter var(--ts-duration);padding:var(--ts-space-1) 0 var(--ts-space-2)}
+.item{position:relative;transition:opacity var(--ts-duration),filter var(--ts-duration);padding:calc(var(--ts-block-gap) / 2) 0}
 /* LAB ONLY { the Demo Components marks: the Editor pointing into a developer-only screen (the flash of a part shown, its tag,
    EDITING on the part being edited, the rest dimmed) */
 .item.flash{animation:flash 1.1s ease}
@@ -147,7 +147,7 @@ h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance
 .el-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-2);margin:var(--ts-space-4) 0 0}
 .el-pair .fr{aspect-ratio:3/4}
 .el-pair.bleed{margin-left:calc(-1 * var(--ts-card-gutter));margin-right:calc(-1 * var(--ts-card-gutter))} .el-pair.bleed .fr{border-radius:0}
-.el-car{display:flex;gap:var(--ts-space-2);overflow-x:auto;margin:var(--ts-space-4) calc(-1 * var(--ts-card-gutter));padding:0 var(--ts-card-gutter);scroll-snap-type:x mandatory;scrollbar-width:none}
+.el-car{display:flex;gap:var(--ts-space-2);overflow-x:auto;margin:0 calc(-1 * var(--ts-card-gutter));padding:0 var(--ts-card-gutter);scroll-padding-inline:var(--ts-card-gutter);scroll-snap-type:x mandatory;scrollbar-width:none}
 .el-car::-webkit-scrollbar{display:none}
 .el-car .fr{flex:0 0 78%;aspect-ratio:4/3;scroll-snap-align:start}
 .el-vid{margin:var(--ts-space-4) 0;aspect-ratio:16/9}

@@ -78,7 +78,7 @@
 /* ----- Open Row ----- */
 .ts-openrow{display:flex;align-items:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);margin-top:var(--ts-space-1);color:var(--ts-accent-text);font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);cursor:pointer}
 .ts-openrow .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
-.ts-openrow--expand .ts-icon{rotate:90deg}
+.ts-openrow--expand .ts-icon{rotate:90deg;transition:rotate var(--ts-duration) var(--ts-ease)}.opened .ts-openrow--expand .ts-icon{rotate:-90deg}.ts-motion-reduced .ts-openrow--expand .ts-icon{transition:none}
 .ts-openrow__mark{display:inline-grid;font-style:normal;animation:tsNudge calc(var(--ts-duration-slower) * 3.2) var(--ts-ease) infinite}
 /* tween: the › nudge, a C# loop on its translate */
 @keyframes tsNudge{0%,60%,100%{translate:0 0}30%{translate:var(--ts-space-1) 0}}

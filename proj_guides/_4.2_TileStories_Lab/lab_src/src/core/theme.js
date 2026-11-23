@@ -28,7 +28,8 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-radius-l",value:"20px"},{name:"--ts-radius-xl",value:"30px"},{name:"--ts-radius-round",value:"50%"},{name:"--ts-space-1",value:"4px"},
     {name:"--ts-space-2",value:"8px"},{name:"--ts-space-3",value:"12px"},{name:"--ts-space-4",value:"16px"},{name:"--ts-space-5",value:"24px"},
     {name:"--ts-space-6",value:"32px"},{name:"--ts-touch-target",value:"48px",proposed:true,note:"call 15 B1: Unity's CardTokens.uss value, moved up into the theme"},
-    {name:"--ts-tap-slop",value:"10px",proposed:true,awaiting:true,note:"call 16 (BLOCKS_MAP decision 2): a tap is a move under 10 px, a fixed rule; every gesture host (3D, 360) reads it, so a drag never opens or taps",unity:"ThemeAsset length; TapSlopRule"},
+    {name:"--ts-block-gap",value:"16px",proposed:true,awaiting:true,note:"P6.1 (BLOCKS_MAP §4): the one rhythm between a card's blocks (each block's item holds half above and half below); no block keeps a margin of its own",unity:"CardTokens.uss length; BlockFrame's spacing"},
+    {name:"--ts-tap-slop",value:"10px",proposed:true,note:"call 16 (BLOCKS_MAP decision 2): a tap is a move under 10 px, a fixed rule; every gesture host (3D, 360) reads it, so a drag never opens or taps",unity:"ThemeAsset length; TapSlopRule"},
     {name:"--ts-size-display",value:"28px",proposed:true},{name:"--ts-size-chip",value:"15px",proposed:true},
     {name:"--ts-size-eyebrow",value:"13px",proposed:true,note:"the 13 pt floor"},{name:"--ts-size-title-large",value:"32px",proposed:true},
     {name:"--ts-outline-width",value:"0px",proposed:true},
@@ -50,6 +51,7 @@ D.theme={key:"default",defaultMode:"light",
   /* call 24 G2: the edge of a control whose edge is its only outline (an answer, an option, a choice, the segmented, the chip). A role
      resolved by the Editor option Control edges: Clear = --ts-line (3:1 and more on every ground), Quiet = --ts-hair (the old look) */
   colours:[
+    {name:"--ts-progress-track",value:"--ts-hair",proposed:true,awaiting:true,note:"P6.1 (the audio bar): a role, not a value: the track under a progress fill and the condition scale's empty steps, its own tone so a bar at 0 never reads full (3:1 against the fill in every look)",unity:"ThemeAsset colour role; ProgressView's track, the ConditionScale's empty segments"},
     {name:"--ts-control-edge",value:"--ts-line",proposed:true,note:"call 24 G2: a role, not a value: Control edges resolves it (Clear = --ts-line, Quiet = --ts-hair); --ts-hair stays for dividers and panel rims",unity:"ThemeAsset colour written var(--ts-line) in Theme.default.uss; ChoiceView, ChipView and the segmented take it as border-color"}],
   /* call 24 G8: the three tint steps of a section colour (--fam) or the accent, in percent (the Lab mixes with color-mix; Unity has none) */
   tints:[
@@ -486,7 +488,7 @@ function themeRef(v){return typeof v==="string"&&/^--ts-[a-z0-9-]+$/.test(v)?v:n
 function themeRule(sel,set){var out=[];THEME_KINDS.forEach(function(k){(set&&set[k]||[]).forEach(function(t){out.push(t.name+":"+themeCss(t.value,k))})});return out.length?sel+"{"+out.join(";")+"}\n":""}
 // The font rule: the four font tokens from the type's keys (the halo twins are Unity's outlined atlases; the Lab draws the same face)
 function themeFontRule(sel,type){var d=THEME_FONTS[type.displayFont],b=THEME_FONTS[type.bodyFont],out=[];
-  if(b)out.push("--ts-font-body:"+b.css,"--ts-font-body-halo:"+b.css);if(d)out.push("--ts-font-display:"+d.css,"--ts-font-display-halo:"+d.css);return out.length?sel+"{"+out.join(";")+"}\n":""}
+  if(b)out.push("--ts-font-body:"+b.css,"--ts-font-body-halo:"+b.css);if(d)out.push("--ts-font-display:"+d.css,"--ts-font-display-halo:"+d.css,"--ts-font-numerals:"+d.css);return out.length?sel+"{"+out.join(";")+"}\n":""}
 // The whole table as class rules in one style element (ThemeUssGenerator's shape, the card-level metrics, then the knob options)
 function applyTokens(){var root=".ts-app.ts-theme-"+D.theme.key,css="";
   D.theme.modes.forEach(function(m){css+=themeRule(root+".ts-mode-"+m.key,D.theme.shared)+themeRule(root+".ts-mode-"+m.key,m.tokens)});

@@ -18,7 +18,7 @@ function compareWipe(x,w){return Math.max(COMPARE_MIN,Math.min(COMPARE_MAX,w>0?x
 function comparePlace(pointId){return D.wall.pois.filter(function(q){return q.card===pointId})[0]||null}
 /* a point's Compare: its card's Before and After block (the open point's is D.poi's), else null */
 function compareBlockOf(pointId){var cur=ui.m&&ui.m.poi||"painting",card=pointId&&pointId!==cur&&POINTS[pointId]?POINTS[pointId].card:D.poi.card;
-  return(card||[]).filter(function(b){return b.kind==="Before and After"})[0]||null}
+  return(card||[]).filter(function(b){return b.kind==="before_after"})[0]||null}
 /* one configuration: the block's content over the element's sample (LAB.demoC, Detail Card's demo content) */
 function compareCfg(c,pointId){var dc=LAB.demoC.before_after||{};c=c||{};
   return{source:c.source||"pictures",before:c.before||dc.before||"media:paco_before_1755",after:c.after||dc.after||"media:paco_gallery_2",blabel:c.blabel||dc.blabel,alabel:c.alabel||dc.alabel,point:pointId||(ui.m&&ui.m.poi)||"painting"}}
@@ -49,14 +49,14 @@ ph.addEventListener("keydown",function(e){var el=e.target.closest&&e.target.clos
 /* ----- the full-screen host ----- */
 ui.compare=null;   // {point, from: "card" | "tap", place: the wall's place tapped}: the Compare open full screen
 function compareOpen(pointId,from,place){ui.compare={point:pointId||(ui.m&&ui.m.poi)||"painting",from:from||"card",place:place||null};goScreen("compare");renderPhone(false);emit("compare.opened",ui.compare)}
-function compareScreen(){var pt=ui.compare&&ui.compare.point||(ui.m&&ui.m.poi)||"painting",b=compareBlockOf(pt),cfg=compareCfg(b&&b.c,pt),st=kstyle("Before and After","before_after");
+function compareScreen(){var pt=ui.compare&&ui.compare.point||(ui.m&&ui.m.poi)||"painting",b=compareBlockOf(pt),cfg=compareCfg(b&&b.c,pt),st=kstyle("before_after","before_after");
   return mediaViewHtml(TXT("compare_title"),mediaViewName(ui.compare,pt),compareHtml(cfg,st&&st.o,"full"))}
 screenDef("compare",{name:"Compare, full screen",draw:compareScreen,over:"main"});
 /* On tap's Then & now (the router's action view, W's key): the place's Compare full screen, over the wall */
 actionDef("then_now",{name:"Then & now",run:function(id,why,place){compareOpen(id,"tap",place);return true}});
 /* ----- the Editor: the place's Compare, Places › 3.3.4 Media (its one configuration; the card's block and On tap read it) ----- */
 COMP["pl:media"]=["Places","Media"];
-edPart("pl:media",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="Before and After")i=j});
+edPart("pl:media",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="before_after")i=j});
   return fo("pl:media",'Media <span class="sub">· this place\'s components: its Then &amp; now</span>',null,function(){
     if(i<0)return note("This place's card has no Before and After block: add one in Card (below) to give it a Then & now.");
     var b=D.poi.card[i],P="D.poi.card."+i+".c.",opts=mediaOpts(["picture"]);b.c=b.c||{};

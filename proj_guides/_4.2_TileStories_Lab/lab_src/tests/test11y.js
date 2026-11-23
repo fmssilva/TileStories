@@ -100,7 +100,7 @@ const { chromium, labUrl } = require('./pw');
   await R('sheetTo("closed");goScreen("album");renderPhone(false);""'); await W(400);
   const a2 = await J('[ph.querySelectorAll(".al .al-tile.got").length,!!ph.querySelector(\'.al [data-alset="hill"] .al-tile.got\'),albumCount()]');
   ok('[album] the album shows it found, in its set (Up on the hill)', a2[0] === 1 && a2[1] && a2[2].got === 1, a2);
-  await R('goScreen("main",{stop:"closed"});renderPhone(false);scr.insertAdjacentHTML("afterbegin",\'<div class="t11y">\'+KPREV.Collect()+\'</div>\');""');
+  await R('goScreen("main",{stop:"closed"});renderPhone(false);scr.insertAdjacentHTML("afterbegin",\'<div class="t11y">\'+KPREV.collect()+\'</div>\');""');
   const a3 = await R('(scr.querySelector(".t11y .collect")||{dataset:{}}).dataset.collect||""'); await click('.t11y .collect [data-album]'); await W(400); const a4 = await R('ui.view');
   ok('[album] the card\'s Collect shows the same collection (1 of 7) and its button opens the album', a3 === '1/' + a2[2].all && a4 === 'album', [a3, a4]);
   await prof('premium', 'light'); const a5 = await J('[albumOn(),!!ph.querySelector(\'.you [data-yousec="album"]\')]'); await R('goScreen("you");renderPhone(false);""'); await W(300);

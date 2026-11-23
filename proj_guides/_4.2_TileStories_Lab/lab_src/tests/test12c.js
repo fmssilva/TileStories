@@ -43,7 +43,7 @@ const LAB = path.join(__dirname, '..');
   if (MUT.includes('literal')) tool = tool.replace('JS_LIT.forEach(re =>', '[].forEach(re =>').replace("(body.match(CSS_LIT) || [])", '[]');
   if (MUT.includes('reuse')) tool = tool.replace("strip(src).replace(/\\/\\*[\\s\\S]*?\\*\\//g, '').match(JS_REUSE)", 'null').replace('CSS_BUTTON.test(x))', 'false)');
   if (MUT.includes('reach')) tool = tool.replace("KINDS.filter(k => named.indexOf(k) < 0)", '[].filter(k => k)').replace('TABLE.filter(e => !(e.c || []).length)', '[].filter(e => e)');
-  fs.writeFileSync(path.join(tmp, 'block_check.js'), tool.replace("path.join(__dirname, '..')", JSON.stringify(LAB)).replace("path.join(__dirname, 'block_ratchet.json')", JSON.stringify(path.join(LAB, 'tools', 'block_ratchet.json'))));
+  fs.writeFileSync(path.join(tmp, 'block_check.js'), tool.replace("path.join(__dirname, '..')", JSON.stringify(LAB)).replace("path.join(__dirname, 'block_ratchet.json')", JSON.stringify(path.join(LAB, 'tools', 'block_ratchet.json'))).replace("require('./block_registry')", 'require(' + JSON.stringify(path.join(LAB, 'tools', 'block_registry.js')) + ')'));
   const check = env => spawnSync('node', [path.join(tmp, 'block_check.js')], { env: Object.assign({}, process.env, { ACORN: path.join(LAB, 'node_modules', 'acorn') }, env), encoding: 'utf8' });
   const srcCopy = (name, mut) => { const d = path.join(tmp, name); fs.cpSync(path.join(LAB, 'src'), d, { recursive: true }); mut(d); return d };
   const tree = check({});
@@ -53,17 +53,17 @@ const LAB = path.join(__dirname, '..');
   const st = srcCopy('litcss', d => { const f = path.join(d, 'card', 'blocks.css'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('.cond--scale{display:flex;', '.cond--scale{display:flex;gap:6px;')) });
   const r2 = check({ BLOCK_SRC: st });
   ok('[literal] a mark at a written position in the Wall Locator\'s drawing fails the build, naming the kind; a px size in Status\'s own CSS fails it too',
-    r1.status === 1 && /\[literal\] Wall Locator: 1 literals \(allowed 0\)/.test(r1.stdout) && r2.status === 1 && /\[literal\] Status: \d+ literals/.test(r2.stdout), [r1.stdout.trim().split('\n').slice(0, 3), r2.stdout.trim().split('\n').slice(0, 3)]);
-  const table = require('./reachblocks');
-  const tNo = path.join(tmp, 'nostatus.js'); fs.writeFileSync(tNo, 'module.exports=' + JSON.stringify(table.filter(e => e.kind !== 'Status')));
-  const tEmpty = path.join(tmp, 'empty.js'); fs.writeFileSync(tEmpty, 'module.exports=' + JSON.stringify(table.map(e => e.kind === 'Poll' ? Object.assign({}, e, { c: [] }) : e)));
+    r1.status === 1 && /\[literal\] wall_locator: 1 literals \(allowed 0\)/.test(r1.stdout) && r2.status === 1 && /\[literal\] status: \d+ literals/.test(r2.stdout), [r1.stdout.trim().split('\n').slice(0, 3), r2.stdout.trim().split('\n').slice(0, 3)]);
+  const table = require('../tools/block_registry').map(e => Object.assign({}, e, { def: undefined }));
+  const tNo = path.join(tmp, 'nostatus.js'); fs.writeFileSync(tNo, 'module.exports=' + JSON.stringify(table.filter(e => e.kind !== 'status')));
+  const tEmpty = path.join(tmp, 'empty.js'); fs.writeFileSync(tEmpty, 'module.exports=' + JSON.stringify(table.map(e => e.kind === 'poll' ? Object.assign({}, e, { c: [] }) : e)));
   const r3 = check({ BLOCK_TABLE: tNo }), r4 = check({ BLOCK_TABLE: tEmpty });
   ok('[reach] a block missing from the reach test fails the build, named (Status); an entry with no value to read fails it (Poll)',
-    r3.status === 1 && /\[reach\] Status: not in the reach test/.test(r3.stdout) && r4.status === 1 && /\[reach\] Poll: no value/.test(r4.stdout), [r3.stdout.trim().split('\n').slice(0, 2), r4.stdout.trim().split('\n').slice(0, 2)]);
-  const ru1 = check({ BLOCK_SRC: srcCopy('reuse1', d => { const f = path.join(d, 'card', 'blocks.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(`TXH("status_heading")+'</div>'+conditionHtml(`, `TXH("status_heading")+'</div><button type="button">i</button>'+conditionHtml(`)) }) });
+    r3.status === 1 && /\[reach\] status: not in the reach test/.test(r3.stdout) && r4.status === 1 && /\[reach\] poll: no value/.test(r4.stdout), [r3.stdout.trim().split('\n').slice(0, 2), r4.stdout.trim().split('\n').slice(0, 2)]);
+  const ru1 = check({ BLOCK_SRC: srcCopy('reuse1', d => { const f = path.join(d, 'card', 'blocks.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(`var lk=kopt("status","look");return conditionHtml(`, `var lk=kopt("status","look");return '<button type="button">i</button>'+conditionHtml(`)) }) });
   const ru2 = check({ BLOCK_SRC: srcCopy('reuse2', d => { const f = path.join(d, 'card', 'blocks.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(`return '<div class="apills">'`, `return '<button type="button">+</button><div class="apills">'`)) }) });
   ok('[reuse] the tree: no rebuilt kind re-implements a shared part (the others on the ratchet); Status drawing its own <button> fails the build (allowed 0), named; Actions one past its ratchet fails it',
-    tree.status === 0 && /parts re-implemented in \d+ kinds on the ratchet/.test(tree.stdout) && ru1.status === 1 && /\[reuse\] Status: 1 parts re-implemented \(allowed 0\): KPREV\.Status <button/.test(ru1.stdout) && ru2.status === 1 && /\[reuse\] Actions: \d+ parts re-implemented \(allowed \d+\)/.test(ru2.stdout),
+    tree.status === 0 && /parts re-implemented in \d+ kinds on the ratchet/.test(tree.stdout) && ru1.status === 1 && /\[reuse\] status: 1 parts re-implemented \(allowed 0\): KPREV\.status <button/.test(ru1.stdout) && ru2.status === 1 && /\[reuse\] actions: \d+ parts re-implemented \(allowed \d+\)/.test(ru2.stdout),
     [tree.stdout.trim().split('\n')[0], ru1.stdout.trim().split('\n').slice(1, 2), ru2.stdout.trim().split('\n').slice(1, 2)]);
   fs.rmSync(tmp, { recursive: true, force: true });
 
@@ -74,7 +74,7 @@ const LAB = path.join(__dirname, '..');
   await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await p.waitForTimeout(800);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('JSON.stringify(' + src + ')').then(JSON.parse);
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await R(src)) return true; await W(150); } return false; };
-  if (MUT.includes('tap')) { await R('["Hotspot Image","3D Model","360 Panorama"].forEach(function(k){D.card.blockDefs[k].tap="page"});""'); console.log('MUTATION: the gesture kinds open from the whole preview') }
+  if (MUT.includes('tap')) { await R('["hotspot_image","model_3d","panorama_360"].forEach(function(k){D.card.blockDefs[k].tap="page"});""'); console.log('MUTATION: the gesture kinds open from the whole preview') }
   if (MUT.includes('hotspot')) { await R('hotspotTap=function(){};""'); console.log('MUTATION: a pin tap shows nothing') }
   if (MUT.includes('audio')) { await R('var _ms=document.createElement("style");_ms.textContent="#ph .audio{flex-direction:row!important;flex-wrap:nowrap!important}#ph .audio__top{flex:none}";document.head.appendChild(_ms);""'); console.log('MUTATION: the player in one row') }
   if (MUT.includes('quiz')) { await R('kqQuestions=function(w){return[{q:w.q,choices:w.choices||[],ok:w.ok||0}]};""'); console.log('MUTATION: the quiz with no line and one question') }
@@ -96,7 +96,7 @@ const LAB = path.join(__dirname, '..');
   const cr = (a, bg) => { const x = lum(a), y = lum(bg); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) };
 
   // ---------- [tap] H1 ----------
-  await demo(); let s3 = await at('3D Model');
+  await demo(); let s3 = await at('model_3d');
   await until(`!!scr.querySelector('${s3} .ts-model--ready')`, 30000);
   const go0 = await J(`[!!scr.querySelector('${s3} .bprev[data-go]'),!!scr.querySelector('${s3} .ts-openrow[data-go="kpage"]')]`);
   const m3 = await box(s3 + ' [data-m3d]'), yaw = () => R('(MODEL_STATE&&Object.keys(MODEL_STATE).map(function(k){return MODEL_STATE[k].yaw}).join(","))||""');
@@ -106,9 +106,9 @@ const LAB = path.join(__dirname, '..');
   const y2 = await yaw(), v2 = await R('ui.view');
   await click(s3 + ' .ts-openrow'); const v3 = await J('[ui.view,ui.pageKind]');
   ok('[tap] 3D Model: the preview itself opens nothing (Only the Open Row by default); a press moving under the tap slop turns nothing; a real drag turns it and the card stays; its Open Row opens its page',
-    !go0[0] && go0[1] && y1 === y0 && v1 === 'democard' && y2 !== y1 && v2 === 'democard' && v3[0] === 'kpage' && v3[1] === '3D Model', { go0, y0, y1, y2, v1, v2, v3 });
+    !go0[0] && go0[1] && y1 === y0 && v1 === 'democard' && y2 !== y1 && v2 === 'democard' && v3[0] === 'kpage' && v3[1] === 'model_3d', { go0, y0, y1, y2, v1, v2, v3 });
   await demo();
-  const taps = await J('["Hotspot Image","3D Model","360 Panorama"].map(function(k){return D.card.blockDefs[k].tap})');
+  const taps = await J('["hotspot_image","model_3d","panorama_360"].map(function(k){return D.card.blockDefs[k].tap})');
   ok('[tap] the three gesture kinds default to Only the Open Row; the tap slop is the theme\'s token (10 px)', taps.every(t => t === 'orow') && (await R('themeVar("--ts-tap-slop")')) === '10px', { taps, slop: await R('themeVar("--ts-tap-slop")') });
 
   // ---------- [hotspot] H2 ----------
@@ -116,28 +116,28 @@ const LAB = path.join(__dirname, '..');
   const contr = []; let pinEdited = false;
   for (const md of ['light', 'dark']) for (const lk of ['plate', 'section']) {
     await R(`P.profile.mode="${md}";emit("profileChanged","test");""`);
-    if (lk === 'section') { await R('ui.sel.style=kstyle("Hotspot Image","hotspot").id;""'); pinEdited = (await edit('el:hotspot', 'o.pinlook', 'section', true)) && (await R('kstyle("Hotspot Image","hotspot").o.pinlook')) === 'section' }
-    if (lk === 'plate') await R('kstyle("Hotspot Image","hotspot").o.pinlook="plate";""');
-    await demo(); const sh = await at('Hotspot Image'); (await hsRead(sh)).forEach(x => contr.push([md, lk, Math.round(x[0]), Math.round(x[1]), +cr(x[2], x[3]).toFixed(2)]));
+    if (lk === 'section') { await R('ui.sel.style=kstyle("hotspot_image","hotspot").id;""'); pinEdited = (await edit('el:hotspot', 'o.pinlook', 'section', true)) && (await R('kstyle("hotspot_image","hotspot").o.pinlook')) === 'section' }
+    if (lk === 'plate') await R('kstyle("hotspot_image","hotspot").o.pinlook="plate";""');
+    await demo(); const sh = await at('hotspot_image'); (await hsRead(sh)).forEach(x => contr.push([md, lk, Math.round(x[0]), Math.round(x[1]), +cr(x[2], x[3]).toFixed(2)]));
   }
-  await R('kstyle("Hotspot Image","hotspot").o.pinlook="plate";P.profile.mode="light";emit("profileChanged","test");""');
+  await R('kstyle("hotspot_image","hotspot").o.pinlook="plate";P.profile.mode="light";emit("profileChanged","test");""');
   ok('[hotspot] every pin\'s hit area is 48 pt and its number reads 4.5:1 or more on its disc, light and dark, Plate and Section colour', pinEdited && contr.length >= 8 && contr.every(x => x[2] >= 44 && x[3] >= 44 && x[4] >= 4.5), { pinEdited, contr });
-  await demo(); let sh = await at('Hotspot Image');
+  await demo(); let sh = await at('hotspot_image');
   await click(sh + ' [data-hspot="0"]');
   const n1 = await J(`(function(){var pn=scr.querySelector('${sh} [data-hspot="0"]'),pop=scr.querySelector('${sh} .pop');return[ui.view,pn.getAttribute("aria-pressed"),pn.classList.contains("pin--on"),pop.classList.contains("on"),pop.textContent]})()`);
   await click(sh + ' [data-hspot="0"]'); const n2 = await J(`[scr.querySelector('${sh} .pop').classList.contains("on"),scr.querySelector('${sh} [data-hspot="0"]').getAttribute("aria-pressed")]`);
   // with Tap = Open its page (its own control): the pin keeps its own tap
-  await edit('bd:Hotspot Image', 'D.card.blockDefs.Hotspot Image.tap', 'page'); await demo(); sh = await at('Hotspot Image');
+  await edit('bd:hotspot_image', 'D.card.blockDefs.hotspot_image.tap', 'page'); await demo(); sh = await at('hotspot_image');
   const pg = await R(`!!scr.querySelector('${sh} .bprev[data-go]')`); await click(sh + ' [data-hspot="1"]');
   const n3 = await J(`[ui.view,(scr.querySelector('${sh} .pop')||{}).textContent||""]`);
-  await R('D.card.blockDefs["Hotspot Image"].tap="orow";""'); await demo();
+  await R('D.card.blockDefs["hotspot_image"].tap="orow";""'); await demo();
   ok('[hotspot] a real tap on a pin shows its own note and marks it chosen (aria-pressed, its ring), the card stays; a second tap closes it',
     n1[0] === 'democard' && n1[1] === 'true' && n1[2] && n1[3] && /Torre/.test(n1[4]) && n2[0] === false && n2[1] === 'false', { n1, n2 });
   ok('[hotspot] ...with Tap = Open its page (set by its control) the pin still opens its note, never the page', pg && n3[0] === 'democard' && /river front/.test(n3[1]), { pg, n3 });
 
   // ---------- [audio] H3 ----------
   const aud = async () => J(`(function(){var k=ph.getBoundingClientRect().width/ph.offsetWidth,q=function(s){var e=ph.querySelector(s);if(!e)return null;var r=e.getBoundingClientRect();return{x:r.left/k,r:r.right/k,y:r.top/k,b:r.bottom/k,w:r.width/k,h:r.height/k}};
-    var blk='${await at('Audio Guide')}',a=q(blk+" .audio"),bar=q(blk+" .audio__seek .ts-progress__track")||q(blk+" .audio .bar"),cap=q(blk+" .audio__cap")||q(blk+" .acapline"),play=ph.querySelector(blk+" [data-aplay]")||ph.querySelector(blk+" .audio button"),sp=ph.querySelector(blk+" [data-aspeed]")||ph.querySelector(blk+" .aspeed");
+    var blk='${await at('audio_guide')}',a=q(blk+" .audio"),bar=q(blk+" .audio__seek .ts-progress__track")||q(blk+" .audio .bar"),cap=q(blk+" .audio__cap")||q(blk+" .acapline"),play=ph.querySelector(blk+" [data-aplay]")||ph.querySelector(blk+" .audio button"),sp=ph.querySelector(blk+" [data-aspeed]")||ph.querySelector(blk+" .aspeed");
     var rows=[].map.call(ph.querySelectorAll(blk+" [data-achap]"),function(e){var r=e.getBoundingClientRect();return{y:r.top/k,b:r.bottom/k,h:r.height/k,x:r.left/k,rr:r.right/k}}),inner=ph.querySelector(blk),ib=inner.getBoundingClientRect(),over=[].filter.call(inner.querySelectorAll("*"),function(e){var r=e.getBoundingClientRect();return r.width&&(r.right>ib.right+1||r.left<ib.left-1)}).length;
     return{a:a,bar:bar,cap:cap,playBg:play&&getComputedStyle(play.querySelector(".ts-ibtn__disc")||play).backgroundColor,spBg:sp&&getComputedStyle(sp).backgroundColor,spCls:sp&&sp.className,rows:rows,over:over}})()`);
   await demo(); const a1 = await aud();
@@ -145,7 +145,7 @@ const LAB = path.join(__dirname, '..');
   ok('[audio] two rows: the bar spans the player (it was 0 wide), the captions span it under the bar, the speed is a chip (not a second Play disc)',
     a1.bar && a1.a && a1.bar.w >= a1.a.w * 0.8 && a1.cap && a1.cap.w >= a1.a.w * 0.8 && a1.cap.y >= a1.bar.b && /ts-chip/.test(a1.spCls || '') && a1.spBg !== a1.playBg, a1);
   ok('[audio] the chapters are rows of 48 pt or more, one under another, none touching another', a1.rows.length === 3 && a1.rows.every(r => r.h >= 44) && gaps.every(g => g >= -0.5), { rows: a1.rows, gaps });
-  let sa = await at('Audio Guide');
+  let sa = await at('audio_guide');
   await click(sa + ' [data-aplay]'); await W(900);
   const pl = await J(`[!!scr.querySelector('${sa} .audio.playing'),(function(){var f=scr.querySelector('${sa} .ts-progress__fill');return f?f.getBoundingClientRect().width:0})()]`);
   await click(sa + ' [data-aspeed]'); const spd = await R(`(scr.querySelector('${sa} [data-aspeed]')||{}).textContent||""`);
@@ -155,7 +155,7 @@ const LAB = path.join(__dirname, '..');
   ok('[audio] at PT and text L nothing overflows the block, the bar still spans the player', a2.over === 0 && a2.bar && a2.bar.w >= a2.a.w * 0.8, { over: a2.over, bar: a2.bar, a: a2.a });
 
   // ---------- [quiz] H4 ----------
-  await demo(); let sq = await at('Knowledge Check');
+  await demo(); let sq = await at('knowledge_check');
   const rowsH = await J(`[].map.call(scr.querySelectorAll('${sq} [data-kqa]'),function(e){return e.getBoundingClientRect().height/(ph.getBoundingClientRect().width/ph.offsetWidth)})`);
   await click(sq + ' [data-kqa]:not([data-ok])');
   const q1 = await J(`(function(){var k=scr.querySelector('${sq} .kq');return{wrong:!!k.querySelector(".ts-choice__opt--wrong .ts-choice__mark--wrong"),right:!!k.querySelector(".ts-choice__opt--correct .ts-choice__mark--correct"),line:(k.querySelector(".ts-choice__line")||{}).textContent||"",next:!!k.querySelector("[data-kqnext]"),of:(k.querySelector(".kq__of")||{}).textContent||""}})()`);
@@ -168,15 +168,15 @@ const LAB = path.join(__dirname, '..');
   ok('[quiz] ...Next shows question 2 of 3, unanswered; a right answer there says "Correct!" with its ✓', /Question 2 of 3/.test(q2.of) && q2.marks === 0 && /corner/.test(q2.q) && /^Correct!/.test(q3.line) && q3.right, { q2, q3 });
 
   // ---------- [locator] H5 ----------
-  await R('LAB.noCamera=false;if(LAB.wall!=="lisbon")setWall("lisbon");ui.camX=.5;""'); await demo(); let sl = await at('Wall Locator');
+  await R('LAB.noCamera=false;if(LAB.wall!=="lisbon")setWall("lisbon");ui.camX=.5;""'); await demo(); let sl = await at('wall_locator');
   const loc = async () => J(`(function(){var s=scr.querySelector('${sl} .wloc');if(!s)return null;var t=s.querySelector(".wloc__track")||s,tr=t.getBoundingClientRect(),c=function(e){var r=e.getBoundingClientRect();return r.left+r.width/2},k=ph.getBoundingClientRect().width/ph.offsetWidth;
     var ps=D.wall.pois,w=D.wall.plane.w,marks=[].map.call(s.querySelectorAll(".wloc__mark"),function(m){var p=ps.filter(function(x){return x.id===m.dataset.wloc})[0];return{id:m.dataset.wloc,d:p?Math.abs((c(m)-tr.left)-(p.pos.x/w)*tr.width)/k:999}});
     var me=s.querySelector(".wloc__mark--this"),nm=me&&me.querySelector(".wloc__name"),you=s.querySelector(".wloc__you"),yn=you&&you.querySelector(".wloc__name"),va=visitorAlongWall();
     return{n:marks.length,places:ps.length,worst:Math.max.apply(null,marks.map(function(m){return m.d})),me:me&&me.dataset.wloc,nameIn:!!nm,nameOff:nm?Math.abs(c(nm)-c(me))/k:999,nameAbove:nm?nm.getBoundingClientRect().bottom<=me.getBoundingClientRect().top+0.5:false,
       you:!!you,youOff:you&&va!=null?Math.abs((c(you)-tr.left)-va*tr.width)/k:999,youBelow:you?you.getBoundingClientRect().top>=tr.bottom-0.5:false,youName:yn?yn.textContent:"",va:va}})()`);
   const l1 = await loc();
-  await R('ui.camX=.15;renderAll(false);""'); await W(300); sl = await at('Wall Locator'); const l2 = await loc();
-  await R('LAB.noCamera=true;renderAll(false);""'); await W(300); sl = await at('Wall Locator'); const l3 = await loc();
+  await R('ui.camX=.15;renderAll(false);""'); await W(300); sl = await at('wall_locator'); const l2 = await loc();
+  await R('LAB.noCamera=true;renderAll(false);""'); await W(300); sl = await at('wall_locator'); const l3 = await loc();
   await R('LAB.noCamera=false;ui.camX=.5;renderAll(false);""');
   ok('[locator] every place\'s mark at its position on the wall (within 1 px); This place a child of the lit mark (the Ribeira Palace), centred on it, above the strip',
     l1 && l1.n === l1.places && l1.worst <= 1 && l1.me === 'ribeira_palace' && l1.nameIn && l1.nameOff <= 1 && l1.nameAbove, l1);
@@ -184,22 +184,22 @@ const LAB = path.join(__dirname, '..');
     l1.you && l1.youOff <= 1 && l1.youBelow && /You are here/.test(l1.youName) && l2.you && l2.youOff <= 1 && Math.abs(l2.va - l1.va) > 0.05 && l3 && !l3.you, { l1: [l1.youOff, l1.va], l2: [l2.youOff, l2.va], l3: l3 && l3.you });
 
   // ---------- [status] H6 ----------
-  await demo(); let ss = await at('Status'); const sc = await at('Compare Points');
-  const s1 = await J(`(function(){var b=scr.querySelector('${ss}'),on=b.querySelector(".cond__step--on");return{look:D.card.blockDefs.Status.o.look,on:on&&on.textContent,cur:on&&on.getAttribute("aria-current"),check:!!(on&&on.querySelector(".ts-icon")),pct:/%/.test(b.textContent+scr.querySelector('${sc}').textContent),steps:b.querySelectorAll(".cond__step").length}})()`);
-  await edit('bd:Status', 'D.card.blockDefs.Status.o.look', 'ring'); await demo(); ss = await at('Status');
+  await demo(); let ss = await at('status'); const sc = await at('compare_points');
+  const s1 = await J(`(function(){var b=scr.querySelector('${ss}'),on=b.querySelector(".cond__word"),sb=b.querySelector(".cond--scale");return{look:D.card.blockDefs.status.o.look,on:on&&on.textContent,lit:b.querySelectorAll(".cond__seg--on").length,said:sb&&sb.getAttribute("aria-label"),pct:/%/.test(b.textContent+scr.querySelector('${sc}').textContent),steps:b.querySelectorAll(".cond__seg").length,buttons:b.querySelectorAll("button,[role=button],[role=listitem]").length}})()`);
+  await edit('bd:status', 'D.card.blockDefs.status.o.look', 'ring'); await demo(); ss = await at('status');
   const s2 = await J(`(function(){var b=scr.querySelector('${ss}');return{arcs:b.querySelectorAll(".cond__arc").length,lit:b.querySelectorAll(".cond__arc--on").length,word:(b.querySelector(".cond__word")||{}).textContent}})()`);
-  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="Status"})[0];_b.c=Object.assign({},_b.c||{},{step:"intact"});renderAll(false);""`); await W(300); ss = await at('Status');
+  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];_b.c=Object.assign({},_b.c||{},{step:"intact"});renderAll(false);""`); await W(300); ss = await at('status');
   const s3i = await J(`scr.querySelectorAll('${ss} .cond__arc--on').length`);
-  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="Status"})[0];delete _b.c.step;D.card.blockDefs.Status.o.look="scale";renderAll(false);""`);
-  ok('[status] Status shows the five-step scale by default, Lost marked (aria-current and a check), no percentage in Status or Compare', s1.look === 'scale' && s1.steps === 5 && /Lost/.test(s1.on) && s1.cur === 'true' && s1.check && !s1.pct, s1);
+  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];delete _b.c.step;D.card.blockDefs.status.o.look="scale";renderAll(false);""`);
+  ok('[status] Status shows the five-step scale by default (call 67 a: a step bar, five joined segments filled up to the step, its word under it, nothing like a button), Lost all five filled and said (step 5 of 5), no percentage in Status or Compare', s1.look === 'scale' && s1.steps === 5 && s1.lit === 5 && /Lost/.test(s1.on) && /Lost, step 5 of 5/.test(s1.said) && s1.buttons === 0 && !s1.pct, s1);
   ok('[status] Ring (set by its control) counts what survives: Lost an empty ring (no arc lit, never a full one), Intact four arcs', s2.arcs === 4 && s2.lit === 0 && /Lost/.test(s2.word) && s3i === 4, { s2, s3i });
-  await demo(); let sc2 = await at('Compare Points');
-  const c1 = await J(`[].map.call(scr.querySelectorAll('${sc2} .cmp__pt'),function(p){var on=p.querySelector(".cond__step--on");return[(p.querySelector(".cond__name")||{}).textContent,on?on.textContent:""]})`);
-  await edit('bd:Compare Points', 'D.card.blockDefs.Compare Points.o.look', 'ring'); await demo(); sc2 = await at('Compare Points');
+  await demo(); let sc2 = await at('compare_points');
+  const c1 = await J(`[].map.call(scr.querySelectorAll('${sc2} .cmp__pt'),function(p){var on=p.querySelector(".cond__word");return[(p.querySelector(".cond__name")||{}).textContent,on?on.textContent:"",p.querySelectorAll(".cond__seg--on").length]})`);
+  await edit('bd:compare_points', 'D.card.blockDefs.compare_points.o.look', 'ring'); await demo(); sc2 = await at('compare_points');
   const c2 = await J(`[].map.call(scr.querySelectorAll('${sc2} .cmp__pt'),function(p){return[(p.querySelector(".cond__name")||{}).textContent,(p.querySelector(".cond__word")||{}).textContent,(p.querySelector(".cond__line")||{}).textContent,p.querySelectorAll(".cond__arc--on").length]})`);
-  await R('D.card.blockDefs["Compare Points"].o.look="scale";renderAll(false);""');
+  await R('D.card.blockDefs["compare_points"].o.look="scale";renderAll(false);""');
   ok('[status] Compare Points: each point its name and its own step on the scale; Ring (set by its control): each ring captioned with what it measures (Condition) and its step\'s word',
-    c1.length === 2 && /Lost/.test(c1[0][1]) && /Altered/.test(c1[1][1]) && c2.length === 2 && c2.every(x => /Condition/.test(x[2])) && /Lost/.test(c2[0][1]) && c2[0][3] === 0 && c2[1][3] === 3, { c1, c2 });
+    c1.length === 2 && /Lost/.test(c1[0][1]) && c1[0][2] === 5 && /Altered/.test(c1[1][1]) && c1[1][2] === 2 && c2.length === 2 && c2.every(x => /Condition/.test(x[2])) && /Lost/.test(c2[0][1]) && c2[0][3] === 0 && c2[1][3] === 3, { c1, c2 });
 
   // ---------- [reuse] App › 1.2 › Components: Used by N blocks, each a link to its block ----------
   await demo(); await R('LAB.noCamera=false;""');

@@ -15,7 +15,7 @@ ui.viewerAt=0;ui.gallery=null;   // the viewer's picture, and {point, from: "car
 var GALLERY_SWIPE=40;   // px: a swipe is a horizontal move this long, more across than down (a tap is under 10 px: BLOCKS_MAP's rule)
 /* a point's pictures: the open point's own list, another point's Gallery block */
 function galleryPics(pointId){var cur=ui.m&&ui.m.poi||"painting";if(!pointId||pointId===cur)return D.poi.galleryImgs;
-  var b=((POINTS[pointId]||{}).card||[]).filter(function(x){return x.kind==="Gallery"})[0];return b&&b.c&&b.c.imgs||[]}
+  var b=((POINTS[pointId]||{}).card||[]).filter(function(x){return x.kind==="gallery"})[0];return b&&b.c&&b.c.imgs||[]}
 /* the still look of each layout: Peek strip, Grid, Filmstrip, Stack, One at a time (its first frame) */
 function carouselStill(st,c){var o=st.o,ci=c.imgs||D.poi.galleryImgs,arch=o.frame==="arch"?" arch":"",h;
   var marks=o.marks==="dots"?'<div class="cmarks">'+ci.map(function(x,i){return'<i class="'+(i===0?"on":"")+'"></i>'}).join("")+'</div>':o.marks==="count"?'<div class="cmarks n">'+esc(fmt(TXT("viewer_position"),1,ci.length))+'</div>':"";
@@ -29,6 +29,11 @@ function carouselStill(st,c){var o=st.o,ci=c.imgs||D.poi.galleryImgs,arch=o.fram
 /* One at a time, live: the frame the turn plays in (card/motion.js initTransitions fills it), ‹ › and the counter on each frame */
 function galleryOne(st,ci){var tm=effectResolve({look:st.turn||"t_slide"});   /* the deck's stacked cards are the look's layout, not a played value */
   return'<div class="trv'+(tm&&tm.style==="deck"?" deck":"")+'" data-trv="'+(tm?tm.id:"t_slide")+'" data-imgs="'+ci.join(",")+'" data-swipe="1"></div><div class="ctrl"><button type="button" data-turn="-1" aria-label="'+TXH("carousel_prev")+'">&#8249;</button><button type="button" data-turn="1" aria-label="'+TXH("carousel_next")+'">&#8250;</button></div>'}
+/* the Peek strip's dots follow its scroll (M1): the lit dot is the frame nearest the strip's inset (its scroll padding) */
+function galleryDotsFollow(c){if(!c.classList||!c.classList.contains("el-car"))return;var m=c.parentNode&&c.parentNode.querySelector(":scope > .cmarks:not(.n)");if(!m)return;
+  var x0=c.getBoundingClientRect().left+(parseFloat(getComputedStyle(c).scrollPaddingInlineStart)||0),best=0,bd=Infinity;[].forEach.call(c.children,function(f,i){var d=Math.abs(f.getBoundingClientRect().left-x0);if(d<bd){bd=d;best=i}});
+  m.querySelectorAll("i").forEach(function(d,i){d.classList.toggle("on",i===best)})}
+document.addEventListener("scroll",function(e){galleryDotsFollow(e.target)},true);
 /* the component inline: live (One at a time pages; the others are their still look, the strip scrolling), its caption under it */
 function galleryHtml(st,c,live){var o=st.o||{},ci=c.imgs||D.poi.galleryImgs.slice(0,3);
   var h='<div class="ts-gallery ts-gallery--'+(o.layout||"peek")+'" data-gallery="'+(c.point||"")+'">'+(live&&o.layout==="one"?galleryOne(st,ci):carouselStill(st,c))+'</div>';

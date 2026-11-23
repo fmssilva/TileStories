@@ -1,7 +1,10 @@
 // The blocks' check (merge P6.0, the P6 row's rule: "each block is rebuilt only from P3's components and the tokens; a block with a
 // literal of its own fails the build, and a block missing from the reach test fails it too"). node tools/block_check.js [--lower] [--list]
-//   [reach]    every kind of the block library (core/catalogues.js LIB) has its entry in the reach test's block table
-//              (tests/reachblocks.js), with at least one value to read; an entry for a kind the library does not have fails too.
+//   [reach]    every kind of the block registry (src/blocks/registry.js, read by tools/block_registry.js) declares its parts for the
+//              reach test, with at least one value to read; an entry for a kind the registry does not have fails too.
+//   [nest]     (call 68) a block layout (core/state.js D.blocks.patterns) nests blocks no deeper than BLOCK_NEST_MAX (the registry's: a
+//              block inside a block), each embedded row a kind the registry has, and no block embeds its own kind (a layout's host, or
+//              the embedded block whose children hold it).
 //   [literal]  each kind's own CSS rules (its entry's css: file + selector pattern) and its drawing functions (js: KPREV.<kind>, a
 //              function's name, renderEl:<element kind>) hold no literal: a colour, a px / em / pt size, a duration, a curve, a number
 //              written in an inline style, an SVG styling attribute (width, height, font-size, stroke-width) or an icon's px size
@@ -14,11 +17,11 @@
 //              (the Progress, Slider, Switch components), and its own CSS styles no button element. A part no component has (a hotspot's
 //              pin, the condition ring) is declared in its entry's own: [[the tag's marker, why]] and not counted. The json's reuse
 //              half is the same ratchet, by kind; each offender is named.
-// BLOCK_SRC=<dir> reads another copy of src/, BLOCK_TABLE=<file> another table (tests/test12c's mutations).
+// BLOCK_SRC=<dir> reads another copy of src/, BLOCK_TABLE=<file> another table of parts (tests/test12c's mutations).
 const fs = require('fs'), path = require('path');
 let acorn; try { acorn = require(process.env.ACORN || 'acorn') } catch (e) { console.log('block_check.js needs acorn: npm install in lab_src/. ' + e.message); process.exit(2) }
 const LAB = path.join(__dirname, '..'), SRC = process.env.BLOCK_SRC || path.join(LAB, 'src');
-const TABLE = require(process.env.BLOCK_TABLE || path.join(LAB, 'tests', 'reachblocks.js'));
+const REG = require('./block_registry').readRegistry(SRC), TABLE = process.env.BLOCK_TABLE ? require(process.env.BLOCK_TABLE) : REG;
 const JSON_PATH = path.join(__dirname, 'block_ratchet.json');
 const strip = s => s.replace(/\/\*\s*LAB ONLY \{[\s\S]*?\}\s*LAB ONLY\s*\*\//g, '').replace(/\/\*\s*DATA \{[\s\S]*?\}\s*DATA\s*\*\//g, '');
 // the literals: in a CSS rule's body (its var(--ts-*) taken out first), and in a drawing function's source
@@ -30,9 +33,8 @@ const JS_LIT = [/(?<![&\w#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(
 // selector that styles a button element
 const JS_REUSE = /<(?:button|input|select|svg)\b[^>]{0,120}|\brole=\\?["'](?:progressbar|slider|switch)/g, CSS_BUTTON = /(?:^|[\s>+~,(])button\b/;
 
-// the library's kinds: LIB's rows ["<family>","<kind>","keep|new", ...]
-const cat = fs.readFileSync(path.join(SRC, 'core', 'catalogues.js'), 'utf8'), lib = cat.slice(cat.indexOf('var LIB=['), cat.indexOf('];', cat.indexOf('var LIB=[')));
-const KINDS = [...lib.matchAll(/\["[^"]+","([^"]+)","(?:keep|new)"/g)].map(m => m[1]);
+// the registry's kinds
+const KINDS = REG.map(e => e.kind);
 
 // every function the table names, found in src/ by acorn: KPREV's properties, function declarations, renderEl's cases
 const FN = {}, files = [];
@@ -85,8 +87,24 @@ function reused(e) {
 
 const fails = [];
 const named = TABLE.map(e => e.kind);
-KINDS.filter(k => named.indexOf(k) < 0).forEach(k => fails.push('[reach] ' + k + ': not in the reach test (tests/reachblocks.js)'));
-TABLE.filter(e => KINDS.indexOf(e.kind) < 0).forEach(e => fails.push('[reach] ' + e.kind + ': an entry for a kind the block library does not have'));
+KINDS.filter(k => named.indexOf(k) < 0).forEach(k => fails.push('[reach] ' + k + ': not in the reach test (its parts in src/blocks/registry.js)'));
+TABLE.filter(e => KINDS.indexOf(e.kind) < 0).forEach(e => fails.push('[reach] ' + e.kind + ': an entry for a kind the block registry does not have'));
+// [nest] the block layouts' rows, read from core/state.js's literal (acorn): an embedded block's depth and its kind
+const nestFails = (function () {
+  const out = [], st = fs.readFileSync(path.join(SRC, 'core', 'state.js'), 'utf8');
+  let pats = null; const lit = n => n.type === 'ArrayExpression' ? n.elements.map(lit) : n.type === 'ObjectExpression' ? Object.fromEntries(n.properties.map(p => [p.key.name || p.key.value, lit(p.value)])) : n.type === 'Literal' ? n.value : undefined;
+  (function visit(n) { if (pats || !n || typeof n.type !== 'string') return; if (n.type === 'Property' && (n.key.name || n.key.value) === 'patterns' && n.value.type === 'ArrayExpression') { pats = lit(n.value); return }
+    for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(visit); else if (v && typeof v.type === 'string') visit(v) } })(acorn.parse(st, { ecmaVersion: 'latest' }));
+  if (!pats) return ['[nest] core/state.js: no D.blocks.patterns found'];
+  const depth = (rows, host, where) => 1 + Math.max(0, ...(rows || []).filter(r => r && r.row === 'block').map(r => {
+    if (KINDS.indexOf(r.kind) < 0) out.push('[nest] ' + where + ': an embedded block of no registry kind (' + r.kind + ')');
+    if (host && r.kind === host) out.push('[nest] ' + where + ': ' + host + ' embeds its own kind');
+    return depth(r.children, r.kind, where);
+  }));
+  pats.forEach(p => { const d = depth(p.rows, p.host, p.id); if (d > REG.nestMax) out.push('[nest] ' + p.id + ': ' + d + ' levels of blocks (allowed ' + REG.nestMax + ')') });
+  return out;
+})();
+nestFails.forEach(f => fails.push(f));
 TABLE.filter(e => !(e.c || []).length).forEach(e => fails.push('[reach] ' + e.kind + ': no value for the reach test to read'));
 // the two ratchets, by kind: {literal: {kind: n}, reuse: {kind: n}}
 const found = { literal: {}, reuse: {} }, counts = { literal: {}, reuse: {} };

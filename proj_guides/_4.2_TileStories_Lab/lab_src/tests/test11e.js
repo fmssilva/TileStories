@@ -56,12 +56,12 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
 
   // ---------- [chips] ----------
   await prof('premium', 'light');
-  await R('ui.pageKind="Video";goScreen("kpage",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(500);
+  await R('ui.pageKind="video";goScreen("kpage",{stop:"full"});renderAll(false);scr.scrollTop=0;""'); await W(500);
   const pc = await J('(function(){var on=ph.querySelector(".card-pagechips .ts-chip--on");return JSON.stringify({def:D.card.ctl.pageChipDot,check:!!(on&&on.querySelector("svg.ts-icon")),dots:ph.querySelectorAll(".card-pagechips .ts-chip__dot").length,row:(ph.querySelector(".card-pagechips .ts-chiprow")||{}).className||""})})()');
   const fade = await J('(function(){var r=ph.querySelector(".card-pagechips .ts-chiprow"),i=r&&r.querySelector(".ts-chiprow__in"),a=r&&getComputedStyle(r,"::after");return JSON.stringify({over:r&&r.classList.contains("ts-chiprow--over"),bg:a&&a.backgroundImage,pad:i&&getComputedStyle(i).paddingRight,sw:i&&i.scrollWidth,cw:i&&i.clientWidth})})()');
   await R('var i=ph.querySelector(".card-pagechips .ts-chiprow__in");i.scrollLeft=i.scrollWidth;""'); await W(400);
   const end = await J('(function(){var r=ph.querySelector(".card-pagechips .ts-chiprow");return JSON.stringify({end:r.classList.contains("ts-chiprow--end"),op:getComputedStyle(r,"::after").opacity})})()');
-  await editorRow({ s5pagechrome: true }); await tap('#ed [data-set="@D.card.ctl.pageChipDot"][data-v="show"]'); await R('ui.pageKind="Video";goScreen("kpage",{stop:"full"});renderPhone(false);""'); await W(300);
+  await editorRow({ s5pagechrome: true }); await tap('#ed [data-set="@D.card.ctl.pageChipDot"][data-v="show"]'); await R('ui.pageKind="video";goScreen("kpage",{stop:"full"});renderPhone(false);""'); await W(300);
   const shown = await R('ph.querySelectorAll(".card-pagechips .ts-chip__dot").length');
   await tap('#ed [data-set="@D.card.ctl.pageChipDot"][data-v="hide"]');
   await R('goScreen("kit");renderAll(false);""'); await W(400);

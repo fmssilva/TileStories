@@ -14,7 +14,7 @@ function demoScreen(){var h=topbar("<b>"+esc(L(UI.demo))+"</b>")+'<div class="pg
   h+=layerHead("Elements","Each element in each of its styles. ★ = the default a new row gets.");
   KINDS.forEach(function(K){(D.blocks.styles[K.k]||[]).forEach(function(st){h+='<div class="item" data-ref="s:'+st.id+'"><span class="tag">'+esc(K.n)+' · <b>'+esc(st.name)+(st.def?" ★":"")+'</b></span><div class="blk">'+renderEl(K.k,st,{},0)+'</div></div>'})});
   h+=layerHead("Patterns","Groups of elements with their styles; a marker fills the content.");
-  D.blocks.patterns.forEach(function(p){h+='<div class="item" data-ref="p:'+p.id+'"><span class="tag">Pattern · <b>'+esc(p.name)+'</b></span><div class="blk">'+p.rows.map(function(r,i){return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},i)}).join("")+'</div></div>'});
+  D.blocks.patterns.forEach(function(p){h+='<div class="item" data-ref="p:'+p.id+'"><span class="tag">Pattern · <b>'+esc(p.name)+'</b></span><div class="blk">'+p.rows.map(function(r,i){return layoutRowHtml(r,i,null)}).join("")+'</div></div>'});
   return pipe("demoScreen.html",h+'</div>');}
 screenDef("demo",{name:"The demo (Blocks)",draw:demoScreen});
 /* ----- the focus ring's halo (Focus ring = Halo, call 29; Unity: a second outline element on the focused control, or a sprite) -----
@@ -59,8 +59,10 @@ function replayIn(root){var els=root.querySelectorAll(".mv");els.forEach(functio
 /* the preview bar's Focus (docked above the phone, outside it) */
 document.addEventListener("click",function(e){var pt=e.target.closest&&e.target.closest('#ptool [data-pt="focusOn"]');if(pt){e.stopPropagation();LAB.focusOn=!LAB.focusOn;renderAll(true)}},true);
 ph.addEventListener("click",function(e){var t=e.target;
-  var g=t.closest("[data-go]");if(g&&!t.closest(".kq,[data-hspot]")){goScreen(g.dataset.go,{draw:true});return}
-  var ex=t.closest("[data-expand]");if(ex){ex.classList.toggle("opened");return}
+  /* a tap inside an embedded block (call 68) stays in it: never its host's page (H1: the host opens from its Open Row only) */
+  var g=t.closest("[data-go]"),nest=t.closest("[data-nest]");if(g&&!t.closest(".kq,[data-hspot]")&&!nestKeeps(t,g)){goScreen(g.dataset.go,{draw:true});return}
+  /* Expand here: the block unfolds, its Open Row says See less and its chevron turns (M2) */
+  var ex=t.closest("[data-expand]");if(ex&&!nestKeeps(t,ex)){var on=ex.classList.toggle("opened"),ow=ex.querySelector(".ts-openrow--expand .ts-openrow__words");if(ow)ow.textContent=TXT(on?"open_row_collapse":"open_row_expand");ex.setAttribute("aria-expanded",String(on));return}
   var fl=t.closest("[data-flip]");if(fl){fl.classList.toggle("on");return}
   if(t.closest("[data-aplay],[data-aspeed],[data-achap]")&&audioTap(t))return;
   var an=t.closest('[data-anim="tap"]');if(an){an.classList.remove("play");void an.offsetWidth;an.classList.add("play");return}

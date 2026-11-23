@@ -33,7 +33,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const tap = async sel => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.click(sel); await W(300) };
   const reset = 'if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.lang="en";' +
     'P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;P.profile.text="m";P.profile.style="auto";P.profile.mode="phone";D.wall.theme={};Object.assign(D.app.theme,{mode:"light",style:"premium"});SCOPE_KNOB_SLOTS.forEach(function(k){D.app.theme[k]=scopeFull("D.app.theme."+k,function(c){return themeStyleOwn(c.style,k)})});scopeExpandAll();' +
-    'D.app.components.media.dim="standard";D.app.components.media.shape="rounded";D.app.components.media.bleed="off";D.card.blockDefs.Sources.o.look="confidence";D.card.blockDefs.Status.o.look="scale";' +
+    'D.app.components.media.dim="standard";D.app.components.media.shape="rounded";D.app.components.media.bleed="off";D.card.blockDefs.sources.o.look="confidence";D.card.blockDefs.status.o.look="scale";' +
     'applyTokens();pointOpen("painting");ui.device="phone_p";DEVICES.phone_p.h=844;goScreen("main",{stop:"half",reset:true});ui.tab="app";ui.level=9;ui.op={};renderAll(false);""';
   await R(reset); await W(500);
   if (M) {
@@ -130,7 +130,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // ---------- [floor] ----------
   const sizes = () => J(`(function(){var out=[];[].forEach.call(scr.querySelectorAll("*"),function(e){if(e.closest("svg,.ptool,.testtile,.ts-kit")||!e.childNodes.length||![].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;var cs=getComputedStyle(e);if(cs.display==="none"||!e.getClientRects().length)return;out.push([parseFloat(cs.fontSize),(e.className&&e.className.baseVal===undefined?e.className:e.tagName).slice(0,30)])});return JSON.stringify(out)})()`);
   await prof('premium', 'light', 's'); const under = [];
-  for (const go of ['goScreen("democard",{stop:"full"})', 'goScreen("main",{stop:"full"})', 'ui.pageKind="Video";goScreen("kpage",{stop:"full"})', 'goScreen("viewer",{stop:"full"})']) {
+  for (const go of ['goScreen("democard",{stop:"full"})', 'goScreen("main",{stop:"full"})', 'ui.pageKind="video";goScreen("kpage",{stop:"full"})', 'goScreen("viewer",{stop:"full"})']) {
     await R(go + ';renderAll(false);""'); await W(300); (await sizes()).forEach(([s, c]) => { if (s < 13 - 0.01) under.push(go.slice(0, 22) + ' ' + c + ' ' + s) });
   }
   await prof('playful', 'light', 's'); await demo(); (await sizes()).forEach(([s, c]) => { if (s < 13 - 0.01) under.push('playful ' + c + ' ' + s) });
@@ -168,7 +168,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
 
   // ---------- [status] ----------
   await demo();
-  const src = await J('(function(){var b=LAB.demoCard.filter(function(x){return x.kind==="Sources"})[0],e=scr.querySelector(\'[data-ref="b:\'+b.id+\'"]\');return JSON.stringify([].map.call(e.querySelectorAll(".srcs .ts-badge"),function(x){return[x.textContent,x.className]}))})()');
+  const src = await J('(function(){var b=LAB.demoCard.filter(function(x){return x.kind==="sources"})[0],e=scr.querySelector(\'[data-ref="b:\'+b.id+\'"]\');return JSON.stringify([].map.call(e.querySelectorAll(".srcs .ts-badge"),function(x){return[x.textContent,x.className]}))})()');
   await R('goScreen("main",{stop:"full"});renderAll(false);var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');q.scrollIntoView({block:"center"});""'); await W(300);
   await tap('[data-ref="b:b_quiz"] .kq button:not([data-ok])');
   const kq = await J(`(function(){var no=scr.querySelector('[data-ref="b:b_quiz"] .kq .ts-choice__opt--wrong'),yes=scr.querySelector('[data-ref="b:b_quiz"] .kq .ts-choice__opt--correct'),c=getComputedStyle(ph),rgb=function(v){var d=document.createElement("i");d.style.color=v;ph.appendChild(d);var r=getComputedStyle(d).color;d.remove();return r};var a=function(e,k){var m=e&&e.querySelector(".ts-choice__mark--"+k);return m&&getComputedStyle(m).display!=="none"?{c:m.querySelector("svg")?(k==="wrong"?"✗":"✓"):"",bg:getComputedStyle(m).backgroundColor}:null};
@@ -185,7 +185,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   const viewerDense = () => J(`(function(){goScreen("viewer",{stop:"full"});renderPhone(false);var t=scr.querySelector(".vtop"),T=t.getBoundingClientRect(),out=[];[].forEach.call(t.querySelectorAll("button,.vcount"),function(e){var b=e.getBoundingClientRect();if(b.right>T.right+0.5||b.bottom>T.bottom+0.5||e.scrollWidth>e.clientWidth+1)out.push((e.className||e.tagName)+" "+Math.round(b.right)+">"+Math.round(T.right))});
     var dots=t.querySelectorAll(".vchips button");[].forEach.call(dots,function(d){var b=d.getBoundingClientRect();if(b.width<47.5||b.height<47.5)out.push("dot target "+b.width)});return JSON.stringify(out)})()`);
   const denseBad = [];
-  await R('D.card.blockDefs["Status"].o.look="scale";D.card.ctl.viewer.counter="chips";""');
+  await R('D.card.blockDefs["status"].o.look="scale";D.card.ctl.viewer.counter="chips";""');
   for (const [l, m] of LOOKS) {
     await prof(l, m, 'l'); await demo();
     await R('var h=scr.querySelector(".hold");if(h)h.classList.add("cover");""');

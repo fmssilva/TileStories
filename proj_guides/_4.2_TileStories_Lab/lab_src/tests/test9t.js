@@ -80,7 +80,7 @@ const url = labUrl('#probe');
     'D.wall.wallPois.concat(WALLS.ribeira.markers).forEach(function(x){if(x.name&&x.name.pt)x.name.pt=x.name.pt.replace(/^O /,"")});D.poi.hero.title.pt="Paço da Ribeira";POINTS.square.hero.title.pt="Terreiro do Paço";' +
     'atIntroLines=function(set,lang){return(AT_INTRO_DEF[set]||[]).map(function(k,i){var o=atTxDef(k)||{};return{key:k,i:i,text:String(wordIn(o,lang)),name:/\\{point\\}/.test(o.en+o.pt),max:10}}).filter(function(x){return x.text})};' +
     'tourLength=function(m){return fmt(TXT("guide_duration"),m)};heroWords=function(){return null};heroCropOf=function(){return null};document.head.insertAdjacentHTML("beforeend","<style>#ph.touring .hero .hact,#ph.touring .hero .gstart{visibility:visible!important}</style>");' +
-    'var _tf=tourFromCard;tourFromCard=function(c,s,l,o){var st=_tf(c,s,l,o),sk=st.skipped,sd=st.said;st.shift();var g=st.findIndex(function(x){return x.at&&x.at.kind==="Gallery"});if(g>=0)st.splice(g,1);var qf=c.filter(function(b){return b.kind==="Quick Facts"&&sd&&sd[b.id]})[0];if(qf)st.splice(1,0,{id:"a:"+qf.id,view:"main",ref:"b:"+qf.id,act:"show",text:"First, the facts.",at:{key:"a:"+qf.id,block:qf.id,kind:"Quick Facts",body:"",units:[],gen:true}});' +
+    'var _tf=tourFromCard;tourFromCard=function(c,s,l,o){var st=_tf(c,s,l,o),sk=st.skipped,sd=st.said;st.shift();var g=st.findIndex(function(x){return x.at&&x.at.kind==="gallery"});if(g>=0)st.splice(g,1);var qf=c.filter(function(b){return b.kind==="quick_facts"&&sd&&sd[b.id]})[0];if(qf)st.splice(1,0,{id:"a:"+qf.id,view:"main",ref:"b:"+qf.id,act:"show",text:"First, the facts.",at:{key:"a:"+qf.id,block:qf.id,kind:"quick_facts",body:"",units:[],gen:true}});' +
     'var ls=st.map(function(x,i){return x.at&&x.at.link?i:-1}).filter(function(i){return i>=0});if(ls.length>1){var a=st[ls[0]],z=st[ls[1]];z.text=z.text.replace(z.at.link,a.at.link);z.at.link=a.at.link}st.skipped=sk;st.said=sd;return st};""';
   // round 17b's mutation: the pictures as round 17's list ("In its pictures: a painting of …"), a block's words object by object
   const MUT17B = 'atPicPhrase=function(c){return c};var _adt=atDeepText;atDeepText=function(d,lang,W){if(d&&d.kind==="pics"&&d.units&&d.units.length)return fmt(W("at_more_pics"),atJoin(d.units.map(function(x){return x.t}),lang));return _adt(d,lang,W)};' +
@@ -136,13 +136,13 @@ const url = labUrl('#probe');
 
   // ---------- 2. the card changed through Specific Marker's own block controls: the tour follows ----------
   await R('ui.tab="places";ui.op={};ui.op.mcard=true;renderAll(false);""'); await W(300);
-  const gi = await R('D.poi.card.findIndex(function(b){return b.kind==="Gallery"})');
+  const gi = await R('D.poi.card.findIndex(function(b){return b.kind==="gallery"})');
   await p.locator(`[data-fo="mcard"] [data-cmove="${gi}"][data-dir="0"]`).dispatchEvent('click'); await W(300);
-  await p.click('[data-fo="mcard"] [data-cadd="Timeline"]'); await until('D.poi.card.some(function(b){return b.kind==="Timeline"})', 3000);
-  await p.click('[data-fo="mcard"] [data-cadd="Dialogue"]'); await until('D.poi.card.some(function(b){return b.kind==="Dialogue"})', 3000);
+  await p.click('[data-fo="mcard"] [data-cadd="timeline"]'); await until('D.poi.card.some(function(b){return b.kind==="timeline"})', 3000);
+  await p.click('[data-fo="mcard"] [data-cadd="dialogue"]'); await until('D.poi.card.some(function(b){return b.kind==="dialogue"})', 3000);
   const f = JSON.parse(await R(DATA)), jf = judge(f), fsaid = JSON.parse(await R('JSON.stringify(Object.keys(atSteps(null,true).said||{}))'));
-  const tl = f.card.filter(c => c.kind === 'Timeline')[0], tlStep = tl && f.steps.filter(s => s.block === tl.id)[0], dl = f.card.filter(c => c.kind === 'Dialogue')[0], dlStep = dl && f.steps.filter(s => s.block === dl.id)[0], endI = f.steps.findIndex(s => s.act === 'end');
-  ok('[follows] [facts] the Gallery removed (its 🗑), a Timeline and a Dialogue added (+ Timeline, + Dialogue) by Specific Marker\'s controls: no Gallery step; the Timeline none (its dates c. 1500, 1580s and 1755 all told by the story: nothing new); the Dialogue\'s step before the end in the card\'s order, opened by a line of Any other block (16c)', !f.steps.some(s => s.kind === 'Gallery') && !tlStep && fsaid.indexOf(tl && tl.id) >= 0 && !!dlStep && f.steps.indexOf(dlStep) === endI - 1 && f.other.some(o => /:$/.test(o) && dlStep.en === o + ' your Majesty, the river front is finished.') && jf.blocks.inOrder, { dl: dlStep && dlStep.en, tl: tlStep && tlStep.en, fsaid, order: jf.blocks });
+  const tl = f.card.filter(c => c.kind === 'timeline')[0], tlStep = tl && f.steps.filter(s => s.block === tl.id)[0], dl = f.card.filter(c => c.kind === 'dialogue')[0], dlStep = dl && f.steps.filter(s => s.block === dl.id)[0], endI = f.steps.findIndex(s => s.act === 'end');
+  ok('[follows] [facts] the Gallery removed (its 🗑), a Timeline and a Dialogue added (+ Timeline, + Dialogue) by Specific Marker\'s controls: no Gallery step; the Timeline none (its dates c. 1500, 1580s and 1755 all told by the story: nothing new); the Dialogue\'s step before the end in the card\'s order, opened by a line of Any other block (16c)', !f.steps.some(s => s.kind === 'gallery') && !tlStep && fsaid.indexOf(tl && tl.id) >= 0 && !!dlStep && f.steps.indexOf(dlStep) === endI - 1 && f.other.some(o => /:$/.test(o) && dlStep.en === o + ' your Majesty, the river front is finished.') && jf.blocks.inOrder, { dl: dlStep && dlStep.en, tl: tlStep && tlStep.en, fsaid, order: jf.blocks });
   tsec('follows');
 
   // ---------- 3. the tour played through the real Guide button and Next ----------
@@ -197,17 +197,17 @@ const url = labUrl('#probe');
   const t2 = JSON.parse(await R('JSON.stringify({facts:wordFor(byId(D.tour.guideSteps,"a:t_facts").text,"en"),time:wordFor(byId(D.tour.guideSteps,"a:t_time").text,"en"),gen:byId(atSteps(),"a:t_time").text.en,edited:atEdited(byId(D.tour.guideSteps,"a:t_facts"))})'));
   ok('[mine] an edited step stays after Regenerate of another (the edit typed in its EN box; the Timeline\'s step regenerated from the card)', t2.facts === 'My own words about the Torreão.' && t2.edited && t2.time === t2.gen, t2);
   // the card changes: + Before and After (Specific Marker's own button): the notice names it; Add them; then + Dialogue and Dismiss
-  await R('ui.op.mcard=true;renderEditor();""'); await p.click('[data-fo="mcard"] [data-cadd="Before and After"]'); await W(300);
+  await R('ui.op.mcard=true;renderEditor();""'); await p.click('[data-fo="mcard"] [data-cadd="before_after"]'); await W(300);
   await R('ui.op.m3=true;renderEditor();""'); await W(200);
   const nt = await R('(ed.querySelector(\'[data-fo="m3"] .atnew b\')||{}).textContent||""');
   await p.click('[data-fo="m3"] [data-at="addnew"]'); await W(300);
-  const t3 = JSON.parse(await R('var b=D.poi.card.filter(function(x){return x.kind==="Before and After"})[0];JSON.stringify({ids:D.tour.guideSteps.map(function(s){return s.at&&s.at.block||s.id}),ba:b.id,card:D.poi.card.map(function(x){return x.id}),notice:!!ed.querySelector(\'[data-fo="m3"] .atnew\'),facts:wordFor(byId(D.tour.guideSteps,"a:t_facts").text,"en")})'));
+  const t3 = JSON.parse(await R('var b=D.poi.card.filter(function(x){return x.kind==="before_after"})[0];JSON.stringify({ids:D.tour.guideSteps.map(function(s){return s.at&&s.at.block||s.id}),ba:b.id,card:D.poi.card.map(function(x){return x.id}),notice:!!ed.querySelector(\'[data-fo="m3"] .atnew\'),facts:wordFor(byId(D.tour.guideSteps,"a:t_facts").text,"en")})'));
   const baAt = t3.ids.indexOf(t3.ba), endAt = t3.ids.indexOf('aend');
   ok('[mine] the changed-blocks notice names the new block in words ("1 new block not in the tour: the Before and After."); Add them puts its step in the card\'s order (last block: before the end); the edit kept', /^1 new block not in the tour: the Before and After\.$/.test(nt) && baAt === endAt - 1 && !t3.notice && t3.facts === 'My own words about the Torreão.', { nt, t3 });
-  await R('ui.op.mcard=true;renderEditor();""'); await p.click('[data-fo="mcard"] [data-cadd="Dialogue"]'); await W(300); await R('ui.op.m3=true;renderEditor();""');
+  await R('ui.op.mcard=true;renderEditor();""'); await p.click('[data-fo="mcard"] [data-cadd="dialogue"]'); await W(300); await R('ui.op.m3=true;renderEditor();""');
   const nt2 = await R('(ed.querySelector(\'[data-fo="m3"] .atnew b\')||{}).textContent||""');
   await p.click('[data-fo="m3"] [data-at="dismiss"]'); await W(300);
-  const t4 = JSON.parse(await R('JSON.stringify({notice:!!ed.querySelector(\'[data-fo="m3"] .atnew\'),poll:D.tour.guideSteps.some(function(s){return s.at&&s.at.kind==="Dialogue"})})'));
+  const t4 = JSON.parse(await R('JSON.stringify({notice:!!ed.querySelector(\'[data-fo="m3"] .atnew\'),poll:D.tour.guideSteps.some(function(s){return s.at&&s.at.kind==="dialogue"})})'));
   ok('[mine] Dismiss: the notice about the Dialogue goes and the tour stays as it is', /the Dialogue\./.test(nt2) && !t4.notice && !t4.poll, { nt2, t4 });
   // the palace has a written tour: Make it mine asks first
   await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;renderAll(false);""'); await W(300);
@@ -299,7 +299,7 @@ const url = labUrl('#probe');
   const factJudge = (T, lang) => {
     const proper = new Set(); T.steps.forEach(s => sents(s.text).forEach(x => (x.match(/[\p{L}][\p{L}'’-]*/gu) || []).forEach((w, i) => { if (i && /^\p{Lu}/u.test(w)) proper.add(w); })));
     const nameW = T.name.toLowerCase().split(/\s+/).filter(w => !ART.test(w)), nameK = keysOf(T.name, lang, new Set(T.name.split(/\s+/)), null);
-    const units = []; T.steps.forEach((s, i) => { const item = s.kind === 'Quick Facts' || s.kind === 'Timeline', tx = s.link && s.text.indexOf(s.link) === 0 ? s.text.slice(s.link.length).trim() : s.text; sents(tx).forEach(x => (item ? x.split(/[;,]\s+/) : [x]).forEach(u => units.push({ i, t: u, qf: s.kind === 'Quick Facts', k: keysOf(u, lang, proper, item ? null : nameW) }))); });
+    const units = []; T.steps.forEach((s, i) => { const item = s.kind === 'quick_facts' || s.kind === 'timeline', tx = s.link && s.text.indexOf(s.link) === 0 ? s.text.slice(s.link.length).trim() : s.text; sents(tx).forEach(x => (item ? x.split(/[;,]\s+/) : [x]).forEach(u => units.push({ i, t: u, qf: s.kind === 'quick_facts', k: keysOf(u, lang, proper, item ? null : nameW) }))); });
     const said = new Set(nameK), twice = [], again = [];
     units.forEach(u => { if (u.i > 0 && u.k.length && u.k.every(k => known(said, k))) twice.push(u.t + ' ' + JSON.stringify(u.k)); u.k.forEach(k => said.add(k)); });
     units.forEach((u, j) => { if (u.qf && u.k.length && units.slice(j + 1).some(v => v.i > u.i && u.k.every(k => v.k.indexOf(k) >= 0))) again.push(u.t); });
@@ -310,9 +310,9 @@ const url = labUrl('#probe');
   ok('[facts] the page\'s own atCheck agrees (its "facts" rule and every other), the four points, EN and PT', Object.keys(TOURS).every(poi => ['en', 'pt'].every(l => !TOURS[poi][l].checks.length)), Object.keys(TOURS).map(poi => poi + ':' + JSON.stringify(TOURS[poi].en.checks.concat(TOURS[poi].pt.checks))));
   const stepOf = (poi, l, f) => TOURS[poi][l].steps.filter(f)[0] || {};
   const bodyOf = s => s.link && s.text.indexOf(s.link) === 0 ? s.text.slice(s.link.length).trim() : s.text || '';
-  const rqf = TOURS.painting.en.card.filter(c => c.kind === 'Quick Facts')[0];
-  const cases = { story: stepOf('painting', 'en', s => s.act === 'open'), storyPt: stepOf('painting', 'pt', s => s.act === 'open'), facts: stepOf('painting', 'en', s => s.kind === 'Quick Facts').text,
-    tFacts: stepOf('torreao', 'en', s => s.kind === 'Quick Facts'), tTime: stepOf('torreao', 'en', s => s.kind === 'Timeline').text, vFacts: stepOf('river', 'en', s => s.kind === 'Quick Facts').text,
+  const rqf = TOURS.painting.en.card.filter(c => c.kind === 'quick_facts')[0];
+  const cases = { story: stepOf('painting', 'en', s => s.act === 'open'), storyPt: stepOf('painting', 'pt', s => s.act === 'open'), facts: stepOf('painting', 'en', s => s.kind === 'quick_facts').text,
+    tFacts: stepOf('torreao', 'en', s => s.kind === 'quick_facts'), tTime: stepOf('torreao', 'en', s => s.kind === 'timeline').text, vFacts: stepOf('river', 'en', s => s.kind === 'quick_facts').text,
     any250: TOURS.painting.en.steps.slice(1).some(s => /250|two hundred and fifty/i.test(bodyOf(s))), rqfSaid: rqf && TOURS.painting.en.said[rqf.id] };
   ok('[facts] [nothing new] the named cases: Ribeira\'s story opens on its intro line alone (its title\'s 250 years told by the teaser), EN and PT; its Quick Facts have no step at all (the 250 years by the teaser, 1 November 1755 by the story: nothing new) and say why; the Torreão\'s facts keep only its loss, said as one fact ("it was lost on 1 November 1755"; the 1580s and Philip I told by its text) and its timeline leaves 1755 out; the Tagus\'s facts leave "River: the Tagus" out',
     cases.story.set === 'story' && cases.story.text === cases.story.link && cases.storyPt.set === 'story' && cases.storyPt.text === cases.storyPt.link && cases.facts === undefined && /^nothing new: its facts were said in the teaser/.test(cases.rqfSaid || '') && !cases.any250 &&
@@ -341,8 +341,8 @@ const url = labUrl('#probe');
       if (OLD.indexOf(s.link) >= 0) bad.push(s.id + ': a robot link');
       const rest = s.text.slice(s.link.length).trim();
       if (/[:,]$/.test(s.link) && rest && /^\p{Lu}/u.test(rest) && !/^(Praça|Philip|Manuel|King|Tagus|Torreão|Filipe|Tejo|D\.|I\b)/.test(rest)) bad.push(s.id + ': the words after a leading line begin in upper case');
-      if (s.kind === 'Gallery' && s.set === 'pics' && (' ' + nn(s.src) + ' ').indexOf(' ' + nn(rest) + ' ') < 0) bad.push(s.id + ': its caption not kept');
-      if (s.kind === 'Timeline' && !/\b\d{4}s?\b/.test(rest)) bad.push(s.id + ': its date not kept');
+      if (s.kind === 'gallery' && s.set === 'pics' && (' ' + nn(s.src) + ' ').indexOf(' ' + nn(rest) + ' ') < 0) bad.push(s.id + ': its caption not kept');
+      if (s.kind === 'timeline' && !/\b\d{4}s?\b/.test(rest)) bad.push(s.id + ': its date not kept');
     });
     if (names > 2) bad.push('the name in ' + names + ' intro lines');
     return { bad, n, names, lines: T.steps.filter(s => s.link).map(s => s.set + ':' + s.link) };
@@ -457,9 +457,9 @@ const url = labUrl('#probe');
   await load(); await R(base);
   await R('pointOpen("painting");D.tour.tours.painting.src="card";ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op.s7auto=true;ui.op["at:rules"]=true;ui.level=3;ui.view="main";ui.stop="full";renderAll(false);""');
   await until('!!ed.querySelector(\'[data-atinset="pics"]\')', 3000);
-  const g0 = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({ik:s.at.ik,en:wordFor(s.text,"en")})'));
+  const g0 = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="gallery"})[0]||{at:{},text:{}};JSON.stringify({ik:s.at.ik,en:wordFor(s.text,"en")})'));
   await p.fill(`[data-atinset="pics"] [data-tx="${g0.ik}|en"]`, 'Now look at this beauty:', { timeout: 4000 }); await R('document.activeElement.blur();""'); await W(300);
-  const g1 = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({ik:s.at.ik,en:wordFor(s.text,"en"),phone:wordFor((D.tour.guideSteps.filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{text:{}}).text,"en")})'));
+  const g1 = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="gallery"})[0]||{at:{},text:{}};JSON.stringify({ik:s.at.ik,en:wordFor(s.text,"en"),phone:wordFor((D.tour.guideSteps.filter(function(x){return x.at&&x.at.kind==="gallery"})[0]||{text:{}}).text,"en")})'));
   ok('[edit] an intro line edited in the Editor (typed in its EN box, Guide › 2 · The tour › Tour from the card › What each block says › A gallery or a picture) is said by the next generated tour, the phone\'s too, the caption kept after it',
     g1.ik === g0.ik && g1.en === 'Now look at this beauty: the square through three centuries.' && g1.phone === g1.en && g0.en !== g1.en, { g0, g1 });
   const n0 = await R('D.guide.atIntro.pics.length');
@@ -472,7 +472,7 @@ const url = labUrl('#probe');
   await p.click('[data-atinset="pics"] [data-atin="del|pics|0"]'); await until(`D.guide.atIntro.pics.length===${n0}`, 2000);
   const removed = JSON.parse(await R('JSON.stringify(D.guide.atIntro.pics)'));
   await p.click('[data-atinset="pics"] [data-atin="reset|pics"]'); await until('JSON.stringify(D.guide.atIntro.pics)===JSON.stringify(AT_INTRO_DEF.pics)', 2000);
-  const back = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="Gallery"})[0]||{at:{},text:{}};JSON.stringify({en:wordFor(s.text,"en"),def:atIntroIsDef("pics"),btn:!!ed.querySelector(\'[data-atin="reset|pics"]\')})'));
+  const back = JSON.parse(await R('var s=atSteps().filter(function(x){return x.at&&x.at.kind==="gallery"})[0]||{at:{},text:{}};JSON.stringify({en:wordFor(s.text,"en"),def:atIntroIsDef("pics"),btn:!!ed.querySelector(\'[data-atin="reset|pics"]\')})'));
   ok('[edit] + Add a line (a real click) adds a row to the set, said where the set picks it; Remove takes the first line out; Back to the defaults brings the set and its words back (the button then gone)',
     added.set.length === n0 + 1 && added.set[n0] === 'A brand new line:' && added.def && removed.length === n0 && removed.indexOf(g0.ik) < 0 && removed.indexOf(nk) >= 0 && back.def && !back.btn && back.en === g0.en, { added, removed, back });
   // the row's ▸ (a real click): the tour at that kind's step, that line said
@@ -492,10 +492,10 @@ const url = labUrl('#probe');
     o.h2=(scr.querySelector(".hero h2")||{}).textContent;o.mk=wordIn(WALLS.ribeira.markers[0].name,"en");o.pin=wordIn(D.wall.wallPois[0].name,"en");var g=atSteps("painting",true);o.teaser=g[0].text.en;
     o.story=(g.filter(function(s){return s.act==="open"})[0]||{text:{}}).text.en;var it=Object.assign({},D.guidance.items.tourof,{saysBack:""});o.inv=gdLine(it,false,{point:o.pin,min:3,n:0});
     o.ask=nameIn(TXT("gb_view_about"),"{0}",o.pin);o.pill=nameIn(TXT("cam_ask_about"),"{0}",o.pin);
-    var one={},open={};["painting","torreao","square","river"].forEach(function(poi){var p=pointOf(poi);langCodes().forEach(function(l){var st=tourFromCard(p.card||[],p.story||[],l,atOpts(poi,l)),f=st.filter(function(s){return s.at&&s.at.kind==="Quick Facts"})[0];
+    var one={},open={};["painting","torreao","square","river"].forEach(function(poi){var p=pointOf(poi);langCodes().forEach(function(l){var st=tourFromCard(p.card||[],p.story||[],l,atOpts(poi,l)),f=st.filter(function(s){return s.at&&s.at.kind==="quick_facts"})[0];
       one[poi+":"+l]=f?{set:f.at.lk,text:f.text,link:f.at.link}:null;var t=st[0].text,s2=atSentences(t).slice(1).join(" ");open[poi+":"+l]={line:st[0].at.tk,two:s2,mins:st[0].at.mins}})});
-    var two=tourFromCard([pointBlock("x_f","Quick Facts",{facts:[[T("Built","Construído"),T("In the 1580s","Na década de 1580")],[T("Lost","Perdido"),T("1 November 1755","1 de novembro de 1755")]]})],[],"en",atOpts("torreao","en"));
-    o.two=(two.filter(function(s){return s.at&&s.at.kind==="Quick Facts"})[0]||{at:{}}).at.lk;o.one=one;o.open=open;o.teaserSet=D.guide.atIntro.teaser.slice();return JSON.stringify(o)})()`));
+    var two=tourFromCard([pointBlock("x_f","quick_facts",{facts:[[T("Built","Construído"),T("In the 1580s","Na década de 1580")],[T("Lost","Perdido"),T("1 November 1755","1 de novembro de 1755")]]})],[],"en",atOpts("torreao","en"));
+    o.two=(two.filter(function(s){return s.at&&s.at.kind==="quick_facts"})[0]||{at:{}}).at.lk;o.one=one;o.open=open;o.teaserSet=D.guide.atIntro.teaser.slice();return JSON.stringify(o)})()`));
   await R('window.__p="";sampleFn=function(q){window.__p=q;return Promise.resolve({text:"A stub answer."})};D.guide.ask="ai";ask("Who lived here?");""'); await until('!!window.__p', 3000);
   const prm = await R('window.__p'); await R('G.askOpen=false;if(G.on)stopTour();""');
   ok('[name] "The Ribeira Palace" in English: as written on the hero, the marker\'s label, the wall\'s point and the teaser\'s start ("The Ribeira Palace: …", the invitation "The Ribeira Palace has a story."); mid-sentence "the Ribeira Palace" (the story\'s intro line, the ✦ menu\'s and the pill\'s Ask about, Ask Azu\'s context to the model, stubbed)',
@@ -521,7 +521,7 @@ const url = labUrl('#probe');
 
   // ---------- 10. guidance round 17b: [gallery more] a gallery's deep part in the storyteller's voice; [block words] ----------
   await load(); await R(base);
-  const GM = JSON.parse(await R(`(function(){var out={};["painting","torreao","square","river"].forEach(function(poi){var p=pointOf(poi);langCodes().forEach(function(l){var o=atOpts(poi,l),st=(window.__tf||tourFromCard)(p.card||[],p.story||[],l,o),g=st.filter(function(s){return s.at&&s.at.kind==="Gallery"})[0];
+  const GM = JSON.parse(await R(`(function(){var out={};["painting","torreao","square","river"].forEach(function(poi){var p=pointOf(poi);langCodes().forEach(function(l){var o=atOpts(poi,l),st=(window.__tf||tourFromCard)(p.card||[],p.story||[],l,o),g=st.filter(function(s){return s.at&&s.at.kind==="gallery"})[0];
       out[poi+":"+l]={deep:g&&g.at.deepText||"",lead:g&&g.at.deep&&g.at.deep.lead?g.at.deep.lead.key:"",n:g&&g.at.deep?g.at.deep.units.length:0,short:st.map(function(s){return s.text}).join(" "),
         have:" "+atNorm(atCardWords(p.card||[],p.story||[],p.hero,l)+" "+o.name+" "+atLinkWords(l))+" ",name:o.name}})});
     out.set={};langCodes().forEach(function(l){out.set[l]=(D.guide.atIntro.morepics||[]).map(function(k){return{key:k,t:wordIn(D.words.tx[k],l)}})});out.cap=+D.guide.atIntroCap||20;return JSON.stringify(out)})()`));
@@ -546,12 +546,12 @@ const url = labUrl('#probe');
   await p.click(`[data-atinset="morepics"] [data-atin="say|morepics|${mk2}"]`, { timeout: 4000 }); const gmPlay = await until('G.on&&G.tm.playing', 15000);
   const gmp = JSON.parse(await R(`JSON.stringify({tp:G.tpText||"",line:wordIn(D.words.tx["${mk2}"],"en").split("{0}")[0],kind:(D.tour.guideSteps[G.i]&&D.tour.guideSteps[G.i].at||{}).kind||""})`)); await R('if(G.on)stopTour();""');
   ok('[gallery more] a gallery\'s deep part opens with a lead of its set (Azu\'s intro lines › A gallery\'s Tell me more) and says its pictures as a guide would: no medium, one after another ("…, then …"), not a list; only the card\'s words and the lead, under its cap, no fact the tour says; the four points, EN and PT; the row\'s ▸ (a real click) plays it with that line',
-    !gmBad.length && leads.size >= 3 && gmPlay && gmp.kind === 'Gallery' && gmp.tp.indexOf(gmp.line) === 0, { gmBad, leads: [...leads], gmp, ribeira: GM['painting:en'].deep, pt: GM['painting:pt'].deep });
+    !gmBad.length && leads.size >= 3 && gmPlay && gmp.kind === 'gallery' && gmp.tp.indexOf(gmp.line) === 0, { gmBad, leads: [...leads], gmp, ribeira: GM['painting:en'].deep, pt: GM['painting:pt'].deep });
   const BW = JSON.parse(await R(`(function(){var errs=[],own=T("Own words","Palavras próprias");Object.keys(KPREV).forEach(function(k){try{KPREV[k]({kind:k,id:"x",c:{zz:own}})}catch(e){errs.push("preview "+k+": "+e.message)}});
     var pk=ui.pageKind,v=ui.view;PAGE_KINDS.forEach(function(k){ui.pageKind=k;try{kpageScreen()}catch(e){errs.push("page "+k+": "+e.message)}});ui.pageKind=pk;ui.view=v;
-    var d=KPREV.Dialogue({kind:"Dialogue",id:"x",c:{title:own}}),d0=KPREV.Dialogue(),tl=kindWords({kind:"Timeline",c:{now:"Now X"}}),dl=kindWords({kind:"Dialogue",c:{lines:[T("Mine","Meu")]}});
-    return JSON.stringify({errs:errs,d:d.indexOf("Your Majesty, the river front is finished.")>=0,d0:d0.indexOf("Your Majesty, the river front is finished.")>=0,tl:(tl.events||[]).length===KWORDS.Timeline.events.length&&tl.now==="Now X",dl:dl.lines.length===1&&L(dl.lines[0])==="Mine"})})()`));
-  await R('ui.view="kpage";ui.pageKind="Dialogue";renderPhone(false);""'); const dlgPage = await R('(scr.querySelector(".dlg")||{}).textContent||""'); await R('ui.view="main";renderPhone(false);""');
+    var d=KPREV.dialogue({kind:"dialogue",id:"x",c:{title:own}}),d0=KPREV.dialogue(),tl=kindWords({kind:"timeline",c:{now:"Now X"}}),dl=kindWords({kind:"dialogue",c:{lines:[T("Mine","Meu")]}});
+    return JSON.stringify({errs:errs,d:d.indexOf("Your Majesty, the river front is finished.")>=0,d0:d0.indexOf("Your Majesty, the river front is finished.")>=0,tl:(tl.events||[]).length===KWORDS.timeline.events.length&&tl.now==="Now X",dl:dl.lines.length===1&&L(dl.lines[0])==="Mine"})})()`));
+  await R('ui.view="kpage";ui.pageKind="dialogue";renderPhone(false);""'); const dlgPage = await R('(scr.querySelector(".dlg")||{}).textContent||""'); await R('ui.view="main";renderPhone(false);""');
   ok('[block words] every block kind\'s preview and full page, drawn with words of its own that lack a field, fall back field by field to its kind\'s (a Dialogue with no lines says its kind\'s; a Timeline\'s own Now keeps the kind\'s events; its own lines win), the Dialogue page with no block of its own too; no error',
     !BW.errs.length && BW.d && BW.d0 && BW.tl && BW.dl && /Your Majesty, the river front is finished\./.test(dlgPage), { BW, dlgPage: dlgPage.slice(0, 80) });
   tsec('round 17b');

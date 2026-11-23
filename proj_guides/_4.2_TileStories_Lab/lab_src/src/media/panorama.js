@@ -20,7 +20,7 @@ function panoView(st,dx,dy){var k=st.fov/400;return{yaw:((st.yaw-dx*k)%360+360)%
 function panoZoomBy(st,f){return{yaw:st.yaw,pitch:st.pitch,fov:Math.max(PANO_FOVS[0],Math.min(PANO_FOVS[1],st.fov*f))}}
 
 /* ----- the configuration: the card's 360 Panorama block, by its key ----- */
-function panoBlockOf(pointId,key){return modelCard(pointId).filter(function(b){return b.kind==="360 Panorama"&&(!key||b.id===key)})[0]||null}
+function panoBlockOf(pointId,key){return modelCard(pointId).filter(function(b){return b.kind==="panorama_360"&&(!key||b.id===key)})[0]||null}
 function panoCfg(c,pointId){c=c||{};var pt=pointId||c.point||(ui.m&&ui.m.poi)||"painting",b=c.pano?null:panoBlockOf(pt,c.key);if(b)c=Object.assign({key:b.id},b.c||{});
   return{key:c.key||"demo360",point:pt,pano:c.pano||"media:tiled_room_360",start:+c.start||0}}
 /* one view state per block (its hosts share it), plus the phone's turn while Turning the phone is on */
@@ -71,7 +71,7 @@ function panoGyro(){var want=!!ph.querySelector('[data-pano][data-gyro="on"]');i
 /* ----- the full-screen host ----- */
 ui.pano=null;   // {point, key, from: "card" | "tap", place}: the 360 open full screen
 function panoOpen(pointId,from,place,key){var pt=pointId||(ui.m&&ui.m.poi)||"painting",b=panoBlockOf(pt,key);ui.pano={point:pt,key:b?b.id:key||"",from:from||"card",place:place||null};goScreen("pano");renderPhone(false);emit("pano.opened",ui.pano)}
-function panoScreen(){var m=ui.pano||{},pt=m.point||(ui.m&&ui.m.poi)||"painting",b=panoBlockOf(pt,m.key),cfg=panoCfg(b?Object.assign({key:b.id},b.c):null,pt),st=kstyle("360 Panorama","panorama");
+function panoScreen(){var m=ui.pano||{},pt=m.point||(ui.m&&ui.m.poi)||"painting",b=panoBlockOf(pt,m.key),cfg=panoCfg(b?Object.assign({key:b.id},b.c):null,pt),st=kstyle("panorama_360","panorama");
   return mediaViewHtml(TXT("pano_title"),mediaViewName(m,pt),panoHtml(cfg,st&&st.o,"full"))}
 screenDef("pano",{name:"360, full screen",draw:panoScreen,over:"main"});
 /* On tap's 360 (the router's action view, W's key pano) */
@@ -81,13 +81,13 @@ function panoNow(){return{state:PANO_STATE,gyro:!!PANO_GYRO,why:MODEL_WHY}}
 
 /* ----- the Editor: the place's 360, Places › 3.3.4 Media ----- */
 COMP["pl:pano"]=["Places","Media"];
-edPart("pl:pano",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="360 Panorama")i=j});
+edPart("pl:pano",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="panorama_360")i=j});
   return fo("pl:pano",'360 <span class="sub">· this place\'s panorama: the card\'s 360 Panorama block and On tap\'s 360</span>',null,function(){
     if(i<0)return note("This place's card has no 360 Panorama block: add one in Card (below) to give it a 360 view.");
     var b=D.poi.card[i],P="D.poi.card."+i+".c.";b.c=b.c||{};
     return row("Panorama",psel(P+"pano",mediaOpts(["panorama"])),"A 2:1 picture all around (equirectangular). The Lab holds Unity's sample room.")+
       row("Start heading",pslider(P+"start",0,359,1),"Where the view looks first (degrees round from the picture's middle); every host starts there.")},2)});
-rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.c\.(pano|start)$/.exec(key);if(!m||(D.poi.card[+m[1]]||{}).kind!=="360 Panorama")return;
+rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.c\.(pano|start)$/.exec(key);if(!m||(D.poi.card[+m[1]]||{}).kind!=="panorama_360")return;
   return{wait:0,act:function(){goScreen("main",{stop:"full"});renderPhone(false);var e=scr.querySelector('[data-ref="b:'+D.poi.card[+m[1]].id+'"]');if(e)e.scrollIntoView({block:"center"})},ring:'[data-ref="b:'+D.poi.card[+m[1]].id+'"] [data-pano]'}});
 on("modelSig.before",function(cx){if(!sigWant(/pano|D\.poi\.card/))return;var un=viewAs("pano");try{cx.pano=panoScreen()}finally{un()}});
 on("modelSig.sig",function(s,cx){return s+(cx.pano||"")});

@@ -3,7 +3,7 @@ $edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 & python "$d\tools\serve.py" --ensure | Out-Null
 $labPort = if ($env:LAB_PORT) { $env:LAB_PORT } else { "8642" }
 $base = "http://localhost:$labPort/lab_src/tilestories-lab.html#dcshot="
-$kinds = @("Quick Facts", "Status", "Actions", "Timeline", "Compare Points", "Dialogue", "Hotspot Image", "Video", "Knowledge Check", "Poll", "Collect", "Feedback", "Place In AR", "Wall Locator", "Today Map", "Related", "Sources", "Contents")
+$kinds = @("quick_facts", "status", "actions", "timeline", "compare_points", "dialogue", "hotspot_image", "video", "knowledge_check", "poll", "collect", "feedback", "place_in_ar", "wall_locator", "today_map", "related", "sources", "nav_contents")
 New-Item -ItemType Directory -Force "$d\caps8b" | Out-Null
 $i = 0
 foreach ($k in $kinds) {

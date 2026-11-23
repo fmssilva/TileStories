@@ -1,17 +1,13 @@
 {
  "literal": {
-  "Actions": 2,
-  "Collect": 2,
-  "Inline": 1,
-  "Story": 1
+  "actions": 2,
+  "inline": 1,
+  "story": 1
  },
  "reuse": {
-  "Actions": 7,
-  "Collect": 3,
-  "Dialogue": 3,
-  "Feedback": 5,
-  "Place In AR": 1,
-  "Poll": 3,
-  "Story": 2
+  "actions": 7,
+  "dialogue": 3,
+  "place_in_ar": 1,
+  "story": 2
  }
 }

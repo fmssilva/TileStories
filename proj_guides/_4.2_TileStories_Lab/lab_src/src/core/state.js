@@ -103,13 +103,15 @@ var D={
   {id:"pt4",name:"Person",cat:"Text",rows:[{kind:"picture",style:"st18"},{kind:"heading",style:"st5"},{kind:"eyebrow",style:"st4"},{kind:"paragraph",style:"st8"}]},
   {id:"pt5",name:"Steps",cat:"Text",rows:[{kind:"heading",style:"st5"},{kind:"list",style:"st15"}]},
   {id:"pt7",name:"Then and Now",cat:"Interactive",rows:[{kind:"heading",style:"st6"},{kind:"before_after",style:"st35"},{kind:"paragraph",style:"st8"}]},
-  {id:"pt8",name:"Scrollytelling",cat:"Interactive",rows:[{kind:"scrolly",style:"st39"}]}]
+  {id:"pt8",name:"Scrollytelling",cat:"Interactive",rows:[{kind:"scrolly",style:"st39"}]},
+  /* a layout a block holds (host: the kind it is for; call 68): a row may be an element, a component or another block, one level deep */
+  {id:"pt9",name:"Story close: a quiz",cat:"Interactive",host:"story",rows:[{row:"block",kind:"knowledge_check"}]}]
  }};
 /* P.guide: the visitor's guide choices over the author's (where D.app.settings.guide offers them): voice (a set id or "device"), speed,
    captions, music (a track id or "off"), musicVol (0-100), mute (the dock's sound button); Forget clears them all */
 var P={guide:{}};
 var ui={tab:"card",step:1,view:"demo",single:false,level:1,q:"",cat:"All",op:{},
- sel:{layer:"motion",kind:"callout",style:"st10",motion:"rise",inter:"flip",effect:"e_arches",pattern:"pt1",block:"Story",row:"r1",cblock:"b_story",picker:null}};
+ sel:{layer:"motion",kind:"callout",style:"st10",motion:"rise",inter:"flip",effect:"e_arches",pattern:"pt1",block:"story",row:"r1",cblock:"b_story",picker:null}};
 var LAB={screen:"phone",focusOn:true,focusRef:null,test:{on:false,poi:"painting"}};
 /* the whole state as one JSON (the self-test's base and its restore: every root's keys put back as they were) */
 function stateJson(){return JSON.stringify({D:D,P:P,ui:ui,LAB:LAB})}

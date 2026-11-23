@@ -77,7 +77,7 @@ const url = labUrl('#probe');
   // 2. the hero keeps one action
   await open('full', 0);
   ok('hero has the guide button and no Listen pill', await R('!!scr.querySelector(".hero .gstart")&&!scr.querySelector(".hlisten")'));
-  ok('Header options no longer offer Listen', await R('KOPT.Header.every(function(o){return o[0]!=="listen"})&&!("listen" in D.card.blockDefs.Header.o)'));
+  ok('Header options no longer offer Listen', await R('KOPT.header.every(function(o){return o[0]!=="listen"})&&!("listen" in D.card.blockDefs.header.o)'));
 
   // 3. the grabber: tap = one stop; short drag = one stop its way; keyboard
   await open('half', 0);

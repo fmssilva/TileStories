@@ -87,7 +87,7 @@ const url = labUrl('#probe');
 
   // ---------- [accent] App › Accent = Garden ----------
   await R('sheetTo("full");renderPhone(false);""'); await W(300);
-  const openRow = () => R('var s=blockAt("Story"),e=s&&scr.querySelector(s.sel.split("|")[0]+" .ts-openrow");e?getComputedStyle(e).color:"none"');
+  const openRow = () => R('var s=blockAt("story"),e=s&&scr.querySelector(s.sel.split("|")[0]+" .ts-openrow");e?getComputedStyle(e).color:"none"');
   const a0 = await openRow();
   await tap('#ed [data-set="@D.app.theme.accent"][data-v="garden"]');
   const a1 = await openRow();

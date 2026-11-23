@@ -512,7 +512,7 @@ function gdTourIn(steps){var l=langNow().lang,g=gdGroupById("ontour")||{},gp=gdG
     /* round 13: the point's word in this language (Don't say it!) and its find (Find it on the wall) */
     word:w?{w:w.w,span:(w.span||[]).slice(),rev:!!w.rev,n:gdWordCount(w,l)}:null,find:fd&&fd.point?{after:fd.after,point:fd.point,onWall:gdFindOnWall(fd)}:null}}
 /* round 13: a step of the card's own quiz (a Knowledge Check block: "Test yourself"), which Azu's promised quiz replaces */
-function gdQuizStep(st){var m=/^b:(.+)$/.exec(st&&st.ref||"");if(!m)return false;var b=byId(D.poi.card,m[1]);return!!(b&&b.kind==="Knowledge Check")}
+function gdQuizStep(st){var m=/^b:(.+)$/.exec(st&&st.ref||"");if(!m)return false;var b=byId(D.poi.card,m[1]);return!!(b&&b.kind==="knowledge_check")}
 /* the wall only: the card's point and the find's point are both on the wall in view */
 function gdFindOnWall(fd){var W=(typeof curWall==="function"?curWall().pois:D.wall.wallPois)||[],me=ui.m&&ui.m.poi||"painting";return!!fd&&W.some(function(p){return p.id===me})&&W.some(function(p){return p.id===fd.point})}
 function gdPlanCtx(){return{solemn:gdSolemnNow()||!!(ui.m&&D.poi.solemn&&(G.on||ui.view==="main")),lively:guideLife()==="lively",sr:!!LAB.gdSR,games:gdPrefs().games||"on",notNow:+P.gdVisitor.visit.notNow||0}}

@@ -16,7 +16,7 @@ componentDef("type",{name:"Type roles",family:"type",cls:"ts-type",unity:"LineEl
     help:"The eyebrow over a title and every group label (Label caps: Settings' groups, See it as, a block's small heading): spaced capitals (Premium), or sentence case (Playful's own pick: its rounded face reads better that way). 13 pt either way (call 25 G23)."}],
   props:[["role","display / title / heading / body / label / chip / caption / eyebrow / label caps / stat / ornament"],["words","its text"]],
   // p: {role, text, tag (the element: div by default; a group's label a small)}
-  html:function(p){var t=p.tag||"div";return'<'+t+' class="'+compCls("type",[p.role])+'">'+esc(p.text)+'</'+t+'>'},
+  html:function(p){var t=p.tag||"div";return'<'+t+' class="'+compCls("type",[p.role],p)+'">'+esc(p.text)+'</'+t+'>'},
   kit:function(){return'<div class="ts-kit__group">'+TYPE_ROLES.map(function(r){return'<div class="ts-type__sample"><small>'+esc(r[1])+'</small>'+compHtml("type",{role:r[0],text:L(KIT_TYPE[r[0]])})+'</div>'}).join("")+'</div>'}});
 
 /* ----- States: loading and empty ----- */

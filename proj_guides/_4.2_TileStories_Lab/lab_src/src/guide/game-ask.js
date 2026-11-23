@@ -27,8 +27,8 @@ D.guide.gaOn=true;D.guide.gaBack=true;D.guide.gaBackS=4;D.guide.gaH1=true;D.guid
 COMP.s7gask=["Guide","Asking during a game"];FOCUS.s7gask=["main",".gdock","full"];
 G.ga={on:false,lad:{},polled:{},started:{},k:0};
 /* the block kinds' names when a block has no heading of its own (hint 1 names the place warmly) */
-var GA_KIND={"Quick Facts":"ga_kind_facts","Before and After":"ga_kind_ba","Gallery":"ga_kind_gallery","Timeline":"ga_kind_timeline",
-  "Practical Info":"ga_kind_practical","Dialogue":"ga_kind_dialogue","Inline":"ga_kind_inline","Story":"ga_kind_story","Status":"ga_kind_status","Video":"ga_kind_video"};
+var GA_KIND={"quick_facts":"ga_kind_facts","before_after":"ga_kind_ba","gallery":"ga_kind_gallery","timeline":"ga_kind_timeline",
+  "practical_info":"ga_kind_practical","dialogue":"ga_kind_dialogue","inline":"ga_kind_inline","story":"ga_kind_story","status":"ga_kind_status","video":"ga_kind_video"};
 
 /* ----- the game on screen now: its kind, its question (words, choices, the right one, why, its own hint), answered or not ----- */
 /* o.any: the card's quiz too before the visitor started it (idle: its hint ladder, no pause, no chip) */
@@ -54,7 +54,7 @@ function gaLadOf(B,id){var o=B.gaLad||(B.gaLad={});return o[id]||(o[id]={})}
 /* the card's quiz started (the Architect, round 18): Play the quiz (What next?), a tap on one of its answers, its microphone */
 function gaStart(poi,bid){G.ga.started[(poi||svPoi())+"|"+bid]=true}
 ph.addEventListener("pointerdown",function(e){var t=e.target.closest&&e.target.closest('[data-te="quiz"],.kq button,.kq [data-talk]');if(!t)return;var poi=svPoi();
-  if(t.dataset.te==="quiz"){(teBlocks(poi)||[]).forEach(function(b){if(b.kind==="Knowledge Check")gaStart(poi,b.id)});return}var blk=t.closest('[data-ref^="b:"]');if(blk)gaStart(poi,blk.dataset.ref.slice(2))},true);
+  if(t.dataset.te==="quiz"){(teBlocks(poi)||[]).forEach(function(b){if(b.kind==="knowledge_check")gaStart(poi,b.id)});return}var blk=t.closest('[data-ref^="b:"]');if(blk)gaStart(poi,blk.dataset.ref.slice(2))},true);
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".poll button");if(!b)return;var blk=b.closest('[data-ref^="b:"]');if(blk)G.ga.polled[svPoi()+"|"+blk.dataset.ref.slice(2)]=true},true);
 
 /* ----- the detection, with no AI: the visitor's content words shared with the question or its choices. The stop words (EN and PT,
@@ -89,7 +89,7 @@ function gaUnits(l){var out=[];
   var head=wordIn(DEMO.title,l);(D.poi.story||[]).forEach(function(r){var h=gaHeadOf(r,l);if(h)head=h;var t=gaRowText(r,l);if(t)out.push({ref:"r:"+r.id,view:"story",text:t,title:head})});return out}
 function gaWhere(g,l){l=l||langNow().lang;if(!g||g.ok==null||g.ok<0||!g.opts[g.ok])return null;var ans=gaToks(g.opts[g.ok]),qt=gaToks(g.q),best=null,bs=0,st=g.step&&byId(ui.fullSteps||D.tour.guideSteps,g.step);
   gaUnits(l).forEach(function(u){var ut=gaToks(u.text),a=ans.filter(function(s){return ut.indexOf(s)>=0}).length;if(!a)return;var sc=3*a+qt.filter(function(s){return ut.indexOf(s)>=0}).length+(st&&st.ref===u.ref?2:0);if(sc>bs){bs=sc;best=u}});
-  if(!best)return null;var title=gaSpoils(best.title,gaKeys(g))||gaToks(best.title).some(function(s){return ans.indexOf(s)>=0})?(best.view==="story"?wordIn(D.words.tx[GA_KIND.Story],l):wordIn(D.words.tx[GA_KIND[(byId(D.poi.card,best.ref.slice(2))||{}).kind]]||"",l)):best.title;
+  if(!best)return null;var title=gaSpoils(best.title,gaKeys(g))||gaToks(best.title).some(function(s){return ans.indexOf(s)>=0})?(best.view==="story"?wordIn(D.words.tx[GA_KIND.story],l):wordIn(D.words.tx[GA_KIND[(byId(D.poi.card,best.ref.slice(2))||{}).kind]]||"",l)):best.title;
   return{ref:best.ref,view:best.view,title:String(title||"").replace(/[.!?…]+$/,"")}}
 
 /* ----- the ladder: the steps the Editor keeps, one per ask; past the last, the last again ----- */
@@ -148,8 +148,14 @@ function gaEnd(why){var A=G.ga;if(!A.on)return;var g=A.g;gaCancelBack();if(A.awa
 function gaCardEnter(){ph.scrollLeft=0;var A=G.ga,g=gaGame(),el=g&&g.bid?scr.querySelector('[data-ref="b:'+g.bid+'"]'):null;A.card={top:scr.scrollTop,view:ui.view,stop:ui.stop,ref:el?el.dataset.ref:null,off:el?el.getBoundingClientRect().top-scr.getBoundingClientRect().top:0};setOverlay("menu",false);ph.querySelectorAll(".gbtn-wrap,.gbmenu,.gbband,.ts-sheet__foot").forEach(function(x){x.remove()});G.keepScroll=true;G.on=true;G.paused=true;G.waiting=false;G.askOpen=true;ui.dockH="full";renderGuide();scr.scrollTop=A.card.top;
   var i=ph.querySelector("#gq");if(i)i.focus({preventScroll:true})}
 function gaCardLeave(){var A=G.ga,b=A.card;A.card=null;G.keepScroll=false;stopSpeech();G.on=false;G.paused=false;G.askOpen=false;G.typing=false;clearGuideMarks();renderGuide();if(typeof fabLayer==="function")fabLayer();if(!b)return;
-  if(ui.view!==b.view||ui.stop!==b.stop){goScreen(b.view,{stop:b.stop});renderPhone(false)}/* the card back where it was: its quiz at the same place on the screen (a scroll offset alone drifts while the page's layout settles) */
-  var put=function(){if(G.on)return;scr.scrollTop=b.top;var e=b.ref&&scr.querySelector('[data-ref="'+b.ref+'"]');if(e)scr.scrollTop+=e.getBoundingClientRect().top-scr.getBoundingClientRect().top-b.off};put();requestAnimationFrame(put);setTimeout(put,250);setTimeout(put,600)}
+  if(ui.view!==b.view||ui.stop!==b.stop){goScreen(b.view,{stop:b.stop});renderPhone(false)}/* the card back where it was: its quiz at the same place on the screen (a scroll offset alone drifts while the page's layout settles),
+     put again while the layout settles; the visitor's own scroll or a new drawing of the phone ends it (gaPutEnd), so a late put never
+     takes the card back from where the visitor or the next screen went */
+  var seq=++gaPutSeq,put=function(){if(G.on||G.ga.card||seq!==gaPutSeq)return;scr.scrollTop=b.top;var e=b.ref&&scr.querySelector('[data-ref="'+b.ref+'"]');if(e)scr.scrollTop+=e.getBoundingClientRect().top-scr.getBoundingClientRect().top-b.off};
+  put();requestAnimationFrame(put);setTimeout(put,250);setTimeout(put,600)}
+var gaPutSeq=0;function gaPutEnd(){gaPutSeq++}
+["wheel","touchstart","pointerdown","keydown"].forEach(function(n){scr.addEventListener(n,gaPutEnd,{passive:true})});
+on("renderPhone.before",function(keep){if(!keep)gaPutEnd()});
 on("gbAsk.answer",function(){var g=G.on?null:gaGame({any:true});if(!g)return;if(!D.guide.gaOn&&!g.idle){setOverlay("menu",false);fabLayer();gaNote(g,TXT("ga_off"));return true}gaCardEnter();return true});
 
 /* ----- the ways in: the panel raised, the microphone, the keyboard (renderGuide.after); a question (ask.answer, ask.before) ----- */
@@ -311,7 +317,7 @@ on("answer.text",function(t,q){var g=gaGuarded(),k=g&&gaKeys(g);if(!t||!gaSpoils
 
 /* ----- the Editor: Guide › 7.3 Games on the tour › Asking during a game ----- */
 /* the card's own quiz as a game (no screen needed): the Editor's read-backs, the self-test's signature */
-function gaSample(l){var b=(D.poi.card||[]).filter(function(x){return x.kind==="Knowledge Check"})[0];if(!b)return null;var w=kindWords(b),x=function(o){return wordIn(o,l||langNow().lang)};
+function gaSample(l){var b=(D.poi.card||[]).filter(function(x){return x.kind==="knowledge_check"})[0];if(!b)return null;var w=kindWords(b),x=function(o){return wordIn(o,l||langNow().lang)};
   return{kind:"kc",bid:b.id,label:"the card's quiz",q:x(w.q),opts:(w.choices||[]).map(x),ok:+w.ok||0,why:"",hint:"",answered:false,lad:{}}}
 var GA_TRY={en:["Which king moved the court?","Which king moved his great ships, soldiers and horses to Belém?","Which king rebuilt the city after the earthquake?","Who built the library?"],pt:["Que rei mudou a corte?","Que rei mudou os seus grandes navios, soldados e cavalos para Belém?","Que rei reconstruiu a cidade depois do terramoto?","Quem construiu a biblioteca?"]};
 function gaLadderNow(l){var g=gaSample(l);if(!g)return[];var o=[];for(var i=0;i<3;i++){var s=gaSteps(g),n=Math.min(g.lad.n||0,Math.max(0,s.length-1)),st=s.length?s[n]:0;o.push(st?gaStepWords(st,g,l):wordIn(D.words.tx.ga_none,l));if(s.length)g.lad.n=n+1;if(st===2){if(g.kind==="guess"){var bd=gaBand(g);if(bd)g.lad.band=bd}else g.lad.out=gaWrongOf(g)}}return o}
@@ -368,6 +374,6 @@ on("voice.lines",function(R){var l=R.lang,O="guide/game-ask",tx=R.tx;
     if(q.hint&&q.hrev&&q.hrev[l]&&String(q.hint[l]||"").trim())R.add(O,"Asking during a game · the hint at step "+st,fmt(tx("ga_h1_own"),String(q.hint[l]).trim()));
     var w=gaWrongOf({opts:opts,ok:ok,lad:{}});if(w>=0)R.add(O,"Asking during a game · a wrong choice set aside at step "+st,fmt(tx("ga_h2_opt"),gaMid(opts[w])))});
   Object.keys(D.tour.tourGuess||{}).forEach(function(id){R.add(O,"Asking during a game · Tell me on Guess the year",fmt(tx("ga_told"),String(D.tour.tourGuess[id].n),"").trim())});
-  R.points.forEach(function(p){(pointOf(p.id).card||[]).filter(function(b){return b.kind==="Knowledge Check"}).forEach(function(b){var w=kindWords(b),opts=(w.choices||[]).map(function(o){return wordIn(o,l)}),ok=+w.ok||0;
+  R.points.forEach(function(p){(pointOf(p.id).card||[]).filter(function(b){return b.kind==="knowledge_check"}).forEach(function(b){var w=kindWords(b),opts=(w.choices||[]).map(function(o){return wordIn(o,l)}),ok=+w.ok||0;
     if(opts[ok])R.add(O,"Asking during a game · Tell me on the card's quiz at "+vsName(p.id),fmt(tx("ga_told"),opts[ok],"").trim());
     var x=gaWrongOf({opts:opts,ok:ok,lad:{}});if(x>=0)R.add(O,"Asking during a game · a wrong choice set aside on the card's quiz at "+vsName(p.id),fmt(tx("ga_h2_opt"),gaMid(opts[x])))})})});

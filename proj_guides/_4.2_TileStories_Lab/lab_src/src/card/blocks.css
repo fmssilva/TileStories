@@ -3,16 +3,15 @@
    role --ts-radius-card), the control edge, the tint steps, the shadow recipes; every picture is a Media frame (components/media.js), every
    label on a picture a tag (the badge component). Unity: the block views of the Block Library (P6 rebuilds each from the components). */
 .bprev .bt{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--fam,var(--ts-ink-2));margin-bottom:var(--ts-space-2)}
-.hstrip{display:flex;gap:var(--ts-space-3);overflow-x:auto;margin:var(--ts-space-2) calc(-1 * var(--ts-card-gutter));padding:0 var(--ts-card-gutter);scroll-snap-type:x mandatory;scrollbar-width:none}.hstrip > *{flex:0 0 72%;scroll-snap-align:start}
+.hstrip{display:flex;gap:var(--ts-space-3);overflow-x:auto;margin:0 calc(-1 * var(--ts-card-gutter));padding:0 var(--ts-card-gutter);scroll-padding-inline:var(--ts-card-gutter);scroll-snap-type:x mandatory;scrollbar-width:none}.hstrip > *{flex:0 0 72%;scroll-snap-align:start}
 .tcard,.rcard{background:var(--ts-surface-2);border-radius:var(--ts-radius-card);overflow:hidden;display:flex;flex-direction:column}.tcard .ts-media,.rcard .ts-media{height:var(--ts-choice-picture);border-radius:0}
 .tcard b,.rcard b{font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);padding:var(--ts-space-2) var(--ts-space-3) var(--ts-space-1)}.tcard span{font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2);padding:0 var(--ts-space-3) var(--ts-space-3)}.rcard b{padding-bottom:var(--ts-space-3)}
 /* the condition part (Status, and each point of Compare Points; merge P6.0, H6): the Scale, five cells each as wide as its word (13 pt), the
    row wrapping onto a second line at a large text (never a clipped word), this place's cell marked by its edge, a check and its ink (never
    colour alone); the Ring, four arcs counting what survives (Lost: none lit, an empty ring), the step's word beside it */
-.cond--scale{display:flex;flex-wrap:wrap;gap:var(--ts-space-1)}
-.cond__step{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:var(--ts-space-1);min-height:var(--ts-touch-target);box-sizing:border-box;text-align:center;font:600 var(--ts-size-eyebrow)/1.15 var(--ts-font-body);white-space:nowrap;padding:var(--ts-space-2) var(--ts-space-1);border:var(--ts-line-width) solid var(--ts-control-edge);border-radius:var(--ts-radius-s);color:var(--ts-ink-2)}
-.cond__step--on{border:var(--ts-chosen-border) solid var(--ts-ink);color:var(--ts-ink);background:var(--ts-surface-2);font-weight:700}
-.cond__step .ts-icon{width:var(--ts-size-eyebrow);height:var(--ts-size-eyebrow)}
+.cond--scale{display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.cond__bar{display:flex;gap:var(--ts-line-width);height:var(--ts-progress-height);border-radius:var(--ts-radius-s);overflow:hidden}
+.cond__seg{flex:1;background:var(--ts-progress-track)}.cond__seg--on{background:var(--fam,var(--ts-accent))}
 .cond--ring{display:flex;align-items:center;gap:var(--ts-space-3)}
 .cond__ring{flex:none;width:var(--ts-thumb-size);height:var(--ts-thumb-size);rotate:-90deg}
 .cond__arc{fill:none;stroke:var(--ts-line);stroke-width:var(--ts-space-1)}.cond__arc--on{stroke:var(--fam,var(--ts-accent))}
@@ -30,8 +29,8 @@
 .cmp__pt{display:flex;flex-direction:column;gap:var(--ts-space-2);min-width:0}.cmp--ring .cmp__pt{align-items:center;text-align:center}.cmp--ring .cond--ring{flex-direction:column;gap:var(--ts-space-2)}
 .cond__name{display:block;font:700 var(--ts-size-caption)/1.25 var(--ts-font-body);color:var(--ts-ink)}
 .dlg p{max-width:80%;padding:var(--ts-space-3) var(--ts-space-3);border-radius:var(--ts-radius-card);font:400 var(--ts-size-chip)/1.4 var(--ts-font-body);margin:var(--ts-space-2) 0}.dlg .dlg-them{background:var(--ts-surface-2)}.dlg .dlg-you{margin-left:auto;background:color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-wash) * 1%),var(--ts-sheet-open))}.dlg .dlg-you small{display:block;font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
-.dopts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}.dopts button,.poll button,.ubtn2{appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-3) var(--ts-space-3);font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);min-height:var(--ts-touch-target)}
-.poll b,.fbk b{display:block;font:700 var(--ts-size-body)/1.3 var(--ts-font-body);margin-bottom:var(--ts-space-2)}.poll button{display:block;width:100%;text-align:left;margin:var(--ts-space-2) 0}
+.dopts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}.dopts button,.ubtn2{appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-3) var(--ts-space-3);font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);min-height:var(--ts-touch-target)}
+.chosen__line{display:block;margin-top:var(--ts-space-2);font:600 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
 .fmt{font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-ink-2);margin-top:var(--ts-space-2)}
 /* the Audio Guide's chapters (merge P6.0, H3): List rows (the list component, each row the 48 pt target) or Chips on a scrolling row */
 .achap{margin-top:var(--ts-space-3)}.achap__label{display:block;font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);text-transform:uppercase;letter-spacing:var(--ts-open-eyebrow-tracking);color:var(--ts-ink-2);margin-bottom:var(--ts-space-1)}
@@ -39,9 +38,8 @@
 .kq--tf .kq__q{background:var(--ts-surface-2);border-radius:var(--ts-radius-card);padding:var(--ts-space-5) var(--ts-space-4);font-family:var(--ts-font-body)}
 .kq__hint{display:block;color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);margin-top:var(--ts-space-2)}
 .kq__score{display:block;font:700 var(--ts-size-lede)/1.2 var(--ts-font-display);margin:0 0 var(--ts-space-2)}
-.collect{display:flex;align-items:center;gap:var(--ts-space-3)}.collect div{flex:1}.collect b{display:block;font:700 var(--ts-size-chip)/1.2 var(--ts-font-body)}.collect small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}.collect button{appearance:none;border:0;background:var(--ts-accent);color:var(--ts-on-accent);border-radius:var(--ts-pill-radius);padding:var(--ts-space-3) var(--ts-space-3);min-height:var(--ts-touch-target);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body)}.stamp{color:var(--ts-family-play)}
-.stars{display:flex;gap:var(--ts-space-1)}.stars button{appearance:none;border:0;background:none;color:var(--ts-ink);font-size:var(--ts-size-display);line-height:1;width:var(--ts-touch-target);height:var(--ts-touch-target)}
-.thumbs2{display:flex;gap:var(--ts-space-2)}.thumbs2 button{flex:1;appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-3);font:600 var(--ts-size-caption)/1 var(--ts-font-body);min-height:var(--ts-touch-target)}
+.collect{display:flex;flex-wrap:wrap;align-items:center;gap:var(--ts-space-3)}.collect .ts-btn{flex:1 0 100%}.collect div{flex:1}.collect small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}.stamp{color:var(--ts-family-play);flex:none;width:var(--ts-icon-button-l);height:var(--ts-icon-button-l)}.stamp svg{width:100%;height:100%}
+.stars{display:flex;gap:var(--ts-space-1)}
 .placear .arstill{height:calc(var(--ts-choice-picture) + var(--ts-space-5));margin-bottom:var(--ts-space-3)}.arfocal{display:block;width:100%;appearance:none;border:0;border-radius:var(--ts-radius-card);background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-chip)/1 var(--ts-font-body);padding:var(--ts-space-4);min-height:var(--ts-touch-target);margin:var(--ts-space-2) 0;box-shadow:var(--ts-shadow-ring)}.placear small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}
 /* the Wall Locator (merge P6.0, H5): the wall's places on a strip at their positions along the wall; this place's mark lit, its name a child
    of its mark above the strip; the visitor's own place a person mark under the strip, its words under it; a label near an end keeps inside */
@@ -96,3 +94,7 @@
 .info.info--more{margin-top:var(--ts-space-2)}
 /* a page over the main screen (Compare full screen, the viewer, a block's page: card/pages.js' on-page) shows no Locate pin */
 .ph.on-page .ts-locate{display:none}
+/* the digits of dates and times (P6.1): the numerals' face, whose zero has no slash (the body face's zero is slashed) */
+.tcard b,.tl b,.audio__time,.achap .ts-row__trail small{font-family:var(--ts-font-numerals);font-variant-numeric:lining-nums tabular-nums}
+/* nested rows (call 68): a block's layout under its preview; an embedded block sits on its own hairline */
+.bnest-rows{display:flex;flex-direction:column;gap:var(--ts-block-gap)}.bnest{border-top:var(--ts-line-width) solid var(--ts-hair);padding-top:var(--ts-space-3)}

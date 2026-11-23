@@ -1,7 +1,25 @@
-# The TileStories Editor index (version 2.11.0, the blocks' High batch, 2026-11-22)
+# The TileStories Editor index (version 2.12.0, the blocks' shared rules, 2026-11-23)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.12.0** (2026-11-23) records round P6.1 (the blocks' shared rules) and call 68 (blocks compose blocks), with two rows added on
+every block of 4.3, one table widened on 4.3 and no node moved:
+- **4.3 Blocks › every kind** (but Header) gains **Label** (Auto, the default / Own words / None; Header, Story and Inline default to
+  None): the small label over the block; Auto says its heading (Status "Condition", Practical Info "Visiting") or its name. With Own
+  words, **Label words** (EN and PT, indented). Unity: `BlockFrame.label` (PROPOSED).
+- **4.3 Blocks › Block layouts › a layout's rows:** each row is an **Element**, a **Component** (Button, Chip row) or a **Block**
+  (embedded, one level: `BLOCK_NEST_MAX`, the build refuses deeper or a block embedding its own kind); "+ Add a row" offers the three;
+  an embedded block shows as a nested foldout naming its kind (its options stay its kind's foldout; a place fills its words on Places ›
+  3.3.7). The demo card's Story ends with the Knowledge Check (the layout Story close: a quiz). Unity: a BlockView holding child
+  VisualElements (PROPOSED).
+- The kinds are keyed by Unity's keys (`header` … `nav_contents`), each foldout titled with Unity's display name; no Editor name reaches
+  the phone (Up next, the page's top bar, the chips and Contents say each kind's visitor word, Languages & Terms `kind_<key>`).
+- No row: the Open Row's words per kind (words on 8.3, owned by their block), a chosen state after a tap (Poll, Feedback, Collect, See
+  less), the strips' inset and the gallery's dots, the step bar and the one condition scale (the marker's outline levels drawn from the
+  card's five steps), `--ts-block-gap`, `--ts-progress-track` and the numerals' face (1.2, awaiting; Additions for the ThemeAsset). The
+  tap slop `--ts-tap-slop` and the word `wall_locator_this` are approved.
+- Every new row's ▶: that block in view, ringed (`blockRowDemo`).
 
 **Version 2.11.0** (2026-11-22) records round P6.0 (the blocks' plan and round 23's High batch), with two rows added on 4.3 and one on 5.2, one
 row's values widened, two defaults changed and no node moved:

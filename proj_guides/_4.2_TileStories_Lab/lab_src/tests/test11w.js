@@ -122,7 +122,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [regress] (the World Lab's tests/regress.py, ported) ----------
   const rg = await J(`(function(){var s=worldToScreen(300,200),w=worldFromScreen(s.x,s.y),sq=[[0,0],[10,0],[10,10],[0,10]],c=document.createElement("canvas");c.width=c.height=120;
-    var marks=["intact","partial_damage","destroyed"].map(function(st){var x=c.getContext("2d");x.clearRect(0,0,120,120);drawWallPoint(x,60,60,1,Object.assign({},D.wall.pois[0],{status:st}),effectResolve({look:"pt_tiledisc"}),{a:1});return c.toDataURL()});
+    var marks=["intact","damaged","lost"].map(function(st){var x=c.getContext("2d");x.clearRect(0,0,120,120);drawWallPoint(x,60,60,1,Object.assign({},D.wall.pois[0],{status:st}),effectResolve({look:"pt_tiledisc"}),{a:1});return c.toDataURL()});
     var p0=D.wall.pois[3],sh=p0.world.shapes[0],l=placeLevel(p0),keep=[sh.look,p0.world.region,l.region];sh.look="";p0.world.region="";l.region="";var fb=placeLookId(p0,"region",sh);sh.look=keep[0];p0.world.region=keep[1];l.region=keep[2];
     var parts=lifeUses().map(function(o){return effectResolve(o.u).o.part}).sort();
     return{inv:Math.hypot(w.x-300,w.y-200),round:wallRound(sq.map(function(q){return[q[0]*10,q[1]*10]}),true,0.5,3.8).length,

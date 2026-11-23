@@ -81,7 +81,7 @@ const url = labUrl('#probe');
   today.idle = await ga(); today.idlePlace = [await R('!!G.ga.card'), Math.abs(await R('scr.scrollTop') - idleTop)]; await R('if(G.ga.card)gaCardLeave();""');
   await R('if(G.ga.on)gaBack("test");""'); await until('!G.ga.on', 8000);
   // a Poll on the card outside a tour
-  await fresh('D.poi.card.splice(1,0,{id:"b_poll",kind:"Poll",grp:"play",enter:"family",tap:"nothing",orow:"plain"});renderAll(false);');
+  await fresh('D.poi.card.splice(1,0,{id:"b_poll",kind:"poll",grp:"play",enter:"family",tap:"nothing",orow:"plain"});renderAll(false);');
   await R('if(G.on)stopTour();ui.view="main";ui.stop="full";renderPhone(false);var q=scr.querySelector(\'[data-ref="b:b_poll"]\');scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-170;""'); await until('!!ph.querySelector(".gbtn-wrap .gbtn")', 4000);
   await tap('.gbtn-wrap .gbtn'); await until('!!ph.querySelector(".gbmenu")', 2000); await tap('.gbmenu [data-gbgo="ask"]'); await W(300); today.poll = await ga(); await R('if(G.ga.on)gaBack("test");""'); await until('!G.ga.on', 8000);
   ok('[today] the tour\'s quiz: the panel raised pauses it (no scroll), and its own microphone too; a question it hears (no choice matched) goes to Ask, the question unanswered',

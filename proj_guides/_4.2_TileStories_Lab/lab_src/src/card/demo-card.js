@@ -8,7 +8,9 @@ var inDemoCard=false;
 /* ----- the demo card: every kept kind once, in its section's order ----- */
 LAB.demoCard=[];(function(){var n=0;D.card.sections.forEach(function(sec){sec.kinds.forEach(function(k){var src=D.poi.card.filter(function(b){return b.kind===k})[0];
   var b=src?JSON.parse(JSON.stringify(src)):{kind:k,grp:"inherit",enter:"inherit",tap:"inherit",orow:"inherit"};b.id="d"+(++n);b.grp="inherit";LAB.demoCard.push(b)})})})();
-D.poi.card.concat(LAB.demoCard).forEach(function(b){if(b.kind==="Story")b.preview="inherit"});
+D.poi.card.concat(LAB.demoCard).forEach(function(b){if(b.kind==="story")b.preview="inherit"});
+/* the demo card's Story ends with an embedded Knowledge Check (call 68: a block inside a block; its layout Story close: a quiz) */
+LAB.demoCard.forEach(function(b){if(b.kind==="story")b.pattern="pt9"});
 var DEMOCARD0=JSON.stringify(LAB.demoCard);
 /* captures: #dcshot=<kind> opens the demo card at that block, still */
 if(location.hash.indexOf("#dcshot=")===0)setTimeout(function(){var dk=decodeURIComponent(location.hash.slice(8)),pv=dk.split("|");P.profile.motion="reduced";LAB.previewBar=false;if(pv[1])setProfile("lang",pv[1]);goScreen("democard",{stop:"full"});renderAll(false);setTimeout(function(){var b=LAB.demoCard.filter(function(x){return x.kind===pv[0]})[0],el=b&&scr.querySelector('[data-ref="b:'+b.id+'"]');if(el)scr.scrollTop=Math.max(0,el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-70)},200)},50);

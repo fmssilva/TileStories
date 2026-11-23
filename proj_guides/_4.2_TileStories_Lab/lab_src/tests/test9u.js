@@ -54,7 +54,7 @@ const url = labUrl('#probe');
       out[poi][l]={name:o.name,have:" "+atNorm(atCardWords(p.card||[],p.story||[],p.hero,l)+" "+o.name+" "+atLinkWords(l))+" ",min:tourMinutes(poi),shortMin:atMins(atSecs(st.map(function(s){return s.text}),guideSpeed())),
         steps:st.map(function(s){return{id:s.id,act:s.act,kind:s.at&&s.at.kind||null,text:s.text,link:s.at&&s.at.link||"",deep:s.at&&s.at.deepText||"",cut:!!(s.at&&s.at.cut),over:s.at&&s.at.over||0}})}})});return JSON.stringify(out)})()`));
   const dp = (poi, l) => TOURS[poi][l].steps.filter(s => s.deep);
-  const tor = TOURS.torreao.en.steps, torText = tor.filter(s => s.id === 'a:t_text')[0], torGal = tor.filter(s => s.id === 'a:t_gal')[0], ribGal = TOURS.painting.en.steps.filter(s => s.kind === 'Gallery')[0];
+  const tor = TOURS.torreao.en.steps, torText = tor.filter(s => s.id === 'a:t_text')[0], torGal = tor.filter(s => s.id === 'a:t_gal')[0], ribGal = TOURS.painting.en.steps.filter(s => s.kind === 'gallery')[0];
   // round 17b: a gallery's deep part opens with a lead of its set (Azu's intro lines › A gallery's Tell me more) and says the captions one after another
   const LEADS = JSON.parse(await R('var o={};langCodes().forEach(function(l){o[l]=(D.guide.atIntro.morepics||[]).map(function(k){return wordIn(D.words.tx[k],l).split("{0}")[0]})});JSON.stringify(o)'));
   const lead = (t, l) => LEADS[l].some(x => x && String(t).indexOf(x) === 0);
@@ -62,7 +62,7 @@ const url = labUrl('#probe');
   ok('[deep] each step\'s deep part is the words its rule left out: the Torreão\'s text its further sentence ("In the paintings of the river front…"), each gallery its pictures\' own captions after a lead of its set (round 17b: "Swipe through and you\'ll find the square with the palace…, then …"), EN and PT; only the card\'s words and the deep words',
     !!torText && /^In the paintings of the river front, it is the tower with the dome/.test(torText.deep) && !!torGal && lead(torGal.deep, 'en') && !!ribGal && lead(ribGal.deep, 'en') && /the square with the palace and its corner tower by the river, then /.test(ribGal.deep) && !/painting of/i.test(ribGal.deep) && dp('torreao', 'pt').length === 2 && lead(dp('river', 'pt')[0].deep, 'pt') && !strays.length,
     { torText: torText && torText.deep, torGal: torGal && torGal.deep, strays: strays.slice(0, 6) });
-  const noDeep = []; for (const poi in TOURS) TOURS[poi].en.steps.forEach(s => { if (s.deep && (/^(teaser|end|open)$/.test(s.act) || s.kind === 'Knowledge Check' || s.kind === 'Timeline' || s.kind === 'Before and After')) noDeep.push(poi + ':' + s.id); });
+  const noDeep = []; for (const poi in TOURS) TOURS[poi].en.steps.forEach(s => { if (s.deep && (/^(teaser|end|open)$/.test(s.act) || s.kind === 'knowledge_check' || s.kind === 'timeline' || s.kind === 'before_after')) noDeep.push(poi + ':' + s.id); });
   const ribPar = TOURS.painting.en.steps.filter(s => s.act === 'read' && /^a:r:/.test(s.id));
   /* the Ribeira story's paragraphs: each said whole (the made tour's cap, 40 words a line), never given a deep part; a first sentence over
      the cap is Kept whole by default (call 42 b, guide/autotour.js atCapText: D.guide.atLong), its step marked as running long: Expert's
@@ -92,15 +92,15 @@ const url = labUrl('#probe');
   const deepJudge = (T, lang) => {
     const proper = new Set(); T.steps.forEach(s => sents(s.text + ' ' + s.deep).forEach(x => (x.match(/[\p{L}][\p{L}'’-]*/gu) || []).forEach((w, i) => { if (i && /^\p{Lu}/u.test(w)) proper.add(w); })));
     const nameW = T.name.toLowerCase().split(/\s+/).filter(w => !ART.test(w)), said = new Set(keysOf(T.name, lang, new Set(T.name.split(/\s+/)), null)), twice = [], seen = {};
-    T.steps.forEach((s, i) => { const item = s.kind === 'Quick Facts' || s.kind === 'Timeline', tx = s.link && s.text.indexOf(s.link) === 0 ? s.text.slice(s.link.length).trim() : s.text;
-      [[tx, item], [s.deep, s.kind === 'Gallery' || s.kind === 'Quick Facts']].forEach(([t, it]) => sents(t).forEach(x => { const n = norm(x); if (n && seen[n] && i > 0) twice.push('sentence: ' + x); seen[n] = 1;
+    T.steps.forEach((s, i) => { const item = s.kind === 'quick_facts' || s.kind === 'timeline', tx = s.link && s.text.indexOf(s.link) === 0 ? s.text.slice(s.link.length).trim() : s.text;
+      [[tx, item], [s.deep, s.kind === 'gallery' || s.kind === 'quick_facts']].forEach(([t, it]) => sents(t).forEach(x => { const n = norm(x); if (n && seen[n] && i > 0) twice.push('sentence: ' + x); seen[n] = 1;
         (it ? x.split(/[;,]\s+/) : [x]).forEach(u => { const k = keysOf(u, lang, proper, it ? null : nameW); if (i > 0 && k.length && k.every(q => known(said, q))) twice.push(u + ' ' + JSON.stringify(k)); k.forEach(q => said.add(q)); }); })); });
     return twice;
   };
   const dj = {}; for (const poi in TOURS) for (const l of ['en', 'pt']) dj[poi + ':' + l] = deepJudge(TOURS[poi][l], l);
   // a card made for the rule: a text whose third sentence says the date a later timeline says: that sentence is no deep part
-  const made = JSON.parse(await R(`(function(){var c=[pointBlock("x_txt","Inline",{title:T("The tower","A torre"),text:T("The tower rose on the river front. It held the royal archive for many years. It burned on 1 November 1755, with the palace.","A torre ergueu-se na frente ribeirinha. Guardou o arquivo real durante muitos anos. Ardeu a 1 de novembro de 1755, com o paço.")}),
-    pointBlock("x_tl","Timeline",{events:[["1755",T("The tower burns","A torre arde")]]})],o=Object.assign(atOpts("painting","en"),{cap:8,line:""}),st=tourFromCard(c,[],"en",o),t=st.filter(function(s){return s.at&&s.at.block==="x_txt"})[0],tl=st.filter(function(s){return s.at&&s.at.block==="x_tl"})[0];
+  const made = JSON.parse(await R(`(function(){var c=[pointBlock("x_txt","inline",{title:T("The tower","A torre"),text:T("The tower rose on the river front. It held the royal archive for many years. It burned on 1 November 1755, with the palace.","A torre ergueu-se na frente ribeirinha. Guardou o arquivo real durante muitos anos. Ardeu a 1 de novembro de 1755, com o paço.")}),
+    pointBlock("x_tl","timeline",{events:[["1755",T("The tower burns","A torre arde")]]})],o=Object.assign(atOpts("painting","en"),{cap:8,line:""}),st=tourFromCard(c,[],"en",o),t=st.filter(function(s){return s.at&&s.at.block==="x_txt"})[0],tl=st.filter(function(s){return s.at&&s.at.block==="x_tl"})[0];
     return JSON.stringify({deep:t&&t.at.deepText||"",tl:tl&&tl.text||""})})()`));
   ok('[facts] no fact twice with every deep part heard (each line, then its deep part), the four points, EN and PT, by the test\'s own fact keys; a card made for it: the deep sentence with the date a later step says is left out ("It held the royal archive…" stays)',
     Object.values(dj).every(x => !x.length) && /royal archive/.test(made.deep) && !/1755/.test(made.deep) && /1755/.test(made.tl), { dj, made });

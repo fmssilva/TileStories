@@ -49,7 +49,7 @@ const url = labUrl('#probe');
   // ---------- 7. [changed] the step gone from the card; another source ----------
   await keep5(); await visit();
   await R('ui.tab="places";ui.op={};ui.op.mcard=true;ui.level=3;renderAll(false);""'); await W(300);
-  const gi = await R('D.poi.card.findIndex(function(b){return b.kind==="Gallery"})');
+  const gi = await R('D.poi.card.findIndex(function(b){return b.kind==="gallery"})');
   await p.locator(`[data-fo="mcard"] [data-cmove="${gi}"][data-dir="0"]`).dispatchEvent('click'); await W(300);
   const ch1 = await offered(), knCh = await R('ui.tab="guide";ui.op={};ui.op.gt1=true;ui.op["gt:ways"]=true;ui.op.s7resume=true;ui.level=3;renderEditor();(ed.querySelector(".svnow")||{}).textContent||""');
   await R('scr.scrollTop=0;""'); await heroStart();

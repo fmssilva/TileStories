@@ -217,7 +217,7 @@ function compBlockUsersNow(){return COMP_USERS||(COMP_USERS=compBlockUsers())}
 function compBlockUsers(){var out={};LAB.demoCard.forEach(function(b,i){var h="";try{h=blockPreview(b,i)}catch(e){h=""}
   COMP_ORDER.forEach(function(id){var c=COMPONENTS[id].cls;if(c&&new RegExp('class="(?:[^"]*\\s)?'+c+'(?=[\\s"])').test(h)&&(out[id]=out[id]||[]).indexOf(b.kind)<0)out[id].push(b.kind)})});return out}
 function compUsedRows(id,users){var ks=users[id]||[];return'<div class="note" data-usedby="'+id+'">Used by '+ks.length+' block'+(ks.length===1?"":"s")+(ks.length?" on the card: an edit here reaches every one.":".")+'</div>'+
-  ks.map(function(k){return refRow(k,null,'data-gonode="4.3|bd:'+esc(k)+'"',"Go to 4.3 Blocks › "+k,"Opens the block on Detail Card › 4.3, where its own options are.")}).join("")}
+  ks.map(function(k){return refRow(blockKindName(k),null,'data-gonode="4.3|bd:'+esc(k)+'"',"Go to 4.3 Blocks › "+blockKindName(k),"Opens the block on Detail Card › 4.3, where its own options are.")}).join("")}
 // The foldout: one sub-foldout per component
 /* a part's use rows (Detail Card's foldouts): the component that draws it, a reference to its own rows in 1.2, what this use sets */
 function compUseRows(id){var sp=COMPONENTS[id];return edRefRow("Drawn by: "+sp.name,null,"1.2","ap:c:"+id)+rowRo("This use sets",sp.props.map(function(p){return p[0]}).join(" · "),"Its declared properties (EDITOR_INDEX §1.4): what the card sets on its own use of the part; every other value is the component's, read from the theme.")}
@@ -267,12 +267,12 @@ ed.addEventListener("click",function(e){var t=e.target.closest("[data-tsreset]")
 /* each row's demo: the part it changes */
 rowDemos({
   "D.app.theme.mode":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
-  "D.app.theme.accent":{block:"Story",wait:0,scroll:function(){return blockAt("Story").sel.split("|")[0]+" .ts-openrow"},ring:function(){return blockAt("Story").sel.split("|")[0]+" .ts-openrow"}},
+  "D.app.theme.accent":{block:"story",wait:0,scroll:function(){return blockAt("story").sel.split("|")[0]+" .ts-openrow"},ring:function(){return blockAt("story").sel.split("|")[0]+" .ts-openrow"}},
   "D.app.theme.style":{stop:"half",wait:0,ring:".hero|.gsec"},
-  "D.app.theme.roundness":{block:"Story",wait:0},
-  "D.app.theme.cards":{block:"Audio Guide",wait:0,ring:function(){return blockAt("Audio Guide").sel.split("|")[0]+" .audio"}},
-  "D.app.theme.edges":{block:"Knowledge Check",wait:0,ring:function(){return blockAt("Knowledge Check").sel.split("|")[0]+" .kq"}},
-  "D.app.theme.shadows":{block:"Hotspot Image",wait:0},
+  "D.app.theme.roundness":{block:"story",wait:0},
+  "D.app.theme.cards":{block:"audio_guide",wait:0,ring:function(){return blockAt("audio_guide").sel.split("|")[0]+" .audio"}},
+  "D.app.theme.edges":{block:"knowledge_check",wait:0,ring:function(){return blockAt("knowledge_check").sel.split("|")[0]+" .kq"}},
+  "D.app.theme.shadows":{block:"hotspot_image",wait:0},
   "D.app.theme.focus":{stop:"half",wait:0,act:function(){var b=ph.querySelector(".ts-navbar button");if(b)b.focus({focusVisible:true})},ring:".ts-navbar"},
   "D.app.theme.density":{view:"explore",stop:"closed",wait:0,ring:".xp-list .ts-list"},
   "D.app.theme.glass":{wall:true,wait:0,ring:".mn-bar"},

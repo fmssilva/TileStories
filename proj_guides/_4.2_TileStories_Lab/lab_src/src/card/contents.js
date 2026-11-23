@@ -15,4 +15,4 @@ function contentsSheet(){var c=D.card.ctl.contents,runs=cardRuns();if(!c.on)retu
     D.poi.card.map(function(b,j){return{lead:{dot:1},title:kindName(b.kind),trail:{meta:mins(b)},tick:tick,read:j<2}});
   return pipe("contentsSheet.html",'<div class="'+compCls("sheet",["sized","full"])+' card-contents" role="dialog" aria-label="'+esc(TXT("nav_menu"))+'">'+
     compHtml("sheet",{part:"head",title:TXT("nav_menu"),trail:compHtml("iconButton",{icon:"close",size:"s",aria:TXT("close"),attrs:' data-csheet-close="1"'})})+'<div class="ts-sheet__body">'+chips+compHtml("list",{rows:rows})+'</div></div>')}
-var KMIN={"Story":4,"Gallery":2,"Video":1,"Audio Guide":3,"Timeline":2,"Dialogue":2,"Knowledge Check":2};function minsOf(b){return b.minsMode==="hand"?b.mins:(KMIN[b.kind]||1)}
+var KMIN={"story":4,"gallery":2,"video":1,"audio_guide":3,"timeline":2,"dialogue":2,"knowledge_check":2};function minsOf(b){return b.minsMode==="hand"?b.mins:(KMIN[b.kind]||1)}

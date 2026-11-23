@@ -6,12 +6,12 @@ var SCOLOURS=[["about","Terracotta"],["stories","Wine"],["media","Azulejo Blue"]
 D.card.cardCfg={enabled:true,openAt:"half",halfMax:0.40,peekNext:false,tapOutside:true,layout:"scroll",topBand:"fade",audioOverlap:"fade",keepAudio:true};
 D.card.secCfg={look:"open",start:"tiles",divider:"none",colour:"section",intensity:0.12,tint:120,order:"sections"};
 D.card.sections=[
- {id:"about",name:T("About","Sobre"),icon:"info",colour:"about",onBar:true,start:"inherit",kinds:["Header","Quick Facts","Status","Inline","Actions"]},
- {id:"stories",name:T("Stories","Histórias"),icon:"bookOpen",colour:"stories",onBar:true,start:"inherit",kinds:["Story","Timeline","Compare Points","Dialogue"]},
- {id:"media",name:T("Media","Multimédia"),icon:"image",colour:"media",onBar:true,start:"inherit",kinds:["Gallery","Before and After","Hotspot Image","Video","3D Model","360 Panorama"]},
- {id:"listen",name:T("Listen","Ouvir"),icon:"headphones",colour:"listen",onBar:true,start:"inherit",kinds:["Audio Guide"]},
- {id:"play",name:T("Play","Jogar"),icon:"playRound",colour:"play",onBar:true,start:"inherit",kinds:["Knowledge Check","Poll","Collect","Feedback","Place In AR"]},
- {id:"visit",name:T("Visit","Visitar"),icon:"pin",colour:"visit",onBar:true,start:"inherit",kinds:["Wall Locator","Today Map","Related","Practical Info","Sources","Contents"]}];
+ {id:"about",name:T("About","Sobre"),icon:"info",colour:"about",onBar:true,start:"inherit",kinds:["header","quick_facts","status","inline","actions"]},
+ {id:"stories",name:T("Stories","Histórias"),icon:"bookOpen",colour:"stories",onBar:true,start:"inherit",kinds:["story","timeline","compare_points","dialogue"]},
+ {id:"media",name:T("Media","Multimédia"),icon:"image",colour:"media",onBar:true,start:"inherit",kinds:["gallery","before_after","hotspot_image","video","model_3d","panorama_360"]},
+ {id:"listen",name:T("Listen","Ouvir"),icon:"headphones",colour:"listen",onBar:true,start:"inherit",kinds:["audio_guide"]},
+ {id:"play",name:T("Play","Jogar"),icon:"playRound",colour:"play",onBar:true,start:"inherit",kinds:["knowledge_check","poll","collect","feedback","place_in_ar"]},
+ {id:"visit",name:T("Visit","Visitar"),icon:"pin",colour:"visit",onBar:true,start:"inherit",kinds:["wall_locator","today_map","related","practical_info","sources","nav_contents"]}];
 D.card.ctl={bar:{on:true,pos:"bottom",indicator:"raised",depth:1,iconColour:"section",labels:"both",hide:false},jump:{motion:"smooth",opens:"full"},
  top:{title:true,settings:true},crumb:"pages",prevnext:true,openrow:"nudge",locate:{on:true,style:"pin_label",colour:"teal",size:1,float:true},sticky:"auto"};
 D.poi.poiSec={};D.words.texts=[["Open the story","Read the story","Ler a história"],["Close","Close","Fechar"],["Show on the wall","Find it on the wall","Encontre na parede"],["Minutes","min","min"]];
@@ -36,7 +36,7 @@ function sectionOpener(sec){var c=D.card.secCfg,st=startOf(sec),open=c.look==="o
   return compHtml("sectionOpener",{name:L(sec.name),colour:c.colour==="section"?sec.colour:c.colour,strip:sectionStart(sec),tint:open&&st!=="plain"?c.intensity:0,depth:c.tint,
     reveal:pv("D.card.secCfg.motion")==="reveal"&&effectResolve({look:"x_reveal"}).fx.form!=="still"})}
 function cardRuns(){var vis=function(id){return shownOnCard(secById(id))};
-  if(D.card.secCfg.order!=="sections"){var runs=[],list=D.poi.card.slice();if(D.card.secCfg.order==="placed_sources")list=list.filter(function(b){return b.kind!=="Sources"}).concat(list.filter(function(b){return b.kind==="Sources"}));
+  if(D.card.secCfg.order!=="sections"){var runs=[],list=D.poi.card.slice();if(D.card.secCfg.order==="placed_sources")list=list.filter(function(b){return b.kind!=="sources"}).concat(list.filter(function(b){return b.kind==="sources"}));
     list.forEach(function(b){var g=grpOf(b);if(!vis(g))return;if(runs.length&&runs[runs.length-1].sec.id===g)runs[runs.length-1].blocks.push(b);else runs.push({sec:secById(g),blocks:[b]})});return pipe("cardRuns.runs",runs)}
   return pipe("cardRuns.runs",D.card.sections.filter(function(s){return vis(s.id)}).map(function(s){return{sec:s,blocks:D.poi.card.filter(function(b){return grpOf(b)===s.id})}}))}
 function cardScreen(){emitLatestFirst("cardScreen.before");var t=testTileShown(),h=cardPinnedPair()+'<div class="hero" style="background-image:url('+mediaSrc("media:paco_hero")+')"><div class="w"><small>'+esc(L(UI.where))+'</small><h2>The Ribeira Palace</h2><p>'+esc(L(UI.line))+'</p></div></div>';

@@ -33,13 +33,13 @@ const url = labUrl('#probe');
   const ex = await R('Object.keys(ROW_DEMO_EXEMPT).map(function(k){return[k,ROW_DEMO_EXEMPT[k]]})');
   ok(`The exemptions are named, each with its reason (${ex.length}): rows the Lab's phone cannot show`, ex.length > 0 && ex.length <= 12 && ex.every(e => e[1].length >= 40) && await R('Object.keys(ROW_DEMO_EXEMPT).every(function(k){return!rowDemoOf(k)})'), ex.map(e => e[0]));
   // a row's demo taken away in the page (one per tab), and a row added with none (the Detail Card, the Specific Marker): reported NO DEMO
-  await R('window.__drop=["D.card.ctl.bar.indicator","ui.gdSim","D.poi.card.3.tap","D.card.blockDefs.Gallery.o.look"];on("rowDemo.spec",function(k){if(window.__drop&&window.__drop.indexOf(k)>=0)return null});' +
+  await R('window.__drop=["D.card.ctl.bar.indicator","ui.gdSim","D.poi.card.3.tap","D.card.blockDefs.gallery.o.look"];on("rowDemo.spec",function(k){if(window.__drop&&window.__drop.indexOf(k)>=0)return null});' +
     'on("edCard.html",function(h){if(!window.__fake)return h;var d=document.createElement("div");d.innerHTML=h;addRows(d,"s5bar",row("A row with no demo",pseg("D.card.ctl.noDemoRow",["a","b"],["A","B"]),""));return d.innerHTML});' +
     'on("edMarker.html",function(h){if(!window.__fake)return h;var d=document.createElement("div");d.innerHTML=h;var f=d.querySelector("[data-fo] > .inner");if(f)f.insertAdjacentHTML("beforeend",row("A marker row with no demo",pseg("ui.m.noDemoRow",["a","b"],["A","B"]),""));return d.innerHTML});' +
     'window.__fake=1;D.card.ctl.noDemoRow="a";ui.m.noDemoRow="a"');
   const st = await R('var j=extPoint("selfTest.res").filter(function(f){return String(f).indexOf("rowsWithoutDemoAll")>=0})[0],r=j([]);showSelfTest(r);[r.map(function(x){return x.tab+" "+x.key}).sort(),JSON.parse(document.getElementById("selftest").dataset.json).bad.length]');
   await R('window.__fake=0;window.__drop=null;delete D.card.ctl.noDemoRow;delete ui.m.noDemoRow;ui.tab="card";renderEditor();document.getElementById("selftest").innerHTML=""');
-  const want = ['card @D.card.blockDefs.Gallery.o.look', 'card @D.card.ctl.bar.indicator', 'card @D.card.ctl.noDemoRow', 'guide @ui.gdSim', 'places @D.poi.card.3.tap', 'places @ui.m.noDemoRow'];
+  const want = ['card @D.card.blockDefs.gallery.o.look', 'card @D.card.ctl.bar.indicator', 'card @D.card.ctl.noDemoRow', 'guide @ui.gdSim', 'places @D.poi.card.3.tap', 'places @ui.m.noDemoRow'];
   ok('[every tab] A row\'s demo taken away (Card Controls, a block\'s option, Guide › Preview & Test, a marker\'s block) or a row added with none (Detail Card, Specific Marker): each reported NO DEMO with its tab, counted as bad', JSON.stringify(st[0]) === JSON.stringify(want) && st[1] === want.length, st);
   ok('...the Marker Config tab holds the rows P4 ported (2.2 the levels, 2.4 the marker looks, 2.5 Displacement), each with its demo (the NO DEMO walk above)', per.global > 0, per.global);
   console.log('TIME NO DEMO ' + Math.round((Date.now() - T0) / 1000) + ' s');
@@ -77,11 +77,11 @@ const url = labUrl('#probe');
   // a section's Shown is its tags since merge P3.5b7 (call 43 a: the kTags widget, no keyed control); On the bar is the section's keyed row
   t('Sections › Stories › On the bar ▸ (a section row): that section ringed', await label('card', 'D.card.sections.1.onBar'), /^main\/full$/, /sec:stories/);
   // 3 · Blocks & Components
-  t('Blocks › Quick Facts › Look = Chips (change, a block\'s option): that block in view, ringed', await change('card', 'D.card.blockDefs.Quick Facts.o.look', 'chips'), /^main\/full$/, /b_facts/);
-  await W(450); const qf = await inView(); S_.push(['...the block is in view on the sheet', qf, qf]); await R('D.card.blockDefs["Quick Facts"].o.look="grid"');
-  t('Blocks › Status › Frame ▸ (a block not on this card): the demo card at that block', await label('card', 'D.card.blockDefs.Status.frame'), /^democard\/full$/, /b:d\d+/);
-  t('Blocks › Story › Page layout = Chapters (change, a page option): its page open, the chapter bar ringed', await change('card', 'D.card.blockDefs.Story.o.layout', 'chapters'), /^story\/full$/, /chapbar/); await R('D.card.blockDefs.Story.o.layout="scroll"');
-  t('Blocks › Story › Entrance ▸: the block in view, ringed', await label('card', 'D.card.blockDefs.Story.enter'), /^main\/full$/, /b_story/);
+  t('Blocks › Quick Facts › Look = Chips (change, a block\'s option): that block in view, ringed', await change('card', 'D.card.blockDefs.quick_facts.o.look', 'chips'), /^main\/full$/, /b_facts/);
+  await W(450); const qf = await inView(); S_.push(['...the block is in view on the sheet', qf, qf]); await R('D.card.blockDefs["quick_facts"].o.look="grid"');
+  t('Blocks › Status › Frame ▸ (a block not on this card): the demo card at that block', await label('card', 'D.card.blockDefs.status.frame'), /^democard\/full$/, /b:d\d+/);
+  t('Blocks › Story › Page layout = Chapters (change, a page option): its page open, the chapter bar ringed', await change('card', 'D.card.blockDefs.story.o.layout', 'chapters'), /^story\/full$/, /chapbar/); await R('D.card.blockDefs.story.o.layout="scroll"');
+  t('Blocks › Story › Entrance ▸: the block in view, ringed', await label('card', 'D.card.blockDefs.story.enter'), /^main\/full$/, /b_story/);
   t('Elements › a style\'s Size ▸ (a type row): the demo screen at the text it sets, ringed', await label('card', 'o.size', '[data-fo^="el:"]', 'ui.sel.kind="heading";ui.sel.style="st5";ui.sel.layer="style"'), /^demo\//, /s:st5/);
   // 4 · Motion & Effects
   await R('window.__plays=0;if(!window.__pl){window.__pl=1;scr.addEventListener("click",function(e){if(e.target.closest("[data-play]"))window.__plays++},true)}');

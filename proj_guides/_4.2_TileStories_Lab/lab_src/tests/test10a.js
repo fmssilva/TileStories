@@ -128,7 +128,7 @@ const url = labUrl('#probe');
   const gal = JSON.parse(await R('JSON.stringify([Math.max.apply(null,T10x),scr.querySelector(\'[data-ref="b:b_gal"] .el-car\').scrollLeft,DH.useLog[0]])'));
   ok('[blocks] the gallery\'s strip: swiped one picture on and back', gal[2] && gal[2].kind === 'swipe' && gal[0] > gal[2].l0 + 100 && Math.abs(gal[1] - gal[2].l0) <= 2, gal);
   // the 3D model: no point's tour has one; a 3D Model block on the card, the hand's own turn through its drag handler
-  await R(base()); await R('D.poi.card.splice(2,0,{id:"b_3d",kind:"3D Model",grp:"inherit",enter:"inherit",tap:"inherit",orow:"inherit"});renderPhone(false);var e=scr.querySelector(\'[data-ref="b:b_3d"]\');scr.scrollTop+=e.getBoundingClientRect().top-scr.getBoundingClientRect().top-150;""'); await W(400);
+  await R(base()); await R('D.poi.card.splice(2,0,{id:"b_3d",kind:"model_3d",grp:"inherit",enter:"inherit",tap:"inherit",orow:"inherit"});renderPhone(false);var e=scr.querySelector(\'[data-ref="b:b_3d"]\');scr.scrollTop+=e.getBoundingClientRect().top-scr.getBoundingClientRect().top-150;""'); await W(400);
   await R('window.T10x=[];var w=dhUseOf(scr.querySelector(\'[data-ref="b:b_3d"]\'));if(w)dhUse(w,"b:b_3d");(function f(){var e=scr.querySelector("[data-turnt]");if(e)T10x.push(e.style.backgroundPositionX||"50%");if(T10x.length<300&&DH.job)requestAnimationFrame(f)})();""');
   await until('DH.useLog.length&&DH.useLog[0].end', 6000); await W(100);
   const md = JSON.parse(await R('JSON.stringify([T10x.filter(function(v){return v!=="50%"}).length,scr.querySelector("[data-turnt]").style.backgroundPositionX,DH.useLog[0]&&DH.useLog[0].kind])'));

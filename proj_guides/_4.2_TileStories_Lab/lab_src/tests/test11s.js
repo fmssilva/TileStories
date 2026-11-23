@@ -82,9 +82,9 @@ const OLDCFG = 'D.app.audiences.fun.hidden={"b:b_quiz":1,"r:r3":1};byId(ui.fullS
     'JSON.stringify([bad,D.tour.guideSteps.filter(function(s){return s.tags}).map(function(s){return s.id+":"+JSON.stringify(s.tags)}),D.app.audiences.expert.hidden===undefined&&D.app.audiences.fun.hidden===undefined,["quick","classic","deep"].every(function(k){return Object.keys(D.app.times[k]).join()==="minutes"})])').then(JSON.parse);
   ok('[tags] blocks, story rows, steps and places carry one tag shape ({len, aud}, known values, no old store); the shipped steps as tags (g5, g8 From Classic; g7x Deep only); no audience holds hidden, no visit length a flag', shapes[0].length === 0 && JSON.stringify(shapes[1]) === JSON.stringify(['g5:{"len":"classic"}', 'g7x:{"len":"deep"}', 'g8:{"len":"classic"}']) && shapes[2] === true && shapes[3] === true, shapes);
   await R('ui.tab="places";ui.level=1;ui.op={"poi:painting":true,"n:3.3.7":true,"mcard":true};ui.sel.cblock=null;renderAll(false);""'); await W(400);
-  const n0 = await R('D.poi.card.length'); await tap('#ed [data-cadd="Timeline"]');
+  const n0 = await R('D.poi.card.length'); await tap('#ed [data-cadd="timeline"]');
   const nb = await R('var b=D.poi.card[D.poi.card.length-1];JSON.stringify([D.poi.card.length,b.kind,b.tags||null,scopeCombos(["audience","length"]).every(function(c){return scopeShown(b,c)})])').then(JSON.parse);
-  ok('[tags] a new block (a real click on + Add block › Timeline) has no tags and is shown for every audience and visit length', nb[0] === n0 + 1 && nb[1] === 'Timeline' && nb[2] === null && nb[3] === true, nb);
+  ok('[tags] a new block (a real click on + Add block › Timeline) has no tags and is shown for every audience and visit length', nb[0] === n0 + 1 && nb[1] === 'timeline' && nb[2] === null && nb[3] === true, nb);
   await tap('#undo'); ok('[tags] ...one Undo takes it away', await R('D.poi.card.length') === n0);
   /* one tag set on one item of each kind: the reader answers alike, and the phone follows it for each */
   const T = '{len:"deep",aud:["fun"]}';

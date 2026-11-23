@@ -43,7 +43,7 @@ const { chromium, labUrl } = require('./pw');
   const click = async sel => { const bb = await see('#ph ' + sel); if (!bb) return false; await p.mouse.click(bb.x + bb.width / 2, bb.y + bb.height / 2); return true };
   const home = () => R('if(G.gd.pages)gdPagesEnd("test",false);if(ui.tap)tapClose();closeOverlays();ui.compare=null;ui.gallery=null;setWall("lisbon");goScreen("main",{stop:"closed",reset:true});renderPhone(false);""');
   const card = () => R('if(ui.tap)tapClose();closeOverlays();goScreen("main",{stop:"full",reset:true});renderPhone(false);""');
-  const BA = 'D.poi.card.filter(function(b){return b.kind==="Before and After"})[0]';
+  const BA = 'D.poi.card.filter(function(b){return b.kind==="before_after"})[0]';
 
   // ---------- [compare] ----------
   const rule = await J('[compareWipe(-40,350),compareWipe(0,350),compareWipe(175,350),compareWipe(350,350),compareWipe(900,350)]');
@@ -67,11 +67,11 @@ const { chromium, labUrl } = require('./pw');
   ok('[compare] B\'s former Before / After is gone: no .ba or [data-ba] on the phone, no .ba rule (W\'s Then & now was never ported: one component)', !gone[0] && !gone[1], gone);
 
   // ---------- [gallery] ----------
-  await home(); await R('D.card.blockDefs.Gallery.o.look="st20";""'); await card(); await W(600);
+  await home(); await R('D.card.blockDefs.gallery.o.look="st20";""'); await card(); await W(600);
   const gb = await see('#ph [data-ref="b:b_gal"] .ts-gallery');
   const peek = await J('(function(){var g=ph.querySelector(\'[data-ref="b:b_gal"] .ts-gallery\'),c=g.querySelector(".el-car"),f=c?c.querySelectorAll(".fr"):[],cr=c&&c.getBoundingClientRect(),r1=f[1]&&f[1].getBoundingClientRect();return[g.className,!!c,f.length,r1?[Math.round(r1.left-cr.left),Math.round(cr.right-r1.left)]:null,c&&c.scrollWidth>c.clientWidth]})()');
   ok('[gallery] the card\'s Gallery opens as a Peek strip: a swipe strip, the next picture peeking at the edge', /ts-gallery--peek/.test(peek[0]) && peek[1] && peek[2] >= 3 && peek[3] && peek[3][1] > 8 && peek[3][1] < 200 && peek[4], peek);
-  await R('D.card.blockDefs.Gallery.o.look="st27";""'); await card(); await W(700);
+  await R('D.card.blockDefs.gallery.o.look="st27";""'); await card(); await W(700);
   const tb = await see('#ph [data-ref="b:b_gal"] .trv') || { x: 0, y: 0, width: 1, height: 1 };
   const i0 = await R('(ph.querySelector(\'[data-ref="b:b_gal"] .trv\')||{dataset:{i:ui.view}}).dataset.i'); await swipe(tb, 1); const i1 = await R('(ph.querySelector(\'[data-ref="b:b_gal"] .trv\')||{dataset:{i:ui.view}}).dataset.i');
   await swipe(tb, 1); const i2 = await R('(ph.querySelector(\'[data-ref="b:b_gal"] .trv\')||{dataset:{i:ui.view}}).dataset.i'); await swipe(tb, -1); const i3 = await R('(ph.querySelector(\'[data-ref="b:b_gal"] .trv\')||{dataset:{i:ui.view}}).dataset.i'); const v0 = await R('ui.view');
@@ -81,7 +81,7 @@ const { chromium, labUrl } = require('./pw');
   ok('[gallery] ...a tap on the frame opens the viewer (full screen) at that picture', vw[0] === 'viewer' && vw[1] === 1 && vw[2] === 'card', vw);
   const vb = await see('#ph .viewer .vpic') || { x: 0, y: 0, width: 1, height: 1 }; await swipe(vb, 1); const va1 = await R('ui.viewerAt'); await swipe(vb, -1); const va2 = await R('ui.viewerAt');
   ok('[gallery] the viewer pages by a real swipe', va1 === 2 && va2 === 1, [va1, va2]);
-  await R('D.card.blockDefs.Gallery.o.look="st20";""');
+  await R('D.card.blockDefs.gallery.o.look="st20";""');
 
   // ---------- [ontap] ----------
   const tapOn = async q => { await home(); await R(`var q=D.wall.pois.filter(function(x){return ${q}})[0];tapOpen(q.id);""`); await W(700) };

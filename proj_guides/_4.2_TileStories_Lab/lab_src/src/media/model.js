@@ -36,7 +36,7 @@ function modelRiseAt(t,d){if(!(d>0))return 1;var k=Math.max(0,Math.min(1,t/d));r
 /* a point's card (the open point's is D.poi's) */
 function modelCard(pointId){var cur=ui.m&&ui.m.poi||"painting";return pointId&&pointId!==cur&&POINTS[pointId]?POINTS[pointId].card||[]:D.poi.card}
 /* a point's 3D Model block (by its key when one is named), else null */
-function modelBlockOf(pointId,key){return modelCard(pointId).filter(function(b){return b.kind==="3D Model"&&(!key||b.id===key)})[0]||null}
+function modelBlockOf(pointId,key){return modelCard(pointId).filter(function(b){return b.kind==="model_3d"&&(!key||b.id===key)})[0]||null}
 /* one configuration over the element's sample: {key, point, model, fallback, start_yaw, on_wall} */
 function modelCfg(c,pointId){c=c||{};var pt=pointId||c.point||(ui.m&&ui.m.poi)||"painting",b=c.model?null:modelBlockOf(pt,c.key);if(b)c=Object.assign({key:b.id},b.c||{});
   return{key:c.key||"demo",point:pt,model:c.model||"media:azulejo_arch",start_yaw:+c.start_yaw||0,on_wall:c.on_wall||"on"}}
@@ -118,7 +118,7 @@ ph.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest
 /* ----- the full-screen host ----- */
 ui.model=null;   // {point, key, from: "card" | "tap", place}: the 3D open full screen
 function modelOpen(pointId,from,place,key){var pt=pointId||(ui.m&&ui.m.poi)||"painting",b=modelBlockOf(pt,key);ui.model={point:pt,key:b?b.id:key||"",from:from||"card",place:place||null};goScreen("model");renderPhone(false);emit("model.opened",ui.model)}
-function modelScreen(){var m=ui.model||{},pt=m.point||(ui.m&&ui.m.poi)||"painting",b=modelBlockOf(pt,m.key),cfg=modelCfg(b?Object.assign({key:b.id},b.c):null,pt),st=kstyle("3D Model","model_3d");
+function modelScreen(){var m=ui.model||{},pt=m.point||(ui.m&&ui.m.poi)||"painting",b=modelBlockOf(pt,m.key),cfg=modelCfg(b?Object.assign({key:b.id},b.c):null,pt),st=kstyle("model_3d","model_3d");
   return mediaViewHtml(TXT("model_title"),mediaViewName(m,pt),modelHtml(cfg,st&&st.o,"full"))}
 screenDef("model",{name:"3D, full screen",draw:modelScreen,over:"main"});
 /* On tap's 3D (the router's action view, W's key model_screen): the place's 3D full screen, over the wall */
@@ -168,7 +168,7 @@ function modelNow(){return{parses:STAGE.parses,renders:STAGE.renders,why:MODEL_W
 
 /* ----- the Editor: the place's 3D, Places › 3.3.4 Media (its one configuration; the card's block, On tap and the wall read it) ----- */
 COMP["pl:m3d"]=["Places","Media"];
-edPart("pl:m3d",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="3D Model")i=j});
+edPart("pl:m3d",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="model_3d")i=j});
   return fo("pl:m3d",'3D <span class="sub">· this place\'s model: the card\'s 3D Model block, On tap\'s 3D and the model on the wall</span>',null,function(){
     if(i<0)return note("This place's card has no 3D Model block: add one in Card (below) to give it a 3D model.");
     var b=D.poi.card[i],P="D.poi.card."+i+".c.",why=MODEL_WHY[b.id]||"";b.c=b.c||{};
@@ -177,7 +177,7 @@ edPart("pl:m3d",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.k
       edRefRow("Still · "+((mediaRec(modelStill(modelCfg(Object.assign({key:b.id},b.c))))||{name:"(none)"}).name),null,"5.1","ml:r:"+(mediaId(b.c.model||"media:azulejo_arch")||""))+
       row("Starting angle",pslider(P+"start_yaw",0,359,1),"Which side faces the visitor first (degrees); every host starts there, and a turn carries from one host to the next.")+
       row("Show it on the wall",pseg(P+"on_wall",["on","off"],["On","Off"]),"On: where a place on the wall uses this model (Places › that place › On the wall: Stands, or The lost building rises), it stands there. Off: the card and full screen only.")},2)});
-rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.c\.(model|start_yaw|on_wall)$/.exec(key);if(!m||(D.poi.card[+m[1]]||{}).kind!=="3D Model")return;
+rowDemos(function(key){var m=/^D\.poi\.card\.(\d+)\.c\.(model|start_yaw|on_wall)$/.exec(key);if(!m||(D.poi.card[+m[1]]||{}).kind!=="model_3d")return;
   if(m[2]==="on_wall")return{wall:true,wait:0,act:function(){if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);modelWallReplay()},ring:"[data-m3dwall]|#world"};
   return{wait:0,act:function(){goScreen("main",{stop:"full"});renderPhone(false);var e=scr.querySelector('[data-ref="b:'+D.poi.card[+m[1]].id+'"]');if(e)e.scrollIntoView({block:"center"})},ring:'[data-ref="b:'+D.poi.card[+m[1]].id+'"] [data-m3d]'}});
 /* the self-test's signature: the full-screen host and the wall's models (their place, look, form and the block's Show it on the wall) */

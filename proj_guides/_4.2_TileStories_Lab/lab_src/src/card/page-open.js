@@ -21,7 +21,7 @@ window.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||!p
   /* a page reached another way (the tour's jump to a step): back lands on the card at this page's preview */
   else if(/^(story|gallery)$/.test(ui.view)&&to==="main"){var pv=poPreview(ui.view);PO.rec={dir:"close",to:"main",ref:pv,top:null,rel:pv?90:null}}
   else return;setTimeout(function(){PO.rec=null},0)},true);
-function poPreview(view){var b=D.poi.card.filter(function(x){return x.kind===(view==="story"?"Story":"Gallery")})[0];return b?"b:"+b.id:null}
+function poPreview(view){var b=D.poi.card.filter(function(x){return x.kind===(view==="story"?"story":"gallery")})[0];return b?"b:"+b.id:null}
 function poClone(){var c=scr.cloneNode(true);c.removeAttribute("id");c.classList.add("po-ghost");c.querySelectorAll("[id]").forEach(function(x){x.removeAttribute("id")});c.setAttribute("aria-hidden","true");c.style.pointerEvents="none";return c}
 on("renderPhone.before",function(keep,cx){var r=PO.rec;if(!r||keep)return;var want=r.dir==="open"?r.to:"main";if(ui.view!==want&&!(want==="kpage"&&ui.view==="kpage"))return;
   PO.rec=null;cx.po={rec:r,ghost:poClone(),top:scr.scrollTop}});
