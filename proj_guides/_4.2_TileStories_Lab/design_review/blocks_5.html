@@ -1,0 +1,171 @@
+<title>Play and Community Blocks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P6.4</p>
+<h1>Play and Community, redesigned; the Editor fully in place; a lighter self-test</h1>
+<p class="lede">Knowledge Check, Poll, Collect and Feedback were redesigned from the shared parts. They now ask in one Question style and share one chosen state. The Editor's last tables are gone: each option sits inside the element it configures. The wall's 3D no longer covers the card. The self-test that froze the PC now runs the whole Editor in 8 minutes, each walk under 1 GB.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">4</div><div class="sl">blocks redesigned, each keeping its old look as an option</div></div>
+<div class="stat"><div class="sv">1</div><div class="sl">hand-drawn part left (Place In AR, in P6.5). Collect's is gone</div></div>
+<div class="stat"><div class="sv">0</div><div class="sl">Editor tables with a picked row's slot, now a build check</div></div>
+<div class="stat"><div class="sv">8.2 min</div><div class="sl">the full Editor self-test, bad=0, peak 840 MB (it used to hang at 8 GB)</div></div>
+</div>
+<ul class="how">
+<li><strong>Tests:</strong> test12h 15/15, and with MUTATE all 8 of its sections go red. test12g 21/21. The build is at 0 on every check.</li>
+<li><strong>Why the self-test "took 20 min":</strong> it hung. One control threw an error (two layouts shared the id <code>pt9</code>), which stopped the walk. Now an error becomes one red row and the walk carries on. It then found 11 hidden problems, all fixed.</li>
+<li><strong>Why it ate memory:</strong> every control left detached pieces of the page behind. The walk now frees memory between slices and hides the Editor while it works. The words walk went from 2.0 GB to 840 MB, and from about 10 min to 3.</li>
+<li><strong>Core tests:</strong> running now, alone, on this commit (512b6ea). A few old tests click the tables that are now accordions and will need new selectors.</li>
+</ul>
+</div>
+
+<h2>1 · The blocks</h2>
+<p class="prob">Each image has three rows: before, after, and after a tap. Each row shows four looks, PT at text L.</p>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Knowledge Check: "a question at a time"</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The question is set larger, in the Question style. Above it, one segment per question shows where you are ("Pergunta 1 de 3"). A tap marks the answer ✓ or ✗ and explains it. The score is shown as a figure at the end. The words-only progress stays as an option.</p>
+<div class="wide sm2"><img src="blocks_5/knowledge_check.jpg" alt="Knowledge Check before, after and after a tap in four looks: progress segments, larger question, right answer marked with its explanation." width="810" height="1320" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Poll: "see where you stand"</h3><span class="rec r-ok">built</span></div>
+<p class="prob">After your vote, each answer turns into a bar with its percent. Your answer keeps its ✓ and its ring. A line says "871 votos, incluindo o seu". "Thank you only" stays as an option.</p>
+<div class="wide sm2"><img src="blocks_5/poll.jpg" alt="Poll before, after and after voting in four looks: answers become percentage bars, the visitor's vote ringed with a tick." width="810" height="1320" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>Collect: "the wall's own stamp"</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The stamp is now the album's stamp: the place's own tile of the wall, drawn by a new shared Stamp component. The block no longer draws a picture of its own. A bar shows the album's count. Add flips the stamp with its seal, plays the album sticker and offers "Abrir o álbum". The row look stays as an option.</p>
+<div class="wide sm2"><img src="blocks_5/collect.jpg" alt="Collect before (small tile, row), after (large empty stamp with count bar) and after Add (the wall tile with its seal, the sticker toast, Open the album)." width="810" height="1320" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>Feedback: line icons and a thank-you</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The colour emoji are gone: the thumbs are line icons from the app's icon set, on the same answer buttons as the Poll. The chosen answer keeps its state, and a line says "Obrigado pelo seu comentário". Stars are unchanged. At text L, "Pouco útil" wraps onto two lines.</p>
+<div class="wide sm2"><img src="blocks_5/feedback.jpg" alt="Feedback before (emoji thumbs), after (line icons) and after a tap (chosen answer with tick and thank-you line) in four looks." width="810" height="1320" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · The wall's 3D under the card</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>Nothing over the title any more</h3><span class="rec r-ok">fixed</span></div>
+<p class="prob">Top: before. As the card opened, the lost building's arch and its "Reconstruction" label were drawn over the title and the ✕. Bottom: now, at the same three moments. The 3D sits under the card. In Unity, the card's canvas sorts above the AR layer.</p>
+<div class="wide sm2"><img src="blocks_5/frames.jpg" alt="Three frames of the card opening, before (3D arch and label over the title) and after (clean hero)." width="726" height="1050" loading="lazy"></div>
+</div>
+</div>
+
+<h2>3 · The Editor, now all in place</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">3a</span><h3>Topics, Settings, the Guide's steps</h3><span class="rec r-ok">built</span></div>
+<p class="prob">
+<b>Topics:</b> each block, story row and guide step has a Topics row beside Shown. The Yes/No matrix in 3.3.10 is gone. 3.3.10 now lists what is tagged, each item a link to its foldout.<br>
+<b>Settings:</b> each switch lives in the element it offers. For example, "Visitor may change it" sits under the voice, the speed and the music in 7.1. 1.3 › Settings shows what the visitor's Settings screen offers, read only, with links back.<br>
+<b>The Guide script (3.3.8):</b> one foldout per step, holding its mood, its Shown and Topics rows, its words and its quiz.</p>
+<div class="wide"><img src="blocks_5/ed_1.jpg" alt="Editor 3.3.8 steps as foldouts with Topics, 7.1 with Visitor may change it rows, 1.3 Settings shows as links, 3.3.10 as tagged links." width="1052" height="729" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">3b</span><h3>Fonts, the finding parts, 4.7's topics</h3><span class="rec r-ok">built</span></div>
+<p class="prob">
+<b>Fonts (1.2):</b> its two tables folded into the face rows.<br>
+<b>The finding parts (search box, filters, a new Wall mini-map):</b> each has one home, in 2.6, with its switch inside it. 1.3 Main AR keeps a link.<br>
+<b>4.7:</b> each topic is an accordion.</p>
+<div class="wide"><img src="blocks_5/ed_2.jpg" alt="Editor 2.6 with each finding part's switches inside its foldout, 1.2 Fonts as face rows, 3.3.7 block with Topics, 4.7 topics as accordions, 1.3 Main AR, 1.4 Feedback." width="1052" height="853" loading="lazy"></div>
+</div>
+</div>
+
+<h2>4 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>Three homes the builder chose</h3><span class="rec r-ok">recommended: as built</span></div>
+<ul class="opts">
+<li class="best"><b>As built:</b>
+<ul>
+<li>The finding parts' switches live in 2.6, inside each part, because 2.6 already holds their options and words.</li>
+<li>"Help and about" sits with the first pages (1.3 Onboarding). "Visitor may change On the wall" sits on 1.3 Main AR.</li>
+<li>Collect shows "done" once the place is found. A card opens only on a found place, so in practice the visitor sees the stamp already collected, with "Abrir o álbum".</li>
+</ul></li>
+<li><b>Change one</b> (say which): for example, a separate "collected" step just for this block, so the visitor taps Add on purpose.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Next</h3><span class="rec r-ok">recommended: P6.5</span></div>
+<ul class="opts">
+<li class="best"><b>P6.5:</b> the media blocks and Place In AR (the last hand-drawn part), redesigned. The small fixes go in with it: the old tests' selectors, "Pouco útil" wrapping, and "3 min" wrapping on the guide button.</li>
+<li><b>A short fix round first,</b> then P6.5.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P6.4 (commit 512b6ea). The "Text" layout's id is now <code>pt11</code>, so the two layouts that shared <code>pt9</code> are apart. Still open: the tour teaser line, Compare Points' own place names.</p>
+</div>
