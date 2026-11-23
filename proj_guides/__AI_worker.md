@@ -19,60 +19,51 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P6.1 (the blocks' shared rules), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P6.2 (the About blocks, designed anew), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**P6.0 (commit 9d9c1c9) did three things:**
-- planned P6 in six batches (`scratchpad\p60\P6_PLAN.md`; the merge plan's item 65);
-- rebuilt the High batch on the shared parts;
-- added the three block build checks: [reach], [literal] and [reuse], with "Used by N blocks" on App › 1.2.
+**Where we are:** P6.1 (commit 2733b74) gave every block one entry in `src/blocks/registry.js`. It also added the shared rules (visitor names, label rows, Open Row words, strips, chosen states, one gap) and blocks inside blocks, one level deep. The Lab is published as v23.
 
-The developer reviewed it (call 67). P6.1 is the batch of shared rules that every later block round stands on.
+**The developer's direction for P6 (call 70 d, read it twice):** the blocks were never designed. P6 is not a repair pass. Design every block anew, from its parts up:
+- **The layers:** components → elements → parts → blocks (call 68).
+- **The look:** modern, minimalist, "wow" and immersive, in Premium and in Playful, light and dark.
+- **Content:** for one place only, the Ribeira Palace. Do not spend time on other places' content.
+- **The demo card** keeps showing every block, element and part, each with its ▶.
 
-**The developer's direction:**
-- The Lab is a prototype for design and structure. Keep the round lean.
-- **Tests (call 67 d): feature tests only.** That means:
-  - the round's own test file and its MUTATE;
-  - the self-test of the tabs you touch;
-  - at most 1-2 named files that test a shared function you changed.
+The design gate:
+- `design-work-needs-math-and-eye-and-review-gates`: arithmetic checks *and* a designer's eye.
+- `framework-merges-all-good-options`: the best design is the default, and the other good directions stay as Editor options.
 
-  No core tier and no FULL in this round. One timed run at a time, and none still running when you hand back.
+**P6.2's family, About** (P6_PLAN's P6.2 rows): **Header**, **Inline** (the Fun Fact that turns, M4), **Story** (M9), **Quick Facts** (PT wraps), **Actions** (Share wraps alone).
 
-**STEP A, small and first:**
-1. **test9w's 2 reds from P6.0** (`scratchpad\p60\HANDOFF.md`): [today]'s Poll part and [pause]'s "no scroll". Trace who sets `scr.scrollTop`; the suspects are listed in the HANDOFF. Fix the cause at its owner, then rerun test9w alone.
-2. **Call 67:**
-   - **(a) The condition scale is a step bar:** five joined segments filled up to the place's step, with the step's name under it, never boxes that look like buttons. It fits in PT at text L. Status and Compare Points share it.
-   - **(b) One condition scale:** the wall's 4 outline levels are drawn from the card's 5 steps (Ruin and Lost share the last). One declaration, read by both the card and the marker's outline.
-   - **(c) Approved:** `--ts-tap-slop` 10 px, and the word `wall_locator_this` ("This place" / "Este local"). Drop their P marks.
-3. **The audio bar in Premium:** its track and its fill are too alike, so the bar reads full at 0:00. Give the track its own role (the shared Progress component's track), and meet 3:1 between the fill and the track in all four looks.
+For each block:
+1. **Look first.** Capture today's block in the four looks, then write 3 lines on what a modern, immersive version would do. Think editorial type, generous space, the picture used boldly, motion that means something, and depth. Ground it in the shared tokens, not in a block's own values.
+2. **Build it from the shared parts.** If a part the design needs does not exist, add it to App › 1.2 › Components, or as an element, with its "Used by N". Never draw it inside the block (the [reuse] check).
+3. **Keep any other strong direction as an option** on 4.3 › its kind, with its ▶.
+4. **Header:** it is the card's first impression. Make it immersive: the hero picture, the title, the place's era and category, and one line. Its depth and motion come from the shared looks (`effectResolve`) and stay calm under Reduced and Calm.
+5. **Inline / Fun Fact:** add a cue that it turns ("Tap to turn"), and put the back on its own plate. The turn has a Unity path (scale X or a crossfade), never a CSS-only 3D flip.
+6. **Story:** one row, "Continue reading · 4 min left". The pill only. A non-breaking hyphen ("beira-rio" never breaks).
+7. **Quick Facts:** the serif values are kept. PT wraps cleanly ("1 de novembro de 1755"). The facts line up.
+8. **Actions:** one main button and quiet secondary ones. "Share" never wraps alone. Its literal values and the parts it draws by hand go to 0 on the ratchets.
 
-**STEP B, P6.1's batch (P6_PLAN's P6.1 rows):**
-1. **The rename to Unity's keys,** and **a block registry:** one declaration per block kind, owning its visitor name, its label row, its Open Row words, and the parts the reach test reads. It takes over `tests/reachblocks.js`'s table with no alias.
-2. **M3, a visitor name per block kind:** there are no Editor names on the phone. That covers Up next, the page's top bar, the chips, and the 4 kinds with no `kind_*` word (Inline, 3D Model, 360 Panorama, Contents). The names are in EN and PT, in Languages & Terms. The place names show in PT on PT.
-3. **M7, a label row on every block:** Auto, Own words or None (call 16). Practical Info gets at least "Visiting".
-4. **M8, Open Row words per kind** ("See all 4 pictures", "Read the story", …). Each is 44 px, and the arrow is its own element that stays still under Reduce Motion.
-5. **M1, the swipe strips** (Timeline, Related, Gallery): they snap to the inset, never to x = 0, and the gallery's dots follow the scroll.
-6. **M2 and M6, a chosen state after a tap:**
-   - Poll and Feedback move onto the Choice component, with one question font;
-   - Practical Info's "See more" becomes "See less" with its chevron turned;
-   - Collect shows "Added".
-7. **One block-spacing token** for the rhythm between blocks; no block's own margins.
-8. **Digits without the slashed zero** in dates and times (the body font's alternate).
+**Ride-alongs (small):**
+- **Place names in PT** wherever a block shows another place: Compare's "Ribeira Palace" and "Lisbon Cathedral" on PT, Related, Neighbours.
+- **Compare Points in Playful dark** looked faded in P6.1's capture. Check it, and fix it if real.
 
-The [reuse] and [literal] ratchets must go down for every kind this round touches.
+**Out of this round (call 70 b, pending an architecture decision):** Status, Compare Points' scale, the condition vocabulary, categories, badges and outlines. Do not change them.
 
 **The model:**
-- `_4.2_Lab_Merge_Plan.md`: §3, the P6 row; §5, item 236 (BLOCKS_MAP §4) and calls 16, 64-67;
+- `_4.2_Lab_Merge_Plan.md`: §3, the P6 row; §5, calls 9, 15, 17, 22 (approved values), 16 and 64-70;
 - `scratchpad\p60\P6_PLAN.md`;
 - `proj_guides/_3.8_guidance_plans/check_round23_blocks.md`.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.11.0. Read their rules, their top notes and the nodes this round touches (4.3 Blocks, 1.2 Components, 2.x outline, 8.x words).
+- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.12.0. Read their rules, their top notes and the nodes this round touches (4.3, 1.2 Components, 4.4 looks).
 
 **Setup:**
-- `python build.py` must show every check at 0.
+- `python build.py` must show every check at 0. The ratchets only go down.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p61\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p62\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
@@ -87,57 +78,45 @@ REQUIRED READING:
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `card/`, `components/`, `core/`, `editor/`, `world/` (the outline), `tests/`, `build.py`.
-- **Budget:** one long round. STEP A comes first. If the budget runs low, stop at a green point and write `p61\HANDOFF.md`.
+- **Shared ground:** `card/`, `blocks/`, `components/`, `core/`, `editor/`, `tests/`.
+- **Budget:** one long round. If it runs low, stop at a green point and write `p62\HANDOFF.md`.
 
 SUBAGENTS: read-only only (Sonnet).
 
 WHAT (acceptance):
-1. **STEP A:** test9w is green or explained. The step bar and the one scale are done. The two values are approved. The audio bar reads its fill in every look.
-2. **The block registry** owns the visitor names, the labels, the Open Row words and the reach parts, with no alias.
-3. **M1, M2/M6, M3, M7, M8, the spacing token and the digits** are done in the four looks, light and dark, PT and EN, at text L. Every target is 44 px.
-4. **The ratchets went down** for each kind touched.
-5. **The Editor:** every new row is on its index node, with its ▶, and has no code-name label. The self-test reaches the new rows.
-6. **Docs:**
-   - EDITOR_INDEX v2.12.0, with its top note;
+1. **The five About blocks are designed anew** and built from the shared parts. Each has before and after captures in Premium and Playful, light and dark, PT at text L. Each keeps its alternatives as options with their ▶.
+2. **The ratchets went down:** Actions, Inline and Story have 0 literal values and 0 hand-drawn parts.
+3. **The ride-alongs are done.**
+4. **The demo card shows every new part.** The Editor's rows are on their index nodes, with no code-name labels. The self-test reaches them.
+5. **Docs:**
+   - EDITOR_INDEX v2.13.0, with its top note;
    - PROTOTYPE_STRUCTURE;
    - README (the tests);
-   - the merge plan's "P6.1 done";
+   - the merge plan's "P6.2 done";
    - the tracker.
 
 LOOK (the phone in Premium and Playful, light and dark, PT at text L; the Editor on its dark skin, forced; mosaics in the scratch folder):
-- the whole demo card, before (8644) and after;
-- the step bar in Status and Compare;
-- the marker outline from the same scale;
-- the audio bar at 0:00 and mid-way;
-- a Poll and a Feedback after a tap;
-- Up next and a page's top bar in PT.
+- each About block before (8644) and after;
+- the Header in motion (3 frames);
+- the Fun Fact turning (3 frames);
+- the whole card's top, from the Header to the Story.
 
-TESTS. Feature tier (call 67 d). Use real input where there is a screen. Run each new check with `MUTATE=1`, which must turn it red.
-- **One new test file:**
-  - [names] no Editor name on the phone, EN and PT;
-  - [label] each block's label row follows its option;
-  - [openrow] the words per kind and 44 px;
-  - [strip] the snap at the inset and the dots following;
-  - [chosen] Poll, Feedback, See more and Collect leave their state;
-  - [scale] the step bar, and the outline drawn from the same steps;
-  - [audio] the fill is visible at 0:00 and grows.
-- **Rerun alone:** test9w, test12c, and the self-tests of the Detail Card and App tabs.
-- **Check the power state before every timed run.**
+TESTS. Feature tier only (call 67 d): the round's own test file and its MUTATE, the self-test of the Detail Card tab, and test12d. Use real input where there is a screen. One timed run at a time, and none still running when you hand back. Send ONE final report.
+- **The new file:** one section per About block (its design's measurable promises: no wrap of "Share", PT fits, the turn cue and its Unity-path motion, the Story's one row, the Header's calm forms under Reduced and Calm), plus [names] for the PT place names.
 
 OUT OF SCOPE:
-- P6.2-P6.6's blocks (unless a shared rule touches them).
+- The condition and the vocabularies (call 70 b).
+- P6.3-P6.6's blocks.
 - The core and FULL tiers.
 - Unity.
 
 Stop when:
-- items 1-6 are done, or a HANDOFF names what is left;
+- items 1-5 are done, or a HANDOFF names what is left;
 - the new checks and their mutations pass;
-- the reruns are green, or explained;
-- the self-tests are bad=0.
+- the self-test is bad=0.
 
 Final report:
-- what was built;
+- the design of each block in 2 lines;
 - the files changed;
 - the captures' paths;
 - the test counts;
