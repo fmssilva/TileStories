@@ -38,3 +38,5 @@
 /* P3.4a2: a row that acts on a tap (a menu's entry) is a button: the row's own look, the reset a button needs */
 .ts-row--button{appearance:none;width:100%;margin:0;border:0;background:var(--ts-clear);color:var(--ts-ink);text-align:start;cursor:pointer}
 .ts-row--button:active{background:var(--ts-surface-2)}
+/* a chosen row (M2, P6.3): the visitor's pick stays marked, the family's wash and its edge at the start */
+.ts-row--chosen{background:var(--ts-surface-2);box-shadow:inset var(--ts-chosen-border) 0 0 var(--fam,var(--ts-accent))}

@@ -4,8 +4,8 @@
    label on a picture a tag (the badge component). Unity: the block views of the Block Library (P6 rebuilds each from the components). */
 .bprev .bt{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--fam,var(--ts-ink-2));margin-bottom:var(--ts-space-2)}
 .hstrip{display:flex;gap:var(--ts-space-3);overflow-x:auto;margin:0 calc(-1 * var(--ts-card-gutter));padding:0 var(--ts-card-gutter);scroll-padding-inline:var(--ts-card-gutter);scroll-snap-type:x mandatory;scrollbar-width:none}.hstrip > *{flex:0 0 72%;scroll-snap-align:start}
-.tcard,.rcard{background:var(--ts-surface-2);border-radius:var(--ts-radius-card);overflow:hidden;display:flex;flex-direction:column}.tcard .ts-media,.rcard .ts-media{height:var(--ts-choice-picture);border-radius:0}
-.tcard b,.rcard b{font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);padding:var(--ts-space-2) var(--ts-space-3) var(--ts-space-1)}.tcard span{font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2);padding:0 var(--ts-space-3) var(--ts-space-3)}.rcard b{padding-bottom:var(--ts-space-3)}
+.tcard{background:var(--ts-surface-2);border-radius:var(--ts-radius-card);overflow:hidden;display:flex;flex-direction:column}.tcard .ts-media{height:var(--ts-choice-picture);border-radius:0}
+.tcard b{font:700 var(--ts-size-caption)/1.2 var(--ts-font-body);padding:var(--ts-space-2) var(--ts-space-3) var(--ts-space-1)}.tcard span{font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2);padding:0 var(--ts-space-3) var(--ts-space-3)}
 /* the condition part (Status, and each point of Compare Points; merge P6.0, H6): the Scale, five cells each as wide as its word (13 pt), the
    row wrapping onto a second line at a large text (never a clipped word), this place's cell marked by its edge, a check and its ink (never
    colour alone); the Ring, four arcs counting what survives (Lost: none lit, an empty ring), the step's word beside it */
@@ -22,11 +22,12 @@
    style at the marker ring's own rhythm, 1:1: the sample's 48-unit box is 48 px wide) before the step's word and the year; Compare one such
    row per point, the place's name first */
 .cond--marker{display:flex;align-items:center;gap:var(--ts-space-3)}
-.cond__badge{flex:none;display:grid;place-items:center;width:var(--ts-space-6);height:var(--ts-space-6);border-radius:50%;background:var(--ts-ink);color:var(--ts-surface)}
+.cond__badge{flex:none;display:grid;place-items:center;width:var(--ts-space-6);height:var(--ts-space-6);border-radius:50%;background:var(--cond,var(--ts-ink));color:var(--ts-on-status)}
 .cond__meta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ts-space-1) var(--ts-space-2)}
 .cond__lsample{flex:none;width:calc(var(--ts-space-6) * 1.5);height:var(--ts-space-1);overflow:visible}
 .cond__lsample line{stroke:var(--fam,var(--ts-accent));stroke-width:var(--ts-icon-stroke);stroke-linecap:round}
 .cond--marker .cond__line{margin-top:0}
+.cond__lsample--faint{opacity:var(--ts-alpha-faint)}
 .cmp--marker .cond__name{font-size:var(--ts-size-body)}.cmp--marker .cond__word{font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
 .qf--rows{display:block}.qf--rows .qf__row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:var(--ts-space-4);row-gap:var(--ts-space-1);padding:var(--ts-space-3) 0;border-top:var(--ts-line-width) solid var(--ts-line)}
 .qf--rows .qf__row:first-child{border-top:0;padding-top:0}.qf--rows .qf__row:last-child{padding-bottom:0}.qf--rows b{flex:0 0 auto;max-width:100%;margin-left:auto;text-align:end}
@@ -43,8 +44,8 @@
 .cmp{display:flex;flex-direction:column;gap:var(--ts-space-4)}.cmp--ring{flex-direction:row;justify-content:space-around;gap:var(--ts-space-3)}
 .cmp__pt{display:flex;flex-direction:column;gap:var(--ts-space-2);min-width:0}.cmp--ring .cmp__pt{align-items:center;text-align:center}.cmp--ring .cond--ring{flex-direction:column;gap:var(--ts-space-2)}
 .cond__name{display:block;font:700 var(--ts-size-caption)/1.25 var(--ts-font-body);color:var(--ts-ink)}
-.dlg p{max-width:80%;padding:var(--ts-space-3) var(--ts-space-3);border-radius:var(--ts-radius-card);font:400 var(--ts-size-chip)/1.4 var(--ts-font-body);margin:var(--ts-space-2) 0}.dlg .dlg-them{background:var(--ts-surface-2)}.dlg .dlg-you{margin-left:auto;background:color-mix(in srgb,var(--ts-accent) calc(var(--ts-tint-wash) * 1%),var(--ts-sheet-open))}.dlg .dlg-you small{display:block;font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
-.dopts{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-2)}.dopts button,.ubtn2{appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-3) var(--ts-space-3);font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);min-height:var(--ts-touch-target)}
+
+.ubtn2{appearance:none;border:var(--ts-line-width) solid var(--ts-control-edge);background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-radius-m);padding:var(--ts-space-3) var(--ts-space-3);font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);min-height:var(--ts-touch-target)}
 .chosen__line{display:block;margin-top:var(--ts-space-2);font:600 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
 .fmt{font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-ink-2);margin-top:var(--ts-space-2)}
 /* the Audio Guide's chapters (merge P6.0, H3): List rows (the list component, each row the 48 pt target) or Chips on a scrolling row */
@@ -113,3 +114,48 @@
 .tcard b,.tl b,.audio__time,.achap .ts-row__trail small{font-family:var(--ts-font-numerals);font-variant-numeric:lining-nums tabular-nums}
 /* nested rows (call 68): a block's layout under its preview; an embedded block sits on its own hairline */
 .bnest-rows{display:flex;flex-direction:column;gap:var(--ts-block-gap)}.bnest{border-top:var(--ts-line-width) solid var(--ts-hair);padding-top:var(--ts-space-3)}
+/* ---------- P6.3: the Stories, Visit and Navigation blocks, designed anew (on the shared parts and tokens only) ---------- */
+/* Timeline, Rail of pictures: a rail of time across the strip's top (each event's node draws its stretch of it and its dot; the event at
+   the inset lit, stripFollow), a tall picture with its date large on the numerals face over a ramp at its top (the picture's foot is the
+   Reconstruction label's), its words under it */
+.tlr > .tlr__ev{flex:0 0 64%;display:flex;flex-direction:column;gap:var(--ts-space-2)}
+.tlr__node{position:relative;display:block;height:var(--ts-space-4)}
+.tlr__node::before{content:"";position:absolute;left:0;right:calc(-1 * var(--ts-space-3));top:50%;height:var(--ts-choice-border);margin-top:calc(var(--ts-choice-border) / -2);background:var(--ts-hair)}
+.tlr__ev:last-child .tlr__node::before{right:auto;width:var(--ts-space-6)}
+.tlr__dot{position:absolute;left:0;top:50%;width:var(--ts-space-3);height:var(--ts-space-3);margin-top:calc(var(--ts-space-3) / -2);border-radius:var(--ts-radius-round);background:var(--ts-sheet-open);border:var(--ts-choice-border) solid var(--fam,var(--ts-accent));box-sizing:border-box;transition:background-color var(--ts-duration) var(--ts-ease)}
+.tlr__ev.is-at .tlr__dot{background:var(--fam,var(--ts-accent))}
+.tlr__card{position:relative;border-radius:var(--ts-radius-card);overflow:hidden;height:calc(var(--ts-choice-picture) * 2)}
+.tlr__card .ts-media{position:absolute;inset:0;height:auto;border-radius:0}
+/* unity: ramp */
+.tlr__card::after{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(to bottom,var(--ts-scrim),var(--ts-clear))}
+.tlr__date{position:absolute;left:var(--ts-space-3);top:var(--ts-space-3);z-index:1;font:400 var(--ts-size-stat)/1 var(--ts-font-numerals);font-variant-numeric:lining-nums tabular-nums;color:var(--ts-on-scrim);text-shadow:var(--ts-shadow-text)}
+.tlr__words{font:400 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink)}
+/* Dialogue: the Bubble component's thread; the visitor's own bubble hugs its words; the replies a wrapping Chip row */
+.dlg{gap:var(--ts-space-2)}.dlg .ts-chiprow{margin-top:var(--ts-space-1)}
+.dlg--script .dlg__line{margin:0 0 var(--ts-space-3);font:400 var(--ts-size-body)/1.45 var(--ts-font-body)}.dlg--script .dlg__who{display:block;margin-bottom:var(--ts-space-1)}
+/* Today Map: the map edge to edge, then the place in words (the area as the eyebrow, the name on the display face, where it stood) */
+.tmap__map{margin:0 calc(-1 * var(--ts-card-gutter))}.tmap__map .map{border-radius:0;margin:0}
+.tmap__words{margin-top:var(--ts-space-3)}.tmap__place{display:block;font:400 var(--ts-size-display)/1.15 var(--ts-font-display);color:var(--ts-ink);margin-top:var(--ts-space-1)}
+.tmap__stood{margin:var(--ts-space-2) 0 0;font:400 var(--ts-size-caption)/1.45 var(--ts-font-body);color:var(--ts-ink-2)}
+/* Related, Picture cards: a picture with its category's symbol on a disc at its corner, the category as the eyebrow, the name on the display face */
+.rel > .rel__card{flex:0 0 58%;display:flex;flex-direction:column;gap:var(--ts-space-1)}
+.rel__pic{position:relative;height:calc(var(--ts-choice-picture) * 1.6);border-radius:var(--ts-radius-card);overflow:hidden}.rel__pic .ts-media{position:absolute;inset:0;height:auto;border-radius:0}
+.rel__sym{position:absolute;left:var(--ts-space-2);top:var(--ts-space-2);display:grid;place-items:center;width:var(--ts-space-6);height:var(--ts-space-6);border-radius:var(--ts-radius-round);background:var(--ts-sheet-open);color:var(--ts-ink);box-shadow:var(--ts-shadow-floating)}
+.rel__sym .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.rel__cat{margin-top:var(--ts-space-1)}.rel__name{font:400 var(--ts-size-heading)/1.2 var(--ts-font-display);color:var(--ts-ink)}
+.nextalong > .ts-icon{flex:none;margin-right:var(--ts-space-3)}
+/* Practical Info: one grid for every row (symbol, label, value), so the values line up; the folded rows stay in it */
+.info.info--icons{grid-template-columns:auto auto 1fr;align-items:center;row-gap:var(--ts-space-3)}
+.info__row{display:contents}.bprev.expand .info__row.more{display:none}.bprev.expand.opened .info__row.more{display:contents}
+.info__ic{display:grid;place-items:center;width:var(--ts-space-6);height:var(--ts-space-6);border-radius:var(--ts-radius-round);background:var(--ts-surface-2);color:var(--fam,var(--ts-ink))}.info__ic .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.info--icons dd{font-size:var(--ts-size-body)}
+/* Sources, Footnotes: numbered notes on List rows, the author in small capitals, the title in italics, a chosen note says what it gave */
+.srcn .ts-row{min-height:var(--ts-touch-target)}.srcn .ts-row__text b{font:400 var(--ts-size-caption)/1.45 var(--ts-font-body)}
+.srcn__n{display:inline-block;min-width:var(--ts-space-5);font:600 var(--ts-size-caption)/1 var(--ts-font-numerals);font-variant-numeric:lining-nums;color:var(--fam,var(--ts-ink-2))}
+.srcn__author{font-variant:small-caps;letter-spacing:var(--ts-open-eyebrow-tracking);font-weight:600}.srcn__title{font-style:italic}.srcn__year{font-family:var(--ts-font-numerals);font-variant-numeric:lining-nums}
+.srcn .ts-row__text small{color:var(--ts-ink-2);padding-left:var(--ts-space-5)}
+/* Contents: the List component's rows, each section's icon tile in its own colour */
+.cblock .ts-row__tile{color:var(--fam,var(--ts-ink))}.cblock .ts-row__trail small{font-family:var(--ts-font-numerals);font-variant-numeric:lining-nums tabular-nums}
+/* the Header's thumbnail on 4.3 (P6.3): the hero in small, its title on the picture */
+.hthumb{position:relative;height:calc(var(--ts-choice-picture) * 1.6);border-radius:var(--ts-radius-card);overflow:hidden}.hthumb .ts-media{position:absolute;inset:0;height:auto;border-radius:0}
+.hthumb__t{position:absolute;left:var(--ts-space-3);bottom:var(--ts-space-3);font:400 var(--ts-size-title)/1.1 var(--ts-font-display);color:var(--ts-on-scrim);text-shadow:var(--ts-shadow-text)}

@@ -162,7 +162,7 @@ var ED_PLAN={
   "5.5":[{fo:"ml:packs",src:"library"}],
   "3.3.5":[{part:"pl:onwall"}],
   "3.3.1":[{from:"m3",borrow:true},{row:"D.poi.solemn"},{part:"tags:place"}],
-  "3.3.7":[{fo:"m0"},{fo:"mcard"},{fo:"mpages"}],
+  "3.3.7":[{fo:"m0"},{fo:"mcard"}],
   "3.3.8":[{all:"m3"},{from:"s7end",src:"guide",borrow:true},{h:"The tour's end here",s:"this place's picks after its tour"},{row:/^D\.guide\.(tePicks|teBlock)\./}],
   "3.3.10":[{all:"m5"}],
   "4.0":[{all:"s0"}],

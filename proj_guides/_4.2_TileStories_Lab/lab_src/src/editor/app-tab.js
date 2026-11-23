@@ -95,13 +95,15 @@ function appAudienceTable(){var cell=function(a,f,opts){return psel("D.app.audie
   var rows=[["Age band",function(a){return '<span class="ro">'+(a==="fun"?"7-11":"12+")+'</span>'},"Derived, never set: Fun is 7-11, Expert 12+."],
     ["The mascot",function(a){return cell(a,"mascotLife",[["","The guide's"],["lively","Lively"],["calm","Calm"]])},"The mascot's liveliness for this audience; the guide's own (Guide › the mascot › Liveliness) when empty."]];
   rows=pipe("appAudienceRows",rows);
-  return '<table class="tbl"><thead><tr><th style="width:22%"></th>'+PROFILE_AUDIENCES.map(function(a){return'<th>'+AUDN[a]+(a===D.app.defaultAudience?" (default)":"")+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
-    rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td>'+PROFILE_AUDIENCES.map(function(a){return'<td>'+r[1](a)+'</td>'}).join("")+'<td>'+help(r[2])+'</td></tr>'}).join("")+'</tbody></table>'}
+  /* one foldout per audience (call 75 d, edit in place): its line names it, its age band and whether it is the default; opened, its rows */
+  return PROFILE_AUDIENCES.map(function(a){return fo("aud:"+a,'<b>'+esc(AUDN[a])+'</b> <span class="uses">· '+(a==="fun"?"7-11":"12+")+'</span>'+(a===D.app.defaultAudience?' <span class="sub">· the default</span>':""),null,function(){
+    return rows.map(function(r){return row(r[0],r[1](a),r[2])}).join("")},3)}).join("")}
 /* the visit lengths, in order (merge P3.5b6: what each one shows is the content's tags, From Quick · From Classic · Deep only, edited on
-   each block, story row, step and place: editor/kit.js kTags; no visit length holds a flag of what it shows) */
-function appTimeTable(){var rows=[["About",function(k){return pslider("D.app.times."+k+".minutes",5,120,5)},"About how long, in minutes: shown under Settings' visit length. What each visit length shows is each item's own Shown (From Quick, From Classic, Deep only), in Places."]];
-  return '<table class="tbl"><thead><tr><th style="width:22%"></th>'+PROFILE_LENGTHS.map(function(k){return'<th>'+{quick:"Quick",classic:"Classic",deep:"Deep"}[k]+'</th>'}).join("")+'<th></th></tr></thead><tbody>'+
-    rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td>'+PROFILE_LENGTHS.map(function(k){return'<td>'+r[1](k)+'</td>'}).join("")+'<td>'+help(r[2])+'</td></tr>'}).join("")+'</tbody></table>'}
+   each block, story row, step and place: editor/kit.js kTags; no visit length holds a flag of what it shows); one foldout each, its line
+   its name and minutes */
+var LENGTH_NAMES={quick:"Quick",classic:"Classic",deep:"Deep"};
+function appTimeTable(){return PROFILE_LENGTHS.map(function(k){return fo("len:"+k,'<b>'+LENGTH_NAMES[k]+'</b> <span class="uses">· about '+esc(String(pv("D.app.times."+k+".minutes")))+' min</span>'+(k===D.app.defaultLength?' <span class="sub">· the default</span>':""),null,function(){
+    return row("About",pslider("D.app.times."+k+".minutes",5,120,5),"About how long, in minutes: shown under Settings' visit length. What each visit length shows is each item's own Shown (From Quick, From Classic, Deep only), in Places.")},3)}).join("")}
 /* ----- The visitor's defaults (merge P3.5b2a, call 33 e; EDITOR_INDEX 1.1): each dimension's option the phone starts on, one row each,
    marked on the scope bar. A default stores nothing special (a plain value, no base): the style and the mode are the app's theme picks
    (D.app.theme.style / .mode; a wall may start on its own, Places › 3.1), the language the wall's Opens in (D.wall.langs.opensIn), the
@@ -109,9 +111,8 @@ function appTimeTable(){var rows=[["About",function(k){return pslider("D.app.tim
    it), so the phone shows what a new visitor sees ----- */
 var APP_DEFAULT_ROWS=[["style","D.app.theme.style"],["mode","D.app.theme.mode"],["lang","D.wall.langs.opensIn"],["audience","D.app.defaultAudience"],["length","D.app.defaultLength"]];
 function appDefaultRows(){var L=D.wall.langs||{},fb=(L.list||[]).filter(function(l){return l.code===L.fallback})[0];
-  return note("What a new visitor's phone starts on, one option per dimension, each on its own; the scope bar marks each (its dot). The Editor edits on any option: an edit lands in the cell of the bar's options.")+
-    row("Style",pseg("D.app.theme.style",themeOptions("style").map(function(o){return o.option}),themeOptions("style").map(function(o){return APP_OPT_LABEL[o.option]||o.option})),APP_KNOB_HELP.style+" The visitor's own pick wins over it (Settings, the scope bar). Every audience starts on it: the style has nothing to do with the audience. A wall may start on its own (Places › 3.1 Theme).")+
-    row("Mode",pseg("D.app.theme.mode",["follow","light","dark"],["Phone","Light","Dark"]),"Light or dark until the visitor picks one in Settings (their pick wins on their phone). Phone by default: the phone's own light or dark appearance, as the visitor set it. Light or Dark: always that mode. A wall may start on its own (Places › 3.1 Theme).")+
+  return note("What a new visitor's phone starts on, one option per dimension, each on its own; the scope bar marks each (its dot). The style and the mode a visitor starts on are the theme's own picks, edited in App › 1.2 Theme and mode. The Editor edits on any option: an edit lands in the cell of the bar's options.")+
+    edRefRow("Style","D.app.theme.style","1.2","ap:look")+edRefRow("Mode","D.app.theme.mode","1.2","ap:look")+
     row("Language",pseg("D.wall.langs.opensIn",["phone","fallback"],["Phone",fb?fb.name||fb.code:"The fallback"]),"The language of a first open, before the visitor picks one in Settings (their pick wins after that). Phone: the phone's language when the wall has it (its exact locale or its code; Languages & Terms › Same language, another region), else the wall's fallback. The fallback: always the wall's fallback language (Languages & Terms). The Lab's phone: the preview bar's Phone language (This computer's by default).")+
     row("Audience",pseg("D.app.defaultAudience",PROFILE_AUDIENCES,PROFILE_AUDIENCES.map(function(a){return AUDN[a]})),"Who a new visitor is until they answer Who's exploring? (or skip it). The audience changes neither the style nor the visit length: each starts on its own default.")+
     row("Visit length",pseg("D.app.defaultLength",PROFILE_LENGTHS,["Quick","Classic","Deep"]),"How long a new visitor's visit is until they pick one (Settings › How long do you have?), whatever their audience.")}
@@ -133,7 +134,9 @@ function appProfiles(){var r=profileNow();
 function edApp(){var h="";
   h+=fo("ap:prof","Profiles",["new","NEW"],appProfiles,1);
   h+=fo("ap:look",'Theme and mode <span class="sub">· the app\'s default: its mode, accent and theme (a wall may override each, Places › 3.1)</span>',["new","NEW"],
-    edRefRow("The style a visitor starts on","D.app.theme.style","1.1","ap:defaults")+edRefRow("The mode a visitor starts on","D.app.theme.mode","1.1","ap:defaults")+
+    /* the style and the mode a new visitor starts on (call 75 d: the theme's own picks, edited here; 1.1's defaults read them) */
+    row("Style a visitor starts on",pseg("D.app.theme.style",themeOptions("style").map(function(o){return o.option}),themeOptions("style").map(function(o){return APP_OPT_LABEL[o.option]||o.option})),APP_KNOB_HELP.style+" The visitor's own pick wins over it (Settings, the scope bar). Every audience starts on it: the style has nothing to do with the audience. A wall may start on its own (Places › 3.1 Theme).")+
+    row("Mode a visitor starts on",pseg("D.app.theme.mode",["follow","light","dark"],["Phone","Light","Dark"]),"Light or dark until the visitor picks one in Settings (their pick wins on their phone). Phone by default: the phone's own light or dark appearance, as the visitor set it. Light or Dark: always that mode. A wall may start on its own (Places › 3.1 Theme).")+
     appAccentRow()+appTokenRows(["--ts-on-scrim-3"]),1);
   h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, the focus ring, shadows, tints, glass, motion</span>',["new","NEW"],
     appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("focus","Focus ring")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-tint-cue"])+

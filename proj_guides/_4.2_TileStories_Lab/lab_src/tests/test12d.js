@@ -13,8 +13,8 @@
 //            stars (set by its control) light up to the one tapped; Practical Info's See more says See less with its chevron turned, and
 //            back; Collect's button takes its done state ("In your story"); Poll, Feedback and the quiz share one question role.
 // [scale]    call 67 a / b: the step bar, five joined segments filled to the step (Lost five, Damaged three), its word under it, nothing
-//            that looks like a button; the marker's outline drawn from the same steps (each step's dash its outline level's, Ruin and
-//            Lost the same, four levels).
+//            that looks like a button (the step the place's own: Places › the POI, call 75 b); the marker's outline drawn from the same
+//            steps (each step's dash its outline level's, five levels: Lost its own Faint and broken, call 75 b).
 // [audio]    the audio bar: at 0:00 its fill is empty and its track has its own tone (not the plate's), 3:1 or more between fill and track
 //            in the four looks; a real tap on Play grows the fill.
 // [nest]     call 68: the Story embeds the Knowledge Check (Story close: a quiz): a real tap inside the embedded block (its label, an answer)
@@ -152,16 +152,16 @@ const LAB = path.join(__dirname, '..');
   const bar = async () => J(`(function(){var e=scr.querySelector('${ss}'),segs=e.querySelectorAll(".cond__seg"),r=[].map.call(segs,function(s){return s.getBoundingClientRect()}),k=ph.getBoundingClientRect().width/ph.offsetWidth,gap=0;for(var i=1;i<r.length;i++)gap=Math.max(gap,(r[i].left-r[i-1].right)/k);
     return{n:segs.length,on:e.querySelectorAll(".cond__seg--on").length,word:(e.querySelector(".cond__word")||{}).textContent,gap:gap,btn:e.querySelectorAll("button,[role=button],[role=listitem]").length,said:(e.querySelector(".cond--scale")||{getAttribute:function(){return""}}).getAttribute("aria-label")}})()`);
   const s1 = await bar();
-  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];_b.c=Object.assign({},_b.c||{},{step:"damaged"});renderAll(false);""`); await W(300); ss = await at('status'); const s2 = await bar();
-  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];delete _b.c.step;renderAll(false);""`);
+  await R(`placeById("ribeira_palace").status="damaged";renderAll(false);""`); await W(300); ss = await at('status'); const s2 = await bar();
+  await R(`placeById("ribeira_palace").status="lost";renderAll(false);""`);
   const ol = await J(`(function(){var c=document.createElement("canvas");c.width=c.height=120;var x=c.getContext("2d"),seen=[],sd=x.setLineDash;x.setLineDash=function(d){if(d&&d.length)seen.push(d.join(","));else seen.push("solid");return sd.call(this,d)};
     return D.wall.conditions.map(function(s){seen=[];drawWallPoint(x,60,60,1,Object.assign({},D.wall.pois[0],{status:s.key}),effectResolve({look:"pt_medallion"}),{a:1});return[s.key,seen[0]||"",conditionStep(s.key).line.dash.join(",")||"solid"]})})()`);
   await R('D.card.blockDefs.status.o.look="marker";renderAll(false);""');
   const lv = new Set(ol.map(o => o[1]));
   ok('[scale] call 67 a: the step bar: five joined segments filled to the step (Lost 5, Damaged 3), the word under it, said as a step, nothing like a button',
     s1.n === 5 && s1.on === 5 && s1.word === 'Lost' && s1.gap <= 2 && s1.btn === 0 && /step 5 of 5/.test(s1.said) && s2.on === 3 && s2.word === 'Damaged', { s1, s2 });
-  ok('[scale] call 67 b: the marker\'s outline from the same scale (call 72: its line style): each step\'s dash is its outline level\'s, Ruin and Lost share the last, four levels',
-    ol.every(o => o[1] && o[1] === (o[2] === 'solid' ? 'solid' : o[2])) && ol[3][1] === ol[4][1] && lv.size === 4, ol);
+  ok('[scale] call 67 b: the marker\'s outline from the same scale (call 72: its line style): each step\'s dash is its outline level\'s, five levels, Lost its own (call 75 b)',
+    ol.every(o => o[1] && o[1] === (o[2] === 'solid' ? 'solid' : o[2])) && ol[3][1] !== ol[4][1] && lv.size === 5, ol);
   tsec('scale');
 
   // ---------- [audio] ----------

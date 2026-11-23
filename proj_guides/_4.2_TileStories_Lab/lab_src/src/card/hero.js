@@ -2,9 +2,15 @@
 D.poi.hero={title:T("The Ribeira Palace","O Paço da Ribeira"),eyebrow:T("Lisbon · c. 1500 to 1755","Lisboa · c. 1500 a 1755"),line:null,fx:50,fy:50,pic:"media:paco_hero",pic2:"media:paco_gallery_2"};
 /* the hero's content (the Header page) */
 on("cardScreen.html",function(h){if(typeof inDemoCard!=="undefined"&&inDemoCard)return h;
-  /* the eyebrow and the line under the title: the point's own (guidance round 16: the wall's other points have their hero), else the demo's */
-  var ey=D.poi.hero.eyebrow?L(D.poi.hero.eyebrow):L(UI.where),ln=D.poi.hero.line?L(D.poi.hero.line):L(UI.line);
-  return h.replace("<small>"+esc(L(UI.where))+"</small><h2>","<small>"+esc(ey)+"</small><h2>").replace("</h2><p>"+esc(L(UI.line))+"</p>","</h2><p>"+esc(ln)+"</p>").replace(/<h2>The Ribeira Palace<\/h2>/,"<h2>"+esc(L(D.poi.hero.title))+"</h2>").replace(/(<div class="hero[^"]*" style="background-image:url\()[^)]*\)/,"$1"+mediaSrc(D.poi.hero.pic)+");background-position:"+D.poi.hero.fx+"% "+D.poi.hero.fy+"%")});
+  /* the eyebrow and the line under the title: the point's own (guidance round 16: the wall's other points have their hero), else the
+     place's category line (heroLineHtml) */
+  var ey=D.poi.hero.eyebrow?L(D.poi.hero.eyebrow):L(UI.where);
+  return h.replace("<small>"+esc(L(UI.where))+"</small><h2>","<small>"+esc(ey)+"</small><h2>").replace("</h2><p>"+esc(L(UI.line))+"</p>","</h2><p class=\"hero__line\">"+heroLineHtml()+"</p>").replace(/<h2>The Ribeira Palace<\/h2>/,"<h2>"+esc(L(D.poi.hero.title))+"</h2>").replace(/(<div class="hero[^"]*" style="background-image:url\()[^)]*\)/,"$1"+mediaSrc(D.poi.hero.pic)+");background-position:"+D.poi.hero.fx+"% "+D.poi.hero.fy+"%")});
+/* the Header's line under the title (call 75 b): a point's own line (the wall's other stand-in points), else the place the card stands on
+   as the wall's lists say it: its category (Marker Config › 2.1: its symbol, then its name) and its condition's word (2.4 › Condition);
+   nothing on a card whose point stands on no place. Unity: HeaderBlockView's category line, the category_styles row's symbol and words */
+function heroLineHtml(){var own=D.poi.hero.line;if(own)return esc(L(own));var p=pointPlace(),c=p&&wallCat(p),cs=p&&conditionStep(p.status);if(!c||!c.key)return"";
+  return'<span class="hero__cat" data-cat="'+esc(c.key)+'">'+uiIcon(c.symbol)+'</span><span class="hero__catw">'+esc(L(c.name))+(cs?" · "+esc(L(cs.row.name)):"")+'</span>'}
 function heroH(){var H=devH();if(devLand())return 300;return Math.max(220,H-stopTop(ui.stop==="peek"||ui.stop==="closed"?"half":ui.stop))}
 function barAfterHero(){var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(!nb||ui.view!=="main"||!c.on||c.showFrom!=="hero"||ui.stop==="peek"||ui.stop==="closed")return;
   var hero=scr.querySelector(".hero"),past=hero?scr.scrollTop>hero.offsetHeight-140:true;if(!past)nb.style.display="none";else if(D.poi.card.length>=c.minBlocks&&D.card.sections.filter(shownOnBar).length>=2)nb.style.display=""}

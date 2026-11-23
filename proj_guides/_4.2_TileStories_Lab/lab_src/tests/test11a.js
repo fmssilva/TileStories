@@ -110,7 +110,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
       var d=x.getImageData(0,0,c.width,c.height).data,at=function(px){var o=(2*c.width+px)*4;return[d[o],d[o+1],d[o+2]]},lum=function(v){v=v.map(function(q){q/=255;return q<=0.04045?q/12.92:Math.pow((q+0.055)/1.055,2.4)});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]};
       var g=at(2),best=0,edge=null;for(var k=5;k<9;k++){var e=at(k),l1=lum(e),l2=lum(g),r=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);if(r>best){best=r;edge=e}}res(JSON.stringify({ground:g,edge:edge,ratio:Math.round(best*100)/100}))};i.src="data:image/png;base64,${png}"})`);
   };
-  const EDGE = [['.dopts button', 'border'], ['.poll button', 'border'], ['.apills button:not(.focal)', 'border'], ['.thumbs2 button', 'border'], ['.cond__step:not(.cond__step--on)', 'border']];
+  const EDGE = [['.dlg .ts-chip', 'border'], ['.poll button', 'border'], ['.apills button:not(.focal)', 'border'], ['.thumbs2 button', 'border'], ['.cond__step:not(.cond__step--on)', 'border']];
   const edgeBad = [], ratios = [];
   for (const [l, m] of LOOKS) {
     await prof(l, m); await demo(); const ce = (await cv(['--ts-control-edge']))['--ts-control-edge'];
@@ -119,10 +119,10 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
     const kit = await J('(function(){goScreen("kit");renderPhone(false);var q=function(s){var e=scr.querySelector(s);return e?getComputedStyle(e).boxShadow:null};var o={chip:q(".ts-chip:not(.ts-chip--on)"),seg:q(".ts-seg"),choice:q(".ts-choice__opt:not(.ts-choice__opt--on)")};goScreen("democard",{stop:"full"});renderPhone(false);o.quiz=q(".kq .ts-choice__opt:not(.ts-choice__opt--on)");return JSON.stringify(o)})()');
     if (l === 'premium') Object.keys(kit).forEach(k => { if (!kit[k] || kit[k].indexOf(ce) < 0) edgeBad.push(`${l}/${m} ${k} ${kit[k]} (edge ${ce})`) });
     await W(250);
-    const r = await px('.dopts button', 'left'); ratios.push([l + '/' + m, r && r.ratio]); if (!r || r.ratio < 3) edgeBad.push(`${l}/${m} rendered edge ${JSON.stringify(r)}`);
+    const r = await px('.dlg .ts-chip', 'left'); ratios.push([l + '/' + m, r && r.ratio]); if (!r || r.ratio < 3) edgeBad.push(`${l}/${m} rendered edge ${JSON.stringify(r)}`);
   }
   await prof('premium', 'light'); await tap('#ed [data-set="@D.app.theme.edges"][data-v="quiet"]'); await demo();
-  const quiet = await J('(function(){var c=getComputedStyle(ph).getPropertyValue("--ts-hair").trim();return JSON.stringify({hair:c,kq:getComputedStyle(scr.querySelector(".dopts button")).borderTopColor})})()');
+  const quiet = await J('(function(){var c=getComputedStyle(ph).getPropertyValue("--ts-hair").trim();return JSON.stringify({hair:c,kq:getComputedStyle(scr.querySelector(".dlg .ts-chip")).borderTopColor})})()');
   await tap('#ed [data-set="@D.app.theme.edges"][data-v="clear"]');
   ok('[edge] every answer, option, choice, segmented and chip edges on --ts-control-edge in the four looks (the blocks\' answers, the dialogue\'s and the poll\'s options, the actions, the status scale, the chapters; the kit\'s chip, segmented, choice)', edgeBad.filter(x => !/rendered/.test(x)).length === 0, edgeBad.slice(0, 6));
   ok('[edge] ...in Clear the edge is 3:1 or more against its ground on the rendered pixel, in the four looks; Quiet (a real click) puts the hairline back', edgeBad.filter(x => /rendered/.test(x)).length === 0 && quiet.kq === quiet.hair, { ratios, quiet });

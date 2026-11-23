@@ -18,10 +18,10 @@ componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubb
     {key:"form",label:"Form",values:["speech","floating"],labels:["Speech bubble","Floating"],def:"speech",pick:function(p,v){return p.form||v},
       help:"Speech bubble: a bubble in a thread (padding 12 / 16, a 4 pt gap, a hairline). Floating: a card that floats over the page on its own (padding 16, a 12 pt gap between its parts, the overlay shadow; call 28 G31). A use may pick its own form in code: the guide's beat card is always Floating, its ✦ signature kept."}],
   props:[["surface","solid (on the card) / glass (over the camera)"],["tail","up / down / left / right / none"],["anchor","a part, or the mascot's head (it flips)"],["actions","a chip, a close, Fewer like this?"],
-    ["speaker","the chat message's: the guide / the visitor / a note; typing"],["form","speech / floating: a use's own pick of the Form (the beat card: floating)"]],
+    ["speaker","the chat message's: the guide / a person (who: a named speaker, P6.3's Dialogue) / the visitor / a note; typing"],["form","speech / floating: a use's own pick of the Form (the beat card: floating)"]],
   // p: {text, surface, tail, actions (html), chat: "guide" | "visitor" | "note" | "typing"}
   html:function(p){var signed=compOpt("bubble","signed")==="on";
-    if(p.chat)return'<div class="'+compCls("bubble",["msg","msg-"+p.chat])+'">'+(p.chat==="typing"?'<span class="ts-bubble__dots"><i></i><i></i><i></i></span>':(p.chat==="guide"&&signed?'<small class="ts-bubble__sign">'+uiIcon("spark")+esc(L(KIT_TALK.azu))+'</small>':"")+'<span>'+esc(p.text)+'</span>')+'</div>';
+    if(p.chat)return'<div class="'+compCls("bubble",["msg","msg-"+p.chat])+'">'+(p.chat==="typing"?'<span class="ts-bubble__dots"><i></i><i></i><i></i></span>':(p.chat==="guide"&&signed?'<small class="ts-bubble__sign">'+uiIcon("spark")+esc(L(KIT_TALK.azu))+'</small>':(p.chat==="person"||p.chat==="visitor")&&p.who?'<small class="ts-bubble__sign ts-bubble__who">'+esc(p.who)+'</small>':"")+'<span>'+esc(p.text)+'</span>')+'</div>';
     return'<div class="'+compCls("bubble",[p.surface==="glass"?"glass":"solid","tail-"+(p.tail||"none")],p)+'"'+(p.attrs||"")+'>'+(signed?'<small class="ts-bubble__sign'+(p.signHook?" "+p.signHook:"")+'">'+uiIcon("spark")+esc(p.who||L(KIT_TALK.azu))+'</small>':"")+
       (p.html!=null?p.html:'<p class="ts-bubble__text">'+esc(p.text)+'</p>')+(p.actions?'<div class="ts-bubble__acts">'+p.actions+'</div>':"")+'</div>'},
   kit:function(){var B=function(p){return compHtml("bubble",p)};

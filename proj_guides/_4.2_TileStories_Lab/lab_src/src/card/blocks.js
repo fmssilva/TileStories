@@ -13,9 +13,14 @@ function blockPreviewHtml(b,i){emitLatestFirst("blockPreviewHtml.before",b,i);va
   if(b.kind==="gallery")h=galleryHtml(kstyle("gallery","carousel"),{imgs:kindWords(b,"gallery").imgs||galleryPics(null)},true);
   if(b.kind==="audio_guide")h=renderEl("audio",defStyle("audio"),{},0,true);
   if(b.kind==="knowledge_check")h=kqHtml(kindWords(b),b.id);
-  if(b.kind==="practical_info"){var pr=kindWords(b).rows||[],dl=function(rs){return rs.map(function(x){return'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd>'}).join("")};h='<dl class="info">'+dl(pr.slice(0,1))+'</dl>'+(pr.length>1?'<div class="more"><dl class="info info--more">'+dl(pr.slice(1))+'</dl></div>':"")+compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"})}
+  /* Practical Info (P6.3, "the visit at a glance"): one grid for every row, so the values line up in one column (the rows past the first
+     fold in it); Rows with icons leads each row with its symbol; See more / See less leaves a trace (M2): the opened state stays with the
+     block this visit (ui.opened), the Open Row says See less, its chevron turned. Unity: PracticalInfoBlockView, one grid of ListRow cells */
+  if(b.kind==="practical_info"){var pr=kindWords(b).rows||[],ic=kopt("practical_info","look")!=="pairs",op=!!(ui.opened||{})[b.id];
+    h='<dl class="info'+(ic?" info--icons":"")+'">'+pr.map(function(x,j){return'<div class="info__row'+(j?" more":"")+'">'+(ic?'<span class="info__ic">'+uiIcon(x[2]||"info")+'</span>':"")+'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd></div>'}).join("")+'</dl>'+
+      (pr.length>1?compHtml("openRow",{label:TXT(op?"open_row_collapse":"open_row_expand"),kind:"expand"}):"")}
   h=blockLabelHtml(b)+h;
-  var inner='<div class="bprev'+tap+(b.tap==="expand"?" expand":"")+'" '+(b.tap==="page"?'data-go="'+(b.kind==="story"?"story":"gallery")+'"':b.tap==="expand"?"data-expand":"")+'>'+h+or+'</div>';
+  var inner='<div class="bprev'+tap+(b.tap==="expand"?" expand"+((ui.opened||{})[b.id]?" opened":""):"")+'" '+(b.tap==="page"?'data-go="'+(b.kind==="story"?"story":"gallery")+'"':b.tap==="expand"?"data-expand":"")+'>'+h+or+'</div>';
   out='<div class="item" data-ref="b:'+b.id+'">'+wrapMv(inner,m,0)+'</div>'}out=pipe("blockPreviewHtml.frame",out,b)}finally{emit("blockPreviewHtml.done",b,i)}
   return pipe("blockPreviewHtml.html",out,b)}
 D.card.blockDefs={};BLOCK_KINDS.forEach(function(r){D.card.blockDefs[r.key]={enter:"family",tap:"nothing",orow:"plain",page:false,chrome:"inherit"}});
@@ -28,11 +33,18 @@ function blockLabelHtml(b){var d=BLOCK_KIND[b.kind]||{},bd=D.card.blockDefs[b.ki
   return t?compHtml("type",{role:"eyebrow",text:t,hook:"bt blabel"}):""}
 /* the Open Row's words (M8): the kind's own (registry openKey: "Read the story", "See all {0} pictures"), else the card's Open */
 function openWords(b){var d=BLOCK_KIND[b.kind]||{};if(!d.openKey)return L(UI.open);var w=b.kind==="gallery"?kindWords(b,"gallery"):{};return fmt(TXT(d.openKey),fmtNum((w.imgs||[]).length||w.n||0))}
+/* a strip that snaps (M1) marks the item at its inset (is-at): the Timeline's lit dot, Related's card; read as the strip scrolls, never by
+   a timer. Unity: NavStrip's snap callback */
+function stripFollow(c){if(!c.matches||!c.matches(".hstrip[data-follow]"))return;var x0=c.getBoundingClientRect().left+(parseFloat(getComputedStyle(c).scrollPaddingInlineStart)||0),best=0,bd=Infinity;
+  [].forEach.call(c.children,function(f,i){var d=Math.abs(f.getBoundingClientRect().left-x0);if(d<bd){bd=d;best=i}});[].forEach.call(c.children,function(f,i){f.classList.toggle("is-at",i===best)})}
+document.addEventListener("scroll",function(e){if(e.target&&e.target.nodeType===1)stripFollow(e.target)},true);
+/* Contents' rows jump as the bar does (P6.3): a tap on a row goes to its section (card/contents.js cardJumpTo) */
+ph.addEventListener("click",function(e){var j=e.target.closest&&e.target.closest("[data-jumpsec]");if(!j||nestKeeps(e.target,j))return;e.stopPropagation();cardJumpTo(j.dataset.jumpsec)},true);
 /* a chosen state after a tap (M2): the visitor's pick on a Poll, a Feedback, a Collect, this visit (ui.chosen[block id]); the block is drawn
    again with it (Choice's selected, the icon button's selected, the Button's done state) and its line (Thank you) */
 function chosenOf(id){var v=(ui.chosen||{})[id];return v==null?-1:v}
 ph.addEventListener("click",function(e){var t=e.target,box=t.closest&&t.closest("[data-chosen]"),pk=box&&t.closest("[data-pick]");if(!pk||!box.contains(pk))return;
-  var id=box.dataset.chosen,b=D.poi.card.concat(LAB.demoCard).filter(function(x){return x.id===id})[0];if(!b||chosenOf(id)>=0&&b.kind!=="feedback")return;
+  var id=box.dataset.chosen,b=D.poi.card.concat(LAB.demoCard).filter(function(x){return x.id===id})[0];if(!b||chosenOf(id)>=0&&b.kind!=="feedback"&&b.kind!=="sources")return;
   (ui.chosen=ui.chosen||{})[id]=+pk.dataset.pick;box.outerHTML=KPREV[b.kind](b)});
 /* nested rows (call 68): a placed block's layout (b.pattern, a block layout of Blocks › Block layouts) drawn after its preview, each row an
    element, a component or another block (one level: BLOCK_NEST_MAX, the build's [nest]); an embedded block is drawn whole, its own look and
@@ -45,7 +57,7 @@ function nestedRowsHtml(b){var p=b.pattern&&b.kind!=="inline"?patternById(b.patt
 /* one row of a block layout, by its kind: an element (its named style), a component (its declared properties), or an embedded block (its
    kind's own preview and label, inside data-nest; host: the placed block holding it, for its id) */
 function layoutRowHtml(r,j,host){if(r.row==="component")return compHtml(r.kind,Object.assign({label:L(r.words||"")},r.props||{}));
-  if(r.row==="block"){var nb={id:(host?host.id:"lay")+"_n"+j,kind:r.kind,enter:"none",tap:"nothing",orow:"plain",c:r.c,point:host&&host.point};return'<div class="bnest" data-nest="'+esc(r.kind)+'">'+(KPREV[r.kind]?blockLabelHtml(nb)+KPREV[r.kind](nb):"")+'</div>'}
+  if(r.row==="block"){var nb={id:(host?host.id:"lay")+"_n"+j,kind:r.kind,enter:"none",tap:"nothing",orow:"plain",c:host&&host.nest&&host.nest[j]||r.c,point:host&&host.point};return'<div class="bnest" data-nest="'+esc(r.kind)+'">'+(KPREV[r.kind]?blockLabelHtml(nb)+KPREV[r.kind](nb):"")+'</div>'}
   return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},j,true)}
 /* ----- the phone: sections drive the card, the bar and the colours ----- */
 function blockPreview(b,i){return blockPreviewHtml(Object.assign({},b,{enter:eff(b,"enter"),tap:eff(b,"tap"),orow:eff(b,"orow")}),i)}
@@ -66,7 +78,7 @@ var KOPT={
    ["layout","Page layout",["scroll","chapters"],["One scroll","Chapters"],"Chapters: one chapter at a time, a chapter starting at each Heading in the Chapter style, with Previous / Next and \"Chapter 1 of 3\". Nothing turns by itself.","scroll"],
    ["starts","Starts with",["magazine","short","empty"],["Story -- magazine","Story -- short","Empty"],"A template: its rows are COPIED into a new story, which then owns them. Patterns, unlike templates, stay linked.","magazine"],
    ["resume","Continue reading",["true","false"],["On","Off"],"A story the visitor left half read shows Continue reading, kept on the device.","true",1]],
- "timeline":[["look","Preview look",["strip","vertical"],["Strip","Vertical"],"The card shows a horizontal strip of event cards (or the vertical list); the page is always vertical.","strip"],
+ "timeline":[["look","Preview look",["rail","strip","vertical"],["Rail of pictures","Cards","Vertical"],"Rail of pictures (the default): each event a tall picture with its date set large over its top, a rail of time across the top whose lit dot follows the strip. Cards: smaller cards, the date under the picture. Vertical: a list down the card. The page is always vertical.","rail"],
    ["now","Now point",["false","true"],["Off","On"],"A last point, Now, at today.","false"],
    ["pics","A picture per event",["true","false"],["On","Off"],"Each event card shows its own thumbnail.","true",1]],
  "compare_points":[["look","Look",["marker","scale","ring"],["As on the markers","Scale","Ring"],"How each point's condition shows (the same part as Status, over Marker Config › 2.4 › Condition): As on the markers (the default), one row per point, its badge, its name, a sample of its outline line and the step's word; the scale under its name; or its ring with the step's word and what the ring measures under it.","marker",1]],
@@ -88,9 +100,11 @@ var KOPT={
    ["keep","When the visitor picks another point",["take","keep"],["Take it away","Keep it standing"],"Keep it standing: the model stays while the visitor reads another card; the placed model chip takes it away.","take"]],
  "wall_locator":[["look","Look",["strip","neighbours"],["Strip","Neighbours"],"Strip: the wall as a strip, with this point and You are here. Neighbours: the points beside it, with arrows.","strip"]],
  "today_map":[["look","Look",["map","thennow"],["Map","Then and now"],"Then and now: the wall's place and today's place side by side. Directions are built from the coordinates when the marker gives no link.","map"]],
- "related":[["look","Look",["strip","next"],["Strip","Next along the wall"],"Strip: neighbours on a swipe strip. Next along the wall: one large card for the next point.","strip"],
+ "related":[["look","Look",["strip","next","list"],["Picture cards","Next along the wall","List"],"Picture cards (the default): each place a picture with its category's symbol (Marker Config › 2.1), its name and its category, on a strip that snaps. Next along the wall: one large card for the next place. List: one row a place, its symbol, name and category.","strip"],
    ["from","Points from",["hand","category","nearest"],["Picked by hand","Same category","Nearest"],"Up to 6 points. Picked by hand: the marker lists them.","hand"]],
- "sources":[["look","Look",["list","confidence"],["List","With confidence"],"With confidence: each row says Verified or Draft.","list"]],
+ "sources":[["look","Look",["notes","list","confidence"],["Footnotes","List","With confidence"],"Footnotes (the default): numbered like a book's notes, the author in small capitals, the title in italics, the year; a tap on one marks it and says what the card took from it. List: a plain list. With confidence: each row says Verified or Draft.","notes"]],
+ "dialogue":[["look","Look",["chat","script"],["Chat","Script"],"Chat (the default): the speaker's line in a bubble under their name, the visitor's (You) on the other side, hugging its words, then the replies to pick. Script: a play's page, each name in small capitals before its line.","chat"]],
+ "practical_info":[["look","Look",["rows","pairs"],["Rows with icons","Label and value"],"Rows with icons (the default): each fact a row, its symbol, its label and its value, the values lined up in one column. Label and value: the label beside its value, no symbol.","rows"]],
  "nav_contents":[["rows","Rows",["sections","every"],["Sections first","Every block"],"The same choice as the Contents sheet, for this block.","sections"],["ticks","Read ticks",["true","false"],["Shown","Hidden"],"","true"]]};
 var PAGE_KINDS=["story","gallery","timeline","dialogue","video","model_3d","panorama_360","knowledge_check","hotspot_image","today_map"];
 Object.keys(D.card.blockDefs).forEach(function(k){var bd=D.card.blockDefs[k];bd.offered=true;bd.frame=k==="sources"?"quiet":"normal";bd.o={};bd.label=BLOCK_KIND[k].label;bd.labelText=T("Worth knowing","A saber");
@@ -145,12 +159,15 @@ function hstrip(items){return '<div class="hstrip">'+items.join("")+'</div>'}
    marker's own sprites), reused by ComparePointsBlockView */
 function conditionHtml(step,look,line,name){var C=D.wall.conditions,cs=conditionStep(step)||conditionStep(C[0].key),i=cs.i,word=L(cs.row.name),key=cs.row.key,
     ln=line?'<small class="cond__line">'+esc(line)+'</small>':"";
-  if(look==="marker"){var sample='<svg class="cond__lsample" viewBox="0 0 48 4" aria-hidden="true"><line x1="2" y1="2" x2="46" y2="2" stroke-dasharray="'+cs.line.dash.join(" ")+'"/></svg>';
-    return'<div class="cond cond--marker" data-cond="'+key+'" data-line="'+cs.line.key+'" role="img" aria-label="'+esc((name?name+": ":"")+word+(line?", "+line:""))+'"><span class="cond__badge" data-badge="'+esc(cs.row.badge)+'">'+uiIcon(cs.row.badge)+'</span><span class="cond__words">'+
+  if(look==="marker"){var sample='<svg class="cond__lsample'+(cs.line.faint?" cond__lsample--faint":"")+'" viewBox="0 0 48 4" aria-hidden="true"><line x1="2" y1="2" x2="46" y2="2" stroke-dasharray="'+cs.line.dash.join(" ")+'"/></svg>';
+    return'<div class="cond cond--marker" data-cond="'+key+'" data-line="'+cs.line.key+'" role="img" aria-label="'+esc((name?name+": ":"")+word+(line?", "+line:""))+'"><span class="cond__badge" data-badge="'+esc(cs.row.badge)+'" data-colour="'+esc(cs.colour)+'" style="--cond:var('+cs.colour+')">'+uiIcon(cs.row.badge)+'</span><span class="cond__words">'+
       (name?'<b class="cond__name">'+esc(name)+'</b><span class="cond__meta">'+sample+'<b class="cond__word">'+esc(word)+'</b></span>':'<b class="cond__word">'+esc(word)+'</b><span class="cond__meta">'+sample+ln+'</span>')+'</span></div>'}
   var nm=name?'<b class="cond__name">'+esc(name)+'</b>':"";
   if(look==="ring"){var arcs=C.length-1,left=arcs-i,each=100/arcs;return nm+'<div class="cond cond--ring" data-cond="'+key+'"><svg class="cond__ring" viewBox="0 0 36 36" aria-hidden="true">'+C.slice(1).map(function(s0,a){return'<circle class="cond__arc'+(a<left?" cond__arc--on":"")+'" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="'+(each-4)+" "+(100-each+4)+'" stroke-dashoffset="'+(-each*a-2)+'"/>'}).join("")+'</svg><div class="cond__words"><b class="cond__word">'+esc(word)+'</b>'+ln+'</div></div>'}
   return nm+'<div class="cond cond--scale" data-cond="'+key+'" role="img" aria-label="'+esc(fmt(TXT("status_scale_label"),word,i+1,C.length))+'"><span class="cond__bar">'+C.map(function(s0,j){return'<i class="cond__seg'+(j<=i?" cond__seg--on":"")+'"></i>'}).join("")+'</span><b class="cond__word">'+esc(word)+'</b></div>'+ln}
+/* the condition step of the place the card stands on (its key: Places › the POI, a row of 2.4 › Condition); null when the card's point
+   stands on no place of the wall or its place has no step */
+function statusStep(){var p=pointPlace();return p&&conditionStep(p.status)?p.status:null}
 /* Quick Facts' category fact (call 72 R1, E7): the category of the place the card stands on (Marker Config › 2.1: its name and symbol)
    and its level's name (2.2), in a language (none: the visitor's); null when the card's point stands on no place of the wall, or its place
    has no category. Unity: QuickFactsBlockView reads the marker's category_styles row and hierarchy level */
@@ -190,7 +207,9 @@ function kqHtml(w,id,qt){var qs=kqQuestions(w),n=qs.length,st=(ui.kq||{})[id]||{
     (qt==="tf"&&!ans?'<small class="kq__hint">'+TXH("knowledge_swipe_hint")+'</small>':"")+(foot?'<div class="kq__foot">'+foot+'</div>':"")+'</div>'}
 /* a quiz block's words wherever it is drawn (the card, the demo card, a point's card, its page) and its question type's own (True or false,
    Picture choice: their sample statement and pictures until P6.4 gives them their fields) */
-function kqWordsOf(id){var b=D.poi.card.concat(LAB.demoCard).filter(function(x){return x.id===id})[0]||{kind:"knowledge_check"},t=kopt("knowledge_check","qtype");
+function kqWordsOf(id){var all=D.poi.card.concat(LAB.demoCard),b=all.filter(function(x){return x.id===id})[0],t=kopt("knowledge_check","qtype"),m=/^(.+)_n(\d+)$/.exec(id||""),h=!b&&m&&all.filter(function(x){return x.id===m[1]})[0];
+  /* an embedded quiz (call 68): its host's own words for it (Places › the POI › Card › the host block, filled in place) */
+  if(!b)b=h&&h.nest&&h.nest[m[2]]?{kind:"knowledge_check",c:h.nest[m[2]]}:{kind:"knowledge_check"};
   if(t==="tf")return{q:T("The opera house stood for only seven months.","A ópera durou apenas sete meses."),choices:[TXT("knowledge_true"),TXT("knowledge_false")],ok:0,why:T("It opened in March 1755 and fell in November.","Abriu em março de 1755 e caiu em novembro.")};
   if(t==="pic")return{q:T("Which picture shows the palace before 1755?","Que imagem mostra o palácio antes de 1755?"),choices:["","","",""],pics:["media:paco_before_1755","media:paco_gallery_2","media:paco_gallery_1","media:paco_gallery_3"],ok:0,why:T("The tower at the corner is the Torreão.","A torre do canto é o Torreão.")};
   return kindWords(b,"knowledge_check")}
@@ -232,7 +251,7 @@ function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang
   if(k==="poll")return{q:x(w.q),choices:(w.choices||[]).map(x)};
   if(k==="practical_info")return{rows:(w.rows||[]).map(function(r){return[x(r[0]),x(r[1])]})};
   if(k==="dialogue")return{lines:(w.lines||[]).map(x)};
-  if(k==="status"){var cs=conditionStep(w.step);return{text:(cs?wordIn(cs.row.name,lang):"")+(w.year?", "+w.year:"")}}
+  if(k==="status"){var cs=conditionStep(statusStep());return{text:cs?wordIn(cs.row.name,lang)+(w.year?", "+w.year:""):""}}
   if(k==="compare_points")return{points:(w.points||[]).map(x)};
   if(k==="before_after"){var ba=b.c&&b.c.blabel?b.c:dc.before_after||{};return{labels:[x(ba.blabel),x(ba.alabel)]}}
   if(k==="video")return{cap:x((b.c&&b.c.cap)||(dc.video||{}).cap).replace(/\s*·\s*\d+:\d+\s*$/,"")};
@@ -241,7 +260,9 @@ function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang
 /* a Story the visitor left half read shows Continue reading (4.3 › Story › Continue reading: On), its one row in place of the Open Row */
 function storyResumes(b){return b.kind==="story"&&kopt("story","resume")==="true"}
 var KPREV={
- "status":function(b){var sw=kindWords(b,"status");var lk=kopt("status","look");return conditionHtml(sw.step,lk,lk==="scale"?"":sw.year||"")},
+ /* Status (call 75 b): the condition of the place the card stands on (Places › the POI › its condition, a step of 2.4), never a step kept
+    in the block; the block keeps only its own line (the year). A card on no place of the wall draws no step */
+ "status":function(b){var sw=kindWords(b,"status"),lk=kopt("status","look"),st=statusStep();return st?conditionHtml(st,lk,lk==="scale"?"":sw.year||""):""},
  "quick_facts":function(b){var lk=kopt("quick_facts","look"),cat=kopt("quick_facts","cat"),qw=kindWords(b,"quick_facts"),f=(qw.facts||[]).map(function(x){return[L(x[0]),L(x[1])]});
    var fc=cat!=="no"?factsCategory():null,v=function(x){return(x[2]?uiIcon(x[2]):"")+esc(x[1])};if(fc)f.unshift([TXT("facts_category"),fc.name+(cat==="catlevel"&&fc.level?" · "+fc.level:""),fc.symbol]);
    if(lk==="chips")return '<div class="qchips">'+f.map(function(x){return'<span><small>'+esc(x[0])+'</small>'+v(x)+'</span>'}).join("")+'</div>';
@@ -260,12 +281,25 @@ var KPREV={
    var h=custom?'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3>'+renderEl("pull_quote",defStyle("pull_quote"),{},0,true):
      storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3><p class="capfade">'+esc(L(DEMO.lede))+'</p>';
    return h+(storyResumes(b)?'<div class="resume">'+compHtml("button",{label:TXT("story_resume")+" · "+fmt(TXT("story_resume_left"),minsOf(b)),kind:"tonal",icon:"bookOpen",attrs:' data-go="story"',hook:"resume__go"})+'</div>':"")},
- "timeline":function(b){var tw=kindWords(b,"timeline"),ev=(tw.events||[]).slice(),now=kopt("timeline","now")==="true",pics=kopt("timeline","pics")==="true";
+ /* the Timeline (P6.3, "the river of time"): Rail of pictures, the default: each event a tall picture (the Media frame) with its date set
+    large on the numerals face over its top, its words under it; a rail of time runs across the top, one dot an event, the event at the
+    strip's inset lit (stripFollow: the dot moves as the strip snaps, M1). Unity: NavStrip of TileViews, the rail a line element and dot
+    elements, the date's scrim a ramp sprite */
+ "timeline":function(b){var tw=kindWords(b,"timeline"),ev=(tw.events||[]).slice(),now=kopt("timeline","now")==="true",pics=kopt("timeline","pics")==="true",lk=kopt("timeline","look");
    if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,"media:paco_gallery_2"]);
-   if(kopt("timeline","look")==="vertical")return '<div class="tl">'+ev.map(function(e){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>';
-   return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}))},
+   if(lk==="vertical")return '<div class="tl">'+ev.map(function(e){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>';
+   if(lk==="strip")return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}));
+   return '<div class="hstrip tlr" data-follow>'+ev.map(function(e,i){return'<div class="tlr__ev'+(i?"":" is-at")+'"><span class="tlr__node"><i class="tlr__dot"></i></span><div class="tlr__card">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+
+     '<b class="tlr__date">'+esc(e[0])+'</b></div><span class="tlr__words">'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>'},
  "compare_points":function(b){var w=kindWords(b,"compare_points"),lk=kopt("compare_points","look"),st=w.steps||[];return '<div class="cmp cmp--'+lk+'">'+(w.points||[]).map(function(p,i){return'<div class="cmp__pt">'+conditionHtml(st[i],lk,lk==="ring"?TXT("status_heading"):"",L(p))+'</div>'}).join("")+'</div>'},
- "dialogue":function(b){var dw=kindWords(b,"dialogue").lines||[];return '<div class="dlg"><p class="dlg-them">'+esc(L(dw[0]||""))+'</p><p class="dlg-you"><small>'+TXH("dialogue_you")+'</small>'+esc(L(dw[1]||""))+'</p><div class="dopts"><button type="button">'+esc(L(T("Ask about the opera","Perguntar pela ópera")))+'</button><button type="button">'+TXH("dialogue_continue")+'</button></div></div>'},
+ /* the Dialogue (P6.3, "a scene at court"): Chat, the default: the speaker's line in the Bubble component under their name, the visitor's
+    own (You) on the other side in the accent, hugging its words (never the card's width), then the replies as suggestion Chips; Script:
+    a play's page, each name in small capitals before its line. Every part a component (the [reuse] ratchet at 0). Unity: BubbleView
+    (its person form; the visitor's the accent fill, Native) and ChipView */
+ "dialogue":function(b){var dw=kindWords(b,"dialogue"),ln=dw.lines||[],who=L(dw.who||""),you=TXT("dialogue_you"),rp=(dw.replies||[]).map(L).concat([TXT("dialogue_continue")]);
+   var replies=compHtml("chipRow",{layout:"wrap",chips:rp.map(function(w){return compHtml("chip",{kind:"suggestion",label:w})})});
+   if(kopt("dialogue","look")==="script")return '<div class="dlg dlg--script">'+[[who,ln[0]],[you,ln[1]]].map(function(x){return'<p class="dlg__line">'+compHtml("type",{role:"eyebrow",text:x[0],hook:"dlg__who"})+'<span>'+esc(L(x[1]||""))+'</span></p>'}).join("")+replies+'</div>';
+   return '<div class="dlg ts-bubble__thread">'+compHtml("bubble",{chat:"person",who:who,text:L(ln[0]||"")})+compHtml("bubble",{chat:"visitor",who:you,text:L(ln[1]||"")})+replies+'</div>'},
  "gallery":function(b){var all=kopt("gallery","from")==="all",gw=kindWords(b,"gallery"),pt=b&&b.point||null;return galleryHtml(kstyle("gallery","carousel"),{imgs:gw.imgs||galleryPics(pt),point:pt||""},true)+'<div class="fmt">'+esc(fmt(TXT("gallery_count"),all?9:gw.n||4))+(gw.cap?" · "+esc(L(gw.cap)):"")+(all?" · "+esc(L(T("every picture on the card","todas as imagens do cartão"))):"")+'</div>'},
  "before_after":function(b){return renderEl("before_after",kstyle("before_after","before_after"),b&&b.c||{},0,true)},
  "hotspot_image":function(b){return renderEl("hotspot",kstyle("hotspot_image","hotspot"),{spots:kindWords(b,"hotspot_image").spots},0,true)},
@@ -284,15 +318,32 @@ var KPREV={
    return '<div class="fbk" data-chosen="'+esc(id)+'"><b class="kq__q">'+TXH("feedback_thumbs_question")+'</b>'+compHtml("choice",{layout:"tf",items:[{text:"\uD83D\uDC4D "+TXT("feedback_thumb_up"),attrs:' data-pick="0"'},{text:"\uD83D\uDC4E "+TXT("feedback_thumb_down"),attrs:' data-pick="1"'}],sel:sel})+done+'</div>'},
  "place_in_ar":function(){return '<div class="placear">'+compHtml("media",{cls:"arstill",bg:mediaSrc("media:paco_gallery_1"),wide:true})+'<button type="button" class="arfocal">'+TXH("place_in_ar_button")+'</button><small>'+TXH("place_in_ar_not_localised")+'</small></div>'},
  "wall_locator":function(){return wallLocatorHtml(kopt("wall_locator","look"))},
- "today_map":function(){var h=kopt("today_map","look")==="thennow"?'<div class="tnmap"><div><small>'+TXH("today_map_then")+'</small>'+tilePic("media:paco_gallery_3")+'</div><div><small>'+TXH("today_map_now")+'</small>'+renderEl("map",defStyle("map"),{},0,true)+'</div></div>':renderEl("map",defStyle("map"),{},0,true);
-   return h+'<div class="fmt">'+esc(fmt(TXT("today_map_coordinates"),"38.7075","-9.1364"))+'</div>'},
- "related":function(){var pts=relatedPlaces(kopt("related","from")).map(function(p){return L(p.name)});
-   if(kopt("related","look")==="next")return '<div class="nextalong">'+tilePic("media:paco_gallery_2")+'<div><small>'+esc(L(T("Next along the wall","A seguir na parede")))+'</small><b>'+esc(pts[0])+'</b></div><em>&#8250;</em></div>';
-   return hstrip(pts.map(function(p,i){return'<div class="rcard">'+tilePic(["media:paco_gallery_1","media:paco_gallery_2","media:paco_before_1755"][i%3])+'<b>'+esc(p)+'</b></div>'}))},
- "sources":function(){var conf=kopt("sources","look")==="confidence",r=[["Ayres de Carvalho, D. João V e a arte do seu tempo, 1962","v"],["Kubler, Portuguese Plain Architecture, 1972","d"]];
-   return '<ul class="srcs">'+r.map(function(x){return'<li>'+esc(x[0])+(conf?' '+compHtml("badge",{text:TXT(x[1]==="v"?"sources_verified":"sources_draft"),tone:x[1]==="v"?"accent":"soft"}):"")+'</li>'}).join("")+'</ul><div class="fmt">'+esc(L(T("6 sources","6 fontes")))+'</div>'},
+ /* Today Map (P6.3, "where it stands today"): the map edge to edge, then the place in words, never coordinates: its name on the display
+    face, its area, where the lost place stood; the coordinates only build the directions (the Open Row). Then and now: the wall's place
+    beside today's. Unity: TodayMapBlockView, MapElement and the place's words (the POI's today fields) */
+ "today_map":function(b){var w=kindWords(b,"today_map"),h=kopt("today_map","look")==="thennow"?'<div class="tnmap"><div><small>'+TXH("today_map_then")+'</small>'+tilePic("media:paco_gallery_3")+'</div><div><small>'+TXH("today_map_now")+'</small>'+renderEl("map",defStyle("map"),{},0,true)+'</div></div>':'<div class="tmap__map">'+renderEl("map",defStyle("map"),{},0,true)+'</div>';
+   return h+'<div class="tmap__words">'+compHtml("type",{role:"eyebrow",text:L(w.area||""),hook:"tmap__area"})+'<b class="tmap__place">'+esc(L(w.place||""))+'</b>'+(w.stood?'<p class="tmap__stood">'+esc(L(w.stood))+'</p>':"")+'</div>'},
+ /* Related (P6.3, "around it on the wall"): the wall's places (relatedPlaces, by their names in the visitor's language), Picture cards by
+    default: each a picture with its category's symbol on a disc at its corner (Marker Config › 2.1), its category as the eyebrow and its
+    name on the display face, on a strip that snaps (M1); List: one row a place (the List component); Next along the wall: one large card */
+ "related":function(){var ps=relatedPlaces(kopt("related","from")),lk=kopt("related","look"),pic=function(i){return["media:paco_gallery_1","media:paco_gallery_2","media:paco_before_1755"][i%3]};
+   if(lk==="next"){var p0=ps[0];return '<div class="nextalong">'+tilePic(pic(1))+'<div><small>'+esc(L(T("Next along the wall","A seguir na parede")))+'</small><b>'+esc(p0?L(p0.name):"")+'</b></div>'+uiIcon("chev")+'</div>'}
+   if(lk==="list")return compHtml("list",{rows:ps.map(function(p){var c=wallCat(p);return{lead:{icon:c.symbol},title:L(p.name),line:L(c.name),trail:{chev:1},attrs:' data-rel="'+esc(p.id)+'"'}})});
+   return '<div class="hstrip rel" data-follow>'+ps.map(function(p,i){var c=wallCat(p);return'<div class="rel__card'+(i?"":" is-at")+'" data-rel="'+esc(p.id)+'"><div class="rel__pic">'+tilePic(pic(i))+'<span class="rel__sym" data-cat="'+esc(c.key)+'">'+uiIcon(c.symbol)+'</span></div>'+
+     compHtml("type",{role:"eyebrow",text:L(c.name),hook:"rel__cat"})+'<b class="rel__name">'+esc(L(p.name))+'</b></div>'}).join("")+'</div>'},
+ /* Sources (P6.3, "the editorial footnote"): Footnotes by default: numbered as a book's notes (the numerals face), the author in small
+    capitals, the title in italics, the year; a tap on one marks it chosen (M2: ui.chosen, the List's selected row) and says what the card
+    took from it. List and With confidence (Verified / Draft badges) stay. Unity: SourcesBlockView on ListRowView */
+ "sources":function(b){var lk=kopt("sources","look"),w=kindWords(b,"sources"),r=w.list||[],id=b&&b.id||"src",sel=chosenOf(id),more='<div class="fmt">'+esc(fmt(L(T("{0} sources","{0} fontes")),w.n||r.length))+'</div>';
+   if(lk!=="notes"){var conf=lk==="confidence";return '<ul class="srcs">'+r.map(function(x){return'<li>'+esc(x.author+", "+x.title+", "+x.year)+(conf?' '+compHtml("badge",{text:TXT(x.conf==="v"?"sources_verified":"sources_draft"),tone:x.conf==="v"?"accent":"soft"}):"")+'</li>'}).join("")+'</ul>'+more}
+   return '<div class="srcn" data-chosen="'+esc(id)+'">'+compHtml("list",{dividers:"full",rows:r.map(function(x,i){return{button:true,chosen:i===sel,hook:"srcn__note",attrs:' data-pick="'+i+'"',
+     titleHtml:'<span class="srcn__n">'+(i+1)+'</span><span class="srcn__author">'+esc(x.author)+'</span>, <i class="srcn__title">'+esc(x.title)+'</i>, <span class="srcn__year">'+esc(x.year)+'</span>',line:i===sel&&x.use?L(x.use):""}})})+more+'</div>'},
+ /* Contents (P6.3, "a calm way to jump"): the card's sections as List rows, each led by its icon in its own colour, its name, how much of
+    it is read and a chevron; a tap jumps there as the bar does (cardJumpTo). Every block: one row a block, its read tick. Unity:
+    ListRowView rows (nav-contents__row folded in), the section's icon tile tinted by its family */
  "nav_contents":function(){var runs=cardRuns(),ev=kopt("nav_contents","rows")==="every",tk=kopt("nav_contents","ticks")==="true";
-   return '<div class="cblock">'+(ev?D.poi.card.slice(0,6).map(function(b,j){return'<div>'+esc(kindName(b.kind))+(tk&&j<2?' <em>&#10003;</em>':"")+'</div>'}).join(""):runs.map(function(r,k){return'<div><b>'+esc(L(r.sec.name))+'</b> <span>'+esc(fmt(TXT("nav_contents_section_read"),tk&&k===0?1:0,r.blocks.length))+'</span></div>'}).join(""))+'</div>'}};
+   if(ev)return compHtml("list",{hook:"cblock",rows:D.poi.card.slice(0,6).map(function(b,j){return{title:kindName(b.kind),tick:tk?"end":"",read:tk&&j<2,button:true,attrs:' data-jumpsec="'+esc(grpOf(b))+'"'}})});
+   return compHtml("list",{hook:"cblock",rows:runs.map(function(r,k){return{lead:{icon:r.sec.icon},title:L(r.sec.name),trail:{meta:fmt(TXT("nav_contents_section_read"),tk&&k===0?1:0,r.blocks.length),chev:1},button:true,attrs:' data-jumpsec="'+esc(r.sec.id)+'" style="--fam:var(--ts-family-'+esc(r.sec.colour||"about")+')"'}})})}};
 on("blockPreviewHtml.answer",function(b,i){var bd=D.card.blockDefs[b.kind]||{},f=KPREV[b.kind];if(b.tap==="page"&&nestHasBlock(b))b=Object.assign({},b,{tap:"orow"});
   /* the Header is the card's hero (cardScreen), never an item of the body: no empty item under it (P6.2) */
   if(b.kind==="header")return"";
@@ -335,6 +386,8 @@ on("modelSig.before",function(cx){var keep=ui.view,pk=ui.pageKind,look=D.card.se
 var FOCUS8={s5viewer:["viewer",".viewer .vtop"],s5player:["kpage",".vplayer"],s5chip:["main",".hero"]};Object.keys(FOCUS8).forEach(function(k){FOCUS[k]=FOCUS8[k]});
 ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||d.dataset.fo!=="s5player"||!d.open)return;ui.pageKind="video"},true);
 /* block thumbnails: the kind's own preview, where it has one */
+/* the Header's (P6.3): the card's hero in small, its picture and its title (it has no preview of its own: it is the card's top) */
+on("libThumb.answer",function(name){if(name!=="header")return;return noBtn('<div class="thumb cv '+themeClasses()+'"><div class="tin"><div class="bprev hthumb">'+compHtml("media",{pic:'<img alt="" src="'+mediaSrc(D.poi.hero.pic)+'">',fill:true})+'<b class="hthumb__t">'+esc(L(D.poi.hero.title))+'</b></div></div></div>')});
 on("libThumb.answer",function(name){var f=KPREV[name];if(!f||name==="quick_facts")return;var h;try{h=f({kind:name,id:"thumb"})}catch(e){return}return noBtn('<div class="thumb cv '+themeClasses()+'"><div class="tin"><div class="bprev">'+h+'</div></div></div>')});
 /* ----- the hero keeps one action: the guide button (the Listen pill left; the Audio Guide block plays the audio) ----- */
 KOPT.header=KOPT.header.filter(function(o){return o[0]!=="listen"});delete D.card.blockDefs.header.o.listen;

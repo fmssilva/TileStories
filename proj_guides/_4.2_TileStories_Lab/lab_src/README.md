@@ -78,7 +78,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   button, input, icon drawing, progress; call 65 a), fails the build; `tools/block_ratchet.json` holds the
   kinds not rebuilt yet, a count that only goes down: `--lower`, `--list`), the lists' check (`tools/vocab_check.js`, call 72: a block,
   card, media, screen or world module keeping a copy of a wall list (a category's, a level's or a condition step's key, words or colour)
-  fails the build, named by file and line; the lists' one home is `src/world/places.js`) and the Unity lint (`tools/unity_lint.py`, a
+  fails the build, named by file and line; the lists' one home is `src/world/places.js`), the Editor's in-place check
+  (`tools/inplace_check.js`, call 75 d: an Editor drawing that draws a list twice, a table's rows and its foldouts, fails, named; 0
+  allowed) and the Unity lint (`tools/unity_lint.py`, a
   ratchet per CSS file in `tools/unity_lint_ratchet.json`; it skips `LAB ONLY` regions, the Lab's chrome never goes to Unity, and reads
   `DATA`; a rule that names its Unity path in a tag is not an item: `unity: sprite` on a blurred shadow, a drop-shadow filter, a dashed
   border or an outline, `unity: ramp` on a gradient, `tween:` on a `@keyframes`, `unity: inherits` on `inherit`, and `outline:none` draws
@@ -911,6 +913,18 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
     `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
     ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
+    `tests/test12g.js` (about 4 min): merge P6.3, the Stories, Visit and Navigation blocks designed anew, the vocabularies' loose ends
+    (call 75 a, b) and the Editor edited in place (call 75 d), by real input on the demo card and the Editor's own controls (`card/blocks.js`,
+    `card/hero.js`, `card/contents.js`, `components/lists.js`, `components/talk.js`, `world/places.js`, `world/world.js`, `editor/*`,
+    `tools/inplace_check.js`): [timeline] Rail of pictures, the dates' numerals, the snap, a real swipe moves the lit dot; [dialogue] Bubble
+    and Chip components, the visitor's bubble hugging its words in the accent; [map] the place in words, never coordinates; [related] PT
+    names, each place's 2.1 symbol and category word, the snap; [info] one column of values, See more / See less by a real tap, the trace
+    after a redraw; [sources] a real tap marks a footnote chosen and says what it gave; [contents] List rows that jump by a real tap; [badge]
+    a step's Colour (a real pick) reaches the marker's disc and Status's badge, every symbol 4.5:1 on its disc in the four looks; [status]
+    the place's own condition; [header] the 2.1 symbol and words, a real edit of 2.1 reaches it; [lost] Lost's own faint, broken ring;
+    [inplace] the check on the tree and on a copy, no tables on 2.1 / 2.4 / 3.3.7 / 8.1, 4.3's Section row moves a block and 4.2 links it;
+    [embed] Ends with and the embedded quiz's words typed in 3.3.7 reach the phone. `MUTATE=1` or one of `timeline|dialogue|map|related|
+    info|sources|contents|badge|status|header|lost|inplace|embed` turns its section red.
     `tests/test12f.js` (about 2.5 min): merge P6.2v (call 72), the wall's vocabularies, by real input on the Editor's own controls
     (`world/places.js`, `world/world.js`, `card/blocks.js`, `editor/world-rows.js`, `world/on-tap.js`, `screen/explore.js`, `screen/main.js`,
     `tools/vocab_check.js`): [one] a category's symbol (its select) and words (typed) on 2.1 reach the wall's marker, On tap, the filter

@@ -4,10 +4,10 @@
 //          On tap, Explore, the filter chips and Quick Facts draw the new symbol and say the new words; an edit on 2.4 (Lost's outline and
 //          badge by their selects, its words typed) reaches the marker's ring and badge, Status and Compare and the guide's words.
 //          "Used by" links to the users and each user links back (real clicks on Go to … and on Its steps).
-// [badge]  the marker's badge counts the scale's steps: each step its own symbol (the row's), the same disc for every step (no colour per
-//          step: WALL_ART has no condition colours); + Add a step (its button) gives a sixth step the badge, the Scale and the Ring read; one Undo takes it away.
+// [badge]  the marker's badge counts the scale's steps: each step its own symbol (the row's), on a disc in its own colour (the row's colour
+//          role, call 75 a: five steps, five discs; WALL_ART keeps no condition colour); + Add a step (its button) gives a sixth step the badge, the Scale and the Ring read; one Undo takes it away.
 // [card]   Status and Compare speak the markers' language by default (As on the markers): the step's badge (its symbol), a sample of its
-//          line at the marker's dash (full for Intact, dotted for Lost), its word and the year; Compare one such row per place; the badge
+//          line at the marker's dash (full for Intact, Faint and broken for Lost), its word and the year; Compare one such row per place; the badge
 //          4.5:1 or more on its disc, nothing clipped at PT text L in the four looks; Scale and Ring (their controls) read the same table.
 // [copy]   the lists' check (tools/vocab_check.js): the tree passes; a copy of src/ where a screen keeps the steps' words, a world module a
 //          category's colour, or a block maps a step by its key fails, naming the file; a place's pick (category: "category_2") passes.
@@ -75,13 +75,13 @@ const LAB = path.join(__dirname, '..');
   const cardCond = sel => J(`[].map.call(scr.querySelectorAll('${sel} .cond'),function(e){var l=e.querySelector(".cond__lsample line"),bd=e.querySelector(".cond__badge");return{look:(e.className.match(/cond--(\\w+)/)||[])[1],key:e.dataset.cond,badge:bd&&bd.dataset.badge,svg:bd&&bd.innerHTML,dash:l?l.getAttribute("stroke-dasharray"):null,word:(e.querySelector(".cond__word")||{}).textContent,name:(e.querySelector(".cond__name")||{}).textContent||"",line:(e.querySelector(".cond__line")||{}).textContent||""}})`);
   const st1 = await cardCond(ss), lostSvg = (await svgOf('gone')).replace(/^<svg[^>]*>|<\/svg>$/g, '');
   const sc = await at('compare_points'), cp1 = await cardCond(sc);
-  ok('[card] Status As on the markers: Lost\'s badge (its symbol, the same glyph as the marker\'s), a dotted sample of its line at the marker\'s rhythm, its word and the year',
-    st1.length === 1 && st1[0].look === 'marker' && st1[0].badge === 'gone' && st1[0].svg.indexOf(lostSvg.slice(0, 30)) >= 0 && st1[0].dash === '0.1 3.2' && st1[0].word === 'Lost' && st1[0].line === '1755', st1);
-  ok('[card] Compare: one such row per place: its name, its step\'s badge and line (Ribeira Palace Lost dotted, Lisbon Cathedral Altered dashed 7 4) and the step\'s word',
-    cp1.length === 2 && cp1.every(c => c.look === 'marker') && cp1[0].name === 'Ribeira Palace' && cp1[0].badge === 'gone' && cp1[0].dash === '0.1 3.2' && cp1[1].name === 'Lisbon Cathedral' && cp1[1].badge === 'tilde' && cp1[1].dash === '7 4' && cp1[1].word === 'Altered', cp1);
-  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];_b.c=Object.assign({},_b.c||{},{step:"intact"});renderAll(false);""`); await W(300); ss = await at('status');
-  const st2 = await cardCond(ss); await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];delete _b.c.step;renderAll(false);""`);
-  ok('[card] Intact: the check badge and a full line (no dash)', st2[0] && st2[0].badge === 'check' && !st2[0].dash && st2[0].word === 'Intact', st2);
+  ok('[card] Status As on the markers: Lost\'s badge (its symbol, the same glyph as the marker\'s), a broken sample of its line (Lost\'s own, call 75 b) at the marker\'s rhythm, its word and the year',
+    st1.length === 1 && st1[0].look === 'marker' && st1[0].badge === 'gone' && st1[0].svg.indexOf(lostSvg.slice(0, 30)) >= 0 && st1[0].dash === '5 5 1.5 8' && st1[0].word === 'Lost' && st1[0].line === '1755', st1);
+  ok('[card] Compare: one such row per place: its name, its step\'s badge and line (Ribeira Palace Lost broken, Lisbon Cathedral Altered dashed 7 4) and the step\'s word',
+    cp1.length === 2 && cp1.every(c => c.look === 'marker') && cp1[0].name === 'Ribeira Palace' && cp1[0].badge === 'gone' && cp1[0].dash === '5 5 1.5 8' && cp1[1].name === 'Lisbon Cathedral' && cp1[1].badge === 'tilde' && cp1[1].dash === '7 4' && cp1[1].word === 'Altered', cp1);
+  await R(`placeById("ribeira_palace").status="intact";renderAll(false);""`); await W(300); ss = await at('status');
+  const st2 = await cardCond(ss); await R(`placeById("ribeira_palace").status="lost";renderAll(false);""`);
+  ok('[card] Intact (the place\'s own condition, call 75 b): the check badge and a full line (no dash)', st2[0] && st2[0].badge === 'check' && !st2[0].dash && st2[0].word === 'Intact', st2);
   // the four looks, PT at text L: the badge's glyph on its disc 4.5:1, nothing clipped, the row inside the block
   const looks = [];
   for (const [s, m] of [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']]) {
@@ -105,13 +105,13 @@ const LAB = path.join(__dirname, '..');
   await blockOpt('status', 'look', 'marker');
   tsec('card');
 
-  // ---------- [badge] the scale's steps, each its own symbol, one disc ----------
+  // ---------- [badge] the scale's steps, each its own symbol on its own colour ----------
   const steps = await J('D.wall.conditions.map(function(c){return[c.key,c.badge]})'), bs = [];
   for (const [k] of steps) bs.push(await drawn('ribeira_palace', 'pt_tiledisc', k));
   const fills = new Set(bs.map(x => x.fills.join('|'))), wa = await J('Object.keys(WALL_ART)');
   ok('[badge] the badge counts the scale\'s 5 steps: each draws its row\'s symbol (check, tilde, crack, ruins, gone), 5 different marks',
     steps.length === 5 && bs.every((x, i) => x.keys.indexOf(steps[i][1]) >= 0) && new Set(steps.map(s => s[1])).size === 5 && new Set(bs.map(x => x.url)).size === 5, { steps, keys: bs.map(x => x.keys) });
-  ok('[badge] the same disc for every step: no colour per step (the fills are the same; WALL_ART keeps no condition colour)', fills.size === 1 && !wa.some(k => /intact|partial|destroyed|lost|unknown/.test(k)), { fills: [...fills].map(f => f.slice(0, 120)), wa });
+  ok('[badge] each step its own disc colour, its row\'s colour role (call 75 a: five steps, five fills; WALL_ART keeps no condition colour)', fills.size === 5 && !wa.some(k => /intact|partial|destroyed|lost|unknown/.test(k)), { fills: [...fills].map(f => f.slice(0, 120)), wa });
   // + Add a step (its button): a sixth step the badge, the Scale and the Ring read
   await openEd('global', ['n:2.4', 'cond:table']);
   const add = p.locator('#ed [data-vocab="add|conditions"]').first(); await add.scrollIntoViewIfNeeded(); await add.click(); await W(500);
@@ -170,7 +170,7 @@ const LAB = path.join(__dirname, '..');
     ['tap:looks', 'ap:explore', 'ap:main'].every(k => (backs[k] || []).indexOf('2.1|cat:table') >= 0) && (backs['mk:looks'] || []).indexOf('2.1|cat:table') >= 0 && (backs['mk:looks'] || []).indexOf('2.4|cond:table') >= 0, { catUsers, backs });
   tsec('one');
   // back to the shipped lists for [facts]
-  await R('D.wall.cats[0].symbol="crown";D.wall.cats[0].name.en="Royal Government";D.wall.conditions[4].line="dotted";D.wall.conditions[4].badge="gone";D.wall.conditions[4].name.en="Lost";renderAll(false);""');
+  await R('D.wall.cats[0].symbol="crown";D.wall.cats[0].name.en="Royal Government";D.wall.conditions[4].line="broken";D.wall.conditions[4].badge="gone";D.wall.conditions[4].name.en="Lost";renderAll(false);""');
 
   // ---------- [facts] Quick Facts and Related read the real lists ----------
   await blockOpt('quick_facts', 'cat', 'catlevel');
@@ -180,7 +180,7 @@ const LAB = path.join(__dirname, '..');
   const qSays = await J(`blockSays(LAB.demoCard.filter(function(x){return x.kind==="quick_facts"})[0],"pt").cat`);
   ok('[facts] Category and level (its control): the place\'s category from 2.1 with its symbol and its level\'s name from 2.2: "Royal Government · Hub", PT "Governo real · Centro"; never "Level 1" nor demo words; the guide says it too',
     fEN && fEN.label === 'Category' && fEN.value === 'Royal Government · Hub' && fEN.svg.indexOf(crown) >= 0 && fPT && fPT.value === 'Governo real · Centro' && !/Level 1|Nível 1|Royal palace|Palácio real/.test(fEN.all + fPT.all) && qSays && qSays[1] === 'Governo real', { fEN, fPT, qSays });
-  const rel = async from => { await blockOpt('related', 'from', from); await demo(); const s = await at('related'); return J(`[].map.call(scr.querySelectorAll('${s} .rcard b'),function(b){return b.textContent})`) };
+  const rel = async from => { await blockOpt('related', 'from', from); await demo(); const s = await at('related'); return J(`[].map.call(scr.querySelectorAll('${s} .rel__name'),function(b){return b.textContent})`) };
   const rCat = await rel('category'), rNear = await rel('nearest'), rHand = await rel('hand');
   await prof('premium', 'light', 'en'); const rCatEN = await rel('category');
   const wantNear = await J(`(function(){var me=placeById("ribeira_palace");return D.wall.pois.filter(function(p){return p!==me}).sort(function(a,b){return Math.hypot(a.pos.x-me.pos.x,a.pos.y-me.pos.y)-Math.hypot(b.pos.x-me.pos.x,b.pos.y-me.pos.y)}).slice(0,3).map(function(p){return p.name.pt})})()`);

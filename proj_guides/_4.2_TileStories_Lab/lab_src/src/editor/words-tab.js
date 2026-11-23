@@ -36,7 +36,7 @@ function locCellEmpty(r,c){var e=function(l){var v=scopeWordCell(r.w,{lang:l,aud
 /* every empty word cell of the wall (the scope bar's "⚠ n empty"): [{lang, audience, go, name, ref}], each a link to its row on its options */
 function wordsEmptyAll(){var out=[];locRefs().forEach(function(r){locCells(r).forEach(function(c){if(locCellEmpty(r,c))out.push({lang:c.lang,audience:c.audience,go:r.go,ref:r.ref,name:r.where+" › "+r.label})})});return out}
 function goLoc(go){var p=go.split(":");if(p[0]==="node"){edGoNode(p.slice(1).join(":"));return}if(p[0]==="row"){var fr=edFindRow(p.slice(1).join(":")+"."+kWordsLang());if(!fr||!edOpenRow(fr))renderAll(true);return}if(p[0]==="sec"){goOwner("s2");ui.op["sec:"+p[1]]=true;renderEditor();return}
-  if(p[0]==="story"){ui.tab="places";ui.op.mpages=true;ui.op["pg:story"]=true;ui.sel.page="story";ui.sel.row=p[1];renderEditor();show("story","r:"+p[1]);return}
+  if(p[0]==="story"){var sb=D.poi.card.filter(function(x){return x.kind==="story"})[0];ui.tab="places";ui.op.mcard=true;if(sb)ui.op["cb:"+sb.id]=true;ui.op["pg:story"]=true;ui.op["sr:"+p[1]]=true;ui.sel.row=p[1];renderEditor();show("story","r:"+p[1]);return}
   if(p[0]==="term"){ui.tab="words";ui.sel.term=p[1];renderEditor();return}if(p[0]==="gstep"){ui.tab="places";ui.op.m3=true;ui.sel.gstep=p[1];renderEditor();return}goOwner(go)}
 function tryWord(w){w=w.trim();if(!w)return "";var t=termFor(w);
   if(!t){var near=D.wall.terms.filter(function(x){return termWords(x).some(function(y){return y.toLowerCase().indexOf(w.toLowerCase())>=0})});
@@ -61,7 +61,7 @@ function termPageEditor(t){var h='<div class="sub2">Its page (optional) · opene
   t.page.forEach(function(r,i){h+='<tr><td class="uses">'+(i+1)+'</td><td><span class="kicon">'+KIND[r.kind].ab+'</span>'+KIND[r.kind].n+'</td><td style="white-space:normal">'+fieldsFor(r.kind,r.c,"termpage:"+t.id+":"+i)+'</td><td><button class="del" type="button" data-tprm="'+t.id+'|'+i+'">&#128465;</button></td></tr>'});
   return h+'</tbody></table><div class="btnrow">'+["paragraph","picture","carousel","video","pull_quote","before_after"].map(function(k){return'<button class="ubtn sm" type="button" data-tpadd="'+t.id+'|'+k+'">+ '+KIND[k].n+'</button>'}).join("")+'</div>'}
 function edWords(){var h="";
-  var lg=wordsLangTable()+wordsLangRows()+
+  var lg=note("One foldout per language: its line shows its code, name, locale, role and whether it is ready for visitors; open it to set its locale, move it or delete it.")+wordsLangFolds()+
    row("Fallback language",pseg("D.wall.langs.fallback",langCodes(),langCodes().map(function(c){return c.toUpperCase()})),"The language the phone opens in when the visitor's is not one of the wall's. An empty word shows nothing in any language: the Editor marks it ⚠.")+
    edRefRow("Opens in","D.wall.langs.opensIn","1.1","ap:defaults")+
    (D.wall.langs.opensIn!=="fallback"?row("Same language, another region",pseg("D.wall.langs.near",["use","fallback"],["Use it","The fallback"]),"A phone in the same language but another region (a Brazilian phone, the wall in European Portuguese): Use it (Portuguese reads better than English for that visitor) or The fallback.",true):"")+
@@ -69,14 +69,15 @@ function edWords(){var h="";
    '<div class="note">A new language adds a box to every text of every part, every content field and every term, all empty (the visitor in it sees nothing there until they are written; each shows its ⚠), and a column to the Texts check.</div>';
   h+=fo("w1",'Languages <span class="sub">· the wall\'s languages, for every text</span>',["ext","EXTENDED"],lg,1);
   var tb='<div class="note">One row = one idea. Its words are equal in the search: a point holding any of them is found by all of them (Synonym Groups). A row with a definition is also a glossary term: a card text that writes <code>[[any of its words]]</code> shows it underlined, and a tap shows the definition. A term may have its own small page, built from the same elements as a block\'s page (Read more). The Guide\'s Ask reads the same rows.</div>'+
-   '<table class="tbl"><thead><tr><th style="width:34%">Words</th><th>Definition ('+langNow().lang.toUpperCase()+')</th><th style="width:170px">Used by</th></tr></thead><tbody>';
+   '';
+  /* one foldout per term (call 75 d, edit in place): its line its words, its definition and who uses it; opened, its fields */
   D.wall.terms.forEach(function(t){var u=termUses(t),def=L(t.def),ws=termWords(t);
-    tb+='<tr class="pick'+(ui.sel.term===t.id?" sel":"")+'" data-termpick="'+t.id+'"><td><b>'+esc(ws[0]||"(empty)")+'</b>'+(ws.length>1?' <span class="uses">· '+esc(ws.slice(1).join(", "))+'</span>':'')+'</td><td class="uses">'+(def?esc(def):"— (search only)")+'</td><td class="used"><span class="chip2">Search</span>'+(def?'<span class="chip2'+(u.n?'':' off')+'">Card · '+u.rows.length+'</span>':'')+(t.page.length?'<span class="chip2">Page</span>':'')+'<span class="chip2">Guide</span></td></tr>';
-    if(ui.sel.term===t.id||LAB.ownAll)tb+='<tr class="slot"><td colspan="3"><div class="fields">'+row("Words",kField('data-term="'+t.id+'|words" value="'+esc(t.words)+'"'),"Comma-separated, in any language. The first is the row's name; every word links and searches alike.")+
+    tb+=fo("term:"+t.id,'<b>'+esc(ws[0]||"(empty)")+'</b>'+(ws.length>1?' <span class="uses">· '+esc(ws.slice(1).join(", "))+'</span>':'')+' <span class="sub">· '+(def?esc(def.slice(0,60))+(def.length>60?"…":""):"search only")+'</span> <span class="used"><span class="chip2">Search</span>'+(def?'<span class="chip2'+(u.n?'':' off')+'">Card · '+u.rows.length+'</span>':'')+(t.page.length?'<span class="chip2">Page</span>':'')+'<span class="chip2">Guide</span></span>',null,
+      '<div class="fields">'+row("Words",kField('data-term="'+t.id+'|words" value="'+esc(t.words)+'"'),"Comma-separated, in any language. The first is the row's name; every word links and searches alike.")+
       row("Definition",kWords(t.def,function(l){return'data-term="'+t.id+'|def|'+l+'"'},{rows:2,kind:"optional"}),"What a tap on the underlined word shows, in the bar's language. Empty in every language: the row is for the search only.")+
       (L(t.def)?termPageEditor(t):'')+
-      '<div class="btnrow"><button class="del" type="button" data-termdel="'+t.id+'" '+(u.n?'disabled title="A card text still links it"':'')+'>Delete</button></div></div></td></tr>'});
-  tb+='</tbody></table><div class="btnrow"><button class="ubtn sm" type="button" data-termadd="1">+ Add term</button></div>'+
+      '<div class="btnrow"><button class="del" type="button" data-termdel="'+t.id+'" '+(u.n?'disabled title="A card text still links it"':'')+'>Delete</button></div></div>',2,ui.sel.term===t.id)});
+  tb+='<div class="btnrow"><button class="ubtn sm" type="button" data-termadd="1">+ Add term</button></div>'+
    row("Try a word",kField('data-termtry="1" placeholder="e.g. corner tower"'),"Shows what the search, the card and the Guide do with it.")+'<div class="note" id="termtry" aria-live="polite"></div>';
   h+=fo("w2",'Terms <span class="sub">· the glossary and the search\'s synonyms, one list</span>',["new","NEW"],tb,1);
   var refs=locRefs(),miss=wordsEmptyAll().length,uiN=refs.filter(function(r){return r.kind==="Interface"}).length;
@@ -89,16 +90,18 @@ function edWords(){var h="";
   return pipe("edWords.html",h)}
 /* ----- 1 · Languages: the wall's languages (services/language.js holds D.wall.langs and resolves the language now) ----- */
 // The table: code, name, locale, role, order and delete (the first two stay)
-function wordsLangTable(){return'<table class="tbl"><thead><tr><th style="width:60px">Code</th><th>Name</th><th style="width:76px">Locale</th><th style="width:90px">Role</th><th style="width:84px"></th></tr></thead><tbody>'+
-  D.wall.langs.list.map(function(l,i){return'<tr><td><b>'+esc(l.code.toUpperCase())+'</b></td><td>'+esc(l.name)+'</td><td class="uses">'+esc(langLocaleOf(l))+'</td><td class="uses">'+(l.code===D.wall.langs.fallback?"fallback":"")+'</td><td>'+
-    '<button class="del" type="button" data-lmove="'+i+'|-1" aria-label="Up">^</button><button class="del" type="button" data-lmove="'+i+'|1" aria-label="Down">v</button>'+(i>1?'<button class="del" type="button" data-langdel="'+esc(l.code)+'" aria-label="Delete">&#128465;</button>':'')+'</td></tr>'}).join("")+'</tbody></table>'}
-// Per language: its locale (the voices, speech recognition, the AI and the numbers read it) and whether it is ready for visitors
-function wordsLangRows(){return langsOffered().map(function(o,i){var c=o.code.toUpperCase(),miss=[];
-    if(o.words.have<o.words.all)miss.push("words "+o.words.have+" of "+o.words.all);if(!o.voices.some(function(v){return v.have===v.all&&v.all>0}))miss.push("no recorded voice covers it");if(o.pack.length)miss.push("no grammar pack");
-    var det="Words "+o.words.have+" of "+o.words.all+" · voice: "+(o.voices.length?o.voices.map(function(v){return v.name+" "+v.have+" of "+v.all}).join(", "):"no recorded set")+
-      " · grammar pack: "+(o.pack.length?"none ("+o.pack.length+" rules: the automatic tour speaks in plain sentences)":"yes");
-    return row(c+" · its locale",psel("D.wall.langs.list."+i+".locale",langLocales(o.code).map(function(x){return[x,x]})),"The language's region (BCP-47): the phone's voice speaks with its accent, speech recognition hears it, the AI answers in it, numbers are written its way (1.5× or 1,5×). The phone's language matches it exactly first.",true)+
-      row(c+" · ready for visitors",(miss.length?badge("bro","Not ready"):badge("new","Ready"))+' <span class="uses langready">'+esc(det)+'</span>',"Read only: every word has this language, a voice set offered to visitors covers every line in it, and its grammar pack exists (a point's name in a sentence, the automatic tour's dates and facts). A language without a pack speaks the plain form, never English's rules."+(o.pack.length?" Missing: "+o.pack.map(function(p){return p.what}).join("; ")+".":""),true)}).join("")}
+/* 8.1's languages (call 75 d, edit in place): one foldout per language, its line the table's (its code, name, locale, role and whether it
+   is ready for visitors); opened, its locale (the voices, speech recognition, the AI and the numbers read it), what it still misses, and
+   Earlier / Later / Delete. Unity: WallConfigData's languages, a ReorderableList */
+function wordsLangFolds(){var off={};langsOffered().forEach(function(o,i){off[o.code]={o:o,i:i}});
+  return D.wall.langs.list.map(function(l,i){var c=l.code.toUpperCase(),of=off[l.code],o=of&&of.o,miss=[];
+    if(o){if(o.words.have<o.words.all)miss.push("words "+o.words.have+" of "+o.words.all);if(!o.voices.some(function(v){return v.have===v.all&&v.all>0}))miss.push("no recorded voice covers it");if(o.pack.length)miss.push("no grammar pack")}
+    var ready=o?(miss.length?badge("bro","Not ready"):badge("new","Ready")):"";
+    return fo("lang:"+l.code,'<b>'+esc(c)+'</b> '+esc(l.name)+' <span class="uses">· '+esc(langLocaleOf(l))+(l.code===D.wall.langs.fallback?" · fallback":"")+'</span> '+ready,null,function(){
+      var det=o?"Words "+o.words.have+" of "+o.words.all+" · voice: "+(o.voices.length?o.voices.map(function(v){return v.name+" "+v.have+" of "+v.all}).join(", "):"no recorded set")+" · grammar pack: "+(o.pack.length?"none ("+o.pack.length+" rules: the automatic tour speaks in plain sentences)":"yes"):"";
+      return row("Locale",psel("D.wall.langs.list."+i+".locale",langLocales(l.code).map(function(x){return[x,x]})),"The language's region (BCP-47): the phone's voice speaks with its accent, speech recognition hears it, the AI answers in it, numbers are written its way (1.5× or 1,5×). The phone's language matches it exactly first.")+
+        (o?row("Ready for visitors",ready+' <span class="uses langready">'+esc(det)+'</span>',"Read only: every word has this language, a voice set offered to visitors covers every line in it, and its grammar pack exists (a point's name in a sentence, the automatic tour's dates and facts). A language without a pack speaks the plain form, never English's rules."+(o.pack.length?" Missing: "+o.pack.map(function(p){return p.what}).join("; ")+".":"")):"")+
+        '<div class="btnrow"><button class="del" type="button" data-lmove="'+i+'|-1">&#8593; Earlier</button><button class="del" type="button" data-lmove="'+i+'|1">&#8595; Later</button>'+(i>1?'<button class="del" type="button" data-langdel="'+esc(l.code)+'">Delete</button>':'')+'</div>'},2)}).join("")}
 /* the Texts check's App texts (an app's own block kinds), each word back to the framework's wording (↺) */
 on("txRows.answer",function(){if(ui.txf==="app")return '<tr><td colspan="9" class="uses">This wall\'s app adds no blocks of its own. An app\'s own block kinds bring their words here, each on its block.</td></tr>'});
 var TXDEF=JSON.parse(TX0);

@@ -3,9 +3,11 @@ setOverlay("contents",false);
 /* a tap on the bar: the merged jump rule, and More (registered on the document so it runs before the older handlers) */
 document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t)||ui.view!=="main")return;
   if(t.closest("#navbar [data-navmore]")){e.stopPropagation();setOverlay("contents",true);renderPhone(true);return}
-  var it=t.closest("#navbar [data-navsec]");if(!it)return;e.stopPropagation();var id=it.dataset.navsec;feedback("jump");ui.activeSec=id;ui.openSecs[id]=true;
+  var it=t.closest("#navbar [data-navsec]");if(!it)return;e.stopPropagation();cardJumpTo(it.dataset.navsec)},true);
+/* a jump to a section (the bar's item, a Contents block's row): the merged jump rule, Card Controls › Jumps (its motion, the stop it opens to) */
+function cardJumpTo(id){feedback("jump");ui.activeSec=id;ui.openSecs[id]=true;
   if(D.card.ctl.jump.opens==="full")sheetTo("full");renderPhone(true);
-  var el=scr.querySelector('[data-ref="sec:'+id+'"]');if(el)scr.scrollTo({top:el.offsetTop-60,behavior:D.card.ctl.jump.motion==="smooth"?scrollBehavior():"auto"})},true);
+  var el=scr.querySelector('[data-ref="sec:'+id+'"]');if(el)scr.scrollTo({top:el.offsetTop-60,behavior:D.card.ctl.jump.motion==="smooth"?scrollBehavior():"auto"})}
 /* the Contents sheet: the sheet component at Full (its head with a close button), the filter chips' row, the list of sections and blocks
    (their reading time, the read ticks at the row's start, F11); Detail Card › 4.6 › Contents sheet (D.card.ctl.contents) */
 function contentsSheet(){var c=D.card.ctl.contents,runs=cardRuns();if(!c.on)return "";

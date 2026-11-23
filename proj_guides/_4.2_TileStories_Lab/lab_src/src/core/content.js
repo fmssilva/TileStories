@@ -51,12 +51,21 @@ var KWORDS={
    why:T("Manuel I moved the court to the river around 1500.","D. Manuel I mudou a corte para o rio por volta de 1500."),
    more:[{q:T("What stood at the palace's corner, over the water?","O que se erguia no canto do paço, sobre a água?"),choices:[T("The Torreão","O Torreão"),T("The opera house","A ópera"),T("The royal chapel","A capela real")],ok:0,why:T("The Torreão, the corner tower, rose in the 1580s.","O Torreão, a torre do canto, ergueu-se nos anos 1580.")},
      {q:T("In which year was the palace lost?","Em que ano se perdeu o paço?"),choices:["1580","1755","1807"],ok:1,why:T("The earthquake, the fire and the tsunami of 1 November 1755.","O terramoto, o incêndio e o maremoto de 1 de novembro de 1755.")}]},
- "practical_info":{rows:[[T("Where","Onde"),T("Praça do Comércio","Praça do Comércio")],[T("Today","Hoje"),T("An open square, always","Praça aberta, sempre")],[T("Metro","Metro"),T("Terreiro do Paço","Terreiro do Paço")]]},
+ /* each row: its label, its value, its UI icon (P6.3: a row leads with its symbol, the values line up in one column) */
+ "practical_info":{rows:[[T("Where","Onde"),T("Praça do Comércio","Praça do Comércio"),"compass"],[T("Today","Hoje"),T("An open square, always","Praça aberta, sempre"),"eye"],[T("Metro","Metro"),T("Terreiro do Paço","Terreiro do Paço"),"tour"]]},
  "timeline":{events:[["c. 1500",T("The court moves to the river","A corte muda-se para o rio"),"media:paco_gallery_3"],["1580s",T("The Torreão rises","Ergue-se o Torreão"),"media:paco_before_1755"],["1755",T("Earthquake, fire and tsunami","Terramoto, incêndio e maremoto"),"media:paco_gallery_1"]],now:T("The Praça do Comércio","A Praça do Comércio")},
  "gallery":{cap:T("The square through three centuries.","A praça ao longo de três séculos."),n:4},
- "dialogue":{lines:[T("Your Majesty, the river front is finished.","Majestade, a frente do rio está concluída."),T("And the tower?","E o torreão?")]},
+ /* a scene: who speaks the first line (the visitor answers as You), the lines, and the visitor's replies (P6.3) */
+ "dialogue":{who:T("The master builder","O mestre de obras"),lines:[T("Your Majesty, the river front is finished.","Majestade, a frente do rio está concluída."),T("And the tower?","E o torreão?")],
+   replies:[T("Ask about the opera","Perguntar pela ópera")]},
+ /* where the place is today, in words (P6.3: a visitor never reads coordinates; they only build the directions link) */
+ "today_map":{place:T("Praça do Comércio","Praça do Comércio"),area:T("Baixa, Lisbon","Baixa, Lisboa"),
+   stood:T("The palace stood on the west side of the square, along the river.","O paço ficava no lado poente da praça, ao longo do rio."),geo:[38.7075,-9.1364]},
+ /* the sources as an editorial footnote: author, title, year, how sure (Verified / Draft) and what the card took from each (P6.3) */
+ "sources":{n:6,list:[{author:"Ayres de Carvalho",title:"D. João V e a arte do seu tempo",year:"1962",conf:"v",use:T("The palace's rooms and its library.","As salas do paço e a sua biblioteca.")},
+   {author:"George Kubler",title:"Portuguese Plain Architecture",year:"1972",conf:"d",use:T("The river front and the Torreão.","A frente ribeirinha e o Torreão.")}]},
  "poll":{q:T("Should the opera house be rebuilt?","Devia a ópera ser reconstruída?"),choices:[T("Yes","Sim"),T("No","Não"),T("Only as a museum","Só como museu")]},
- "status":{step:"lost",year:"1755"},
+ "status":{year:"1755"},
  "compare_points":{points:[T("Ribeira Palace","Paço da Ribeira"),T("Lisbon Cathedral","Sé de Lisboa")],steps:["lost","altered"]},
  /* Related's hand-picked places, by their keys on the wall (Same category and Nearest come from the wall's places: card/blocks.js
     relatedPlaces) */

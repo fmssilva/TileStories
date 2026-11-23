@@ -62,7 +62,9 @@ ph.addEventListener("click",function(e){var t=e.target;
   /* a tap inside an embedded block (call 68) stays in it: never its host's page (H1: the host opens from its Open Row only) */
   var g=t.closest("[data-go]"),nest=t.closest("[data-nest]");if(g&&!t.closest(".kq,[data-hspot]")&&!nestKeeps(t,g)){goScreen(g.dataset.go,{draw:true});return}
   /* Expand here: the block unfolds, its Open Row says See less and its chevron turns (M2) */
-  var ex=t.closest("[data-expand]");if(ex&&!nestKeeps(t,ex)){var on=ex.classList.toggle("opened"),ow=ex.querySelector(".ts-openrow--expand .ts-openrow__words");if(ow)ow.textContent=TXT(on?"open_row_collapse":"open_row_expand");ex.setAttribute("aria-expanded",String(on));return}
+  var ex=t.closest("[data-expand]");if(ex&&!nestKeeps(t,ex)){var on=ex.classList.toggle("opened"),ow=ex.querySelector(".ts-openrow--expand .ts-openrow__words"),it=ex.closest("[data-ref^='b:']");if(ow)ow.textContent=TXT(on?"open_row_collapse":"open_row_expand");ex.setAttribute("aria-expanded",String(on));
+    /* the trace (M2, P6.3): the block stays open this visit, drawn again so */
+    if(it)(ui.opened=ui.opened||{})[it.dataset.ref.slice(2)]=on;return}
   var fl=t.closest("[data-flip]");if(fl){var fon=fl.classList.toggle("on");fl.classList.toggle("back",!fon);fl.setAttribute("aria-pressed",String(fon));return}
   if(t.closest("[data-aplay],[data-aspeed],[data-achap]")&&audioTap(t))return;
   var an=t.closest('[data-anim="tap"]');if(an){an.classList.remove("play");void an.offsetWidth;an.classList.add("play");return}

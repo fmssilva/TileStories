@@ -191,12 +191,13 @@ function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCa
      (it reads on white and on cobalt) */
   var cs=conditionStep(p.status),sh=P.status==="ring"&&cs?cs.line:null;
   if(sh){var Rr=Math.max(R*1.18,R+P.status_gap_pt*k),ring=function(){c.beginPath();if(P.shape==="tile")c.roundRect(-Rr,-Rr,2*Rr,2*Rr,Rr*0.34);else c.arc(0,0,Rr,0,7)};
-    c.setLineDash(sh.dash.map(function(v){return v*k}));c.lineCap="round";ring();c.lineWidth=3.5*k;c.strokeStyle=c32(WALL_ART.under,0.55);c.stroke();ring();c.lineWidth=2*k;c.strokeStyle=c32(WALL_ART.ink,1);c.stroke();c.setLineDash([])}
-  /* the badge: the step's own symbol (its row's badge, one of the UI icons) on a disc in the wall ink, the same disc for every step: the
-     symbol tells the step, never colour (call 72 R1: five steps, five symbols) */
-  if(P.badge&&cs){var br=Math.max(R*P.badge_ratio,8*k),bx=R*0.74,by=-R*0.74,gs=br*1.3/24;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle=c32(WALL_ART.ink,1);c.fill();
+    var fa=sh.faint?parseFloat(themeVar("--ts-alpha-faint"))||1:1;c.save();c.globalAlpha*=fa;
+    c.setLineDash(sh.dash.map(function(v){return v*k}));c.lineCap="round";ring();c.lineWidth=3.5*k;c.strokeStyle=c32(WALL_ART.under,0.55);c.stroke();ring();c.lineWidth=2*k;c.strokeStyle=c32(WALL_ART.ink,1);c.stroke();c.setLineDash([]);c.restore()}
+  /* the badge: the step's own symbol (its row's badge, one of the UI icons), white on a disc in the step's colour role (its row's colour:
+     the scale's calm green to deep red, call 75 a), so the state reads at a glance and the symbol still tells it without colour */
+  if(P.badge&&cs){var br=Math.max(R*P.badge_ratio,8*k),bx=R*0.74,by=-R*0.74,gs=br*1.3/24;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle=themeVar(cs.colour)||c32(WALL_ART.ink,1);c.fill();
     c.lineWidth=1.5*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke();c.save();c.translate(bx-12*gs,by-12*gs);c.scale(gs,gs);c.lineWidth=Math.max(1.6*k,br*0.24)/gs;c.lineCap="round";c.lineJoin="round";
-    c.strokeStyle=c32(WALL_ART.under,1);c.stroke(uiIconPath(cs.row.badge));c.restore()}
+    c.strokeStyle=themeVar("--ts-on-status")||c32(WALL_ART.white,1);c.stroke(uiIconPath(cs.row.badge));c.restore()}
   c.restore()}
 /* a label's size: the look's, never under 13 pt (the app's floor), following the text step */
 function wallLabelPt(o){var st=parseFloat(themeVar("--ts-text-step"))||1;return Math.max(13,o.label_pt*Math.min(1.35,Math.max(0.85,st)))}

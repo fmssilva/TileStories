@@ -120,6 +120,7 @@ details.fo.tagdim > summary,details.fo.tagdim > summary > .sub{color:#7E7E7E}
 .ml-kind{margin:8px 0 2px;font-weight:700;color:var(--u-dim)}
 /* the vocabularies' tables (Marker Config › 2.1, 2.4 › Condition): a row's symbol on the phone's own tokens, its colour, its outline */
 .ksym{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;background:var(--ts-surface);color:var(--ts-ink);vertical-align:middle}.ksym .ts-icon{width:16px;height:16px}
+.ksym.kbadge{border-radius:50%;background:var(--cond);color:var(--ts-on-status)}
 .kswatch{display:inline-block;width:28px;height:14px;border-radius:3px;border:1px solid var(--u-edge);vertical-align:middle}
 .kline{width:32px;height:6px;overflow:visible;vertical-align:middle}.kline line{stroke:var(--u-text);stroke-width:2;stroke-linecap:round}
 .tbl.vocab td{vertical-align:middle}

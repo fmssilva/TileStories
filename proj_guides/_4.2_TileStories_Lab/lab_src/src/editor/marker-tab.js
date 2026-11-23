@@ -1,52 +1,61 @@
 /* The Places tab (edMarker): its lists (the wall, the POIs: EDITOR_INDEX §4.3, the outline §0.1), the point's card and pages, the
    starters, the card's warnings, the preview rows. */
-/* the story page's table (the Pages foldout's body, edMarker's mpages) */
-function edMarkerV3(){var h="";
-  /* 1. the card */
-  var cb='<div class="note">The card as the visitor meets it: blocks in order, in their bar groups, each with its preview and what a tap does. The Header is set above (existing).</div><table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:80px">Preview</th><th>Block</th><th style="width:70px">Group</th><th style="width:74px"></th></tr></thead><tbody>';
-  D.poi.card.forEach(function(b,i){cb+='<tr class="pick'+(ui.sel.cblock===b.id?" sel":"")+'" data-pick="cblock" data-id="'+b.id+'"><td class="uses">'+(i+1)+'</td><td>'+cardThumb(b)+'</td><td><b>'+esc(blockKindName(b.kind))+'</b>'+(b.pattern?' <span class="uses">· '+esc((patternById(b.pattern)||{}).name||"(missing)")+'</span>':'')+'</td><td class="uses">'+esc(L(UI[b.grp]))+'</td><td>'+mv2("cmove",i)+'</td></tr>';
-    if(ui.sel.cblock===b.id){var x='<div class="fields">'+row("Group",sel("cb.grp",GROUPS.map(function(g){return[g,UI[g].en]}),b.grp),"The bar group (section) it sits in.")+
-      row("Entrance",sel("cb.enter",motionOpts("entrance",true),b.enter),"How the preview comes into view.")+
-      row("Tap",seg("cb.tap",["page","expand","nothing"],["Open its page","Expand here","Nothing"],b.tap),"What a tap on the preview does. Open its page goes to the block's full page (Pages below).")+
-      (b.tap==="page"?row("Open Row",seg("cb.orow",["plain","nudge","shine"],["Plain","Nudge","Shine"],b.orow),"The words that invite the tap, and their small motion."):"")+
-      (b.kind==="story"?row("Preview",seg("cb.preview",["auto","custom"],["Automatic","Custom"],b.preview||"auto"),"Automatic: the page's first picture, eyebrow, title and lede."):"")+
-      (b.kind==="inline"?row("Block layout",sel("cb.pattern",D.blocks.patterns.map(function(p){return[p.id,p.name]}),b.pattern),"What the Inline block places on the card."):"")+'</div>';
-      cb+='<tr class="slot"><td></td><td colspan="4">'+x+'</td></tr>'}});
-  cb+='</tbody></table><div class="note">+ Add block</div><div class="btnrow">'+BLOCK_KINDS.slice(0,10).map(function(r){return'<button class="ubtn sm" type="button" data-cadd="'+esc(r.key)+'">'+esc(r.name)+'</button>'}).join("")+'<span class="uses">…</span></div>';
-  h+=fo("mcard",'The blocks <span class="sub">· in order, with their previews</span>',["new","NEW"],cb,1);
-  /* 2. pages */
-  var t='<div class="note">Story · '+D.poi.story.length+' rows. Pick a style by its picture; open a row for its content fields (EN / PT).</div><table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:26%">Element</th><th style="width:38%">Style</th><th>Content</th><th style="width:74px"></th></tr></thead><tbody>';
+/* the Story's page (call 75 d, edit in place): one foldout per row of the page, its line the element (or block layout), its style and its
+   words; opened, its style (picked by its picture) and its content fields (EN / PT), Move earlier / later and Delete. Drawn inside the Story
+   block's own foldout on 3.3.7, never in a second place */
+function storyRowsHtml(){var t=note("The Story's page · "+D.poi.story.length+" rows. Each row's line shows its element, its style and its words; open it for its style and its content fields (EN / PT).");
   D.poi.story.forEach(function(r,i){
    if(r.pattern){var p=patternById(r.pattern);
-     t+='<tr class="grp pick'+(ui.sel.row===r.id?" sel":"")+'" data-pick="row" data-id="'+r.id+'"><td class="uses">'+(i+1)+'</td><td colspan="2"><span class="kicon p">Pt</span><b>'+(p?esc(p.name):'<span class="missing">(missing)</span>')+'</b></td><td class="uses">block layout · '+(p?p.rows.length:0)+' slots</td><td>'+mv2("smove",i)+'</td></tr>';
-     if(p&&ui.sel.row===r.id)p.rows.forEach(function(pr,j){var st=styleById(pr.style)||defStyle(pr.kind);r.slots[j]=r.slots[j]||{};
-       t+='<tr class="slot"><td></td><td colspan="4"><div class="sub2">'+KIND[pr.kind].n+' · '+esc(st?st.name:"(missing)")+' · the block layout\'s style</div>'+fieldsFor(pr.kind,r.slots[j],r.id+".s"+j)+'</td></tr>'});}
-   else{var st2=(r.style&&styleById(r.style))||defStyle(r.kind);
-     t+='<tr class="pick'+(ui.sel.row===r.id?" sel":"")+'" data-pick="row" data-id="'+r.id+'"><td class="uses">'+(i+1)+'</td><td><span class="kicon">'+KIND[r.kind].ab+'</span>'+KIND[r.kind].n+'</td><td><button class="ubtn sm" type="button" data-openpicker="'+r.id+'" style="height:auto;padding:2px 6px;display:flex;align-items:center;max-width:100%">'+thumb(r.kind,st2,"sm")+'<span style="overflow:hidden;text-overflow:ellipsis">'+esc(st2.name)+(r.style?"":" (default)")+' &#9662;</span></button></td><td class="uses">'+esc(C(r.c,"text")||C(r.c,"cap"))+'</td><td>'+mv2("smove",i)+'</td></tr>';
-     if(ui.sel.picker===r.id)t+='<tr class="slot"><td></td><td colspan="4"><div class="picker"><div class="thumbs">'+[{id:"",name:defStyle(r.kind).name+" (default)"}].concat(D.blocks.styles[r.kind]).map(function(s){var real=s.id?s:defStyle(r.kind);return'<button class="sc" type="button" data-setstyle="'+r.id+'|'+s.id+'" aria-pressed="'+((r.style||"")===s.id)+'">'+thumb(r.kind,real)+'<span class="nm"><span>'+esc(s.name)+'</span></span></button>'}).join("")+'</div></div></td></tr>';
-     if(ui.sel.row===r.id)t+='<tr class="slot"><td></td><td colspan="4">'+fieldsFor(r.kind,r.c,r.id+".c")+'</td></tr>';}});
-  t+='</tbody></table><div class="note">+ Add element</div><div class="btnrow">'+KINDS.map(function(K){return'<button class="ubtn sm" type="button" data-sadd="'+K.k+'">'+K.n+'</button>'}).join("")+'</div>';
+     t+=fo("sr:"+r.id,(i+1)+'. <span class="kicon p">Pt</span><b>'+(p?esc(p.name):'<span class="missing">(missing)</span>')+'</b> <span class="sub">· block layout · '+(p?p.rows.length:0)+' slots</span>',null,function(){
+       return'<div class="btnrow">'+mv2("smove",i)+'</div>'+(p?p.rows.map(function(pr,j){var st=styleById(pr.style)||defStyle(pr.kind);r.slots[j]=r.slots[j]||{};
+         return'<div class="sub2">'+KIND[pr.kind].n+' · '+esc(st?st.name:"(missing)")+' · the block layout\'s style</div>'+fieldsFor(pr.kind,r.slots[j],r.id+".s"+j)}).join(""):"")},3,ui.sel.row===r.id)}
+   else{var st2=(r.style&&styleById(r.style))||defStyle(r.kind),words=C(r.c,"text")||C(r.c,"cap");
+     t+=fo("sr:"+r.id,(i+1)+'. <span class="kicon">'+KIND[r.kind].ab+'</span><b>'+KIND[r.kind].n+'</b> <span class="uses">· '+esc(st2.name)+(r.style?"":" (default)")+'</span>'+(words?' <span class="sub">· '+esc(String(words).slice(0,48))+(String(words).length>48?"…":"")+'</span>':""),null,function(){
+       return row("Style",'<button class="ubtn sm" type="button" data-openpicker="'+r.id+'" style="height:auto;padding:2px 6px;display:flex;align-items:center;max-width:100%">'+thumb(r.kind,st2,"sm")+'<span style="overflow:hidden;text-overflow:ellipsis">'+esc(st2.name)+(r.style?"":" (default)")+' &#9662;</span></button>',"Its look: a named style of the "+KIND[r.kind].n+" element (Detail Card › Blocks › Elements).")+
+         (ui.sel.picker===r.id?'<div class="picker"><div class="thumbs">'+[{id:"",name:defStyle(r.kind).name+" (default)"}].concat(D.blocks.styles[r.kind]).map(function(s){var real=s.id?s:defStyle(r.kind);return'<button class="sc" type="button" data-setstyle="'+r.id+'|'+s.id+'" aria-pressed="'+((r.style||"")===s.id)+'">'+thumb(r.kind,real)+'<span class="nm"><span>'+esc(s.name)+'</span></span></button>'}).join("")+'</div></div>':"")+
+         fieldsFor(r.kind,r.c,r.id+".c")+'<div class="btnrow">'+mv2("smove",i)+'</div>'},3,ui.sel.row===r.id)}});
+  t+='<div class="note">+ Add element</div><div class="btnrow">'+KINDS.map(function(K){return'<button class="ubtn sm" type="button" data-sadd="'+K.k+'">'+K.n+'</button>'}).join("")+'</div>';
   t+='<div class="note">+ Add block layout</div><div class="thumbs">'+D.blocks.patterns.filter(function(p){return!p.host}).map(function(p){return'<button class="sc" type="button" data-spadd="'+p.id+'">'+patThumb(p)+'<span class="nm"><span>'+esc(p.name)+'</span></span></button>'}).join("")+'</div>';
-  var pages=row("Page of",sel("m.page",[["story","Story · "+L(DEMO.title)],["gallery","Gallery"]],ui.sel.page||"story"),"Each block with a page has its content here.")+fo("pg:story","Story · "+esc(L(DEMO.title)),["ext","EXTENDED"],t,9);
-  h+=fo("mpages",'Pages <span class="sub">· each block\'s content</span>',["new","NEW"],pages,1);
-  h+=jsonBox("config.json · the marker's detail card (blocks + the story page)",markerJson());return h;}
-/* ----- Places: this point's card ----- */
+  return t}
+/* an embedded block's words, filled in place (call 68, call 75 d): a placed block whose layout embeds another block (a Story ending with a
+   quiz) holds that block's own words in b.nest[row]; its foldout sits inside the host block's. The quiz's: its question, its answers, the
+   right one and the line that explains it. Unity: the host BlockView's child block, its serialized fields */
+function nestWordsHtml(b){var p=b.pattern?patternById(b.pattern):null;if(!p)return"";return p.rows.map(function(r,j){if(r.row!=="block")return"";
+  var w=nestWords(b,j),q="D.poi.card."+D.poi.card.indexOf(b)+".nest."+j+".",kw=function(lab,o,k,h){return row(lab,kWords(o||T("",""),function(lg){return'data-path="'+q+k+'.'+lg+'"'}),h,true)};
+  return fo("cbn:"+b.id+":"+j,'Its '+esc(blockKindName(r.kind))+' <span class="sub">· embedded at the end: its words, here</span>',null,function(){
+    if(r.kind!=="knowledge_check")return note("This block draws from its kind's own content.");
+    return kw("Question",w.q,"q","The question, in every language.")+(w.choices||[]).map(function(c,i){return kw("Answer "+(i+1),c,"choices."+i,i===(w.ok||0)?"The right answer.":"")}).join("")+
+      row("The right one",sel("@"+q+"ok",(w.choices||[]).map(function(c,i){return[String(i),"Answer "+(i+1)]}),String(w.ok||0)),"Which answer is right: the quiz marks it ✓ after a tap.")+
+      kw("Why",w.why,"why","The line under the answer: Correct! … / Actually… …")},4)}).join("")}
+/* the words an embedded block shows: the host's own (b.nest[row]), else its kind's (KWORDS) */
+function nestWords(b,j){return(b.nest&&b.nest[j])||kindWords(null,(patternById(b.pattern).rows[j]||{}).kind)}
+/* a block given a layout that embeds a block holds that block's own words from then on (a copy of its kind's, b.nest[row]): the place's
+   own content, edited in place (nestWordsHtml); a layout without one leaves none */
+function nestEnsure(b){var p=b.pattern?patternById(b.pattern):null,n={};if(p)p.rows.forEach(function(r,j){if(r.row==="block")n[j]=(b.nest&&b.nest[j])||JSON.parse(JSON.stringify(kindWords(null,r.kind)))});
+  if(Object.keys(n).length)b.nest=n;else delete b.nest}
+/* ----- Places: this point's card (3.3.7) ----- */
+/* one placed block (call 75 d, edit in place): its line is the table's (its preview, its kind, its layout, its section, whether it has a
+   page); opened, its placement (section, entrance, tap, Open Row, layout), its content right there (the Story's page rows, the Gallery's
+   pictures' home, an embedded block's words) and Move earlier / later / Delete */
+function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b)),asB=function(v,map){return "As the block ("+(map[v]||v)+")"},hostOf=D.blocks.patterns.filter(function(p){return p.host===b.kind});
+  var title=cardThumb(b)+' '+(i+1)+'. <b>'+esc(blockKindName(b.kind))+'</b>'+(b.pattern?' <span class="uses">· '+esc((patternById(b.pattern)||{}).name||"(missing)")+'</span>':'')+' <span class="sub">· '+esc(sec?L(sec.name):"(missing)")+(b.grp!=="inherit"?" *":"")+(b.kind==="story"?" · its page, "+D.poi.story.length+" rows":"")+'</span>';
+  return fo("cb:"+b.id,title,null,function(){
+    var x=row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
+      row("Entrance",sel("cb.enter",[["inherit",asB(d.enter,{family:"Family's"})]].concat(motionOpts("entrance",true)),b.enter),"How its preview comes into view.")+
+      row("Tap",seg("cb.tap",["inherit","page","expand","nothing"],[asB(d.tap,{page:"page",expand:"expand",nothing:"nothing"}),"Open its page","Expand here","Nothing"],b.tap),"What a tap on its preview does.")+
+      (eff(b,"tap")==="page"?row("Open Row",seg("cb.orow",["inherit","plain","nudge","shine"],[asB(d.orow,{}),"Plain","Nudge","Shine"],b.orow),"The words inviting the tap, and their motion."):"")+
+      (b.kind==="inline"?row("Block layout",sel("cb.pattern",D.blocks.patterns.filter(function(p){return!p.host}).map(function(p){return[p.id,p.name]}),b.pattern),"What it places on the card."):"")+
+      (hostOf.length?row("Ends with",sel("cb.pattern",[["","Nothing"]].concat(hostOf.map(function(p){return[p.id,p.name]})),b.pattern||""),"A block inside this one, at its end (call 68): its words are filled in below."):"");
+    var content=b.kind==="story"?fo("pg:story",'Its page <span class="sub">· '+D.poi.story.length+' rows, in order</span>',["ext","EXTENDED"],storyRowsHtml,3):
+      b.kind==="gallery"?edRefRow("Its pictures",null,"3.3.4","pl:gal"):"";
+    return'<div class="fields">'+x+'</div>'+content+nestWordsHtml(b)+'<div class="btnrow">'+mv2("cmove",i)+'</div>'},2,ui.sel.cblock===b.id)}
 function edMarker(){var h="";
   var sb='<div class="note">This card follows Detail Card. Hide a section only this point does not need.</div><div class="filters">'+D.card.sections.filter(function(s){return scopeShownSome(s)}).map(function(s){var off=D.poi.poiSec[s.id]==="hide";return'<button class="chip" type="button" data-poisec="'+s.id+'" aria-pressed="'+!off+'">'+esc(wordIn(s.name,"en"))+(off?" · hidden here":"")+'</button>'}).join("")+'</div>';
   h+=fo("m0","Sections hidden on this card",["new","NEW"],sb,1);
-  var cb='<div class="note">Blocks in order, each in its section. Everything says "As the block" until you override it for this point.</div><table class="tbl"><thead><tr><th style="width:22px">#</th><th style="width:80px">Preview</th><th>Block</th><th style="width:80px">Section</th><th style="width:74px"></th></tr></thead><tbody>';
-  D.poi.card.forEach(function(b,i){var sec=secById(grpOf(b));cb+='<tr class="pick'+(ui.sel.cblock===b.id?" sel":"")+'" data-pick="cblock" data-id="'+b.id+'"><td class="uses">'+(i+1)+'</td><td>'+cardThumb(b)+'</td><td><b>'+esc(blockKindName(b.kind))+'</b>'+(b.pattern?' <span class="uses">· '+esc((patternById(b.pattern)||{}).name||"(missing)")+'</span>':'')+'</td><td class="uses">'+esc(sec?L(sec.name):"(missing)")+(b.grp!=="inherit"?" *":"")+'</td><td>'+mv2("cmove",i)+'</td></tr>';
-    if(ui.sel.cblock===b.id){var d=D.card.blockDefs[b.kind]||{},asB=function(v,map){return "As the block ("+(map[v]||v)+")"};
-      var x='<div class="fields">'+row("Section",sel("cb.grp",[["inherit","As the block ("+L(secById(secOfKind(b.kind)).name)+")"]].concat(D.card.sections.map(function(s){return[s.id,L(s.name)]})),b.grp),"Place this block in another section for this point only.")+
-      row("Entrance",sel("cb.enter",[["inherit",asB(d.enter,{family:"Family's"})]].concat(motionOpts("entrance",true)),b.enter),"")+
-      row("Tap",seg("cb.tap",["inherit","page","expand","nothing"],[asB(d.tap,{page:"page",expand:"expand",nothing:"nothing"}),"Open its page","Expand here","Nothing"],b.tap),"")+
-      (eff(b,"tap")==="page"?row("Open Row",seg("cb.orow",["inherit","plain","nudge","shine"],[asB(d.orow,{}),"Plain","Nudge","Shine"],b.orow),""):"")+
-      (b.kind==="inline"?row("Block layout",sel("cb.pattern",D.blocks.patterns.map(function(p){return[p.id,p.name]}),b.pattern),"What it places on the card."):"")+'</div>';
-      cb+='<tr class="slot"><td></td><td colspan="4">'+x+'</td></tr>'}});
-  cb+='</tbody></table><div class="note">+ Add block</div><div class="btnrow">'+BLOCK_KINDS.slice(0,12).map(function(r){return'<button class="ubtn sm" type="button" data-cadd="'+esc(r.key)+'">'+esc(r.name)+'</button>'}).join("")+'</div>';
-  h+=fo("mcard",'The blocks <span class="sub">· in order, with their previews</span>',["new","NEW"],cb,1);
-  h+=fo("mpages",'Pages <span class="sub">· each block\'s content</span>',["new","NEW"],extractInner(edMarkerV3(),"mpages"),1);
-  h+=jsonBox("config.json · this point's detail card",{hidden_sections:Object.keys(D.poi.poiSec).filter(function(k){return D.poi.poiSec[k]==="hide"}),blocks:D.poi.card.map(function(b){var o={kind:b.kind};["grp","enter","tap","orow"].forEach(function(k){if(b[k]&&b[k]!=="inherit")o[k==="grp"?"section":k]=b[k]});if(b.pattern)o.pattern=b.pattern;return o}),story_page:markerJson().story_page});
+  var cb='<div class="note">Blocks in order, each in its section: its line shows its preview, its kind and its section; open it to place it and fill its content here (its page, its embedded block). Everything says "As the block" until you override it for this point.</div>'+
+    D.poi.card.map(cardBlockFo).join("")+'<div class="note">+ Add block</div><div class="btnrow">'+BLOCK_KINDS.slice(0,12).map(function(r){return'<button class="ubtn sm" type="button" data-cadd="'+esc(r.key)+'">'+esc(r.name)+'</button>'}).join("")+'</div>';
+  h+=fo("mcard",'The blocks <span class="sub">· in order: each one\'s place and content</span>',["new","NEW"],cb,1);
+  h+=jsonBox("config.json · this point's detail card",{hidden_sections:Object.keys(D.poi.poiSec).filter(function(k){return D.poi.poiSec[k]==="hide"}),blocks:D.poi.card.map(function(b){var o={kind:b.kind};["grp","enter","tap","orow"].forEach(function(k){if(b[k]&&b[k]!=="inherit")o[k==="grp"?"section":k]=b[k]});if(b.pattern)o.pattern=b.pattern;if(b.nest)o.nested=b.nest;return o}),story_page:markerJson().story_page});
   return pipe("edMarker.html",h);}
 ui.starter="rich";ui.pendingStarter=null;
 var STARTERS={simple:["Simple point",["header","quick_facts","story","gallery","practical_info"]],rich:["Rich point",null],ar:["AR point",["header","quick_facts","story","model_3d","place_in_ar","practical_info"]],scratch:["Start from scratch",[]]};
@@ -65,8 +74,17 @@ on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h
     if(ui.pendingStarter){var n=D.poi.card.length,ps=STARTERS[ui.pendingStarter];top+='<div class="decide"><b>Replace the '+n+' block'+(n===1?"":"s")+' on the Ribeira Palace with '+esc(ps[0])+'?</b><span>'+(ps[1]?ps[1].length+" blocks: "+esc(ps[1].join(", ")):"the Rich point's blocks")+'. Your content in the blocks you keep stays; Ctrl+Z undoes it.</span><div class="btnrow"><button class="ubtn sm" type="button" data-starter-go="1">Replace the blocks</button><button class="del" type="button" data-starter-no="1">Keep my blocks</button></div></div>'}
     mc.insertAdjacentHTML("afterbegin",top);
     var ws=cardWarnings();if(ws.length)mc.insertAdjacentHTML("beforeend",'<div class="note warn"><b>On this card:</b><br>'+ws.map(esc).join("<br>")+'</div>');
-    var i=D.poi.card.findIndex(function(b){return b.id===ui.sel.cblock}),b=D.poi.card[i],fl=mc.querySelector("tr.slot .fields");
-    if(b&&fl){var bd=D.card.blockDefs[b.kind]||{},k=KOPT[b.kind]||[],lk=k.filter(function(o){return o[0]==="look"})[0],x="",p="D.poi.card."+i+".";
+    /* the Header (the card's hero, never a block of the body): its content in its own foldout, first (call 75 d: in place, no Page of) */
+    var hb=row("Title",kWords(D.poi.hero.title,function(c){return'data-path="D.poi.hero.title.'+c+'"'}),"The display title. The Editor warns when it takes 3+ lines on a phone in a language.")+
+      row("Picture",'<div class="assets">'+mediaPicRefs().map(function(a){return'<button type="button" data-heropic="pic|'+a+'" aria-pressed="'+(D.poi.hero.pic===a)+'" style="background-image:url('+mediaSrc(a)+')" aria-label="'+a+'"></button>'}).join("")+'</div>',"The hero's picture (Image parallax, Spotlight crop).")+
+      row("Second picture",'<div class="assets">'+mediaPicRefs().map(function(a){return'<button type="button" data-heropic="pic2|'+a+'" aria-pressed="'+(D.poi.hero.pic2===a)+'" style="background-image:url('+mediaSrc(a)+')" aria-label="'+a+'"></button>'}).join("")+'</div>',"Split then and now: the Now side.")+
+      row("Focus across",pslider("D.poi.hero.fx",0,100,1),"The point of the picture that stays in view when the frame crops it (and the Spotlight's centre).")+row("Focus down",pslider("D.poi.hero.fy",0,100,1),"")+
+      row("Loop clip",kField('value="(none)" readonly'),"Video loop: a short silent clip from the media folder.")+row("Model",kField('value="(none)" readonly'),"Model turntable: a model from the media folder.")+
+      rowRo("Line under the title","its category and condition","Read from Marker Config › 2.1 (the category's symbol and words) and 2.4 › Condition (the place's step).");
+    var top0=mc.querySelector(':scope > [data-fo^="cb:"]');var hf=fo("cb:header",'<b>Header</b> <span class="sub">· the hero: '+esc(L(D.poi.hero.title))+'</span>',["ext","EXTENDED"],hb,2);
+    if(top0)top0.insertAdjacentHTML("beforebegin",hf);else mc.insertAdjacentHTML("beforeend",hf);
+    D.poi.card.forEach(function(b,i){var f0=innerOf(d,"cb:"+b.id),fl=f0&&f0.querySelector(":scope > .fields");
+    if(fl){var bd=D.card.blockDefs[b.kind]||{},k=KOPT[b.kind]||[],lk=k.filter(function(o){return o[0]==="look"})[0],x="",p="D.poi.card."+i+".";
       var tr=Array.prototype.filter.call(fl.querySelectorAll(":scope > .row"),function(r){return(r.querySelector("label")||{}).textContent==="Tap"})[0];
       if(tr)tr.outerHTML=row("Tap",bd.page?pseg(p+"tap",["inherit","page","orow","expand","nothing"],["As the block ("+bd.tap+")","Open its page","Only the Open Row","Expand here","Nothing"]):pseg(p+"tap",["inherit","expand","nothing"],["As the block ("+bd.tap+")","Expand here","Nothing"]),"");
       if(lk){var ch=typeof lk[2]==="string"?(D.blocks.styles[lk[2].slice(3)]||[]).map(function(st){return[st.id,st.name]}):lk[2].map(function(v,j){return[v,lk[3][j]]}),dv=kopt(b.kind,"look"),dn=(ch.filter(function(c){return c[0]===dv})[0]||[0,dv])[1];
@@ -75,31 +93,23 @@ on("edMarker.html",function(h){var d=document.createElement("div");d.innerHTML=h
       x+=row("Frame",pseg(p+"frame",["inherit","normal","featured","quiet"],["As the block ("+bd.frame+")","Normal","Featured","Quiet"]),"Cards style only.")+
         row("Reading time",pseg(p+"minsMode",["auto","hand"],["Automatic","Set by hand"]),"Automatic: 200 words a minute, a picture 10 s (6 s in a carousel), a video 30 s.")+(b.minsMode==="hand"?row("Minutes",pslider(p+"mins",1,120,1),"",true):"");
       if(bd.page)x+=row("Open Row words",kWords(b.orw,function(c){return'data-path="'+p+'orw.'+c+'" placeholder="'+esc(wordFor(UI.read,c))+' (the block\'s)"'},{kind:"inherit"}),"Empty: the block's own words.");
-      fl.insertAdjacentHTML("beforeend",x)}
-    mc.querySelectorAll('tr.pick[data-pick="cblock"]').forEach(function(r){var b2=byId(D.poi.card,r.dataset.id);if(b2&&b2.kind==="story"){var n2=D.poi.story.filter(function(x){return!x.checked}).length;if(n2){var bc=r.querySelector("td:nth-child(3)");if(bc)bc.insertAdjacentHTML("beforeend",' <span class="tocheck">'+n2+' to check</span>')}}})}
+      fl.insertAdjacentHTML("beforeend",x)}});
+    D.poi.card.forEach(function(b2){if(b2.kind!=="story")return;var n2=D.poi.story.filter(function(x){return!x.checked}).length,sm=n2&&d.querySelector('[data-fo="cb:'+b2.id+'"] > summary .sub');if(sm)sm.insertAdjacentHTML("afterend",' <span class="tocheck">'+n2+' to check</span>')})}
   var pg=innerOf(d,"pg:story");if(pg){var custom=(D.poi.card.filter(function(b){return b.kind==="story"})[0]||{}).preview==="custom"||(kopt("story","preview")==="custom"&&(D.poi.card.filter(function(b){return b.kind==="story"})[0]||{}).preview==="inherit");
     var tl='<div class="tmplline">Started from <b>'+esc(STARTS_NAME[kopt("story","starts")]||"Story -- magazine")+'</b> (its rows were copied) <button class="del" type="button" data-tmpl="reapply">Re-apply</button> <button class="del" type="button" data-tmpl="save">Save as template…</button> <button class="del" type="button" data-tmpl="pattern">Save these rows as a block layout…</button></div>';
     var pv=custom?'<div class="sub2">Preview rows · what the card shows</div><table class="tbl"><tbody>'+D.poi.previewRows.map(function(pr,j){var src=byId(D.poi.story,pr.link);return'<tr><td class="uses">'+(j+1)+'</td><td>'+(pr.link?(src?'Linked to row '+(D.poi.story.indexOf(src)+1)+' · its own look':'<span class="warnrow">Broken link: the page row was removed. It shows nothing.</span>'):'Own row · '+esc(pr.kind))+'</td><td>'+(pr.link&&src?'<button class="del" type="button" data-prv="unlink|'+j+'">Unlink (make a copy)</button> ':'')+'<button class="del" type="button" data-prv="del|'+j+'">Remove</button></td></tr>'}).join("")+'</tbody></table><div class="btnrow"><button class="ubtn sm" type="button" data-prv="link">+ Link a page row</button><button class="ubtn sm" type="button" data-prv="own">+ Add own row</button></div>':
       '<div class="shows">Shows on the card (Automatic): Picture #1, Eyebrow #1, Title #1, Lede #1 <span class="uses">· marked P below</span></div>';
     var nt=pg.querySelector(":scope > .note");if(nt)nt.insertAdjacentHTML("afterend",tl+pv);
-    pg.querySelectorAll('tr.pick[data-pick="row"]').forEach(function(r,j){var row0=byId(D.poi.story,r.dataset.id);if(!row0)return;var last=r.lastElementChild,first=r.firstElementChild;
+    pg.querySelectorAll(':scope > [data-fo^="sr:"]').forEach(function(r,j){var row0=byId(D.poi.story,r.dataset.fo.slice(3));if(!row0)return;var first=r.querySelector(":scope > summary"),inn=r.querySelector(":scope > .inner"),last=inn&&inn.querySelector(":scope > .btnrow:last-child")||inn;
       if(!custom&&j===0&&first)first.insertAdjacentHTML("beforeend",'<span class="pmark" title="Used by the preview">P</span>');
       if(custom&&D.poi.previewRows.some(function(pr){return pr.link===row0.id})&&first)first.insertAdjacentHTML("beforeend",'<span class="pmark" title="Linked in the preview">P</span>');
       if(last)last.insertAdjacentHTML("afterbegin",'<span class="grip" title="Drag to reorder">&#8942;&#8942;</span>');
       if(last)last.insertAdjacentHTML("beforeend",' <button class="del" type="button" data-sdup="'+row0.id+'" title="Duplicate">&#10697;</button> <span class="chk" title="Checked by the developer">'+onOffKey("data-scheck",row0.id,row0.checked,["Checked","To check"])+'</span>')});
-    var th=pg.querySelector("thead tr");if(th)th.lastElementChild.style.width="132px"}
-  if(ui.sel.page==="header"){var mp=innerOf(d,"mpages");if(mp)mp.innerHTML=row("Page of",sel("m.page",[["story","Story · "+L(DEMO.title)],["gallery","Gallery"],["header","Header · the hero"]],"header"),"")+fo("pg:header","Header · the hero's content",["ext","EXTENDED"],
-    row("Title",kWords(D.poi.hero.title,function(c){return'data-path="D.poi.hero.title.'+c+'"'}),"The display title. The Editor warns when it takes 3+ lines on a phone in a language.")+
-    row("Picture",'<div class="assets">'+mediaPicRefs().map(function(a){return'<button type="button" data-heropic="pic|'+a+'" aria-pressed="'+(D.poi.hero.pic===a)+'" style="background-image:url('+mediaSrc(a)+')" aria-label="'+a+'"></button>'}).join("")+'</div>',"The hero's picture (Image parallax, Spotlight crop).")+
-    row("Second picture",'<div class="assets">'+mediaPicRefs().map(function(a){return'<button type="button" data-heropic="pic2|'+a+'" aria-pressed="'+(D.poi.hero.pic2===a)+'" style="background-image:url('+mediaSrc(a)+')" aria-label="'+a+'"></button>'}).join("")+'</div>',"Split then and now: the Now side.")+
-    row("Focus across",pslider("D.poi.hero.fx",0,100,1),"The point of the picture that stays in view when the frame crops it (and the Spotlight's centre).")+row("Focus down",pslider("D.poi.hero.fy",0,100,1),"")+
-    row("Loop clip",kField('value="(none)" readonly'),"Video loop: a short silent clip from the media folder.")+row("Model",kField('value="(none)" readonly'),"Model turntable: a model from the media folder."),2)}
-  else{var ps=d.querySelector('select[data-sel="m.page"]');if(ps&&!ps.querySelector('option[value="header"]'))ps.insertAdjacentHTML("beforeend",'<option value="header">Header · the hero</option>')}
+  }
   return d.innerHTML});
 var STARTS_NAME={magazine:"Story -- magazine",short:"Story -- short",empty:"Empty"};
 D.poi.previewRows=[{link:"r1"},{link:"r7"},{kind:"paragraph"},{link:"r99"}];
 document.addEventListener("change",function(e){var t=e.target;if(!ed.contains(t))return;
-  if(t.dataset.sel==="m.page"&&t.value==="header"){e.stopPropagation();ui.sel.page="header";renderEditor();goScreen("main",{stop:"full"});renderPhone(false);return}
   if(t.dataset.sel==="m.starter"){e.stopPropagation();if(t.value!=="custom"){ui.pendingStarter=t.value;renderEditor()}return}
   if(t.dataset.scheck){e.stopPropagation();var r=byId(D.poi.story,t.dataset.scheck);if(r){r.checked=t.checked;renderEditor()}}},true);
 ed.addEventListener("click",function(e){var t=e.target;
@@ -143,7 +153,6 @@ edPart("tpl:starters",function(){return fo("tpl:starters",'Card starters <span c
    (Entrance plays it once); Page of: that page; the Header page's focus point: the hero ----- */
 function mBlockSel(){var b=byId(D.poi.card,ui.sel.cblock);return b?'[data-ref="b:'+b.id+'"]':".gsec"}
 rowDemos({"m.starter":{stop:"full",wait:0,scroll:".gsec",ring:".gsec"},
-  "m.page":{view:function(){return ui.sel.page==="gallery"?"gallery":ui.sel.page==="header"?"main":"story"},wait:0,ring:function(){return ui.sel.page==="header"?".hero":".scr > .ts-topbar"}},
   "D.poi.hero.fx":{stop:"full",wait:0,ring:".hero"},"D.poi.hero.fy":{stop:"full",wait:0,ring:".hero"}});
 rowDemos(function(key){if(!/^cb\./.test(key))return;if(key==="cb.orow")return{view:"main",wait:0,scroll:function(){return mBlockSel()+" .ts-openrow|"+mBlockSel()},ring:function(){return mBlockSel()+" .ts-openrow|"+mBlockSel()}};
   return{view:"main",wait:0,scroll:mBlockSel,act:key==="cb.enter"?function(){var e=scr.querySelector(mBlockSel());if(e)replayIn(e)}:null,ringAfter:60,ring:mBlockSel}});

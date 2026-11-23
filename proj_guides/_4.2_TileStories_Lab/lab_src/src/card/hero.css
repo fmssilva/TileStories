@@ -25,4 +25,7 @@ header .lede,header nav.steps{display:none}header h1{font-size:calc(26px*var(--t
 .hero .w .hero__eyebrow{color:var(--ts-on-scrim)}.hero.hl-text .w .hero__eyebrow,.hero.hl-text .w p{color:var(--ts-ink-2)}
 .hero .w .hero__num{font-family:var(--ts-font-numerals);font-variant-numeric:lining-nums}
 .hero .w p{color:var(--ts-on-scrim-2)}
+/* the category line (call 75 b): the category's symbol from 2.1, on the words' own line, then its name and the condition's word */
+.hero .w .hero__line{display:flex;align-items:center;gap:var(--ts-space-2)}.hero__cat{display:inline-grid;place-items:center;flex:none;width:calc(var(--ts-space-4) * 1.25);height:calc(var(--ts-space-4) * 1.25)}
+.hero__cat svg{width:100%;height:100%}
 .hero.hd-lift .w{will-change:transform,opacity}

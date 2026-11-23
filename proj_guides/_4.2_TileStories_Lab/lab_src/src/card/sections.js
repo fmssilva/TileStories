@@ -64,8 +64,8 @@ on("renderPhone.after",function(keep){var nb=document.getElementById("navbar"),c
 
 /* ----- the sections' events ----- */
 ed.addEventListener("click",function(e){var t=e.target;
-  if(t.closest("[data-seckind],[data-secicon],[data-seccol],[data-secmove],[data-secdel],[data-secadd],[data-blockdef],[data-poisec]"))e.stopPropagation();
-  var sk=t.closest("[data-seckind]");if(sk){var q=sk.dataset.seckind.split("|"),sec=secById(q[0]);if(sec.kinds.indexOf(q[1])>=0)return;D.card.sections.forEach(function(s){s.kinds=s.kinds.filter(function(k){return k!==q[1]})});sec.kinds.push(q[1]);ui.sel.layer="section";ui.sel.section=sec.id;renderAll(true);show("main","sec:"+sec.id);return}
+  if(t.closest("[data-secicon],[data-seccol],[data-secmove],[data-secdel],[data-secadd],[data-blockdef],[data-poisec]"))e.stopPropagation();
+
   var si=t.closest("[data-secicon]");if(si){var q2=si.dataset.secicon.split("|");secById(q2[0]).icon=q2[1];renderAll(true);show("main");return}
   var sc=t.closest("[data-seccol]");if(sc){var q3=sc.dataset.seccol.split("|");secById(q3[0]).colour=q3[1];renderAll(true);show("main","sec:"+q3[0]);return}
   var sm=t.closest("[data-secmove]");if(sm){var i=+sm.dataset.secmove,j=i+(+sm.dataset.dir);if(j<0||j>=D.card.sections.length)return;swap(D.card.sections,i,j);renderAll(true);show("main");return}
@@ -92,3 +92,12 @@ on("cardScreen.html",function(h){var lay=D.card.cardCfg.layout;if(lay==="scroll"
 function cardPager(prev,next,mid){return'<div class="card-pager">'+compHtml("iconButton",{icon:"back",size:"s",aria:TXT("nav_pager_previous"),attrs:' data-pagesec="'+prev+'"'})+'<span class="card-pager__mid">'+mid+'</span>'+
   compHtml("iconButton",{icon:"chev",size:"s",aria:TXT("nav_pager_next"),attrs:' data-pagesec="'+next+'"'})+'</div>'}
 screenDef("main",{name:"Main AR: the wall and its chrome, with the card sheet over it",draw:cardScreen});
+/* a block kind's Section (Detail Card › 4.3 › the block, call 75 d): it leaves its old section's kinds and joins the one picked; one Undo
+   step (renderAll(true)), the card shown at that section */
+on("setOpt.answer",function(key,v){var m=/^blocksec\.(.+)$/.exec(key);if(!m)return;var k=m[1],sec=secById(v);if(!sec)return true;if(sec.kinds.indexOf(k)<0){
+    D.card.sections.forEach(function(s){s.kinds=s.kinds.filter(function(x){return x!==k})});sec.kinds.push(k)}
+  ui.sel.blockDef=k;ui.op["bd:"+k]=true;ui.op["bs:"+sec.id]=true;renderAll(true);show("main","sec:"+sec.id);return true});
+on("curOf.answer",function(key){var m=/^blocksec\.(.+)$/.exec(key);if(m)return secOfKind(m[1])});
+ed.addEventListener("change",function(e){var k=e.target.dataset&&e.target.dataset.sel;if(!k||k.indexOf("blocksec.")!==0)return;e.stopImmediatePropagation();setOpt(k,e.target.value)},true);
+/* its demo: the block on the card, at its new section */
+rowDemos(function(key){var m=/^blocksec\.(.+)$/.exec(key);if(m)return{block:m[1],wait:0}});

@@ -88,7 +88,7 @@ ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||!d.datase
   else if(k[0]==="mo"){ui.sel.motion=k[1];ui.sel.layer="motion";markCur();show("demo","m:"+k[1])}
   else if(k[0]==="fx"){ui.sel.effect=k[1];ui.sel.layer="effect";markCur();show("demo","f:"+k[1])}
   else if(k[0]==="in"){ui.sel.inter=k[1];ui.sel.layer="inter";markCur();show("demo","i:"+k[1])}
-  else if(id==="mcard"){show("main")}else if(id==="mpages"){show("story")}},true);
+  else if(id==="mcard"){show("main")}else if(k[0]==="cb"&&d.open){ui.sel.cblock=k[1];show("main","b:"+k[1])}else if(id==="pg:story"||k[0]==="sr"){if(k[0]==="sr")ui.sel.row=k[1];show("story",k[0]==="sr"?"r:"+k[1]:null)}},true);
 function markCur(){ed.querySelectorAll(".fo.cur").forEach(function(x){x.classList.remove("cur")});var s=ui.sel,id={motion:"mo:"+s.motion,effect:"fx:"+s.effect,pattern:"pt:"+s.pattern,inter:"in:"+s.inter,style:"el:"+s.kind}[s.layer];var el=ed.querySelector('[data-fo="'+id+'"]');if(el)el.classList.add("cur")}
 ed.addEventListener("click",function(e){var t=e.target;
   var hb=t.closest("[data-help]");if(hb){var nx=hb.parentNode.nextElementSibling;if(nx&&nx.dataset&&nx.dataset.h){nx.remove();return}var tip=document.createElement("div");tip.className="tip";tip.dataset.h="1";tip.textContent=hb.dataset.help;hb.parentNode.after(tip);return}
@@ -127,7 +127,7 @@ function setOpt(key,v){if(firstAnswer("setOpt.answer",key,v)!==undefined)return;
   if(key==="ui.single"){ui.single=v==="true";renderEditor();return}
   /* Open to level: every foldout of this tab at that depth (what was opened or closed here is forgotten; the other tabs keep theirs) */
   if(key==="ui.level"){ui.level=+v;ed.querySelectorAll("details[data-fo]").forEach(function(d){delete ui.op[d.dataset.fo]});renderEditor();return}
-  if(key.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[key.slice(3)]=v;renderAll(true);show("main","b:"+b.id);return}
+  if(key.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[key.slice(3)]=v;if(key==="cb.pattern")nestEnsure(b);renderAll(true);show("main","b:"+b.id);return}
   var m=motionById(ui.sel.motion),st=styleById(ui.sel.style),f=effectById(ui.sel.effect);
   if(key.indexOf("motion.")===0&&m){m[key.slice(7)]=v;renderAll(true);show("demo","m:"+m.id);playRef("m:"+m.id);return}
   if(key.indexOf("o.")===0&&st){st.o[key.slice(2)]=v;renderAll(true);show("demo","s:"+st.id);return}
@@ -139,7 +139,7 @@ var playRefT={};function playRef(ref){if(noDraw)return;clearTimeout(playRefT[ref
 ed.addEventListener("change",function(e){var t=e.target,k=t.dataset.sel;if(t.dataset.num){numChange(t,true);return}if(!k)return;
   if(k==="test.poi"){LAB.test.poi=t.value;goScreen("main");renderAll(false);return}
   if(k==="family"){D.blocks.family=t.value;renderAll(true);return}
-  if(k.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[k.slice(3)]=t.value;renderAll(true);show("main","b:"+b.id);return}
+  if(k.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[k.slice(3)]=t.value;if(k==="cb.pattern")nestEnsure(b);renderAll(true);show("main","b:"+b.id);return}
   var st=styleById(ui.sel.style);
   if(k==="style.enter"&&st){st.enter=t.value;renderAll(true);show("demo","s:"+st.id);replayRef("s:"+st.id);return}
   if(k==="style.scroll"&&st){st.scroll=t.value;renderAll(true);show("demo","s:"+st.id);return}

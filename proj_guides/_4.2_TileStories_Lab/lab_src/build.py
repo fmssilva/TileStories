@@ -135,7 +135,7 @@ def js_syntax():
     return 1 if bad else 0
 
 
-# the checks, in this order: the JavaScript syntax, the structure check, the effects, media, blocks' and lists' checks, the Unity lint, the theme's ratchet. The build runs them after it
+# the checks, in this order: the JavaScript syntax, the structure check, the effects, media, blocks' and lists' checks, the Editor's in-place check, the Unity lint, the theme's ratchet. The build runs them after it
 # writes the page, and tools/publish.py before it stages an upload (it refuses when one fails): one list, both readers; a check is a
 # command, or a function of this file
 CHECKS = [('the JavaScript syntax check', js_syntax),
@@ -144,6 +144,7 @@ CHECKS = [('the JavaScript syntax check', js_syntax),
           ('the media check', ['node', os.path.join(D, 'tools', 'media_check.js')]),
           ("the blocks' check", ['node', os.path.join(D, 'tools', 'block_check.js')]),
           ("the lists' check", ['node', os.path.join(D, 'tools', 'vocab_check.js')]),
+          ("the Editor's in-place check", ['node', os.path.join(D, 'tools', 'inplace_check.js')]),
           ('the Unity lint', [sys.executable, os.path.join(D, 'tools', 'unity_lint.py')]),
           ('the theme ratchet', [sys.executable, os.path.join(D, 'tools', 'theme_ratchet.py')])]
 

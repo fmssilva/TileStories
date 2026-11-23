@@ -32,11 +32,11 @@ blockKind("status",{family:"About",name:"Status",why:"Data (open, closed, under 
 blockKind("actions",{family:"About",name:"Actions",why:"Buttons with behaviour (the sticky action).",from:"buttons",nameKey:"kind_actions",label:"auto",labelKey:"kind_actions",
   parts:{c: [['.apills .ts-btn', 'border-top-left-radius', '--ts-pill-radius']], css: [['card/blocks.css', '\\.apills|\\.acirc|\\.asticky']], js: ['KPREV.actions']}});
 blockKind("timeline",{family:"Stories",name:"Timeline",why:"Dated rows with their own order rule.",from:"Timeline element",nameKey:"kind_timeline",label:"auto",labelKey:"kind_timeline",openKey:"open_row_timeline",
-  parts:{c: [['.tcard span', 'font-size', '--ts-size-eyebrow'], ['.tcard span', 'color', '--ts-ink-2']], css: [['card/blocks.css', '\\.hstrip|\\.tcard'], ['card/card-base.css', '\\.tl\\b']], js: ['KPREV.timeline', 'hstrip']}});
+  parts:{c: [['.tcard span', 'font-size', '--ts-size-eyebrow'], ['.tcard span', 'color', '--ts-ink-2']], css: [['card/blocks.css', '\\.hstrip|\\.tcard|\\.tlr'], ['card/card-base.css', '\\.tl\\b']], js: ['KPREV.timeline', 'hstrip']}});
 blockKind("compare_points",{family:"Stories",name:"Compare Points",why:"Reads another point's card.",from:"Picture Pair + data",nameKey:"kind_compare_points",label:"auto",labelKey:"compare_heading",openKey:"open_row_compare_points",
   parts:{own: [['class="cond__ring', 'call 17 F30: the Status block\'s condition part, reused'], ['class="cond__lsample', 'call 72 R2: the sample of the marker outline line of Status, reused']], c: [['.cond__word', 'font-size', '--ts-size-body'], ['.cond__name', 'font-size', '--ts-size-caption']], css: [['card/blocks.css', '\\.cond|\\.cmp']], js: ['KPREV.compare_points', 'conditionHtml']}});
 blockKind("dialogue",{family:"Stories",name:"Dialogue",why:"Turn-by-turn lines with taps.",from:"lines + taps",nameKey:"kind_dialogue",label:"auto",labelKey:"kind_dialogue",openKey:"open_row_dialogue",
-  parts:{c: [['.dlg-them', 'background-color', '--ts-surface-2']], css: [['card/blocks.css', '\\.dlg|\\.dopts']], js: ['KPREV.dialogue']}});
+  parts:{c: [['.dlg-them', 'background-color', '--ts-surface-2']], css: [['card/blocks.css', '\\.dlg']], js: ['KPREV.dialogue']}});
 blockKind("gallery",{family:"Media",name:"Gallery",why:"The picture viewer (zoom included, from Zoom Image).",from:"Carousel + viewer",nameKey:"kind_gallery",label:"auto",labelKey:"kind_gallery",openKey:"open_row_gallery",
   parts:{c: [['.fmt', 'color', '--ts-ink-2'], ['.fmt', 'font-size', '--ts-size-eyebrow']], css: [['media/gallery.css', '\\.ts-gallery'], ['card/elements.css', '\\.el-car|\\.cmarks|\\.cgrid|\\.cfilm|\\.cstack|\\.cone|\\.carr']], js: ['KPREV.gallery']}});
 blockKind("before_after",{family:"Media",name:"Before and After",why:"The compare slider.",from:"Before / After element",nameKey:"kind_before_after",label:"auto",labelKey:"kind_before_after",
@@ -64,12 +64,12 @@ blockKind("feedback",{family:"Community",name:"Feedback",why:"Thumbs / stars.",f
 blockKind("wall_locator",{family:"Visit",name:"Wall Locator",why:"Where the point sits on the wall.",from:"Map element",nameKey:"kind_wall_locator",label:"auto",labelKey:"wall_locator_heading",
   parts:{c: [['.wloc__name', 'font-size', '--ts-size-eyebrow'], ['.wloc__mark--this', 'background-color', '--ts-family-visit']], css: [['card/blocks.css', '\\.wloc|\\.nbrs']], js: ['KPREV.wall_locator', 'wallLocatorHtml']}});
 blockKind("today_map",{family:"Visit",name:"Today Map",why:"Directions.",from:"Map element",nameKey:"kind_today_map",label:"auto",labelKey:"today_map_heading",openKey:"open_row_today_map",
-  parts:{c: [['.fmt', 'font-size', '--ts-size-eyebrow']], css: [['card/blocks.css', '\\.tnmap'], ['card/card-base.css', '\\.map\\b']], js: ['KPREV.today_map']}});
+  parts:{c: [['.fmt', 'font-size', '--ts-size-eyebrow']], css: [['card/blocks.css', '\\.tnmap|\\.tmap'], ['card/card-base.css', '\\.map\\b']], js: ['KPREV.today_map']}});
 blockKind("related",{family:"Visit",name:"Related",why:"Other points.",from:"cards",nameKey:"kind_related",label:"auto",labelKey:"related_heading",
-  parts:{c: [['.bt', 'font-size', '--ts-size-eyebrow']], css: [['card/blocks.css', '\\.rcard|\\.nextalong']], js: ['KPREV.related']}});
+  parts:{c: [['.bt', 'font-size', '--ts-size-eyebrow']], css: [['card/blocks.css', '\\.rel\\b|\\.rel__|\\.nextalong']], js: ['KPREV.related']}});
 blockKind("practical_info",{family:"Visit",name:"Practical Info",why:"Hours, prices: data.",from:"label / value pairs",nameKey:"kind_practical_info",label:"auto",labelKey:"practical_info_heading",openKey:"open_row_expand",
-  parts:{c: [['.info dt', 'color', '--ts-ink-2']], css: [['card/card-base.css', '\\.info\\b'], ['card/blocks.css', '\\.info\\b']]}});
+  parts:{c: [['.info dt', 'color', '--ts-ink-2']], css: [['card/card-base.css', '\\.info\\b'], ['card/blocks.css', '\\.info\\b|\\.info__']]}});
 blockKind("sources",{family:"Meta",name:"Sources",why:"Credits and licences.",from:"list",nameKey:"kind_sources",label:"auto",labelKey:"sources_heading",openKey:"open_row_expand",
-  parts:{c: [['.srcs', 'font-size', '--ts-size-caption']], css: [['card/blocks.css', '\\.srcs']], js: ['KPREV.sources']}});
+  parts:{c: [['.srcs', 'font-size', '--ts-size-caption']], css: [['card/blocks.css', '\\.srcs|\\.srcn']], js: ['KPREV.sources']}});
 blockKind("nav_contents",{family:"Navigation",name:"Contents",why:"Rebuild planned on the bar's pattern.",from:"list",nameKey:"kind_nav_contents",label:"auto",labelKey:"nav_menu",
   parts:{c: [['.cblock span', 'color', '--ts-ink-2']], css: [['card/blocks.css', '\\.cblock']], js: ['KPREV.nav_contents']}});

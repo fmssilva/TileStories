@@ -2,6 +2,7 @@
 /* the part a control edits = the foldout it sits in (fixes editing a second open motion / effect / interaction) */
 function setCtx(el){var d=el.closest("details[data-fo]");while(d){var f=d.dataset.fo,k=f.split(":");
   if(k[0]==="mo"){ui.sel.motion=k[1];return}if(k[0]==="fx"){ui.sel.effect=k[1];return}if(k[0]==="in"){ui.sel.inter=k[1];return}if(k[0]==="bd"){ui.sel.blockDef=k[1];return}
+  if(k[0]==="cb"){ui.sel.cblock=k[1];return}if(k[0]==="sr"){ui.sel.row=k[1];return}
   d=d.parentElement&&d.parentElement.closest("details[data-fo]")}}
 ["click","input","change"].forEach(function(t){ed.addEventListener(t,function(e){if(e.target.closest("[data-set],[data-num],[data-sel],[data-text]"))setCtx(e.target)},true)});
 function curOf(key){var p=key.split("."),st=styleById(ui.sel.style),own=firstAnswer("curOf.answer",key);if(own!==undefined)return own;

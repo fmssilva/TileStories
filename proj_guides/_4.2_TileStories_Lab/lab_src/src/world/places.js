@@ -14,21 +14,30 @@ D.wall.cats=[{key:"category_1",name:T("Royal Government","Governo real"),color:[
 /* a place's category row; a place with none (or a key no row has) reads the fallback: no name, white, the question mark */
 var CAT_NONE={key:"",name:T("",""),color:[255,255,255],symbol:"question"};
 function wallCat(p){return D.wall.cats.filter(function(c){return c.key===(p&&p.category)})[0]||CAT_NONE}
-/* the outline's line styles (Unity's outline_levels line_style: a ring sprite each): the four outline levels, in order of what is left of the
-   line, each its dash rhythm in pt (drawn by the marker's status ring and by the card's sample of it; never colour alone). A fixed
-   catalogue: a step picks one */
-var OUTLINE_LINES=[{key:"full",name:"Full line",dash:[]},{key:"dashed",name:"Dashed",dash:[7,4]},{key:"short",name:"Short dashes",dash:[2.5,3.5]},{key:"dotted",name:"Dotted",dash:[0.1,3.2]}];
+/* the outline's line styles (Unity's outline_levels line_style: a ring sprite each): the five outline levels, in order of what is left of the
+   line, each its dash rhythm in pt (drawn by the marker's status ring and by the card's sample of it; never colour alone); the last is
+   faint (drawn at --ts-alpha-faint) and broken (pieces of uneven length), so a lost place never reads as a ruin. A fixed catalogue: a step
+   picks one */
+var OUTLINE_LINES=[{key:"full",name:"Full line",dash:[]},{key:"dashed",name:"Dashed",dash:[7,4]},{key:"short",name:"Short dashes",dash:[2.5,3.5]},{key:"dotted",name:"Dotted",dash:[0.1,3.2]},
+  {key:"broken",name:"Faint and broken",dash:[5,5,1.5,8],faint:true}];
+/* the condition's colour roles (the theme's status roles, App › 1.2 Theme and mode; Unity's ThemeAsset --ts-status-0..4 and the proposed
+   deep red --ts-status-5): a calm scale from green to deep red, the grey for a step that should read as neutral. A step names one; the
+   marker's badge disc and the card's Status badge take it, its symbol in --ts-on-status. A fixed catalogue of roles, never a literal */
+var CONDITION_COLOURS=[{key:"--ts-status-0",name:"Green"},{key:"--ts-status-1",name:"Olive"},{key:"--ts-status-2",name:"Orange"},{key:"--ts-status-3",name:"Red"},{key:"--ts-status-5",name:"Deep red"},{key:"--ts-status-4",name:"Grey"}];
 /* the condition scale (Marker Config › 2.4 › Condition, E7: its one home; call 72 R1; Unity outline_levels + StatusBlockView's
    ConditionScale): the steps in order of damage (the table's order is the scale's), each its name (every language), its outline (one of
    the line styles: its outline level is that style's place, 1-4; Ruin and Lost share the last) and its badge symbol (a UI icon). Read by the
    marker's status ring and badge (world/world.js drawWallPoint), the card's Status and Compare (card/blocks.js conditionHtml) and the guide
-   (the Status block's words); a place's condition is a step's key (3.3.1) */
-D.wall.conditions=[{key:"intact",name:T("Intact","Intacto"),line:"full",badge:"check"},{key:"altered",name:T("Altered","Alterado"),line:"dashed",badge:"tilde"},
-  {key:"damaged",name:T("Damaged","Danificado"),line:"short",badge:"crack"},{key:"ruin",name:T("Ruin","Ruína"),line:"dotted",badge:"ruins"},
-  {key:"lost",name:T("Lost","Perdido"),line:"dotted",badge:"gone"}];
-/* a step by its key: its row, its place on the scale (0-based), its line style and its outline level (1-4); null for a key no row has */
+   (the Status block's words); a place's condition is a step's key (3.3.1). colour: the step's colour role (CONDITION_COLOURS), its badge's
+   disc on the wall and on the card (call 75 a: the state reads at a glance, still one definition) */
+D.wall.conditions=[{key:"intact",name:T("Intact","Intacto"),line:"full",badge:"check",colour:"--ts-status-0"},{key:"altered",name:T("Altered","Alterado"),line:"dashed",badge:"tilde",colour:"--ts-status-1"},
+  {key:"damaged",name:T("Damaged","Danificado"),line:"short",badge:"crack",colour:"--ts-status-2"},{key:"ruin",name:T("Ruin","Ruína"),line:"dotted",badge:"ruins",colour:"--ts-status-3"},
+  {key:"lost",name:T("Lost","Perdido"),line:"broken",badge:"gone",colour:"--ts-status-5"}];
+/* a step by its key: its row, its place on the scale (0-based), its line style, its outline level (1-5) and its colour role (the role's
+   name, read with var() on the card and themeVar() on the wall's canvas); null for a key no row has */
 function conditionStep(key){var C=D.wall.conditions,i=C.map(function(c){return c.key}).indexOf(key);if(i<0)return null;
-  var li=Math.max(0,OUTLINE_LINES.map(function(l){return l.key}).indexOf(C[i].line));return{row:C[i],i:i,n:C.length,line:OUTLINE_LINES[li],level:li+1}}
+  var li=Math.max(0,OUTLINE_LINES.map(function(l){return l.key}).indexOf(C[i].line)),ci=CONDITION_COLOURS.map(function(c){return c.key}).indexOf(C[i].colour);
+  return{row:C[i],i:i,n:C.length,line:OUTLINE_LINES[li],level:li+1,colour:(CONDITION_COLOURS[ci<0?Math.min(i,CONDITION_COLOURS.length-1):ci]).key}}
 /* the hierarchy levels (Marker Config › 2.2): what shows at rest (point, region, label) and each level's look picks ("" = the wall's
    default pick, D.effects.picks), the reveal's delay in s */
 D.wall.levels=[{key:"level_1",name:T("Hub","Centro"),layers:{point:true,region:true,label:true},point:"pt_medallion",region:"rg_soft",tap:"",reveal_delay_s:0},
