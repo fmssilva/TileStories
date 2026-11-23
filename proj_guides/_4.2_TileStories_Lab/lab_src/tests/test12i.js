@@ -65,7 +65,7 @@ const LAB = path.join(__dirname, '..');
   const openEd = async (tab, folds) => { await R(`ui.tab="${tab}";ui.level=1;ui.op={};${JSON.stringify(folds)}.forEach(function(k){ui.op[k]=true});if("${tab}"==="places")ui.m.poi="painting";renderEditor();""`); await W(400) };
   const tapIn = async sel => { const l = p.locator('#ph ' + sel).first(); if (!(await l.count())) return false; await l.scrollIntoViewIfNeeded(); await l.click(); await W(450); return true };
   const tapEd = async sel => { const l = p.locator('#ed ' + sel).first(); if (!(await l.count())) return false; await l.scrollIntoViewIfNeeded(); await l.click(); await W(450); return true };
-  const rec = id => J(`(function(){var r=mediaRec("media:${id}");return{cap:L(r.caption),credit:r.credit}})()`);
+  const rec = id => J(`(function(){var r=mediaRec("media:${id}");return{cap:L(r.caption),credit:mediaCredit(r)}})()`);
   // a frame's shared control: its kind, its place in the frame, and whether the frame holds any other button of its own
   const frame = sel => J(`(function(){var f=scr.querySelector('${sel}');if(!f)return null;var r=f.getBoundingClientRect(),c=f.querySelector(":scope > .ts-media__ctl"),b=c&&c.querySelector(".ts-ibtn"),q=b&&b.getBoundingClientRect(),s=scr.getBoundingClientRect(),t=f.querySelector(":scope > .ts-media__tag");
     return{w:Math.round(r.width),h:Math.round(r.height),scrW:Math.round(s.width),left:Math.round(r.left-s.left),ctl:c?c.className.replace(/.*ts-media__ctl--/,""):"",main:!!(b&&b.classList.contains("ts-ibtn--main")),over:!!(b&&b.classList.contains("ts-ibtn--over-media")),

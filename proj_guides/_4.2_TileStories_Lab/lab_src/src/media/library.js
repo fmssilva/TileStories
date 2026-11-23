@@ -29,7 +29,7 @@ function howKnowHtml(){var r=mediaRec("media:"+ui.howKnow);if(!r)return"";var pv
     compHtml("panel",{kind:"solid",hook:"ts-howknow__panel",attrs:' role="dialog" aria-modal="true" aria-label="'+TXH("howknow_title")+'"',eyebrow:TXT("recon_label")+(ai?" · "+TXT("recon_ai"):""),title:TXT("howknow_title"),
       html:'<p class="ts-howknow__name">'+esc(r.name)+'</p><p class="ts-howknow__how">'+esc(L(r.evidence.how))+'</p>'+
         (ui.howSure?'<p class="ts-howknow__sure" data-sure="'+sure+'"><b>'+TXH("howknow_sure")+'</b> '+TXH("howknow_sure_"+sure)+'</p>':compHtml("button",{label:TXT("howknow_sure"),kind:"text",attrs:' data-howsure="1"'}))+
-        '<p class="ts-howknow__src"><b>'+TXH("howknow_source")+'</b> '+esc([r.credit||pv.by,pv.licence].filter(Boolean).join(" · "))+'</p>'+
+        '<p class="ts-howknow__src"><b>'+TXH("howknow_source")+'</b> '+esc([mediaCredit(r)||pv.by,pv.licence].filter(Boolean).join(" · "))+'</p>'+
         (ai?'<p class="ts-howknow__src"><b>'+TXH("howknow_ai")+'</b> '+esc(r.ai.tool)+'</p>':"")+
         compHtml("button",{label:TXT("howknow_close"),kind:"tonal",width:"full",attrs:' data-howknow-close="1"'})})+'</div>'}
 on("renderPhone.after",function(){var old=ph.querySelector(".ts-howknow");if(old)old.remove();if(overlayOn("howknow")&&ui.howKnow)ph.insertAdjacentHTML("beforeend",howKnowHtml())});
@@ -52,6 +52,7 @@ function mediaUseWhere(path){var k=path.split(".");
   if(k[0]==="WALLS")return["The wall's photo (the camera's stand-in) · "+k[1],"3.1"];
   if(k[1]==="wall"&&k[2]==="terms")return["A term's page","8.2"];
   if(k[0]==="LAB")return["A demo sample (Lab only)","4.3"];
+  if(k[1]==="media"&&k[3]==="still"){var m=D.media[+k[2]];return["The still of "+(m?m.name:"a record"),"5.1"]}
   return[path,"5.1"]}
 /* the Ready for visitors line: what a pack holds that is not approved yet, and what moves with no still */
 function mediaReady(){var inPack=D.media.filter(function(r){return r.tier!=="none"}),pr=mediaProblems(),ap=inPack.filter(function(r){return r.review==="approved"}).length;
@@ -68,7 +69,8 @@ function mediaRecRows(r){var i=D.media.indexOf(r),P="D.media."+i+".",pv=mediaPro
     row("Pack tier",psel(P+"tier",MEDIA_TIERS),"Which download holds it: Essential (before the visit), Full (offered before it, on Wi-Fi), Showcase (streamed near the wall). Not in a pack: the Lab's own stand-ins.")+
     rowRo("Source",[pv.by,pv.from].filter(Boolean).join(" · ")+(pv.url?" · "+pv.url:""),r.track?"From the music's track list (music/tracks.js), its one manifest.":"Where it comes from.")+
     (r.kind==="picture"?row("Caption",kWords(r.caption,function(){return'data-mlcap="'+i+'"'}),"The picture's own words: under it in every Media frame that shows it, in the picture viewer, and in a gallery's Tell me more (the guide says them)."):"")+
-    rowRo("Licence · credit",(pv.licence||"(none)")+(r.credit?" · "+r.credit:""),"The licence its use follows and the credit the app shows (the credits page, 5.6).")+
+    rowRo("Licence",pv.licence||"(none)","The licence its use follows.")+
+    (r.kind!=="music"?row("Credit",kWords(r.credit,function(){return'data-mlcredit="'+i+'"'},{kind:"optional"}),"The credit the app shows, in every language (Anonymous / Anónimo): under the picture with its caption, in the picture viewer, in How we know and on the credits page (5.6)."):"")+
     row("Made with AI",pseg(P+"ai.used",["true","false"],["Yes","No"]),"Made or changed by AI. Yes: the AI disclosure (EU AI Act Art. 50), on a reconstruction's label.")+
     (r.ai.used?rowRo("AI record",r.ai.tool+" · "+r.ai.prompt+" · "+r.ai.when,"Which tool, which prompt, when."):"")+
     row("Evidence",pseg(P+"evidence.kind",["record","reconstruction"],["A record","A reconstruction"]),"A record: made from the thing itself, or at its time. A reconstruction: how it may have looked; the phone shows its Reconstruction label and How we know.")+
@@ -90,6 +92,7 @@ function mediaPacksFoldout(){var t=mediaPacks(),tot=0;Object.keys(t).forEach(fun
 on("edCard.html",function(h,part){return part==="library"?mediaAllFoldout()+mediaPacksFoldout()+h:h});
 /* How we know's words: the record's own word box */
 ed.addEventListener("input",function(e){var t=e.target.closest&&e.target.closest("[data-mlcap]");if(!t)return;var r=D.media[+t.dataset.mlcap];if(r){kWordSet(r.caption,kWordsLang(),t.value);renderPhone(true)}},true);
+ed.addEventListener("input",function(e){var t=e.target.closest&&e.target.closest("[data-mlcredit]");if(!t)return;var r=D.media[+t.dataset.mlcredit];if(r){kWordSet(r.credit,kWordsLang(),t.value);renderPhone(true)}},true);
 ed.addEventListener("input",function(e){var t=e.target.closest&&e.target.closest("[data-mlhow]");if(!t)return;var r=D.media[+t.dataset.mlhow];if(r){kWordSet(r.evidence.how,kWordsLang(),t.value);renderPhone(true)}},true);
 /* each row's demo: the phone where the record shows (its first use), its label ringed */
 function mediaShowUse(r){var u=r&&mediaUsedBy(r.id)[0],m=u&&/^D\.poi\.card\.(\d+)/.exec(u.path),b=m&&D.poi.card[+m[1]];

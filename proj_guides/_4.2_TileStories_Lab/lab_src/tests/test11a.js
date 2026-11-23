@@ -6,8 +6,12 @@
 //   browser resolves it), and each role resolves through its Editor option (Control edges, Block cards, Shadows, Density);
 // [media] every block picture of the demo card (one block of every kind) is drawn by the Media frame; the dim is clear in light and F27's
 //   black at 8 % in dark; no picture keeps a radius of its own; the app's Shape Arch and Bleed On reach a block picture;
-// [edge] every answer, option, choice, segmented and chip edges on --ts-control-edge; in Clear the edge is 3:1 or more against its ground,
-//   read on the rendered pixel in the four looks; Quiet puts the hairline back;
+// [edge] every answer, option, choice, segmented and chip edges on --ts-control-edge: the components draw it (the Chip's and the Choice's
+//   inset edge; in Playful its frame instead), the blocks' answers through them (the Dialogue's reply chip, the Poll's and the Feedback's
+//   options, the quiz's answers);
+//   in Clear the edge is 3:1 or more against its ground, read on the rendered pixel in the four looks; Quiet puts the hairline back.
+//   Retired (P6.6): Actions' quiet buttons (tonal, no edge by design: test12e [actions]) and the Status scale's cells (a step bar on
+//   --ts-progress-track since P6.1: test12d [audio]);
 // [floor] at Text S no text of the card, a page or the viewer is under 13 px; this round's style files hold no px font size at all
 //   (every size a type token) and no half pixel;
 // [knobs] Density Compact reaches the block padding and the gutter (16); Roundness and Block cards reach every block radius; Shadows Off
@@ -38,7 +42,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   await R(reset); await W(500);
   if (M) {
     await R('var t=D.theme.modes[1].tokens.colours.filter(function(x){return x.name==="--ts-on-scrim-3"})[0];t.value="#BDB6AB";applyTokens();' +
-      'var st=document.createElement("style");st.textContent=".story-pic{border-radius:14px!important}.kq button{border-color:var(--ts-hair)!important}.bprev p{font-size:12px!important}.audio{border-radius:14px!important}.kq .ts-choice__mark--wrong{display:none!important}.cond__step{flex:0 0 36px!important;overflow:hidden}";document.head.appendChild(st);""');
+      'var st=document.createElement("style");st.textContent=".story-pic{border-radius:14px!important}.kq .ts-choice__opt{box-shadow:inset 0 0 0 1px var(--ts-hair)!important}.bprev p{font-size:12px!important}.audio{border-radius:14px!important}.kq .ts-choice__mark--wrong{display:none!important}.cond--scale .cond__word{width:24px!important;overflow:hidden;white-space:nowrap}";document.head.appendChild(st);""');
     console.log('MUTATION: --ts-on-scrim-3 #BDB6AB in dark; the Story picture 14 px; the quiz answers on the hairline; a 12 px block text; the audio card 14 px; no ✗; a narrow Status cell');
   }
   const LOOKS = [['premium', 'light'], ['premium', 'dark'], ['playful', 'light'], ['playful', 'dark']];
@@ -102,7 +106,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
   // the rendered pixel: the page's own capture, read back on a canvas in the page (same origin)
   const px = async (sel, side) => {
     const r = await J(`(function(){var e=scr.querySelector(${JSON.stringify(sel)});if(!e)return"null";e.scrollIntoView({block:"center"});var b=e.getBoundingClientRect();return JSON.stringify({x:b.left,y:b.top,w:b.width,h:b.height})})()`);
-    if (!r) return null; await W(150);
+    if (!r) return null; await W(1600);   // its entrance settled (a chip fading in reads lighter mid-way)
     const r2 = await J(`(function(){var b=scr.querySelector(${JSON.stringify(sel)}).getBoundingClientRect();return JSON.stringify({x:b.left,y:b.top,w:b.width,h:b.height})})()`);
     const clip = { x: Math.floor(r2.x) - 6, y: Math.floor(r2.y + r2.h / 2) - 2, width: 12, height: 4 };
     const png = (await p.screenshot({ clip })).toString('base64');
@@ -110,22 +114,24 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src'), M = !!pro
       var d=x.getImageData(0,0,c.width,c.height).data,at=function(px){var o=(2*c.width+px)*4;return[d[o],d[o+1],d[o+2]]},lum=function(v){v=v.map(function(q){q/=255;return q<=0.04045?q/12.92:Math.pow((q+0.055)/1.055,2.4)});return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2]};
       var g=at(2),best=0,edge=null;for(var k=5;k<9;k++){var e=at(k),l1=lum(e),l2=lum(g),r=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);if(r>best){best=r;edge=e}}res(JSON.stringify({ground:g,edge:edge,ratio:Math.round(best*100)/100}))};i.src="data:image/png;base64,${png}"})`);
   };
-  const EDGE = [['.dlg .ts-chip', 'border'], ['.poll button', 'border'], ['.apills button:not(.focal)', 'border'], ['.thumbs2 button', 'border'], ['.cond__step:not(.cond__step--on)', 'border']];
+  // the blocks' answers and options, each drawn by its component (its edge an inset box-shadow on --ts-control-edge)
+  const EDGE = ['.dlg .ts-chip', '.poll .ts-choice__opt', '.fbk .ts-choice__opt'];
   const edgeBad = [], ratios = [];
   for (const [l, m] of LOOKS) {
     await prof(l, m); await demo(); const ce = (await cv(['--ts-control-edge']))['--ts-control-edge'];
-    const cols = await J(`JSON.stringify(${JSON.stringify(EDGE)}.map(function(q){var e=scr.querySelector(q[0]);return e?[q[0],getComputedStyle(e).borderTopColor]:[q[0],null]}))`);
-    cols.forEach(([s, c]) => { if (c !== ce) edgeBad.push(`${l}/${m} ${s} ${c} (edge ${ce})`) });
+    const cols = await J(`JSON.stringify(${JSON.stringify(EDGE)}.map(function(q){var e=scr.querySelector(q);return e?[q,getComputedStyle(e).boxShadow]:[q,null]}))`);
+    // Premium's edge is the control edge; Playful draws its own frame instead (its border image, the edge clear: reach-card's Buttons row)
+    if (l === 'premium') cols.forEach(([s, c]) => { if (!c || c.indexOf(ce) < 0) edgeBad.push(`${l}/${m} ${s} ${c} (edge ${ce})`) });
     const kit = await J('(function(){goScreen("kit");renderPhone(false);var q=function(s){var e=scr.querySelector(s);return e?getComputedStyle(e).boxShadow:null};var o={chip:q(".ts-chip:not(.ts-chip--on)"),seg:q(".ts-seg"),choice:q(".ts-choice__opt:not(.ts-choice__opt--on)")};goScreen("democard",{stop:"full"});renderPhone(false);o.quiz=q(".kq .ts-choice__opt:not(.ts-choice__opt--on)");return JSON.stringify(o)})()');
     if (l === 'premium') Object.keys(kit).forEach(k => { if (!kit[k] || kit[k].indexOf(ce) < 0) edgeBad.push(`${l}/${m} ${k} ${kit[k]} (edge ${ce})`) });
     await W(250);
     const r = await px('.dlg .ts-chip', 'left'); ratios.push([l + '/' + m, r && r.ratio]); if (!r || r.ratio < 3) edgeBad.push(`${l}/${m} rendered edge ${JSON.stringify(r)}`);
   }
   await prof('premium', 'light'); await tap('#ed [data-set="@D.app.theme.edges"][data-v="quiet"]'); await demo();
-  const quiet = await J('(function(){var c=getComputedStyle(ph).getPropertyValue("--ts-hair").trim();return JSON.stringify({hair:c,kq:getComputedStyle(scr.querySelector(".dlg .ts-chip")).borderTopColor})})()');
+  const quiet = await J('(function(){var c=getComputedStyle(ph).getPropertyValue("--ts-hair").trim();return JSON.stringify({hair:c,chip:getComputedStyle(scr.querySelector(".dlg .ts-chip")).boxShadow})})()');
   await tap('#ed [data-set="@D.app.theme.edges"][data-v="clear"]');
-  ok('[edge] every answer, option, choice, segmented and chip edges on --ts-control-edge in the four looks (the blocks\' answers, the dialogue\'s and the poll\'s options, the actions, the status scale, the chapters; the kit\'s chip, segmented, choice)', edgeBad.filter(x => !/rendered/.test(x)).length === 0, edgeBad.slice(0, 6));
-  ok('[edge] ...in Clear the edge is 3:1 or more against its ground on the rendered pixel, in the four looks; Quiet (a real click) puts the hairline back', edgeBad.filter(x => /rendered/.test(x)).length === 0 && quiet.kq === quiet.hair, { ratios, quiet });
+  ok('[edge] every answer, option, choice, segmented and chip edges on --ts-control-edge in Premium light and dark, Playful drawing its own frame (the components: the dialogue\'s reply chip, the poll\'s and the feedback\'s options, the quiz\'s answers; the kit\'s chip, segmented, choice)', edgeBad.filter(x => !/rendered/.test(x)).length === 0, edgeBad.slice(0, 6));
+  ok('[edge] ...in Clear the edge is 3:1 or more against its ground on the rendered pixel, in the four looks; Quiet (a real click) puts the hairline back', edgeBad.filter(x => /rendered/.test(x)).length === 0 && !!quiet.hair && quiet.chip.indexOf(quiet.hair) >= 0, { ratios, quiet });
 
   // ---------- [floor] ----------
   const sizes = () => J(`(function(){var out=[];[].forEach.call(scr.querySelectorAll("*"),function(e){if(e.closest("svg,.ptool,.testtile,.ts-kit")||!e.childNodes.length||![].some.call(e.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()}))return;var cs=getComputedStyle(e);if(cs.display==="none"||!e.getClientRects().length)return;out.push([parseFloat(cs.fontSize),(e.className&&e.className.baseVal===undefined?e.className:e.tagName).slice(0,30)])});return JSON.stringify(out)})()`);

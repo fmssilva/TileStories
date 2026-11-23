@@ -74,7 +74,8 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   second declarations, defaults set twice, references to the old root `S`: all 0), the effects check, the media check
   (`tools/media_check.js`: a record in a pack not approved, or a moving record without a still, warns here; `python build.py --published`,
   the app's build, fails on it), the blocks' check (`tools/block_check.js`: a block kind with no parts for the reach test in
-  the block registry `src/blocks/registry.js`, a layout nesting blocks past `BLOCK_NEST_MAX` ([nest]), a literal in a kind's own CSS rules or drawing functions, or a part App › 1.2 › Components already has drawn by hand there (its own
+  the block registry `src/blocks/registry.js`, or a kind whose parts are incomplete (a css pattern styling no rule, a drawing helper of
+  `card/` or `media/` missing from its js, a class it draws styled there missing from its css; `incomplete` at 0), a layout nesting blocks past `BLOCK_NEST_MAX` ([nest]), a literal in a kind's own CSS rules or drawing functions, or a part App › 1.2 › Components already has drawn by hand there (its own
   button, input, icon drawing, progress; call 65 a), fails the build; `tools/block_ratchet.json` holds the
   kinds not rebuilt yet, a count that only goes down: `--lower`, `--list`), the lists' check (`tools/vocab_check.js`, call 72: a block,
   card, media, screen or world module keeping a copy of a wall list (a category's, a level's or a condition step's key, words or colour)
@@ -919,6 +920,17 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
     `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
     ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
+    `tests/test12j.js` (about 6 min): merge P6.6, closing P6: every kind's parts in the reach table and the whole demo card in the
+    matrix, with call 81's small fixes, by real input on the demo card, the Ribeira's card and the Editor's own controls
+    (`tools/block_check.js`, `src/blocks/registry.js`, `core/media.js`, `media/library.js`, `card/blocks.js`, `editor/marker-tab.js`):
+    [reach] the build's [reach] on the tree (27 kinds complete) and on copies of the table with one part missing (each fails, named);
+    each kind's 4.3 foldout opened by a real click draws its options' rows and its Label; [matrix] the demo card in the four looks at
+    text M and L, PT and EN, re-themed in one page: every block drawn, no two blocks overlapping, nothing past the card's edges but a
+    bleed, no text clipped by its own box, none under 13 px; each ▶ of each kind's 4.3 rows (a real click) rings its part in view;
+    [ar] Place In AR's frame and the 3D frame show the model's still (its record's), a real pick of another Still on 5.1 reaches Place
+    In AR; [credit] the record's credit in PT and EN under the gallery and Before and After, in How we know (a real tap), 5.1's
+    Credit typed reaches the phone; [compares] a Compare Points block added by a real click, its Compares row on 3.3.7 (a real pick)
+    changes the place the phone compares. `MUTATE=1` or one of `reach|matrix|ar|credit|compares` turns its section red.
     `tests/test12i.js` (about 2 min): merge P6.5, the Media, Guides and AR blocks designed anew on one media frame and the old core
     reds' real bugs, by real input on the demo card, the Ribeira's card and the Editor's own controls (`components/media.js`,
     `media/gallery.js`, `media/compare.js`, `media/model.js`, `media/panorama.js`, `card/elements.js`, `card/blocks.js`,

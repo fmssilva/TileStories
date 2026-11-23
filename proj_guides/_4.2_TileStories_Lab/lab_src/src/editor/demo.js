@@ -37,13 +37,14 @@ function showRowDemo(key){var sp=rowDemoOf(key);if(!sp||noDraw)return false;var 
   if(sp.wall){goScreen("main",{stop:"closed"});setOverlay("ask",sp.wall==="open");renderPhone(false)}
   else{if(pk)pageOpen(pk);else goScreen(bv?bv.view:rdv(sp.view)||"main",{stop:rdv(sp.stop)||"full"});renderPhone(false);if(past)scr.scrollTop=typeof past==="number"?past:900}
   if(sp.tour){P.introSeen=!sp.intro;G.demoTour=true;startTour();G.demoTour=false;var j=typeof sp.tour==="string"?D.tour.guideSteps.findIndex(function(s){return s.id===sp.tour}):-1;if(j>0){stopSpeech();G.i=j;runStep()}if(sp.dock){ui.dockH=sp.dock;renderGuide()}}
-  var go=function(){if(G.demoSeq!==my)return;var sc=rdv(scroll);if(sc){var e=phFind(sc),put=function(){if(G.demoSeq===my&&e&&scr.contains(e))scr.scrollTop=Math.max(0,e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-(ph.clientHeight-(parseFloat(scr.style.top)||0))/3)};
+  var go=function(){if(G.demoSeq!==my)return;var sc=rdv(scroll);if(sc){var put=function(){var e=phFind(sc);if(G.demoSeq===my&&e&&scr.contains(e))scr.scrollTop=Math.max(0,e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-(ph.clientHeight-(parseFloat(scr.style.top)||0))/3)};
       put();setTimeout(put,380)}
     if(sp.act)sp.act();G.demoT=setTimeout(function(){if(G.demoSeq===my)ringPart(key,rdv(ring))},sp.ringAfter!=null?sp.ringAfter:sp.act?300:60)};
   var w=sp.wait!=null?sp.wait:sp.tour?900:400;if(w)G.demoT=setTimeout(go,w);else go();return true}
 /* the part, ringed for 2.4 s, the one ring on the phone (an older demo's goes); body[data-rowdemo] says what was shown (the checks read it).
    The scroll puts the part a third of the way down the sheet's height at its stop (not the height it has mid-slide), and once more
-   when the hero has settled at the new stop (0.35 s) */
+   when the hero has settled at the new stop (0.35 s), the part found again then (an act that redraws the phone, the quiz answered to
+   its end, leaves a new element) */
 /* the first of the selectors joined by "|" found on the phone (an id also in the page: the preview bar) */
 function phFind(sels,out){sels=String(sels||"").split("|");for(var i=0;i<sels.length;i++){var s=sels[i],el=s&&(ph.querySelector(s)||(s.charAt(0)==="#"?document.querySelector(s):null));if(el){if(out)out.sel=s;return el}}return null}
 function ringPart(key,ring){var o={},el=phFind(ring,o),sel=el?o.sel:String(ring||"").split("|").pop();G.demoRingAt=performance.now();

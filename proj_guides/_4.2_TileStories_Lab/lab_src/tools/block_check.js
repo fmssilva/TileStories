@@ -2,6 +2,15 @@
 // literal of its own fails the build, and a block missing from the reach test fails it too"). node tools/block_check.js [--lower] [--list]
 //   [reach]    every kind of the block registry (src/blocks/registry.js, read by tools/block_registry.js) declares its parts for the
 //              reach test, with at least one value to read; an entry for a kind the registry does not have fails too.
+//              ...and every kind is complete (P6.6, a ratchet at 0: the json's "incomplete" allows none): its parts' CSS and JS as
+//              the code draws it. Its css: at least one [file, pattern], each pattern styling a rule of its file (a stale one fails).
+//              Its js: at least one function, each found; every function its drawing calls (from its js, on and on) that is defined
+//              in card/ or media/ and draws markup is in its js (a helper left out is a part the literal and reuse scans never read;
+//              renderEl's element cases are the elements' own layer, checked by the card's reach test). Its classes: every class its
+//              drawing writes (class="...", cls:"...") that a card/ or media/ stylesheet styles is matched by one of its css patterns
+//              (the components' ts-* and the elements' el-* are their own layers). Its value on the demo card: c (tests/reachcard.js).
+//              Its Editor row: Detail Card › 4.3's foldout, drawn from the registry for every kind (its options, KOPT), and Places ›
+//              3.3.7's per block (tests/test12j.js [reach] opens each by real clicks).
 //   [nest]     (call 68) a block layout (core/state.js D.blocks.patterns) nests blocks no deeper than BLOCK_NEST_MAX (the registry's: a
 //              block inside a block), each embedded row a kind the registry has, and no block embeds its own kind (a layout's host, or
 //              the embedded block whose children hold it).
@@ -37,12 +46,13 @@ const JS_REUSE = /<(?:button|input|select|svg)\b[^>]{0,120}|\brole=\\?["'](?:pro
 const KINDS = REG.map(e => e.kind);
 
 // every function the table names, found in src/ by acorn: KPREV's properties, function declarations, renderEl's cases
-const FN = {}, files = [];
+const FN = {}, NODE = {}, FILE = {}, files = [];
 (function walk(d) { fs.readdirSync(d).forEach(f => { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else if (/\.js$/.test(f)) files.push(p) }) })(SRC);
 files.forEach(p => {
   const s = fs.readFileSync(p, 'utf8'); if (!/KPREV|function /.test(s)) return;
   let ast; try { ast = acorn.parse(s, { ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true }) } catch (e) { return }
-  const put = (k, node) => { FN[k] = (FN[k] || '') + s.slice(node.start, node.end) };
+  const rel = path.relative(SRC, p).split(path.sep).join('/');
+  const put = (k, node) => { FN[k] = (FN[k] || '') + s.slice(node.start, node.end); (NODE[k] = NODE[k] || []).push(node); FILE[k] = rel };
   (function visit(n) {
     if (!n || typeof n.type !== 'string') return;
     if (n.type === 'FunctionDeclaration' && n.id) {
@@ -106,18 +116,46 @@ const nestFails = (function () {
 })();
 nestFails.forEach(f => fails.push(f));
 TABLE.filter(e => !(e.c || []).length).forEach(e => fails.push('[reach] ' + e.kind + ': no value for the reach test to read'));
+// [reach] complete (P6.6): each kind's css, js and classes as its drawing has them
+const RULES = [];   // every rule of src/'s stylesheets: [file under src/, selector]
+(function walk(d) { fs.readdirSync(d).forEach(f => { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) return walk(p); if (!/\.css$/.test(f)) return;
+  const rel = path.relative(SRC, p).split(path.sep).join('/'), s = strip(fs.readFileSync(p, 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
+  (s.match(/[^{}]+\{[^{}]*\}/g) || []).forEach(r => { const sel = r.slice(0, r.indexOf('{')).trim(); if (!/^@|^(from|to|\d+%)/.test(sel)) RULES.push([rel, sel]) }) }) })(SRC);
+const OWN_DIR = /^(card|media)\//;
+// what a function calls by name (renderEl("x") also names its element case)
+const callsOf = name => { const out = new Set(); (NODE[name] || []).forEach(nd => (function visit(n) { if (!n || typeof n.type !== 'string') return;
+  if (n.type === 'CallExpression' && n.callee.type === 'Identifier') out.add(n.callee.name);
+  for (const k in n) { const v = n[k]; if (Array.isArray(v)) v.forEach(visit); else if (v && typeof v.type === 'string') visit(v) } })(nd)); return [...out] };
+// a block's own drawing helper: defined in card/ or media/, drawing markup, not renderEl (the elements' dispatcher)
+const draws = name => FN[name] !== undefined && OWN_DIR.test(FILE[name] || '') && name !== 'renderEl' && name.indexOf('renderEl:') !== 0 && /class=|cls:|compHtml\(/.test(FN[name]);
+function incomplete(e) {
+  const out = [], css = e.css || [], js = e.js || [];
+  if (!css.length) out.push('no css'); if (!js.length) out.push('no js');
+  css.forEach(([f, pat]) => { const re = new RegExp(pat); if (!RULES.some(r => r[0] === f && re.test(r[1]))) out.push('css ' + f + ' ' + pat + ' styles no rule') });
+  const seen = new Set(), q = js.filter(n => FN[n] !== undefined);
+  while (q.length) { const n = q.shift(); if (seen.has(n)) continue; seen.add(n); callsOf(n).forEach(c => { if (!seen.has(c) && draws(c)) q.push(c) }) }
+  [...seen].filter(n => js.indexOf(n) < 0).forEach(n => out.push('js ' + n + ' (' + FILE[n] + ') draws it, not in its js'));
+  const cls = new Set(); [...seen].forEach(n => (strip(FN[n] || '').match(/class=\\?["'][^"'+]*|cls:\s*["'][^"']*/g) || []).forEach(m => m.replace(/^class=\\?["']|^cls:\s*["']/, '').split(/\s+/).forEach(c => { if (c) cls.add(c) })));
+  const pats = css.map(([f, pat]) => [f, new RegExp(pat)]);
+  [...cls].filter(c => !/^(ts|el)-/.test(c)).forEach(c => { const re = new RegExp('\\.' + c.replace(/[-]/g, '\\-') + '(?![\\w-])'), rs = RULES.filter(r => OWN_DIR.test(r[0]) && re.test(r[1]));
+    if (rs.length && !rs.some(r => pats.some(([f, p2]) => f === r[0] && p2.test(r[1])))) out.push('class .' + c + ' (styled in ' + [...new Set(rs.map(r => r[0]))].join(', ') + ') not in its css') });
+  return out;
+}
+const incompleteBy = {}; TABLE.forEach(e => { const g = incomplete(e); if (g.length) incompleteBy[e.kind] = g });
 // the two ratchets, by kind: {literal: {kind: n}, reuse: {kind: n}}
 const found = { literal: {}, reuse: {} }, counts = { literal: {}, reuse: {} };
 TABLE.forEach(e => { found.literal[e.kind] = literals(e); found.reuse[e.kind] = reused(e); ['literal', 'reuse'].forEach(h => { counts[h][e.kind] = found[h][e.kind].length }) });
 const nonzero = c => { const j = {}; Object.keys(c).sort().forEach(k => { if (c[k]) j[k] = c[k] }); return j };
-if (!fs.existsSync(JSON_PATH)) { fs.writeFileSync(JSON_PATH, JSON.stringify({ literal: nonzero(counts.literal), reuse: nonzero(counts.reuse) }, null, 1) + '\n'); console.log('block check: ' + path.basename(JSON_PATH) + ' was missing: written from today\'s counts') }
-let base = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8')); base = { literal: base.literal || {}, reuse: base.reuse || {} };
+if (!fs.existsSync(JSON_PATH)) { fs.writeFileSync(JSON_PATH, JSON.stringify({ literal: nonzero(counts.literal), reuse: nonzero(counts.reuse), incomplete: {} }, null, 1) + '\n'); console.log('block check: ' + path.basename(JSON_PATH) + ' was missing: written from today\'s counts') }
+let base = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8')); base = { literal: base.literal || {}, reuse: base.reuse || {}, incomplete: base.incomplete || {} };
+const incAllowed = base.incomplete;
+Object.keys(incompleteBy).forEach(k => { if (incompleteBy[k].length > (incAllowed[k] || 0)) fails.push('[reach] ' + k + ': incomplete, ' + incompleteBy[k].length + ' (allowed ' + (incAllowed[k] || 0) + '): ' + incompleteBy[k].slice(0, 4).join('; ')) });
 if (process.argv.includes('--lower')) { ['literal', 'reuse'].forEach(h => { const j = {}; Object.keys(base[h]).sort().forEach(k => { const v = Math.min(base[h][k], counts[h][k] || 0); if (v) j[k] = v }); base[h] = j }); fs.writeFileSync(JSON_PATH, JSON.stringify(base, null, 1) + '\n') }
 const lower = [], WORD = { literal: 'literals', reuse: 'parts re-implemented' };
 ['literal', 'reuse'].forEach(h => Object.keys(counts[h]).forEach(k => { const allowed = base[h][k] || 0, n = counts[h][k];
   if (n > allowed) fails.push('[' + h + '] ' + k + ': ' + n + ' ' + WORD[h] + ' (allowed ' + allowed + '): ' + found[h][k].slice(0, 6).map(x => x[0] + ' ' + x[1]).join('; ')); else if (n < allowed) lower.push(h + ' ' + k) }));
 const sum = o => Object.keys(o).reduce((a, k) => a + o[k], 0);
-console.log((fails.length ? 'FAIL' : 'ok  ') + ' blocks: ' + KINDS.length + ' kinds, ' + TABLE.length + ' in the reach test; ' + sum(counts.literal) + ' literals in ' + Object.keys(base.literal).length + ' kinds on the ratchet (allowed ' +
+console.log((fails.length ? 'FAIL' : 'ok  ') + ' blocks: ' + KINDS.length + ' kinds, ' + TABLE.length + ' in the reach test, ' + (TABLE.length - Object.keys(incompleteBy).length) + ' complete (' + Object.keys(incompleteBy).length + ' incomplete, allowed ' + Object.keys(incAllowed).length + '); ' + sum(counts.literal) + ' literals in ' + Object.keys(base.literal).length + ' kinds on the ratchet (allowed ' +
   sum(base.literal) + '), ' + TABLE.filter(e => !base.literal[e.kind]).length + ' kinds strict; ' + sum(counts.reuse) + ' parts re-implemented in ' + Object.keys(base.reuse).length + ' kinds on the ratchet (allowed ' + sum(base.reuse) + '), ' +
   TABLE.filter(e => !base.reuse[e.kind]).length + ' kinds strict; ' + fails.length + ' problems, ' + lower.length + ' counts to lower' + (lower.length ? ' (node tools/block_check.js --lower)' : ''));
 fails.forEach(f => console.log('  ' + f));

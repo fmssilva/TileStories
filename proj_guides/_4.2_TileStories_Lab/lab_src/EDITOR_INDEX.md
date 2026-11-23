@@ -1,7 +1,21 @@
-# The TileStories Editor index (version 2.17.0, edit in place, 2026-11-23)
+# The TileStories Editor index (version 2.18.0, edit in place, 2026-11-23)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.18.0** (2026-11-23) records round P6.6 (closing P6: every block kind's parts in the reach table, the whole demo card in
+the matrix; call 81's small fixes), with one row added on 3.3.7 and one on 5.1, five tokens approved on 1.2 and no node moved:
+- **3.3.7 Card › a Compare Points block › Compares** (new row, in the block's own foldout, call 81 a): the place this block compares
+  this place with, a pick of the wall's places (Places › The wall's POIs; the places still to come left out); the Domed church by
+  default (the kind's words). The pick is the block's own content (`b.c.with`), so two Compare Points blocks may compare with two places.
+- **5.1 All media › a record › Credit** (new row, EN · PT): the credit the app shows, in every language ("Anonymous" / "Anónimo"):
+  under the picture with its caption, in the picture viewer, in How we know and on the credits page. The read-only Licence · credit
+  row is now **Licence** alone. The 3D model's record holds a real **Still** (the arch, a picture of the model): Place In AR's frame,
+  the 3D frame while it loads and Reduce Motion show it.
+- **1.2 Design system › Additions for the ThemeAsset:** `--ts-progress-track`, `--ts-block-gap`, `--ts-alpha-faint`, `--ts-status-5`
+  and `--ts-on-status` read Approved (calls 70 and 77); none of P6's tokens awaits the developer.
+- **4.3 Blocks:** every kind's foldout draws a row for each of its options and its Label row, and each row's ▶ reaches its part on the
+  demo card (a test, `tests/test12j.js`); no row changed.
 
 **Version 2.17.0** (2026-11-23) records round P6.5 (the Media, Guides and AR blocks designed anew on one media frame; the old core
 reds), with the media of five block kinds moved into their block's foldout, four options added on 4.3, one row added on 5.1 and on 1.2, and

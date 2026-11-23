@@ -30,7 +30,7 @@ componentDef("media",{name:"Media frame",family:"media",cls:"ts-media",unity:"Me
   // p: {pic (html), bg (a picture's url), cls (the host's layout class), attrs, style, over (html), shape, bleed, wide, fill, tag (words),
   //    control ("play" | "expand"), ctl ({attrs, aria, playing}: the control's hooks), drift, rec (media:<id>: its caption and credit), caption, credit}
   html:function(p){var mods=[p.shape,p.bleed,p.wide?"wide":"",p.fill?"fill":"",p.drift&&mediaDriftOn()?"drift":""],style=(p.bg?"background-image:url("+p.bg+");":"")+(p.style||"");
-    var r=p.rec?mediaRec(p.rec):null,cap=p.caption!=null?p.caption:r&&r.caption?L(r.caption):"",cred=p.credit!=null?p.credit:r&&cap?r.credit:"";
+    var r=p.rec?mediaRec(p.rec):null,cap=p.caption!=null?p.caption:r&&r.caption?L(r.caption):"",cred=p.credit!=null?p.credit:r&&cap?mediaCredit(r):"";
     var fr='<div class="'+compCls("media",mods)+(p.cls?" "+p.cls:"")+'"'+(style?' style="'+style+'"':"")+(p.attrs||"")+'>'+(p.pic||"")+'<i class="ts-media__dim" aria-hidden="true"></i>'+(p.over||"")+
       (p.tag?'<span class="ts-media__tag">'+compHtml("badge",{text:p.tag,tag:true})+'</span>':"")+(p.control?mediaControlHtml(p.control,p.ctl||{}):"")+'</div>';
     return cap?'<figure class="ts-media__fig">'+fr+'<figcaption class="ts-media__caption">'+esc(cap)+(cred?' <small>'+esc(cred)+'</small>':"")+'</figcaption></figure>':fr},

@@ -13,12 +13,7 @@ function blockPreviewHtml(b,i){emitLatestFirst("blockPreviewHtml.before",b,i);va
   if(b.kind==="gallery")h=galleryHtml(kstyle("gallery","carousel"),{imgs:kindWords(b,"gallery").imgs||galleryPics(null)},true);
   if(b.kind==="audio_guide")h=renderEl("audio",defStyle("audio"),{},0,true);
   if(b.kind==="knowledge_check")h=kqHtml(kindWords(b),b.id);
-  /* Practical Info (P6.3, "the visit at a glance"): one grid for every row, so the values line up in one column (the rows past the first
-     fold in it); Rows with icons leads each row with its symbol; See more / See less leaves a trace (M2): the opened state stays with the
-     block this visit (ui.opened), the Open Row says See less, its chevron turned. Unity: PracticalInfoBlockView, one grid of ListRow cells */
-  if(b.kind==="practical_info"){var pr=kindWords(b).rows||[],ic=kopt("practical_info","look")!=="pairs",op=!!(ui.opened||{})[b.id];
-    h='<dl class="info'+(ic?" info--icons":"")+'">'+pr.map(function(x,j){return'<div class="info__row'+(j?" more":"")+'">'+(ic?'<span class="info__ic">'+uiIcon(x[2]||"info")+'</span>':"")+'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd></div>'}).join("")+'</dl>'+
-      (pr.length>1?compHtml("openRow",{label:TXT(op?"open_row_collapse":"open_row_expand"),kind:"expand"}):"")}
+  if(b.kind==="practical_info")h=practicalInfoHtml(b);
   h=blockLabelHtml(b)+h;
   var inner='<div class="bprev'+tap+(b.tap==="expand"?" expand"+((ui.opened||{})[b.id]?" opened":""):"")+'" '+(b.tap==="page"?'data-go="'+(b.kind==="story"?"story":"gallery")+'"':b.tap==="expand"?"data-expand":"")+'>'+h+or+'</div>';
   out='<div class="item" data-ref="b:'+b.id+'">'+wrapMv(inner,m,0)+'</div>'}out=pipe("blockPreviewHtml.frame",out,b)}finally{emit("blockPreviewHtml.done",b,i)}
@@ -61,6 +56,13 @@ function nestedRowsHtml(b){var p=b.pattern&&b.kind!=="inline"?patternById(b.patt
 function layoutRowHtml(r,j,host){if(r.row==="component")return compHtml(r.kind,Object.assign({label:L(r.words||"")},r.props||{}));
   if(r.row==="block"){var nb={id:(host?host.id:"lay")+"_n"+j,kind:r.kind,enter:"none",tap:"nothing",orow:"plain",c:host&&host.nest&&host.nest[j]||r.c,point:host&&host.point};return'<div class="bnest" data-nest="'+esc(r.kind)+'">'+(KPREV[r.kind]?blockLabelHtml(nb)+KPREV[r.kind](nb):"")+'</div>'}
   return renderEl(r.kind,styleById(r.style)||defStyle(r.kind),{},j,true)}
+/* Practical Info (P6.3, "the visit at a glance"): one grid for every row, so the values line up in one column (the rows past the first
+   fold in it); Rows with icons leads each row with its symbol; See more / See less leaves a trace (M2): the opened state stays with the
+   block this visit (ui.opened), the Open Row says See less, its chevron turned. Its own function (P6.6), so the blocks' check reads its
+   drawing as every other kind's (src/blocks/registry.js). Unity: PracticalInfoBlockView, one grid of ListRow cells */
+function practicalInfoHtml(b){var pr=kindWords(b).rows||[],ic=kopt("practical_info","look")!=="pairs",op=!!(ui.opened||{})[b.id];
+  return'<dl class="info'+(ic?" info--icons":"")+'">'+pr.map(function(x,j){return'<div class="info__row'+(j?" more":"")+'">'+(ic?'<span class="info__ic">'+uiIcon(x[2]||"info")+'</span>':"")+'<dt>'+esc(L(x[0]))+'</dt><dd>'+esc(L(x[1]))+'</dd></div>'}).join("")+'</dl>'+
+    (pr.length>1?compHtml("openRow",{label:TXT(op?"open_row_collapse":"open_row_expand"),kind:"expand"}):"")}
 /* ----- the phone: sections drive the card, the bar and the colours ----- */
 function blockPreview(b,i){return blockPreviewHtml(Object.assign({},b,{enter:eff(b,"enter"),tap:eff(b,"tap"),orow:eff(b,"orow")}),i)}
 /* ----- the options of each kind: [key, label, values, labels, help, default, proposed] ; "el:<kind>" = the look is that element's named style ----- */
@@ -182,8 +184,9 @@ function factsCategory(lang){var p=pointPlace(),c=p&&wallCat(p),lv=p&&placeLevel
 /* Related's places (call 72 R1): the wall's places (Places' list, D.wall.pois), never words of its own. Picked by hand: the block's list
    of places (by key); Same category: the places of the card's place's category (2.1); Nearest: the closest places on the wall. Never the
    card's own place, at most 6; a card on no place of the wall has only its hand-picked ones */
-/* the places a Compare Points block compares: the wall's, by their keys (the block's own list, else its kind's) */
-function comparePlaces(b){return(kindWords(b,"compare_points").places||[]).map(placeById).filter(Boolean)}
+/* the places a Compare Points block compares (call 81 a): the card's own place, then the place it compares with, a place of the wall by its
+   key (the block's Compares, Places › 3.3.7; else its kind's) */
+function comparePlaces(b){var me=pointPlace(b&&b.point),w=placeById(kindWords(b,"compare_points").with);return[me,w!==me?w:null].filter(Boolean)}
 function relatedPlaces(from){var me=pointPlace(),others=D.wall.pois.filter(function(p){return p!==me}),d=function(p){return Math.hypot(p.pos.x-me.pos.x,p.pos.y-me.pos.y)};
   var out=from==="category"?(me?others.filter(function(p){return p.category===me.category}):[]):from==="nearest"?(me?others.slice().sort(function(a,b){return d(a)-d(b)}).slice(0,3):[]):
     (kindWords(null,"related").hand||[]).map(placeById).filter(Boolean);
@@ -352,10 +355,11 @@ var KPREV={
  "feedback":function(b){var id=b&&b.id||"fbk",sel=chosenOf(id),done=sel>=0?chosenLine(TXT("feedback_thanks")):"";
    if(kopt("feedback","answer")==="stars")return '<div class="fbk" data-chosen="'+esc(id)+'"><b class="kq__q '+compCls("type",["question"])+'">'+TXH("feedback_stars_question")+'</b><div class="stars">'+[1,2,3,4,5].map(function(n){return compHtml("iconButton",{icon:"star",aria:fmt(TXT("feedback_star"),n,5),state:n<=sel+1?"selected":"",attrs:' data-pick="'+(n-1)+'"'})}).join("")+'</div>'+done+'</div>';
    return '<div class="fbk" data-chosen="'+esc(id)+'"><b class="kq__q '+compCls("type",["question"])+'">'+TXH("feedback_thumbs_question")+'</b>'+compHtml("choice",{layout:"tf",items:[{text:TXT("feedback_thumb_up"),icon:"thumbUp",attrs:' data-pick="0"'},{text:TXT("feedback_thumb_down"),icon:"thumbDown",attrs:' data-pick="1"'}],sel:sel})+done+'</div>'},
- /* Place In AR (P6.5, M12): the model's still in the one media frame, its tag the kind's name; then the block's one main Button, the
-    app's (components/buttons.js: Actions draws the same main, one emphasis rule); its note under it. Button only: the Button and its note */
- "place_in_ar":function(){var cfg=modelCfg(null),pic=kopt("place_in_ar","look")!=="button";
-   return '<div class="placear">'+(pic?compHtml("media",{cls:"arstill",pic:'<img alt="" src="'+mediaSrc(modelStill(cfg)||"media:paco_before_1755")+'">',wide:true,tag:kindName("model_3d")}):"")+
+ /* Place In AR (P6.5, M12): the still of the model it places (its record's still, Library › 5.1: the arch the 3D Model turns) in the one
+    media frame on the model's plate, its tag the kind's name; then the block's one main Button, the app's (components/buttons.js: Actions
+    draws the same main, one emphasis rule); its note under it. Button only, or a model with no still: the Button and its note */
+ "place_in_ar":function(){var cfg=modelCfg(null),still=modelStill(cfg),pic=kopt("place_in_ar","look")!=="button"&&!!mediaRec(still);
+   return '<div class="placear">'+(pic?compHtml("media",{cls:"arstill",pic:'<img alt="" src="'+mediaSrc(still)+'">',wide:true,tag:kindName("model_3d")}):"")+
      compHtml("button",{label:TXT("place_in_ar_button"),icon:"frame",kind:"main",size:"l",width:"full",attrs:' data-arplace="1"',hook:"placear__go"})+'<small>'+TXH("place_in_ar_not_localised")+'</small></div>'},
  "wall_locator":function(){return wallLocatorHtml(kopt("wall_locator","look"))},
  /* Today Map (P6.3, "where it stands today"): the map edge to edge, then the place in words, never coordinates: its name on the display

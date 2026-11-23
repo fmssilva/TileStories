@@ -63,7 +63,9 @@ var KWORDS={
  /* the votes the others cast so far (the app's count from its server; the Lab's sample), one per answer: the results after a vote */
  "poll":{q:T("Should the opera house be rebuilt?","Devia a ópera ser reconstruída?"),choices:[T("Yes","Sim"),T("No","Não"),T("Only as a museum","Só como museu")],votes:[412,268,190]},
  "status":{year:"1755"},
- "compare_points":{places:["ribeira_palace","domed_church"]},
+ /* the place Compare Points compares the card's own place with: a place of the wall by its key (world/places.js; each block picks its
+    own in its Compares row, Places › 3.3.7) */
+ "compare_points":{with:"domed_church"},
  /* Related's hand-picked places, by their keys on the wall (Same category and Nearest come from the wall's places: card/blocks.js
     relatedPlaces) */
  "related":{hand:["castle_hill","twin_tower_church"]},

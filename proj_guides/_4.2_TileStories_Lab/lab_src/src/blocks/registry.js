@@ -11,7 +11,9 @@
      parts            what the reach test reads on the demo card (c: [selector, property, token]; at: a selector of the card instead of the
                       block), the kind's own CSS (css: [file under src/, selector pattern]) and drawing functions (js) the build scans for a
                       literal or a re-implemented part, and its own parts no component has (own: [[marker, why]]): tools/block_check.js,
-                      tests/reachcard.js (test11c / test11d), read in Node by tools/block_registry.js.
+                      tests/reachcard.js (test11c / test11d), read in Node by tools/block_registry.js. Complete (P6.6, the build's [reach]):
+                      every function its drawing calls in card/ and media/ is in js, every class it draws that a card/ or media/ stylesheet
+                      styles is in css, every pattern styles a rule; its Editor rows are 4.3's foldout and 3.3.7's (tests/test12j.js).
    Data only (no call at load), so Node reads it as the page does. Nesting (call 68): a block layout's row may be an element, a component or
    another block; BLOCK_NEST_MAX is how deep (a block inside a block, no deeper), and the build refuses a layout past it or a block that
    embeds its own kind (tools/block_check.js [nest]). */
@@ -32,13 +34,13 @@ blockKind("status",{family:"About",name:"Status",why:"Data (open, closed, under 
 blockKind("actions",{family:"About",name:"Actions",why:"Buttons with behaviour (the sticky action).",from:"buttons",nameKey:"kind_actions",label:"auto",labelKey:"kind_actions",
   parts:{c: [['.apills .ts-btn', 'border-top-left-radius', '--ts-pill-radius', {playful: '0px'}]], css: [['card/blocks.css', '\\.apills|\\.acirc|\\.asticky']], js: ['KPREV.actions']}});
 blockKind("timeline",{family:"Stories",name:"Timeline",why:"Dated rows with their own order rule.",from:"Timeline element",nameKey:"kind_timeline",label:"auto",labelKey:"kind_timeline",openKey:"open_row_timeline",
-  parts:{c: [['.tlr__words', 'font-size', '--ts-size-caption'], ['.tlr__words', 'color', '--ts-ink']], css: [['card/blocks.css', '\\.hstrip|\\.tcard|\\.tlr'], ['card/card-base.css', '\\.tl\\b']], js: ['KPREV.timeline', 'hstrip']}});
+  parts:{c: [['.tlr__words', 'font-size', '--ts-size-caption'], ['.tlr__words', 'color', '--ts-ink']], css: [['card/blocks.css', '\\.hstrip|\\.tcard|\\.tlr'], ['card/card-base.css', '\\.tl\\b']], js: ['KPREV.timeline', 'hstrip', 'tilePic']}});
 blockKind("compare_points",{family:"Stories",name:"Compare Points",why:"Reads another point's card.",from:"Picture Pair + data",nameKey:"kind_compare_points",label:"auto",labelKey:"compare_heading",openKey:"open_row_compare_points",
   parts:{own: [['class="cond__ring', 'call 17 F30: the Status block\'s condition part, reused'], ['class="cond__lsample', 'call 72 R2: the sample of the marker outline line of Status, reused']], c: [['.cmp--marker .cond__word', 'font-size', '--ts-size-eyebrow'], ['.cmp--marker .cond__name', 'font-size', '--ts-size-body']], css: [['card/blocks.css', '\\.cond|\\.cmp']], js: ['KPREV.compare_points', 'conditionHtml']}});
 blockKind("dialogue",{family:"Stories",name:"Dialogue",why:"Turn-by-turn lines with taps.",from:"lines + taps",nameKey:"kind_dialogue",label:"auto",labelKey:"kind_dialogue",openKey:"open_row_dialogue",
   parts:{c: [['.dlg .ts-bubble', 'padding-top', '--ts-space-3']], css: [['card/blocks.css', '\\.dlg']], js: ['KPREV.dialogue']}});
 blockKind("gallery",{family:"Media",name:"Gallery",why:"The picture viewer (zoom included, from Zoom Image).",from:"Carousel + viewer",nameKey:"kind_gallery",label:"auto",labelKey:"kind_gallery",openKey:"open_row_gallery",
-  parts:{c: [['.fmt', 'color', '--ts-ink-2'], ['.fmt', 'font-size', '--ts-size-eyebrow']], css: [['media/gallery.css', '\\.ts-gallery'], ['card/elements.css', '\\.el-car|\\.cmarks|\\.cgrid|\\.cfilm|\\.cstack|\\.cone|\\.carr']], js: ['KPREV.gallery']}});
+  parts:{c: [['.fmt', 'color', '--ts-ink-2'], ['.fmt', 'font-size', '--ts-size-eyebrow']], css: [['media/gallery.css', '\\.ts-gallery'], ['card/elements.css', '\\.el-car|\\.cmarks|\\.cgrid|\\.cfilm|\\.cstack|\\.cone|\\.carr|\\.thumbsrow'], ['card/blocks.css', '\\.fmt\\b']], js: ['KPREV.gallery', 'galleryHtml', 'galleryOne', 'carouselStill', 'galleryCapHtml']}});
 blockKind("before_after",{family:"Media",name:"Before and After",why:"The compare slider.",from:"Before / After element",nameKey:"kind_before_after",label:"auto",labelKey:"kind_before_after",
   parts:{c: [['.ts-compare__label .ts-badge', 'background-color', '--ts-tag']], css: [['media/compare.css', '\\.ts-compare']], js: ['KPREV.before_after']}});
 blockKind("hotspot_image",{family:"Media",name:"Hotspot Image",why:"Spots that open blocks.",from:"Hotspot Picture element",nameKey:"kind_hotspot_image",label:"auto",labelKey:"kind_hotspot_image",openKey:"open_row_hotspot_image",
@@ -50,26 +52,26 @@ blockKind("model_3d",{family:"Media",name:"3D Model",why:"A turntable stage.",fr
 blockKind("panorama_360",{family:"Media",name:"360 Panorama",why:"Drag and gyro.",from:"360 element",nameKey:"kind_panorama_360",label:"auto",labelKey:"kind_panorama_360",openKey:"open_row_panorama_360",
   parts:{c: [['.ts-pano__hint .ts-badge', 'padding-left', '--ts-space-2'], ['.ts-pano', 'height', '--ts-media-height']], css: [['media/media.css', '\\.ts-pano']], js: ['KPREV.panorama_360']}});
 blockKind("audio_guide",{family:"Guides",name:"Audio Guide",why:"The one audio owner.",from:"Audio element",nameKey:"kind_audio_guide",label:"auto",labelKey:"kind_audio_guide",
-  parts:{c: [['.audio__title', 'font-size', '--ts-size-body'], ['.audio__time', 'color', '--ts-ink-2'], ['.achap .ts-row', 'min-height', '--ts-touch-target']], css: [['card/elements.css', '\\.audio|\\.aspeed|\\.acapline'], ['card/card-base.css', '\\.audio'], ['card/blocks.css', '\\.achap']], js: ['KPREV.audio_guide', 'audioPlayerHtml', 'chaptersHtml']}});
+  parts:{c: [['.audio__title', 'font-size', '--ts-size-body'], ['.audio__time', 'color', '--ts-ink-2'], ['.achap .ts-row', 'min-height', '--ts-touch-target']], css: [['card/card-base.css', '\\.audio'], ['card/blocks.css', '\\.achap']], js: ['KPREV.audio_guide', 'audioPlayerHtml', 'audioCoverHtml', 'chaptersHtml']}});
 blockKind("place_in_ar",{family:"AR",name:"Place In AR",why:"Places a model in the world.",from:"button + AR",nameKey:"kind_place_in_ar",label:"auto",labelKey:"kind_place_in_ar",
-  parts:{c: [['.placear small', 'color', '--ts-ink-2'], ['.placear .ts-btn--main', 'background-color', '--ts-accent', {playful: '--ts-clear'}]], css: [['card/blocks.css', '\\.placear']], js: ['KPREV.place_in_ar']}});
+  parts:{c: [['.placear small', 'color', '--ts-ink-2'], ['.placear .ts-btn--main', 'background-color', '--ts-accent', {playful: '--ts-clear'}], ['.placear .arstill', 'background-color', '--ts-surface-2']], css: [['card/blocks.css', '\\.placear']], js: ['KPREV.place_in_ar']}});
 blockKind("knowledge_check",{family:"Play",name:"Knowledge Check",why:"Questions and answers.",from:"questions",nameKey:"kind_knowledge_check",label:"auto",labelKey:"knowledge_check_heading",openKey:"open_row_knowledge_check",
   parts:{c: [['.kq__q', 'font-size', '--ts-size-lede'], ['.ts-choice__opt', 'min-height', '--ts-touch-target']], css: [['card/card-base.css', '\\.kq|\\.kpic'], ['card/blocks.css', '\\.kq|\\.kpic|\\.kscore']], js: ['KPREV.knowledge_check', 'kqHtml']}});
 blockKind("poll",{family:"Play",name:"Poll",why:"Votes.",from:"options + bars",nameKey:"kind_poll",label:"auto",labelKey:"kind_poll",
-  parts:{c: [['.kq__q', 'font-size', '--ts-size-lede'], ['.ts-choice__opt', 'min-height', '--ts-touch-target']], css: [['card/blocks.css', '\\.poll']], js: ['KPREV.poll']}});
+  parts:{c: [['.kq__q', 'font-size', '--ts-size-lede'], ['.ts-choice__opt', 'min-height', '--ts-touch-target']], css: [['card/card-base.css', '\\.kq__q'], ['card/blocks.css', '\\.chosen__line']], js: ['KPREV.poll', 'chosenLine']}});
 blockKind("collect",{family:"Play",name:"Collect",why:"Stamps across points.",from:"stamp",nameKey:"kind_collect",label:"auto",labelKey:"collect_heading",
   parts:{c: [['.collect .ts-type--caption', 'color', '--ts-ink-2'], ['.collect .ts-stamp', 'border-top-color', '--ts-hair']], css: [['card/blocks.css', '\\.collect']], js: ['KPREV.collect']}});
 blockKind("feedback",{family:"Community",name:"Feedback",why:"Thumbs / stars.",from:"buttons",nameKey:"kind_feedback",label:"auto",labelKey:"kind_feedback",
-  parts:{c: [['.kq__q', 'font-size', '--ts-size-lede']], css: [['card/blocks.css', '\\.fbk|\\.thumbs2|\\.stars']], js: ['KPREV.feedback']}});
+  parts:{c: [['.kq__q', 'font-size', '--ts-size-lede']], css: [['card/card-base.css', '\\.kq__q'], ['card/blocks.css', '\\.fbk|\\.thumbs2|\\.stars|\\.chosen__line']], js: ['KPREV.feedback', 'chosenLine']}});
 blockKind("wall_locator",{family:"Visit",name:"Wall Locator",why:"Where the point sits on the wall.",from:"Map element",nameKey:"kind_wall_locator",label:"auto",labelKey:"wall_locator_heading",
   parts:{c: [['.wloc__name', 'font-size', '--ts-size-eyebrow'], ['.wloc__mark--this', 'background-color', '--ts-family-visit']], css: [['card/blocks.css', '\\.wloc|\\.nbrs']], js: ['KPREV.wall_locator', 'wallLocatorHtml']}});
 blockKind("today_map",{family:"Visit",name:"Today Map",why:"Directions.",from:"Map element",nameKey:"kind_today_map",label:"auto",labelKey:"today_map_heading",openKey:"open_row_today_map",
-  parts:{c: [['.tmap__stood', 'font-size', '--ts-size-caption'], ['.tmap__stood', 'color', '--ts-ink-2']], css: [['card/blocks.css', '\\.tnmap|\\.tmap'], ['card/card-base.css', '\\.map\\b']], js: ['KPREV.today_map']}});
+  parts:{c: [['.tmap__stood', 'font-size', '--ts-size-caption'], ['.tmap__stood', 'color', '--ts-ink-2']], css: [['card/blocks.css', '\\.tnmap|\\.tmap'], ['card/card-base.css', '\\.map\\b']], js: ['KPREV.today_map', 'tilePic']}});
 blockKind("related",{family:"Visit",name:"Related",why:"Other points.",from:"cards",nameKey:"kind_related",label:"auto",labelKey:"related_heading",
-  parts:{c: [['.bt', 'font-size', '--ts-size-eyebrow']], css: [['card/blocks.css', '\\.rel\\b|\\.rel__|\\.nextalong']], js: ['KPREV.related']}});
+  parts:{c: [['.bt', 'font-size', '--ts-size-eyebrow']], css: [['card/blocks.css', '\\.rel\\b|\\.rel__|\\.nextalong|\\.hstrip']], js: ['KPREV.related', 'tilePic']}});
 blockKind("practical_info",{family:"Visit",name:"Practical Info",why:"Hours, prices: data.",from:"label / value pairs",nameKey:"kind_practical_info",label:"auto",labelKey:"practical_info_heading",openKey:"open_row_expand",
-  parts:{c: [['.info dt', 'color', '--ts-ink-2']], css: [['card/card-base.css', '\\.info\\b'], ['card/blocks.css', '\\.info\\b|\\.info__']]}});
+  parts:{c: [['.info dt', 'color', '--ts-ink-2']], css: [['card/card-base.css', '\\.info\\b'], ['card/blocks.css', '\\.info\\b|\\.info__']], js: ['practicalInfoHtml']}});
 blockKind("sources",{family:"Meta",name:"Sources",why:"Credits and licences.",from:"list",nameKey:"kind_sources",label:"auto",labelKey:"sources_heading",openKey:"open_row_expand",
-  parts:{c: [['.srcn .ts-row__text b', 'font-size', '--ts-size-caption']], css: [['card/blocks.css', '\\.srcs|\\.srcn']], js: ['KPREV.sources']}});
+  parts:{c: [['.srcn .ts-row__text b', 'font-size', '--ts-size-caption']], css: [['card/blocks.css', '\\.srcs|\\.srcn|\\.fmt\\b']], js: ['KPREV.sources']}});
 blockKind("nav_contents",{family:"Navigation",name:"Contents",why:"Rebuild planned on the bar's pattern.",from:"list",nameKey:"kind_nav_contents",label:"auto",labelKey:"nav_menu",
   parts:{c: [['.cblock .ts-row__trail small', 'color', '--ts-ink-2']], css: [['card/blocks.css', '\\.cblock']], js: ['KPREV.nav_contents']}});

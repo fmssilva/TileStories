@@ -32,10 +32,11 @@ function carouselStill(st,c){var o=st.o,ci=c.imgs||D.poi.galleryImgs,arch=o.fram
   else h='<div class="el-car'+(o.width==="inset"?" inset":"")+'">'+ci.map(function(x,i){return M(x,null,i)}).join("")+'</div>';
   return h+marks+(big?galleryCapHtml(ci[0]):"")}
 /* the picture in view's own words and credit (its record's), under the strip: the Media frame's caption part */
-function galleryCapHtml(ref){var r=mediaRec(ref),cap=r&&r.caption?L(r.caption):"";return'<p class="ts-media__caption ts-gallery__cap" data-gcap="'+esc(ref||"")+'">'+(cap?esc(cap)+(r.credit?' <small>'+esc(r.credit)+'</small>':""):"")+'</p>'}
-/* One at a time, live: the frame the turn plays in (card/motion.js initTransitions fills it), ‹ › and the counter on each frame */
+function galleryCapHtml(ref){var r=mediaRec(ref),cap=r&&r.caption?L(r.caption):"";return'<p class="ts-media__caption ts-gallery__cap" data-gcap="'+esc(ref||"")+'">'+(cap?esc(cap)+(mediaCredit(r)?' <small>'+esc(mediaCredit(r))+'</small>':""):"")+'</p>'}
+/* One at a time, live: the frame the turn plays in (card/motion.js initTransitions fills it), the counter on each frame, and Previous / Next,
+   the shared Icon button (outline, on the card's panel: no button of the block's own, P6.6), under it (phone/shell.js turns on data-turn) */
 function galleryOne(st,ci){var tm=effectResolve({look:st.turn||"t_slide"});   /* the deck's stacked cards are the look's layout, not a played value */
-  return'<div class="trv'+(tm&&tm.style==="deck"?" deck":"")+'" data-trv="'+(tm?tm.id:"t_slide")+'" data-imgs="'+ci.join(",")+'" data-swipe="1"></div><div class="ctrl"><button type="button" data-turn="-1" aria-label="'+TXH("carousel_prev")+'">&#8249;</button><button type="button" data-turn="1" aria-label="'+TXH("carousel_next")+'">&#8250;</button></div>'}
+  return'<div class="trv'+(tm&&tm.style==="deck"?" deck":"")+'" data-trv="'+(tm?tm.id:"t_slide")+'" data-imgs="'+ci.join(",")+'" data-swipe="1"></div><div class="ts-gallery__turn">'+compHtml("iconButton",{icon:"back",kind:"outline",aria:TXT("carousel_prev"),attrs:' data-turn="-1"'})+compHtml("iconButton",{icon:"chev",kind:"outline",aria:TXT("carousel_next"),attrs:' data-turn="1"'})+'</div>'}
 /* the Peek strip's dots follow its scroll (M1): the lit dot is the frame nearest the strip's inset (its scroll padding) */
 function galleryDotsFollow(c){if(!c.classList||!c.classList.contains("el-car"))return;var m=c.parentNode&&c.parentNode.querySelector(":scope > .cmarks:not(.n)")||{querySelectorAll:function(){return[]}};
   var x0=c.getBoundingClientRect().left+(parseFloat(getComputedStyle(c).scrollPaddingInlineStart)||0),best=0,bd=Infinity;[].forEach.call(c.children,function(f,i){var d=Math.abs(f.getBoundingClientRect().left-x0);if(d<bd){bd=d;best=i}});
@@ -58,7 +59,7 @@ function viewerScreen(){var imgs=galleryPics(ui.gallery&&ui.gallery.point),i=ui.
   return '<div class="viewer" data-viewer="'+(ui.gallery&&ui.gallery.from||"page")+'"><div class="vtop"><button type="button" data-vback="1" aria-label="'+TXH("page_back")+'">&#8249;</button>'+(c==="chips"?'<div class="vchips">'+imgs.map(function(x,j){return'<button type="button" data-vat="'+j+'" aria-pressed="'+(j===i)+'" aria-label="'+esc(fmt(TXT("viewer_position"),j+1,imgs.length))+'"><i></i></button>'}).join("")+'</div><span class="vcount">'+esc(fmt(TXT("viewer_position"),i+1,imgs.length))+'</span>':c==="count"?'<span class="vcount">'+esc(fmt(TXT("viewer_position"),i+1,imgs.length))+'</span>':"<span></span>")+'</div>'+
    compHtml("media",{cls:"vpic",pic:'<img alt="" src="'+mediaSrc(imgs[i])+'">',fill:true})+'<div class="vcapt">'+galleryViewerWords(imgs[i])+'<em>'+TXH("zoom_hint")+'</em></div></div>'}
 /* the viewer's words: the picture's own caption and credit (its record's) */
-function galleryViewerWords(ref){var r=mediaRec(ref);return r?esc(r.caption?L(r.caption):r.name)+(r.credit?' <small>'+esc(r.credit)+'</small>':""):""}
+function galleryViewerWords(ref){var r=mediaRec(ref);return r?esc(r.caption?L(r.caption):r.name)+(mediaCredit(r)?' <small>'+esc(mediaCredit(r))+'</small>':""):""}
 screenDef("viewer",{name:"The picture viewer",draw:viewerScreen,over:"main"});
 /* a tap on a picture (inline or on the page) opens the viewer there; a chip, a swipe or the arrows turn it; a tap on the picture zooms */
 document.addEventListener("click",function(e){var t=e.target;if(!ph.contains(t))return;

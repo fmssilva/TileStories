@@ -54,6 +54,7 @@ function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b
       row("Tap",seg("cb.tap",["inherit","page","expand","nothing"],[asB(d.tap,{page:"page",expand:"expand",nothing:"nothing"}),"Open its page","Expand here","Nothing"],b.tap),"What a tap on its preview does.")+
       (eff(b,"tap")==="page"?row("Open Row",seg("cb.orow",["inherit","plain","nudge","shine"],[asB(d.orow,{}),"Plain","Nudge","Shine"],b.orow),"The words inviting the tap, and their motion."):"")+
       (b.kind==="inline"?row("Block layout",sel("cb.pattern",D.blocks.patterns.filter(function(p){return!p.host}).map(function(p){return[p.id,p.name]}),b.pattern),"What it places on the card."):"")+
+      (b.kind==="compare_points"?row("Compares",sel("cb.c.with",D.wall.pois.filter(function(p){return p!==pointPlace()&&!p.soon}).map(function(p){return[p.id,L(p.name)]}),kindWords(b,"compare_points").with),"The place this block compares this place with: any place of the wall (Places › The wall's POIs), its condition drawn beside this place's (Detail Card › 4.3 › Compare Points › Look). The Domed church by default."):"")+
       (hostOf.length?row("Ends with",sel("cb.pattern",[["","Nothing"]].concat(hostOf.map(function(p){return[p.id,p.name]})),b.pattern||""),"A block inside this one, at its end (call 68): its words are filled in below."):"");
     var content=b.kind==="story"?fo("pg:story",'Its page <span class="sub">· '+D.poi.story.length+' rows, in order</span>',["ext","EXTENDED"],storyRowsHtml,3):
       BLOCK_MEDIA[b.kind]?BLOCK_MEDIA[b.kind].draw(b,i):"";

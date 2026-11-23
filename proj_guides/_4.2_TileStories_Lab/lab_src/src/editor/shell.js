@@ -127,11 +127,14 @@ function setOpt(key,v){if(firstAnswer("setOpt.answer",key,v)!==undefined)return;
   if(key==="ui.single"){ui.single=v==="true";renderEditor();return}
   /* Open to level: every foldout of this tab at that depth (what was opened or closed here is forgotten; the other tabs keep theirs) */
   if(key==="ui.level"){ui.level=+v;ed.querySelectorAll("details[data-fo]").forEach(function(d){delete ui.op[d.dataset.fo]});renderEditor();return}
-  if(key.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[key.slice(3)]=v;if(key==="cb.pattern")nestEnsure(b);renderAll(true);show("main","b:"+b.id);return}
+  if(key.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);cbSet(b,key.slice(3),v);renderAll(true);show("main","b:"+b.id);return}
   var m=motionById(ui.sel.motion),st=styleById(ui.sel.style),f=effectById(ui.sel.effect);
   if(key.indexOf("motion.")===0&&m){m[key.slice(7)]=v;renderAll(true);show("demo","m:"+m.id);playRef("m:"+m.id);return}
   if(key.indexOf("o.")===0&&st){st.o[key.slice(2)]=v;renderAll(true);show("demo","s:"+st.id);return}
   if(key.indexOf("fx.")===0&&f){f.o[key.slice(3)]=v;renderAll(true);show("demo","f:"+f.id);return}}
+/* a placed block's row (3.3.7, cb.<field>): its placement field (b.grp, b.tap...), or with "c." its own content field (b.c.with: the place
+   Compare Points compares), which then wins over its kind's words (kindWords); a new layout fills its embedded block's words */
+function cbSet(b,f,v){if(f.indexOf("c.")===0){b.c=b.c||{};b.c[f.slice(2)]=v}else b[f]=v;if(f==="pattern")nestEnsure(b)}
 /* a part's Play pressed (playRef), or its entrance played again (replayRef), once the redraw has settled; a second ask for the same part
    within that wait is the same play (a row's change and its demo ask both) */
 var replayT={};function replayRef(ref){if(noDraw)return;clearTimeout(replayT[ref]);replayT[ref]=setTimeout(function(){var it=scr.querySelector('[data-ref="'+ref+'"]');if(it)replayIn(it)},420)}
@@ -139,7 +142,7 @@ var playRefT={};function playRef(ref){if(noDraw)return;clearTimeout(playRefT[ref
 ed.addEventListener("change",function(e){var t=e.target,k=t.dataset.sel;if(t.dataset.num){numChange(t,true);return}if(!k)return;
   if(k==="test.poi"){LAB.test.poi=t.value;goScreen("main");renderAll(false);return}
   if(k==="family"){D.blocks.family=t.value;renderAll(true);return}
-  if(k.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);b[k.slice(3)]=t.value;if(k==="cb.pattern")nestEnsure(b);renderAll(true);show("main","b:"+b.id);return}
+  if(k.indexOf("cb.")===0){var b=byId(D.poi.card,ui.sel.cblock);cbSet(b,k.slice(3),t.value);renderAll(true);show("main","b:"+b.id);return}
   var st=styleById(ui.sel.style);
   if(k==="style.enter"&&st){st.enter=t.value;renderAll(true);show("demo","s:"+st.id);replayRef("s:"+st.id);return}
   if(k==="style.scroll"&&st){st.scroll=t.value;renderAll(true);show("demo","s:"+st.id);return}

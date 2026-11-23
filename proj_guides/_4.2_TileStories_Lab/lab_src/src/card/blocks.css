@@ -64,7 +64,7 @@
 .collect--stamp{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 .collect--stamp .collect__text{width:100%;align-items:center}.collect--stamp .ts-progress{align-self:stretch}
 .stars{display:flex;gap:var(--ts-space-1)}
-.placear{display:flex;flex-direction:column;gap:var(--ts-space-3)}.placear .arstill{aspect-ratio:4/3}.placear small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}
+.placear{display:flex;flex-direction:column;gap:var(--ts-space-3)}.placear .arstill{aspect-ratio:4/3;background:var(--ts-surface-2)}.placear small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}
 /* the Wall Locator (merge P6.0, H5): the wall's places on a strip at their positions along the wall; this place's mark lit, its name a child
    of its mark above the strip; the visitor's own place a person mark under the strip, its words under it; a label near an end keeps inside */
 .wloc{position:relative;height:calc(var(--ts-touch-target) * 2 + var(--ts-space-5));margin:0 var(--ts-space-3)}

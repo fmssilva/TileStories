@@ -11,5 +11,7 @@
 /* One at a time crops each picture to its frame, keeping the picture's focus point in view (its record's, set on Places › 3.3.4: the
    inline object-position; the centre by default) */
 .ts-gallery .trv .sl img{display:block;width:100%;height:100%;object-fit:cover}
+/* One at a time: Previous / Next (the Icon button) side by side under the frame */
+.ts-gallery__turn{display:flex;gap:var(--ts-space-2);margin-top:var(--ts-space-3)}
 /* the picture in view's words and credit under the strip (the Media frame's caption part): two lines held, so the card does not jump as it changes */
 .ts-gallery__cap{min-height:calc(var(--ts-size-caption) * 2.8);margin-bottom:0}

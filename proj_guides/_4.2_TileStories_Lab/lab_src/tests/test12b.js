@@ -12,7 +12,7 @@
 // [still]  a moving record (the model) without a still fails the published build and shows on the Ready line.
 // [ontap]  On tap on the Ribeira Palace (8 buttons): the row wraps, Story, Tour, Ask and Save on top, the four media buttons below, every
 //          button inside the phone and 44 px or more, no sideways scroll; a place with fewer buttons keeps one row.
-// [focus]  a real click on a picture on Places › 3.3.4 › Gallery sets its focus point (the record's); One at a time crops the picture with
+// [focus]  a real click on a picture on Places › 3.3.7 › the Gallery's foldout (its pictures, since P6.5) sets its focus point (the record's); One at a time crops the picture with
 //          that point in view (the portrait print in a landscape frame: the point's place in the frame measured).
 // MUTATE=1 (or a list: records, label, ready, still, ontap, focus): a block names a file; the label pass never runs; the check ignores the
 //   review state; the check ignores the still; the rows never wrap; the crop ignores the focus point. Each turns its section red.
@@ -34,7 +34,7 @@ const LAB = path.join(__dirname, '..');
   const unap = copy('unapproved', s => s.replace('tier:"showcase",review:"approved",moves:true', 'tier:"showcase",review:"review",moves:true')), lab = check(unap, ''), pub = check(unap, 'published');
   ok('[ready] the stand-in model set In review (a copy): the Lab warns (exit 0), a published build fails (exit 1), naming the record not approved',
     lab.status === 0 && /^warn media: Azulejo arch \(a stand-in\): In review, not approved/m.test(lab.stdout) && pub.status === 1 && /^FAIL media: Azulejo arch \(a stand-in\): In review, not approved/m.test(pub.stdout), [lab.status, pub.status, pub.stdout.trim().split('\n')]);
-  const noStill = check(copy('nostill', s => s.replace('moves:true,still:"media:paco_before_1755"', 'moves:true,still:""')), 'published');
+  const noStill = check(copy('nostill', s => s.replace('moves:true,still:"media:azulejo_arch_still"', 'moves:true,still:""')), 'published');
   ok('[still] a moving record without a still (the model, every record approved) fails the published build, named', noStill.status === 1 && /FAIL media: Azulejo arch \(a stand-in\): it moves, and has no still/.test(noStill.stdout), noStill.stdout.trim().split('\n')[0]);
   fs.rmSync(tmp, { recursive: true, force: true });
 
@@ -112,16 +112,16 @@ const LAB = path.join(__dirname, '..');
   await p.keyboard.press('Control+z'); await W(500); await R('renderEditor();""'); await W(400);
   const line3 = await J('[(ed.querySelector("[data-mlready]")||{}).textContent||"",D.media[' + ri + '].review]');
   ok('[ready] Library › 5.1\'s Ready for visitors line counts what a pack holds that is not approved (the stand-in model In review); a real click on its Approved takes it off; Undo puts it back',
-    /14 of 15 approved/.test(line1) && /Azulejo arch \(a stand-in\): In review, not approved/.test(line1) && /15 of 15 approved/.test(line2) && !/Azulejo arch/.test(line2) && line3[1] === 'review' && /14 of 15/.test(line3[0]), { line1, line2, line3 });
+    /15 of 16 approved/.test(line1) && /Azulejo arch \(a stand-in\): In review, not approved/.test(line1) && /16 of 16 approved/.test(line2) && !/Azulejo arch/.test(line2) && line3[1] === 'review' && /15 of 16/.test(line3[0]), { line1, line2, line3 });
   await R('D.media[' + ri + '].review="approved";renderEditor();""');
   await R('D.media[' + ri + '].still="";renderEditor();""'); await W(300);
-  const line4 = await R('(ed.querySelector("[data-mlready]")||{}).textContent||""'); await R('D.media[' + ri + '].still="media:paco_before_1755";renderEditor();""');
+  const line4 = await R('(ed.querySelector("[data-mlready]")||{}).textContent||""'); await R('D.media[' + ri + '].still="media:azulejo_arch_still";renderEditor();""');
   ok('[still] the model without a still shows on the Ready line', /Azulejo arch \(a stand-in\): it moves, and has no still/.test(line4), line4);
   const meter = await J('[].map.call(ed.querySelectorAll("[data-mlpack]"),function(m){return m.dataset.mlpack})');
   await R('ui.op={"n:5.5":true,"ml:packs":true};renderEditor();""'); await W(400);
   const packs = await J('[mediaPacks(),[].map.call(ed.querySelectorAll("[data-mlpack]"),function(m){return[m.dataset.mlpack,+m.getAttribute("aria-valuenow"),m.parentElement.textContent]})]');
   const sum = D => ['essential', 'full', 'showcase'].reduce((a, k) => a + D[k].size, 0);
-  ok('[ready] 5.5\'s pack meter sums each tier\'s records (Essential, Full, Showcase), its bars in proportion', packs[1].length === 3 && sum(packs[0]) > 0 && packs[1].every(x => Math.abs(x[1] - Math.round(packs[0][x[0]].size / sum(packs[0]) * 100)) <= 1) && packs[0].showcase.n === 1, packs);
+  ok('[ready] 5.5\'s pack meter sums each tier\'s records (Essential, Full, Showcase), its bars in proportion', packs[1].length === 3 && sum(packs[0]) > 0 && packs[1].every(x => Math.abs(x[1] - Math.round(packs[0][x[0]].size / sum(packs[0]) * 100)) <= 1) && packs[0].showcase.n === 2, packs);
 
   // ---------- [ontap] ----------
   await R('ui.tab="card";renderEditor();goScreen("main",{stop:"closed"});if(LAB.wall!=="lisbon")setWall("lisbon");sheetTo("closed");ui.camZoom=1;ui.camX=0.5;ui.camY=0.5;renderPhone(false);tapOpen("ribeira_palace");""'); await W(900);
@@ -135,13 +135,14 @@ const LAB = path.join(__dirname, '..');
   ok('[ontap] a place with fewer buttons (5) keeps one row', one[0] === false && one[1] === 5 && one[2], one);
 
   // ---------- [focus] ----------
-  await R('(D.blocks.styles.carousel||[]).forEach(function(s){if(s.o)s.o.layout="one"});D.poi.galleryImgs=["media:paco_gallery_3","media:paco_gallery_1"];ui.tab="places";ui.level=1;ui.op={"n:3.3":true,"n:3.3.4":true,"pl:gal":true};renderEditor();""'); await W(700);
+  await R('(D.blocks.styles.carousel||[]).forEach(function(s){if(s.o)s.o.layout="one"});D.poi.galleryImgs=["media:paco_gallery_3","media:paco_gallery_1"];ui.tab="places";ui.level=1;ui.m.poi="painting";ui.op={"n:3.3":true,"poi:painting":true,"n:3.3.7":true,"mcard":true,"cb:b_gal":true,"pl:gal":true};renderEditor();""'); await W(700);
+  await p.locator('#ed [data-mlfocus="media:paco_gallery_3"]').first().scrollIntoViewIfNeeded(); await W(200);
   const fb = await p.locator('#ed [data-mlfocus="media:paco_gallery_3"]').first().boundingBox();
   await p.mouse.click(fb.x + fb.width * 0.5, fb.y + fb.height * 0.8); await W(500);
   const fc = await J('mediaRec("media:paco_gallery_3").focus');
   await card(); await to('b_gal');
   const crop = await J('(function(){var i=ph.querySelector(\'[data-ref="b:b_gal"] .trv .sl img\');if(!i||!i.naturalWidth)return null;var f=mediaRec("media:paco_gallery_3").focus,c=getComputedStyle(i),b=i.getBoundingClientRect(),s=Math.max(b.width/i.naturalWidth,b.height/i.naturalHeight),dh=i.naturalHeight*s,py=parseFloat(c.objectPosition.split(" ")[1])/100,y=(b.height-dh)*py+f[1]/100*dh;return{pos:c.objectPosition,fit:c.objectFit,y:Math.round(y),h:Math.round(b.height),src:i.getAttribute("src")}})()');
-  ok('[focus] a real click on the picture on Places › 3.3.4 › Gallery sets its focus point (the record\'s: 50 %, 80 %)', fc && Math.abs(fc[0] - 50) <= 2 && Math.abs(fc[1] - 80) <= 2, fc);
+  ok('[focus] a real click on the picture in the Gallery\'s foldout, Places › 3.3.7 sets its focus point (the record\'s: 50 %, 80 %)', fc && Math.abs(fc[0] - 50) <= 2 && Math.abs(fc[1] - 80) <= 2, fc);
   ok('[focus] One at a time crops the portrait print with its focus point in view (the point\'s place in the landscape frame)', crop && crop.fit === 'cover' && /gallery_3/.test(crop.src) && crop.y >= 0 && crop.y <= crop.h, crop);
   await R('undo();undo();""');
 

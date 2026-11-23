@@ -186,6 +186,10 @@ var AT_INTRO_SHOW=["teaser","facts","fact1","story","text","flip","callout","pic
 var AT_INTRO_DEF={};AT_INTRO_SETS.forEach(function(x){AT_INTRO_DEF[x[0]]=Object.keys(D.words.tx).filter(function(k){return k.indexOf("at_in_"+x[0]+"_")===0}).sort(function(p,q){return+p.split("_").pop()-+q.split("_").pop()})});
 D.guide.atIntro=JSON.parse(JSON.stringify(AT_INTRO_DEF));D.guide.atIntroCap=20;
 function atIntroSalt(set){var i=AT_INTRO_SETS.findIndex(function(x){return x[0]===set});return i<0?0:i}
+/* where a tour's k-th line of a set starts (P6.6): its point's seed and the set's place, then a stride of one line per point with a
+   card, so the points' first lines differ and a second use takes a line no other point's first use takes (seed + k: the next
+   point's first line, "Look closely at the pictures:" said in two tours). A set has at least as many lines as the tours use */
+function atIntroStart(seed,set,k){return seed+atIntroSalt(set)+k*Math.max(1,Object.keys(POINTS).length)}
 function atIntroLabel(set){var x=AT_INTRO_SETS.filter(function(y){return y[0]===set})[0];return x?x[1]:set}
 /* a set's lines in one language (its key, its words, its place in the set, whether a language names the point, its most words in any
    language: a line over the cap in one language is left out in all, so EN and PT pick the same line): empty lines left out */
@@ -306,18 +310,18 @@ function tourFromCard(card,story,lang,o){
     steps.forEach(function(s,j){unitsOf(s,j).forEach(function(u){flat.push({j:j,k:u.k||[],n:atNorm(u.t)})})});
     /* round 17b: a gallery's deep part opens with a line of its set (by the point, like the intro lines; a demo's line forced) */
     var mls=(o.intro?o.intro("morepics"):[]).filter(function(x){return x.max<=(+o.introCap||20)}),nM=0,mLead=function(){if(!mls.length)return null;
-      var f=o.introForce&&o.introForce.set==="morepics"?mls.filter(function(x){return x.key===o.introForce.key})[0]:null,x=f||mls[((+o.seed||0)+atIntroSalt("morepics")+nM++)%mls.length];
+      var f=o.introForce&&o.introForce.set==="morepics"?mls.filter(function(x){return x.key===o.introForce.key})[0]:null,x=f||mls[atIntroStart(+o.seed||0,"morepics",nM++)%mls.length];
       return{key:x.key,i:x.i,t:/\{point\}/.test(x.text)?nameIn(x.text,"{point}",o.name,lang):x.text}};
     var Dt={};steps.forEach(function(s,j){var d=s.at&&s.at.deep;if(!d)return;var keep=[];
       d.units.forEach(function(u){if(flat.some(function(x){return x.j>j&&x.n===atNorm(u.t)}))return;var heard=Object.assign({},nk0,Dt);u.k.forEach(function(k){heard[k]=1});
         var kn=Object.assign({},heard),bad=false;flat.forEach(function(x){if(bad)return;if(x.j>j&&x.k.length&&x.k.every(function(k){return atKnown(kn,k)}))bad=true;x.k.forEach(function(k){kn[k]=1})});
         if(bad)return;keep.push(u);u.k.forEach(function(k){Dt[k]=1})});
       if(keep.length){d.units=keep;if(d.kind==="pics")d.lead=mLead();s.at.deepText=atDeepText(d,lang,W)}else delete s.at.deep})}
-  /* round 16c: each step's intro line, in the tour's order: from its set, picked by the point and the step (the seed, the set's place, the
-     set's lines used so far), never twice, the name in at most two (a third: "this place"), under its cap */
+  /* round 16c: each step's intro line, in the tour's order: from its set, picked by the point and the step (atIntroStart: the seed, the
+     set's place, the set's lines used so far, one stride per point), never twice, the name in at most two (a third: "this place"), under its cap */
   var used={},nUsed={},names=0,icap=+o.introCap||20,seed=+o.seed||0;
   var intro=function(set,free){var ls=(o.intro?o.intro(set):[]).filter(function(x){return x.max<=icap}),n=ls.length;if(!n)return null;
-    var start=(seed+atIntroSalt(set)+(nUsed[set]||0))%n,f=o.introForce&&o.introForce.set===set&&!nUsed[set]?ls.filter(function(x){return x.key===o.introForce.key})[0]:null,p=f&&!used[f.key]?f:null,noname=false,i;
+    var start=atIntroStart(seed,set,nUsed[set]||0)%n,f=o.introForce&&o.introForce.set===set&&!nUsed[set]?ls.filter(function(x){return x.key===o.introForce.key})[0]:null,p=f&&!used[f.key]?f:null,noname=false,i;
     for(i=0;i<n&&!p;i++){var x=ls[(start+i)%n];if(!used[x.key]&&!(x.name&&names>=2&&!free))p=x}
     for(i=0;i<n&&!p;i++){var y=ls[(start+i)%n];if(!used[y.key]){p=y;noname=true}}
     if(!p)return null;used[p.key]=1;nUsed[set]=(nUsed[set]||0)+1;if(p.name&&!noname&&!free)names++;
