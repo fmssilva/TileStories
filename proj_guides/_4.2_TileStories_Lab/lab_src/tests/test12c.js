@@ -184,20 +184,22 @@ const LAB = path.join(__dirname, '..');
     l1.you && l1.youOff <= 1 && l1.youBelow && /You are here/.test(l1.youName) && l2.you && l2.youOff <= 1 && Math.abs(l2.va - l1.va) > 0.05 && l3 && !l3.you, { l1: [l1.youOff, l1.va], l2: [l2.youOff, l2.va], l3: l3 && l3.you });
 
   // ---------- [status] H6 ----------
+  // call 72 R2: As on the markers is the default now (test12f [card]); the scale is set by its control here
+  await edit('bd:status', 'D.card.blockDefs.status.o.look', 'scale'); await edit('bd:compare_points', 'D.card.blockDefs.compare_points.o.look', 'scale');
   await demo(); let ss = await at('status'); const sc = await at('compare_points');
   const s1 = await J(`(function(){var b=scr.querySelector('${ss}'),on=b.querySelector(".cond__word"),sb=b.querySelector(".cond--scale");return{look:D.card.blockDefs.status.o.look,on:on&&on.textContent,lit:b.querySelectorAll(".cond__seg--on").length,said:sb&&sb.getAttribute("aria-label"),pct:/%/.test(b.textContent+scr.querySelector('${sc}').textContent),steps:b.querySelectorAll(".cond__seg").length,buttons:b.querySelectorAll("button,[role=button],[role=listitem]").length}})()`);
   await edit('bd:status', 'D.card.blockDefs.status.o.look', 'ring'); await demo(); ss = await at('status');
   const s2 = await J(`(function(){var b=scr.querySelector('${ss}');return{arcs:b.querySelectorAll(".cond__arc").length,lit:b.querySelectorAll(".cond__arc--on").length,word:(b.querySelector(".cond__word")||{}).textContent}})()`);
   await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];_b.c=Object.assign({},_b.c||{},{step:"intact"});renderAll(false);""`); await W(300); ss = await at('status');
   const s3i = await J(`scr.querySelectorAll('${ss} .cond__arc--on').length`);
-  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];delete _b.c.step;D.card.blockDefs.status.o.look="scale";renderAll(false);""`);
-  ok('[status] Status shows the five-step scale by default (call 67 a: a step bar, five joined segments filled up to the step, its word under it, nothing like a button), Lost all five filled and said (step 5 of 5), no percentage in Status or Compare', s1.look === 'scale' && s1.steps === 5 && s1.lit === 5 && /Lost/.test(s1.on) && /Lost, step 5 of 5/.test(s1.said) && s1.buttons === 0 && !s1.pct, s1);
+  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];delete _b.c.step;D.card.blockDefs.status.o.look="scale";D.card.blockDefs.compare_points.o.look="scale";renderAll(false);""`);
+  ok('[status] Status shows the five-step scale (its control; call 67 a: a step bar, five joined segments filled up to the step, its word under it, nothing like a button), Lost all five filled and said (step 5 of 5), no percentage in Status or Compare', s1.look === 'scale' && s1.steps === 5 && s1.lit === 5 && /Lost/.test(s1.on) && /Lost, step 5 of 5/.test(s1.said) && s1.buttons === 0 && !s1.pct, s1);
   ok('[status] Ring (set by its control) counts what survives: Lost an empty ring (no arc lit, never a full one), Intact four arcs', s2.arcs === 4 && s2.lit === 0 && /Lost/.test(s2.word) && s3i === 4, { s2, s3i });
   await demo(); let sc2 = await at('compare_points');
   const c1 = await J(`[].map.call(scr.querySelectorAll('${sc2} .cmp__pt'),function(p){var on=p.querySelector(".cond__word");return[(p.querySelector(".cond__name")||{}).textContent,on?on.textContent:"",p.querySelectorAll(".cond__seg--on").length]})`);
   await edit('bd:compare_points', 'D.card.blockDefs.compare_points.o.look', 'ring'); await demo(); sc2 = await at('compare_points');
   const c2 = await J(`[].map.call(scr.querySelectorAll('${sc2} .cmp__pt'),function(p){return[(p.querySelector(".cond__name")||{}).textContent,(p.querySelector(".cond__word")||{}).textContent,(p.querySelector(".cond__line")||{}).textContent,p.querySelectorAll(".cond__arc--on").length]})`);
-  await R('D.card.blockDefs["compare_points"].o.look="scale";renderAll(false);""');
+  await R('D.card.blockDefs.status.o.look="marker";D.card.blockDefs["compare_points"].o.look="marker";renderAll(false);""');
   ok('[status] Compare Points: each point its name and its own step on the scale; Ring (set by its control): each ring captioned with what it measures (Condition) and its step\'s word',
     c1.length === 2 && /Lost/.test(c1[0][1]) && c1[0][2] === 5 && /Altered/.test(c1[1][1]) && c1[1][2] === 2 && c2.length === 2 && c2.every(x => /Condition/.test(x[2])) && /Lost/.test(c2[0][1]) && c2[0][3] === 0 && c2[1][3] === 3, { c1, c2 });
 

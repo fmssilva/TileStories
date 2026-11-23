@@ -54,7 +54,7 @@ const LAB = path.join(__dirname, '..');
   if (MUT.includes('openrow')) { await R('openWords=function(){return L(UI.open)};""'); console.log('MUTATION: the Open Row says Open everywhere') }
   if (MUT.includes('strip')) { await R('var _ms=document.createElement("style");_ms.textContent="#ph .hstrip,#ph .el-car{scroll-padding-inline:0!important}";document.head.appendChild(_ms);galleryDotsFollow=function(){};""'); console.log('MUTATION: the strip snaps to x = 0, the dots stay') }
   if (MUT.includes('chosen')) { await R('chosenOf=function(){return -1};D.words.tx.open_row_collapse=D.words.tx.open_row_expand;""'); console.log('MUTATION: no chosen state; See less never shown') }
-  if (MUT.includes('scale')) { await R('var _ch=conditionHtml;conditionHtml=function(s,l,n){var h=_ch(s,l,n),i=0;return l==="ring"?h:h.replace(/cond__seg cond__seg--on/g,function(m){return i++?"cond__seg":m})};CONDITION[4].outline=2;""'); console.log('MUTATION: the bar fills only its first step; Lost draws Damaged\'s outline') }
+  if (MUT.includes('scale')) { await R('var _ch=conditionHtml;conditionHtml=function(s,l,n){var h=_ch(s,l,n),i=0;return l==="ring"?h:h.replace(/cond__seg cond__seg--on/g,function(m){return i++?"cond__seg":m})};D.wall.conditions[4].line="short";""'); console.log('MUTATION: the bar fills only its first step; Lost draws Damaged\'s outline') }
   if (MUT.includes('audio')) { await R('var _ma=document.createElement("style");_ma.textContent="#ph .ts-progress__track{background:var(--ts-accent)!important}";document.head.appendChild(_ma);""'); console.log('MUTATION: the track takes the fill\'s colour') }
   if (MUT.includes('nest')) { await R('nestKeeps=function(){return false};nestHasBlock=function(){return false};""'); console.log('MUTATION: a tap in an embedded block goes to its host; the depth is not checked') }
   const base = 'if(G.on)stopTour();gdStop("test");closeOverlays();D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;LAB.previewBar=false;D.guide.mascot=false;ui.device="phone_p";ui.kq={};ui.chosen={};D.wall.theme={};';
@@ -146,6 +146,8 @@ const LAB = path.join(__dirname, '..');
   tsec('chosen');
 
   // ---------- [scale] call 67 a / b ----------
+  // call 72 R2: As on the markers is the default now (test12f [card]); the bar is the Scale look, set by its control here
+  await edit('bd:status', 'D.card.blockDefs.status.o.look', 'scale');
   await demo(); let ss = await at('status');
   const bar = async () => J(`(function(){var e=scr.querySelector('${ss}'),segs=e.querySelectorAll(".cond__seg"),r=[].map.call(segs,function(s){return s.getBoundingClientRect()}),k=ph.getBoundingClientRect().width/ph.offsetWidth,gap=0;for(var i=1;i<r.length;i++)gap=Math.max(gap,(r[i].left-r[i-1].right)/k);
     return{n:segs.length,on:e.querySelectorAll(".cond__seg--on").length,word:(e.querySelector(".cond__word")||{}).textContent,gap:gap,btn:e.querySelectorAll("button,[role=button],[role=listitem]").length,said:(e.querySelector(".cond--scale")||{getAttribute:function(){return""}}).getAttribute("aria-label")}})()`);
@@ -153,11 +155,12 @@ const LAB = path.join(__dirname, '..');
   await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];_b.c=Object.assign({},_b.c||{},{step:"damaged"});renderAll(false);""`); await W(300); ss = await at('status'); const s2 = await bar();
   await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];delete _b.c.step;renderAll(false);""`);
   const ol = await J(`(function(){var c=document.createElement("canvas");c.width=c.height=120;var x=c.getContext("2d"),seen=[],sd=x.setLineDash;x.setLineDash=function(d){if(d&&d.length)seen.push(d.join(","));else seen.push("solid");return sd.call(this,d)};
-    return CONDITION.map(function(s){seen=[];drawWallPoint(x,60,60,1,Object.assign({},D.wall.pois[0],{status:s.key}),effectResolve({look:"pt_medallion"}),{a:1});return[s.key,seen[0]||"",D.wall.outlineLevels[s.outline].dash.join(",")||"solid"]})})()`);
+    return D.wall.conditions.map(function(s){seen=[];drawWallPoint(x,60,60,1,Object.assign({},D.wall.pois[0],{status:s.key}),effectResolve({look:"pt_medallion"}),{a:1});return[s.key,seen[0]||"",conditionStep(s.key).line.dash.join(",")||"solid"]})})()`);
+  await R('D.card.blockDefs.status.o.look="marker";renderAll(false);""');
   const lv = new Set(ol.map(o => o[1]));
   ok('[scale] call 67 a: the step bar: five joined segments filled to the step (Lost 5, Damaged 3), the word under it, said as a step, nothing like a button',
     s1.n === 5 && s1.on === 5 && s1.word === 'Lost' && s1.gap <= 2 && s1.btn === 0 && /step 5 of 5/.test(s1.said) && s2.on === 3 && s2.word === 'Damaged', { s1, s2 });
-  ok('[scale] call 67 b: the marker\'s outline from the same scale: each step\'s dash is its outline level\'s, Ruin and Lost share the last, four levels',
+  ok('[scale] call 67 b: the marker\'s outline from the same scale (call 72: its line style): each step\'s dash is its outline level\'s, Ruin and Lost share the last, four levels',
     ol.every(o => o[1] && o[1] === (o[2] === 'solid' ? 'solid' : o[2])) && ol[3][1] === ol[4][1] && lv.size === 4, ol);
   tsec('scale');
 

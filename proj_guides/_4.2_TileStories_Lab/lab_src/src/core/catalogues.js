@@ -49,12 +49,6 @@ var OPTDEF={
 var TYPES={entrance:"Entrance",transition:"Transition",scroll:"With the scroll",emphasis:"Emphasis",imported:"Imported animation"};
 var PATH={rise:"nat",slide:"nat",pop:"nat",fade:"nat",tilt:"nat",wipe:"nat",words:"nat",letters:"nat",t_slide:"nat",t_cube:"bld",t_deck:"nat",t_flip:"bld",t_fade:"nat",t_zoom:"nat",
  parallax:"nat",zoom:"nat",scalein:"nat",shine:"nat",pulse:"nat",float:"nat",im_tile:"imp",im_ship:"imp",im_dust:"imp",im_door:"nat"};
-/* the condition scale (call 67 a / b): the card's five steps in order of damage (their words status_<key>, CardStrings), each with the
-   wall's outline level it draws (0-3: Ruin and Lost share the last). One declaration, read by the Status and Compare Points blocks
-   (conditionHtml) and by the marker's outline (world/world.js drawWallPoint). Unity: StatusBlockView's ConditionScale; WallConfigData's
-   outline_levels drawn from it */
-var CONDITION=[{key:"intact",outline:0},{key:"altered",outline:1},{key:"damaged",outline:2},{key:"ruin",outline:3},{key:"lost",outline:3}];
-function conditionStep(key){var i=CONDITION.map(function(c){return c.key}).indexOf(key);return i<0?null:CONDITION[i]}
 var GONE="Became block layouts: Rich Text, Pull Quote, Process Steps, Fun Fact, Person. Merged: Story Chapters into Story, Zoom Image into Gallery, Show On Wall into the Locate Button, Swatches into an element. (Developer, 2026-10-31.)";
 var GROUPS=["about","stories","media","listen","play","visit"];
 /* content fields per kind (Places › a page) */

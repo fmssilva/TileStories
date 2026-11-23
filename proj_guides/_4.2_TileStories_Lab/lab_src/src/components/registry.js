@@ -96,13 +96,26 @@ Object.assign(UI_ICONS,{info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M1
  water:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>'});
 // the glyphs a section may take (Detail Card › 4.6 › a section's Icon); an unknown one draws info
 var SECTION_ICONS=["info","bookOpen","image","headphones","playRound","pin","star","chat","ar","home","clock","map","camera","music","question","people","crown","ship","church","tower","tree","ticket","access","landmark","sparkle","heart","flag","sun","water","key","route"];
+// the wall's vocabularies' glyphs (call 72 R1): the categories' anchor and bridge (they were the wall canvas's own drawings) and the
+// condition steps' badges (Altered a tilde, Damaged a crack, Ruin broken columns, Lost a house of dots: only its trace is left; Intact the
+// check). Lost is never the close mark: on the card it would read as the close button
+Object.assign(UI_ICONS,{anchor:'<circle cx="12" cy="5.8" r="2.2"/><path d="M12 8v13M8 11.5h8M4.5 14a7.5 7.5 0 0 0 15 0"/>',bridge:'<path d="M2.5 9h19M3.5 9v12M20.5 9v12M3.5 16a4.25 4.25 0 0 1 8.5 0v5M12 21v-5a4.25 4.25 0 0 1 8.5 0"/>',
+ tilde:'<path d="M4 13c2.5-3.2 5-3.2 8 0s5.5 3.2 8 0"/>',crack:'<path d="M13.5 3l-3.5 6.5 4 3-3.5 5.5 1 3"/>',ruins:'<path d="M5 20h14M8 20v-8M12 20v-4.5M16 20v-10"/>',gone:'<circle cx="5" cy="20" r=".8"/><circle cx="9.7" cy="20" r=".8"/><circle cx="14.3" cy="20" r=".8"/><circle cx="19" cy="20" r=".8"/><circle cx="5" cy="15.3" r=".8"/><circle cx="19" cy="15.3" r=".8"/><circle cx="5" cy="10.6" r=".8"/><circle cx="19" cy="10.6" r=".8"/><circle cx="8.5" cy="7.3" r=".8"/><circle cx="15.5" cy="7.3" r=".8"/><circle cx="12" cy="4" r=".8"/>'});
 // the app screens' glyphs (merge P4.3: You in the action bar, the album)
 Object.assign(UI_ICONS,{user:'<circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/>',grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/>'});
 // the glyphs this set added for the card's states and panels (P3.3b2), listed in the ThemeAsset's additions for Unity's CardIcons
-var UI_ICON_NEW=["list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles","user","grid"];
+var UI_ICON_NEW=["anchor","bridge","tilde","crack","ruins","gone","list","frame","people","compass","expert","down","pause","stop","prev","next","mute","keyboard","send","all","lines","wave","back10","fwd10","again","chat","eye","help","try","sparkles","user","grid"];
 // One icon (currentColor, the theme's icon line); mod "fill": the glyph filled as well (the dock's transport, the ✦ mark, the quiz star);
 // px: a use's own size (the section icons' 14-48, as their sicon() had it; Unity: the VectorImage element's size)
 function uiIcon(k,mod,px){return'<svg class="ts-icon'+(mod?" ts-icon--"+mod:"")+'" viewBox="0 0 24 24"'+(px?' style="width:'+px+'px;height:'+px+'px"':"")+' aria-hidden="true">'+(UI_ICONS[k]||"")+'</svg>'}
+
+/* One icon as a canvas path (the wall's markers: the same glyph as uiIcon, read from its markup: its paths, circles and rounded rects on
+   the 24 grid; stroked by the caller). Unity: the same SVG imported as a VectorImage sprite */
+var uiIconPaths={};
+function uiIconPath(k){if(uiIconPaths[k])return uiIconPaths[k];var P=new Path2D(),src=UI_ICONS[k]||UI_ICONS.question,el=/<(path|circle|rect)\s([^>]*)>/g,m;
+  while((m=el.exec(src))){var a={},at=/([\w-]+)="([^"]*)"/g,q;while((q=at.exec(m[2])))a[q[1]]=q[2];var n=function(x){return parseFloat(a[x])||0};
+    if(m[1]==="path")P.addPath(new Path2D(a.d));else if(m[1]==="circle"){P.moveTo(n("cx")+n("r"),n("cy"));P.arc(n("cx"),n("cy"),n("r"),0,Math.PI*2)}else P.roundRect(n("x"),n("y"),n("width"),n("height"),n("rx"))}
+  return(uiIconPaths[k]=P)}
 
 /* ----- the kit page (Lab only: App › Design system's demo; W's kit pages) ----- */
 // One variant with its name under it

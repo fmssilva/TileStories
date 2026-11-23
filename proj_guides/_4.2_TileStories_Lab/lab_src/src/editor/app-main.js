@@ -6,6 +6,7 @@
 var AM_BAR_OPTS=[["","None"],["explore","Explore"],["azu","The guide (✦)"],["you","You"],["tours","Tours"],["map","Map"],["album","The album"],["settings","Settings"]];
 edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR screen <span class="sub">· what the visitor sees over the wall: finding, where am I, help, the bar</span>',null,function(){
   return note("The finding parts' options and words are Marker Config › Select, Filter & Search's; here: where they sit. The coach mark is the guide's (Guide › The mascot speaks up).")+
+    edRefRow("Its categories: the chips, the results' lines, the pointers' dot",null,"2.1","cat:table")+
     row("Search",pseg(M+".search.at",["top","off"],["At the top","Off"]),"One field: it finds a place first (its On tap opens), then hands any other question to Ask about the view.")+
     row("Voice",pseg(M+".search.voice",["true","false"],["On","Off"]),"A microphone in the field: it opens Ask about the view to talk.",true)+
     row("Filter button",pseg(M+".search.filter",["true","false"],["On","Off"]),"Opens the category filter.",true)+
@@ -24,7 +25,7 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
         row("Pointer",pseg(P+".look",["chip","dot","arrow"],["Chip with the name","Dot","Arrow"]),"How a pointer looks.")+
         row("How far",pseg(P+".how_far",["off","deg"],["Off","Degrees to turn"]),"On a chip: how far to turn the phone.")},3)},2)});
 edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Explore menu <span class="sub">· the places, the tours and the search</span>',null,function(){
-  return note("Explore lists what there is to see, and without the camera it is the app's home. Games and Moments join it when they open something (Experiences); a wall-only feature is hidden without the camera.")+
+  return edRefRow("Its categories: each place's line",null,"2.1","cat:table")+note("Explore lists what there is to see, and without the camera it is the app's home. Games and Moments join it when they open something (Experiences); a wall-only feature is hidden without the camera.")+
     row("Places",pseg(E+".places",["true","false"],["On","Off"]),"The places with a card, in the wall's order: a tap opens the card.")+
     row("Tours",pseg(E+".tours",["true","false"],["On","Off"]),"Each place's guided tour: a tap opens its card with the tour.")+
     row("Search",pseg(E+".search",["true","false"],["On","Off"]),"One field: it filters the places and tours; with the camera, a question no place answers goes to Ask about the view.")},2)});

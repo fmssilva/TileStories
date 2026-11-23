@@ -76,7 +76,9 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   the app's build, fails on it), the blocks' check (`tools/block_check.js`: a block kind with no parts for the reach test in
   the block registry `src/blocks/registry.js`, a layout nesting blocks past `BLOCK_NEST_MAX` ([nest]), a literal in a kind's own CSS rules or drawing functions, or a part App › 1.2 › Components already has drawn by hand there (its own
   button, input, icon drawing, progress; call 65 a), fails the build; `tools/block_ratchet.json` holds the
-  kinds not rebuilt yet, a count that only goes down: `--lower`, `--list`) and the Unity lint (`tools/unity_lint.py`, a
+  kinds not rebuilt yet, a count that only goes down: `--lower`, `--list`), the lists' check (`tools/vocab_check.js`, call 72: a block,
+  card, media, screen or world module keeping a copy of a wall list (a category's, a level's or a condition step's key, words or colour)
+  fails the build, named by file and line; the lists' one home is `src/world/places.js`) and the Unity lint (`tools/unity_lint.py`, a
   ratchet per CSS file in `tools/unity_lint_ratchet.json`; it skips `LAB ONLY` regions, the Lab's chrome never goes to Unity, and reads
   `DATA`; a rule that names its Unity path in a tag is not an item: `unity: sprite` on a blurred shadow, a drop-shadow filter, a dashed
   border or an outline, `unity: ramp` on a gradient, `tween:` on a `@keyframes`, `unity: inherits` on `inherit`, and `outline:none` draws
@@ -909,6 +911,16 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
     `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
     ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
+    `tests/test12f.js` (about 2.5 min): merge P6.2v (call 72), the wall's vocabularies, by real input on the Editor's own controls
+    (`world/places.js`, `world/world.js`, `card/blocks.js`, `editor/world-rows.js`, `world/on-tap.js`, `screen/explore.js`, `screen/main.js`,
+    `tools/vocab_check.js`): [one] a category's symbol (its select) and words (typed) on 2.1 reach the wall's marker, On tap, the filter
+    chip, Explore and Quick Facts; Lost's outline, badge and words on 2.4 reach the marker's ring and badge, Status, Compare and the guide's
+    words; Used by links to each user and each links back (real clicks); [badge] five steps, five symbols, one disc colour, + Add a step
+    read by the badge, the Scale and the Ring, one Undo; [card] As on the markers by default (badge, dotted or full line, word, year;
+    Compare a row per place), PT at text L in the four looks (inside, unclipped, the badge 4.5:1), Scale and Ring by their controls; [copy]
+    the lists' check on the tree and on copies (own words, a colour, a key mapping fail, named; a pick passes); [facts] Category and level
+    (EN, PT, its symbol), Related's three sources from the wall's places. `MUTATE=1` or one of `one|badge|card|copy|facts` turns its
+    section red.
     `tests/test12e.js` (about 3 min): merge P6.2, the About blocks designed anew, on the real card and the demo card by real input
     (`card/blocks.js`, `card/hero.js`, `card/elements.js`, `card/demo-card.js`, `phone/shell.js`, `components/type.js`,
     `tools/block_check.js`): [ratchet] Actions, Inline and Story at 0 literals and 0 re-implemented parts; [header] the title on the hero

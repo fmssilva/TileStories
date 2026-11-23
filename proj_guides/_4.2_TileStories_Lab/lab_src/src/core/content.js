@@ -45,7 +45,7 @@ var PIC_CAPS={g1:T("A painting of the square with the palace and its corner towe
   g3:T("A drawing of fireworks over a garden laid out on the square","Um desenho de fogo de artifício sobre um jardim desenhado na praça"),
   before:T("The palace as it looked before 1755","O paço tal como era antes de 1755")};
 var KWORDS={
- "quick_facts":{facts:[[UI.home,UI.homev],[UI.lost,UI.lostv]],cat:T("Royal palace","Palácio real")},
+ "quick_facts":{facts:[[UI.home,UI.homev],[UI.lost,UI.lostv]]},
  "inline":{text:T("The palace had its own opera house, opened in March 1755.","O palácio tinha a sua própria ópera, inaugurada em março de 1755."),back:T("It stood for only seven months.","Durou apenas sete meses.")},
  "knowledge_check":{q:T("Which king moved the court to the river?","Que rei mudou a corte para o rio?"),choices:[T("Manuel I","D. Manuel I"),T("Philip I","Filipe I"),T("José I","D. José I")],ok:0,
    why:T("Manuel I moved the court to the river around 1500.","D. Manuel I mudou a corte para o rio por volta de 1500."),
@@ -58,9 +58,9 @@ var KWORDS={
  "poll":{q:T("Should the opera house be rebuilt?","Devia a ópera ser reconstruída?"),choices:[T("Yes","Sim"),T("No","Não"),T("Only as a museum","Só como museu")]},
  "status":{step:"lost",year:"1755"},
  "compare_points":{points:[T("Ribeira Palace","Paço da Ribeira"),T("Lisbon Cathedral","Sé de Lisboa")],steps:["lost","altered"]},
- /* Related's places by where they come from (Points from: Picked by hand, Same category, Nearest), each named in every language */
- "related":{hand:[T("Lisbon Cathedral","Sé de Lisboa"),T("St George's Castle","Castelo de São Jorge")],category:[T("Ajuda Palace","Palácio da Ajuda"),T("Necessidades Palace","Palácio das Necessidades"),T("Queluz Palace","Palácio de Queluz")],
-   nearest:[T("Lisbon Cathedral","Sé de Lisboa"),T("The Camera","A Câmara"),T("St George's Castle","Castelo de São Jorge")]},
+ /* Related's hand-picked places, by their keys on the wall (Same category and Nearest come from the wall's places: card/blocks.js
+    relatedPlaces) */
+ "related":{hand:["castle_hill","twin_tower_church"]},
  "hotspot_image":{spots:[[38,42,T("The Torreão: the corner tower of the 1580s.","O Torreão: a torre de canto da década de 1580.")],[72,58,T("The river front where the court landed.","A frente ribeirinha onde a corte desembarcava.")]]},
  "audio_guide":{chapters:[["0:00",T("The river palace","O palácio do rio")],["1:20",T("The opera","A ópera")],["2:30",T("1755","1755")]]}};
 /* the wall's other points with a card of their own (guidance round 16, the developer: every point gets a tour from its card): the

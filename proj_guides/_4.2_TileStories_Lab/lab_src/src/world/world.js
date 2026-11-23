@@ -16,18 +16,9 @@ function worldOn(){return LAB.wall==="lisbon"&&ui.view==="main"&&cameraOn()}
 
 /* ----- the art's fixed colours (Color32: the wall's paint does not follow light or dark; the app's own parts take the theme) ----- */
 var WALL_ART={ink:[227,189,114],shade:[8,16,28],night:[6,8,12],white:[255,255,255],black:[0,0,0],tin:[255,248,236],cobalt:[31,63,154],
-  under:[20,17,13],fx:[242,202,113],intact:[46,125,50],destroyed:[166,43,31],partial:[163,84,0],unknown:[94,94,94]};
+  under:[20,17,13],fx:[242,202,113]};
 /* a Color32 and an alpha as a canvas colour */
 function c32(c,a){var h=function(v){v=Math.max(0,Math.min(255,Math.round(v)));return(v<16?"0":"")+v.toString(16)};return"#"+h(c[0])+h(c[1])+h(c[2])+h((a==null?1:Math.max(0,Math.min(1,a)))*255)}
-/* the categories' line icons on a 24 grid (Unity: one icon library sprite each) */
-var WALL_ICONS={crown:"M4 18h16M5 18 4 8l5 4 3-6 3 6 5-4-1 10",church:"M12 2.5v4M10 4.5h4M6 21V11l6-4.5 6 4.5v10M10 21v-3.5a2 2 0 0 1 4 0V21M3 21h18",
-  tower:"M6 21V10h12v11M6 10V5h2.4v2h2.4V5h2.4v2h2.4V5H18v5M10 21v-4.5h4V21M3 21h18",house:"M3.5 11.5 12 4l8.5 7.5M6 10v11h12V10M10 21v-6h4v6",
-  anchor:"M12 8a2.2 2.2 0 1 0 0-4.4A2.2 2.2 0 0 0 12 8zM12 8v13M8 11.5h8M4.5 14a7.5 7.5 0 0 0 15 0",bridge:"M2.5 9h19M3.5 9v12M20.5 9v12M3.5 16a4.25 4.25 0 0 1 8.5 0v5M12 21v-5a4.25 4.25 0 0 1 8.5 0",
-  unknown:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6M12 16.8v.2"};
-var wallIconPaths={};
-function wallIcon(k){return wallIconPaths[k]||(wallIconPaths[k]=new Path2D(WALL_ICONS[k]||WALL_ICONS.unknown))}
-function wallCat(p){return D.wall.cats[p.category]||{color:WALL_ART.white,icon:"unknown",label:T("","")}}
-
 /* ----- the places' picks ----- */
 function placeLevel(p){return D.wall.levels.filter(function(l){return l.key===p.level})[0]||null}
 /* how a place shows at rest: its own presence, else its level's layers (point, region or both) */
@@ -194,19 +185,18 @@ function drawWallPoint(c,x,y,k,p,r,st){var P=r.o,C=worldColours(),cat=c32(wallCa
     if(P.rim_pt>0){c.lineWidth=P.rim_pt*k;c.strokeStyle=P.rim==="accent"?C.accent:P.rim==="cobalt"?c32(WALL_ART.cobalt,1):P.rim==="category"?cat:c32(WALL_ART.white,C.mode==="light"?1:0.85);c.stroke(shape);
       if(P.shape==="dot"){c.beginPath();c.arc(0,0,R+P.rim_pt*k/2+0.5*k,0,7);c.lineWidth=k;c.strokeStyle=c32(WALL_ART.under,0.6);c.stroke()}}}
   if(P.icon==="line"||P.icon==="symbol"){var s=2*R*P.icon_ratio/24,base=P.fill==="tin"?c32(WALL_ART.cobalt,1):P.fill==="glass"||P.fill==="surface"?C.ink:c32(WALL_ART.white,1);
-    c.save();c.translate(-12*s,-12*s);c.scale(s,s);c.lineWidth=P.icon_stroke*(24/(2*R*P.icon_ratio))*k*1.1;c.lineCap="round";c.lineJoin="round";c.strokeStyle=P.cat==="icon"?(C.mode==="light"?c32(wallCat(p).color.map(function(v){return v*0.65}),1):cat):base;c.stroke(wallIcon(wallCat(p).icon));c.restore()}
+    c.save();c.translate(-12*s,-12*s);c.scale(s,s);c.lineWidth=P.icon_stroke*(24/(2*R*P.icon_ratio))*k*1.1;c.lineCap="round";c.lineJoin="round";c.strokeStyle=P.cat==="icon"?(C.mode==="light"?c32(wallCat(p).color.map(function(v){return v*0.65}),1):cat):base;c.stroke(uiIconPath(wallCat(p).symbol));c.restore()}
   if(P.cat==="dot"&&P.shape!=="none"){c.beginPath();c.arc(R*0.68,-R*0.68,R*0.24,0,7);c.fillStyle=cat;c.fill();c.lineWidth=1.2*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke()}
-  /* the status ring: the condition level's dash rhythm in the wall ink over a dark under-stroke (it reads on white and on cobalt) */
-  var cs=conditionStep(p.status),lv=cs?cs.outline:-1,sh=P.status==="ring"&&cs?D.wall.outlineLevels[lv]:null;
+  /* the status ring: the step's line style (its outline level's dash rhythm, D.wall.conditions) in the wall ink over a dark under-stroke
+     (it reads on white and on cobalt) */
+  var cs=conditionStep(p.status),sh=P.status==="ring"&&cs?cs.line:null;
   if(sh){var Rr=Math.max(R*1.18,R+P.status_gap_pt*k),ring=function(){c.beginPath();if(P.shape==="tile")c.roundRect(-Rr,-Rr,2*Rr,2*Rr,Rr*0.34);else c.arc(0,0,Rr,0,7)};
     c.setLineDash(sh.dash.map(function(v){return v*k}));c.lineCap="round";ring();c.lineWidth=3.5*k;c.strokeStyle=c32(WALL_ART.under,0.55);c.stroke();ring();c.lineWidth=2*k;c.strokeStyle=c32(WALL_ART.ink,1);c.stroke();c.setLineDash([])}
-  /* the badge: the condition's mark in a corner, a distinct mark per level, never colour alone */
-  var key=lv===0?"intact":lv===1||lv===2?"partial":lv===3?"lost":"";if(P.badge&&p.status){var br=Math.max(R*P.badge_ratio,8*k),bx=R*0.74,by=-R*0.74;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle=c32(key==="intact"?WALL_ART.intact:key==="lost"?WALL_ART.destroyed:key==="partial"?WALL_ART.partial:WALL_ART.unknown,1);c.fill();
-    c.lineWidth=1.5*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke();c.fillStyle=c32(WALL_ART.white,1);c.lineWidth=Math.max(1.6*k,br*0.2);c.lineCap="round";c.lineJoin="round";c.beginPath();
-    if(key==="intact"){c.moveTo(bx-br*0.42,by+br*0.02);c.lineTo(bx-br*0.1,by+br*0.34);c.lineTo(bx+br*0.44,by-br*0.32);c.stroke()}
-    else if(key==="partial"){c.arc(bx,by,br*0.5,0,7);c.stroke();c.beginPath();c.arc(bx,by,br*0.5,Math.PI/2,Math.PI*1.5);c.closePath();c.fill()}
-    else if(key==="lost"){c.save();c.beginPath();c.arc(bx,by,br-0.75*k,0,7);c.clip();c.beginPath();[[-0.1,-1],[0.16,-0.48],[-0.14,-0.06],[0.2,0.36],[0.02,1]].forEach(function(q){c.lineTo(bx+q[0]*br,by+q[1]*br)});c.stroke();c.restore()}
-    else{c.font="700 "+(br*1.3)+"px "+themeVar("--ts-font-body");c.textAlign="center";c.textBaseline="middle";c.fillText("?",bx,by+br*0.06)}}
+  /* the badge: the step's own symbol (its row's badge, one of the UI icons) on a disc in the wall ink, the same disc for every step: the
+     symbol tells the step, never colour (call 72 R1: five steps, five symbols) */
+  if(P.badge&&cs){var br=Math.max(R*P.badge_ratio,8*k),bx=R*0.74,by=-R*0.74,gs=br*1.3/24;c.beginPath();c.arc(bx,by,br,0,7);c.fillStyle=c32(WALL_ART.ink,1);c.fill();
+    c.lineWidth=1.5*k;c.strokeStyle=c32(WALL_ART.white,1);c.stroke();c.save();c.translate(bx-12*gs,by-12*gs);c.scale(gs,gs);c.lineWidth=Math.max(1.6*k,br*0.24)/gs;c.lineCap="round";c.lineJoin="round";
+    c.strokeStyle=c32(WALL_ART.under,1);c.stroke(uiIconPath(cs.row.badge));c.restore()}
   c.restore()}
 /* a label's size: the look's, never under 13 pt (the app's floor), following the text step */
 function wallLabelPt(o){var st=parseFloat(themeVar("--ts-text-step"))||1;return Math.max(13,o.label_pt*Math.min(1.35,Math.max(0.85,st)))}

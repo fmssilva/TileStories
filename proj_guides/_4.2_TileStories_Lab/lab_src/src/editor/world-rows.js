@@ -48,12 +48,71 @@ function wrLookOpts(kind,first){return(first?[["",first]]:[]).concat(effectLooks
 /* ----- Marker Config › 2.4 Markers: the wall's default picks, the point, region and marker effect looks ----- */
 edPart("mk:looks",function(){return fo("mk:looks",'Marker looks <span class="sub">· point, region and marker effect looks, and the wall\'s default picks</span>',null,function(){
   return note("A place shows its level's looks unless it picks its own (Places › the POI › Marker look); a level with no pick takes the wall's default below. An edit to a look reaches every place that uses it.")+
+    edRefRow("Its categories: symbol and colour",null,"2.1","cat:table")+edRefRow("Its condition steps: outline and badge",null,"2.4","cond:table")+
     row("Point look (default)",psel("D.effects.picks.point",wrLookOpts("point")),"The point look of every level and place that picks none.")+
     row("Region look (default)",psel("D.effects.picks.region",wrLookOpts("region")),"The region look of every level and shape that picks none.")+
     row("Marker effect (default)",psel("D.effects.picks.marker effect",wrLookOpts("marker effect")),"The pin's ring on the card's wall: the marker effect look it plays.")+
     fo("mk:pt","Point looks",null,function(){return effectLooks("point").map(function(l){return wrLookFo(l,null,4)}).join("")},3)+
     fo("mk:rg","Region looks",null,function(){return effectLooks("region").map(function(l){return wrLookFo(l,WR_REGION,4)}).join("")},3)+
     fo("mk:fx","Marker effects",null,function(){return effectLooks("marker effect").map(function(l){return wrLookFo(l,null,4)}).join("")},3)},2)});
+
+/* ----- Marker Config › 2.1 Categories and 2.4 › Condition (call 72 R1, E7): the wall's two vocabularies, one table each, their one home.
+   A table: one line per row (its symbol, its words, its colour or its outline, its order, how many places use it), then each row's own
+   foldout: its words (EN, PT), its colour or its line style, its symbol (a UI icon, App › 1.2: the wall, the card and the lists draw the
+   same glyph), Move earlier / later (the scale's order), Delete (blocked while a place uses it); + Add. Under it, "Used by": each surface
+   that reads the list, a link to it; each of them links back here (its "Its categories" / "Its steps" row). Every edit is one Undo step
+   (the Editor's one write point) and redraws the wall at once. Unity: WallConfigData's category_styles and outline_levels tables (Global
+   Scene › Marker), drawn as ReorderableLists ----- */
+/* the glyphs a category or a step may pick (a curated part of the UI icons: a place's kind; a condition's mark) */
+var CAT_SYMBOLS=["crown","church","tower","home","anchor","bridge","landmark","ship","tree","water","key","flag","ticket","route","people","star"];
+var COND_BADGES=["check","tilde","crack","ruins","gone","minus","question","info"];
+/* a glyph in an Editor table (the phone's icon, on the theme's tokens) */
+function vocabSym(k){return'<span class="'+themeClasses()+' ksym" data-sym="'+esc(k)+'">'+uiIcon(k)+'</span>'}
+/* a step's outline as a sample line (the marker ring's own dash rhythm) */
+function vocabLine(l){return'<svg class="kline" viewBox="0 0 32 4" aria-hidden="true"><line x1="2" y1="2" x2="30" y2="2" stroke-dasharray="'+l.dash.join(" ")+'"/></svg>'}
+/* how many of the wall's places use a row (a category key, a condition key) */
+function vocabUses(field,key){return D.wall.pois.filter(function(p){return p[field]===key}).length}
+function c32hex(c){return"#"+c.slice(0,3).map(function(v){return(v<16?"0":"")+Math.round(v).toString(16)}).join("")}
+/* "Used by": every surface that reads the list, each a link to its home (call 72 R1 item 3) */
+var VOCAB_USERS={cats:[["Markers: each point look's icon and category colour","2.4","mk:looks"],["On tap: the tag's category","1.3","tap:looks"],["Explore: each place's line","1.3","ap:explore"],
+    ["The filters: the category chips, the search's results, the pointers' dot","1.3","ap:main"],["Quick Facts: its category fact","4.3","bd:quick_facts"],["Related: Same category","4.3","bd:related"],["The places: each POI's category","3.3",""]],
+  conditions:[["Markers: the status ring's line and the badge","2.4","mk:looks"],["Status","4.3","bd:status"],["Compare Points","4.3","bd:compare_points"],["The guide: the Status block's words on the tour","7.2",""],["The places: each POI's condition","3.3",""]]};
+function vocabUsedBy(list){var us=VOCAB_USERS[list];return'<div class="sub2">Used by '+us.length+' <span class="sub">· an edit here reaches every one</span></div>'+us.map(function(u){var n=edNode(u[1]);
+  return refRow(u[0],null,'data-gonode="'+esc(u[1]+(u[2]?"|"+u[2]:""))+'"',"Go to "+(n?n.id+" "+n.title:u[1]),"It reads this list by its keys and keeps no copy of it.")}).join("")}
+/* a row's actions: Move earlier / later (the condition's order), Delete (blocked while used) */
+function vocabActs(list,i,n,uses,move){return'<div class="btnrow">'+(move?'<button class="ubtn sm" type="button" data-vocab="move|'+list+'|'+i+'|-1"'+(i?"":" disabled")+'>&#8593; Earlier</button><button class="ubtn sm" type="button" data-vocab="move|'+list+'|'+i+'|1"'+(i<n-1?"":" disabled")+'>&#8595; Later</button>':"")+
+  '<button class="ubtn sm" type="button" data-vocab="del|'+list+'|'+i+'"'+(uses?' disabled title="'+esc("Used by "+uses+" place"+(uses===1?"":"s")+": give them another one first")+'"':"")+'>Delete</button>'+(uses?'<span class="uses">used by '+uses+' place'+(uses===1?"":"s")+'</span>':"")+'</div>'}
+edPart("cat:table",function(){var C=D.wall.cats;return fo("cat:table",'The categories <span class="sub">· '+C.length+' rows: words, colour, symbol</span>',null,function(){
+  return note("One row per category. A POI picks one (Places › the POI › Identity); the markers, On tap, Explore, the filters, Quick Facts and Related read the row by its key, so an edit here reaches every one.")+
+    '<table class="tbl vocab"><thead><tr><th style="width:22px">#</th><th style="width:58px">Symbol</th><th>Name</th><th style="width:62px">Colour</th><th style="width:52px">Places</th></tr></thead><tbody>'+
+    C.map(function(c,i){return'<tr data-vrow="cats|'+i+'"><td class="uses">'+(i+1)+'</td><td>'+vocabSym(c.symbol)+'</td><td><b>'+esc(wordFor(c.name,"en"))+'</b> <span class="uses">· '+esc(wordFor(c.name,"pt"))+'</span></td><td><span class="kswatch" style="background:'+c32hex(c.color)+'"></span></td><td class="uses">'+vocabUses("category",c.key)+'</td></tr>'}).join("")+'</tbody></table>'+
+    C.map(function(c,i){var b="D.wall.cats."+i,u=vocabUses("category",c.key);return fo("cat:"+c.key,vocabSym(c.symbol)+' '+esc(L(c.name))+' <span class="sub">· '+u+' place'+(u===1?"":"s")+'</span>',null,function(){
+      return row("Name",kWords(c.name,function(lg){return'data-path="'+b+'.name.'+lg+'"'}),"The category's words in every language: On tap, Explore, the filter chips and Quick Facts say them.")+
+        row("Colour",'<div class="tscol">'+kColour('data-catcol="'+i+'"',c32hex(c.color),"Colour")+'</div>',"The colour the markers' art takes for this category (a point look's category ring, fill or icon; a region look's category ink; the pointers' dot): the wall's paint, the same in light and dark.")+
+        row("Symbol",psel(b+".symbol",CAT_SYMBOLS.map(function(k){return[k,k]})),"One glyph of the UI icons (App › Design system): the marker draws it on the wall, and On tap, Explore, the chips and Quick Facts draw the same one.")+
+        vocabActs("cats",i,C.length,u,false)},3)}).join("")+
+    '<div class="btnrow"><button class="ubtn sm" type="button" data-vocab="add|cats">+ Add a category</button></div>'+vocabUsedBy("cats")},2)});
+edPart("cond:table",function(){var C=D.wall.conditions;return fo("cond:table",'Condition <span class="sub">· the scale: '+C.length+' steps, each its words, outline and badge</span>',null,function(){
+  return note("The condition scale, in order of damage. A POI picks a step (Places › the POI › Identity); the marker's status ring draws the step's outline, its badge the step's symbol, and the card's Status and Compare show the same badge, line and words.")+
+    '<table class="tbl vocab"><thead><tr><th style="width:22px">#</th><th style="width:58px">Badge</th><th>Name</th><th style="width:96px">Outline</th><th style="width:52px">Places</th></tr></thead><tbody>'+
+    C.map(function(c,i){var cs=conditionStep(c.key);return'<tr data-vrow="conditions|'+i+'"><td class="uses">'+(i+1)+'</td><td>'+vocabSym(c.badge)+'</td><td><b>'+esc(wordFor(c.name,"en"))+'</b> <span class="uses">· '+esc(wordFor(c.name,"pt"))+'</span></td><td>'+vocabLine(cs.line)+' <span class="uses">'+cs.level+'</span></td><td class="uses">'+vocabUses("status",c.key)+'</td></tr>'}).join("")+'</tbody></table>'+
+    C.map(function(c,i){var b="D.wall.conditions."+i,u=vocabUses("status",c.key);return fo("cond:"+c.key,vocabSym(c.badge)+' '+(i+1)+'. '+esc(L(c.name))+' <span class="sub">· '+u+' place'+(u===1?"":"s")+'</span>',null,function(){
+      return row("Name",kWords(c.name,function(lg){return'data-path="'+b+'.name.'+lg+'"'}),"The step's words in every language: the card's Status and Compare, and the guide, say them.")+
+        row("Outline",psel(b+".line",OUTLINE_LINES.map(function(l,j){return[l.key,(j+1)+" · "+l.name]})),"The step's outline level and its line style, one choice: the four levels in order of what is left of the line (1 · Full line … 4 · Dotted). The marker's status ring draws it; Status and Compare show a sample of it. Steps may share one (Ruin and Lost).")+
+        row("Badge",psel(b+".badge",COND_BADGES.map(function(k){return[k,k]})),"The step's symbol (one glyph of the UI icons): the marker's badge draws it, and the card's Status and Compare show the same badge. Each step its own: never colour alone.")+
+        vocabActs("conditions",i,C.length,u,true)},3)}).join("")+
+    '<div class="btnrow"><button class="ubtn sm" type="button" data-vocab="add|conditions">+ Add a step</button></div>'+vocabUsedBy("conditions")},2)});
+/* the tables' buttons and the colour field: one Undo step each (the Editor's write point), the wall and the phone redrawn */
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-vocab]");if(!t)return;e.preventDefault();e.stopPropagation();if(t.disabled)return;
+  var q=t.dataset.vocab.split("|"),A=D.wall[q[1]],i=+q[2];
+  if(q[0]==="move"){var j=i+(+q[3]);if(j<0||j>=A.length)return;var x=A[i];A[i]=A[j];A[j]=x}
+  else if(q[0]==="del"){if(vocabUses(q[1]==="cats"?"category":"status",A[i].key))return;A.splice(i,1)}
+  else if(q[0]==="add"){var pre=q[1]==="cats"?"category_":"step_",n=1;while(A.some(function(r){return r.key===pre+n}))n++;
+    A.push(q[1]==="cats"?{key:pre+n,name:T("New category","Nova categoria"),color:[200,200,200],symbol:"star"}:{key:pre+n,name:T("New step","Novo passo"),line:"dotted",badge:"minus"})}
+  emit("configChanged");renderAll(true);worldKick()},true);
+["input","change"].forEach(function(ev){ed.addEventListener(ev,function(e){var t=e.target;if(!t.dataset||t.dataset.catcol==null)return;var m=/^#?([0-9a-f]{6})$/i.exec(t.value.trim());if(!m)return;
+  var c=D.wall.cats[+t.dataset.catcol];if(!c)return;c.color=[0,2,4].map(function(k){return parseInt(m[1].substr(k,2),16)});ed.querySelectorAll('[data-catcol="'+t.dataset.catcol+'"]').forEach(function(o){if(o!==t)o.value="#"+m[1]});
+  worldKick();if(ev==="change"){emit("configChanged");renderAll(true)}},true)});
 
 /* ----- 2.2 Hierarchy Levels: each level's layers, picks and reveal delay ----- */
 edPart("lv:looks",function(){return fo("lv:looks",'The wall\'s levels <span class="sub">· what each level shows and the looks it picks</span>',null,function(){
@@ -89,7 +148,6 @@ edPart("wall:all",function(){var us=effectWallUses();return fo("wall:all",'Every
 
 /* ----- Places › 3.3: the places on the wall in the POI list (after the points with a card), the one being edited holding 3.3.3 and
    3.3.5 (a point with a card edits the place it stands on: its place's point) ----- */
-function placeById(id){return D.wall.pois.filter(function(p){return p.id===id})[0]||null}
 function placeEdited(){var id=ui.m&&ui.m.place,p=id&&placeById(id);if(p&&ui.op["poi:"+id])return p;var cur=ui.m&&ui.m.poi||"painting";return D.wall.pois.filter(function(q){return q.point===cur})[0]||null}
 function wrPlaceItems(){var ps=poiList(),n=ps.length;return D.wall.pois.filter(function(p){return!p.point}).map(function(p,i){return{fo:"poi:"+p.id,title:(n+i+1)+". "+L(p.name),sub:"on the wall"+(p.soon?" · coming soon":""),count:p.world.shapes.length+(p.world.shapes.length===1?" shape":" shapes"),cur:(ui.m&&ui.m.place)===p.id}})}
 ed.addEventListener("toggle",function(e){var d=e.target,id=d.dataset&&d.dataset.fo;if(!id||id.indexOf("poi:")!==0||!d.open||edQuiet(d))return;var pid=id.slice(4),p=placeById(pid);
@@ -106,7 +164,7 @@ edPart("pl:onwall",function(){var p=placeEdited();if(!p)return note("This point 
 /* ----- App › 1.3 Screens › On tap: the default look and each On-tap look ----- */
 edPart("tap:looks",function(){return fo("tap:looks",'On tap <span class="sub">· what a tap on a place shows: its look, and the app\'s default</span>',null,function(){
   var tags=Object.keys(TAP_TAGS).map(function(k){return[k,TAP_TAGS[k].name]}).concat([["none","None"]]),acts=Object.keys(TAP_ACTS).map(function(k){return[k,TAP_ACTS[k].name]}).concat([["none","None"]]);
-  return row("On-tap look (default)",psel("D.effects.picks.on tap",wrLookOpts("on tap")),"Every level and place that picks none shows this.")+
+  return edRefRow("Its categories: the tag's symbol and name",null,"2.1","cat:table")+row("On-tap look (default)",psel("D.effects.picks.on tap",wrLookOpts("on tap")),"Every level and place that picks none shows this.")+
     effectLooks("on tap").map(function(l){var i=D.effects.looks.indexOf(l),b="D.effects.looks."+i+".o";return fo("wl:l:"+l.id,esc(l.name)+' <span class="sub">· used by '+effectUsesOf(l.id).length+'</span>',null,function(){
       return row(effectLabel("focus"),psel(b+".focus",WR_OPTS.focus),WR_HELP)+row(effectLabel("tag"),psel(b+".tag",tags),WR_HELP)+row(effectLabel("place"),psel(b+".place",WR_OPTS.place),WR_HELP)+
         row(effectLabel("actions"),psel(b+".actions",acts),WR_HELP)+row(effectLabel("sheet"),psel(b+".sheet",WR_OPTS.sheet),WR_HELP)+row(effectLabel("gap"),pslider(b+".gap",0,20,1),WR_HELP)+looksDecl(l)+looksUses(l)},3)}).join("")+
@@ -134,11 +192,16 @@ rowDemos(function(key){if(/^D\.app\.onTap\./.test(key))return{wall:true,wait:0,a
   var lk=/^D\.effects\.looks\.(\d+)\.o\./.exec(key);if(lk&&effectKindOf(D.effects.looks[+lk[1]])==="wall life")return;
   var pl=/^D\.wall\.pois\.(\d+)\./.exec(key);
   if(/^D\.app\.effectPolicy\./.test(key))return{wall:true,wait:0,act:function(){wrDemoWall();worldReveal()},ring:"#world"};
-  if(lk||/^D\.effects\.picks\.(point|region|marker effect)$/.test(key)||/^D\.wall\.(levels|onWall)\./.test(key)||pl)return{wall:true,wait:0,act:function(){wrDemoWall();if(pl){var p=D.wall.pois[+pl[1]];if(p&&p.card)tapOpen(p.id)}},ring:"#world"}});
+  if(lk||/^D\.effects\.picks\.(point|region|marker effect)$/.test(key)||/^D\.wall\.(levels|onWall|cats|conditions)\./.test(key)||pl)return{wall:true,wait:0,act:function(){wrDemoWall();if(pl){var p=D.wall.pois[+pl[1]];if(p&&p.card)tapOpen(p.id)}},ring:"#world"}});
 /* the self-test: a world row changes what the layer resolves and draws: each place's picks, presence and resolved looks, the wall's uses,
    and every marker and On-tap look as resolved (the drawing's inputs: an edit to a look no place picks yet shows as soon as one does) */
 function worldSig(){return JSON.stringify(["point","region","marker effect","on tap"].map(function(k){return effectLooks(k).map(function(l){var r=effectResolve({look:l.id});return[r.o,r.fx.form]})}).concat([D.effects.picks]))+JSON.stringify(D.wall.pois.map(function(p){return p.world}))+JSON.stringify(D.wall.pois.map(function(p){return[placePresence(p),placeLook(p,"point").o,p.world.shapes.map(function(sh){return placeLook(p,"region",sh).o}),placeLook(p,"on tap").o,(p.world.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]})]}).concat([(D.wall.onWall||[]).map(function(u){var r=effectResolve(u);return r&&[r.id,r.o,r.fx.cue,r.fx.intensity]}),D.wall.levels]))}
 on("modelSig.sig",function(h){return sigWant(/^@D\.(wall\.(pois|levels|onWall)|effects\.(picks|looks))/)?h+"#world:"+worldSig():h});
+/* the vocabularies (2.1, 2.4 › Condition): what each place's marker draws from them, read through the lookups (its category's colour,
+   symbol and words; its step's line style, badge and words), and every row as its users draw it, used by a place or not (the filter chips
+   draw every category: its symbol and words; the card's condition part draws a step: its badge, line and words) */
+on("modelSig.sig",function(h){return sigWant(/^@D\.wall\.(cats|conditions)/)?h+"#vocab:"+JSON.stringify(D.wall.pois.map(function(p){var c=wallCat(p),s=conditionStep(p.status);return[c.color,c.symbol,c.name,s&&[s.line.key,s.row.badge,s.row.name,s.i]]}))+
+  D.wall.cats.map(function(c){var r=wallCat({category:c.key});return compHtml("chip",{label:L(r.name),icon:r.symbol})+c32(r.color,1)}).join("")+D.wall.conditions.map(function(c){return conditionHtml(c.key,"marker")}).join(""):h});
 on("modelSig.sig",function(h){return sigWant(/^@D\.app\.onTap/)?h+"#tapbtns:"+JSON.stringify(D.wall.pois.map(function(p){return tapButtons(p).map(function(m){return m.a})})):h});
 /* App policy: the director's slots on the wall (how many showcases and loops it lets play at once) */
 on("modelSig.sig",function(h){return sigWant(/^@D\.app\.effectPolicy/)?h+"#policy:"+D.app.effectPolicy.showcase+"/"+D.app.effectPolicy.loops:h});

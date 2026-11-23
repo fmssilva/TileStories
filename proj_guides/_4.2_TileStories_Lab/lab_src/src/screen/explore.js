@@ -17,7 +17,7 @@ function xpMatch(name){var q=ui.xpQ.trim().toLowerCase();return!q||name.toLowerC
 /* the title, the search field, the sections (each a list of rows: a picture, the name, its eyebrow, a chevron) */
 /* the wall's places, each a row: its picture, its name, its category, Coming soon's badge when it is not ready */
 function xpPlaceRows(){return D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}).map(function(p,i){var nm=L(p.name);if(!xpMatch(nm))return null;
-  return{lead:{crop:tapPicture(p)},title:fmtNum(i+1)+". "+nm,line:L(wallCat(p).label),trail:{badge:p.soon?compHtml("badge",{text:TXT("tap_soon")}):"",chev:1},attrs:' data-xpplace="'+p.id+'" tabindex="0"'}}).filter(Boolean)}
+  return{lead:{crop:tapPicture(p)},title:fmtNum(i+1)+". "+nm,line:L(wallCat(p).name),lineIcon:wallCat(p).symbol,trail:{badge:p.soon?compHtml("badge",{text:TXT("tap_soon")}):"",chev:1},attrs:' data-xpplace="'+p.id+'" tabindex="0"'}}).filter(Boolean)}
 function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size"))||64,E=D.app.explore,rows=function(kind){if(kind==="place"&&LAB.wall==="lisbon")return xpPlaceRows();return ps.map(function(p,i){var h=pointOf(p.id).hero||{},nm=L(h.title||p.name);if(!xpMatch(nm))return null;
     return kind==="tour"?{lead:{icon:"tour"},title:nameIn(TXT("explore_tour"),"{0}",nm),line:TXT("explore_tour_line"),trail:{chev:1},attrs:' data-xptour="'+p.id+'" tabindex="0"'}:
       {lead:{crop:teThumb(p.id,B)},title:fmtNum(i+1)+". "+nm,line:L(h.eyebrow||""),trail:{chev:1},attrs:' data-xpopen="'+p.id+'" tabindex="0"'}}).filter(Boolean)},

@@ -122,7 +122,7 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [regress] (the World Lab's tests/regress.py, ported) ----------
   const rg = await J(`(function(){var s=worldToScreen(300,200),w=worldFromScreen(s.x,s.y),sq=[[0,0],[10,0],[10,10],[0,10]],c=document.createElement("canvas");c.width=c.height=120;
-    var marks=["intact","damaged","lost"].map(function(st){var x=c.getContext("2d");x.clearRect(0,0,120,120);drawWallPoint(x,60,60,1,Object.assign({},D.wall.pois[0],{status:st}),effectResolve({look:"pt_tiledisc"}),{a:1});return c.toDataURL()});
+    var marks=D.wall.conditions.map(function(s){return s.key}).map(function(st){var x=c.getContext("2d");x.clearRect(0,0,120,120);drawWallPoint(x,60,60,1,Object.assign({},D.wall.pois[0],{status:st}),effectResolve({look:"pt_tiledisc"}),{a:1});return c.toDataURL()});
     var p0=D.wall.pois[3],sh=p0.world.shapes[0],l=placeLevel(p0),keep=[sh.look,p0.world.region,l.region];sh.look="";p0.world.region="";l.region="";var fb=placeLookId(p0,"region",sh);sh.look=keep[0];p0.world.region=keep[1];l.region=keep[2];
     var parts=lifeUses().map(function(o){return effectResolve(o.u).o.part}).sort();
     return{inv:Math.hypot(w.x-300,w.y-200),round:wallRound(sq.map(function(q){return[q[0]*10,q[1]*10]}),true,0.5,3.8).length,
@@ -133,7 +133,7 @@ const { chromium, labUrl } = require('./pw');
   ok('[regress] the accent ink is the wall ink, in light and dark', rg.ink);
   ok('[regress] the brackets and the spotlight region looks exist', rg.brackets && rg.spot);
   ok('[regress] five point looks, the default Glass chip; every level picks a point look', rg.points === 5 && rg.def === 'pt_glass' && rg.levels, [rg.points, rg.def, rg.levels]);
-  ok('[regress] the badge marks differ per condition (never colour alone)', rg.marks === 3, rg.marks);
+  ok('[regress] the badge marks differ per condition step, all five of the scale (call 72: a symbol each, never colour alone)', rg.marks === 5, rg.marks);
   ok('[regress] a shape with no pick, on a place and a level with none, falls back to the wall\'s default region look', rg.fb === rg.pick, [rg.fb, rg.pick]);
   ok('[regress] the six Wall Life templates are on the wall', JSON.stringify(rg.parts) === JSON.stringify(['agent', 'flat', 'guest', 'hinged', 'particles', 'repaint']), rg.parts);
   await R('setWall("lisbon");ui.camX=.92;ui.camZoom=1;camPaint();tapOpen("domed_church");""'); await W(1600);

@@ -4,18 +4,41 @@
    D.wall.plane: the wall's units, the reference photo's px (w x h) and how many of them make a centimetre. A colour of the art is a
    Color32. */
 D.wall.plane={w:640,h:441.5,pxcm:3.8};
-/* the category table (Marker Config › 2.1; Unity category_styles): label and the colour the markers' art takes */
-D.wall.cats={category_1:{label:T("Royal Government","Governo real"),color:[255,199,134],icon:"crown"},category_2:{label:T("Religious","Religioso"),color:[203,128,255],icon:"church"},
-  category_3:{label:T("Military","Militar"),color:[180,72,72],icon:"tower"},category_4:{label:T("Residential","Residencial"),color:[255,159,252],icon:"house"},
-  category_5:{label:T("Economic","Económico"),color:[143,94,72],icon:"anchor"},category_6:{label:T("Infrastructure","Infraestrutura"),color:[157,222,255],icon:"bridge"}};
-/* the marker's outline levels (Unity outline_levels): the condition scale's (CONDITION, core/catalogues.js) four outline levels, each
-   drawn as the status ring's dash rhythm (in pt), never by colour alone; a place's status is a step of the scale */
-D.wall.outlineLevels=[{dash:[]},{dash:[7,4]},{dash:[2.5,3.5]},{dash:[0.1,3.2]}];
+/* the categories (Marker Config › 2.1, E7: their one home; Unity category_styles): one row each, every other place reads a row by its key
+   (a place's category, 3.3.1). A row: its key (generated, hidden), its name (every language: the On-tap tag, Explore, the filter chips,
+   Quick Facts and the search say it), its colour (the markers' art takes it: a Color32, the wall's paint, in light and dark alike) and its
+   symbol (one glyph of the UI icons, App › 1.2: the marker draws it on the wall, the card and the lists draw the same glyph) */
+D.wall.cats=[{key:"category_1",name:T("Royal Government","Governo real"),color:[255,199,134],symbol:"crown"},{key:"category_2",name:T("Religious","Religioso"),color:[203,128,255],symbol:"church"},
+  {key:"category_3",name:T("Military","Militar"),color:[180,72,72],symbol:"tower"},{key:"category_4",name:T("Residential","Residencial"),color:[255,159,252],symbol:"home"},
+  {key:"category_5",name:T("Economic","Económico"),color:[143,94,72],symbol:"anchor"},{key:"category_6",name:T("Infrastructure","Infraestrutura"),color:[157,222,255],symbol:"bridge"}];
+/* a place's category row; a place with none (or a key no row has) reads the fallback: no name, white, the question mark */
+var CAT_NONE={key:"",name:T("",""),color:[255,255,255],symbol:"question"};
+function wallCat(p){return D.wall.cats.filter(function(c){return c.key===(p&&p.category)})[0]||CAT_NONE}
+/* the outline's line styles (Unity's outline_levels line_style: a ring sprite each): the four outline levels, in order of what is left of the
+   line, each its dash rhythm in pt (drawn by the marker's status ring and by the card's sample of it; never colour alone). A fixed
+   catalogue: a step picks one */
+var OUTLINE_LINES=[{key:"full",name:"Full line",dash:[]},{key:"dashed",name:"Dashed",dash:[7,4]},{key:"short",name:"Short dashes",dash:[2.5,3.5]},{key:"dotted",name:"Dotted",dash:[0.1,3.2]}];
+/* the condition scale (Marker Config › 2.4 › Condition, E7: its one home; call 72 R1; Unity outline_levels + StatusBlockView's
+   ConditionScale): the steps in order of damage (the table's order is the scale's), each its name (every language), its outline (one of
+   the line styles: its outline level is that style's place, 1-4; Ruin and Lost share the last) and its badge symbol (a UI icon). Read by the
+   marker's status ring and badge (world/world.js drawWallPoint), the card's Status and Compare (card/blocks.js conditionHtml) and the guide
+   (the Status block's words); a place's condition is a step's key (3.3.1) */
+D.wall.conditions=[{key:"intact",name:T("Intact","Intacto"),line:"full",badge:"check"},{key:"altered",name:T("Altered","Alterado"),line:"dashed",badge:"tilde"},
+  {key:"damaged",name:T("Damaged","Danificado"),line:"short",badge:"crack"},{key:"ruin",name:T("Ruin","Ruína"),line:"dotted",badge:"ruins"},
+  {key:"lost",name:T("Lost","Perdido"),line:"dotted",badge:"gone"}];
+/* a step by its key: its row, its place on the scale (0-based), its line style and its outline level (1-4); null for a key no row has */
+function conditionStep(key){var C=D.wall.conditions,i=C.map(function(c){return c.key}).indexOf(key);if(i<0)return null;
+  var li=Math.max(0,OUTLINE_LINES.map(function(l){return l.key}).indexOf(C[i].line));return{row:C[i],i:i,n:C.length,line:OUTLINE_LINES[li],level:li+1}}
 /* the hierarchy levels (Marker Config › 2.2): what shows at rest (point, region, label) and each level's look picks ("" = the wall's
    default pick, D.effects.picks), the reveal's delay in s */
 D.wall.levels=[{key:"level_1",name:T("Hub","Centro"),layers:{point:true,region:true,label:true},point:"pt_medallion",region:"rg_soft",tap:"",reveal_delay_s:0},
   {key:"level_2",name:T("Landmark","Marco"),layers:{point:false,region:true,label:true},point:"pt_glass",region:"rg_soft",tap:"",reveal_delay_s:0.4},
   {key:"level_3",name:T("Detail","Detalhe"),layers:{point:true,region:false,label:true},point:"pt_dot",region:"rg_hairline",tap:"tap_minimal",reveal_delay_s:0.8}];
+/* the wall's place a card's point stands on (its point key: the Ribeira Palace's "painting"); none: the open point's. null for a point on no
+   place of the wall (the card's other stand-in points) */
+function pointPlace(id){id=id||ui.m&&ui.m.poi||"painting";return D.wall.pois.filter(function(p){return p.point===id||!p.point&&p.id===id})[0]||null}
+/* a place of the wall by its key */
+function placeById(id){return D.wall.pois.filter(function(p){return p.id===id})[0]||null}
 function wallKnot(x,y,corner,radius){return{x:x,y:y,corner:corner||"",radius:radius==null?6:radius}}
 /* the places: W's six (positions and shapes in the plane's units), each a stand-in card (the Ribeira Palace's, the one card the Lab has:
    card), and the Ribeira Palace itself at the riverside (the Lab's sample, SCREENS_MAP decision 1; point: the point with a card it is). world.onWall: the place's Media here

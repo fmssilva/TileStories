@@ -18,8 +18,20 @@
 .cond__words{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
 .cond__word{font:700 var(--ts-size-body)/1.2 var(--ts-font-body);color:var(--ts-ink)}
 .cond__line{display:block;font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2);margin-top:var(--ts-space-1)}
+/* As on the markers (call 72 R2): the marker's badge (its step's symbol on a disc in the ink) and a sample of its outline (the step's line
+   style at the marker ring's own rhythm, 1:1: the sample's 48-unit box is 48 px wide) before the step's word and the year; Compare one such
+   row per point, the place's name first */
+.cond--marker{display:flex;align-items:center;gap:var(--ts-space-3)}
+.cond__badge{flex:none;display:grid;place-items:center;width:var(--ts-space-6);height:var(--ts-space-6);border-radius:50%;background:var(--ts-ink);color:var(--ts-surface)}
+.cond__meta{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ts-space-1) var(--ts-space-2)}
+.cond__lsample{flex:none;width:calc(var(--ts-space-6) * 1.5);height:var(--ts-space-1);overflow:visible}
+.cond__lsample line{stroke:var(--fam,var(--ts-accent));stroke-width:var(--ts-icon-stroke);stroke-linecap:round}
+.cond--marker .cond__line{margin-top:0}
+.cmp--marker .cond__name{font-size:var(--ts-size-body)}.cmp--marker .cond__word{font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}
 .qf--rows{display:block}.qf--rows .qf__row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:var(--ts-space-4);row-gap:var(--ts-space-1);padding:var(--ts-space-3) 0;border-top:var(--ts-line-width) solid var(--ts-line)}
 .qf--rows .qf__row:first-child{border-top:0;padding-top:0}.qf--rows .qf__row:last-child{padding-bottom:0}.qf--rows b{flex:0 0 auto;max-width:100%;margin-left:auto;text-align:end}
+/* the category fact's symbol (Marker Config › 2.1, the same glyph the marker draws) before its name, at the value's size */
+.qf .ts-icon,.qchips .ts-icon,.qbig .ts-icon{width:var(--ts-size-body);height:var(--ts-size-body);vertical-align:text-bottom;margin-inline-end:var(--ts-space-1)}
 .qchips{display:flex;flex-wrap:wrap;gap:var(--ts-space-2)}.qchips span{background:var(--ts-surface-2);border-radius:var(--ts-chip-radius);padding:var(--ts-space-2) var(--ts-space-3);font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body)}.qchips small{display:block;font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);text-transform:uppercase;letter-spacing:var(--ts-open-eyebrow-tracking);margin-bottom:var(--ts-space-1)}
 .qbig{display:grid;grid-template-columns:1fr 1fr;gap:var(--ts-space-3)}.qbig b{display:block;font:600 var(--ts-size-stat)/1 var(--ts-font-display)}.qbig small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}.qbig .wide{grid-column:1/3;font:400 var(--ts-size-caption)/1.35 var(--ts-font-body)}
 

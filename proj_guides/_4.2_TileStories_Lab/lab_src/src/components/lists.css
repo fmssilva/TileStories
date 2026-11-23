@@ -8,6 +8,8 @@
 .ts-row__text{flex:1;display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
 .ts-row__text b{font:600 var(--ts-size-body)/1.25 var(--ts-font-body)}
 .ts-row__text small,.ts-row__trail small{font:400 var(--ts-size-caption)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+/* a line's icon (lineIcon: a place's category symbol) at the line's size, before its words */
+.ts-row__text small .ts-icon{width:var(--ts-size-caption);height:var(--ts-size-caption);vertical-align:text-bottom;margin-inline-end:var(--ts-space-1)}
 .ts-row__trail{display:flex;align-items:center;gap:var(--ts-space-2);flex:none;color:var(--ts-ink-2)}
 .ts-row__tile{display:grid;place-items:center;flex:none;width:var(--ts-chrome-disc);height:var(--ts-chrome-disc);border-radius:var(--ts-radius-m);background:var(--ts-surface-2);color:var(--ts-accent-text)}
 .ts-row__dot{flex:none;width:var(--ts-dot-size);height:var(--ts-dot-size);border-radius:var(--ts-radius-round);background:var(--ts-accent)}

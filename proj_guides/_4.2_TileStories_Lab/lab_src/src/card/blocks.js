@@ -58,7 +58,7 @@ var KOPT={
    ["title","Title",["large","regular"],["Large","Regular"],"Large: the place's name on the hero size, the card's first impression. Regular: the display size, for a long name.","large"],
    ["depth","Scroll depth",["lift","none"],["Words lift away","Off"],"Words lift away: as the card scrolls, the hero's words rise faster than the picture and fade (the shared Parallax look: still under Reduce Motion). Off: the words scroll with the picture.","lift"],
    ["listen","Listen button",["true","false"],["Shown","Hidden"],"The compact Listen pill in the hero's actions row: it plays the card's first audio guide (Unity's Audio Guide › Hero Chip).","true"]],
- "status":[["look","Look",["scale","ring"],["Scale","Ring"],"Scale: the five steps in order of damage, this place's marked by its edge and a check. Ring: four arcs that count what survives (Lost: an empty ring), its word beside it. Never a percentage, never colour alone.","scale"]],
+ "status":[["look","Look",["marker","scale","ring"],["As on the markers","Scale","Ring"],"As on the markers (the default): the step's badge, a sample of its outline line and its word, as the wall's marker draws them (Marker Config › 2.4 › Condition). Scale: the scale's steps in order of damage, filled up to this place's, its word under it. Ring: one arc per step after the first, counting what survives (Lost: an empty ring), its word beside it. All three read the one scale. Never a percentage, never colour alone.","marker"]],
  "quick_facts":[["look","Look",["rows","grid","chips","big"],["Rows","Grid","Chips","Big numbers"],"Rows: one fact a row on hairlines, its label at the start and its value (the display face) at the end, a long value under its label, never broken. Grid: label / value pairs in two columns. Chips: one pill per fact. Big numbers: the numbers large (they count up once).","rows"],
    ["cat","Show category",["no","cat","catlevel"],["No","Category","Category and level"],"Adds the point's category (and its level on the wall) as the first fact.","no"]],
  "actions":[["look","Look",["pills","circles","sticky"],["Main and quiet","Circles","Sticky"],"Main and quiet: the first action the one main button across the block, the others quiet (tonal) two by two. Circles: icon buttons with their words, the first the main one. Sticky: the first button is pinned at the card's foot (Card Controls › Sticky Action decides where it shows).","pills"]],
@@ -69,7 +69,7 @@ var KOPT={
  "timeline":[["look","Preview look",["strip","vertical"],["Strip","Vertical"],"The card shows a horizontal strip of event cards (or the vertical list); the page is always vertical.","strip"],
    ["now","Now point",["false","true"],["Off","On"],"A last point, Now, at today.","false"],
    ["pics","A picture per event",["true","false"],["On","Off"],"Each event card shows its own thumbnail.","true",1]],
- "compare_points":[["look","Look",["scale","ring"],["Scale","Ring"],"How each point's condition shows: the five-step scale under its name, or its ring with the step's word and what the ring measures under it (the same part as Status).","scale",1]],
+ "compare_points":[["look","Look",["marker","scale","ring"],["As on the markers","Scale","Ring"],"How each point's condition shows (the same part as Status, over Marker Config › 2.4 › Condition): As on the markers (the default), one row per point, its badge, its name, a sample of its outline line and the step's word; the scale under its name; or its ring with the step's word and what the ring measures under it.","marker",1]],
  "gallery":[["look","Look","el:carousel"],["from","Pictures from",["own","all"],["Its own","Every picture on the card"],"Every picture on the card: every visual medium the card holds, in block order; its page filters All / Pictures / Video / 360 / 3D.","own"]],
  "before_after":[["look","Look","el:before_after"]],
  "hotspot_image":[["look","Look","el:hotspot"]],
@@ -112,6 +112,10 @@ function koptRows(k){var q="D.card.blockDefs."+k+".",bd=D.card.blockDefs[k],h=""
     else r=(o[6]?prow:row)(o[1],pseg(p,o[2],o[3]),o[4]);h+=r});
   if(k!=="header"){h+=row("Label",pseg(q+"label",["auto","own","none"],["Auto","Own words","None"]),"The small label over the block. Auto: "+(BLOCK_KIND[k].labelKey?"“"+TXT(BLOCK_KIND[k].labelKey)+"” (its heading, else its name)":"its name")+". Own words: the words below. None: no label.");
     if(bd.label==="own")h+=row("Label words",kWords(bd.labelText,function(lg){return'data-path="'+q+'labelText.'+lg+'"'}),"In the scope bar's language, the other language under it.",true)}
+  /* the wall's lists it reads (call 72 R1): a link back to each one's home */
+  if(k==="status"||k==="compare_points")h+=edRefRow("Its steps: Marker Config › 2.4 › Condition",null,"2.4","cond:table");
+  if(k==="quick_facts")h+=edRefRow("Its categories: Marker Config › 2.1",null,"2.1","cat:table")+edRefRow("Its levels: Marker Config › 2.2",null,"2.2","lv:looks");
+  if(k==="related")h+=edRefRow("Its places' categories: Marker Config › 2.1",null,"2.1","cat:table");
   if(k!=="header")h+=row("Frame",pseg(q+"frame",["normal","featured","quiet"],["Normal","Featured","Quiet"]),"Cards style only. Featured: a deeper shadow and a larger title, for the one or two blocks to push. Quiet: a hairline edge, for credits. Every choice keeps the 3:1 edge (D2).");
   return h}
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
@@ -130,15 +134,35 @@ function storyPic(){return compHtml("media",{cls:"story-pic",pic:'<img alt="" sr
 /* a small picture filling its tile (a timeline card, a related point, an answer): the frame with no corner of its own (its host clips it) */
 function tilePic(k){return compHtml("media",{pic:'<img alt="" src="'+mediaSrc(k)+'">',fill:true})}
 function hstrip(items){return '<div class="hstrip">'+items.join("")+'</div>'}
-/* the condition part (merge P6.0, H6; call 17 F23 / F30; call 67 a): the Status block's own part, which Compare Points reuses, over the one
-   scale (CONDITION, core/catalogues.js). Scale: a step bar, five joined segments filled up to this place's step, the step's word under it
-   (a reading, never boxes that look like buttons; its words say the step, never colour alone). Ring: four arcs counting what survives
-   (Intact all four, Lost none: an empty ring, never a full one), the step's word beside it and a line under it. No percentage (Unity's
-   data has none). Unity: StatusBlockView's ConditionScale part, reused by ComparePointsBlockView */
-var COND_STEPS=CONDITION.map(function(c){return c.key});
-function conditionHtml(step,look,line){var i=Math.max(0,COND_STEPS.indexOf(step)),word=TXT("status_"+COND_STEPS[i]),ln=line?'<small class="cond__line">'+esc(line)+'</small>':"";
-  if(look==="ring"){var left=COND_STEPS.length-1-i;return'<div class="cond cond--ring" data-cond="'+COND_STEPS[i]+'"><svg class="cond__ring" viewBox="0 0 36 36" aria-hidden="true">'+[0,1,2,3].map(function(a){return'<circle class="cond__arc'+(a<left?" cond__arc--on":"")+'" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="21 79" stroke-dashoffset="'+(-25*a-2)+'"/>'}).join("")+'</svg><div class="cond__words"><b class="cond__word">'+esc(word)+'</b>'+ln+'</div></div>'}
-  return'<div class="cond cond--scale" data-cond="'+COND_STEPS[i]+'" role="img" aria-label="'+esc(fmt(TXT("status_scale_label"),word,i+1,COND_STEPS.length))+'"><span class="cond__bar">'+COND_STEPS.map(function(s,j){return'<i class="cond__seg'+(j<=i?" cond__seg--on":"")+'"></i>'}).join("")+'</span><b class="cond__word">'+esc(word)+'</b></div>'+ln}
+/* the condition part (merge P6.0, H6; call 17 F23 / F30; call 67 a; call 72 R2): the Status block's own part, which Compare Points
+   reuses, over the wall's one condition scale (D.wall.conditions, Marker Config › 2.4 › Condition: conditionStep). As on the markers (the
+   default): the step as the marker draws it on the wall, its badge (the row's symbol on a disc), a sample of its outline (the step's line
+   style, the marker ring's own dash rhythm: a full line for Intact, dotted for Lost), its word and a line under it (the year). Scale: a step
+   bar, one joined segment per step filled up to this place's, the step's word under it (a reading, never boxes that look like buttons).
+   Ring: one arc per step after the first, counting what survives (Intact all, Lost none: an empty ring, never a full one), the step's word
+   beside it and a line under it. Its words say the step, never colour alone; no percentage (Unity's data has none). name: Compare's place
+   (its row: the name, then the sample and the step's word). Unity: StatusBlockView's ConditionScale part (the badge and the line the
+   marker's own sprites), reused by ComparePointsBlockView */
+function conditionHtml(step,look,line,name){var C=D.wall.conditions,cs=conditionStep(step)||conditionStep(C[0].key),i=cs.i,word=L(cs.row.name),key=cs.row.key,
+    ln=line?'<small class="cond__line">'+esc(line)+'</small>':"";
+  if(look==="marker"){var sample='<svg class="cond__lsample" viewBox="0 0 48 4" aria-hidden="true"><line x1="2" y1="2" x2="46" y2="2" stroke-dasharray="'+cs.line.dash.join(" ")+'"/></svg>';
+    return'<div class="cond cond--marker" data-cond="'+key+'" data-line="'+cs.line.key+'" role="img" aria-label="'+esc((name?name+": ":"")+word+(line?", "+line:""))+'"><span class="cond__badge" data-badge="'+esc(cs.row.badge)+'">'+uiIcon(cs.row.badge)+'</span><span class="cond__words">'+
+      (name?'<b class="cond__name">'+esc(name)+'</b><span class="cond__meta">'+sample+'<b class="cond__word">'+esc(word)+'</b></span>':'<b class="cond__word">'+esc(word)+'</b><span class="cond__meta">'+sample+ln+'</span>')+'</span></div>'}
+  var nm=name?'<b class="cond__name">'+esc(name)+'</b>':"";
+  if(look==="ring"){var arcs=C.length-1,left=arcs-i,each=100/arcs;return nm+'<div class="cond cond--ring" data-cond="'+key+'"><svg class="cond__ring" viewBox="0 0 36 36" aria-hidden="true">'+C.slice(1).map(function(s0,a){return'<circle class="cond__arc'+(a<left?" cond__arc--on":"")+'" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="'+(each-4)+" "+(100-each+4)+'" stroke-dashoffset="'+(-each*a-2)+'"/>'}).join("")+'</svg><div class="cond__words"><b class="cond__word">'+esc(word)+'</b>'+ln+'</div></div>'}
+  return nm+'<div class="cond cond--scale" data-cond="'+key+'" role="img" aria-label="'+esc(fmt(TXT("status_scale_label"),word,i+1,C.length))+'"><span class="cond__bar">'+C.map(function(s0,j){return'<i class="cond__seg'+(j<=i?" cond__seg--on":"")+'"></i>'}).join("")+'</span><b class="cond__word">'+esc(word)+'</b></div>'+ln}
+/* Quick Facts' category fact (call 72 R1, E7): the category of the place the card stands on (Marker Config › 2.1: its name and symbol)
+   and its level's name (2.2), in a language (none: the visitor's); null when the card's point stands on no place of the wall, or its place
+   has no category. Unity: QuickFactsBlockView reads the marker's category_styles row and hierarchy level */
+function factsCategory(lang){var p=pointPlace(),c=p&&wallCat(p),lv=p&&placeLevel(p),w=function(o){return lang?wordIn(o,lang):L(o)};
+  return c&&c.key?{name:w(c.name),level:lv?w(lv.name):"",symbol:c.symbol}:null}
+/* Related's places (call 72 R1): the wall's places (Places' list, D.wall.pois), never words of its own. Picked by hand: the block's list
+   of places (by key); Same category: the places of the card's place's category (2.1); Nearest: the closest places on the wall. Never the
+   card's own place, at most 6; a card on no place of the wall has only its hand-picked ones */
+function relatedPlaces(from){var me=pointPlace(),others=D.wall.pois.filter(function(p){return p!==me}),d=function(p){return Math.hypot(p.pos.x-me.pos.x,p.pos.y-me.pos.y)};
+  var out=from==="category"?(me?others.filter(function(p){return p.category===me.category}):[]):from==="nearest"?(me?others.slice().sort(function(a,b){return d(a)-d(b)}).slice(0,3):[]):
+    (kindWords(null,"related").hand||[]).map(placeById).filter(Boolean);
+  return out.slice(0,6)}
 /* a block's words: its own (b.c: the wall's other points) or its kind's on the demo point's card (KWORDS, core/content.js), field by field
    (round 17b: a block's own words with no lines, facts, events… keep their kind's for that field; before, a Dialogue whose own words had no
    lines, or a page drawing its kind with no block, read lines of nothing and the page stopped). kind: the renderer's own kind, for a call
@@ -198,7 +222,7 @@ function chaptersHtml(look,chs){if(look==="off"||!chs||!chs.length)return"";var 
    count, a question and its choices, the rows of practical info, the dialogue's lines, a before and after's two labels. A kind with no
    words of its own answers {} (its rule in Guide › 7.2 The tour › What each block says decides what the guide does there) */
 function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang)},k=b.kind,dc=LAB.demoC||{};
-  if(k==="quick_facts")return{facts:(w.facts||[]).map(function(f){return[x(f[0]),x(f[1])]}),cat:w.cat&&kopt("quick_facts","cat")!=="no"?[wordIn(D.words.tx.facts_category,lang),x(w.cat)]:null};
+  if(k==="quick_facts")return{facts:(w.facts||[]).map(function(f){return[x(f[0]),x(f[1])]}),cat:kopt("quick_facts","cat")!=="no"&&factsCategory(lang)?[wordIn(D.words.tx.facts_category,lang),factsCategory(lang).name]:null};
   if(k==="inline"){if(b.c&&b.c.text)return{title:x(w.title),text:x(w.text)};var p=patternById(b.pattern),fl=p&&p.rows[0]&&p.rows[0].kind==="callout"&&(styleById(p.rows[0].style)||{o:{}}).o.calltap==="flip";
     return{title:fl?wordIn(D.words.tx.fun_fact_label,lang):"",text:x(w.text),back:fl?x(w.back):"",flip:!!fl}}
   if(k==="story"){var cw=b.c||{};return{title:x(cw.title||DEMO.title),text:x(cw.lede||DEMO.lede)}}
@@ -208,7 +232,7 @@ function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang
   if(k==="poll")return{q:x(w.q),choices:(w.choices||[]).map(x)};
   if(k==="practical_info")return{rows:(w.rows||[]).map(function(r){return[x(r[0]),x(r[1])]})};
   if(k==="dialogue")return{lines:(w.lines||[]).map(x)};
-  if(k==="status")return{text:x(D.words.tx["status_"+(w.step||"lost")])+(w.year?", "+w.year:"")};
+  if(k==="status"){var cs=conditionStep(w.step);return{text:(cs?wordIn(cs.row.name,lang):"")+(w.year?", "+w.year:"")}}
   if(k==="compare_points")return{points:(w.points||[]).map(x)};
   if(k==="before_after"){var ba=b.c&&b.c.blabel?b.c:dc.before_after||{};return{labels:[x(ba.blabel),x(ba.alabel)]}}
   if(k==="video")return{cap:x((b.c&&b.c.cap)||(dc.video||{}).cap).replace(/\s*·\s*\d+:\d+\s*$/,"")};
@@ -217,13 +241,13 @@ function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang
 /* a Story the visitor left half read shows Continue reading (4.3 › Story › Continue reading: On), its one row in place of the Open Row */
 function storyResumes(b){return b.kind==="story"&&kopt("story","resume")==="true"}
 var KPREV={
- "status":function(b){var sw=kindWords(b,"status");var lk=kopt("status","look");return conditionHtml(sw.step,lk,lk==="ring"?sw.year||"":"")},
+ "status":function(b){var sw=kindWords(b,"status");var lk=kopt("status","look");return conditionHtml(sw.step,lk,lk==="scale"?"":sw.year||"")},
  "quick_facts":function(b){var lk=kopt("quick_facts","look"),cat=kopt("quick_facts","cat"),qw=kindWords(b,"quick_facts"),f=(qw.facts||[]).map(function(x){return[L(x[0]),L(x[1])]});
-   if(cat!=="no"&&qw.cat)f.unshift([TXT("facts_category"),L(qw.cat)+(cat==="catlevel"?" · "+TXT("facts_level_demo"):"")]);
-   if(lk==="chips")return '<div class="qchips">'+f.map(function(x){return'<span><small>'+esc(x[0])+'</small>'+esc(x[1])+'</span>'}).join("")+'</div>';
-   if(lk==="big")return '<div class="qbig"><div><b>c. 1500</b><small>'+esc(f[f.length-2][0])+'</small></div><div><b>1755</b><small>'+esc(f[f.length-1][0])+'</small></div>'+(cat!=="no"?'<div class="wide"><small>'+esc(f[0][0])+'</small>'+esc(f[0][1])+'</div>':"")+'</div>';
-   if(lk==="rows")return '<div class="qf qf--rows">'+f.map(function(x){return'<div class="qf__row"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join("")+'</div>';
-   return '<div class="qf">'+f.map(function(x){return'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join("")+'</div>'},
+   var fc=cat!=="no"?factsCategory():null,v=function(x){return(x[2]?uiIcon(x[2]):"")+esc(x[1])};if(fc)f.unshift([TXT("facts_category"),fc.name+(cat==="catlevel"&&fc.level?" · "+fc.level:""),fc.symbol]);
+   if(lk==="chips")return '<div class="qchips">'+f.map(function(x){return'<span><small>'+esc(x[0])+'</small>'+v(x)+'</span>'}).join("")+'</div>';
+   if(lk==="big")return '<div class="qbig"><div><b>c. 1500</b><small>'+esc(f[f.length-2][0])+'</small></div><div><b>1755</b><small>'+esc(f[f.length-1][0])+'</small></div>'+(fc?'<div class="wide"><small>'+esc(f[0][0])+'</small>'+v(f[0])+'</div>':"")+'</div>';
+   if(lk==="rows")return '<div class="qf qf--rows">'+f.map(function(x){return'<div class="qf__row"><small>'+esc(x[0])+'</small><b>'+v(x)+'</b></div>'}).join("")+'</div>';
+   return '<div class="qf">'+f.map(function(x){return'<div><small>'+esc(x[0])+'</small><b>'+v(x)+'</b></div>'}).join("")+'</div>'},
  /* Actions (P6.2): every button the Button / Icon button component; one main (the accent, L, across the block), the quiet ones tonal two by
     two, so no action ever wraps alone; Circles: icon buttons with their words (the first the main one); Sticky: the main Button L */
  "actions":function(){var lk=kopt("actions","look"),a=[["pin",TXT("locate_label")],["bookOpen",L(T("Read the story","Ler a história"))],["chat",L(T("Share","Partilhar"))]];
@@ -240,7 +264,7 @@ var KPREV={
    if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,"media:paco_gallery_2"]);
    if(kopt("timeline","look")==="vertical")return '<div class="tl">'+ev.map(function(e){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>';
    return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}))},
- "compare_points":function(b){var w=kindWords(b,"compare_points"),lk=kopt("compare_points","look"),st=w.steps||[];return '<div class="cmp cmp--'+lk+'">'+(w.points||[]).map(function(p,i){return'<div class="cmp__pt"><b class="cond__name">'+esc(L(p))+'</b>'+conditionHtml(st[i],lk,lk==="ring"?TXT("status_heading"):"")+'</div>'}).join("")+'</div>'},
+ "compare_points":function(b){var w=kindWords(b,"compare_points"),lk=kopt("compare_points","look"),st=w.steps||[];return '<div class="cmp cmp--'+lk+'">'+(w.points||[]).map(function(p,i){return'<div class="cmp__pt">'+conditionHtml(st[i],lk,lk==="ring"?TXT("status_heading"):"",L(p))+'</div>'}).join("")+'</div>'},
  "dialogue":function(b){var dw=kindWords(b,"dialogue").lines||[];return '<div class="dlg"><p class="dlg-them">'+esc(L(dw[0]||""))+'</p><p class="dlg-you"><small>'+TXH("dialogue_you")+'</small>'+esc(L(dw[1]||""))+'</p><div class="dopts"><button type="button">'+esc(L(T("Ask about the opera","Perguntar pela ópera")))+'</button><button type="button">'+TXH("dialogue_continue")+'</button></div></div>'},
  "gallery":function(b){var all=kopt("gallery","from")==="all",gw=kindWords(b,"gallery"),pt=b&&b.point||null;return galleryHtml(kstyle("gallery","carousel"),{imgs:gw.imgs||galleryPics(pt),point:pt||""},true)+'<div class="fmt">'+esc(fmt(TXT("gallery_count"),all?9:gw.n||4))+(gw.cap?" · "+esc(L(gw.cap)):"")+(all?" · "+esc(L(T("every picture on the card","todas as imagens do cartão"))):"")+'</div>'},
  "before_after":function(b){return renderEl("before_after",kstyle("before_after","before_after"),b&&b.c||{},0,true)},
@@ -262,7 +286,7 @@ var KPREV={
  "wall_locator":function(){return wallLocatorHtml(kopt("wall_locator","look"))},
  "today_map":function(){var h=kopt("today_map","look")==="thennow"?'<div class="tnmap"><div><small>'+TXH("today_map_then")+'</small>'+tilePic("media:paco_gallery_3")+'</div><div><small>'+TXH("today_map_now")+'</small>'+renderEl("map",defStyle("map"),{},0,true)+'</div></div>':renderEl("map",defStyle("map"),{},0,true);
    return h+'<div class="fmt">'+esc(fmt(TXT("today_map_coordinates"),"38.7075","-9.1364"))+'</div>'},
- "related":function(){var from=kopt("related","from"),pts=(kindWords(null,"related")[from]||[]).map(function(p){return L(p)});
+ "related":function(){var pts=relatedPlaces(kopt("related","from")).map(function(p){return L(p.name)});
    if(kopt("related","look")==="next")return '<div class="nextalong">'+tilePic("media:paco_gallery_2")+'<div><small>'+esc(L(T("Next along the wall","A seguir na parede")))+'</small><b>'+esc(pts[0])+'</b></div><em>&#8250;</em></div>';
    return hstrip(pts.map(function(p,i){return'<div class="rcard">'+tilePic(["media:paco_gallery_1","media:paco_gallery_2","media:paco_before_1755"][i%3])+'<b>'+esc(p)+'</b></div>'}))},
  "sources":function(){var conf=kopt("sources","look")==="confidence",r=[["Ayres de Carvalho, D. João V e a arte do seu tempo, 1962","v"],["Kubler, Portuguese Plain Architecture, 1972","d"]];

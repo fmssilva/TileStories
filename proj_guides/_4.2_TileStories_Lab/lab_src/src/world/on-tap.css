@@ -21,6 +21,8 @@
 .tapc .tap-tag--immersive .tap-pic,.tapc .tap-tag--panel .tap-pic,.tapc .tap-pic--ban{width:100%;height:120px;border-radius:0}
 .tapc .tap-words{display:flex;flex-direction:column;gap:var(--ts-space-1);min-width:0}
 .tapc .tap-cat{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);text-transform:uppercase;letter-spacing:.06em}
+/* the category's symbol (Marker Config › 2.1) before its name, at the name's size */
+.tapc .tap-cat .ts-icon{width:var(--ts-size-chip);height:var(--ts-size-chip);vertical-align:text-bottom;margin-inline-end:var(--ts-space-1)}
 .tapc .tap-name{font:700 var(--ts-size-heading)/1.2 var(--ts-font-display);color:var(--ts-ink)}
 .tapc .tap-tag--label .tap-name,.tapc .tap-tag--chip .tap-name{font:700 var(--ts-size-body)/1.2 var(--ts-font-body)}
 .tapc .tap-sum{font:400 var(--ts-size-body)/1.35 var(--ts-font-body);color:var(--ts-ink-2)}

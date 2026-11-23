@@ -1,48 +1,34 @@
-# Plan tracker: Lab round P6.2 (the About blocks, designed anew)
+# Plan tracker: Lab round P6.2v (the wall's vocabularies, one definition each)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P6.2". HEAD d43fc70 (4f59b27 added a review page only).
-Scratch: `...scratchpad\p62\` (before: `p62\before\`, HEAD served on 8644 from `p62\head\`; after: `p62\after\`).
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P6.2v". HEAD 12770a6 (41482d7 briefs it; 12770a6 adds a review page only).
+Model: `design_review/vocabularies_1.html` (R1 + R2, call 72). Scratch: `...scratchpad\p62v\` (before: `p62v\before\`, HEAD on 8644 from
+`p62v\head\`; after: `p62v\after\`).
 
-## Look first (done before any edit)
-- [x] L0 before captures, PT at text L, the four looks: each About block (`before\M_<kind>.png`), the card's top (`before\M_cardtop.png`),
-      the demo card's top, the hero in motion, the Fun Fact turning (`before\look\`).
-- Findings: the Header is the hero; its motion is gated by the old `motionOf("ambient loop")`, no depth on scroll, the title at display
-  size, and the demo card draws an empty item for it. The Fun Fact turns by a CSS 3D rotateY (perspective 900 px, a literal), with no cue.
-  The Story shows two "continue" rows (a hand-drawn pill and the Open Row); "beira-rio" breaks. Quick Facts' second value wraps in PT at L
-  ("1 de novembro de / 1755") in a two-column grid. Actions: hand-drawn buttons, `sicon` px sizes; Share on its own line in EN.
-  Ride-alongs: PT place names already right at HEAD in Compare, Related, Neighbours and the Compare page (probe); Compare in Playful dark
-  is full strength in a still capture (the review's faded capture: to check with motion on).
+## Homes (no new data module: the lists stay where the wall's tables are)
+- `world/places.js`: `D.wall.cats` becomes a table (array, like `D.wall.levels`): key, name (EN, PT), colour, symbol (a UI icon key).
+  `D.wall.conditions`: the 5 steps in order: key, name (EN, PT), line (one of the four line styles = the four outline levels in order),
+  badge (a UI icon key; Lost's is `gone`, a house of dots: the close mark read as the card's close button). The line styles' catalogue `OUTLINE_LINES` (full, dashed, short, dotted with their dash rhythm). Lookups
+  `wallCat(p)`, `conditionStep(key)` here. `CONDITION` (core/catalogues.js), `D.wall.outlineLevels`, `WALL_ICONS`, `wallIcon`, the badge's
+  3 groups and `WALL_ART`'s condition colours go, no alias. The words `status_intact..lost` leave the card's strings (they are the rows').
+- `components/registry.js`: new glyphs `anchor`, `bridge`, `tilde`, `crack`, `ruins`; `uiIconPath(k)` (the same glyph as a canvas Path2D).
+- `editor/world-rows.js`: 2.1 `cat:table` and 2.4 `cond:table` parts (table + the selected row's fields, add / delete blocked while used,
+  Used by with links), demos on the wall; back-links on the users' foldouts (4.3 Status, Compare, Quick Facts, Related; 1.3 On tap,
+  Explore, Main AR; 2.4 Marker looks). `editor/tree.js`: 2.1 built, 2.4 gains Condition.
+- `tools/vocab_check.js` (the lists' check, in build.py's CHECKS): a block, screen or world module holding a list's key, word or colour.
 
-## Build (each from the shared parts; options keep the other good directions)
-- [x] B1 Header (`card/blocks.js` hero hook, `card/hero.js`, `card/hero.css`): the title on the hero size, the eyebrow tracked with the
-      era's digits on the numerals face, the line, the guide row; its ambient drift from `effectResolve` (self_pan / self_zoom: still
-      under Calm and Reduced, `.fx-still`); depth: the words lift away and fade with the scroll from the shared Parallax look
-      (`effectResolve`, still under Reduced). New options on 4.3 › Header: Title (Large / Regular), Scroll depth (Words lift away / Off).
-      The demo card's empty Header item gone.
-- [x] B2 Inline / Fun Fact (`card/elements.js` callout flip, `card/card-base.css`): the cue (a turn icon + `fun_fact_hint`) on the front,
-      the back on its own plate, the turn as scale X 1 → 0 → 1 with the faces swapped at the middle (Unity: style.scale), or a cross-fade
-      (the callout's new option Turn: Turn over / Cross-fade); Reduced: a fade (or a cut); no perspective, no rotateY. A `turn` icon in
-      the one line set (1.2 UI icons).
-- [x] B3 Story (`KPREV.story`): one row, the Button component "Continue reading · N min left" (the pill only; the Open Row hidden while
-      it shows), the title's hyphenated words never break (a no-break span: Unity `<nobr>`), the lede's fade on tokens.
-- [x] B4 Quick Facts: Look gains Rows (the default): one fact a row, its label left and its serif value right, on hairlines; a value
-      moves under its label rather than break; Grid, Chips, Big numbers stay.
-- [x] B5 Actions: the Button component: one main (full width) and the quiet ones (tonal) two by two (Share never alone); Circles on the
-      Icon button with its label; Sticky the main Button L. 0 literals, 0 re-implemented parts; out of the ratchet.
-- [x] B6 Ride-alongs: PT place names (pinned by [names]); Compare in Playful dark with motion on: full strength once its entrance
-      has played (the review's capture caught the entrance mid-fade: not real, pinned by [names]). Found by [names]: the demo card's hero
-      showed "The Ribeira Palace" once the eyebrow had its Type role (demo-card.js replaced the whole small): fixed.
-- [x] B7 Registry parts (`blocks/registry.js`): each About kind's css / js / reach values for its new parts; ratchets down
-      (`--lower`): literal actions, inline, story 0; reuse actions, story 0.
+## Steps
+- [x] S0 before captures (HEAD on 8644): wall markers + badges, Status/Compare, On tap, Explore, chips, Marker Config 2.1/2.4.
+- [x] S1 data + lookups + icons; canvas markers (symbol, outline, 5-step badge).
+- [x] S2 card: Status and Compare look "As on the markers" (default), Scale and Ring read the table; Quick Facts and Related read the lists.
+- [x] S3 lists: On tap, Explore, chips, search results draw the symbol.
+- [x] S4 Editor 2.1 / 2.4 tables, Used by, back-links, demos, signature.
+- [x] S5 the check (0 offenders), build 0.
+- [x] S6 look: captures after, judge, fix.
+- [x] S7 test12f ([one] [badge] [card] [copy] [facts]) + MUTATE; self-tests card and global; test11w.
+- [x] S8 docs: EDITOR_INDEX 2.14.0, PROTOTYPE_STRUCTURE, README, merge plan "P6.2v done", this tracker.
 
-## Look after, then tests
-- [x] L1 after captures (same set, 8642), the Header in motion (3 frames), the Fun Fact turning (3 frames), the card's top from the
-      Header to the Story; the Editor's 4.3 rows on the dark skin.
-- [x] T1 `tests/test12e.js` (+ MUTATE): [header] [inline] [story] [facts] [actions] [names].
-- [x] T2 the Detail Card self-test (`tests/runtest8.ps1 -tabs card`): first run bad=3 (the Story's Open Row look had no effect while
-      Continue reading stands in its place): the signature draws the Story with Continue reading Off; rerun bad=0.
-- [x] T3 test12d (named by the brief).
-
-## Docs
-- [x] D1 EDITOR_INDEX v2.13.0 (top note); PROTOTYPE_STRUCTURE (the About blocks); README (test12e); the merge plan's "P6.2 done";
-      this tracker.
+## Results
+- Build: every check 0, the new lists' check 0 copies in 47 modules.
+- test12f 18/18 (MUTATE=1: 11 red, every section); self-tests global ok=982 bad=0, card ok=774 bad=0; test11w all pass (31 s);
+  test12c 22/22 and test12d 11/11 after their update to the new default.
+- Captures: `p62v/before/`, `p62v/after/` (marks sheet, wall, On tap, chips, Explore, Status, Compare, Quick Facts; Editor 2.1, 2.4).
