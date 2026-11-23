@@ -5,7 +5,7 @@
      know (the overlay "howknow"): the evidence in a few words, How sure are we on demand, the source and licence, the AI record.
    - The Editor: Library › 5.1 All media, the records' one home (every record grouped by kind, its audits, Used in N places with a link
      to each use; Review, Pack tier, Made with AI, Evidence, How sure, How we know, the still, edited here), the "Ready for visitors ·
-     media" line, and 5.5 Packs (the pack meter: each tier's records summed). Places › 3.3.4 links here.
+     media" line, and 5.5 Packs (the pack meter: each tier's records summed). Places › 3.3.4 and 3.3.7 link here.
    Unity: ReconstructionLabelView + HowWeKnowSheet (UI Toolkit, on the record's MediaRef), the Media Library window (5.1), PackMeter. */
 ui.howKnow=null;ui.howSure=false;   // the record How we know shows while its sheet is open; How sure are we asked
 /* the record a drawn element shows: a host's data-media, an img's src, a background's url */
@@ -47,7 +47,7 @@ function mediaWord(list,v){return(list.filter(function(x){return x[0]===v})[0]||
 /* a use's path in words and the node it is edited on (Used in N places) */
 function mediaUseWhere(path){var k=path.split(".");
   if(k[1]==="poi"&&k[2]==="card"){var b=D.poi.card[+k[3]];return[(b?b.kind:"A block")+" · "+L(D.poi.hero.title),"3.3.7"]}
-  if(k[1]==="poi")return[({story:"The story page",hero:"The hero",galleryImgs:"The Gallery's pictures"}[k[2]]||k[2])+" · "+L(D.poi.hero.title),k[2]==="galleryImgs"?"3.3.4":"3.3.7"];
+  if(k[1]==="poi")return[({story:"The story page",hero:"The hero",galleryImgs:"The Gallery's pictures"}[k[2]]||k[2])+" · "+L(D.poi.hero.title),"3.3.7"];
   if(k[0]==="POINTS"){var p=POINTS[k[1]];return[(p&&p.label||k[1])+" · its card","3.3.7"]}
   if(k[0]==="WALLS")return["The wall's photo (the camera's stand-in) · "+k[1],"3.1"];
   if(k[1]==="wall"&&k[2]==="terms")return["A term's page","8.2"];
@@ -67,6 +67,7 @@ function mediaRecRows(r){var i=D.media.indexOf(r),P="D.media."+i+".",pv=mediaPro
       row("Review",pseg(P+"review",MEDIA_REVIEW.map(function(x){return x[0]}),MEDIA_REVIEW.map(function(x){return x[1]})),"Draft › In review › Approved. Only approved records ship: a record in a pack that is not approved fails a published build (the Lab warns)."))+
     row("Pack tier",psel(P+"tier",MEDIA_TIERS),"Which download holds it: Essential (before the visit), Full (offered before it, on Wi-Fi), Showcase (streamed near the wall). Not in a pack: the Lab's own stand-ins.")+
     rowRo("Source",[pv.by,pv.from].filter(Boolean).join(" · ")+(pv.url?" · "+pv.url:""),r.track?"From the music's track list (music/tracks.js), its one manifest.":"Where it comes from.")+
+    (r.kind==="picture"?row("Caption",kWords(r.caption,function(){return'data-mlcap="'+i+'"'}),"The picture's own words: under it in every Media frame that shows it, in the picture viewer, and in a gallery's Tell me more (the guide says them)."):"")+
     rowRo("Licence · credit",(pv.licence||"(none)")+(r.credit?" · "+r.credit:""),"The licence its use follows and the credit the app shows (the credits page, 5.6).")+
     row("Made with AI",pseg(P+"ai.used",["true","false"],["Yes","No"]),"Made or changed by AI. Yes: the AI disclosure (EU AI Act Art. 50), on a reconstruction's label.")+
     (r.ai.used?rowRo("AI record",r.ai.tool+" · "+r.ai.prompt+" · "+r.ai.when,"Which tool, which prompt, when."):"")+
@@ -76,7 +77,7 @@ function mediaRecRows(r){var i=D.media.indexOf(r),P="D.media."+i+".",pv=mediaPro
     rowRo("Disclosure label",MEDIA_LABEL_WORDS[mediaLabel(r)],"A fixed rule over its evidence and its AI record (EU AI Act Art. 50): a reconstruction shows its label, with the AI mark when AI took part.")+
     (r.moves?row("Still",psel(P+"still",[["","(none)"]].concat(mediaOpts(["picture"]))),"What a moving record shows when it does not move: under Reduce Motion, in a still capture, while it loads. Every moving record needs one."):"")+
     (r.kind==="model"?rowRo("Levels of detail",(r.lods||[]).map(function(l){return l.level+" "+mediaMB(l.size)}).join(" · ")||"(one)","Its LODs: the device's detail level picks one (Unity: a LODGroup)."):"")+
-    (r.kind==="picture"?refRow("Focus point",r.focus[0]+" % · "+r.focus[1]+" %",'data-gonode="3.3.4"',"Set on 3.3.4","The point a crop keeps in view (One at a time); set on the picture, in Places › 3.3.4 Media › Gallery."):"")+
+    (r.kind==="picture"?refRow("Focus point",r.focus[0]+" % · "+r.focus[1]+" %",'data-gonode="3.3.7"',"Set on 3.3.7","The point a crop keeps in view (One at a time); set on the picture, in Places › 3.3.4 Media › Gallery."):"")+
     '<div class="note">Used in '+us.length+(us.length===1?" place":" places")+(us.length?":":".")+'</div>'+us.map(function(u){var w=mediaUseWhere(u.path),n=edNode(w[1]);return refRow(w[0],null,'data-gonode="'+esc(w[1])+'"',"Go to "+(n?n.id+" "+n.title:w[1]),"Opens the Editor where this use names the record.")}).join("")}
 function mediaAllFoldout(){var R=mediaReady();return fo("ml:all",'All media <span class="sub">· '+D.media.length+' records, '+R.ok+' of '+R.n+' approved</span>',null,function(){
   return'<div class="note'+(R.problems.length?" warn":"")+'" data-mlready="1">'+esc(R.text)+'</div>'+note("Every file the wall uses, one record each: where it comes from, its licence, its AI record, its evidence, its review state and its pack. A record is edited here, its one home; every use names it by media:&lt;id&gt;.")+
@@ -88,6 +89,7 @@ function mediaPacksFoldout(){var t=mediaPacks(),tot=0;Object.keys(t).forEach(fun
     Object.keys(t).map(function(k){var pc=tot?Math.round(t[k].size/tot*100):0;return row(mediaWord(MEDIA_TIERS,k),'<span class="ml-meter" data-mlpack="'+k+'" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'"><i style="width:'+pc+'%"></i></span> <span class="ro">'+mediaMB(t[k].size)+' · '+t[k].n+(t[k].n===1?" record":" records")+'</span>',"Its records' sizes summed: what the visitor downloads for this pack.")}).join("")},2)}
 on("edCard.html",function(h,part){return part==="library"?mediaAllFoldout()+mediaPacksFoldout()+h:h});
 /* How we know's words: the record's own word box */
+ed.addEventListener("input",function(e){var t=e.target.closest&&e.target.closest("[data-mlcap]");if(!t)return;var r=D.media[+t.dataset.mlcap];if(r){kWordSet(r.caption,kWordsLang(),t.value);renderPhone(true)}},true);
 ed.addEventListener("input",function(e){var t=e.target.closest&&e.target.closest("[data-mlhow]");if(!t)return;var r=D.media[+t.dataset.mlhow];if(r){kWordSet(r.evidence.how,kWordsLang(),t.value);renderPhone(true)}},true);
 /* each row's demo: the phone where the record shows (its first use), its label ringed */
 function mediaShowUse(r){var u=r&&mediaUsedBy(r.id)[0],m=u&&/^D\.poi\.card\.(\d+)/.exec(u.path),b=m&&D.poi.card[+m[1]];
@@ -95,7 +97,7 @@ function mediaShowUse(r){var u=r&&mediaUsedBy(r.id)[0],m=u&&/^D\.poi\.card\.(\d+
 rowDemos(function(key){var m=/^D\.media\.(\d+)\./.exec(key);if(!m)return;var r=D.media[+m[1]];if(!r)return;
   return{wait:0,act:function(){mediaShowUse(r)},ring:'.ts-recon[data-howknow="'+r.id+'"]|[data-media="'+r.id+'"]|.scr'}});
 /* the self-test's signature: the records' audits, the Ready line, the meter, each record's label, still, words, how sure (How we know) and focus */
-on("modelSig.sig",function(h){return sigWant(/D\.media/)?h+"#media:"+JSON.stringify([mediaReady().text,mediaPacks(),D.media.map(function(r){return[r.id,mediaLabel(r),r.still,L(r.evidence.how),r.evidence.sure,r.focus]})]):h});
+on("modelSig.sig",function(h){return sigWant(/D\.media/)?h+"#media:"+JSON.stringify([mediaReady().text,mediaPacks(),D.media.map(function(r){return[r.id,mediaLabel(r),r.still,L(r.evidence.how),r.evidence.sure,r.focus,L(r.caption||{})]})]):h});
 /* the self-test's signature: the label in each form and How we know, before and after How sure are we (their words, the component's option) */
 on("modelSig.before",function(cx){if(!sigWant(/howknow|recon_|D\.app\.components\.recon|D\.media/))return;var k=[ui.howKnow,ui.howSure];
   try{cx.hk=compHtml("recon",{id:"paco_before_1755"})+compHtml("recon",{id:"azulejo_arch",ai:true,compact:true});ui.howKnow="paco_before_1755";ui.howSure=false;cx.hk+=howKnowHtml();ui.howSure=true;cx.hk+=howKnowHtml();ui.howKnow="voice_azure_sonia_raquel";cx.hk+=howKnowHtml()}

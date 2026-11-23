@@ -2,7 +2,7 @@
    World Lab's Then & now (js/30_tap.js actionView "then_now") as ONE component with two sources, a handle over two aligned pictures:
    - Two pictures (B's): the place's Then picture and its Now picture;
    - The tiles on the wall (W's): the place's own tiles cut from the wall's picture as Then, its Now picture over them.
-   Its configuration is the place's Before and After block (Places › 3.3.4 Media: its source, its two pictures, their labels); On tap's
+   Its configuration is the place's Before and After block (Places › 3.3.7, in the block's foldout: its source, its two pictures, their labels); On tap's
    Then & now reads that block by its key (one configuration, MEDIA_MAP decision 2). Its look is the element's named look (Library › 5.2
    › Interactive › Before / After: where the wipe starts, its labels, the full-screen button). Two hosts, the component unchanged:
    - inline: the card's Before and After block and a story row (the Media frame around it);
@@ -30,10 +30,10 @@ function compareHtml(cfg,o,host){o=o||{};var x=(+o.start||50)/100,full=host==="f
     return'<span class="ts-compare__label ts-compare__label--'+side+'">'+compHtml("badge",{text:t,tag:true})+'</span>'};
   var over='<span class="ts-compare__then" aria-hidden="true"><span class="ts-compare__thenpic">'+compareThen(cfg)+'</span></span>'+
     (o.labels!=="off"?lab(cfg.blabel,"then")+lab(cfg.alabel,"now"):"")+
-    '<span class="ts-compare__handle" aria-hidden="true"><span class="ts-compare__knob">'+uiIcon("compare")+'</span></span>'+
-    (!full&&o.full!=="off"?'<button type="button" class="ts-compare__full" data-cmpfull="1" aria-label="'+TXH("compare_full")+'">'+uiIcon("expand")+'</button>':"");
+    '<span class="ts-compare__handle" aria-hidden="true"><span class="ts-compare__knob">'+uiIcon("compare")+'</span></span>';
   var attrs=' data-compare="'+host+'" data-src="'+cfg.source+'" role="slider" tabindex="0" aria-label="'+TXH("compare_name")+'" aria-valuemin="2" aria-valuemax="98" aria-valuenow="'+Math.round(x*100)+'"';
-  return compHtml("media",{cls:"ts-compare ts-compare--"+host+" ts-compare--"+cfg.source,attrs:attrs,style:"--x:"+(x*100)+"%",pic:'<img class="ts-compare__now" alt="" src="'+mediaSrc(cfg.after)+'">',over:over,fill:full,wide:!full})}
+  return compHtml("media",{cls:"ts-compare ts-compare--"+host+" ts-compare--"+cfg.source,attrs:attrs,style:"--x:"+(x*100)+"%",pic:'<img class="ts-compare__now" alt="" src="'+mediaSrc(cfg.after)+'">',over:over,fill:full,wide:!full,
+    control:!full&&o.full!=="off"?"expand":"",ctl:{aria:TXT("compare_full"),attrs:' data-cmpfull="1"'},rec:!full&&cfg.source!=="tiles"?cfg.before:""})}
 /* the element kind before_after draws the component (its look the element's style, its content the row's or the block's) */
 on("renderEl.answer",function(a){if(a.kind!=="before_after")return;var c=a.c&&Object.keys(a.c).length?a.c:null,h=compareHtml(compareCfg(c,a.c&&a.c.point),a.style&&a.style.o,"inline");
   return a.still?h:wrapMv(h,entranceOf(a.style||{}),a.i)});
@@ -54,11 +54,11 @@ function compareScreen(){var pt=ui.compare&&ui.compare.point||(ui.m&&ui.m.poi)||
 screenDef("compare",{name:"Compare, full screen",draw:compareScreen,over:"main"});
 /* On tap's Then & now (the router's action view, W's key): the place's Compare full screen, over the wall */
 actionDef("then_now",{name:"Then & now",run:function(id,why,place){compareOpen(id,"tap",place);return true}});
-/* ----- the Editor: the place's Compare, Places › 3.3.4 Media (its one configuration; the card's block and On tap read it) ----- */
+/* ----- the Editor: the place's Compare, in its block's foldout on Places › 3.3.7 (its one configuration; the card's block and On tap read it) ----- */
 COMP["pl:media"]=["Places","Media"];
-edPart("pl:media",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="before_after")i=j});
+blockMediaDef("before_after","pl:media",function(b0,i0){var i=b0&&b0.kind==="before_after"?i0:-1;if(i<0)D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="before_after")i=j});   /* drawn in its block's foldout (3.3.7, P6.5): that block */
   return fo("pl:media",'Media <span class="sub">· this place\'s components: its Then &amp; now</span>',null,function(){
-    if(i<0)return note("This place's card has no Before and After block: add one in Card (below) to give it a Then & now.");
+    if(i<0)return note("This place's card has no Before and After block: add one in 3.3.7 Card to give it a Then & now.");
     var b=D.poi.card[i],P="D.poi.card."+i+".c.",opts=mediaOpts(["picture"]);b.c=b.c||{};
     return fo("pl:cmp",'Then &amp; now <span class="sub">· Compare: one wipe, two sources; the card\'s Before and After block and On tap\'s Then &amp; now</span>',null,function(){
       return row("Source",pseg(P+"source",["pictures","tiles"],["Two pictures","The tiles on the wall"]),"Two pictures: Then and Now. The tiles on the wall: this place's own tiles, cut from the wall's picture, as Then, with the Now picture over them.")+

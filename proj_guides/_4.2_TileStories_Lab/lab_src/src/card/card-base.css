@@ -38,6 +38,8 @@
    captions under it. Its progress plays while it plays (it tells time: kept under Reduced) */
 .audio{display:flex;flex-direction:column;gap:var(--ts-space-3);background:var(--ts-surface-2);border-radius:var(--ts-radius-card);padding:var(--ts-space-3)}
 .audio__top{display:flex;align-items:center;gap:var(--ts-space-3)}
+/* the cover: the place's picture, a square as tall as the Play's target and a margin, the one Play over it (the Media frame's control) */
+.audio__cover{flex:none;width:calc(var(--ts-icon-button-l) + var(--ts-space-6));aspect-ratio:1}
 .audio__meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ts-space-1)}
 .audio__title{font:700 var(--ts-size-body)/1.25 var(--ts-font-body);color:var(--ts-ink)}
 .audio__time{font:400 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);font-variant-numeric:tabular-nums}

@@ -32,20 +32,20 @@ const url = labUrl('#probe');
   const steps = () => R('undoPast.length');
 
   // ---------- [seg] ----------
-  await open('app', { 'ap:prof': true, 'ap:defaults': true });
+  await open('app', { 'ap:look': true });   // the mode a visitor starts on: 1.2 Theme and mode (call 75 d)
   let s0 = await steps(); await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');
-  ok('[seg] The visitor\'s defaults › Mode › Dark: D.app.theme.mode, the phone dark (its demo: the card at Full), one step', (await R('D.app.theme.mode')) === 'dark' && /ts-mode-dark/.test(await R('ph.className')) && (await R('ui.stop')) === 'full' && (await steps()) === s0 + 1, [await R('ui.stop'), await steps() - s0]);
+  ok('[seg] Theme and mode › Mode a visitor starts on › Dark: D.app.theme.mode, the phone dark (its demo: the card at Full), one step', (await R('D.app.theme.mode')) === 'dark' && /ts-mode-dark/.test(await R('ph.className')) && (await R('ui.stop')) === 'full' && (await steps()) === s0 + 1, [await R('ui.stop'), await steps() - s0]);
   await undo(); ok('[seg] ...Undo: Phone again (the Default mode follows the phone, call 36 a: here its light)', (await R('D.app.theme.mode')) === 'follow' && /ts-mode-light/.test(await R('ph.className')), [await R('D.app.theme.mode'), await R('ph.className.match(/ts-mode-\\w+/)[0]')]);
 
   // ---------- [select] ----------
-  await open('app', { 'ap:prof': true, s8look: true });
+  await open('app', { 'ap:prof': true, s8look: true, 'aud:expert': true });   // one foldout per audience (call 75 d)
   s0 = await steps(); const sel = '#ed select[data-sel="@D.app.audiences.expert.mascotLife"]';
   await p.locator(sel).scrollIntoViewIfNeeded(); await p.selectOption(sel, 'lively'); await W(500);
   ok('[select] Profiles › Audience › Expert\'s The mascot = Lively: D.app.audiences.expert.mascotLife, the phone\'s Expert meets a lively mascot (guideLife), one step', (await R('D.app.audiences.expert.mascotLife')) === 'lively' && (await R('guideLife()')) === 'lively' && (await steps()) === s0 + 1, await steps() - s0);
   await undo(); ok('[select] ...Undo: the guide\'s own again (empty: Guide › the mascot › Liveliness)', (await R('D.app.audiences.expert.mascotLife')) === '' && (await R('guideLife()===D.guide.life')));
 
   // ---------- [slider] ----------
-  await open('app', { 'ap:prof': true, 'ap:time': true });
+  await open('app', { 'ap:prof': true, 'ap:time': true, 'len:quick': true });   // one foldout per visit length
   s0 = await steps(); const rng = '#ed input[type="range"][data-num="@D.app.times.quick.minutes"]';
   const box = await p.locator(rng).boundingBox();
   await p.mouse.move(box.x + 4, box.y + box.height / 2); await p.mouse.down();
@@ -66,11 +66,12 @@ const url = labUrl('#probe');
 
   // ---------- [onoff] ----------
   await R(reset + ';ui.tab="places";ui.level=9;ui.op={};renderEditor();""'); await W(400);
-  const tag = await R('var b=ed.querySelector("[data-onoff][data-topic][data-v=\\"true\\"][aria-pressed=\\"false\\"]");b?b.dataset.topic:""');
+  // P6.4: a block's Topics row in its own foldout (3.3.7), one chip per wall topic, pressed when the block is about it
+  const tag = await R('var b=ed.querySelector("[data-fo^=\\"cb:\\"] .ktopics [data-topic][aria-pressed=\\"false\\"]");b?b.dataset.topic:""');
   s0 = await steps();
-  if (tag) await tap(`#ed [data-onoff][data-topic="${tag}"][data-v="true"]`);
+  if (tag) await tap(`#ed .ktopics [data-topic="${tag}"]`);
   const q = tag.split('|');
-  ok('[onoff] Specific Marker › Lenses: a block\'s topic On (a keyed On / Off segment, a real click): D.wall.tags has it, one step', !!tag && (await R(`(D.wall.tags["${q[0]}"]||[]).indexOf("${q[1]}")>=0`)) && (await steps()) === s0 + 1, tag);
+  ok('[onoff] Places › Card › a block\'s Topics: a topic pressed (its chip, a real click): D.wall.tags has it, one step', !!tag && (await R(`(D.wall.tags["${q[0]}"]||[]).indexOf("${q[1]}")>=0`)) && (await steps()) === s0 + 1, tag);
   await undo(); ok('[onoff] ...Undo: off again', !(await R(`(D.wall.tags["${q[0]}"]||[]).indexOf("${q[1]}")>=0`)));
 
   // ---------- [mark] ----------

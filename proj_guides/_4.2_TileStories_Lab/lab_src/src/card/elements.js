@@ -24,7 +24,9 @@ function renderEl(kind,style,c,i,still){var a={kind:kind,style:style,c:c,i:i,sti
      else if(o.pictap==="tilt"&&!still)h=compHtml("media",{cls:"tilt",attrs:" data-tilt",pic:'<img alt="" src="'+mediaSrc(im)+'">'});
      else h='<figure class="el-pic'+(o.width==="bleed"?" bleed":"")+(o.frame==="arch"?" arch":"")+'">'+compHtml("media",{cls:"fr",pic:'<img alt="" src="'+mediaSrc(im)+'"'+scroll+'>',shape:elShape(o),bleed:elBleed(o),wide:true})+'<figcaption>'+esc(cap)+(c.credit?' · '+esc(c.credit):'')+'</figcaption></figure>';break;
    case"picture_pair":var pi=c.imgs||["media:paco_before_1755","media:paco_gallery_2"];h='<figure class="el-pair'+(o.width==="bleed"?" bleed":"")+'">'+pi.slice(0,2).map(function(x){return compHtml("media",{cls:"fr",pic:'<img alt="" src="'+mediaSrc(x)+'">',shape:elShape(o)})}).join("")+'</figure><div class="el-pic el-pic--cap"><figcaption>'+esc(C(c,"cap",DEMO.paircap))+'</figcaption></div>';break;
-   case"video":h=compHtml("media",{cls:"el-vid",pic:'<img alt="" src="'+mediaSrc(c.img||"media:paco_hero")+'"'+scroll+'>',shape:elShape(o),bleed:elBleed(o),wide:true,over:'<i class="vplay">&#9654;</i><span class="vtag">'+compHtml("badge",{text:C(c,"cap",DEMO.vidcap),tag:true})+'</span>'});break;
+   case"video":var vcap=C(c,"cap",DEMO.vidcap),vm=/\s*·\s*(\d+:\d+)\s*$/.exec(vcap);
+     h=compHtml("media",{cls:"el-vid",pic:'<img alt="" src="'+mediaSrc(c.img||"media:paco_hero")+'"'+scroll+'>',shape:elShape(o),bleed:elBleed(o),wide:true,
+       tag:kindName("video")+(vm?" · "+vm[1]:""),control:"play",ctl:{aria:TXT("audio_play"),attrs:' data-vplay="1"'},drift:c.rest!=="still",caption:vm?vcap.slice(0,vm.index):vcap});break;
    case"audio":h=audioPlayerHtml(c,o);break;
    case"animation":h='<div class="anim'+(o.trigger==="loop"&&!still?" loop":"")+(still?" play":"")+'" data-anim="'+(o.trigger||"enter")+'">'+ANIMSVG+'<small>'+(c.file?esc(c.file)+' · ':'')+esc(({lottie:"Lottie",rive:"Rive",video:"Video + alpha",unity:"Unity Animation"})[o.source||"lottie"])+' · '+esc(({enter:"plays on view",loop:"loops",tap:"tap to play",scrub:"scrubs with the scroll"})[o.trigger||"enter"])+'</small></div>';break;
    case"hotspot":h=hotspotHtml(c,o);break;
@@ -84,9 +86,13 @@ function elBleed(o){return o.width==="bleed"?"bleed":o.width?"inset":""}
 /* the audio player (merge P6.0, H3; BLOCKS_MAP: two rows): Play (the icon button, main: the one Play in view), the title and its time, the
    speed as a chip with its value (the speeds: Unity's AudioSpeedRule presets, services/voice.js; Off hides it); then the progress bar across
    the whole width (the Progress component, named the seek bar); the captions under it. Unity: AudioPlayerView in two rows */
-function audioPlayBtn(playing){return compHtml("iconButton",{icon:playing?"pause":"play",kind:"main",size:"l",fill:true,aria:TXT(playing?"audio_pause":"audio_play"),attrs:" data-aplay"})}
+function audioPlayBtn(playing,onPanel){return mediaPlayButton(playing," data-aplay",null,onPanel)}
+/* the audio's cover (merge P6.5, the one media frame): the place's picture with the one Play over it (Cover: The place's picture, the
+   default; None: the Play on the player's panel) */
+function audioCoverHtml(c,playing){return compHtml("media",{cls:"audio__cover",pic:'<img alt="" src="'+mediaSrc(c.cover||D.poi.hero.pic||"media:paco_hero")+'">',control:"play",ctl:{playing:playing,attrs:" data-aplay"}})}
 function audioPlayerHtml(c,o){var cap=C(c,"cap",T("Guided tour · 3:11","Visita guiada · 3:11")),m=/\s*·\s*(\d+:\d+)\s*$/.exec(cap),title=m?cap.slice(0,m.index):cap;
-  return'<div class="audio" data-audio data-speeds="'+esc(o.speed||"narration")+'"><div class="audio__top">'+audioPlayBtn(false)+'<div class="audio__meta"><b class="audio__title">'+esc(title)+'</b><small class="audio__time">0:00'+(m?" / "+esc(m[1]):"")+'</small></div>'+
+  var cover=c.coverOn!=="none";
+  return'<div class="audio'+(cover?" audio--cover":"")+'" data-audio data-speeds="'+esc(o.speed||"narration")+'"><div class="audio__top">'+(cover?audioCoverHtml(c,false):audioPlayBtn(false,true))+'<div class="audio__meta"><b class="audio__title">'+esc(title)+'</b><small class="audio__time">0:00'+(m?" / "+esc(m[1]):"")+'</small></div>'+
     (o.speed!=="off"?compHtml("chip",{kind:"suggestion",value:fmtNum(1)+"×",attrs:' data-aspeed aria-label="'+TXH("audio_speed")+'"'}):"")+'</div>'+
     '<div class="audio__seek" aria-label="'+TXH("audio_seek")+'">'+compHtml("progress",{form:"bar",v:0})+'</div>'+
     (o.acap==="on"?'<p class="audio__cap">'+esc(L(T("For about 250 years the kings lived by the river…","Durante cerca de 250 anos os reis viveram junto ao rio…")))+'</p>':"")+'</div>'}
@@ -94,7 +100,7 @@ function audioPlayerHtml(c,o){var cap=C(c,"cap",T("Guided tour · 3:11","Visita 
 function audioTap(t){var a=t.closest("[data-audio]")||(t.closest("[data-achap]")&&t.closest(".item,.blk")||document).querySelector("[data-audio]");if(!a)return false;
   if(t.closest("[data-aspeed]")){var ch=t.closest("[data-aspeed]"),sp=AUDIO_SPEEDS[a.dataset.speeds]||AUDIO_SPEEDS.narration,v=parseFloat((ch.querySelector(".ts-chip__value")||{}).textContent)||1,nx=sp[(sp.indexOf(v)+1)%sp.length];
     ch.outerHTML=compHtml("chip",{kind:"suggestion",value:fmtNum(nx)+"×",attrs:' data-aspeed aria-label="'+TXH("audio_speed")+'"'});return true}
-  var on=t.closest("[data-achap]")?true:!a.classList.contains("playing"),b=a.querySelector("[data-aplay]");a.classList.toggle("playing",on);if(b)b.outerHTML=audioPlayBtn(on);return true}
+  var on=t.closest("[data-achap]")?true:!a.classList.contains("playing"),b=a.querySelector("[data-aplay]");a.classList.toggle("playing",on);if(b)b.outerHTML=audioPlayBtn(on,!a.classList.contains("audio--cover"));return true}
 /* the hotspot picture (merge P6.0, H2): numbered pins on the picture, each a button in the 48 pt target, its disc the Pin look (Plate: the
    action button's ground and the ink; Section colour: the section's colour and the ink on it); a tap on a pin shows its note in the panel at
    the picture's foot and marks the pin chosen (the accent's ring, aria-pressed); a second tap closes it. Its spots: the content's
@@ -117,7 +123,6 @@ on("renderEl.html",function(h,a){var kind=a.kind,o=(a.style&&a.style.o)||{};
   if(kind==="callout"&&o.tone==="inverse")h=h.replace('class="el-callout inverse','class="el-callout inverse');
   if(kind==="picture"){if(o.ratio&&o.ratio!=="auto")h=h.replace(' fr"',' fr" style="aspect-ratio:'+o.ratio.replace(":","/")+'"');if(o.pictap==="viewer")h=h.replace(/( fr"[^>]*>)/,'$1'+viewerTag())}
   if(kind==="picture_pair"){if(o.frame==="arch")h=h.replace('class="el-pair','class="el-pair arch');if(o.pptap==="viewer")h=h.replace(/( fr"[^>]*>)/,'$1'+viewerTag())}
-  if(kind==="video"){if(o.vtap==="player")h=h.replace('<i class="vplay">&#9654;</i>','<i class="vplay">&#9654;</i>'+viewerTag())}
   if(kind==="swatches"){if(o.swlayout==="grid")h=h.replace('class="sw"','class="sw grid"');if(o.code==="on")h=h.replace(/<i class="([^"]*)" style="background:(#[0-9A-Fa-f]{6})"><\/i><small>([^<]*)<\/small>/g,'<i class="$1" style="background:$2"></i><small>$3<code>$2</code></small>')}
   return h});
 /* the Lab's map look leaves: the map is an authored picture */

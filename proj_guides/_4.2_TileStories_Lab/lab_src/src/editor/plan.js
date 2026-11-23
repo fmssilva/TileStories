@@ -11,6 +11,10 @@
 var ED_PARTS={};
 // A part drawn alone: its id and the function that returns its HTML (a foldout, usually), registered by the module that owns it
 function edPart(id,draw){ED_PARTS[id]=draw}
+/* a media block's media, drawn in its block's foldout on Places › 3.3.7 (P6.5, edit in place): each media module joins with its kind's
+   drawing (Gallery, Before and After, 3D Model, 360 Panorama, Audio Guide); 3.3.4 lists them as links */
+var BLOCK_MEDIA={};
+function blockMediaDef(kind,fo,draw){BLOCK_MEDIA[kind]={fo:fo,draw:draw}}
 var ED_LISTS={};
 /* A list's items (a list node's, editor/tree.js items): a function that returns [{fo (the item's foldout id), title, sub, count, cur (the item
    being edited: it holds the node's parts), actions (HTML on its line)}], registered by the module that owns the list */

@@ -87,10 +87,10 @@ var KOPT={
  "gallery":[["look","Look","el:carousel"],["from","Pictures from",["own","all"],["Its own","Every picture on the card"],"Every picture on the card: every visual medium the card holds, in block order; its page filters All / Pictures / Video / 360 / 3D.","own"]],
  "before_after":[["look","Look","el:before_after"]],
  "hotspot_image":[["look","Look","el:hotspot"]],
- "video":[["look","Look","el:video"],["captions","Captions",["inherit","true","false"],["As the Video player","On at start","Off at start"],"Overrides Card Controls › Video player for this block.","inherit"]],
+ "video":[["look","Look","el:video"],["rest","At rest",["moving","still"],["Moving picture","Still picture"],"What the video shows before the tap, under its tag (Video · its length) and its Play. Moving picture: the picture drifts slowly (the Slow Zoom look), so it reads as a video at a glance; still under Calm and Reduce Motion. Still picture: the picture at rest.","moving"],["captions","Captions",["inherit","true","false"],["As the Video player","On at start","Off at start"],"Overrides Card Controls › Video player for this block.","inherit"]],
  "model_3d":[["look","Look","el:model_3d"],["room","See it in the room",["true","false"],["Shown","Hidden"],"On the 3D Model's page: a button to Place In AR with the same model.","true",1]],
- "panorama_360":[["look","Look","el:panorama"]],
- "audio_guide":[["look","Look","el:audio"],["chapters","Chapters",["rows","chips","off"],["List rows","Chips","Hidden"],"A time-coded list to jump inside a long narration, under the player. List rows: one 48 pt row per chapter, its time at the end. Chips: one chip each on a row that scrolls. A tap starts the audio there.","rows",1]],
+ "panorama_360":[["look","Look","el:panorama"],["rest","At rest",["sweep","still"],["Sweeping","Still"],"What the 360 shows before the tap. Sweeping: its view turns slowly round (6° a second, while it is in view and untouched for 2 s), so it reads as a place around you at a glance; never under Calm or Reduce Motion. Still: the view at its start heading. Either way its frame runs to the card's edges, with its tag and the drag hint.","sweep"]],
+ "audio_guide":[["look","Look","el:audio"],["cover","Cover",["picture","none"],["The place's picture","None"],"The place's picture beside the title, the Play over it (the one media frame: the same Play as a video's). None: the Play on the player's panel.","picture"],["chapters","Chapters",["rows","chips","off"],["List rows","Chips","Hidden"],"A time-coded list to jump inside a long narration, under the player. List rows: one 48 pt row per chapter, its time at the end. Chips: one chip each on a row that scrolls. A tap starts the audio there.","rows",1]],
  "knowledge_check":[["qtype","Question type",["multi","tf","pic"],["Multiple choice","True or false (swipe)","Picture choice"],"How every question of the block asks.","multi"],
    ["appears","Appears",["card","read"],["With the card","After the card is read"],"After the card is read: it shows once the visitor has seen most of the card.","card"],
    ["score","Score",["none","end"],["None","At the end"],"At the end: \"3 of 4 right\" after the last question. Never a penalty.","none"],
@@ -99,7 +99,8 @@ var KOPT={
  "poll":[["results","Results",["bars","none"],["Bars after a vote","Thank you only"],"Bars after a vote (the default): once the visitor has voted, every answer shows its share as a bar with its percent (Choice's result), theirs keeping its ✓, and how many voted. Thank you only: their answer stays chosen with a thank-you, no shares.","bars"]],
  "collect":[["look","Look",["stamp","row"],["Stamp","Row"],"Stamp (the default): this place's stamp large (its tile of the wall once in the album), the album's count as a bar and the button. Row: a small stamp beside the count, the button under them.","stamp"]],
  "feedback":[["answer","Answer with",["thumbs","stars"],["Thumbs","Stars"],"Thumbs: Helpful / Not helpful. Stars: 1 to 5. One answer, kept on the device.","thumbs"]],
- "place_in_ar":[["dist","Distance from the wall (cm)",[0,200,1],null,"How far in front of the wall the model stands.",10],
+ "place_in_ar":[["look","Look",["picture","button"],["Picture and button","Button only"],"Picture and button: the model's still in the media frame (its tag), then the block's one main Button. Button only: the Button and its note. The Button is the app's main Button (Actions draws the same one): one emphasis rule, never a glow of its own.","picture"],
+   ["dist","Distance from the wall (cm)",[0,200,1],null,"How far in front of the wall the model stands.",10],
    ["size","Size",["real","height","times"],["Real size","A set height","Times the marker"],"How large the model stands in the room.","real"],
    ["height","Height (cm)",[1,500,1],null,"With A set height.",30],["times","Times the marker",[0.5,20,0.5],null,"With Times the marker.",3],
    ["keep","When the visitor picks another point",["take","keep"],["Take it away","Keep it standing"],"Keep it standing: the model stays while the visitor reads another card; the placed model chip takes it away.","take"]],
@@ -181,6 +182,8 @@ function factsCategory(lang){var p=pointPlace(),c=p&&wallCat(p),lv=p&&placeLevel
 /* Related's places (call 72 R1): the wall's places (Places' list, D.wall.pois), never words of its own. Picked by hand: the block's list
    of places (by key); Same category: the places of the card's place's category (2.1); Nearest: the closest places on the wall. Never the
    card's own place, at most 6; a card on no place of the wall has only its hand-picked ones */
+/* the places a Compare Points block compares: the wall's, by their keys (the block's own list, else its kind's) */
+function comparePlaces(b){return(kindWords(b,"compare_points").places||[]).map(placeById).filter(Boolean)}
 function relatedPlaces(from){var me=pointPlace(),others=D.wall.pois.filter(function(p){return p!==me}),d=function(p){return Math.hypot(p.pos.x-me.pos.x,p.pos.y-me.pos.y)};
   var out=from==="category"?(me?others.filter(function(p){return p.category===me.category}):[]):from==="nearest"?(me?others.slice().sort(function(a,b){return d(a)-d(b)}).slice(0,3):[]):
     (kindWords(null,"related").hand||[]).map(placeById).filter(Boolean);
@@ -253,19 +256,27 @@ function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang
     return{title:fl?wordIn(D.words.tx.fun_fact_label,lang):"",text:x(w.text),back:fl?x(w.back):"",flip:!!fl}}
   if(k==="story"){var cw=b.c||{};return{title:x(cw.title||DEMO.title),text:x(cw.lede||DEMO.lede)}}
   if(k==="timeline")return{events:(w.events||[]).map(function(e){return[e[0],x(e[1])]})};
-  if(k==="gallery")return{cap:x(w.cap),n:w.n||4,caps:(w.imgs||["media:paco_gallery_1","media:paco_gallery_2","media:paco_gallery_3","media:paco_before_1755"]).map(function(i){return PIC_CAPS[i]?x(PIC_CAPS[i]):""}).filter(Boolean)};
+  if(k==="gallery")return{cap:x(w.cap),n:w.n||4,caps:(w.imgs||["media:paco_gallery_1","media:paco_gallery_2","media:paco_gallery_3","media:paco_before_1755"]).map(function(i){var r=mediaRec(i);return r&&r.caption?x(r.caption):""}).filter(Boolean)};
   if(k==="knowledge_check")return{q:x(w.q),choices:(w.choices||[]).map(x)};
   if(k==="poll")return{q:x(w.q),choices:(w.choices||[]).map(x)};
   if(k==="practical_info")return{rows:(w.rows||[]).map(function(r){return[x(r[0]),x(r[1])]})};
   if(k==="dialogue")return{lines:(w.lines||[]).map(x)};
   if(k==="status"){var cs=conditionStep(statusStep());return{text:cs?wordIn(cs.row.name,lang)+(w.year?", "+w.year:""):""}}
-  if(k==="compare_points")return{points:(w.points||[]).map(x)};
+  if(k==="compare_points")return{points:comparePlaces(b).map(function(p){return x(p.name)})};
   if(k==="before_after"){var ba=b.c&&b.c.blabel?b.c:dc.before_after||{};return{labels:[x(ba.blabel),x(ba.alabel)]}}
   if(k==="video")return{cap:x((b.c&&b.c.cap)||(dc.video||{}).cap).replace(/\s*·\s*\d+:\d+\s*$/,"")};
   if(k==="audio_guide")return{cap:x((b.c&&b.c.cap)||(dc.audio||{}).cap).replace(/\s*·\s*\d+:\d+\s*$/,"")};
   return{}}
 /* a Story the visitor left half read shows Continue reading (4.3 › Story › Continue reading: On), its one row in place of the Open Row */
-function storyResumes(b){return b.kind==="story"&&kopt("story","resume")==="true"}
+/* how far the visitor read each point's story (0-1), kept on the device (P.storyRead, by point): the story page's scroll as it is left.
+   Continue reading shows only for a story left half read (more than a glance, not finished); a new visitor sees its Open Row */
+P.storyRead=P.storyRead||{};
+function storyReadOf(){return+(P.storyRead[ui.m&&ui.m.poi||"painting"]||0)}
+function storyResumes(b){var f=storyReadOf();return b.kind==="story"&&kopt("story","resume")==="true"&&f>=0.05&&f<0.95}
+/* the minutes still to read: the story's own minutes past where the visitor stopped (at least 1) */
+function storyMinsLeft(b){return Math.max(1,Math.ceil(minsOf(b)*(1-storyReadOf())))}
+on("screenChanged",function(d){if(d.from!=="story"||d.to==="story"||d.kind!=="screen")return;var r=scr.scrollHeight-scr.clientHeight;
+  P.storyRead[ui.m&&ui.m.poi||"painting"]=r>0?Math.min(1,Math.max(+(P.storyRead[ui.m&&ui.m.poi||"painting"]||0),scr.scrollTop/r)):1});
 var KPREV={
  /* Status (call 75 b): the condition of the place the card stands on (Places › the POI › its condition, a step of 2.4), never a step kept
     in the block; the block keeps only its own line (the year). A card on no place of the wall draws no step */
@@ -287,7 +298,7 @@ var KPREV={
  "story":function(b){var custom=(b.preview&&b.preview!=="inherit"?b.preview:kopt("story","preview"))==="custom",ti=typeNoBreak(esc(L(DEMO.title)));
    var h=custom?'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3>'+renderEl("pull_quote",defStyle("pull_quote"),{},0,true):
      storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3><p class="capfade">'+esc(L(DEMO.lede))+'</p>';
-   return h+(storyResumes(b)?'<div class="resume">'+compHtml("button",{label:TXT("story_resume")+" · "+fmt(TXT("story_resume_left"),minsOf(b)),kind:"tonal",icon:"bookOpen",attrs:' data-go="story"',hook:"resume__go"})+'</div>':"")},
+   return h+(storyResumes(b)?'<div class="resume">'+compHtml("button",{label:TXT("story_resume")+" · "+fmt(TXT("story_resume_left"),storyMinsLeft(b)),kind:"tonal",icon:"bookOpen",attrs:' data-go="story"',hook:"resume__go"})+'</div>':"")},
  /* the Timeline (P6.3, "the river of time"): Rail of pictures, the default: each event a tall picture (the Media frame) with its date set
     large on the numerals face over its top, its words under it; a rail of time runs across the top, one dot an event, the event at the
     strip's inset lit (stripFollow: the dot moves as the strip snaps, M1). Unity: NavStrip of TileViews, the rail a line element and dot
@@ -298,7 +309,9 @@ var KPREV={
    if(lk==="strip")return hstrip(ev.map(function(e){return'<div class="tcard">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+'<b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}));
    return '<div class="hstrip tlr" data-follow>'+ev.map(function(e,i){return'<div class="tlr__ev'+(i?"":" is-at")+'"><span class="tlr__node"><i class="tlr__dot"></i></span><div class="tlr__card">'+(pics?tilePic(e[2]||"media:paco_gallery_1"):"")+
      '<b class="tlr__date">'+esc(e[0])+'</b></div><span class="tlr__words">'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>'},
- "compare_points":function(b){var w=kindWords(b,"compare_points"),lk=kopt("compare_points","look"),st=w.steps||[];return '<div class="cmp cmp--'+lk+'">'+(w.points||[]).map(function(p,i){return'<div class="cmp__pt">'+conditionHtml(st[i],lk,lk==="ring"?TXT("status_heading"):"",L(p))+'</div>'}).join("")+'</div>'},
+ /* Compare Points (P6.5, B.3): the places it compares are the wall's (world/places.js, placeById), as Related's: each one's name in the
+    visitor's language and its own condition (Places › the POI), never words of its own */
+ "compare_points":function(b){var lk=kopt("compare_points","look");return '<div class="cmp cmp--'+lk+'">'+comparePlaces(b).map(function(p){return'<div class="cmp__pt">'+conditionHtml(p.status,lk,lk==="ring"?TXT("status_heading"):"",L(p.name))+'</div>'}).join("")+'</div>'},
  /* the Dialogue (P6.3, "a scene at court"): Chat, the default: the speaker's line in the Bubble component under their name, the visitor's
     own (You) on the other side in the accent, hugging its words (never the card's width), then the replies as suggestion Chips; Script:
     a play's page, each name in small capitals before its line. Every part a component (the [reuse] ratchet at 0). Unity: BubbleView
@@ -310,10 +323,10 @@ var KPREV={
  "gallery":function(b){var all=kopt("gallery","from")==="all",gw=kindWords(b,"gallery"),pt=b&&b.point||null;return galleryHtml(kstyle("gallery","carousel"),{imgs:gw.imgs||galleryPics(pt),point:pt||""},true)+'<div class="fmt">'+esc(fmt(TXT("gallery_count"),all?9:gw.n||4))+(gw.cap?" · "+esc(L(gw.cap)):"")+(all?" · "+esc(L(T("every picture on the card","todas as imagens do cartão"))):"")+'</div>'},
  "before_after":function(b){return renderEl("before_after",kstyle("before_after","before_after"),b&&b.c||{},0,true)},
  "hotspot_image":function(b){return renderEl("hotspot",kstyle("hotspot_image","hotspot"),{spots:kindWords(b,"hotspot_image").spots},0,true)},
- "video":function(){return renderEl("video",kstyle("video","video"),{},0,true)},
+ "video":function(){return renderEl("video",kstyle("video","video"),{rest:kopt("video","rest")},0,true)},
  "model_3d":function(b){return renderEl("model_3d",kstyle("model_3d","model_3d"),b&&b.c?Object.assign({key:b.id},b.c):{},0,true)},
  "panorama_360":function(b){return renderEl("panorama",kstyle("panorama_360","panorama"),b&&b.c?Object.assign({key:b.id},b.c):{},0,true)},
- "audio_guide":function(b){return renderEl("audio",kstyle("audio_guide","audio"),{},0,true)+chaptersHtml(kopt("audio_guide","chapters"),kindWords(b,"audio_guide").chapters)},
+ "audio_guide":function(b){return renderEl("audio",kstyle("audio_guide","audio"),{coverOn:kopt("audio_guide","cover")},0,true)+chaptersHtml(kopt("audio_guide","chapters"),kindWords(b,"audio_guide").chapters)},
  "knowledge_check":function(b){var id=b&&b.id||"";return kqHtml(kqWordsOf(id),id,kopt("knowledge_check","qtype"))},
  /* the Play and Community family (merge P6.4): one question type (the Question role, Knowledge Check, Poll and Feedback) on one Choice
     with one chosen state (Choice's selected: the accent's ring and ✓); a pick always leaves its trace (M2) */
@@ -339,7 +352,11 @@ var KPREV={
  "feedback":function(b){var id=b&&b.id||"fbk",sel=chosenOf(id),done=sel>=0?chosenLine(TXT("feedback_thanks")):"";
    if(kopt("feedback","answer")==="stars")return '<div class="fbk" data-chosen="'+esc(id)+'"><b class="kq__q '+compCls("type",["question"])+'">'+TXH("feedback_stars_question")+'</b><div class="stars">'+[1,2,3,4,5].map(function(n){return compHtml("iconButton",{icon:"star",aria:fmt(TXT("feedback_star"),n,5),state:n<=sel+1?"selected":"",attrs:' data-pick="'+(n-1)+'"'})}).join("")+'</div>'+done+'</div>';
    return '<div class="fbk" data-chosen="'+esc(id)+'"><b class="kq__q '+compCls("type",["question"])+'">'+TXH("feedback_thumbs_question")+'</b>'+compHtml("choice",{layout:"tf",items:[{text:TXT("feedback_thumb_up"),icon:"thumbUp",attrs:' data-pick="0"'},{text:TXT("feedback_thumb_down"),icon:"thumbDown",attrs:' data-pick="1"'}],sel:sel})+done+'</div>'},
- "place_in_ar":function(){return '<div class="placear">'+compHtml("media",{cls:"arstill",bg:mediaSrc("media:paco_gallery_1"),wide:true})+'<button type="button" class="arfocal">'+TXH("place_in_ar_button")+'</button><small>'+TXH("place_in_ar_not_localised")+'</small></div>'},
+ /* Place In AR (P6.5, M12): the model's still in the one media frame, its tag the kind's name; then the block's one main Button, the
+    app's (components/buttons.js: Actions draws the same main, one emphasis rule); its note under it. Button only: the Button and its note */
+ "place_in_ar":function(){var cfg=modelCfg(null),pic=kopt("place_in_ar","look")!=="button";
+   return '<div class="placear">'+(pic?compHtml("media",{cls:"arstill",pic:'<img alt="" src="'+mediaSrc(modelStill(cfg)||"media:paco_before_1755")+'">',wide:true,tag:kindName("model_3d")}):"")+
+     compHtml("button",{label:TXT("place_in_ar_button"),icon:"frame",kind:"main",size:"l",width:"full",attrs:' data-arplace="1"',hook:"placear__go"})+'<small>'+TXH("place_in_ar_not_localised")+'</small></div>'},
  "wall_locator":function(){return wallLocatorHtml(kopt("wall_locator","look"))},
  /* Today Map (P6.3, "where it stands today"): the map edge to edge, then the place in words, never coordinates: its name on the display
     face, its area, where the lost place stood; the coordinates only build the directions (the Open Row). Then and now: the wall's place
@@ -405,6 +422,8 @@ on("modelSig.before",function(cx){var keep=ui.view,pk=ui.pageKind,look=D.card.se
   if(sigWant(/D\.card\.ctl\.term/)){x+="#gloss#"+gloss("[[Torreão]] [[Torreão]]");ui._gseen={}}
   /* the Story's Open Row (its look) shows while nothing is half read: drawn with Continue reading Off (P6.2: On, the pill stands in its place) */
   if(sigWant(/blockDefs\.story\.(orow|tap)|D\.card\.ctl\.orow|^cb\.(orow|tap)$/)){var rs=D.card.blockDefs.story.o.resume,sb=D.poi.card.filter(function(b){return b.kind==="story"})[0];D.card.blockDefs.story.o.resume="false";try{if(sb)x+="#storyrow#"+blockPreview(sb,0)}finally{D.card.blockDefs.story.o.resume=rs}}
+  /* Continue reading shows for a story left half read: drawn with the story half read */
+  if(sigWant(/blockDefs\.story\.o\.resume/)){var sr=P.storyRead,sb2=D.poi.card.filter(function(b){return b.kind==="story"})[0];P.storyRead={};P.storyRead[ui.m&&ui.m.poi||"painting"]=0.5;try{if(sb2)x+="#storyhalf#"+blockPreview(sb2,0)}finally{P.storyRead=sr}}
   viewAs(keep);ui.pageKind=pk;cx.pages=x});on("modelSig.sig",function(s,cx){return s+cx.pages});
 var FOCUS8={s5viewer:["viewer",".viewer .vtop"],s5player:["kpage",".vplayer"],s5chip:["main",".hero"]};Object.keys(FOCUS8).forEach(function(k){FOCUS[k]=FOCUS8[k]});
 ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||d.dataset.fo!=="s5player"||!d.open)return;ui.pageKind="video"},true);
@@ -423,7 +442,7 @@ var KOPT_PAGE={story:["layout"],video:["captions"],"model_3d":["room"]};
 function blockAt(kind){if(kind==="header")return{view:"main",sel:".hero"};var b=D.poi.card.filter(function(x){return x.kind===kind})[0],v="main";
   if(!b){b=LAB.demoCard.filter(function(x){return x.kind===kind})[0];v="democard"}return{view:v,sel:(b?'[data-ref="b:'+b.id+'"]|':"")+'[data-ref="sec:'+secOfKind(kind)+'"]'}}
 function blockRowDemo(kind,field){var o=field.indexOf("o.")===0?field.slice(2):null,first=function(){return blockAt(kind).sel.split("|")[0]};
-  if(o&&(KOPT_PAGE[kind]||[]).indexOf(o)>=0)return{page:kind,wait:0,ring:{layout:".chapbar|.pg .blk",captions:".vcap|.vplayer",room:".arfocal|.pg .blk",score:".kscore|.pg .blk",retry:".ubtn2|.pg .blk"}[o]};
+  if(o&&(KOPT_PAGE[kind]||[]).indexOf(o)>=0)return{page:kind,wait:0,ring:{layout:".chapbar|.pg .blk",captions:".vcap|.vplayer",room:".placear__go|.pg .blk",score:".kscore|.pg .blk",retry:".ubtn2|.pg .blk"}[o]};
   if(field==="chrome"||field==="crumb")return{page:kind,wait:0,ring:field==="crumb"?".scr > .ts-topbar .ts-topbar__mid|.scr > .ts-topbar":".scr > .ts-topbar"};
   if(field==="prevnext")return{page:kind,wait:0,scroll:".ts-pagefoot|.pg",ring:".ts-pagefoot|.pg"};
   /* the quiz's Score and Retry: the quiz answered to its end, its foot ringed */

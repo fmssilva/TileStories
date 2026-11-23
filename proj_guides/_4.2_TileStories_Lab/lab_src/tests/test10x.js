@@ -66,12 +66,12 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
     // every part ED_PLAN places on this tab is drawn exactly once, on its node (no silent drop, no copy); a part drawn only on a
     // condition (a row by a key pattern, a foldout made here from rows, a tail) is not counted. A part is found by its foldout
     // (data-fo = its id) or, when it draws a row and no foldout (merge P3.5b6: 3.3.1's tags:place, the place's Shown), by the first
-    // data-* mark of its own drawing (the row's kTags widget, data-tags="p:<place>")
+    // data-* mark of its own drawing (the row's kTags widget, data-tags="p:<place>"); the marks inside one row count once (a Yes / No pair shares its data-set: the set:* switches, P6.4)
     const once = await R(`var tab=${JSON.stringify(t)},bad=[];ED_NODES.filter(function(n){return n.tab===tab&&!n.planned}).forEach(function(n){
         (function walk(ps){(ps||[]).forEach(function(q){if(!q||typeof q!=="object")return;var id=q.all||(q.fo&&!q.parts?q.fo:null)||q.part||null;
           var sel=id?'[data-fo="'+cssq(id)+'"]':"";if(id&&q.part&&!q.all&&ED_PARTS[q.part]){var h=ED_PARTS[q.part](),tmp=document.createElement("div");tmp.innerHTML=h;
             if(!tmp.querySelector(sel)){var mk=[].filter.call(tmp.querySelectorAll("*"),function(e){return[].some.call(e.attributes,function(a){return/^data-/.test(a.name)})})[0],a=mk&&[].filter.call(mk.attributes,function(a){return/^data-/.test(a.name)})[0];sel=a?"["+a.name+'="'+cssq(a.value)+'"]':sel}}
-          if(id){var els=ed.querySelectorAll(sel),at=els[0]&&els[0].closest("[data-node]");if(els.length!==1||!at||at.dataset.node!==n.id)bad.push(n.id+" "+id+" x"+els.length+(at?" on "+at.dataset.node:""))}
+          if(id){var els=[].reduce.call(ed.querySelectorAll(sel),function(a,e){var r=e.closest(".row")||e;if(a.indexOf(r)<0)a.push(r);return a},[]),at=els[0]&&els[0].closest("[data-node]");if(els.length!==1||!at||at.dataset.node!==n.id)bad.push(n.id+" "+id+" x"+els.length+(at?" on "+at.dataset.node:""))}
           walk(q.parts);walk(q.add)})})(ED_PLAN[n.id])});bad`);
     // a row by its key: a path of D (a key relative to the item picked, motion.* or o.*, is each item's own); no exception (DC37: 7.5's
     // Ask about the view shows What's in view's switch as a reference row)
@@ -123,7 +123,7 @@ const INDEX = fs.readFileSync(path.join(__dirname, '..', 'EDITOR_INDEX.md'), 'ut
   await p.click('[data-set="wallTheme.accent"][data-v="azulejo"]'); await W(250);
   const a2 = await ph(), mark = await R('var r=ed.querySelector(\'[data-set="wallTheme.accent"]\').closest(".row");!!r.querySelector(".sct.own")');
   ok('...Accent Azulejo there (a real click): the wall\'s own value wins on the phone, the app\'s default is unchanged, the row says Overridden · Reset', a2[0] === 'azulejo' && JSON.parse(a2[2]).accent === 'garden' && JSON.parse(a2[3]).accent === 'azulejo' && mark, a2);
-  await p.click('.utabs [data-tab="app"]'); await W(150); await R('ui.level=1;ui.op={"n:1.1":true,"ap:prof":true,"ap:defaults":true};renderEditor()');
+  await p.click('.utabs [data-tab="app"]'); await W(150); await R('ui.level=1;ui.op={"n:1.2":true,"ap:look":true};renderEditor()');   // the mode a visitor starts on: 1.2 Theme and mode (call 75 d)
   await p.click('[data-set="@D.app.theme.mode"][data-v="dark"]'); await W(250);
   const a3 = await ph();
   ok('...slot by slot: App\'s Default mode Dark (a real click) reaches the phone (the wall set no mode), while the wall\'s accent still wins', a3[1] === 'dark' && a3[0] === 'azulejo', a3);

@@ -47,7 +47,7 @@ const LAB = path.join(__dirname, '..');
   if (MUT.includes('story')) { await R('storyResumes=function(){return false};""'); console.log('MUTATION: the Story keeps its Open Row, no pill') }
   if (MUT.includes('facts')) { await R('var _qf=KPREV.quick_facts;KPREV.quick_facts=function(b){return _qf(b).replace(/qf qf--rows/,"qf").replace(/ class="qf__row"/g,"")};""'); console.log('MUTATION: Rows drawn as the old grid') }
   if (MUT.includes('actions')) { await R('var _ma=document.createElement("style");_ma.textContent="#ph .apills{display:flex!important;flex-direction:column}";document.head.appendChild(_ma);""'); console.log('MUTATION: the actions stacked one a row') }
-  if (MUT.includes('names')) { await R('KWORDS.compare_points.points=[T("Ribeira Palace","Ribeira Palace"),T("Lisbon Cathedral","Lisbon Cathedral")];KWORDS.related.hand=[T("Lisbon Cathedral","Lisbon Cathedral"),T("St George\'s Castle","St George\'s Castle")];""'); console.log('MUTATION: the places\' PT names in English') }
+  if (MUT.includes('names')) { await R('placeById("domed_church").name.pt="Domed church";placeById("ribeira_palace").name.pt="The Ribeira Palace";KWORDS.related.hand=[T("Lisbon Cathedral","Lisbon Cathedral"),T("St George\'s Castle","St George\'s Castle")];""'); console.log('MUTATION: the places\' PT names in English') }
   const base = 'if(G.on)stopTour();gdStop("test");closeOverlays();D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;LAB.previewBar=false;D.guide.mascot=false;ui.device="phone_p";ui.kq={};ui.chosen={};D.wall.theme={};';
   const prof = (style, mode, lang, text, motion) => R(base + `P.profile.style="${style}";P.profile.mode="${mode}";P.profile.lang="${lang}";P.profile.text="${text}";P.profile.motion="${motion || 'reduced'}";emit("profileChanged","test");""`);
   const demo = async () => { await R('closeOverlays();goScreen("democard",{stop:"full",reset:true});renderAll(false);""'); await W(500) };
@@ -141,15 +141,16 @@ const LAB = path.join(__dirname, '..');
   tsec('inline');
 
   // ---------- [story] ----------
-  const sto = {};
+  // the visitor left the story half read (P6.5: Continue reading shows for a story left half read; test12i [story] reads it by real scrolls)
+  const sto = {}; const half = () => R('P.storyRead={};P.storyRead[ui.m&&ui.m.poi||"painting"]=0.5;""');
   for (const lang of ['en', 'pt']) {
-    await prof('premium', 'light', lang, 'l'); await demo(); const s = await at('story');
-    sto[lang] = await J(`(function(){var e=ph.querySelector('${s}'),bp=e.querySelector(".bprev"),btn=bp.querySelectorAll(":scope > .resume .ts-btn");return{n:btn.length,words:btn[0]?btn[0].textContent.trim():"",want:TXT("story_resume")+" · "+fmt(TXT("story_resume_left"),minsOf(LAB.demoCard.filter(function(x){return x.kind==="story"})[0])),orow:bp.querySelectorAll(":scope > .ts-openrow").length,go:btn[0]?btn[0].getAttribute("data-go"):""}})()`);
+    await prof('premium', 'light', lang, 'l'); await half(); await demo(); const s = await at('story');
+    sto[lang] = await J(`(function(){var e=ph.querySelector('${s}'),bp=e.querySelector(".bprev"),btn=bp.querySelectorAll(":scope > .resume .ts-btn");return{n:btn.length,words:btn[0]?btn[0].textContent.trim():"",want:TXT("story_resume")+" · "+fmt(TXT("story_resume_left"),storyMinsLeft(LAB.demoCard.filter(function(x){return x.kind==="story"})[0])),orow:bp.querySelectorAll(":scope > .ts-openrow").length,go:btn[0]?btn[0].getAttribute("data-go"):""}})()`);
   }
   sto.nobr = [];
-  for (const [st, md] of LOOKS) { await prof(st, md, 'pt', 'l'); await demo(); const s = await at('story');
+  for (const [st, md] of LOOKS) { await prof(st, md, 'pt', 'l'); await half(); await demo(); const s = await at('story');
     sto.nobr.push(await J(`(function(){var n=ph.querySelector('${s} h3 .ts-type--nobr');return n?{t:n.textContent,lines:n.getClientRects().length}:null})()`)) }
-  await prof('premium', 'light', 'pt', 'l'); await demo(); const s2 = await at('story');
+  await prof('premium', 'light', 'pt', 'l'); await half(); await demo(); const s2 = await at('story');
   sto.open = await click(`${s2} .resume .ts-btn`); sto.view = await R('ui.view');
   sto.eOff = await edit('story', 'resume', 'false'); await demo(); const s3 = await at('story');
   sto.off = await J(`(function(){var bp=ph.querySelector('${s3} .bprev');return{pill:bp.querySelectorAll(".resume .ts-btn").length,orow:bp.querySelectorAll(":scope > .ts-openrow").length}})()`);
@@ -195,7 +196,8 @@ const LAB = path.join(__dirname, '..');
   await prof('premium', 'light', 'pt', 'l');
   for (const [k, s] of Object.entries({ scale: 'D.card.blockDefs.compare_points.o.look="scale";', ring: 'D.card.blockDefs.compare_points.o.look="ring";', next: 'D.card.blockDefs.related.o.look="next";', neighbours: 'D.card.blockDefs.wall_locator.o.look="neighbours";' })) {
     await R(s + '""'); await demo(); const txt = await R('scr.innerText'); nm[k] = EN.filter(w => txt.indexOf(w) >= 0);
-    const want = { scale: 'Paço da Ribeira', ring: 'Sé de Lisboa', next: '', neighbours: '' }[k]; if (want) nm[k + 'Pt'] = txt.indexOf(want) >= 0;
+    // Compare reads world/places.js (P6.5): the palace and the domed church, by their PT names
+    const want = { scale: 'Paço da Ribeira', ring: 'Igreja da cúpula', next: '', neighbours: '' }[k]; if (want) nm[k + 'Pt'] = txt.indexOf(want) >= 0;
   }
   await R('D.card.blockDefs.compare_points.o.look="scale";D.card.blockDefs.related.o.look="strip";D.card.blockDefs.wall_locator.o.look="strip";""');
   await demo(); const sr = await at('related'); nm.strip = EN.filter(w => 0); nm.stripTxt = await R(`ph.querySelector('${sr}').innerText`); nm.strip = EN.filter(w => nm.stripTxt.indexOf(w) >= 0);
@@ -204,7 +206,7 @@ const LAB = path.join(__dirname, '..');
   await prof('playful', 'dark', 'pt', 'l', 'phone'); await demo(); const scp = await at('compare_points'); await W(1600);
   nm.strength = await J(`(function(){var e=ph.querySelector('${scp} .cond__name'),o=1;for(var x=e;x&&x!==scr;x=x.parentElement)o*=+getComputedStyle(x).opacity;return{op:o,ink:getComputedStyle(e).color,bg:getComputedStyle(scr).backgroundColor}})()`);
   ok('[names] PT: no English place name in Compare (Scale, Ring), Related (Strip, Next along the wall), the Wall Locator\'s Neighbours and the Compare page; Compare in Playful dark, motion on, at full strength once its entrance has played',
-    ['scale', 'ring', 'next', 'neighbours', 'strip', 'page'].every(k => nm[k].length === 0) && nm.scalePt && nm.ringPt && /Sé de Lisboa/.test(nm.stripTxt) && nm.strength.op === 1, nm);
+    ['scale', 'ring', 'next', 'neighbours', 'strip', 'page'].every(k => nm[k].length === 0) && nm.scalePt && nm.ringPt && /Igreja das duas torres|Colina do castelo/.test(nm.stripTxt) && nm.strength.op === 1, nm);
   tsec('names');
 
   ok('no page error', errs.length === 0, errs.slice(0, 4));

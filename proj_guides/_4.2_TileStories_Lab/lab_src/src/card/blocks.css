@@ -64,7 +64,7 @@
 .collect--stamp{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 .collect--stamp .collect__text{width:100%;align-items:center}.collect--stamp .ts-progress{align-self:stretch}
 .stars{display:flex;gap:var(--ts-space-1)}
-.placear .arstill{height:calc(var(--ts-choice-picture) + var(--ts-space-5));margin-bottom:var(--ts-space-3)}.arfocal{display:block;width:100%;appearance:none;border:0;border-radius:var(--ts-radius-card);background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-chip)/1 var(--ts-font-body);padding:var(--ts-space-4);min-height:var(--ts-touch-target);margin:var(--ts-space-2) 0;box-shadow:var(--ts-shadow-ring)}.placear small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}
+.placear{display:flex;flex-direction:column;gap:var(--ts-space-3)}.placear .arstill{aspect-ratio:4/3}.placear small{color:var(--ts-ink-2);font:400 var(--ts-size-eyebrow)/1.35 var(--ts-font-body)}
 /* the Wall Locator (merge P6.0, H5): the wall's places on a strip at their positions along the wall; this place's mark lit, its name a child
    of its mark above the strip; the visitor's own place a person mark under the strip, its words under it; a label near an end keeps inside */
 .wloc{position:relative;height:calc(var(--ts-touch-target) * 2 + var(--ts-space-5));margin:0 var(--ts-space-3)}
@@ -98,7 +98,6 @@
 .chapbar{display:flex;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-3) var(--ts-card-gutter)}.chapbar span{flex:1;height:var(--ts-segment-height);border-radius:var(--ts-radius-s);background:var(--ts-hair)}.chapbar span.on{background:var(--ts-family-stories)}.chapbar small{font:600 var(--ts-size-eyebrow)/1 var(--ts-font-body);color:var(--ts-ink-2);margin-left:var(--ts-space-2)}
 /* the video player (always dark: the letterbox, the scrim words): its poster in a Media frame (no fake dim), its controls on the tokens */
 .vplayer{position:relative;border-radius:var(--ts-radius-m);overflow:hidden;background:var(--ts-video-letterbox)}.vplayer .ts-media{aspect-ratio:16/9}
-.vplayer .vplay{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:var(--ts-icon-button-l);height:var(--ts-icon-button-l);border-radius:var(--ts-radius-round);background:var(--ts-action-button);display:grid;place-items:center;font-style:normal;font-size:var(--ts-size-heading);color:var(--ts-ink)}
 .vcap{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);bottom:var(--ts-space-3);text-align:center;background:var(--ts-chrome-glass-hero);color:var(--ts-on-scrim);font:600 var(--ts-size-caption)/1.35 var(--ts-font-body);padding:var(--ts-space-2) var(--ts-space-2);border-radius:var(--ts-radius-s)}
 .vbar{display:flex;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-3);background:var(--ts-video-letterbox);color:var(--ts-on-scrim);font:600 var(--ts-size-eyebrow)/1 var(--ts-font-body)}.vbar span{flex:1;color:var(--ts-on-scrim-3)}
 .vbar button{appearance:none;border:var(--ts-line-width) solid var(--ts-chrome-line-hero);background:none;color:var(--ts-on-scrim);border-radius:var(--ts-radius-s);padding:var(--ts-space-2) var(--ts-space-2);min-height:var(--ts-chip-height);font:600 var(--ts-size-eyebrow)/1 var(--ts-font-body)}.vbar button[aria-pressed=true]{background:var(--ts-on-scrim);color:var(--ts-video-letterbox)}
@@ -144,7 +143,7 @@
 /* Today Map: the map edge to edge, then the place in words (the area as the eyebrow, the name on the display face, where it stood) */
 .tmap__map{margin:0 calc(-1 * var(--ts-card-gutter))}.tmap__map .map{border-radius:0;margin:0}
 .tmap__words{margin-top:var(--ts-space-3)}.tmap__place{display:block;font:400 var(--ts-size-display)/1.15 var(--ts-font-display);color:var(--ts-ink);margin-top:var(--ts-space-1)}
-.tmap__stood{margin:var(--ts-space-2) 0 0;font:400 var(--ts-size-caption)/1.45 var(--ts-font-body);color:var(--ts-ink-2)}
+.tmap__words .tmap__stood{margin:var(--ts-space-2) 0 0;font:400 var(--ts-size-caption)/1.45 var(--ts-font-body);color:var(--ts-ink-2)}
 /* Related, Picture cards: a picture with its category's symbol on a disc at its corner, the category as the eyebrow, the name on the display face */
 .rel > .rel__card{flex:0 0 58%;display:flex;flex-direction:column;gap:var(--ts-space-1)}
 .rel__pic{position:relative;height:calc(var(--ts-choice-picture) * 1.6);border-radius:var(--ts-radius-card);overflow:hidden}.rel__pic .ts-media{position:absolute;inset:0;height:auto;border-radius:0}

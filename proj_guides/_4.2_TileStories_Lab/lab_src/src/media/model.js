@@ -1,5 +1,5 @@
 /* 3D (merge P5.1, call 58 c, MEDIA_MAP §2.1; the merge plan §5 call 14's media line): ONE 3D component, its hosts never changing it:
-   - inline: the card's 3D Model block (a 4:3 Media frame) and its page; a horizontal drag turns it, the wheel zooms (the look's
+   - inline: the card's 3D Model block (a 4:3 Media frame) and its page; a horizontal drag turns it, a pinch zooms (the look's
      Visitor may turn / zoom), Auto-spin turns it slowly until a touch and again 2 s after (TurntableRule: 12°/s); a vertical drag
      scrolls the card;
    - full screen: the screen "model" (always dark: the viewer's rule), opened by the inline host's ⤢ and by On tap's 3D button; a drag
@@ -9,10 +9,10 @@
      placement naming the card block by its key and its height; a drag turns it, yaw only and upright (a fixed rule on the wall); its
      look says whether the visitor may turn it. Its rise (a clip rising through the model, then it stands) plays when the wall shows
      it, through effectResolve and the gate: Calm a fade, Reduced the model shown at once.
-   ONE configuration, the card's 3D Model block (b.c: the model, its fallback picture, the start yaw, Show it on the wall; Places › 3.3.4
+   ONE configuration, the card's 3D Model block (b.c: the model, its fallback picture, the start yaw, Show it on the wall; Places › 3.3.7, its block's foldout
    Media); On tap and the wall read it by its key (MEDIA_MAP decision 2), and ONE turntable state per block key, so a turn in the card
    carries to the full screen and the wall. Drawn by the stage (media/stage.js): one renderer, each host a canvas, on demand. Until the
-   model is ready (and always in the self-test) the host shows the block's fallback picture; a model that fails says so on 3.3.4's row.
+   model is ready (and always in the self-test) the host shows the block's fallback picture; a model that fails says so on its row (3.3.7).
    Unity: ModelTurntableBlockView + CardPreviewStage (inline, its takeover display the full screen, a RenderTexture), ArPlacementService
    (the wall, a URP mesh at the POI), TurntableRule, ModelFitRule; PROPOSED fields start_yaw, on_wall on model_3d, the look kind. */
 
@@ -76,10 +76,10 @@ function modelRedraw(key){ph.querySelectorAll('[data-m3d] canvas[data-m3dcv]').f
 
 /* ----- the component's frame (inline and full screen): the fallback picture under the canvas, the hint, ⤢ inline ----- */
 function modelHtml(cfg,o,host){o=o||{};var full=host==="full",lab=TXT(o.rotate==="off"?"model_look":"model_3d_hint");
-  var over='<canvas class="ts-model__cv" data-m3dcv="1" aria-hidden="true"></canvas><span class="ts-model__hint">'+compHtml("badge",{text:lab,tag:true})+'</span>'+
-    (!full?'<button type="button" class="ts-model__full" data-m3dfull="1" aria-label="'+TXH("model_full")+'">'+uiIcon("expand")+'</button>':"");
+  var over='<canvas class="ts-model__cv" data-m3dcv="1" aria-hidden="true"></canvas><span class="ts-model__hint">'+compHtml("badge",{text:lab,tag:true})+'</span>';
   var attrs=' data-m3d="'+host+'" data-media="'+esc(mediaId(cfg.model)||"")+'" data-cfg="'+esc(JSON.stringify({key:cfg.key,point:cfg.point}))+'" data-rotate="'+(o.rotate||"on")+'" data-zoom="'+(o.zoom||"on")+'" data-spin="'+(o.spin||"on")+'" data-fit="'+(o.fit||"yaw")+'" data-start="'+cfg.start_yaw+'" data-onwall="'+cfg.on_wall+'" data-model="'+esc(cfg.model)+'" role="img" aria-label="'+TXH("model_name")+'"';
-  return compHtml("media",{cls:"ts-model ts-model--"+host,attrs:attrs,pic:'<img class="ts-model__fallback" alt="" src="'+mediaSrc(modelStill(cfg))+'">',over:over,fill:full,wide:!full})}
+  return compHtml("media",{cls:"ts-model ts-model--"+host,attrs:attrs,pic:'<img class="ts-model__fallback" alt="" src="'+mediaSrc(modelStill(cfg))+'">',over:over,fill:full,wide:!full,
+    tag:full?"":kindName("model_3d"),control:full?"":"expand",ctl:{aria:TXT("model_full"),attrs:' data-m3dfull="1"'}})}
 /* the element kind model_3d draws the component (its look the element's style; its configuration the block's, by its key) */
 on("renderEl.answer",function(a){if(a.kind!=="model_3d")return;var c=a.c&&Object.keys(a.c).length?a.c:null,h=modelHtml(modelCfg(c),a.style&&a.style.o,"inline");return a.still?h:wrapMv(h,entranceOf(a.style||{}),a.i)});
 on("renderPhone.after",function(){modelMountAll();modelWallPlace()});
@@ -106,7 +106,8 @@ ph.addEventListener("pointerdown",function(e){var h=e.target.closest&&e.target.c
       var n=modelTurn(st,dx,dy,wall||h.dataset.m3d==="inline");st.yaw=n.yaw;st.pitch=n.pitch;st.touched=performance.now();modelRedraw(cfg.key)},
     up=function(){h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);st.touched=performance.now();if(moved){h.dataset.dragged="1";feedback("slide")}modelSpinKick()};
   h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)},true);
-ph.addEventListener("wheel",function(e){var h=e.target.closest&&e.target.closest("[data-m3d],[data-m3dwall]");if(!h||h.dataset.zoom!=="on")return;e.preventDefault();var f=e.deltaY<0?1.1:1/1.1;
+/* the wheel zooms full screen and on the wall; on the card only a pinch does (Ctrl + wheel): a plain wheel scrolls the card */
+ph.addEventListener("wheel",function(e){var h=e.target.closest&&e.target.closest("[data-m3d],[data-m3dwall]");if(!h||h.dataset.zoom!=="on"||h.dataset.m3d==="inline"&&!e.ctrlKey)return;e.preventDefault();var f=e.deltaY<0?1.1:1/1.1;
   /* on the wall the model grows where it stands (its own zoom: the card's frame keeps its own) */
   if(h.dataset.m3dwall){var w=MODEL_WALLZOOM[h.dataset.m3dwall]||1;MODEL_WALLZOOM[h.dataset.m3dwall]=Math.max(MODEL_ZOOM[0],Math.min(MODEL_ZOOM[1],w*f));modelWallPlace();return}
   var cfg=modelCfg(JSON.parse(h.dataset.cfg||"{}")),st=modelState(cfg),n=modelZoomBy(st,f);st.zoom=n.zoom;st.touched=performance.now();modelRedraw(cfg.key)},{passive:false});
@@ -169,11 +170,11 @@ on("camPaint.after",function(){if(ph.querySelector("[data-m3dwall]"))modelWallPl
 /* the state for the tests and the Editor: each place's model on the wall, its rise and why a host shows its fallback */
 function modelNow(){return{parses:STAGE.parses,renders:STAGE.renders,why:MODEL_WHY,rise:MODEL_RISE,state:MODEL_STATE,wall:modelWallUses().map(function(w){return{place:w.p.id,look:w.u.look,form:w.r.fx.form}})}}
 
-/* ----- the Editor: the place's 3D, Places › 3.3.4 Media (its one configuration; the card's block, On tap and the wall read it) ----- */
+/* ----- the Editor: the place's 3D, in its block's foldout on Places › 3.3.7 (its one configuration; the card's block, On tap and the wall read it) ----- */
 COMP["pl:m3d"]=["Places","Media"];
-edPart("pl:m3d",function(){var i=-1;D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="model_3d")i=j});
+blockMediaDef("model_3d","pl:m3d",function(b0,i0){var i=b0&&b0.kind==="model_3d"?i0:-1;if(i<0)D.poi.card.forEach(function(b,j){if(i<0&&b.kind==="model_3d")i=j});   /* drawn in its block's foldout (3.3.7, P6.5): that block */
   return fo("pl:m3d",'3D <span class="sub">· this place\'s model: the card\'s 3D Model block, On tap\'s 3D and the model on the wall</span>',null,function(){
-    if(i<0)return note("This place's card has no 3D Model block: add one in Card (below) to give it a 3D model.");
+    if(i<0)return note("This place's card has no 3D Model block: add one in 3.3.7 Card to give it a 3D model.");
     var b=D.poi.card[i],P="D.poi.card."+i+".c.",why=MODEL_WHY[b.id]||"";b.c=b.c||{};
     return(why?note("Shown now: the fallback picture ("+why+")."):"")+
       row("Model",psel(P+"model",mediaOpts(["model"])),"The 3D model (a GLB record of Library › 5.1). The Lab holds Unity's sample arch as a stand-in: the heritage model of a lost building is still to be made.")+

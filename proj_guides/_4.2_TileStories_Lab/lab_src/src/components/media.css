@@ -14,6 +14,14 @@
 .ts-media--bleed-on.ts-media--wide:not(.ts-media--inset),.ts-media--wide.ts-media--bleed{margin-left:calc(-1 * var(--ts-card-gutter));margin-right:calc(-1 * var(--ts-card-gutter));border-radius:0}
 /* filling its host (the viewer, the player): no corner */
 .ts-media--fill{border-radius:0}
+/* what a medium shows on it (merge P6.5): its tag at the top left, its one control (Play in the middle, Full screen at the corner) */
+.ts-media__tag{position:absolute;z-index:2;left:var(--ts-space-3);top:var(--ts-space-3);pointer-events:none}
+.ts-media__ctl{position:absolute;z-index:3;display:grid}
+.ts-media__ctl--play{left:50%;top:50%;translate:-50% -50%}
+.ts-media__ctl--expand{right:var(--ts-space-1);bottom:var(--ts-space-1)}
+/* the picture's slow zoom at rest (tween: the Slow Zoom look, a scale tween on the picture; never under Calm or Reduce Motion: mediaDriftOn) */
+.ts-media--drift > img{animation:ts-media-drift var(--ts-duration-drift) var(--ts-ease-in-out) infinite alternate}
+/* tween: a scale tween */ @keyframes ts-media-drift{from{scale:1}to{scale:1.08}}
 /* its caption and credit */
 .ts-media__fig{margin:0}
 .ts-media__caption{margin-top:var(--ts-space-2);font:400 var(--ts-size-caption)/1.4 var(--ts-font-body);color:var(--ts-ink-2)}

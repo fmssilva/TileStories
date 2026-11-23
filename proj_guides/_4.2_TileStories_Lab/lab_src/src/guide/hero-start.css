@@ -3,6 +3,8 @@
 /* every text size: the button keeps clear of the Locate pin floating at the foot's right (the row's padding is its column) and its
    words wrap to a second line at the larger steps rather than run under it */
 .hero .hact.hs-row .gstart{min-width:0;white-space:normal;text-align:left;line-height:1.15}
+/* the tour's length is one piece ("· 3 min"): the pill may break before it, never inside it (a unit alone on a line, text L) */
+.hero .gstart__len{white-space:nowrap}
 .hero .hsazu{position:relative;flex:0 0 auto;width:52px;height:60px;margin:0 8px -4px -6px;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 4px 8px var(--ts-top-shade))}
 .hero .hsfig{display:block;width:100%;height:100%;transform-origin:50% 90%;rotate:6deg}
 .hero .hsfig svg,.hero .hsfig img{display:block;width:100%;height:100%;object-fit:contain}

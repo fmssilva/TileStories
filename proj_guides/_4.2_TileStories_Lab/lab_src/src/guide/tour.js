@@ -136,7 +136,7 @@ function renderGuide(text){var typing=document.activeElement&&document.activeEle
   var q=typing&&document.getElementById("gq");if(q&&document.activeElement!==q){if(!q.value)q.value=typing.v;q.focus({preventScroll:true});try{q.setSelectionRange(typing.at,typing.at)}catch(x){}}}
 /* ----- hooks into the card: hero button, Guide block, gestures, take-over ----- */
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  if(D.guide.heroButton){var w=d.querySelector(".hero .w");if(w)w.insertAdjacentHTML("beforeend",'<button type="button" class="gstart" data-g="start">&#9654; '+TXH("guide_start")+' · '+esc(tourLength(tourMinutes()))+'</button>')}
+  if(D.guide.heroButton){var w=d.querySelector(".hero .w");if(w)w.insertAdjacentHTML("beforeend",'<button type="button" class="gstart" data-g="start">&#9654; '+TXH("guide_start")+' <span class="gstart__len">· '+esc(tourLength(tourMinutes()))+'</span></button>')}
   if(D.guide.block){var ab=d.querySelector('[data-ref="sec:about"] .ts-opener');if(ab)ab.insertAdjacentHTML("afterend",'<div class="item" data-ref="b:b_guide"><button type="button" class="gblock" data-g="start"><span class="gm">'+(guideSetting("mascot")?mascotStill():sicon("playRound",48))+'</span><span><b>'+esc(nameIn(TXT("guide_block_title"),"{0}",L(D.poi.hero.title)))+'</b><small>'+esc(fmt(TXT("guide_block_line"),tourLength(tourMinutes())))+'</small></span></button></div>')}
   return d.innerHTML});
 ph.addEventListener("click",function(e){var t=e.target,g=t.closest("[data-g]");

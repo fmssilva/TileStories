@@ -95,7 +95,7 @@ const url = labUrl('#probe');
   await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidL = await glassOf(); const s1 = await R('undoPast.length');
   // each mode is its own cell (call 33): Dark gets its Solid by its own click with the bar on Dark; off the defaults the Editor is view
   // only (P3.5b2a), so Dark is made the visitor's default first (App › 1.1 › The visitor's defaults › Mode, a real click)
-  await R('ui.tab="app";ui.op={"ap:prof":true,"ap:defaults":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');
+  await R('ui.tab="app";ui.op={"ap:look":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.mode"][data-v="dark"]');   // the mode a visitor starts on: 1.2 Theme and mode (call 75 d)
   await R('ui.tab="app";ui.op={"ap:depth":true};renderEditor();""'); await tap('#ed [data-set="@D.app.theme.glass"][data-v="solid"]'); await R(paperMini); await W(500); const solidD = await glassOf();
   ok('[glass] C10: under Premium, App › Depth and motion › Glass = Solid (a real click in light and one in dark, one Undo step each) sets the blur to 0 and keeps Premium\'s glass colour (the same as Blurred camera\'s, which blurs 28 px)',
     (await R('pv("D.app.theme.glass")')) === 'solid' && s1 === s0 + 1 && /blur\(28px\)/.test(blurL.blur) && solidL.bg === blurL.bg && solidL.bg === await want('#FBFAF7@0.78') && /blur\(0px\)/.test(solidL.blur) &&

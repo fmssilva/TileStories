@@ -39,8 +39,10 @@ function nestEnsure(b){var p=b.pattern?patternById(b.pattern):null,n={};if(p)p.r
   if(Object.keys(n).length)b.nest=n;else delete b.nest}
 /* ----- Places: this point's card (3.3.7) ----- */
 /* one placed block (call 75 d, edit in place): its line is the table's (its preview, its kind, its layout, its section, whether it has a
-   page); opened, its placement (section, entrance, tap, Open Row, layout), its content right there (the Story's page rows, the Gallery's
-   pictures' home, an embedded block's words) and Move earlier / later / Delete */
+   page); opened, its placement (section, entrance, tap, Open Row, layout), its content right there (the Story's page rows; a media
+   block's media, P6.5: the Gallery's pictures and their focus points, Before and After's two pictures, the 3D model, the 360 picture,
+   the Audio Guide's cover and chapters; an embedded block's words) and Move earlier / later / Delete. 3.3.4 Media lists them, each a
+   link here */
 function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b)),asB=function(v,map){return "As the block ("+(map[v]||v)+")"},hostOf=D.blocks.patterns.filter(function(p){return p.host===b.kind});
   var title=cardThumb(b)+' '+(i+1)+'. <b>'+esc(blockKindName(b.kind))+'</b>'+(b.pattern?' <span class="uses">· '+esc((patternById(b.pattern)||{}).name||"(missing)")+'</span>':'')+' <span class="sub">· '+esc(sec?L(sec.name):"(missing)")+(b.grp!=="inherit"?" *":"")+(b.kind==="story"?" · its page, "+D.poi.story.length+" rows":"")+'</span>';
   /* its tags (EDITOR_INDEX §1.4 "Shown"): the Shown row first, then its Topics (audiences/lenses.js kTopicsRow), the passive chip on
@@ -54,9 +56,20 @@ function cardBlockFo(b,i){var d=D.card.blockDefs[b.kind]||{},sec=secById(grpOf(b
       (b.kind==="inline"?row("Block layout",sel("cb.pattern",D.blocks.patterns.filter(function(p){return!p.host}).map(function(p){return[p.id,p.name]}),b.pattern),"What it places on the card."):"")+
       (hostOf.length?row("Ends with",sel("cb.pattern",[["","Nothing"]].concat(hostOf.map(function(p){return[p.id,p.name]})),b.pattern||""),"A block inside this one, at its end (call 68): its words are filled in below."):"");
     var content=b.kind==="story"?fo("pg:story",'Its page <span class="sub">· '+D.poi.story.length+' rows, in order</span>',["ext","EXTENDED"],storyRowsHtml,3):
-      b.kind==="gallery"?edRefRow("Its pictures",null,"3.3.4","pl:gal"):"";
+      BLOCK_MEDIA[b.kind]?BLOCK_MEDIA[b.kind].draw(b,i):"";
     return'<div class="fields">'+x+'</div>'+content+nestWordsHtml(b)+'<div class="btnrow">'+mv2("cmove",i)+'</div>'},2,ui.sel.cblock===b.id);
   return it&&kTagWhy(it)?kTagDimFo(h):h}
+/* 3.3.4 Media: the place's media, each a link to the block that shows it (its media is edited in that block's foldout, 3.3.7) */
+edPart("pl:mediarefs",function(){var r=D.poi.card.map(function(b,i){return BLOCK_MEDIA[b.kind]?edRefRow((i+1)+". "+blockKindName(b.kind)+" · its media",null,"3.3.7","cb:"+b.id).replace("data-gonode=",'data-goopen="'+BLOCK_MEDIA[b.kind].fo+'" data-gonode='):""}).join("");
+  return fo("pl:mediarefs",'This place\'s media <span class="sub">· each edited in the block that shows it (3.3.7 Card)</span>',null,note("Each medium made for this place is edited where it shows: in its block's foldout on 3.3.7 Card (its pictures, its model, its 360, its cover). Each file's record (its caption, credit, licence, evidence) is Library › 5.1 All media.")+(r||note("No media block on this card.")),2)});
+/* a link from 3.3.4 opens the block's foldout and its media in it (before the Editor's go-to-node draws them) */
+ed.addEventListener("click",function(e){var g=e.target.closest&&e.target.closest("[data-goopen]");if(g)ui.op[g.dataset.goopen]=true},true);
+/* the Audio Guide's media (P6.5, in its block's foldout): its cover (the place's picture by default) and its chapters, read from the
+   kind's words (4.3 Audio Guide's Aa) */
+blockMediaDef("audio_guide","pl:audio",function(b,i){if(!b)return"";var c=b.c||{},cur=c.cover||D.poi.hero.pic||"media:paco_hero",ch=kindWords(b,"audio_guide").chapters||[];
+  return fo("pl:audio",'Its recording <span class="sub">· its cover and chapters</span>',["ext","EXTENDED"],
+    row("Cover",'<div class="assets">'+mediaPicRefs().map(function(a){return'<button type="button" data-cbpic="'+i+'|cover|'+a+'" aria-pressed="'+(cur===a)+'" style="background-image:url('+mediaSrc(a)+')" aria-label="'+esc((mediaRec(a)||{}).name||a)+'"></button>'}).join("")+'</div>',"The picture beside the player's title, the Play over it (Detail Card › 4.3 Audio Guide › Cover: The place's picture). The place's hero picture by default.")+
+    ch.map(function(x,j){return rowRo("Chapter "+(j+1),x[0]+" · "+L(x[1]),"Where a tap starts the recording. Its words are the Audio Guide's own (Detail Card › 4.3 › Audio Guide › Aa).")}).join(""),3)});
 function edMarker(){var h="";
   var sb='<div class="note">This card follows Detail Card. Hide a section only this point does not need.</div><div class="filters">'+D.card.sections.filter(function(s){return scopeShownSome(s)}).map(function(s){var off=D.poi.poiSec[s.id]==="hide";return'<button class="chip" type="button" data-poisec="'+s.id+'" aria-pressed="'+!off+'">'+esc(wordIn(s.name,"en"))+(off?" · hidden here":"")+'</button>'}).join("")+'</div>';
   h+=fo("m0","Sections hidden on this card",["new","NEW"],sb,1);
@@ -129,6 +142,7 @@ ed.addEventListener("click",function(e){var t=e.target;
   var dp=t.closest("[data-sdup]");if(dp){e.stopPropagation();var i=D.poi.story.findIndex(function(r){return r.id===dp.dataset.sdup}),cp=JSON.parse(JSON.stringify(D.poi.story[i]));cp.id=nid("r");cp.checked=false;D.poi.story.splice(i+1,0,cp);renderAll(true);show("story");return}
   var tp=t.closest("[data-tmpl]");if(tp){e.stopPropagation();tp.textContent=tp.dataset.tmpl==="reapply"?"Nothing missing":"Named · saved";return}
   var pv=t.closest("[data-prv]");if(pv){e.stopPropagation();var q=pv.dataset.prv.split("|");if(q[0]==="del")D.poi.previewRows.splice(+q[1],1);else if(q[0]==="unlink")D.poi.previewRows[+q[1]]={kind:"pull_quote"};else if(q[0]==="link")D.poi.previewRows.push({link:"r9"});else D.poi.previewRows.push({kind:"paragraph"});renderAll(true);show("main");return}
+  var cp=t.closest("[data-cbpic]");if(cp){e.stopPropagation();var q3=cp.dataset.cbpic.split("|"),cb=D.poi.card[+q3[0]];if(cb){cb.c=cb.c||{};cb.c[q3[1]]=q3[2];renderAll(true);goScreen("main",{stop:"full"});renderPhone(false);var be=scr.querySelector('[data-ref="b:'+cb.id+'"]');if(be)be.scrollIntoView({block:"center"})}return}
   var hp=t.closest("[data-heropic]");if(hp){e.stopPropagation();var q2=hp.dataset.heropic.split("|");D.poi.hero[q2[0]]=q2[1];renderAll(true);goScreen("main",{stop:"full"});renderPhone(false);return}},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(m\.starter|"));
 /* ----- Places (EDITOR_INDEX §4.3, §0.1): three lists. The wall (one item, the wall this Lab edits); Zones (no data yet: its TODO

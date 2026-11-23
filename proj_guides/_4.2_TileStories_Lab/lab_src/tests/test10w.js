@@ -39,7 +39,7 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   const roots = new Set(); Object.keys(css).forEach(f => (css[f].match(/\.ts-[a-z0-9]+(?=[\s.:,{>+~\[)_-]|--)/g) || []).forEach(c => roots.add(c.slice(1).replace(/(__|--).*$/, ''))));
   const KNOWN = ['ts-kit', 'ts-icon', 'ts-style', 'ts-mode', 'ts-motion', 'ts-app'];
   const stray = [...roots].filter(c => !clsOf.includes(c) && !KNOWN.some(k => c === k || c.indexOf(k + '-') === 0));
-  ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 28 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });
+  ok(`[list] every one of the ${ids.length} registered components is on the kit page and in this test; every component class in components/*.css belongs to one`, ids.length === 30 && ids.every(i => onKit.includes(i)) && stray.length === 0, { missing: ids.filter(i => !onKit.includes(i)), stray });
 
   // ---------- [reach] [follows] ----------
   const tokens = () => R(`(function(){var v=themeResolve(themeMode(),Object.assign({},themePicks(),{text:profileNow().text})),c={},l={};Object.keys(v).forEach(function(n){var x=String(v[n]);if(themeRgba(x))c[themeCss(x,"colours").replace(/\\s+/g,"")]=n;else if(/^-?[0-9.]+(px|%)$/.test(x))l[x]=n});return JSON.stringify({c:c,l:l})})()`).then(JSON.parse);
@@ -66,7 +66,9 @@ const url = labUrl('#probe'), SRC = path.join(__dirname, '..', 'src', 'component
   }
   ok(`[reach] every colour, font size, corner and padding of the ${ids.length} components, in Premium and Playful x light and dark (real clicks on the scope bar), is a resolved theme value`, strays.length === 0, { n: strays.length, first: strays.slice(0, 10) });
   const still = [];
-  ids.forEach(id => { const s = seen[id] || {}; [['premium/light', 'premium/dark'], ['playful/light', 'playful/dark'], ['premium/light', 'playful/light'], ['premium/dark', 'playful/dark']].forEach(([a, c]) => { if (!s[a] || s[a] === s[c]) still.push(id + ': ' + a + ' = ' + c) }) });
+  // drawn over a picture: the over-media tokens, the same in every look and mode (a fixed rule, F29: words on a photo keep the scrim's contrast)
+  const OVER_MEDIA = ['recon'];
+  ids.filter(id => OVER_MEDIA.indexOf(id) < 0).forEach(id => { const s = seen[id] || {}; [['premium/light', 'premium/dark'], ['playful/light', 'playful/dark'], ['premium/light', 'playful/light'], ['premium/dark', 'playful/dark']].forEach(([a, c]) => { if (!s[a] || s[a] === s[c]) still.push(id + ': ' + a + ' = ' + c) }) });
   ok('[follows] each component\'s colours change with the mode (Premium, Playful) and with the look (light, dark): the profile reaches it through the tokens', still.length === 0, still.slice(0, 8));
 
   // ---------- [text] ----------

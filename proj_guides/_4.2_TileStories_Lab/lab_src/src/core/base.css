@@ -150,9 +150,7 @@ h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance
 .el-car{display:flex;gap:var(--ts-space-2);overflow-x:auto;margin:0 calc(-1 * var(--ts-card-gutter));padding:0 var(--ts-card-gutter);scroll-padding-inline:var(--ts-card-gutter);scroll-snap-type:x mandatory;scrollbar-width:none}
 .el-car::-webkit-scrollbar{display:none}
 .el-car .fr{flex:0 0 78%;aspect-ratio:4/3;scroll-snap-align:start}
-.el-vid{margin:var(--ts-space-4) 0;aspect-ratio:16/9}
-.el-vid .vplay{position:absolute;z-index:2;left:50%;top:50%;width:var(--ts-icon-button-l);height:var(--ts-icon-button-l);translate:-50% -50%;border-radius:var(--ts-radius-round);background:var(--ts-action-button);display:grid;place-items:center;font-style:normal;color:var(--ts-ink);font-size:var(--ts-size-heading)}
-.el-vid .vtag{position:absolute;z-index:2;left:var(--ts-space-3);bottom:var(--ts-space-3)}
+.el-vid{margin:var(--ts-space-4) 0;aspect-ratio:16/9}.ts-media__fig > .el-vid{margin-bottom:0}
 .el-div{margin:var(--ts-space-5) 0;height:var(--ts-line-width);background:var(--ts-hair)}
 .el-div.orn{height:auto;background:none;display:flex;align-items:center;gap:var(--ts-space-3);color:var(--fam)}
 .el-div.orn::before,.el-div.orn::after{content:"";flex:1;height:var(--ts-line-width);background:currentColor;opacity:.5}
@@ -216,7 +214,8 @@ h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance
 .mv{transition:transform var(--dur,var(--ts-duration-slow)) var(--ease,var(--ts-ease)) var(--delay,0ms),opacity var(--dur,var(--ts-duration-slow)) var(--ts-ease) var(--delay,0ms),clip-path var(--dur,var(--ts-duration-slow)) var(--ease,var(--ts-ease)) var(--delay,0ms)}
 .mv.pre{opacity:0;transform:translate(var(--dx,0px),var(--dy,var(--ts-space-4))) scale(var(--sc,1)) rotate(var(--rt,0deg))}
 .mv.pre.wipe{opacity:1;transform:none;clip-path:inset(0 100% 0 0)}
-.mv.in{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+/* played: its clip opens past the gutter, so a picture that bleeds to the card's edges (Media frame › Bleed, the 360) is never cut */
+.mv.in{opacity:1;transform:none;clip-path:inset(0 calc(-1 * var(--ts-card-gutter)))}
 .piece{display:inline-block;white-space:pre}
 /* an entrance in its Reduced form (core/effects.js: no travel, a dissolve of the fade's duration, or at once under Cuts): nothing on it but its opacity */
 .mv.fx-reduced{transform:none;clip-path:none}

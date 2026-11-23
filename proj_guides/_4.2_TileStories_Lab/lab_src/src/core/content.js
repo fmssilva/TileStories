@@ -40,10 +40,6 @@ D.poi.card.forEach(function(b){b.grp="inherit";b.enter="inherit";b.tap="inherit"
    wall's other points below) come before its kind's. A picture's or a clip's words are its element's demo content (LAB.demoC). */
 /* round 17: each picture's own caption (the gallery's page and the automatic tour's Tell me more: "In the other pictures: …"); Unity: the
    picture's caption field on the Gallery block */
-var PIC_CAPS={g1:T("A painting of the square with the palace and its corner tower by the river","Uma pintura da praça com o paço e o seu torreão junto ao rio"),
-  g2:T("An engraving of the ruins the earthquake left","Uma gravura das ruínas que o terramoto deixou"),
-  g3:T("A drawing of fireworks over a garden laid out on the square","Um desenho de fogo de artifício sobre um jardim desenhado na praça"),
-  before:T("The palace as it looked before 1755","O paço tal como era antes de 1755")};
 var KWORDS={
  "quick_facts":{facts:[[UI.home,UI.homev],[UI.lost,UI.lostv]]},
  "inline":{text:T("The palace had its own opera house, opened in March 1755.","O palácio tinha a sua própria ópera, inaugurada em março de 1755."),back:T("It stood for only seven months.","Durou apenas sete meses.")},
@@ -67,7 +63,7 @@ var KWORDS={
  /* the votes the others cast so far (the app's count from its server; the Lab's sample), one per answer: the results after a vote */
  "poll":{q:T("Should the opera house be rebuilt?","Devia a ópera ser reconstruída?"),choices:[T("Yes","Sim"),T("No","Não"),T("Only as a museum","Só como museu")],votes:[412,268,190]},
  "status":{year:"1755"},
- "compare_points":{points:[T("Ribeira Palace","Paço da Ribeira"),T("Lisbon Cathedral","Sé de Lisboa")],steps:["lost","altered"]},
+ "compare_points":{places:["ribeira_palace","domed_church"]},
  /* Related's hand-picked places, by their keys on the wall (Same category and Nearest come from the wall's places: card/blocks.js
     relatedPlaces) */
  "related":{hand:["castle_hill","twin_tower_church"]},

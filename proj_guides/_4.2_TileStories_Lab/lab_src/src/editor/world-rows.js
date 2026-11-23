@@ -130,7 +130,7 @@ edPart("lv:looks",function(){return fo("lv:looks",'The wall\'s levels <span clas
 function wrUseRows(b,u){var kind=(effectLook(u.look)||{}).kind||"wall life",m3=kind==="model on wall";
   return row("Look",psel(b+".look",wrLookOpts(kind)),(m3?"How the place's 3D model shows on the wall (Library › 5.2: Stands, or The lost building rises)":"The Wall Life look this use plays (Library › 5.2)")+"; another look is a new named look, never a value changed here.")+
   (m3?row("Height (cm)",pslider(b+".placement.height_cm",10,60,1),"How tall the model stands on the wall (its placement; the model is its place's card's 3D Model block, Places › Media).")+
-    refRow("Model","the card's 3D Model block",'data-gonode="3.3.4"',"Edit in Places › Media","Its configuration (the model, the start yaw, Show it on the wall) is the card's 3D Model block, read by its key."):"")+
+    refRow("Model","the card's 3D Model block",'data-gonode="3.3.7"',"Edit in Places › Card › its 3D Model block","Its configuration (the model, the start yaw, Show it on the wall) is the card's 3D Model block, read by its key."):"")+
   row("Intensity",pseg(b+".intensity",["soft","normal","strong"],["Soft","Normal","Strong"]),"How strongly it plays on the wall (its look's strength knobs scaled).")+
   row("Cue",psel(b+".cue",EFFECT_CUES.map(function(c){return[c.id,c.name]})),"When it plays.")}
 edPart("wall:onwall",function(){var cost=effectCost(effectWallUses());return fo("wall:onwall",'On the wall <span class="sub">· its Media here, and the budget</span>',null,function(){

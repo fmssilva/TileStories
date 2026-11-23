@@ -12,7 +12,8 @@
 /* 3D and 360: the frame, the fallback under the canvas (hidden once the stage has drawn), the hint at the foot, ⤢ in the corner */
 .ts-model,.ts-pano{user-select:none;-webkit-user-select:none;cursor:grab}
 .ts-model--inline{aspect-ratio:4/3;margin:var(--ts-space-3) 0;touch-action:pan-y}
-.ts-pano--inline{height:calc(var(--ts-media-height) - var(--ts-space-6));margin:var(--ts-space-3) 0;touch-action:pan-y}
+/* the inline 360 runs to the card's edges (its bleed, P6.5): only its top and bottom margins are its own */
+.ts-pano--inline{height:var(--ts-media-height);margin-top:var(--ts-space-3);margin-bottom:var(--ts-space-3);touch-action:pan-y}
 .ts-model--full,.ts-pano--full{flex:1;min-height:0;width:100%;height:100%;touch-action:none}
 .ts-model__fallback,.ts-pano__flat,.ts-model__cv,.ts-pano__cv{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .ts-model--ready .ts-model__fallback,.ts-pano--ready .ts-pano__flat{visibility:hidden}
@@ -21,15 +22,13 @@
 .ts-model__hint,.ts-pano__hint{position:absolute;z-index:2;left:var(--ts-space-3);right:calc(var(--ts-touch-target) + var(--ts-space-3));bottom:var(--ts-space-3);pointer-events:none}
 .ts-model__hint .ts-badge,.ts-pano__hint .ts-badge{white-space:normal;line-height:1.25}
 .ts-model--full .ts-model__hint,.ts-pano--full .ts-pano__hint{left:var(--ts-space-4);right:var(--ts-space-4);bottom:calc(var(--ts-space-6) * 2);text-align:center}
-.ts-model__full,.ts-pano__full{position:absolute;right:var(--ts-space-2);bottom:var(--ts-space-2);z-index:3;appearance:none;border:0;padding:0;display:grid;place-items:center;
-  width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:var(--ts-radius-round);background:var(--ts-tag);color:var(--ts-ink);cursor:pointer}
-.ts-model__full .ts-icon,.ts-pano__full .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 /* the model standing on the wall: over the wall's canvas, under the wall's chrome; a drag on it turns it */
 .ts-model-wall{position:absolute;z-index:2;touch-action:none;cursor:grab}
 /* the label of a reconstruction standing on the wall (media/model.js): at the top of the model's box, over the wall */
 .ts-model-wall__label{position:absolute;z-index:2;height:0;pointer-events:none}
 .ts-model-wall__label .ts-recon{top:0;bottom:auto;left:0;pointer-events:auto}
 /* a 3D or 360 frame keeps its hint at the foot: the label of a reconstruction sits at its top left */
-.ts-model > .ts-recon,.ts-pano > .ts-recon{top:var(--ts-space-2);bottom:auto}
+/* the Reconstruction label at the top right: the hint holds the foot, the kind's tag the top left (P6.5) */
+.ts-model > .ts-recon,.ts-pano > .ts-recon{top:var(--ts-space-2);bottom:auto;left:auto;right:var(--ts-space-2)}
 /* while On tap is open over the wall, its panel is what the place shows: the model's label waits under it */
 .tapc ~ .ts-model-wall__label{visibility:hidden}

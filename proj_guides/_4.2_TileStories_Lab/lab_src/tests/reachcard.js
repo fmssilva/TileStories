@@ -81,9 +81,9 @@ const PARTS = [
     css: [['card/elements.css', /\.el-/]] },
   { row: 'Media frame, carousel marks, over-media tags', sc: 'demo', c: [['.ts-media', 'border-top-left-radius', '--ts-radius-m'], ['.ts-media', 'background-color', '--ts-video-letterbox'], ['.ts-badge--tag', 'background-color', '--ts-tag']],
     css: [['components/media.css', /./]] },
-  { row: 'Buttons, chips, choices, badges, progress and sliders inside blocks', sc: 'demo', c: [['.dlg .ts-chip', 'border-top-color', '--ts-control-edge'], ['.kq .ts-choice__opt', 'font-size', '--ts-size-body'], ['.kq .ts-choice__opt', 'border-top-left-radius', '--ts-radius-m', { playful: '0px' }]],
+  { row: 'Buttons, chips, choices, badges, progress and sliders inside blocks', sc: 'demo', c: [['.dlg .ts-chip', 'border-top-color', '--ts-outline', { playful: CLEAR }], ['.kq .ts-choice__opt', 'font-size', '--ts-size-body'], ['.kq .ts-choice__opt', 'border-top-left-radius', '--ts-radius-m', { playful: '0px' }]],
     css: [['components/buttons.css', /\.ts-btn/], ['components/chips.css', /./], ['components/talk.css', /\.ts-choice/], ['components/controls.css', /./]] },
-  { row: 'Video player', sc: 'video', c: [['.vplay', 'background-color', '--ts-action-button'], ['.vplay', 'border-top-left-radius', '--ts-radius-round']], css: [['card/blocks.css', /\.vplay|\.vbar/]] }
+  { row: 'Video player', sc: 'video', c: [['.vplayer .ts-media__ctl .ts-ibtn__disc', 'background-color', '--ts-on-scrim'], ['.vbar', 'color', '--ts-on-scrim']], css: [['card/blocks.css', /\.vplayer|\.vbar/]] }
 ];
 module.exports = function (half) {
 const LOOKS = half === 'looks';

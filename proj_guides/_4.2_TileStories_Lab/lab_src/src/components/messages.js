@@ -44,7 +44,7 @@ componentDef("badge",{name:"Badge and tag",family:"messages",cls:"ts-badge",unit
       kitRow("Tags on a picture (F20)",'<div class="ts-kit__pic ts-badge__pic" style="background-image:url('+mediaSrc("media:paco_before_1755")+')">'+b({text:L(KIT_MSG.then),tag:true})+b({text:L(KIT_MSG.now),tag:true})+b({text:"2:10",tag:true})+'</div>')}});
 
 /* ----- The Reconstruction label (merge P5.3, EFFECTS_ORGANISATION §4, D5: at first view, one tap opens How we know) ----- */
-componentDef("recon",{name:"Reconstruction label",family:"messages",cls:"ts-recon",unity:"ReconstructionLabelView (new): a tag on a reconstruction's frame, its tap the HowWeKnowSheet (media/library.js)",
+componentDef("recon",{name:"Reconstruction label",family:"messages",cls:"ts-recon",parts:["ts-howknow"],unity:"ReconstructionLabelView (new): a tag on a reconstruction's frame, its tap the HowWeKnowSheet (media/library.js)",
   options:[{key:"form",label:"Shows",values:["words","icon"],labels:["Its word","The icon alone"],def:"words",
     help:"How the label reads on a reconstruction's picture or model: its word, “Reconstruction” (the default: a visitor reads it at first view, D5), or the icon alone, its word for screen readers. A frame under 120 px wide always takes the icon. Either way one tap opens How we know."}],
   props:[["id","the record it labels (media:<id>): How we know opens its evidence"],["ai","the AI mark, when AI took part (EU AI Act Art. 50)"],["compact","a frame under 120 px wide: the icon alone"],["inert","inside a control (a quiz's answer): shown, not a button"]],

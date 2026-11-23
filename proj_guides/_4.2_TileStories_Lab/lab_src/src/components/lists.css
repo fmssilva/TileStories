@@ -46,6 +46,7 @@
 .ts-stamp > .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}.ts-stamp--l > .ts-icon{width:var(--ts-audio-glyph);height:var(--ts-audio-glyph)}
 .ts-stamp--got{border-style:solid;border-color:var(--ts-accent);box-shadow:var(--ts-shadow-ring)}
 .ts-stamp__seal{position:absolute;right:calc(var(--ts-space-1) * -1);bottom:calc(var(--ts-space-1) * -1);display:grid;place-items:center;padding:var(--ts-space-1);border-radius:var(--ts-radius-round);background:var(--ts-accent);color:var(--ts-on-accent);box-shadow:0 0 0 var(--ts-outline-width) var(--ts-sheet-open)}
+.ts-stamp--seal-frame .ts-stamp__seal{display:none}
 .ts-stamp__seal .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
 .ts-stamp--s .ts-stamp__seal{padding:var(--ts-chosen-border)}
 .ts-style-playful .ts-stamp--got{border-radius:var(--ts-radius-s)}

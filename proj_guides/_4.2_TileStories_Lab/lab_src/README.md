@@ -919,6 +919,19 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
     `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
     ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
+    `tests/test12i.js` (about 2 min): merge P6.5, the Media, Guides and AR blocks designed anew on one media frame and the old core
+    reds' real bugs, by real input on the demo card, the Ribeira's card and the Editor's own controls (`components/media.js`,
+    `media/gallery.js`, `media/compare.js`, `media/model.js`, `media/panorama.js`, `card/elements.js`, `card/blocks.js`,
+    `editor/marker-tab.js`, `media/library.js`, `components/talk.css`, `guide/tour.js`): [gallery] the shared Full screen on each frame,
+    the picture in view's caption and credit (its record's) following a real scroll, the viewer saying them; [ba] the shared control and
+    its Then picture's caption; [video] its tag, the main Play at its middle, its caption, the drift at rest (none under Reduce Motion,
+    none with At rest Still by a real click); [model] its tag, the shared control, the label clear of the tag; [pano] its tag, no Play,
+    the card's width, its sweep at rest (Still holds it); [rest] Video and 360 differ at rest, measured; [audio] the cover with the same
+    Play, a real tap plays, Cover None; [main] Place In AR's main Button equal to Actions' in the four looks, no `.arfocal`, the reuse
+    ratchet at 0; [wrap] "Pouco útil" and the pill's minutes on one line (PT, text L); [compare] the names are places.js's, a rename
+    reaches the block; [story] Continue reading only after a real half read; [editor] each media block's media in its 3.3.7 foldout,
+    3.3.4's links, a real cover click, 5.1's Caption typed reaches the phone. `MUTATE=1` or one of
+    `gallery|ba|video|model|pano|rest|audio|main|wrap|compare|story|editor` turns its section red.
     `tests/test12h.js` (about 1 min): merge P6.4, the Play and Community blocks designed anew, the Editor's in-place leftovers and the
     wall's 3D under the card, by real input on the demo card, the card on the wall and the Editor's own controls (`card/blocks.js`,
     `components/lists.js` Stamp, `components/type.js` Question, `components/registry.js` thumb icons, `screen/album.js`,

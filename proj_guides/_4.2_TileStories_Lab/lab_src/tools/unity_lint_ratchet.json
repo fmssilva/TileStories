@@ -3,8 +3,7 @@
   "inherit": 1
  },
  "src/card/blocks.css": {
-  "mask": 2,
-  "transform: translate (use the translate property)": 1
+  "mask": 2
  },
  "src/card/card-base.css": {
   "conic-gradient": 1,

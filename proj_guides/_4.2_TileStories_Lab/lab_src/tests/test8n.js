@@ -67,7 +67,8 @@ const url = labUrl('#probe');
   const box = await p.locator('#ph').boundingBox(); await p.mouse.move(box.x + box.width / 2, box.y + 300);
   await p.mouse.wheel(0, 60); await p.waitForTimeout(500);
   ok('A small scroll: the guide keeps going (not paused)', await R('G.on&&!G.paused&&G.i===1'));
-  for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 400); await p.waitForTimeout(120); }
+  // wheel until the step's block has just left the free space (the card's blocks grew in P6: a fixed 2400 px could pass every step's block)
+  for (let i = 0; i < 16; i++) { await p.mouse.wheel(0, 200); await p.waitForTimeout(120); if (await R('var e=stepEl(D.tour.guideSteps[G.i]),f=freeHeight();!e||e.getBoundingClientRect().bottom<f.top-8')) break; }
   await p.waitForFunction(() => LAB.run('G.i!==1||G.paused'), null, { timeout: 8000 }).catch(() => {});
   const mv = await R('[G.i,G.paused,CAP()]');
   ok('Its block scrolled away: "Moving on", and the guide tells the block now in view', mv[0] !== 1 && !mv[1] && (mv[2].indexOf(await R('TXT("guide_moving_on")')) === 0 || mv[0] > 1), mv);

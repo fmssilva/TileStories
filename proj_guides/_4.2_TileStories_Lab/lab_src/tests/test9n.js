@@ -104,10 +104,11 @@ const url = labUrl('#probe');
   t('Guide › The visitor › Screen reader on ▸: a tip announced, not spoken', await label('guide', 'ui.gdSR'), /^main\/closed$/, /gdbub|gdchip/);
   t('Guide › Guide panel › Panel ▸ (round 9\'s row, the same runner)', await label('guide', 'D.guide.panel'), /^main\/full$/, /gdock|gbar/);
   // Specific Marker
-  await R('ui.sel.cblock="b_story"');
+  await R('ui.sel.cblock="b_story";P.storyRead={}');   // a story the walk left half read shows Continue reading in place of its Open Row (P6.5)
   t('Specific Marker › The card › Story › Tap = Only the Open Row (change, a marker row): that block\'s Open Row ringed', await change('places', 'D.poi.card.3.tap', 'orow'), /^main\/full$/, /b_story"\] \.ts-openrow/); await R('D.poi.card[3].tap="inherit"');
   t('Specific Marker › Guide script › Solemn point ▸: the tour, Azu\'s face ringed', await label('places', 'D.poi.solemn'), /^main\/full$/, /mascot/);
-  t('Specific Marker › Pages › Page of = Gallery (change): the gallery page, its top bar ringed', await change('places', 'm.page', 'gallery'), /^gallery\//, /topbar/); await R('ui.sel.page="story"');
+  // a row whose demo is a full-screen page (Pages › Page of went in P6.3: each page's content is edited in its block's foldout)
+  t('Library › 5.2 › Picture viewer › Counter = 3 of 12 (change): the picture viewer, its counter ringed', await change('library', 'D.card.ctl.viewer.counter', 'count'), /^viewer\//, /vtop/); await R('D.card.ctl.viewer.counter="chips"');
   S_.forEach(([n, c, i]) => ok(n, c, c ? undefined : i));
   console.log('TIME samples ' + Math.round((Date.now() - T0) / 1000) + ' s');
 

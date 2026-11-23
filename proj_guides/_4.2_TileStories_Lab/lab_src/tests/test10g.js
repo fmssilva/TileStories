@@ -179,9 +179,9 @@ ok('[call15] C10: Glass Solid sets the blur to 0 and lays no colour: the glass i
   { solidColours, solid: solidPrem['--ts-app-glass'], blur: blurPrem['--ts-app-glass'] });
 ok('[call15] F27 (call 17): --ts-picture-dim is none in light and black at 8 % in dark', lightAur['--ts-picture-dim'] === '#000000@0' && darkPrem['--ts-picture-dim'] === '#000000@0.08');
 const adds = cx.themeAdditions(), awaiting = adds.filter(x => x.state === 'awaiting').map(x => x.name);
-ok('[call15] the additions list (App › Design system) names every proposed token, option and font once; the roles P3.2 found missing approved by the developer (merge plan call 22): none awaits',
+ok('[call15] the additions list (App › Design system) names every proposed token, option and font once; the roles P3.2 found missing approved by the developer (merge plan call 22); each one awaiting approval says why (its note)',
   adds.length >= 45 && new Set(adds.map(x => x.name)).size === adds.length && ['--ts-touch-target', '--ts-picture-dim', '--ts-highlight', 'glass: solid', 'fredoka_semibold'].every(n => adds.some(x => x.name === n)) &&
-  awaiting.length === 0 && ['--ts-button-height-s', '--ts-button-height-l', '--ts-row-height', '--ts-row-height-2', '--ts-wall-mark', '--ts-correct-fill', '--ts-wrong-fill'].every(n => adds.some(x => x.name === n && x.state === 'approved')) &&
+  adds.filter(x => x.state === 'awaiting').every(x => x.note) && ['--ts-button-height-s', '--ts-button-height-l', '--ts-row-height', '--ts-row-height-2', '--ts-wall-mark', '--ts-correct-fill', '--ts-wrong-fill'].every(n => adds.some(x => x.name === n && x.state === 'approved')) &&
   adds.filter(x => / \(CardTokens\)$/.test(x.name)).length === 8 && !adds.some(x => /--ts-layer-/.test(x.name)), { n: adds.length, awaiting });
 // P3.2: call 15 D2-D9 built as approved (D1 is the card's --ts-chrome-disc, D10 dropped); the sizes the registry found missing await approval
 const sh = n => (D.theme.shared.lengths || []).concat(D.theme.shared.numbers || []).find(t => t.name === n);

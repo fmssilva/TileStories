@@ -1,7 +1,8 @@
 /* The Media Library v0 (merge P5.3, call 18; research/MEDIA_SOURCING.md §1, EFFECTS_ORGANISATION.md §4): ONE record per file or
    component the Lab uses (D.media), the one place a file name is written. Every use (a card block, a story row, the hero, 3.3.4's
    configurations, the wall's uses and photos) names its record by `media:<id>` and reads the file only through mediaSrc(ref).
-   A record holds: what it is (kind, name, file, size, home); where it comes from (source, licence, credit); its AI record (made or
+   A record holds: what it is (kind, name, file, size, home); a picture's caption (the visitor's words: the Media frame's caption, the viewer, a
+   gallery's Tell me more); where it comes from (source, licence, credit); its AI record (made or
    changed by AI: which tool, which prompt, when); its evidence and how sure we are (a record of the place, or a reconstruction); its
    levels of detail; a still for anything that moves (Reduce Motion, a still capture, while it loads); its review state (Draft › In
    review › Approved); its pack tier (Essential, Full, Showcase; none for the Lab's own stand-ins). Its disclosure label is a fixed rule
@@ -22,21 +23,21 @@ var MEDIA_SURE=[["high","High"],["medium","Medium"],["low","Low"]];
 var MEDIA_FIELDS=["img","imgs","before","after","pic","pic2","model","pano","still","media"];
 var COMMONS="https://commons.wikimedia.org/wiki/File:";
 function mRec(o){return Object.assign({size:0,home:"pois/painting",source:{by:"",from:"",url:""},licence:"",credit:"",ai:{used:false,tool:"",prompt:"",when:""},
-  evidence:{kind:"record",sure:"high",how:T("","")},lods:[],moves:false,still:"",review:"approved",tier:"full",focus:[50,50]},o)}
+  caption:T("",""),evidence:{kind:"record",sure:"high",how:T("","")},lods:[],moves:false,still:"",review:"approved",tier:"full",focus:[50,50]},o)}
 D.media=[
-  mRec({id:"paco_hero",kind:"picture",name:"Terreiro do Paço in 1662",file:"assets/paco_hero.jpg",size:48698,tier:"essential",
+  mRec({id:"paco_hero",kind:"picture",caption:T("The Terreiro do Paço in 1662","O Terreiro do Paço em 1662"),name:"Terreiro do Paço in 1662",file:"assets/paco_hero.jpg",size:48698,tier:"essential",
     source:{by:"Dirk Stoop",from:"Wikimedia Commons",url:COMMONS+"Terreiro_do_Pa%C3%A7o_em_1662.jpg"},licence:"Public domain",credit:"Dirk Stoop, c. 1662",
     evidence:{kind:"record",sure:"high",how:T("A painting made in 1662, while the palace stood: the river front as Dirk Stoop saw it.","Uma pintura de 1662, quando o paço existia: a frente ribeirinha como Dirk Stoop a viu.")}}),
-  mRec({id:"paco_gallery_1",kind:"picture",name:"Royal procession, 23 April 1662",file:"assets/paco_gallery_1.jpg",size:52533,tier:"essential",
+  mRec({id:"paco_gallery_1",kind:"picture",caption:T("A painting of the square with the palace and its corner tower by the river","Uma pintura da praça com o paço e o seu torreão junto ao rio"),name:"Royal procession, 23 April 1662",file:"assets/paco_gallery_1.jpg",size:52533,tier:"essential",
     source:{by:"Unknown",from:"Wikimedia Commons",url:COMMONS+"Cortejo_Real_no_Terreiro_do_Pa%C3%A7o,_23_de_Abril_de_1662.png"},licence:"Public domain",credit:"Anonymous, 1662",
     evidence:{kind:"record",sure:"high",how:T("A print of the royal procession of 1662 in the square, made at the time.","Uma gravura do cortejo real de 1662 na praça, feita na época.")}}),
-  mRec({id:"paco_gallery_2",kind:"picture",name:"Ruins of the Ópera do Tejo, 1757",file:"assets/paco_gallery_2.jpg",size:112843,
+  mRec({id:"paco_gallery_2",kind:"picture",caption:T("An engraving of the ruins the earthquake left","Uma gravura das ruínas que o terramoto deixou"),name:"Ruins of the Ópera do Tejo, 1757",file:"assets/paco_gallery_2.jpg",size:112843,
     source:{by:"Jacques Philippe Le Bas",from:"Wikimedia Commons",url:COMMONS+"Ruinas_da_%C3%93pera_do_Tejo_ap%C3%B3s_o_Terramoto_de_1755_-_Jacques_Philippe_Le_Bas,_1757.png"},licence:"Public domain",credit:"Jacques Philippe Le Bas, 1757",
     evidence:{kind:"record",sure:"high",how:T("An engraving of the ruins two years after the earthquake.","Uma gravura das ruínas dois anos depois do terramoto.")}}),
-  mRec({id:"paco_gallery_3",kind:"picture",name:"The palace front and garden, 1687",file:"assets/paco_gallery_3.jpg",size:125714,focus:[50,47],
+  mRec({id:"paco_gallery_3",kind:"picture",caption:T("A drawing of fireworks over a garden laid out on the square","Um desenho de fogo de artifício sobre um jardim desenhado na praça"),name:"The palace front and garden, 1687",file:"assets/paco_gallery_3.jpg",size:125714,focus:[50,47],
     source:{by:"João dos Reis",from:"Wikimedia Commons",url:COMMONS+"Fogo_artif%C3%ADcio_representado_no_terreno_do_Pa%C3%A7o.jpg"},licence:"Public domain",credit:"João dos Reis, 1687",
     evidence:{kind:"record",sure:"high",how:T("A print of fireworks in the palace square, made in 1687.","Uma gravura de fogo de artifício na praça do paço, de 1687.")}}),
-  mRec({id:"paco_before_1755",kind:"picture",name:"The square before the 1755 earthquake",file:"assets/paco_before_1755.jpg",size:87337,tier:"essential",
+  mRec({id:"paco_before_1755",kind:"picture",caption:T("The palace as it looked before 1755","O paço tal como era antes de 1755"),name:"The square before the 1755 earthquake",file:"assets/paco_before_1755.jpg",size:87337,tier:"essential",
     source:{by:"Unknown",from:"Wikimedia Commons",url:COMMONS+"Terreiro_do_Pa%C3%A7o_antes_do_Terramoto_de_1755.png"},licence:"Public domain",credit:"Anonymous",
     evidence:{kind:"reconstruction",sure:"medium",how:T("An anonymous view of the square before the earthquake. Its maker and its date are not known, so it is a reconstruction: its palace front agrees with the painting of 1662 and the print of 1687.","Uma vista anónima da praça antes do terramoto. Não se sabe quem a fez nem quando, por isso é uma reconstituição: a frente do paço concorda com a pintura de 1662 e a gravura de 1687.")}}),
   mRec({id:"azulejo_arch",kind:"model",name:"Azulejo arch (a stand-in)",file:"assets/media/azulejo_arch.glb",size:15476,tier:"showcase",review:"approved",moves:true,still:"media:paco_before_1755",

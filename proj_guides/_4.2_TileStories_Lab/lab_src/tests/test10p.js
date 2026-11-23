@@ -87,18 +87,21 @@ const url = labUrl('#probe');
 
   // ---------- [locale] ----------
   await R('LAB.phone.lang="pt-PT";setProfile("lang","pt");renderAll(true);""');
+  // 8.1 draws one foldout per language (call 75 d): its locale and its Ready for visitors inside it
+  await R('ui.op["lang:en"]=true;ui.op["lang:pt"]=true;renderEditor();""'); await W(200);
   await p.locator('[data-sel="@D.wall.langs.list.1.locale"]').first().selectOption('pt-BR'); await W(300);
   const lc = await R('[D.wall.langs.list[1].locale,ph.getAttribute("lang"),langLocale(),agContext("card").language]');
   await tap('#undo'); const lc2 = await R('[D.wall.langs.list[1].locale,ph.getAttribute("lang")]');
   ok('[locale] Portuguese\'s locale pt-BR (a real pick): the phone\'s lang, the recognition\'s and the AI\'s locale; Undo: pt-PT', lc.every(x => x === 'pt-BR') && lc2[0] === 'pt-PT' && lc2[1] === 'pt-PT', [lc, lc2]);
-  const rd = await R('[].map.call(ed.querySelectorAll(".row"),function(r){var l=r.querySelector("label");return l&&/ready for visitors/.test(l.textContent)?l.textContent+": "+r.textContent.replace(/\\s+/g," ").slice(0,60):null}).filter(Boolean)');
+  const rd = await R('[].map.call(ed.querySelectorAll(".row"),function(r){var l=r.querySelector("label");return l&&/^Ready for visitors/.test(l.textContent)?l.textContent+": "+r.textContent.replace(/\\s+/g," ").slice(0,60):null}).filter(Boolean)');
   ok('[locale] Ready for visitors: English and Portuguese Ready (every word, a voice at 100 %, their packs)', rd.length === 2 && rd.every(x => /visitorsReady/.test(x.replace(/\s/g, '')) && !/Not ready/.test(x)), rd);
 
   // ---------- [nopack] ----------
   const pick = await R('[].map.call(document.querySelectorAll("#langpick option"),function(o){return o.value})');
   ok('[nopack] the Add list: no right-to-left language (Arabic, Hebrew), French offered', pick.indexOf('ar') < 0 && pick.indexOf('he') < 0 && pick.indexOf('fr') >= 0, pick.length);
   await p.locator('#langpick').selectOption('fr'); await tap('[data-langadd]');
-  const fr = await R('var l=D.wall.langs.list.filter(function(x){return x.code==="fr"})[0],r=[].filter.call(ed.querySelectorAll(".row"),function(r){var b=r.querySelector("label");return b&&/^FR · ready/.test(b.textContent)})[0];[l&&l.locale,r&&r.textContent.replace(/\\s+/g," ")]');
+  await tap('[data-fo="lang:fr"] > summary');   // its own foldout (8.1, call 75 d)
+  const fr = await R('var l=D.wall.langs.list.filter(function(x){return x.code==="fr"})[0],r=[].filter.call(ed.querySelectorAll(\'[data-fo="lang:fr"] .row\'),function(r){var b=r.querySelector("label");return b&&/^Ready for visitors/.test(b.textContent)})[0];[l&&l.locale,r&&r.textContent.replace(/\\s+/g," ")]');
   ok('[nopack] French added (a real pick and click): fr-FR, Ready for visitors Not ready, no grammar pack', fr[0] === 'fr-FR' && /Not ready/.test(fr[1]) && /grammar pack: none/.test(fr[1]), fr);
   await R('setOverlay("settings",true);renderPhone(true);""'); await tap('.vset .vlang [data-vis="lang|fr"]');
   const fx = await R('[langNow().lang,nameIn("On y voit {point} au loin.","{point}","The Torreão"),nameIn("Look at {point} there.","{point}","The Torreão","en"),fmtList(["A","B","C"]),spd(1.5),ph.getAttribute("lang")]');

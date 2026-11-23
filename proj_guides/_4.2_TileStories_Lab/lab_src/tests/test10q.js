@@ -34,7 +34,7 @@ const url = labUrl('#probe');
   // ---------- [editor] ----------
   await R(BASE + 'ui.tab="guide";ui.op={s7mascot:true,"gt:voice":true};renderEditor();""'); await W(300);
   const rows = await R('[].map.call(ed.querySelectorAll(\'[data-fo="gt:voice"] > .inner > .row\'),function(r){var l=r.querySelector("label");return{t:l.firstChild?l.firstChild.textContent:"",cut:l.scrollWidth>l.clientWidth+1||l.scrollHeight>l.clientHeight+1,rd:l.classList.contains("rd"),key:rowKey(r)}})');
-  const want = ['The voice', 'Offered to visitors', 'Coverage', 'Speaking now', 'Speeds', 'Speed', 'A line with no recording', 'Voice in this browser', 'Spoken answer', 'Voice of the answers', 'Music bed', 'Music volume', 'Under the voice', 'Track', 'Playing now'];
+  const want = ['The voice', 'Visitor may change it', 'Offered to visitors', 'Coverage', 'Speaking now', 'Speeds', 'Speed', 'Visitor may change it', 'A line with no recording', 'Voice in this browser', 'Spoken answer', 'Voice of the answers', 'Music bed', 'Visitor may change it', 'Music volume', 'Under the voice', 'Track', 'Playing now'];
   ok('[editor] Voice and guide holds its rows in order, the music under the voice', JSON.stringify(rows.map(r => r.t)) === JSON.stringify(want), rows.map(r => r.t));
   ok('[editor] every label reads whole (none cut: "A line with no recording", "Voice of the answers")', rows.every(r => !r.cut), rows.filter(r => r.cut).map(r => r.t));
   ok('[editor] every row with a key has its ▸ (its demo)', rows.every(r => !r.key || r.rd), rows.filter(r => r.key && !r.rd).map(r => r.t));
@@ -52,7 +52,8 @@ const url = labUrl('#probe');
   ok('[set] The voice set to Sonia · Raquel (a real pick): the line\'s voice Sonia · Raquel, Settings\' voice pressed; Undo: Ryan · Duarte', s1[0] === 'azure-sonia-raquel' && /Sonia/.test(s1[1]) && /Sonia/.test(sv || '') && s2[0] === 'azure-ryan-duarte' && /Ryan/.test(s2[1]), [s1, sv, s2]);
 
   // ---------- [offer] ----------
-  await R('P.guide.voice="azure-sonia-raquel";ui.tab="app";ui.op={"ap:set":true};renderEditor();""');
+  // the voice's "Visitor may change it" sits in 7.1 under The voice (P6.4: Settings' switches in their elements)
+  await R('P.guide.voice="azure-sonia-raquel";ui.tab="guide";ui.op={s7mascot:true,"gt:voice":true};renderEditor();""');
   const o0 = await R('voicePlan("line").set');
   await tap('[data-set="@D.app.settings.guide.voice"][data-v="false"]');
   await R('setOverlay("settings",true);renderPhone(true);""'); const o1 = await R('[D.app.settings.guide.voice,!ph.querySelector(".vvoice"),voicePlan("line").set]');
@@ -60,13 +61,15 @@ const url = labUrl('#probe');
   const o2 = await R('[D.app.settings.guide.voice,!!ph.querySelector(".vvoice"),voicePlan("line").set]');
   ok('[offer] App › Settings › The voice Off (a real click): no voices in Settings, the visitor\'s Sonia · Raquel gives way to the author\'s Ryan · Duarte; Undo: offered, the visitor\'s again', o0 === 'azure-sonia-raquel' && o1[0] === false && o1[1] && o1[2] === 'azure-ryan-duarte' && o2[0] === true && o2[1] && o2[2] === 'azure-sonia-raquel', [o0, o1, o2]);
   await R('closeOverlays();P.guide={mute:true};renderAll(true);""');
+  await R('ui.tab="words";ui.op={w1:true};renderEditor();""');   // the language's "Visitor may change it" sits in 8.1 Languages (P6.4)
   await tap('[data-set="@D.app.settings.language"][data-v="false"]'); await R('setOverlay("settings",true);renderPhone(true);""');
   const l1 = await R('[D.app.settings.language,!ph.querySelector(".vlang")]'); await R('closeOverlays();renderPhone(true);""'); await tap('#undo'); await R('setOverlay("settings",true);renderPhone(true);""');
   const l2 = await R('[D.app.settings.language,!!ph.querySelector(".vlang")]');
   ok('[offer] The visitor may change the language Off: no Language in Settings; Undo: back', l1[0] === false && l1[1] && l2[0] === true && l2[1], [l1, l2]);
 
   // ---------- [mascot] ----------
-  await R('closeOverlays();renderPhone(true);""'); await tap('[data-set="@D.app.settings.guide.mascot"][data-v="true"]');
+  await R('closeOverlays();renderPhone(true);ui.tab="guide";ui.op={s7mascot:true,"gt:look":true};renderEditor();""');   // the mascot's: 7.1 › Look, under Character (P6.4)
+  await tap('[data-set="@D.app.settings.guide.mascot"][data-v="true"]');
   await R('setOverlay("settings",true);renderPhone(true);""'); const m0 = await R('!!ph.querySelector(".vmascot")');
   await tap('.vset [data-gset="mascot|false"]'); await R('closeOverlays();goScreen("main",{stop:"full"});renderAll(false);startTour();""'); await W(800);
   const m1 = await R('[P.guide.mascot,guideSetting("mascot"),!!ph.querySelector(".mascot"),gbAzu()]');

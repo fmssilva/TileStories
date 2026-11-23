@@ -126,7 +126,7 @@ const url = labUrl('#probe');
   const j = judge(d, 'ribeira');
   ok('[teaser] Ribeira, From the card (the Guide tab\'s own row): step 0 is the teaser at the hero, two sentences at most, the point\'s name, the minutes it says, EN and PT', before.src === 'written' && d.src === 'card' && j.en.teaser && j.pt.teaser, { before, src: d.src, en: d.steps[0] && d.steps[0].en, pt: d.steps[0] && d.steps[0].pt, mins: j.en.mins });
   ok('[blocks] every block with something to tell has its step, in the card\'s order (the story with its rows)', j.blocks.inOrder && j.blocks.tell.length >= 5, j.blocks);
-  ok('[skip] the kinds with nothing to tell have no step (Audio Guide, Practical Info)', j.skipped.length >= 2 && j.skipped.every(x => /:0$/.test(x)) && j.skipped.some(x => /^Audio Guide/.test(x)) && j.skipped.some(x => /^Practical Info/.test(x)), j.skipped);
+  ok('[skip] the kinds with nothing to tell have no step (Audio Guide, Practical Info)', j.skipped.length >= 2 && j.skipped.every(x => /:0$/.test(x)) && j.skipped.some(x => /^audio_guide:/.test(x)) && j.skipped.some(x => /^practical_info:/.test(x)), j.skipped);
   ok('[cap] each line under its cap (the teaser 45 words, a step 40 and its intro line, 20), EN and PT', j.en.cap && j.pt.cap, d.steps.map(s => words(s.en) + '/' + words(s.pt)));
   ok('[twice] no sentence said twice, EN and PT', !j.en.twice.length && !j.pt.twice.length, [j.en.twice, j.pt.twice]);
   ok('[links] no two links in a row the same, EN and PT; the links varied (at least 4 different)', !j.en.links.length && !j.pt.links.length && new Set(d.steps.map(s => s.link).filter(Boolean)).size >= 4, d.steps.map(s => s.link).filter(Boolean));
@@ -185,13 +185,13 @@ const url = labUrl('#probe');
   await R('pointOpen("torreao");ui.tab="places";ui.op={};ui.op.m3=true;ui.view="main";ui.stop="full";renderAll(false);""'); await W(300);
   const t0 = JSON.parse(await R('JSON.stringify({src:atSrc(),gen:atSteps().map(function(s){return wordFor(s.text,"en")})})'));
   await p.click('[data-fo="m3"] [data-at="mine"]'); await W(400);
-  const t1 = JSON.parse(await R('JSON.stringify({src:atSrc(),made:!!atTour().made,mine:D.tour.guideSteps.map(function(s){return wordFor(s.text,"en")}),gen:atIsGen(D.tour.guideSteps),pickable:ed.querySelectorAll(\'[data-fo="m3"] [data-pick="gstep"]\').length})'));
+  const t1 = JSON.parse(await R('JSON.stringify({src:atSrc(),made:!!atTour().made,mine:D.tour.guideSteps.map(function(s){return wordFor(s.text,"en")}),gen:atIsGen(D.tour.guideSteps),pickable:ed.querySelectorAll(\'[data-fo="m3"] [data-fo^="gs:"]\').length})'));
   ok('[mine] Make it mine (a real click, Specific Marker › 3 · Guide script): the steps copied into the written tour, now the Torreão\'s, editable step by step', t0.src === 'card' && t1.src === 'written' && t1.made && !t1.gen && JSON.stringify(t1.mine) === JSON.stringify(t0.gen) && t1.pickable === t1.mine.length, { t0: t0.src, t1 });
   // edit step 2's words (its own textarea), then Regenerate step 4
-  await p.click('[data-fo="m3"] [data-pick="gstep"][data-id="a:t_facts"]'); await W(300);
+  await R('ui.op["gs:a:t_facts"]=true;renderEditor();""'); await W(300);   // the step's own foldout (P6.4: one per step)
   await p.fill('[data-fo="m3"] textarea[data-gtext="a:t_facts|en"]', 'My own words about the Torreão.'); await W(200);
   await R('renderEditor();""');
-  await p.click('[data-fo="m3"] [data-pick="gstep"][data-id="a:t_time"]'); await W(300);
+  await R('ui.op["gs:a:t_time"]=true;renderEditor();""'); await W(300);
   await R('scopeWordSet(byId(D.tour.guideSteps,"a:t_time").text,{lang:"en",audience:audienceNow()},"Something else.",false);renderEditor();""');
   await p.click('[data-fo="m3"] [data-at="regen|a:t_time"]'); await W(300);
   const t2 = JSON.parse(await R('JSON.stringify({facts:wordFor(byId(D.tour.guideSteps,"a:t_facts").text,"en"),time:wordFor(byId(D.tour.guideSteps,"a:t_time").text,"en"),gen:byId(atSteps(),"a:t_time").text.en,edited:atEdited(byId(D.tour.guideSteps,"a:t_facts"))})'));
@@ -351,7 +351,7 @@ const url = labUrl('#probe');
   const ij = {}; for (const poi in TOURS) for (const l of ['en', 'pt']) ij[poi + ':' + l] = introJudge(TOURS[poi][l], l);
   const allLines = Object.keys(ij).filter(k => /:en$/.test(k)).map(k => ij[k].lines).flat(), dupAcross = allLines.filter((x, i) => allLines.indexOf(x) !== i);
   ok('[intro] [links] every step\'s intro line from its kind\'s set (the words the Editor edits), at its step\'s start, never twice in a tour, the name in at most two, under 20 words; a leading line goes on into the block\'s own words (its caption, its date kept); none of the robot links ("Now the story.", "First, the facts.", "And now,"); the four points, EN and PT; no line repeated across the four tours',
-    Object.values(ij).every(x => !x.bad.length && x.n >= 4 && x.names <= 2) && ij['painting:en'].n >= 7 && !dupAcross.length && ij['painting:en'].lines.indexOf('pics:Here\'s something I love:') >= 0, { ij, dupAcross });
+    Object.values(ij).every(x => !x.bad.length && x.n >= 4 && x.names <= 2) && ij['painting:en'].n >= 7 && !dupAcross.length && ij['painting:en'].lines.indexOf('pics:Here\'s something I love:') >= 0, { off: Object.keys(ij).filter(k => ij[k].bad.length || ij[k].n < 4 || ij[k].names > 2).map(k => [k, ij[k].bad, ij[k].n, ij[k].names]), dupAcross, painting: ij['painting:en'].n });
   // the name a third time: every line of every set made a {point} line; at most two say the name, the others "this place" / "este lugar"
   const nm3 = JSON.parse(await R(`(function(){var keep=JSON.stringify(D.words.tx);Object.keys(D.guide.atIntro).forEach(function(set){D.guide.atIntro[set].forEach(function(k,i){D.words.tx[k]={en:"A word about {point}, line "+set+(i+1)+".",pt:"Uma palavra sobre {point}, linha "+set+(i+1)+"."}})});
     var g=atSteps("painting",true),r={};langCodes().forEach(function(l){r[l]=g.filter(function(s){return s.at.link}).map(function(s){return s.text[l].slice(0,s.text[l].indexOf(".")+1)})});D.words.tx=JSON.parse(keep);return JSON.stringify(r)})()`));

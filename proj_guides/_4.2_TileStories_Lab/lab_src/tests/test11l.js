@@ -23,6 +23,9 @@
 //   and the card's chrome, every one of the 48 combinations changed by them): P5.0's intended changes are the card's Before and After
 //   block and its story row drawn by Compare (media/compare.js) and the Gallery block by the gallery (media/gallery.js), in every
 //   combination; the signatures are hashes, so the two bases were compared combination by combination, not tag by tag.
+//   Recorded again in P6.5 on its tree (the core run on 512b6ea found all 48 changed): P6.0-P6.5's intended changes are every block
+//   kind's new preview (each family designed anew on the components: the About, Stories, Visit, Play, Community, Media, Guides and AR
+//   blocks), the Story's Open Row back for a story not half read, Compare Points' names from world/places.js, in every combination.
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');

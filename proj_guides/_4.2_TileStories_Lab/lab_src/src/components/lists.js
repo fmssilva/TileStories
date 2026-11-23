@@ -43,6 +43,8 @@ componentDef("tile",{name:"Tile",family:"lists",cls:"ts-tile",unity:"TileView (n
    thumb), m (fills its cell: the album), l (a hero tile: Collect). Unity: StampView (new; the wall's texture through a UV rect, the
    seal a child VisualElement) ----- */
 componentDef("stamp",{name:"Stamp",family:"lists",cls:"ts-stamp",unity:"StampView (new): the place's tile of the wall texture (a UV rect), its frame, the ✓ seal; empty: the dashed slot and the category's VectorGlyph",
+  options:[{key:"seal",label:"Collected",values:["seal","frame"],labels:["Frame and ✓ seal","Frame only"],def:"seal",
+      help:"How a collected place's stamp shows it is collected: the accent frame and the ✓ seal at its corner (the default), or the accent frame alone (a quieter album). A place not collected yet is always the dashed slot with its category's symbol."}],
   props:[["picture","the place's crop of the wall (tapPicture)"],["collected","full tile, accent frame, ✓ seal / an empty slot"],["symbol","the category's glyph on an empty slot"],["size","s / m / l"]],
   // p: {style (the picture's css), got, symbol, size, label (its words for screen readers)}
   html:function(p){var got=!!p.got;return'<span class="'+compCls("stamp",[p.size||"m"])+(got?" ts-stamp--got":"")+'" role="img" aria-label="'+esc(p.label||"")+'"'+(got&&p.style?' style="'+p.style+'"':"")+'>'+

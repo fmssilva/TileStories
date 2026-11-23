@@ -133,7 +133,7 @@ const url = labUrl('#probe');
   await R('pointOpen("painting");D.tour.tours.painting.src="written";ui.tab="places";ui.op={};ui.op.m3=true;ui.level=3;ui.view="main";ui.stop="full";renderAll(false);""'); await W(300);
   const MORE = { g1: 'Royal home for so long, it shaped the whole riverside.', g3: 'The story starts with a king who wanted to live by the water.', g4: 'The docks were full of ships and warehouses then.', g5: 'Visitors came from all over Europe to see it.', g8: 'Each picture shows the square from a different side.', g9: 'Take your time before you answer.' };
   for (const id of Object.keys(MORE)) {
-    await p.click(`[data-fo="m3"] tr.pick[data-pick="gstep"][data-id="${id}"] td:nth-child(2)`); await W(150);
+    await R(`ui.op["gs:${id}"]=true;renderEditor();""`); await W(300);   // the step's own foldout (P6.4: one per step), opened before its words are typed
     const ta = p.locator(`[data-gmore="${id}|en"]`); if (id === 'g1') { await ta.click(); await p.keyboard.type(MORE[id]); } else await ta.fill(MORE[id]);
   }
   const typed = await R('JSON.stringify(["g1","g4","g9"].map(function(id){var s=byId(D.tour.guideSteps,id);return s&&s.more&&wordFor(s.more,"en")}))');
