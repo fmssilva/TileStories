@@ -1,0 +1,168 @@
+<title>Media Blocks Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P6.5</p>
+<h1>The media blocks share one frame; the old core reds are fixed</h1>
+<p class="lede">Gallery, Before and After, Video, 3D Model, 360 Panorama, Audio Guide and Place In AR were redesigned on one shared media frame. Each says what it is with a tag at the top, has one control and shows its caption and credit. Video and 360 now look different before you touch them. Place In AR uses the app's main button. The 19 core tests that had gone red since P5.3 pass again. Six of them had found real bugs, now fixed.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">7</div><div class="sl">media blocks redesigned on one shared frame</div></div>
+<div class="stat"><div class="sv">0</div><div class="sl">hand-drawn parts left in any block (Place In AR's is gone)</div></div>
+<div class="stat"><div class="sv">19 → 0</div><div class="sl">red core test files (one check still red: a guide intro line said twice)</div></div>
+<div class="stat"><div class="sv">6.7 min</div><div class="sl">the full Editor self-test, bad=0, every walk under 1.1 GB</div></div>
+</div>
+<ul class="how">
+<li><strong>Tests:</strong> test12i 13/13, and with MUTATE all 12 sections go red. test12h 15/15. Each of the 19 core files passes when rerun alone. The build is at 0 on all 23 checks.</li>
+<li><strong>Real bugs the core tests found:</strong>
+<ul>
+<li>The Gallery's captions were never shown. They now live on each picture's record, with a new Caption row in 5.1.</li>
+<li>Every visitor saw "Continue reading" on the Story, even before reading it. It now shows only for a story left half read.</li>
+<li>The 360 and the 3D on the card swallowed the page's scroll. Now only a pinch zooms them.</li>
+<li>The card's entrance cut pictures that run to the card's edges.</li>
+<li>Editor messages named blocks by their code ("the before_after") instead of their name.</li>
+</ul></li>
+<li><strong>Words that wrapped:</strong> "Pouco útil" and the guide button's "3 min" each stay on one line now. If the two answers don't fit side by side, they stack.</li>
+<li><strong>Compare Points</strong> now reads its places' names and conditions from the wall's list, like Related.</li>
+</ul>
+</div>
+
+<h2>1 · The blocks</h2>
+<p class="prob">Each image shows four looks before, then the same four after. PT, text L.</p>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Gallery and Before and After</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Each picture in the strip has the shared Full screen control. Under the strip, the picture in view shows its own caption and credit, which change as you swipe. Before and After uses the same Full screen control, and its own button is gone.</p>
+<div class="wide"><img src="blocks_6/gallery.jpg" alt="Gallery and Before and After before and after in four looks: full screen control on each frame, the picture's own caption and credit under the strip." width="1400" height="385" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Video and 3D Model</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The video says "Vídeo · 0:55" at the top, with the main Play in the middle. At rest its picture drifts slowly; under Calm and Reduce Motion it stays still. The 3D says "Modelo 3D" at the top. The Reconstruction label moved to the top right, and the shared Full screen control sits in the corner.</p>
+<div class="wide"><img src="blocks_6/video.jpg" alt="Video and 3D Model before and after: a Video tag with duration, caption under the frame; the 3D with its Modelo 3D tag and the turntable arch." width="1400" height="385" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>Video and 360 no longer look alike at rest</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The video sits inside the card at 16:9, with a Play button. The 360 runs to the card's edges, is taller, has no Play and slowly turns by itself, with "Arraste para olhar à volta". The test measures all three differences: shape, control and motion.</p>
+<div class="wide"><img src="blocks_6/rest_pair.jpg" alt="Video and 360 side by side in four looks: the video inset with Play, the 360 edge to edge without Play." width="1400" height="385" loading="lazy"></div>
+<div class="wide"><img src="blocks_6/panorama.jpg" alt="360 Panorama before and after: edge to edge, taller, with Vista 360 tag." width="1400" height="385" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>Audio Guide</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The place's picture is the cover, with the same Play over it as the Video. "None" (the old Play button on the panel) stays as an option.</p>
+<div class="wide"><img src="blocks_6/audio.jpg" alt="Audio Guide before (a round play button) and after (the place's picture as a cover with the play over it)." width="1400" height="385" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>Place In AR</h3><span class="rec r-warn">one thing to fix</span></div>
+<p class="prob">A picture in the media frame, with its tag, then the app's main button, the same as Actions draws. Its extra glow is gone, so it no longer outshines the card's main button. <b>To fix:</b> the frame shows the palace painting under the tag "Modelo 3D". It should show a still of the 3D model itself (the arch in 1b). This goes into P6.6.</p>
+<div class="wide"><img src="blocks_6/place_in_ar.jpg" alt="Place In AR before (painting and a glowing button) and after (the media frame with Modelo 3D tag and the main button)." width="1400" height="385" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · The Editor</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>Each block's media inside its own foldout</h3><span class="rec r-ok">built</span></div>
+<p class="prob">The Gallery's pictures and their focus points are edited inside the Gallery's foldout in 3.3.7. The same goes for Before and After, the 3D, the 360 and the Audio Guide's cover and chapters. 3.3.4 now only links to them. Each picture's record in 5.1 gains a Caption row, which the card reads.</p>
+<div class="wide"><img src="blocks_6/ed_gallery.jpg" alt="Editor 3.3.7 Gallery foldout before (a link elsewhere) and after (its pictures and focus points inside)." width="1146" height="532" loading="lazy"></div>
+<div class="wide"><img src="blocks_6/ed_record.jpg" alt="Library 5.1 picture record before and after: a new Caption row." width="1146" height="488" loading="lazy"></div>
+</div>
+</div>
+
+<h2>3 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>Which places Compare Points compares</h3><span class="rec r-ok">recommended: a "Compares" row in P6.6</span></div>
+<p class="prob">Compare Points now reads the wall's real places, so it compares the Palace with the domed church. Lisbon Cathedral, which it used to name, is not on the wall.</p>
+<ul class="opts">
+<li class="best"><b>A "Compares" row in P6.6:</b> each Compare Points block picks its place inside its own foldout.</li>
+<li><b>Keep it as it is:</b> the domed church.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Next</h3><span class="rec r-ok">recommended: P6.6, then the full test tier alone</span></div>
+<div class="prob">P6.6 closes P6:
+<ul>
+<li>every kind's parts in the reach table;</li>
+<li>the whole demo card checked in every look;</li>
+<li>the small fixes: Place In AR's model still, picture credits in PT, the guide intro line said twice, test11a's old selectors, and the "awaiting approval" marks left on five tokens you already approved in calls 70 and 77.</li>
+</ul>
+Then the full test tier runs alone. It has not run since P5, and P6 counts six rounds.</div>
+<ul class="opts">
+<li class="best"><b>P6.6, then the full tier:</b> as above.</li>
+<li><b>The full tier first,</b> then P6.6.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P6.5 (commit a94a601). test11l's base was recorded again on this tree, because P6's redesigns are meant to change it (as in P5.0). Credits are not translated yet, so the Gallery's reads "Anonymous" in PT. Still open: the tour teaser line.</p>
+</div>
