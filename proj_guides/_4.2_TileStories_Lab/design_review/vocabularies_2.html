@@ -1,0 +1,151 @@
+<title>Wall Vocabularies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P6.2v</p>
+<h1>The wall's vocabularies, one definition each</h1>
+<p class="lede">Categories and the condition scale now each live in one table, in Marker Config: 2.1 for categories and 2.4 › Condition for the scale. The wall, On tap, Explore, the filters, You, Quick Facts, Related, Status and Compare all read those tables. An edit in one row reaches every place that uses it. The card's Status and Compare now use the markers' visual language: the badge, a short sample of the outline, the word and the year.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">3 → 1</div><div class="sl">copies of the condition scale (the 5 steps, the 4 line styles, the badge's 3 groups)</div></div>
+<div class="stat"><div class="sv">0</div><div class="sl">own copies of a list in 47 modules, checked by a new build check</div></div>
+<div class="stat"><div class="sv">18</div><div class="sl">checks in the new test12f, 11 red under MUTATE, every section</div></div>
+<div class="stat"><div class="sv">65 min</div><div class="sl">the round, 15 of them tests</div></div>
+</div>
+<ul class="how">
+<li><strong>Tests:</strong> test12f 18/18, test11w (the wall) all pass, test12c 22/22, test12d 11/11. Marker Config and Detail Card self-tests both bad=0.</li>
+<li><strong>One symbol per row:</strong> each category and each step uses one vector icon from the shared set (App › 1.2). The wall, the card and the lists all draw that same icon. The canvas-only icons are gone.</li>
+<li><strong>Build:</strong> a fifth check (<code>tools/vocab_check.js</code>) fails the build if a block, screen or world module keeps its own words, colours or mapping for a list, and names the file and line. A pick by key, such as <code>category: "category_2"</code>, passes.</li>
+</ul>
+</div>
+
+<h2>1 · What changed</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>The markers: the badge counts the 5 steps</h3><span class="rec r-warn">a decision (D1)</span></div>
+<p class="prob">Top two rows: the 5 steps as point markers, then as photo markers. Bottom row: the 6 category symbols. Before, the badge had 3 coloured groups: green, orange, and red for both Ruin and Lost. Now each step has its own symbol (✓, wave, crack, ruin, a house in dots), all on the same gold disc. The scale is complete, but the badge no longer shows the state at a glance by its colour.</p>
+<div class="wide"><img src="vocabularies_2/marks_ba.jpg" alt="Marker badges before (green, orange and red discs) and after (five dark symbols on a gold disc), light and dark, plus the six category symbols." width="1400" height="617" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Status in the markers' language</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Before, Status showed a 5-segment bar. Now it shows Lost's badge, a short dotted line like the marker's outline, the word "Perdido" and the year 1755. The bar and the ring are still Editor options and read the same table.</p>
+<div class="wide"><img src="vocabularies_2/status_ba.jpg" alt="Status before (a five-segment bar) and after (the badge, a dotted line sample, Perdido, 1755) in four looks." width="1400" height="1553" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>Compare: one row per place</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Each place shows its name, its step's badge, its line sample and its word. Here, the Paço da Ribeira (Lost, dotted) and the Lisbon Cathedral (Altered, dashed).</p>
+<div class="wide"><img src="vocabularies_2/compare_points_ba.jpg" alt="Compare before and after in four looks: two places, each with its badge, line sample and word." width="1400" height="1553" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>The category symbol everywhere</h3><span class="rec r-ok">built</span></div>
+<p class="prob">On the wall, On tap ("Governo real" with the crown), Explore (each place's line), the filter chips and the search results, the same symbol and the same words from 2.1.</p>
+<div class="wide"><img src="vocabularies_2/tap_after.jpg" alt="On tap in four looks: the crown and Governo real above the place's title." width="1400" height="770" loading="lazy"></div>
+<div class="wide"><img src="vocabularies_2/explore_after.jpg" alt="Explore in four looks: each place with its category's symbol and word." width="1400" height="770" loading="lazy"></div>
+<div class="wide"><img src="vocabularies_2/chips_after.jpg" alt="The filter chips in four looks, each with its category's symbol." width="1400" height="770" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1e</span><h3>The Editor: 2.1 and 2.4 › Condition as tables</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Each row opens to its words (EN, PT), its colour or outline, and its symbol or badge. "+ Add" adds a row. You cannot delete a row while a place uses it. "Used by" links to every surface that reads the list, and each of those links back ("Its steps ›", "Its categories ›"). The 5 steps share 4 line styles, so Ruin and Lost both have a dotted line.</p>
+<div class="wide sm"><img src="vocabularies_2/editor_cat_table.jpg" alt="Marker Config 2.1 Categories on the dark skin: six rows with symbol, EN and PT words, colour and places, then Used by 7." width="894" height="847" loading="lazy"></div>
+<div class="wide sm"><img src="vocabularies_2/editor_cond_table.jpg" alt="Marker Config 2.4 Condition on the dark skin: five steps with badge, words, outline level and places, then Used by 5." width="894" height="702" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>The badge: colour or one disc</h3><span class="rec r-ok">recommended: a colour on each row</span></div>
+<p class="prob">The badge's colour belonged to a copy of the scale, so the builder removed it. The badge now shows the state only by a small symbol, which is hard to read at marker size.</p>
+<ul class="opts">
+<li class="best"><b>A colour on each 2.4 row:</b> each step gets a colour role, a calm scale from green to deep red, in the same table. The badge's disc and Status's badge both take that colour. You can read the state at a glance again, and it is still one definition.</li>
+<li><b>One gold disc, as built:</b> calmer on the blue tiles; the symbol alone tells the step.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Three loose ends</h3><span class="rec r-ok">recommended: fold them into P6.3</span></div>
+<ul class="opts">
+<li class="best"><b>In P6.3:</b> (a) Status reads the place's own condition from Places › the POI, not words kept in the block. (b) The Header's category line reads 2.1, with its symbol. (c) Lost gets its own line, a faint, broken ring, so Ruin and Lost no longer look alike.</li>
+<li><b>Leave them</b> as they are for now.</li>
+</ul>
+</div>
+<div class="item" id="d3">
+<div class="ih"><span class="iid">D3</span><h3>Next</h3><span class="rec r-ok">recommended: P6.3, with the core tests beside it</span></div>
+<ul class="opts">
+<li class="best"><b>P6.3 now, the core tests beside it:</b> the Stories, Visit and Navigation blocks (Timeline, Dialogue, Today Map, Related, Practical Info, Sources, Contents), designed anew. Four rounds have passed since the last full run, so the core tests are due. They run in a separate worktree while P6.3 is built, and any reds are rerun alone, file by file.</li>
+<li><b>P6.3 only:</b> the core tests come at P6.4.</li>
+</ul>
+</div>
+</div>
+<p class="foot">Built on the Lab after P6.2v (commit 2625bf8). Open: each category's keywords and interest label are still TODO (P4). The Ribeira card's own wall (palace, river, square, city) for "Explore nearby" is a separate dataset and was left as it is.</p>
+</div>
