@@ -1,0 +1,155 @@
+<title>P6 Closing Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column, like the Global Styles pages; each decision is a card with what it does, the options, the recommendation. */
+:root{
+  --bg:#F6F5F2;--card:#FFFFFF;--fg:#1B1A18;--muted:#5D5A54;--line:#D8D4CC;--soft:#ECE9E3;--link:#1E4E8C;
+  --ok:#1D6331;--ok-bg:#E2F0E5;--warn:#7E4A00;--warn-bg:#FAEBD2;--code:#EDEAE4;
+  --f-body:"Atkinson Hyperlegible Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131312;--card:#1D1C1B;--fg:#ECE9E3;--muted:#A9A49A;--line:#3B3936;--soft:#292826;--link:#8DB8EA;
+  --ok:#8FD19E;--ok-bg:#1B3122;--warn:#F2B544;--warn-bg:#382B12;--code:#292826;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:.88em;background:var(--code);padding:0 .3em;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 56px}
+.kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.lede{margin:0;max-width:72ch;color:var(--muted)}
+h2{font-size:20px;line-height:1.25;margin:36px 0 10px;text-wrap:balance}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:8px;padding:10px 12px;font-variant-numeric:tabular-nums}
+.sv{font-size:26px;font-weight:700;line-height:1.1}
+.sl{font-size:13px;color:var(--muted)}
+.how{margin:0;padding-left:18px}
+.how li{margin:4px 0}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;scroll-margin-top:12px}
+.item:target{outline:2px solid var(--link);outline-offset:2px}
+.ih{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.iid{font-weight:700;color:var(--muted);min-width:2.6em}
+.ih h3{font-size:17px;line-height:1.3;margin:0;flex:1 1 260px}
+.rec{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.r-ok{color:var(--ok);background:var(--ok-bg)}
+.r-warn{color:var(--warn);background:var(--warn-bg)}
+.prob{margin:0 0 12px;max-width:80ch}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:12px}
+.cmp figure{margin:0;min-width:0}
+.cmp figcaption{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.cmp img{display:block;width:100%;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.cmp.narrow{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),300px))}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.smp{background:var(--s-bg);color:var(--s-ink);padding:12px;min-width:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start;font-size:13px}
+.opts{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.opts li{padding:8px 10px;border-radius:8px;background:var(--soft)}
+.opts li.best{background:var(--ok-bg)}
+.opts b{margin-right:4px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:10px;font-size:13px;color:var(--muted)}
+.meta strong{color:var(--fg)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:0 0 12px}
+.val{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.val b{display:block;font-size:15px}
+.foot{margin-top:28px;font-size:13px;color:var(--muted);max-width:90ch}
+.tw{overflow-x:auto;margin:0 0 12px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:0 0 12px}
+.shots figure{margin:0;min-width:0}.shots figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.wide.sm img{max-width:520px}
+.wide.sm2 img{max-width:620px}
+</style>
+<div class="wrap">
+<p class="kicker">TileStories Lab · round P6.6 · closing P6</p>
+<h1>P6 closed: every block checked end to end, and the last small fixes</h1>
+<p class="lede">This round adds no new designs. It makes P6 complete and checked. Each block's parts are now matched against the code that draws them. The whole demo card is checked in 16 combinations of look, text size and language. The small things from your last review are fixed: the model's own picture in Place In AR, picture credits in PT, the Compares row, and two old tests.</p>
+
+<div class="summary">
+<div class="stats">
+<div class="stat"><div class="sv">27 / 27</div><div class="sl">block kinds complete in the reach table, now a build check (9 were short)</div></div>
+<div class="stat"><div class="sv">16</div><div class="sl">profiles of the whole demo card: no overlap, no clipped text, nothing under 13 px</div></div>
+<div class="stat"><div class="sv">232</div><div class="sl">▶ buttons on 4.3 pressed, each reaching its part (one bug found and fixed)</div></div>
+<div class="stat"><div class="sv">11.1 min</div><div class="sl">the full Editor self-test, bad=0, every walk under 0.9 GB</div></div>
+</div>
+<ul class="how">
+<li><strong>Tests:</strong> the new test12j passes 8/8, and with MUTATE all 5 of its sections go red. test12i 13/13, test9t 50/0, test11a 17/0, test12b 19/0. The build is at 0 on every check.</li>
+<li><strong>Found by the new checks:</strong>
+<ul>
+<li>9 block kinds had parts the reach table didn't list. Two of them were drawn by hand: Practical Info and the Gallery's ‹ › arrows. They now use shared parts.</li>
+<li>Pressing ▶ on the quiz's Score and Retry rows scrolled the block out of view. Fixed.</li>
+</ul></li>
+<li><strong>The full test tier</strong> (all 123 test files) is running now, alone, on this commit (656dd52). It had not run since P5.</li>
+<li><strong>To watch:</strong> the self-test took 11.1 min, against 6.7 last round.</li>
+</ul>
+</div>
+
+<h2>1 · The fixes</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">1a</span><h3>Place In AR shows the model itself</h3><span class="rec r-ok">fixed</span></div>
+<p class="prob">Top: before, the palace painting under the tag "Modelo 3D". Bottom: now, a picture of the arch, the model you place. The Lab draws it from the model itself, and the 3D Model block shows the same picture while it loads.</p>
+<div class="wide sm2"><img src="blocks_7/place_in_ar.jpg" alt="Place In AR before (palace painting) and after (the 3D arch model's still) in four looks." width="810" height="882" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1b</span><h3>Picture credits in Portuguese</h3><span class="rec r-ok">fixed</span></div>
+<p class="prob">Left two: before, "Anonymous, 1662" on a PT card. Right two: now, "Anónimo, 1662". Each picture's record holds its credit in each language, in a new Credit row in 5.1. The card, the gallery, the viewer and How we know all read it from there.</p>
+<div class="wide sm2"><img src="blocks_7/credit.jpg" alt="Gallery credit before (Anonymous) and after (Anónimo) in two looks." width="810" height="444" loading="lazy"></div>
+<div class="wide sm2"><img src="blocks_7/ed_credit.jpg" alt="Library 5.1 record with the new Credit row in EN and PT." width="940" height="821" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1c</span><h3>Compare Points: the Compares row</h3><span class="rec r-ok">built</span></div>
+<p class="prob">Inside each Compare Points foldout, Compares picks a place from the wall. Here it is set to "Colina do castelo", and the phone shows the Palace beside it. The default is still the domed church.</p>
+<div class="wide sm2"><img src="blocks_7/ed_compares.jpg" alt="Editor 3.3.7 Compare Points foldout with the Compares row set to Colina do castelo." width="940" height="379" loading="lazy"></div>
+<div class="wide sm2"><img src="blocks_7/compare.jpg" alt="Compare Points on the phone in four looks: O Paço da Ribeira beside Colina do castelo." width="810" height="444" loading="lazy"></div>
+</div>
+<div class="item">
+<div class="ih"><span class="iid">1d</span><h3>The Gallery's one-at-a-time arrows</h3><span class="rec r-ok">fixed</span></div>
+<p class="prob">The ‹ › arrows were drawn by hand. They are now the shared round Icon button.</p>
+<div class="wide sm"><img src="blocks_7/gallery_one.jpg" alt="Gallery one at a time with the shared round icon buttons, in two looks." width="486" height="528" loading="lazy"></div>
+</div>
+</div>
+
+<h2>2 · The whole demo card</h2>
+<div class="items">
+<div class="item">
+<div class="ih"><span class="iid">2a</span><h3>All 26 blocks and the hero, in the four looks</h3><span class="rec r-ok">checked</span></div>
+<p class="prob">One long capture per look, PT at text L, shown at half size. Each is stitched from screen-sized pieces, so the ✕ and settings buttons repeat on every piece. In Playful dark, the Story near the top is caught while it is still fading in. The test checks that every block is drawn in all 16 profiles.</p>
+<div class="wide"><img src="blocks_7/demo_card.jpg" alt="The whole demo card in four looks, side by side, from the hero to the last block." width="816" height="5626" loading="lazy"></div>
+</div>
+</div>
+
+<h2>3 · Decisions</h2>
+<div class="items">
+<div class="item" id="d1">
+<div class="ih"><span class="iid">D1</span><h3>How far the ▶ check goes</h3><span class="rec r-ok">recommended: as built</span></div>
+<p class="prob">The ▶ pass presses all 232 buttons in 2 of the 16 profiles (Premium light EN M and Playful dark PT L). The layout checks run in all 16. Pressing every ▶ in every profile would take about 8 times as long, near 45 minutes.</p>
+<ul class="opts">
+<li class="best"><b>As built:</b> 2 profiles for the ▶ pass, all 16 for the layout.</li>
+<li><b>All 16 for the ▶ pass,</b> in the full tier only.</li>
+</ul>
+</div>
+<div class="item" id="d2">
+<div class="ih"><span class="iid">D2</span><h3>Next: P7, One Lab</h3><span class="rec r-ok">recommended: P7, once the full tier is green</span></div>
+<div class="prob">P6 is done: 27 blocks redesigned from shared parts, none drawn by hand, the Editor edited in place, and the self-test light again. Still open:
+<ul>
+<li>the tour teaser line, which means recording voice again;</li>
+<li>the credits page (5.6), not built yet;</li>
+<li>some Place In AR options (distance, size, height) that only Unity will read.</li>
+</ul></div>
+<p class="prob">P7, as the merge plan has it: archive the old Labs, one README and one structure guide, the handoff, and <code>_4.1.7</code> v1. The result is one link, one source and one test suite. Any reds from the full tier get fixed first.</p>
+</div>
+</div>
+<p class="foot">Built on the Lab after P6.6 (commit 656dd52).</p>
+</div>
