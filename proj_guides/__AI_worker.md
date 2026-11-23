@@ -19,58 +19,55 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P6.2 (the About blocks, designed anew), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P6.2v (the wall's vocabularies, one definition each), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
-**Where we are:** P6.1 (commit 2733b74) gave every block one entry in `src/blocks/registry.js`. It also added the shared rules (visitor names, label rows, Open Row words, strips, chosen states, one gap) and blocks inside blocks, one level deep. The Lab is published as v23.
+**Why this round:** the developer reviewed `design_review/vocabularies_1.html` and chose R1 + R2 (call 71). The rule E7 is right: a wall's categories and condition scale are definitions shared by every surface, each with one home. The code does not follow it yet:
+- **The condition has three copies:**
+  - `CONDITION`, the 5 steps, in `core/catalogues.js`;
+  - `D.wall.outlineLevels`, 4 line styles;
+  - the marker badge's own 3 groups and colours (`WALL_ART`, `world/world.js` around line 19 and lines 203-208).
+- **The categories** (`D.wall.cats`) have no Editor rows. Their icons are canvas path names, which the card and the lists cannot draw.
+- **Demo words in place of the lists:** Quick Facts shows demo words for the category and a literal "Level 1".
 
-**The developer's direction for P6 (call 70 d, read it twice):** the blocks were never designed. P6 is not a repair pass. Design every block anew, from its parts up:
-- **The layers:** components → elements → parts → blocks (call 68).
-- **The look:** modern, minimalist, "wow" and immersive, in Premium and in Playful, light and dark.
-- **Content:** for one place only, the Ribeira Palace. Do not spend time on other places' content.
-- **The demo card** keeps showing every block, element and part, each with its ▶.
+The full map is in `design_review/vocabularies_1.html`.
 
-The design gate:
-- `design-work-needs-math-and-eye-and-review-gates`: arithmetic checks *and* a designer's eye.
-- `framework-merges-all-good-options`: the best design is the default, and the other good directions stay as Editor options.
+**The developer's direction:** the Lab is a prototype; keep the round lean. Run feature tests only.
 
-**P6.2's family, About** (P6_PLAN's P6.2 rows): **Header**, **Inline** (the Fun Fact that turns, M4), **Story** (M9), **Quick Facts** (PT wraps), **Actions** (Share wraps alone).
+**What to build (call 71):**
+1. **Marker Config › 2.1 Categories, a real table:** each row holds its words (EN, PT), its colour role, and **one vector symbol** from the shared icon set (`uiIcon`, the UI icons on App › 1.2). The wall's canvas, the card, Explore, the chips and On tap all draw that same symbol. The canvas-only icon names go, with no alias.
+2. **Marker Config › 2.4 Condition, a real table** of the 5 steps. Each row holds:
+   - its words;
+   - its order;
+   - its outline level;
+   - its **line style** (full, dashed, short-dashed or dotted);
+   - its **badge symbol** (a vector symbol).
 
-For each block:
-1. **Look first.** Capture today's block in the four looks, then write 3 lines on what a modern, immersive version would do. Think editorial type, generous space, the picture used boldly, motion that means something, and depth. Ground it in the shared tokens, not in a block's own values.
-2. **Build it from the shared parts.** If a part the design needs does not exist, add it to App › 1.2 › Components, or as an element, with its "Used by N". Never draw it inside the block (the [reuse] check).
-3. **Keep any other strong direction as an option** on 4.3 › its kind, with its ▶.
-4. **Header:** it is the card's first impression. Make it immersive: the hero picture, the title, the place's era and category, and one line. Its depth and motion come from the shared looks (`effectResolve`) and stay calm under Reduced and Calm.
-5. **Inline / Fun Fact:** add a cue that it turns ("Tap to turn"), and put the back on its own plate. The turn has a Unity path (scale X or a crossfade), never a CSS-only 3D flip.
-6. **Story:** one row, "Continue reading · 4 min left". The pill only. A non-breaking hyphen ("beira-rio" never breaks).
-7. **Quick Facts:** the serif values are kept. PT wraps cleanly ("1 de novembro de 1755"). The facts line up.
-8. **Actions:** one main button and quiet secondary ones. "Share" never wraps alone. Its literal values and the parts it draws by hand go to 0 on the ratchets.
-
-**Ride-alongs (small):**
-- **Place names in PT** wherever a block shows another place: Compare's "Ribeira Palace" and "Lisbon Cathedral" on PT, Related, Neighbours.
-- **Compare Points in Playful dark** looked faded in P6.1's capture. Check it, and fix it if real.
-
-**Out of this round (call 70 b, pending an architecture decision):** Status, Compare Points' scale, the condition vocabulary, categories, badges and outlines. Do not change them.
+   The marker's badge reads these 5 steps. Its 3 private groups and `WALL_ART`'s condition colours go. `CONDITION` and `D.wall.outlineLevels` become this one table, with no alias.
+3. **"Used by" on each list** (markers, the outline, the badge, Status, Compare, Explore, the filters, On tap, the guide), with a link from each user back to its list (for example 4.3 › Status: "Its steps: Marker Config › 2.4 ›").
+4. **R2, the card speaks the markers' language:** by default, Status and Compare show the step's badge, a short sample of its line (full for Intact, dotted for Lost), its word and the year. The step bar and the ring stay as Editor options that read the same table. In Compare, each place gets one such row.
+5. **Quick Facts and Related read the real lists:** the place's category from 2.1, its level's name from 2.2, and the place names in the visitor's language.
+6. **A build check (a fourth check, or part of [reuse]):** a block, screen or world module that keeps its own copy of a list (its own words, colours, mapping or step groups) fails the build, and the check names the file. Bring today's offenders to 0.
 
 **The model:**
-- `_4.2_Lab_Merge_Plan.md`: §3, the P6 row; §5, calls 9, 15, 17, 22 (approved values), 16 and 64-70;
-- `scratchpad\p60\P6_PLAN.md`;
-- `proj_guides/_3.8_guidance_plans/check_round23_blocks.md`.
+- `design_review/vocabularies_1.html`;
+- `_4.2_Lab_Merge_Plan.md`: calls 17 (F30), 67, 70 and 71;
+- `lab_src/EDITOR_INDEX.md`: E7 (line 626), Q8 (line 988), Q14 (line 1063), and nodes 2.1, 2.2 and 2.4.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan** (`.clinerules/00-process.md`, "Two maps before every plan"): `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.12.0. Read their rules, their top notes and the nodes this round touches (4.3, 1.2 Components, 4.4 looks).
+- **The two maps, read before you plan:** `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` (its current version).
 
 **Setup:**
 - `python build.py` must show every check at 0. The ratchets only go down.
 - **No git writes**, including no `git stash`. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p62\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p62v\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
   - Stop every server you start when you finish.
   - Never stop a process you did not start: name each one by its pid before stopping it.
-- **Before every timed run:** check the power (`(Get-CimInstance Win32_Battery).BatteryStatus`, 2 = mains), the CPU (wait if it is above about 40 %) and the free memory (wait if it is under about 2 GB).
-- Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
+- **Before every timed run:** check the power (BatteryStatus 2), the CPU (under about 40 %) and the free memory (over about 2 GB).
+- Keep `proj_guides/__curr_plan_tracker.md` current.
 
 REQUIRED READING:
 - `proj_guides/skills/Feature_Prototyping.md`, steps 3 and 5.
@@ -78,45 +75,42 @@ REQUIRED READING:
 - The Lab README, "Levels".
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `card/`, `blocks/`, `components/`, `core/`, `editor/`, `tests/`.
-- **Budget:** one long round. If it runs low, stop at a green point and write `p62\HANDOFF.md`.
+- **Shared ground:** `world/`, `card/`, `blocks/`, `core/`, `components/`, `screen/`, `editor/`, `tests/`, `build.py`.
+- **Budget:** one round. If it runs low, stop at a green point and write `p62v\HANDOFF.md`.
 
 SUBAGENTS: read-only only (Sonnet).
 
 WHAT (acceptance):
-1. **The five About blocks are designed anew** and built from the shared parts. Each has before and after captures in Premium and Playful, light and dark, PT at text L. Each keeps its alternatives as options with their ▶.
-2. **The ratchets went down:** Actions, Inline and Story have 0 literal values and 0 hand-drawn parts.
-3. **The ride-alongs are done.**
-4. **The demo card shows every new part.** The Editor's rows are on their index nodes, with no code-name labels. The self-test reaches them.
-5. **Docs:**
-   - EDITOR_INDEX v2.13.0, with its top note;
+1. **One table each** for the categories (2.1) and the condition (2.4), editable, with "Used by". There is no other copy, and the new check is at 0.
+2. **One vector symbol per row**, drawn the same on the wall, the card and the lists.
+3. **The badge** counts the same 5 steps.
+4. **Status and Compare** speak the markers' language by default, with the bar and the ring as options.
+5. **Quick Facts and Related** read the real lists, in PT and EN.
+6. **The Editor:** every new row is on its index node, with its ▶. The self-test reaches the new rows.
+7. **Docs:**
+   - EDITOR_INDEX, the next minor version, with its top note;
    - PROTOTYPE_STRUCTURE;
-   - README (the tests);
-   - the merge plan's "P6.2 done";
+   - README;
+   - the merge plan's "P6.2v done";
    - the tracker.
 
-LOOK (the phone in Premium and Playful, light and dark, PT at text L; the Editor on its dark skin, forced; mosaics in the scratch folder):
-- each About block before (8644) and after;
-- the Header in motion (3 frames);
-- the Fun Fact turning (3 frames);
-- the whole card's top, from the Header to the Story.
+LOOK (Premium and Playful, light and dark, PT at text L; the Editor on its dark skin):
+- the wall's markers, with their badges and outlines, before and after;
+- Status and Compare in the markers' language;
+- the category symbol on the wall, On tap, Explore and the card;
+- 2.1 and 2.4 in the Editor.
 
-TESTS. Feature tier only (call 67 d): the round's own test file and its MUTATE, the self-test of the Detail Card tab, and test12d. Use real input where there is a screen. One timed run at a time, and none still running when you hand back. Send ONE final report.
-- **The new file:** one section per About block (its design's measurable promises: no wrap of "Share", PT fits, the turn cue and its Unity-path motion, the Story's one row, the Header's calm forms under Reduced and Calm), plus [names] for the PT place names.
+TESTS. Feature tier only: the round's own test file and its MUTATE, the Detail Card and Marker Config self-tests, and test11w (the world). Use real input where there is a screen. One timed run at a time, and none still running when you hand back. Send ONE final report.
+- **The new file:** [one] (an edit on 2.4 or 2.1 reaches every user), [badge] (5 steps), [card] (Status and Compare draw the badge and the line), [copy] (the check fails on a copy), [facts] (Quick Facts reads the real category and level).
 
 OUT OF SCOPE:
-- The condition and the vocabularies (call 70 b).
-- P6.3-P6.6's blocks.
+- P6.3's blocks.
+- Periods and eras (no such list exists yet).
 - The core and FULL tiers.
 - Unity.
 
-Stop when:
-- items 1-5 are done, or a HANDOFF names what is left;
-- the new checks and their mutations pass;
-- the self-test is bad=0.
-
 Final report:
-- the design of each block in 2 lines;
+- what was built;
 - the files changed;
 - the captures' paths;
 - the test counts;
