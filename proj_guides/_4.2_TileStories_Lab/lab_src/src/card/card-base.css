@@ -83,13 +83,26 @@
 .tl div{position:relative;margin:0 0 var(--ts-space-3)} .tl div::before{content:"";position:absolute;left:calc(-1 * (var(--ts-space-4) + var(--ts-space-3) / 2 + var(--ts-chosen-border) / 2));top:var(--ts-space-1);width:var(--ts-space-3);height:var(--ts-space-3);border-radius:var(--ts-radius-round);background:var(--fam)}
 .tl b{display:block;font:600 var(--ts-size-caption)/1.2 var(--ts-font-display);color:var(--fam)} .tl span{font:400 var(--ts-size-caption)/1.4 var(--ts-font-body)}
 .sw{display:flex;gap:var(--ts-space-2);margin:var(--ts-space-3) 0;flex-wrap:wrap} .sw div{flex:1;min-width:var(--ts-icon-button-l)} .sw i{display:block;height:var(--ts-touch-target);border-radius:var(--ts-radius-s)} .sw small{display:block;font:400 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-ink-2);margin-top:var(--ts-space-1)}
-.flip{perspective:900px   /* unity: a scale stands in for the 3D turn */;margin:var(--ts-space-3) 0;cursor:pointer}
-.flip .in2{position:relative;transition:transform var(--ts-duration-slower) var(--ts-ease-in-out);transform-style:preserve-3d;min-height:calc(var(--ts-row-height-2) + var(--ts-space-6) + var(--ts-space-3))}
-.flip.on .in2{transform:rotateY(180deg)}
-.flip .fc,.flip .bc{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--ts-radius-card);padding:var(--ts-space-3) var(--ts-space-4);background:var(--famtint);display:flex;flex-direction:column;justify-content:center}
-.flip .bc{transform:rotateY(180deg);background:var(--ts-surface-2)}
+/* the Fun Fact's turn (P6.2, M4): two plates in one grid cell, the front on the family tint with its cue (the turn icon and the hint),
+   the back on its own plate (the raised surface, the family's edge). Turn over (the default): the pair narrows to nothing and opens
+   again, the faces swapped at the middle (Unity: style.scale X 1 -> 0 -> 1, a tween, and the faces' display swapped at its middle;
+   never a 3D rotation). Cross-fade: the faces fade across. Under Reduce Motion the faces fade (the theme's fade, 0 under Cuts) */
+.flip{margin:var(--ts-space-3) 0;cursor:pointer}
+.flip .in2{display:grid}
+.flip .fc,.flip .bc{grid-area:1/1;border-radius:var(--ts-radius-card);padding:var(--ts-space-4);display:flex;flex-direction:column;justify-content:center;min-height:calc(var(--ts-row-height-2) + var(--ts-space-6) + var(--ts-space-3));transition-property:visibility;transition-delay:calc(var(--ts-duration-slower) / 2)}
+.flip .fc{background:var(--famtint)}
+.flip .bc{visibility:hidden;background:var(--ts-surface);border:var(--ts-line-width) solid var(--fam);box-shadow:var(--ts-shadow-raised)}
+.flip.on .fc{visibility:hidden}.flip.on .bc{visibility:visible}
+.flip--scale.on .in2{animation:flipturn var(--ts-duration-slower) var(--ts-ease-in-out)}.flip--scale.back .in2{animation:flipback var(--ts-duration-slower) var(--ts-ease-in-out)}
+/* tween: the turn's two halves (scale X to 0 and back) */
+@keyframes flipturn{50%{transform:scaleX(0)}}@keyframes flipback{50%{transform:scaleX(0)}}
+.flip--fade .fc,.flip--fade .bc,.ts-motion-reduced .flip .fc,.ts-motion-reduced .flip .bc{visibility:visible;transition:opacity var(--ts-duration-slow) var(--ts-ease-in-out)}
+.ts-motion-reduced .flip .fc,.ts-motion-reduced .flip .bc{transition-duration:var(--ts-duration-fade)}
+.flip--fade .bc,.ts-motion-reduced .flip .bc,.flip--fade.on .fc,.ts-motion-reduced .flip.on .fc{opacity:0}.flip--fade.on .bc,.ts-motion-reduced .flip.on .bc{opacity:1}
 .flip b{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);letter-spacing:var(--ts-open-eyebrow-tracking);text-transform:uppercase;color:var(--fam);margin-bottom:var(--ts-space-2)}
-.flip p{margin:0;font:400 var(--ts-size-chip)/1.5 var(--ts-font-body)}
+.flip p{margin:0;font:400 var(--ts-size-body)/1.45 var(--ts-font-display)}
+.flip__cue{display:flex;align-items:center;gap:var(--ts-space-2);margin-top:var(--ts-space-3);color:var(--ts-ink-2);font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body)}
+.bc .flip__cue{justify-content:flex-end}
 .hold{position:relative;margin:var(--ts-space-3) 0;aspect-ratio:4/3;touch-action:none;user-select:none;cursor:pointer}
 .hold > img{transition:filter var(--ts-duration-slower)}
 .hold.cover > img{filter:blur(var(--ts-space-3)) brightness(.6)   /* unity: a blurred copy of the picture (no filter in USS) */}

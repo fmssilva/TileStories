@@ -63,7 +63,7 @@ ph.addEventListener("click",function(e){var t=e.target;
   var g=t.closest("[data-go]"),nest=t.closest("[data-nest]");if(g&&!t.closest(".kq,[data-hspot]")&&!nestKeeps(t,g)){goScreen(g.dataset.go,{draw:true});return}
   /* Expand here: the block unfolds, its Open Row says See less and its chevron turns (M2) */
   var ex=t.closest("[data-expand]");if(ex&&!nestKeeps(t,ex)){var on=ex.classList.toggle("opened"),ow=ex.querySelector(".ts-openrow--expand .ts-openrow__words");if(ow)ow.textContent=TXT(on?"open_row_collapse":"open_row_expand");ex.setAttribute("aria-expanded",String(on));return}
-  var fl=t.closest("[data-flip]");if(fl){fl.classList.toggle("on");return}
+  var fl=t.closest("[data-flip]");if(fl){var fon=fl.classList.toggle("on");fl.classList.toggle("back",!fon);fl.setAttribute("aria-pressed",String(fon));return}
   if(t.closest("[data-aplay],[data-aspeed],[data-achap]")&&audioTap(t))return;
   var an=t.closest('[data-anim="tap"]');if(an){an.classList.remove("play");void an.offsetWidth;an.classList.add("play");return}
   var dr=t.closest("[data-door]");if(dr){var op=dr.dataset.open!=="1";dr.dataset.open=op?"1":"0";dr.querySelector(".l").style.transform=op?"rotateY(-75deg)":"";dr.querySelector(".r").style.transform=op?"rotateY(75deg)":"";return}

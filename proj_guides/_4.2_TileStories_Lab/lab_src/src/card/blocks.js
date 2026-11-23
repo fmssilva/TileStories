@@ -55,11 +55,13 @@ var KOPT={
    ["motion","Hero motion",["panzoom","pan","zoom","none"],["Pan and zoom","Pan","Zoom","None"],"A wide picture drifts at most 12 pt/s over at least 26 s, and zooms to 1.06. Reduce Motion: centred and still.","panzoom"],
    ["words","Words on the picture",["halo","scrim","halo_only"],["Tone + Halo","Edge scrim","Halo only"],"How the hero's words stay at 4.5:1 over any picture. Tone + Halo: a shade only as dark as each word needs, and a soft halo. The shade's reach is Card effects › Tone.","halo"],
    ["zoom","Spotlight zoom",["1.5","2","3"],["1.5x","2x","3x"],"Spotlight crop only: how close the crop is; the marker sets the focus point.","2"],
+   ["title","Title",["large","regular"],["Large","Regular"],"Large: the place's name on the hero size, the card's first impression. Regular: the display size, for a long name.","large"],
+   ["depth","Scroll depth",["lift","none"],["Words lift away","Off"],"Words lift away: as the card scrolls, the hero's words rise faster than the picture and fade (the shared Parallax look: still under Reduce Motion). Off: the words scroll with the picture.","lift"],
    ["listen","Listen button",["true","false"],["Shown","Hidden"],"The compact Listen pill in the hero's actions row: it plays the card's first audio guide (Unity's Audio Guide › Hero Chip).","true"]],
  "status":[["look","Look",["scale","ring"],["Scale","Ring"],"Scale: the five steps in order of damage, this place's marked by its edge and a check. Ring: four arcs that count what survives (Lost: an empty ring), its word beside it. Never a percentage, never colour alone.","scale"]],
- "quick_facts":[["look","Look",["grid","chips","big"],["Grid","Chips","Big numbers"],"Grid: label / value pairs on hairlines. Chips: one pill per fact. Big numbers: the numbers large (they count up once).","grid"],
+ "quick_facts":[["look","Look",["rows","grid","chips","big"],["Rows","Grid","Chips","Big numbers"],"Rows: one fact a row on hairlines, its label at the start and its value (the display face) at the end, a long value under its label, never broken. Grid: label / value pairs in two columns. Chips: one pill per fact. Big numbers: the numbers large (they count up once).","rows"],
    ["cat","Show category",["no","cat","catlevel"],["No","Category","Category and level"],"Adds the point's category (and its level on the wall) as the first fact.","no"]],
- "actions":[["look","Look",["pills","circles","sticky"],["Pill row","Circles","Sticky"],"Sticky: the first button is pinned at the card's foot (Card Controls › Sticky Action decides where it shows).","pills"]],
+ "actions":[["look","Look",["pills","circles","sticky"],["Main and quiet","Circles","Sticky"],"Main and quiet: the first action the one main button across the block, the others quiet (tonal) two by two. Circles: icon buttons with their words, the first the main one. Sticky: the first button is pinned at the card's foot (Card Controls › Sticky Action decides where it shows).","pills"]],
  "story":[["preview","Preview",["auto","custom"],["Automatic","Custom"],"Automatic: the page's first picture, an eyebrow right above the title, the title and the first text, cut at half the card with a fade (the title is never cut). Custom: the rows the marker picks.","auto"],
    ["layout","Page layout",["scroll","chapters"],["One scroll","Chapters"],"Chapters: one chapter at a time, a chapter starting at each Heading in the Chapter style, with Previous / Next and \"Chapter 1 of 3\". Nothing turns by itself.","scroll"],
    ["starts","Starts with",["magazine","short","empty"],["Story -- magazine","Story -- short","Empty"],"A template: its rows are COPIED into a new story, which then owns them. Patterns, unlike templates, stay linked.","magazine"],
@@ -212,21 +214,28 @@ function blockSays(b,lang){var w=kindWords(b),x=function(o){return wordIn(o,lang
   if(k==="video")return{cap:x((b.c&&b.c.cap)||(dc.video||{}).cap).replace(/\s*·\s*\d+:\d+\s*$/,"")};
   if(k==="audio_guide")return{cap:x((b.c&&b.c.cap)||(dc.audio||{}).cap).replace(/\s*·\s*\d+:\d+\s*$/,"")};
   return{}}
+/* a Story the visitor left half read shows Continue reading (4.3 › Story › Continue reading: On), its one row in place of the Open Row */
+function storyResumes(b){return b.kind==="story"&&kopt("story","resume")==="true"}
 var KPREV={
  "status":function(b){var sw=kindWords(b,"status");var lk=kopt("status","look");return conditionHtml(sw.step,lk,lk==="ring"?sw.year||"":"")},
  "quick_facts":function(b){var lk=kopt("quick_facts","look"),cat=kopt("quick_facts","cat"),qw=kindWords(b,"quick_facts"),f=(qw.facts||[]).map(function(x){return[L(x[0]),L(x[1])]});
    if(cat!=="no"&&qw.cat)f.unshift([TXT("facts_category"),L(qw.cat)+(cat==="catlevel"?" · "+TXT("facts_level_demo"):"")]);
    if(lk==="chips")return '<div class="qchips">'+f.map(function(x){return'<span><small>'+esc(x[0])+'</small>'+esc(x[1])+'</span>'}).join("")+'</div>';
    if(lk==="big")return '<div class="qbig"><div><b>c. 1500</b><small>'+esc(f[f.length-2][0])+'</small></div><div><b>1755</b><small>'+esc(f[f.length-1][0])+'</small></div>'+(cat!=="no"?'<div class="wide"><small>'+esc(f[0][0])+'</small>'+esc(f[0][1])+'</div>':"")+'</div>';
+   if(lk==="rows")return '<div class="qf qf--rows">'+f.map(function(x){return'<div class="qf__row"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join("")+'</div>';
    return '<div class="qf">'+f.map(function(x){return'<div><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b></div>'}).join("")+'</div>'},
+ /* Actions (P6.2): every button the Button / Icon button component; one main (the accent, L, across the block), the quiet ones tonal two by
+    two, so no action ever wraps alone; Circles: icon buttons with their words (the first the main one); Sticky: the main Button L */
  "actions":function(){var lk=kopt("actions","look"),a=[["pin",TXT("locate_label")],["bookOpen",L(T("Read the story","Ler a história"))],["chat",L(T("Share","Partilhar"))]];
-   if(lk==="circles")return '<div class="acirc">'+a.map(function(x){return'<button type="button"><i>'+sicon(x[0],20)+'</i><span>'+esc(x[1])+'</span></button>'}).join("")+'</div>';
-   if(lk==="sticky")return '<div class="asticky"><button type="button">'+TXH("show_on_wall_button")+'</button><small>'+esc(L(T("Pinned at the card's foot (Card Controls › Sticky Action).","Fixo no fundo do cartão (Card Controls › Sticky Action).")))+'</small></div>';
-   return '<div class="apills">'+a.map(function(x,i){return'<button type="button" class="'+(i===0?"focal":"")+'">'+sicon(x[0],16)+esc(x[1])+'</button>'}).join("")+'</div>'},
- "story":function(b){var custom=(b.preview&&b.preview!=="inherit"?b.preview:kopt("story","preview"))==="custom",res=kopt("story","resume")==="true";
-   var h=custom?'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3>'+renderEl("pull_quote",defStyle("pull_quote"),{},0,true):
-     storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+esc(L(DEMO.title))+'</h3><p class="capfade">'+esc(L(DEMO.lede))+'</p>';
-   return h+(res?'<div class="resume"><button type="button" data-go="story">'+TXH("story_resume")+' &#8250;</button><small>'+esc(L(T("You stopped at Two centuries of additions","Parou em Dois séculos de acrescentos")))+'</small></div>':"")},
+   if(lk==="circles")return '<div class="acirc">'+a.map(function(x,i){return compHtml("iconButton",{icon:x[0],label:x[1],size:"l",kind:i?"":"main"})}).join("")+'</div>';
+   if(lk==="sticky")return '<div class="asticky">'+compHtml("button",{label:TXT("show_on_wall_button"),icon:"pin",size:"l",width:"full"})+'<small>'+esc(L(T("Pinned at the card's foot (Card Controls › Sticky Action).","Fixo no fundo do cartão (Card Controls › Sticky Action).")))+'</small></div>';
+   return '<div class="apills">'+a.map(function(x,i){return compHtml("button",{label:x[1],icon:i?"":x[0],kind:i?"tonal":"main",size:i?"s":"l",width:"full"})}).join("")+'</div>'},
+ /* the Story (P6.2, M9): one row while the visitor has a story half read, the Button "Continue reading · N min left" (the pill only: the
+    Open Row leaves, storyResumes); its title's hyphenated words never break (typeNoBreak: "beira-rio") */
+ "story":function(b){var custom=(b.preview&&b.preview!=="inherit"?b.preview:kopt("story","preview"))==="custom",ti=typeNoBreak(esc(L(DEMO.title)));
+   var h=custom?'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3>'+renderEl("pull_quote",defStyle("pull_quote"),{},0,true):
+     storyPic()+'<div class="bt bt--stories">'+esc(L(UI.where))+'</div><h3>'+ti+'</h3><p class="capfade">'+esc(L(DEMO.lede))+'</p>';
+   return h+(storyResumes(b)?'<div class="resume">'+compHtml("button",{label:TXT("story_resume")+" · "+fmt(TXT("story_resume_left"),minsOf(b)),kind:"tonal",icon:"bookOpen",attrs:' data-go="story"',hook:"resume__go"})+'</div>':"")},
  "timeline":function(b){var tw=kindWords(b,"timeline"),ev=(tw.events||[]).slice(),now=kopt("timeline","now")==="true",pics=kopt("timeline","pics")==="true";
    if(now&&tw.now)ev.push([TXT("timeline_now"),tw.now,"media:paco_gallery_2"]);
    if(kopt("timeline","look")==="vertical")return '<div class="tl">'+ev.map(function(e){return'<div><b>'+esc(e[0])+'</b><span>'+esc(L(e[1]))+'</span></div>'}).join("")+'</div>';
@@ -261,10 +270,12 @@ var KPREV={
  "nav_contents":function(){var runs=cardRuns(),ev=kopt("nav_contents","rows")==="every",tk=kopt("nav_contents","ticks")==="true";
    return '<div class="cblock">'+(ev?D.poi.card.slice(0,6).map(function(b,j){return'<div>'+esc(kindName(b.kind))+(tk&&j<2?' <em>&#10003;</em>':"")+'</div>'}).join(""):runs.map(function(r,k){return'<div><b>'+esc(L(r.sec.name))+'</b> <span>'+esc(fmt(TXT("nav_contents_section_read"),tk&&k===0?1:0,r.blocks.length))+'</span></div>'}).join(""))+'</div>'}};
 on("blockPreviewHtml.answer",function(b,i){var bd=D.card.blockDefs[b.kind]||{},f=KPREV[b.kind];if(b.tap==="page"&&nestHasBlock(b))b=Object.assign({},b,{tap:"orow"});
+  /* the Header is the card's hero (cardScreen), never an item of the body: no empty item under it (P6.2) */
+  if(b.kind==="header")return"";
   if(b.kind==="practical_info"||b.kind==="inline"||!f)return;
   var m=effectResolve({look:b.enter==="family"?D.blocks.family:b.enter}),page=bd.page&&(b.tap==="page"||b.tap==="orow"),h=f(b);
   /* the Open Row: its component (components/card.js), the block's own look (Plain, Nudge, Shine) or the card's (4.6) */
-  var or=page?compHtml("openRow",{label:openWords(b),look:b.orow,attrs:b.tap==="orow"?' data-go="'+(b.kind==="story"?"story":b.kind==="gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'"':""}):b.tap==="expand"?compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"}):"";
+  var or=page&&!storyResumes(b)?compHtml("openRow",{label:openWords(b),look:b.orow,attrs:b.tap==="orow"?' data-go="'+(b.kind==="story"?"story":b.kind==="gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'"':""}):b.tap==="expand"?compHtml("openRow",{label:TXT("open_row_expand"),kind:"expand"}):"";
   h=blockLabelHtml(b)+h;var nest=nestedRowsHtml(b);
   var go=b.tap==="page"?' data-go="'+(b.kind==="story"?"story":b.kind==="gallery"?"gallery":"kpage")+'" data-kind="'+esc(b.kind)+'"':b.tap==="expand"?" data-expand":"";
   var inner='<div class="bprev'+(b.tap==="page"?" tap":"")+(b.tap==="expand"?" expand":"")+'"'+go+'>'+h+or+nest+'</div>';
@@ -273,9 +284,13 @@ on("blockPreviewHtml.frame",function(h,b){return frameOf(b,h)});
 function frameOf(b,h){var fr=(D.card.blockDefs[b.kind]||{}).frame;return fr&&fr!=="normal"&&D.card.secCfg.look==="cards"?h.replace('class="bprev','class="bprev ts-frame ts-frame--frame-'+fr):h}
 /* a block whose kind is not offered leaves every card */
 on("cardRuns.runs",function(runs){return runs.map(function(r){return{sec:r.sec,blocks:r.blocks.filter(function(b){return(D.card.blockDefs[b.kind]||{}).offered!==false})}})});
-/* the hero: its look, words on the picture, motion, the Listen pill */
+/* the hero: its look, words on the picture, motion, the Listen pill. P6.2: its slow drift is a use of the shared looks (Slow Zoom, Pan:
+   effectResolve), so its form decides (both are still under Calm and Reduced: "none", the picture at rest); Unity: the RawImage's uvRect tween */
+function heroMotion(){var m=kopt("header","motion");if(m==="none")return"none";var r=effectResolve({look:m==="zoom"?"self_zoom":"self_pan"});return!r||r.fx.form==="still"?"none":m}
 on("cardScreen.html",function(h){var d=document.createElement("div");d.innerHTML=h;var hero=d.querySelector(".hero");
-  if(hero){var lk=kopt("header","look"),w=hero.querySelector(".w");hero.classList.add("hl-"+lk,"hw-"+kopt("header","words"),"hm-"+(motionOf("ambient loop")!=="play"?"none":kopt("header","motion")));
+  if(hero){var lk=kopt("header","look"),w=hero.querySelector(".w"),hm=heroMotion();hero.classList.add("hl-"+lk,"hw-"+kopt("header","words"),"hm-"+hm,"ht-"+kopt("header","title"),"hd-"+kopt("header","depth"));if(hm==="none")hero.classList.add("fx-still");
+    /* P6.2: the eyebrow is the Type roles' eyebrow (its Small labels option), the era's digits on the numerals face */
+    var ey=w&&w.querySelector("small");if(ey){ey.className=compCls("type",["eyebrow"],{hook:"hero__eyebrow"});ey.innerHTML=ey.innerHTML.replace(/\d+/g,'<span class="hero__num">$&</span>')}
     if(lk==="text")hero.style.backgroundImage="none";
     if(lk==="split")hero.insertAdjacentHTML("afterbegin",'<div class="hsplit"><span style="background-image:url('+mediaSrc("media:paco_before_1755")+')">'+compHtml("badge",{text:TXT("header_then"),tag:true,glass:true})+'</span><span style="background-image:url('+mediaSrc("media:paco_gallery_2")+')">'+compHtml("badge",{text:TXT("header_now"),tag:true,glass:true})+'</span></div>');
     if(lk==="spotlight")hero.style.backgroundSize=(+kopt("header","zoom")*100)+"%";
@@ -289,7 +304,10 @@ on("modelSig.before",function(cx){var keep=ui.view,pk=ui.pageKind,look=D.card.se
   if(sigWant(/D\.card\.ctl\.viewer/)){viewAs("viewer");x+=viewerScreen()}
   if(sigWant(/D\.card\.secCfg\.(glass|rim)|frame/)){D.card.secCfg.look="cards";viewAs("main");x+="#cards#"+demoCardScreen();D.card.secCfg.look=look}
   if(sigWant(/D\.card\.secCfg\.divSec/)){var st=pv("D.card.secCfg.start");viewAs("main");scopeSet("D.card.secCfg.start","fade",{fill:false});x+="#fade#"+cardScreen();scopeSet("D.card.secCfg.start",st,{fill:false})}
-  if(sigWant(/D\.card\.ctl\.term/)){x+="#gloss#"+gloss("[[Torreão]] [[Torreão]]");ui._gseen={}}viewAs(keep);ui.pageKind=pk;cx.pages=x});on("modelSig.sig",function(s,cx){return s+cx.pages});
+  if(sigWant(/D\.card\.ctl\.term/)){x+="#gloss#"+gloss("[[Torreão]] [[Torreão]]");ui._gseen={}}
+  /* the Story's Open Row (its look) shows while nothing is half read: drawn with Continue reading Off (P6.2: On, the pill stands in its place) */
+  if(sigWant(/blockDefs\.story\.(orow|tap)|D\.card\.ctl\.orow/)){var rs=D.card.blockDefs.story.o.resume,sb=D.poi.card.filter(function(b){return b.kind==="story"})[0];D.card.blockDefs.story.o.resume="false";try{if(sb)x+="#storyrow#"+blockPreview(sb,0)}finally{D.card.blockDefs.story.o.resume=rs}}
+  viewAs(keep);ui.pageKind=pk;cx.pages=x});on("modelSig.sig",function(s,cx){return s+cx.pages});
 var FOCUS8={s5viewer:["viewer",".viewer .vtop"],s5player:["kpage",".vplayer"],s5chip:["main",".hero"]};Object.keys(FOCUS8).forEach(function(k){FOCUS[k]=FOCUS8[k]});
 ed.addEventListener("toggle",function(e){var d=e.target;if(!d.dataset||d.dataset.fo!=="s5player"||!d.open)return;ui.pageKind="video"},true);
 /* block thumbnails: the kind's own preview, where it has one */

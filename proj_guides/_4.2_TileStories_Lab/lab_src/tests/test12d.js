@@ -104,10 +104,11 @@ const LAB = path.join(__dirname, '..');
   tsec('label');
 
   // ---------- [openrow] M8 ----------
-  await demo();
+  // P6.2: a Story the visitor left half read shows Continue reading in place of its Open Row (test12e [story]); its Open Row is read with it Off
+  await R('D.card.blockDefs.story.o.resume="false";""'); await demo();
   const or = await J(`(function(){var k=ph.getBoundingClientRect().width/ph.offsetWidth;return LAB.demoCard.map(function(b){var e=scr.querySelector('[data-ref="b:'+b.id+'"] .bprev > .ts-openrow');if(!e)return null;var d=BLOCK_KIND[b.kind],w=e.querySelector(".ts-openrow__words"),ic=e.querySelector(":scope > .ts-icon, :scope > .ts-openrow__mark");
     return{kind:b.kind,words:w&&w.textContent,want:d.openKey?fmt(TXT(d.openKey),b.kind==="gallery"?4:0):L(UI.open),h:Math.round(e.getBoundingClientRect().height/k),own:!!ic&&ic!==w,still:ic?getComputedStyle(ic).animationName:""}}).filter(Boolean)})()`);
-  const gOk = await click(`[data-ref="b:${await bid('gallery')}"] .bprev > .ts-openrow`); const gv = await R('ui.view');
+  const gOk = await click(`[data-ref="b:${await bid('gallery')}"] .bprev > .ts-openrow`); const gv = await R('ui.view'); await R('D.card.blockDefs.story.o.resume="true";""');
   ok('[openrow] M8: each Open Row says its kind\'s words (Read the story, See all 4 pictures, …), 44 pt or more, its arrow its own element and still under Reduce Motion; a real click on the Gallery\'s opens the gallery',
     or.length >= 10 && or.every(o => o.words === o.want && o.h >= 44 && o.own && o.still === 'none') && or.some(o => o.words === 'See all 4 pictures') && or.some(o => o.words === 'Read the story') && gOk && gv === 'gallery', { or: or.map(o => [o.kind, o.words, o.h, o.own, o.still]), gv });
   tsec('openrow');
@@ -175,11 +176,12 @@ const LAB = path.join(__dirname, '..');
   tsec('audio');
 
   // ---------- [nest] call 68 ----------
-  await prof('premium', 'light', 'en', 'm'); await demo(); const sto = await at('story');
+  // the Story's opener is its Open Row with Continue reading Off (P6.2: with it On, the Continue reading Button, test12e [story])
+  await prof('premium', 'light', 'en', 'm'); await R('D.card.blockDefs.story.o.resume="false";""'); await demo(); const sto = await at('story');
   const n0 = await J(`(function(){var e=scr.querySelector('${sto}');return{nest:!!e.querySelector('[data-nest="knowledge_check"] .kq'),whole:e.querySelector(".bprev").hasAttribute("data-go"),orow:!!e.querySelector('.bprev > .ts-openrow[data-go="story"]')}})()`);
   await click(`${sto} [data-nest] .blabel`); const v1 = await R('ui.view');
   await click(`${sto} [data-nest] .ts-choice__opt:nth-child(2)`); const v2 = await R('ui.view'); const marked = await J(`!!scr.querySelector('${sto} [data-nest] .ts-choice__opt--wrong')`);
-  await click(`${sto} .bprev > .ts-openrow`); const v3 = await R('ui.view');
+  await click(`${sto} .bprev > .ts-openrow`); const v3 = await R('ui.view'); await R('D.card.blockDefs.story.o.resume="true";""');
   ok('[nest] call 68: the Story embeds the Knowledge Check; a real tap on its label and on an answer never opens the Story\'s page (the answer marked); only the Story\'s Open Row opens it',
     n0.nest && !n0.whole && n0.orow && v1 === 'democard' && v2 === 'democard' && marked && v3 === 'story', { n0, v1, v2, marked, v3 });
   ok('[nest] the build: the tree passes; a block nested three deep fails it, named (pt9: 3 levels, allowed 2); a story layout embedding a story fails it',

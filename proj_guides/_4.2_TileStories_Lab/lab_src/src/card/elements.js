@@ -14,7 +14,8 @@ function renderEl(kind,style,c,i,still){var a={kind:kind,style:style,c:c,i:i,sti
    case"lede":h='<p class="el-lede'+size+al+'">'+esc(C(c,"text",DEMO.lede))+'</p>';break;
    case"paragraph":h='<p class="el-par'+(o.dropcap==="on"?" dropcap":"")+'">'+gloss(C(c,"text",DEMO.paragraph))+'</p>';break;
    case"callout":var ti=C(c,"title",DEMO.ctitle),tx=C(c,"text",DEMO.ctext);
-     if(o.calltap==="flip"&&!still)h='<div class="flip" data-flip><div class="in2"><div class="fc"><b>'+esc(TXT("fun_fact_label"))+'</b><p>'+esc(tx)+'</p></div><div class="bc"><b>'+esc(ti)+'</b><p>'+esc(C(c,"back",DEMO.back))+'</p></div></div></div>';
+     /* the Fun Fact (P6.2): its cue on the front (the turn icon and the hint), the back on its own plate; Turn: over (scale X) or a cross-fade */
+     if(o.calltap==="flip"&&!still)h='<div class="flip flip--'+(o.turn||"scale")+'" data-flip role="button" tabindex="0" aria-pressed="false"><div class="in2"><div class="fc"><b>'+esc(TXT("fun_fact_label"))+'</b><p>'+esc(tx)+'</p><span class="flip__cue">'+uiIcon("turn")+'<span>'+esc(TXT("fun_fact_hint"))+'</span></span></div><div class="bc"><b>'+esc(ti)+'</b><p>'+esc(C(c,"back",DEMO.back))+'</p><span class="flip__cue">'+uiIcon("turn")+'</span></div></div></div>';
      else h='<div class="el-callout '+(o.tone||"neutral")+size+'"><b class="'+tone+'">'+esc(ti)+'</b><p>'+esc(tx)+'</p></div>';break;
    case"pull_quote":h='<blockquote class="el-quote '+(o.variant||"serif")+'"><q>'+esc(C(c,"text",DEMO.quote))+'</q><cite>'+esc(c.cite||DEMO.cite)+'</cite></blockquote>';break;
    case"list":var tag=o.marker==="numbers"?"ol":"ul",items=(c.items&&wordFor(c.items))||wordFor(DEMO.list);h='<'+tag+' class="el-list">'+items.map(function(x){return"<li>"+esc(x)+"</li>"}).join("")+'</'+tag+'>';break;
@@ -61,11 +62,12 @@ Object.assign(OPTDEF,{
  rotate:{l:"Visitor may turn it",v:["on","off"],vl:["On","Off"],h:"On: a drag turns the model (across in the card, both ways full screen). Off: it stands as set (its start yaw), and the hint says so."},
  zoom:{l:"Visitor may zoom",v:["on","off"],vl:["On","Off"],h:"On: the wheel or a pinch brings it closer (1x to 3x). On the wall it never zooms: the visitor walks closer (its wall look)."},
  code:{l:"Show colour code",v:["off","on"],vl:["Off","On"],h:"The #RRGGBB under each name. A swatch's colour is content, so it is not bound by the no-free-colour rule; its words keep 7:1."},
- swlayout:{l:"Layout",v:["row","grid"],vl:["Row","Grid"],h:"Grid: two columns, with each swatch's note."}});
-OPTS.heading=["tone","size","align","rule"];OPTS.pull_quote=["variant","tone"];OPTS.callout=["tone","size","cshape","calltap"];OPTS.picture=["width","frame","ratio","pictap","noimg"];
+ swlayout:{l:"Layout",v:["row","grid"],vl:["Row","Grid"],h:"Grid: two columns, with each swatch's note."},
+ turn:{l:"Turn",v:["scale","fade"],vl:["Turn over","Cross-fade"],h:"Tap to Flip only: how the card shows its other side. Turn over: it narrows to nothing and opens on the back (Unity: a scale X tween). Cross-fade: the back fades in over the front. Under Reduce Motion it always fades.",p:1}});
+OPTS.heading=["tone","size","align","rule"];OPTS.pull_quote=["variant","tone"];OPTS.callout=["tone","size","cshape","calltap","turn"];OPTS.picture=["width","frame","ratio","pictap","noimg"];
 OPTS.picture_pair=["width","frame","pptap"];OPTS.carousel=["layout","marks","width","frame"];OPTS.video=["width","frame","vtap"];OPTS.audio=["alook","speed","acap"];
 OPTS.model_3d=["fit","spin","rotate","zoom"];OPTS.hotspot=["pulse","pinlook"];OPTS.map=[];OPTS.swatches=["swsize","swlayout","code"];
-var ODEF={pinlook:"plate",tone:"neutral",align:"start",cshape:"box",ratio:"auto",pictap:"viewer",noimg:"hide",frame:"rect",pptap:"viewer",marks:"dots",width:"inset",vtap:"here",speed:"narration",acap:"on",fit:"yaw",rotate:"on",zoom:"on",code:"off",swlayout:"row"};
+var ODEF={pinlook:"plate",turn:"scale",tone:"neutral",align:"start",cshape:"box",ratio:"auto",pictap:"viewer",noimg:"hide",frame:"rect",pptap:"viewer",marks:"dots",width:"inset",vtap:"here",speed:"narration",acap:"on",fit:"yaw",rotate:"on",zoom:"on",code:"off",swlayout:"row"};
 Object.keys(D.blocks.styles).forEach(function(k){(D.blocks.styles[k]||[]).forEach(function(st){(OPTS[k]||[]).forEach(function(o){if(st.o[o]==null)st.o[o]=ODEF[o]!=null?ODEF[o]:OPTDEF[o].v[0]});if(st.o.pictap==="none"&&k==="picture"&&st.id==="st16")st.o.pictap="viewer"})});
 (D.blocks.styles.carousel||[]).forEach(function(st){st.o.width="bleed"});(D.blocks.styles.pull_quote||[]).forEach(function(st){st.o.tone="family"});
 D.blocks.styles.title[0].o.size="l";D.blocks.styles.lede[0].o.size="l";

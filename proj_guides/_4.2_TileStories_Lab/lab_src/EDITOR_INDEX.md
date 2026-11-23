@@ -1,7 +1,29 @@
-# The TileStories Editor index (version 2.12.0, the blocks' shared rules, 2026-11-23)
+# The TileStories Editor index (version 2.13.0, the About blocks designed anew, 2026-11-23)
 
 The map of the merged TileStories Editor: every tab, section and row, with one home each.
 Use it before you add anything to the Editor. Each thing has exactly one home. Every other place shows it as a reference with "Edit ›".
+
+**Version 2.13.0** (2026-11-23) records round P6.2 (the About blocks designed anew: Header, Inline, Story, Quick Facts, Actions), with
+three rows added on 4.3, one value added and one default changed, two labels renamed and no node moved:
+- **4.3 Blocks › Header** gains **Title** (Large, the default / Regular): the place's name on the hero size or the display size; and
+  **Scroll depth** (Words lift away, the default / Off): as the card scrolls, the hero's words rise faster than the picture and fade (the
+  shared Parallax look of 4.4, still under Reduce Motion). Hero motion's drift is the shared Pan / Slow Zoom look (4.4), still under
+  Calm and Reduce Motion. Unity: `HeaderBlockView.titleSize`, `.scrollDepth` (PROPOSED).
+- **4.3 Blocks › Element looks › Callout** gains **Turn** (Turn over, the default / Cross-fade), shown on a style whose Interaction is Tap
+  to Flip: how the Fun Fact shows its back (a scale X 1 -> 0 -> 1 with the faces swapped at its middle, or a cross-fade; under Reduce
+  Motion always a fade; never a 3D turn). The front shows the cue (the turn icon and the word `fun_fact_hint`, 8.3); the back sits on its
+  own plate. Unity: `CalloutElement.turn` (PROPOSED).
+- **4.3 Blocks › Quick Facts › Look** gains **Rows**, the new default (one fact a row on hairlines, its label at the start, its value in
+  the display face at the end; a long value moves under its label, never breaks); Grid, Chips and Big numbers stay.
+- **4.3 Blocks › Actions › Look:** Pill row is renamed **Main and quiet** (one main Button across the block, the others tonal two by two:
+  no action wraps alone); Circles draws Icon buttons with their words; Sticky the main Button L.
+- No row: the Story's preview shows one row while the visitor has the story half read, the Button "Continue reading · N min left" (the
+  word `story_resume_left`, 8.3), in place of its Open Row (4.3 › Story › Continue reading On / Off decides, as before); a title's
+  hyphenated word never breaks (the Type roles' rule, 1.2); the hero's eyebrow is the Type roles' eyebrow with the era's digits on the
+  numerals face; the demo card draws no empty item under its Header.
+- **1.2 Design system › UI icons** gains **turn** (the Fun Fact's cue). Button and Icon button are now used by Actions and the Story
+  (Used by N blocks).
+- Every new row's ▶: that block in view, ringed (`blockRowDemo`); Turn the Inline block.
 
 **Version 2.12.0** (2026-11-23) records round P6.1 (the blocks' shared rules) and call 68 (blocks compose blocks), with two rows added on
 every block of 4.3, one table widened on 4.3 and no node moved:

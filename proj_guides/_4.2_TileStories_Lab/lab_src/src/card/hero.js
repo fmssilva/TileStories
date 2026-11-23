@@ -8,7 +8,7 @@ on("cardScreen.html",function(h){if(typeof inDemoCard!=="undefined"&&inDemoCard)
 function heroH(){var H=devH();if(devLand())return 300;return Math.max(220,H-stopTop(ui.stop==="peek"||ui.stop==="closed"?"half":ui.stop))}
 function barAfterHero(){var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(!nb||ui.view!=="main"||!c.on||c.showFrom!=="hero"||ui.stop==="peek"||ui.stop==="closed")return;
   var hero=scr.querySelector(".hero"),past=hero?scr.scrollTop>hero.offsetHeight-140:true;if(!past)nb.style.display="none";else if(D.poi.card.length>=c.minBlocks&&D.card.sections.filter(shownOnBar).length>=2)nb.style.display=""}
-on("renderPhone.after",function(keep){fitHero();heroPaint();barAfterHero();editorTools()});
+on("renderPhone.after",function(keep){fitHero();heroPaint();barAfterHero();heroDepth();editorTools()});
 /* ----- guidance round 16b: a point's own picture, a crop of the wall painting around that point (the developer: the Torreão, the Terreiro
    do Paço and the Tagus showed the Ribeira's hero). D.poi.hero.crop = {wall, at (the wall's point), h (the crop's height, a fraction of the
    picture's, at most), w (the crop's width, a fraction of the picture's, at most: 0.4, so a short hero at Half still shows its point and
@@ -33,6 +33,14 @@ function heroPaint(h){h=h||scr.querySelector(".hero");if(!h||ui.view!=="main"&&u
 /* the pictures the teaser shows one after another: the palace's four; a point drawn as a crop keeps its own */
 function heroPics(){return heroCropOf()||ui.m&&ui.m.poi&&ui.m.poi!=="painting"?[mediaSrc(D.poi.hero.pic)]:[mediaSrc(D.poi.hero.pic),mediaSrc("media:paco_gallery_1"),mediaSrc("media:paco_gallery_3"),mediaSrc("media:paco_gallery_2")]}
 scr.addEventListener("scroll",barAfterHero,{passive:true});
+/* ----- P6.2: the Header's depth (4.3 › Header › Scroll depth: Words lift away): as the card scrolls, the hero's words rise faster than the
+   picture, by the shared Parallax look's factor, and fade out over the hero's first 60 %; still under Reduce Motion (the look's Reduced
+   form), so nothing moves but the scroll. Unity: the words' VisualElement translate and opacity from the ScrollView's value ----- */
+function heroDepth(){var h=scr.querySelector(".hero"),w=h&&h.querySelector(".w");if(!w)return;
+  var f=h.classList.contains("hd-lift")?effectResolve({look:"parallax"}):null,s=f&&f.fx.form!=="still"?Math.max(0,scr.scrollTop):0;
+  if(!s){w.style.transform="";w.style.opacity="";return}var k=Math.min(1,s/Math.max(1,h.offsetHeight*.6));
+  w.style.transform="translateY("+(-s*f.factor).toFixed(1)+"px)";w.style.opacity=(1-k).toFixed(3)}
+scr.addEventListener("scroll",heroDepth,{passive:true});
 /* ----- a change redraws in place: the hero keeps its height, what was on screen stays shown, the scroll stays ----- */
 function fitHero(){var hero=scr.querySelector(".hero");if(!hero||(ui.view!=="main"&&ui.view!=="democard"))return;
   if(ui.heroH){hero.style.transition="none";hero.style.height=ui.heroH+"px";void hero.offsetHeight;hero.style.transition=""}

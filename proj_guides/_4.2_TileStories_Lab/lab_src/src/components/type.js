@@ -10,6 +10,9 @@ var KIT_TYPE={display:T("Lisbon, 1700","Lisboa, 1700"),title:T("Twin-tower churc
   emptyT:T("Nothing saved yet","Ainda nada guardado"),emptyL:T("Tap the heart on a place to keep it here.","Toque no coração de um lugar para o guardar aqui."),explore:T("Explore the wall","Explorar a parede")};
 var TYPE_ROLES=[["display","Display · 28"],["title","Title · 24"],["heading","Heading · 20"],["body","Body · 16"],["label","Label · 16 bold"],["chip","Chip · 15"],["caption","Caption · 14"],["eyebrow","Eyebrow · 13"],["labelCaps","Label caps · 13 bold, tracked"],["stat","Stat · 34"],["ornament","Ornament · 64"]];
 
+/* a word joined by a hyphen never breaks at its hyphen ("beira-rio", "Sé-Catedral"): the Type roles' rule for every title; takes escaped
+   text, returns it with each such word in a no-break span (Unity: TextCore's <nobr> tag) */
+function typeNoBreak(h){return String(h).replace(/[^\s<>&;]+(?:-[^\s<>&;]+)+/g,'<span class="ts-type--nobr">$&</span>')}
 /* ----- Type roles ----- */
 componentDef("type",{name:"Type roles",family:"type",cls:"ts-type",unity:"LineElement (ts-el-title / -eyebrow / -heading / -lede) and the theme's --ts-size-* tokens",
   options:[{key:"eyebrow",label:"Small labels",values:["caps","sentence"],labels:["Capitals","Sentence case"],def:{premium:"caps",playful:"sentence"},varies:"design",

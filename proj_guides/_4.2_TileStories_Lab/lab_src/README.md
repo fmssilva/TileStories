@@ -909,14 +909,30 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
     `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
     ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
+    `tests/test12e.js` (about 3 min): merge P6.2, the About blocks designed anew, on the real card and the demo card by real input
+    (`card/blocks.js`, `card/hero.js`, `card/elements.js`, `card/demo-card.js`, `phone/shell.js`, `components/type.js`,
+    `tools/block_check.js`): [ratchet] Actions, Inline and Story at 0 literals and 0 re-implemented parts; [header] the title on the hero
+    size (Large) and the display size (Regular, its control), the eyebrow's digits on the numerals face, the drift playing with motion on
+    and still under Calm and Reduce Motion, a real wheel lifting the words away (never under Reduce Motion nor with Scroll depth Off, its
+    control), no empty item under the demo card's Header; [inline] the Fun Fact's cue (icon and hint, 4.5:1 on its plate), the back on its
+    own plate, a real click turning it by scale X (no 3D, the faces swapped at the middle, aria-pressed) and back, Cross-fade (its control
+    on the Flip Card style) and Reduce Motion fading it; [story] one row, the Button "Continue reading · N min left" (EN, PT) with no Open
+    Row, a real click opening the story, "beira-rio" on one line in the four looks, Continue reading Off bringing the Open Row back;
+    [facts] Rows in PT at text L in the four looks, every value on one line, the values' ends and the labels' starts lined up, Grid by its
+    control; [actions] one main button across the block, the quiet ones side by side and each on one line, EN and PT at text L in the four
+    looks, Circles on the Icon button; [names] no English place name on PT (Compare's two looks, Related's two looks, Neighbours, the
+    Compare page), Compare in Playful dark at full strength once its entrance has played. `MUTATE=1` or one of
+    `header|inline|story|facts|actions|names` (the drift ignores its look's form; the turn never scales; the Story keeps its Open Row;
+    Rows drawn as the old grid; the actions stacked; the places' PT names in English) turns each section red.
     `tests/test12d.js` (about 2 min): merge P6.1, the blocks' shared rules on the demo card by real input (`blocks/registry.js`,
     `card/blocks.js`, `card/controls.js`, `card/pages.js`, `media/gallery.js`, `phone/shell.js`, `world/world.js`, `tools/block_check.js`):
     [names] no key and no Editor name on the phone, EN and PT (Up next, a page's top bar after a real click, its chips, Contents' rows);
-    [label] the label row's Auto / None / Own words by their controls; [openrow] each kind's Open Row words, 44 pt, the arrow its own
-    element still under Reduce Motion, the Gallery's opens it; [strip] a real wheel snaps the Timeline's strip to the inset, the Gallery's
+    [label] the label row's Auto / None / Own words by their controls; [openrow] each kind's Open Row words (the Story's read with Continue
+    reading Off: with it On the Story shows its Continue reading Button instead, test12e), 44 pt, the arrow its own element still under
+    Reduce Motion, the Gallery's opens it; [strip] a real wheel snaps the Timeline's strip to the inset, the Gallery's
     dots follow; [chosen] Poll, Feedback (thumbs and stars), See more / See less, Collect leave their state, one question role; [scale]
     the step bar (Lost 5, Damaged 3) and the marker's outline from the same steps; [audio] the empty bar's own track, 3:1 against the fill
-    in the four looks, Play grows it; [nest] (call 68) a tap in the Story's embedded quiz never opens the Story, its Open Row does; the
+    in the four looks, Play grows it; [nest] (call 68) a tap in the Story's embedded quiz never opens the Story, its Open Row does (Continue reading Off); the
     build's [nest] on copies. `MUTATE=1` or one of `names|label|openrow|strip|chosen|scale|audio|nest` turns each section red.
     `tests/test12c.js` (about 3 min; WebGL by SwiftShader): merge P6.0, round 23's High items on the demo card, by real input, and the P6
     row's build checks (`card/blocks.js`, `card/elements.js`, `world/wall.js`, `core/theme.js`'s `tapMoved`, `tools/block_check.js`,

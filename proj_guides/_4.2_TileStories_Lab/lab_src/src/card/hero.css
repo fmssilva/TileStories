@@ -18,3 +18,11 @@ header .lede,header nav.steps{display:none}header h1{font-size:calc(26px*var(--t
 .hero.hcrop.hm-panzoom,.hero.hcrop.hm-pan,.hero.hcrop.teasing{animation-name:herocrop}.hero.hcrop.hm-zoom{animation:none}
 @keyframes herocrop{from{background-position:var(--hx0) var(--hy)}to{background-position:var(--hx1) var(--hy)}}
 .ts-motion-reduced .hero.hcrop,.ts-motion-calm .hero.hcrop{animation:none}
+/* P6.2 the Header: the place's name on the hero size (Title: Large), the eyebrow the Type roles' (its Small labels option) on the
+   hero's ink, the era's digits on the numerals face (the body face slashes its zero), the line one step quieter; the words lift away with
+   the scroll (card/hero.js heroDepth: the inline transform and opacity are the scroll's, never a look's) */
+.hero.ht-large .w h2{font-size:var(--ts-size-hero-narrow);line-height:1.02;margin:var(--ts-space-2) 0 var(--ts-space-2)}
+.hero .w .hero__eyebrow{color:var(--ts-on-scrim)}.hero.hl-text .w .hero__eyebrow,.hero.hl-text .w p{color:var(--ts-ink-2)}
+.hero .w .hero__num{font-family:var(--ts-font-numerals);font-variant-numeric:lining-nums}
+.hero .w p{color:var(--ts-on-scrim-2)}
+.hero.hd-lift .w{will-change:transform,opacity}

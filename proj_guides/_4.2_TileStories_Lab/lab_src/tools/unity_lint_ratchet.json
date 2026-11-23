@@ -7,11 +7,8 @@
   "transform: translate (use the translate property)": 1
  },
  "src/card/card-base.css": {
-  "3D rotate": 2,
   "conic-gradient": 1,
-  "filter drop-shadow/brightness/saturate": 2,
-  "perspective": 1,
-  "preserve-3d": 1
+  "filter drop-shadow/brightness/saturate": 2
  },
  "src/card/elements.css": {
   "transform: translate (use the translate property)": 1

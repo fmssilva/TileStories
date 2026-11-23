@@ -1,13 +1,7 @@
 {
- "literal": {
-  "actions": 2,
-  "inline": 1,
-  "story": 1
- },
+ "literal": {},
  "reuse": {
-  "actions": 7,
   "dialogue": 3,
-  "place_in_ar": 1,
-  "story": 2
+  "place_in_ar": 1
  }
 }

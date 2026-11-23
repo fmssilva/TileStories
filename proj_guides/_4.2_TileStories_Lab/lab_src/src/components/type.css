@@ -62,3 +62,5 @@
 .ts-state__art{display:grid;place-items:center}
 .ts-state--empty b{font:700 var(--ts-size-heading)/1.2 var(--ts-font-body)}
 .ts-state--empty p{margin:0 0 var(--ts-space-2);font:400 var(--ts-size-body)/1.5 var(--ts-font-body);color:var(--ts-ink-2)}
+/* a hyphenated word kept whole (typeNoBreak) */
+.ts-type--nobr{white-space:nowrap}
