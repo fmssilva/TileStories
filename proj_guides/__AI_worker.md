@@ -19,18 +19,12 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P6.7 (the FULL tier's reds: rerun alone, sort, fix), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P6.8 (the last FULL reds: the 4 lines, the slow frames, the 360 after the 3D; the safe cuts), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- P6.6 closed P6 (656dd52). The developer reviewed `design_review/blocks_7.html` and made call 83. Read it with calls 70, 73, 75, 77 and 79 to 82.
-- The FULL tier then ran alone on a git worktree of 656dd52, port 8643, for 3 h 29 min:
-  - the self-test was clean: ok=3055, bad=0, 8.0 min, peak 864 MB;
-  - **41 of the 123 test files were red.** The full set had not run since P5.
-
-**The run's output:** `scratchpad\full_out_656dd52\`
-- `full.json`: per file, pass, fail, the failed lines and any crash;
-- `full.txt`: the run's log.
+- P6.7 (07f8d84) brought 26 of the FULL tier's 41 reds to green and fixed three real bugs. Its report is in the merge plan's entry 84 and in `scratchpad\p67\` (`reds.md`, `HANDOFF.md`, `probe1.txt` to `probe6.txt`). Read them first.
+- The developer then made call 85. Read it with calls 83 and 84.
 
 **The PC (call 77 c, read first):** this is a 16 GB laptop, and the developer had to restart it twice when test runs grew to 8 GB.
 - One heavy process at a time: one Edge or Playwright run, never two.
@@ -38,75 +32,62 @@ GATE: Lab.
 - Before every timed run, check that free memory is over ~3 GB and the CPU is under ~40 %.
 - If a run gets close to its guard, stop it and say so. Do not wait it out.
 
-**This round adds no designs.** It makes the full tier green again and keeps it reliable. Same method as P6.5 B.1.
+**This round adds no designs.** It turns the last 15 reds green, so that P7 starts with the FULL tier green.
 
-### A · The 41 reds
-1. **Rerun each red file alone, on this tree** (the Lab on 8642). Only what is red alone counts. Write each file's result in `p67\reds.md`, as you go.
-2. **Sort each red that stays red into one of three kinds:**
-   - **The environment:** the worktree lacks files that git ignores, so the test failed there and passes here. Name each such file.
-   - **Stale:** the test points at a part that P6 moved, redrew or renamed. Update the selector or the expectation, and say what moved. Or retire the check, naming the test that already covers it.
-     - Retire only when a named check covers the same thing.
-     - No check is weakened to pass.
-   - **A real bug:** fix it at its owner, and say what was wrong in one line.
-3. **The 41 files, and what the run said:**
-   - **Crashed before their checks** (a control not found or not visible):
-     - test10a;
-     - test10m: Settings' `voice|azure-sonia-raquel`;
-     - test11m;
-     - test8k: a select, line 103;
-     - test9o: the `guide.music` row's label;
-     - test9p, line 225;
-     - test9w: a fill, line 222.
-   - **The Editor's tables, moved in P6:**
-     - test11n, test11o, test11p, test11t: 1.1's audience table, whose rows they no longer find;
-     - test9x [settings]: the foldouts' rows.
-   - **The voices:**
-     - test10n, test10p, test10q, test9x [voice]/[audit]: Sonia · Raquel's offer and the coverage;
-     - test10m.
-     - Check whether the recordings were in the worktree first: `voicebench/out-private` was copied, but `assets/media` and `assets/mascot` (ignored) were not.
-   - **The redrawn blocks:**
-     - test12c: reuse, audio, quiz, status;
-     - test12f: Compare's rows, still naming Lisbon Cathedral;
-     - test11d [reach-card]: Video play;
-     - test11y [album]: Collect;
-     - test12a: [3d] Starting angle reaching the three hosts, [360] a real drag.
-   - **The base signatures:** test11l [same]/[one] and test11s [same]. P6 is meant to change them, as in P5.0 and P6.5. Record the base again on this tree, and say so.
-   - **The guide and Azu:**
-     - test9sf, test9sg: Azu over the words after a quick step jump;
-     - test9da;
-     - test9f [the stage];
-     - test9h [room];
-     - test9v [written];
-     - test9z [chip];
-     - test9x [tap here];
-     - test11g [azu-place];
-     - test9b, test9ea, test9g, test9i, test9k;
-     - test8j, test8m, test8q, test8z.
-   - **Other:** test10f [list], the assets/ list.
+### A · The 4 lines (call 85 a: approved)
+1. P6.6's intro stride gave the Ribeira tour's 3D and 360 steps new intro lines in EN and PT: 4 lines, with no recording in the two Azure sets.
+2. **Approved spend: these lines only,** in Ryan · Duarte and Sonia · Raquel. That is 8 Azure renders, about 400 characters.
+   - Before you render, list the lines `voicebench/render.py` would render, with their characters, and write the list in `p68\render_plan.txt`.
+   - If the list holds more than 8 renders or more than 600 characters, stop and report it. Render nothing.
+   - No other generation: no ElevenLabs, no images, no other lines.
+3. Pack the sets again (`voicebench/pack.py`). Then test10m, test10n, test10p, test10q and test9x [voice] must pass alone.
+4. Never print or copy the keys. `render.py` reads them from where it already does.
 
-### B · A reliable FULL tier
-1. **The test copy needs the ignored files.** The Architect's FULL run makes a git worktree, and it copies only `keys.local.js` and `voicebench/out-private`. Add one list to the Lab of the local, ignored paths a test copy needs, for example `tests/local_paths.txt`, and say in the README how a copy uses it. Never list a key file's contents. Each path is copied, never committed.
-2. **The tier's time:** the full set took 209 min. List the ten slowest files with their times. Propose cuts, each naming the test that already covers it. Make no cut this round; they are a decision for the developer.
+### B · The slow frames (call 85 b)
+1. **Find what makes the page slow.** With the card's 3D or 360 in view, the headless page runs at 1–3 fps, and under 1 fps on the Lisbon panorama. P6.7's probe 5 showed that turning off backdrop-filter, hiding the canvases, or Calm doesn't change it.
+   - Trace one slow frame (Chrome's performance trace through Playwright, or a `PerformanceObserver` on long tasks).
+   - Name the owner of the cost.
+   - Fix it there if the fix is in the Lab. A visitor on a slow phone would feel the same frames.
+2. **The placement checks wait for the tour's own landing:** test9da, test9sf, test9sg, test11g, test9h, test9v and the wall bubbles in test9f, test9g, test9k and test9x [tap here].
+   - Each check waits for the event the tour sends when its scroll has landed, if there is one, and then measures. If there isn't one, add it at the tour's owner (`guide/autotour.js`, or wherever its scroll ends).
+   - A check that is still red after the landing is a real bug. Fix it at its owner: Azu's place, or `gdSolve`'s choice for the bubbles.
+3. **test12a [360]:** the 360's full screen never reports ready after the 3D's full screen. See `media/stage.js`, fix it at its owner, and say what held it.
+4. **test9f's 15-minute scene:** "Tap a marker" never shows. Find out why and fix it at its owner.
+
+### C · The quiz showcase at the written tour's end (call 85 c)
+- The quiz showcase is 499 px tall against 424 px of room above the What next? panel.
+- **Decision: the showcase's head must be in view,** its question and its answers whole, above the panel. The rest of the quiz may run under it, reached by scrolling.
+- Change where the tour stops, at its owner. Change test9v [written] to say this, with the reason (call 85 c).
+- Captures, before and after: the end of the written tour, in Premium and Playful, light and dark, PT at text L.
+
+### D · The safe cuts (call 85 d)
+Only these four. Each one names what still covers the cut part, in a comment at the check:
+- test11t [pace] / [ratio]: re-sim on 2 combinations instead of 5. The 6 are covered by [same].
+- test9db: press one row per foldout, and check the rest with `rowDemoOf`. Covered by test9n's NO DEMO and the self-test. Do the same in test9dc if it shares the code.
+- test9ja: 2 of its 4 audience × language combinations. Covered by test11t [same].
+- test9v: press the demo button on 3 rows only. Covered by the test9n / test9db demos.
+
+Leave test12j as it is (call 83 a). Make no other cut. Give each file's time before and after.
 
 **Out of this round:** new designs; Unity; P7.
 
 **The model:**
-- `_4.2_Lab_Merge_Plan.md`: §5, calls 16, 17 and 64 to 83;
-- `scratchpad\p60\P6_PLAN.md`;
-- `scratchpad\brief_p65.md` B.1, the same method.
+- `_4.2_Lab_Merge_Plan.md`: §5, calls 16, 17, 64 to 85;
+- `scratchpad\p67\` (`reds.md`, `HANDOFF.md`, the probes).
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan:** `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.18.0, with §0.1 ("Edit in place").
+- **The two maps, read before you plan:** `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.18.0.
 
 **Setup:**
 - `python build.py` must show every check at 0. The ratchets only go down.
-- **No git writes** of any kind: no add, commit, stash, worktree or checkout, even with no paths. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p67\`.
+- **No git writes** of any kind: no add, commit, stash, worktree, reset, restore or checkout, even with no paths. The Architect reviews and commits.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p68\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
   - Stop every server you start, by its pid. Never stop a process you did not start.
 - **No other test run shares the PC this round.**
+- **Captures:** take them after the entrance motion has settled.
 - Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
 - If you watch a run with tail or a loop, stop it before you hand back.
 
@@ -116,40 +97,47 @@ REQUIRED READING:
 - The Lab README, "Levels" (the guarded runner).
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `card/`, `blocks/`, `components/`, `core/`, `world/`, `media/`, `editor/`, `guide/`, `tests/`, `tools/`, `build.py`.
-- **Budget:** one round. If it runs low, stop at a green point and write `p67\HANDOFF.md`, with the files left.
-- **Order of work:** A.1 for every file first (the sorting), then the real bugs, then the stale ones, then B.
+- **Shared ground:** `card/`, `blocks/`, `components/`, `core/`, `world/`, `media/`, `editor/`, `guide/`, `mascot/`, `tests/`, `tools/`, `voicebench/`, `build.py`.
+- **Budget:** one round. If it runs low, stop at a green point and write `p68\HANDOFF.md`, with the files left.
+- **Order of work:** A first, then B.1, then B.2 to B.4, then C, then D.
 
 SUBAGENTS: read-only only (Sonnet).
 
 WHAT (acceptance):
-1. **Every one of the 41 files passes alone,** or is in `reds.md` as the environment with the missing file named.
-2. **Each real bug** is fixed at its owner. Each test changed or retired names what moved or what covers it.
-3. **The local paths list** exists, and the README says how a test copy uses it.
-4. **The ten slowest files** are listed, with the proposed cuts.
+1. **The 15 reds of P6.7 pass alone.** If any can't, it is in `p68\reds.md`, with what holds it and the next step.
+2. **The slow frame's owner is named,** and fixed if the fix is in the Lab. Give the fps before and after with the 3D, the 360 and the Lisbon panorama in view.
+3. **The quiz showcase's head is in view** at the written tour's end.
+4. **The four cuts are made,** each naming what covers it, with the times before and after.
 5. **Docs:**
    - EDITOR_INDEX, if a node changed;
    - PROTOTYPE_STRUCTURE;
    - README;
-   - the merge plan's "P6.7 done";
+   - the merge plan's "P6.8 done";
    - the tracker.
 
-LOOK: a capture only where a real bug changed what the visitor or the Editor shows, before and after. Use Premium and Playful, light and dark, PT at text L, and the Editor on its dark skin.
+LOOK:
+- C's captures;
+- any real bug's fix that changes what the visitor sees, before and after.
+
+Use Premium and Playful, light and dark, PT at text L, and the Editor on its dark skin.
 
 TESTS. One run at a time, each under the guard:
-- each of the 41, alone;
-- the core tier once at the end (`node run_tests.js --core`), since you touched shared tests;
+- each of the 15, alone;
+- each file you cut, alone;
+- the core tier once at the end (`node run_tests.js --core`);
 - the full self-test, once at the end (`runtest8.ps1` with no `-tabs`), with its time and each walk's peak.
 
 Use real input where there is a screen. Leave no run going when you hand back. Send ONE final report.
 
 Final report:
-- the table of the 41: the kind, and in one line what was done;
+- the 4 lines: what was rendered, its characters, and the five voice files' results;
+- the slow frame: its owner, the fix, the fps before and after;
+- the table of the 15: what held each, and what was done in one line;
 - the real bugs, each in 2 lines;
+- the cuts, with the times before and after;
 - the files changed;
-- the captures' paths, if any;
+- the captures' paths;
 - the test counts, the core's result, and the self-test's time and peaks;
-- the ten slowest files and the proposed cuts;
 - the decisions, each with its options and your recommendation;
 - anything open;
 - the round's time, and how much of it was tests;
