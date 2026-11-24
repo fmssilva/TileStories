@@ -19,66 +19,68 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P8.1 (a livelier Azu: the placement gestures: lean on the screen's edge, sit on a block's edge, hop over a block), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P8.2 (a livelier Azu: expression: the step's Gesture row, a tip's gesture, celebrate and shrug, the Secret line; the sit fixed), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- **P8.0 (90c2ac0, call 92):** the gesture library (a kind of the effects library), the director, the look-at and the lean, the live 3D Azu in the tips, 7.1 › Gestures.
-- **P8.0b (e146ce1, call 94):** Azu has one source, the 3D models; the model's still picture is the one fallback; the peek and the walk live in `mascot/peek.js` and `mascot/walk.js`.
-- This round is `_3.9_Azu_Alive_Study.md` §8 P8.1: the Placement family's gestures, chosen by the placers, never by the author. Read §4 "The placement gestures fix the corner cases", §6 and §7.
-- The developer asked for this (call 89): *Azu side on, "belly in", pressed against the screen's edge, so the corner cases are solved in a fun way*, and *hopping over a block so as not to stand on a picture*.
+- **P8.0 (90c2ac0):** the gesture library and the director, the look-at and the lean, the live 3D Azu in the tips, 7.1 › Gestures.
+- **P8.0b (e146ce1):** one mascot source, the 3D models.
+- **P8.1 (83f87cf, call 95):** the placement gestures: the edge lean, the sit on a block's edge, the hop over, in `mascot/placement.js`.
+- **The developer made call 96 after P8.1. Read it:**
+  - (a) the edge lean is variant (a), back to the edge; "belly in" goes;
+  - (b) the sit is fixed in this round;
+  - (c) the hop is accepted as built.
+- This round is `_3.9_Azu_Alive_Study.md` §8 P8.2, the Expression family, placed by the author. Read §3, §4, §5 (1, 2 and 4) and §7.
 
 **The PC (call 77 c):** this is a 16 GB laptop.
 - One heavy process at a time.
 - Every self-test goes through `tests/runtest8.ps1`.
 - Free memory over ~3 GB and the CPU under ~40 % before each timed run.
 
-### A · Lean on the screen's edge (a new place for both placers)
-1. **A new candidate at each side of the phone,** in the tips' `gdSolve` (`guidance/present.js`) and the tour's `besideWords` (`guide/dock.js`). Today the phone's edge costs ×20.
-   - Azu stands partly off the screen, clipped by the phone: its head and face stay in view, about 40-60 % of the figure. Measure it and name the value.
-   - It is side on, pressed against the edge, and its bubble opens inward.
-   - It is chosen by cost like the others, not forced: it should win where today's places cover words or a marker, or leave the bubble no side.
-2. **The pose is procedural** (the bones and the model's root from code, layered on the clip, as P8.0's look-at is): the root turned side on, the body pressed to the edge, the head turned in toward the bubble and its target.
-   - **Build two variants and capture both for the developer to choose:**
-     - (a) **back to the edge:** Azu's back against the phone's side, facing in;
-     - (b) **"belly in":** side on, the body drawn in against the edge (a lean of the body bone, never a scale), the head turned in.
-   - Call 89 quotes the developer's words. Read them; don't guess.
-3. **The Ribeira Palace's "Tap here." at the wall's own pan** (the Torreão's marker left of the head, the phone's edge right of it) must now get a side.
-   - test9x's [tap here] changes: at that pan, the bubble is beside the head with the edge lean. "Above the head" stays allowed only where no place, the edge lean included, gives a free side. Keep its 4 px tail rule and its MUTATE.
+### A · The step's Gesture row (study §5.1)
+- **A row beside the step's Mood in the tour editor.** It picks an Expression gesture and when it plays:
+  - at the start;
+  - at the end;
+  - at a word of the line, chosen by tapping the word in the line, edited in place (memory "edit in place": no picker dialog, no per-field override button).
+- Nothing else is set there: the rest comes from the library record.
+- It plays through the director, which may skip it (the reading rule, the budget, Calm, Reduce Motion).
+  - The row's passive mark says when it will not play and why, for example "Under Reduce Motion: a still pose" or "For Expert (Calm): not played".
+- **The data:** the step's own field, at its lowest owner, read the same way in Unity. Name the field.
 
-### B · Sit on a block's edge
-- **A candidate on the top edge of the block being told** (`_3.7` §4: the body behind the block, an arm in front). It is only offered where the figure covers no words and no picture's subject.
-- **The peek is this same place.** Today the peek covers words: in the guide block "Meet the Ribeira Palace with the guide", Azu stands over "ask anything any time". The capture is `scratchpad\p80b\cap\after_peek.png`, and it is the same at HEAD.
-  - The peek and the sit use one rule: a point on the block's top edge where the figure's box, measured by its opaque pixels, covers no text.
-  - If no point is free, the figure goes elsewhere. It never covers the words.
-- **The tour's tell (the told block)** may sit Azu there, in place of beside the words, when that place costs less.
+### B · A tip's gesture (study §5.2)
+- A guidance tip can carry an Expression gesture, played when the tip shows. The tips keep their own triggers.
+- It is edited in place in the tip's own row in the Editor, with the same mark as A.
 
-### C · Hop over a block
-- **A change of side or place arcs over the block between,** instead of crossing its words or its picture: today `moveMascot` / `gdArcFrames` draw a flat 2D hop.
-  - The arc clears the block's top edge (measure the clearance).
-  - The position comes from code; the pose is crouch, air, land.
-- **The poses:** first procedural (the body bone and the root). If a pose does not read on the capture, key it as a clip by script in Blender 5.2 (`proj_guides/mascote/3d/rig_meshy.py`, as the 7 clips were) for every model. That spends no credits.
-  - Keep the existing clips as they are, and say which way you went.
-- **Calm:** a lower arc. **Reduce Motion:** no arc; the travel kind's reduced form (a fade out and in at the new place).
+### C · Celebrate and shrug (the new clips)
+- **Celebrate a right answer:**
+  - one short hop, 1.5 s at most;
+  - only after the visitor's own action (a right guess, a found marker). Name the hooks you wire it to.
+- **Shrug:** for an answer Azu doesn't know, or a "not here". Name the hooks.
+- **The clips:** keyed by script in Blender 5.2 (`proj_guides/mascote/3d/rig_meshy.py`, as the 7 clips were), for every model. That spends no credits.
+  - The models whose arms are fused to the coat lift an arm only to ~65°: say what each clip does on each model.
+  - Keep the existing clips unchanged.
+- **The records:** each has its Calm form, its Reduce Motion form (a still pose, no hop), its budget and its Unity key (the Animator trigger and its layer).
 
-### D · The library, the director, the Editor
-- The three are records of the gesture library (the Placement family): edge lean, sit, hop over. Each has its Calm and Reduce Motion forms, its budget and its Unity key.
-- They play through the director, which already lets the Placement family play while the visitor reads.
-- **7.1 › Gestures shows them** with their ▶.
-  - A placement gesture's ▶ needs a place to show: it moves the guide's Azu to the nearest case where that gesture is chosen. Say which cases.
-  - Its passive marks say when the placers can't choose it now, for example "no free edge" or "this block's edge has words".
-- **Unity:**
-  - the edge lean and the sit are a position from code plus the root's yaw and the bones in `LateUpdate`, clipped by the screen's RectMask;
-  - the hop is the arc from code, with the Animator's crouch, air and land.
-  - Name each one in its record.
+### D · The Secret line (study §5.4)
+1. **A new kind of line,** at most one per place. Azu leans in, with its hand by its mouth (a procedural pose, or a whisper clip if the pose does not read), and shows a "psst" bubble: smaller, with its own style built from the tokens.
+   - The Lab's checks (the theme ratchet, the components) stay at 0.
+   - The bubble stays inside the Unity-buildable set (memory "Lab features must be Unity-buildable").
+2. **The voice:** read which voices the Lab uses per language. Then check, from the providers' docs, whether each can whisper in EN and PT (Azure's SSML `style="whispering"`, or another way).
+   - Write the answer in a table: voice, language, whisper yes/no, how.
+   - **Render nothing, and spend no credits.** Until the developer approves a render, the Secret line plays its existing voice, or none. Say which.
+3. **Editing:** the line's kind is picked where the line is edited, in place. The mark says when a second Secret line in a place will not play.
 
-### E · Fixes from P8.0b's review (folded in)
-- **test9e: 46/2.** The tip's figure sits 3 px² over words on the wall's Tap-a-marker tip, since P8.0's live canvas. The placers' rule is "the figure covers no words", measured on the pixels that show. Fix the placement, not the test.
+### E · The sit fixed (call 96 b, folded in)
+- **The edge is the block's visible surface** (its card's background, or the first box that paints), not the element's box. Today the clip line floats ~20 px above the "Did you know?" card at step 2 (`scratchpad\p81\cap\z_sit.png`).
+  - The peek and the sit keep one rule: never cover words or a picture.
+- **The front arm is drawn in front of the block,** as a second pass of the same canvas (the arm's part only) over the block, so the figure reads as sitting, not peeking.
+  - Unity: the MascotFront camera's layer, as P8.1's record says.
+  - If a sit pose or clip is needed for the arm to rest on the edge, key it in Blender as in C.
+- **Remove the "belly in" variant** (call 96 a), its knob and its code.
 
 **Out of this round:**
-- the Gesture row, the Secret, celebrate and shrug (P8.2);
-- the Request step and the ladder (P8.3);
-- voice renders;
+- the Request step, the ladder and the knock (P8.3);
+- any voice render;
 - Unity;
 - the FULL tier.
 
@@ -88,56 +90,50 @@ GATE: Lab.
 **Setup:**
 - `python build.py` must show every check at 0.
 - **No git writes** of any kind. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p81\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p82\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
-WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
-- **Budget:** one round. If it runs low, stop at a green point and write `p81\HANDOFF.md`.
+WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet). One may map the voices and their whisper support.
+- **Budget:** one round. If it runs low, stop at a green point and write `p82\HANDOFF.md`.
 
-**THE LOOK (design gate, memory "math and eye"; the developer chooses from prints):**
-1. **The edge lean, variants (a) and (b):**
-   - explorer and soldier;
-   - left edge and right edge;
-   - in a tip on the wall (the Ribeira Palace's "Tap here." at its own pan) and in a tour step.
-   - Premium and Playful, light.
-2. **The sit on a block's edge:** the guide block (the case above) and a told block in a tour, before and after.
-3. **The hop over:** a strip of 6 frames across a change of side over a picture block, with the arc's path drawn on.
-4. **Judge each one by eye:**
-   - Does the edge lean read as a character leaning on the glass, or as one cut off?
-   - Does the sit read as sitting?
-   - Does the hop clear the block?
-   - Tune it, and say what you changed.
+**THE LOOK (design gate, memory "math and eye"; the developer judges from prints):**
+1. **Celebrate and shrug:** a 6-frame strip each, explorer and soldier.
+2. **The Secret line:** the "psst" bubble next to a normal bubble, in Premium and Playful, light and dark, EN and PT.
+3. **The sit:** step 2 before and after, at the phone's real size and zoomed ×2, with the arm in front. Judge it by eye: does it read as sitting on the edge?
+4. **The Editor:** the step's Gesture row with a word picked, and the tip's gesture row, each with a mark.
+5. Tune what does not read, and say what you changed.
 
 WHAT (acceptance):
-1. **The three placement gestures exist** in the library, are chosen by `gdSolve` and `besideWords` by cost, and play through the director, with their Calm and Reduce Motion forms.
-2. **The Torreão case has a side.**
-3. **The peek and the sit never cover words.**
-4. **The hop clears the block.**
-5. **test9e is green.**
-6. **7.1 › Gestures shows them** with their ▶ and their marks.
-7. **Each Unity path** is named.
-8. **The merge plan's "P8.1 done"** and the tracker.
+1. **The Gesture row and the tip's gesture** exist, are edited in place, play through the director, and carry their marks.
+2. **Celebrate and shrug** are clips on every model, with records and hooks.
+3. **The Secret line** exists with its bubble, plus the voices' whisper table, with no render.
+4. **The sit** sits on the visible edge with its arm in front, and never covers words.
+5. **"Belly in" is gone.**
+6. **Each Unity path** is named.
+7. **The merge plan's "P8.2 done"** and the tracker.
 
 TESTS. One run at a time, each alone:
-- **A new Azu file** (the next free name after `test12k`), with MUTATE, measured by the test's own arithmetic on the pixels that show:
-  - [edge]: chosen where today's places fail; the head in view; the share of the figure in view; the bubble inward and on a free side, its tail on the head; under Reduce Motion no travel;
-  - [sit]: on the told block's top edge, covering no text; the peek likewise; none when the edge has no free point;
-  - [hop]: the arc's lowest point over the block clears its top; Calm lower; Reduce Motion a fade with no arc;
-  - [editor]: the three records, their ▶ and their marks.
-- test9x, test9e, test9da, test12k.
+- **A new Azu file** (the next free name after `test12l`), with MUTATE:
+  - [row]: a step's gesture at the start, the end and a word fires the director's decision at that moment; under Reduce Motion the still pose; the mark matches;
+  - [tip]: a tip's gesture plays when the tip shows;
+  - [clips]: celebrate and shrug exist on every model, and celebrate fires only after the visitor's action;
+  - [secret]: the bubble's kind, one per place (a second does not play, and the mark says so);
+  - [sit]: the clip line on the visible surface (within 1 px), the arm drawn in front, no words covered.
+- test12l, test12k, test9x, test9e.
 - **The full self-test once,** with its time and peaks.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
-- the captures' paths (variants (a) and (b) side by side on one sheet);
+- the captures' paths;
+- the voices' whisper table;
 - the test counts, and the self-test's time and peaks;
 - EDITOR_INDEX changes;
-- the decisions, each with its options and your recommendation (procedural or Blender clips; the share in view; which ▶ cases);
-- the questions for the developer (the edge lean's variant first);
+- the decisions, each with its options and your recommendation;
+- the questions for the developer;
 - anything open;
 - the round's time;
 - one commit message.
