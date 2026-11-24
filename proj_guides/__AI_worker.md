@@ -19,88 +19,125 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P8.0b (one mascot source: the 3D models; the 2.5D tile and the Tile of light removed), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P8.1 (a livelier Azu: the placement gestures: lean on the screen's edge, sit on a block's edge, hop over a block), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- P8.0 is committed (90c2ac0, call 92): the gesture library and the director, the look-at and the lean, the live 3D Azu in the tips, 7.1 › Gestures, and the nav bar at 500.
-- The developer made call 93. Read it, and call 92.
-  - (a) The nav bar's gap is approved as built.
-  - (b) **Azu has one source: the 3D models.** The 2.5D tile (the SVG drawing) and the Tile of light (the shader tile) are removed. The model's still picture (its thumbnail) is the one fallback wherever the 3D does not draw.
-- This is a short cleanup round, so that P8.1 to P8.3 design gestures for the 3D models only.
+- **P8.0 (90c2ac0, call 92):** the gesture library (a kind of the effects library), the director, the look-at and the lean, the live 3D Azu in the tips, 7.1 › Gestures.
+- **P8.0b (e146ce1, call 94):** Azu has one source, the 3D models; the model's still picture is the one fallback; the peek and the walk live in `mascot/peek.js` and `mascot/walk.js`.
+- This round is `_3.9_Azu_Alive_Study.md` §8 P8.1: the Placement family's gestures, chosen by the placers, never by the author. Read §4 "The placement gestures fix the corner cases", §6 and §7.
+- The developer asked for this (call 89): *Azu side on, "belly in", pressed against the screen's edge, so the corner cases are solved in a fun way*, and *hopping over a block so as not to stand on a picture*.
 
 **The PC (call 77 c):** this is a 16 GB laptop.
 - One heavy process at a time.
 - Every self-test goes through `tests/runtest8.ps1`.
 - Free memory over ~3 GB and the CPU under ~40 % before each timed run.
 
-### A · Remove the two 2D sources
-1. **Delete what only they use:**
-   - `mascot/azu2d.js` and its CSS: the SVG drawing `MASCOT` and `AZ_ART`;
-   - the Tile of light's shader in `mascot/azu-gl.js` (its forms by state, the holographic cube);
-   - `mascot/tile-styles.js` (glaze, pattern, corners);
-   - the Editor rows that pick them: Mascot source / Style, the tile's looks.
-   - Every caller of `MASCOT` (`card/states.js`, `guidance/present.js`, `guidance/service.js`, `guide/tour.js`, `world/guide-button.js`, `mascot/mouth.js`, ...) then uses the model's still (`mascotStill()`) or the live canvas.
-2. **Keep what the 3D uses, at its lowest owner.** `azu-gl.js` also holds the **peek** (Azu rises from behind the block being told) and the **walk to the wall** (`azWalk`). The 3D draws into both (`az3dPlace` hosts `.azpeek-in` and `.azwalker`).
-   - Move them to their own modules in the mascot domain, unchanged in behaviour. Name the modules.
-   - Check every other use of `azu-gl.js` the same way before deleting anything: list each function, whether it is kept, moved or deleted, and why.
-3. **`D.guide.azuStyle` goes.** The character per audience (`mascot/size.js`'s `azCharOf` / `azCharSet`, the scope declarations in `core/scope.js`) becomes the model per audience (`D.guide.azuModel`). Mascot Off stays as it is (`guideSetting("mascot")`).
-4. **The fallback:** wherever the 3D does not draw (the self-test, `file://`, three.js or WebGL failing, the model still loading), the host shows the model's still picture, not the SVG. Check the guide's figure, the peek, the walker, the ✦'s Azu, the dock and the tips.
-5. **Words:** the Editor's help, the guides (`_3.7`, `_3.9` §1, `_4.1.7`, `_4.2.1`, the maps) and the README no longer offer the 2D sources. Where a guide records the decision, one line: "the 2D sources were removed in call 93". Leave history to the commits.
+### A · Lean on the screen's edge (a new place for both placers)
+1. **A new candidate at each side of the phone,** in the tips' `gdSolve` (`guidance/present.js`) and the tour's `besideWords` (`guide/dock.js`). Today the phone's edge costs ×20.
+   - Azu stands partly off the screen, clipped by the phone: its head and face stay in view, about 40-60 % of the figure. Measure it and name the value.
+   - It is side on, pressed against the edge, and its bubble opens inward.
+   - It is chosen by cost like the others, not forced: it should win where today's places cover words or a marker, or leave the bubble no side.
+2. **The pose is procedural** (the bones and the model's root from code, layered on the clip, as P8.0's look-at is): the root turned side on, the body pressed to the edge, the head turned in toward the bubble and its target.
+   - **Build two variants and capture both for the developer to choose:**
+     - (a) **back to the edge:** Azu's back against the phone's side, facing in;
+     - (b) **"belly in":** side on, the body drawn in against the edge (a lean of the body bone, never a scale), the head turned in.
+   - Call 89 quotes the developer's words. Read them; don't guess.
+3. **The Ribeira Palace's "Tap here." at the wall's own pan** (the Torreão's marker left of the head, the phone's edge right of it) must now get a side.
+   - test9x's [tap here] changes: at that pan, the bubble is beside the head with the edge lean. "Above the head" stays allowed only where no place, the edge lean included, gives a free side. Keep its 4 px tail rule and its MUTATE.
 
-### B · Small fixes from P8.0's review (folded in)
-1. **Two different "Calm"s sit side by side in 7.1 › Gestures:** "Calm's gain" (the mascot's liveliness) and "Under Calm" (the motion level). Name them so they cannot be confused: for example "When the mascot is Calm (liveliness)" and "At the motion level Calm".
-   - Check that the angle is not reduced twice by mistake. `azu3d.js:115` multiplies the raw angle by `gain.size`, then clamps it at `gestureMay`'s `o`, which `director.js:52` already scaled by `gain.size`. Say whether the double scaling is meant; if not, apply it once.
-2. **test12k failed one check in 1 of 4 runs alone** (17/1 through `run_tests.js --only=test12k`; 18/0 three times run directly). Find which check, and make it wait for its own event, not a time.
-3. **The 7.1 node's subtitle** in `editor/tree.js` gains "gestures", with EDITOR_INDEX in step. The Architect already added the gestures to 7.1's row; you change the subtitle in both, and test10x stays green.
+### B · Sit on a block's edge
+- **A candidate on the top edge of the block being told** (`_3.7` §4: the body behind the block, an arm in front). It is only offered where the figure covers no words and no picture's subject.
+- **The peek is this same place.** Today the peek covers words: in the guide block "Meet the Ribeira Palace with the guide", Azu stands over "ask anything any time". The capture is `scratchpad\p80b\cap\after_peek.png`, and it is the same at HEAD.
+  - The peek and the sit use one rule: a point on the block's top edge where the figure's box, measured by its opaque pixels, covers no text.
+  - If no point is free, the figure goes elsewhere. It never covers the words.
+- **The tour's tell (the told block)** may sit Azu there, in place of beside the words, when that place costs less.
 
-**Out of this round:** the placement gestures (P8.1); new gestures; new clips; Unity; the FULL tier.
+### C · Hop over a block
+- **A change of side or place arcs over the block between,** instead of crossing its words or its picture: today `moveMascot` / `gdArcFrames` draw a flat 2D hop.
+  - The arc clears the block's top edge (measure the clearance).
+  - The position comes from code; the pose is crouch, air, land.
+- **The poses:** first procedural (the body bone and the root). If a pose does not read on the capture, key it as a clip by script in Blender 5.2 (`proj_guides/mascote/3d/rig_meshy.py`, as the 7 clips were) for every model. That spends no credits.
+  - Keep the existing clips as they are, and say which way you went.
+- **Calm:** a lower arc. **Reduce Motion:** no arc; the travel kind's reduced form (a fade out and in at the new place).
+
+### D · The library, the director, the Editor
+- The three are records of the gesture library (the Placement family): edge lean, sit, hop over. Each has its Calm and Reduce Motion forms, its budget and its Unity key.
+- They play through the director, which already lets the Placement family play while the visitor reads.
+- **7.1 › Gestures shows them** with their ▶.
+  - A placement gesture's ▶ needs a place to show: it moves the guide's Azu to the nearest case where that gesture is chosen. Say which cases.
+  - Its passive marks say when the placers can't choose it now, for example "no free edge" or "this block's edge has words".
+- **Unity:**
+  - the edge lean and the sit are a position from code plus the root's yaw and the bones in `LateUpdate`, clipped by the screen's RectMask;
+  - the hop is the arc from code, with the Animator's crouch, air and land.
+  - Name each one in its record.
+
+### E · Fixes from P8.0b's review (folded in)
+- **test9e: 46/2.** The tip's figure sits 3 px² over words on the wall's Tap-a-marker tip, since P8.0's live canvas. The placers' rule is "the figure covers no words", measured on the pixels that show. Fix the placement, not the test.
+
+**Out of this round:**
+- the Gesture row, the Secret, celebrate and shrug (P8.2);
+- the Request step and the ladder (P8.3);
+- voice renders;
+- Unity;
+- the FULL tier.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (the 7.1 row: the subtitle only; send any other change in the report), `COMPONENT_MAP.md`, `LANG_MOTION_MAP.md`.
+- **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (send changes in the report; the Architect edits it), `LANG_MOTION_MAP.md`, `COMPONENT_MAP.md`.
 
 **Setup:**
 - `python build.py` must show every check at 0.
-- **No git writes** of any kind: no add, commit, stash, worktree, mv, rm, reset, restore or checkout. Delete files with the shell, not git. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p80b\`.
+- **No git writes** of any kind. The Architect reviews and commits.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p81\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
-WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet). One may map the 2D sources' uses before you delete.
+WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
+- **Budget:** one round. If it runs low, stop at a green point and write `p81\HANDOFF.md`.
+
+**THE LOOK (design gate, memory "math and eye"; the developer chooses from prints):**
+1. **The edge lean, variants (a) and (b):**
+   - explorer and soldier;
+   - left edge and right edge;
+   - in a tip on the wall (the Ribeira Palace's "Tap here." at its own pan) and in a tour step.
+   - Premium and Playful, light.
+2. **The sit on a block's edge:** the guide block (the case above) and a told block in a tour, before and after.
+3. **The hop over:** a strip of 6 frames across a change of side over a picture block, with the arc's path drawn on.
+4. **Judge each one by eye:**
+   - Does the edge lean read as a character leaning on the glass, or as one cut off?
+   - Does the sit read as sitting?
+   - Does the hop clear the block?
+   - Tune it, and say what you changed.
 
 WHAT (acceptance):
-1. **No code, row or word offers the 2.5D tile or the Tile of light.**
-   - A grep for `MASCOT`, `AzuGL`, `azu2d`, `azuStyle` and "Tile of light" in `src/` and the live docs finds nothing (the commits and the merge plan's calls keep the history).
-2. **The peek and the walk work as before** with the 3D model.
-3. **The fallback is the model's still picture** everywhere the 3D does not draw.
-4. **B's three fixes are in.**
-5. **The merge plan's "P8.0b done"** and the tracker.
-
-**Captures:**
-- the peek and the walk, before and after;
-- the guide's figure under the self-test's fallback (the still), before and after;
-- 7.1 The mascot's top rows, before and after.
+1. **The three placement gestures exist** in the library, are chosen by `gdSolve` and `besideWords` by cost, and play through the director, with their Calm and Reduce Motion forms.
+2. **The Torreão case has a side.**
+3. **The peek and the sit never cover words.**
+4. **The hop clears the block.**
+5. **test9e is green.**
+6. **7.1 › Gestures shows them** with their ▶ and their marks.
+7. **Each Unity path** is named.
+8. **The merge plan's "P8.1 done"** and the tracker.
 
 TESTS. One run at a time, each alone:
-- **The ~20 files that read the 2D sources:** test8j, 8q, 8s, 8w, 8x, 8y, 8z, 9a, 9b, 9da, 9e, 10c, 10f, 11h, 11i, 11j, 11k, 11l, 11p, 12k.
-  - A check of the 2D sources alone is deleted, and the README says so.
-  - A check that used them as the default source now reads the 3D model or the still.
-  - A test file whose every check was about the 2D sources goes, and its catalogue entry with it.
-  - List each file: kept, changed or deleted.
-- test10x (the index parity).
-- test12k, five times through `run_tests.js`.
-- **The full self-test once,** with its time and peaks. The guide walk will lose rows: say how many, and that each was a 2D row.
+- **A new Azu file** (the next free name after `test12k`), with MUTATE, measured by the test's own arithmetic on the pixels that show:
+  - [edge]: chosen where today's places fail; the head in view; the share of the figure in view; the bubble inward and on a free side, its tail on the head; under Reduce Motion no travel;
+  - [sit]: on the told block's top edge, covering no text; the peek likewise; none when the edge has no free point;
+  - [hop]: the arc's lowest point over the block clears its top; Calm lower; Reduce Motion a fade with no arc;
+  - [editor]: the three records, their ▶ and their marks.
+- test9x, test9e, test9da, test12k.
+- **The full self-test once,** with its time and peaks.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
-- the files changed and deleted;
-- the table of `azu-gl.js`'s functions (kept, moved, deleted);
-- the tests table;
-- the captures' paths;
-- the self-test's time and peaks;
-- the decisions, each with its options and your recommendation;
+- the files changed;
+- the captures' paths (variants (a) and (b) side by side on one sheet);
+- the test counts, and the self-test's time and peaks;
+- EDITOR_INDEX changes;
+- the decisions, each with its options and your recommendation (procedural or Blender clips; the share in view; which ▶ cases);
+- the questions for the developer (the edge lean's variant first);
 - anything open;
 - the round's time;
 - one commit message.
