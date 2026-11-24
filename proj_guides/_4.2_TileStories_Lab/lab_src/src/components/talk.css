@@ -46,6 +46,14 @@
    apart inside a space-4, the overlay elevation (over Playful's frame too, after its rule). Unity: BubbleView's floating USS class, the
    card_shadow_3 sprite */
 .ts-bubble.ts-bubble--form-floating{padding:var(--ts-space-4);gap:var(--ts-space-3);box-shadow:var(--ts-shadow-overlay)   /* unity: sprite */}
+/* P8.2, the Secret line's psst bubble: smaller (a narrower measure, a step less room, its words at the caption size, in italic), a thin
+   accent outline in place of the frame and the shadow, signed "Psst…" in the accent; over Playful's frame too (after its rule). Unity:
+   BubbleView's secret USS class */
+.ts-bubble.ts-bubble--secret{max-width:calc(var(--ts-bubble-max-width) * 0.7);padding:var(--ts-space-2) var(--ts-space-3);gap:0;border:var(--ts-line-width) solid var(--ts-accent);border-image:none;border-radius:var(--ts-radius-l);background:var(--ts-surface);box-shadow:none}
+.ts-bubble--secret .ts-bubble__text{font:italic 400 var(--ts-size-caption)/1.35 var(--ts-font-body);color:var(--ts-ink)}
+.ts-bubble--secret .ts-bubble__sign{font-style:italic;color:var(--ts-accent-text)}
+.ts-bubble.ts-bubble--secret.ts-bubble--tail-right::after{border-left-color:var(--ts-accent)}
+.ts-bubble.ts-bubble--secret.ts-bubble--tail-down::after{border-top-color:var(--ts-accent)}
 
 /* ----- Choice ----- */
 .ts-choice{display:flex;flex-direction:column;gap:var(--ts-space-2);width:100%}

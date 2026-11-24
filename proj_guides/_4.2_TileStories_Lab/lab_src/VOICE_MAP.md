@@ -262,6 +262,22 @@ the cards for one audience.
 - **Live answers share F0** (guess): 1,000 answers of about 300 characters is 300 k, 60 % of the month. P2 counts each live
   character and shows the month's total next to the live provider's row.
 
+### 3.1 · Whispering (the Secret line, P8.2)
+A Secret line (Places › Guide script, a step's line kind) plays its own voice today: its recording, else the phone's voice, never
+whispered. Before a render the developer approves, the voices in use and whether each can whisper (Azure's docs, the voice styles table
+and SSML `mstts:express-as`; nothing rendered, no credit spent):
+
+| Voice | Language | Used for | Whisper | How |
+|---|---|---|---|---|
+| en-GB-RyanNeural (Azure) | EN | the default set (azure-ryan-duarte), live answers | yes | `<mstts:express-as style="whispering">` |
+| pt-PT-DuarteNeural (Azure) | PT | the default set, live answers | no | no style; `<prosody volume="x-soft" rate="-10%">` is soft, not a whisper |
+| en-GB-SoniaNeural (Azure) | EN | the second set (azure-sonia-raquel) | no | styles cheerful and sad only; prosody only |
+| pt-PT-RaquelNeural (Azure) | PT | the second set | yes | `<mstts:express-as style="whispering">` |
+| ElevenLabs (Multilingual v2, Flash v2.5) | EN, PT | a developer-only set, live answers when chosen | not verified | the `[whispers]` tag is v3's; v2 / Flash not documented |
+| The phone's voice (Web Speech) | EN, PT | the fallback | no | volume, rate and pitch only |
+
+So no pair in use whispers in both languages: Ryan (EN) with Raquel (PT) would.
+
 ## 4 · Settings
 **Every control that touches the voice today**, with its root:
 

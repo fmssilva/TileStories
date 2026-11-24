@@ -67,15 +67,16 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
     'scr.querySelectorAll("img,canvas,video").forEach(function(x){if(gdSeen(x)){var r=x.getBoundingClientRect();if(r.width>=16&&r.height>=16)a+=ov(V,r)}});return{px:Math.round(a),V:V,edge:Bx.bottom}};';
   await R(base() + 'setWall("ribeira");goScreen("main");sheetTo("full");renderPhone(false);startTour();G.i=2;runStep();""'); await tourLanded(p, 8000).catch(() => {}); await R('pauseTour();""'); await W(600);
   const s1 = await J('(function(){' + COVER + 'var el=stepEl(D.tour.guideSteps[G.i]),sp=azPeek(el,{hold:true,key:"t"});if(!sp)return{sp:null};return{sp:sp}})()'); await W(1400);
-  const s1m = await J('(function(){' + COVER + 'var b=ph.querySelector(".azpeek.azsit");if(!b)return null;var c=cover(b),e=stepEl(D.tour.guideSteps[G.i]).getBoundingClientRect();return{c:c,onEdge:Math.abs(c.edge-e.top)<1.5,above:c.V.b<=e.top+1}})()');
-  ok('[sit] on the told block\'s top edge (the tour, step 2): the sit box\'s bottom on the edge, the figure\'s part that shows above it, covering no word and no picture of the card (0 px², its opaque pixels)',
+  const s1m = await J('(function(){' + COVER + 'var b=ph.querySelector(".azpeek.azsit");if(!b)return null;var c=cover(b),P=ph.getBoundingClientRect(),q=P.height/ph.offsetHeight,e={top:P.top+azSurface(stepEl(D.tour.guideSteps[G.i])).t*q};return{c:c,onEdge:Math.abs(c.edge-e.top)<1.5,above:c.V.b<=e.top+1}})()');
+  ok('[sit] on the told block\'s top edge (the tour, step 2): the sit box\'s bottom on the edge (its visible surface, P8.2), the figure\'s part that shows above it, covering no word and no picture of the card (0 px², its opaque pixels)',
     !!s1.sp && !!s1m && s1m.onEdge && s1m.above && s1m.c.px === 0, { s1, s1m });
   await R('azSitEnd(false);stopTour();""');
   await R(base() + 'setWall("ribeira");goScreen("main",{stop:"full"});renderPhone(false);""'); await W(800);
   await R('var el=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-260;""'); await W(500);
   const pk = await J('(function(){var el=scr.querySelector(\'[data-ref="b:b_facts"]\'),e=gdPR(el),f=azSitFig(),old={l:e.r-92+f.l*70,r:e.r-92+f.r*70,t:e.t-52+f.t*52,b:e.t},oldOver=wordBoxes(el).filter(function(b){return b.r>old.l&&b.l<old.r&&b.b>old.t&&b.t<old.b}).length,sp=azPeek(el);return{sp:sp,why:G.azSitWhy,box:!!ph.querySelector(".azpeek"),oldOver:oldOver}})()');
-  ok('[sit] the peek likewise: on Quick facts below the guide block (its old place, right - 92, over the guide block\'s words), no point of the edge is free, so no peek ("this block\'s edge has words"), never over the words',
-    pk.oldOver > 0 && !pk.sp && !pk.box && /edge has words/.test(pk.why), pk);
+  await W(1400); const pkc = await J('(function(){' + COVER + 'var b=ph.querySelector(".azpeek");return b?cover(b).px:null})()');
+  ok('[sit] the peek likewise: on Quick facts below the guide block (its old place, right - 92 on the element\'s box, covered the guide block\'s words), it rises at a point of its visible surface whose figure covers no word (0 px²)',
+    pk.oldOver > 0 && !!pk.sp && pk.box && pkc === 0, { pk, pkc });
   tsec('sit');
 
   // ---------- [hop] ----------
@@ -107,17 +108,17 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
   const o2 = await openFo('gs:edge', '[data-fo="gs:edge"][open] > .inner > .row');
   const er = await J('[].map.call(document.querySelectorAll("[data-fo=\\"gs:edge\\"] > .inner > .row > label"),function(l){return l.textContent.trim()})');
   const unity = await J('D.guide.gestures.filter(function(g){return/^(edge|sit|hop)$/.test(g.id)}).map(function(g){return g.unity.ik||g.unity.trigger})');
-  ok('[editor] 7.1 › Gestures by a real click: eight gestures, the three placement records among them (Lean on the edge, Sit on a block\'s edge, Hop over a block · Placement), each with its ▶; Lean on the edge opened: Facing, In view, Where its ▶ shows it, its Unity key; each record names its Unity path',
-    o1 && o2 && rows.length === 8 && ["Lean on the edge · Placement", "Sit on a block's edge · Placement", "Hop over a block · Placement"].every(t => rows.some(r => r.indexOf(t) === 0 && /\|true$/.test(r))) &&
-    ['Facing', 'In view (share)', 'Where its ▶ shows it', 'Unity'].every(t => er.indexOf(t) >= 0) && unity.every(u => u && u.length > 20), { rows, er, unity });
+  ok('[editor] 7.1 › Gestures by a real click: eleven gestures, the three placement records among them (Lean on the edge, Sit on a block\'s edge, Hop over a block · Placement), each with its ▶; Lean on the edge opened: Side on, In view, Where its ▶ shows it, its Unity key; each record names its Unity path',
+    o1 && o2 && rows.length === 11 && ["Lean on the edge · Placement", "Sit on a block's edge · Placement", "Hop over a block · Placement"].every(t => rows.some(r => r.indexOf(t) === 0 && /\|true$/.test(r))) &&
+    ['Side on (°)', 'In view (share)', 'Where its ▶ shows it', 'Unity'].every(t => er.indexOf(t) >= 0) && unity.every(u => u && u.length > 20), { rows, er, unity });
   await R('D.guidance.on=true;""'); await settled(); await p.click('[data-gsplay="edge"]');
   const ed1 = await until('!!(G.gd.cur&&G.gd.cur.placedAt&&G.gd.az&&/^edge-/.test(G.gd.az.side))', 10000);
   ok('[editor] Lean on the edge\'s ▶ (a real click) takes the guide\'s Azu to its case: the wall\'s Tap here., Azu at the edge', ed1, await J('[G.gd.cur&&G.gd.cur.item.id,G.gd.az&&G.gd.az.side]'));
-  await R('gdStop("test");' + base() + 'setWall("ribeira");goScreen("main");sheetTo("full");renderPhone(false);startTour();G.i=1;runStep();""'); await tourLanded(p, 8000).catch(() => {}); await R('pauseTour();""'); await W(600);
+  await R('gdStop("test");' + base() + 'setWall("ribeira");goScreen("main");sheetTo("full");renderPhone(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.ref==="b:b_gal"});runStep();""'); await tourLanded(p, 8000).catch(() => {}); await R('pauseTour();""'); await W(600);
   const sitFree = await R('!!azSitOn(stepEl(D.tour.guideSteps[G.i]))');
   await R('renderEditor();""'); await settled();
   const sig = await J('[].map.call(document.querySelectorAll("[data-gssig=\\"sit\\"]"),function(e){return e.textContent+"|"+e.title})');
-  ok('[editor] the sit\'s passive mark, with no click: on a told block whose edge has no free point (step 1), "edge has words" on its line', !sitFree && sig.some(s => /^edge has words\|This block's edge has words/.test(s)), { sitFree, sig });
+  ok('[editor] the sit\'s passive mark, with no click: on a told block whose edge has no free point (the gallery\'s step), "edge has words" on its line', !sitFree && sig.some(s => /^edge has words\|This block's edge has words/.test(s)), { sitFree, sig });
   await R('stopTour();""');
   tsec('editor');
 

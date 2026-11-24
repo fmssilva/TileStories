@@ -9,7 +9,7 @@ var KIT_TALK={azu:T("Azu","Azu"),tip:T("Tap a tile to hear its story.","Toque nu
   q:T("Who moved the court to the river?","Quem mudou a corte para o rio?"),me:T("Was it a king?","Foi um rei?"),note:T("Azu is reading the card","O Azu está a ler a ficha"),
   m1:T("King Manuel I","D. Manuel I"),m2:T("King João V","D. João V"),m3:T("King Sebastião","D. Sebastião"),why:T("Not quite: it was Manuel I, around 1500.","Quase: foi D. Manuel I, por volta de 1500."),
   yes:T("Right: Manuel I, around 1500.","Certo: D. Manuel I, por volta de 1500."),rebuild:T("Rebuild it","Reconstruir"),leave:T("Leave the ruin","Deixar a ruína"),
-  tru:T("True","Verdadeiro"),fal:T("False","Falso"),again:T("Tap an answer, then tap again to reset","Toque numa resposta e toque de novo para recomeçar")};
+  secret:T("The king kept his own key to the library.","O rei guardava a sua própria chave da biblioteca."),tru:T("True","Verdadeiro"),fal:T("False","Falso"),again:T("Tap an answer, then tap again to reset","Toque numa resposta e toque de novo para recomeçar")};
 
 /* ----- Bubble and chat message ----- */
 componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubble",unity:"BubbleView (new): the coach tip, the guide's bubbles; the chat message lifted from card-dialogue__bubble(--visitor)",
@@ -18,16 +18,18 @@ componentDef("bubble",{name:"Bubble and chat message",family:"talk",cls:"ts-bubb
     {key:"form",label:"Form",values:["speech","floating"],labels:["Speech bubble","Floating"],def:"speech",pick:function(p,v){return p.form||v},
       help:"Speech bubble: a bubble in a thread (padding 12 / 16, a 4 pt gap, a hairline). Floating: a card that floats over the page on its own (padding 16, a 12 pt gap between its parts, the overlay shadow; call 28 G31). A use may pick its own form in code: the guide's beat card is always Floating, its ✦ signature kept."}],
   props:[["surface","solid (on the card) / glass (over the camera)"],["tail","up / down / left / right / none"],["anchor","a part, or the mascot's head (it flips)"],["actions","a chip, a close, Fewer like this?"],
-    ["speaker","the chat message's: the guide / a person (who: a named speaker, P6.3's Dialogue) / the visitor / a note; typing"],["form","speech / floating: a use's own pick of the Form (the beat card: floating)"]],
+    ["speaker","the chat message's: the guide / a person (who: a named speaker, P6.3's Dialogue) / the visitor / a note; typing"],["form","speech / floating: a use's own pick of the Form (the beat card: floating)"],
+    ["secret","the Secret line's psst bubble (P8.2): smaller, its words a step down, a thin accent outline, signed “Psst…” in place of the name"]],
   // p: {text, surface, tail, actions (html), chat: "guide" | "visitor" | "note" | "typing"}
   html:function(p){var signed=compOpt("bubble","signed")==="on";
     if(p.chat)return'<div class="'+compCls("bubble",["msg","msg-"+p.chat])+'">'+(p.chat==="typing"?'<span class="ts-bubble__dots"><i></i><i></i><i></i></span>':(p.chat==="guide"&&signed?'<small class="ts-bubble__sign">'+uiIcon("spark")+esc(L(KIT_TALK.azu))+'</small>':(p.chat==="person"||p.chat==="visitor")&&p.who?'<small class="ts-bubble__sign ts-bubble__who">'+esc(p.who)+'</small>':"")+'<span>'+esc(p.text)+'</span>')+'</div>';
-    return'<div class="'+compCls("bubble",[p.surface==="glass"?"glass":"solid","tail-"+(p.tail||"none")],p)+'"'+(p.attrs||"")+'>'+(signed?'<small class="ts-bubble__sign'+(p.signHook?" "+p.signHook:"")+'">'+uiIcon("spark")+esc(p.who||L(KIT_TALK.azu))+'</small>':"")+
+    return'<div class="'+compCls("bubble",[p.surface==="glass"?"glass":"solid","tail-"+(p.tail||"none"),p.secret?"secret":""],p)+'"'+(p.attrs||"")+'>'+(signed?'<small class="ts-bubble__sign'+(p.signHook?" "+p.signHook:"")+'">'+uiIcon("spark")+esc(p.who||L(KIT_TALK.azu))+'</small>':"")+
       (p.html!=null?p.html:'<p class="ts-bubble__text">'+esc(p.text)+'</p>')+(p.actions?'<div class="ts-bubble__acts">'+p.actions+'</div>':"")+'</div>'},
   kit:function(){var B=function(p){return compHtml("bubble",p)};
     return kitRow("Tails: down, up, left (one size, D8)",B({text:L(KIT_TALK.tip),tail:"down"})+B({text:L(KIT_TALK.remark),tail:"up"})+B({text:L(KIT_TALK.look),tail:"left"}),"col")+
       kitRow("Glass, over the camera; with actions",'<div class="ts-kit__pic" style="background-image:url('+mediaSrc("media:paco_gallery_3")+')">'+B({text:L(KIT_TALK.look),surface:"glass",tail:"down",
         actions:compHtml("chip",{label:L(KIT_TALK.showMe),kind:"suggestion"})+compHtml("button",{label:L(KIT_TALK.fewer),kind:"soft",size:"s"})})+'</div>',"col")+
+      kitRow("The Secret line's psst bubble beside a normal one (P8.2)",B({text:L(KIT_TALK.remark),tail:"right"})+B({text:L(KIT_TALK.secret),tail:"right",secret:true,who:TXT("guide_psst")}),"col")+
       kitRow("Floating, on its own over the page (G31: the beat card)",B({text:L(KIT_TALK.remark),form:"floating",actions:compHtml("button",{label:L(KIT_TALK.showMe),size:"s"})}),"col")+
       kitRow("Chat messages",'<div class="ts-bubble__thread">'+B({chat:"guide",text:L(KIT_TALK.q)})+B({chat:"visitor",text:L(KIT_TALK.me)})+B({chat:"note",text:L(KIT_TALK.note)})+B({chat:"typing"})+'</div>',"col")}});
 

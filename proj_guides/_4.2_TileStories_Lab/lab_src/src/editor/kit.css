@@ -126,3 +126,6 @@ details.fo.tagdim > summary,details.fo.tagdim > summary > .sub{color:#7E7E7E}
 .tbl.vocab td{vertical-align:middle}
 /* Guide › 7.1 › Gestures (editor/guide-gestures.js): a read-only value and its own ▸ on one line */
 .gsro{display:flex;align-items:center;gap:6px}
+/* a segment of words (a line's words to tap one, as a step's Gesture row picks its word): wrapped as the line reads, each its own size */
+.seg.seg--words{display:flex;flex-wrap:wrap;justify-content:flex-start}
+.seg.seg--words button{flex:0 0 auto}

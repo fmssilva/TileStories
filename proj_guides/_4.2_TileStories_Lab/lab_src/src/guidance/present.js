@@ -668,7 +668,7 @@ function gdGuessTrack(g,v,ans){var pc=function(x){return Math.max(0,Math.min(100
 function gdGuessAnswer(gs){var it=gdItems().filter(function(x){return x.id==="guessyear"})[0]||D.guidance.items.guessyear;gdStart(it,"the answer after its step",{pull:true,react:true})}
 function gdGuessReact(B){var gs=G.gd.guess;if(!gs){gdBeatFinish("","");return}var g=gs.g,v=gs.v,band=gdGuessBand(g,v),d=Math.abs(v-g.n),ans=String(g.n);B.eye=mascotName().toUpperCase()+" · "+TXT("tour_guess_eye").toUpperCase();B.band=band;
   var t=band===1?fmt(TXT("tour_guess_b1")).replace("{answer}",ans):band===2?fmt(TXT("tour_guess_b2"),d):TXT(g.n<v?"tour_guess_b3_older":"tour_guess_b3_newer").replace("{answer}",ans);B.said=t;
-  gdBeatDraw(B);gdBeatBody(gdGuessTrack(g,v,g.n),"");azReact(band===1?"r-jump":band===2?"r-wink":"r-blush",900,"big");gdLog("event","Guess the year: "+v+" against "+g.n+", band "+band);
+  gdBeatDraw(B);gdBeatBody(gdGuessTrack(g,v,g.n),"");if(band===1)azCelebrate("Guess the year: a close guess");else azReact(band===2?"r-wink":"r-blush",900,"big");gdLog("event","Guess the year: "+v+" against "+g.n+", band "+band);
   gdBeatSay(t,function(){gdBT(B,"stepT",function(){if(G.gd.bt===B)gdBeatFinish("the guess's answer said","")},1400)})}
 ph.addEventListener("input",function(e){var r=e.target.closest(".gdbeat .bt-range");if(!r)return;var B=G.gd.bt;if(!B)return;if(B.frozen){r.value=B.v;return}B.v=+r.value;B.touched=true;var o=ph.querySelector(".gdbeat .bt-val");if(o)o.textContent=r.value;gdBeatWait(B.waitS||gdGuessWait(B),function(){gdGuessIdle()})},true);
 /* --- the quiz (the finale) --- */
@@ -688,7 +688,7 @@ function gdQuizAsk(){var B=G.gd.bt;if(!B||B.kind!=="finale")return;var q=gdQuizQ
 function gdQuizAns(i,how){var B=G.gd.bt;if(!B||B.kind!=="finale"||B.answered!=null)return;var q=gdQuizQ(B,B.k),ok=+q.ok,told=how==="told",right=!told&&i===ok;if(told)i=-1;B.answered=i;if(right)B.right++;
   (B.log=B.log||[]).push({id:B.qs[B.k],i:i,ok:right,how:how||"tap",told:told});
   ph.querySelectorAll(".gdbeat .bt-choice").forEach(function(b){var j=+b.dataset.i;b.disabled=true;b.classList.toggle("ok",j===ok);b.classList.toggle("no",j===i&&!right);b.setAttribute("aria-pressed",String(j===i))});
-  if(right){azReact("r-jump",800,"big");haptic()}var ans=L(q.a[ok]),why=L(q.why),t=right?TXT("tour_right_"+(1+(B.k+B.right)%4)):(i<0?TXT("tour_unsure"):TXT("tour_wrong")).replace("{answer}",ans).replace("{why}",why);
+  if(right){azCelebrate("the quiz: a right answer");haptic()}var ans=L(q.a[ok]),why=L(q.why),t=right?TXT("tour_right_"+(1+(B.k+B.right)%4)):(i<0?TXT("tour_unsure"):TXT("tour_wrong")).replace("{answer}",ans).replace("{why}",why);
   var last=B.k>=B.qs.length-1,nx=gdBeatChip("next",TXT(last?"tour_to_score":"tour_next_q"),"pri",0),sm=!right&&q&&D.guidance.items.quizfinale.showMe!==false?gdBeatChip("showme",TXT("tour_showme"),"",0):"";
   var row=ph.querySelector(".gdbeat .bt-row");if(row)row.outerHTML='<p class="bt-verdict '+(right?"ok":"no")+'" aria-live="polite">'+esc(t)+'</p><div class="bt-chips">'+sm+nx+'</div>';gdBeatPlace();
   gdBeatSay(t,function(){gdBeatWait(right?1.2:3.5,function(){if(!B.away)gdQuizNext()})},".bt-verdict")}
@@ -862,7 +862,7 @@ function gdFindHint(F){var dir=gdFindDir(F.p);F.dir=dir;var B=F.B;gdLog("event",
 /* the point's glint; a point off the screen: at the screen's edge on its side, an arrow towards it (the phone is not moved for the visitor) */
 function gdFindSpot(p){var s=gdFindXY(p),W=ph.offsetWidth,H=ph.offsetHeight,c={x:Math.min(Math.max(s.x,40),W-40),y:Math.min(Math.max(s.y,110),H-300)};c.edge=Math.hypot(c.x-s.x,c.y-s.y)>4?gdFindDir(p):"";return c}
 function gdFindGlint(p){var g=ph.querySelector(".gdfound");if(!g){g=document.createElement("div");g.setAttribute("aria-hidden","true");ph.appendChild(g)}var s=gdFindSpot(p);g.className="gdfound"+(motionOf("feedback")!=="play"?" still":"")+(s.edge?" edge e-"+s.edge:"");g.style.left=(s.x-34)+"px";g.style.top=(s.y-34)+"px";return s}
-function gdFindFound(F){F.state="found";var B=F.B;haptic();gdFindGlint(F.p);var r=ph.querySelector(".gdseek");if(r)r.classList.add("got");azReact("r-jump",900,"big");gdLog("event","Find it on the wall: found (settled in the ring 1.2 s, after "+(F.clock/1000).toFixed(1)+" s)");
+function gdFindFound(F){F.state="found";var B=F.B;haptic();gdFindGlint(F.p);var r=ph.querySelector(".gdseek");if(r)r.classList.add("got");azCelebrate("Find it on the wall: found");gdLog("event","Find it on the wall: found (settled in the ring 1.2 s, after "+(F.clock/1000).toFixed(1)+" s)");
   gdBeatBody("","");gdBeatSay(TXT("tour_find_found"),function(){gdBT(B,"stepT",function(){gdFindBack(F,"found","acted")},900)})}
 function gdFindGiveUp(F,why){if(F.state!=="seek")return;F.state="shown";var B=F.B,m=ph.querySelector(".mascot");gdBTClr(B,"notNowT");gdBeatBody("","");var s=gdFindGlint(F.p);
   if(m&&guideSetting("mascot")!==false){m.classList.remove("gd-onbeat");m.classList.add("gd-findto");var mw=m.offsetWidth||56,mh=m.offsetHeight||64,W=ph.offsetWidth,cx=s.x-30;if(cx-mw/2<8)cx=s.x+30;var lx=Math.min(Math.max(cx-mw/2,8),W-8-mw);m.style.right=Math.round(W-lx-mw)+"px";m.style.top=Math.round(s.y-mh-14)+"px"}

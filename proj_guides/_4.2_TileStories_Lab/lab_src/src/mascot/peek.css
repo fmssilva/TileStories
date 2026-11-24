@@ -1,7 +1,11 @@
 /* the peek: a box just above the block's top edge clips Azu; it rises from behind the block, then sinks back (the live canvas or the
    still inside it). Unity: an element with overflow hidden */
-.azpeek{position:absolute;width:70px;height:52px;overflow:hidden;z-index:4;pointer-events:none}
+.azpeek{position:absolute;width:70px;height:44px;overflow:hidden;z-index:4;pointer-events:none}
 .azpeek-in{position:absolute;left:3px;top:58px;width:64px;height:64px;transition:top var(--ts-duration-slower) var(--ts-ease-emphasis)}
 .azpeek.up .azpeek-in{top:4px}
 .azpeek-in canvas,.azpeek-in .azstill{display:block;width:64px;height:64px}
 .ts-motion-reduced .azpeek-in{transition:none}
+/* the sit's front arm (call 96 b): the front-arm mesh drawn alone over the card, at the figure's own place, unclipped, so the arm rests in
+   front of the block's edge (Unity: the MascotFront camera's RawImage after the card) */
+.azsit-front{position:absolute;width:64px;height:64px;z-index:4;pointer-events:none}
+.azsit-front canvas{display:block;width:64px;height:64px}

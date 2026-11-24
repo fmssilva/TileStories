@@ -33,6 +33,19 @@ function azEdgeNow(){var d=gestureMay("edge");return d.ok?d.o:null}
    [above, below] boxes in the phone's px */
 function azSitParts(x,y,w,h,fig,arm){var top=y-h,out=[{l:x+fig.l*w,t:top+fig.t*h,r:x+fig.r*w,b:Math.min(y,top+fig.b*h)}];
   if(arm&&arm.b*h+top>y)out.push({l:x+arm.l*w,t:Math.max(y,top+arm.t*h),r:x+arm.r*w,b:top+arm.b*h});return out}
+/* the block's visible surface (call 96 b): the top of the first box that paints inside it (a background, a border, a shadow, a picture,
+   or a word's ink), never the element's own box, which starts above the card's surface (its top padding, the eyebrow's room). Returns
+   {l, t, r, b} in the phone's px (l / r / b the block's), or null when nothing in it paints. Unity: the first VisualElement under the
+   block's root whose resolvedStyle paints (backgroundColor alpha, backgroundImage, a border width, a text or an image), its worldBound */
+function azPaints(cs){var a=function(c){var m=/rgba?\(([^)]+)\)/.exec(c);if(!m)return c!=="transparent";var p=m[1].split(",");return p.length<4||parseFloat(p[3])>0};
+  return a(cs.backgroundColor)||cs.backgroundImage!=="none"||parseFloat(cs.borderTopWidth)>0&&cs.borderTopStyle!=="none"&&a(cs.borderTopColor)||cs.boxShadow!=="none"}
+function azSurface(el){if(!el)return null;var e=gdPR(el),top=null,rg=document.createRange(),
+    w=document.createTreeWalker(el,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:function(n){if(n.nodeType===3)return NodeFilter.FILTER_ACCEPT;var cs=getComputedStyle(n);
+      return cs.display==="none"||cs.visibility==="hidden"||cs.opacity==="0"?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,see=function(t){if(top==null||t<top)top=t};
+  if(azPaints(getComputedStyle(el)))see(e.t);
+  while((n=w.nextNode())){if(n.nodeType===3){if(!/\S/.test(n.nodeValue))continue;rg.selectNodeContents(n);[].forEach.call(rg.getClientRects(),function(r){if(r.width&&r.height)see(gdPR({getBoundingClientRect:function(){return r}}).t)});continue}
+    if(azPaints(getComputedStyle(n))||/^(IMG|CANVAS|VIDEO|SVG)$/i.test(n.tagName)){var r=gdPR(n);if(r.r-r.l>0&&r.b-r.t>0)see(r.t)}}
+  return top==null?null:{l:e.l,t:top,r:e.r,b:e.b}}
 /* the room the sit keeps from a word or a picture (px): the figure never touches them */
 var AZ_SIT_GAP=6;
 /* the sit spot on a block's top edge: the points from its right end (today's peek: right - 92) leftward, every 4 px, inside the block

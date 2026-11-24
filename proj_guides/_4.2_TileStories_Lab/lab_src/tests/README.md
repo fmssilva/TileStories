@@ -697,12 +697,23 @@ What each test file in this folder checks, by the modules it covers. How to run 
   (`mascot/placement.js`, `mascot/peek.js`, `mascot/azu3d.js`'s stance, `guidance/present.js`'s `gdSolve`, `guide/dock.js`'s `azuPlace`,
   `editor/guide-gestures.js`): [edge] the wall's Tap here. at the Ribeira Palace's own pan (no place beside the marker leaves the bubble a
   side): the edge lean chosen, 35-70 % of the figure in the phone, the head in view, side on, the bubble inward on a free side, its tail on
-  the head (4 px); Reduce Motion the same place, no arc, the pose at once; [sit] the told block's top edge (the tour, step 2): the figure's
-  part that shows over no word and no picture; the peek on Quick facts (its old place over the guide block's words) finds no free point and
-  does not show; [hop] the tour's change of side over the told block: the figure's bottom, from the animation's keyframes, clears the
+  the head (4 px); Reduce Motion the same place, no arc, the pose at once; [sit] the told block's visible surface (the tour, step 2): the
+  figure's part that shows over no word and no picture; the peek on Quick facts (its old place, on the element's box, over the guide block's
+  words) rises at a point of the surface that covers none; [hop] the tour's change of side over the told block: the figure's bottom, from the animation's keyframes, clears the
   block's top where it is over it; Calm lower and still clear; Reduce Motion a fade with no arc; [editor] 7.1 › Gestures' three placement
   records with their ▶ and Unity keys, Lean on the edge's ▶ (a real click) taking Azu to its case, the sit's passive mark on a block whose
-  edge has words. `MUTATE=1` or one of `edge|sit|hop|editor` turns its section red (the edge never chosen, the sit spot ignoring the words,
+  edge has words (the gallery's step).
+  `tests/test12m.js` (about 1 min): Azu's expression, by real tours, a real tip and real taps (`mascot/expression.js`, `mascot/director.js`,
+  `mascot/gestures.js`, `mascot/azu3d.js`, `mascot/peek.js`, `mascot/placement.js`): [row] a step's Gesture row at its start, its end (its
+  line heard) and a word (the read-along at that word): the director's decision at that moment; muted at a word the skip "the visitor
+  reads", as the row's mark says; under Reduce Motion the still form, the figure held (two frames the same), as the mark says; [tip] a
+  tip's gesture decided as the tip lands; [clips] celebrate, shrug, whisper and sit in all five GLBs; celebrate only after the visitor's
+  own action (none through the tour, one on a real tap on the quiz's right answer, none on a wrong one), asked at its four hooks only and
+  shrug at its two; [secret] the psst bubble (the bubble's secret kind) beside the head with the whisper in play; a second Secret line at
+  the place plays as a normal line and its row's mark says so; [sit] the sit box's bottom on the block's visible surface (the file's own
+  walk, 1 px), the front arm in its own canvas over the card with opaque pixels below the edge, no word covered. `MUTATE=1` or one of
+  `row|tip|clips|secret|sit` turns its section red (the word ignored, the tip's gesture dropped, celebrate never asked, every Secret line
+  played, the edge on the element's box and no front arm). `MUTATE=1` or one of `edge|sit|hop|editor` turns its section red (the edge never chosen, the sit spot ignoring the words,
   the hop ignoring the block, the ▶ and the marks cut off).
   `tests/test12j.js` (about 6 min): every kind's parts in the reach table and the whole demo card in the
   matrix, with Place In AR's still, the credits and Compare Points, by real input on the demo card, the Ribeira's card and the Editor's own controls

@@ -35,7 +35,7 @@ function camContext(){var v=camView();return{in_view:v.pois.map(function(p){retu
 /* the wall's answers through the voice service (services/voice.js): an answer, or the offline words naming the points in view (unbounded),
    take the live voice first, then a recorded line, then the device; "no point in view" is a fixed line, recorded. Speaking now says
    which voice and why; the panel shows the words, so no captions */
-function camSay(t){G.cam.busy=false;G.cam.answer=t;camLayer();G.answer=t;say(t,function(){},function(){},{kind:t===TXT("cam_none")?"line":"answer"})}
+function camSay(t){G.cam.busy=false;G.cam.answer=t;camLayer();G.answer=t;say(t,function(){},function(){},{kind:t===TXT("cam_none")?"line":"answer"});emit("camSay.after",t)}
 function camLight(ids){G.cam.lit=ids.filter(function(id){return D.wall.wallPois.some(function(p){return p.id===id})});camLayer();emit("camLight.after",ids)}
 /* without the model (offline, or a preview): answers built from the same view */
 function camOffline(kind){var v=camView(),Pl=v.pois;if(!Pl.length)return TXT("cam_none");var c=v.central;

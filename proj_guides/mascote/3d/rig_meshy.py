@@ -424,7 +424,8 @@ def rot(axis, deg):
 X, Y, Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
 
 
-def clips(name, arm):
+def clips(name, arm, only=None):
+    """The mascot contract's clips, keyed on the rig (only: the names to key, the others left as they are)."""
     s = SPEC[name]
     bmap = s.get("bonemap", {})
     nm = lambda k: bmap.get(k, k)  # a logical bone (root, body, head, arm.L...) to the rig's own name
@@ -493,14 +494,59 @@ def clips(name, arm):
         for i, b in enumerate(tail): p[b] = rot(Z, 12 * math.sin(2 * math.pi * t - 0.6 * i))
         return p, 0.0
 
+    # the expression and placement clips (_3.9 section 7, P8.2): the second arm moves too where the rig lets it (not the soldier's,
+    # which holds the halberd); a fused arm (the coat) lifts only to about 65 degrees from hanging, a free arm goes up
+    both = s.get("gestures") != "free"
+    mir = lambda d: (-d[0], d[1], d[2])
+    G_CHEER = (0.82, -0.35, -0.3) if fused else (0.3, -0.15, 0.94)
+    G_SHRUG = (0.75, -0.5, -0.45)
+    G_HUSH = (0.4, -0.75, -0.3) if fused else (0.12, -0.62, 0.78)
+    G_REST = (0.3, -0.78, -0.55)
+    ease = lambda x: (lambda c: c * c * (3 - 2 * c))(max(0.0, min(1.0, x)))
+
+    def arms(p, d, w):
+        p["arm.L"] = blend(DOWN_L, aim(arm, nm("arm.L"), d), w)
+        if both: p["arm.R"] = blend(I, aim(arm, nm("arm.R"), mir(d)), w)
+        return p
+
+    def pose_celebrate(t):  # 1.5 s: a crouch, one short hop with the arms up, the landing, the arms held, then down
+        up = -0.03 * ease(t / 0.15) if t < 0.15 else 0.2 * math.sin(math.pi * (t - 0.15) / 0.35) if t < 0.5 else -0.025 * math.sin(math.pi * (t - 0.5) / 0.12) if t < 0.62 else 0.0
+        w = ease((t - 0.1) / 0.18) * (1 - ease((t - 0.85) / 0.15))
+        pump = 0.85 + 0.15 * math.cos(6 * math.pi * max(0.0, t - 0.5)) if t > 0.5 else 1.0  # the arm pumps twice after the landing
+        p = arms({"body": rot(X, -6 * w) @ rot(Y, 4 * w * math.sin(4 * math.pi * t)), "head": rot(X, -12 * w) @ rot(Y, 6 * w * math.sin(4 * math.pi * t))}, G_CHEER, w * pump)
+        for i, b in enumerate(tail): p[b] = rot(Z, 18 * w * math.sin(4 * math.pi * t - 0.6 * i))
+        return p, up
+
+    def pose_shrug(t):  # 1.25 s: the arms out and the head tilted, held, released
+        w = ease(t / 0.3) * (1 - ease((t - 0.7) / 0.3))
+        p = arms({"body": rot(X, -4 * w) @ rot(Y, -4 * w), "head": rot(Y, 18 * w) @ rot(X, -6 * w)}, G_SHRUG, w)
+        for i, b in enumerate(tail): p[b] = rot(Z, 6 * w)
+        return p, 0.03 * w
+
+    def pose_whisper(t):  # held while the Secret line is said: leaned in, the hand by the mouth, a small sway
+        sn = math.sin(2 * math.pi * t)
+        p = {"body": rot(X, 8) @ rot(Y, 1.5 * sn), "head": rot(Y, 7 + sn) @ rot(X, 4),
+             "arm.L": rot(Y, 2 * sn) @ aim(arm, nm("arm.L"), G_HUSH), "arm.R": I}
+        for i, b in enumerate(tail): p[b] = rot(Z, 8 * math.sin(2 * math.pi * t - 0.6 * i))
+        return p, 0.0
+
+    def pose_sit(t):  # held on a block's edge: leaned on it, the arms forward over the edge (the front one drawn in front of the block)
+        sn = math.sin(2 * math.pi * t)
+        p = arms({"body": rot(X, 6 + 1.0 * sn), "head": rot(Y, -2.5 * sn) @ rot(X, 1.0 * math.sin(4 * math.pi * t))}, G_REST, 1.0)
+        for i, b in enumerate(tail): p[b] = rot(Z, 10 * math.sin(2 * math.pi * t - 0.6 * i))
+        return p, 0.0
+
     # the wave turns about the shoulder: rot(Y) applied after the aim, both in armature space
     defs = [("idle", pose_idle, 48), ("talk", pose_talk, 24), ("listen", pose_listen, 48), ("think", pose_think, 48),
-            ("point", pose_point, 24), ("walk", pose_walk, 24), ("wave", pose_wave, 24)]
+            ("point", pose_point, 24), ("walk", pose_walk, 24), ("wave", pose_wave, 24),
+            ("celebrate", pose_celebrate, 36), ("shrug", pose_shrug, 30), ("whisper", pose_whisper, 48), ("sit", pose_sit, 48)]
+    if only: defs = [d for d in defs if d[0] in only]
     arm.animation_data_create()
     for pb in arm.pose.bones:
         pb.rotation_mode = 'QUATERNION'
     made = []
     for cn, fn, length in defs:
+        if cn in bpy.data.actions: bpy.data.actions.remove(bpy.data.actions[cn])  # a clip keyed again replaces its old keys
         if cn == "walk" and s.get("walk_from"):  # the rig's own walk, with the held bones still
             made.append(walk_from(name, arm, I)); continue
         act = bpy.data.actions.new(cn)
@@ -666,6 +712,21 @@ def build(name, do_export=True):
     out = export(name, arm) if do_export else None
     print(name, "loose", loose, "front faces", nf, "clips", [a.name for a in acts], "->", out)
     return arm
+
+
+def add_clips(name, only=("celebrate", "shrug", "whisper", "sit"), do_export=True):
+    """Key some clips on a built model (headless: blender -b <model>.blend --python-expr "exec(open(r'<this file>').read());
+    add_clips('<model>')"; its .blend open: the rig and the actions as build() left them), the other clips untouched,
+    then export its GLB and save the .blend. Spends no generation credit: every key comes from the poses above."""
+    s = SPEC[name]
+    arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
+    keep = arm.animation_data.action
+    acts = clips(name, arm, only=list(only))
+    arm.animation_data.action = keep or bpy.data.actions.get("idle")
+    out = export(name, arm) if do_export else None
+    bpy.ops.wm.save_mainfile()
+    print(name, "added", [a.name for a in acts], "->", out)
+    return acts
 
 
 # ---------- 7. the Lab's picker pictures (thumbs/<id>.png, 192 px, from each exported GLB; run in a fresh file) ----------

@@ -50,7 +50,7 @@ var EFFECT_KINDS={
   "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus"],at:"o",strength:["strength","amp_cm"],looks:effectLib("wall life")},
   /* the mascot's gestures (P8.0, _3.9 §4): its looks are the Guide domain's library, D.guide.gestures (mascot/gestures.js), played only
      through the director (mascot/director.js); its motion kind "mascot" (play, play, still) */
-  "gesture":       {name:"Mascot gestures",home:"7.1",surface:"mascot",motion:"mascot",knobs:["does","clip","bone","yaw_deg","pitch_deg","lean_deg","ease_s","travel","scale","sound","haptic","dur_s","facing","root_yaw_deg","tilt_deg","face_deg","in_view","arm","lift_px","crouch","bend_deg"],at:"o",
+  "gesture":       {name:"Mascot gestures",home:"7.1",surface:"mascot",motion:"mascot",knobs:["does","clip","bone","yaw_deg","pitch_deg","lean_deg","ease_s","travel","scale","sound","haptic","dur_s","still_t","weight","root_yaw_deg","tilt_deg","face_deg","in_view","arm","lift_px","crouch","bend_deg"],at:"o",
     looks:function(){return(D.guide&&D.guide.gestures)||[]}}};
 /* each knob's word label, declared with the knobs (the Editor never shows a knob's code name: Library › 5.2, the forms, 2.4, 1.3); a nested
    knob by its path ("line.width_cm"). Unity: the knob's [Tooltip] / display name on EffectDefinition */

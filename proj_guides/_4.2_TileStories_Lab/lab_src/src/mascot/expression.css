@@ -1,0 +1,6 @@
+/* the Secret line's psst bubble beside Azu's head (mascot/expression.js places it; its look is the bubble component's secret property,
+   components/talk.css). Unity: a BubbleView anchored to the mascot's head */
+.azpsst{position:absolute;z-index:6;width:max-content;pointer-events:none}
+.azpsst .ts-bubble.ts-bubble--secret{margin:0;max-width:none}
+/* its few words on one line (the bubble's measure is a share of its container: here the bubble is its own) */
+.azpsst .ts-bubble__text,.azpsst .ts-bubble__sign{white-space:nowrap}

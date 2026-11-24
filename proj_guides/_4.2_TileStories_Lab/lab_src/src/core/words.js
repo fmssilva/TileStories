@@ -88,6 +88,8 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["guide_ask_mic","s7ask","The microphone button's name.","Speak your question","Diga a sua pergunta","","Microphone button"],
  ["guide_ask_send","s7ask","The send button.","Send","Enviar","","Send button"],
  ["guide_ask_stop","s7ask","The button that stops an answer.","Stop","Parar","","Stop button"],
+ ["guide_psst_line","m3","The Secret line's bubble: its few words beside the mascot's head while the line itself is read in the guide's panel (its read-along).","Just between us…","Cá entre nós…","","The Secret line's bubble · its words"],
+ ["guide_psst","m3","The Secret line's bubble: signed with this whisper in place of the guide's name (Places › Guide script, a step's line Secret).","Psst…","Psst…","","The Secret line's bubble"],
  ["guide_not_found","s7ask","The answer when nothing on the card answers the question.","I could not find that on this card.","Não encontrei isso neste cartão.","","Answer: nothing found"],
  ["guide_thinking","s7ask","While the answer comes.","Thinking…","A pensar…","","Answer: thinking"],
  ["guide_no_mic","s7ask","When the phone gives no microphone.","The microphone is not available in this browser.","O microfone não está disponível neste browser.","","Microphone: unavailable"],
