@@ -1,0 +1,7 @@
+/* the peek: a box just above the block's top edge clips Azu; it rises from behind the block, then sinks back (the live canvas or the
+   still inside it). Unity: an element with overflow hidden */
+.azpeek{position:absolute;width:70px;height:52px;overflow:hidden;z-index:4;pointer-events:none}
+.azpeek-in{position:absolute;left:3px;top:58px;width:64px;height:64px;transition:top var(--ts-duration-slower) var(--ts-ease-emphasis)}
+.azpeek.up .azpeek-in{top:4px}
+.azpeek-in canvas,.azpeek-in .azstill{display:block;width:64px;height:64px}
+.ts-motion-reduced .azpeek-in{transition:none}

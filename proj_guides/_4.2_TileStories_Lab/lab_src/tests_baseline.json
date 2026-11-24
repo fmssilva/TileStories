@@ -132,13 +132,6 @@
   "crashed": "",
   "s": 67
  },
- "test8y.js": {
-  "pass": 16,
-  "fail": 0,
-  "failed": [],
-  "crashed": "",
-  "s": 65
- },
  "test8z.js": {
   "pass": 6,
   "fail": 0,

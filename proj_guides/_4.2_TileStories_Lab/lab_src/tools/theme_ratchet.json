@@ -44,22 +44,16 @@
  "guide/voice-test.css": {
   "regions": 1
  },
- "mascot/azu2d.css": {
-  "regions": 1
- },
- "mascot/azu2d.js": {
-  "regions": 1
- },
  "mascot/azu3d.css": {
   "regions": 1
  },
  "mascot/models.css": {
   "regions": 1
  },
- "mascot/reactions.css": {
+ "mascot/play.js": {
   "regions": 1
  },
- "mascot/tile-styles.css": {
+ "mascot/reactions.css": {
   "regions": 1
  },
  "phone/sheet.css": {

@@ -1,5 +1,5 @@
 // v8x checks (Playwright + the installed Edge, WebGL by SwiftShader, three.js from jsdelivr): node test8x.js -> PASS/FAIL per check
-// Every check presses the Editor's own controls: Mascot source = 3D model, then each card of Model, then Play a clip.
+// Every check presses the Editor's own controls: each card of Model (7.1 › Look), then Play a clip.
 const { chromium, labUrl } = require('./pw');
 const path = require('path');
 const url = labUrl('#probe');
@@ -12,13 +12,11 @@ const CAP = process.env.CAP || require('os').tmpdir();  // a picture of each mod
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   // round 7: a change to an Editor row shows its demo on the phone; this test picks models in the Editor mid-scene, so it keeps the phone as it set it
-  await R('LAB.rowDemo=false;D.guide.azuStyle=scopeFull("D.guide.azuStyle","light");D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;sampleFn=null;ui.view="main";ui.stop="half";renderAll(false)');
-  await R('ui.tab="guide";ui.op["gt:tools"]=true;renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\').open=true;var b=ed.querySelector(\'[data-set="@D.guide.azuStyle"]\');for(var d=b&&b.closest("details");d;d=d.parentElement&&d.parentElement.closest("details"))d.open=true'); // round 14: Model tools opened too; round 20: the accordion starts collapsed, so every foldout above the style row is opened
-  // 1. the Model row is there only for the 3D source
-  ok('Tile of light: no Model row', await R('!ed.querySelector(".az3dpick")'));
-  await p.locator('[data-set="@D.guide.azuStyle"][data-v="glb"]').click();
+  await R('LAB.rowDemo=false;D.guide.voice.set="device";D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;sampleFn=null;ui.view="main";ui.stop="half";renderAll(false)');
+  await R('ui.tab="guide";ui.op["gt:tools"]=true;renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\').open=true;var b=ed.querySelector(".az3dpick");for(var d=b&&b.closest("details");d;d=d.parentElement&&d.parentElement.closest("details"))d.open=true'); // round 14: Model tools opened too; round 20: the accordion starts collapsed, so every foldout above the Model row is opened
+  // 1. the Model row (the 3D model is the mascot's one source); the Editor drawn loads the chosen model
   await p.waitForFunction(() => LAB.run('Azu3D.state().ready||Azu3D.state().failed'), null, { timeout: 60000 });
-  await R('ed.querySelector(\'[data-fo="s7mascot"]\').open=true;var b=ed.querySelector(\'[data-set="@D.guide.azuStyle"]\');for(var d=b&&b.closest("details");d;d=d.parentElement&&d.parentElement.closest("details"))d.open=true');
+  await R('ed.querySelector(\'[data-fo="s7mascot"]\').open=true;var b=ed.querySelector(".az3dpick");for(var d=b&&b.closest("details");d;d=d.parentElement&&d.parentElement.closest("details"))d.open=true');
   const cards = await R('Array.from(ed.querySelectorAll(".az3dpick .sc")).map(function(c){var i=c.querySelector("img");return[c.textContent,c.getAttribute("aria-pressed"),i&&i.complete&&i.naturalWidth]})');
   ok('3D model: the Model row shows five cards by name, each with its picture', cards.map(c => c[0]).join('|') === 'The tile, detailed|The mouse|The explorer|The poet|The soldier' && cards.every(c => c[2] >= 96), cards);
   ok('...The explorer is chosen by default', cards[2] && cards[2][1] === 'true' && cards.filter(c => c[1] === 'true').length === 1);
@@ -38,8 +36,8 @@ const CAP = process.env.CAP || require('os').tmpdir();  // a picture of each mod
     ok(`...the Editor names it`, await R('ed.querySelector(".az3dpick [aria-pressed=true]").textContent===' + JSON.stringify(name) + '&&ed.textContent.indexOf(' + JSON.stringify(name + ' (') + ')>=0'));
     await p.locator('[data-az3d="wave"]').click(); await W(300);
     const wv = await R('Azu3D.state().clip');
-    await R('azMouth(ph.querySelector(".mascot"),"A")'); await W(300); const mo = await R('Azu3D.morphNow("Open")');
-    await R('azMouth(ph.querySelector(".mascot"),"M")');
+    await R('azMouth("A")'); await W(300); const mo = await R('Azu3D.morphNow("Open")');
+    await R('azMouth("M")');
     ok(`...Play a clip waves it, and the mouth opens on A`, wv === 'wave' && mo > .8, [wv, mo]);
     await W(900);
     const box = await p.locator('#ph').boundingBox().catch(() => null);

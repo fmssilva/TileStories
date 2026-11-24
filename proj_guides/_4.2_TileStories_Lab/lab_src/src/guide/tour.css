@@ -22,10 +22,11 @@
 .gcoach{position:absolute;left:50%;transform:translateX(-50%);z-index:12;background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-eyebrow)/1 var(--ts-font-body);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-pill-radius);box-shadow:var(--ts-shadow-raised);animation:coach var(--ts-duration-pulse) ease-in-out infinite;pointer-events:none}
 @keyframes coach{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
 .mascot{position:absolute;right:8px;z-index:11;width:54px;height:54px;transition:top var(--ts-duration-slower) var(--ts-ease-emphasis);filter:drop-shadow(0 6px 10px var(--ts-glass-shadow));pointer-events:none}
-.mascot svg{width:54px;height:54px;animation:bob var(--ts-duration-pulse) ease-in-out infinite}
-.mascot.hop svg{animation:hop var(--ts-duration-slower) var(--ts-ease-emphasis),bob var(--ts-duration-pulse) ease-in-out var(--ts-duration-slower) infinite}
+/* the still (where the 3D does not draw) bobs and hops; the live canvas moves by its own clips */
+.mascot .azstill{animation:bob var(--ts-duration-pulse) ease-in-out infinite}
+.mascot.hop .azstill{animation:hop var(--ts-duration-slower) var(--ts-ease-emphasis),bob var(--ts-duration-pulse) ease-in-out var(--ts-duration-slower) infinite}
 @keyframes hop{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-16px) rotate(-8deg)}100%{transform:translateY(0) rotate(0)}}
-.mascot.still svg{animation:none}
+.mascot.still .azstill{animation:none}
 .gresume{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;z-index:var(--ts-layer-guide);appearance:none;border:0;border-radius:var(--ts-pill-radius);background:var(--ts-accent);color:var(--ts-on-accent);font:700 var(--ts-size-caption)/1 var(--ts-font-body);padding:var(--ts-space-3) var(--ts-space-4);cursor:pointer;box-shadow:var(--ts-shadow-raised)}
 .gask{position:absolute;left:10px;right:10px;bottom:96px;z-index:15;background:var(--ts-sheet-open);color:var(--ts-ink);border-radius:var(--ts-chip-radius);padding:var(--ts-space-3);box-shadow:var(--ts-shadow-overlay);border:var(--ts-line-width) solid var(--ts-hair)}
 .gaskh{display:flex;align-items:center;gap:var(--ts-space-2);margin-bottom:var(--ts-space-2)} .gaskh b{font:600 var(--ts-size-body)/1 var(--ts-font-display)} .gaskh span{font-size:var(--ts-size-eyebrow);color:var(--ts-ink-2);flex:1}

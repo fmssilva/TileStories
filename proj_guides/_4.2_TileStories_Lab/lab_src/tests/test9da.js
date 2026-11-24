@@ -52,14 +52,14 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await R('stopTour();P.profile.mode="phone";renderAll(false)');
   tsec('a. Azu beside the block (6 landings)');
   // b. the mouth on a recorded line: at a pause it rests (the curves do not hold it open); under Reduce Motion it does not move
-  await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.azuStyle=scopeFull("D.guide.azuStyle","tile");D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="main";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
+  await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="main";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
   const curves = await until('mouthNow().kind==="curves"&&G.recAudio&&G.recAudio.currentTime>.6', 8000);
   await R('G.explicitPause=true;pauseTour();G.explicitPause=false'); await W(200);
-  const held = new Set(); for (let i = 0; i < 10; i++) { held.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await W(60); }
-  const rest = await R('MOUTH[restShape(azMood())]');
-  ok('b. A recorded line (its curves) paused: the mouth rests in its mood\'s shape and stays still', curves && held.size === 1 && [...held][0] === rest && await R('AzuGL.get("talk")===0&&G.recAudio.paused'), [curves, [...held], rest]);
+  const held = new Set(); for (let i = 0; i < 10; i++) { held.add(await R('JSON.stringify(Azu3D.state().to)')); await W(60); }
+  const rest = JSON.stringify({ Open: 0, Wide: 0, Round: 0 });
+  ok('b. A recorded line (its curves) paused: the 3D model\'s mouth rests closed and stays still', curves && held.size === 1 && [...held][0] === rest && await R('G.recAudio.paused'), [curves, [...held], rest]);
   await R('P.profile.motion="reduced";resumeTour()'); await W(300);
-  const still = new Set(); for (let i = 0; i < 15; i++) { still.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await W(70); }
+  const still = new Set(); for (let i = 0; i < 15; i++) { still.add(await R('JSON.stringify(Azu3D.state().to)')); await W(70); }
   ok('b. ...under Reduce Motion, while it plays, the mouth does not move', still.size === 1 && await R('!!G.recAudio&&!G.recAudio.paused'), [...still]);
   await R('P.profile.motion="phone";stopTour();P.guide.mute=true;P.profile.lang="en";D.guide.voice.set="device"');
   tsec('b. the mouth');

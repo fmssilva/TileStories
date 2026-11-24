@@ -37,22 +37,22 @@ const url = labUrl('#probe');
   ok('A long press: Azu falls over and gets up ("Oops")', await R('RX.indexOf("r-fall")>=0&&ph.querySelector(".azbub").textContent===TXT("mascot_oops")&&!G.paused'), await R('RX'));
   // 5. moods by step, and Solemn
   await R('G.i=1;runStep()'); await p.waitForTimeout(500);
-  ok('Step 2 (lost in 1755): a serious face, its brows shown', await R('var m=ph.querySelector(".mascot");m.dataset.mood==="serious"&&getComputedStyle(m.querySelector(".az-brow")).opacity==="1"'));
+  ok('Step 2 (lost in 1755): a serious face (the step\'s mood on Azu)', await R('var m=ph.querySelector(".mascot");m.dataset.mood==="serious"&&azMood()==="serious"'));
   await R('D.poi.solemn=true;G.i=2;runStep()'); await p.waitForTimeout(500);
   ok('Solemn point: "surprised" becomes thoughtful', await R('ph.querySelector(".mascot").dataset.mood') === 'thinking');
   await R('stopTour();ui.stop="half";renderPhone(false);gdResetVisitor();window.__k0=D.guidance.kinds.map(function(k){return k.on});D.guidance.kinds.forEach(function(k){k.on=k.id==="fun"});G.gd.touchAt=null;azPoke();azPoke();azPoke()'); await p.waitForTimeout(1600);
   ok('Solemn point: no joke on the third poke (Why not now?: a Solemn point, no fun here)', await R('(!ph.querySelector(".azbub")||[TXT("mascot_joke_1"),TXT("mascot_joke_2"),TXT("mascot_joke_3")].indexOf(ph.querySelector(".azbub").textContent)<0)&&!(G.gd.cur&&G.gd.cur.item.id==="joke")&&/a Solemn point: no fun here/.test(gdWhyNot(gdItems(),P.gdVisitor,Object.assign(gdContext(),{touchAt:null,remark:null,showing:null}),gdNow(),"joke"))'));
   await R('D.guidance.kinds.forEach(function(k,i){k.on=window.__k0[i]});');
   await R('D.poi.solemn=false');
-  // 6. the mouth follows the words (and stays still when asked)
+  // 6. the mouth follows the words (the 3D model's mouth morphs' target: Open, Wide, Round), and stays still when asked
   await start('D.guide.voice.speed=0.8'); await p.waitForTimeout(400);
-  const ds = new Set(); for (let i = 0; i < 30; i++) { ds.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await p.waitForTimeout(50); }
+  const ds = new Set(); for (let i = 0; i < 30; i++) { ds.add(await R('JSON.stringify(Azu3D.state().to)')); await p.waitForTimeout(50); }
   ok('The mouth changes shape with the words (3+ shapes in 1.5 s)', ds.size >= 3, ds.size);
   await start('D.guide.lips=false'); await p.waitForTimeout(400);
-  const ds2 = new Set(); for (let i = 0; i < 20; i++) { ds2.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await p.waitForTimeout(50); }
+  const ds2 = new Set(); for (let i = 0; i < 20; i++) { ds2.add(await R('JSON.stringify(Azu3D.state().to)')); await p.waitForTimeout(50); }
   ok('Mouth Still: one shape', ds2.size === 1, ds2.size);
-  await R('D.guide.lips=true;RX=[]'); await p.waitForTimeout(5300);
-  ok('Azu blinks (every 2.5-5 s)', await R('RX.indexOf("blink")>=0'));
+  await R('D.guide.lips=true;""'); await p.waitForFunction(() => LAB.run('Azu3D.state().ready&&!!ph.querySelector(".mascot .az3d")'), null, { timeout: 60000 }).catch(() => {});
+  ok('Azu blinks (every 2.5-5 s: the 3D model\'s Blink morph within 6 s)', await R('new Promise(function(res){var t0=performance.now();(function f(){if(Azu3D.morphNow("Blink")>.5)res(true);else if(performance.now()-t0>6000)res(false);else requestAnimationFrame(f)})()})'));
   // 7. the water break (round 11): held while the tour plays (Fun never during a tour); shown as the Editor's Try does, the glass
   // beside Azu, one tap, then the tour goes on
   await start('D.guidance.items.water.talkFor=1'); await R('G.talkFrom=performance.now()-5000;next()'); await p.waitForTimeout(600);
@@ -84,7 +84,8 @@ const url = labUrl('#probe');
   await R('D.guidance.items.water.talkFor=60');
   // 11. Reduce Motion: a poke moves nothing
   await start('P.profile.motion="reduced"'); await R('G.lastPokes=["r-wink","r-blush","hey"];azPoke()'); await p.waitForTimeout(100);
-  ok('Reduce Motion: a poke moves nothing', await R('ph.querySelector(".mascot svg").getAnimations().filter(function(a){return a.playState==="running"}).length===0'));
+  const rmx = await R('JSON.stringify(ph.querySelector(".mascot").getAnimations({subtree:true}).filter(function(a){return a.playState==="running"}).map(function(a){return (a.animationName||("transition "+a.transitionProperty))+" on "+a.effect.target.className}))').then(JSON.parse);
+  ok('Reduce Motion: a poke moves nothing (no reaction keyframes run on Azu: the live canvas or the still)', rmx.filter(x => !/^transition /.test(x)).length === 0, rmx);
   await R('P.profile.motion="phone"');
   // 12. the bubble's words: 4.5:1 or more, light and dark
   for (const dark of [false, true]) {

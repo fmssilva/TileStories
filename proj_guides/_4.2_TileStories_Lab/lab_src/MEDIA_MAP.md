@@ -45,7 +45,7 @@ call 11) builds from it. Names: **B** = this Lab, **W** = the World Editor Lab. 
 | **Gallery** (element `carousel`, block "Gallery", the Gallery page, the viewer) | `elements.js:27-29, 78-85`, `card/gallery.js`, `card/pages.js:20-22`, `card/blocks.css:47-49` | layouts peek / one / grid / film / stack, marks dots / count / none (`elements.js:51, 58`); `D.poi.galleryImgs` (`gallery.js:4`); `D.card.ctl.viewer.counter` chips / count / none; block option `from` own / all (`blocks.js:44`) | inline, page (`gallery`), full screen (`viewer`, always dark) | swipe strip, one-at-a-time turns (`t_slide` / deck), tap → viewer at that picture, tap in the viewer = 2× | `gallery` / `GalleryBlockView` (carousel / grid / filmstrip / stack), `PictureViewer`, `CarouselElement` |
 | **The hero's looks** | `card/blocks.js:28, 189-195`, `card/hero.js`, `card/hero.css` | Header `look`: compact / text / parallax / split / spotlight / video / model; `motion` panzoom / pan / zoom / none | the card's top | `split` draws two pictures side by side; `model` and `video` only draw a "3D" / "▶ loop" label | `header` variants (`image_parallax`, `split_then_now`, `model_turntable`, `video_loop`…), `HeroMotionRule` |
 | **Today Map, Then and now look** | `blocks.js:61, 168` | `look` map / thennow | inline, page | two pictures side by side | -- (Unity's `split_then_now` is the hero's) |
-| **The mascot in 3D** | `mascot/azu3d.js` (102 lines), `mascot/models.js` (31), `mascot/azu-gl.js` (107, a WebGL shader, the Tile of light) | `D.guide.azuStyle` light / tile / glb (default glb), `D.guide.azuModel` (5 models, default explorer) | the guide's mascot, the peek from behind a block, the walk to the wall (`az3dPlace`, `:70`, polled every 150 ms) | clips by the guide's state, morphs by the mouth, blink | -- (an imported asset; the plan's X6) |
+| **The mascot in 3D** | `mascot/azu3d.js` (102 lines), `mascot/models.js` (31): the mascot's one source | `D.guide.azuModel` (5 models, default explorer) | the guide's mascot, the peek from behind a block, the walk to the wall (`az3dPlace`, `:70`, polled every 150 ms) | clips by the guide's state, morphs by the mouth, blink | -- (an imported asset; the plan's X6) |
 
 **How B loads 3D** (`mascot/azu3d.js`), the code P5 generalises:
 - three.js and `GLTFLoader` by `import()` from `cdn.jsdelivr.net/npm/three@0.160.0` (`:14`, `:17`), only when the 3D mascot is on.
@@ -54,7 +54,7 @@ call 11) builds from it. Names: **B** = this Lab, **W** = the World Editor Lab. 
   `.glb.js` beside each `.glb`.
 - Each model is parsed once (`cache`, `:25`); its box from the rest pose (`bounds`); the camera framed from the box (`use`, `:33`).
 - Its own `WebGLRenderer` on one 256² canvas, drawn every frame while shown (`frame`, `:41`); Reduce Motion holds the clip at 0.
-- The self-test never loads it (`isSelfTest`, `:47`): the guide shows the Tile of light.
+- The self-test never loads it (`isSelfTest`, `:47`): every host shows the model's still (`mascotStill()`).
 - Tests: `tests/test8w.js`, `test8x.js` drive WebGL by SwiftShader with three.js from jsdelivr, and read `Azu3D.pixel()` / `fits()`.
 
 **Assets on disk:** `assets/` holds 6 pictures (1.2 MB: the Belém wall 785 KB, the palace hero, three gallery pictures, `paco_before_1755`).

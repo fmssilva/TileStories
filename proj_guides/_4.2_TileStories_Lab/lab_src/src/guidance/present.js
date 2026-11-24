@@ -17,7 +17,7 @@
    swipe and the long press a PointerManipulator (PointerDown / Move / Up, a 0.6 s schedule.Execute for the hold), the swipe's exit a
    translate tween.
    Round 7: a Moment (Fun › Moments) is Azu's own look, unchanged: Azu walks to the middle with its prop and asks for one tap
-   (mascot/azu2d.js's azMoment, its words the item's Says); no bubble of the guidance. Unity: the prop and Azu's reactions are the Rive
+   (mascot/play.js's azMoment, its words the item's Says); no bubble of the guidance. Unity: the prop and Azu's reactions are the Rive
    file's states (drink, eat), the bubble as every tip's. A tap on the treasure hunt's invitation (or its chip, Start the hunt) opens Ask
    about the view and starts its hunt (camAsk's own, no copy). */
 var GD_RING=36,GD_GUT=12,GD_SWIPE=40,GD_HOLD=600,GD_TIP=9;
@@ -212,10 +212,10 @@ function gdWalkFrames(x0,y0,x1,y1){var a=Math.abs(x1-x0),b=Math.abs(y1-y0),L=a+b
 function gdApplyAz(az,hop){var a=G.gd.az;if(!az||!a)return;az.classList.add("gd-away","gd-point");az.classList.toggle("gd-left",a.left);az.dataset.gdlean=a.left?"left":"right";
   var to=a.dx+"px "+a.dy+"px";if(hop&&az.animate){var f=(az.style.translate||"0px 0px").split(" ").map(parseFloat),x0=f[0]||0,y0=f[1]||0,ms=a.walk?gdWalkMs(x0,y0,a.dx,a.dy):450;G.gd.hopMs=ms;
     G.gd.hopAnim=az.animate(a.walk?gdWalkFrames(x0,y0,a.dx,a.dy):gdArcFrames(x0,y0,a.dx,a.dy),{duration:ms,easing:a.walk?motionEase("inout"):"linear"})}
-  az.style.translate=to;var arm=az.querySelector(".marm");if(arm){arm.classList.add("on");arm.style.transform=a.left?"rotate(-8deg)":"rotate(8deg)"}}
+  az.style.translate=to}
 function gdAzHome(){var az=ph.querySelector(".azfab"),pg=G.gd.ptGb;G.gd.az=null;G.gd.ptGb=false;if(G.gd.ptTo){G.gd.ptTo=false;G.pointTo=null}if(!az)return;if(pg)az.classList.remove("point-gb");var from=az.style.translate;
   if(from&&motionOf("travel")==="play"&&az.animate){var f=from.split(" ").map(parseFloat);az.animate([{translate:from},{translate:(f[0]/2)+"px "+(Math.min(0,f[1]||0)-30)+"px"},{translate:"0px 0px"}],{duration:motionMs("slow"),easing:motionEase("out")})}
-  az.style.translate="";az.classList.remove("gd-away","gd-point","gd-left");delete az.dataset.gdlean;var arm=az.querySelector(".marm");if(arm){arm.classList.remove("on");arm.style.transform=""}}
+  az.style.translate="";az.classList.remove("gd-away","gd-point","gd-left");delete az.dataset.gdlean}
 /* the tour's next step, held by a Moment, goes on (a demo's Moment resumes the tour it paused) */
 function gdResume(pull){if(G.gd.hold){G.gd.hold=false;if(G.on&&!G.paused)nextStep()}else if(pull&&G.on&&G.paused)resumeTour()}
 function gdUnpresent(){if(G.gd.bt)gdBeatClose();if(G.gd.mom){G.gd.mom=false;if(G.moment)azMomentEnd(false)}gdAzHome();ph.querySelectorAll(".gdbub,.gdring,.gdpoint,.gdglint,.gspot.gdspot,.gdfinger,.gdripple").forEach(function(x){x.classList.add("gd-out");x.removeAttribute("aria-live");setTimeout(function(){x.remove()},motionOf("travel")!=="play"?0:170)})}
@@ -402,7 +402,7 @@ function gdAzuOn(){return gbAzu()}
 function gdPagesLayer(){ph.querySelectorAll(".gdpages.gd-out").forEach(function(x){x.remove()});var L=ph.querySelector(".gdpages");
   if(!L){L=document.createElement("div");L.className="gdpages";L.setAttribute("role","dialog");L.setAttribute("aria-modal","true");ph.appendChild(L)}return L}
 function gdPagesUnpaint(){var L=ph.querySelector(".gdpages:not(.gd-out)");if(!L)return;L.classList.add("gd-out");L.removeAttribute("aria-modal");setTimeout(function(){L.remove()},motionOf("transition")!=="play"?0:220)}
-/* Azu on a page: the tile it forms from, and Azu (the guide's own still: the 2D tile or the 3D model's picture) */
+/* Azu on a page: the tile it forms from, and Azu (the guide's own still: the 3D model's picture) */
 function gdPgAzu(it){if(!gdAzuOn()||it.azu==="none")return"";return'<div class="gdpg-art" data-azu="'+(motionOf("mascot")!=="play"?"still":it.azu)+'"><span class="gdpg-tile">'+TILE+'</span><span class="gdpg-azu">'+mascotStill()+'</span></div>'}
 function gdPgSys(it){return'<div class="gdpg-sys"><div class="gdpg-scrim"></div><div class="gdpg-alert" role="alertdialog" aria-label="'+esc(L(GD_SYS.title))+'"><b>'+esc(L(GD_SYS.title))+'</b><p>'+TXH(it.usage||"gd_pg_cam_usage")+'</p>'+
   '<div class="gdpg-abtn"><button type="button" data-gdpg="sys:deny">'+esc(L(GD_SYS.deny))+'</button><button type="button" data-gdpg="sys:allow">'+esc(L(GD_SYS.allow))+'</button></div></div><span class="gdpg-standin">'+esc(L(GD_SYS.standin))+'</span></div>'}
@@ -512,7 +512,7 @@ ph.addEventListener("click",function(e){var t=e.target.closest("[data-gdtry],[da
    word being said lit; its chips are 44 px or more; it never covers words being told (a beat plays at a seam: nothing is told then).
    - The quiz promise: its line, the star at the end of the progress line (every Look), Deal / No quiz, thanks for 4 s (waiting: Deal);
      Expert: Want three tough questions? Yes, please / No, thanks (waiting: no, an opt-in).
-   - The breather: its line, Azu drinks (the prop beside Azu, 0 px over words: mascot/azu2d.js's azMoment; a fan in summer, a scarf in
+   - The breather: its line, Azu drinks (the prop beside Azu, 0 px over words: mascot/play.js's azMoment; a fan in summer, a scarf in
      winter), then Go on / A question first (8 s: Go on). A question first: the panel opens at Peek, the talk button listens; once
      answered, "Back to our story." and the next step. The cookie, the same before the last step.
    - The quiz (the finale): Time for my questions!, then each question (2-3 choices, Not sure; tap always, or say it), right / wrong with

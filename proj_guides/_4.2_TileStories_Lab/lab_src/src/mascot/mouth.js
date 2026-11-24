@@ -5,20 +5,18 @@ function mouthDecode(s){var f=[];for(var i=0;i+2<s.length;i+=3)f.push([MOUTH_ALP
 /* one Azure frame (ARKit's order): the jaw less the lips' closing opens; pucker and funnel round; smile and stretch widen; closed lips shut both */
 function mouthOfBlend(b){var cl=function(v){return Math.max(0,Math.min(1,v))},close=b[18],gate=cl(1-close*1.3);
   return[cl((b[17]-close*.9)*2.2+((b[37]+b[38])/2-.3)*.4),cl((Math.max(b[20],b[19]*1.2)*1.4-.1)*gate),cl(((b[23]+b[24])/2+(b[29]+b[30])/2-.15)*2*gate)]}
-/* every source's mouth from the three channels */
-function azMouthCurve(o,r,w){AzuGL.set("talk",Math.min(1,o*1.1));Azu3D.mouthTo(o,w,r);var m=ph.querySelector(".mascot");if(!m)return;
-  var s=o<.1&&r<.2?"M":r>.4&&o>.06?"O":w>.4&&o<.5?"E":o>.62?"big":o>.28?"A":"chew";if(s!==G.m2d){G.m2d=s;azMouth2d(m,s)}}
-/* a paused line, Mouth = Still, or Reduce Motion (a still Azu): the mouth rests in its mood's shape, whatever the audio's clock says */
+/* the model's mouth from the three channels: its Open, Wide and Round morphs */
+function azMouthCurve(o,r,w){Azu3D.mouthTo(o,w,r)}
+/* a paused line, Mouth = Still, or Reduce Motion (a still Azu): the mouth rests closed, whatever the audio's clock says */
 function mouthHeld(a){return a.paused||motionOf("mascot")!=="play"||!D.guide.lips}
-function mouthRest(){AzuGL.set("talk",0);Azu3D.mouthTo(0,0,0);var m=ph.querySelector(".mascot");if(m&&G.m2d!=="rest"){G.m2d="rest";azMouth2d(m,restShape(azMood()))}}
+function mouthRest(){Azu3D.mouthTo(0,0,0)}
 
 /* ----- the player: the curves follow the audio's own clock; the letters' mouth stands down meanwhile ----- */
 var MT={track:null,audio:null,mark:[],raf:0,kind:""};
 function mtStart(audio,track,kind){MT.track=track;MT.audio=audio;MT.kind=kind;G.visTrack=MT.mark;if(!MT.raf)MT.raf=requestAnimationFrame(mtTick)}
 function mtTick(){MT.raf=0;var a=MT.audio;if(!a||G.recAudio!==a){mtStop();return}var tr=MT.track,i=Math.min(tr.f.length-1,Math.floor(a.currentTime*tr.fps)),v=i>=0?tr.f[i]:[0,0,0];
   if(mouthHeld(a))mouthRest();else azMouthCurve(v[0],v[1],v[2]);MT.raf=requestAnimationFrame(mtTick)}
-function mtStop(){if(MT.raf)cancelAnimationFrame(MT.raf);MT.raf=0;if(G.visTrack===MT.mark)G.visTrack=null;MT.track=null;MT.audio=null;MT.kind="";Azu3D.mouthTo(0,0,0);AzuGL.set("talk",0);
-  var m=ph.querySelector(".mascot");if(m){G.m2d=null;azMouth2d(m,restShape(azMood()))}}
+function mtStop(){if(MT.raf)cancelAnimationFrame(MT.raf);MT.raf=0;if(G.visTrack===MT.mark)G.visTrack=null;MT.track=null;MT.audio=null;MT.kind="";Azu3D.mouthTo(0,0,0)}
 
 /* ----- the loudness: the sound itself opens the mouth (an analyser on the audio); the letters give the shape ----- */
 var LD={ctx:null,audio:null,an:null,buf:null,lvl:0,raf:0,zero:0,t0:0,shape:null};
@@ -31,7 +29,7 @@ function ldTick(){LD.raf=0;var a=LD.audio;if(!a||G.recAudio!==a){ldStop();return
   if(rms===0&&!a.paused&&a.currentTime>.4){if(++LD.zero>20){var p=LD.prev;ldStop(true);G.visTrack=p;return}}else if(rms>0)LD.zero=0;
   LD.lvl+=(Math.min(1,Math.max(0,(rms-.012)*7))-LD.lvl)*.45;var sh=LD.shape?LD.shape(a.currentTime):"A",o=LD.lvl*(sh==="M"?.15:1);
   if(mouthHeld(a))mouthRest();else azMouthCurve(o,sh==="O"?.75*Math.min(1,LD.lvl*2):0,sh==="E"?.6*Math.min(1,LD.lvl*2):0);LD.raf=requestAnimationFrame(ldTick)}
-function ldStop(keep){if(LD.raf)cancelAnimationFrame(LD.raf);LD.raf=0;LD.audio=null;if(!keep&&G.visTrack===MT.mark)G.visTrack=null;if(MT.kind==="loudness")MT.kind="";Azu3D.mouthTo(0,0,0);AzuGL.set("talk",0)}
+function ldStop(keep){if(LD.raf)cancelAnimationFrame(LD.raf);LD.raf=0;LD.audio=null;if(!keep&&G.visTrack===MT.mark)G.visTrack=null;if(MT.kind==="loudness")MT.kind="";Azu3D.mouthTo(0,0,0)}
 /* the shape of the moment: a live answer's letters at their times, or the current word's letters */
 function ldShapeFromVis(vis){return function(t){var s="A";for(var i=0;i<vis.length&&vis[i].t<=t;i++)s=vis[i].s;return s}}
 function ldShapeFromWords(){return function(){var k=G.hl&&G.hl.k,w=k>=0&&G.words[k];return w?shapesOf(w.w)[0]:"M"}}
@@ -44,11 +42,11 @@ on("say.after",function(text){var a=G.recAudio;if(!a||!G.utter||G.utter.live||MT
   var n=voiceNow(),r=n&&n.src==="recorded"&&n.text===text?recFile(text):null;if(!r)return;if(r.file&&r.file.mouth)mtStart(a,mouthDecode(r.file.mouth),"curves");else ldStart(a,ldShapeFromWords())});
 on("stopSpeech.before",function(){if(MT.audio)mtStop();if(LD.audio)ldStop()});
 /* the moment's mouth, for the Editor and the checks */
-function mouthNow(){return{kind:MT.kind||(G.visTrack?"shapes":"letters"),talk:AzuGL.get("talk"),m3d:Azu3D.morphNow("Open")}}
+function mouthNow(){return{kind:MT.kind||(G.visTrack?"shapes":"letters"),to:Object.assign({},Azu3D.state().to),m3d:Azu3D.morphNow("Open")}}
 
 /* ----- Editor: Guide tab > Mascot: how the mouth moves now ----- */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var r=rowEl(d,"s7mascot","Mouth");
-  if(r)r.insertAdjacentHTML("afterend",row("How it moves",'<span class="uses">Azure\'s facial curves: 60 frames a second, the jaw, the lips\' closing, their rounding and widening (the live answers in Azure, the recorded Azure lines). Other recorded voices and ElevenLabs: the sound\'s loudness opens it, the letters shape it. The device voice: the letters at the word times.</span>'+mpPlay("moves"),"The same three values (open, round, wide) move every source: the 3D models' morphs Open, Round and Wide, the tile of light's opening, the 2D tile's nearest drawn mouth. Unity: the Worker streams Azure's blend shapes with the audio; SetViseme takes the three values; uLipSync gives the same from any audio.",true));
+  if(r)r.insertAdjacentHTML("afterend",row("How it moves",'<span class="uses">Azure\'s facial curves: 60 frames a second, the jaw, the lips\' closing, their rounding and widening (the live answers in Azure, the recorded Azure lines). Other recorded voices and ElevenLabs: the sound\'s loudness opens it, the letters shape it. The device voice: the letters at the word times.</span>'+mpPlay("moves"),"The same three values (open, round, wide) move the 3D model's morphs Open, Round and Wide. Unity: the Worker streams Azure's blend shapes with the audio; SetViseme takes the three values; uLipSync gives the same from any audio.",true));
   return d.innerHTML});
 /* round 19: How it moves (a line, no control) gets its ▸ too: the mascot talking on the phone */
 rowDemos({"mp:moves":{tour:"g1",ring:".mascot|.gdock"}});

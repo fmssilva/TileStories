@@ -34,7 +34,7 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
   const edClick = async (sel, o) => { await openAbove(sel); await p.locator(sel).first().click(o); };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   // round 7: a change to an Editor row now shows its demo on the phone; this test changes Voice of the answers mid-scene, so it keeps the phone as it set it
-  await R('LAB.rowDemo=false;D.guide.voice.set=VOICE_DEFAULT;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=false;P.introSeen=true;P.profile.lang="pt";D.guide.azuStyle=scopeFull("D.guide.azuStyle","tile");ui.view="main";ui.stop="half";renderAll(false);ui.tab="guide";ui.op.s7ask=true;renderEditor();ed.querySelector(\'[data-fo="s7agent"]\').open=true'); // round 14: Voice of the answers is in Ask Azu › What the visitor sees (s7ask)
+  await R('LAB.rowDemo=false;D.guide.voice.set=VOICE_DEFAULT;D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=false;P.introSeen=true;P.profile.lang="pt";ui.view="main";ui.stop="half";renderAll(false);ui.tab="guide";ui.op.s7ask=true;renderEditor();ed.querySelector(\'[data-fo="s7agent"]\').open=true'); // round 14: Voice of the answers is in Ask Azu › What the visitor sees (s7ask)
   // 1. the Editor: the row and its status, with no keys here
   const opts = await R('Array.from(ed.querySelectorAll(\'[data-set="@D.guide.voice.live.provider"]\')).map(function(b){return b.textContent+(b.getAttribute("aria-pressed")==="true"?"*":"")})');
   ok('Editor: Voice of the answers offers the voice\'s own (chosen: the default), Azure (live), ElevenLabs (live) and the device voice', opts.join('|') === 'The voice\'s own*|Azure (live)|ElevenLabs (live)|Device voice', opts);
@@ -45,8 +45,8 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
   await R('window.LABKEYS={eleven:"test-key",azure:"az-key",azureRegion:"westeurope"};D.guide.voice.live.ids={en:"voice-en",pt:"voice-pt"};renderEditor();startTour();pauseTour()'); await W(600);
   const speak = async () => { await R('G.answer=' + JSON.stringify(TEXT) + ';window.__w=[];window.__end=0;say(G.answer,function(k){window.__w.push(k);G.hl.k=k},function(){window.__end=1},{kind:"answer"})');
     const seen = new Set(); const t0 = Date.now(); let rec = false;
-    while (Date.now() - t0 < 20000) { const s = await R('var m=ph.querySelector(".mascot .mouth");[m&&m.getAttribute("d"),window.__end,!!(G.recAudio&&G.utter&&G.utter.live)]'); if (s[0]) seen.add(s[0]); if (s[2]) rec = true; if (s[1]) break; await W(40); }
-    return { shapes: seen.size, rec, end: await R('window.__end'), words: await R('window.__w.length'), last: await R('LV.last'), rest: await R('(ph.querySelector(".mascot .mouth")||{getAttribute:function(){return null}}).getAttribute("d")===MOUTH[restShape(azMood())]') }; };
+    while (Date.now() - t0 < 20000) { const s = await R('[ph.querySelector(".mascot")?JSON.stringify(Azu3D.state().to):null,window.__end,!!(G.recAudio&&G.utter&&G.utter.live)]'); if (s[0]) seen.add(s[0]); if (s[2]) rec = true; if (s[1]) break; await W(40); }
+    return { shapes: seen.size, rec, end: await R('window.__end'), words: await R('window.__w.length'), last: await R('LV.last'), rest: await R('(function(){var t=JSON.stringify(Azu3D.state().to);Azu3D.viseme(restShape(azMood()));return JSON.stringify(Azu3D.state().to)===t})()') }; };
   const e1 = await speak();
   ok('ElevenLabs: one request, with the key, the Portuguese voice, the answer\'s text and the model', elReq && elReq.key === 'test-key' && /text-to-speech\/voice-pt\/with-timestamps/.test(elReq.url) && elReq.body.text === TEXT && elReq.body.model_id === 'eleven_flash_v2_5', elReq && { url: elReq.url, model: elReq.body.model_id });
   ok('...the answer plays as a live line, the words light one by one, and it ends', e1.rec && e1.end === 1 && e1.words >= 8, e1);

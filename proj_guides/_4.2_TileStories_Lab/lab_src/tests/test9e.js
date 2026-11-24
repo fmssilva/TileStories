@@ -194,7 +194,8 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   const gt = await R('[[].map.call(ed.querySelectorAll(":scope > details[data-fo]:not(.locked)"),function(d){return d.dataset.fo+"|"+d.querySelector("summary").textContent.split(" · ").slice(0,2).join(" · ")}),[].map.call(document.querySelectorAll(".utab"),function(t){return t.textContent})]');
   // guidance round 14: the six sections of the developer's tab (test9r checks them in depth)
   ok('The Guide tab, after Experiences (the index\'s order, merge P3.5a): 7.1 The mascot, 7.2 The tour, 7.3 Games on the tour, 7.4 The mascot speaks up, 7.5 Ask the mascot, 7.6 Test (7.0 Media planned above them)', JSON.stringify(gt[0].map(s => s.split('|')[1])) === JSON.stringify(['7.1 · The mascot', '7.2 · The tour', '7.3 · Games on the tour', '7.4 · The mascot speaks up', '7.5 · Ask the mascot', '7.6 · Test']) && gt[1].indexOf('Guide') === gt[1].indexOf('Experiences') + 1, gt);
-  const after = await R('var o=[];["s7vtest","s7mascot","gt1","gt3"].forEach(function(id){ed.querySelectorAll(\'[data-fo="\'+id+\'"] .row\').forEach(function(r){if(r.closest(\'[data-fo="s7auto"],[data-fo="s7more"],[data-fo="s7end"]\'))return;var lb=r.querySelector("label");if(lb&&/^(Remember where the visitor stopped|Forget after|Kept now)$/.test(lb.textContent))return;o.push((lb?lb.textContent:"?")+"|"+(rowKey(r)||""))})});o');
+  // the gesture library (7.1 › Gestures, P8.0) is new, not a former 6 · Guide row: tests/test12k checks it
+  const after = await R('var o=[];["s7vtest","s7mascot","gt1","gt3"].forEach(function(id){ed.querySelectorAll(\'[data-fo="\'+id+\'"] .row\').forEach(function(r){if(r.closest(\'[data-fo="s7auto"],[data-fo="s7more"],[data-fo="s7end"],[data-fo="gt:gestures"]\'))return;var lb=r.querySelector("label");if(lb&&/^(Remember where the visitor stopped|Forget after|Kept now)$/.test(lb.textContent))return;o.push((lb?lb.textContent:"?")+"|"+(rowKey(r)||""))})});o');
   const sortJ = a => JSON.stringify(a.slice().sort());
   // guidance round 16: Tour from the card (s7auto) is a new foldout of 2 · The tour, not a former 6 · Guide row: its rows are left out here;
   // round 17: Tell me more (s7more) and the saved place's rows in Resume button (Remember where the visitor stopped, Forget after, Kept now) too
@@ -228,6 +229,8 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // merge P6.3 (call 75 d, edit in place): App › Settings' switches sit inside the element they offer: the guide's five in 7.1 ("Visitor
   // may change it" beside the voice, the speed, the captions, the music and the mascot; App › Settings reads them as links)
   BEFORE.rows = BEFORE.rows.concat(['voice', 'speed', 'captions', 'music', 'mascot'].map(k => 'Visitor may change it|D.app.settings.guide.' + k));
+  // call 93: the 3D models are the mascot's one source: the source's row goes
+  BEFORE.rows = BEFORE.rows.filter(r => r !== 'Mascot source|D.guide.azuStyle');
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');

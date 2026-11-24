@@ -1,56 +1,77 @@
-// v8q checks (Playwright + the installed Edge, WebGL by SwiftShader): node test8q.js -> PASS/FAIL per check
+// test8q (Playwright + the installed Edge, WebGL by SwiftShader): node tests/test8q.js -> PASS/FAIL per check. The peek and the walk to the
+// wall (mascot/peek.js, mascot/walk.js) with the 3D model, and the model's still where the 3D does not draw.
+// [peek]     Azu rises in a box whose bottom is the told block's top edge (it clips), the 3D model's live canvas inside it, then sinks back.
+// [walk]     the walk: the live canvas in the walker, its walk clip while it travels; it arrives on the point (within 2 px), smaller; in Ask
+//            about the view an answer that lights a point sends Azu there; closing the panel sends it home; Reduce Motion: a cut.
+// [fallback] with the models blocked (as the self-test, file:// or a failed WebGL) the peek and the walker show the model's still, no
+//            other drawing.
+// [editor]   7.1 › The mascot's moments: Walks to the wall and the three Try; "Walk to the Torreão" by a real click walks to it from the
+//            Lab's opening wall.
+// MUTATE=1: the walker and the peek left out of the live canvas's hosts (mascot/azu3d.js az3dHost): [peek] and [walk] turn red.
 const { chromium, labUrl } = require('./pw');
-const url = labUrl('#probe');
+const M = !!process.env.MUTATE;
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
-  const errs = []; p.on('pageerror', e => errs.push(e.message));
-  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.evaluate(() => window.LAB.run('setWall("ribeira");""')); await p.waitForTimeout(500);
-  const R = src => p.evaluate(s => LAB.run(s), src);
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
-  await R('D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guide.azuStyle=scopeFull("D.guide.azuStyle","light");ui.view="main";ui.stop="full";renderAll(false)');
-  // 1. the tile of light draws in the guide's Azu
-  await R('startTour()'); await p.waitForTimeout(900);
-  const g1 = await R('var m=ph.querySelector(".mascot");[!!m.querySelector("canvas.azgl"),getComputedStyle(m.querySelector("svg")).display,AzuGL.pixel()]');
-  ok('Tile of light: the guide\'s Azu is the shader\'s canvas (the drawing hidden), and it draws (a solid tile at its centre)', g1[0] && g1[1] === 'none' && g1[2] && g1[2][3] > 200, g1);
-  // 2. its form follows its state: at rest a tile, listening light
-  await p.waitForTimeout(600); const rest = await R('AzuGL.get("morph")');
-  await R('G.talk="listening"'); await p.waitForTimeout(1500); const lis = await R('[AzuGL.get("morph"),AzuGL.pixel()]');
-  ok('At rest a tile; listening, it becomes the holographic cube (see-through)', rest < 0.1 && lis[0] > 0.7 && lis[1][3] < 230, [rest, lis]);
-  await R('G.talk="idle"'); await p.waitForTimeout(1500);
-  ok('...and forms again', await R('AzuGL.get("morph")') < 0.15);
-  // set and read in one call: the tour's own lip timer runs between two calls and would close the mouth again
-  ok('The mouth opens with the words (the same shapes as the 2D Azu)', await R('azMouth(ph.querySelector(".mascot"),"A");AzuGL.get("talk")') === 1);
-  // 3. peek: from behind the block's top edge
-  await R('stopTour();ui.view="main";ui.stop="full";renderPhone(false);var el=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(el)'); await p.waitForTimeout(900);
-  const pk = await R('var x=ph.querySelector(".azpeek"),e=scr.querySelector(\'[data-ref="b:b_facts"]\');x?[Math.round(x.getBoundingClientRect().bottom-e.getBoundingClientRect().top),x.classList.contains("up"),getComputedStyle(x).overflow,!!x.querySelector("canvas")]:null');
-  ok('Peek: Azu rises in a box whose bottom is the block\'s top edge (it clips), so it comes from behind the block', pk && Math.abs(pk[0]) <= 2 && pk[1] && pk[2] === 'hidden' && pk[3], pk);
-  await p.waitForTimeout(3600);
-  ok('...and sinks back after a moment', await R('!ph.querySelector(".azpeek")'));
-  // 4. the walk: Azu leaves as light, travels to the point on the wall, becomes a tile there (smaller)
-  await R('ui.stop="closed";ui.camX=.4;renderPhone(false);setOverlay("ask",true);camLayer();azWalk("torreao")'); await p.waitForTimeout(500);
-  const mid = await R('[G.azWalk,AzuGL.get("to")]');
-  await p.waitForTimeout(1600);
-  const end = await R('var w=ph.querySelector(".azwalker"),m=w.style.transform.match(/translate\\(([-\\d.]+)px, ?([-\\d.]+)px\\) scale\\(([\\d.]+)\\)/),t=poiScreen(D.wall.wallPois.filter(function(p){return p.id==="torreao"})[0]);[+m[1]+32-t.x,+m[2]+70-t.y,+m[3],w.classList.contains("arrived"),G.azWalk,AzuGL.get("to")]');
-  ok('The walk: light while it travels', mid[0] === true && mid[1] === 1, mid);
-  ok('...it arrives on the point (within 2 px), smaller, and becomes a tile', Math.abs(end[0]) < 2 && Math.abs(end[1]) < 2 && end[2] < 0.7 && end[3] && end[4] === false && end[5] === 0, end);
-  // 5. in Ask about the view, an answer that lights a point sends Azu there
-  await R('ph.querySelector(".azwalker")&&ph.querySelector(".azwalker").remove();camAsk("",\"oldest\")'); await p.waitForTimeout(2600);
-  const lit = await R('[G.cam.lit[0],ph.querySelector(".azwalker")&&ph.querySelector(".azwalker").dataset.at]');
-  ok('Ask about the view: Azu walks to the point the answer lights', lit[0] && lit[0] === lit[1], lit);
-  await R('setOverlay("ask",false);camLayer()');
-  ok('Closing the panel sends Azu home (the walker goes)', await R('!ph.querySelector(".azwalker")'));
-  // 6. Tile (2.5D): the drawing, no canvas
-  await R('D.guide.azuStyle=scopeFull("D.guide.azuStyle","tile");ui.stop="full";renderPhone(false);startTour()'); await p.waitForTimeout(500);
-  ok('Style Tile: the 2.5D drawing, no canvas', await R('var m=ph.querySelector(".mascot");!m.querySelector("canvas")&&getComputedStyle(m.querySelector("svg")).display!=="none"'));
-  await R('stopTour();D.guide.azuStyle=scopeFull("D.guide.azuStyle","light")');
-  // 7. Reduce Motion: the walk is a cut, the shader still
-  await R('P.profile.motion="reduced";ui.stop="closed";renderPhone(false);setOverlay("ask",true);camLayer();azWalk("painting")'); await p.waitForTimeout(150);
-  const rm = await R('var w=ph.querySelector(".azwalker");[w?w.className:null,ui.stop,overlayOn("ask"),pv("D.guide.azuStyle"),G.on]'); ok('Reduce Motion: the walk is a cut (it is already there)', rm[0] && rm[0].indexOf('arrived') >= 0, rm);
-  await R('P.profile.motion="phone";setOverlay("ask",false);camLayer()');
-  // 8. the Editor
-  ok('Editor: Mascot has Style, Walks to the wall and three Try', await R('ui.tab="guide";renderEditor();var f=ed.querySelector(\'[data-fo="s7mascot"]\');!!f&&/Tile of light/.test(f.textContent)&&/Walks to the wall/.test(f.textContent)&&f.querySelectorAll("[data-azqtry]").length===3'));
+  const errs = [];
+  const open = async (block) => {
+    const p = await b.newPage({ viewport: { width: 1400, height: 900 } }); p.on('pageerror', e => errs.push(e.message));
+    if (block) await p.route('**/assets/mascot/*.glb.js', r => r.abort());
+    await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await p.waitForTimeout(500);
+    return p;
+  };
+  const p = await open(false);
+  const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms);
+  const until = async (cond, ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (await R(cond)) return true; await W(100) } return false };
+  if (M) await R('az3dHost=function(){return ph.querySelector(".mascot")||(gbAzu()?ph.querySelector(".azfab"):null)};""');
+  await R('setWall("ribeira");D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guidance.on=false;ui.view="main";ui.stop="full";renderAll(false);startTour();""');
+  ok('[setup] the 3D model drawn live in the tour\'s figure', await until('Azu3D.state().ready&&!!Azu3D.canvas()&&!!Azu3D.canvas().closest(".mascot")', 60000), await R('JSON.stringify([Azu3D.state().ready,Azu3D.state().err])'));
+  // ---------- [peek] ----------
+  await R('stopTour();ui.view="main";ui.stop="full";renderPhone(false);var el=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(el);""'); await W(900);
+  const pk = await R('JSON.stringify((function(){var x=ph.querySelector(".azpeek"),e=scr.querySelector(\'[data-ref="b:b_facts"]\');if(!x)return null;var s=x.querySelector(".azstill");return[Math.round(x.getBoundingClientRect().bottom-e.getBoundingClientRect().top),x.classList.contains("up"),getComputedStyle(x).overflow,!!x.querySelector("canvas.az3d"),s?getComputedStyle(s).display:"none"]})())').then(JSON.parse);
+  ok('[peek] Azu rises in a box whose bottom is the block\'s top edge (it clips), the 3D model\'s live canvas inside it (its still hidden)', pk && Math.abs(pk[0]) <= 2 && pk[1] && pk[2] === 'hidden' && pk[3] && pk[4] === 'none', pk);
+  await W(3600);
+  ok('[peek] ...and sinks back after a moment', await R('!ph.querySelector(".azpeek")'));
+  // ---------- [walk] ----------
+  await R('ui.stop="closed";ui.camX=.4;renderPhone(false);setOverlay("ask",true);camLayer();azWalk("torreao");""'); await W(500);
+  const mid = await J();
+  async function J() { return R('JSON.stringify([G.azWalk,!!ph.querySelector(".azwalker canvas.az3d"),Azu3D.state().clip])').then(JSON.parse) }
+  await W(1600);
+  const end = await R('JSON.stringify((function(){var w=ph.querySelector(".azwalker"),m=w.style.transform.match(/translate\\(([-\\d.]+)px, ?([-\\d.]+)px\\) scale\\(([\\d.]+)\\)/),t=poiScreen(D.wall.wallPois.filter(function(p){return p.id==="torreao"})[0]);return[+m[1]+32-t.x,+m[2]+70-t.y,+m[3],w.classList.contains("arrived"),G.azWalk,!!w.querySelector("canvas.az3d")]})())').then(JSON.parse);
+  ok('[walk] while it travels: the 3D model\'s live canvas in the walker, playing its walk clip', mid[0] === true && mid[1] && mid[2] === 'walk', mid);
+  ok('[walk] ...it arrives on the point (within 2 px), smaller, still the live canvas', Math.abs(end[0]) < 2 && Math.abs(end[1]) < 2 && end[2] < 0.7 && end[3] && end[4] === false && end[5], end);
+  await R('ph.querySelector(".azwalker")&&ph.querySelector(".azwalker").remove();camAsk("","oldest");""'); await W(2600);
+  const lit = await R('JSON.stringify([G.cam.lit[0],ph.querySelector(".azwalker")&&ph.querySelector(".azwalker").dataset.at,D.guide.azuWalk])').then(JSON.parse);
+  ok('[walk] Ask about the view (Walks to the wall On): Azu walks to the point the answer lights', lit[0] && lit[0] === lit[1], lit);
+  await R('setOverlay("ask",false);camLayer();""');
+  ok('[walk] closing the panel sends Azu home (the walker goes)', await R('!ph.querySelector(".azwalker")'));
+  await R('D.guide.azuWalk=false;setOverlay("ask",true);camLayer();camAsk("","oldest");""'); await W(2600);
+  ok('[walk] Walks to the wall Off: the answer lights its point, no walk', await R('G.cam.lit.length>0&&!ph.querySelector(".azwalker")'));
+  await R('D.guide.azuWalk=true;setOverlay("ask",false);camLayer();P.profile.motion="reduced";ui.stop="closed";renderPhone(false);setOverlay("ask",true);camLayer();azWalk("painting");""'); await W(150);
+  const rm = await R('var w=ph.querySelector(".azwalker");JSON.stringify([w?w.className:null,G.azWalk])').then(JSON.parse);
+  ok('[walk] Reduce Motion: the walk is a cut (it is already there)', rm[0] && rm[0].indexOf('arrived') >= 0 && rm[1] === false, rm);
+  await R('P.profile.motion="phone";setOverlay("ask",false);camLayer();""');
+  // ---------- [editor] ----------
+  await R('setWall("lisbon");ui.tab="guide";ui.op={};ui.op["7.1"]=true;ui.op["gt:moments"]=true;renderEditor();""'); await W(400);
+  const edr = await R('JSON.stringify((function(){var f=ed.querySelector(\'[data-fo="gt:moments"]\');return f?[/Walks to the wall/.test(f.textContent),f.querySelectorAll("[data-azqtry]").length,!/Mascot source|Tile of light|2\\.5D/.test(ed.textContent)]:null})())').then(JSON.parse);
+  ok('[editor] 7.1 › The mascot\'s moments: Walks to the wall and the three Try (peek, walk, think); no Editor text offers another mascot source', edr && edr[0] && edr[1] === 3 && edr[2], edr);
+  await p.click('#ed [data-azqtry="walk"]'); await W(2400);
+  const tw = await R('JSON.stringify([LAB.wall,(ph.querySelector(".azwalker")||{className:""}).className])').then(JSON.parse);
+  ok('[editor] Try › Walk to the Torreão (a real click, from the Lab\'s opening wall): the Ribeira wall, Azu walks there and arrives', tw[0] === 'ribeira' && /arrived/.test(tw[1]), tw);
+  await p.close();
+  // ---------- [fallback] ----------
+  const q = await open(true);
+  const Q = src => q.evaluate(s => LAB.run(s), src);
+  await Q('setWall("ribeira");D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guidance.on=false;ui.view="main";ui.stop="full";renderAll(false);""'); await q.waitForTimeout(1500);
+  await Q('var el=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(el);""'); await q.waitForTimeout(900);
+  const host = sel => Q(`JSON.stringify((function(){var h=ph.querySelector(${JSON.stringify(sel)});if(!h)return null;var s=h.querySelector("img.azstill");return[!!s&&getComputedStyle(s).display!=="none"&&s.getBoundingClientRect().width>0,h.querySelectorAll("svg,canvas").length]})())`).then(JSON.parse);
+  const fp = await host('.azpeek-in');
+  await q.waitForTimeout(3600); await Q('ui.stop="closed";ui.camX=.4;renderPhone(false);setOverlay("ask",true);camLayer();azWalk("torreao");""'); await q.waitForTimeout(500);
+  const fw = await host('.azwalker'), ff = await Q('JSON.stringify([Azu3D.state().failed,!!Azu3D.canvas()])').then(JSON.parse);
+  ok('[fallback] the models blocked (the 3D fails): the peek and the walker show the model\'s still, and no other drawing', ff[0] && !ff[1] && fp && fp[0] && fp[1] === 0 && fw && fw[0] && fw[1] === 0, { fp, fw, ff });
+  await q.close();
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
+  if (M) console.log('MUTATION: the walker and the peek left out of the live canvas\'s hosts');
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
-  await b.close();
-})();
+  await b.close(); process.exit(fails ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1) });

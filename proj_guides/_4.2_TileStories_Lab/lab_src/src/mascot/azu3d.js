@@ -92,10 +92,7 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
       if(bones.body&&clipB){var u=new T.Vector3(0,1,0).applyQuaternion(bones.body.getWorldQuaternion(new T.Quaternion()).multiply(clipB.clone().invert()));out.lean=Math.atan2(u.x,u.y)*R2D}return out},
     state:function(){return st},morphNow:function(name){var v=null;if(model)model.traverse(function(o){var i=o.morphTargetDictionary&&o.morphTargetDictionary[name];if(i!==undefined)v=o.morphTargetInfluences[i]});return v},
     pixel:function(){if(!R)return null;var g=R.getContext(),px=new Uint8Array(4);g.readPixels(128,128,1,1,g.RGBA,g.UNSIGNED_BYTE,px);return Array.from(px)}}})();
-function az3dOn(){return pv("D.guide.azuStyle")==="glb"}
-/* the guide's state picks the clip: the same states the other sources show */
-/* the guide's state picks the clip: the same states the other sources show; the gestures (think, point, wave) only while the director
-   has them in play (mascot/director.js) */
+/* the guide's state picks the clip; the gestures (think, point, wave) only while the director has them in play (mascot/director.js) */
 function az3dWant(){var m=ph.querySelector(".mascot"),ts=m&&m.dataset.state,now=performance.now();
   if(G.azWalk||ph.querySelector(".azwalker:not(.arrived)"))return"walk";if(ts==="listening")return"listen";if(gestureIn("think")||(G.azThinkTill||0)>now)return"think";
   if(m&&m.classList.contains("pointing")||gestureIn("point"))return"point";if(gestureIn("wave"))return"wave";if(ts==="speaking")return"talk";return"idle"}
@@ -110,6 +107,8 @@ function az3dAim(cv,now,was){var gl=gestureMay("look"),gn=gestureMay("lean"),t=G
   else if(G.azLookAt&&now-G.azLookAt.at<400&&host&&host.classList.contains("mascot")){x=G.azLookAt.x;y=G.azLookAt.y;src="told";key=G.azLookAt.key}
   else if(host&&host.classList.contains("azfab")&&G.gd&&G.gd.cur&&G.gd.az){var M=gdTarget(G.gd.cur.item);if(M){x=M.x;y=M.y;src="tip";key="tip:"+G.gd.cur.item.id}}
   var a={yaw:0,pitch:0,lean:0,key:key,src:src,form:gl.form,ease:gl.o.ease_s,easeLean:gn.o.ease_s,x:x,y:y},cl=function(v,m){return Math.max(-m,Math.min(m,v))};
+  /* the liveliness' gain is applied once: the director's clamps (o) are already at the gain, and the raw angle is scaled by the same
+     gain, so clamp(g*raw, g*max) = g*clamp(raw, max): Calm turns g x the Lively turn for every target, near or far (tests/test12k) */
   if(x!=null&&cv&&cv.isConnected){var r=gdPR(cv),dx=x-(r.l+r.r)/2,dy=y-(r.t+(r.b-r.t)*AZ3D_HEAD_Y),ry=Math.atan2(dx,AZ3D_LOOK_Z)*R2D;
     a.raw={yaw:ry,pitch:Math.atan2(-dy,AZ3D_LOOK_Z)*R2D};
     if(gl.ok){a.yaw=cl(ry*gl.gain.size,gl.o.yaw_deg);a.pitch=cl(a.raw.pitch*gl.gain.size,gl.o.pitch_deg)}if(gn.ok)a.lean=cl(ry*AZ3D_LEAN_K*gn.gain.size,gn.o.lean_deg)}
@@ -122,15 +121,15 @@ function az3dBonesNow(){var b=Azu3D.state().bones;return b?{head:!!b.head,body:!
    ask at once the first of that order takes it, the other shows its still. Where Azu does not act, mascotStill() (mascot/models.js).
    Unity: one RenderTexture camera on the mascot, its RawImage parented to the active host */
 function az3dHost(){return ph.querySelector(".azwalker")||ph.querySelector(".azpeek-in")||ph.querySelector(".mascot")||(gbAzu()?ph.querySelector(".azfab"):null)}
-/* a host the canvas left shows its own drawing again */
-function az3dShow(h){h.querySelectorAll("svg,.azgl,.azstill").forEach(function(x){x.style.display=""})}
-function az3dPlace(){if(!az3dOn()){var o=ph.querySelector(".az3d");if(o){var h=o.parentNode;o.remove();az3dShow(h)}return}var c=Azu3D.canvas();if(!c){Azu3D.load();return}Azu3D.sync();
+/* a host the canvas left shows its own drawing again: the model's still (mascotStill()) */
+function az3dShow(h){h.querySelectorAll(".azstill").forEach(function(x){x.style.display=""})}
+/* the fallback: until the model draws (loading, the self-test, file://, three.js or WebGL failing) every host keeps its still */
+function az3dPlace(){var c=Azu3D.canvas();if(!c){Azu3D.load();return}Azu3D.sync();
   var host=az3dHost();if(!host)return;
-  if(c.parentNode!==host){if(c.parentNode)az3dShow(c.parentNode);host.querySelectorAll("svg,.azgl:not(.az3d),.azstill").forEach(function(x){x.style.display="none"});host.insertBefore(c,host.firstChild)}
-  if(host.classList.contains("mascot"))host.classList.add("light");Azu3D.start()}
+  if(c.parentNode!==host){if(c.parentNode)az3dShow(c.parentNode);host.querySelectorAll(".azstill").forEach(function(x){x.style.display="none"});host.insertBefore(c,host.firstChild)}
+  if(host.classList.contains("mascot"))host.classList.add("live");Azu3D.start()}
 setInterval(az3dPlace,150);
 on("renderGuide.after",function(){az3dPlace()});
-on("azMouth.after",function(m,shape){Azu3D.viseme(shape)});
 /* the gestures today's callers start through the director: the wave as the tour starts (once its words show, so the reading signal
    sees them), think while the answer comes (G.busy); the tour's stop ends its wave */
 on("startTour.after",function(){gesturePlay("wave")});
@@ -139,19 +138,18 @@ on("renderGuide.after",function(){if(G.busy)gesturePlay("think");else gestureEnd
 /* the ✦'s Azu is drawn again with the guide button: the canvas goes back at once (no still between two of its frames) */
 on("fabLayer.after",function(){az3dPlace()});
 
-/* ----- Editor: Guide tab > Azu: Mascot source, the 3D model's clips, Import, Generate from a picture ----- */
+/* ----- Editor: Guide tab > the mascot > Look's Model tools: the 3D model's clips, Import, Generate from a picture ----- */
 var AZ3D_GEN=[["Hyper3D Rodin","the add-on's shared trial key: no credit left on 2026-11-03","a Rodin key (Business plan) in the add-on"],
   ["Hunyuan 3D (Tencent)","about 20 a day on the web; 200 credits once on the API","a Tencent Cloud SecretId and SecretKey in the add-on; its licence may exclude the EU (check before use)"],
   ["Tripo","about 300 credits a month on the web (CC BY, not for commercial use)","a Tripo API key in the add-on"],
   ["Meshy","100 credits a month on the web (outputs CC BY 4.0)","the API starts at Pro (about $20 a month)"]];
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  var r=rowEl(d,"s7mascot","Style");if(r)r.outerHTML=row("Mascot source",pseg("D.guide.azuStyle",["light","tile","glb"],["Tile of light","Tile (2.5D)","3D model (GLB)"]),"Tile of light: a glazed tile drawn by a shader (it turns to light to listen, think and travel). Tile (2.5D): the drawing. 3D model: a GLB with a skeleton, clips and morphs (built in Blender from the developer's picture), drawn by three.js here and by glTFast in Unity. Rive files and sprite sheets are other sources of the same contract (Unity import; the Lab does not draw them).");
-  if(az3dOn()){var s=Azu3D.state(),i=s.info;
-    addRows(d,"s7mascot",
-      row("3D model",'<span class="uses">'+esc(s.failed?"Could not load three.js or the model ("+s.err+"): the guide shows the Tile of light.":!s.ready?"Loading…":s.src+" · clips: "+i.clips.join(", ")+" · morphs: "+i.morphs.join(", ")+(i.front?" · the front arm is its own mesh":"")+(s.bones&&s.bones.head?" · head bone: "+s.bones.head:" · no head bone: no look-at")+(s.bones&&s.bones.body?" · body bone: "+s.bones.body:" · no body bone: no lean"))+'</span>',"The guide's state picks the clip: idle; talk while it speaks; listen while the microphone is open; think while the answer comes; point when it points at a block; walk on the way to the wall; wave as the tour starts. The mouth opens with the words (the Open, Wide and Round morphs); it blinks every few seconds. Reduce Motion: still, no blink.",true)+
+  var s=Azu3D.state(),i=s.info;
+  addRows(d,"s7mascot",
+      row("3D model",'<span class="uses">'+esc(s.failed?"Could not load three.js or the model ("+s.err+"): the guide shows the model's still picture.":!s.ready?"Loading…":s.src+" · clips: "+i.clips.join(", ")+" · morphs: "+i.morphs.join(", ")+(i.front?" · the front arm is its own mesh":"")+(s.bones&&s.bones.head?" · head bone: "+s.bones.head:" · no head bone: no look-at")+(s.bones&&s.bones.body?" · body bone: "+s.bones.body:" · no body bone: no lean"))+'</span>',"The guide's state picks the clip: idle; talk while it speaks; listen while the microphone is open; think while the answer comes; point when it points at a block; walk on the way to the wall; wave as the tour starts. The mouth opens with the words (the Open, Wide and Round morphs); it blinks every few seconds. Reduce Motion: still, no blink.",true)+
       row("Play a clip",'<div class="btnrow">'+AZ3D_CLIPS.map(function(c){return'<button class="del" type="button" data-az3d="'+c+'">'+c+'</button>'}).join("")+'</div>',"Plays the clip on the guide's mascot for three seconds (the guide opens if it is closed).",true)+
       row("Import…",'<label class="ubtn sm az3dimp">Choose a GLB…'+kFieldBare('type="file" accept=".glb,model/gltf-binary" data-az3dimport="1" hidden')+'</label>'+(s.lastImport?'<div class="uses az3dres">'+az3dReport(s.lastImport)+'</div>':""),"Checks a GLB against what the mascot needs: the clips (idle, talk, listen, think, point, walk, wave), the morphs (Blink, Open, Wide, Round), the front arm as its own mesh (drawn in front of the card), and its size. A file with clips replaces the chosen model in this Lab until another model is picked.",true)+
-      row("Generate from a picture",'<table class="tbl az3dgen"><thead><tr><th>Generator</th><th>Free</th><th>To use it from Blender</th></tr></thead><tbody>'+AZ3D_GEN.map(function(g){return'<tr><td>'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td>'+esc(g[2])+'</td></tr>'}).join("")+'</tbody></table>',"A generator makes one textured model from the picture, in Blender (the blender-mcp add-on's AI Model Generation). There it gets its skeleton, clips and morphs, and is exported as a GLB to import here. The tile is modelled by script instead: a generator's tile is a lumpy slab with the face baked in.",true),"Walks to the wall")}
+      row("Generate from a picture",'<table class="tbl az3dgen"><thead><tr><th>Generator</th><th>Free</th><th>To use it from Blender</th></tr></thead><tbody>'+AZ3D_GEN.map(function(g){return'<tr><td>'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td>'+esc(g[2])+'</td></tr>'}).join("")+'</tbody></table>',"A generator makes one textured model from the picture, in Blender (the blender-mcp add-on's AI Model Generation). There it gets its skeleton, clips and morphs, and is exported as a GLB to import here. The tile is modelled by script instead: a generator's tile is a lumpy slab with the face baked in.",true),"Walks to the wall");
   return d.innerHTML});
 function az3dReport(r){if(r.err)return esc(r.name+": not a GLB the loader can read ("+r.err+").");var i=r.info,p=[];
   p.push(i.missClips.length?"missing clips: "+i.missClips.join(", "):"all seven clips");p.push(i.missMorphs.length?"missing morphs: "+i.missMorphs.join(", "):"all four morphs");
@@ -159,7 +157,5 @@ function az3dReport(r){if(r.err)return esc(r.name+": not a GLB the loader can re
   return esc(r.name+": "+p.join(" · ")+".")}
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-az3d]");if(!t)return;e.stopPropagation();if(!G.on){goScreen("main");if(ui.stop==="closed")sheetTo("half");renderPhone(false);startTour();pauseTour()}Azu3D.force(t.dataset.az3d,3000)},true);
 ed.addEventListener("change",function(e){var t=e.target;if(!t.dataset||!t.dataset.az3dimport||!t.files||!t.files[0])return;e.stopPropagation();Azu3D.importFile(t.files[0]).then(function(){renderEditorLater()})},true);
-/* choosing the source loads the model (once) */
-on("renderEditor.after",function(){if(az3dOn())Azu3D.load()});
-/* the row's demo: the guide's Azu drawn by that source */
-rowDemos({"D.guide.azuStyle":{tour:"g1",ring:".mascot"}});
+/* the Editor drawn loads the model (once) */
+on("renderEditor.after",function(){Azu3D.load()});

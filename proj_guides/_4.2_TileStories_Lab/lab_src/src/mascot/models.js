@@ -21,14 +21,13 @@ function az3dModel(){var m=az3dModelOf(pv("D.guide.azuModel"));return{id:m.id,na
 /* the model changes nothing the phone's picture can show until the 3D model is drawn: a behaviour for the self-test */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guide\\.azuModel|"));
 
-/* Editor: Guide tab > Azu > Mascot source = 3D model: the Model picker, one card per model with its picture */
+/* Editor: Guide tab > the mascot > Look: the Model picker, one card per model with its picture */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  if(az3dOn()){var r=rowEl(d,"s7mascot","Mascot source");
-    if(r)r.insertAdjacentHTML("afterend",row("Model",'<div class="thumbs az3dpick">'+AZ3D_MODELS.map(function(m){return'<button class="sc" type="button" data-set="@D.guide.azuModel" data-v="'+m.id+'" aria-pressed="'+(pv("D.guide.azuModel")===m.id)+'" title="'+esc(m.about)+'"><img src="'+m.thumb+'" alt="" width="96" height="96"><span class="nm"><span>'+esc(m.name)+'</span></span></button>'}).join("")+'</div>',
-      "Which 3D model is the mascot. Each has the same skeleton contract: the clips idle, talk, listen, think, point, walk and wave; the morphs Blink, Open, Wide and Round; the front arm as its own mesh. "+AZ3D_MODELS.map(function(m){return m.name+": "+m.about+"."}).join(" ")+" Import… below tries a GLB of your own.",true))}
+  addRows(d,"s7mascot",row("Model",'<div class="thumbs az3dpick">'+AZ3D_MODELS.map(function(m){return'<button class="sc" type="button" data-set="@D.guide.azuModel" data-v="'+m.id+'" aria-pressed="'+(pv("D.guide.azuModel")===m.id)+'" title="'+esc(m.about)+'"><img src="'+m.thumb+'" alt="" width="96" height="96"><span class="nm"><span>'+esc(m.name)+'</span></span></button>'}).join("")+'</div>',
+      "Which 3D model is the mascot. Each has the same skeleton contract: the clips idle, talk, listen, think, point, walk and wave; the morphs Blink, Open, Wide and Round; the front arm as its own mesh. "+AZ3D_MODELS.map(function(m){return m.name+": "+m.about+"."}).join(" ")+" Import… below tries a GLB of your own.",true));
   return d.innerHTML});
 /* the row's demo: the guide's Azu as that model */
 rowDemos({"D.guide.azuModel":{tour:"g1",ring:".mascot"}});
-/* the mascot where it is not drawn live (the Azu beside the guide button, the guide block): the chosen 3D model's picture, else the 2D tile; Unity: a sprite rendered from the model */
-function mascotIsModel(){return pv("D.guide.azuStyle")==="glb"}
-function mascotStill(){return mascotIsModel()?'<img class="azstill" src="'+az3dModelOf(pv("D.guide.azuModel")).thumb+'" alt="">':MASCOT}
+/* the model's still picture: where Azu does not act (the hero's row, the dock's avatar, the guide block), and every host's own drawing
+   where the 3D does not draw (mascot/azu3d.js's az3dPlace hides it where the live canvas goes); Unity: a sprite rendered from the model */
+function mascotStill(){return'<img class="azstill" src="'+az3dModelOf(pv("D.guide.azuModel")).thumb+'" alt="">'}

@@ -7,7 +7,7 @@ var STATES=[["loading","Loading",["skeleton","spinner","mascot","tiles","scan"],
  ["offline","Offline",["banner","mascot"],["Banner","Mascot"],"No connection: a slim banner under the top bar (what was opened still works), or the mascot with Try again where a page cannot load."],
  ["soon","Coming soon",["page","simple"],["What's coming","Simple"],"A place whose story is not written yet (Places › its Readiness): a tap on it shows its Coming soon badge, and its card opens in this state instead of a card. What's coming: its picture, the badge, its name and category, the honest line and what is on its way (the story, pictures, 3D). Simple: the badge and the line. Back to the wall closes it."],
  ["done","Done",["button","toast","mascot"],["On the button","Toast","Mascot bubble"],"After an action that saves (an answer, a vote, a collected item). On the button: the button itself turns into ✓ Saved for 1.6 s, where the eye already is. Toast: a pill over the bar. Mascot bubble: the mascot says it."]];
-function stMascot(cls){return'<span class="st-mascot '+(cls||"")+'" aria-hidden="true">'+MASCOT+'</span>'}
+function stMascot(cls){return'<span class="st-mascot '+(cls||"")+'" aria-hidden="true">'+mascotStill()+'</span>'}
 function stSheetBox(el){var top=parseFloat(scr.style.top)||0;el.style.top=top+"px";el.style.left=scr.offsetLeft+"px";el.style.width=scr.offsetWidth+"px";el.style.height=(ph.offsetHeight-top)+"px"}
 /* one state's parts: the registry's (the states loader and empty, the message, the button's done, the bubble, the panel); the mascot's
    loader and the AR looks are the card's own, on the tokens */

@@ -16,7 +16,7 @@
    motion, the touches, the card's open, the tour's steps, the mascot's poke, the ✦ menu), the memory as JSON in persistentDataPath, the
    visit clock Time.unscaledTime since the visit started, the time away from OnApplicationPause.
    Round 7 (Fun): the tour moving on to its next step asks the scheduler at that moment (next.answer, context.moment = "between"): a
-   Moment it picks shows (Azu's prop, mascot/azu2d.js) and holds the next step until it ends (a tap on the prop: acted; 8 s: ignored;
+   Moment it picks shows (Azu's prop, mascot/play.js) and holds the next step until it ends (a tap on the prop: acted; 8 s: ignored;
    moment.ended); the context gives the tour's narration so far and whether its last step is next, today (Test › Today is) and a
    Solemn day, and whether the phone is on a Solemn point (Places › Identity › Solemn point: on its card, or its point in the middle);
    a treasure found (hunt.found, world/camera-ask.js) retires the hunt's invitation. The memory keeps the variants seen (A joke: the
@@ -170,7 +170,7 @@ on("phone.moved",function(){G.gd.movedAt=gdNow()});
 ["pointerdown","pointerup"].forEach(function(t){ph.addEventListener(t,function(){G.gd.touchAt=G.gd.actAt=gdNow()},{capture:true,passive:true})});
 /* idle: no touch, no wheel, no key (and the phone still: movedAt) */
 ["wheel","keydown"].forEach(function(t){ph.addEventListener(t,function(){G.gd.actAt=gdNow()},{capture:true,passive:true})});
-/* Azu poked (mascot/azu2d.js), counted this visit; the ✦ menu opened (world/guide-button.js): The ✦ is done */
+/* Azu poked (mascot/play.js), counted this visit; the ✦ menu opened (world/guide-button.js): The ✦ is done */
 on("mascot.poked",function(){var v=P.gdVisitor.visit;v.pokes=(v.pokes||0)+1;(v.ev=v.ev||{}).poked=gdNow();gdLog("event",GD_EVENTS.poked+" ("+v.pokes+" this visit)")});
 on("menu.opened",function(how){gdUsed("menu",how)});
 /* an audience set (Who's exploring, the visitor's Settings, the profile bar: audiences/audiences.js): its cells of the pace and the ratio
@@ -218,7 +218,7 @@ on("next.answer",function(){if(!G.on||G.paused||noDraw||G.gd.demo)return;var c=G
   G.gd.last=r;if(r.item&&r.item.form==="moment"){G.gd.hold=true;gdStart(r.item,r.why);return true}
   var key="between|"+r.why.replace(/\d+(\.\d+)?/g,"#");if(key!==G.gd.skipKey){G.gd.skipKey=key;gdLog("skipped","between two steps: "+r.why)}});
 on("stopTour.before",function(){G.gd.hold=false;gdWordOff();var c=G.gd.cur;if(c&&(c.item.form==="moment"||c.item.onTour&&!c.pull))gdStop("the tour stopped")});
-/* a Moment ends (mascot/azu2d.js): a tap on its prop is acted, 8 s with no tap ignored */
+/* a Moment ends (mascot/play.js): a tap on its prop is acted, 8 s with no tap ignored */
 on("moment.ended",function(k,done){var c=G.gd.cur;if(c&&c.item.form==="moment")gdStop(done?"tapped: the mascot "+(k==="cookie"?"eats the cookie":"drinks")+", and the tour goes on":"8 s with no tap: the tour goes on",done?"acted":"ignored")});
 /* a treasure found in Ask about the view's hunt (world/camera-ask.js): the hunt's invitation is done */
 on("hunt.found",function(id){gdUsed("hunt","found")});
@@ -606,7 +606,7 @@ function gdWordTap(how){var d=G.gd.ds;if(!d||!d.on)return false;var t=gdWordCloc
     if(!sl){gdLog("event","Don't say it!: a tap in a window already caught (ignored)");return true}
     sl.caught=true;sl.how=how||"tap";d.caught++;d.aside=true;if(d.play==="pending")d.play="yes";gdLog("event","Don't say it!: caught "+d.caught+" ("+sl.key+", "+(how||"a tap on the mascot")+")");gdWordLook("caught");return true}
   clearTimeout(d.pend);d.pend=setTimeout(function(){if(G.gd.ds!==d)return;d.pend=null;d.falses++;gdLog("event","Don't say it!: a false alarm ("+d.falses+")");gdWordLook("nope")},700);return true}
-/* Azu's taps during the game (mascot/azu2d.js's azu.tap, azu.tickled): the game's, not a poke */
+/* Azu's taps during the game (mascot/play.js's azu.tap, azu.tickled): the game's, not a poke */
 on("azu.tap",function(m){var d=G.gd.ds;if(!d||!d.on||!G.on||m&&m.classList.contains("azfab"))return;return gdWordTap("a tap on the mascot")});
 on("azu.tickled",function(){var d=G.gd.ds;if(d&&d.pend){clearTimeout(d.pend);d.pend=null;gdLog("event","Don't say it!: three quick taps, a tickle (no count)")}});
 /* the result at the seam after the span (gdSeam): the beat's result card (guidance/present.js's gdWordResult) */

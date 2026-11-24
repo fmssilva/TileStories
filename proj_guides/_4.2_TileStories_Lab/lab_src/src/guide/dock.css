@@ -237,8 +237,8 @@
 .gbubble .gnovoice{color:var(--ts-ink-2)}.gbubble .gcap em{color:var(--ts-accent)}
 .ts-motion-reduced .gbubble,.ts-motion-reduced .gd-talk,.ts-motion-reduced .gd-talk .ring,.ts-motion-reduced .gd-tp.tp-up{animation:none!important}.ts-motion-reduced .sk-knob,.ts-motion-reduced .gd-mprog b,.ts-motion-reduced .gd-ring .pg{transition:none}
 .ts-motion-reduced .gdock>*{transition:none}
-/* Azu's state follows the talk: it leans in to listen, looks up to think */
-.mascot[data-state=listening] svg{transform:rotate(8deg) translateX(-3px)}.mascot[data-state=thinking] .az-eye{transform:translate(1px,-2px)}
+/* Azu's state follows the talk: the still leans in to listen (the 3D model plays its listen clip) */
+.mascot[data-state=listening] .azstill{transform:rotate(8deg) translateX(-3px)}
 /* the words' area keeps one height in Open (Peek), whatever the line said now (it grows with the text size): the controls under it never move under a finger
    (Paper: a line, three, a line; Ink: a line and three; Player: three; Teleprompter: two, two, one) */
 .gdock.h-peek .gd-tp{overflow:hidden;flex:none}

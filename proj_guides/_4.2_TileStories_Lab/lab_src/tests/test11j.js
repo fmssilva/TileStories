@@ -6,14 +6,14 @@
 //   edge (the chip's box grown by the outline's offset + width), its pixels outside the ring tinted and the gap's pixels untouched (the
 //   render with and without the focus); Accent stays the default and draws no halo;
 // [reactions] every rule that plays a reaction (a .r-* class) and every keyframe it names live in mascot/reactions.css's DATA region, once;
-//   no other file has a reaction rule or keyframe; every reaction azReact and the game's catch use is there; the 2D Azu, the tile of light
-//   and the 3D Azu play the same name, length, curve and count for each, and those are the round's start's (c6fadbc, git: azu2d.css and
-//   present.css's flinch and shake);
+//   no other file has a reaction rule or keyframe; every reaction azReact and the game's catch use is there; the 3D Azu's live canvas and
+//   the still a host shows where the 3D does not draw play the same name, length, curve and count for each, and those are the round's
+//   start's (c6fadbc, git: azu2d.css and present.css's flinch and shake);
 // [zero] tools/theme_ratchet.py: the four literal kinds are 0 in every file (exit 0) and the json holds only the regions; on a temp copy, a
 //   literal added outside a region fails it, named;
 // [publish] on a temp copy of the Lab: tools/publish.py --stage refuses (nothing staged, the failed check named) when the theme ratchet
 //   fails, and stages when every check passes.
-// MUTATE=1: the Halo option's ring back at the cue's tint, a copy of a reaction in azu-gl.css (and the tile of light's giggle at another
+// MUTATE=1: the Halo option's ring back at the cue's tint, a copy of a reaction in walk.css (and the live canvas's giggle at another
 // length), a literal added to the copy the zero count runs on (and the ratchet of the round's start, which honours a json's allowance), the theme
 // ratchet taken out of the copy's build.py CHECKS: [halo], [reactions], [zero] and [publish] turn red.
 const { chromium, labUrl } = require('./pw');
@@ -28,12 +28,12 @@ const rel = p => path.relative(SRC, p).replace(/\\/g, '/');
 const copyDir = (a, b) => fs.cpSync(a, b, { recursive: true, filter: s => !/node_modules|__pycache__/.test(s) });
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 1400) : '')); };
 const T0 = Date.now();
-if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copied into azu-gl.css (the light giggle at 1s), a literal in the zero count\'s copy (the ratchet of ' + START + '), the ratchet out of the copy\'s CHECKS');
+if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copied into walk.css (the live canvas\'s giggle at 1s), a literal in the zero count\'s copy (the ratchet of ' + START + '), the ratchet out of the copy\'s CHECKS');
 
 (async () => {
   // ---------- [reactions], the static half ----------
   const css = {}; walk(SRC).forEach(p => { css[rel(p)] = fs.readFileSync(p, 'utf8') });
-  if (M) css['mascot/azu-gl.css'] += '\n.mascot.light.r-giggle .azgl{animation:azgig .8s ease-in-out}\n@keyframes azgig{50%{transform:rotate(9deg)}}   /* tween: a copy */\n';
+  if (M) css['mascot/walk.css'] += '\n.mascot.live.r-giggle .azgl{animation:azgig .8s ease-in-out}\n@keyframes azgig{50%{transform:rotate(9deg)}}   /* tween: a copy */\n';
   const HOME = 'mascot/reactions.css', homeData = [...css[HOME].matchAll(DATA)].map(m => m[1]).join('\n');
   const rulesOf = s => [...s.replace(COMMENT, '').matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map(m => ({ sel: m[1].trim(), body: m[2] }));
   const reactionRules = s => rulesOf(s).filter(r => /\.r-[a-z]+/.test(r.sel));
@@ -46,7 +46,7 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
     kfNames(t).filter(k => named.has(k)).forEach(k => outside.push(f + ': @keyframes ' + k)) });
   const dupKf = homeKf.filter((k, i) => homeKf.indexOf(k) !== i), missingKf = [...named].filter(k => homeKf.indexOf(k) < 0);
   ok('[reactions] one home: every reaction rule (.r-*) and every keyframe it names sit in mascot/reactions.css\'s DATA region, each keyframe once, and no other file has one',
-    homeRules.length >= 11 && outside.length === 0 && dupKf.length === 0 && missingKf.length === 0, { rules: homeRules.length, keyframes: homeKf, outside, dupKf, missingKf });
+    homeRules.length >= 9 && outside.length === 0 && dupKf.length === 0 && missingKf.length === 0, { rules: homeRules.length, keyframes: homeKf, outside, dupKf, missingKf });
 
   // ---------- [zero] ----------
   const run = (dir, ...a) => { const r = spawnSync(PY, [path.join(dir, 'tools', 'theme_ratchet.py'), ...a], { encoding: 'utf8' }); return { code: r.status, out: (r.stdout || '') + (r.stderr || '') } };
@@ -64,10 +64,10 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   fs.mkdirSync(path.join(tmpL, 'tools')); copyDir(SRC, path.join(tmpL, 'src'));
   fs.writeFileSync(path.join(tmpL, 'tools', 'theme_ratchet.py'), M ? git('tools/theme_ratchet.py') : fs.readFileSync(path.join(LABD, 'tools', 'theme_ratchet.py'), 'utf8'));
   // its json even names an allowance for it (the old shape): the json never re-allows a literal
-  fs.writeFileSync(path.join(tmpL, 'tools', 'theme_ratchet.json'), JSON.stringify(Object.assign({}, rj, { 'mascot/azu2d.css': { regions: 1, colours: 1 } })));
-  fs.appendFileSync(path.join(tmpL, 'src', 'mascot', 'azu2d.css'), '\n.az-new{color:#123456}\n');
+  fs.writeFileSync(path.join(tmpL, 'tools', 'theme_ratchet.json'), JSON.stringify(Object.assign({}, rj, { 'mascot/play.css': { regions: 1, colours: 1 } })));
+  fs.appendFileSync(path.join(tmpL, 'src', 'mascot', 'play.css'), '\n.az-new{color:#123456}\n');
   const z1 = run(tmpL);
-  ok('[zero] a literal added outside a region (a colour in mascot/azu2d.css, a temp copy) fails the ratchet, named, even with a json that names an allowance for it', z1.code === 1 && /literal: mascot\/azu2d\.css colours 1/.test(z1.out), { code: z1.code, out: z1.out.slice(0, 400) });
+  ok('[zero] a literal added outside a region (a colour in mascot/play.css, a temp copy) fails the ratchet, named, even with a json that names an allowance for it', z1.code === 1 && /literal: mascot\/play\.css colours 1/.test(z1.out), { code: z1.code, out: z1.out.slice(0, 400) });
 
   // ---------- [publish] a temp copy of the Lab ----------
   const pub = (mutate, literal) => {
@@ -165,21 +165,22 @@ if (M) console.log('MUTATION: the Halo ring at the cue\'s tint, a reaction copie
   const fa = await focusChip();
   ok('[halo] Accent stays the default and as it was: the ring the full accent, no halo element, the halo\'s tint 0', def.focus === 'accent' && fa && fa.fv && near(rgb(fa.col), rgb(fa.accent), 1) && !fa.h && +fa.haloTint === 0, { def, fa });
 
-  // [reactions] the 2D, the tile of light and the 3D Azu: the same name, length, curve and count, the round's start's
+  // [reactions] the still and the 3D Azu's live canvas: the same name, length, curve and count, the round's start's
   const old = git('src/mascot/azu2d.css') + git('src/guidance/present.css');
   const was = {}; for (const m of old.matchAll(/\.r-([a-z]+)(?:>\*| svg)\{animation:([\w-]+) ([\d.]+m?s) (cubic-bezier\([^)]*\)|[\w-]+)(?: (\d+))?/g)) was['r-' + m[1]] = { name: m[2], dur: m[3], curve: m[4], count: m[5] || '1' };
   const used = await J('JSON.stringify(azReact.toString().match(/r-[a-z]+/g)||[])');
-  if (M) await R('var __s=document.createElement("style");__s.textContent=".mascot.light.r-giggle .azgl{animation-duration:1s!important}";document.head.appendChild(__s);""');
-  const now = await J('var st=document.createElement("div");st.className="__t";ph.appendChild(st);st.innerHTML=\'<div class="mascot">\'+MASCOT+\'</div><div class="mascot light"><canvas class="azgl"></canvas></div><div class="mascot light"><canvas class="azgl az3d"></canvas></div>\';' +
+  if (M) await R('var __s=document.createElement("style");__s.textContent=".mascot.live.r-giggle .azgl{animation-duration:1s!important}";document.head.appendChild(__s);""');
+  const now = await J('var st=document.createElement("div");st.className="__t";ph.appendChild(st);st.innerHTML=\'<div class="mascot">\'+mascotStill()+\'</div><div class="mascot live"><canvas class="azgl az3d"></canvas></div>\';' +
     'var ms=st.querySelectorAll(".mascot"),out={},probe=document.createElement("i");st.appendChild(probe);' +
-    JSON.stringify(Object.keys(was)) + '.forEach(function(c){out[c]=[].map.call(ms,function(m,i){m.classList.add(c);var d=m.querySelector(i?".azgl":"svg"),s=getComputedStyle(d),r=[s.animationName,s.animationDuration,s.animationTimingFunction,s.animationIterationCount].join(" | ");m.classList.remove(c);return r})});' +
+    JSON.stringify(Object.keys(was)) + '.forEach(function(c){out[c]=[].map.call(ms,function(m,i){m.classList.add(c);var d=m.querySelector(i?".azgl":".azstill"),s=getComputedStyle(d),r=[s.animationName,s.animationDuration,s.animationTimingFunction,s.animationIterationCount].join(" | ");m.classList.remove(c);return r})});' +
     'out.__curve={};' + JSON.stringify(Object.values(was).map(w => w.curve)) + '.forEach(function(c){probe.style.animationTimingFunction=c;out.__curve[c]=getComputedStyle(probe).animationTimingFunction});st.remove();JSON.stringify(out)');
   const rxBad = [];
   Object.entries(was).forEach(([c, w]) => { const want = [w.name, (parseFloat(w.dur) * (/ms$/.test(w.dur) ? .001 : 1)) + 's', now.__curve[w.curve], w.count].join(' | ');
-    (now[c] || []).forEach((v, i) => { if (v !== want) rxBad.push(c + ' ' + ['2D', 'tile of light', '3D'][i] + ': ' + v + ' (was ' + want + ')') }) });
-  const usedMissing = [...new Set([...used, 'r-flinch', 'r-shake'])].filter(c => !homeRules.some(r => r.sel.indexOf('.' + c) >= 0));
-  ok('[reactions] the 2D Azu, the tile of light and the 3D Azu play the same name, length, curve and count for each reaction, the round\'s start\'s (git ' + START + ')', Object.keys(was).length >= 9 && rxBad.length === 0, { bad: rxBad, reactions: Object.keys(was) });
-  ok('[reactions] every reaction azReact plays (and the game\'s flinch and shake) has its rule in the home', used.length >= 9 && usedMissing.length === 0, { used, usedMissing });
+    (now[c] || []).forEach((v, i) => { if (v !== want) rxBad.push(c + ' ' + ['the still', '3D'][i] + ': ' + v + ' (was ' + want + ')') }) });
+  /* the wink and the blush are the face's, not a move: on the 3D model the mouth's smile answers them (mascot/play.js azReact's mood), no rule */
+  const usedMissing = [...new Set([...used, 'r-flinch', 'r-shake'])].filter(c => !/^r-(wink|blush)$/.test(c) && !homeRules.some(r => r.sel.indexOf('.' + c) >= 0));
+  ok('[reactions] the 3D Azu\'s live canvas and the still play the same name, length, curve and count for each reaction, the round\'s start\'s (git ' + START + ')', Object.keys(was).length >= 9 && rxBad.length === 0, { bad: rxBad, reactions: Object.keys(was) });
+  ok('[reactions] every reaction azReact plays that moves Azu (and the game\'s flinch and shake) has its rule in the home; the wink and the blush, the face\'s, have none', used.length >= 9 && usedMissing.length === 0, { used, usedMissing });
 
   ok('no page errors', errs.length === 0, errs.slice(0, 5));
   console.log('time ' + Math.round((Date.now() - T0) / 1000) + ' s');

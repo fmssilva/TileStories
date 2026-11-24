@@ -35,7 +35,7 @@ var SCOPE_FIELDS=[]
   .concat(SCOPE_KNOB_SLOTS.map(function(k){return["D.wall.theme."+k,"design",function(c){return themeStyleOwn(c.style,k)}]}))
   .concat([["D.card.secCfg.start","design"],["D.card.secCfg.divSec","design"],["D.card.secCfg.divider","design"],
     ["D.card.secCfg.motion","design"],["D.card.sections.*.start","design"],["D.card.cardCfg.topBand","design"],
-    ["D.guide.azuStyle",["audience"]],["D.guide.azuModel",["audience"]],
+    ["D.guide.azuModel",["audience"]],
     /* the pace's numbers vary by Visit length (call 34): the guidance's At most a tour, one cell per visit length (merge P3.5b7) */
     ["D.guidance.kinds.*.groups.*.perTour",["length"]]])
   /* the words (merge P3.5b5), each family declared here once by its kind. CONTENT (words: Language · Audience), what a visitor reads and

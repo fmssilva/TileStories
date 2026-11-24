@@ -49,7 +49,7 @@ let threw = false; try { S.scopeDims('D.t.bad') } catch (e) { threw = /unknown k
 ok('[declare] the shipped declarations: the theme\'s 9 knobs (app and wall) design, the card\'s named looks design too (Style · Mode, call 37 a), the mascot\'s character by audience',
   ['accent', 'roundness', 'density', 'glass', 'motion', 'edges', 'cards', 'shadows', 'focus'].every(k => JSON.stringify(S.scopeDims('D.app.theme.' + k)) === '["style","mode"]' && JSON.stringify(S.scopeDims('D.wall.theme.' + k)) === '["style","mode"]') &&
   ['D.card.secCfg.start', 'D.card.sections.2.start', 'D.card.cardCfg.topBand'].every(p => JSON.stringify(S.scopeDims(p)) === '["style","mode"]' && S.scopeIsDesign(p)) &&
-  ['D.guide.azuStyle', 'D.guide.azuModel'].every(p => JSON.stringify(S.scopeDims(p)) === '["audience"]') &&
+  JSON.stringify(S.scopeDims('D.guide.azuModel')) === '["audience"]' && S.scopeDims('D.guide.azuStyle') === null &&
   S.scopeDims('D.app.theme.style') === null && S.scopeDims('D.card.secCfg.look') === null);
 
 // ---------- [key] ----------

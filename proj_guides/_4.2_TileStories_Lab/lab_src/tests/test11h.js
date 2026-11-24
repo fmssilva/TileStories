@@ -12,15 +12,16 @@
 //   (a class or id that only LAB ONLY rules name, on it or an ancestor: the Demo marks, the Test tile, the stand-ins, the ×10 chip, the
 //   preview tools); the wall's points named as in the app (D.wall.camCfg.names "middle": "All in view" is a Lab testing mode); and
 //   every region pair in src/ is closed;
-// [art] mascot/azu2d.js's DATA region holds the palette AZ_ART and builds MASCOT and AZPROPS from it (no colour outside the palette,
-//   every colour used, the open mouth's fill read from it); the page's MASCOT and AZPROPS are the region's; and Azu's pixels are the
-//   round's start's (f4aae3c, git): every mouth shape (the moods, the visemes, the open fill) and every prop, rasterised, differ by 0 px;
-// [dead] the removed code is referenced nowhere (src/, tests/, tools/, build.py, check_structure.js, the built page): .vseg, .gdmove; MASCOT
-//   is assigned once; .bt-bar's rule holds no duration and each of its creators sets it inline;
+// [art] mascot/play.js's DATA region holds the props' palette PROP_ART and builds AZPROPS from it (no colour outside the palette, every
+//   colour drawn); the page's AZPROPS is the region's; and the props' pixels are the round's start's (f4aae3c, git: azu2d.js's AZPROPS):
+//   every prop, rasterised, differs by 0 px;
+// [dead] the removed code is referenced nowhere (src/, tests/, tools/, build.py, check_structure.js, the built page): .vseg, .gdmove; the
+//   2D drawing and the Tile of light (call 93: MASCOT, AZ_ART, azMouth2d, AzuGL, AZU_UNI); .bt-bar's rule holds no duration and each of its
+//   creators sets it inline;
 // [lint] tools/unity_lint.py skips LAB ONLY regions and still reads DATA (a fixture), and every rule it skips on today's files (a LAB ONLY
 //   rule with a lint item) styles no phone element in the states above.
 // MUTATE=1: the ratchet of the round's start (its old behaviours), a phone rule (.scr, the card's scroller) wrapped in LAB ONLY and an open marker, one palette
-//   colour changed, .vseg and a second MASCOT and the bar's 4s brought back, the lint of the round's start on the fixture, and a phone rule
+//   colour changed, .vseg and the 2D drawing (MASCOT) and the bar's 4s brought back, the lint of the round's start on the fixture, and a phone rule
 //   with a lint item (the phone's focus ring, an outline) moved into LAB ONLY:
 //   every check turns red.
 const fs = require('fs'), path = require('path'), os = require('os'), vm = require('vm'), { execFileSync, spawnSync } = require('child_process');
@@ -33,7 +34,7 @@ const T0 = Date.now();
 const canon = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => (a[x] = v[x], a), {}) : v);
 const walk = (d, ext, out = []) => { fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const p = path.join(d, e.name); if (e.isDirectory()) { if (e.name !== 'node_modules' && e.name !== '__pycache__') walk(p, ext, out) } else if (ext.test(e.name)) out.push(p) }); return out };
 const rel = p => path.relative(SRC, p).replace(/\\/g, '/');
-if (M) console.log('MUTATION: the ratchet of ' + START + ', .scr wrapped in LAB ONLY and an open marker, AZ_ART.cheek changed, .vseg + a second MASCOT + the bar\'s 4s back, the old lint, the phone\'s focus ring moved into LAB ONLY');
+if (M) console.log('MUTATION: the ratchet of ' + START + ', .scr wrapped in LAB ONLY and an open marker, PROP_ART.cookie.chip changed, .vseg + the 2D MASCOT + the bar\'s 4s back, the old lint, the phone\'s focus ring moved into LAB ONLY');
 
 // ---------- [ratchet] a fixture in a temp copy ----------
 (function ratchet() {
@@ -142,12 +143,12 @@ const lintSels = []; lintSkipped.forEach(r => splitSel(r.sel).forEach(x => lintS
   const files = walk(SRC, /\.(css|js)$/).concat(walk(path.join(LABDIR, 'tests'), /\.js$/).filter(p => !/test11h\.js$/.test(p)), walk(path.join(LABDIR, 'tools'), /\.(py|js)$/),
     ['build.py', 'check_structure.js', 'tilestories-lab.html'].map(f => path.join(LABDIR, f)).filter(f => fs.existsSync(f)));
   const body = {}; files.forEach(p => { body[p] = fs.readFileSync(p, 'utf8') });
-  const az = path.join(SRC, 'mascot', 'azu2d.js'), pc = path.join(SRC, 'guidance', 'present.css'), bc = path.join(SRC, 'core', 'base.css'), pj = path.join(SRC, 'guidance', 'present.js');
-  if (M) { body[bc] += '\n.vseg{display:flex}'; body[pj] += '\nvar __v=\'<div class="vseg"></div>\';'; body[az] += '\nMASCOT=\'<svg></svg>\';'; body[pc] = body[pc].replace('animation:bt-drain linear forwards', 'animation:bt-drain 4s linear forwards') }
+  const az = path.join(SRC, 'mascot', 'play.js'), pc = path.join(SRC, 'guidance', 'present.css'), bc = path.join(SRC, 'core', 'base.css'), pj = path.join(SRC, 'guidance', 'present.js');
+  if (M) { body[bc] += '\n.vseg{display:flex}'; body[pj] += '\nvar __v=\'<div class="vseg"></div>\';'; body[az] += '\nvar MASCOT=\'<svg></svg>\';'; body[pc] = body[pc].replace('animation:bt-drain linear forwards', 'animation:bt-drain 4s linear forwards') }
   const refs = []; files.forEach(p => { (body[p].match(/\b(vseg|gdmove)\b/g) || []).forEach(m => refs.push(path.relative(LABDIR, p) + ': ' + m)) });
   ok(`[dead] .vseg (the POI Editor's verdict segments) and .gdmove (the timeline's moved line) are referenced nowhere: src/, tests/, tools/, build.py, check_structure.js, the built page (${files.length} files)`, refs.length === 0, refs.slice(0, 6));
-  const assigns = (body[az].match(/(^|[^.\w])MASCOT\s*=(?!=)/g) || []).length, others = walk(SRC, /\.js$/).filter(p => p !== az && /(^|[^.\w])MASCOT\s*=(?!=)/.test(fs.readFileSync(p, 'utf8'))).map(rel);
-  ok('[dead] MASCOT is assigned once (azu2d.js\'s DATA region: the old first drawing, overwritten before use, is gone) and nowhere else', assigns === 1 && others.length === 0, { assigns, others });
+  const d2 = []; files.forEach(p => { (body[p].match(/\b(MASCOT|AZ_ART|azMouth2d|AzuGL|AZU_UNI)\b/g) || []).forEach(m => d2.push(path.relative(LABDIR, p) + ': ' + m)) });
+  ok(`[dead] the 2D drawing and the Tile of light (call 93: MASCOT, AZ_ART, azMouth2d, AzuGL, AZU_UNI) are referenced nowhere: src/, tests/, tools/, build.py, check_structure.js, the built page`, d2.length === 0, d2.slice(0, 6));
   const bar = (body[pc].match(/\.bt-bar\{[^}]*\}/) || [''])[0], makers = []; walk(SRC, /\.js$/).forEach(p => { const s = p === pj ? body[pj] : fs.readFileSync(p, 'utf8'); (s.match(/<i class="bt-bar"[^>]*>/g) || []).forEach(m => makers.push({ f: rel(p), inline: /animation-duration:/.test(m) })) });
   ok('[dead] .bt-bar\'s rule holds no duration (both of its creators set it inline: the 4s was never read)', bar && !/\d(\.\d+)?m?s\b/.test(bar.replace(/bt-drain/, '')) && makers.length >= 2 && makers.every(m => m.inline), { bar, makers });
 })();
@@ -161,40 +162,32 @@ const lintSels = []; lintSkipped.forEach(r => splitSel(r.sel).forEach(x => lintS
   const R = s => p.evaluate(x => LAB.run(x), s), W = ms => p.waitForTimeout(ms);
 
   // ---------- [art] ----------
-  const azNew = fs.readFileSync(path.join(SRC, 'mascot', 'azu2d.js'), 'utf8'), azOld = git('src/mascot/azu2d.js');
+  const azNew = fs.readFileSync(path.join(SRC, 'mascot', 'play.js'), 'utf8'), azOld = git('src/mascot/azu2d.js');
   let region = (azNew.match(/\/\*\s*DATA \{[\s\S]*?\}\s*DATA\s*\*\//) || [''])[0];
-  if (M) region = region.replace('cheek:"#E79AB7"', 'cheek:"#D88AA6"');
+  if (M) region = region.replace('chip:"#5B3716"', 'chip:"#4B2706"');
   const cx = {}; vm.createContext(cx); vm.runInContext(region, cx);
-  const ox = {}; vm.createContext(ox); vm.runInContext('var ' + azOld.match(/\nMASCOT='[\s\S]*?<\/svg>';/)[0].trim() + azOld.match(/var AZPROPS=\{[\s\S]*?<\/svg>'\};/)[0], ox);
-  const oldFill = (azOld.match(/setAttribute\("fill",open\?"(#[0-9A-Fa-f]+)"/) || [])[1];
-  const leaves = []; (function lv(o, k) { Object.entries(o).forEach(([n, v]) => typeof v === 'object' ? lv(v, k + n + '.') : leaves.push([k + n, v])) })(cx.AZ_ART || {}, '');
+  /* the round's start's props (azu2d.js's AZPROPS, their colours written in) */
+  const ox = {}; vm.createContext(ox); vm.runInContext(azOld.match(/var AZPROPS=\{[\s\S]*?<\/svg>'\};/)[0], ox);
+  const leaves = []; (function lv(o, k) { Object.entries(o).forEach(([n, v]) => typeof v === 'object' ? lv(v, k + n + '.') : leaves.push([k + n, v])) })(cx.PROP_ART || {}, '');
   const COL = /(?<![&\w#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w#-])|\b(?:rgba?|hsla?)\(/g;
-  const outside = (region.replace(/var AZ_ART=\{[\s\S]*?\}\};/, '').replace(/\/\*[\s\S]*?\*\//g, '').match(COL) || []);
-  const drawn = cx.MASCOT + Object.values(cx.AZPROPS || {}).join(''), unused = leaves.filter(([n, v]) => n !== 'mouthOpen' && !drawn.includes('"' + v + '"')).map(x => x[0]);
-  ok(`[art] azu2d.js's DATA region holds the palette AZ_ART (${leaves.length} colours) and builds MASCOT and AZPROPS from it: no colour outside the palette, every colour drawn, the open mouth's fill read from it (azMouth2d)`,
-    leaves.length >= 20 && outside.length === 0 && unused.length === 0 && /open\?AZ_ART\.mouthOpen:"none"/.test(azNew) && !/#7A2333/.test(azNew.replace(region, '')), { outside, unused, mouth: /AZ_ART\.mouthOpen/.test(azNew) });
-  const live = await R('JSON.stringify([MASCOT,AZPROPS,AZ_ART.mouthOpen])').then(JSON.parse);
-  ok('[art] the page\'s MASCOT, AZPROPS and mouth fill are the region\'s', live[0] === cx.MASCOT && JSON.stringify(live[1]) === JSON.stringify(cx.AZPROPS) && live[2] === cx.AZ_ART.mouthOpen, { same: [live[0] === cx.MASCOT, JSON.stringify(live[1]) === JSON.stringify(cx.AZPROPS)] });
-  // rasterised: the region's drawing (with the page's azMouth2d) against the round's start's (its mouth set as the old azMouth2d did)
-  // the region's drawing in each mouth shape, set by the page's own azMouth2d (its fill the region's palette's)
-  const mouths = await R(`(function(){var keep=AZ_ART.mouthOpen,out={};AZ_ART.mouthOpen=${JSON.stringify(cx.AZ_ART.mouthOpen)};Object.keys(MOUTH).forEach(function(k){var a=document.createElement("div");a.innerHTML=${JSON.stringify(cx.MASCOT)};azMouth2d(a,k);out[k]=a.innerHTML});AZ_ART.mouthOpen=keep;return JSON.stringify({MOUTH:MOUTH,svg:out})})()`).then(JSON.parse);
-  const px = await p.evaluate(async ({ mouths, old, oldFill, nwProps, oldProps }) => {
+  const outside = (region.replace(/var PROP_ART=\{[\s\S]*?\}\};/, '').replace(/\/\*[\s\S]*?\*\//g, '').match(COL) || []);
+  const drawn = Object.values(cx.AZPROPS || {}).join(''), unused = leaves.filter(([n, v]) => !drawn.includes('"' + v + '"')).map(x => x[0]);
+  ok(`[art] play.js's DATA region holds the props' palette PROP_ART (${leaves.length} colours) and builds AZPROPS from it: no colour outside the palette, every colour drawn, none outside the region`,
+    leaves.length === 11 && outside.length === 0 && unused.length === 0 && !(azNew.replace(region, '').match(COL) || []).length, { outside, unused });
+  const live = await R('JSON.stringify(AZPROPS)').then(JSON.parse);
+  ok('[art] the page\'s AZPROPS are the region\'s', JSON.stringify(live) === JSON.stringify(cx.AZPROPS));
+  const px = await p.evaluate(async ({ nwProps, oldProps }) => {
     const raster = svg => new Promise(res => { const host = document.createElement('div'); host.innerHTML = svg; const d = host.querySelector('svg'), vb = d.getAttribute('viewBox').split(' ').map(Number);
       d.setAttribute('width', vb[2] * 4); d.setAttribute('height', vb[3] * 4); const img = new Image();
       img.onload = () => { const c = document.createElement('canvas'); c.width = vb[2] * 4; c.height = vb[3] * 4; const g = c.getContext('2d'); g.drawImage(img, 0, 0); res(g.getImageData(0, 0, c.width, c.height).data) };
       img.onerror = () => res(null); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(d)) });
     const diff = (a, b) => { if (!a || !b) return -2; if (a.length !== b.length) return -1; let n = 0; for (let i = 0; i < a.length; i += 4) if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2] || a[i + 3] !== b[i + 3]) n++; return n };
     const out = {};
-    for (const shape of Object.keys(mouths.MOUTH)) {
-      const o = document.createElement('div'); o.innerHTML = old; const op = o.querySelector('.mouth'), d = mouths.MOUTH[shape], open = /Z$/.test(d);
-      op.setAttribute('d', d); op.setAttribute('fill', open ? oldFill : 'none'); op.setAttribute('stroke-width', open ? '2' : '3');
-      out['mouth ' + shape] = diff(await raster(mouths.svg[shape]), await raster(o.innerHTML));
-    }
     for (const k of Object.keys(oldProps)) out['prop ' + k] = nwProps[k] ? diff(await raster(nwProps[k]), await raster(oldProps[k])) : -1;
     return out;
-  }, { mouths, old: ox.MASCOT, oldFill, nwProps: cx.AZPROPS, oldProps: ox.AZPROPS });
+  }, { nwProps: cx.AZPROPS, oldProps: ox.AZPROPS });
   const pxBad = Object.entries(px).filter(([, n]) => n !== 0);
-  ok(`[art] Azu's pixels are the round's start's (${START}): ${Object.keys(px).length} drawings rasterised at 4x (every mouth shape: the moods, the visemes, the open fill; every prop), 0 px apart`, Object.keys(px).length >= 14 && pxBad.length === 0 && !!oldFill, pxBad.length ? pxBad : Object.keys(px));
+  ok(`[art] the props' pixels are the round's start's (${START}): ${Object.keys(px).length} props rasterised at 4x, 0 px apart`, Object.keys(px).length >= 4 && pxBad.length === 0, pxBad.length ? pxBad : Object.keys(px));
 
   // ---------- [regions] and [lint]: the phone's states ----------
   const BASE = 'ui.device="phone_p";DEVICES.phone_p.h=740;if(G.on)stopTour();if(G.gd.pages)gdPagesEnd("test",false);gdBeatClose();gdStop("test");if(G.ga.on)gaEnd("test");G.te.open=false;closeOverlays();' +

@@ -299,20 +299,20 @@ ed.addEventListener("click",function(e){var t=e.target.closest("[data-gaskadd],[
   if(t.dataset.gaskadd)D.tour.guideAsks.push(T("",""));else D.tour.guideAsks.splice(+t.dataset.gaskdel,1);renderEditor()},true);
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(panel|dockStart|bubbles|talk|earcons|chips|swipeCompact|azuWait|"));
 
+/* the guide's Azu moves level with a block (beside its words, besideWords) with a hop; with none, to its resting height */
+function moveMascot(el){var m=ph.querySelector(".mascot");if(!m)return;var p=ph.getBoundingClientRect(),k=p.width/ph.offsetWidth,y=120;
+  if(el){var r=el.getBoundingClientRect();y=besideWords(m,Math.max(70,Math.min(ph.offsetHeight-210,(r.top-p.top)/k+10)),70,ph.offsetHeight-210,el)}m.style.top=y+"px";m.classList.remove("hop");void m.offsetWidth;m.classList.add("hop")}
 /* Azu's place: never under the dock or the bubble; with the bubble on the welcome (the hero), it sits beside the bubble, just above the dock */
-function pointAt(tg){var m=ph.querySelector(".mascot");if(!m)return;if(G.moment)tg=null;var a=m.querySelector(".marm"),st=D.tour.guideSteps[G.i],b=ph.querySelector(".gbubble");
-  if(dockOn()&&b&&st&&st.ref==="hero"){var y0=Math.max(70,b.offsetTop+b.offsetHeight-64),gw=ph.querySelector(".gbtn-wrap.intour.side-right");if(gw)y0=Math.max(70,Math.min(y0,gw.offsetTop-70));if(Math.abs((parseFloat(m.style.top)||0)-y0)>2)m.style.top=y0+"px";if(a)a.classList.remove("on");m.classList.remove("pointing");gestureEnd("point","the welcome: nothing to point at");return}
-  if(!tg){if(a)a.classList.remove("on");m.classList.remove("pointing");gestureEnd("point","nothing told to point at");azuKeep(m);return}
-  /* the arm is the drawn tile's (2.5D, light); a 3D model points with its own animation (the developer, 2026-11-10: the old arm
-     stood beside the model), as the ✦'s Azu already does */
-  if(a&&mascotIsModel()){a.remove();a=null}if(!a&&!mascotIsModel()){a=document.createElement("i");a.className="marm";m.appendChild(a)}
-  var y=azuPlace(m,tg.y,tg.el,false);
-  var mx=m.offsetLeft+8,my=y+34,ang=Math.atan2(tg.y-my,tg.x-mx)*180/Math.PI;ang=Math.max(120,Math.min(240,ang<0?ang+360:ang));
+function pointAt(tg){var m=ph.querySelector(".mascot");if(!m)return;if(G.moment)tg=null;var st=D.tour.guideSteps[G.i],b=ph.querySelector(".gbubble");
+  if(dockOn()&&b&&st&&st.ref==="hero"){var y0=Math.max(70,b.offsetTop+b.offsetHeight-64),gw=ph.querySelector(".gbtn-wrap.intour.side-right");if(gw)y0=Math.max(70,Math.min(y0,gw.offsetTop-70));if(Math.abs((parseFloat(m.style.top)||0)-y0)>2)m.style.top=y0+"px";m.classList.remove("pointing");gestureEnd("point","the welcome: nothing to point at");return}
+  if(!tg){m.classList.remove("pointing");gestureEnd("point","nothing told to point at");azuKeep(m);return}
+  /* the 3D model points with its own clip (the point gesture, below), as the ✦'s Azu does */
+  azuPlace(m,tg.y,tg.el,false);
   /* the head looks at the part told (a Placement gesture: mascot/azu3d.js's az3dAim reads it while it is fresh); the point plays only
      through the director (mascot/director.js: one moving thing at a time, Mascot Off; asked each frame, a decision only when it changes) */
   G.azLookAt={x:tg.x,y:tg.y,key:"step:"+G.i+":"+(tg.el&&tg.el.dataset&&tg.el.dataset.ref||""),at:performance.now()};
-  if(!gesturePlay("point").ok){if(a)a.classList.remove("on");m.classList.remove("pointing");return}
-  if(a){a.style.transform="rotate("+(ang-180).toFixed(1)+"deg)";a.classList.add("on")}m.classList.add("pointing")}
+  if(!gesturePlay("point").ok){m.classList.remove("pointing");return}
+  m.classList.add("pointing")}
 /* the tour stops: its point ends with it (the director holds no gesture of a tour that is gone) */
 on("stopTour.before",function(){gestureEnd("point","the tour stopped")});
 /* guidance round 15b: Azu's height, level with what is told (ty, in the phone's px) and never over a word; asked every frame by

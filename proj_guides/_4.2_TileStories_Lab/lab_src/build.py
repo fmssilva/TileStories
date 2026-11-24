@@ -23,11 +23,11 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
            'src/card/pages.js', 'src/card/page-open.js', 'src/card/elements.js', 'src/media/compare.js', 'src/media/gallery.js', 'src/media/stage.js', 'src/media/model.js', 'src/media/panorama.js', 'src/media/library.js', 'src/card/block-looks.js',
            'src/editor/marker-tab.js', 'src/card/hero.js', 'src/card/story.js', 'src/card/peek.js',
            'src/phone/redraw.js', 'src/card/chrome-pinned.js', 'src/card/locate.js', 'src/card/hints.js', 'src/card/states.js',
-           'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/azu2d.js',
+           'src/guide/ask.js', 'src/guide/readalong.js', 'src/guide/highlight.js', 'src/guide/focus.js', 'src/mascot/face.js', 'src/mascot/play.js',
            'src/audiences/audiences.js', 'src/audiences/lenses.js', 'src/guide/person.js', 'src/guide/dock.js',
-           'src/services/voice.js', 'src/guide/controls.js', 'src/guide/voice-test.js', 'src/guide/autotour.js', 'src/world/camera-ask.js', 'src/mascot/azu-gl.js',
+           'src/services/voice.js', 'src/guide/controls.js', 'src/guide/voice-test.js', 'src/guide/autotour.js', 'src/world/camera-ask.js', 'src/mascot/peek.js', 'src/mascot/walk.js',
            'src/world/wall.js', 'src/world/camera.js', 'src/world/guide-button.js', 'src/agent/agent.js', 'src/agent/tools.js', 'src/agent/console.js',
-           'src/agent/scenes.js', 'src/mascot/azu3d.js', 'src/mascot/models.js', 'src/mascot/gestures.js', 'src/mascot/director.js', 'src/mascot/tile-styles.js',
+           'src/agent/scenes.js', 'src/mascot/azu3d.js', 'src/mascot/models.js', 'src/mascot/gestures.js', 'src/mascot/director.js',
            'src/mascot/size.js', 'src/world/markers.js', 'src/world/geometry.js', 'src/world/places.js', 'src/world/labels.js', 'src/world/world.js', 'src/world/wall-life.js', 'src/world/on-tap.js', 'src/editor/world-rows.js', 'src/guide/guide-scenes.js', 'src/services/voice-live.js', 'src/mascot/mouth.js',
            'src/guidance/catalog.js', 'src/guidance/scheduler.js', 'src/guidance/service.js', 'src/guidance/present.js',
            'src/guidance/editor.js', 'src/guidance/scenes.js', 'src/guide/tell-more.js', 'src/guide/saved-place.js', 'src/guide/tour-end.js', 'src/guide/game-ask.js', 'src/services/voice-coverage.js', 'src/editor/guide-voice.js', 'src/editor/guide-gestures.js', 'src/guide/mascot-profile.js', 'src/guide/hero-start.js', 'src/guide/teleprompter.js', 'src/guide/panel-look.js', 'src/guide/demo-hand.js', 'src/guide/tour-scroll.js', 'src/screen/main.js', 'src/world/pointing.js', 'src/editor/app-main.js', 'src/screen/explore.js', 'src/screen/start.js', 'src/screen/you.js', 'src/screen/album.js', 'src/editor/app-screens.js', 'src/core/boot.js']
@@ -35,10 +35,10 @@ MODULES = ['src/core/open.js', 'src/core/assets.js', 'src/core/catalogues.js', '
 STYLES = ['src/core/fonts.css', 'src/core/base.css', 'src/card/card-base.css', 'src/phone/sheet.css', 'src/guide/tour.css', 'src/editor/texts.css', 'src/editor/accordion.css',
           'src/card/controls.css', 'src/card/blocks.css', 'src/card/elements.css', 'src/editor/marker-tab.css', 'src/card/hero.css',
           'src/phone/grabber.css', 'src/card/hints.css', 'src/card/states.css', 'src/card/terms.css', 'src/guide/readalong.css', 'src/guide/focus.css',
-          'src/mascot/azu2d.css', 'src/mascot/reactions.css', 'src/audiences/audiences.css', 'src/audiences/lenses.css', 'src/guide/person.css',
-          'src/guide/dock.css', 'src/guide/controls.css', 'src/guide/voice-test.css', 'src/world/camera-ask.css', 'src/mascot/azu-gl.css',
+          'src/mascot/play.css', 'src/mascot/reactions.css', 'src/audiences/audiences.css', 'src/audiences/lenses.css', 'src/guide/person.css',
+          'src/guide/dock.css', 'src/guide/controls.css', 'src/guide/voice-test.css', 'src/world/camera-ask.css', 'src/mascot/peek.css', 'src/mascot/walk.css',
           'src/world/guide-button.css', 'src/agent/agent.css', 'src/agent/scenes.css', 'src/world/markers.css', 'src/world/on-tap.css',
-          'src/mascot/azu3d.css', 'src/mascot/models.css', 'src/mascot/tile-styles.css', 'src/mascot/size.css', 'src/editor/demo.css',
+          'src/mascot/azu3d.css', 'src/mascot/models.css', 'src/mascot/size.css', 'src/editor/demo.css',
           'src/guidance/present.css', 'src/guidance/editor.css', 'src/guide/autotour.css', 'src/guide/tell-more.css',
           'src/guide/saved-place.css', 'src/guide/tour-end.css', 'src/guide/game-ask.css', 'src/guide/mascot-profile.css', 'src/guide/hero-start.css', 'src/guide/highlight.css', 'src/guide/teleprompter.css', 'src/guide/panel-look.css', 'src/card/page-open.css', 'src/guide/demo-hand.css', 'src/guide/tour-scroll.css', 'src/screen/screen.css', 'src/screen/main.css', 'src/screen/start.css', 'src/screen/you.css', 'src/components/frames.css', 'src/components/kit.css', 'src/components/buttons.css', 'src/components/chips.css', 'src/components/controls.css',
           'src/components/lists.css', 'src/components/surfaces.css', 'src/components/messages.css', 'src/components/talk.css', 'src/components/type.css', 'src/components/media.css', 'src/media/compare.css', 'src/media/gallery.css', 'src/media/media.css', 'src/components/card.css', 'src/editor/app-tab.css', 'src/editor/kit.css']
@@ -57,9 +57,9 @@ EMBED += [('__FONT_' + k + '__', os.path.join(D, 'media', 'FONT_' + k + '.txt'))
 # proj_guides/mascote/3d (assets/mascot/, not committed). The code names each file by its path ("assets/..."); a path it names that
 # assets/ lacks fails the build. Over http (tools/serve.py, the published Lab) they load; opened from disk the models cannot be
 # fetched nor a picture read back from a canvas, and the Editor says so (editor/shell.js's fileOnlyNotice)
-MASCOT = ('azu', 'mouse', 'explorer', 'poet', 'soldier')
-COPY = [(os.path.join(M3, m + '.glb'), os.path.join('assets', 'mascot', m + '.glb')) for m in MASCOT]
-COPY += [(os.path.join(M3, 'thumbs', m + '.png'), os.path.join('assets', 'mascot', 'thumbs', m + '.png')) for m in MASCOT]
+MASCOT_MODELS = ('azu', 'mouse', 'explorer', 'poet', 'soldier')
+COPY = [(os.path.join(M3, m + '.glb'), os.path.join('assets', 'mascot', m + '.glb')) for m in MASCOT_MODELS]
+COPY += [(os.path.join(M3, 'thumbs', m + '.png'), os.path.join('assets', 'mascot', 'thumbs', m + '.png')) for m in MASCOT_MODELS]
 # the media's stand-ins (merge P5.1): Unity's own samples (Runtime/Resources/TileStories/CardMedia), copied to assets/media/ (not
 # committed), so the Lab and Unity show the same model and panorama; the model also as its .glb.js (media/stage.js loads it as the
 # mascot's: the host serves no .glb). A model over 12 MB could not be published (16 MB a file as base64): the build refuses it
@@ -84,7 +84,7 @@ def copy_assets():
 # model id (window.AZ3D_GLB), nothing else. mascot/azu3d.js loads the chosen model by <script> from it: the published artifact serves
 # no .glb, and a script loads from disk (file://) too. The .glb files stay for the local server and for Import.
 def glb_scripts():
-    for folder, m in [('mascot', m) for m in MASCOT] + [('media', m) for m in MEDIA_MODELS]:
+    for folder, m in [('mascot', m) for m in MASCOT_MODELS] + [('media', m) for m in MEDIA_MODELS]:
         glb = os.path.join(D, 'assets', folder, m + '.glb')
         assert os.path.getsize(glb) <= GLB_MAX, glb + ': a model over 12 MB cannot be published (its .glb.js passes the host limit of 16 MB a file)'
         js = glb + '.js'

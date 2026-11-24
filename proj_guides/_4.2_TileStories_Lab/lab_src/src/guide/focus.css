@@ -9,10 +9,7 @@ img.gzimg{transform:none!important}
 .gspot.gdspot{z-index:var(--ts-layer-sheet);transition:opacity var(--ts-duration-slow)}
 .gspot.ring{box-shadow:0 0 0 2px var(--ts-accent),0 0 22px 4px var(--ts-highlight)}
 .gspotting .gfocus{box-shadow:none}
-/* Azu's arm: from its side towards what is told; the hand a small tile-blue mitten */
-.marm{position:absolute;left:-18px;top:30px;width:26px;height:5px;border-radius:var(--ts-radius-s);background:var(--ts-accent);transform-origin:100% 50%;opacity:0;transition:opacity var(--ts-duration),transform var(--ts-duration-slow) var(--ts-ease-emphasis);pointer-events:none}
-.marm.on{opacity:1}.marm::before{content:"";position:absolute;left:-6px;top:-3.5px;width:11px;height:11px;border-radius:50%;background:var(--ts-surface);border:var(--ts-chosen-border) solid var(--ts-accent);box-sizing:border-box}
-.mascot.pointing svg{transform:rotate(-7deg)}.mascot.still .marm{transition:opacity var(--ts-duration)}
+.mascot.pointing .azstill{transform:rotate(-7deg)}
 /* Specific Marker > Guide script: a spot drawn on the step's picture */
 .cues .cue{margin:0 0 var(--ts-space-2)}.cuehd{display:flex;align-items:center;gap:var(--ts-space-1);flex-wrap:wrap;margin-bottom:var(--ts-space-1);font-size:var(--ts-size-eyebrow)}.cuehd select{width:auto}
 .cuepic{position:relative;max-width:260px;cursor:crosshair;touch-action:none;user-select:none;border-radius:var(--ts-radius-s);overflow:hidden}.cuepic img{display:block;width:100%;height:auto;pointer-events:none}

@@ -144,17 +144,17 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   await R(reset); await W(300);
 
   // ---------- [rekey] ----------
-  const rk = JSON.parse(await R(`(function(){var keepS=JSON.stringify(D.guide.azuStyle),keepB=JSON.stringify(D.card.cardCfg.topBand),r=[];
-    D.guide.azuStyle={"audience:family":"tile","audience:explorer":"light","audience:expert":"glb"};
+  const rk = JSON.parse(await R(`(function(){var keepS=JSON.stringify(D.guide.azuModel),keepB=JSON.stringify(D.card.cardCfg.topBand),r=[];
+    D.guide.azuModel={"audience:family":"mouse","audience:explorer":"poet","audience:expert":"explorer"};
     D.card.cardCfg.topBand={"style:premium|audience:family":"glass","style:premium|audience:explorer":"fade","style:premium|audience:expert":"none","style:playful|audience:family":"none","style:playful|audience:explorer":"glass","style:playful|audience:expert":"fade"};
-    scopeExpandAll();r.push(D.guide.azuStyle,D.card.cardCfg.topBand);
-    D.guide.azuStyle={"audience:expert":"tile","audience:fun":"light"};var n=scopeExpandAll();r.push(D.guide.azuStyle,n);
-    D.guide.azuStyle=JSON.parse(keepS);D.card.cardCfg.topBand=JSON.parse(keepB);return JSON.stringify(r)})()`));
-  ok('[rekey] an older config\'s mascot cells (Family Tile, Explorer Light, Expert 3D) re-key on load: Expert takes Explorer\'s (Light), Fun Family\'s (Tile), the old Expert\'s dropped',
-    same(rk[0], { 'audience:expert': 'light', 'audience:fun': 'tile' }), rk[0]);
+    scopeExpandAll();r.push(D.guide.azuModel,D.card.cardCfg.topBand);
+    D.guide.azuModel={"audience:expert":"mouse","audience:fun":"poet"};var n=scopeExpandAll();r.push(D.guide.azuModel,n);
+    D.guide.azuModel=JSON.parse(keepS);D.card.cardCfg.topBand=JSON.parse(keepB);return JSON.stringify(r)})()`));
+  ok('[rekey] an older config\'s mascot cells (Family the mouse, Explorer the poet, Expert the explorer) re-key on load: Expert takes Explorer\'s (the poet), Fun Family\'s (the mouse), the old Expert\'s dropped',
+    same(rk[0], { 'audience:expert': 'poet', 'audience:fun': 'mouse' }), rk[0]);
   ok('[rekey] ...a Style · Audience table with the three audiences (an older card look) re-keys to Style · Mode with Explorer\'s value of each style',
     same(rk[1], { 'style:premium|mode:light': 'fade', 'style:premium|mode:dark': 'fade', 'style:playful|mode:light': 'glass', 'style:playful|mode:dark': 'glass' }), rk[1]);
-  ok('[rekey] ...a table already on Expert · Fun is left as it is (nothing re-keyed)', same(rk[2], { 'audience:expert': 'tile', 'audience:fun': 'light' }) && rk[3] === 0, rk.slice(2));
+  ok('[rekey] ...a table already on Expert · Fun is left as it is (nothing re-keyed)', same(rk[2], { 'audience:expert': 'mouse', 'audience:fun': 'poet' }) && rk[3] === 0, rk.slice(2));
 
   // ---------- [none] ----------
   const SRC = path.join(__dirname, '..', 'src'), files = [];
@@ -169,7 +169,7 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   const live = await R('JSON.stringify([PROFILE_AUDIENCES,Object.keys(D.app.audiences),Object.keys(AUDN),Object.keys(AUDICON),GD_AUDS.map(function(x){return x[0]}),scopeOptions("audience"),' +
     'Object.keys(D.guidance.items).reduce(function(s,id){var it=D.guidance.items[id];(it.tags&&it.tags.aud||[]).forEach(function(k){if(s.indexOf(k)<0&&PROFILE_AUDIENCES.indexOf(k)<0)s.push(k)});return s},[]).sort(),' +
     'Object.keys(D.words.tx).filter(function(k){return/^aud_(family|explorer)/.test(k)}),Object.keys(byId(D.poi.story,"r2").c.text).map(function(k){return k.split("|")[1]}).filter(function(a){return PROFILE_AUDIENCES.indexOf(a)<0}),' +
-    'Object.keys(D.guide.azuStyle).concat(Object.keys(D.guide.azuModel)).filter(function(k){return!/^audience:(expert|fun)$/.test(k)}),D.app.defaultAudience])');
+    'Object.keys(D.guide.azuModel).filter(function(k){return!/^audience:(expert|fun)$/.test(k)}),D.app.defaultAudience])');
   ok('[none] the page\'s audience lists are Expert · Fun only (the profile, the definitions, the names, the icons, the guidance, the words, the cells), the default Expert',
     live === JSON.stringify([['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], ['expert', 'fun'], [], [], [], [], 'expert']), live);
 

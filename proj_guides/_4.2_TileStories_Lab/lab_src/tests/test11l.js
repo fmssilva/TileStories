@@ -46,9 +46,10 @@ const BASE = path.join(__dirname, 'test11l_base.json');
   // P3.5b2a's renames are read back as the base had them: the style classes ts-style-* were ts-look-*, the gear's name Settings / Definições
   // was Card settings / Definições do cartão; the visitor's Settings sheet itself is left out, renamed and reordered in P3.5b2a and
   // pinned by test11m: the base is recorded again without it, on P3.5b2a's base commit, whose phone is b1's); the profile's fields as the page names them (style / length, or the
-  // base commit's look / time when recording), the mascot's style through pv where the page has it
+  // base commit's look / time when recording), the mascot's model through pv where the page has it (its source read as the base had it: the
+  // 3D model, "glb", the one source since call 93)
   await R(`window.__t11l=function(c){var pf=P.profile;if("style" in pf){pf.style=c[0];pf.length=c[3]}else{pf.look=c[0];pf.time=c[3]}pf.mode=c[1];pf.audience=(window.__t11lAud||{})[c[2]]||c[2];pf.lang=c[4];
-      emit("profileChanged","test");var _sp=settingsPanel;settingsPanel=function(){return""};var az=typeof pv==="function"?[pv("D.guide.azuStyle"),pv("D.guide.azuModel")]:[D.guide.azuStyle,D.guide.azuModel];
+      emit("profileChanged","test");var _sp=settingsPanel;settingsPanel=function(){return""};var az=typeof pv==="function"?["glb",pv("D.guide.azuModel")]:[D.guide.azuStyle,D.guide.azuModel];
       var s=(modelSig()+"|"+themeClasses()+"|"+az.join(",")).replace(/ data-prof="[^"]*"/g,"").replace(/ [(]the look's[)]/g,"").replace(/ts-style-/g,"ts-look-").replace(/="Settings"/g,'="Card settings"').replace(/="Definições"/g,'="Definições do cartão"'),h=5381;settingsPanel=_sp;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)+"."+s.length};
     if(G.on)stopTour();closeOverlays();LAB.previewBar=false;LAB.rowDemo=false;D.guidance.on=false;D.card.hints.on=false;P.guide.mute=true;P.introSeen=true;P.profile.asked=true;
     P.profile.text="phone";P.profile.motion="phone";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;pointOpen("painting");goScreen("main",{stop:"half",reset:true});renderAll(false);""`);
@@ -86,7 +87,7 @@ const BASE = path.join(__dirname, 'test11l_base.json');
   const line = await R('D.blocks.effects.filter(function(f){return f.grp==="line"})[0].id');
   await one('the divider between blocks for Playful · Dark (' + line + ')', 'D.card.secCfg.divider', { style: 'playful', mode: 'dark' }, line, c => c[0] === 'playful' && c[1] === 'dark');
   await one('the accent for Premium · dark (Garden)', 'D.app.theme.accent', { style: 'premium', mode: 'dark' }, 'garden', c => c[0] === 'premium' && c[1] === 'dark');
-  await one('the mascot for Expert (Tile; it varies by audience alone)', 'D.guide.azuStyle', { audience: 'expert' }, 'tile', c => c[2] === 'expert');
+  await one('the mascot for Expert (the poet; it varies by audience alone)', 'D.guide.azuModel', { audience: 'expert' }, 'poet', c => c[2] === 'expert');
   const d1 = diff(await sigs(), base);
   ok('[one] ...each put back: all ' + combos.length + ' combinations sign as before again', d1.length === 0, d1.slice(0, 4));
   ok('no page errors', errs.length === 0, errs.slice(0, 3));

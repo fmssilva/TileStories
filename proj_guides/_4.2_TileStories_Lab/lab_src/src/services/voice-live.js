@@ -48,12 +48,12 @@ function lvPlay(l,r,from){var text=l.text,onWord=l.onWord,onEnd=l.onEnd,held=LV.
   var url=URL.createObjectURL(new Blob([r.audio],{type:"audio/mpeg"})),a=new Audio(url),vi=-1;a.muted=!!P.guide.mute;a.playbackRate=guideSpeed();G.rate=a.playbackRate;
   if(from>0&&r.words[from]){try{a.currentTime=r.words[from][0]}catch(e){}G.hl.k=from-1}
   G.recAudio=a;G.utter={recorded:true,live:true};G.lastWordAt=performance.now();musicDuck(true);
-  var rest=function(){var m=ph.querySelector(".mascot");if(m)azMouth(m,restShape(azMood()))};
+  var rest=function(){if(ph.querySelector(".mascot"))azMouth(restShape(azMood()))};
   var fin=function(){if(G.recAudio!==a)return;G.recAudio=null;G.utter=null;G.recWords=null;G.visTrack=null;musicDuck(false);if(G.hl)G.hl.ended=true;URL.revokeObjectURL(url);rest();onEnd()};
   a.addEventListener("ended",fin);a.addEventListener("error",function(){if(G.recAudio!==a)return;G.recAudio=null;G.utter=null;G.recWords=null;G.visTrack=null;LV.last={provider:LV.last&&LV.last.provider,err:"the audio did not play"};rest();lvHandOn()});
   var tick=function(){if(G.recAudio!==a)return;var t=a.currentTime,w=G.recWords,k=-1;for(var j=0;j<w.length;j++){if(w[j][0]<=t+.02)k=j;else break}
     if(k>=0&&k!==G.hl.k){onWord(k);G.lastWordAt=performance.now()}if(k>=0&&G.hl)G.hl.at=performance.now()-(t-w[k][0])*1000/(a.playbackRate||1);if(!a.paused)G.lastWordAt=performance.now();
-    if(mouthHeld(a)){if(vi!==-2){vi=-2;rest()}}else{var v=G.visTrack||[],n=Math.max(-1,vi);while(n+1<v.length&&v[n+1].t<=t)n++;if(n!==vi){vi=n;var m=ph.querySelector(".mascot");if(m&&n>=0)azMouth(m,v[n].s)}}
+    if(mouthHeld(a)){if(vi!==-2){vi=-2;rest()}}else{var v=G.visTrack||[],n=Math.max(-1,vi);while(n+1<v.length&&v[n+1].t<=t)n++;if(n!==vi){vi=n;if(ph.querySelector(".mascot")&&n>=0)azMouth(v[n].s)}}
     requestAnimationFrame(tick)};
   if(!held){var p=a.play();if(p&&p.catch)p.catch(function(){if(G.recAudio===a){a.muted=true;a.play().catch(function(){})}})}requestAnimationFrame(tick);emit("lvPlay.after",text,r)}
 /* while the voice's own shapes move the mouth, the letters-per-word mouth stands down (the word light goes on) */

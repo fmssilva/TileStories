@@ -49,7 +49,7 @@
   "inherit": 1,
   "mask": 2,
   "soft box-shadow untagged": 6,
-  "transform: translate (use the translate property)": 7
+  "transform: translate (use the translate property)": 6
  },
  "src/guide/focus.css": {
   "@keyframes untagged": 1,
@@ -109,10 +109,8 @@
   "inherit": 2,
   "transform: translate (use the translate property)": 7
  },
- "src/mascot/azu2d.css": {
-  "3D rotate": 1,
-  "perspective": 1,
-  "transform: translate (use the translate property)": 6
+ "src/mascot/play.css": {
+  "transform: translate (use the translate property)": 1
  },
  "src/mascot/reactions.css": {
   "3D rotate": 2,

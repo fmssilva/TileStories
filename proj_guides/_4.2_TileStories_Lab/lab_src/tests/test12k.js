@@ -9,14 +9,17 @@
 // [look]     the look-at and the lean on the explorer and on the soldier (its Mixamo bones read from its GLB): the head bone's turn,
 //            measured on the bone against its clip pose, points at the target (its angle from the head's point, within 0.5°; clamped
 //            at 30° / 25°), the body's lean likewise (half the turn, at most 12°); layered on the clip (the clip moves under a held
-//            turn); eased under Follow, set at once under Reduce Motion and not following a target that moves.
+//            turn); eased under Follow, set at once under Reduce Motion and not following a target that moves; the liveliness' gain
+//            applied once: with the mascot Calm the turn and the lean are 0.6 x Lively's for a near target and a far (clamped) one.
 // [host]     the one live canvas: in the tip's figure while a tip shows on the wall (its still hidden, the figure looking at the tip's
 //            target), the still on the hero's row, in the tour's figure during a tour (no ✦ Azu then); never two hosts at once.
-// [editor]   Guide › 7.1 The mascot › Gestures by real clicks: its five gestures, each with its family and ▶; Look at's rows; Wave's ▶
+// [editor]   Guide › 7.1 The mascot › Gestures by real clicks: its five gestures, each with its family and ▶; Look at's rows (the two Calms
+//            named apart: "At the motion level Calm" in each gesture, "When the mascot is Calm (liveliness)" once above them); Wave's ▶
 //            plays it through the director (its decision, demo, and the 3D model's wave clip); a passive signal matching the state
-//            (Under Reduce Motion on, then gone).
-// MUTATE=1 (or a list of the sections): each rule removed from the director, the look's depth made huge, the tip's figure left out of
-// the hosts, the ▶ and the signals cut off: each turns its section red.
+//            (Under Reduce Motion on, then gone). Each click waits for the Editor's draw to settle first, and each read for the
+//            foldout's own toggle (recorded in ui.op) and its drawn body, never a fixed time.
+// MUTATE=1 (or a list of the sections): each rule removed from the director, the look's depth made huge and the gain applied twice, the
+// tip's figure left out of the hosts, the ▶ and the signals cut off: each turns its section red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
@@ -31,7 +34,7 @@ const { chromium, labUrl } = require('./pw');
   const until = async (cond, ms) => { const t = Date.now(); while (Date.now() - t < ms) { if (await R(cond)) return true; await W(100) } return false };
   /* a rule of the director taken out of its source (the mutation): the line that names it removed */
   const cut = (fn, re) => R(`${fn}=eval("("+${fn}.toString().replace(${re},"")+")");""`);
-  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdStop("test");D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=${o && o.mute ? 'true' : 'false'};P.introSeen=true;P.profile.motion="${o && o.reduce ? 'reduced' : 'phone'}";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;D.app.theme.motion=scopeFull("D.app.theme.motion","${o && o.calm ? 'calm' : 'follow'}");P.profile.audience="${o && o.aud || 'fun'}";D.guide.life="${o && o.life || 'lively'}";D.guide.mascot=true;D.guide.gbtn="both";D.guide.panel="dock";D.guide.azuStyle=scopeFull("D.guide.azuStyle","glb");emit("profileChanged","motion");gestureReset();`;
+  const base = (o) => `ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();gdStop("test");D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.rowDemo=false;P.profile.lang="en";P.guide.mute=${o && o.mute ? 'true' : 'false'};P.introSeen=true;P.profile.motion="${o && o.reduce ? 'reduced' : 'phone'}";LAB.phone=LAB.phone||{};LAB.phone.reduce=false;D.app.theme.motion=scopeFull("D.app.theme.motion","${o && o.calm ? 'calm' : 'follow'}");P.profile.audience="${o && o.aud || 'fun'}";D.guide.life="${o && o.life || 'lively'}";D.guide.mascot=true;D.guide.gbtn="both";D.guide.panel="dock";emit("profileChanged","motion");gestureReset();`;
   const tour = 'goScreen("main");if(ui.stop==="closed")sheetTo("half");renderPhone(false);startTour();""';
   const log = () => J('G.gs.log.map(function(e){return e.id+":"+e.act+":"+e.why+(e.demo?":demo":"")})');
   await R('window.__ev=[];on("gesture.decided",function(e){window.__ev.push(e.id+":"+e.act)});""');
@@ -109,6 +112,16 @@ const { chromium, labUrl } = require('./pw');
     Math.abs(f0.look.yaw - f0.look.to.yaw) > 1 && Math.abs(f1.look.yaw - 30) < 0.5 && r0.look.to.form === 'still' && Math.abs(r0.look.yaw - r0.look.to.yaw) < 0.01 && Math.abs(r0.look.yaw + 30) < 0.5 && Math.abs(r1.yaw - r0.look.yaw) < 0.01 && Math.abs(r1.to.yaw - r0.look.yaw) > 1,
     { f0: [f0.look.yaw, f0.look.to.yaw], f1: f1.look.yaw, r0: [r0.look.yaw, r0.look.to.yaw, r0.look.to.form], r1: [r1.yaw, r1.to.yaw] });
   await R('G.gs.demo=null;P.profile.motion="phone";emit("profileChanged","motion");stopTour();""');
+  /* the liveliness' gain, once: the target's angles (Azu3D.look().to, az3dAim's) for a near target and a far one, Lively then Calm */
+  if (MUT.includes('look')) await R('az3dAim=eval("("+az3dAim.toString().replace("ry*gl.gain.size","ry*gl.gain.size*gl.gain.size")+")");""');
+  const gainTo = async (o) => { await R(base(o) + 'D.guide.azuModel=scopeFull("D.guide.azuModel","explorer");' + tour); await R('pauseTour();""');
+    await until('Azu3D.state().model==="explorer"&&!!Azu3D.canvas()&&Azu3D.canvas().isConnected', 60000); const out = [];
+    for (const dx of [-40, -150]) { const r = await look(dx, 0, 300); out.push({ yaw: +r.look.to.yaw.toFixed(3), lean: +r.look.to.lean.toFixed(3), life: await R('guideLife()') }) } return out };
+  const lv = await gainTo({ aud: 'fun' }), cm = await gainTo({ aud: 'expert', life: 'calm' });
+  ok('[look] the liveliness\' gain applied once: with the mascot Calm the head\'s turn and the body\'s lean are 0.6 x Lively\'s, for a near target (no clamp) and a far one (clamped: 18° = 0.6 x 30°)',
+    lv.every(x => x.life === 'lively') && cm.every(x => x.life === 'calm') && Math.abs(lv[0].yaw) > 5 && Math.abs(lv[1].yaw + 30) < 0.01 &&
+    lv.every((x, i) => Math.abs(cm[i].yaw - 0.6 * x.yaw) < 0.01 && Math.abs(cm[i].lean - 0.6 * x.lean) < 0.01), { lively: lv, calm: cm });
+  await R('G.gs.demo=null;stopTour();""');
   tsec('look');
 
   // ---------- [host] ----------
@@ -128,14 +141,20 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [editor] ----------
   if (MUT.includes('editor')) await R('gsDemo=function(){};gestureSignals=function(){return[]};""');
-  await R(base() + 'goScreen("main");renderPhone(false);ui.tab="guide";ui.op={};ui.op["7.1"]=true;renderEditor();""'); await W(600);
-  await p.click('[data-fo="gt:gestures"] > summary'); await W(500);
+  /* a click waits for the Editor's draw to settle (no draw asked, the last one over 200 ms ago: a toggle within 150 ms of a draw is the
+     draw's own, editor/shell.js edQuiet); a read waits for the foldout's toggle recorded (ui.op) and its body drawn */
+  const settled = () => until('!edLaterT&&performance.now()-lastRender>200', 10000);
+  const openFo = async (id, drawn) => { await settled(); await p.click(`[data-fo="${id}"] > summary`); return until(`ui.op[${JSON.stringify(id)}]===true&&!!document.querySelector(${JSON.stringify(drawn)})`, 15000) };
+  await R(base() + 'goScreen("main");renderPhone(false);ui.tab="guide";ui.op={};ui.op["7.1"]=true;renderEditor();""');
+  const o1 = await openFo('gt:gestures', '[data-fo="gt:gestures"][open] [data-fo="gs:think"] > summary [data-gsplay]');
   const rows = await J('[].map.call(document.querySelectorAll("[data-fo=\\"gt:gestures\\"] [data-fo^=\\"gs:\\"] > summary"),function(s){return s.textContent.replace(/\\s+/g," ").trim()+"|"+!!s.querySelector("[data-gsplay]")})');
-  await p.click('[data-fo="gs:look"] > summary'); await W(400);
+  const o2 = await openFo('gs:look', '[data-fo="gs:look"][open] > .inner > .row');
   const lrows = await J('[].map.call(document.querySelectorAll("[data-fo=\\"gs:look\\"] > .inner > .row > label"),function(l){return l.textContent.trim()})');
-  ok('[editor] Guide › 7.1 › Gestures opens on a real click: its five gestures, each a line with its family and a ▶ (Look at, Lean, Point, Wave, Think); Look at opened shows what it does, its clamps, its Calm and Reduce Motion forms, its budget and its Unity key',
-    rows.length === 5 && ['Look at · Placement', 'Lean · Placement', 'Point · Expression', 'Wave · Expression', 'Think · Expression'].every((t, i) => rows[i].indexOf(t) === 0 && /\|true$/.test(rows[i])) &&
-    ['What it does', 'Turn left or right (°)', 'Turn up or down (°)', 'Under Calm: turn (°)', 'Under Reduce Motion', 'Budget', 'Unity'].every(t => lrows.indexOf(t) >= 0), { rows, lrows });
+  const gainRow = await J('[].map.call(document.querySelectorAll("[data-fo=\\"gt:gestures\\"] > .inner > .row > label"),function(l){return l.textContent.trim()})');
+  ok('[editor] Guide › 7.1 › Gestures opens on a real click: its five gestures, each a line with its family and a ▶ (Look at, Lean, Point, Wave, Think); Look at opened shows what it does, its clamps, its form at the motion level Calm and under Reduce Motion, its budget and its Unity key; the liveliness\' gain once above them, named apart from the motion level',
+    o1 && o2 && rows.length === 5 && ['Look at · Placement', 'Lean · Placement', 'Point · Expression', 'Wave · Expression', 'Think · Expression'].every((t, i) => rows[i].indexOf(t) === 0 && /\|true$/.test(rows[i])) &&
+    ['What it does', 'Turn left or right (°)', 'Turn up or down (°)', 'At the motion level Calm: turn (°)', 'Under Reduce Motion', 'Budget', 'Unity'].every(t => lrows.indexOf(t) >= 0) &&
+    gainRow.indexOf('When the mascot is Calm (liveliness)') >= 0 && !lrows.concat(gainRow).some(t => /^Under Calm|Calm's gain/.test(t)), { o1, o2, rows, lrows, gainRow });
   await R(tour); await W(300); await R('pauseTour();gestureEnd("point","test");G.gs.log=[];""');
   await p.click('[data-gsplay="wave"]'); await W(700);
   const play = await J('{log:G.gs.log.map(function(e){return e.id+":"+e.act+(e.demo?":demo":"")}),clip:Azu3D.state().clip}');

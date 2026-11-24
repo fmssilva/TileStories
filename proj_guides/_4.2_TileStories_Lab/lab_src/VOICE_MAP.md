@@ -280,7 +280,7 @@ the cards for one audience.
 | Visitor can choose the music | Guide tab › 7 · Guide | `D.guide.musicVis` | `guide/tour.js:158` |
 | Captions | Guide tab › 7 · Guide | `D.guide.captions` | `guide/tour.js:159` |
 | Mascot (On / Off) | Guide tab › 7 · Guide | `D.guide.mascot` | `guide/tour.js:161` |
-| Mouth (Follows the words / Still) | Guide tab › Mascot › Manner | `D.guide.lips` | `mascot/azu2d.js:111` |
+| Mouth (Follows the words / Still) | Guide tab › Mascot › Manner | `D.guide.lips` | `mascot/face.js` |
 | A tip is Spoken (As the kind / A bubble only / once the guide is heard) | Guide tab › The mascot speaks up, per item and per kind | `D.guidance.items.<id>.spoken`, `D.guidance.kinds` | `guidance/editor.js:160` |
 | The Voice test (developer-only) | Guide tab › The Lab's wall | `LAB.vt` | `guide/voice-test.js` |
 | The keys (Azure, ElevenLabs and its voice ids) | `keys.local.js` (from `.secrets/keys.env`) | -- (this computer) | `agent/live-voice.js:6`, `guide/voice.js:43` |

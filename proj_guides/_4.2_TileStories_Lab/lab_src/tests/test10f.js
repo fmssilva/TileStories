@@ -53,7 +53,7 @@ const LAB = path.join(__dirname, '..'), TMP = fs.mkdtempSync(path.join(os.tmpdir
   const pg = JSON.parse(await R('JSON.stringify({local:labLocal(),hero:!!scr.querySelector(".hero")||!!document.getElementById("wall"),title:document.title,sets:voiceSets().map(function(s){return s.id}),tracks:musicTracks().length})'));
   ok('[page] the page from the published layout (not this computer: no labLocal), its title "TileStories Lab", the voice sets and the music listed', !pg.local && pg.title === 'TileStories Lab' && pg.sets.indexOf('azure-ryan-duarte') >= 0 && pg.tracks >= 5, pg);
   // [glb]
-  await R('P.guide.mute=true;P.introSeen=true;D.guidance.on=false;D.guide.azuStyle=scopeFull("D.guide.azuStyle","glb");goScreen("main",{stop:"half"});renderAll(false);Azu3D.load();""');
+  await R('P.guide.mute=true;P.introSeen=true;D.guidance.on=false;goScreen("main",{stop:"half"});renderAll(false);Azu3D.load();""');
   await p.waitForFunction(() => LAB.run('Azu3D.state().ready||Azu3D.state().failed'), null, { timeout: 30000 }).catch(() => {});
   const g = JSON.parse(await R('var s=Azu3D.state();JSON.stringify({ready:s.ready,failed:s.failed,err:s.err,model:s.model})'));
   const glbAsked = asked.filter(u => /^assets\/mascot\/[^/]+\.glb/.test(u));
