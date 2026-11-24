@@ -1,11 +1,12 @@
 // test9sf (Playwright + the installed Edge): node test9sf.js -> PASS/FAIL per check. Guidance round 15b's [azu] check, split from
 // test9se.js in guidance round 16 (test9se ran 324-340 s; each file now stays under 300 s), the same check and the same mutation.
 // [azu] Azu 0 px over the words after a quick step jump (the test's own way: stopSpeech();G.i=j;runStep()), 6 repeats at g1, g5, g7,
-//   light and dark, Mini: measured once Azu stands still and again 1.5 s later (the card's words under Azu's whole box, deeper than 1 px).
+//   light and dark, Mini: measured once the tour's scroll has landed (its own event, pw.js tourLanded: merge P6.8) and Azu stands at its
+//   place, and again 1.5 s later (the card's words under Azu's whole box, deeper than 1 px).
 // MUTATE=1: (test9se's whole mutation) Azu never placed again after its step's start: the check named [azu] turns red. CAP=<dir> saves g5.
 // Guidance round 17b: split in two to keep each file under 300 s (it ran 370 s): test9sf the repeats 1-3, test9sg.js the repeats 4-6
 // (REP0=3), the same check and mutation in each; REPS sets how many a file runs (3).
-const { chromium, labUrl } = require('./pw');
+const { chromium, labUrl, tourLanded } = require('./pw');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe');
 const CAP = process.env.CAP || '', REPS = +process.env.REPS || 3, REP0 = +process.env.REP0 || 0;
@@ -42,17 +43,17 @@ const CAP = process.env.CAP || '', REPS = +process.env.REPS || 3, REP0 = +proces
   for (let rep = REP0; rep < REP0 + REPS; rep++) for (const dark of [false, true]) for (const id of ['g1', 'g5', 'g7']) {
     await R(base({}) + `ui.view="main";ui.stop="full";renderAll(false);startTour();var j=D.tour.guideSteps.findIndex(function(s){return s.id==="${id}"});if(j>0){stopSpeech();G.i=j;runStep()}ui.dockH="mini";renderGuide()`); await W(500);
     await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";D.app.theme.mode="${dark ? 'dark' : 'light'}";renderAll(true)`);
-    /* Azu standing still: its place and the scroll unchanged for three samples (at most 10 s) */
-    let last = null, same = 0; const t0 = Date.now(); while (Date.now() - t0 < 10000 && same < 3) { const y = await R('JSON.stringify([Math.round(ph.querySelector(".mascot").getBoundingClientRect().top),Math.round(scr.scrollTop)])'); same = y === last ? same + 1 : 0; last = y; await W(150); }
+    /* the tour's own landing, then Azu at its place (pw.js tourLanded; at most 15 s): a landing never seen is red */
+    const landed = await tourLanded(p, 15000);
     const o1 = await R('G15.azuInk()'); await W(1500); const o2 = await R('G15.azuInk()');
-    const row = { rep, theme: dark ? 'dark' : 'light', id, still: o1, later: o2 };
+    const row = { rep, theme: dark ? 'dark' : 'light', id, landed, still: o1, later: o2 };
     /* a red case says where Azu, the block and the scroll were (the phone's px) */
-    if (o1 || o2) row.at = await R('var pr=ph.getBoundingClientRect(),m=ph.querySelector(".mascot").getBoundingClientRect(),el=stepEl(D.tour.guideSteps[G.i]).getBoundingClientRect(),f=freeHeight();var M=ph.querySelector(".mascot"),cur=parseFloat(M.style.top),k0=G.wbKey,o0=azuOver(M,cur,G.wb||[]).length;G.wbKey=null;var o1=azuOver(M,cur,wordBoxes(stepEl(D.tour.guideSteps[G.i]))).length;JSON.stringify({azu:+(m.top-pr.top).toFixed(1),styleTop:cur,block:[Math.round(el.top-pr.top),Math.round(el.bottom-pr.top)],free:Math.round(f.bottom-pr.top),scroll:Math.round(scr.scrollTop),tries:G.placeTries,cls:M.className,key:k0,keyNow:G.wbKey,overCached:o0,overFresh:o1,beside:besideWords(M,cur,70,Math.round(f.bottom-pr.top)-72,stepEl(D.tour.guideSteps[G.i]))})');
+    if (o1 || o2 || !landed) row.at = await R('var pr=ph.getBoundingClientRect(),m=ph.querySelector(".mascot").getBoundingClientRect(),el=stepEl(D.tour.guideSteps[G.i]).getBoundingClientRect(),f=freeHeight();var M=ph.querySelector(".mascot"),cur=parseFloat(M.style.top),k0=G.wbKey,o0=azuOver(M,cur,G.wb||[]).length;G.wbKey=null;var o1=azuOver(M,cur,wordBoxes(stepEl(D.tour.guideSteps[G.i]))).length;JSON.stringify({azu:+(m.top-pr.top).toFixed(1),styleTop:cur,block:[Math.round(el.top-pr.top),Math.round(el.bottom-pr.top)],free:Math.round(f.bottom-pr.top),scroll:Math.round(scr.scrollTop),tries:G.placeTries,cls:M.className,key:k0,keyNow:G.wbKey,overCached:o0,overFresh:o1,beside:besideWords(M,cur,70,Math.round(f.bottom-pr.top)-72,stepEl(D.tour.guideSteps[G.i]))})');
     rows.push(row);
     if (CAP && rep === REP0 && id === 'g5') await shot(`azu_jump_g5_${dark ? 'dark' : 'light'}`);
   }
-  const bad = rows.filter(r => r.still > 0 || r.later > 0);
-  ok(`[azu] Azu 0 px over the words after a quick step jump: ${REPS} repeats at g1, g5, g7, light and dark (${rows.length} cases), once it stands still and 1.5 s later`, rows.length === REPS * 6 && !bad.length, { bad, sample: rows.slice(0, 6).map(r => r.id + ' ' + r.theme + ' ' + r.still + '/' + r.later) });
+  const bad = rows.filter(r => !r.landed || r.still > 0 || r.later > 0);
+  ok(`[azu] Azu 0 px over the words after a quick step jump: ${REPS} repeats at g1, g5, g7, light and dark (${rows.length} cases), once the tour's scroll has landed and Azu stands at its place, and 1.5 s later`, rows.length === REPS * 6 && !bad.length, { bad, sample: rows.slice(0, 6).map(r => r.id + ' ' + r.theme + ' ' + r.still + '/' + r.later) });
   tsec('azu');
 
   await R('if(G.on)stopTour();gdStop("test");ui.device="phone_p";DEVICES.phone_p.h=844;P.profile.mode="phone";D.app.theme.mode="light";P.profile.lang="en";D.guide.mascot=true;D.guide.gbtn="both";D.guidance=JSON.parse(window.__g0);renderAll(false)');

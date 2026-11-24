@@ -10,7 +10,7 @@
 // own words; 9. every new Editor row's demo (the ×10 chip), the Log and the visitor; 10. the five new scenes in Ask Azu's console.
 // MUTATE=1 node test9f.js runs it with a score that ignores the stage of the visit (the kinds' weights and Along the visit held at ×1):
 // the checks named [the stage] turn red.
-const { chromium, labUrl } = require('./pw');
+const { chromium, labUrl, tipPlaced } = require('./pw');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -128,7 +128,7 @@ const url = labUrl('#probe');
   // Ask about the view: 60 s into the visit, Tap a marker resting
   const toAsk = 'gdResetVisitor();G.gd.movedAt=null;var vm=gdVM("tapmarker");vm.shown=3;vm.last=gdNow();vm.end=gdNow();gdAdvance(1000);var t0=gdNow();while(gdNow()-t0<90000){gdAdvance(250);if(G.gd.cur&&G.gd.cur.item.id==="askview")break}';
   for (const dark of [false, true]) {
-    await fresh(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true);`); await R(toAsk); await W(400);
+    await fresh(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true);`); await R(toAsk); /* the tip's own landing (pw.js tipPlaced, merge P6.8: Azu's hop over, the tip placed from where Azu stands), then the measure */ await tipPlaced(p, 8000, 'askview');
     const l = await R(look());
     const tg = await R('var g=ph.querySelector(".gbtn"),G1=gdPR(g),rg=ph.querySelector(".gdring.gd-rect"),RG=rg&&gdPR(rg),az=ph.querySelector(".azfab");[G.gd.cur&&G.gd.cur.item.id,!!RG&&RG.l<G1.l&&RG.r>G1.r&&RG.t<G1.t&&RG.b>G1.b,az.classList.contains("point-gb"),gdOver(gdPR(ph.querySelector(".gdbub")),G1),Math.round(gdNow()-P.gdVisitor.visit.at)]');
     ok(`Ask about the view (${dark ? 'dark' : 'light'}): at 60 s or later, beside the ✦ (the way into Ask about the view): the ring round it, Azu pointing at it; 2 lines at most, 7:1, 0 px over words, not over the ✦ or the bar, 44 px`, tg[0] === 'askview' && tg[1] && tg[2] && tg[3] === 0 && tg[4] >= 60000 && l[0] <= 2 && l[1] >= 7 && l[2] === 0 && l[3] === 0 && l[4] === 0 && l[5] >= 44 && l[7] === 'Ask me about anything you see.', [tg, l]);
@@ -143,7 +143,7 @@ const url = labUrl('#probe');
   await R('G.cam={answer:"",busy:false,lit:[],route:[],hunt:null};setOverlay("ask",false);renderPhone(false)');
   // A tour of {point}: late in the visit (two milestones: s 0.5), the App tips done; first a bubble only, then spoken once the guide has been heard
   const toTour = 'gdResetVisitor();G.gd.movedAt=null;P.gdVisitor.used.card=0;P.gdVisitor.used.view=0;["tapmarker","askview"].forEach(function(id){var e=gdEM(id);e.done=true;e.by="card"});gdAdvance(1000);var t0=gdNow();while(gdNow()-t0<60000){gdAdvance(250);if(G.gd.cur&&G.gd.cur.item.id==="tourof")break}';
-  await fresh(); await R(toTour); await W(500);
+  await fresh(); await R(toTour); /* the tip's own landing (pw.js tipPlaced, merge P6.8: Azu's hop over, the tip placed from where Azu stands), then the measure */ await tipPlaced(p, 8000, 'tourof');
   const tv = await R(look());
   const tp = await R('var c=G.gd.cur,az=ph.querySelector(".azfab"),A=gdPR(az),M=gdCentral();[c&&c.item.id,c&&c.spoken,!!(G.timer||G.utter),Math.round(Math.hypot((A.l+A.r)/2-M.x,(A.t+A.b)/2-M.y)),!!ph.querySelector(".gdpoint"),!ph.querySelector(".gdring")]');
   ok('A tour of {point}: about the point in the middle, its slots filled ("The Ribeira Palace has a story. A tour of 3 minutes?"), Azu beside it and pointing, no ring; a bubble only (the guide not heard yet); 2 lines, 7:1, 0 px over words', tp[0] === 'tourof' && tp[1] === false && !tp[2] && tp[3] < 120 && tp[4] && tp[5] && tv[7] === 'The Ribeira Palace has a story. A tour of 3 minutes?' && tv[0] <= 2 && tv[1] >= 7 && tv[2] === 0, [tp, tv]);

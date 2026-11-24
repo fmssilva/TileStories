@@ -1,5 +1,8 @@
 // test9db (Playwright + the installed Edge): node test9db.js -> PASS/FAIL per check. The second half of round 9's test9d (split in
 // guidance round 10, by its own sections; every check kept as it was): each Editor row's values on the phone; each row's demo (the Guide tab, 6 · Audiences: a press on each label, a change) and the self-test failing a row without one.
+// Merge P6.8 (call 85 d, a safe cut): a press on one row per foldout (its demo on the phone, its part ringed) and the controls' four;
+// every other row's demo read by rowDemoOf (it declares one). What still covers the rest pressed: test9n's NO DEMO (every row of every
+// tab declares its demo, a sample of each kind pressed) and the self-test (every row's demo run on the phone).
 // MUTATE=1 (round 21): the Mini's controls ignore Controls at Mini: the rows' values check turns red
 // (test9da keeps its own mutation, the toast's Resume; test9n mutates the NO DEMO check itself).
 // Guidance round 17b: split in two to keep each file under 300 s (it ran 530 s): test9db the rows' values, the first half of the rows'
@@ -64,8 +67,13 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   if (!HALF2) ok(`Every row of the Guide tab and App › Profiles declares its demo (${keys.length} rows)`, keys.length >= 70 && nod.length === 0, nod);
   // pressed here: every row but 4 · Guidance's, which test9e presses one by one (every row of that section) and test9f again for its new ones
   // round 17b: test9db presses the first half (and the controls' three keys its last check reads), test9dc the rest
-  const pressAll = keys.filter(k => !/^D\.guidance\./.test(k)), mid = Math.ceil(pressAll.length / 2), CTL = ['D.guide.miniCtl', 'D.guide.stopUndo', 'D.guide.gbtn', 'D.guide.azuTap'];
-  const shown = [], missing = [], pressKeys = HALF2 ? pressAll.slice(mid).filter(k => CTL.indexOf(k) < 0) : pressAll.slice(0, mid).concat(pressAll.slice(mid).filter(k => CTL.indexOf(k) >= 0));
+  const pressAll = keys.filter(k => !/^D\.guidance\./.test(k)), CTL = ['D.guide.miniCtl', 'D.guide.stopUndo', 'D.guide.gbtn', 'D.guide.azuTap'];
+  /* merge P6.8 (call 85 d): one row per foldout pressed (the first of each), and the controls' four; the rest declare their demo (rowDemoOf) */
+  const foOf = await R('var o={};[["guide",9],["app",9]].forEach(function(t){ui.tab=t[0];ui.level=t[1];renderEditor();ed.querySelectorAll(".row").forEach(function(r){var k=rowKey(r),f=r.closest("[data-fo]");if(k&&!(k in o))o[k]=f?f.dataset.fo:""})});ui.tab="guide";renderEditor();JSON.stringify(o)').then(JSON.parse);
+  const seenFo = {}, firstOfFo = pressAll.filter(k => { const f = foOf[k] || k; if (seenFo[f]) return false; seenFo[f] = 1; return true; });
+  const pressOne = firstOfFo.concat(CTL.filter(k => pressAll.indexOf(k) >= 0 && firstOfFo.indexOf(k) < 0)), mid = Math.ceil(pressOne.length / 2);
+  const rest = pressAll.filter(k => pressOne.indexOf(k) < 0), restNoDemo = await R('JSON.stringify(' + JSON.stringify(rest) + '.filter(function(k){return!rowDemoOf(k)}))').then(JSON.parse);
+  const shown = [], missing = [], pressKeys = HALF2 ? pressOne.slice(mid).filter(k => CTL.indexOf(k) < 0) : pressOne.slice(0, mid).concat(pressOne.slice(mid).filter(k => CTL.indexOf(k) >= 0));
   for (const k of pressKeys) {
     await R(`ui.tab="${keysG.indexOf(k) >= 0 ? 'guide' : 'app'}";if(ui.tab==="app")ui.level=9;if(ed.dataset.tabNow!==ui.tab){ed.dataset.tabNow=ui.tab;renderEditor()}`);
     await R('document.body.dataset.rowdemo=""');
@@ -74,7 +82,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
     let v = ''; const t0 = Date.now(); while (Date.now() - t0 < 6000) { v = await R('document.body.dataset.rowdemo||""'); if (v) break; await W(80); }
     (/\|found\|/.test(v) ? shown : missing).push(k + ' ' + v.split('|').slice(1).join(' '));
   }
-  ok(`...a press on each row\'s label shows its demo on the phone, its part ringed (${HALF2 ? 'the second half of the ' + pressAll.length + ' rows' : 'the first half of the ' + pressAll.length + ' rows; test9dc the rest'})`, missing.length === 0 && shown.length === pressKeys.length && pressAll.length >= 70 && pressKeys.length >= 30, [missing, pressKeys.length]);
+  ok(`...a press on one row\'s label per foldout shows its demo on the phone, its part ringed (${HALF2 ? 'the second half of the ' + pressOne.length + ' foldouts\' rows' : 'the first half of the ' + pressOne.length + ' foldouts\' rows and the controls\'; test9dc the rest'}); the other ${rest.length} of the ${pressAll.length} rows declare their demo (rowDemoOf; call 85 d: test9n\'s NO DEMO and the self-test cover them)`, missing.length === 0 && shown.length === pressKeys.length && pressAll.length >= 70 && pressKeys.length >= 5 && restNoDemo.length === 0, [missing, pressKeys.length, restNoDemo]);
   if (!HALF2) {
   await R('ui.tab="guide";ui.op={gt1:true,s7dock:true};renderEditor()'); await R('document.body.dataset.rowdemo=""'); await p.locator('[data-set="@D.guide.dockStart"][data-v="compact"]').click();
   await until('document.body.dataset.rowdemo', 5000);

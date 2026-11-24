@@ -190,7 +190,13 @@ function gdPlace(c,first){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||!
     else if(!G.gd.ptTo&&typeof azuEl==="function"&&azuEl()){G.gd.ptTo=true;G.pointTo={till:performance.now()+Math.max(1500,c.until-c.at),at:function(){var w=gdGbWrap(),g=w&&w.querySelector(".gbtn");if(!g)return null;var B=gdPR(g);return{x:(B.l+B.r)/2,y:(B.t+B.b)/2}}}}}
   /* round 6: the Glint and the Spotlight on the target; the ghost finger once, after Azu's hop */
   if(fc==="glint"&&M)gdGlint(it,M,first);var sp=ph.querySelector(".gspot.gdspot");if(fc==="spotlight"&&M)gdSpotTip(it,M);else if(sp)sp.remove();
-  if(first&&M&&gdGestureOf(it))gdFinger(it,M,null)}
+  if(first&&M&&gdGestureOf(it))gdFinger(it,M,null);
+  if(first)gdPlacedWhen(c)}
+/* the tip has landed (merge P6.8): its first placing done and, when Azu hops or walks to it, the hop over and the tip placed again from
+   where Azu stands; once, gdTip.placed {c}, the time in c.placedAt. What measures a tip's place (the tests) waits for it, never for Azu
+   to look still. Unity: the hop tween's OnComplete */
+function gdPlacedWhen(c){c.placedAt=0;var a=G.gd.hopMs?G.gd.hopAnim:null,done=function(){if(G.gd.cur!==c||c.placedAt)return;if(a)gdPlace(c,false);c.placedAt=performance.now();emit("gdTip.placed",c)};
+  G.gd.hopAnim=null;if(a&&a.finished)a.finished.then(done,done);else done()}
 /* Azu away from the ✦ (kept across a redraw of the button: fabLayer.after) */
 /* round 6: the hop is a short arc (0.45 s, a parabola sampled along an eased time); Walks to it (on the wall) is a slower walk along the
    bottom, a small step bob, then up to its place. Unity: a translate tween on an arc (DOTween DOJump on the mascot's VisualElement) / along
@@ -202,7 +208,7 @@ function gdWalkFrames(x0,y0,x1,y1){var a=Math.abs(x1-x0),b=Math.abs(y1-y0),L=a+b
   out[out.length-1].translate=x1+"px "+y0+"px";out.push({translate:x1+"px "+y1+"px",offset:1});return out}
 function gdApplyAz(az,hop){var a=G.gd.az;if(!az||!a)return;az.classList.add("gd-away","gd-point");az.classList.toggle("gd-left",a.left);az.dataset.gdlean=a.left?"left":"right";
   var to=a.dx+"px "+a.dy+"px";if(hop&&az.animate){var f=(az.style.translate||"0px 0px").split(" ").map(parseFloat),x0=f[0]||0,y0=f[1]||0,ms=a.walk?gdWalkMs(x0,y0,a.dx,a.dy):450;G.gd.hopMs=ms;
-    az.animate(a.walk?gdWalkFrames(x0,y0,a.dx,a.dy):gdArcFrames(x0,y0,a.dx,a.dy),{duration:ms,easing:a.walk?motionEase("inout"):"linear"})}
+    G.gd.hopAnim=az.animate(a.walk?gdWalkFrames(x0,y0,a.dx,a.dy):gdArcFrames(x0,y0,a.dx,a.dy),{duration:ms,easing:a.walk?motionEase("inout"):"linear"})}
   az.style.translate=to;var arm=az.querySelector(".marm");if(arm){arm.classList.add("on");arm.style.transform=a.left?"rotate(-8deg)":"rotate(8deg)"}}
 function gdAzHome(){var az=ph.querySelector(".azfab"),pg=G.gd.ptGb;G.gd.az=null;G.gd.ptGb=false;if(G.gd.ptTo){G.gd.ptTo=false;G.pointTo=null}if(!az)return;if(pg)az.classList.remove("point-gb");var from=az.style.translate;
   if(from&&motionOf("travel")==="play"&&az.animate){var f=from.split(" ").map(parseFloat);az.animate([{translate:from},{translate:(f[0]/2)+"px "+(Math.min(0,f[1]||0)-30)+"px"},{translate:"0px 0px"}],{duration:motionMs("slow"),easing:motionEase("out")})}

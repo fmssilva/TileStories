@@ -13,7 +13,9 @@
 // [nearby] 3-5 cards ordered picks -> category -> distance (the test's own distances from the wall's coordinates); a real tap: minimal at
 //   once, the wall flown to the point, its card at Half with its invitation ("A short tour of the Torreão?"), whose tap starts its tour.
 // [minimal] the chevron and a swipe down make the 56 px pill; a tap opens it; Done closes; the ✦ menu's What next? (first) brings it back.
-// [written] the written tour and a tour from the card end the same way.
+// [written] the written tour and a tour from the card end the same way. A showcase taller than the room between the top (47 px) and the
+//   panel (P6.4's quiz: 499 px against 424) has its head whole there, its question and its answers, the rest running under the panel
+//   (call 85 c: the head in view, the rest reached by scrolling); a showcase that fits is whole there.
 // [stop bar] (the developer) the Stop bar's three choices, 44 px: Continue (back to the step), Start again (the teaser), What next? (the panel,
 //   "Tour paused · step N of M", Continue first of its actions, which goes back to the step); light and dark.
 // [editor] each new row of Guide › 2 · The tour › The tour's end changed by a real click changes what the visitor sees, its demo playing the
@@ -48,8 +50,13 @@ const url = labUrl('#probe');
   const toEnd = async () => { await heroStart(); await R('stopSpeech();G.paused=false;G.i=D.tour.guideSteps.length-1;runStep();""'); const got = await until('!G.on&&(!!ph.querySelector(".tepanel,.tepill")||G.te.open==="min")||G.askOpen', 25000); if (got) { await R('ph.scrollLeft=0;ph.scrollTop=0;var b=ph.querySelector(".tebub");window.__bub=b?b.textContent:"";""'); await settled(); } return got; };
   const box = sel => R(`(function(){var e=${sel};if(!e)return null;var r=e.getBoundingClientRect(),P=ph.getBoundingClientRect(),q=P.height/ph.offsetHeight;return{t:(r.top-P.top)/q,b:(r.bottom-P.top)/q,l:(r.left-P.left)/q,r:(r.right-P.left)/q,h:r.height/q,w:r.width/q}})()`);
   const scEl = 'G.te.sc?(G.te.sc.ref==="hero"?scr.querySelector(".hero .w"):scr.querySelector(\'[data-ref="\'+G.te.sc.ref+\'"]\')):null';
+  /* the showcase whole between the top (47 px) and the panel; taller than that room, its head (a quiz's question and its answers: the
+     question and the Choice under it) whole there instead (call 85 c) */
   const whole = async () => { const s = await box(scEl), pn = await box('ph.querySelector(".tepanel,.tepill")'), ref = await R('G.te.sc&&G.te.sc.ref'); const top = 47;
-    return { ref, ok: !!s && !!pn && s.t >= top && s.b <= pn.t + 0.5, s: s && [Math.round(s.t), Math.round(s.b)], panelTop: pn && Math.round(pn.t) }; };
+    const tall = !!s && !!pn && s.h > pn.t - top, q = tall ? await box('(function(){var e=' + scEl + ',q=e&&e.querySelector(".kq__q");return q})()') : null, c = tall ? await box('(function(){var e=' + scEl + ',q=e&&e.querySelector(".kq__q");return q&&q.nextElementSibling})()') : null;
+    const head = q && c ? [Math.round(q.t), Math.round(c.b)] : null, bub = tall ? await box('ph.querySelector(".tebub:not(.te-out)")') : null;
+    /* and above Azu's bubble while it shows (it would hide the last answer) */
+    return { ref, ok: !!s && !!pn && (tall ? !!head && q.t >= top && c.b <= pn.t + 0.5 && (!bub || c.b <= bub.t + 0.5) : s.t >= top && s.b <= pn.t + 0.5), tall, head, bubTop: bub && Math.round(bub.t), s: s && [Math.round(s.t), Math.round(s.b)], panelTop: pn && Math.round(pn.t) }; };
   await R(base);
 
   // ---------- 1. [showcase] each case ----------
@@ -164,7 +171,7 @@ const url = labUrl('#probe');
   ok('[minimal] the pill\'s × closes it (the offer kept for the ✦ menu)', xs && xClosed);
   const wr = await R('atSrc("painting")'); await back(); const w1 = (await toEnd()) && await whole();
   await R('if(G.on)stopTour();pointOpen("torreao");ui.view="main";ui.stop="full";renderPhone(false);""'); const cs = await R('atSrc("torreao")'); const w2 = (await toEnd()) && await whole(); const h2 = await R('(ph.querySelector(".te-hd")||{}).textContent||""');
-  ok('[written] the written tour (the Ribeira Palace) and a tour from the card (the Torreão) end the same way: the showcase whole above the What next? panel', wr === 'written' && cs === 'card' && w1 && w1.ok && w2 && w2.ok && w2.ref === 'b:t_quiz' && /our complete/.test(h2), { wr, cs, w1, w2, h2 });
+  ok('[written] the written tour (the Ribeira Palace) and a tour from the card (the Torreão) end the same way: the showcase whole above the What next? panel, or, taller than the room, its head (question and answers) whole there (call 85 c)', wr === 'written' && cs === 'card' && w1 && w1.ok && w2 && w2.ok && w2.ref === 'b:t_quiz' && /our complete/.test(h2), { wr, cs, w1, w2, h2 });
   await back(); tsec('minimal');
 
   // ---------- 6. [stop bar] the Stop bar's three choices ----------
@@ -218,7 +225,9 @@ const url = labUrl('#probe');
     v => v.chips.indexOf('Tell me what happened in 1755') >= 0);
   await R('D.words.tx.te_tq_year=JSON.parse(TX0).te_tq_year;""');
   // the ▸ on each new row's label
-  const keys = ['teOn', 'teWhere', 'teStart', 'teSec.qs', 'teSec.ask', 'teSec.near', 'teSec.act', 'teQsN', 'teQsSrc', 'teNearN', 'teNearRule', 'tePicks.painting.p1'], PL = [];
+  /* merge P6.8 (call 85 d, a safe cut): the ▸ pressed on 3 of the 12 rows (a switch, a choice, and This point's picks on Places), the
+     others' demos covered by test9n's and test9db's presses and by the NO DEMO check below (every row of The tour's end declares one) */
+  const keys = ['teOn', 'teWhere', 'tePicks.painting.p1'], PL = [];
   await R('renderEditor();""');
   // merge P3.5a: This point's picks is Places › 3.3.8 Guide script's row; the others the Guide's
   for (const k of keys) { await R('if(G.on)stopTour();G.te.open=false;teDraw();document.body.dataset.rowdemo="";' + (/^tePicks\./.test(k) ? 'ui.tab="places";ui.op={m3:true};renderEditor();' : 'if(ui.tab!=="guide"){ui.tab="guide";renderEditor()}') + '""'); const lb = await p.$(`#ed .row:has([data-set="@D.guide.${k}"],[data-sel="@D.guide.${k}"]) > label.rd`);

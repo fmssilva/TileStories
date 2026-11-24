@@ -56,8 +56,15 @@ function tePR(el){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight|
    placed once, while they still rise */
 function teLay(el){var t=0,e=el;while(e&&e!==ph){t+=e.offsetTop;e=e.offsetParent}return t}
 function teRegion(){var H=ph.offsetHeight,bot=H,bub=null,p=ph.querySelector(".tepanel,.tepill"),b=ph.querySelector(".tebub:not(.te-out)");if(p)bot=teLay(p);if(b)bub=teLay(b);return{top:TE_TOP,bot:bot-12,bub:bub!=null?bub-10:null}}
-/* the scroll that puts the block whole in that part, a little above its middle (the hero: the top) */
+/* a showcase's head: what must be seen whole when the block is taller than that part (call 85 c): a quiz's or a poll's question and
+   its answers (the Choice under the question); null for a block with no head (it is placed by its top) */
+function teShowHead(el){var q=el.querySelector(".kq__q");if(!q)return null;var c=q.nextElementSibling;return{t:tePR(q).t,b:tePR(c||q).b}}
+/* the scroll that puts the block whole in that part, a little above its middle (the hero: the top). A block taller than the part
+   (P6.4's quiz, 499 px against 424 at 390 x 844) starts at the part's top, its head whole above the panel and above Azu's bubble
+   while it shows, the rest running under them, reached by scrolling (call 85 c): when the head would reach under the bubble, the
+   block rises just enough (its eyebrow under the top band), the head's top never above the part's */
 function teShowTop(el,hero){if(hero)return 0;var R=teRegion(),r=tePR(el),s=tePR(scr),y0=r.t-s.t+scr.scrollTop,bot=R.bub!=null&&r.h<=R.bub-R.top?R.bub:R.bot,room=bot-R.top,want=r.h<=room?R.top+(room-r.h)*.4:R.top;
+  var hd=r.h>room?teShowHead(el):null,lim=R.bub!=null?R.bub:R.bot;if(hd&&hd.b-r.t>lim-R.top)want=Math.max(lim-(hd.b-r.t),R.top-(hd.t-r.t));
   return Math.max(0,Math.min(scr.scrollHeight-scr.clientHeight,Math.round(y0-(want-s.t))))}
 function teShowcaseGo(){var sc=teShowcase(G.te.poi),el=teShowEl(sc);G.te.sc=sc;if(!el)return;var hero=el.classList.contains("hero"),top=teShowTop(el,hero);G.te.scTop=top;G.te.userScroll=false;
   /* one smooth scroll to the final place (computed after the panel, its foot padding and Azu's bubble are laid out): no correction */

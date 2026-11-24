@@ -33,4 +33,26 @@ chromium.launch = async function (opts) {
   browser.newContext = async function (o) { const ctx = await newContext(o); ctx.setDefaultNavigationTimeout(NAV_TIMEOUT_MS); return ctx };
   return browser;
 };
-module.exports = Object.assign(Object.create(pw), { labUrl, chromium, NAV_TIMEOUT_MS });
+// The tour's own landing, the one wait of every placement check on a tour (merge P6.8): resolves true once the tour's scroll for the
+// step now told has landed (guide/tour-scroll.js's tourScroll.landed, TS.landedAt, after the step began: G.stepAt), no scroll of the tour
+// runs or is due (TS.tw, G.autoScrollTill), the base duration has passed since (the mascot's own wait, guide/dock.js azuScrolling) and
+// the mascot stands at its place (its layout top at its set top) for two frames running; false after ms. Polled each frame, never by
+// time samples: on a slow page "unchanged for 3 samples" fell between two frames of the scroll (P6.7, probe 5).
+async function tourLanded(page, ms) {
+  const src = `(function(){var now=performance.now(),m=ph.querySelector(".mascot"),w=window.__tourLanded||(window.__tourLanded={n:0});
+    if(!G.on||TS.tw||now<(G.autoScrollTill||0)||!(TS.landedAt>=(G.stepAt||0))||now-TS.landedAt<themeMs("--ts-duration")+300){w.n=0;return false}
+    var y=m?m.offsetTop:0,at=m?Math.abs(y-(parseFloat(m.style.top)||y))<.5:true;if(!at||y!==w.y){w.y=y;w.n=0;return false}return ++w.n>=2})()`;
+  return page.waitForFunction(s => window.LAB.run(s), src, { polling: 'raf', timeout: ms || 15000 }).then(() => true, () => false);
+}
+// A guide tip's own landing, the wait of every check that measures a tip's place (merge P6.8): resolves true once the tip showing now
+// (G.gd.cur, its id when given) has landed (guidance/present.js's gdTip.placed, c.placedAt: Azu's hop over and the tip placed again
+// from where Azu stands), and then the bubble and Azu stand where it put them (their boxes the same for three frames running, no
+// animation on Azu: a redraw that places the tip again, a new language, moves them without a hop); false after ms. The hop's frames
+// are not a place: a check that measured "no animation on Azu" could read the bubble at the hop's start, over the markers' names (P6.7).
+async function tipPlaced(page, ms, id) {
+  const src = `(function(){var c=G.gd.cur,w=window.__tipPlaced||(window.__tipPlaced={n:0,k:""});if(!c||!c.placedAt${id ? `||c.item.id!==${JSON.stringify(id)}` : ''}){w.n=0;return false}
+    var b=ph.querySelector(".gdbub:not(.gd-out)"),a=ph.querySelector(".azfab"),r=function(e){if(!e)return"";var q=e.getBoundingClientRect();return[q.left,q.top,q.right,q.bottom].map(Math.round).join()};
+    if(a&&a.getAnimations&&a.getAnimations().length){w.n=0;return false}var k=r(b)+"|"+r(a);if(k!==w.k){w.k=k;w.n=0;return false}return ++w.n>=3})()`;
+  return page.waitForFunction(s => window.LAB.run(s), src, { polling: 'raf', timeout: ms || 8000 }).then(() => true, () => false);
+}
+module.exports = Object.assign(Object.create(pw), { labUrl, chromium, NAV_TIMEOUT_MS, tourLanded, tipPlaced });

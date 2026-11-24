@@ -11,7 +11,7 @@
 // ends it for the visit; the old timers gone; 4. the Editor: the link row in Ask about the view, every new row's demo (the ×10 chip),
 // Why not now? and the Log naming them, the words and their owners; 5. the two new scenes in Ask Azu's console.
 // MUTATE=1 node test9g.js runs it with the pace ignored for the remarks: the checks named [pace] turn red.
-const { chromium, labUrl } = require('./pw');
+const { chromium, labUrl, tipPlaced } = require('./pw');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -108,7 +108,7 @@ const url = labUrl('#probe');
   // ---------- 3. on the page: the remark's look and taps; the pokes and the idle; Tap on Azu; the ✦ menu; the old timers gone ----------
   const toRem = 'var e=gdEM("tapmarker");e.done=true;e.by="card";D.guidance.items.askview.on=false;D.guidance.items.gbhint.on=false;';
   for (const dark of [false, true]) {
-    await fresh(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true);` + toRem); await runTo('G.gd.cur.item.base==="inview"', 40000); await W(400);
+    await fresh(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true);` + toRem); await runTo('G.gd.cur.item.base==="inview"', 40000); /* the tip's own landing (pw.js tipPlaced, merge P6.8: Azu's hop over, the tip placed from where Azu stands), then the measure */ await tipPlaced(p, 8000);
     const l = await R(look);
     ok(`The remark (${dark ? 'dark' : 'light'}): beside Ribeira Palace, its card's own line, 2 lines at most, 7:1, 0 px over words, not over its point, the ✦ or the bar, 44 px, a › to say a tap does more`, l[0] <= 2 && l[1] >= 7 && l[2] === 0 && l[3] === 0 && l[4] === 0 && l[5] >= 44 && l[7] === 0 && l[6] === "In the middle: the Ribeira Palace. Tap and I'll show you around." && await R('ph.querySelector(".gdbub").classList.contains("gd-more")&&/›/.test(getComputedStyle(ph.querySelector(".gdbub button"),"::after").content)'), l);
   }

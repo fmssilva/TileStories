@@ -13,8 +13,10 @@ function gdOverWords(){var b=ph.querySelector(".gdbub:not(.gd-out)"),az=G.gd.az&
   gdObstacles().filter(function(o){return o.text}).forEach(function(o){mine.forEach(function(m){a+=gdOver(m,o.b)})});return Math.round(a)}
 function gdScWait(f,ms){var t0=performance.now();return new Promise(function(res){(function w(){var v=false;try{v=f()}catch(e){}if(v||performance.now()-t0>ms){res(!!v);return}setTimeout(w,50)})()})}
 /* a scene's start: the Ribeira wall, a first visit (or one whose opening was said 30 s ago), the clock at its rate, the remarks resting */
-/* a scene starts clean: an Editor demo still pending is cancelled (a newer demo sequence), so its end never stops the scene's tip */
-function gdScSetup(rate,opened,keep){G.demoSeq=(G.demoSeq||0)+1;clearTimeout(G.gd.demoT);clearInterval(G.gd.demoI);if(G.on)stopTour();setOverlay("try",false);G.gd.tryOwner=null;G.gd.tryShow=null;setWall("ribeira");gdStop("a scene");G.gd.demo=false;gdChip(null);var iv=gdGroupById("inview");
+/* a scene starts clean: an Editor demo still pending is cancelled (a newer demo sequence), so its end never stops the scene's tip; the
+   ✦ menu left open (by a demo, a check before) is closed: an open menu holds every tip ("quiet while the ✦ menu is open"), so the
+   15-minute scene once ran its first 2 min 10 s with no tip and never showed Tap a marker (merge P6.8) */
+function gdScSetup(rate,opened,keep){G.demoSeq=(G.demoSeq||0)+1;clearTimeout(G.gd.demoT);clearInterval(G.gd.demoI);if(G.on)stopTour();setOverlay("try",false);setOverlay("menu",false);G.gd.tryOwner=null;G.gd.tryShow=null;setWall("ribeira");gdStop("a scene");G.gd.demo=false;gdChip(null);var iv=gdGroupById("inview");
   var cg=gdGroupById("card"),cues={};cg.items.forEach(function(id){cues[id]=D.guidance.items[id].on});
   var fk=gdKindById("fun");G.gd.sc={rate:G.gd.rate,inview:iv.on,hint:D.guidance.items.gbhint.on,gbtn:D.guide.gbtn,azuTap:D.guide.azuTap,life:D.guide.life,cueOn:cg.on,cues:cues,fun:fk?fk.on:null};
   /* round 7: Fun rests too, unless the scene is about it (keep = "fun") */

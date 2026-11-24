@@ -2,14 +2,16 @@
 // waits while the words scroll (Guide › 7.1 The mascot › Manner, D.guide.azuWait). On a 390 x 712 phone, a tour on the card.
 // [azu-place] A, Beside the words (the default): a real tap on the Player Mini's Next scrolls the card to the next step; every frame is
 //   recorded: while the card scrolls the mascot's place (its top) and its box do not move; after the scroll lands it moves at most once,
-//   and at rest it is over none of the told words;
+//   and at rest it is over none of the told words. The scroll is the tour's: from the tap until its own landing (guide/tour-scroll.js's
+//   tourScroll.landed, TS.landedAt; merge P6.8), a frame scrolling while the tour's scroll runs or is due; a sub-pixel shift of the card
+//   after the landing is not the tour scrolling;
 //   ...the row: a real click on its Editor row sets B, and the demo's default is A;
 //   B, By the ✦: on a step whose told words leave no free height beside them (the block's words fill the column: a long paragraph added
 //   to the told block, as a stress fixture), A has the mascot over words (the precondition), and B parks it above the ✦ in the foot
 //   band, standing behind the ✦ (its column over the ✦'s, its feet a space-2 down behind the ✦'s row), drawn over the told words' fade
 //   (no layer over it), and over none of the told words.
 // MUTATE=1: the per-frame placement brought back (the scroll's hold off, the step's own move on): [azu-place] A turns red.
-const { chromium, labUrl } = require('./pw');
+const { chromium, labUrl, tourLanded } = require('./pw');
 const url = labUrl('#probe'), M = !!process.env.MUTATE;
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -26,19 +28,25 @@ const url = labUrl('#probe'), M = !!process.env.MUTATE;
   const cover = 'var m=ph.querySelector(".mascot"),st=D.tour.guideSteps[G.i],el=st&&stepEl(st);m&&el?Math.round(azuCover(m,parseFloat(m.style.top),wordBoxes(el))):-1';
 
   // ---------- A: a real tap on Next, every frame recorded ----------
-  await R(base('player', 'beside')); await R('startTour({id:"g2"});ui.dockH="mini";renderGuide();""');
+  /* g1 -> g2: both on the card (g2 -> g3 travels to the Story page since the guide's hand opens it, guide/demo-hand.js dhTravel: a
+     screen change, not the card's scroll; merge P6.8) */
+  await R(base('player', 'beside')); await R('startTour({id:"g1"});ui.dockH="mini";renderGuide();""');
   await R('new Promise(function(res){var t0=performance.now();(function f(){if(performance.now()-t0>4000||(!TS.tw&&performance.now()>(G.autoScrollTill||0)+400&&performance.now()-t0>1500))res(1);else requestAnimationFrame(f)})()})');
-  await R('stopSpeech();G.paused=false;""'); await W(900);  // the first step's own landing move (its 0.6 s glide) is over before the tap
-  await R('window.__rec=[];window.__on=true;(function f(){if(!window.__on)return;var m=ph.querySelector(".mascot");__rec.push({t:Math.round(performance.now()),st:Math.round(scr.scrollTop*10)/10,mv:!!TS.tw||performance.now()<(G.autoScrollTill||0),top:m?m.style.top:"",box:m?m.offsetTop:0,i:G.i});requestAnimationFrame(f)})();""');
+  await R('stopSpeech();G.paused=false;""');
+  /* the first step has landed (its scroll, a placing after it, and the mascot's own move: pw.js tourLanded, merge P6.8) before the tap */
+  const landed0 = await tourLanded(p, 15000);
+  await R('window.__rec=[];window.__on=true;(function f(){if(!window.__on)return;var m=ph.querySelector(".mascot");__rec.push({t:Math.round(performance.now()),st:Math.round(scr.scrollTop*10)/10,mv:!!TS.tw||performance.now()<(G.autoScrollTill||0),ld:Math.round(TS.landedAt||0),top:m?m.style.top:"",box:m?m.offsetTop:0,i:G.i});requestAnimationFrame(f)})();""');
   const nb = await p.locator('#ph .gd-mnext').boundingBox(); await p.mouse.click(nb.x + nb.width / 2, nb.y + nb.height / 2);
   await W(4200); const rec = await J('window.__on=false;JSON.stringify(__rec)');
   // the scroll's frames: the scroll moved since the frame before, or the tour's glide / placing still runs
-  const moving = rec.map((r, k) => k > 0 && (r.st !== rec[k - 1].st || r.mv));
+  /* the tour's scroll: its glide or placing running or due, or the card moving before the tour's last landing (the landing event) */
+  const landT = rec.length ? rec[rec.length - 1].ld : 0;
+  const moving = rec.map((r, k) => k > 0 && (r.mv || (r.st !== rec[k - 1].st && r.t <= landT)));
   const firstMove = moving.indexOf(true), lastMove = moving.lastIndexOf(true);
   const during = rec.filter((r, k) => moving[k]), dist = during.length ? Math.abs(rec[lastMove].st - rec[Math.max(0, firstMove - 1)].st) : 0;
   const topsDuring = [...new Set(during.map(r => r.top))], boxDuring = during.length ? Math.max(...during.map(r => r.box)) - Math.min(...during.map(r => r.box)) : -1;
   const after = rec.slice(lastMove + 1), movesAfter = after.filter((r, k) => k > 0 && r.top !== after[k - 1].top).length + (after.length && after[0].top !== rec[lastMove].top ? 1 : 0);
-  ok(`[azu-place] A: a real tap on Next scrolled the card (${Math.round(dist)} px over ${during.length} frames; precondition)`, dist > 60 && during.length > 10, { dist, frames: during.length, steps: [...new Set(rec.map(r => r.i))] });
+  ok(`[azu-place] A: a real tap on Next scrolled the card (${Math.round(dist)} px over ${during.length} frames; precondition: the step before it landed first)`, landed0 && dist > 60 && during.length > 10, { landed0, dist, frames: during.length, steps: [...new Set(rec.map(r => r.i))] });
   ok('[azu-place] A: while the card scrolls the mascot holds: its place does not change and its box does not move between frames', topsDuring.length === 1 && boxDuring <= 1, { topsDuring: topsDuring.slice(0, 6), boxDuring });
   await W(800); const restA = await R(cover);
   ok('[azu-place] A: after the scroll lands it moves at most once, and at rest it is over none of the told words', movesAfter <= 1 && restA === 0, { movesAfter, restA, lastTop: rec[rec.length - 1].top });

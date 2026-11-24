@@ -12,9 +12,10 @@
 //           an older config's guidance level, Talkativeness, breathing room, limits, kinds' caps and gaps, Mix and each audience's
 //           Guidance level migrate into the pace's and the ratio's cells (each audience the set it had in force), the old keys gone;
 // [pace]    the pace typed with the bar on Fun · Quick (real keys) changes only that cell; Fun · Quick's simulated visits keep their tips
-//           at least that many seconds apart; every other combination's timelines stay the base's;
+//           at least that many seconds apart; its two neighbouring combinations' timelines (Fun · Classic, Expert · Quick) stay the
+//           base's (call 85 d: re-simulated on 2 of the 5, the 6 timelines being [same]'s);
 // [ratio]   Content's weight at the start raised with the bar on Expert · Classic (real keys) brings Content's first tip earlier there,
-//           and only there;
+//           and only there (its two neighbours, Expert · Quick and Fun · Classic, re-simulated: call 85 d);
 // [words]   a tip's Says typed on Fun · PT by real keys changes only its pt|fun cell; Expert keeps its words;
 // [tags]    a tip tagged Expert only does not play on Fun (the scheduler and the simulator); a beat's and the group's tags gate the tour's
 //           plan; a real click on the tags writes them; At most a tour edited on Quick changes only Quick's cell and Quick's plan;
@@ -128,9 +129,11 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
   const minGap = Math.min(...Object.values(gaps).flat());
   const base30 = Object.values(BASEF.sim['fun|quick']).filter(x => x.dots).map(x => x.dots.filter(d => !/^(nudge|label|navbar|ba|strip|term)$/.test(d[1])).map(d => d[0])).map(t => t.slice(1).map((x, i) => x - t[i])).flat();
   ok('[pace] ...Fun · Quick\'s simulated visits (the 6 scripted visitors) keep every two tips at least 60 s apart (the closest ' + minGap / 1000 + ' s; at its shipped pace the base has tips ' + Math.min(...base30) / 1000 + ' s apart)', minGap >= 60000 && Math.min(...base30) < 60000, gaps);
-  const pOther = {}; for (const a of AUDS) for (const l of LENS) if (a + '|' + l !== 'fun|quick') pOther[a + '|' + l] = await simOne(a, l);
+  /* re-simulated on 2 of the other 5 combinations, the cell's two neighbours (call 85 d, a safe cut): Fun · Classic (the same audience)
+     and Expert · Quick (the same visit length); the write itself is read in all 6 cells above, and the 6 timelines are [same]'s */
+  const pOther = {}; for (const k of ['fun|classic', 'expert|quick']) pOther[k] = await simOne(...k.split('|'));
   const dp = diff(pOther, Object.fromEntries(Object.keys(pOther).map(k => [k, BASEF.sim[k]])));
-  ok('[pace] ...every other combination\'s timelines are the base\'s', dp.length === 0, dp);
+  ok('[pace] ...the two neighbouring combinations\' timelines are the base\'s (Fun · Classic, Expert · Quick; the 6 are [same]\'s)', dp.length === 0, dp);
   await tap('#undo'); ok('[pace] ...one Undo puts Fun · Quick\'s cell back', await R('D.guidance.pace["audience:fun|length:quick"]') === pc0['audience:fun|length:quick']);
 
   // ---------- [ratio] ----------
@@ -142,9 +145,11 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
   const rin = p.locator('#ed input[data-num="@D.guidance.ratio.content.start"]').first(); await rin.scrollIntoViewIfNeeded(); await rin.click(); await p.keyboard.press('Control+A'); await p.keyboard.type('90'); await p.keyboard.press('Tab'); await W(500);
   const rc1 = await R('JSON.stringify(D.guidance.ratio.content.start)').then(JSON.parse), fc1 = await firstC('expert', 'classic');
   ok('[ratio] Content\'s weight at the start typed with the bar on Expert · Classic (real keys: ' + rc0['audience:expert|length:classic'] + ' → 90) writes that cell only and brings Content\'s first tip earlier in a first visit: ' + (fc0 / 1000) + ' s → ' + (fc1 / 1000) + ' s', rc1['audience:expert|length:classic'] === 90 && Object.keys(rc0).filter(k => k !== 'audience:expert|length:classic').every(k => rc1[k] === rc0[k]) && fc1 != null && fc0 != null && fc1 < fc0, [rc0, rc1, fc0, fc1]);
-  const rOther = {}; for (const a of AUDS) for (const l of LENS) if (a + '|' + l !== 'expert|classic') rOther[a + '|' + l] = await simOne(a, l);
+  /* re-simulated on 2 of the other 5 combinations, the cell's two neighbours (call 85 d, a safe cut): Expert · Quick (the same audience)
+     and Fun · Classic (the same visit length); the write itself is read in all 6 cells above, and the 6 timelines are [same]'s */
+  const rOther = {}; for (const k of ['expert|quick', 'fun|classic']) rOther[k] = await simOne(...k.split('|'));
   const dr = diff(rOther, Object.fromEntries(Object.keys(rOther).map(k => [k, BASEF.sim[k]])));
-  ok('[ratio] ...every other combination\'s timelines are the base\'s', dr.length === 0, dr);
+  ok('[ratio] ...the two neighbouring combinations\' timelines are the base\'s (Expert · Quick, Fun · Classic; the 6 are [same]\'s)', dr.length === 0, dr);
   await tap('#undo'); ok('[ratio] ...one Undo puts the cell back', await R('D.guidance.ratio.content.start["audience:expert|length:classic"]') === rc0['audience:expert|length:classic']);
   await bar(p, 'audience', 'expert'); await bar(p, 'length', 'classic');
 

@@ -146,7 +146,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   `--only=test8i,test9b` runs some, `--core` the core set and `--changed` lists a round's files (below, "Levels"); one file at a time (two at once slow each other past
   their timings), and a file that crashed at its start runs once more. Each test drives the page over the local server (`tests/pw.js`'s
   `labUrl`; its `chromium` gives every page and context one navigation limit, `NAV_TIMEOUT_MS` 120 s, set there only: the page
-  reaches "load" in about 5 s: its late arrivals, the voice sets' and music's scripts among them, fold into one Editor redraw after it, `editor/shell.js`'s renderEditorLater) with real taps, drags and keys (Playwright with the installed Edge; `#probe` opens a handle on the page's state:
+  reaches "load" in about 5 s: its late arrivals, the voice sets' and music's scripts among them, fold into one Editor redraw after it, `editor/shell.js`'s renderEditorLater) with real taps, drags and keys (Playwright with the installed Edge; a check that measures a place waits for its owner's landing, polled every frame, never for things to look still between two time samples: `tests/pw.js`'s `tourLanded` (the tour's `tourScroll.landed`) and `tipPlaced` (a tip's `gdTip.placed`); `#probe` opens a handle on the page's state:
   `window.LAB`, the Lab's root, whose `run` runs code in the page's scope, where `D`, `P`, `ui` and `LAB` are) and prints PASS / FAIL per check. Never run the self-test and `run_tests.js`
   together: each slows the other past its limits.
 - **The self-test's runner is memory-safe** (`tests/runtest8.ps1`, its header): one walk at a time; the walk runs in slices

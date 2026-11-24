@@ -6,7 +6,7 @@
 // the seven scenes in Ask Azu's console; and the fixes: Azu beside the block (0 px over words), the mouth of a paused recorded line,
 // the wall's answers in the one order. MUTATE=1 node test9da.js runs it with the toast's Resume starting the tour again from the
 // start (the named checks turn red). The other half: test9db.
-const { chromium, labUrl } = require('./pw');
+const { chromium, labUrl, tourLanded } = require('./pw');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe');
 const OUT = path.join(__dirname, '..', '..', 'voicebench', 'out', 'azure-sonia-raquel');
@@ -39,9 +39,10 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   const inkOver = 'var m=ph.querySelector(".mascot").getBoundingClientRect(),a=0,w=document.createTreeWalker(scr,NodeFilter.SHOW_TEXT),n,rg=document.createRange();while((n=w.nextNode())){if(!/\\S/.test(n.nodeValue))continue;var cs=getComputedStyle(n.parentElement);if(cs.visibility==="hidden"||cs.display==="none"||cs.opacity==="0")continue;rg.selectNodeContents(n);[].forEach.call(rg.getClientRects(),function(r){var x=Math.min(r.right,m.right)-Math.max(r.left,m.left),y=Math.min(r.bottom,m.bottom)-Math.max(r.top,m.top);if(x>1&&y>1)a+=x*y})}Math.round(a)';
   for (const dark of [false, true]) for (const id of ['g1', 'g5', 'g7']) {
     await tourAt(id); await R(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true)`);
-    let last = null, same = 0; const t0 = Date.now(); while (Date.now() - t0 < 10000 && same < 3) { const y = await R('JSON.stringify([Math.round(ph.querySelector(".mascot").getBoundingClientRect().top),Math.round(scr.scrollTop)])'); same = y === last ? same + 1 : 0; last = y; await W(150); }
+    /* the tour's own landing, then Azu at its place (pw.js tourLanded, merge P6.8), then the measure */
+    const landed = await tourLanded(p, 15000);
     const o = await R(inkOver);
-    ok(`a. ${dark ? 'dark' : 'light'}, step ${id}: Azu points from beside the block, 0 px over any words`, o === 0 && await R('ph.querySelector(".mascot").classList.contains("pointing")'), o);
+    ok(`a. ${dark ? 'dark' : 'light'}, step ${id}: Azu points from beside the block, 0 px over any words (measured once the tour's scroll has landed)`, landed && o === 0 && await R('ph.querySelector(".mascot").classList.contains("pointing")'), { landed, o });
   }
   await R('stopTour();P.profile.mode="phone";renderAll(false)');
   // b. the mouth on a recorded line: at a pause it rests (the curves do not hold it open); under Reduce Motion it does not move

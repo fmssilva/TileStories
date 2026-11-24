@@ -18,7 +18,7 @@
 //   visit; its two Editor rows. [reduced motion] the glow without its pulse; the mascot beside the marker with no hop.
 // MUTATE=1: the set picked by its count, the old introduction, no room for the hero's words under a beat card, no mascot at the hero, the
 //   bubble's tail off the head, Guess the year at 8 s: the checks named [voice], [intro], [promise], [card], [tap here] and [guess] turn red.
-const { chromium, labUrl } = require('./pw');
+const { chromium, labUrl, tipPlaced } = require('./pw');
 const { bar } = require('./bar');
 const fs = require('fs'), path = require('path');
 const url = labUrl('#probe');
@@ -161,7 +161,7 @@ const url = labUrl('#probe');
   // ---------- [tap here] the tail on the head ----------
   const tapHere = async (reduce) => {
     await R(base({ reduce }) + 'D.guidance.on=true;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guidance.pace=scopeFull("D.guidance.pace",5);G.gd.demo=false;gdChip(null);setOverlay("ask",false);setOverlay("menu",false);setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;gdAdvance(250);""');
-    await W(300); await R('var t0=gdNow();while(gdNow()-t0<40000){gdAdvance(250);if(G.gd.cur&&G.gd.cur.item.id==="tapmarker")break}""'); await W(1300);
+    await W(300); await R('var t0=gdNow();while(gdNow()-t0<40000){gdAdvance(250);if(G.gd.cur&&G.gd.cur.item.id==="tapmarker")break}""'); /* the tip's own landing (pw.js tipPlaced, merge P6.8: Azu's hop over, the tip placed from where Azu stands), then the measure */ await tipPlaced(p, 8000, 'tapmarker');
     /* the words: the words' button (an App tip carries Show less beside them, merge P3.5b7b, call 44 a; as test9ja reads them) */
     /* the test's own figure: the still picture's opaque pixels, as drawn (object-fit: contain); the head its top 40 %, middle 60 % */
     return R('var az=ph.querySelector(".azfab"),i=az.querySelector(".azstill"),r=i.getBoundingClientRect(),c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;var x=c.getContext("2d");x.drawImage(i,0,0);var d=x.getImageData(0,0,c.width,c.height).data,L=1e9,T=1e9,Rr=-1,B=-1;' +

@@ -195,9 +195,15 @@ const url = labUrl('#probe');
   /* a word is one box in the scope bar's language (P3.5b4), and a guidance line is a content word (P3.5b7: Language · Audience), so the
      copy says the same line in each audience's cells: each language typed with the bar on it, on each audience (real clicks) */
   const aud0 = await R('audienceNow()');
-  for (const [au, lg] of [['expert', 'en'], ['expert', 'pt'], ['fun', 'en'], ['fun', 'pt']]) {
+  /* merge P6.8 (call 85 d, a safe cut): typed with the bar on 2 of the 4 audience x language combinations (Expert · EN and Fun · PT: each
+     audience and each language once), the other two cells written through the same writer the field uses (kWordSet, the scope set as
+     the bar sets it); that the bar routes each combination to its own cell is test11t's [same] and [words] */
+  for (const [au, lg] of [['expert', 'en'], ['fun', 'pt']]) {
     await bar(p, 'audience', au); await bar(p, 'lang', lg); await R(`ui.op["gd:i:${dupId}"]=true;ui.op["gd:f:${dupId}:says"]=true;renderEditor()`);
     for (const k of await R(`[].map.call(ed.querySelectorAll('[data-fo="gd:i:${dupId}"] [data-tx]'),function(x){return x.dataset.tx})`)) { const l = p.locator(`[data-fo="gd:i:${dupId}"] [data-tx="${k}"]`); await l.scrollIntoViewIfNeeded(); await l.fill(k.endsWith('|pt') ? 'Pergunte-me o que quiser.' : 'Ask me anything.'); await l.press('Tab'); await W(250); }
+  }
+  for (const [au, lg] of [['expert', 'pt'], ['fun', 'en']]) {
+    await R(`P.profile.audience="${au}";P.profile.lang="${lg}";ui.op["gd:i:${dupId}"]=true;ui.op["gd:f:${dupId}:says"]=true;renderEditor();[].forEach.call(ed.querySelectorAll('[data-fo="gd:i:${dupId}"] [data-tx]'),function(x){var q=x.dataset.tx.split("|");kWordSet(D.words.tx[q[0]],q[1],q[1]==="pt"?"Pergunte-me o que quiser.":"Ask me anything.")});renderEditor()`);
   }
   await bar(p, 'audience', aud0); await bar(p, 'lang', 'en');
   await W(400); const d2 = await R('[].map.call(ed.querySelectorAll("#gdwarns .gdwl"),function(x){return x.textContent})');

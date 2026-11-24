@@ -11,7 +11,7 @@
 // Edited in Guidance and its links open the group and the cue; the old names (D.card.hints.on, D.card.ctl.locate.label) are Guidance's values.
 // 6. Every new row's demo, the words and their owners, the old timers gone. 7. The two new scenes in Ask Azu's console.
 // MUTATE=1 node test9h.js runs it with the cues past the one-at-a-time gate: the checks named [at once] turn red.
-const { chromium, labUrl } = require('./pw');
+const { chromium, labUrl, tipPlaced } = require('./pw');
 const url = labUrl('#probe');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -28,8 +28,11 @@ const url = labUrl('#probe');
     '["opening","tapmarker","askview","gbhint","tourof"].forEach(function(id){D.guidance.items[id].on=true});gdGroupById("inview").on=false;G.gd.demo=false;gdChip(null);';
   const opened = 'var o=gdVM("opening"),oe=gdEM("opening");o.shown=1;o.last=gdNow()-30000;o.end=gdNow()-21000;oe.shown=1;P.gdVisitor.visit.lastEnd=gdNow()-21000;var e=gdEM("tapmarker");e.done=true;e.by="card";';
   const fresh = async (extra, manual) => { await R(base + 'if(G.on)stopTour();setOverlay("ask",false);setOverlay("settings",false);setOverlay("menu",false);setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);' + `G.gd.manual=${!!manual};G.gd.rate=1;` + 'gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.touchAt=null;G.gd.actAt=null;G.gd.scrollAt=null;' + opened + (extra || '')); await W(150);
-    /* (round 11 review) the sheet may still be growing to its stop (184 px of 820 measured): wait until its height holds */
-    await until('var h=Math.round(scr.getBoundingClientRect().height),o=window.__t9sh;window.__t9sh=h;o===h', 3000); };
+    /* (round 11 review) the sheet may still be growing to its stop (184 px of 820 measured): wait until it has landed there: no
+       transition running on it and its height the same for three frames running (merge P6.8: polled each frame; two polls 60 ms apart
+       fell inside one frame of a slow page, and the rise read as landed at Peek's height) */
+    await R('window.__t9sh=null');
+    await p.waitForFunction(s => window.LAB.run(s), '(function(){var w=window.__t9sh||(window.__t9sh={n:0,h:-1}),h=Math.round(scr.getBoundingClientRect().height);if(scr.getAnimations().length||h!==w.h){w.h=h;w.n=0;return false}return ++w.n>=3})()', { polling: 'raf', timeout: 8000 }).catch(() => {}); };
   const CR = 'var px=function(c){var m=c.match(/[\\d.]+/g).map(Number);return{r:m[0],g:m[1],b:m[2]}},lum=function(c){return[c.r,c.g,c.b].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(a,v,i){return a+v*[.2126,.7152,.0722][i]},0)},cr=function(a,b){var x=lum(a),y=lum(b);return Math.round((Math.max(x,y)+.05)/(Math.min(x,y)+.05)*100)/100};';
   const look = CR + 'var q=ph.getBoundingClientRect().height/ph.offsetHeight,b=ph.querySelector(".gdbub:not(.gd-out)"),bt=b.querySelector("button[data-gdbub]"),cs=getComputedStyle(bt),lh=parseFloat(cs.lineHeight),lines=Math.round((bt.offsetHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/lh),B=gdPR(b),g=ph.querySelector(".gbtn"),ct=b.querySelector("[data-gdcta]");' +
     '[lines,cr(px(cs.color),px(getComputedStyle(b).backgroundColor)),gdOverWords(),g?gdOver(B,gdPR(g)):0,bt.textContent,ct?Math.round(ct.getBoundingClientRect().height/q):0,ct?cr(px(getComputedStyle(ct).color),px(getComputedStyle(ct).backgroundColor)):0,ct?ct.textContent:""]';
@@ -132,15 +135,15 @@ const url = labUrl('#probe');
     await fresh(`P.profile.mode="${(dark) ? 'dark' : 'phone'}";renderAll(true);`); await W(200);
     await p.locator('#ph .gbtn').click(); await W(250);
     const wi = await R('[].map.call(ph.querySelectorAll(".gbmenu [data-gbgo]"),function(b){return b.dataset.gbgo}).join()');
-    await p.locator('#ph [data-gbgo="how"]').click(); await until('!!(G.gd.cur&&G.gd.cur.item.id==="howto:wall")', 2000); await W(450);
-    /* (round 9) Azu's hop ended before its place is measured: the check read Azu mid-hop under load */
-    await until('var a=ph.querySelector(".azfab");!a||!a.getAnimations||!a.getAnimations().length', 2500); const l = await R(look); const az = await R('[!ph.querySelector(".gbmenu"),!!ph.querySelector(".gdring"),G.gd.cur&&G.gd.cur.pull,G.gd.az!=null]');
+    await p.locator('#ph [data-gbgo="how"]').click(); await until('!!(G.gd.cur&&G.gd.cur.item.id==="howto:wall")', 2000);
+    /* the tip's own landing (pw.js tipPlaced, merge P6.8: Azu's hop over, the tip placed from where Azu stands), then the measure */ 
+    const placed = await tipPlaced(p, 8000, 'howto:wall'); const l = await R(look); const az = await R('[!ph.querySelector(".gbmenu"),!!ph.querySelector(".gdring"),G.gd.cur&&G.gd.cur.pull,G.gd.az!=null]');
     ok(`On the wall (${dark ? 'dark' : 'light'}): the ✦ menu has it; one bubble (the menu closed), beside the nearest marker, Azu pointing, its ring; 2 lines, 7:1, 0 px over words or the ✦; the chip Open a card, 44 px, 7:1`,
-      wi === 'tour,ask,view,how,try,settings' && az.every(Boolean) && l[0] <= 2 && l[1] >= 7 && l[2] === 0 && l[3] === 0 && l[4] === await R('TXT("gd_how_wall")') && l[5] >= 44 && l[6] >= 7 && /^Open a card/.test(l[7]), [wi, az, l]);
+      placed && wi === 'tour,ask,view,how,try,settings' && az.every(Boolean) && l[0] <= 2 && l[1] >= 7 && l[2] === 0 && l[3] === 0 && l[4] === await R('TXT("gd_how_wall")') && l[5] >= 44 && l[6] >= 7 && /^Open a card/.test(l[7]), [wi, az, l]);
   }
-  await R('P.profile.mode="phone";P.profile.lang="pt";renderAll(true)'); await W(250); await until('var a=ph.querySelector(".azfab");!a||!a.getAnimations||!a.getAnimations().length', 2500); const lpt = await R(look);
+  await R('P.profile.mode="phone";P.profile.lang="pt";renderAll(true)'); await W(250); const placedPt = await tipPlaced(p, 8000, 'howto:wall'); const lpt = await R(look);
   // the tip's PT words: its word's cell for the audience now (a guidance word is a content word, Language · Audience, since merge P3.5b7)
-  ok('...in Portuguese: its words from Languages & Terms, 2 lines at most', lpt[4] === await R('wordFor(D.words.tx.gd_how_wall,"pt")') && /^Abrir um cartão/.test(lpt[7]) && lpt[0] <= 2 && lpt[2] === 0, lpt);
+  ok('...in Portuguese: its words from Languages & Terms, 2 lines at most', lpt[4] === await R('wordFor(D.words.tx.gd_how_wall,"pt")') && /^Abrir um cartão/.test(lpt[7]) && placedPt && lpt[0] <= 2 && lpt[2] === 0, lpt);
   await R('P.profile.lang="en";renderAll(true)'); await W(150);
   await p.locator('#ph .gdbub [data-gdcta]').click(); await W(400);
   const op = await R('[ui.view,ui.stop,!G.gd.cur||G.gd.cur.item.id!=="howto:wall",P.gdVisitor.used.card!=null,JSON.stringify(gdVisitOf(P.gdVisitor,"howto:wall"))]');

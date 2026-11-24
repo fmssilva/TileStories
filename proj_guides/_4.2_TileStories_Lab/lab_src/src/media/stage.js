@@ -27,9 +27,14 @@ function stageModel(m){if(STAGE.models[m.id])return STAGE.models[m.id];
 function stageTexture(src){if(STAGE.textures[src])return STAGE.textures[src];
   STAGE.textures[src]=stageLib().then(function(){return new Promise(function(res,rej){new STAGE.T.TextureLoader().load(src,function(t){t.colorSpace=STAGE.T.SRGBColorSpace;res(t)},null,rej)})})
     .catch(function(e){delete STAGE.textures[src];throw e});return STAGE.textures[src]}
-/* draw a scene through a camera into a host canvas (its own pixel size, at most 1024 px a side) */
-function stageDraw(cv,scene,cam){var R=stageRenderer(),w=Math.max(1,Math.min(1024,cv.width)),h=Math.max(1,Math.min(1024,cv.height));
-  R.setSize(w,h,false);R.render(scene,cam);var x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);x.drawImage(R.domElement,0,0,w,h,0,0,cv.width,cv.height);STAGE.renders++}
+/* draw a scene through a camera into a host canvas (its own pixel size, at most 1024 px a side). The renderer's buffer only grows (to
+   the largest host drawn so far) and each draw uses its bottom-left w x h corner (the viewport and the scissor): a resize reallocates
+   the drawing buffer, its multisampling and its framebuffer, which cost about a second a draw on a software GPU (merge P6.8, the slow
+   frames: a draw each spin or sweep tick, a host of another size each time). Unity: the RenderTexture per slot is made once */
+function stageDraw(cv,scene,cam){var R=stageRenderer(),w=Math.max(1,Math.min(1024,cv.width)),h=Math.max(1,Math.min(1024,cv.height)),c=R.domElement;
+  if(c.width<w||c.height<h)R.setSize(Math.max(c.width,w),Math.max(c.height,h),false);
+  R.setViewport(0,0,w,h);R.setScissor(0,0,w,h);R.setScissorTest(true);R.render(scene,cam);
+  var x=cv.getContext("2d");x.clearRect(0,0,cv.width,cv.height);x.drawImage(c,0,c.height-h,w,h,0,0,cv.width,cv.height);STAGE.renders++}
 /* a host near the view: on the phone and within a screen of the card's scroll (MEDIA_MAP §3 "lazy": a host drawn only as it nears the
    view, so a card with a 3D and a 360 costs nothing until the visitor scrolls to them) */
 function stageNear(host){if(!scr.contains(host))return true;var r=host.getBoundingClientRect(),b=scr.getBoundingClientRect(),h=b.height||1;return r.bottom>b.top-h&&r.top<b.bottom+h}

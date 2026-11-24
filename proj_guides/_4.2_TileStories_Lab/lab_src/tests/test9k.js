@@ -6,7 +6,7 @@
 // for every Fun item, with Why not now?'s words; Calm and Lively only; the Fun lane and the sixth visitor's timeline (Instant, in the
 // page); Guide › Mascot's link rows; the ✦ fix (0 px over words on the card past the hero); every new row's demo; the five scenes in Ask
 // Azu's console. MUTATE=1 node test9k.js removes the Fun kind's Solemn gate: the checks named [solemn] turn red.
-const { chromium, labUrl } = require('./pw');
+const { chromium, labUrl, tipPlaced } = require('./pw');
 const url = labUrl('#probe');
 (async () => {
   const t00 = Date.now();
@@ -120,7 +120,7 @@ const url = labUrl('#probe');
   const j3 = await until('!!(G.gd.cur&&G.gd.cur.item.id==="joke"&&!G.gd.cur.pull)', 5000);
   ok('...three more: another joke, the next least seen (they rotate)', j3 && await R('G.gd.cur.text===TXT("mascot_joke_3")'), await R('G.gd.cur&&G.gd.cur.text'));
   await fresh(FUN + 'var t=gdNow()-60000;P.gdVisitor.used.card=t;P.gdVisitor.used.view=t;gdSimAim("torreao");G.gd.movedAt=gdNow()-3000;');
-  await R('gdAdvance(3000)');
+  await R('gdAdvance(3000)'); /* the tip's own landing (pw.js tipPlaced, merge P6.8: Azu's hop over, the tip placed from where Azu stands), then the measure */ await tipPlaced(p, 8000);
   const pj = await R('var c=G.gd.cur;[c&&c.item.id,c&&c.text,TXT("ptj_torreao_1"),gdOverWords(),!!G.gd.az]');
   ok('{point}\'s joke when the Torreão settles in the middle: its own line, Azu beside it, 0 px over words', pj[0] === 'ptjoke:torreao' && pj[1] === pj[2] && pj[3] === 0 && pj[4], pj);
   await R('gdStop("test");gdSimAim("arcade");G.gd.movedAt=gdNow()-3000;gdAdvance(3000)');
@@ -206,15 +206,21 @@ const url = labUrl('#probe');
   // ---------- 8. the ✦ fix: on the card past the hero, the ✦ and Azu cover 0 px of words, at every scroll ----------
   await fresh('');
   await R('ui.view="main";ui.stop="full";renderPhone(false)');
-  const star = await R(`var out=[],H=scr.scrollHeight;for(var k=0;k<14;k++){scr.scrollTop=Math.round(700+k*(H-700)/13);fabLayer();var w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w){out.push(null);continue}var band=ph.querySelector(".ts-sheet__foot"),bt=band?gdPR(band).t:1e9,a=0;
+  /* the band is the card's foot band (card/chrome.js cardFoot, since the card's chrome moved onto the component registry): solid paper, a
+     space-2 above the highest of what floats at the foot. Words under a solid band are not seen, so a word is measured down to the band's
+     top (the guide's old .gbband faded over 20 px, which this check allowed for); the band must be solid and start a space-2 above the
+     ✦ and Azu (merge P6.8) */
+  const star = await R(`var out=[],H=scr.scrollHeight,gap=parseFloat(getComputedStyle(ph).getPropertyValue("--ts-space-2"))||0;for(var k=0;k<14;k++){scr.scrollTop=Math.round(700+k*(H-700)/13);fabLayer();var w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w){out.push(null);continue}var band=ph.querySelector(".ts-sheet__foot"),bt=band?gdPR(band).t:1e9,bc=band?getComputedStyle(band).backgroundColor.match(/[\\d.]+/g).map(Number):[],solid=!!band&&(bc.length<4||bc[3]>=0.99),clip=solid?bt:1e9,a=0;
       var mine=[].map.call(w.children,function(x){return gdPR(x)}).filter(function(r){return r.b>r.t});
-      scr.querySelectorAll("b,span,small,p,label,button,h1,h2,h3,h4,div,i,em,strong,a,li,td").forEach(function(x){if(x.children.length||!String(x.textContent).trim()||!gdSeen(x))return;var r=gdPR(x);r={l:r.l,t:r.t,r:r.r,b:Math.min(r.b,bt+20)};if(r.b<=r.t)return;mine.forEach(function(m){a+=gdOver(m,r)})});
-      out.push([Math.round(a),!!band,Math.round(bt),Math.round(Math.min.apply(null,mine.map(function(m){return m.t})))])}out`);
+      scr.querySelectorAll("b,span,small,p,label,button,h1,h2,h3,h4,div,i,em,strong,a,li,td").forEach(function(x){if(x.children.length||!String(x.textContent).trim()||!gdSeen(x))return;var r=gdPR(x);r={l:r.l,t:r.t,r:r.r,b:Math.min(r.b,clip)};if(r.b<=r.t)return;mine.forEach(function(m){a+=gdOver(m,r)})});
+      out.push([Math.round(a),solid,Math.round(bt),Math.round(Math.min.apply(null,mine.map(function(m){return m.t}))),gap])}out`);
   const seen = star.filter(Boolean);
-  ok('The ✦ fix: on the card past the hero, at 14 scroll positions, the ✦ and Azu cover 0 px of visible words (a band of the card\'s paper behind them, from above them to the foot)', seen.length >= 10 && seen.every(s => s[0] === 0 && s[1] && s[2] + 20 <= s[3]), star);
+  ok('The ✦ fix: on the card past the hero, at 14 scroll positions, the ✦ and Azu cover 0 px of visible words (a solid band of the card\'s paper behind them, from a space-2 above them to the foot)', seen.length >= 10 && seen.every(s => s[0] === 0 && s[1] && s[2] + s[4] <= s[3] + 0.5), star);
   await R('cuePlace("ba")'); await W(900); await R('fabLayer()');
-  const capState = await R('var w=ph.querySelector(".gbtn-wrap:not(.intour)"),band=ph.querySelector(".ts-sheet__foot"),go=[].filter.call(scr.querySelectorAll("*"),function(x){return/^Go to this part/.test(x.textContent.trim())}).pop();if(!w||!go)null;else{var g=gdPR(go),bt=band?gdPR(band).t:1e9;[g.t>=bt||gdOver(g,gdPR(w.querySelector(".gbtn")))===0,Math.round(bt),Math.round(g.t),scr.style.paddingBottom]}');
-  ok('...round 6\'s capture (Media, a Before / After in view): "Go to this part ›" is never under the ✦ (under the band, or clear); the card\'s foot grows by the band', !!capState && capState[0] && parseInt(capState[3]) > 110, capState);
+  /* round 6's capture read the Media part's "Go to this part ›" link under the ✦; the reference card has no such link since its blocks
+     were redrawn (an Actions button with no words of its own), so every word seen there is read (merge P6.8) */
+  const capState = await R('var w=ph.querySelector(".gbtn-wrap:not(.intour)"),band=ph.querySelector(".ts-sheet__foot"),g=w&&w.querySelector(".gbtn");if(!w||!g)null;else{var bt=band?gdPR(band).t:1e9,G1=gdPR(g),a=0,n=0;scr.querySelectorAll("b,span,small,p,label,button,h1,h2,h3,h4,div,i,em,strong,a,li,td").forEach(function(x){if(x.children.length||!String(x.textContent).trim()||!gdSeen(x))return;var r=gdPR(x);r={l:r.l,t:r.t,r:r.r,b:Math.min(r.b,bt)};if(r.b<=r.t)return;n++;a+=gdOver(G1,r)});[a===0,Math.round(bt),n,scr.style.paddingBottom]}');
+  ok('...round 6\'s capture (Media, a Before / After in view): no word seen under the ✦ (under the band, or clear); the card\'s foot grows by the band', !!capState && capState[0] && capState[2] > 10 && parseInt(capState[3]) > 110, capState);
   await R('ui.view="main";ui.stop="closed";renderPhone(false)');
   ok('...on the wall: no band', await R('!ph.querySelector(".ts-sheet__foot")&&!scr.style.paddingBottom'));
 
