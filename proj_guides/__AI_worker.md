@@ -19,125 +19,114 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P6.8 (the last FULL reds: the 4 lines, the slow frames, the 360 after the 3D; the safe cuts), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P7.0 (One Lab: the inventory and the archive plan, one README and structure guide, the handoff, _4.1.7 v1), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- P6.7 (07f8d84) brought 26 of the FULL tier's 41 reds to green and fixed three real bugs. Its report is in the merge plan's entry 84 and in `scratchpad\p67\` (`reds.md`, `HANDOFF.md`, `probe1.txt` to `probe6.txt`). Read them first.
-- The developer then made call 85. Read it with calls 83 and 84.
+- P6 is closed. P6.7 and P6.8 brought the FULL tier's reds to green (17f8c03): each red passes alone, and the core is at 38 of 38.
+- One file stays red: test9x [tap here]. Leave it as it is. It waits on a guide design question the Architect is studying.
+- The developer made call 87. Read it with call 85 and §1 to §3 of the merge plan.
 
 **The PC (call 77 c, read first):** this is a 16 GB laptop, and the developer had to restart it twice when test runs grew to 8 GB.
 - One heavy process at a time: one Edge or Playwright run, never two.
 - Every self-test goes through `tests/runtest8.ps1`, with its memory guard.
 - Before every timed run, check that free memory is over ~3 GB and the CPU is under ~40 %.
-- If a run gets close to its guard, stop it and say so. Do not wait it out.
 
-**This round adds no designs.** It turns the last 15 reds green, so that P7 starts with the FULL tier green.
+**P7 · One Lab** (merge plan §3): archive the old Labs; one README and structure guide; the handoff; `_4.1.7` v1. Its goal: one link, one source, one test suite. This round, P7.0, is mostly docs. It touches `src/` only for B below.
 
-### A · The 4 lines (call 85 a: approved)
-1. P6.6's intro stride gave the Ribeira tour's 3D and 360 steps new intro lines in EN and PT: 4 lines, with no recording in the two Azure sets.
-2. **Approved spend: these lines only,** in Ryan · Duarte and Sonia · Raquel. That is 8 Azure renders, about 400 characters.
-   - Before you render, list the lines `voicebench/render.py` would render, with their characters, and write the list in `p68\render_plan.txt`.
-   - If the list holds more than 8 renders or more than 600 characters, stop and report it. Render nothing.
-   - No other generation: no ElevenLabs, no images, no other lines.
-3. Pack the sets again (`voicebench/pack.py`). Then test10m, test10n, test10p, test10q and test9x [voice] must pass alone.
-4. Never print or copy the keys. `render.py` reads them from where it already does.
+### A · The inventory and the archive plan (proposed, not moved)
+1. **List every old Lab, page and folder** that the one Lab replaces, with its size, what it was, and whether anything still reads it (a test, `build.py`, `tools/publish.py`, a doc link, a memory note's path). Include at least:
+   - W: `proj_guides/_4.1.2_Prototype`, frozen at its link;
+   - `proj_guides/_3.0_POI_Card_Prototypes`;
+   - the old pages at the root of `proj_guides/_4.2_TileStories_Lab/`:
+     - `Block Components Lab.html`, `Main.dc.html`, `Premium_v5.dc.html`, `Story.dc.html`, `StoryEditor.dc.html`, `TileStories Card v5 ...`, `TileStories Card v6 ...`, `Words on the Hero.html`, `Locate Button Study.html`;
+     - `v6/`, `lab_r1tmp/`, `canvas.json`.
+2. **For each one, propose:** keep, move to one archive folder, or delete. Give the reason, and say what in the repo must change with the move (links, paths).
+   - Write the list in `p70\ARCHIVE_PLAN.md`, as a table.
+   - **Move nothing and delete nothing.** The developer decides, and the Architect moves with `git mv`.
+3. Nothing you propose may break a test, the build or the publish.
 
-### B · The slow frames (call 85 b)
-1. **Find what makes the page slow.** With the card's 3D or 360 in view, the headless page runs at 1–3 fps, and under 1 fps on the Lisbon panorama. P6.7's probe 5 showed that turning off backdrop-filter, hiding the canvases, or Calm doesn't change it.
-   - Trace one slow frame (Chrome's performance trace through Playwright, or a `PerformanceObserver` on long tasks).
-   - Name the owner of the cost.
-   - Fix it there if the fix is in the Lab. A visitor on a slow phone would feel the same frames.
-2. **The placement checks wait for the tour's own landing:** test9da, test9sf, test9sg, test11g, test9h, test9v and the wall bubbles in test9f, test9g, test9k and test9x [tap here].
-   - Each check waits for the event the tour sends when its scroll has landed, if there is one, and then measures. If there isn't one, add it at the tour's owner (`guide/autotour.js`, or wherever its scroll ends).
-   - A check that is still red after the landing is a real bug. Fix it at its owner: Azu's place, or `gdSolve`'s choice for the bubbles.
-3. **test12a [360]:** the 360's full screen never reports ready after the 3D's full screen. See `media/stage.js`, fix it at its owner, and say what held it.
-4. **test9f's 15-minute scene:** "Tap a marker" never shows. Find out why and fix it at its owner.
+### B · The Lisbon panorama's test speed (call 87 b)
+- With the Lisbon panorama in view, the headless tests run at about 2 fps: software WebGL rasterises the world's 2D canvas at each present.
+- Launch the tests' Edge with `--disable-accelerated-2d-canvas` at the one place the tests launch it (`tests/pw.js`, or wherever they all start), and in the self-test's launch.
+  - Measure the fps before and after, with the Lisbon panorama, the 3D and the 360 in view.
+- Then run the core tier once (`node run_tests.js --core`), and the full self-test once, each alone. Both must stay green, apart from test9x [tap here].
+- If the flag turns anything red, find out why before you keep it.
 
-### C · The quiz showcase at the written tour's end (call 85 c)
-- The quiz showcase is 499 px tall against 424 px of room above the What next? panel.
-- **Decision: the showcase's head must be in view,** its question and its answers whole, above the panel. The rest of the quiz may run under it, reached by scrolling.
-- Change where the tour stops, at its owner. Change test9v [written] to say this, with the reason (call 85 c).
-- Captures, before and after: the end of the written tour, in Premium and Playful, light and dark, PT at text L.
+### C · One README and one structure guide
+1. **The Lab README** (`lab_src/README.md`) becomes the one entry:
+   - what the Lab is;
+   - its link (https://claude.ai/artifact/KcnbsjhVrekYqyr43C2TKh);
+   - how to build, serve, test (the tiers, the guarded runner, `tests/local_paths.txt`) and publish;
+   - where each domain lives.
+   - Cut what is history. The merge plan keeps the history.
+2. **`PROTOTYPE_STRUCTURE.md`** is the one structure guide: the layers, the domains and their owners, the build checks.
+   - Check that it matches the tree today, every folder and every check `build.py` prints.
+   - Remove what it says about old Labs.
+3. **Other READMEs or guides** that repeat these (in `_4.2_TileStories_Lab/`, `voicebench/`, `tests/`): keep each one only for what is its own, and link to the one entry for the rest.
 
-### D · The safe cuts (call 85 d)
-Only these four. Each one names what still covers the cut part, in a comment at the check:
-- test11t [pace] / [ratio]: re-sim on 2 combinations instead of 5. The 6 are covered by [same].
-- test9db: press one row per foldout, and check the rest with `rowDemoOf`. Covered by test9n's NO DEMO and the self-test. Do the same in test9dc if it shares the code.
-- test9ja: 2 of its 4 audience × language combinations. Covered by test11t [same].
-- test9v: press the demo button on 3 rows only. Covered by the test9n / test9db demos.
+### D · The handoff
+- Write `proj_guides/_4.2.1_Handoff.md` for a new chat that continues this Lab, in the shape of `_4.1.13_Handoff.md` (which was for W). Cover:
+  - what the project is;
+  - where everything is;
+  - how the work is done (the Architect and builder rounds, the briefs in `__AI_worker.md`, the review pages in `design_review/`, the tiers, the PC's limits);
+  - the state today;
+  - what comes next.
+- Mark `_4.1.13_Handoff.md` as replaced by it, at its top, in one line.
 
-Leave test12j as it is (call 83 a). Make no other cut. Give each file's time before and after.
+### E · `_4.1.7` v1
+- `_4.1.7_App_Design_System.md` says it is version 1 and that `core/theme.js` holds its values.
+- Check that every token, look and size it names matches `core/theme.js` and `src/components/` today, after P3 to P6. Read the values; do not guess.
+- List each difference in `p70\DS_DIFF.md`. Fix the doc where the Lab is the approved value. Flag, without changing it, any place where the doc holds a value the developer approved and the Lab doesn't.
 
-**Out of this round:** new designs; Unity; P7.
+**Out of this round:** moving or deleting files (A is a plan); new designs; the guide's Azu (the Architect's study); Unity.
 
 **The model:**
-- `_4.2_Lab_Merge_Plan.md`: §5, calls 16, 17, 64 to 85;
-- `scratchpad\p67\` (`reds.md`, `HANDOFF.md`, the probes).
+- `_4.2_Lab_Merge_Plan.md`: §1 to §3, and §5 calls 1 to 87;
+- `_4.1.13_Handoff.md`.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan:** `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.18.0.
+- **The two maps:** `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md`.
 
 **Setup:**
-- `python build.py` must show every check at 0. The ratchets only go down.
-- **No git writes** of any kind: no add, commit, stash, worktree, reset, restore or checkout, even with no paths. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p68\`.
+- `python build.py` must show every check at 0.
+- **No git writes** of any kind: no add, commit, stash, worktree, mv, rm, reset, restore or checkout, even with no paths. The Architect reviews and commits.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p70\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
-  - For "before" captures, serve a `git archive` of HEAD on 8644.
   - Stop every server you start, by its pid. Never stop a process you did not start.
-- **No other test run shares the PC this round.**
-- **Captures:** take them after the entrance motion has settled.
 - Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
 - If you watch a run with tail or a loop, stop it before you hand back.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md`, step 5.
 - `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases, the lowest owner.
 - The Lab README, "Levels" (the guarded runner).
 
 WORKER MODEL: Opus, effort High.
-- **Shared ground:** `card/`, `blocks/`, `components/`, `core/`, `world/`, `media/`, `editor/`, `guide/`, `mascot/`, `tests/`, `tools/`, `voicebench/`, `build.py`.
-- **Budget:** one round. If it runs low, stop at a green point and write `p68\HANDOFF.md`, with the files left.
-- **Order of work:** A first, then B.1, then B.2 to B.4, then C, then D.
+- **Budget:** one round. If it runs low, stop at a green point and write `p70\HANDOFF.md`.
+- **Order of work:** B first (its runs take the longest), then A, C, D and E while nothing else runs.
 
-SUBAGENTS: read-only only (Sonnet).
+SUBAGENTS: read-only only (Sonnet). They may help with A's inventory and E's comparison.
 
 WHAT (acceptance):
-1. **The 15 reds of P6.7 pass alone.** If any can't, it is in `p68\reds.md`, with what holds it and the next step.
-2. **The slow frame's owner is named,** and fixed if the fix is in the Lab. Give the fps before and after with the 3D, the 360 and the Lisbon panorama in view.
-3. **The quiz showcase's head is in view** at the written tour's end.
-4. **The four cuts are made,** each naming what covers it, with the times before and after.
-5. **Docs:**
-   - EDITOR_INDEX, if a node changed;
-   - PROTOTYPE_STRUCTURE;
-   - README;
-   - the merge plan's "P6.8 done";
-   - the tracker.
-
-LOOK:
-- C's captures;
-- any real bug's fix that changes what the visitor sees, before and after.
-
-Use Premium and Playful, light and dark, PT at text L, and the Editor on its dark skin.
+1. **`p70\ARCHIVE_PLAN.md`:** every old Lab, page and folder, with a proposal, a reason and what must change. Nothing moved.
+2. **The flag is in,** with the fps before and after. The core and the self-test are green, apart from test9x [tap here].
+3. **One README and one structure guide,** matching the tree. The other READMEs keep only what is their own.
+4. **`_4.2.1_Handoff.md`** is written, and `_4.1.13` points to it.
+5. **`_4.1.7` v1** matches the Lab, or lists each difference in `DS_DIFF.md`.
+6. **The merge plan's "P7.0 done"** and the tracker.
 
 TESTS. One run at a time, each under the guard:
-- each of the 15, alone;
-- each file you cut, alone;
-- the core tier once at the end (`node run_tests.js --core`);
-- the full self-test, once at the end (`runtest8.ps1` with no `-tabs`), with its time and each walk's peak.
+- the core tier once;
+- the full self-test once, with its time and each walk's peak.
 
-Use real input where there is a screen. Leave no run going when you hand back. Send ONE final report.
+Send ONE final report.
 
 Final report:
-- the 4 lines: what was rendered, its characters, and the five voice files' results;
-- the slow frame: its owner, the fix, the fps before and after;
-- the table of the 15: what held each, and what was done in one line;
-- the real bugs, each in 2 lines;
-- the cuts, with the times before and after;
-- the files changed;
-- the captures' paths;
-- the test counts, the core's result, and the self-test's time and peaks;
+- the archive plan's table;
+- the flag: the fps before and after, the core's result and the self-test's;
+- the docs changed, each in one line;
+- DS_DIFF's flagged differences;
 - the decisions, each with its options and your recommendation;
 - anything open;
 - the round's time, and how much of it was tests;
