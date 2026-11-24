@@ -19,147 +19,88 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P8.0 (a livelier Azu: the gesture library and the director, procedural look-at and lean, the live 3D Azu in the tips), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P8.0b (one mascot source: the 3D models; the 2.5D tile and the Tile of light removed), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- P7 is closed (P7.1, call 90): one Lab, the archive with its README, test9x by round 19.7's rule, Atkinson 500.
-- P8 makes Azu livelier, with **gestures as components** (call 89). The model is `proj_guides/_3.9_Azu_Alive_Study.md`: read all of it. This round is its §8 P8.0, the foundation the later rounds stand on:
-  - P8.1: the placement gestures;
-  - P8.2: expression;
-  - P8.3: attention, the insistence ladder;
-  - P8.4: review.
-- Read call 89 and the calls before it in the merge plan.
+- P8.0 is committed (90c2ac0, call 92): the gesture library and the director, the look-at and the lean, the live 3D Azu in the tips, 7.1 › Gestures, and the nav bar at 500.
+- The developer made call 93. Read it, and call 92.
+  - (a) The nav bar's gap is approved as built.
+  - (b) **Azu has one source: the 3D models.** The 2.5D tile (the SVG drawing) and the Tile of light (the shader tile) are removed. The model's still picture (its thumbnail) is the one fallback wherever the 3D does not draw.
+- This is a short cleanup round, so that P8.1 to P8.3 design gestures for the 3D models only.
 
 **The PC (call 77 c):** this is a 16 GB laptop.
 - One heavy process at a time.
 - Every self-test goes through `tests/runtest8.ps1`.
 - Free memory over ~3 GB and the CPU under ~40 % before each timed run.
 
-### A · The gesture record and the library (`mascot/gestures.js`)
-1. **One record per gesture,** with the fields of the study's §4: id, name, family, what it does (a clip or a procedural pose; travel; scale ≤ 1.25; sound; haptic; duration), under Calm, under Reduce Motion, its budget (most per place, cooldown, may play while the visitor reads), and its Unity key (the Animator trigger, an IK goal, the layer).
-2. **Make it uniform with the effects library** (`core/effects.js`, memory "prefer uniform patterns"). Its records already carry `calm`, `reduced`, `still` and `cost`, and they name a motion kind.
-   - Use the same field names where the meaning is the same.
-   - The gestures read `services/motion.js`: add a motion kind for them if none fits (the "mascot" kind the study names is not in `MOTION_KINDS` today; say what you add).
-   - Say whether a gesture could be an effects kind instead of its own library, and recommend one. Build the one you recommend if it is no bigger.
-3. **This round's records** are only the gestures that play today or that this round adds:
-   - look at, lean (Placement);
-   - point, wave, think (Expression, today's clips).
-   - The others come with their rounds. Do not list gestures that cannot play.
-4. **The data lives in the Guide domain** (`D.guide`, at its lowest owner). It is one library for every audience: the audience's gain comes from the liveliness (`guideLife()`: Lively or Calm), not from per-audience copies.
+### A · Remove the two 2D sources
+1. **Delete what only they use:**
+   - `mascot/azu2d.js` and its CSS: the SVG drawing `MASCOT` and `AZ_ART`;
+   - the Tile of light's shader in `mascot/azu-gl.js` (its forms by state, the holographic cube);
+   - `mascot/tile-styles.js` (glaze, pattern, corners);
+   - the Editor rows that pick them: Mascot source / Style, the tile's looks.
+   - Every caller of `MASCOT` (`card/states.js`, `guidance/present.js`, `guidance/service.js`, `guide/tour.js`, `world/guide-button.js`, `mascot/mouth.js`, ...) then uses the model's still (`mascotStill()`) or the live canvas.
+2. **Keep what the 3D uses, at its lowest owner.** `azu-gl.js` also holds the **peek** (Azu rises from behind the block being told) and the **walk to the wall** (`azWalk`). The 3D draws into both (`az3dPlace` hosts `.azpeek-in` and `.azwalker`).
+   - Move them to their own modules in the mascot domain, unchanged in behaviour. Name the modules.
+   - Check every other use of `azu-gl.js` the same way before deleting anything: list each function, whether it is kept, moved or deleted, and why.
+3. **`D.guide.azuStyle` goes.** The character per audience (`mascot/size.js`'s `azCharOf` / `azCharSet`, the scope declarations in `core/scope.js`) becomes the model per audience (`D.guide.azuModel`). Mascot Off stays as it is (`guideSetting("mascot")`).
+4. **The fallback:** wherever the 3D does not draw (the self-test, `file://`, three.js or WebGL failing, the model still loading), the host shows the model's still picture, not the SVG. Check the guide's figure, the peek, the walker, the ✦'s Azu, the dock and the tips.
+5. **Words:** the Editor's help, the guides (`_3.7`, `_3.9` §1, `_4.1.7`, `_4.2.1`, the maps) and the README no longer offer the 2D sources. Where a guide records the decision, one line: "the 2D sources were removed in call 93". Leave history to the commits.
 
-### B · The director (`mascot/director.js`)
-- `may(id, ctx)` answers whether a gesture plays now, and if not, why. `play(id, ctx)` plays it through the director. It keeps the study's §6 rules:
-  - one moving thing at a time;
-  - nothing moves while the visitor reads, except the Placement family and pointing;
-  - the budget per place, and the cooldown;
-  - any touch on the phone cancels a gesture in play;
-  - Calm and Reduce Motion use the record's substitute, read from `services/motion.js`;
-  - the audience's gain (Lively larger and more often, Calm smaller and rarer).
-- Today's callers start their gestures through it: the tour's point, the wave at the tour's start, think while the answer comes. Each keeps how it looks today.
-- **Fire an event per decision** (played, or skipped with its reason). The tests and the Editor read it.
-- "The visitor reads" needs one definition. Name the signal you use (the words on screen with no voice, a scroll in the last N s, ...) and why.
+### B · Small fixes from P8.0's review (folded in)
+1. **Two different "Calm"s sit side by side in 7.1 › Gestures:** "Calm's gain" (the mascot's liveliness) and "Under Calm" (the motion level). Name them so they cannot be confused: for example "When the mascot is Calm (liveliness)" and "At the motion level Calm".
+   - Check that the angle is not reduced twice by mistake. `azu3d.js:115` multiplies the raw angle by `gain.size`, then clamps it at `gestureMay`'s `o`, which `director.js:52` already scaled by `gain.size`. Say whether the double scaling is meant; if not, apply it once.
+2. **test12k failed one check in 1 of 4 runs alone** (17/1 through `run_tests.js --only=test12k`; 18/0 three times run directly). Find which check, and make it wait for its own event, not a time.
+3. **The 7.1 node's subtitle** in `editor/tree.js` gains "gestures", with EDITOR_INDEX in step. The Architect already added the gestures to 7.1's row; you change the subtitle in both, and test10x stays green.
 
-### C · Procedural look-at and lean (`mascot/azu3d.js`)
-- **After the mixer, pose the bones from code:** the head turns toward a target, and the body leans. Each is clamped (start at ±30° yaw, ±20° pitch, ±12° lean), eased, and layered on the clip, never replacing it.
-- **The targets:**
-  - during a tour, the block or part being told (the one the figure points at);
-  - for ~1.5 s, a thing the visitor taps on the phone;
-  - else the visitor (facing front).
-  - The target is a point on the phone, turned into the camera's angles.
-- **Every model:** the built-in models name the bones `head` and `body`; the soldier maps them through `mixamorig:Head` and `mixamorig:Spine` (`proj_guides/mascote/3d/rig_meshy.py`). Read the names from each GLB, don't guess them. A model without a head bone does no look-at, and the 3D model row says so.
-- **Calm:** smaller angles. **Reduce Motion:** the pose is set without easing, no follow while the target moves.
-- **The Tile of light and the 2.5D tile** keep today's 2D lean (`data-gdlean`). Say in one line what look-at means for them, and build it only if it is small.
-- **Unity:** `LateUpdate` bone rotations, or Animation Rigging's Multi-Aim, clamped. Name it in the record's Unity key and in the code comment.
-
-### D · The live 3D Azu in the tips (study §7)
-- `Azu3D` keeps one canvas, which moves to the active host: the tour's figure, the peek, the walker, and now the tips' figure (`.azfab` on the wall and the tip's own figure).
-  - The hosts are never shown at once. Check this, and say what happens if two ask at the same moment.
-- **The still PNG (`mascotStill()`) stays only where Azu does not act:**
-  - the hero's row;
-  - the What next? pill;
-  - the tour's end card;
-  - the You screen's avatar;
-  - the gblock.
-  - List each `mascotStill()` use in a table: live or still, and why.
-- **test9x measures the figure's opaque pixels from the still** (`.azstill`). With the live canvas, it must measure the pixels that show: the canvas (its drawing buffer is kept) or the still. Keep its 4 px rule and its MUTATE.
-- **The self-test does not load the 3D** (`isSelfTest`), so the still stays there. Say whether any self-test walk changes.
-
-### E · The Editor: 7.1 The mascot › Gestures
-- **A new foldout in 7.1 The mascot, beside Liveliness.** The library is its accordion, edited in place (memory "edit in place": the collapsed rows are the table, with no summary table). Each gesture's row:
-  - its name and family;
-  - what it does;
-  - its Calm and Reduce Motion forms;
-  - its budget;
-  - its Unity key;
-  - a ▶ that plays it on the guide's Azu. The ▶ goes through the director, with a demo flag that lifts only the budget and the reading rule.
-- **Passive signals, with no click:** under each gesture, what does not play now and why, for example "Under Reduce Motion: a still pose" or "The model has no head bone: no look-at".
-- **The 3D model's Play a clip row stays** (it checks the model's contract). Say whether it should fold into the library, and recommend one.
-- **EDITOR_INDEX** is the Architect's. Send the 7.1 row's new words in the report, and do not edit the file.
-
-### F · The nav bar's labels at 500 (call 91 a)
-- The bottom nav bar's labels draw at 600 in the Lab; the developer set them at Medium (500) everywhere, as `_4.1.7` says. Change the Lab to 500. The chosen tab keeps its own weight (say what it is).
-- Add a minimum gap between two labels, a token, so they never touch. Today Playful, PT, text L shows "HistóriasMultimédia". Name the token and its value.
-- Before and after captures of the nav bar: Premium and Playful, light and dark, PT and EN, text M and L. Run the font and nav tests (test10v, test10w, test11c).
-- Unity (out of this round): write in `_4.1.7` that its USS moves to the Medium face.
-
-**Out of this round:**
-- the placement solver's new places (edge lean, sit on a block, hop over: P8.1);
-- the Gesture row, the Secret, celebrate and shrug (P8.2);
-- the Request step, the ladder and the knock (P8.3);
-- new clips in Blender;
-- any voice render;
-- Unity;
-- the FULL tier.
+**Out of this round:** the placement gestures (P8.1); new gestures; new clips; Unity; the FULL tier.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md` (the one entry), `EDITOR_INDEX.md`, `LANG_MOTION_MAP.md` (motion), `COMPONENT_MAP.md`.
-- **New modules** go where `PROTOTYPE_STRUCTURE.md` says the mascot domain lives, and the map names them.
+- **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (the 7.1 row: the subtitle only; send any other change in the report), `COMPONENT_MAP.md`, `LANG_MOTION_MAP.md`.
 
 **Setup:**
 - `python build.py` must show every check at 0.
-- **No git writes** of any kind: no add, commit, stash, worktree, mv, rm, reset, restore or checkout. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p80\`.
+- **No git writes** of any kind: no add, commit, stash, worktree, mv, rm, reset, restore or checkout. Delete files with the shell, not git. The Architect reviews and commits.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p80b\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
-WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
-- **Order of work:** A and B first (the data and the rules), then C, D, E.
-- **Budget:** one round. If it runs low, stop at a green point and write `p80\HANDOFF.md`.
-
-**THE LOOK (design gate, memory "math and eye"):**
-- **A capture strip** of the explorer model (the default) and the soldier (its Mixamo bones): looking at a block on the left, on the right, above, and at a tap. Mark each strip with its target point.
-- **A tip on the wall,** before (the still) and after (the live figure), in Premium and Playful, light and dark.
-- **The 7.1 Gestures foldout,** collapsed and with one gesture open.
-- Judge each one yourself: does the head turn read as looking at the thing? Is the turn too much, or too little to see? Tune the clamps to what reads, and say the values.
+WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet). One may map the 2D sources' uses before you delete.
 
 WHAT (acceptance):
-1. **The library and the director exist.** Today's point, wave and think go through the director and look as they did.
-2. **Look-at and lean play on the 3D models,** clamped and layered on the clips, with their Calm and Reduce Motion forms.
-3. **The tips' Azu is the live 3D** where Azu acts, and the still where it doesn't, with the table.
-4. **7.1 › Gestures** is edited in place, with each ▶ and the passive signals.
-5. **Each feature's Unity path** is named in its record and its comment.
-6. **The merge plan's "P8.0 done"** and the tracker.
+1. **No code, row or word offers the 2.5D tile or the Tile of light.**
+   - A grep for `MASCOT`, `AzuGL`, `azu2d`, `azuStyle` and "Tile of light" in `src/` and the live docs finds nothing (the commits and the merge plan's calls keep the history).
+2. **The peek and the walk work as before** with the 3D model.
+3. **The fallback is the model's still picture** everywhere the 3D does not draw.
+4. **B's three fixes are in.**
+5. **The merge plan's "P8.0b done"** and the tracker.
 
-TESTS. One run at a time, each alone (memory "Lab tests must stay short": the round's own files):
-- **A new Azu file** (the next free name after `test12j`, in `tests/README.md`'s form), with MUTATE:
-  - [director]: each rule, turned red by a mutation that removes it. That covers one at a time, the reading lock, the budget, the cooldown, a touch cancelling, the Calm and Reduce Motion substitutes, and the gain.
-  - [look]: the head bone's angles point at the target within the clamp, the body's lean likewise, and under Reduce Motion no easing.
-  - [host]: the live canvas in the tip's figure while a tip shows, the still on the hero's row, never two hosts at once.
-  - [editor]: the foldout's rows, a ▶ that plays (the event fired), a passive signal that matches the state.
-- **test9x and test9da:** the tip's figure and Azu beside the block.
-  - If test9da passes its 300 s limit, split it by its own sections: the contrast and the scenes go into a new file, keeping every check.
-- **The full self-test once** at the end, with its time and its peaks.
+**Captures:**
+- the peek and the walk, before and after;
+- the guide's figure under the self-test's fallback (the still), before and after;
+- 7.1 The mascot's top rows, before and after.
+
+TESTS. One run at a time, each alone:
+- **The ~20 files that read the 2D sources:** test8j, 8q, 8s, 8w, 8x, 8y, 8z, 9a, 9b, 9da, 9e, 10c, 10f, 11h, 11i, 11j, 11k, 11l, 11p, 12k.
+  - A check of the 2D sources alone is deleted, and the README says so.
+  - A check that used them as the default source now reads the 3D model or the still.
+  - A test file whose every check was about the 2D sources goes, and its catalogue entry with it.
+  - List each file: kept, changed or deleted.
+- test10x (the index parity).
+- test12k, five times through `run_tests.js`.
+- **The full self-test once,** with its time and peaks. The guide walk will lose rows: say how many, and that each was a 2D row.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
-- the files changed;
+- the files changed and deleted;
+- the table of `azu-gl.js`'s functions (kept, moved, deleted);
+- the tests table;
 - the captures' paths;
-- the test counts, and the self-test's time and peaks;
-- the 7.1 row's new words for EDITOR_INDEX;
-- the decisions, each with its options and your recommendation (the effects kind or own library; the reading signal; Play a clip; the 2D sources' look-at);
+- the self-test's time and peaks;
+- the decisions, each with its options and your recommendation;
 - anything open;
 - the round's time;
 - one commit message.
