@@ -19,13 +19,18 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P6.6 (closing P6: the reach table and the demo card complete; the small fixes), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P6.7 (the FULL tier's reds: rerun alone, sort, fix), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- P6.5 redesigned the seven media blocks on one shared media frame and fixed the 19 old core reds (a94a601).
-- Every kind is at 0 in both block ratchets: literal 0, reuse 0.
-- The developer reviewed `design_review/blocks_6.html` and made call 81. Read it with calls 70, 73, 75, 77, 79 and 80.
+- P6.6 closed P6 (656dd52). The developer reviewed `design_review/blocks_7.html` and made call 83. Read it with calls 70, 73, 75, 77 and 79 to 82.
+- The FULL tier then ran alone on a git worktree of 656dd52, port 8643, for 3 h 29 min:
+  - the self-test was clean: ok=3055, bad=0, 8.0 min, peak 864 MB;
+  - **41 of the 123 test files were red.** The full set had not run since P5.
+
+**The run's output:** `scratchpad\full_out_656dd52\`
+- `full.json`: per file, pass, fail, the failed lines and any crash;
+- `full.txt`: the run's log.
 
 **The PC (call 77 c, read first):** this is a 16 GB laptop, and the developer had to restart it twice when test runs grew to 8 GB.
 - One heavy process at a time: one Edge or Playwright run, never two.
@@ -33,105 +38,118 @@ GATE: Lab.
 - Before every timed run, check that free memory is over ~3 GB and the CPU is under ~40 %.
 - If a run gets close to its guard, stop it and say so. Do not wait it out.
 
-**This round closes P6** (`scratchpad\p60\P6_PLAN.md`, the P6.6 row). It is not a new design pass. It makes what P6.0 to P6.5 built complete and checked, and folds in the small fixes from call 81.
+**This round adds no designs.** It makes the full tier green again and keeps it reliable. Same method as P6.5 B.1.
 
-### A · The closing checks
-1. **The reach table is complete.** Every block kind's parts (`src/blocks/registry.js`, 27 kinds) are in the reach table: each part's CSS and JS, its Editor row, and its value checked on the demo card.
-   - Add the entries for the kinds P6.2 to P6.5 redrew that are still missing.
-   - Make "every kind complete" a build check, a ratchet at 0.
-2. **The whole demo card is in the matrix.** In the four looks (Premium and Playful, light and dark) at text M and L, PT and EN, every block on the demo card is drawn:
-   - with no overlap between blocks;
-   - with nothing clipped at the card's edges unless it is meant to bleed;
-   - with no text under 13 px;
-   - with each ▶ reaching its part.
+### A · The 41 reds
+1. **Rerun each red file alone, on this tree** (the Lab on 8642). Only what is red alone counts. Write each file's result in `p67\reds.md`, as you go.
+2. **Sort each red that stays red into one of three kinds:**
+   - **The environment:** the worktree lacks files that git ignores, so the test failed there and passes here. Name each such file.
+   - **Stale:** the test points at a part that P6 moved, redrew or renamed. Update the selector or the expectation, and say what moved. Or retire the check, naming the test that already covers it.
+     - Retire only when a named check covers the same thing.
+     - No check is weakened to pass.
+   - **A real bug:** fix it at its owner, and say what was wrong in one line.
+3. **The 41 files, and what the run said:**
+   - **Crashed before their checks** (a control not found or not visible):
+     - test10a;
+     - test10m: Settings' `voice|azure-sonia-raquel`;
+     - test11m;
+     - test8k: a select, line 103;
+     - test9o: the `guide.music` row's label;
+     - test9p, line 225;
+     - test9w: a fill, line 222.
+   - **The Editor's tables, moved in P6:**
+     - test11n, test11o, test11p, test11t: 1.1's audience table, whose rows they no longer find;
+     - test9x [settings]: the foldouts' rows.
+   - **The voices:**
+     - test10n, test10p, test10q, test9x [voice]/[audit]: Sonia · Raquel's offer and the coverage;
+     - test10m.
+     - Check whether the recordings were in the worktree first: `voicebench/out-private` was copied, but `assets/media` and `assets/mascot` (ignored) were not.
+   - **The redrawn blocks:**
+     - test12c: reuse, audio, quiz, status;
+     - test12f: Compare's rows, still naming Lisbon Cathedral;
+     - test11d [reach-card]: Video play;
+     - test11y [album]: Collect;
+     - test12a: [3d] Starting angle reaching the three hosts, [360] a real drag.
+   - **The base signatures:** test11l [same]/[one] and test11s [same]. P6 is meant to change them, as in P5.0 and P6.5. Record the base again on this tree, and say so.
+   - **The guide and Azu:**
+     - test9sf, test9sg: Azu over the words after a quick step jump;
+     - test9da;
+     - test9f [the stage];
+     - test9h [room];
+     - test9v [written];
+     - test9z [chip];
+     - test9x [tap here];
+     - test11g [azu-place];
+     - test9b, test9ea, test9g, test9i, test9k;
+     - test8j, test8m, test8q, test8z.
+   - **Other:** test10f [list], the assets/ list.
 
-   This can be one test file over the demo card. Keep it light: one Edge, and the four looks in one page with a re-theme, not four browsers.
-3. **The tokens' marks:** the five tokens marked `awaiting:true` in `core/theme.js` (`--ts-progress-track`, `--ts-block-gap`, `--ts-alpha-faint`, `--ts-status-5`, `--ts-on-status`) were approved in calls 70 and 77. Mark them approved, wherever the Design system's additions list reads that mark.
+### B · A reliable FULL tier
+1. **The test copy needs the ignored files.** The Architect's FULL run makes a git worktree, and it copies only `keys.local.js` and `voicebench/out-private`. Add one list to the Lab of the local, ignored paths a test copy needs, for example `tests/local_paths.txt`, and say in the README how a copy uses it. Never list a key file's contents. Each path is copied, never committed.
+2. **The tier's time:** the full set took 209 min. List the ten slowest files with their times. Propose cuts, each naming the test that already covers it. Make no cut this round; they are a decision for the developer.
 
-### B · The small fixes (call 81)
-1. **Place In AR shows the 3D model's still,** the model it places (the arch the 3D Model block turns), not the palace painting under a "Modelo 3D" tag. It reads it from the model's media record, at its owner.
-2. **Picture credits in PT:** the record's credit ("Anonymous", "Unknown") reaches the card in the visitor's language. Fix it at the Media Library's record, not per block.
-3. **Compare Points gets a "Compares" row** inside its 3.3.7 foldout: a pick from the wall's places (`world/places.js`). The block reads it, and the default stays today's place.
-4. **test9t [intro][links]:** the gallery intro "Look closely at the pictures:" is said in two tours. See how `guide/autotour.js` rotates the `pics` set across the four points (`intro()`, the seed and `atIntroSalt`), and fix it at the owner.
-5. **test11a [edge]:** its selectors predate P6 (the parts are now components). Update them to the components, or retire checks that another test already covers, naming which.
-
-**Out of this round:** new block designs; Unity. **The FULL tier:** the Architect runs it alone after you finish.
+**Out of this round:** new designs; Unity; P7.
 
 **The model:**
-- `_4.2_Lab_Merge_Plan.md`: §3, the P6 row; §5, calls 16, 17, 64-81;
-- `scratchpad\p60\P6_PLAN.md` (the P6.6 row; the build checks section);
-- `design_review/blocks_6.html`.
+- `_4.2_Lab_Merge_Plan.md`: §5, calls 16, 17 and 64 to 83;
+- `scratchpad\p60\P6_PLAN.md`;
+- `scratchpad\brief_p65.md` B.1, the same method.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The two maps, read before you plan:** `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.17.0. Read §0.1 ("Edit in place") and the nodes this round touches: 3.3.7 (Compare Points), 5.1 (the records' credits), 4.3.
+- **The two maps, read before you plan:** `PROTOTYPE_STRUCTURE.md` and `lab_src/EDITOR_INDEX.md` v2.18.0, with §0.1 ("Edit in place").
 
 **Setup:**
 - `python build.py` must show every check at 0. The ratchets only go down.
-- **No git writes** of any kind (no add, commit, stash, worktree or checkout, even with no paths). The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p66\`.
+- **No git writes** of any kind: no add, commit, stash, worktree or checkout, even with no paths. The Architect reviews and commits.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p67\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644.
   - Stop every server you start, by its pid. Never stop a process you did not start.
 - **No other test run shares the PC this round.**
-- **Captures:** take them after the entrance motion has settled.
 - Keep `proj_guides/__curr_plan_tracker.md` current, step by step.
+- If you watch a run with tail or a loop, stop it before you hand back.
 
 REQUIRED READING:
-- `proj_guides/skills/Feature_Prototyping.md`, steps 3 and 5.
+- `proj_guides/skills/Feature_Prototyping.md`, step 5.
 - `.clinerules/00-process.md`, Shared Core Rules: no shims, no aliases, the lowest owner.
 - The Lab README, "Levels" (the guarded runner).
 
 WORKER MODEL: Opus, effort High.
 - **Shared ground:** `card/`, `blocks/`, `components/`, `core/`, `world/`, `media/`, `editor/`, `guide/`, `tests/`, `tools/`, `build.py`.
-- **Budget:** one round. If it runs low, stop at a green point and write `p66\HANDOFF.md`.
-- **Order of work:** B first (small and contained), then A.
+- **Budget:** one round. If it runs low, stop at a green point and write `p67\HANDOFF.md`, with the files left.
+- **Order of work:** A.1 for every file first (the sorting), then the real bugs, then the stale ones, then B.
 
 SUBAGENTS: read-only only (Sonnet).
 
 WHAT (acceptance):
-1. **The reach table** covers every kind's parts, and a build check holds it at 0 missing.
-2. **The demo card matrix** passes in the four looks, text M and L, PT and EN.
-3. **B is done:** Place In AR shows the model's still; credits read in PT; the Compares row reaches the phone; test9t 0 red; test11a 0 red.
-4. **The tokens** are marked approved, and the additions list agrees.
+1. **Every one of the 41 files passes alone,** or is in `reds.md` as the environment with the missing file named.
+2. **Each real bug** is fixed at its owner. Each test changed or retired names what moved or what covers it.
+3. **The local paths list** exists, and the README says how a test copy uses it.
+4. **The ten slowest files** are listed, with the proposed cuts.
 5. **Docs:**
-   - EDITOR_INDEX v2.18.0 with its top note;
+   - EDITOR_INDEX, if a node changed;
    - PROTOTYPE_STRUCTURE;
    - README;
-   - the merge plan's "P6.6 done", with P6's summary in 5 lines;
+   - the merge plan's "P6.7 done";
    - the tracker.
 
-LOOK (Premium and Playful, light and dark, PT at text L; the Editor on its dark skin):
-- Place In AR, before and after;
-- the Gallery's credit in PT, before and after;
-- Compare Points with its Compares row on the Editor and on the phone;
-- the whole demo card, one long capture per look.
+LOOK: a capture only where a real bug changed what the visitor or the Editor shows, before and after. Use Premium and Playful, light and dark, PT at text L, and the Editor on its dark skin.
 
-TESTS. Feature tier only, one run at a time, each under the guard:
-- the round's own test file and its MUTATE;
-- test9t and test11a, each alone;
-- the full self-test, once at the end (`runtest8.ps1` with no `-tabs`), with its time and each walk's peak;
-- test12i.
+TESTS. One run at a time, each under the guard:
+- each of the 41, alone;
+- the core tier once at the end (`node run_tests.js --core`), since you touched shared tests;
+- the full self-test, once at the end (`runtest8.ps1` with no `-tabs`), with its time and each walk's peak.
 
 Use real input where there is a screen. Leave no run going when you hand back. Send ONE final report.
 
-**The new file:**
-- [reach] every kind's parts in the reach table (and a copy with one missing fails, named);
-- [matrix] the demo card in the four looks, M and L, PT and EN: no overlap, no unmeant clip, no text under 13 px;
-- [ar] Place In AR's frame shows the model's still;
-- [credit] a record's credit in PT on the card;
-- [compares] the Compares row (a real pick) changes the place the phone compares.
-
-OUT OF SCOPE:
-- New block designs.
-- The FULL tier.
-- Unity.
-
 Final report:
-- what each fix changed, in 2 lines;
+- the table of the 41: the kind, and in one line what was done;
+- the real bugs, each in 2 lines;
 - the files changed;
-- the captures' paths;
-- the test counts and the self-test's time and peaks;
+- the captures' paths, if any;
+- the test counts, the core's result, and the self-test's time and peaks;
+- the ten slowest files and the proposed cuts;
 - the decisions, each with its options and your recommendation;
 - anything open;
 - the round's time, and how much of it was tests;
