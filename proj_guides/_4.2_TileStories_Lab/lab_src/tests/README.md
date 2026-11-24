@@ -62,10 +62,11 @@ What each test file in this folder checks, by the modules it covers. How to run 
   `tests/test9da.js` presses the controls as a finger does: Pause and Stop at Mini, Compact by a swipe and back by the ✦, the hide
   chevron, Stop's toast and its Continue the tour (step N of M) (the one offer; the step and the sentence), Ask first, Previous replaying the sentence; the ✦ and every item of
   its menu (on the card and on the wall), a tap on Azu (it plays; the menu or the hint only when asked), the hint at most once a visit,
-  the label folding after 4 s; the contrast, light and dark; the seven scenes in Ask Azu's console; and the fixes (Azu 0 px over words,
+  the label folding after 4 s; and the fixes (Azu 0 px over words,
   the mouth of a paused recorded line, the wall's answers in the one order). `MUTATE=1 node tests/test9da.js` makes the toast's Resume
   start the tour again from the start: the named checks turn red; a drag whose element has no box after 3 s fails one named check and the
-  file goes on. `tests/test9db.js`: its Editor rows' values on the phone; every
+  file goes on. `tests/test9dd.js` (about 140 s, its last two sections, split when the live 3D Azu took test9da past 300 s): the contrast of
+  the guide's controls, light and dark (words 4.5:1, controls 3:1), and the seven guide scenes in Ask Azu's console pressed as the developer does. `tests/test9db.js`: its Editor rows' values on the phone; every
   row of the Guide tab and 6 · Audiences showing its demo (a press on each label, a change; `tests/test9dc.js` presses the second half of
   the labels, the same code with `HALF=2`), and the self-test failing a row without one.
 - *The Guide tab and the guidance* (`editor/guide-tab`, `guidance/catalog`, `guidance/scheduler`, `guidance/service`,
@@ -256,14 +257,14 @@ What each test file in this folder checks, by the modules it covers. How to run 
 - *One mascot, one voice* (`guide/mascot-profile.js`, `services/voice-coverage.js`, `guide/hero-start.js`, `services/voice.js`'s default set and
   `noRec`, `editor/guide-tab.js`'s 1 · The mascot, `core/words.js`'s `{name}`, `guidance/present.js`'s beat card at the hero, the tail on the head and Guess the
   year's time, `card/locate.js`'s room for its label): `tests/test9x.js` checks [settings] 1 · The mascot's foldouts in order (Who, Look, Voice, Speech on
-  screen, Manner, Moments) with their rows, the link rows (Ask's answers, Captions), every row's ▸ pressed by a real click; [name] a new name typed (real keys)
+  screen, Manner, Gestures, Moments) with their rows, the link rows (Ask's answers, Captions), every row's ▸ pressed by a real click; [name] a new name typed (real keys)
   shows on the panel, its ask field, the player's eyebrow, a game's card, the ✦'s name, the pill, the first introduction and What next?, EN and PT, and no "Azu"
   left in the Guide tab's text and help; [voice] the default set Ryan · Duarte by its id (a set with more lines does not take its place), every line of the
   Ribeira Palace's script recorded and Coverage empty but for the live lines, the first introduction and the quiz promise said by the recorded source (the audio
   stubbed); [audit] no module but the voice service (`services/voice.js`, its Editor rows listing the device's voices) touches the device voice or picks a voice, the live Azure voice is the set's Ryan / Duarte; [intro] the words (warm,
   no "Now", no "tap Ask", about 8 s by its recording) naming the control on the screen (the arrow at Mini, the face in Player sheet, the ✦ at Compact); [promise]
-  the quiz promise's card under the hero's line, EN and PT; [tap here] the tail's tip on the mascot's head within 4 px (the test's own figure from the picture's
-  opaque pixels), the mascot leaning and pointing at the marker; the bubble beside the head when a side of it is free, above it only when
+  the quiz promise's card under the hero's line, EN and PT; [tap here] the tail's tip on the mascot's head within 4 px (the test's own figure from the opaque
+  pixels of what shows: the live 3D canvas, else the still), the mascot leaning and pointing at the marker; the bubble beside the head when a side of it is free, above it only when
   neither is (the test's own arithmetic: the bubble's box beside the head inside the phone, over no marker), at the wall's own pan (no side
   free: the phone's edge, the Torreão's marker) and panned to a free side; [card] the Ribeira Palace opened by a real tap: the mascot left of Start, nothing over anything
   (the hero's words, the mascot, Start, Find it on the wall, the pin), each text whole, 44 px, the glow and its pulse, gone after a real tap, PT; [guess] 14 s,
@@ -674,6 +675,20 @@ What each test file in this folder checks, by the modules it covers. How to run 
   the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
   `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
   ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
+  `tests/test12k.js` (about 1 min): the mascot's gestures, by real starts of the tour, real taps on the phone and real clicks on the
+  Editor (`mascot/gestures.js`, `mascot/director.js`, `mascot/azu3d.js`, `mascot/models.js`, `guide/dock.js`, `guidance/present.js`,
+  `editor/guide-gestures.js`, `core/effects.js`): [director] each rule of the director read from its own decision (`gesture.decided`):
+  one moving thing at a time (the tour's point replaces its wave, a wave asked while the point plays is skipped), the reading lock (a
+  muted tour: the wave waits, the point plays), the budget (twice a place) and the cooldown (20 s) over four starts, a real touch
+  cancelling the gesture in play, Calm and Reduce Motion giving the record's own form, the liveliness' gain (Calm: × 0.6, once a place,
+  40 s), one event per decision; [look] on the explorer and the soldier (its Mixamo bones read from its GLB): the head bone's turn,
+  measured on the bone against its clip pose, pointing at five targets within 0.5° (clamped at 30° and 25°), the body's lean (half
+  the turn, at most 12°), layered on the moving clip, eased under Follow, set at once and not following under Reduce Motion; [host] the
+  one live canvas in the tip's figure on the wall (its still hidden, the head on the tip's target, the figure measured from the canvas's
+  pixels), the still on the hero's row, the tour's figure during a tour, never two hosts; [editor] 7.1 › Gestures by real clicks (five
+  gestures with family and ▶, Look at's rows), Wave's ▶ through the director (its decision, the wave clip), the passive mark under Reduce
+  Motion and gone after it. `MUTATE=1` or one of `director|look|host|editor` turns its section red (each rule of the director removed
+  from its source, the look's depth made huge, the tip's figure left out of the hosts, the ▶ and the marks cut off).
   `tests/test12j.js` (about 6 min): every kind's parts in the reach table and the whole demo card in the
   matrix, with Place In AR's still, the credits and Compare Points, by real input on the demo card, the Ribeira's card and the Editor's own controls
   (`tools/block_check.js`, `src/blocks/registry.js`, `core/media.js`, `media/library.js`, `card/blocks.js`, `editor/marker-tab.js`):

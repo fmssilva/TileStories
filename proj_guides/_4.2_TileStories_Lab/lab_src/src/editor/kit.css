@@ -124,3 +124,5 @@ details.fo.tagdim > summary,details.fo.tagdim > summary > .sub{color:#7E7E7E}
 .kswatch{display:inline-block;width:28px;height:14px;border-radius:3px;border:1px solid var(--u-edge);vertical-align:middle}
 .kline{width:32px;height:6px;overflow:visible;vertical-align:middle}.kline line{stroke:var(--u-text);stroke-width:2;stroke-linecap:round}
 .tbl.vocab td{vertical-align:middle}
+/* Guide › 7.1 › Gestures (editor/guide-gestures.js): a read-only value and its own ▸ on one line */
+.gsro{display:flex;align-items:center;gap:6px}

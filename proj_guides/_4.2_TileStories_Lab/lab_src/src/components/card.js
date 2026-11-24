@@ -21,6 +21,14 @@ componentDef("navBar",{name:"Navigation bar",family:"card",cls:"ts-navbar",home:
   // the bar's classes for one use (the host's element keeps its id); p: {indicator, chosenIcon, chosenColour, iconColour, labels, shape, fill, position, depth}
   barCls:function(p){var d=+p.depth||0;return compCls("navBar",["ind-"+(p.indicator||"raised"),"chosen-"+(p.chosenIcon||"filled"),"cc-"+(p.chosenColour||"section"),"ic-"+(p.iconColour||"section"),
     "labels-"+(p.labels||"both"),"shape-"+(p.shape||"floating"),"fill-"+(p.fill||"solid"),"pos-"+(p.position||"bottom"),"depth-"+(d>0.5?"bell":d<-0.25?"cradle":d>0.05?"lift":"flat")])},
+  // the labels never touch (call 91 a): the bar keeps --ts-navbar-gap between two items; when two labels at the visitor's text size come
+  // closer than it (measured where the bar shows), they draw at the 13 pt floor (--ts-navbar-label) and the bar's sides narrow to
+  // --ts-space-1 (ts-navbar--tight): PT at text L in both styles, PT at M in Playful. Unity: NavBarView
+  // measures its labels (TextElement.MeasureTextSize) the same way
+  gapOf:function(nb){var L=[].filter.call(nb.querySelectorAll(".ts-navbar__label"),function(e){return e.getClientRects().length}),m=1e9;
+    for(var i=1;i<L.length;i++)m=Math.min(m,L[i].getBoundingClientRect().left-L[i-1].getBoundingClientRect().right);return m},
+  fit:function(nb){if(!nb||!nb.getClientRects().length)return;nb.classList.remove("ts-navbar--tight");
+    if(this.gapOf(nb)<(parseFloat(getComputedStyle(nb).columnGap)||0)-0.5)nb.classList.add("ts-navbar--tight")},
   // p: {part:"items", items:[{id, label, icon (svg html), colour, on}], more:{label, icon}} | the whole bar: {...barCls props, items, more}
   html:function(p){var items=(p.items||[]).map(function(it){return'<span class="ts-navbar__item ts-navbar__item--c-'+cardFam(it.colour)+(it.on?" ts-navbar__item--on":"")+'" data-navsec="'+esc(it.id)+'" role="button" tabindex="0" aria-label="'+esc(it.label)+'"'+(it.on?' aria-current="true"':"")+'>'+
       '<em class="ts-navbar__icon">'+it.icon+'</em><b class="ts-navbar__label">'+esc(it.label)+'</b></span>'}).join("")+

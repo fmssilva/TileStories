@@ -184,6 +184,8 @@ var ED_PLAN={
     /* Captions after Speech on screen: it borrows Captions' highlight rows first, so no row is drawn twice */
     {fo:"s7cap",add:[{part:"set:guide.captions"}]},
     {fo:"gt:manner",t:"Manner",s:"how big, how lively, how it speaks and moves",parts:[{from:"s7mascot"},"Size","Liveliness","Mouth","How it moves","Moods","Where the mascot waits while the words scroll","Tap on the mascot","Try"]},
+    /* the gesture library beside Manner (P8.0, _3.9 §4): editor/guide-gestures.js */
+    {fo:"gt:gestures"},
     {fo:"gt:moments",t:"The mascot's moments",s:"when it introduces itself, and its walk to the wall",parts:[{from:"s7mascot"},"Introduction","Walks to the wall","Try"]},
     {words:"s7mascot"}],
   "7.2":[{rules:1},{fo:"s7auto"},{fo:"s7more"},{fo:"s7focus"},{fo:"s7move"},{fo:"s7coach"},

@@ -170,6 +170,7 @@ the dock's light shapes, whose rule lost to their own selector); Calm stops ever
 | **The mascot:** 2D blink, moods, entrance, lip shapes | `mascot/azu2d.js:36`, `:40`, `:53`, `guide/person.js:36`, `guide/tour.js:119` (`still`) | mascot | still pose; a wink and a blush kept | **still** | -- |
 | The 3D and GL mascot (idle, walk to a point) | `mascot/azu3d.js:41`, `mascot/azu-gl.js:54`, `:86-89` | mascot / 3D | the idle frozen; the walk jumps to the point | **still**; travel **jumps** | (guess: the GuideCharacter scaffold, `UI/World/GuideCharacter/`) |
 | The mouth | `mascot/mouth.js:12` (`mouthHeld`) | mascot | the mouth rests | same | -- |
+| The mascot's gestures (look at, lean, point, wave, think) | `mascot/gestures.js` (the records), `mascot/director.js` (`gestureMay` through `effectResolve`) | mascot | each record's Calm form (the look 20° / 15°, the lean 8°); Reduce Motion its still: the look and the lean set at once with no follow, a clip at its first pose | **still** | AzuGesture, AzuDirector (P8.0) |
 | The mascot's liveliness (calm / lively) | `guide/mascot-profile.js`, `audiences.<a>.mascotLife` | amount, not reduce | -- | Reduced overrides it: **still** | -- |
 | **The onboarding pages** | `audiences/audiences.css:20` | entrance | none | **appear** | -- |
 | **Not app motion:** the Editor's scrolls (`editor/accordion.js:34`, `editor/shell.js:126`) | Editor | -- | ignores Reduce Motion | **as is (LAB)** | -- |

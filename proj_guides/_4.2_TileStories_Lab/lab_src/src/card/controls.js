@@ -137,14 +137,14 @@ on("renderPhone.before",function(keep){ph.classList.toggle("strips-whole",D.card
 on("renderPhone.after",function(keep){var inCard=ui.view==="main",nb=document.getElementById("navbar"),c=D.card.ctl.bar;
   if(nb&&inCard){nb.innerHTML=navbar();var vis=D.card.sections.filter(shownOnBar);
     if(D.poi.card.length<c.minBlocks||vis.length<2||(c.showAt==="full"&&c.pos==="top"&&ui.stop!=="full")||(c.showFrom==="hero"&&scr.scrollTop<200))nb.style.display="none";
-    nb.className=navBarCls()+(nb.classList.contains("hintring")?" hintring":"")}
+    nb.className=navBarCls()+(nb.classList.contains("hintring")?" hintring":"");COMPONENTS.navBar.fit(nb)}
   /* Settings keeps its scroll across a redraw (a tap on one of its choices redraws the phone: the sheet stays where the visitor is) */
   var vs=ph.querySelector(".vset"),vsTop=vs?vs.scrollTop:0;
   [".vset",".card-contents",".ts-sheet__head--peek"].forEach(function(k){var o=ph.querySelector(k);if(o)o.remove()});
   if(inCard&&ui.stop==="peek")ph.insertAdjacentHTML("beforeend",compHtml("sheet",{part:"head",peek:true,title:L(D.poi.hero.title),line:L(UI.where)}));
   if(settingsHost()&&overlayOn("settings")){ph.insertAdjacentHTML("beforeend",settingsPanel());var nv=ph.querySelector(".vset");if(nv&&vsTop)nv.scrollTop=vsTop}
   if(inCard&&overlayOn("contents")&&D.card.ctl.contents.on){ph.insertAdjacentHTML("beforeend",contentsSheet())}});
-scr.addEventListener("scroll",function(){if(ui.view!=="main")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed")nb.style.display=scr.scrollTop<200?"none":"";
+scr.addEventListener("scroll",function(){if(ui.view!=="main")return;var nb=document.getElementById("navbar"),c=D.card.ctl.bar;if(nb&&c.on&&c.showFrom==="hero"&&ui.stop!=="peek"&&ui.stop!=="closed"){var was=nb.style.display;nb.style.display=scr.scrollTop<200?"none":"";if(was&&!nb.style.display)COMPONENTS.navBar.fit(nb)}
   var st=ph.querySelector(".card-sticky");if(st&&D.card.ctl.stickySlide){var y=scr.scrollTop,dir=y>(ui._lastY||0);st.classList.toggle("away",dir&&y>40&&y<scr.scrollHeight-scr.clientHeight-20);ui._lastY=y}},{passive:true});
 ph.addEventListener("click",function(e){var t=e.target;
   var ch=t.closest('[data-act="cardsettings"]');if(ch&&ui.view==="main"){e.stopPropagation();setOverlay("settings",!overlayOn("settings"));renderPhone(true);return}

@@ -107,8 +107,10 @@ fix, a family of rows), counted by rounds, never by date; a prototype's tests ne
     - `test8i` (36 s): the tour's read-along (`guide/tour`, `guide/readalong`, `guide/voice`): every step's words lit as said.
     - `test8n` (55 s): the guide as a person (`guide/person`): the introduction, pause and resume, the step placed above the panel.
     - `test8o` (37 s): the Guide Dock (`guide/dock`): its heights, the bubble, the talk button, the words' contrast.
-    - `test9da` (about 290-300 s, at the limit): the tour's controls (`guide/controls`, `world/guide-button`): Stop, its toast and the one offer back into
+    - `test9da` (about 250 s): the tour's controls (`guide/controls`, `world/guide-button`): Stop, its toast and the one offer back into
       a stopped tour, Previous, the ✦ and its menu on the card and the wall.
+    - `test9dd` (about 140 s): test9da's contrast and the console's guide scenes (`guide/guide-scenes`, `world/guide-button`, `guide/dock`): the
+      controls' words 4.5:1 and controls 3:1, light and dark; each scene pressed as the developer does.
     - `test9n` (87 s): the Editor's shell (`editor/shell`, `editor/demo`, `editor/card-tab`): every row of every tab has its demo
       (NO DEMO), a sample of each kind of row by real clicks.
     - `test9r` (71 s): the Guide tab (`editor/guide-tab`): its six sections (an accordion), every row key and foldout kept (but the ones it names as taken out), the levels, the draw time.

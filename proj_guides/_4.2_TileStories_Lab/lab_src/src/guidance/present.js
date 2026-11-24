@@ -21,13 +21,16 @@
    file's states (drink, eat), the bubble as every tip's. A tap on the treasure hunt's invitation (or its chip, Start the hunt) opens Ask
    about the view and starts its hunt (camAsk's own, no copy). */
 var GD_RING=36,GD_GUT=12,GD_SWIPE=40,GD_HOLD=600,GD_TIP=9;
-/* the mascot's figure (round 19): the picture's drawn part, by its alpha for a still image (object-fit: contain, the thumbnail's transparent
-   margins left out; measured once a picture), else its drawing's box; its head: the figure's top 40 %, its middle 60 % wide. Unity: the
-   mascot prefab's head anchor (a child Transform), projected to the panel */
-var GD_FIG={};
-function gdFigure(az){var i=az&&az.querySelector(".azstill"),e=i||az&&az.querySelector("svg,canvas")||az;if(!e)return null;var r=gdPR(e);if(!i)return r;
-  var k=i.currentSrc||i.src,f=GD_FIG[k];if(!f&&i.naturalWidth){try{var c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;var x=c.getContext("2d");x.drawImage(i,0,0);var d=x.getImageData(0,0,c.width,c.height).data,l=1e9,t=1e9,rr=-1,b=-1;
-      for(var y=0;y<c.height;y++)for(var q=0;q<c.width;q++)if(d[(y*c.width+q)*4+3]>40){if(q<l)l=q;if(q>rr)rr=q;if(y<t)t=y;if(y>b)b=y}f=GD_FIG[k]=rr<0?null:{l:l/c.width,t:t/c.height,r:(rr+1)/c.width,b:(b+1)/c.height,a:c.width/c.height}}catch(e2){fileOnlyNotice();f=GD_FIG[k]={l:0,t:0,r:1,b:1,a:1}}}
+/* the mascot's figure (round 19): the drawn part of what shows, by its alpha: the live 3D canvas where Azu acts (P8.0: its drawing buffer
+   is kept; measured at most every 200 ms, it moves) or the still image (measured once a picture), both object-fit: contain, their
+   transparent margins left out; else its drawing's box; its head: the figure's top 40 %, its middle 60 % wide. Unity: the mascot
+   prefab's head anchor (a child Transform), projected to the panel */
+var GD_FIG={},GD_FIG_AT=0;
+function gdFigPx(src,w,h){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.drawImage(src,0,0);var d=x.getImageData(0,0,w,h).data,l=1e9,t=1e9,rr=-1,b=-1;
+  for(var y=0;y<h;y++)for(var q=0;q<w;q++)if(d[(y*w+q)*4+3]>40){if(q<l)l=q;if(q>rr)rr=q;if(y<t)t=y;if(y>b)b=y}return rr<0?null:{l:l/w,t:t/h,r:(rr+1)/w,b:(b+1)/h,a:w/h}}
+function gdFigure(az){var cv=az&&az.querySelector("canvas.az3d"),i=!cv&&az&&az.querySelector(".azstill"),e=cv||i||az&&az.querySelector("svg,canvas")||az;if(!e)return null;var r=gdPR(e);if(!i&&!cv)return r;
+  var k=cv?"az3d":i.currentSrc||i.src,f=GD_FIG[k],now=performance.now();if(cv&&now-GD_FIG_AT>200)f=null;
+  if(!f&&(cv||i.naturalWidth)){try{f=GD_FIG[k]=cv?gdFigPx(cv,cv.width,cv.height):gdFigPx(i,i.naturalWidth,i.naturalHeight)}catch(e2){fileOnlyNotice();f=GD_FIG[k]={l:0,t:0,r:1,b:1,a:1}}if(cv)GD_FIG_AT=now}
   if(!f)return r;var W=r.r-r.l,H=r.b-r.t,s=Math.min(W/f.a,H),dw=s*f.a,dh=s,ox=r.l+(W-dw)/2,oy=r.t+(H-dh)/2;return{l:ox+f.l*dw,t:oy+f.t*dh,r:ox+f.r*dw,b:oy+f.b*dh}}
 function gdHeadOf(F){var w=F.r-F.l,h=F.b-F.t;return{l:F.l+w*.2,r:F.r-w*.2,t:F.t,b:F.t+h*.4}}
 /* the figure's place inside the mascot's box at home (no translate), for the solver's candidate places */

@@ -1,4 +1,7 @@
 /* v8w: the 3D Azu takes the shader's place and size (mascot/azu-gl.css's rules); here the Editor's Import, its result and the generator table */
+/* the live 3D Azu as the tips' figure (P8.0, beside the ✦): drawn at the tour figure's size (mascot/azu-gl.css: 64 px), so the figure
+   is as tall as its still; centred on the figure's box, its foot on the box's foot (the box keeps its size: the layout and the tap) */
+.azfab canvas.az3d{position:absolute;left:50%;bottom:0;width:calc(64px*var(--azs,1));height:calc(64px*var(--azs,1));translate:-50% 0}
 /* LAB ONLY { the Editor's own chrome (Guide › the mascot › Look's 3D model tools): never on the phone */
 .az3dimp{display:inline-flex;align-items:center;cursor:pointer}
 .az3dres{margin-top:6px}

@@ -1,20 +1,23 @@
 /* The 3D models to choose from (AZ3D_MODELS): the explorer (the default), Azu, the mouse, the poet, the soldier. Each model and its
-   thumbnail is a file in assets/mascot/ (build.py copies them from proj_guides/mascote/3d), loaded over http (tools/serve.py). */
+   thumbnail is a file in assets/mascot/ (build.py copies them from proj_guides/mascote/3d), loaded over http (tools/serve.py). Its
+   bones: the head and the body the look-at and the lean pose (mascot/azu3d.js), as named in its GLB (the skin's joints: the Blender
+   rig's head and body, rig_meshy.py; the soldier's Mixamo skeleton, mixamorig:Head and mixamorig:Spine). Unity: the Humanoid avatar's
+   Head and Spine, or the rig's named Transforms. */
 var AZ3D_MODELS=[
-  {id:"azu",name:"The tile, detailed",file:"azu.glb",glb:"assets/mascot/azu.glb",thumb:"assets/mascot/thumbs/azu.png",
+  {id:"azu",name:"The tile, detailed",file:"azu.glb",glb:"assets/mascot/azu.glb",thumb:"assets/mascot/thumbs/azu.png",bones:{head:"head",body:"body"},
    about:"Meshy model of the tile with the Belém tower (CC BY 4.0: credit Meshy), reduced to 24,000 triangles; the arms lift freely"},
-  {id:"mouse",name:"The mouse",file:"mouse.glb",glb:"assets/mascot/mouse.glb",thumb:"assets/mascot/thumbs/mouse.png",
+  {id:"mouse",name:"The mouse",file:"mouse.glb",glb:"assets/mascot/mouse.glb",thumb:"assets/mascot/thumbs/mouse.png",bones:{head:"head",body:"body"},
    about:"Meshy model (CC BY 4.0) with a swinging tail; its arms are part of the coat, so it points and waves with the arm out, not up"},
-  {id:"explorer",name:"The explorer",file:"explorer.glb",glb:"assets/mascot/explorer.glb",thumb:"assets/mascot/thumbs/explorer.png",
+  {id:"explorer",name:"The explorer",file:"explorer.glb",glb:"assets/mascot/explorer.glb",thumb:"assets/mascot/thumbs/explorer.png",bones:{head:"head",body:"body"},
    about:"Meshy model (CC BY 4.0); points and waves with the spyglass, the arm out (its arms are part of the coat)"},
-  {id:"poet",name:"The poet",file:"poet.glb",glb:"assets/mascot/poet.glb",thumb:"assets/mascot/thumbs/poet.png",
+  {id:"poet",name:"The poet",file:"poet.glb",glb:"assets/mascot/poet.glb",thumb:"assets/mascot/thumbs/poet.png",bones:{head:"head",body:"body"},
    about:"Meshy model (CC BY 4.0) with a book and a quill; its arms are part of the robe, so its gestures are small"},
-  {id:"soldier",name:"The soldier",file:"soldier.glb",glb:"assets/mascot/soldier.glb",thumb:"assets/mascot/thumbs/soldier.png",
+  {id:"soldier",name:"The soldier",file:"soldier.glb",glb:"assets/mascot/soldier.glb",thumb:"assets/mascot/thumbs/soldier.png",bones:{head:"mixamorig:Head",body:"mixamorig:Spine"},
    about:"Meshy model (CC BY 4.0) on Meshy's own skeleton (elbows, knees, a spine) with its walk; the halberd stays upright, the shield arm waves and points"}];
 D.guide.azuModel="explorer";
 function az3dModelOf(id){for(var i=0;i<AZ3D_MODELS.length;i++)if(AZ3D_MODELS[i].id===id)return AZ3D_MODELS[i];return AZ3D_MODELS[0]}
 /* the model to draw: the one the Editor picks */
-function az3dModel(){var m=az3dModelOf(pv("D.guide.azuModel"));return{id:m.id,name:m.name+" ("+m.file+")",glb:m.glb}}
+function az3dModel(){var m=az3dModelOf(pv("D.guide.azuModel"));return{id:m.id,name:m.name+" ("+m.file+")",glb:m.glb,bones:m.bones}}
 /* the model changes nothing the phone's picture can show until the 3D model is drawn: a behaviour for the self-test */
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.guide\\.azuModel|"));
 

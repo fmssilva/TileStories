@@ -47,7 +47,11 @@ var EFFECT_KINDS={
   "marker effect": {name:"Marker looks · Marker effects",home:"2.4",surface:"wall",motion:"ambient loop",knobs:["period","strength","count","spread","dur","style"],at:"o",dur:"dur",strength:["strength"],looks:effectLib("marker effect")},
   "on tap":        {name:"On-tap looks",home:"1.3",surface:"screen",motion:"feedback",knobs:["focus","tag","place","actions","sheet","ask","on_wall","depth_cm","gap"],at:"o",looks:effectLib("on tap")},
   "model on wall": {name:"3D on the wall",home:"5.2",surface:"wall",motion:"transition",knobs:["rotate","zoom","rise","rise_s"],at:"o",looks:effectLib("model on wall")},
-  "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus"],at:"o",strength:["strength","amp_cm"],looks:effectLib("wall life")}};
+  "wall life":     {name:"Wall Life looks",home:"5.2",surface:"wall",motion:"ambient loop",knobs:["part","sprite","count","speed_cm_s","size_cm","every_min_s","every_max_s","delay_s","edge","stay_s","hide_on_card","look","reveal","wipe_s","feather_cm","strength","subject","color","amp_cm","speed","cover","angle_deg","dur_s","interior","close_on_unfocus"],at:"o",strength:["strength","amp_cm"],looks:effectLib("wall life")},
+  /* the mascot's gestures (P8.0, _3.9 §4): its looks are the Guide domain's library, D.guide.gestures (mascot/gestures.js), played only
+     through the director (mascot/director.js); its motion kind "mascot" (play, play, still) */
+  "gesture":       {name:"Mascot gestures",home:"7.1",surface:"mascot",motion:"mascot",knobs:["does","clip","bone","yaw_deg","pitch_deg","lean_deg","ease_s","travel","scale","sound","haptic","dur_s"],at:"o",
+    looks:function(){return(D.guide&&D.guide.gestures)||[]}}};
 /* each knob's word label, declared with the knobs (the Editor never shows a knob's code name: Library › 5.2, the forms, 2.4, 1.3); a nested
    knob by its path ("line.width_cm"). Unity: the knob's [Tooltip] / display name on EffectDefinition */
 var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing",stagger:"Stagger",pieces:"Pieces",rot:"Turn",style:"Style",factor:"Factor",source:"Source",
@@ -65,9 +69,11 @@ var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing
   part:"Template",sprite:"Sprite",speed_cm_s:"Speed (cm/s)",size_cm:"Size (cm)",every_min_s:"Every, from (s)",every_max_s:"Every, to (s)",delay_s:"Delay (s)",edge:"Screen edge",stay_s:"Stays (s)",
   hide_on_card:"Hides on a card",look:"Look",reveal:"Reveal",wipe_s:"Wipe (s)",feather_cm:"Feather (cm)",subject:"Subject",color:"Colour",amp_cm:"Sway (cm)",cover:"Covers the panel",
   angle_deg:"Angle (°)",dur_s:"Duration (s)",interior:"Shows the inside",close_on_unfocus:"Closes with the card",
-  rotate:"Visitor may turn it",zoom:"Visitor may zoom",rise:"Appears",rise_s:"Rise (s)"};
+  rotate:"Visitor may turn it",zoom:"Visitor may zoom",rise:"Appears",rise_s:"Rise (s)",
+  does:"Does",clip:"Clip",bone:"Bone",yaw_deg:"Turn left or right (°)",pitch_deg:"Turn up or down (°)",lean_deg:"Lean (°)",ease_s:"Eases in (s)",travel:"Travel",scale:"Scale",
+  sound:"Sound",haptic:"Haptic"};
 /* a choice knob's values in words, declared with the knobs (call 53 d: Library › 5.2's Wall Life looks read "Particles", never "particles") */
-var EFFECT_VALUES={part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest"},
+var EFFECT_VALUES={does:{pose:"A pose from code",clip:"A clip"},bone:{head:"The head",body:"The body"},travel:{none:"None"},part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest"},
   sprite:{birds:"Birds",tram:"Tram"},rise:{none:"Stands there",rise:"Rises from the tiles",fade:"Fades in"},subject:{curtain:"Curtain"},look:{night:"Night"},reveal:{brush:"Brush stroke"},edge:{right:"Right",left:"Left"}};
 /* a knob's word label (its path for a nested one) */
 function effectLabel(path){return EFFECT_LABELS[path]||EFFECT_LABELS[path.split(".").pop()]||path}
@@ -143,6 +149,8 @@ function effectUsesOf(id){var out=[],add=function(where,node,ref){out.push({wher
     if(w.point===id)add("Places › "+n+" › Marker look › Point","3.3.3","pl:"+p.id);if(w.region===id)add("Places › "+n+" › Marker look › Region","3.3.3","pl:"+p.id);if(w.tap===id)add("Places › "+n+" › Marker look › On tap","3.3.3","pl:"+p.id);
     (w.shapes||[]).forEach(function(sh){if(sh.look===id)add("Places › "+n+" › Marker look › "+sh.name,"3.3.3","pl:"+p.id)})});
   ((D.wall&&D.wall.levels)||[]).forEach(function(l){var n=L(l.name);if(l.point===id)add("Marker Config › Hierarchy Levels › "+n+" › Point look","2.2");if(l.region===id)add("Marker Config › Hierarchy Levels › "+n+" › Region look","2.2");if(l.tap===id)add("Marker Config › Hierarchy Levels › "+n+" › On-tap look","2.2")});
+  /* a gesture's uses are the parts that ask the director for it (its record's used: [where, node]) */
+  ((D.guide&&D.guide.gestures)||[]).forEach(function(g){if(g.id===id)(g.used||[]).forEach(function(u){add(u[0],u[1])})});
   return out}
 
 /* ----- the looks with no older home (D.effects.looks): W's region, point and On tap styles and its Wall Life rows (read from the

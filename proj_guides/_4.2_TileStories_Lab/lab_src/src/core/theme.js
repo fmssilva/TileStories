@@ -114,6 +114,7 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-grabber-width",value:"36px",proposed:"developer 2026-11-17, call 15",note:"E4: W's handle, shorter and thicker (Unity 40 x 4)"},
     {name:"--ts-grabber-height",value:"5px",proposed:"developer 2026-11-17, call 15",note:"E4"},
     {name:"--ts-navbar-label",value:"13px",proposed:"developer 2026-11-17, call 15",note:"E3: the 13 pt floor (Unity 11px)"},
+    {name:"--ts-navbar-gap",value:"8px",proposed:true,awaiting:true,note:"call 91 a: the least room between two of the nav bar's items, so no profile lets two labels touch (Playful, PT, text L drew HistóriasMultimédia)",unity:"CardTokens.uss length; NavBarView: a margin-left on each item but the first (USS has no gap)"},
     {name:"--ts-hero-eyebrow-size",value:"13px",proposed:"developer 2026-11-17, call 15",note:"E5: the 13 pt floor (Unity 12px)"},
     {name:"--ts-open-eyebrow",value:"13px",proposed:"developer 2026-11-17, call 15",note:"E6: the 13 pt floor (Unity 12px)"}],
   /* the nav bar's numbers are unitless in CardTokens.uss (NavBarView reads them in C#) */
