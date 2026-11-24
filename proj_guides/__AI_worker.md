@@ -19,117 +19,134 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P8.2 (a livelier Azu: expression: the step's Gesture row, a tip's gesture, celebrate and shrug, the Secret line; the sit fixed), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P8.3 (a livelier Azu: attention: the Request step, the insistence ladder per audience, the knock on the glass, "I'll show you", the idle variety), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- **P8.0 (90c2ac0):** the gesture library and the director, the look-at and the lean, the live 3D Azu in the tips, 7.1 › Gestures.
-- **P8.0b (e146ce1):** one mascot source, the 3D models.
-- **P8.1 (83f87cf, call 95):** the placement gestures: the edge lean, the sit on a block's edge, the hop over, in `mascot/placement.js`.
-- **The developer made call 96 after P8.1. Read it:**
-  - (a) the edge lean is variant (a), back to the edge; "belly in" goes;
-  - (b) the sit is fixed in this round;
-  - (c) the hop is accepted as built.
-- This round is `_3.9_Azu_Alive_Study.md` §8 P8.2, the Expression family, placed by the author. Read §3, §4, §5 (1, 2 and 4) and §7.
+- **P8.0-P8.2 (90c2ac0, e146ce1, 83f87cf, 9feda6c):**
+  - the gesture library and the director;
+  - one source, the 3D models;
+  - the placement gestures;
+  - expression: the step's Gesture row, a tip's gesture, celebrate and shrug, the Secret line, the sit fixed (`mascot/expression.js`).
+- **The developer made call 98 after P8.2. Read it:**
+  - the sit is accepted;
+  - **the Secret line's voice:** EN whispers (Ryan, `style="whispering"`), PT is soft and slower (Duarte, prosody); renders are asked first;
+  - the psst bubble is the short cue;
+  - the coat-armed models whisper with the lean and head only.
+- This round is `_3.9_Azu_Alive_Study.md` §8 P8.3, the Attention and Idle families. Read §3 (decisions 2-4), §4, §5.3, §6 and §7.
 
 **The PC (call 77 c):** this is a 16 GB laptop.
 - One heavy process at a time.
 - Every self-test goes through `tests/runtest8.ps1`.
 - Free memory over ~3 GB and the CPU under ~40 % before each timed run.
 
-### A · The step's Gesture row (study §5.1)
-- **A row beside the step's Mood in the tour editor.** It picks an Expression gesture and when it plays:
-  - at the start;
-  - at the end;
-  - at a word of the line, chosen by tapping the word in the line, edited in place (memory "edit in place": no picker dialog, no per-field override button).
-- Nothing else is set there: the rest comes from the library record.
-- It plays through the director, which may skip it (the reading rule, the budget, Calm, Reduce Motion).
-  - The row's passive mark says when it will not play and why, for example "Under Reduce Motion: a still pose" or "For Expert (Calm): not played".
-- **The data:** the step's own field, at its lowest owner, read the same way in Unity. Name the field.
+### A · The Request step (study §5.3)
+- **A new kind of tour step:** Azu asks the visitor to do something, for example tap the panel to see what's behind it, tap a marker, or turn the phone.
+  - The author picks only the action (from the actions the guide's hand already knows, `guide/demo-hand.js`: a tap, a drag, a turn, a swipe, on a named element) and its lines, one per rung.
+  - The rest comes from the audience's ladder (B).
+- **It is edited in place in the Guide script (3.3.8),** as a step's kind beside Normal. Its passive marks say what will not play for the audience in the scope bar, for example "For Expert (Calm): stops at Remind, then shows" or "Under Reduce Motion: poses only".
+- **The step waits for the visitor's own action.** Any touch on the phone ends the ladder: a touch on the asked thing completes the step (with celebrate, P8.2); a touch elsewhere pauses the ladder and does not count as the action.
+- **Data:** at its lowest owner, the step's own fields. Name them, and the Unity path (`GuideStep` with a `RequestAction`).
 
-### B · A tip's gesture (study §5.2)
-- A guidance tip can carry an Expression gesture, played when the tip shows. The tips keep their own triggers.
-- It is edited in place in the tip's own row in the Editor, with the same mark as A.
+### B · The insistence ladder per audience (study §3.2, §5.3)
+- **One ladder per audience, edited once** in 7.1 The mascot (or where the liveliness lives: say where and why). Its rungs:
 
-### C · Celebrate and shrug (the new clips)
-- **Celebrate a right answer:**
-  - one short hop, 1.5 s at most;
-  - only after the visitor's own action (a right guess, a found marker). Name the hooks you wire it to.
-- **Shrug:** for an answer Azu doesn't know, or a "not here". Name the hooks.
-- **The clips:** keyed by script in Blender 5.2 (`proj_guides/mascote/3d/rig_meshy.py`, as the 7 clips were), for every model. That spends no credits.
-  - The models whose arms are fused to the coat lift an arm only to ~65°: say what each clip does on each model.
-  - Keep the existing clips unchanged.
-- **The records:** each has its Calm form, its Reduce Motion form (a still pose, no hop), its budget and its Unity key (the Animator trigger and its layer).
+  | Rung | When (starting values) | Azu |
+  |---|---|---|
+  | 0 · Ask | on the line | points at the thing |
+  | 1 · Remind | ~8 s with no touch | looks at the visitor, points again |
+  | 2 · Come closer | ~15 s | leans to the glass, grows a little (scale ≤ 1.25) |
+  | 3 · Knock | ~25 s, Fun only | knocks on the glass (C) |
+  | Give up | ~35 s | "I'll show you" (D) |
 
-### D · The Secret line (study §5.4)
-1. **A new kind of line,** at most one per place. Azu leans in, with its hand by its mouth (a procedural pose, or a whisper clip if the pose does not read), and shows a "psst" bubble: smaller, with its own style built from the tokens.
-   - The Lab's checks (the theme ratchet, the components) stay at 0.
-   - The bubble stays inside the Unity-buildable set (memory "Lab features must be Unity-buildable").
-2. **The voice:** read which voices the Lab uses per language. Then check, from the providers' docs, whether each can whisper in EN and PT (Azure's SSML `style="whispering"`, or another way).
-   - Write the answer in a table: voice, language, whisper yes/no, how.
-   - **Render nothing, and spend no credits.** Until the developer approves a render, the Secret line plays its existing voice, or none. Say which.
-3. **Editing:** the line's kind is picked where the line is edited, in place. The mark says when a second Secret line in a place will not play.
+  - The times are knobs of the ladder; each rung's gesture is a record of the library (the Attention family).
+  - Expert (Calm) stops at rung 1, then gives up.
+  - Under Reduce Motion each rung is a pose, with no travel and no scale.
+- **The rung lines:** the Request's own lines. Where the author left a rung's line empty, the ladder's default line for the audience is used. Name the defaults' words keys, in EN and PT, warm and not robotic (memory "guide words warm").
+- **Voice:** no renders. The lines use their existing voice path; say which.
 
-### E · The sit fixed (call 96 b, folded in)
-- **The edge is the block's visible surface** (its card's background, or the first box that paints), not the element's box. Today the clip line floats ~20 px above the "Did you know?" card at step 2 (`scratchpad\p81\cap\z_sit.png`).
-  - The peek and the sit keep one rule: never cover words or a picture.
-- **The front arm is drawn in front of the block,** as a second pass of the same canvas (the arm's part only) over the block, so the figure reads as sitting, not peeking.
-  - Unity: the MascotFront camera's layer, as P8.1's record says.
-  - If a sit pose or clip is needed for the arm to rest on the edge, key it in Blender as in C.
-- **Remove the "belly in" variant** (call 96 a), its knob and its code.
+### C · The knock on the glass (Fun only)
+- **A new clip,** a forward reach knocking twice, keyed by script in Blender 5.2 (`proj_guides/mascote/3d/rig_meshy.py`'s `add_clips`) for every model. The coat-armed models can reach forward.
+  - The old clips stay unchanged (check their hashes, as P8.2 did).
+  - Azu comes to the glass (a scale up to 1.25 at most, from the record).
+- **With the knock:**
+  - a soft ripple on the glass at Azu's hand, made from tokens and Unity-buildable (an Image scaled and faded);
+  - a haptic (`navigator.vibrate` where it exists; in Unity, the platform's haptic);
+  - a sound only if one already exists in the Lab's sounds; otherwise name it as missing, and generate none.
+- **Under Reduce Motion:** the pose and the haptic, with no scale and no ripple's growth.
+- **Name it apart from today's `azFall`** (a long press "knocks Azu over"), in the code and the Editor's words, so the two can't be confused.
+
+### D · "I'll show you" (study §3.3)
+- **When the ladder gives up,** Azu says the give-up line and the guide's hand (`guide/demo-hand.js`'s `dhTapIn` / `dhDragIn` and the rest) does the asked action on the same element, through the visitor's own event. Then the tour goes on.
+  - The visitor never loses the content.
+- The hand keeps its rules: never while a finger is on the screen, Reduce Motion with no glide, and Off doing the action alone.
+
+### E · The idle variety (Fun only)
+- **Rare, small idles:** a weight shift and a look around, played by the director only in Fun, never while words are read or the voice plays, and never in the first ~20 s of a place.
+  - A budget per place and a long cooldown; name the values.
+- Procedural (the body and the root, as P8.0's look-at is) or a clip, whichever reads. Say which.
+- Under Calm, none. Under Reduce Motion, none.
+
+### F · Small items (folded in)
+- **The Secret line's voice settings (call 98 b):** the voice recipe (where a line's render settings live) gets EN `style="whispering"` and PT soft and slower prosody for the Secret kind, so a later approved render needs no code. **Render nothing.**
+- **The stopped tour's "next step" timer (P8.2's open item):** a stopped tour's 700 ms timer can advance a new tour started right after (`tour.js`). Cancel it on stop.
+  - test12m's 800 ms wait then goes back to waiting for its own event.
 
 **Out of this round:**
-- the Request step, the ladder and the knock (P8.3);
 - any voice render;
+- new sounds;
 - Unity;
-- the FULL tier.
+- the FULL tier (P8.4).
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (send changes in the report; the Architect edits it), `LANG_MOTION_MAP.md`, `COMPONENT_MAP.md`.
+- **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (send changes in the report; the Architect edits it), `LANG_MOTION_MAP.md`, `COMPONENT_MAP.md`, `STATE_MAP.md`, `VOICE_MAP.md`.
 
 **Setup:**
 - `python build.py` must show every check at 0.
 - **No git writes** of any kind. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p82\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p83\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
-WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet). One may map the voices and their whisper support.
-- **Budget:** one round. If it runs low, stop at a green point and write `p82\HANDOFF.md`.
+WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
+- **Budget:** one round. If it runs low, stop at a green point and write `p83\HANDOFF.md`.
 
 **THE LOOK (design gate, memory "math and eye"; the developer judges from prints):**
-1. **Celebrate and shrug:** a 6-frame strip each, explorer and soldier.
-2. **The Secret line:** the "psst" bubble next to a normal bubble, in Premium and Playful, light and dark, EN and PT.
-3. **The sit:** step 2 before and after, at the phone's real size and zoomed ×2, with the arm in front. Judge it by eye: does it read as sitting on the edge?
-4. **The Editor:** the step's Gesture row with a word picked, and the tip's gesture row, each with a mark.
-5. Tune what does not read, and say what you changed.
+1. **The ladder:** a strip of each rung, Ask to I'll show you, for Fun and for Expert, with the times marked. Use a Request on the Ribeira Palace's card, for example "Tap the panel to see what's behind it".
+2. **The knock:** a 6-frame strip, explorer and soldier, with the ripple.
+3. **The idle variety:** a 6-frame strip of each idle.
+4. **The Editor:**
+   - the Request step's rows with a mark;
+   - the ladder's rows for Fun and Expert.
+5. Judge by eye whether the knock reads as a knock on the glass and whether "come closer" reads as coming closer. Tune them, and say what you changed.
 
 WHAT (acceptance):
-1. **The Gesture row and the tip's gesture** exist, are edited in place, play through the director, and carry their marks.
-2. **Celebrate and shrug** are clips on every model, with records and hooks.
-3. **The Secret line** exists with its bubble, plus the voices' whisper table, with no render.
-4. **The sit** sits on the visible edge with its arm in front, and never covers words.
-5. **"Belly in" is gone.**
-6. **Each Unity path** is named.
-7. **The merge plan's "P8.2 done"** and the tracker.
+1. **The Request step** exists, is edited in place, waits for the visitor's own action, and its ladder plays per audience.
+2. **The ladder** is one record per audience, with Expert's stop at Remind and the Reduce Motion poses.
+3. **The knock** is a clip on every model, with its ripple and haptic, in Fun only, named apart from `azFall`.
+4. **"I'll show you"** does the action with the guide's hand, and the tour goes on.
+5. **The idle variety** plays in Fun only, under its rules.
+6. **F's two items** are in.
+7. **Each Unity path** is named.
+8. **The merge plan's "P8.3 done"** and the tracker.
 
 TESTS. One run at a time, each alone:
-- **A new Azu file** (the next free name after `test12l`), with MUTATE:
-  - [row]: a step's gesture at the start, the end and a word fires the director's decision at that moment; under Reduce Motion the still pose; the mark matches;
-  - [tip]: a tip's gesture plays when the tip shows;
-  - [clips]: celebrate and shrug exist on every model, and celebrate fires only after the visitor's action;
-  - [secret]: the bubble's kind, one per place (a second does not play, and the mark says so);
-  - [sit]: the clip line on the visible surface (within 1 px), the arm drawn in front, no words covered.
-- test12l, test12k, test9x, test9e.
+- **A new Azu file** (the next free name after `test12m`), with MUTATE. Use a fake clock or shortened ladder times, so the file stays short:
+  - [request]: a touch on the thing completes the step; a touch elsewhere does not;
+  - [ladder]: the rungs in order at their times for Fun; Expert stops at Remind, then gives up; Reduce Motion gives poses with no scale; any touch ends it;
+  - [knock]: Fun only, the ripple and the haptic call, the clip on every model;
+  - [show]: the hand does the action through the element's own event, and the tour goes on;
+  - [idle]: never while read, never in the first seconds, within its budget;
+  - [editor]: the Request's rows and marks, and the ladder's rows.
+- test12m, test12l, test12k, test10a (the hand).
 - **The full self-test once,** with its time and peaks.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
 - the captures' paths;
-- the voices' whisper table;
 - the test counts, and the self-test's time and peaks;
 - EDITOR_INDEX changes;
 - the decisions, each with its options and your recommendation;
