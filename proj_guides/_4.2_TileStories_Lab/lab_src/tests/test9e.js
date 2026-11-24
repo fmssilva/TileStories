@@ -225,6 +225,9 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   // merge P3.4 (cdb8305): The panels in dark mode is the Panel component's option, shown here as a reference row (App › 1.2 ›
   // Components › Panel edits it): no key; (f4aae3c) Where the mascot waits while the words scroll is new
   BEFORE.rows = BEFORE.rows.map(r => r === 'The panels in dark mode|D.app.components.panel.light' ? 'The panels in dark mode|' : r).concat(['Where the mascot waits while the words scroll|D.guide.azuWait']);
+  // merge P6.3 (call 75 d, edit in place): App › Settings' switches sit inside the element they offer: the guide's five in 7.1 ("Visitor
+  // may change it" beside the voice, the speed, the captions, the music and the mascot; App › Settings reads them as links)
+  BEFORE.rows = BEFORE.rows.concat(['voice', 'speed', 'captions', 'music', 'mascot'].map(k => 'Visitor may change it|D.app.settings.guide.' + k));
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');

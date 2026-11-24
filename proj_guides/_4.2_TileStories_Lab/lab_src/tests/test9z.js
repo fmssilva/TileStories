@@ -204,8 +204,10 @@ const url = labUrl('#probe');
   await R(base()); await R('ui.view="main";ui.stop="full";renderPhone(false);gaStart(svPoi(),"b_quiz");var q=scr.querySelector(\'[data-ref="b:b_quiz"]\');scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-170;""');
   await until('!!ph.querySelector(".gbtn-wrap .gbtn")', 4000); await W(300); await tap('.gbtn-wrap .gbtn'); await until('!!ph.querySelector(".gbmenu")', 2000); await tap('.gbmenu [data-gbgo="ask"]'); await until('!!ph.querySelector(".kq > .ga-chip")', 3000); await W(700);
   const chip = JSON.parse(await R(`(function(){var c=ph.querySelector(".kq > .ga-chip");if(!c)return"{}";var host=c.parentNode,ey=gaEyebrow(host),A=gdPR(c),m=ph.querySelector(".mascot")||ph.querySelector(".azfab"),M=m?(gdFigure(m)||gdPR(m)):null;
-    return JSON.stringify({gap:Math.round(gaChipGap(c,host)*10)/10,ey:ey?ey.textContent:"",cls:c.className,h:Math.round(A.b-A.t),w:Math.round(A.r-A.l),mascot:M?Math.round(Z9.inter(A,M)):0})})()`));
-  ok('[chip] the card\'s quiz chip 8 px or more from its eyebrow\'s words ("… OF 3"), 44 px, and clear of the mascot', chip.gap >= 8 && chip.h >= 44 && chip.w >= 44 && chip.mascot === 0 && /OF 3/i.test(chip.ey), chip);
+    return JSON.stringify({gap:Math.round(gaChipGap(c,host)*10)/10,ey:ey?ey.textContent:"",cls:c.className,h:Math.round(A.b-A.t),w:Math.round(A.r-A.l),hit:Math.round(Math.max(A.b-A.t,parseFloat(getComputedStyle(c,"::before").height)||0)),mascot:M?Math.round(Z9.inter(A,M)):0})})()`));
+  // merge P6.4: the chip is the Chip component (drawn 32 px, its hit area the ::before at --ts-touch-target, 48 px); the quiz's eyebrow is
+  // its kind's line ("Test yourself"), the question's count the progress's own words
+  ok('[chip] the card\'s quiz chip 8 px or more from its eyebrow\'s words (the quiz\'s eyebrow), a 44 px hit area or more, and clear of the mascot', chip.gap >= 8 && chip.hit >= 44 && chip.w >= 44 && chip.mascot === 0 && !!chip.ey, chip);
   await R('if(G.ga.on)gaEnd("test");if(G.ga.card)gaCardLeave();""');
   tsec('chip');
 

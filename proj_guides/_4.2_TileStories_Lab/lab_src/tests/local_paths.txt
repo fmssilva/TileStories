@@ -1,0 +1,15 @@
+# The local, ignored paths a test copy of the Lab needs (README.md, "Prove it": a copy for the core or full tier).
+# A git worktree holds only what git tracks; copy each path below from this tree into the copy, at the same place, before its
+# build and its tests. Each is copied, never committed and never printed (the key files hold API keys).
+# One path a line, from the repository's root; a path ending in / is a folder, a * a shell glob. Lines starting with # are notes.
+
+# the API keys the Lab reads over the local server (written from .secrets/keys.env by lab_src/keys_local.py)
+proj_guides/_4.2_TileStories_Lab/lab_src/keys.local.js
+proj_guides/_4.2_TileStories_Lab/keys.local.js
+# the private voice sets (this computer only: never published)
+proj_guides/_4.2_TileStories_Lab/voicebench/out-private/
+# the packed voice sets (voicebench/pack.py writes them; the published page and tests/test10f.js read them)
+proj_guides/_4.2_TileStories_Lab/voicebench/out/packs.js
+proj_guides/_4.2_TileStories_Lab/voicebench/out/*/pack-*.js
+# not listed, made by the copy's own build (python build.py): tilestories-lab.html, assets/mascot/ (from proj_guides/mascote/3d) and
+# assets/media/ (from the Unity project's CardMedia); not needed by any test: voicebench/.env and .secrets/ (the keys' sources)

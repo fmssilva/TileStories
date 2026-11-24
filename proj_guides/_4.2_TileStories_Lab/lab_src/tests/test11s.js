@@ -98,7 +98,9 @@ const OLDCFG = 'D.app.audiences.fun.hidden={"b:b_quiz":1,"r:r3":1};byId(ui.fullS
 
   // ---------- [edit] ----------
   await R(RESET); await R('ui.tab="places";ui.level=1;ui.op={"poi:painting":true,"n:3.3.7":true,"mcard":true};ui.sel.cblock=null;goScreen("main",{stop:"full"});renderAll(false);""'); await W(400);
-  await tap('#ed tr.pick[data-pick="cblock"][data-id="b_quiz"]');
+  // merge P6.3 / P6.4 (call 75 d, edit in place): 3.3.7's blocks and 3.3.8's steps are accordions, each row its own foldout (cb:<id>,
+  // gs:<id>): its chip and its reason in the foldout's line, a left-out one's foldout dimmed
+  await tap('#ed [data-fo="cb:b_quiz"] > summary');
   const w0 = await R('JSON.stringify([!!ed.querySelector(\'.ktags[data-tags="b:b_quiz"]\'),[].map.call(ed.querySelectorAll(\'.ktags[data-tags="b:b_quiz"] button\'),function(b){return b.textContent+(b.getAttribute("aria-pressed")==="true"?"*":"")})])').then(JSON.parse);
   ok('[edit] the block\'s own foldout holds the tags: Visit length From Quick* · From Classic · Deep only · Never, Audiences Expert* · Fun*', w0[0] && JSON.stringify(w0[1]) === '["From Quick*","From Classic","Deep only","Never","Expert*","Fun*"]', w0);
   await bar(p, 'audience', 'fun');
@@ -114,7 +116,7 @@ const OLDCFG = 'D.app.audiences.fun.hidden={"b:b_quiz":1,"r:r3":1};byId(ui.fullS
   ok('[edit] one Undo puts it back: no tags, the Fun phone shows the quiz', u1 && await quizOn());
   await bar(p, 'audience', 'expert'); await bar(p, 'length', 'classic');
   await R('ui.op={"poi:painting":true,"n:3.3.8":true,"m3":true};ui.sel.gstep=null;renderEditor();""'); await W(300);
-  await tap('#ed tr.pick[data-pick="gstep"][data-id="g6"]'); await tap('#ed [data-tag="g:g6|len|deep"]');
+  await tap('#ed [data-fo="gs:g6"] > summary'); await tap('#ed [data-tag="g:g6|len|deep"]');
   const tourIds = () => R('startTour();var x=D.tour.guideSteps.map(function(s){return s.id}).join();stopTour();x');
   const t1 = await tourIds();
   ok('[edit] a real click on Deep only on a step (g6) removes it from Classic\'s tour', await R('JSON.stringify(byId(D.tour.guideSteps,"g6").tags)') === '{"len":"deep"}' && !/\bg6\b/.test(t1), t1);
@@ -126,10 +128,10 @@ const OLDCFG = 'D.app.audiences.fun.hidden={"b:b_quiz":1,"r:r3":1};byId(ui.fullS
   // ---------- [signals] ----------
   await R('byId(D.poi.card,"b_quiz").tags={aud:["expert"]};""'); await bar(p, 'length', 'classic'); await bar(p, 'audience', 'expert');
   await R('ui.op={"poi:painting":true,"n:3.3.7":true,"mcard":true,"n:3.3.8":true,"m3":true};ui.sel.cblock=null;ui.sel.gstep=null;renderEditor();""'); await W(300);
-  const chips = await R('JSON.stringify([].map.call(ed.querySelectorAll(\'tr.pick[data-pick="cblock"],tr.pick[data-pick="gstep"]\'),function(r){var c=r.querySelector(".tagchip");return r.dataset.id+":"+(c?c.textContent:"")}).filter(function(x){return!/:$/.test(x)}))').then(JSON.parse);
+  const chips = await R('var ids=function(d){return d.dataset.fo.slice(3)},items=[].filter.call(ed.querySelectorAll(\'details[data-fo^="cb:"],details[data-fo^="gs:"]\'),function(d){return /^(cb|gs):[a-z0-9_]+$/.test(d.dataset.fo)});JSON.stringify(items.map(function(d){var c=[].filter.call(d.querySelectorAll(":scope > summary .tagchip"),function(x){return x.textContent!=="Tell me more"})[0];return ids(d)+":"+(c?c.textContent:"")}).filter(function(x){return!/:$/.test(x)}))').then(JSON.parse);
   ok('[signals] the chip shows on the restricted items only: the quiz "Expert only", g5 and g8 "Classic+", g7x "Deep only"', JSON.stringify(chips.sort()) === JSON.stringify(['b_quiz:Expert only', 'g5:Classic+', 'g7x:Deep only', 'g8:Classic+']), chips);
   await bar(p, 'audience', 'fun'); await bar(p, 'length', 'quick');
-  const dims = await R('JSON.stringify([].map.call(ed.querySelectorAll(\'tr.pick[data-pick="cblock"].tagdim,tr.pick[data-pick="gstep"].tagdim\'),function(r){var w=r.querySelector(".tagwhy");return r.dataset.id+":"+(w?w.textContent:"")}))').then(JSON.parse);
+  const dims = await R('var ids=function(d){return d.dataset.fo.slice(3)},items=[].filter.call(ed.querySelectorAll(\'details[data-fo^="cb:"],details[data-fo^="gs:"]\'),function(d){return /^(cb|gs):[a-z0-9_]+$/.test(d.dataset.fo)});JSON.stringify(items.filter(function(d){return d.classList.contains("tagdim")}).map(function(d){var w=d.querySelector(":scope > summary .tagwhy");return ids(d)+":"+(w?w.textContent:"")}))').then(JSON.parse);
   ok('[signals] with the bar on Fun · Quick the left-out rows are dimmed with their reason (the quiz "Not on Fun", g5, g8, g7x "Not on Quick", the quiz\'s step "Its block: Not on Fun"), no other row', JSON.stringify(dims.sort()) === JSON.stringify(['b_quiz:Not on Fun', 'g5:Not on Quick', 'g7x:Not on Quick', 'g8:Not on Quick', 'g9:Its block: Not on Fun']), dims);
   await R('delete byId(D.poi.card,"b_quiz").tags;""'); await bar(p, 'audience', 'expert'); await bar(p, 'length', 'classic');
 

@@ -184,14 +184,14 @@
  {
   "key": "l26",
   "lang": "en",
-  "text": "Something else I'd like you to see: turn it with a finger.",
+  "text": "Stay with me a moment longer: turn it with a finger.",
   "where": "The tour of The Ribeira Palace (from its card) · step 12",
   "owner": "guide/tour"
  },
  {
   "key": "l27",
   "lang": "en",
-  "text": "Look closely at the pictures: drag to look around.",
+  "text": "Let the pictures take you there: drag to look around.",
   "where": "The tour of The Ribeira Palace (from its card) · step 13",
   "owner": "guide/tour"
  },
@@ -2193,14 +2193,14 @@
  {
   "key": "l313",
   "lang": "pt",
-  "text": "Mais uma coisa que gostava que visse: rode-o com um dedo.",
+  "text": "Fique comigo mais um momento: rode-o com um dedo.",
   "where": "The tour of The Ribeira Palace (from its card) · step 12",
   "owner": "guide/tour"
  },
  {
   "key": "l314",
   "lang": "pt",
-  "text": "Repare bem nas imagens: arraste para olhar em volta.",
+  "text": "Deixe-se levar pelas imagens: arraste para olhar em volta.",
   "where": "The tour of The Ribeira Palace (from its card) · step 13",
   "owner": "guide/tour"
  },

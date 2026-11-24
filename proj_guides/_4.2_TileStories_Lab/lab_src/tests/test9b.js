@@ -28,9 +28,13 @@ const TEXT = 'O palácio tinha uma ópera, inaugurada em março de 1755.';
   // 1. a recorded Azure line: its curves, on the audio's clock, on the tile of light
   await setup('light', 'azure-sonia-raquel');
   ok('The recorded Azure set carries the mouth\'s curves for every line', await R('(function(){var s=voiceSets().filter(function(x){return x.id==="azure-sonia-raquel"})[0];var f=Object.keys(s.files).map(function(k){return s.files[k]});return f.length>50&&f.every(function(x){return x.mouth&&x.mouth.length>=((x.words||[]).length>=3?90:30)})})()'));  // a one-word "Yes!" is short
+  // the clock, frame by frame: each time a frame sets the mouth, the tile of light's opening then and the curve at the audio's time then
+  // (the polling above samples between frames: at the headless page's 5-10 frames a second it lags by a frame, not by the clock)
+  await R('window.__mc=[];if(!window.__mc0){window.__mc0=azMouthCurve;azMouthCurve=function(o,r,w){var a=G.recAudio,tr=MT.track;__mc0(o,r,w);if(a&&tr){var i=Math.min(tr.f.length-1,Math.floor(a.currentTime*tr.fps));__mc.push([AzuGL.get("talk"),Math.min(1,tr.f[i][0]*1.1)])}}}""');
   const r1 = await watch('window.__end=0;G.answer="";say(guideLines("pt")[4].text,function(k){G.hl.k=k},function(){window.__end=1})', 20000);
+  const mc = await R('var n=__mc.length,near=__mc.filter(function(x){return Math.abs(x[0]-x[1])<.2}).length;azMouthCurve=__mc0;window.__mc0=null;[near,n]');
   ok('A recorded Azure line: the mouth follows its curves (the tile of light opens to many heights)', r1.kinds.indexOf('curves') >= 0 && r1.talks >= 10 && r1.ended, r1);
-  ok('...on the audio\'s own clock (the opening matches the curve at the audio\'s time, most frames)', r1.n > 10 && r1.near / r1.n > .8, [r1.near, r1.n]);
+  ok('...on the audio\'s own clock (the opening matches the curve at the audio\'s time, most frames)', mc[1] > 10 && mc[0] / mc[1] > .8, { frames: mc, sampled: [r1.near, r1.n] });
   // the line's end callback fires before the last frame settles: wait for the rest (at most 1.5 s), never a fixed wait
   const rests = async () => { const t0 = Date.now(); let v; do { v = await R('[mouthNow().kind,AzuGL.get("talk")]'); if (v[0] !== 'curves' && v[1] === 0) return [true, v]; await W(50); } while (Date.now() - t0 < 1500); return [false, v]; };
   const rs1 = await rests();

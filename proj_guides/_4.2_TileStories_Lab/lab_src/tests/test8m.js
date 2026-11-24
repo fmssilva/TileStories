@@ -53,13 +53,18 @@ const url = labUrl('#probe');
   ok('Editor: Lenses in Detail Card › 6 · See it as, three rows, its words', await R('var l=ed.querySelector(\'[data-fo="s8lens"]\');!!l&&!!l.closest(\'[data-fo="s8"]\')&&/On the story page too/.test(l.textContent)&&/Shown from/.test(l.textContent)&&(TXO.s8lens||[]).length===2'));
   await R('ui.tab="places";ui.op.m5=true;renderEditor()');
   // the topics' names: one box per topic in the scope bar's language (merge P3.5b4, 3ab77cc): 3; a topic's Yes / No carry data-topic (P3.5b9)
-  ok('Places › 3.3.10 Lenses: a tag table with cards, story rows and guide steps; the topics in Detail Card › 4.7 See it as', await R('var m=ed.querySelector(\'[data-fo="m5"]\'),t0=ui.tab;ui.tab="card";ui.level=9;renderEditor();var nt=ed.querySelectorAll(\'[data-fo="s8topics"] [data-lensn]\').length;ui.tab=t0;ui.level=1;renderEditor();m=ed.querySelector(\'[data-fo="m5"]\');!!m&&nt===3&&m.querySelectorAll(\'[data-topic^="b:"]\').length>0&&m.querySelectorAll(\'[data-topic^="r:"]\').length>0&&m.querySelectorAll(\'[data-topic^="g:"]\').length>0'));
-  await p.locator('[data-topic="b:b_quiz|politics"][data-v="true"]').scrollIntoViewIfNeeded(); await p.locator('[data-topic="b:b_quiz|politics"][data-v="true"]').click(); await p.waitForTimeout(200);
-  ok('Ticking a tag: the quiz now belongs to Politics', await R('(D.wall.tags["b:b_quiz"]||[]).indexOf("politics")>=0'));
+  // merge P6.3 (call 75 d, edit in place): 3.3.10 lists what is tagged, each a link to its Topics row in its own foldout (3.3.7, 3.3.8)
+  ok('Places › 3.3.10 Lenses: what is tagged (cards, story rows and guide steps), each a link to its Topics row; the topics in Detail Card › 4.7 See it as', await R('var m=ed.querySelector(\'[data-fo="m5"]\'),t0=ui.tab;ui.tab="card";ui.level=9;renderEditor();var nt=ed.querySelectorAll(\'[data-fo="s8topics"] [data-lensn]\').length;ui.tab=t0;ui.level=1;renderEditor();m=ed.querySelector(\'[data-fo="m5"]\');!!m&&nt===3&&m.querySelectorAll(\'[data-goloc^="cb:"]\').length>0&&m.querySelectorAll(\'[data-goloc^="story:"]\').length>0&&m.querySelectorAll(\'[data-goloc^="gstep:"]\').length>0'));
+  // the quiz's Topics row, in its block's foldout on 3.3.7 (P6.3): a real click on its Politics chip
+  await R('ui.op["poi:"+(ui.m.poi||"painting")]=true;ui.op["n:3.3.7"]=true;ui.op.mcard=true;ui.op["cb:b_quiz"]=true;renderEditor();""'); await p.waitForTimeout(200);
+  await p.locator('[data-topic="b:b_quiz|politics"][aria-pressed="false"]').scrollIntoViewIfNeeded(); await p.locator('[data-topic="b:b_quiz|politics"][aria-pressed="false"]').click(); await p.waitForTimeout(200);
+  ok('Ticking a topic (the quiz block\'s Topics row): the quiz now belongs to Politics', await R('(D.wall.tags["b:b_quiz"]||[]).indexOf("politics")>=0'));
   // merge P3.5a: the topics are the wall's, Detail Card › 4.7 See it as › The wall's topics
   await R('ui.tab="card";ui.level=1;ui.op={s8:true,s8topics:true};renderEditor()');
   await p.locator('[data-lensadd]').click(); await p.waitForTimeout(200);
   ok('+ Add a topic: a fourth chip on the card', await R('D.wall.lenses.length===4&&scr.querySelectorAll(".lensbar [data-lens]").length===5'));
+  // each topic is its own foldout (lens:<id>, P6.3 edit in place): the new one opened to type its name
+  await R('ui.op["lens:"+D.wall.lenses[3].id]=true;renderEditor();""'); await p.waitForTimeout(200);
   await p.locator('input[data-lensn="3|en"]').fill('Military'); await p.waitForTimeout(500);
   ok('...its name, typed, on the chip', await R('[].some.call(scr.querySelectorAll(".lensbar [data-lens]"),function(b){return b.textContent==="Military"})'));
   await p.locator('[data-lensdel="3"]').click(); await p.waitForTimeout(200);

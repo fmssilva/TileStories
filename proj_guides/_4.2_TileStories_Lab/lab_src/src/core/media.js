@@ -58,10 +58,10 @@ D.media=[
     source:{by:"",from:"the Lab",url:""},licence:"A stand-in: never shipped"}),
   mRec({id:"voice_azure_sonia_raquel",kind:"voice",name:"Sonia · Raquel (Azure)",file:"voicebench/out/azure-sonia-raquel/",size:48088560,home:"guide",tier:"essential",set:"azure-sonia-raquel",
     source:{by:"The guide's written lines",from:"Azure Speech",url:""},licence:"Azure Speech terms (neural voices)",credit:T("Voices: Microsoft Azure","Vozes: Microsoft Azure"),
-    ai:{used:true,tool:"Azure Speech, neural voices en-GB-SoniaNeural and pt-PT-RaquelNeural",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}}),
+    ai:{used:true,tool:"Azure Speech, the set's two neural voices: Sonia (en-GB) and Raquel (pt-PT)",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}}),
   mRec({id:"voice_azure_ryan_duarte",kind:"voice",name:"Ryan · Duarte (Azure)",file:"voicebench/out/azure-ryan-duarte/",size:46039517,home:"guide",set:"azure-ryan-duarte",
     source:{by:"The guide's written lines",from:"Azure Speech",url:""},licence:"Azure Speech terms (neural voices)",credit:T("Voices: Microsoft Azure","Vozes: Microsoft Azure"),
-    ai:{used:true,tool:"Azure Speech, neural voices en-GB-RyanNeural and pt-PT-DuarteNeural",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}}),
+    ai:{used:true,tool:"Azure Speech, the set's two neural voices: Ryan (en-GB) and Duarte (pt-PT)",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}}),
   mRec({id:"voice_eleven",kind:"voice",name:"ElevenLabs set",file:"voicebench/out/eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy/",size:2895717,home:"guide",review:"approved",set:"eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy",
     source:{by:"The guide's written lines",from:"ElevenLabs",url:""},licence:"ElevenLabs terms (to be checked for commercial use)",credit:T("Voices: ElevenLabs","Vozes: ElevenLabs"),
     ai:{used:true,tool:"ElevenLabs text to speech",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}})

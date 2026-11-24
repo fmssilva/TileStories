@@ -23,8 +23,8 @@ const url = labUrl('#probe');
   for (const s of ['s', 'm', 'l']) { await edClick(`[data-set="@D.guide.azuSize"][data-v="${s}"]`); await W(400); dims[s] = await R('var m=ph.querySelector(".mascot"),c=m&&m.querySelector(".azgl");[m.offsetWidth,m.offsetHeight,c?c.offsetWidth:0]'); }
   ok('...Small 80 %, Medium 56 px wide, Large 135 % (the drawing and the canvas alike)', dims.m[0] === 56 && Math.abs(dims.s[0] - 56 * .8) <= 1 && Math.abs(dims.l[0] - 56 * 1.35) <= 1 && Math.abs(dims.l[2] - 64 * 1.35) <= 1, dims);
   await edClick('[data-set="@D.guide.azuSize"][data-v="m"]'); await W(300);
-  // 2. Character per audience: a row in App › Profiles › Audience; each audience's own cells (core/scope.js), at first the guide's own mascot
-  await R('ui.tab="app";ui.op["ap:prof"]=true;ui.op.s8look=true;renderEditor()');
+  // 2. Character per audience: a row in App › Profiles › Audience; each audience's own cells (core/scope.js), at first the guide's own mascot (merge P6.3: one foldout per audience, aud:expert and aud:fun)
+  await R('ui.tab="app";ui.op["ap:prof"]=true;ui.op.s8look=true;ui.op["aud:expert"]=true;ui.op["aud:fun"]=true;renderEditor()');
   const sels = await R('Array.from(ed.querySelectorAll(\'[data-sel^="azChar."]\')).map(function(s){return s.dataset.sel+"="+s.options[s.selectedIndex].text+"/"+s.options.length})');
   ok('App › Profiles › Audience: a Character for Expert and Fun, each the guide\'s own at first (its cells: the 3D explorer model), with every source and model', sels.length === 2 && sels.every(s => /=3D · The explorer\/7$/.test(s)), sels);
   // Fun = the mouse; previewing as Fun turns the guide's Azu into the 3D mouse; Expert keeps the guide's own

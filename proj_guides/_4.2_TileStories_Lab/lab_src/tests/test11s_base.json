@@ -8,6 +8,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_quiz",
     "b:b_info"
@@ -55,6 +57,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_quiz",
     "b:b_info"
@@ -104,6 +108,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_quiz",
     "b:b_info"
@@ -154,6 +160,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_quiz",
     "b:b_info"
@@ -201,6 +209,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_quiz",
     "b:b_info"
@@ -250,6 +260,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_quiz",
     "b:b_info"
@@ -302,6 +314,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_quiz",
     "b:b_info"
@@ -348,6 +362,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_quiz",
     "b:b_info"
@@ -396,6 +412,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_quiz",
     "b:b_info"
@@ -445,6 +463,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_info"
    ],
@@ -489,6 +509,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_info"
    ],
@@ -535,6 +557,8 @@
     "b:b_story",
     "b:b_ba",
     "b:b_gal",
+    "b:b_3d",
+    "b:b_360",
     "b:b_audio",
     "b:b_info"
    ],

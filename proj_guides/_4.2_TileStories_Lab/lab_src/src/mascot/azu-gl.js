@@ -51,8 +51,10 @@ var AzuGL=(function(){var cv=null,gl=null,U={},raf=0,st={morph:0,to:0,blink:0,mo
   function paint(r,t,morph,blink,mood,talk){var g=r.gl,u=r.U;g.viewport(0,0,r.cv.width,r.cv.height);g.clear(g.COLOR_BUFFER_BIT);g.uniform2f(u.uRes,r.cv.width,r.cv.height);g.uniform1f(u.uT,t);g.uniform1f(u.uMorph,morph);g.uniform1f(u.uBlink,blink);g.uniform1f(u.uMood,mood);g.uniform1f(u.uTalk,talk);
     Object.keys(AZU_UNI).forEach(function(n){var v=AZU_UNI[n];if(v.length===3)g.uniform3fv(u[n],v);else g.uniform1f(u[n],v)});g.drawArrays(g.TRIANGLE_STRIP,0,4)}
   function init(){if(gl!==null)return!!gl;cv=document.createElement("canvas");cv.className="azgl";cv.width=192;cv.height=192;var r=make(cv);if(!r){gl=false;return false}gl=r.gl;U=r;return true}
-  function frame(now){raf=0;if(!cv||!cv.isConnected)return;var dt=Math.min(.05,(now-(st.last||now))/1000);st.last=now;var still=motionOf("mascot")!=="play"||!st.talk&&motionOf("ambient loop")!=="play";
-    st.morph+=(st.to-st.morph)*Math.min(1,dt*(still?30:3.2));if(now>nextBlink){st.blinkT=now;nextBlink=now+2500+Math.random()*2500}st.blink=st.blinkT&&now-st.blinkT<140&&!still?1:0;
+  /* the form eases by the clock, not by the frame (a slow phone, or a busy page, reaches the new form in the same time): the share of the
+     way left that a frame covers is 1 - e^(-rate x dt); dt held to 0.5 s, so a page that comes back from the background eases, not jumps */
+  function frame(now){raf=0;if(!cv||!cv.isConnected)return;var dt=Math.min(.5,(now-(st.last||now))/1000);st.last=now;var still=motionOf("mascot")!=="play"||!st.talk&&motionOf("ambient loop")!=="play";
+    st.morph+=(st.to-st.morph)*(1-Math.exp(-dt*(still?30:3.2)));if(now>nextBlink){st.blinkT=now;nextBlink=now+2500+Math.random()*2500}st.blink=st.blinkT&&now-st.blinkT<140&&!still?1:0;
     /* a still Azu (Reduce Motion; Calm when it is not talking) stands at a moment where the face is not under the highlight (t = 1.5 blows the front out) */
     paint(U,still?4.5:(now-st.t0)/1000,st.morph,st.blink,st.mood,st.talk);raf=requestAnimationFrame(frame)}
   return{ok:function(){return init()},canvas:function(){return init()?cv:null},set:function(k,v){st[k]=v},get:function(k){return st[k]},

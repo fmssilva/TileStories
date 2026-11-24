@@ -78,8 +78,9 @@ const fs = require('fs'), path = require('path');
     if (seen.fun !== seen.expert) diff.push({ st, md, expert: seen.expert, fun: seen.fun });
   }
   ok('[design] the audience changes no class, token or ornament on the phone (Expert, Fun by real clicks), in Premium and Playful, Light and Dark', diff.length === 0, diff.slice(0, 1));
-  await R('ui.tab="app";ui.op={"n:1.1":true,"ap:prof":true,"s8look":true};renderEditor();""'); await W(300);
-  const audRows = await R('JSON.stringify([].map.call(ed.querySelectorAll(\'[data-fo="s8look"] .tbl tbody tr td:first-child\'),function(t){return t.textContent}))');
+  // merge P6.3 (call 75 d, edit in place): 1.1's Audience is one foldout per audience (aud:expert, aud:fun), its rows inside
+  await R('ui.tab="app";ui.op={"n:1.1":true,"ap:prof":true,"s8look":true,"aud:expert":true,"aud:fun":true};renderEditor();""'); await W(300);
+  const audRows = await R('JSON.stringify([].map.call(ed.querySelectorAll(\'[data-fo="s8look"] [data-fo^="aud:"] .row > label\'),function(l){return l.childNodes[0].textContent}))');
   ok('[design] 1.1\'s audience table: no Roundness, Density nor Ornaments row (Age band, The mascot: content only)', audRows.indexOf('Age band') >= 0 && audRows.indexOf('The mascot') >= 0 && !/Roundness|Density|Ornaments/.test(audRows), audRows);
 
   // ---------- [migrate] ----------

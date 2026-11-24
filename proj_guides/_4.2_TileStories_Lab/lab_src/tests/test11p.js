@@ -72,10 +72,11 @@ window.addEventListener("load",function(){window.__drawsAtLoad=window.__edDraws.
   ok('[names] the bar\'s Audience tab: Expert · Fun, Expert the default (marked)', JSON.stringify(g.opts.map(o => o.v)) === '["expert","fun"]' && g.opts.filter(o => o.def).map(o => o.v).join() === 'expert' &&
     barNames.length === 2 && /^Expert/.test(barNames[0]) && /^Fun/.test(barNames[1]) && (await barDefaults(p)).indexOf('audience|expert') >= 0, { g, barNames });
   await R('ui.tab="app";ui.level=0;ui.op={"n:1.1":true,"ap:prof":true,"ap:defaults":true,"s8look":true};renderEditor();""'); await W(400);
-  const t11 = await R('var t=ed.querySelector(\'[data-fo="s8look"] .tbl\'),d=ed.querySelector(\'[data-set="@D.app.defaultAudience"]\'),r=d&&d.closest(".row");' +
-    'JSON.stringify([t?[].map.call(t.querySelectorAll("thead th"),function(h){return h.textContent.trim()}).filter(Boolean):[],r?[].map.call(r.querySelectorAll("[data-set]"),function(x){return x.textContent.trim()+(x.getAttribute("aria-pressed")==="true"?"*":"")}):[],' +
+  // merge P6.3 (call 75 d, edit in place): 1.1's Audience is one foldout per audience, its line the audience's name, Expert's "· the default"
+  const t11 = await R('var t=ed.querySelector(\'[data-fo="s8look"]\'),d=ed.querySelector(\'[data-set="@D.app.defaultAudience"]\'),r=d&&d.closest(".row");' +
+    'JSON.stringify([t?[].map.call(t.querySelectorAll(\'[data-fo^="aud:"] > summary\'),function(h){var b=h.querySelector("b");return (b?b.textContent:"")+(/the default/.test(h.textContent)?" (default)":"")}):[],r?[].map.call(r.querySelectorAll("[data-set]"),function(x){return x.textContent.trim()+(x.getAttribute("aria-pressed")==="true"?"*":"")}):[],' +
     'ed.querySelector(\'[data-fo="s8look"] summary\').textContent])').then(JSON.parse);
-  ok('[names] 1.1\'s audience table: two columns, Expert (default) and Fun; its title names Expert, Fun', JSON.stringify(t11[0]) === '["Expert (default)","Fun"]' && /Expert, Fun/.test(t11[2]), t11);
+  ok('[names] 1.1\'s Audience: two foldouts, Expert (the default) and Fun; its title names Expert, Fun', JSON.stringify(t11[0]) === '["Expert (default)","Fun"]' && /Expert, Fun/.test(t11[2]), t11);
   ok('[names] 1.1\'s visitor\'s defaults: Audience = Expert (pressed) · Fun', JSON.stringify(t11[1]) === '["Expert*","Fun"]', t11[1]);
   for (const lang of ['en', 'pt']) {
     await bar(p, 'lang', lang);

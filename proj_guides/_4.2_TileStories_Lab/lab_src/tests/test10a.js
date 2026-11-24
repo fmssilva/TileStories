@@ -9,7 +9,7 @@
 // [opening] entering the story plays the same opening as a visitor's tap: the page's rectangle starts at the preview's (left and width
 //   within 6 %, its top within 30 px) and grows to the whole screen; back plays the closing into the preview, the card where it was.
 // [blocks] each covered block changes and returns: the before / after's --x (across past 70 % and 30 %, back to its start), the 3D model's
-//   turn (its picture moved, back), the flip card (flipped, back), the gallery's strip (one picture on, back); once per block per tour;
+//   turntable (its yaw away and back: media/model.js's host, merge P5.1), the flip card (flipped, back), the gallery's strip (one picture on, back); once per block per tour;
 //   never while the visitor holds a finger on the screen (it waits, then plays); the hand's flips never count as the visitor's try.
 // [focus] the bar on the block (in the margin, its right edge 6 px from the block's left edge within 2, the block's drawn height within
 //   2), 3:1 or more on the card at its faintest (light and dark), nothing outside the block darker (the rendered colours before and during,
@@ -129,10 +129,12 @@ const url = labUrl('#probe');
   ok('[blocks] the gallery\'s strip: swiped one picture on and back', gal[2] && gal[2].kind === 'swipe' && gal[0] > gal[2].l0 + 100 && Math.abs(gal[1] - gal[2].l0) <= 2, gal);
   // the 3D model: no point's tour has one; a 3D Model block on the card, the hand's own turn through its drag handler
   await R(base()); await R('D.poi.card.splice(2,0,{id:"b_3d",kind:"model_3d",grp:"inherit",enter:"inherit",tap:"inherit",orow:"inherit"});renderPhone(false);var e=scr.querySelector(\'[data-ref="b:b_3d"]\');scr.scrollTop+=e.getBoundingClientRect().top-scr.getBoundingClientRect().top-150;""'); await W(400);
-  await R('window.T10x=[];var w=dhUseOf(scr.querySelector(\'[data-ref="b:b_3d"]\'));if(w)dhUse(w,"b:b_3d");(function f(){var e=scr.querySelector("[data-turnt]");if(e)T10x.push(e.style.backgroundPositionX||"50%");if(T10x.length<300&&DH.job)requestAnimationFrame(f)})();""');
+  // merge P5.1: the 3D is the media/model.js host ([data-m3d="inline"], one turntable state per block key): its yaw sampled every frame
+  // from the hand's press (Auto-spin may turn it before), away and back to where the drag began
+  await R('window.T10x=[];var h=scr.querySelector(\'[data-ref="b:b_3d"] [data-m3d="inline"]\');window.T10k=h?JSON.parse(h.dataset.cfg).key:"";var w=dhUseOf(scr.querySelector(\'[data-ref="b:b_3d"]\'));if(w)dhUse(w,"b:b_3d");(function f(){var s=MODEL_STATE[T10k];if(s&&DH.job&&DH.job.down)T10x.push(s.yaw);if(T10x.length<300&&DH.job)requestAnimationFrame(f)})();""');
   await until('DH.useLog.length&&DH.useLog[0].end', 6000); await W(100);
-  const md = JSON.parse(await R('JSON.stringify([T10x.filter(function(v){return v!=="50%"}).length,scr.querySelector("[data-turnt]").style.backgroundPositionX,DH.useLog[0]&&DH.useLog[0].kind])'));
-  ok('[blocks] the 3D model: turned a little by its own drag and back (its picture at 50 % again)', md[0] > 3 && parseFloat(md[1]) === 50 && md[2] === 'turn', md);
+  const md = JSON.parse(await R('var dv=function(a,b){var x=Math.abs(a-b)%360;return Math.min(x,360-x)},y0=T10x[0],s=MODEL_STATE[T10k];JSON.stringify([T10x.length?Math.max.apply(null,T10x.map(function(v){return dv(v,y0)})):0,T10x.length&&s?dv(s.yaw,y0):null,DH.useLog[0]&&DH.useLog[0].kind,T10k])'));
+  ok('[blocks] the 3D model: turned a little by its own drag and back (its turntable 10° or more away from where the press began, then within 2° of it)', md[0] >= 10 && md[1] !== null && md[1] <= 2 && md[2] === 'turn' && !!md[3], md);
   await R('D.poi.card.splice(2,1);renderPhone(false);""');
   // never while the visitor holds a finger on the screen
   await R(base()); bx = await p.locator('#ph').boundingBox(); await p.mouse.move(bx.x + 8, bx.y + 420); await p.mouse.down();

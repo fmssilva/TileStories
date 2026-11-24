@@ -77,8 +77,10 @@ const LAB = path.join(__dirname, '..');
   const sc = await at('compare_points'), cp1 = await cardCond(sc);
   ok('[card] Status As on the markers: Lost\'s badge (its symbol, the same glyph as the marker\'s), a broken sample of its line (Lost\'s own, call 75 b) at the marker\'s rhythm, its word and the year',
     st1.length === 1 && st1[0].look === 'marker' && st1[0].badge === 'gone' && st1[0].svg.indexOf(lostSvg.slice(0, 30)) >= 0 && st1[0].dash === '5 5 1.5 8' && st1[0].word === 'Lost' && st1[0].line === '1755', st1);
-  ok('[card] Compare: one such row per place: its name, its step\'s badge and line (Ribeira Palace Lost broken, Lisbon Cathedral Altered dashed 7 4) and the step\'s word',
-    cp1.length === 2 && cp1.every(c => c.look === 'marker') && cp1[0].name === 'Ribeira Palace' && cp1[0].badge === 'gone' && cp1[0].dash === '5 5 1.5 8' && cp1[1].name === 'Lisbon Cathedral' && cp1[1].badge === 'tilde' && cp1[1].dash === '7 4' && cp1[1].word === 'Altered', cp1);
+  // merge P6.6 (call 81 a): Compare Points compares with its Compares row's place, the Domed church by default (Damaged); the names are
+  // places.js's own ("The Ribeira Palace")
+  ok('[card] Compare: one such row per place: its name, its step\'s badge and line (The Ribeira Palace Lost broken, the Domed church Damaged, its crack and dashed 2.5 3.5) and the step\'s word',
+    cp1.length === 2 && cp1.every(c => c.look === 'marker') && cp1[0].name === 'The Ribeira Palace' && cp1[0].badge === 'gone' && cp1[0].dash === '5 5 1.5 8' && cp1[1].name === 'Domed church' && cp1[1].badge === 'crack' && cp1[1].dash === '2.5 3.5' && cp1[1].word === 'Damaged', cp1);
   await R(`placeById("ribeira_palace").status="intact";renderAll(false);""`); await W(300); ss = await at('status');
   const st2 = await cardCond(ss); await R(`placeById("ribeira_palace").status="lost";renderAll(false);""`);
   ok('[card] Intact (the place\'s own condition, call 75 b): the check badge and a full line (no dash)', st2[0] && st2[0].badge === 'check' && !st2[0].dash && st2[0].word === 'Intact', st2);
@@ -93,8 +95,8 @@ const LAB = path.join(__dirname, '..');
   const lum = c => { const v = String(c).match(/[\d.]+/g).map(Number); return v.slice(0, 3).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4) }).reduce((a, x, i) => a + x * [0.2126, 0.7152, 0.0722][i], 0) };
   const cr = (a, b2) => { const x = lum(a), y = lum(b2); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) };
   const lk = looks.map(l => Object.keys(l).filter(k => /^\d+$/.test(k)).map(k => l[k])).flat();
-  ok('[card] PT at text L in the four looks: every marker row inside its block, no word clipped, the badge\'s glyph 4.5:1 or more on its disc, PT words (Perdido, Alterado)',
-    lk.length === 12 && lk.every(r => r.inside && !r.clip && cr(r.fg, r.bg) >= 4.5) && lk.some(r => r.word === 'Perdido') && lk.some(r => r.word === 'Alterado'), looks.map(l => [l.s, l.m, l.kind, (l[0] || {}).word, l[0] && cr(l[0].fg, l[0].bg).toFixed(1), (l[0] || {}).inside, (l[0] || {}).clip]));
+  ok('[card] PT at text L in the four looks: every marker row inside its block, no word clipped, the badge\'s glyph 4.5:1 or more on its disc, PT words (Perdido, Danificado)',
+    lk.length === 12 && lk.every(r => r.inside && !r.clip && cr(r.fg, r.bg) >= 4.5) && lk.some(r => r.word === 'Perdido') && lk.some(r => r.word === 'Danificado'), looks.map(l => [l.s, l.m, l.kind, (l[0] || {}).word, l[0] && cr(l[0].fg, l[0].bg).toFixed(1), (l[0] || {}).inside, (l[0] || {}).clip]));
   await prof('premium', 'light', 'en');
   // Scale and Ring stay as options, reading the same table
   await blockOpt('status', 'look', 'scale'); await demo(); ss = await at('status');

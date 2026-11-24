@@ -269,8 +269,9 @@ const WORDS = (a, l) => `(function(){P.profile.audience="${a}";emit("profileChan
   ok('[none] no presets, Talkativeness multiplier, audience\'s Guidance level or kind\'s cap and gap left in src/ (GD_PRESETS, GD_TALK, gdPresetWrite, guidancePreset, D.guidance.breathing / perMinute / perVisit / mix, kindCap; the migration rule apart)', hits2.length === 0, hits2);
   await R(BASE);
   const live = await R('var g=D.guidance;JSON.stringify([["preset","talk","breathing","perMinute","perVisit","mix"].filter(function(k){return k in g}),g.kinds.filter(function(k){return"cap" in k||"gap" in k}).map(function(k){return k.id}),Object.keys(D.app.audiences).filter(function(a){return"guidancePreset" in D.app.audiences[a]}),typeof GD_PRESETS,typeof GD_TALK])').then(JSON.parse);
-  await R('ui.tab="app";ui.op["ap:prof"]=true;ui.op["s8look"]=true;renderEditor();""'); await W(400);
-  const audRows = await R('var f=ed.querySelector(\'[data-fo="s8look"]\');JSON.stringify(f?[].map.call(f.querySelectorAll("tbody tr td:first-child"),function(t){return t.textContent}):null)').then(JSON.parse);
+  // merge P6.3 (call 75 d, edit in place): 1.1's Audience is one foldout per audience (aud:expert, aud:fun), its rows inside
+  await R('ui.tab="app";ui.op["ap:prof"]=true;ui.op["s8look"]=true;ui.op["aud:expert"]=true;ui.op["aud:fun"]=true;renderEditor();""'); await W(400);
+  const audRows = await R('var f=ed.querySelector(\'[data-fo="s8look"]\');JSON.stringify(f?[].map.call(f.querySelectorAll(\'[data-fo^="aud:"] .row > label\'),function(l){return l.childNodes[0].textContent}):null)').then(JSON.parse);
   ok('[none] ...nor in the page (D.guidance, its kinds, the audiences); App › 1.1 Profiles › Audience\'s rows: ' + JSON.stringify(audRows) + ', no Guidance level', JSON.stringify(live) === '[[],[],[],"undefined","undefined"]' && audRows && audRows.indexOf('Guidance level') < 0 && audRows.indexOf('The mascot') >= 0, [live, audRows]);
 
   ok('no page errors', errs.length === 0, errs.slice(0, 3));

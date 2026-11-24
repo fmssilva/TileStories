@@ -155,9 +155,10 @@ const fs = require('fs'), path = require('path');
   const fam2 = JSON.parse(await R('JSON.stringify(profileDims(P.profile))'));
   ok('[indep] Fun on Premium stays Premium (the audience never picks a style)', fam2.style === 'premium' && /ts-style-premium/.test(await cls()), fam2);
   ok('[indep] no "· Fun\'s" follow tag on the bar', !(await R('/Fun\'s/.test(document.getElementById("pbar").textContent)')));
-  await R('ui.tab="app";ui.op={"n:1.1":true,"ap:prof":true,"s8look":true};renderEditor();""'); await W(300);
-  const audRows = await R('JSON.stringify([].map.call(ed.querySelectorAll(\'[data-fo="s8look"] .tbl tbody tr td:first-child\'),function(t){return t.textContent}))');
-  ok('[indep] 1.1\'s audience table has no Style ("The theme it opens in") nor Visit length row', audRows.indexOf('Age band') >= 0 && !/theme it opens|visit length/i.test(audRows), audRows);
+  // merge P6.3 (call 75 d, edit in place): 1.1's Audience is one foldout per audience (aud:expert, aud:fun), its rows inside
+  await R('ui.tab="app";ui.op={"n:1.1":true,"ap:prof":true,"s8look":true,"aud:expert":true,"aud:fun":true};renderEditor();""'); await W(300);
+  const audRows = await R('JSON.stringify([].map.call(ed.querySelectorAll(\'[data-fo="s8look"] [data-fo^="aud:"] .row > label\'),function(l){return l.childNodes[0].textContent}))');
+  ok('[indep] 1.1\'s audience foldouts have no Style ("The theme it opens in") nor Visit length row', audRows.indexOf('Age band') >= 0 && !/theme it opens|visit length/i.test(audRows), audRows);
 
   // ---------- [names] ----------
   const SRC = path.join(__dirname, '..', 'src'), files = []; (function walk(d) { fs.readdirSync(d).forEach(f => { const q = path.join(d, f); if (fs.statSync(q).isDirectory()) walk(q); else if (/\.(js|css)$/.test(f)) files.push(q) }) })(SRC);

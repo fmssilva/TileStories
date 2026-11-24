@@ -220,7 +220,7 @@ const url = labUrl('#probe');
   ok('Each kind of new row, its ▸ pressed (a real click): its beat on the phone, in a tour, now', shown.every(s => /\|beat$/.test(s)), shown);
   await R('if(G.on)stopTour();gdBeatClose();LAB.rowDemo=false');
   // Specific Marker › 3 · Guide script: a step's question and guess; Draft with AI with sampleFn stubbed; Reviewed
-  await R('ui.tab="places";ui.op.m3=true;ui.sel.gstep="g3";renderEditor()');
+  await R('ui.tab="places";ui.op.m3=true;ui.op["gs:g3"]=true;ui.sel.gstep="g3";renderEditor()');   // the Guide script: one foldout per step (P6.4)
   await R('window.SF0=sampleFn;sampleFn=function(p){window.SFP=p;return Promise.resolve({text:\'{"q":"How long did the kings live by the river?","a":["About 250 years","About 25 years","About 2,500 years"],"ok":0,"why":"About 250 years, by the Tagus."}\'})}');
   await p.locator('[data-tqai="g3|en"]').first().click(); await until('!!D.tour.tourQ.g3&&!!wordFor(D.tour.tourQ.g3.q,"en")', 3000);
   const dr = await R('var q=D.tour.tourQ.g3;[wordFor(q.q,"en"),q.a.length,q.src,q.rev.en,!!ed.querySelector(".tqlang .badge.gdwb"),/ONLY facts/.test(window.SFP),/Now the story/.test(window.SFP),gdQOk(q,"en")]');

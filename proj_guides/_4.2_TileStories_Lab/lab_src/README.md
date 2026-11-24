@@ -244,6 +244,11 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
   - **Core and full run alongside the next round** (the developer, 2026-11-13): a round green on its feature tests is merged;
     the core or full run starts on a `git worktree` of `master` outside this folder, while the next round is built here. A red
     it finds becomes an item of the round then running, never a reason to hold it. Both check the CPU before each file.
+    **The copy's local files:** a worktree holds only what git tracks, so before its build the copy takes each path of
+    `tests/local_paths.txt` (the keys, the private voice sets, the packed sets; one path a line from the repository's root, a folder
+    ending in `/`, `*` a glob) from this tree to the same place in the copy, copied, never committed, never printed. From the
+    repository's root, with `WT` the copy: `grep -v '^#' proj_guides/_4.2_TileStories_Lab/lab_src/tests/local_paths.txt | while read -r l; do for f in $l; do [ -e "$f" ] && mkdir -p "$WT/$(dirname "$f")" && cp -r "$f" "$WT/$(dirname "$f")/"; done; done`.
+    The rest it needs its own `python build.py` makes (the page, `assets/mascot/`, `assets/media/`).
   - **A round that changes shared code still closes on its feature tests** (the developer, 2026-11-20, after P3.4b3, P3.5b1 and
     P3.5b2a closed on CORE and ran about 3-4 h each): its own files and their mutation, plus at most 1-2 named files that test
     the shared function it changed. "It touches `core/`, so it closes on CORE" is not a rule. The core run is pulled forward
@@ -259,7 +264,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     words' contrast.
   - *Audiences* (`audiences/audiences`): `tests/test8l.js` checks the overrides and their fallback, the review rule, the looks,
     the guide's length, Settings, the first card and the coverage. *Lenses* (`audiences/lenses`): `tests/test8m.js` checks the
-    chips, what steps aside, the heading rule, the scroll that stays, the guide by lens and the tag table.
+    chips, what steps aside, the heading rule, the scroll that stays, the guide by lens and 3.3.10's links to each tagged thing's Topics row (a real click on the quiz's).
   - *The guide:* the read-along (`guide/readalong`, `guide/voice`): `tests/test8i.js` checks the voice that loads late, each
     light style, the glide, Reduce Motion and the words' contrast. Focus (`guide/focus`): `tests/test8j.js` checks the
     spotlight, the zoom to each spot, Azu's arm, a scroll, Reduce Motion and drawing a spot. The guide as a person
@@ -735,7 +740,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     `tests/test11o.js` (about 25 s): merge P3.5b3a, design only by Style and Mode (calls 33 h and 37), by real clicks and a real key:
     [playful] on Playful · Light, App › 1.2's Accent Garden, Roundness Sharp and Glass Blurred camera each reach the phone at once (its
     class and token), in that cell alone, no style pick over a cell; [design] Expert and Fun (the bar) change no class,
-    token or ornament of the phone in Premium and Playful, Light and Dark, and 1.1's audience table has no Roundness, Density nor
+    token or ornament of the phone in Premium and Playful, Light and Dark, and 1.1's audience foldouts have no Roundness, Density nor
     Ornaments; [migrate] every moved field (the card's named looks, each section's start) declares Style · Mode with its four cells,
     each the shipped value, and a table still keyed by the three old audiences is re-keyed on load to Explorer's of its style; [empty] Delete on
     Accent (Playful · Dark) leaves the cell empty and the phone on Playful's own Cobalt, the ⚠ reading "Empty for Playful · Dark: uses
@@ -745,7 +750,7 @@ the modules: `PROTOTYPE_STRUCTURE.md`. Below: the words, the build, the tests an
     [empty] red.
     `tests/test11p.js` (about 25 s): merge P3.5b3b, the audiences Expert · Fun and one Editor redraw on load (calls 33 d-e, 38, 39 a),
     by real clicks and taps: [load] from navigation to the load event the Editor is drawn at most twice (counted on `#ed`), the late
-    arrivals fold into one draw after it, and every tab draws (a click on each); [names] the bar's Audience tab, 1.1's audience table
+    arrivals fold into one draw after it, and every tab draws (a click on each); [names] the bar's Audience tab, 1.1's audience foldouts
     and visitor's defaults, Settings' Who's exploring? and onboarding show Expert · Fun / Especialista · Diversão with their lines,
     Expert the default, Skip on it; [words] every field's words (the story, the guide's steps, the guidance lines) for Fun equal
     Family's at HEAD and for Expert Expert's, EN and PT, against `tests/test11p_base.json` (recorded on the base commit's copy: Fun's

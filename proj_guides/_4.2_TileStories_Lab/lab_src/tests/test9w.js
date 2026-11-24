@@ -217,7 +217,7 @@ const url = labUrl('#probe');
   ok('[editor] each row changed by a real click changes what the visitor gets (the phone\'s signature) and its demo plays it on the phone (a game paused, or Off\'s line)', ed1.every(x => x[2] && x[3]) && sel0 !== sel1 && selShown, { ed1, sel: [sel0 !== sel1, selShown] });
   await R('if(G.ga.on)gaEnd("test");D.guide.gaBack=true;D.guide.gaBackS=2;""'); const play = await p.locator('#ed [data-fo="s7gask"] [data-gademo="back"]').count(); if (play) await p.click('#ed [data-fo="s7gask"] [data-gademo="back"]'); const dPlay = await until('G.ga.on', 9000); const dBack = await until('!G.ga.on&&!!G.gd.bt', 18000);
   ok('[editor] the Back lines\' ▸ (a real click): a game started, paused by a question, answered, then back to the game by itself', play && dPlay && dBack, { play, dPlay, dBack });
-  await R('if(G.ga.on)gaEnd("test");if(G.on)stopTour();LAB.rowDemo=false;D.guide.gaBack=false;ui.tab="places";ui.sel.gstep="g1";ui.op=Object.assign(ui.op||{},{m3:true});renderEditor();""'); await W(400);
+  await R('if(G.ga.on)gaEnd("test");if(G.on)stopTour();LAB.rowDemo=false;D.guide.gaBack=false;ui.tab="places";ui.sel.gstep="g1";ui.op=Object.assign(ui.op||{},{m3:true,"gs:g1":true});renderEditor();""'); await W(400);
   const hin = '#ed input[data-path="D.tour.tourQ.g1.hint.en"]'; const hasH = await p.locator(hin).count();
   if (hasH) { await p.fill(hin, 'Count the kings, not the stones.'); await p.locator(hin).press('Tab'); await p.click('#ed [data-gahrev="g1|en"][data-v="true"]'); }
   const hrev = await R('[D.tour.tourQ.g1.hint&&wordFor(D.tour.tourQ.g1.hint,"en"),D.tour.tourQ.g1.hrev&&D.tour.tourQ.g1.hrev.en]');

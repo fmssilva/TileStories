@@ -161,7 +161,9 @@ const LOOKS = half === 'looks';
     if (!cs.length) continue;
     await show(pt);
     for (const c of cs) {
-      const v = await R(`(function(){ph.style.setProperty(${JSON.stringify(c[2])},${JSON.stringify(PROBE(c[1]))});var e=ph.querySelector(${JSON.stringify(c[0])}),v=e?getComputedStyle(e).getPropertyValue(${JSON.stringify(c[1])}):"(missing)";ph.style.removeProperty(${JSON.stringify(c[2])});return v})()`);
+      // the part's own transition held while it is read (merge P6.5: the video's Play is the Icon button, whose disc eases its background
+      // in --ts-duration): the value it settles on, not a frame of the ease
+      const v = await R(`(function(){var e=ph.querySelector(${JSON.stringify(c[0])}),t0=e?e.style.transition:"";if(e)e.style.transition="none";ph.style.setProperty(${JSON.stringify(c[2])},${JSON.stringify(PROBE(c[1]))});var v=e?getComputedStyle(e).getPropertyValue(${JSON.stringify(c[1])}):"(missing)";ph.style.removeProperty(${JSON.stringify(c[2])});if(e)e.style.transition=t0;return v})()`);
       if (v !== PROBE(c[1])) follow.push(`${pt.row.slice(0, 28)} | ${c[0]} ${c[1]} ${v} after ${c[2]} = ${PROBE(c[1])}`);
     }
   }

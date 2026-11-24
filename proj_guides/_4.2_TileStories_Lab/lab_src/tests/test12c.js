@@ -60,7 +60,8 @@ const LAB = path.join(__dirname, '..');
   const r3 = check({ BLOCK_TABLE: tNo }), r4 = check({ BLOCK_TABLE: tEmpty });
   ok('[reach] a block missing from the reach test fails the build, named (Status); an entry with no value to read fails it (Poll)',
     r3.status === 1 && /\[reach\] status: not in the reach test/.test(r3.stdout) && r4.status === 1 && /\[reach\] poll: no value/.test(r4.stdout), [r3.stdout.trim().split('\n').slice(0, 2), r4.stdout.trim().split('\n').slice(0, 2)]);
-  const ru1 = check({ BLOCK_SRC: srcCopy('reuse1', d => { const f = path.join(d, 'card', 'blocks.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(`var lk=kopt("status","look");return conditionHtml(`, `var lk=kopt("status","look");return '<button type="button">i</button>'+conditionHtml(`)) }) });
+  // merge P6.2v: Status reads its step from the wall's scale (statusStep) before it draws the condition
+  const ru1 = check({ BLOCK_SRC: srcCopy('reuse1', d => { const f = path.join(d, 'card', 'blocks.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(`st=statusStep();return st?conditionHtml(`, `st=statusStep();return '<button type="button">i</button>'+(st?conditionHtml(`).replace(`lk==="scale"?"":sw.year||""):""},`, `lk==="scale"?"":sw.year||""):"")},`)) }) });
   const ru2 = check({ BLOCK_SRC: srcCopy('reuse2', d => { const f = path.join(d, 'card', 'blocks.js'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(`return '<div class="apills">'`, `return '<button type="button">+</button><div class="apills">'`)) }) });
   ok('[reuse] the tree: no rebuilt kind re-implements a shared part (the others on the ratchet); Status drawing its own <button> fails the build (allowed 0), named; Actions one past its ratchet fails it',
     tree.status === 0 && /parts re-implemented in \d+ kinds on the ratchet/.test(tree.stdout) && ru1.status === 1 && /\[reuse\] status: 1 parts re-implemented \(allowed 0\): KPREV\.status <button/.test(ru1.stdout) && ru2.status === 1 && /\[reuse\] actions: \d+ parts re-implemented \(allowed \d+\)/.test(ru2.stdout),
@@ -139,11 +140,11 @@ const LAB = path.join(__dirname, '..');
   const aud = async () => J(`(function(){var k=ph.getBoundingClientRect().width/ph.offsetWidth,q=function(s){var e=ph.querySelector(s);if(!e)return null;var r=e.getBoundingClientRect();return{x:r.left/k,r:r.right/k,y:r.top/k,b:r.bottom/k,w:r.width/k,h:r.height/k}};
     var blk='${await at('audio_guide')}',a=q(blk+" .audio"),bar=q(blk+" .audio__seek .ts-progress__track")||q(blk+" .audio .bar"),cap=q(blk+" .audio__cap")||q(blk+" .acapline"),play=ph.querySelector(blk+" [data-aplay]")||ph.querySelector(blk+" .audio button"),sp=ph.querySelector(blk+" [data-aspeed]")||ph.querySelector(blk+" .aspeed");
     var rows=[].map.call(ph.querySelectorAll(blk+" [data-achap]"),function(e){var r=e.getBoundingClientRect();return{y:r.top/k,b:r.bottom/k,h:r.height/k,x:r.left/k,rr:r.right/k}}),inner=ph.querySelector(blk),ib=inner.getBoundingClientRect(),over=[].filter.call(inner.querySelectorAll("*"),function(e){var r=e.getBoundingClientRect();return r.width&&(r.right>ib.right+1||r.left<ib.left-1)}).length;
-    return{a:a,bar:bar,cap:cap,playBg:play&&getComputedStyle(play.querySelector(".ts-ibtn__disc")||play).backgroundColor,spBg:sp&&getComputedStyle(sp).backgroundColor,spCls:sp&&sp.className,rows:rows,over:over}})()`);
+    return{a:a,bar:bar,cap:cap,playDisc:!!(play&&play.querySelector(".ts-ibtn__disc")),spDisc:!!(sp&&sp.querySelector(".ts-ibtn__disc")),spCls:sp&&sp.className,rows:rows,over:over}})()`);
   await demo(); const a1 = await aud();
   const gaps = a1.rows.slice(1).map((r, i) => r.y - a1.rows[i].b);
   ok('[audio] two rows: the bar spans the player (it was 0 wide), the captions span it under the bar, the speed is a chip (not a second Play disc)',
-    a1.bar && a1.a && a1.bar.w >= a1.a.w * 0.8 && a1.cap && a1.cap.w >= a1.a.w * 0.8 && a1.cap.y >= a1.bar.b && /ts-chip/.test(a1.spCls || '') && a1.spBg !== a1.playBg, a1);
+    a1.bar && a1.a && a1.bar.w >= a1.a.w * 0.8 && a1.cap && a1.cap.w >= a1.a.w * 0.8 && a1.cap.y >= a1.bar.b && /ts-chip/.test(a1.spCls || '') && a1.playDisc && !a1.spDisc, a1);
   ok('[audio] the chapters are rows of 48 pt or more, one under another, none touching another', a1.rows.length === 3 && a1.rows.every(r => r.h >= 44) && gaps.every(g => g >= -0.5), { rows: a1.rows, gaps });
   let sa = await at('audio_guide');
   await click(sa + ' [data-aplay]'); await W(900);
@@ -158,9 +159,9 @@ const LAB = path.join(__dirname, '..');
   await demo(); let sq = await at('knowledge_check');
   const rowsH = await J(`[].map.call(scr.querySelectorAll('${sq} [data-kqa]'),function(e){return e.getBoundingClientRect().height/(ph.getBoundingClientRect().width/ph.offsetWidth)})`);
   await click(sq + ' [data-kqa]:not([data-ok])');
-  const q1 = await J(`(function(){var k=scr.querySelector('${sq} .kq');return{wrong:!!k.querySelector(".ts-choice__opt--wrong .ts-choice__mark--wrong"),right:!!k.querySelector(".ts-choice__opt--correct .ts-choice__mark--correct"),line:(k.querySelector(".ts-choice__line")||{}).textContent||"",next:!!k.querySelector("[data-kqnext]"),of:(k.querySelector(".kq__of")||{}).textContent||""}})()`);
+  const q1 = await J(`(function(){var k=scr.querySelector('${sq} .kq');return{wrong:!!k.querySelector(".ts-choice__opt--wrong .ts-choice__mark--wrong"),right:!!k.querySelector(".ts-choice__opt--correct .ts-choice__mark--correct"),line:(k.querySelector(".ts-choice__line")||{}).textContent||"",next:!!k.querySelector("[data-kqnext]"),of:(k.querySelector(".kq__of")||k.querySelector(".ts-progress__count")||{}).textContent||""}})()`);
   await click(sq + ' [data-kqnext]');
-  const q2 = await J(`(function(){var k=scr.querySelector('${sq} .kq');return{of:(k.querySelector(".kq__of")||{}).textContent||"",q:(k.querySelector(".kq__q")||{}).textContent||"",marks:k.querySelectorAll(".ts-choice__mark").length}})()`);
+  const q2 = await J(`(function(){var k=scr.querySelector('${sq} .kq');return{of:(k.querySelector(".kq__of")||k.querySelector(".ts-progress__count")||{}).textContent||"",q:(k.querySelector(".kq__q")||{}).textContent||"",marks:k.querySelectorAll(".ts-choice__mark").length}})()`);
   await click(sq + ' [data-kqa][data-ok]');
   const q3 = await J(`(function(){var k=scr.querySelector('${sq} .kq');return{line:(k.querySelector(".ts-choice__line")||{}).textContent||"",right:!!k.querySelector(".ts-choice__opt--correct .ts-choice__mark--correct")}})()`);
   ok('[quiz] a real tap on a wrong answer: its ✗ and the right one\'s ✓ (marks), the line ("Actually…" and why), Next question; every answer row 48 pt',
@@ -190,9 +191,9 @@ const LAB = path.join(__dirname, '..');
   const s1 = await J(`(function(){var b=scr.querySelector('${ss}'),on=b.querySelector(".cond__word"),sb=b.querySelector(".cond--scale");return{look:D.card.blockDefs.status.o.look,on:on&&on.textContent,lit:b.querySelectorAll(".cond__seg--on").length,said:sb&&sb.getAttribute("aria-label"),pct:/%/.test(b.textContent+scr.querySelector('${sc}').textContent),steps:b.querySelectorAll(".cond__seg").length,buttons:b.querySelectorAll("button,[role=button],[role=listitem]").length}})()`);
   await edit('bd:status', 'D.card.blockDefs.status.o.look', 'ring'); await demo(); ss = await at('status');
   const s2 = await J(`(function(){var b=scr.querySelector('${ss}');return{arcs:b.querySelectorAll(".cond__arc").length,lit:b.querySelectorAll(".cond__arc--on").length,word:(b.querySelector(".cond__word")||{}).textContent}})()`);
-  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];_b.c=Object.assign({},_b.c||{},{step:"intact"});renderAll(false);""`); await W(300); ss = await at('status');
+  await R(`window._st0=pointPlace().status;pointPlace().status="intact";renderAll(false);""`); await W(300); ss = await at('status');
   const s3i = await J(`scr.querySelectorAll('${ss} .cond__arc--on').length`);
-  await R(`var _b=LAB.demoCard.filter(function(x){return x.kind==="status"})[0];delete _b.c.step;D.card.blockDefs.status.o.look="scale";D.card.blockDefs.compare_points.o.look="scale";renderAll(false);""`);
+  await R(`pointPlace().status=window._st0;D.card.blockDefs.status.o.look="scale";D.card.blockDefs.compare_points.o.look="scale";renderAll(false);""`);
   ok('[status] Status shows the five-step scale (its control; call 67 a: a step bar, five joined segments filled up to the step, its word under it, nothing like a button), Lost all five filled and said (step 5 of 5), no percentage in Status or Compare', s1.look === 'scale' && s1.steps === 5 && s1.lit === 5 && /Lost/.test(s1.on) && /Lost, step 5 of 5/.test(s1.said) && s1.buttons === 0 && !s1.pct, s1);
   ok('[status] Ring (set by its control) counts what survives: Lost an empty ring (no arc lit, never a full one), Intact four arcs', s2.arcs === 4 && s2.lit === 0 && /Lost/.test(s2.word) && s3i === 4, { s2, s3i });
   await demo(); let sc2 = await at('compare_points');
@@ -201,7 +202,7 @@ const LAB = path.join(__dirname, '..');
   const c2 = await J(`[].map.call(scr.querySelectorAll('${sc2} .cmp__pt'),function(p){return[(p.querySelector(".cond__name")||{}).textContent,(p.querySelector(".cond__word")||{}).textContent,(p.querySelector(".cond__line")||{}).textContent,p.querySelectorAll(".cond__arc--on").length]})`);
   await R('D.card.blockDefs.status.o.look="marker";D.card.blockDefs["compare_points"].o.look="marker";renderAll(false);""');
   ok('[status] Compare Points: each point its name and its own step on the scale; Ring (set by its control): each ring captioned with what it measures (Condition) and its step\'s word',
-    c1.length === 2 && /Lost/.test(c1[0][1]) && c1[0][2] === 5 && /Altered/.test(c1[1][1]) && c1[1][2] === 2 && c2.length === 2 && c2.every(x => /Condition/.test(x[2])) && /Lost/.test(c2[0][1]) && c2[0][3] === 0 && c2[1][3] === 3, { c1, c2 });
+    c1.length === 2 && /Lost/.test(c1[0][1]) && c1[0][2] === 5 && /Damaged/.test(c1[1][1]) && c1[1][2] === 3 && c2.length === 2 && c2.every(x => /Condition/.test(x[2])) && /Lost/.test(c2[0][1]) && c2[0][3] === 0 && c2[1][3] === 2, { c1, c2 });
 
   // ---------- [reuse] App › 1.2 › Components: Used by N blocks, each a link to its block ----------
   await demo(); await R('LAB.noCamera=false;""');

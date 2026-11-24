@@ -116,10 +116,12 @@ const fs = require('fs'), path = require('path');
   await tap('#undo');
   ok('[edit] Undo puts the cell back', (await R('JSON.stringify(D.app.theme.accent)')) === acc0);
   await barBack(p);
-  await R('ui.op={"ap:prof":true,"ap:defaults":true};renderEditor();""'); await W(200);
-  await tap('#ed [data-set="@D.app.theme.style"][data-v="playful"]');
+  // merge P6.3 (call 75 d, edit in place): the style a visitor starts on is the theme's own pick, edited in 1.2 Theme and mode; 1.1's
+  // defaults show it as a link row there
+  await R('ui.op={"ap:look":true};renderEditor();""'); await W(200);
+  await tap('#ed [data-fo="ap:look"] [data-set="@D.app.theme.style"][data-v="playful"]');
   const dfs = await barDefaults(p);
-  ok('[edit] 1.1 › The visitor\'s defaults › Style › Playful (a real click): the bar\'s default mark moves and the bar goes with it', dfs.indexOf('style|playful') >= 0 && (await barPressed(p)).indexOf('style|playful') >= 0, dfs);
+  ok('[edit] 1.2 Theme and mode › Style a visitor starts on › Playful (a real click; 1.1\'s defaults link to it): the bar\'s default mark moves and the bar goes with it', dfs.indexOf('style|playful') >= 0 && (await barPressed(p)).indexOf('style|playful') >= 0, dfs);
   await tap('#undo');
 
   // ---------- [words] ----------

@@ -63,8 +63,9 @@ const url = labUrl('#probe');
   await R('D.guidance.pace["' + EC + '"]=50;renderEditor()');
 
   // ---------- 3. the audiences: their own cells, no Guidance level of their own ----------
-  await R(base + 'ui.tab="app";ui.level=1;ui.op={"ap:prof":true,s8look:true};renderEditor()'); await W(200);
-  const ar = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s8look"] tbody tr\'),function(t){return(t.querySelector("td")||{}).textContent})');
+  // merge P6.3 (call 75 d, edit in place): 1.1's Audience is one foldout per audience (aud:expert, aud:fun), its rows inside
+  await R(base + 'ui.tab="app";ui.level=1;ui.op={"ap:prof":true,s8look:true,"aud:expert":true,"aud:fun":true};renderEditor()'); await W(200);
+  const ar = await R('[].map.call(ed.querySelectorAll(\'[data-fo="s8look"] [data-fo^="aud:"] .row > label\'),function(l){return l.childNodes[0].textContent})');
   ok('App › Profiles › Audience has no Guidance level row (how much the mascot speaks is Guide › 7.4 › Overall › Talkativeness)', ar.indexOf('Guidance level') < 0 && ar.indexOf('The mascot') >= 0, ar);
   await R('ui.tab="guide";ui.level=1;ui.op={};renderEditor()'); await W(500);
   await R(base + 'P.profile.asked=false;ui.view="main";ui.stop="half";renderPhone(false)'); await until('!!ph.querySelector(\'.onb [data-onb="fun"]\')', 3000);

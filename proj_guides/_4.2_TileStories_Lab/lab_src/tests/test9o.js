@@ -200,8 +200,10 @@ const url = labUrl('#probe');
   ok('The row demo\'s ▸ is a green round play button, 22 px, 3:1 or more on the Editor\'s dark', pb[0] >= 22 && pb[1] >= 22 && pb[2] === '50%' && /rgb\(47, 179, 107\)/.test(pb[3]) && pb[4] >= 3 && pb[5], pb);
   const keys = ['D.guide.look', 'D.guide.pWords', 'D.guide.pBars', 'D.guide.pSpeed', 'D.guide.voice.speed', 'D.guide.musicVol', 'D.guide.musicDuck', 'D.guide.musicTrack', 'D.app.settings.guide.music', 'D.guide.music'];
   const shown = [];
+  // merge P6.3 (call 75 d, edit in place): Visitor may change it (D.app.settings.guide.music) sits beside the music in Guide › 7.1 › Voice
+  // and guide (gt:voice); App › Settings reads it as a link
   for (const k of keys) {
-    await R(base + 'if(G.on)stopTour();document.body.dataset.rowdemo="";ui.tab="'+(k.indexOf("D.app.")===0?"app":"guide")+'";renderEditor();ed.querySelectorAll(\'[data-fo="gt1"],[data-fo="s7dock"],[data-fo="gt:voice"],[data-fo="ap:set"]\').forEach(function(f){f.open=true})');
+    await R(base + 'if(G.on)stopTour();document.body.dataset.rowdemo="";ui.tab="guide";renderEditor();ed.querySelectorAll(\'[data-fo="gt1"],[data-fo="s7dock"],[data-fo="gt:voice"],[data-fo="ap:set"]\').forEach(function(f){f.open=true})');
     // round 21 (21.10): Speed moved to 1 · The mascot › Voice (round 19): the foldouts above each row opened by real clicks, as the developer does
     const rsel = `.row:has([data-set="@${k}"],[data-sel="@${k}"],[data-num="@${k}"])`; await openAbove(rsel + ' > label');
     const lb = p.locator(rsel + ' > label.rd').first();
