@@ -115,7 +115,7 @@ D.guide.voice = {
 ```
 
 - **What visitors may change:** `D.app.settings.guide = { voice, speed, captions, music, mascot }`, true / false each. This is W's
-  `D.app.settings` shape (`_4.1.2_Prototype/lab_src/js/24_tab_app.js:493`). `D.guide.musicVis` folds into it.
+  `D.app.settings` shape (`_archive/_4.1.2_Prototype/lab_src/js/24_tab_app.js:493`). `D.guide.musicVis` folds into it.
 - **The visitor's part:** `P.guide = { voice, speed, captions, music, musicVol, mute }`. It absorbs `P.vis.speed`, `P.vis.music`,
   `P.vis.musicVol` and `P.guideMute`, so Forget clears them all. `guideSetting(k)` (`guide/tour.js:5`) keeps reading `P` over `D`,
   but only for what `D.app.settings.guide` offers.

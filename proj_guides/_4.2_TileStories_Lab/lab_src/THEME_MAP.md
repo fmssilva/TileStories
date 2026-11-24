@@ -29,7 +29,7 @@ card fell to 6.6:1).
 
 Version 0. **Audited at commit `78ea86f`** ("Let the worker guide drive Lab rounds and brief merge P1a.2 in it"). The P1a.2 builder's
 uncommitted work in `src/` (the router, `src/screen/`, the devices, the preview bar's changes) is **not** included: B was read from
-`git archive 78ea86f`. W is the frozen World Editor Lab (`proj_guides/_4.1.2_Prototype/lab_src`).
+`git archive 78ea86f`. W is the frozen World Editor Lab (`proj_guides/_archive/_4.1.2_Prototype/lab_src`).
 
 This is the same kind of map as `STATE_MAP.md`, for the look: every `--ts-*` token of Unity's theme, what in the two Labs means it,
 what has no token yet, the looks and modes, one profile model and one Editor kit. Merge P1b (`_4.2_Lab_Merge_Plan.md` §3) builds

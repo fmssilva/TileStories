@@ -4,7 +4,7 @@
 the merged app becomes **premium, minimalist, immersive, 3D, "wow" and modern**. Nothing was built. It feeds P3 (components),
 P4 (screens), P5 (media) and P6 (blocks) of `_4.2_Lab_Merge_Plan.md`; the developer reads it before any of them starts.
 
-Names: **W** = the App prototype (World Editor Lab, frozen at v20.1, `_4.1.2_Prototype/World_Editor_Lab.html`). **B** = this Lab
+Names: **W** = the App prototype (World Editor Lab, frozen at v20.1, `_archive/_4.1.2_Prototype/World_Editor_Lab.html`). **B** = this Lab
 at **HEAD `4a6ca97`** (P1b.1 done; the P1b.2 builder's work in `src/` is not in it). "(guess)" marks a judgement not measured.
 
 **The calls this review works inside** (`_4.2_Lab_Merge_Plan.md` §5): W's App design wins where both style the same role (call 7);

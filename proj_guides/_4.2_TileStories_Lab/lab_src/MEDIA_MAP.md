@@ -2,7 +2,7 @@
 
 Version 0. **Audited at commit `73b2614`** ("Brief the parallel screens and media maps in the worker guide"). B's code was read from
 `git archive 73b2614`, not from the working tree, where the P2.1 + P2.2 builder is changing `src/`. The mascot's GLBs
-(`assets/mascot/`, not committed) were read on this computer. W is the frozen World Editor Lab (`_4.1.2_Prototype/lab_src`, v20.1).
+(`assets/mascot/`, not committed) were read on this computer. W is the frozen World Editor Lab (`_archive/_4.1.2_Prototype/lab_src`, v20.1).
 Unity was read on disk (`TileStories/Assets/Framework/Runtime/`, read only). Nothing was run: no browser, no tests, no captures.
 
 This is the same kind of map as `VOICE_MAP.md`, for the media. Merge P5 (`_4.2_Lab_Merge_Plan.md` §2 "Media", §3 the P5 row, §5

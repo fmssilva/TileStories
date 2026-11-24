@@ -18,14 +18,20 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   const el = { n: 0 };
   await p.route('**/api.elevenlabs.io/**', r => { const body = JSON.parse(r.request().postData() || '{}'), t = body.text || '', st = [], en = []; el.n++; for (let i = 0; i < t.length; i++) { st.push(i * .06); en.push(i * .06 + .05); }
     r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ audio_base64: MP3.toString('base64'), alignment: { characters: t.split(''), character_start_times_seconds: st, character_end_times_seconds: en } }) }); });
-  await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(800);
+  const TL = Date.now(); await p.goto(url); await p.waitForFunction(() => window.LAB, null, { timeout: 90000 }); await p.waitForTimeout(800);
+  console.log('TIME the page loaded ' + Math.round((Date.now() - TL) / 1000) + ' s');
   const R = src => p.evaluate(s => LAB.run(s), src); const W = ms => p.waitForTimeout(ms);
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await R(src)) return true; await W(60); } return false; };
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   // a finger on the phone: a real click at the middle of an element, a real drag on it
   const box = async sel => p.locator('#ph ' + sel).first().boundingBox();
   const tap = async sel => { const r = await box(sel); if (!r) return false; await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); return true; };
-  const drag = async (sel, dy) => { const r = await box(sel); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2 + dy, { steps: 6 }); await p.mouse.up(); };
+  /* a drag waits for its element's box (a redraw can hold it for a frame or two: P7.0's core run once found the grabber there but not
+     yet laid out), up to 3 s; with no box then, one named check fails and the file goes on */
+  const drag = async (sel, dy) => { let r = null; const t0 = Date.now();
+    while (!(r = await p.locator('#ph ' + sel).first().boundingBox({ timeout: 500 }).catch(() => null)) && Date.now() - t0 < 3000) await W(60);
+    if (!r) { ok(`the drag on ${sel}: its element is on the phone to drag (its box waited for 3 s)`, false, { sel, dy }); return false; }
+    await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2 + dy, { steps: 6 }); await p.mouse.up(); return true; };
   const size = async sel => { const r = await box(sel); return r ? [Math.round(r.width), Math.round(r.height)] : [0, 0]; };
   if (process.env.MUTATE) { await R('resumeTourAt=function(pt){pt=pt||G.resumeAt;if(!pt)return;G.resumeAt=null;hideStopUi();if(G.on)stopTour();startTour()}'); console.log('MUTATION: the toast\'s Resume starts the tour again from the start (no step, no sentence)'); }
   // the device voice, muted: its words go on by time (one every ~350 ms), the same on every run
@@ -45,6 +51,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
     ok(`a. ${dark ? 'dark' : 'light'}, step ${id}: Azu points from beside the block, 0 px over any words (measured once the tour's scroll has landed)`, landed && o === 0 && await R('ph.querySelector(".mascot").classList.contains("pointing")'), { landed, o });
   }
   await R('stopTour();P.profile.mode="phone";renderAll(false)');
+  tsec('a. Azu beside the block (6 landings)');
   // b. the mouth on a recorded line: at a pause it rests (the curves do not hold it open); under Reduce Motion it does not move
   await R(base + 'P.guide.mute=false;P.profile.lang="pt";D.guide.azuStyle=scopeFull("D.guide.azuStyle","tile");D.guide.voice.set=VOICE_DEFAULT;D.guide.voice.set="azure-sonia-raquel";ui.view="main";ui.stop="full";renderAll(false);startTour();G.i=D.tour.guideSteps.findIndex(function(s){return s.id==="g1"});stopSpeech();runStep()');
   const curves = await until('mouthNow().kind==="curves"&&G.recAudio&&G.recAudio.currentTime>.6', 8000);
@@ -56,6 +63,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   const still = new Set(); for (let i = 0; i < 15; i++) { still.add(await R('ph.querySelector(".mascot .mouth").getAttribute("d")')); await W(70); }
   ok('b. ...under Reduce Motion, while it plays, the mouth does not move', still.size === 1 && await R('!!G.recAudio&&!G.recAudio.paused'), [...still]);
   await R('P.profile.motion="phone";stopTour();P.guide.mute=true;P.profile.lang="en";D.guide.voice.set="device"');
+  tsec('b. the mouth');
   // c. the wall's answers: the voice service's one order (an answer: live first), Speaking now says which; no camSay.source any more
   await R(base + 'D.guide.voice.set=VOICE_DEFAULT;window.LABKEYS={};ui.view="main";ui.stop="closed";setOverlay("ask",true);renderPhone(false);ui.tab="guide";renderEditor()'); await R('camSay("Test answer on the wall.")'); await W(300);
   const c1 = await R('[extPoint("camSay.source").length,voiceNow()&&voiceNow().src,voiceNow()&&voiceNow().answer,(ed.querySelector(".saynow")||{}).textContent,ph.querySelector(".ca-ans").textContent]');
@@ -65,6 +73,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   ok('c. ...with the live voice\'s key: the live voice first (an answer), as on the card; Speaking now says Live', c2[0] === 'live' && /^Live · ElevenLabs/.test(c2[1]) && c2[2] && el.n >= 1, c2);
   await R('stopSpeech();window.LABKEYS={};D.guide.voice.live.provider="set";D.guide.voice.set="device";setOverlay("ask",false);ui.stop="full";renderPhone(false)');
 
+  tsec('c. the wall\'s answers');
   // ---------- Mini: Pause and Stop ----------
   await tourAt('g1', 'mini');
   const ms = [await size('.gd-mini [data-g="pause"]'), await size('.gd-mini [data-g="stop"]')];
@@ -74,6 +83,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await tap('.gd-mini [data-g="play"]'); await W(900);
   ok('...a tap on Play goes on from there', await R('!G.paused') && await R('G.hl.k') > k0);
 
+  tsec('Mini');
   // ---------- Compact ----------
   await drag('.gd-grab', 90); await W(300);
   const cp = await R('[ui.dockH,!!ph.querySelector(".gdock"),!!ph.querySelector(".gbtn.tour .gb-ring"),!!ph.querySelector(".gb-pause"),!!G.timer&&!G.paused]');
@@ -94,6 +104,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await R('D.guide.captions=false;renderGuide()'); ok('...with captions off, nowhere', await R('!ph.querySelector(".gbubble")&&!ph.querySelector(".gcap")&&!ph.querySelector(".gtele:not(.tl-out)")'));
   await R('D.guide.captions=true');
 
+  tsec('Compact');
   // ---------- Stop: the toast and Resume; Ask first ----------
   await tourAt('g3', 'mini'); await until('G.hl&&G.hl.k>=13', 9000);
   const at = await R('[D.tour.guideSteps[G.i].id,G.hl.k,sentenceStart(G.hl.k)]');
@@ -116,6 +127,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   await tap('.gd-mini [data-g="stop"]'); await W(200); await tap('[data-gstop="yes"]'); await W(250);
   ok('...Stop: it stops, with no toast', await R('!G.on&&!ph.querySelector(".gtoast")&&!ph.querySelector(".gstopask")'));
 
+  tsec('Stop, its toast, Ask first');
   // ---------- Previous replays the sentence ----------
   await tourAt('g3', 'peek'); await until('G.hl&&G.hl.k>=13', 9000);
   const pv = await R('[G.i,G.hl.k,sentenceStart(G.hl.k)]'); await tap('.gd-ctl [data-g="prev"]'); await W(150);
@@ -163,6 +175,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   ok('...Start the tour from the wall: the card opens at Full and the tour runs', await R('G.on&&ui.stop==="full"'));
   await R('stopTour()');
 
+  tsec('the ✦ and its menu');
   // ---------- Azu: a tap plays; the menu only when asked; the hint ----------
   await past(); const pk0 = await R('G.pokes||0'); await tap('.azfab'); await W(150);
   ok('A tap on Azu (Tap on Azu = Play): it plays (a poke), never the menu', await R('G.pokes||0') === pk0 + 1 && await R('!overlayOn("menu")&&!ph.querySelector(".gbmenu")'));
@@ -190,6 +203,7 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   ok('...Calm: never by itself', await R(hintN + '===0'));
   await R('D.guide.life="lively";gdStop("t");gdVM("gbhint").shown=1');
 
+  tsec('Azu\'s tap and the hint');
   // ---------- the label folds after 4 s of being seen (the Locate Button's rule and code) ----------
   await past(); await R('G.gb.folded=false;G.gb.shown=0;fabLayer()'); await W(300);
   const lb0 = await R('!ph.querySelector(".gb-lab").classList.contains("fold")'); await W(4500);

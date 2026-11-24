@@ -3,7 +3,7 @@
 Version 0. **Audited at commit `7f75c38`** ("Brief the parallel component and voice maps in the worker guide"). B was read from
 `git archive 7f75c38`, not from the working tree, so the P1b.1 builder's uncommitted work in `src/` (the token table, the one dark
 mode, the rename of the card's table to `var(--ts-…)`, the colour ratchet) is **not** included: every B count below is from
-before P1b.1. W is the frozen World Editor Lab (`proj_guides/_4.1.2_Prototype/lab_src`, v20.1). Unity was read on disk
+before P1b.1. W is the frozen World Editor Lab (`proj_guides/_archive/_4.1.2_Prototype/lab_src`, v20.1). Unity was read on disk
 (`TileStories/Assets/Framework/Runtime/UI/`, read only).
 
 This map prepares merge **P3** (`_4.2_Lab_Merge_Plan.md` §3): one component registry, B's card and guide moved onto it, the
@@ -466,6 +466,6 @@ first; P3.3 and P3.4 depend on P3.2. P4's screens then take the same registry (t
 - **P1b.2:** the profile model (the audience's roundness, density, icon line, type step and motion style are what the reach test
   switches), the one profile bar (the test's real clicks) and the Editor kit (each component's rows and demo).
 - **The developer's approval** of the PROPOSED options and tokens (§2.3, `THEME_MAP` §1.2) and decision 1: P3's gate.
-- **W's Playful sprites** (`_4.1.2_Prototype/lab_src/media/*.txt`, data URIs): copied into `assets/` as files (the page stays under
+- **W's Playful sprites** (`_archive/_4.1.2_Prototype/lab_src/media/*.txt`, data URIs): copied into `assets/` as files (the page stays under
   its size target).
 - Nothing else found: the capture tools (P1a.2) and the router (P1a.2) are in place.

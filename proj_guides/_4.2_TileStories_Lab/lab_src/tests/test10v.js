@@ -12,7 +12,9 @@
 //   36 x 5 (E4), the dot 8, the bar 6; the layers (D9): the dialog over the sheet;
 // [theme] the options that vary by theme take the look's pick (Playful: Fill chips, segments and answers, Solid icon buttons, sentence-case
 //   eyebrows; the Editor row says so), Premium the author's; Playful draws its 9-slice frames from assets/playful/ (each file served).
-// MUTATE=1: the option classes are dropped, the switch is 51 px wide, Playful's frames are not laid: [editor], [sizes] and [theme] turn red.
+// [faces] the chip's 500 draws with Unity's Medium face (embedded and loaded; its words measured between the 400's and the 600's).
+// MUTATE=1: the option classes are dropped, the switch is 51 px wide, Playful's frames are not laid, Atkinson's 500 face is taken out:
+//   [editor], [sizes], [theme] and [faces] turn red.
 const { chromium, labUrl } = require('./pw');
 const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const url = labUrl('#probe');
@@ -25,8 +27,9 @@ const url = labUrl('#probe');
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info) : '')); };
   if (process.env.MUTATE) {
     await R('compOptCls=function(){return""};D.theme.shared.lengths.filter(function(t){return t.name==="--ts-switch-width"})[0].value="51px";applyTokens();' +
-      'var st=document.createElement("style");st.textContent=".ts-style-playful{--kb-chip-up:none;--kb-chip-on-up:none;--kb-btn-up:none;--kb-btn2-up:none}";document.head.appendChild(st);""');
-    console.log('MUTATION: the option classes dropped, the switch 51 px wide, Playful\'s frames not laid');
+      'var st=document.createElement("style");st.textContent=".ts-style-playful{--kb-chip-up:none;--kb-chip-on-up:none;--kb-btn-up:none;--kb-btn2-up:none}";document.head.appendChild(st);' +
+      '[].forEach.call(document.styleSheets,function(s){try{for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r instanceof CSSFontFaceRule&&/Atkinson/.test(r.style.fontFamily)&&r.style.fontWeight==="500")s.deleteRule(i)}}catch(e){}});""');
+    console.log('MUTATION: the option classes dropped, the switch 51 px wide, Playful\'s frames not laid, Atkinson\'s 500 face taken out');
   }
   const base = 'ui.device="phone_p";DEVICES.phone_p.h=844;if(G.on)stopTour();closeOverlays();D.guidance.on=false;D.card.hints.on=false;LAB.previewBar=false;LAB.rowDemo=true;' +
     'P.profile.lang="en";P.guide.mute=true;P.introSeen=true;P.profile.motion="reduced";P.profile.style="premium";P.profile.mode="light";' +
@@ -126,6 +129,15 @@ const url = labUrl('#probe');
   ok('[theme] Playful draws its 9-slice frames (assets/playful/: the chip and the selected chip, light and dark), each file served; Premium lays none',
     prem.frame === 'none' && /chip-up\.svg/.test(play.frame) && /chip-on-up\.svg/.test(play.frameOn) && /chip-up-d\.svg/.test(playD.frame) && files.length === 3 && served.every(s => s === 200), { prem: prem.frame, play: [play.frame, play.frameOn, playD.frame].map(x => x.slice(-40)), served });
   await bar(p, 'style', 'premium'); await bar(p, 'mode', 'light'); await W(200);
+
+  // ---------- [faces] the chip's 500 draws with Unity's Medium face ----------
+  /* a 500 with no face of its own falls back to the 400 (CSS font matching): the words' canvas widths at 400 / 500 / 600 in the chip's
+     own size and family tell the faces apart; the page's fonts settled first (document.fonts.ready) */
+  await R('goScreen("kit");renderPhone(false);""'); await p.evaluate(() => document.fonts.ready.then(() => 0)); await W(200);
+  const fc = await R('var ch=scr.querySelector(".ts-chip:not(.ts-chip--on)"),c=getComputedStyle(ch),t=ch.textContent.trim(),x=document.createElement("canvas").getContext("2d"),w=function(k){x.font=k+" "+c.fontSize+" "+c.fontFamily;return Math.round(x.measureText(t).width*100)/100};' +
+    '[c.fontWeight,c.fontFamily.split(",")[0],t,w(400),w(500),w(600),Array.from(document.fonts).filter(function(f){return/Atkinson/.test(f.family)&&f.status==="loaded"}).map(function(f){return f.weight}).sort().join()]');
+  ok('[faces] the chip\'s words (Atkinson 500, _4.1.7 §3.1) draw with the Medium face: Unity\'s AtkinsonHyperlegibleNext-Medium embedded and loaded beside the 400, 600 and 700, its words wider than the 400\'s and narrower than the 600\'s (no fall back to the 400)',
+    fc[0] === '500' && /Atkinson/.test(fc[1]) && fc[6] === '400,500,600,700' && fc[4] > fc[3] && fc[4] < fc[5], fc);
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');
   console.log(fails ? 'FAILED ' + fails : 'ALL PASS'); await b.close(); process.exit(fails ? 1 : 0);

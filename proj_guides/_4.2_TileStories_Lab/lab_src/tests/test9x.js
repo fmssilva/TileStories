@@ -12,10 +12,11 @@
 // [intro] the new words, warm (no "Now", no "tap Ask"), EN and PT, about 8 s (its recording), naming a control on the screen at that moment.
 // [promise] the quiz promise's card covers neither the hero's title nor its line (the card's top below the line's bottom), EN and PT.
 // [tap here] the wall's Tap here.: its tail's tip meets the mascot's head (within 4 px, the test's own measure of the figure), the mascot
-//   pointing at the marker. [card] the Ribeira Palace opened by a real tap on its marker at 390 px: the mascot in sight beside Start the
+//   pointing at the marker; the bubble beside the head when a side of it is free, above it only when neither is (round 19.7's rule): at
+//   the wall's own pan (no side free) and panned to a free side. [card] the Ribeira Palace opened by a real tap on its marker at 390 px: the mascot in sight beside Start the
 //   guide, left of it, nothing over anything (the hero's words, the mascot, Start, Find it on the wall, the pin), each text whole, each
 //   target 44 px; Start's glow once the card has settled, gone after a real tap. [guess] Guess the year waits 14 s, 18 s the first time in a
-//   visit; its two Editor rows. [reduced motion] the glow without its pulse; the mascot beside the marker with no hop.
+//   visit; its two Editor rows. [reduced motion] the glow without its pulse; Tap here. at the same places with no hop.
 // MUTATE=1: the set picked by its count, the old introduction, no room for the hero's words under a beat card, no mascot at the hero, the
 //   bubble's tail off the head, Guess the year at 8 s: the checks named [voice], [intro], [promise], [card], [tap here] and [guess] turn red.
 const { chromium, labUrl, tipPlaced } = require('./pw');
@@ -158,22 +159,42 @@ const url = labUrl('#probe');
   ok('[promise] the quiz promise\'s card leaves the hero\'s title and line clear: its top below the line\'s bottom (the test\'s arithmetic), EN and PT', ['en', 'pt'].every(l => prm[l][4] === 'hero' && prm[l][0] >= prm[l][2] && prm[l][0] >= prm[l][1] && prm[l][3] > 40), prm);
   tsec('promise');
 
-  // ---------- [tap here] the tail on the head ----------
-  const tapHere = async (reduce) => {
-    await R(base({ reduce }) + 'D.guidance.on=true;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guidance.pace=scopeFull("D.guidance.pace",5);G.gd.demo=false;gdChip(null);setOverlay("ask",false);setOverlay("menu",false);setWall("ribeira");ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;gdAdvance(250);""');
+  // ---------- [tap here] the tail on the head; beside the head when a side is free ----------
+  /* round 19.7's rule (call 89 e): the bubble sits beside Azu's head when a side of the head has room, and above the head (the `down`
+     tail, measured by the same 4 px) only when neither side has. At the wall's own pan the Ribeira Palace's Azu stands above its marker
+     with the phone's edge right of its head and the Torreão's marker left of it, so its bubble goes above the head; panned to 0.5 the
+     head has room on its right, so there the bubble must be beside it. The solver stays as it is: P8.1's edge lean will give the
+     Torreão case a side. A side's room is the test's own arithmetic: the bubble's own box beside the head (the tail's reach GD_TIP),
+     centred on it, inside the phone's gutters (GD_GUT), over neither the marker's ring (GD_RING) nor any marker's or point's
+     dot or name on the wall. */
+  const tapHere = async (reduce, camX) => {
+    await R(base({ reduce }) + 'D.guidance.on=true;D.guidance.items.gbhint.on=false;gdGroupById("inview").on=false;D.guidance.pace=scopeFull("D.guidance.pace",5);G.gd.demo=false;gdChip(null);setOverlay("ask",false);setOverlay("menu",false);setWall("ribeira");' + (camX != null ? `ui.camX=${camX};` : '') + 'ui.view="main";ui.stop="closed";renderPhone(false);G.gd.manual=true;gdStop("test");gdResetVisitor();G.gd.movedAt=null;G.gd.onWall=false;gdAdvance(250);""');
     await W(300); await R('var t0=gdNow();while(gdNow()-t0<40000){gdAdvance(250);if(G.gd.cur&&G.gd.cur.item.id==="tapmarker")break}""'); /* the tip's own landing (pw.js tipPlaced, merge P6.8: Azu's hop over, the tip placed from where Azu stands), then the measure */ await tipPlaced(p, 8000, 'tapmarker');
     /* the words: the words' button (an App tip carries Show less beside them, merge P3.5b7b, call 44 a; as test9ja reads them) */
     /* the test's own figure: the still picture's opaque pixels, as drawn (object-fit: contain); the head its top 40 %, middle 60 % */
-    return R('var az=ph.querySelector(".azfab"),i=az.querySelector(".azstill"),r=i.getBoundingClientRect(),c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;var x=c.getContext("2d");x.drawImage(i,0,0);var d=x.getImageData(0,0,c.width,c.height).data,L=1e9,T=1e9,Rr=-1,B=-1;' +
+    /* no tip on the phone (a mutation, a tip gone before its measure): one result that fails every check, never a crash */
+    return R('var az=ph.querySelector(".azfab"),bub0=ph.querySelector(".gdbub");if(!az||!bub0||!az.querySelector(".azstill")||!bub0.querySelector(".gdtail")){["no tip",99,false,false,false,false,"",-1,[false,false],"",["",""]]}else{' +
+      'var i=az.querySelector(".azstill"),r=i.getBoundingClientRect(),c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;var x=c.getContext("2d");x.drawImage(i,0,0);var d=x.getImageData(0,0,c.width,c.height).data,L=1e9,T=1e9,Rr=-1,B=-1;' +
       'for(var y=0;y<c.height;y++)for(var q=0;q<c.width;q++)if(d[(y*c.width+q)*4+3]>40){L=Math.min(L,q);Rr=Math.max(Rr,q);T=Math.min(T,y);B=Math.max(B,y)}var s=Math.min(r.width/c.width,r.height/c.height),ox=r.left+(r.width-c.width*s)/2,oy=r.top+(r.height-c.height*s)/2,F={l:ox+L*s,r:ox+(Rr+1)*s,t:oy+T*s,b:oy+(B+1)*s},w=F.r-F.l,h=F.b-F.t,H={l:F.l+w*.2,r:F.r-w*.2,t:F.t,b:F.t+h*.4};' +
       'var bub=ph.querySelector(".gdbub"),tl=bub.querySelector(".gdtail").getBoundingClientRect(),k=bub.dataset.tail,mid=(tl.top+tl.bottom)/2,cx=(tl.left+tl.right)/2,gap=k==="left"?Math.abs(tl.left-H.r):k==="right"?Math.abs(tl.right-H.l):k==="down"?Math.abs(tl.bottom-H.t):Math.abs(tl.top-F.b),along=k==="left"||k==="right"?(mid>=H.t-1&&mid<=H.b+1):(cx>=H.l-1&&cx<=H.r+1);' +
-      'var m=gdMarker(),A=az.getBoundingClientRect(),P=ph.getBoundingClientRect(),qq=P.height/ph.offsetHeight,ax=(A.left+A.right)/2,mx=P.left+m.x*qq,pt=ph.querySelector(".gdpoint");[k,Math.round(gap*10)/10,along,az.classList.contains("gd-point"),az.dataset.gdlean===(mx<ax?"left":"right"),!!pt&&getComputedStyle(pt).display!=="none",bub.querySelector("[data-gdbub]").textContent.trim(),az.getAnimations().length]');
+      'var m=gdMarker(),A=az.getBoundingClientRect(),P=ph.getBoundingClientRect(),qq=P.height/ph.offsetHeight,ax=(A.left+A.right)/2,mx=P.left+m.x*qq,pt=ph.querySelector(".gdpoint");' +
+      /* the room on each side of the head (client px, as the figure): [left of the head, right of it] */
+      'var bb=bub.getBoundingClientRect(),bw=bb.width,bh=bb.height,hy=(H.t+H.b)/2,my=P.top+m.y*qq,rg={l:mx-GD_RING*qq,r:mx+GD_RING*qq,t:my-GD_RING*qq,b:my+GD_RING*qq},mks=[].filter.call(ph.querySelectorAll("#wall .mk b,#wall .mk span,.campins .cpin b,.campins .cpin i"),gdSeen).map(function(e){var x=e.getBoundingClientRect(),o=e.closest(".mk,.cpin");return{l:x.left,r:x.right,t:x.top,b:x.bottom,n:(o||e).textContent.trim().slice(0,24)}}),' +
+      /* each side: "" when free, else what takes it (the phone's edge, the marker's ring, a marker's or point's words) */
+      'room=function(l){var X={l:l,r:l+bw,t:hy-bh/2,b:hy+bh/2},o=mks.filter(function(o){return gdOver(X,o)>0})[0];return X.l<P.left+GD_GUT*qq||X.r>P.right-GD_GUT*qq?"the phone edge":gdOver(X,rg)?"the marker ring":o?o.n:""},why=[room(H.l-GD_TIP*qq-bw),room(H.r+GD_TIP*qq)],free=why.map(function(w){return!w});' +
+      '[k,Math.round(gap*10)/10,along,az.classList.contains("gd-point"),az.dataset.gdlean===(mx<ax?"left":"right"),!!pt&&getComputedStyle(pt).display!=="none",bub.querySelector("[data-gdbub]").textContent.trim(),az.getAnimations().length,free,m.id,why]}');
   };
-  const th = await tapHere(false);
-  ok('[tap here] the wall\'s "Tap here.": its tail\'s tip meets the mascot\'s head (within 4 px, the test\'s own measure of the figure), the bubble beside the head, the mascot pointing at the marker (leaning to it, its pointer shown)',
-    th[1] <= 4 && th[2] && (th[0] === 'left' || th[0] === 'right') && th[3] && th[4] && th[5] && th[6] === 'Tap here.', th);
-  const thr = await tapHere(true);
-  ok('[reduced motion] ...under Reduce Motion: the same place, no hop (no animation on the mascot), the tail on the head', thr[1] <= 4 && thr[2] && thr[7] === 0, thr);
+  /* the rule: beside the head; above it (the `down` tail) only when neither side is free */
+  const byRule = t => t[0] === 'left' || t[0] === 'right' || t[0] === 'down' && !t[8][0] && !t[8][1];
+  const placed = t => t[1] <= 4 && t[2] && t[3] && t[4] && t[5] && t[6] === 'Tap here.' && t[9] === 'painting';
+  const th = await tapHere(false), thf = await tapHere(false, 0.5);
+  ok('[tap here] the wall\'s "Tap here." (the Ribeira Palace, the wall\'s own pan): its tail\'s tip meets the mascot\'s head (within 4 px, the test\'s own measure of the figure), the mascot pointing at the marker (leaning to it, its pointer shown); above the head only because neither side is free (the phone\'s edge, the Torreão\'s marker: round 19.7\'s rule)',
+    placed(th) && byRule(th), th);
+  ok('[tap here] ...where a side is free (the wall panned to 0.5, room beside the head by the test\'s arithmetic): the bubble beside the head, its tail on it',
+    (thf[8][0] || thf[8][1]) && placed(thf) && (thf[0] === 'left' || thf[0] === 'right'), thf);
+  const thr = await tapHere(true), thrf = await tapHere(true, 0.5);
+  ok('[reduced motion] ...under Reduce Motion: the same places at both pans (above the head where no side is free, beside it where one is), no hop (no animation on the mascot), the tail on the head',
+    [[thr, th], [thrf, thf]].every(([r, t]) => r[0] === t[0] && r[1] <= 4 && r[2] && r[7] === 0 && byRule(r)), { thr, thrf });
   await R('gdStop("test");D.guidance.on=false;P.profile.motion="phone";""');
   tsec('tap here');
 

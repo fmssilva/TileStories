@@ -146,7 +146,7 @@ function effectUsesOf(id){var out=[],add=function(where,node,ref){out.push({wher
   return out}
 
 /* ----- the looks with no older home (D.effects.looks): W's region, point and On tap styles and its Wall Life rows (read from the
-   frozen World Lab, _4.1.2_Prototype/lab_src/js: 01_data.js, 33_markers.js, 30_tap.js), and the markers' two effects the phone draws
+   frozen World Lab, _archive/_4.1.2_Prototype/lab_src/js: 01_data.js, 33_markers.js, 30_tap.js), and the markers' two effects the phone draws
    (the pin's ring and Locate's found ring, world/markers.js). The world layer draws them (world/world.js, world/wall-life.js,
    world/on-tap.js). A colour of the art is a Color32 ([r, g, b]), never a UI colour. ----- */
 var EFFECT_REGION_BASE={line:{width_cm:0.4,min_px:1.2,max_px:4,color_mode:"accent",color:[255,255,255],opacity:0.95,pattern:"solid",dash_cm:3,gap_cm:2,smooth:0.5,placement:"edge",offset_cm:0,glow:true,glow_width_cm:2,glow_intensity:0.7,double:false,double_gap_cm:1.5},

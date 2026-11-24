@@ -3,7 +3,7 @@
 Version 0. **Audited at commit `86fae77`** ("Settle the voice map's decisions and brief merge P2.1 + P2.2 in the worker guide"). B's
 code was read from `git archive 86fae77`, not from the working tree, where the P2.1 + P2.2 builder is changing `src/` (so
 `guide/voice.js` and `agent/live-voice.js`, named below, are moving into `services/voice*.js` in that round). The frozen World Lab
-(W, `_4.1.2_Prototype/lab_src`) and Unity (`TileStories/Assets`, Unity 6000.3) were read on disk, read only.
+(W, `_archive/_4.1.2_Prototype/lab_src`) and Unity (`TileStories/Assets`, Unity 6000.3) were read on disk, read only.
 
 This is the same kind of map as `VOICE_MAP.md`, for the language and the motion. Merge P2.3 (`_4.2_Lab_Merge_Plan.md` §3, the P2
 row: "the language and motion services") builds from it. "(guess)" marks a judgement that was not measured. File references are

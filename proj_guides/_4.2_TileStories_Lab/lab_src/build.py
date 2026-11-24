@@ -52,7 +52,7 @@ def rd(*p):
 # media/FONT_*.txt, each a data: URL), so the page has its words and its faces even opened from disk
 EMBED = [('__REALSTR__', os.path.join(D, 'src', 'core', 'realstrings.json'))]
 EMBED += [('__FONT_' + k + '__', os.path.join(D, 'media', 'FONT_' + k + '.txt')) for k in
-          ('FRAUNCES', 'ATK400', 'ATK600', 'ATK700', 'MONO400', 'MONO500', 'FREDOKA')]
+          ('FRAUNCES', 'ATK400', 'ATK500', 'ATK600', 'ATK700', 'MONO400', 'MONO500', 'FREDOKA')]
 # beside the page, in assets/: the pictures live there (committed); the 3D mascot's models and thumbnails are copied there from
 # proj_guides/mascote/3d (assets/mascot/, not committed). The code names each file by its path ("assets/..."); a path it names that
 # assets/ lacks fails the build. Over http (tools/serve.py, the published Lab) they load; opened from disk the models cannot be

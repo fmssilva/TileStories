@@ -436,7 +436,7 @@ Read this first in a new Architect chat, then `__AI_Architect.md`. It says where
 ## 1. Where the work is
 
 - **The target is the Block Components Lab** (https://claude.ai/artifact/Gpjf7yvoYHjGebmmNhuw2o), the record copy
-  `_4.2_TileStories_Lab/Block Components Lab.html`, and its sources `_4.2_TileStories_Lab/lab_src/` (modules by feature, the build,
+  `_archive/Block Components Lab.html`, and its sources `_4.2_TileStories_Lab/lab_src/` (modules by feature, the build,
   the tests; `PROTOTYPE_STRUCTURE.md` says where a change goes, `README.md` how to prove and publish it).
 - **Publishing:** the page goes from the record copy on disk, with `root` `_4.2_TileStories_Lab` (a redeploy to the same link
   keeps the voice files and the capabilities). From an account that cannot open the link (a read says "not found"): the owner

@@ -598,7 +598,7 @@ The code was not re-read for version 2. New file:line citations come from the au
 - **LAB** a row only the Lab has. **DEV** a developer row that also exists in Unity (it never ships to visitors).
 - **A1 #12** means item 12 of audit A1. **F7** means A5's fix 7 unless another audit is named.
 
-Paths: `B:` is `proj_guides/_4.2_TileStories_Lab/lab_src/src/`, `W:` is `proj_guides/_4.1.2_Prototype/lab_src/js/`,
+Paths: `B:` is `proj_guides/_4.2_TileStories_Lab/lab_src/src/`, `W:` is `proj_guides/_archive/_4.1.2_Prototype/lab_src/js/`,
 `U:` is `TileStories/Assets/Framework/Editor/POIEditor/`, `M:` is the mock file. `Runtime/…` and `R:` are under `TileStories/Assets/Framework/`. `WCD` is `R:Core/WallConfigData.cs`, `CCD` is `R:Core/CardConfigData.cs`.
 
 ---
@@ -1573,7 +1573,7 @@ names, order). The rows below are where each B item sits now; the scope bar's ro
 
 ### 5.2 · W (the frozen World Editor Lab, audit A2: 314 items, 88 not OK)
 
-Tabs: **App · Global Scene · Specific Marker · [Detail Card] · Experiences · [Guide] · Decisions** (`_4.1.2_Prototype/lab_src/shell_body.html:48-54`; the tab dispatch is `W:28_editor_shell.js:13`). Version 1 listed "Global, Specific, Experiences, App, Decisions" and cited `:12`: fixed (A2 #10).
+Tabs: **App · Global Scene · Specific Marker · [Detail Card] · Experiences · [Guide] · Decisions** (`_archive/_4.1.2_Prototype/lab_src/shell_body.html:48-54`; the tab dispatch is `W:28_editor_shell.js:13`). Version 1 listed "Global, Specific, Experiences, App, Decisions" and cited `:12`: fixed (A2 #10).
 
 **Outside the tabs and the kit**
 

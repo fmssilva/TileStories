@@ -2,7 +2,7 @@
 
 Version 0. **Audited at commit `73b2614`** ("Brief the parallel screens and media maps in the worker guide"). B's code was read from
 `git archive 73b2614`, not from the working tree, where the P2.1 + P2.2 builder is changing `src/`. W is the frozen World Editor Lab
-(`proj_guides/_4.1.2_Prototype/lab_src`, v20.1), read on disk. Unity was read on disk (`TileStories/Assets/Framework/Runtime/`, read
+(`proj_guides/_archive/_4.1.2_Prototype/lab_src`, v20.1), read on disk. Unity was read on disk (`TileStories/Assets/Framework/Runtime/`, read
 only). Nothing was run: no browser, no test, no capture. The pictures are the design review's (`../design_review/sbs_01`…`sbs_11`,
 `issues_1.jpg`; `DESIGN_REVIEW.md`).
 

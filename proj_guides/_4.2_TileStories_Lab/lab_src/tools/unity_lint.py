@@ -1,5 +1,5 @@
 """Unity feasibility lint for the Lab's CSS (proj_guides/_4.1.9d_Unity_Feasibility.md section 5), run by build.py after
-check_structure.js. Ported from _4.1.2_Prototype/lab_src/tests/unity_lint.py: the same rules and tags.
+check_structure.js. Ported from _archive/_4.1.2_Prototype/lab_src/tests/unity_lint.py: the same rules and tags.
 usage: python tools/unity_lint.py [--all] [--write-ratchet]   exit 1 on any strict problem or any ratchet increase.
   Every .css file under src/ is linted, but its LAB ONLY regions (/* LAB ONLY { */ ... /* } LAB ONLY */: the Lab's own chrome, the
   Editor, the page around the phone, developer-only marks, the OS stand-ins) never go to Unity: they are skipped. DATA regions (art) are

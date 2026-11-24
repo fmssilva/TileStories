@@ -6,9 +6,9 @@ Auditor A2, 2026-11-17. Read only. Audited against `lab_src/EDITOR_INDEX.md` v1 
 - `W:20_editor_kit.js`, `21_tab_global.js`, `22_wall_life_rows.js`, `23_tab_specific.js`, `24_tab_app.js`, `25_editor_cards.js`, `26_tab_experiences.js`, `27_tab_decisions.js`, `28_editor_shell.js`, `29_json.js`;
 - the Editor parts of `31_main.js`, `32_design.js`, `33_markers.js`, `34_profiles.js`;
 - `35_kids_kit.js` and `36_kids_flows.js`, which have **no Editor rows**. Their hard-coded data is listed as "no row" items, because each still needs a home;
-- the Editor shell `_4.1.2_Prototype/lab_src/shell_body.html` (`shell:`), plus the data files feeding rows (`01_data.js`, `30_tap.js`).
+- the Editor shell `_archive/_4.1.2_Prototype/lab_src/shell_body.html` (`shell:`), plus the data files feeding rows (`01_data.js`, `30_tap.js`).
 
-`W:` = `proj_guides/_4.1.2_Prototype/lab_src/js/`.
+`W:` = `proj_guides/_archive/_4.1.2_Prototype/lab_src/js/`.
 
 **How each item was run:**
 - The decision tree of index §3 was applied exactly as written: the first "yes" wins. "T2" means step 2, and so on.
