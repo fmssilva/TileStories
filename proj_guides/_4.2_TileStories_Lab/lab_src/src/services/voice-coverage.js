@@ -12,12 +12,13 @@
 function vsPoints(){var W=typeof WALLS!=="undefined"&&WALLS.ribeira?WALLS.ribeira.pois:D.wall.wallPois;return(W||[]).filter(function(p){return p.card&&POINTS[p.id]})}
 function vsName(id,lang){var p=pointOf(id);return String(wordIn(p&&p.hero&&p.hero.title,lang||"en")||id)}
 /* every line: [{where, owner, lang, text, how, n}] (n: how many places say the same words); o.lang: one language only. Each owner joins
-   voice.lines with function(R): R.lang, R.points, R.name(id), R.tx(key), R.add(owner, where, text, how), R.tours(fn), R.auds(fn) */
+   voice.lines with function(R): R.lang, R.points, R.name(id), R.tx(key), R.add(owner, where, text, how, recipe), R.tours(fn), R.auds(fn)
+   (recipe: a VOICE_RECIPES key, services/voice.js: the line rendered with its own settings, its own file) */
 function voiceLines(o){o=o||{};var out=[],seen={},keep={aud:P.profile.audience,tm:G.tm},langs=o.lang?[o.lang]:langCodes();
   try{langs.forEach(function(l){withLang(l,function(){
     var R={lang:l,points:vsPoints(),name:function(id){return vsName(id,l)},tx:function(k){return nameFill(wordIn(D.words.tx[k],l),l)},
-      add:function(owner,where,text,how){text=String(text==null?"":text).replace(/\s+/g," ").trim();if(!text)return;var k=l+"|"+text;if(seen[k]){seen[k].n++;return}
-        var x={where:where,owner:owner,lang:l,text:text,how:how||"recorded",n:1};seen[k]=x;out.push(x)},
+      add:function(owner,where,text,how,recipe){text=String(text==null?"":text).replace(/\s+/g," ").trim();if(!text)return;recipe=VOICE_RECIPES[recipe]?recipe:"";var k=l+"|"+(recipe?recipe+"|":"")+text;if(seen[k]){seen[k].n++;return}
+        var x={where:where,owner:owner,lang:l,text:text,how:how||"recorded",n:1,recipe:recipe};seen[k]=x;out.push(x)},
       /* each tour of each point: the written one (as each audience hears it) and the one made from its card; fn(T) with the audience set */
       tours:function(fn){R.points.forEach(function(p){var nm=vsName(p.id),T=[];
         var w=p.id==="painting"?(atTour("painting").written||(!atIsGen(D.tour.guideSteps)?D.tour.guideSteps:null)):atTour(p.id).written;if(w)T.push({point:p,name:nm,steps:w,label:"The written tour of "+nm,aud:true});
@@ -33,7 +34,7 @@ function voiceLines(o){o=o||{};var out=[],seen={},keep={aud:P.profile.audience,t
 function vsSig(){try{return JSON.stringify([D.wall.langs.list,D.words.tx,D.tour,ui.fullSteps,D.poi.card,D.poi.story,D.guide,D.guidance.items,D.guidance.kinds,D.app.audiences])}catch(e){return String(Math.random())}}
 function vsScript(){var k=vsSig();if(!G.vsMemo||G.vsMemo.k!==k)G.vsMemo={k:k,sc:voiceLines()};return G.vsMemo.sc}
 /* a line recorded in a set: found by what it says in its language */
-function vsCovered(x,set){return!!(set&&set.files&&set.files[fnvKey(x.lang+"|"+x.text)])}
+function vsCovered(x,set){return!!(set&&set.files&&set.files[voiceKey(x.lang,x.text,x.recipe)])}
 /* a set's coverage: {set, have, all, miss: [{where, owner, lang, text}], composed: [{where, owner, how}]}; setId "" = the set in force */
 function voiceCoverage(setId){var set=setId?voiceSets().filter(function(s){return s.id===setId})[0]||null:currentSet(),sc=vsScript(),rec=sc.filter(function(x){return x.how!=="live"}),
     miss=rec.filter(function(x){return!vsCovered(x,set)});

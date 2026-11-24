@@ -90,6 +90,14 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["guide_ask_stop","s7ask","The button that stops an answer.","Stop","Parar","","Stop button"],
  ["guide_psst_line","m3","The Secret line's bubble: its few words beside the mascot's head while the line itself is read in the guide's panel (its read-along).","Just between us…","Cá entre nós…","","The Secret line's bubble · its words"],
  ["guide_psst","m3","The Secret line's bubble: signed with this whisper in place of the guide's name (Places › Guide script, a step's line Secret).","Psst…","Psst…","","The Secret line's bubble"],
+ ["guide_req_remind","gt:ladder","A Request's rung 1, Remind, when its step has no line of its own: {0} is the asked action (the four words below).","Go on, {0}!","Vá lá, {0}!","","Remind"],
+ ["guide_req_closer","gt:ladder","A Request's rung 2, Come closer, when its step has no line of its own.","Just one go, it's worth it!","Só uma vez, vale mesmo a pena!","","Come closer"],
+ ["guide_req_knock","gt:ladder","A Request's rung 3, the knock on the glass (Fun), when its step has no line of its own.","Psst! Over here!","Psst! Aqui!","","Knock"],
+ ["guide_req_show","gt:ladder","A Request given up, I'll show you, when its step has no line of its own: then the guide's hand does it.","No worries, I'll show you!","Não faz mal, eu mostro-te!","","I'll show you"],
+ ["guide_req_tap","gt:ladder","The asked action in Remind's line: a tap.","tap here","toca aqui","","Remind · a tap"],
+ ["guide_req_drag","gt:ladder","The asked action in Remind's line: a drag.","drag across it","arrasta por cima","","Remind · a drag"],
+ ["guide_req_turn","gt:ladder","The asked action in Remind's line: a turn.","give it a turn","dá-lhe uma volta","","Remind · a turn"],
+ ["guide_req_swipe","gt:ladder","The asked action in Remind's line: a swipe.","swipe it along","desliza para o lado","","Remind · a swipe"],
  ["guide_not_found","s7ask","The answer when nothing on the card answers the question.","I could not find that on this card.","Não encontrei isso neste cartão.","","Answer: nothing found"],
  ["guide_thinking","s7ask","While the answer comes.","Thinking…","A pensar…","","Answer: thinking"],
  ["guide_no_mic","s7ask","When the phone gives no microphone.","The microphone is not available in this browser.","O microfone não está disponível neste browser.","","Microphone: unavailable"],
@@ -557,7 +565,11 @@ REALSTR.concat(LABSTR).forEach(function(r){D.words.tx[r[0]]={en:r[3],pt:r[4]};TX
 LABSTR.forEach(function(r){TXNEW[r[0]]=1});
 /* a word written per audience (merge P3.5b7: a guidance item's line for one audience is that audience's cells of its word): the cells
    of TXAUD's audiences take its text, the others the row's (TAud: Language · Audience; guidance/catalog.js declares the item's words) */
-var TXAUD={tour_promise:{expert:T("Want three tough questions at the end?","Quer três perguntas difíceis no fim?")}};
+var TXAUD={tour_promise:{expert:T("Want three tough questions at the end?","Quer três perguntas difíceis no fim?")},
+  /* the insistence ladder's default lines (mascot/attention.js): Expert's calmer, and in PT addressed as você */
+  guide_req_remind:{expert:T("Whenever you're ready, {0}.","Quando quiser, {0}.")},guide_req_closer:{expert:T("It is worth a look.","Vale a pena ver.")},
+  guide_req_knock:{expert:T("Just here.","Mesmo aqui.")},guide_req_show:{expert:T("Let me show you.","Deixe-me mostrar.")},
+  guide_req_tap:{expert:T("tap here","toque aqui")},guide_req_drag:{expert:T("drag across it","arraste por cima")},guide_req_turn:{expert:T("turn it","rode-o")},guide_req_swipe:{expert:T("swipe it along","deslize para o lado")}};
 Object.keys(TXAUD).forEach(function(k){var w=D.words.tx[k];D.words.tx[k]=TAud({expert:TXAUD[k].expert||T(w.en,w.pt),fun:TXAUD[k].fun||T(w.en,w.pt)})});
 var TX0=JSON.stringify(D.words.tx);
 function TXT(k){var o=D.words.tx[k];return o?L(o)||k:k}

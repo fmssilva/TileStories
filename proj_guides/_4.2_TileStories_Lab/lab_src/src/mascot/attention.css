@@ -1,0 +1,9 @@
+/* The knock on the glass (P8.3, mascot/attention.js): at each knock a soft ring on the glass at the mascot's hand, growing a little and
+   fading (the hand's ripple's colours); under Reduce Motion it only fades, never grows. Unity: an Image at the hand, scaled and faded by
+   a tween (MotionService), its colours the theme's */
+.azknock{position:absolute;z-index:var(--ts-layer-cue);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;pointer-events:none;box-sizing:border-box;
+  border:var(--ts-chosen-border) solid var(--ts-chrome-glass-hero);background:var(--ts-chrome-line-hero);box-shadow:0 0 0 1px var(--ts-chrome-line-hero);
+  animation:azknock var(--ts-duration-slow) ease-out forwards}
+.azknock.still{animation:azknock-still var(--ts-duration-slow) ease-out forwards}
+@keyframes azknock{0%{transform:scale(.3);opacity:.95}50%{opacity:.8}100%{transform:scale(1);opacity:0}}   /* tween: MotionService, the ring's scale .3 -> 1 and its opacity to 0 */
+@keyframes azknock-still{0%{transform:scale(.7);opacity:.9}100%{transform:scale(.7);opacity:0}}   /* tween: MotionService, the ring's opacity only (Reduce Motion) */

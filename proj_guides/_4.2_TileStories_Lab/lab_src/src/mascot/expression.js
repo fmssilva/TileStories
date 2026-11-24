@@ -51,6 +51,9 @@ G.stg=null;
 /* the place's one Secret line: the first step of its script whose line is Secret (another one plays as a normal line) */
 function expSecretFirst(){var all=ui.fullSteps||D.tour.guideSteps;for(var i=0;i<all.length;i++)if(all[i].line==="secret")return all[i];return null}
 function expSecretOn(st){return!!st&&st.line==="secret"&&expSecretFirst()===st}
+/* its voice recipe (services/voice.js VOICE_RECIPES.secret: EN whispering, PT soft and slower): the line said with it, the registry lists
+   it so (a step of another point's tour: its own first Secret) */
+on("stepLine.recipe",function(st){if(st&&st.line==="secret"&&(G.on&&D.tour.guideSteps[G.i]===st?expSecretOn(st):true))return"secret"});
 /* the step's run begins before its line is said (a line with no voice may run its words, even its end, before runStep returns) */
 on("runStep.before",function(){var st=G.on&&D.tour.guideSteps[G.i];expSecretEnd();G.stg=st?{id:st.id,fired:false}:null;if(!st)return;
   if(expSecretOn(st))expSecretStart(st);
@@ -96,8 +99,8 @@ on("gstep.first",function(h,st,j){var p=expStepPath(j),a=expAt(st),ws=expWords(s
   return h+row("The mascot's gesture",body,"A gesture of the library (Guide › The mascot › Gestures) and when it plays: at the step's start, at its end (once its line is heard), or at a word of the line (tap the word). Everything else is the gesture's own. It plays through the director, which may hold it back: the mark under it says when and why. An author's gesture comes before the tour's own point.")});
 on("gstep.words",function(h,st,j){var p=expStepPath(j),sec=st.line==="secret",first=expSecretOn(st),
     marks=sec&&!first?[{k:"second Secret",t:"A second Secret line at this place: it plays as a normal line (one a place; the first is step "+((ui.fullSteps||D.tour.guideSteps).indexOf(expSecretFirst())+1)+")."}]:sec?expMarks("whisper","secret"):[];
-  return h+row("The line",pseg(p+".line",["","secret"],["Normal","Secret"])+(sec?'<div class="uses">Its voice: the line\'s own recording, else the phone\'s voice; not whispered (no whispered recording yet).</div>':"")+expMarksHtml(marks),
-    "Secret: the mascot leans in with its hand by its mouth and a small “Psst… Just between us…” bubble shows beside its head while the line is said (its words read in the guide's panel, as every line). At most one a place: a second plays as a normal line.")});
+  return h+row("The line",pseg(p+".line",["","secret"],["Normal","Secret"])+(sec?'<div class="uses">Its voice: the Secret recipe (EN whispering, PT soft and slower) once rendered; until then the line\'s own recording, else the phone\'s voice.</div>':"")+expMarksHtml(marks),
+    "Secret: the mascot leans in with its hand by its mouth and a small “Psst… Just between us…” bubble shows beside its head while the line is said (its words read in the guide's panel, as every line). At most one a place: a second plays as a normal line. Its voice recipe (call 98): in English the voice whispers, in Portuguese it speaks soft and slower; until such a recording is approved and rendered, its normal recording plays, and Speaking now says so.")});
 on("gstep.line",function(h,st){var g=st.gesture&&gestureOf(st.gesture),a=expAt(st),ws=g&&a.at==="word"?expWords(st):null;
   return h+(g?' <span class="uses">· '+esc(g.name)+" "+esc(a.at==="word"?"at “"+(ws[a.word]||"?")+"”":a.at==="end"?"at the end":"at the start")+'</span>':"")+(st.line==="secret"?" "+badge("",expSecretOn(st)?"SECRET":"SECRET (2nd)"):"")});
 /* the tip's row: in its Show group (guidance/editor.js's gdTipForm asks it) */

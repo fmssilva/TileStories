@@ -536,10 +536,27 @@ def clips(name, arm, only=None):
         for i, b in enumerate(tail): p[b] = rot(Z, 10 * math.sin(2 * math.pi * t - 0.6 * i))
         return p, 0.0
 
+    # the knock on the glass (P8.3, the Attention family): a forward reach toward the visitor (-y is toward the camera), the hand
+    # drawn back a little, then two knocks at 42 % and 62 % of the clip (the hand at the glass, the body nodding into it), then down.
+    # A fused arm (the coat) reaches forward only as high as it lifts (about 65 degrees from hanging); a free arm to the face's height.
+    # Only the gesture arm (arm.L: the soldier's shield arm); the other arm stays where its clips leave it.
+    G_KNOCK = (0.25, -0.87, -0.42) if fused else (0.15, -0.9, 0.4)
+    G_KNOCK_BACK = (0.3, -0.62, -0.72) if fused else (0.25, -0.62, 0.3)
+    bump = lambda t, c, hw: ease(1 - abs(t - c) / hw)
+
+    def pose_knock(t):  # 1.6 s: reach, knock, knock, down
+        w = ease(t / 0.25) * (1 - ease((t - 0.8) / 0.2))
+        k = max(bump(t, 0.42, 0.08), bump(t, 0.62, 0.08))
+        a = blend(aim(arm, nm("arm.L"), G_KNOCK_BACK), aim(arm, nm("arm.L"), G_KNOCK), k)
+        p = {"body": rot(X, 6 * w + 12 * k), "head": rot(X, 3 * w + 6 * k), "arm.L": blend(DOWN_L, a, w), "arm.R": I}  # each knock nods the body and head into the glass
+        for i, b in enumerate(tail): p[b] = rot(Z, 10 * w * math.sin(2 * math.pi * t - 0.6 * i))
+        return p, 0.0
+
     # the wave turns about the shoulder: rot(Y) applied after the aim, both in armature space
     defs = [("idle", pose_idle, 48), ("talk", pose_talk, 24), ("listen", pose_listen, 48), ("think", pose_think, 48),
             ("point", pose_point, 24), ("walk", pose_walk, 24), ("wave", pose_wave, 24),
-            ("celebrate", pose_celebrate, 36), ("shrug", pose_shrug, 30), ("whisper", pose_whisper, 48), ("sit", pose_sit, 48)]
+            ("celebrate", pose_celebrate, 36), ("shrug", pose_shrug, 30), ("whisper", pose_whisper, 48), ("sit", pose_sit, 48),
+            ("knock", pose_knock, 38)]
     if only: defs = [d for d in defs if d[0] in only]
     arm.animation_data_create()
     for pb in arm.pose.bones:

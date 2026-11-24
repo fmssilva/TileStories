@@ -100,12 +100,20 @@ window.VOICESETS=window.VOICESETS||[];
     l.onload=function(){(window.VOICEPACKS||[]).forEach(function(p){var e=document.createElement("script");e.src="voicebench/out/"+p;e.onerror=function(){};document.head.appendChild(e)})};document.head.appendChild(l)}})();
 /* a line is found by what it says: FNV-1a of "lang|text", the same key voicebench writes */
 function fnvKey(s){var b=new TextEncoder().encode(s),h=0x811c9dc5;for(var i=0;i<b.length;i++){h^=b[i];h=Math.imul(h,0x01000193)>>>0}return("0000000"+h.toString(16)).slice(-8)}
-function recFile(text,set){set=set||currentSet();if(!set||!text)return null;var f=set.files[fnvKey(langNow().lang+"|"+String(text).trim())];return f?{set:set,file:f,url:(window.VOICEPACK&&window.VOICEPACK[set.id+"/"+f.src])||set.url+f.src}:null}
+/* the voice recipe (call 98 b): a kind of line rendered with its own settings, per language, so a render the developer approves later
+   needs no code. voicebench/export_script.js writes each such line's recipe and settings into script.json, render.py applies them
+   (Azure SSML) and keys the file by "lang|recipe|text" (voiceKey). The Secret line: EN Ryan whispers (style "whispering"), PT Duarte
+   speaks soft and slower (prosody: Duarte cannot whisper). Unity: the VoiceSet's clip per line and recipe (GuideStep.lineKind Secret) */
+var VOICE_RECIPES={secret:{name:"Secret line",en:{style:"whispering"},pt:{prosody:{volume:"x-soft",rate:"-10%"}}}};
+function voiceKey(lang,text,recipe){return fnvKey(lang+"|"+(recipe?recipe+"|":"")+String(text).trim())}
+/* a line's recording in a set: with a recipe, its own rendering first, else the line's plain one (plain: true, the stand-in, said) */
+function recFile(text,set,recipe){set=set||currentSet();if(!set||!text)return null;var lg=langNow().lang,f=recipe?set.files[voiceKey(lg,text,recipe)]:null,plain=false;
+  if(!f){f=set.files[voiceKey(lg,text)];plain=!!recipe}return f?{set:set,file:f,plain:plain,url:(window.VOICEPACK&&window.VOICEPACK[set.id+"/"+f.src])||set.url+f.src}:null}
 
-/* ----- say: the one entry. o = {kind: "line" (default) | "answer", from: the word to start at, owner}. The service keeps the current line
+/* ----- say: the one entry. o = {kind: "line" (default) | "answer", from: the word to start at, owner, recipe (VOICE_RECIPES' key)}. The service keeps the current line
    (its text, kind, callbacks, source and word) whatever speaks it; each source answers {speaks: who} or {not: why, short: why} ----- */
 function say(text,onWord,onEnd,o){o=o||{};emitLatestFirst("say.before",text);var kind=o.kind==="answer"?"answer":"line";
-  VO.line={text:text,kind:kind,owner:o.owner||"",onWord:onWord,onEnd:onEnd,from:Math.max(0,o.from|0),why:[],plan:voicePlan(kind)};VO.held=null;
+  VO.line={text:text,kind:kind,owner:o.owner||"",recipe:VOICE_RECIPES[o.recipe]?o.recipe:"",onWord:onWord,onEnd:onEnd,from:Math.max(0,o.from|0),why:[],plan:voicePlan(kind)};VO.held=null;
   voiceNext(null);emit("say.after",text)}
 /* the line goes on after source src (null: from the first): a source that fails hands it on, with why */
 function voiceNext(src,why){var l=VO.line;if(!l)return;if(why)l.why.push(why);var o=l.plan.order,i=0;if(src)for(var j=0;j<o.length;j++)if(o[j].src===src)i=j+1;
@@ -144,7 +152,8 @@ function deviceFrom(k){var l=VO.line;if(!l)return;var dv=l.plan.order.filter(fun
 
 /* ----- a recorded line, the source say.recorded: the audio's clock lights each word (its real start and end: the glide is exact) ----- */
 function recSay(l,s){var set=voiceSets().filter(function(x){return x.id===s.set})[0];if(!set)return{not:"no recorded voice set on this page",short:"no recorded set"};
-  var r=recFile(l.text,set);if(!r)return{not:"this line is not recorded in "+voiceSetName(set),short:"not recorded"};recPlay(l,r,l.from);return{speaks:voiceSetName(set)}}
+  var r=recFile(l.text,set,l.recipe);if(!r)return{not:"this line is not recorded in "+voiceSetName(set),short:"not recorded"};
+  if(r.plain)l.why.push("no "+VOICE_RECIPES[l.recipe].name+" recording in "+voiceSetName(set)+" yet: its normal recording");recPlay(l,r,l.from);return{speaks:voiceSetName(set)}}
 function recPlay(l,r,from){var text=l.text,onWord=l.onWord,onEnd=l.onEnd;stopSpeech();var words=[],re=/\S+/g,m;while((m=re.exec(text)))words.push({i:m.index,w:m[0]});G.words=words;G.recWords=r.file.words;
   G.hl={k:-1,at:0,p:0,cpm:0,ended:false,last:0,seen:true,start:performance.now(),target:G.hl&&G.hl.target};G.noVoice=false;
   var a=new Audio(r.url);a.preload="auto";a.muted=!!P.guide.mute;a.playbackRate=guideSpeed();G.rate=a.playbackRate;G.recAudio=a;G.utter={recorded:true};G.lastWordAt=performance.now();musicDuck(true);

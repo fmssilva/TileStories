@@ -129,7 +129,7 @@ var ED_NODES=[
     todo:[["Named orders of Media here","P4"],["How one starts: the visitor, a date","P4"]]},
   {id:"7.0",tab:"guide",title:"Media",sub:"the guide's music tracks and voice files, each with its record",planned:"after the merge",
     todo:[["Music tracks and voice recordings here (their records are Library › 5.1's today)","after the merge"],["Add","after the merge"]]},
-  {id:"7.1",tab:"guide",title:"The mascot",sub:"who it is, its look, voice, speech on screen, captions, manner, moments and gestures",fo:"s7mascot",
+  {id:"7.1",tab:"guide",title:"The mascot",sub:"who it is, its look, voice, speech on screen, captions, manner, moments, gestures and how it asks the visitor",fo:"s7mascot",
     todo:[["Seasonal looks and when they apply","P4"],["Its portrait in the action bar and the Mascot peek","P4"]]},
   {id:"7.2",tab:"guide",title:"The tour",sub:"the story told: from the card, focus, the panel, the ways in and its end",fo:"gt1"},
   {id:"7.3",tab:"guide",title:"Games on the tour",sub:"the quiz, Guess the year, Don't say it!, Find it on the wall, the breather",fo:"gd:g:ontour"},
@@ -186,6 +186,7 @@ var ED_PLAN={
     {fo:"gt:manner",t:"Manner",s:"how big, how lively, how it speaks and moves",parts:[{from:"s7mascot"},"Size","Liveliness","Mouth","How it moves","Moods","Where the mascot waits while the words scroll","Tap on the mascot","Try"]},
     /* the gesture library beside Manner (P8.0, _3.9 §4): editor/guide-gestures.js */
     {fo:"gt:gestures"},
+    {fo:"gt:ladder"},
     {fo:"gt:moments",t:"The mascot's moments",s:"when it introduces itself, and its walk to the wall",parts:[{from:"s7mascot"},"Introduction","Walks to the wall","Try"]},
     {words:"s7mascot"}],
   "7.2":[{rules:1},{fo:"s7auto"},{fo:"s7more"},{fo:"s7focus"},{fo:"s7move"},{fo:"s7coach"},

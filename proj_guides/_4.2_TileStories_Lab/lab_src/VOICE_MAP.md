@@ -262,10 +262,15 @@ the cards for one audience.
 - **Live answers share F0** (guess): 1,000 answers of about 300 characters is 300 k, 60 % of the month. P2 counts each live
   character and shows the month's total next to the live provider's row.
 
-### 3.1 · Whispering (the Secret line, P8.2)
-A Secret line (Places › Guide script, a step's line kind) plays its own voice today: its recording, else the phone's voice, never
-whispered. Before a render the developer approves, the voices in use and whether each can whisper (Azure's docs, the voice styles table
-and SSML `mstts:express-as`; nothing rendered, no credit spent):
+### 3.1 · Whispering (the Secret line)
+A Secret line (Places › Guide script, a step's line kind) has its own **voice recipe** (call 98 b; `services/voice.js` `VOICE_RECIPES`):
+in EN the Ryan voice whispers (`<mstts:express-as style="whispering">`), in PT the Duarte voice speaks soft and slower
+(`<prosody rate="-10%" volume="x-soft">`): Azu keeps its own voices, no second one. The line is listed with its recipe in the registry
+(`stepLine.recipe`), `voicebench/export_script.js` writes the recipe and its settings into `script.json`, and `render.py` wraps the words
+in them (Azure only; another provider skips such a line) and files the take under "lang|secret|text" (`voiceKey`). Until such a take is
+approved and rendered (each render of Secret lines is asked first), the line's normal recording plays, else the phone's voice, and the
+line's why says so. Nothing is rendered by this. The voices in use and whether each can whisper (Azure's docs, the voice styles table and
+SSML `mstts:express-as`; no credit spent):
 
 | Voice | Language | Used for | Whisper | How |
 |---|---|---|---|---|
@@ -276,7 +281,9 @@ and SSML `mstts:express-as`; nothing rendered, no credit spent):
 | ElevenLabs (Multilingual v2, Flash v2.5) | EN, PT | a developer-only set, live answers when chosen | not verified | the `[whispers]` tag is v3's; v2 / Flash not documented |
 | The phone's voice (Web Speech) | EN, PT | the fallback | no | volume, rate and pitch only |
 
-So no pair in use whispers in both languages: Ryan (EN) with Raquel (PT) would.
+So no pair in use whispers in both languages: Ryan (EN) with Raquel (PT) would; call 98 keeps Duarte, soft and slower.
+
+The ladder's lines (a Request's rungs, `mascot/attention.js`) take the same one path: a set's recording found by its words, else the phone's voice; the registry lists each default line per audience and action (`guide_req_*`) and each Request's own lines.
 
 ## 4 · Settings
 **Every control that touches the voice today**, with its root:

@@ -5,11 +5,12 @@
    and the reading rule. Under each gesture, with no click, what does not play now and why (gestureSignals). Unity: the POI Editor's Guide
    tab draws the GestureLibrary's AzuGesture assets the same way, each with its preview action. */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var s7=innerOf(d,"s7");if(!s7)return d.innerHTML;
-  s7.insertAdjacentHTML("beforeend",fo("gt:gestures",'Gestures <span class="sub">· what the mascot does: look at, lean, lean on the edge, sit, hop over, point, wave, think, celebrate, shrug, whisper; each with its ▶</span>',null,gsRows,2));return d.innerHTML});
+  s7.insertAdjacentHTML("beforeend",fo("gt:gestures",'Gestures <span class="sub">· what the mascot does: look at, lean, lean on the edge, sit, hop over, point, wave, think, celebrate, shrug, whisper, remind, come closer, knock, the idle variety; each with its ▶</span>',null,gsRows,2));return d.innerHTML});
 /* the foldout's body: the rules in one line, the liveliness' gain, then one foldout a gesture */
 function gsRows(){return note("One library for every audience. Placement (look at, lean, lean on the edge, sit on a block's edge, hop over) is chosen by the placers, never by the author; each ▶ takes the guide's mascot to a case where it is chosen; Expression is placed by the author (a step's Gesture row in Places › Guide script, a tip's gesture in The mascot speaks up, a Secret line), asked by the tour and Ask, and by the visitor's own action (celebrate a right answer or a find, shrug at an answer not found). The director plays each one: one moving thing at a time, nothing while the visitor reads but Placement and pointing, its budget and cooldown, and any touch on the phone cancels it.")+
   row("When the mascot is Calm (liveliness)",'<span class="uses">size</span> '+pslider("D.guide.gestureGain.size",0.3,1,0.05)+' <span class="uses">how often</span> '+pslider("D.guide.gestureGain.often",0.25,1,0.05),
     "The mascot's liveliness, not the motion level: when the mascot is Calm for an audience (1.1's The mascot, or 7.1 › Manner › Liveliness), its look-at and lean turn by this share of the Lively angles (applied once: the turn and its clamps together), and an Expression gesture plays this share as often (fewer a place, a longer cooldown). Lively plays each gesture as it is. Unity: GuideConfig.gestureGain.")+
+  row("Idle variety",pseg("D.guide.idleOn",["true","false"],["On","Off"]),"For the scope bar's audience (Fun On, Expert Off): now and then, rarely, the mascot shifts its weight or looks around (the Idle family below). Never while the visitor reads or the voice plays, never in a place's first "+IDLE.first_s+" s, at least "+IDLE.gap_s+" s apart, each at most its budget a place; none when the mascot is Calm, at the motion level Calm or under Reduce Motion. Unity: GuideConfig.idleVariety per audience.")+
   D.guide.gestures.map(gsGesture).join("")}
 /* one gesture's foldout: its collapsed line (name, family, what it does, ▶, and a mark for each thing that does not play now, its
    sentence on hover and inside) and its rows */
@@ -29,13 +30,15 @@ function gsBody(g,i,p,sig){var b=g.budget,out=sig.map(function(s){return note(es
   out+=gsRo(g,"Last decision",last?({play:"played",skip:"skipped",end:"ended",cancel:"cancelled"})[last.act]+(last.why?": "+last.why:"")+(last.demo?" (the ▶)":"")+" · "+Math.round((performance.now()-last.at)/1000)+" s ago":"none yet in this visit","The director's last decision on it (mascot/director.js: one event a decision), as the Editor was drawn.");
   if(GS_KNOBS[g.id]){out+=gsRo(g,"Where its ▶ shows it",GS_CASE[g.id].where,"The case the ▶ takes the guide's mascot to: there the placers choose this gesture by its cost, as they would for a visitor.");
     GS_KNOBS[g.id].forEach(function(k){out+=k[1]==="seg"?row(k[2],pseg(p+".o."+k[0],k[3],k[4]),k[5]):row(k[1],pslider(p+".o."+k[0],k[2],k[3],k[4]),k[5])})}
+  else if(GS_MORE[g.id])GS_MORE[g.id].forEach(function(k){out+=row(k[1],pslider(p+".o."+k[0],k[2],k[3],k[4]),k[5])});
   else if(g.o.does==="pose"){if(g.o.bone==="head")out+=row("Turn left or right (°)",pslider(p+".o.yaw_deg",0,45,1),"The most the head turns toward its target, each side (the target's angle is clamped to it). Lively's value; When the mascot is Calm (liveliness) scales it.")+row("Turn up or down (°)",pslider(p+".o.pitch_deg",0,30,1),"The most the head tilts up or down toward its target.");
     else out+=row("Lean (°)",pslider(p+".o.lean_deg",0,20,1),"The most the body leans toward the head's target (half the head's turn, clamped to this).");
     out+=row("Eases in (s)",pslider(p+".o.ease_s",0.05,0.6,0.01),"How long the turn takes to settle on a new target (an exponential ease: about two thirds of the way in this time).")}
   else{out+=gsRo(g,"Clip",g.o.clip,"The 3D model's clip it plays (each model has the seven clips).");
     out+=g.o.dur_s?row("Duration (s)",pslider(p+".o.dur_s",0.5,5,0.1),"How long it plays, then it ends by itself."):gsRo(g,"Duration","held while its cause lasts","It plays while what asks for it lasts: the part told, the answer coming.")}
-  out+=gsRo(g,"Travel · scale · sound · haptic",(g.o.travel||"none")+" · "+g.o.scale+" · "+(g.o.sound||"none")+" · "+(g.o.haptic||"none"),"Its travel (none, the edge, the sit, the hop over) and its size (a scale is at most 1.25: none of today's scales), silent: the knock and its haptic come with P8.3.");
-  out+=g.calm==="same"?gsRo(g,"At the motion level Calm","as it is","At the motion level Calm (no loop the visitor did not start; the visitor's motion, not the mascot's liveliness) it plays as it is."):
+  out+=gsRo(g,"Travel · scale · sound · haptic",(g.o.travel||"none")+" · "+g.o.scale+" · "+(g.o.sound||"none")+" · "+(g.o.haptic?"App › Sound and haptics › "+((byId(D.card.fb.events,g.o.haptic)||{}).ev||g.o.haptic):"none"),"Its travel (none, the edge, the sit, the hop over), its size (a scale is at most 1.25: Come closer's and the knock's growth toward the glass), its sound (the Lab has no knock sound: none) and its haptic (a feedback event of App › Sound and haptics).");
+  out+=GS_MORE[g.id]&&g.calm&&typeof g.calm==="object"?Object.keys(g.calm).map(function(k){var d=GS_MORE[g.id].filter(function(x){return x[0]===k})[0];return d?row("At the motion level Calm: "+d[1].toLowerCase(),pslider(p+".calm."+k,d[2],d[3],d[4]),"At the motion level Calm it plays smaller: "+d[5]):g.o.does==="clip"&&k==="weight"?row("At the motion level Calm: how much of the clip",pslider(p+".calm.weight",0.2,1,0.05),"At the motion level Calm the clip plays this share of its motion."):""}).join(""):
+    g.calm==="same"?gsRo(g,"At the motion level Calm","as it is","At the motion level Calm (no loop the visitor did not start; the visitor's motion, not the mascot's liveliness) it plays as it is."):
     g.o.does==="clip"?row("At the motion level Calm: how much of the clip",pslider(p+".calm.weight",0.2,1,0.05),"At the motion level Calm the clip plays this share of its motion over the rest pose (1 = whole): a smaller celebration, a lower hop. When the mascot is Calm (liveliness) scales it again."):
     GS_KNOBS[g.id]?Object.keys(g.calm).map(function(k){var d=GS_KNOBS[g.id].filter(function(x){return x[0]===k})[0];return row("At the motion level Calm: "+d[1].toLowerCase(),pslider(p+".calm."+k,d[2],d[3],d[4]),"At the motion level Calm it plays smaller: "+d[5])}).join(""):
     (g.o.bone==="head"?row("At the motion level Calm: turn (°)",pslider(p+".calm.yaw_deg",0,45,1),"At the motion level Calm the head turns at most this far each side.")+row("At the motion level Calm: tilt (°)",pslider(p+".calm.pitch_deg",0,30,1),"At the motion level Calm the head tilts at most this far."):
@@ -50,7 +53,7 @@ function gsBody(g,i,p,sig){var b=g.budget,out=sig.map(function(s){return note(es
   return out}
 /* what a gesture does not do now and why (the passive signals: read from the state, no click): [{k: its mark, t: its sentence}]; []
    when it plays as it is */
-function gestureSignals(id){var k=["Mascot Off","Reduce Motion: still","Motion level Calm","Mascot Calm","no bone","visitor reads","no free edge","edge has words"];var g=gestureOf(id),out=[],m=motionNow(),life=guideLife(),b=gestureBudgetFor(g,gestureGainFor(life));
+function gestureSignals(id){var k=["Mascot Off","Reduce Motion: still","Motion level Calm","Mascot Calm","no bone","visitor reads","no free edge","edge has words","not this audience"];var g=gestureOf(id),out=[],m=motionNow(),life=guideLife(),b=gestureBudgetFor(g,gestureGainFor(life));
   if(guideSetting("mascot")===false)out.push("Mascot Off: no gesture plays.");
   if(m.reduce)out.push("Under Reduce Motion ("+m.why+"): "+g.still+".");
   else if(m.calm&&g.calm!=="same")out.push("At the motion level Calm: "+looksForm(g.calm)+".");
@@ -60,7 +63,10 @@ function gestureSignals(id){var k=["Mascot Off","Reduce Motion: still","Motion l
   /* the placers' own (P8.1): what they cannot choose now, in the case on the phone (the tour's told block, the tip showing) */
   if(id==="edge"&&!gsEdgeFree())out.push("No free edge now: both edge places would cover the words or the target.");
   if(id==="sit"&&G.on){var st=D.tour.guideSteps[G.i],el=st&&stepEl(st);if(el&&!G.azSit&&!azSitOn(el))out.push("This block's edge has words: no point of its top edge is free, so the placers do not sit there.")}
-  return out.map(function(t){var m=/^Mascot Off/.test(t)?0:/^Under Reduce Motion/.test(t)?1:/^At the motion level Calm/.test(t)?2:/^The mascot is Calm/.test(t)?3:/^The model has no/.test(t)?4:/^No free edge/.test(t)?6:/^This block's edge/.test(t)?7:5;return{k:k[m],t:t}})}
+  /* P8.3: the idle variety and the ladder's rungs, for the scope bar's audience */
+  if(g.family==="idle"&&pv("D.guide.idleOn")===false)out.push("Not for this audience: its idle variety is Off (Fun only).");
+  if(g.family==="attention"){var u=attnPlan(attnLadder(),{life:life}).filter(function(x){return x.id===id})[0];if(u&&!u.plays)out.push("Not for this audience: "+u.why+" (Asking the visitor).")}
+  return out.map(function(t){var m=/^Mascot Off/.test(t)?0:/^Under Reduce Motion/.test(t)?1:/^At the motion level Calm/.test(t)?2:/^The mascot is Calm/.test(t)?3:/^The model has no/.test(t)?4:/^No free edge/.test(t)?6:/^This block's edge/.test(t)?7:/^Not for this audience/.test(t)?8:5;return{k:k[m],t:t}})}
 /* is an edge place free in the case on the phone (a tip showing: one of the solver's edge places costs no words and no target; the
    tour: the told block has an edge height free); true when there is no case to judge */
 function gsEdgeFree(){if(G.gd&&G.gd.cur&&gdMascot()){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b)return true;var sv=gdSolve(G.gd.cur,b.offsetWidth,b.offsetHeight);return(sv.all||[]).some(function(x){return/^edge-/.test(x.side)&&x.s<500})}
@@ -73,6 +79,12 @@ var GS_KNOBS={edge:[["root_yaw_deg","Side on (°)",0,80,1,"How far the body turn
   sit:[["ease_s","Rises in (s)",0.05,0.6,0.01,"How long it takes to rise over the edge."]],
   hop:[["lift_px","Lift over (px)",0,40,1,"How far above what lies between its lowest point passes (the arc always clears it; this is the margin above)."],["crouch","Crouch (share)",0,0.15,0.01,"How low it crouches before the take-off and on the landing, a share of its height (never a scale)."],
     ["bend_deg","Bend (°)",0,30,1,"How far the body bends forward in the crouch."],["lean_deg","Leans into the hop (°)",0,20,1,"How far the body leans toward where it goes, in the air."],["dur_s","Duration (s)",0.3,1.5,0.05,"The hop's time, the crouch and the landing included."]]};
+/* the Attention and Idle records' knobs (P8.3): [knob, label, min, max, step, help] */
+var GS_MORE={remind:[["look_s","Looks at the visitor (s)",0.3,2,0.1,"How long the head turns to the visitor before the arm points at the thing again."],["dur_s","Duration (s)",1,4,0.1,"The whole remind: the look, then the point."]],
+  closer:[["bend_deg","Toward the glass (°)",0,25,1,"How far the body bends toward the visitor."],["scale","Grows to (scale)",1,1.25,0.01,"How much it grows toward the glass, at most 1.25 (none under Reduce Motion)."],["ease_s","Eases in (s)",0.05,0.8,0.01,"How long it takes to come closer."]],
+  knock:[["scale","Grows to (scale)",1,1.25,0.01,"How close it comes to the glass while it knocks, at most 1.25 (none under Reduce Motion)."],["tap1","First knock (share)",0.2,0.6,0.01,"When the first knock lands, a share of the clip: its ripple and the haptic then."],["tap2","Second knock (share)",0.4,0.9,0.01,"When the second knock lands: its ripple."]],
+  shift:[["tilt_deg","Tips (°)",0,10,0.5,"How far the figure tips onto one side."],["dur_s","Duration (s)",1,5,0.1,"The shift and the settling back."]],
+  around:[["yaw_deg","Looks aside (°)",0,45,1,"How far the head turns to each side."],["dur_s","Duration (s)",1,6,0.1,"Left, right, then back at the visitor."]]};
 var GS_CASE={edge:{short:"a place partly past the edge",where:"the wall at the Ribeira Palace's own pan, its Tap here. tip: the Torreão's marker left of the head, the phone's edge right of it, so the bubble's only side is inward from the edge"},
   sit:{short:"a place on the told block's edge",where:"the card at Full, the Quick facts block's top edge: the peek rises at the point of the edge whose figure covers no words (the guide block's words above it kept clear)"},
   hop:{short:"an arc over what lies between",where:"the wall at the Ribeira Palace's own pan, its Tap here. tip: from beside the ✦ over the Ribeira Palace's marker and its name to the edge"}};
@@ -80,7 +92,7 @@ var GS_CASE={edge:{short:"a place partly past the edge",where:"the wall at the R
    pose looks at a point beside the figure (left and up) for 2.5 s */
 function gsDemo(id){if(GS_CASE[id])return gsDemoCase(id);if(!G.on){goScreen("main");if(ui.stop==="closed")sheetTo("half");renderPhone(false);startTour();pauseTour()}var g=gestureOf(id);
   if(g.family==="placement"){var m=ph.querySelector(".mascot"),r=m?gdPR(m):{l:200,t:400};G.gs.demo={x:r.l-120,y:r.t-60,at:performance.now(),ms:2500}}
-  return gesturePlay(id,{demo:true,why:"the Editor's ▶"})}
+  var d=gesturePlay(id,{demo:true,why:"the Editor's ▶"});if(id==="knock"&&d.ok)attnKnockFx(d,function(){return gestureIn("knock")});return d}
 /* a placement gesture's ▶: the guide's mascot taken to its case (GS_CASE), where the placers choose it */
 function gsDemoCase(id){if(G.on)stopTour();var d=gesturePlay(id,{demo:true,why:"the Editor's ▶"});
   if(id==="sit"){gdStop("test");goScreen("main",{stop:"full"});renderPhone(false);var el=scr.querySelector('[data-ref="b:b_facts"]')||scr.querySelector('[data-ref^="b:"]');

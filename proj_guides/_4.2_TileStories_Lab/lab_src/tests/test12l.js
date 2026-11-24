@@ -108,8 +108,8 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
   const o2 = await openFo('gs:edge', '[data-fo="gs:edge"][open] > .inner > .row');
   const er = await J('[].map.call(document.querySelectorAll("[data-fo=\\"gs:edge\\"] > .inner > .row > label"),function(l){return l.textContent.trim()})');
   const unity = await J('D.guide.gestures.filter(function(g){return/^(edge|sit|hop)$/.test(g.id)}).map(function(g){return g.unity.ik||g.unity.trigger})');
-  ok('[editor] 7.1 › Gestures by a real click: eleven gestures, the three placement records among them (Lean on the edge, Sit on a block\'s edge, Hop over a block · Placement), each with its ▶; Lean on the edge opened: Side on, In view, Where its ▶ shows it, its Unity key; each record names its Unity path',
-    o1 && o2 && rows.length === 11 && ["Lean on the edge · Placement", "Sit on a block's edge · Placement", "Hop over a block · Placement"].every(t => rows.some(r => r.indexOf(t) === 0 && /\|true$/.test(r))) &&
+  ok('[editor] 7.1 › Gestures by a real click: sixteen gestures, the three placement records among them (Lean on the edge, Sit on a block\'s edge, Hop over a block · Placement), each with its ▶; Lean on the edge opened: Side on, In view, Where its ▶ shows it, its Unity key; each record names its Unity path',
+    o1 && o2 && rows.length === 16 && ["Lean on the edge · Placement", "Sit on a block's edge · Placement", "Hop over a block · Placement"].every(t => rows.some(r => r.indexOf(t) === 0 && /\|true$/.test(r))) &&
     ['Side on (°)', 'In view (share)', 'Where its ▶ shows it', 'Unity'].every(t => er.indexOf(t) >= 0) && unity.every(u => u && u.length > 20), { rows, er, unity });
   await R('D.guidance.on=true;""'); await settled(); await p.click('[data-gsplay="edge"]');
   const ed1 = await until('!!(G.gd.cur&&G.gd.cur.placedAt&&G.gd.az&&/^edge-/.test(G.gd.az.side))', 10000);

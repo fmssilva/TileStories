@@ -70,17 +70,17 @@ ph.addEventListener("click",function(e){var b=e.target.closest('[data-g="pause"]
 /* ----- an invitation to try: never blocking. Done while the guide still speaks: it stops and reacts. Not done: it waits, insists
    gently (Insists times, a new line each time), then moves on. Done: it says what was revealed (a flipped card's back, read in place) ----- */
 var nudgeN={};
-setInterval(function(){if(!G.on||G.paused||!G.waiting||G.tryWait)return;var st=D.tour.guideSteps[G.i];if(!st||st.act!=="try")return;clearTimeout(G.timer);G.timer=null;G.waiting=false;G.tryWait=true;
+setInterval(function(){if(!G.on||G.paused||!G.waiting||G.tryWait)return;var st=D.tour.guideSteps[G.i];if(!st||st.act!=="try"||st.kind==="request")return;clearTimeout(G.timer);G.timer=null;G.waiting=false;G.tryWait=true;
   if(G.tryDone){afterTry(st);return}nudgeN[st.id]=0;insistLater(st)},120);
 function insistLater(st){clearTimeout(G.insistT);G.insistT=setTimeout(function(){if(!G.on||G.paused||!G.tryWait||D.tour.guideSteps[G.i]!==st)return;var n=nudgeN[st.id]=(nudgeN[st.id]||0)+1;
   var t=n>D.guide.insist?TXT("guide_try_moveon"):TXT("guide_nudge_"+st.wait+"_"+Math.min(2,n));renderGuide(t);var m=ph.querySelector(".mascot");if(m&&n<=D.guide.insist){m.classList.remove("r-jump");void m.offsetWidth;m.classList.add("r-jump");setTimeout(function(){m.classList.remove("r-jump")},700)}
-  say(t,function(k){markWord(k,null)},function(){if(!G.on||!G.tryWait||D.tour.guideSteps[G.i]!==st)return;if(n>D.guide.insist){G.tryWait=false;setTimeout(function(){if(G.on&&!G.paused)next()},500)}else insistLater(st)})},D.guide.insistAfter*1000)}
-function gesture(kind){if(!G.on||G.handAct)return;/* round 22: the guide's own hand showing a block in use (guide/demo-hand.js) is not the visitor trying it */var st=D.tour.guideSteps[G.i];if(!st||st.act!=="try"||st.wait!==kind||G.tryDone)return;G.tryDone=true;feedback("right");
+  say(t,function(k){markWord(k,null)},function(){if(!G.on||!G.tryWait||D.tour.guideSteps[G.i]!==st)return;if(n>D.guide.insist){G.tryWait=false;tourNextLater(500)}else insistLater(st)})},D.guide.insistAfter*1000)}
+function gesture(kind){if(!G.on||G.handAct)return;/* round 22: the guide's own hand showing a block in use (guide/demo-hand.js) is not the visitor trying it */var st=D.tour.guideSteps[G.i];if(!st||st.act!=="try"||st.wait!==kind||G.tryDone||st.kind==="request")return;G.tryDone=true;feedback("right");
   if(G.tryWait||G.waiting){clearTimeout(G.timer);G.waiting=false;G.tryWait=true;clearTimeout(G.insistT);stopSpeech();setTimeout(function(){afterTry(st)},kind==="flip"?650:350);return}
   /* done while the guide is still asking: it stops and reacts */
   if(G.utter||G.timer){stopSpeech();G.tryWait=true;setTimeout(function(){afterTry(st)},kind==="flip"?650:350)}}
 function afterTry(st){if(!G.on||D.tour.guideSteps[G.i]!==st)return;clearTimeout(G.insistT);G.tryWait=true;var el=stepEl(st),target=null,t="";
-  var done=function(){G.tryWait=false;if(G.on&&!G.paused)setTimeout(next,700)};
+  var done=function(){G.tryWait=false;if(G.on&&!G.paused)tourNextLater(700)};
   /* a flip: "There it is", then the back is read in place, its words lighting up on the card */
   if(st.wait==="flip"&&!(st.after&&L(st.after))){var back=el&&el.querySelector(".bc p")||el&&el.querySelector(".bc"),lead=TXT("guide_after_flip");
     renderGuide(lead);say(lead,function(k){markWord(k,null)},function(){if(!G.on||D.tour.guideSteps[G.i]!==st)return;if(!back){done();return}var bt=back.textContent.trim();wrapWords(back);renderGuide(bt);say(bt,function(k){markWord(k,back)},done)});return}

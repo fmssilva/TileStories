@@ -703,6 +703,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   block's top where it is over it; Calm lower and still clear; Reduce Motion a fade with no arc; [editor] 7.1 › Gestures' three placement
   records with their ▶ and Unity keys, Lean on the edge's ▶ (a real click) taking Azu to its case, the sit's passive mark on a block whose
   edge has words (the gallery's step).
+  `tests/test12n.js` (about 4 min): Azu's attention, by real tours and real clicks on the Ribeira Palace's flip card step made a Request,
+  its ladder shortened to seconds (`mascot/attention.js`, `mascot/idle.js`, `editor/guide-ladder.js`, `guide/demo-hand.js`'s `dhDo`):
+  [request] a click elsewhere does not complete the step and holds the ladder's clock; a click on the flip card completes it (celebrate
+  decided) and the tour goes on; [ladder] Fun's rungs in order at their clock times, the figure grown (1.1-1.25); Expert's Remind, then
+  I'll show you; Reduce Motion's still forms, no growth; a touch elsewhere ends the rung in play and holds the clock; [knock] Fun's two
+  ripples inside the phone and the knock's haptic once (its double pattern), Expert none; the knock clip in all five GLBs; named apart from
+  azFall; [show] no tap of the hand while a finger is held down, then one, through the card's own click (it turns), and the tour goes on;
+  the console's scene "a Request on the flip card (Expert)" passes; [idle] never in a place's first 20 s, never while the visitor reads,
+  one of each in eight chances (then the cooldown), none for Expert or under Reduce Motion; [editor] the Request's rows and marks, the
+  ladder's five rungs with both audiences' times. `MUTATE=1` or one of `request|ladder|knock|show|idle|editor` turns its section red (any
+  touch completes, the stop ignored, no knock effects, the hand never acts, no idle rule, no marks).
   `tests/test12m.js` (about 1 min): Azu's expression, by real tours, a real tip and real taps (`mascot/expression.js`, `mascot/director.js`,
   `mascot/gestures.js`, `mascot/azu3d.js`, `mascot/peek.js`, `mascot/placement.js`): [row] a step's Gesture row at its start, its end (its
   line heard) and a word (the read-along at that word): the director's decision at that moment; muted at a word the skip "the visitor

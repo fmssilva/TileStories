@@ -79,8 +79,11 @@ ed.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.
 
 /* ----- the tour ----- */
 /* startTour(from): from the start, or from a step kept by a stop (from = {id: the step}; the features before it know which) */
-function startTour(from){emitLatestFirst("startTour.before",from);G.on=true;G.i=0;G.paused=false;sheetTo("full");if(from){var j=D.tour.guideSteps.findIndex(function(s){return s.id===from.id});G.i=Math.max(0,j)}if(musicPick()!=="off")musicOn(true);feedback("open");runStep();emit("startTour.after",from)}
-function stopTour(){emitLatestFirst("stopTour.before");G.on=false;G.waiting=false;stopSpeech();musicOn(false);clearGuideMarks();renderGuide();emit("stopTour.after")}
+/* the tour's next step, ms after now: one timer, owned by the tour run that set it (G.run), cancelled by a stop; so a stopped tour's
+   step never advances a tour started right after it */
+function tourNextLater(ms){clearTimeout(G.nextT);var run=G.run;G.nextT=setTimeout(function(){G.nextT=null;if(G.on&&!G.paused&&G.run===run)next()},ms)}
+function startTour(from){emitLatestFirst("startTour.before",from);clearTimeout(G.nextT);G.run=(G.run||0)+1;G.on=true;G.i=0;G.paused=false;sheetTo("full");if(from){var j=D.tour.guideSteps.findIndex(function(s){return s.id===from.id});G.i=Math.max(0,j)}if(musicPick()!=="off")musicOn(true);feedback("open");runStep();emit("startTour.after",from)}
+function stopTour(){emitLatestFirst("stopTour.before");clearTimeout(G.nextT);G.nextT=null;G.on=false;G.waiting=false;stopSpeech();musicOn(false);clearGuideMarks();renderGuide();emit("stopTour.after")}
 /* round 22 (22.3): a step in another view is first reached as a visitor would (runStep.travel: guide/demo-hand.js taps the story's
    preview or the page's back, the app's own opening plays, then it runs this step again); the scroll is the tour's natural scroll
    (guide/tour-scroll.js's tourScroll) */
@@ -93,12 +96,15 @@ function runStep(){if(G.on&&firstAnswer("runStep.travel",D.tour.guideSteps[G.i])
   /* call 27: a new step does not move the mascot now (it would glide over the words scrolling to the block): guide/dock.js's azuPlace places
      it when the scroll lands; only a first tile is placed at once */
   renderGuide(text);if(G.azNew)moveMascot(el);
-  if(st.act==="try"&&D.guide.coach&&el)coach(el,st.wait);
+  if(st.act==="try"&&D.guide.coach&&el&&st.kind!=="request")coach(el,st.wait);
+  /* a line of a kind with its own voice recipe (stepLine.recipe: the Secret line, mascot/expression.js) */
   say(text,function(k){markWord(k,target)},function(){if(!G.on||G.paused)return;emit("tourStep.ended",st);
+    /* a module may hold the step for the visitor (tourStep.hold: a Request, mascot/attention.js) */
+    if(firstAnswer("tourStep.hold",st)===true)return;
     if(st.act==="try"&&D.guide.coach){G.waiting=true;renderGuide(text);G.timer=setTimeout(function(){if(G.waiting){G.waiting=false;next()}},9000);return}
     /* the end (round 17c): a feature may answer for it (tourEnd.answer: guide/tour-end.js, where the tour leaves the visitor and What next?), else Ask opens */
     if(st.act==="end"){if(firstAnswer("tourEnd.answer",st)===undefined){G.askOpen=D.guide.ask!=="off";renderGuide(text)}return}
-    setTimeout(function(){if(G.on&&!G.paused)next()},700)})}emit("runStep.after")}
+    tourNextLater(700)},{recipe:firstAnswer("stepLine.recipe",st)||""})}emit("runStep.after")}
 /* next: a feature may answer for it (next.answer) and go on later with nextStep; how: "skip" when the visitor pressed Next (Skip ahead,
    round 17: Tell me more counts it), else the step ended on its own */
 function next(how){if(firstAnswer("next.answer",how)===undefined)nextStep()}
@@ -211,6 +217,6 @@ rowDemos({"mp:musicnow":{tour:"g1",act:function(){musicDemo()},ring:".gdock|.gba
    flip step with no after-words reads the card's back: the card's own words, listed too */
 on("voice.lines",function(R){var l=R.lang;R.tours(function(T){T.steps.forEach(function(st,j){var wh=T.label+" · step "+(j+1)+T.an,
     txt=st.text?wordIn(st.text,l):(function(){var r=st.ref&&st.ref.indexOf("r:")===0?byId(D.poi.story,st.ref.slice(2)):null;return r&&r.c&&T.point.id===(ui.m&&ui.m.poi||"painting")?wordIn(r.c.text,l):""})();
-  if(st.text&&T.aud)txt=L(st.text);R.add("guide/tour",wh,txt);if(st.after&&wordIn(st.after,l))R.add("guide/tour",wh+" · after the gesture",T.aud?L(st.after):wordIn(st.after,l));
+  if(st.text&&T.aud)txt=L(st.text);R.add("guide/tour",wh,txt,undefined,firstAnswer("stepLine.recipe",st));if(st.after&&wordIn(st.after,l))R.add("guide/tour",wh+" · after the gesture",T.aud?L(st.after):wordIn(st.after,l));
   else if(st.wait==="flip"){var b=st.ref&&st.ref.indexOf("b:")===0?(pointOf(T.point.id).card||[]).filter(function(x){return x.id===st.ref.slice(2)})[0]:null,bk=b&&kindWords(b).back;
     if(bk)R.add("card/blocks",wh+" · the flipped card's back (the card's words)",wordIn(bk,l))}})})});

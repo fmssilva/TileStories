@@ -37,8 +37,7 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
   // ---------- [row] ----------
   if (MUT.includes('row')) await R('expAt=function(){return{at:"start",word:-1}};""');
   const step = async (at, o) => {
-    // (a stopped tour's own next step is due 700 ms after its last line: let it lapse before a new tour starts)
-    await R('if(G.on)stopTour();""'); await W(800);
+    await R('if(G.on)stopTour();""');
     await R(base(o) + `D.tour.guideSteps[1].gesture="shrug";D.tour.guideSteps[1].gestureAt="${at}";setWall("ribeira");goScreen("main");sheetTo("full");renderPhone(false);window.__dec=[];window.__ended=false;startTour({id:"g1"});""`);
     await until('window.__dec.some(function(e){return e.id==="shrug"})||window.__ended&&G.i>1', 25000); await W(300);
     return J('{dec:window.__dec.filter(function(e){return e.id==="shrug"}),i:G.i}');
@@ -102,7 +101,7 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
   ok('[clips] celebrate only after the visitor\'s own action: none through the tour to the quiz, one decision on a real tap on the right answer ("the quiz: a right answer"), none on a wrong one',
     fin && q1.cel === 0 && c1.length === 1 && c1[0].act === 'play' && /right answer/.test(c1[0].why) && c2.length === 0, { fin, q1, c1, c2 });
   const hooks = await R('(function(){var h=document.documentElement.outerHTML,re=/azCelebrate\\(/g,n=0;while(re.exec(h))n++;var s=0,re2=/azShrug\\(/g;while(re2.exec(h))s++;return[n,s]})()');
-  ok('[clips] the page asks celebrate at its four hooks (the quiz, Guess the year, Find it, the treasure) and shrug at its two (not found, nothing in view): no other caller (+1 each: its definition)', hooks[0] === 5 && hooks[1] === 3, hooks);
+  ok('[clips] the page asks celebrate at its five hooks (the quiz, Guess the year, Find it, the treasure, a Request done by the visitor) and shrug at its two (not found, nothing in view): no other caller (+1 each: its definition)', hooks[0] === 6 && hooks[1] === 3, hooks);
   await R('gdBeatClose();stopTour();D.guidance.on=false;""');
   tsec('clips');
 

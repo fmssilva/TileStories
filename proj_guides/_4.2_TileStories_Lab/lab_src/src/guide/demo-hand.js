@@ -139,10 +139,28 @@ function dhUse(w,ref){var j=dhJob("use"),el=w.el,r=dhRectIn(el),cy=(r.t+r.b)/2,c
       dhAnim(j,520,move,function(){dhWait(j,80,function(){G.handAct=false;el.style.scrollSnapType=snap;done()})})};
     var x1=r.l+wd*.78,x2=r.l+wd*.36,start=function(f){if(!j.shown){if(dhShown())dhRipple(x1,yy);f();return}dhGlide(j,x1,yy,function(){dhPress(j,f)})};
     start(function(){slide(l0+step,x1,x2,function(){dhLift(j,true,function(){dhWait(j,900,function(){if(j.shown){dhPut(j,x2,yy,j.from?j.from.deg:0,.86,.72)}else if(dhShown())dhRipple(x2,yy);slide(l0,x2,x1,function(){dhLift(j,false,fin)})})})})});return}}
-on("runStep.after",function(){if(!G.on||!D.guide.inUse)return;var st=D.tour.guideSteps[G.i];if(!st||/^(teaser|end|intro)$/.test(st.act)||DH.used[st.ref])return;var my=G.i,n=0;
+on("runStep.after",function(){if(!G.on||!D.guide.inUse)return;/* (a Request's block is the visitor's to try first: the hand shows it only when the ladder gives up, mascot/attention.js) */
+  var st=D.tour.guideSteps[G.i];if(!st||/^(teaser|end|intro)$/.test(st.act)||st.kind==="request"||DH.used[st.ref])return;var my=G.i,n=0;
   var wait=function(){if(!G.on||G.i!==my||D.tour.guideSteps[G.i]!==st)return;if(G.paused||G.askOpen||tsBusy()||performance.now()<(G.autoScrollTill||0)||DH.touching||DH.job){if(++n<40)setTimeout(wait,120);return}
     var w=dhUseOf(stepEl(st));if(!w)return;DH.used[st.ref]=true;dhUse(w,st.ref)};setTimeout(wait,380)});
 on("pauseTour.answer",function(){if(DH.job&&DH.job.kind!=="travel")dhKill()});
+/* ----- "I'll show you" (P8.3, a Request given up: mascot/attention.js) ----- */
+/* the asked action done once by the hand on el, through el's own events: a tap, a drag across (a before and after: from its slider to
+   the far side), a turn (a 3D model or a panorama, a little to one side), a swipe (a strip, one picture on); done(true) once it is done,
+   done(false) when the visitor's touch takes the hand away. Its rules: it waits while a finger is on the screen; Reduce Motion, no
+   glide; the hand Off, the action alone */
+function dhDo(act,el,done){var fired=false,end=function(ok){if(fired)return;fired=true;if(done)done(ok)};
+  var go=function(){if(!el.isConnected){end(false);return}var j=dhJob("show"),r=dhRectIn(el),cx=(r.l+r.r)/2,wd=r.r-r.l,fin=function(){clearInterval(chk);dhEnd(j);end(true)},
+      chk=setInterval(function(){if(j.dead){clearInterval(chk);end(false)}},150);DH.log.push({show:act,at:performance.now()});
+    if(act==="drag"){var x0=(parseFloat(el.style.getPropertyValue("--x"))||50)/100,y=r.t+(r.b-r.t)*.74,x1=x0<.5?.86:.14;dhDragIn(j,el,[{x:r.l+wd*x0,y:y},{x:r.l+wd*x1,y:y}],1100,fin);return}
+    if(act==="turn"){var y2=r.t+(r.b-r.t)*.62;dhDragIn(j,el,[{x:cx,y:y2},{x:cx+72,y:y2}],1100,fin);return}
+    if(act==="swipe"){var kids=el.children,step=kids.length>1?kids[1].offsetLeft-kids[0].offsetLeft:el.clientWidth*.8,yy=(r.t+r.b)/2+10,xa=r.l+wd*.78,xb=r.l+wd*.36,from=el.scrollLeft,snap=el.style.scrollSnapType;
+      var slide=function(){el.style.scrollSnapType="none";G.handAct=true;var fn=function(){G.handAct=false;el.style.scrollSnapType=snap;dhLift(j,false,fin)};
+        if(motionOf("hand")!=="play"){el.scrollLeft=from+step;dhWait(j,60,fn);return}
+        dhAnim(j,520,function(u){var e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;el.scrollLeft=from+step*e;if(j.shown)dhPut(j,xa+(xb-xa)*e,yy,j.from?j.from.deg:0,.86,.72)},function(){dhWait(j,80,fn)})};
+      if(!j.shown){if(dhShown())dhRipple(xa,yy);slide();return}dhGlide(j,xa,yy,function(){dhPress(j,slide)});return}
+    dhTapIn(j,el,{x:cx,y:r.t+(r.b-r.t)*.6},function(){dhWait(j,500,fin)})};
+  (function wait(){if(fired)return;if(DH.touching){setTimeout(wait,150);return}go()})()}
 
 /* ----- Editor: 2 · The tour › The tour's movement (after Focus) ----- */
 COMP.s7move=["Guide","The tour's movement"];FOCUS.s7move=["main",'[data-ref="b:b_story"]',"full"];

@@ -1,61 +1,54 @@
-# Plan tracker: Lab round P8.2 (Azu's expression: the step's Gesture row, a tip's gesture, celebrate and shrug, the Secret line; the sit fixed)
+# Plan tracker: Lab round P8.3 (Azu's attention: the Request step, the insistence ladder per audience, the knock, "I'll show you", the idle variety; the Secret line's voice recipe, the stopped tour's timer)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P8.2". HEAD 1d48551 briefs it. `_3.9` §3-§5, §7, §8 P8.2; calls 89-96.
-Scratch: `...scratchpad\p82\`. Runs one at a time (free memory > 3 GB, CPU < 40 % before each). No git writes. Server 8642 stays up;
-HEAD's copy for "before" prints on 8644 (`%TEMP%\p82h`, a short path: the scratch path broke Windows' 260-character limit), stopped by its pid.
-Out: the Request step, the ladder, the knock (P8.3); any voice render; Unity; the FULL tier.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P8.3". HEAD bc41f30 briefs it. `_3.9` §3-§8, calls 89-98.
+Scratch: `...scratchpad\p83\`. Runs one at a time (free memory > 3 GB, CPU < 40 % before each). No git writes. Server 8642 stays up;
+HEAD's copy for "before" prints on 8644 (a short %TEMP% path), stopped by its pid. Out: any voice render, new sounds, Unity, the FULL tier.
 
 ## Audit (on disk, HEAD)
-- The director (`mascot/director.js`): one Expression gesture in play by rank (think 3 > point 2 > wave 1); the tour asks `point` every
-  frame (`guide/dock.js` pointAt), so an author's wave would always lose to the tour's point; "the visitor reads" counts a tip's or an
-  answer's own words, so a tip's gesture or a shrug with its answer would always be skipped.
-- The clip for a gesture: `az3dWant` names think / point / wave only; Reduce Motion holds a clip's first frame (`mixer.setTime(0)`).
-- A step's mood: `mascot/face.js` (`gstep.first`, `st.mood`); a step's line: `st.text`; read-along words: `markWord.after` (k, the
-  step's words `G.words`); the step's end: `tourStep.ended`.
-- A tip's rows: `guidance/editor.js` `gdTipForm` Show group (note "Mood, clip and sound: off by default"); shown: `gdPresent` ->
-  `gdPlacedWhen` -> `gdTip.placed`.
-- Right answers today: the quiz finale `gdQuizAns` (right: `azReact("r-jump")`), Guess the year `gdGuessReact` (band 1: r-jump),
-  Find it `gdFindFound` (r-jump), the treasure `camera-ask.js` (hunt.found); "don't know": Ask's `guide_not_found`; "not here": Ask
-  about the view's `cam_none`.
-- The sit (`mascot/peek.js` azSitOn): the edge is `gdPR(el).t`, the told element's box; at step 2 (b_fun) the element's top is 227.5,
-  the card's painted surface 248 (`p82/cap/before_sit_1x.png`): ~20 px float. No front arm.
-- The edge lean's `facing` knob (back / belly) in the record, `az3dStance` and 7.1's GS_KNOBS.
+- A step waits today only as `act: "try"` (`guide/person.js`: the coach, a 9 s timer, Insists 0-2 at Waits 5 s, `guide_nudge_*` lines,
+  then "No problem. Let's keep going."; `afterTry` reads the flipped back or the After words). No Request kind, no ladder, no hand at a give-up.
+- The tour's next step: `tour.js` `setTimeout(next, 700)` after a line, `person.js` afterTry `setTimeout(next, 700)` and insist's 500 ms:
+  none cancelled by `stopTour`, so a tour started right after a stop can be advanced by the old one's timer (test12m waits 800 ms for it).
+- The hand (`guide/demo-hand.js`): `dhTapIn`, `dhDragIn`, the strip's slide inside `dhUse`, `dhShown()`, `motionOf("hand")`, `DH.touching`.
+- Haptics and sounds: `phone/feedback.js` events (App › 1.4); the sounds are tick, whoosh, chime, buzz, stamp, ping: no knock.
+- `azFall` (`mascot/play.js`): a long press knocks Azu over (a reaction); the new knock must be named apart.
+- The voice: `recFile(text)` finds a recording by FNV of "lang|text"; `voicebench/render.py`'s `ssml_for` has no per-line settings;
+  `export_script.js` exports key, lang, text, where, owner.
+- Liveliness: `guideLife()` = the audience's `mascotLife` (Fun "lively", Expert "" = the guide's own, Lively by default).
 
 ## Architecture (where it lives)
-- Options: (1) each caller plays its own gesture (tour.js, present.js, ask.js each with its rules); (2) one module
-  `mascot/expression.js`: the author's Expression uses (the step's Gesture row, a tip's gesture, the visitor-action hooks celebrate /
-  shrug, the Secret line's play), each through the director, plus their passive mark (one function for both rows); (3) put the rows in
-  `editor/guide-gestures.js` (Editor code mixed with play hooks). Chosen (2): one home for "where the author places an Expression
-  gesture", the callers keep one line each; the rows join by the existing hooks (`gstep.first`, the tip form's Show group).
-- Records (`mascot/gestures.js`): celebrate, shrug, whisper (Expression; whisper is the Secret line's, never picked in a row).
-- Director: an author's gesture (`ctx.author`) comes before the automatic ones (the tour's point waits while it plays); a gesture that
-  arrives with its words (`ctx.arrive`: a step's start, a tip shown, an answer, after the visitor's action) plays before they are read.
-- Clips (`proj_guides/mascote/3d/rig_meshy.py`): `clips(name, arm, only)` keys only the named clips; `add_clips(name, names)` opens the
-  model's .blend, keys them, exports, saves. The 7 clips untouched (checked on the GLB's accessors before / after).
-- The Secret line: a step's `line: "secret"` (one per place: the second plays as a normal line, marked); its bubble = the bubble
-  component's declared property `secret` (`components/talk.js`, tokens only).
-- The sit: `azSurface(el)` (`mascot/placement.js`) the block's visible surface; the front arm a second pass (`azu3d.js`: the
-  front-arm mesh alone into a second canvas in a box over the block, `.azsit-front`).
-- Editor index: the Gesture row and the Secret kind on 3.3.8 Guide script (a step's rows); a tip's gesture on 7.4 (its item); the
-  records on 7.1 Gestures. No new node.
+- Options: (1) the Request inside `guide/person.js` beside the try (one file, but the mascot's ladder mixed into the guide's person);
+  (2) `mascot/attention.js` (the Request's play, the ladder per audience, the knock's ripple and haptic, the step's rows and marks),
+  `mascot/idle.js` (the idle variety), `editor/guide-ladder.js` (7.1's ladder foldout), each through the director; (3) one
+  `guide/request.js` for everything incl. the idle. Chosen (2): the P8.2 pattern (`mascot/expression.js`): the Attention and Idle families
+  each one home; the tour gets one extension point (`tourStep.hold`) and one timer (`tourNextLater`).
+- Data at its lowest owner: the step's `kind` ("" | "request"), `request {act, on}`, `asks {remind, closer, knock, show}` (words);
+  the ladder `D.guide.ladder.{remind_s, closer_s, knock_s, show_s, stop}` declared by Audience (Fun 8/15/25/35 knock; Expert 8/15/25/20
+  remind); `D.guide.idleOn` by Audience (Fun on). Records in `mascot/gestures.js`: remind, closer, knock (Attention), shift, around (Idle).
+- Editor index: the Request's rows on 3.3.8 (a step's rows); the ladder on 7.1 (a new part after Gestures, `gt:ladder`); the idle
+  records in 7.1 › Gestures; the knock's feedback event on 1.4. Proposed index lines in the report.
 
 ## Steps
-- [x] 1. E the sit: the surface, captures before/after (1x, 2x); the front arm pass; belly-in removed.
-- [x] 2. C clips in Blender (celebrate, shrug, whisper) for the 5 models; the 7 old clips byte-checked; records; az3dWant general; still_t.
-- [x] 3. Director: author first, arrive; `mascot/expression.js`: the step's Gesture row (start / end / a word tapped), the tip's gesture, the marks.
-- [x] 4. Hooks: celebrate (quiz right, close guess, Find it found, treasure found), shrug (not found, nothing in view).
-- [x] 5. D the Secret line: the step's kind, the psst bubble (component prop), whisper clip, one a place + mark; the voices' table.
-- [x] 6. Captures: strips (explorer, soldier), psst vs normal (Premium/Playful x light/dark x EN/PT), the sit, the Editor rows.
-- [x] 7. tests/test12m.js [row] [tip] [clips] [secret] [sit] + MUTATE; test12l, test12k, test9x, test9e alone; the full self-test once.
-- [x] 8. Docs: PROTOTYPE_STRUCTURE, tests/README, STATE_MAP, COMPONENT_MAP, _3.9 §1/§8, the merge plan's "P8.2 done", this tracker.
+- [x] 1. F2: `tourNextLater` (tour.js, person.js), cancelled on stop; test12m waits for its own event.
+- [x] 2. Records: remind, closer, knock, shift, around; families Attention, Idle; the knock clip in AZ3D_CLIPS.
+- [x] 3. C: the knock pose in `rig_meshy.py`, keyed on the 5 models (Blender 5.2, one at a time); old clips hashed equal; build.
+- [x] 4. A+B+D: `mascot/attention.js` (+ .css): the ladder, the Request (hold, rungs, touch, done, give up through `dhDo`), words, voice registry, rows, marks.
+- [x] 5. azu3d.js: remind's look and point, closer's lean and growth, knock's clip and growth, the idles' poses; the hand point for the ripple.
+- [x] 6. `editor/guide-ladder.js` (7.1 › Asking the visitor), the tree; the idle row in Gestures; the knock's feedback event.
+- [x] 7. E: `mascot/idle.js`.
+- [x] 8. F1: the voice recipe (services/voice.js, the registry, export_script.js, render.py): no render.
+- [x] 9. The look: the ladder strips (Fun, Expert), the knock strip (explorer, soldier), the idle strips, the Editor prints; tune.
+- [x] 10. tests/test12n.js + MUTATE; test12m, 12l, 12k, 10a; the full self-test once.
+- [x] 11. Docs: PROTOTYPE_STRUCTURE, tests/README, STATE_MAP, VOICE_MAP, LANG_MOTION_MAP, _3.9, the merge plan's "P8.3 done", this tracker.
 
 ## Notes (as built)
-- Step 1: the surface found 20 px under the element's top at step 2 (227.5 -> 248); the sit box 52 -> 44 px tall (the edge at ~62 % of
-  the figure, its chest) so the arms of the new sit clip rest over the edge, the front arm drawn again in front.
-- Step 2: the 7 old clips' keyframes hashed identical before/after on all five GLBs (scratchpad p82/glbclips.py). Found and fixed: three.js
-  writes a bone only when its value changes, and azu3d.js reset head/body to rest each frame, so a held pose (a still form, a frozen
-  frame, listen's tilt) lost its head and body after one frame; now restored to the clip's value after each render. A clip played
-  once and finished stays paused: a held time unpauses it.
-- Step 3: the step's run starts at runStep.before (a voiceless line can say its words before runStep returns).
-- Step 5: the psst bubble is a short cue ("Psst… Just between us…"); the line's words stay in the panel (one place, read-along).
-- tests: a stopped tour's next step fires 700 ms after its last line even into a new tour started meanwhile (tour.js, not changed).
+- Step 1: `tourNextLater(ms)` (tour.js) is the tour's one next-step timer, owned by the run that set it (`G.run`) and cleared by stopTour;
+  tour.js's 700 ms, person.js's afterTry 700 ms and insist's 500 ms use it. test12m's fixed 800 ms wait removed.
+- Step 3: the knock keyed twice (the first read as a reach with no knock at 64 px); the second nods the body (+12°) and the head (+6°) into
+  each knock; the eleven old clips hashed identical on all five GLBs both times (scratchpad p83/clips_*.txt).
+- Step 4: the tour's in-use demo flipped a Request's flip card before the visitor was asked: demo-hand.js skips a Request's block.
+  I'll show you comes at least 1 s after the last rung that plays.
+- Step 5: the knock's push: a 0.04 pulse on the canvas' scale at each knock (not eased), on top of the 1.2 growth.
+- Step 9: idle look around widened to 32°, the shift to 5° (subtle at the 64 px figure).
+- Step 10: test12n 25/0 (MUTATE=1 11 red, every section); test12m 15/0 (its celebrate hooks five + 1), test12l 14/0 and test12k 19/0 (sixteen
+  gestures), test10a 28/0; the full self-test ok=3051 bad=1 (the idle row had no demo: given one, the guide walk ok=96 bad=0).

@@ -74,24 +74,36 @@ def mouth_string(frames60):
     for i in range(0, len(frames60), 2):
         for v in mouth_of(frames60[i]): out.append(MOUTH_ALPHA[int(round(v * 63))])
     return ''.join(out)
-def ssml_for(text, voice):
-    """SSML asking for the facial curves; returns it with a map from each SSML character to the text's (for word offsets)."""
-    head = ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="%s">'
-            '<voice name="%s"><mstts:viseme type="FacialExpression"/>') % (voice[:5], voice)
-    body, back = [], []
-    for i, c in enumerate(text):
-        e = {'&': '&amp;', '<': '&lt;', '>': '&gt;'}.get(c, c)
-        body.append(e); back.extend([i] * len(e))
-    return head + ''.join(body) + '</voice></speak>', len(head), back
+def recipe_tags(settings):
+    """A line's voice recipe (script.json's settings, from the Lab's VOICE_RECIPES) as the SSML around its words: a style
+    (<mstts:express-as style="whispering">: Ryan can whisper) and / or a prosody (volume, rate: Duarte speaks soft and slower)."""
+    o, c = '', ''
+    if settings and settings.get('style'):
+        o += '<mstts:express-as style="%s">' % settings['style']; c = '</mstts:express-as>' + c
+    p = settings and settings.get('prosody')
+    if p:
+        o += '<prosody %s>' % ' '.join('%s="%s"' % (k, v) for k, v in sorted(p.items())); c = '</prosody>' + c
+    return o, c
 
-def render_azure(text, lang, voice, keys):
+def ssml_for(text, voice, settings=None):
+    """SSML asking for the facial curves; returns it with a map from each SSML character to the text's (for word offsets)."""
+    o, c = recipe_tags(settings)
+    head = ('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="%s">'
+            '<voice name="%s"><mstts:viseme type="FacialExpression"/>') % (voice[:5], voice) + o
+    body, back = [], []
+    for i, ch in enumerate(text):
+        e = {'&': '&amp;', '<': '&lt;', '>': '&gt;'}.get(ch, ch)
+        body.append(e); back.extend([i] * len(e))
+    return head + ''.join(body) + c + '</voice></speak>', len(head), back
+
+def render_azure(text, lang, voice, keys, settings=None):
     import azure.cognitiveservices.speech as sdk
     cfg = sdk.SpeechConfig(subscription=keys['AZURE_SPEECH_KEY'], region=keys.get('AZURE_SPEECH_REGION', 'westeurope'))
     cfg.speech_synthesis_voice_name = voice
     cfg.set_speech_synthesis_output_format(sdk.SpeechSynthesisOutputFormat.Audio24Khz48KBitRateMonoMp3)
     cfg.set_property(sdk.PropertyId.SpeechServiceResponse_RequestWordBoundary, 'true')
     syn = sdk.SpeechSynthesizer(speech_config=cfg, audio_config=None)
-    ssml, at, back = ssml_for(text, voice)
+    ssml, at, back = ssml_for(text, voice, settings)
     spans, chunks = [], []
     def wb(evt):
         if str(evt.boundary_type).endswith('Word'):
@@ -207,7 +219,10 @@ def main():
     chars, done = 0, set()
     for l in lines:
         voice = a.en if l['lang'] == 'en' else a.pt
-        fk = fnv(l['lang'] + '|' + l['text'])
+        rec = l.get('recipe', '')
+        if rec and a.provider != 'azure':  # only Azure's SSML carries a recipe: never a plain take filed as the recipe's
+            print('skip', l['key'], 'recipe', rec, 'needs azure'); continue
+        fk = fnv(l['lang'] + '|' + (rec + '|' if rec else '') + l['text'])
         if fk in done: continue
         done.add(fk)
         old = man['files'].get(fk)
@@ -216,7 +231,7 @@ def main():
         mouth = None
         for tries in range(3):
             try:
-                if a.provider == 'azure': audio, words, ext, mouth = render_azure(l['text'], l['lang'], voice, keys)
+                if a.provider == 'azure': audio, words, ext, mouth = render_azure(l['text'], l['lang'], voice, keys, l.get('settings'))
                 elif a.provider == 'eleven': audio, words, ext = render_eleven(l['text'], l['lang'], voice, keys, model)
                 elif a.provider == 'gemini': audio, words, ext = render_gemini(l['text'], l['lang'], voice, keys, model)
                 else: audio, words, ext = render_edge(l['text'], l['lang'], voice, keys)
@@ -227,6 +242,7 @@ def main():
         src = fk + '.' + ext
         open(os.path.join(base, src), 'wb').write(audio)
         man['files'][fk] = {'src': src, 'text': l['text'], 'lang': l['lang'], 'words': words}
+        if rec: man['files'][fk]['recipe'] = rec
         if mouth: man['files'][fk]['mouth'] = mouth
         chars += len(l['text'])
         print('ok', fk, len(audio), 'bytes', len(words), 'words')
