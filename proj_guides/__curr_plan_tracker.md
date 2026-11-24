@@ -1,33 +1,28 @@
-# Plan tracker: Lab round P6.8 (the last FULL reds: the 4 lines, the slow frames, the 360 after the 3D; the safe cuts)
+# Plan tracker: Lab round P7.0 (One Lab: the archive plan, one README and structure guide, the handoff, _4.1.7 v1; the 2D canvas flag)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P6.8". HEAD 813ac4a briefs it. Model: calls 16, 17, 64-85
-(`_4.2_Lab_Merge_Plan.md`), `scratchpad\p67\` (reds.md, HANDOFF.md, probes). Scratch: `...scratchpad\p68\` (runs one at a time through
-`p68\runs.sh`: CPU < 40 %, > 3 GB free before each).
-Order (brief): A, then B.1, then B.2-B.4, then C, then D.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P7.0". HEAD 041161f briefs it. Model: merge plan §1-§3, calls 85 and 87,
+`_4.1.13_Handoff.md`. Scratch: `...scratchpad\p70\` (runs one at a time through `p70\runs.sh`: CPU < 40 %, > 3 GB free before each).
+Order (brief): B first (its runs take the longest), then A, C, D, E while the runs go (docs only; no build while a run reads the page).
 
 ## Steps
-- [x] S0 build at 0 at HEAD (`p68\build0.txt`).
-- [x] A the 4 lines: `p68\render_plan.txt` (8 renders, 424 characters: within), rendered in both Azure sets (212 + 212 characters),
-      packed (629 lines a set in 4 packs); test10m 14/0, 10n 12/0, 10p 22/0, 10q 13/0, 9x [voice] green (`p68\runs_a1\`).
-- [x] B.1 the slow frame: owner `media/stage.js` `stageDraw` (three.js `setSize` every draw: the buffer reallocated, ~1 s a draw on
-      SwiftShader); fixed (the buffer only grows, a viewport + scissor corner). 3D 1.7 -> 10.3 fps, 360 1.3 -> 10.3; the Lisbon panorama
-      1.3 -> 1.3-2: its owner is the world canvas's per-frame 2D drawing rasterised by the software GPU (6.3 fps with CPU 2D canvas): no
-      Lab fix, a decision for the developer. Captures before/after identical (`p68\caps_b1\`). test12a [360] green (the same cause).
-- [x] B.2 the landing events at their owners: `guide/tour-scroll.js` `tourScroll.landed` (`TS.landedAt`), `guidance/present.js`
-      `gdTip.placed` (`c.placedAt`, after Azu's hop); `tests/pw.js` `tourLanded` / `tipPlaced` (polled each frame). test9sf, 9sg, 9da,
-      11g, 9h (the sheet's own landing), 9f, 9g, 9k, 9x wait for them. Stale after it: test9k's band (the card's solid foot band, a
-      space-2 above the ✦) and round 6's capture (its link is gone). Open: test9x [tap here] (the solver's choice: a side covers the
-      Torreão's dot; a decision).
-- [x] B.3 test12a [360]: held by the same per-draw resize (green after B.1).
-- [x] B.4 test9f's 15-minute scene: the ✦ menu left open held every tip ("quiet while the ✦ menu is open") until the card opened at
-      2:10; `guidance/scenes.js` gdScSetup closes it.
-- [x] C the quiz showcase's head (question and answers) whole above the panel and Azu's bubble (`teShowHead`, `teShowTop`); test9v
-      [written] says so; captures `p68\caps_c\sheet_c.png` (before row 1, after row 2).
-- [x] D the four cuts, each naming what covers it at the check: test11t 447 -> 316 s, test9db 309 -> 161 s, test9dc 174 -> 51 s,
-      test9ja 278 -> 234-253 s, test9v 275 -> 242 s (`p68
-uns_a4\`).
-- [x] Tests: the 15 alone (14 green; test9x 26/1, [tap here] open: `p68\reds.md`); each cut file alone (green; test9ja's BA scene
-      red once, green on its rerun); the core tier 38 of 38 files green (844 checks, 35 min); the full self-test bad=0 (ok=3055,
-      7.8 min; peaks 497 / 412 / 791 / 796 MB). Build at 0.
-- [x] Docs: PROTOTYPE_STRUCTURE (stage, tour-scroll, tour-end, present, tests/pw.js), README (the waits), voicebench README (575
-      lines), the merge plan's "P6.8 done" (86), this tracker; EDITOR_INDEX unchanged (no node moved).
+- [x] S0 build at 0 at HEAD (`p70\build0.txt`).
+- [x] B.1 fps before (`p70\fps_before.txt`, `fps_matrix.txt`): the tests' own launch (headless, no args) runs on this PC's GPU (Iris Xe,
+      D3D11): 3D 60.5, 360 60.5, Lisbon 60.3 fps. Forced SwiftShader (the P6.8 probes' launch): 3D 9.5, 360 9.5-9.8, Lisbon 1-1.3 (2 s frames).
+- [x] B.2 the flag at the one launch owner: `tests/pw.js` `LAUNCH_ARGS` on `chromium.launch` and `launchPersistentContext` (the
+      self-test's walk takes it through it); `chrome://version` shows it on both, a test's own args kept (`p70\argcheck.js`).
+- [x] B.3 fps after (`p70\fps_after.txt`, `fps_after_sw.txt`): GPU 3D 60.5, 360 60.5, Lisbon 22.3 (worst frame 83 ms); SwiftShader
+      3D 5-5.3, 360 4.3-4.8, Lisbon 5.8 (worst frame <= 383 ms everywhere, was 2045 ms).
+- [x] B.4 the core tier (`p70\runs\core.txt`): 37 of 38 files green, test9da crashed once at 115 s (`drag` on a `.gd-grab` not there,
+      test9da.js:87); green alone twice (67/0, 289 s and 303 s; P6.8's were 276-297 s, so not the flag). The full self-test bad=0
+      (ok=3055, 7.4 min; peaks 456 / 405 / 460 / 860 MB). The flag kept.
+- [x] A the inventory (a read-only Sonnet pass, its code claims re-grepped) and `p70\ARCHIVE_PLAN.md`: 17 rows; no test, build,
+      publish or serve step reads any item (2 comments cite W); moves change doc links and 2 memory notes only. Nothing moved.
+- [x] C `lab_src/README.md` the one entry (1110 -> 220 lines; the core set verbatim, `--core` reads 38 files); the tests' catalogue
+      moved unchanged to `tests/README.md`; PROTOTYPE_STRUCTURE against the tree (`p70\structcheck.py`): 7 modules `--changed` could not
+      read (6 rows in `x.js + .css` form, `core/open.js` none) fixed, the build section without its run history, the old-Lab words and
+      the 11 "from W's file" citations out; the folder README only its own; voicebench README's record-copy line and dates.
+- [x] D `proj_guides/_4.2.1_Handoff.md` written; `_4.1.13_Handoff.md`'s first line points to it.
+- [x] E `_4.1.7` v1 (a read-only Sonnet comparison, ~55 values, the differences re-read): 18 doc fixes (the Lab approved or current),
+      5 flagged unchanged (Atkinson 500, exits 0.75x, Search 48, list-row padding, the blur's luminance limit): `p70\DS_DIFF.md`.
+- [x] Close: build at 0 (`p70\build_final.txt`, the same 23 check lines as at HEAD); the merge plan's "P7.0 done" (88); EDITOR_INDEX
+      unchanged (no row added or moved); nothing of mine left running.

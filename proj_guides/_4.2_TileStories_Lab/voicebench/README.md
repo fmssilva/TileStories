@@ -29,10 +29,10 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
 - **Gemini TTS** (`gemini-3.8-flash-tts`, the AI Studio key):
   - **Word times:** it gives none, so they are estimated by characters over the part of the audio with sound, and the set is
     marked `timings: estimated`.
-  - **Style direction:** in square brackets before the text. It is followed and not read aloud. Measured on 2026-11-03: a
-    direction ending in a colon is spoken, which made the line 11.5 s against 6.8 s.
+  - **Style direction:** in square brackets before the text. It is followed and not read aloud, but a direction ending in a
+    colon is spoken (the line 11.5 s against 6.8 s): never end one with a colon.
   - **Free tier:** about 10 requests a minute, so a 7 s pause between lines, and a retry after 20 s on a 429.
-  - **Daily cap:** 10 requests a day for each TTS model (measured on 2026-11-03), so a full set (both languages, every
+  - **Daily cap:** 10 requests a day for each TTS model, so a full set (both languages, every
     audience) needs the paid tier, a few cents a set. Gemini is developer-only: its partial set is not kept.
   - **Voices:** the prebuilt ones (Kore, Puck, Charon, Fenrir, Aoede…). The accent comes from the direction (European
     Portuguese, Lisbon).
@@ -62,8 +62,8 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
 
 ## Publishing
 
-- The Lab's record copy (`../Block Components Lab.html`) and the published Lab load `voicebench/out/voicesets.js` and the
-  audio beside it.
+- The Lab (over `lab_src/tools/serve.py`, from disk, and published) loads `voicebench/out/voicesets.js` and the audio beside it;
+  how the Lab publishes: `lab_src/README.md`, "Publish".
 - **Packs:** the published Lab is one artifact holding at most 511 files, and each Azure set has 596 lines. So `python pack.py
   azure-ryan-duarte azure-sonia-raquel` packs both sets' MP3s into a few scripts of data URIs (`out/<set>/pack-N.js`, about 7 MB each,
   listed in `out/packs.js`; git-ignored, made again before each publish, both sets in one call). The page loads them when it is not

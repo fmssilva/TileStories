@@ -25,10 +25,17 @@ function labUrl(hash) {
 // scripts among them, fold into one Editor redraw after the load event: editor/shell.js's renderEditorLater), and the limit leaves room for
 // a slow machine or a busy CPU. A goto with its own timeout keeps it
 const NAV_TIMEOUT_MS = 120000;
-// chromium as Playwright's, but each browser it launches sets NAV_TIMEOUT_MS on every page and context it opens
+// The tests' launch args, added to every Edge the tests start (launch and launchPersistentContext, the self-test's walk among them):
+// the 2D canvas drawn on the CPU. When the headless Edge has no GPU and WebGL falls to SwiftShader, an accelerated 2D canvas is
+// rasterised by that software GPU at each present: the Lisbon panorama's world canvas, redrawn every frame, ran at 1-1.3 fps (a 2 s
+// frame), 6 fps with this flag; on this computer's GPU it costs that scene 60 -> 21 fps and nothing else (p70's fps probe).
+const LAUNCH_ARGS = ['--disable-accelerated-2d-canvas'];
+const withArgs = o => Object.assign({}, o, { args: ((o && o.args) || []).concat(LAUNCH_ARGS.filter(a => !((o && o.args) || []).includes(a))) });
+// chromium as Playwright's, but each browser it launches takes LAUNCH_ARGS and sets NAV_TIMEOUT_MS on every page and context it opens
 const chromium = Object.create(pw.chromium);
+chromium.launchPersistentContext = function (dir, opts) { return pw.chromium.launchPersistentContext(dir, withArgs(opts)) };
 chromium.launch = async function (opts) {
-  const browser = await pw.chromium.launch(opts), newPage = browser.newPage.bind(browser), newContext = browser.newContext.bind(browser);
+  const browser = await pw.chromium.launch(withArgs(opts)), newPage = browser.newPage.bind(browser), newContext = browser.newContext.bind(browser);
   browser.newPage = async function (o) { const page = await newPage(o); page.setDefaultNavigationTimeout(NAV_TIMEOUT_MS); return page };
   browser.newContext = async function (o) { const ctx = await newContext(o); ctx.setDefaultNavigationTimeout(NAV_TIMEOUT_MS); return ctx };
   return browser;

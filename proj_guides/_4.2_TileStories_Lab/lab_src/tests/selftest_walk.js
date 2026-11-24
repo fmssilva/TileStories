@@ -1,6 +1,6 @@
 // The self-test's page driver (tests/runtest8.ps1 starts it; not a test file of run_tests.js): node tests/selftest_walk.js <hash> <profile
 // dir> <minutes>. Opens the Lab at #<hash> (selftest, selftest=<tabs>) in the installed Edge, headless, with its own profile (the runner's
-// memory guard watches that profile's processes), the JavaScript heap capped and gc() exposed (the walk collects between its slices); waits until the walk's JSON (#selftest's data-json) is
+// memory guard watches that profile's processes), the 2D canvas on the CPU (tests/pw.js's LAUNCH_ARGS), the JavaScript heap capped and gc() exposed (the walk collects between its slices); waits until the walk's JSON (#selftest's data-json) is
 // written and no longer pending (the walk runs in slices, editor/selftest.js, so the page answers between them), then prints "JSON <its
 // json>" on one line, and the page's console errors. A walk still pending after <minutes> prints "TIMEOUT".
 const { chromium, labUrl } = require('./pw');

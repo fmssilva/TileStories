@@ -1,6 +1,6 @@
 // test11h (Node, Python and Playwright + the installed Edge): node tests/test11h.js -> PASS/FAIL per check. Merge round P3.4b1: the Lab's
 // chrome in LAB ONLY regions, the mascot's art in a DATA region, the dead code gone, a ratchet that counts right and refuses new literals
-// (THEME_MAP §1.2 "Regions", README "The theme's ratchet").
+// (THEME_MAP §1.2 "Regions", README "Build", the ratchets).
 // [ratchet] tools/theme_ratchet.py, run on a fixture in a temp copy (never in src/): one literal of each kind is counted and fails,
 //   named (the four kinds are 0 everywhere since P3.4b3); a literal in a comment is not; easing:"cubic-bezier(...)" is one curve; a zero
 //   duration (0ms, 0s, duration:0) is none; the json holds the regions alone, written only when its file is missing; a json at {} stays
