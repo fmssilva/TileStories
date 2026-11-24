@@ -19,84 +19,65 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P8.3 (a livelier Azu: attention: the Request step, the insistence ladder per audience, the knock on the glass, "I'll show you", the idle variety), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P8.4 (a livelier Azu: the review: one way to ask the visitor, every gesture pressable in the prototype, the Azu feature tests together), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- **P8.0-P8.2 (90c2ac0, e146ce1, 83f87cf, 9feda6c):**
+- **P8.0-P8.3 are committed (90c2ac0, e146ce1, 83f87cf, 9feda6c, d6d1548):**
   - the gesture library and the director;
   - one source, the 3D models;
-  - the placement gestures;
-  - expression: the step's Gesture row, a tip's gesture, celebrate and shrug, the Secret line, the sit fixed (`mascot/expression.js`).
-- **The developer made call 98 after P8.2. Read it:**
-  - the sit is accepted;
-  - **the Secret line's voice:** EN whispers (Ryan, `style="whispering"`), PT is soft and slower (Duarte, prosody); renders are asked first;
-  - the psst bubble is the short cue;
-  - the coat-armed models whisper with the lean and head only.
-- This round is `_3.9_Azu_Alive_Study.md` §8 P8.3, the Attention and Idle families. Read §3 (decisions 2-4), §4, §5.3, §6 and §7.
+  - placement;
+  - expression;
+  - attention (the Request step, the ladder, the knock, I'll show you, the idle variety).
+- **The developer made call 100 after P8.3. Read it:**
+  - the knock is accepted, with no sound for now;
+  - Expert's ladder and the default lines are accepted;
+  - **"Wait for the visitor to try it" folds into the Request step.**
+- This round is `_3.9_Azu_Alive_Study.md` §8 P8.4, the review that closes P8. The FULL tier runs after this round, by the Architect alone: **do not run it.**
 
 **The PC (call 77 c):** this is a 16 GB laptop.
 - One heavy process at a time.
 - Every self-test goes through `tests/runtest8.ps1`.
 - Free memory over ~3 GB and the CPU under ~40 % before each timed run.
 
-### A · The Request step (study §5.3)
-- **A new kind of tour step:** Azu asks the visitor to do something, for example tap the panel to see what's behind it, tap a marker, or turn the phone.
-  - The author picks only the action (from the actions the guide's hand already knows, `guide/demo-hand.js`: a tap, a drag, a turn, a swipe, on a named element) and its lines, one per rung.
-  - The rest comes from the audience's ladder (B).
-- **It is edited in place in the Guide script (3.3.8),** as a step's kind beside Normal. Its passive marks say what will not play for the audience in the scope bar, for example "For Expert (Calm): stops at Remind, then shows" or "Under Reduce Motion: poses only".
-- **The step waits for the visitor's own action.** Any touch on the phone ends the ladder: a touch on the asked thing completes the step (with celebrate, P8.2); a touch elsewhere pauses the ladder and does not count as the action.
-- **Data:** at its lowest owner, the step's own fields. Name them, and the Unity path (`GuideStep` with a `RequestAction`).
+### A · One way to ask the visitor (call 100 d)
+- **The step's "Wait for the visitor to try it"** (`guide/person.js`'s Invite to try, its coach and Insists) folds into the Request step (`mascot/attention.js`).
+  - The flip card's and the before-and-after's try steps become Requests, with their action and element.
+  - Their existing words become the Request's Ask line, or its rung lines where they fit. Say each one.
+- **The quiz stays the visitor's own:** the guide's hand never answers it. Name what the quiz keeps (its wait, its coach) and where it now lives.
+- **Remove what only the old try used:** the code, the Editor rows, the words keys no longer used, and the state fields. Grep for them.
+  - One row in 3.3.8 asks the visitor: the Kind.
+  - The coach mark (A2 F27) stays where it serves the quiz or the app.
+- **The tours on the Ribeira Palace's card** keep their steps and order. A step that was a try is now a Request, and the tour still reaches its end.
 
-### B · The insistence ladder per audience (study §3.2, §5.3)
-- **One ladder per audience, edited once** in 7.1 The mascot (or where the liveliness lives: say where and why). Its rungs:
+### B · Every gesture pressable in the prototype (memory "tests run in the prototype, by hand")
+- **The developer must be able to see each P8 gesture by pressing a control in the Lab,** never only through a test's hidden state.
+- **Make a table in the report:** gesture (16), where its ▶ or scene is, and what it shows. That covers the 7.1 › Gestures ▶, the 7.1 › Asking the visitor's Try it, and Ask Azu's console scenes (`az_req_fun`, `az_req_expert`, ...).
+  - Add a scene only where a gesture has no control that shows it in its real case (for example the edge lean at the Ribeira Palace's own pan, the sit on step 2, the hop over the told block, celebrate after a right quiz answer, shrug on Ask's not found).
+  - Reuse the existing scenes' form (`guidance/scenes.js`).
+- **Run all scenes** (test8u, test9dd) stays green, and its added time stays under ~60 s. Say the time.
 
-  | Rung | When (starting values) | Azu |
-  |---|---|---|
-  | 0 · Ask | on the line | points at the thing |
-  | 1 · Remind | ~8 s with no touch | looks at the visitor, points again |
-  | 2 · Come closer | ~15 s | leans to the glass, grows a little (scale ≤ 1.25) |
-  | 3 · Knock | ~25 s, Fun only | knocks on the glass (C) |
-  | Give up | ~35 s | "I'll show you" (D) |
+### C · The review sheet (the developer judges from prints)
+1. **One contact sheet per family** (Placement, Expression, Attention, Idle): each gesture at the phone's real size, in its real case, for the explorer and the soldier.
+   - Under each gesture, one line: what it does, its Calm form, and its Reduce Motion form.
+2. **Reduce Motion:** one sheet of the same cases.
+   - No gesture grows or travels.
+   - The edge lean, the sit and the hop fade.
+3. **Judge each by eye,** and list what does not read, with a proposal for each. Fix only what is a bug. Design changes go to the report as questions.
 
-  - The times are knobs of the ladder; each rung's gesture is a record of the library (the Attention family).
-  - Expert (Calm) stops at rung 1, then gives up.
-  - Under Reduce Motion each rung is a pose, with no travel and no scale.
-- **The rung lines:** the Request's own lines. Where the author left a rung's line empty, the ladder's default line for the audience is used. Name the defaults' words keys, in EN and PT, warm and not robotic (memory "guide words warm").
-- **Voice:** no renders. The lines use their existing voice path; say which.
-
-### C · The knock on the glass (Fun only)
-- **A new clip,** a forward reach knocking twice, keyed by script in Blender 5.2 (`proj_guides/mascote/3d/rig_meshy.py`'s `add_clips`) for every model. The coat-armed models can reach forward.
-  - The old clips stay unchanged (check their hashes, as P8.2 did).
-  - Azu comes to the glass (a scale up to 1.25 at most, from the record).
-- **With the knock:**
-  - a soft ripple on the glass at Azu's hand, made from tokens and Unity-buildable (an Image scaled and faded);
-  - a haptic (`navigator.vibrate` where it exists; in Unity, the platform's haptic);
-  - a sound only if one already exists in the Lab's sounds; otherwise name it as missing, and generate none.
-- **Under Reduce Motion:** the pose and the haptic, with no scale and no ripple's growth.
-- **Name it apart from today's `azFall`** (a long press "knocks Azu over"), in the code and the Editor's words, so the two can't be confused.
-
-### D · "I'll show you" (study §3.3)
-- **When the ladder gives up,** Azu says the give-up line and the guide's hand (`guide/demo-hand.js`'s `dhTapIn` / `dhDragIn` and the rest) does the asked action on the same element, through the visitor's own event. Then the tour goes on.
-  - The visitor never loses the content.
-- The hand keeps its rules: never while a finger is on the screen, Reduce Motion with no glide, and Off doing the action alone.
-
-### E · The idle variety (Fun only)
-- **Rare, small idles:** a weight shift and a look around, played by the director only in Fun, never while words are read or the voice plays, and never in the first ~20 s of a place.
-  - A budget per place and a long cooldown; name the values.
-- Procedural (the body and the root, as P8.0's look-at is) or a clip, whichever reads. Say which.
-- Under Calm, none. Under Reduce Motion, none.
-
-### F · Small items (folded in)
-- **The Secret line's voice settings (call 98 b):** the voice recipe (where a line's render settings live) gets EN `style="whispering"` and PT soft and slower prosody for the Secret kind, so a later approved render needs no code. **Render nothing.**
-- **The stopped tour's "next step" timer (P8.2's open item):** a stopped tour's 700 ms timer can advance a new tour started right after (`tour.js`). Cancel it on stop.
-  - test12m's 800 ms wait then goes back to waiting for its own event.
+### D · Small items (folded in)
+- **The idle strips** used the earlier values. Retake them at the final 32° / 5°.
+- **Check that every P8 Editor row's words follow the memories:**
+  - "questions explain the feature first";
+  - "editor messages name things, not ids";
+  - "guide words warm, not robotic".
+- **Fix any `PROTOTYPE_STRUCTURE.md` / `STATE_MAP.md` / `VOICE_MAP.md` entry** that names a P8 module, field or event that no longer exists.
 
 **Out of this round:**
-- any voice render;
-- new sounds;
-- Unity;
-- the FULL tier (P8.4).
+- the FULL tier (the Architect, after this round);
+- voice renders and new sounds;
+- new gestures;
+- Unity.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (send changes in the report; the Architect edits it), `LANG_MOTION_MAP.md`, `COMPONENT_MAP.md`, `STATE_MAP.md`, `VOICE_MAP.md`.
@@ -104,49 +85,34 @@ GATE: Lab.
 **Setup:**
 - `python build.py` must show every check at 0.
 - **No git writes** of any kind. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p83\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p84\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
-WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
-- **Budget:** one round. If it runs low, stop at a green point and write `p83\HANDOFF.md`.
-
-**THE LOOK (design gate, memory "math and eye"; the developer judges from prints):**
-1. **The ladder:** a strip of each rung, Ask to I'll show you, for Fun and for Expert, with the times marked. Use a Request on the Ribeira Palace's card, for example "Tap the panel to see what's behind it".
-2. **The knock:** a 6-frame strip, explorer and soldier, with the ripple.
-3. **The idle variety:** a 6-frame strip of each idle.
-4. **The Editor:**
-   - the Request step's rows with a mark;
-   - the ladder's rows for Fun and Expert.
-5. Judge by eye whether the knock reads as a knock on the glass and whether "come closer" reads as coming closer. Tune them, and say what you changed.
+WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet). One may grep the old try's uses before you remove them.
+- **Budget:** one round. If it runs low, stop at a green point and write `p84\HANDOFF.md`.
 
 WHAT (acceptance):
-1. **The Request step** exists, is edited in place, waits for the visitor's own action, and its ladder plays per audience.
-2. **The ladder** is one record per audience, with Expert's stop at Remind and the Reduce Motion poses.
-3. **The knock** is a clip on every model, with its ripple and haptic, in Fun only, named apart from `azFall`.
-4. **"I'll show you"** does the action with the guide's hand, and the tour goes on.
-5. **The idle variety** plays in Fun only, under its rules.
-6. **F's two items** are in.
-7. **Each Unity path** is named.
-8. **The merge plan's "P8.3 done"** and the tracker.
+1. **One way to ask:** the try steps are Requests, the quiz keeps its own wait, and nothing of the old try is left unused.
+2. **Every P8 gesture can be seen by pressing a control,** with the table.
+3. **The review sheets,** with the judgement and the questions.
+4. **D's items** are in.
+5. **The merge plan's "P8.4 done"** (P8 closed, the FULL tier next) and the tracker.
 
-TESTS. One run at a time, each alone:
-- **A new Azu file** (the next free name after `test12m`), with MUTATE. Use a fake clock or shortened ladder times, so the file stays short:
-  - [request]: a touch on the thing completes the step; a touch elsewhere does not;
-  - [ladder]: the rungs in order at their times for Fun; Expert stops at Remind, then gives up; Reduce Motion gives poses with no scale; any touch ends it;
-  - [knock]: Fun only, the ripple and the haptic call, the clip on every model;
-  - [show]: the hand does the action through the element's own event, and the tour goes on;
-  - [idle]: never while read, never in the first seconds, within its budget;
-  - [editor]: the Request's rows and marks, and the ladder's rows.
-- test12m, test12l, test12k, test10a (the hand).
-- **The full self-test once,** with its time and peaks.
+TESTS. One run at a time, each alone. This is the Azu feature tests together, the study's P8.4:
+- test12k, test12l, test12m, test12n (update the ones that read the old try);
+- the files that test the old try (find them: person.js's Invite to try, test10a's hand);
+- test8u and test9dd (Run all scenes);
+- **the full self-test once,** with its time and peaks.
+- **Not the FULL tier.**
 
 Send ONE final report:
 - what each part changed, in 2 lines;
-- the files changed;
-- the captures' paths;
+- the files changed and deleted;
+- the gesture table;
+- the review sheets' paths, and the judgement;
 - the test counts, and the self-test's time and peaks;
 - EDITOR_INDEX changes;
 - the decisions, each with its options and your recommendation;
