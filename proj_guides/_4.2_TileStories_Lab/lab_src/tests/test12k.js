@@ -13,7 +13,7 @@
 //            applied once: with the mascot Calm the turn and the lean are 0.6 x Lively's for a near target and a far (clamped) one.
 // [host]     the one live canvas: in the tip's figure while a tip shows on the wall (its still hidden, the figure looking at the tip's
 //            target), the still on the hero's row, in the tour's figure during a tour (no ✦ Azu then); never two hosts at once.
-// [editor]   Guide › 7.1 The mascot › Gestures by real clicks: its five gestures, each with its family and ▶; Look at's rows (the two Calms
+// [editor]   Guide › 7.1 The mascot › Gestures by real clicks: its eight gestures (P8.1's three placement records among them), each with its family and ▶; Look at's rows (the two Calms
 //            named apart: "At the motion level Calm" in each gesture, "When the mascot is Calm (liveliness)" once above them); Wave's ▶
 //            plays it through the director (its decision, demo, and the 3D model's wave clip); a passive signal matching the state
 //            (Under Reduce Motion on, then gone). Each click waits for the Editor's draw to settle first, and each read for the
@@ -151,8 +151,8 @@ const { chromium, labUrl } = require('./pw');
   const o2 = await openFo('gs:look', '[data-fo="gs:look"][open] > .inner > .row');
   const lrows = await J('[].map.call(document.querySelectorAll("[data-fo=\\"gs:look\\"] > .inner > .row > label"),function(l){return l.textContent.trim()})');
   const gainRow = await J('[].map.call(document.querySelectorAll("[data-fo=\\"gt:gestures\\"] > .inner > .row > label"),function(l){return l.textContent.trim()})');
-  ok('[editor] Guide › 7.1 › Gestures opens on a real click: its five gestures, each a line with its family and a ▶ (Look at, Lean, Point, Wave, Think); Look at opened shows what it does, its clamps, its form at the motion level Calm and under Reduce Motion, its budget and its Unity key; the liveliness\' gain once above them, named apart from the motion level',
-    o1 && o2 && rows.length === 5 && ['Look at · Placement', 'Lean · Placement', 'Point · Expression', 'Wave · Expression', 'Think · Expression'].every((t, i) => rows[i].indexOf(t) === 0 && /\|true$/.test(rows[i])) &&
+  ok('[editor] Guide › 7.1 › Gestures opens on a real click: its eight gestures, each a line with its family and a ▶ (Look at, Lean, Lean on the edge, Sit on a block\'s edge, Hop over a block, Point, Wave, Think); Look at opened shows what it does, its clamps, its form at the motion level Calm and under Reduce Motion, its budget and its Unity key; the liveliness\' gain once above them, named apart from the motion level',
+    o1 && o2 && rows.length === 8 && ['Look at · Placement', 'Lean · Placement', 'Lean on the edge · Placement', "Sit on a block's edge · Placement", 'Hop over a block · Placement', 'Point · Expression', 'Wave · Expression', 'Think · Expression'].every((t, i) => rows[i].indexOf(t) === 0 && /\|true$/.test(rows[i])) &&
     ['What it does', 'Turn left or right (°)', 'Turn up or down (°)', 'At the motion level Calm: turn (°)', 'Under Reduce Motion', 'Budget', 'Unity'].every(t => lrows.indexOf(t) >= 0) &&
     gainRow.indexOf('When the mascot is Calm (liveliness)') >= 0 && !lrows.concat(gainRow).some(t => /^Under Calm|Calm's gain/.test(t)), { o1, o2, rows, lrows, gainRow });
   await R(tour); await W(300); await R('pauseTour();gestureEnd("point","test");G.gs.log=[];""');

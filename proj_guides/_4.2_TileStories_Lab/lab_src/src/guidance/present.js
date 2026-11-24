@@ -151,26 +151,40 @@ function gdSolve(c,bw,bh){var it=c.item,W=ph.offsetWidth,H=ph.offsetHeight,az=gd
   /* round 7: any overlap with words costs a fixed 500 on top of its area (a sliver of a name was cheaper than the next side: 0 px over words) */
   var cost=function(x,extra){var s=bounds(x)*20;obs.forEach(function(o){var a=gdOver(x,o.b);s+=a*o.w+(a>0&&o.text?500:0)});(extra||[]).forEach(function(e){s+=gdOver(x,e)*8});return s};
   var clampL=function(l){return Math.max(GD_GUT,Math.min(W-GD_GUT-bw,l))};
-  var M=gdTarget(it),home=null,best=null;
+  var M=gdTarget(it),home=null,best=null,all=[];
   if(az){var cur=az.style.translate;az.style.translate="";home=gdPR(az);az.style.translate=cur}
-  if(M&&M.beside&&gdGoes(it)&&az){var aw=home.r-home.l,ah=home.b-home.t,ring=M.box,fr=gdFigRel(az,home);
+  if(M&&M.beside&&gdGoes(it)&&az){var aw=home.r-home.l,ah=home.b-home.t,ring=M.box,eo=azEdgeNow(),now0=gdPR(az),
+      /* the places are worked out from the figure as it stands at home, facing the visitor (kept from the first placing while Azu stands
+         at the edge, side on: its place never shifts with its pose); the place it stands on now is costed on its figure as drawn */
+      fr=az.dataset.azPlace&&G.gd.az&&G.gd.az.fr?G.gd.az.fr:gdFigRel(az,home);
     /* round 19 (19.7, print 14: the bubble sat above the mascot, its tail short of the head): the bubble sits beside the mascot's head, its
        tail's tip on the head's edge (GD_TIP: the tail's reach past the bubble), so it plainly comes from the mascot; above or below the head
        only when neither side has room */
-    [["right",M.x+GD_RING+6,M.y-ah/2],["left",M.x-GD_RING-6-aw,M.y-ah/2],["above",M.x-aw/2,M.y-GD_RING-6-ah],["below",M.x-aw/2,M.y+GD_RING+30]].forEach(function(a,ai){
-      var A1=gdBox(a[1],a[2],aw,ah),F1=gdBox(A1.l+fr.l,A1.t+fr.t,fr.w,fr.h),H1=gdHeadOf(F1),hy=(H1.t+H1.b)/2,body=gdBox(F1.l,H1.b,fr.w,Math.max(1,F1.b-H1.b)),cx=(H1.l+H1.r)/2,by=Math.min(hy-bh/2,H1.b+4-bh);
+    /* P8.1: Azu's own cost is its figure as it shows (the pixels that show, inside the phone: test9e's 3 px² were its box's empty
+       corner), at the whole px it will stand on; and the edge lean (mascot/placement.js): a place at each side of the phone, level
+       with the target, above or below it, the figure partly past the edge (the part past it costs nothing: the phone hides it), its
+       bubble inward beside the head; AZ_EDGE_COST after every place whose bubble sits beside the head, plus its reach past AZ_EDGE_REACH */
+    var places=[["right",M.x+GD_RING+6,M.y-ah/2],["left",M.x-GD_RING-6-aw,M.y-ah/2],["above",M.x-aw/2,M.y-GD_RING-6-ah],["below",M.x-aw/2,M.y+GD_RING+30]];
+    if(eo)["right","left"].forEach(function(sd){[M.y-ah/2,M.y-GD_RING-6-ah,M.y+GD_RING+30].forEach(function(y){var E=azEdgeBox(sd,W,fr,aw,ah,y,eo.in_view);places.push(["edge-"+sd,E.l,E.t])})});
+    places.forEach(function(a,ai){var edge=/^edge-/.test(a[0]);
+      var A1=gdBox(Math.round(a[1]),Math.round(a[2]),aw,ah),here=edge&&az.dataset.azPlace===a[0]&&Math.abs(A1.l-now0.l)<1&&Math.abs(A1.t-now0.t)<1,
+        F0=here?gdFigure(az):gdBox(A1.l+fr.l,A1.t+fr.t,fr.w,fr.h),F1=edge?azShown(F0,W):F0,H1=gdHeadOf(F1),hy=(H1.t+H1.b)/2,body=gdBox(F1.l,H1.b,F1.r-F1.l,Math.max(1,F1.b-H1.b)),cx=(H1.l+H1.r)/2,by=Math.min(hy-bh/2,H1.b+4-bh);
       /* round 21 (Speech on screen › The bubble outside a tour): Above the mascot puts the bubble above its head first */
-      var pen=D.guide.bubbleOut==="above"?[60,60,0,90]:[0,0,60,90];
-      [["left",gdBox(H1.r+GD_TIP,by,bw,bh),pen[0]],["right",gdBox(H1.l-GD_TIP-bw,by,bw,bh),pen[1]],["down",gdBox(clampL(cx-bw/2),H1.t-GD_TIP-bh,bw,bh),pen[2]],["up",gdBox(clampL(cx-bw/2),F1.b+GD_TIP,bw,bh),pen[3]]].forEach(function(q,qi){
-        var s=cost(A1,[ring])+cost(q[1],[ring,body])+ai*30+q[2]+qi*4;if(!best||s<best.s)best={s:s,side:a[0],A:A1,B:q[1],tail:q[0],head:H1}})})}
+      var pen=D.guide.bubbleOut==="above"?[60,60,0,90]:[0,0,60,90],base=edge?AZ_EDGE_COST+Math.max(0,(a[0]==="edge-right"?F1.l-ring.r:ring.l-F1.r)-AZ_EDGE_REACH):ai*30,
+        sides=[["left",gdBox(H1.r+GD_TIP,by,bw,bh),pen[0]],["right",gdBox(H1.l-GD_TIP-bw,by,bw,bh),pen[1]],["down",gdBox(clampL(cx-bw/2),H1.t-GD_TIP-bh,bw,bh),pen[2]],["up",gdBox(clampL(cx-bw/2),F1.b+GD_TIP,bw,bh),pen[3]]];
+      /* at the edge the bubble opens inward only */
+      if(edge)sides=sides.filter(function(q){return q[0]===(a[0]==="edge-right"?"right":"left")});
+      sides.forEach(function(q,qi){
+        /* at the edge the figure meets the phone's edge on purpose: its gutter there costs nothing */
+        var s=cost(edge?{l:Math.max(F1.l,GD_GUT),t:F1.t,r:Math.min(F1.r,W-GD_GUT),b:F1.b}:F1,[ring])+cost(q[1],[ring,body])+base+q[2]+qi*4;all.push({side:a[0],tail:q[0],s:Math.round(s),y:A1.t});if(!best||s<best.s)best={s:s,side:a[0],A:A1,F:F1,B:q[1],tail:q[0],head:H1}})})}
   else if(M&&M.beside){var ring2=M.box;
     [["down",gdBox(clampL(M.x-bw/2),M.y-GD_RING-10-bh,bw,bh)],["left",gdBox(M.x+GD_RING+10,M.y-bh/2,bw,bh)],["right",gdBox(M.x-GD_RING-10-bw,M.y-bh/2,bw,bh)],["up",gdBox(clampL(M.x-bw/2),M.y+GD_RING+34,bw,bh)]].forEach(function(q,qi){
       var s=cost(q[1],[ring2])+qi*20;if(!best||s<best.s)best={s:s,B:q[1],tail:q[0],at:M}})}
   else{var wrap=gdGbWrap(),wt=wrap?gdPR(wrap).t:H-80,right=D.guide.gbSide==="right",ex=M?[M.box]:[];
     for(var up=0;up<=160;up+=8){var l=right?W-GD_GUT-bw:GD_GUT,B=gdBox(l,wt-12-bh-up,bw,bh),s=cost(B,ex)+up*4;if(!best||s<best.s)best={s:s,B:B,tail:"down"}}
     best.A=home;if(!home&&M)best.at=M}
-  best.M=M;best.home=home;
-  if(M&&(gdOver(best.B,M.box)>0||best.A&&best.A!==home&&gdOver(best.A,M.box)>0))best.cover="no room beside "+M.name+" without covering it";
+  best.M=M;best.home=home;best.all=all;
+  if(M&&(gdOver(best.B,M.box)>0||best.A&&best.A!==home&&gdOver(best.F||best.A,M.box)>0))best.cover="no room beside "+M.name+" without covering it";
   var told=obs.filter(function(o){return o.told})[0];if(told&&gdOver(best.B,told.b)>0)best.cover="it would cover the block being told";
   return best}
 function gdPlace(c,first){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||!c)return;gdLessAt(b);var it=c.item,az=gdMascot(),bw=b.offsetWidth,best=gdSolve(c,bw,b.offsetHeight),M=best.M,A=best.A;
@@ -184,7 +198,7 @@ function gdPlace(c,first){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||!
   /* Azu: hops to its place beside the target (Reduce Motion: it is there), points at it; at the ✦ it stays and lifts its arm to it */
   G.gd.hopMs=0;
   if(az&&best.A&&gdGoes(it)&&M&&M.beside){var dx=Math.round(best.A.l-best.home.l),dy=Math.round(best.A.t-best.home.t),left=M.x<(best.A.l+best.A.r)/2;
-    G.gd.az={dx:dx,dy:dy,left:left,walk:it.goes==="walk"};gdApplyAz(az,first&&motionOf("travel")==="play");if(first&&motionOf("travel")==="play"&&G.gd.hopMs)gdBubFollow(c,az,best.B,dx,dy,G.gd.hopMs);
+    G.gd.az={dx:dx,dy:dy,left:left,walk:it.goes==="walk",side:best.side,home:best.home,fr:az.dataset.azPlace&&G.gd.az&&G.gd.az.fr?G.gd.az.fr:gdFigRel(az,best.home)};gdApplyAz(az,first);if(first&&motionOf("travel")==="play"&&G.gd.hopMs&&!G.gd.hopFade)gdBubFollow(c,az,best.B,dx,dy,G.gd.hopMs);
     var pt=ph.querySelector(".gdpoint");if(pt){var ax=(best.A.l+best.A.r)/2,ay=(best.A.t+best.A.b)/2,ang=Math.atan2(M.y-ay,M.x-ax),px=M.x-Math.cos(ang)*(GD_RING-5),py=M.y-Math.sin(ang)*(GD_RING-5);
       /* in the gap between the marker and Azu; below the marker its name sits there, so Azu's arm points alone */
       pt.style.display=best.side==="below"?"none":"";pt.style.left=Math.round(px)+"px";pt.style.top=Math.round(py)+"px";pt.style.rotate=(ang*180/Math.PI).toFixed(1)+"deg";if(first&&motionOf("travel")==="play"){pt.classList.remove("gd-in");void pt.offsetWidth;pt.classList.add("gd-in")}}}
@@ -198,24 +212,33 @@ function gdPlace(c,first){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||!
 /* the tip has landed (merge P6.8): its first placing done and, when Azu hops or walks to it, the hop over and the tip placed again from
    where Azu stands; once, gdTip.placed {c}, the time in c.placedAt. What measures a tip's place (the tests) waits for it, never for Azu
    to look still. Unity: the hop tween's OnComplete */
-function gdPlacedWhen(c){c.placedAt=0;var a=G.gd.hopMs?G.gd.hopAnim:null,done=function(){if(G.gd.cur!==c||c.placedAt)return;if(a)gdPlace(c,false);c.placedAt=performance.now();emit("gdTip.placed",c)};
+/* P8.1: at the edge the figure turns side on as it lands; the tip is placed again once its pose has settled (the stance, the landing's
+   crouch included, at its target, at
+   most 1.5 s), so the tail meets the head as it is drawn. Unity: the stance's settle, then the bubble's anchor */
+function gdPlacedWhen(c){c.placedAt=0;var a=G.gd.hopMs?G.gd.hopAnim:null,t0=performance.now(),settled=function(){var az=gdMascot();if(!az||!az.dataset.azPlace||!Azu3D.canvas()||!az.contains(Azu3D.canvas()))return true;var s=Azu3D.stance(),t=s.to;return!!t&&t.key===az.dataset.azPlace&&Math.abs(s.yaw-t.yaw)<.5&&Math.abs(s.tilt-t.tilt)<.3&&Math.abs(s.lean-t.lean)<.3&&Math.abs(s.bend-t.bend)<.3&&Math.abs(s.drop-t.drop)<.003},
+    done=function(){if(G.gd.cur!==c||c.placedAt)return;if(!settled()&&performance.now()-t0<1500){requestAnimationFrame(done);return}if(a||gdMascot()&&gdMascot().dataset.azPlace){GD_FIG_AT=0;gdPlace(c,false)}c.placedAt=performance.now();emit("gdTip.placed",c)};
   G.gd.hopAnim=null;if(a&&a.finished)a.finished.then(done,done);else done()}
 /* Azu away from the ✦ (kept across a redraw of the button: fabLayer.after) */
-/* round 6: the hop is a short arc (0.45 s, a parabola sampled along an eased time); Walks to it (on the wall) is a slower walk along the
+/* the hop is the hop over (mascot/placement.js, P8.1); Walks to it (on the wall) is a slower walk along the
    bottom, a small step bob, then up to its place. Unity: a translate tween on an arc (DOTween DOJump on the mascot's VisualElement) / along
    a two-leg path (DOPath) with the Animator's walk clip; Reduce Motion: no tween, the mascot is there */
-function gdArcFrames(x0,y0,x1,y1){var h=Math.min(70,40+Math.hypot(x1-x0,y1-y0)*.08),out=[];for(var i=0;i<=8;i++){var t=i/8,e=1-Math.pow(1-t,2.2);out.push({translate:(x0+(x1-x0)*e).toFixed(1)+"px "+(y0+(y1-y0)*e-h*4*e*(1-e)).toFixed(1)+"px",offset:t})}return out}
 function gdWalkMs(x0,y0,x1,y1){return Math.round(Math.max(motionMs("long"),Math.min(2400,700+(Math.abs(x1-x0)+Math.abs(y1-y0))*3.2)))}
 function gdWalkFrames(x0,y0,x1,y1){var a=Math.abs(x1-x0),b=Math.abs(y1-y0),L=a+b||1,out=[{translate:x0+"px "+y0+"px",offset:0}],n=Math.max(2,Math.round(a/26));
   for(var i=1;i<=n;i++){var t=i/n,x=x0+(x1-x0)*t;out.push({translate:x.toFixed(1)+"px "+(y0-(i%2?4:0))+"px",offset:+(a*t/L).toFixed(4)})}
   out[out.length-1].translate=x1+"px "+y0+"px";out.push({translate:x1+"px "+y1+"px",offset:1});return out}
+/* P8.1: the hop to its place is the hop over (mascot/placement.js's hopArc): its arc clears the words and markers between (the
+   gesture hop: crouch, air, land; Calm lower; Reduce Motion a fade out and in at the new place); Walks to it keeps its walk. At the edge
+   the host carries its place (data-az-place), which the 3D figure's stance reads (the edge lean) */
 function gdApplyAz(az,hop){var a=G.gd.az;if(!az||!a)return;az.classList.add("gd-away","gd-point");az.classList.toggle("gd-left",a.left);az.dataset.gdlean=a.left?"left":"right";
-  var to=a.dx+"px "+a.dy+"px";if(hop&&az.animate){var f=(az.style.translate||"0px 0px").split(" ").map(parseFloat),x0=f[0]||0,y0=f[1]||0,ms=a.walk?gdWalkMs(x0,y0,a.dx,a.dy):450;G.gd.hopMs=ms;
-    G.gd.hopAnim=az.animate(a.walk?gdWalkFrames(x0,y0,a.dx,a.dy):gdArcFrames(x0,y0,a.dx,a.dy),{duration:ms,easing:a.walk?motionEase("inout"):"linear"})}
+  if(/^edge-/.test(a.side||"")){if(az.dataset.azPlace!==a.side){az.dataset.azPlace=a.side;gesturePlay("edge",{why:"a tip: no side free beside its target"})}}else delete az.dataset.azPlace;
+  var to=a.dx+"px "+a.dy+"px";G.gd.hopFade=false;if(hop&&az.animate){var f=(az.style.translate||"0px 0px").split(" ").map(parseFloat),x0=f[0]||0,y0=f[1]||0;
+    if(a.walk){if(motionOf("travel")==="play"){var ms=gdWalkMs(x0,y0,a.dx,a.dy);G.gd.hopMs=ms;G.gd.hopAnim=az.animate(gdWalkFrames(x0,y0,a.dx,a.dy),{duration:ms,easing:motionEase("inout")})}}
+    else{var arc=hopArc(x0,y0,a.dx,a.dy,a.fr,a.home,gdObstacles().map(function(o){return o.b}),gestureMay("hop").o.lift_px||0,ph.offsetHeight),hp=hopPlay(az,arc,a.dx>=x0?1:-1,"a tip: to its place beside the target");
+      G.gd.lastArc=arc;G.gd.hopMs=hp.ms;G.gd.hopFade=!!hp.fade;G.gd.hopAnim=hp.anim||null}}
   az.style.translate=to}
 function gdAzHome(){var az=ph.querySelector(".azfab"),pg=G.gd.ptGb;G.gd.az=null;G.gd.ptGb=false;if(G.gd.ptTo){G.gd.ptTo=false;G.pointTo=null}if(!az)return;if(pg)az.classList.remove("point-gb");var from=az.style.translate;
   if(from&&motionOf("travel")==="play"&&az.animate){var f=from.split(" ").map(parseFloat);az.animate([{translate:from},{translate:(f[0]/2)+"px "+(Math.min(0,f[1]||0)-30)+"px"},{translate:"0px 0px"}],{duration:motionMs("slow"),easing:motionEase("out")})}
-  az.style.translate="";az.classList.remove("gd-away","gd-point","gd-left");delete az.dataset.gdlean}
+  az.style.translate="";az.classList.remove("gd-away","gd-point","gd-left");delete az.dataset.gdlean;delete az.dataset.azPlace}
 /* the tour's next step, held by a Moment, goes on (a demo's Moment resumes the tour it paused) */
 function gdResume(pull){if(G.gd.hold){G.gd.hold=false;if(G.on&&!G.paused)nextStep()}else if(pull&&G.on&&G.paused)resumeTour()}
 function gdUnpresent(){if(G.gd.bt)gdBeatClose();if(G.gd.mom){G.gd.mom=false;if(G.moment)azMomentEnd(false)}gdAzHome();ph.querySelectorAll(".gdbub,.gdring,.gdpoint,.gdglint,.gspot.gdspot,.gdfinger,.gdripple").forEach(function(x){x.classList.add("gd-out");x.removeAttribute("aria-live");setTimeout(function(){x.remove()},motionOf("travel")!=="play"?0:170)})}

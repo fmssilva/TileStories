@@ -10,8 +10,12 @@
    - family (GESTURE_FAMILIES: Placement is automatic, Expression the author's), rank (one moving thing at a time: a higher rank replaces
      a lower one in play, today's order: think over point over wave), budget {place: most per place (0 = no limit), cooldown_s,
      reading: may play while the visitor reads (only Placement and pointing)}, unity {trigger, ik, layer}, used (the parts that ask for it).
+   The placement records (P8.1: edge, sit, hop) carry their own knobs: the edge lean's facing (back to the edge, or belly in), the root's
+   side-on turn, the lean into the edge, where the face looks (face_deg from the front, toward the screen's middle) and the share of the
+   figure kept in the phone (in_view); the sit's front arm; the hop's lift over what lies between (lift_px), its crouch (a share of
+   the height) and bend. A knob ending in _deg or _px is a size the liveliness' gain scales (mascot/director.js).
    The audience's gain is the liveliness (guideLife(): Lively plays the record as it is; Calm by D.guide.gestureGain: smaller and rarer),
-   never a copy per audience. Only the gestures that play today are here; the others come with their rounds (P8.1-P8.3).
+   never a copy per audience. Only the gestures that play today are here; the others come with their rounds (P8.2-P8.3).
    Unity: AzuGesture ScriptableObjects in a GestureLibrary asset (the guide-config asset's list), read by AzuDirector (mascot/director.js);
    the clips are Animator triggers on an override layer with an upper-body mask, the poses LateUpdate bone rotations or Animation
    Rigging's Multi-Aim Constraint, clamped, on an additive layer. */
@@ -32,6 +36,28 @@ D.guide.gestures=[
    budget:{place:0,cooldown_s:0,reading:true},
    unity:{trigger:"",ik:"the spine's rotation in LateUpdate (or a Multi-Aim on the spine at a low weight), clamped",layer:"Additive (look)"},
    used:[["Guide › The tour: the part being told","7.2"],["Guide › The mascot speaks up: a tip's target","7.4"]]},
+  /* P8.1, the placers' own (never the author's): a new place each, chosen by cost by both placers (mascot/placement.js) */
+  {id:"edge",name:"Lean on the edge",kind:"gesture",family:"placement",rank:0,motion:"mascot",cue:"step",cost:"none",
+   what:"A place at each side of the phone: the figure partly past the screen's edge (its head and face in view), side on and pressed to the edge, its bubble opening inward. Chosen where the places beside the target cover words or a marker, or leave the bubble no side.",
+   o:{does:"pose",clip:"",bone:"root",facing:"back",root_yaw_deg:40,tilt_deg:10,lean_deg:6,face_deg:20,in_view:0.65,ease_s:0.3,travel:"edge",scale:1,sound:"",haptic:"",dur_s:0},
+   calm:{tilt_deg:6,lean_deg:4},reduced:"still",still:"at the edge at once (no hop), the pose set at once, no easing",
+   budget:{place:0,cooldown_s:0,reading:true},
+   unity:{trigger:"",ik:"the root's yaw and the spine's rotation in LateUpdate (AzuStance), the figure's RawImage placed partly past the screen, clipped by the screen's RectMask",layer:"Additive (stance)"},
+   used:[["Guide › The mascot speaks up: a tip with no side free beside its target","7.4"],["Guide › The tour: no free height beside the told words","7.2"]]},
+  {id:"sit",name:"Sit on a block's edge",kind:"gesture",family:"placement",rank:0,motion:"mascot",cue:"step",cost:"none",
+   what:"A place on the top edge of the block being told: the body behind the block, the head and shoulders over its edge, the front arm in front of it; only at a point where the figure covers no words. The peek rises from the same place.",
+   o:{does:"pose",clip:"",bone:"root",arm:"front",ease_s:0.25,travel:"sit",scale:1,sound:"",haptic:"",dur_s:0},
+   calm:"same",reduced:"still",still:"shown on the edge at once: no rise",
+   budget:{place:0,cooldown_s:0,reading:true},
+   unity:{trigger:"",ik:"two cameras with the same transform, culling masks MascotBack and MascotFront, two RenderTextures: the back one in an overflow-hidden element whose bottom is the block's top edge, the front arm's after the card",layer:"Base (the two render layers)"},
+   used:[["Guide › The tour: the told block's top edge","7.2"],["Guide › The mascot's moments: the peek","7.1"]]},
+  {id:"hop",name:"Hop over a block",kind:"gesture",family:"placement",rank:0,motion:"mascot",cue:"step",cost:"none",
+   what:"A change of side or place arcs over what lies between (the block, its words, its picture, a marker) instead of crossing it: crouch, air, land.",
+   o:{does:"pose",clip:"",bone:"body",lift_px:18,crouch:0.07,bend_deg:16,lean_deg:8,ease_s:0.05,travel:"hop over",scale:1,sound:"",haptic:"",dur_s:0.7},
+   calm:{lift_px:6,bend_deg:10},reduced:"still",still:"a fade out and in at the new place: no arc, no crouch",
+   budget:{place:0,cooldown_s:0,reading:true},
+   unity:{trigger:"Hop (the Animator's crouch, air and land states)",ik:"the arc from code (a DOTween path or a coroutine on the mascot's element), its apex over what lies between",layer:"Base (locomotion)"},
+   used:[["Guide › The tour: a change of side","7.2"],["Guide › The mascot speaks up: to its place beside a target","7.4"]]},
   {id:"point",name:"Point",kind:"gesture",family:"expression",rank:2,motion:"mascot",cue:"step",cost:"light",
    what:"Points at the part being told while it is told (the 3D model's point clip).",
    o:{does:"clip",clip:"point",bone:"",yaw_deg:0,pitch_deg:0,lean_deg:0,ease_s:0,travel:"none",scale:1,sound:"",haptic:"",dur_s:0},

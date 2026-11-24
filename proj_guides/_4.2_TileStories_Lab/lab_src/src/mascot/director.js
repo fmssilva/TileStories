@@ -47,9 +47,10 @@ function gestureMay(id,ctx){ctx=ctx||{};var g=gestureOf(id),now=performance.now(
     s={cur:gestureNow(),count:((G.gs.count[place]||{})[id])||0,lastAt:G.gs.last[id]==null?-1e9:G.gs.last[id],now:now,reading:ctx.reading||visitorReads(now),
       mascotOn:guideSetting("mascot")!==false,demo:!!ctx.demo,gain:gain},r=gestureRule(g,s);
   if(!g)return{ok:false,why:r.why};
-  var res=effectResolve({look:id}),o=res?res.o:g.o,form=res?res.fx.form:"full";
-  return{ok:r.ok,why:r.why||(form==="still"?"Reduce Motion: "+g.still:form==="calm"?"Calm: its calm form":""),form:form,gain:gain,place:place,
-    o:{yaw_deg:o.yaw_deg*gain.size,pitch_deg:o.pitch_deg*gain.size,lean_deg:o.lean_deg*gain.size,ease_s:o.ease_s,dur_s:o.dur_s,clip:o.clip,does:o.does}}}
+  var res=effectResolve({look:id}),o=res?res.o:g.o,form=res?res.fx.form:"full",out={};
+  /* every knob as resolved; the sizes (an angle, *_deg, and a height, *_px) scaled by the gain once */
+  Object.keys(o).forEach(function(k){out[k]=/_(deg|px)$/.test(k)&&typeof o[k]==="number"?o[k]*gain.size:o[k]});
+  return{ok:r.ok,why:r.why||(form==="still"?"Reduce Motion: "+g.still:form==="calm"?"Calm: its calm form":""),form:form,gain:gain,place:place,o:out}}
 /* one decision told: kept (the last 60) and emitted */
 function gestureTell(e){e.at=Math.round(performance.now());G.gs.log.push(e);if(G.gs.log.length>60)G.gs.log.shift();emit("gesture.decided",e)}
 /* play a gesture through the director: its decision (a skip is told once while its reason holds; a gesture asked again while in play is

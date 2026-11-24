@@ -688,11 +688,22 @@ What each test file in this folder checks, by the modules it covers. How to run 
   the turn, at most 12°), layered on the moving clip, eased under Follow, set at once and not following under Reduce Motion, the liveliness' gain applied once (Calm 0.6 × Lively's turn and lean, near
   and far); [host] the
   one live canvas in the tip's figure on the wall (its still hidden, the head on the tip's target, the figure measured from the canvas's
-  pixels), the still on the hero's row, the tour's figure during a tour, never two hosts; [editor] 7.1 › Gestures by real clicks (five
+  pixels), the still on the hero's row, the tour's figure during a tour, never two hosts; [editor] 7.1 › Gestures by real clicks (eight
   gestures with family and ▶, Look at's rows, the two Calms named apart), each click after the Editor's draw settles and each read
   after the foldout's own toggle and drawn body, Wave's ▶ through the director (its decision, the wave clip), the passive mark under Reduce
   Motion and gone after it. `MUTATE=1` or one of `director|look|host|editor` turns its section red (each rule of the director removed
   from its source, the look's depth made huge and the gain applied twice, the tip's figure left out of the hosts, the ▶ and the marks cut off).
+  `tests/test12l.js` (about 1 min): Azu's placement gestures, measured by the file's own arithmetic on the pixels that show
+  (`mascot/placement.js`, `mascot/peek.js`, `mascot/azu3d.js`'s stance, `guidance/present.js`'s `gdSolve`, `guide/dock.js`'s `azuPlace`,
+  `editor/guide-gestures.js`): [edge] the wall's Tap here. at the Ribeira Palace's own pan (no place beside the marker leaves the bubble a
+  side): the edge lean chosen, 35-70 % of the figure in the phone, the head in view, side on, the bubble inward on a free side, its tail on
+  the head (4 px); Reduce Motion the same place, no arc, the pose at once; [sit] the told block's top edge (the tour, step 2): the figure's
+  part that shows over no word and no picture; the peek on Quick facts (its old place over the guide block's words) finds no free point and
+  does not show; [hop] the tour's change of side over the told block: the figure's bottom, from the animation's keyframes, clears the
+  block's top where it is over it; Calm lower and still clear; Reduce Motion a fade with no arc; [editor] 7.1 › Gestures' three placement
+  records with their ▶ and Unity keys, Lean on the edge's ▶ (a real click) taking Azu to its case, the sit's passive mark on a block whose
+  edge has words. `MUTATE=1` or one of `edge|sit|hop|editor` turns its section red (the edge never chosen, the sit spot ignoring the words,
+  the hop ignoring the block, the ▶ and the marks cut off).
   `tests/test12j.js` (about 6 min): every kind's parts in the reach table and the whole demo card in the
   matrix, with Place In AR's still, the credits and Compare Points, by real input on the demo card, the Ribeira's card and the Editor's own controls
   (`tools/block_check.js`, `src/blocks/registry.js`, `core/media.js`, `media/library.js`, `card/blocks.js`, `editor/marker-tab.js`):

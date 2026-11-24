@@ -314,7 +314,7 @@ function pointAt(tg){var m=ph.querySelector(".mascot");if(!m)return;if(G.moment)
   if(!gesturePlay("point").ok){m.classList.remove("pointing");return}
   m.classList.add("pointing")}
 /* the tour stops: its point ends with it (the director holds no gesture of a tour that is gone) */
-on("stopTour.before",function(){gestureEnd("point","the tour stopped")});
+on("stopTour.before",function(){gestureEnd("point","the tour stopped");azSitEnd(false);G.azSitNo=null;var m=ph.querySelector(".mascot");if(m&&m.dataset.azPlace){delete m.dataset.azPlace;m.style.right=""}})
 /* guidance round 15b: Azu's height, level with what is told (ty, in the phone's px) and never over a word; asked every frame by
    guide/focus.js's loop, so it follows the scroll. The 2 px dead band (no jitter while the scroll glides) no longer keeps Azu where it now
    covers a word: a smooth scroll lands a pixel or two from where Azu was placed, the words moved under it, and Azu stood there 1-5 px into
@@ -353,7 +353,17 @@ function azuPlace(m,ty,el,stay){var fb=freeHeight(),pr=ph.getBoundingClientRect(
      left words under it is stepped off at once (it stood on them for the settling and its 150 ms loop, about 0.5 s, before) */
   var sc=azuScrolling();if(sc==="moving"||sc==="settling"&&!azuOver(m,cur,wordBoxes(el)).length)return cur;
   var y=stay?cur:Math.max(70,Math.min(lo,ty-27)),over=azuOver(m,cur,wordBoxes(el)).length;if(stay&&!over)return cur;
-  y=besideWords(m,y,70,lo,el);var park=D.guide.azuWait==="star"&&azuOver(m,y,wordBoxes(el)).length?azuPark(m):null;
+  y=besideWords(m,y,70,lo,el);
+  /* P8.1: no free height beside the told words: the edge lean (mascot/placement.js), first at the right edge (partly past it, side on),
+     then the left edge, the change of side a hop over the block between; the place it already has is kept while it stays free */
+  /* then the sit on the told block's top edge (mascot/peek.js: a free point of the edge), before the left edge's change of side */
+  var y1=stay?cur:Math.max(70,Math.min(lo,ty-27)),covered=azuOver(m,y,wordBoxes(el)).length,ed=covered?azuEdgeTry(m,y1,70,lo,el,["right"]):null,key="step:"+G.i;
+  if(!ed&&covered&&el&&G.on){if(G.azSit&&G.azSit.hold&&G.azSit.key===key)return cur;if(!G.azSitNo||G.azSitNo!==key){if(azPeek(el,{hold:true,key:key}))return cur;G.azSitNo=key}}
+  if(G.azSit&&G.azSit.hold)azSitEnd(false);
+  if(!ed&&covered)ed=azuEdgeTry(m,y1,70,lo,el,["left"]);
+  if(ed){azuEdgeSet(m,ed,el);if(Math.abs(cur-ed.y)>2)m.style.top=ed.y+"px";return ed.y}
+  if(m.dataset.azPlace)azuEdgeSet(m,null,el);
+  var park=D.guide.azuWait==="star"&&azuOver(m,y,wordBoxes(el)).length?azuPark(m):null;
   /* the finish: no free height beside the told words and no park (A, or B with no ✦): it waits under the open panel (round 15's place: the
      panel's top a space-5 above its head), never over a told word (a new tile no longer starts there, so the place is taken here) */
   if(!park&&azuOver(m,y,wordBoxes(el)).length){var dk=ph.querySelector(".gdock");if(dk&&dk.getClientRects().length&&!dk.classList.contains("h-mini")){var dr=dk.getBoundingClientRect(),dy=(dr.top-pr.top)/q+parseFloat(themeVar("--ts-space-5"));if(dy+m.offsetHeight<=(dr.bottom-pr.top)/q)y=dy}}
@@ -391,8 +401,31 @@ function wordBoxes(el){var pk=ph.getBoundingClientRect(),qk=pk.height/ph.offsetH
 /* round 15b: a line counts when Azu's box comes within 1 px of it, above or below (it allowed 1 px into it): with the sub-pixel of a
    smooth scroll's end and the 2 px dead band, Azu could rest 1.3-1.8 px into a line (21-103 px²) that this check called clear. Beside it
    the 1 px of a line box's edge still does not count */
-function azuOver(m,y,boxes){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,r=m.getBoundingClientRect(),l=(r.left-pr.left)/q,rt=(r.right-pr.left)/q,h=r.height/q;
+/* (P8.1: while it leans at an edge, its place beside the words is still judged in its own column, right:8, never where it leans) */
+function azuOver(m,y,boxes,x){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,r=m.getBoundingClientRect();if(!x&&m.dataset.azPlace){var W=ph.offsetWidth,w=m.offsetWidth;x={l:W-8-w,r:W-8}}
+  var l=x?x.l:(r.left-pr.left)/q,rt=x?x.r:(r.right-pr.left)/q,h=r.height/q;
   return boxes.filter(function(b){return b.r>l+1&&b.l<rt-1&&b.b>y-1&&b.t<y+h+1})}
+/* P8.1, the edge lean in the tour: the figure's box at a side's edge place ({l, r}: the part inside the phone, what can cover words), its
+   CSS right, from the figure as it stands facing the visitor (kept while it leans: G.azTourFr) */
+function azuEdgeX(m,side){var w=m.offsetWidth,W=ph.offsetWidth,eo=azEdgeNow();if(!eo)return null;if(!m.dataset.azPlace||!G.azTourFr){var a=gdPR(m);G.azTourFr=gdFigRel(m,a)}
+  var A=azEdgeBox(side,W,G.azTourFr,w,m.offsetHeight,0,eo.in_view);return{l:Math.max(0,A.l),r:Math.min(W,A.r),right:W-A.r}}
+/* the nearest free height for a side's edge place (none in reach: null): {at: "edge-right" | "edge-left", y, right} */
+function azuEdgeTry(m,y,top,lo,el,sides){var boxes=wordBoxes(el),h=m.offsetHeight,out=null;
+  (sides||["right","left"]).some(function(sd){var x=azuEdgeX(m,sd);if(!x)return true;var best=null;
+    if(!azuOver(m,y,boxes,x).length)best=y;else boxes.forEach(function(b){[b.t-h-3,b.b+3].forEach(function(c){if(c<top||c>lo||azuOver(m,c,boxes,x).length)return;if(best===null||Math.abs(c-y)<Math.abs(best-y))best=c})});
+    if(best!==null)out={at:"edge-"+sd,y:Math.round(best),right:Math.round(x.right)};return out!==null});
+  return out}
+/* take a place (null: back beside the words): its right, its data-az-place (the 3D stance reads it); a change of side (the right column
+   to the left edge, or back) hops over the told block and its words (mascot/placement.js's hopArc and hopPlay) */
+function azuEdgeSet(m,ed,el){var was=m.dataset.azPlace||"",at=ed?ed.at:"";if(was===at)return;
+  var side0=was==="edge-left"?-1:1,side1=at==="edge-left"?-1:1,from=gdPR(m);
+  if(at){m.dataset.azPlace=at;m.style.right=ed.right+"px";gesturePlay("edge",{why:"the tour: no free height beside the told words"})}else{delete m.dataset.azPlace;m.style.right="";G.azTourFr=null}
+  if(side0===side1)return;
+  m.style.transition="none";if(ed)m.style.top=ed.y+"px";void m.offsetWidth;var to=gdPR(m),fr=G.azTourFr||gdFigRel(m,to),pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,
+    /* what lies between: the told block (its words and its picture inside it); the arc clears its top edge */
+    obs=el?[(function(r){return{l:(r.left-pr.left)/q,t:(r.top-pr.top)/q,r:(r.right-pr.left)/q,b:(r.bottom-pr.top)/q}})(el.getBoundingClientRect())]:[],
+    arc=hopArc(from.l-to.l,from.t-to.t,0,0,fr,{l:to.l,t:to.t},obs,gestureMay("hop").o.lift_px||0,ph.offsetHeight);
+  G.azLastArc=arc;hopPlay(m,arc,side1>side0?1:-1,"the tour: a change of side");requestAnimationFrame(function(){m.style.transition=""})}
 function azuCover(m,y,boxes){return azuOver(m,y,boxes).reduce(function(a,b){var r=m.getBoundingClientRect(),q=ph.getBoundingClientRect().height/ph.offsetHeight,h=r.height/q;return a+Math.max(0,Math.min(b.b,y+h)-Math.max(b.t,y))},0)}
 /* the nearest height with no word under Azu; none in reach: the least covered of them (round 15b: it stayed where it was, over the words) */
 function besideWords(m,y,top,lo,el){if(!el)return y;var boxes=wordBoxes(el);if(!azuOver(m,y,boxes).length)return y;var h=m.getBoundingClientRect().height/(ph.getBoundingClientRect().height/ph.offsetHeight),best=null,least=y,lv=azuCover(m,y,boxes);

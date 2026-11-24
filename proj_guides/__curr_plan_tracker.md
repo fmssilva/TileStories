@@ -1,50 +1,67 @@
-# Plan tracker: Lab round P8.0b (one mascot source: the 3D models; the 2.5D tile and the Tile of light removed; three small fixes)
+# Plan tracker: Lab round P8.1 (Azu's placement gestures: lean on the screen's edge, sit on a block's edge, hop over a block; test9e)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P8.0b". HEAD b4e1df6 briefs it. Calls 92-93 of the merge plan.
-Scratch: `...scratchpad\p80b\`. Runs one at a time (free memory > 3 GB, CPU < 40 % before each). No git writes.
-Out: P8.1 (placement gestures), new gestures and clips, Unity, the FULL tier.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P8.1". HEAD b2e21bb briefs it. `_3.9` §4, §6-§8 P8.1; calls 89-94.
+Scratch: `...scratchpad\p81\`. Runs one at a time (free memory > 3 GB, CPU < 40 % before each). No git writes. Server 8642 stays up.
+Out: the Gesture row, the Secret, celebrate, shrug (P8.2); the Request step, the ladder (P8.3); voice; Unity; the FULL tier.
+
+## Audit (on disk, HEAD)
+- `gdSolve` (`guidance/present.js:149`): 4 places for Azu beside a target (right, left, above, below) x 4 bubble sides; the phone's edge
+  costs x20 (`bounds`), words 500 + area x6; Azu's word cost is its BOX, not its figure.
+- `besideWords` (`guide/dock.js:398`): the tour's figure is fixed at `right:8px` (56 x 64 box); only its height is searched.
+- The peek (`mascot/peek.js`): a 70 x 52 box at the block's top edge - 52, right - 92: fixed x, so Azu stands over the block above's
+  words (`p80b/cap/after_peek.png`: "ask anything any time").
+- test9e 46/2 (probe `p81/cap/before_tip_own.png`): Tap a marker at the own pan, Azu right of the Ribeira Palace's marker: its BOX
+  bottom 467 sits 0.11 px into the marker's name (top 466.89) = 2.7 px²; the solver's unrounded A (466.88) said 0; its FIGURE's
+  pixels end at 459.75 (7 px clear). Same case: no side free for the bubble (the edge right, the marker left) -> above the head.
+- The hops: `gdArcFrames` (a fixed 40-70 px arc, whatever lies under it), `moveMascot` (a CSS class hop, flat).
+- `#ph` clips (overflow hidden, 390 x 844): a figure past the edge is cut by the phone (Unity: the screen's RectMask).
 
 ## Architecture (where it lives)
-- Options weighed for the code the 2D files hold that the 3D still uses: (1) one renamed module for all of azu2d.js's kept parts;
-  (2) each part at its lowest owner: the face, the play, the peek, the walk as their own mascot modules, `moveMascot` with the dock's
-  placers; (3) fold them into `azu3d.js`. Chosen (2): domain-centric, each module one job; (1) keeps a grab-bag file, (3) makes the 3D
-  renderer own guide behaviour it does not draw.
-- New modules (at the MODULES / STYLES places of the files they leave, so every join runs in the same order):
-  - `mascot/face.js`: the moods, the mouth by the letters (`azMouth(shape)` -> the model's visemes), Mouth / Moods rows, Solemn point,
-    the step's mood (from azu2d.js);
-  - `mascot/play.js` + `play.css`: pokes, tickle, fall, the moments and their props (`AZPROPS`, its DATA region with the props' palette),
-    the taps on Azu, the bubble, Tap on the mascot / Liveliness / Try (from azu2d.js and azu2d.css);
-  - `mascot/peek.js` + `peek.css`: the peek from behind a block (from azu-gl.js / .css);
-  - `mascot/walk.js` + `walk.css`: the walk to the wall, Walks to the wall, the Try row (peek, walk, think) (from azu-gl.js / .css);
-  - `moveMascot` -> `guide/dock.js` beside `besideWords` / `azuPlace`.
-- Deleted: `mascot/azu2d.js`, `azu2d.css`, `azu-gl.js`, `azu-gl.css`, `tile-styles.js`, `tile-styles.css`; the drawn arm `.marm`
-  (dock, guide button, tips); `D.guide.azuStyle`, `azuGlaze`, `azuMotif`, `azuLight`, `azuShape`; `az3dOn`, `mascotIsModel`.
-- Editor index: no node moves. 7.1 › Look loses Mascot source, Glaze, Pattern, Light, Corners, Preview (tree.js parts); the 7.1
-  subtitle gains "gestures". EDITOR_INDEX §4.7's 7.1 Owns cell still says "characters, glaze, pattern, light, corners, model, preview":
-  proposed to the Architect, not edited (brief).
+- Options: (1) each placer grows its own edge / sit / hop code (dock.js and present.js: two copies of the same geometry); (2) one new
+  module `mascot/placement.js`: the placement gestures' geometry, pure where it can be (the edge place's box, the sit spot on a block's
+  top edge, the hop's arc that clears what lies between), read by both placers and the peek; (3) put the geometry in the gesture
+  records (`gestures.js`: data mixed with layout code). Chosen (2): one home per rule, both placers call it, the records stay data.
+- `mascot/gestures.js`: three new records (Placement family): `edge` (Lean on the edge), `sit` (Sit on a block's edge), `hop`
+  (Hop over a block), each with o / calm / reduced / still / budget / unity; `core/effects.js` gesture kind's knobs list grows.
+- `mascot/azu3d.js`: the stance from code after the mixer (the root's yaw, the body bone's lean, the head turned in; the hop's crouch,
+  air, land), read from the host's `data-az-place` (edge-left/right, sit, hop) through the director; the front arm drawn in front for
+  the sit (a second pass of the `*ArmFront` mesh into its own canvas: Unity's two culling-mask cameras, `_3.7` §4).
+- `guidance/present.js`: `gdSolve` + edge candidates; Azu's word cost on its figure (pixels that show, clipped to the phone), its
+  place rounded to whole px before it is costed; the tip's hop through `placement.js`'s arc.
+- `guide/dock.js`: `besideWords` -> a place {y, at: beside | edge-right | sit | edge-left}; `moveMascot` / `azuPlace` apply it; a
+  change of side hops over the block between.
+- `mascot/peek.js`: the peek at `placement.js`'s sit spot (no spot: no peek).
+- `guidance/scenes.js`'s `gdOverWords`: the figure as shown (the rule's own measure), the bubble's box.
+- `editor/guide-gestures.js`: the three records in 7.1 › Gestures with their ▶ (each moves the guide's Azu to its case) and marks.
+- Editor index: no new node (7.1 › Gestures holds them). Index changes go in the report.
 
 ## Implementation (how)
-- The host's own drawing is the still (`mascotStill()`), everywhere: the tour's `.mascot`, the peek, the walker, the states loader;
-  `az3dPlace` hides `.azstill` where the canvas goes, shows it again where it leaves. The `.light` host class -> `.live`.
-- The reactions, the entrance, the pointing tilt: `:is(.azgl,.azstill)` (the canvas, else the still), never `svg`.
-- The 1.1 Character column: the model per audience (`azCharOf` / `azCharSet` on `D.guide.azuModel`); scope declares only azuModel.
-- The walk in Ask about the view: the condition was "Tile of light and Walks to the wall"; now "Walks to the wall" alone (the row works
-  with the 3D model: a decision, reported).
-- Mouth: `azMouth(shape)` calls `Azu3D.viseme` (the `azMouth.after` point goes: its only other joiner was the shader); mouth.js keeps
-  the curves and the loudness on the morphs; the 2D blink, brows and drawn mouth go.
-- B1: rows "When the mascot is Calm (liveliness)" and "At the motion level Calm" (+ ": turn / tilt / lean"); the angle: clamp(g*r, g*m)
-  = g*clamp(r, m), one reduction; a comment says so and test12k checks Calm = 0.6 x Lively for a near and a far target.
-- B2: find test12k's red check by repeated runs; wait for its own event (the Editor's draw settled, the foldout's toggle recorded).
-- B3: tree.js 7.1 sub "... manner, moments and gestures".
+- Edge lean: the box placed so a named share of the figure stays in the phone (`GESTURE edge.o.in_view`), level with the target or
+  above / below it; its bubble inward beside the head; cost = the in-view part only (the part past the edge costs nothing), + a reach
+  cost (distance past 120 px from the target), + an order cost after right / left. Variants (a) back to the edge / (b) belly in: one
+  knob `o.facing` (back / belly), default after the look.
+- Sit: one rule for the peek and the tour: points along the block's top edge, the figure's visible part (above the edge) plus the
+  front arm (below it) measured by their opaque pixels, none over text; the nearest free one to the right end; none -> not offered.
+- Hop over: one arc, its apex raised until the figure's bottom clears the top of every block / word / marker box between (+ headroom:
+  Lively 18 px, Calm 6 px); the pose crouch / air / land by phase; Reduce Motion: a fade out and in (the travel kind's reduced form).
+- Director: each is a Placement gesture (plays while reading; never blocks); a placer asks `gesturePlay(id,{why})` when it picks one.
 
 ## Steps
-- [x] 0 Before captures (HEAD's build, tree unchanged, on 8642): peek, walk, guide figure fallback (models blocked), 7.1 top rows.
-- [x] 1 Source: new modules, deletions, callers (states, tour, dock, guide-button, present, service, voice-live, mouth, size, models,
-      azu3d, scope, gestures text, guide-gestures), CSS (person, focus, tour, guide-button, present, size, reactions, states), build.py
-      lists, ratchet jsons; `python build.py` at 0.
-- [x] 2 Look: after captures (same four), light and dark; fix.
-- [x] 3 B1 + B3 (labels, comment, subtitle).
-- [x] 4 Tests: each of the 20 files (+ test8k) kept / changed / deleted; README of tests; catalogue (`tests_baseline.json`).
-- [x] 5 Runs: each changed file alone; test10x; test12k x5 through run_tests.js; the full self-test once.
-- [x] 6 Words: Editor help, guides (_3.7, _3.9 §1, maps, README), merge plan "P8.0b done", this tracker.
-- [x] 7 Grep acceptance (MASCOT, AzuGL, azu2d, azuStyle, "Tile of light") in src/ and the live docs; stop started processes; report.
+- [x] 1. `mascot/placement.js` + the stance in `azu3d.js`; capture both variants (explorer, soldier; both edges); measure the share.
+- [x] 2. Edge candidates in `gdSolve` (+ figure word cost, rounded place) and in `besideWords`; the Torreão case; test9e's case.
+- [x] 3. Sit: the spot rule, the peek on it, the tour's sit, the front arm; captures before / after.
+- [x] 4. Hop over: the arc, the pose, Calm, Reduce Motion, in both placers; a 6-frame strip with the path.
+- [x] 5. Records, director, 7.1 › Gestures (▶ cases, marks), Unity keys.
+- [x] 6. Captures: the edge sheet (a | b), the sit, the hop strip; judged and tuned.
+- [x] 7. Tests: `tests/test12l.js` [edge] [sit] [hop] [editor] + MUTATE; test9x [tap here] at the own pan; test12k's five -> eight.
+- [x] 8. Runs, each alone: test12l (+MUTATE), test9x, test9e, test9da, test12k; the full self-test once (time, peaks).
+- [x] 9. Docs: PROTOTYPE_STRUCTURE, tests/README, `_3.9` §1/§8, the merge plan's "P8.1 done", this tracker; the report.
+
+## Notes (as built)
+- Step 1: the stance tuned by eye: a root tilt toward the edge (tilt_deg 10, "the shoulder on the glass") read as leaning, the side-on
+  turn alone read as cut off; in_view 0.65 of the frontal figure -> 0.38-0.62 of the side-on figure measured on the prints.
+- Step 2: `AZ_EDGE_COST` 61: wins at the own pan (the old best 68: the bubble above the head), loses at 0.5 (60: above, the bubble beside).
+- Step 3: the sit's front arm (a second render pass) NOT built: the body is clipped at the edge, so it reads as peeking, not sitting.
+  Pictures are obstacles too (the guide block's icon). The peek's Quick facts case now finds no free point: no peek.
+- Step 4: the hop holds x for its first and last fifth (up in its column, across, down); the tour's obstacle is the told block only;
+  the wall's are the markers and names. A 205 px arc on the wall's own pan (over the Ribeira Palace's marker on the way up).

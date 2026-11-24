@@ -1,12 +1,35 @@
-/* The peek: Azu rises from behind the block being told (a box that clips it at the block's top edge), then sinks back. The 3D model's live
-   canvas goes into the box (mascot/azu3d.js's az3dHost: .azpeek-in), else the box shows the model's still. Unity: an element with overflow
-   hidden over the card, the mascot's RenderTexture inside it. */
-function azPeek(el){var o=ph.querySelector(".azpeek");if(o)o.remove();el=el||stepEl(D.tour.guideSteps[G.i])||scr.querySelector('[data-ref^="b:"]');if(!el)return;
-  var box=document.createElement("div");box.className="azpeek";box.setAttribute("aria-hidden","true");var inner=document.createElement("div");inner.className="azpeek-in";
-  inner.innerHTML=mascotStill();box.appendChild(inner);
-  /* over the card, just above the block's top edge, following the block on the screen each frame (a sheet that moves, a scroll,
-     a sticky section): the box clips Azu at the block's edge, so Azu rises from behind it */
-  var mm=ph.querySelector(".mascot");if(mm)mm.style.visibility="hidden";
-  ph.appendChild(box);az3dPlace();var follow=function(){if(!box.isConnected)return;var r=el.getBoundingClientRect(),pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight;
-    box.style.top=((r.top-pr.top)/q-52)+"px";box.style.left=((r.right-pr.left)/q-92)+"px";requestAnimationFrame(follow)};follow();requestAnimationFrame(function(){box.classList.add("up")});
-  setTimeout(function(){box.classList.remove("up");setTimeout(function(){box.remove();var m=ph.querySelector(".mascot");if(m)m.style.visibility="";az3dPlace()},700)},2600)}
+/* The peek and the sit (P8.1: the gesture sit, _3.7 §4): Azu on the top edge of the block being told, its body behind the block (a box
+   that clips it at the block's top edge), its head and shoulders over the edge. One place for both: mascot/placement.js's azSitSpot, a
+   point on the edge where the figure's part that shows, measured by its opaque pixels, covers no words; none free: no peek, no sit (the
+   figure goes elsewhere, never over the words). The peek rises, then sinks back; the sit (the tour's told block, guide/dock.js) holds until
+   its step or its place changes. The 3D model's live canvas goes into the box (mascot/azu3d.js's az3dHost: .azpeek-in), else the box shows
+   the model's still. Unity: an element with overflow hidden over the card, its bottom on the block's top edge, the mascot's
+   RenderTexture inside it (the MascotBack camera's). */
+var AZ_SIT={w:70,h:52,inX:3,inY:4,fig:64};
+/* the figure's opaque part as a share of the sit box (the canvas, else the still, else the whole box) */
+function azSitFig(){var c=Azu3D.canvas(),i=!c&&ph.querySelector(".mascot .azstill,.azfab .azstill"),f=null,Z=AZ_SIT;
+  try{f=c?gdFigPx(c,c.width,c.height):i&&i.naturalWidth?gdFigPx(i,i.naturalWidth,i.naturalHeight):null}catch(e){f=null}if(!f)f={l:0,t:0,r:1,b:1};
+  return{l:(Z.inX+Z.fig*f.l)/Z.w,t:(Z.inY+Z.fig*f.t)/Z.h,r:(Z.inX+Z.fig*f.r)/Z.w,b:(Z.inY+Z.fig*f.b)/Z.h}}
+/* the sit spot on a block now ({x, y} in the phone's px, the box's left and the edge), or null: the words of the card that show and its
+   pictures (a picture's subject is never covered: the picture's whole box, as Unity's Image / background has no subject box) */
+function azSitOn(el){if(!el||!el.getClientRects().length)return null;var e=gdPR(el),sb=gdPR(scr),top=sb.t,pr=ph.getBoundingClientRect(),lo=(freeHeight().bottom-pr.top)/(pr.height/ph.offsetHeight);
+  /* the edge in the card's free height (below its top bar's band, above the dock and the foot) */
+  if(e.t<top+AZ_SIT.h-6||e.t>Math.min(sb.b,lo))return null;
+  return azSitSpot(e,wordBoxes(el).concat(azPictures()),AZ_SIT.w,AZ_SIT.h,azSitFig(),null,{W:ph.offsetWidth,topMin:top})}
+/* the card's pictures that show (an image, a canvas, a video at least 16 px), in the phone's px */
+function azPictures(){var sb=gdPR(scr),out=[];scr.querySelectorAll("img,canvas,video").forEach(function(x){if(!gdSeen(x))return;var r=gdPR(x);if(r.r-r.l<16||r.b-r.t<16||r.b<sb.t||r.t>sb.b)return;out.push(r)});return out}
+/* Azu on a block's edge: the peek (rises, sinks back), or o.hold the sit (stays until azSitEnd). The spot is kept relative to the block, which
+   it follows each frame (a sheet that moves, a scroll, a sticky section). Returns the spot, or null when the edge has no free point */
+function azPeek(el,o){o=o||{};azSitEnd();el=el||stepEl(D.tour.guideSteps[G.i])||scr.querySelector('[data-ref^="b:"]');if(!el)return null;
+  var sp=azSitOn(el);G.azSitWhy=sp?"":"this block's edge has words";if(!sp)return null;
+  var box=document.createElement("div");box.className="azpeek"+(o.hold?" azsit":"");box.setAttribute("aria-hidden","true");var inner=document.createElement("div");inner.className="azpeek-in";
+  inner.innerHTML=mascotStill();box.appendChild(inner);var e0=gdPR(el),dx=sp.x-e0.l;
+  var mm=ph.querySelector(".mascot");if(mm)mm.style.visibility="hidden";gesturePlay("sit",{why:o.hold?"the tour: the told block's edge":"the peek"});
+  ph.appendChild(box);az3dPlace();var follow=function(){if(!box.isConnected)return;var r=gdPR(el);
+    box.style.top=(r.t-AZ_SIT.h)+"px";box.style.left=(r.l+dx)+"px";requestAnimationFrame(follow)};follow();
+  G.azSit={el:el,box:box,spot:sp,hold:!!o.hold,key:o.key||""};
+  if(motionOf("mascot")==="play")requestAnimationFrame(function(){box.classList.add("up")});else box.classList.add("up");
+  if(!o.hold)setTimeout(function(){if(G.azSit&&G.azSit.box===box)azSitEnd(true)},2600);return sp}
+/* the peek or the sit ends: it sinks back (sink) or goes at once; the tour's figure shows again */
+function azSitEnd(sink){var s=G.azSit;G.azSit=null;if(!s)return;var b=s.box,done=function(){b.remove();var m=ph.querySelector(".mascot");if(m)m.style.visibility="";az3dPlace()};
+  if(sink&&motionOf("mascot")==="play"){b.classList.remove("up");setTimeout(done,700)}else done()}

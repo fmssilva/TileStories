@@ -8,8 +8,9 @@
    phone where a visitor would be, acting as a finger does (a tap on the marker, a drag on the wall) and checking the phone. The visit's
    clock runs ×10 or ×20 in a scene, is stepped by hand to ignore a tip for 5 minutes, and runs ×1 for the drag; Azu's remarks (What's in view), The ✦
    and the card's cues rest unless the scene is about them; the clock, the remarks, The ✦ and the cues come back after it. */
-/* how much of the tip (its bubble, and Azu beside the marker) covers the words on the wall, in px² (0: nothing) */
-function gdOverWords(){var b=ph.querySelector(".gdbub:not(.gd-out)"),az=G.gd.az&&ph.querySelector(".azfab"),mine=[b,az].filter(Boolean).map(gdPR),a=0;
+/* how much of the tip (its bubble, and Azu beside the marker: its figure as it shows, the opaque pixels inside the phone, the placers'
+   rule since P8.1) covers the words on the wall, in px² (0: nothing) */
+function gdOverWords(){var b=ph.querySelector(".gdbub:not(.gd-out)"),az=G.gd.az&&ph.querySelector(".azfab"),mine=(b?[gdPR(b)]:[]).concat(az?[azShown(gdFigure(az)||gdPR(az),ph.offsetWidth,ph.offsetHeight)]:[]),a=0;
   gdObstacles().filter(function(o){return o.text}).forEach(function(o){mine.forEach(function(m){a+=gdOver(m,o.b)})});return Math.round(a)}
 function gdScWait(f,ms){var t0=performance.now();return new Promise(function(res){(function w(){var v=false;try{v=f()}catch(e){}if(v||performance.now()-t0>ms){res(!!v);return}setTimeout(w,50)})()})}
 /* a scene's start: the Ribeira wall, a first visit (or one whose opening was said 30 s ago), the clock at its rate, the remarks resting */
@@ -27,7 +28,11 @@ function gdScSetup(rate,opened,keep){G.demoSeq=(G.demoSeq||0)+1;clearTimeout(G.g
   G.gd.movedAt=gdNow();renderPhone(false)}
 function gdScDone(r){var k=G.gd.sc;if(k){G.gd.rate=k.rate;G.gd.manual=false;gdGroupById("inview").on=k.inview;D.guidance.items.gbhint.on=k.hint;D.guide.azuTap=k.azuTap;D.guide.life=k.life;var cg=gdGroupById("card");cg.on=k.cueOn;Object.keys(k.cues).forEach(function(id){D.guidance.items[id].on=k.cues[id]});var fk=gdKindById("fun");if(fk&&k.fun!=null)fk.on=k.fun;if(D.guide.gbtn!==k.gbtn){D.guide.gbtn=k.gbtn;fabLayer()}G.gd.sc=null}return r}
 function gdIs(id){return!!(G.gd.cur&&G.gd.cur.item.id===id&&!G.gd.cur.pull)}
-function gdAzuBy(){var az=ph.querySelector(".azfab"),M=gdMarker();if(!az||!M)return null;var A=gdPR(az);return Math.round(Math.hypot((A.l+A.r)/2-M.x,(A.t+A.b)/2-M.y))}
+/* how far the mascot stands from the marker (px): beside it, its box's middle from the marker's (beside: under 120); leaning on the edge
+   (P8.1), its figure as it shows from the marker's ring (beside: within AZ_EDGE_REACH). Returns {d, edge, ok} */
+function gdAzuBy(){var az=ph.querySelector(".azfab"),M=gdMarker();if(!az||!M)return null;var A=gdPR(az);
+  if(az.dataset.azPlace){var F=azShown(gdFigure(az)||A,ph.offsetWidth,ph.offsetHeight),g=Math.round(Math.max(0,F.l-(M.x+GD_RING),M.x-GD_RING-F.r));return{d:g,edge:true,ok:g<=AZ_EDGE_REACH}}
+  var d=Math.round(Math.hypot((A.l+A.r)/2-M.x,(A.t+A.b)/2-M.y));return{d:d,edge:false,ok:d<120}}
 var GDSCENES=[
   {id:"gd_first",label:"Guidance · first visit on the wall: the opening, then Tap a marker",setup:function(){gdScSetup(10,false)},
     q:T("nothing: a first visit on the Ribeira wall, the clock ×10; it waits","nada: uma primeira visita na parede da Ribeira, o relógio ×10; espera"),
@@ -35,8 +40,8 @@ var GDSCENES=[
     act:function(){var t1=null,line="";return gdScWait(function(){return gdIs("opening")},4000).then(function(a){if(a){t1=G.gd.cur.at;line=G.gd.cur.text}
       return gdScWait(function(){return gdIs("tapmarker")},9000)}).then(function(b){return gdScWait(function(){return false},700).then(function(){
         var gap=b&&t1!=null?Math.round((G.gd.cur?G.gd.cur.at:0)-t1)/1000:null,d=gdAzuBy(),ring=!!ph.querySelector(".gdring"),over=gdOverWords();
-        var ans="Opening: "+(line?"“"+line+"”":"not shown")+"; Tap a marker "+(b?gap+" s after it (the visit's clock), the mascot "+d+" px from the marker, the ring "+(ring?"on":"missing")+", "+over+" px² over words":"not shown")+".";
-        return gdScDone(line&&b&&gap>=20&&d!=null&&d<120&&ring&&over===0?[true,"the opening, then Tap a marker beside the marker, pointing and ringed",ans]:[false,"the opening or Tap a marker did not come as it should",ans])})})}},
+        var ans="Opening: "+(line?"“"+line+"”":"not shown")+"; Tap a marker "+(b?gap+" s after it (the visit's clock), the mascot "+(d?(d.edge?"at the phone's edge, "+d.d+" px from the marker's ring":d.d+" px from the marker"):"not shown")+", the ring "+(ring?"on":"missing")+", "+over+" px² over words":"not shown")+".";
+        return gdScDone(line&&b&&gap>=20&&d!=null&&d.ok&&ring&&over===0?[true,"the opening, then Tap a marker beside the marker, pointing and ringed",ans]:[false,"the opening or Tap a marker did not come as it should",ans])})})}},
   {id:"gd_ignore",label:"Guidance · ignore it: again after 25 s, at most 3",setup:function(){gdScSetup(1,true)},
     q:T("nothing: the opening was said 30 s ago; it ignores Tap a marker for 5 minutes of the visit (the clock stepped ×30)","nada: a abertura foi dita há 30 s; ignora o Toque num marcador durante 5 minutos da visita (o relógio a passos, ×30)"),
     expect:T("Tap a marker three times, each at least 25 s after the last one ended; then not again this visit.","O Toque num marcador três vezes, cada uma pelo menos 25 s depois de a anterior acabar; depois não volta nesta visita."),

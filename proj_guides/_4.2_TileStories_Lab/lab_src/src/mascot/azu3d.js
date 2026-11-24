@@ -18,7 +18,7 @@ var AZ3D_BONES={head:["head","mixamorig:Head"],body:["body","mixamorig:Spine"]};
    into an angle (atan2(dx, Z)), and how much of the head's turn the body leans (tuned by eye on the captures) */
 var AZ3D_HEAD_Y=0.3,AZ3D_LOOK_Z=140,AZ3D_LEAN_K=0.5;
 var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,model=null,mixer=null,acts={},raf=0,last=0,bones={head:null,body:null},
-    LK={yaw:0,pitch:0,lean:0,key:"",to:null},clipQ=null,clipB=null,
+    LK={yaw:0,pitch:0,lean:0,key:"",to:null},ST={yaw:0,tilt:0,lean:0,head:0,drop:0,bend:0,key:"",to:null},clipQ=null,clipB=null,
     st={ready:false,failed:false,err:"",loading:null,clip:"",force:null,forceTill:0,mouth:{Open:0,Wide:0,Round:0},to:{Open:0,Wide:0,Round:0},blinkT:0,nextBlink:0,frames:0,src:"built-in",info:null};
   /* three.js from the stage (media/stage.js: the one place it is loaded, pinned at 0.160.0); the mascot keeps its own renderer (its clips, morphs and mouth) */
   function lib(){return T?Promise.resolve():stageLib().then(function(s){T=s.T;GL=s.GLTF})}
@@ -41,8 +41,9 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
      two rigs' names; a model without them does no look-at or lean. Each keeps its bind pose (the clips write over it each frame) */
   function findBones(want){var out={head:null,body:null};["head","body"].forEach(function(k){[want&&want[k]].concat(AZ3D_BONES[k]).some(function(n){
       var o=n&&model.getObjectByName(T.PropertyBinding.sanitizeNodeName(n));if(o&&o.isBone){out[k]=o;if(!o.userData.azRest)o.userData.azRest=o.quaternion.clone();return true}return false})});return out}
-  function use(g,src,want){if(model)scene.remove(model);model=g.scene;scene.add(model);bones=findBones(want);LK={yaw:0,pitch:0,lean:0,key:"",to:null};
-    var box=bounds(model),c=box.getCenter(new T.Vector3()),sz=box.getSize(new T.Vector3()),h=Math.max(sz.y,sz.x)*1.15;
+  function use(g,src,want){if(model)scene.remove(model);model=g.scene;scene.add(model);bones=findBones(want);LK={yaw:0,pitch:0,lean:0,key:"",to:null};ST={yaw:0,tilt:0,lean:0,head:0,drop:0,bend:0,key:"",to:null};
+    if(!model.userData.azY0)model.userData.azY0={y:model.position.y,ry:model.rotation.y,rz:model.rotation.z};
+    var box=bounds(model),c=box.getCenter(new T.Vector3()),sz=box.getSize(new T.Vector3()),h=Math.max(sz.y,sz.x)*1.15;st.height=sz.y;
     cam.position.set(c.x,c.y,c.z+sz.z/2+h/2/Math.tan(14*Math.PI/180));cam.lookAt(c);
     mixer=new T.AnimationMixer(model);acts={};g.animations.forEach(function(a){var x=mixer.clipAction(a);if(a.name==="point"){x.setLoop(T.LoopOnce);x.clampWhenFinished=true}acts[a.name]=x});
     st.clip="";st.src=src;st.info=check(g);st.bones={head:bones.head&&bones.head.name,body:bones.body&&bones.body.name};play("idle",0)}
@@ -54,13 +55,20 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
      axis, pitch about the screen's horizontal, the lean about the view axis), so the clip's own motion stays under it. Eased toward the
      target (the record's ease_s); the still form (Reduce Motion) sets the angles at once and keeps them until the target changes */
   function turn(b,q){var pq=b.parent.getWorldQuaternion(new T.Quaternion());b.quaternion.premultiply(pq.clone().invert().multiply(q).multiply(pq))}
-  function pose(dt,now){if(!bones.head&&!bones.body)return;var a=az3dAim(cv,now,LK.key),L=LK,D2R=Math.PI/180;
+  /* the placement's stance (P8.1, the gestures edge, sit and hop; Unity: the root's yaw and position and the spine's rotation in
+     LateUpdate, the hop's crouch / air / land the Animator's): the root turned side on (its yaw about the up axis), dropped for a crouch
+     (a share of the model's height: never a scale), the body leaning in the screen's plane (toward +x, degrees) and bent forward (about
+     the screen's horizontal), the head's base turn (toward +x); eased like the look, set at once under Reduce Motion */
+  function stance(dt,now){var s=az3dStance(cv,now),D2R=Math.PI/180,k=s.form==="still"||s.key!==ST.key&&s.at?1:1-Math.exp(-dt/Math.max(.01,s.ease)),z=model.userData.azY0;
+    ["yaw","tilt","lean","head","drop","bend"].forEach(function(n){ST[n]+=(s[n]-ST[n])*k;if(Math.abs(ST[n]-s[n])<1e-3)ST[n]=s[n]});ST.key=s.key;ST.to=s;
+    model.rotation.y=z.ry+ST.yaw*D2R;model.rotation.z=z.rz-ST.tilt*D2R;model.position.y=z.y-ST.drop*(st.height||1)}
+  function pose(dt,now){stance(dt,now);if(!bones.head&&!bones.body)return;var a=az3dAim(cv,now,LK.key),L=LK,D2R=Math.PI/180;
     if(a.form==="still"){if(a.key!==L.key){L.yaw=a.yaw;L.pitch=a.pitch;L.lean=a.lean}}
     else{var k=1-Math.exp(-dt/Math.max(.01,a.ease)),kl=1-Math.exp(-dt/Math.max(.01,a.easeLean));L.yaw+=(a.yaw-L.yaw)*k;L.pitch+=(a.pitch-L.pitch)*k;L.lean+=(a.lean-L.lean)*kl}
     L.key=a.key;L.to=a;model.updateMatrixWorld(true);
-    if(bones.body){clipB=bones.body.getWorldQuaternion(new T.Quaternion())}if(bones.body&&L.lean){turn(bones.body,new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-L.lean*D2R));bones.body.updateMatrixWorld(true)}
+    if(bones.body){clipB=bones.body.getWorldQuaternion(new T.Quaternion())}if(bones.body&&(L.lean||ST.lean||ST.bend)){turn(bones.body,new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-(L.lean+ST.lean)*D2R).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),ST.bend*D2R)));bones.body.updateMatrixWorld(true)}
     if(bones.head){clipQ=bones.head.getWorldQuaternion(new T.Quaternion());
-      if(L.yaw||L.pitch)turn(bones.head,new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),L.yaw*D2R).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-L.pitch*D2R)))}}
+      if(L.yaw||L.pitch||ST.head)turn(bones.head,new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),(L.yaw+ST.head)*D2R).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-L.pitch*D2R)))}}
   function frame(now){raf=0;if(!cv||!cv.isConnected||!model)return;var dt=Math.min(.05,(now-(last||now))/1000);last=now;
     var want=st.force&&now<st.forceTill?st.force:az3dWant(),still=motionOf("mascot")!=="play"||want==="idle"&&motionOf("ambient loop")!=="play";play(want,.25);
     ["head","body"].forEach(function(k){if(bones[k])bones[k].quaternion.copy(bones[k].userData.azRest)});if(still){mixer.setTime(0)}else mixer.update(dt);pose(dt,now);
@@ -85,6 +93,8 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
     fits:function(){if(!model)return null;var b=bounds(model),m=0;[b.min.x,b.max.x].forEach(function(x){[b.min.y,b.max.y].forEach(function(y){[b.min.z,b.max.z].forEach(function(z){var v=new T.Vector3(x,y,z).project(cam);m=Math.max(m,Math.abs(v.x),Math.abs(v.y))})})});return m},
     /* the look now: the angles applied (degrees), the target's, its source and key, the form, the bones */
     look:function(){return{yaw:LK.yaw,pitch:LK.pitch,lean:LK.lean,to:LK.to,key:LK.key,bones:st.bones||null}},
+    /* the stance now (degrees and the drop's share of the height) and its target (az3dStance's) */
+    stance:function(){return{yaw:ST.yaw,tilt:ST.tilt,lean:ST.lean,head:ST.head,drop:ST.drop,bend:ST.bend,key:ST.key,to:ST.to}},
     /* the turns measured on the bones: the head's world rotation now against its rotation before the look (the clip and the lean), as
        the angles that turn the view axis (+z, toward the visitor); the body's against its clip pose, as its up axis' tilt to the screen's
        right; null without a head bone */
@@ -114,6 +124,20 @@ function az3dAim(cv,now,was){var gl=gestureMay("look"),gn=gestureMay("lean"),t=G
     if(gl.ok){a.yaw=cl(ry*gl.gain.size,gl.o.yaw_deg);a.pitch=cl(a.raw.pitch*gl.gain.size,gl.o.pitch_deg)}if(gn.ok)a.lean=cl(ry*AZ3D_LEAN_K*gn.gain.size,gn.o.lean_deg)}
   if(key!==was&&key!=="front"&&src!=="demo"){gesturePlay("look",{why:"toward "+({tap:"a tap",told:"the part told",tip:"the tip's target"})[src]});gesturePlay("lean",{why:"toward "+({tap:"a tap",told:"the part told",tip:"the tip's target"})[src]})}
   return a}
+/* the placement's stance (P8.1): what the host's place asks of the figure, through the director (the gestures edge, sit, hop: Mascot
+   Off, the motion's form, the liveliness' gain). The host carries its place (data-az-place: edge-left, edge-right, sit; the placers set
+   it, mascot/placement.js); a hop in flight is G.azHop {host, at, ms, dir}. Returns the targets {yaw, lean, head, drop, bend} (degrees;
+   drop a share of the height), its ease, its form and a key (a new place is one decision). The edge lean: side on (the root turned by
+   root_yaw_deg: facing in, its back to the edge, or facing the edge, belly in), the body pressed to the edge (lean_deg toward it), the
+   face turned toward the screen's middle (face_deg from the front: the head turns by face - root). The hop: crouch, air, land by its
+   phase (hopPhase). Unity: AzuStance (plain C#) read by the mascot's LateUpdate */
+function az3dStance(cv,now){var host=cv&&cv.parentNode,pl=host&&host.dataset&&host.dataset.azPlace||"",out={yaw:0,tilt:0,lean:0,head:0,drop:0,bend:0,ease:.25,form:"full",key:pl,at:0};
+  if(/^edge-/.test(pl)){var d=gestureMay("edge");if(d.ok){var o=d.o,sd=pl==="edge-right"?1:-1,belly=o.facing==="belly",root=(belly?1:-1)*sd*o.root_yaw_deg;
+    out.form=d.form;out.ease=o.ease_s;out.yaw=root;out.tilt=sd*o.tilt_deg;out.lean=(belly?-1:1)*sd*o.lean_deg;out.head=-sd*o.face_deg-root}}
+  /* (h.freeze: a phase held still, for the prints and the tests) */
+  var h=G.azHop;if(h&&host&&h.host===host&&(h.freeze!=null||now<h.at+h.ms)){var dh=gestureMay("hop");if(dh.ok){var ph0=hopPhase(h.freeze!=null?h.freeze:(now-h.at)/h.ms),oh=dh.o;
+    out.key="hop";out.ease=.05;out.form=dh.form;out.drop=ph0.crouch*oh.crouch;out.bend=ph0.crouch*oh.bend_deg-ph0.air*4;out.lean+=ph0.air*h.dir*oh.lean_deg}}
+  return out}
 /* the bones the model has, for the Editor's signals: {head, body} (true when found), null before the model is drawn */
 function az3dBonesNow(){var b=Azu3D.state().bones;return b?{head:!!b.head,body:!!b.body}:null}
 /* the one canvas goes where Azu acts (_3.9 §7): the walk to the wall, the peek from behind a block, the guide's mascot in a tour, the
