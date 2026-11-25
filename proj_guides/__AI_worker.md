@@ -19,73 +19,59 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P8.5 (Azu at Full, the gesture's size, the wave at the start; the FULL tier's reds), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- merge P8.6 (azu_tile out, test11l's new base, P8.5's open reds), proj_guides\_4.2_Lab_Merge_Plan.md`
 GATE: Lab.
 
 **Where we are:**
-- **P8 is closed** (P8.0-P8.4, last 80d9d19; call 101).
-- **The developer made call 102. Read it:**
-  - (a) with the guide's panel at Full, Azu changes place with the fade, and the panel's small Azu plays the gesture;
-  - (b) Azu grows to 1.25 while an Expression gesture plays;
-  - (c) the wave at the tour's start plays before the words show.
-- **The FULL tier ran on 80d9d19, by the Architect alone:**
-  - the self-test passed: ok=3051, bad=0;
-  - every mutation turned something red;
-  - **31 of 125 test files have reds,** listed in `scratchpad\full_out_80d9d19\reds.txt`, with the per-check results in `full.json` beside it.
-  - Compared with the last FULL (656dd52): 17 of these files were red then too, 14 are new, and 24 that were red then are green now.
+- **P8.5 is done** (d67f014; call 104).
+- **The developer made call 105. Read it:**
+  - (a) the 56 ladder lines are rendered (the Architect did it: 28 a set, both Azure sets now 601 of 601);
+  - (b) the panel's avatar stays as built;
+  - (c) `azu_tile.glb` is deleted;
+  - (d) test11l's base is re-recorded to today's design.
+- **What P8.5 left open:** its report's "Anything open", repeated in B below.
 
 **The PC (call 77 c):** this is a 16 GB laptop.
 - One heavy process at a time.
 - Every self-test goes through `tests/runtest8.ps1`.
 - Free memory over ~3 GB and the CPU under ~40 % before each timed run.
-- **The rerun of the reds is long:** run it as ONE background script that runs the files one at a time and prints a summary. Never two at once.
+- Run a rerun of several files as ONE background script, one file at a time, with the lock file `rerun.sh` keeps. Never two at once.
+- Before each run, check for stray node, Edge or bash test processes.
 
-### A · Call 102
-1. **(a) The panel at Full:**
-   - Azu's change of place uses the fade, not the hop, while the panel covers it.
-   - Expression gestures play on the panel's own small Azu (its avatar in the panel's head), so they are seen. Name how the avatar plays a gesture: the live canvas moved there, or a still pose swap. Say which reads at its size, and why.
-   - Unity: the panel's avatar is a RenderTexture or a second camera's view; name it.
-2. **(b) The size while a gesture plays:**
-   - The figure grows to 1.25 over the gesture's start and back at its end, eased, centred on its feet, so it does not move off its place.
-   - The placers keep the grown figure's box clear of words. If the grown box would cover words, it does not grow; say how often that happens on the Ribeira Palace's tour.
-   - Never under Reduce Motion. Under Calm, 1.1.
-   - It is a knob of the Expression family in 7.1 › Gestures, with its mark.
-3. **(c) The wave at the tour's start** "arrives with its words" (as a tip's gesture does) and plays before the first words show, even with the voice off. After it, the reading rule holds.
-4. **THE LOOK:**
-   - point, wave, think and shrug at 64 px and grown, side by side, explorer and soldier;
-   - the panel at Full with the avatar's shrug and celebrate.
-   - The developer judges from the prints.
+### A · azu_tile out (call 105 c)
+1. **Delete `proj_guides/mascote/3d/azu_tile.glb`.**
+   - Delete `azu_tile.blend` and `tile_face.png` too, only if nothing else reads them. Say which you deleted and why.
+2. **Clean up the references:**
+   - `rig_meshy.py`'s `thumbs()` default: drop the tile entry;
+   - `_3.7_Mascot_Pipeline_Study.md` §169: say it was removed in call 105;
+   - any Lab or test mention.
+3. Delete the files on disk only (no `git rm`). The Architect stages the deletions.
 
-### B · The FULL tier's reds (every one, at its lowest owner)
-- **Read each red check in `reds.txt`, then rerun its file alone in the main tree** (not a worktree). Sort each red into one of these:
-  1. **A real bug:** fix the code;
-  2. **A stale check:** the design moved on in a round the FULL tier never ran (P7-P8: the 2D sources removed, the new clips, the Request step, the edge lean). Update the check to today's design and its call, and name the call. **Never loosen a tolerance or delete a check to make it green;**
-  3. **Load only:** green when run alone twice.
-- **The groups the Architect sees** (confirm or correct each):
-  - **The clip contract** (test8w, test8x): "seven clips" is now twelve or more since P8.2-P8.3. Today's contract is the model's required clips list.
-    - `azu_tile.glb` lacks the new clips. Say whether it is still used anywhere. If it is not, it goes (with the developer's approval: list it as a question). If it is, `add_clips` keys it.
-  - **The edge lean against the guide's target rules** (test9s, test9sc, test9sd: [44 px] and [inside], `button.azfab` and `div.mascot`):
-    - The edge lean stands partly outside the phone by design (call 96).
-    - Its tap target must still be at least 44 × 44 inside the phone. Extend the hit area inward, and keep the drawn figure as it is.
-    - The check counts the hit area inside the phone. Update [inside] to say the figure may pass the edge only in the edge lean, and its hit area may not.
-  - **test9s's contrast:** "Guide" on the card's guide button in dark is 4.49:1; it must be ≥ 4.5. Fix the token, not the test.
-  - **The voice** (test10m and test9da crash on the Sonia · Raquel pick; test10n, test10p, test10q, test9x [voice]):
-    - The registry has 601 lines and `voicebench/script.json` 575: run `export_script.js` (it renders nothing).
-    - Then count, per voice set and language, the lines with no recording, and which round added them (P8's rung, Request and Secret lines, ...).
-    - **Render nothing.** The Architect asks the developer to approve a render with those counts.
-    - The tests that need full coverage stay red until then. Say which, and why.
-    - The two crashes must not crash: a set that left the offer is not pickable, and the test then says so as a check.
-  - **The guide's placement and hops** (test9ja, test9z, test11g, test9da's step g1, test9g's ✦ after 4 pokes): P8.1 changed the hop and the places. Check each against calls 95-96.
-  - **The Request / quiz** (test9ja's ghost finger on Before / After, test9w, test9f, test9h): P8.4 made the before-and-after a Request (the hand leaves it to the visitor). Check each against call 100 d.
-  - **The Editor's lists and demos** (test9x [settings], test9g's 82 rows, test9db, test9ea, test9r, test11v's 17 kinds, test10g's additions, test11l's 48 signatures): the P8 rows. Each new row has its ▸ demo and its ? help.
-  - **The others** (test8q, test9a, test9n, test11w, test11x, test12a, test12m): sort them.
-- **The table in the report:** file, check, sort (bug / stale / load), what changed, and the call it follows.
+### B · test11l's new base (call 105 d)
+1. **Re-record the 48-combination base** with the test's own record mode (read `tests/README.md`).
+2. **Look at every changed image against the old one before you keep it.** Each difference must be one of P7-P8's intended changes:
+   - the nav labels at 500 and the tight bar (calls 91 a, 93 a);
+   - the mascot's still picture replacing the 2D drawing (call 93 b);
+   - the psst bubble in the kit (call 97 c).
+   - **Anything else is a bug:** fix it, never record it.
+3. Put the old vs new pairs that differ on one sheet, `p86\cap\t11l_diffs.png`.
+
+### C · P8.5's open reds (each at its lowest owner)
+Rerun each alone in the main tree first. Sort each red as: a real bug (fix the code), a stale check (update it to its call and name the call; **never loosen a tolerance or delete a check**), or load (green alone twice).
+1. **test9z [bubble]:** the tip's bubble is up to 8.4 px from the head during a hop, against 4 px (6.8 px at rest when measured afresh). The bubble must follow the head bone's projected point every frame, not the figure's box. **[seek]** went red once: rerun it.
+2. **test9sc, two states (the glint, the ring):** the tip's bubble partly covers the edge lean's tap target (`.az-hit`). The tip placer must keep the bubble off it.
+3. **test11w [tap]:** the click on the Arched gate is red every time, though the world code is unchanged since it was green. Find what moved (a layer over it, the mascot's new hit area, the panel).
+4. **test9ea:** "The start" shows no focus, and the file takes 595 s (the limit is 300 s). Fix the focus. Then find what makes it slow.
+5. **test9f:** the long-press check.
+6. **test9ja:** the ghost finger on Before / After (the card's cue was not shown in time). Check it against call 100 d: the before-and-after is a Request now.
+7. **test9db:** its ladder-row demos timed out under load. Rerun alone. If they are slow alone, make them faster, not the timeout longer.
+8. **test11w [draw]:** went red under load in P8.5's final pass. Rerun alone.
 
 **Out of this round:**
 - voice renders and new sounds;
 - new gestures;
 - Unity;
-- the FULL tier (the Architect reruns only the red files after this round).
+- the FULL tier.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (send changes in the report; the Architect edits it), `LANG_MOTION_MAP.md`, `COMPONENT_MAP.md`, `STATE_MAP.md`, `VOICE_MAP.md`.
@@ -93,24 +79,24 @@ GATE: Lab.
 **Setup:**
 - `python build.py` must show every check at 0.
 - **No git writes** of any kind. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p85\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p86\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
-WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet). One may sort the reds by reading the checks and the calls before you rerun anything.
-- **Budget:** one round. If it runs low, stop at a green point, write `p85\HANDOFF.md` with the reds table so far, and say what is left.
+WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
+- **Budget:** one round. If it runs low, stop at a green point, write `p86\HANDOFF.md` with what is left.
 
 WHAT (acceptance):
-1. **Call 102's three items** are built, with prints.
-2. **Every one of the 31 files is green when run alone,** or red only for the missing recordings, with the counts for the developer.
-3. **The reds table,** each red with its sort and its call.
-4. **The merge plan's "P8.5 done"** and the tracker.
+1. `azu_tile` is gone, with no reference left.
+2. **test11l is green** on its new base, and every recorded difference is a named intended change.
+3. **Every file in C is green when run alone,** or its red is sorted, explained and named as open.
+4. **The merge plan's "P8.6 done"** and the tracker.
 
 TESTS. One run at a time, each alone:
-- the round's own A checks, added to the Azu file they belong to (test12k for the director's size and the wave; test12m for the panel's avatar), with MUTATE;
-- **the 31 files from `reds.txt`,** in one background script, one at a time;
+- test11l, test8w;
+- **the files in C,** in one background script, one at a time;
 - test12k-test12n;
 - **the full self-test once,** with its time and peaks.
 
@@ -118,12 +104,11 @@ Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed and deleted;
 - the prints' paths;
-- the reds table;
-- the voice counts (set × language: lines missing, the round that added them);
+- the reds table: file, check, sort, what changed, its call;
 - the test counts, and the self-test's time and peaks;
 - EDITOR_INDEX changes;
 - the decisions, each with its options and your recommendation;
-- the questions for the developer (the render first, with its counts);
+- the questions for the developer;
 - anything open;
 - the round's time;
 - one commit message.
