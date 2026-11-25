@@ -19,96 +19,168 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- merge P8.6 (azu_tile out, test11l's new base, P8.5's open reds), proj_guides\_4.2_Lab_Merge_Plan.md`
+## `And now: Lab round -- P9.0 the tour on the wall, v0 (calls 106, 108), proj_guides\_4.3_Tour_In_The_World_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P8.5 is done** (d67f014; call 104).
-- **The developer made call 105. Read it:**
-  - (a) the 56 ladder lines are rendered (the Architect did it: 28 a set, both Azure sets now 601 of 601);
-  - (b) the panel's avatar stays as built;
-  - (c) `azu_tile.glb` is deleted;
-  - (d) test11l's base is re-recorded to today's design.
-- **What P8.5 left open:** its report's "Anything open", repeated in B below.
+- **P8.6 is done** (3464976; call 107).
+- **The developer made two calls. Read both:**
+  - **Call 106** sets the base of the world tour, on the study `proj_guides/_4.3_Tour_In_The_World_Study.md`:
+    - Tour plays on the wall;
+    - the balloon has its position in the world and its size on the screen, with a spring and a leash;
+    - past the leash, the string lets go;
+    - lowering the phone gives the rest view;
+    - world stages come from each block kind.
+  - **Call 108:** test9ea's cut, and the reds that fold into this round.
+- **Read the study's §4 (a), (b), (e), (f), (g) and §8 before you start.** This round is §8's P9.0. The study names each piece's Unity path; keep them.
+- **Still open, so build the study's recommended default as provisional and show it on the print:**
+  - Q6, where the words go: (a) in the balloon, 2 lines at most, moving to the teleprompter at text L and up.
+  - Q10, Azu in the world: (a) on a ledge by the place, and the edge lean when away.
 
 **The PC (call 77 c):** this is a 16 GB laptop.
 - One heavy process at a time.
-- Every self-test goes through `tests/runtest8.ps1`.
 - Free memory over ~3 GB and the CPU under ~40 % before each timed run.
-- Run a rerun of several files as ONE background script, one file at a time, with the lock file `rerun.sh` keeps. Never two at once.
+- Run a rerun of several files as ONE background script, one file at a time, with the lock file. Never two at once.
 - Before each run, check for stray node, Edge or bash test processes.
+- Every self-test goes through `tests/runtest8.ps1`. There is no self-test this round.
 
-### A · azu_tile out (call 105 c)
-1. **Delete `proj_guides/mascote/3d/azu_tile.glb`.**
-   - Delete `azu_tile.blend` and `tile_face.png` too, only if nothing else reads them. Say which you deleted and why.
-2. **Clean up the references:**
-   - `rig_meshy.py`'s `thumbs()` default: drop the tile entry;
-   - `_3.7_Mascot_Pipeline_Study.md` §169: say it was removed in call 105;
-   - any Lab or test mention.
-3. Delete the files on disk only (no `git rm`). The Architect stages the deletions.
+### A · The balloon (study A1-A3, A6, A7)
+1. **On tap's tag gets a "Playing" state on the wall.** It is the same panel component, not a new one.
+   - It sits beside the place on its free side (the labels solver) and never covers the place's region.
+   - Its position comes from the wall; its size is in pt (constant on screen, as the markers are). It billboards.
+2. **The string:** the existing needle becomes a soft string with a sag, and thins as it stretches.
+3. **Three sizes, Bead / Caption / Panel**, chosen by the step's stage:
+   - the wall acts → Bead;
+   - the guide tells → Caption (2 lines at most);
+   - the step asks → Panel (the block's compact form, at most 60 % of the screen's height).
+   - A tap goes up one size. The size changes only between sentences.
+   - Premium is paper; Playful is a sticker with a ribbon string. Opaque in AR.
+4. **The spring and the leash on the wall plane:**
+   - The balloon moves only once the place leaves a dead zone (the middle 60 %).
+   - It moves on a critically damped spring (0.3-0.4 s, no wobble; one soft overshoot in Fun).
+   - It goes up to the leash: metres on the wall, defaulting to about 25° of turn from the standing spot, the row showing both ("1.2 m ≈ 25°").
+   - Under Reduce Motion it fades to its new place (0.2 s).
+   - Write it as a pure rule (`BalloonLeashRule`) with its own Node test.
+5. **The controls stay in the dock's Mini.** "Words during a tour" (`D.guide.tourWords`) gains "In the balloon"; only one of the balloon or the teleprompter shows the words at a time.
+6. **The Editor:**
+   - the tag looks (Marker Config) gain the Playing state per look;
+   - the sizes and the spring are global tokens in App;
+   - the leash goes in Places › The wall beside the standing spots;
+   - the size per stage is a table in Guide › 2 The tour › In the world.
+   - No per-field override buttons. Each row has its ▸ demo.
 
-### B · test11l's new base (call 105 d)
-1. **Re-record the 48-combination base** with the test's own record mode (read `tests/README.md`).
-2. **Look at every changed image against the old one before you keep it.** Each difference must be one of P7-P8's intended changes:
-   - the nav labels at 500 and the tight bar (calls 91 a, 93 a);
-   - the mascot's still picture replacing the 2D drawing (call 93 b);
-   - the psst bubble in the kit (call 97 c).
-   - **Anything else is a bug:** fix it, never record it.
-3. Put the old vs new pairs that differ on one sheet, `p86\cap\t11l_diffs.png`.
+### B · Tour from On tap, and the card (study G1-G5)
+1. **"Where the tour plays: On the wall / In the card"** in Guide › 2, default On the wall when the camera is on.
+   - `doAction("tour")` gets that stage.
+   - Story still opens the card.
+   - Without the camera, the tour plays on the rest view of the wall's photo.
+2. **⤢ on the balloon** morphs it into the card at Half, at the same step. The tour goes on there as today.
+3. **"Back to the wall"** in the card during a tour brings the balloon back at the current step.
+4. **The end:** the balloon becomes the What next? panel (the existing sections in the Panel size).
+5. **The full card is always one tap away.** A card-only kind shows "More in the card" in the balloon.
 
-### C · P8.5's open reds (each at its lowest owner)
-Rerun each alone in the main tree first. Sort each red as: a real bug (fix the code), a stale check (update it to its call and name the call; **never loosen a tolerance or delete a check**), or load (green alone twice).
-1. **test9z [bubble]:** the tip's bubble is up to 8.4 px from the head during a hop, against 4 px (6.8 px at rest when measured afresh). The bubble must follow the head bone's projected point every frame, not the figure's box. **[seek]** went red once: rerun it.
-2. **test9sc, two states (the glint, the ring):** the tip's bubble partly covers the edge lean's tap target (`.az-hit`). The tip placer must keep the bubble off it.
-3. **test11w [tap]:** the click on the Arched gate is red every time, though the world code is unchanged since it was green. Find what moved (a layer over it, the mascot's new hit area, the panel).
-4. **test9ea:** "The start" shows no focus, and the file takes 595 s (the limit is 300 s). Fix the focus. Then find what makes it slow.
-5. **test9f:** the long-press check.
-6. **test9ja:** the ghost finger on Before / After (the card's cue was not shown in time). Check it against call 100 d: the before-and-after is a Request now.
-7. **test9db:** its ladder-row demos timed out under load. Rerun alone. If they are slow alone, make them faster, not the timeout longer.
-8. **test11w [draw]:** went red under load in P8.5's final pass. Rerun alone.
+### C · Three kinds on the wall (study §4.b; call 106 d)
+1. **Each block kind declares its stage once:** a default stage plus the allowed ones, a code declaration in the kind's own module. Detail Card › 3 shows it as each kind's "In the world" row, with its ▸ demo on the wall.
+2. **Build three kinds:**
+   - **Quick facts pinned on the wall (new):** each fact a chip with a leader line to the part it names, falling back to the balloon when no part is named.
+   - **Before / After on the wall:** Compare's existing source "The tiles on the wall".
+   - **3D standing:** exists; wire it to the stage.
+   - Every other kind plays in the Caption.
+3. **Places › POI › Guide script:** each step shows its stage as a passive line ("On the wall · from its kind"), with the step's choice in the same Where row as the Gesture row. Where a region role is missing, the step falls back one stage quieter and its line says so.
+
+### D · Azu on the wall (study E1, E3; provisional per Q10)
+1. **The tour starts with Azu's hop onto a ledge by the place** (the region's foot), using the walker's wall host (`mascot/walk.js`). He is never under 64 pt on screen and never inside the region's box.
+2. **He looks at the told part and points**, using the existing director and its rules.
+3. **When the place is away:** the existing edge lean on the place's side, pointing back, plus the existing ladder.
+4. **Reduce Motion:** he appears, no hop. **Mascot Off:** the Bead only.
+
+### E · Look-away and the rest view (study F1, F3, F4)
+1. **`LookAwayRule`:** a pure rule with a Node test, five states (In view, Edging, Away, Lowered, Lost), as in the study's table.
+   - **Away:** the string lets go and a Bead docks at the screen's edge with an arrow, shrinking as the place nears.
+   - A voice-only step goes on; a step that needs the wall (derived from its stage, never a switch) waits at its sentence's end and asks with the ladder.
+   - **Return:** the string ties again and the step resumes from its sentence (`G.resumeAt`).
+2. **The rest view:** a still of the wall at the place's pose (the reference photo in the Lab), with every overlay still playing on it.
+   - It starts when the phone is lowered; the dock gets a Rest button.
+   - The preview bar gets a developer-only "Lower the phone" switch.
+3. **App › Policy › Comfort, as global values:**
+   - the dead zone;
+   - the grace before Away (1 s);
+   - the tilt for Lowered (45°);
+   - the longest phone-up time (45 s);
+   - "Lowering the phone: Rest view / Pause the tour".
+
+### F · The open reds (call 108; each at its lowest owner)
+1. **test9ea:** apply call 85 d's cut, one row pressed per foldout in 4 · Guidance. Keep the every-row-declares-a-demo check. It must finish under 300 s.
+2. **test8w [mouth]:** red alone on b3a1ba6 too. After `azMouth("A")` and 300 ms, Open reads about 0.001. Find what closes the mouth (the loudness driver, the paused tour, the decay) and sort it: a bug fixed, or a stale check updated to its call. **Never loosen a tolerance.**
+3. **test9ja's ghost finger on Before / After:** dump the finger's state inside the file's sequence at the moment the cue shows, find why it is not seen, and fix it.
+
+### G · Tests and the print
+1. **Hand tests in Ask Azu's console**, each pressing the real controls the developer presses: `tw_start`, `tw_leash`, `tw_away`, `tw_lower`, `tw_card`.
+2. **A new feature test file for the world tour,** with a MUTATE that turns its checks red, plus the Node tests of the two pure rules.
+3. **The print, `p90\cap\tw_sheet.png`,** Premium / Playful × light / dark, plus text L:
+   - the balloon's three sizes;
+   - the string at rest and stretched;
+   - the docked Bead with its arrow;
+   - Azu on the ledge;
+   - Quick facts pinned on the wall;
+   - the rest view.
+   - The look is provisional until the developer has seen this sheet.
 
 **Out of this round:**
-- voice renders and new sounds;
-- new gestures;
+- the earthquake and every special scene;
+- the step's On the wall row (P9.1);
+- the flip tile and the other kinds' stages;
+- new voice lines and renders (list any new line, and render nothing);
+- new models;
 - Unity;
 - the FULL tier.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
 - **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (send changes in the report; the Architect edits it), `LANG_MOTION_MAP.md`, `COMPONENT_MAP.md`, `STATE_MAP.md`, `VOICE_MAP.md`.
+- **The Editor rules:**
+  - options inside the element they configure;
+  - no summary tables;
+  - no per-field override buttons;
+  - help text that names no specific app;
+  - Azu's words warm, never "Now + block name".
 
 **Setup:**
 - `python build.py` must show every check at 0.
 - **No git writes** of any kind. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p86\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p90\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
 WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
-- **Budget:** one round. If it runs low, stop at a green point, write `p86\HANDOFF.md` with what is left.
+- **Budget:** one round. If it runs low, stop at a green point and write `p90\HANDOFF.md` with what is left. A to E come first, then F.
 
 WHAT (acceptance):
-1. `azu_tile` is gone, with no reference left.
-2. **test11l is green** on its new base, and every recorded difference is a named intended change.
-3. **Every file in C is green when run alone,** or its red is sorted, explained and named as open.
-4. **The merge plan's "P8.6 done"** and the tracker.
+1. **Tour from On tap plays on the wall:** the balloon with three sizes, the spring, the leash and the string; ⤢ to the card and back at the same step.
+2. **Three kinds** use their declared stage, and each kind shows its "In the world" row.
+3. **Azu on the ledge**, and the edge lean when away.
+4. **Look-away and the rest view** work from the preview bar's switch and the Rest button.
+5. **The five hand-test scenes** pass from the console.
+6. **test9ea is under 300 s; test8w [mouth] and test9ja's finger are sorted.**
+7. **The print sheet is made,** and the merge plan has "P9.0 done" and the tracker.
 
-TESTS. One run at a time, each alone:
-- test11l, test8w;
-- **the files in C,** in one background script, one at a time;
-- test12k-test12n;
-- **the full self-test once,** with its time and peaks.
+TESTS. One run at a time, each alone (feature tests only, about 5-15 min each; no self-test this round):
+- the new world-tour file and the two rules' Node tests;
+- test8w, test9ea, test9ja;
+- the files of the modules you change that cover On tap, the card's stops and the tour: name them in the report;
+- test11l. If its base changes, every difference must be a named call; anything else is a bug.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
-- the files changed and deleted;
+- the files changed;
 - the prints' paths;
 - the reds table: file, check, sort, what changed, its call;
-- the test counts, and the self-test's time and peaks;
+- the test counts and times;
 - EDITOR_INDEX changes;
 - the decisions, each with its options and your recommendation;
-- the questions for the developer;
+- the questions for the developer (each one says what the feature does first);
+- any new voice lines;
 - anything open;
 - the round's time;
 - one commit message.
