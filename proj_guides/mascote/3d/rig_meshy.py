@@ -747,7 +747,7 @@ def add_clips(name, only=("celebrate", "shrug", "whisper", "sit"), do_export=Tru
 
 
 # ---------- 7. the Lab's picker pictures (thumbs/<id>.png, 192 px, from each exported GLB; run in a fresh file) ----------
-def thumbs(models=(("azu", "azu.glb"), ("tile", "azu_tile.glb"), ("mouse", "mouse.glb"), ("explorer", "explorer.glb"))):
+def thumbs(models=(("azu", "azu.glb"), ("mouse", "mouse.glb"), ("explorer", "explorer.glb"))):
     sc = bpy.context.scene
     eng = [i.identifier for i in bpy.types.RenderSettings.bl_rna.properties['engine'].enum_items]
     sc.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in eng else 'BLENDER_EEVEE_NEXT'

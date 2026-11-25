@@ -1,31 +1,31 @@
-# Plan tracker: Lab round P8.5 (call 102: Azu at Full, the gesture's size, the wave at the start; every red of the FULL tier on 80d9d19)
+# Plan tracker: Lab round P8.6 (call 105: azu_tile out, test11l's new base, P8.5's open reds)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P8.5". HEAD 1fe5327 briefs it. Calls 89-103 (102, 103).
-Scratch: `...scratchpad\p85\`. Runs one at a time (free memory > 3 GB, CPU < 40 % before each). No git writes. Server 8642 stays up.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P8.6". HEAD b3a1ba6 briefs it. Calls 100-105.
+Scratch: `...scratchpad\p86\`. Runs one at a time (free memory > 3 GB, CPU < 40 % before each). No git writes. Server 8642 stays up.
 Out: voice renders, new sounds, new gestures, Unity, the FULL tier.
 
 ## Steps
-- [x] 0. Build at 0; the 31 red files rerun alone on HEAD (one background script, `p85/rerun.sh head`): the "load" candidates.
-- [x] A1. (a) The panel at Full: the tour's change of place fades (no glide, no hop) while the panel covers the figure
-      (`guide/dock.js`); an Expression gesture (not the told part's point) plays on the panel's avatar `.gd-av`: the one live canvas moved
-      there (`mascot/azu3d.js` az3dHost), the still back after it. Unity: the same RenderTexture in the avatar's element.
-- [x] A2. (b) The size while a gesture plays: `D.guide.gestureGrow` {scale 1.25, calm 1.1} (the Expression family's knob, 7.1 › Gestures,
-      its mark); eased in at the start, out at the end, about the feet; never under Reduce Motion; Calm (motion level or liveliness) 1.1;
-      not grown where the grown figure would cover words (counted on the Ribeira Palace's tour). `mascot/expression.js`, `azu3d.js`.
-- [x] A3. (c) The wave at the tour's start arrives with its words (`ctx.arrive`), decided before the first words show.
-- [x] A4. THE LOOK: point / wave / think / shrug at 64 px and grown (explorer, soldier); the panel at Full with the avatar's shrug and
-      celebrate. Prints in `p85/cap`.
-- [x] A5. Tests: test12k [size] [wave]; test12m [avatar]; MUTATE.
-- [x] B1. Stale checks updated to their calls (clips, 9r keys, 9g rows, 9x foldouts, 10g count, 11v kinds and copy, 11l base, 9ja hop,
-      9f / 9g tip waits, 8q, 11g), each naming its call; real bugs fixed in src (9x ladder rows' demo / help, the clip report's
-      "seven", gd4_how's wait, the contrast token, the Sonia · Raquel pick crash).
-- [x] B2. The edge lean's hit area: 44 × 44 inside the phone (`.az-hit`), g15lib's [44 px] / [inside] count it (calls 95-96).
-- [x] B3. Voice: `export_script.js`; the missing lines counted per set × language and their round; nothing rendered.
-- [x] B4. The 31 files rerun alone (one background script); load ones twice.
-- [x] C. test12k-test12n; the full self-test once (time, peaks); the maps; the merge plan's "P8.5 done"; HANDOFF if short.
+- [x] 0. Build at 0.
+- [x] A. azu_tile out: `azu_tile.glb`, `azu_tile.blend`, `tile_face.png`, `thumbs/tile.png` deleted (nothing else reads them);
+      `rig_meshy.py` thumbs() default without the tile; `_3.7` §10 / §11 say it was removed in call 105.
+- [x] B1. A copy of the base's commit (07f8d84) on 8644 signs 48 of 48 as `test11l_base.json` (with its voicebench); its signature
+      compared piece by piece with the tree: only the kit's psst group (97 c, 98) and try -> show (100 d, 101 a) differ.
+- [x] B2. Pixel pairs (main, demo, story, gallery, the kit, the card at Full past the hero; four combinations): the chips' 500 (90 c),
+      the nav labels' 500 (91 a), the model's still (93 b), the psst (97 c); a bug found: the tight bar not applied when the hero
+      shows the bar (`card/hero.js` barAfterHero fits it now; test10z [labels], MUTATE red). Sheet `p86/cap/t11l_diffs.png`.
+- [x] B3. RECORD=1 on the tree (48 of 48 equal to the classified dump); test11l's header names the record.
+- [x] C0. The seven C files rerun alone on the tree (`p86/rerun_head`): red 9z, 9sc, 11w (tap, draw), 9ea (Try row), 9ja (spotlight, B/A); green 9f, 9db.
+- [x] C1. test9z [bubble]: the bubble grows from its tail (transform-origin); the head followed by its bone; [seek] rerun.
+- [x] C2. test9sc: the edge lean's hit square steps clear of the tip's bubble (`mascot/placement.js` azHitPlace).
+- [x] C3. test11w [tap]: the live 3D canvas took taps past its host (`canvas.az3d{pointer-events:none}`); [draw] both modes at one frame time.
+- [x] C4. test9ea: the ladder's row is Try (P8.5); The start's foldout opened from closed; 394 s (440 s of 488 in the Guidance row presses).
+- [x] C5. test9f long press: wait for the tip's landing (tipPlaced) as the swipe does (green alone in C0).
+- [x] C6. test9ja: Spotlight measured after landing; B/A cue shows (cuePlace re-checks); the finger in the file's sequence OPEN.
+- [x] C7. test9db green alone; test11w [draw] at one frame time.
+- [x] D. Tests each alone: test11l, test8w, the C files (one background script), test12k-test12n, the full self-test once.
+- [x] E. Maps, the merge plan's "P8.6 done", the report.
 
 ## State
-- A built and looked at (`p85/cap/sheet_size.png`, `sheet_panel.png`, `avatars_x4.png`); test12k 24/0, test12m 17/0, MUTATE red (wave, size, avatar).
-- B: fixes in the tree; `export_script.js` run (601 lines); the 28 missing lines a set are P8.3's ladder lines (d6d1548).
-- One rerun loop at a time (`p85/rerun.sh` now holds a lock: `p85/RERUN_RUNNING`); after3 is the reliable one (after1/after2 overlapped).
-- Self-test bad=0 (ok=3051) in 8.2 min, peaks 736 / 633 / 487 / 975 MB. Open reds listed in the merge plan's call 104.
+- Paused by the Architect mid after1 (test9f / test9ea killed); after1 so far: 9sc 110/0, 11w 28/0, 9z 22/0, 9ja 49/1 (B/A).
+- Build at 0 after A/B. test10z 14/0 ([labels] new), MUTATE 6 red.
+- Final: all files green alone but test9ja's B/A finger; self-test bad=0 (ok=3051) 14.8 min, peaks 572/445/666/1011 MB. Merge plan call 107.

@@ -56,7 +56,9 @@ const { chromium, labUrl } = require('./pw');
   ok('[draw] the outline\'s own pick of the quiet look takes the ink off it (the night facade under it shows), its pick back puts it back', !inky(quiet[0]) && inky(quiet[1]), quiet);
   const labelAt = await J('(function(){var p=D.wall.pois[0],s=worldToScreen(p.pos.x,p.pos.y);return[s.x,s.y+33]})()');
   const ld = [];
-  for (const m of ['light', 'dark']) { await prof('premium', m); await W(300); ld.push(await J(`(function(){worldDraw(performance.now()/1000);return[${PIX}(${knot.sx},${knot.sy}),${PIX}(${labelAt[0]},${labelAt[1]})]})()`)) }
+  /* both modes drawn at the same frame time: the outline's look moves in time (its ink sampled 1.3 s apart differs by 19 levels in one mode) */
+  const tDraw = await R('performance.now()/1000');
+  for (const m of ['light', 'dark']) { await prof('premium', m); await W(300); ld.push(await J(`(function(){worldDraw(${tDraw});return[${PIX}(${knot.sx},${knot.sy}),${PIX}(${labelAt[0]},${labelAt[1]})]})()`)) }
   ok('[draw] the region ink is the same in light and dark (the wall does not change); the label chip follows the theme', [0, 1, 2].every(i => Math.abs(ld[0][0][i] - ld[1][0][i]) <= 3) && Math.abs(ld[0][1][0] - ld[1][1][0]) > 80, ld);
   await prof('premium', 'light', 'reduced'); await W(300);
   const red = await J('D.wall.pois.map(function(p){return[placeLook(p,"point").fx.form].concat(p.world.shapes.map(function(sh){return placeLook(p,"region",sh).fx.form}))})');

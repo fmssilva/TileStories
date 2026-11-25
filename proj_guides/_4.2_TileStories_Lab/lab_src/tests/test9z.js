@@ -9,7 +9,9 @@
 // [seek] forward 10 s and back 10 s (real taps) land where the tour's timeline says, across a step, the time shown there; the Mini's back
 //   10 s too.
 // [bubble] Words during a tour = The bubble: its tail on the mascot's head within 4 px on every frame while the mascot walks; a tip's
-//   bubble on the wall goes with the mascot's hop (their offset kept within 4 px).
+//   bubble on the wall goes with the mascot's hop: its tail within 4 px of the head as the head bone carries it (the head's box measured on
+//   the figure at the first frame, then moved with the bone's projected point, Azu3D.state().headAt: P8.6, the brief's C1; the figure's
+//   box itself shifts as the model turns side on at the edge).
 // [teleprompter] during a tour at Mini the words in the strip and in no bubble; the told block's words above its top (the arithmetic);
 //   the line before fading up and out on a new line; Full script (a real tap) opens the whole text.
 // [looks] Light glass (light mode), Aurora and Ink glass (dark mode, The panels in dark mode): every word of the Mini, the open panel and the
@@ -127,9 +129,12 @@ const url = labUrl('#probe');
   const bmax = Math.max(...bw.map(x => x.d)), moved = bw.length ? Math.max(...bw.map(x => x.mt)) - Math.min(...bw.map(x => x.mt)) : 0;
   ok('[bubble] Words during a tour = The bubble: on every frame while the mascot walks to the next step\'s block, the bubble\'s tail is on its head (within 4 px)', bw.length >= 20 && moved > 40 && bmax <= 4, { frames: bw.length, moved, worst: bmax, over4: bw.filter(x => x.d > 4).slice(0, 5) });
   await R(base()); await R('setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderAll(false);D.guidance.kinds.forEach(function(k){k.on=k.id==="app"});""'); await W(500);
-  const hop = JSON.parse(await R(`new Promise(function(res){gdStart(gdItemNow("tapmarker"),"test",{pull:true,ms:60000});var out=[],t0=performance.now();
+  const hop = JSON.parse(await R(`new Promise(function(res){gdStart(gdItemNow("tapmarker"),"test",{pull:true,ms:60000});var out=[],t0=performance.now(),O=null;
     (function f(){var az=ph.querySelector(".azfab"),b=ph.querySelector(".gdbub:not(.gd-out)"),tl=b&&b.querySelector(".gdtail");if(b&&az&&tl&&az.getBoundingClientRect().width>10){var A=gdPR(az),B=gdPR(b),T=gdPR(tl),side=b.dataset.tail,
-        tip=side==="left"?{x:T.l,y:(T.t+T.b)/2}:side==="right"?{x:T.r,y:(T.t+T.b)/2}:side==="down"?{x:(T.l+T.r)/2,y:T.b}:{x:(T.l+T.r)/2,y:T.t},h=(GD_FIG_AT=0,gdHeadOf(gdFigure(az)||A)),dx=Math.max(h.l-tip.x,0,tip.x-h.r),dy=Math.max(h.t-tip.y,0,tip.y-h.b);
+        tip=side==="left"?{x:T.l,y:(T.t+T.b)/2}:side==="right"?{x:T.r,y:(T.t+T.b)/2}:side==="down"?{x:(T.l+T.r)/2,y:T.b}:{x:(T.l+T.r)/2,y:T.t},
+          cv=Azu3D.canvas(),ha=Azu3D.state().headAt,C=cv&&az.contains(cv)&&ha?gdPR(cv):null,P=C?{x:C.l+ha.x*(C.r-C.l),y:C.t+ha.y*(C.b-C.t)}:null,h;
+        if(P&&!O){var H0=(GD_FIG_AT=0,gdHeadOf(gdFigure(az)||A));O={l:H0.l-P.x,t:H0.t-P.y,r:H0.r-P.x,b:H0.b-P.y}}
+        h=P&&O?{l:P.x+O.l,t:P.y+O.t,r:P.x+O.r,b:P.y+O.b}:(GD_FIG_AT=0,gdHeadOf(gdFigure(az)||A));var dx=Math.max(h.l-tip.x,0,tip.x-h.r),dy=Math.max(h.t-tip.y,0,tip.y-h.b);
         out.push({d:Math.round(Math.hypot(dx,dy)*10)/10,ax:A.l,ay:A.t,bl:B.l,bt:B.t,bw:B.r-B.l,bh:B.b-B.t,side:side})}if(performance.now()-t0<900)requestAnimationFrame(f);else res(JSON.stringify(out))})()})`));
   const hl = hop[hop.length - 1] || {}, inside = s => s.bl > 12.5 && s.bt > 44.5 && s.bl + s.bw < 390 - 12.5 && s.bt + s.bh < 844 - 12.5;
   const hopMoved = hop.length ? Math.hypot(hop[0].ax - hl.ax, hop[0].ay - hl.ay) : 0, ins = hop.filter(inside), dmax = ins.length ? Math.max(...ins.map(s => s.d)) : null;

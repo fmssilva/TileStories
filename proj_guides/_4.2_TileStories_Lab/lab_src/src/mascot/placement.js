@@ -64,13 +64,17 @@ function azSitSpot(edge,words,w,h,fig,arm,o){o=o||{};var gap=o.gap==null?AZ_SIT_
    carries a hit area (.az-hit, mascot/play.css) at least the touch target (--ts-touch-target) square, wholly inside the phone, its outer
    side on the phone's edge and grown inward from the figure's part in view, level with the figure's middle. Elsewhere the host's own
    box is its target. Unity: the figure's RawImage keeps its rect; a transparent Button child (raycast target) clamped inside the safe
-   area */
+   area. A tip's bubble opens beside the head, over the inward part of that square (the figure's part in view is narrower than the touch
+   target): the square then steps below the bubble (above it when the phone has no room below), so the bubble never covers it and its
+   tail stays on the head. Unity: the Button child's anchoredPosition from the bubble's rect */
 function azHitPlace(h){if(!h||!h.isConnected)return;var x=h.querySelector(":scope > .az-hit"),pl=h.dataset.azPlace||"";
   if(!/^edge-/.test(pl)){if(x)x.remove();return}
   if(!x){x=document.createElement("i");x.className="az-hit";x.setAttribute("aria-hidden","true");h.appendChild(x)}
   var r=gdPR(h),W=ph.offsetWidth,T=parseFloat(themeVar("--ts-touch-target"))||48,l=Math.max(0,r.l),rt=Math.min(W,r.r),w=Math.max(T,rt-l),ht=Math.max(T,r.b-r.t),cy=(r.t+r.b)/2;
   if(pl==="edge-right")l=rt-w;else rt=l+w;
-  x.style.left=Math.round(l-r.l)+"px";x.style.width=Math.round(w)+"px";x.style.top=Math.round(cy-ht/2-r.t)+"px";x.style.height=Math.round(ht)+"px"}
+  var t=cy-ht/2,bub=ph.querySelector(".gdbub:not(.gd-out)");
+  if(bub){var B=gdPR(bub),H=ph.offsetHeight;if(gdOver({l:l,t:t,r:l+w,b:t+ht},B)>0)t=B.b+2+ht<=H?B.b+2:B.t-2-ht>=0?B.t-2-ht:t}
+  x.style.left=Math.round(l-r.l)+"px";x.style.width=Math.round(w)+"px";x.style.top=Math.round(t-r.t)+"px";x.style.height=Math.round(ht)+"px"}
 setInterval(function(){ph.querySelectorAll(".mascot,.azfab").forEach(azHitPlace)},150);
 
 /* ----- the hop over ----- */

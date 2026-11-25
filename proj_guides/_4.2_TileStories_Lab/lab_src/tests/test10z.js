@@ -12,10 +12,13 @@
 //   centre still lands on it), the visible back disc 36 (call 22 N1's S size; I14).
 // [clear] at Half and Full, at every scroll, nothing floating (the ✦, the mascot, the Locate pin, the sticky action) covers the card's
 //   words above the bar (I6): the words visible are those above the foot band.
+// [labels] the nav bar's labels never closer than --ts-navbar-gap (tight where they cannot keep it) when the hero shows the bar
+//   (calls 91 a, 93 a; card/hero.js barAfterHero fits it, P8.6), Premium and Playful x EN / PT x text M / L.
 // [dev-only] the "Test · not in the app" tile (I7) is absent in the visitor's view (a fresh page; another tab) and present in the Editor's
 //   (Detail Card › 4.0 Test › Tile on every card On, by a real click).
 // MUTATE=1: the bar paints a literal ground, the Section opener's foldout moves to 4.2 and the Block frame's loses its demo, the icon
-//   buttons lose their 48 pt target, the foot band is gone, and the tile ignores the tab: every check turns red.
+//   buttons lose their 48 pt target, the foot band is gone, the tile ignores the tab, and the hero shows the bar without fitting it: every
+//   check turns red.
 const { chromium, labUrl } = require('./pw');
 const { bar, barSel, barGroup, barPressed, barNote } = require('./bar');
 const url = labUrl('#probe');
@@ -147,6 +150,24 @@ const url = labUrl('#probe');
     const o = JSON.parse(r); if (o.length) over.push(`${stop}@${y}: ${o.join('; ')}`);
   }
   ok('[clear] at Half and Full, at every scroll (7 each), nothing floating (the ✦, the mascot, the Locate pin, the sticky action) covers the card\'s words above the bar (I6)', over.length === 0, over.slice(0, 6));
+
+  // ---------- [labels] ----------
+  /* the nav bar's labels never touch (calls 91 a, 93 a): wherever the bar comes into view it is fitted; here the hero shows it
+     (card/hero.js barAfterHero, as #pshot's captures do and a landscape hero's redraw: the card past the hero before any scroll event),
+     Playful and Premium x EN / PT x text M / L */
+  if (M) { await R(`barAfterHero=function(){var nb=document.getElementById("navbar"),hero=scr.querySelector(".hero");if(nb&&hero&&scr.scrollTop>hero.offsetHeight-140)nb.style.display=""};""`); console.log('MUTATION: the hero shows the bar without fitting it'); }
+  const lab = [];
+  for (const st of ['premium', 'playful']) for (const lg of ['en', 'pt']) for (const tx of ['m', 'l']) {
+    const r = JSON.parse(await R(`closeOverlays();var pf=P.profile;pf.style="${st}";pf.lang="${lg}";pf.text="${tx}";emit("profileChanged","test");goScreen("main",{stop:"full"});scr.scrollTop=0;renderPhone(false);
+      scr.scrollTop=900;barAfterHero();var nb=document.getElementById("navbar"),L=[].filter.call(nb.querySelectorAll(".ts-navbar__label"),function(e){return e.getClientRects().length}),m=1e9;
+      for(var i=1;i<L.length;i++)m=Math.min(m,L[i].getBoundingClientRect().left-L[i-1].getBoundingClientRect().right);
+      JSON.stringify({k:"${st}|${lg}|${tx}",shown:!!nb.getClientRects().length,gap:Math.round(m*10)/10,want:parseFloat(getComputedStyle(nb).columnGap)||0,tight:nb.classList.contains("ts-navbar--tight"),fs:L[0]?getComputedStyle(L[0]).fontSize:""})`));
+    lab.push(r);
+  }
+  await R('var pf=P.profile;pf.style="premium";pf.lang="en";pf.text="phone";emit("profileChanged","test");scr.scrollTop=0;renderPhone(false);""');
+  const bad = lab.filter(x => !x.shown || x.gap < x.want - 0.5);
+  ok('[labels] the nav bar shown by the hero (barAfterHero) keeps --ts-navbar-gap between its labels (tight, labels at the 13 px floor, where they cannot: PT at L, Playful PT at M), Premium and Playful x EN / PT x text M / L (calls 91 a, 93 a)',
+    bad.length === 0 && lab.filter(x => x.tight).map(x => x.k).join(',') === 'premium|pt|l,playful|pt|m,playful|pt|l', { bad, tight: lab.filter(x => x.tight).map(x => x.k + ' ' + x.fs + ' ' + x.gap) });
 
   ok('no page error', errs.length === 0, errs.slice(0, 3));
   console.log('TIME ' + Math.round((Date.now() - T0) / 1000) + ' s');

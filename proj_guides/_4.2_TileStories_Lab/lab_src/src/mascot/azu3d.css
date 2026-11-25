@@ -6,6 +6,10 @@
 /* the live 3D Azu as the tips' figure (P8.0, beside the ✦): drawn at the tour figure's size (64 px, above), so the figure is as tall as
    its still; centred on the figure's box, its foot on the box's foot (the box keeps its size: the layout and the tap) */
 .azfab canvas.az3d{position:absolute;left:50%;bottom:0;width:calc(64px*var(--azs,1));height:calc(64px*var(--azs,1));translate:-50% 0;transform-origin:50% var(--az-feet,92%)}
+/* the live canvas is drawn wider than its host (its transparent margins, and grown while a gesture plays): it takes no tap, as the still
+   (.azstill) takes none; the host's box (and the edge lean's .az-hit) is the tap target, so a place's point beside Azu stays tappable.
+   Unity: the RawImage's raycastTarget off, the Button on the host */
+canvas.az3d{pointer-events:none}
 /* call 102 a: the live canvas in the guide panel's avatar at Full while an Expression gesture plays: framed on the head, the shoulders
    and the arms (the canvas drawn larger than the round box, which clips it), so the gesture reads at the avatar's size */
 .gd-av canvas.az3d{display:block;flex:none;width:125%;height:125%;max-width:none;margin-top:22%}

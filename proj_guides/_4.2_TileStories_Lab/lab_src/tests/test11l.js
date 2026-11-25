@@ -26,6 +26,11 @@
 //   Recorded again in P6.5 on its tree (the core run on 512b6ea found all 48 changed): P6.0-P6.5's intended changes are every block
 //   kind's new preview (each family designed anew on the components: the About, Stories, Visit, Play, Community, Media, Guides and AR
 //   blocks), the Story's Open Row back for a story not half read, Compare Points' names from world/places.js, in every combination.
+//   Recorded again in P8.6 on its tree (call 105 d), over P6.7's base (07f8d84, which a copy of that commit signs 48 of 48): its signature
+//   compared piece by piece differs in two places only, both P7-P8's intended changes in all 48: the kit's psst bubble group (calls 97 c, 98)
+//   and the try steps made Requests (a step's does try -> show: g2, g6, g9, the card tour's d4, r6, d11, d17; calls 100 d, 101 a). The
+//   pixels outside the signature (the chips' and nav labels' 500, calls 90 c, 91 a; the tight bar, 93 a; the model's still, 93 b) were
+//   looked at pair by pair (the round's t11l_diffs.png).
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');

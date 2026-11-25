@@ -48,8 +48,10 @@ function cuePlace(id){setOverlay("settings",false);if(G.on)stopTour();
   goScreen("main",{stop:"full"});renderPhone(false);var sel={navbar:null,ba:"[data-compare]",strip:".el-car,.hstrip",term:".gterm"}[id],el=sel&&scr.querySelector(sel);
   if(sel&&!el){goScreen("story");renderPhone(false);el=scr.querySelector(sel)}
   var go=function(){var e=sel&&scr.querySelector(sel);scr.scrollTop=e?e.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-140:scr.querySelector(".hero").offsetHeight+60};
-  /* and once the sheet and the hero have settled at their stop (650 ms), again if it moved out of view */
-  go();clearTimeout(G.cuePlaceT);G.cuePlaceT=setTimeout(function(){var e=sel&&scr.querySelector(sel);if(e&&!inView(e))go()},700)}
+  /* and once the sheet and the hero have settled at their stop (650 ms), again if it moved out of view; then while the card's late
+     parts still change its height (pictures, the media frames: the Before / After was found 684 px under the fold 1.5 s after a
+     single re-check), at 1.2 s and 2 s; never once its cue shows (a scroll ends a cue, and its ghost finger with it) */
+  go();clearTimeout(G.cuePlaceT);var n=0,again=function(){var e=sel&&scr.querySelector(sel);if(G.gd.cur&&G.gd.cur.item.about===id)return;if(e&&!inView(e))go();if(++n<3)G.cuePlaceT=setTimeout(again,[500,800][n-1])};G.cuePlaceT=setTimeout(again,700)}
 
 /* ----- the Editor: Demo card as one component; Card Controls > Hints after the Locate Button, a view of Guidance's data ----- */
 function cueShowsWords(it){var g=gdGroupById("card");return g&&!g.on?"Off (all the hints)":!it.on?"Off":it.shows==="card"?"Every card":"Once a visit"}

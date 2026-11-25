@@ -291,7 +291,8 @@ What each test file in this folder checks, by the modules it covers. How to run 
   `tests/test9z.js` checks [highlighter] one painter for the bubble, the teleprompter, the panel and the block (a hook count), the glide eased (sampled
   mid-way, between the words, on the in-out curve), the tail's fade, reduced motion; [panel] Open at most half of 844, its words at most 20 px, every
   target 44 px, nothing cut; [seek] ±10 s by real taps across a step, the time shown, the Mini's back 10 s; [bubble] the tail on the walking mascot's
-  head within 4 px, a tip's bubble with the hop; [teleprompter] the words there and in no bubble, the told block above it, the line before fading,
+  head within 4 px, a tip's bubble with the hop (within 4 px of the head as its bone carries it: the head's box measured at the first frame, moved
+  with the bone's projected point); [teleprompter] the words there and in no bubble, the told block above it, the line before fading,
   Full script; [looks] every word 4.5:1 on each look, light and dark, Follows the theme; [what next] the mascot covers nothing; [quiz ask] the
   off-topic answer and the warm after-the-quiz line, EN and PT; [chip] 8 px from its eyebrow; [editor] each of its rows and its ▸. `MUTATE=1` turns
   them red (the glide instant, ±10 s dead, nothing follows, no teleprompter, the theme always Dark, the words 30 px, the mascot on the panel's edge,
@@ -384,7 +385,8 @@ What each test file in this folder checks, by the modules it covers. How to run 
   style and no class but the registry's; [rows] each part's foldout on its index node (4.1, 4.2, 4.6), opened by a real click, rings its part on
   the phone, 1.2's reference rows, no TODO line for a part that is built; [targets] the back button, the page chips, close and settings 48 pt each (a
   real click near the back's edge goes back); [clear] at Half and Full, 7 scrolls each, nothing floating over the words above the bar
-  (I6); [dev-only] the demo tile absent in the visitor's view, present in the Editor's (I7). `MUTATE=1` turns every check red.
+  (I6); [dev-only] the demo tile absent in the visitor's view, present in the Editor's (I7); [labels] the nav bar the hero shows (barAfterHero)
+  keeps `--ts-navbar-gap` between its labels, tight (13 px) for PT at L and Playful PT at M (calls 91 a, 93 a). `MUTATE=1` turns every check red.
 - *The global styles and the blocks* (`core/theme`, `components/media`, `components/surfaces`, `components/type`,
   `card/blocks`, `card/elements`, `card/card-base`, `card/hero`, `card/pages`, `core/base`, `editor/app-tab`, `editor/shell`):
   `tests/test11a.js` (about 55 s): [tokens] each G1-G12 token and role with its approved value in Premium and Playful

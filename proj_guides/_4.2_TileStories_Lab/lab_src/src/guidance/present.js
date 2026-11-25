@@ -135,13 +135,19 @@ function gdPresent(c){gdClearEls();var it=c.item,az=gdMascot();
    same place"): while the mascot hops or walks to its place, its bubble goes with it, each frame, its tail on the head (the bubble at its
    place beside the head at the end, as the solver placed it), kept inside the phone. Unity: the bubble's anchor follows the mascot's head
    Transform projected to the panel each frame */
-/* (the hop's crouch and lean move the head inside the figure: the bubble adds the head bone's own move on the live canvas since the
-   hop began, mascot/azu3d.js's state().headAt) */
-function gdBubFollow(c,az,B,dx,dy,ms){var t0=performance.now(),W=ph.offsetWidth,H=ph.offsetHeight,h0=Azu3D.state().headAt;h0=h0?{x:h0.x,y:h0.y}:null;
-  (function fol(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||G.gd.cur!==c)return;var a=gdMascot()||az,tr=String(getComputedStyle(a).translate||"0px 0px").split(" ").map(parseFloat),x=isFinite(tr[0])?tr[0]:0,y=isFinite(tr[1])?tr[1]:0,end=performance.now()-t0>=ms+40,
-      cv=Azu3D.canvas(),hn=Azu3D.state().headAt;if(!end&&h0&&hn&&cv&&a.contains(cv)){var C=gdPR(cv);x+=(hn.x-h0.x)*(C.r-C.l);y+=(hn.y-h0.y)*(C.b-C.t)}
-      var l=end?B.l:Math.max(GD_GUT,Math.min(W-GD_GUT-b.offsetWidth,B.l+x-dx)),t=end?B.t:Math.max(44,Math.min(H-GD_GUT-b.offsetHeight,B.t+y-dy));
-    b.style.left=Math.round(l)+"px";b.style.top=Math.round(t)+"px";if(!end)requestAnimationFrame(fol)})()}
+/* (P8.6: the bubble follows the head bone's own point, mascot/azu3d.js's state().headAt projected through the live canvas' place on the
+   phone, every frame: the hop's arc, its crouch and lean, the edge lean's turn side on; it keeps the offset it had from that point when
+   placed, and goes on following after the hop until the tip is placed again from where Azu landed (gdPlacedWhen). Where the 3D does not
+   draw, the still's box carries it and it lands on its solved place) */
+function gdHeadPt(az){var cv=Azu3D.canvas(),h=Azu3D.state().headAt;if(!az||!cv||!h||!az.contains(cv))return null;var C=gdPR(cv);return{x:C.l+h.x*(C.r-C.l),y:C.t+h.y*(C.b-C.t)}}
+function gdBubFollow(c,az,B,dx,dy,ms){var t0=performance.now(),W=ph.offsetWidth,H=ph.offsetHeight,p0=null,o0=null;
+  (function fol(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||G.gd.cur!==c||c.placedAt)return;var a=gdMascot()||az,tr=String(getComputedStyle(a).translate||"0px 0px").split(" ").map(parseFloat),x=isFinite(tr[0])?tr[0]:0,y=isFinite(tr[1])?tr[1]:0,
+      past=performance.now()-t0>=ms+40,p=gdHeadPt(a),l,t;
+    /* the bone's point from the first frame the live canvas draws in the host (it moves there as the tip begins) */
+    if(p&&!p0){p0=p;o0={l:B.l+x-dx,t:B.t+y-dy}}if(!p0)p=null;
+    if(p){l=o0.l+p.x-p0.x;t=o0.t+p.y-p0.y}else if(past){l=B.l;t=B.t}else{l=B.l+x-dx;t=B.t+y-dy}
+    l=Math.max(GD_GUT,Math.min(W-GD_GUT-b.offsetWidth,l));t=Math.max(44,Math.min(H-GD_GUT-b.offsetHeight,t));
+    b.style.left=Math.round(l)+"px";b.style.top=Math.round(t)+"px";if(!(past&&!p)&&performance.now()-t0<ms+1700)requestAnimationFrame(fol)})()}
 /* the rings: on a marker it sits in the wall's layer under the markers, so the marker and its name are drawn over it (never covered; a
    redrawn wall gets it back); round the ✦ it sits just under the button's own layer */
 function gdRing(it,pulse){if(it&&it.about==="gbtn"){var q=ph.querySelector(".gdring.gd-rect");if(!q){q=document.createElement("div");q.className="gdring gd-rect"+(pulse?" gd-pulse":"");q.setAttribute("aria-hidden","true");var w0=ph.querySelector(".gbtn-wrap");ph.insertBefore(q,w0||null)}return q}
@@ -194,7 +200,9 @@ function gdPlace(c,first){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||!
   b.style.left=Math.round(best.B.l)+"px";b.style.top=Math.round(best.B.t)+"px";b.dataset.tail=best.tail;b.dataset.side=best.side||"";
   /* the tail: towards Azu, or (Mascot Off) towards the target; none for a plain tip with no target */
   var to=best.head?{x:(best.head.l+best.head.r)/2,y:(best.head.t+best.head.b)/2}:A?{x:(A.l+A.r)/2,y:(A.t+A.b)/2}:best.at||null,tl=b.querySelector(".gdtail"),bh=b.offsetHeight;
-  if(!to){b.dataset.tail="none"}else if(tl){if(best.tail==="down"||best.tail==="up")tl.style.left=Math.round(Math.max(14,Math.min(bw-28,to.x-best.B.l-7)))+"px";else tl.style.top=Math.round(Math.max(10,Math.min(bh-24,to.y-best.B.t-7)))+"px"}
+  if(!to){b.dataset.tail="none"}else if(tl){if(best.tail==="down"||best.tail==="up")tl.style.left=Math.round(Math.max(14,Math.min(bw-28,to.x-best.B.l-7)))+"px";else tl.style.top=Math.round(Math.max(10,Math.min(bh-24,to.y-best.B.t-7)))+"px";
+    /* the bubble grows in from its tail's tip (gdin's scale), so the tail stays on the head from the first frame. Unity: the pivot */
+    var tx=best.tail==="left"?0:best.tail==="right"?bw:(parseFloat(tl.style.left)||0)+7,ty=best.tail==="up"?0:best.tail==="down"?bh:(parseFloat(tl.style.top)||0)+7;b.style.transformOrigin=Math.round(tx)+"px "+Math.round(ty)+"px"}
   var fc=gdFocusNow(it),rg=fc==="ring"&&M?gdRing(it,false):null;
   if(rg&&M&&M.rect){rg.style.left=Math.round(M.rect.l-5)+"px";rg.style.top=Math.round(M.rect.t-5)+"px";rg.style.width=Math.round(M.rect.r-M.rect.l+10)+"px";rg.style.height=Math.round(M.rect.b-M.rect.t+10)+"px"}
   else if(rg&&M){rg.style.left=Math.round(M.x)+"px";rg.style.top=Math.round(M.y)+"px"}

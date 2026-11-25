@@ -237,8 +237,9 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   BEFORE.rows = BEFORE.rows.filter(r => r !== 'Mascot source|D.guide.azuStyle');
   // call 100 d: one way to ask the visitor (a step's Kind); the old Invite to try's switch is the quiz's hint, in A quiz's wait
   BEFORE.rows = BEFORE.rows.map(r => r === 'Shown|D.guide.coach' ? 'Quiz hint|D.guide.coach' : r);
-  // P8.3: 7.1 › Asking the visitor, the insistence ladder (its Stops at, one foldout a rung, Try it) is new
-  BEFORE.rows = BEFORE.rows.concat(['Stops atvaries|D.guide.ladder.stop', 'What happens|', 'At (s)|D.guide.ladder.remind_s', 'Its gesture|', 'Its line here|', 'At (s)|D.guide.ladder.closer_s', 'Its gesture|', 'Its line here|', 'At (s)|D.guide.ladder.knock_s', 'Its gesture|', 'Its line here|', 'Gives up at (s)varies|D.guide.ladder.show_s', 'What happens|', 'Its line here|', 'Try it|']);
+  // P8.3: 7.1 › Asking the visitor, the insistence ladder (its Stops at, one foldout a rung, Try) is new (P8.5, call 104: Try it named Try,
+  // each read-only row its own ▸)
+  BEFORE.rows = BEFORE.rows.concat(['Stops atvaries|D.guide.ladder.stop', 'What happens|', 'At (s)|D.guide.ladder.remind_s', 'Its gesture|', 'Its line here|', 'At (s)|D.guide.ladder.closer_s', 'Its gesture|', 'Its line here|', 'At (s)|D.guide.ladder.knock_s', 'Its gesture|', 'Its line here|', 'Gives up at (s)varies|D.guide.ladder.show_s', 'What happens|', 'Its line here|', 'Try|']);
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');
@@ -251,7 +252,10 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   const fx = [];
   for (const [id, sel] of [['s7dock', '.gblock'], ['s7mascot', '.gblock'], ['gd:g:start', '[data-marker]']]) {
     await R(`ui.tab="guide";ui.level=1;ui.op={gt1:true,gt3:true,gt4:true,"gd:app":true,s7mascot:false};renderEditor();document.body.dataset.lastfocus=""`); await W(200);
-    await R(`var d=ed.querySelector('[data-fo="${id}"]');d.open=true`); await W(500); fx.push([id, await R('document.body.dataset.lastfocus||""')]);
+    /* opened from closed (a foldout already open fires no toggle: the round's reruns found The start sometimes drawn open); was it open is
+       kept with the result */
+    const was = await R(`var d=ed.querySelector('[data-fo="${id}"]');var w=d.open;d.open=false;w`); await W(60);
+    await R(`ed.querySelector('[data-fo="${id}"]').open=true`); await W(500); fx.push([id, await R('document.body.dataset.lastfocus||""'), was ? 'was open' : '']);
   }
   ok('...opening a section shows its part on the phone (FOCUS): Guide panel, Azu (Mascot), The start', fx.every(f => /\|found\|/.test(f[1])), fx);
 

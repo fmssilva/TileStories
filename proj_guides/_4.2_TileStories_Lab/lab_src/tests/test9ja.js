@@ -8,7 +8,7 @@
 // new rules alone on a fake clock. Part B (test9jb.js) presses every button of the item form. Split from test9j.js on 2026-11-09 (level 3
 // after guidance round 10: the one file reached its 600 s kill on a busy machine). MUTATE=1 node test9ja.js runs it with the Spotlight
 // offered on any item and a Delete with no Undo: the checks named [spot] and [undo] turn red.
-const { chromium, labUrl } = require('./pw');
+const { chromium, labUrl, tipPlaced } = require('./pw');
 const { bar } = require('./bar');
 const url = labUrl('#probe');
 (async () => {
@@ -57,7 +57,9 @@ const url = labUrl('#probe');
   const fr = {};
   for (const f of ['none', 'glint', 'ring', 'spotlight']) {
     await fresh(`var it=D.guidance.items.tapmarker;it.focus="${f}";it.essential=${f === 'spotlight'};it.gesture=false;it.dim=0.35;` + show('tapmarker')); await W(350);
-    fr[f] = await R('var sp=ph.querySelector(".gspot.gdspot.on"),g=ph.querySelector(".gdglint i");[!!ph.querySelector(".gdglint"),!!ph.querySelector(".gdring"),!!sp,sp?sp.style.getPropertyValue("--scrim"):"",g?g.getAnimations().length:0,gdOverWords()]');
+    fr[f] = await R('var sp=ph.querySelector(".gspot.gdspot.on"),g=ph.querySelector(".gdglint i");[!!ph.querySelector(".gdglint"),!!ph.querySelector(".gdring"),!!sp,sp?sp.style.getPropertyValue("--scrim"):"",g?g.getAnimations().length:0]');
+    /* the words covered once the tip has landed (call 95: Azu's hop over, the tip placed again; mid-hop the bubble crosses the names) */
+    await tipPlaced(p, 8000, 'tapmarker'); fr[f].push(await R('gdOverWords()'));
   }
   ok('Focus None: no glint, no ring, no spotlight', !fr.none[0] && !fr.none[1] && !fr.none[2], fr.none);
   ok('Focus Glint: the target shines once (a light band sweeping across it), no ring', fr.glint[0] && fr.glint[4] > 0 && !fr.glint[1] && !fr.glint[2], fr.glint);
