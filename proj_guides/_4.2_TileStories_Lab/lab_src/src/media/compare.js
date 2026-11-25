@@ -24,7 +24,7 @@ function compareCfg(c,pointId){var dc=LAB.demoC.before_after||{};c=c||{};
   return{source:c.source||"pictures",before:c.before||dc.before||"media:paco_before_1755",after:c.after||dc.after||"media:paco_gallery_2",blabel:c.blabel||dc.blabel,alabel:c.alabel||dc.alabel,point:pointId||(ui.m&&ui.m.poi)||"painting"}}
 /* Then: a picture, or the place's tiles cut from the wall's picture (W's: the place's box and a margin, world/on-tap.js tapPicture) */
 function compareThen(cfg){var pl=cfg.source==="tiles"?comparePlace(cfg.point):null;
-  return pl?'<span class="ts-compare__tiles" style="'+tapPicture(pl)+'"></span>':'<img alt="" src="'+mediaSrc(cfg.before)+'">'}
+  return pl?'<span class="ts-compare__tiles" style="'+tapPicture(pl,cfg.box)+'"></span>':'<img alt="" src="'+mediaSrc(cfg.before)+'">'}
 /* the component: cfg (compareCfg), o (the look's options: start 25/50/75, labels on/off, full on/off), host "inline" | "full" */
 function compareHtml(cfg,o,host){o=o||{};var x=(+o.start||50)/100,full=host==="full",lab=function(w,side){var t=L(w)||TXT(side==="then"?(cfg.source==="tiles"?"compare_tiles":"before_label"):"after_label");
     return'<span class="ts-compare__label ts-compare__label--'+side+'">'+compHtml("badge",{text:t,tag:true})+'</span>'};

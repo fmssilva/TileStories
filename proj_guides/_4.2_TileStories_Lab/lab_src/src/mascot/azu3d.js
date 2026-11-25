@@ -156,7 +156,7 @@ function az3dAim(cv,now,was){var gl=gestureMay("look"),gn=gestureMay("lean"),t=G
   var dm=G.gs.demo;if(rem){src="visitor";key="visitor@"+Math.round(cg.at)}else if(ard){src="idle";key="around@"+Math.round(cg.at)}
   else if(dm&&now-dm.at<dm.ms){x=dm.x;y=dm.y;src="demo";key="demo@"+Math.round(dm.at)}
   else if(t&&now-t.at<1500){x=t.x;y=t.y;src="tap";key="tap@"+Math.round(t.at)}
-  else if(G.azLookAt&&now-G.azLookAt.at<400&&host&&host.classList.contains("mascot")){x=G.azLookAt.x;y=G.azLookAt.y;src="told";key=G.azLookAt.key}
+  else if(G.azLookAt&&now-G.azLookAt.at<400&&host&&(host.classList.contains("mascot")||host.classList.contains("az-wall"))){x=G.azLookAt.x;y=G.azLookAt.y;src="told";key=G.azLookAt.key}
   else if(host&&host.classList.contains("azfab")&&G.gd&&G.gd.cur&&G.gd.az){var M=gdTarget(G.gd.cur.item);if(M){x=M.x;y=M.y;src="tip";key="tip:"+G.gd.cur.item.id}}
   var a={yaw:0,pitch:0,lean:0,key:key,src:src,form:gl.form,ease:gl.o.ease_s,easeLean:gn.o.ease_s,x:x,y:y},cl=function(v,m){return Math.max(-m,Math.min(m,v))};
   /* the liveliness' gain is applied once: the director's clamps (o) are already at the gain, and the raw angle is scaled by the same

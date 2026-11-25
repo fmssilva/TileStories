@@ -31,7 +31,7 @@ function goScreen(id,o){o=o||{};if(!SCREEN[id])throw new Error("No screen "+id+"
   if(o.draw)renderPhone(false)}
 /* the card sheet to a stop (closed, peek, half, full); without the camera, closing the card goes back to where it came from */
 function sheetTo(st){if(st===ui.stop)return;
-  if(st==="closed"&&ui.view==="main"&&!cameraOn()){goScreen(ui.history.length?ui.history[ui.history.length-1]:"explore",{stop:"closed"});return}
+  if(st==="closed"&&ui.view==="main"&&!wallPictureOn()){goScreen(ui.history.length?ui.history[ui.history.length-1]:"explore",{stop:"closed"});return}
   var was=ui.stop;ui.stop=st;screenChanged({kind:"stop",from:ui.view,to:ui.view,stop:st,was:was})}
 function overlayOn(id){return ui.overlays.indexOf(id)>=0}
 function topOverlay(){return ui.overlays.length?ui.overlays[ui.overlays.length-1]:ui.view==="main"&&ui.stop!=="closed"?"sheet":null}
@@ -61,5 +61,9 @@ overlayDef("howknow",{name:"How we know (a reconstruction's evidence)"});
 /* On tap's actions this Lab has (W's keys, data/ACTIONS): the card at its opening stop (from Explore, without the camera: Full) */
 actionDef("card",{name:"Open the card",run:function(id,why,place){if(id&&!pointOpen(id))return false;
   goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");renderPhone(false);emit("card.opened",why||"marker",place||null);return true}});
-actionDef("tour",{name:"Start a tour here",run:function(id,why,place){if(id&&!pointOpen(id))return false;if(place)albumFind(place);if(ui.view!=="main"||ui.stop==="closed")goScreen("main",{stop:cameraOn()?"half":"full"});renderPhone(false);startTour();return true}});
+/* the tour's stage (call 106 a, G3): On the wall (world/world-tour.js answers tour.stage with the wall's place it can play on, without
+   the camera on the rest view of the wall's photo) starts it in the world, the card closed; else in the card, as before */
+actionDef("tour",{name:"Start a tour here",run:function(id,why,place){if(id&&!pointOpen(id))return false;if(place)albumFind(place);
+  var wp=firstAnswer("tour.stage",place,id);if(wp){emit("tour.toWall",wp);if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});renderPhone(false);startTour();return true}
+  if(ui.view!=="main"||ui.stop==="closed")goScreen("main",{stop:cameraOn()?"half":"full"});renderPhone(false);startTour();return true}});
 actionDef("ask",{name:"Ask the guide",run:function(id,why){if(ui.view!=="main")goScreen("main",{stop:"closed"});openOverlay("ask");renderPhone(true);emit("view.opened",why||"an action");return true}});

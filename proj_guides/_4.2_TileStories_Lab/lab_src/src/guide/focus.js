@@ -17,7 +17,7 @@ var VIEWBOX=window.CSS&&CSS.supports&&CSS.supports("object-view-box","inset(0px)
 function cueWord(w){return String(w||"").toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,"")}
 /* a cue's word, as the index of the first word of the step that starts with it */
 function cueIndex(c){var at=cueWord(L(c.at));if(!at)return -1;for(var j=0;j<G.words.length;j++)if(cueWord(G.words[j].w).indexOf(at)===0)return j;return -1}
-function stepEl(st){if(!st)return null;if(st.sel){var s=ph.querySelector(st.sel);if(s)return s}return st.ref==="hero"?scr.querySelector(".hero"):scr.querySelector('[data-ref="'+st.ref+'"]')}
+function stepEl(st){if(!st)return null;var w=firstAnswer("stepEl.answer",st);if(w)return w;if(st.sel){var s=ph.querySelector(st.sel);if(s)return s}return st.ref==="hero"?scr.querySelector(".hero"):scr.querySelector('[data-ref="'+st.ref+'"]')}
 function stepImg(el){return el?el.querySelector("img"):null}
 /* the part of the natural picture to show: the region grown to the box's shape, at most 2.6x the picture at rest */
 function viewOf(img,reg){var W=img.clientWidth,H=img.clientHeight,nw=img.naturalWidth||W,nh=img.naturalHeight||H,A=W/H,c=Math.max(W/nw,H/nh);

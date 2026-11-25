@@ -266,15 +266,19 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   ok('Guidance\'s defaults: On, the pace 50 s (Expert · Classic, shipped); Opening Essential once a visit; Tap a marker until done at most 3, again after 25 s, done when a card opens, still 1.2 s, 20 s after the opening; its read-back in words',
     JSON.stringify(defs.slice(0, 10)) === JSON.stringify([true, 50, true, 'visit', 'until', 3, 25, 'card', 1.2, 20]) && /at most about every 25 s, up to 3 times a visit, until the visitor opens a card/.test(defs[10]), defs);
   ok(`...every Guidance row has its demo (${rows.length} rows: Overall, each item's On, importance, Essential, Shows, At most, Again after, Done when)`, rows.length >= 14 && (await R(`${JSON.stringify(rows)}.filter(function(k){return!rowDemoOf(k)})`)).length === 0, rows);
+  // call 108 a (call 85 d's cut): one row pressed a foldout, an item's own nested foldouts (its form groups, pairs, variants) counted as
+  // the item's (about 330 rows at about 1.3 s each made the file 394-488 s against its 300 s; one per nested foldout, 121, still 353 s);
+  // the check above still holds every row to a declared demo, and the full self-test runs every demo
+  const groups = await R('var o=[],seen={};ed.querySelectorAll(\'[data-fo="gt4"] .row, [data-fo="gt4"] summary [data-set]\').forEach(function(r){var k=r.matches(".row")?rowKey(r):r.dataset.set.slice(1),f=(r.closest("summary")?r.closest("summary").parentElement:r).closest("[data-fo]"),g=f?f.dataset.fo:"";g=g.replace(/^(gd:(?:i|f|pair|var):[^:]+).*$/,"$1").replace(/^gd:(?:f|pair|var):/,"gd:i:");if(k&&!/importance$/.test(k)&&!seen[g]){seen[g]=1;o.push(k)}});o');
   const shown = [], missing = [];
-  for (const k of rows.filter(k => !/importance$/.test(k))) {
+  for (const k of groups) {
     await R('document.body.dataset.rowdemo=""');
     const lb = await R(`var c=ed.querySelector('[data-fo="gt4"] .row [data-set="@${k}"],[data-fo="gt4"] .row [data-num="@${k}"]'),l=c&&c.closest(".row").querySelector("label.rd");if(l){l.scrollIntoView({block:"center"});var r=l.getBoundingClientRect();[r.left+12,r.top+r.height/2]}else null`);
     if (!lb) { const s2 = await R(`showRowDemo("${k}")`); } else await p.mouse.click(lb[0], lb[1]);
     let v = ''; const t0 = Date.now(); while (Date.now() - t0 < 5000) { v = await R('document.body.dataset.rowdemo||""'); if (v) break; await W(80); }
     (/\|found\|/.test(v) ? shown : missing).push(k + ' ' + v.split('|').slice(1).join(' '));
   }
-  ok('...a press on each Guidance row shows its demo on the phone: the tip (or its chip) ringed', missing.length === 0, { missing, shown: shown.length });
+  ok(`...a press on one row of each Guidance foldout (${groups.length} foldouts) shows its demo on the phone: the tip (or its chip) ringed`, groups.length >= 10 && missing.length === 0, { missing, shown: shown.length });
   // ▸ Show now on an item's row: the phone on the wall, the item now (pulled: the visitor's memory unchanged)
   await R('D.guidance.on=false;gdResetVisitor();ui.stop="full";renderPhone(false)'); const mem0 = await R('JSON.stringify(P.gdVisitor.visit.items)');
   await p.locator('[data-gdshow="tapmarker"]').click(); await until('!!G.gd.cur', 2500); await W(700);

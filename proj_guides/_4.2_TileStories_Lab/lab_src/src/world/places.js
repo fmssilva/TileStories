@@ -4,6 +4,10 @@
    D.wall.plane: the wall's units, the reference photo's px (w x h) and how many of them make a centimetre. A colour of the art is a
    Color32. */
 D.wall.plane={w:640,h:441.5,pxcm:3.8};
+/* the wall's standing spot and the tour balloon's leash (round P9.0, call 106 b; Places › 3.1 › The leash): how far the visitor stands
+   from the wall at its safe spot (m), and the leash (m on the wall) past which the balloon's string lets go, its default the length of
+   about 25 degrees of turn from there (world/balloon-leash.js leashFromAngle: 2.6 m -> 1.2 m) */
+D.wall.standM=2.6;D.wall.leashM=1.2;
 /* the categories (Marker Config › 2.1, E7: their one home; Unity category_styles): one row each, every other place reads a row by its key
    (a place's category, 3.3.1). A row: its key (generated, hidden), its name (every language: the On-tap tag, Explore, the filter chips,
    Quick Facts and the search say it), its colour (the markers' art takes it: a Color32, the wall's paint, in light and dark alike) and its
@@ -86,4 +90,6 @@ D.wall.pois=(function(K){return[
     category:"category_1",level:"level_1",status:"lost",pos:{x:395,y:357},card:"painting",point:"painting",
     /* the lost building rises (merge P5.1): its card's 3D Model block (by its key) stands on the wall here, 24 cm tall, its look the
        showcase's "The lost building rises" (Library › 5.2) */
-    world:{presence:"point",point:"",region:"",tap:"",shapes:[],onWall:[{id:"rp1",name:"The palace rises",look:"m3_rise",intensity:"normal",placement:{block:"b_3d",height_cm:24},cue:"view"}]}}]})(wallKnot);
+    /* its named parts on the wall (round P9.0, call 106 d): the points Quick facts pin to in a tour on the wall, each carrying one fact of
+       the card's Quick Facts by its place in the list (world/world-stage.js); a fact no part carries stays in the balloon */
+    world:{presence:"point",point:"",region:"",tap:"",shapes:[],parts:[{key:"palace",name:T("The palace","O paço"),at:{x:384,y:318},fact:0},{key:"quay",name:T("The quay","O cais"),at:{x:424,y:364},fact:1}],onWall:[{id:"rp1",name:"The palace rises",look:"m3_rise",intensity:"normal",placement:{block:"b_3d",height_cm:24},cue:"view"}]}}]})(wallKnot);

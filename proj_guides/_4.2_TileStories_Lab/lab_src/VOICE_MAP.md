@@ -50,6 +50,7 @@ Columns: **Kind** (L = a scripted line, A = an answer, C = a composed line), **I
 | Path | Where | Kind | Its voice today | Causes |
 |---|---|---|---|---|
 | A tour step's line | `guide/tour.js:91` (`stepText`) | L | `say` | 1, 2 |
+| The tour on the wall's look-back line (round P9.0: a step that needs the wall holds while the place is away) | `world/world-tour.js` (`wtDockHtml`: `wt_look_left` / `wt_look_right`, "{0} is just to your left / right.") | L | **shown, not said yet**: the docked Bead's line; two new lines a language (EN, PT) to render for both Azure sets, then said through `say` | new line (listed, no render this round) |
 | The first introduction | `guide/person.js:33` (a step spliced in), said by the step | L | `say` | 1, 2 (a renamed mascot changes every introduction line) |
 | Moving on, after the visitor scrolls | `guide/person.js:79` | L | `say` | 1 |
 | A quiz's wait: its asks again, No problem, Nicely done | `guide/person.js` (`quizAskLater`, `quizAfter`) | L | `say` | 1 |

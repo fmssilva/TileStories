@@ -33,7 +33,9 @@ const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu.glb');
   ok('...the whole model in its frame: feet, arms, hat (its box between 85 % and 100 % of the frame)', fit > .85 && fit <= 1, fit);
   ok('...waves as the tour starts', wv === 'wave', wv);
   // 3. each state its clip
-  const clipOf = async (setup) => { await R(setup); await W(450); return R('Azu3D.state().clip'); };
+  // each state's clip read after 450 ms and at least 4 frames drawn (the clip changes only when the model draws; under SwiftShader a frame
+  // can take longer than the wait, call 108 b)
+  const clipOf = async (setup) => { await R(setup); await W(450); const f0 = await R('Azu3D.state().frames'); await p.waitForFunction(f => LAB.run('Azu3D.state().frames') >= f + 4, f0, { timeout: 5000 }).catch(() => {}); return R('Azu3D.state().clip'); };
   await R('G.azWaveTill=0');
   // round 21 (21.10): the guide's own loop points at the step's block every frame (round 15b), so the states are read with The mascot
   // points Off, and pointing with it On again
@@ -46,11 +48,16 @@ const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu.glb');
   // pointing: the guide's own pointAt (as a step with a spot calls it); the clip changes on the next frame
   const pt = await R('G.paused=false;D.guide.point=true;ph.querySelector(".mascot").dataset.state="speaking";G.moment=null;G.i=D.tour.guideSteps.findIndex(function(x){return x.ref!=="hero"});pointAt({x:150,y:330});new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){r(Azu3D.state().clip)})})})');
   ok('Each state its clip: speaking -> talk, listening -> listen, thinking -> think, pointing -> point', sp === 'talk' && li === 'listen' && th === 'think' && pt === 'point', [sp, li, th, pt]);
-  // 4. the mouth: visemes move the morphs (the tour paused, so its own words do not drive the mouth); blink
-  await R('pauseTour();ph.querySelector(".mascot").dataset.state="idle"'); await W(300);
-  await R('azMouth("A")'); await W(300); const mA = await R('[Azu3D.morphNow("Open"),Azu3D.morphNow("Round")]');
-  await R('azMouth("O")'); await W(300); const mO = await R('[Azu3D.morphNow("Open"),Azu3D.morphNow("Round")]');
-  await R('azMouth("M")'); await W(300); const mM = await R('[Azu3D.morphNow("Open"),Azu3D.morphNow("Round")]');
+  // 4. the mouth: visemes move the morphs; blink. The tour's line is stopped, not only paused: a paused recorded line's player holds the
+  //    mouth at rest every frame (mascot/mouth.js mouthHeld: a paused line rests closed, whatever the audio's clock says), so a pause left
+  //    azMouth's shape no frame to show (Open about 0.001; call 108 b)
+  await R('pauseTour();stopSpeech();ph.querySelector(".mascot").dataset.state="idle"'); await W(300);
+  // each shape read after 300 ms and at least 4 frames drawn: under SwiftShader a frame can take longer than 300 ms, and the morphs move
+  // only when the model draws (call 108 b)
+  const drawn = async () => { await W(300); const f0 = await R('Azu3D.state().frames'); await p.waitForFunction(f => LAB.run('Azu3D.state().frames') >= f + 4, f0, { timeout: 5000 }).catch(() => {}); };
+  await R('azMouth("A")'); await drawn(); const mA = await R('[Azu3D.morphNow("Open"),Azu3D.morphNow("Round")]');
+  await R('azMouth("O")'); await drawn(); const mO = await R('[Azu3D.morphNow("Open"),Azu3D.morphNow("Round")]');
+  await R('azMouth("M")'); await drawn(); const mM = await R('[Azu3D.morphNow("Open"),Azu3D.morphNow("Round")]');
   ok('The mouth follows the words: A opens it, O rounds it, M closes it', mA[0] > .8 && mO[1] > .8 && mO[0] < .2 && mM[0] < .1 && mM[1] < .1, [mA, mO, mM]);
   const bl = await R('new Promise(function(res){var seen=0,t0=performance.now();(function f(){if(Azu3D.morphNow("Blink")>.5)seen=1;if(seen||performance.now()-t0>6000)res(seen);else requestAnimationFrame(f)})()})');
   ok('...it blinks within six seconds', bl === 1);

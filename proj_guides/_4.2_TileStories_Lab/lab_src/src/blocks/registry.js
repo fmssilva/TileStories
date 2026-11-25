@@ -8,6 +8,10 @@
                       heading, else its visitor name); the Block Library's Label row picks Auto / Own words / None (D.card.blockDefs[key]
                       .label), Own words its own (labelText, a sample until the author types them);
      openKey          its Open Row's words (M8: "Read the story", "See all {0} pictures"; the expanding kinds' See more);
+     stage            where it plays in a tour on the wall (call 106 d, src/world/tour-stage.js): its default stage and the others it
+                      allows ({def, allow, needs}: needs names the part of the place the default needs, "parts" Quick facts' named parts,
+                      "model" a model standing on the wall; without it the step falls one stage quieter); a kind with none plays in the
+                      balloon (Detail Card › 4.3 › the kind › In the world);
      parts            what the reach test reads on the demo card (c: [selector, property, token]; at: a selector of the card instead of the
                       block), the kind's own CSS (css: [file under src/, selector pattern]) and drawing functions (js) the build scans for a
                       literal or a re-implemented part, and its own parts no component has (own: [[marker, why]]): tools/block_check.js,
@@ -27,7 +31,7 @@ blockKind("inline",{family:"About",name:"Inline",isNew:true,why:"NEW: elements a
   parts:{c: [['.flip b', 'font-size', '--ts-size-eyebrow'], ['.flip__cue', 'color', '--ts-ink-2']], css: [['card/card-base.css', '\\.flip'], ['card/elements.css', '\\.el-callout|\\.postcard']], js: ['renderEl:callout']}});
 blockKind("story",{family:"About",name:"Story",why:"Preview + its own page (chapters as an option, from Story Chapters).",from:"a page of elements / patterns",nameKey:"kind_story",label:"none",labelKey:"kind_story",openKey:"open_row_story",
   parts:{c: [['h3', 'font-size', '--ts-size-heading']], css: [['card/blocks.css', '\\.capfade|\\.resume|\\.story-pic|\\.bt--stories']], js: ['KPREV.story', 'storyPic']}});
-blockKind("quick_facts",{family:"About",name:"Quick Facts",why:"Structured pairs the hero and search read.",from:"label / value pairs",nameKey:"kind_quick_facts",label:"auto",labelKey:"kind_quick_facts",
+blockKind("quick_facts",{stage:{def:"wall",allow:["balloon"],needs:"parts"},family:"About",name:"Quick Facts",why:"Structured pairs the hero and search read.",from:"label / value pairs",nameKey:"kind_quick_facts",label:"auto",labelKey:"kind_quick_facts",
   parts:{c: [['.qf small', 'font-size', '--ts-size-eyebrow'], ['.qf small', 'color', '--ts-ink-2']], css: [['card/card-base.css', '\\.qf\\b'], ['card/blocks.css', '\\.qf--rows|\\.qchips|\\.qbig']], js: ['KPREV.quick_facts']}});
 blockKind("status",{family:"About",name:"Status",why:"Data (open, closed, under works).",from:"badge + line",nameKey:"kind_status",label:"auto",labelKey:"status_heading",
   parts:{own: [['class="cond__ring', 'call 17 F30: the condition ring is the Status block\'s own part (the progress ring is for progress only)'], ['class="cond__lsample', 'call 72 R2: a sample of the marker outline, its line style (Unity: the line of its ring sprite); no component draws a dashed line']], c: [['.cond__word', 'font-size', '--ts-size-body'], ['.cond__word', 'color', '--ts-ink'], ['.bt', 'font-size', '--ts-size-eyebrow']], css: [['card/blocks.css', '\\.cond']], js: ['KPREV.status', 'conditionHtml']}});
@@ -41,13 +45,13 @@ blockKind("dialogue",{family:"Stories",name:"Dialogue",why:"Turn-by-turn lines w
   parts:{c: [['.dlg .ts-bubble', 'padding-top', '--ts-space-3']], css: [['card/blocks.css', '\\.dlg']], js: ['KPREV.dialogue']}});
 blockKind("gallery",{family:"Media",name:"Gallery",why:"The picture viewer (zoom included, from Zoom Image).",from:"Carousel + viewer",nameKey:"kind_gallery",label:"auto",labelKey:"kind_gallery",openKey:"open_row_gallery",
   parts:{c: [['.fmt', 'color', '--ts-ink-2'], ['.fmt', 'font-size', '--ts-size-eyebrow']], css: [['media/gallery.css', '\\.ts-gallery'], ['card/elements.css', '\\.el-car|\\.cmarks|\\.cgrid|\\.cfilm|\\.cstack|\\.cone|\\.carr|\\.thumbsrow'], ['card/blocks.css', '\\.fmt\\b']], js: ['KPREV.gallery', 'galleryHtml', 'galleryOne', 'carouselStill', 'galleryCapHtml']}});
-blockKind("before_after",{family:"Media",name:"Before and After",why:"The compare slider.",from:"Before / After element",nameKey:"kind_before_after",label:"auto",labelKey:"kind_before_after",
+blockKind("before_after",{stage:{def:"wall",allow:["full"]},family:"Media",name:"Before and After",why:"The compare slider.",from:"Before / After element",nameKey:"kind_before_after",label:"auto",labelKey:"kind_before_after",
   parts:{c: [['.ts-compare__label .ts-badge', 'background-color', '--ts-tag']], css: [['media/compare.css', '\\.ts-compare']], js: ['KPREV.before_after']}});
 blockKind("hotspot_image",{family:"Media",name:"Hotspot Image",why:"Spots that open blocks.",from:"Hotspot Picture element",nameKey:"kind_hotspot_image",label:"auto",labelKey:"kind_hotspot_image",openKey:"open_row_hotspot_image",
   parts:{own: [['class="pin', 'a numbered spot on the picture: no shared component has it (Unity: the HotspotImageBlockView\'s pin)']], c: [['.pin', 'width', '--ts-touch-target'], ['.pin', 'color', '--ts-ink']], css: [['card/card-base.css', '\\.hs\\b'], ['card/elements.css', '\\.hs\\b']], js: ['KPREV.hotspot_image', 'hotspotHtml']}});
 blockKind("video",{family:"Media",name:"Video",why:"The one video owner.",from:"Video element",nameKey:"kind_video",label:"auto",labelKey:"kind_video",openKey:"open_row_video",
   parts:{c: [['.ts-media', 'border-top-left-radius', '--ts-radius-m']], css: [['card/elements.css', '\\.el-vid|\\.vbadge'], ['core/base.css', '\\.el-vid']], js: ['KPREV.video', 'renderEl:video']}});
-blockKind("model_3d",{family:"Media",name:"3D Model",why:"A turntable stage.",from:"3D Model element",nameKey:"kind_model_3d",label:"auto",labelKey:"kind_model_3d",openKey:"open_row_model_3d",
+blockKind("model_3d",{stage:{def:"out",allow:["full"],needs:"model"},family:"Media",name:"3D Model",why:"A turntable stage.",from:"3D Model element",nameKey:"kind_model_3d",label:"auto",labelKey:"kind_model_3d",openKey:"open_row_model_3d",
   parts:{c: [['.ts-media', 'border-top-left-radius', '--ts-radius-m']], css: [['media/media.css', '\\.ts-model(?!-wall)']], js: ['KPREV.model_3d']}});
 blockKind("panorama_360",{family:"Media",name:"360 Panorama",why:"Drag and gyro.",from:"360 element",nameKey:"kind_panorama_360",label:"auto",labelKey:"kind_panorama_360",openKey:"open_row_panorama_360",
   parts:{c: [['.ts-pano__hint .ts-badge', 'padding-left', '--ts-space-2'], ['.ts-pano', 'height', '--ts-media-height']], css: [['media/media.css', '\\.ts-pano']], js: ['KPREV.panorama_360']}});

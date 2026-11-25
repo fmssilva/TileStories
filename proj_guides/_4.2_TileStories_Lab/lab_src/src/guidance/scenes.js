@@ -12,6 +12,10 @@
    rule since P8.1) covers the words on the wall, in px² (0: nothing) */
 function gdOverWords(){var b=ph.querySelector(".gdbub:not(.gd-out)"),az=G.gd.az&&ph.querySelector(".azfab"),mine=(b?[gdPR(b)]:[]).concat(az?[azShown(gdFigure(az)||gdPR(az),ph.offsetWidth,ph.offsetHeight)]:[]),a=0;
   gdObstacles().filter(function(o){return o.text}).forEach(function(o){mine.forEach(function(m){a+=gdOver(m,o.b)})});return Math.round(a)}
+/* the phone drawing calmly again: every frame under 120 ms for ms in a row (at most max ms). Call 108 c: the card's inline 3D and 360
+   start their WebGL when a cue scrolls them near the view; on a software GPU each start is a frame of about a second, and two of them
+   swallowed the ghost finger's 1.65 s drag before anyone (the visitor, the check) could see it */
+function gdScCalm(ms,max){var t0=performance.now(),last=t0,calm=0;return new Promise(function(res){(function f(){var n=performance.now(),d=n-last;last=n;calm=d<120?calm+d:0;if(calm>=ms||n-t0>max)res(calm>=ms);else requestAnimationFrame(f)})()})}
 function gdScWait(f,ms){var t0=performance.now();return new Promise(function(res){(function w(){var v=false;try{v=f()}catch(e){}if(v||performance.now()-t0>ms){res(!!v);return}setTimeout(w,50)})()})}
 /* a scene's start: the Ribeira wall, a first visit (or one whose opening was said 30 s ago), the clock at its rate, the remarks resting */
 /* a scene starts clean: an Editor demo still pending is cancelled (a newer demo sequence), so its end never stops the scene's tip; the
@@ -249,7 +253,7 @@ var GDSCENES6=[
   {id:"gd6_finger",label:"Guidance · the ghost finger on Before / After: a drag across, beside the words",setup:function(){gd6Keep()},arrange:function(){gdScSetup(10,false,true);gdGroupById("card").on=true;gdGroupById("card").items.forEach(function(id){D.guidance.items[id].on=id==="ba"});D.guidance.items.ba.gesture=true;cuePlace("ba")},
     q:T("nothing: the card is open at a Before / After; only its cue is On; it waits (×10)","nada: o cartão está aberto num Antes / Depois; só a sua dica está ligada; espera (×10)"),
     expect:T("The Before / After cue sweeps, and a translucent finger drags across it once, 0 px over its words.","A dica do Antes / Depois oscila, e um dedo translúcido arrasta-o uma vez, 0 px sobre as palavras."),
-    act:function(){var mid=null;this.arrange();return gdScWait(function(){return gdIs("ba")},9000).then(function(ok){return gdScWait(function(){var f=ph.querySelector(".gdfinger");if(f&&f.getAnimations().some(function(a){return a.playState==="running"&&a.currentTime>500})){mid={g:f.dataset.gesture,over:gdOverText(f),ba:gdOver(gdPR(f),gdPR(cueEl("ba")))>0};return true}return false},3000).then(function(){
+    act:function(){var mid=null;this.arrange();D.guidance.items.ba.on=false;return gdScCalm(600,8000).then(function(){D.guidance.items.ba.on=true;return gdScWait(function(){return gdIs("ba")},9000)}).then(function(ok){return gdScWait(function(){var f=ph.querySelector(".gdfinger");if(f&&f.getAnimations().some(function(a){return a.playState==="running"&&a.currentTime>500})){mid={g:f.dataset.gesture,over:gdOverText(f),ba:gdOver(gdPR(f),gdPR(cueEl("ba")))>0};return true}return false},3000).then(function(){
       var ans="the Before / After cue "+(ok?"shown":"not shown ("+gdWhyNot(gdItems(),P.gdVisitor,gdContext(),gdNow(),"ba")+"; last: "+gd6Why()+")")+"; the ghost finger "+(mid?"mid-gesture ("+mid.g+"), over the picture: "+(mid.ba?"yes":"no")+", over words: "+mid.over+" px²":"not seen")+".";
       return gd6Done(ok&&mid&&mid.g==="drag"&&mid.ba&&mid.over===0?[true,"the ghost finger drags across the Before / After, beside its words",ans]:[false,"no ghost finger on the Before / After",ans])})})}},
   {id:"gd6_stay",label:"Guidance · Tips stay until tapped: the tip waits for the visitor's tap",setup:function(){gd6Keep()},arrange:function(){gdScSetup(10,true);D.guidance.items.tapmarker.gesture=false;gdPrefs().stay=true},

@@ -39,8 +39,9 @@ function tapRowHtml(btns,draw){var base=TAP_BUTTONS.map(function(b){return b.a})
 function tapRowsFit(d){[].forEach.call(d.querySelectorAll(".tap-row,.tap-capp,.tap-dock"),function(el){el.classList.remove("tap-wrap");if(el.scrollWidth>el.clientWidth+1&&el.querySelector(".tap-break"))el.classList.add("tap-wrap")})}
 /* the place's On-tap look, resolved, with its components */
 function tapLookOf(p){var r=placeLook(p,"on tap"),o=r.o;return{r:r,o:o,tag:TAP_TAGS[o.tag]||null,act:TAP_ACTS[o.actions]||null}}
-/* the place's own picture: the wall's photo framed on its shapes (stands in for its hero picture) */
-function tapPicture(p){var b=placeBox(p),pl=D.wall.plane,pad=0.18,w=Math.max(40,b.x1-b.x0),h=Math.max(30,b.y1-b.y0),x0=b.x0-w*pad,y0=b.y0-h*pad,bw=w*(1+2*pad),bh=h*(1+2*pad);
+/* the place's own picture: the wall's photo framed on its shapes (stands in for its hero picture); bx: a box of the wall (units) cut as it
+   is, no margin (Compare's tiles on the wall in a tour on the wall, world/world-stage.js, so the cut lies exactly on the real tiles) */
+function tapPicture(p,bx){var b=bx||placeBox(p),pl=D.wall.plane,pad=bx?0:0.18,w=bx?b.x1-b.x0:Math.max(40,b.x1-b.x0),h=bx?b.y1-b.y0:Math.max(30,b.y1-b.y0),x0=b.x0-w*pad,y0=b.y0-h*pad,bw=w*(1+2*pad),bh=h*(1+2*pad);
   return"background-image:url("+WALLS.lisbon.img()+");background-size:"+(pl.w/bw*100).toFixed(1)+"% "+(pl.h/bh*100).toFixed(1)+"%;background-position:"+(x0/(pl.w-bw)*100).toFixed(1)+"% "+(y0/(pl.h-bh)*100).toFixed(1)+"%"}
 
 /* open, close, act */

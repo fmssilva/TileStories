@@ -31,6 +31,11 @@ var APP_TOKEN_ROWS={"--ts-card-gutter":["Card gutter","The card's side margin: b
   "--ts-duration-drift":["Drift","A picture's slow pan or zoom: 26 s each way. A loop: still under Calm and Reduced."],
   "--ts-duration-long":["Long","A one-shot that leads the eye to a place: the guide's glint on a found point, the mascot's walk to it, the demo finger's tap (its drag one and a half). 1.1 s; under Reduce Motion a 0.2 s fade, with Cuts at once. Call 26."],
   "--ts-ease-in-out":["Ease in and out","A turn that starts and ends at rest (the flip card), a loop's swing: Unity's ease-in-out-cubic."],
+  "--ts-balloon-bead":["Tour balloon: Bead","The tour balloon's smallest size in a tour on the wall (call 106): a disc with Azu or the step's icon inside its progress ring, 48 pt on the screen at any distance; a tap goes up one size."],
+  "--ts-balloon-caption":["Tour balloon: Caption","The balloon's Caption and Panel width: two lines of words at most and the place's picture, 260 pt."],
+  "--ts-balloon-panel":["Tour balloon: Panel","The balloon's Panel (the step's block in its compact form) at most 60 % of the screen's height."],
+  "--ts-balloon-string":["Tour balloon: string","The string from the place to the balloon at rest, 2 pt; stretched toward the leash it thins to under half, slack it sags."],
+  "--ts-duration-spring":["Tour balloon: spring","The time the balloon's spring settles in as it follows the phone along the wall: 0.35 s, no wobble (Fun one soft overshoot); under Reduce Motion it fades to its new place."],
   "--ts-on-scrim-3":["Muted words on dark","The always-dark viewer's and player's third step (a credit, a counter): #BDB6AA in both modes, 9.8:1 on the player's black."]};
 // Read-only rows for the theme's fixed values: the value now (the bar's profile), its role
 function appTokenRows(names){var t=themeResolve(themeMode(),themePicks());return names.map(function(n){var r=APP_TOKEN_ROWS[n],v=String(t[n]===undefined?"":t[n]);
@@ -140,7 +145,7 @@ function edApp(){var h="";
     appAccentRow()+appTokenRows(["--ts-on-scrim-3"]),1);
   h+=fo("ap:depth",'Depth and motion <span class="sub">· corners, spacing, edges, the focus ring, shadows, tints, glass, motion</span>',["new","NEW"],
     appKnobRow("roundness","Roundness")+appKnobRow("cards","Block cards")+appKnobRow("density","Density")+appTokenRows(["--ts-card-gutter"])+appKnobRow("edges","Control edges")+appKnobRow("focus","Focus ring")+appKnobRow("shadows","Shadows")+appTokenRows(["--ts-shadow-ring","--ts-shadow-text","--ts-tint-faint","--ts-tint-wash","--ts-tint-ring","--ts-tint-cue"])+
-    appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appTokenRows(["--ts-duration-pulse","--ts-duration-drift","--ts-duration-long","--ts-ease-in-out"])+appMotionRows(),1);
+    appKnobRow("glass","Glass")+appKnobRow("motion","Motion level")+appTokenRows(["--ts-duration-pulse","--ts-duration-drift","--ts-duration-long","--ts-ease-in-out"])+appMotionRows()+appTokenRows(["--ts-balloon-bead","--ts-balloon-caption","--ts-balloon-panel","--ts-balloon-string","--ts-duration-spring"]),1);
   h+=fo("ap:fonts",'Fonts <span class="sub">· the faces of the UI and the marker labels: one library (Unity\'s FontKeyLibrary)</span>',["new","NEW"],appFonts,1);
   h+=fo("ap:icons",'UI icons <span class="sub">· the one line set on the 24 grid, drawn by uiIcon()</span>',["new","NEW"],appIcons,1);
   h+=fo("ap:comp",'Components <span class="sub">· App › Design system: the UI parts every screen and the card share</span>',["new","NEW"],appComponents,1);

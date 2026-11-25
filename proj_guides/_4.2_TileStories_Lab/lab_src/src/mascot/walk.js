@@ -9,9 +9,23 @@ function azWalk(id,done){var poi=D.wall.wallPois.filter(function(p){return p.id=
   var step=function(now){var k=Math.min(1,(now-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,x=from.x+(to.x-from.x)*e,y=from.y+(to.y-from.y)*e-Math.sin(e*Math.PI)*70,s=1-.42*e;
     w.style.transform="translate("+(x-32).toFixed(1)+"px,"+(y-70).toFixed(1)+"px) scale("+s.toFixed(3)+")";if(k<1){requestAnimationFrame(step);return}
     G.azWalk=false;w.classList.add("arrived");done&&done()};if(motionOf("travel")!=="play")step(t0+dur);else requestAnimationFrame(step)}
+/* the tour on the wall (round P9.0, call 106; world/world-tour.js): the walker is Azu's wall host, marked az-wall. azWallStand puts
+   his feet at a phone point (px) at a size (px, never under the 64 pt floor the caller keeps); hop: an arc there from where he was
+   (from the guide's button the first time), Reduce Motion or Calm's travel a cut (he appears). Unity: the world-space mascot under the
+   wall's root at the ledge, the hop a short spline */
+function azWallStand(to,size,hop,done){var w=ph.querySelector(".azwalker.az-wall"),fresh=!w;
+  if(!w){w=document.createElement("div");w.className="azwalker az-wall";w.setAttribute("aria-hidden","true");w.innerHTML=mascotStill();ph.appendChild(w);az3dPlace()}
+  var k=size/64,put=function(x,y,lift){w.style.transform="translate("+(x-32).toFixed(1)+"px,"+(y-70-(lift||0)).toFixed(1)+"px) scale("+k.toFixed(3)+")"};
+  if(hop&&motionOf("travel")==="play"){var from=w._at||(fresh?{x:ph.offsetWidth-44,y:ph.offsetHeight-120}:to),t0=performance.now(),dur=themeMs("--ts-duration-long")||1100;w._hop=true;
+    var step=function(now){var t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;put(from.x+(to.x-from.x)*e,from.y+(to.y-from.y)*e,Math.sin(e*Math.PI)*60);
+      if(t<1){requestAnimationFrame(step);return}w._hop=false;w._at=to;done&&done()};requestAnimationFrame(step)}
+  else if(!w._hop){put(to.x,to.y);w._at=to;done&&done()}
+  return w}
+/* the tour on the wall is over: Azu goes home (the dock's figure takes the live canvas again) */
+function azWallOff(){var w=ph.querySelector(".azwalker.az-wall");if(w)w.remove()}
 /* in Ask about the view, Azu walks to the first point the answer lights */
 on("camLight.after",function(ids){if(D.guide.azuWalk&&ids&&ids.length&&overlayOn("ask")){var w=ph.querySelector(".azwalker");if(!w||w.dataset.at!==ids[0])azWalk(ids[0],function(){var x=ph.querySelector(".azwalker");if(x)x.dataset.at=ids[0]})}});
-on("camLayer.after",function(){if(!overlayOn("ask")){var w=ph.querySelector(".azwalker");if(w)w.remove()}});
+on("camLayer.after",function(){if(!overlayOn("ask")){var w=ph.querySelector(".azwalker:not(.az-wall)");if(w)w.remove()}});
 
 /* Editor: Guide tab > Mascot gets Walks to the wall, and a Try for the peek (mascot/peek.js), the walk and think */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;

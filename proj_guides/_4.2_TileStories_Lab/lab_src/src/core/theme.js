@@ -35,6 +35,10 @@ D.theme={key:"default",defaultMode:"light",
     {name:"--ts-outline-width",value:"0px",proposed:true},
     /* call 15 D2-D9: the component sizes the registry reads (src/components/; COMPONENT_MAP §2.3); D1 is the card's --ts-chrome-disc */
     {name:"--ts-icon-button-m",value:"44px",proposed:true,note:"call 15 D2: the medium round icon button (the dock's controls)"},
+    {name:"--ts-balloon-bead",value:"48px",proposed:true,awaiting:true,note:"call 106 (P9.0, study _4.3 A3): the tour balloon's Bead, a disc with the progress ring, its size on the screen whatever the distance",unity:"TourBalloon's Bead size (pt)"},
+    {name:"--ts-balloon-caption",value:"260px",proposed:true,awaiting:true,note:"call 106 (P9.0): the tour balloon's Caption and Panel width (two lines of words and a thumbnail)",unity:"TourBalloon's Caption width (pt)"},
+    {name:"--ts-balloon-panel",value:"60%",proposed:true,awaiting:true,note:"call 106 (P9.0): the tour balloon's Panel at most this share of the screen's height",unity:"TourBalloon's Panel max height"},
+    {name:"--ts-balloon-string",value:"2px",proposed:true,awaiting:true,note:"call 106 (P9.0): the balloon's string at rest; stretched it thins to under half (world/balloon-leash.js)",unity:"the string LineRenderer's width"},
     {name:"--ts-icon-button-l",value:"52px",proposed:true,note:"call 15 D3: the large one (the one Play in view, the talk button)"},
     {name:"--ts-switch-width",value:"52px",proposed:true,note:"call 15 D4"},{name:"--ts-switch-height",value:"32px",proposed:true,note:"call 15 D5"},
     {name:"--ts-switch-thumb",value:"24px",proposed:true,note:"call 15 D6"},{name:"--ts-slider-thumb",value:"28px",proposed:true,note:"call 15 D7: the audio block keeps its own --ts-audio-knob"},
@@ -90,7 +94,8 @@ D.theme={key:"default",defaultMode:"light",
        not start (services/motion.js, motionOf("ambient loop")); Reduced lists them at the fade's 0.2 s only so no duration escapes it */
     {name:"--ts-duration-pulse",value:"1.8s",proposed:true,note:"call 24 G7: a pulse, a shine, a draw (a loop: still under Calm and Reduced)",unity:"MotionService tween length"},
     {name:"--ts-duration-drift",value:"26s",proposed:true,note:"call 24 G7: a picture's slow pan or zoom (a loop: still under Calm and Reduced)",unity:"MotionService tween length"},
-    {name:"--ts-duration-long",value:"1.1s",proposed:true,note:"call 26: a one-shot that leads the eye to a place (the guide's glint, the mascot's walk to it, the demo finger)",unity:"MotionService constant (a tween length)"}],
+    {name:"--ts-duration-long",value:"1.1s",proposed:true,note:"call 26: a one-shot that leads the eye to a place (the guide's glint, the mascot's walk to it, the demo finger)",unity:"MotionService constant (a tween length)"},
+    {name:"--ts-duration-spring",value:"0.35s",proposed:true,awaiting:true,note:"call 106 (P9.0): the tour balloon's spring settles in this time, critically damped (Fun one soft overshoot); under Reduce Motion it fades instead",unity:"BalloonLeashRule's settle time"}],
   easings:[
     {name:"--ts-ease",value:"ease-out-cubic"},{name:"--ts-ease-emphasis",value:"ease-out-back",proposed:true},
     {name:"--ts-ease-in-out",value:"ease-in-out-cubic",proposed:true,note:"call 24 G7: a turn that starts and ends at rest (the flip card), a loop's swing",unity:"USS keyword ease-in-out-cubic"}]},
@@ -425,11 +430,11 @@ D.theme={key:"default",defaultMode:"light",
    shared:{
      durations:[
        {name:"--ts-duration",value:"0.2s"},{name:"--ts-duration-fast",value:"0.2s"},{name:"--ts-duration-slow",value:"0.2s"},
-       {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"},{name:"--ts-duration-pulse",value:"0.2s"},{name:"--ts-duration-drift",value:"0.2s"},{name:"--ts-duration-long",value:"0.2s"}]},
+       {name:"--ts-duration-slower",value:"0.2s"},{name:"--ts-duration-fade",value:"0.2s"},{name:"--ts-duration-pulse",value:"0.2s"},{name:"--ts-duration-drift",value:"0.2s"},{name:"--ts-duration-long",value:"0.2s"},{name:"--ts-duration-spring",value:"0.2s"}]},
    cut:{
      durations:[
        {name:"--ts-duration",value:"0s"},{name:"--ts-duration-fast",value:"0s"},{name:"--ts-duration-slow",value:"0s"},
-       {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"},{name:"--ts-duration-pulse",value:"0s"},{name:"--ts-duration-drift",value:"0s"},{name:"--ts-duration-long",value:"0s"}]},
+       {name:"--ts-duration-slower",value:"0s"},{name:"--ts-duration-fade",value:"0s"},{name:"--ts-duration-pulse",value:"0s"},{name:"--ts-duration-drift",value:"0s"},{name:"--ts-duration-long",value:"0s"},{name:"--ts-duration-spring",value:"0s"}]},
    modes:[{key:"light",tokens:{}},{key:"dark",tokens:{}}]}],
  type:{"displayFont": "fraunces_semibold", "displayWeight": 600, "bodyFont": "atkinson_next_regular", "bodyMediumFont": "atkinson_next_medium", "bodyBoldFont": "atkinson_next_bold"}};
 /* the theme's picks (EDITOR_INDEX D23): the app's default (D.app.theme, App › 1.2 Design system: what every wall shows and a new wall

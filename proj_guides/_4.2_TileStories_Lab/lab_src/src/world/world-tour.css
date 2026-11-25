@@ -1,0 +1,69 @@
+/* The tour on the wall (world/world-tour.js, world/world-stage.js): the balloon (the On tap tag's panel in its Playing state), its string,
+   the docked Bead, the facts pinned on the wall, the wipe on the wall, the rest view's line and the card's Back to the wall. The parts are
+   the shared panel, icon button, button, chip and badge; this file places and sizes them. Unity: TourBalloon a world-space UI Toolkit
+   panel (its scale set each frame for its pt size), the string a LineRenderer, the stage a quad on the wall's plane. */
+/* over the main screen's chrome (5: its pointers to places off the screen), under Azu on the wall (9) and the dock */
+.wtour{position:absolute;inset:0;z-index:6;pointer-events:none}
+.wtour .wt-slot > *,.wtour .wt-fact,.wtour .wt-cmp{pointer-events:auto}
+/* the string: the needle turned soft (its sag and width from world/balloon-leash.js); Playful's a ribbon in the accent */
+.wtour .wt-string,.wtour .wt-leads{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wtour .wt-string path{fill:none;stroke:var(--ts-on-scrim);stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.ts-style-playful .wtour .wt-string path{stroke:var(--ts-accent)}
+/* the balloon: its box from the tokens, opaque over the camera (the solid panel: Premium paper, Playful its sticker) */
+.wtour .wt-ball{position:absolute;left:0;top:0;width:max-content;max-width:var(--ts-balloon-caption)}
+.wtour .wt-ballp{display:flex;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l);box-shadow:var(--ts-elevation-2)}
+.wtour .wt-ball--caption{width:var(--ts-balloon-caption)}
+.wtour .wt-ball--panel{width:var(--ts-balloon-caption);max-height:var(--ts-balloon-panel);display:flex}
+.wtour .wt-ball--panel .wt-ballp{flex-direction:column;align-items:stretch;min-height:0;overflow:auto;padding:var(--ts-space-3)}
+.wtour .wt-ball--bead .wt-ballp{padding:0;border-radius:var(--ts-radius-round);width:var(--ts-balloon-bead);height:var(--ts-balloon-bead);justify-content:center}
+.wtour .wt-bead{position:relative;display:grid;place-items:center;width:var(--ts-balloon-bead);height:var(--ts-balloon-bead);cursor:pointer}
+.wtour .wt-bead .azstill{width:72%;height:72%;object-fit:contain}
+.wtour .wt-bead .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.wtour .wt-ring{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+.wtour .wt-ring .tr{fill:none;stroke:var(--ts-progress-track);stroke-width:3}
+.wtour .wt-ring .pg{fill:none;stroke:var(--ts-accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:144.5}
+.wtour .wt-pic{flex:none;width:var(--ts-touch-target);height:var(--ts-touch-target);border-radius:var(--ts-radius-m);background-repeat:no-repeat;background-color:var(--ts-surface-2)}
+.wtour .wt-words{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--ts-space-1);cursor:pointer}
+.wtour .wt-l{margin:0;font:600 var(--ts-size-body)/1.3 var(--ts-font-body);color:var(--ts-ink);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.wtour .wt-l .tw.on{background:var(--ts-highlight);border-radius:var(--ts-radius-s)}
+.wtour .wt-next{color:var(--ts-ink-3);font-weight:400}
+.wtour .wt-title{font-family:var(--ts-font-display)}
+.wtour .wt-frow{font:400 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.wtour .wt-frow b{color:var(--ts-ink)}
+.wtour .wt-cardb{flex:none;align-self:flex-start}
+.wtour .wt-ball--panel .wt-cardb{position:absolute;right:var(--ts-space-2);top:var(--ts-space-2)}
+.wtour .wt-panelin{min-height:0}
+.wtour .wt-blk .bprev,.wtour .wt-blk > *{max-width:100%}
+.wtour .wt-end{min-width:0}
+/* the end: What next? takes the phone's width (its chips and the places beside it are a row) */
+.wtour .wt-ball--end{width:calc(100% - 2 * var(--ts-space-4));max-width:none}
+.wtour .wt-fadein{animation:wtFade var(--ts-duration-fade) var(--ts-ease) both}
+@keyframes wtFade{from{opacity:0}to{opacity:1}}   /* tween: TourBalloon, Reduce Motion's fade to its new place (opacity 0 -> 1) */
+/* away: the Bead docked at the screen's edge, its arrow to the place, smaller as the place nears; the look-back line under it */
+.wtour .wt-dock{position:absolute;left:0;top:0;translate:-50% -50%;scale:var(--wtk,1);border:0;padding:0;background:none;cursor:pointer;width:var(--ts-balloon-bead);height:var(--ts-balloon-bead)}
+.wtour .wt-dockp{display:grid;place-items:center;width:100%;height:100%;border-radius:var(--ts-radius-round);box-shadow:var(--ts-elevation-2)}
+.wtour .wt-arrow{position:absolute;left:50%;top:50%;width:var(--ts-icon-size);height:var(--ts-icon-size);margin:calc(var(--ts-icon-size) / -2) 0 0 calc(var(--ts-icon-size) / -2);
+  transform:rotate(var(--wta,0deg)) translateX(calc(var(--ts-balloon-bead) / 2 + var(--ts-space-1)));color:var(--ts-on-accent);background:var(--ts-accent);border-radius:var(--ts-radius-round);
+  display:grid;place-items:center;box-shadow:var(--ts-elevation-1)}
+.wtour .wt-arrow .ts-icon{width:70%;height:70%}
+.wtour .wt-dockln{position:absolute;top:calc(100% + var(--ts-space-2));left:50%;translate:-50% 0;width:max-content;max-width:var(--ts-balloon-caption);padding:var(--ts-space-1) var(--ts-space-3);
+  border-radius:var(--ts-pill-radius);background:var(--ts-surface);color:var(--ts-ink);font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);box-shadow:var(--ts-elevation-1)}
+/* Quick facts pinned on the wall: a chip per fact, its leader line to a dot on the part */
+.wtour .wt-fact{position:absolute;left:0;top:0;width:max-content;max-width:var(--ts-bubble-max-width)}
+.wtour .wt-factp{display:flex;flex-direction:column;padding:var(--ts-space-1) var(--ts-space-3);border-radius:var(--ts-radius-m);box-shadow:var(--ts-elevation-1)}
+.wtour .wt-fl{font:700 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);color:var(--ts-ink-2);text-transform:uppercase;letter-spacing:.04em}
+.wtour .wt-fv{font:700 var(--ts-size-body)/1.25 var(--ts-font-display);color:var(--ts-ink)}
+.wtour .wt-leads path{stroke:var(--ts-on-scrim);stroke-width:var(--ts-line-width);fill:none}
+.wtour .wt-leads circle{fill:var(--ts-accent);stroke:var(--ts-on-scrim);stroke-width:var(--ts-line-width)}
+/* Before / After on the wall: the wipe laid on the place's box */
+.wtour .wt-cmp{position:absolute;left:0;top:0}
+.wtour .wt-cmp > *{width:100%;height:100%;margin:0}
+.wtour .wt-cmp .ts-media__pic,.wtour .wt-cmp .ts-compare{width:100%;height:100%;aspect-ratio:auto}
+.wt-ba [data-m3dwall]{visibility:hidden}
+/* the dock's own figure steps aside while Azu stands on the wall */
+.wt-on .mascot{visibility:hidden}
+/* the rest view: the wall's still at the place's pose, its line at the top */
+.wtour .wt-restchip{position:absolute;left:50%;top:var(--ts-space-4);translate:-50% 0;display:none;pointer-events:none}
+.wt-resting .wtour .wt-restchip{display:block}
+/* the card's Back to the wall during a tour that started on the wall */
+.wt-back{position:absolute;left:50%;top:var(--ts-space-4);translate:-50% 0;z-index:calc(var(--ts-layer-sheet) + 1)}

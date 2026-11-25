@@ -83,15 +83,20 @@ ed.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.
 /* startTour(from): from the start, or from a step kept by a stop (from = {id: the step}; the features before it know which) */
 /* the tour's next step, ms after now: one timer, owned by the tour run that set it (G.run), cancelled by a stop; so a stopped tour's
    step never advances a tour started right after it */
-function tourNextLater(ms){clearTimeout(G.nextT);var run=G.run;G.nextT=setTimeout(function(){G.nextT=null;if(G.on&&!G.paused&&G.run===run)next()},ms)}
-function startTour(from){emitLatestFirst("startTour.before",from);clearTimeout(G.nextT);G.run=(G.run||0)+1;G.on=true;G.i=0;G.paused=false;sheetTo("full");if(from){var j=D.tour.guideSteps.findIndex(function(s){return s.id===from.id});G.i=Math.max(0,j)}if(musicPick()!=="off")musicOn(true);feedback("open");runStep();emit("startTour.after",from)}
+/* the one move-on timer: owned by the tour run and the step that set it (a jump, Previous, a seek or ⤢ runs another step first: the
+   timer of the step before must not move the tour on from it; at the last step it would stop the tour) */
+function tourNextLater(ms){clearTimeout(G.nextT);var run=G.run,i=G.i;G.nextT=setTimeout(function(){G.nextT=null;if(G.on&&!G.paused&&G.run===run&&G.i===i)next()},ms)}
+/* the tour plays on the wall (round P9.0, call 106 a: world/world-tour.js answers tour.onWall): no card sheet, no travel to the block's
+   view, no scroll; the block's stage and the balloon carry the step */
+function tourOnWall(){return firstAnswer("tour.onWall")===true}
+function startTour(from){emitLatestFirst("startTour.before",from);clearTimeout(G.nextT);G.run=(G.run||0)+1;G.on=true;G.i=0;G.paused=false;if(!tourOnWall())sheetTo("full");if(from){var j=D.tour.guideSteps.findIndex(function(s){return s.id===from.id});G.i=Math.max(0,j)}if(musicPick()!=="off")musicOn(true);feedback("open");runStep();emit("startTour.after",from)}
 function stopTour(){emitLatestFirst("stopTour.before");clearTimeout(G.nextT);G.nextT=null;G.on=false;G.waiting=false;stopSpeech();musicOn(false);clearGuideMarks();renderGuide();emit("stopTour.after")}
 /* round 22 (22.3): a step in another view is first reached as a visitor would (runStep.travel: guide/demo-hand.js taps the story's
    preview or the page's back, the app's own opening plays, then it runs this step again); the scroll is the tour's natural scroll
    (guide/tour-scroll.js's tourScroll) */
-function runStep(){if(G.on&&firstAnswer("runStep.travel",D.tour.guideSteps[G.i])===true)return;emitLatestFirst("runStep.before");var st=G.on&&D.tour.guideSteps[G.i];if(G.on&&!st)stopTour();else if(st){G.waiting=false;
-  if(ui.view!==st.view){goScreen(st.view);renderPhone(false)}
-  clearGuideMarks();var el=st.ref==="hero"?scr.querySelector(".hero"):scr.querySelector('[data-ref="'+st.ref+'"]');
+function runStep(){var wall=G.on&&tourOnWall();if(G.on&&!wall&&firstAnswer("runStep.travel",D.tour.guideSteps[G.i])===true)return;clearTimeout(G.nextT);G.nextT=null;emitLatestFirst("runStep.before");var st=G.on&&D.tour.guideSteps[G.i];if(G.on&&!st)stopTour();else if(st){G.waiting=false;
+  if(!wall&&ui.view!==st.view){goScreen(st.view);renderPhone(false)}
+  clearGuideMarks();var el=wall?null:st.ref==="hero"?scr.querySelector(".hero"):scr.querySelector('[data-ref="'+st.ref+'"]');
   if(el){el.classList.add("gfocus");var y=el.getBoundingClientRect().top-scr.getBoundingClientRect().top+scr.scrollTop-80;tourScroll(Math.max(0,st.ref==="hero"?0:y))}
   if(st.act==="teaser")teaser(true);
   var text=stepText(st),target=st.act==="read"&&D.guide.highlight&&el?el.querySelector(".el-par,.el-lede"):null;if(target)wrapWords(target);
@@ -99,7 +104,7 @@ function runStep(){if(G.on&&firstAnswer("runStep.travel",D.tour.guideSteps[G.i])
      it when the scroll lands; only a first tile is placed at once */
   renderGuide(text);if(G.azNew)moveMascot(el);
   /* a line of a kind with its own voice recipe (stepLine.recipe: the Secret line, mascot/expression.js) */
-  say(text,function(k){markWord(k,target)},function(){if(!G.on||G.paused)return;emit("tourStep.ended",st);
+  say(text,function(k){markWord(k,target)},function(){if(!G.on||G.paused||D.tour.guideSteps[G.i]!==st)return;emit("tourStep.ended",st);
     /* a module may hold the step for the visitor (tourStep.hold: a Request, mascot/attention.js; a Quiz, guide/person.js) */
     if(firstAnswer("tourStep.hold",st)===true)return;
     /* the end (round 17c): a feature may answer for it (tourEnd.answer: guide/tour-end.js, where the tour leaves the visitor and What next?), else Ask opens */

@@ -21,7 +21,7 @@ function camGeom(){var wl=curWall(),W=ph.offsetWidth,H=ph.offsetHeight,k=Math.ma
    wall's width (0 to 1); null when the camera is off or sees another wall. Unity: the AR camera's pose projected on WallConfigData's plane */
 function visitorAlongWall(){if(!cameraOn()||LAB.wall!=="lisbon")return null;var g=camGeom();return g.dw?Math.max(0,Math.min(1,(g.W/2-g.ox)/g.dw)):null}
 /* the picture painted in the flat frame, the layer turned by the camera's pose (world/camera.js camPlace: from the side its box grows past the screen) */
-function camPaint(){var c=document.getElementById("camera");if(c&&ui.view==="main"&&cameraOn()){var g=camGeom(),m=camPlace(c);c.style.backgroundImage="url("+curWall().img()+")";c.style.backgroundSize=g.dw.toFixed(0)+"px "+g.dh.toFixed(0)+"px";c.style.backgroundPosition=(g.ox+m.x).toFixed(0)+"px "+(g.oy+m.y).toFixed(0)+"px"}emit("camPaint.after")}
+function camPaint(){var c=document.getElementById("camera");if(c&&ui.view==="main"&&wallPictureOn()){var g=camGeom(),m=camPlace(c);c.style.backgroundImage="url("+curWall().img()+")";c.style.backgroundSize=g.dw.toFixed(0)+"px "+g.dh.toFixed(0)+"px";c.style.backgroundPosition=(g.ox+m.x).toFixed(0)+"px "+(g.oy+m.y).toFixed(0)+"px"}emit("camPaint.after")}
 on("renderPhone.before",function(keep){D.wall.wallPois=curWall().pois});on("renderPhone.after",function(keep){camPaint();ph.classList.toggle("testwall",LAB.wall!=="ribeira");camLayer();fabLayer()});
 /* the Belém test wall's points are its markers, always shown (the card's wall keeps its own marker; the panorama's places are drawn by
    the world layer, world/world.js) */
@@ -30,7 +30,7 @@ on("camLayer.after",function(){var pins=ph.querySelector(".campins");if(pins&&LA
   var a=ph.querySelector(".camask");if(a&&!overlayOn("ask"))a.remove()});
 /* drag (both ways) and zoom (the wheel, or two fingers) stand in for moving the phone; each move emits phone.moved (the guidance waits for the phone to be still) */
 var camPan=null,pinch=null,ptrs={};
-ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="main"||e.target.closest(".camask,.cpin,.mk,#ptool,button,input,.gbtn-wrap,.gbmenu,.gdbub,.gdock,.gdbeat,.gdstrip,.mn-searchp,.mn-resp,.mn-lens,.mn-bar,.mn-hint,.ts-model-wall"))return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="main"||e.target.closest(".camask,.cpin,.mk,#ptool,button,input,.gbtn-wrap,.gbmenu,.gdbub,.gdock,.gdbeat,.gdstrip,.mn-searchp,.mn-resp,.mn-lens,.mn-bar,.mn-hint,.ts-model-wall,.wt-ball,.wt-dock,.wt-cmp,.wt-fact"))return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
   camDrag=null;var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:ui.camZoom};camPan=null}else camPan={x:e.clientX,y:e.clientY,cx:ui.camX,cy:ui.camY};e.stopPropagation()},true);
 ph.addEventListener("pointermove",function(e){if(!ptrs[e.pointerId])return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var g=camGeom(),q=ph.getBoundingClientRect().width/ph.offsetWidth;
   if(pinch){var ids=Object.keys(ptrs),a=ptrs[ids[0]],b=ptrs[ids[1]];if(a&&b){ui.camZoom=Math.max(1,Math.min(3.2,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d))}}

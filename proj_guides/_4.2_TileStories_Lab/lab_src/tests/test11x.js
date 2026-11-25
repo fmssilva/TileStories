@@ -14,7 +14,8 @@
 // [markers] B's two markers on the Ribeira painting are drawn by the point looks through the resolver (a canvas each, its look the
 //           place's), a level's pick changes the drawing; Locate's found ring still plays (and blinks under Reduced).
 // [explore] without the camera Explore is home: Places and Tours, no Games or Moments, no Ask row; a real click on a Places row opens
-//           the card at Full; a Tours row opens it with the guide's tour playing; closing the card goes back to Explore.
+//           the card at Full; a Tours row plays the guide's tour on the rest view of the wall's photo (call 106 a); closing the card, or
+//           the tour stopped, goes back to Explore.
 // [soon]    a place not ready shows its Coming soon badge on tap; a real click opens its card in the Coming soon state (badge, name,
 //           what is coming); Back to the wall closes it.
 // [regress] the World Lab's checks for the screens and the camera, ported: unproject inverts the projection from the side; from the
@@ -136,8 +137,11 @@ const { chromium, labUrl } = require('./pw');
   await click('.scr .ts-topbar [data-act="close"], .scr .ts-topbar [aria-label="Close"]').catch(() => false); await W(400);
   if (await R('ui.view') !== 'explore') { await R('sheetTo("closed");""'); await W(300) }
   const xb = await J('[ui.view,ui.history.length]');
-  await click('.xp [data-xptour="painting"]'); await W(1500); const xt = await J('[ui.view,ui.stop,!!G.on]');
-  ok('[explore] Explore → a real click on a place opens its card at Full; a Tours row opens it with the guide\'s tour playing; closing goes back to Explore', xc[0] === 'main' && xc[1] === 'full' && xb[0] === 'explore' && xt[0] === 'main' && xt[1] === 'full' && xt[2], [xc, xb, xt]);
+  // call 106 a (G3): without the camera a Tours row plays the tour on the rest view of the wall's photo (the card one tap away)
+  await click('.xp [data-xptour="painting"]'); await W(1500); const xt = await J('[ui.view,ui.stop,!!G.on,!!ui.wt&&ui.wt.where,ph.classList.contains("wt-resting"),!!ph.querySelector(".wt-ball")]');
+  ok('[explore] Explore: a real click on a place opens its card at Full; a Tours row plays the tour on the rest view of the wall photo (call 106 a); closing goes back to Explore', xc[0] === 'main' && xc[1] === 'full' && xb[0] === 'explore' && xt[0] === 'main' && xt[1] === 'closed' && xt[2] && xt[3] === 'wall' && xt[4] && xt[5], [xc, xb, xt]);
+  await R('if(G.on)stopTour();""'); await W(400); const xs = await J('[ui.view]');
+  ok('[explore] ...the tour stopped, Explore again', xs[0] === 'explore', xs);
   await R('if(G.on)stopTour();cameraSet(true);""'); await W(400);
 
   // ---------- [soon] ----------

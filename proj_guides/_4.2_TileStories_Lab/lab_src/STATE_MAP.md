@@ -202,6 +202,13 @@ One row per key of the old root `S`, and a row for each field split off. Writers
 | -- | the screens to go back to (back(): the top overlay, the sheet, then the screen before) | `ui.history` | -- (runtime: the screen stack) | screen/router |
 | -- | the overlays open, bottom first: settings, contents, menu (the guide's ✦ menu), ask (Ask about the view), try (Things to try) | `ui.overlays` | -- (runtime: the panels over the screen) | screen/router (setOverlay, closeOverlays, back) |
 | -- | the preview bar's Camera / No camera: a phone without the camera (Explore is home) | `LAB.noCamera` | Lab-only (in the app: the AR session's availability and the camera permission, cameraOn()) | screen/explore |
+| -- | the tour on the wall (round P9.0, call 106): where the tour plays (wall / card) and the balloon's size per stage (the wall acts, the guide tells, the step asks) | `D.guide.tourWhere`, `D.guide.wtSize` | GuideConfig (PROPOSED: `tourStage`, `balloonSizes`) | world/world-tour |
+| -- | each tag look's Playing state (the balloon's Caption with the place's picture or words only) | `D.app.tagPlaying` | the tag look family (PROPOSED: TagLook's `playing`) | world/world-tour |
+| -- | App › 1.5 › Comfort: the dead zone, the grace before Away, the tilt for Lowered, the longest phone-up time, Lowering the phone (rest / pause) | `D.app.comfort` | AppPolicy (PROPOSED: ComfortPolicy) | world/world-tour |
+| -- | the wall's standing spot distance (m) and the tour balloon's leash (m on the wall) | `D.wall.standM`, `D.wall.leashM` | WallConfigData (PROPOSED: `standDistanceM`, `leashM`) | world/places (defaults), world/world-tour (rows) |
+| -- | a block kind's world stage, the author's pick among the kind's declared stages; a step's own Where | `D.card.blockDefs.<kind>.stage`, `D.tour.guideSteps.<i>.where` | BlockKindDefinition's `stage` / the step's `where` (PROPOSED) | world/world-tour (rows) |
+| -- | the tour on the wall now: its place, the balloon's size, the step's stage, the look-away state, the anchor's spring, the rest view | `ui.wt` | -- (runtime: WorldTourController) | world/world-tour |
+| -- | the preview bar's Lower the phone (the phone tilted down) | `LAB.lowered` | Lab-only (in the app: the GravitySensor's tilt) | world/world-tour |
 | -- | the preview bar's Phone · Scene switch (Scene: the wall without the app's chrome, every shape outlined) | `LAB.screen` | Lab-only (Unity's Scene view) | screen/main, world/world |
 | `screen` | gone: the device (W's four) | `ui.device` | -- (runtime: Screen.width / height, Screen.orientation; the Device Simulator in the Editor) | screen/device |
 | `focusOn` | Focus on what I edit | `LAB.focusOn` | Lab-only | core/state, editor/shell |

@@ -92,7 +92,7 @@ function dkSkip(k,c){return dkIB("gd-skip"+(c?" "+c:""),{icon:k,aria:TXT(k==="ba
 function dkCtl(c){var o=c==="gd-capsule"?" gd-capsule-in":"";return'<div class="gd-ctl'+(c?" "+c:"")+'">'+dkSpeed(!!o)+dkStep("prev","gd-pn"+o)+dkSkip("back10",o.trim())+dkPP("gd-play"+o,"l")+dkSkip("fwd10",o.trim())+dkStep("next","gd-pn"+o)+dkStopB("gd-stopb"+o)+'</div>'}
 function dkKb(){return dkIB("gd-kb",{icon:"keyboard",kind:"outline",aria:TXT("dock_type"),attrs:' data-dock="type"'})}
 /* Controls at Mini: Pause + Stop, Pause only, or Tap on the line (no buttons; the keyboard to ask by typing) */
-function dkMiniCtl(){var mc=D.guide.miniCtl,o=dkLook()==="prompter"?" gd-capsule-in":"";if(mc==="line")return dkKb();return'<div class="gd-mini">'+dkSkip("back10","gd-mc gd-mback"+o)+dkPP("gd-mc gd-mpp"+o)+(mc==="pausestop"?dkStopB("gd-mc gd-mstop"+o):"")+'</div>'}
+function dkMiniCtl(){var mc=D.guide.miniCtl,o=dkLook()==="prompter"?" gd-capsule-in":"",more=pipe("dock.miniCtl","",o);if(mc==="line")return dkKb()+more;return'<div class="gd-mini">'+dkSkip("back10","gd-mc gd-mback"+o)+dkPP("gd-mc gd-mpp"+o)+(mc==="pausestop"?dkStopB("gd-mc gd-mstop"+o):"")+more+'</div>'}
 /* the open button: the up chevron (an icon button); the Player's is the mascot's face (its art is the button: the dock's own) */
 function dkOpenB(c,cap){return c?'<button type="button" class="gd-grab '+c+'" data-dock="cycle" aria-label="'+TXH("dock_open")+'">'+dkAv()+'</button>':dkIB("gd-grab gd-openb"+(cap?" gd-capsule-in":""),{icon:"up",aria:TXT("dock_open"),attrs:' data-dock="cycle"'})}
 /* the hide tab on the Mini's top edge: its tab of surface is the dock's (::before), the chevron an icon button */

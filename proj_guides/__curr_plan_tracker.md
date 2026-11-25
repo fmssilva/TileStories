@@ -1,31 +1,53 @@
-# Plan tracker: Lab round P8.6 (call 105: azu_tile out, test11l's new base, P8.5's open reds)
+# Plan tracker: Lab round P9.0 (the tour on the wall, v0; calls 106, 108)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P8.6". HEAD b3a1ba6 briefs it. Calls 100-105.
-Scratch: `...scratchpad\p86\`. Runs one at a time (free memory > 3 GB, CPU < 40 % before each). No git writes. Server 8642 stays up.
-Out: voice renders, new sounds, new gestures, Unity, the FULL tier.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P9.0". HEAD 8f1e833 briefs it. Study `_4.3_Tour_In_The_World_Study.md` §4 a, b, e, f, g, §8.
+Scratch: `...scratchpad\p90\`. Runs one at a time (free memory > 3 GB, CPU < 40 %, no stray node / Edge / bash test process). No git writes.
+Server 8642 stays up. Out: the earthquake and scenes, the step's On the wall row, the flip tile, voice renders, new models, Unity, FULL.
+Provisional (shown on the print): Q6 (a) words in the balloon, 2 lines, the teleprompter at text L and up; Q10 (a) Azu on a ledge, edge lean when away.
+
+## Where it lives (PROTOTYPE_STRUCTURE: world/ owns the wall; one home per feature)
+- `src/world/balloon-leash.js` (pure, BalloonLeashRule): the leash in m from the standing spot's angle, the dead zone, the target on the
+  wall plane clamped to the leash, the critically damped spring (Fun: one soft overshoot), the string's sag and thinning.
+- `src/world/look-away.js` (pure, LookAwayRule): In view, Edging, Away, Lowered, Lost; a step needs the wall from its stage.
+- `src/world/tour-stage.js` (pure, TourStageResolver): the stage ladder, a step's Where › its kind's declared default › Balloon, the
+  missing part one stage quieter, the balloon size per stage.
+- `src/world/world-tour.js` + `.css` (WorldTourController, TourBalloon, RestView): the tour on the wall, the balloon (the On tap tag's
+  panel in its Playing state), the string, the spring loop, ⤢ to the card and Back to the wall, the end as What next?, Azu on the
+  ledge and at the edge, the docked Bead, the rest view, the Rest button, the preview bar's Lower the phone; its Editor rows and demos.
+- `src/world/world-stage.js`: the three kinds on the wall (Quick facts pinned with leader lines, Before / After on the wall, 3D standing).
+- `src/world/tour-scenes.js` (Lab only): tw_start, tw_leash, tw_away, tw_lower, tw_card.
+- Edits at their owners: `screen/router.js` (the tour action's stage), `guide/tour.js` (runStep asks `tour.onWall`), `guide/focus.js`
+  (stepEl asks the stage's element), `guide/teleprompter.js` (In the balloon), `guide/dock.js` (the Mini's extra controls), `mascot/walk.js`
+  (the walker's wall host kept for the tour), `mascot/azu3d.js` (look-at on the wall host), `blocks/registry.js` (each kind's stage),
+  `world/places.js` (the palace's parts, the standing spot, the leash), `core/theme.js` + `editor/app-tab.js` (balloon tokens),
+  `editor/tree.js` (placements), `core/words.js` (words), `build.py`.
+
+## Editor rows (index nodes)
+- Marker Config › 2.3 Labels and tags: part `tag:playing` (each tag look's Playing state).
+- App › 1.2 Design system › Depth and motion: the balloon's tokens (read only, the table).
+- App › 1.5 Policy: part `pol:comfort` (dead zone, grace, tilt, longest phone-up, Lowering the phone).
+- Places › 3.1 The wall: part `wall:leash` (standing spot distance, the leash "1.2 m ≈ 25°").
+- Guide › 7.2 The tour: foldout `gt:world` In the world (Where the tour plays, the size per stage); 7.1's Words during a tour + In the balloon.
+- Detail Card › 4.3 Blocks › each kind: In the world row; Places › 3.3.8 Guide script: each step's Where row (passive line + pick).
 
 ## Steps
-- [x] 0. Build at 0.
-- [x] A. azu_tile out: `azu_tile.glb`, `azu_tile.blend`, `tile_face.png`, `thumbs/tile.png` deleted (nothing else reads them);
-      `rig_meshy.py` thumbs() default without the tile; `_3.7` §10 / §11 say it was removed in call 105.
-- [x] B1. A copy of the base's commit (07f8d84) on 8644 signs 48 of 48 as `test11l_base.json` (with its voicebench); its signature
-      compared piece by piece with the tree: only the kit's psst group (97 c, 98) and try -> show (100 d, 101 a) differ.
-- [x] B2. Pixel pairs (main, demo, story, gallery, the kit, the card at Full past the hero; four combinations): the chips' 500 (90 c),
-      the nav labels' 500 (91 a), the model's still (93 b), the psst (97 c); a bug found: the tight bar not applied when the hero
-      shows the bar (`card/hero.js` barAfterHero fits it now; test10z [labels], MUTATE red). Sheet `p86/cap/t11l_diffs.png`.
-- [x] B3. RECORD=1 on the tree (48 of 48 equal to the classified dump); test11l's header names the record.
-- [x] C0. The seven C files rerun alone on the tree (`p86/rerun_head`): red 9z, 9sc, 11w (tap, draw), 9ea (Try row), 9ja (spotlight, B/A); green 9f, 9db.
-- [x] C1. test9z [bubble]: the bubble grows from its tail (transform-origin); the head followed by its bone; [seek] rerun.
-- [x] C2. test9sc: the edge lean's hit square steps clear of the tip's bubble (`mascot/placement.js` azHitPlace).
-- [x] C3. test11w [tap]: the live 3D canvas took taps past its host (`canvas.az3d{pointer-events:none}`); [draw] both modes at one frame time.
-- [x] C4. test9ea: the ladder's row is Try (P8.5); The start's foldout opened from closed; 394 s (440 s of 488 in the Guidance row presses).
-- [x] C5. test9f long press: wait for the tip's landing (tipPlaced) as the swipe does (green alone in C0).
-- [x] C6. test9ja: Spotlight measured after landing; B/A cue shows (cuePlace re-checks); the finger in the file's sequence OPEN.
-- [x] C7. test9db green alone; test11w [draw] at one frame time.
-- [x] D. Tests each alone: test11l, test8w, the C files (one background script), test12k-test12n, the full self-test once.
-- [x] E. Maps, the merge plan's "P8.6 done", the report.
+- [x] 0. Build at 0; reads; subagent maps (Editor rows, test8w, test9ea / test9ja).
+- [x] 1. Pure rules + their Node test (`tests/test12o.js`).
+- [x] A. The balloon (Playing state, three sizes, string, spring + leash, Mini controls, In the balloon, Editor rows).
+- [x] B. Tour from On tap, ⤢ to the card, Back to the wall, the end, More in the card.
+- [x] C. Three kinds staged; In the world rows; the step's Where row and fallback line.
+- [x] D. Azu on the ledge, look and point, the edge lean when away, RM / Mascot Off.
+- [x] E. LookAwayRule live: Away (Bead + arrow, the wait), Return (resumeAt), the rest view, Rest, Lower the phone, Comfort rows.
+- [x] G1. Hand tests in the console (tw_*); look and the print `p90/cap/tw_sheet.png`.
+- [x] G2. The world-tour feature file (`tests/test12p.js`) with MUTATE.
+- [x] F1. test9ea cut (one row a foldout, `tests/test9e.js` PART 2). [x] F2. test8w [mouth]: stale check (a paused recorded line holds the mouth at rest every frame, mouth.js mouthHeld); the test stops the line. [x] F3. test9ja finger: two ~1 s WebGL starts (the card's inline 3D and 360 under SwiftShader) swallow the 1.65 s drag; the scene arms the cue once the card draws calmly (`gdScCalm`).
+- [x] T. Runs alone: test12o, test12p, test8w, test9ea, test9ja, the On tap / card / tour files, test11l.
+- [x] M. Maps, merge plan "P9.0 done", report.
 
 ## State
-- Paused by the Architect mid after1 (test9f / test9ea killed); after1 so far: 9sc 110/0, 11w 28/0, 9z 22/0, 9ja 49/1 (B/A).
-- Build at 0 after A/B. test10z 14/0 ([labels] new), MUTATE 6 red.
-- Final: all files green alone but test9ja's B/A finger; self-test bad=0 (ok=3051) 14.8 min, peaks 572/445/666/1011 MB. Merge plan call 107.
+- Build at 0 at the start (16:25); at 0 after A-E.
+- test12o 8/0 (MUTATE 6 red). The five console scenes pass from a probe (tw_start, tw_leash, tw_away, tw_lower, tw_card).
+- Print v1 `p90/cap/tw_sheet_v1.png`; fixed after it: the docked Bead's arrow (an accent disc), Azu under the Bead, the end panel full width.
+- Maps: PROTOTYPE_STRUCTURE (6 new modules, walk, teleprompter, tour, focus, router), tests/README (12o, 12p), STATE_MAP, LANG_MOTION_MAP, VOICE_MAP, COMPONENT_MAP.
+- Runs alone (p90/rerun_final, p90/rerun_final2, p90/rerun_t8w): test12o 9/0 (MUTATE 7), test12p 24/0 176 s (MUTATE 3 + 8), test8w 17/0,
+  test9ea 10/2 178 s, test9ja 49/1 685 s, test11x 30/0, test9da 57/0, test12n 25/0, test9z 22/0, test11l 7/0 (re-recorded: three named changes).

@@ -16,7 +16,8 @@ const SRC = process.env.VOCAB_SRC || path.join(__dirname, '..', 'src'), HOME = p
 const SCANNED = ['blocks', 'card', 'media', 'screen', 'world'];
 // a row's key that a module uses for another vocabulary of its own: [file, word, why]
 const OTHER = [['card/states.js', 'lost', 'the card state Wall not found: the camera lost the wall (Card Controls › Loading & states), not the condition'],
-  ['screen/main.js', 'lost', "the minimap's At: shown while the wall is lost (App › Screens › Main AR screen), not the condition"]];
+  ['screen/main.js', 'lost', "the minimap's At: shown while the wall is lost (App › Screens › Main AR screen), not the condition"],
+  ['world/look-away.js', 'lost', 'the look-away state Lost: tracking lost while the phone still points (LookAwayRule, call 106 c), not the condition']];
 // the fields that hold a row's key: a pick, never a copy
 const PICKS = /^(category|status|step|steps|level)$/;
 

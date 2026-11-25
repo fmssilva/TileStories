@@ -206,7 +206,10 @@ function gdCueSeen(id){if(gdCueOn(id))gdStop("seen (4 s, or the pin tapped)","se
 function gdWalk(from){var g=gdGroupById("howto");if(!g||g.on===false)return false;if(G.gd.cur)gdStop("the visitor asked for How to use the card");
   if(ui.view==="main"&&ui.stop==="closed"&&!G.on){gdStart(gdHowWall(),"asked by the visitor ("+from+")",{pull:true,asked:true,ms:9000});return true}
   gdLog("shown","(pulled) How to use the card ("+from+"): "+g.items.filter(function(id){return D.guidance.items[id].on}).length+" steps on the card");gdWalkCard();return true}
-on("startTour.before",function(){G.gd.hold=false;if(G.gd.cur&&!G.gd.cur.pull)gdStop("the tour started")});on("runStep.before",function(){G.gd.between=false});on("stopTour.after",function(){G.gd.between=false});
+on("startTour.before",function(){G.gd.hold=false;if(G.gd.cur&&!G.gd.cur.pull)gdStop("the tour started")});/* a step run by anything else while a Moment holds the seam before it (Previous, a seek, a jump, ⤢ to the card): the Moment belonged to
+   that seam, so it ends now, before the step's line starts (its ending later would stop that line), and its hold goes with it (its
+   gdResume would move the tour on from the step running now) */
+on("runStep.before",function(){G.gd.between=false;if(!G.gd.hold)return;G.gd.hold=false;var c=G.gd.cur;if(c&&!c.pull&&(c.item.form==="moment"||c.item.onTour))gdStop("the tour moved on")});on("stopTour.after",function(){G.gd.between=false});
 /* ----- round 7: the tour moves on to its next step (guide/tour.js's next asks next.answer): the scheduler is asked at that moment
    (context.moment = "between": only a Moment); a Moment it picks shows and holds the next step until it ends (G.gd.hold: present.js's
    gdResume goes on); a Moment showing holds it too. The tour stopping ends a Moment (never "ignored": the moment ended it) ----- */

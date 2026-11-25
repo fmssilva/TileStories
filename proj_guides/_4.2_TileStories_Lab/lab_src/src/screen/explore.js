@@ -12,6 +12,9 @@ LAB.noCamera=false;
 D.app.explore={places:true,tours:true,search:true};
 ui.xpQ="";
 function cameraOn(){return!LAB.noCamera}
+/* the wall's picture is shown: the camera, or without it the rest view of a tour on the wall (round P9.0, call 106 a: world/world-tour.js
+   answers wall.picture; the wall's photo at the place's pose stands in for the live camera) */
+function wallPictureOn(){return cameraOn()||firstAnswer("wall.picture")===true}
 /* the rows of a section that match the search's words */
 function xpMatch(name){var q=ui.xpQ.trim().toLowerCase();return!q||name.toLowerCase().indexOf(q)>=0}
 /* the title, the search field, the sections (each a list of rows: a picture, the name, its eyebrow, a chevron) */

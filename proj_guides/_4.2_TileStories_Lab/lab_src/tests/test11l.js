@@ -31,6 +31,9 @@
 //   and the try steps made Requests (a step's does try -> show: g2, g6, g9, the card tour's d4, r6, d11, d17; calls 100 d, 101 a). The
 //   pixels outside the signature (the chips' and nav labels' 500, calls 90 c, 91 a; the tight bar, 93 a; the model's still, 93 b) were
 //   looked at pair by pair (the round's t11l_diffs.png).
+//   Recorded again in P9.0 on its tree (calls 106, 108), over P8.6's base (a copy of 8f1e833 with its voice sets signs 48 of 48): the
+//   views, the theme classes and the mascot sign as before; the JSON tail has three named changes only: the token --ts-duration-spring
+//   in the motion durations (106 b), the Ribeira Palace's named parts (106 d), Words during a tour In the balloon (106, Q6 a).
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');

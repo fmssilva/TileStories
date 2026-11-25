@@ -17,9 +17,12 @@
    vertical layout scrolled by a DOTween (Ease.OutCubic, 420 ms), the old line's opacity tweened out; its surface the panel's look
    (guide/panel-look.js); the bubble's anchor the mascot's head Transform projected to the panel each frame (RuntimePanelUtils
    .CameraTransformWorldToPanel), its side flipped when it would leave the safe area. */
-D.guide.tourWords="tele";D.guide.teleH=184;D.guide.bubbleOut="beside";
+/* Words during a tour (call 106, Q6 a, provisional until the developer sees the print): In the balloon the default: on the wall the
+   balloon's Caption carries them (2 lines), at text L and up the teleprompter (world/world-tour.js wtWordsInBalloon); in the card
+   the teleprompter */
+D.guide.tourWords="balloon";D.guide.teleH=184;D.guide.bubbleOut="beside";
 /* the strip is wanted now: a tour at Mini or Compact, its words on (Aa), no Ask, no game's card; the Looks with a Mini line keep theirs */
-function teleWant(){if(!G.on||!dockOn()||D.guide.tourWords!=="tele"||!guideSetting("captions")||G.askOpen||G.typing||G.tpText==null||!String(G.tpText).trim())return false;
+function teleWant(){var tw=D.guide.tourWords;if(!G.on||!dockOn()||!(tw==="tele"||tw==="balloon"&&!wtWordsInBalloon())||!guideSetting("captions")||G.askOpen||G.typing||G.tpText==null||!String(G.tpText).trim())return false;
   var h=ui.dockH;if(h!=="mini"&&h!=="compact")return false;if(h==="mini"&&(dkLook()==="paper"||dkLook()==="prompter")&&dkWordsOn())return false;
   return!ph.querySelector(".gdbeat:not(.bt-away)")}
 /* the line said now (its index), from the reading head when this text is being said */
@@ -72,14 +75,14 @@ function gbTailTip(){var b=ph.querySelector(".gbubble.gb-head");if(!b)return nul
 
 /* ----- the Editor: Guide › 7.1 The mascot › Speech on screen ----- */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
-  addRows(d,"s7cap",row("Words during a tour",pseg("D.guide.tourWords",["tele","bubble","off"],["Teleprompter","The bubble","Off"]),"While the mascot walks around the card to point at the blocks, at Mini and Compact. Teleprompter: a strip rises from the screen's bottom edge behind the Mini, the line being said lit by the highlighter, the line before sliding up and fading, the next one faint below; it never covers the block being told (the block is kept above it) and its Full script › opens the whole text. The bubble: the mascot's own words in a bubble by its head, following it as it moves (it may cover the words around the mascot). Off: no words on screen at Mini (the block's own words still light up as they are read; Aa and Read all show them). In Paper glass and the Teleprompter Look the Mini's own line of words stays the teleprompter. Unity: a UI Toolkit panel with a gradient mask, its lines scrolled by a DOTween.")+
+  addRows(d,"s7cap",row("Words during a tour",pseg("D.guide.tourWords",["balloon","tele","bubble","off"],["In the balloon","Teleprompter","The bubble","Off"]),"In the balloon (the default): during a tour on the wall the words show in the tour balloon, two lines at most, the line said now lit; at text L and up, and in the card, the teleprompter shows them instead (only one of the two at a time). While the mascot walks around the card to point at the blocks, at Mini and Compact. Teleprompter: a strip rises from the screen's bottom edge behind the Mini, the line being said lit by the highlighter, the line before sliding up and fading, the next one faint below; it never covers the block being told (the block is kept above it) and its Full script › opens the whole text. The bubble: the mascot's own words in a bubble by its head, following it as it moves (it may cover the words around the mascot). Off: no words on screen at Mini (the block's own words still light up as they are read; Aa and Read all show them). In Paper glass and the Teleprompter Look the Mini's own line of words stays the teleprompter. Unity: a UI Toolkit panel with a gradient mask, its lines scrolled by a DOTween.")+
     row("Its height",pslider("D.guide.teleH",130,240,2),"Its height from the screen's bottom edge, in px of a 390 px wide phone (184: about 3 cm on a 6.1-inch phone, about 1.7 cm of it above the Mini, room for two lines of words and its small row).",true)+
     row("A tip's bubble",pseg("D.guide.bubbleOut",["beside","above"],["Beside the mascot's head","Above the mascot"]),"A tip's bubble on the wall or the card: beside the mascot's head, its tail on the head (above only when neither side has room), or above the mascot first. Either way it follows the mascot as it hops to its place."));
   return d.innerHTML});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(bubbleOut|"));
 /* the phone's signature (the self-test): the strip as the visitor sees it, for the tour's first line, or none */
-on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.(tourWords|teleH)|D\.app\.components\.panel\.light/))return h;var t=TXT("tour_promise");return h+"#tele:"+D.guide.tourWords+"|"+(D.guide.tourWords==="tele"?'<div class="'+teleCls()+'" style="--tlh:'+Math.round(+D.guide.teleH||184)+'px">'+teleHtml(t)+'</div>':"")});
+on("modelSig.sig",function(h){if(!sigWant(/D\.guide\.(tourWords|teleH)|D\.app\.components\.panel\.light/))return h;var t=TXT("tour_promise");return h+"#tele:"+D.guide.tourWords+"|"+(D.guide.tourWords==="tele"||D.guide.tourWords==="balloon"?'<div class="'+teleCls()+'" style="--tlh:'+Math.round(+D.guide.teleH||184)+'px">'+teleHtml(t)+'</div>':"")});
 /* each row's demo: the tour at Mini, a step whose words the mascot says while it moves; the tip on the wall */
-rowDemos({"D.guide.tourWords":{tour:"g2",dock:"mini",ring:function(){return D.guide.tourWords==="tele"?".gtele":D.guide.tourWords==="bubble"?".gbubble|.mascot":".gdock"}},
+rowDemos({"D.guide.tourWords":{tour:"g2",dock:"mini",ring:function(){return D.guide.tourWords==="tele"||D.guide.tourWords==="balloon"?".gtele":D.guide.tourWords==="bubble"?".gbubble|.mascot":".gdock"}},
   "D.guide.teleH":{tour:"g2",dock:"mini",ring:".gtele|.gdock"},
   "D.guide.bubbleOut":{wall:true,wait:300,act:function(){gdDemoItem("tapmarker")},ringAfter:900,ring:".gdbub"}});

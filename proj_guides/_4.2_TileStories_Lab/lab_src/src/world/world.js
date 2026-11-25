@@ -12,7 +12,7 @@
 WALLS.lisbon={media:"media:wall_lisbon_1755",img:function(){return mediaSrc(this.media)},w:1280,h:883,markers:[],get pois(){return worldPoints()}};
 function worldPoints(){var pl=D.wall.plane;return D.wall.pois.map(function(p){var pt=p.point?(WALLS.ribeira.pois||[]).filter(function(q){return q.id===p.point})[0]:null;return{id:p.point||p.id,name:p.name,u:p.pos.x/pl.w,v:p.pos.y/pl.h,card:!!p.point,year:pt?pt.year:p.year||null,cat:pt?pt.cat:null}})}
 /* the world is drawn on the authored wall's own picture, at the wall, with the camera */
-function worldOn(){return LAB.wall==="lisbon"&&ui.view==="main"&&cameraOn()}
+function worldOn(){return LAB.wall==="lisbon"&&ui.view==="main"&&wallPictureOn()}
 
 /* ----- the art's fixed colours (Color32: the wall's paint does not follow light or dark; the app's own parts take the theme) ----- */
 var WALL_ART={ink:[227,189,114],shade:[8,16,28],night:[6,8,12],white:[255,255,255],black:[0,0,0],tin:[255,248,236],cobalt:[31,63,154],
