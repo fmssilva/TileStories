@@ -50,6 +50,8 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
     if(!model.userData.azY0)model.userData.azY0={y:model.position.y,ry:model.rotation.y,rz:model.rotation.z};
     var box=bounds(model),c=box.getCenter(new T.Vector3()),sz=box.getSize(new T.Vector3()),h=Math.max(sz.y,sz.x)*1.15;st.height=sz.y;
     cam.position.set(c.x,c.y,c.z+sz.z/2+h/2/Math.tan(14*Math.PI/180));cam.lookAt(c);
+    /* its feet on the canvas (a share of its height): every growth scales about them (call 102 b: it grows in place, never off it) */
+    cam.updateMatrixWorld(true);var fv=new T.Vector3(c.x,box.min.y,c.z).project(cam);st.feet=Math.max(.5,Math.min(1,(1-fv.y)/2));if(cv)cv.style.setProperty("--az-feet",(st.feet*100).toFixed(1)+"%");
     mixer=new T.AnimationMixer(model);acts={};g.animations.forEach(function(a){var x=mixer.clipAction(a);if(AZ3D_ONCE.indexOf(a.name)>=0){x.setLoop(T.LoopOnce);x.clampWhenFinished=true}acts[a.name]=x});
     st.clip="";st.src=src;st.info=check(g);st.bones={head:bones.head&&bones.head.name,body:bones.body&&bones.body.name};play("idle",0)}
   function morph(name,v){if(!model)return;model.traverse(function(o){var i=o.morphTargetDictionary&&o.morphTargetDictionary[name];if(i!==undefined)o.morphTargetInfluences[i]=v})}
@@ -65,7 +67,8 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
      LateUpdate, the hop's crouch / air / land the Animator's): the root turned side on (its yaw about the up axis), dropped for a crouch
      (a share of the model's height: never a scale), the body leaning in the screen's plane (toward +x, degrees) and bent forward (about
      the screen's horizontal), the head's base turn (toward +x); eased like the look, set at once under Reduce Motion. The growth (P8.3:
-     Come closer and the knock, toward the glass; Unity: the RawImage's scale) is the canvas' scale, at most 1.25 */
+     Come closer and the knock, toward the glass; call 102 b: an Expression gesture; Unity: the RawImage's scale, its pivot at the feet)
+     is the canvas' scale about the figure's feet, at most 1.25 */
   function stance(dt,now){var s=az3dStance(cv,now),D2R=Math.PI/180,k=s.form==="still"||s.key!==ST.key&&s.at?1:1-Math.exp(-dt/Math.max(.01,s.ease)),z=model.userData.azY0;
     ["yaw","tilt","lean","head","drop","bend","grow"].forEach(function(n){ST[n]+=(s[n]-ST[n])*k;if(Math.abs(ST[n]-s[n])<1e-3)ST[n]=s[n]});ST.key=s.key;ST.to=s;
     var sc=Math.min(1.25,ST.grow+(s.pulse||0));cv.style.scale=sc!==1?sc.toFixed(3):"";model.rotation.y=z.ry+ST.yaw*D2R;model.rotation.z=z.rz-ST.tilt*D2R;model.position.y=z.y-ST.drop*(st.height||1)}
@@ -90,6 +93,9 @@ var Azu3D=(function(){var T=null,GL=null,cv=null,R=null,scene=null,cam=null,mode
     ["head","body"].forEach(function(k){if(bones[k])bones[k].userData.azClip=bones[k].quaternion.clone()});pose(dt,now);
     Object.keys(st.mouth).forEach(function(k){st.mouth[k]+=(st.to[k]-st.mouth[k])*Math.min(1,dt*18);morph(k,st.mouth[k])});
     if(now>st.nextBlink){st.blinkT=now;st.nextBlink=now+2500+Math.random()*2500}morph("Blink",!still&&now-st.blinkT<140?1:0);
+    /* the head bone's place on the canvas (a share of its width and height), as drawn: what a tip's bubble follows through a hop's
+       crouch and lean (guidance/present.js's gdBubFollow; Unity: the head Transform projected each frame) */
+    if(bones.head){var hv=bones.head.getWorldPosition(new T.Vector3()).project(cam);st.headAt={x:(hv.x+1)/2,y:(1-hv.y)/2}}
     frontPass();R.render(scene,cam);["head","body"].forEach(function(k){if(!bones[k])return;bones[k].userData.azPosed=bones[k].getWorldQuaternion(new T.Quaternion());if(bones[k].userData.azClip)bones[k].quaternion.copy(bones[k].userData.azClip)});st.frames++;raf=requestAnimationFrame(frame)}
   /* the sit's second pass (call 96 b; Unity: the MascotFront camera, its culling mask the front arm's layer): the front-arm mesh alone,
      the same camera and pose, copied into the sit's front box (.azsit-front, over the card); the full figure is drawn after it */
@@ -176,7 +182,11 @@ function az3dStance(cv,now){var host=cv&&cv.parentNode,pl=host&&host.dataset&&ho
     out.key="hop";out.ease=.05;out.form=dh.form;out.drop=ph0.crouch*oh.crouch;out.bend=ph0.crouch*oh.bend_deg-ph0.air*4;out.lean+=ph0.air*h.dir*oh.lean_deg}}
   /* (P8.3) Come closer and the knock: toward the glass, the body bent to the visitor and the figure grown (its gain, at most 1.25; none
      under Reduce Motion: the pose set at once); the idle weight shift: the root tips onto one side and dips, then settles */
-  var cg=gestureNow();if(cg&&host&&host===az3dHost()&&(cg.id==="closer"||cg.id==="knock")){var oc=cg.o,gs=gestureGainFor(guideLife()).size;
+  var cg=gestureNow();
+  /* call 102 b: an Expression gesture grows the figure while it plays (mascot/expression.js's expGrowOf: its knob, Calm, Reduce Motion,
+     the words the grown figure would cover), eased in over its start and back after its end */
+  var gx=host&&host===az3dHost()?expGrowOf(cg,host):null;if(gx&&gx.k!==1){out.key+="|grow";out.ease=D.guide.gestureGrow.ease_s;out.grow=gx.k}
+  if(cg&&host&&host===az3dHost()&&(cg.id==="closer"||cg.id==="knock")){var oc=cg.o,gs=gestureGainFor(guideLife()).size;
     out.key+="|"+cg.id;out.ease=oc.ease_s||.3;out.form=cg.form;out.bend+=oc.bend_deg||0;out.grow=cg.form==="still"?1:Math.min(1.25,1+((oc.scale||1)-1)*gs);
     /* each knock: a short push against the glass (a pulse on the scale, not eased; a held frame's share when frozen), none when still */
     if(cg.id==="knock"&&cg.form!=="still"){var fz=Azu3D.state().freeze,uk=fz!=null?fz:(now-cg.at)/((oc.dur_s||1.6)*1000);out.pulse=0.04*gs*Math.max(0,1-Math.abs(uk-oc.tap1)/.07,1-Math.abs(uk-oc.tap2)/.07)}}
@@ -188,7 +198,10 @@ function az3dBonesNow(){var b=Azu3D.state().bones;return b?{head:!!b.head,body:!
    Azu beside the ✦ that the tips move (the tip's figure); they never show together (the ✦'s Azu is not drawn during a tour), and if two
    ask at once the first of that order takes it, the other shows its still. Where Azu does not act, mascotStill() (mascot/models.js).
    Unity: one RenderTexture camera on the mascot, its RawImage parented to the active host */
-function az3dHost(){return ph.querySelector(".azwalker")||ph.querySelector(".azpeek-in")||ph.querySelector(".mascot")||(gbAzu()?ph.querySelector(".azfab"):null)}
+/* (call 102 a: with the guide's panel at Full the panel covers the tour's figure, so an Expression gesture plays on the panel's own small
+   Azu, its avatar in the panel's head: the live canvas moves there while it plays (expAvatarActs), then back. Unity: the same
+   RenderTexture shown in the avatar's element, no second camera) */
+function az3dHost(){return ph.querySelector(".azwalker")||ph.querySelector(".azpeek-in")||(expAvatarActs()?expAvatar():null)||ph.querySelector(".mascot")||(gbAzu()?ph.querySelector(".azfab"):null)}
 /* a host the canvas left shows its own drawing again: the model's still (mascotStill()) */
 function az3dShow(h){h.querySelectorAll(".azstill").forEach(function(x){x.style.display=""})}
 /* the fallback: until the model draws (loading, the self-test, file://, three.js or WebGL failing) every host keeps its still */
@@ -198,9 +211,11 @@ function az3dPlace(){var c=Azu3D.canvas();if(!c){Azu3D.load();return}Azu3D.sync(
   if(host.classList.contains("mascot"))host.classList.add("live");Azu3D.start()}
 setInterval(az3dPlace,150);
 on("renderGuide.after",function(){az3dPlace()});
-/* the gestures today's callers start through the director: the wave as the tour starts (once its words show, so the reading signal
-   sees them), think while the answer comes (G.busy); the tour's stop ends its wave */
-on("startTour.after",function(){gesturePlay("wave")});
+/* the gestures today's callers start through the director: the wave as the tour starts, think while the answer comes (G.busy); the
+   tour's stop ends its wave. The wave arrives with the tour's first words (call 102 c, as a tip's gesture does: ctx.arrive): decided
+   before they show, so it plays with the voice off too; after it the reading rule holds (a gesture that does not arrive with its words
+   waits while the visitor reads them) */
+on("startTour.before",function(){gesturePlay("wave",{arrive:true})});
 on("stopTour.before",function(){gestureEnd("wave","the tour stopped")});
 on("renderGuide.after",function(){if(G.busy)gesturePlay("think");else gestureEnd("think","the answer came")});
 /* the ✦'s Azu is drawn again with the guide button: the canvas goes back at once (no still between two of its frames) */
@@ -220,7 +235,7 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;
       row("Generate from a picture",'<table class="tbl az3dgen"><thead><tr><th>Generator</th><th>Free</th><th>To use it from Blender</th></tr></thead><tbody>'+AZ3D_GEN.map(function(g){return'<tr><td>'+esc(g[0])+'</td><td>'+esc(g[1])+'</td><td>'+esc(g[2])+'</td></tr>'}).join("")+'</tbody></table>',"A generator makes one textured model from the picture, in Blender (the blender-mcp add-on's AI Model Generation). There it gets its skeleton, clips and morphs, and is exported as a GLB to import here. The tile is modelled by script instead: a generator's tile is a lumpy slab with the face baked in.",true),"Walks to the wall");
   return d.innerHTML});
 function az3dReport(r){if(r.err)return esc(r.name+": not a GLB the loader can read ("+r.err+").");var i=r.info,p=[];
-  p.push(i.missClips.length?"missing clips: "+i.missClips.join(", "):"all seven clips");p.push(i.missMorphs.length?"missing morphs: "+i.missMorphs.join(", "):"all four morphs");
+  p.push(i.missClips.length?"missing clips: "+i.missClips.join(", "):"all "+AZ3D_CLIPS.length+" clips");p.push(i.missMorphs.length?"missing morphs: "+i.missMorphs.join(", "):"all four morphs");
   p.push(i.front?"the front arm is its own mesh":"no front-arm mesh (name one Azu_ArmFront) so the arm cannot be drawn in front of the card");p.push("size "+i.size.map(function(v){return v.toFixed(2)}).join(" × ")+" (1 = one tile; Unity scales it to 0.15 m on the wall)");
   return esc(r.name+": "+p.join(" · ")+".")}
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-az3d]");if(!t)return;e.stopPropagation();if(!G.on){goScreen("main");if(ui.stop==="closed")sheetTo("half");renderPhone(false);startTour();pauseTour()}Azu3D.force(t.dataset.az3d,3000)},true);

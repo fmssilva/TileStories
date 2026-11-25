@@ -174,6 +174,8 @@ const url = labUrl('#probe');
   const t1 = await R('[!G.gd.cur,gdVM("tapmarker").how,gdVM("tapmarker").acted,G.gd.log.filter(function(l){return l.what==="ended"}).slice(-1)[0].why]');
   ok('A tap on the bubble: it does its action (Tap a marker: it closes) and counts as acted', t1[0] && t1[1] === 'acted' && t1[2] === 1 && /tapped \(acted\)/.test(t1[3]), t1);
   await R('var e=gdVM("tapmarker");e.end=gdNow()-30000;P.gdVisitor.visit.lastEnd=gdNow()-30000;P.gdVisitor.visit.starts=[]'); await runTill('tapmarker', 30000);
+  /* the bubble in its final place first (P8.1, call 95: the tip is placed again once the mascot's hop and edge lean settle, gdTip.placed) */
+  await tipPlaced(p, 8000, 'tapmarker');
   bb = await tipBox(); await p.mouse.move(bb.x + bb.width - 20, bb.y + bb.height / 2); await p.mouse.down();
   for (let i = 1; i <= 8; i++) await p.mouse.move(bb.x + bb.width - 20 - i * 12, bb.y + bb.height / 2, { steps: 2 });
   await p.mouse.up(); await W(250);

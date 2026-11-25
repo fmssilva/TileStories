@@ -28,7 +28,9 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 600) : '')); };
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await R(src)) return true; await W(60); } return false; };
-  const tap = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {}); await l.click({ timeout: 4000 }); await W(250) };
+  /* a real click at the element's middle (the mouse, as every guide test taps: Playwright's own click waited after a busy page's input
+     for its next frame, past its 4 s, and the file stopped there) */
+  const tap = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {}); const r = await l.boundingBox({ timeout: 4000 }); if (!r) throw new Error('no box to tap: ' + sel); await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await W(250) };
   await until('voiceSets().length>=2', 10000);
   if (process.env.MUTATE) {
     await R('document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-gset^=\\"voice|\\"]");if(t){D.guide.voice.set=t.dataset.gset.split("|")[1];setTimeout(function(){P.guide.voice=null},0)}},true);' +
@@ -57,14 +59,19 @@ const url = labUrl('#probe');
 
   // ---------- [every] ----------
   const d0 = await R('JSON.stringify(D.guide.voice)');
-  await openGuideSettings(); await tap('#ph [data-gset="voice|azure-sonia-raquel"]');
+  await openGuideSettings();
+  /* a set that left the offer (a line with no recording, services/voice-coverage.js) is not pickable: the file says so as a check and
+     goes on (call 103: its lines wait for the developer's render) */
+  const srOff = await R('[voicesOffered().indexOf("azure-sonia-raquel")>=0,voiceOfferWords("azure-sonia-raquel"),!!ph.querySelector(\'#ph [data-gset="voice|azure-sonia-raquel"]\')]');
+  if (!srOff[0]) ok('[every] Sonia · Raquel is offered to visitors, so Settings › The guide can pick it (not offered: ' + srOff[1] + '; Settings shows it: ' + srOff[2] + ')', false, srOff);
+  else await tap('#ph [data-gset="voice|azure-sonia-raquel"]');
   const pv = await R('[P.guide.voice,JSON.stringify(D.guide.voice)]'); await R('setOverlay("settings",false);renderAll(false)');
-  ok('[every] Settings › The guide › Sonia · Raquel (real taps): the visitor\'s choice in P.guide.voice, D.guide.voice untouched', pv[0] === 'azure-sonia-raquel' && pv[1] === d0, pv);
-  const s1 = await all(), names = Object.keys(s1);
-  ok('[every] ...every speaker speaks in Sonia · Raquel (a step, a spoken tip, a beat, an answer, the tour\'s end, Back to the game: recorded)', names.every(k => s1[k] && s1[k][0] === 'recorded' && s1[k][1] === 'Sonia · Raquel (Azure)'), s1);
+  if (srOff[0]) ok('[every] Settings › The guide › Sonia · Raquel (real taps): the visitor\'s choice in P.guide.voice, D.guide.voice untouched', pv[0] === 'azure-sonia-raquel' && pv[1] === d0, pv);
+  const s1 = srOff[0] ? await all() : {}, names = srOff[0] ? Object.keys(s1) : [];
+  if (srOff[0]) ok('[every] ...every speaker speaks in Sonia · Raquel (a step, a spoken tip, a beat, an answer, the tour\'s end, Back to the game: recorded)', names.every(k => s1[k] && s1[k][0] === 'recorded' && s1[k][1] === 'Sonia · Raquel (Azure)'), s1);
   await openGuideSettings(); await tap('#ph [data-gset="voice|device"]'); await R('setOverlay("settings",false);renderAll(false)');
-  const s2 = await all();
-  ok('[every] The phone\'s voice (a real tap): every speaker on the device, the answer included (one setting changes every speaker)', names.every(k => s2[k] && s2[k][0] === 'device'), s2);
+  const s2 = await all(), n2 = names.length ? names : Object.keys(s2);
+  ok('[every] The phone\'s voice (a real tap): every speaker on the device, the answer included (one setting changes every speaker)', n2.length > 0 && n2.every(k => s2[k] && s2[k][0] === 'device'), s2);
   ok('[every] ...Speaking now names it: "The phone\'s voice (the voice chosen is the phone\'s)"', /^The phone's voice \(the voice chosen is the phone's\)/.test(await R('voiceNowText()')), await R('voiceNowText()'));
 
   // ---------- [forget] ----------

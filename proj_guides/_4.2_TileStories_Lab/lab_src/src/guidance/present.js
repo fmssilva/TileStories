@@ -135,9 +135,12 @@ function gdPresent(c){gdClearEls();var it=c.item,az=gdMascot();
    same place"): while the mascot hops or walks to its place, its bubble goes with it, each frame, its tail on the head (the bubble at its
    place beside the head at the end, as the solver placed it), kept inside the phone. Unity: the bubble's anchor follows the mascot's head
    Transform projected to the panel each frame */
-function gdBubFollow(c,az,B,dx,dy,ms){var t0=performance.now(),W=ph.offsetWidth,H=ph.offsetHeight;
+/* (the hop's crouch and lean move the head inside the figure: the bubble adds the head bone's own move on the live canvas since the
+   hop began, mascot/azu3d.js's state().headAt) */
+function gdBubFollow(c,az,B,dx,dy,ms){var t0=performance.now(),W=ph.offsetWidth,H=ph.offsetHeight,h0=Azu3D.state().headAt;h0=h0?{x:h0.x,y:h0.y}:null;
   (function fol(){var b=ph.querySelector(".gdbub:not(.gd-out)");if(!b||G.gd.cur!==c)return;var a=gdMascot()||az,tr=String(getComputedStyle(a).translate||"0px 0px").split(" ").map(parseFloat),x=isFinite(tr[0])?tr[0]:0,y=isFinite(tr[1])?tr[1]:0,end=performance.now()-t0>=ms+40,
-      l=end?B.l:Math.max(GD_GUT,Math.min(W-GD_GUT-b.offsetWidth,B.l+x-dx)),t=end?B.t:Math.max(44,Math.min(H-GD_GUT-b.offsetHeight,B.t+y-dy));
+      cv=Azu3D.canvas(),hn=Azu3D.state().headAt;if(!end&&h0&&hn&&cv&&a.contains(cv)){var C=gdPR(cv);x+=(hn.x-h0.x)*(C.r-C.l);y+=(hn.y-h0.y)*(C.b-C.t)}
+      var l=end?B.l:Math.max(GD_GUT,Math.min(W-GD_GUT-b.offsetWidth,B.l+x-dx)),t=end?B.t:Math.max(44,Math.min(H-GD_GUT-b.offsetHeight,B.t+y-dy));
     b.style.left=Math.round(l)+"px";b.style.top=Math.round(t)+"px";if(!end)requestAnimationFrame(fol)})()}
 /* the rings: on a marker it sits in the wall's layer under the markers, so the marker and its name are drawn over it (never covered; a
    redrawn wall gets it back); round the ✦ it sits just under the button's own layer */

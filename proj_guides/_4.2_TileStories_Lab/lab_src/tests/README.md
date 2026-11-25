@@ -678,11 +678,11 @@ What each test file in this folder checks, by the modules it covers. How to run 
   the picture on 3.3.4 sets its focus point, One at a time crops the portrait print with that point in view. `MUTATE=1` or one of
   `records|label|ready|still|ontap|focus` (a block names a file; the label pass never runs; the check ignores the review; the check
   ignores the still; the rows never wrap; the crop ignores the focus) turns its section red.
-  `tests/test12k.js` (about 1 min): the mascot's gestures, by real starts of the tour, real taps on the phone and real clicks on the
+  `tests/test12k.js` (about 2 min): the mascot's gestures, by real starts of the tour, real taps on the phone and real clicks on the
   Editor (`mascot/gestures.js`, `mascot/director.js`, `mascot/azu3d.js`, `mascot/models.js`, `guide/dock.js`, `guidance/present.js`,
   `editor/guide-gestures.js`, `core/effects.js`): [director] each rule of the director read from its own decision (`gesture.decided`):
   one moving thing at a time (the tour's point replaces its wave, a wave asked while the point plays is skipped), the reading lock (a
-  muted tour: the wave waits, the point plays), the budget (twice a place) and the cooldown (20 s) over four starts, a real touch
+  muted tour: a gesture that does not arrive with its words waits, the point plays), the budget (twice a place) and the cooldown (20 s) over four starts, a real touch
   cancelling the gesture in play, Calm and Reduce Motion giving the record's own form, the liveliness' gain (Calm: × 0.6, once a place,
   40 s), one event per decision; [look] on the explorer and the soldier (its Mixamo bones read from its GLB): the head bone's turn,
   measured on the bone against its clip pose, pointing at five targets within 0.5° (clamped at 30° and 25°), the body's lean (half
@@ -692,7 +692,11 @@ What each test file in this folder checks, by the modules it covers. How to run 
   pixels), the still on the hero's row, the tour's figure during a tour, never two hosts; [editor] 7.1 › Gestures by real clicks (eight
   gestures with family and ▶, Look at's rows, the two Calms named apart), each click after the Editor's draw settles and each read
   after the foldout's own toggle and drawn body, Wave's ▶ through the director (its decision, the wave clip), the passive mark under Reduce
-  Motion and gone after it. `MUTATE=1` or one of `director|look|host|editor` turns its section red (each rule of the director removed
+  Motion and gone after it; [wave] the tour's wave decided before its first words show and played with the voice off, the reading rule
+  holding after it; [size] an Expression gesture grows the figure to 1.25 about its feet (eased in and back, measured each frame), 1.1 at
+  the motion level Calm and with the mascot Calm, none under Reduce Motion, never the tour's point, the grown figure over no word, and
+  on the Ribeira Palace's tour each step's decision (grown, or not where the grown figure would cover words). `MUTATE=1` or one of
+  `director|look|host|editor|wave|size` turns its section red (each rule of the director removed
   from its source, the look's depth made huge and the gain applied twice, the tip's figure left out of the hosts, the ▶ and the marks cut off).
   `tests/test12l.js` (about 1 min): Azu's placement gestures, measured by the file's own arithmetic on the pixels that show
   (`mascot/placement.js`, `mascot/peek.js`, `mascot/azu3d.js`'s stance, `guidance/present.js`'s `gdSolve`, `guide/dock.js`'s `azuPlace`,
@@ -723,8 +727,10 @@ What each test file in this folder checks, by the modules it covers. How to run 
   own action (none through the tour, one on a real tap on the quiz's right answer, none on a wrong one), asked at its four hooks only and
   shrug at its two; [secret] the psst bubble (the bubble's secret kind) beside the head with the whisper in play; a second Secret line at
   the place plays as a normal line and its row's mark says so; [sit] the sit box's bottom on the block's visible surface (the file's own
-  walk, 1 px), the front arm in its own canvas over the card with opaque pixels below the edge, no word covered. `MUTATE=1` or one of
-  `row|tip|clips|secret|sit` turns its section red (the word ignored, the tip's gesture dropped, celebrate never asked, every Secret line
+  walk, 1 px), the front arm in its own canvas over the card with opaque pixels below the edge, no word covered; [avatar] with the
+  guide's panel at Full, Ask's shrug (a real question it cannot answer) and celebrate play on the panel's avatar (the live canvas in its
+  head), back on the tour's figure after; the tour's change of place there a fade, at Peek the glide. `MUTATE=1` or one of
+  `row|tip|clips|secret|sit|avatar` turns its section red (the avatar left out and the panel never covering, the word ignored, the tip's gesture dropped, celebrate never asked, every Secret line
   played, the edge on the element's box and no front arm). `MUTATE=1` or one of `edge|sit|hop|editor` turns its section red (the edge never chosen, the sit spot ignoring the words,
   the hop ignoring the block, the ▶ and the marks cut off).
   `tests/test12j.js` (about 6 min): every kind's parts in the reach table and the whole demo card in the

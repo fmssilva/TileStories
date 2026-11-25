@@ -29,8 +29,9 @@ const CAP = process.env.CAP || require('os').tmpdir();  // a picture of each mod
     await p.locator(`.az3dpick [data-v="${id}"]`).click();
     await p.waitForFunction(i => LAB.run('Azu3D.state().model===' + JSON.stringify(i) + '&&!Azu3D.state().swapping'), id, { timeout: 30000 }).catch(() => {});
     const f0 = await R('Azu3D.state().frames'); await W(700);
-    const s = await R('var s=Azu3D.state(),i=s.info;[s.model,s.src,i.clips.length,i.missMorphs,i.front,s.frames,Azu3D.pixel(),Azu3D.fits(),!!ph.querySelector(".mascot .az3d")]');
-    ok(`${name}: picking its card loads it, with the seven clips, the four morphs and the front arm`, s[0] === id && s[1].indexOf(name) === 0 && s[2] === 7 && s[3].length === 0 && s[4], s.slice(0, 5));
+    const s = await R('var s=Azu3D.state(),i=s.info;[s.model,s.src,i.clips.length,i.missMorphs,i.front,s.frames,Azu3D.pixel(),Azu3D.fits(),!!ph.querySelector(".mascot .az3d"),i.missClips]');
+    // the contract's clips (AZ3D_CLIPS: twelve since P8.3, calls 97 b and 99 c), none missing
+    ok(`${name}: picking its card loads it, with every clip of the contract (twelve), the four morphs and the front arm`, s[0] === id && s[1].indexOf(name) === 0 && s[2] >= 12 && s[9].length === 0 && s[3].length === 0 && s[4], s.slice(0, 5).concat([s[9]]));
     ok(`...drawn in the guide (frames run, a pixel at its centre)`, s[8] && s[5] > f0 && s[6] && s[6][3] > 0, [s[5] - f0, s[6]]);
     ok(`...the whole model in its frame (85 % to 100 %)`, s[7] > .85 && s[7] <= 1, s[7]);
     ok(`...the Editor names it`, await R('ed.querySelector(".az3dpick [aria-pressed=true]").textContent===' + JSON.stringify(name) + '&&ed.textContent.indexOf(' + JSON.stringify(name + ' (') + ')>=0'));
@@ -51,7 +52,7 @@ const CAP = process.env.CAP || require('os').tmpdir();  // a picture of each mod
   // 4. Import still replaces the chosen model; the next pick brings a built-in back
   await p.locator('[data-az3dimport]').setInputFiles(path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'mouse.glb')); await W(2500);
   const im = await R('[Azu3D.state().src,ed.querySelector(".az3dres")&&ed.querySelector(".az3dres").textContent]');
-  ok('Import… mouse.glb: it is drawn, and the check finds all seven clips, four morphs and the front arm', im[0] === 'mouse.glb' && /mouse\.glb: all seven clips · all four morphs · the front arm is its own mesh/.test(im[1] || ''), im);
+  ok('Import… mouse.glb: it is drawn, and the check finds all 12 clips, four morphs and the front arm', im[0] === 'mouse.glb' && /mouse\.glb: all 12 clips · all four morphs · the front arm is its own mesh/.test(im[1] || ''), im);
   await p.locator('.az3dpick [data-v="explorer"]').click();
   await p.waitForFunction(() => LAB.run('Azu3D.state().model==="explorer"&&Azu3D.state().src.indexOf("The explorer")===0'), null, { timeout: 30000 }).catch(() => {});
   ok('...then picking The explorer draws the explorer', /^The explorer/.test(await R('Azu3D.state().src')));

@@ -23,7 +23,9 @@ const url = labUrl('#probe');
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), T0 = Date.now();
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 700) : '')); };
   const until = async (src, ms) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await R(src)) return true; await W(60); } return false; };
-  const tap = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {}); await l.click({ timeout: 4000 }); await W(250) };
+  /* a real click at the element's middle (the mouse, as every guide test taps: Playwright's own click waited after a busy page's input
+     for its next frame, past its 4 s, and the file stopped there) */
+  const tap = async sel => { const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded({ timeout: 4000 }).catch(() => {}); const r = await l.boundingBox({ timeout: 4000 }); if (!r) throw new Error('no box to tap: ' + sel); await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2); await W(250) };
   await until('voiceSets().length>=2', 10000);
   if (process.env.MUTATE) {
     await R('guideSetting=function(k){return P.guide[k]!=null?P.guide[k]:D.guide[k]};undo=function(){};var _t=TXT;TXT=function(k){return _t(k==="tour_word_none1"?"tour_word_none":k)};""');

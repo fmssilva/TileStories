@@ -18,12 +18,17 @@
 //            plays it through the director (its decision, demo, and the 3D model's wave clip); a passive signal matching the state
 //            (Under Reduce Motion on, then gone). Each click waits for the Editor's draw to settle first, and each read for the
 //            foldout's own toggle (recorded in ui.op) and its drawn body, never a fixed time.
-// MUTATE=1 (or a list of the sections): each rule removed from the director, the look's depth made huge and the gain applied twice, the
+// [wave]     (call 102 c) the tour's wave arrives with its words: muted, it is decided before the first step's words show and plays;
+//            after it the reading rule holds (a gesture asked then waits).
+// [size]     (call 102 b) an Expression gesture grows the figure to 1.25 about its feet, eased in and back after it (measured on the
+//            figure as it shows, each frame); 1.1 at the motion level Calm and with the mascot Calm; none under Reduce Motion; the
+//            tour's point never grows; the grown figure covers no word (else it was not grown, and says why).
+// MUTATE=1 (or a list of the sections): each rule removed from the director, the wave not arriving with its words, the growth cut, the look's depth made huge and the gain applied twice, the
 // tip's figure left out of the hosts, the ▶ and the signals cut off: each turns its section red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
-  const ALL = ['director', 'look', 'host', 'editor'];
+  const ALL = ['director', 'look', 'host', 'editor', 'wave', 'size'];
   const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ALL : process.env.MUTATE.split(',')) : [];
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -52,9 +57,11 @@ const { chromium, labUrl } = require('./pw');
     one[0] === 'wave:play:' && one.indexOf('wave:cancel:replaced by Point') > 0 && one.indexOf('point:play:') > one.indexOf('wave:cancel:replaced by Point') && !oneAsk.ok && /^one moving thing at a time: Point is playing$/.test(oneAsk.why), { one, oneAsk: oneAsk.why });
   if (MD) await cut('gestureRule', '/if\\(!s\\.demo&&!b\\.reading&&s\\.reading\\.on\\)[^;]*;/');
   await R(base({ mute: true }) + tour); await until('G.gs.log.some(function(e){return e.id==="point"&&e.act==="play"})', 15000);
-  const rd = await log();
-  ok('[director] nothing moves while the visitor reads but pointing: a muted tour\'s start skips the wave ("the visitor reads (the tour\'s words, muted)"), its point plays',
-    rd[0] === 'wave:skip:the visitor reads (the tour\'s words, muted)' && rd.indexOf('point:play:') >= 0 && rd.every(e => !/^wave:play/.test(e)), rd);
+  /* (call 102 c: the tour's wave arrives with its words, so it plays muted too: [wave] below; a gesture asked while the muted words are
+     read, think, waits) */
+  const rdAsk = await J('gesturePlay("think")'), rd = await log();
+  ok('[director] nothing moves while the visitor reads but pointing: in a muted tour a gesture that does not arrive with its words (think) is skipped ("the visitor reads (the tour\'s words, muted)"), its point plays',
+    !rdAsk.ok && rdAsk.why === 'the visitor reads (the tour\'s words, muted)' && rd.indexOf('think:skip:the visitor reads (the tour\'s words, muted)') >= 0 && rd.indexOf('point:play:') >= 0 && rd.every(e => !/^think:play/.test(e)), { rdAsk: rdAsk.why, rd });
   if (MD) { await cut('gestureRule', '/if\\(!s\\.demo&&b\\.place&&s\\.count>=b\\.place\\)[^;]*;/'); await cut('gestureRule', '/if\\(!s\\.demo&&b\\.cooldown_s&&s\\.now-s\\.lastAt<b\\.cooldown_s\\*1000\\)[^;]*;/'); }
   /* the same place, four starts: the second within the cooldown, the third after it, the fourth over the budget */
   const restart = async (back) => { await R('stopTour();' + (back ? 'if(G.gs.last.wave!=null)G.gs.last.wave-=' + back + ';' : '') + tour); await W(250) };
@@ -167,6 +174,55 @@ const { chromium, labUrl } = require('./pw');
     sOn.indexOf('Reduce Motion: still|Under Reduce Motion (the visitor): the 3D model stands still: no wave.') >= 0 && sOff.every(t => !/Reduce Motion/.test(t)), { sOn, sOff });
   await R('stopTour();""');
   tsec('editor');
+
+  // ---------- [wave] (call 102 c) ----------
+  if (MUT.includes('wave')) await R('var _gp=gesturePlay;gesturePlay=function(id,ctx){if(id==="wave"&&ctx&&ctx.arrive){setTimeout(function(){_gp("wave")},0);return{ok:false}}return _gp(id,ctx)};""');
+  await R(base({ mute: true }) + 'window.__wv=[];on("runStep.before",function(){window.__wv.push("words:"+G.i)});on("gesture.decided",function(e){if(e.id==="wave")window.__wv.push("wave:"+e.act)});' + tour);
+  await until('G.gs.log.some(function(e){return e.id==="point"&&e.act==="play"})||window.__wv.length>3', 15000);
+  const wv = await J('window.__wv.slice(0,4)'), wvLog = await log(), wvAsk = await J('(function(){var d=gestureMay("think");return{ok:d.ok,why:d.why}})()');
+  ok('[wave] the tour starts muted (the voice off): its wave is decided before its first words show and plays (it arrives with its words, as a tip\'s gesture does); after it the reading rule holds (think asked then: "the visitor reads (the tour\'s words, muted)")',
+    wv[0] === 'wave:play' && wv[1] === 'words:0' && wvLog[0] === 'wave:play:' && !wvAsk.ok && wvAsk.why === 'the visitor reads (the tour\'s words, muted)', { wv, wvLog: wvLog.slice(0, 4), wvAsk });
+  await R('stopTour();""');
+  tsec('wave');
+
+  // ---------- [size] (call 102 b) ----------
+  if (MUT.includes('size')) await R('expGrowOf=function(){return{k:1,why:"cut"}};""');
+  /* the shrug's ▶ on the paused tour's figure; the figure as it shows (its opaque pixels) each frame: the scale, its feet */
+  const grow = async (o, id) => {
+    await R(base(o) + tour); await W(400); await R('pauseTour();gestureEnd("point","test");""'); await W(500);
+    const f0 = await J('(function(){var F=gdFigure(ph.querySelector(".mascot")),C=gdPR(Azu3D.canvas());return{x:(C.l+C.r)/2,b:F.b,h:F.b-F.t}})()');
+    await R(`G.gs.grows=[];gsDemo("${id || 'shrug'}");""`);
+    const fr = []; const t = Date.now(); while (Date.now() - t < 2600) { fr.push(await J('(function(){var c=Azu3D.canvas(),F=gdFigure(ph.querySelector(".mascot")),C=gdPR(c);return{s:parseFloat(getComputedStyle(c).scale)||1,g:Azu3D.stance().grow,x:(C.l+C.r)/2,b:F.b,h:F.b-F.t,t:Math.round(performance.now()),inPlay:!!gestureNow()}})()')); await W(60) }
+    await W(1200); const end = await J('[parseFloat(getComputedStyle(Azu3D.canvas()).scale)||1,Azu3D.stance().grow,G.gs.grows.slice(-1)[0]||null]');
+    return { f0, fr, end, top: Math.max(...fr.map(f => f.s)), mid: fr.filter(f => f.s > 1.02 && f.s < (o && o.calm ? 1.09 : 1.23)).length };
+  };
+  const gl = await grow();
+  const atTop = gl.fr.filter(f => f.s > 1.24), feet = atTop.map(f => [Math.round(f.x - gl.f0.x), Math.round(f.b - gl.f0.b)]);
+  ok('[size] an Expression gesture grows the figure (the shrug\'s ▶ on the tour\'s figure, Lively, Follow): to 1.25 (64 to 80 px), eased in (frames between 1 and 1.25), about its feet (the figure\'s bottom within 2 px of before, its canvas\' middle where it was: the pose may change the figure\'s width), back to 1 after it',
+    gl.top >= 1.245 && gl.top <= 1.25 && gl.mid >= 1 && atTop.length > 0 && feet.every(d => Math.abs(d[0]) <= 2 && Math.abs(d[1]) <= 2) && atTop.every(f => Math.abs(f.h / gl.f0.h - 1.25) < 0.06) && gl.end[0] === 1 && gl.end[1] === 1 && gl.end[2] && gl.end[2].k === 1.25, { top: gl.top, mid: gl.mid, feet: feet.slice(0, 4), h: [gl.f0.h, atTop[0] && atTop[0].h], end: gl.end });
+  const gc = await grow({ calm: true }), gx = await grow({ aud: 'expert', life: 'calm' }), gr = await grow({ reduce: true });
+  ok('[size] at the motion level Calm it grows to 1.1; with the mascot Calm (Expert, liveliness) to 1.1; under Reduce Motion it does not grow (its still pose, the scale 1 on every frame)',
+    Math.abs(gc.top - 1.1) < 0.005 && Math.abs(gx.top - 1.1) < 0.005 && gr.top === 1 && gr.end[2] && gr.end[2].why === 'Reduce Motion: no growth', { calm: gc.top, expert: gx.top, reduce: [gr.top, gr.end[2]] });
+  /* the tour's point never grows (it lasts the whole step); the grown figure covers no word (measured as it shows) */
+  await R(base() + tour); await until('gestureIn("point")', 15000); await W(900);
+  const pt = await J('[gestureIn("point"),Azu3D.stance().grow,parseFloat(getComputedStyle(Azu3D.canvas()).scale)||1]');
+  await R('pauseTour();gestureEnd("point","test");G.gs.grows=[];gsDemo("celebrate");""'); await until('Azu3D.stance().grow>1.24||(G.gs.grows[0]&&G.gs.grows[0].k===1)', 3000);
+  const cw = await J('(function(){var m=ph.querySelector(".mascot"),F=gdFigure(m),st=D.tour.guideSteps[G.i],a=0;wordBoxes(stepEl(st)).forEach(function(w){a+=gdOver(F,w)});return{g:Azu3D.stance().grow,dec:G.gs.grows[0]||null,px:Math.round(a)}})()');
+  ok('[size] the tour\'s point never grows (held the whole step); the grown figure (celebrate\'s ▶) covers no word as it shows, else it was not grown and its decision says why',
+    pt[0] && pt[1] === 1 && pt[2] === 1 && cw.dec && (cw.dec.k === 1.25 ? cw.px === 0 : /would cover/.test(cw.dec.why)), { pt, cw });
+  /* how often it does not grow on the Ribeira Palace's tour: a shrug (its ▶) at each step once it has landed, the decision read */
+  await R(base() + tour); const nSteps = await R('D.tour.guideSteps.length'), per = [];
+  for (let i = 0; i < nSteps; i++) {
+    await R(`stopSpeech();G.paused=false;G.i=${i};runStep();""`); await until('G.on&&TS.landedAt>=(G.stepAt||0)&&!TS.tw&&performance.now()-TS.landedAt>900', 8000);
+    await R('pauseTour();gestureEnd("point","test");gestureCancel("test");G.gs.grows=[];gsDemo("shrug");""'); await W(250);
+    per.push(await J('(function(){var g=G.gs.grows[0];return g?D.tour.guideSteps[G.i].id+":"+g.k+(g.why?":"+g.why:""):D.tour.guideSteps[G.i].id+":none"})()')); await R('gestureCancel("test");""');
+  }
+  const notGrown = per.filter(x => /:1:/.test(x)).length;
+  console.log('INFO the Ribeira Palace\'s tour: ' + notGrown + ' of ' + per.length + ' steps leave no room to grow: ' + JSON.stringify(per));
+  ok('[size] on the Ribeira Palace\'s tour (a shrug at each step, landed): each decision grows to 1.25 or, where the grown figure would cover words, stays at 64 px and says so',
+    per.length === nSteps && per.every(x => /:1\.25$/.test(x) || /:1:the grown figure would cover \d+ word box/.test(x)) && notGrown < per.length, { notGrown, per });
+  await R('stopTour();""');
+  tsec('size');
 
   ok('no page errors', errs.length === 0, errs.slice(0, 5));
   if (MUT.length) console.log('MUTATION: ' + MUT.join(', '));

@@ -129,7 +129,7 @@ const url = labUrl('#probe');
   await R(base()); await R('setWall("ribeira");ui.camZoom=1;ui.view="main";ui.stop="closed";renderAll(false);D.guidance.kinds.forEach(function(k){k.on=k.id==="app"});""'); await W(500);
   const hop = JSON.parse(await R(`new Promise(function(res){gdStart(gdItemNow("tapmarker"),"test",{pull:true,ms:60000});var out=[],t0=performance.now();
     (function f(){var az=ph.querySelector(".azfab"),b=ph.querySelector(".gdbub:not(.gd-out)"),tl=b&&b.querySelector(".gdtail");if(b&&az&&tl&&az.getBoundingClientRect().width>10){var A=gdPR(az),B=gdPR(b),T=gdPR(tl),side=b.dataset.tail,
-        tip=side==="left"?{x:T.l,y:(T.t+T.b)/2}:side==="right"?{x:T.r,y:(T.t+T.b)/2}:side==="down"?{x:(T.l+T.r)/2,y:T.b}:{x:(T.l+T.r)/2,y:T.t},h=gdHeadOf(gdFigure(az)||A),dx=Math.max(h.l-tip.x,0,tip.x-h.r),dy=Math.max(h.t-tip.y,0,tip.y-h.b);
+        tip=side==="left"?{x:T.l,y:(T.t+T.b)/2}:side==="right"?{x:T.r,y:(T.t+T.b)/2}:side==="down"?{x:(T.l+T.r)/2,y:T.b}:{x:(T.l+T.r)/2,y:T.t},h=(GD_FIG_AT=0,gdHeadOf(gdFigure(az)||A)),dx=Math.max(h.l-tip.x,0,tip.x-h.r),dy=Math.max(h.t-tip.y,0,tip.y-h.b);
         out.push({d:Math.round(Math.hypot(dx,dy)*10)/10,ax:A.l,ay:A.t,bl:B.l,bt:B.t,bw:B.r-B.l,bh:B.b-B.t,side:side})}if(performance.now()-t0<900)requestAnimationFrame(f);else res(JSON.stringify(out))})()})`));
   const hl = hop[hop.length - 1] || {}, inside = s => s.bl > 12.5 && s.bt > 44.5 && s.bl + s.bw < 390 - 12.5 && s.bt + s.bh < 844 - 12.5;
   const hopMoved = hop.length ? Math.hypot(hop[0].ax - hl.ax, hop[0].ay - hl.ay) : 0, ins = hop.filter(inside), dmax = ins.length ? Math.max(...ins.map(s => s.d)) : null;

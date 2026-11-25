@@ -78,6 +78,45 @@ function expPsstPlace(){var p=G.psst;if(!p||!p.el.isConnected)return;var h=az3dH
 function expTipGesture(it){var d=it&&(D.guidance.items[it.base||it.id]||it);return d&&d.azGesture||""}
 on("gdTip.placed",function(c){var id=expTipGesture(c&&c.item);if(id&&gdMascot())expPlay(id,"the tip “"+c.item.label+"”",true)});
 
+/* ----- call 102: where an Expression gesture is seen, and its size ----- */
+/* (a) with the guide's panel at Full (guide/dock.js's azuUnderPanel) the panel covers the tour's figure: an Expression gesture plays on
+   the panel's avatar (its small Azu in the panel's head), the one live canvas moved there while it plays (mascot/azu3d.js's az3dHost),
+   its still back after it. The tour's point is left out: it points at the part told, which the panel covers, and lasts the whole step.
+   At the avatar's size (about 40-44 px) the live canvas reads (the shrug's arm and head, celebrate's hop and arm) where a still pose
+   swap would show one frozen frame: motion is what tells a gesture from the avatar at rest. Unity: the same RenderTexture in the
+   avatar's element while it plays */
+function expAvatar(){var a=ph.querySelector(".gdock.h-full .gd-av");return a&&a.getClientRects().length?a:null}
+function expAvatarActs(){var c=gestureNow(),g=c&&gestureOf(c.id);return!!g&&g.family==="expression"&&c.id!=="point"&&azuUnderPanel()&&!!expAvatar()}
+/* (b) the size while an Expression gesture plays (D.guide.gestureGrow, the family's knob in 7.1 › Gestures): the figure grows to its
+   scale (1.25: 64 to 80 px) about its feet, eased in over the gesture's start and back after its end; Calm (the motion level Calm, or the
+   mascot Calm for the audience) to calm (1.1); never under Reduce Motion (its still form); never the tour's point (held the whole step)
+   nor in the avatar (its round box). The placers keep the grown figure clear of words: where the grown box would cover a word (the
+   card's, a bubble's, a marker's name) it does not grow. Decided once a gesture a host, kept in G.gs.grows. Returns {k, why} */
+G.gs.grows=[];
+function expGrowOf(c,host){var g=c&&gestureOf(c.id);if(!g||g.family!=="expression"||c.id==="point"||!host)return{k:1,why:""};
+  if(c.grow&&c.grow.host===host)return c.grow;
+  var o=D.guide.gestureGrow,calm=c.form==="calm"||guideLife()!=="lively",k=c.form==="still"?1:Math.min(1.25,calm?o.calm:o.scale),why=c.form==="still"?"Reduce Motion: no growth":"";
+  if(host.matches(".gd-av")){k=1;why="in the panel's avatar"}
+  if(k>1){var F=gdFigure(host)||gdPR(host),fx=(F.l+F.r)/2,Gb={l:fx-(fx-F.l)*k,r:fx+(F.r-fx)*k,t:F.b-(F.b-F.t)*k,b:F.b},hit=expWordRects().filter(function(w){return gdOver(Gb,w)>0.5}).length;
+    if(hit){k=1;why="the grown figure would cover "+hit+" word box"+(hit>1?"es":"")}}
+  c.grow={host:host,k:k,why:why};G.gs.grows.push({id:c.id,k:k,why:why,host:host.className.split(" ")[0],step:G.on?G.i:-1,at:Math.round(performance.now())});if(G.gs.grows.length>60)G.gs.grows.shift();return c.grow}
+/* the words on the phone the grown figure must leave clear: the card's (guide/dock.js's wordBoxes), the guide's bubbles' and the wall's
+   names (guidance/scenes.js's obstacles) */
+function expWordRects(){var out=[],pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,rg=document.createRange(),st=G.on&&D.tour.guideSteps[G.i];
+  if(scr.getClientRects().length&&ui.stop!=="closed")out=out.concat(wordBoxes(st?stepEl(st):null));
+  ph.querySelectorAll(".gbubble,.gdbub:not(.gd-out),.azpsst").forEach(function(b){var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;while((n=w.nextNode())){if(!/\S/.test(n.nodeValue))continue;rg.selectNodeContents(n);
+    Array.prototype.forEach.call(rg.getClientRects(),function(r){if(r.width&&r.height)out.push({l:(r.left-pr.left)/q,t:(r.top-pr.top)/q,r:(r.right-pr.left)/q,b:(r.bottom-pr.top)/q})})}});
+  if(ui.stop==="closed"&&typeof gdObstacles==="function")gdObstacles().forEach(function(o){if(o.text)out.push(o.b)});return out}
+/* its row's marks (passive, the scope bar's options): what the growth does now and why */
+function expGrowMarks(){var m=motionNow(),life=guideLife(),who=AUDN[P.profile.audience]||P.profile.audience,o=D.guide.gestureGrow,out=[],last=G.gs.grows[G.gs.grows.length-1];
+  if(m.reduce)out.push({k:"Reduce Motion: no growth",t:"Under Reduce Motion: no growth (a still pose)."});
+  else if(m.calm)out.push({k:"Motion level Calm",t:"At the motion level Calm: grows to "+o.calm+"."});
+  else if(life!=="lively")out.push({k:who+" (Calm)",t:"For "+who+" (Calm): grows to "+o.calm+"."});
+  if(last&&/cover/.test(last.why))out.push({k:"would cover words",t:"Last time ("+(gestureOf(last.id)||{}).name+"): not grown, "+last.why+"."});
+  return out}
+/* its demo: the shrug on the paused tour's figure, grown */
+rowDemos({"D.guide.gestureGrow.scale":{tour:"g1",act:function(){pauseTour();gsDemo("shrug")},ringAfter:300,ring:".mascot"},"D.guide.gestureGrow.calm":{tour:"g1",act:function(){pauseTour();gsDemo("shrug")},ringAfter:300,ring:".mascot"}});
+
 /* ----- the visitor's own action ----- */
 /* celebrate a right answer or a find (only after the visitor's own action); where the 3D does not draw, the still's jump */
 function azCelebrate(why){var d=gesturePlay("celebrate",{arrive:true,why:why});if(!Azu3D.canvas())azReact("r-jump",800,"big");return d}

@@ -150,6 +150,10 @@ D.guide.gestures=[
 /* the liveliness' gain (guideLife(): Fun is Lively, Expert follows the guide's own; _3.9 §6): Lively plays each record as it is; Calm
    scales its angles by size and its budget by often (fewer a place, a longer cooldown). Unity: the GuideConfig's gesture gain */
 D.guide.gestureGain={size:0.6,often:0.5};
+/* the Expression family's size while one plays (call 102 b; mascot/expression.js's expGrowOf): the figure grows to scale (1.25: 64 to
+   80 px) over the gesture's start (ease_s) and back after its end, about its feet; Calm (the motion level Calm or the mascot Calm for the
+   audience) to calm; never under Reduce Motion; not where the grown figure would cover words. Unity: GuideConfig.expressionGrow */
+D.guide.gestureGrow={scale:1.25,calm:1.1,ease_s:0.3};
 /* a gesture's record by its id, or null */
 function gestureOf(id){var a=D.guide.gestures;for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
 /* a family's record by its id */

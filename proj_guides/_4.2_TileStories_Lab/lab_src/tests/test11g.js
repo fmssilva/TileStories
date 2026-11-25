@@ -61,8 +61,10 @@ const url = labUrl('#probe'), M = !!process.env.MUTATE;
   ok('[azu-place] the row "Where the mascot waits while the words scroll": A (Beside the words) by default, and a real click on its Editor row sets B', dflt === '"beside"' && clicked && setB === 'star', { dflt, clicked, setB });
 
   // ---------- B: no free room beside the told words ----------
+  /* (P8.1, calls 95-96: the edge lean comes before the park: the fixture's words reach both of the phone's edges, so no edge place is
+     free either, and the block's top edge has words, so no sit) */
   const fill = 'var st=D.tour.guideSteps[G.i],el=stepEl(st),w="The court moved down to the river, and with it the ships, the merchants, the ambassadors and the whole noise of an empire. ";' +
-    'var q=document.createElement("p");q.className="el-par";q.textContent=Array(14).join(w);el.insertBefore(q,el.firstChild);scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-8;G.wbKey=null;""';
+    'var q=document.createElement("p");q.className="el-par";q.style.margin="0 -20px";q.textContent=Array(14).join(w);el.insertBefore(q,el.firstChild);scr.scrollTop+=q.getBoundingClientRect().top-scr.getBoundingClientRect().top-8;G.wbKey=null;""';
   const park = async wait => {
     await R(base('paper', wait)); await R('startTour({id:"g6"});ui.dockH="compact";renderGuide();""'); await W(2600); await R('stopSpeech();G.paused=false;""');
     await R(fill); await W(1500);

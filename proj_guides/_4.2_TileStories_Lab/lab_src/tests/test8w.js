@@ -2,7 +2,9 @@
 const { chromium, labUrl } = require('./pw');
 const path = require('path');
 const url = labUrl('#probe');
-const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu_tile.glb');
+// the contract (calls 97 b and 99 c): the model's required clips are AZ3D_CLIPS (twelve since P8.3: the seven, celebrate, shrug, whisper,
+// sit and knock); Import… is checked on a shipped model that holds them (azu.glb, The tile, detailed)
+const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu.glb');
 (async () => {
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
@@ -19,9 +21,9 @@ const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu_tile.gl
   await R('ui.tab="guide";ui.op["gt:tools"]=true;renderEditor();ed.querySelector(\'[data-fo="s7mascot"]\').open=true'); // round 14: Model tools opened too
   ok('Editor: no Mascot source row (the 3D model is the one source)', await R('!ed.querySelector(\'[data-set="@D.guide.azuStyle"]\')&&!/Mascot source/.test(ed.textContent)'));
   await p.waitForFunction(() => LAB.run('Azu3D.state().ready||Azu3D.state().failed'), null, { timeout: 60000 });
-  const st = await R('var s=Azu3D.state();[s.ready,s.err,s.info&&s.info.clips,s.info&&s.info.morphs,s.info&&s.info.front]');
-  ok('The built-in GLB loads with its seven clips, four morphs and the front arm as its own mesh', st[0] && st[2].length === 7 && ['Blink', 'Open', 'Wide', 'Round'].every(m => st[3].indexOf(m) >= 0) && st[4], st);
-  ok('...the Editor says what it holds', await R('/clips: idle, listen, point, talk, think, walk, wave/.test(ed.querySelector(\'[data-fo="s7mascot"]\').textContent)'));
+  const st = await R('var s=Azu3D.state();[s.ready,s.err,s.info&&s.info.clips,s.info&&s.info.morphs,s.info&&s.info.front,s.info&&s.info.missClips,AZ3D_CLIPS]');
+  ok('The built-in GLB loads with every clip of the contract (AZ3D_CLIPS, twelve), four morphs and the front arm as its own mesh', st[0] && st[6].length === 12 && st[5].length === 0 && st[6].every(c => st[2].indexOf(c) >= 0) && ['Blink', 'Open', 'Wide', 'Round'].every(m => st[3].indexOf(m) >= 0) && st[4], st);
+  ok('...the Editor says what it holds (its clips, as the GLB lists them)', await R('ed.querySelector(\'[data-fo="s7mascot"]\').textContent.indexOf("clips: "+Azu3D.state().info.clips.join(", "))>=0'));
   // 2. the guide: the 3D Azu in the mascot's place, drawn (a pixel at its centre is not empty)
   // the wave plays through the director (mascot/director.js), which holds it while the visitor reads a muted tour: this start is voiced
   const wv = await R('P.guide.mute=false;gestureReset();startTour();az3dWant()'); await R('P.guide.mute=true;""'); await p.waitForFunction(() => LAB.run('Azu3D.state().frames>3'), null, { timeout: 20000 }).catch(() => {});
@@ -66,12 +68,12 @@ const GLB = path.join(__dirname, '..', '..', '..', 'mascote', '3d', 'azu_tile.gl
   // 8. Import: the real GLB passes; a GLB without clips and morphs is named for what it lacks
   await p.locator('[data-az3dimport]').setInputFiles(GLB); await W(2500);
   const im = await R('ed.querySelector(".az3dres")&&ed.querySelector(".az3dres").textContent');
-  ok('Import… checks a GLB: azu_tile.glb has all seven clips, all four morphs and the front arm', /azu_tile\.glb: all seven clips · all four morphs · the front arm is its own mesh · size 1\.6\d × 1\.6\d × 0\.4\d/.test(im || ''), im);
+  ok('Import… checks a GLB: azu.glb has all 12 clips, all four morphs and the front arm', /azu\.glb: all 12 clips · all four morphs · the front arm is its own mesh · size \d\.\d\d × \d\.\d\d × \d\.\d\d/.test(im || ''), im);
   // a GLB with one cube and nothing else, written here
   const bare = await R('(function(){var j={asset:{version:"2.0"},scenes:[{nodes:[0]}],nodes:[{mesh:0,name:"Box"}],meshes:[{primitives:[{attributes:{POSITION:0}}]}],buffers:[{byteLength:36}],bufferViews:[{buffer:0,byteLength:36}],accessors:[{bufferView:0,componentType:5126,count:3,type:"VEC3",min:[0,0,0],max:[1,1,0]}]};var js=new TextEncoder().encode(JSON.stringify(j));var pad=(4-js.length%4)%4,jl=js.length+pad,bin=new Float32Array([0,0,0,1,0,0,0,1,0]).buffer,tot=12+8+jl+8+36,o=new ArrayBuffer(tot),v=new DataView(o),u=new Uint8Array(o);v.setUint32(0,0x46546C67,true);v.setUint32(4,2,true);v.setUint32(8,tot,true);v.setUint32(12,jl,true);v.setUint32(16,0x4E4F534A,true);u.set(js,20);for(var i=0;i<pad;i++)u[20+js.length+i]=32;v.setUint32(20+jl,36,true);v.setUint32(24+jl,0x004E4942,true);u.set(new Uint8Array(bin),28+jl);var s="";for(var k=0;k<u.length;k++)s+=String.fromCharCode(u[k]);return btoa(s)})()');
   await p.locator('[data-az3dimport]').setInputFiles({ name: 'box.glb', mimeType: 'model/gltf-binary', buffer: Buffer.from(bare, 'base64') }); await W(1500);
   const im2 = await R('ed.querySelector(".az3dres")&&ed.querySelector(".az3dres").textContent');
-  ok('...a GLB with no clips is told what it lacks, by name, and the guide keeps its model', /box\.glb: missing clips: idle, talk, listen, think, point, walk, wave · missing morphs: Blink, Open, Wide, Round · no front-arm mesh/.test(im2 || '') && await R('Azu3D.state().info.clips.length===7'), im2);
+  ok('...a GLB with no clips is told what it lacks, by name (every clip of the contract), and the guide keeps its model', /box\.glb: missing clips: idle, talk, listen, think, point, walk, wave, celebrate, shrug, whisper, sit, knock · missing morphs: Blink, Open, Wide, Round · no front-arm mesh/.test(im2 || '') && await R('Azu3D.state().info.missClips.length===0&&Azu3D.state().info.clips.length>=12'), im2);
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   // 9. with no network: the Editor says the model could not load, and the guide shows the model's still
   const p2 = await b.newPage({ viewport: { width: 1400, height: 900 } }); const errs2 = []; p2.on('pageerror', e => errs2.push(e.message));

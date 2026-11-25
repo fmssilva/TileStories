@@ -301,7 +301,17 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(pane
 
 /* the guide's Azu moves level with a block (beside its words, besideWords) with a hop; with none, to its resting height */
 function moveMascot(el){var m=ph.querySelector(".mascot");if(!m)return;var p=ph.getBoundingClientRect(),k=p.width/ph.offsetWidth,y=120;
-  if(el){var r=el.getBoundingClientRect();y=besideWords(m,Math.max(70,Math.min(ph.offsetHeight-210,(r.top-p.top)/k+10)),70,ph.offsetHeight-210,el)}m.style.top=y+"px";m.classList.remove("hop");void m.offsetWidth;m.classList.add("hop")}
+  if(el){var r=el.getBoundingClientRect();y=besideWords(m,Math.max(70,Math.min(ph.offsetHeight-210,(r.top-p.top)/k+10)),70,ph.offsetHeight-210,el)}if(azuTopTo(m,y))return;m.classList.remove("hop");void m.offsetWidth;m.classList.add("hop")}
+/* call 102 a: while the guide's panel stands at Full it covers the guide's figure, so a change of place there is a fade (out, then in at
+   the new place), never the glide of its top nor a hop behind the panel. Unity: MascotService's move, a CanvasGroup alpha tween instead
+   of the position tween while the panel's height is Full */
+function azuUnderPanel(){return ui.dockH==="full"&&!!ph.querySelector(".gdock.h-full")}
+/* the figure's new height: at Full a fade (true: the fade plays), else its top (the CSS glide) */
+function azuTopTo(m,y){var A=m.style.top||m.offsetTop+"px",B=Math.round(y)+"px",f=motionMs("fade");
+  if(!azuUnderPanel()||!m.animate||!f||A===B||motionOf("travel")==="cut"){m.style.top=B;return false}
+  m.style.transition="none";m.style.top=B;void m.offsetWidth;
+  m.animate([{opacity:1,top:A},{opacity:0,top:A,offset:.5},{opacity:0,top:B,offset:.5},{opacity:1,top:B}],{duration:f+f,easing:motionEase("linear")});
+  G.azFade={at:performance.now(),ms:f+f,from:A,to:B};requestAnimationFrame(function(){m.style.transition=""});return true}
 /* Azu's place: never under the dock or the bubble; with the bubble on the welcome (the hero), it sits beside the bubble, just above the dock */
 function pointAt(tg){var m=ph.querySelector(".mascot");if(!m)return;if(G.moment)tg=null;var st=D.tour.guideSteps[G.i],b=ph.querySelector(".gbubble");
   if(dockOn()&&b&&st&&st.ref==="hero"){var y0=Math.max(70,b.offsetTop+b.offsetHeight-64),gw=ph.querySelector(".gbtn-wrap.intour.side-right");if(gw)y0=Math.max(70,Math.min(y0,gw.offsetTop-70));if(Math.abs((parseFloat(m.style.top)||0)-y0)>2)m.style.top=y0+"px";m.classList.remove("pointing");gestureEnd("point","the welcome: nothing to point at");return}
@@ -361,14 +371,14 @@ function azuPlace(m,ty,el,stay){var fb=freeHeight(),pr=ph.getBoundingClientRect(
   if(!ed&&covered&&el&&G.on){if(G.azSit&&G.azSit.hold&&G.azSit.key===key)return cur;if(!G.azSitNo||G.azSitNo!==key){if(azPeek(el,{hold:true,key:key}))return cur;G.azSitNo=key}}
   if(G.azSit&&G.azSit.hold)azSitEnd(false);
   if(!ed&&covered)ed=azuEdgeTry(m,y1,70,lo,el,["left"]);
-  if(ed){azuEdgeSet(m,ed,el);if(Math.abs(cur-ed.y)>2)m.style.top=ed.y+"px";return ed.y}
+  if(ed){azuEdgeSet(m,ed,el);if(Math.abs(cur-ed.y)>2)azuTopTo(m,ed.y);return ed.y}
   if(m.dataset.azPlace)azuEdgeSet(m,null,el);
   var park=D.guide.azuWait==="star"&&azuOver(m,y,wordBoxes(el)).length?azuPark(m):null;
   /* the finish: no free height beside the told words and no park (A, or B with no ✦): it waits under the open panel (round 15's place: the
      panel's top a space-5 above its head), never over a told word (a new tile no longer starts there, so the place is taken here) */
   if(!park&&azuOver(m,y,wordBoxes(el)).length){var dk=ph.querySelector(".gdock");if(dk&&dk.getClientRects().length&&!dk.classList.contains("h-mini")){var dr=dk.getBoundingClientRect(),dy=(dr.top-pr.top)/q+parseFloat(themeVar("--ts-space-5"));if(dy+m.offsetHeight<=(dr.bottom-pr.top)/q)y=dy}}
   if(park){y=park.y;m.style.right=park.right+"px"}else if(m.classList.contains("az-park"))m.style.right="";m.classList.toggle("az-park",!!park);
-  if(Math.abs(cur-y)>2||over)m.style.top=y+"px";return y}
+  if(Math.abs(cur-y)>2||over)azuTopTo(m,y);return y}
 /* its row: on Guide › 7.1 The mascot › Manner; its demo the tour on a tall block (the ring on the mascot), so each value is seen */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var r=rowEl(d,"s7mascot","Moods");
   if(r)r.insertAdjacentHTML("afterend",row("Where the mascot waits while the words scroll",pseg("D.guide.azuWait",["beside","star"],["Beside the words","By the ✦"]),
@@ -424,8 +434,8 @@ function azuEdgeSet(m,ed,el){var was=m.dataset.azPlace||"",at=ed?ed.at:"";if(was
   m.style.transition="none";if(ed)m.style.top=ed.y+"px";void m.offsetWidth;var to=gdPR(m),fr=G.azTourFr||gdFigRel(m,to),pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,
     /* what lies between: the told block (its words and its picture inside it); the arc clears its top edge */
     obs=el?[(function(r){return{l:(r.left-pr.left)/q,t:(r.top-pr.top)/q,r:(r.right-pr.left)/q,b:(r.bottom-pr.top)/q}})(el.getBoundingClientRect())]:[],
-    arc=hopArc(from.l-to.l,from.t-to.t,0,0,fr,{l:to.l,t:to.t},obs,gestureMay("hop").o.lift_px||0,ph.offsetHeight);
-  G.azLastArc=arc;hopPlay(m,arc,side1>side0?1:-1,"the tour: a change of side");requestAnimationFrame(function(){m.style.transition=""})}
+    arc=azuUnderPanel()?{fade:"the panel at Full covers the figure",from:(from.l-to.l)+"px "+(from.t-to.t)+"px",to:"0px 0px",over:[]}:hopArc(from.l-to.l,from.t-to.t,0,0,fr,{l:to.l,t:to.t},obs,gestureMay("hop").o.lift_px||0,ph.offsetHeight);
+  G.azLastArc=arc;hopPlay(m,arc,side1>side0?1:-1,arc.fade?"the tour: a change of side, faded ("+arc.fade+")":"the tour: a change of side");requestAnimationFrame(function(){m.style.transition=""})}
 function azuCover(m,y,boxes){return azuOver(m,y,boxes).reduce(function(a,b){var r=m.getBoundingClientRect(),q=ph.getBoundingClientRect().height/ph.offsetHeight,h=r.height/q;return a+Math.max(0,Math.min(b.b,y+h)-Math.max(b.t,y))},0)}
 /* the nearest height with no word under Azu; none in reach: the least covered of them (round 15b: it stayed where it was, over the words) */
 function besideWords(m,y,top,lo,el){if(!el)return y;var boxes=wordBoxes(el);if(!azuOver(m,y,boxes).length)return y;var h=m.getBoundingClientRect().height/(ph.getBoundingClientRect().height/ph.offsetHeight),best=null,least=y,lv=azuCover(m,y,boxes);

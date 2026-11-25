@@ -159,8 +159,14 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
   ok('...Ask (type or talk): the conversation opens, its text field ready', await R('G.on&&ui.dockH==="full"&&document.activeElement&&document.activeElement.id==="gq"'));
   await past(); await tap('.gbtn'); await W(200); await tap('[data-gbgo="settings"]'); await W(300);
   ok('...Guide settings: Settings opens at the guide\'s group (the offered voices and the phone\'s, the speeds of the preset, the captions switch)', await R('var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vguide");!!g&&g.querySelectorAll("[data-gset]").length===voicesOffered().length+voiceSpeeds().length+1&&g.getBoundingClientRect().top>=v.getBoundingClientRect().top-1'), await R('ph.querySelectorAll(".vguide [data-gset]").length'));
-  await tap('[data-gset="speed|1.25"]'); await W(200); await tap('[data-gset="voice|azure-sonia-raquel"]'); await W(200);
-  ok('...its choices set the visitor\'s guide (P.guide: speed 1.25; Sonia · Raquel; the author\'s D.guide untouched)', await R('P.guide.speed===1.25&&P.guide.voice==="azure-sonia-raquel"&&guideSpeed()===1.25&&D.guide.voice.speed===1&&D.guide.voice.set==="device"&&ph.querySelector(\'[data-gset="speed|1.25"]\').getAttribute("aria-checked")==="true"'));
+  await tap('[data-gset="speed|1.25"]'); await W(200);
+  /* a set that left the offer (a line with no recording: services/voice-coverage.js) is not pickable: the check says so, and the pick
+     waits for its render (call 103) */
+  const srOff = await R('[voicesOffered().indexOf("azure-sonia-raquel")>=0,voiceOfferWords("azure-sonia-raquel"),!!ph.querySelector(\'[data-gset="voice|azure-sonia-raquel"]\')]');
+  if (!srOff[0]) ok('...Sonia · Raquel is offered to visitors, so Settings can pick it (not offered: ' + srOff[1] + '; Settings does not show it: ' + !srOff[2] + ')', false, srOff);
+  else { await tap('[data-gset="voice|azure-sonia-raquel"]'); await W(200); }
+  if (!srOff[0]) ok('...its speed sets the visitor\'s guide (P.guide: speed 1.25; the author\'s D.guide untouched)', await R('P.guide.speed===1.25&&guideSpeed()===1.25&&D.guide.voice.speed===1&&D.guide.voice.set==="device"&&ph.querySelector(\'[data-gset="speed|1.25"]\').getAttribute("aria-checked")==="true"'));
+  else ok('...its choices set the visitor\'s guide (P.guide: speed 1.25; Sonia · Raquel; the author\'s D.guide untouched)', await R('P.guide.speed===1.25&&P.guide.voice==="azure-sonia-raquel"&&guideSpeed()===1.25&&D.guide.voice.speed===1&&D.guide.voice.set==="device"&&ph.querySelector(\'[data-gset="speed|1.25"]\').getAttribute("aria-checked")==="true"'));
   await R('P.guide={};setOverlay("settings",false);renderAll(true)');
   // on the wall: in the corner; Ask about the view, named after the point in the middle
   await R(base + 'setWall("ribeira")'); await W(500);

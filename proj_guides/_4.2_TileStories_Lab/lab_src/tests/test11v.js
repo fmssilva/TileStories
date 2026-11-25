@@ -31,7 +31,9 @@ const LAB = path.join(__dirname, '..');
   const check = src => spawnSync('node', [path.join(LAB, 'tools', 'effects_check.js')], { env: Object.assign({}, process.env, src ? { EFFECTS_SRC: src } : {}), encoding: 'utf8' });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p40-')), copy = (from, mut) => { fs.mkdirSync(path.join(tmp, from, 'core'), { recursive: true });
     ['state.js', 'effects.js'].forEach(f => { let s = fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'); if (mut) s = mut(f, s); fs.writeFileSync(path.join(tmp, from, 'core', f), s) });
-    fs.mkdirSync(path.join(tmp, from, 'world'), { recursive: true }); fs.copyFileSync(path.join(LAB, 'src', 'world', 'places.js'), path.join(tmp, from, 'world', 'places.js')); return path.join(tmp, from) };
+    fs.mkdirSync(path.join(tmp, from, 'world'), { recursive: true }); fs.copyFileSync(path.join(LAB, 'src', 'world', 'places.js'), path.join(tmp, from, 'world', 'places.js'));
+    /* the gesture library is a kind of the effects library (call 92 a): the check reads mascot/gestures.js too */
+    fs.mkdirSync(path.join(tmp, from, 'mascot'), { recursive: true }); fs.copyFileSync(path.join(LAB, 'src', 'mascot', 'gestures.js'), path.join(tmp, from, 'mascot', 'gestures.js')); return path.join(tmp, from) };
   const unmut = (f, s) => MUT.includes('build') && f === 'effects.js' ? s.replace('["calm","reduced"].forEach', '["reduced"].forEach') : s;
   const r0 = check(copy('tree', unmut));
   ok('[build] tools/effects_check.js passes on the tree (every look declares Calm, Reduced, a still and a cost; the wall within its budget)', r0.status === 0 && /0 problems/.test(r0.stdout), r0.stdout.trim());
@@ -90,7 +92,8 @@ const LAB = path.join(__dirname, '..');
   await fold('lk:looks');
   const kinds = await J('[].map.call(ed.querySelectorAll(\'[data-fo^="lk:k:"] > summary\'),function(s){return s.textContent})');
   ok('[library] Looks by kind lists every kind (' + kinds.length + '), each with its looks counted and, when it lives elsewhere, its home',
-    kinds.length === 16 && kinds.some(k => /Wall Life looks · 6 looks$/.test(k)) && kinds.some(k => /3D on the wall · 2 looks$/.test(k)) && kinds.some(k => /Card motions · Entrance · 8 looks · lives in 4\.4/.test(k)) && kinds.some(k => /Marker effects · 6 looks · lives in 2\.4/.test(k)), kinds);
+    /* seventeen kinds: the mascot's gestures joined the sixteen (call 92 a), at home in 7.1 */
+    kinds.length === 17 && kinds.some(k => /^Mascot gestures · \d+ looks · lives in 7\.1$/.test(k)) && kinds.some(k => /Wall Life looks · 6 looks$/.test(k)) && kinds.some(k => /3D on the wall · 2 looks$/.test(k)) && kinds.some(k => /Card motions · Entrance · 8 looks · lives in 4\.4/.test(k)) && kinds.some(k => /Marker effects · 6 looks · lives in 2\.4/.test(k)), kinds);
   await fold('lk:k:wall-life'); await fold('lk:l:wl_birds');
   const bi = await R('D.effects.looks.findIndex(function(l){return l.id==="wl_birds"})'), sel = '#ed input.u[data-num="@D.effects.looks.' + bi + '.o.count"]';
   const used = await R('(ed.querySelector(\'[data-fo="lk:l:wl_birds"] > summary\')||{}).textContent');

@@ -12,7 +12,7 @@ function lgRows(){var who=AUDN[P.profile.audience]||P.profile.audience;
   return note("One ladder per audience: the scope bar's audience (now "+esc(who)+") edits its own. A Request (Places › Guide script, a step's Kind) asks the visitor to do one thing; its Says is the ask, then the mascot waits. The clock counts the seconds with no touch since the ask was said: a touch elsewhere, or a scroll, pauses it; a touch on the asked thing ends the ladder (the mascot celebrates). Each rung is a gesture of the library played through the director, with its line (the step's own, else the line below).")+
     row("Stops at",pseg("D.guide.ladder.stop",["remind","closer","knock"],["Remind","Come closer","Knock"]),"The last rung before the mascot gives up and shows it (I'll show you). Fun: Knock; Expert: Remind. The knock plays only for a Lively mascot (Fun), whatever this says.")+
     ATTN_RUNGS.map(lgRung).join("")+
-    row("Try it",'<button class="del" type="button" data-lgtry="1">Play the ladder on the flip card</button>',"Plays the Ribeira Palace's flip card step as a Request (a tap on the flip card) for the scope bar's audience, the ladder at a third of its times, then puts the step back.")+
+    row("Try",'<button class="del" type="button" data-lgtry="1">Play the ladder on the flip card</button>',"Plays the Ribeira Palace's flip card step as a Request (a tap on the flip card) for the scope bar's audience, the ladder at a third of its times, then puts the step back.")+
     ownbar("gt:ladder")+ownPanels("gt:ladder")}
 /* a rung's time for an audience, or why it does not play */
 function lgAt(id,a){var life=(D.app.audiences[a]||{}).mascotLife||D.guide.life,u=attnPlan(attnLadder(a),{life:life}).filter(function(x){return x.id===id})[0];return u.plays?(id==="ask"?"on the line":u.at+" s"):"not played"}
@@ -24,8 +24,9 @@ function lgRung(u){var g=gestureOf(u.id),aud=Object.keys(D.app.audiences),
 function lgBody(u,g,marks){var out=marks.map(function(s){return note(esc(s.t),"warn")}).join("");
   if(u.id!=="ask")out+=row(u.id==="show"?"Gives up at (s)":"At (s)",pslider("D.guide.ladder."+u.id+"_s",2,60,1),"Seconds with no touch since the ask was said, for the scope bar's audience. Each rung comes after the one before it (a rung set earlier is skipped, and says so).");
   out+=g?gsRo(g,"Its gesture",g.name+": "+g.what,"The library's record (Guide › The mascot › Gestures): its Calm and Reduce Motion forms and its Unity key are there; the ▸ plays it."):
-    row("What happens",'<span class="ro">'+esc(u.id==="ask"?"The step's own Says, while the mascot points at the thing (the tour's point).":"Its line, then the guide's hand does the asked action on the same element through its own events (never while a finger is on the screen; Reduce Motion: no glide; the visitor's hand Off: the action alone), and the tour goes on.")+'</span>',"");
-  if(u.id!=="ask")out+=row("Its line here",'<span class="ro">'+esc(u.id==="remind"?fmt(TXT("guide_req_remind"),TXT("guide_req_tap")):TXT("guide_req_"+u.id))+'</span>',"The ladder's own line for the scope bar's audience and language, said when the Request has none of its own (its words: the Aa of this part).");
+    row("What happens",'<div class="gsro"><span class="ro">'+esc(u.id==="ask"?"The step's own Says, while the mascot points at the thing (the tour's point).":"Its line, then the guide's hand does the asked action on the same element through its own events (never while a finger is on the screen; Reduce Motion: no glide; the visitor's hand Off: the action alone), and the tour goes on.")+'</span>'+lgPlayBtn()+'</div>',
+      u.id==="ask"?"The ladder's first rung is the Request's own ask: its Says, said as the step starts, the mascot pointing at the asked thing. The ▸ plays the ladder on the flip card.":"The ladder's last rung: the mascot gives up asking and shows it, with the guide's hand, then the tour goes on. The ▸ plays the ladder on the flip card, to this rung.");
+  if(u.id!=="ask")out+=row("Its line here",'<div class="gsro"><span class="ro">'+esc(u.id==="remind"?fmt(TXT("guide_req_remind"),TXT("guide_req_tap")):TXT("guide_req_"+u.id))+'</span>'+lgPlayBtn()+'</div>',"The ladder's own line for the scope bar's audience and language, said when the Request has none of its own (its words: the Aa of this part).");
   return out}
 /* what a rung does not do now, for the scope bar's audience and motion (passive, no click) */
 function lgMarks(id){var out=[],life=guideLife(),who=(AUDN[P.profile.audience]||P.profile.audience)+(life!=="lively"?" (Calm)":""),u=attnPlan(attnLadder(),{life:life}).filter(function(x){return x.id===id})[0],m=motionNow();
@@ -33,6 +34,8 @@ function lgMarks(id){var out=[],life=guideLife(),who=(AUDN[P.profile.audience]||
   else if(m.reduce&&(id==="closer"||id==="knock"||id==="remind"))out.push({k:"Reduce Motion: still",t:"Under Reduce Motion: "+gestureOf(id).still+"."});
   if(id==="show"&&!dhShown())out.push({k:"hand Off",t:"The visitor's hand is Off: the action is done with no hand."});
   return out}
+/* a read-only row's own ▸: the ladder played on the flip card (as Try it does), so every row shows what it says */
+function lgPlayBtn(){return'<span class="atin"><button class="atplay" type="button" data-lgtry="1" title="Play the ladder on the flip card" aria-label="Play the ladder on the flip card">&#9656;</button></span>'}
 ed.addEventListener("click",function(e){var t=e.target.closest("[data-lgtry]");if(!t)return;e.preventDefault();e.stopPropagation();lgTry()},true);
 /* Try it: the flip card's step as a Request for the scope bar's audience, at a third of its times; the step put back once done */
 function lgTry(){var s=attnScene(P.profile.audience);goScreen("main");s.setup();s.act()}

@@ -2,6 +2,8 @@
    live in mascot/reactions.css; its moves (the walk, a mood's change) are on the motion tokens */
 /* its travel up and down eases out with no overshoot: the emphasis curve carried it past its place, 10-20 px into the words it steps beside */
 .mascot{pointer-events:auto;cursor:pointer;width:56px;height:64px;transition:top var(--ts-duration-slower) var(--ts-ease),right var(--ts-duration-slower) var(--ts-ease-in-out)}
+/* the edge lean's tap target (mascot/placement.js's azHitPlace): transparent, inside the phone, placed from code */
+.az-hit{position:absolute;display:block;pointer-events:auto;background:transparent}
 /* the still (the host's own drawing where the 3D does not draw) turns and reacts about its foot */
 .mascot .azstill{transform-origin:50% 92%;transition:transform var(--ts-duration-slow)}
 /* a moment: Azu walks to the middle; the prop pulses three times, then waits (its use, mascot/reactions.css) */

@@ -27,8 +27,17 @@ const M = !!process.env.MUTATE;
   await R('setWall("ribeira");D.card.hints.on=false;LAB.previewBar=false;P.profile.lang="en";P.guide.mute=true;P.introSeen=true;sampleFn=null;D.guidance.on=false;ui.view="main";ui.stop="full";renderAll(false);startTour();""');
   ok('[setup] the 3D model drawn live in the tour\'s figure', await until('Azu3D.state().ready&&!!Azu3D.canvas()&&!!Azu3D.canvas().closest(".mascot")', 60000), await R('JSON.stringify([Azu3D.state().ready,Azu3D.state().err])'));
   // ---------- [peek] ----------
-  await R('stopTour();ui.view="main";ui.stop="full";renderPhone(false);var el=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(el);""'); await W(900);
-  const pk = await R('JSON.stringify((function(){var x=ph.querySelector(".azpeek"),e=scr.querySelector(\'[data-ref="b:b_facts"]\');if(!x)return null;var s=x.querySelector(".azstill");return[Math.round(x.getBoundingClientRect().bottom-e.getBoundingClientRect().top),x.classList.contains("up"),getComputedStyle(x).overflow,!!x.querySelector("canvas.az3d"),s?getComputedStyle(s).display:"none"]})())').then(JSON.parse);
+  /* the peek rises from a free point of the block's visible top edge (calls 95 d and 96 b, mascot/peek.js): Quick facts under the guide
+     block has none (its edge has words: no peek, said so); the guide block (the card's first) has one, where it rises from the block's visible
+     surface (mascot/placement.js's azSurface, below the element's own top) */
+  const PEEK = 'scr.querySelector(\'[data-ref="b:b_guide"]\')';
+  await R('stopTour();ui.view="main";ui.stop="full";renderPhone(false);var f=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=f.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(f);""'); await W(300);
+  const pf = await R('JSON.stringify([!!ph.querySelector(".azpeek"),G.azSitWhy])').then(JSON.parse);
+  ok('[peek] Quick facts under the guide block: no free point on its top edge, so no peek, and it says why (call 95 d)', !pf[0] && pf[1] === "this block's edge has words", pf);
+  /* the block scrolled to the first height where its edge has a free point (the app's own rule, azSitOn), then the peek */
+  const FREE = 'var el=' + PEEK + ',o=[120,160,200,240,280,320].filter(function(d){scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-d;return!!azSitOn(el)})[0]||200;scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-o;azPeek(el);""';
+  await R(FREE); await W(900);
+  const pk = await R('JSON.stringify((function(){var x=ph.querySelector(".azpeek"),e=' + PEEK + ';if(!x)return null;var s=x.querySelector(".azstill");return[Math.round(gdPR(x).b-azSurface(e).t),x.classList.contains("up"),getComputedStyle(x).overflow,!!x.querySelector("canvas.az3d"),s?getComputedStyle(s).display:"none"]})())').then(JSON.parse);
   ok('[peek] Azu rises in a box whose bottom is the block\'s top edge (it clips), the 3D model\'s live canvas inside it (its still hidden)', pk && Math.abs(pk[0]) <= 2 && pk[1] && pk[2] === 'hidden' && pk[3] && pk[4] === 'none', pk);
   await W(3600);
   ok('[peek] ...and sinks back after a moment', await R('!ph.querySelector(".azpeek")'));
@@ -63,7 +72,7 @@ const M = !!process.env.MUTATE;
   const q = await open(true);
   const Q = src => q.evaluate(s => LAB.run(s), src);
   await Q('setWall("ribeira");D.card.hints.on=false;LAB.previewBar=false;P.guide.mute=true;P.introSeen=true;D.guidance.on=false;ui.view="main";ui.stop="full";renderAll(false);""'); await q.waitForTimeout(1500);
-  await Q('var el=scr.querySelector(\'[data-ref="b:b_facts"]\');scr.scrollTop+=el.getBoundingClientRect().top-scr.getBoundingClientRect().top-200;azPeek(el);""'); await q.waitForTimeout(900);
+  await Q(FREE); await q.waitForTimeout(900);
   const host = sel => Q(`JSON.stringify((function(){var h=ph.querySelector(${JSON.stringify(sel)});if(!h)return null;var s=h.querySelector("img.azstill");return[!!s&&getComputedStyle(s).display!=="none"&&s.getBoundingClientRect().width>0,h.querySelectorAll("svg,canvas").length]})())`).then(JSON.parse);
   const fp = await host('.azpeek-in');
   await q.waitForTimeout(3600); await Q('ui.stop="closed";ui.camX=.4;renderPhone(false);setOverlay("ask",true);camLayer();azWalk("torreao");""'); await q.waitForTimeout(500);

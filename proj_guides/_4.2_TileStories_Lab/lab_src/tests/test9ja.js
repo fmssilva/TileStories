@@ -83,10 +83,12 @@ const url = labUrl('#probe');
     await fresh(`var it=D.guidance.items.tapmarker;it.goes="${g}";it.gesture=false;fabLayer();`); await until('!!ph.querySelector(".azfab")', 2000); await R(show('tapmarker'));
     mv[g] = await R('var az=ph.querySelector(".azfab"),a=az.getAnimations().filter(function(x){return x.effect&&x.effect.getKeyframes().some(function(f){return f.translate})})[0],k=a?a.effect.getKeyframes():[],y=function(f){return parseFloat(String(f.translate).split(" ")[1]||0)};[a?Math.round(a.effect.getTiming().duration):0,k.length,k.length?k.some(function(f){var y0=y(k[0]),y1=y(k[k.length-1]);return y(f)<y0+(y1-y0)*(1-Math.pow(1-f.computedOffset,2.2))-10}):false,k.length>3?y(k[k.length-2])===y(k[0])&&y(k[k.length-1])!==y(k[0]):false]');
     await until('!ph.querySelector(".azfab").getAnimations().some(function(x){return x.effect&&x.effect.getKeyframes().some(function(f){return f.translate})})', 3500); await W(200);
-    mv[g] = mv[g].concat(await R('var az=ph.querySelector(".azfab"),A=gdPR(az),M=gdMarker();[Math.round(Math.hypot((A.l+A.r)/2-M.x,(A.t+A.b)/2-M.y)),gdOver(A,gdBox(M.x-22,M.y-22,44,44)),gdOverWords()]'));
+    /* beside it: its box's middle from the marker's, or leaning on the phone's edge (P8.1, call 95 b) within AZ_EDGE_REACH of the ring
+       (guidance/scenes.js's gdAzuBy); the hop's own time from its record (call 95 e: 0.7 s, its flight HOP_ARC's share, under half a second, call 96 c) */
+    mv[g] = mv[g].concat(await R('var az=ph.querySelector(".azfab"),A=gdPR(az),M=gdMarker(),by=gdAzuBy();[by.d,gdOver(A,gdBox(M.x-22,M.y-22,44,44)),gdOverWords(),by.ok,by.edge,Math.round(gestureOf("hop").o.dur_s*1000),Math.round((HOP_ARC[1]-HOP_ARC[0])*gestureOf("hop").o.dur_s*1000)]'));
   }
-  ok('Mascot goes Beside it: a short arc hop (0.45 s, rising above the straight path); it ends beside the marker, 0 px over it or its words', mv.beside[0] === 450 && mv.beside[2] && mv.beside[4] < 110 && mv.beside[5] === 0 && mv.beside[6] === 0, mv.beside);
-  ok('Mascot goes Walks to it: a slower walk (along the bottom first, then up); it ends beside the marker, 0 px over it or its words', mv.walk[0] > 900 && mv.walk[3] && mv.walk[4] < 110 && mv.walk[5] === 0 && mv.walk[6] === 0, mv.walk);
+  ok('Mascot goes Beside it: the hop over (its record\'s time, 0.7 s, its flight under half a second; rising above the straight path); it ends beside the marker or on the edge within reach, 0 px over it or its words', mv.beside[0] === mv.beside[9] && mv.beside[10] < 500 && mv.beside[2] && mv.beside[7] && mv.beside[5] === 0 && mv.beside[6] === 0, mv.beside);
+  ok('Mascot goes Walks to it: a slower walk (along the bottom first, then up); it ends beside the marker or on the edge within reach, 0 px over it or its words', mv.walk[0] > 900 && mv.walk[3] && mv.walk[7] && mv.walk[5] === 0 && mv.walk[6] === 0, mv.walk);
 
   lap('before 4');
   // ---------- 4. the ghost finger ----------

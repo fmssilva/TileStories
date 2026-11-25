@@ -12,12 +12,15 @@
 //          Secret line at the same place plays as a normal line (no bubble, no whisper) and its row's mark says so.
 // [sit]    on the told block's visible surface (the first box that paints, this file's own walk): the sit box's bottom within 1 px; the
 //          front arm drawn in front (its own canvas over the card, opaque pixels below the edge); no word or picture covered.
-// MUTATE=1 (or a list): the word ignored, the tip's gesture dropped, celebrate never asked, every Secret line played, the edge on the
+// [avatar] (call 102 a) with the guide's panel at Full: Ask's shrug (a real question the card cannot answer, submitted) and celebrate play
+//          on the panel's avatar (the live canvas in its head, its still hidden; back on the tour's figure after it); the tour's change
+//          of place there is a fade (an opacity animation, no glide), at Peek the glide as before.
+// MUTATE=1 (or a list): the avatar left out of the hosts and the panel never counted as covering, the word ignored, the tip's gesture dropped, celebrate never asked, every Secret line played, the edge on the
 // element's box and no front arm.
 const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
-  const ALL = ['row', 'tip', 'clips', 'secret', 'sit'];
+  const ALL = ['row', 'tip', 'clips', 'secret', 'sit', 'avatar'];
   const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ALL : process.env.MUTATE.split(',')) : [];
   const T0 = Date.now(), tsec = s => console.log('TIME ' + s + ' ' + Math.round((Date.now() - T0) / 1000) + ' s');
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' });
@@ -57,7 +60,9 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
   ok('[row] muted, at a word: skipped because the visitor reads, and the row\'s mark says it (with no click)',
     rm.dec.length >= 1 && rm.dec[0].act === 'skip' && /reads/.test(rm.dec[0].why) && /not while read/.test(markMute) && /not played at its word/.test(markMute), { dec: rm.dec, log: await J('G.gs.log.slice(-6).map(function(e){return e.id+":"+e.act+":"+e.why})'), st: await J('{ask:G.askOpen,stg:G.stg,i:G.i,k:G.hl&&G.hl.k,n:G.words.length,mute:P.guide.mute,on:G.on,paused:G.paused}') });
   // Reduce Motion: the still form, the figure held (two frames the same), the mark
-  const rr = await step('start', { reduce: true }); await W(400);
+  /* the two frames inside the shrug's own 1.25 s (since P8.5 the tour's wave is decided before the step: the shrug starts a little
+     earlier, and a sample 1.05 s after it once fell on the point that follows it) */
+  const rr = await step('start', { reduce: true });
   const still = await R('(function(){var c=Azu3D.canvas(),a=c.toDataURL();return new Promise(function(res){setTimeout(function(){res([a===c.toDataURL(),Azu3D.state().clip])},350)})})()');
   const markRed = await R('pipe("gstep.first","",D.tour.guideSteps[1],1)');
   ok('[row] under Reduce Motion: decided in its still form, the shrug\'s held pose (two frames 350 ms apart the same), and the row\'s mark says "a still pose"',
@@ -143,6 +148,30 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
     st.box && !!st.front && st.front.at && st.front.below > 20 && st.cover === 0, st);
   await R('azSitEnd(false);stopTour();""');
   tsec('sit');
+
+  // ---------- [avatar] (call 102 a) ----------
+  if (MUT.includes('avatar')) await R('expAvatarActs=function(){return false};azuUnderPanel=function(){return false};""');
+  const host = 'JSON.stringify((function(){var c=Azu3D.canvas(),p=c&&c.parentNode,av=ph.querySelector(".gdock.h-full .gd-av"),s=av&&av.querySelector(".azstill");return{inAv:!!p&&p.classList.contains("gd-av"),avStill:s?getComputedStyle(s).display:"none",dock:ui.dockH,cur:(gestureNow()||{}).id||"",w:p?Math.round(p.getBoundingClientRect().width):0}})())';
+  await R(base() + 'D.guide.ask="search";gsTour("g1","full");""'); await until('!!ph.querySelector(".gd-form #gq")&&ui.dockH==="full"', 6000); await W(500);
+  await R('var f=ph.querySelector(".gd-form");f.querySelector("#gq").value="Is there a zebra on the roof?";f.requestSubmit();""');
+  await until('gestureIn("shrug")', 5000); await W(250);
+  const av1 = await R(host).then(JSON.parse);
+  await until('!gestureIn("shrug")', 4000); await W(400);
+  const av2 = await R(host).then(JSON.parse), back = await R('!!Azu3D.canvas()&&Azu3D.canvas().parentNode.classList.contains("mascot")');
+  await R('G.askOpen=false;G.answer="";gesturePlay("celebrate",{arrive:true,why:"the test"});""'); await W(300);
+  const av3 = await R(host).then(JSON.parse);
+  ok('[avatar] the panel at Full: Ask\'s shrug (a real question it cannot answer, submitted) plays on the panel\'s avatar (the live canvas in its head, its still hidden), and celebrate too; after the shrug the canvas is back on the tour\'s figure and the avatar shows its still',
+    av1.cur === 'shrug' && av1.inAv && av1.avStill === 'none' && av1.w >= 32 && !av2.inAv && av2.avStill !== 'none' && back && av3.cur === 'celebrate' && av3.inAv, { av1, av2, back, av3 });
+  await R('stopTour();D.guide.ask="search";""');
+  /* the change of place at Full: the tour opened at g1 with the panel at Full, the figure's first move (from its resting height to its
+     place) faded; at Peek the same move glides (its top's transition) */
+  const moves = async h => { await R(base() + 'G.azFade=null;window.__mv=[];window.__mvT=setInterval(function(){var m=ph.querySelector(".mascot");if(!m)return;var a=m.getAnimations().filter(function(x){return x.effect&&x.effect.getKeyframes().some(function(f){return f.opacity!=null})}).length;window.__mv.push(a+"|"+m.style.top+"|"+m.offsetTop)},40);' + `gsTour("g1","${h}");""`); await W(3500);
+    return J('(function(){clearInterval(window.__mvT);var tops={},offs={};window.__mv.forEach(function(x){var q=x.split("|");tops[q[1]]=1;offs[q[2]]=1});return{fade:!!G.azFade,anims:window.__mv.filter(function(x){return+x.split("|")[0]>0}).length,tops:Object.keys(tops),offs:Object.keys(offs).length,hop:(G.gs.log.filter(function(e){return e.id==="hop"&&e.act==="play"}).pop()||{}).why||""}})()') };
+  const mf = await moves('full'), mp = await moves('peek');
+  ok('[avatar] at Full the tour\'s change of place is a fade (an opacity animation on the figure; a change of side faded, no hop behind the panel); at Peek it glides as before (no fade)',
+    mf.fade && mf.anims > 0 && (!mf.hop || /faded/.test(mf.hop)) && !mp.fade && mp.anims === 0, { mf, mp });
+  await R('stopTour();""');
+  tsec('avatar');
 
   ok('no page errors', errs.length === 0, errs.slice(0, 5));
   if (MUT.length) console.log('MUTATION: ' + MUT.join(', '));

@@ -182,7 +182,8 @@ const adds = cx.themeAdditions(), awaiting = adds.filter(x => x.state === 'await
 ok('[call15] the additions list (App › Design system) names every proposed token, option and font once; the roles P3.2 found missing approved by the developer (merge plan call 22); each one awaiting approval says why (its note)',
   adds.length >= 45 && new Set(adds.map(x => x.name)).size === adds.length && ['--ts-touch-target', '--ts-picture-dim', '--ts-highlight', 'glass: solid', 'fredoka_semibold'].every(n => adds.some(x => x.name === n)) &&
   adds.filter(x => x.state === 'awaiting').every(x => x.note) && ['--ts-button-height-s', '--ts-button-height-l', '--ts-row-height', '--ts-row-height-2', '--ts-wall-mark', '--ts-correct-fill', '--ts-wrong-fill'].every(n => adds.some(x => x.name === n && x.state === 'approved')) &&
-  adds.filter(x => / \(CardTokens\)$/.test(x.name)).length === 8 && !adds.some(x => /--ts-layer-/.test(x.name)), { n: adds.length, awaiting });
+  /* nine CardTokens changes: call 91 a's --ts-navbar-gap (approved in call 93 a) joined the eight */
+  adds.filter(x => / \(CardTokens\)$/.test(x.name)).length === 9 && adds.some(x => x.name === '--ts-navbar-gap (CardTokens)' && x.state === 'approved') && !adds.some(x => /--ts-layer-/.test(x.name)), { n: adds.length, awaiting, card: adds.filter(x => / \(CardTokens\)$/.test(x.name)).map(x => x.name + ':' + x.state) });
 // P3.2: call 15 D2-D9 built as approved (D1 is the card's --ts-chrome-disc, D10 dropped); the sizes the registry found missing await approval
 const sh = n => (D.theme.shared.lengths || []).concat(D.theme.shared.numbers || []).find(t => t.name === n);
 const DD = { '--ts-icon-button-m': '44px', '--ts-icon-button-l': '52px', '--ts-switch-width': '52px', '--ts-switch-height': '32px', '--ts-switch-thumb': '24px', '--ts-slider-thumb': '28px', '--ts-bubble-tail': '12px' };

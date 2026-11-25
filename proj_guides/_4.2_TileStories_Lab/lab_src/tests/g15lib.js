@@ -52,7 +52,10 @@ function text(rootSel){var res=[];roots(rootSel||TEXTROOTS).forEach(function(rt)
 var covered=[];function targets(){var out=[],seen=[];covered=[];roots(TEXTROOTS+",.mascot,.azfab").forEach(function(rt){var list=[].slice.call(rt.querySelectorAll(TARGET));if(rt.matches(".gdbub,.mascot,.azfab,.gbtn-wrap .gbtn")||rt.matches(TARGET))list.unshift(rt);
     if(rt.matches(".gbtn-wrap"))list=list.concat([].slice.call(rt.querySelectorAll(".gbtn")));
     list.forEach(function(e){if(seen.indexOf(e)>=0||!shown(e))return;var cs=getComputedStyle(e);if(cs.pointerEvents==="none"||e.disabled)return;if(e.tagName==="INPUT"&&e.type==="hidden")return;seen.push(e);
-      var r=R(e),cx=r.l+r.w/2,cy=r.t+r.h/2,cl={l:-1e9,t:-1e9,r:1e9,b:1e9};for(var a=e.parentElement;a&&a!==ph;a=a.parentElement){var ac=getComputedStyle(a);if(ac.overflowX!=="visible"||ac.overflowY!=="visible"){var q=R(a);if(cx<q.l||cx>q.r||cy<q.t||cy>q.b)return;cl={l:Math.max(cl.l,q.l),t:Math.max(cl.t,q.t),r:Math.min(cl.r,q.r),b:Math.min(cl.b,q.b)}}}
+      /* the edge lean (calls 95-96): the figure stands partly past the phone's edge by design; its tap target is its hit area inside the
+         phone (.az-hit, mascot/placement.js), judged here in its place */
+      var eh=e.dataset&&/^edge-/.test(e.dataset.azPlace||"")?e.querySelector(":scope > .az-hit"):null;
+      var r=R(eh||e),cx=r.l+r.w/2,cy=r.t+r.h/2,cl={l:-1e9,t:-1e9,r:1e9,b:1e9};for(var a=e.parentElement;a&&a!==ph;a=a.parentElement){var ac=getComputedStyle(a);if(ac.overflowX!=="visible"||ac.overflowY!=="visible"){var q=R(a);if(cx<q.l||cx>q.r||cy<q.t||cy>q.b)return;cl={l:Math.max(cl.l,q.l),t:Math.max(cl.t,q.t),r:Math.min(cl.r,q.r),b:Math.min(cl.b,q.b)}}}
       /* P5.1: a target at the fold of a scrolling page (P4.3's Choose at 712 px: its last row cut by the page's edge) is judged on its part in
          view: a probe point past its scroll clip is unseen and untappable until scrolled, never "covered" (the centre outside the clip: not judged) */
       var seenAt=function(x,y){return x>=cl.l&&x<=cl.r&&y>=cl.t&&y<=cl.b};
@@ -94,7 +97,10 @@ function inside(){var pr=R(ph),out=[],dock=ph.querySelector(".gdock"),dr=dock&&s
   roots(TEXTROOTS+",.mascot,.azfab,.azmoment,.gdseek,.gdfinger").forEach(function(e){if(e.closest(".gdock")&&!e.matches(".gdock"))return;if(e.matches(".gbtn-wrap")&&!shown(e.querySelector(".gbtn")))return;var r=coverRect(e),why=[],c0=document.elementFromPoint(r.l+r.w/2,r.t+r.h/2);
     if(c0&&!e.contains(c0)&&!c0.contains(e)&&dr&&inter(r,dr)>=.9*r.w*r.h&&dock.contains(c0))return;
     if(c0&&!e.contains(c0)&&!c0.contains(e)&&c0.closest(".gdpages,.onb"))return;
-    if(r.l<pr.l-1)why.push("left "+Math.round(pr.l-r.l));if(r.r>pr.r+1)why.push("right "+Math.round(r.r-pr.r));if(r.b>pr.b+1)why.push("bottom "+Math.round(r.b-pr.b));
+    /* the edge lean (calls 95-96): only there may the figure pass the phone's edge, on its own side; its hit area may not */
+    var es=e.dataset&&/^edge-/.test(e.dataset.azPlace||"")?e.dataset.azPlace.slice(5):"";
+    if(es){var hx=e.querySelector(":scope > .az-hit");if(!hx)why.push("leans on the "+es+" edge with no hit area inside the phone");else{var hr=R(hx);if(hr.l<pr.l-1||hr.r>pr.r+1||hr.t<pr.t-1||hr.b>pr.b+1)why.push("its hit area past the phone's edge")}}
+    if(r.l<pr.l-1&&es!=="left")why.push("left "+Math.round(pr.l-r.l));if(r.r>pr.r+1&&es!=="right")why.push("right "+Math.round(r.r-pr.r));if(r.b>pr.b+1)why.push("bottom "+Math.round(r.b-pr.b));
     if(r.t<pr.t-1)why.push("top "+Math.round(pr.t-r.t));else if(r.t<pr.t+NOTCH-1&&!e.matches(".gdpages,.gdtry,.gdock.h-full"))why.push("notch "+Math.round(pr.t+NOTCH-r.t));
     if(dr&&!e.matches(".gdock,.gdbeat")){var a=inter(r,dr);if(a>4){var cx=(Math.max(r.l,dr.l)+Math.min(r.r,dr.r))/2,cy=(Math.max(r.t,dr.t)+Math.min(r.b,dr.b))/2,h=document.elementFromPoint(cx,cy);if(h&&dock.contains(h))why.push("under the dock "+Math.round(a)+" px²")}}
     if(why.length)out.push({el:name(e),why:why.join(", ")})});return out}
