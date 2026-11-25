@@ -19,119 +19,101 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P9.0 the tour on the wall, v0 (calls 106, 108), proj_guides\_4.3_Tour_In_The_World_Study.md`
+## `And now: Lab round -- P9.1 the wall acts (the balloon's fixes, the step's On the wall row, the earthquake v0, the flip tile; calls 110, 111)`
 GATE: Lab.
 
 **Where we are:**
-- **P8.6 is done** (3464976; call 107).
+- **P9.0 is done** (64f5353; call 109): the tour on the wall, v0.
 - **The developer made two calls. Read both:**
-  - **Call 106** sets the base of the world tour, on the study `proj_guides/_4.3_Tour_In_The_World_Study.md`:
-    - Tour plays on the wall;
-    - the balloon has its position in the world and its size on the screen, with a spring and a leash;
-    - past the leash, the string lets go;
-    - lowering the phone gives the rest view;
-    - world stages come from each block kind.
-  - **Call 108:** test9ea's cut, and the reds that fold into this round.
-- **Read the study's §4 (a), (b), (e), (f), (g) and §8 before you start.** This round is §8's P9.0. The study names each piece's Unity path; keep them.
-- **Still open, so build the study's recommended default as provisional and show it on the print:**
-  - Q6, where the words go: (a) in the balloon, 2 lines at most, moving to the teleprompter at text L and up.
-  - Q10, Azu in the world: (a) on a ledge by the place, and the edge lean when away.
+  - **Call 110:** the look is approved with four fixes; words stay in the balloon; Azu stands on the balloon's side; the 45 s phone-up gives only a tip.
+  - **Call 111:**
+    - the earthquake on the whole wall;
+    - Fun's gentle version (the gaiola model waits);
+    - the rumble follows the phone's haptics;
+    - **every guide line is rendered by default:** list your new lines and register them; the Architect renders them after the review.
+- **Read the study** `proj_guides/_4.3_Tour_In_The_World_Study.md` §4 (c) C1-C2 and (d) D0-D3 before you start. This round is §8's P9.1. Keep each piece's Unity path.
 
 **The PC (call 77 c):** this is a 16 GB laptop.
 - One heavy process at a time.
 - Free memory over ~3 GB and the CPU under ~40 % before each timed run.
 - Run a rerun of several files as ONE background script, one file at a time, with the lock file. Never two at once.
 - Before each run, check for stray node, Edge or bash test processes.
-- Every self-test goes through `tests/runtest8.ps1`. There is no self-test this round.
+- No self-test this round.
 
-### A · The balloon (study A1-A3, A6, A7)
-1. **On tap's tag gets a "Playing" state on the wall.** It is the same panel component, not a new one.
-   - It sits beside the place on its free side (the labels solver) and never covers the place's region.
-   - Its position comes from the wall; its size is in pt (constant on screen, as the markers are). It billboards.
-2. **The string:** the existing needle becomes a soft string with a sag, and thins as it stretches.
-3. **Three sizes, Bead / Caption / Panel**, chosen by the step's stage:
-   - the wall acts → Bead;
-   - the guide tells → Caption (2 lines at most);
-   - the step asks → Panel (the block's compact form, at most 60 % of the screen's height).
-   - A tap goes up one size. The size changes only between sentences.
-   - Premium is paper; Playful is a sticker with a ribbon string. Opaque in AR.
-4. **The spring and the leash on the wall plane:**
-   - The balloon moves only once the place leaves a dead zone (the middle 60 %).
-   - It moves on a critically damped spring (0.3-0.4 s, no wobble; one soft overshoot in Fun).
-   - It goes up to the leash: metres on the wall, defaulting to about 25° of turn from the standing spot, the row showing both ("1.2 m ≈ 25°").
-   - Under Reduce Motion it fades to its new place (0.2 s).
-   - Write it as a pure rule (`BalloonLeashRule`) with its own Node test.
-5. **The controls stay in the dock's Mini.** "Words during a tour" (`D.guide.tourWords`) gains "In the balloon"; only one of the balloon or the teleprompter shows the words at a time.
-6. **The Editor:**
-   - the tag looks (Marker Config) gain the Playing state per look;
-   - the sizes and the spring are global tokens in App;
-   - the leash goes in Places › The wall beside the standing spots;
-   - the size per stage is a table in Guide › 2 The tour › In the world.
-   - No per-field override buttons. Each row has its ▸ demo.
+### A · The balloon's four fixes and the choices (call 110)
+1. **The spotlight (study C1).** While a world tour plays, dim the other places' markers and labels, and the wall outside the told place. Wall Life loops outside it pause; at most one quiet loop plays inside it. The setting is App › 1.5 Policy: "During a tour: the rest of the wall Dimmed (the default) / As is".
+2. **Close and tied.** The balloon sits close to its place, on the side the labels solver gives (never among other places' labels), with the string clearly visible from the balloon to the place.
+3. **Away is clear.** The docked Bead is larger, with a clear arrow and the place's name ("Ribeira Palace ←"), and readable in light and dark.
+4. **Wall Life never covers the told place** or its name during its tour (the tram covered "The Ribeira Palace"). Its paths and loops avoid the place's box and its label while the place is told.
+5. **Azu stands on the balloon's side** of the place, on its ledge, 64-96 pt (call 110 c).
+6. **The 45 s phone-up gives only a tip** ("You can lower the phone"). The tour stays in AR; the rest view comes only from lowering the phone or Rest (call 110 d).
+7. **A new sheet, `p91\cap\tw_sheet2.png`:** the same columns as P9.0's sheet, before and after, in Premium / Playful × light / dark.
 
-### B · Tour from On tap, and the card (study G1-G5)
-1. **"Where the tour plays: On the wall / In the card"** in Guide › 2, default On the wall when the camera is on.
-   - `doAction("tour")` gets that stage.
-   - Story still opens the card.
-   - Without the camera, the tour plays on the rest view of the wall's photo.
-2. **⤢ on the balloon** morphs it into the card at Half, at the same step. The tour goes on there as today.
-3. **"Back to the wall"** in the card during a tour brings the balloon back at the current step.
-4. **The end:** the balloon becomes the What next? panel (the existing sections in the Panel size).
-5. **The full card is always one tap away.** A card-only kind shows "More in the card" in the balloon.
+### B · The step's On the wall row (study C2)
+1. **A step picks one of its place's world uses and when it plays:** at the start, at the end, or at a word of its line, tapped in place.
+   - It follows exactly the Gesture row's pattern (`st.gesture`, `gestureAt`): one widget pattern, not an override button.
+   - It plays through the existing cue "Tour step / Guide line" and the existing director, one moment at a time, counted in the wall's budget.
+2. **Profiles:**
+   - Fun plays every one;
+   - Expert plays only the uses marked "points at the content";
+   - Calm and Reduce Motion play the use's own Calm or reduced form.
+3. **The automatic tour's default:** a step on a block whose region has a use plays it at the step's start.
+4. **Set it on the Ribeira Palace:** at least one use played at a word of a step's line.
+5. **The Editor:** Places › POI › Guide script, the step's "On the wall" row (pick + when), beside Gesture. The uses stay in Places › POI › On the wall.
 
-### C · Three kinds on the wall (study §4.b; call 106 d)
-1. **Each block kind declares its stage once:** a default stage plus the allowed ones, a code declaration in the kind's own module. Detail Card › 3 shows it as each kind's "In the world" row, with its ▸ demo on the wall.
-2. **Build three kinds:**
-   - **Quick facts pinned on the wall (new):** each fact a chip with a leader line to the part it names, falling back to the balloon when no part is named.
-   - **Before / After on the wall:** Compare's existing source "The tiles on the wall".
-   - **3D standing:** exists; wire it to the stage.
-   - Every other kind plays in the Caption.
-3. **Places › POI › Guide script:** each step shows its stage as a passive line ("On the wall · from its kind"), with the step's choice in the same Where row as the Gesture row. Where a region role is missing, the step falls back one stage quieter and its line says so.
+### C · The scene frame and the earthquake v0 (study D0, D1, D2; call 111 a-c)
+1. **The scene frame (D0), a reusable mechanism (a Timeline in Unity), not an earthquake special:**
+   - **Offered, never forced:** Azu asks with the length ("Shall I show you? About 40 seconds."), with the chips Show me / Just tell me. It is a Request with a choice, using the existing ladder.
+   - **It can be lowered** (it goes on in the rest view) **and skipped.** Its Calm, Reduce Motion and still forms are declared, and a build check enforces them.
+   - **It takes the wall:** ambient life is suspended, and the scene counts in the wall's budget.
+   - **Sensitive content:** a one-line notice, a minimum age per scene, and the Solemn mood (no jokes, no celebrate). Under 3 flashes a second. The Reconstruction label and How we know.
+2. **The earthquake v0 on the whole wall**, picked by the Ribeira step that tells of 1 November 1755 through B's On the wall row.
+   - **Three parts:**
+     - the rumble: a world-shake of the wall's own repaint copy, feathered, a few mm, decaying (never a camera shake), with dust from the rooflines;
+     - the cracks running along the tile grid;
+     - the quiet: the wall in ash grey and one line in the balloon.
+   - **The scope is Region on tier 0-1 and for Quick** (D2), a choice on the scene.
+   - **The versions:**
+     - one per visit length (Q 20 s, C 40 s, D longer);
+     - **Fun:** the gentle version (a smaller shake, tiles falling like cards, no fire, Azu steady on the ledge), then the rebuilding line. The gaiola model is not made this round; show its place with the existing 3D host's still or a labelled placeholder;
+     - **Calm:** four stills cross-faded, the sound low;
+     - **Reduce Motion:** the stills with cuts or 0.2 s fades, and no haptics unless chosen.
+   - **Haptics** follow the phone's haptics setting (on by default; in the Lab, `navigator.vibrate` where present, plus a visible haptics pulse on the preview bar). Sound follows the guide's sound mix.
+   - **Use only existing sounds.** New sound effects are not generated this round: list any you would want.
+   - **The Editor:** Places › The wall › On the wall lists the scene, like its uses: scope, length per visit length, sensitive notice, minimum age, and its parts named with their forms.
 
-### D · Azu on the wall (study E1, E3; provisional per Q10)
-1. **The tour starts with Azu's hop onto a ledge by the place** (the region's foot), using the walker's wall host (`mascot/walk.js`). He is never under 64 pt on screen and never inside the region's box.
-2. **He looks at the told part and points**, using the existing director and its rules.
-3. **When the place is away:** the existing edge lean on the place's side, pointing back, plus the existing ladder.
-4. **Reduce Motion:** he appears, no hop. **Mascot Off:** the Bead only.
+### D · The flip tile (study §4.b, `fun_fact`)
+- **The Fun fact's default stage becomes Out of the wall:** a tile on the wall flips (hinged) to show the fact on its back.
+- The existing Request "tap the flip card" becomes "tap the tile". The balloon's Panel is its fallback.
+- **Unity:** a hinged quad with the wall-projection material.
 
-### E · Look-away and the rest view (study F1, F3, F4)
-1. **`LookAwayRule`:** a pure rule with a Node test, five states (In view, Edging, Away, Lowered, Lost), as in the study's table.
-   - **Away:** the string lets go and a Bead docks at the screen's edge with an arrow, shrinking as the place nears.
-   - A voice-only step goes on; a step that needs the wall (derived from its stage, never a switch) waits at its sentence's end and asks with the ladder.
-   - **Return:** the string ties again and the step resumes from its sentence (`G.resumeAt`).
-2. **The rest view:** a still of the wall at the place's pose (the reference photo in the Lab), with every overlay still playing on it.
-   - It starts when the phone is lowered; the dock gets a Rest button.
-   - The preview bar gets a developer-only "Lower the phone" switch.
-3. **App › Policy › Comfort, as global values:**
-   - the dead zone;
-   - the grace before Away (1 s);
-   - the tilt for Lowered (45°);
-   - the longest phone-up time (45 s);
-   - "Lowering the phone: Rest view / Pause the tour".
+### E · The guide's new lines (call 111 d)
+1. Register P9.0's `wt_look_left` and `wt_look_right`, and every line this round adds (the scene's offer, the notice, the quiet line, the rebuilding line, the phone-up tip if spoken), in the line registry (`services/voice-coverage.js`'s `voiceLines()`), EN and PT.
+2. Check that `node voicebench/export_script.js` counts them. Render nothing; the Architect renders right after the review.
+3. Azu's words are warm, like a human guide, never "Now + block name". The earthquake's lines are respectful (tens of thousands died): no thrill, and the rebuilding follows.
 
-### F · The open reds (call 108; each at its lowest owner)
-1. **test9ea:** apply call 85 d's cut, one row pressed per foldout in 4 · Guidance. Keep the every-row-declares-a-demo check. It must finish under 300 s.
-2. **test8w [mouth]:** red alone on b3a1ba6 too. After `azMouth("A")` and 300 ms, Open reads about 0.001. Find what closes the mouth (the loudness driver, the paused tour, the decay) and sort it: a bug fixed, or a stale check updated to its call. **Never loosen a tolerance.**
-3. **test9ja's ghost finger on Before / After:** dump the finger's state inside the file's sequence at the moment the cue shows, find why it is not seen, and fix it.
+### F · If the budget allows (else list them as open)
+- test9ja's isolated console check (the finger's path over words) and test9ea's FOCUS / Before-After demo in the file's sequence;
+- test9ja (340-685 s) and test9da (484 s) over 300 s: find what is slow.
 
-### G · Tests and the print
-1. **Hand tests in Ask Azu's console**, each pressing the real controls the developer presses: `tw_start`, `tw_leash`, `tw_away`, `tw_lower`, `tw_card`.
-2. **A new feature test file for the world tour,** with a MUTATE that turns its checks red, plus the Node tests of the two pure rules.
-3. **The print, `p90\cap\tw_sheet.png`,** Premium / Playful × light / dark, plus text L:
-   - the balloon's three sizes;
-   - the string at rest and stretched;
-   - the docked Bead with its arrow;
-   - Azu on the ledge;
-   - Quick facts pinned on the wall;
-   - the rest view.
-   - The look is provisional until the developer has seen this sheet.
+### G · Tests and prints
+1. **Hand-test scenes in Ask Azu's console** that press the real controls:
+   - `tw_spot` (the spotlight and the fixes);
+   - `tw_onwall` (a use at a word);
+   - `tw_quake` (offered, Show me, the parts, the quiet);
+   - `tw_quake_calm` (stills);
+   - `tw_flip` (the tile).
+2. **A feature test file for P9.1** with a MUTATE that turns its checks red. Plus test12o and test12p, both still green.
+3. **The prints:**
+   - `p91\cap\tw_sheet2.png` (A);
+   - `p91\cap\quake_sheet.png`: the quake's parts in Expert and Fun, plus Calm's stills, in Premium / Playful × light / dark.
 
 **Out of this round:**
-- the earthquake and every special scene;
-- the step's On the wall row (P9.1);
-- the flip tile and the other kinds' stages;
-- new voice lines and renders (list any new line, and render nothing);
-- new models;
+- the gaiola's model;
+- new sound effects;
+- the portal / 360 (D5);
+- D4's data overlay;
+- fire and the river's tsunami (P9.2);
 - Unity;
 - the FULL tier.
 
@@ -142,34 +124,34 @@ GATE: Lab.
   - no summary tables;
   - no per-field override buttons;
   - help text that names no specific app;
-  - Azu's words warm, never "Now + block name".
+  - Azu's words warm.
 
 **Setup:**
 - `python build.py` must show every check at 0.
 - **No git writes** of any kind. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p90\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p91\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
 WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
-- **Budget:** one round. If it runs low, stop at a green point and write `p90\HANDOFF.md` with what is left. A to E come first, then F.
+- **Budget:** one round. If it runs low, stop at a green point and write `p91\HANDOFF.md` with what is left. A first, then B, C, D, E; F only if time remains.
 
 WHAT (acceptance):
-1. **Tour from On tap plays on the wall:** the balloon with three sizes, the spring, the leash and the string; ⤢ to the card and back at the same step.
-2. **Three kinds** use their declared stage, and each kind shows its "In the world" row.
-3. **Azu on the ledge**, and the edge lean when away.
-4. **Look-away and the rest view** work from the preview bar's switch and the Rest button.
-5. **The five hand-test scenes** pass from the console.
-6. **test9ea is under 300 s; test8w [mouth] and test9ja's finger are sorted.**
-7. **The print sheet is made,** and the merge plan has "P9.0 done" and the tracker.
+1. **The four fixes are seen on the new sheet,** with Azu on the balloon's side and the 45 s tip.
+2. **A step's On the wall row plays a use at a word** on the Ribeira Palace.
+3. **The scene frame works,** and the earthquake v0 plays (offered, the three parts, the quiet) in Expert, Fun, Calm and Reduce Motion, whole wall and Region.
+4. **The flip tile works.**
+5. **Every new line is in the registry,** and the export counts it.
+6. **The console scenes pass,** and the feature file, test12o and test12p are green alone. test11l is green, or its differences are named calls.
+7. **The merge plan has "P9.1 done"** and the tracker.
 
-TESTS. One run at a time, each alone (feature tests only, about 5-15 min each; no self-test this round):
-- the new world-tour file and the two rules' Node tests;
-- test8w, test9ea, test9ja;
-- the files of the modules you change that cover On tap, the card's stops and the tour: name them in the report;
-- test11l. If its base changes, every difference must be a named call; anything else is a bug.
+TESTS. One run at a time, each alone (feature tests only, about 5-15 min each):
+- the new feature file;
+- test12o, test12p;
+- the files of the modules you change (name them);
+- test11l.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -180,7 +162,7 @@ Send ONE final report:
 - EDITOR_INDEX changes;
 - the decisions, each with its options and your recommendation;
 - the questions for the developer (each one says what the feature does first);
-- any new voice lines;
+- the new lines (keys, EN and PT) and the sound effects you would want;
 - anything open;
 - the round's time;
 - one commit message.
