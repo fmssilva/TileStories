@@ -16,8 +16,9 @@ What each test file in this folder checks, by the modules it covers. How to run 
 - *The guide:* the read-along (`guide/readalong`, `guide/voice`): `tests/test8i.js` checks the voice that loads late, each
   light style, the glide, Reduce Motion and the words' contrast. Focus (`guide/focus`): `tests/test8j.js` checks the
   spotlight, the zoom to each spot, Azu's arm, a scroll, Reduce Motion and drawing a spot. The guide as a person
-  (`guide/person`): `tests/test8n.js` checks the page, the introduction, pause and resume of the voice, a failing voice, the
-  gesture mid-sentence, the asks, a scroll and the placing. The Guide Dock (`guide/dock`): `tests/test8o.js` checks the
+  (`guide/person`): `tests/test8n.js` checks the page, the introduction, pause and resume of the voice, a failing voice, a quiz's
+  wait (a step of Kind Quiz: its hint, a right answer mid-sentence celebrated and its After words, the asks again, then it moves on, no
+  hand), a scroll and the placing. The Guide Dock (`guide/dock`): `tests/test8o.js` checks the
   dock's heights, the bubble and the block's words, the talk button (a stand-in recogniser), the conversation, Classic and
   the words' contrast. The recorded voices and the Voice test (`guide/voice`, `guide/voice-test`): `tests/test8r.js` (needs
   two voice sets rendered by voicebench) checks the recorded playback, its word times, pause, mute, an unrendered line and
@@ -68,7 +69,7 @@ What each test file in this folder checks, by the modules it covers. How to run 
   the mouth of a paused recorded line, the wall's answers in the one order). `MUTATE=1 node tests/test9da.js` makes the toast's Resume
   start the tour again from the start: the named checks turn red; a drag whose element has no box after 3 s fails one named check and the
   file goes on. `tests/test9dd.js` (about 140 s, its last two sections, split when the live 3D Azu took test9da past 300 s): the contrast of
-  the guide's controls, light and dark (words 4.5:1, controls 3:1), and the seven guide scenes in Ask Azu's console pressed as the developer does. `tests/test9db.js`: its Editor rows' values on the phone; every
+  the guide's controls, light and dark (words 4.5:1, controls 3:1), the seven guide scenes and the mascot's four gesture scenes (the edge lean and its hop, the sit, celebrate, shrug) in Ask Azu's console pressed as the developer does. `tests/test9db.js`: its Editor rows' values on the phone; every
   row of the Guide tab and 6 · Audiences showing its demo (a press on each label, a change; `tests/test9dc.js` presses the second half of
   the labels, the same code with `HALF=2`), and the self-test failing a row without one.
 - *The Guide tab and the guidance* (`editor/guide-tab`, `guidance/catalog`, `guidance/scheduler`, `guidance/service`,
@@ -168,7 +169,7 @@ What each test file in this folder checks, by the modules it covers. How to run 
   something to tell in the card's order; [skip] Audio Guide and Practical Info none; [cap]; [twice]; [links]; [minutes] 170 words a
   minute and 0.7 s a line, on the hero's button too; [card words] the page's own atCheck); [follows] the Gallery's 🗑 and + Timeline in
   Specific Marker: the tour follows; [play] the tour through the hero's Guide button and the panel's Next, every step's words in the
-  captions and the focus on its block, the flip card, the before and afters and the quiz answered by real taps and drags, the games on
+  captions and the focus on its block, the steps that ask the visitor (Requests on the flip card and the before and afters, the Quiz) done by real taps and drags, each the visitor's own, the games on
   the tour planned on its steps; [mine] Make it mine (a real click), an edit typed in a step's box kept through Regenerate of another, the
   changed-blocks notice and Add them in the card's order, Dismiss, and Ribeira asking first; [ai] the model stubbed (never the live one):
   nothing asked until the box is ticked, the stored lines with their template lines, a new number kept as the template, Use the template
@@ -303,7 +304,7 @@ What each test file in this folder checks, by the modules it covers. How to run 
   of the way), no frame over 12 %, 0.42-1.3 s, the pill near the bottom going down and near the top going up, gone after; [opening] the
   page's rectangle starting at the preview's and growing, the same for a visitor's real tap, back closing into the preview with the card
   where it was; [blocks] the before and after, the 3D model, the flip card and the gallery's strip changed and back, once per block per
-  tour, never under a held finger, the hand's flips not the visitor's try; [focus] the bar in the margin (6 px from the block, its drawn
+  tour (a Request's block left to the visitor; its step made Normal, the hand shows it), never under a held finger; [focus] the bar in the margin (6 px from the block, its drawn
   height), 3:1 at its faintest light and dark, nothing outside the block darker (the test's own luma, before and during), Dim the rest
   still dimming; [reduced motion]; [editor] each of its rows by real clicks and its ▸; [switches] no Foldouts row on the Detail Card tab, One
   section open at a time closing the open section. `MUTATE=1 node tests/test10a.js` starts the hand on its target, makes the scroll a

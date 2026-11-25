@@ -5,7 +5,7 @@ COMP.s7vtest=["Guide","Voice test"];FOCUS.s7vtest=["main",".gblock","full"];
 function guideLines(lang){return withLang(lang,function(){var keepA=P.profile.audience,out=[],seen={};
   var add=function(id,label,t){t=String(t||"").trim();if(!t||seen[t])return;seen[t]=1;out.push({id:id,label:label,text:t})};
   PROFILE_AUDIENCES.forEach(function(a){P.profile.audience=a;(ui.fullSteps||D.tour.guideSteps).forEach(function(st,j){add(st.id,"Step "+(j+1)+(a!==D.app.defaultAudience?" · "+AUDN[a]:""),stepText(st));if(st.after)add(st.id+"a","Step "+(j+1)+" · after",L(st.after))})});
-  P.profile.audience=keepA;["guide_intro","guide_moving_on","guide_nudge_flip_1","guide_nudge_flip_2","guide_try_moveon","guide_after_flip","guide_after_answer"].forEach(function(k){add(k,k.replace("guide_","").replace(/_/g," "),k==="guide_intro"?introLine(lang,pointName()||"The Ribeira Palace"):TXT(k))});
+  P.profile.audience=keepA;["guide_intro","guide_moving_on","guide_nudge_answer_1","guide_nudge_answer_2","guide_try_moveon","guide_after_answer"].forEach(function(k){add(k,k.replace("guide_","").replace(/_/g," "),k==="guide_intro"?introLine(lang,pointName()||"The Ribeira Palace"):TXT(k))});
   return out})}
 /* ----- the blind test: a line, the voices in a shuffled order as A, B, C…, a score each, then the names and everyone's means ----- */
 var vtDB=null,vtUser=null;(window.claude&&window.claude.use?Promise.all([window.claude.use("db"),window.claude.use("user")]):Promise.resolve([null,null])).then(function(r){vtDB=r[0];vtUser=r[1]}).catch(function(){});

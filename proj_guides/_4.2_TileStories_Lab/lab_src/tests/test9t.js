@@ -156,27 +156,27 @@ const url = labUrl('#probe');
   for (let k = 0; k < 30; k++) {
     if (!(await until('G.on&&!!D.tour.guideSteps[G.i]', 4000))) break;
     await until('var st=D.tour.guideSteps[G.i];G.tpText===L(st.text)&&!!scr.querySelector(".gfocus")', 3000);
-    const s = JSON.parse(await R('ui.dockH="peek";renderGuide();var st=D.tour.guideSteps[G.i],el=stepEl(st),fc=scr.querySelector(".gfocus");JSON.stringify({i:G.i,n:D.tour.guideSteps.length,id:st.id,act:st.act,wait:st.wait||"",cap:G.tpText===L(st.text),focus:!!fc&&fc===el,line:(ph.querySelector(".gdock .gd-stop")||{}).textContent||""})'));
+    const s = JSON.parse(await R('ui.dockH="peek";renderGuide();var st=D.tour.guideSteps[G.i],el=stepEl(st),fc=scr.querySelector(".gfocus");JSON.stringify({i:G.i,n:D.tour.guideSteps.length,id:st.id,act:st.act,kind:st.kind||"",on:(st.request||{}).on||"",cap:G.tpText===L(st.text),focus:!!fc&&fc===el,line:(ph.querySelector(".gdock .gd-stop")||{}).textContent||""})'));
     seen.push(s);
-    if (s.act === 'try') {
+    if (s.kind === 'request' || s.kind === 'quiz') {
       // the panel at Mini, the block where the guide placed it: a finger's tap or drag at what the visitor sees (no scrolling by the test)
       await R('ui.dockH="mini";renderGuide();""'); await W(700);
-      const sel = s.wait === 'flip' ? '#ph .gfocus [data-flip]' : s.wait === 'answer' ? '#ph .gfocus .kq button[data-ok]' : '#ph .gfocus [data-compare]';
+      const sel = s.on === 'flip' ? '#ph .gfocus [data-flip]' : s.kind === 'quiz' ? '#ph .gfocus .kq button[data-ok]' : '#ph .gfocus [data-compare]';
       const r = await p.locator(sel).first().boundingBox(); s.box = r && [Math.round(r.y), Math.round(r.height)];
       // a point of the target the visitor can touch (not under the coach's hint or the panel): the first one elementFromPoint gives back
       const pt = await p.evaluate(q => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); for (const fy of [.5, .3, .7, .15, .85]) for (const fx of [.5, .2, .8, .1, .9]) { const x = b.left + b.width * fx, y = b.top + b.height * fy, h = document.elementFromPoint(x, y); if (h && (h === e || e.contains(h))) return [x, y]; } return null; }, sel);
-      if (pt && s.wait !== 'drag') await p.mouse.click(pt[0], pt[1]);
+      if (pt && s.on !== 'compare') await p.mouse.click(pt[0], pt[1]);
       else if (r) { await p.mouse.move(r.x + r.width * .5, r.y + r.height * .5); await p.mouse.down(); await p.mouse.move(r.x + r.width * .2, r.y + r.height * .5, { steps: 6 }); await p.mouse.up(); }
-      s.tried = await until(`G.tryDone||G.i!==${s.i}||!G.on`, 3000);
+      s.tried = await until('!!(G.req&&G.req.done==="visitor")||!!G.quizDone', 3000);
       await until(`G.i!==${s.i}||!G.on`, 9000);
       if (await R(`G.on&&G.i===${s.i}`)) { await R('ui.dockH="peek";renderGuide();""'); await p.click('#ph .gdock [data-g="next"]'); }
     } else if (s.act === 'end') { break }
     else { await p.click('#ph .gdock [data-g="next"]'); await until(`G.i!==${s.i}||!G.on`, 3000); }
   }
-  const tries = seen.filter(s => s.act === 'try');
+  const tries = seen.filter(s => s.kind === 'request' || s.kind === 'quiz');
   ok('[play] the tour from the card plays from start to end through the Guide button and Next: every step once, in order, to the end', seen.length === seen[0].n && seen.every((s, i) => s.i === i) && seen[seen.length - 1].act === 'end', seen.map(s => s.i + ':' + s.id));
   ok('[play] each step\'s words in the captions and the focus on its block (the hero for the teaser and the end)', seen.every(s => s.cap && s.focus), seen.filter(s => !s.cap || !s.focus));
-  ok('[play] the try steps answered by real taps and a real drag (the flip card, the before and after, the quiz)', tries.length >= 3 && tries.every(s => s.tried) && ['flip', 'drag', 'answer'].every(w => tries.some(s => s.wait === w)), tries.map(s => s.id + ':' + s.wait + ':' + s.tried + ':' + JSON.stringify(s.box)));
+  ok('[play] the steps that ask the visitor done by real taps and a real drag (Requests on the flip card and the before and after, the Quiz): each counted as the visitor\'s own', tries.length >= 3 && tries.every(s => s.tried) && ['flip', 'compare', 'quiz'].every(w => tries.some(s => (s.kind === 'quiz' ? 'quiz' : s.on) === w)), tries.map(s => s.id + ':' + (s.kind === 'quiz' ? 'quiz' : s.on) + ':' + s.tried + ':' + JSON.stringify(s.box)));
   await R('if(G.on)stopTour();gdPrefs().games="on";""');
   tsec('play');
 

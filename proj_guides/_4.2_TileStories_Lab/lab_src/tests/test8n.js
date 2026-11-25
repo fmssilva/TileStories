@@ -41,25 +41,26 @@ const url = labUrl('#probe');
     ok('A voice failure: one retry from its word, then the words go on by time (never silent and stuck)', r1[0] && r1[1] === 1 && !r2[0] && r2[1], [r1, r2]);
   }
   await R('stopTour();P.guide.mute=true');
-  // 4. an invitation done while the guide still asks: it stops, reacts, reads the card's back in place, and carries on by itself
-  const gi = await R('D.tour.guideSteps.findIndex(function(s){return s.id==="g2"})');
-  await R(`startTour();G.i=${gi};runStep()`); await p.waitForTimeout(900);
-  await p.locator('#ph [data-flip]').first().click(); await p.waitForTimeout(1000);
-  const af = await R('[CAP(),G.i]');
-  ok('Flipped while the guide was asking: it says "There it is."', /There it is/.test(af[0] || '') && af[1] === gi, af);
-  await p.waitForTimeout(1800);
-  const bk = await R('var b=scr.querySelector(\'[data-ref="b:b_fun"] .bc p\');[CAP().slice(0,30),b?b.textContent.slice(0,30):"",!!(b&&b.querySelector(".gw"))]');
-  ok('...then reads the card\'s back, its words lighting up on the card', bk[1] && bk[0] === bk[1] && bk[2], bk);
+  // 4. a step of Kind Quiz (g9: the visitor's own answer, call 100 d) answered while the guide still asks: it stops, the mascot
+  //    celebrates the right answer, the step's After words are said, and it carries on by itself
+  await R('gdPrefs().games="off";ui.kq={};DH.log=[];startTour({id:"g9"})'); await p.waitForTimeout(900);
+  const gi = await R('G.i');
+  const hint = await R('[D.tour.guideSteps[G.i].id,D.tour.guideSteps[G.i].kind,(ph.querySelector(".gcoach")||{}).textContent||"",TXT("guide_coach_answer")]');
+  ok('A Quiz step: the hint chip at the quiz while the guide asks (Quiz hint)', hint[0] === 'g9' && hint[1] === 'quiz' && hint[2].indexOf(hint[3]) >= 0, hint);
+  await p.locator('#ph .gfocus .kq button[data-ok]').first().click(); await p.waitForTimeout(1000);
+  const af = await R('[CAP(),G.i,G.gs.log.filter(function(e){return e.id==="celebrate"&&e.act==="play"}).length]');
+  ok('Answered right while the guide was asking: the mascot celebrates and the step\'s After words are said', /Manuel the First/.test(af[0] || '') && af[1] === gi && af[2] > 0, af);
   await p.waitForFunction(g => LAB.run('G.i') !== g, gi, { timeout: 30000 });
   ok('...and carries on to the next step by itself (no Resume)', await R('!G.paused&&G.i>' + gi));
   await R('stopTour()');
-  // 5. not done: it insists twice, each time with new words, then moves on
-  await R(`D.guide.insistAfter=1;startTour();G.i=${gi};runStep()`);
+  // 5. not answered: it asks again twice (new words each time), says it is fine and moves on; the guide's hand never answers it
+  await R('D.guide.insistAfter=1;ui.kq={};DH.log=[];renderPhone(false);startTour({id:"g9"})');
   const seen = []; const t0 = Date.now();
   while (Date.now() - t0 < 25000) { const c = await R('[CAP(),G.i]'); if (c[1] !== gi) break; if (seen[seen.length - 1] !== c[0]) seen.push(c[0]); await p.waitForTimeout(150); }
-  const want = await R('[TXT("guide_nudge_flip_1"),TXT("guide_nudge_flip_2"),TXT("guide_try_moveon")]');
-  ok('Not tried: it asks again twice (new words each time), says it is fine, and moves on', want.every(w => seen.some(s => s.indexOf(w) === 0)) && await R('G.i>' + gi), seen.map(s => s.slice(0, 26)));
-  await R('stopTour();D.guide.insistAfter=5');
+  const want = await R('[TXT("guide_nudge_answer_1"),TXT("guide_nudge_answer_2"),TXT("guide_try_moveon")]');
+  const hand = await R('[DH.log.some(function(e){return e.show}),Object.keys(ui.kq||{}).some(function(k){return ui.kq[k].sel>=0})]');
+  ok('Not answered: it asks again twice (new words each time), says it is fine, and moves on; no hand, the quiz left unanswered', want.every(w => seen.some(s => s.indexOf(w) === 0)) && await R('G.i>' + gi) && !hand[0] && !hand[1], [seen.map(s => s.slice(0, 26)), hand]);
+  await R('stopTour();D.guide.insistAfter=5;gdPrefs().games="on"');
   // 6. a scroll by the visitor: the guide keeps talking; when its block leaves the screen, it moves on to the block in view
   // (with no games: since round 13 a promised quiz takes the card's "Test yourself" step out of the tour, and that block is
   // the one at the bottom; the check after this one scrolls to it with the quiz on)
@@ -94,9 +95,9 @@ const url = labUrl('#probe');
     await R('stopTour()');
   }
   // 8. the Editor
-  ok('Editor: Insists, Waits, When the visitor scrolls, Introduction', await R('ui.tab="guide";renderEditor();["Insists","Waits","When the visitor scrolls","Introduction"].every(function(t){return ed.textContent.indexOf(t)>=0})'));
+  ok('Editor: A quiz\'s wait (Quiz hint, Insists, Waits), When the visitor scrolls, Introduction', await R('ui.tab="guide";renderEditor();["Quiz hint","Insists","Waits","When the visitor scrolls","Introduction"].every(function(t){return ed.textContent.indexOf(t)>=0})'));
   await R('ui.tab="places";ui.sel.gstep="g6";renderEditor()');
-  ok('Guide script: a try step\'s After the gesture words', await R('!!ed.querySelector(\'textarea[data-gafter="g6|en"]\')&&ed.querySelector(\'textarea[data-gafter="g6|en"]\').value.indexOf("square")>0'));
+  ok('Guide script: a Request\'s After the gesture words (g6, the before and after); g9 marked QUIZ', await R('!!ed.querySelector(\'textarea[data-gafter="g6|en"]\')&&ed.querySelector(\'textarea[data-gafter="g6|en"]\').value.indexOf("square")>0&&/QUIZ/.test(ed.querySelector(\'[data-fo="gs:g9"] summary\').textContent)'));
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close();

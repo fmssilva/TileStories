@@ -70,7 +70,7 @@ var EFFECT_LABELS={from:"Comes from",dist:"Distance",dur:"Duration",ease:"Easing
   hide_on_card:"Hides on a card",look:"Look",reveal:"Reveal",wipe_s:"Wipe (s)",feather_cm:"Feather (cm)",subject:"Subject",color:"Colour",amp_cm:"Sway (cm)",cover:"Covers the panel",
   angle_deg:"Angle (°)",dur_s:"Duration (s)",interior:"Shows the inside",close_on_unfocus:"Closes with the card",
   rotate:"Visitor may turn it",zoom:"Visitor may zoom",rise:"Appears",rise_s:"Rise (s)",
-  does:"Does",clip:"Clip",bone:"Bone",yaw_deg:"Turn left or right (°)",pitch_deg:"Turn up or down (°)",lean_deg:"Lean (°)",ease_s:"Eases in (s)",travel:"Travel",scale:"Scale",
+  does:"Does",clip:"Clip",bone:"Bone",yaw_deg:"Turn left or right (°)",pitch_deg:"Turn up or down (°)",lean_deg:"Lean (°)",tilt_deg:"Tips (°)",lift_px:"Lift over (px)",bend_deg:"Bend (°)",weight:"How much of the clip",ease_s:"Eases in (s)",travel:"Travel",scale:"Scale",
   sound:"Sound",haptic:"Haptic"};
 /* a choice knob's values in words, declared with the knobs (call 53 d: Library › 5.2's Wall Life looks read "Particles", never "particles") */
 var EFFECT_VALUES={does:{pose:"A pose from code",clip:"A clip"},bone:{head:"The head",body:"The body"},travel:{none:"None"},part:{repaint:"Repaint",flat:"Flat animation",hinged:"Hinged panel",agent:"A figure passing",particles:"Particles",guest:"Screen guest"},

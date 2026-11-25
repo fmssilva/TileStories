@@ -101,7 +101,7 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
   ok('[clips] celebrate only after the visitor\'s own action: none through the tour to the quiz, one decision on a real tap on the right answer ("the quiz: a right answer"), none on a wrong one',
     fin && q1.cel === 0 && c1.length === 1 && c1[0].act === 'play' && /right answer/.test(c1[0].why) && c2.length === 0, { fin, q1, c1, c2 });
   const hooks = await R('(function(){var h=document.documentElement.outerHTML,re=/azCelebrate\\(/g,n=0;while(re.exec(h))n++;var s=0,re2=/azShrug\\(/g;while(re2.exec(h))s++;return[n,s]})()');
-  ok('[clips] the page asks celebrate at its five hooks (the quiz, Guess the year, Find it, the treasure, a Request done by the visitor) and shrug at its two (not found, nothing in view): no other caller (+1 each: its definition)', hooks[0] === 6 && hooks[1] === 3, hooks);
+  ok('[clips] the page asks celebrate at its six hooks (the games\' quiz, Guess the year, Find it, the treasure, a Request done by the visitor, the tour\'s Quiz answered right) and shrug at its two (not found, nothing in view): no other caller (+1 each: its definition)', hooks[0] === 7 && hooks[1] === 3, hooks);
   await R('gdBeatClose();stopTour();D.guidance.on=false;""');
   tsec('clips');
 
@@ -126,8 +126,10 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
   await R(base() + 'setWall("ribeira");goScreen("main");sheetTo("full");renderPhone(false);startTour();G.i=2;runStep();""'); await tourLanded(p, 8000).catch(() => {}); await R('pauseTour();""'); await W(600);
   await R('if(!G.azSit)azPeek(stepEl(D.tour.guideSteps[G.i]),{hold:true,key:"t"});""'); await W(1500);
   const st = await J('(function(){var el=stepEl(D.tour.guideSteps[G.i]),P=ph.getBoundingClientRect(),q=P.height/ph.offsetHeight,y=function(v){return(v-P.top)/q},top=null,' +
-    // this file's own walk: the topmost box inside the block that paints (a background or a border), or a word's ink
-    'al=function(c){var m=/rgba?\\(([^)]+)\\)/.exec(c);if(!m)return false;var p=m[1].split(",");return p.length<4||+p[3]>0};' +
+    // this file's own walk: the topmost box inside the block that paints (a background colour, rgba() or color() with its alpha, or a
+    // border); the flip card's front paints with a color() tint (its step is a Request since call 100 d: the in-use hand no longer turns
+    // it to its back, an rgba() colour, before the measure)
+    'al=function(c){var k=/^color\\([^)]*\\/\\s*([\\d.]+)\\)/.exec(c);if(k)return+k[1]>0;if(/^color\\(/.test(c))return true;var m=/rgba?\\(([^)]+)\\)/.exec(c);if(!m)return false;var p=m[1].split(",");return p.length<4||+p[3]>0};' +
     '[el].concat([].slice.call(el.querySelectorAll("*"))).forEach(function(x){var cs=getComputedStyle(x);if(cs.display==="none"||cs.visibility==="hidden")return;var r=x.getBoundingClientRect();if(!r.width||!r.height)return;if(al(cs.backgroundColor)||parseFloat(cs.borderTopWidth)>0)top=top==null?y(r.top):Math.min(top,y(r.top))});' +
     'var box=ph.querySelector(".azpeek.azsit"),fr=ph.querySelector(".azsit-front canvas"),inn=ph.querySelector(".azsit .azpeek-in canvas");if(!box)return{box:false};var B=box.getBoundingClientRect(),edge=y(B.bottom),out={box:true,edge:edge,surface:top,elTop:y(el.getBoundingClientRect().top)};' +
     'if(fr){var R2=fr.getBoundingClientRect(),I=inn.getBoundingClientRect(),k=document.createElement("canvas");k.width=fr.width;k.height=fr.height;var x=k.getContext("2d");x.drawImage(fr,0,0);var d=x.getImageData(0,0,k.width,k.height).data,below=0,sy=R2.height/k.height;for(var j=0;j<k.height;j++)for(var i=0;i<k.width;i++)if(d[(j*k.width+i)*4+3]>40&&R2.top+j*sy>B.bottom)below++;out.front={below:below,at:Math.abs(R2.left-I.left)<1&&Math.abs(R2.top-I.top)<1}}' +

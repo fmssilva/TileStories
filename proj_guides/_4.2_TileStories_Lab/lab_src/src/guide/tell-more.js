@@ -40,7 +40,7 @@ function tmMore(how){var st=tmCur(),d=tmDeep(st),i=G.i;if(!d||G.tm.playing||G.tm
   if(G.tm.more>=TM_ROW&&G.tm.pace!=="deep"){G.tm.pace="deep";tmLog("the pace: deep ("+TM_ROW+" Tell me more in a row)")}
   if(G.paused){G.askOpen=false;resumeTour();tmChip();return true}
   if(G.waiting){G.waiting=false;clearTimeout(G.timer);G.timer=null;next();return true}
-  if(!tmSpeaking()&&!G.tryWait){next();return true}
+  if(!tmSpeaking()){next();return true}
   tmChip();return true}
 /* the deep part said: its words in the panel and the captions, then the tour goes on (the older joiners of next: the games' seams) */
 function tmPlay(st,d){var i=G.i,tok=++G.tm.tok;G.tm.playing=true;G.tm.at=i;G.tm.done[i]=true;G.tm.want=-1;G.tm.heard.push(st.id);

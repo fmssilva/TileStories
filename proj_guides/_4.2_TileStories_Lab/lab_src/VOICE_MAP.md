@@ -52,9 +52,9 @@ Columns: **Kind** (L = a scripted line, A = an answer, C = a composed line), **I
 | A tour step's line | `guide/tour.js:91` (`stepText`) | L | `say` | 1, 2 |
 | The first introduction | `guide/person.js:33` (a step spliced in), said by the step | L | `say` | 1, 2 (a renamed mascot changes every introduction line) |
 | Moving on, after the visitor scrolls | `guide/person.js:79` | L | `say` | 1 |
-| Invite to try: the nudges and Moving on | `guide/person.js:91` | L | `say` | 1 |
-| After the gesture: the step's After words, "There it is" | `guide/person.js:100-101` | L | `say` | 1, 2 |
-| A flipped card's back, read in place | `guide/person.js:100` (`back.textContent`) | C (the card's own words) | `say` | 1, 2: not in the script (guess: no demo step without After words) |
+| A quiz's wait: its asks again, No problem, Nicely done | `guide/person.js` (`quizAskLater`, `quizAfter`) | L | `say` | 1 |
+| After the gesture: a Request's or a Quiz's After words | `mascot/attention.js` (`attnAfter`), `guide/person.js` (`quizAfter`) | L | `say` | 1, 2 |
+| A flipped card's back, read in place (a Request on a flip card with no After words) | `mascot/attention.js` (`attnAfter`, `back.textContent`) | C (the card's own words) | `say` | 1, 2: not in the script (guess: no demo step without After words) |
 | Tell me more: the deep part | `guide/tell-more.js:48` | L | `say` | 1, 2: the script holds only the first deep part of a tour (guess: a later one, de-duplicated, differs) |
 | A tip spoken by the guidance (remarks, seasons, jokes, tour invitations) | `guidance/present.js:178` (`gdVoice`), from `guidance/service.js:139` | L | `say` | 1, 2: an item the author sets to Spoken (an App tip, a Fun item) is not in the script |
 | A game's beat line (quiz, Guess the year, Don't say it!, Find it, the breather, the cookie) | `guidance/present.js:484-488` (`gdBeatSay` → `gdBeatVoice`), about 30 callers | L / C | `say` | 1, 2 |

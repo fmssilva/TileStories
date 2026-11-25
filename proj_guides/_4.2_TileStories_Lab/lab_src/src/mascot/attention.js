@@ -99,7 +99,7 @@ function attnSay(r,line,then){r.saying=true;renderGuide(line);say(line,function(
 function attnHand(r){var el=attnTarget(r.st);if(!el||!el.isConnected){attnDone(r,"none");return}r.showing.going=true;
   dhDo(attnReqOf(r.st).act,el,function(ok){if(G.req!==r||r.done)return;if(ok)attnDone(r,"hand");else r.showing.going=false})}
 /* the step done: by the visitor (celebrate), by the hand, or with nothing to do; then what was revealed, then the tour goes on (done
-   while the Ask line is still said: the line stops and it reacts, as Invite to try does) */
+   while the Ask line is still said: the line stops and it reacts, as a quiz does) */
 function attnDone(r,by){if(r.done)return;r.done=by;G.waiting=false;if(r.saying||!r.t0){r.saying=false;stopSpeech()}if(r.g){gestureEnd(r.g,"the step is done");r.g=""}
   attnLog(r,"done",by,by==="visitor"?"the visitor did it":by==="hand"?"the guide's hand did it":"nothing to do it on");
   if(by==="visitor"){feedback("right");azCelebrate("a Request: the visitor did it")}
@@ -153,13 +153,13 @@ function attnMarks(st){var out=[],L=attnLadder(),life=guideLife(),who=(AUDN[P.pr
   if(guideSetting("mascot")===false)out.push({k:"Mascot Off",t:"Mascot Off: the lines only, then the hand shows it."});
   if(!dhShown())out.push({k:"hand Off",t:"The visitor's hand is Off (The tour's movement): I'll show you does the action with no hand."});
   if(q.missing)out.push({k:"not on this block",t:"No "+REQ_ON[(st.request||{}).on].name+" on this block: the hand does it on the whole block."});
-  if(st.act==="try")out.push({k:"Request waits",t:"Its Does (Wait for the visitor to try it) is the Request's now: the coach and Insists do not play."});
   return out}
 
 /* ----- Editor: a step's rows (Places › the POI › Guide script, 3.3.8): Kind first; a Request's action, its element, its marks; its rung
    lines after Says ----- */
 function attnStepPath(j){return(ui.fullSteps?"ui.fullSteps":"D.tour.guideSteps")+"."+j}
-on("gstep.first",function(h,st,j){var p=attnStepPath(j),req=attnIsReq(st),out=row("Kind",pseg(p+".kind",["","request"],["Normal","Request"]),"Request: the mascot asks the visitor to do one thing here (tap the flip card, drag the before and after, turn the 3D model, swipe the gallery). Its Says is the ask; then it waits for the visitor's own touch, with the audience's insistence ladder (Guide › The mascot › Asking the visitor): remind, come closer, knock (Fun), then “I'll show you” and the guide's hand does it, so the visitor never misses what it shows. Done by the visitor: the mascot celebrates. Normal: the step says its line and goes on.");
+on("gstep.first",function(h,st,j){var p=attnStepPath(j),req=attnIsReq(st),el=stepEl(st),quiz=st.kind==="quiz"||!!(el&&el.querySelector("[data-kq]")),
+    out=row("Kind",pseg(p+".kind",quiz?["","request","quiz"]:["","request"],quiz?["Normal","Request","Quiz"]:["Normal","Request"]),"The one way a step asks the visitor. Request: the mascot asks the visitor to do one thing here (tap the flip card, drag the before and after, turn the 3D model, swipe the gallery). Its Says is the ask; then it waits for the visitor's own touch, with the audience's insistence ladder (Guide › The mascot › Asking the visitor): remind, come closer, knock (Fun), then “I'll show you” and the guide's hand does it, so the visitor never misses what it shows. Done by the visitor: the mascot celebrates."+(quiz?" Quiz (a block with a quiz): its Says is the question; the guide waits for the visitor's own answer, with A quiz's wait (Guide › The tour): its hint and its reminders, then it goes on. The guide's hand never answers it: the quiz is the visitor's. A right answer: the mascot celebrates.":"")+" Normal: the step says its line and goes on.");
   if(req){var q=attnReqOf(st),ons=attnOnsOf(st);
     out+=row("Asks the visitor to",segOf(REQ_ACTS.map(function(a){return{attrs:'data-set="@'+p+'.request.act" data-v="'+a[0]+'"',label:a[1],on:q.act===a[0]}})),"The action the visitor does, one the guide's hand can show: a tap, a drag (across a before and after), a turn (a 3D model, a panorama), a swipe (a gallery). The ladder's default lines name it.");
     out+=row("On",segOf(ons.map(function(k){return{attrs:'data-set="@'+p+'.request.on" data-v="'+k+'"',label:esc(REQ_ON[k].name.replace(/^the /,"")),on:q.on===k}})),"Where the action counts: the whole block, or one of its interactive parts. A touch anywhere else pauses the ladder and does not count.");

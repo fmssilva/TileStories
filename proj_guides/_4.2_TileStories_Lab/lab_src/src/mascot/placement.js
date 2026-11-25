@@ -105,3 +105,29 @@ function hopPlay(host,arc,dir,why){var d=gestureMay("hop"),how=motionOf("travel"
     var fa=host.animate([{opacity:1,translate:A0},{opacity:0,translate:A0,offset:.5},{opacity:0,translate:A1,offset:.5},{opacity:1,translate:A1}],{duration:f+f,easing:motionEase("linear")});G.azHop=null;return{ms:f+f,arc:arc,fade:true,anim:fa}}
   var ms=Math.round(d.o.dur_s*1000)||700;G.azHop={host:host,at:performance.now(),ms:ms,dir:dir,arc:arc};
   var an=host.animate(arc.frames,{duration:ms,easing:motionEase("linear")});return{ms:ms,arc:arc,anim:an}}
+
+/* ----- Ask Azu's test console (P8.4; memory "tests run in the prototype, by hand"): each placement gesture in its real case, by Set up
+   and Set up and ask (Run all scenes): the edge lean at the Ribeira Palace's own pan (Tap here., with its hop from the ✦ over the
+   marker), the sit on the flip card's edge. Each puts back what it changed ----- */
+/* the director's decisions on a gesture since t0 (mascot/director.js G.gs.log) */
+function azScDecided(id,t0){return G.gs.log.filter(function(e){return e.id===id&&e.at>=t0})}
+/* the live 3D mascot drawn (else its still, once it fails) and the tour's step landed with the mascot standing (guide/tour-scroll.js TS) */
+function azScReady(tour){return(Azu3D.state().ready||!!Azu3D.state().failed)&&(!tour||G.on&&TS.landedAt>=(G.stepAt||0)&&!TS.tw&&performance.now()-TS.landedAt>900)}
+AGSCENES.push({id:"az_edge",where:"wall",label:"Mascot · leans on the phone's edge: Tap here. at the Ribeira Palace's own pan",
+  q:T("nothing: the Ribeira wall at the Ribeira Palace's own pan; Tap a marker shows now","nada: a parede da Ribeira na vista do Paço da Ribeira; Toque num marcador aparece já"),
+  expect:T("The mascot hops from the ✦ to the right edge of the phone and leans on it, side on, its back to the edge; its bubble opens inward beside its head; nothing over the markers' names.","A mascote salta do ✦ para a margem direita do telemóvel e encosta-se, de lado, de costas para a margem; o balão abre para dentro, ao lado da cabeça; nada sobre os nomes dos marcadores."),
+  /* a visit with no stopped tour to continue (its toast and its Continue offer gone), the live mascot drawn */
+  setup:function(){G.resumeAt=null;hideStopUi();gdScSetup(1,true);sheetTo("closed");renderPhone(false)},
+  act:function(){var t0=0;return gdScWait(function(){return azScReady(false)},10000).then(function(){t0=performance.now();gdStart(gdItemNow("tapmarker"),"a scene",{pull:true,ms:30000});
+    return gdScWait(function(){var c=G.gd.cur,a=ph.querySelector(".azfab");return!!(c&&c.placedAt&&a&&!a.getAnimations().length&&performance.now()-c.placedAt>400)},6000).then(function(){
+      var a=ph.querySelector(".azfab"),b=ph.querySelector(".gdbub:not(.gd-out)"),place=a&&a.dataset.azPlace||"",tail=b?b.dataset.tail:"",over=gdOverWords(),hop=azScDecided("hop",t0).filter(function(e){return e.act==="play"}).length;
+      var ans="The mascot "+(place?"at "+place.replace(/^edge-/,"the ")+" edge":"beside the marker, not on an edge")+"; its bubble's tail "+(tail||"none")+"; "+over+" px² over words; the hop "+(hop?"played":"not played")+".";
+      return gdScDone(/^edge-/.test(place)&&b&&over===0?[true,"the edge lean gives the bubble its inward side",ans]:[false,"the mascot did not lean on an edge, or covers words",ans])})})}});
+AGSCENES.push({id:"az_sit",where:"card",label:"Mascot · sits on the told block's edge: the flip card, the tour paused",
+  q:T("nothing: the tour at the flip card, paused; the mascot sits on the block's top edge, as the tour does when no place beside the words is free","nada: a visita no cartão, em pausa; a mascote senta-se na margem de cima do bloco, como a visita faz quando nenhum lugar ao lado das palavras está livre"),
+  expect:T("The mascot behind the card, its head and shoulders over the card's visible edge, its hands resting in front of it; on no word and no picture.","A mascote atrás do cartão, a cabeça e os ombros por cima da margem visível, as mãos pousadas à frente; sobre nenhuma palavra e nenhuma imagem."),
+  setup:function(){gsTour("g2","mini")},
+  /* once the tour's scroll has landed and the mascot stands (guide/tour-scroll.js TS.landedAt), paused */
+  act:function(){return gdScWait(function(){return azScReady(true)},10000).then(function(){pauseTour();var el=stepEl(D.tour.guideSteps[G.i]),sp=el?azPeek(el,{hold:true,key:"step:"+G.i}):null;return gsWait(900).then(function(){
+      var s=G.azSit,ans=sp?"The mascot sits on the card's top edge, "+Math.round(sp.x-gdPR(el).l)+" px from its left"+(s&&s.front?", its front arm drawn in front":"")+".":"No free point on the card's top edge ("+(G.azSitWhy||"no block")+").";
+      var ok=!!(s&&s.hold&&ph.querySelector(".azsit"));azSitEnd(false);if(G.on)stopTour();return ok?[true,"the sit on the told block's visible edge",ans]:[false,"the mascot did not sit",ans]})})}});

@@ -3,7 +3,7 @@
    One foldout a rung (its collapsed line is the table: its number and name, what the mascot does, its time for each audience or why it
    does not play, a mark for what does not play now), opened: its time (the scope bar's audience's cell), its gesture with its ▶, its
    default line; the ladder's words in its own Aa (the owner gt:ladder). It lives with the mascot, beside the gestures it plays and the
-   liveliness that varies by audience, and not in 7.2's Invite to try: the ladder is how the mascot insists, the same for every place.
+   liveliness that varies by audience, and not in 7.2's A quiz's wait (the quiz is the visitor's own): the ladder is how the mascot insists, the same for every place.
    Unity: the POI Editor's Guide tab draws the AzuLadder assets (one per audience) the same way. */
 on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;var s7=innerOf(d,"s7");if(!s7)return d.innerHTML;
   s7.insertAdjacentHTML("beforeend",fo("gt:ladder",'Asking the visitor <span class="sub">· the insistence ladder of a Request, one per audience: remind, come closer, knock, then “I\'ll show you”</span>',null,lgRows,2));return d.innerHTML});

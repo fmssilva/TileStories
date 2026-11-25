@@ -74,7 +74,7 @@ function seekBy(d){if(!G.on)return null;var T=dkTimes(),from=dkElapsed(T),L=seek
   var here=L.j===G.i&&st&&voiceSaying(stepText(st))&&!!(G.recAudio||G.utter||G.timer||voiceHeld()||G.voiceWait||G.paused);
   if(here&&G.paused){if(G.recAudio&&G.recWords){var w=G.recWords[L.k];G.recAudio.currentTime=w?w[0]:0}else voiceHeldAt(L.k);if(G.hl){G.hl.k=L.k;G.hl.p=L.k;G.hl.at=performance.now()}}
   else if(here){hideStopUi();if(!voiceSeek(L.k))here=false;else if(G.hl&&!G.recAudio){G.hl.k=L.k;G.hl.p=L.k}}
-  if(!here){hideStopUi();stopSpeech();G.paused=false;G.waiting=false;G.tryWait=false;G.askOpen=false;G.startWord=L.k;if(ui.dockH==="full")ui.dockH="peek";G.i=L.j;runStep()}
+  if(!here){hideStopUi();stopSpeech();G.paused=false;G.waiting=false;G.askOpen=false;G.startWord=L.k;if(ui.dockH==="full")ui.dockH="peek";G.i=L.j;runStep()}
   dkTick();return L}
 ph.addEventListener("click",function(e){var b=e.target.closest('[data-g="back10"],[data-g="fwd10"]');if(!b||!G.on)return;e.stopPropagation();seekBy(b.dataset.g==="back10"?-SKIP_S:SKIP_S)},true);
 /* ----- round 11: the progress bar seeks. A drag (its hit area 44 px high) or a tap: the stop under the finger, and within it the sentence
@@ -86,7 +86,7 @@ function seekShow(d){var sk=d.sk.isConnected?d.sk:ph.querySelector(".gd-seek");i
   ph.querySelectorAll(".gdock .gd-time").forEach(function(t){var k=t.dataset.t;t.textContent=k==="both"?mmss(el)+" / "+mmss(T.tot):k==="el"?mmss(el):k==="rem"?"-"+mmss(T.tot-el):mmss(T.tot)})}
 /* to stop j, at the first word of the sentence at share f of its words */
 function seekTo(j,f){var st=D.tour.guideSteps[j];if(!st||!G.on)return;var ws=stepText(st).match(/\S+/g)||[],k=Math.min(ws.length-1,Math.floor(f*ws.length)),s=0;for(var i=0;i<k;i++)if(/[.!?…]["”»)]*$/.test(ws[i]))s=i+1;
-  G.seekedTo={j:j,k:s};hideStopUi();stopSpeech();G.paused=false;G.waiting=false;G.tryWait=false;G.askOpen=false;G.startWord=s;if(ui.dockH==="full")ui.dockH="peek";G.i=j;runStep()}
+  G.seekedTo={j:j,k:s};hideStopUi();stopSpeech();G.paused=false;G.waiting=false;G.askOpen=false;G.startWord=s;if(ui.dockH==="full")ui.dockH="peek";G.i=j;runStep()}
 ph.addEventListener("pointerdown",function(e){var sk=e.target.closest(".gdock .gd-seek");if(!sk)return;e.preventDefault();e.stopPropagation();try{sk.setPointerCapture(e.pointerId)}catch(x){}
   G.seekDrag=Object.assign({id:e.pointerId,sk:sk},seekAt(sk,e.clientX));sk.classList.add("dragging");seekShow(G.seekDrag)},true);
 ph.addEventListener("pointermove",function(e){var d=G.seekDrag;if(!d||e.pointerId!==d.id)return;e.stopPropagation();if(!d.sk.isConnected)d.sk=ph.querySelector(".gd-seek")||d.sk;Object.assign(d,seekAt(d.sk,e.clientX));seekShow(d)},true);

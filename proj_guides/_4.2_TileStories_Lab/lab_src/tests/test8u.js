@@ -48,7 +48,7 @@ const url = labUrl('#probe');
   // 4. the scenes: each sets the prototype as a visitor would be, and the console says what it asks and expects
   await R('ui.tab="guide";renderEditor();ed.querySelector(\'[data-fo="s7agent"]\').open=true');
   const s0 = await R('[AGSCENES.length,ed.querySelectorAll(".agscsel option").length]');
-  ok('Scenes: 8 in the console, the guide\'s 7 (round 7: its controls\' scenes) and the guidance\'s 55 (rounds g1 and g2: 5 each; g3: 2; g4: 2; g5: 3; g6: 4; g7: 5; g8: 4; g9: 4; g12: 8; g13: 13)', s0[0] === 70 && s0[1] === 70, s0);
+  ok('Scenes: 8 in the console, the guide\'s 7 (round 7: its controls\' scenes), the guidance\'s 55 (rounds g1 and g2: 5 each; g3: 2; g4: 2; g5: 3; g6: 4; g7: 5; g8: 4; g9: 4; g12: 8; g13: 13) and the mascot\'s 6 (P8: the edge lean and its hop, the sit, celebrate, shrug, the Request for Fun and for Expert)', s0[0] === 76 && s0[1] === 76, s0);
   await R('var s=ed.querySelector(".agscsel");s.value="3";s.dispatchEvent(new Event("change",{bubbles:true}))');
   await edClick('[data-agsetup]'); await W(400);
   const s1 = await R('[LAB.wall,ui.stop,overlayOn("ask"),camView().pois.map(function(p){return p.id}).join(),/In view now: .*Jerónimos/.test(ed.querySelector(".agscenes").textContent),ed.querySelector("#agq").value]');

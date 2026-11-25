@@ -72,6 +72,19 @@ const MP3 = fs.readFileSync(path.join(OUT, fs.readdirSync(OUT).filter(f => f.end
     await R('if(G.on)stopTour();hideStopUi();setOverlay("settings",false);setOverlay("ask",false)');
   }
   tsec('scenes');
+  // ---------- the mascot's gestures in their real cases (P8.4: every P8 gesture pressable in the prototype), pressed the same way ----------
+  // (the Request's two scenes, az_req_fun and az_req_expert, run in test12n: their ladders take 20-30 s each)
+  const az = await R('AGSCENES.map(function(s,i){return[i,s.id,s.label]}).filter(function(x){return/^az_/.test(x[1])&&!/^az_req_/.test(x[1])})');
+  ok('The console lists the mascot\'s scenes (the edge lean with its hop, the sit, celebrate, shrug)', az.map(s => s[1]).join() === 'az_edge,az_sit,az_celebrate,az_shrug', az.map(s => s[1]));
+  for (const [i, id, label] of az) {
+    await R(`var s=ed.querySelector(".agscsel");s.value="${i}";s.dispatchEvent(new Event("change",{bubbles:true}))`); await W(150);
+    const does = await R('ed.querySelector(".agscenes").textContent');
+    await p.locator('[data-agscrun]').click();
+    await until(`!!AG.sceneRes["${id}"]`, 30000); const r = await R(`AG.sceneRes["${id}"]`);
+    ok(`Scene "${label}": Set up and ask runs it, ✓`, /Does: nothing:/.test(does) && r && r.ok === true, r && [r.note, r.answer]);
+    await R('if(G.on)stopTour();hideStopUi();setOverlay("settings",false);setOverlay("ask",false)');
+  }
+  tsec('mascot scenes');
   ok('no page errors', errs.length === 0, errs.slice(0, 3));
   console.log(fails ? `${fails} FAILED` : 'ALL PASS');
   await b.close();

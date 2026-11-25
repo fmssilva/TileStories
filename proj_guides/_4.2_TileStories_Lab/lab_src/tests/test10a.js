@@ -113,16 +113,22 @@ const url = labUrl('#probe');
   tsec('scroll');
 
   // ---------- [blocks] ----------
-  await R(base()); await R('T10.start();startTour({id:"g2"});""'); await until('DH.useLog.length&&DH.useLog[0].end', 9000); await W(200);
-  F = JSON.parse(await R('JSON.stringify(T10.stop())')); const flipU = JSON.parse(await R('JSON.stringify([DH.useLog,G.tryDone,scr.querySelector("[data-flip]").classList.contains("on")])'));
-  ok('[blocks] the flip card: flipped by the hand and flipped back (the block\'s own tap), not counted as the visitor\'s try', flipU[0][0] && flipU[0][0].kind === 'flip' && F.some(f => f.flip === true) && flipU[2] === false && !flipU[1], { use: flipU[0], flippedOnce: F.some(f => f.flip === true), end: flipU[2], tryDone: flipU[1] });
-  await R(base()); await R('window.T10x=[];startTour({id:"g6"});(function f(){var e=scr.querySelector("[data-compare]");if(e)T10x.push(parseFloat(e.style.getPropertyValue("--x")));if(T10x.length<400&&G.on)requestAnimationFrame(f)})();""');
+  // a Request's block (g2 and g6 ask the visitor: call 100 d) is the visitor's to try first: the in-use hand leaves it (the Request's
+  // I'll show you does it, test12n); made Normal (its Kind row's Normal), the hand shows it in use (the voice at half speed: a Normal
+  // step goes on when its line ends, and the flip and back take longer than this short line)
+  await R(base()); await R('startTour({id:"g2"});""'); await W(2600); const reqU = JSON.parse(await R('JSON.stringify([DH.useLog.length,!!G.req&&G.req.st.id])'));
+  ok('[blocks] a Request\'s block (the flip card at g2): the in-use hand leaves it to the visitor', reqU[0] === 0 && reqU[1] === 'g2', reqU);
+  await R(base()); await R('byId(D.tour.guideSteps,"g2").kind="";byId(D.tour.guideSteps,"g6").kind="";D.guide.voice.speed=0.5;T10.start();startTour({id:"g2"});""'); await until('DH.useLog.length&&DH.useLog[0].end', 9000); await W(200);
+  F = JSON.parse(await R('JSON.stringify(T10.stop())')); const flipU = JSON.parse(await R('JSON.stringify([DH.useLog,!!G.req,scr.querySelector("[data-flip]").classList.contains("on")])'));
+  ok('[blocks] the flip card (its step Normal): flipped by the hand and flipped back (the block\'s own tap), no Request', flipU[0][0] && flipU[0][0].kind === 'flip' && F.some(f => f.flip === true) && flipU[2] === false && !flipU[1], { use: flipU[0], flippedOnce: F.some(f => f.flip === true), end: flipU[2], request: flipU[1] });
+  await R(base()); await R('D.guide.voice.speed=0.5;window.T10x=[];startTour({id:"g6"});(function f(){var e=scr.querySelector("[data-compare]");if(e)T10x.push(parseFloat(e.style.getPropertyValue("--x")));if(T10x.length<400&&G.on)requestAnimationFrame(f)})();""');
   await until('DH.useLog.length&&DH.useLog[0].end', 9000); await W(200);
   const bax = JSON.parse(await R('JSON.stringify([Math.max.apply(null,T10x),Math.min.apply(null,T10x),parseFloat(scr.querySelector("[data-compare]").style.getPropertyValue("--x")),DH.useLog])'));
   ok('[blocks] the before and after: dragged across (past 70 % and 30 %) and back to where it was (50 %)', bax[0] > 70 && bax[1] < 30 && Math.abs(bax[2] - 50) <= 1 && bax[3][0].kind === 'ba', bax.slice(0, 3));
   // once per block per tour: Previous then Next back to it
   await R('stopSpeech();G.paused=false;prev();""'); await W(1500); await R('stopSpeech();G.paused=false;next();""'); await W(2600);
   ok('[blocks] ...once per block per tour (Previous, then Next back to it: no second drag)', await R('DH.useLog.filter(function(u){return u.kind==="ba"}).length') === 1);
+  await R(base()); await R('byId(D.tour.guideSteps,"g2").kind="request";byId(D.tour.guideSteps,"g6").kind="request";""');
   await R(base()); await R('startTour({id:"g8"});""'); await R('window.T10x=[];(function f(){var e=scr.querySelector(\'[data-ref="b:b_gal"] .el-car\');if(e)T10x.push(e.scrollLeft);if(T10x.length<500&&G.on)requestAnimationFrame(f)})();""');
   await until('DH.useLog.length&&DH.useLog[0].end', 9000); await W(200);
   const gal = JSON.parse(await R('JSON.stringify([Math.max.apply(null,T10x),scr.querySelector(\'[data-ref="b:b_gal"] .el-car\').scrollLeft,DH.useLog[0]])'));
@@ -138,7 +144,7 @@ const url = labUrl('#probe');
   await R('D.poi.card.splice(2,1);renderPhone(false);""');
   // never while the visitor holds a finger on the screen
   await R(base()); bx = await p.locator('#ph').boundingBox(); await p.mouse.move(bx.x + 8, bx.y + 420); await p.mouse.down();
-  await R('startTour({id:"g6"});""'); await W(2400); const held = await R('DH.useLog.length'); await p.mouse.up();
+  await R('startTour({id:"g8"});""'); await W(2400); const held = await R('DH.useLog.length'); await p.mouse.up();
   const after = await until('DH.useLog.length>0', 5000);
   ok('[blocks] never while the visitor holds a finger on the screen: it waits, and plays once the finger lifts', held === 0 && after, { held, after });
   tsec('blocks');
@@ -196,8 +202,8 @@ const url = labUrl('#probe');
   F = JSON.parse(await R('JSON.stringify(T10.stop())')); E.offHand = F.some(f => f.tip || f.rip); await R('if(G.on)stopTour();""');
   await pick('The visitor\'s hand', 'Shown'); await demo('The visitor\'s hand'); E.handDemo = await until('!!ph.querySelector(".dhand")', 6000);
   await R('if(G.on)stopTour();""'); await pick('Show blocks in use', 'Off');
-  await R('DH.useLog=[];startTour({id:"g2"});""'); await W(3000); E.useOff = await R('DH.useLog.length'); await R('if(G.on)stopTour();""');
-  await pick('Show blocks in use', 'On'); await R('DH.useLog=[];""'); await demo('Show blocks in use'); E.useDemo = await until('DH.useLog.some(function(u){return u.kind==="flip"})', 6000);
+  await R('DH.useLog=[];startTour({id:"g8"});""'); await W(3000); E.useOff = await R('DH.useLog.length'); await R('if(G.on)stopTour();""');
+  await pick('Show blocks in use', 'On'); await R('DH.useLog=[];""'); await demo('Show blocks in use'); E.useDemo = await until('DH.useLog.some(function(u){return u.kind==="swipe"})', 6000);
   await R('if(G.on)stopTour();""'); await pick('The scroll', 'Quick'); await R('startTour({id:"g8"});""'); await W(1800); await R('T10.start();stopSpeech();G.paused=false;next();""'); await W(1200);
   F = JSON.parse(await R('JSON.stringify(T10.stop())')); E.quickCue = F.some(f => f.cue); await R('if(G.on)stopTour();""');
   await pick('The scroll', 'Natural'); await R('T10.start();""'); await demo('The scroll'); await W(2600); F = JSON.parse(await R('JSON.stringify(T10.stop())')); E.natCue = F.some(f => f.cue); await R('if(G.on)stopTour();""');
@@ -205,7 +211,7 @@ const url = labUrl('#probe');
   await pick('Focus', 'Off'); await demo('Focus'); await W(1600); E.off = await R('[!!ph.querySelector(".gspot.on"),!!ph.querySelector(".gtold.on")]');
   await pick('Focus', 'The left bar'); await demo('Focus'); await W(1600); E.bar = await R('[!!ph.querySelector(".gspot.on"),!!ph.querySelector(".gtold.on"),document.body.dataset.rowdemo||""]');
   ok('[editor] The visitor\'s hand Off: no hand and no ripple, the story still opens; its ▸ plays the hand', E.hand === 'off' && E.offGo && !E.offHand && E.handDemo, E);
-  ok('[editor] Show blocks in use Off: no flip by the hand; its ▸ plays the flip', E.useOff === 0 && E.useDemo, { useOff: E.useOff, useDemo: E.useDemo });
+  ok('[editor] Show blocks in use Off: no swipe by the hand (the gallery, a Normal step); its ▸ plays the swipe', E.useOff === 0 && E.useDemo, { useOff: E.useOff, useDemo: E.useDemo });
   ok('[editor] The scroll Quick: no pill; its ▸ (Natural) plays the scroll with its pill', !E.quickCue && E.natCue, { quick: E.quickCue, nat: E.natCue });
   ok('[editor] Focus by real clicks: Dim the rest (the spotlight, no bar), Off (neither), The left bar (the bar, no spotlight), each ▸ played', E.dim[0] && !E.dim[1] && !E.off[0] && !E.off[1] && !E.bar[0] && E.bar[1] && /D.guide.cue\|found/.test(E.bar[2]), { dim: E.dim, off: E.off, bar: E.bar });
   await R('if(G.on)stopTour();""');

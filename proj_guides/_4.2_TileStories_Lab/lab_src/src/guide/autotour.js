@@ -254,7 +254,7 @@ function tourFromCard(card,story,lang,o){
         if(rs.kind==="head"){lead=rs.text;return}
         /* a paragraph goes on with the story, with no intro line */
         if(rs.kind==="par"){var c=atCapText(rs.text,o.cap,o.whole);s2=add(Object.assign(rb,{act:"read"}),null,c.text,b,rl);if(s2){s2.at.cut=c.cut;if(c.over)s2.at.over=c.over;deepOf(s2,"sents",restOf(rs.text,c.text))}}
-        else if(rs.kind==="ba"){var hd=rs.lead||lead,tx=fresh(atEnd(rs.text));s2=add(Object.assign(rb,{act:"try",wait:"drag"}),"ba",(hd?atEnd(hd)+" ":"")+tx+(/drag|arraste/i.test(tx)?"":" "+W("at_try_drag")),b,rl)}
+        else if(rs.kind==="ba"){var hd=rs.lead||lead,tx=fresh(atEnd(rs.text));s2=add(Object.assign(rb,{act:"show",kind:"request",request:{act:"drag",on:"compare"}}),"ba",(hd?atEnd(hd)+" ":"")+tx+(/drag|arraste/i.test(tx)?"":" "+W("at_try_drag")),b,rl)}
         else if(rs.kind==="show"){var l2=bare(rs.lead||lead),cc=atCapText(rs.text,o.cap-8,o.whole);
           s2=l2?add(Object.assign(rb,{act:"show"}),"callout",atEnd(l2+": "+lf(cc.text)),b,rl,{lw:"its heading “"+l2+"”"}):add(Object.assign(rb,{act:"show"}),"other",atEnd(cc.text),b,rl);if(s2){s2.at.cut=cc.cut;if(cc.over)s2.at.over=cc.over;deepOf(s2,"sents",restOf(rs.text,cc.text))}}
         else if(rs.kind==="cap"){var cp=atEnd(rs.cap),l3=bare(lead);s2=l3?add(Object.assign(rb,{act:"show"}),"callout",atEnd(l3+": "+lf(cp)),b,rl,{lw:"its heading “"+l3+"”"}):add(Object.assign(rb,{act:"show"}),"pics",cp,b,rl,{lw:"its caption"})}
@@ -270,7 +270,7 @@ function tourFromCard(card,story,lang,o){
       if(fs.length===1){var one=atOneFact(fs[0],lang,lf,W);mk("show","fact1",atEnd(one.charAt(0).toUpperCase()+one.slice(1)),null,{units:[{t:one,k:keysOf(one,true)}],items:true,what:"facts"});deepOf(st,"facts",moreF);return}
       var ps=fs.map(function(f,i){return atFact(f,lang,lf,!i)}),sen=ps.join(ps.some(function(x){return x.indexOf(": ")>=0})?"; ":", "),units=ps.map(function(x){return{t:x,k:keysOf(x,true)}});
       mk("show","facts",atEnd(sen.charAt(0).toUpperCase()+sen.slice(1)),null,{units:units,items:true,what:"facts"});deepOf(st,"facts",moreF);return}
-    if(k==="inline"){if(w.flip&&rl==="read"){mk("try","flip",(w.title?atEnd(w.title)+" ":"")+atEnd(w.text)+" "+W("at_try_flip"),{wait:"flip"});return}
+    if(k==="inline"){if(w.flip&&rl==="read"){mk("show","flip",(w.title?atEnd(w.title)+" ":"")+atEnd(w.text)+" "+W("at_try_flip"),{kind:"request",request:{act:"tap",on:"flip"}});return}
       if(rl==="read"&&b.c&&w.text){var ct=atCapText(w.text,o.cap,o.whole);if(mk("read","text",ct.text)){st.at.cut=ct.cut;if(ct.over)st.at.over=ct.over;deepOf(st,"sents",restOf(w.text,ct.text))}return}
       var th=bare(w.title),fs1=atSentences(w.text)[0]||"";if(mk("show",th?"callout":"other",th?atEnd(th+": "+lf(fs1)):atEnd(fs1),null,{lw:th?"its title “"+th+"”":""}))deepOf(st,"sents",restOf(w.text,fs1));return}
     if(k==="timeline"){/* its first and last events (or all, by its rule), less those whose fact was said, each with its date as said (around 1500, in 1755, in the 1580s) */
@@ -284,8 +284,8 @@ function tourFromCard(card,story,lang,o){
         /* round 17: its deep part, the other pictures' captions */
         deepOf(st,"pics",(w.caps||[]).filter(Boolean).map(function(c){var t=lf(atPicPhrase(String(c).replace(/[.!?…]+$/,"").trim(),lang));return{t:t,k:keysOf(t)}}));return}
     if(k==="before_after"){var lb=(w.labels||[]).filter(Boolean),pair=lb.length===2?fresh(atEnd(lb[0]+" "+W("at_and")+" "+lf(lb[1]))):"";
-      if(rl==="try")mk("try","ba",(pair?pair+" ":"")+W("at_try_drag"),{wait:"drag"});else mk("show","ba",pair||W("at_show_look"));return}
-    if(k==="knowledge_check"){if(!w.q)return;if(rl==="try")mk("try","quiz",atEnd(w.q)+" "+W("at_try_answer"),{wait:"answer"});else mk("show","quiz",atEnd(w.q));return}
+      if(rl==="try")mk("show","ba",(pair?pair+" ":"")+W("at_try_drag"),{kind:"request",request:{act:"drag",on:"compare"}});else mk("show","ba",pair||W("at_show_look"));return}
+    if(k==="knowledge_check"){if(!w.q)return;if(rl==="try")mk("show","quiz",atEnd(w.q)+" "+W("at_try_answer"),{kind:"quiz"});else mk("show","quiz",atEnd(w.q));return}
     if(k==="poll"){if(w.q)mk("show","other",atEnd(w.q));return}
     if(k==="status"){if(w.text)mk("show","other",fmt(W("at_status"),lf(w.text)));return}
     if(k==="compare_points"){var p=w.points||[];if(p.length>1)mk("show","other",fmt(W("at_compare"),p[0],p[1]));return}
@@ -339,12 +339,14 @@ function tourFromCard(card,story,lang,o){
   /* the teaser: the name, the hook, what the tour covers and how long (its minutes from the whole tour's words at the voice's speed) */
   var has=function(f){return steps.some(f)},cover=[];
   if(has(function(s){return s.at&&s.at.kind==="story"}))cover.push(W("at_cover_story"));
-  if(has(function(s){return s.wait==="drag"}))cover.push(W("at_cover_ba"));
-  if(has(function(s){return s.wait==="flip"}))cover.push(W("at_cover_flip"));
+  /* the steps that ask the visitor (their Kind): a Request on a before and after or a flip card, a Quiz */
+  var asks=function(on){return function(s){return s.kind==="request"&&(s.request||{}).on===on}};
+  if(has(asks("compare")))cover.push(W("at_cover_ba"));
+  if(has(asks("flip")))cover.push(W("at_cover_flip"));
   if(has(function(s){return s.at&&s.at.kind==="timeline"}))cover.push(W("at_cover_dates"));
   if(has(function(s){return s.at&&s.at.kind==="gallery"}))cover.push(W("at_cover_pics"));
   if(has(function(s){return s.at&&s.at.kind==="quick_facts"&&s.at.body}))cover.push(W("at_cover_facts"));
-  cover=cover.slice(0,has(function(s){return s.wait==="answer"})?2:3);if(has(function(s){return s.wait==="answer"}))cover.push(W("at_cover_quiz"));
+  var quiz=has(function(s){return s.kind==="quiz"});cover=cover.slice(0,quiz?2:3);if(quiz)cover.push(W("at_cover_quiz"));
   var nameLine=nameIn("{0}","{0}",o.name,lang),head=hook?atEnd(nameLine+": "+lf(hook).replace(/[.!?…]+$/,"")):atEnd(nameLine);
   if(atWords(head)>o.teaserCap-12)head=atCapText(head,o.teaserCap-12).text;
   /* round 16b (the developer): a tour under 2 minutes is "a short tour" (round 16c: Come along on a short tour: …), from 2 minutes its minutes (Come along for about 3 minutes: …);
@@ -442,7 +444,7 @@ function atMine(go){var poi=ui.m&&ui.m.poi||"painting",t=atTour(poi),has=t.writt
   var w=gen.map(function(s){var c=JSON.parse(JSON.stringify(s));c.at.gen=false;c.at.base=JSON.parse(JSON.stringify(c.text));delete c.at.ai;var mo=atMoreOf(c);if(mo)c.more=mo;return c});t.written=w;t.src="written";t.made=true;t.dismissed=[];D.tour.guideSteps=w;ui.sel.gstep=null;renderAll(true)}
 function atRegen(id){var st=byId(D.tour.guideSteps,id);if(!st||!st.at)return;var g=atSteps().filter(function(x){return x.at.key===st.at.key})[0];
   if(!g){ui.atNote="“"+(L(st.text)||"").slice(0,30)+"…”: its block is no longer told by the card's rules, so the step stays as it is.";renderEditor();return}
-  st.text=JSON.parse(JSON.stringify(g.text));st.act=g.act;st.view=g.view;st.ref=g.ref;if(g.wait)st.wait=g.wait;else delete st.wait;var mo=atMoreOf(g);if(mo)st.more=mo;else delete st.more;st.at.base=JSON.parse(JSON.stringify(st.text));ui.atNote=null;renderAll(true)}
+  st.text=JSON.parse(JSON.stringify(g.text));st.act=g.act;st.view=g.view;st.ref=g.ref;["kind","request"].forEach(function(k){if(g[k])st[k]=JSON.parse(JSON.stringify(g[k]));else delete st[k]});var mo=atMoreOf(g);if(mo)st.more=mo;else delete st.more;st.at.base=JSON.parse(JSON.stringify(st.text));ui.atNote=null;renderAll(true)}
 function atEdited(st){return!!(st.at&&st.at.base&&langCodes().some(function(l){return wordFor(st.text,l)!==wordFor(st.at.base,l)}))}
 /* the blocks with something to tell that a made tour does not hold (and were not dismissed) */
 function atNewBlocks(){var poi=ui.m&&ui.m.poi||"painting",t=atTour(poi);if(!t.made||atSrc(poi)!=="written")return[];var w=D.tour.guideSteps,dis=t.dismissed||[];
@@ -489,7 +491,7 @@ function atListHtml(where){var poi=ui.m&&ui.m.poi||"painting",gen=atSteps(poi),s
     var ai=st.at.ai?'<div class="atai-was"><small>Template line</small> '+esc(L(st.at.tpl))+' <button class="del" type="button" data-at="tpl|'+esc(st.id)+'">Use the template line</button></div>':"";
     var lk=st.at.link?'<div class="atlnk"><small>Intro</small> “'+esc(atLinkIn(st,langNow().lang))+'” <span>· '+esc(st.at.ls||"from its set")+'</span></div>':st.at.ek?'<div class="atlnk"><small>End line</small> <span>the end, line '+(st.at.ei+1)+'</span></div>':st.at.tk?'<div class="atlnk"><small>Opening</small> <span>the teaser\'s opening, line '+(st.at.ti+1)+'</span></div>':"";
     var dt=deepT(st),dw=atWords(dt),ds=Math.round(atSecs([dt],spd)),dm=dt?'<div class="atmore" data-atmore="'+esc(st.id)+'"><small>Tell me more</small> '+esc(dt)+'</div>':"";
-    return atSkipRows(gen,st,j)+'<tr data-atstep="'+esc(st.id)+'"><td class="uses">'+(j+1)+'</td><td>'+esc(atStepBlock(st))+'</td><td class="uses">'+st.act+(st.wait?" · "+st.wait:"")+'</td><td>'+(st.at.ai?'<small class="atai-tag">AI</small> ':"")+esc(tx)+(st.at.over?'<div class="atlong" title="Its first sentence is over the limit of '+esc(D.guide.atCap)+' words (Words a step): said whole, as A first sentence over the limit says">&#9888; runs long: '+st.at.over+' word'+(st.at.over===1?"":"s")+' over the limit</div>':"")+lk+dm+ai+'</td><td class="uses">'+w+' w · '+s+' s'+(dt?'<br><span class="atmorelen">+'+dw+' w · '+ds+' s</span>':"")+'</td></tr>'}).join("")+'</tbody></table>';
+    return atSkipRows(gen,st,j)+'<tr data-atstep="'+esc(st.id)+'"><td class="uses">'+(j+1)+'</td><td>'+esc(atStepBlock(st))+'</td><td class="uses">'+st.act+(st.kind?" · "+st.kind:"")+'</td><td>'+(st.at.ai?'<small class="atai-tag">AI</small> ':"")+esc(tx)+(st.at.over?'<div class="atlong" title="Its first sentence is over the limit of '+esc(D.guide.atCap)+' words (Words a step): said whole, as A first sentence over the limit says">&#9888; runs long: '+st.at.over+' word'+(st.at.over===1?"":"s")+' over the limit</div>':"")+lk+dm+ai+'</td><td class="uses">'+w+' w · '+s+' s'+(dt?'<br><span class="atmorelen">+'+dw+' w · '+ds+' s</span>':"")+'</td></tr>'}).join("")+'</tbody></table>';
   var sk=gen.skipped||[];if(sk.length)h+='<div class="note">Not in the tour: '+sk.map(function(x){return esc(blockKindName(x.kind))+" ("+esc(x.why.replace(/^Skip \(?|\)$/g,"")||"skipped")+")"}).join(" · ")+'. Their rule is in Guide › 7.2 The tour › What each block says.</div>';
   return h+atChecksHtml(poi)}
 /* round 16c (the developer): a block with nothing new has no step; the list shows it, where the card has it, as skipped, named, with why */
@@ -539,10 +541,10 @@ function atIntroDemo(set,key){var poi=ui.m&&ui.m.poi||"painting";/* round 17c: A
 ed.addEventListener("click",function(e){var b=e.target.closest("[data-atin]");if(!b)return;e.stopPropagation();var q=b.dataset.atin.split("|");
   if(q[0]==="add"){atIntroAdd(q[1]);return}if(q[0]==="reset"){atIntroReset(q[1]);return}if(q[0]==="say"){atIntroDemo(q[1],q[2]);return}
   if(q[0]==="del"){var ks=(D.guide.atIntro[q[1]]||[]).slice();if(ks.length<2)return;ks.splice(+q[2],1);D.guide.atIntro[q[1]]=ks;renderAll(true);return}},true);
-function atRuleHelp(k){var o=AT_RULES[k].opts;return{"inline":"A text block is read in its own words, the words lit as they are said (a long one in its first sentences); a flip card becomes a try step: the mascot says its front and waits for the flip, then reads its back.",
+function atRuleHelp(k){var o=AT_RULES[k].opts;return{"inline":"A text block is read in its own words, the words lit as they are said (a long one in its first sentences); a flip card becomes a Request: the mascot says its front and asks for a tap on the flip card (the ladder, then I'll show you), then reads its back.",
   "story":"The story opens with one of the mascot's story lines (\"Let's get to know the story of the Ribeira Palace: there's a lot to discover.\") and its title when not said yet, then its rows are told in order, up to Story pages: a paragraph goes on with no intro line, a callout, a picture or a before and after with its own.","quick_facts":"The facts as one sentence after the mascot's facts line: the first two or three pairs, label and value (\"Royal home for about 250 years, lost 1 November 1755.\"), each fact not said yet and not told later by a sentence of the tour; one fact left: a line of One fact and the fact as a sentence (\"One thing worth knowing: it was lost on 1 November 1755.\"); the facts beyond three are its Tell me more; with none left, no step at all (the list says why).",
-  "timeline":"Its first and last events (Every date: all of them), each with its date as said (around 1500, in 1755, in the 1580s), less those whose fact the tour said already, after the mascot's timeline line (\"The dates tell their own story: around 1500, …\"); none left: no step.","before_after":"A try step: the mascot's before-and-after line, its two labels, then \"Drag across the picture and watch it change.\"; the guide waits for the drag (Invite to try).",
-  "knowledge_check":"A try step: the mascot's quiz line (\"Let me ask you something.\"), the question and \"Tap the answer you think is right.\"; the guide waits for the answer."}[k]||(o[0][0]==="skip"?"Nothing to tell by default: "+o[0][1].replace(/^Skip \(|\)$/g,"")+". Show it: the mascot's line and its words.":"Shown with its own words: "+o[0][1].toLowerCase()+", after the mascot's line for its kind.")}
+  "timeline":"Its first and last events (Every date: all of them), each with its date as said (around 1500, in 1755, in the 1580s), less those whose fact the tour said already, after the mascot's timeline line (\"The dates tell their own story: around 1500, …\"); none left: no step.","before_after":"A Request: the mascot's before-and-after line, its two labels, then \"Drag across the picture and watch it change.\"; the guide asks for the drag (the ladder, then I'll show you).",
+  "knowledge_check":"A Quiz: the mascot's quiz line (\"Let me ask you something.\"), the question and \"Tap the answer you think is right.\"; the guide waits for the visitor's own answer (A quiz's wait)."}[k]||(o[0][0]==="skip"?"Nothing to tell by default: "+o[0][1].replace(/^Skip \(|\)$/g,"")+". Show it: the mascot's line and its words.":"Shown with its own words: "+o[0][1].toLowerCase()+", after the mascot's line for its kind.")}
 /* the Guide script (guide/tour.js, its foldouts by name): a point that plays the tour made from its card lists that tour instead of its
    written steps; a written one says what Make it mine left, each step made from the card shows Regenerate and "edited" on its line */
 on("gscript.note",function(n){return atSrc(ui.m&&ui.m.poi||"painting")==="card"?"":n});

@@ -1,54 +1,45 @@
-# Plan tracker: Lab round P8.3 (Azu's attention: the Request step, the insistence ladder per audience, the knock, "I'll show you", the idle variety; the Secret line's voice recipe, the stopped tour's timer)
+# Plan tracker: Lab round P8.4 (the review that closes P8: one way to ask the visitor, every gesture pressable, the review sheets, the Azu feature tests together)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P8.3". HEAD bc41f30 briefs it. `_3.9` §3-§8, calls 89-98.
-Scratch: `...scratchpad\p83\`. Runs one at a time (free memory > 3 GB, CPU < 40 % before each). No git writes. Server 8642 stays up;
-HEAD's copy for "before" prints on 8644 (a short %TEMP% path), stopped by its pid. Out: any voice render, new sounds, Unity, the FULL tier.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- merge P8.4". HEAD b71c436 briefs it. `_3.9` §8 P8.4, calls 89-100 (100 d).
+Scratch: `...scratchpad\p84\`. Runs one at a time (free memory > 3 GB, CPU < 40 % before each). No git writes. Server 8642 stays up;
+HEAD's copy for "before" prints on 8644, stopped by its pid. Out: the FULL tier, voice renders, new sounds, new gestures, Unity.
 
 ## Audit (on disk, HEAD)
-- A step waits today only as `act: "try"` (`guide/person.js`: the coach, a 9 s timer, Insists 0-2 at Waits 5 s, `guide_nudge_*` lines,
-  then "No problem. Let's keep going."; `afterTry` reads the flipped back or the After words). No Request kind, no ladder, no hand at a give-up.
-- The tour's next step: `tour.js` `setTimeout(next, 700)` after a line, `person.js` afterTry `setTimeout(next, 700)` and insist's 500 ms:
-  none cancelled by `stopTour`, so a tour started right after a stop can be advanced by the old one's timer (test12m waits 800 ms for it).
-- The hand (`guide/demo-hand.js`): `dhTapIn`, `dhDragIn`, the strip's slide inside `dhUse`, `dhShown()`, `motionOf("hand")`, `DH.touching`.
-- Haptics and sounds: `phone/feedback.js` events (App › 1.4); the sounds are tick, whoosh, chime, buzz, stamp, ping: no knock.
-- `azFall` (`mascot/play.js`): a long press knocks Azu over (a reaction); the new knock must be named apart.
-- The voice: `recFile(text)` finds a recording by FNV of "lang|text"; `voicebench/render.py`'s `ssml_for` has no per-line settings;
-  `export_script.js` exports key, lang, text, where, owner.
-- Liveliness: `guideLife()` = the audience's `mascotLife` (Fun "lively", Expert "" = the guide's own, Lively by default).
+- The old try: `act:"try"` + `wait` flip / drag / answer on g2, g6, g9 (`guide/tour.js`); tour.js's coach chip (`coach`, D.guide.coach
+  "Invite to try"), its 9 s wait (dead: person.js's 120 ms interval turns it into Insists at once), the click / pointerdown hooks
+  (`gesture(kind)`); person.js's Insists / Waits (`insistLater`, `nudgeN`), `afterTry`, the After row, the voice list; state G.tryKind
+  (set, never read), G.tryDone, G.tryWait, G.insistT (also controls.js, tell-more.js); autotour.js makes try steps (ba, flip, quiz) and
+  reads `wait` (the teaser's cover, atRegen, its table); words guide_nudge_flip_1/2, _drag_1/2, _answer_1/2, guide_try_moveon,
+  guide_after_flip, guide_after_answer, guide_coach_flip / _drag / _answer / _try, guide_your_turn (owner s7coach).
+- Tests reading it: test8n (4-5: the flip's try, 8: the rows), test9t (the tour from the card's try steps), test10a ([blocks]: G.tryDone;
+  the in-use hand at g2 and g6, which skips a Request's block since P8.3).
+- The coach mark A2 F27 is the wall's "Tap a glowing building" (7.4): untouched.
 
-## Architecture (where it lives)
-- Options: (1) the Request inside `guide/person.js` beside the try (one file, but the mascot's ladder mixed into the guide's person);
-  (2) `mascot/attention.js` (the Request's play, the ladder per audience, the knock's ripple and haptic, the step's rows and marks),
-  `mascot/idle.js` (the idle variety), `editor/guide-ladder.js` (7.1's ladder foldout), each through the director; (3) one
-  `guide/request.js` for everything incl. the idle. Chosen (2): the P8.2 pattern (`mascot/expression.js`): the Attention and Idle families
-  each one home; the tour gets one extension point (`tourStep.hold`) and one timer (`tourNextLater`).
-- Data at its lowest owner: the step's `kind` ("" | "request"), `request {act, on}`, `asks {remind, closer, knock, show}` (words);
-  the ladder `D.guide.ladder.{remind_s, closer_s, knock_s, show_s, stop}` declared by Audience (Fun 8/15/25/35 knock; Expert 8/15/25/20
-  remind); `D.guide.idleOn` by Audience (Fun on). Records in `mascot/gestures.js`: remind, closer, knock (Attention), shift, around (Idle).
-- Editor index: the Request's rows on 3.3.8 (a step's rows); the ladder on 7.1 (a new part after Gestures, `gt:ladder`); the idle
-  records in 7.1 › Gestures; the knock's feedback event on 1.4. Proposed index lines in the report.
+## Design (A)
+- One row asks the visitor in 3.3.8: Kind = Normal | Request | Quiz (Quiz offered only where the told block has a quiz). Does loses "Wait
+  for the visitor to try it". g2 Request {tap, flip}, g6 Request {drag, compare}; the flip / drag nudges become their Remind / Come closer
+  lines (`asks`); g9 Kind Quiz. autotour makes the same.
+- The quiz keeps its own wait, in `guide/person.js` (7.2 › A quiz's wait, s7coach): through `tourStep.hold`; the hint chip (Quiz hint,
+  D.guide.coach), Your turn…, Insists / Waits with the answer nudges, then "No problem. Let's keep going."; answered: a right answer
+  celebrates, then the After words or "Nicely done."; the hand never answers it. State: G.waiting, G.quizDone, G.quizT.
+- Removed: tour.js's coach / 9 s / gesture hooks, the Invite to try row, the flip / drag words keys, guide_after_flip, guide_coach_flip /
+  _drag / _try, G.tryKind / tryDone / tryWait / insistT, attention.js's "Request waits" mark.
 
 ## Steps
-- [x] 1. F2: `tourNextLater` (tour.js, person.js), cancelled on stop; test12m waits for its own event.
-- [x] 2. Records: remind, closer, knock, shift, around; families Attention, Idle; the knock clip in AZ3D_CLIPS.
-- [x] 3. C: the knock pose in `rig_meshy.py`, keyed on the 5 models (Blender 5.2, one at a time); old clips hashed equal; build.
-- [x] 4. A+B+D: `mascot/attention.js` (+ .css): the ladder, the Request (hold, rungs, touch, done, give up through `dhDo`), words, voice registry, rows, marks.
-- [x] 5. azu3d.js: remind's look and point, closer's lean and growth, knock's clip and growth, the idles' poses; the hand point for the ripple.
-- [x] 6. `editor/guide-ladder.js` (7.1 › Asking the visitor), the tree; the idle row in Gestures; the knock's feedback event.
-- [x] 7. E: `mascot/idle.js`.
-- [x] 8. F1: the voice recipe (services/voice.js, the registry, export_script.js, render.py): no render.
-- [x] 9. The look: the ladder strips (Fun, Expert), the knock strip (explorer, soldier), the idle strips, the Editor prints; tune.
-- [x] 10. tests/test12n.js + MUTATE; test12m, 12l, 12k, 10a; the full self-test once.
-- [x] 11. Docs: PROTOTYPE_STRUCTURE, tests/README, STATE_MAP, VOICE_MAP, LANG_MOTION_MAP, _3.9, the merge plan's "P8.3 done", this tracker.
+- [x] 1. A: tour.js, person.js, attention.js (Kind), autotour.js, controls.js, tell-more.js, texts.js, words.js, voice-test.js; build at 0.
+- [x] 2. A tests: test8n, test9t, test10a updated; test12k-n read; run each alone.
+- [x] 3. B: scenes az_edge, az_sit (placement.js; az_hop dropped, unstable), az_celebrate, az_shrug (expression.js); test9dd runs the az_ scenes; test8u's
+       count; the gesture table.
+- [x] 4. C: the contact sheets (Placement, Expression, Attention, Idle; explorer and soldier; phone size) + Reduce Motion; judge.
+- [x] 5. D: idle strips at 32° / 5°; P8 Editor rows' words; the maps (PROTOTYPE_STRUCTURE, STATE_MAP, VOICE_MAP, README, tests/README).
+- [x] 6. Tests: 12k, 12l, 12m, 12n, 8n, 9t, 10a, 8u, 9dd; the full self-test once (time, peaks).
+- [x] 7. The merge plan's "P8.4 done", _3.9 §8, this tracker; the report.
 
 ## Notes (as built)
-- Step 1: `tourNextLater(ms)` (tour.js) is the tour's one next-step timer, owned by the run that set it (`G.run`) and cleared by stopTour;
-  tour.js's 700 ms, person.js's afterTry 700 ms and insist's 500 ms use it. test12m's fixed 800 ms wait removed.
-- Step 3: the knock keyed twice (the first read as a reach with no knock at 64 px); the second nods the body (+12°) and the head (+6°) into
-  each knock; the eleven old clips hashed identical on all five GLBs both times (scratchpad p83/clips_*.txt).
-- Step 4: the tour's in-use demo flipped a Request's flip card before the visitor was asked: demo-hand.js skips a Request's block.
-  I'll show you comes at least 1 s after the last rung that plays.
-- Step 5: the knock's push: a 0.04 pulse on the canvas' scale at each knock (not eased), on top of the 1.2 growth.
-- Step 9: idle look around widened to 32°, the shift to 5° (subtle at the 64 px figure).
-- Step 10: test12n 25/0 (MUTATE=1 11 red, every section); test12m 15/0 (its celebrate hooks five + 1), test12l 14/0 and test12k 19/0 (sixteen
-  gestures), test10a 28/0; the full self-test ok=3051 bad=1 (the idle row had no demo: given one, the guide walk ok=96 bad=0).
+- A: the Quiz's answer celebrates a right answer (the sixth celebrate hook); Show blocks in use's demo moved to the gallery's step (g8).
+- B: az_edge needed the visit clock at x1 (a pulled tip's ms is visit time: at x10 it ended in 0.9 s) and a visit with no stopped tour.
+- C: prints in p84/cap (sheet_placement / _expression / _attention / _idle / _reduce_motion). The wave never plays at the tour's start
+  with the voice muted (the reading rule): its frame shows no wave.
+- D: the Calm forms named their knobs by key (tilt_deg, lift_px, bend_deg, weight): labels added in core/effects.js EFFECT_LABELS.
+- Tests fixed for facts the round changed: test12m [clips] six hooks, [sit] its colour walk reads color(); test9e's baseline (Quiz hint,
+  P8.3's ladder rows); test8o's labels.

@@ -235,6 +235,10 @@ const BEFORE = { rows: ["Fixed rules|", "Voice|D.guide.voice", "Speaking now|", 
   BEFORE.rows = BEFORE.rows.concat(['voice', 'speed', 'captions', 'music', 'mascot'].map(k => 'Visitor may change it|D.app.settings.guide.' + k));
   // call 93: the 3D models are the mascot's one source: the source's row goes
   BEFORE.rows = BEFORE.rows.filter(r => r !== 'Mascot source|D.guide.azuStyle');
+  // call 100 d: one way to ask the visitor (a step's Kind); the old Invite to try's switch is the quiz's hint, in A quiz's wait
+  BEFORE.rows = BEFORE.rows.map(r => r === 'Shown|D.guide.coach' ? 'Quiz hint|D.guide.coach' : r);
+  // P8.3: 7.1 › Asking the visitor, the insistence ladder (its Stops at, one foldout a rung, Try it) is new
+  BEFORE.rows = BEFORE.rows.concat(['Stops atvaries|D.guide.ladder.stop', 'What happens|', 'At (s)|D.guide.ladder.remind_s', 'Its gesture|', 'Its line here|', 'At (s)|D.guide.ladder.closer_s', 'Its gesture|', 'Its line here|', 'At (s)|D.guide.ladder.knock_s', 'Its gesture|', 'Its line here|', 'Gives up at (s)varies|D.guide.ladder.show_s', 'What happens|', 'Its line here|', 'Try it|']);
   const fosIn = await R(`${JSON.stringify(BEFORE.fos)}.filter(function(id){return!ed.querySelector('[data-fo="'+id+'"]')})`);
   ok(`...it holds every former 6 · Guide row: ${BEFORE.rows.length} before, ${after.length} now, the same rows (and the ${BEFORE.fos.length} foldouts)`, sortJ(after) === sortJ(BEFORE.rows) && fosIn.length === 0, { missing: BEFORE.rows.filter(r => after.indexOf(r) < 0), extra: after.filter(r => BEFORE.rows.indexOf(r) < 0), fosIn });
   await R('ui.tab="card";renderEditor()');

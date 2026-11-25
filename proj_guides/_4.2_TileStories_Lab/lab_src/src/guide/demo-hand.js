@@ -170,6 +170,6 @@ on("edCard.html",function(h){var d=document.createElement("div");d.innerHTML=h;v
     row("Show blocks in use",pseg("D.guide.inUse",["true","false"],["On","Off"]),"On: when a step tells an interactive block, the hand shows it in use once, gently, after the scroll lands: it drags the before and after across and back, turns a 3D model a little, flips the flip card and back, swipes the gallery once and back. Once per block per tour, never while the visitor touches the screen; the quiz stays the visitor's. Off: the blocks wait for the visitor.")));
   return d.innerHTML});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("D\\.guide\\.(","D\\.guide\\.(hand|inUse|"));
-/* each row's demo: from the flip card to the story (the hand taps the story's preview, the page opens); the flip card in use */
+/* each row's demo (Show blocks in use: the gallery's step, a Normal one: a Request's block is the visitor's to try first); The visitor's hand: from the flip card to the story (the hand taps the story's preview, the page opens); the flip card in use */
 rowDemos({"D.guide.hand":{tour:"g2",act:function(){stopSpeech();G.paused=false;next()},ringAfter:900,ring:'.dhand|.dhripple|.scr > .ts-topbar|[data-ref="b:b_story"]'},
-  "D.guide.inUse":{tour:"g2",ringAfter:1600,ring:'[data-ref="b:b_fun"]'}});
+  "D.guide.inUse":{tour:"g8",ringAfter:1600,ring:'[data-ref="b:b_gal"]'}});

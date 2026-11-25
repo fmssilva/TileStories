@@ -112,3 +112,23 @@ BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.tour\\.guideSteps\
 rowDemos(function(key){var m=/^(?:D\.tour\.guideSteps|ui\.fullSteps)\.(\d+)\.(gesture|gestureAt|line)$/.exec(key);
   if(m){var st=(ui.fullSteps||D.tour.guideSteps)[+m[1]];return st?{tour:st.id,ringAfter:900,ring:m[2]==="line"?".azpsst|.mascot":".mascot|.azpeek"}:null}
   var t=/^D\.guidance\.items\.([^.]+)\.azGesture$/.exec(key);if(t)return{wall:true,wait:0,act:function(){gdDemoItem(t[1],"on")},ringAfter:600,ring:".azfab|.gdbub"}});
+
+/* ----- Ask Azu's test console (P8.4; memory "tests run in the prototype, by hand"): celebrate and shrug in their real cases, by Set up
+   and Set up and ask (Run all scenes): a right answer to the tour's quiz, a question Ask cannot answer. Each puts back what it changed ----- */
+AGSCENES.push({id:"az_celebrate",where:"card",label:"Mascot · celebrates the visitor's right answer: the tour's quiz",
+  q:T("nothing: the tour at the quiz (Games on the tour off, so the card's quiz is told); taps the right answer","nada: a visita no quiz (Jogos na visita desligados, para o quiz do cartão ser contado); toca na resposta certa"),
+  expect:T("The guide stops asking; the mascot celebrates (one short hop, an arm up) and says what the answer reveals, then the tour goes on.","O guia deixa de perguntar; a mascote celebra (um pequeno salto, um braço no ar) e diz o que a resposta revela; depois a visita continua."),
+  setup:function(){G.azSc={games:gdPrefs().games};gdPrefs().games="off";ui.kq={};gsTour("g9","mini")},
+  act:function(){var k=G.azSc||{},t0=0,put=function(r){if(G.on)stopTour();if(k.games!=null)gdPrefs().games=k.games;ui.kq={};G.azSc=null;renderPhone(false);return r};
+    return gsWait(1400).then(function(){t0=performance.now();var a=ph.querySelector('.gfocus .kq [data-kqa][data-ok]');if(!a)return put([false,"no quiz on the screen","the step: "+((D.tour.guideSteps[G.i]||{}).id||"none")]);gsTouch(a);
+      return gsWait(1300).then(function(){var d=azScDecided("celebrate",t0).pop(),st=D.tour.guideSteps[G.i],ans="The right answer tapped: celebrate "+(d?d.act+(d.why?" ("+d.why+")":""):"not decided")+"; the guide says “"+String(G.tpText||"").slice(0,60)+"”.";
+        return put(d&&d.act==="play"&&G.quizDone&&st&&st.kind==="quiz"?[true,"the mascot celebrates the visitor's own right answer",ans]:[false,"no celebration after the right answer",ans])})})}});
+AGSCENES.push({id:"az_shrug",where:"card",label:"Mascot · shrugs when Ask has no answer",
+  q:T("nothing: the tour at the facts, the panel at Full; asks “Is there a zebra on the roof?” (Ask the guide: Search)","nada: a visita nos factos, o painel em Cheio; pergunta “Há uma zebra no telhado?” (Perguntar ao guia: Pesquisa)"),
+  expect:T("Nothing on the card answers it: the mascot shrugs and says it has not got that one.","Nada no cartão responde: a mascote encolhe os ombros e diz que não sabe essa."),
+  setup:function(){G.azSc={ask:D.guide.ask};D.guide.ask="search";gsTour("g1","full")},
+  act:function(){var k=G.azSc||{},t0=0,put=function(r){if(G.on)stopTour();G.askOpen=false;G.answer="";if(k.ask)D.guide.ask=k.ask;G.azSc=null;return r};
+    return gsWait(900).then(function(){var f=ph.querySelector(".gd-form"),i=f&&f.querySelector("#gq");if(!i)return put([false,"no question box in the panel",""]);t0=performance.now();i.value=L(T("Is there a zebra on the roof?","Há uma zebra no telhado?"));
+      if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+      return gdScWait(function(){return azScDecided("shrug",t0).length>0},4000).then(function(){var d=azScDecided("shrug",t0).pop(),ans="Asked; the answer: “"+String(G.answer||"").slice(0,70)+"”; shrug "+(d?d.act+(d.why?" ("+d.why+")":""):"not decided")+".";
+        return put(d&&d.act==="play"?[true,"the mascot shrugs at a question the card cannot answer",ans]:[false,"no shrug",ans])})})}});
