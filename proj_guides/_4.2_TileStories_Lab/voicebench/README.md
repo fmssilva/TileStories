@@ -42,8 +42,8 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
   line a module of the guide says, each with where it is said and its owner, for the Ribeira wall's four points with a card, both
   languages, every audience, and every count a game can say (the quiz's score for each number of questions, Don't say it!'s result and
   its callback for each slip count, its false taps 3 to 12). Lines made as the visitor plays or asks (the answers, a year's distance, the
-  points in view) are live and never in it. 643 lines, 41,328 characters.
-- **The sets:** `azure-ryan-duarte` (the guide's default) and `azure-sonia-raquel` cover the whole script (643 of 643, every line with the
+  points in view) are live and never in it. 715 lines, 46,339 characters.
+- **The sets:** `azure-ryan-duarte` (the guide's default) and `azure-sonia-raquel` cover the whole script (715 of 715, every line with the
   mouth's curves), so both are offered to visitors. The ElevenLabs set `eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy` (Luis, pt-PT, and
   Bella, en-US; Multilingual v2) keeps its 58 lines: it is a developer option (Creator plan credits), not offered to visitors. The Edge
   sets are this computer's only (`out-private/`). Each set keeps a few lines whose text has since changed (harmless, a few KB).
@@ -54,7 +54,7 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
   environment, not the Python that runs `render.py`).
 - **The mouth's curves (Azure):** each Azure line keeps `mouth`: Azure's facial blend shapes as open / round / wide, 30
   frames a second, three characters a frame (`MOUTH_ALPHA`). `--mouth` renders again the Azure lines kept without them.
-- **Size:** the whole script is 41,328 characters a voice (both languages, every audience), about 8.3 % of Azure F0's month.
+- **Size:** the whole script is 46,339 characters a voice (both languages, every audience), about 9.3 % of Azure F0's month.
 - **edge** (`python render.py edge ...`): Microsoft Edge's online Read Aloud voices, the same voices as Azure.
   - It is an undocumented service with no licence, so it writes to `out-private/` (ignored by git, never published) for a
     private A/B on this computer only.
@@ -64,7 +64,7 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
 
 - The Lab (over `lab_src/tools/serve.py`, from disk, and published) loads `voicebench/out/voicesets.js` and the audio beside it;
   how the Lab publishes: `lab_src/README.md`, "Publish".
-- **Packs:** the published Lab is one artifact holding at most 511 files, and each Azure set has 699 lines. So `python pack.py
+- **Packs:** the published Lab is one artifact holding at most 511 files, and each Azure set has 771 lines. So `python pack.py
   azure-ryan-duarte azure-sonia-raquel` packs both sets' MP3s into a few scripts of data URIs (`out/<set>/pack-N.js`, about 7 MB each,
   listed in `out/packs.js`; git-ignored, made again before each publish, both sets in one call). The page loads them when it is not
   opened from this computer; over `tools/serve.py` or from disk it reads the MP3s directly.
