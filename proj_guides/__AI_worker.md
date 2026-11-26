@@ -19,87 +19,102 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.0 the wall tour v0 (call 118), proj_guides\_4.5_Wall_Experiences_Study.md`
+## `And now: Lab round -- P10.1 the flexible route and the way along the wall (call 121), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
 GATE: Lab.
 
 **Where we are:**
-- **P9.4 is done** (c077f5f; call 119). The Lab is republished with the heroes.
-- **The developer made call 118** (the wall-level experiences' base). Read it:
-  - (a) one route record with "Who leads";
-  - (b) the album's two stamps (a later round);
-  - (c) the first game "Azu's lost tiles" (a later round);
-  - (d) the four existing cards reused for the other places;
-  - (e) the defaults taken, among them Q3: a place's tour shrinks automatically inside a route.
-- **This round is the study's §8 P10.0.** Read the study's §2, §4 (T2, T4), §5 (5.1, 5.2) and §8 before you start.
+- **P10.0 is done** (a3ddebf; call 120). Its lines are rendered.
+- **The developer made call 121. Read it:**
+  - (a) the cost rule for where a route starts and which way it goes;
+  - (b) a detour suspends the route, then Continue;
+  - (c) when time is short, stops shrink first (a later round);
+  - (d) the order of the rounds;
+  - (e) the defaults taken;
+  - (f) Classic filled with the deeper parts (P10.2).
+- **This round is the study's §8, "The proposed P10.1 brief".** Build exactly that. Read the study's §4 (the model, the rules and the worked examples in §4.4), §5 and §8 first.
+- **Today's problem** (study, top of §4): P10.0 always starts at stop 1.
+  - `rtStart(id,{at:k})` never comes back for the earlier stops.
+  - The links always go to `i+1`.
+  - Explore poses the camera at stop 1.
+  - Any other card or tour ends the route.
 
 **The PC:** one heavy process at a time.
-- Use the `...\scratchpad\HEAVY_RUNNING` lock as in P9.3-P9.4.
+- Use the `...\scratchpad\HEAVY_RUNNING` lock. The Architect's core-tier test run may hold it when you start: write code meanwhile and wait for it before your own runs.
 - Free memory over ~3 GB and the CPU under ~40 %.
 - Check for stray processes. Run reruns as ONE background script.
 - No self-test.
 
-### A · The route record and the automatic wall tour
-1. **`D.wall.routes`:** one record shape. It has:
-   - `who` (Azu / You, in order / You, open);
-   - stops (a place, a time budget, an entry link, an exit link);
-   - its lengths.
-   - Only "Azu" is played this round; the other two are declared and say "later".
-2. **The automatic "A tour of the wall" (T2):** made from the four places with cards, left to right along the wall. The editor refines it, never writes it first.
-3. **The planner,** a pure rule with a Node test. For Quick (about 5 min) and Classic only, it gives each stop's budget. A place's tour shrinks to its budget: the visit-length tags first, then cuts at sentence ends, keeping the stop's show.
+### Build (the study's §8, items 1-6)
+1. **The planner** (`world/route-plan.js`, pure; Unity PROPOSED `RoutePlanner`):
+   - `routeMetres`, `routeKind`, `routeLeft`, `routeLinkCost`, `routeOrder` (Held-Karp for 12 stops or fewer, the sweep above), `routeNext`, `routeCutState`, `routeReduce` (the §4.2 rule 9 events, without `blocked`);
+   - the walk time from the measured metres ÷ 0.5 m/s once the scale is known, else the token.
+2. **The runner** (`world/wall-route.js`):
+   - it plans from `visitorAlongWall()` and no longer poses the camera at stop 1;
+   - each stop's end goes to `routeNext`;
+   - a jump (the Mini's Stops, or a tap on a marker that is a stop) re-plans;
+   - the start line says where it starts and what is behind, with a "From the beginning" chip;
+   - `ui.route.state`.
+   - **Never re-plan in the middle of a stop. Never show "recalculating".**
+3. **Interrupt and resume** (call 121 b):
+   - a detour suspends the route (End and a new route still end it);
+   - the balloon's Continue / End for 8 s, the line and the pointer dimmed for 2 min, then the ✦ menu and Explore's row;
+   - Pause becomes Stopped after 2 min, and so does a walk-off;
+   - a cut stop follows `routeCutState`;
+   - saved under `tilestories.routePlace.<id>` with `saved-place.js`'s rules and words.
+4. **The way along the wall:**
+   - **The route line** along the painting's foot, in the plan's order:
+     - solid behind, dotted ahead, the next stretch lit;
+     - numbered beads, filled when done, hollow when partial;
+     - Premium a gold hairline, Playful a cobalt dotted line;
+     - Calm draws it at once; Reduce Motion has no drawing animation.
+     - Unity: a LineRenderer on the wall root.
+   - **The pointer's distance** ("Torreão → 2 m"), hidden until the scale is verified.
+   - **The Lab's developer-only "Real length" switch** on the preview bar: the plane stretched to 22.5 m and the view limited to one section, so a walk is a pan.
+5. **The Editor** (Experiences › 6.1 › the route), in place:
+   - the passive Order row;
+   - each stop's Role (— / Opens / Finale / Opens and ends);
+   - the passive "From here: …" line for the scope bar's visitor;
+   - Try gains "Try from here".
+   - No per-field override buttons.
+6. **New guide lines,** EN and PT, warm, never "Now + name": start here, behind you, Continue · next, From the beginning. Register them; the Architect renders them.
 
-### B · The route runner
-- **It calls the built world tour per stop** (P9.0-P9.2) with the stop's budget, entry and exit (study §5.2). It never writes a second script.
-- **Links (T4):**
-  - the next place named on the edge pointer ("Next along the wall: …");
-  - Azu walking along the ledge to it;
-  - the balloon moving to it.
-  - Each link's words come from the place pair (warm, like a human guide; never "Now + name"), as new guide lines.
-- **The card is one tap away at each stop** (⤢ at the same step, and back to the wall).
-- **The route has an end** (the What next? panel, with the route's stamps listed for a later round).
-- **A jump to any stop** from the Mini and from the route's list.
+### Tests (each alone; the feature's tests)
+1. **A new Node test for the planner,** with §4.4's examples as fixtures:
+   - A from 15 m gives 2, 1, 3, 4; A on the short plane gives 1, 2, 3, 4;
+   - B from 12 m with the Finale gives 4, 3, 2, 1, 6, 7, 8, 5; B after the detour from 17 m gives 7, 8, 6, 2, 1, 5;
+   - the kept order, deterministic ties, `routeCutState`'s three outcomes.
+   - MUTATE each red: the story weight, the first-walk weight, the pins, the tie-break, the cut thresholds.
+2. **The console scene `wt_flex`,** through the developer's own controls:
+   - with Real length on, start in the middle;
+   - open another card, then Continue;
+   - jump with a marker;
+   - pause past 2 min (the clock), then Continue at the sentence or with the recap;
+   - reload and Continue;
+   - a changed route starts again.
+3. **A feature file for the runner's flexibility,** with MUTATE.
+4. test12u, test12v (`wt_route`), test12p and test11l stay green alone. Run the new feature file and test12v twice.
+5. **The print `p101\cap\route_line.png`:**
+   - the line and the beads from the middle of the long wall, Premium / Playful × light / dark, plus text L;
+   - the balloon's Continue offer after a detour.
 
-### C · The Editor and Explore
-- **Experiences › Routes (minimal):** the list as its accordion (collapsed rows are the table). The automatic row first, with each stop's budget shown passively per length, and "Who leads".
-- **Explore › Tours gains "A tour of the wall".**
-- The Editor rules hold: in place, defaults from tokens, no per-field override buttons.
-
-### D · Small fixes from P9.4
-1. **The job card's Download** does nothing in the published artifact (the viewer blocks plain downloads).
-   - Use `claude.use("downloads")` and `save({filename, data})` when it is there, and the plain download locally. Copy stays.
-   - Tell the Architect, who declares `downloads` at the next publish.
-2. **The arch model's own "Reconstruction" label** can sit under the Twin-tower church's name: the same avoid rule as the other labels.
-3. **test12b [ready]** expects `--published` to pass. By call 117 b it now refuses the prototype-only records. Update the check to its call (it must refuse them, and pass when they are removed); don't loosen it.
-
-### E · Tests and prints
-1. **A Node test of the planner and the route record**, with MUTATE.
-2. **The console scene `wt_route`:** start, a link, a jump, the card and back, the end. It presses the real controls.
-3. **A feature file for the route runner**, with MUTATE. test12p, test12q, test12r, test12t and test11l stay green alone.
-4. **The print `p100\cap\route_link.png`:** a link beat (the pointer named, Azu walking, the balloon moving), Premium / Playful × light / dark, plus text L.
-5. **New guide lines** (the links, the route's start and end): register them; the Architect renders them.
-
-**Out of this round:**
-- the route line along the foot and the wall strip (P10.1);
-- the full planner and the welcome (P10.2);
-- zones, the hunt and the album (P10.3+);
-- Unity;
-- paid media.
+**Out of this round:** the strip, the end-of-stop choices and Skip, time cutting, crowds, the visitor leading, Story's start on the picture, the Butterfly and its stack, several phones, Unity, paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p100\`.
+- Scratch folder: `...\scratchpad\p101\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: A, B, C, then D, E.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2, 3, then 4, 5, 6.
 
-WHAT (acceptance):
-1. **The four places play as one tour on the wall,** in Quick (about 5 min) and Classic, with the card one tap away at each stop.
-2. **The links:** the pointer named, Azu walking, warm words.
-3. **Experiences › Routes** shows the automatic tour.
-4. **`wt_route` passes,** and the files are green alone (the new file and test12p twice).
-5. **The print is made.**
-6. **The merge plan has "P10.0 done"** and the tracker.
+WHAT (acceptance): by hand on the long wall in the Lab,
+1. starting in the middle is led "left, then right";
+2. opening another card comes back with one tap;
+3. a reload continues;
+4. the line changes after a jump, with no "recalculating";
+5. the tests are green alone, and the print is made;
+6. the merge plan has "P10.1 done", and the tracker is current.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
