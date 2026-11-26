@@ -25,7 +25,10 @@
    (world.told: world/world.js dims the rest, world/wall-life.js pauses its loops and keeps them off the place and its name); the
    look-back lines are said (and in the line registry).
    Without the camera (Explore's Tours, On tap from the wall's photo) the whole tour plays on the rest view of the wall's photo
-   (wall.picture: screen/explore.js wallPictureOn), the card one tap away as ever. */
+   (wall.picture: screen/explore.js wallPictureOn), the card one tap away as ever.
+   Round P10.0 (call 118): a route's link (world/wall-route.js sets ui.wt.link = {to, title}) keeps the balloon and Azu between two
+   stops: the told place becomes the next one, so the balloon glides to it on its spring (or docks at the edge, named by the link's
+   title, "Next along the wall: …"), Azu walks along the ledge (mascot/walk.js), and the next stop's tour takes them over (wtStart). */
 D.guide.tourWhere="wall";
 /* the balloon's size per stage (Guide › 7.2 › In the world): the wall acts, the guide tells, the step asks */
 D.guide.wtSize={wall:"bead",tell:"caption",ask:"panel"};
@@ -54,8 +57,10 @@ function wtLeashU(){return Math.max(0.1,+D.wall.leashM||1.2)*100*D.wall.plane.px
 function wtZeta(){return audienceNow()==="fun"&&motionOf("transition")==="play"?0.7:1}
 
 /* ----- start, stop ----- */
-function wtStart(placeId){ui.wt={on:true,where:"wall",place:placeId,fresh:true,size:"caption",up:0,i:-1,stage:null,look:{state:"in_view",off:0,low:0},
+function wtStart(placeId){var was=ui.wt&&ui.wt.link?ui.wt:null;ui.wt={on:true,where:"wall",place:placeId,fresh:true,size:"caption",up:0,i:-1,stage:null,look:{state:"in_view",off:0,low:0},
   rest:false,restBtn:false,held:false,s:null,home:null,t:0,phoneUp:0,end:false,key:"",hop:true,pose:null};ph.classList.add("wt-on");
+  // a route's next stop (its link arrived): the balloon goes on from where it is, Azu walks on (no hop), the rest view stays
+  if(was){ui.wt.s=was.s;ui.wt.hop=false;ui.wt.phoneUp=was.phoneUp;if(was.rest){ui.wt.rest=was.rest;ui.wt.restBtn=was.restBtn;ui.wt.pose=was.pose;ph.classList.add("wt-resting");wtPose(wtPlace())}}
   // no camera: the whole tour plays on the rest view of the wall's photo
   if(!cameraOn()){ui.wt.restBtn=true;wtRestOn("no camera")}emit("wt.started",placeId);wtKick()}
 function wtEnd(){if(!ui.wt)return;ui.wt.ending=true;wtRestOff();ui.wt=null;ph.classList.remove("wt-on","wt-resting","wt-spot");azWallOff();var l=ph.querySelector(".wtour");if(l)l.remove();wtBack(false);wsClear();
@@ -68,7 +73,7 @@ on("wall.picture",function(){return ui.wt&&ui.wt.where==="wall"&&!ui.wt.end?true
 /* (asked from startTour.before on, before G.on: a tour on the wall is one with ui.wt in its wall stage) */
 on("tour.onWall",function(){return wtWall()&&!ui.wt.end?true:undefined});
 on("startTour.before",function(){if(ui.wt&&!ui.wt.fresh)wtEnd();else if(ui.wt)ui.wt.fresh=false});
-on("stopTour.after",function(){if(ui.wt&&!ui.wt.end)wtEnd()});
+on("stopTour.after",function(){if(ui.wt&&!ui.wt.end&&!ui.wt.link)wtEnd()});
 
 /* ----- the step: its stage, the balloon's size, the stage on the wall ----- */
 /* the kind a step tells: a block's kind, a story row's medium (a Before / After slot, a 3D model) or the story, the hero's header */
@@ -194,7 +199,7 @@ function wtDraw(force){var w=ui.wt,p=wtPlace();if(!w||!p)return;var l=wtLayer(),
   wsPlace(p,l);wtAzu(p,P,st)}
 /* the balloon's markup per size: the tag's panel in its Playing state */
 function wtBallHtml(p,size){var T=wtTag(p),kind=T.tag.kind,st=D.tour.guideSteps[G.i],n=D.tour.guideSteps.length,pic=(D.app.tagPlaying[T.key]||{}).pic!=="off",
-    card=compHtml("iconButton",{icon:"expand",size:"s",aria:TXT("wt_card"),attrs:' data-wt="card"',hook:"wt-cardb"}),body="";
+    card=ui.wt.link?"":compHtml("iconButton",{icon:"expand",size:"s",aria:TXT("wt_card"),attrs:' data-wt="card"',hook:"wt-cardb"}),body="";
   if(ui.wt.end)body='<div class="wt-end">'+tePanelHtml(svPoi())+'</div>';
   else if(size==="bead"){var f=n?(G.i+1)/n:0;body='<span class="wt-bead" data-wt="up">'+uiIcon(wtStepIcon(st))+
     '<svg class="wt-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" class="tr"/><circle cx="26" cy="26" r="23" class="pg" style="stroke-dashoffset:'+(144.5*(1-f)).toFixed(1)+'"/></svg></span>'}
@@ -209,14 +214,14 @@ function wtStepIcon(st){if(!st)return"spark";if(st.onWall&&typeof sowScene==="fu
 /* the Caption: the words (two lines, the line said now lit), else the step's title; a card-only kind adds More in the card */
 function wtCaptionHtml(st){var h="";if(wtWordsInBalloon()&&G.tpText){var t=G.tpText,Pl=tpLines(t),k=dkWordK(t),i=tpLineOf(Pl.ls,Math.max(0,k)),ln=function(x,c){var l=Pl.ls[x];return l?'<p class="wt-l '+c+'">'+tpWords(Pl,l.a,l.b,k)+'</p>':""};
     h=ln(i,"wt-now")}
-  else h='<b class="wt-l wt-title">'+esc(st?stepTitle(st):"")+'</b>';
+  else h='<b class="wt-l wt-title">'+esc(ui.wt.link?ui.wt.link.title:st?stepTitle(st):"")+'</b>';
   var s=ui.wt.stage;if(s&&s.stage==="card")h+=compHtml("chip",{label:TXT("wt_more"),attrs:' data-wt="card"'});return h+wsBalloonExtra()+(firstAnswer("wt.balloon")||"")}
 /* the Panel: the step's block in its compact form (the card's own drawing, held to 60 % of the screen), else the Caption */
 function wtPanelHtml(st){var b=st&&/^b:/.test(st.ref)?byId(D.poi.card||[],st.ref.slice(2)):null;if(b){try{return'<div class="wt-blk">'+blockPreviewHtml(b)+'</div>'}catch(e){}}return wtCaptionHtml(st)}
 /* the docked Bead with its arrow at the screen's edge on the place's side */
-function wtDockHtml(p){var nm=L(p.name),side=ui.wt.side==="left"?"right":"left",ln=ui.wt.held?'<span class="wt-dockln">'+esc(fmt(TXT(wtDockSide()==="left"?"wt_look_left":"wt_look_right"),nm))+'</span>':"";
+function wtDockHtml(p){var nm=L(p.name),lk=ui.wt.link,side=ui.wt.side==="left"?"right":"left",ln=ui.wt.held?'<span class="wt-dockln">'+esc(fmt(TXT(wtDockSide()==="left"?"wt_look_left":"wt_look_right"),nm))+'</span>':"";
   // call 110 c: larger, the place's name beside Azu and an arrow turned to it ("The Ribeira Palace ←"), on the solid panel (light and dark)
-  return'<button type="button" class="wt-dock" data-wt="turn" aria-label="'+esc(fmt(TXT("wt_away"),nm))+'">'+compHtml("panel",{kind:"solid",bare:true,hook:"wt-dockp",html:'<span class="wt-bead">'+(guideSetting("mascot")!==false?mascotStill():uiIcon("tour"))+'</span><b class="wt-dockn">'+esc(nm)+'</b><i class="wt-arrow" aria-hidden="true">'+uiIcon("chev")+'</i>'})+ln+'</button>'}
+  return'<button type="button" class="wt-dock" data-wt="turn" aria-label="'+esc(lk?lk.title:fmt(TXT("wt_away"),nm))+'">'+compHtml("panel",{kind:"solid",bare:true,hook:"wt-dockp",html:'<span class="wt-bead">'+(guideSetting("mascot")!==false?mascotStill():uiIcon("tour"))+'</span><b class="wt-dockn">'+(lk&&lk.lead?'<small class="wt-docklead">'+esc(lk.lead)+'</small>':"")+esc(nm)+'</b><i class="wt-arrow" aria-hidden="true">'+uiIcon("chev")+'</i>'})+ln+'</button>'}
 function wtDockSide(){var p=wtPlace();if(!p)return"left";var P=worldToScreen(p.pos.x,p.pos.y);return P.x<ph.offsetWidth/2?"left":"right"}
 /* the dock point: the screen's edge on the line from the centre to the place, inset; it shrinks as the place nears (MRTK's
    DirectionalIndicator), the arrow turned to the place */
@@ -224,9 +229,13 @@ function wtDockPlace(d,P,W,H){if(!d)return;var cx=W/2,cy=H/2,dx=P.x-cx,dy=P.y-cy
   if(!isFinite(t))t=0;var x=cx+dx*t,y=cy+dy*t,far=Math.hypot(Math.max(0,-P.x,P.x-W),Math.max(0,-P.y,P.y-H)),k=0.9+0.1*Math.min(1,far/W),hw=d.offsetWidth*k/2;
   // the pill kept inside the screen (its name never cut at the edge)
   x=Math.max(12+hw,Math.min(W-12-hw,x));
+  // round P10.0: never over a model standing on the wall nor its label (the pointers' rule, world/pointing.js): it goes over them, under
+  // them when there is no room above
+  var hh=d.offsetHeight*k/2,g=8;[].map.call(ph.querySelectorAll("[data-m3dwall],[data-m3dlabel] .ts-recon"),function(e){var r=phRect(e);return{l:r.l,t:r.t,r:r.l+r.w,b:r.t+r.h}}).filter(function(o){return o.r>o.l&&o.r>0&&o.l<W&&o.b>0&&o.t<H})
+    .sort(function(a,b){return a.t-b.t}).forEach(function(o){if(x-hw<o.r+g&&x+hw>o.l-g&&y-hh<o.b+g&&y+hh>o.t-g)y=o.t-g-hh>=top?o.t-g-hh:o.b+g+hh});
   d.style.left=x.toFixed(1)+"px";d.style.top=y.toFixed(1)+"px";d.style.setProperty("--wtk",k.toFixed(3));d.style.setProperty("--wta",(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)+"deg");d.dataset.k=k.toFixed(2);ui.wt.dockAt={x:x,y:y}}
 /* Azu: on the ledge by the place while the string holds (a hop from the guide's button the first time), at the edge when away; Mascot
-   Off: none (the Bead only); never under 64 pt, never inside the place's box */
+   Off: none (the Bead only); never under 64 pt, never inside the place's box, never on the pointers at the screen's edge (round P10.0) */
 /* Azu's size on the wall: 30 cm of the wall at half, never under 64 pt nor over 96 pt */
 function wtAzuSize(){var g=camGeom(),k=g.dw/D.wall.plane.w;return Math.max(64,Math.min(96,30*D.wall.plane.pxcm*k*0.5))}
 function wtAzu(p,P,st){if(guideSetting("mascot")===false||ui.wt.end){azWallOff();return}var W=ph.offsetWidth,H=ph.offsetHeight,size=wtAzuSize(),to;
@@ -234,14 +243,14 @@ function wtAzu(p,P,st){if(guideSetting("mascot")===false||ui.wt.end){azWallOff()
   if(lookAwayTied(st)||st==="lowered"){to=wtAzuLedge(p,size)}
   // away: the edge lean on the place's side, under the docked Bead (never on it), its share in view the edge record's
   else{var sd=wtDockSide(),e=azEdgeNow(),iv=e&&e.in_view?+e.in_view:0.6,da=ui.wt.dockAt||{y:P.y};to={x:sd==="left"?size*(iv-0.5):W-size*(iv-0.5),y:da.y+size+28}}
-  to.y=Math.max(wtTopBand()+size,Math.min(H-wtFootBand(),to.y));var hop=ui.wt.hop;ui.wt.hop=false;azWallStand(to,size,hop);ui.wt.azu={x:to.x,y:to.y,size:size};
+  to.y=Math.max(wtTopBand()+size,Math.min(H-wtFootBand(),to.y));var hop=ui.wt.hop;ui.wt.hop=false;azWallStand(to,size,hop,null,!!ui.wt.link);ui.wt.azu={x:to.x,y:to.y,size:size};
   G.azLookAt={x:P.x,y:P.y,key:"wt:place",at:performance.now()}}
 /* Azu's ledge on the balloon's side (call 110 c): beside the place's box at its foot when the balloon is beside it; on its top ledge,
    next to the balloon, when the balloon floats above it. Then Azu keeps off the balloon and the step's stage (the facts, the wipe, the
    tile and its back): it steps along the ledge, outward first, never past the screen's edge */
 function wtAzuLedge(p,size){var bx=wtPlaceBox(p),a=worldToScreen(bx.x0,bx.y0),z=worldToScreen(bx.x1,bx.y1),B={l:Math.min(a.x,z.x),t:Math.min(a.y,z.y),r:Math.max(a.x,z.x),b:Math.max(a.y,z.y)},
     W=ph.offsetWidth,bb=ui.wt.ballBox,left=ui.wt.side==="left",
-    obs=[].map.call(ph.querySelectorAll(".wtour .wt-ball,.wtour .wt-fact,.wtour .wt-cmp,.wtour .wt-flip,.wtour .wt-flip.on .bc"),function(e){var r=phRect(e);return{l:r.l,t:r.t,r:r.l+r.w,b:r.t+r.h}}),
+    obs=[].map.call(ph.querySelectorAll(".wtour .wt-ball,.wtour .wt-fact,.wtour .wt-cmp,.wtour .wt-flip,.wtour .wt-flip.on .bc,.mainc .mn-ptr"),function(e){var r=phRect(e);return{l:r.l,t:r.t,r:r.l+r.w,b:r.t+r.h}}),
     cover=function(c){var q={l:c.x-size*0.4,t:c.y-size,r:c.x+size*0.4,b:c.y};return obs.reduce(function(n,o){return n+Math.max(0,Math.min(q.r,o.r)-Math.max(q.l,o.l))*Math.max(0,Math.min(q.b,o.b)-Math.max(q.t,o.t))},0)},
     free=function(c){return c.x>=size*0.5&&c.x<=W-size*0.5&&cover(c)===0},
     C=[],foot=function(lf){return{x:lf?B.l-size*0.45:B.r+size*0.45,y:B.b}},slide=function(c,dir){for(var i=0;i<=3;i++)C.push({x:Math.max(size*0.5,Math.min(W-size*0.5,c.x+dir*size*0.6*i)),y:c.y})};
@@ -316,7 +325,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
   b.setAttribute("aria-pressed",LAB.lowered);b.textContent=TXT(LAB.lowered?"pbar_lower":"pbar_raise");emit("phone.moved")},true);
 
 /* ----- the voice registry (services/voice-coverage.js): the look-back lines, for each place a tour plays on in the world ----- */
-on("voice.lines",function(R){D.wall.pois.filter(function(p){return p.card&&!p.soon&&p.point}).forEach(function(p){var nm=wordIn(p.name,R.lang);
+on("voice.lines",function(R){D.wall.pois.filter(function(p){return p.card&&!p.soon}).forEach(function(p){var nm=wordIn(p.name,R.lang);
   R.add("world/world-tour","The tour on the wall · "+nm+" · look back, left",fmt(R.tx("wt_look_left"),nm));R.add("world/world-tour","The tour on the wall · "+nm+" · look back, right",fmt(R.tx("wt_look_right"),nm))})});
 
 /* ----- the Editor ----- */

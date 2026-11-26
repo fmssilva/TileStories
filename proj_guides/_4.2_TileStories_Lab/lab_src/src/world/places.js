@@ -56,12 +56,13 @@ function pointPlace(id){id=id||ui.m&&ui.m.poi||"painting";return D.wall.pois.fil
 /* a place of the wall by its key */
 function placeById(id){return D.wall.pois.filter(function(p){return p.id===id})[0]||null}
 function wallKnot(x,y,corner,radius){return{x:x,y:y,corner:corner||"",radius:radius==null?6:radius}}
-/* the places: W's six (positions and shapes in the plane's units), each a stand-in card (the Ribeira Palace's, the one card the Lab has:
-   card), and the Ribeira Palace itself at the riverside (the Lab's sample, SCREENS_MAP decision 1; point: the point with a card it is). world.onWall: the place's Media here
+/* the places: W's six (positions and shapes in the plane's units), each a stand-in card (call 118 d: the four existing cards reused, no
+   new card written now: the Arched gate the Tagus's, the Twin-tower church the square's, the Domed church the Torreão's, Castle hill the
+   Ribeira Palace's), and the Ribeira Palace itself at the riverside (the Lab's sample, SCREENS_MAP decision 1; point: the point with a card it is). world.onWall: the place's Media here
    on the wall (Places › the POI › On the wall, 3.3.5), each a use of a Wall Life look; placement.anchor names its shape */
 D.wall.pois=(function(K){return[
   {id:"twin_tower_church",name:T("Twin-tower church","Igreja das duas torres"),summary:T("A baroque church on the river square, lost in 1755.","Uma igreja barroca na praça do rio, perdida em 1755."),
-    category:"category_2",level:"level_1",status:"lost",pos:{x:536,y:300},card:"painting",
+    category:"category_2",level:"level_1",status:"lost",pos:{x:536,y:300},card:"square",
     world:{presence:"",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(507,372),K(507,279),K(510,277),K(517.5,256),K(525,277),K(528,279),K(528,300),K(538,295),K(556,302),K(560,300),K(560,287),K(566,268),K(573,287),K(574,304),K(614,304),K(632,316),K(632,372)]},
       {key:"shape_2",name:"Door",type:"polygon",look:"rg_media",default_corner:"sharp",knots:[K(525,362),K(525,342),K(534,334,"smooth"),K(543,342),K(543,362)]},
@@ -71,13 +72,13 @@ D.wall.pois=(function(K){return[
      onWall:[{id:"tw1",name:"Night facade",look:"wl_night",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"},
        {id:"tw2",name:"Curtain",look:"wl_curtain",intensity:"normal",placement:{anchor:"shape_5"},cue:"view"}]}},
   {id:"domed_church",name:T("Domed church","Igreja da cúpula"),summary:T("Its dome watched over the upper town.","A sua cúpula vigiava a cidade alta."),
-    category:"category_2",level:"level_2",status:"damaged",pos:{x:579,y:124},card:"painting",
+    category:"category_2",level:"level_2",status:"damaged",pos:{x:579,y:124},card:"torreao",
     world:{presence:"",point:"",region:"rg_wash",tap:"",shapes:[
       {key:"shape_1",name:"Outline",type:"polygon",look:"",default_corner:"sharp",knots:[K(568,156),K(568,123),K(571,118,"smooth"),K(579,115.5,"smooth"),K(587,118,"smooth"),K(591.5,123),K(591.5,140),K(611,140),K(611,156)]},
       {key:"shape_2",name:"Window",type:"polygon",look:"rg_quiet",default_corner:"sharp",knots:[K(573,123),K(586,123),K(586,140),K(573,140)]}],
      onWall:[{id:"dc1",name:"Shutters",look:"wl_window",intensity:"normal",placement:{anchor:"shape_2"},cue:"focus"}]}},
   {id:"arched_gate",name:T("Arched gate","Porta em arco"),summary:T("Where goods came up from the river.","Por onde as mercadorias subiam do rio."),
-    category:"category_6",level:"level_3",status:"intact",pos:{x:267,y:356},card:"painting",
+    category:"category_6",level:"level_3",status:"intact",pos:{x:267,y:356},card:"river",
     world:{presence:"both",point:"",region:"",tap:"",shapes:[
       {key:"shape_1",name:"Riverside road",type:"path",look:"rg_route",default_corner:"smooth",knots:[K(120,399),K(230,395),K(330,393),K(440,398)]}],
      onWall:[{id:"ag1",name:"Tram",look:"wl_tram",intensity:"normal",placement:{anchor:"shape_1"},cue:"view"}]}},

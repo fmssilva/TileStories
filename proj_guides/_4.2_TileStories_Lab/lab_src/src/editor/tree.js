@@ -12,7 +12,7 @@
    ED_NODES: {id, tab, title, sub, fo (a foldout of today kept as the node, so its open state, word owner and tests hold; else
    "n:<id>"), parent (a node inside a node), planned (the round that builds it: nothing of it is built), todo ([[part, round]]: each
    part of the index's "Owns" cell not built yet, with the round that builds it: P3.3b1, P3.3b2, P3.4, P3.5b, P4, P4.0, P4.3, P5, P5.3, P6, after P6,
-   after the merge, or Unity), list, items and counts (a list node, Places' three: its heading's name, the edList id of its items, the
+   the wall-level rounds P10.x and after P10, after the merge, or Unity), list, items and counts (a list node, Places' three and Experiences' Routes: its heading's name, the edList id of its items, the
    module's: each item a level-2 line, the one being edited holding the node's parts; the words of its count, one and many)}.
    ED_PLAN: each node's parts, in order (plan.js, edPlace):
      {all:id}                 every part of that foldout's body, in order (the node that keeps a foldout of today)
@@ -121,8 +121,8 @@ var ED_NODES=[
     todo:[["The assistant's jobs and guardrails","after the merge"]]},
   {id:"6.0",tab:"exp",title:"Shared rules",sub:"the defaults every route and game starts with",planned:"P4",
     todo:[["The defaults every route starts with","P4"],["The defaults of every game of a type","P4"]]},
-  {id:"6.1",tab:"exp",title:"Routes",sub:"routes across places: stops, topics, minutes",planned:"P4",
-    todo:[["A route's name, type, topics, minutes and icon","P4"],["Its stops: a place, a line, a page of blocks","P4"],["Its Media","after the merge"],["Routes that cross walls","P4"]]},
+  {id:"6.1",tab:"exp",title:"Routes",sub:"routes across places: who leads, stops, minutes",list:"Routes",items:"exp:routes",counts:["route","routes"],
+    todo:[["A route's name, type, topics and icon; written routes and Make it mine","P10.9"],["Its stops' own lines and a page of blocks","P10.9"],["The route line and the wall strip","P10.1"],["Its Media","after the merge"],["Routes that cross walls","after P10"]]},
   {id:"6.2",tab:"exp",title:"Games",sub:"hunts, quiz rallies and Collections",planned:"P4",
     todo:[["Hunts: targets, found by, reward","P4"],["Quiz rallies: which places, scoring","P4"],["Collections: Playful's tile album, its reward and sticker","P4"],["Each game's page and icon","P4"],["Its Media","after the merge"]]},
   {id:"6.3",tab:"exp",title:"Moments",sub:"named orders of existing media",planned:"P4",
@@ -155,6 +155,7 @@ var ED_PLAN={
   "2.4":[{part:"mk:looks"},{part:"cond:table"},{fo:"g:1"},{fo:"g:3"},{fo:"g:4"},{fo:"g:5"}],
   "2.5":[{fo:"g:2"},{fo:"g:7"},{fo:"g:8"},{fo:"g:9"}],
   "2.6":[{all:"g:10"}],
+  "6.1":[{part:"exp:route"}],
   "3.1":[{part:"s1m"},{part:"wall:theme"},{part:"wall:onwall"},{part:"wall:leash"},{part:"wall:all"}],
   "3.3.3":[{part:"pl:look"}],
   "3.3.4":[{part:"pl:mediarefs"},{part:"pl:make"}],

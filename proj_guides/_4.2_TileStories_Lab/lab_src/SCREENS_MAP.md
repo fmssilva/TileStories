@@ -527,7 +527,7 @@ Each is a default for an Editor option, with a recommendation; the other options
    five named point styles that levels and places pick. **Recommended: W's named styles** (define, assign, place), proposed to Unity
    as a list of `MarkerVisualSettings` presets with a default; Playful's look picks the Tile disc.
 7. **Explore's sections, and what has nothing behind it yet.** **Recommended defaults:** Places **on** (first without the camera);
-   Tours **on**, listing B's guided tour of each place (it runs); Games and Moments **off** until they open something (W's rows were
+   Tours **on**, listing the wall's routes first ("A tour of the wall", round P10.0, `world/wall-route.js`), then B's guided tour of each place (it runs); Games and Moments **off** until they open something (W's rows were
    empty); Wall layers **off** (W's). A wall-only feature without the camera is **hidden** (not shown with "needs the camera").
 8. **Coming soon's page: a state of the card or a page of its own.** **Recommended: a state of the card** (`card/states.js`: the hero,
    the badge, what is on its way, Save), so a place has one page; W's page is the look of that state.

@@ -948,3 +948,16 @@ What each test file in this folder checks, by the modules it covers. How to run 
   photos' credit, the credits page's lines, the files the publish stages; MUTATE proto); test12t's [flow60] draws the flow look at a
   set time straight into its own canvas (no wait, nothing else in the pixels) and its [scenes] add mm_sprite; mm_glb plays H2's GLB
   and reads How we know's credit; mm_review's label sits clear of the names and markers; tw_quake (test12q) plays H2c's cracks.
+- *A route across the wall* (`world/route-plan`, `world/wall-route`, `world/route-scenes`, round P10.0, call 118): `tests/test12u.js`
+  (Node, 1 s) checks the pure rules: the route record (the automatic one first, Azu leading, who leads declared), the automatic route
+  from the Lab's wall (the four places with a card, one stop per card, left to right; a card's own place first; a new place joins), the
+  link's way, a stop's trim (the entry, the exit and the show always, whole steps in order, the first that does not fit cut at a
+  sentence end, never a step that asks) and the plan (Quick's and Classic's budgets, the walks, the total; Deep later) (MUTATE: order,
+  show, cut, pace). `tests/test12v.js` plays the route by real taps: Explore › Tours' row, the plan (Quick about 5 min), the words (the
+  start, the links by the way the next place lies, the arrival, the end; Fun's and Expert's), the card and back at a stop, the link
+  (the next place named on the edge pointer, the ordinary pointer stepped aside, Azu walking; Reduce Motion: no walk), the arrival,
+  the Mini's Stops and a jump, the end's What next?, the rest view without the camera, Experiences › 6.1 Routes, the voice registry
+  (MUTATE: budget, link, pointer, walk, jump); the console scene `wt_route` presses the same controls. Round P10.0's small fixes:
+  test12b's [ready] holds the published build to call 117 b (it refuses the prototype-only records, each named, and passes once they
+  are taken out) and its [label] the standing model's label to the wall labels' spot rule; test12t's [download] the job card's
+  Download through the viewer's save.

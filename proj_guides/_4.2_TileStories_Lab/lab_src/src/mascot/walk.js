@@ -12,14 +12,22 @@ function azWalk(id,done){var poi=D.wall.wallPois.filter(function(p){return p.id=
 /* the tour on the wall (round P9.0, call 106; world/world-tour.js): the walker is Azu's wall host, marked az-wall. azWallStand puts
    his feet at a phone point (px) at a size (px, never under the 64 pt floor the caller keeps); hop: an arc there from where he was
    (from the guide's button the first time), Reduce Motion or Calm's travel a cut (he appears). Unity: the world-space mascot under the
-   wall's root at the ledge, the hop a short spline */
-function azWallStand(to,size,hop,done){var w=ph.querySelector(".azwalker.az-wall"),fresh=!w;
+   wall's root at the ledge, the hop a short spline.
+   walk (round P10.0, a route's link, study T4): he walks there along the ledge at a walking pace (azWallPace: the long duration's 240 px a
+   step's time), his feet bobbing (Fun skips: a higher bob), each frame from where he is, so a phone that moves meanwhile only changes
+   where he walks to; Reduce Motion or Calm's travel: he appears there. w._walking says he is on his way. Unity: the mascot's walk clip
+   along the ledge spline (Unity Splines) at its walk speed */
+function azWallPace(){return 240/((themeMs("--ts-duration-long")||1100)/1000)}
+function azWallStand(to,size,hop,done,walk){var w=ph.querySelector(".azwalker.az-wall"),fresh=!w;
   if(!w){w=document.createElement("div");w.className="azwalker az-wall";w.setAttribute("aria-hidden","true");w.innerHTML=mascotStill();ph.appendChild(w);az3dPlace()}
   var k=size/64,put=function(x,y,lift){w.style.transform="translate("+(x-32).toFixed(1)+"px,"+(y-70-(lift||0)).toFixed(1)+"px) scale("+k.toFixed(3)+")"};
   if(hop&&motionOf("travel")==="play"){var from=w._at||(fresh?{x:ph.offsetWidth-44,y:ph.offsetHeight-120}:to),t0=performance.now(),dur=themeMs("--ts-duration-long")||1100;w._hop=true;
     var step=function(now){var t=Math.min(1,(now-t0)/dur),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;put(from.x+(to.x-from.x)*e,from.y+(to.y-from.y)*e,Math.sin(e*Math.PI)*60);
       if(t<1){requestAnimationFrame(step);return}w._hop=false;w._at=to;done&&done()};requestAnimationFrame(step)}
-  else if(!w._hop){put(to.x,to.y);w._at=to;done&&done()}
+  else if(walk&&!w._hop&&w._at&&motionOf("travel")==="play"){var now=performance.now(),dt=w._wt?Math.min(0.1,(now-w._wt)/1000):0,a=w._at,dx=to.x-a.x,dy=to.y-a.y,d=Math.hypot(dx,dy),st=Math.min(d,azWallPace()*dt);w._wt=now;
+    if(d<=1){w._walking=false;put(to.x,to.y);w._at=to;done&&done()}
+    else{var n={x:a.x+dx/d*st,y:a.y+dy/d*st},ph2=(w._ph||0)+st/(size*0.35),bob=Math.abs(Math.sin(ph2*Math.PI))*size*(audienceNow()==="fun"?0.12:0.05);w._ph=ph2;w._walking=true;put(n.x,n.y,bob);w._at=n}}
+  else if(!w._hop){w._walking=false;w._wt=0;put(to.x,to.y);w._at=to;done&&done()}
   return w}
 /* the tour on the wall is over: Azu goes home (the dock's figure takes the live canvas again) */
 function azWallOff(){var w=ph.querySelector(".azwalker.az-wall");if(w)w.remove()}

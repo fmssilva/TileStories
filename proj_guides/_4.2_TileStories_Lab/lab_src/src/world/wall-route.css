@@ -1,0 +1,8 @@
+/* A route across the wall (world/wall-route.js): the route's list of stops, the solid panel over the wall above the dock, its rows the
+   shared list (each stop's picture, name and minutes, Here on the current one); the docked edge pointer's lead during a link ("Next
+   along the wall", over the next place's name). Unity: a UI Toolkit panel on the main screen (RouteStopsView, PROPOSED) over the
+   ListRowView rows; the lead a label in TourBalloon's docked state */
+.rt-list.ts-panel{position:absolute;left:var(--ts-space-4);right:var(--ts-space-4);bottom:calc(var(--ts-touch-target) * 2 + var(--ts-space-4));z-index:var(--ts-layer-guide);max-height:calc(100% - var(--ts-touch-target) * 4);overflow:auto;padding:var(--ts-space-2) var(--ts-space-3) var(--ts-space-3)}
+.rt-list .rt-lh{display:flex;align-items:center;justify-content:space-between;gap:var(--ts-space-2);padding:0 0 var(--ts-space-1) var(--ts-space-1)}
+.rt-list [data-rtjump]{cursor:pointer}
+.wtour .wt-dockn .wt-docklead{display:block;font:400 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-ink-2)}

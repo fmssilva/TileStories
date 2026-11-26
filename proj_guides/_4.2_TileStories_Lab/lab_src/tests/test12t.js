@@ -22,12 +22,16 @@
 //             the wall (Wall Life, the frame's own clock) is in the pixels, and the same time draws the same pixels;
 // [avoid]     the ✦ off the places: with the palace's marker under the ✦ after a tour stops, the ✦ folds or moves and a real tap on the
 //             marker opens the palace's On tap.
-// MUTATE=1 (or a list: flow, ladder, layers, sound, avoid): Generate writes nothing; the ladder always plays the file; the layers never
-//   part; the panner stays in the middle; the ✦ never moves off a place. Each turns its checks red.
+// [download]  (round P10.0) the job card's Download (a real click): through the viewer's save when the page has it (the artifact
+//             capability downloads: save({filename, data}) with the job's JSON), its outcome beside the button (saved; declined, Copy
+//             still works); without it, the plain download of the same file.
+// MUTATE=1 (or a list: flow, ladder, layers, sound, avoid, download): Generate writes nothing; the ladder always plays the file; the
+//   layers never part; the panner stays in the middle; the ✦ never moves off a place; Download always makes a plain download. Each turns
+//   its checks red.
 const { chromium, labUrl } = require('./pw');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
-  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['flow', 'ladder', 'layers', 'sound', 'avoid'] : process.env.MUTATE.split(',')) : [];
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['flow', 'ladder', 'layers', 'sound', 'avoid', 'download'] : process.env.MUTATE.split(',')) : [];
   const T0 = Date.now();
   const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
   const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
@@ -55,6 +59,18 @@ const { chromium, labUrl } = require('./pw');
   ok('[flow] Make media for this use opens the flow in the use\'s foldout, pre-filled: Living panel, the river, Generate, Gemini Omni 1.2 Flash, the template\'s prompt, the quote',
     f1.kind === 'living' && f1.part === 'part:river' && f1.src === 'generate' && f1.gen === 'omni_720' && /^Gemini Omni 1\.2 Flash · 720p · 6 s · 4 takes$/.test(f1.with) && /^4 takes · about \$1\.68 · Gemini API this month \$0\.00 of \$10\.00$/.test(f1.quote) && /azulejo tile painting of the river at The Ribeira Palace/.test(f1.prompt), f1);
   ok('[flow] Generate writes the job card in 2 clicks from the use: kind, the river\'s crop, the input\'s rights, the prompt, the generator, the quote', !!job && clicks === 2 && job.id === 'job_0001' && job.kind === 'living' && JSON.stringify(job.crop) === '[150,382,640,441.5]' && job.gen === 'gemini-omni-1.2-flash' && job.usd === 1.68 && job.rights === 'prototype' && job.use === 'rp3' && job.card, { clicks, job });
+
+  // ---------- [download] the job card's Download (round P10.0): the viewer's save when the page has it, else the plain download ----------
+  if (MUT.includes('download')) { await R('mkDownload=function(j){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:"application/json"}));a.download=j.id+".json";a.click()};""'); console.log('MUTATION: Download always makes a plain download'); }
+  await R('window.__mkSave=null;MK_DL={save:function(o){window.__mkSave=o;return Promise.resolve({status:"saved"})}};""');
+  await click('[data-mkdown]'); await until('ed.querySelector("[data-mksaved]")', 3000);
+  const dl1 = await J('(function(){var o=window.__mkSave,d=null;try{d=o&&JSON.parse(o.data)}catch(e){}return{name:o&&o.filename,id:d&&d.id,kind:d&&d.kind,line:(ed.querySelector("[data-mksaved]")||{}).textContent||""}})()');
+  await R('MK_DL={save:function(){return Promise.reject({code:"declined",message:"no"})}};""'); await click('[data-mkdown]'); await until('/declined/.test((ed.querySelector("[data-mksaved]")||{}).textContent||"")', 3000);
+  const dl2 = await R('(ed.querySelector("[data-mksaved]")||{}).textContent||""');
+  await R('MK_DL=null;""'); const dlw = p.waitForEvent('download', { timeout: 5000 }).then(d => d.suggestedFilename(), () => null);
+  await click('[data-mkdown]'); const dl3 = await dlw;
+  ok('[download] through the viewer\'s save: the job\'s JSON as <job>.json, the outcome beside the button', !!job && dl1.name === job.id + '.json' && dl1.id === job.id && dl1.kind === 'living' && /^Saved through the viewer: /.test(dl1.line), dl1);
+  ok('[download] declined by the viewer: said beside the button, Copy still works; without the viewer\'s save, the plain download of the same file', /^Not saved \(declined\): Copy still works$/.test(dl2) && dl3 === (job && job.id) + '.json', { dl2, dl3 });
 
   // ---------- [files] Add the files: the Architect's result, by a real file pick ----------
   const result = { job: (job && job.id) || 'job_0001', takes: [{ file: 'assets/fixtures/quay_living_2s.mp4', qa: { palette_de: 3.1, grid: true, seam: 1.3, flicker: 0.4, length_s: 2, size_mb: 0.11 } }, { file: 'assets/fixtures/quay_living_2s.mp4', qa: { palette_de: 7.2, grid: false, seam: 4, flicker: 1.6, length_s: 2, size_mb: 0.11 } }] };

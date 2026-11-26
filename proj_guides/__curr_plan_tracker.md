@@ -1,40 +1,52 @@
-# Plan tracker: Lab round P9.4 (the cracks as an asset, the heroes published, the small fixes; calls 116, 117)
+# Plan tracker: Lab round P10.0 (the wall tour v0; call 118, study `_4.5` §2, §4 T2 T4, §5.1-5.2, §8)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P9.4". HEAD 1b961be briefs it. Study `_4.4` §4, §9.
-Scratch: `...scratchpad\p94\`. One heavy run at a time ACROSS the agents (the `HEAVY_RUNNING` lock file, free memory > 3 GB, CPU
-< 40 %, no stray test process). No git writes. 8642 stays up; 8644 stopped by its port's pid if started. Never write in `hero/`
-(the asset maker's: read it, wire H2c when its `READY.json` exists). No paid generation, voice or sound. Order: A, C, D, then B.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P10.0". HEAD 6dab30b briefs it. Scratch: `...scratchpad\p100\`. One heavy
+run at a time ACROSS the agents (the `HEAVY_RUNNING` lock, free memory > 3 GB, CPU < 40 %, no stray test process). No git writes.
+8642 stays up; 8644 stopped by its port's pid if started. Never write in `hero/`. No paid generation, voice or sound. Order: A, B, C, D, E.
 
 ## Where it lives
-- `core/media.js`: the heroes approved (H2's GLB, its still, H3's layers, the carriage and its still; H2's video stays a Draft
-  choice); a new input right "prototype" (an open licence, the prototype only: call 117 b) on every record made from the CC BY-SA
-  photos; `mediaProtoOnly`; `mediaProblems(recs, plane, stage)`: stage "shipped" adds "prototype"; `mediaCredits` (the credits page's
-  lines: each approved record's credit, once). Unity: `MediaRecord.inputRights` + `MediaReadyRule` (shipped stage).
-- `tools/media_check.js`: the shipped stage under `--published`; `--files`: the files the records name (publish.py reads it).
-- `tools/publish.py`: `hero/` files the records name (never `hero/source/`), each GLB as `<name>.glb.js` made in `stage_hero/`
-  (git-ignored), never in `hero/`.
-- `world/wall-moments.js`: the fall's default `media:h2_fall_glb`. `core/effects.js`: the budget 25 approved (call 117 c).
-- `media/library.js`: How we know lists the files a scene plays with their credits (`howknow.with`); the credits page (overlay
-  `credits`, from Settings › Help and about › About; 1.3's screen, 5.6's contents). `phone/settings.js`: About opens it.
-- `world/wall-hosts.js`: the label's place clear of the names and markers (`worldPlacesUnder`, shared with `gbAvoid`); the sprite
-  cover drawn state. `world/labels.js` (or markers): `worldPlacesUnder(rect)`.
-- `tools/fixtures.js` + `assets/fixtures/carriage_cover.png`: the carriage fixture's cover patch.
-- `world/wall-scene.js`: the thin code cracks (1-2 px at phone size, a light edge); the asset cracks from `hero/H2c/` (B).
-- Tests: test12s [heroes] [proto] [credits]; test12t [flow60] deterministic (the look drawn at a set time, never a wait), mm_sprite;
-  `mm_glb` (the GLB as the fall's default), `mm_review` (the label clear), `tw_quake` (the asset cracks / the thin twin).
+- `world/route-plan.js` (new, pure, Node-testable; Unity `WallRoute`, `RouteStop`, `WallRouteBuilder.FromPlaces`, `VisitPlanner`,
+  `StopTrimRule`): `ROUTE_WHO` (azu plays; ordered / open declared "later"), `ROUTE_PACE` (Quick and Classic: a stop's telling at
+  most, a link's walk; study §5.2's starting values), `routeFromPlaces` (T2: the places with a card, one stop per card, the card's own
+  place first, left to right), `routeStopTrim` (the tags first, then the budget: whole steps in order, the stop's show always kept, the
+  last one cut at a sentence end), `routePlan` (each stop's budget and planned seconds, the links, the total), `routeLinkDir`.
+- `world/wall-route.js` (new; Unity `RouteRunner` over `WorldTourController`, `RouteLink`): `D.wall.routes` (the automatic "A tour of
+  the wall"), the runner (a stop = the built world tour with its budget, entry and exit; the link beat: the next place named on the
+  edge pointer, Azu walking along the ledge, the balloon moving to it; the end: What next?), the jump (the Mini's Stops and the route's
+  list), Explore › Tours' row, Experiences › 6.1 Routes (list node, the automatic row, stops' budgets passive per length, Who leads),
+  the voice lines (links, start, end, the cut lines).
+- `world/world-tour.js`: two named points: `wt.holds` (a route's link keeps the balloon and Azu between two stops), `wt.title` / the
+  dock's name (the link's "Next along the wall: …"); the look-back lines for every place a tour plays on.
+- `mascot/walk.js`: `azWallStand`'s walk (Azu walks along the ledge to a new spot, a step bob; RM a cut).
+- `core/content.js` / `world/places.js`: call 118 d, three of W's stand-ins carry the Torreão's, the square's and the Tagus's cards.
+- `editor/tree.js`: 6.1 built (list node "Routes"); `EDITOR_INDEX.md` change proposed to the Architect (report).
+- `world/route-scenes.js` (new, Lab only): the console scene `wt_route`.
+- D: `media/make.js` (Download through `claude.use("downloads")`), `media/model.js` (the model's Reconstruction label avoids the names),
+  `tests/test12b.js` [ready] to call 117 b.
+- Tests: `tests/test12u.js` (Node: planner and route record, MUTATE), `tests/test12v.js` (the runner by real taps, MUTATE).
 
 ## Steps
-- [x] A  heroes approved (records, fall default, budget), "prototype" rights, the published check, credits (How we know, credits page)
-- [x] C  publish.py stages the hero files (GLB as .glb.js in stage_hero/); size and count
-- [x] D1 test12t [flow60] deterministic
-- [x] D2 the label clear of the name and the marker
-- [x] D3 the carriage fixture's cover patch (+ mm_sprite)
-- [x] D4 test12r's ✦ case with the heroes on
-- [x] B  thin code cracks; the H2c asset (READY arrived: mask + reveal map, a WebGL host, max-tap hairlines); H2 re-export wired (3.27 s, its RGBA cover patch)
-- [x] E  console scenes (mm_glb, tw_quake), tests alone (test12t x3, 12s, 12q, 12r, 12p, 12o, 11l), prints cracks.png, heroes2.png
-- [x] maps, merge plan "P9.4 done", this tracker
+- [x] A1 route record + automatic tour (route-plan.js, D.wall.routes, cards on the stand-ins)
+- [x] A2 planner + stop trim (Quick, Classic)
+- [x] B  runner: stops via the world tour (budget, entry, exit), links (pointer, walk, balloon), card at each stop, end, jump
+- [x] C  Experiences › 6.1 Routes, Explore › Tours row
+- [x] D1 Download via downloads; D2 model label avoid; D3 test12b [ready]
+- [x] E1 test12u (Node) + MUTATE; E2 wt_route scene; E3 test12v + MUTATE; reruns alone (test12v, test12p x2, test12q, test12r, test12t, test11l)
+- [x] E4 print p100/cap/route_link.png; E5 new lines registered
+- [x] maps (PROTOTYPE_STRUCTURE, STATE_MAP, SCREENS_MAP, tests/README), merge plan "P10.0 done", this tracker
 
 ## Results
-- test12s all pass (MUTATE 6 checks red); test12t 20/0 x3 (runs 3-5; runs 1-2 red on the takes' rights, expected value now `prototype`); test12q 26/0; test12r 12/0; test12p 25/0; test12o 9/0; test11l 7/0 after a re-record (#faces, #media only).
-- Console: mm_glb, mm_review, mm_sprite, tw_quake (asset cracks), tw_quake_calm pass. Stage: hero 14 files 6.63 MB, total 161 files 117.6 MB, 2 publishes; the staged copy loads the GLB script and every hero picture.
-- Prints: p94/cap/cracks.png, p94/cap/heroes2.png.
+- build at 0 (every check). Node: test12u 16/16, MUTATE order / show / cut / pace each red. test12b's Node part ([ready], [still]) green,
+  MUTATE ready / still red.
+- Console: wt_route PASS (21 s).
+- Look: p100/look/s1-s6 (the stop, the link's docked pointer, the list, Explore); fixed: the pointer's lead over the name (was one cut
+  line), the list's panel inside the phone, the pill off the model and its label, the model's label hidden off the screen, Azu off
+  the edge pointers.
+- Tests alone: test12v 23/0 (twice), MUTATE budget / pointer / walk / jump each red alone (link red in MUTATE=1); test12t green with
+  [download] (MUTATE download red); test12p green x3 (one earlier red on tw_away's timing, then green twice); test12q green (its [lines]
+  held to every place a tour plays on); test12r green (an earlier [flip] red did not repeat); test11l re-recorded (#away, #tapbtns) and
+  green; test10x, test10y green.
+- test12b: [ready] (tree, call 117 b) green; [records] and the page's [ready] red at HEAD too (a copy of 6dab30b on 8644: P9.2-P9.3's
+  data, not this round's); [label] pointer vs the model's band fixed in world/pointing.js.
+- Print: p100/cap/route_link.png.
+

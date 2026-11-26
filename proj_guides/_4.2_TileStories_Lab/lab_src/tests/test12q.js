@@ -21,7 +21,7 @@
 //          rebuilding still follows (in Fun's run, muted: every sound silent and why); Fun on a Quick visit (the region, the gentle
 //          version, no river, no fire, its gaiola placeholder); Calm (five stills, no pulses); Reduce Motion on a tier 1 phone (the
 //          region, four stills, no pulses).
-// [lines]  the line registry lists the look-back lines, the scene's notice, offer (each visit's length), quiet and rebuilding lines
+// [lines]  the line registry lists the look-back lines (left and right for every place a tour plays on: round P10.0, the five with a card), the scene's notice, offer (each visit's length), quiet and rebuilding lines
 //          for each audience, and the tile's ask, EN and PT.
 // [editor] the rows at their nodes: 1.5 During a tour, 3.1 the scene's foldout (For this visit, each part's seconds per length, each
 //          sound's clip and volume), 3.3.5 Points at the content, 3.3.8 a step's On the wall with its versions; each declares its demo;
@@ -186,9 +186,9 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
   await put();
 
   // ---------- [lines] ----------
-  const ln = await J('(function(){var L=voiceLines(),has=function(o,re,l){return L.filter(function(x){return x.owner===o&&x.lang===l&&re.test(x.text)}).length};return["en","pt"].map(function(l){return{look:has("world/world-tour",/./,l),offer:has("world/wall-scene",/40|20|60/,l),scene:has("world/wall-scene",/./,l),flip:has("world/world-stage",/./,l)}})})()');
+  const ln = await J('(function(){var L=voiceLines(),has=function(o,re,l){return L.filter(function(x){return x.owner===o&&x.lang===l&&re.test(x.text)}).length};return["en","pt"].map(function(l){return{places:D.wall.pois.filter(function(p){return p.card&&!p.soon}).length,look:has("world/world-tour",/./,l),offer:has("world/wall-scene",/40|20|60/,l),scene:has("world/wall-scene",/./,l),flip:has("world/world-stage",/./,l)}})})()');
   ok('[lines] the registry: the look-back lines, the scene\'s notice, offer (each visit\'s length, each audience), quiet, rebuilding and the offer\'s two rungs, the tile\'s three lines, EN and PT',
-    ln.every(x => x.look === 2 && x.offer >= 6 && x.scene >= 16 && x.flip === 3), ln);
+    ln.every(x => x.places === 5 && x.look === 2 * x.places && x.offer >= 6 && x.scene >= 16 && x.flip === 3), ln);
 
   // ---------- [editor] ----------
   const ed1 = await J('(function(){var out={};[["app","pol:fx"],["places","wall:onwall"]].forEach(function(t){ui.tab=t[0];ui.level=9;ui.op={};ui.op[t[1]]=true;ui.op["wsc:quake1755"]=true;renderEditor();var f=ed.querySelector(\'[data-fo="\'+t[1]+\'"]\');out[t[1]]=f?[].map.call(f.querySelectorAll(".row"),function(r){return r.querySelector("label")?r.querySelector("label").textContent:""}):null});' +

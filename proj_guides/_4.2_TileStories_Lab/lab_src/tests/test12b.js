@@ -5,36 +5,52 @@
 //          path outside the records and the look assets); every picture the phone draws on the card is a record's file.
 // [label]  every reconstruction on the card shows its Reconstruction label (Before and After's Then picture, the gallery's, the 3D
 //          model's frame) and the wall's standing model shows its own, in Premium and Playful, light and dark, each tappable (44 px);
-//          a real tap opens How we know with the record's evidence, How sure are we on demand (a real tap), Close (a real tap) closes it.
+//          a real tap opens How we know with the record's evidence, How sure are we on demand (a real tap), Close (a real tap) closes it;
+//          round P10.0: the standing model's label sits centred over its top when that is clear, else takes the wall labels' spot rule
+//          (a spot round its box that covers no place's name nor marker), never over the Twin-tower church's name as the phone pans along the palace, and hidden while the model is off the
+//          screen.
 // [ready]  an unapproved record in a pack shows on Library › 5.1's Ready for visitors line; a real click on its Review › Approved takes
 //          it off (one Undo step puts it back); tools/media_check.js warns in the Lab (exit 0) and fails a published build (exit 1),
-//          naming the record; with every record approved the published build passes.
+//          naming the record; the tree's published build refuses exactly the records made for the prototype only (call 117 b: the
+//          CC BY-SA photos' records, each named), and with them taken out (a copy) it passes; the copies that prove a rule start from
+//          that clean copy, so each fails for its own reason only.
 // [still]  a moving record (the model) without a still fails the published build and shows on the Ready line.
 // [ontap]  On tap on the Ribeira Palace (8 buttons): the row wraps, Story, Tour, Ask and Save on top, the four media buttons below, every
 //          button inside the phone and 44 px or more, no sideways scroll; a place with fewer buttons keeps one row.
 // [focus]  a real click on a picture on Places › 3.3.7 › the Gallery's foldout (its pictures, since P6.5) sets its focus point (the record's); One at a time crops the picture with
 //          that point in view (the portrait print in a landscape frame: the point's place in the frame measured).
-// MUTATE=1 (or a list: records, label, ready, still, ontap, focus): a block names a file; the label pass never runs; the check ignores the
-//   review state; the check ignores the still; the rows never wrap; the crop ignores the focus point. Each turns its section red.
+// MUTATE=1 (or a list: records, label, ready, still, ontap, focus, spot): a block names a file; the label pass never runs; the check
+//   ignores the review state; the check ignores the still; the rows never wrap; the crop ignores the focus point; the model's label is
+//   centred over its top again. Each turns its section red.
 const { chromium, labUrl } = require('./pw');
 const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
 const LAB = path.join(__dirname, '..');
 (async () => {
   let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
-  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['records', 'label', 'ready', 'still', 'ontap', 'focus'] : process.env.MUTATE.split(',')) : [];
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['records', 'label', 'ready', 'still', 'ontap', 'focus', 'spot'] : process.env.MUTATE.split(',')) : [];
 
   // ---------- [ready] and [still], in Node: the build's own check, on the tree and on copies ----------
   const check = (src, stage) => spawnSync('node', [path.join(LAB, 'tools', 'media_check.js')], { env: Object.assign({}, process.env, { MEDIA_SRC: src, MEDIA_STAGE: stage || '' }), encoding: 'utf8' });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'p53-')), copy = (name, mut) => { fs.mkdirSync(path.join(tmp, name, 'core'), { recursive: true });
     ['state.js', 'media.js'].forEach(f => { let s = fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'); if (f === 'media.js') { if (MUT.includes('ready')) s = s.replace('if(r.review!=="approved")', 'if(false)'); if (MUT.includes('still')) s = s.replace('if(r.moves&&!mediaRec(r.still))', 'if(false)'); if (mut) s = mut(s) } fs.writeFileSync(path.join(tmp, name, 'core', f), s) });
     return path.join(tmp, name) };
-  // the tree's records are all approved (call 64 a): the check is proven on a copy where the test sets the stand-in model In review itself
-  const tree = check(path.join(LAB, 'src'), 'published');
-  ok('[ready] the tree: every record approved, the published build passes (exit 0, "0 not ready")', tree.status === 0 && / 0 not ready for visitors/.test(tree.stdout), tree.stdout.trim());
-  const unap = copy('unapproved', s => s.replace('tier:"showcase",review:"approved",moves:true', 'tier:"showcase",review:"review",moves:true')), lab = check(unap, ''), pub = check(unap, 'published');
+  // call 117 b: the tree's published build refuses the records made for the prototype only that a pack holds (the page's own rule,
+  // mediaProtoOnly; a record in no pack is never a problem), each named, and nothing else; taken out (a copy), it passes. The other copies start from that clean copy (the check is proven on a copy
+  // where the test sets the stand-in model In review itself)
+  const vm = require('vm'), cx = { console, on() {}, emit() {}, pipe(n, v) { return v }, T(en, pt) { return { en, pt } }, ph: null, ed: null }; vm.createContext(cx);
+  ['state.js', 'media.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(LAB, 'src', 'core', f), 'utf8'), cx));
+  const proto = vm.runInContext('D.media.filter(function(r){return r.tier!=="none"&&mediaProtoOnly(r)}).map(function(r){return r.name})', cx);
+  const tree = check(path.join(LAB, 'src'), 'published'), fails0 = tree.stdout.split('\n').filter(l => /^FAIL media: /.test(l) && !/ not ready for visitors/.test(l));
+  ok('[ready] the tree: the published build refuses the records made for the prototype only (exit 1), each named, and nothing else (call 117 b)',
+    tree.status === 1 && proto.length > 0 && proto.every(n => fails0.some(l => l === 'FAIL media: ' + n + ': made from inputs for the prototype only (an open licence the shipped wall does not use: the museum\'s own photos replace them)')) &&
+    fails0.every(l => proto.some(n => l.indexOf('FAIL media: ' + n + ': ') === 0)), { status: tree.status, proto, fails: fails0 });
+  const NOPROTO = '\nD.media=D.media.filter(function(r){return!mediaProtoOnly(r)});';
+  const clean = check(copy('noproto', s => s + NOPROTO), 'published');
+  ok('[ready] with them taken out (a copy) the published build passes (exit 0, "0 not ready")', clean.status === 0 && / 0 not ready for visitors/.test(clean.stdout), clean.stdout.trim());
+  const unap = copy('unapproved', s => s.replace('tier:"showcase",review:"approved",moves:true', 'tier:"showcase",review:"review",moves:true') + NOPROTO), lab = check(unap, ''), pub = check(unap, 'published');
   ok('[ready] the stand-in model set In review (a copy): the Lab warns (exit 0), a published build fails (exit 1), naming the record not approved',
     lab.status === 0 && /^warn media: Azulejo arch \(a stand-in\): In review, not approved/m.test(lab.stdout) && pub.status === 1 && /^FAIL media: Azulejo arch \(a stand-in\): In review, not approved/m.test(pub.stdout), [lab.status, pub.status, pub.stdout.trim().split('\n')]);
-  const noStill = check(copy('nostill', s => s.replace('moves:true,still:"media:azulejo_arch_still"', 'moves:true,still:""')), 'published');
+  const noStill = check(copy('nostill', s => s.replace('moves:true,still:"media:azulejo_arch_still"', 'moves:true,still:""') + NOPROTO), 'published');
   ok('[still] a moving record without a still (the model, every record approved) fails the published build, named', noStill.status === 1 && /FAIL media: Azulejo arch \(a stand-in\): it moves, and has no still/.test(noStill.stdout), noStill.stdout.trim().split('\n')[0]);
   fs.rmSync(tmp, { recursive: true, force: true });
 
@@ -101,6 +117,16 @@ const LAB = path.join(__dirname, '..');
     'return WORLD.placed.filter(function(l){return!l.hidden&&!l.off&&hit(l.x,l.y,l.w,l.h)}).map(function(l){return l.text}).concat([].filter.call(ph.querySelectorAll(".mn-ptr:not([hidden])"),function(e){var b=e.getBoundingClientRect();return b.width&&b.left<r.right&&b.right>r.left&&b.top<r.bottom&&b.bottom>T}).map(function(e){return"pointer: "+e.textContent}))})()');
   ok('[label] the wall\'s standing model (a reconstruction) shows its label, on top; a real tap opens How we know on the model\'s record', wl && wl.top && wl2 === 'azulejo_arch', { wl, wl2 });
   ok('[label] the wall\'s labels and edge pointers keep clear of the standing model and its label (2.5: its box joins the placement)', Array.isArray(clear) && clear.length === 0, clear);
+  // round P10.0: the model's label by the wall labels' spot rule, as the phone pans along the palace (a route's framing, zoom 1.1)
+  if (MUT.includes('spot')) { await R('modelLabelSpot=function(id,el,box){var P=worldToScreen((box.x0+box.x1)/2,box.y0),w=120;el.style.left=Math.max(16,Math.min(ph.offsetWidth-16-w,P.x-w/2)).toFixed(0)+"px";el.style.top=P.y.toFixed(0)+"px"};if(WH.labelAt)delete WH.labelAt["m3d:ribeira_palace"];""'); console.log('MUTATION: the model\'s label centred over its top again'); }
+  const spot = [];
+  for (const x of [0.55, 0.6, 0.65, 0.7, 0.75, 0.8]) {
+    await R('ui.camZoom=1.1;ui.camX=' + x + ';var _p=placeById("ribeira_palace"),_g=camGeom();ui.camY=Math.max(0,Math.min(1,(_p.pos.y/D.wall.plane.h*_g.dh-_g.H*0.42)/(_g.dh-_g.H)));camTurn(0,0,0);renderPhone(false);""'); await W(500);
+    spot.push(await J('(function(){var a=WH.labelAt&&WH.labelAt["m3d:ribeira_palace"],l=ph.querySelector("[data-m3dlabel] .ts-recon"),cv=ph.querySelector("[data-m3dwall]");if(!l||!cv)return null;var r=phRect(l),c=phRect(cv),tw=(WORLD.placed||[]).filter(function(q){return q.id==="twin_tower_church"&&!q.hidden})[0],' +
+      'over=!!tw&&r.l<tw.x+tw.w&&tw.x<r.l+r.w&&r.t<tw.y+tw.h&&tw.y<r.t+r.h,on=c.l+c.w>0&&c.l<ph.offsetWidth;return{x:' + x + ',at:a?a.at:null,hits:a?a.hits:null,over:over,shown:getComputedStyle(l.parentNode).visibility!=="hidden",on:on}})()'));
+  }
+  ok('[label] round P10.0: the model\'s label takes the spot rule at every framing along the palace (a spot round its box, no place\'s name nor marker under it when one is clear), never over the Twin-tower church\'s name; shown only while the model is on the screen',
+    spot.every(s => s && (!s.on || (s.at && Array.isArray(s.hits) && !s.over && s.shown)) && (s.on || !s.shown)) && spot.some(s => s && s.on), spot);
 
   // ---------- [ready], on the page: the Library's line, a real click on Review › Approved, Undo ----------
   const ri = await R('D.media.findIndex(function(r){return r.id==="azulejo_arch"})');

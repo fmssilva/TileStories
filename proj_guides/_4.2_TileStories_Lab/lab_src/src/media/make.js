@@ -112,7 +112,7 @@ function mkFlow(where){var m=ui.mk;if(!m||(m.use||"")!==(where||""))return"";var
       mkJobHtml()+'</div>'},where?4:3)}
 /* the job card just written, and its result: Add the files, the takes, Review on the wall, Approve */
 function mkJobHtml(){var j=D.authoring.jobs.filter(function(x){return x.id===ui.mkJob})[0];if(!j)return"";var ts=mkTakes(j.id),R=ui.mkReview;
-  return'<div class="mm-job" data-mkjob="'+esc(j.id)+'">'+jsonBox("Job card · "+j.id,j)+'<div class="btnrow"><button class="ubtn sm" type="button" data-mkcopy="1">Copy</button> <button class="ubtn sm" type="button" data-mkdown="1">Download</button></div>'+
+  return'<div class="mm-job" data-mkjob="'+esc(j.id)+'">'+jsonBox("Job card · "+j.id,j)+'<div class="btnrow"><button class="ubtn sm" type="button" data-mkcopy="1">Copy</button> <button class="ubtn sm" type="button" data-mkdown="1">Download</button>'+(ui.mkSaved&&ui.mkSaved.id===j.id?' <span class="uses" data-mksaved="1">'+esc(ui.mkSaved.line)+'</span>':"")+'</div>'+
     row("Add the files",kInput("file",'accept=".json,application/json" data-mkfiles="'+esc(j.id)+'"'),"The Architect's result for this job (a JSON naming each take's file and its auto-checks): each take becomes a Draft record of the Library, made by this job.")+
     (ts.length?'<div class="sub2">The takes <span class="sub">· '+ts.length+', on the wall one at a time or side by side</span></div>'+ts.map(function(r,i){var on=R&&R.take===r.id,lab=MEDIA_LABEL_WORDS[mediaLabel(r)];
       return row("Take "+(i+1),'<span class="mm-chips">'+mkChips(r.qa).map(function(c){return'<span class="chip'+(c[1]?"":" warn")+'">'+esc(c[0])+'</span>'}).join("")+'</span> <span class="uses">'+esc(mediaWord(MEDIA_REVIEW,r.review)+(r.review==="approved"?" · "+lab:""))+'</span>'+
@@ -140,11 +140,18 @@ ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest
   if(d.mkgo&&ui.mk){var s=mkState();if(!s.quote||s.quote.over||!s.allowed.ok)return;var j=mkJobOf(s,ui.mk);D.authoring.jobs.push(j);ui.mkJob=j.id;emit("make.job",j);renderEditor();return}
   var j0=D.authoring.jobs.filter(function(x){return x.id===ui.mkJob})[0];
   if(d.mkcopy&&j0){try{navigator.clipboard.writeText(JSON.stringify(j0,null,2))}catch(x){}ui.mkCopied=j0.id;return}
-  if(d.mkdown&&j0){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(j0,null,2)],{type:"application/json"}));a.download=j0.id+".json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);return}
+  if(d.mkdown&&j0){mkDownload(j0);return}
   if(d.mkview){var u=j0&&mkUseOf(j0);ui.mkReview={use:u?u.id:"",take:d.mkview,side:!!(ui.mkReview&&ui.mkReview.side),job:j0?j0.id:""};mkShowOnWall(j0);renderEditor();return}
   if(d.mkside&&j0){var u2=mkUseOf(j0),R=ui.mkReview||{use:u2?u2.id:"",take:(mkTakes(j0.id)[0]||{}).id||"",job:j0.id};R.side=!R.side;ui.mkReview=R;mkShowOnWall(j0);renderEditor();return}
   if(d.mktwin&&j0){var u3=mkUseOf(j0);ui.mkReview={use:u3?u3.id:"",take:"",side:false,job:j0.id};mkShowOnWall(j0);renderEditor();return}
   if(d.mkok){mkApprove(d.mkok);renderAll(true)}},true);
+/* the job card's Download (round P10.0): in the published Lab the viewer blocks a plain download, so the page asks for the viewer's
+   own save (the artifact capability downloads: claude.use("downloads"), save({filename, data}): the viewer confirms it); locally,
+   and wherever that is not offered, the plain download. What happened is said beside the button (a refusal too: Copy stays) */
+var MK_DL=null;(window.claude&&window.claude.use?window.claude.use("downloads"):Promise.resolve(null)).then(function(x){MK_DL=x}).catch(function(){});
+function mkDownload(j){var name=j.id+".json",data=JSON.stringify(j,null,2),said=function(line){ui.mkSaved={id:j.id,line:line};renderEditor()};
+  if(MK_DL&&MK_DL.save){MK_DL.save({filename:name,data:data}).then(function(){said("Saved through the viewer: "+name)}).catch(function(e){said((e&&e.code==="declined"?"Not saved (declined)":"Not saved here ("+(e&&e.code||"unavailable")+")")+": Copy still works")});return}
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);said("Downloaded: "+name)}
 /* the phone on the wall at the job's region (the review plays there) */
 function mkShowOnWall(j){if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});var b=j&&j.crop&&j.crop.box;if(b){ui.camZoom=Math.max(1.2,Math.min(3,1.6*D.wall.plane.w/((b[2]-b[0])*4)));var g=camGeom();
   ui.camX=Math.max(0,Math.min(1,(g.W/2-(b[0]+b[2])/2/D.wall.plane.w*g.dw)/(g.W-g.dw)));ui.camY=Math.max(0,Math.min(1,(g.H/2-(b[1]+b[3])/2/D.wall.plane.h*g.dh)/(g.H-g.dh)))}renderPhone(false);worldKick()}

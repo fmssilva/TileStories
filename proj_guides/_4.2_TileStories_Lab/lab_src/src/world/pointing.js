@@ -5,12 +5,13 @@
    turn; the category filter leaves the others out. The pointers stay inside the screen, clear of the search and the action bar, and
    never on one another (they slide along their edge). Unity: the pointer layer on the main screen (UI/Screen/Main). */
 D.app.pointing={others:"top",max:3,look:"chip",how_far:"off"};
-/* the places off the screen, ranked, each with its screen point (px; behind the phone: far off in its direction) */
+/* the places off the screen, ranked, each with its screen point (px; behind the phone: far off in its direction); a feature may take
+   one out (pointers.list: a route's link names its next place on the tour's own edge pointer, world/wall-route.js) */
 function pointersList(){var P=D.app.pointing,W=ph.offsetWidth,H=ph.offsetHeight;if(P.others==="off"||LAB.wall!=="lisbon")return[];
   var lv=function(p){var i=D.wall.levels.indexOf(placeLevel(p));return i<0?9:i};
   var out=D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())&&mainCatOk(p)}).map(function(p){var s=worldToScreen(p.pos.x,p.pos.y);return{p:p,s:s,d:Math.hypot(s.x-W/2,s.y-H/2)}})
     .filter(function(o){return o.s.behind||o.s.x<0||o.s.x>W||o.s.y<0||o.s.y>H});
-  out.sort(function(a,b){return lv(a.p)-lv(b.p)||a.d-b.d});return P.others==="top"?out.slice(0,Math.max(1,+P.max||1)):out}
+  out.sort(function(a,b){return lv(a.p)-lv(b.p)||a.d-b.d});out=pipe("pointers.list",out);return P.others==="top"?out.slice(0,Math.max(1,+P.max||1)):out}
 /* how far to turn the phone: the angle from the screen's centre (W's degrees) */
 function pointerFar(o){var W=ph.offsetWidth,H=ph.offsetHeight;return fmtNum(Math.round(Math.atan(o.d/camFocal())*180/Math.PI))+"°"}
 /* where a ray from the screen's centre to an off-screen point leaves the screen (a margin inside it), and its angle */
@@ -29,7 +30,12 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
     /* a model standing on the wall and its label: a pointer that meets them goes over them (under them when there is no room above; call
        62 d), then slides off the pointers before it. The tour balloon is no obstacle (call 113 c): during a world tour the other places'
        pointers stay at their edge, dimmed like their markers (world/world-tour.css), and may pass under the balloon */
-    models=[].map.call(ph.querySelectorAll("[data-m3dwall],[data-m3dlabel] .ts-recon"),function(e){var r=e.getBoundingClientRect();return{l:(r.left-pr.left)/q,r:(r.right-pr.left)/q,t:(r.top-pr.top)/q,b:(r.bottom-pr.top)/q}}).filter(function(r){return r.r>r.l}),placed=[];
+    rb=function(e){var r=e.getBoundingClientRect();return{l:(r.left-pr.left)/q,r:(r.right-pr.left)/q,t:(r.top-pr.top)/q,b:(r.bottom-pr.top)/q}},
+    /* round P10.0: a model's box with its label's band over it (a touch target high, as world/labels.js's modelWallBoxes: 2.5, its box
+       joins the placement), its label wherever the spot rule put it */
+    band=parseFloat(themeVar("--ts-touch-target"))||44,
+    models=[].map.call(ph.querySelectorAll("[data-m3dwall]"),function(e){var m=rb(e);m.t-=band;return m})
+      .concat([].map.call(ph.querySelectorAll("[data-m3dlabel] .ts-recon"),rb)).filter(function(r){return r.r>r.l}),placed=[];
   ps.sort(function(a,b){return parseFloat(a.style.top)-parseFloat(b.style.top)}).forEach(function(el){var h=el.offsetHeight,w=el.offsetWidth,x=parseFloat(el.style.left),y=parseFloat(el.style.top),
       W=ph.offsetWidth,m=gap,left=el.classList.contains("at-l")?x:el.classList.contains("at-r")?x-w:x-w/2;
     left=Math.max(m,Math.min(W-m-w,left));y=Math.max(t0+h/2,Math.min(b0-h/2,y));

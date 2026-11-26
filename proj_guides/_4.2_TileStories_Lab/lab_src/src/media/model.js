@@ -156,10 +156,18 @@ function modelWallPlace(){var on=worldOn()&&ui.view==="main"&&ui.stop!=="full",k
     /* a reconstruction standing on the wall shows its label over the top of its box (P5.3: every reconstruction; its tap, How we know) */
     var rec=mediaRec(m.cfg.model),lb=ph.querySelector('[data-m3dlabel="'+w.p.id+'"]');
     if(mediaIsRecon(rec)){if(!lb){scr.insertAdjacentHTML("beforebegin",'<div class="ts-model-wall__label" data-m3dlabel="'+w.p.id+'">'+compHtml("recon",{id:rec.id,ai:mediaLabel(rec)==="reconstruction-ai"})+'</div>');lb=ph.querySelector('[data-m3dlabel="'+w.p.id+'"]')}
-      /* centred over the model's top, inside the phone's side margins (its own width, measured) */
-      var lw=lb.firstChild.offsetWidth||0,mg=parseFloat(themeVar("--ts-space-4"))||16;lb.style.left=Math.max(mg,Math.min(ph.offsetWidth-mg-lw,s.x-lw/2)).toFixed(0)+"px";lb.style.top=(s.y-hpx).toFixed(1)+"px"}else if(lb)lb.remove()});
+      var hu=hpx*pl.w/g.dw;modelLabelSpot("m3d:"+w.p.id,lb,{x0:w.p.pos.x-hu/2,y0:w.p.pos.y-hu,x1:w.p.pos.x+hu/2,y1:w.p.pos.y});
+      // a model off the screen keeps no label pinned at the screen's edge
+      lb.style.visibility=s.x+hpx/2<0||s.x-hpx/2>ph.offsetWidth||s.y<0||s.y-hpx>ph.offsetHeight?"hidden":""}else if(lb)lb.remove()});
   ph.querySelectorAll("[data-m3dwall],[data-m3dlabel]").forEach(function(cv){if(!keep[cv.dataset.m3dwall||cv.dataset.m3dlabel])cv.remove()});
   Object.keys(keep).forEach(function(id){modelWallPaint(null,id)})}
+/* the model's Reconstruction label's spot (round P10.0, P9.4's fix): centred over the model's top, in its band, when that covers no
+   place's name nor marker; else the wall labels' spot rule (world/wall-hosts.js whLabelSpot: round the model's box, the first spot
+   clear of the names and markers), so it never sits under the Twin-tower church's name. WH.labelAt says where. Unity: the label's
+   anchor rule over the markers' screen rects */
+function modelLabelSpot(id,el,box){var P=worldToScreen((box.x0+box.x1)/2,box.y0),w=(el.firstChild&&el.firstChild.offsetWidth)||120,h=(el.firstChild&&el.firstChild.offsetHeight)||28,
+    mg=parseFloat(themeVar("--ts-space-4"))||16,x=Math.max(mg,Math.min(ph.offsetWidth-mg-w,P.x-w/2)),y=P.y,hits=worldPlacesUnder({l:x,t:y,w:w,h:h},2);
+  if(hits.length){whLabelSpot(id,el,box);return}el.style.left=x.toFixed(0)+"px";el.style.top=y.toFixed(1)+"px";WH.labelAt=WH.labelAt||{};WH.labelAt[id]={at:"above-centre",hits:[]}}
 /* draw the wall's models (one block's, one place's, or all); the rise runs its frames, then the model stands */
 function modelWallPaint(key,placeId){if(isSelfTest())return;ph.querySelectorAll("[data-m3dwall]").forEach(function(cv){var id=cv.dataset.m3dwall,m=modelWallOf(id);if(!m||placeId&&id!==placeId||key&&m.cfg.key!==key)return;
   var R=modelWallRise(id,m),t=(performance.now()-R.t0)/1000,f=R.how==="rise"?modelRiseAt(t,R.d):1;cv.style.opacity=R.how==="fade"?String(modelRiseAt(t,R.d)):"";R.f=R.how==="fade"?modelRiseAt(t,R.d):f;

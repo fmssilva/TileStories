@@ -1,8 +1,8 @@
 /* Explore: the app's list of what there is to see (merge P4.2, call 14; W's Explore sections on B's rows), and the non-AR path
    (.clinerules/30-ui-content.md: every core feature works without the camera). Its sections, each an option of App › Screens ›
    Explore menu (D.app.explore): Places (every place on the wall, call 55 c, in the wall's order: a tap opens its card, a place not ready
-   carries its Coming soon badge and opens its Coming soon state; on a Lab wall its points with a card) and Tours (each place's
-   guided tour, a tap opens its card with the tour playing); Games and Moments come with what they open (Experiences, P4.3), and a wall-only feature (Ask about the view) is hidden without the camera. One search field filters the places and tours;
+   carries its Coming soon badge and opens its Coming soon state; on a Lab wall its points with a card) and Tours (the wall's routes
+   first, round P10.0: "A tour of the wall", world/wall-route.js; then each place's guided tour, a tap opens its card with the tour playing); Games and Moments come with what they open (Experiences, P4.3), and a wall-only feature (Ask about the view) is hidden without the camera. One search field filters the places and tours;
    with the camera, a question no place answers goes to Ask about the view. It is reached from the action bar (screen/main.js) and,
    without the camera, it is the app's home.
    The camera: cameraOn() is the phone's camera, on and allowed (Unity: the AR session's availability and the camera permission);
@@ -21,9 +21,11 @@ function xpMatch(name){var q=ui.xpQ.trim().toLowerCase();return!q||name.toLowerC
 /* the wall's places, each a row: its picture, its name, its category, Coming soon's badge when it is not ready */
 function xpPlaceRows(){return D.wall.pois.filter(function(p){return scopeShown(p,scopeNow())}).map(function(p,i){var nm=L(p.name);if(!xpMatch(nm))return null;
   return{lead:{crop:tapPicture(p)},title:fmtNum(i+1)+". "+nm,line:L(wallCat(p).name),lineIcon:wallCat(p).symbol,trail:{badge:p.soon?compHtml("badge",{text:TXT("tap_soon")}):"",chev:1},attrs:' data-xpplace="'+p.id+'" tabindex="0"'}}).filter(Boolean)}
-function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size"))||64,E=D.app.explore,rows=function(kind){if(kind==="place"&&LAB.wall==="lisbon")return xpPlaceRows();return ps.map(function(p,i){var h=pointOf(p.id).hero||{},nm=L(h.title||p.name);if(!xpMatch(nm))return null;
+function exploreScreen(){var ps=poiList(),B=parseFloat(themeVar("--ts-thumb-size"))||64,E=D.app.explore,rows=function(kind){if(kind==="place"&&LAB.wall==="lisbon")return xpPlaceRows();var out=ps.map(function(p,i){var h=pointOf(p.id).hero||{},nm=L(h.title||p.name);if(!xpMatch(nm))return null;
     return kind==="tour"?{lead:{icon:"tour"},title:nameIn(TXT("explore_tour"),"{0}",nm),line:TXT("explore_tour_line"),trail:{chev:1},attrs:' data-xptour="'+p.id+'" tabindex="0"'}:
-      {lead:{crop:teThumb(p.id,B)},title:fmtNum(i+1)+". "+nm,line:L(h.eyebrow||""),trail:{chev:1},attrs:' data-xpopen="'+p.id+'" tabindex="0"'}}).filter(Boolean)},
+      {lead:{crop:teThumb(p.id,B)},title:fmtNum(i+1)+". "+nm,line:L(h.eyebrow||""),trail:{chev:1},attrs:' data-xpopen="'+p.id+'" tabindex="0"'}}).filter(Boolean);
+    /* Tours: the wall's routes first (explore.tourRows: world/wall-route.js, "A tour of the wall"), then each place's own tour */
+    return kind==="tour"?pipe("explore.tourRows",out,xpMatch):out},
     sec=function(on,word,kind){if(!on)return"";var r=rows(kind);return r.length?'<section class="xp-sec" data-xpsec="'+kind+'"><b class="'+compCls("type",["eyebrow"])+'">'+TXH(word)+'</b>'+compHtml("list",{rows:r})+'</section>':""},
     q=ui.xpQ.trim(),ask=q&&cameraOn()?'<section class="xp-sec" data-xpsec="ask">'+compHtml("list",{rows:[{lead:{icon:"spark"},title:nameIn(TXT("main_ask_q"),"{0}",q),line:TXT("main_ask_line"),attrs:' data-xpask="1" tabindex="0"'}]})+'</section>':"";
   return'<div class="xp"><div class="xp-h"><div><b class="'+compCls("type",["display"])+'">'+TXH("explore_title")+'</b><small class="'+compCls("type",["caption"])+'">'+TXH("explore_line")+'</small></div>'+
