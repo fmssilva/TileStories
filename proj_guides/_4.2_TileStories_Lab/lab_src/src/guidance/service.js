@@ -90,7 +90,7 @@ function gdContext(){var t=-Infinity,mv=G.gd.movedAt,wa=G.gd.wallAt,st=ph.queryS
   var onCard=gdOnCard(),mo=G.gd.moment||null;
   return Object.assign(gdCtxBase(),{scrollAt:G.gd.scrollAt,onCard:onCard,cues:onCard?cueTargets(mo==="open"):{},moment:mo,
     demo:!!G.gd.demo,showing:G.gd.cur?G.gd.cur.item.label:gdTryPlaying()?"Show me ("+gdTryWord(gdTryItem(G.gd.tryShow.id)||{teaches:""})+")":null,
-    remark:ph.querySelector(".azbub")?"The mascot's bubble":null,route:typeof rtLeading==="function"&&rtLeading()?"a route the visitor leads (as a tour)":null,
+    remark:ph.querySelector(".azbub")?"The mascot's bubble":null,route:typeof rtLeading==="function"&&rtLeading()?"a route the visitor leads (as a tour)":typeof wlOn==="function"&&wlOn()?"the wall's welcome":null,
     pokes:P.gdVisitor.visit.pokes||0,idleSince:Math.max(G.gd.actAt==null?t:G.gd.actAt,mv==null?t:mv,P.gdVisitor.visit.at||0),
     speaking:speaking,state:sk?GD_STATES[sk]||sk:null,
     panel:overlayOn("settings")?"Settings":overlayOn("ask")?"Ask about the view":overlayOn("menu")?"the ✦ menu":overlayOn("contents")?"Contents":overlayOn("try")?"Things to try":null,
@@ -402,7 +402,7 @@ function gdPagesRun(){var g=gdGroupById("pages"),on=!g||g.on!==false,need=G.gd.c
 function gdPageName(id){var it=D.guidance.items[String(id).split(":")[0]];return it?it.label+(/:direct$/.test(id)?" (the phone's request only: its page is Off)":""):id}
 /* the page showing now: its id in the run, its item, and whether it is the camera's request alone */
 function gdPageNow(){var Pl=G.gd.pages;if(!Pl)return null;var id=Pl.run[Pl.i]||"";return{id:id,it:D.guidance.items[id.split(":")[0]]||null,direct:/:direct$/.test(id),q:/^pg_choose:/.test(id)?id.split(":")[1]:""}}
-function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";
+function gdLaunch(kind){if(noDraw)return false;var later=kind==="later";emit("visit.launch",kind);
   if(G.gd.pages)gdPagesEnd("the app started again",false);if(G.gd.cur)gdStop("the app started");gdChip(null);G.gd.demo=false;
   if(G.on)stopTour();if(typeof hideStopUi==="function")hideStopUi();setOverlay("settings",false);setOverlay("contents",false);setOverlay("menu",false);setOverlay("ask",false);ph.querySelectorAll(".azbub,.gdtoast,.onb").forEach(function(x){x.remove()});
   /* a later launch of a visitor the Lab opened mid-visit: its first pages were seen at that earlier launch */

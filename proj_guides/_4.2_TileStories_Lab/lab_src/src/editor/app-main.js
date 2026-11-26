@@ -18,7 +18,9 @@ edPart("ap:main",function(){var M="D.app.main";return fo("ap:main",'Main AR scre
       return row("Point to",pseg(P+".others",["off","top","all"],["Off","The best few","All"]),"Which places off the screen get a pointer at its edge. The best: the higher level first, then the nearer turn.")+
         row("How many",pslider(P+".max",1,8,1),"With The best few: at most this many.",true)+
         row("Pointer",pseg(P+".look",["chip","dot","arrow"],["Chip with the name","Dot","Arrow"]),"How a pointer looks.")+
-        row("How far",pseg(P+".how_far",["off","deg"],["Off","Degrees to turn"]),"On a chip: how far to turn the phone.")},3)},2)});
+        row("How far",pseg(P+".how_far",["off","deg"],["Off","Degrees to turn"]),"On a chip: how far to turn the phone.")},3)+
+    /* round P10.4: a part of the main screen another module owns adds its foldout here (world/wall-welcome.js: The wall's welcome) */
+    pipe("apMain.parts","")},2)});
 edPart("ap:explore",function(){var E="D.app.explore";return fo("ap:explore",'Explore menu <span class="sub">· the places, the tours and the search</span>',null,function(){
   return edRefRow("Its categories: each place's line",null,"2.1","cat:table")+note("Explore lists what there is to see, and without the camera it is the app's home. Games and Moments join it when they open something (Experiences); a wall-only feature is hidden without the camera.")+
     row("Places",pseg(E+".places",["true","false"],["On","Off"]),"The places with a card, in the wall's order: a tap opens the card.")+

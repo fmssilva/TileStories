@@ -63,7 +63,7 @@ function routePlan(stops,len,o){var pace=o.pace||ROUTE_PACE[len];if(!pace)return
    kept visible, a pause and a walk-off becoming Stopped, the sentence's resume, the ambient pivot's dwell, a walk past the next stop, a
    section and the Lab's real length (C5) */
 var ROUTE_FLEX={pace:0.5,story:2,near:1,exact:12,done:0.7,fresh:0.2,offer_s:8,kept_s:120,pause_s:120,walkoff_s:120,sentence_s:120,pivot_s:12,past_m:1.5,section_m:2.8,real_m:22.5,
-  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2};
+  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2,late_share:0.5};
 /* a wall point's metres along the wall: wall {plane, lengthM} */
 function routeMetres(pos,wall){return pos.x/wall.plane.w*wall.lengthM}
 /* the walk (s) for some metres at the pace */
@@ -237,3 +237,17 @@ function routeReduce(st,ev,ctx){var s=routeCopy(st),now=ctx.now||0,re=false,forc
   if(ctx.fit){var f=routeFit(r.order,Object.assign({},oc,ctx.fit,{stops:stops.map(function(x){return x.id===force?Object.assign({},x,{role:x.role||"opens"}):x}),noDrop:s.keepAll||ctx.fit.noDrop}));
     s.order=f.order;s.budget=f.budget;s.dropped=f.dropped;s.over=f.over;s.secs=f.secs;s.at=f.order[0]||null}
   if(ev.type==="start")s.phase=s.at?"stop":"end";else if(ev.type==="stopEnded"||ev.type==="jump"||ev.type==="continue"||ev.type==="stopCut"||ev.type==="detourEnded")s.phase=s.at?"link":"end";return s}
+
+/* ----- round P10.4 (call 129 d; study _4.5 E1, §5.1, Q1 a; _4.5.1 §4.2 "Late joiner", §4.3 step 3): the welcome's doors, the late joiner
+   and the visit's clock (pure; Unity, PROPOSED: WallWelcome, VisitClock) ----- */
+/* the welcome's doors in their order: the recommended one first. o: {saved: {n, m} (a route kept: stop n of m) or null, play, watch (the
+   author's doors; Off leaves them out), playReady (a game plays: else Play says a gentle "soon"), min (the tour's honest minutes)}.
+   A route kept: Continue the tour (stop n of m) first, Start again beside it; else Take the tour. Then Play, Watch the wall, and Just look
+   around, always last (it is the visit's free exploring) */
+function welcomeDoors(o){o=o||{};var out=o.saved?[{k:"continue",n:o.saved.n,m:o.saved.m},{k:"again",beside:true}]:[{k:"tour",min:o.min||0}];
+  if(o.play!==false)out.push({k:"play",soon:!o.playReady});if(o.watch!==false)out.push({k:"watch"});out.push({k:"look"});return out}
+/* the late joiner: the visit's clock has run past its share (less than half the visit length's minutes left), so the start line says the
+   time left honestly; null when not late or the time left is unknown */
+function routeLate(left,minutes){if(left==null||!(minutes>0))return null;return left<minutes*60*ROUTE_FLEX.late_share?{min:Math.max(1,Math.round(left/60))}:null}
+/* the visit's clock (ms): the welcome starts it (a new visit); a route starts it only when nothing has (a page opened mid-visit) */
+function visitClock(t0,ev,now){return ev==="welcome"?now:t0||now}

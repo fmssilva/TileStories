@@ -56,7 +56,10 @@ function rtWayDraw(e,now){var W=rtWayState();WAY.beads=[];if(!W||LAB.wall!=="lis
   seq.forEach(function(id,i){var bx=X[id],by=y0,done=st.done.indexOf(id)>=0,part=!!st.partial[id],lit=id===nxt;
     x.beginPath();x.arc(bx,by,r+u,0,7);x.fillStyle=halo;x.globalAlpha=alpha*0.7;x.fill();x.globalAlpha=alpha;
     x.beginPath();x.arc(bx,by,r,0,7);if(done){x.fillStyle=col;x.fill()}else{x.fillStyle=halo;x.fill();x.lineWidth=(lit?2.2:part?1.8:1.2)*u;x.strokeStyle=col;if(part)x.setLineDash([lw*1.5,lw*1.2]);x.stroke();x.setLineDash([])}
-    x.fillStyle=done?(play?themeVar("--ts-on-accent"):c32(WALL_ART.black,0.9)):part?col:c32(WALL_ART.white,0.95);x.fillText(free?(done?"\u2713":""):fmtNum(i+1),bx,by+u*0.5);WAY.beads.push({id:id,x:bx,y:by})});
+    x.fillStyle=done?(play?themeVar("--ts-on-accent"):c32(WALL_ART.black,0.9)):part?col:c32(WALL_ART.white,0.95);
+    // round P10.4 (call 129 c): You, open's places not seen yet show the place's small icon (its category's symbol), the seen ones the tick
+    if(free&&!done){var is=r*1.25/24;x.save();x.translate(bx-12*is,by-12*is);x.scale(is,is);x.lineWidth=1.8;x.lineCap="round";x.lineJoin="round";x.strokeStyle=c32(WALL_ART.white,0.95);x.stroke(uiIconPath(wallCat(placeById(id)).symbol));x.restore()}
+    else x.fillText(free?"\u2713":fmtNum(i+1),bx,by+u*0.5);WAY.beads.push({id:id,x:bx,y:by})});
   x.restore()}
 on("world.drawUnder",rtWayDraw);
 /* the bead under a tap (screen px), within half the touch target */
@@ -85,7 +88,6 @@ edPart("wall:scale",function(){var w=rtWall(),pl=D.wall.plane;return fo("wall:sc
     rowRo("Its length",(w.real?"22.5 m (the Lab's Real length: the real wall's measured length, a stand-in for a verified scale)":(pl.w/pl.pxcm/100).toFixed(2)+" m (from the reference photo)")+" · "+(w.verified?"distances shown, walks measured at "+ROUTE_FLEX.pace+" m/s":"no distances shown, walks by the token"),"The route planner's metres (world/route-plan.js routeMetres) read this length. The Lab's Real length switch on the preview bar takes the plane as the real 22.5 m wall (developer-only).")},2)});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.scaleOk|"));
 on("expShared.rows",function(h){return h+row("The line",pseg("D.wall.routeRules.line",RT_LINE.map(function(x){return x[0]}),RT_LINE.map(function(x){return x[1]})),"How a route shows its way on the wall (C1, call 118 e). Along the foot (the default): a thin line under the places, joining the stops in the plan's order, solid behind, dotted ahead, the next stretch lit, numbered beads (You, open: a tick on each place seen). On the path zone: a route that follows a street or a river draws it along its path zone (Places › 3.2 Zones, a line zone) instead. Off: no line nor beads; the strip and the edge pointer still lead. Its look follows the balloon's string (Marker Config › 2.3). Unity: a LineRenderer on the wall root along the foot, or a Splines extrude along the path zone, its material from the theme (PROPOSED: RouteLineView).")+
-  (rtLineRule()==="path"?rowRo("Its path zone","No path zone on this wall yet (zones come with Places › 3.2): the line runs along the foot","No silent fallback: the route draws along the foot until a line zone is declared for it."):"")+
-  rowRo("The ambient offer","With no route playing, a place held in the middle of the view for "+ROUTE_FLEX.pivot_s+" s: Azu offers it once (Hear its story · Not now), never twice for the same place in a visit","A fixed rule (the work plan's ambient pivot; Serrell's dwell): the visitor lingering is a question. Shown so the author knows it; nothing is set here. Unity: AmbientPivotRule (PROPOSED).")});
+  (rtLineRule()==="path"?rowRo("Its path zone","No path zone on this wall yet (zones come with Places › 3.2): the line runs along the foot","No silent fallback: the route draws along the foot until a line zone is declared for it."):"")});
 rowDemos({"D.wall.routeRules.line":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo"})},ring:".wtour|.rt-lead|.gdock"}});
 rowDemos({"D.wall.scaleOk":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo"})},ring:".wt-dock|.wtour|.gdock"}});

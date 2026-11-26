@@ -46,7 +46,8 @@ function rtChoose(R,c){R.choose=c;var line=rtChooseLine(R,c);if(ui.wt){ui.wt.siz
   emit("route.choose",c.kind);if(c.say!==false&&line)rtSay(line);else renderGuide();if(typeof wtKick==="function")wtKick()}
 var RT_CHOOSE_DEF={choices:"next",ask:"next",drop:"ok",near:"notnow",end:"endtour"};
 function rtChooseLine(R,c){if(c.kind==="skip")return rtFill(TXT("rt_skip_q"),[rtName(c.id)]);if(c.kind==="near")return rtFill(TXT("rt_later_near"),[rtName(c.id)]);if(c.kind==="end")return rtFill(TXT("rt_later_end"),[rtName(c.id)]);
-  if(c.kind==="drop")return rtFill(TXT("rt_drop"),[null,rtNames(c.ids)],{0:fmtNum(Math.max(1,Math.round((rtLeft(R.len)||0)/60)))});return""}
+  // round P10.4 (call 129 b): the minutes of the plan Azu offers (the fitted plan's honest minutes), not the visit's clock
+  if(c.kind==="drop")return rtFill(TXT("rt_drop"),[null,rtNames(c.ids)],{0:fmtNum(rtMinNow(R))});return""}
 /* Azu says a line now (the teleprompter and the balloon show it) */
 function rtSay(line,then){stopSpeech();G.tpText=line;renderGuide(line);var done=false,go=function(){if(done)return;done=true;if(then)then()};say(line,function(i){markWord(i,null)},go);if(then)setTimeout(go,rtSecs(line)*1000+1500)}
 /* the answers of the moment asked, the default first (highlighted): [key, label, main]; a title for the time-short offer */
@@ -102,11 +103,11 @@ edPart("exp:shared",function(){return fo("exp:shared",'Routes <span class="sub">
 rowDemos({"D.wall.routeRules.atStop":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo",from:"start",pose:true})},ring:".wtour|.gdock"}});
 
 /* ----- the voice registry: the lines of this round (the choices and Ask with each next place, Skip and Later for each place, the
-   time-short offer with each place at 3 and 5 minutes, End here, a crowd's three answers for each place) ----- */
+   time-short offer with each place for a plan of 3, 4 and 5 minutes (round P10.4, call 129 b), End here, a crowd's three answers for each place) ----- */
 on("voice.lines",function(V){D.wall.routes.forEach(function(r){var stops=rtStops(r).map(function(s){return s.place}),nm=L(r.name),O="world/route-choices";V.auds(function(a){var who=AUDN[a]||a,at=" ("+who+")";
   stops.forEach(function(id){var n=rtName(id);V.add(O,"Routes · "+nm+" · the choices, next "+n+at,rtFill(TXT("rt_choose"),[n]));V.add(O,"Routes · "+nm+" · Ask, next "+n+at,rtFill(TXT("rt_ask"),[n]));
     V.add(O,"Routes · "+nm+" · Skip "+n+"?"+at,rtFill(TXT("rt_skip_q"),[n]));V.add(O,"Routes · "+nm+" · Later on the way: "+n+at,rtFill(TXT("rt_later_near"),[n]));V.add(O,"Routes · "+nm+" · Later at the end: "+n+at,rtFill(TXT("rt_later_end"),[n]));
-    [3,5].forEach(function(m){V.add(O,"Routes · "+nm+" · the time is short ("+m+" min), for next time "+n+at,rtFill(TXT("rt_drop"),[null,nameMid(n)],{0:fmtNum(m)}))});
+    [3,4,5].forEach(function(m){V.add(O,"Routes · "+nm+" · the time is short (a route of "+m+" min), for next time "+n+at,rtFill(TXT("rt_drop"),[null,nameMid(n)],{0:fmtNum(m)}))});
     V.add(O,"Routes · "+nm+" · busy, on the picture: "+n+at,rtFill(TXT("rt_busy_picture"),[n]));V.add(O,"Routes · "+nm+" · busy, wait: "+n+at,rtFill(TXT("rt_busy_wait"),[n]));
     stops.forEach(function(o){if(o!==id)V.add(O,"Routes · "+nm+" · busy by "+n+", "+rtName(o)+" first"+at,rtFill(TXT("rt_busy_other"),[n,rtName(o)]))})});
   for(var k=0;k<stops.length;k++)V.add(O,"Routes · "+nm+" · End here, "+k+" seen"+at,rtFill(TXT("rt_end_here"),null,{0:fmtNum(k),1:fmtNum(stops.length)}))})})});

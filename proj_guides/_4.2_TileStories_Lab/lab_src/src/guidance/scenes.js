@@ -323,10 +323,11 @@ GDSCENES7.forEach(function(s){s.where="wall";AGSCENES.push(s)});
    the camera refused then allowed, a later launch (Welcome back, no pages). Each starts the app as the preview bar's Start the app does,
    taps the pages as a finger does (gsTouch) and checks the phone; it keeps what it changes (the guidance, Where to ask, the audience, the
    language, the camera's permission, Remember across visits) and gives it back after ----- */
-function gd8Keep(where){G.gd.sc8={g:JSON.parse(JSON.stringify(D.guidance)),where:D.app.onboarding.askAudience,seen:P.profile.asked,aud:P.profile.audience,len:P.profile.length,lang:P.profile.lang,cam:G.gd.camPerm};
-  gdScSetup(10,false);D.app.onboarding.askAudience=where||"main";setProfile("lang","en")}
+function gd8Keep(where){G.gd.sc8={g:JSON.parse(JSON.stringify(D.guidance)),where:D.app.onboarding.askAudience,seen:P.profile.asked,aud:P.profile.audience,len:P.profile.length,lang:P.profile.lang,cam:G.gd.camPerm,wl:D.app.welcome.on};
+  // round P10.4: these scenes play the guidance's own start, whose first words are the Opening message with the wall's welcome Off
+  gdScSetup(10,false);D.app.welcome.on=false;D.app.onboarding.askAudience=where||"main";setProfile("lang","en")}
 function gd8Done(r){var k=G.gd.sc8;if(k){if(G.gd.pages)gdPagesEnd("the scene ended",false);gdStop("the scene ended");D.app.onboarding.askAudience=k.where;P.profile.asked=k.seen;P.profile.audience=k.aud;P.profile.length=k.len;setProfile("lang",k.lang);G.gd.camPerm=k.cam;
-    renderPhone(false);D.guidance=k.g;G.gd.sc8=null;renderPhone(false)}return gdScDone(r)}
+    renderPhone(false);D.guidance=k.g;D.app.welcome.on=k.wl;G.gd.sc8=null;renderPhone(false)}return gdScDone(r)}
 /* the page showing (its kind, or the camera's state), and a tap on one of its controls */
 /* the app started as a visitor starts it: Start shows first (screen/start.js), a touch on its Start goes on */
 function gd8Launch(k){gdLaunch(k);var b=ph.querySelector('[data-start="go"]');if(b)gsTouch(b)}

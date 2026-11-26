@@ -29,6 +29,7 @@ const { chromium, labUrl } = require('./pw');
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await p.waitForTimeout(800);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('JSON.stringify(' + src + ')').then(JSON.parse), T0 = Date.now();
+  await R('D.app.welcome.on=false;""'); // round P10.4: Start the app is followed by the wall's welcome (world/wall-welcome.js); this file tests the guidance's own start, whose first words are the Opening message with the welcome Off
   if (MUT.includes('start')) { await R('startGo=function(){};""'); console.log('MUTATION: Start keeps the visitor') }
   if (MUT.includes('onboard')) { await R('chooseRun=function(){return[]};""'); console.log('MUTATION: Choose leaves the run') }
   if (MUT.includes('you')) { await R('MAIN_BAR.you.go=function(){};""'); console.log('MUTATION: the bar\'s You goes nowhere') }

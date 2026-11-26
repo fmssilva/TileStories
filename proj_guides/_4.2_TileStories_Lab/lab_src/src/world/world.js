@@ -65,7 +65,7 @@ function worldDraw(now){var e=worldEnv(),x=e.ctx;WORLD.env=e;x.setTransform(1,0,
   if(fl&&fl.o.motion.focus.preset==="spotlight")worldSpot(e,fp,fl.o.motion.focus.amount*placeFocus(fp,now,fl));
   if(tp)worldTourSpot(e,told.box,told.k);
   WORLD.labels=[];D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;worldPlace(e,p,now,fp,tp,told)});wallLabelsDraw(e);
-  lifeDraw(e,now,"over");if(LAB.screen==="scene")worldScene(e)}
+  lifeDraw(e,now,"over");emit("world.drawOver",e,now);if(LAB.screen==="scene")worldScene(e)}
 /* Lab only: the Scene view (W's Wall view) outlines every shape of every place, dashed, over what the visitor sees */
 function worldScene(e){var x=e.ctx,u=1/e.sc;x.save();x.setLineDash([4*u,4*u]);x.lineWidth=1.2*u;x.strokeStyle=c32(WALL_ART.white,0.6);
   D.wall.pois.forEach(function(p){p.world.shapes.forEach(function(sh){var g=wallShape(sh,e.pl.pxcm);if(g.pts.length>1)x.stroke(wallPath(g.pts,g.closed))});if(!p.world.shapes.length){x.beginPath();x.arc(p.pos.x,p.pos.y,6*u,0,7);x.stroke()}});x.restore()}

@@ -83,14 +83,20 @@ function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=f
 function lifeNow(){var now=performance.now()/1000;return lifeStates(now).map(function(s){return{id:s.o.u.id,look:s.r.id,form:s.r.fx.form,trig:s.trig,env:Math.round(s.env*100)/100,run:s.run,waiting:s.waiting,loop:!lifeShowcase(s.r),on:s.on,paused:s.paused,place:s.o.p?s.o.p.id:"",why:s.R.why||""}})}
 /* the boxes a use keeps off while a place is told (wall units, a margin round them): the told place's box and its name for every other
    use; its name only for the place's own uses (they act inside it) */
-function lifeAvoid(s){var T=WORLD.told;if(!T)return[];var m=1.5*D.wall.plane.pxcm,own=s.o.p&&s.o.p.id===T.id,bx=[];
-  if(!own&&T.box)bx.push(T.box);if(T.label)bx.push(T.label);return bx.map(function(b){return{x0:b.x0-m,y0:b.y0-m,x1:b.x1+m,y1:b.y1+m}})}
+function lifeAvoid(s){var T=WORLD.told,m=1.5*D.wall.plane.pxcm,bx=[];if(T){var own=s.o.p&&s.o.p.id===T.id;if(!own&&T.box)bx.push(T.box);if(T.label)bx.push(T.label)}
+  bx=bx.concat(lifeOfferBoxes());return bx.map(function(b){return{x0:b.x0-m,y0:b.y0-m,x1:b.x1+m,y1:b.y1+m}})}
+/* round P10.4 (the P10.3 review: the tram showed half under the ambient offer, a yellow block over its top edge): an offer by Azu over
+   the wall (the Stop toast's Message: the ambient offer, the route's Continue, the welcome's doors) is an avoid box too, so a passing use
+   fades out before it and back in after; read once a frame (LIFE.offB). Unity: the EffectDirector's avoid boxes gain the toast's screen
+   rect, unprojected onto the wall */
+function lifeOfferBoxes(){if(LIFE.offB)return LIFE.offB;LIFE.offB=[].map.call(ph.querySelectorAll(".rt-offer"),function(e){var r=phRect(e),a=worldFromScreen(r.l,r.t),b=worldFromScreen(r.l+r.w,r.t+r.h);
+  return{x0:Math.min(a.x,b.x),y0:Math.min(a.y,b.y),x1:Math.max(a.x,b.x),y1:Math.max(a.y,b.y)}});return LIFE.offB}
 /* how much of a drawn box shows (0..1): 0 inside an avoid box, fading in over FADE wall units outside it */
 function lifeAvoidK(bx,av){var f=2*D.wall.plane.pxcm,k=1;av.forEach(function(a){var dx=Math.max(a.x0-bx.x1,bx.x0-a.x1,0),dy=Math.max(a.y0-bx.y1,bx.y0-a.y1,0),d=Math.max(dx,dy);k=Math.min(k,d<=0?0:Math.min(1,d/f))});return k}
 
 /* ----- one frame: the repaint and the flat animation under the places, the rest over them, the guest on the screen ----- */
 function lifeDraw(e,now,layer){if(!prefOf("life"))return;if(!LIFE.img){LIFE.img=new Image();LIFE.img.onload=worldKick;LIFE.img.src=WALLS.lisbon.img()}
-  var sts=layer==="under"?(LIFE.cur=lifeStates(now)):LIFE.cur||[];if(layer==="under")lifeHostsFrame(e,layer);
+  if(layer==="under")LIFE.offB=null;var sts=layer==="under"?(LIFE.cur=lifeStates(now)):LIFE.cur||[];if(layer==="under")lifeHostsFrame(e,layer);
   sts.forEach(function(s){var k=s.r.o.part,sh=lifeShape(s.o);if(s.env>0&&s.env<1||s.run>=0||s.trig==="loop"&&s.env>0||s.waiting)WORLD.busy=true;
     if(layer==="under"){if(k==="repaint")lifeRepaint(e,s,sh);if(k==="flat")lifeFlat(e,s,sh);if(s.env>0&&s.on){if(k==="flow")lifeFlow(e,s,now);if(k==="video")lifeVideo(e,s,now);if(k==="layers")lifeLayers(e,s)}}
     else{if(k==="hinged")lifeHinged(e,s,sh);if(k==="agent")lifeAgent(e,s,sh);if(k==="particles")lifeParticles(e,s,sh);if(k==="guest")lifeGuest(e,s);if(k==="sound"&&s.env>0&&s.on)lifeSound(e,s)}});

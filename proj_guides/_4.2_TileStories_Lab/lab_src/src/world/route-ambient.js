@@ -5,15 +5,21 @@
      with Hear its story (its minutes beside it; the place's tour on the wall, as On tap's Tour starts it) and Not now, in the Stop
      toast's Message by Azu; it folds away after the offer's 8 s.
    - One offer per place, never twice for the same place in a visit; never over a card, a panel, On tap, a tip that is showing, the
-     guide speaking or another offer. Fixed rules (no Editor knob: the dwell is a route token, 6.0 › Routes shows it passively). */
+     guide speaking or another offer.
+   Round P10.4 (call 129 a): it stays a route rule with its own pace, outside Guidance's tip spacing, and gains the author's switch and its
+   time in Experiences › 6.0 › Routes: The ambient offer (On / Off) and Look for (seconds, 12 by default; D.wall.routeRules.ambient).
+   Unity: AmbientPivotRule (PROPOSED) reads RouteRules.ambient. */
 scopeDeclare("D.words.tx.rt_ambient","words");
+D.wall.routeRules.ambient={on:true,s:ROUTE_FLEX.pivot_s};
 ui.amb={w:null,visit:null,seen:{}};
+/* the author's rule (6.0): on, and the seconds a place is held in the middle before the offer (6-30, else the token) */
+function ambRule(){var A=D.wall.routeRules.ambient||{},s=+A.s;return{on:A.on!==false&&A.on!=="false",s:s>=1?s:ROUTE_FLEX.pivot_s}}
 /* the moment allows an offer: nothing playing, nothing over the wall, nothing being said */
-function ambFree(){return!ui.route&&!G.on&&rtFree()&&!(G.gd&&G.gd.cur)&&!G.utter&&!ph.querySelector(".rt-offer")}
+function ambFree(){return!(typeof wlOn==="function"&&wlOn())&&!ui.route&&!G.on&&rtFree()&&!(G.gd&&G.gd.cur)&&!G.utter&&!ph.querySelector(".rt-offer")}
 /* every quarter second: the place in the middle (a place with a card, not offered this visit) held for 12 s */
-function ambTick(){var A=ui.amb;if(A.visit!==G.svVisit){A.visit=G.svVisit;A.seen={}}if(LAB.wall!=="lisbon"||!ambFree()){A.w=null;return}
+function ambTick(){var A=ui.amb;if(A.visit!==G.svVisit){A.visit=G.svVisit;A.seen={}}var rule=ambRule();if(LAB.wall!=="lisbon"||!rule.on||!ambFree()){A.w=null;return}
   var c=typeof gdCentral==="function"?gdCentral():null,id=c&&c.middle?rtPlaceOfPoint(c.id):null,p=id?placeById(id):null;if(!p||!p.card||p.soon||A.seen[id])id=null;
-  A.w=routeWake(A.w,id,performance.now(),ROUTE_FLEX.pivot_s);if(A.w.woke)ambOffer(A.w.woke)}
+  A.w=routeWake(A.w,id,performance.now(),rule.s);if(A.w.woke)ambOffer(A.w.woke)}
 setInterval(ambTick,250);
 /* the offer: Azu's line said and shown, Hear its story and Not now */
 function ambOffer(id){var A=ui.amb,p=placeById(id);A.seen[id]=true;A.w=null;var line=rtFill(TXT("rt_ambient"),[rtName(id)]),min=Math.max(1,Math.round(+tourMinutes(p.card)||1));
@@ -29,3 +35,9 @@ ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
   doAction("tour",p.card,"ambient",p.id)},true);
 /* ----- the voice registry: the ambient offer for each place with a card, each audience ----- */
 on("voice.lines",function(V){var O="world/route-ambient";V.auds(function(a){var who=AUDN[a]||a;D.wall.pois.filter(function(p){return p.card&&!p.soon}).forEach(function(p){V.add(O,"Routes · the ambient offer: "+rtName(p.id)+" ("+who+")",rtFill(TXT("rt_ambient"),[rtName(p.id)]))})})});
+/* ----- the Editor: Experiences › 6.0 Shared rules › Routes › The ambient offer (round P10.4, call 129 a) ----- */
+on("expShared.rows",function(h){return h+row("The ambient offer",pseg("D.wall.routeRules.ambient.on",["true","false"],["On","Off"]),"With no route playing and no tour, a place with a card held in the middle of the view for Look for's seconds: Azu offers it once (Hear its story · its minutes, Not now), never twice for the same place in a visit, never over a card, a panel, a tip, a sentence or another offer. A route rule with its own pace: Guidance's tip spacing does not count it (call 129 a). Off: the visitor lingering is never asked. Unity: AmbientPivotRule (PROPOSED), reading RouteRules.ambient.")+
+  row("Look for",pslider("D.wall.routeRules.ambient.s",6,30,1),"Seconds a place stays in the middle of the view before Azu offers it (12 by default: Serrell's 10 s or more of real engagement, the work plan's ambient pivot).",true)});
+/* each row's demo: the Lisbon wall with no route, the palace in the middle (the offer comes after Look for's seconds when On) */
+function ambDemo(){if(ui.route)rtEndRoute("the Editor's demo");if(G.on)stopTour();if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);ambHide();ui.amb.seen={};rfsStand("ribeira_palace")}
+rowDemos({"D.wall.routeRules.ambient.on":{wall:true,wait:0,act:ambDemo,ring:".rt-amb|.mainc"},"D.wall.routeRules.ambient.s":{wall:true,wait:0,act:ambDemo,ring:".rt-amb|.mainc"}});

@@ -27,7 +27,7 @@ function rtSavedState(id){var o=rtSavedRead(id),r=rtRoute(id);if(!o||!r||o.visit
 function rtChangedNotice(id){var s=rtSavedState(id);return!!(s&&s.changed&&D.guide.svOn)}
 /* the one offer back into a held or kept route: its words "Continue the tour (stop 3 of 4)"; null when nothing is offered */
 function rtHeldOffer(id){if(ui.route)return null;var H=ui.routeHeld,st=null;if(H&&H.id===id)st=H.state;else if(!H&&D.guide.svOn){var s=rtSavedState(id);if(s&&!s.expired&&!s.changed)st=s.o.state}
-  if(!st)return null;var n=rtStops(rtRoute(id)).length;return{label:fmt(TXT("rt_continue"),fmtNum(Math.min(n,(st.done||[]).length+1)),fmtNum(n)),id:id}}
+  if(!st)return null;var n=rtStops(rtRoute(id)).length,k=Math.min(n,(st.done||[]).length+1);return{label:fmt(TXT("rt_continue"),fmtNum(k),fmtNum(n)),id:id,n:k,m:n}}
 
 /* ----- holding the route ----- */
 /* the route playing now held: the stop it cut (what was heard: done, partial or fresh), why, the saved place */
@@ -88,5 +88,6 @@ on("gb.go",function(k){var r=D.wall.routes[0];if(!r)return;if(k==="rt_cont"){rtC
 /* Settings' Forget: the route's place goes with the visitor's */
 on("profileChanged",function(k){if(k!=="forget")return;D.wall.routes.forEach(function(r){rtDrop(r.id)});ui.routeHeld=null;rtOfferHide()});
 /* ----- Lab only: the clock +2 min (the preview bar, developer-only, while a route plays or is held) ----- */
-on("ptool.html",function(h){return ui.route||ui.routeHeld?h+'<button type="button" data-pt="rtclock" title="'+TXH("pbar_tip_rtclock")+'">'+TXH("pbar_rtclock")+'</button>':h});
+/* round P10.4: also once the visit's clock runs (the welcome starts it), so a late joiner can be tried */
+on("ptool.html",function(h){return ui.route||ui.routeHeld||ui.rtVisitT0?h+'<button type="button" data-pt="rtclock" title="'+TXH("pbar_tip_rtclock")+'">'+TXH("pbar_rtclock")+'</button>':h});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="rtclock"]');if(!b)return;e.stopPropagation();e.preventDefault();LAB.rtClock=(+LAB.rtClock||0)+120000;rtResumeTick()},true);

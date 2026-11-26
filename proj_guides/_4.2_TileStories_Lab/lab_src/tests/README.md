@@ -1003,3 +1003,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   line, floor, marks). The floor changed `wt_time`'s time beat: +2 min no longer drops a stop for time (the plan fits the Quick plan's
   minutes), so its drop offer now comes from Classic's Stops at most 2 (App › 1.1). With all three leaders playing, `test12v`'s two
   [editor] checks read Who leads without "later" and the route's line "You, in order leads".
+- *The wall's welcome, the ambient switch, the drop line's minutes, You, open's icons and the P10.3 marks* (`world/wall-welcome`,
+  `world/route-plan`, `world/wall-route`, `world/route-resume`, `world/route-ambient`, `world/route-choices`, `world/wall-strip`,
+  `world/route-way`, `world/pointing`, `world/wall-life`, round P10.4, call 129): `tests/test13c.js` (Node, 1 s) checks the welcome's door
+  order (Take the tour, Play with its soon, Watch the wall, Just look around; a route kept: Continue first, Start again beside it; the
+  author's doors Off), the late joiner (under half the visit length's minutes left: 8 of Classic's 30 is late, 16 and exactly half are not)
+  and the visit's clock (the welcome starts it, a route only when none has) (MUTATE: doors, late, clock). `tests/test13d.js` plays it by real
+  clicks: the console's `wt_welcome` first (Start the app, the wall wakes, the four doors, Play's soon, Continue first after a later launch,
+  a late joiner's 8 minutes, the ambient offer Off), 1.3's The wall's welcome rows (The wake None, one Undo step), 6.0's The ambient offer
+  and Look for, 6.1's The welcome line, the wake by the preview bar's Start the app (a row of the wall brighter in its light, a tap skips
+  it), guidance quiet and no Opening message, the clock from the welcome, Play / Watch the wall / Just look around, Continue after a later
+  launch, the late joiner by +2 min and Explore, the ambient offer Off then On with Look for 6 s typed, the drop line's plan minutes, You,
+  open's icon beads, the told place's name an obstacle for the pointers and an offer an avoid box for Wall Life (MUTATE: wake, continue,
+  clock, late, ambient, drop, icons, told, offer). Start the app is now followed by the welcome, so test9l, test9s, test11y, test11z and
+  the gd8 console scenes, which test the guidance's own start (its first words the Opening message), turn the welcome Off.

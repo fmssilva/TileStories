@@ -1,0 +1,8 @@
+/* The wall's welcome (world/wall-welcome.js, round P10.4, _4.5 E1): the doors are the Stop toast's Message by Azu (.rt-offer, placed by
+   placeStopUi), the recommended door first and full width, Start again beside Continue, the other doors as the quiet line under them.
+   Watch the wall: the screen's chrome steps back until a tap. Unity: WallWelcome's toast (UI Toolkit), the Main screen's root opacity
+   by a USS transition */
+.wl-doors .ts-message__acts{display:flex;gap:var(--ts-space-2)}
+.wl-doors .ts-message__acts > *{flex:1 1 auto}
+.wl-watch .mainc,.wl-watch .wstrip{opacity:0;pointer-events:none;transition:opacity var(--ts-duration-slow) ease}
+.ts-motion-reduced.wl-watch .mainc,.ts-motion-reduced .wl-watch .mainc{transition:none}

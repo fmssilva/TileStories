@@ -26,6 +26,7 @@ const { chromium, labUrl } = require('./pw');
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await p.waitForTimeout(800);
   const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('JSON.stringify(' + src + ')').then(JSON.parse), T0 = Date.now();
+  await R('D.app.welcome.on=false;""'); // round P10.4: Start the app is followed by the wall's welcome (world/wall-welcome.js); this file tests the guidance's own start, whose first words are the Opening message with the welcome Off
   if (MUT.includes('compare')) { await R('compareWipe=function(x,w){return x/w};compareSet=function(el,f){el.style.setProperty("--x",(f*100)+"%");el.dataset.pos=f.toFixed(3);return f};""'); console.log('MUTATION: the wipe unclamped') }
   if (MUT.includes('gallery')) { await R('GALLERY_SWIPE=1e6;""'); console.log('MUTATION: a swipe never turns') }
   if (MUT.includes('ontap')) { await R('tapMedia=function(){return[]};""'); console.log('MUTATION: On tap with no media row') }

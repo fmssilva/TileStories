@@ -22,6 +22,9 @@ function pointersHtml(){var P=D.app.pointing;if(!prefOf("pointers"))return"";ret
   return'<button type="button" class="mn-ptr mn-ptr--'+P.look+side+'" data-mainptr="'+esc(o.p.id)+'" style="left:'+e.x.toFixed(0)+'px;top:'+e.y.toFixed(0)+'px" aria-label="'+esc(nameIn(TXT("main_ptr"),"{0}",name))+'">'+
     (P.look==="dot"?dot:P.look==="arrow"?arrow:(side===" at-r"?"":arrow)+dot+'<span class="mn-pn">'+esc(name)+'</span>'+(o.far?'<small class="mn-far">'+esc(o.far)+'</small>':P.how_far==="deg"?'<small>'+pointerFar(o)+'</small>':"")+(side===" at-r"?arrow:""))+'</button>'}).join("")}
 /* after layout: each pointer inside the band between the search and the bar, then slid along its edge off the one before it */
+/* the told place's name on the wall and its marker (WORLD.told, world/world-tour.js), in the phone's px */
+function ptrToldBoxes(){var T=WORLD.told;if(!T)return[];var out=(WORLD.placed||[]).filter(function(q){return q.id===T.id&&!q.hidden&&!q.off}).map(function(q){return{l:q.x,t:q.y,r:q.x+q.w,b:q.y+q.h}}),p=placeById(T.id);
+  if(p){var P=worldToScreen(p.pos.x,p.pos.y),h=(parseFloat(themeVar("--ts-touch-target"))||44)/2;out.push({l:P.x-h,t:P.y-h,r:P.x+h,b:P.y+h})}return out}
 function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr"));if(!ps.length)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,
     top=root.querySelector(".mn-top"),bar=root.querySelector(".mn-bar"),gap=parseFloat(themeVar("--ts-space-2"))||8,
     t0=(top?top.getBoundingClientRect().bottom-pr.top:0)/q+gap,b0=(bar?bar.getBoundingClientRect().top-pr.top:pr.height)/q-gap,
@@ -39,7 +42,10 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
     models=[].map.call(ph.querySelectorAll("[data-m3dwall]"),function(e){var m=rb(e);m.t-=band;return m})
       .concat([].map.call(ph.querySelectorAll("[data-m3dlabel] .ts-recon"),rb))
       /* round P10.2 (the review of P10.1): Azu standing over the bar's ✦ is an obstacle too, so a held route's pointer pill is never under him */
-      .concat([].map.call(ph.querySelectorAll(".gbtn-wrap"),rb)).concat(ptrAzuBox(root,bar,rb,band)).filter(function(r){return r.r>r.l}),placed=[];
+      .concat([].map.call(ph.querySelectorAll(".gbtn-wrap"),rb)).concat(ptrAzuBox(root,bar,rb,band))
+      /* round P10.4 (the P10.3 review: in the wake shot the palace's pointer lay over the Arched gate's name): during a tour on the wall the
+         told place's name on the wall (WORLD.placed, the phone's px) and its marker are obstacles too */
+      .concat(tour?ptrToldBoxes():[]).filter(function(r){return r.r>r.l}),placed=[];
   ps.sort(function(a,b){return parseFloat(a.style.top)-parseFloat(b.style.top)}).forEach(function(el){var h=el.offsetHeight,w=el.offsetWidth,x=parseFloat(el.style.left),y=parseFloat(el.style.top),
       W=ph.offsetWidth,m=gap,left=el.classList.contains("at-l")?x:el.classList.contains("at-r")?x-w:x-w/2;
     left=Math.max(m,Math.min(W-m-w,left));y=Math.max(t0+h/2,Math.min(b0-h/2,y));

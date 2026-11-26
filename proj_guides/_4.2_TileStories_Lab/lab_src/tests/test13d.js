@@ -1,0 +1,164 @@
+// test13d (about 2.5 min, Edge over the local server): node tests/test13d.js -> PASS/FAIL per check. Round P10.4 (call 129; study _4.5
+// E1, §5.1, Q1 a; _4.5.1 §4.2 "Late joiner", §4.3 step 3, §5): the wall's welcome, the ambient offer's switch, the drop line's minutes,
+// You, open's icon beads and the three marks of the P10.3 review, by real clicks and taps on the Lab page.
+// [scene]    the console's wt_welcome passes (the wall wakes and the four doors, Continue first, a late joiner, the ambient offer Off);
+// [editor]   App › 1.3 › Main AR screen › The wall's welcome (The welcome, The wake, Play, Watch the wall, Try): The wake None a real click,
+//            one Undo step; 6.0's The ambient offer (On / Off) and Look for; 6.1's The welcome line names the doors and the time left;
+// [wake]     the preview bar's Start the app, Start, Skip, Allow: the wall wakes (its light drawn on the wall), a tap skips to the doors;
+//            the doors Take the tour · its minutes, Play, Watch the wall, Just look around; guidance quiet, no Opening message;
+// [clock]    the visit's clock starts at the welcome, before any route; Classic's whole 30 minutes left;
+// [doors]    Play: games come soon, the doors stay; Watch the wall: the chrome steps back, a tap brings it back; Just look around: the
+//            doors go, nothing plays;
+// [continue] a stop played, then Start the app (a later launch): Continue the tour (stop 2 of 4) first, Start again beside it; Continue
+//            goes on with the next stop;
+// [late]     Just look around, the preview bar's +2 min until 8 minutes are left, Explore › Tours: the start line says the 8 minutes;
+// [ambient]  6.0's The ambient offer Off: 13 s on the palace, no offer; On with Look for 6 s (typed): the offer after about 6 s;
+// [drop]     Classic's Stops at most 2: the drop offer says the minutes of the plan it offers, not the visit's 30;
+// [icons]    You, open: the strip's places not seen show their small icon on a light disc, the seen one its tick;
+// [marks]    a pointer keeps off the told place's name on the wall; an offer by Azu over the wall is an avoid box for Wall Life.
+// MUTATE=1 (or a list: wake, continue, clock, late, ambient, drop, icons, told, offer): no light drawn; Continue never first; the clock left
+//   to the first route; never late; the ambient rule ignored; the drop line on the visit's clock; no icons; the told name no obstacle;
+//   the offer no avoid box. Each turns its checks red.
+const { chromium, labUrl } = require('./pw');
+(async () => {
+  let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['wake', 'continue', 'clock', 'late', 'ambient', 'drop', 'icons', 'told', 'offer'] : process.env.MUTATE.split(',')) : [];
+  const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  try {
+  const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('Promise.resolve(' + src + ').then(function(v){return JSON.stringify(v)})').then(JSON.parse);
+  const until = async (cond, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms || 30000)) { if (await R('!!(' + cond + ')')) return true; await W(120); } return false; };
+  const mutate = async () => {
+    if (MUT.includes('wake')) await R('wlSweep=function(e,t){var s=wlSpan(e);return{sp:s,w:s.x1-s.x0,bw:0,cx:-1e9}};""');
+    if (MUT.includes('continue')) await R('welcomeDoors=function(o){return[{k:"tour",min:o.min},{k:"play",soon:true},{k:"watch"},{k:"look"}]};""');
+    if (MUT.includes('clock')) await R('visitClock=function(t0,ev,now){return ev==="welcome"?t0:(t0||now)};""');
+    if (MUT.includes('late')) await R('routeLate=function(){return null};""');
+    if (MUT.includes('ambient')) await R('ambRule=function(){return{on:true,s:ROUTE_FLEX.pivot_s}};""');
+    if (MUT.includes('drop')) await R('rtChooseLine=(function(f){return function(R,c){return c.kind==="drop"?rtFill(TXT("rt_drop"),[null,rtNames(c.ids)],{0:fmtNum(Math.max(1,Math.round((rtLeft(R.len)||0)/60)))}):f(R,c)}})(rtChooseLine);""');
+    if (MUT.includes('icons')) await R('wstBeads=(function(f){return function(R){return f(R).map(function(b){b.icon="";return b})}})(wstBeads);""');
+    if (MUT.includes('told')) await R('ptrToldBoxes=function(){return[]};""');
+    if (MUT.includes('offer')) await R('lifeOfferBoxes=function(){return[]};""'); };
+  await p.goto(labUrl('#probe')); await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1200);
+  await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t13d")}P.guide.mute=true;P.introSeen=true;setWall("lisbon");P.profile.length="classic";emit("profileChanged","length");goScreen("main",{stop:"closed"});renderPhone(false);""'); await mutate();
+  MUT.forEach(m => console.log('MUTATION: ' + m));
+  const tap = async sel => { const c = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
+  const clickDoc = async sel => { const c = await J(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
+  const doors = () => J('[].map.call(ph.querySelectorAll(".wl-doors [data-wl]"),function(b){return b.dataset.wl})');
+  const said = () => J('(ph.querySelector(".wl-doors .ts-message__text")||{}).textContent||""');
+  const fresh = () => R('rtEndRoute("t13d");if(G.on)stopTour();ambHide();rtLeadHide();wlClose("t13d");D.wall.routes.forEach(function(r){rtDrop(r.id)});ui.rtVisitT0=0;LAB.rtClock=0;D.wall.routes[0].who="azu";D.wall.routes[0].type="list";goScreen("main",{stop:"closed"});renderPhone(false);""');
+  // Start the app from the preview bar, as the developer does: Start, then Skip and Allow on the first pages
+  const launch = async kind => { await R('LAB.previewBar=true;renderAll(true);""'); await W(200); const c = await clickDoc(`#ptool [data-gdlaunch="${kind}"]`); await W(300);
+    if (await R('!!ph.querySelector(\'[data-start="go"]\')')) await tap('[data-start="go"]'); await W(400);
+    if (await R('!!ph.querySelector(\'.gdpages [data-gdpg="skip"]\')')) await tap('.gdpages [data-gdpg="skip"]'); await W(400);
+    if (await R('!!ph.querySelector(\'.gdpages [data-gdpg="sys:allow"]\')')) await tap('.gdpages [data-gdpg="sys:allow"]'); await W(200); return c };
+  const startAt = async at => { await R(`rtEndRoute("t13d");if(G.on)stopTour();ambHide();rtLeadHide();goScreen("main",{stop:"closed"});renderPhone(false);rfsStand("${at}");goScreen("explore",{stop:"closed"});renderPhone(false);""`); await tap('.xp [data-xproute="wall_tour"]'); };
+
+  // ---------- [scene] ----------
+  const scn = await Promise.race([J('(function(){var i=AGSCENES.findIndex(function(s){return s.id==="wt_welcome"});return agRunScene(i).then(function(r){return{ok:r.ok,note:r.note}})})()'), new Promise(r => setTimeout(() => r('TIMEOUT'), 120000))]);
+  ok('[scene] the console\'s wt_welcome passes: ' + (scn && scn.note), scn && scn.ok === true, scn);
+  await fresh(); await R('P.profile.length="classic";emit("profileChanged","length");D.app.welcome.on=true;D.wall.routeRules.ambient.on=true;D.wall.routeRules.ambient.s=12;""');
+
+  // ---------- [editor] ----------
+  await R('ui.tab="app";ui.level=1;ui.op={"n:1.3":true,"ap:main":true,"ap:welcome":true};renderEditor();""'); await W(400);
+  const rows1 = await J('(function(){var it=ed.querySelector(\'[data-fo="ap:welcome"]\');return it?[].map.call(it.querySelectorAll(".row > label"),function(l){return l.textContent}):[]})()');
+  const wk = await clickDoc('#ed [data-set="@D.app.welcome.wake"][data-v="none"]'); await W(250); const wk1 = await J('D.app.welcome.wake'); await R('undo();renderEditor();""'); await W(200); const wk2 = await J('D.app.welcome.wake');
+  ok('[editor] 1.3 › Main AR screen › The wall\'s welcome: its rows; The wake None a real click, one Undo step back',
+    ['The welcome', 'The wake', 'Play', 'Watch the wall', 'Try'].every(x => rows1.includes(x)) && wk && wk1 === 'none' && wk2 === 'wake', { rows1, wk, wk1, wk2 });
+  await R('ui.tab="exp";ui.level=1;ui.op={"exp:shared":true,"n:6.0":true};renderEditor();""'); await W(400);
+  const rows6 = await J('(function(){var it=ed.querySelector(\'[data-fo="exp:shared"]\');return it?[].map.call(it.querySelectorAll(".row > label"),function(l){return l.textContent}):[]})()');
+  await R('ui.tab="exp";ui.level=1;ui.op={"route:wall_tour":true,"n:6.1":true};renderEditor();""'); await W(400);
+  const wl61 = await J('(function(){var it=ed.querySelector(\'[data-fo="route:wall_tour"]\')||ed,r=[].filter.call(it.querySelectorAll(".row"),function(x){var l=x.querySelector("label");return l&&l.textContent==="The welcome"})[0];return r?r.textContent:""})()');
+  ok('[editor] 6.0: The ambient offer and Look for; 6.1: The welcome line names the doors and the time left',
+    rows6.includes('The ambient offer') && rows6.includes('Look for') && /Take the tour/.test(wl61) && /Just look around/.test(wl61) && /30 min left/.test(wl61), { rows6, wl61 });
+
+  // ---------- [wake] ----------
+  const before = await J('Date.now()');
+  await launch('first');
+  const wk0 = await until('ui.wl.phase==="wake"', 6000); await until('wlWakeT()>=0.25', 3000);
+  // the light on the wall: a row of the world canvas (the wall's picture and what is drawn on it) brighter while the wall wakes than after
+  const rowSum = '(function(){var c=document.getElementById("world"),d=c.getContext("2d").getImageData(0,Math.round(c.height*0.4),c.width,1).data,s=0;for(var i=0;i<d.length;i+=4)s+=d[i]+d[i+1]+d[i+2];return s})()';
+  const lit0 = await J(rowSum);
+  await tap('.mainc'); const skip = await until('ui.wl.phase==="doors"&&!!ph.querySelector(".wl-doors")', 900); await W(300); const lit1 = await J(rowSum), lit = Math.round((lit0 / lit1 - 1) * 1000) / 10;
+  const dk = await doors(), d1 = await said(), gate = await J('gdGate(gdContext(),gdNow())||""'), opening = await J('!!(G.gd.cur&&G.gd.cur.item.id==="opening")');
+  ok('[wake] Start the app: the wall wakes (the row ' + lit + ' % brighter in its light), a tap skips to the doors; Take the tour · its minutes, Play, Watch the wall, Just look around; guidance quiet, no Opening message',
+    wk0 && lit > 3 && skip && dk.join(',') === 'tour,play,watch,look' && /about \d+ min/.test(d1) && /welcome/.test(gate) && !opening, { wk0, lit, skip, dk, d1, gate, opening });
+  const ck = await J('[ui.rtVisitT0,!!ui.route,Math.round(rtLeft("classic")/60)]');
+  ok('[clock] the visit\'s clock starts at the welcome, before any route: Classic\'s 30 minutes left', ck[0] >= before && !ck[1] && ck[2] === 30, { ck, before });
+
+  // ---------- [doors] ----------
+  await tap('.wl-doors [data-wl="play"]'); await W(300); const pl = [await said(), (await doors()).join(',')];
+  await tap('.wl-doors [data-wl="watch"]'); await W(900);
+  const wa = await J('[ph.classList.contains("wl-watch"),getComputedStyle(ph.querySelector(".mainc")).opacity,!!ph.querySelector(".wl-doors")]');
+  await tap('.mainc'); await W(300); const wb = await J('[ph.classList.contains("wl-watch"),ui.wl.phase]');
+  await clickDoc('#ptool'); await R('ui.tab="app";ui.level=1;ui.op={"n:1.3":true,"ap:main":true,"ap:welcome":true};renderEditor();""'); await W(300);
+  await clickDoc('#ed [data-wltry]'); await until('ui.wl.phase==="doors"', 7000);
+  await tap('.wl-doors [data-wl="look"]'); await W(300); const lk = await J('[ui.wl.phase,!!ph.querySelector(".wl-doors"),!!ui.route]');
+  ok('[doors] Play: games come soon and the doors stay; Watch the wall: the chrome steps back, a tap brings it back; Just look around: the doors go, nothing plays',
+    /soon/.test(pl[0]) && pl[1] === 'tour,play,watch,look' && wa[0] && wa[1] === '0' && !wa[2] && !wb[0] && wb[1] === null && lk[0] === null && !lk[1] && !lk[2], { pl, wa, wb, lk });
+
+  // ---------- [continue] ----------
+  await clickDoc('#ed [data-wltry]'); await until('ui.wl.phase==="doors"', 7000); await tap('.wl-doors [data-wl="tour"]');
+  const t1 = await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000); const first = await J('ui.route.stops[ui.route.i].place');
+  await R('rtsEnd();""'); await until('ui.route&&(ui.route.phase==="link"||ui.route.choose)', 20000);
+  await launch('later'); const c0 = await until('ui.wl.phase==="doors"', 9000);
+  const cd = await doors(), cs = await said(), beside = await J('!!ph.querySelector(\'.wl-doors .ts-message__acts [data-wl="again"]\')');
+  await tap('.wl-doors [data-wl="continue"]'); const c1 = await until('ui.route&&ui.route.phase==="stop"&&G.on', 8000);
+  const cn = await J('ui.route?[ui.route.stops[ui.route.i].place,ui.route.state.done.length]:null');
+  ok('[continue] a later launch with the route kept: Continue the tour (stop 2 of 4) first, Start again beside it; Continue goes on with the next stop',
+    t1 && c0 && cd.join(',') === 'continue,again,play,watch,look' && beside && /2/.test(cs) && /4/.test(cs) && c1 && cn && cn[0] !== first && cn[1] >= 1, { t1, c0, cd, cs, beside, c1, cn, first });
+
+  // ---------- [late] ----------
+  await R('rtEndRoute("t13d");if(G.on)stopTour();""'); await clickDoc('#ed [data-wltry]'); await until('ui.wl.phase==="doors"', 7000); await tap('.wl-doors [data-wl="look"]'); await W(200);
+  await R('renderAll(true);""'); let presses = 0; for (let i = 0; i < 20 && await J('rtLeft("classic")>9*60'); i++) { if (await clickDoc('[data-pt="rtclock"]')) presses++; else await R('LAB.rtClock+=120000;""'); await W(60); }
+  const left = await J('Math.round(rtLeft("classic")/60)'); await startAt('ribeira_palace'); await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000);
+  const le = await J('[ui.route?ui.route.entry:"no route ("+ui.view+")",TXT("rt_late").split("{0}")[0]]');
+  ok('[late] Just look around, +2 min ' + presses + ' times: a late joiner starting the tour hears the ' + left + ' minutes left',
+    left === 8 && presses >= 10 && le[0].indexOf(le[1] + left + ' ') === 0, { left, presses, le });
+
+  // ---------- [ambient] ----------
+  // the Lab's Real length (as wt_lead): a place held in the middle of the view, as on the real wall
+  await fresh(); await R('if(!LAB.realLength)rtRealLength(true);ui.tab="exp";ui.level=1;ui.op={"exp:shared":true,"n:6.0":true};renderEditor();""'); await W(300);
+  const aOff = await clickDoc('#ed [data-set="@D.wall.routeRules.ambient.on"][data-v="false"]'); await W(200); await R('ui.amb.seen={};rfsStand("ribeira_palace");""');
+  const none = !(await until('!!ph.querySelector(".rt-amb")', 13000));
+  await clickDoc('#ed [data-set="@D.wall.routeRules.ambient.on"][data-v="true"]'); await W(200);
+  const inp = p.locator('#ed input.u[data-num="@D.wall.routeRules.ambient.s"]'); await inp.scrollIntoViewIfNeeded(); await inp.fill('6'); await inp.press('Enter'); await W(250);
+  const sv = await J('[D.wall.routeRules.ambient.on,D.wall.routeRules.ambient.s]');
+  await R('ui.amb.seen={};ambHide();stopSpeech();rfsStand("domed_church");""'); await W(300); await R('rfsStand("ribeira_palace");""'); const at0 = Date.now();
+  const came = await until('!!ph.querySelector(".rt-amb")', 11000); const secs = (Date.now() - at0) / 1000;
+  ok('[ambient] 6.0 The ambient offer Off: none in 13 s; On with Look for 6 s typed: the offer after about 6 s (' + secs.toFixed(1) + ' s)',
+    aOff && none && sv[0] === true && +sv[1] === 6 && came && secs >= 5 && secs < 9.5, { aOff, none, sv, came, secs });
+  await R('ambHide();""');
+
+  // ---------- [marks] the offer is an avoid box for Wall Life ----------
+  await R('stopSpeech();ui.amb.seen={};ui.amb.w=null;rfsStand("ribeira_palace");""'); const oc = await until('!!ph.querySelector(".rt-amb")', 16000);
+  const of = await J('(function(){LIFE.offB=null;var b=lifeOfferBoxes(),m=b[0];if(!m)return{n:0,came:' + oc + '};var c={x0:(m.x0+m.x1)/2-1,y0:(m.y0+m.y1)/2-1,x1:(m.x0+m.x1)/2+1,y1:(m.y0+m.y1)/2+1};return{n:b.length,k:lifeAvoidK(c,lifeAvoid({o:{p:null}}))}})()');
+  ok('[marks] an offer by Azu over the wall (the ambient offer) is an avoid box: Wall Life fades out under it (the tram\'s yellow block)', of.n === 1 && of.k === 0, of);
+  await R('ambHide();D.wall.routeRules.ambient.s=12;""');
+
+  // ---------- [drop] ----------
+  await fresh(); await R('window.__cap=D.app.times.classic.stops;D.app.times.classic.stops=2;""'); await startAt('ribeira_palace'); await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000);
+  await R('rtsEnd();""'); const dr = await until('ui.route&&ui.route.choose&&ui.route.choose.kind==="drop"', 20000); await W(200);
+  const dl = await J('[G.tpText||"",rtMinNow(ui.route),Math.round(rtLeft(ui.route.len)/60)]');
+  ok('[drop] Classic\'s Stops at most 2: the drop offer says the minutes of the plan it offers (' + dl[1] + '), not the visit\'s ' + dl[2],
+    dr && dl[0].indexOf(' ' + dl[1] + ' ') > 0 && dl[1] !== dl[2] && dl[0].indexOf(' ' + dl[2] + ' ') < 0, { dr, dl });
+  await R('D.app.times.classic.stops=window.__cap;""');
+
+  // ---------- [icons] ----------
+  await fresh(); await R('D.wall.routes[0].who="open";if(!LAB.realLength)rtRealLength(true);""'); await startAt('twin_tower_church'); await until('ui.route&&ui.route.phase==="stop"&&G.on', 6000);
+  await R('rtsEnd();""'); await until('ui.route&&ui.route.phase==="lead"', 20000); await R('ui.wstOpen=true;WST.html="";wstPaint();""'); await W(300);
+  const ic = await J('[].map.call(ph.querySelectorAll(".wstrip .ws-bead"),function(b){var m=getComputedStyle(b).backgroundColor.match(/\\d+(\\.\\d+)?/g)||[0,0,0],l=(+m[0]*0.3+(+m[1])*0.59+(+m[2])*0.11)/255;return{t:b.textContent,svg:!!b.querySelector("svg.ts-icon"),l:Math.round(l*100)/100}})');
+  ok('[icons] You, open: the strip\'s places not seen show their small icon on a light disc, the seen one its tick',
+    ic.length === 4 && ic.filter(x => x.t === '\u2713' && !x.svg).length === 1 && ic.filter(x => x.svg).length === 3 && ic.filter(x => x.svg).every(x => x.l > 0.5), ic);
+  await R('ui.wstOpen=false;D.wall.routes[0].who="azu";""');
+
+  // ---------- [marks] the told place's name is an obstacle for the pointers ----------
+  await fresh(); await startAt('arched_gate'); await until('ui.route&&ui.route.phase==="stop"&&G.on&&!!WORLD.told', 6000); await W(900);
+  const tb = await J('(function(){var t=WORLD.told,lb=(WORLD.placed||[]).filter(function(q){return t&&q.id===t.id&&!q.hidden&&!q.off})[0],bx=ptrToldBoxes();var L=lb?{l:lb.x,t:lb.y,r:lb.x+lb.w,b:lb.y+lb.h}:null;var hit=[].filter.call(ph.querySelectorAll(".mn-ptr.placed:not([hidden])"),function(e){var r=phRect(e);return L&&r.l<L.r&&r.l+r.w>L.l&&r.t<L.b&&r.t+r.h>L.t}).length;return{label:!!L,has:!!L&&bx.some(function(b){return Math.abs(b.l-L.l)<1&&Math.abs(b.t-L.t)<1}),hit:hit}})()');
+  ok('[marks] during a tour on the wall the told place\'s name is an obstacle: no pointer lies over it', tb.label && tb.has && tb.hit === 0, tb);
+  } catch (e) { ok('the run finished: ' + e.message, false) }
+  try { await R('rtEndRoute("t13d");wlClose("t13d");D.wall.routes[0].who="azu";D.wall.routes[0].type="list";D.wall.routeRules.ambient.on=true;D.wall.routeRules.ambient.s=12;if(LAB.realLength)rtRealLength(false);""') } catch (e) {}
+  ok('No page errors', errs.length === 0, errs.slice(0, 4));
+  await b.close();
+  console.log(fails ? fails + ' FAILED' : 'ALL PASS'); process.exit(fails ? 1 : 0);
+})();
