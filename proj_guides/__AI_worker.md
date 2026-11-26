@@ -19,76 +19,75 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.3 You lead: circuits, and Story's start (calls 121, 126), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
+## `And now: Lab round -- P10.4 the welcome and the wall wakes (calls 121, 129), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.2 is done** (d99dd9f, its lines rendered in 74085f0; review item 125). The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
-- **The developer made call 126. Read it:**
-  - (a) Classic's budget stays; it is judged on the real wall;
-  - (b) the time left has a floor, the Quick plan's minutes;
-  - (c) this round.
-- **This round is `_4.5.1` §6's P10.3 row.** Read the study's §3 (who leads), §4 (rule 8, the wake on arrival, the ambient pivot) and §5 (the configs table), and `_4.5`'s C4 and the Story type first.
+- **P10.3 is done** (cd34c19, its lines rendered in b02ba12; review item 128). The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **The developer made call 129. Read it:**
+  - (a) the ambient offer gets an author's switch and time in 6.0;
+  - (b) the drop line says the plan's minutes;
+  - (c) You, open's unseen beads show the place's icon;
+  - (d) this round.
+- **This round is `_4.5.1` §6's P10.4 row.** Read `_4.5`'s E1 (the welcome), `_4.5.1` §3-§5 (Continue first, the late joiner, the configs table) first, and how the Lab's start, onboarding and Main AR open today (EDITOR_INDEX 1.3).
 
 **The PC:** one heavy process at a time.
 - Use the `...\scratchpad\HEAVY_RUNNING` lock.
 - Free memory over ~3 GB and the CPU under ~40 %.
 - Check for stray processes. Run reruns as ONE background script.
-- No self-test.
+- No self-test, and NOT the FULL tier: the Architect runs FULL alone after this round.
 
 ### Build
-1. **"You, in order"** (Who leads: You, in the author's order):
-   - the line and the pointer lead to the next stop;
-   - a stop wakes on arrival, when it has been in view for 1.2 s;
-   - the strip (P10.2) shows the same order and You.
-2. **"You, open"** (C4):
-   - places wake when the visitor reaches them, in any order;
-   - the pointer goes to the nearest place not yet seen;
-   - the strip marks the places seen.
-3. **The ambient pivot:** after 12 s looking at one place with no route, Azu offers that place (one gentle offer, never twice for the same place in a visit).
-4. **Type: Story with rule 8:**
-   - a story starts at its first stop: the visitor walks there, or starts it on the picture;
-   - a story never reorders and never drops (P10.2's fit already says how far over it is).
-5. **6.0's The line:** Along the foot / On the path zone / Off; Unity named.
-6. **The time-left floor** (call 126 b): `routeFit` never goes below the visit's Quick plan minutes; the last stop is still never dropped. Add the node test with MUTATE.
-7. **The three marks from the P10.2 review:**
-   - in Playful the start balloon cuts "about 6…" and its "From the beginning" button runs over the balloon's border;
-   - with the strip open, Azu covers the palace's "Reconstruction" label;
-   - the drop offer's first line ends on a loose comma ("We have about 2 minutes left,").
-8. **New guide lines** (the wake, You open's nearest, the ambient offer, the story's start): EN and PT, Fun and Expert, warm, never "Now + name". Register them; the Architect renders them.
+1. **The welcome (E1): the wall wakes** when the visitor first frames it in a visit:
+   - a short, warm wake on the wall (the places light in turn; Azu greets);
+   - the doors: **Take the tour / Play / Watch the wall / Just look around**;
+   - Play and Watch the wall may lead to what exists today (Play: a gentle "soon" if nothing plays yet; Watch the wall: the living wall / rest view). Name each door's Unity path.
+2. **Continue first:** when a route is saved (P10.1's memory), the welcome's first door is "Continue the tour (stop N of M)", with Start again beside it.
+3. **The late joiner:** the start line says the time left honestly (P10.2's fit, call 126 b's floor), e.g. a visitor who arrives with 8 min left of Classic.
+4. **The visit's clock starts at the welcome** (it started at the first route until now; P10.2's decision).
+5. **The planner's passive line in the Editor:** Experiences › 6.1 shows, in one line, what the welcome would offer now (the door order, Continue or not, the time left), for the scope bar's visitor.
+6. **Call 129:**
+   - (a) 6.0 › The ambient offer: On / Off and "Look for" seconds (default 12), still outside Guidance's tip spacing;
+   - (b) the drop line says the minutes of the plan Azu offers ("a route of about 4 minutes"), EN / PT, Fun / Expert;
+   - (c) in You, open the strip's and the line's unseen beads show the place's small icon; seen places keep the tick.
+7. **The three P10.3 marks:**
+   - in You, open the unseen beads are heavy black discs (fixed by 6c);
+   - in the wake print two marker labels overlap by the palace;
+   - in Playful dark a yellow block shows above the ambient offer.
+8. **New guide lines** (the welcome, each door, Continue, the late joiner, the reworded drop): EN and PT, Fun and Expert, warm, never "Now + name". Register them; the Architect renders them.
 
 ### Tests (each alone; the feature's tests)
-1. **Node tests** for the open order's nearest, the wake's 1.2 s, the floor and the story's no-drop, with MUTATE.
-2. **A console scene `wt_lead`,** through the real controls:
-   - You in order: walk to the next stop, it wakes;
-   - You open: wake two places out of order, the pointer moves to the nearest unseen;
-   - the ambient offer after 12 s;
-   - a story started on the picture.
-3. **A feature file**, with MUTATE. test12z, test12y, test12x, test12w, test12v, test12p and test11l stay green alone; run the new file and test12z twice.
-4. **The print `p103\cap\lead.png`:**
-   - You in order and You open, Premium / Playful × light / dark, plus text L;
-   - the ambient offer;
-   - the story's start;
+1. **Node tests** for the door order (Continue first), the late joiner's line and the clock's start, with MUTATE.
+2. **A console scene `wt_welcome`,** through the real controls:
+   - a first visit: the wall wakes, the four doors;
+   - a saved route: Continue first, then Start again;
+   - a late joiner: the honest minutes;
+   - the ambient switch off: no offer after 12 s.
+3. **A feature file**, with MUTATE. test13b, test13a, test12z, test12y, test12x, test12w, test12v, test12p and test11l stay green alone; run the new file and test13b twice.
+4. **The print `p104\cap\welcome.png`:**
+   - the wake and the doors, Premium / Playful × light / dark, plus text L;
+   - Continue first;
+   - the late joiner's line;
+   - You, open's icon beads;
    - the three marks fixed, before and after.
 
-**Out of this round:** the welcome (P10.4), sections, the hunt, games, Unity, paid media.
+**Out of this round:** the FULL tier (the Architect's), sections, the hunt, games, Unity, paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p103\`.
+- Scratch folder: `...\scratchpad\p104\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: 6, 7, 1, 2, then 3-5, then 8.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: 6, 7, 1, 2, 3, 4, 5, 8.
 
 WHAT (acceptance):
-1. **You in order** leads with the line and the pointer, and a stop wakes on arrival.
-2. **You open** wakes places in any order, and the pointer goes to the nearest unseen.
-3. **The ambient offer** comes once after 12 s.
-4. **A story** starts by walking or on the picture, and never drops.
-5. **The floor and the three marks** are done.
-6. **The tests are green alone, the print is made,** and the merge plan has "P10.3 done" and the tracker.
+1. **The wall wakes** and the four doors show on a first visit.
+2. **Continue** comes first when a route is saved.
+3. **The late joiner** hears honest minutes; the clock starts at the welcome.
+4. **The ambient switch, the drop line's minutes and the icon beads** are done; so are the three marks.
+5. **The tests are green alone, the print is made,** and the merge plan has "P10.4 done" and the tracker.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
