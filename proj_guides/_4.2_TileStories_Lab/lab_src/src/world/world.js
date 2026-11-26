@@ -260,9 +260,12 @@ function worldHit(sx,sy){var best=null,bd=1e9,tt=(parseFloat(themeVar("--ts-touc
 /* a tap is a move under 10 px (BLOCKS_MAP's fixed rule): a drag of the wall never taps a place */
 var worldDown=null;
 ph.addEventListener("pointerdown",function(e){worldDown={x:e.clientX,y:e.clientY}},true);
-ph.addEventListener("click",function(e){if(!worldOn()||ui.stop!=="closed"||G.on||overlayOn("ask"))return;var t=e.target;if(!(t===document.getElementById("camera")||t.id==="world"||t.closest("#wall")&&!t.closest(".mk")))return;
+/* round P10.1: a feature may answer a tap first (world.tap: a route's stop tapped is a jump, another place a detour, a bead of the route's
+   line Continue: world/wall-route.js, world/route-way.js), also during a tour; else no tap during a tour, as before */
+ph.addEventListener("click",function(e){if(!worldOn()||ui.stop!=="closed"||overlayOn("ask"))return;var t=e.target;if(!(t===document.getElementById("camera")||t.id==="world"||t.closest("#wall")&&!t.closest(".mk")))return;
   if(worldDown&&Math.hypot(e.clientX-worldDown.x,e.clientY-worldDown.y)>=10)return;
-  var r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth,p=worldHit((e.clientX-r.left)/q,(e.clientY-r.top)/q);
+  var r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth,sx=(e.clientX-r.left)/q,sy=(e.clientY-r.top)/q,p=worldHit(sx,sy);
+  if(firstAnswer("world.tap",p,sx,sy)===true){e.stopPropagation();return}if(G.on)return;
   if(p)tapOpen(p.id);else if(ui.tap)tapClose();e.stopPropagation()},true);
 
 /* ----- the phone: the layer follows every paint and every camera move; a profile change (mode, motion) redraws ----- */

@@ -26,8 +26,8 @@ const url = labUrl('#probe');
 
   // ---------- [roots] ----------
   const roots = JSON.parse(await R('JSON.stringify({S:typeof S,D:Object.keys(D),P:typeof P,ui:typeof ui,LAB:typeof LAB,run:typeof LAB.run})'));
-  ok('[roots] no S left; D\'s parts are its Unity homes (guide, agent, tour, guidance, card, poi, wall, words, app, blocks, theme, effects: the effects foundation, merge P4.0; media: the Media Library, P5.3); P, ui and LAB are there',
-    roots.S === 'undefined' && roots.D.join() === 'guide,agent,tour,guidance,card,poi,wall,words,app,blocks,media,theme,effects' && roots.P === 'object' && roots.ui === 'object' && roots.LAB === 'object', roots);
+  ok('[roots] no S left; D\'s parts are its Unity homes (guide, agent, tour, guidance, card, poi, wall, words, app, blocks, theme, effects: the effects foundation, merge P4.0; media: the Media Library, P5.3; authoring: 5.7 Authoring, the account-wide Authoring settings asset, P9.3, call 114); P, ui and LAB are there',
+    roots.S === 'undefined' && roots.D.join() === 'guide,agent,tour,guidance,card,poi,wall,words,app,blocks,media,theme,effects,authoring' && roots.P === 'object' && roots.ui === 'object' && roots.LAB === 'object', roots);
   ok('[roots] a path names its root: setPath / getPath ("D.card.secCfg.look", "LAB.test.on", "ui.level")',
     await R('var a=getPath("D.card.secCfg.look")===D.card.secCfg.look&&getPath("LAB.test.on")===LAB.test.on&&getPath("ui.level")===ui.level;var k=D.card.secCfg.tint;setPath("D.card.secCfg.tint",77);var c=D.card.secCfg.tint===77;setPath("D.card.secCfg.tint",k);a&&c'));
 

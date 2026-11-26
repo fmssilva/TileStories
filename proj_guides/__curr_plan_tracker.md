@@ -1,52 +1,51 @@
-# Plan tracker: Lab round P10.0 (the wall tour v0; call 118, study `_4.5` §2, §4 T2 T4, §5.1-5.2, §8)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P10.0". HEAD 6dab30b briefs it. Scratch: `...scratchpad\p100\`. One heavy
+# Plan tracker: Lab round P10.1 (the flexible route and the way along the wall; call 121, study `_4.5.1` §4, §5, §8)
+
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P10.1". HEAD a4400ec briefs it. Scratch: `...scratchpad\p101\`. One heavy
 run at a time ACROSS the agents (the `HEAVY_RUNNING` lock, free memory > 3 GB, CPU < 40 %, no stray test process). No git writes.
-8642 stays up; 8644 stopped by its port's pid if started. Never write in `hero/`. No paid generation, voice or sound. Order: A, B, C, D, E.
+8642 stays up; 8644 stopped by its port's pid if started. Never write in `hero/`. No paid generation, voice or sound. Order: 1, 2, 3, then 4, 5, 6.
 
 ## Where it lives
-- `world/route-plan.js` (new, pure, Node-testable; Unity `WallRoute`, `RouteStop`, `WallRouteBuilder.FromPlaces`, `VisitPlanner`,
-  `StopTrimRule`): `ROUTE_WHO` (azu plays; ordered / open declared "later"), `ROUTE_PACE` (Quick and Classic: a stop's telling at
-  most, a link's walk; study §5.2's starting values), `routeFromPlaces` (T2: the places with a card, one stop per card, the card's own
-  place first, left to right), `routeStopTrim` (the tags first, then the budget: whole steps in order, the stop's show always kept, the
-  last one cut at a sentence end), `routePlan` (each stop's budget and planned seconds, the links, the total), `routeLinkDir`.
-- `world/wall-route.js` (new; Unity `RouteRunner` over `WorldTourController`, `RouteLink`): `D.wall.routes` (the automatic "A tour of
-  the wall"), the runner (a stop = the built world tour with its budget, entry and exit; the link beat: the next place named on the
-  edge pointer, Azu walking along the ledge, the balloon moving to it; the end: What next?), the jump (the Mini's Stops and the route's
-  list), Explore › Tours' row, Experiences › 6.1 Routes (list node, the automatic row, stops' budgets passive per length, Who leads),
-  the voice lines (links, start, end, the cut lines).
-- `world/world-tour.js`: two named points: `wt.holds` (a route's link keeps the balloon and Azu between two stops), `wt.title` / the
-  dock's name (the link's "Next along the wall: …"); the look-back lines for every place a tour plays on.
-- `mascot/walk.js`: `azWallStand`'s walk (Azu walks along the ledge to a new spot, a step bob; RM a cut).
-- `core/content.js` / `world/places.js`: call 118 d, three of W's stand-ins carry the Torreão's, the square's and the Tagus's cards.
-- `editor/tree.js`: 6.1 built (list node "Routes"); `EDITOR_INDEX.md` change proposed to the Architect (report).
-- `world/route-scenes.js` (new, Lab only): the console scene `wt_route`.
-- D: `media/make.js` (Download through `claude.use("downloads")`), `media/model.js` (the model's Reconstruction label avoids the names),
-  `tests/test12b.js` [ready] to call 117 b.
-- Tests: `tests/test12u.js` (Node: planner and route record, MUTATE), `tests/test12v.js` (the runner by real taps, MUTATE).
+- `world/route-plan.js` (pure; Unity PROPOSED `RoutePlanner`, `RouteState`): `ROUTE_FLEX` (the tokens: pace 0.5 m/s, story 2 s,
+  first walk x2, cut 70 % / 20 %, the offer 8 s, kept 2 min, pause / walk-off 2 min, pivot 12 s, moved 1.5 m), `routeMetres`,
+  `routeKind`, `routeLeft`, `routeLinkCost`, `routeOrder` (Held-Karp <= 12, the sweep + 2-opt above; pins; ties), `routeNext`,
+  `routeCutState`, `routeReduce` (rule 9's events, no `blocked`), `routeWalkSecs`; `routePlan` takes the measured walks.
+- `world/wall-route.js` (Unity PROPOSED `RouteRunner`): `ui.route.state`; `rtStart` plans from `visitorAlongWall()` (no pose); each stop's
+  end -> `routeNext`; a jump (the Mini's Stops, a tap on a stop's marker) re-plans; the start line (here, behind you, the way) with the
+  "From the beginning" chip; the Editor's 6.1 rows (Order, each stop's Role, From here, Try from here).
+- `world/route-resume.js` (new; Unity PROPOSED `RouteResume`, PlayerPrefs `RoutePlace.<id>`): a detour suspends (`ui.routeHeld`), the
+  offer (the Message toast by Azu, 8 s), dimmed 2 min, the ✦ menu and Explore's row; Pause -> Stopped after 2 min, a walk-off; the cut
+  stop (`routeCutState`); the saved place `tilestories.routePlace.<id>` (saved-place.js's rules and words); the Lab clock (+2 min).
+- `world/route-way.js` + `.css` (new; Unity a LineRenderer on the wall root): the route line along the foot (solid behind, dotted ahead,
+  the next stretch lit, numbered beads filled / hollow; Premium gold hairline, Playful cobalt dotted; Calm at once, RM no drawing), the
+  pointer's distance ("→ 2 m", hidden until the scale is verified), the Lab's "Real length" switch (preview bar; 22.5 m, one section).
+- Small named hooks: `world/world-tour.js` (the dock's distance), `world/pointing.js` (a pointer's distance), `world/guide-button.js`
+  (`gb.items`, `gb.item`, `gb.go`), `guide/controls.js` (`stopToast.offer`, `stopToast.continue`), `guide/saved-place.js` (`sv.noSave`),
+  `world/world.js` (`world.tap`), `world/wall.js` (`cam.zoomLock`), `screen/router.js` (`doAction`'s from).
+- `world/route-scenes.js`: the console scene `wt_flex`.
+- Tests: `tests/test12w.js` (Node, the planner, §4.4's fixtures, MUTATE), `tests/test12x.js` (the runner's flexibility by real taps, MUTATE).
 
 ## Steps
-- [x] A1 route record + automatic tour (route-plan.js, D.wall.routes, cards on the stand-ins)
-- [x] A2 planner + stop trim (Quick, Classic)
-- [x] B  runner: stops via the world tour (budget, entry, exit), links (pointer, walk, balloon), card at each stop, end, jump
-- [x] C  Experiences › 6.1 Routes, Explore › Tours row
-- [x] D1 Download via downloads; D2 model label avoid; D3 test12b [ready]
-- [x] E1 test12u (Node) + MUTATE; E2 wt_route scene; E3 test12v + MUTATE; reruns alone (test12v, test12p x2, test12q, test12r, test12t, test11l)
-- [x] E4 print p100/cap/route_link.png; E5 new lines registered
-- [x] maps (PROTOTYPE_STRUCTURE, STATE_MAP, SCREENS_MAP, tests/README), merge plan "P10.0 done", this tracker
+- [x] 1 the planner (route-plan.js) + test12w (the waiting rule added: walking past a stop still to tell counts double, so §4.4's B holds)
+- [x] 2 the runner (wall-route.js): plan from here, routeNext, jump re-plans, start line + chip, ui.route.state
+- [x] 3 interrupt and resume (route-resume.js; pagehide saves the place)
+- [x] 4 the way along the wall (route-way.js): line, beads, distance, Real length (the line along the places' foot)
+- [x] 5 the Editor (6.1 rows; 3.1 The wall's scale)
+- [x] 6 the new lines (EN, PT, Fun, Expert), registered
+- [x] T1 test12w green + MUTATE (5 groups red)
+- [x] T2 wt_flex scene (passes, 13 s)
+- [x] T3 test12x green (run 1: 64 s) — run 2 and MUTATE in the background script `p101/runs.sh`
+- [x] test12v adjusted to P10.1 (the visitor stands at the start before Explore's tap; a jump lets the stops it passed play): green alone; wt_route green
+- [x] T4 test12u 16/0, test12v 23/0 twice, test12p 25/0, test11l 7/0, test12x 12/0 twice + MUTATE (plan, detour, offer, save, far each red)
+- [x] T5 prints p101/cap/route_line.png (+ the offer)
+- [x] D docs: PROTOTYPE_STRUCTURE, tests/README, STATE_MAP, merge plan call 122; EDITOR_INDEX changes in the report (not applied)
 
-## Results
-- build at 0 (every check). Node: test12u 16/16, MUTATE order / show / cut / pace each red. test12b's Node part ([ready], [still]) green,
-  MUTATE ready / still red.
-- Console: wt_route PASS (21 s).
-- Look: p100/look/s1-s6 (the stop, the link's docked pointer, the list, Explore); fixed: the pointer's lead over the name (was one cut
-  line), the list's panel inside the phone, the pill off the model and its label, the model's label hidden off the screen, Azu off
-  the edge pointers.
-- Tests alone: test12v 23/0 (twice), MUTATE budget / pointer / walk / jump each red alone (link red in MUTATE=1); test12t green with
-  [download] (MUTATE download red); test12p green x3 (one earlier red on tw_away's timing, then green twice); test12q green (its [lines]
-  held to every place a tour plays on); test12r green (an earlier [flip] red did not repeat); test11l re-recorded (#away, #tapbtns) and
-  green; test10x, test10y green.
-- test12b: [ready] (tree, call 117 b) green; [records] and the page's [ready] red at HEAD too (a copy of 6dab30b on 8644: P9.2-P9.3's
-  data, not this round's); [label] pointer vs the model's band fixed in world/pointing.js.
-- Print: p100/cap/route_link.png.
-
+## Part F (the coordinator, mid-round): the four core reds of the run after P10.0 (`scratchpad\core_p100.txt`)
+- [x] test10b [roots]: STALE (call 114/116, P9.3): `D.authoring` is a proper root (5.7 Authoring, the account-wide settings asset,
+      STATE_MAP's row); the list gains it. Alone: ALL PASS.
+- [x] test10c [http]: STALE (call 116, P9.3): the page names 7 models (+ the fixture arch_fall.glb). "No page errors" ["Event"]: REAL
+      BUG (P9.3, world/wall-hosts.js): from disk (file://) the wall's picture cannot be read into WebGL (CORS) and stageTexture's
+      rejection was unhandled; now caught (`WH.gl.wallFailed`, the hosts keep their code twins). Alone: ALL PASS.
+- [x] test10f [list]: STALE (calls 116, 119): assets/ has 26 files (the 6 fixtures named one by one). Alone: ALL PASS.
+- [x] test9r: REAL BUG (P9.0, world/world-tour.js): its four parts (gt:world, tag:playing, pol:comfort, wall:leash) passed no depth to
+      fo(), so they never opened at the Editor's level (Expand all left them closed and empty); now depth 2, as wall:theme. Alone: 28/0.

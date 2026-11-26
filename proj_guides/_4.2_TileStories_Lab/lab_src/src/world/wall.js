@@ -15,6 +15,8 @@ var WALLS={ribeira:{media:"media:paco_gallery_1",img:function(){return mediaSrc(
     {id:"palace",name:T("A palace by the river","Um palácio junto ao rio"),u:.81,v:.5},{id:"houses",name:T("Houses on the hill","Casas na encosta"),u:.39,v:.39},
     {id:"tagus",name:T("The Tagus","O Tejo"),u:.66,v:.72}]}};
 function curWall(){return WALLS[LAB.wall]||WALLS.ribeira}
+/* the zoom kept in its range (1 to 3.2); a feature may hold it (cam.zoomLock: the Lab's Real length, one section a frame, world/route-way.js) */
+function camZoomClamp(z){var f=firstAnswer("cam.zoomLock");return f!=null?f:Math.max(1,Math.min(3.2,z))}
 /* the camera: the wall's picture as the phone sees it, panned (camX, camY) and zoomed (camZoom: nearer the wall) */
 function camGeom(){var wl=curWall(),W=ph.offsetWidth,H=ph.offsetHeight,k=Math.max(W/wl.w,H/wl.h)*ui.camZoom,dw=wl.w*k,dh=wl.h*k;return{W:W,H:H,dw:dw,dh:dh,ox:(W-dw)*ui.camX,oy:(H-dh)*ui.camY}}
 /* the visitor's place along the authored wall (the Wall Locator's You, merge P6.0): the middle of what the camera sees, as a share of the
@@ -33,12 +35,12 @@ var camPan=null,pinch=null,ptrs={};
 ph.addEventListener("pointerdown",function(e){if(ui.stop!=="closed"||ui.view!=="main"||e.target.closest(".camask,.cpin,.mk,#ptool,button,input,.gbtn-wrap,.gbmenu,.gdbub,.gdock,.gdbeat,.gdstrip,.mn-searchp,.mn-resp,.mn-lens,.mn-bar,.mn-hint,.ts-model-wall,.wt-ball,.wt-dock,.wt-cmp,.wt-fact"))return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
   camDrag=null;var ids=Object.keys(ptrs);if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:ui.camZoom};camPan=null}else camPan={x:e.clientX,y:e.clientY,cx:ui.camX,cy:ui.camY};e.stopPropagation()},true);
 ph.addEventListener("pointermove",function(e){if(!ptrs[e.pointerId])return;ptrs[e.pointerId]={x:e.clientX,y:e.clientY};var g=camGeom(),q=ph.getBoundingClientRect().width/ph.offsetWidth;
-  if(pinch){var ids=Object.keys(ptrs),a=ptrs[ids[0]],b=ptrs[ids[1]];if(a&&b){ui.camZoom=Math.max(1,Math.min(3.2,pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d))}}
+  if(pinch){var ids=Object.keys(ptrs),a=ptrs[ids[0]],b=ptrs[ids[1]];if(a&&b){ui.camZoom=camZoomClamp(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d)}}
   else if(camPan){var sx=g.dw-g.W,sy=g.dh-g.H;if(sx>0)ui.camX=Math.max(0,Math.min(1,camPan.cx-(e.clientX-camPan.x)/q/sx));if(sy>0)ui.camY=Math.max(0,Math.min(1,camPan.cy-(e.clientY-camPan.y)/q/sy))}
   if(pinch||camPan)emit("phone.moved")
   camPaint();camLayer();e.stopPropagation()},true);
 ["pointerup","pointercancel"].forEach(function(t){ph.addEventListener(t,function(e){delete ptrs[e.pointerId];if(Object.keys(ptrs).length<2)pinch=null;if(!Object.keys(ptrs).length)camPan=null},true)});
-ph.addEventListener("wheel",function(e){if(ui.stop!=="closed"||ui.view!=="main")return;e.preventDefault();ui.camZoom=Math.max(1,Math.min(3.2,ui.camZoom*(e.deltaY<0?1.1:1/1.1)));emit("phone.moved");camPaint();camLayer()},{capture:true,passive:false});
+ph.addEventListener("wheel",function(e){if(ui.stop!=="closed"||ui.view!=="main")return;e.preventDefault();ui.camZoom=camZoomClamp(ui.camZoom*(e.deltaY<0?1.1:1/1.1));emit("phone.moved");camPaint();camLayer()},{capture:true,passive:false});
 /* camera-ask's own drag: the pan above replaces it */
 camDrag=null;
 /* Editor: Guide tab > Ask about the view gets the wall and What's in view's state (DC37, EDITOR_INDEX 7.5): the mascot's comments on the

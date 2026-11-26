@@ -79,7 +79,10 @@ function whGL(){if(WH.gl)return WH.gl;var T=STAGE.T,cam=new T.OrthographicCamera
   var uni=function(){return{uWall:{value:null},uBox:{value:new T.Vector4()},uPl:{value:new T.Vector2()},uGrid:{value:new T.Vector3()},uGrout:{value:1},uPalK:{value:0.5},uPal:{value:[0,1,2,3,4,5].map(function(){return new T.Vector3()})},uFeather:{value:0},uMix:{value:1}}};
   var mk=function(fs,extra){return new T.ShaderMaterial({uniforms:Object.assign(uni(),extra),vertexShader:WH_VS,fragmentShader:fs,transparent:true,premultipliedAlpha:true,depthTest:false})};
   var mask=mk(WH_FS_MASK,{uMap:{value:null},uRev:{value:null},uK:{value:0},uSoft:{value:0.015},uFoot:{value:new T.Vector2()}}),vid=mk(WH_FS_VIDEO,{uMap:{value:null}}),flow=mk(WH_FS_FLOW,{uT:{value:0},uP:{value:6},uAmp:{value:2},uField:{value:0}}),sc=new T.Scene(),mesh=new T.Mesh(geo,vid);sc.add(mesh);
-  WH.gl={T:T,cam:cam,sc:sc,mesh:mesh,vid:vid,flow:flow,mask:mask,cv:{},wall:null,tex:{},files:{}};stageTexture(WALLS.lisbon.img()).then(function(t){WH.gl.wall=t;worldKick()});return WH.gl}
+  WH.gl={T:T,cam:cam,sc:sc,mesh:mesh,vid:vid,flow:flow,mask:mask,cv:{},wall:null,tex:{},files:{}};stageTexture(WALLS.lisbon.img()).then(function(t){WH.gl.wall=t;worldKick()})
+    // opened from disk (file://) the wall's picture cannot be read into WebGL (the browser's CORS rule for file://): the hosts stay with
+    // their code twins (whGLReady false), as the rest of the page does from disk; never an unhandled rejection (test10c, core P10.0)
+    .catch(function(){WH.gl.wallFailed=true});return WH.gl}
 /* the GL pass can run: three.js loaded (asked once), the wall's picture a texture; the self-test never loads it */
 function whGLReady(){if(isSelfTest())return false;if(!STAGE.T){stageLib().then(worldKick).catch(function(){});return false}var g=whGL();return!!g.wall}
 /* the shared uniforms: the box, the plane, the grid, the grout, the palette and its lock, the feather, the crossfade */

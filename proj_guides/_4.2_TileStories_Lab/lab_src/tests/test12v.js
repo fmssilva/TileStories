@@ -1,7 +1,8 @@
 // test12v (about 150 s): node tests/test12v.js -> PASS/FAIL per check. Round P10.0 (call 118, study _4.5 §4 T1-T4, §5.2): the route
 // runner (world/wall-route.js) on the built tour on the wall, by real taps, as a visitor plays it.
 // [explore]  Explore › Tours lists "A tour of the wall" first, its places and minutes at the visitor's visit length; a real tap starts it
-//            on the wall at the leftmost place, the card closed;
+//            on the wall at the leftmost place, the card closed (round P10.1: the camera is no longer posed: the visitor stands at the
+//            wall's start first; on the Lab's short plane the author's order holds wherever they stand);
 // [plan]     Quick about 5 minutes (4-6), Classic at least as long; each stop's telling within its budget (Quick 60 s) unless its show
 //            alone passes it; each stop plays only what its plan keeps (the teaser and the end always);
 // [words]    the start names the places, the minutes and the first place; each link names the next place by the way it lies along the
@@ -12,7 +13,8 @@
 //            there and its stop begins with its arrival line, Azu on (no hop from the guide's button again); Reduce Motion: Azu never walks;
 // [card]     at a stop the balloon's ⤢ opens the card at Half at the same step and Back to the wall brings the balloon back;
 // [jump]     the Mini's Stops (a real tap) lists the four stops with Here on the current one; a real tap on the last goes there by a link;
-// [end]      the last stop's end line is the route's end, the balloon becomes What next?, the route is over;
+// [end]      the last stop's end line is the route's end, the balloon becomes What next?, the route is over (round P10.1: a jump plans
+//            again, so the stops jumped over still play first, each turned to and let end, then the end);
 // [rest]     without the camera (the preview bar's No camera) Explore's route plays on the rest view, and a link walks the photo to the
 //            next place by itself;
 // [editor]   Experiences › 6.1 Routes: the automatic row first (Automatic · from the places, Azu leads, each length's minutes, 4 stops);
@@ -51,6 +53,9 @@ const { chromium, labUrl } = require('./pw');
 
   // ---------- [explore] ----------
   const row = await J('(function(){var r=ph.querySelector(".xp [data-xpsec=tour] [data-xproute]"),all=[].map.call(ph.querySelectorAll(".xp [data-xpsec=tour] .ts-row"),function(e){return e.getAttribute("data-xproute")||e.getAttribute("data-xptour")});return{first:all[0],text:r?r.textContent:"",min:rtPlan(D.wall.routes[0],"quick").min}})()');
+  // round P10.1: Explore no longer poses the camera at the first stop (the route starts where the visitor stands): the visitor stands at
+  // the wall's start, by the Arched gate, then taps the row (on the Lab's short plane the author's order holds wherever they stand)
+  await R('rtPoseAt("arched_gate");""');
   await tap('.xp [data-xproute="wall_tour"]'); await until('ui.route&&G.on&&ui.wt&&ui.route.i===0', 10000);
   const st0 = await J('(function(){var R=ui.route;return{stops:R.stops.map(function(s){return s.place}),place:ui.wt&&ui.wt.place,view:ui.view,stop:ui.stop,len:R.len,line:stepText(D.tour.guideSteps[0]),first:rtName(R.stops[0].place)}})()');
   ok('[explore] Explore › Tours lists A tour of the wall first, its places and minutes at the visit length (Quick)', row.first === 'wall_tour' && row.text.indexOf('A tour of the wall') === 0 && row.text.indexOf('4 places · about ' + row.min + ' min') > 0, row);
@@ -106,6 +111,8 @@ const { chromium, labUrl } = require('./pw');
   ok('[jump] a real tap on the last stop goes there by a link (its line said), and its stop begins', jl && jw[0] === 'domed_church' && /Domed church/.test(jw[1]) && jw[2] && jarr, { jl, jw, jarr });
 
   // ---------- [end] ----------
+  // the stops the jump went past still play (planned again from the last stop): each one turned to and let end, then the route's end
+  for (let n = 0; n < 4 && await R('!!(ui.route&&ui.route.state.order.length>1)'); n++) { await endStop(); await until('ui.route&&ui.route.phase==="link"', 25000); if (!(await tap('.wt-dock'))) await R('rtsTurn();""'); await until('ui.route&&ui.route.phase==="stop"&&G.on', 15000); }
   await endStop(); const ended = await until('ui.wt&&ui.wt.end&&!ui.route', 25000);
   const en = await J('[!!ph.querySelector(".wt-ball--end .wt-end"),G.tpText]');
   ok('[end] the last stop\'s end line is the route\'s end; the balloon becomes What next?; the route is over', ended && en[0] && /4 places/.test(en[1]), { ended, en });

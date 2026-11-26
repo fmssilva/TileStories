@@ -52,7 +52,7 @@ function svRecapOf(poi,id){var st=svTour(poi),j=st.findIndex(function(s){return 
 function svContinue(poi){poi=poi||svPoi();var of=svOffer(poi);if(!of){startTour();return}if(of.within){resumeTourAt();return}G.svRecap={id:of.id,text:svRecapOf(poi,of.id)};if(G.on)stopTour();if(typeof hideStopUi==="function")hideStopUi();G.resumeAt=null;
   startTour({id:of.id})}
 /* ----- the tour: a step reached is kept; the end clears; a start from the start clears (and says once that the tour changed) ----- */
-on("startTour.before",function(from){G.svNoSave=!!(G.demoTour||G.atForce||ui.howSaved);if(from||G.svNoSave)return;var poi=svPoi(),s=svState(poi);
+on("startTour.before",function(from){G.svNoSave=!!(G.demoTour||G.atForce||ui.howSaved||firstAnswer("sv.noSave")===true);if(from||G.svNoSave)return;var poi=svPoi(),s=svState(poi);
   if(s&&!s.thisVisit&&!s.expired&&s.changed&&D.guide.svOn)G.svNotice=true;if(s)svDrop(poi)});
 on("startTour.after",function(){G.svRecap=null;G.svNotice=false});
 on("runStep.before",function(){var st=G.on&&D.tour.guideSteps[G.i];if(!st)return;var T2=function(k,f){var o={};langCodes().forEach(function(l){o[l]=f?f(l):wordIn(D.words.tx[k],l)});return o};

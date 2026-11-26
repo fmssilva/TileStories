@@ -1,0 +1,8 @@
+/* The way along the wall and a route held (world/route-way.js, world/route-resume.js, round P10.1): the docked edge pointer's and a
+   pointer's distance ("→ 2 m"), and the route's offer after a detour (the Stop toast's Message, placed like it). Unity: labels in the
+   TourBalloon's docked state and the pointer layer; the offer a UI Toolkit toast (RouteResume, PROPOSED) */
+.wtour .wt-ballfar{display:block;font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-accent-text)}
+.wtour .wt-dockn .wt-dockfar{display:block;font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);color:var(--ts-accent-text)}
+.mn-ptr .mn-far{font:600 var(--ts-size-caption)/1.2 var(--ts-font-body);margin-inline-start:var(--ts-space-1)}
+.rt-offer{position:absolute;left:var(--ts-space-3);right:var(--ts-space-3);z-index:17}
+.ts-motion-reduced .rt-offer{animation:none}

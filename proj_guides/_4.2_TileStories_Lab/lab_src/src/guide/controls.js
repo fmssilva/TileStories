@@ -17,10 +17,11 @@ on("runStep.after",function(){var st=D.tour.guideSteps[G.i];if(st&&st.act==="end
    words, Continue the main button the full row under them, then one quiet line (Start again · What next?) */
 function stopUiHtml(kind){if(kind==="ask")return compHtml("message",{form:"toast",text:TXT("guide_stop_ask"),role:"alertdialog",hook:"gstopask",attrs:' aria-label="'+TXH("guide_stop_ask")+'"',
     actions:[{label:TXT("guide_stop_yes"),kind:"main",size:"s",attrs:' data-gstop="yes"'},{label:TXT("guide_stop_no"),kind:"tonal",size:"s",attrs:' data-gstop="no"'}]});
-  var of=svOffer()||{n:G.i+1,of:Math.max(1,svTour().length)};
+  /* a route's stop stopped (round P10.1): the route's own offer, "Continue the tour (stop 2 of 4)" (stopToast.offer: world/route-resume.js) */
+  var ro=firstAnswer("stopToast.offer"),of=ro||svOffer()||{n:G.i+1,of:Math.max(1,svTour().length)};
   /* round 17c (the developer): under the gold Continue, one quiet line: Start again and What next? (the tour's end panel, paused: guide/tour-end.js) */
   return compHtml("message",{form:"toast",stack:true,text:TXT("guide_stopped"),role:"status",hook:"gtoast gtsv",attrs:' aria-label="'+TXH("guide_stopped")+'"',
-    actions:[{label:svLabel(of),kind:"main",size:"s",width:"full",hook:"gtcont",attrs:' data-gstop="resume"'}],
+    actions:[{label:ro?ro.label:svLabel(of),kind:"main",size:"s",width:"full",hook:"gtcont",attrs:' data-gstop="resume"'}],
     quiet:[{label:TXT("sv_again"),kind:"soft",size:"s",hook:"gtagain",attrs:' data-gstop="again"'}].concat(typeof teOpenPaused==="function"&&D.guide.teOn?[{label:TXT("te_title"),kind:"soft",size:"s",hook:"gtnext",attrs:' data-gstop="next"'}]:[])})}
 function hideStopUi(){clearTimeout(G.toastT);ph.querySelectorAll(".gtoast,.gstopask").forEach(function(x){x.remove()})}
 /* above whatever is at the foot of the phone: the dock, the guide's button, the Navigation Bar */
@@ -33,7 +34,7 @@ function stopUi(kind){hideStopUi();var w=document.createElement("div");w.innerHT
 on("stopTap.answer",function(){if(!G.on)return;if(D.guide.stopUndo==="ask"){G.explicitPause=true;pauseTour();G.explicitPause=false;stopUi("ask");return true}
   keepResume();stopTour();stopUi("toast");return true});
 ph.addEventListener("click",function(e){var t=e.target.closest("[data-gstop]");if(!t)return;e.stopPropagation();var k=t.dataset.gstop;
-  if(k==="resume"){svContinue();return}if(k==="again"){hideStopUi();startTour();return}if(k==="next"){hideStopUi();teOpenPaused();return}hideStopUi();if(k==="yes"){keepResume();stopTour()}else if(k==="no")resumeTour()},true);
+  if(k==="resume"){if(firstAnswer("stopToast.continue")===true){hideStopUi();return}svContinue();return}if(k==="again"){hideStopUi();if(firstAnswer("stopToast.again")===true)return;startTour();return}if(k==="next"){hideStopUi();teOpenPaused();return}hideStopUi();if(k==="yes"){keepResume();stopTour()}else if(k==="no")resumeTour()},true);
 /* a start from the start (not a demo's tour) is Start again: this visit's place goes (round 17b; the next visit's: guide/saved-place.js) */
 on("startTour.before",function(from){hideStopUi();if(!from&&!(G.demoTour||G.atForce||ui.howSaved))G.resumeAt=null});
 /* ----- Previous: mid-sentence it says the sentence again from its first word; a second tap within 2 s goes to the step before ----- */

@@ -16,12 +16,22 @@
      goes there by a link.
    - The end: the last stop's last line is the route's end, then the balloon becomes What next? (world/world-tour.js). The route's
      stamps join it in a later round (call 118 b).
-   State: D.wall.routes (the author's), ui.route (what plays: {id, len, plan, stops, i, phase stop | link | end, next, keep, cut, entry,
-   exit}). */
-D.wall.routes=[{id:"wall_tour",from:"places",who:"azu",lengths:["quick","classic"],name:T("A tour of the wall","Uma volta à parede")}];
+   Round P10.1 (call 121, study _4.5.1 §4, §8): the flexible route. rtStart plans from where the visitor stands (visitorAlongWall: the
+   nearest stop, the nearer end, then the other end on a long wall; the author's order on a short one), never posing the camera; each
+   stop's end goes to the plan's next (routeNext, planned again from where the visitor stands), a jump (the Mini's Stops, a tap on a
+   stop's marker) plans again with that stop next; the start line says where it starts and what is behind, with "From the beginning"
+   on the balloon. It never plans in the middle of a stop and never says "recalculating": the line and the pointer simply change.
+   A detour, Stop, a long pause and a walk-off hold the route (world/route-resume.js); the line on the wall (world/route-way.js).
+   Unity, PROPOSED: RouteRunner holds a RouteState and asks RoutePlanner at those moments only.
+   State: D.wall.routes (the author's: type, each stop's role), ui.route (what plays: {id, len, plan, stops, i, phase stop | link | end,
+   next, keep, cut, entry, exit, state (the planner's RouteState: done, partial, order, at, why, plans)}). */
+/* type: List (flexible) or Story (kept; T7, a later round); roles: a stop's Role by its place (Opens, Finale, Opens and ends; none) */
+D.wall.routes=[{id:"wall_tour",from:"places",who:"azu",type:"list",roles:{},lengths:["quick","classic"],name:T("A tour of the wall","Uma volta à parede")}];
 ui.route=null;
+/* the Lab's clock for the route's timeouts (the preview bar's +2 min while a route plays or is held; Lab only): ms added to the phone's */
+LAB.rtClock=0;
 /* the route's spoken lines: Fun's the row's, Expert's a calmer guide's (core/words.js TXAUD: Language · Audience cells) */
-["rt_start","rt_arrive","rt_link_right","rt_link_left","rt_link_up","rt_link_down","rt_end"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
+["rt_start","rt_arrive","rt_link_right","rt_link_left","rt_link_up","rt_link_down","rt_end","rt_start_here","rt_start_on","rt_from_start","rt_back"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 COMP["exp:route"]=["Experiences","Routes"];
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.routes\\.|"));
 
@@ -58,59 +68,109 @@ function rtInfos(card,place,ctx){var pt=pointOf(card);return rtStepsOf(card).fil
 /* the route planned for a visit length, at the phone's language and audience (each plan is made once for what it is made from) */
 var RT_MEMO={};
 function rtPlan(r,len){var stops=rtStops(r),ctx=Object.assign(scopeNow(),{length:len}),key;
-  try{key=JSON.stringify([r.id,len,ctx.lang,ctx.audience,guideSpeed(),stops,ui.m&&ui.m.poi,D.tour.tours,D.tour.guideSteps,ui.fullSteps,D.words.tx.rt_start,D.words.tx.rt_arrive,D.wall.pois.map(function(p){return[p.id,p.summary,p.name]})])}catch(e){key=""}
+  try{key=JSON.stringify([r.id,len,ctx.lang,ctx.audience,guideSpeed(),stops,ui.m&&ui.m.poi,D.tour.tours,D.tour.guideSteps,ui.fullSteps,D.words.tx.rt_start,rtWall(),r.roles,D.words.tx.rt_arrive,D.wall.pois.map(function(p){return[p.id,p.summary,p.name]})])}catch(e){key=""}
   if(key&&RT_MEMO[key])return RT_MEMO[key];
-  var mk=function(min){return routePlan(stops,len,{steps:function(st){return rtInfos(st.card,placeById(st.place),ctx)},entry:function(i){return rtSecs(rtEntryLine(stops,i,min))},link:function(i){return rtSecs(rtExitLine(stops,i,i+1))}})};
+  // round P10.1: the walk between two stops from the measured metres at 0.5 m/s once the wall's scale is verified, else the token
+  var w=rtWall(),ps=rtPS(r,stops),walk=function(i){return w.verified&&ps[i+1]?routeWalkSecs(ps[i+1].m-ps[i].m):null};
+  var mk=function(min){return routePlan(stops,len,{steps:function(st){return rtInfos(st.card,placeById(st.place),ctx)},entry:function(i){return rtSecs(rtEntryLine(stops,i,min))},link:function(i){return rtSecs(rtExitLine(stops,i,i+1))},walk:walk})};
   // the start line says the minutes: planned once with a guess, then with the minutes it came to
   var p=mk(1);if(!p.later)p=mk(p.min);p.stops&&p.stops.forEach(function(s,i){s.ctx=ctx;s.i=i});if(key){if(Object.keys(RT_MEMO).length>40)RT_MEMO={};RT_MEMO[key]=p}return p}
 /* a stop's cut lines (its first sentences kept), by step id */
 function rtCuts(card,place,ctx,trim){var inf=rtInfos(card,place,ctx),out={};Object.keys(trim.cut).forEach(function(id){var x=inf.filter(function(s){return s.id===id})[0];if(x)out[id]=x.ss.slice(0,trim.cut[id]).join(" ")});return out}
 
+/* ----- the flexible plan (round P10.1): the planner's stops, where the visitor stands, the words that say the plan ----- */
+function rtNow(){return Date.now()+(+LAB.rtClock||0)}
+function rtRole(r,place){var v=(r&&r.roles||{})[place];return v==="opens"||v==="finale"||v==="both"?v:""}
+/* the planner's stops: each place's metres along the wall (world/route-way.js rtWall: the scale), its author's index and its Role */
+function rtPS(r,stops){var w=rtWall();return(stops||rtStops(r)).map(function(s,i){var p=placeById(s.place);return{id:s.place,idx:i,m:routeMetres(p.pos,w),role:rtRole(r,s.place)}})}
+/* where the visitor stands (m along the wall), or null without the camera (the rest view: the author's order) */
+function rtHere(){var v=visitorAlongWall();return v==null?null:v*rtWall().lengthM}
+function rtCtx(R,here){var r=rtRoute(R.id),ps=rtPS(r,R.stops),hub=ps.filter(function(s){return s.role==="both"})[0];return{stops:ps,kind:routeKind(r),here:here,now:rtNow(),hubM:hub?hub.m:null}}
+function rtIdx(R,place){for(var i=0;i<R.stops.length;i++)if(R.stops[i].place===place)return i;return-1}
+/* a route's version: its Type and its stops (a saved place of another version starts again) */
+function rtVer(r,stops){return JSON.stringify([r.type||"list",(stops||rtStops(r)).map(function(s){return s.place})])}
+/* the side a place lies on from another along the wall, and its word ("right" / "left"; in PT "para a direita") */
+function rtSide(ps,a,b){var x=ps.filter(function(s){return s.id===a})[0],y=ps.filter(function(s){return s.id===b})[0];return x&&y&&y.m<x.m?-1:1}
+function rtDirWord(d){return TXT(d<0?"rt_dir_left":"rt_dir_right")}
+/* the start line for a plan (order: the places in turn): From the beginning's own; the author's order from its first place, the P10.0 line;
+   else "You're right by {first}, so let's begin here" and, with places on both sides, "{second} is just behind you, then we'll walk {way}" */
+function rtStartWords(r,stops,order,why,min,fromStart){var n=fmtNum(stops.length),m=fmtNum(min||1),ps=rtPS(r,stops),f=order[0];if(!f)return"";
+  if(fromStart)return rtFill(TXT("rt_from_start"),[null,null,rtName(f)],{0:n,1:m});
+  if(order.length<2||f===stops[0].place&&why==="in order")return rtFill(TXT("rt_start"),[null,null,rtName(f)],{0:n,1:m});
+  var d1=rtSide(ps,f,order[1]),both=order.slice(2).some(function(id){return rtSide(ps,f,id)!==d1});
+  return both?rtFill(TXT("rt_start_here"),[null,null,rtName(f),rtName(order[1])],{0:n,1:m,4:rtDirWord(-d1)}):rtFill(TXT("rt_start_on"),[null,null,rtName(f)],{0:n,1:m,3:rtDirWord(d1)})}
+function rtStartLine(R,min){return(R.notice?TXT("sv_changed")+" ":"")+rtStartWords(rtRoute(R.id),R.stops,R.state.order,R.state.why,min,R.from==="start")}
+/* the arrival after Continue (a stop not cut): "Welcome back! On we go: {place}. {summary}" */
+function rtBackLine(place){var p=placeById(place);return rtFill(TXT("rt_back"),[rtName(place)],{1:p?L(p.summary):""})}
+/* the stop's exit: the link to the plan's next place, or the route's end */
+function rtExitTo(from,to,n){return to?rtLinkLine(from,to):rtFill(TXT("rt_end"),null,{0:fmtNum(n)})}
+
 /* ----- the runner ----- */
 function rtOn(){return!!ui.route}
 /* the stop's tour is the one playing now (its point open) */
 function rtStopNow(){var R=ui.route;return!!R&&R.i>=0&&(ui.m&&ui.m.poi||"painting")===R.stops[R.i].card}
-/* start a route (Explore › Tours, the Editor's demo, the console): o.at a stop to start from, o.pose the camera turned to it (the Lab's
-   stand-in for walking to the wall's start) */
-function rtStart(id,o){o=o||{};var r=rtRoute(id);if(!r)return false;var stops=rtStops(r);if(!stops.length)return false;rtEndRoute("a new route");if(G.on)stopTour();tapClose();rtListClose(true);
+/* start a route (Explore › Tours, the Editor's demo, the console): planned from where the visitor stands (round P10.1: no pose); o.from
+   "start" From the beginning (planned from its first place); o.at a stop to start at (a jump); o.pose the camera turned to the first stop
+   (the Editor's Play it on the wall only: the Lab's stand-in for walking there) */
+function rtStart(id,o){o=o||{};var r=rtRoute(id);if(!r)return false;var stops=rtStops(r);if(!stops.length)return false;var notice=rtChangedNotice(id);rtEndRoute("a new route");if(G.on)stopTour();tapClose();rtListClose(true);
   if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});var len=rtLen();
-  ui.route={id:id,len:len,plan:rtPlan(r,len),stops:stops,i:-1,phase:"stop",why:o.why||""};var k=Math.max(0,Math.min(stops.length-1,+o.at||0));
-  if(o.pose&&cameraOn())rtPoseAt(stops[k].place);emit("route.started",id);rtGo(k);return true}
+  ui.route={id:id,len:len,plan:rtPlan(r,len),stops:stops,i:-1,phase:"stop",why:o.why||"",from:o.from||"",notice:notice};var R=ui.route;
+  var ctx=rtCtx(R,o.from==="start"?rtPS(r,stops)[0].m:rtHere());R.state=routeReduce({id:id,ver:rtVer(r,stops),len:len},{type:"start"},ctx);
+  if(o.at!=null){R.state=routeReduce(R.state,{type:"jump",id:stops[Math.max(0,Math.min(stops.length-1,+o.at))].place},ctx);R.state.phase="stop"}
+  var k=rtIdx(R,R.state.at);if(o.pose&&cameraOn())rtPoseAt(stops[k].place);emit("route.started",id);rtGo(k);return true}
 /* a stop begins: its place's tour, as On tap's Tour starts it */
-function rtGo(k){var R=ui.route,st=R.stops[k];R.i=k;R.phase="stop";R.next=null;R.starting=true;try{doAction("tour",st.card,"route",st.place)}finally{R.starting=false}emit("route.stop",k)}
+function rtGo(k){var R=ui.route,st=R.stops[k],pt=R.state.partial[st.place],from=null;R.i=k;R.phase="stop";R.next=null;R.starting=true;R.cutRun=null;R.resumed=null;R.state.at=st.place;R.state.phase="stop";
+  // a stop cut earlier (routeCutState: partial): within 2 min back to its sentence (guide/controls.js's G.startWord), later "Where we were: …" first
+  if(pt&&pt.step){var within=rtNow()-pt.t<=ROUTE_FLEX.sentence_s*1000;from={id:pt.step};R.resumed=within?"sentence":"recap";if(within)G.startWord=pt.k||0;else G.svRecap={id:pt.step,text:svRecapOf(st.card,pt.step)}}
+  try{doAction("tour",st.card,"route",st.place,from)}finally{R.starting=false}rtSave(R);emit("route.stop",k)}
 /* the trim, the entry and the exit of the stop starting now (before guide/audiences.js filters its steps: the latest joiner runs first) */
-on("startTour.before",function(){var R=ui.route;if(!R)return;if(!R.starting){rtEndRoute("another tour started");return}
-  var st=R.stops[R.i],pl=placeById(st.place),ctx=Object.assign(scopeNow(),{length:R.len}),min=R.plan.min||1;R.entry=rtEntryLine(R.stops,R.i,min);R.exit=rtExitLine(R.stops,R.i,R.i+1);
-  R.trim=routeStopTrim(rtInfos(st.card,pl,ctx),ROUTE_PACE[R.len].stop,{entry:rtSecs(R.entry)});R.keep={};R.trim.keep.forEach(function(id){R.keep[id]=true});R.cut=rtCuts(st.card,pl,ctx,R.trim)});
+on("startTour.before",function(){var R=ui.route;if(!R)return;if(!R.starting){rtSuspend("detour","another tour");return}
+  // round P10.1: the first stop says the start (where it starts, what is behind), a stop after Continue the welcome back, else the arrival;
+  // its exit names the plan's next (planned again at its end, never in its middle)
+  var st=R.stops[R.i],pl=placeById(st.place),ctx=Object.assign(scopeNow(),{length:R.len}),min=R.plan.min||1;R.entry=!R.played?rtStartLine(R,min):R.back?rtBackLine(st.place):rtEntryLine(R.stops,R.i,min);
+  R.saidNext=R.state.order[1]||null;R.exit=rtExitTo(st.place,R.saidNext,R.stops.length);R.played=true;R.back=false;
+  var inf=rtInfos(st.card,pl,ctx);R.trim=routeStopTrim(inf,ROUTE_PACE[R.len].stop,{entry:rtSecs(R.entry)});R.keep={};R.trim.keep.forEach(function(id){R.keep[id]=true});R.cut=rtCuts(st.card,pl,ctx,R.trim);
+  // what the cut rule reads (routeCutState): each kept step's seconds, the entry's, the stop's show
+  R.secs={};inf.forEach(function(s){R.secs[s.id]=s.secs});R.entrySecs=rtSecs(R.entry);R.showId=(inf.filter(function(s){return s.show&&R.keep[s.id]&&s.act!=="teaser"&&s.act!=="end"})[0]||{}).id||null});
+/* a route's stop starting is never the POI tour's own saved place: the route keeps its own (world/route-resume.js) */
+on("sv.noSave",function(){var R=ui.route;return R&&R.starting?true:undefined});
 on("stepFits.ok",function(ok,st){var R=ui.route;return ok&&R&&R.starting&&R.keep?!!R.keep[st.id]:ok});
 on("stepText.answer",function(st){var R=ui.route;if(!R||!G.on||!st||!rtStopNow())return;if(st.act==="teaser")return R.entry;if(st.act==="end")return R.exit;if(R.cut&&R.cut[st.id]!=null)return R.cut[st.id]});
 /* the stop's last line said: the link to the next stop, or (the last stop) the end: What next? */
 on("tourEnd.answer",function(){var R=ui.route;if(!R)return;if(R.phase==="link")return true;if(R.phase!=="stop"||!rtStopNow())return;
-  if(R.i>=R.stops.length-1){R.phase="end";return}rtLinkStart(R.i+1);return true});
+  // the stop done: planned again from where the visitor stands; the link to the plan's next (its own line when the plan changed)
+  var st=R.stops[R.i];R.state=routeReduce(R.state,{type:"stopEnded",id:st.place},rtCtx(R,rtHere()));rtSave(R);var nx=routeNext(R.state);
+  if(!nx){R.phase="end";return}rtLinkStart(rtIdx(R,nx),nx!==R.saidNext?rtLinkLine(st.place,nx):null);return true});
 /* the link: the told place becomes the next stop's, the tour holding at its last line (line: a jump's own link line, said now) */
 function rtLinkStart(k,line){var R=ui.route,to=R.stops[k];R.phase="link";R.next=k;R.t0=performance.now();clearTimeout(G.nextT);G.run=(G.run||0)+1;G.waiting=true;
   if(!ui.wt){rtArrive();return}
   // the card open at the stop's end: the wall again, the tour going on there
   if(ui.wt.where==="card"){ui.wt.where="wall";ui.wt.s=null;ui.wt.hop=true;goScreen("main",{stop:"closed"});renderPhone(false)}
-  var w=ui.wt;w.link={to:to.place,title:rtFill(TXT("rt_next"),[rtName(to.place)]),lead:TXT("rt_next").split("{0}")[0].replace(/[\s:,·]+$/,"")};w.place=to.place;w.home=null;w.size="caption";w.key="";w.held=false;w.stage=null;w.spotT0=0;w.up=0;wsClear();
+  var w=ui.wt;w.link={to:to.place,name:rtFill(TXT("rt_next"),[rtName(to.place)]),lead:TXT("rt_next").split("{0}")[0].replace(/[\s:,·]+$/,""),far:rtFar(to.place)};w.link.title=w.link.name+(w.link.far?" "+w.link.far:"");w.place=to.place;w.home=null;w.size="caption";w.key="";w.held=false;w.stage=null;w.spotT0=0;w.up=0;wsClear();
   if(line){stopSpeech();G.tpText=line;renderGuide(line);say(line,function(i){markWord(i,null)},function(){})}
   if(w.rest||!cameraOn())rtGlide(to.place);emit("route.link",k);rtTick();wtKick()}
 /* each frame of a link: the next place in view (on the screen, the balloon tied to it), Azu arrived, the photo still, the link's beat
    (the long duration) past: its stop begins */
 function rtLinkBeat(){return themeMs("--ts-duration-long")||1100}
-function rtTick(){var R=ui.route;if(!R||R.phase!=="link")return;requestAnimationFrame(rtTick);if(!ui.wt)return;var p=placeById(R.stops[R.next].place),P=worldToScreen(p.pos.x,p.pos.y),W=ph.offsetWidth,H=ph.offsetHeight,
+function rtTick(){var R=ui.route;if(!R||R.phase!=="link")return;requestAnimationFrame(rtTick);if(!ui.wt)return;rtLinkMoved(R);if(ui.route!==R||R.phase!=="link")return;var p=placeById(R.stops[R.next].place),P=worldToScreen(p.pos.x,p.pos.y),W=ph.offsetWidth,H=ph.offsetHeight,
     az=ph.querySelector(".azwalker.az-wall"),st=ui.wt.look.state;
   // the next place in view: on the screen with its balloon tied to it (in view or edging: the tour plays there), or on the rest view
   R.seen={mid:!P.behind&&P.x>=0&&P.x<=W&&P.y>=0&&P.y<=H&&ui.wt.where==="wall"&&(lookAwayTied(st)||st==="lowered"||!!ui.wt.rest),walking:!!(az&&az._walking),glide:!!R.glide};
   if(R.seen.mid&&!R.seen.walking&&!R.seen.glide&&!G.paused&&!R.list&&performance.now()-R.t0>=rtLinkBeat())rtArrive()}
+/* during a link: the pointer's distance follows the visitor; a walk past the next stop on its far side (1.5 m) plans again and the link
+   turns to the new next, with its own line (routeReduce's moved; every half second) */
+function rtLinkMoved(R){var w=ui.wt;if(w&&w.link){var f=rtFar(w.link.to);if(f!==w.link.far){w.link.far=f;w.link.title=(w.link.name||w.link.title)+(f?" "+f:"");w.key=""}}var t=performance.now();if(t-(R.movedT||0)<500)return;R.movedT=t;
+  var s2=routeReduce(R.state,{type:"moved"},rtCtx(R,rtHere()));if(s2.plans===R.state.plans)return;R.state=s2;var nx=routeNext(s2);if(nx&&nx!==R.stops[R.next].place)rtLinkStart(rtIdx(R,nx),rtLinkLine(R.stops[R.i].place,nx))}
 function rtArrive(){var R=ui.route;if(!R||R.phase!=="link")return;var k=R.next;R.arriving=true;try{if(G.on)stopTour()}finally{R.arriving=false}rtGo(k)}
 /* the Mini's Next during a link goes on at once; the tour's own move-on waits for the link */
 on("next.answer",function(how){var R=ui.route;if(!R||R.phase!=="link")return;if(how==="skip")rtArrive();return true});
 /* Previous during a link: back into the stop it left */
 on("runStep.before",function(){var R=ui.route;if(!R||R.phase!=="link"||R.arriving||R.starting||!ui.wt)return;var w=ui.wt;w.link=null;w.place=R.stops[R.i].place;w.home=null;w.key="";R.phase="stop";R.next=null});
 /* a stop that ends the route: the end's What next? closed, the tour stopped, another tour started, the wall changed */
-on("stopTour.after",function(){var R=ui.route;if(!R||R.arriving||R.starting)return;if(R.phase==="end"){ui.route=null;emit("route.ended","end");return}rtEndRoute("the tour stopped")});
-function rtEndRoute(why){var R=ui.route;if(!R)return;ui.route=null;rtListClose(true);if(ui.wt&&ui.wt.link){ui.wt.link=null;wtEnd()}emit("route.ended",why)}
+on("stopTour.after",function(){var R=ui.route;if(!R||R.arriving||R.starting)return;if(R.phase==="end"){ui.route=null;rtDrop(R.id);emit("route.ended","end");return}rtSuspend(R.holdKind||"detour",R.holdWhy||"the tour stopped")});
+/* the route's end for good: End, its last stop, a new route (round P10.1: a detour, Stop, a long pause or a walk-off hold it instead);
+   its saved place goes */
+function rtEndRoute(why){var R=ui.route,H=ui.routeHeld;ui.routeHeld=null;rtOfferHide();if(R||H)rtDrop((R||H).id);if(!R){if(H)emit("route.ended",why);return}ui.route=null;rtListClose(true);if(ui.wt&&ui.wt.link){ui.wt.link=null;wtEnd()}emit("route.ended",why)}
 /* the photo walks to the next place (the rest view, no camera): the pose glides there, as the visitor walking would */
 function rtPoseOf(id){var p=placeById(id),g=camGeom(),sx=g.dw-g.W,sy=g.dh-g.H;return{x:sx>0?Math.max(0,Math.min(1,(p.pos.x/D.wall.plane.w*g.dw-g.W/2)/sx)):ui.camX,y:sy>0?Math.max(0,Math.min(1,(p.pos.y/D.wall.plane.h*g.dh-g.H*0.42)/sy)):ui.camY}}
 function rtPoseAt(id){var q=rtPoseOf(id);ui.camX=q.x;ui.camY=q.y;camTurn(0,0,0)}
@@ -130,14 +190,26 @@ function rtListOpen(){var R=ui.route;if(!R)return;rtListClose(true);R.list=true;
 function rtListClose(quiet){var e=ph.querySelector(".rt-list");if(e)e.remove();var R=ui.route;if(!R||!R.list)return;R.list=false;if(!quiet&&G.on&&G.paused)resumeTour();if(!quiet)renderGuide()}
 /* a jump: the link to that stop (from the stop the route is at), its own line said now */
 function rtJump(k){var R=ui.route;if(!R)return;rtListClose(true);if(k===R.i&&R.phase==="stop"){if(G.paused)resumeTour();renderGuide();return}
-  if(!G.on||R.phase==="end"){rtStart(R.id,{at:k});return}G.paused=false;rtLinkStart(k,rtLinkLine(R.stops[R.i].place,R.stops[k].place))}
+  if(!G.on||R.phase==="end"){rtStart(R.id,{at:k});return}var ctx=rtCtx(R,rtHere()),to=R.stops[k].place;
+  if(R.phase==="stop"&&rtStopNow())R.state=routeReduce(R.state,{type:"stopCut",id:R.stops[R.i].place,run:rtRun(R)},ctx);R.state=routeReduce(R.state,{type:"jump",id:to},ctx);rtSave(R);
+  G.paused=false;rtLinkStart(k,rtLinkLine(R.stops[R.i].place,to))}
+/* what was heard of the stop playing now (routeCutState's run): the steps passed and the share of the line said, its show, its step and sentence */
+function rtRun(R){var steps=D.tour.guideSteps,i=Math.max(0,G.i),w=(G.words||[]).length,hk=G.hl&&G.hl.k>=0?G.hl.k:-1,f=w?Math.min(1,(hk+1)/w):0,heard=0,showAt=-1,cur=steps[i];
+  steps.forEach(function(s,j){var sec=s.act==="teaser"?R.entrySecs||0:(R.secs||{})[s.id]||0;if(j<i)heard+=sec;else if(j===i)heard+=sec*f;if(s.id===R.showId)showAt=j});
+  var rec=cur&&/^(recap|intro)$/.test(cur.act),at=rec?steps[i+1]:cur;
+  return{show:!R.showId||showAt>=0&&(showAt<i||showAt===i&&f>=0.9),heard:heard,kept:R.trim?R.trim.secs:0,entryOnly:!cur||cur.act==="teaser",step:at&&!/^(teaser|recap|intro)$/.test(at.act)?at.id:null,k:!rec&&hk>=0?sentenceStart(hk):0}}
+/* a tap on the wall during a route (world.tap): a stop's marker is a jump, another place a detour (the route held, its On tap opens);
+   the stop playing now, nothing */
+on("world.tap",function(p){var R=ui.route;if(!R||!p||R.phase==="end")return;var k=rtIdx(R,p.id);if(k>=0){if(!(k===R.i&&R.phase==="stop"))rtJump(k);return true}
+  if(!G.on)return;R.holdKind="detour";R.holdWhy="another place";stopTour();tapOpen(p.id);return true});
 ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rt],[data-rtjump]");if(!t)return;e.stopPropagation();e.preventDefault();
   if(t.dataset.rtjump!=null){feedback("tap");rtJump(+t.dataset.rtjump);return}var k=t.dataset.rt;if(k==="list"){feedback("tap");if(ui.route&&ui.route.list)rtListClose();else rtListOpen()}else if(k==="close")rtListClose()},true);
 
 /* ----- Explore › Tours: the route first (screen/explore.js) ----- */
-on("explore.tourRows",function(rows,match){return D.wall.routes.map(function(r){var nm=L(r.name);if(match&&!match(nm))return null;var n=rtStops(r).length,pl=rtPlan(r,rtLen());
-  return{lead:{icon:"route"},title:nm,line:rtFill(TXT("rt_explore_line"),null,{0:fmtNum(n),1:fmtNum(pl.min||1)}),trail:{chev:1},attrs:' data-xproute="'+esc(r.id)+'" tabindex="0"'}}).filter(Boolean).concat(rows)});
-ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xproute]");if(!t)return;e.stopPropagation();ui.xpQ="";rtStart(t.dataset.xproute,{why:"explore",pose:true})},true);
+on("explore.tourRows",function(rows,match){return D.wall.routes.map(function(r){var nm=L(r.name);if(match&&!match(nm))return null;var n=rtStops(r).length,pl=rtPlan(r,rtLen()),of=rtHeldOffer(r.id);
+  return{lead:{icon:"route"},title:nm,line:of?of.label:rtFill(TXT("rt_explore_line"),null,{0:fmtNum(n),1:fmtNum(pl.min||1)}),trail:{chev:1},attrs:' data-xproute="'+esc(r.id)+'"'+(of?' data-xpcont="1"':"")+' tabindex="0"'}}).filter(Boolean).concat(rows)});
+/* round P10.1: no pose (the route starts where the visitor stands); a held route's row continues it */
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xproute]");if(!t)return;e.stopPropagation();ui.xpQ="";if(t.dataset.xpcont){rtContinue(t.dataset.xproute);return}rtStart(t.dataset.xproute,{why:"explore"})},true);
 
 /* ----- the voice registry: the route's lines, each audience and visit length it plays at (the start, each arrival, each link between
    two stops, a jump's included, the end, each stop's cut lines) ----- */
@@ -146,7 +218,12 @@ on("voice.lines",function(R){D.wall.routes.forEach(function(r){var stops=rtStops
     pl.stops.forEach(function(s,k){Object.keys(s.trim.cut).length&&Object.values(rtCuts(s.card,placeById(s.place),s.ctx,s.trim)).forEach(function(t){R.add(O,"Routes · "+nm+" · "+rtName(s.place)+" cut to its budget"+at,t)})})});
   stops.forEach(function(s,k){if(k)R.add(O,"Routes · "+nm+" · the arrival at "+rtName(s.place)+" ("+who+")",rtEntryLine(stops,k,1));
     stops.forEach(function(b,j){if(j!==k)R.add(O,"Routes · "+nm+" · the link to "+rtName(b.place)+" ("+who+")",rtLinkLine(s.place,b.place))})});
-  R.add(O,"Routes · "+nm+" · the end ("+who+")",rtExitLine(stops,stops.length-1,null))})})});
+  R.add(O,"Routes · "+nm+" · the end ("+who+")",rtExitLine(stops,stops.length-1,null));
+  // round P10.1: the start from each stop on the real wall (where it starts, what is behind, the way), From the beginning, the welcome back
+  r.lengths.forEach(function(len){if(!ROUTE_PACE[len])return;var pl=rtPlan(r,len),at=" ("+(LENGTH_NAMES[len]||len)+", "+who+")",ps=rtPS(r,stops).map(function(s){return Object.assign({},s,{m:s.m/rtWall().lengthM*ROUTE_FLEX.real_m})});
+    R.add(O,"Routes · "+nm+" · From the beginning"+at,rtStartWords(r,stops,stops.map(function(s){return s.place}),"in order",pl.min,true));
+    ps.forEach(function(s){var o=routeOrder(ps,{kind:routeKind(r),here:s.m});if(o.why!=="in order"||o.order[0]!==stops[0].place)R.add(O,"Routes · "+nm+" · the start by "+rtName(s.id)+at,rtStartWords(r,stops,o.order,o.why,pl.min,false))})});
+  stops.forEach(function(s){R.add(O,"Routes · "+nm+" · back at "+rtName(s.place)+" ("+who+")",rtBackLine(s.place))})})})});
 
 /* ----- the Editor: Experiences › 6.1 Routes (a list: each route one line, its rows inside; the automatic one first) ----- */
 function rtWhoName(k){var w=ROUTE_WHO.filter(function(x){return x.key===k})[0];return w?w.name:k}
@@ -160,9 +237,28 @@ edPart("exp:route",function(){var r=D.wall.routes[0];if(!r)return"";var stops=rt
   var whoK=ROUTE_WHO.map(function(w){return w.key}),whoN=ROUTE_WHO.map(function(w){return w.name+(w.plays?"":" · later")}),w=ROUTE_WHO.filter(function(x){return x.key===r.who})[0];
   var h=row("Who leads",pseg("D.wall.routes.0.who",whoK,whoN),"Azu: Azu leads from stop to stop, each stop the place's own tour on the wall, a link between them (Next along the wall, Azu walking ahead). You, in order and You, open: the visitor walks at their own pace (circuits), in the route's order or in any order; they come in a later round, and until then the route plays with Azu leading.")+(w&&!w.plays?rowRo("Plays now","Azu leads until "+w.name+" plays (a later round)","A leader still to come: the route plays with Azu leading meanwhile (no silent fallback)."):"")+
     rowRo("Made from",r.from==="places"?"the places with a card, one stop per card (its own place first), left to right along the wall":"its own stops","The automatic route is made from the places: a new place with a card joins it by itself. The author refines it; Make it mine (a written copy) comes with written routes.")+
+    rowRo("Order",rtOrderLine(r),"Derived, never set (call 121, Q9 a): Type: Story keeps the author's order (a later round: T7); Who leads: You, open makes it free; otherwise flexible: each time it plans (the start, a stop's end, a jump, back from a detour) the stops left are ordered by the walking, plus 2 s a link against the author's order, plus a long first walk counted double. On the long wall the visitor starts at the nearest stop, goes to the nearer end, then the other end; on a short wall the author's order holds. For the report: "+(function(t){return"circuit_type "+t.circuit_type+", entry_point_strategy "+t.entry_point_strategy+", traversal_rule "+t.traversal_rule+", completion_rule "+t.completion_rule})(routeTaxonomy(r))+". Unity: RoutePlanner (PROPOSED).")+
+    rowRo("From here",rtFromHere(r),"The plan for the scope bar's visitor standing where the preview's camera is (pan the wall to move them): its order, why, and its minutes. It changes as the preview moves; nothing is set here.")+
     rowRo("Plays at",rtPlaysAt(r)+" · Deep · Classic's plan until the full planner","Its length for each visit length, as planned for the scope bar's audience and language: each stop's telling and its link. Deep's own pace comes with the full planner.");
   stops.forEach(function(s,k){var bits=r.lengths.map(function(len){var x=P[len].stops[k],tr=x.trim;return(LENGTH_NAMES[len]||len)+" about "+rtMin(x.secs)+" min ("+tr.keep.length+" steps"+(Object.keys(tr.cut).length?", one cut at a sentence end":"")+(tr.over?", its show alone over the budget":"")+")"});
-    h+=rowRo(fmtNum(k+1)+". "+rtName(s.place),bits.join(" · "),"Its budget is the visit length's (a stop's telling at most: "+r.lengths.map(function(len){return(LENGTH_NAMES[len]||len)+" "+ROUTE_PACE[len].stop+" s"}).join(", ")+"). The place's own tour shrinks to fit: the visit length's tags first, then its steps in order while they fit, the first that does not fit cut at a sentence end, the step the wall acts always kept. Shown as a result: nothing is set here; tag a step (Places › the POI › Guide script) to change what plays.")});
-  return h+row("Try",'<button class="del" type="button" data-rttry="'+esc(r.id)+'">Play it on the wall</button>',"Plays the route on the wall at the scope bar's visit length, from its first stop.")+ownbar("exp:route")+ownPanels("exp:route")});
-ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rttry]");if(!t)return;e.stopPropagation();rtStart(t.dataset.rttry,{why:"the Editor",pose:true})},true);
-rowDemos({"D.wall.routes.0.who":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo",pose:true})},ring:".wtour|.gdock"}});
+    var rk=rtRole(r,s.place)||"none";
+    h+=row(fmtNum(k+1)+". "+rtName(s.place),seg("@D.wall.routes.0.roles."+s.place,["none","opens","finale","both"],["—","Opens","Finale","Opens and ends"],rk)+'<span class="uses">'+esc(bits.join(" · "))+'</span>',"Its Role, in place (call 121, Q9 a): — the planner places it; Opens comes first, wherever the visitor stands; Finale comes last, even when it costs a walk back (the climax holds its place: Branch and Bottleneck); Opens and ends comes first and the route walks back to it at the end (Hub and Spoke). A pinned stop is never moved. Its minutes per visit length are a result, shown beside. Its budget is the visit length's (a stop's telling at most: "+r.lengths.map(function(len){return(LENGTH_NAMES[len]||len)+" "+ROUTE_PACE[len].stop+" s"}).join(", ")+"). The place's own tour shrinks to fit: the visit length's tags first, then its steps in order while they fit, the first that does not fit cut at a sentence end, the step the wall acts always kept. Shown as a result: nothing is set here; tag a step (Places › the POI › Guide script) to change what plays.")});
+  return h+rowRo("The route's rules",rtRulesLine(),"Global tokens in code (call 121: no per-route override), shown so the author knows them: the walking pace, the story weight, the first walk's weight, when a cut stop counts as seen, and every timeout of a detour, a pause and a walk-off. Unity: RoutePlanner's constants.")+
+    row("Try",'<button class="del" type="button" data-rttry="'+esc(r.id)+'">Play it on the wall</button> <button class="del" type="button" data-rttry="'+esc(r.id)+'" data-rthere="1">Try from here</button>',"Play it on the wall: from its first stop, the camera turned there. Try from here: as a visitor standing where the preview's camera is (the From here line).")+ownbar("exp:route")+ownPanels("exp:route")});
+ed.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-rttry]");if(!t)return;e.stopPropagation();if(t.dataset.rthere)rtStart(t.dataset.rttry,{why:"the Editor"});else rtStart(t.dataset.rttry,{why:"the Editor",from:"start",pose:true})},true);
+/* the Order row, the From here line and the rules line (round P10.1) */
+function rtOrderLine(r){var k=routeKind(r);return k==="kept"?"Kept · from Type: Story; it starts at its first stop":k==="free"?"Free · from Who leads: You, open; the nearest unseen next":"Flexible · from Type: List; starts where the visitor stands"}
+function rtFromHere(r){var stops=rtStops(r),here=rtHere(),ps=rtPS(r,stops),o=routeOrder(ps,{kind:routeKind(r),here:here,hubM:(ps.filter(function(s){return s.role==="both"})[0]||{}).m}),w=rtWall();
+  var names=o.order.map(function(id){return nameMid(rtName(id),"en")}),len=rtLen(),p=rtPlan(r,len),base=0;p.stops.forEach(function(s){base+=s.secs});p.links.forEach(function(l){base+=l.secs-(l.walk||0)});
+  var walk=w.verified?o.secsWalk:p.links.reduce(function(a,l){return a+(l.walk||0)},0);
+  return(here==null?"No camera (the rest view): the author's order: ":"From here ("+(w.verified?here.toFixed(1)+" m of "+w.lengthM.toFixed(1)+" m":"the scale not verified: no metres shown")+"): ")+names.join(", ")+" · "+o.why+" · about "+rtMin(base+walk)+" min ("+(LENGTH_NAMES[len]||len)+")"}
+function rtRulesLine(){var F=ROUTE_FLEX;return"pace "+F.pace+" m/s · "+F.story+" s a link against the author's order · the first walk counted double · seen at its show and "+Math.round(F.done*100)+" % heard, again from its start under "+Math.round(F.fresh*100)+" % · Continue offered "+F.offer_s+" s, the route dimmed "+F.kept_s/60+" min · a pause or a walk-off stops it after "+F.pause_s/60+" min · back at the sentence within "+F.sentence_s/60+" min · a dwell of "+F.pivot_s+" s turns to that stop · exact for "+F.exact+" stops or fewer"}
+rowDemos({"D.wall.routes.0.who":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo",from:"start",pose:true})},ring:".wtour|.gdock"}});
+/* each stop's Role: its demo plays the route from where the preview stands (the line on the wall shows the order) */
+(function(){var d={};rtStops(D.wall.routes[0]).forEach(function(s){d["D.wall.routes.0.roles."+s.place]={wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo"})},ring:".wtour|.gdock"}});rowDemos(d)})();
+/* ----- From the beginning (round P10.1): while a route that started in its middle plays its first stop, a chip on the balloon replays
+   the plan from its first place (one tap, no setting) ----- */
+function rtFromStartOffered(){var R=ui.route;return!!R&&R.from!=="start"&&R.phase==="stop"&&!R.state.done.length&&!(R.state.why==="in order"&&R.state.at===R.stops[0].place)&&rtStopNow()}
+/* during a link the balloon (the next place in view or at the edge) carries the pointer's distance too, "→ 2 m" (round P10.1, C3) */
+on("wt.balloon",function(){var w=ui.wt;if(ui.route&&w&&w.link&&w.link.far)return'<small class="wt-ballfar">'+esc(w.link.far)+'</small>';if(!rtFromStartOffered()||w&&w.link)return;return compHtml("chip",{label:TXT("rt_from_start_chip"),attrs:' data-rt="fromstart"'})});
+ph.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('[data-rt="fromstart"]');if(!t||!ui.route)return;e.stopPropagation();e.preventDefault();feedback("tap");rtStart(ui.route.id,{why:"From the beginning",from:"start"})},true);

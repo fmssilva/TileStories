@@ -66,14 +66,16 @@ function gbItems(){var wall=ui.stop==="closed",out=[],hw=gdGroupById("howto");if
   /* guidance round 12: the tour stopped for good before its promised quiz: Your 3 questions (from the steps heard), for the rest of the visit */
   if(typeof gdQuizOwed==="function"&&gdQuizOwed())out.splice(1,0,"quiz");out.push("settings");
   /* round 17c: after a tour ended here, What next? comes first until the visitor leaves the point (guide/tour-end.js) */
-  if(!G.on&&typeof teOffered==="function"&&teOffered())out.unshift("next");return out}
+  if(!G.on&&typeof teOffered==="function"&&teOffered())out.unshift("next");
+  /* round P10.1: a feature adds its own entries (gb.items; a held route's Continue and Start again: world/route-resume.js), each drawn by gb.item and run by gb.go */
+  return pipe("gb.items",out)}
 /* P3.4a2: the menu is the List (components/lists.js) as a menu: each entry a row that acts on a tap, its icon in the row's tile, a second
    line where it has one (Continue's stop); the list's Dividers option draws between them; the menu's glass and its place are the ✦'s */
-function gbMenuHtml(){var c=camView().central;return compHtml("list",{role:"menu",label:TXT("gb_name"),hook:"gbmenu",rows:gbItems().map(function(k){
+function gbMenuHtml(){var c=camView().central;return compHtml("list",{role:"menu",label:TXT("gb_name"),hook:"gbmenu",rows:gbItems().map(function(k){var own=firstAnswer("gb.item",k);if(own)return{button:true,title:own.title,line:own.line||"",lead:{icon:own.icon||"play"},attrs:' data-gbgo="'+k+'"'};
     var sv=k==="tour"&&!G.on?svOffer():null,t=k==="again"?TXT("sv_again"):k==="tour"?(sv?svLabel(sv):TXT("gb_start")+' · '+tourLength(tourMinutes())):k==="view"?(c?nameIn(TXT("gb_view_about"),"{0}",c.name):TXT("gb_view")):k==="how"?TXT("gd_how"):k==="try"?TXT("gd_try"):k==="quiz"?fmt(TXT("tour_menu_quiz"),gdQuizOwed()):k==="next"?TXT("te_title"):TXT("gb_"+k);
     return{button:true,title:t,line:sv&&sv.title?sv.title:"",lead:{icon:GBICO[k]},attrs:' data-gbgo="'+k+'"'}})})}
 function gbMenu(open){var was=overlayOn("menu");setOverlay("menu",open==null?!overlayOn("menu"):open);fabLayer();if(overlayOn("menu")&&!was)emit("menu.opened","the ✦")}
-function gbGo(k){setOverlay("menu",false);
+function gbGo(k){setOverlay("menu",false);if(firstAnswer("gb.go",k)===true){fabLayer();return}
   if(k==="tour"){if(!G.on&&svOffer())svContinue();else startTour();return}
   if(k==="again"){startTour();return}
   if(k==="next"){teSet("open");return}

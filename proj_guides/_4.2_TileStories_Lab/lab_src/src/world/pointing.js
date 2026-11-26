@@ -20,7 +20,7 @@ function pointerEdge(s){var W=ph.offsetWidth,H=ph.offsetHeight,m=parseFloat(them
 function pointersHtml(){var P=D.app.pointing;if(!prefOf("pointers"))return"";return pointersList().map(function(o){var e=pointerEdge(o.s),cat=wallCat(o.p),name=L(o.p.name),side=e.x<ph.offsetWidth*0.3?" at-l":e.x>ph.offsetWidth*0.7?" at-r":"";
   var arrow='<span class="mn-chev" style="transform:rotate('+e.a.toFixed(0)+'deg)">'+uiIcon("chev")+'</span>',dot='<i class="mn-cd" style="background:'+c32(cat.color,1)+'"></i>';
   return'<button type="button" class="mn-ptr mn-ptr--'+P.look+side+'" data-mainptr="'+esc(o.p.id)+'" style="left:'+e.x.toFixed(0)+'px;top:'+e.y.toFixed(0)+'px" aria-label="'+esc(nameIn(TXT("main_ptr"),"{0}",name))+'">'+
-    (P.look==="dot"?dot:P.look==="arrow"?arrow:(side===" at-r"?"":arrow)+dot+'<span class="mn-pn">'+esc(name)+'</span>'+(P.how_far==="deg"?'<small>'+pointerFar(o)+'</small>':"")+(side===" at-r"?arrow:""))+'</button>'}).join("")}
+    (P.look==="dot"?dot:P.look==="arrow"?arrow:(side===" at-r"?"":arrow)+dot+'<span class="mn-pn">'+esc(name)+'</span>'+(o.far?'<small class="mn-far">'+esc(o.far)+'</small>':P.how_far==="deg"?'<small>'+pointerFar(o)+'</small>':"")+(side===" at-r"?arrow:""))+'</button>'}).join("")}
 /* after layout: each pointer inside the band between the search and the bar, then slid along its edge off the one before it */
 function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr"));if(!ps.length)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,
     top=root.querySelector(".mn-top"),bar=root.querySelector(".mn-bar"),gap=parseFloat(themeVar("--ts-space-2"))||8,

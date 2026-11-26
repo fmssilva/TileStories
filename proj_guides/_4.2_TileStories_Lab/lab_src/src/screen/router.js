@@ -50,7 +50,8 @@ function back(){var t=ui.overlays[ui.overlays.length-1];
   if(ui.view==="main"&&ui.stop!=="closed"){sheetTo("closed");renderPhone(false);return "sheet"}
   if(!ui.history.length)return null;var from=ui.view,to=ui.history.pop();ui.view=to;screenChanged({kind:"screen",from:from,to:to,stop:ui.stop,was:ui.stop,back:true});renderPhone(false);return from}
 /* place: the wall's place the visitor opened it from (On tap, Explore, You), so its card opening counts it found (screen/album.js) */
-function doAction(key,id,why,place){var a=ACTION[key];if(!a)throw new Error("No action view "+key+" (actionDef)");return a.run(id,why,place)}
+/* from (the tour action only): a step to start at, {id} (a route's stop resumed at its step: world/wall-route.js, round P10.1) */
+function doAction(key,id,why,place,from){var a=ACTION[key];if(!a)throw new Error("No action view "+key+" (actionDef)");return a.run(id,why,place,from)}
 
 overlayDef("settings",{name:"Settings"});
 overlayDef("contents",{name:"Contents"});
@@ -64,7 +65,7 @@ actionDef("card",{name:"Open the card",run:function(id,why,place){if(id&&!pointO
   goScreen("main",{stop:cameraOn()?D.card.cardCfg.openAt:"full"});feedback("open");renderPhone(false);emit("card.opened",why||"marker",place||null);return true}});
 /* the tour's stage (call 106 a, G3): On the wall (world/world-tour.js answers tour.stage with the wall's place it can play on, without
    the camera on the rest view of the wall's photo) starts it in the world, the card closed; else in the card, as before */
-actionDef("tour",{name:"Start a tour here",run:function(id,why,place){if(id&&!pointOpen(id))return false;if(place)albumFind(place);
-  var wp=firstAnswer("tour.stage",place,id);if(wp){emit("tour.toWall",wp);if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});renderPhone(false);startTour();return true}
-  if(ui.view!=="main"||ui.stop==="closed")goScreen("main",{stop:cameraOn()?"half":"full"});renderPhone(false);startTour();return true}});
+actionDef("tour",{name:"Start a tour here",run:function(id,why,place,from){if(id&&!pointOpen(id))return false;if(place)albumFind(place);
+  var wp=firstAnswer("tour.stage",place,id);if(wp){emit("tour.toWall",wp);if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});renderPhone(false);startTour(from);return true}
+  if(ui.view!=="main"||ui.stop==="closed")goScreen("main",{stop:cameraOn()?"half":"full"});renderPhone(false);startTour(from);return true}});
 actionDef("ask",{name:"Ask the guide",run:function(id,why){if(ui.view!=="main")goScreen("main",{stop:"closed"});openOverlay("ask");renderPhone(true);emit("view.opened",why||"an action");return true}});

@@ -961,3 +961,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   test12b's [ready] holds the published build to call 117 b (it refuses the prototype-only records, each named, and passes once they
   are taken out) and its [label] the standing model's label to the wall labels' spot rule; test12t's [download] the job card's
   Download through the viewer's save.
+- *The flexible route and the way along the wall* (`world/route-plan`, `world/wall-route`, `world/route-resume`, `world/route-way`,
+  `world/route-scenes`, round P10.1, call 121): `tests/test12w.js` (Node, 1 s) checks the planner with the study's §4.4 examples as
+  fixtures: the metres and the derived order kind, example A from 15 m (2, 1, 3, 4) and on the short plane (1, 2, 3, 4), example B with
+  its Finale from 12 m (4, 3, 2, 1, 6, 7, 8, 5) and after the detour from 17 m (7, 8, 6, 2, 1, 5), the kept order, the ties, the pins
+  and the sweep above 12 stops, `routeCutState`'s three outcomes, the state machine's events, the measured walk (MUTATE: story,
+  first, pins, tie, cut). `tests/test12x.js` plays it by real clicks: the console's `wt_flex` first, then Real length, the visitor
+  stood by the palace, Explore's row (the palace, the gate just behind, then right; the start line; the line's beads in the wall's
+  pixels; From the beginning), From the beginning by a real tap, the pointer's distance (Real length, unverified, Places › 3.1's
+  Verified), the line's drawing (Reduce Motion at once), a real reload mid-stop (Explore's row and the ✦ menu offer Continue, the
+  recap first), 6.1's rows (Order, Role in place with one Undo step, From here, Try from here with the Finale last) (MUTATE: plan,
+  detour, offer, save, far). Round P10.1 changed P10.0's runner: `test12v` stands the visitor at the wall's start before Explore's
+  tap (no pose now) and, after the jump to the last stop, lets the stops it went past play first (a jump plans again); the console's
+  `wt_route` does the same. Part F of the round (the core run after P10.0): test10b's [roots] gains `D.authoring` (call 114), test10c's
+  [http] the 7th model (call 116's fixture), test10f's [list] the six fixtures by name (calls 116, 119).

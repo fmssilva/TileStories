@@ -28,7 +28,7 @@ const fileUrl = 'file:///' + path.join(__dirname, '..', 'tilestories-lab.html').
   ok('[http] the page comes from the local server and is under 5 MB', loc === 'http://localhost:' + (Number(process.env.LAB_PORT) || 8642) + '/lab_src/tilestories-lab.html' && pageBytes > 1e6 && pageBytes < 5e6, { loc, MB: +(pageBytes / 1e6).toFixed(2) });
   const named = await p.evaluate(async () => { const html = document.documentElement.outerHTML, list = [...new Set(html.match(/assets\/[\w./-]+\.(?:jpg|png|glb)/g) || [])];
     const st = await Promise.all(list.map(a => fetch(a, { method: 'HEAD' }).then(r => r.status).catch(() => 0))); return list.map((a, i) => [a, st[i]]) });
-  ok(`[http] every assets/ file the page names answers (${named.length}: the pictures, the 6 models (the mascot's 5, the 3D block's arch), their thumbnails)`, named.length >= 16 && named.every(x => x[1] === 200) && named.filter(x => /\.glb$/.test(x[0])).length === 6, named.filter(x => x[1] !== 200));
+  ok(`[http] every assets/ file the page names answers (${named.length}: the pictures, the 7 models (the mascot's 5, the 3D block's arch, call 116's fixture arch_fall), their thumbnails, call 116's fixtures)`, named.length >= 16 && named.every(x => x[1] === 200) && named.filter(x => /\.glb$/.test(x[0])).length === 7, named.filter(x => x[1] !== 200));
   ok('[local] over the local server the page is on this computer (labLocal)', await R('labLocal()'));
 
   // ---------- [glb] [photo] [figure] ----------
