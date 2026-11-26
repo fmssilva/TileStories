@@ -19,102 +19,82 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.1 the flexible route and the way along the wall (call 121), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
+## `And now: Lab round -- P10.2 the strip, the time left and crowds (calls 121, 123), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.0 is done** (a3ddebf; call 120). Its lines are rendered.
-- **The developer made call 121. Read it:**
-  - (a) the cost rule for where a route starts and which way it goes;
-  - (b) a detour suspends the route, then Continue;
-  - (c) when time is short, stops shrink first (a later round);
-  - (d) the order of the rounds;
-  - (e) the defaults taken;
-  - (f) Classic filled with the deeper parts (P10.2).
-- **This round is the study's §8, "The proposed P10.1 brief".** Build exactly that. Read the study's §4 (the model, the rules and the worked examples in §4.4), §5 and §8 first.
-- **Today's problem** (study, top of §4): P10.0 always starts at stop 1.
-  - `rtStart(id,{at:k})` never comes back for the earlier stops.
-  - The links always go to `i+1`.
-  - Explore poses the camera at stop 1.
-  - Any other card or tour ends the route.
+- **P10.1 is done** (1accc0e; call 122). Its lines are rendered.
+- **The developer made call 123. Read it:**
+  - (a) your added cost rule stays;
+  - (b) a changed route keeps the existing line;
+  - (c) the new Lab link;
+  - (d) this round.
+- **This round is `_4.5.1` §6's P10.2 row.** Read the study's §4 (rules 5-9, `routeFit`, the blocked stop, the pace) and §5 (the configs table), and `_4.5`'s C2, T6 and C6 first.
 
 **The PC:** one heavy process at a time.
-- Use the `...\scratchpad\HEAVY_RUNNING` lock. The Architect's core-tier test run may hold it when you start: write code meanwhile and wait for it before your own runs.
+- Use the `...\scratchpad\HEAVY_RUNNING` lock.
 - Free memory over ~3 GB and the CPU under ~40 %.
 - Check for stray processes. Run reruns as ONE background script.
 - No self-test.
 
-### Build (the study's §8, items 1-6)
-1. **The planner** (`world/route-plan.js`, pure; Unity PROPOSED `RoutePlanner`):
-   - `routeMetres`, `routeKind`, `routeLeft`, `routeLinkCost`, `routeOrder` (Held-Karp for 12 stops or fewer, the sweep above), `routeNext`, `routeCutState`, `routeReduce` (the §4.2 rule 9 events, without `blocked`);
-   - the walk time from the measured metres ÷ 0.5 m/s once the scale is known, else the token.
-2. **The runner** (`world/wall-route.js`):
-   - it plans from `visitorAlongWall()` and no longer poses the camera at stop 1;
-   - each stop's end goes to `routeNext`;
-   - a jump (the Mini's Stops, or a tap on a marker that is a stop) re-plans;
-   - the start line says where it starts and what is behind, with a "From the beginning" chip;
-   - `ui.route.state`.
-   - **Never re-plan in the middle of a stop. Never show "recalculating".**
-3. **Interrupt and resume** (call 121 b):
-   - a detour suspends the route (End and a new route still end it);
-   - the balloon's Continue / End for 8 s, the line and the pointer dimmed for 2 min, then the ✦ menu and Explore's row;
-   - Pause becomes Stopped after 2 min, and so does a walk-off;
-   - a cut stop follows `routeCutState`;
-   - saved under `tilestories.routePlace.<id>` with `saved-place.js`'s rules and words.
-4. **The way along the wall:**
-   - **The route line** along the painting's foot, in the plan's order:
-     - solid behind, dotted ahead, the next stretch lit;
-     - numbered beads, filled when done, hollow when partial;
-     - Premium a gold hairline, Playful a cobalt dotted line;
-     - Calm draws it at once; Reduce Motion has no drawing animation.
-     - Unity: a LineRenderer on the wall root.
-   - **The pointer's distance** ("Torreão → 2 m"), hidden until the scale is verified.
-   - **The Lab's developer-only "Real length" switch** on the preview bar: the plane stretched to 22.5 m and the view limited to one section, so a walk is a pan.
-5. **The Editor** (Experiences › 6.1 › the route), in place:
-   - the passive Order row;
-   - each stop's Role (— / Opens / Finale / Opens and ends);
-   - the passive "From here: …" line for the scope bar's visitor;
-   - Try gains "Try from here".
-   - No per-field override buttons.
-6. **New guide lines,** EN and PT, warm, never "Now + name": start here, behind you, Continue · next, From the beginning. Register them; the Architect renders them.
+### Build
+1. **The wall strip (C2) is Settings' Wall mini-map, one element** (call 121 e, Q8 a):
+   - the whole wall as a thin band, with stops done, hollow (partial), next, and "You";
+   - folded to a thin bar until tapped, and open in the rest view, where it is the rest view's mover;
+   - Auto means "during a route".
+   - Unity: a UI Toolkit band.
+2. **The choices at each stop's end (T6), with Skip:**
+   - Quick goes on by itself; Classic and Deep offer the choices (the author's "At each stop" row, `_4.5.1` §5);
+   - Skip offers "Seen it" (done) or "Later" (a hollow bead, offered again on the way and at the end).
+3. **Fit the time left** (`routeFit`, call 121 c):
+   - the stops left shrink first;
+   - then named stops are offered as dropped ("For next time: …");
+   - story routes never drop.
+   - **Honest times everywhere** (the start line, the strip, the Editor's From here).
+4. **Deep's own pace, and Classic filled with each card's deeper parts** (Tell me more, the extra blocks) up to its stop budget (call 121 f). The visit-length rows go in App › 1.1: minutes, stops at most, a stop's telling at most.
+5. **Blocked stops (C6):**
+   - the author's "When a stop is blocked: Other first (default) / On the picture / Wait";
+   - a developer-only "Crowd in front" switch on the preview bar marks the next stop blocked;
+   - the planner moves it later.
+6. **The measured pace:** the walk speed learnt from the visitor's real walks between stops, never a setting.
+7. **The route's events in the Lab's log:** `route_started`, `route_stop`, `route_skipped`, `route_completed`, `route_abandoned` with its stop.
+8. **The review notes on P10.1:**
+   - the 3D arch model fills half the screen under Real length (it must keep its real size against the wall, or step aside);
+   - Azu covers the held route's pointer pill.
+9. **New guide lines** (the choices, Skip, the drop offer, the blocked stop): EN and PT, Fun and Expert, warm. Register them; the Architect renders them.
 
 ### Tests (each alone; the feature's tests)
-1. **A new Node test for the planner,** with §4.4's examples as fixtures:
-   - A from 15 m gives 2, 1, 3, 4; A on the short plane gives 1, 2, 3, 4;
-   - B from 12 m with the Finale gives 4, 3, 2, 1, 6, 7, 8, 5; B after the detour from 17 m gives 7, 8, 6, 2, 1, 5;
-   - the kept order, deterministic ties, `routeCutState`'s three outcomes.
-   - MUTATE each red: the story weight, the first-walk weight, the pins, the tie-break, the cut thresholds.
-2. **The console scene `wt_flex`,** through the developer's own controls:
-   - with Real length on, start in the middle;
-   - open another card, then Continue;
-   - jump with a marker;
-   - pause past 2 min (the clock), then Continue at the sentence or with the recap;
-   - reload and Continue;
-   - a changed route starts again.
-3. **A feature file for the runner's flexibility,** with MUTATE.
-4. test12u, test12v (`wt_route`), test12p and test11l stay green alone. Run the new feature file and test12v twice.
-5. **The print `p101\cap\route_line.png`:**
-   - the line and the beads from the middle of the long wall, Premium / Playful × light / dark, plus text L;
-   - the balloon's Continue offer after a detour.
+1. **Node tests** for `routeFit`, Skip, the blocked stop and the pace, with MUTATE.
+2. **A console scene `wt_time`,** through the real controls:
+   - the strip folded and open;
+   - Skip with Seen it and with Later;
+   - the time running short, so a stop shrinks, then the offered drop;
+   - "Crowd in front", so the stop moves later;
+   - Deep's longer stop.
+3. **A feature file**, with MUTATE. test12w, test12x, test12v, test12p and test11l stay green alone; run the new file and test12x twice.
+4. **The print `p102\cap\strip.png`:**
+   - the strip folded and open, Premium / Playful × light / dark, plus text L;
+   - the end-of-stop choices;
+   - the drop offer.
 
-**Out of this round:** the strip, the end-of-stop choices and Skip, time cutting, crowds, the visitor leading, Story's start on the picture, the Butterfly and its stack, several phones, Unity, paid media.
+**Out of this round:** the visitor leading (P10.3), the welcome (P10.4), games, Unity, paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p101\`.
+- Scratch folder: `...\scratchpad\p102\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2, 3, then 4, 5, 6.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2, 3, 4, then 5-9.
 
-WHAT (acceptance): by hand on the long wall in the Lab,
-1. starting in the middle is led "left, then right";
-2. opening another card comes back with one tap;
-3. a reload continues;
-4. the line changes after a jump, with no "recalculating";
-5. the tests are green alone, and the print is made;
-6. the merge plan has "P10.1 done", and the tracker is current.
+WHAT (acceptance):
+1. **The strip** shows the route and You, folded and open, and it is the rest view's mover.
+2. **Skip** works with both answers.
+3. **The time left** shrinks the stops, then offers a named drop.
+4. **Classic is about 25-30 min** with the deeper parts; Deep is longer.
+5. **"Crowd in front"** moves a stop later.
+6. **The tests are green alone, the print is made,** and the merge plan has "P10.2 done" and the tracker.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
