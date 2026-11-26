@@ -26,7 +26,9 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
     top=root.querySelector(".mn-top"),bar=root.querySelector(".mn-bar"),gap=parseFloat(themeVar("--ts-space-2"))||8,
     t0=(top?top.getBoundingClientRect().bottom-pr.top:0)/q+gap,b0=(bar?bar.getBoundingClientRect().top-pr.top:pr.height)/q-gap,
     /* during a tour on the wall (the pointers alone, call 113 c): between the tour's top band and its dock */
-    tour=root.classList.contains("mainc--ptr")&&typeof wtTopBand==="function";if(tour){t0=wtTopBand();b0=ph.offsetHeight-wtFootBand()}var
+    tour=root.classList.contains("mainc--ptr")&&typeof wtTopBand==="function";if(tour){t0=wtTopBand();b0=ph.offsetHeight-wtFootBand()}
+    /* round P10.2: under the route's wall strip */
+    var ws=ph.querySelector(".wstrip");if(ws&&ws.getClientRects().length)t0=Math.max(t0,(ws.getBoundingClientRect().bottom-pr.top)/q+gap);var
     /* a model standing on the wall and its label: a pointer that meets them goes over them (under them when there is no room above; call
        62 d), then slides off the pointers before it. The tour balloon is no obstacle (call 113 c): during a world tour the other places'
        pointers stay at their edge, dimmed like their markers (world/world-tour.css), and may pass under the balloon */
@@ -35,15 +37,22 @@ function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr")
        joins the placement), its label wherever the spot rule put it */
     band=parseFloat(themeVar("--ts-touch-target"))||44,
     models=[].map.call(ph.querySelectorAll("[data-m3dwall]"),function(e){var m=rb(e);m.t-=band;return m})
-      .concat([].map.call(ph.querySelectorAll("[data-m3dlabel] .ts-recon"),rb)).filter(function(r){return r.r>r.l}),placed=[];
+      .concat([].map.call(ph.querySelectorAll("[data-m3dlabel] .ts-recon"),rb))
+      /* round P10.2 (the review of P10.1): Azu standing over the bar's ✦ is an obstacle too, so a held route's pointer pill is never under him */
+      .concat([].map.call(ph.querySelectorAll(".gbtn-wrap"),rb)).concat(ptrAzuBox(root,bar,rb,band)).filter(function(r){return r.r>r.l}),placed=[];
   ps.sort(function(a,b){return parseFloat(a.style.top)-parseFloat(b.style.top)}).forEach(function(el){var h=el.offsetHeight,w=el.offsetWidth,x=parseFloat(el.style.left),y=parseFloat(el.style.top),
       W=ph.offsetWidth,m=gap,left=el.classList.contains("at-l")?x:el.classList.contains("at-r")?x-w:x-w/2;
     left=Math.max(m,Math.min(W-m-w,left));y=Math.max(t0+h/2,Math.min(b0-h/2,y));
     var hit=function(r){return left<r.r+gap&&left+w>r.l-gap&&y-h/2<r.b+gap&&y+h/2>r.t-gap};
     models.forEach(function(r){if(hit(r))y=r.t-gap-h/2>=t0+h/2?r.t-gap-h/2:r.b+gap+h/2});
     placed.forEach(function(r){if(hit(r))y=r.b+gap+h/2});
+    // pushed back onto an obstacle by a pointer before it (round P10.2: Azu over the bar): go up over both instead
+    var ob=models.filter(hit)[0];if(ob){y=ob.t-gap-h/2;for(var n=0;n<placed.length;n++){var pr2=placed.filter(hit)[0];if(!pr2)break;y=pr2.t-gap-h/2}if(y-h/2<t0||models.some(hit)){el.hidden=true;return}}
     if(y+h/2>b0){el.hidden=true;return}
     el.style.left=left.toFixed(0)+"px";el.style.top=(y-h/2).toFixed(0)+"px";el.classList.add("placed");placed.push({l:left,r:left+w,t:y-h/2,b:y+h/2})})}
+/* Azu standing over the action bar's ✦ (its middle slot): a touch target each side of the bar's centre, as tall as him above its top
+   (read from the bar, so it holds before the guide button's layer is drawn) */
+function ptrAzuBox(root,bar,rb,tt){if(!bar||!bar.getClientRects().length||typeof mainBarHasGuide!=="function"||!mainBarHasGuide())return[];var r=rb(bar),c=(r.l+r.r)/2;return[{l:c-tt,r:c+tt,t:r.t-tt*1.2,b:r.t}]}
 /* a tap on a pointer turns the camera to the place (frontal, the place at the centre); its On tap stays closed */
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mainptr]");if(!b)return;e.stopPropagation();var p=D.wall.pois.filter(function(x){return x.id===b.dataset.mainptr})[0];if(!p)return;
   var g=camGeom(),pl=D.wall.plane,sx=g.W-g.dw,sy=g.H-g.dh;ui.camYaw=ui.camPitch=ui.camRoll=0;if(sx)ui.camX=Math.max(0,Math.min(1,(g.W/2-p.pos.x/pl.w*g.dw)/sx));if(sy)ui.camY=Math.max(0,Math.min(1,(g.H/2-p.pos.y/pl.h*g.dh)/sy));

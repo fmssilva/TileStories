@@ -1,0 +1,162 @@
+// test12z (about 120 s): node tests/test12z.js -> PASS/FAIL per check. Round P10.2 (calls 121 c, e, f, 123 d; study _4.5 C2, T6, C6,
+// _4.5.1 §4.2, §5): the wall strip (world/wall-strip.js), the moments at a stop's end and Skip (world/route-choices.js), a crowd
+// (world/route-crowd.js), the time left, Deep's pace and the measured pace (world/wall-route.js), the route's events in the Lab's log,
+// the review notes on P10.1, and the Lab's phone column (phone/lab-column.js, part 10), by real clicks, drags and keys.
+// [scene]   the console's wt_time passes (the strip folded and open, Skip with Seen it and Later, Crowd in front, the time short: a stop
+//           shrinks, then a named drop is offered; Deep's longer stop);
+// [strip]   Settings › Wall mini-map Off (a real click): no strip during a route; Auto: the strip; the Mini's Rest (a real click): the
+//           strip opens by itself and a real click on its band glides the photo there (the rest view's mover);
+// [choices] Quick (6.0's Go on by itself): the stop's end goes straight to the link, no chips; Classic (Choices): Next along the wall
+//           first and highlighted, Skip, another first, End here; a real click on End here ends the route warmly, then What next?;
+// [editor]  Experiences › 6.0 › Routes: At each stop and When a stop is blocked; a real click on Ask at the bar's Classic writes the
+//           Classic cell only; App › 1.1's visit lengths carry Stops at most and A stop's telling at most, which the planner reads;
+// [log]     the Lab's log names route_started, route_stop, route_skipped, route_abandoned with its stop;
+// [pace]    a real walk between two stops (Real length, a drag) is measured: the pace leaves 0.5 m/s;
+// [review]  Real length keeps the arch model at its real size against the wall (under a tenth of the phone's height); the held route's
+//           pointer pill keeps off Azu over the bar's ✦;
+// [shell]   at 1366x768 and 1920x1080 the phone fits its column whole; the preview bar is under the phone and folds to one chip (kept
+//           across a reload); a real drag of the column's handle resizes it (kept); the arrows, Ctrl+arrows and + over the phone move it.
+// MUTATE=1 (or a list: strip, rest, choices, log, pace, model, shell, keys): no strip; no glide in the rest view; Choices never
+//   shown; no log; no measured walk; the model at the plane's scale; the column not fitted; no keys. Each turns its checks red.
+const { chromium, labUrl } = require('./pw');
+(async () => {
+  let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info).slice(0, 900) : '')); };
+  const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['strip', 'rest', 'choices', 'log', 'pace', 'model', 'shell', 'keys'] : process.env.MUTATE.split(',')) : [];
+  const b = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--autoplay-policy=no-user-gesture-required'] });
+  const p = await b.newPage({ viewport: { width: 1500, height: 1000 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  try {
+  const R = src => p.evaluate(s => LAB.run(s), src), W = ms => p.waitForTimeout(ms), J = src => R('Promise.resolve(' + src + ').then(function(v){return JSON.stringify(v)})').then(JSON.parse);
+  const until = async (cond, ms) => { const t0 = Date.now(); while (Date.now() - t0 < (ms || 30000)) { if (await R('!!(' + cond + ')')) return true; await W(150); } return false; };
+  const mutate = async () => {
+    if (MUT.includes('strip')) await R('wstOn=function(){return false};""');
+    if (MUT.includes('rest')) await R('wstGlideTo=function(){};""');
+    if (MUT.includes('choices')) await R('rtAtStopRule=function(){return"go"};""');
+    if (MUT.includes('log')) await R('rtLog=function(){};""');
+    if (MUT.includes('pace')) await R('rtWalkMeasured=function(R){R.walk0=null};""');
+    if (MUT.includes('model')) await R('modelWallCm=function(){return D.wall.plane.pxcm};""');
+    if (MUT.includes('shell')) await R('labColumnBox=function(){return null};deviceFrame();""');
+    if (MUT.includes('keys')) await R('LABKEY_STEP.pan=0;LABKEY_STEP.turn=0;LABKEY_STEP.zoom=1;""'); };
+  const load = async () => { await p.waitForFunction(() => window.LAB && window.LAB.run, null, { timeout: 90000 }); await W(1200);
+    await R('if(G.gd){G.gd.manual=true;if(G.gd.cur)gdStop("t12z")}P.guide.mute=true;P.introSeen=true;setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""'); await mutate(); };
+  await p.goto(labUrl('#probe')); await load();
+  MUT.forEach(m => console.log('MUTATION: ' + m));
+  const tap = async sel => { const c = await J(`(function(){var e=ph.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
+  const clickDoc = async sel => { const c = await J(`(function(){var e=document.querySelector(${JSON.stringify(sel)});if(!e||!e.getClientRects().length)return null;e.scrollIntoView({block:"nearest"});var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true };
+  const len = async l => R(`P.profile.length="${l}";emit("profileChanged","length");""`);
+  const start = async () => { await R('rtEndRoute("t12z");if(G.on)stopTour();goScreen("explore",{stop:"closed"});renderPhone(false);""'); await tap('.xp [data-xproute="wall_tour"]'); return until('ui.route&&G.on&&ui.wt&&ui.route.i>=0', 8000) };
+  const endStop = () => R('(function(){var st=D.tour.guideSteps.filter(function(s){return s.act==="end"}).pop();if(st)twStep(st.id)})();""');
+
+  // ---------- [scene] ----------
+  // the scene held to 90 s: a page that stops answering is named with its JavaScript's stack (the DevTools protocol's pause), never a silent hang
+  const scn = await Promise.race([J('(function(){var i=AGSCENES.findIndex(function(s){return s.id==="wt_time"});return agRunScene(i).then(function(r){return{ok:r.ok,note:r.note}})})()'), new Promise(r => setTimeout(() => r('TIMEOUT'), 90000))]);
+  if (scn === 'TIMEOUT') { const cdp = await p.context().newCDPSession(p); await cdp.send('Debugger.enable'); const pz = new Promise(r => cdp.once('Debugger.paused', r)); await cdp.send('Debugger.pause');
+    const ev = await Promise.race([pz, new Promise(r => setTimeout(() => r(null), 15000))]); throw new Error('the scene did not answer in 90 s; the page at: ' + (ev ? ev.callFrames.slice(0, 10).map(f => f.functionName + ' @' + f.location.lineNumber).join(' < ') : 'no pause')) }
+  ok('[scene] the console\'s wt_time passes: ' + (scn && scn.note), scn && scn.ok === true, scn);
+  await R('goScreen("main",{stop:"closed"});renderPhone(false);""');
+
+  // ---------- [log] (the scene's route, then an End here below) ----------
+  const lg0 = await J('G.gd.log.filter(function(l){return l.what==="route"}).map(function(l){return l.why})');
+
+  // ---------- [strip] ----------
+  await clickDoc('[data-pt="reallen"]'); await R('window.scrollTo(0,0);""'); await W(300); await len('classic'); await R('rfsStand("ribeira_palace");""');
+  await R('openOverlay("settings");renderPhone(true);""'); await W(400);
+  await R('var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vminimap");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-v.clientHeight/2);""'); await W(150);
+  const offC = await tap('.vset [data-vpref="minimap|off"]'); await W(200); await R('setOverlay("settings",false);renderPhone(true);""');
+  await start(); await W(800); const s0 = await J('[P.prefs.minimap,!!ph.querySelector(".wstrip")]');
+  await R('openOverlay("settings");renderPhone(true);""'); await W(300); await R('var v=ph.querySelector(".vset"),g=v&&v.querySelector(".vminimap");if(v&&g)v.scrollTop=Math.max(0,g.offsetTop-v.clientHeight/2);""'); await W(150);
+  await tap('.vset [data-vpref="minimap|auto"]'); await W(200); await R('setOverlay("settings",false);renderPhone(true);""');
+  await start(); await W(800); const s1 = await J('[P.prefs.minimap,!!ph.querySelector(".wstrip .ws-bar"),ph.querySelectorAll(".wstrip .ws-mk").length]');
+  ok('[strip] Settings › Wall mini-map Off (a real click): no strip during a route; Auto: the strip, folded, its beads and You as marks', offC && s0[0] === 'off' && !s0[1] && s1[0] === 'auto' && s1[1] && s1[2] >= 5, { offC, s0, s1 });
+  const restB = await tap('.gdock [data-wt="rest"]'); await W(900);
+  const r0 = await J('[!!ph.querySelector(".wstrip.is-open.is-rest"),ui.camX]');
+  const band = await J('(function(){var e=ph.querySelector(".wstrip .ws-band");if(!e)return null;var q=e.getBoundingClientRect();return[q.left+q.width*0.95,q.top+q.height*0.85]})()');
+  if (band) await p.mouse.click(band[0], band[1]); await W(1600); const r1 = await R('ui.camX');
+  ok('[strip] the Mini\'s Rest (a real click): the strip opens by itself; a real click on its band\'s right end glides the photo there', restB && r0[0] && !!band && r1 > r0[1] + 0.05, { restB, r0, r1 });
+  await R('if(ui.wt){ui.wt.restBtn=false;LAB.lowered=false;wtRestOff()}renderGuide();""');
+
+  // ---------- [choices] ----------
+  await len('quick'); await start(); await W(600); await endStop();
+  const q1 = await until('ui.route&&(ui.route.phase==="link"||ui.route.choose)', 20000); const q2 = await J('[ui.route.phase,!!ui.route.choose,!!ph.querySelector(".rt-choices")]');
+  ok('[choices] Quick (6.0\'s Go on by itself): the stop\'s end goes straight to the link, no chips', q1 && q2[0] === 'link' && !q2[1] && !q2[2], q2);
+  await len('classic'); await R('rfsStand("ribeira_palace");""'); await start(); await W(600); await endStop();
+  const c1 = await until('ui.route&&ui.route.choose', 20000); await W(300);
+  const c2 = await J('(function(){var c=[].map.call(ph.querySelectorAll(".rt-choices .ts-chip"),function(e){return[e.dataset.rtc,e.textContent,e.className.indexOf("on")>=0||e.getAttribute("aria-pressed")==="true"]});return{c:c,said:G.tpText}})()');
+  ok('[choices] Classic (Choices): Next along the wall first and highlighted, then Skip, another first, End here; Azu asked warmly (never "Now")',
+    c1 && c2.c.length === 4 && c2.c[0][0] === 'next' && c2.c[0][2] && c2.c.map(x => x[0]).join() === 'next,skip,jump,end' && !/^Now\b/.test(c2.said), c2);
+  const eh = await tap('.rt-choices [data-rtc="end"]'); const e1 = await until('!ui.route&&ui.wt&&ui.wt.end', 12000);
+  const lg1 = await J('G.gd.log.filter(function(l){return l.what==="route"}).map(function(l){return l.why})');
+  ok('[choices] a real click on End here: the route ends warmly ("well done"), then What next?', eh && e1 && lg1.some(x => /^route_abandoned · .* · End here at The Ribeira Palace/.test(x)), { eh, e1, last: lg1.slice(-2) });
+  await R('if(G.on)stopTour();wtEnd();goScreen("main",{stop:"closed"});renderPhone(false);""');
+
+  // ---------- [log] ----------
+  const has = k => lg0.concat(lg1).some(x => x.indexOf(k + ' · ') === 0);
+  ok('[log] the Lab\'s log names route_started, route_stop, route_skipped (Seen it, Later), route_abandoned with its stop',
+    has('route_started') && has('route_stop') && lg0.some(x => /^route_skipped · .*\(Seen it\)/.test(x)) && lg0.some(x => /^route_skipped · .*\(Later\)/.test(x)) && has('route_abandoned'), lg0.concat(lg1).slice(-12));
+
+  // ---------- [editor] ----------
+  await R('ui.tab="exp";ui.level=1;ui.op={"exp:shared":true,"n:6.0":true};renderEditor();""'); await W(400);
+  const ed0 = await J('(function(){var it=ed.querySelector(\'[data-fo="exp:shared"]\');return it?[].map.call(it.querySelectorAll(".row > label"),function(l){return l.textContent}):[]})()');
+  await R('ui.scopeBar=Object.assign({},ui.scopeBar||{},{length:"classic"});""');
+  const askC = await clickDoc('#ed [data-set="@D.wall.routeRules.atStop"][data-v="ask"]'); await W(300);
+  const cells = await J('[pv("D.wall.routeRules.atStop",Object.assign(scopeNow(),{length:"classic"})),pv("D.wall.routeRules.atStop",Object.assign(scopeNow(),{length:"quick"}))]');
+  await R('undo();renderEditor();""');
+  await R('ui.tab="app";ui.level=1;ui.op={"ap:prof":true,"ap:time":true,"len:deep":true};renderEditor();""'); await W(400);
+  const ed1 = await J('(function(){var it=ed.querySelector(\'[data-fo="len:deep"]\');return it?[].map.call(it.querySelectorAll(".row > label"),function(l){return l.textContent}):[]})()');
+  const pc = await J('(function(){var a=rtPace("deep").stop;D.app.times.deep.stopS=240;var b=rtPace("deep").stop;D.app.times.deep.stopS=180;return[a,b,rtCap("quick")]})()');
+  ok('[editor] Experiences › 6.0 › Routes: At each stop and When a stop is blocked; a real click on Ask writes the bar\'s visit length\'s cell only',
+    ed0.some(x => /^At each stop/.test(x)) && ed0.some(x => /^When a stop is blocked/.test(x)) && askC && cells[0] === 'ask' && cells[1] === 'go', { ed0, askC, cells });
+  ok('[editor] App › 1.1 › Deep: Stops at most and A stop\'s telling at most, which the planner reads (Deep 180 s, 240 s when set; Quick 4 stops)',
+    ed1.some(x => /^Stops at most/.test(x)) && ed1.some(x => /^A stop's telling at most/.test(x)) && pc[0] === 180 && pc[1] === 240 && pc[2] === 4, { ed1, pc });
+
+  // ---------- [pace] ----------
+  await len('quick'); await R('ui.rtWalks=[];rfsStand("ribeira_palace");""'); await start(); await W(600); await endStop();
+  await until('ui.route&&ui.route.phase==="link"', 20000); await W(400);
+  const nx = await R('ui.route.stops[ui.route.next].place'); await R('rfsStand(' + JSON.stringify(nx) + ');""');
+  await until('ui.route&&ui.route.phase==="stop"&&ui.route.i>=0&&ui.route.stops[ui.route.i].place===' + JSON.stringify(nx), 12000);
+  const pw = await J('[ui.rtWalks.length,rtPaceNow()]');
+  ok('[pace] a real walk between two stops (Real length, a drag) is measured: one walk, the pace no longer 0.5 m/s', pw[0] === 1 && pw[1] !== 0.5, pw);
+
+  // ---------- [review] ----------
+  const md = await J('(function(){var c=ph.querySelector(\'[data-m3dwall="ribeira_palace"]\');return c?[c.offsetHeight,ph.offsetHeight]:null})()');
+  await R('rtEndRoute("t12z");if(G.on)stopTour();rfsStand("ribeira_palace");""'); await W(300);
+  const md2 = await J('(function(){var c=ph.querySelector(\'[data-m3dwall="ribeira_palace"]\');return c?[c.offsetHeight,ph.offsetHeight]:null})()');
+  ok('[review] Real length keeps the arch model at its real size against the wall (under a tenth of the phone\'s height)', !!md2 && md2[0] < md2[1] / 10, { md, md2 });
+  await start(); await W(600); await R('rfsMid();""'); await W(300); await R('rfsStand("castle_hill");""'); await W(300); await R('rfsTap("castle_hill");""');
+  await until('!!ui.routeHeld&&ui.tap', 3000); await R('tapClose();goScreen("main",{stop:"closed"});renderPhone(false);""'); await until('!!ph.querySelector(".rt-offer")', 5000);
+  await R('LAB.rtClock+=9000;rtResumeTick();""'); await W(900);
+  const pz = await J('(function(){var nx=routeNext(ui.routeHeld.state),e=ph.querySelector(\'.mn-ptr[data-mainptr="\'+nx+\'"]\'),g=ph.querySelector(".gbtn-wrap");if(!e||!g)return{e:!!e,g:!!g};var a=e.getBoundingClientRect(),c=g.getBoundingClientRect();return{over:a.left<c.right&&a.right>c.left&&a.top<c.bottom&&a.bottom>c.top,a:[a.left,a.top,a.right,a.bottom],c:[c.left,c.top,c.right,c.bottom]}})()');
+  ok('[review] the held route\'s pointer pill keeps off Azu over the bar\'s ✦', pz.over === false, pz);
+  await R('rtEndRoute("t12z");LAB.rtClock=0;""'); await clickDoc('[data-pt="reallen"]'); await W(300);
+
+  // ---------- [shell] ----------
+  const shell = [];
+  for (const [w, h] of [[1366, 768], [1920, 1080]]) {
+    await p.setViewportSize({ width: w, height: h }); await W(700); await R('renderPhone(false);""'); await W(300);
+    shell.push(await J('(function(){var a=ph.getBoundingClientRect(),s=document.querySelector(".grid .stagebg").getBoundingClientRect(),t=document.getElementById("ptool").getBoundingClientRect();return{ph:[a.left,a.top,a.right,a.bottom],st:[s.left,s.top,s.right,s.bottom],pt:[t.top,t.bottom],H:innerHeight}})()'));
+  }
+  // whole (inside the stage and the window, the bar under it) and as large as possible: it fills the room left by the bar on height or on width
+  const fitOk = s => s.ph[1] >= s.st[1] - 1 && s.ph[3] <= s.st[3] + 1 && s.ph[3] <= s.H && s.ph[0] >= s.st[0] - 1 && s.ph[2] <= s.st[2] + 1 && s.pt[0] >= s.ph[3] && s.pt[1] <= s.st[3] + 1 &&
+    Math.min(Math.abs((s.ph[3] - s.ph[1]) - ((s.st[3] - s.st[1]) - 20 - (s.pt[1] - s.pt[0]) - 10)), Math.abs((s.ph[2] - s.ph[0]) - ((s.st[2] - s.st[0]) - 24))) <= 4;
+  ok('[shell] at 1366x768 and 1920x1080 the phone fits its column whole and as large as it can (never cut, no page scroll to see it), the preview bar under it', shell.every(fitOk) && shell[1].ph[3] - shell[1].ph[1] > shell[0].ph[3] - shell[0].ph[1], shell);
+  const fold = await clickDoc('#ptool [data-pt="fold"]'); await W(400); const f1 = await J('[document.getElementById("ptool").textContent,LAB.ptoolFolded]');
+  await p.reload(); await load(); const f2 = await J('[document.getElementById("ptool").textContent,LAB.ptoolFolded]');
+  await clickDoc('#ptool [data-pt="unfold"]'); await W(300); const f3 = await R('LAB.ptoolFolded');
+  ok('[shell] the bar folds to one chip, "EDITOR ▸" (a real click), kept across a reload; a click opens it again', fold && /^EDITOR ▸$/.test(f1[0].trim()) && f1[1] && f2[1] && /^EDITOR ▸$/.test(f2[0].trim()) && f3 === false, { fold, f1, f2, f3 });
+  await R('window.scrollTo(0,0);""'); await W(200);
+  const g0 = await J('(function(){var v=document.querySelector(".grid .view").getBoundingClientRect(),g=document.querySelector(".lab-colgrip").getBoundingClientRect();return[v.width,g.left+g.width/2,g.top+80]})()');
+  await p.mouse.move(g0[1], g0[2]); await p.mouse.down(); await p.mouse.move(g0[1] + 100, g0[2], { steps: 5 }); await p.mouse.up(); await W(400);
+  const g1 = await J('[document.querySelector(".grid .view").getBoundingClientRect().width,(function(){try{return localStorage.getItem("tilestories.lab.column.w")}catch(e){return null}})()]');
+  ok('[shell] a real drag of the column\'s handle resizes it by the drag (kept in the browser)', Math.abs(g1[0] - g0[0] - 100) < 6 && +g1[1] > 0, { g0, g1 });
+  await R('try{localStorage.removeItem("tilestories.lab.column.w")}catch(e){}LAB.colW=0;renderPhone(false);""');
+  await R('setWall("lisbon");goScreen("main",{stop:"closed"});renderPhone(false);""'); await W(300);
+  const pc2 = await J('(function(){var q=ph.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()'); await p.mouse.move(pc2[0], pc2[1]);
+  const k0 = await J('[ui.camX,ui.camYaw,ui.camZoom]'); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Control+ArrowRight'); await p.keyboard.press('+'); await W(200);
+  const k1 = await J('[ui.camX,ui.camYaw,ui.camZoom]');
+  ok('[shell] with the pointer over the phone: the arrow pans, Ctrl+arrow turns, + zooms (real keys)', k1[0] > k0[0] && k1[1] > k0[1] && k1[2] > k0[2], { k0, k1 });
+  } catch (e) { fails++; console.log('FAIL crashed: ' + e.message.split('\n').slice(0, 6).join('\n')); if (/did not answer/.test(e.message)) { await b.close(); process.exit(1) } }
+  try { await p.evaluate(() => { try { localStorage.removeItem('tilestories.lab.column.w'); localStorage.removeItem('tilestories.lab.column.bar') } catch (e) {} }) } catch (e) {}
+  ok('No page errors', errs.length === 0, errs.slice(0, 4));
+  await b.close();
+  console.log(fails ? fails + ' FAILED' : 'ALL PASS'); process.exit(fails ? 1 : 0);
+})();

@@ -44,6 +44,10 @@
 //   Recorded again in P9.4 on its tree (calls 116-117), over P9.3's base (a copy of 1b961be, compared part by part the same way): two
 //   named changes only: Settings' About opens the credits page (#faces: its link's data-vhelp="credits", 21 characters) and the
 //   Library's records (#media: the heroes approved, H2c's cracks, the photos' records for the prototype only, the Ready line).
+//   Recorded again in P10.2 on its tree (calls 121, 123), over P10.1's base (a copy of e307810 with its voice sets, its unhashed signature
+//   compared part by part with the tree's): one named change only: Explore's "A tour of the wall" says the plan's honest minutes (#away:
+//   the plan fitted to the time left from where the visitor stands, Deep at its own pace; Classic 6 -> 7 min, Fun's Quick 5 -> 4 min). The
+//   Lab's phone column (part 10) is outside the signature.
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');

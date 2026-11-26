@@ -72,5 +72,7 @@ AGSCENES.push({id:"markers",label:"Ribeira wall · a drag moves the markers with
   setup:function(){setWall("ribeira");ui.camX=.4;ui.camY=.5;ui.camZoom=1.3;renderPhone(false)}});
 on("agScene.after",function(sc){if(sc.act){AG.con.q="";agConPaint()}});
 on("agRunScene.answer",function(i){var sc=AGSCENES[i];if(!sc.act)return;agScene(i);
-  return new Promise(function(res){setTimeout(function(){Promise.resolve(sc.act()).then(function(r){AG.sceneRes[sc.id]={ok:r[0],note:r[1],answer:r[2],st:null,view:[]};agConPaint();res(AG.sceneRes[sc.id])})},300)})});
+  // a scene that throws is a red with its error, never a promise left waiting (round P10.2: a test then waited for ever)
+  var done=function(r){AG.sceneRes[sc.id]={ok:r[0],note:r[1],answer:r[2],st:null,view:[]};agConPaint();return AG.sceneRes[sc.id]};
+  return new Promise(function(res){setTimeout(function(){var p;try{p=Promise.resolve(sc.act())}catch(e){p=Promise.reject(e)}p.then(function(r){res(done(r))},function(e){res(done([false,"the scene threw: "+(e&&e.message||e),null]))})},300)})});
 on("agScenesHtml.html",function(h){var sc=AGSCENES[AG.scene];return sc.act?h.replace("Asks: “"+esc(L(sc.q))+"”","Does: "+esc(L(sc.q))):h});

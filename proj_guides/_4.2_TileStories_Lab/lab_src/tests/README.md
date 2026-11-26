@@ -975,3 +975,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   tap (no pose now) and, after the jump to the last stop, lets the stops it went past play first (a jump plans again); the console's
   `wt_route` does the same. Part F of the round (the core run after P10.0): test10b's [roots] gains `D.authoring` (call 114), test10c's
   [http] the 7th model (call 116's fixture), test10f's [list] the six fixtures by name (calls 116, 119).
+- *The strip, the time left and crowds* (`world/route-plan`, `world/wall-route`, `world/route-choices`, `world/route-crowd`,
+  `world/wall-strip`, `phone/lab-column`, round P10.2, calls 121, 123): `tests/test12y.js` (Node, 1 s) checks the planner's new rules with
+  the study's example B: the time-left fit (no limit; 13 min shrinks the convent; 8 min shrinks all, drops none; 5 min drops the convent
+  and the house, 7, 8, 6, 5; the Finale never dropped), Quick's cap (4, 6, 7, 5), a story never dropping, Keep them all, the fit inside
+  `routeReduce` (a jump's stop never dropped), Skip (Seen it, Later; Later offered once within a section), the blocked stop (to the
+  end, before a Finale, tried again after 3 min; a story keeps its order), the measured pace and the deep fill (MUTATE: drop, shrink,
+  blocked, later, pace, deep). `tests/test12z.js` plays it by real clicks: the console's `wt_time` first (the strip folded and open,
+  Skip with Seen it and Later, Crowd in front, +2 min until a stop shrinks and a named drop is offered, Deep's longer stop), Settings'
+  Wall mini-map Off and Auto, the rest view's strip and its glide, Quick's Go on and Classic's Choices with End here, 6.0's and 1.1's
+  rows, the Lab's log, a measured walk, the review notes (the arch model's real size under Real length, the held pointer off Azu), and
+  the Lab's phone column at 1366x768 and 1920x1080 (the phone whole, the bar under it and folded across a reload, the handle, the keys)
+  (MUTATE: strip, rest, choices, log, pace, model, shell, keys). The phone's column puts the preview bar under the phone, so a test's
+  click on the page scrolls with `block: "nearest"` (test12x, test12z): centring the bar scrolled the phone's top out of the window.
+  test11l was recorded again: one named change, Explore's route row's honest minutes (#away).

@@ -133,11 +133,14 @@ function modelWallUses(){var out=[];D.wall.pois.forEach(function(p){((p.world&&p
 /* a place's model on the wall: its use's block by its key, when the block says Show it on the wall */
 function modelWallOf(placeId){var w=modelWallUses().filter(function(x){return x.p.id===placeId})[0];if(!w)return null;var b=modelBlockOf(w.p.card,w.u.placement&&w.u.placement.block);
   return b&&(b.c||{}).on_wall!=="off"?{w:w,cfg:modelCfg(Object.assign({key:b.id},b.c),w.p.card)}:null}
+/* a centimetre of the real wall in wall units: the reference photo's scale, or another the wall declares (wall.cm: the Lab's Real
+   length takes the plane as the 22.5 m panel, so a model keeps its real size against it; round P10.2) */
+function modelWallCm(){return+firstAnswer("wall.cm")||D.wall.plane.pxcm}
 function modelWallCfg(placeId){var m=modelWallOf(placeId);return m?m.cfg:null}
 /* each standing model's box on the wall, in wall units (its base on its place, as tall as wide: the canvas's square, and its
    Reconstruction label's band over it): the labels keep clear of it (world/labels.js, call 62 d) */
 function modelWallBoxes(){if(!(worldOn()&&ui.view==="main"&&ui.stop!=="full"))return[];var pl=D.wall.plane,lift=(parseFloat(themeVar("--ts-touch-target"))||44)*pl.w/camGeom().dw;return modelWallUses().filter(function(w){return modelWallOf(w.p.id)}).map(function(w){
-  var h=(+((w.u.placement||{}).height_cm)||40)*pl.pxcm*(MODEL_WALLZOOM[w.p.id]||1);return{id:"m3d:"+w.p.id,box:{x:w.p.pos.x-h/2,y:w.p.pos.y-h-lift,w:h,h:h+lift}}})}
+  var h=(+((w.u.placement||{}).height_cm)||40)*modelWallCm()*(MODEL_WALLZOOM[w.p.id]||1);return{id:"m3d:"+w.p.id,box:{x:w.p.pos.x-h/2,y:w.p.pos.y-h-lift,w:h,h:h+lift}}})}
 /* the rise, per place: {form, t0, d, how: "rise" | "fade" | "none"} once the wall has shown it this visit */
 var MODEL_RISE={};
 function modelWallRise(placeId,m){var R=MODEL_RISE[placeId];if(R)return R;var o=m.w.r.o,form=m.w.r.fx.form,how=form==="still"?"none":o.rise||"none";
@@ -151,7 +154,7 @@ function modelWallPlace(){var on=worldOn()&&ui.view==="main"&&ui.stop!=="full",k
   if(on)modelWallUses().forEach(function(w){var m=modelWallOf(w.p.id);if(!m)return;keep[w.p.id]=1;var cv=ph.querySelector('[data-m3dwall="'+w.p.id+'"]');
     if(!cv){cv=document.createElement("canvas");cv.className="ts-model-wall";cv.dataset.m3dwall=w.p.id;cv.setAttribute("aria-hidden","true");ph.insertBefore(cv,scr)}
     cv.dataset.rotate=w.r.o.rotate===false?"off":"on";cv.dataset.zoom=w.r.o.zoom?"on":"off";if(!w.r.o.zoom)delete MODEL_WALLZOOM[w.p.id];
-    var s=worldToScreen(w.p.pos.x,w.p.pos.y),g=camGeom(),pl=D.wall.plane,hpx=(+((w.u.placement||{}).height_cm)||40)*pl.pxcm*g.dw/pl.w*(MODEL_WALLZOOM[w.p.id]||1);
+    var s=worldToScreen(w.p.pos.x,w.p.pos.y),g=camGeom(),pl=D.wall.plane,hpx=(+((w.u.placement||{}).height_cm)||40)*modelWallCm()*g.dw/pl.w*(MODEL_WALLZOOM[w.p.id]||1);
     cv.style.left=(s.x-hpx/2).toFixed(1)+"px";cv.style.top=(s.y-hpx).toFixed(1)+"px";cv.style.width=cv.style.height=hpx.toFixed(1)+"px";
     /* a reconstruction standing on the wall shows its label over the top of its box (P5.3: every reconstruction; its tap, How we know) */
     var rec=mediaRec(m.cfg.model),lb=ph.querySelector('[data-m3dlabel="'+w.p.id+'"]');

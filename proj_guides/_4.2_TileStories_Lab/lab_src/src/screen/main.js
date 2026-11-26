@@ -4,7 +4,8 @@
    - the finding parts: one search field (places first, then the question handed to Ask about the view), its voice and filter buttons,
      the category filter (chips that dim the other places on the wall and the pointers), "Near …" (the place nearest the screen's centre);
    - Where am I: the wall mini-map (the panorama, the camera's window, the places' dots; a tap turns there), by default only while the
-     phone points away from the wall, with Help's hint ("Point your phone at the tiles");
+     phone points away from the wall, with Help's hint ("Point your phone at the tiles"); during a route it is the wall strip, one element
+     (world/wall-strip.js draws both);
    - the action bar (the navigation bar component, glass): 2-5 of the app's destinations, the guide's ✦ in its raised middle slot
      (world/guide-button.js draws the ✦; it stands there while the bar shows);
    - the zoom buttons (Unity's zoom_settings.show_ui_buttons), Pointing (world/pointing.js).
@@ -48,13 +49,8 @@ function mainResultsHtml(){var q=ui.mainQ.trim();if(!q)return"";var hits=mainRes
   return compHtml("panel",{kind:"glass",bare:true,hook:"mn-resp",html:compHtml("list",{rows:hits.map(function(p){return{lead:{icon:"pin"},title:p.name,line:p.place?L(wallCat(p.place).name):"",lineIcon:p.place?wallCat(p.place).symbol:"",attrs:' data-mainplace="'+esc(p.id)+'" tabindex="0"'}}).concat([{lead:{icon:"spark"},title:nameIn(TXT("main_ask_q"),"{0}",q),line:TXT("main_ask_line"),attrs:' data-mainask="1" tabindex="0"'}])})})}
 function mainLenses(){var M=D.app.main;if(M.lenses.at==="off"||M.lenses.at==="filter"&&!ui.catOpen&&ui.catFilter==="all"||LAB.wall!=="lisbon")return"";
   return compHtml("chipRow",{layout:"scroll",hook:"mn-lens",chips:[compHtml("chip",{label:TXT("main_cat_all"),on:ui.catFilter==="all",attrs:' data-maincat="all"'})].concat(D.wall.cats.map(function(c){return compHtml("chip",{label:L(c.name),icon:c.symbol,on:ui.catFilter===c.key,attrs:' data-maincat="'+c.key+'"'})}))})}
-/* the mini-map: the wall's picture, the camera's window (the screen's corners back on the wall), the places' dots */
-function mainMinimap(){var M=D.app.main,at=M.minimap.at,pm=prefOf("minimap");if(pm==="off")return"";if(pm==="always"&&at==="lost")at="bottom";if(at==="off"||at==="lost"&&!camAway()&&!ui.mapOpen)return"";var g=camGeom(),W=g.W,H=g.H,c=[[0,0],[W,0],[W,H],[0,H]].map(function(q){var f=camUnproject(q[0],q[1]);return[(f.x-g.ox)/g.dw*100,(f.y-g.oy)/g.dh*100]}),
-    cl=function(v){return Math.max(-5,Math.min(105,v))},xs=c.map(function(q){return cl(q[0])}),ys=c.map(function(q){return cl(q[1])}),x0=Math.min.apply(null,xs),y0=Math.min.apply(null,ys);
-  var dots=M.minimap.dots?mainPlaces().map(function(p){var u=p.place?p.place.pos.x/D.wall.plane.w*100:null,v=p.place?p.place.pos.y/D.wall.plane.h*100:null;if(u==null){var w=(D.wall.wallPois||[]).filter(function(q){return q.id===p.id})[0];u=w.u*100;v=w.v*100}
-    return'<i class="mn-dot'+(mainCatOk(p.place)?"":" dim")+'" style="left:'+u.toFixed(1)+'%;top:'+v.toFixed(1)+'%"></i>'}).join(""):"";
-  return'<button type="button" class="mn-map'+(at==="top"?" top":"")+'" data-main="map" aria-label="'+TXH("main_map")+'"><span class="mn-pic" style="background-image:url('+curWall().img()+');aspect-ratio:'+curWall().w+' / '+curWall().h+'">'+
-    '<span class="mn-view" style="left:'+x0.toFixed(1)+'%;top:'+y0.toFixed(1)+'%;width:'+(Math.max.apply(null,xs)-x0).toFixed(1)+'%;height:'+(Math.max.apply(null,ys)-y0).toFixed(1)+'%"></span>'+dots+'</span></button>'}
+/* the mini-map: one element with the route's wall strip (round P10.2, Q8 a): world/wall-strip.js draws both forms */
+function mainMinimap(){return wstMapHtml()}
 function mainHint(){if(!D.app.main.hints.tracking||!camAway())return"";return'<div class="mn-hint">'+compHtml("panel",{kind:"glass",lead:uiIcon("scan"),title:TXT("main_hint"),body:esc(TXT("main_hint_line")),hook:"mn-hintp"})+'</div>'}
 function mainZoom(){if(!D.app.main.zoom.buttons)return"";return'<div class="mn-zoom">'+compHtml("iconButton",{icon:"add",aria:TXT("main_zoom_in"),attrs:' data-main="zin"'})+compHtml("iconButton",{icon:"minus",aria:TXT("main_zoom_out"),attrs:' data-main="zout"'})+'</div>'}
 function mainBar(){var its=mainBarItems();if(its.length<2)return"";

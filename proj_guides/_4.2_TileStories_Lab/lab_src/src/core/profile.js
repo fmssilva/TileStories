@@ -36,7 +36,9 @@ D.app.audiences={
 var AUDN={expert:"Expert",fun:"Fun"};
 /* each visit length, in order (the shortest first): about how long (shown to the visitor). What each one shows is the content's tags
    (From Quick, From Classic, Deep only: core/scope.js scopeShown), never a flag here */
-D.app.times={quick:{minutes:10},classic:{minutes:30},deep:{minutes:60}};
+/* each visit length: about how long (minutes), its stops at most and a stop's telling at most (s; round P10.2, App › 1.1: the route
+   planner's cap and budget, world/wall-route.js rtPace / rtCap; study _4.5 §5.2's starting values) */
+D.app.times={quick:{minutes:10,stops:4,stopS:60},classic:{minutes:30,stops:7,stopS:120},deep:{minutes:60,stops:12,stopS:180}};
 /* where Who's exploring is asked (at the app's start: the first pages' Choose; on the first card; never) and what else Choose asks:
    D.app.onboarding, screen/choose.js */
 /* the visitor's defaults that have no other home (App › 1.1 Profiles › The visitor's defaults; the style and the mode are the wall's

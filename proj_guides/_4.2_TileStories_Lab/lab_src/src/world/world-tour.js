@@ -162,8 +162,8 @@ function wtHomeSolve(p){var sz=wtBoxSize(ui.wt.size),W=ph.offsetWidth,H=ph.offse
 function wtBoxSize(size){var bead=parseFloat(themeVar("--ts-balloon-bead"))||48,cw=parseFloat(themeVar("--ts-balloon-caption"))||260;
   // the Caption's height as drawn (its words take one line or two), else two lines' worth
   if(size==="bead")return{w:bead,h:bead};if(size==="caption")return{w:cw,h:ui.wt&&ui.wt.measured&&ui.wt.measured.caption||96};return{w:cw,h:Math.round(ph.offsetHeight*(parseFloat(themeVar("--ts-balloon-panel"))||60)/100)}}
-/* the band the balloon keeps to: under the main screen's search, over the dock */
-function wtTopBand(){var t=ph.querySelector(".mainc .mn-top");return t&&t.getClientRects().length?Math.round(t.getBoundingClientRect().bottom-ph.getBoundingClientRect().top)+8:16}
+/* the band the balloon keeps to: under the main screen's search and the route's wall strip (round P10.2), over the dock */
+function wtTopBand(){var top=ph.getBoundingClientRect().top,b=16;[".mainc .mn-top",".wstrip"].forEach(function(s){var t=ph.querySelector(s);if(t&&t.getClientRects().length)b=Math.max(b,Math.round(t.getBoundingClientRect().bottom-top)+8)});return b}
 function wtFootBand(){var d=ph.querySelector(".gdock");if(!d||!d.getClientRects().length)return 24;return Math.round(ph.getBoundingClientRect().bottom-d.getBoundingClientRect().top)+12}
 
 /* ----- the drawing ----- */
@@ -198,7 +198,7 @@ function wtDraw(force){var w=ui.wt,p=wtPlace();if(!w||!p)return;var l=wtLayer(),
   l.dataset.state=st;l.dataset.size=size;
   wsPlace(p,l);wtAzu(p,P,st)}
 /* the balloon's markup per size: the tag's panel in its Playing state */
-function wtBallHtml(p,size){var T=wtTag(p),kind=T.tag.kind,st=D.tour.guideSteps[G.i],n=D.tour.guideSteps.length,pic=(D.app.tagPlaying[T.key]||{}).pic!=="off",
+function wtBallHtml(p,size){var T=wtTag(p),kind=T.tag.kind,st=D.tour.guideSteps[G.i],n=D.tour.guideSteps.length,pic=(D.app.tagPlaying[T.key]||{}).pic!=="off"&&firstAnswer("wt.pic")!==false,
     card=ui.wt.link?"":compHtml("iconButton",{icon:"expand",size:"s",aria:TXT("wt_card"),attrs:' data-wt="card"',hook:"wt-cardb"}),body="";
   if(ui.wt.end)body='<div class="wt-end">'+tePanelHtml(svPoi())+'</div>';
   else if(size==="bead"){var f=n?(G.i+1)/n:0;body='<span class="wt-bead" data-wt="up">'+uiIcon(wtStepIcon(st))+

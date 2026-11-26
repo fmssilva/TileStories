@@ -54,6 +54,18 @@ button:focus-visible:where(:not(.ts-app *)),select:focus-visible:where(:not(.ts-
 .ph{width:360px;max-width:calc(100vw - 48px);height:740px;border-radius:30px;overflow:hidden;position:relative;background:var(--ts-sheet-open);
   box-shadow:0 0 0 7px #0F1012,0 18px 40px rgba(0,0,0,.45)}
 .hint{position:absolute;left:10px;right:10px;top:10px;z-index:5;pointer-events:none;display:flex;justify-content:center}
+/* the phone's column (round P10.2, part 10; phone/lab-column.js): the screen's height under the page's top, never scrolling; the Editor
+   pane scrolls on its own; a handle on its border resizes it; the preview bar under the phone, folded to one chip */
+.grid.lab-col{grid-template-columns:var(--lab-col-w,420px) minmax(0,1fr);align-items:stretch;height:var(--lab-col-h,auto)}
+.grid.lab-col > .view{position:relative;top:auto;display:flex;flex-direction:column;height:100%;min-height:0;overflow:visible}
+.grid.lab-col > .view > .stagebg{flex:1;min-height:0;overflow:hidden;padding:10px 0;justify-content:flex-start;border-radius:0 0 8px 8px}
+.grid.lab-col > .ed{display:flex;flex-direction:column;height:100%;min-height:0}
+.grid.lab-col > .ed > .edbody{flex:1;min-height:0;overflow:auto}
+.lab-colgrip{position:absolute;top:0;bottom:0;right:-13px;width:8px;cursor:col-resize;z-index:9;border-radius:4px;touch-action:none}
+.lab-colgrip:hover,.lab-colgrip.on{background:rgba(111,168,255,.5)}
+.stagebg > .ptool{margin:10px auto 0}
+.ptool.folded{padding:3px!important;border-style:solid!important}
+.ptool .pt-chip{font:700 calc(10px*var(--ts-text-step,1))/1 var(--mono)!important;letter-spacing:.06em}
 .hint span{background:rgba(10,13,19,.72);color:#fff;font:500 calc(10px*var(--ts-text-step,1))/1 var(--mono);letter-spacing:.06em;padding:6px 9px;border-radius:999px}
 /* } LAB ONLY */
 h1{font:600 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance}

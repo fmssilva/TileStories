@@ -54,7 +54,8 @@ on("next.answer",function(how){if(!G.on)return;var i=G.i,st=tmCur();
     if(off){G.tm.skip++;G.tm.more=0;tmLog("step "+(i+1)+": Skip ahead");if(G.tm.skip>=TM_ROW&&G.tm.pace==="deep"){G.tm.pace="short";tmLog("the pace: lighter ("+TM_ROW+" Skip ahead in a row)")}}return}
   if(G.tm.playing)return true;
   var d=tmDeep(st);if(!d||G.tm.done[i])return;
-  if(G.tm.want===i||G.tm.pace==="deep"&&G.tm.want!==-2){tmPlay(st,d);return true}
+  // a feature may ask for the deep part by itself (tm.auto: a route's stop filled to its budget with the deeper parts, world/wall-route.js)
+  if(G.tm.want===i||G.tm.pace==="deep"&&G.tm.want!==-2||G.tm.want!==-2&&firstAnswer("tm.auto",st)===true){tmPlay(st,d);return true}
   /* offered and let go: the streaks start again */
   G.tm.more=0;G.tm.skip=0});
 on("startTour.before",function(from){var keep=from&&G.tm;G.tm={pace:keep?G.tm.pace:tmStartPace(),more:0,skip:0,want:-1,playing:false,done:{},keys:keep?G.tm.keys:{},said:keep?G.tm.said:{},tok:(G.tm.tok||0)+1,heard:keep?G.tm.heard:[],log:keep?G.tm.log:[]};

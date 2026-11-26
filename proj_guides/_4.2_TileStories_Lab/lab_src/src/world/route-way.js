@@ -67,6 +67,8 @@ ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest
 /* ----- Lab only: Real length (the preview bar, developer-only): 22.5 m, one section a frame, the foot in view ----- */
 function rtSectionZoom(){var wl=curWall(),W=ph.offsetWidth,H=ph.offsetHeight,k0=Math.max(W/wl.w,H/wl.h);return Math.max(1,Math.min(3.2,W*ROUTE_FLEX.real_m/(wl.w*k0*ROUTE_FLEX.section_m)))}
 on("cam.zoomLock",function(){return LAB.realLength&&LAB.wall==="lisbon"?rtSectionZoom():undefined});
+/* a real centimetre on the plane taken as the 22.5 m wall (a model standing there keeps its real size against it: round P10.2) */
+on("wall.cm",function(){return LAB.realLength&&LAB.wall==="lisbon"?D.wall.plane.w/(ROUTE_FLEX.real_m*100):undefined});
 function rtRealLength(on){LAB.realLength=!!on;RT_MEMO={};if(on){if(LAB.wall!=="lisbon")setWall("lisbon");ui.camZoom=rtSectionZoom();ui.camY=1}else ui.camZoom=Math.max(1,Math.min(3.2,ui.camZoom));camPaint();renderAll(true)}
 on("ptool.html",function(h){return h+'<button type="button" data-pt="reallen" aria-pressed="'+!!LAB.realLength+'" title="'+TXH("pbar_tip_reallen")+'">'+TXH("pbar_reallen")+'</button>'});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="reallen"]');if(!b)return;e.stopPropagation();e.preventDefault();rtRealLength(!LAB.realLength)},true);

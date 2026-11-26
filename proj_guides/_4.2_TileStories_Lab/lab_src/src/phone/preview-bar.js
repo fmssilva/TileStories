@@ -8,6 +8,8 @@ LAB.previewBar=true;
    langEnv reads it before navigator.language) and its Reduce Motion (core/profile.js's profileEnv reads it before matchMedia) */
 LAB.phone={lang:null,reduce:null};
 function ptool(){
+  /* folded (round P10.2, part 10): one small chip; the choice is remembered (phone/lab-column.js) */
+  if(LAB.ptoolFolded)return'<button type="button" data-pt="unfold" class="pt-chip" aria-expanded="false" title="'+TXH("pbar_tip_moves")+'">'+TXH("pbar_unfold")+'</button>';
   return pipe("ptool.html",'<span class="lbl">'+TXH("pbar_label")+'</span>'+
    '<button type="button" data-pt="focusOn" aria-pressed="'+LAB.focusOn+'" title="'+TXH("pbar_tip_focus")+'">'+TXH("pbar_focus")+'</button>'+
    '<button type="button" data-pt="phoneLang" aria-pressed="'+!!LAB.phone.lang+'" title="'+TXH("pbar_tip_phone")+'">'+esc(fmt(TXT("pbar_phone"),LAB.phone.lang||TXT("pbar_phone_here")))+'</button>'+
