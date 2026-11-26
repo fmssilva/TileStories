@@ -19,136 +19,129 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P9.2 the earthquake v1 with sounds, a word per version, the tour's last fixes (call 113)`
+## `And now: Lab round -- P9.3 Make media v0 and the hero hosts (calls 114, 115), proj_guides\_4.4_Content_Generation_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P9.1 is done** (0787619; call 112). The Architect rendered its 42 lines (6566c85).
-- **The developer made call 113. Read it:**
-  - (a) the earthquake stronger, with five generated sounds;
-  - (b) a tapped word per version of the line;
-  - (c) the pointers dimmed during a tour;
-  - (d) the wall's budget at 15, and a scene counted alone;
-  - (e) the review notes.
-- **Read the study** `proj_guides/_4.3_Tour_In_The_World_Study.md` §4 (d) D0-D3 again. Keep each piece's Unity path.
-- **Standing rule (call 111 d):** register every new guide line. The Architect renders them after the review.
+- **P9.2 is done** (c645b15; call 114).
+- **The developer made call 115. Read it:**
+  - (a) the method: the easiest way that shows quality, with a Unity path named but possibly different. No Unity until the whole prototype is done.
+  - (b) content generation is a framework of options for authors.
+  - (c) the free hero tests first.
+  - (d) the Wikimedia high-resolution photo is the generation source.
+  - (e) the label rule.
+  - (f) generation runs from a job card the Architect runs locally.
+  - (g) the defaults taken: stacked-alpha MP4, the ladder file → code twin → still, music.
+- **This round is the study's §9.** Read the study's §2, §4, §5, §6 and §9 before you start.
+- **A second agent runs in parallel, outside `src/`:** the asset maker. It makes the free hero assets H2 (the Blender roofline fall) and H3 (depth layers and the carriage) into `proj_guides/_4.2_TileStories_Lab/hero/`, registered to the Lab's wall photo. It writes `hero/H2/READY.json` and `hero/H3/READY.json` when each is done. **You make H1 yourself** (a code look).
+- **Defaults taken on P9.2's questions** (the developer may change them):
+  - Fun's quake keeps the river out;
+  - the pointers during a tour keep the best 3.
 
 **The PC (call 77 c):** this is a 16 GB laptop.
-- One heavy process at a time.
+- **One heavy process at a time, across BOTH agents:** test runs, Blender renders and model inference.
+  - Before any heavy run, check that `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\HEAVY_RUNNING` does not exist, then create it with your name and the time. Delete it when the run ends.
+  - If it exists, wait (poll every 60 s from a background script, never `sleep` in the foreground).
 - Free memory over ~3 GB and the CPU under ~40 % before each timed run.
-- Run a rerun of several files as ONE background script, one file at a time, with the lock file. Never two at once.
+- Run a rerun of several files as ONE background script, one file at a time.
 - Before each run, check for stray node, Edge or bash test processes.
 - No self-test this round.
 
-### A · The earthquake v1 (call 113 a; study D1)
-1. **Visible at phone size,** each part where it happens:
-   - **the cracks:** clearly seen along the tile grid, dark with a light edge, spreading out from the palace;
-   - **the palace's roofline falls** behind its cover patch (a repaint of the gap), with a dust cloud;
-   - **the river** (a River part on the wall) draws back from the quay, then rises over it: a sheet over the region with a scrolling normal map in Unity;
-   - **a slow fire glow** over the city, at 1-2 Hz and under 3 flashes a second. Expert only, never Fun.
-   - The rumble's world-shake stays (never a camera shake).
-2. **The sounds:** `proj_guides/_4.2_TileStories_Lab/sfx/quake/`, five mp3s, their prompts in `sfx.json`.
-   - **Which sound goes where:**
-     - quake_rumble: the rumble;
-     - tiles_clink: the falling tiles and cracks;
-     - dust_settle: after the fall;
-     - bell_distant: the quiet;
-     - rebuild_chord: the rebuilding line.
-   - **How they play:** each from where it happens (a spatial pan in the Lab; a 3D `AudioSource` in Unity), under the guide's sound mix, ducking the music, never over Azu's words.
-   - **Calm** keeps them low. **Reduce Motion** keeps them. Mute and the sound settings silence them.
-   - Put the sounds where the build and the publish pick them up, as `music/` is. Name the Unity path.
-   - The Library gets each sound's record, with its source and credit.
-3. **The versions:**
-   - **Fun:** gentle, with a smaller shake, tiles falling like cards, no fire, and the river shown calmly or left out (your call; say which). Then the rebuilding and the gaiola placeholder.
-   - **Calm and Reduce Motion:** their stills gain the fall and the river, still four or five stills.
-   - **Quick, or a tier 0-1 phone:** the Region scope, without the water and fire layers.
-4. **The lengths:** Q 20 s, C 40 s, D 60 s. The parts are timed per length. A part that does not fit a length is dropped, never sped up.
-5. **New prints,** `p92\cap\quake_sheet2.png`: each part in Expert and Fun, plus the Calm stills, in Premium / Playful × light / dark.
-   - **Make each crack and the river readable at the sheet's size.**
-   - Before you report, look at it at 100 %. If a part does not read, it is not done.
+### A · The record shape (study §9.1)
+- `core/media.js` + `STATE_MAP.md`:
+  - kinds `video`, `layers`, `sprite`, `text`;
+  - the fields `role`, `files`, `format`, `fits`, `make`, `inputRights`, `fallback`;
+  - `ai` derived from `make`;
+  - `mediaProblems`' new checks;
+  - `MEDIA_PRICES` (with its date) and the pure `mediaQuote`.
+- **The label rule (call 115 e):** "Animated with AI" when it brings what is there to life; "Reconstruction · AI" when it shows a lost state. It is derived, never typed.
 
-### B · A word per version (call 113 b)
-1. **The step's On the wall row and its Gesture row store their tapped word per version of the line:** audience × language, with a shape that grows with more versions.
-   - The editor taps the word in the version shown.
-   - Each version without its own word shows "not set" and plays at the step's start.
-2. **Migrate today's positions:** a stored position becomes the word of the version it was tapped in, if known, else of Expert EN.
-3. **Fix g4's "river"** for every version.
+### B · Make media in place (study §9.2-9.4)
+1. **+ Make media** in Places › POI › Media, and **Make media for this use** in the POI's On the wall use: the study's §4 steps as one foldout, with the quote line.
+2. **Generate writes a job card:** a JSON with kind, crop, prompt, generator, quote, and the input's rights. It can be copied or downloaded. **"Add the files"** takes the Architect's outputs back as Draft takes.
+3. **Review on the wall:**
+   - the takes side by side on the region, with a toggle to the code twin;
+   - the auto-check chips (from the job's QA JSON);
+   - Approve.
+   - Library › All media gains the Review queue.
+4. **Library › Authoring v0:**
+   - the providers: key found yes / no, from the Services check, **never the key**; prices with their date;
+   - each kind's default generator and format;
+   - the monthly cap per provider ($10) and the spend meter;
+   - the style guide: the palette from the wall's art, negatives, motion rules;
+   - prompt templates per kind.
+- The Editor rules hold: in place, defaults from tokens, no per-field override buttons. Count the clicks (about 4 from a use to a job card).
 
-### C · The tour's last fixes (call 113 c-e)
-1. **Other places' pointers are dimmed** during a world tour, like the markers, and may pass under the balloon.
-2. **The wall's budget is 15.** A scene's cost is counted alone, and the build check says so.
-3. **One Azu:** while Azu stands by the balloon, the balloon's Bead shows the step's icon, not Azu's still.
-4. **"Tell me more"** never covers the told place's name, during a scene or a tour.
+### C · Four hosts on the wall (study §9.5)
+- **The four hosts:**
+  - **Living panel** (`part:"video"`): a stacked-alpha MP4 decoded through the stage's WebGL into the wall canvas, feathered, the grout re-laid, the palette LUT, frame 0 crossfaded from the wall. Unity: VideoPlayer → RT → Shader Graph.
+  - **Depth layers** (`part:"layers"`): each layer drawn at its cm through the wall camera's projection. Unity: quads at z.
+  - **A GLB on a part with a clip:** the model host's wall slot takes a record and a clip name. Unity: glTFast + Animation.
+  - **A sound on a region:** an HRTF `PannerNode` at the region. Unity: AudioSource + Steam Audio.
+- The agent template also takes a sprite-sheet record.
+- No CSS masks or blends: canvas and WebGL only (the Unity lint).
+- **The fixed ladder:** file → code twin (weak phones, load failures, Calm) → still (Reduce Motion).
+- **Test each host with a small fixture file you make** (a 2 s stacked-alpha MP4 from ffmpeg, two PNG layers, the existing arch .glb), so the hosts do not wait on the asset maker.
 
-### D · If the budget allows (else list them as open)
-- test12q at 294 s, close to its 300 s cap: make it faster, or split it.
-- test9ja's and test9ea's open sequence items.
-- The slow test9ja and test9da.
+### D · The hero assets in (study §9.6)
+1. **H1, yours:** a flow-map code look on the sky row and the river row, with the grout re-laid and the palette locked. It loops with no seam over 60 s. It is the code twin the videos are judged against. Unity: a Shader Graph flow map.
+2. **H2 and H3, from the asset maker,** if their `READY.json` exists before your tests:
+   - **H2:** both outputs on the palace's Roofline part, as a choice of the scene's "fall" track: (a) the stacked MP4 on the Living panel host; (b) the GLB with its clip.
+   - **H3:** the layers on the palace, and the carriage's sprite cycle on the agent template.
+   - If an asset is not ready, its records stay Draft with the fixtures, and you say so in the report.
+3. **Each asset gets its record** (make, inputRights from the Wikimedia file's licence, label).
 
-### E · Tests and prints
-1. **The hand-test scenes in Ask Azu's console:**
-   - extend `tw_quake` and `tw_quake_calm` with the new parts and the sounds' cues;
-   - add `tw_word` (a word per version), which presses the real controls.
-2. **The feature test files:**
-   - extend test12q with the parts, the sounds playing at their part (and silent when muted), and the word per version, with a MUTATE that turns them red;
-   - test12o and test12p stay green;
-   - test11l stays green, or its differences are named calls.
-3. **The prints:** `p92\cap\quake_sheet2.png` (above), and `p92\cap\tour_fixes.png` (the pointers, one Azu, Tell me more).
+### E · Small fixes
+- **The guide's ✦ label over the palace marker** after a tour stops (test12r found it): a tap there must reach the place.
+
+### F · Tests and prints
+1. **Hand-test scenes in Ask Azu's console:** `mm_make` (a use → a quote → a job card), `mm_review` (takes on the wall → approve → the label), `mm_video`, `mm_layers`, `mm_glb`, `mm_sound`.
+2. **A Node test of the quote rule, the label rule and the new checks**, with MUTATE.
+3. **A feature file for the flow and the hosts**, with MUTATE.
+4. test12q, test12r, test12p, test12o and test11l stay green alone.
+5. **The prints, first:**
+   - `p93\cap\make_media.png`: the flow's foldout, Premium / Playful × light / dark;
+   - `p93\cap\heroes.png`: each hero on the wall beside its code twin.
 
 **Out of this round:**
-- the gaiola's model;
-- the portal / 360;
-- D4's data overlay;
-- other scenes;
-- new sound or voice generation (list any line; the Architect renders it);
 - Unity;
-- the FULL tier.
+- the paid takes (H4-H6);
+- swapping the Lab's wall photo for the Wikimedia one (a later call);
+- 360 portals;
+- guide-script drafting;
+- new voice or sound generation.
 
 **The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (send changes in the report; the Architect edits it), `LANG_MOTION_MAP.md`, `COMPONENT_MAP.md`, `STATE_MAP.md`, `VOICE_MAP.md`.
-- **The Editor rules:**
-  - options inside the element they configure;
-  - no summary tables;
-  - no per-field override buttons;
-  - help text that names no specific app;
-  - Azu's words warm;
-  - the earthquake told with respect, and the rebuilding always follows.
+- **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (send changes in the report), `COMPONENT_MAP.md`, `STATE_MAP.md`, `VOICE_MAP.md`, and the media maps.
 
 **Setup:**
 - `python build.py` must show every check at 0.
-- **No git writes** of any kind. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p92\`.
-- **Ports:**
-  - The Lab server runs on 8642; leave it running.
-  - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
+- **No git writes.**
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p93\`.
+- **Ports:** 8642 stays up. Serve the 8644 "before" copy and stop it by its port's process.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
 WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
-- **Budget:** one round. If it runs low, stop at a green point and write `p92\HANDOFF.md` with what is left. A first, then B, then C; D only if time remains.
+- **Budget:** one round. If it runs low, stop at a green point and write `p93\HANDOFF.md`. A, then C (the hosts with fixtures), then B, then D, E.
 
 WHAT (acceptance):
-1. **The earthquake v1 reads on the print** (cracks, the fall, the river, the fire in Expert) and plays its sounds at their parts, in every profile and length.
-2. **A word per version** for the On the wall and Gesture rows, with today's data migrated.
-3. **The pointers are dimmed, the budget is 15, there is one Azu, and Tell me more is clear of the name.**
-4. **The console scenes pass,** and test12q, test12o, test12p and test11l are green alone, twice for test12q and test12p.
-5. **The merge plan has "P9.2 done"** and the tracker.
-
-TESTS. One run at a time, each alone (feature tests only):
-- test12q, test12p (twice each);
-- test12o;
-- test11l;
-- the files of the modules you change (name them).
+1. **The record shape and the label rule**, with Node tests.
+2. **Make media in place** gives a job card in about 4 clicks, and its files come back as Draft takes.
+3. **Review on the wall** and Authoring v0.
+4. **The four hosts** play their fixtures and follow the ladder.
+5. **H1 plays;** H2 and H3 play if ready.
+6. **The scenes pass, the files are green alone, and the prints are made.**
+7. **The merge plan has "P9.3 done"** and the tracker.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
-- the prints' paths;
-- the reds table: file, check, sort, what changed, its call;
-- the test counts and times;
+- the prints;
+- the reds table;
+- the counts and times;
 - EDITOR_INDEX changes;
-- the decisions, each with its options and your recommendation;
+- the decisions, with options and your recommendation;
 - the questions for the developer (each one says what the feature does first);
-- the new lines (keys, EN and PT);
 - anything open;
 - the round's time;
 - one commit message.
