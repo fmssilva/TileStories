@@ -2592,14 +2592,14 @@
  {
   "key": "l370",
   "lang": "en",
-  "text": "We have about 3 minutes left, so I will keep to the essentials. For next time: Arched gate.",
+  "text": "We have about 3 minutes left. I will keep to the essentials. For next time: Arched gate.",
   "where": "Routes · A tour of the wall · the time is short (3 min), for next time Arched gate (Expert)",
   "owner": "world/route-choices"
  },
  {
   "key": "l371",
   "lang": "en",
-  "text": "We have about 5 minutes left, so I will keep to the essentials. For next time: Arched gate.",
+  "text": "We have about 5 minutes left. I will keep to the essentials. For next time: Arched gate.",
   "where": "Routes · A tour of the wall · the time is short (5 min), for next time Arched gate (Expert)",
   "owner": "world/route-choices"
  },
@@ -2676,14 +2676,14 @@
  {
   "key": "l382",
   "lang": "en",
-  "text": "We have about 3 minutes left, so I will keep to the essentials. For next time: the Ribeira Palace.",
+  "text": "We have about 3 minutes left. I will keep to the essentials. For next time: the Ribeira Palace.",
   "where": "Routes · A tour of the wall · the time is short (3 min), for next time The Ribeira Palace (Expert)",
   "owner": "world/route-choices"
  },
  {
   "key": "l383",
   "lang": "en",
-  "text": "We have about 5 minutes left, so I will keep to the essentials. For next time: the Ribeira Palace.",
+  "text": "We have about 5 minutes left. I will keep to the essentials. For next time: the Ribeira Palace.",
   "where": "Routes · A tour of the wall · the time is short (5 min), for next time The Ribeira Palace (Expert)",
   "owner": "world/route-choices"
  },
@@ -2760,14 +2760,14 @@
  {
   "key": "l394",
   "lang": "en",
-  "text": "We have about 3 minutes left, so I will keep to the essentials. For next time: Twin-tower church.",
+  "text": "We have about 3 minutes left. I will keep to the essentials. For next time: Twin-tower church.",
   "where": "Routes · A tour of the wall · the time is short (3 min), for next time Twin-tower church (Expert)",
   "owner": "world/route-choices"
  },
  {
   "key": "l395",
   "lang": "en",
-  "text": "We have about 5 minutes left, so I will keep to the essentials. For next time: Twin-tower church.",
+  "text": "We have about 5 minutes left. I will keep to the essentials. For next time: Twin-tower church.",
   "where": "Routes · A tour of the wall · the time is short (5 min), for next time Twin-tower church (Expert)",
   "owner": "world/route-choices"
  },
@@ -2844,14 +2844,14 @@
  {
   "key": "l406",
   "lang": "en",
-  "text": "We have about 3 minutes left, so I will keep to the essentials. For next time: Domed church.",
+  "text": "We have about 3 minutes left. I will keep to the essentials. For next time: Domed church.",
   "where": "Routes · A tour of the wall · the time is short (3 min), for next time Domed church (Expert)",
   "owner": "world/route-choices"
  },
  {
   "key": "l407",
   "lang": "en",
-  "text": "We have about 5 minutes left, so I will keep to the essentials. For next time: Domed church.",
+  "text": "We have about 5 minutes left. I will keep to the essentials. For next time: Domed church.",
   "where": "Routes · A tour of the wall · the time is short (5 min), for next time Domed church (Expert)",
   "owner": "world/route-choices"
  },
@@ -2956,14 +2956,14 @@
  {
   "key": "l422",
   "lang": "en",
-  "text": "We have about 3 minutes left, so let's keep the best bits for now. For next time: Arched gate!",
+  "text": "We have about 3 minutes left. Let's keep the best bits for now. For next time: Arched gate!",
   "where": "Routes · A tour of the wall · the time is short (3 min), for next time Arched gate (Fun)",
   "owner": "world/route-choices"
  },
  {
   "key": "l423",
   "lang": "en",
-  "text": "We have about 5 minutes left, so let's keep the best bits for now. For next time: Arched gate!",
+  "text": "We have about 5 minutes left. Let's keep the best bits for now. For next time: Arched gate!",
   "where": "Routes · A tour of the wall · the time is short (5 min), for next time Arched gate (Fun)",
   "owner": "world/route-choices"
  },
@@ -3040,14 +3040,14 @@
  {
   "key": "l434",
   "lang": "en",
-  "text": "We have about 3 minutes left, so let's keep the best bits for now. For next time: the Ribeira Palace!",
+  "text": "We have about 3 minutes left. Let's keep the best bits for now. For next time: the Ribeira Palace!",
   "where": "Routes · A tour of the wall · the time is short (3 min), for next time The Ribeira Palace (Fun)",
   "owner": "world/route-choices"
  },
  {
   "key": "l435",
   "lang": "en",
-  "text": "We have about 5 minutes left, so let's keep the best bits for now. For next time: the Ribeira Palace!",
+  "text": "We have about 5 minutes left. Let's keep the best bits for now. For next time: the Ribeira Palace!",
   "where": "Routes · A tour of the wall · the time is short (5 min), for next time The Ribeira Palace (Fun)",
   "owner": "world/route-choices"
  },
@@ -3124,14 +3124,14 @@
  {
   "key": "l446",
   "lang": "en",
-  "text": "We have about 3 minutes left, so let's keep the best bits for now. For next time: Twin-tower church!",
+  "text": "We have about 3 minutes left. Let's keep the best bits for now. For next time: Twin-tower church!",
   "where": "Routes · A tour of the wall · the time is short (3 min), for next time Twin-tower church (Fun)",
   "owner": "world/route-choices"
  },
  {
   "key": "l447",
   "lang": "en",
-  "text": "We have about 5 minutes left, so let's keep the best bits for now. For next time: Twin-tower church!",
+  "text": "We have about 5 minutes left. Let's keep the best bits for now. For next time: Twin-tower church!",
   "where": "Routes · A tour of the wall · the time is short (5 min), for next time Twin-tower church (Fun)",
   "owner": "world/route-choices"
  },
@@ -3208,14 +3208,14 @@
  {
   "key": "l458",
   "lang": "en",
-  "text": "We have about 3 minutes left, so let's keep the best bits for now. For next time: Domed church!",
+  "text": "We have about 3 minutes left. Let's keep the best bits for now. For next time: Domed church!",
   "where": "Routes · A tour of the wall · the time is short (3 min), for next time Domed church (Fun)",
   "owner": "world/route-choices"
  },
  {
   "key": "l459",
   "lang": "en",
-  "text": "We have about 5 minutes left, so let's keep the best bits for now. For next time: Domed church!",
+  "text": "We have about 5 minutes left. Let's keep the best bits for now. For next time: Domed church!",
   "where": "Routes · A tour of the wall · the time is short (5 min), for next time Domed church (Fun)",
   "owner": "world/route-choices"
  },
@@ -3285,3512 +3285,4492 @@
  {
   "key": "l469",
   "lang": "en",
+  "text": "You lead this tour: 4 places, about 5 minutes. Our first place is Arched gate. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: the start by Arched gate (Quick, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l470",
+  "lang": "en",
+  "text": "You lead this tour: 4 places, about 5 minutes. Our first place is the Ribeira Palace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: the start by The Ribeira Palace (Quick, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l471",
+  "lang": "en",
+  "text": "You lead this tour: 4 places, about 5 minutes. Our first place is Twin-tower church. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: the start by Twin-tower church (Quick, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l472",
+  "lang": "en",
+  "text": "You lead this tour: 4 places, about 5 minutes. Our first place is Domed church. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: the start by Domed church (Quick, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l473",
+  "lang": "en",
+  "text": "You lead this tour: 4 places, about 7 minutes. Our first place is Arched gate. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: the start by Arched gate (Classic, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l474",
+  "lang": "en",
+  "text": "You lead this tour: 4 places, about 7 minutes. Our first place is the Ribeira Palace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: the start by The Ribeira Palace (Classic, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l475",
+  "lang": "en",
+  "text": "You lead this tour: 4 places, about 7 minutes. Our first place is Twin-tower church. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: the start by Twin-tower church (Classic, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l476",
+  "lang": "en",
+  "text": "You lead this tour: 4 places, about 7 minutes. Our first place is Domed church. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: the start by Domed church (Classic, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l477",
+  "lang": "en",
+  "text": "Explore the wall in any order you like: 4 places. Stop in front of one and I will tell you about it. The nearest is Arched gate.",
+  "where": "Routes · A tour of the wall · You, open: the start by Arched gate (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l478",
+  "lang": "en",
+  "text": "You found your way to Arched gate. Where goods came up from the river.",
+  "where": "Routes · A tour of the wall · the wake at Arched gate (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l479",
+  "lang": "en",
+  "text": "Where to next is up to you. The nearest place you have not seen yet is Arched gate. The arrow shows the way.",
+  "where": "Routes · A tour of the wall · You, open: the nearest is Arched gate (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l480",
+  "lang": "en",
+  "text": "Our next place is Arched gate. Walk left along the wall at your own pace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: next Arched gate, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l481",
+  "lang": "en",
+  "text": "Our next place is Arched gate. Walk right along the wall at your own pace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: next Arched gate, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l482",
+  "lang": "en",
+  "text": "Explore the wall in any order you like: 4 places. Stop in front of one and I will tell you about it. The nearest is the Ribeira Palace.",
+  "where": "Routes · A tour of the wall · You, open: the start by The Ribeira Palace (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l483",
+  "lang": "en",
+  "text": "You found your way to the Ribeira Palace. The king's palace on the river, before 1755.",
+  "where": "Routes · A tour of the wall · the wake at The Ribeira Palace (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l484",
+  "lang": "en",
+  "text": "Where to next is up to you. The nearest place you have not seen yet is the Ribeira Palace. The arrow shows the way.",
+  "where": "Routes · A tour of the wall · You, open: the nearest is The Ribeira Palace (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l485",
+  "lang": "en",
+  "text": "Our next place is the Ribeira Palace. Walk left along the wall at your own pace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: next The Ribeira Palace, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l486",
+  "lang": "en",
+  "text": "Our next place is the Ribeira Palace. Walk right along the wall at your own pace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: next The Ribeira Palace, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l487",
+  "lang": "en",
+  "text": "Explore the wall in any order you like: 4 places. Stop in front of one and I will tell you about it. The nearest is Twin-tower church.",
+  "where": "Routes · A tour of the wall · You, open: the start by Twin-tower church (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l488",
+  "lang": "en",
+  "text": "You found your way to Twin-tower church. A baroque church on the river square, lost in 1755.",
+  "where": "Routes · A tour of the wall · the wake at Twin-tower church (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l489",
+  "lang": "en",
+  "text": "Where to next is up to you. The nearest place you have not seen yet is Twin-tower church. The arrow shows the way.",
+  "where": "Routes · A tour of the wall · You, open: the nearest is Twin-tower church (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l490",
+  "lang": "en",
+  "text": "Our next place is Twin-tower church. Walk left along the wall at your own pace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: next Twin-tower church, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l491",
+  "lang": "en",
+  "text": "Our next place is Twin-tower church. Walk right along the wall at your own pace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: next Twin-tower church, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l492",
+  "lang": "en",
+  "text": "Explore the wall in any order you like: 4 places. Stop in front of one and I will tell you about it. The nearest is Domed church.",
+  "where": "Routes · A tour of the wall · You, open: the start by Domed church (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l493",
+  "lang": "en",
+  "text": "You found your way to Domed church. Its dome watched over the upper town.",
+  "where": "Routes · A tour of the wall · the wake at Domed church (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l494",
+  "lang": "en",
+  "text": "Where to next is up to you. The nearest place you have not seen yet is Domed church. The arrow shows the way.",
+  "where": "Routes · A tour of the wall · You, open: the nearest is Domed church (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l495",
+  "lang": "en",
+  "text": "Our next place is Domed church. Walk left along the wall at your own pace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: next Domed church, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l496",
+  "lang": "en",
+  "text": "Our next place is Domed church. Walk right along the wall at your own pace. I will tell you about it when you arrive.",
+  "where": "Routes · A tour of the wall · You lead: next Domed church, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l497",
+  "lang": "en",
+  "text": "This story begins with Arched gate. You can walk left along the wall to it. Or we can start here, on the picture.",
+  "where": "Routes · A tour of the wall · a story's start away from Arched gate, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l498",
+  "lang": "en",
+  "text": "This story begins with Arched gate. You can walk right along the wall to it. Or we can start here, on the picture.",
+  "where": "Routes · A tour of the wall · a story's start away from Arched gate, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l499",
+  "lang": "en",
+  "text": "Your turn to lead! 4 places, about 5 minutes. Our first place is Arched gate. I'll tell you all about it as soon as you get there.",
+  "where": "Routes · A tour of the wall · You lead: the start by Arched gate (Quick, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l500",
+  "lang": "en",
+  "text": "Your turn to lead! 4 places, about 5 minutes. Our first place is the Ribeira Palace. I'll tell you all about it as soon as you get there.",
+  "where": "Routes · A tour of the wall · You lead: the start by The Ribeira Palace (Quick, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l501",
+  "lang": "en",
+  "text": "Your turn to lead! 4 places, about 5 minutes. Our first place is Twin-tower church. I'll tell you all about it as soon as you get there.",
+  "where": "Routes · A tour of the wall · You lead: the start by Twin-tower church (Quick, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l502",
+  "lang": "en",
+  "text": "Your turn to lead! 4 places, about 5 minutes. Our first place is Domed church. I'll tell you all about it as soon as you get there.",
+  "where": "Routes · A tour of the wall · You lead: the start by Domed church (Quick, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l503",
+  "lang": "en",
+  "text": "Your turn to lead! 4 places, about 7 minutes. Our first place is Arched gate. I'll tell you all about it as soon as you get there.",
+  "where": "Routes · A tour of the wall · You lead: the start by Arched gate (Classic, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l504",
+  "lang": "en",
+  "text": "Your turn to lead! 4 places, about 7 minutes. Our first place is the Ribeira Palace. I'll tell you all about it as soon as you get there.",
+  "where": "Routes · A tour of the wall · You lead: the start by The Ribeira Palace (Classic, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l505",
+  "lang": "en",
+  "text": "Your turn to lead! 4 places, about 7 minutes. Our first place is Twin-tower church. I'll tell you all about it as soon as you get there.",
+  "where": "Routes · A tour of the wall · You lead: the start by Twin-tower church (Classic, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l506",
+  "lang": "en",
+  "text": "Your turn to lead! 4 places, about 7 minutes. Our first place is Domed church. I'll tell you all about it as soon as you get there.",
+  "where": "Routes · A tour of the wall · You lead: the start by Domed church (Classic, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l507",
+  "lang": "en",
+  "text": "Explore the wall your way! 4 places, in any order you like. Walk up to one and I'll tell you its story. The nearest is Arched gate.",
+  "where": "Routes · A tour of the wall · You, open: the start by Arched gate (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l508",
+  "lang": "en",
+  "text": "You found it: Arched gate! Where goods came up from the river.",
+  "where": "Routes · A tour of the wall · the wake at Arched gate (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l509",
+  "lang": "en",
+  "text": "Where to next? You choose! The nearest place you haven't seen yet is Arched gate. Just follow the arrow.",
+  "where": "Routes · A tour of the wall · You, open: the nearest is Arched gate (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l510",
+  "lang": "en",
+  "text": "Your turn to lead! Our next place is Arched gate. Walk left along the wall. I'll tell you about it when you get there.",
+  "where": "Routes · A tour of the wall · You lead: next Arched gate, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l511",
+  "lang": "en",
+  "text": "Your turn to lead! Our next place is Arched gate. Walk right along the wall. I'll tell you about it when you get there.",
+  "where": "Routes · A tour of the wall · You lead: next Arched gate, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l512",
+  "lang": "en",
+  "text": "Explore the wall your way! 4 places, in any order you like. Walk up to one and I'll tell you its story. The nearest is the Ribeira Palace.",
+  "where": "Routes · A tour of the wall · You, open: the start by The Ribeira Palace (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l513",
+  "lang": "en",
+  "text": "You found it: the Ribeira Palace! The king's palace on the river, before 1755.",
+  "where": "Routes · A tour of the wall · the wake at The Ribeira Palace (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l514",
+  "lang": "en",
+  "text": "Where to next? You choose! The nearest place you haven't seen yet is the Ribeira Palace. Just follow the arrow.",
+  "where": "Routes · A tour of the wall · You, open: the nearest is The Ribeira Palace (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l515",
+  "lang": "en",
+  "text": "Your turn to lead! Our next place is the Ribeira Palace. Walk left along the wall. I'll tell you about it when you get there.",
+  "where": "Routes · A tour of the wall · You lead: next The Ribeira Palace, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l516",
+  "lang": "en",
+  "text": "Your turn to lead! Our next place is the Ribeira Palace. Walk right along the wall. I'll tell you about it when you get there.",
+  "where": "Routes · A tour of the wall · You lead: next The Ribeira Palace, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l517",
+  "lang": "en",
+  "text": "Explore the wall your way! 4 places, in any order you like. Walk up to one and I'll tell you its story. The nearest is Twin-tower church.",
+  "where": "Routes · A tour of the wall · You, open: the start by Twin-tower church (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l518",
+  "lang": "en",
+  "text": "You found it: Twin-tower church! A baroque church on the river square, lost in 1755.",
+  "where": "Routes · A tour of the wall · the wake at Twin-tower church (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l519",
+  "lang": "en",
+  "text": "Where to next? You choose! The nearest place you haven't seen yet is Twin-tower church. Just follow the arrow.",
+  "where": "Routes · A tour of the wall · You, open: the nearest is Twin-tower church (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l520",
+  "lang": "en",
+  "text": "Your turn to lead! Our next place is Twin-tower church. Walk left along the wall. I'll tell you about it when you get there.",
+  "where": "Routes · A tour of the wall · You lead: next Twin-tower church, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l521",
+  "lang": "en",
+  "text": "Your turn to lead! Our next place is Twin-tower church. Walk right along the wall. I'll tell you about it when you get there.",
+  "where": "Routes · A tour of the wall · You lead: next Twin-tower church, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l522",
+  "lang": "en",
+  "text": "Explore the wall your way! 4 places, in any order you like. Walk up to one and I'll tell you its story. The nearest is Domed church.",
+  "where": "Routes · A tour of the wall · You, open: the start by Domed church (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l523",
+  "lang": "en",
+  "text": "You found it: Domed church! Its dome watched over the upper town.",
+  "where": "Routes · A tour of the wall · the wake at Domed church (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l524",
+  "lang": "en",
+  "text": "Where to next? You choose! The nearest place you haven't seen yet is Domed church. Just follow the arrow.",
+  "where": "Routes · A tour of the wall · You, open: the nearest is Domed church (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l525",
+  "lang": "en",
+  "text": "Your turn to lead! Our next place is Domed church. Walk left along the wall. I'll tell you about it when you get there.",
+  "where": "Routes · A tour of the wall · You lead: next Domed church, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l526",
+  "lang": "en",
+  "text": "Your turn to lead! Our next place is Domed church. Walk right along the wall. I'll tell you about it when you get there.",
+  "where": "Routes · A tour of the wall · You lead: next Domed church, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l527",
+  "lang": "en",
+  "text": "This story begins with Arched gate. Walk left along the wall to get there. Or start right here, on the picture!",
+  "where": "Routes · A tour of the wall · a story's start away from Arched gate, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l528",
+  "lang": "en",
+  "text": "This story begins with Arched gate. Walk right along the wall to get there. Or start right here, on the picture!",
+  "where": "Routes · A tour of the wall · a story's start away from Arched gate, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l529",
+  "lang": "en",
+  "text": "Twin-tower church seems to have caught your eye. Would you like to hear its story?",
+  "where": "Routes · the ambient offer: Twin-tower church (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l530",
+  "lang": "en",
+  "text": "Domed church seems to have caught your eye. Would you like to hear its story?",
+  "where": "Routes · the ambient offer: Domed church (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l531",
+  "lang": "en",
+  "text": "Arched gate seems to have caught your eye. Would you like to hear its story?",
+  "where": "Routes · the ambient offer: Arched gate (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l532",
+  "lang": "en",
+  "text": "Castle hill seems to have caught your eye. Would you like to hear its story?",
+  "where": "Routes · the ambient offer: Castle hill (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l533",
+  "lang": "en",
+  "text": "The Ribeira Palace seems to have caught your eye. Would you like to hear its story?",
+  "where": "Routes · the ambient offer: The Ribeira Palace (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l534",
+  "lang": "en",
+  "text": "You've been looking at Twin-tower church for a while! Shall I tell you its story?",
+  "where": "Routes · the ambient offer: Twin-tower church (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l535",
+  "lang": "en",
+  "text": "You've been looking at Domed church for a while! Shall I tell you its story?",
+  "where": "Routes · the ambient offer: Domed church (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l536",
+  "lang": "en",
+  "text": "You've been looking at Arched gate for a while! Shall I tell you its story?",
+  "where": "Routes · the ambient offer: Arched gate (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l537",
+  "lang": "en",
+  "text": "You've been looking at Castle hill for a while! Shall I tell you its story?",
+  "where": "Routes · the ambient offer: Castle hill (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l538",
+  "lang": "en",
+  "text": "You've been looking at the Ribeira Palace for a while! Shall I tell you its story?",
+  "where": "Routes · the ambient offer: The Ribeira Palace (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l539",
+  "lang": "en",
   "text": "A gentle note: this is the earthquake of 1755, in which tens of thousands of people died.",
   "where": "Scene · The earthquake of 1755 · the notice (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l470",
+  "key": "l540",
   "lang": "en",
   "text": "Shall I show you that morning on the wall? About 20 seconds.",
   "where": "Scene · The earthquake of 1755 · the offer, quick (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l471",
+  "key": "l541",
   "lang": "en",
   "text": "Shall I show you that morning on the wall? About 40 seconds.",
   "where": "Scene · The earthquake of 1755 · the offer, classic (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l472",
+  "key": "l542",
   "lang": "en",
   "text": "Shall I show you that morning on the wall? About 60 seconds.",
   "where": "Scene · The earthquake of 1755 · the offer, deep (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l473",
+  "key": "l543",
   "lang": "en",
   "text": "The palace, its library and the opera house were lost in a few hours.",
   "where": "Scene · The earthquake of 1755 · the quiet (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l474",
+  "key": "l544",
   "lang": "en",
   "text": "And Lisbon rose again: the new Baixa was laid out on a grid, its houses built round a wooden cage made to sway and hold.",
   "where": "Scene · The earthquake of 1755 · the rebuilding (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l475",
+  "key": "l545",
   "lang": "en",
   "text": "Whenever you like: shall I show you, or just tell you?",
   "where": "Scene · the offer's Remind (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l476",
+  "key": "l546",
   "lang": "en",
   "text": "Let us go on, then.",
   "where": "Scene · the offer, going on without it (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l477",
+  "key": "l547",
   "lang": "en",
   "text": "This is about a very sad day: a great earthquake, long ago, in which many people lost their lives.",
   "where": "Scene · The earthquake of 1755 · the notice (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l478",
+  "key": "l548",
   "lang": "en",
   "text": "Want to see what happened that morning, right here on the wall? About 20 seconds.",
   "where": "Scene · The earthquake of 1755 · the offer, quick (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l479",
+  "key": "l549",
   "lang": "en",
   "text": "Want to see what happened that morning, right here on the wall? About 40 seconds.",
   "where": "Scene · The earthquake of 1755 · the offer, classic (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l480",
+  "key": "l550",
   "lang": "en",
   "text": "Want to see what happened that morning, right here on the wall? About 60 seconds.",
   "where": "Scene · The earthquake of 1755 · the offer, deep (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l481",
+  "key": "l551",
   "lang": "en",
   "text": "In one morning, the palace and all its books were gone.",
   "where": "Scene · The earthquake of 1755 · the quiet (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l482",
+  "key": "l552",
   "lang": "en",
   "text": "But Lisbon got back up! The new houses had a wooden cage inside, so they could wobble without falling down.",
   "where": "Scene · The earthquake of 1755 · the rebuilding (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l483",
+  "key": "l553",
   "lang": "en",
   "text": "You choose: shall I show you, or just tell you?",
   "where": "Scene · the offer's Remind (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l484",
+  "key": "l554",
   "lang": "en",
   "text": "Okay, let's keep going!",
   "where": "Scene · the offer, going on without it (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l485",
+  "key": "l555",
   "lang": "pt",
   "text": "O Paço da Ribeira: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755. Vejamos o que se sabe dele.",
   "where": "The written tour of The Ribeira Palace · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l486",
+  "key": "l556",
   "lang": "pt",
   "text": "Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755.",
   "where": "The written tour of The Ribeira Palace · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l487",
+  "key": "l557",
   "lang": "pt",
   "text": "Aqui está algo surpreendente. Toque no cartão para o virar.",
   "where": "The written tour of The Ribeira Palace · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l488",
+  "key": "l558",
   "lang": "pt",
   "text": "Durou apenas sete meses.",
   "where": "The written tour of The Ribeira Palace · step 3 · the flipped card's back (the card's words)",
   "owner": "card/blocks"
  },
  {
-  "key": "l489",
+  "key": "l559",
   "lang": "pt",
   "text": "Agora a história. Este desenho mostra a praça em 1662: o longo palácio ao fundo, o grande torreão à esquerda e uma fonte erguida para uma noite de fogo de artifício.",
   "where": "The written tour of The Ribeira Palace · step 4",
   "owner": "guide/tour"
  },
  {
-  "key": "l490",
+  "key": "l560",
   "lang": "pt",
   "text": "Por volta de 1500, D. Manuel I mudou a corte do castelo no monte para a frente ribeirinha, junto às docas, e pagou o novo paço com a riqueza das viagens à Índia: a coroa passava a viver onde o seu comércio chegava.",
   "where": "The written tour of The Ribeira Palace · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l491",
+  "key": "l561",
   "lang": "pt",
   "text": "Lá dentro: uma biblioteca com cerca de setenta mil livros, o arquivo real, uma capela e, ao lado, uma ópera acabada de construir.",
   "where": "The written tour of The Ribeira Palace · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l492",
+  "key": "l562",
   "lang": "pt",
   "text": "Arraste sobre a imagem: o palácio antes de 1755 e a praça que ficou no seu lugar.",
   "where": "The written tour of The Ribeira Palace · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l493",
+  "key": "l563",
   "lang": "pt",
   "text": "É isso: o palácio antes de 1755 e a praça aberta que ficou no seu lugar.",
   "where": "The written tour of The Ribeira Palace · step 7 · after the gesture",
   "owner": "guide/tour"
  },
  {
-  "key": "l494",
+  "key": "l564",
   "lang": "pt",
   "text": "Na manhã de 1 de novembro de 1755, Dia de Todos os Santos, um terramoto, um incêndio e um maremoto destruíram em poucas horas o palácio, a biblioteca e a ópera.",
   "where": "The written tour of The Ribeira Palace · step 8",
   "owner": "guide/tour"
  },
  {
-  "key": "l495",
+  "key": "l565",
   "lang": "pt",
   "text": "O que se perdeu com ele: a biblioteca de cerca de setenta mil livros e o arquivo real, queimados no incêndio que se seguiu ao terramoto.",
   "where": "The written tour of The Ribeira Palace · step 9",
   "owner": "guide/tour"
  },
  {
-  "key": "l496",
+  "key": "l566",
   "lang": "pt",
   "text": "De volta ao cartão, a galeria mostra a praça ao longo de três séculos.",
   "where": "The written tour of The Ribeira Palace · step 10",
   "owner": "guide/tour"
  },
  {
-  "key": "l497",
+  "key": "l567",
   "lang": "pt",
   "text": "Pronto para uma pergunta? Que rei mudou a corte para o rio? Toque na sua resposta.",
   "where": "The written tour of The Ribeira Palace · step 11",
   "owner": "guide/tour"
  },
  {
-  "key": "l498",
+  "key": "l568",
   "lang": "pt",
   "text": "Foi D. Manuel I, por volta de 1500.",
   "where": "The written tour of The Ribeira Palace · step 11 · after the gesture",
   "owner": "guide/tour"
  },
  {
-  "key": "l499",
+  "key": "l569",
   "lang": "pt",
   "text": "Este foi o Paço da Ribeira. Pergunte-me o que quiser, ou explore sozinho.",
   "where": "The written tour of The Ribeira Palace · step 12",
   "owner": "guide/tour"
  },
  {
-  "key": "l500",
+  "key": "l570",
   "lang": "pt",
   "text": "Olá! Sou o Azu. Reis e rainhas viveram aqui, junto ao rio, durante muito tempo. Queres ver o palácio deles?",
   "where": "The written tour of The Ribeira Palace · step 1 · Fun",
   "owner": "guide/tour"
  },
  {
-  "key": "l501",
+  "key": "l571",
   "lang": "pt",
   "text": "O rei D. Manuel achava o castelo no monte pequeno demais. Por isso, por volta de 1500, construiu um palácio novo mesmo junto ao rio, e encheu-o com as riquezas que os navios traziam da Índia!",
   "where": "The written tour of The Ribeira Palace · step 5 · Fun",
   "owner": "guide/tour"
  },
  {
-  "key": "l502",
+  "key": "l572",
   "lang": "pt",
   "text": "O Paço da Ribeira: durante cerca de 250 anos, os reis de Portugal viveram à beira do rio, num palácio aberto diretamente para o Tejo. Venha comigo numa visita de uns 3 minutos: a sua história, um antes e depois e uma pergunta para terminar.",
   "where": "The tour of The Ribeira Palace (from its card) · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l503",
+  "key": "l573",
   "lang": "pt",
   "text": "Guardei-lhe uma pequena surpresa neste cartão. Sabia que? O palácio tinha a sua própria ópera, inaugurada em março de 1755. Toque no cartão e vire-o: há mais no verso.",
   "where": "The tour of The Ribeira Palace (from its card) · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l504",
+  "key": "l574",
   "lang": "pt",
   "text": "Vamos conhecer a história do Paço da Ribeira: há muito para descobrir.",
   "where": "The tour of The Ribeira Palace (from its card) · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l505",
+  "key": "l575",
   "lang": "pt",
   "text": "Os reis seguintes foram-lhe acrescentando partes; com Filipe I, a frente do rio ganhou uma ala nova e o seu torreão.",
   "where": "The tour of The Ribeira Palace (from its card) · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l506",
+  "key": "l576",
   "lang": "pt",
   "text": "Aqui está uma parte que me encanta sempre. O que havia lá dentro: uma biblioteca com cerca de 70 000 livros, pinturas e mapas, o arquivo real, uma capela, gabinetes e oficinas e, ao lado, a nova ópera.",
   "where": "The tour of The Ribeira Palace (from its card) · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l507",
+  "key": "l577",
   "lang": "pt",
   "text": "Esta é uma das coisas que mais gosto de mostrar. Antes e agora. Arraste: o palácio antes de 1755 e a praça que ficou no seu lugar.",
   "where": "The tour of The Ribeira Palace (from its card) · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l508",
+  "key": "l578",
   "lang": "pt",
   "text": "E aqui está outro pormenor: onde estivera o palácio, abriu-se uma praça para o rio.",
   "where": "The tour of The Ribeira Palace (from its card) · step 8",
   "owner": "guide/tour"
  },
  {
-  "key": "l509",
+  "key": "l579",
   "lang": "pt",
   "text": "Vamos sair da história e voltar ao cartão. Antes de 1755 e hoje. Arraste sobre a imagem e veja a mudança.",
   "where": "The tour of The Ribeira Palace (from its card) · step 10",
   "owner": "guide/tour"
  },
  {
-  "key": "l510",
+  "key": "l580",
   "lang": "pt",
   "text": "Aqui está algo de que gosto muito: a praça ao longo de três séculos.",
   "where": "The tour of The Ribeira Palace (from its card) · step 11",
   "owner": "guide/tour"
  },
  {
-  "key": "l511",
+  "key": "l581",
   "lang": "pt",
   "text": "Fique comigo mais um momento: rode-o com um dedo.",
   "where": "The tour of The Ribeira Palace (from its card) · step 12",
   "owner": "guide/tour"
  },
  {
-  "key": "l512",
+  "key": "l582",
   "lang": "pt",
   "text": "Deixe-se levar pelas imagens: arraste para olhar em volta.",
   "where": "The tour of The Ribeira Palace (from its card) · step 13",
   "owner": "guide/tour"
  },
  {
-  "key": "l513",
+  "key": "l583",
   "lang": "pt",
   "text": "Deixe-me fazer-lhe uma pergunta. Que rei mudou a corte para o rio? Toque na resposta que lhe parece certa.",
   "where": "The tour of The Ribeira Palace (from its card) · step 14",
   "owner": "guide/tour"
  },
  {
-  "key": "l514",
+  "key": "l584",
   "lang": "pt",
   "text": "Foi bom ter a sua companhia. Pergunte-me o que quiser, ou procure outro ponto na parede.",
   "where": "The tour of The Ribeira Palace (from its card) · step 15",
   "owner": "guide/tour"
  },
  {
-  "key": "l515",
+  "key": "l585",
   "lang": "pt",
   "text": "O Torreão: a torre de canto do palácio, sobre a água. Aqui está uma visita curta, feita para si: as suas datas, as suas imagens e uma pergunta para terminar.",
   "where": "The tour of The Torreão (from its card) · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l516",
+  "key": "l586",
   "lang": "pt",
   "text": "Guarde este facto na memória: foi perdido a 1 de novembro de 1755.",
   "where": "The tour of The Torreão (from its card) · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l517",
+  "key": "l587",
   "lang": "pt",
   "text": "Deixe-me contar-lhe um pouco mais sobre o Torreão. Na década de 1580, com Filipe I, que reinava em Portugal e em Espanha, a frente ribeirinha ganhou uma nova ala e o seu torreão de canto, o Torreão.",
   "where": "The tour of The Torreão (from its card) · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l518",
+  "key": "l588",
   "lang": "pt",
   "text": "As datas contam a sua própria história: por volta de 1500, a corte muda-se para o rio.",
   "where": "The tour of The Torreão (from its card) · step 4",
   "owner": "guide/tour"
  },
  {
-  "key": "l519",
+  "key": "l589",
   "lang": "pt",
   "text": "Repare bem nas imagens: o Torreão no canto do palácio, junto à água.",
   "where": "The tour of The Torreão (from its card) · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l520",
+  "key": "l590",
   "lang": "pt",
   "text": "Aqui fica uma pergunta para ver o que recorda. Em que reinado se ergueu o Torreão? Toque na resposta que lhe parece certa.",
   "where": "The tour of The Torreão (from its card) · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l521",
+  "key": "l591",
   "lang": "pt",
   "text": "Espero que tenha gostado do Torreão tanto como eu. Estou aqui se tiver alguma pergunta.",
   "where": "The tour of The Torreão (from its card) · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l522",
+  "key": "l592",
   "lang": "pt",
   "text": "O Tejo e os seus navios: onde chegavam os navios das viagens. Preparei-lhe uma visita curta: as suas datas, as suas imagens e uma pergunta para terminar.",
   "where": "The tour of The Tagus and its ships (from its card) · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l523",
+  "key": "l593",
   "lang": "pt",
   "text": "Esta é uma parte da história que gosto muito de contar. Por volta de 1500, D. Manuel I mudou a corte para junto das docas e encheu o novo palácio com a riqueza das viagens à Índia. O palácio abria diretamente para o Tejo.",
   "where": "The tour of The Tagus and its ships (from its card) · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l524",
+  "key": "l594",
   "lang": "pt",
   "text": "Uma coisa que vale a pena saber: nas pinturas, navios fundeados diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l525",
+  "key": "l595",
   "lang": "pt",
   "text": "Vamos recuar no tempo por um momento: em 1755, um maremoto sobe o rio.",
   "where": "The tour of The Tagus and its ships (from its card) · step 4",
   "owner": "guide/tour"
  },
  {
-  "key": "l526",
+  "key": "l596",
   "lang": "pt",
   "text": "As imagens contam-no lindamente: navios no Tejo, diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l527",
+  "key": "l597",
   "lang": "pt",
   "text": "Vamos ver o que lhe ficou na memória. Que rio passa diante do paço? Toque na resposta que lhe parece certa.",
   "where": "The tour of The Tagus and its ships (from its card) · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l528",
+  "key": "l598",
   "lang": "pt",
   "text": "Foi um prazer contar-lhe esta história. Demore-se na imagem e pergunte-me o que quiser.",
   "where": "The tour of The Tagus and its ships (from its card) · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l529",
+  "key": "l599",
   "lang": "pt",
   "text": "O Terreiro do Paço: a praça junto ao paço, aberta para o rio. Venha comigo numa visita curta: as suas datas, as suas imagens e uma pergunta para terminar.",
   "where": "The tour of Terreiro do Paço (from its card) · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l530",
+  "key": "l600",
   "lang": "pt",
   "text": "Um pequeno facto que gostava que soubesse: foi aberto por volta de 1500, com o paço.",
   "where": "The tour of Terreiro do Paço (from its card) · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l531",
+  "key": "l601",
   "lang": "pt",
   "text": "Aqui está um pormenor que acho encantador. Terreiro quer dizer um largo aberto: era o largo do paço, entre o palácio real e a cidade. Depois de 1755 foi reconstruído como Praça do Comércio, com arcadas em três lados e o rio no quarto.",
   "where": "The tour of Terreiro do Paço (from its card) · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l532",
+  "key": "l602",
   "lang": "pt",
   "text": "Uma das minhas vistas favoritas: a praça junto ao paço, antes de 1755.",
   "where": "The tour of Terreiro do Paço (from its card) · step 4",
   "owner": "guide/tour"
  },
  {
-  "key": "l533",
+  "key": "l603",
   "lang": "pt",
   "text": "Veja como os anos se sucederam: em 1758, um novo plano abre a praça para o rio.",
   "where": "The tour of Terreiro do Paço (from its card) · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l534",
+  "key": "l604",
   "lang": "pt",
   "text": "Agora, uma pequena pergunta sobre o Terreiro do Paço. Como se chama hoje a praça? Toque na resposta que lhe parece certa.",
   "where": "The tour of Terreiro do Paço (from its card) · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l535",
+  "key": "l605",
   "lang": "pt",
   "text": "E assim termina a nossa visita. Tem alguma pergunta? É só perguntar-me, ou deixe a parede mostrar-lhe a próxima história.",
   "where": "The tour of Terreiro do Paço (from its card) · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l536",
+  "key": "l606",
   "lang": "pt",
   "text": "Muito bem, seguimos. Vejamos isto.",
   "where": "When the visitor scrolls · Moving on",
   "owner": "guide/person"
  },
  {
-  "key": "l537",
+  "key": "l607",
   "lang": "pt",
   "text": "Arrisque: toque numa das respostas.",
   "where": "A quiz's wait · Answer, again",
   "owner": "guide/person"
  },
  {
-  "key": "l538",
+  "key": "l608",
   "lang": "pt",
   "text": "Sem pressão, qualquer resposta serve.",
   "where": "A quiz's wait · Answer, again (2)",
   "owner": "guide/person"
  },
  {
-  "key": "l539",
+  "key": "l609",
   "lang": "pt",
   "text": "Não faz mal. Vamos continuar.",
   "where": "A quiz's wait · Moving on",
   "owner": "guide/person"
  },
  {
-  "key": "l540",
+  "key": "l610",
   "lang": "pt",
   "text": "Muito bem.",
   "where": "A quiz's wait · After an answer",
   "owner": "guide/person"
  },
  {
-  "key": "l541",
+  "key": "l611",
   "lang": "pt",
   "text": "Ao centro: o Paço da Ribeira. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Ribeira Palace",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l542",
+  "key": "l612",
   "lang": "pt",
   "text": "Ao centro: o Torreão. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Torreão",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l543",
+  "key": "l613",
   "lang": "pt",
   "text": "Ao centro: o Tejo e os seus navios. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Tagus and its ships",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l544",
+  "key": "l614",
   "lang": "pt",
   "text": "Ao centro: o Terreiro do Paço. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on Terreiro do Paço",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l545",
+  "key": "l615",
   "lang": "pt",
   "text": "Ao centro: a cidade na colina. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The city on the hill",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l546",
+  "key": "l616",
   "lang": "pt",
   "text": "Ao centro: as arcadas. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The arcades",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l547",
+  "key": "l617",
   "lang": "pt",
   "text": "Ali está o Paço da Ribeira. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The Ribeira Palace",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l548",
+  "key": "l618",
   "lang": "pt",
   "text": "Ali está o Torreão. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The Torreão",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l549",
+  "key": "l619",
   "lang": "pt",
   "text": "Ali está o Tejo e os seus navios. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The Tagus and its ships",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l550",
+  "key": "l620",
   "lang": "pt",
   "text": "Ali está o Terreiro do Paço. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on Terreiro do Paço",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l551",
+  "key": "l621",
   "lang": "pt",
   "text": "Ali está a cidade na colina. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The city on the hill",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l552",
+  "key": "l622",
   "lang": "pt",
   "text": "Ali está as arcadas. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The arcades",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l553",
+  "key": "l623",
   "lang": "pt",
   "text": "Olhe: o Paço da Ribeira! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Ribeira Palace",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l554",
+  "key": "l624",
   "lang": "pt",
   "text": "Olhe: o Torreão! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Torreão",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l555",
+  "key": "l625",
   "lang": "pt",
   "text": "Olhe: o Tejo e os seus navios! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Tagus and its ships",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l556",
+  "key": "l626",
   "lang": "pt",
   "text": "Olhe: o Terreiro do Paço! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on Terreiro do Paço",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l557",
+  "key": "l627",
   "lang": "pt",
   "text": "Olhe: a cidade na colina! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The city on the hill",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l558",
+  "key": "l628",
   "lang": "pt",
   "text": "Olhe: as arcadas! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The arcades",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l559",
+  "key": "l629",
   "lang": "pt",
   "text": "Ao centro: o Paço da Ribeira. Toque e eu mostro-lhe tudo.",
   "where": "The mascot's tip “{point} in the middle” on The Ribeira Palace",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l560",
+  "key": "l630",
   "lang": "pt",
   "text": "Ao centro: o Torreão. Toque e eu mostro-lhe tudo.",
   "where": "The mascot's tip “{point} in the middle” on The Torreão",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l561",
+  "key": "l631",
   "lang": "pt",
   "text": "Ao centro: o Tejo e os seus navios. Toque e eu mostro-lhe tudo.",
   "where": "The mascot's tip “{point} in the middle” on The Tagus and its ships",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l562",
+  "key": "l632",
   "lang": "pt",
   "text": "Ao centro: o Terreiro do Paço. Toque e eu mostro-lhe tudo.",
   "where": "The mascot's tip “{point} in the middle” on Terreiro do Paço",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l563",
+  "key": "l633",
   "lang": "pt",
   "text": "O Paço da Ribeira tem uma história. Uma visita de 3 minutos?",
   "where": "A tour of The Ribeira Palace? (the invitation)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l564",
+  "key": "l634",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 1 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 1 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l565",
+  "key": "l635",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 2 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 2 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l566",
+  "key": "l636",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 3 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 3 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l567",
+  "key": "l637",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 4 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 4 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l568",
+  "key": "l638",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 5 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 5 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l569",
+  "key": "l639",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 6 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 6 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l570",
+  "key": "l640",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 7 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 7 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l571",
+  "key": "l641",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 8 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 8 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l572",
+  "key": "l642",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 9 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 9 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l573",
+  "key": "l643",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 10 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 10 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l574",
+  "key": "l644",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 11 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 11 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l575",
+  "key": "l645",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 12 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 12 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l576",
+  "key": "l646",
   "lang": "pt",
   "text": "Uma visita curta ao Torreão?",
   "where": "A tour of The Torreão? (the invitation)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l577",
+  "key": "l647",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 1 de 7)?",
   "where": "Continue the tour of The Torreão? (step 1 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l578",
+  "key": "l648",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 2 de 7)?",
   "where": "Continue the tour of The Torreão? (step 2 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l579",
+  "key": "l649",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 3 de 7)?",
   "where": "Continue the tour of The Torreão? (step 3 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l580",
+  "key": "l650",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 4 de 7)?",
   "where": "Continue the tour of The Torreão? (step 4 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l581",
+  "key": "l651",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 5 de 7)?",
   "where": "Continue the tour of The Torreão? (step 5 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l582",
+  "key": "l652",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 6 de 7)?",
   "where": "Continue the tour of The Torreão? (step 6 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l583",
+  "key": "l653",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 7 de 7)?",
   "where": "Continue the tour of The Torreão? (step 7 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l584",
+  "key": "l654",
   "lang": "pt",
   "text": "Uma visita curta ao Tejo e os seus navios?",
   "where": "A tour of The Tagus and its ships? (the invitation)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l585",
+  "key": "l655",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 1 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 1 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l586",
+  "key": "l656",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 2 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 2 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l587",
+  "key": "l657",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 3 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 3 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l588",
+  "key": "l658",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 4 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 4 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l589",
+  "key": "l659",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 5 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 5 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l590",
+  "key": "l660",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 6 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 6 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l591",
+  "key": "l661",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 7 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 7 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l592",
+  "key": "l662",
   "lang": "pt",
   "text": "Uma visita curta ao Terreiro do Paço?",
   "where": "A tour of Terreiro do Paço? (the invitation)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l593",
+  "key": "l663",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 1 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 1 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l594",
+  "key": "l664",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 2 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 2 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l595",
+  "key": "l665",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 3 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 3 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l596",
+  "key": "l666",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 4 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 4 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l597",
+  "key": "l667",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 5 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 5 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l598",
+  "key": "l668",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 6 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 6 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l599",
+  "key": "l669",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 7 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 7 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l600",
+  "key": "l670",
   "lang": "pt",
   "text": "Quer três perguntas difíceis no fim?",
   "where": "Games on the tour · Says (The quiz promise)",
   "owner": "guidance/present"
  },
  {
-  "key": "l601",
+  "key": "l671",
   "lang": "pt",
   "text": "Hora das minhas perguntas!",
   "where": "Games on the tour · Says (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l602",
+  "key": "l672",
   "lang": "pt",
   "text": "Fomos depressa! Guardo as perguntas para a próxima.",
   "where": "Games on the tour · Too few (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l603",
+  "key": "l673",
   "lang": "pt",
   "text": "Guardamos as perguntas para a próxima.",
   "where": "Games on the tour · Said away (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l604",
+  "key": "l674",
   "lang": "pt",
   "text": "Exato!",
   "where": "Games on the tour · Right (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l605",
+  "key": "l675",
   "lang": "pt",
   "text": "É isso!",
   "where": "Games on the tour · Right (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l606",
+  "key": "l676",
   "lang": "pt",
   "text": "Em cheio.",
   "where": "Games on the tour · Right (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l607",
+  "key": "l677",
   "lang": "pt",
   "text": "Certo!",
   "where": "Games on the tour · Right (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l608",
+  "key": "l678",
   "lang": "pt",
   "text": "Antes de lhe dizer, um palpite!",
   "where": "Games on the tour · Says (Guess the year)",
   "owner": "guidance/present"
  },
  {
-  "key": "l609",
+  "key": "l679",
   "lang": "pt",
   "text": "Vamos ouvir.",
   "where": "Games on the tour · After Tell me (Guess the year)",
   "owner": "guidance/present"
  },
  {
-  "key": "l610",
+  "key": "l680",
   "lang": "pt",
   "text": "Está a gostar até agora? Deixe-me só recuperar o fôlego…",
   "where": "Games on the tour · Says (The breather)",
   "owner": "guidance/present"
  },
  {
-  "key": "l611",
+  "key": "l681",
   "lang": "pt",
   "text": "Ufa! Vamos continuar?",
   "where": "Games on the tour · The ask (The breather)",
   "owner": "guidance/present"
  },
  {
-  "key": "l612",
+  "key": "l682",
   "lang": "pt",
   "text": "Vamos continuar.",
   "where": "Games on the tour · Go on (The breather)",
   "owner": "guidance/present"
  },
  {
-  "key": "l613",
+  "key": "l683",
   "lang": "pt",
   "text": "De volta à nossa história.",
   "where": "Games on the tour · Back (The breather)",
   "owner": "guidance/present"
  },
  {
-  "key": "l614",
+  "key": "l684",
   "lang": "pt",
   "text": "Hum, uma bolacha antes da última parte…",
   "where": "Games on the tour · Says (Cookie)",
   "owner": "guidance/present"
  },
  {
-  "key": "l615",
+  "key": "l685",
   "lang": "pt",
   "text": "É mesmo aí!",
   "where": "Games on the tour · Found (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l616",
+  "key": "l686",
   "lang": "pt",
   "text": "Um pouco mais para a esquerda…",
   "where": "Games on the tour · Hint (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l617",
+  "key": "l687",
   "lang": "pt",
   "text": "Um pouco mais para a direita…",
   "where": "Games on the tour · Hint (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l618",
+  "key": "l688",
   "lang": "pt",
   "text": "Um pouco mais acima…",
   "where": "Games on the tour · Hint (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l619",
+  "key": "l689",
   "lang": "pt",
   "text": "Um pouco mais abaixo…",
   "where": "Games on the tour · Hint (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l620",
+  "key": "l690",
   "lang": "pt",
   "text": "Procuramos noutra altura.",
   "where": "Games on the tour · The wall lost (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l621",
+  "key": "l691",
   "lang": "pt",
   "text": "Não a disse nem uma vez. Ufa!",
   "where": "Games on the tour · Not said (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l622",
+  "key": "l692",
   "lang": "pt",
   "text": "Disse-a uma vez, e apanhou-me. Que ouvido!",
   "where": "Games on the tour · All caught (one) (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l623",
+  "key": "l693",
   "lang": "pt",
   "text": "Aqui está a que lhe escapou:",
   "where": "Games on the tour · Missed (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l624",
+  "key": "l694",
   "lang": "pt",
   "text": "Apanhado!",
   "where": "Games on the tour · After the slip (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l625",
+  "key": "l695",
   "lang": "pt",
   "text": "Estava a sonhar com pastéis de nata?",
   "where": "Games on the tour · After the slip (none) (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l626",
+  "key": "l696",
   "lang": "pt",
   "text": "Jogamos noutra altura.",
   "where": "Games on the tour · Quiet end (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l627",
+  "key": "l697",
   "lang": "pt",
   "text": "Só para saber: no fim faço-lhe três perguntas. Esteja atento ;)",
   "where": "Games on the tour · Says (The quiz promise)",
   "owner": "guidance/present"
  },
  {
-  "key": "l628",
+  "key": "l698",
   "lang": "pt",
   "text": "Durante quanto tempo foi o palácio casa real?",
   "where": "The quiz · its question at step 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l629",
+  "key": "l699",
   "lang": "pt",
   "text": "Não é bem. A resposta: Cerca de 250 anos. Os reis viveram aqui cerca de 250 anos, até 1755.",
   "where": "The quiz · a wrong answer at step 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l630",
+  "key": "l700",
   "lang": "pt",
   "text": "A resposta: Cerca de 250 anos. Os reis viveram aqui cerca de 250 anos, até 1755.",
   "where": "The quiz · Not sure at step 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l631",
+  "key": "l701",
   "lang": "pt",
   "text": "O que encheu o novo palácio?",
   "where": "The quiz · its question at step 4",
   "owner": "guidance/present"
  },
  {
-  "key": "l632",
+  "key": "l702",
   "lang": "pt",
   "text": "Não é bem. A resposta: A riqueza das viagens à Índia. D. Manuel I encheu-o com a riqueza das viagens à Índia.",
   "where": "The quiz · a wrong answer at step 4",
   "owner": "guidance/present"
  },
  {
-  "key": "l633",
+  "key": "l703",
   "lang": "pt",
   "text": "A resposta: A riqueza das viagens à Índia. D. Manuel I encheu-o com a riqueza das viagens à Índia.",
   "where": "The quiz · Not sure at step 4",
   "owner": "guidance/present"
  },
  {
-  "key": "l634",
+  "key": "l704",
   "lang": "pt",
   "text": "Quantos livros tinha a biblioteca do palácio?",
   "where": "The quiz · its question at step 5",
   "owner": "guidance/present"
  },
  {
-  "key": "l635",
+  "key": "l705",
   "lang": "pt",
   "text": "Não é bem. A resposta: Cerca de 70 000. Cerca de setenta mil livros, ao lado do arquivo real.",
   "where": "The quiz · a wrong answer at step 5",
   "owner": "guidance/present"
  },
  {
-  "key": "l636",
+  "key": "l706",
   "lang": "pt",
   "text": "A resposta: Cerca de 70 000. Cerca de setenta mil livros, ao lado do arquivo real.",
   "where": "The quiz · Not sure at step 5",
   "owner": "guidance/present"
  },
  {
-  "key": "l637",
+  "key": "l707",
   "lang": "pt",
   "text": "O que ficou no lugar do palácio?",
   "where": "The quiz · its question at step 6",
   "owner": "guidance/present"
  },
  {
-  "key": "l638",
+  "key": "l708",
   "lang": "pt",
   "text": "Não é bem. A resposta: Uma praça. A praça, o Terreiro do Paço, ficou no seu lugar.",
   "where": "The quiz · a wrong answer at step 6",
   "owner": "guidance/present"
  },
  {
-  "key": "l639",
+  "key": "l709",
   "lang": "pt",
   "text": "A resposta: Uma praça. A praça, o Terreiro do Paço, ficou no seu lugar.",
   "where": "The quiz · Not sure at step 6",
   "owner": "guidance/present"
  },
  {
-  "key": "l640",
+  "key": "l710",
   "lang": "pt",
   "text": "O que destruiu o palácio em 1755?",
   "where": "The quiz · its question at step 7",
   "owner": "guidance/present"
  },
  {
-  "key": "l641",
+  "key": "l711",
   "lang": "pt",
   "text": "Não é bem. A resposta: Um terramoto, um incêndio e um maremoto. Os três chegaram na manhã de 1 de novembro.",
   "where": "The quiz · a wrong answer at step 7",
   "owner": "guidance/present"
  },
  {
-  "key": "l642",
+  "key": "l712",
   "lang": "pt",
   "text": "A resposta: Um terramoto, um incêndio e um maremoto. Os três chegaram na manhã de 1 de novembro.",
   "where": "The quiz · Not sure at step 7",
   "owner": "guidance/present"
  },
  {
-  "key": "l643",
+  "key": "l713",
   "lang": "pt",
   "text": "O que mostra a galeria?",
   "where": "The quiz · its question at step 8",
   "owner": "guidance/present"
  },
  {
-  "key": "l644",
+  "key": "l714",
   "lang": "pt",
   "text": "Não é bem. A resposta: A praça ao longo de três séculos. Três séculos da praça, em imagens.",
   "where": "The quiz · a wrong answer at step 8",
   "owner": "guidance/present"
  },
  {
-  "key": "l645",
+  "key": "l715",
   "lang": "pt",
   "text": "A resposta: A praça ao longo de três séculos. Três séculos da praça, em imagens.",
   "where": "The quiz · Not sure at step 8",
   "owner": "guidance/present"
  },
  {
-  "key": "l646",
+  "key": "l716",
   "lang": "pt",
   "text": "Zero… mas agora sabe 2 coisas novas!",
   "where": "The quiz · the score 0 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l647",
+  "key": "l717",
   "lang": "pt",
   "text": "1 em 2. Os azulejos enganam!",
   "where": "The quiz · the score 1 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l648",
+  "key": "l718",
   "lang": "pt",
   "text": "2 em 2! Dava um ótimo guia.",
   "where": "The quiz · the score 2 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l649",
+  "key": "l719",
   "lang": "pt",
   "text": "Zero… mas agora sabe 3 coisas novas!",
   "where": "The quiz · the score 0 of 3",
   "owner": "guidance/present"
  },
  {
-  "key": "l650",
+  "key": "l720",
   "lang": "pt",
   "text": "1 em 3. Os azulejos enganam!",
   "where": "The quiz · the score 1 of 3",
   "owner": "guidance/present"
  },
  {
-  "key": "l651",
+  "key": "l721",
   "lang": "pt",
   "text": "2 em 3. Muito bem.",
   "where": "The quiz · the score 2 of 3",
   "owner": "guidance/present"
  },
  {
-  "key": "l652",
+  "key": "l722",
   "lang": "pt",
   "text": "3 em 3! Dava um ótimo guia.",
   "where": "The quiz · the score 3 of 3",
   "owner": "guidance/present"
  },
  {
-  "key": "l653",
+  "key": "l723",
   "lang": "pt",
   "text": "Em cheio: 1500!",
   "where": "Guess the year · spot on",
   "owner": "guidance/present"
  },
  {
-  "key": "l654",
+  "key": "l724",
   "lang": "pt",
   "text": "1500: mais antigo do que pensava!",
   "where": "Guess the year · older than they thought",
   "owner": "guidance/present"
  },
  {
-  "key": "l655",
+  "key": "l725",
   "lang": "pt",
   "text": "1500: mais tarde do que pensava!",
   "where": "Guess the year · later than they thought",
   "owner": "guidance/present"
  },
  {
-  "key": "l656",
+  "key": "l726",
   "lang": "pt",
   "text": "Só por diversão: nesta parte vou tentar não dizer “palácio”. Se eu a disser, toque-me, para eu saber que está atento!",
   "where": "Don't say it! · its announce",
   "owner": "guidance/present"
  },
  {
-  "key": "l657",
+  "key": "l727",
   "lang": "pt",
   "text": "Ei, disse-a uma vez e não tocou!",
   "where": "Don't say it! · the result: none caught of 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l658",
+  "key": "l728",
   "lang": "pt",
   "text": "E eu disse “palácio” uma vez, e escapou-lhe.",
   "where": "Don't say it! · the quiz's callback: 0 of 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l659",
+  "key": "l729",
   "lang": "pt",
   "text": "E apanhou-me a dizer “palácio” da única vez que o disse.",
   "where": "Don't say it! · the quiz's callback: 1 of 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l660",
+  "key": "l730",
   "lang": "pt",
   "text": "Ei, disse-a 2 vezes e não tocou nem uma vez!",
   "where": "Don't say it! · the result: none caught of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l661",
+  "key": "l731",
   "lang": "pt",
   "text": "2 vezes, e apanhou-me sempre. Que ouvido!",
   "where": "Don't say it! · the result: all 2 caught",
   "owner": "guidance/present"
  },
  {
-  "key": "l662",
+  "key": "l732",
   "lang": "pt",
   "text": "Disse-a 2 vezes. Apanhou 1!",
   "where": "Don't say it! · the result: 1 of 2 caught",
   "owner": "guidance/present"
  },
  {
-  "key": "l663",
+  "key": "l733",
   "lang": "pt",
   "text": "E apanhou-me a dizer “palácio” 0 de 2 vezes.",
   "where": "Don't say it! · the quiz's callback: 0 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l664",
+  "key": "l734",
   "lang": "pt",
   "text": "E apanhou-me a dizer “palácio” 1 de 2 vezes.",
   "where": "Don't say it! · the quiz's callback: 1 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l665",
+  "key": "l735",
   "lang": "pt",
   "text": "E apanhou-me a dizer “palácio” 2 de 2 vezes.",
   "where": "Don't say it! · the quiz's callback: 2 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l666",
+  "key": "l736",
   "lang": "pt",
   "text": "E 3 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 3 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l667",
+  "key": "l737",
   "lang": "pt",
   "text": "E 4 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 4 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l668",
+  "key": "l738",
   "lang": "pt",
   "text": "E 5 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 5 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l669",
+  "key": "l739",
   "lang": "pt",
   "text": "E 6 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 6 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l670",
+  "key": "l740",
   "lang": "pt",
   "text": "E 7 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 7 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l671",
+  "key": "l741",
   "lang": "pt",
   "text": "E 8 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 8 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l672",
+  "key": "l742",
   "lang": "pt",
   "text": "E 9 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 9 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l673",
+  "key": "l743",
   "lang": "pt",
   "text": "E 10 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 10 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l674",
+  "key": "l744",
   "lang": "pt",
   "text": "E 11 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 11 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l675",
+  "key": "l745",
   "lang": "pt",
   "text": "E 12 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 12 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l676",
+  "key": "l746",
   "lang": "pt",
   "text": "Baixe o cartão e procure o grande torreão na parede verdadeira. Aponte-me para lá.",
   "where": "Find it on the wall · its ask",
   "owner": "guidance/present"
  },
  {
-  "key": "l677",
+  "key": "l747",
   "lang": "pt",
   "text": "Ali está: o grande torreão.",
   "where": "Find it on the wall · Shown",
   "owner": "guidance/present"
  },
  {
-  "key": "l678",
+  "key": "l748",
   "lang": "pt",
   "text": "Logo além da margem esquerda: o grande torreão.",
   "where": "Find it on the wall · Shown, off the screen",
   "owner": "guidance/present"
  },
  {
-  "key": "l679",
+  "key": "l749",
   "lang": "pt",
   "text": "Logo além da margem direita: o grande torreão.",
   "where": "Find it on the wall · Shown, off the screen",
   "owner": "guidance/present"
  },
  {
-  "key": "l680",
+  "key": "l750",
   "lang": "pt",
   "text": "Logo acima do ecrã: o grande torreão.",
   "where": "Find it on the wall · Shown, off the screen",
   "owner": "guidance/present"
  },
  {
-  "key": "l681",
+  "key": "l751",
   "lang": "pt",
   "text": "Logo abaixo do ecrã: o grande torreão.",
   "where": "Find it on the wall · Shown, off the screen",
   "owner": "guidance/present"
  },
  {
-  "key": "l682",
+  "key": "l752",
   "lang": "pt",
   "text": "O rei e a família estavam em Belém nessa manhã, fora da cidade, e escaparam.",
   "where": "The written tour of The Ribeira Palace · step 8 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l683",
+  "key": "l753",
   "lang": "pt",
   "text": "Cada imagem guarda um momento seu: primeiro a praça com o paço e o seu torreão junto ao rio, depois as ruínas que o terramoto deixou, fogo de artifício sobre um jardim desenhado na praça e o paço tal como era antes de 1755.",
   "where": "The tour of The Ribeira Palace (from its card) · step 11 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l684",
+  "key": "l754",
   "lang": "pt",
   "text": "Nas pinturas da frente ribeirinha, é a torre com a cúpula no canto do palácio, mesmo sobre a água.",
   "where": "The tour of The Torreão (from its card) · step 3 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l685",
+  "key": "l755",
   "lang": "pt",
   "text": "Sem pressa, ao percorrer as imagens vai encontrar fogo de artifício sobre um jardim desenhado na praça, depois o paço tal como era antes de 1755.",
   "where": "The tour of The Torreão (from its card) · step 5 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l686",
+  "key": "l756",
   "lang": "pt",
   "text": "Olhe com mais atenção e vai ver o paço tal como era antes de 1755, depois a praça com o paço e o seu torreão junto ao rio.",
   "where": "The tour of The Tagus and its ships (from its card) · step 5 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l687",
+  "key": "l757",
   "lang": "pt",
   "text": "Percorra as imagens e vai encontrar a praça com o paço e o seu torreão junto ao rio, depois fogo de artifício sobre um jardim desenhado na praça.",
   "where": "The tour of Terreiro do Paço (from its card) · step 4 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l688",
+  "key": "l758",
   "lang": "pt",
   "text": "Onde íamos: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755.",
   "where": "The written tour of The Ribeira Palace · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l689",
+  "key": "l759",
   "lang": "pt",
   "text": "Onde íamos: Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755.",
   "where": "The written tour of The Ribeira Palace · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l690",
+  "key": "l760",
   "lang": "pt",
   "text": "Onde íamos: Toque no cartão para o virar.",
   "where": "The written tour of The Ribeira Palace · Continue at step 4 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l691",
+  "key": "l761",
   "lang": "pt",
   "text": "Onde íamos: Este desenho mostra a praça em 1662: o longo palácio ao fundo, o grande torreão à esquerda e uma fonte erguida para uma noite de fogo de artifício.",
   "where": "The written tour of The Ribeira Palace · Continue at step 5 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l692",
+  "key": "l762",
   "lang": "pt",
   "text": "Onde íamos: por volta de 1500, D. Manuel I mudou a corte do castelo no monte para a frente ribeirinha, junto às docas, e pagou o novo paço com a riqueza das viagens à Índia: a coroa passava a viver onde o seu comércio chegava.",
   "where": "The written tour of The Ribeira Palace · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l693",
+  "key": "l763",
   "lang": "pt",
   "text": "Onde íamos: Lá dentro: uma biblioteca com cerca de setenta mil livros, o arquivo real, uma capela e, ao lado, uma ópera acabada de construir.",
   "where": "The written tour of The Ribeira Palace · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l694",
+  "key": "l764",
   "lang": "pt",
   "text": "Onde íamos: Arraste sobre a imagem: o palácio antes de 1755 e a praça que ficou no seu lugar.",
   "where": "The written tour of The Ribeira Palace · Continue at step 8 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l695",
+  "key": "l765",
   "lang": "pt",
   "text": "Onde íamos: na manhã de 1 de novembro de 1755, Dia de Todos os Santos, um terramoto, um incêndio e um maremoto destruíram em poucas horas o palácio, a biblioteca e a ópera.",
   "where": "The written tour of The Ribeira Palace · Continue at step 9 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l696",
+  "key": "l766",
   "lang": "pt",
   "text": "Onde íamos: o que se perdeu com ele: a biblioteca de cerca de setenta mil livros e o arquivo real, queimados no incêndio que se seguiu ao terramoto.",
   "where": "The written tour of The Ribeira Palace · Continue at step 10 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l697",
+  "key": "l767",
   "lang": "pt",
   "text": "Onde íamos: de volta ao cartão, a galeria mostra a praça ao longo de três séculos.",
   "where": "The written tour of The Ribeira Palace · Continue at step 11 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l698",
+  "key": "l768",
   "lang": "pt",
   "text": "Onde íamos: Que rei mudou a corte para o rio.",
   "where": "The written tour of The Ribeira Palace · Continue at step 12 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l699",
+  "key": "l769",
   "lang": "pt",
   "text": "Onde íamos: o rei D. Manuel achava o castelo no monte pequeno demais.",
   "where": "The written tour of The Ribeira Palace · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l700",
+  "key": "l770",
   "lang": "pt",
   "text": "Onde íamos: durante cerca de 250 anos, os reis de Portugal viveram à beira do rio, num palácio aberto diretamente para o Tejo.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l701",
+  "key": "l771",
   "lang": "pt",
   "text": "Onde íamos: o palácio tinha a sua própria ópera, inaugurada em março de 1755.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l702",
+  "key": "l772",
   "lang": "pt",
   "text": "Onde íamos: os reis seguintes foram-lhe acrescentando partes; com Filipe I, a frente do rio ganhou uma ala nova e o seu torreão.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l703",
+  "key": "l773",
   "lang": "pt",
   "text": "Onde íamos: o que havia lá dentro: uma biblioteca com cerca de 70 000 livros, pinturas e mapas, o arquivo real, uma capela, gabinetes e oficinas e, ao lado, a nova ópera.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l704",
+  "key": "l774",
   "lang": "pt",
   "text": "Onde íamos: Arraste: o palácio antes de 1755 e a praça que ficou no seu lugar.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 8 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l705",
+  "key": "l775",
   "lang": "pt",
   "text": "Onde íamos: onde estivera o palácio, abriu-se uma praça para o rio.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 9 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l706",
+  "key": "l776",
   "lang": "pt",
   "text": "Onde íamos: antes de 1755 e hoje.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 11 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l707",
+  "key": "l777",
   "lang": "pt",
   "text": "Onde íamos: a praça ao longo de três séculos.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 12 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l708",
+  "key": "l778",
   "lang": "pt",
   "text": "Onde íamos: arraste para olhar em volta.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 14 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l709",
+  "key": "l779",
   "lang": "pt",
   "text": "Onde íamos: a torre de canto do palácio, sobre a água.",
   "where": "The tour of The Torreão (from its card) · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l710",
+  "key": "l780",
   "lang": "pt",
   "text": "Onde íamos: foi perdido a 1 de novembro de 1755.",
   "where": "The tour of The Torreão (from its card) · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l711",
+  "key": "l781",
   "lang": "pt",
   "text": "Onde íamos: na década de 1580, com Filipe I, que reinava em Portugal e em Espanha, a frente ribeirinha ganhou uma nova ala e o seu torreão de canto, o Torreão.",
   "where": "The tour of The Torreão (from its card) · Continue at step 4 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l712",
+  "key": "l782",
   "lang": "pt",
   "text": "Onde íamos: por volta de 1500, a corte muda-se para o rio.",
   "where": "The tour of The Torreão (from its card) · Continue at step 5 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l713",
+  "key": "l783",
   "lang": "pt",
   "text": "Onde íamos: o Torreão no canto do palácio, junto à água.",
   "where": "The tour of The Torreão (from its card) · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l714",
+  "key": "l784",
   "lang": "pt",
   "text": "Onde íamos: em que reinado se ergueu o Torreão.",
   "where": "The tour of The Torreão (from its card) · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l715",
+  "key": "l785",
   "lang": "pt",
   "text": "Onde íamos: onde chegavam os navios das viagens.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l716",
+  "key": "l786",
   "lang": "pt",
   "text": "Onde íamos: por volta de 1500, D. Manuel I mudou a corte para junto das docas e encheu o novo palácio com a riqueza das viagens à Índia.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l717",
+  "key": "l787",
   "lang": "pt",
   "text": "Onde íamos: nas pinturas, navios fundeados diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 4 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l718",
+  "key": "l788",
   "lang": "pt",
   "text": "Onde íamos: em 1755, um maremoto sobe o rio.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 5 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l719",
+  "key": "l789",
   "lang": "pt",
   "text": "Onde íamos: navios no Tejo, diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l720",
+  "key": "l790",
   "lang": "pt",
   "text": "Onde íamos: Que rio passa diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l721",
+  "key": "l791",
   "lang": "pt",
   "text": "Onde íamos: a praça junto ao paço, aberta para o rio.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l722",
+  "key": "l792",
   "lang": "pt",
   "text": "Onde íamos: foi aberto por volta de 1500, com o paço.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l723",
+  "key": "l793",
   "lang": "pt",
   "text": "Onde íamos: Terreiro quer dizer um largo aberto: era o largo do paço, entre o palácio real e a cidade.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 4 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l724",
+  "key": "l794",
   "lang": "pt",
   "text": "Onde íamos: a praça junto ao paço, antes de 1755.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 5 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l725",
+  "key": "l795",
   "lang": "pt",
   "text": "Onde íamos: em 1758, um novo plano abre a praça para o rio.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l726",
+  "key": "l796",
   "lang": "pt",
   "text": "Onde íamos: Como se chama hoje a praça.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l727",
+  "key": "l797",
   "lang": "pt",
   "text": "Esta visita mudou desde a última vez, por isso vamos começar do início.",
   "where": "The saved place · Changed",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l728",
+  "key": "l798",
   "lang": "pt",
   "text": "Então, o que gostaria de fazer agora?",
   "where": "The tour's end at The Ribeira Palace (the mascot's question 1)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l729",
+  "key": "l799",
   "lang": "pt",
   "text": "Então, para onde vamos agora?",
   "where": "The tour's end at The Ribeira Palace (the mascot's question 2)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l730",
+  "key": "l800",
   "lang": "pt",
   "text": "Adorei mostrar-lhe o Paço da Ribeira. O que fazemos agora?",
   "where": "The tour's end at The Ribeira Palace (the mascot's question 3)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l731",
+  "key": "l801",
   "lang": "pt",
   "text": "Há mais para descobrir por aqui. Para onde vamos a seguir?",
   "where": "The tour's end at The Ribeira Palace (the mascot's question 4)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l732",
+  "key": "l802",
   "lang": "pt",
   "text": "Adorei mostrar-lhe o Torreão. O que fazemos agora?",
   "where": "The tour's end at The Torreão (the mascot's question 3)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l733",
+  "key": "l803",
   "lang": "pt",
   "text": "Adorei mostrar-lhe o Tejo e os seus navios. O que fazemos agora?",
   "where": "The tour's end at The Tagus and its ships (the mascot's question 3)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l734",
+  "key": "l804",
   "lang": "pt",
   "text": "Adorei mostrar-lhe o Terreiro do Paço. O que fazemos agora?",
   "where": "The tour's end at Terreiro do Paço (the mascot's question 3)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l735",
+  "key": "l805",
   "lang": "pt",
   "text": "Bem, de volta ao jogo. Onde é que íamos?",
   "where": "Back to the game at The Ribeira Palace (1)",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l736",
+  "key": "l806",
   "lang": "pt",
   "text": "Boa pergunta! Agora, de volta ao jogo.",
   "where": "Back to the game at The Ribeira Palace (2)",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l737",
+  "key": "l807",
   "lang": "pt",
   "text": "Ótimo. Vamos retomar o jogo onde o deixámos.",
   "where": "Back to the game at The Ribeira Palace (3)",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l738",
+  "key": "l808",
   "lang": "pt",
   "text": "Ora, onde é que eu ia? Ah, sim, o nosso jogo!",
   "where": "Back to the game at The Ribeira Palace (4)",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l739",
+  "key": "l809",
   "lang": "pt",
   "text": "Falamos disso assim que responder",
   "where": "Asking during a game · Off",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l740",
+  "key": "l810",
   "lang": "pt",
   "text": "Quer que lhe diga? Assim esta não ganha a estrela.",
   "where": "Asking during a game · Step 3 · the choice",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l741",
+  "key": "l811",
   "lang": "pt",
   "text": "Essa é a pergunta que lhe faço! Experimente primeiro.",
   "where": "Asking during a game · No hint",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l742",
+  "key": "l812",
   "lang": "pt",
   "text": "Adorava, mas isso revelava o nosso quiz. Pergunte-me outra vez depois de responder!",
   "where": "Asking during a game · After the game · nothing to say",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l743",
+  "key": "l813",
   "lang": "pt",
   "text": "A resposta: Cerca de 250 anos.",
   "where": "Asking during a game · Tell me at step 1",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l744",
+  "key": "l814",
   "lang": "pt",
   "text": "Não é cerca de 500 anos, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 1",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l745",
+  "key": "l815",
   "lang": "pt",
   "text": "A resposta: A riqueza das viagens à Índia.",
   "where": "Asking during a game · Tell me at step 4",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l746",
+  "key": "l816",
   "lang": "pt",
   "text": "Não é Prata espanhola, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 4",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l747",
+  "key": "l817",
   "lang": "pt",
   "text": "A resposta: Cerca de 70 000.",
   "where": "Asking during a game · Tell me at step 5",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l748",
+  "key": "l818",
   "lang": "pt",
   "text": "Não é cerca de 700 000, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 5",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l749",
+  "key": "l819",
   "lang": "pt",
   "text": "A resposta: Uma praça.",
   "where": "Asking during a game · Tell me at step 6",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l750",
+  "key": "l820",
   "lang": "pt",
   "text": "Não é um porto, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 6",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l751",
+  "key": "l821",
   "lang": "pt",
   "text": "A resposta: Um terramoto, um incêndio e um maremoto.",
   "where": "Asking during a game · Tell me at step 7",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l752",
+  "key": "l822",
   "lang": "pt",
   "text": "Não é uma grande cheia, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 7",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l753",
+  "key": "l823",
   "lang": "pt",
   "text": "A resposta: A praça ao longo de três séculos.",
   "where": "Asking during a game · Tell me at step 8",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l754",
+  "key": "l824",
   "lang": "pt",
   "text": "Não é Retratos do rei, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 8",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l755",
+  "key": "l825",
   "lang": "pt",
   "text": "A resposta: 1500.",
   "where": "Asking during a game · Tell me on Guess the year",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l756",
+  "key": "l826",
   "lang": "pt",
   "text": "A resposta: D. Manuel I.",
   "where": "Asking during a game · Tell me on the card's quiz at The Ribeira Palace",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l757",
+  "key": "l827",
   "lang": "pt",
   "text": "Não é D. José I, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside on the card's quiz at The Ribeira Palace",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l758",
+  "key": "l828",
   "lang": "pt",
   "text": "A resposta: Filipe I.",
   "where": "Asking during a game · Tell me on the card's quiz at The Torreão",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l759",
+  "key": "l829",
   "lang": "pt",
   "text": "A resposta: O Tejo.",
   "where": "Asking during a game · Tell me on the card's quiz at The Tagus and its ships",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l760",
+  "key": "l830",
   "lang": "pt",
   "text": "Não é o Mondego, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside on the card's quiz at The Tagus and its ships",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l761",
+  "key": "l831",
   "lang": "pt",
   "text": "A resposta: Praça do Comércio.",
   "where": "Asking during a game · Tell me on the card's quiz at Terreiro do Paço",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l762",
+  "key": "l832",
   "lang": "pt",
   "text": "Não é Praça da Figueira, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside on the card's quiz at Terreiro do Paço",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l763",
+  "key": "l833",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque na pequena seta lá em baixo.",
   "where": "The first introduction (the panel's arrow)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l764",
+  "key": "l834",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque na minha cara lá em baixo.",
   "where": "The first introduction (the mascot's face)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l765",
+  "key": "l835",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque no microfone lá em baixo.",
   "where": "The first introduction (the microphone)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l766",
+  "key": "l836",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque na estrela lá em baixo.",
   "where": "The first introduction (the ✦)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l767",
+  "key": "l837",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque no botão Perguntar lá em baixo.",
   "where": "The first introduction (the Ask button)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l768",
+  "key": "l838",
   "lang": "pt",
   "text": "Quando quiser, toque aqui.",
   "where": "Asking the visitor · Remind · tap (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l769",
+  "key": "l839",
   "lang": "pt",
   "text": "Quando quiser, arraste por cima.",
   "where": "Asking the visitor · Remind · drag (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l770",
+  "key": "l840",
   "lang": "pt",
   "text": "Quando quiser, rode-o.",
   "where": "Asking the visitor · Remind · turn (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l771",
+  "key": "l841",
   "lang": "pt",
   "text": "Quando quiser, deslize para o lado.",
   "where": "Asking the visitor · Remind · swipe (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l772",
+  "key": "l842",
   "lang": "pt",
   "text": "Vale a pena ver.",
   "where": "Asking the visitor · Come closer (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l773",
+  "key": "l843",
   "lang": "pt",
   "text": "Mesmo aqui.",
   "where": "Asking the visitor · Knock (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l774",
+  "key": "l844",
   "lang": "pt",
   "text": "Deixe-me mostrar.",
   "where": "Asking the visitor · I'll show you (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l775",
+  "key": "l845",
   "lang": "pt",
   "text": "Vá lá, toca aqui!",
   "where": "Asking the visitor · Remind · tap (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l776",
+  "key": "l846",
   "lang": "pt",
   "text": "Vá lá, arrasta por cima!",
   "where": "Asking the visitor · Remind · drag (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l777",
+  "key": "l847",
   "lang": "pt",
   "text": "Vá lá, dá-lhe uma volta!",
   "where": "Asking the visitor · Remind · turn (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l778",
+  "key": "l848",
   "lang": "pt",
   "text": "Vá lá, desliza para o lado!",
   "where": "Asking the visitor · Remind · swipe (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l779",
+  "key": "l849",
   "lang": "pt",
   "text": "Só uma vez, vale mesmo a pena!",
   "where": "Asking the visitor · Come closer (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l780",
+  "key": "l850",
   "lang": "pt",
   "text": "Psst! Aqui!",
   "where": "Asking the visitor · Knock (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l781",
+  "key": "l851",
   "lang": "pt",
   "text": "Não faz mal, eu mostro-te!",
   "where": "Asking the visitor · I'll show you (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l782",
+  "key": "l852",
   "lang": "pt",
   "text": "Vá, toque no cartão para o virar.",
   "where": "The written tour of The Ribeira Palace · step 3 · Remind",
   "owner": "mascot/attention"
  },
  {
-  "key": "l783",
+  "key": "l853",
   "lang": "pt",
   "text": "Basta um toque no cartão e vê o que está do outro lado.",
   "where": "The written tour of The Ribeira Palace · step 3 · Come closer",
   "owner": "mascot/attention"
  },
  {
-  "key": "l784",
+  "key": "l854",
   "lang": "pt",
   "text": "Arraste a linha sobre a imagem.",
   "where": "The written tour of The Ribeira Palace · step 7 · Remind",
   "owner": "mascot/attention"
  },
  {
-  "key": "l785",
+  "key": "l855",
   "lang": "pt",
   "text": "Deslize até ao fim e veja o que mudou.",
   "where": "The written tour of The Ribeira Palace · step 7 · Come closer",
   "owner": "mascot/attention"
  },
  {
-  "key": "l786",
+  "key": "l856",
   "lang": "pt",
   "text": "Aqui está algo surpreendente. Toque no azulejo que brilha para o virar.",
   "where": "The tour on the wall · the flip card's tile · ask",
   "owner": "world/world-stage"
  },
  {
-  "key": "l787",
+  "key": "l857",
   "lang": "pt",
   "text": "Vá, toque no azulejo que brilha.",
   "where": "The tour on the wall · the flip card's tile · remind",
   "owner": "world/world-stage"
  },
  {
-  "key": "l788",
+  "key": "l858",
   "lang": "pt",
   "text": "Basta um toque no azulejo e vê o outro lado.",
   "where": "The tour on the wall · the flip card's tile · closer",
   "owner": "world/world-stage"
  },
  {
-  "key": "l789",
+  "key": "l859",
   "lang": "pt",
   "text": "Igreja das duas torres está mesmo à sua esquerda.",
   "where": "The tour on the wall · Igreja das duas torres · look back, left",
   "owner": "world/world-tour"
  },
  {
-  "key": "l790",
+  "key": "l860",
   "lang": "pt",
   "text": "Igreja das duas torres está mesmo à sua direita.",
   "where": "The tour on the wall · Igreja das duas torres · look back, right",
   "owner": "world/world-tour"
  },
  {
-  "key": "l791",
+  "key": "l861",
   "lang": "pt",
   "text": "Igreja da cúpula está mesmo à sua esquerda.",
   "where": "The tour on the wall · Igreja da cúpula · look back, left",
   "owner": "world/world-tour"
  },
  {
-  "key": "l792",
+  "key": "l862",
   "lang": "pt",
   "text": "Igreja da cúpula está mesmo à sua direita.",
   "where": "The tour on the wall · Igreja da cúpula · look back, right",
   "owner": "world/world-tour"
  },
  {
-  "key": "l793",
+  "key": "l863",
   "lang": "pt",
   "text": "Porta em arco está mesmo à sua esquerda.",
   "where": "The tour on the wall · Porta em arco · look back, left",
   "owner": "world/world-tour"
  },
  {
-  "key": "l794",
+  "key": "l864",
   "lang": "pt",
   "text": "Porta em arco está mesmo à sua direita.",
   "where": "The tour on the wall · Porta em arco · look back, right",
   "owner": "world/world-tour"
  },
  {
-  "key": "l795",
+  "key": "l865",
   "lang": "pt",
   "text": "Colina do castelo está mesmo à sua esquerda.",
   "where": "The tour on the wall · Colina do castelo · look back, left",
   "owner": "world/world-tour"
  },
  {
-  "key": "l796",
+  "key": "l866",
   "lang": "pt",
   "text": "Colina do castelo está mesmo à sua direita.",
   "where": "The tour on the wall · Colina do castelo · look back, right",
   "owner": "world/world-tour"
  },
  {
-  "key": "l797",
+  "key": "l867",
   "lang": "pt",
   "text": "O Paço da Ribeira está mesmo à sua esquerda.",
   "where": "The tour on the wall · O Paço da Ribeira · look back, left",
   "owner": "world/world-tour"
  },
  {
-  "key": "l798",
+  "key": "l868",
   "lang": "pt",
   "text": "O Paço da Ribeira está mesmo à sua direita.",
   "where": "The tour on the wall · O Paço da Ribeira · look back, right",
   "owner": "world/world-tour"
  },
  {
-  "key": "l799",
+  "key": "l869",
   "lang": "pt",
   "text": "Uma volta à parede inteira: 4 lugares, cerca de 5 minutos. Começamos aqui: Porta em arco.",
   "where": "Routes · Uma volta à parede · the start (Quick, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l800",
+  "key": "l870",
   "lang": "pt",
   "text": "Uma volta à parede inteira: 4 lugares, cerca de 7 minutos. Começamos aqui: Porta em arco.",
   "where": "Routes · Uma volta à parede · the start (Classic, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l801",
+  "key": "l871",
   "lang": "pt",
   "text": "Um pouco mais à direita, ao longo da parede, espera-nos o próximo lugar: o Paço da Ribeira.",
   "where": "Routes · Uma volta à parede · the link to O Paço da Ribeira (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l802",
+  "key": "l872",
   "lang": "pt",
   "text": "Um pouco mais à direita, ao longo da parede, espera-nos o próximo lugar: Igreja das duas torres.",
   "where": "Routes · Uma volta à parede · the link to Igreja das duas torres (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l803",
+  "key": "l873",
   "lang": "pt",
   "text": "Um pouco mais à direita, ao longo da parede, espera-nos o próximo lugar: Igreja da cúpula.",
   "where": "Routes · Uma volta à parede · the link to Igreja da cúpula (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l804",
+  "key": "l874",
   "lang": "pt",
   "text": "Aqui está: o Paço da Ribeira. O palácio do rei junto ao rio, antes de 1755.",
   "where": "Routes · Uma volta à parede · the arrival at O Paço da Ribeira (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l805",
+  "key": "l875",
   "lang": "pt",
   "text": "O nosso próximo lugar fica um pouco à esquerda, ao longo da parede: Porta em arco.",
   "where": "Routes · Uma volta à parede · the link to Porta em arco (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l806",
+  "key": "l876",
   "lang": "pt",
   "text": "Suba o olhar comigo pela colina, até ao nosso próximo lugar: Igreja da cúpula.",
   "where": "Routes · Uma volta à parede · the link to Igreja da cúpula (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l807",
+  "key": "l877",
   "lang": "pt",
   "text": "Aqui está: Igreja das duas torres. Uma igreja barroca na praça do rio, perdida em 1755.",
   "where": "Routes · Uma volta à parede · the arrival at Igreja das duas torres (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l808",
+  "key": "l878",
   "lang": "pt",
   "text": "O nosso próximo lugar fica um pouco à esquerda, ao longo da parede: o Paço da Ribeira.",
   "where": "Routes · Uma volta à parede · the link to O Paço da Ribeira (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l809",
+  "key": "l879",
   "lang": "pt",
   "text": "Aqui está: Igreja da cúpula. A sua cúpula vigiava a cidade alta.",
   "where": "Routes · Uma volta à parede · the arrival at Igreja da cúpula (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l810",
+  "key": "l880",
   "lang": "pt",
   "text": "Desçamos em direção ao rio, até ao nosso próximo lugar: o Paço da Ribeira.",
   "where": "Routes · Uma volta à parede · the link to O Paço da Ribeira (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l811",
+  "key": "l881",
   "lang": "pt",
   "text": "Desçamos em direção ao rio, até ao nosso próximo lugar: Igreja das duas torres.",
   "where": "Routes · Uma volta à parede · the link to Igreja das duas torres (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l812",
+  "key": "l882",
   "lang": "pt",
   "text": "Esta foi a parede de uma ponta à outra, 4 lugares. O que gostaria de fazer a seguir?",
   "where": "Routes · Uma volta à parede · the end (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l813",
+  "key": "l883",
   "lang": "pt",
   "text": "Com certeza, desde o princípio: 4 lugares, cerca de 5 minutos. O nosso primeiro lugar: Porta em arco.",
   "where": "Routes · Uma volta à parede · From the beginning (Quick, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l814",
+  "key": "l884",
   "lang": "pt",
   "text": "Uma volta à parede inteira: 4 lugares, cerca de 5 minutos. O Paço da Ribeira está mesmo aqui ao seu lado, por isso começamos por aqui. Porta em arco fica logo atrás de si; depois seguimos para a direita ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by O Paço da Ribeira (Quick, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l815",
+  "key": "l885",
   "lang": "pt",
   "text": "Uma volta à parede inteira: 4 lugares, cerca de 5 minutos. Igreja das duas torres está mesmo aqui ao seu lado, por isso começamos por aqui. Igreja da cúpula fica logo atrás de si; depois seguimos para a esquerda ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by Igreja das duas torres (Quick, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l816",
+  "key": "l886",
   "lang": "pt",
   "text": "Uma volta à parede inteira: 4 lugares, cerca de 5 minutos. Igreja da cúpula está mesmo aqui ao seu lado: começamos por aqui e depois seguimos para a esquerda ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by Igreja da cúpula (Quick, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l817",
+  "key": "l887",
   "lang": "pt",
   "text": "Com certeza, desde o princípio: 4 lugares, cerca de 7 minutos. O nosso primeiro lugar: Porta em arco.",
   "where": "Routes · Uma volta à parede · From the beginning (Classic, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l818",
+  "key": "l888",
   "lang": "pt",
   "text": "Uma volta à parede inteira: 4 lugares, cerca de 7 minutos. O Paço da Ribeira está mesmo aqui ao seu lado, por isso começamos por aqui. Porta em arco fica logo atrás de si; depois seguimos para a direita ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by O Paço da Ribeira (Classic, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l819",
+  "key": "l889",
   "lang": "pt",
   "text": "Uma volta à parede inteira: 4 lugares, cerca de 7 minutos. Igreja das duas torres está mesmo aqui ao seu lado, por isso começamos por aqui. Igreja da cúpula fica logo atrás de si; depois seguimos para a esquerda ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by Igreja das duas torres (Classic, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l820",
+  "key": "l890",
   "lang": "pt",
   "text": "Uma volta à parede inteira: 4 lugares, cerca de 7 minutos. Igreja da cúpula está mesmo aqui ao seu lado: começamos por aqui e depois seguimos para a esquerda ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by Igreja da cúpula (Classic, Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l821",
+  "key": "l891",
   "lang": "pt",
   "text": "Bom regresso. Continuamos: Porta em arco. Por onde as mercadorias subiam do rio.",
   "where": "Routes · Uma volta à parede · back at Porta em arco (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l822",
+  "key": "l892",
   "lang": "pt",
   "text": "Bom regresso. Continuamos: o Paço da Ribeira. O palácio do rei junto ao rio, antes de 1755.",
   "where": "Routes · Uma volta à parede · back at O Paço da Ribeira (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l823",
+  "key": "l893",
   "lang": "pt",
   "text": "Bom regresso. Continuamos: Igreja das duas torres. Uma igreja barroca na praça do rio, perdida em 1755.",
   "where": "Routes · Uma volta à parede · back at Igreja das duas torres (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l824",
+  "key": "l894",
   "lang": "pt",
   "text": "Bom regresso. Continuamos: Igreja da cúpula. A sua cúpula vigiava a cidade alta.",
   "where": "Routes · Uma volta à parede · back at Igreja da cúpula (Expert)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l825",
+  "key": "l895",
   "lang": "pt",
   "text": "Vamos percorrer a parede toda juntos! 4 lugares, cerca de 5 minutos, e começamos mesmo aqui: Porta em arco.",
   "where": "Routes · Uma volta à parede · the start (Quick, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l826",
+  "key": "l896",
   "lang": "pt",
   "text": "Vamos percorrer a parede toda juntos! 4 lugares, cerca de 7 minutos, e começamos mesmo aqui: Porta em arco.",
   "where": "Routes · Uma volta à parede · the start (Classic, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l827",
+  "key": "l897",
   "lang": "pt",
   "text": "Segue-me! Uns passos para a direita, ao longo da parede: o Paço da Ribeira.",
   "where": "Routes · Uma volta à parede · the link to O Paço da Ribeira (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l828",
+  "key": "l898",
   "lang": "pt",
   "text": "Segue-me! Uns passos para a direita, ao longo da parede: Igreja das duas torres.",
   "where": "Routes · Uma volta à parede · the link to Igreja das duas torres (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l829",
+  "key": "l899",
   "lang": "pt",
   "text": "Segue-me! Uns passos para a direita, ao longo da parede: Igreja da cúpula.",
   "where": "Routes · Uma volta à parede · the link to Igreja da cúpula (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l830",
+  "key": "l900",
   "lang": "pt",
   "text": "Chegámos: o Paço da Ribeira! O palácio do rei junto ao rio, antes de 1755.",
   "where": "Routes · Uma volta à parede · the arrival at O Paço da Ribeira (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l831",
+  "key": "l901",
   "lang": "pt",
   "text": "Segue-me! Desta vez vamos para a esquerda, ao longo da parede: Porta em arco.",
   "where": "Routes · Uma volta à parede · the link to Porta em arco (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l832",
+  "key": "l902",
   "lang": "pt",
   "text": "Olha comigo lá para cima, para a colina! Consegues ver? Igreja da cúpula.",
   "where": "Routes · Uma volta à parede · the link to Igreja da cúpula (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l833",
+  "key": "l903",
   "lang": "pt",
   "text": "Chegámos: Igreja das duas torres! Uma igreja barroca na praça do rio, perdida em 1755.",
   "where": "Routes · Uma volta à parede · the arrival at Igreja das duas torres (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l834",
+  "key": "l904",
   "lang": "pt",
   "text": "Segue-me! Desta vez vamos para a esquerda, ao longo da parede: o Paço da Ribeira.",
   "where": "Routes · Uma volta à parede · the link to O Paço da Ribeira (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l835",
+  "key": "l905",
   "lang": "pt",
   "text": "Chegámos: Igreja da cúpula! A sua cúpula vigiava a cidade alta.",
   "where": "Routes · Uma volta à parede · the arrival at Igreja da cúpula (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l836",
+  "key": "l906",
   "lang": "pt",
   "text": "Vamos descer, em direção ao rio! Ali está: o Paço da Ribeira.",
   "where": "Routes · Uma volta à parede · the link to O Paço da Ribeira (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l837",
+  "key": "l907",
   "lang": "pt",
   "text": "Vamos descer, em direção ao rio! Ali está: Igreja das duas torres.",
   "where": "Routes · Uma volta à parede · the link to Igreja das duas torres (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l838",
+  "key": "l908",
   "lang": "pt",
   "text": "E é a parede toda, de uma ponta à outra: 4 lugares! O que fazemos a seguir?",
   "where": "Routes · Uma volta à parede · the end (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l839",
+  "key": "l909",
   "lang": "pt",
   "text": "Claro! Então, desde o princípio: 4 lugares, cerca de 5 minutos. A nossa primeira paragem: Porta em arco.",
   "where": "Routes · Uma volta à parede · From the beginning (Quick, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l840",
+  "key": "l910",
   "lang": "pt",
   "text": "Vamos percorrer a parede toda juntos! 4 lugares, cerca de 5 minutos. O Paço da Ribeira está mesmo aqui ao teu lado, por isso começamos por aqui. Porta em arco fica logo atrás de ti, e depois seguimos para a direita ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by O Paço da Ribeira (Quick, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l841",
+  "key": "l911",
   "lang": "pt",
   "text": "Vamos percorrer a parede toda juntos! 4 lugares, cerca de 5 minutos. Igreja das duas torres está mesmo aqui ao teu lado, por isso começamos por aqui. Igreja da cúpula fica logo atrás de ti, e depois seguimos para a esquerda ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by Igreja das duas torres (Quick, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l842",
+  "key": "l912",
   "lang": "pt",
   "text": "Vamos percorrer a parede toda juntos! 4 lugares, cerca de 5 minutos. Igreja da cúpula está mesmo aqui ao teu lado, por isso começamos por aqui, e depois seguimos para a esquerda ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by Igreja da cúpula (Quick, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l843",
+  "key": "l913",
   "lang": "pt",
   "text": "Claro! Então, desde o princípio: 4 lugares, cerca de 7 minutos. A nossa primeira paragem: Porta em arco.",
   "where": "Routes · Uma volta à parede · From the beginning (Classic, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l844",
+  "key": "l914",
   "lang": "pt",
   "text": "Vamos percorrer a parede toda juntos! 4 lugares, cerca de 7 minutos. O Paço da Ribeira está mesmo aqui ao teu lado, por isso começamos por aqui. Porta em arco fica logo atrás de ti, e depois seguimos para a direita ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by O Paço da Ribeira (Classic, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l845",
+  "key": "l915",
   "lang": "pt",
   "text": "Vamos percorrer a parede toda juntos! 4 lugares, cerca de 7 minutos. Igreja das duas torres está mesmo aqui ao teu lado, por isso começamos por aqui. Igreja da cúpula fica logo atrás de ti, e depois seguimos para a esquerda ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by Igreja das duas torres (Classic, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l846",
+  "key": "l916",
   "lang": "pt",
   "text": "Vamos percorrer a parede toda juntos! 4 lugares, cerca de 7 minutos. Igreja da cúpula está mesmo aqui ao teu lado, por isso começamos por aqui, e depois seguimos para a esquerda ao longo da parede.",
   "where": "Routes · Uma volta à parede · the start by Igreja da cúpula (Classic, Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l847",
+  "key": "l917",
   "lang": "pt",
   "text": "Que bom teres voltado! Seguimos: Porta em arco. Por onde as mercadorias subiam do rio.",
   "where": "Routes · Uma volta à parede · back at Porta em arco (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l848",
+  "key": "l918",
   "lang": "pt",
   "text": "Que bom teres voltado! Seguimos: o Paço da Ribeira. O palácio do rei junto ao rio, antes de 1755.",
   "where": "Routes · Uma volta à parede · back at O Paço da Ribeira (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l849",
+  "key": "l919",
   "lang": "pt",
   "text": "Que bom teres voltado! Seguimos: Igreja das duas torres. Uma igreja barroca na praça do rio, perdida em 1755.",
   "where": "Routes · Uma volta à parede · back at Igreja das duas torres (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l850",
+  "key": "l920",
   "lang": "pt",
   "text": "Que bom teres voltado! Seguimos: Igreja da cúpula. A sua cúpula vigiava a cidade alta.",
   "where": "Routes · Uma volta à parede · back at Igreja da cúpula (Fun)",
   "owner": "world/wall-route"
  },
  {
-  "key": "l851",
+  "key": "l921",
   "lang": "pt",
   "text": "A seguir, na parede: Porta em arco. Seguimos, ou prefere outro caminho?",
   "where": "Routes · Uma volta à parede · the choices, next Porta em arco (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l852",
+  "key": "l922",
   "lang": "pt",
   "text": "Seguimos para Porta em arco?",
   "where": "Routes · Uma volta à parede · Ask, next Porta em arco (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l853",
+  "key": "l923",
   "lang": "pt",
   "text": "Saltamos Porta em arco? Já viu, ou prefere voltar mais tarde?",
   "where": "Routes · Uma volta à parede · Skip Porta em arco? (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l854",
+  "key": "l924",
   "lang": "pt",
   "text": "Estamos a passar por Porta em arco, que saltou. Quer ouvir agora?",
   "where": "Routes · Uma volta à parede · Later on the way: Porta em arco (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l855",
+  "key": "l925",
   "lang": "pt",
   "text": "Antes de terminarmos: Porta em arco, que saltou. Quer ouvir agora?",
   "where": "Routes · Uma volta à parede · Later at the end: Porta em arco (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l856",
+  "key": "l926",
   "lang": "pt",
-  "text": "Temos cerca de 3 minutos, por isso vou ficar pelo essencial. Para a próxima visita: Porta em arco.",
+  "text": "Temos cerca de 3 minutos. Vou ficar pelo essencial. Para a próxima visita: Porta em arco.",
   "where": "Routes · Uma volta à parede · the time is short (3 min), for next time Porta em arco (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l857",
+  "key": "l927",
   "lang": "pt",
-  "text": "Temos cerca de 5 minutos, por isso vou ficar pelo essencial. Para a próxima visita: Porta em arco.",
+  "text": "Temos cerca de 5 minutos. Vou ficar pelo essencial. Para a próxima visita: Porta em arco.",
   "where": "Routes · Uma volta à parede · the time is short (5 min), for next time Porta em arco (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l858",
+  "key": "l928",
   "lang": "pt",
   "text": "Parece haver muita gente ali. Vemos Porta em arco na imagem.",
   "where": "Routes · Uma volta à parede · busy, on the picture: Porta em arco (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l859",
+  "key": "l929",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Porta em arco. Esperemos um momento até ficar livre.",
   "where": "Routes · Uma volta à parede · busy, wait: Porta em arco (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l860",
+  "key": "l930",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Porta em arco. Vemos o Paço da Ribeira primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by Porta em arco, O Paço da Ribeira first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l861",
+  "key": "l931",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Porta em arco. Vemos Igreja das duas torres primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by Porta em arco, Igreja das duas torres first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l862",
+  "key": "l932",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Porta em arco. Vemos Igreja da cúpula primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by Porta em arco, Igreja da cúpula first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l863",
+  "key": "l933",
   "lang": "pt",
   "text": "A seguir, na parede: o Paço da Ribeira. Seguimos, ou prefere outro caminho?",
   "where": "Routes · Uma volta à parede · the choices, next O Paço da Ribeira (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l864",
+  "key": "l934",
   "lang": "pt",
   "text": "Seguimos para o Paço da Ribeira?",
   "where": "Routes · Uma volta à parede · Ask, next O Paço da Ribeira (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l865",
+  "key": "l935",
   "lang": "pt",
   "text": "Saltamos o Paço da Ribeira? Já viu, ou prefere voltar mais tarde?",
   "where": "Routes · Uma volta à parede · Skip O Paço da Ribeira? (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l866",
+  "key": "l936",
   "lang": "pt",
   "text": "Estamos a passar pelo Paço da Ribeira, que saltou. Quer ouvir agora?",
   "where": "Routes · Uma volta à parede · Later on the way: O Paço da Ribeira (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l867",
+  "key": "l937",
   "lang": "pt",
   "text": "Antes de terminarmos: o Paço da Ribeira, que saltou. Quer ouvir agora?",
   "where": "Routes · Uma volta à parede · Later at the end: O Paço da Ribeira (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l868",
+  "key": "l938",
   "lang": "pt",
-  "text": "Temos cerca de 3 minutos, por isso vou ficar pelo essencial. Para a próxima visita: o Paço da Ribeira.",
+  "text": "Temos cerca de 3 minutos. Vou ficar pelo essencial. Para a próxima visita: o Paço da Ribeira.",
   "where": "Routes · Uma volta à parede · the time is short (3 min), for next time O Paço da Ribeira (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l869",
+  "key": "l939",
   "lang": "pt",
-  "text": "Temos cerca de 5 minutos, por isso vou ficar pelo essencial. Para a próxima visita: o Paço da Ribeira.",
+  "text": "Temos cerca de 5 minutos. Vou ficar pelo essencial. Para a próxima visita: o Paço da Ribeira.",
   "where": "Routes · Uma volta à parede · the time is short (5 min), for next time O Paço da Ribeira (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l870",
+  "key": "l940",
   "lang": "pt",
   "text": "Parece haver muita gente ali. Vemos o Paço da Ribeira na imagem.",
   "where": "Routes · Uma volta à parede · busy, on the picture: O Paço da Ribeira (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l871",
+  "key": "l941",
   "lang": "pt",
   "text": "Parece haver muita gente junto ao Paço da Ribeira. Esperemos um momento até ficar livre.",
   "where": "Routes · Uma volta à parede · busy, wait: O Paço da Ribeira (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l872",
+  "key": "l942",
   "lang": "pt",
   "text": "Parece haver muita gente junto ao Paço da Ribeira. Vemos Porta em arco primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by O Paço da Ribeira, Porta em arco first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l873",
+  "key": "l943",
   "lang": "pt",
   "text": "Parece haver muita gente junto ao Paço da Ribeira. Vemos Igreja das duas torres primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by O Paço da Ribeira, Igreja das duas torres first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l874",
+  "key": "l944",
   "lang": "pt",
   "text": "Parece haver muita gente junto ao Paço da Ribeira. Vemos Igreja da cúpula primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by O Paço da Ribeira, Igreja da cúpula first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l875",
+  "key": "l945",
   "lang": "pt",
   "text": "A seguir, na parede: Igreja das duas torres. Seguimos, ou prefere outro caminho?",
   "where": "Routes · Uma volta à parede · the choices, next Igreja das duas torres (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l876",
+  "key": "l946",
   "lang": "pt",
   "text": "Seguimos para Igreja das duas torres?",
   "where": "Routes · Uma volta à parede · Ask, next Igreja das duas torres (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l877",
+  "key": "l947",
   "lang": "pt",
   "text": "Saltamos Igreja das duas torres? Já viu, ou prefere voltar mais tarde?",
   "where": "Routes · Uma volta à parede · Skip Igreja das duas torres? (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l878",
+  "key": "l948",
   "lang": "pt",
   "text": "Estamos a passar por Igreja das duas torres, que saltou. Quer ouvir agora?",
   "where": "Routes · Uma volta à parede · Later on the way: Igreja das duas torres (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l879",
+  "key": "l949",
   "lang": "pt",
   "text": "Antes de terminarmos: Igreja das duas torres, que saltou. Quer ouvir agora?",
   "where": "Routes · Uma volta à parede · Later at the end: Igreja das duas torres (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l880",
+  "key": "l950",
   "lang": "pt",
-  "text": "Temos cerca de 3 minutos, por isso vou ficar pelo essencial. Para a próxima visita: Igreja das duas torres.",
+  "text": "Temos cerca de 3 minutos. Vou ficar pelo essencial. Para a próxima visita: Igreja das duas torres.",
   "where": "Routes · Uma volta à parede · the time is short (3 min), for next time Igreja das duas torres (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l881",
+  "key": "l951",
   "lang": "pt",
-  "text": "Temos cerca de 5 minutos, por isso vou ficar pelo essencial. Para a próxima visita: Igreja das duas torres.",
+  "text": "Temos cerca de 5 minutos. Vou ficar pelo essencial. Para a próxima visita: Igreja das duas torres.",
   "where": "Routes · Uma volta à parede · the time is short (5 min), for next time Igreja das duas torres (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l882",
+  "key": "l952",
   "lang": "pt",
   "text": "Parece haver muita gente ali. Vemos Igreja das duas torres na imagem.",
   "where": "Routes · Uma volta à parede · busy, on the picture: Igreja das duas torres (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l883",
+  "key": "l953",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Igreja das duas torres. Esperemos um momento até ficar livre.",
   "where": "Routes · Uma volta à parede · busy, wait: Igreja das duas torres (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l884",
+  "key": "l954",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Igreja das duas torres. Vemos Porta em arco primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by Igreja das duas torres, Porta em arco first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l885",
+  "key": "l955",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Igreja das duas torres. Vemos o Paço da Ribeira primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by Igreja das duas torres, O Paço da Ribeira first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l886",
+  "key": "l956",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Igreja das duas torres. Vemos Igreja da cúpula primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by Igreja das duas torres, Igreja da cúpula first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l887",
+  "key": "l957",
   "lang": "pt",
   "text": "A seguir, na parede: Igreja da cúpula. Seguimos, ou prefere outro caminho?",
   "where": "Routes · Uma volta à parede · the choices, next Igreja da cúpula (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l888",
+  "key": "l958",
   "lang": "pt",
   "text": "Seguimos para Igreja da cúpula?",
   "where": "Routes · Uma volta à parede · Ask, next Igreja da cúpula (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l889",
+  "key": "l959",
   "lang": "pt",
   "text": "Saltamos Igreja da cúpula? Já viu, ou prefere voltar mais tarde?",
   "where": "Routes · Uma volta à parede · Skip Igreja da cúpula? (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l890",
+  "key": "l960",
   "lang": "pt",
   "text": "Estamos a passar por Igreja da cúpula, que saltou. Quer ouvir agora?",
   "where": "Routes · Uma volta à parede · Later on the way: Igreja da cúpula (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l891",
+  "key": "l961",
   "lang": "pt",
   "text": "Antes de terminarmos: Igreja da cúpula, que saltou. Quer ouvir agora?",
   "where": "Routes · Uma volta à parede · Later at the end: Igreja da cúpula (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l892",
+  "key": "l962",
   "lang": "pt",
-  "text": "Temos cerca de 3 minutos, por isso vou ficar pelo essencial. Para a próxima visita: Igreja da cúpula.",
+  "text": "Temos cerca de 3 minutos. Vou ficar pelo essencial. Para a próxima visita: Igreja da cúpula.",
   "where": "Routes · Uma volta à parede · the time is short (3 min), for next time Igreja da cúpula (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l893",
+  "key": "l963",
   "lang": "pt",
-  "text": "Temos cerca de 5 minutos, por isso vou ficar pelo essencial. Para a próxima visita: Igreja da cúpula.",
+  "text": "Temos cerca de 5 minutos. Vou ficar pelo essencial. Para a próxima visita: Igreja da cúpula.",
   "where": "Routes · Uma volta à parede · the time is short (5 min), for next time Igreja da cúpula (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l894",
+  "key": "l964",
   "lang": "pt",
   "text": "Parece haver muita gente ali. Vemos Igreja da cúpula na imagem.",
   "where": "Routes · Uma volta à parede · busy, on the picture: Igreja da cúpula (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l895",
+  "key": "l965",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Igreja da cúpula. Esperemos um momento até ficar livre.",
   "where": "Routes · Uma volta à parede · busy, wait: Igreja da cúpula (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l896",
+  "key": "l966",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Igreja da cúpula. Vemos Porta em arco primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by Igreja da cúpula, Porta em arco first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l897",
+  "key": "l967",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Igreja da cúpula. Vemos o Paço da Ribeira primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by Igreja da cúpula, O Paço da Ribeira first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l898",
+  "key": "l968",
   "lang": "pt",
   "text": "Parece haver muita gente junto a Igreja da cúpula. Vemos Igreja das duas torres primeiro e voltamos depois.",
   "where": "Routes · Uma volta à parede · busy by Igreja da cúpula, Igreja das duas torres first (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l899",
+  "key": "l969",
   "lang": "pt",
   "text": "Ficamos por aqui: 0 de 4 lugares vistos. O que gostaria de fazer a seguir?",
   "where": "Routes · Uma volta à parede · End here, 0 seen (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l900",
+  "key": "l970",
   "lang": "pt",
   "text": "Ficamos por aqui: 1 de 4 lugares vistos. O que gostaria de fazer a seguir?",
   "where": "Routes · Uma volta à parede · End here, 1 seen (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l901",
+  "key": "l971",
   "lang": "pt",
   "text": "Ficamos por aqui: 2 de 4 lugares vistos. O que gostaria de fazer a seguir?",
   "where": "Routes · Uma volta à parede · End here, 2 seen (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l902",
+  "key": "l972",
   "lang": "pt",
   "text": "Ficamos por aqui: 3 de 4 lugares vistos. O que gostaria de fazer a seguir?",
   "where": "Routes · Uma volta à parede · End here, 3 seen (Expert)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l903",
+  "key": "l973",
   "lang": "pt",
   "text": "Que lugar! A seguir, na parede, vem Porta em arco. Seguimos, ou escolhes outro caminho?",
   "where": "Routes · Uma volta à parede · the choices, next Porta em arco (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l904",
+  "key": "l974",
   "lang": "pt",
   "text": "Pronto para o próximo? Porta em arco está à nossa espera!",
   "where": "Routes · Uma volta à parede · Ask, next Porta em arco (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l905",
+  "key": "l975",
   "lang": "pt",
   "text": "Saltamos Porta em arco? Já viste, ou guardamos para mais tarde?",
   "where": "Routes · Uma volta à parede · Skip Porta em arco? (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l906",
+  "key": "l976",
   "lang": "pt",
   "text": "Pelo caminho: Porta em arco, aquele que saltaste. Queres ouvir agora?",
   "where": "Routes · Uma volta à parede · Later on the way: Porta em arco (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l907",
+  "key": "l977",
   "lang": "pt",
   "text": "Antes de acabarmos: saltaste Porta em arco. Ouvimos agora?",
   "where": "Routes · Uma volta à parede · Later at the end: Porta em arco (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l908",
+  "key": "l978",
   "lang": "pt",
-  "text": "Temos cerca de 3 minutos, por isso vamos ficar com o melhor. Para a próxima visita: Porta em arco!",
+  "text": "Temos cerca de 3 minutos. Vamos ficar com o melhor por agora. Para a próxima visita: Porta em arco!",
   "where": "Routes · Uma volta à parede · the time is short (3 min), for next time Porta em arco (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l909",
+  "key": "l979",
   "lang": "pt",
-  "text": "Temos cerca de 5 minutos, por isso vamos ficar com o melhor. Para a próxima visita: Porta em arco!",
+  "text": "Temos cerca de 5 minutos. Vamos ficar com o melhor por agora. Para a próxima visita: Porta em arco!",
   "where": "Routes · Uma volta à parede · the time is short (5 min), for next time Porta em arco (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l910",
+  "key": "l980",
   "lang": "pt",
   "text": "Muita gente ali? Não faz mal: vemos Porta em arco na imagem!",
   "where": "Routes · Uma volta à parede · busy, on the picture: Porta em arco (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l911",
+  "key": "l981",
   "lang": "pt",
   "text": "Muita gente junto a Porta em arco? Esperamos um bocadinho, já fica livre!",
   "where": "Routes · Uma volta à parede · busy, wait: Porta em arco (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l912",
+  "key": "l982",
   "lang": "pt",
   "text": "Muita gente junto a Porta em arco? Vamos ver o Paço da Ribeira primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by Porta em arco, O Paço da Ribeira first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l913",
+  "key": "l983",
   "lang": "pt",
   "text": "Muita gente junto a Porta em arco? Vamos ver Igreja das duas torres primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by Porta em arco, Igreja das duas torres first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l914",
+  "key": "l984",
   "lang": "pt",
   "text": "Muita gente junto a Porta em arco? Vamos ver Igreja da cúpula primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by Porta em arco, Igreja da cúpula first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l915",
+  "key": "l985",
   "lang": "pt",
   "text": "Que lugar! A seguir, na parede, vem o Paço da Ribeira. Seguimos, ou escolhes outro caminho?",
   "where": "Routes · Uma volta à parede · the choices, next O Paço da Ribeira (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l916",
+  "key": "l986",
   "lang": "pt",
   "text": "Pronto para o próximo? O Paço da Ribeira está à nossa espera!",
   "where": "Routes · Uma volta à parede · Ask, next O Paço da Ribeira (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l917",
+  "key": "l987",
   "lang": "pt",
   "text": "Saltamos o Paço da Ribeira? Já viste, ou guardamos para mais tarde?",
   "where": "Routes · Uma volta à parede · Skip O Paço da Ribeira? (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l918",
+  "key": "l988",
   "lang": "pt",
   "text": "Pelo caminho: o Paço da Ribeira, aquele que saltaste. Queres ouvir agora?",
   "where": "Routes · Uma volta à parede · Later on the way: O Paço da Ribeira (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l919",
+  "key": "l989",
   "lang": "pt",
   "text": "Antes de acabarmos: saltaste o Paço da Ribeira. Ouvimos agora?",
   "where": "Routes · Uma volta à parede · Later at the end: O Paço da Ribeira (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l920",
+  "key": "l990",
   "lang": "pt",
-  "text": "Temos cerca de 3 minutos, por isso vamos ficar com o melhor. Para a próxima visita: o Paço da Ribeira!",
+  "text": "Temos cerca de 3 minutos. Vamos ficar com o melhor por agora. Para a próxima visita: o Paço da Ribeira!",
   "where": "Routes · Uma volta à parede · the time is short (3 min), for next time O Paço da Ribeira (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l921",
+  "key": "l991",
   "lang": "pt",
-  "text": "Temos cerca de 5 minutos, por isso vamos ficar com o melhor. Para a próxima visita: o Paço da Ribeira!",
+  "text": "Temos cerca de 5 minutos. Vamos ficar com o melhor por agora. Para a próxima visita: o Paço da Ribeira!",
   "where": "Routes · Uma volta à parede · the time is short (5 min), for next time O Paço da Ribeira (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l922",
+  "key": "l992",
   "lang": "pt",
   "text": "Muita gente ali? Não faz mal: vemos o Paço da Ribeira na imagem!",
   "where": "Routes · Uma volta à parede · busy, on the picture: O Paço da Ribeira (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l923",
+  "key": "l993",
   "lang": "pt",
   "text": "Muita gente junto ao Paço da Ribeira? Esperamos um bocadinho, já fica livre!",
   "where": "Routes · Uma volta à parede · busy, wait: O Paço da Ribeira (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l924",
+  "key": "l994",
   "lang": "pt",
   "text": "Muita gente junto ao Paço da Ribeira? Vamos ver Porta em arco primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by O Paço da Ribeira, Porta em arco first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l925",
+  "key": "l995",
   "lang": "pt",
   "text": "Muita gente junto ao Paço da Ribeira? Vamos ver Igreja das duas torres primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by O Paço da Ribeira, Igreja das duas torres first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l926",
+  "key": "l996",
   "lang": "pt",
   "text": "Muita gente junto ao Paço da Ribeira? Vamos ver Igreja da cúpula primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by O Paço da Ribeira, Igreja da cúpula first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l927",
+  "key": "l997",
   "lang": "pt",
   "text": "Que lugar! A seguir, na parede, vem Igreja das duas torres. Seguimos, ou escolhes outro caminho?",
   "where": "Routes · Uma volta à parede · the choices, next Igreja das duas torres (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l928",
+  "key": "l998",
   "lang": "pt",
   "text": "Pronto para o próximo? Igreja das duas torres está à nossa espera!",
   "where": "Routes · Uma volta à parede · Ask, next Igreja das duas torres (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l929",
+  "key": "l999",
   "lang": "pt",
   "text": "Saltamos Igreja das duas torres? Já viste, ou guardamos para mais tarde?",
   "where": "Routes · Uma volta à parede · Skip Igreja das duas torres? (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l930",
+  "key": "l1000",
   "lang": "pt",
   "text": "Pelo caminho: Igreja das duas torres, aquele que saltaste. Queres ouvir agora?",
   "where": "Routes · Uma volta à parede · Later on the way: Igreja das duas torres (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l931",
+  "key": "l1001",
   "lang": "pt",
   "text": "Antes de acabarmos: saltaste Igreja das duas torres. Ouvimos agora?",
   "where": "Routes · Uma volta à parede · Later at the end: Igreja das duas torres (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l932",
+  "key": "l1002",
   "lang": "pt",
-  "text": "Temos cerca de 3 minutos, por isso vamos ficar com o melhor. Para a próxima visita: Igreja das duas torres!",
+  "text": "Temos cerca de 3 minutos. Vamos ficar com o melhor por agora. Para a próxima visita: Igreja das duas torres!",
   "where": "Routes · Uma volta à parede · the time is short (3 min), for next time Igreja das duas torres (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l933",
+  "key": "l1003",
   "lang": "pt",
-  "text": "Temos cerca de 5 minutos, por isso vamos ficar com o melhor. Para a próxima visita: Igreja das duas torres!",
+  "text": "Temos cerca de 5 minutos. Vamos ficar com o melhor por agora. Para a próxima visita: Igreja das duas torres!",
   "where": "Routes · Uma volta à parede · the time is short (5 min), for next time Igreja das duas torres (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l934",
+  "key": "l1004",
   "lang": "pt",
   "text": "Muita gente ali? Não faz mal: vemos Igreja das duas torres na imagem!",
   "where": "Routes · Uma volta à parede · busy, on the picture: Igreja das duas torres (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l935",
+  "key": "l1005",
   "lang": "pt",
   "text": "Muita gente junto a Igreja das duas torres? Esperamos um bocadinho, já fica livre!",
   "where": "Routes · Uma volta à parede · busy, wait: Igreja das duas torres (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l936",
+  "key": "l1006",
   "lang": "pt",
   "text": "Muita gente junto a Igreja das duas torres? Vamos ver Porta em arco primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by Igreja das duas torres, Porta em arco first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l937",
+  "key": "l1007",
   "lang": "pt",
   "text": "Muita gente junto a Igreja das duas torres? Vamos ver o Paço da Ribeira primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by Igreja das duas torres, O Paço da Ribeira first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l938",
+  "key": "l1008",
   "lang": "pt",
   "text": "Muita gente junto a Igreja das duas torres? Vamos ver Igreja da cúpula primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by Igreja das duas torres, Igreja da cúpula first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l939",
+  "key": "l1009",
   "lang": "pt",
   "text": "Que lugar! A seguir, na parede, vem Igreja da cúpula. Seguimos, ou escolhes outro caminho?",
   "where": "Routes · Uma volta à parede · the choices, next Igreja da cúpula (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l940",
+  "key": "l1010",
   "lang": "pt",
   "text": "Pronto para o próximo? Igreja da cúpula está à nossa espera!",
   "where": "Routes · Uma volta à parede · Ask, next Igreja da cúpula (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l941",
+  "key": "l1011",
   "lang": "pt",
   "text": "Saltamos Igreja da cúpula? Já viste, ou guardamos para mais tarde?",
   "where": "Routes · Uma volta à parede · Skip Igreja da cúpula? (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l942",
+  "key": "l1012",
   "lang": "pt",
   "text": "Pelo caminho: Igreja da cúpula, aquele que saltaste. Queres ouvir agora?",
   "where": "Routes · Uma volta à parede · Later on the way: Igreja da cúpula (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l943",
+  "key": "l1013",
   "lang": "pt",
   "text": "Antes de acabarmos: saltaste Igreja da cúpula. Ouvimos agora?",
   "where": "Routes · Uma volta à parede · Later at the end: Igreja da cúpula (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l944",
+  "key": "l1014",
   "lang": "pt",
-  "text": "Temos cerca de 3 minutos, por isso vamos ficar com o melhor. Para a próxima visita: Igreja da cúpula!",
+  "text": "Temos cerca de 3 minutos. Vamos ficar com o melhor por agora. Para a próxima visita: Igreja da cúpula!",
   "where": "Routes · Uma volta à parede · the time is short (3 min), for next time Igreja da cúpula (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l945",
+  "key": "l1015",
   "lang": "pt",
-  "text": "Temos cerca de 5 minutos, por isso vamos ficar com o melhor. Para a próxima visita: Igreja da cúpula!",
+  "text": "Temos cerca de 5 minutos. Vamos ficar com o melhor por agora. Para a próxima visita: Igreja da cúpula!",
   "where": "Routes · Uma volta à parede · the time is short (5 min), for next time Igreja da cúpula (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l946",
+  "key": "l1016",
   "lang": "pt",
   "text": "Muita gente ali? Não faz mal: vemos Igreja da cúpula na imagem!",
   "where": "Routes · Uma volta à parede · busy, on the picture: Igreja da cúpula (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l947",
+  "key": "l1017",
   "lang": "pt",
   "text": "Muita gente junto a Igreja da cúpula? Esperamos um bocadinho, já fica livre!",
   "where": "Routes · Uma volta à parede · busy, wait: Igreja da cúpula (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l948",
+  "key": "l1018",
   "lang": "pt",
   "text": "Muita gente junto a Igreja da cúpula? Vamos ver Porta em arco primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by Igreja da cúpula, Porta em arco first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l949",
+  "key": "l1019",
   "lang": "pt",
   "text": "Muita gente junto a Igreja da cúpula? Vamos ver o Paço da Ribeira primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by Igreja da cúpula, O Paço da Ribeira first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l950",
+  "key": "l1020",
   "lang": "pt",
   "text": "Muita gente junto a Igreja da cúpula? Vamos ver Igreja das duas torres primeiro e voltamos depois!",
   "where": "Routes · Uma volta à parede · busy by Igreja da cúpula, Igreja das duas torres first (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l951",
+  "key": "l1021",
   "lang": "pt",
   "text": "Está bem, ficamos por aqui. 0 de 4 lugares, muito bem! O que fazemos a seguir?",
   "where": "Routes · Uma volta à parede · End here, 0 seen (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l952",
+  "key": "l1022",
   "lang": "pt",
   "text": "Está bem, ficamos por aqui. 1 de 4 lugares, muito bem! O que fazemos a seguir?",
   "where": "Routes · Uma volta à parede · End here, 1 seen (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l953",
+  "key": "l1023",
   "lang": "pt",
   "text": "Está bem, ficamos por aqui. 2 de 4 lugares, muito bem! O que fazemos a seguir?",
   "where": "Routes · Uma volta à parede · End here, 2 seen (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l954",
+  "key": "l1024",
   "lang": "pt",
   "text": "Está bem, ficamos por aqui. 3 de 4 lugares, muito bem! O que fazemos a seguir?",
   "where": "Routes · Uma volta à parede · End here, 3 seen (Fun)",
   "owner": "world/route-choices"
  },
  {
-  "key": "l955",
+  "key": "l1025",
+  "lang": "pt",
+  "text": "É você quem guia esta visita: 4 lugares, cerca de 5 minutos. O primeiro lugar é Porta em arco. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Porta em arco (Quick, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1026",
+  "lang": "pt",
+  "text": "É você quem guia esta visita: 4 lugares, cerca de 5 minutos. O primeiro lugar é o Paço da Ribeira. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: the start by O Paço da Ribeira (Quick, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1027",
+  "lang": "pt",
+  "text": "É você quem guia esta visita: 4 lugares, cerca de 5 minutos. O primeiro lugar é Igreja das duas torres. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Igreja das duas torres (Quick, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1028",
+  "lang": "pt",
+  "text": "É você quem guia esta visita: 4 lugares, cerca de 5 minutos. O primeiro lugar é Igreja da cúpula. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Igreja da cúpula (Quick, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1029",
+  "lang": "pt",
+  "text": "É você quem guia esta visita: 4 lugares, cerca de 7 minutos. O primeiro lugar é Porta em arco. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Porta em arco (Classic, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1030",
+  "lang": "pt",
+  "text": "É você quem guia esta visita: 4 lugares, cerca de 7 minutos. O primeiro lugar é o Paço da Ribeira. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: the start by O Paço da Ribeira (Classic, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1031",
+  "lang": "pt",
+  "text": "É você quem guia esta visita: 4 lugares, cerca de 7 minutos. O primeiro lugar é Igreja das duas torres. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Igreja das duas torres (Classic, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1032",
+  "lang": "pt",
+  "text": "É você quem guia esta visita: 4 lugares, cerca de 7 minutos. O primeiro lugar é Igreja da cúpula. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Igreja da cúpula (Classic, Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1033",
+  "lang": "pt",
+  "text": "Explore a parede pela ordem que preferir: 4 lugares. Pare em frente a um e conto-lhe a sua história. O mais próximo é Porta em arco.",
+  "where": "Routes · Uma volta à parede · You, open: the start by Porta em arco (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1034",
+  "lang": "pt",
+  "text": "Muito bem, chegou: Porta em arco. Por onde as mercadorias subiam do rio.",
+  "where": "Routes · Uma volta à parede · the wake at Porta em arco (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1035",
+  "lang": "pt",
+  "text": "Para onde seguir é consigo. O lugar mais próximo que ainda não viu é Porta em arco. A seta mostra o caminho.",
+  "where": "Routes · Uma volta à parede · You, open: the nearest is Porta em arco (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1036",
+  "lang": "pt",
+  "text": "O nosso próximo lugar é Porta em arco. Siga para a esquerda ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: next Porta em arco, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1037",
+  "lang": "pt",
+  "text": "O nosso próximo lugar é Porta em arco. Siga para a direita ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: next Porta em arco, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1038",
+  "lang": "pt",
+  "text": "Explore a parede pela ordem que preferir: 4 lugares. Pare em frente a um e conto-lhe a sua história. O mais próximo é o Paço da Ribeira.",
+  "where": "Routes · Uma volta à parede · You, open: the start by O Paço da Ribeira (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1039",
+  "lang": "pt",
+  "text": "Muito bem, chegou: o Paço da Ribeira. O palácio do rei junto ao rio, antes de 1755.",
+  "where": "Routes · Uma volta à parede · the wake at O Paço da Ribeira (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1040",
+  "lang": "pt",
+  "text": "Para onde seguir é consigo. O lugar mais próximo que ainda não viu é o Paço da Ribeira. A seta mostra o caminho.",
+  "where": "Routes · Uma volta à parede · You, open: the nearest is O Paço da Ribeira (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1041",
+  "lang": "pt",
+  "text": "O nosso próximo lugar é o Paço da Ribeira. Siga para a esquerda ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: next O Paço da Ribeira, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1042",
+  "lang": "pt",
+  "text": "O nosso próximo lugar é o Paço da Ribeira. Siga para a direita ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: next O Paço da Ribeira, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1043",
+  "lang": "pt",
+  "text": "Explore a parede pela ordem que preferir: 4 lugares. Pare em frente a um e conto-lhe a sua história. O mais próximo é Igreja das duas torres.",
+  "where": "Routes · Uma volta à parede · You, open: the start by Igreja das duas torres (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1044",
+  "lang": "pt",
+  "text": "Muito bem, chegou: Igreja das duas torres. Uma igreja barroca na praça do rio, perdida em 1755.",
+  "where": "Routes · Uma volta à parede · the wake at Igreja das duas torres (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1045",
+  "lang": "pt",
+  "text": "Para onde seguir é consigo. O lugar mais próximo que ainda não viu é Igreja das duas torres. A seta mostra o caminho.",
+  "where": "Routes · Uma volta à parede · You, open: the nearest is Igreja das duas torres (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1046",
+  "lang": "pt",
+  "text": "O nosso próximo lugar é Igreja das duas torres. Siga para a esquerda ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: next Igreja das duas torres, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1047",
+  "lang": "pt",
+  "text": "O nosso próximo lugar é Igreja das duas torres. Siga para a direita ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: next Igreja das duas torres, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1048",
+  "lang": "pt",
+  "text": "Explore a parede pela ordem que preferir: 4 lugares. Pare em frente a um e conto-lhe a sua história. O mais próximo é Igreja da cúpula.",
+  "where": "Routes · Uma volta à parede · You, open: the start by Igreja da cúpula (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1049",
+  "lang": "pt",
+  "text": "Muito bem, chegou: Igreja da cúpula. A sua cúpula vigiava a cidade alta.",
+  "where": "Routes · Uma volta à parede · the wake at Igreja da cúpula (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1050",
+  "lang": "pt",
+  "text": "Para onde seguir é consigo. O lugar mais próximo que ainda não viu é Igreja da cúpula. A seta mostra o caminho.",
+  "where": "Routes · Uma volta à parede · You, open: the nearest is Igreja da cúpula (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1051",
+  "lang": "pt",
+  "text": "O nosso próximo lugar é Igreja da cúpula. Siga para a esquerda ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: next Igreja da cúpula, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1052",
+  "lang": "pt",
+  "text": "O nosso próximo lugar é Igreja da cúpula. Siga para a direita ao longo da parede ao seu ritmo. Conto-lhe tudo quando lá chegar.",
+  "where": "Routes · Uma volta à parede · You lead: next Igreja da cúpula, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1053",
+  "lang": "pt",
+  "text": "Esta história começa com Porta em arco. Pode seguir para a esquerda ao longo da parede até lá. Ou começamos aqui, na imagem.",
+  "where": "Routes · Uma volta à parede · a story's start away from Porta em arco, left (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1054",
+  "lang": "pt",
+  "text": "Esta história começa com Porta em arco. Pode seguir para a direita ao longo da parede até lá. Ou começamos aqui, na imagem.",
+  "where": "Routes · Uma volta à parede · a story's start away from Porta em arco, right (Expert)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1055",
+  "lang": "pt",
+  "text": "Agora és tu que guias! 4 lugares, cerca de 5 minutos. O primeiro lugar é Porta em arco. Conto-te tudo assim que lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Porta em arco (Quick, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1056",
+  "lang": "pt",
+  "text": "Agora és tu que guias! 4 lugares, cerca de 5 minutos. O primeiro lugar é o Paço da Ribeira. Conto-te tudo assim que lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: the start by O Paço da Ribeira (Quick, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1057",
+  "lang": "pt",
+  "text": "Agora és tu que guias! 4 lugares, cerca de 5 minutos. O primeiro lugar é Igreja das duas torres. Conto-te tudo assim que lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Igreja das duas torres (Quick, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1058",
+  "lang": "pt",
+  "text": "Agora és tu que guias! 4 lugares, cerca de 5 minutos. O primeiro lugar é Igreja da cúpula. Conto-te tudo assim que lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Igreja da cúpula (Quick, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1059",
+  "lang": "pt",
+  "text": "Agora és tu que guias! 4 lugares, cerca de 7 minutos. O primeiro lugar é Porta em arco. Conto-te tudo assim que lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Porta em arco (Classic, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1060",
+  "lang": "pt",
+  "text": "Agora és tu que guias! 4 lugares, cerca de 7 minutos. O primeiro lugar é o Paço da Ribeira. Conto-te tudo assim que lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: the start by O Paço da Ribeira (Classic, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1061",
+  "lang": "pt",
+  "text": "Agora és tu que guias! 4 lugares, cerca de 7 minutos. O primeiro lugar é Igreja das duas torres. Conto-te tudo assim que lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Igreja das duas torres (Classic, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1062",
+  "lang": "pt",
+  "text": "Agora és tu que guias! 4 lugares, cerca de 7 minutos. O primeiro lugar é Igreja da cúpula. Conto-te tudo assim que lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: the start by Igreja da cúpula (Classic, Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1063",
+  "lang": "pt",
+  "text": "Explora a parede à tua maneira! 4 lugares, pela ordem que quiseres. Aproxima-te de um e eu conto-te a sua história. O mais perto é Porta em arco.",
+  "where": "Routes · Uma volta à parede · You, open: the start by Porta em arco (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1064",
+  "lang": "pt",
+  "text": "Encontraste: Porta em arco! Por onde as mercadorias subiam do rio.",
+  "where": "Routes · Uma volta à parede · the wake at Porta em arco (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1065",
+  "lang": "pt",
+  "text": "E agora, para onde? Escolhes tu! O lugar mais perto que ainda não viste é Porta em arco. É só seguir a seta.",
+  "where": "Routes · Uma volta à parede · You, open: the nearest is Porta em arco (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1066",
+  "lang": "pt",
+  "text": "Agora guias tu! O próximo lugar é Porta em arco. Segue para a esquerda ao longo da parede. Conto-te tudo quando lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: next Porta em arco, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1067",
+  "lang": "pt",
+  "text": "Agora guias tu! O próximo lugar é Porta em arco. Segue para a direita ao longo da parede. Conto-te tudo quando lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: next Porta em arco, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1068",
+  "lang": "pt",
+  "text": "Explora a parede à tua maneira! 4 lugares, pela ordem que quiseres. Aproxima-te de um e eu conto-te a sua história. O mais perto é o Paço da Ribeira.",
+  "where": "Routes · Uma volta à parede · You, open: the start by O Paço da Ribeira (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1069",
+  "lang": "pt",
+  "text": "Encontraste: o Paço da Ribeira! O palácio do rei junto ao rio, antes de 1755.",
+  "where": "Routes · Uma volta à parede · the wake at O Paço da Ribeira (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1070",
+  "lang": "pt",
+  "text": "E agora, para onde? Escolhes tu! O lugar mais perto que ainda não viste é o Paço da Ribeira. É só seguir a seta.",
+  "where": "Routes · Uma volta à parede · You, open: the nearest is O Paço da Ribeira (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1071",
+  "lang": "pt",
+  "text": "Agora guias tu! O próximo lugar é o Paço da Ribeira. Segue para a esquerda ao longo da parede. Conto-te tudo quando lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: next O Paço da Ribeira, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1072",
+  "lang": "pt",
+  "text": "Agora guias tu! O próximo lugar é o Paço da Ribeira. Segue para a direita ao longo da parede. Conto-te tudo quando lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: next O Paço da Ribeira, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1073",
+  "lang": "pt",
+  "text": "Explora a parede à tua maneira! 4 lugares, pela ordem que quiseres. Aproxima-te de um e eu conto-te a sua história. O mais perto é Igreja das duas torres.",
+  "where": "Routes · Uma volta à parede · You, open: the start by Igreja das duas torres (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1074",
+  "lang": "pt",
+  "text": "Encontraste: Igreja das duas torres! Uma igreja barroca na praça do rio, perdida em 1755.",
+  "where": "Routes · Uma volta à parede · the wake at Igreja das duas torres (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1075",
+  "lang": "pt",
+  "text": "E agora, para onde? Escolhes tu! O lugar mais perto que ainda não viste é Igreja das duas torres. É só seguir a seta.",
+  "where": "Routes · Uma volta à parede · You, open: the nearest is Igreja das duas torres (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1076",
+  "lang": "pt",
+  "text": "Agora guias tu! O próximo lugar é Igreja das duas torres. Segue para a esquerda ao longo da parede. Conto-te tudo quando lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: next Igreja das duas torres, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1077",
+  "lang": "pt",
+  "text": "Agora guias tu! O próximo lugar é Igreja das duas torres. Segue para a direita ao longo da parede. Conto-te tudo quando lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: next Igreja das duas torres, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1078",
+  "lang": "pt",
+  "text": "Explora a parede à tua maneira! 4 lugares, pela ordem que quiseres. Aproxima-te de um e eu conto-te a sua história. O mais perto é Igreja da cúpula.",
+  "where": "Routes · Uma volta à parede · You, open: the start by Igreja da cúpula (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1079",
+  "lang": "pt",
+  "text": "Encontraste: Igreja da cúpula! A sua cúpula vigiava a cidade alta.",
+  "where": "Routes · Uma volta à parede · the wake at Igreja da cúpula (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1080",
+  "lang": "pt",
+  "text": "E agora, para onde? Escolhes tu! O lugar mais perto que ainda não viste é Igreja da cúpula. É só seguir a seta.",
+  "where": "Routes · Uma volta à parede · You, open: the nearest is Igreja da cúpula (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1081",
+  "lang": "pt",
+  "text": "Agora guias tu! O próximo lugar é Igreja da cúpula. Segue para a esquerda ao longo da parede. Conto-te tudo quando lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: next Igreja da cúpula, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1082",
+  "lang": "pt",
+  "text": "Agora guias tu! O próximo lugar é Igreja da cúpula. Segue para a direita ao longo da parede. Conto-te tudo quando lá chegares.",
+  "where": "Routes · Uma volta à parede · You lead: next Igreja da cúpula, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1083",
+  "lang": "pt",
+  "text": "Esta história começa com Porta em arco. Segue para a esquerda ao longo da parede até lá. Ou começa já aqui, na imagem!",
+  "where": "Routes · Uma volta à parede · a story's start away from Porta em arco, left (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1084",
+  "lang": "pt",
+  "text": "Esta história começa com Porta em arco. Segue para a direita ao longo da parede até lá. Ou começa já aqui, na imagem!",
+  "where": "Routes · Uma volta à parede · a story's start away from Porta em arco, right (Fun)",
+  "owner": "world/route-lead"
+ },
+ {
+  "key": "l1085",
+  "lang": "pt",
+  "text": "Igreja das duas torres parece ter-lhe chamado a atenção. Quer ouvir a sua história?",
+  "where": "Routes · the ambient offer: Igreja das duas torres (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1086",
+  "lang": "pt",
+  "text": "Igreja da cúpula parece ter-lhe chamado a atenção. Quer ouvir a sua história?",
+  "where": "Routes · the ambient offer: Igreja da cúpula (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1087",
+  "lang": "pt",
+  "text": "Porta em arco parece ter-lhe chamado a atenção. Quer ouvir a sua história?",
+  "where": "Routes · the ambient offer: Porta em arco (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1088",
+  "lang": "pt",
+  "text": "Colina do castelo parece ter-lhe chamado a atenção. Quer ouvir a sua história?",
+  "where": "Routes · the ambient offer: Colina do castelo (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1089",
+  "lang": "pt",
+  "text": "O Paço da Ribeira parece ter-lhe chamado a atenção. Quer ouvir a sua história?",
+  "where": "Routes · the ambient offer: O Paço da Ribeira (Expert)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1090",
+  "lang": "pt",
+  "text": "Estás a olhar para Igreja das duas torres há um bocadinho! Queres que te conte a sua história?",
+  "where": "Routes · the ambient offer: Igreja das duas torres (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1091",
+  "lang": "pt",
+  "text": "Estás a olhar para Igreja da cúpula há um bocadinho! Queres que te conte a sua história?",
+  "where": "Routes · the ambient offer: Igreja da cúpula (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1092",
+  "lang": "pt",
+  "text": "Estás a olhar para Porta em arco há um bocadinho! Queres que te conte a sua história?",
+  "where": "Routes · the ambient offer: Porta em arco (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1093",
+  "lang": "pt",
+  "text": "Estás a olhar para Colina do castelo há um bocadinho! Queres que te conte a sua história?",
+  "where": "Routes · the ambient offer: Colina do castelo (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1094",
+  "lang": "pt",
+  "text": "Estás a olhar para o Paço da Ribeira há um bocadinho! Queres que te conte a sua história?",
+  "where": "Routes · the ambient offer: O Paço da Ribeira (Fun)",
+  "owner": "world/route-ambient"
+ },
+ {
+  "key": "l1095",
   "lang": "pt",
   "text": "Uma nota: este é o terramoto de 1755, em que morreram dezenas de milhares de pessoas.",
   "where": "Scene · The earthquake of 1755 · the notice (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l956",
+  "key": "l1096",
   "lang": "pt",
   "text": "Quer que lhe mostre essa manhã na parede? Cerca de 20 segundos.",
   "where": "Scene · The earthquake of 1755 · the offer, quick (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l957",
+  "key": "l1097",
   "lang": "pt",
   "text": "Quer que lhe mostre essa manhã na parede? Cerca de 40 segundos.",
   "where": "Scene · The earthquake of 1755 · the offer, classic (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l958",
+  "key": "l1098",
   "lang": "pt",
   "text": "Quer que lhe mostre essa manhã na parede? Cerca de 60 segundos.",
   "where": "Scene · The earthquake of 1755 · the offer, deep (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l959",
+  "key": "l1099",
   "lang": "pt",
   "text": "O paço, a sua biblioteca e a ópera perderam-se em poucas horas.",
   "where": "Scene · The earthquake of 1755 · the quiet (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l960",
+  "key": "l1100",
   "lang": "pt",
   "text": "E Lisboa levantou-se outra vez: a nova Baixa foi traçada em grelha, com casas construídas à volta de uma gaiola de madeira feita para oscilar sem cair.",
   "where": "Scene · The earthquake of 1755 · the rebuilding (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l961",
+  "key": "l1101",
   "lang": "pt",
   "text": "Quando quiser: mostro-lhe, ou apenas conto?",
   "where": "Scene · the offer's Remind (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l962",
+  "key": "l1102",
   "lang": "pt",
   "text": "Continuemos, então.",
   "where": "Scene · the offer, going on without it (Expert)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l963",
+  "key": "l1103",
   "lang": "pt",
   "text": "Isto é sobre um dia muito triste: um grande terramoto, há muito tempo, em que muitas pessoas perderam a vida.",
   "where": "Scene · The earthquake of 1755 · the notice (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l964",
+  "key": "l1104",
   "lang": "pt",
   "text": "Queres ver o que aconteceu nessa manhã, aqui na parede? Cerca de 20 segundos.",
   "where": "Scene · The earthquake of 1755 · the offer, quick (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l965",
+  "key": "l1105",
   "lang": "pt",
   "text": "Queres ver o que aconteceu nessa manhã, aqui na parede? Cerca de 40 segundos.",
   "where": "Scene · The earthquake of 1755 · the offer, classic (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l966",
+  "key": "l1106",
   "lang": "pt",
   "text": "Queres ver o que aconteceu nessa manhã, aqui na parede? Cerca de 60 segundos.",
   "where": "Scene · The earthquake of 1755 · the offer, deep (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l967",
+  "key": "l1107",
   "lang": "pt",
   "text": "Numa só manhã, o paço e todos os seus livros desapareceram.",
   "where": "Scene · The earthquake of 1755 · the quiet (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l968",
+  "key": "l1108",
   "lang": "pt",
   "text": "Mas Lisboa voltou a pôr-se de pé! As casas novas tinham uma gaiola de madeira lá dentro, para abanarem sem cair.",
   "where": "Scene · The earthquake of 1755 · the rebuilding (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l969",
+  "key": "l1109",
   "lang": "pt",
   "text": "Tu escolhes: mostro-te, ou só te conto?",
   "where": "Scene · the offer's Remind (Fun)",
   "owner": "world/wall-scene"
  },
  {
-  "key": "l970",
+  "key": "l1110",
   "lang": "pt",
   "text": "Está bem, vamos continuar!",
   "where": "Scene · the offer, going on without it (Fun)",

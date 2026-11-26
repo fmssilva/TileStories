@@ -42,8 +42,8 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
   line a module of the guide says, each with where it is said and its owner, for the Ribeira wall's four points with a card, both
   languages, every audience, and every count a game can say (the quiz's score for each number of questions, Don't say it!'s result and
   its callback for each slip count, its false taps 3 to 12). Lines made as the visitor plays or asks (the answers, a year's distance, the
-  points in view) are live and never in it. 971 lines, 69,810 characters.
-- **The sets:** `azure-ryan-duarte` (the guide's default) and `azure-sonia-raquel` cover the whole script (971 of 971, every line with the
+  points in view) are live and never in it. 1111 lines, 85,558 characters.
+- **The sets:** `azure-ryan-duarte` (the guide's default) and `azure-sonia-raquel` cover the whole script (1111 of 1111, every line with the
   mouth's curves), so both are offered to visitors. The ElevenLabs set `eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy` (Luis, pt-PT, and
   Bella, en-US; Multilingual v2) keeps its 58 lines: it is a developer option (Creator plan credits), not offered to visitors. The Edge
   sets are this computer's only (`out-private/`). Each set keeps a few lines whose text has since changed (harmless, a few KB).
@@ -54,7 +54,7 @@ python render.py gemini --en Kore --pt Kore               # needs: pip install l
   environment, not the Python that runs `render.py`).
 - **The mouth's curves (Azure):** each Azure line keeps `mouth`: Azure's facial blend shapes as open / round / wide, 30
   frames a second, three characters a frame (`MOUTH_ALPHA`). `--mouth` renders again the Azure lines kept without them.
-- **Size:** the whole script is 69,810 characters a voice (both languages, every audience), about 14.0 % of Azure F0's month.
+- **Size:** the whole script is 85,558 characters a voice (both languages, every audience), about 17.1 % of Azure F0's month.
 - **edge** (`python render.py edge ...`): Microsoft Edge's online Read Aloud voices, the same voices as Azure.
   - It is an undocumented service with no licence, so it writes to `out-private/` (ignored by git, never published) for a
     private A/B on this computer only.
