@@ -19,17 +19,16 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P10.2 the strip, the time left and crowds (calls 121, 123), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
+## `And now: Lab round -- P10.3 You lead: circuits, and Story's start (calls 121, 126), proj_guides\_4.5.1_Route_Flexibility_And_Roadmap.md`
 GATE: Lab.
 
 **Where we are:**
-- **P10.1 is done** (1accc0e; call 122). Its lines are rendered.
-- **The developer made call 123. Read it:**
-  - (a) your added cost rule stays;
-  - (b) a changed route keeps the existing line;
-  - (c) the new Lab link;
-  - (d) this round.
-- **This round is `_4.5.1` §6's P10.2 row.** Read the study's §4 (rules 5-9, `routeFit`, the blocked stop, the pace) and §5 (the configs table), and `_4.5`'s C2, T6 and C6 first.
+- **P10.2 is done** (d99dd9f, its lines rendered in 74085f0; review item 125). The Lab is republished at https://claude.ai/artifact/R5wHW9543kLu6Rf5XHfpmN.
+- **The developer made call 126. Read it:**
+  - (a) Classic's budget stays; it is judged on the real wall;
+  - (b) the time left has a floor, the Quick plan's minutes;
+  - (c) this round.
+- **This round is `_4.5.1` §6's P10.3 row.** Read the study's §3 (who leads), §4 (rule 8, the wake on arrival, the ambient pivot) and §5 (the configs table), and `_4.5`'s C4 and the Story type first.
 
 **The PC:** one heavy process at a time.
 - Use the `...\scratchpad\HEAVY_RUNNING` lock.
@@ -38,63 +37,58 @@ GATE: Lab.
 - No self-test.
 
 ### Build
-1. **The wall strip (C2) is Settings' Wall mini-map, one element** (call 121 e, Q8 a):
-   - the whole wall as a thin band, with stops done, hollow (partial), next, and "You";
-   - folded to a thin bar until tapped, and open in the rest view, where it is the rest view's mover;
-   - Auto means "during a route".
-   - Unity: a UI Toolkit band.
-2. **The choices at each stop's end (T6), with Skip:**
-   - Quick goes on by itself; Classic and Deep offer the choices (the author's "At each stop" row, `_4.5.1` §5);
-   - Skip offers "Seen it" (done) or "Later" (a hollow bead, offered again on the way and at the end).
-3. **Fit the time left** (`routeFit`, call 121 c):
-   - the stops left shrink first;
-   - then named stops are offered as dropped ("For next time: …");
-   - story routes never drop.
-   - **Honest times everywhere** (the start line, the strip, the Editor's From here).
-4. **Deep's own pace, and Classic filled with each card's deeper parts** (Tell me more, the extra blocks) up to its stop budget (call 121 f). The visit-length rows go in App › 1.1: minutes, stops at most, a stop's telling at most.
-5. **Blocked stops (C6):**
-   - the author's "When a stop is blocked: Other first (default) / On the picture / Wait";
-   - a developer-only "Crowd in front" switch on the preview bar marks the next stop blocked;
-   - the planner moves it later.
-6. **The measured pace:** the walk speed learnt from the visitor's real walks between stops, never a setting.
-7. **The route's events in the Lab's log:** `route_started`, `route_stop`, `route_skipped`, `route_completed`, `route_abandoned` with its stop.
-8. **The review notes on P10.1:**
-   - the 3D arch model fills half the screen under Real length (it must keep its real size against the wall, or step aside);
-   - Azu covers the held route's pointer pill.
-9. **New guide lines** (the choices, Skip, the drop offer, the blocked stop): EN and PT, Fun and Expert, warm. Register them; the Architect renders them.
+1. **"You, in order"** (Who leads: You, in the author's order):
+   - the line and the pointer lead to the next stop;
+   - a stop wakes on arrival, when it has been in view for 1.2 s;
+   - the strip (P10.2) shows the same order and You.
+2. **"You, open"** (C4):
+   - places wake when the visitor reaches them, in any order;
+   - the pointer goes to the nearest place not yet seen;
+   - the strip marks the places seen.
+3. **The ambient pivot:** after 12 s looking at one place with no route, Azu offers that place (one gentle offer, never twice for the same place in a visit).
+4. **Type: Story with rule 8:**
+   - a story starts at its first stop: the visitor walks there, or starts it on the picture;
+   - a story never reorders and never drops (P10.2's fit already says how far over it is).
+5. **6.0's The line:** Along the foot / On the path zone / Off; Unity named.
+6. **The time-left floor** (call 126 b): `routeFit` never goes below the visit's Quick plan minutes; the last stop is still never dropped. Add the node test with MUTATE.
+7. **The three marks from the P10.2 review:**
+   - in Playful the start balloon cuts "about 6…" and its "From the beginning" button runs over the balloon's border;
+   - with the strip open, Azu covers the palace's "Reconstruction" label;
+   - the drop offer's first line ends on a loose comma ("We have about 2 minutes left,").
+8. **New guide lines** (the wake, You open's nearest, the ambient offer, the story's start): EN and PT, Fun and Expert, warm, never "Now + name". Register them; the Architect renders them.
 
 ### Tests (each alone; the feature's tests)
-1. **Node tests** for `routeFit`, Skip, the blocked stop and the pace, with MUTATE.
-2. **A console scene `wt_time`,** through the real controls:
-   - the strip folded and open;
-   - Skip with Seen it and with Later;
-   - the time running short, so a stop shrinks, then the offered drop;
-   - "Crowd in front", so the stop moves later;
-   - Deep's longer stop.
-3. **A feature file**, with MUTATE. test12w, test12x, test12v, test12p and test11l stay green alone; run the new file and test12x twice.
-4. **The print `p102\cap\strip.png`:**
-   - the strip folded and open, Premium / Playful × light / dark, plus text L;
-   - the end-of-stop choices;
-   - the drop offer.
+1. **Node tests** for the open order's nearest, the wake's 1.2 s, the floor and the story's no-drop, with MUTATE.
+2. **A console scene `wt_lead`,** through the real controls:
+   - You in order: walk to the next stop, it wakes;
+   - You open: wake two places out of order, the pointer moves to the nearest unseen;
+   - the ambient offer after 12 s;
+   - a story started on the picture.
+3. **A feature file**, with MUTATE. test12z, test12y, test12x, test12w, test12v, test12p and test11l stay green alone; run the new file and test12z twice.
+4. **The print `p103\cap\lead.png`:**
+   - You in order and You open, Premium / Playful × light / dark, plus text L;
+   - the ambient offer;
+   - the story's start;
+   - the three marks fixed, before and after.
 
-**Out of this round:** the visitor leading (P10.3), the welcome (P10.4), games, Unity, paid media.
+**Out of this round:** the welcome (P10.4), sections, the hunt, games, Unity, paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p102\`.
+- Scratch folder: `...\scratchpad\p103\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
 - Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: 1, 2, 3, 4, then 5-9.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: 6, 7, 1, 2, then 3-5, then 8.
 
 WHAT (acceptance):
-1. **The strip** shows the route and You, folded and open, and it is the rest view's mover.
-2. **Skip** works with both answers.
-3. **The time left** shrinks the stops, then offers a named drop.
-4. **Classic is about 25-30 min** with the deeper parts; Deep is longer.
-5. **"Crowd in front"** moves a stop later.
-6. **The tests are green alone, the print is made,** and the merge plan has "P10.2 done" and the tracker.
+1. **You in order** leads with the line and the pointer, and a stop wakes on arrival.
+2. **You open** wakes places in any order, and the pointer goes to the nearest unseen.
+3. **The ambient offer** comes once after 12 s.
+4. **A story** starts by walking or on the picture, and never drops.
+5. **The floor and the three marks** are done.
+6. **The tests are green alone, the print is made,** and the merge plan has "P10.3 done" and the tracker.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -109,6 +103,7 @@ Send ONE final report:
 - anything open;
 - the time;
 - one commit message.
+
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
 Before you start executing and implementing things, perform a critical review of the project on disk, and prepare a granular blueprint for the given tasks to be done. For that do the following: 
