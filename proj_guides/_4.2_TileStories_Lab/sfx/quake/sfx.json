@@ -1,0 +1,27 @@
+{
+ "quake_rumble": {
+  "prompt": "Deep low earthquake rumble, a distant ground roar that swells then slowly decays, stone grinding, no music, no voices",
+  "seconds": 8,
+  "source": "ElevenLabs Sound Effects (generated 2026-11-26, call 113)"
+ },
+ "tiles_clink": {
+  "prompt": "A few glazed ceramic tiles falling one by one and clinking on stone pavement, sparse, close, no voices",
+  "seconds": 3,
+  "source": "ElevenLabs Sound Effects (generated 2026-11-26, call 113)"
+ },
+ "dust_settle": {
+  "prompt": "Soft hiss of dust and small debris settling after a collapse, quiet and still, no voices",
+  "seconds": 4,
+  "source": "ElevenLabs Sound Effects (generated 2026-11-26, call 113)"
+ },
+ "bell_distant": {
+  "prompt": "A single distant church bell tolling once over a quiet city, reverberant and solemn, no voices",
+  "seconds": 5,
+  "source": "ElevenLabs Sound Effects (generated 2026-11-26, call 113)"
+ },
+ "rebuild_chord": {
+  "prompt": "A warm hopeful rising string chord, gentle and short, uplifting, soft ending",
+  "seconds": 4,
+  "source": "ElevenLabs Sound Effects (generated 2026-11-26, call 113)"
+ }
+}

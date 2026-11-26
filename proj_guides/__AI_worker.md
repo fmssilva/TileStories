@@ -19,19 +19,19 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P9.1 the wall acts (the balloon's fixes, the step's On the wall row, the earthquake v0, the flip tile; calls 110, 111)`
+## `And now: Lab round -- P9.2 the earthquake v1 with sounds, a word per version, the tour's last fixes (call 113)`
 GATE: Lab.
 
 **Where we are:**
-- **P9.0 is done** (64f5353; call 109): the tour on the wall, v0.
-- **The developer made two calls. Read both:**
-  - **Call 110:** the look is approved with four fixes; words stay in the balloon; Azu stands on the balloon's side; the 45 s phone-up gives only a tip.
-  - **Call 111:**
-    - the earthquake on the whole wall;
-    - Fun's gentle version (the gaiola model waits);
-    - the rumble follows the phone's haptics;
-    - **every guide line is rendered by default:** list your new lines and register them; the Architect renders them after the review.
-- **Read the study** `proj_guides/_4.3_Tour_In_The_World_Study.md` §4 (c) C1-C2 and (d) D0-D3 before you start. This round is §8's P9.1. Keep each piece's Unity path.
+- **P9.1 is done** (0787619; call 112). The Architect rendered its 42 lines (6566c85).
+- **The developer made call 113. Read it:**
+  - (a) the earthquake stronger, with five generated sounds;
+  - (b) a tapped word per version of the line;
+  - (c) the pointers dimmed during a tour;
+  - (d) the wall's budget at 15, and a scene counted alone;
+  - (e) the review notes.
+- **Read the study** `proj_guides/_4.3_Tour_In_The_World_Study.md` §4 (d) D0-D3 again. Keep each piece's Unity path.
+- **Standing rule (call 111 d):** register every new guide line. The Architect renders them after the review.
 
 **The PC (call 77 c):** this is a 16 GB laptop.
 - One heavy process at a time.
@@ -40,80 +40,67 @@ GATE: Lab.
 - Before each run, check for stray node, Edge or bash test processes.
 - No self-test this round.
 
-### A · The balloon's four fixes and the choices (call 110)
-1. **The spotlight (study C1).** While a world tour plays, dim the other places' markers and labels, and the wall outside the told place. Wall Life loops outside it pause; at most one quiet loop plays inside it. The setting is App › 1.5 Policy: "During a tour: the rest of the wall Dimmed (the default) / As is".
-2. **Close and tied.** The balloon sits close to its place, on the side the labels solver gives (never among other places' labels), with the string clearly visible from the balloon to the place.
-3. **Away is clear.** The docked Bead is larger, with a clear arrow and the place's name ("Ribeira Palace ←"), and readable in light and dark.
-4. **Wall Life never covers the told place** or its name during its tour (the tram covered "The Ribeira Palace"). Its paths and loops avoid the place's box and its label while the place is told.
-5. **Azu stands on the balloon's side** of the place, on its ledge, 64-96 pt (call 110 c).
-6. **The 45 s phone-up gives only a tip** ("You can lower the phone"). The tour stays in AR; the rest view comes only from lowering the phone or Rest (call 110 d).
-7. **A new sheet, `p91\cap\tw_sheet2.png`:** the same columns as P9.0's sheet, before and after, in Premium / Playful × light / dark.
+### A · The earthquake v1 (call 113 a; study D1)
+1. **Visible at phone size,** each part where it happens:
+   - **the cracks:** clearly seen along the tile grid, dark with a light edge, spreading out from the palace;
+   - **the palace's roofline falls** behind its cover patch (a repaint of the gap), with a dust cloud;
+   - **the river** (a River part on the wall) draws back from the quay, then rises over it: a sheet over the region with a scrolling normal map in Unity;
+   - **a slow fire glow** over the city, at 1-2 Hz and under 3 flashes a second. Expert only, never Fun.
+   - The rumble's world-shake stays (never a camera shake).
+2. **The sounds:** `proj_guides/_4.2_TileStories_Lab/sfx/quake/`, five mp3s, their prompts in `sfx.json`.
+   - **Which sound goes where:**
+     - quake_rumble: the rumble;
+     - tiles_clink: the falling tiles and cracks;
+     - dust_settle: after the fall;
+     - bell_distant: the quiet;
+     - rebuild_chord: the rebuilding line.
+   - **How they play:** each from where it happens (a spatial pan in the Lab; a 3D `AudioSource` in Unity), under the guide's sound mix, ducking the music, never over Azu's words.
+   - **Calm** keeps them low. **Reduce Motion** keeps them. Mute and the sound settings silence them.
+   - Put the sounds where the build and the publish pick them up, as `music/` is. Name the Unity path.
+   - The Library gets each sound's record, with its source and credit.
+3. **The versions:**
+   - **Fun:** gentle, with a smaller shake, tiles falling like cards, no fire, and the river shown calmly or left out (your call; say which). Then the rebuilding and the gaiola placeholder.
+   - **Calm and Reduce Motion:** their stills gain the fall and the river, still four or five stills.
+   - **Quick, or a tier 0-1 phone:** the Region scope, without the water and fire layers.
+4. **The lengths:** Q 20 s, C 40 s, D 60 s. The parts are timed per length. A part that does not fit a length is dropped, never sped up.
+5. **New prints,** `p92\cap\quake_sheet2.png`: each part in Expert and Fun, plus the Calm stills, in Premium / Playful × light / dark.
+   - **Make each crack and the river readable at the sheet's size.**
+   - Before you report, look at it at 100 %. If a part does not read, it is not done.
 
-### B · The step's On the wall row (study C2)
-1. **A step picks one of its place's world uses and when it plays:** at the start, at the end, or at a word of its line, tapped in place.
-   - It follows exactly the Gesture row's pattern (`st.gesture`, `gestureAt`): one widget pattern, not an override button.
-   - It plays through the existing cue "Tour step / Guide line" and the existing director, one moment at a time, counted in the wall's budget.
-2. **Profiles:**
-   - Fun plays every one;
-   - Expert plays only the uses marked "points at the content";
-   - Calm and Reduce Motion play the use's own Calm or reduced form.
-3. **The automatic tour's default:** a step on a block whose region has a use plays it at the step's start.
-4. **Set it on the Ribeira Palace:** at least one use played at a word of a step's line.
-5. **The Editor:** Places › POI › Guide script, the step's "On the wall" row (pick + when), beside Gesture. The uses stay in Places › POI › On the wall.
+### B · A word per version (call 113 b)
+1. **The step's On the wall row and its Gesture row store their tapped word per version of the line:** audience × language, with a shape that grows with more versions.
+   - The editor taps the word in the version shown.
+   - Each version without its own word shows "not set" and plays at the step's start.
+2. **Migrate today's positions:** a stored position becomes the word of the version it was tapped in, if known, else of Expert EN.
+3. **Fix g4's "river"** for every version.
 
-### C · The scene frame and the earthquake v0 (study D0, D1, D2; call 111 a-c)
-1. **The scene frame (D0), a reusable mechanism (a Timeline in Unity), not an earthquake special:**
-   - **Offered, never forced:** Azu asks with the length ("Shall I show you? About 40 seconds."), with the chips Show me / Just tell me. It is a Request with a choice, using the existing ladder.
-   - **It can be lowered** (it goes on in the rest view) **and skipped.** Its Calm, Reduce Motion and still forms are declared, and a build check enforces them.
-   - **It takes the wall:** ambient life is suspended, and the scene counts in the wall's budget.
-   - **Sensitive content:** a one-line notice, a minimum age per scene, and the Solemn mood (no jokes, no celebrate). Under 3 flashes a second. The Reconstruction label and How we know.
-2. **The earthquake v0 on the whole wall**, picked by the Ribeira step that tells of 1 November 1755 through B's On the wall row.
-   - **Three parts:**
-     - the rumble: a world-shake of the wall's own repaint copy, feathered, a few mm, decaying (never a camera shake), with dust from the rooflines;
-     - the cracks running along the tile grid;
-     - the quiet: the wall in ash grey and one line in the balloon.
-   - **The scope is Region on tier 0-1 and for Quick** (D2), a choice on the scene.
-   - **The versions:**
-     - one per visit length (Q 20 s, C 40 s, D longer);
-     - **Fun:** the gentle version (a smaller shake, tiles falling like cards, no fire, Azu steady on the ledge), then the rebuilding line. The gaiola model is not made this round; show its place with the existing 3D host's still or a labelled placeholder;
-     - **Calm:** four stills cross-faded, the sound low;
-     - **Reduce Motion:** the stills with cuts or 0.2 s fades, and no haptics unless chosen.
-   - **Haptics** follow the phone's haptics setting (on by default; in the Lab, `navigator.vibrate` where present, plus a visible haptics pulse on the preview bar). Sound follows the guide's sound mix.
-   - **Use only existing sounds.** New sound effects are not generated this round: list any you would want.
-   - **The Editor:** Places › The wall › On the wall lists the scene, like its uses: scope, length per visit length, sensitive notice, minimum age, and its parts named with their forms.
+### C · The tour's last fixes (call 113 c-e)
+1. **Other places' pointers are dimmed** during a world tour, like the markers, and may pass under the balloon.
+2. **The wall's budget is 15.** A scene's cost is counted alone, and the build check says so.
+3. **One Azu:** while Azu stands by the balloon, the balloon's Bead shows the step's icon, not Azu's still.
+4. **"Tell me more"** never covers the told place's name, during a scene or a tour.
 
-### D · The flip tile (study §4.b, `fun_fact`)
-- **The Fun fact's default stage becomes Out of the wall:** a tile on the wall flips (hinged) to show the fact on its back.
-- The existing Request "tap the flip card" becomes "tap the tile". The balloon's Panel is its fallback.
-- **Unity:** a hinged quad with the wall-projection material.
+### D · If the budget allows (else list them as open)
+- test12q at 294 s, close to its 300 s cap: make it faster, or split it.
+- test9ja's and test9ea's open sequence items.
+- The slow test9ja and test9da.
 
-### E · The guide's new lines (call 111 d)
-1. Register P9.0's `wt_look_left` and `wt_look_right`, and every line this round adds (the scene's offer, the notice, the quiet line, the rebuilding line, the phone-up tip if spoken), in the line registry (`services/voice-coverage.js`'s `voiceLines()`), EN and PT.
-2. Check that `node voicebench/export_script.js` counts them. Render nothing; the Architect renders right after the review.
-3. Azu's words are warm, like a human guide, never "Now + block name". The earthquake's lines are respectful (tens of thousands died): no thrill, and the rebuilding follows.
-
-### F · If the budget allows (else list them as open)
-- test9ja's isolated console check (the finger's path over words) and test9ea's FOCUS / Before-After demo in the file's sequence;
-- test9ja (340-685 s) and test9da (484 s) over 300 s: find what is slow.
-
-### G · Tests and prints
-1. **Hand-test scenes in Ask Azu's console** that press the real controls:
-   - `tw_spot` (the spotlight and the fixes);
-   - `tw_onwall` (a use at a word);
-   - `tw_quake` (offered, Show me, the parts, the quiet);
-   - `tw_quake_calm` (stills);
-   - `tw_flip` (the tile).
-2. **A feature test file for P9.1** with a MUTATE that turns its checks red. Plus test12o and test12p, both still green.
-3. **The prints:**
-   - `p91\cap\tw_sheet2.png` (A);
-   - `p91\cap\quake_sheet.png`: the quake's parts in Expert and Fun, plus Calm's stills, in Premium / Playful × light / dark.
+### E · Tests and prints
+1. **The hand-test scenes in Ask Azu's console:**
+   - extend `tw_quake` and `tw_quake_calm` with the new parts and the sounds' cues;
+   - add `tw_word` (a word per version), which presses the real controls.
+2. **The feature test files:**
+   - extend test12q with the parts, the sounds playing at their part (and silent when muted), and the word per version, with a MUTATE that turns them red;
+   - test12o and test12p stay green;
+   - test11l stays green, or its differences are named calls.
+3. **The prints:** `p92\cap\quake_sheet2.png` (above), and `p92\cap\tour_fixes.png` (the pointers, one Azu, Tell me more).
 
 **Out of this round:**
 - the gaiola's model;
-- new sound effects;
-- the portal / 360 (D5);
+- the portal / 360;
 - D4's data overlay;
-- fire and the river's tsunami (P9.2);
+- other scenes;
+- new sound or voice generation (list any line; the Architect renders it);
 - Unity;
 - the FULL tier.
 
@@ -124,34 +111,33 @@ GATE: Lab.
   - no summary tables;
   - no per-field override buttons;
   - help text that names no specific app;
-  - Azu's words warm.
+  - Azu's words warm;
+  - the earthquake told with respect, and the rebuilding always follows.
 
 **Setup:**
 - `python build.py` must show every check at 0.
 - **No git writes** of any kind. The Architect reviews and commits.
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p91\`.
+- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p92\`.
 - **Ports:**
   - The Lab server runs on 8642; leave it running.
   - For "before" captures, serve a `git archive` of HEAD on 8644, and stop it by its pid.
 - Keep `proj_guides/__curr_plan_tracker.md` current.
 
 WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
-- **Budget:** one round. If it runs low, stop at a green point and write `p91\HANDOFF.md` with what is left. A first, then B, C, D, E; F only if time remains.
+- **Budget:** one round. If it runs low, stop at a green point and write `p92\HANDOFF.md` with what is left. A first, then B, then C; D only if time remains.
 
 WHAT (acceptance):
-1. **The four fixes are seen on the new sheet,** with Azu on the balloon's side and the 45 s tip.
-2. **A step's On the wall row plays a use at a word** on the Ribeira Palace.
-3. **The scene frame works,** and the earthquake v0 plays (offered, the three parts, the quiet) in Expert, Fun, Calm and Reduce Motion, whole wall and Region.
-4. **The flip tile works.**
-5. **Every new line is in the registry,** and the export counts it.
-6. **The console scenes pass,** and the feature file, test12o and test12p are green alone. test11l is green, or its differences are named calls.
-7. **The merge plan has "P9.1 done"** and the tracker.
+1. **The earthquake v1 reads on the print** (cracks, the fall, the river, the fire in Expert) and plays its sounds at their parts, in every profile and length.
+2. **A word per version** for the On the wall and Gesture rows, with today's data migrated.
+3. **The pointers are dimmed, the budget is 15, there is one Azu, and Tell me more is clear of the name.**
+4. **The console scenes pass,** and test12q, test12o, test12p and test11l are green alone, twice for test12q and test12p.
+5. **The merge plan has "P9.2 done"** and the tracker.
 
-TESTS. One run at a time, each alone (feature tests only, about 5-15 min each):
-- the new feature file;
-- test12o, test12p;
-- the files of the modules you change (name them);
-- test11l.
+TESTS. One run at a time, each alone (feature tests only):
+- test12q, test12p (twice each);
+- test12o;
+- test11l;
+- the files of the modules you change (name them).
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -162,7 +148,7 @@ Send ONE final report:
 - EDITOR_INDEX changes;
 - the decisions, each with its options and your recommendation;
 - the questions for the developer (each one says what the feature does first);
-- the new lines (keys, EN and PT) and the sound effects you would want;
+- the new lines (keys, EN and PT);
 - anything open;
 - the round's time;
 - one commit message.
