@@ -9,7 +9,8 @@
      phone/feedback.js), each shown while App › 1.4 Feedback uses its channel (Sounds On, Haptics On: never a switch that does nothing)
      and App's Settings offers the area; Reduce motion (always: accessibility is never hidden);
    - The guide: the guide's own slot (settingsSlot.guide: world/guide-button.js, guidance/present.js);
-   - Help and about (App's Help and about): See the welcome again (the first pages), Privacy, About, then the slot settingsSlot.help.
+   - Help and about (App's Help and about): See the welcome again (the first pages), Privacy, About (the credits page: its domain answers
+     the event settings.help, media/library.js), then the slot settingsSlot.help.
    The profile is P.profile (core/profile.js: the ONE profile the Editor's scope bar shows too; setProfile with src "settings"), each
    group one dimension on its own (call 36 c); a follow pick reads Phone / Telemóvel. Forget (Detail Card › Saved answers) clears the
    visitor's memory: the profile back on the defaults (the language with it), P.vis, P.prefs, Saved, the album's finds, the answers,
@@ -71,9 +72,9 @@ function settingsPanel(){var langs=(D.wall.langs&&D.wall.langs.list||[]).filter(
    grp(TXT("settings_reduce"),"vreduce","motion","prof",[["phone",phone],["reduced",TXT("reduce_on")]],pr.motion)+'</section>'+
    pipe("settingsSlot.guide","")+
    (AS.help!==false?'<section class="vsec" data-varea="help">'+settingsArea("info","settings_a_help","vhelp")+settingsLink("vwelcome","settings_welcome","settings_welcome_line","welcome")+
-     settingsLink("vprivacy","settings_privacy","settings_privacy_line","")+settingsLink("vabout","settings_about","settings_about_line","")+pipe("settingsSlot.help","")+'</section>':pipe("settingsSlot.help",""))+'</div>')}
+     settingsLink("vprivacy","settings_privacy","settings_privacy_line","")+settingsLink("vabout","settings_about","settings_about_line","credits")+pipe("settingsSlot.help","")+'</section>':pipe("settingsSlot.help",""))+'</div>')}
 /* the visitor's own preferences and topics: P, never D (no Undo step); See the welcome again: the first pages again */
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest||!t.closest(".vset"))return;
   var pf=t.closest("[data-vpref]");if(pf){e.stopPropagation();var q=pf.dataset.vpref.split("|"),k=q[0];P.prefs[k]=k==="minimap"?q[1]:q[1]==="true";emit("profileChanged","prefs");renderAll(true);return}
   var it=t.closest("[data-vint]");if(it){e.stopPropagation();var id=it.dataset.vint,a=(P.profile.interests||[]).slice(),i=a.indexOf(id);if(i>=0)a.splice(i,1);else a.push(id);setProfile("interests",a,"settings");renderAll(true);return}
-  var hp=t.closest("[data-vhelp]");if(hp){e.stopPropagation();if(hp.dataset.vhelp==="welcome"){setOverlay("settings",false);onbAgain()}}},true);
+  var hp=t.closest("[data-vhelp]");if(hp){e.stopPropagation();if(hp.dataset.vhelp==="welcome"){setOverlay("settings",false);onbAgain()}else emit("settings.help",hp.dataset.vhelp)}},true);

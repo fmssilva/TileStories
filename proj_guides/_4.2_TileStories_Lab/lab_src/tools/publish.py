@@ -18,10 +18,14 @@ voicebench/ and music/: the page tries "voicebench/..." and "music/..." first, t
     voicebench/out/<set>/<line>.mp3           a set not packed: its files one by one
     music/tracks.js and its tracks            ../music
     sfx/sounds.js and the scenes' MP3s         ../sfx (the earthquake's five sounds: sfx/quake/)
+    hero/...                                  ../hero (round P9.4): only the files the media records name (core/media.js, read by
+                                              tools/media_check.js --files), never hero/source/ (the photos) nor the scripts; a GLB
+                                              as its <name>.glb.js (the host serves no .glb), made in lab_src/stage_hero/ (git
+                                              ignored), never written into hero/ (the asset maker's)
 The Artifact tool's limits: 16 MB a file, 64 MB and 255 files a publish; more go in another publish to the same url, so the list
 is split into batches in this order (the page and its pictures first). A file over 16 MB, one with an extension the host does not
 serve (SERVED), or a page not built, fails the list."""
-import json, os, shutil, sys
+import base64, io, json, os, shutil, subprocess, sys
 
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # lab_src
 sys.path.insert(0, LAB)
@@ -30,6 +34,8 @@ ROOT = os.path.dirname(LAB)                                         # the Lab's 
 sys.path.insert(0, os.path.join(ROOT, 'voicebench'))
 sys.dont_write_bytecode = True   # no __pycache__ left in voicebench/
 import pack as voicepack   # voicebench/pack.py: a set's MP3s as a few scripts
+HERO = os.path.join(ROOT, 'hero')                                   # the asset maker's: read only
+HERO_JS = os.path.join(LAB, 'stage_hero')                           # the hero GLBs' scripts, made here
 PACK_OVER = 100   # a set of more lines than this goes up as packs (a publish holds 255 files)
 FILE_MAX, PUB_MAX, PUB_FILES = 16 * 10 ** 6, 64 * 10 ** 6, 255   # decimal MB: the safer reading of the limits
 # the extensions the artifact host serves (no .glb under any type: the models go as their .glb.js scripts); any other fails the list
@@ -58,6 +64,32 @@ def packs_fresh():
             names += voicepack.pack(s)[0]
         with open(os.path.join(vo, 'packs.js'), 'w', encoding='utf-8', newline='\n') as f:
             f.write('window.VOICEPACKS=' + json.dumps(names) + ';\n')
+
+
+def hero_glb_js(pub, glb):
+    """the GLB's script at stage_hero/<its published path>.js, the build's form (build.py glb_scripts: it registers the bytes, base64, in
+    window.AZ3D_GLB under the model's id, its file name; media/model.js modelClipBytes loads it when the .glb is not served)"""
+    js = os.path.join(HERO_JS, *pub.split('/')) + '.js'
+    if not os.path.exists(js) or os.path.getmtime(js) < os.path.getmtime(glb):
+        os.makedirs(os.path.dirname(js), exist_ok=True)
+        m = os.path.basename(glb)[:-len('.glb')]
+        io.open(js, 'w', encoding='ascii', newline='\n').write('(window.AZ3D_GLB=window.AZ3D_GLB||{})["%s"]="%s";\n' % (m, base64.b64encode(open(glb, 'rb').read()).decode('ascii')))
+    return js
+
+
+def hero_files():
+    """[(published path, source path)]: each hero/ file a media record names, a GLB as its script"""
+    out = []
+    names = json.loads(subprocess.check_output(['node', os.path.join(LAB, 'tools', 'media_check.js'), '--files'], cwd=LAB, text=True))
+    for pub in names:
+        rel = pub.split('/')[1:]
+        if rel[0] in ('source', 'scripts'):
+            sys.exit('%s: a record names a source photo or a script of hero/: they are never published' % pub)
+        src = os.path.join(HERO, *rel)
+        if not os.path.isfile(src):
+            sys.exit('%s: a media record names it, and hero/ lacks it' % pub)
+        out.append((pub + '.js', hero_glb_js(pub, src)) if pub.endswith('.glb') else (pub, src))
+    return out
 
 
 def files():
@@ -94,6 +126,7 @@ def files():
             if f == 'sounds.js' or f.endswith('.mp3'):
                 src = os.path.join(base, f)
                 out.append(('sfx/' + os.path.relpath(src, sf).replace('\\', '/'), src))
+    out += hero_files()
     return out
 
 

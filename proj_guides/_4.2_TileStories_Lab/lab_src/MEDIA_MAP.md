@@ -229,7 +229,18 @@ and the viewer (`card/pages.js:20-22`) moved into one module.
 - **A sound on a region** (`wl_sound`): its record looped through an HRTF PannerNode at the region; silent with why when the visitor's
   Sounds is Off; low at Calm; kept under Reduce Motion. Unity: AudioSource (spatialBlend 1) + Steam Audio.
 - **A figure's sprite sheet** (`wl_carriage` and the agent template): its frames at its fps along the path, its cover patch under it.
-- The hero records (H2, H3 in `../hero/`) are Drafts until approved; the hosts' tests use the fixtures (`assets/fixtures/`, `fx_*`).
+- **A mask with its reveal map** (round P9.4, H2c, `whMaskDraw`): the quake's cracks as an asset over the whole wall (`hero/H2c/`):
+  `alpha = mask.a * clamp((k - r) / soft + 1, 0, 1)`, r the reveal map (linear data), k the cracks part's progress eased out (Fun
+  stops at 0.35); drawn over the fall's cover patch and under its shards, through the stage's WebGL over the wall's part on the screen.
+  Its code twin: the scene's hairlines (1-2 px at the wall's framing, a 1 px light edge). Unity: a transparent unlit Shader Graph on a
+  quad over the wall, `_Progress` from the WallScene Timeline.
+- The hero records (H2, H3, H2c in `../hero/`): approved by the developer (call 117: H2's GLB the fall's default and its still, H3's
+  layers with no label, the carriage and its still; H2's video stays a Draft choice; H2c played by the P9.4 brief). Every record made
+  from the CC BY-SA photos is `inputRights: "prototype"` (call 117 b): credited in How we know (`howknow.with`: the files a scene plays)
+  and on the credits page (Settings › Help and about › About; `mediaCredits`), carried by the Lab's publish, refused by
+  `python build.py --published` (`mediaProblems`' shipped stage). `tools/publish.py` stages every `hero/` file a record names
+  (`mediaRecFiles`, `media_check.js --files`), a GLB as its `.glb.js` made in `stage_hero/`, never `hero/source/`. The hosts' tests use
+  the fixtures (`assets/fixtures/`, `fx_*`).
 
 ### 2.6 · Names (checked against `Assets/`)
 | Lab | Unity, existing | Unity, PROPOSED |

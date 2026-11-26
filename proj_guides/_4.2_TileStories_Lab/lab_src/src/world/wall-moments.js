@@ -36,7 +36,8 @@
    part does not play is left out). Its sounds (Library records, sfx/quake/): each cued at a part's start or end (the rebuilding: at the
    rebuilding line), from where it happens (a named part of the place, or the wall's middle), at its volume. Its words: the offer, the
    notice, the quiet line, the rebuilding line (core/words.js, owner ws:<id>). Its record (Library): the Reconstruction label and How we
-   know */
+   know. The fall's file (round P9.4, call 117 a): H2's GLB by default (40 shards out of the wall, with depth as the phone turns; Unity
+   glTFast), H2's stacked video the other choice, the code fall the twin */
 D.wall.scenes=[{id:"quake1755",name:"The earthquake of 1755",place:"ribeira_palace",scope:"wall",len:{quick:20,classic:40,deep:60},minAge:6,
   solemn:true,record:"scene_quake1755",cost:"heavy",haptics:{rm:false},cross_s:1.5,
   words:{offer:"ws_quake_offer",notice:"ws_quake_notice",quiet:"ws_quake_quiet",rebuild:"ws_quake_rebuild"},
@@ -46,10 +47,10 @@ D.wall.scenes=[{id:"quake1755",name:"The earthquake of 1755",place:"ribeira_pala
       full:"the wall's own copy shakes 4 mm, decaying (never the camera), dust from the rooflines, a haptic pulse a beat",
       fun:"a smaller shake (2 mm), Azu steady on the ledge",
       calm:"still 1: the wall before, the sound low",reduced:"still 1 (a cut or a 0.2 s fade), no haptics unless chosen",still:"the wall before"},
-    {key:"cracks",name:"The cracks",at:{quick:[1.5,9],classic:[2,14],deep:[2,18]},min_s:6,flash_hz:0,
-      full:"dark cracks with a light edge spread out from the palace along the tile grid",fun:"fewer cracks, the falling tiles leave their gaps",
+    {key:"cracks",name:"The cracks",at:{quick:[1.5,9],classic:[2,14],deep:[2,18]},min_s:6,flash_hz:0,media:"media:h2c_cracks",
+      full:"thin cracks with a light edge spread out from the palace along the tile joints and across the glaze (the crack mask revealed; its code twin hairlines)",fun:"the palace's part of the cracks only, the falling tiles leave their gaps",
       calm:"still 2: the cracks and the fall",reduced:"still 2",still:"the cracks drawn"},
-    {key:"fall",name:"The palace falls",at:{quick:[4,10],classic:[6,14],deep:[8,18]},min_s:5,flash_hz:0,part:"roofline",media:"media:h2_fall_video",
+    {key:"fall",name:"The palace falls",at:{quick:[4,10],classic:[6,14],deep:[8,18]},min_s:5,flash_hz:0,part:"roofline",media:"media:h2_fall_glb",
       full:"the palace's roofline drops behind its cover patch (a repaint of the gap), a dust cloud",fun:"tiles fall from the roofline like cards",
       calm:"still 2: the roofline gone, its cover patch",reduced:"still 2",still:"the roofline gone, its cover patch"},
     {key:"river",name:"The river",at:{classic:[12,26],deep:[16,36]},min_s:12,flash_hz:0,part:"river",layer:"water",versions:["expert"],

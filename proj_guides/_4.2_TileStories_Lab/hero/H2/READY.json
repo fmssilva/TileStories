@@ -5,7 +5,7 @@
  "files": {
   "video_stacked_alpha": {
    "path": "H2/roofline_fall_stacked.mp4",
-   "bytes": 572514,
+   "bytes": 570741,
    "codec": "H.264 High, yuv420p, BT.709 limited range, faststart, no audio",
    "size_px": [
     720,
@@ -15,7 +15,7 @@
   },
   "glb": {
    "path": "H2/roofline_fall.glb",
-   "bytes": 250256,
+   "bytes": 277484,
    "clip": "fall",
    "nodes": 40,
    "units": "cm on the wall",
@@ -26,22 +26,22 @@
   },
   "first_frame": {
    "path": "H2/roofline_fall_first.png",
-   "bytes": 302573,
+   "bytes": 302574,
    "note": "RGBA, identical to the wall at frame 0"
   },
   "end_state": {
    "path": "H2/roofline_fall_end.png",
-   "bytes": 256442,
-   "note": "RGBA, the shards at rest on the street"
+   "bytes": 230293,
+   "note": "RGBA, the shards at rest on the street: the last one is still from frame 92 (3.03 s), so frames 92-98 do not move; hold the last frame as long as the scene needs"
   },
   "end_state_on_wall": {
    "path": "H2/roofline_fall_end_on_wall.png",
-   "bytes": 959303,
+   "bytes": 861788,
    "note": "review only: the end state over the wall with the cover patch"
   },
   "cover_patch": {
    "path": "H2/roofline_cover_patch.png",
-   "bytes": 53359,
+   "bytes": 59487,
    "size_px": [
     240,
     96
@@ -52,12 +52,13 @@
     "x1": 832,
     "y1": 636
    },
-   "note": "optional: the band of houses just above the box (Lab y 540-588), as the buildings behind the fallen roof; Telea inpainting smeared a hole this size. The Lab's own cover patch can stay"
+   "format": "RGBA PNG at 2x Lab px, opaque inside, its outer 4 px feathered",
+   "note": "what shows in the box once the shards have gone (draw it from first_motion_frame on): the panel's own houses from the same place one tile row up (so the joints line up; right of the joint at x 791 from the tile above and one to the left), Poisson-blended (seamlessClone) into the Lab photo round the box, so no rectangle shows. Made on the Lab photo (scripts/h2_cover.py)"
   }
  },
- "duration_s": 2.5,
+ "duration_s": 3.267,
  "fps": 30,
- "frames": 75,
+ "frames": 98,
  "roofline_box_lab_px": {
   "x0": 712,
   "y0": 588,
@@ -89,10 +90,13 @@
   "Bullet rigid bodies (convex hulls), gravity 10.3 cm/s^2 per cm (the painted city's scale: 1 cm ~ 0.95 m), shards held until a crack runs out from the middle, the top row stiff (breakable fixed constraints), five hidden kinematic pushers give a short spinning shove out of the wall once the shards they reach are free, then slide back in; hidden colliders: the wall, a glass 6 cm in front (no shard leaves the wall by more), the street at Lab y 695 that catches them",
   "Bake to Keyframes by hand (the operator needs a UI context in background mode): every frame's simulated world matrix as location + quaternion keys, the spin in the wall's plane kept whole and the tilt out of it eased to 35 % (swing-twist about Y), so the painted faces stay toward the viewer (Generic tilt constraints made Bullet unstable)",
   "Cycles CPU, 24 samples, emission shading: the painted face shows the texture exactly at frame 0 and darkens as a shard turns from the viewer; clay body on the cut faces; motion blur 0.5; orthographic camera on the wall plane; film transparent",
+  "the settle (round P9.4): simulated to 4 s; once a shard is on the street and barely moving its last creep or rock eases out over a few frames and it holds still; the clip ends 12 frames after the last shard is still (settle_frames in the work's sim_info), so nothing moves on the last frames; frames before each shard's settle are the simulation's own",
+  "the cover patch (round P9.4): scripts/h2_cover.py, the panel's own painting one tile row up, matched by tile and Poisson-blended (no visible rectangle)",
   "ffmpeg (imageio-ffmpeg) stacked alpha; glTF exporter (unlit materials, JPEG texture), its 40 per-node clips merged into one clip 'fall'"
  ],
  "ai_used": false,
  "label": "Reconstruction",
  "label_note": "a simulation, no AI: the visitor's label is 'Reconstruction' (never 'Reconstruction · AI')",
- "unity_path": "VideoPlayer -> RenderTexture -> stacked-alpha Shader Graph on the Roofline quad; or glTFast + the 'fall' Animation clip + an occluder / cover patch"
+ "unity_path": "VideoPlayer -> RenderTexture -> stacked-alpha Shader Graph on the Roofline quad; or glTFast + the 'fall' Animation clip + an occluder / cover patch",
+ "still_from_frame": 92
 }

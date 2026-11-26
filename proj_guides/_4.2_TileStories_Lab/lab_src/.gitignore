@@ -10,3 +10,4 @@ __pycache__/
 assets/mascot/
 assets/media/
 assets/fixtures/*.glb.js
+stage_hero/

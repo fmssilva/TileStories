@@ -12,9 +12,14 @@
 //             cap's slider writes D.authoring.caps (its demo declared), the palette's six colours from the wall's art, the templates, the job;
 // [scenes]    Ask Azu's console scenes, each as the developer presses it: mm_video (the Living panel plays its fixture, then Calm, tier 0,
 //             Reduce Motion, a broken file down the ladder), mm_layers (registered from the front, apart as the phone turns, flat under
-//             Reduce Motion), mm_sound (an HRTF panner following its region; Sounds Off silent with why), mm_glb (the arch's clip on the
-//             fall track), mm_make and mm_review;
-// [flow60]    H1's flow loops with no seam over 60 s: its frame at 59.98 s is closer to 0 s's than 1 s's is (the period divides 60);
+//             Reduce Motion), mm_sound (an HRTF panner following its region; Sounds Off silent with why), mm_glb (a GLB's clip on the
+//             fall track; round P9.4: H2's approved GLB, the fall's default, and How we know's credit), mm_make, mm_review (its
+//             label clear of the names and markers, under review and approved) and mm_sprite (round P9.4: a sprite sheet over its
+//             cover patch, the fixture then H3's carriage);
+// [flow60]    H1's flow loops with no seam over 60 s: its frame at 59.98 s is closer to 0 s's than 1 s's is (the period divides 60).
+//             Its clock is set, never waited on (round P9.4, call 117: it was red 2 of 3 at the threshold): the river's flow look is drawn
+//             at each time straight into its own canvas in one synchronous call (whFlowDraw with WH.flowAt held), so nothing else on
+//             the wall (Wall Life, the frame's own clock) is in the pixels, and the same time draws the same pixels;
 // [avoid]     the ✦ off the places: with the palace's marker under the ✦ after a tour stops, the ✦ folds or moves and a real tap on the
 //             marker opens the palace's On tap.
 // MUTATE=1 (or a list: flow, ladder, layers, sound, avoid): Generate writes nothing; the ladder always plays the file; the layers never
@@ -49,7 +54,7 @@ const { chromium, labUrl } = require('./pw');
   ok('[flow] the use\'s Plays line says its code look plays (no file yet)', /Plays its code look: no file/.test(plays0), plays0);
   ok('[flow] Make media for this use opens the flow in the use\'s foldout, pre-filled: Living panel, the river, Generate, Gemini Omni 1.2 Flash, the template\'s prompt, the quote',
     f1.kind === 'living' && f1.part === 'part:river' && f1.src === 'generate' && f1.gen === 'omni_720' && /^Gemini Omni 1\.2 Flash · 720p · 6 s · 4 takes$/.test(f1.with) && /^4 takes · about \$1\.68 · Gemini API this month \$0\.00 of \$10\.00$/.test(f1.quote) && /azulejo tile painting of the river at The Ribeira Palace/.test(f1.prompt), f1);
-  ok('[flow] Generate writes the job card in 2 clicks from the use: kind, the river\'s crop, the input\'s rights, the prompt, the generator, the quote', !!job && clicks === 2 && job.id === 'job_0001' && job.kind === 'living' && JSON.stringify(job.crop) === '[150,382,640,441.5]' && job.gen === 'gemini-omni-1.2-flash' && job.usd === 1.68 && job.rights === 'open' && job.use === 'rp3' && job.card, { clicks, job });
+  ok('[flow] Generate writes the job card in 2 clicks from the use: kind, the river\'s crop, the input\'s rights, the prompt, the generator, the quote', !!job && clicks === 2 && job.id === 'job_0001' && job.kind === 'living' && JSON.stringify(job.crop) === '[150,382,640,441.5]' && job.gen === 'gemini-omni-1.2-flash' && job.usd === 1.68 && job.rights === 'prototype' && job.use === 'rp3' && job.card, { clicks, job });
 
   // ---------- [files] Add the files: the Architect's result, by a real file pick ----------
   const result = { job: (job && job.id) || 'job_0001', takes: [{ file: 'assets/fixtures/quay_living_2s.mp4', qa: { palette_de: 3.1, grid: true, seam: 1.3, flicker: 0.4, length_s: 2, size_mb: 0.11 } }, { file: 'assets/fixtures/quay_living_2s.mp4', qa: { palette_de: 7.2, grid: false, seam: 4, flicker: 1.6, length_s: 2, size_mb: 0.11 } }] };
@@ -57,8 +62,8 @@ const { chromium, labUrl } = require('./pw');
   if (inp) await inp.setInputFiles({ name: 'job_0001.result.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(result)) });
   await until('mkTakes("job_0001").length===2&&ed.querySelectorAll("[data-mkjob] .mm-chips").length===2', 8000);
   const fl = await J('({takes:mkTakes("job_0001").map(function(r){return[r.id,r.review,r.make.how,r.make.job,r.inputRights,r.fallback,mediaLabel(r)]}),warn:[].map.call(ed.querySelectorAll("[data-mkjob] .mm-chips"),function(c){return c.querySelectorAll(".chip.warn").length}),state:(D.authoring.jobs[0]||{}).state})');
-  ok('[files] Add the files (a real file pick): two Draft takes made by the job (generated, open input rights, the flow look their twin), their chips (take 2\'s palette, grid, seam and flicker marked)',
-    fl.takes.length === 2 && fl.takes.every(t => t[1] === 'draft' && t[2] === 'generate' && t[3] === 'job_0001' && t[4] === 'open' && t[5] === 'look:wl_flow_river') && fl.warn.join() === '0,4' && fl.state === 'returned', fl);
+  ok('[files] Add the files (a real file pick): two Draft takes made by the job (generated, their input rights for the prototype only (call 117 b), the flow look their twin), their chips (take 2\'s palette, grid, seam and flicker marked)',
+    fl.takes.length === 2 && fl.takes.every(t => t[1] === 'draft' && t[2] === 'generate' && t[3] === 'job_0001' && t[4] === 'prototype' && t[5] === 'look:wl_flow_river') && fl.warn.join() === '0,4' && fl.state === 'returned', fl);
 
   // ---------- [review] on the wall, side by side, Approve ----------
   await click('[data-mkview="job_0001_t1"]');
@@ -85,15 +90,19 @@ const { chromium, labUrl } = require('./pw');
   await R('placeById("ribeira_palace").world.onWall[2].media="";ui.mk=null;ui.mkJob="";ui.mkReview=null;WH.side=null;goScreen("main",{stop:"closed"});renderPhone(false);""');
 
   // ---------- [flow60] H1 loops with no seam over 60 s ----------
-  const pix = async t => { await R(`WH.flowAt=${t};worldKick();""`); await until(`WH.flowT===${t}`, 6000); await W(250); return J('(function(){var c=document.getElementById("world"),b=[150,382,640,441.5],a=worldToScreen(b[0],b[1]),z=worldToScreen(b[2],b[3]),q=c.width/ph.offsetWidth,x0=Math.max(0,Math.round(a.x*q)),y0=Math.max(0,Math.round(a.y*q)),w=Math.max(1,Math.min(c.width-x0,Math.round((z.x-a.x)*q))),h=Math.max(1,Math.min(c.height-y0,Math.round((z.y-a.y)*q)));return[].slice.call(c.getContext("2d").getImageData(x0,y0,w,h).data).filter(function(v,i){return i%37===0})})()'); };
-  await R('mmFrame([150,382,640,441.5],1.4);""');
-  const a0 = await pix(0), a1 = await pix(1), a0b = await pix(0), a59 = await pix(59.98); await R('WH.flowAt=null;""');
+  // the look drawn at time t into a canvas of its own (the river's box at 1.5 px a wall unit), its clock held for that one call
+  const pix = t => J(`(function(){var b={x0:150,y0:382,x1:640,y1:441.5},k=1.5,c=document.createElement("canvas");c.width=Math.round((b.x1-b.x0)*k);c.height=Math.round((b.y1-b.y0)*k);
+    var x=c.getContext("2d");x.setTransform(k,0,0,k,-b.x0*k,-b.y0*k);var r=effectResolve({look:"wl_flow_river",intensity:"normal"}),keep=WH.flowAt;WH.flowAt=${t};
+    try{whFlowDraw({sc:k,dpr:1,ctx:x},r,b,0)}finally{WH.flowAt=keep}if(WH.flowT!==${t})return null;
+    return[].slice.call(x.getImageData(0,0,c.width,c.height).data).filter(function(v,i){return i%37===0})})()`);
+  await until('whGLReady()', 20000);
+  const a0 = await pix(0) || [], a1 = await pix(1) || [], a0b = await pix(0) || [], a59 = await pix(59.98) || [];
   const dist = (x, y) => x.reduce((s, v, i) => s + Math.abs(v - (y[i] || 0)), 0) / Math.max(1, x.length);
   ok('[flow60] H1 (the river\'s flow) loops with no seam at 60 s: its frame at 59.98 s is far closer to 0 s\'s than 1 s\'s is', a0.length > 100 && dist(a0, a59) < dist(a0, a1) * 0.5 && dist(a0, a59) <= dist(a0, a0b) * 1.5 + 0.1 && dist(a0, a1) > 0.5, { d59: dist(a0, a59), d1: dist(a0, a1), noise: dist(a0, a0b), n: a0.length });
 
   // ---------- [scenes] Ask Azu's console scenes ----------
   const scene = async id => J(`(function(){var i=AGSCENES.findIndex(function(s){return s.id==="${id}"});return agRunScene(i).then(function(r){return r})})()`);
-  for (const [id, re] of [['mm_video', /played/], ['mm_layers', /near/], ['mm_sound', /HRTF/], ['mm_glb', /clip/], ['mm_make', /job card/], ['mm_review', /Animated with AI/]]) {
+  for (const [id, re] of [['mm_video', /played/], ['mm_layers', /near/], ['mm_sound', /HRTF/], ['mm_glb', /clip/], ['mm_make', /job card/], ['mm_review', /Animated with AI/], ['mm_sprite', /cover patch/]]) {
     const r = await scene(id); ok('[scenes] ' + id + ': ' + (r && r.note || ''), !!r && r.ok && re.test(r.note), r && { note: r.note, ans: r.answer });
   }
 

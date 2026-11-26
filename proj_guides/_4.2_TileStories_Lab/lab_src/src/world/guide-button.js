@@ -37,9 +37,7 @@ function gbClear(){var w=ph.querySelector(".gbtn-wrap:not(.intour)");
    tap on a marker always reaches its place. Again each time the wall moves (camPaint.after). Unity: the guide button's anchor rule over
    the markers' screen rects (the same check, run on the camera's move) */
 function gbAvoid(){var w=ph.querySelector(".gbtn-wrap:not(.intour)");if(!w)return;var base=D.guide.gbSide==="right",btn=w.querySelector(".gbtn"),az=w.querySelector(".azfab");w.classList.remove("gb-folded");w.classList.toggle("side-right",base);if(az)az.classList.remove("gb-through");G.gb.avoid="";
-  if(ui.stop!=="closed"||!worldOn())return;var r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2),hits=function(el){if(!el)return[];var a=phRect(el),m=4;
-    return D.wall.pois.filter(function(p){if(!scopeShown(p,scopeNow()))return false;var P=worldToScreen(p.pos.x,p.pos.y);return P.x+r>a.l-m&&P.x-r<a.l+a.w+m&&P.y+r>a.t-m&&P.y-r<a.t+a.h+m}).map(function(p){return p.id})
-      .concat((WORLD.labels||[]).filter(function(L){var b=L.box,s0=b&&worldToScreen(b.x,b.y),s1=b&&worldToScreen(b.x+b.w,b.y+b.h);return b&&s1.x>a.l&&s0.x<a.l+a.w&&s1.y>a.t&&s0.y<a.t+a.h}).map(function(L){return L.p?L.p.id:""}))};
+  if(ui.stop!=="closed"||!worldOn())return;var hits=function(el){return el?worldPlacesUnder(phRect(el),4):[]};
   // the ✦: its label folds, then it takes the other side; Azu beside it lets a tap through where he stands over a place
   var h=hits(btn);if(h.length){w.classList.add("gb-folded");G.gb.avoid="folded:"+h.join(",");h=hits(btn);if(h.length){w.classList.toggle("side-right",!base);G.gb.avoid="side:"+h.join(",")}}
   var ha=hits(az);if(ha.length){az.classList.add("gb-through");G.gb.avoid=(G.gb.avoid?G.gb.avoid+" · ":"")+"through:"+ha.join(",")}}

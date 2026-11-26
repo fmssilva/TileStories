@@ -29,7 +29,7 @@ var MEDIA_ROLES=[["","(none)"],["living","Living panel"],["repaint","Repaint"],[
 /* how a record was made (make.how): its AI record follows (mediaAi) */
 var MEDIA_HOW=[["upload","Upload"],["generate","Generate (AI)"],["blender","Blender"],["code","Code"],["capture","Capture"],["stock","Stock"]];
 /* the rights of a record's inputs (study §4.5 rule 2: a provider is offered only for inputs whose rights allow it; unknown blocks uploads) */
-var MEDIA_RIGHTS=[["own","Our own"],["pd","Public domain"],["open","An open licence (credited)"],["partner","A partner, with written leave"],["unknown","Unknown"]];
+var MEDIA_RIGHTS=[["own","Our own"],["pd","Public domain"],["open","An open licence (credited)"],["prototype","An open licence, for the prototype only (credited)"],["partner","A partner, with written leave"],["unknown","Unknown"]];
 /* the kinds that play on the wall in place of a code look: a moving file of these needs its code twin (the ladder's second rung) */
 var MEDIA_TWIN_KINDS=["video","layers","sprite"];
 var MEDIA_REVIEW=[["draft","Draft"],["review","In review"],["approved","Approved"]];
@@ -105,41 +105,60 @@ D.media=[
      the Lab's photo). H2: the roofline's fall in Blender, as a stacked-alpha video (its 180 x 180 px window) and as a GLB with its clip
      "fall" (cm on the wall, its origin the Roofline box's centre). H3: the palace in four depth layers with the grout as one overlay
      that never moves, the carriage's four-frame cycle with its cover patch. Drafts until the developer approves them (5.1): until then
-     their uses play the code. H1 is a code look (core/effects.js wl_flow_sky, wl_flow_river): no file, no record */
-  mRec({id:"h2_fall_video",kind:"video",role:"effect",name:"The roofline falls (Blender, a stacked-alpha video, 2.5 s)",file:"hero/H2/roofline_fall_stacked.mp4",size:572514,home:"_wall",tier:"full",review:"draft",moves:true,still:"media:h2_fall_still",
-    files:{lab:"hero/H2/roofline_fall_stacked.mp4",unity:"hero/H2/roofline_fall_stacked.mp4"},format:{codec:"h264-stacked-alpha",w:720,h:720,fps:30,s:2.5,loop:"once",first_motion_s:0.2},
-    fits:{wall:"lisbon_1755",box:[341,287.5,431,377.5],frame0:false,feather_cm:0,grout:false,palette:"",cover:"code"},fallback:"scene:quake1755.fall",
+     their uses play the code. H1 is a code look (core/effects.js wl_flow_sky, wl_flow_river): no file, no record.
+     Round P9.4 (call 117): approved by the developer: H2's GLB (the fall track's default, world/wall-moments.js) and its still, H3's
+     layers (no AI label: Depth Anything set the depths only, it made no pixel, call 117 d) and the carriage with its still; H2's video
+     stays a Draft, the fall track's other choice. Every record made from the CC BY-SA photos is "prototype" (call 117 b: an open
+     licence, for the prototype only, credited): the Lab's publish carries it, a shipped app's build refuses it (mediaProblems' stage).
+     H2 re-exported (the asset maker, P9.4): the clip 3.27 s (98 frames; still from frame 92, 3.03 s), its own cover patch (RGBA, the
+     panel's houses one tile row up, Poisson-blended round the roofline's box, from the shards' first motion) in place of the code's */
+  mRec({id:"h2_fall_video",kind:"video",role:"effect",name:"The roofline falls (Blender, a stacked-alpha video, 3.3 s)",file:"hero/H2/roofline_fall_stacked.mp4",size:570741,home:"_wall",tier:"full",review:"draft",moves:true,still:"media:h2_fall_still",
+    files:{lab:"hero/H2/roofline_fall_stacked.mp4",unity:"hero/H2/roofline_fall_stacked.mp4"},format:{codec:"h264-stacked-alpha",w:720,h:720,fps:30,s:3.267,loop:"once",first_motion_s:0.2,still_from_s:3.03},
+    fits:{wall:"lisbon_1755",box:[341,287.5,431,377.5],frame0:false,feather_cm:0,grout:false,palette:"",cover:{file:"hero/H2/roofline_cover_patch.png",box:[356,294,416,318]}},fallback:"scene:quake1755.fall",
     make:{how:"blender",tool:"Blender 5.2.3 by script (Cell Fracture 0.2.1, Bullet rigid bodies, Cycles; ffmpeg stacked alpha)",model:"",version:"5.2.3",inputs:["media:wall_source_commons"],when:"2026-11",
-      steps:["the Roofline crop of the registered photo, upscaled 4x","a slab fractured into 40 tile-sized cells, rigid bodies, the top row stiff","baked to keyframes by hand, the painted faces kept to the viewer","an orthographic camera on the wall, film transparent, stacked alpha"]},inputRights:"open",
+      steps:["the Roofline crop of the registered photo, upscaled 4x","a slab fractured into 40 tile-sized cells, rigid bodies, the top row stiff","baked to keyframes by hand, the painted faces kept to the viewer","an orthographic camera on the wall, film transparent, stacked alpha"]},inputRights:"prototype",
     source:{by:"TileStories, from Vitor Oliveira's photo (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"),evidence:{kind:"reconstruction",sure:"medium",how:T("The palace's roofline falling on 1 November 1755, simulated tile by tile from the panel's own picture: it shows the story, it was not measured.","O telhado do paço a cair a 1 de novembro de 1755, simulado azulejo a azulejo a partir da própria imagem do painel: mostra a história, não foi medido.")}}),
-  mRec({id:"h2_fall_glb",kind:"model",role:"effect",name:"The roofline falls (Blender, a GLB with its clip)",file:"hero/H2/roofline_fall.glb",size:250256,home:"_wall",tier:"full",review:"draft",moves:true,still:"media:h2_fall_still",
-    files:{lab:"hero/H2/roofline_fall.glb",unity:"hero/H2/roofline_fall.glb"},format:{clip:"fall",s:2.5,first_motion_s:0.2},
-    fits:{wall:"lisbon_1755",box:[341,287.5,431,377.5],origin:[386,306],units:"cm",frame0:false,cover:"code"},
+  mRec({id:"h2_fall_glb",kind:"model",role:"effect",name:"The roofline falls (Blender, a GLB with its clip)",file:"hero/H2/roofline_fall.glb",size:277484,home:"_wall",tier:"full",review:"approved",moves:true,still:"media:h2_fall_still",
+    files:{lab:"hero/H2/roofline_fall.glb",unity:"hero/H2/roofline_fall.glb"},format:{clip:"fall",s:3.267,first_motion_s:0.2,still_from_s:3.03},
+    fits:{wall:"lisbon_1755",box:[341,287.5,431,377.5],origin:[386,306],units:"cm",frame0:false,cover:{file:"hero/H2/roofline_cover_patch.png",box:[356,294,416,318]}},
     make:{how:"blender",tool:"Blender 5.2.3 by script (Cell Fracture 0.2.1, Bullet rigid bodies; the glTF exporter, unlit materials)",model:"",version:"5.2.3",inputs:["media:wall_source_commons"],when:"2026-11",
-      steps:["the slab fractured into 40 cells, rigid bodies","baked to keyframes by hand","40 per-node clips merged into one clip, fall"]},inputRights:"open",
+      steps:["the slab fractured into 40 cells, rigid bodies","baked to keyframes by hand","40 per-node clips merged into one clip, fall"]},inputRights:"prototype",
     source:{by:"TileStories, from Vitor Oliveira's photo (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"),evidence:{kind:"reconstruction",sure:"medium",how:T("The palace's roofline falling on 1 November 1755, simulated tile by tile from the panel's own picture: it shows the story, it was not measured.","O telhado do paço a cair a 1 de novembro de 1755, simulado azulejo a azulejo a partir da própria imagem do painel: mostra a história, não foi medido.")}}),
-  mRec({id:"h3_palace_layers",kind:"layers",role:"layer",name:"The palace front in four depth layers",file:"hero/H3/layer_0_sky.png",size:4544993,home:"pois/ribeira_palace",tier:"full",review:"draft",moves:false,
+  mRec({id:"h3_palace_layers",kind:"layers",role:"layer",name:"The palace front in four depth layers",file:"hero/H3/layer_0_sky.png",size:4544993,home:"pois/ribeira_palace",tier:"full",review:"approved",moves:false,
     files:{lab:[{file:"hero/H3/layer_0_sky.png",cm:0,box:[280,100,500,441.5]},{file:"hero/H3/layer_1_far_city.png",cm:1.2,box:[280,109,500,329]},{file:"hero/H3/layer_2_palace.png",cm:2.6,box:[280,298,500,362]},{file:"hero/H3/layer_3_quay.png",cm:4,box:[280,342,500,441.5]}],
       grout:{file:"hero/H3/grout_overlay.png",box:[280,100,500,441.5]}},format:{layers:4,cm:[0,1.2,2.6,4]},
     fits:{wall:"lisbon_1755",box:[280,100,500,441.5],frame0:true,feather_cm:3},
     make:{how:"code",tool:"OpenCV and hand cuts (hero/scripts/h3_layers.py); the depths set by Depth Anything V2 Small (an analysis model: it made no pixel)",version:"2026-11",inputs:["media:wall_source_commons"],when:"2026-11",
-      steps:["the tile grid traced and taken out (OpenCV inpainting), back as one overlay that never moves","depths by band from Depth Anything V2 Small: 0, 1.2, 2.6, 4 cm","hand cuts along the roofs","the holes behind each layer mirrored and inpainted"]},inputRights:"open",
+      steps:["the tile grid traced and taken out (OpenCV inpainting), back as one overlay that never moves","depths by band from Depth Anything V2 Small: 0, 1.2, 2.6, 4 cm","hand cuts along the roofs","the holes behind each layer mirrored and inpainted"]},inputRights:"prototype",
     source:{by:"TileStories, from Vitor Oliveira's photo (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
-  mRec({id:"h3_carriage_cycle",kind:"sprite",role:"cutout",name:"The carriage's cycle (4 frames, a sprite sheet)",file:"hero/H3/carriage_sheet.png",size:126040,home:"_wall",tier:"full",review:"draft",moves:true,still:"media:h3_carriage_still",
+  mRec({id:"h3_carriage_cycle",kind:"sprite",role:"cutout",name:"The carriage's cycle (4 frames, a sprite sheet)",file:"hero/H3/carriage_sheet.png",size:126040,home:"_wall",tier:"full",review:"approved",moves:true,still:"media:h3_carriage_still",
     files:{lab:"hero/H3/carriage_sheet.png"},format:{frames:4,fps:8,w:164,h:77,facing:"left"},fits:{wall:"lisbon_1755",box:[22.25,332.75,63.25,352],frame0:true,cover:{file:"hero/H3/carriage_cover.png",box:[22.25,332.75,63.25,352]}},fallback:"look:wl_carriage",
-    make:{how:"code",tool:"a hand cut-out and four hand warps (hero/scripts/h3_carriage.py)",version:"2026-11",inputs:["media:wall_source_commons"],when:"2026-11",steps:["cut from the registered photo with a hand polygon","four hand warps: the coach rocks, the legs swing, the head nods, the wheels turn","its place inpainted as a cover patch"]},inputRights:"open",
+    make:{how:"code",tool:"a hand cut-out and four hand warps (hero/scripts/h3_carriage.py)",version:"2026-11",inputs:["media:wall_source_commons"],when:"2026-11",steps:["cut from the registered photo with a hand polygon","four hand warps: the coach rocks, the legs swing, the head nods, the wheels turn","its place inpainted as a cover patch"]},inputRights:"prototype",
     source:{by:"TileStories, from Vitor Oliveira's photo (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(50043934777).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
+  /* round P9.4 (call 117, the asset maker's hero/H2c/READY.json): the quake's cracks as an asset, a crack mask over the whole wall (its
+     colour and coverage: a dark core, a light chipped-glaze edge on the lit side, a faint shadow, the chips) with its reveal map (each
+     pixel the time its nearest crack appears, 0 the palace, 1 the last: linear data); played by the scene's cracks part, its progress
+     eased; Fun stops at 0.35 (the palace's part of the wall). Drawn by code (Python by script, no AI; only the joints measured on the
+     Lab photo): our own. Its still is itself, fully revealed. Its code twin the scene's hairlines (world/wall-scene.js). Played by the
+     brief (P9.4 B): the developer's look at the print confirms it */
+  mRec({id:"h2c_cracks",kind:"picture",role:"mask",name:"The quake's cracks (a crack mask and its reveal map)",file:"hero/H2c/crack_mask_2x.png",size:425690,home:"_wall",tier:"full",review:"approved",moves:true,still:"media:h2c_cracks",
+    files:{lab:"hero/H2c/crack_mask_2x.png",reveal:"hero/H2c/crack_reveal_2x.png",unity:"hero/H2c/crack_mask_2x.png"},format:{w:2560,h:1766,px_per_unit:4,reveal:"time",soft:0.015,ease:"out2",fun_k:0.35},
+    fits:{wall:"lisbon_1755",box:[0,0,640,441.5],frame0:false},fallback:"scene:quake1755.cracks",
+    make:{how:"code",tool:"Python (numpy, OpenCV) by script (hero/scripts/h2c_cracks.py, seeded)",version:"2026-11",inputs:[],when:"2026-11",
+      steps:["the joints fitted on the wall's photo (their places only, no pixel)","a seeded network out from the palace along the joints, cracks across the glaze, chips","rendered at 4 px a Lab px: the core, the lit edge, the shadow; the reveal map the nearest crack's time"]},inputRights:"own",
+    source:{by:"TileStories",from:"the project",url:""},licence:"The project's own",credit:T("TileStories","TileStories"),
+    evidence:{kind:"reconstruction",sure:"low",how:T("The cracks of 1 November 1755 drawn along the tiles' joints and across the glaze to tell the story: where each one ran is not known.","As fendas de 1 de novembro de 1755 desenhadas pelas juntas dos azulejos e pelo vidrado para contar a história: não se sabe por onde correu cada uma.")}}),
   /* the stills (D8: every moving record has one): the fall's end, the shards at rest on the street; the carriage's cut-out at rest */
-  mRec({id:"h2_fall_still",kind:"picture",name:"The roofline fallen (H2's still: the shards at rest)",file:"hero/H2/roofline_fall_end.png",size:256442,home:"_wall",tier:"full",review:"draft",caption:T("The palace's roofline fallen, its tiles on the street","O telhado do paço caído, os azulejos na rua"),
-    make:{how:"blender",tool:"Blender 5.2.3 (the fall's last frame)",when:"2026-11"},inputRights:"open",source:{by:"TileStories, from Vitor Oliveira's photo",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",
+  mRec({id:"h2_fall_still",kind:"picture",name:"The roofline fallen (H2's still: the shards at rest)",file:"hero/H2/roofline_fall_end.png",size:230293,home:"_wall",tier:"full",review:"approved",caption:T("The palace's roofline fallen, its tiles on the street","O telhado do paço caído, os azulejos na rua"),
+    make:{how:"blender",tool:"Blender 5.2.3 (the fall's last frame)",when:"2026-11"},inputRights:"prototype",source:{by:"TileStories, from Vitor Oliveira's photo",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",
     credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons"),evidence:{kind:"reconstruction",sure:"medium",how:T("The roofline after its fall in the simulation: it shows the story, it was not measured.","O telhado depois da queda na simulação: mostra a história, não foi medido.")}}),
-  mRec({id:"h3_carriage_still",kind:"picture",name:"The carriage at rest (H3's still: its cut-out)",file:"hero/H3/carriage_cutout.png",size:31811,home:"_wall",tier:"full",review:"draft",caption:T("A carriage on the quay, from the panel","Uma carruagem no cais, do painel"),
-    make:{how:"code",tool:"a hand cut-out (hero/scripts/h3_carriage.py)",when:"2026-11"},inputRights:"open",source:{by:"TileStories, from Vitor Oliveira's photo",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(50043934777).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",
+  mRec({id:"h3_carriage_still",kind:"picture",name:"The carriage at rest (H3's still: its cut-out)",file:"hero/H3/carriage_cutout.png",size:31811,home:"_wall",tier:"full",review:"approved",caption:T("A carriage on the quay, from the panel","Uma carruagem no cais, do painel"),
+    make:{how:"code",tool:"a hand cut-out (hero/scripts/h3_carriage.py)",when:"2026-11"},inputRights:"prototype",source:{by:"TileStories, from Vitor Oliveira's photo",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(50043934777).jpg"},licence:"The project's own, from a CC BY-SA 2.0 photo (credited)",
     credit:T("TileStories · photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","TileStories · foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
   /* the generation source (call 115 d): the high-resolution photo of the Grande Panorama on Wikimedia Commons (the asset maker's
      source/SOURCE.json), registered to the wall's Lab photo; no file in the Lab (the Architect's runner holds it). Its licence is CC BY-SA
      2.0 (credited; EU DSM Art. 14 may leave a faithful photo of a public-domain work free: a question for the developer) */
-  mRec({id:"wall_source_commons",kind:"picture",name:"The Grande Panorama de Lisboa, high resolution (the generation source)",file:"",size:0,home:"_wall",tier:"none",review:"approved",inputRights:"open",
+  mRec({id:"wall_source_commons",kind:"picture",name:"The Grande Panorama de Lisboa, high resolution (the generation source)",file:"",size:0,home:"_wall",tier:"none",review:"approved",inputRights:"prototype",
     source:{by:"Vitor Oliveira (Flickr: Portuguese_eyes)",from:"Wikimedia Commons",url:COMMONS+"Museu_do_Azulejo_-_Lisboa_-_Portugal_(51193736496).jpg"},licence:"CC BY-SA 2.0",credit:T("Photo: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons","Foto: Vitor Oliveira, CC BY-SA 2.0, via Wikimedia Commons")}),
   /* the hosts' fixtures (tools/fixtures.js, assets/fixtures/; the Lab's own, never shipped): each host is tested with its fixture, so the
      hosts never wait on the hero assets */
@@ -148,7 +167,7 @@ D.media=[
   mRec({id:"fx_palace_layers",kind:"layers",role:"layer",name:"The palace in two layers (a fixture)",file:"assets/fixtures/palace_far.png",size:394972,home:"pois/ribeira_palace",tier:"none",review:"draft",moves:false,
     files:{lab:[{file:"assets/fixtures/palace_far.png",cm:1},{file:"assets/fixtures/palace_near.png",cm:4}]},format:{layers:2,cm:[1,4]},fits:{wall:"lisbon_1755",box:[280,280,500,390],frame0:true,feather_cm:1},make:{how:"code",tool:"tools/fixtures.js (a fixture)",when:"2026-11"},source:{by:"",from:"the Lab",url:""},licence:"A fixture: never shipped"}),
   mRec({id:"fx_carriage_cycle",kind:"sprite",role:"cutout",name:"The carriage's cycle (a fixture, 3 frames)",file:"assets/fixtures/carriage_cycle.png",size:38606,home:"_wall",tier:"none",review:"draft",moves:true,
-    files:{lab:"assets/fixtures/carriage_cycle.png"},format:{frames:3,fps:6,w:100,h:45},fits:{wall:"lisbon_1755",box:[20,330,70,352.5],frame0:true},fallback:"look:wl_carriage",make:{how:"code",tool:"tools/fixtures.js (a fixture)",when:"2026-11"},source:{by:"",from:"the Lab",url:""},licence:"A fixture: never shipped"}),
+    files:{lab:"assets/fixtures/carriage_cycle.png"},format:{frames:3,fps:6,w:100,h:45},fits:{wall:"lisbon_1755",box:[20,330,70,352.5],frame0:true,cover:{file:"assets/fixtures/carriage_cover.png",box:[20,330,70,352.5]}},fallback:"look:wl_carriage",make:{how:"code",tool:"tools/fixtures.js (a fixture)",when:"2026-11"},source:{by:"",from:"the Lab",url:""},licence:"A fixture: never shipped"}),
   mRec({id:"fx_quay_living",kind:"video",role:"living",name:"The quay, living (a fixture, 2 s)",file:"assets/fixtures/quay_living_2s.mp4",size:118435,home:"pois/ribeira_palace",tier:"none",review:"draft",moves:true,
     files:{lab:"assets/fixtures/quay_living_2s.mp4"},format:{codec:"h264-stacked-alpha",w:420,h:124,fps:24,s:2,loop:"pingpong"},
     fits:{wall:"lisbon_1755",box:[190,380,400,441.5],frame0:true,feather_cm:2,grout:true,palette:"panel"},fallback:"look:wl_flow_river",
@@ -162,6 +181,10 @@ function mediaSrc(ref){var r=mediaRec(ref);return r?mediaUrl(r):""}
    published page) */
 function mediaUrl(r){return mediaFileUrl(r&&r.file||"")}
 function mediaFileUrl(f){return/^hero\//.test(f)&&typeof labLocal==="function"&&labLocal()?"../"+f:f}
+/* every file a record names (its file, its files per target for the Lab: one or a list of layers, the layers' grout, its cover patch),
+   once each, for the records given (all by default): what a publish carries beside the page (tools/publish.py via media_check --files) */
+function mediaRecFiles(recs){var out=[],add=function(f){if(typeof f==="string"&&f&&out.indexOf(f)<0)out.push(f)};(recs||D.media).forEach(function(r){add(r.file);var F=r.files||{},C=(r.fits||{}).cover;
+  if(Array.isArray(F.lab))F.lab.forEach(function(l){add(l&&l.file)});else add(F.lab);if(F.grout)add(F.grout.file);add(F.reveal);if(C&&typeof C==="object")add(C.file)});return out}
 /* a record's credit as the visitor reads it: its words in the visitor's language (Anonymous / Anónimo), "" for none. Every reader on the
    phone (the Media frame, the gallery, the viewer, How we know) takes it here, never a block of its own */
 function mediaCredit(r){return r&&r.credit?L(r.credit):""}
@@ -181,18 +204,28 @@ function mediaLabel(r){var rec=r&&r.evidence&&r.evidence.kind==="reconstruction"
 function mediaIsRecon(r){return!!r&&r.evidence&&r.evidence.kind==="reconstruction"}
 /* a word with no text in any language (a completeness check over every cell, like the scope's empty list: never a reader) */
 function mediaWordBlank(w){return!w||Object.keys(w).every(function(k){return!String(w[k]||"").trim()})}
+/* a record for the prototype only (call 117 b): its own inputs' rights say so, or a record it was made from does (an input named
+   media:<id> in its make.inputs) */
+function mediaProtoOnly(r){if(!r)return false;if(r.inputRights==="prototype")return true;return((r.make||{}).inputs||[]).some(function(i){var q=mediaRec(i);return!!q&&q!==r&&q.inputRights==="prototype"})}
 /* the problems that keep a record from visitors: in a pack (a path a visitor can reach) but not approved; moving with no still; made by
    AI from inputs whose rights are unknown; a moving wall file (video, layers, sprite) with no code twin; a reconstruction with no How we
-   know; a box outside the wall (plane: the wall's units, D.wall.plane). Returns [{id, name, what: "approval" | "still" | "rights" |
-   "twin" | "how" | "box", line}] ([] = ready) */
-function mediaProblems(recs,plane){var out=[],pl=plane||(typeof D!=="undefined"&&D.wall&&D.wall.plane)||null;(recs||D.media).forEach(function(r){if(r.tier==="none")return;
+   know; a box outside the wall (plane: the wall's units, D.wall.plane); for a shipped app (stage "shipped": python build.py
+   --published), a record for the prototype only (call 117 b). Returns [{id, name, what: "approval" | "still" | "rights" | "twin" |
+   "how" | "box" | "prototype", line}] ([] = ready) */
+function mediaProblems(recs,plane,stage){var out=[],pl=plane||(typeof D!=="undefined"&&D.wall&&D.wall.plane)||null;(recs||D.media).forEach(function(r){if(r.tier==="none")return;
   var add=function(what,line){out.push({id:r.id,name:r.name,what:what,line:r.name+": "+line})};
   if(r.review!=="approved")add("approval",(MEDIA_REVIEW.filter(function(x){return x[0]===r.review})[0]||["","not reviewed"])[1]+", not approved");
   if(r.moves&&!mediaRec(r.still))add("still","it moves, and has no still");
   if(mediaAi(r).used&&r.inputRights==="unknown")add("rights","made by AI from inputs whose rights are unknown");
   if(r.moves&&MEDIA_TWIN_KINDS.indexOf(r.kind)>=0&&!r.fallback)add("twin","it moves on the wall and has no code twin");
   if(mediaIsRecon(r)&&mediaWordBlank(r.evidence.how))add("how","a reconstruction with no How we know");
-  var b=r.fits&&r.fits.box;if(b&&pl&&(b[0]<0||b[1]<0||b[2]>pl.w||b[3]>pl.h||b[2]<=b[0]||b[3]<=b[1]))add("box","its box lies outside the wall")});return out}
+  var b=r.fits&&r.fits.box;if(b&&pl&&(b[0]<0||b[1]<0||b[2]>pl.w||b[3]>pl.h||b[2]<=b[0]||b[3]<=b[1]))add("box","its box lies outside the wall");
+  if(stage==="shipped"&&mediaProtoOnly(r))add("prototype","made from inputs for the prototype only (an open licence the shipped wall does not use: the museum's own photos replace them)")});return out}
+/* the credits page's lines (Settings › Help and about › About; its contents Library › 5.6): each credit the visitor can meet once, with
+   the records it credits, in the order of the Library: every approved record in a pack with a credit (a Draft plays for no visitor).
+   Returns [{credit: {en, pt, ...}, names: [record names], ids: [record ids]}] */
+function mediaCredits(recs){var out=[],by={};(recs||D.media).forEach(function(r){if(r.tier==="none"||r.review!=="approved"||mediaWordBlank(r.credit))return;var k=JSON.stringify(r.credit);
+  if(!by[k]){by[k]={credit:r.credit,names:[],ids:[]};out.push(by[k])}by[k].names.push(r.name);by[k].ids.push(r.id)});return out}
 /* the pack meter: each tier's size (bytes) and its records */
 function mediaPacks(){var t={};MEDIA_TIERS.forEach(function(x){if(x[0]!=="none")t[x[0]]={size:0,n:0}});D.media.forEach(function(r){if(t[r.tier]){t[r.tier].size+=r.size||0;t[r.tier].n++}});return t}
 /* every use of a record: a walk of the uses' roots (the open point's card, story, hero and gallery; every point's; the wall's terms and

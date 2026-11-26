@@ -245,7 +245,7 @@ D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"
   {id:"ow4",name:"The carriage",look:"wl_carriage",intensity:"normal",media:"media:h3_carriage_cycle",placement:{anchor:"the quay at the left",box:[2,332,64,352],path:[[42.75,352],[2,352]]},cue:"view"}];
 /* 15 (the developer, call 113 d): W's six Wall Life uses (one per template) cost 12, the Ribeira Palace's 3D on the wall (light) 1 and
    its Ships at the quay (medium, played only at a tour step's moment) 2. A scene (world/wall-moments.js) counts its own cost alone, never
-   added to the uses': it suspends the rest while it plays (tools/effects_check.js says each scene's cost). PROPOSED 25 (round P9.3, a
-   question for the developer): the hero tests' uses add 10: the sky (medium 2), the river's Living panel (heavy 4), the palace's depth
+   added to the uses': it suspends the rest while it plays (tools/effects_check.js says each scene's cost). 25 (round P9.3; approved by the
+   developer, call 117 c, for the demo wall: each wall's real budget is tuned later on phones): the hero tests' uses add 10: the sky (medium 2), the river's Living panel (heavy 4), the palace's depth
    layers (medium 2), the carriage (medium 2) */
 D.wall.budget=25;

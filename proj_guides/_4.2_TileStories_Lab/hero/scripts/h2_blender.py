@@ -17,7 +17,7 @@ W, H = (BX1 - BX0) / PXCM, (BY1 - BY0) / PXCM
 T = 0.6                          # slab thickness, cm
 GAP = 0.05                       # the slab stands this far proud of the wall
 GROUND_Y_LAB = 695               # the street under the facade, Lab px
-FPS, F0, F1 = 30, 1, 75          # 2.5 s
+FPS, F0, F1 = 30, 1, 120         # simulated to 4 s; the clip ends at F_END, once every shard is still (round P9.4)
 FRAME = dict(x0=682, y0=575, x1=862, y1=755)   # the render's window, Lab px (square)
 N_X, N_Z = 8, 5                  # 40 seed points
 
@@ -283,15 +283,48 @@ for o in list(rbcol.objects):
 if sc.rigidbody_world:
     with bpy.context.temp_override(scene=sc):
         bpy.ops.rigidbody.world_remove()
+poses = {}
 for o in shards:
-    o.animation_data_clear()
-    o.rotation_mode = 'QUATERNION'
-    for k, f in enumerate(range(F0, F1 + 1)):
+    P = []
+    for k in range(F1 - F0 + 1):
         loc, rot, scl = track[o.name][k].decompose()
         # keep the painted face toward the viewer: the spin in the wall's plane (twist about Y) is kept whole,
         # the tilt out of the plane (swing) is eased to TILT_KEEP of the simulated angle
         swing, tw = rot.to_swing_twist('Y')
         rot = Quaternion(swing.axis, swing.angle * TILT_KEEP) @ Quaternion((0, 1, 0), tw) if swing.angle > 1e-6 else Quaternion((0, 1, 0), tw)
+        P.append((loc.copy(), rot.copy()))
+    poses[o.name] = P
+# the settle (round P9.4): once a shard is down on the street and barely moving (creeping, rocking), its last motion eases out to
+# rest over a few frames and it holds still; the clip ends when the last shard is still (F_END), so nothing settles on the last frame
+gz_street = lab2bl(0, GROUND_Y_LAB)[1]
+def dq(qa, qb):
+    d = qb @ qa.inverted()
+    if d.w < 0: d.negate()
+    return d
+settle = {}
+for o in shards:
+    P = poses[o.name]; rel = o.get("release", F0) - F0; ff = None
+    for k in range(rel + 8, len(P) - 6):
+        if P[k][0].z > gz_street + 3.5: continue
+        if all((P[g + 1][0] - P[g][0]).length < 0.14 and dq(P[g][1], P[g + 1][1]).angle < 0.3 for g in range(k, k + 5)):
+            ff = k; break
+    if ff is None:
+        ff = len(P) - 13; print("NO SETTLE", o.name, "forced at frame", F0 + ff)
+    v = P[ff][0] - P[ff - 1][0]; d = dq(P[ff - 1][1], P[ff][1])
+    acc = 0.0
+    for k in range(ff + 1, len(P)):
+        acc += math.exp(-(k - ff) / 2.5) if k - ff <= 10 else 0.0
+        P[k] = (P[ff][0] + v * acc, Quaternion(d.axis, d.angle * acc) @ P[ff][1] if d.angle > 1e-6 else P[ff][1].copy())
+    settle[o.name] = F0 + ff
+F_END = max(F0 + 74, max(settle.values()) + 12)
+F_END = min(F_END, F1)
+sc.frame_end = F_END
+print("settle frames:", sorted(settle.values()), "clip ends at", F_END)
+for o in shards:
+    o.animation_data_clear()
+    o.rotation_mode = 'QUATERNION'
+    for k, f in enumerate(range(F0, F_END + 1)):
+        loc, rot = poses[o.name][k]
         o.location = loc; o.rotation_quaternion = rot
         o.keyframe_insert("location", frame=f)
         o.keyframe_insert("rotation_quaternion", frame=f)
@@ -300,10 +333,10 @@ for o in shards:
     for k in range(1, len(tr)):
         if (tr[k] - tr[k - 1]).length > 1.5:
             print("JUMP", o.name, "frame", F0 + k, "dist %.2f" % (tr[k] - tr[k - 1]).length, "release", o.get("release")); break
-print("baked to keyframes:", len(shards), "objects x", F1 - F0 + 1, "frames")
+print("baked to keyframes:", len(shards), "objects x", F_END - F0 + 1, "frames")
 
 # end-state stats
-sc.frame_set(F1)
+sc.frame_set(F_END)
 end = [(o.name, round(o.matrix_world.translation.z, 2)) for o in shards]
 fallen = sum(1 for o in shards if o.matrix_world.translation.z < -H)
 print("fallen below the box at the end:", fallen, "of", len(shards))
@@ -341,7 +374,7 @@ sc.world = bpy.data.worlds.new("w")
 
 info = dict(shards=len(shards), fallen_at_end=fallen, release_frames={o.name: o.get("release") for o in shards},
             top_row=[o.name for o in top], frame_window_lab_px=FRAME, box_lab_px=dict(x0=BX0, y0=BY0, x1=BX1, y1=BY1),
-            px_per_lab_px=720 / (FRAME["x1"] - FRAME["x0"]), fps=FPS, frames=F1 - F0 + 1)
+            px_per_lab_px=720 / (FRAME["x1"] - FRAME["x0"]), fps=FPS, frames=F_END - F0 + 1, settle_frames=settle)
 json.dump(info, open(os.path.join(WORK, "sim_info.json"), "w"), indent=1)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(WORK, "h2_fall.blend"))
 

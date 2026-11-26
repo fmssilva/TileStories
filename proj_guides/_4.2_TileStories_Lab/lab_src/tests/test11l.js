@@ -41,6 +41,9 @@
 //   part with the tree's): the views, the theme classes and the mascot sign as before; three named changes only: the Wall Life looks
 //   (#looks: the Living panel, the flow looks, depth layers, a sound, the carriage), the Library's hero and fixture records (#media, the
 //   Ready line) and the wall's and the palace's new uses with the palace's part palace_front (#world).
+//   Recorded again in P9.4 on its tree (calls 116-117), over P9.3's base (a copy of 1b961be, compared part by part the same way): two
+//   named changes only: Settings' About opens the credits page (#faces: its link's data-vhelp="credits", 21 characters) and the
+//   Library's records (#media: the heroes approved, H2c's cracks, the photos' records for the prototype only, the Ready line).
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');

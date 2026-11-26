@@ -229,6 +229,13 @@ function wallLabelBand(e){var M=6,top=M,bot=e.H-M,sr=ph.querySelector(".mainc .m
   if(sr)top=Math.max(top,sr.offsetTop+sr.offsetHeight+M);if(br)bot=Math.min(bot,br.offsetTop-M);
   return{x0:(M-e.g.ox)/e.sc,x1:(e.W-M-e.g.ox)/e.sc,y0:(top-e.g.oy)/e.sc,y1:(bot-e.g.oy)/e.sc}}
 /* every label of the frame, placed (D.wall.displacement), then drawn, with its leader line when it moved */
+/* the places a phone rect covers (round P9.4, one rule for every chrome that keeps off the places: the ✦ and Azu, world/guide-button.js;
+   a playing file's label, world/wall-hosts.js): a shown place's marker (a touch target round its point) or its name as placed this frame
+   (WORLD.placed, in the phone's px). a = {l, t, w, h} (phRect), m the gap kept (px). Returns the places' ids, each once. Unity: the same
+   check over the markers' and labels' screen rects (MarkerOverlapResolver's output) */
+function worldPlacesUnder(a,m){m=m==null?4:m;var r=Math.max(22,(parseFloat(themeVar("--ts-touch-target"))||44)/2),out=[];
+  D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;var P=worldToScreen(p.pos.x,p.pos.y);if(P.x+r>a.l-m&&P.x-r<a.l+a.w+m&&P.y+r>a.t-m&&P.y-r<a.t+a.h+m&&out.indexOf(p.id)<0)out.push(p.id)});
+  (WORLD.placed||[]).forEach(function(L){if(L.hidden)return;if(L.x+L.w>a.l-m&&L.x<a.l+a.w+m&&L.y+L.h>a.t-m&&L.y<a.t+a.h+m&&out.indexOf(L.id)<0)out.push(L.id)});return out}
 function wallLabelsDraw(e){var L0=WORLD.labels;WORLD.labels=[];WORLD.placed=[];if(!L0.length)return;var o=D.wall.displacement,u=1/e.sc,c=e.ctx,C=worldColours();
   var items=L0.map(function(q,i){var lv=q.p?placeLevel(q.p):null;return{id:q.p?q.p.id:"l"+i,x:q.box.x,y:q.box.y,w:q.box.w,h:q.box.h,ax:q.p?q.p.pos.x:q.box.x,ay:q.p?q.p.pos.y:q.box.y,r:q.P.size_pt/2*q.k,pri:lv?D.wall.levels.indexOf(lv):9}});
   var obs=items.filter(function(it,i){return L0[i].p&&placePresence(L0[i].p)!=="region"}).map(function(it){return{id:it.id,x:it.ax,y:it.ay,r:it.r}}).concat(modelWallBoxes());

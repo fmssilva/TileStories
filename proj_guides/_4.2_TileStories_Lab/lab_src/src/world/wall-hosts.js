@@ -16,6 +16,9 @@
      the screen's middle, its distance from the camera's zoom); silent when the visitor's Sounds is Off or the tour is muted (and says
      so), low at Calm, kept under Reduce Motion (a sound is not motion). Unity: AudioSource (spatialBlend 1) + Steam Audio.
    - A figure passing takes a sprite sheet (its frames at its fps along the path), its code sprite the twin.
+   - A mask with its reveal map (round P9.4, H2c: the quake's cracks): the mask's colour over the wall where the reveal map's time is
+     within the progress k (alpha = mask.a * clamp((k - r) / soft + 1, 0, 1)), through the stage's WebGL over the part of the wall on the
+     screen. Unity: a transparent unlit Shader Graph on a quad over the wall (_Progress from the WallScene Timeline's track).
    - The visitor's label: a file that plays shows its label over its box (Animated with AI, or Reconstruction), its tap How we know.
    The Editor's review (media/make.js) plays a take that is not approved yet on its use (ui.mkReview: the ladder's preview). */
 
@@ -61,6 +64,12 @@ var WH_FS_COMMON="uniform sampler2D uWall;uniform vec4 uBox;uniform vec2 uPl;uni
   "float feather(vec2 p){float d=min(min(p.x-uBox.x,uBox.z-p.x),min(p.y-uBox.y,uBox.w-p.y));return uFeather>0.0?smoothstep(0.0,uFeather,d):1.0;}";
 var WH_FS_VIDEO=WH_FS_COMMON+"uniform sampler2D uMap;void main(){vec2 p=wpt();vec3 c=texture2D(uMap,vec2(vUv.x,0.5+0.5*vUv.y)).rgb;float a=texture2D(uMap,vec2(vUv.x,0.5*vUv.y)).r;"+
   "c=palLock(c);a*=feather(p)*uMix*(1.0-uGrout*grout(p));c=linearToOutputTexel(vec4(c,1.0)).rgb;gl_FragColor=vec4(c*a,a);}";
+/* the mask's hairlines kept at least about a pixel on the screen (round P9.4: at the wall's framing a crack is under a mask pixel): the
+   most opaque of five taps over the output pixel's footprint (uFoot, in the texture's uv), the mask sampled without mipmaps */
+var WH_FS_MASK=WH_FS_COMMON+"uniform sampler2D uMap;uniform sampler2D uRev;uniform float uK;uniform float uSoft;uniform vec2 uFoot;"+
+  "vec4 tapMax(vec2 q){vec4 c=texture2D(uMap,q);vec2 d=uFoot*0.35;vec4 t;t=texture2D(uMap,q+vec2(d.x,0.0));if(t.a>c.a)c=t;t=texture2D(uMap,q-vec2(d.x,0.0));if(t.a>c.a)c=t;t=texture2D(uMap,q+vec2(0.0,d.y));if(t.a>c.a)c=t;t=texture2D(uMap,q-vec2(0.0,d.y));if(t.a>c.a)c=t;return c;}"+
+  "void main(){vec2 p=wpt();vec2 q=vec2(p.x/uPl.x,1.0-p.y/uPl.y);vec4 c=tapMax(q);float r=texture2D(uRev,q).r;"+
+  "float a=c.a*clamp((uK-r)/uSoft+1.0,0.0,1.0)*uMix;vec3 o=linearToOutputTexel(vec4(c.rgb,1.0)).rgb;gl_FragColor=vec4(o*a,a);}";
 var WH_FS_FLOW=WH_FS_COMMON+"uniform float uT;uniform float uP;uniform float uAmp;uniform float uField;"+
   "float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float nz(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}"+
   "vec2 flowAt(vec2 p){float a=nz(p*(uField>0.5?0.06:0.025))*6.2832;return uField>0.5?normalize(vec2(1.0,0.0)+vec2(0.45*cos(a),0.18*sin(a))):normalize(vec2(1.0,0.0)+vec2(0.3*cos(a),0.3*sin(a)));}"+
@@ -69,8 +78,8 @@ var WH_FS_FLOW=WH_FS_COMMON+"uniform float uT;uniform float uP;uniform float uAm
 function whGL(){if(WH.gl)return WH.gl;var T=STAGE.T,cam=new T.OrthographicCamera(0,1,1,0,-1,1),geo=new T.PlaneGeometry(1,1);geo.translate(0.5,0.5,0);
   var uni=function(){return{uWall:{value:null},uBox:{value:new T.Vector4()},uPl:{value:new T.Vector2()},uGrid:{value:new T.Vector3()},uGrout:{value:1},uPalK:{value:0.5},uPal:{value:[0,1,2,3,4,5].map(function(){return new T.Vector3()})},uFeather:{value:0},uMix:{value:1}}};
   var mk=function(fs,extra){return new T.ShaderMaterial({uniforms:Object.assign(uni(),extra),vertexShader:WH_VS,fragmentShader:fs,transparent:true,premultipliedAlpha:true,depthTest:false})};
-  var vid=mk(WH_FS_VIDEO,{uMap:{value:null}}),flow=mk(WH_FS_FLOW,{uT:{value:0},uP:{value:6},uAmp:{value:2},uField:{value:0}}),sc=new T.Scene(),mesh=new T.Mesh(geo,vid);sc.add(mesh);
-  WH.gl={T:T,cam:cam,sc:sc,mesh:mesh,vid:vid,flow:flow,cv:{},wall:null,tex:{}};stageTexture(WALLS.lisbon.img()).then(function(t){WH.gl.wall=t;worldKick()});return WH.gl}
+  var mask=mk(WH_FS_MASK,{uMap:{value:null},uRev:{value:null},uK:{value:0},uSoft:{value:0.015},uFoot:{value:new T.Vector2()}}),vid=mk(WH_FS_VIDEO,{uMap:{value:null}}),flow=mk(WH_FS_FLOW,{uT:{value:0},uP:{value:6},uAmp:{value:2},uField:{value:0}}),sc=new T.Scene(),mesh=new T.Mesh(geo,vid);sc.add(mesh);
+  WH.gl={T:T,cam:cam,sc:sc,mesh:mesh,vid:vid,flow:flow,mask:mask,cv:{},wall:null,tex:{},files:{}};stageTexture(WALLS.lisbon.img()).then(function(t){WH.gl.wall=t;worldKick()});return WH.gl}
 /* the GL pass can run: three.js loaded (asked once), the wall's picture a texture; the self-test never loads it */
 function whGLReady(){if(isSelfTest())return false;if(!STAGE.T){stageLib().then(worldKick).catch(function(){});return false}var g=whGL();return!!g.wall}
 /* the shared uniforms: the box, the plane, the grid, the grout, the palette and its lock, the feather, the crossfade */
@@ -109,6 +118,17 @@ function whSideBySide(e,s,now,R){var ts=mkTakes(R.job),b0=ts[0]?whRecBox(ts[0],s
 /* a code twin by its "look:<id>": a flow look drawn on the box (the twin's own Calm form: its resolve) */
 function whTwinDraw(e,s,twin,b,now){var id=/^look:(.+)$/.exec(twin||"");if(!id||!b)return;var r=effectResolve({look:id[1],intensity:s.o.u.intensity});if(!r)return;
   if(r.o.part==="flow")whFlowDraw(e,r,b,now)}
+/* ----- a mask with its reveal map (H2c): its two pictures as textures (the reveal one linear data), drawn at progress k over box b (the
+   wall's part to draw, wall units); returns its state {state, k, drawn} (WH.mask[rec.id]) ----- */
+function whFileTex(f,linear){var G=WH.gl,K=f+(linear?"|lin":"");if(G.files[K])return G.files[K];var E=G.files[K]={tex:null,failed:false};
+  stageTexture(mediaFileUrl(f)).then(function(t){var T=STAGE.T;if(linear)t.colorSpace=T.NoColorSpace;else{t.minFilter=T.LinearFilter;t.generateMipmaps=false}t.needsUpdate=true;E.tex=t;worldKick()}).catch(function(){E.failed=true});return E}
+function whMaskDraw(e,rec,k,b,alpha){WH.mask=WH.mask||{};var M=WH.mask[rec.id]||(WH.mask[rec.id]={state:"loading",k:0,drawn:0});if(!b||b.x1<=b.x0||b.y1<=b.y0)return M;if(!whGLReady()){WORLD.busy=true;return M}
+  var F=rec.files||{},A=whFileTex(F.lab||rec.file,false),R=whFileTex(F.reveal,true);if(A.failed||R.failed){M.state="failed";return M}if(!A.tex||!R.tex){WORLD.busy=true;return M}
+  var G=WH.gl,m=G.mask;m.uniforms.uMap.value=A.tex;m.uniforms.uRev.value=R.tex;m.uniforms.uK.value=k;m.uniforms.uSoft.value=+(rec.format||{}).soft||0.015;whUniforms(m,b,{grout:false,palk:0,feather_cm:0,mix:1});
+  var pl=D.wall.plane,kk=e.sc*e.dpr,cw=Math.max(2,Math.min(768,Math.round((b.x1-b.x0)*kk))),ch=Math.max(2,Math.min(768,Math.round((b.y1-b.y0)*kk)));m.uniforms.uFoot.value.set((b.x1-b.x0)/pl.w/cw,(b.y1-b.y0)/pl.h/ch);
+  whPaint(e,"m:"+rec.id,m,b,alpha);M.state="ready";M.k=Math.round(k*1000)/1000;M.drawn++;WORLD.busy=true;return M}
+/* the part of the wall the world canvas shows (its margins in), within box B: what a whole-wall host draws */
+function whOnScreen(e,B){var k=e.sc,x0=-(e.g.ox+e.m.x)/k,y0=-(e.g.oy+e.m.y)/k,x1=(e.W+e.m.x-e.g.ox)/k,y1=(e.H+e.m.y-e.g.oy)/k;return{x0:Math.max(B.x0,x0),y0:Math.max(B.y0,y0),x1:Math.min(B.x1,x1),y1:Math.min(B.y1,y1)}}
 /* ----- H1: the flow look (its seconds within 60, so the loop has no seam) ----- */
 function lifeFlow(e,s,now){var b=lifeBox(s.o);s.host="code";if(b)whFlowDraw(e,s.r,b,now)}
 function whFlowDraw(e,r,b,now){if(r.fx&&r.fx.form==="still")return;if(!whGLReady()){WORLD.busy=true;return}var G=WH.gl,v=r.o,u=G.flow.uniforms,pl=D.wall.plane;
@@ -164,7 +184,7 @@ function whSheetAgent(c,s,sz,still){var rec=whRec(s.o);if(!rec||rec.kind!=="spri
 /* the sheet's cover patch (its place on the wall with the figure taken out) under the moving figure, at its alpha: the figure is never
    seen twice, and at the run's ends the painted one crossfades back */
 function whSheetCover(e,s,a){var rec=whRec(s.o),cv=rec&&rec.kind==="sprite"&&rec.fits&&rec.fits.cover;if(!cv||!cv.file||(WH.rung[s.o.u.id]||{}).rung!=="file")return;var I=whImg(cv.file);if(!I.ok)return;var b=cv.box,c=e.ctx;
-  c.save();c.globalAlpha=a;c.drawImage(I.im,b[0],b[1],b[2]-b[0],b[3]-b[1]);c.restore()}
+  c.save();c.globalAlpha=a;c.drawImage(I.im,b[0],b[1],b[2]-b[0],b[3]-b[1]);c.restore();WH.cover=WH.cover||{};WH.cover[s.o.u.id]={rec:rec.id,a:Math.round(a*100)/100,frame:WH.frame}}
 /* ----- each frame: the rung of each host, the videos and sounds not drawn this frame paused / stopped, the labels placed ----- */
 function lifeHostsFrame(e,layer){if(layer==="under"){WH.frame++;WH.labels={};return}
   Object.keys(WH.v).forEach(function(k){var V=WH.v[k];if(V.last<WH.frame&&!V.el.paused){V.el.pause();if(WH.playing===k)WH.playing=""}});
@@ -172,8 +192,16 @@ function lifeHostsFrame(e,layer){if(layer==="under"){WH.frame++;WH.labels={};ret
 /* the visitor's label over a playing file's box (Animated with AI, Reconstruction): a component in the wall's layer, its tap How we know */
 function whLabelsPlace(){var keep={};Object.keys(WH.labels).forEach(function(id){var L=WH.labels[id],rec=mediaRec("media:"+L.rec);if(!rec||!L.box)return;keep[id]=1;var el=ph.querySelector('[data-whlabel="'+id+'"]'),lab=mediaLabel(rec);
     if(!el||el.dataset.rec!==rec.id){if(el)el.remove();scr.insertAdjacentHTML("beforebegin",'<div class="wh-label" data-whlabel="'+id+'" data-rec="'+esc(rec.id)+'">'+compHtml("recon",{id:rec.id,ai:lab==="reconstruction-ai",anim:lab==="animated-ai"||lab==="ai",compact:false})+'</div>');el=ph.querySelector('[data-whlabel="'+id+'"]')}
-    var P=worldToScreen(L.box.x0,L.box.y0),mg=parseFloat(themeVar("--ts-space-2"))||8;el.style.left=Math.max(mg,P.x).toFixed(0)+"px";el.style.top=Math.max(mg,P.y-(el.offsetHeight||28)-mg/2).toFixed(0)+"px"});
+    whLabelSpot(id,el,L.box)});
   ph.querySelectorAll("[data-whlabel]").forEach(function(el){if(!keep[el.dataset.whlabel]||!worldOn())el.remove()})}
+/* the label's spot (round P9.4: while a take was reviewed, "Animated with AI" sat over the place's name): round the file's box, the first
+   of above its left corner, above its right, inside its top left, inside its top right, below its left, below its right, that covers no
+   place's name nor marker (worldPlacesUnder, the ✦'s rule), kept on the screen; none clear, the one that covers fewest. WH.labelAt says
+   which and what it covers. Unity: the label's anchor rule over the markers' screen rects */
+function whLabelSpot(id,el,box){var P=worldToScreen(box.x0,box.y0),Q=worldToScreen(box.x1,box.y1),mg=parseFloat(themeVar("--ts-space-2"))||8,w=el.offsetWidth||120,h=el.offsetHeight||28,W=ph.offsetWidth,H=ph.offsetHeight,g=mg/2,
+    C=[["above-left",P.x,P.y-h-g],["above-right",Q.x-w,P.y-h-g],["inside-top-left",P.x+g,P.y+g],["inside-top-right",Q.x-w-g,P.y+g],["below-left",P.x,Q.y+g],["below-right",Q.x-w,Q.y+g]],best=null;
+  C.forEach(function(c){if(best&&!best.hits.length)return;var x=Math.max(mg,Math.min(W-w-mg,c[1])),y=Math.max(mg,Math.min(H-h-mg,c[2])),hits=worldPlacesUnder({l:x,t:y,w:w,h:h},2);if(!best||hits.length<best.hits.length)best={at:c[0],x:x,y:y,hits:hits}});
+  el.style.left=best.x.toFixed(0)+"px";el.style.top=best.y.toFixed(0)+"px";WH.labelAt=WH.labelAt||{};WH.labelAt[id]={at:best.at,hits:best.hits}}
 /* what each host plays now and why (the Editor's lines, the tests, the console) */
 function lifeHostNow(){return{rung:WH.rung,video:Object.keys(WH.v).map(function(k){var V=WH.v[k];return{id:k,state:V.state,why:V.why,drawn:V.drawn||0,t:V.t||0,paused:V.el.paused,plays:V.plays}}),playing:WH.playing,
-  layers:WH.layers||{},sound:WH.sndNow||{},sheet:WH.sheet||{},flowT:WH.flowT,labels:Object.keys(WH.labels),palette:WH.pal,side:WH.side||null}}
+  layers:WH.layers||{},sound:WH.sndNow||{},sheet:WH.sheet||{},cover:WH.cover||{},flowT:WH.flowT,labels:Object.keys(WH.labels),labelAt:WH.labelAt||{},palette:WH.pal,side:WH.side||null}}

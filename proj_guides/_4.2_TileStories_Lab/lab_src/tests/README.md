@@ -943,4 +943,8 @@ What each test file in this folder checks, by the modules it covers. How to run 
   quote, ladder). `tests/test12t.js` checks the flow by real clicks (a use -> Make media for this use -> Generate: a job card in 2 clicks;
   Add the files by a real file pick; a take on the wall; Approve: its label), 5.7 Authoring's rows, and Ask Azu's six scenes pressed in
   the console (mm_make, mm_review, mm_video, mm_layers, mm_glb, mm_sound), the ✦ off the palace's marker after a tour stops (MUTATE:
-  flow, ladder, layers, sound, avoid).
+  flow, ladder, layers, sound, avoid). Round P9.4: test12s adds [heroes] (the approvals, the fall's default GLB, H2c's cracks, the
+  budget 25), [proto] (the CC BY-SA photos' records for the prototype only: the shipped stage names each one) and [credits] (the
+  photos' credit, the credits page's lines, the files the publish stages; MUTATE proto); test12t's [flow60] draws the flow look at a
+  set time straight into its own canvas (no wait, nothing else in the pixels) and its [scenes] add mm_sprite; mm_glb plays H2's GLB
+  and reads How we know's credit; mm_review's label sits clear of the names and markers; tw_quake (test12q) plays H2c's cracks.

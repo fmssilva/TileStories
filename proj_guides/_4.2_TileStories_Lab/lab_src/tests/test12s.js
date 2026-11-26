@@ -18,19 +18,30 @@
 //           still; no still nothing; each with its why;
 // [make]    every Make media kind names a record kind of MEDIA_KINDS, its sources of MEDIA_SOURCES, its generators priced, its code twin
 //           a Wall Life look; a template's kind (video -> Living panel).
-// MUTATE=1 (or a list: label, checks, quote, ladder): the label ignores frame 0; the rights check dropped; the quote ignores the takes;
-//   the ladder plays a Draft for visitors. Each turns its checks red.
+// Round P9.4 (call 117):
+// [heroes]  the developer's approvals (and H2c's cracks, played by the brief): H2's GLB (the fall track's default, its rung the file for visitors), its still, H3's layers (no
+//           label: the depths only, no pixel made by AI), the carriage and its still; H2's video stays a Draft choice; the demo wall's
+//           budget 25;
+// [proto]   every record made from the CC BY-SA photos is for the prototype only (its inputRights, or a record it was made from): the
+//           Lab's stage carries them, the shipped stage (python build.py --published) names each one, and an own-photo record never;
+// [credits] the photos' credit (Vitor Oliveira, CC BY-SA 2.0) on every record made from them; the credits page lists each approved
+//           record's credit once (the photos' among them), never a Draft's nor a stand-in's; How we know's lines (media/library.js) take
+//           the same words; the files the records name under hero/ (what the publish stages), never the source photos.
+// MUTATE=1 (or a list: label, checks, quote, ladder, proto): the label ignores frame 0; the rights check dropped; the quote ignores the
+//   takes; the ladder plays a Draft for visitors; the shipped stage forgets the prototype's records. Each turns its checks red.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 let fails = 0; const ok = (name, cond, info) => { if (!cond) fails++; console.log((cond ? 'PASS ' : 'FAIL ') + name + (info !== undefined && !cond ? '  ' + JSON.stringify(info) : '')); };
-const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['label', 'checks', 'quote', 'ladder'] : process.env.MUTATE.split(',')) : [];
+const MUT = process.env.MUTATE ? (process.env.MUTATE === '1' ? ['label', 'checks', 'quote', 'ladder', 'proto'] : process.env.MUTATE.split(',')) : [];
 const SRC = path.join(__dirname, '..', 'src');
 const cx = { console, on() {}, emit() {}, pipe(n, v) { return v }, T(en, pt) { return { en, pt } }, ph: null, ed: null }; vm.createContext(cx);
 ['core/state.js', 'core/media.js', 'core/effects.js'].forEach(f => { try { vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), cx, { filename: f }) } catch (e) { if (f !== 'core/effects.js') throw e } });
 const run = s => vm.runInContext(s, cx);
 run('D.wall=D.wall||{};D.wall.plane={w:640,h:441.5,pxcm:3.8}');
+vm.runInContext(fs.readFileSync(path.join(SRC, 'world/wall-moments.js'), 'utf8'), cx, { filename: 'world/wall-moments.js' });
 if (MUT.includes('label')) { run('mediaAnimates=function(r){return!!(r&&r.moves)}'); console.log('MUTATION: the label ignores frame 0'); }
 if (MUT.includes('checks')) { run('var _mp=mediaProblems;mediaProblems=function(a,b){return _mp(a,b).filter(function(p){return p.what!=="rights"})}'); console.log('MUTATION: the rights check dropped'); }
 if (MUT.includes('quote')) { run('var _mq=mediaQuote;mediaQuote=function(q){return _mq(Object.assign({},q,{takes:1}))}'); console.log('MUTATION: the quote ignores the takes'); }
+if (MUT.includes('proto')) { run('mediaProtoOnly=function(){return false}'); console.log('MUTATION: the shipped stage forgets the prototype\'s records'); }
 if (MUT.includes('ladder')) { run('var _mr=mediaRung;mediaRung=function(r,c){return _mr(r,Object.assign({},c,{preview:true}))}'); console.log('MUTATION: the ladder plays a Draft for visitors'); }
 
 // [ai]
@@ -82,6 +93,36 @@ const m1 = run('var looks=(typeof D.effects!=="undefined"&&D.effects.looks||[]).
   'MEDIA_MAKE.filter(function(k){return!k.later&&!(k.gen||[]).every(function(g){return mediaPriceRow(g)})}).map(function(k){return k.id}),(mediaMakeForTemplate("video")||{}).id,(mediaMakeForTemplate("flow")||{}).id,(mediaMakeForTemplate("agent")||{}).id,MEDIA_MAKE.filter(function(k){return k.later}).length]');
 ok('[make] every Make media kind names a record kind, its sources, its generators priced; a template makes its kind (video and the flow look a Living panel, the agent a Walk cycle); 360 and Guide lines listed for later',
   JSON.stringify(m1) === JSON.stringify([[], [], [], 'living', 'living', 'walk', 2]), m1);
+
+// [heroes]
+const h1 = run('var R=function(i){return mediaRec("media:"+i)},fall=D.wall.scenes[0].parts.filter(function(q){return q.key==="fall"})[0];' +
+  '[["h2_fall_glb","h2_fall_still","h3_palace_layers","h3_carriage_cycle","h3_carriage_still","h2_fall_video"].map(function(i){return i+":"+R(i).review}).join(","),fall.media,mediaRung(mediaRec(fall.media),{tier:2}).rung,' +
+  '["h2_fall_glb","h3_palace_layers","h3_carriage_cycle"].map(function(i){return mediaLabel(R(i))}).join(","),typeof D.wall.budget==="number"?D.wall.budget:null]');
+ok('[heroes] approved: H2\'s GLB and its still, H3\'s layers, the carriage and its still; H2\'s video a Draft choice; the fall track\'s default the GLB, the file for visitors; labels: the GLB Reconstruction (Blender, no AI), H3 none (the depths only); the budget 25',
+  JSON.stringify(h1) === JSON.stringify(['h2_fall_glb:approved,h2_fall_still:approved,h3_palace_layers:approved,h3_carriage_cycle:approved,h3_carriage_still:approved,h2_fall_video:draft', 'media:h2_fall_glb', 'file', 'reconstruction,none,none', 25]), h1);
+
+const h2 = run('var c=mediaRec("media:h2c_cracks"),q=D.wall.scenes[0].parts.filter(function(x){return x.key==="cracks"})[0];[q.media,c.review,mediaLabel(c),mediaProtoOnly(c),mediaRung(c,{tier:2}).rung,mediaRung(c,{reduce:true}).rung,mediaRung(c,{tier:0}).rung,c.fallback,mediaRecFiles([c]).join(","),mediaProblems([c]).length]');
+ok('[heroes] the cracks as an asset (H2c): the scene\'s cracks part plays its mask and reveal map, our own (no prototype rights), a Reconstruction drawn by code (no AI); the file for visitors, its still itself under Reduce Motion, the code twin on a tier 0 phone; both its files published; ready',
+  JSON.stringify(h2) === JSON.stringify(['media:h2c_cracks', 'approved', 'reconstruction', false, 'file', 'still', 'twin', 'scene:quake1755.cracks', 'hero/H2c/crack_mask_2x.png,hero/H2c/crack_reveal_2x.png', 0]), h2);
+
+// [proto]
+const p1 = run('var fromPh=D.media.filter(function(r){return((r.make||{}).inputs||[]).indexOf("media:wall_source_commons")>=0||(r.source||{}).url&&/Museu_do_Azulejo/.test(r.source.url)});' +
+  '[fromPh.length,fromPh.filter(function(r){return!mediaProtoOnly(r)}).map(function(r){return r.id}),mediaProblems(null,null,"").filter(function(p){return p.what==="prototype"}).length,' +
+  'mediaProblems(null,null,"shipped").filter(function(p){return p.what==="prototype"}).map(function(p){return p.id}).sort().join(","),' +
+  'mediaProtoOnly(mRec({inputRights:"own",make:{how:"blender",inputs:["media:wall_source_commons"]}})),mediaProtoOnly(mRec({inputRights:"own",make:{how:"upload"}})),MEDIA_RIGHTS.some(function(x){return x[0]==="prototype"})]');
+ok('[proto] every record made from the CC BY-SA photos is for the prototype only; the Lab\'s stage names none, the shipped stage each one in a pack (the source photo itself is in no pack); a record made from one is too; an own photo never',
+  p1[0] === 7 && p1[1].length === 0 && p1[2] === 0 && p1[3] === 'h2_fall_glb,h2_fall_still,h2_fall_video,h3_carriage_cycle,h3_carriage_still,h3_palace_layers' && p1[4] === true && p1[5] === false && p1[6] === true, p1);
+
+// [credits]
+const k1 = run('var CR="Vitor Oliveira, CC BY-SA 2.0",ph=D.media.filter(function(r){return mediaProtoOnly(r)}),C=mediaCredits();' +
+  '[ph.filter(function(r){return!(r.credit&&r.credit.en.indexOf(CR)>=0&&r.credit.pt.indexOf(CR)>=0)}).map(function(r){return r.id}),C.filter(function(c){return c.credit.en.indexOf(CR)>=0}).map(function(c){return c.ids.sort().join(",")}),' +
+  'C.length===C.map(function(c){return JSON.stringify(c.credit)}).filter(function(x,i,a){return a.indexOf(x)===i}).length,C.some(function(c){return c.ids.indexOf("h2_fall_video")>=0||c.ids.indexOf("wall_belem")>=0}),' +
+  'mediaCredits([mRec({id:"a",credit:T("X","X"),review:"approved"}),mRec({id:"b",credit:T("X","X"),review:"approved"}),mRec({id:"c",credit:T("",""),review:"approved"}),mRec({id:"d",credit:T("Y","Y"),review:"draft"})]).map(function(c){return c.ids.join("+")}).join(","),' +
+  'mediaRecFiles().filter(function(f){return f.indexOf("hero/")===0}),mediaRecFiles().some(function(f){return/hero\\/source\\//.test(f)})]');
+ok('[credits] the photos\' credit on every record made from them; the credits page lists it once, for the approved records (never the Draft video, never a stand-in); each credit once; a blank credit and a Draft left out',
+  k1[0].length === 0 && k1[1].length === 1 && k1[1][0] === 'h2_fall_glb,h2_fall_still,h3_carriage_cycle,h3_carriage_still,h3_palace_layers' && k1[2] === true && k1[3] === false && k1[4] === 'a+b', k1);
+ok('[credits] the files the records name under hero/ (what the publish stages): H2\'s video, GLB and still, H3\'s four layers, grout, sheet, cover and cut-out; never the source photos',
+  k1[5].length >= 11 && ['hero/H2/roofline_fall.glb', 'hero/H3/grout_overlay.png', 'hero/H3/carriage_cover.png', 'hero/H2/roofline_fall_end.png'].every(f => k1[5].includes(f)) && k1[6] === false, k1[5]);
 
 console.log(fails ? 'FAILED ' + fails : 'ALL PASS');
 process.exit(fails ? 1 : 0);

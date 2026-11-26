@@ -15,7 +15,8 @@
    The earthquake's parts, drawn on the wall's canvas under the places (world/world.js world.drawUnder), each where it happens:
    - the rumble: the wall's own picture (its repaint copy) shaken a few mm, decaying, its edges feathered (never the camera); dust
      falling from the rooflines (Expert);
-   - the cracks: dark with a light edge, spreading out from the palace along the tile grid (14 cm tiles);
+   - the cracks: hairlines (1-2 px at phone size) with a light edge, spreading out from the palace along the tile grid (14 cm tiles);
+     the asset maker's crack reveal (hero/H2c/) when its record is approved, the code twin else (round P9.4);
    - the fall: the palace's roofline (its Roofline part) dropping behind its cover patch (a repaint of the gap from the wall above it),
      a dust cloud; Fun: tiles falling from the roofline like cards;
    - the river (the wall's River part): the water draws back from the quay, then rises over it, its ripples scrolling (Expert);
@@ -82,7 +83,7 @@ var WS_CHORD_LEAD_MS=900;
 /* Skip: the visuals stop, the rebuilding line still follows (a loss is never left without it) */
 function sceneSkip(){var s=G.scene;if(!s||s.phase!=="play")return;stopSpeech();wsSndStop();(s.sndPlan||[]).forEach(function(q){if(q.t>=0)q.done=true});s.saying=false;s.skipped=true;wsLog(s,"skip");s.t=Math.max(s.t,s.plan.len_s);wsRebuild(s)}
 function sceneEnd(why){var s=G.scene;if(!s)return;G.scene=null;ph.classList.remove("ws-playing");LIFE.suspend="";musicDuck(false);wsTop(false);wsLog(s,"end",why);if(why==="aborted")wsSndStop();
-  G.sceneLast={id:s.sc.id,offered:true,choice:s.choice,log:s.log,plan:s.plan,pulses:s.pulses,seen:s.seen||[],skipped:!!s.skipped,said:Object.keys(s.said),snd:s.snd,k:s.kSeen||{}};
+  G.sceneLast={id:s.sc.id,offered:true,choice:s.choice,log:s.log,plan:s.plan,pulses:s.pulses,seen:s.seen||[],skipped:!!s.skipped,said:Object.keys(s.said),snd:s.snd,k:s.kSeen||{},crack:{rung:s.crackRung,file:s.crackFile||null,px:s.crackPx||null}};
   if(ui.wt){ui.wt.size=ui.wt.stage?balloonSizeFor(ui.wt.stage.stage,wtAsks(D.tour.guideSteps[G.i]),D.guide.wtSize):"caption";ui.wt.home=null;ui.wt.key=""}
   if(G.on&&G.i===s.i&&G.run===s.run&&why!=="aborted"){G.waiting=false;tourNextLater(700)}worldKick()}
 on("runStep.before",function(){if(G.scene)sceneEnd("aborted")});
@@ -170,15 +171,26 @@ function wsLayer(e,k,draw,B,alpha,op){var o=worldOff("ws"+k,e),x=o.getContext("2
 function wsPic(x,B,dx,dy,filter){var pl=D.wall.plane;if(!LIFE.img||!LIFE.img.complete)return;x.save();x.beginPath();x.rect(B.x0,B.y0,B.x1-B.x0,B.y1-B.y0);x.clip();x.filter=filter||"none";x.drawImage(LIFE.img,dx||0,dy||0,pl.w,pl.h);x.restore()}
 /* a part of the wall's picture (a box in the wall's units) drawn into another box */
 function wsPicPart(x,src,dst){var pl=D.wall.plane,iw=LIFE.img.naturalWidth/pl.w,ih=LIFE.img.naturalHeight/pl.h;x.drawImage(LIFE.img,src.x0*iw,src.y0*ih,(src.x1-src.x0)*iw,(src.y1-src.y0)*ih,dst.x0,dst.y0,dst.x1-dst.x0,dst.y1-dst.y0)}
-/* the cracks drawn to k (0..1): each grows out from the palace; a dark core with a light edge either side (the glaze chipped), a little
-   off the joint's line (a crack's zigzag), wider in Expert */
-function wsCrackDraw(x,s,B,k){var pl=D.wall.plane,fun=s.plan.version==="fun",w=(fun?0.6:0.85)*pl.pxcm,zz=0.8*pl.pxcm,SUB=7;wsCracks(s,B).forEach(function(C,i){var P=C.pts,n=P.length-1,kk=C.d?Math.max(0,(k-C.d*0.8)/(1-C.d*0.8)):k,upto=Math.max(0,Math.min(n,kk*n*(1+wsRand(i+90)*0.2)));if(upto<=0)return;
+/* the cracks drawn to k (0..1), the code twin (round P9.4, call 117: the thick black lines read as a cartoon outline): each grows out
+   from the palace, a hairline sized in the phone's px at the wall's framing (WS_CRACK: its dark core 1-2 px, thinning out from the
+   palace, the branches thinner; Fun a little finer), with a 1 px light edge just below and right of it (the glaze chipped, lit from
+   above), a little off the joint's line (a crack's zigzag); the camera's zoom magnifies it as it does the wall (a crack in the glaze, as
+   the asset's mask). s.pxu: the phone's px per wall unit at that framing (the drawing's e.sc) */
+var WS_CRACK={core_px:1.7,fun_px:1.4,min_px:0.8,branch:0.65,edge_px:1,edge_dx:0.5,edge_dy:0.7,edge_a:0.7,core_a:0.92,zig_cm:0.45};
+function wsCrackDraw(x,s,B,k){var pl=D.wall.plane,fun=s.plan.version==="fun",u=1/Math.max(0.05,s.pxu||1),K=WS_CRACK,w=(fun?K.fun_px:K.core_px)*u,zz=K.zig_cm*pl.pxcm,SUB=7;wsCracks(s,B).forEach(function(C,i){var P=C.pts,n=P.length-1,kk=C.d?Math.max(0,(k-C.d*0.8)/(1-C.d*0.8)):k,upto=Math.max(0,Math.min(n,kk*n*(1+wsRand(i+90)*0.2)));if(upto<=0)return;
   // the crack's points: each joint in short legs, each a little off the joint's line (a crack's zigzag), the joints themselves kept
   var Q=[[P[0][0],P[0][1]]];for(var j=1;j<=Math.ceil(upto);j++){var a=P[j-1],b=P[j],f=Math.min(1,upto-(j-1)),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
     for(var q=1;q<=SUB;q++){var u=Math.min(f,q/SUB),o=q<SUB&&u<f?(wsRand(i*31+j*7+q)-0.5)*2*zz*Math.sin(Math.PI*q/SUB):0;Q.push([a[0]+dx*u+nx*o,a[1]+dy*u+ny*o]);if(u>=f)break}}
-  // drawn leg by leg, thinning out from the palace: its light edge (the glaze chipped) first, then its dark core
-  var w0=C.d?w*0.6:w,m=Q.length-1;x.lineCap="round";x.lineJoin="round";
-  [[c32(WALL_ART.tin,0.9),0.55*pl.pxcm],[c32(WALL_ART.under,1),0]].forEach(function(ly){x.strokeStyle=ly[0];for(var r=1;r<=m;r++){var ww=w0*(1-0.65*(r/Math.max(m,SUB*3)));x.lineWidth=Math.max(0.15*pl.pxcm,ww)+ly[1];x.beginPath();x.moveTo(Q[r-1][0],Q[r-1][1]);x.lineTo(Q[r][0],Q[r][1]);x.stroke()}})})}
+  // drawn leg by leg, thinning out from the palace: its light edge (1 px, offset below and right) first, then its dark core on the line
+  var w0=C.d?w*K.branch:w,m=Q.length-1,ox=K.edge_dx*u,oy=K.edge_dy*u;x.lineCap="round";x.lineJoin="round";
+  x.strokeStyle=c32(WALL_ART.tin,K.edge_a);x.lineWidth=K.edge_px*u;x.beginPath();Q.forEach(function(q,r){if(r)x.lineTo(q[0]+ox,q[1]+oy);else x.moveTo(q[0]+ox,q[1]+oy)});x.stroke();
+  x.strokeStyle=c32(WALL_ART.under,K.core_a);for(var r=1;r<=m;r++){x.lineWidth=Math.max(K.min_px*u,w0*(1-0.5*(r/Math.max(m,SUB*3))));x.beginPath();x.moveTo(Q[r-1][0],Q[r-1][1]);x.lineTo(Q[r][0],Q[r][1]);x.stroke()}s.crackPx={core:Math.round(w0/u*100)/100,edge:K.edge_px}})}
+/* the cracks at k (the part's progress 0..1) in their layer: the asset's mask revealed (its progress eased out, k = 1 - (1 - u)^2; Fun
+   stops at its fun_k, the palace's part) when the cracks part's file plays, else the code twin's hairlines. s.crackRung says which */
+function wsCracksLayer(e,s,B,k,alpha,key){var g=wsPartRung(s.sc,"cracks","the code cracks");s.crackRung={rung:g.rung,why:g.why,rec:g.rec?g.rec.id:""};
+  if(g.rung==="file"&&g.rec){var f=g.rec.format||{},u=Math.max(0,Math.min(1,k)),kk=(f.ease==="out2"?1-(1-u)*(1-u):u)*(s.plan.version==="fun"&&f.fun_k?+f.fun_k:1),b=whOnScreen(e,B),M=null;
+    wsLayer(e,key||"cracks",function(x){M=whMaskDraw({sc:e.sc,dpr:e.dpr,ctx:x},g.rec,kk,b)},B,alpha);s.crackFile={state:M&&M.state,k:M&&M.k,drawn:M&&M.drawn};if(M&&M.state==="ready")return true}
+  wsLayer(e,key||"cracks",function(x){wsCrackDraw(x,s,B,k)},B,alpha);return false}
 /* the dust: from the rooflines while the wall shakes (Expert), a cloud from the palace's foot as its roofline falls */
 function wsDust(x,s,B,t,r){var pl=D.wall.plane,u=pl.pxcm,n=46;for(var i=0;i<n;i++){var a=wsRand(i),b=wsRand(i+300),life=2.4,ph0=a*life,tt=(t-r.t0+ph0)%life,q=tt/life,
     x0=B.x0+(B.x1-B.x0)*b,y0=B.y0+(B.y1-B.y0)*0.12*a,px=x0+Math.sin(t*1.3+i)*u*1.2,py=y0+q*q*u*18,al=(1-q)*0.55*Math.max(0,1-(t-r.t0)/(r.t1-r.t0)*0.6);
@@ -193,9 +205,11 @@ function wsDustCloud(x,rf,u,al){var pl=D.wall.plane,c=pl.pxcm,w=rf.x1-rf.x0,n=34
    fall's, and under a file's fall from its first motion) */
 function wsCoverPatch(x,rf){var h=rf.y1-rf.y0,c=D.wall.plane.pxcm;if(!LIFE.img||!LIFE.img.complete)return;
   var f0=x.filter&&x.filter!=="none"?x.filter+" ":"";x.save();x.filter=f0+"blur("+(0.12*c)+"px)";wsPicPart(x,{x0:rf.x0,y0:rf.y0-h,x1:rf.x1,y1:rf.y0},{x0:rf.x0,y0:rf.y0,x1:rf.x1,y1:rf.y1});x.restore();
-  // the torn edge: a jagged dark line along the foot of what is left
-  x.beginPath();for(var X=rf.x0,i=0;X<=rf.x1+0.01;X+=c*1.2,i++){var Y=rf.y1-c*(0.4+wsRand(i+500)*1.4);if(i===0)x.moveTo(X,Y);else x.lineTo(X,Y)}
-  x.strokeStyle=c32(WALL_ART.under,0.85);x.lineWidth=0.45*c;x.stroke()}
+  // the torn edge: a jagged line along the foot of what is left, drawn as the cracks are (round P9.4): a hairline at the wall's framing
+  // with its light edge just below and right, never a thick outline
+  var u=1/Math.max(0.05,G.scene&&G.scene.pxu||1),K=WS_CRACK,edge=function(ox,oy){x.beginPath();for(var X=rf.x0,i=0;X<=rf.x1+0.01;X+=c*1.2,i++){var Y=rf.y1-c*(0.4+wsRand(i+500)*1.4);if(i===0)x.moveTo(X+ox,Y+oy);else x.lineTo(X+ox,Y+oy)}};
+  edge(K.edge_dx*u,K.edge_dy*u);x.strokeStyle=c32(WALL_ART.tin,K.edge_a);x.lineWidth=K.edge_px*u;x.stroke();
+  edge(0,0);x.strokeStyle=c32(WALL_ART.under,K.core_a);x.lineWidth=K.core_px*1.2*u;x.stroke()}
 function wsFallDraw(x,s,rf,u){var h=rf.y1-rf.y0,pl=D.wall.plane,c=pl.pxcm;if(!LIFE.img||!LIFE.img.complete)return;if(s.k)s.k.fall=u;
   var f0=x.filter&&x.filter!=="none"?x.filter+" ":"";wsCoverPatch(x,rf);
   var v=Math.min(1,u/0.5);if(v>=1)return;var d=v*v*h*1.4,rot=v*v*0.1;x.save();x.beginPath();x.rect(rf.x0-h,rf.y0-h,rf.x1-rf.x0+2*h,rf.y1-rf.y0+h);x.clip();x.globalAlpha=Math.max(0,1-v*v*0.8);
@@ -233,11 +247,11 @@ var WS_ASH="grayscale(1) brightness(0.74) contrast(0.92)";
 function wsFallen(x,s,B){var rf=wsPartBox(s,"roofline",B);if(!rf)return;if(s.plan.version==="fun"){wsTiles(s,B).forEach(function(T){x.fillStyle=c32(WALL_ART.under,0.6);x.fillRect(T.x,T.y,T.g,T.g)});return}wsFallDraw(x,s,rf,1)}
 /* one still of the Calm and Reduce Motion forms */
 function wsStillDraw(e,s,B,key,al){if(al<=0||key==="before")return;var rv=wsPartBox(s,"river",B);
-  if(key==="cracks")wsLayer(e,"st1",function(x){wsFallen(x,s,B);wsCrackDraw(x,s,B,1)},B,al);
-  else if(key==="river")wsLayer(e,"st4",function(x){wsFallen(x,s,B);wsCrackDraw(x,s,B,1);if(rv)wsRiverDraw(x,s,rv,1,0,true)},B,al);
-  else if(key==="ash")wsLayer(e,"st2",function(x){wsPic(x,B,0,0,WS_ASH);x.save();x.filter=WS_ASH;wsFallen(x,s,B);x.restore();wsCrackDraw(x,s,B,1)},B,al);
+  if(key==="cracks"){wsLayer(e,"st1",function(x){wsFallen(x,s,B)},B,al);wsCracksLayer(e,s,B,1,al,"st1c")}
+  else if(key==="river"){wsLayer(e,"st4",function(x){wsFallen(x,s,B)},B,al);wsCracksLayer(e,s,B,1,al,"st4c");if(rv)wsLayer(e,"st4r",function(x){wsRiverDraw(x,s,rv,1,0,true)},B,al)}
+  else if(key==="ash"){wsLayer(e,"st2",function(x){wsPic(x,B,0,0,WS_ASH);x.save();x.filter=WS_ASH;wsFallen(x,s,B);x.restore()},B,al);wsCracksLayer(e,s,B,1,al,"st2c")}
   else if(key==="rebuilt")wsLayer(e,"st3",function(x){wsGridDraw(x,B,1)},B,al)}
-on("world.drawUnder",function(e,now){var s=G.scene;if(!s||s.phase==="offer")return;var p=s.plan,t=s.t,B=wsScope(s),pl=D.wall.plane;WORLD.busy=true;
+on("world.drawUnder",function(e,now){var s=G.scene;if(!s||s.phase==="offer")return;var p=s.plan,t=s.t,B=wsScope(s),pl=D.wall.plane;WORLD.busy=true;s.pxu=e.sc;
   if(p.form!=="full"){var St=sceneStillAt(p,Math.min(t,p.len_s-0.001));if(s.phase==="lines")St={i:p.stills.length-1,key:"rebuilt",next:0};if(!St)return;wsStillDraw(e,s,B,St.key,1-St.next);if(St.next>0)wsStillDraw(e,s,B,p.stills[St.i+1].key,St.next);s.still=St.key;return}
   var part=function(k){return p.parts.filter(function(q){return q.key===k})[0]},R=part("rumble"),F=part("fall"),Q=part("quiet"),rf=wsPartBox(s,"roofline",B),rv=wsPartBox(s,"river",B),
     kF=sceneK(p,"fall",t),kR=sceneK(p,"river",t),kX=sceneK(p,"fire",t),lines=s.phase==="lines",back=lines?Math.max(0,1-(t-s.rebuildAt)/2.5):1;s.k={};
@@ -248,10 +262,11 @@ on("world.drawUnder",function(e,now){var s=G.scene;if(!s||s.phase==="offer")retu
   if(ash>0)wsLayer(e,"ash",function(x){wsPic(x,B,0,0,WS_ASH)},B,ash);
   // the fall: a file when the track picks one and it plays (round P9.3: H2's Blender video or GLB, its ladder: else the code); Expert's
   // roofline into its cover patch with its dust cloud; Fun's tiles like cards (what it left stays until the rebuilding)
-  if(kF>0&&F&&rf&&wsFallFile(e,s,F,rf,t,now)){}else
+  var ck=sceneK(p,"cracks",t)||0,cA=lines?Math.max(0.15,ash):1,cracked=false,cracks=function(){if(ck>0&&!cracked){cracked=true;wsCracksLayer(e,s,B,ck,cA)}};s.crackK=ck;
+  if(kF>0&&F&&rf&&wsFallFile(e,s,F,rf,t,now,cracks)){}else
   if(kF>0&&F){wsLayer(e,"fall",function(x){if(p.falling)wsTilesDraw(x,s,B,t,F);else if(rf){if(ash>0){x.filter=WS_ASH}wsFallDraw(x,s,rf,kF);x.filter="none";var du=Math.max(0,(t-F.t0-(F.t1-F.t0)*0.15)/Math.max(0.001,(F.t1-F.t0)*0.85+4));if(du>0&&du<1)wsDustCloud(x,rf,Math.min(1,du*2),Math.min(1,du*8)*(1-du))}},B,lines?back:1)}
   // the cracks: out from the palace along the tile grid, then they stay (fading under the rebuilding line)
-  var ck=sceneK(p,"cracks",t)||0;s.crackK=ck;if(ck>0)wsLayer(e,"cracks",function(x){wsCrackDraw(x,s,B,ck)},B,lines?Math.max(0.15,ash):1);
+  cracks();
   // the river over the quay
   if(kR>0&&kR<1&&rv){wsLayer(e,"river",function(x){wsRiverDraw(x,s,rv,kR,t)},B)}
   // the fire's glow, added over the city
@@ -264,14 +279,23 @@ on("world.drawUnder",function(e,now){var s=G.scene;if(!s||s.phase==="offer")retu
    clip on the model's wall slot, over the roofline's box, from the part's start; its ladder (a Draft or a weak phone: the code fall).
    Returns true when the file drew (the code fall then stays out). Unity: the WallScene Timeline's fall track plays a VideoPlayer clip or
    the GLB's Animation track */
-function wsFallRung(sc){var q=(sc.parts||[]).filter(function(x){return x.key==="fall"})[0],rec=q&&q.media?mediaRec(q.media):null,R=ui.mkReview;
-  var g=mediaRung(rec,{preview:!!(R&&rec&&R.take===rec.id&&R.scene),tier:LAB.deviceTier});if(!rec)g.why="the code fall (no file picked)";else if(g.rung!=="file")g.why+=": the code fall";return{rec:rec,rung:g.rung,why:g.why}}
-function wsFallFile(e,s,F,rf,t,now){var g=wsFallRung(s.sc);s.fallRung={rung:g.rung,why:g.why,rec:g.rec?g.rec.id:""};if(g.rung!=="file"||s.plan.version==="fun")return false;var rec=g.rec,u=t-F.t0;
-  // the code's cover patch over the roofline from the file's first motion (the shards leave the wall's own roofline)
-  if(u>=(+(rec.format||{}).first_motion_s||0)&&(rec.fits||{}).cover==="code"&&(rec.kind!=="model"||(MODEL_CLIP_NOW[rec.id]||{}).state==="ready"))wsCoverPatch(e.ctx,rf);
+/* a scene part's file and its rung (the fall, the cracks: round P9.4): the part's media, its ladder (a Draft or a weak phone: its code) */
+function wsPartRung(sc,key,code){var q=(sc.parts||[]).filter(function(x){return x.key===key})[0],rec=q&&q.media?mediaRec(q.media):null,R=ui.mkReview;
+  var g=mediaRung(rec,{preview:!!(R&&rec&&R.take===rec.id&&R.scene),tier:LAB.deviceTier});if(!rec)g.why=code+" (no file picked)";else if(g.rung!=="file")g.why+=": "+code;return{rec:rec,rung:g.rung,why:g.why}}
+function wsFallRung(sc){return wsPartRung(sc,"fall","the code fall")}
+function wsFallFile(e,s,F,rf,t,now,between){var g=wsFallRung(s.sc);s.fallRung={rung:g.rung,why:g.why,rec:g.rec?g.rec.id:""};if(g.rung!=="file"||s.plan.version==="fun")return false;var rec=g.rec,u=t-F.t0;
+  // the cover patch over the roofline from the file's first motion (the shards leave the wall's own roofline): the file's own picture
+  // (H2's, Poisson-blended round the box), else the code's
+  var cv=(rec.fits||{}).cover,live=rec.kind!=="model"||(MODEL_CLIP_NOW[rec.id]||{}).state==="ready";
+  if(u>=(+(rec.format||{}).first_motion_s||0)&&live){if(cv&&cv.file){var I=whImg(cv.file);if(I.ok)e.ctx.drawImage(I.im,cv.box[0],cv.box[1],cv.box[2]-cv.box[0],cv.box[3]-cv.box[1]);else wsCoverPatch(e.ctx,rf)}else if(cv==="code")wsCoverPatch(e.ctx,rf)}
+  // the cracks over the cover patch, under the falling shards (H2c's READY: the roofline's first crack runs up through it)
+  if(between&&(rec.kind!=="model"||(MODEL_CLIP_NOW[rec.id]||{}).state==="ready"))between();
   if(rec.kind==="video"){whVideoDraw(e,null,rec,whRecBox(rec,{u:{}})||rf,now,{at:u,cross_s:0});s.k.fall=Math.min(1,u/Math.max(0.1,F.t1-F.t0));s.fallDrawn=(s.fallDrawn||0)+1;return true}
   if(rec.kind==="model"){var M=modelClipDraw(e,rec,(rec.format||{}).clip||"",u,whRecBox(rec,{u:{}})||rf);s.fallClip={state:M.state,clip:M.clip,t:M.t,drawn:M.drawn};if(M.state!=="ready")return false;s.k.fall=Math.min(1,u/Math.max(0.1,F.t1-F.t0));s.fallDrawn=(s.fallDrawn||0)+1;return true}
   return false}
+/* How we know of a scene's record lists the files it plays with their credits (round P9.4, call 117 b: the fall's GLB, made from the
+   CC BY-SA photo): each part's file that plays for visitors now (its ladder's file rung) */
+on("howknow.with",function(a,r){(D.wall.scenes||[]).forEach(function(sc){if(!r||sc.record!==r.id)return;var g=wsFallRung(sc);if(g.rung==="file"&&g.rec)a=a.concat([g.rec]);  var c=wsPartRung(sc,"cracks","the code cracks");if(c.rung==="file"&&c.rec)a=a.concat([c.rec])});return a});
 /* ----- the voice registry (services/voice-coverage.js): each scene's lines for each audience, the offer at each visit's length ----- */
 on("voice.lines",function(R){(D.wall.scenes||[]).forEach(function(sc){var nm=sc.name;R.auds(function(a){var who=" ("+(AUDN[a]||a)+")";
     R.add("world/wall-scene","Scene · "+nm+" · the notice"+who,R.tx(sc.words.notice));
@@ -292,7 +316,7 @@ on("wallOnWall.after",function(h){return h+(D.wall.scenes||[]).map(function(sc,i
       row("The offer",mpTx(sc.words.offer),"Azu's ask, {0} its length in seconds for the visit.")+row("The quiet line",mpTx(sc.words.quiet,true),"Said in the balloon as the wall turns ash grey.")+row("The rebuilding line",mpTx(sc.words.rebuild,true),"Said after the scene, always (skipped or not): the city that rose again.")+
       rowRo("Mood","Solemn","While it is offered and plays: Azu serious, no jokes, no celebrate (fixed).")+
       rowRo("Its record",TXT("recon_label")+" · "+TXT("howknow_title"),"The Reconstruction label at the top while it plays; a tap opens How we know (Library › its record).")+
-      wsFallRow(sc,b)+
+      wsFallRow(sc,b)+wsCracksRow(sc,b)+
       rowRo("For this visit",wsPlanLine(pl),"What plays for the scope bar's visitor (audience, visit length, motion) on a tier "+LAB.deviceTier+" phone: each part's seconds, and each part left out with why. A part keeps its own time: one that does not fit a visit is left out, never sped up, and the time it held is taken out (the scene is shorter).")+
       sc.parts.map(function(q){return rowRo("Part · "+q.name,SCENE_LENGTHS.map(function(k){var a=(q.at||{})[k];return(k==="quick"?"Quick":k==="classic"?"Classic":"Deep")+" "+(a?a[0]+"-"+a[1]+" s":"left out")}).join(" · ")+" (its shortest "+q.min_s+" s"+(q.versions?"; "+q.versions.map(function(v){return AUDN[v]||v}).join(", ")+" only":"")+(q.layer?"; its "+q.layer+" layer: not on the region":"")+"). Full: "+q.full+". Fun: "+q.fun+". Calm: "+q.calm+". Reduce Motion: "+q.reduced+". Still: "+q.still+".",
         "When it plays at each visit length, and its forms, declared (a build check fails a part without one, or a time shorter than its shortest); under 3 flashes a second ("+q.flash_hz+" now).")}).join("")+
@@ -303,6 +327,11 @@ function wsFallRow(sc,b){var j=(sc.parts||[]).map(function(x){return x.key}).ind
   return row("The fall plays",psel(b+".parts."+j+".media",[["","The code fall (the roofline drops behind its cover patch)"]].concat(D.media.filter(function(r){return r.role==="effect"&&(r.kind==="video"||r.kind==="model")}).map(function(r){return["media:"+r.id,r.name+" · "+mediaWord(MEDIA_REVIEW,r.review)]}))),
     "What the palace's fall plays: the code fall, or a file made for it (H2: the Blender fall as a stacked-alpha video on the Living panel host, or as a GLB with its clip on the model's wall slot), over the roofline's box from the part's start. A file plays once it is approved (a Draft plays the code fall; the review previews it). Fun keeps its tiles like cards.")+
     rowRo("Plays now",g.rung==="file"?(g.rec.name+" · "+MEDIA_KINDS[g.rec.kind]):"The code fall: "+g.why,"Which rung of the ladder plays the fall now, and why.")}
+/* the cracks part's pick (round P9.4): the code hairlines, or a crack mask with its reveal map (H2c), and the rung it plays now */
+function wsCracksRow(sc,b){var j=(sc.parts||[]).map(function(x){return x.key}).indexOf("cracks");if(j<0)return"";var g=wsPartRung(sc,"cracks","the code cracks");
+  return row("The cracks play",psel(b+".parts."+j+".media",[["","The code cracks (hairlines along the joints, a light edge)"]].concat(D.media.filter(function(r){return r.role==="mask"&&r.files&&r.files.reveal}).map(function(r){return["media:"+r.id,r.name+" · "+mediaWord(MEDIA_REVIEW,r.review)]}))),
+    "What the cracks part plays: the code's hairlines, or a crack mask made for it (H2c: the cracks drawn along the joints and across the glaze, revealed from the palace out by its reveal map), over the fall's cover patch and under its shards. A file plays once it is approved. Fun reveals the palace's part only.")+
+    rowRo("Cracks now",g.rung==="file"?(g.rec.name+" · "+MEDIA_KINDS[g.rec.kind]):"The code cracks: "+g.why,"Which rung of the ladder plays the cracks now, and why.")}
 /* the plan for the scope bar's visitor, in one line: the parts with their seconds, the ones left out */
 function wsPlanLine(pl){return pl.len_s+" s, "+(pl.scope==="wall"?"the whole wall":"the region")+", "+(pl.version==="fun"?"Fun's gentle version":"Expert's")+(pl.form==="full"?"":pl.form==="calm"?", Calm's "+pl.stills.length+" stills":", Reduce Motion's "+pl.stills.length+" stills")+": "+
   pl.parts.map(function(p){return p.key+" "+Math.round(p.t0)+"-"+Math.round(p.t1)+" s"}).join(", ")+(pl.dropped.length?". Left out: "+pl.dropped.map(function(d){return d.key+" ("+d.why+")"}).join("; "):"")}

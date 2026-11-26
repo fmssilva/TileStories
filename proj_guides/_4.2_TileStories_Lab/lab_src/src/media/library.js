@@ -30,9 +30,28 @@ function howKnowHtml(){var r=mediaRec("media:"+ui.howKnow);if(!r)return"";var pv
       html:'<p class="ts-howknow__name">'+esc(r.name)+'</p><p class="ts-howknow__how">'+esc(L(r.evidence.how))+'</p>'+
         (ui.howSure?'<p class="ts-howknow__sure" data-sure="'+sure+'"><b>'+TXH("howknow_sure")+'</b> '+TXH("howknow_sure_"+sure)+'</p>':compHtml("button",{label:TXT("howknow_sure"),kind:"text",attrs:' data-howsure="1"'}))+
         '<p class="ts-howknow__src"><b>'+TXH("howknow_source")+'</b> '+esc([mediaCredit(r)||pv.by,pv.licence].filter(Boolean).join(" · "))+'</p>'+
-        (ai?'<p class="ts-howknow__src"><b>'+TXH("howknow_ai")+'</b> '+esc(AI.tool)+'</p>':"")+
+        (ai?'<p class="ts-howknow__src"><b>'+TXH("howknow_ai")+'</b> '+esc(AI.tool)+'</p>':"")+howKnowWith(r)+
         compHtml("button",{label:TXT("howknow_close"),kind:"tonal",width:"full",attrs:' data-howknow-close="1"'})})+'</div>'}
-on("renderPhone.after",function(){var old=ph.querySelector(".ts-howknow");if(old)old.remove();if(overlayOn("howknow")&&ui.howKnow)ph.insertAdjacentHTML("beforeend",howKnowHtml())});
+/* the files a record shows with it now (a scene: the fall's GLB; howknow.with answers [record]), each credit once (call 117 b: the CC BY-SA
+   photos' credit wherever a file made from them plays). Unity: HowWeKnowSheet's "Its pictures" lines from the scene's playing clips */
+function howKnowWith(r){var own=mediaCredit(r),seen={},out=[];pipe("howknow.with",[],r).forEach(function(q){var c=mediaCredit(q);if(c&&c!==own&&!seen[c]){seen[c]=1;out.push(c)}});
+  return out.length?'<p class="ts-howknow__src" data-howwith="'+out.length+'"><b>'+TXH("howknow_with")+'</b> '+esc(out.join(" · "))+'</p>':""}
+on("renderPhone.after",function(){var old=ph.querySelector(".ts-howknow:not([data-credits])");if(old)old.remove();if(overlayOn("howknow")&&ui.howKnow)ph.insertAdjacentHTML("beforeend",howKnowHtml())});
+/* ----- the credits page (round P9.4, call 117 b; its screen Settings › Help and about › About, 1.3; its contents Library › 5.6): each
+   credit the visitor can meet once (mediaCredits: every approved record in a pack with a credit, the CC BY-SA photos' credit among
+   them), then the music's (the tracks whose licence asks for one). The How we know sheet's frame. Unity: CreditsView (UI Toolkit),
+   its lines from the MediaLibrary asset and the music list ----- */
+function creditsHtml(){var C=mediaCredits(),M=typeof musicCredits==="function"?musicCredits():[];
+  return'<div class="ts-howknow" data-credits="1"><div class="ts-howknow__scrim" data-credits-close="1"></div>'+
+    compHtml("panel",{kind:"solid",hook:"ts-howknow__panel",attrs:' role="dialog" aria-modal="true" aria-label="'+TXH("credits_title")+'"',eyebrow:TXT("settings_about"),title:TXT("credits_title"),
+      html:'<p class="ts-howknow__name">'+TXH("credits_media")+'</p>'+C.map(function(c,i){return'<p class="ts-howknow__src" data-credit="'+i+'">'+esc(L(c.credit))+'</p>'}).join("")+
+        (M.length?'<p class="ts-howknow__name ts-credits__music">'+TXH("settings_music_credits")+'</p>'+M.map(function(c){return'<p class="ts-howknow__src" data-credit-music="1">'+esc(c)+'</p>'}).join(""):"")+
+        compHtml("button",{label:TXT("howknow_close"),kind:"tonal",width:"full",attrs:' data-credits-close="1"'})})+'</div>'}
+function creditsOpen(){setOverlay("credits",true);renderPhone(true);emit("credits.opened")}
+function creditsClose(){setOverlay("credits",false);renderPhone(true)}
+on("renderPhone.after",function(){var old=ph.querySelector(".ts-howknow[data-credits]");if(old)old.remove();if(overlayOn("credits"))ph.insertAdjacentHTML("beforeend",creditsHtml())});
+on("settings.help",function(act){if(act==="credits")creditsOpen()});
+ph.addEventListener("click",function(e){var t=e.target;if(t.closest&&t.closest("[data-credits-close]")){e.stopPropagation();e.preventDefault();creditsClose()}},true);
 function howKnowOpen(id){ui.howKnow=id;ui.howSure=false;setOverlay("howknow",true);renderPhone(true);emit("howknow.opened",id)}
 function howKnowClose(){ui.howKnow=null;ui.howSure=false;setOverlay("howknow",false);renderPhone(true)}
 ph.addEventListener("click",function(e){var t=e.target;if(!t.closest)return;var l=t.closest("[data-howknow]");

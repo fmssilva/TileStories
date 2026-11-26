@@ -1,34 +1,40 @@
-# Plan tracker: Lab round P9.3 (Make media v0 and the hero hosts; calls 114, 115; study `_4.4` §9)
+# Plan tracker: Lab round P9.4 (the cracks as an asset, the heroes published, the small fixes; calls 116, 117)
 
-Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P9.3". HEAD 8ff1453 briefs it. Study `_4.4_Content_Generation_Study.md`.
-Scratch: `...scratchpad\p93\`. One heavy run at a time ACROSS TWO AGENTS (the `HEAVY_RUNNING` lock file, free memory > 3 GB,
-CPU < 40 %, no stray test process). No git writes. 8642 stays up; 8644 "before" copy stopped by its port's pid. Never write in
-`_4.2_TileStories_Lab/hero/` (the asset maker's): read it, wire H2 / H3 only when their `READY.json` exists. No paid generation.
+Brief: `proj_guides/__AI_worker.md`, "And now: Lab round -- P9.4". HEAD 1b961be briefs it. Study `_4.4` §4, §9.
+Scratch: `...scratchpad\p94\`. One heavy run at a time ACROSS the agents (the `HEAVY_RUNNING` lock file, free memory > 3 GB, CPU
+< 40 %, no stray test process). No git writes. 8642 stays up; 8644 stopped by its port's pid if started. Never write in `hero/`
+(the asset maker's: read it, wire H2c when its `READY.json` exists). No paid generation, voice or sound. Order: A, C, D, then B.
 
 ## Where it lives
-- `core/media.js` (pure, Node-tested; Unity `MediaRecord`, `MediaReadyRule`, `MediaQuoteRule`, `MediaLadderRule`): kinds video,
-  layers, sprite, text; fields role, files, format, fits, make, inputRights, fallback; `mediaAi` derived from `make`;
-  `mediaLabel` + "animated-ai"; `mediaProblems` + 4 checks; `MEDIA_PRICES` (dated), `mediaQuote`; `mediaRung` (the ladder);
-  `MEDIA_MAKE` (each Make media kind's declarations).
-- `media/make.js` + `make.css` (new; Unity `MediaMakeWindow`, `MediaJob`): + Make media (3.3.4) and Make media for this use (3.3.5),
-  one foldout of §4.2's steps, the quote line, Generate writes the job card (copy / download), Add the files (Draft takes), Review on
-  the wall (takes side by side on the region, the code twin toggle, the QA chips, Approve), 5.1's Review queue and chips, 5.7
-  Authoring v0 (providers, defaults, caps and spend, the style guide, prompt templates). `D.authoring` (account-wide, E6).
-- `world/wall-hosts.js` (new; each host names its Unity path): Living panel (`part:"video"`, stacked-alpha MP4 through the stage's
-  WebGL into the wall canvas: feather, grout re-laid, palette LUT, frame 0 crossfaded; Unity VideoPlayer -> RT -> Shader Graph), Depth
-  layers (`part:"layers"`, each layer at its cm through the camera's projection; Unity quads at z), a sound on a region (`part:"sound"`,
-  HRTF PannerNode; Unity AudioSource + Steam Audio), the agent's sprite sheet, H1's flow-map look (`part:"flow"`, Unity Shader Graph
-  flow map). The ladder file -> code twin -> still, one line saying which rung plays and why.
-- `media/model.js`: the wall slot takes a record and a clip (Unity glTFast + Animation). `world/wall-scene.js`: the fall track's choice
-  (code / the video / the GLB).
-- Fixtures (`assets/fixtures/`, committed, small): a 2 s stacked-alpha MP4, two PNG layers, a 3-frame sprite sheet, the arch with a clip.
+- `core/media.js`: the heroes approved (H2's GLB, its still, H3's layers, the carriage and its still; H2's video stays a Draft
+  choice); a new input right "prototype" (an open licence, the prototype only: call 117 b) on every record made from the CC BY-SA
+  photos; `mediaProtoOnly`; `mediaProblems(recs, plane, stage)`: stage "shipped" adds "prototype"; `mediaCredits` (the credits page's
+  lines: each approved record's credit, once). Unity: `MediaRecord.inputRights` + `MediaReadyRule` (shipped stage).
+- `tools/media_check.js`: the shipped stage under `--published`; `--files`: the files the records name (publish.py reads it).
+- `tools/publish.py`: `hero/` files the records name (never `hero/source/`), each GLB as `<name>.glb.js` made in `stage_hero/`
+  (git-ignored), never in `hero/`.
+- `world/wall-moments.js`: the fall's default `media:h2_fall_glb`. `core/effects.js`: the budget 25 approved (call 117 c).
+- `media/library.js`: How we know lists the files a scene plays with their credits (`howknow.with`); the credits page (overlay
+  `credits`, from Settings › Help and about › About; 1.3's screen, 5.6's contents). `phone/settings.js`: About opens it.
+- `world/wall-hosts.js`: the label's place clear of the names and markers (`worldPlacesUnder`, shared with `gbAvoid`); the sprite
+  cover drawn state. `world/labels.js` (or markers): `worldPlacesUnder(rect)`.
+- `tools/fixtures.js` + `assets/fixtures/carriage_cover.png`: the carriage fixture's cover patch.
+- `world/wall-scene.js`: the thin code cracks (1-2 px at phone size, a light edge); the asset cracks from `hero/H2c/` (B).
+- Tests: test12s [heroes] [proto] [credits]; test12t [flow60] deterministic (the look drawn at a set time, never a wait), mm_sprite;
+  `mm_glb` (the GLB as the fall's default), `mm_review` (the label clear), `tw_quake` (the asset cracks / the thin twin).
 
 ## Steps
-- [x] A  the record shape and the label rule (core/media.js, library.js readers, STATE_MAP) + Node test (test12s [rules], MUTATE)
-- [x] C  the four hosts with fixtures + the ladder; H1 flow look
-- [x] B  Make media in place, the job card, Add the files, Review on the wall, the Review queue, Authoring v0
-- [x] D  H2 / H3 wired if READY (else Draft with fixtures); each record
-- [x] E  the ✦ label over the palace marker after a tour stops
-- [x] F  console scenes mm_make, mm_review, mm_video, mm_layers, mm_glb, mm_sound; test12s (feature file, MUTATE); prints
-- [x] runs alone twice: test12s, test12q, test12p; once: test12r, test12o, test11l
-- [x] maps (PROTOTYPE_STRUCTURE, README, STATE_MAP, MEDIA_MAP, EDITOR_INDEX changes in the report), the merge plan "P9.3 done"
+- [x] A  heroes approved (records, fall default, budget), "prototype" rights, the published check, credits (How we know, credits page)
+- [x] C  publish.py stages the hero files (GLB as .glb.js in stage_hero/); size and count
+- [x] D1 test12t [flow60] deterministic
+- [x] D2 the label clear of the name and the marker
+- [x] D3 the carriage fixture's cover patch (+ mm_sprite)
+- [x] D4 test12r's ✦ case with the heroes on
+- [x] B  thin code cracks; the H2c asset (READY arrived: mask + reveal map, a WebGL host, max-tap hairlines); H2 re-export wired (3.27 s, its RGBA cover patch)
+- [x] E  console scenes (mm_glb, tw_quake), tests alone (test12t x3, 12s, 12q, 12r, 12p, 12o, 11l), prints cracks.png, heroes2.png
+- [x] maps, merge plan "P9.4 done", this tracker
+
+## Results
+- test12s all pass (MUTATE 6 checks red); test12t 20/0 x3 (runs 3-5; runs 1-2 red on the takes' rights, expected value now `prototype`); test12q 26/0; test12r 12/0; test12p 25/0; test12o 9/0; test11l 7/0 after a re-record (#faces, #media only).
+- Console: mm_glb, mm_review, mm_sprite, tw_quake (asset cracks), tw_quake_calm pass. Stage: hero 14 files 6.63 MB, total 161 files 117.6 MB, 2 publishes; the staged copy loads the GLB script and every hero picture.
+- Prints: p94/cap/cracks.png, p94/cap/heroes2.png.

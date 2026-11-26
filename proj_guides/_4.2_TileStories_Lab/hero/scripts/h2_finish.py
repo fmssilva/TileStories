@@ -33,11 +33,14 @@ shutil.copy(os.path.join(WORK, "cover_patch_2x.png"), patch)
 print("frames", n, "mp4 bytes", os.path.getsize(mp4), "glb bytes", os.path.getsize(glb))
 
 # ---- the end-state preview over the wall, with the cover patch (for review)
-m = cv2.imread(os.path.join(OUT, "..", "source", "registered_2x.jpg"))
+# the wall as the Lab draws it: the Lab photo, upscaled to 2x (round P9.4: the cover patch is made on it)
+lab = cv2.imread(os.path.join(OUT, "..", "..", "lab_src", "assets", "wall", "lisbon_1755.jpg"))
+m = cv2.resize(lab, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
 fw = info["frame_window_lab_px"]; bx = info["box_lab_px"]
 bg = m[fw["y0"] * 2:fw["y1"] * 2, fw["x0"] * 2:fw["x1"] * 2].copy()
-p = cv2.imread(patch)
-bg[(bx["y0"] - fw["y0"]) * 2:(bx["y1"] - fw["y0"]) * 2, (bx["x0"] - fw["x0"]) * 2:(bx["x1"] - fw["x0"]) * 2] = p
+p = cv2.imread(patch, cv2.IMREAD_UNCHANGED).astype(np.float32); pa = p[..., 3:4] / 255 if p.shape[2] == 4 else 1.0
+sub = bg[(bx["y0"] - fw["y0"]) * 2:(bx["y1"] - fw["y0"]) * 2, (bx["x0"] - fw["x0"]) * 2:(bx["x1"] - fw["x0"]) * 2]
+sub[:] = (p[..., :3] * pa + sub * (1 - pa)).round().astype(np.uint8)
 bg = cv2.resize(bg, (720, 720), interpolation=cv2.INTER_CUBIC).astype(np.float32)
 e = cv2.imread(last, cv2.IMREAD_UNCHANGED).astype(np.float32)
 a = e[..., 3:4] / 255
@@ -64,12 +67,13 @@ ready = {
             "materials": "KHR_materials_unlit: the painted face (JPEG texture, the registered crop) and the clay body (flat colour), so frame 0 matches the wall under any light",
             "scale_to_lab_px": "1 cm = 7.6 Lab px (1280 px over 168.4 cm)"},
     "first_frame": {"path": "H2/roofline_fall_first.png", "bytes": sz(first), "note": "RGBA, identical to the wall at frame 0"},
-    "end_state": {"path": "H2/roofline_fall_end.png", "bytes": sz(last), "note": "RGBA, the shards at rest on the street"},
+    "end_state": {"path": "H2/roofline_fall_end.png", "bytes": sz(last), "note": "RGBA, the shards at rest on the street: the last one is still from frame 92 (3.03 s), so frames 92-98 do not move; hold the last frame as long as the scene needs"},
     "end_state_on_wall": {"path": "H2/roofline_fall_end_on_wall.png", "bytes": sz(os.path.join(OUT, "roofline_fall_end_on_wall.png")), "note": "review only: the end state over the wall with the cover patch"},
     "cover_patch": {"path": "H2/roofline_cover_patch.png", "bytes": sz(patch), "size_px": [240, 96], "box_lab_px": bx,
-                    "note": "optional: the band of houses just above the box (Lab y 540-588), as the buildings behind the fallen roof; Telea inpainting smeared a hole this size. The Lab's own cover patch can stay"}
+                    "format": "RGBA PNG at 2x Lab px, opaque inside, its outer 4 px feathered",
+                    "note": "what shows in the box once the shards have gone (draw it from first_motion_frame on): the panel's own houses from the same place one tile row up (so the joints line up; right of the joint at x 791 from the tile above and one to the left), Poisson-blended (seamlessClone) into the Lab photo round the box, so no rectangle shows. Made on the Lab photo (scripts/h2_cover.py)"}
   },
-  "duration_s": round(n / fps, 3), "fps": fps, "frames": n,
+  "duration_s": round(n / fps, 3), "fps": fps, "frames": n, "still_from_frame": 92,
   "roofline_box_lab_px": bx,
   "video_window_lab_px": fw, "video_px_per_lab_px": info["px_per_lab_px"],
   "placement": "draw the video's 720x720 colour over the Lab photo's window x 682-862, y 575-755 (180x180 Lab px; the Roofline box sits inside it at x 30-150, y 13-61 of the window); the box starts the fall exactly where the wall's roofline is, so draw the cover patch over the box from the first frame the shards move (first_motion_frame, 1-based)",
@@ -84,6 +88,8 @@ ready = {
     "Bullet rigid bodies (convex hulls), gravity 10.3 cm/s^2 per cm (the painted city's scale: 1 cm ~ 0.95 m), shards held until a crack runs out from the middle, the top row stiff (breakable fixed constraints), five hidden kinematic pushers give a short spinning shove out of the wall once the shards they reach are free, then slide back in; hidden colliders: the wall, a glass 6 cm in front (no shard leaves the wall by more), the street at Lab y 695 that catches them",
     "Bake to Keyframes by hand (the operator needs a UI context in background mode): every frame's simulated world matrix as location + quaternion keys, the spin in the wall's plane kept whole and the tilt out of it eased to 35 % (swing-twist about Y), so the painted faces stay toward the viewer (Generic tilt constraints made Bullet unstable)",
     "Cycles CPU, 24 samples, emission shading: the painted face shows the texture exactly at frame 0 and darkens as a shard turns from the viewer; clay body on the cut faces; motion blur 0.5; orthographic camera on the wall plane; film transparent",
+    "the settle (round P9.4): simulated to 4 s; once a shard is on the street and barely moving its last creep or rock eases out over a few frames and it holds still; the clip ends 12 frames after the last shard is still (settle_frames in the work's sim_info), so nothing moves on the last frames; frames before each shard's settle are the simulation's own",
+    "the cover patch (round P9.4): scripts/h2_cover.py, the panel's own painting one tile row up, matched by tile and Poisson-blended (no visible rectangle)",
     "ffmpeg (imageio-ffmpeg) stacked alpha; glTF exporter (unlit materials, JPEG texture), its 40 per-node clips merged into one clip 'fall'"
   ],
   "ai_used": False,
