@@ -25,7 +25,9 @@ function wstSliceY(R){var ys=R.stops.map(function(s){return placeById(s.place).p
 /* each bead's state, in the plan's order (the stops played first): done, partial, later (skipped or for next time), next, ahead */
 function wstBeads(R){var st=R.state,P=rtWayPath(R),nx=routeNext(st),later=(st.skipped||[]).concat(st.dropped||[]);
   var seq=P.seq.concat(later.filter(function(id){return P.seq.indexOf(id)<0}));
-  return seq.map(function(id,i){var p=placeById(id),s=st.done.indexOf(id)>=0?"done":st.partial[id]?"partial":later.indexOf(id)>=0?"later":id===nx?"next":"ahead";return{id:id,n:i+1,x:wstX(p.pos.x),s:s,name:rtName(id)}})}
+  // round P10.3: You, open has no order to number: the places seen are ticked, the others blank (C4)
+  var free=routeKind(rtRoute(R.id))==="free";
+  return seq.map(function(id,i){var p=placeById(id),s=st.done.indexOf(id)>=0?"done":st.partial[id]?"partial":later.indexOf(id)>=0?"later":id===nx?"next":"ahead";return{id:id,n:i+1,lab:free?(s==="done"?"\u2713":""):fmtNum(i+1),x:wstX(p.pos.x),s:s,name:rtName(id)}})}
 /* You: where the visitor stands along the wall (the camera's centre), or null */
 function wstYou(){var v=visitorAlongWall();return v==null?null:Math.max(0,Math.min(100,v*100))}
 /* the camera's window on the band (the screen's left and right edges back on the wall) */
@@ -37,7 +39,7 @@ function wstHtml(){var W=wstRoute();if(!W)return"";var R=W.R,bs=wstBeads(R),you=
   var cap=pk?esc(pk.name+(rtFar(pk.id)?" · "+rtFar(pk.id):""))+(!(R.phase==="stop"&&R.stops[R.i]&&pk.id===R.stops[R.i].place)?" "+compHtml("chip",{label:TXT("rt_strip_go"),on:true,attrs:' data-ws="go" data-wsid="'+esc(pk.id)+'"'}):""):esc(fmt(TXT("rt_strip_left"),fmtNum(left)));
   return'<div class="'+cls+'" role="group" aria-label="'+TXH("rt_strip")+'"><div class="ws-band" data-ws="band" style="background-image:url('+curWall().img()+');background-position:50% '+wstSliceY(R).toFixed(1)+'%">'+
     (v?'<span class="ws-view" style="left:'+v.l.toFixed(1)+'%;width:'+v.w.toFixed(1)+'%"></span>':"")+(you!=null?'<span class="ws-you" style="left:'+you.toFixed(1)+'%"><b>'+TXH("rt_strip_you")+'</b></span>':"")+
-    bs.map(function(b){return'<button type="button" class="ws-bead ws-bead--'+b.s+(pk&&pk.id===b.id?" is-picked":"")+'" style="left:'+b.x.toFixed(1)+'%" data-ws="bead" data-wsid="'+esc(b.id)+'" aria-label="'+esc(b.n+". "+b.name)+'">'+fmtNum(b.n)+'</button>'}).join("")+'</div>'+
+    bs.map(function(b){return'<button type="button" class="ws-bead ws-bead--'+b.s+(pk&&pk.id===b.id?" is-picked":"")+'" style="left:'+b.x.toFixed(1)+'%" data-ws="bead" data-wsid="'+esc(b.id)+'" aria-label="'+esc(b.n+". "+b.name)+'">'+esc(b.lab)+'</button>'}).join("")+'</div>'+
     '<div class="ws-foot"><span class="ws-cap">'+cap+'</span>'+(rest?"":compHtml("iconButton",{icon:"close",size:"s",kind:"plain",aria:TXT("rt_strip_fold"),attrs:' data-ws="fold"'}))+'</div></div>'}
 /* the layer: drawn over the wall while it shows, kept when nothing changed (no flicker while the camera moves) */
 var WST={html:""};

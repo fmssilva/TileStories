@@ -989,3 +989,17 @@ What each test file in this folder checks, by the modules it covers. How to run 
   (MUTATE: strip, rest, choices, log, pace, model, shell, keys). The phone's column puts the preview bar under the phone, so a test's
   click on the page scrolls with `block: "nearest"` (test12x, test12z): centring the bar scrolled the phone's top out of the window.
   test11l was recorded again: one named change, Explore's route row's honest minutes (#away).
+- *You lead, the ambient offer, a story's start, The line and the floor* (`world/route-plan`, `world/route-lead`, `world/route-ambient`,
+  `world/route-way`, `world/wall-strip`, `world/wall-route`, round P10.3, call 126): `tests/test13a.js` (Node, 1 s) checks the planner's new
+  rules with the study's example B: You, open's nearest unseen chain (from 12 m and from 19 m, two places woken out of order, ties, no
+  position), the wake (1.2 s, not 1.1 s; another place restarts it; the ambient pivot's 12 s; what may wake in order and open), the time
+  left's floor (60 s left with a 300 s floor: a whole route at Quick, nothing dropped; without it, drops; the last stop never dropped), a
+  story never dropping nor reordering, and rule 8's start (MUTATE: nearest, wake, floor, story, start). `tests/test13b.js` plays it by
+  real clicks: the console's `wt_lead` first (You, in order woken by walking after 1.2 s, You, open out of order then the nearest unseen,
+  the ambient offer once after 12 s and never twice, a story started on the picture), 6.1's Who leads and Type (one Undo step), 6.0's The
+  line and the ambient row, the lead (the toast, no balloon, the line, guidance quiet, the strip's Go there waking a stop), You, open's
+  ticks, a story's Walk there, The line Off and On the path zone, the floor after +2 min, and the three marks of the P10.2 review
+  (Playful's start balloon, Azu off the Reconstruction label, the drop line's first sentence) (MUTATE: wake, nearest, ambient, story,
+  line, floor, marks). The floor changed `wt_time`'s time beat: +2 min no longer drops a stop for time (the plan fits the Quick plan's
+  minutes), so its drop offer now comes from Classic's Stops at most 2 (App › 1.1). With all three leaders playing, `test12v`'s two
+  [editor] checks read Who leads without "later" and the route's line "You, in order leads".

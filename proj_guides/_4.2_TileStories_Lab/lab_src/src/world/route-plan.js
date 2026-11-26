@@ -2,14 +2,14 @@
    WallRoute (a ScriptableObject: who leads, the visit lengths it plays at, its stops), RouteStop, WallRouteBuilder.FromPlaces,
    VisitPlanner, StopTrimRule, RouteLink).
    - One route record for tours and circuits (call 118 a): who leads (Azu; You, in order; You, open), its stops (a place and its card,
-     each with a budget, an entry and an exit), the visit lengths it plays at. Only Azu leads in this round; the other two are declared.
+     each with a budget, an entry and an exit), the visit lengths it plays at. All three lead (round P10.3: world/route-lead.js).
    - The automatic route "A tour of the wall" (T2): the places with a card, one stop per card (a card's own place first, else the first
      along the wall), left to right along the wall, since that is how people walk. A new place with a card joins it by itself.
    - The planner (call 118 e, Q3: a place's tour shrinks automatically inside a route): for Quick and Classic, each stop's budget (a
      stop's telling at most, study §5.2's starting values) and what plays in it: the visit length's tags first (the caller's), then the
      budget: the entry and the exit always (their words are the route's), the stop's show always (the step the wall acts), then the
      steps in their order while they fit, the first that does not fit cut at a sentence end (never a step that asks), the rest left out. */
-var ROUTE_WHO=[{key:"azu",name:"Azu",plays:true},{key:"ordered",name:"You, in order",plays:false},{key:"open",name:"You, open",plays:false}];
+var ROUTE_WHO=[{key:"azu",name:"Azu",plays:true},{key:"ordered",name:"You, in order",plays:true},{key:"open",name:"You, open",plays:true}];
 /* each visit length's pace (seconds): a stop's telling at most and a link's walk (the phone may come down). The telling's defaults; the
    author's own values are App › 1.1's visit length rows (D.app.times.<len>.stopS, passed in as o.pace; round P10.2, call 121 f) */
 var ROUTE_PACE={quick:{stop:60,walk:12},classic:{stop:120,walk:20},deep:{stop:180,walk:25}};
@@ -63,7 +63,7 @@ function routePlan(stops,len,o){var pace=o.pace||ROUTE_PACE[len];if(!pace)return
    kept visible, a pause and a walk-off becoming Stopped, the sentence's resume, the ambient pivot's dwell, a walk past the next stop, a
    section and the Lab's real length (C5) */
 var ROUTE_FLEX={pace:0.5,story:2,near:1,exact:12,done:0.7,fresh:0.2,offer_s:8,kept_s:120,pause_s:120,walkoff_s:120,sentence_s:120,pivot_s:12,past_m:1.5,section_m:2.8,real_m:22.5,
-  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1};
+  blocked_s:180,pace_min:0.25,pace_max:1.5,walk_min_m:1,wake_s:1.2};
 /* a wall point's metres along the wall: wall {plane, lengthM} */
 function routeMetres(pos,wall){return pos.x/wall.plane.w*wall.lengthM}
 /* the walk (s) for some metres at the pace */
@@ -129,10 +129,15 @@ function routeOrder(left,ctx){ctx=Object.assign({kind:"flexible"},ctx||{});if(ct
   // the pins: a stop that opens comes first (unless the visitor chose another), a finale last
   var opens=force||byIdx.filter(function(s){return s.role==="opens"||s.role==="both"})[0]||null,fin=byIdx.filter(function(s){return s.role==="finale"&&s!==opens}).pop()||null;
   pins=[opens,fin].filter(Boolean);var mid=left.filter(function(s){return s!==opens&&s!==fin}),c2=Object.assign({},ctx);if(force){c2.here=force.m}
-  var body=mid.length<=ROUTE_FLEX.exact?routeExact(mid,opens,fin,c2):routeSweep(mid,opens,fin,c2),seq=(opens?[opens]:[]).concat(body,fin?[fin]:[]);
-  var r=out(seq,"");if(force){r.why="your choice";return r}
+  // round P10.3 (C4): You, open goes to the nearest place not yet seen, then the nearest from there (the pointer's next is always the
+  // nearest unseen); the pins still hold
+  var free=ctx.kind==="free",body=free?routeNearest(mid,opens?opens.m:c2.here):mid.length<=ROUTE_FLEX.exact?routeExact(mid,opens,fin,c2):routeSweep(mid,opens,fin,c2),seq=(opens?[opens]:[]).concat(body,fin?[fin]:[]);
+  var r=out(seq,"");if(force){r.why="your choice";return r}if(free){r.why="nearest first";return r}
   var inOrder=seq.every(function(s,i){return!i||s.idx>seq[i-1].idx}),pre=fin&&seq.length>1?seq[seq.length-2]:null;
   r.why=inOrder?"in order":fin&&pre&&Math.abs(pre.m-fin.m)>ROUTE_FLEX.section_m?"back for the finale":opens&&opens.role!==""?"opens first":r.backs>0?"nearer end first":"from here";return r}
+/* You, open (round P10.3, C4): the stops from the metres fromM, each time the nearest one left (ties: the author's order) */
+function routeNearest(mid,fromM){var rest=mid.slice(),seq=[],at=fromM==null?0:fromM,E=1e-9;
+  while(rest.length){var b=null;rest.forEach(function(s){var d=Math.abs(s.m-at),bd=b?Math.abs(b.m-at):Infinity;if(d<bd-E||Math.abs(d-bd)<=E&&b&&s.idx<b.idx)b=s});seq.push(b);rest.splice(rest.indexOf(b),1);at=b.m}return seq}
 /* the stops blocked now (ctx.blocked {id: until ms}, ctx.now), in the author's order; a stop the visitor chose is never held back */
 function routeBlockedOf(left,ctx){var b=ctx.blocked||{},now=ctx.now||0;return left.filter(function(s){return b[s.id]&&b[s.id]>now&&s.id!==ctx.force}).sort(function(a,c){return a.idx-c.idx})}
 /* ----- Fitting the time left (round P10.2, call 121 c; study _4.5.1 §4.2 rule 6; Unity, PROPOSED: RoutePlanner.Fit) ----- */
@@ -151,8 +156,10 @@ function routeFitSecs(ids,budget,ctx){var by=routeById(ctx.stops),t=0,pace=ctx.p
    Classic, then Quick), then the next, until it fits. (c) then drop, for list and open routes only: the stop not pinned with the lowest
    value per second (its telling plus the walk its removal saves) leaves, the order is solved again, until it fits; the stops dropped are
    OFFERED by the runner ("For next time: ..."), never silent. (d) a story never drops: over says by how much. The cap drops first (no
-   shrink helps it). Returns {order, budget {id: length}, dropped [ids], over (s), secs} */
-function routeFit(order,ctx){var by=routeById(ctx.stops),ids=order.slice(),budget={},dropped=[],kept=ctx.kind==="kept",cap=ctx.cap!=null&&ctx.cap>0?ctx.cap:null,left=ctx.left!=null?Math.max(0,ctx.left):null;
+   shrink helps it). The floor (call 126 b): however late the visitor is, the time left is never taken below ctx.floor (s: the visit's
+   Quick plan), so a short, whole route is always offered; the last stop is never dropped either way.
+   Returns {order, budget {id: length}, dropped [ids], over (s), secs} */
+function routeFit(order,ctx){var by=routeById(ctx.stops),ids=order.slice(),budget={},dropped=[],kept=ctx.kind==="kept",cap=ctx.cap!=null&&ctx.cap>0?ctx.cap:null,left=ctx.left!=null?Math.max(0,ctx.left,+ctx.floor||0):null;
   ids.forEach(function(id){budget[id]=ctx.len});var secs=function(){return routeFitSecs(ids,budget,ctx)},timeOk=function(){return left==null||secs()<=left+1e-6},capOk=function(){return cap==null||ids.length<=cap};
   var pinned=function(id){var r=(by[id]||{}).role;return r==="opens"||r==="finale"||r==="both"};
   // never the last stop: a route that keeps nothing is no route (the visitor still has the stop in front of them)
@@ -176,6 +183,19 @@ function routeLaterNear(st,stops,here,sectionM){if(here==null)return null;var by
   (st.skipped||[]).forEach(function(id){var s=by[id];if(!s||off.indexOf(id)>=0)return;var d=Math.abs(s.m-here);if(d<=(sectionM||ROUTE_FLEX.section_m)&&d<bd){bd=d;best=id}});return best}
 /* the next stop: the plan's first (the pointer, the line's lit stretch and the link all read it) */
 function routeNext(st){return st&&st.order&&st.order.length?st.order[0]:null}
+/* ----- You lead (round P10.3, call 126 c; study _4.5.1 §4.1, _4.5 C4; Unity, PROPOSED: RouteLeadRule, OpenCircuitRule) ----- */
+/* the places that may wake now: You, in order (and a story) only the plan's next; You, open any stop not yet seen (one kept for Later
+   included: the visitor walked back to it) */
+function routeWakeable(st,kind,stops){if(kind!=="free"){var n=routeNext(st);return n?[n]:[]}var d=(st&&st.done)||[];return(stops||[]).filter(function(s){return d.indexOf(s.id)<0}).map(function(s){return s.id})}
+/* a stop wakes on arrival (Find it's aim rule): its place held in the middle of the view for wake_s (1.2 s). w {id, t}: the place held
+   and since when (ms); id the place in the middle now that may wake (null: none); s the seconds it takes (the wake's 1.2 s by default;
+   the ambient pivot's 12 s). Returns {id, t, woke: the place, or null} */
+function routeWake(w,id,now,s){w=w||{};if(!id)return{id:null,t:0,woke:null};if(w.id!==id)return{id:id,t:now,woke:null};return{id:id,t:w.t,woke:now-w.t>=(s||ROUTE_FLEX.wake_s)*1000?id:null}}
+/* rule 8: a story (kept order) starts at its first stop left. Away from it (more than half a section, sectionM): {walkTo, m (signed
+   metres from where the visitor stands)} for the two chips, Walk there and Start here on the picture; null when the visitor stands at it
+   or has no position (the rest view plays it in order). It never starts mid-story */
+function routeKeptStart(left,here,sectionM){if(here==null||!left||!left.length)return null;var f=left.slice().sort(function(a,b){return a.idx-b.idx})[0],d=f.m-here;
+  return Math.abs(d)<=(sectionM||ROUTE_FLEX.section_m)/2?null:{walkTo:f.id,m:d}}
 /* the stop that was cut: run {show (its show played; true when it has none), heard (s), kept (s planned), entryOnly}. Done at its show and
    70 % heard (it ticks, never replayed); fresh under 20 % or only its entry line (from its teaser again); partial otherwise (its step and
    sentence kept: within 2 min at the sentence, later after "Where we were: …") */

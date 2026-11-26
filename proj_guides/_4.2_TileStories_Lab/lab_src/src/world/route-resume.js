@@ -49,7 +49,9 @@ function rtContinue(id,at){var H=ui.routeHeld;if(!H||H.id!==id){var s=rtSavedSta
     Object.keys(H.state.partial).forEach(function(k){H.state.partial[k]=Object.assign({},H.state.partial[k],{t:0})})}
   ui.routeHeld=null;rtOfferHide();if(typeof hideStopUi==="function")hideStopUi();if(G.on)stopTour();tapClose();rtListClose(true);if(LAB.wall!=="lisbon")setWall("lisbon");if(ui.view!=="main"||ui.stop!=="closed")goScreen("main",{stop:"closed"});
   var R=H;ui.route=R;R.holdKind=null;R.holdWhy=null;R.played=true;var ctx=rtCtx(R,rtHere());R.state=routeReduce(R.state,{type:"continue"},ctx);if(at)R.state=routeReduce(R.state,{type:"jump",id:at},ctx);
-  var nx=routeNext(R.state);if(!nx){rtEndRoute("nothing left");return}R.back=!R.state.partial[nx];emit("route.continued",id);rtGo(rtIdx(R,nx))}
+  var nx=routeNext(R.state);if(!nx){rtEndRoute("nothing left");return}R.back=!R.state.partial[nx];emit("route.continued",id);
+  // round P10.3: when the visitor leads, Continue goes back to leading (the line and the pointer to the next); a stop chosen plays now
+  if(!at&&firstAnswer("route.link",R,rtIdx(R,nx),undefined)===true)return;rtGo(rtIdx(R,nx))}
 /* the app closed or reloaded mid-route (the next visit): the place saved with the stop playing cut where it is (done, partial or fresh) */
 function rtLeaving(){var R=ui.route;if(!R)return;var st=R.state;if(R.phase==="stop"&&G.on&&rtStopNow())st=routeReduce(st,{type:"stopCut",id:R.stops[R.i].place,run:rtRun(R)},rtCtx(R,rtHere()));rtSave(Object.assign({},R,{state:st}))}
 window.addEventListener("pagehide",rtLeaving);

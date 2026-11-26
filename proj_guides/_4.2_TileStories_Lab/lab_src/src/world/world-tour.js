@@ -246,11 +246,11 @@ function wtAzu(p,P,st){if(guideSetting("mascot")===false||ui.wt.end){azWallOff()
   to.y=Math.max(wtTopBand()+size,Math.min(H-wtFootBand(),to.y));var hop=ui.wt.hop;ui.wt.hop=false;azWallStand(to,size,hop,null,!!ui.wt.link);ui.wt.azu={x:to.x,y:to.y,size:size};
   G.azLookAt={x:P.x,y:P.y,key:"wt:place",at:performance.now()}}
 /* Azu's ledge on the balloon's side (call 110 c): beside the place's box at its foot when the balloon is beside it; on its top ledge,
-   next to the balloon, when the balloon floats above it. Then Azu keeps off the balloon and the step's stage (the facts, the wipe, the
-   tile and its back): it steps along the ledge, outward first, never past the screen's edge */
+   next to the balloon, when the balloon floats above it. Then Azu keeps off the balloon, the step's stage (the facts, the wipe, the
+   tile and its back) and a standing model's Reconstruction label: it steps along the ledge, outward first, never past the screen's edge */
 function wtAzuLedge(p,size){var bx=wtPlaceBox(p),a=worldToScreen(bx.x0,bx.y0),z=worldToScreen(bx.x1,bx.y1),B={l:Math.min(a.x,z.x),t:Math.min(a.y,z.y),r:Math.max(a.x,z.x),b:Math.max(a.y,z.y)},
     W=ph.offsetWidth,bb=ui.wt.ballBox,left=ui.wt.side==="left",
-    obs=[].map.call(ph.querySelectorAll(".wtour .wt-ball,.wtour .wt-fact,.wtour .wt-cmp,.wtour .wt-flip,.wtour .wt-flip.on .bc,.mainc .mn-ptr"),function(e){var r=phRect(e);return{l:r.l,t:r.t,r:r.l+r.w,b:r.t+r.h}}),
+    obs=[].map.call(ph.querySelectorAll(".wtour .wt-ball,.wtour .wt-fact,.wtour .wt-cmp,.wtour .wt-flip,.wtour .wt-flip.on .bc,.mainc .mn-ptr,.ts-recon"),function(e){var r=phRect(e);return{l:r.l,t:r.t,r:r.l+r.w,b:r.t+r.h}}),
     cover=function(c){var q={l:c.x-size*0.4,t:c.y-size,r:c.x+size*0.4,b:c.y};return obs.reduce(function(n,o){return n+Math.max(0,Math.min(q.r,o.r)-Math.max(q.l,o.l))*Math.max(0,Math.min(q.b,o.b)-Math.max(q.t,o.t))},0)},
     free=function(c){return c.x>=size*0.5&&c.x<=W-size*0.5&&cover(c)===0},
     C=[],foot=function(lf){return{x:lf?B.l-size*0.45:B.r+size*0.45,y:B.b}},slide=function(c,dir){for(var i=0;i<=3;i++)C.push({x:Math.max(size*0.5,Math.min(W-size*0.5,c.x+dir*size*0.6*i)),y:c.y})};

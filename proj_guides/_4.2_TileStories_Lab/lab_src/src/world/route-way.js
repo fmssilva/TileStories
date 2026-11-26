@@ -13,6 +13,12 @@
    - The Lab's Real length switch (the preview bar, developer-only): the plane taken as the real 22.5 m wall and the view held to one
      section (about 2.8 m a frame), so a walk is a pan; it stands in for a measured wall (its distances show). */
 D.wall.scaleOk=false;LAB.realLength=false;
+/* round P10.3 (call 118 e, Q4): 6.0 › Routes › The line: Along the foot (the default), On the path zone (a route with a path zone uses
+   it; until zones exist the line runs along the foot and the Editor says so), Off (no line nor beads: the strip and the pointer still
+   lead) */
+D.wall.routeRules={line:"foot"};
+var RT_LINE=[["foot","Along the foot"],["path","On the path zone"],["off","Off"]];
+function rtLineRule(){var v=D.wall.routeRules.line;return v==="path"||v==="off"?v:"foot"}
 /* the line's place and size (cm on the wall): along the foot of the places, below_cm under the lowest stop and never lower than foot_cm over
    the painting's foot (on the real 1.1 m panel that is its foot; on the Lab's tall stand-in picture it stays above the dock), the second
    lane under it; a big step (m, Fun) */
@@ -30,7 +36,7 @@ var WAY={sig:"",t0:0,beads:[]};
 function rtWayState(){var R=ui.route;if(R&&R.state)return{R:R,dim:false};if(typeof rtHeldDim==="function"&&rtHeldDim())return{R:ui.routeHeld,dim:true};return null}
 /* the path: the stops played, then the plan; the index of the place the visitor is at (the stop playing, or the last one played) */
 function rtWayPath(R){var st=R.state,seq=st.done.concat(st.order.filter(function(id){return st.done.indexOf(id)<0})),ci=st.phase==="stop"&&st.at?seq.indexOf(st.at):st.done.length-1;return{seq:seq,ci:ci}}
-function rtWayDraw(e,now){var W=rtWayState();WAY.beads=[];if(!W||LAB.wall!=="lisbon")return;var R=W.R,st=R.state,x=e.ctx,u=1/e.sc,pl=e.pl,P=rtWayPath(R),seq=P.seq,ci=P.ci;if(seq.length<1)return;
+function rtWayDraw(e,now){var W=rtWayState();WAY.beads=[];if(!W||LAB.wall!=="lisbon"||rtLineRule()==="off")return;var R=W.R,st=R.state,x=e.ctx,u=1/e.sc,pl=e.pl,P=rtWayPath(R),seq=P.seq,ci=P.ci;if(seq.length<1)return;
   var low=Math.max.apply(null,R.stops.map(function(q){return placeById(q.place).pos.y})),y0=Math.min(pl.h-ROUTE_WAY.foot_cm*pl.pxcm,low+ROUTE_WAY.below_cm*pl.pxcm),lane=ROUTE_WAY.lane_cm*pl.pxcm,X={};R.stops.forEach(function(s){X[s.place]=placeById(s.place).pos.x});
   var play=profileNow().style==="playful",col=themeVar(play?"--ts-accent":"--ts-wall-mark"),halo=themeVar("--ts-chrome-glass-hero")||themeVar("--ts-scrim"),lw=(parseFloat(themeVar("--ts-balloon-string"))||2)*u;
   var telling=G.on&&ui.wt&&!ui.wt.link,alpha=W.dim?0.45:telling?0.75:1;
@@ -46,11 +52,11 @@ function rtWayDraw(e,now){var W=rtWayState();WAY.beads=[];if(!W||LAB.wall!=="lis
   legs.forEach(function(l,i){var prev=legs[i-1],pts=[];if(prev&&prev.y!==l.y)pts.push([l.a,prev.y]);pts.push([l.a,l.y]);var len=Math.abs(l.b-l.a),end=l.b;
     if(l.kind!=="behind"){if(budget<=0)return;if(len>budget)end=l.a+(l.b-l.a)*budget/len;budget-=len}pts.push([end,l.y]);stroke(pts,l.kind)});
   // the beads, numbered by the plan: filled done, hollow partial, ringed ahead; the next one lit
-  var r=(parseFloat(themeVar("--ts-balloon-bead"))||48)/4*u,fs=r*1.15,nxt=routeNext(st);x.setLineDash([]);x.textAlign="center";x.textBaseline="middle";x.font="700 "+(fs*(parseFloat(themeVar("--ts-text-step"))||1))+"px "+themeVar("--ts-font-body");
+  var r=(parseFloat(themeVar("--ts-balloon-bead"))||48)/4*u,fs=r*1.15,nxt=routeNext(st),free=routeKind(rtRoute(R.id))==="free";x.setLineDash([]);x.textAlign="center";x.textBaseline="middle";x.font="700 "+(fs*(parseFloat(themeVar("--ts-text-step"))||1))+"px "+themeVar("--ts-font-body");
   seq.forEach(function(id,i){var bx=X[id],by=y0,done=st.done.indexOf(id)>=0,part=!!st.partial[id],lit=id===nxt;
     x.beginPath();x.arc(bx,by,r+u,0,7);x.fillStyle=halo;x.globalAlpha=alpha*0.7;x.fill();x.globalAlpha=alpha;
     x.beginPath();x.arc(bx,by,r,0,7);if(done){x.fillStyle=col;x.fill()}else{x.fillStyle=halo;x.fill();x.lineWidth=(lit?2.2:part?1.8:1.2)*u;x.strokeStyle=col;if(part)x.setLineDash([lw*1.5,lw*1.2]);x.stroke();x.setLineDash([])}
-    x.fillStyle=done?(play?themeVar("--ts-on-accent"):c32(WALL_ART.black,0.9)):part?col:c32(WALL_ART.white,0.95);x.fillText(fmtNum(i+1),bx,by+u*0.5);WAY.beads.push({id:id,x:bx,y:by})});
+    x.fillStyle=done?(play?themeVar("--ts-on-accent"):c32(WALL_ART.black,0.9)):part?col:c32(WALL_ART.white,0.95);x.fillText(free?(done?"\u2713":""):fmtNum(i+1),bx,by+u*0.5);WAY.beads.push({id:id,x:bx,y:by})});
   x.restore()}
 on("world.drawUnder",rtWayDraw);
 /* the bead under a tap (screen px), within half the touch target */
@@ -61,7 +67,7 @@ on("world.tap",function(p,sx,sy){var W=rtWayState();if(!W)return;var b=rtBeadAt(
 ["route.started","route.stop","route.link","route.held","route.ended","route.continued"].forEach(function(n){on(n,function(){if(typeof worldKick==="function")worldKick()})});
 
 /* ----- the pointer: while the route is held and dimmed, the next stop's edge pointer comes first, with its distance; a tap continues ----- */
-on("pointers.list",function(out){if(!rtHeldDim())return out;var nx=routeNext(ui.routeHeld.state),o=out.filter(function(q){return q.p.id===nx})[0];if(!o)return out;o.far=rtFar(nx);o.rt=true;return[o].concat(out.filter(function(q){return q!==o}))});
+on("pointers.list",function(out){var L0=ui.route&&ui.route.phase==="lead";if(!rtHeldDim()&&!L0)return out;var nx=routeNext((L0?ui.route:ui.routeHeld).state),o=out.filter(function(q){return q.p.id===nx})[0];if(!o)return out;o.far=rtFar(nx);o.rt=true;return[o].concat(out.filter(function(q){return q!==o}))});
 ph.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mainptr]");if(!b||!rtHeldDim())return;if(b.dataset.mainptr===routeNext(ui.routeHeld.state))rtContinue(ui.routeHeld.id)},true);
 
 /* ----- Lab only: Real length (the preview bar, developer-only): 22.5 m, one section a frame, the foot in view ----- */
@@ -78,4 +84,8 @@ edPart("wall:scale",function(){var w=rtWall(),pl=D.wall.plane;return fo("wall:sc
   return row("The scale",pseg("D.wall.scaleOk",["false","true"],["Not verified","Verified"]),"Verified once the wall's length has been measured on site (the reference photo's "+pl.w+" units at "+pl.pxcm+" a centimetre). Until then the routes time a walk by the visit length's token and the pointer shows no distance, so a wrong scale never says a wrong distance (call 121). Unity: WallConfigData's metric scale, from the tracking map.")+
     rowRo("Its length",(w.real?"22.5 m (the Lab's Real length: the real wall's measured length, a stand-in for a verified scale)":(pl.w/pl.pxcm/100).toFixed(2)+" m (from the reference photo)")+" · "+(w.verified?"distances shown, walks measured at "+ROUTE_FLEX.pace+" m/s":"no distances shown, walks by the token"),"The route planner's metres (world/route-plan.js routeMetres) read this length. The Lab's Real length switch on the preview bar takes the plane as the real 22.5 m wall (developer-only).")},2)});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.scaleOk|"));
+on("expShared.rows",function(h){return h+row("The line",pseg("D.wall.routeRules.line",RT_LINE.map(function(x){return x[0]}),RT_LINE.map(function(x){return x[1]})),"How a route shows its way on the wall (C1, call 118 e). Along the foot (the default): a thin line under the places, joining the stops in the plan's order, solid behind, dotted ahead, the next stretch lit, numbered beads (You, open: a tick on each place seen). On the path zone: a route that follows a street or a river draws it along its path zone (Places › 3.2 Zones, a line zone) instead. Off: no line nor beads; the strip and the edge pointer still lead. Its look follows the balloon's string (Marker Config › 2.3). Unity: a LineRenderer on the wall root along the foot, or a Splines extrude along the path zone, its material from the theme (PROPOSED: RouteLineView).")+
+  (rtLineRule()==="path"?rowRo("Its path zone","No path zone on this wall yet (zones come with Places › 3.2): the line runs along the foot","No silent fallback: the route draws along the foot until a line zone is declared for it."):"")+
+  rowRo("The ambient offer","With no route playing, a place held in the middle of the view for "+ROUTE_FLEX.pivot_s+" s: Azu offers it once (Hear its story · Not now), never twice for the same place in a visit","A fixed rule (the work plan's ambient pivot; Serrell's dwell): the visitor lingering is a question. Shown so the author knows it; nothing is set here. Unity: AmbientPivotRule (PROPOSED).")});
+rowDemos({"D.wall.routeRules.line":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo"})},ring:".wtour|.rt-lead|.gdock"}});
 rowDemos({"D.wall.scaleOk":{wall:true,wait:0,act:function(){rtStart("wall_tour",{why:"the Editor's demo"})},ring:".wt-dock|.wtour|.gdock"}});

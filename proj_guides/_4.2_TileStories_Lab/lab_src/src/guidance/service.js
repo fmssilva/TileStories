@@ -90,7 +90,7 @@ function gdContext(){var t=-Infinity,mv=G.gd.movedAt,wa=G.gd.wallAt,st=ph.queryS
   var onCard=gdOnCard(),mo=G.gd.moment||null;
   return Object.assign(gdCtxBase(),{scrollAt:G.gd.scrollAt,onCard:onCard,cues:onCard?cueTargets(mo==="open"):{},moment:mo,
     demo:!!G.gd.demo,showing:G.gd.cur?G.gd.cur.item.label:gdTryPlaying()?"Show me ("+gdTryWord(gdTryItem(G.gd.tryShow.id)||{teaches:""})+")":null,
-    remark:ph.querySelector(".azbub")?"The mascot's bubble":null,
+    remark:ph.querySelector(".azbub")?"The mascot's bubble":null,route:typeof rtLeading==="function"&&rtLeading()?"a route the visitor leads (as a tour)":null,
     pokes:P.gdVisitor.visit.pokes||0,idleSince:Math.max(G.gd.actAt==null?t:G.gd.actAt,mv==null?t:mv,P.gdVisitor.visit.at||0),
     speaking:speaking,state:sk?GD_STATES[sk]||sk:null,
     panel:overlayOn("settings")?"Settings":overlayOn("ask")?"Ask about the view":overlayOn("menu")?"the ✦ menu":overlayOn("contents")?"Contents":overlayOn("try")?"Things to try":null,

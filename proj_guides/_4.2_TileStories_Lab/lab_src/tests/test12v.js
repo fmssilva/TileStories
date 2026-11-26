@@ -18,8 +18,8 @@
 // [rest]     without the camera (the preview bar's No camera) Explore's route plays on the rest view, and a link walks the photo to the
 //            next place by itself;
 // [editor]   Experiences › 6.1 Routes: the automatic row first (Automatic · from the places, Azu leads, each length's minutes, 4 stops);
-//            opened: Who leads (Azu; You, in order · later; You, open · later), each stop with its minutes per length; a real click on
-//            You, in order writes it (one Undo step) and says Azu leads until it plays;
+//            opened: Who leads (Azu; You, in order; You, open: all three play since round P10.3), each stop with its minutes per length;
+//            a real click on You, in order writes it (one Undo step) and the route's line says You, in order leads;
 // [voice]    the registry has the route's lines (the start per visit length and audience, each arrival, each link between two stops,
 //            the end), owned by world/wall-route.
 // MUTATE=1 (or a list: budget, link, pointer, walk, jump): every step plays; a stop's end goes to What next? (no link); the edge pointer
@@ -147,9 +147,9 @@ const { chromium, labUrl } = require('./pw');
   await R('undo();""'); await W(300); const ed4 = await R('D.wall.routes[0].who');
   ok('[editor] Experiences › 6.1 Routes: the automatic row first (Automatic · from the places, Azu leads, each length\'s minutes, 4 stops)',
     ed1.node && ed1.item && ed1.first === 'route:wall_tour' && /A tour of the wall/.test(ed1.line) && /Automatic · from the places · Azu leads · Quick · about \d+ min · Classic · about \d+ min/.test(ed1.line) && /4 stops/.test(ed1.line), ed1);
-  ok('[editor] opened: Who leads (Azu; You, in order · later; You, open · later), each stop with its minutes at Quick and Classic, Try',
-    ed2.who.join('|') === 'Azu|You, in order · later|You, open · later' && ed2.rows.indexOf('Try') >= 0 && ed2.stops.length === 4 && ed2.stops.every(t => /Quick about \d+ min .* Classic about \d+ min/.test(t)), ed2);
-  ok('[editor] a real click on You, in order writes it (one Undo step back) and the row says Azu leads until it plays', undo0 === 'azu' && wrote && ed3[0] === 'ordered' && /later: Azu leads until it plays/.test(ed3[1]) && /Azu leads until You, in order plays/.test(ed3[3]) && ed4 === 'azu', { undo0, ed3, ed4 });
+  ok('[editor] opened: Who leads (Azu; You, in order; You, open), each stop with its minutes at Quick and Classic, Try',
+    ed2.who.join('|') === 'Azu|You, in order|You, open' && ed2.rows.indexOf('Try') >= 0 && ed2.stops.length === 4 && ed2.stops.every(t => /Quick about \d+ min .* Classic about \d+ min/.test(t)), ed2);
+  ok('[editor] a real click on You, in order writes it (one Undo step back) and the route line says You, in order leads', undo0 === 'azu' && wrote && ed3[0] === 'ordered' && /You, in order leads/.test(ed3[1]) && !/later/.test(ed3[1]) && ed4 === 'azu', { undo0, ed3, ed4 });
 
   // ---------- [voice] ----------
   const vo = await J('(function(){var L=voiceLines({lang:"en"}).filter(function(x){return x.owner==="world/wall-route"});return{n:L.length,w:L.map(function(x){return x.where})}})()');

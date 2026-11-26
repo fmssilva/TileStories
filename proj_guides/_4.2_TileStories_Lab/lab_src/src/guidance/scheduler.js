@@ -41,6 +41,8 @@ function gdGate(ctx,now){if(!ctx.on)return"Guidance is Off";if(ctx.demo)return"a
   if(ctx.pages)return"quiet while "+ctx.pages+" "+(/^the first/.test(ctx.pages)?"run (the app's start)":"shows");
   /* round 6: the visitor's own Tips (Settings › The guide › Tips): Off silences every push item (the ✦ and Ask still answer) */
   if(ctx.tips==="off")return"the visitor turned Tips Off (Settings › The guide › Tips)";
+  /* round P10.3: a route the visitor leads is a tour walked: quiet as in one */
+  if(ctx.route)return"quiet during "+ctx.route;
   if(ctx.showing)return"one at a time: "+(/^the /i.test(ctx.showing)?"":"the ")+ctx.showing+" is showing";if(ctx.remark)return"one at a time: "+ctx.remark+" is showing";
   if(ctx.speaking)return"never over a sentence: the guide is speaking";
   if(ctx.state)return"quiet while a system state shows ("+ctx.state+")";

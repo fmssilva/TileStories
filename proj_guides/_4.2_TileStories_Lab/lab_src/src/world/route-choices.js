@@ -12,7 +12,7 @@
    - End here: the route's end line for a route ended early, then What next?.
    Each moment is a few chips on the tour balloon (wt.balloon), its line said by Azu; it answers route.afterStop once, then the route goes
    on (wall-route.js rtAfterStop). */
-D.wall.routeRules={atStop:""};
+D.wall.routeRules.atStop="";
 scopeDeclare("D.wall.routeRules.atStop",["length"]);D.wall.routeRules.atStop=scopeFull("D.wall.routeRules.atStop",function(c){return c.length==="quick"?"go":"choices"});
 ["rt_choose","rt_ask","rt_skip_q","rt_later_near","rt_later_end","rt_drop","rt_end_here"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.wall\\.routeRules\\.|"));
