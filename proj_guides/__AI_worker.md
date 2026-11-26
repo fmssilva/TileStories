@@ -19,131 +19,90 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P9.3 Make media v0 and the hero hosts (calls 114, 115), proj_guides\_4.4_Content_Generation_Study.md`
+## `And now: Lab round -- P9.4 the cracks as an asset, the heroes published, the small fixes (calls 116, 117)`
 GATE: Lab.
 
 **Where we are:**
-- **P9.2 is done** (c645b15; call 114).
-- **The developer made call 115. Read it:**
-  - (a) the method: the easiest way that shows quality, with a Unity path named but possibly different. No Unity until the whole prototype is done.
-  - (b) content generation is a framework of options for authors.
-  - (c) the free hero tests first.
-  - (d) the Wikimedia high-resolution photo is the generation source.
-  - (e) the label rule.
-  - (f) generation runs from a job card the Architect runs locally.
-  - (g) the defaults taken: stacked-alpha MP4, the ladder file → code twin → still, music.
-- **This round is the study's §9.** Read the study's §2, §4, §5, §6 and §9 before you start.
-- **A second agent runs in parallel, outside `src/`:** the asset maker. It makes the free hero assets H2 (the Blender roofline fall) and H3 (depth layers and the carriage) into `proj_guides/_4.2_TileStories_Lab/hero/`, registered to the Lab's wall photo. It writes `hero/H2/READY.json` and `hero/H3/READY.json` when each is done. **You make H1 yourself** (a code look).
-- **Defaults taken on P9.2's questions** (the developer may change them):
-  - Fun's quake keeps the river out;
-  - the pointers during a tour keep the best 3.
+- **P9.3 is done** (da4885d; call 116).
+- **The developer made call 117. Read it:**
+  - (a) H2 plays as the GLB;
+  - (b) the CC BY-SA photos are for the prototype only;
+  - (c) the demo wall's budget is 25;
+  - (d) H3 has no AI label;
+  - (e) this round, plus a study in parallel.
+- **The asset maker runs in parallel again**, in `proj_guides/_4.2_TileStories_Lab/hero/`. It makes the quake's cracks as an asset in `hero/H2c/` (a crack mask sequence or a crack-reveal texture, and its `READY.json`), and it polishes H2 (the cover patch's edge, the last settling shards).
+- **A read-only study** of the wall-level experiences also runs (no files in `lab_src`). Ignore it.
 
-**The PC (call 77 c):** this is a 16 GB laptop.
-- **One heavy process at a time, across BOTH agents:** test runs, Blender renders and model inference.
-  - Before any heavy run, check that `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\HEAVY_RUNNING` does not exist, then create it with your name and the time. Delete it when the run ends.
-  - If it exists, wait (poll every 60 s from a background script, never `sleep` in the foreground).
-- Free memory over ~3 GB and the CPU under ~40 % before each timed run.
-- Run a rerun of several files as ONE background script, one file at a time.
-- Before each run, check for stray node, Edge or bash test processes.
-- No self-test this round.
+**The PC:** one heavy process at a time ACROSS the agents.
+- Before any heavy run, check that `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\HEAVY_RUNNING` does not exist. Then create it with your name and the time, and delete it after. If it exists, wait (a background poll every 60 s).
+- Free memory over ~3 GB and the CPU under ~40 %.
+- Check for stray processes. Run reruns as ONE background script.
+- No self-test.
 
-### A · The record shape (study §9.1)
-- `core/media.js` + `STATE_MAP.md`:
-  - kinds `video`, `layers`, `sprite`, `text`;
-  - the fields `role`, `files`, `format`, `fits`, `make`, `inputRights`, `fallback`;
-  - `ai` derived from `make`;
-  - `mediaProblems`' new checks;
-  - `MEDIA_PRICES` (with its date) and the pure `mediaQuote`.
-- **The label rule (call 115 e):** "Animated with AI" when it brings what is there to life; "Reconstruction · AI" when it shows a lost state. It is derived, never typed.
+### A · The heroes approved and played (call 117 a, c, d)
+1. **H2's GLB is the fall track's default.** Approve its record (the developer's call 117 a). The video stays a choice; the code fall stays the twin.
+2. **The demo wall's budget stays 25,** marked approved (117 c).
+3. **H3's record is approved with no AI label** (117 d). The carriage's record is approved too.
+4. **The CC BY-SA credit** (Vitor Oliveira, Flickr: Portuguese_eyes, CC BY-SA 2.0) shows on every record made from these photos, in How we know and on the credits page.
+   - Their `inputRights` say "prototype only" (117 b).
+   - A build check refuses them in `python build.py --published` for a shipped app, but allows them in the Lab's publish.
+5. **H1 stays as it is.** Its records stay Draft until the developer has seen it live.
 
-### B · Make media in place (study §9.2-9.4)
-1. **+ Make media** in Places › POI › Media, and **Make media for this use** in the POI's On the wall use: the study's §4 steps as one foldout, with the quote line.
-2. **Generate writes a job card:** a JSON with kind, crop, prompt, generator, quote, and the input's rights. It can be copied or downloaded. **"Add the files"** takes the Architect's outputs back as Draft takes.
-3. **Review on the wall:**
-   - the takes side by side on the region, with a toggle to the code twin;
-   - the auto-check chips (from the job's QA JSON);
-   - Approve.
-   - Library › All media gains the Review queue.
-4. **Library › Authoring v0:**
-   - the providers: key found yes / no, from the Services check, **never the key**; prices with their date;
-   - each kind's default generator and format;
-   - the monthly cap per provider ($10) and the spend meter;
-   - the style guide: the palette from the wall's art, negatives, motion rules;
-   - prompt templates per kind.
-- The Editor rules hold: in place, defaults from tokens, no per-field override buttons. Count the clicks (about 4 from a use to a job card).
+### B · The cracks as an asset (the asset maker's `hero/H2c/`)
+- When `hero/H2c/READY.json` exists, the scene's cracks part plays the asset: a thin, realistic crack reveal along the tile joints and across the glaze, registered to the wall. It replaces the thick black code lines.
+- The code cracks stay as its twin, made thinner: 1-2 px dark with a light edge at phone size, never a cartoon outline.
+- If the asset is not ready by your tests, do the thinner code twin only, and say so.
 
-### C · Four hosts on the wall (study §9.5)
-- **The four hosts:**
-  - **Living panel** (`part:"video"`): a stacked-alpha MP4 decoded through the stage's WebGL into the wall canvas, feathered, the grout re-laid, the palette LUT, frame 0 crossfaded from the wall. Unity: VideoPlayer → RT → Shader Graph.
-  - **Depth layers** (`part:"layers"`): each layer drawn at its cm through the wall camera's projection. Unity: quads at z.
-  - **A GLB on a part with a clip:** the model host's wall slot takes a record and a clip name. Unity: glTFast + Animation.
-  - **A sound on a region:** an HRTF `PannerNode` at the region. Unity: AudioSource + Steam Audio.
-- The agent template also takes a sprite-sheet record.
-- No CSS masks or blends: canvas and WebGL only (the Unity lint).
-- **The fixed ladder:** file → code twin (weak phones, load failures, Calm) → still (Reduce Motion).
-- **Test each host with a small fixture file you make** (a 2 s stacked-alpha MP4 from ffmpeg, two PNG layers, the existing arch .glb), so the hosts do not wait on the asset maker.
+### C · Publish the heroes
+- `tools/publish.py` stages `../hero/` files the Lab uses, each GLB as a `.glb.js` made in the stage (never written into `hero/`), with the size limits in mind (64 MB and 255 files per publish part).
+- Only the files the records point at go; the source photos stay out.
+- Say the stage's size and file count.
 
-### D · The hero assets in (study §9.6)
-1. **H1, yours:** a flow-map code look on the sky row and the river row, with the grout re-laid and the palette locked. It loops with no seam over 60 s. It is the code twin the videos are judged against. Unity: a Shader Graph flow map.
-2. **H2 and H3, from the asset maker,** if their `READY.json` exists before your tests:
-   - **H2:** both outputs on the palace's Roofline part, as a choice of the scene's "fall" track: (a) the stacked MP4 on the Living panel host; (b) the GLB with its clip.
-   - **H3:** the layers on the palace, and the carriage's sprite cycle on the agent template.
-   - If an asset is not ready, its records stay Draft with the fixtures, and you say so in the report.
-3. **Each asset gets its record** (make, inputRights from the Wikimedia file's licence, label).
+### D · The small fixes
+1. **test12t [flow60]:** make the check's clock deterministic (set the look's time directly, not by waiting), so it is green every run. Don't loosen it.
+2. **"Animated with AI" over the place's name** while a take is reviewed: the label sits clear of the name and the marker.
+3. **The carriage fixture's cover patch.**
+4. **The guide's ✦ label:** check test12r's case still holds with the heroes on.
 
-### E · Small fixes
-- **The guide's ✦ label over the palace marker** after a tour stops (test12r found it): a tap there must reach the place.
-
-### F · Tests and prints
-1. **Hand-test scenes in Ask Azu's console:** `mm_make` (a use → a quote → a job card), `mm_review` (takes on the wall → approve → the label), `mm_video`, `mm_layers`, `mm_glb`, `mm_sound`.
-2. **A Node test of the quote rule, the label rule and the new checks**, with MUTATE.
-3. **A feature file for the flow and the hosts**, with MUTATE.
-4. test12q, test12r, test12p, test12o and test11l stay green alone.
-5. **The prints, first:**
-   - `p93\cap\make_media.png`: the flow's foldout, Premium / Playful × light / dark;
-   - `p93\cap\heroes.png`: each hero on the wall beside its code twin.
+### E · Tests and prints
+1. **The console scenes:** extend `mm_glb` (the GLB as the fall's default) and `tw_quake` (the asset cracks).
+2. **test12t green alone three times.** test12s, test12q, test12r, test12p, test12o and test11l green alone.
+3. **The prints:**
+   - `p94\cap\cracks.png`: the code twin (thin) against the asset cracks at phone size, Premium / Playful × light / dark;
+   - `p94\cap\heroes2.png`: the approved heroes on the wall.
 
 **Out of this round:**
+- the paid takes;
 - Unity;
-- the paid takes (H4-H6);
-- swapping the Lab's wall photo for the Wikimedia one (a later call);
-- 360 portals;
-- guide-script drafting;
-- new voice or sound generation.
-
-**The Lab:** `proj_guides/_4.2_TileStories_Lab/lab_src`. HEAD is the commit that briefs this round.
-- **The maps:** `PROTOTYPE_STRUCTURE.md`, `README.md`, `EDITOR_INDEX.md` (send changes in the report), `COMPONENT_MAP.md`, `STATE_MAP.md`, `VOICE_MAP.md`, and the media maps.
+- the wall-level experiences (the study runs in parallel);
+- new voice or sound.
 
 **Setup:**
-- `python build.py` must show every check at 0.
-- **No git writes.**
-- Scratch folder: `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\p93\`.
-- **Ports:** 8642 stays up. Serve the 8644 "before" copy and stop it by its port's process.
-- Keep `proj_guides/__curr_plan_tracker.md` current.
+- Build at 0. **No git writes.**
+- Scratch folder: `...\scratchpad\p94\`.
+- 8642 stays up. Stop 8644 by its port's process.
+- Keep the tracker current.
 
-WORKER MODEL: Opus, effort High. SUBAGENTS: read-only only (Sonnet).
-- **Budget:** one round. If it runs low, stop at a green point and write `p93\HANDOFF.md`. A, then C (the hosts with fixtures), then B, then D, E.
+WORKER MODEL: Opus, effort High. Budget: one round. Order: A, C, D, then B (it waits on the asset).
 
 WHAT (acceptance):
-1. **The record shape and the label rule**, with Node tests.
-2. **Make media in place** gives a job card in about 4 clicks, and its files come back as Draft takes.
-3. **Review on the wall** and Authoring v0.
-4. **The four hosts** play their fixtures and follow the ladder.
-5. **H1 plays;** H2 and H3 play if ready.
-6. **The scenes pass, the files are green alone, and the prints are made.**
-7. **The merge plan has "P9.3 done"** and the tracker.
+1. **H2's GLB, H3 and the carriage approved,** with their labels and credits.
+2. **The cracks read as real cracks at phone size** (the asset, or at least the thin twin).
+3. **The heroes are in the publish stage.**
+4. **test12t is green 3 of 3,** and the other files are green alone.
+5. **The merge plan has "P9.4 done"** and the tracker.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
 - the files changed;
 - the prints;
-- the reds table;
-- the counts and times;
+- the reds;
+- the counts;
 - EDITOR_INDEX changes;
-- the decisions, with options and your recommendation;
-- the questions for the developer (each one says what the feature does first);
+- the decisions;
+- the questions (each one says what the feature does first);
 - anything open;
-- the round's time;
+- the time;
 - one commit message.
 ## `DO THIS IN 2 MAIN STEPS: PLAN AND ACT`
 ## `STEP 1 - PLAN`
