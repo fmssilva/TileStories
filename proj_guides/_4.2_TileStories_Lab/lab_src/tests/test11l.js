@@ -34,6 +34,9 @@
 //   Recorded again in P9.0 on its tree (calls 106, 108), over P8.6's base (a copy of 8f1e833 with its voice sets signs 48 of 48): the
 //   views, the theme classes and the mascot sign as before; the JSON tail has three named changes only: the token --ts-duration-spring
 //   in the motion durations (106 b), the Ribeira Palace's named parts (106 d), Words during a tour In the balloon (106, Q6 a).
+//   Recorded again in P9.2 on its tree (call 113), over P9.1's base (a copy of 3e4abc4, its unhashed signatures compared line by line
+//   with the tree's in all 48): the views, the theme classes and the mascot sign as before; the JSON tail has two named changes only,
+//   the Library's five sound records (the earthquake's sounds, 113 a) and the Ribeira Palace's Roofline and River parts (113 a).
 // MUTATE=1: one reader skips its move (a section's start read as the raw field, not through pv): [same] turns red.
 const fs = require('fs'), path = require('path');
 const { chromium, labUrl } = require('./pw');

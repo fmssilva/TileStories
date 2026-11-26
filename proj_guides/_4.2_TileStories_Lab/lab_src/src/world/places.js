@@ -95,11 +95,15 @@ D.wall.pois=(function(K){return[
        showcase's "The lost building rises" (Library › 5.2) */
     /* its named parts on the wall (round P9.0, call 106 d): the points Quick facts pin to in a tour on the wall, each carrying one fact of
        the card's Quick Facts by its place in the list (world/world-stage.js); a fact no part carries stays in the balloon */
+    /* round P9.2 (call 113): its roofline (a box on the wall, its role Roofline: the earthquake's fall drops it behind its cover patch) and
+       the river below the quay (its role River: the water draws back and rises over the quay), world/wall-scene.js */
     /* round P9.1: a tile by the palace (one cell of the panel's grid, its role a Tile: the flip card's step turns it over, world/world-stage.js), the river front (a quiet
        path right of its name: where the ship rocks) and its Ships at the quay (played at a tour step's moment: the step's On the wall row, world/step-onwall.js;
        its placement's block plays it at that block's step's start when the step picks nothing; it points at the content, so every
        audience sees it) */
     world:{presence:"point",point:"",region:"",tap:"",shapes:[{key:"shape_r",name:"The river front",type:"path",look:"rg_quiet",default_corner:"smooth",knots:[K(468,396),K(482,397)]}],
-     parts:[{key:"palace",name:T("The palace","O paço"),at:{x:384,y:318},fact:0},{key:"quay",name:T("The quay","O cais"),at:{x:424,y:364},fact:1},{key:"tile",name:T("A tile by the palace","Um azulejo junto ao paço"),role:"tile",at:{x:316.2,y:358.3}}],
+     parts:[{key:"palace",name:T("The palace","O paço"),at:{x:384,y:318},fact:0},{key:"quay",name:T("The quay","O cais"),at:{x:424,y:364},fact:1},{key:"tile",name:T("A tile by the palace","Um azulejo junto ao paço"),role:"tile",at:{x:316.2,y:358.3}},
+       {key:"roofline",name:T("The palace's roofline","O telhado do paço"),role:"roofline",at:{x:386,y:306},box:{x0:356,y0:294,x1:416,y1:318}},
+       {key:"river",name:T("The river","O rio"),role:"river",at:{x:420,y:412},box:{x0:150,y0:382,x1:640,y1:441.5}}],
      onWall:[{id:"rp1",name:"The palace rises",look:"m3_rise",intensity:"normal",placement:{block:"b_3d",height_cm:24},cue:"view"},
        {id:"rp2",name:"Ships at the quay",look:"wl_ships",intensity:"normal",points:true,placement:{anchor:"shape_r",block:"b_facts"},cue:"step"}]}}]})(wallKnot);

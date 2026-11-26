@@ -61,8 +61,10 @@ function mainBar(){var its=mainBarItems();if(its.length<2)return"";
   return'<div class="mn-bar">'+compHtml("navBar",{fill:"glass",indicator:"none",iconColour:"neutral",labels:"both",items:its.map(function(k){return{id:k,label:TXT(MAIN_BAR[k].word),icon:k==="azu"?"":uiIcon(MAIN_BAR[k].icon),colour:"ink"}})})+'</div>'}
 /* the chrome, laid over the wall (one layer, .mainc; Pointing draws its pointers in it) */
 function mainChrome(){return'<div class="mainc" data-items="'+mainBarItems().length+'"><div class="mn-top">'+mainSearch()+mainLenses()+'</div>'+mainHint()+mainMinimap()+mainZoom()+pointersHtml()+mainBar()+'</div>'}
-function mainPaint(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");if(!mainOn())return;
-  var d=document.createElement("div");d.innerHTML=mainChrome();var el=d.firstChild,w=document.getElementById("wall");ph.insertBefore(el,w?w.nextSibling:null);pointersFit(el)}
+function mainPaint(){var o=ph.querySelector(".mainc");if(o)o.remove();ph.classList.toggle("mainbar",mainBarHasGuide());ph.classList.toggle("on-scene",LAB.screen==="scene"&&ui.view==="main");
+  /* a tour on the wall keeps only the pointers (call 113 c: dimmed like the markers, under the balloon; world/world-tour.js answers) */
+  var only=!mainOn()&&firstAnswer("main.pointersOnly")===true;if(!mainOn()&&!only)return;
+  var d=document.createElement("div");d.innerHTML=only?'<div class="mainc mainc--ptr">'+pointersHtml()+'</div>':mainChrome();var el=d.firstChild,w=document.getElementById("wall");ph.insertBefore(el,w?w.nextSibling:null);pointersFit(el)}
 on("renderPhone.after",function(){mainPaint();if(mainBarHasGuide()&&!ph.querySelector(".gbtn-wrap"))fabLayer()});
 /* the camera moved: the parts that read it follow (Near, the map's window, the hint, the pointers), the field keeps its focus */
 on("camPaint.after",function(){if(!mainOn())return;var a=document.activeElement,typing=a&&a.classList&&a.classList.contains("mn-q");if(typing)return;mainPaint()});

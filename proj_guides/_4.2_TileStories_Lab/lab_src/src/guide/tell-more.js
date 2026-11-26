@@ -83,7 +83,10 @@ function tmPlace(c){var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeigh
   if(ui.dockH==="compact"&&seen(gb)){var r=gb.getBoundingClientRect(),rr=r.right;[].forEach.call(gb.querySelectorAll("button"),function(x){if(!seen(x))return;var b=x.getBoundingClientRect();if(b.width&&b.right>rr)rr=b.right});
     c.style.left=((r.left-pr.left)/q<ph.offsetWidth/2?Math.round((rr-pr.left)/q+12):16)+"px";c.style.bottom=Math.round(H-(r.bottom-pr.top)/q+Math.max(0,(r.height/q-44)/2))+"px";return}
   var top=H-16;[".gdock",".gd-hide",".gbubble"].forEach(function(s){var e=ph.querySelector(s);if(!seen(e))return;var b=e.getBoundingClientRect();if(b.height)top=Math.min(top,(b.top-pr.top)/q)});
-  c.style.left="16px";c.style.bottom=Math.round(H-top+10)+"px"}
+  /* never over what the screen is telling (call 113 e: the told place's name and marker during a tour on the wall, tmChip.avoid): the chip
+     rises above whatever it would cover */
+  var w=c.offsetWidth||140,h=c.offsetHeight||44,bot=top-10,av=firstAnswer("tmChip.avoid")||[];for(var n=0;n<4;n++){var hit=av.filter(function(o){return 16<o.r&&16+w>o.l&&bot-h<o.b&&bot>o.t})[0];if(!hit)break;bot=hit.t-8}
+  c.style.left="16px";c.style.bottom=Math.round(H-bot)+"px"}
 setInterval(function(){var c=ph.querySelector(".gtmore");if(c&&!noDraw)tmPlace(c)},250);
 ph.addEventListener("click",function(e){var b=e.target.closest("[data-tm]");if(!b)return;e.stopPropagation();tmMore("tap")},true);
 

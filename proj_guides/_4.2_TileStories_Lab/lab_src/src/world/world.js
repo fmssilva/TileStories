@@ -16,7 +16,9 @@ function worldOn(){return LAB.wall==="lisbon"&&ui.view==="main"&&wallPictureOn()
 
 /* ----- the art's fixed colours (Color32: the wall's paint does not follow light or dark; the app's own parts take the theme) ----- */
 var WALL_ART={ink:[227,189,114],shade:[8,16,28],night:[6,8,12],white:[255,255,255],black:[0,0,0],tin:[255,248,236],cobalt:[31,63,154],
-  under:[20,17,13],fx:[242,202,113]};
+  under:[20,17,13],fx:[242,202,113],
+  /* the earthquake scene (world/wall-scene.js): the fire's glow and its embers, the river's water, the riverbed's silt and the dust */
+  fire:[255,138,46],ember:[204,64,22],water:[52,78,98],silt:[132,116,92]};
 /* a Color32 and an alpha as a canvas colour */
 function c32(c,a){var h=function(v){v=Math.max(0,Math.min(255,Math.round(v)));return(v<16?"0":"")+v.toString(16)};return"#"+h(c[0])+h(c[1])+h(c[2])+h((a==null?1:Math.max(0,Math.min(1,a)))*255)}
 /* ----- the places' picks ----- */

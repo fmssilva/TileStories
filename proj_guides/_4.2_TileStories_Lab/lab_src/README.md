@@ -8,7 +8,7 @@ is an experiment until it is judged in the real scene. The plan it follows: `../
 
 - **The link:** https://claude.ai/artifact/KcnbsjhVrekYqyr43C2TKh (the page plus its files; private to the developer).
 - **This folder:** `lab_src/` (the code, its build, tests and tools), beside `../voicebench/` (the guide's recorded voices),
-  `../music/` (the guide's music), `../design_review/` (the review pages the developer answers), `../research/` and `../briefs/`.
+  `../music/` (the guide's music), `../sfx/` (the scenes' sound effects, `sfx/sounds.js`), `../design_review/` (the review pages the developer answers), `../research/` and `../briefs/`.
 
 ## Where each domain lives
 
@@ -193,7 +193,7 @@ A page plus its files, to the Lab's one artifact (the link above); the Architect
 2. `python tools/publish.py --json <file>`: first the build's `CHECKS`; when one fails it refuses and writes nothing (the same for
    `--stage`). Then the publish list, at the paths the page asks for: `tilestories-lab.html`, `assets/...` (the pictures, the mascot's
    thumbnails and its models as `<id>.glb.js`: the host serves no `.glb`), `voicebench/out/voicesets.js`, `packs.js`, each packed set's
-   `pack-N.js` (its MP3s never), a set not packed one file each, `music/tracks.js` and its tracks; never `out-private`. A file whose
+   `pack-N.js` (its MP3s never), a set not packed one file each, `music/tracks.js` and its tracks, `sfx/sounds.js` and the scenes' sounds (`sfx/<scene>/*.mp3`); never `out-private`. A file whose
    extension the host does not serve (`SERVED`) fails the list. It prints each publish's files and size: the Artifact tool takes 16 MB a
    file and 64 MB / 255 files a publish, so the list comes in batches (the json's `files` maps, `{"assets/paco_hero.jpg": "<absolute
    path>"}`), each published to the same `url`.

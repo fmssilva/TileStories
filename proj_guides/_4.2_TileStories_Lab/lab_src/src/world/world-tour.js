@@ -151,7 +151,6 @@ function wtHomeSolve(p){var sz=wtBoxSize(ui.wt.size),W=ph.offsetWidth,H=ph.offse
     if(mas&&c[2]&&(fz.x<band.x0-az*0.1||fz.x+fz.w>band.x1+az*0.1))cost+=1e6;
     others.concat(marks).concat(mas&&!c[2]?[fz]:[]).forEach(function(o){if(lbHit(b,o,6))cost+=1e3+lbArea(b,o)});
     if(!best||cost<best.cost)best={b:b,cost:cost,side:side,i:i}});
-  // the pointers at the screen's edge step off the balloon once it is drawn there (world/pointing.js pointersFit)
   ui.wt.side=best.side;ui.wt.homeAt=best.i;ui.wt.refit=true;
   return worldFromScreen(best.b.x+w/2,best.b.y+h/2)}
 /* the balloon's box (px, the pt the tokens give) per size */
@@ -197,11 +196,16 @@ function wtDraw(force){var w=ui.wt,p=wtPlace();if(!w||!p)return;var l=wtLayer(),
 function wtBallHtml(p,size){var T=wtTag(p),kind=T.tag.kind,st=D.tour.guideSteps[G.i],n=D.tour.guideSteps.length,pic=(D.app.tagPlaying[T.key]||{}).pic!=="off",
     card=compHtml("iconButton",{icon:"expand",size:"s",aria:TXT("wt_card"),attrs:' data-wt="card"',hook:"wt-cardb"}),body="";
   if(ui.wt.end)body='<div class="wt-end">'+tePanelHtml(svPoi())+'</div>';
-  else if(size==="bead"){var f=n?(G.i+1)/n:0;body='<span class="wt-bead" data-wt="up">'+(guideSetting("mascot")!==false?mascotStill():uiIcon("tour"))+
+  else if(size==="bead"){var f=n?(G.i+1)/n:0;body='<span class="wt-bead" data-wt="up">'+uiIcon(wtStepIcon(st))+
     '<svg class="wt-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23" class="tr"/><circle cx="26" cy="26" r="23" class="pg" style="stroke-dashoffset:'+(144.5*(1-f)).toFixed(1)+'"/></svg></span>'}
   else if(size==="caption")body=(pic?'<span class="tap-pic wt-pic" style="'+tapPicture(p)+'"></span>':"")+'<span class="wt-words" data-wt="up">'+wtCaptionHtml(st)+'</span>'+card;
   else body='<div class="wt-panelin" data-wtstep="'+(st?st.id:"")+'">'+wtPanelHtml(st)+'</div>'+card;
   return'<div class="tap-tag tap-tag--'+kind+' tap-tag--playing wt-ball wt-ball--'+size+(ui.wt.end?" wt-ball--end":"")+'" role="group" aria-label="'+esc(L(p.name))+'">'+compHtml("panel",{kind:"solid",bare:true,hook:"tap-tagp wt-ballp",html:body})+'</div>'}
+/* the step's icon in the balloon's Bead (call 113 e: one Azu: Azu stands by the balloon, so the Bead never shows Azu's still): what the
+   step tells, by its block's kind; a story row, the hero, a scene on the wall their own. Unity: TourBalloon's Bead, the kind's icon */
+var WT_KIND_ICON={facts:"info",inline:"spark",model_3d:"ar",compare:"compare",gallery:"frame",map:"map",quiz:"check",timeline:"clock",panorama_360:"eye",audio:"headphones",video:"play"};
+function wtStepIcon(st){if(!st)return"spark";if(st.onWall&&typeof sowScene==="function"&&sowScene(st.onWall))return"crack";if(st.ref==="hero")return"landmark";if(/^r:/.test(st.ref||""))return"lines";
+  var b=/^b:/.test(st.ref||"")?byId(D.poi.card||[],st.ref.slice(2)):null;return b&&WT_KIND_ICON[b.kind]||"spark"}
 /* the Caption: the words (two lines, the line said now lit), else the step's title; a card-only kind adds More in the card */
 function wtCaptionHtml(st){var h="";if(wtWordsInBalloon()&&G.tpText){var t=G.tpText,Pl=tpLines(t),k=dkWordK(t),i=tpLineOf(Pl.ls,Math.max(0,k)),ln=function(x,c){var l=Pl.ls[x];return l?'<p class="wt-l '+c+'">'+tpWords(Pl,l.a,l.b,k)+'</p>':""};
     h=ln(i,"wt-now")}
@@ -261,6 +265,13 @@ on("world.told",function(){if(!wtWall()||ui.wt.end)return;var p=wtPlace();if(!p)
   if(lb){var a=worldFromScreen(lb.x,lb.y),b=worldFromScreen(lb.x+lb.w,lb.y+lb.h);lbox={x0:Math.min(a.x,b.x),y0:Math.min(a.y,b.y),x1:Math.max(a.x,b.x),y1:Math.max(a.y,b.y)}}
   if(!ui.wt.spotT0)ui.wt.spotT0=performance.now();var d=themeMs("--ts-duration-slow")||300,k=motionOf("transition")!=="play"?1:Math.max(0,Math.min(1,(performance.now()-ui.wt.spotT0)/d));
   return{id:p.id,dim:D.app.effectPolicy.tour!=="asis"&&firstAnswer("scene.takesWall")!==true,box:wtPlaceBox(p),label:lbox,k:k}});
+
+/* during a tour on the wall the main screen keeps its pointers alone (screen/main.js mainPaint asks; call 113 c): the other places'
+   pointers at the screen's edge, dimmed like their markers by the spotlight (.wt-spot), under the balloon's layer */
+on("main.pointersOnly",function(){if(wtWall()&&ui.wt&&ui.wt.where==="wall")return true});
+/* Tell me more's chip keeps off the told place's name and its marker during a tour on the wall (call 113 e; guide/tell-more.js asks) */
+on("tmChip.avoid",function(){if(!wtWall()||!ui.wt||ui.wt.where!=="wall")return;var p=wtPlace();if(!p)return;var out=(WORLD.placed||[]).filter(function(q){return q.id===p.id&&!q.hidden}).map(function(q){return{l:q.x,t:q.y,r:q.x+q.w,b:q.y+q.h}}),
+    P=worldToScreen(p.pos.x,p.pos.y),r=(parseFloat(themeVar("--ts-touch-target"))||48)/2;out.push({l:P.x-r,t:P.y-r,r:P.x+r,b:P.y+r});return out});
 
 /* ----- the card and back ----- */
 /* ⤢: the balloon into the card at Half, the tour going on there at the same step */

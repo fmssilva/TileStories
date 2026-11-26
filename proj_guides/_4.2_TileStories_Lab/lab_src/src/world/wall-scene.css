@@ -11,3 +11,7 @@
 .wtour .ws-gaiola{display:flex;align-items:center;gap:var(--ts-space-2);margin-top:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-radius-m);
   background:var(--ts-surface-2);color:var(--ts-ink-2);font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body)}
 .wtour .ws-gaiola .ts-icon{flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size)}
+/* while a scene plays it takes the wall: the model standing on it steps aside (the earthquake's palace falls where it stands) */
+.ws-playing [data-m3dwall],.ws-playing [data-m3dlabel]{visibility:hidden}
+/* a scene takes the wall: the other places' pointers step aside while it plays (call 113 c) */
+.ws-playing .mainc--ptr{visibility:hidden}

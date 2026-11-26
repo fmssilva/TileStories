@@ -15,7 +15,7 @@ D.tour.guideSteps=[
  {id:"g1",view:"main",ref:"b:b_facts",act:"show",text:T("It was the royal home for about two hundred and fifty years, until it was lost on the first of November, 1755.","Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755.")},
  {id:"g2",view:"main",ref:"b:b_fun",act:"show",kind:"request",request:{act:"tap",on:"flip"},asks:{remind:T("Go on, tap the card to flip it.","Vá, toque no cartão para o virar."),closer:T("Just one tap on the card, and you'll see what's on the other side.","Basta um toque no cartão e vê o que está do outro lado.")},text:T("Here is something surprising. Tap the card to flip it.","Aqui está algo surpreendente. Toque no cartão para o virar.")},
  {id:"g3",view:"story",ref:"r:r1",act:"open",text:T("Now the story. Two hundred and fifty years by the river.","Agora a história. Duzentos e cinquenta anos à beira-rio.")},
- {id:"g4",view:"story",ref:"r:r2",act:"read",onWall:"rp2",onWallAt:"word:16",text:null},
+ {id:"g4",view:"story",ref:"r:r2",act:"read",onWall:"rp2",onWallAt:"word",onWallWord:{"en|expert":16,"en|fun":22,"pt|expert":17,"pt|fun":24},text:null},
  {id:"g5",view:"story",ref:"r:r5",act:"show",tags:{len:"classic"},text:T("Inside: a library of some seventy thousand books, the royal archive, a chapel, and next door a brand new opera house.","Lá dentro: uma biblioteca com cerca de setenta mil livros, o arquivo real, uma capela e, ao lado, uma ópera acabada de construir.")},
  {id:"g6",view:"story",ref:"r:r6",act:"show",kind:"request",request:{act:"drag",on:"compare"},asks:{remind:T("Drag the line across the picture.","Arraste a linha sobre a imagem."),closer:T("Slide it all the way across, and see what changed.","Deslize até ao fim e veja o que mudou.")},text:T("Drag across the picture: the palace before 1755, and the square that took its place.","Arraste sobre a imagem: o palácio antes de 1755 e a praça que ficou no seu lugar.")},
  {id:"g7",view:"story",ref:"r:r9",act:"read",onWall:"quake1755",onWallAt:"end",text:null,more:T("The king and his family were at Belém that morning, outside the city, and were spared.","O rei e a família estavam em Belém nessa manhã, fora da cidade, e escaparam.")},
@@ -33,6 +33,26 @@ function tourMinutes(id){var m=firstAnswer("tourMinutes.answer",id);return m!==u
 function tourLength(m){return+m<2?TXT("guide_duration_short"):fmt(TXT("guide_duration"),m)}
 /* a step's line: a module may answer for it (stepText.answer: a step staged out of the wall says what to do there, world/world-stage.js),
    else its own words, else its story row's */
+/* the version of a step's line the phone hears now (call 113 b): its own cell's key (language and audience: the declared kind of
+   D.tour.guideSteps.*.text, core/scope.js), what a word tapped in the line is stored by */
+function stepVersion(ctx){return scopeKey("D.tour.guideSteps.0.text",ctx||scopeNow())||""}
+/* a version's name in the Editor: "Expert · EN" */
+function stepVersionName(ver){var o=scopeKeyCtx("D.tour.guideSteps.0.text",ver);return[AUDN[o.audience]||o.audience,String(o.lang||"").toUpperCase()].filter(Boolean).join(" · ")}
+/* the step's line in one version (its own words, else its story row's), its words as the voice splits them */
+function stepWordsIn(st,ver){var o=st.text||(function(){var r=byId(D.poi.story,String(st.ref||"").slice(2));return r&&r.c?r.c.text:null})(),t=o&&typeof o==="object"?o[ver]:"";return String(t||"").match(/\S+/g)||[]}
+/* the Editor's "when" of a step's moment row (the Gesture row, the On the wall row; call 113 b): At the start / At the end / At a word;
+   at a word, the line's words in the version shown (the scope bar's language and audience) to tap, the one tapped lit, and under them each
+   version's word, "not set" where none was tapped (that version plays at the step's start). p: the step's path; atK, wordK: its fields */
+function stepMomentHtml(p,st,atK,wordK){var ver=stepVersion(),m=stepMomentOf(st[atK],st[wordK],ver),ws=String(stepText(st)||"").match(/\S+/g)||[],
+    h=pseg(p+"."+atK,["start","end","word"],["At the start","At the end","At a word"]);
+  if(String(st[atK]||"")!=="word")return h;if(!st[wordK]||typeof st[wordK]!=="object")st[wordK]={};
+  h+=segOf(ws.map(function(w,i){return{attrs:'data-set="@'+p+"."+wordK+"."+ver+'" data-v="'+i+'"',label:esc(w),on:m.word===i}}),"seg--words stg-words");
+  return h+'<div class="uses stg-vers" data-stgvers="'+esc(wordK)+'">'+scopeCombos(scopeDims("D.tour.guideSteps.0.text")).map(function(c){var v=stepVersion(c),n=st[wordK][v],w=n!=null?stepWordsIn(st,v)[+n]:"";
+    return'<span class="stg-ver'+(v===ver?" on":"")+'" data-ver="'+esc(v)+'">'+esc(stepVersionName(v))+": "+(n==null?"<i>not set</i>":w?"“"+esc(w)+"”":"word "+(+n+1))+'</span>'}).join(" · ")+'</div>'}
+/* the marks of a step's moment for the version shown: its word not set (it plays at the start), or not in this version's line */
+function stepMomentMarks(st,atK,wordK,words){var ver=stepVersion(),m=stepMomentOf(st[atK],st[wordK],ver),out=[];
+  if(m.unset)out.push({k:"not set",t:"No word tapped for "+stepVersionName(ver)+": it plays at the step's start. Tap its word in this version's line."});
+  else if(m.at==="word"&&m.word>=words)out.push({k:"no such word",t:"Its word is not in this version's line: it plays at the step's end."});return out}
 function stepText(st){var w=firstAnswer("stepText.answer",st);if(w!==undefined)return w;if(st.text)return L(st.text);var r=byId(D.poi.story,st.ref.slice(2));return r&&r.c?L(r.c.text):""}
 /* ----- the music bed (round 11): a track that loops under the voice and ducks while Azu speaks. Music volume 0-100 % (15), Under the
    voice: how low it ducks, a share of its volume (30 %); Track: the manifest's approved tracks (../music/tracks.js: id, name, file,

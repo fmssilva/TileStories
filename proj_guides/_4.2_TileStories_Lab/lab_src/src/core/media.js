@@ -14,7 +14,7 @@
    uses link to it. This file is the records and their pure rules only (tools/media_check.js runs it in Node).
    Unity: MediaRecord entries in the wall's MediaLibrary asset (PROPOSED), MediaRef (a `media:<id>` string field), MediaReadyRule (the
    build check), ReconstructionLabelView. */
-var MEDIA_KINDS={picture:"Picture",model:"3D model",panorama:"360 panorama",voice:"Voice set",music:"Music track",stand:"Camera stand-in",scene:"Wall scene"};
+var MEDIA_KINDS={picture:"Picture",model:"3D model",panorama:"360 panorama",voice:"Voice set",music:"Music track",sound:"Sound effect",stand:"Camera stand-in",scene:"Wall scene"};
 var MEDIA_REVIEW=[["draft","Draft"],["review","In review"],["approved","Approved"]];
 var MEDIA_TIERS=[["essential","Essential"],["full","Full"],["showcase","Showcase"],["none","Not in a pack"]];
 var MEDIA_SURE=[["high","High"],["medium","Medium"],["low","Low"]];
@@ -70,7 +70,17 @@ D.media=[
   mRec({id:"voice_eleven",kind:"voice",name:"ElevenLabs set",file:"voicebench/out/eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy/",size:2895717,home:"guide",review:"approved",set:"eleven-hpp4j3vqnfwauoo0d1us-ejartsrf33xovlh9hmuy",
     source:{by:"The guide's written lines",from:"ElevenLabs",url:""},licence:"ElevenLabs terms (to be checked for commercial use)",credit:T("Voices: ElevenLabs","Vozes: ElevenLabs"),
     ai:{used:true,tool:"ElevenLabs text to speech",prompt:"each line of the guide, as written (voicebench/render.py)",when:"2026-11"}})
-].concat([["exploration",9446112,"exploration.mp3"],["bards-tale",3810344,"bards-tale.mp3"],["harvest-season",8568245,"harvest-season.mp3"],["rejoicing",4117555,"rejoicing.mp3"],["cabezon-duuiensela",4704971,"cabezon-duuiensela.ogg"]].map(function(t){
+].concat([
+  /* the earthquake scene's five sounds (call 113, world/wall-scene.js; generated with ElevenLabs Sound Effects on the developer's go, their
+     prompts and seconds as sfx/quake/sfx.json logs them) */
+  ["quake_rumble","The rumble",129192,8,"Deep low earthquake rumble, a distant ground roar that swells then slowly decays, stone grinding, no music, no voices"],
+  ["tiles_clink","Tiles falling",48944,3,"A few glazed ceramic tiles falling one by one and clinking on stone pavement, sparse, close, no voices"],
+  ["dust_settle","The dust settles",65244,4,"Soft hiss of dust and small debris settling after a collapse, quiet and still, no voices"],
+  ["bell_distant","A distant bell",81127,5,"A single distant church bell tolling once over a quiet city, reverberant and solemn, no voices"],
+  ["rebuild_chord","The rebuilding chord",65244,4,"A warm hopeful rising string chord, gentle and short, uplifting, soft ending"]].map(function(t){
+  return mRec({id:"sfx_"+t[0],kind:"sound",name:"Sound · "+t[1]+" ("+t[3]+" s)",file:"sfx/quake/"+t[0]+".mp3",size:t[2],home:"_wall",tier:"full",
+    source:{by:"Generated for TileStories",from:"ElevenLabs Sound Effects",url:""},licence:"ElevenLabs terms (to be checked for commercial use)",credit:T("Sound effects: ElevenLabs","Efeitos sonoros: ElevenLabs"),
+    ai:{used:true,tool:"ElevenLabs Sound Effects",prompt:t[4],when:"2026-11"}})})).concat([["exploration",9446112,"exploration.mp3"],["bards-tale",3810344,"bards-tale.mp3"],["harvest-season",8568245,"harvest-season.mp3"],["rejoicing",4117555,"rejoicing.mp3"],["cabezon-duuiensela",4704971,"cabezon-duuiensela.ogg"]].map(function(t){
   /* a music track's source, licence and author are its track list's (music/tracks.js, the music's one manifest): mediaProv reads them */
   return mRec({id:"music_"+t[0].replace(/-/g,"_"),kind:"music",name:"Music · "+t[0],file:"music/"+t[2],size:t[1],home:"guide",track:t[0],source:null,licence:null})}));
 /* ----- the rules (pure) ----- */

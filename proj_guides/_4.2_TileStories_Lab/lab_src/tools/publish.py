@@ -17,6 +17,7 @@ voicebench/ and music/: the page tries "voicebench/..." and "music/..." first, t
                                               than its newest MP3 (packs_fresh: the packs are not in git, so a fresh worktree packs)
     voicebench/out/<set>/<line>.mp3           a set not packed: its files one by one
     music/tracks.js and its tracks            ../music
+    sfx/sounds.js and the scenes' MP3s         ../sfx (the earthquake's five sounds: sfx/quake/)
 The Artifact tool's limits: 16 MB a file, 64 MB and 255 files a publish; more go in another publish to the same url, so the list
 is split into batches in this order (the page and its pictures first). A file over 16 MB, one with an extension the host does not
 serve (SERVED), or a page not built, fails the list."""
@@ -25,7 +26,7 @@ import json, os, shutil, sys
 LAB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # lab_src
 sys.path.insert(0, LAB)
 import build   # its CHECKS and run_checks(): the build's own checks, one list
-ROOT = os.path.dirname(LAB)                                         # the Lab's folder: lab_src, voicebench, music
+ROOT = os.path.dirname(LAB)                                         # the Lab's folder: lab_src, voicebench, music, sfx
 sys.path.insert(0, os.path.join(ROOT, 'voicebench'))
 sys.dont_write_bytecode = True   # no __pycache__ left in voicebench/
 import pack as voicepack   # voicebench/pack.py: a set's MP3s as a few scripts
@@ -87,6 +88,12 @@ def files():
     for f in sorted(os.listdir(mu)):
         if os.path.isfile(os.path.join(mu, f)):
             out.append(('music/' + f, os.path.join(mu, f)))
+    sf = os.path.join(ROOT, 'sfx')   # the scenes' sounds: sounds.js and each scene's MP3s (its sfx.json, the generation log, stays home)
+    for base, _, fs in sorted(os.walk(sf)):
+        for f in sorted(fs):
+            if f == 'sounds.js' or f.endswith('.mp3'):
+                src = os.path.join(base, f)
+                out.append(('sfx/' + os.path.relpath(src, sf).replace('\\', '/'), src))
     return out
 
 

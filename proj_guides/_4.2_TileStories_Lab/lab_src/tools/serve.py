@@ -7,7 +7,7 @@
 --ensure accepts a running server only if it serves THIS copy's folder (GET /__lab_root answers its absolute ROOT); a port
 taken by another copy, or by another program, is refused with a message and exit 1.
 
-It serves the Lab's folder: lab_src (the page and its assets/) and, beside it, voicebench/ and music/, which the page reads. Over
+It serves the Lab's folder: lab_src (the page and its assets/) and, beside it, voicebench/, music/ and sfx/, which the page reads. Over
 http the page loads the 3D mascot's models and can read a picture back (Photo of the view, the mascot's measured figure); opened
 from disk (file://) it cannot. The tests (tests/pw.js's labUrl), run_tests.js, tests/runtest8.ps1 and tests/shots8b.ps1 call
 --ensure first. Nothing is cached (Cache-Control: no-store), so a new build is what the next load shows."""

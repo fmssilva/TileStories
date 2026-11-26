@@ -24,7 +24,8 @@
 /* the gestures an author may place: the Expression family but whisper, the Secret line's own */
 function expPickable(){return D.guide.gestures.filter(function(g){return g.family==="expression"&&g.id!=="whisper"})}
 /* a step's moment from its field: {at: "start" | "end" | "word", word: N (-1 but at a word)} */
-function expAt(st){var a=String(st&&st.gestureAt||"start"),m=/^word:(\d+)$/.exec(a);return m?{at:"word",word:+m[1]}:{at:a==="end"?"end":"start",word:-1}}
+/* the step's gesture moment for the line's version heard now (world/wall-moments.js stepMomentOf: the word per version, call 113 b) */
+function expAt(st){return stepMomentOf(st&&st.gestureAt,st&&st.gestureWord,stepVersion())}
 /* the line's words as the voice splits them (services/voice.js: /\S+/), in the phone's language */
 function expWords(st){return String(stepText(st)||"").match(/\S+/g)||[]}
 /* a placed gesture played through the director (the author's: before the tour's own point) */
@@ -131,11 +132,9 @@ on("camSay.after",function(t){if(t===TXT("cam_none"))azShrug("Ask about the view
 function expStepPath(j){return(ui.fullSteps?"ui.fullSteps":"D.tour.guideSteps")+"."+j}
 on("gstep.first",function(h,st,j){var p=expStepPath(j),a=expAt(st),ws=expWords(st),opts=[["","None"]].concat(expPickable().map(function(g){return[g.id,g.name]})),
     body=psel(p+".gesture",opts);
-  if(st.gesture){var wv=a.at==="word"?st.gestureAt:"word:0";
-    body+=pseg(p+".gestureAt",["start","end",wv],["At the start","At the end","At a word"]);
-    if(a.at==="word")body+=segOf(ws.map(function(w,i){return{attrs:'data-set="@'+p+'.gestureAt" data-v="word:'+i+'"',label:esc(w),on:a.word===i}}),"seg--words stg-words");
-    body+=expMarksHtml(expMarks(st.gesture,a.at,{word:a.word,words:ws.length}).concat(expSecretOn(st)?[{k:"Secret line",t:"This step's Secret line whispers while it is said: its gesture does not play (one moving thing at a time)."}]:[]))}
-  return h+row("The mascot's gesture",body,"A gesture of the library (Guide › The mascot › Gestures) and when it plays: at the step's start, at its end (once its line is heard), or at a word of the line (tap the word). Everything else is the gesture's own. It plays through the director, which may hold it back: the mark under it says when and why. An author's gesture comes before the tour's own point.")});
+  if(st.gesture){body+=stepMomentHtml(p,st,"gestureAt","gestureWord");
+    body+=expMarksHtml(stepMomentMarks(st,"gestureAt","gestureWord",ws.length).concat(expMarks(st.gesture,a.at,{word:a.word,words:ws.length})).concat(expSecretOn(st)?[{k:"Secret line",t:"This step's Secret line whispers while it is said: its gesture does not play (one moving thing at a time)."}]:[]))}
+  return h+row("The mascot's gesture",body,"A gesture of the library (Guide › The mascot › Gestures) and when it plays: at the step's start, at its end (once its line is heard), or at a word of the line (tap the word). The word is kept for each version of the line (its language and audience: the scope bar's): tap it in each version; a version with none plays at the step's start. Everything else is the gesture's own. It plays through the director, which may hold it back: the mark under it says when and why. An author's gesture comes before the tour's own point.")});
 on("gstep.words",function(h,st,j){var p=expStepPath(j),sec=st.line==="secret",first=expSecretOn(st),
     marks=sec&&!first?[{k:"second Secret",t:"A second Secret line at this place: it plays as a normal line (one a place; the first is step "+((ui.fullSteps||D.tour.guideSteps).indexOf(expSecretFirst())+1)+")."}]:sec?expMarks("whisper","secret"):[];
   return h+row("The line",pseg(p+".line",["","secret"],["Normal","Secret"])+(sec?'<div class="uses">Its voice: the Secret recipe (EN whispering, PT soft and slower) once rendered; until then the line\'s own recording, else the phone\'s voice.</div>':"")+expMarksHtml(marks),

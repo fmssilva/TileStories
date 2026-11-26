@@ -41,13 +41,14 @@ const { chromium, labUrl, tipPlaced, tourLanded } = require('./pw');
   if (MUT.includes('row')) await R('expAt=function(){return{at:"start",word:-1}};""');
   const step = async (at, o) => {
     await R('if(G.on)stopTour();""');
-    await R(base(o) + `D.tour.guideSteps[1].gesture="shrug";D.tour.guideSteps[1].gestureAt="${at}";setWall("ribeira");goScreen("main");sheetTo("full");renderPhone(false);window.__dec=[];window.__ended=false;startTour({id:"g1"});""`);
+    await R(base(o) + `(function(){var a="${at}",m=/^word:(\\d+)$/.exec(a),st=D.tour.guideSteps[1];st.gesture="shrug";if(m){st.gestureAt="word";st.gestureWord={};st.gestureWord[stepVersion()]=+m[1]}else st.gestureAt=a})();setWall("ribeira");goScreen("main");sheetTo("full");renderPhone(false);window.__dec=[];window.__ended=false;startTour({id:"g1"});""`);
     await until('window.__dec.some(function(e){return e.id==="shrug"})||window.__ended&&G.i>1', 25000); await W(300);
     return J('{dec:window.__dec.filter(function(e){return e.id==="shrug"}),i:G.i}');
   };
   const rs = await step('start');
   ok('[row] at the start: the step\'s gesture decided as the step starts (played, the author\'s, before its line is heard)',
     rs.dec.length >= 1 && rs.dec[0].act === 'play' && rs.dec[0].author && rs.dec[0].k <= 0 && /at its start/.test(rs.dec[0].why), rs);
+  // a word is kept per version of the line (call 113 b): "word:4" here is the word of the version heard (Expert · EN)
   const rw = await step('word:4');
   ok('[row] at a word (the 5th, “home”): decided when the read-along reaches it (its word index at or past 4), not before; played',
     rw.dec.length >= 1 && rw.dec[0].act === 'play' && rw.dec[0].k >= 4 && !rw.dec[0].ended && /“home”/.test(rw.dec[0].why), rw);

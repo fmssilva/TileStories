@@ -223,10 +223,10 @@ D.effects={looks:[
    on the wall the rest of the wall dimmed (the told place in the spotlight, its loops alone playing) or as is (round P9.1, call 110 a) */
 D.app.effectPolicy={showcase:1,loops:3,tour:"dim"};
 /* the wall's own Media here on the wall (Places › The wall › On the wall, 3.1): W's two rows (each place's own: world/places.js); the
-   wall's budget in cost points (3.1, PROPOSED value): every use on the wall counts, effectWallUses */
+   wall's budget in cost points (3.1): every use on the wall counts, effectWallUses; a scene its own alone */
 D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"normal",placement:{anchor:"the roofs"},cue:"view"},
   {id:"ow2",name:"Mascot peek",look:"wl_guest",intensity:"normal",placement:{anchor:"the screen's right edge"},cue:"view"}];
-/* 15, PROPOSED and awaiting the developer (merge P5.1, round P9.1): W's six Wall Life uses (one per template) cost 12, the Ribeira
-   Palace's 3D on the wall (light) 1 and its Ships at the quay (medium, played only at a tour step's moment) 2; the other way, a Wall
-   Life use given up, loses one of W's templates. A scene (world/wall-moments.js) counts its cost alone: it suspends the rest */
+/* 15 (the developer, call 113 d): W's six Wall Life uses (one per template) cost 12, the Ribeira Palace's 3D on the wall (light) 1 and
+   its Ships at the quay (medium, played only at a tour step's moment) 2. A scene (world/wall-moments.js) counts its own cost alone, never
+   added to the uses': it suspends the rest while it plays (tools/effects_check.js says each scene's cost) */
 D.wall.budget=15;
