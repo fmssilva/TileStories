@@ -132,15 +132,17 @@ function wrUseRows(b,u){var kind=(effectLook(u.look)||{}).kind||"wall life",m3=k
   (m3?row("Height (cm)",pslider(b+".placement.height_cm",10,60,1),"How tall the model stands on the wall (its placement; the model is its place's card's 3D Model block, Places › Media).")+
     refRow("Model","the card's 3D Model block",'data-gonode="3.3.7"',"Edit in Places › Card › its 3D Model block","Its configuration (the model, the start yaw, Show it on the wall) is the card's 3D Model block, read by its key."):"")+
   row("Intensity",pseg(b+".intensity",["soft","normal","strong"],["Soft","Normal","Strong"]),"How strongly it plays on the wall (its look's strength knobs scaled).")+
-  row("Cue",psel(b+".cue",EFFECT_CUES.map(function(c){return[c.id,c.name]})),"When it plays.")}
+  row("Cue",psel(b+".cue",EFFECT_CUES.map(function(c){return[c.id,c.name]})),"When it plays. Tour step / Guide line: only when a tour step's On the wall row plays it (Places › the place › Guide script).")+
+  (m3?"":row("Points at the content",pseg(b+".points",["true","false"],["Yes","No"]),"Yes: it shows what the guide is telling (the ships at the quay as the guide says “river”), so every audience sees it at its step. No: decoration, played for Fun only (the look-and-point rule: motion that refers helps, decoration does not)."))}
 edPart("wall:onwall",function(){var cost=effectCost(effectWallUses());return fo("wall:onwall",'On the wall <span class="sub">· its Media here, and the budget</span>',null,function(){
   return rowRo("Budget",cost+" of "+D.wall.budget+" points","Every use on the wall (the wall's own and its places') counts its look's cost class; the build fails a wall over its budget.")+
-    (D.wall.onWall||[]).map(function(u,i){return fo("ow:"+u.id,esc(u.name),null,function(){return wrUseRows("D.wall.onWall."+i,u)},3)}).join("")},2)});
+    (D.wall.onWall||[]).map(function(u,i){return fo("ow:"+u.id,esc(u.name),null,function(){return wrUseRows("D.wall.onWall."+i,u)},3)}).join("")+pipe("wallOnWall.after","")},2)});
 
 /* ----- App › 1.5 Policy: what plays at once (App policy, D.app.effectPolicy) and the visitor gate, read only ----- */
 edPart("pol:fx",function(){var g=motionNow();return fo("pol:fx",'What plays at once <span class="sub">· showcase moments, loops in view, the visitor gate</span>',null,function(){
   return row("Showcase moments at once",pslider("D.app.effectPolicy.showcase",1,3,1),"How many showcase moments (a repaint, a window that opens) play at the same time on a wall (the director keeps the rest waiting).")+
     row("Loops in view",pslider("D.app.effectPolicy.loops",1,6,1),"At most this many Wall Life loops play at once; a use past it waits for a slot.")+
+    row("During a tour: the rest of the wall",pseg("D.app.effectPolicy.tour",["dim","asis"],["Dimmed","As is"]),"Dimmed (the default): while a tour plays on the wall, the place told is in the spotlight: the other places' markers and names and the wall outside the place dim, the Wall Life loops outside it pause and at most one quiet loop plays inside it. As is: nothing dims or pauses. Either way no Wall Life passes over the place told or its name. Unity: the EffectDirector's tour state.")+
     rowRo("The visitor gate",g.reduce?"Reduced: nothing travels, every look its Reduced form":g.calm?"Calm: no loop the visitor did not start":"Full: every look as it is","What the visitor's Reduce Motion, the phone's setting and the wall's motion level allow now (the gate only ever picks a quieter form; App › Design system's motion level, the scope bar's Reduce motion).")},2)});
 /* ----- Places › 3.1 The wall › Everything on this wall (V4): every use on the wall, its look and where, read only, each with Go to ----- */
 edPart("wall:all",function(){var us=effectWallUses();return fo("wall:all",'Everything on this wall <span class="sub">· '+us.length+' uses, '+effectCost(us)+' of '+D.wall.budget+' points</span>',null,function(){

@@ -15,9 +15,15 @@
      a step that needs the wall (its stage) holds at its line's end and asks to look back; the return ties the string again and goes on.
      Lowered (the preview bar's Lower the phone, the Mini's Rest) shows the rest view: the wall's picture at the place's pose with every
      overlay still playing (App › 1.5 › Comfort: Lowering the phone: Rest view, or Pause the tour).
-   - Azu hops from the guide's button onto a ledge by the place (the region's foot, outside its box, never under 64 pt) and points at the
+   - Azu hops from the guide's button onto a ledge by the place on the balloon's side (the region's foot, outside its box, 64-96 pt) and points at the
      told part (mascot/walk.js's wall host, the director's point and look-at); Reduce Motion: he appears; Mascot Off: the Bead only.
    - The end: the balloon becomes the What next? panel (guide/tour-end.js's sections in the Panel size).
+   Round P9.1 (call 110): the balloon sits close to its place on its free side (the candidates around the place's box, a string's gap
+   from it, never over another place's label, its own name or Azu), its string drawn over a dark halo with a knot at the place; Azu
+   stands on the balloon's side of the place; the docked Bead is a pill with Azu, the place's name and an arrow; the longest phone-up
+   gives a tip ("You can lower the phone"), never the rest view by itself; while the tour plays the told place is in the spotlight
+   (world.told: world/world.js dims the rest, world/wall-life.js pauses its loops and keeps them off the place and its name); the
+   look-back lines are said (and in the line registry).
    Without the camera (Explore's Tours, On tap from the wall's photo) the whole tour plays on the rest view of the wall's photo
    (wall.picture: screen/explore.js wallPictureOn), the card one tap away as ever. */
 D.guide.tourWhere="wall";
@@ -52,7 +58,7 @@ function wtStart(placeId){ui.wt={on:true,where:"wall",place:placeId,fresh:true,s
   rest:false,restBtn:false,held:false,s:null,home:null,t:0,phoneUp:0,end:false,key:"",hop:true,pose:null};ph.classList.add("wt-on");
   // no camera: the whole tour plays on the rest view of the wall's photo
   if(!cameraOn()){ui.wt.restBtn=true;wtRestOn("no camera")}emit("wt.started",placeId);wtKick()}
-function wtEnd(){if(!ui.wt)return;ui.wt.ending=true;wtRestOff();ui.wt=null;ph.classList.remove("wt-on","wt-resting");azWallOff();var l=ph.querySelector(".wtour");if(l)l.remove();wtBack(false);wsClear();
+function wtEnd(){if(!ui.wt)return;ui.wt.ending=true;wtRestOff();ui.wt=null;ph.classList.remove("wt-on","wt-resting","wt-spot");azWallOff();var l=ph.querySelector(".wtour");if(l)l.remove();wtBack(false);wsClear();
   if(!cameraOn()&&ui.view==="main"&&ui.stop==="closed"){goScreen("explore",{stop:"closed"});renderPhone(false)}worldKick()}
 function wtKick(){if(!WT.raf)WT.raf=requestAnimationFrame(wtFrame)}
 on("tour.stage",function(place,id){var p=wtPlaceFor(place,id);return wtCan(p)?p:undefined});
@@ -70,17 +76,20 @@ function wtKindOf(st){if(!st)return"";if(st.ref==="hero")return"header";var id=S
   if(/^b:/.test(st.ref)){var b=byId(D.poi.card||[],id);return b?b.kind:""}
   var r=byId(D.poi.story||[],id),sl=r&&r.slots||[];if(sl.some(function(s){return s&&s.before}))return"before_after";if(sl.some(function(s){return s&&s.model}))return"model_3d";return"story"}
 /* a kind's declaration (src/blocks/registry.js `stage`), its default the author's pick (Detail Card › 4.3 › the kind › In the world) */
-function wtKindDecl(kind){var k=BLOCK_KIND[kind],d=k&&k.stage;if(!d)return null;var own=(D.card.blockDefs[kind]||{}).stage,all=[d.def].concat(d.allow||[]);
-  var def=own&&all.indexOf(own)>=0?own:d.def;return{def:def,allow:all.filter(function(s){return s!==def}),needs:d.needs||""}}
+function wtKindDecl(kind,st){var k=BLOCK_KIND[kind],d=k&&k.stage;if(!d)return null;
+  // a declaration for one form of the kind only (the Inline block's flip card): a step on another Inline block plays in the balloon
+  if(d.only==="flip"&&st&&!wsFlipOf(st))return null;var own=(D.card.blockDefs[kind]||{}).stage,all=[d.def].concat(d.allow||[]);
+  var def=own&&all.indexOf(own)>=0?own:d.def;return{def:def,allow:all.filter(function(s){return s!==def}),needs:d.needs||"",fall:d.fall||""}}
 /* the place has what a stage needs: Quick facts' named parts, a model standing on the wall */
-function wtHas(p,decl){return function(s){if(!decl||s!==decl.def||!decl.needs)return true;if(decl.needs==="parts")return!!((p.world.parts||[]).length);if(decl.needs==="model")return!!modelWallOf(p.id);return true}}
+function wtHas(p,decl){return function(s){if(!decl||s!==decl.def||!decl.needs)return true;if(decl.needs==="parts")return(p.world.parts||[]).some(function(q){return q.fact!=null});if(decl.needs==="model")return!!modelWallOf(p.id);if(decl.needs==="tile")return!!wsTileOf(p);return true}}
 /* the step's stage now (the step's Where, its kind's, the balloon; the limits) */
-function wtStageOf(st,p){var kind=wtKindOf(st),decl=wtKindDecl(kind);return Object.assign({kind:kind,decl:decl},tourStageResolve(st&&st.where||"",decl,wtHas(p,decl),motionOf("travel")!=="play"))}
+function wtStageOf(st,p){var kind=wtKindOf(st),decl=wtKindDecl(kind,st);return Object.assign({kind:kind,decl:decl},tourStageResolve(st&&st.where||"",decl,wtHas(p,decl),motionOf("travel")!=="play"))}
 /* a step asks the visitor */
 function wtAsks(st){return!!st&&(st.kind==="request"||st.kind==="quiz")}
 on("runStep.after",function(){if(!wtWall()||!G.on)return;var st=D.tour.guideSteps[G.i],p=wtPlace();if(!st||!p)return;
   ui.wt.i=G.i;ui.wt.stage=wtStageOf(st,p);ui.wt.up=0;ui.wt.held=false;ui.wt.size=st.act==="end"?"panel":balloonSizeFor(ui.wt.stage.stage,wtAsks(st),D.guide.wtSize);ui.wt.home=null;
-  if(ui.wt.phoneUp>=(+D.app.comfort.phoneUp||45)&&ui.wt.look.state!=="lowered"){ui.wt.phoneUp=0;wtRestOn("phone-up")}
+  // the longest phone-up (call 110 d): a tip that the phone may come down; the tour stays live, the rest view only by lowering or Rest
+  if(ui.wt.phoneUp>=(+D.app.comfort.phoneUp||45)&&ui.wt.look.state!=="lowered"){ui.wt.phoneUp=0;wtTip()}
   wsShow(st,ui.wt.stage,p);wtPoint();wtKick()});
 /* Azu points at the told part (the stage's element, else the balloon) through the director */
 function wtPoint(){if(guideSetting("mascot")===false)return;var t=wsTold()||ph.querySelector(".wt-ball");if(!t)return;var r=phRect(t);
@@ -88,13 +97,15 @@ function wtPoint(){if(guideSetting("mascot")===false)return;var t=wsTold()||ph.q
 /* the step's element on the wall: its stage's (the wipe, the pinned facts) or the balloon's Panel (the flip card, the quiz) */
 on("stepEl.answer",function(st){if(!wtWall()||!G.on||ui.wt.end)return;var s=wsElOf(st);if(s)return s;var b=ph.querySelector('.wt-ball [data-wtstep="'+st.id+'"]');return b||undefined});
 /* a step that needs the wall holds at its line's end while the place is away; the return goes on */
-on("tourStep.hold",function(st){if(!wtWall()||!ui.wt.stage||!lookAwayWaits(ui.wt.look.state,ui.wt.stage.stage))return;ui.wt.held=true;G.waiting=true;wtDraw(true);return true});
+on("tourStep.hold",function(st){if(!wtWall()||!ui.wt.stage||!lookAwayWaits(ui.wt.look.state,ui.wt.stage.stage))return;ui.wt.held=true;G.waiting=true;wtDraw(true);
+  // the look-back line, said once the step's own line has ended (the dock shows it too)
+  var i=G.i;setTimeout(function(){if(!ui.wt||!ui.wt.held||G.i!==i||!G.on)return;var p=wtPlace(),t=fmt(TXT(wtDockSide()==="left"?"wt_look_left":"wt_look_right"),L(p.name));ui.wt.lookSaid=t;renderGuide(t);say(t,function(k){markWord(k,null)},function(){})},250);return true});
 
 /* ----- the frame: the look-away rule, the spring, the drawing ----- */
 function wtFrame(now){WT.raf=0;if(!ui.wt)return;var p=wtPlace();if(!p){wtEnd();return}
   var onWall=ui.wt.where==="wall"&&ui.view==="main"&&ui.stop==="closed"&&worldOn();
-  ph.classList.toggle("wt-on",onWall);
-  if(onWall){wtUpdate(now,p);wtDraw(false)}else{var l=ph.querySelector(".wtour");if(l)l.style.display="none";azWallOff();ui.wt.t=0;ui.wt.hop=true}
+  ph.classList.toggle("wt-on",onWall);ph.classList.toggle("wt-spot",onWall&&!!WORLD.told&&!!WORLD.told.dim);
+  if(onWall){wtUpdate(now,p);wtDraw(false);if(ui.wt.refit){ui.wt.refit=false;mainPaint()}}else{var l=ph.querySelector(".wtour");if(l)l.style.display="none";azWallOff();ui.wt.t=0;ui.wt.hop=true}
   wtBack(G.on&&ui.wt.where==="card");
   WT.raf=requestAnimationFrame(wtFrame)}
 function wtUpdate(now,p){var w=ui.wt,dt=w.t?Math.min(0.5,(now-w.t)/1000):0,c=D.app.comfort,W=ph.offsetWidth,H=ph.offsetHeight;w.t=now;
@@ -102,7 +113,7 @@ function wtUpdate(now,p){var w=ui.wt,dt=w.t?Math.min(0.5,(now-w.t)/1000):0,c=D.a
     look=worldFromScreen(W/2,H/2),Lu=wtLeashU(),reach=Math.hypot(look.x-p.pos.x,look.y-p.pos.y)/Lu,was=w.look.state;
   w.look=lookAwayStep(w.look,{dt:dt,dead:dead,leash:reach<=1,onScreen:on,tracking:true,tilt:LAB.lowered?(+c.tilt||45)+20:0,rest:w.restBtn},{grace:+c.grace||1,tilt:+c.tilt||45});
   var st=w.look.state;if(st!==was)wtLookChanged(was,st);
-  if(!w.home)w.home=wtHomeSolve(p);
+  if(w.rehome){w.rehome=false;w.home=null}if(!w.home)w.home=wtHomeSolve(p);
   if(!w.s)w.s={x:w.home.x,y:w.home.y,vx:0,vy:0};
   if(lookAwayTied(st)||st==="lowered"){var to=leashTarget(w.home,p.pos,look,Lu,dead||st==="lowered");w.to=to;
     if(motionOf("travel")!=="play"){var a=worldToScreen(w.s.x,w.s.y),b=worldToScreen(to.x,to.y);if(Math.hypot(a.x-b.x,a.y-b.y)>24||dt===0){w.s={x:to.x,y:to.y,vx:0,vy:0};w.fade=now}}
@@ -117,42 +128,69 @@ function wtLookChanged(was,st){var w=ui.wt;emit("wt.look",st,was);
   w.key=""}
 /* the balloon's rest point beside the place, on its free side: the labels solver's candidates in phone px (the place's marker and a
    model standing there are obstacles), turned into the wall's units so it stays on the wall */
-function wtHomeSolve(p){var P=worldToScreen(p.pos.x,p.pos.y),sz=wtBoxSize(ui.wt.size),W=ph.offsetWidth,H=ph.offsetHeight,g=camGeom(),k=g.dw/D.wall.plane.w,
-    obs=[{x:P.x,y:P.y,r:28,id:"mk"}].concat((WORLD.placed||[]).filter(function(q){return!q.hidden&&!q.off}).map(function(q){return{box:{x:q.x,y:q.y,w:q.w,h:q.h},id:"lb:"+q.id}})).concat(modelWallBoxes().filter(function(m){return m.id==="m3d:"+p.id}).map(function(m){var a=worldToScreen(m.box.x,m.box.y),b=worldToScreen(m.box.x+m.box.w,m.box.y+m.box.h);return{box:{x:a.x,y:a.y,w:b.x-a.x,h:b.y-a.y},id:m.id}})),
-    B={x0:16,y0:wtTopBand(),x1:W-16,y1:H-wtFootBand()},o=Object.assign({},D.wall.displacement,{enabled:true,displacement_algorithm:"candidate_position",max_displacement_px:W});
-  var r=labelsPlace([{id:"wtb",w:sz.w,h:sz.h,x:P.x+40,y:P.y-sz.h/2,ax:P.x,ay:P.y,r:40,pri:0}],obs,B,o,1)[0]||{x:P.x+40,y:P.y-sz.h/2};
-  ui.wt.side=r.x+sz.w/2<P.x?"left":"right";
-  return worldFromScreen(r.x+sz.w/2,r.y+sz.h/2)}
+/* call 110 b-c: the balloon close to its place, on its free side. The candidates (the labels solver's order: right, left, the four
+   corners, above, below) stand a string's gap (WT_GAP) from the place's box (its marker, a model standing there); each costs what it
+   covers (another place's label or marker, the place's own name, Azu standing at the box's foot on that side: the balloon and Azu read
+   together, never on each other) and how far the screen's band pushed it; the cheapest wins. Unity: TourBalloon's placement over the
+   MarkerOverlapResolver's boxes */
+var WT_GAP=28;
+function wtHomeSolve(p){var sz=wtBoxSize(ui.wt.size),W=ph.offsetWidth,H=ph.offsetHeight,pb=wtPlaceBox(p),a=worldToScreen(pb.x0,pb.y0),z=worldToScreen(pb.x1,pb.y1),
+    Bx={l:Math.min(a.x,z.x),t:Math.min(a.y,z.y),r:Math.max(a.x,z.x),b:Math.max(a.y,z.y)},cx=(Bx.l+Bx.r)/2,cy=(Bx.t+Bx.b)/2,G=WT_GAP,w=sz.w,h=sz.h,
+    band={x0:16,y0:wtTopBand(),x1:W-16,y1:H-wtFootBand()},az=wtAzuSize(),
+    others=(WORLD.placed||[]).filter(function(q){return!q.hidden&&!q.off}).map(function(q){return{x:q.x,y:q.y,w:q.w,h:q.h,own:q.id===p.id}}),
+    marks=D.wall.pois.filter(function(q){return q!==p&&scopeShown(q,scopeNow())}).map(function(q){var s=worldToScreen(q.pos.x,q.pos.y),r=(parseFloat(themeVar("--ts-touch-target"))||48)/2;return{x:s.x-r,y:s.y-r,w:2*r,h:2*r}}),
+    feet={right:{x:Bx.r+az*0.45-az/2,y:Bx.b-az,w:az,h:az},left:{x:Bx.l-az*0.45-az/2,y:Bx.b-az,w:az,h:az}},
+    mas=guideSetting("mascot")!==false,Ga=mas?Math.max(G,az+8):G,
+    // above the place: centred, Azu standing on its top ledge under the balloon's end (the gap a figure's height); never hugging the
+    // screen's edge, where the balloon could not move with the wall
+    C=[[Bx.r+G,cy-h/2],[Bx.l-G-w,cy-h/2],[Bx.r+G,Bx.t-h*0.6],[Bx.l-G-w,Bx.t-h*0.6],[Bx.r+G,Bx.b-h*0.4],[Bx.l-G-w,Bx.b-h*0.4],[cx-w/2,Bx.t-Ga-h],[cx-w/2,Bx.b+G]];
+  var best=null;C.forEach(function(c,i){var b={x:Math.max(band.x0,Math.min(band.x1-w,c[0])),y:Math.max(band.y0,Math.min(band.y1-h,c[1])),w:w,h:h},side=c[2]==="r"?"right":c[2]==="l"?"left":b.x+w/2<cx?"left":"right",
+      cost=i+Math.hypot(b.x-c[0],b.y-c[1])*2+(lbHit(b,{x:Bx.l,y:Bx.t,w:Bx.r-Bx.l,h:Bx.b-Bx.t},4)?1e6:0),
+      fz=c[2]?{x:c[2]==="r"?b.x+w+4:b.x-4-az,y:Bx.t-az,w:az,h:az}:feet[side];
+    // Azu's own place must be on the screen (its end of the balloon, or the foot on its side)
+    if(mas&&c[2]&&(fz.x<band.x0-az*0.1||fz.x+fz.w>band.x1+az*0.1))cost+=1e6;
+    others.concat(marks).concat(mas&&!c[2]?[fz]:[]).forEach(function(o){if(lbHit(b,o,6))cost+=1e3+lbArea(b,o)});
+    if(!best||cost<best.cost)best={b:b,cost:cost,side:side,i:i}});
+  // the pointers at the screen's edge step off the balloon once it is drawn there (world/pointing.js pointersFit)
+  ui.wt.side=best.side;ui.wt.homeAt=best.i;ui.wt.refit=true;
+  return worldFromScreen(best.b.x+w/2,best.b.y+h/2)}
 /* the balloon's box (px, the pt the tokens give) per size */
 function wtBoxSize(size){var bead=parseFloat(themeVar("--ts-balloon-bead"))||48,cw=parseFloat(themeVar("--ts-balloon-caption"))||260;
-  if(size==="bead")return{w:bead,h:bead};if(size==="caption")return{w:cw,h:96};return{w:cw,h:Math.round(ph.offsetHeight*(parseFloat(themeVar("--ts-balloon-panel"))||60)/100)}}
+  // the Caption's height as drawn (its words take one line or two), else two lines' worth
+  if(size==="bead")return{w:bead,h:bead};if(size==="caption")return{w:cw,h:ui.wt&&ui.wt.measured&&ui.wt.measured.caption||96};return{w:cw,h:Math.round(ph.offsetHeight*(parseFloat(themeVar("--ts-balloon-panel"))||60)/100)}}
 /* the band the balloon keeps to: under the main screen's search, over the dock */
 function wtTopBand(){var t=ph.querySelector(".mainc .mn-top");return t&&t.getClientRects().length?Math.round(t.getBoundingClientRect().bottom-ph.getBoundingClientRect().top)+8:16}
 function wtFootBand(){var d=ph.querySelector(".gdock");if(!d||!d.getClientRects().length)return 24;return Math.round(ph.getBoundingClientRect().bottom-d.getBoundingClientRect().top)+12}
 
 /* ----- the drawing ----- */
-function wtLayer(){var l=ph.querySelector(".wtour");if(!l){l=document.createElement("div");l.className="wtour";l.innerHTML='<svg class="wt-string" aria-hidden="true"><path/></svg><div class="wt-stage"></div><div class="wt-slot"></div><div class="wt-restchip">'+compHtml("badge",{text:TXT("wt_resting"),tag:true})+'</div>';
+function wtLayer(){var l=ph.querySelector(".wtour");if(!l){l=document.createElement("div");l.className="wtour";l.innerHTML='<svg class="wt-string" aria-hidden="true"><path class="wt-halo"/><path class="wt-line"/><circle class="wt-knot" r="3"/></svg><div class="wt-stage"></div><div class="wt-slot"></div><div class="wt-restchip">'+compHtml("badge",{text:TXT("wt_resting"),tag:true})+'</div>';
   var w=document.getElementById("wall");ph.insertBefore(l,w?w.nextSibling:null)}l.style.display="";return l}
 /* the place's tag look now (its kind; a demo may show another look's Playing state) */
 function wtTag(p){var k=LAB.wtTagDemo||tapLookOf(p).o.tag||"tag_comp_5";return{key:k,tag:TAP_TAGS[k]||TAP_TAGS.tag_comp_5}}
 function wtDraw(force){var w=ui.wt,p=wtPlace();if(!w||!p)return;var l=wtLayer(),st=w.look.state,size=w.end?"panel":w.size,tied=lookAwayTied(st)||st==="lowered",
-    lines=wtWordsInBalloon()?dkWordK(G.tpText||"")+"|"+(G.tpText||"").length:"",key=[size,w.i,w.end,tied,lines,w.held,D.guide.tourWords,wtTag(p).key].join("|");
+    lines=wtWordsInBalloon()?dkWordK(G.tpText||"")+"|"+(G.tpText||"").length:"",key=[size,w.i,w.end,tied,lines,w.held,D.guide.tourWords,wtTag(p).key,G.scene?G.scene.phase:""].join("|");
   if(force||key!==w.key){w.key=key;l.querySelector(".wt-slot").innerHTML=tied?wtBallHtml(p,size):wtDockHtml(p);
     // only one of the balloon and the teleprompter carries the words: a change of who (text L, the words' row) redraws the strip at once
     var wb=wtWordsInBalloon();if(w.wb!==wb){w.wb=wb;teleDraw()}}
   ph.classList.toggle("wt-ba",!!w.stage&&w.stage.kind==="before_after"&&w.stage.stage==="wall");
-  var W=ph.offsetWidth,H=ph.offsetHeight,P=worldToScreen(p.pos.x,p.pos.y),path=l.querySelector(".wt-string path"),svg=l.querySelector(".wt-string");
+  var W=ph.offsetWidth,H=ph.offsetHeight,P=worldToScreen(p.pos.x,p.pos.y),path=l.querySelector(".wt-string .wt-line"),svg=l.querySelector(".wt-string");
   svg.setAttribute("viewBox","0 0 "+W+" "+H);
   if(tied){var b=l.querySelector(".wt-ball");if(!b)return;var A=worldToScreen(w.s.x,w.s.y),bw=b.offsetWidth,bh=b.offsetHeight,x=Math.max(12,Math.min(W-12-bw,A.x-bw/2)),y=Math.max(wtTopBand(),Math.min(H-wtFootBand()-bh,A.y-bh/2));
-    b.style.left=x.toFixed(1)+"px";b.style.top=y.toFixed(1)+"px";if(w.fade&&performance.now()-w.fade<40)b.classList.add("wt-fadein");
+    b.style.left=x.toFixed(1)+"px";b.style.top=y.toFixed(1)+"px";if(w.fade&&performance.now()-w.fade<40)b.classList.add("wt-fadein");w.ballBox={l:x,t:y,r:x+bw,b:y+bh};
+    // the balloon placed for the height it has: drawn at another, its home is solved again (its spring glides there)
+    w.measured=w.measured||{};if(size==="caption"&&Math.abs((w.measured.caption||96)-bh)>4){w.measured.caption=bh;w.rehome=true}
     // the string: from the place's box (its region, a model standing there) to the balloon's nearest edge point
     var pb=wtPlaceBox(p),q0=worldToScreen(pb.x0,pb.y0),q1=worldToScreen(pb.x1,pb.y1),cx=x+bw/2,cy=y+bh/2,O={x:Math.max(Math.min(q0.x,q1.x),Math.min(Math.max(q0.x,q1.x),cx)),y:Math.max(Math.min(q0.y,q1.y),Math.min(Math.max(q0.y,q1.y),cy))};
     if(O.x>Math.min(q0.x,q1.x)&&O.x<Math.max(q0.x,q1.x)&&O.y>Math.min(q0.y,q1.y)&&O.y<Math.max(q0.y,q1.y))O=P;
     var E={x:Math.max(x,Math.min(x+bw,O.x)),y:Math.max(y,Math.min(y+bh,O.y))},home=worldToScreen(w.home.x,w.home.y),Lpx=Math.max(1,wtLeashU()*camGeom().dw/D.wall.plane.w),
       sg=stringShape(O,E,Math.hypot(A.x-home.x,A.y-home.y)/Lpx,parseFloat(themeVar("--ts-balloon-string"))||2);
-    path.setAttribute("d","M"+sg.pts.map(function(q){return q.x.toFixed(1)+" "+q.y.toFixed(1)}).join(" L"));path.style.strokeWidth=sg.width.toFixed(2)+"px";path.style.display=P.behind?"none":"";
+    var dd="M"+sg.pts.map(function(q){return q.x.toFixed(1)+" "+q.y.toFixed(1)}).join(" L"),halo=l.querySelector(".wt-string .wt-halo"),knot=l.querySelector(".wt-string .wt-knot");
+    path.setAttribute("d",dd);path.style.strokeWidth=sg.width.toFixed(2)+"px";path.style.display=P.behind?"none":"";
+    // the halo: the string's own dark edge, so it reads over a pale wall and a dark one alike; the knot ties it to the place
+    halo.setAttribute("d",dd);halo.style.strokeWidth=(sg.width+2).toFixed(2)+"px";halo.style.display=P.behind?"none":"";knot.setAttribute("cx",O.x.toFixed(1));knot.setAttribute("cy",O.y.toFixed(1));knot.style.display=P.behind?"none":"";
+    l.dataset.slen=Math.round(Math.hypot(E.x-O.x,E.y-O.y));
     l.dataset.stretch=Math.max(0,Math.min(1,Math.hypot(A.x-home.x,A.y-home.y)/Lpx)).toFixed(2)}
-  else{path.style.display="none";wtDockPlace(l.querySelector(".wt-dock"),P,W,H)}
+  else{path.style.display="none";l.querySelector(".wt-string .wt-halo").style.display="none";l.querySelector(".wt-string .wt-knot").style.display="none";wtDockPlace(l.querySelector(".wt-dock"),P,W,H)}
   l.dataset.state=st;l.dataset.size=size;
   wsPlace(p,l);wtAzu(p,P,st)}
 /* the balloon's markup per size: the tag's panel in its Playing state */
@@ -168,30 +206,61 @@ function wtBallHtml(p,size){var T=wtTag(p),kind=T.tag.kind,st=D.tour.guideSteps[
 function wtCaptionHtml(st){var h="";if(wtWordsInBalloon()&&G.tpText){var t=G.tpText,Pl=tpLines(t),k=dkWordK(t),i=tpLineOf(Pl.ls,Math.max(0,k)),ln=function(x,c){var l=Pl.ls[x];return l?'<p class="wt-l '+c+'">'+tpWords(Pl,l.a,l.b,k)+'</p>':""};
     h=ln(i,"wt-now")}
   else h='<b class="wt-l wt-title">'+esc(st?stepTitle(st):"")+'</b>';
-  var s=ui.wt.stage;if(s&&s.stage==="card")h+=compHtml("chip",{label:TXT("wt_more"),attrs:' data-wt="card"'});return h+wsBalloonExtra()}
+  var s=ui.wt.stage;if(s&&s.stage==="card")h+=compHtml("chip",{label:TXT("wt_more"),attrs:' data-wt="card"'});return h+wsBalloonExtra()+(firstAnswer("wt.balloon")||"")}
 /* the Panel: the step's block in its compact form (the card's own drawing, held to 60 % of the screen), else the Caption */
 function wtPanelHtml(st){var b=st&&/^b:/.test(st.ref)?byId(D.poi.card||[],st.ref.slice(2)):null;if(b){try{return'<div class="wt-blk">'+blockPreviewHtml(b)+'</div>'}catch(e){}}return wtCaptionHtml(st)}
 /* the docked Bead with its arrow at the screen's edge on the place's side */
 function wtDockHtml(p){var nm=L(p.name),side=ui.wt.side==="left"?"right":"left",ln=ui.wt.held?'<span class="wt-dockln">'+esc(fmt(TXT(wtDockSide()==="left"?"wt_look_left":"wt_look_right"),nm))+'</span>':"";
-  return'<button type="button" class="wt-dock" data-wt="turn" aria-label="'+esc(fmt(TXT("wt_away"),nm))+'">'+compHtml("panel",{kind:"solid",bare:true,hook:"wt-dockp",html:'<span class="wt-bead">'+(guideSetting("mascot")!==false?mascotStill():uiIcon("tour"))+'</span><i class="wt-arrow" aria-hidden="true">'+uiIcon("chev")+'</i>'})+ln+'</button>'}
+  // call 110 c: larger, the place's name beside Azu and an arrow turned to it ("The Ribeira Palace ←"), on the solid panel (light and dark)
+  return'<button type="button" class="wt-dock" data-wt="turn" aria-label="'+esc(fmt(TXT("wt_away"),nm))+'">'+compHtml("panel",{kind:"solid",bare:true,hook:"wt-dockp",html:'<span class="wt-bead">'+(guideSetting("mascot")!==false?mascotStill():uiIcon("tour"))+'</span><b class="wt-dockn">'+esc(nm)+'</b><i class="wt-arrow" aria-hidden="true">'+uiIcon("chev")+'</i>'})+ln+'</button>'}
 function wtDockSide(){var p=wtPlace();if(!p)return"left";var P=worldToScreen(p.pos.x,p.pos.y);return P.x<ph.offsetWidth/2?"left":"right"}
 /* the dock point: the screen's edge on the line from the centre to the place, inset; it shrinks as the place nears (MRTK's
    DirectionalIndicator), the arrow turned to the place */
 function wtDockPlace(d,P,W,H){if(!d)return;var cx=W/2,cy=H/2,dx=P.x-cx,dy=P.y-cy,top=wtTopBand()+28,bot=H-wtFootBand()-96,m=48,tx=dx?((dx>0?W-m:m)-cx)/dx:Infinity,ty=dy?((dy>0?bot:top)-cy)/dy:Infinity,t=Math.min(Math.abs(tx),Math.abs(ty));
-  if(!isFinite(t))t=0;var x=cx+dx*t,y=cy+dy*t,far=Math.hypot(Math.max(0,-P.x,P.x-W),Math.max(0,-P.y,P.y-H)),k=0.75+0.25*Math.min(1,far/W);
+  if(!isFinite(t))t=0;var x=cx+dx*t,y=cy+dy*t,far=Math.hypot(Math.max(0,-P.x,P.x-W),Math.max(0,-P.y,P.y-H)),k=0.9+0.1*Math.min(1,far/W),hw=d.offsetWidth*k/2;
+  // the pill kept inside the screen (its name never cut at the edge)
+  x=Math.max(12+hw,Math.min(W-12-hw,x));
   d.style.left=x.toFixed(1)+"px";d.style.top=y.toFixed(1)+"px";d.style.setProperty("--wtk",k.toFixed(3));d.style.setProperty("--wta",(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)+"deg");d.dataset.k=k.toFixed(2);ui.wt.dockAt={x:x,y:y}}
 /* Azu: on the ledge by the place while the string holds (a hop from the guide's button the first time), at the edge when away; Mascot
    Off: none (the Bead only); never under 64 pt, never inside the place's box */
-function wtAzu(p,P,st){if(guideSetting("mascot")===false||ui.wt.end){azWallOff();return}var W=ph.offsetWidth,H=ph.offsetHeight,g=camGeom(),k=g.dw/D.wall.plane.w,size=Math.max(64,Math.min(96,30*D.wall.plane.pxcm*k*0.5)),to;
-  if(lookAwayTied(st)||st==="lowered"){var bx=wtPlaceBox(p),a=worldToScreen(bx.x0,bx.y1),b=worldToScreen(bx.x1,bx.y1),left=ui.wt.side!=="left";
-    to={x:left?Math.min(a.x,b.x)-size*0.45:Math.max(a.x,b.x)+size*0.45,y:Math.max(a.y,b.y)}}
+/* Azu's size on the wall: 30 cm of the wall at half, never under 64 pt nor over 96 pt */
+function wtAzuSize(){var g=camGeom(),k=g.dw/D.wall.plane.w;return Math.max(64,Math.min(96,30*D.wall.plane.pxcm*k*0.5))}
+function wtAzu(p,P,st){if(guideSetting("mascot")===false||ui.wt.end){azWallOff();return}var W=ph.offsetWidth,H=ph.offsetHeight,size=wtAzuSize(),to;
+  // call 110 c: on the balloon's side of the place, so Azu and the words read together
+  if(lookAwayTied(st)||st==="lowered"){to=wtAzuLedge(p,size)}
   // away: the edge lean on the place's side, under the docked Bead (never on it), its share in view the edge record's
   else{var sd=wtDockSide(),e=azEdgeNow(),iv=e&&e.in_view?+e.in_view:0.6,da=ui.wt.dockAt||{y:P.y};to={x:sd==="left"?size*(iv-0.5):W-size*(iv-0.5),y:da.y+size+28}}
   to.y=Math.max(wtTopBand()+size,Math.min(H-wtFootBand(),to.y));var hop=ui.wt.hop;ui.wt.hop=false;azWallStand(to,size,hop);ui.wt.azu={x:to.x,y:to.y,size:size};
   G.azLookAt={x:P.x,y:P.y,key:"wt:place",at:performance.now()}}
+/* Azu's ledge on the balloon's side (call 110 c): beside the place's box at its foot when the balloon is beside it; on its top ledge,
+   next to the balloon, when the balloon floats above it. Then Azu keeps off the balloon and the step's stage (the facts, the wipe, the
+   tile and its back): it steps along the ledge, outward first, never past the screen's edge */
+function wtAzuLedge(p,size){var bx=wtPlaceBox(p),a=worldToScreen(bx.x0,bx.y0),z=worldToScreen(bx.x1,bx.y1),B={l:Math.min(a.x,z.x),t:Math.min(a.y,z.y),r:Math.max(a.x,z.x),b:Math.max(a.y,z.y)},
+    W=ph.offsetWidth,bb=ui.wt.ballBox,left=ui.wt.side==="left",
+    obs=[].map.call(ph.querySelectorAll(".wtour .wt-ball,.wtour .wt-fact,.wtour .wt-cmp,.wtour .wt-flip,.wtour .wt-flip.on .bc"),function(e){var r=phRect(e);return{l:r.l,t:r.t,r:r.l+r.w,b:r.t+r.h}}),
+    cover=function(c){var q={l:c.x-size*0.4,t:c.y-size,r:c.x+size*0.4,b:c.y};return obs.reduce(function(n,o){return n+Math.max(0,Math.min(q.r,o.r)-Math.max(q.l,o.l))*Math.max(0,Math.min(q.b,o.b)-Math.max(q.t,o.t))},0)},
+    free=function(c){return c.x>=size*0.5&&c.x<=W-size*0.5&&cover(c)===0},
+    C=[],foot=function(lf){return{x:lf?B.l-size*0.45:B.r+size*0.45,y:B.b}},slide=function(c,dir){for(var i=0;i<=3;i++)C.push({x:Math.max(size*0.5,Math.min(W-size*0.5,c.x+dir*size*0.6*i)),y:c.y})};
+  // the balloon above the place: on its top ledge at the balloon's free end (beside it), else under its end; else the foot on the
+  // balloon's side, then the other
+  if(bb&&bb.b<=B.t+4){C.push({x:left?bb.l-size*0.4-4:bb.r+size*0.4+4,y:B.t},{x:left?bb.r+size*0.4+4:bb.l-size*0.4-4,y:B.t});slide({x:left?bb.l+size*0.5:bb.r-size*0.5,y:B.t},left?1:-1);slide({x:left?bb.r-size*0.5:bb.l+size*0.5,y:B.t},left?-1:1)}
+  slide(foot(left),left?-1:1);slide(foot(!left),left?1:-1);
+  // nowhere free: the place that covers the least
+  return C.filter(free)[0]||C.slice().sort(function(a,b){return cover(a)-cover(b)})[0]}
 /* the place's box on the wall (units): its shapes, its point's touch target, and a model standing there */
 function wtPlaceBox(p){var b=placeBox(p),r=(parseFloat(themeVar("--ts-touch-target"))||48)/2*D.wall.plane.w/camGeom().dw,o={x0:Math.min(b.x0,p.pos.x-r),y0:Math.min(b.y0,p.pos.y-r),x1:Math.max(b.x1,p.pos.x+r),y1:Math.max(b.y1,p.pos.y+r)};
   modelWallBoxes().filter(function(m){return m.id==="m3d:"+p.id}).forEach(function(m){o.x0=Math.min(o.x0,m.box.x);o.y0=Math.min(o.y0,m.box.y);o.x1=Math.max(o.x1,m.box.x+m.box.w)});return o}
+
+/* the longest phone-up's tip (call 110 d): a small line at the top for a few seconds; the tour goes on live */
+function wtTip(){var l=wtLayer(),t=l.querySelector(".wt-tip");if(!t){t=document.createElement("div");t.className="wt-tip";l.appendChild(t)}t.innerHTML=compHtml("badge",{text:TXT("wt_tip_lower"),tag:true});
+  ui.wt.tipAt=performance.now();ui.wt.tips=(ui.wt.tips||0)+1;emit("wt.tip");clearTimeout(WT.tipT);WT.tipT=setTimeout(function(){var e=ph.querySelector(".wtour .wt-tip");if(e)e.remove()},6000)}
+/* the told place in the spotlight (call 110 a, study C1): while the tour plays on the wall, world/world.js dims the other places and the
+   wall outside the place, and world/wall-life.js pauses the loops outside it (App › 1.5 › During a tour: Dimmed, the default; As is:
+   nothing dims, nothing pauses). Every Wall Life use keeps off the place's box and its name (k: the dim's fade in, 0..1) */
+on("world.told",function(){if(!wtWall()||ui.wt.end)return;var p=wtPlace();if(!p)return;var lb=(WORLD.placed||[]).filter(function(q){return q.id===p.id&&!q.hidden})[0],lbox=null;
+  if(lb){var a=worldFromScreen(lb.x,lb.y),b=worldFromScreen(lb.x+lb.w,lb.y+lb.h);lbox={x0:Math.min(a.x,b.x),y0:Math.min(a.y,b.y),x1:Math.max(a.x,b.x),y1:Math.max(a.y,b.y)}}
+  if(!ui.wt.spotT0)ui.wt.spotT0=performance.now();var d=themeMs("--ts-duration-slow")||300,k=motionOf("transition")!=="play"?1:Math.max(0,Math.min(1,(performance.now()-ui.wt.spotT0)/d));
+  return{id:p.id,dim:D.app.effectPolicy.tour!=="asis"&&firstAnswer("scene.takesWall")!==true,box:wtPlaceBox(p),label:lbox,k:k}});
 
 /* ----- the card and back ----- */
 /* ⤢: the balloon into the card at Half, the tour going on there at the same step */
@@ -235,6 +304,10 @@ on("ptool.html",function(h){return h+'<button type="button" data-pt="lower" aria
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-pt="lower"]');if(!b)return;e.stopPropagation();e.preventDefault();LAB.lowered=!LAB.lowered;
   b.setAttribute("aria-pressed",LAB.lowered);b.textContent=TXT(LAB.lowered?"pbar_lower":"pbar_raise");emit("phone.moved")},true);
 
+/* ----- the voice registry (services/voice-coverage.js): the look-back lines, for each place a tour plays on in the world ----- */
+on("voice.lines",function(R){D.wall.pois.filter(function(p){return p.card&&!p.soon&&p.point}).forEach(function(p){var nm=wordIn(p.name,R.lang);
+  R.add("world/world-tour","The tour on the wall · "+nm+" · look back, left",fmt(R.tx("wt_look_left"),nm));R.add("world/world-tour","The tour on the wall · "+nm+" · look back, right",fmt(R.tx("wt_look_right"),nm))})});
+
 /* ----- the Editor ----- */
 var WT_SIZES=[["bead","Bead"],["caption","Caption"],["panel","Panel"]];
 var STAGE_NAMES={around:"Around you",through:"Through the wall",out:"Out of the wall",wall:"On the wall",balloon:"In the balloon",full:"Full screen",card:"In the card"};
@@ -252,7 +325,7 @@ edPart("pol:comfort",function(){return fo("pol:comfort",'Comfort <span class="su
   return row("Dead zone",pslider("D.app.comfort.dead",40,80,5),"The middle share of the screen (each way, %) inside which the tour balloon stays put by its place; once the place leaves it, the balloon slides along the wall on its spring, up to the leash (Places › 3.1).")+
     row("Grace before Away",pslider("D.app.comfort.grace",0.5,3,0.5),"How long (s) the place may be off the screen before the balloon's string lets go and a Bead docks at the screen's edge with an arrow back.")+
     row("Tilt for Lowered",pslider("D.app.comfort.tilt",30,60,5),"How far under the horizon (degrees) the phone tilts, for 1.5 s, before it counts as lowered (the arm resting).")+
-    row("Longest phone-up",pslider("D.app.comfort.phoneUp",20,90,5),"The longest time (s) the phone is held up in a tour on the wall; past it the next step plays in the rest view, unless the visitor lifts it again.")+
+    row("Longest phone-up",pslider("D.app.comfort.phoneUp",20,90,5),"The longest time (s) the phone is held up in a tour on the wall; past it a small tip says the phone may come down (the tour goes on live: the rest view comes only when the visitor lowers the phone or taps Rest).")+
     row("Lowering the phone",pseg("D.app.comfort.lower",["rest","pause"],["Rest view","Pause the tour"]),"Rest view (the default): the tour goes on over a still of the wall at the place's pose, every overlay still playing; raising the phone goes back to the live wall. Pause the tour: lowering pauses it, raising resumes it. Unity: RestView (the camera's last good frame, else the reference photo, on a quad posed as the wall).")})});
 /* Places › 3.1 The wall › The leash (beside the standing spot) */
 edPart("wall:leash",function(){var m=+D.wall.leashM||0,s=+D.wall.standM||0;return fo("wall:leash",'The leash <span class="sub">· the standing spot and how far the tour balloon follows the phone</span>',null,function(){
@@ -260,15 +333,16 @@ edPart("wall:leash",function(){var m=+D.wall.leashM||0,s=+D.wall.standM||0;retur
     row("The leash · "+m.toFixed(1)+" m ≈ "+leashAngle(s,m)+"°",pslider("D.wall.leashM",0.2,4,0.1),"How far along the wall (m) the tour balloon follows the phone before its string lets go; the row shows the turn it equals from the standing spot. Its default: about 25° of turn ("+leashFromAngle(s,LEASH_DEG).toFixed(1)+" m from "+s.toFixed(1)+" m), right for a small panel and a long wall alike.")})});
 /* Detail Card › 4.3 Blocks › each kind: In the world (a kind with a declaration picks its default among its allowed stages) */
 on("edCard.html",function(h){if(h.indexOf('data-fo="bd:')<0)return h;var d=document.createElement("div");d.innerHTML=h;
-  BLOCK_KINDS.forEach(function(k){var dc=k.stage,r;if(dc){var all=[dc.def].concat(dc.allow||[]);r=row("In the world",pseg("D.card.blockDefs."+k.key+".stage",all,all.map(function(s){return STAGE_NAMES[s]})),"Where this kind plays in a tour on the wall (its code declaration: "+STAGE_NAMES[dc.def]+" by default"+(dc.allow&&dc.allow.length?", also "+dc.allow.map(function(s){return STAGE_NAMES[s]}).join(", "):"")+")."+(dc.needs==="parts"?" It needs the place's named parts on the wall; without them it plays in the balloon.":dc.needs==="model"?" It needs a model standing on the wall (Places › the place › On the wall); without it, one stage quieter.":"")+" A step may pick another allowed stage (Places › the place › 8 Guide script).")}
+  BLOCK_KINDS.forEach(function(k){var dc=k.stage,r;if(dc){var all=[dc.def].concat(dc.allow||[]);r=row("In the world",pseg("D.card.blockDefs."+k.key+".stage",all,all.map(function(s){return STAGE_NAMES[s]})),"Where this kind plays in a tour on the wall (its code declaration: "+STAGE_NAMES[dc.def]+" by default"+(dc.allow&&dc.allow.length?", also "+dc.allow.map(function(s){return STAGE_NAMES[s]}).join(", "):"")+")."+(dc.needs==="parts"?" It needs the place's named parts on the wall; without them it plays in the balloon.":dc.needs==="model"?" It needs a model standing on the wall (Places › the place › On the wall); without it, one stage quieter.":dc.needs==="tile"?" Its flip card only: a tile of the place (a part whose role is Tile) turns over on its hinge, the fact on its back, and the step's Request says “tap the tile”; with no Tile marked it plays in the balloon's Panel.":"")+" A step may pick another allowed stage (Places › the place › 8 Guide script).")}
     else r=rowRo("In the world","In the balloon (the Caption)","Every kind without a world stage of its own plays in the balloon's Caption in a tour on the wall (call 106 d: a few kinds at a time).");
     addRows(d,"bd:"+k.key,r)});return d.innerHTML});
 /* Places › 3.3.8 Guide script: each step's Where (a passive line from its kind, the step's own pick beside the gesture's) */
-on("gstep.first",function(h,st,j){var p=wtPlaceOfCard(),s=p?wtStageOf(st,p):null,kind=wtKindOf(st),decl=wtKindDecl(kind),line=s?STAGE_NAMES[s.stage]+" · "+(s.from==="step"?"the step's pick":s.from==="kind"?"from its kind":"every kind's default")+(s.fell?" (no "+(decl&&decl.needs==="parts"?"parts marked":"model on the wall")+": shown "+STAGE_NAMES[s.stage].toLowerCase()+")":""):"";
+on("gstep.first",function(h,st,j){var p=wtPlaceOfCard(),s=p?wtStageOf(st,p):null,kind=wtKindOf(st),decl=wtKindDecl(kind,st),line=s?STAGE_NAMES[s.stage]+" · "+(s.from==="step"?"the step's pick":s.from==="kind"?"from its kind":"every kind's default")+(s.fell?" (no "+(decl&&decl.needs==="parts"?"parts marked":decl&&decl.needs==="tile"?"Tile marked":"model on the wall")+": shown "+STAGE_NAMES[s.stage].toLowerCase()+")":""):"";
   var body='<span class="note wt-where">'+esc(line)+'</span>';
   if(decl)body=psel(expStepPath(j)+".where",[["","From its kind"]].concat([decl.def].concat(decl.allow).map(function(x){return[x,STAGE_NAMES[x]]})))+body;
   return h+row("Where",body,"Where the step plays in a tour on the wall: from its kind (Detail Card › 4.3 › the kind › In the world) unless the step picks another stage the kind allows. A stage that needs a part the place lacks falls one stage quieter, and the line says so.")});
-function wtPlaceOfCard(){var pt=ui.m&&ui.m.poi||"painting";return D.wall.pois.filter(function(p){return p.card===pt})[0]||null}
+/* the wall's place the open card's point stands on (world/places.js pointPlace: the Ribeira Palace for its card), else the first that carries the card */
+function wtPlaceOfCard(){var pt=ui.m&&ui.m.poi||"painting";return pointPlace(pt)||D.wall.pois.filter(function(p){return p.card===pt})[0]||null}
 /* the rows' demos, each on the wall */
 function wtDemoTour(at,set){if(G.on)stopTour();wtEnd();if(LAB.wall!=="lisbon")setWall("lisbon");goScreen("main",{stop:"closed"});LAB.lowered=false;renderPhone(false);if(set)set();
   var p=wtPlaceOfCard();if(!p)return;tapOpen(p.id);ui.wt=null;doAction("tour",p.card,"tap",p.id);if(at){var j=D.tour.guideSteps.findIndex(function(s){return s.id===at});if(j>0){G.i=j;stopSpeech();runStep()}}}
@@ -277,8 +351,8 @@ rowDemos(function(key){
   var m=/^D\.guide\.wtSize\.(wall|tell|ask)$/.exec(key);if(m)return{wall:true,wait:0,act:function(){wtDemoTour({wall:"g1",tell:"g3",ask:"g9"}[m[1]])},ring:".wt-ball"};
   m=/^D\.app\.tagPlaying\.(tag_comp_\d)\.pic$/.exec(key);if(m)return{wall:true,wait:0,act:function(){LAB.wtTagDemo=m[1];wtDemoTour("g3");setTimeout(function(){LAB.wtTagDemo=null},6000)},ring:".wt-ball"};
   m=/^D\.app\.comfort\.(dead|grace|tilt|phoneUp|lower)$/.exec(key);if(m)return{wall:true,wait:0,act:function(){wtDemoTour("g3",function(){});var k=m[1];
-    if(k==="tilt"||k==="lower"||k==="phoneUp")setTimeout(function(){LAB.lowered=true},900);else setTimeout(function(){camTurn(k==="dead"?14:40,0,0)},900)},ring:k2ring(m[1])};
+    if(k==="phoneUp")setTimeout(function(){wtTip()},900);else if(k==="tilt"||k==="lower")setTimeout(function(){LAB.lowered=true},900);else setTimeout(function(){camTurn(k==="dead"?14:40,0,0)},900)},ring:k2ring(m[1])};
   m=/^D\.wall\.(standM|leashM)$/.exec(key);if(m)return{wall:true,wait:0,act:function(){wtDemoTour("g3");setTimeout(function(){camTurn(16,0,0)},900)},ring:".wtour"};
-  m=/^D\.card\.blockDefs\.(\w+)\.stage$/.exec(key);if(m)return{wall:true,wait:0,act:function(){wtDemoTour({quick_facts:"g1",before_after:"g6",model_3d:"g0"}[m[1]]||"g1")},ring:".wt-stage|.wt-ball"};
+  m=/^D\.card\.blockDefs\.(\w+)\.stage$/.exec(key);if(m)return{wall:true,wait:0,act:function(){wtDemoTour({quick_facts:"g1",before_after:"g6",model_3d:"g0",inline:"g2"}[m[1]]||"g1")},ring:".wt-stage|.wt-ball"};
   m=/^(?:D\.tour\.guideSteps|ui\.fullSteps)\.(\d+)\.where$/.exec(key);if(m){var st=(ui.fullSteps||D.tour.guideSteps)[+m[1]];return st?{wall:true,wait:0,act:function(){wtDemoTour(st.id)},ring:".wt-stage|.wt-ball"}:null}});
-function k2ring(k){return k==="tilt"||k==="lower"||k==="phoneUp"?".wtour":".wt-dock|.wt-ball"}
+function k2ring(k){return k==="phoneUp"?".wt-tip|.wtour":k==="tilt"||k==="lower"?".wtour":".wt-dock|.wt-ball"}

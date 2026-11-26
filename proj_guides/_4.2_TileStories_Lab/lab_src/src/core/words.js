@@ -463,6 +463,20 @@ var LABSTR=[["tour_promise", "gd:i:quizpromise", "The quiz promise, after the in
  ["wt_away", "gt:world", "The docked bead's name for a screen reader when the place is out of view ({0}: the place).", "{0} is this way", "{0} é por aqui", "", "Docked bead"],
  ["wt_look_left", "gt:world", "What the guide says when a step needs the place and the visitor looks away to its right ({0}: the place). A new voice line.", "{0} is just to your left.", "{0} está mesmo à sua esquerda.", "", "Look back · left"],
  ["wt_look_right", "gt:world", "What the guide says when a step needs the place and the visitor looks away to its left ({0}: the place). A new voice line.", "{0} is just to your right.", "{0} está mesmo à sua direita.", "", "Look back · right"],
+ ["wt_tip_lower", "gt:world", "The tip at the top of a tour on the wall once the phone has been held up the longest phone-up time (App › 1.5 › Comfort): the phone may come down.", "You can lower the phone: the tour goes on.", "Pode baixar o telemóvel: a visita continua.", "", "Lower the phone tip"],
+ ["ws_quake_notice", "wsc:quake1755", "The scene's sensitive notice, said and shown before its offer (one line).", "This is about a very sad day: a great earthquake, long ago, in which many people lost their lives.", "Isto é sobre um dia muito triste: um grande terramoto, há muito tempo, em que muitas pessoas perderam a vida.", "", "Earthquake · notice"],
+ ["ws_quake_offer", "wsc:quake1755", "The scene's offer, after its step's line ({0}: its length in seconds for the visit).", "Want to see what happened that morning, right here on the wall? About {0} seconds.", "Queres ver o que aconteceu nessa manhã, aqui na parede? Cerca de {0} segundos.", "", "Earthquake · offer"],
+ ["ws_quake_quiet", "wsc:quake1755", "The quiet's one line, in the balloon as the wall turns ash grey.", "In one morning, the palace and all its books were gone.", "Numa só manhã, o paço e todos os seus livros desapareceram.", "", "Earthquake · the quiet"],
+ ["ws_quake_rebuild", "wsc:quake1755", "The rebuilding line, said after the scene, always (skipped or not).", "But Lisbon got back up! The new houses had a wooden cage inside, so they could wobble without falling down.", "Mas Lisboa voltou a pôr-se de pé! As casas novas tinham uma gaiola de madeira lá dentro, para abanarem sem cair.", "", "Earthquake · the rebuilding"],
+ ["ws_offer_remind", "wsc:quake1755", "A scene's offer, its Remind (the ladder's time with no answer).", "You choose: shall I show you, or just tell you?", "Tu escolhes: mostro-te, ou só te conto?", "", "Scene offer · Remind"],
+ ["ws_offer_on", "wsc:quake1755", "A scene's offer with no answer by the ladder's last time: the guide goes gently on without the scene.", "Okay, let's keep going!", "Está bem, vamos continuar!", "", "Scene offer · going on"],
+ ["ws_show_me", "wsc:quake1755", "A scene's offer: the chip that plays it.", "Show me", "Mostra-me", "", "Scene offer · Show me"],
+ ["ws_just_tell", "wsc:quake1755", "A scene's offer: the chip that goes on without it.", "Just tell me", "Conta-me só", "", "Scene offer · Just tell me"],
+ ["ws_skip", "wsc:quake1755", "The chip that skips a scene while it plays (the rebuilding line still follows).", "Skip", "Saltar", "", "Scene · Skip"],
+ ["ws_gaiola_ph", "wsc:quake1755", "Fun's rebuilding: the gaiola's place in the balloon, a labelled placeholder until its 3D model.", "The gaiola: the wooden cage that holds (its 3D model to come)", "A gaiola: a estrutura de madeira que aguenta (o modelo 3D vem depois)", "", "Earthquake · the gaiola placeholder"],
+ ["ws_flip_ask", "gt:world", "The flip card's step on the wall: its Request says to tap the tile (the card's own step says the card).", "Here is something surprising. Tap the glowing tile to turn it over.", "Aqui está algo surpreendente. Toque no azulejo que brilha para o virar.", "", "Flip tile · the ask"],
+ ["ws_flip_remind", "gt:world", "The flip card's step on the wall: its Remind.", "Go on, tap the glowing tile.", "Vá, toque no azulejo que brilha.", "", "Flip tile · Remind"],
+ ["ws_flip_closer", "gt:world", "The flip card's step on the wall: its Come closer.", "Just one tap on the tile, and you'll see its other side.", "Basta um toque no azulejo e vê o outro lado.", "", "Flip tile · Come closer"],
  ["tap_soon_line", "n:ontap", "The line under a Coming soon place's name.", "Its story is being written.", "A sua história está a ser escrita.", "", "Coming soon line"],
  ["pbar_wall_lisbon", "s0bar", "The Wall button while the phone stands at the panorama, the wall the Lab opens on (Lisbon before 1755, its places drawn in their looks); a tap goes to the Ribeira painting, a Lab wall.", "Lisbon 1755 wall", "Parede de Lisboa 1755", "", "Wall button (Lisbon 1755)"],
  ["main_bar_guide", "ap:main", "The action bar's middle slot: the guide's ✦ stands in it (its name for a screen reader).", "Guide", "Guia", "", "Action bar · Guide"],
@@ -578,7 +592,15 @@ var TXAUD={tour_promise:{expert:T("Want three tough questions at the end?","Quer
   /* the insistence ladder's default lines (mascot/attention.js): Expert's calmer, and in PT addressed as você */
   guide_req_remind:{expert:T("Whenever you're ready, {0}.","Quando quiser, {0}.")},guide_req_closer:{expert:T("It is worth a look.","Vale a pena ver.")},
   guide_req_knock:{expert:T("Just here.","Mesmo aqui.")},guide_req_show:{expert:T("Let me show you.","Deixe-me mostrar.")},
-  guide_req_tap:{expert:T("tap here","toque aqui")},guide_req_drag:{expert:T("drag across it","arraste por cima")},guide_req_turn:{expert:T("turn it","rode-o")},guide_req_swipe:{expert:T("swipe it along","deslize para o lado")}};
+  guide_req_tap:{expert:T("tap here","toque aqui")},guide_req_drag:{expert:T("drag across it","arraste por cima")},guide_req_turn:{expert:T("turn it","rode-o")},guide_req_swipe:{expert:T("swipe it along","deslize para o lado")},
+  /* the earthquake's lines (world/wall-scene.js, round P9.1): Fun's the row's, Expert's calmer and fuller, in PT addressed as você; told
+     with respect (tens of thousands died): no thrill, and the rebuilding always follows */
+  ws_quake_notice:{expert:T("A gentle note: this is the earthquake of 1755, in which tens of thousands of people died.","Uma nota: este é o terramoto de 1755, em que morreram dezenas de milhares de pessoas.")},
+  ws_quake_offer:{expert:T("Shall I show you that morning on the wall? About {0} seconds.","Quer que lhe mostre essa manhã na parede? Cerca de {0} segundos.")},
+  ws_quake_quiet:{expert:T("The palace, its library and the opera house were lost in a few hours.","O paço, a sua biblioteca e a ópera perderam-se em poucas horas.")},
+  ws_quake_rebuild:{expert:T("And Lisbon rose again: the new Baixa was laid out on a grid, its houses built round a wooden cage made to sway and hold.","E Lisboa levantou-se outra vez: a nova Baixa foi traçada em grelha, com casas construídas à volta de uma gaiola de madeira feita para oscilar sem cair.")},
+  ws_offer_remind:{expert:T("Whenever you like: shall I show you, or just tell you?","Quando quiser: mostro-lhe, ou apenas conto?")},ws_offer_on:{expert:T("Let us go on, then.","Continuemos, então.")},
+  ws_show_me:{expert:T("Show me","Mostre-me")},ws_just_tell:{expert:T("Just tell me","Conte-me só")}};
 Object.keys(TXAUD).forEach(function(k){var w=D.words.tx[k];D.words.tx[k]=TAud({expert:TXAUD[k].expert||T(w.en,w.pt),fun:TXAUD[k].fun||T(w.en,w.pt)})});
 var TX0=JSON.stringify(D.words.tx);
 function TXT(k){var o=D.words.tx[k];return o?L(o)||k:k}

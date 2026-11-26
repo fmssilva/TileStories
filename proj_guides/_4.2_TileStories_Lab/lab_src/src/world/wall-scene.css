@@ -1,0 +1,13 @@
+/* A scene on the wall (world/wall-scene.js): the offer's notice and its two chips in the balloon, the top bar while it plays (the
+   Reconstruction label and Skip), Fun's gaiola placeholder under the rebuilding line. The parts are the shared chip, badge and
+   Reconstruction label; this file places them. Unity: the TourBalloon's offer row, a UI Toolkit bar over the scene. */
+.wtour .ws-notice{display:block;font:400 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.wtour .ws-chips{display:flex;flex-wrap:wrap;gap:var(--ts-space-2);margin-top:var(--ts-space-1)}
+.wtour .ws-chips .ts-chip{pointer-events:auto}
+/* the top bar while it plays: its record's label (a tap opens How we know) and Skip */
+.wtour .ws-top{position:absolute;left:50%;top:var(--ts-space-4);translate:-50% 0;display:flex;align-items:center;gap:var(--ts-space-2);pointer-events:auto}
+.wtour .ws-top .ts-recon{position:relative;left:auto;bottom:auto}
+/* Fun's rebuilding: the gaiola's place, a labelled placeholder until its model */
+.wtour .ws-gaiola{display:flex;align-items:center;gap:var(--ts-space-2);margin-top:var(--ts-space-1);padding:var(--ts-space-1) var(--ts-space-2);border-radius:var(--ts-radius-m);
+  background:var(--ts-surface-2);color:var(--ts-ink-2);font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body)}
+.wtour .ws-gaiola .ts-icon{flex:none;width:var(--ts-icon-size);height:var(--ts-icon-size)}

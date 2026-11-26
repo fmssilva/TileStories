@@ -3,7 +3,8 @@
    card. A block kind declares its default stage and the stages it allows once (src/blocks/registry.js, `stage`); a kind that declares
    none plays in the balloon. A step takes the first of: its own Where (when its kind allows it), its kind's default, the balloon. Then
    the limits, each only ever moving it quieter (right): a part the stage needs that the place lacks (Quick facts with no part on the
-   wall) moves it one stage quieter and says so; Reduce Motion takes Out of and Through the wall to On the wall.
+   wall) moves it one stage quieter (or to the stage its kind names, `fall`: the flip card's tile to the balloon) and says so; Reduce
+   Motion takes Out of and Through the wall to On the wall.
    The balloon's size follows the stage: the wall acts -> Bead, the guide tells -> Caption, the step asks -> Panel (Guide › 7.2 › In the
    world, a table of three rows); a tap goes up one size, past Panel the card.
    Unity: TourStageResolver (plain C#, EditMode-tested), reading BlockKindDefinition's stage declaration. */
@@ -17,7 +18,8 @@ function stageQuieter(s){var i=STAGE_LADDER.indexOf(s);return STAGE_LADDER[Math.
    stage it fell from, "" when none)} */
 function tourStageResolve(where,decl,has,reduce){var allow=decl?[decl.def].concat(decl.allow||[]):["balloon"],s,from;
   if(where&&allow.indexOf(where)>=0){s=where;from="step"}else if(decl){s=decl.def;from="kind"}else{s="balloon";from="default"}
-  var fell="";if(has&&has(s)===false){fell=s;s=stageQuieter(s)}
+  // a kind may name the stage it falls to (decl.fall: the flip card's tile falls to the balloon, never On the wall)
+  var fell="";if(has&&has(s)===false){fell=s;s=decl&&decl.fall&&s===decl.def?decl.fall:stageQuieter(s)}
   if(reduce&&(s==="out"||s==="through"))s="wall";
   return{stage:s,from:from,fell:fell}}
 /* the balloon's size for a stage: table {wall, tell, ask} of sizes; asks: the step asks the visitor (a Request or a Quiz). The wall's

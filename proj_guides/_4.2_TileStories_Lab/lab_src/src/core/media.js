@@ -14,7 +14,7 @@
    uses link to it. This file is the records and their pure rules only (tools/media_check.js runs it in Node).
    Unity: MediaRecord entries in the wall's MediaLibrary asset (PROPOSED), MediaRef (a `media:<id>` string field), MediaReadyRule (the
    build check), ReconstructionLabelView. */
-var MEDIA_KINDS={picture:"Picture",model:"3D model",panorama:"360 panorama",voice:"Voice set",music:"Music track",stand:"Camera stand-in"};
+var MEDIA_KINDS={picture:"Picture",model:"3D model",panorama:"360 panorama",voice:"Voice set",music:"Music track",stand:"Camera stand-in",scene:"Wall scene"};
 var MEDIA_REVIEW=[["draft","Draft"],["review","In review"],["approved","Approved"]];
 var MEDIA_TIERS=[["essential","Essential"],["full","Full"],["showcase","Showcase"],["none","Not in a pack"]];
 var MEDIA_SURE=[["high","High"],["medium","Medium"],["low","Low"]];
@@ -40,6 +40,11 @@ D.media=[
   mRec({id:"paco_before_1755",kind:"picture",caption:T("The palace as it looked before 1755","O paço tal como era antes de 1755"),name:"The square before the 1755 earthquake",file:"assets/paco_before_1755.jpg",size:87337,tier:"essential",
     source:{by:"Unknown",from:"Wikimedia Commons",url:COMMONS+"Terreiro_do_Pa%C3%A7o_antes_do_Terramoto_de_1755.png"},licence:"Public domain",credit:T("Anonymous","Anónimo"),
     evidence:{kind:"reconstruction",sure:"medium",how:T("An anonymous view of the square before the earthquake. Its maker and its date are not known, so it is a reconstruction: its palace front agrees with the painting of 1662 and the print of 1687.","Uma vista anónima da praça antes do terramoto. Não se sabe quem a fez nem quando, por isso é uma reconstituição: a frente do paço concorda com a pintura de 1662 e a gravura de 1687.")}}),
+  /* a wall scene's record (round P9.1, world/wall-scene.js): no file of its own (it is drawn from the wall's picture), its Reconstruction
+     label and How we know; its still the engraving of the ruins */
+  mRec({id:"scene_quake1755",kind:"scene",name:"The earthquake of 1755 (a scene on the wall)",file:"",size:0,tier:"full",moves:true,still:"media:paco_gallery_2",home:"_wall",
+    source:{by:"TileStories, from the accounts of 1755",from:"the project",url:""},licence:"The project's own",credit:T("TileStories","TileStories"),
+    evidence:{kind:"reconstruction",sure:"medium",how:T("A reconstruction of the morning of 1 November 1755, drawn from the accounts of those who lived it and the engravings of the ruins: the shaking and the cracks are shown to tell the story, not measured.","Uma reconstituição da manhã de 1 de novembro de 1755, feita a partir dos relatos de quem a viveu e das gravuras das ruínas: o tremor e as fendas mostram-se para contar a história, não foram medidos.")}}),
   mRec({id:"azulejo_arch",kind:"model",name:"Azulejo arch (a stand-in)",file:"assets/media/azulejo_arch.glb",size:15476,tier:"showcase",review:"approved",moves:true,still:"media:azulejo_arch_still",
     lods:[{level:"LOD0",size:15476}],source:{by:"Unity's sample (TileStories/CardMedia/models)",from:"the framework",url:""},licence:"The project's own",credit:T("TileStories","TileStories"),
     evidence:{kind:"reconstruction",sure:"low",how:T("A stand-in for the lost palace: an arch from the framework's samples, not the palace itself. The heritage model will come from a partner's reconstruction.","Um substituto do paço perdido: um arco das amostras da framework, não o próprio paço. O modelo patrimonial virá da reconstituição de um parceiro.")}}),

@@ -50,7 +50,9 @@ Columns: **Kind** (L = a scripted line, A = an answer, C = a composed line), **I
 | Path | Where | Kind | Its voice today | Causes |
 |---|---|---|---|---|
 | A tour step's line | `guide/tour.js:91` (`stepText`) | L | `say` | 1, 2 |
-| The tour on the wall's look-back line (round P9.0: a step that needs the wall holds while the place is away) | `world/world-tour.js` (`wtDockHtml`: `wt_look_left` / `wt_look_right`, "{0} is just to your left / right.") | L | **shown, not said yet**: the docked Bead's line; two new lines a language (EN, PT) to render for both Azure sets, then said through `say` | new line (listed, no render this round) |
+| The tour on the wall's look-back line (a step that needs the wall holds while the place is away) | `world/world-tour.js` (`tourStep.hold`, the dock's line: `wt_look_left` / `wt_look_right`, "{0} is just to your left / right.") | L | `say`, once the step's own line has ended; in the registry (`voice.lines`) for each place a tour plays on in the world | new lines (registered, to render) |
+| A scene's lines (round P9.1: the earthquake of 1755) | `world/wall-scene.js` (`wsSay`: the notice `ws_quake_notice`, the offer `ws_quake_offer` with its length, the offer's Remind `ws_offer_remind` and its going on `ws_offer_on`, the quiet `ws_quake_quiet`, the rebuilding `ws_quake_rebuild`; Fun's and Expert's own words) | L | `say`, one after another; in the registry for each audience, the offer at each visit's length | new lines (registered, to render) |
+| The flip card's tile on the wall (round P9.1: "tap the tile") | `world/world-stage.js` (`stepText.answer`, `stepAsk.answer`: `ws_flip_ask`, `ws_flip_remind`, `ws_flip_closer`) | L | `say` (the step's line and its rungs) | new lines (registered, to render) |
 | The first introduction | `guide/person.js:33` (a step spliced in), said by the step | L | `say` | 1, 2 (a renamed mascot changes every introduction line) |
 | Moving on, after the visitor scrolls | `guide/person.js:79` | L | `say` | 1 |
 | A quiz's wait: its asks again, No problem, Nicely done | `guide/person.js` (`quizAskLater`, `quizAfter`) | L | `say` | 1 |

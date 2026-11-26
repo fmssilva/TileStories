@@ -137,7 +137,7 @@ const { chromium, labUrl } = require('./pw');
   ok('[regress] five point looks, the default Glass chip; every level picks a point look', rg.points === 5 && rg.def === 'pt_glass' && rg.levels, [rg.points, rg.def, rg.levels]);
   ok('[regress] the badge marks differ per condition step, all five of the scale (call 72: a symbol each, never colour alone)', rg.marks === 5, rg.marks);
   ok('[regress] a shape with no pick, on a place and a level with none, falls back to the wall\'s default region look', rg.fb === rg.pick, [rg.fb, rg.pick]);
-  ok('[regress] the six Wall Life templates are on the wall', JSON.stringify(rg.parts) === JSON.stringify(['agent', 'flat', 'guest', 'hinged', 'particles', 'repaint']), rg.parts);
+  ok('[regress] the six Wall Life templates are on the wall (each at least once: P9.1 added the palace Ships at the quay, a second agent, call 111)', JSON.stringify([...new Set(rg.parts)]) === JSON.stringify(['agent', 'flat', 'guest', 'hinged', 'particles', 'repaint']), rg.parts);
   await R('setWall("lisbon");ui.camX=.92;ui.camZoom=1;camPaint();tapOpen("domed_church");""'); await W(1600);
   const sh = await J('lifeNow().filter(function(u){return u.id==="dc1"})[0]');
   ok('[regress] the shutters open on focus (the Domed church tapped)', sh && sh.env > 0.5, sh);

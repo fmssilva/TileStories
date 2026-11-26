@@ -1,0 +1,79 @@
+/* The place acts the step: a step's On the wall row (round P9.1, call 110; study _4.3 §4 c C2; the rule: world/wall-moments.js).
+   - A step of a tour on the wall picks one of its place's world uses (Places › the POI › On the wall: a Wall Life use whose cue is Tour
+     step / Guide line) or a scene told at the place (Places › The wall › On the wall), and when it plays: at the step's start, at its
+     end, or at a word of its line, tapped in place (st.onWall, st.onWallAt): exactly the Gesture row's pattern (mascot/expression.js).
+     No pick ("From its block", the default): a use whose placement names the step's block plays at the step's start; None plays nothing.
+   - It plays through the director (world/wall-life.js lifeFire: one moment at a time, the showcase slot; a fire that waited past its
+     step is dropped) and counts in the wall's budget (the use is on the wall). Who sees it: worldUsePlays (Fun every one; another
+     audience only the uses that point at the content); Calm and Reduce Motion play the use's own form (core/effects.js's gate).
+   - A scene plays after its step's line (the director's rule: no stage motion while words are read): world/wall-scene.js offers it.
+   - A word not in this language's line plays the use at the step's end, and the row says so.
+   Only a tour on the wall plays it (the card's tour has no wall to act on).
+   Unity: GuideStep.worldUse (StepWorldUse {useId, at: Start | End | Word, wordIndex}), fired by WorldTourController on the step's
+   events into the EffectDirector (an Animator trigger, a PlayableDirector, ParticleSystem.Play or VideoPlayer.Play in the POI's World
+   Content prefab). */
+
+/* the world uses a step of this place may pick: its Wall Life uses cued by a tour step, and the wall's scenes told at it */
+function sowUses(p){if(!p)return[];return(p.world.onWall||[]).filter(function(u){var r=effectResolve(u);return r&&r.kind==="wall life"&&(u.cue==="step"||u.cue==="line")})}
+function sowScenes(p){return p?(D.wall.scenes||[]).filter(function(s){return s.place===p.id}):[]}
+function sowScene(id){return(D.wall.scenes||[]).filter(function(s){return s.id===id})[0]||null}
+/* the step's block (its key on the card), "" for a story row or the hero */
+function sowBlockOf(st){return st&&/^b:/.test(st.ref||"")?st.ref.slice(2):""}
+/* the step's pick on its place: {id, at, word, from, use, scene} */
+function sowPick(st,p){var k=stepWorldPick(st,sowUses(p),sowBlockOf(st));k.use=k.id?byId(sowUses(p),k.id):null;k.scene=k.id&&!k.use?sowScene(k.id):null;
+  if(k.id&&!k.use&&!k.scene)k.missing=true;return k}
+/* the use's verdict for the visitor now: worldUsePlays with the gate's form */
+function sowVerdict(u){var r=u&&effectResolve(u);return worldUsePlays(u,{aud:audienceNow(),form:r?r.fx.form:"full"})}
+
+/* ----- the run: G.sow while a step of a tour on the wall plays ----- */
+G.sow=null;
+function sowOn(){return G.on&&typeof wtWall==="function"&&wtWall()&&ui.wt.where==="wall"}
+/* fire the step's pick: a use through the director, a scene's offer (world/wall-scene.js) */
+function sowFire(s,why){if(!s||s.fired)return;s.fired=true;var k=s.pick;
+  if(k.scene){s.log.push({act:"scene",id:k.scene.id,why:why});sceneOffer(k.scene,s.st);return}
+  if(!k.use)return;var v=sowVerdict(k.use);s.verdict=v;
+  if(!v.play){s.log.push({act:"skip",id:k.use.id,why:v.why});return}
+  var ok=lifeFire(k.use.id,"step "+(G.i+1)+": "+why);s.log.push({act:ok?"play":"skip",id:k.use.id,form:v.form,why:ok?why:"the wall lacks it"});G.sowLast={id:k.use.id,step:s.st.id,why:why,form:v.form,at:performance.now()}}
+on("runStep.before",function(){var st=G.on&&D.tour.guideSteps[G.i];G.sow=null;if(!st||!sowOn())return;var p=wtPlace(),k=sowPick(st,p);if(!k.id)return;
+  G.sow={id:st.id,st:st,pick:k,fired:false,log:[]};
+  // a scene always waits for the line's end; a use at a word not in this language's line plays at the end
+  if(k.scene){k.at="end";return}if(k.at==="word"&&k.word>=sowWords(st).length)k.at="end";
+  if(k.at==="start")sowFire(G.sow,"at its start")});
+on("markWord.after",function(k){var s=G.sow,st=G.on&&D.tour.guideSteps[G.i];if(!s||!st||s.id!==st.id||s.fired||s.pick.at!=="word"||G.askOpen)return;
+  if(k>=s.pick.word)sowFire(s,"at the word “"+((G.words[s.pick.word]||{}).w||"")+"”")});
+on("tourStep.ended",function(st){var s=G.sow;if(!s||!st||s.id!==st.id||s.fired||s.pick.at!=="end")return;sowFire(s,"at its end")});
+on("stopTour.before",function(){G.sow=null});
+/* the line's words as the voice splits them, in the phone's language */
+function sowWords(st){return String(stepText(st)||"").match(/\S+/g)||[]}
+
+/* ----- the passive marks: what the step's pick does for the scope bar's options, with no click ----- */
+function sowMarks(st,p,k){var out=[],who=AUDN[P.profile.audience]||P.profile.audience,m=motionNow();if(!k.id)return out;
+  if(k.missing){out.push({k:"not on this place",t:"The step picks a use this place no longer has: nothing plays."});return out}
+  if(k.scene){var pl=scenePlan(k.scene,wsCtx());out.push({k:"after its line",t:"A scene plays after the step's line (nothing moves on the wall while words are read), offered first: Show me / Just tell me."});
+    if(!pl.offer)out.push({k:"not offered",t:"For "+who+": not offered ("+pl.why+")."});
+    if(pl.scope!==k.scene.scope)out.push({k:"the region only",t:"For this visit or phone: on the place's region only ("+(lengthNow()==="quick"?"a Quick visit":"a tier 0-1 phone")+")."});
+    if(pl.form!=="full")out.push({k:pl.form==="calm"?"Calm: four stills":"Reduce Motion: stills",t:pl.form==="calm"?"At the motion level Calm: four stills cross-fade, the sound low.":"Under Reduce Motion: the stills with cuts or 0.2 s fades"+(pl.haptics?"":", no haptics")+"."});
+    return out}
+  var v=sowVerdict(k.use);if(!v.play)out.push({k:"not played",t:"For "+who+": not played ("+v.why+")."});
+  else if(v.form!=="full")out.push({k:v.form==="still"?"Reduce Motion: still":"Motion level Calm",t:"Plays "+v.why+"."});
+  if(k.at==="word"&&k.word>=sowWords(st).length)out.push({k:"no such word",t:"Its word is not in this line (in this language): it plays at the step's end."});
+  if(k.from==="block")out.push({k:"from its block",t:"No pick of its own: its block's use plays at the step's start."});
+  return out}
+
+/* ----- Editor: a step's On the wall row (Places › the POI › Guide script, beside the gesture) ----- */
+on("gstep.first",function(h,st,j){var p=typeof wtPlaceOfCard==="function"?wtPlaceOfCard():null;if(!p)return h;var path=expStepPath(j),k=sowPick(st,p),uses=sowUses(p),scs=sowScenes(p),
+    def=stepWorldPick({},uses,sowBlockOf(st)),du=def.id?byId(uses,def.id):null,
+    opts=[["auto","From its block"+(du?" ("+du.name+", at the start)":" (nothing)")],["none","None"]].concat(uses.map(function(u){return[u.id,u.name]})).concat(scs.map(function(s){return[s.id,"Scene · "+s.name]})),
+    body=psel(path+".onWall",opts);
+  if(k.from==="step"&&k.use){var wv=k.at==="word"?st.onWallAt:"word:0",ws=sowWords(st);
+    body+=pseg(path+".onWallAt",["start","end",wv],["At the start","At the end","At a word"]);
+    if(k.at==="word")body+=segOf(ws.map(function(w,i){return{attrs:'data-set="@'+path+'.onWallAt" data-v="word:'+i+'"',label:esc(w),on:k.word===i}}),"seg--words stg-words")}
+  body+=expMarksHtml(sowMarks(st,p,k));
+  return h+row("On the wall",body,"What the place does on the wall at this step, in a tour on the wall: one of its world uses (Places › the POI › On the wall, a use cued by a tour step) or a scene told here (Places › The wall › On the wall), and when: at the step's start, at its end, or at a word of its line (tap the word). From its block: a use whose placement names the step's block plays at its start. It plays through the director, one moment at a time; the mark says when it will not play and why. A scene always plays after the line, offered first.")});
+on("gstep.line",function(h,st){var p=typeof wtPlaceOfCard==="function"?wtPlaceOfCard():null,k=p?sowPick(st,p):null;if(!k||!k.id||k.from!=="step")return h;
+  var nm=k.use?k.use.name:k.scene?k.scene.name:"?",ws=sowWords(st);return h+' <span class="uses">· on the wall: '+esc(nm)+" "+esc(k.scene?"after its line":k.at==="word"?"at “"+(ws[k.word]||"?")+"”":k.at==="end"?"at the end":"at the start")+'</span>'});
+/* the self-test: a pick changes what plays on the wall during a tour (behaviour), not the still phone it compares */
+BEHAVIOUR=new RegExp(BEHAVIOUR.source.replace("^@?(","^@?(D\\.tour\\.guideSteps\\.\\d+\\.(onWall|onWallAt)|D\\.wall\\.pois\\.\\d+\\.world\\.onWall\\.\\d+\\.points|"));
+/* each row's demo: the tour on the wall at that step */
+rowDemos(function(key){var m=/^(?:D\.tour\.guideSteps|ui\.fullSteps)\.(\d+)\.(onWall|onWallAt)$/.exec(key);if(m){var st=(ui.fullSteps||D.tour.guideSteps)[+m[1]];return st?{wall:true,wait:0,act:function(){wtDemoTour(st.id)},ring:"#world|.wtour"}:null}
+  var q=/^D\.wall\.pois\.(\d+)\.world\.onWall\.(\d+)\.points$/.exec(key);if(q)return{wall:true,wait:0,act:function(){var p=D.wall.pois[+q[1]],u=p&&p.world.onWall[+q[2]];wtDemoTour("g1");if(u)setTimeout(function(){lifeFire(u.id,"its row's demo")},1200)},ring:"#world"}});

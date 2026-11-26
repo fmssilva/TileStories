@@ -61,7 +61,7 @@ function attnReqOf(st){var q=st.request||{},ons=attnOnsOf(st),on=q.on&&REQ_ON[q.
 /* the element the action is done on (the whole block when its part is not there) */
 function attnTarget(st){var el=stepEl(st),q=attnReqOf(st),s=REQ_ON[q.on].sel;if(!el||!s)return el;return el.matches(s)?el:el.querySelector(s)||el}
 /* a rung's line: the step's own, else the ladder's default for the audience (the action in it) */
-function attnLine(st,id){if(id==="ask")return stepText(st);var own=st.asks&&st.asks[id]&&L(st.asks[id]);if(own)return own;
+function attnLine(st,id){if(id==="ask")return stepText(st);var w=firstAnswer("stepAsk.answer",st,id);if(w!==undefined)return w;var own=st.asks&&st.asks[id]&&L(st.asks[id]);if(own)return own;
   return id==="remind"?fmt(TXT("guide_req_remind"),TXT("guide_req_"+attnReqOf(st).act)):TXT("guide_req_"+id)}
 ["guide_req_remind","guide_req_closer","guide_req_knock","guide_req_show","guide_req_tap","guide_req_drag","guide_req_turn","guide_req_swipe"].forEach(function(k){scopeDeclare("D.words.tx."+k,"words")});
 scopeDeclare("D.tour.guideSteps.*.asks.*","words");scopeDeclare("D.tour.tours.*.written.*.asks.*","words");

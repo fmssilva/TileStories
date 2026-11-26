@@ -84,7 +84,7 @@ function gdCtxBase(){var g=D.guidance,md=gdTodayMD();return{on:!!g.on,pace:gdPac
   today:md,solemnDay:gdSolemnDay(md)?gdDayWords(md):null}}
 /* round 7: on a Solemn point now: Places › Identity › Solemn point marks the marker's point (the Ribeira Palace): on its card, in a tour, or on
    the wall with that point in the middle (or no point in the middle); another point in the middle of the wall is not it */
-function gdSolemnNow(){if(!(ui.m&&D.poi.solemn))return false;if(ui.view==="main"&&ui.stop==="closed"&&!G.on){var c=gdCentral();return!c||c.id===(ui.m.poi||"painting")}return true}
+function gdSolemnNow(){if(firstAnswer("solemn.now")===true)return true;if(!(ui.m&&D.poi.solemn))return false;if(ui.view==="main"&&ui.stop==="closed"&&!G.on){var c=gdCentral();return!c||c.id===(ui.m.poi||"painting")}return true}
 function gdContext(){var t=-Infinity,mv=G.gd.movedAt,wa=G.gd.wallAt,st=ph.querySelector(".stv"),sk=st&&(st.className.match(/\bst-(\w+)/)||[])[1];
   var speaking=!!(G.utter||G.timer||G.recAudio);
   var onCard=gdOnCard(),mo=G.gd.moment||null;

@@ -2101,2109 +2101,2403 @@
  },
  {
   "key": "l300",
+  "lang": "en",
+  "text": "Here is something surprising. Tap the glowing tile to turn it over.",
+  "where": "The tour on the wall · the flip card's tile · ask",
+  "owner": "world/world-stage"
+ },
+ {
+  "key": "l301",
+  "lang": "en",
+  "text": "Go on, tap the glowing tile.",
+  "where": "The tour on the wall · the flip card's tile · remind",
+  "owner": "world/world-stage"
+ },
+ {
+  "key": "l302",
+  "lang": "en",
+  "text": "Just one tap on the tile, and you'll see its other side.",
+  "where": "The tour on the wall · the flip card's tile · closer",
+  "owner": "world/world-stage"
+ },
+ {
+  "key": "l303",
+  "lang": "en",
+  "text": "The Ribeira Palace is just to your left.",
+  "where": "The tour on the wall · The Ribeira Palace · look back, left",
+  "owner": "world/world-tour"
+ },
+ {
+  "key": "l304",
+  "lang": "en",
+  "text": "The Ribeira Palace is just to your right.",
+  "where": "The tour on the wall · The Ribeira Palace · look back, right",
+  "owner": "world/world-tour"
+ },
+ {
+  "key": "l305",
+  "lang": "en",
+  "text": "A gentle note: this is the earthquake of 1755, in which tens of thousands of people died.",
+  "where": "Scene · The earthquake of 1755 · the notice (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l306",
+  "lang": "en",
+  "text": "Shall I show you that morning on the wall? About 20 seconds.",
+  "where": "Scene · The earthquake of 1755 · the offer, quick (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l307",
+  "lang": "en",
+  "text": "Shall I show you that morning on the wall? About 40 seconds.",
+  "where": "Scene · The earthquake of 1755 · the offer, classic (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l308",
+  "lang": "en",
+  "text": "Shall I show you that morning on the wall? About 60 seconds.",
+  "where": "Scene · The earthquake of 1755 · the offer, deep (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l309",
+  "lang": "en",
+  "text": "The palace, its library and the opera house were lost in a few hours.",
+  "where": "Scene · The earthquake of 1755 · the quiet (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l310",
+  "lang": "en",
+  "text": "And Lisbon rose again: the new Baixa was laid out on a grid, its houses built round a wooden cage made to sway and hold.",
+  "where": "Scene · The earthquake of 1755 · the rebuilding (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l311",
+  "lang": "en",
+  "text": "Whenever you like: shall I show you, or just tell you?",
+  "where": "Scene · the offer's Remind (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l312",
+  "lang": "en",
+  "text": "Let us go on, then.",
+  "where": "Scene · the offer, going on without it (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l313",
+  "lang": "en",
+  "text": "This is about a very sad day: a great earthquake, long ago, in which many people lost their lives.",
+  "where": "Scene · The earthquake of 1755 · the notice (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l314",
+  "lang": "en",
+  "text": "Want to see what happened that morning, right here on the wall? About 20 seconds.",
+  "where": "Scene · The earthquake of 1755 · the offer, quick (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l315",
+  "lang": "en",
+  "text": "Want to see what happened that morning, right here on the wall? About 40 seconds.",
+  "where": "Scene · The earthquake of 1755 · the offer, classic (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l316",
+  "lang": "en",
+  "text": "Want to see what happened that morning, right here on the wall? About 60 seconds.",
+  "where": "Scene · The earthquake of 1755 · the offer, deep (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l317",
+  "lang": "en",
+  "text": "In one morning, the palace and all its books were gone.",
+  "where": "Scene · The earthquake of 1755 · the quiet (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l318",
+  "lang": "en",
+  "text": "But Lisbon got back up! The new houses had a wooden cage inside, so they could wobble without falling down.",
+  "where": "Scene · The earthquake of 1755 · the rebuilding (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l319",
+  "lang": "en",
+  "text": "You choose: shall I show you, or just tell you?",
+  "where": "Scene · the offer's Remind (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l320",
+  "lang": "en",
+  "text": "Okay, let's keep going!",
+  "where": "Scene · the offer, going on without it (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l321",
   "lang": "pt",
   "text": "O Paço da Ribeira: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755. Vejamos o que se sabe dele.",
   "where": "The written tour of The Ribeira Palace · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l301",
+  "key": "l322",
   "lang": "pt",
   "text": "Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755.",
   "where": "The written tour of The Ribeira Palace · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l302",
+  "key": "l323",
   "lang": "pt",
   "text": "Aqui está algo surpreendente. Toque no cartão para o virar.",
   "where": "The written tour of The Ribeira Palace · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l303",
+  "key": "l324",
   "lang": "pt",
   "text": "Durou apenas sete meses.",
   "where": "The written tour of The Ribeira Palace · step 3 · the flipped card's back (the card's words)",
   "owner": "card/blocks"
  },
  {
-  "key": "l304",
+  "key": "l325",
   "lang": "pt",
   "text": "Agora a história. Este desenho mostra a praça em 1662: o longo palácio ao fundo, o grande torreão à esquerda e uma fonte erguida para uma noite de fogo de artifício.",
   "where": "The written tour of The Ribeira Palace · step 4",
   "owner": "guide/tour"
  },
  {
-  "key": "l305",
+  "key": "l326",
   "lang": "pt",
   "text": "Por volta de 1500, D. Manuel I mudou a corte do castelo no monte para a frente ribeirinha, junto às docas, e pagou o novo paço com a riqueza das viagens à Índia: a coroa passava a viver onde o seu comércio chegava.",
   "where": "The written tour of The Ribeira Palace · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l306",
+  "key": "l327",
   "lang": "pt",
   "text": "Lá dentro: uma biblioteca com cerca de setenta mil livros, o arquivo real, uma capela e, ao lado, uma ópera acabada de construir.",
   "where": "The written tour of The Ribeira Palace · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l307",
+  "key": "l328",
   "lang": "pt",
   "text": "Arraste sobre a imagem: o palácio antes de 1755 e a praça que ficou no seu lugar.",
   "where": "The written tour of The Ribeira Palace · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l308",
+  "key": "l329",
   "lang": "pt",
   "text": "É isso: o palácio antes de 1755 e a praça aberta que ficou no seu lugar.",
   "where": "The written tour of The Ribeira Palace · step 7 · after the gesture",
   "owner": "guide/tour"
  },
  {
-  "key": "l309",
+  "key": "l330",
   "lang": "pt",
   "text": "Na manhã de 1 de novembro de 1755, Dia de Todos os Santos, um terramoto, um incêndio e um maremoto destruíram em poucas horas o palácio, a biblioteca e a ópera.",
   "where": "The written tour of The Ribeira Palace · step 8",
   "owner": "guide/tour"
  },
  {
-  "key": "l310",
+  "key": "l331",
   "lang": "pt",
   "text": "O que se perdeu com ele: a biblioteca de cerca de setenta mil livros e o arquivo real, queimados no incêndio que se seguiu ao terramoto.",
   "where": "The written tour of The Ribeira Palace · step 9",
   "owner": "guide/tour"
  },
  {
-  "key": "l311",
+  "key": "l332",
   "lang": "pt",
   "text": "De volta ao cartão, a galeria mostra a praça ao longo de três séculos.",
   "where": "The written tour of The Ribeira Palace · step 10",
   "owner": "guide/tour"
  },
  {
-  "key": "l312",
+  "key": "l333",
   "lang": "pt",
   "text": "Pronto para uma pergunta? Que rei mudou a corte para o rio? Toque na sua resposta.",
   "where": "The written tour of The Ribeira Palace · step 11",
   "owner": "guide/tour"
  },
  {
-  "key": "l313",
+  "key": "l334",
   "lang": "pt",
   "text": "Foi D. Manuel I, por volta de 1500.",
   "where": "The written tour of The Ribeira Palace · step 11 · after the gesture",
   "owner": "guide/tour"
  },
  {
-  "key": "l314",
+  "key": "l335",
   "lang": "pt",
   "text": "Este foi o Paço da Ribeira. Pergunte-me o que quiser, ou explore sozinho.",
   "where": "The written tour of The Ribeira Palace · step 12",
   "owner": "guide/tour"
  },
  {
-  "key": "l315",
+  "key": "l336",
   "lang": "pt",
   "text": "Olá! Sou o Azu. Reis e rainhas viveram aqui, junto ao rio, durante muito tempo. Queres ver o palácio deles?",
   "where": "The written tour of The Ribeira Palace · step 1 · Fun",
   "owner": "guide/tour"
  },
  {
-  "key": "l316",
+  "key": "l337",
   "lang": "pt",
   "text": "O rei D. Manuel achava o castelo no monte pequeno demais. Por isso, por volta de 1500, construiu um palácio novo mesmo junto ao rio, e encheu-o com as riquezas que os navios traziam da Índia!",
   "where": "The written tour of The Ribeira Palace · step 5 · Fun",
   "owner": "guide/tour"
  },
  {
-  "key": "l317",
+  "key": "l338",
   "lang": "pt",
   "text": "O Paço da Ribeira: durante cerca de 250 anos, os reis de Portugal viveram à beira do rio, num palácio aberto diretamente para o Tejo. Venha comigo numa visita de uns 3 minutos: a sua história, um antes e depois e uma pergunta para terminar.",
   "where": "The tour of The Ribeira Palace (from its card) · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l318",
+  "key": "l339",
   "lang": "pt",
   "text": "Guardei-lhe uma pequena surpresa neste cartão. Sabia que? O palácio tinha a sua própria ópera, inaugurada em março de 1755. Toque no cartão e vire-o: há mais no verso.",
   "where": "The tour of The Ribeira Palace (from its card) · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l319",
+  "key": "l340",
   "lang": "pt",
   "text": "Vamos conhecer a história do Paço da Ribeira: há muito para descobrir.",
   "where": "The tour of The Ribeira Palace (from its card) · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l320",
+  "key": "l341",
   "lang": "pt",
   "text": "Os reis seguintes foram-lhe acrescentando partes; com Filipe I, a frente do rio ganhou uma ala nova e o seu torreão.",
   "where": "The tour of The Ribeira Palace (from its card) · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l321",
+  "key": "l342",
   "lang": "pt",
   "text": "Aqui está uma parte que me encanta sempre. O que havia lá dentro: uma biblioteca com cerca de 70 000 livros, pinturas e mapas, o arquivo real, uma capela, gabinetes e oficinas e, ao lado, a nova ópera.",
   "where": "The tour of The Ribeira Palace (from its card) · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l322",
+  "key": "l343",
   "lang": "pt",
   "text": "Esta é uma das coisas que mais gosto de mostrar. Antes e agora. Arraste: o palácio antes de 1755 e a praça que ficou no seu lugar.",
   "where": "The tour of The Ribeira Palace (from its card) · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l323",
+  "key": "l344",
   "lang": "pt",
   "text": "E aqui está outro pormenor: onde estivera o palácio, abriu-se uma praça para o rio.",
   "where": "The tour of The Ribeira Palace (from its card) · step 8",
   "owner": "guide/tour"
  },
  {
-  "key": "l324",
+  "key": "l345",
   "lang": "pt",
   "text": "Vamos sair da história e voltar ao cartão. Antes de 1755 e hoje. Arraste sobre a imagem e veja a mudança.",
   "where": "The tour of The Ribeira Palace (from its card) · step 10",
   "owner": "guide/tour"
  },
  {
-  "key": "l325",
+  "key": "l346",
   "lang": "pt",
   "text": "Aqui está algo de que gosto muito: a praça ao longo de três séculos.",
   "where": "The tour of The Ribeira Palace (from its card) · step 11",
   "owner": "guide/tour"
  },
  {
-  "key": "l326",
+  "key": "l347",
   "lang": "pt",
   "text": "Fique comigo mais um momento: rode-o com um dedo.",
   "where": "The tour of The Ribeira Palace (from its card) · step 12",
   "owner": "guide/tour"
  },
  {
-  "key": "l327",
+  "key": "l348",
   "lang": "pt",
   "text": "Deixe-se levar pelas imagens: arraste para olhar em volta.",
   "where": "The tour of The Ribeira Palace (from its card) · step 13",
   "owner": "guide/tour"
  },
  {
-  "key": "l328",
+  "key": "l349",
   "lang": "pt",
   "text": "Deixe-me fazer-lhe uma pergunta. Que rei mudou a corte para o rio? Toque na resposta que lhe parece certa.",
   "where": "The tour of The Ribeira Palace (from its card) · step 14",
   "owner": "guide/tour"
  },
  {
-  "key": "l329",
+  "key": "l350",
   "lang": "pt",
   "text": "Foi bom ter a sua companhia. Pergunte-me o que quiser, ou procure outro ponto na parede.",
   "where": "The tour of The Ribeira Palace (from its card) · step 15",
   "owner": "guide/tour"
  },
  {
-  "key": "l330",
+  "key": "l351",
   "lang": "pt",
   "text": "O Torreão: a torre de canto do palácio, sobre a água. Aqui está uma visita curta, feita para si: as suas datas, as suas imagens e uma pergunta para terminar.",
   "where": "The tour of The Torreão (from its card) · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l331",
+  "key": "l352",
   "lang": "pt",
   "text": "Guarde este facto na memória: foi perdido a 1 de novembro de 1755.",
   "where": "The tour of The Torreão (from its card) · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l332",
+  "key": "l353",
   "lang": "pt",
   "text": "Deixe-me contar-lhe um pouco mais sobre o Torreão. Na década de 1580, com Filipe I, que reinava em Portugal e em Espanha, a frente ribeirinha ganhou uma nova ala e o seu torreão de canto, o Torreão.",
   "where": "The tour of The Torreão (from its card) · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l333",
+  "key": "l354",
   "lang": "pt",
   "text": "As datas contam a sua própria história: por volta de 1500, a corte muda-se para o rio.",
   "where": "The tour of The Torreão (from its card) · step 4",
   "owner": "guide/tour"
  },
  {
-  "key": "l334",
+  "key": "l355",
   "lang": "pt",
   "text": "Repare bem nas imagens: o Torreão no canto do palácio, junto à água.",
   "where": "The tour of The Torreão (from its card) · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l335",
+  "key": "l356",
   "lang": "pt",
   "text": "Aqui fica uma pergunta para ver o que recorda. Em que reinado se ergueu o Torreão? Toque na resposta que lhe parece certa.",
   "where": "The tour of The Torreão (from its card) · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l336",
+  "key": "l357",
   "lang": "pt",
   "text": "Espero que tenha gostado do Torreão tanto como eu. Estou aqui se tiver alguma pergunta.",
   "where": "The tour of The Torreão (from its card) · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l337",
+  "key": "l358",
   "lang": "pt",
   "text": "O Tejo e os seus navios: onde chegavam os navios das viagens. Preparei-lhe uma visita curta: as suas datas, as suas imagens e uma pergunta para terminar.",
   "where": "The tour of The Tagus and its ships (from its card) · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l338",
+  "key": "l359",
   "lang": "pt",
   "text": "Esta é uma parte da história que gosto muito de contar. Por volta de 1500, D. Manuel I mudou a corte para junto das docas e encheu o novo palácio com a riqueza das viagens à Índia. O palácio abria diretamente para o Tejo.",
   "where": "The tour of The Tagus and its ships (from its card) · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l339",
+  "key": "l360",
   "lang": "pt",
   "text": "Uma coisa que vale a pena saber: nas pinturas, navios fundeados diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l340",
+  "key": "l361",
   "lang": "pt",
   "text": "Vamos recuar no tempo por um momento: em 1755, um maremoto sobe o rio.",
   "where": "The tour of The Tagus and its ships (from its card) · step 4",
   "owner": "guide/tour"
  },
  {
-  "key": "l341",
+  "key": "l362",
   "lang": "pt",
   "text": "As imagens contam-no lindamente: navios no Tejo, diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l342",
+  "key": "l363",
   "lang": "pt",
   "text": "Vamos ver o que lhe ficou na memória. Que rio passa diante do paço? Toque na resposta que lhe parece certa.",
   "where": "The tour of The Tagus and its ships (from its card) · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l343",
+  "key": "l364",
   "lang": "pt",
   "text": "Foi um prazer contar-lhe esta história. Demore-se na imagem e pergunte-me o que quiser.",
   "where": "The tour of The Tagus and its ships (from its card) · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l344",
+  "key": "l365",
   "lang": "pt",
   "text": "O Terreiro do Paço: a praça junto ao paço, aberta para o rio. Venha comigo numa visita curta: as suas datas, as suas imagens e uma pergunta para terminar.",
   "where": "The tour of Terreiro do Paço (from its card) · step 1",
   "owner": "guide/tour"
  },
  {
-  "key": "l345",
+  "key": "l366",
   "lang": "pt",
   "text": "Um pequeno facto que gostava que soubesse: foi aberto por volta de 1500, com o paço.",
   "where": "The tour of Terreiro do Paço (from its card) · step 2",
   "owner": "guide/tour"
  },
  {
-  "key": "l346",
+  "key": "l367",
   "lang": "pt",
   "text": "Aqui está um pormenor que acho encantador. Terreiro quer dizer um largo aberto: era o largo do paço, entre o palácio real e a cidade. Depois de 1755 foi reconstruído como Praça do Comércio, com arcadas em três lados e o rio no quarto.",
   "where": "The tour of Terreiro do Paço (from its card) · step 3",
   "owner": "guide/tour"
  },
  {
-  "key": "l347",
+  "key": "l368",
   "lang": "pt",
   "text": "Uma das minhas vistas favoritas: a praça junto ao paço, antes de 1755.",
   "where": "The tour of Terreiro do Paço (from its card) · step 4",
   "owner": "guide/tour"
  },
  {
-  "key": "l348",
+  "key": "l369",
   "lang": "pt",
   "text": "Veja como os anos se sucederam: em 1758, um novo plano abre a praça para o rio.",
   "where": "The tour of Terreiro do Paço (from its card) · step 5",
   "owner": "guide/tour"
  },
  {
-  "key": "l349",
+  "key": "l370",
   "lang": "pt",
   "text": "Agora, uma pequena pergunta sobre o Terreiro do Paço. Como se chama hoje a praça? Toque na resposta que lhe parece certa.",
   "where": "The tour of Terreiro do Paço (from its card) · step 6",
   "owner": "guide/tour"
  },
  {
-  "key": "l350",
+  "key": "l371",
   "lang": "pt",
   "text": "E assim termina a nossa visita. Tem alguma pergunta? É só perguntar-me, ou deixe a parede mostrar-lhe a próxima história.",
   "where": "The tour of Terreiro do Paço (from its card) · step 7",
   "owner": "guide/tour"
  },
  {
-  "key": "l351",
+  "key": "l372",
   "lang": "pt",
   "text": "Muito bem, seguimos. Vejamos isto.",
   "where": "When the visitor scrolls · Moving on",
   "owner": "guide/person"
  },
  {
-  "key": "l352",
+  "key": "l373",
   "lang": "pt",
   "text": "Arrisque: toque numa das respostas.",
   "where": "A quiz's wait · Answer, again",
   "owner": "guide/person"
  },
  {
-  "key": "l353",
+  "key": "l374",
   "lang": "pt",
   "text": "Sem pressão, qualquer resposta serve.",
   "where": "A quiz's wait · Answer, again (2)",
   "owner": "guide/person"
  },
  {
-  "key": "l354",
+  "key": "l375",
   "lang": "pt",
   "text": "Não faz mal. Vamos continuar.",
   "where": "A quiz's wait · Moving on",
   "owner": "guide/person"
  },
  {
-  "key": "l355",
+  "key": "l376",
   "lang": "pt",
   "text": "Muito bem.",
   "where": "A quiz's wait · After an answer",
   "owner": "guide/person"
  },
  {
-  "key": "l356",
+  "key": "l377",
   "lang": "pt",
   "text": "Ao centro: o Paço da Ribeira. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Ribeira Palace",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l357",
+  "key": "l378",
   "lang": "pt",
   "text": "Ao centro: o Torreão. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Torreão",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l358",
+  "key": "l379",
   "lang": "pt",
   "text": "Ao centro: o Tejo e os seus navios. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Tagus and its ships",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l359",
+  "key": "l380",
   "lang": "pt",
   "text": "Ao centro: o Terreiro do Paço. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on Terreiro do Paço",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l360",
+  "key": "l381",
   "lang": "pt",
   "text": "Ao centro: a cidade na colina. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The city on the hill",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l361",
+  "key": "l382",
   "lang": "pt",
   "text": "Ao centro: as arcadas. Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The arcades",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l362",
+  "key": "l383",
   "lang": "pt",
   "text": "Ali está o Paço da Ribeira. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The Ribeira Palace",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l363",
+  "key": "l384",
   "lang": "pt",
   "text": "Ali está o Torreão. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The Torreão",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l364",
+  "key": "l385",
   "lang": "pt",
   "text": "Ali está o Tejo e os seus navios. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The Tagus and its ships",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l365",
+  "key": "l386",
   "lang": "pt",
   "text": "Ali está o Terreiro do Paço. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on Terreiro do Paço",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l366",
+  "key": "l387",
   "lang": "pt",
   "text": "Ali está a cidade na colina. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The city on the hill",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l367",
+  "key": "l388",
   "lang": "pt",
   "text": "Ali está as arcadas. Quer a história? Toque-me.",
   "where": "The mascot's tip “{point} in the middle” on The arcades",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l368",
+  "key": "l389",
   "lang": "pt",
   "text": "Olhe: o Paço da Ribeira! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Ribeira Palace",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l369",
+  "key": "l390",
   "lang": "pt",
   "text": "Olhe: o Torreão! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Torreão",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l370",
+  "key": "l391",
   "lang": "pt",
   "text": "Olhe: o Tejo e os seus navios! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The Tagus and its ships",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l371",
+  "key": "l392",
   "lang": "pt",
   "text": "Olhe: o Terreiro do Paço! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on Terreiro do Paço",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l372",
+  "key": "l393",
   "lang": "pt",
   "text": "Olhe: a cidade na colina! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The city on the hill",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l373",
+  "key": "l394",
   "lang": "pt",
   "text": "Olhe: as arcadas! Toque para saber mais.",
   "where": "The mascot's tip “{point} in the middle” on The arcades",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l374",
+  "key": "l395",
   "lang": "pt",
   "text": "Ao centro: o Paço da Ribeira. Toque e eu mostro-lhe tudo.",
   "where": "The mascot's tip “{point} in the middle” on The Ribeira Palace",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l375",
+  "key": "l396",
   "lang": "pt",
   "text": "Ao centro: o Torreão. Toque e eu mostro-lhe tudo.",
   "where": "The mascot's tip “{point} in the middle” on The Torreão",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l376",
+  "key": "l397",
   "lang": "pt",
   "text": "Ao centro: o Tejo e os seus navios. Toque e eu mostro-lhe tudo.",
   "where": "The mascot's tip “{point} in the middle” on The Tagus and its ships",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l377",
+  "key": "l398",
   "lang": "pt",
   "text": "Ao centro: o Terreiro do Paço. Toque e eu mostro-lhe tudo.",
   "where": "The mascot's tip “{point} in the middle” on Terreiro do Paço",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l378",
+  "key": "l399",
   "lang": "pt",
   "text": "O Paço da Ribeira tem uma história. Uma visita de 3 minutos?",
   "where": "A tour of The Ribeira Palace? (the invitation)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l379",
+  "key": "l400",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 1 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 1 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l380",
+  "key": "l401",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 2 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 2 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l381",
+  "key": "l402",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 3 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 3 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l382",
+  "key": "l403",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 4 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 4 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l383",
+  "key": "l404",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 5 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 5 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l384",
+  "key": "l405",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 6 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 6 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l385",
+  "key": "l406",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 7 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 7 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l386",
+  "key": "l407",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 8 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 8 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l387",
+  "key": "l408",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 9 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 9 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l388",
+  "key": "l409",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 10 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 10 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l389",
+  "key": "l410",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 11 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 11 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l390",
+  "key": "l411",
   "lang": "pt",
   "text": "Continuar a visita ao Paço da Ribeira (passo 12 de 12)?",
   "where": "Continue the tour of The Ribeira Palace? (step 12 of 12)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l391",
+  "key": "l412",
   "lang": "pt",
   "text": "Uma visita curta ao Torreão?",
   "where": "A tour of The Torreão? (the invitation)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l392",
+  "key": "l413",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 1 de 7)?",
   "where": "Continue the tour of The Torreão? (step 1 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l393",
+  "key": "l414",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 2 de 7)?",
   "where": "Continue the tour of The Torreão? (step 2 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l394",
+  "key": "l415",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 3 de 7)?",
   "where": "Continue the tour of The Torreão? (step 3 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l395",
+  "key": "l416",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 4 de 7)?",
   "where": "Continue the tour of The Torreão? (step 4 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l396",
+  "key": "l417",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 5 de 7)?",
   "where": "Continue the tour of The Torreão? (step 5 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l397",
+  "key": "l418",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 6 de 7)?",
   "where": "Continue the tour of The Torreão? (step 6 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l398",
+  "key": "l419",
   "lang": "pt",
   "text": "Continuar a visita ao Torreão (passo 7 de 7)?",
   "where": "Continue the tour of The Torreão? (step 7 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l399",
+  "key": "l420",
   "lang": "pt",
   "text": "Uma visita curta ao Tejo e os seus navios?",
   "where": "A tour of The Tagus and its ships? (the invitation)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l400",
+  "key": "l421",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 1 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 1 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l401",
+  "key": "l422",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 2 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 2 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l402",
+  "key": "l423",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 3 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 3 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l403",
+  "key": "l424",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 4 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 4 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l404",
+  "key": "l425",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 5 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 5 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l405",
+  "key": "l426",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 6 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 6 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l406",
+  "key": "l427",
   "lang": "pt",
   "text": "Continuar a visita ao Tejo e os seus navios (passo 7 de 7)?",
   "where": "Continue the tour of The Tagus and its ships? (step 7 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l407",
+  "key": "l428",
   "lang": "pt",
   "text": "Uma visita curta ao Terreiro do Paço?",
   "where": "A tour of Terreiro do Paço? (the invitation)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l408",
+  "key": "l429",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 1 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 1 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l409",
+  "key": "l430",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 2 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 2 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l410",
+  "key": "l431",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 3 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 3 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l411",
+  "key": "l432",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 4 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 4 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l412",
+  "key": "l433",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 5 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 5 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l413",
+  "key": "l434",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 6 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 6 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l414",
+  "key": "l435",
   "lang": "pt",
   "text": "Continuar a visita ao Terreiro do Paço (passo 7 de 7)?",
   "where": "Continue the tour of Terreiro do Paço? (step 7 of 7)",
   "owner": "guidance/catalog"
  },
  {
-  "key": "l415",
+  "key": "l436",
   "lang": "pt",
   "text": "Quer três perguntas difíceis no fim?",
   "where": "Games on the tour · Says (The quiz promise)",
   "owner": "guidance/present"
  },
  {
-  "key": "l416",
+  "key": "l437",
   "lang": "pt",
   "text": "Hora das minhas perguntas!",
   "where": "Games on the tour · Says (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l417",
+  "key": "l438",
   "lang": "pt",
   "text": "Fomos depressa! Guardo as perguntas para a próxima.",
   "where": "Games on the tour · Too few (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l418",
+  "key": "l439",
   "lang": "pt",
   "text": "Guardamos as perguntas para a próxima.",
   "where": "Games on the tour · Said away (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l419",
+  "key": "l440",
   "lang": "pt",
   "text": "Exato!",
   "where": "Games on the tour · Right (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l420",
+  "key": "l441",
   "lang": "pt",
   "text": "É isso!",
   "where": "Games on the tour · Right (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l421",
+  "key": "l442",
   "lang": "pt",
   "text": "Em cheio.",
   "where": "Games on the tour · Right (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l422",
+  "key": "l443",
   "lang": "pt",
   "text": "Certo!",
   "where": "Games on the tour · Right (The quiz)",
   "owner": "guidance/present"
  },
  {
-  "key": "l423",
+  "key": "l444",
   "lang": "pt",
   "text": "Antes de lhe dizer, um palpite!",
   "where": "Games on the tour · Says (Guess the year)",
   "owner": "guidance/present"
  },
  {
-  "key": "l424",
+  "key": "l445",
   "lang": "pt",
   "text": "Vamos ouvir.",
   "where": "Games on the tour · After Tell me (Guess the year)",
   "owner": "guidance/present"
  },
  {
-  "key": "l425",
+  "key": "l446",
   "lang": "pt",
   "text": "Está a gostar até agora? Deixe-me só recuperar o fôlego…",
   "where": "Games on the tour · Says (The breather)",
   "owner": "guidance/present"
  },
  {
-  "key": "l426",
+  "key": "l447",
   "lang": "pt",
   "text": "Ufa! Vamos continuar?",
   "where": "Games on the tour · The ask (The breather)",
   "owner": "guidance/present"
  },
  {
-  "key": "l427",
+  "key": "l448",
   "lang": "pt",
   "text": "Vamos continuar.",
   "where": "Games on the tour · Go on (The breather)",
   "owner": "guidance/present"
  },
  {
-  "key": "l428",
+  "key": "l449",
   "lang": "pt",
   "text": "De volta à nossa história.",
   "where": "Games on the tour · Back (The breather)",
   "owner": "guidance/present"
  },
  {
-  "key": "l429",
+  "key": "l450",
   "lang": "pt",
   "text": "Hum, uma bolacha antes da última parte…",
   "where": "Games on the tour · Says (Cookie)",
   "owner": "guidance/present"
  },
  {
-  "key": "l430",
+  "key": "l451",
   "lang": "pt",
   "text": "É mesmo aí!",
   "where": "Games on the tour · Found (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l431",
+  "key": "l452",
   "lang": "pt",
   "text": "Um pouco mais para a esquerda…",
   "where": "Games on the tour · Hint (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l432",
+  "key": "l453",
   "lang": "pt",
   "text": "Um pouco mais para a direita…",
   "where": "Games on the tour · Hint (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l433",
+  "key": "l454",
   "lang": "pt",
   "text": "Um pouco mais acima…",
   "where": "Games on the tour · Hint (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l434",
+  "key": "l455",
   "lang": "pt",
   "text": "Um pouco mais abaixo…",
   "where": "Games on the tour · Hint (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l435",
+  "key": "l456",
   "lang": "pt",
   "text": "Procuramos noutra altura.",
   "where": "Games on the tour · The wall lost (Find it on the wall)",
   "owner": "guidance/present"
  },
  {
-  "key": "l436",
+  "key": "l457",
   "lang": "pt",
   "text": "Não a disse nem uma vez. Ufa!",
   "where": "Games on the tour · Not said (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l437",
+  "key": "l458",
   "lang": "pt",
   "text": "Disse-a uma vez, e apanhou-me. Que ouvido!",
   "where": "Games on the tour · All caught (one) (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l438",
+  "key": "l459",
   "lang": "pt",
   "text": "Aqui está a que lhe escapou:",
   "where": "Games on the tour · Missed (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l439",
+  "key": "l460",
   "lang": "pt",
   "text": "Apanhado!",
   "where": "Games on the tour · After the slip (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l440",
+  "key": "l461",
   "lang": "pt",
   "text": "Estava a sonhar com pastéis de nata?",
   "where": "Games on the tour · After the slip (none) (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l441",
+  "key": "l462",
   "lang": "pt",
   "text": "Jogamos noutra altura.",
   "where": "Games on the tour · Quiet end (Don't say it!)",
   "owner": "guidance/present"
  },
  {
-  "key": "l442",
+  "key": "l463",
   "lang": "pt",
   "text": "Só para saber: no fim faço-lhe três perguntas. Esteja atento ;)",
   "where": "Games on the tour · Says (The quiz promise)",
   "owner": "guidance/present"
  },
  {
-  "key": "l443",
+  "key": "l464",
   "lang": "pt",
   "text": "Durante quanto tempo foi o palácio casa real?",
   "where": "The quiz · its question at step 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l444",
+  "key": "l465",
   "lang": "pt",
   "text": "Não é bem. A resposta: Cerca de 250 anos. Os reis viveram aqui cerca de 250 anos, até 1755.",
   "where": "The quiz · a wrong answer at step 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l445",
+  "key": "l466",
   "lang": "pt",
   "text": "A resposta: Cerca de 250 anos. Os reis viveram aqui cerca de 250 anos, até 1755.",
   "where": "The quiz · Not sure at step 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l446",
+  "key": "l467",
   "lang": "pt",
   "text": "O que encheu o novo palácio?",
   "where": "The quiz · its question at step 4",
   "owner": "guidance/present"
  },
  {
-  "key": "l447",
+  "key": "l468",
   "lang": "pt",
   "text": "Não é bem. A resposta: A riqueza das viagens à Índia. D. Manuel I encheu-o com a riqueza das viagens à Índia.",
   "where": "The quiz · a wrong answer at step 4",
   "owner": "guidance/present"
  },
  {
-  "key": "l448",
+  "key": "l469",
   "lang": "pt",
   "text": "A resposta: A riqueza das viagens à Índia. D. Manuel I encheu-o com a riqueza das viagens à Índia.",
   "where": "The quiz · Not sure at step 4",
   "owner": "guidance/present"
  },
  {
-  "key": "l449",
+  "key": "l470",
   "lang": "pt",
   "text": "Quantos livros tinha a biblioteca do palácio?",
   "where": "The quiz · its question at step 5",
   "owner": "guidance/present"
  },
  {
-  "key": "l450",
+  "key": "l471",
   "lang": "pt",
   "text": "Não é bem. A resposta: Cerca de 70 000. Cerca de setenta mil livros, ao lado do arquivo real.",
   "where": "The quiz · a wrong answer at step 5",
   "owner": "guidance/present"
  },
  {
-  "key": "l451",
+  "key": "l472",
   "lang": "pt",
   "text": "A resposta: Cerca de 70 000. Cerca de setenta mil livros, ao lado do arquivo real.",
   "where": "The quiz · Not sure at step 5",
   "owner": "guidance/present"
  },
  {
-  "key": "l452",
+  "key": "l473",
   "lang": "pt",
   "text": "O que ficou no lugar do palácio?",
   "where": "The quiz · its question at step 6",
   "owner": "guidance/present"
  },
  {
-  "key": "l453",
+  "key": "l474",
   "lang": "pt",
   "text": "Não é bem. A resposta: Uma praça. A praça, o Terreiro do Paço, ficou no seu lugar.",
   "where": "The quiz · a wrong answer at step 6",
   "owner": "guidance/present"
  },
  {
-  "key": "l454",
+  "key": "l475",
   "lang": "pt",
   "text": "A resposta: Uma praça. A praça, o Terreiro do Paço, ficou no seu lugar.",
   "where": "The quiz · Not sure at step 6",
   "owner": "guidance/present"
  },
  {
-  "key": "l455",
+  "key": "l476",
   "lang": "pt",
   "text": "O que destruiu o palácio em 1755?",
   "where": "The quiz · its question at step 7",
   "owner": "guidance/present"
  },
  {
-  "key": "l456",
+  "key": "l477",
   "lang": "pt",
   "text": "Não é bem. A resposta: Um terramoto, um incêndio e um maremoto. Os três chegaram na manhã de 1 de novembro.",
   "where": "The quiz · a wrong answer at step 7",
   "owner": "guidance/present"
  },
  {
-  "key": "l457",
+  "key": "l478",
   "lang": "pt",
   "text": "A resposta: Um terramoto, um incêndio e um maremoto. Os três chegaram na manhã de 1 de novembro.",
   "where": "The quiz · Not sure at step 7",
   "owner": "guidance/present"
  },
  {
-  "key": "l458",
+  "key": "l479",
   "lang": "pt",
   "text": "O que mostra a galeria?",
   "where": "The quiz · its question at step 8",
   "owner": "guidance/present"
  },
  {
-  "key": "l459",
+  "key": "l480",
   "lang": "pt",
   "text": "Não é bem. A resposta: A praça ao longo de três séculos. Três séculos da praça, em imagens.",
   "where": "The quiz · a wrong answer at step 8",
   "owner": "guidance/present"
  },
  {
-  "key": "l460",
+  "key": "l481",
   "lang": "pt",
   "text": "A resposta: A praça ao longo de três séculos. Três séculos da praça, em imagens.",
   "where": "The quiz · Not sure at step 8",
   "owner": "guidance/present"
  },
  {
-  "key": "l461",
+  "key": "l482",
   "lang": "pt",
   "text": "Zero… mas agora sabe 2 coisas novas!",
   "where": "The quiz · the score 0 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l462",
+  "key": "l483",
   "lang": "pt",
   "text": "1 em 2. Os azulejos enganam!",
   "where": "The quiz · the score 1 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l463",
+  "key": "l484",
   "lang": "pt",
   "text": "2 em 2! Dava um ótimo guia.",
   "where": "The quiz · the score 2 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l464",
+  "key": "l485",
   "lang": "pt",
   "text": "Zero… mas agora sabe 3 coisas novas!",
   "where": "The quiz · the score 0 of 3",
   "owner": "guidance/present"
  },
  {
-  "key": "l465",
+  "key": "l486",
   "lang": "pt",
   "text": "1 em 3. Os azulejos enganam!",
   "where": "The quiz · the score 1 of 3",
   "owner": "guidance/present"
  },
  {
-  "key": "l466",
+  "key": "l487",
   "lang": "pt",
   "text": "2 em 3. Muito bem.",
   "where": "The quiz · the score 2 of 3",
   "owner": "guidance/present"
  },
  {
-  "key": "l467",
+  "key": "l488",
   "lang": "pt",
   "text": "3 em 3! Dava um ótimo guia.",
   "where": "The quiz · the score 3 of 3",
   "owner": "guidance/present"
  },
  {
-  "key": "l468",
+  "key": "l489",
   "lang": "pt",
   "text": "Em cheio: 1500!",
   "where": "Guess the year · spot on",
   "owner": "guidance/present"
  },
  {
-  "key": "l469",
+  "key": "l490",
   "lang": "pt",
   "text": "1500: mais antigo do que pensava!",
   "where": "Guess the year · older than they thought",
   "owner": "guidance/present"
  },
  {
-  "key": "l470",
+  "key": "l491",
   "lang": "pt",
   "text": "1500: mais tarde do que pensava!",
   "where": "Guess the year · later than they thought",
   "owner": "guidance/present"
  },
  {
-  "key": "l471",
+  "key": "l492",
   "lang": "pt",
   "text": "Só por diversão: nesta parte vou tentar não dizer “palácio”. Se eu a disser, toque-me, para eu saber que está atento!",
   "where": "Don't say it! · its announce",
   "owner": "guidance/present"
  },
  {
-  "key": "l472",
+  "key": "l493",
   "lang": "pt",
   "text": "Ei, disse-a uma vez e não tocou!",
   "where": "Don't say it! · the result: none caught of 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l473",
+  "key": "l494",
   "lang": "pt",
   "text": "E eu disse “palácio” uma vez, e escapou-lhe.",
   "where": "Don't say it! · the quiz's callback: 0 of 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l474",
+  "key": "l495",
   "lang": "pt",
   "text": "E apanhou-me a dizer “palácio” da única vez que o disse.",
   "where": "Don't say it! · the quiz's callback: 1 of 1",
   "owner": "guidance/present"
  },
  {
-  "key": "l475",
+  "key": "l496",
   "lang": "pt",
   "text": "Ei, disse-a 2 vezes e não tocou nem uma vez!",
   "where": "Don't say it! · the result: none caught of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l476",
+  "key": "l497",
   "lang": "pt",
   "text": "2 vezes, e apanhou-me sempre. Que ouvido!",
   "where": "Don't say it! · the result: all 2 caught",
   "owner": "guidance/present"
  },
  {
-  "key": "l477",
+  "key": "l498",
   "lang": "pt",
   "text": "Disse-a 2 vezes. Apanhou 1!",
   "where": "Don't say it! · the result: 1 of 2 caught",
   "owner": "guidance/present"
  },
  {
-  "key": "l478",
+  "key": "l499",
   "lang": "pt",
   "text": "E apanhou-me a dizer “palácio” 0 de 2 vezes.",
   "where": "Don't say it! · the quiz's callback: 0 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l479",
+  "key": "l500",
   "lang": "pt",
   "text": "E apanhou-me a dizer “palácio” 1 de 2 vezes.",
   "where": "Don't say it! · the quiz's callback: 1 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l480",
+  "key": "l501",
   "lang": "pt",
   "text": "E apanhou-me a dizer “palácio” 2 de 2 vezes.",
   "where": "Don't say it! · the quiz's callback: 2 of 2",
   "owner": "guidance/present"
  },
  {
-  "key": "l481",
+  "key": "l502",
   "lang": "pt",
   "text": "E 3 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 3 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l482",
+  "key": "l503",
   "lang": "pt",
   "text": "E 4 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 4 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l483",
+  "key": "l504",
   "lang": "pt",
   "text": "E 5 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 5 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l484",
+  "key": "l505",
   "lang": "pt",
   "text": "E 6 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 6 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l485",
+  "key": "l506",
   "lang": "pt",
   "text": "E 7 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 7 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l486",
+  "key": "l507",
   "lang": "pt",
   "text": "E 8 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 8 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l487",
+  "key": "l508",
   "lang": "pt",
   "text": "E 9 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 9 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l488",
+  "key": "l509",
   "lang": "pt",
   "text": "E 10 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 10 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l489",
+  "key": "l510",
   "lang": "pt",
   "text": "E 11 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 11 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l490",
+  "key": "l511",
   "lang": "pt",
   "text": "E 12 toques quando não a tinha dito. Boa tentativa!",
   "where": "Don't say it! · 12 false taps",
   "owner": "guidance/present"
  },
  {
-  "key": "l491",
+  "key": "l512",
   "lang": "pt",
   "text": "Baixe o cartão e procure o grande torreão na parede verdadeira. Aponte-me para lá.",
   "where": "Find it on the wall · its ask",
   "owner": "guidance/present"
  },
  {
-  "key": "l492",
+  "key": "l513",
   "lang": "pt",
   "text": "Ali está: o grande torreão.",
   "where": "Find it on the wall · Shown",
   "owner": "guidance/present"
  },
  {
-  "key": "l493",
+  "key": "l514",
   "lang": "pt",
   "text": "Logo além da margem esquerda: o grande torreão.",
   "where": "Find it on the wall · Shown, off the screen",
   "owner": "guidance/present"
  },
  {
-  "key": "l494",
+  "key": "l515",
   "lang": "pt",
   "text": "Logo além da margem direita: o grande torreão.",
   "where": "Find it on the wall · Shown, off the screen",
   "owner": "guidance/present"
  },
  {
-  "key": "l495",
+  "key": "l516",
   "lang": "pt",
   "text": "Logo acima do ecrã: o grande torreão.",
   "where": "Find it on the wall · Shown, off the screen",
   "owner": "guidance/present"
  },
  {
-  "key": "l496",
+  "key": "l517",
   "lang": "pt",
   "text": "Logo abaixo do ecrã: o grande torreão.",
   "where": "Find it on the wall · Shown, off the screen",
   "owner": "guidance/present"
  },
  {
-  "key": "l497",
+  "key": "l518",
   "lang": "pt",
   "text": "O rei e a família estavam em Belém nessa manhã, fora da cidade, e escaparam.",
   "where": "The written tour of The Ribeira Palace · step 8 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l498",
+  "key": "l519",
   "lang": "pt",
   "text": "Cada imagem guarda um momento seu: primeiro a praça com o paço e o seu torreão junto ao rio, depois as ruínas que o terramoto deixou, fogo de artifício sobre um jardim desenhado na praça e o paço tal como era antes de 1755.",
   "where": "The tour of The Ribeira Palace (from its card) · step 11 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l499",
+  "key": "l520",
   "lang": "pt",
   "text": "Nas pinturas da frente ribeirinha, é a torre com a cúpula no canto do palácio, mesmo sobre a água.",
   "where": "The tour of The Torreão (from its card) · step 3 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l500",
+  "key": "l521",
   "lang": "pt",
   "text": "Sem pressa, ao percorrer as imagens vai encontrar fogo de artifício sobre um jardim desenhado na praça, depois o paço tal como era antes de 1755.",
   "where": "The tour of The Torreão (from its card) · step 5 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l501",
+  "key": "l522",
   "lang": "pt",
   "text": "Olhe com mais atenção e vai ver o paço tal como era antes de 1755, depois a praça com o paço e o seu torreão junto ao rio.",
   "where": "The tour of The Tagus and its ships (from its card) · step 5 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l502",
+  "key": "l523",
   "lang": "pt",
   "text": "Percorra as imagens e vai encontrar a praça com o paço e o seu torreão junto ao rio, depois fogo de artifício sobre um jardim desenhado na praça.",
   "where": "The tour of Terreiro do Paço (from its card) · step 4 · Tell me more",
   "owner": "guide/tell-more"
  },
  {
-  "key": "l503",
+  "key": "l524",
   "lang": "pt",
   "text": "Onde íamos: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755.",
   "where": "The written tour of The Ribeira Palace · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l504",
+  "key": "l525",
   "lang": "pt",
   "text": "Onde íamos: Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755.",
   "where": "The written tour of The Ribeira Palace · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l505",
+  "key": "l526",
   "lang": "pt",
   "text": "Onde íamos: Toque no cartão para o virar.",
   "where": "The written tour of The Ribeira Palace · Continue at step 4 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l506",
+  "key": "l527",
   "lang": "pt",
   "text": "Onde íamos: Este desenho mostra a praça em 1662: o longo palácio ao fundo, o grande torreão à esquerda e uma fonte erguida para uma noite de fogo de artifício.",
   "where": "The written tour of The Ribeira Palace · Continue at step 5 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l507",
+  "key": "l528",
   "lang": "pt",
   "text": "Onde íamos: por volta de 1500, D. Manuel I mudou a corte do castelo no monte para a frente ribeirinha, junto às docas, e pagou o novo paço com a riqueza das viagens à Índia: a coroa passava a viver onde o seu comércio chegava.",
   "where": "The written tour of The Ribeira Palace · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l508",
+  "key": "l529",
   "lang": "pt",
   "text": "Onde íamos: Lá dentro: uma biblioteca com cerca de setenta mil livros, o arquivo real, uma capela e, ao lado, uma ópera acabada de construir.",
   "where": "The written tour of The Ribeira Palace · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l509",
+  "key": "l530",
   "lang": "pt",
   "text": "Onde íamos: Arraste sobre a imagem: o palácio antes de 1755 e a praça que ficou no seu lugar.",
   "where": "The written tour of The Ribeira Palace · Continue at step 8 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l510",
+  "key": "l531",
   "lang": "pt",
   "text": "Onde íamos: na manhã de 1 de novembro de 1755, Dia de Todos os Santos, um terramoto, um incêndio e um maremoto destruíram em poucas horas o palácio, a biblioteca e a ópera.",
   "where": "The written tour of The Ribeira Palace · Continue at step 9 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l511",
+  "key": "l532",
   "lang": "pt",
   "text": "Onde íamos: o que se perdeu com ele: a biblioteca de cerca de setenta mil livros e o arquivo real, queimados no incêndio que se seguiu ao terramoto.",
   "where": "The written tour of The Ribeira Palace · Continue at step 10 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l512",
+  "key": "l533",
   "lang": "pt",
   "text": "Onde íamos: de volta ao cartão, a galeria mostra a praça ao longo de três séculos.",
   "where": "The written tour of The Ribeira Palace · Continue at step 11 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l513",
+  "key": "l534",
   "lang": "pt",
   "text": "Onde íamos: Que rei mudou a corte para o rio.",
   "where": "The written tour of The Ribeira Palace · Continue at step 12 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l514",
+  "key": "l535",
   "lang": "pt",
   "text": "Onde íamos: o rei D. Manuel achava o castelo no monte pequeno demais.",
   "where": "The written tour of The Ribeira Palace · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l515",
+  "key": "l536",
   "lang": "pt",
   "text": "Onde íamos: durante cerca de 250 anos, os reis de Portugal viveram à beira do rio, num palácio aberto diretamente para o Tejo.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l516",
+  "key": "l537",
   "lang": "pt",
   "text": "Onde íamos: o palácio tinha a sua própria ópera, inaugurada em março de 1755.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l517",
+  "key": "l538",
   "lang": "pt",
   "text": "Onde íamos: os reis seguintes foram-lhe acrescentando partes; com Filipe I, a frente do rio ganhou uma ala nova e o seu torreão.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l518",
+  "key": "l539",
   "lang": "pt",
   "text": "Onde íamos: o que havia lá dentro: uma biblioteca com cerca de 70 000 livros, pinturas e mapas, o arquivo real, uma capela, gabinetes e oficinas e, ao lado, a nova ópera.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l519",
+  "key": "l540",
   "lang": "pt",
   "text": "Onde íamos: Arraste: o palácio antes de 1755 e a praça que ficou no seu lugar.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 8 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l520",
+  "key": "l541",
   "lang": "pt",
   "text": "Onde íamos: onde estivera o palácio, abriu-se uma praça para o rio.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 9 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l521",
+  "key": "l542",
   "lang": "pt",
   "text": "Onde íamos: antes de 1755 e hoje.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 11 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l522",
+  "key": "l543",
   "lang": "pt",
   "text": "Onde íamos: a praça ao longo de três séculos.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 12 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l523",
+  "key": "l544",
   "lang": "pt",
   "text": "Onde íamos: arraste para olhar em volta.",
   "where": "The tour of The Ribeira Palace (from its card) · Continue at step 14 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l524",
+  "key": "l545",
   "lang": "pt",
   "text": "Onde íamos: a torre de canto do palácio, sobre a água.",
   "where": "The tour of The Torreão (from its card) · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l525",
+  "key": "l546",
   "lang": "pt",
   "text": "Onde íamos: foi perdido a 1 de novembro de 1755.",
   "where": "The tour of The Torreão (from its card) · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l526",
+  "key": "l547",
   "lang": "pt",
   "text": "Onde íamos: na década de 1580, com Filipe I, que reinava em Portugal e em Espanha, a frente ribeirinha ganhou uma nova ala e o seu torreão de canto, o Torreão.",
   "where": "The tour of The Torreão (from its card) · Continue at step 4 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l527",
+  "key": "l548",
   "lang": "pt",
   "text": "Onde íamos: por volta de 1500, a corte muda-se para o rio.",
   "where": "The tour of The Torreão (from its card) · Continue at step 5 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l528",
+  "key": "l549",
   "lang": "pt",
   "text": "Onde íamos: o Torreão no canto do palácio, junto à água.",
   "where": "The tour of The Torreão (from its card) · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l529",
+  "key": "l550",
   "lang": "pt",
   "text": "Onde íamos: em que reinado se ergueu o Torreão.",
   "where": "The tour of The Torreão (from its card) · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l530",
+  "key": "l551",
   "lang": "pt",
   "text": "Onde íamos: onde chegavam os navios das viagens.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l531",
+  "key": "l552",
   "lang": "pt",
   "text": "Onde íamos: por volta de 1500, D. Manuel I mudou a corte para junto das docas e encheu o novo palácio com a riqueza das viagens à Índia.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l532",
+  "key": "l553",
   "lang": "pt",
   "text": "Onde íamos: nas pinturas, navios fundeados diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 4 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l533",
+  "key": "l554",
   "lang": "pt",
   "text": "Onde íamos: em 1755, um maremoto sobe o rio.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 5 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l534",
+  "key": "l555",
   "lang": "pt",
   "text": "Onde íamos: navios no Tejo, diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l535",
+  "key": "l556",
   "lang": "pt",
   "text": "Onde íamos: Que rio passa diante do paço.",
   "where": "The tour of The Tagus and its ships (from its card) · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l536",
+  "key": "l557",
   "lang": "pt",
   "text": "Onde íamos: a praça junto ao paço, aberta para o rio.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 2 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l537",
+  "key": "l558",
   "lang": "pt",
   "text": "Onde íamos: foi aberto por volta de 1500, com o paço.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 3 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l538",
+  "key": "l559",
   "lang": "pt",
   "text": "Onde íamos: Terreiro quer dizer um largo aberto: era o largo do paço, entre o palácio real e a cidade.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 4 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l539",
+  "key": "l560",
   "lang": "pt",
   "text": "Onde íamos: a praça junto ao paço, antes de 1755.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 5 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l540",
+  "key": "l561",
   "lang": "pt",
   "text": "Onde íamos: em 1758, um novo plano abre a praça para o rio.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 6 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l541",
+  "key": "l562",
   "lang": "pt",
   "text": "Onde íamos: Como se chama hoje a praça.",
   "where": "The tour of Terreiro do Paço (from its card) · Continue at step 7 (the recap)",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l542",
+  "key": "l563",
   "lang": "pt",
   "text": "Esta visita mudou desde a última vez, por isso vamos começar do início.",
   "where": "The saved place · Changed",
   "owner": "guide/saved-place"
  },
  {
-  "key": "l543",
+  "key": "l564",
   "lang": "pt",
   "text": "Então, o que gostaria de fazer agora?",
   "where": "The tour's end at The Ribeira Palace (the mascot's question 1)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l544",
+  "key": "l565",
   "lang": "pt",
   "text": "Então, para onde vamos agora?",
   "where": "The tour's end at The Ribeira Palace (the mascot's question 2)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l545",
+  "key": "l566",
   "lang": "pt",
   "text": "Adorei mostrar-lhe o Paço da Ribeira. O que fazemos agora?",
   "where": "The tour's end at The Ribeira Palace (the mascot's question 3)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l546",
+  "key": "l567",
   "lang": "pt",
   "text": "Há mais para descobrir por aqui. Para onde vamos a seguir?",
   "where": "The tour's end at The Ribeira Palace (the mascot's question 4)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l547",
+  "key": "l568",
   "lang": "pt",
   "text": "Adorei mostrar-lhe o Torreão. O que fazemos agora?",
   "where": "The tour's end at The Torreão (the mascot's question 3)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l548",
+  "key": "l569",
   "lang": "pt",
   "text": "Adorei mostrar-lhe o Tejo e os seus navios. O que fazemos agora?",
   "where": "The tour's end at The Tagus and its ships (the mascot's question 3)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l549",
+  "key": "l570",
   "lang": "pt",
   "text": "Adorei mostrar-lhe o Terreiro do Paço. O que fazemos agora?",
   "where": "The tour's end at Terreiro do Paço (the mascot's question 3)",
   "owner": "guide/tour-end"
  },
  {
-  "key": "l550",
+  "key": "l571",
   "lang": "pt",
   "text": "Bem, de volta ao jogo. Onde é que íamos?",
   "where": "Back to the game at The Ribeira Palace (1)",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l551",
+  "key": "l572",
   "lang": "pt",
   "text": "Boa pergunta! Agora, de volta ao jogo.",
   "where": "Back to the game at The Ribeira Palace (2)",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l552",
+  "key": "l573",
   "lang": "pt",
   "text": "Ótimo. Vamos retomar o jogo onde o deixámos.",
   "where": "Back to the game at The Ribeira Palace (3)",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l553",
+  "key": "l574",
   "lang": "pt",
   "text": "Ora, onde é que eu ia? Ah, sim, o nosso jogo!",
   "where": "Back to the game at The Ribeira Palace (4)",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l554",
+  "key": "l575",
   "lang": "pt",
   "text": "Falamos disso assim que responder",
   "where": "Asking during a game · Off",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l555",
+  "key": "l576",
   "lang": "pt",
   "text": "Quer que lhe diga? Assim esta não ganha a estrela.",
   "where": "Asking during a game · Step 3 · the choice",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l556",
+  "key": "l577",
   "lang": "pt",
   "text": "Essa é a pergunta que lhe faço! Experimente primeiro.",
   "where": "Asking during a game · No hint",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l557",
+  "key": "l578",
   "lang": "pt",
   "text": "Adorava, mas isso revelava o nosso quiz. Pergunte-me outra vez depois de responder!",
   "where": "Asking during a game · After the game · nothing to say",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l558",
+  "key": "l579",
   "lang": "pt",
   "text": "A resposta: Cerca de 250 anos.",
   "where": "Asking during a game · Tell me at step 1",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l559",
+  "key": "l580",
   "lang": "pt",
   "text": "Não é cerca de 500 anos, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 1",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l560",
+  "key": "l581",
   "lang": "pt",
   "text": "A resposta: A riqueza das viagens à Índia.",
   "where": "Asking during a game · Tell me at step 4",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l561",
+  "key": "l582",
   "lang": "pt",
   "text": "Não é Prata espanhola, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 4",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l562",
+  "key": "l583",
   "lang": "pt",
   "text": "A resposta: Cerca de 70 000.",
   "where": "Asking during a game · Tell me at step 5",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l563",
+  "key": "l584",
   "lang": "pt",
   "text": "Não é cerca de 700 000, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 5",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l564",
+  "key": "l585",
   "lang": "pt",
   "text": "A resposta: Uma praça.",
   "where": "Asking during a game · Tell me at step 6",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l565",
+  "key": "l586",
   "lang": "pt",
   "text": "Não é um porto, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 6",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l566",
+  "key": "l587",
   "lang": "pt",
   "text": "A resposta: Um terramoto, um incêndio e um maremoto.",
   "where": "Asking during a game · Tell me at step 7",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l567",
+  "key": "l588",
   "lang": "pt",
   "text": "Não é uma grande cheia, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 7",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l568",
+  "key": "l589",
   "lang": "pt",
   "text": "A resposta: A praça ao longo de três séculos.",
   "where": "Asking during a game · Tell me at step 8",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l569",
+  "key": "l590",
   "lang": "pt",
   "text": "Não é Retratos do rei, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside at step 8",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l570",
+  "key": "l591",
   "lang": "pt",
   "text": "A resposta: 1500.",
   "where": "Asking during a game · Tell me on Guess the year",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l571",
+  "key": "l592",
   "lang": "pt",
   "text": "A resposta: D. Manuel I.",
   "where": "Asking during a game · Tell me on the card's quiz at The Ribeira Palace",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l572",
+  "key": "l593",
   "lang": "pt",
   "text": "Não é D. José I, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside on the card's quiz at The Ribeira Palace",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l573",
+  "key": "l594",
   "lang": "pt",
   "text": "A resposta: Filipe I.",
   "where": "Asking during a game · Tell me on the card's quiz at The Torreão",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l574",
+  "key": "l595",
   "lang": "pt",
   "text": "A resposta: O Tejo.",
   "where": "Asking during a game · Tell me on the card's quiz at The Tagus and its ships",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l575",
+  "key": "l596",
   "lang": "pt",
   "text": "Não é o Mondego, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside on the card's quiz at The Tagus and its ships",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l576",
+  "key": "l597",
   "lang": "pt",
   "text": "A resposta: Praça do Comércio.",
   "where": "Asking during a game · Tell me on the card's quiz at Terreiro do Paço",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l577",
+  "key": "l598",
   "lang": "pt",
   "text": "Não é Praça da Figueira, isso posso dizer-lhe.",
   "where": "Asking during a game · a wrong choice set aside on the card's quiz at Terreiro do Paço",
   "owner": "guide/game-ask"
  },
  {
-  "key": "l578",
+  "key": "l599",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque na pequena seta lá em baixo.",
   "where": "The first introduction (the panel's arrow)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l579",
+  "key": "l600",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque na minha cara lá em baixo.",
   "where": "The first introduction (the mascot's face)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l580",
+  "key": "l601",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque no microfone lá em baixo.",
   "where": "The first introduction (the microphone)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l581",
+  "key": "l602",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque na estrela lá em baixo.",
   "where": "The first introduction (the ✦)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l582",
+  "key": "l603",
   "lang": "pt",
   "text": "Olá, sou o Azu e mal posso esperar por lhe mostrar tudo! Tem curiosidade sobre alguma coisa? Toque no botão Perguntar lá em baixo.",
   "where": "The first introduction (the Ask button)",
   "owner": "guide/mascot-profile"
  },
  {
-  "key": "l583",
+  "key": "l604",
   "lang": "pt",
   "text": "Quando quiser, toque aqui.",
   "where": "Asking the visitor · Remind · tap (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l584",
+  "key": "l605",
   "lang": "pt",
   "text": "Quando quiser, arraste por cima.",
   "where": "Asking the visitor · Remind · drag (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l585",
+  "key": "l606",
   "lang": "pt",
   "text": "Quando quiser, rode-o.",
   "where": "Asking the visitor · Remind · turn (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l586",
+  "key": "l607",
   "lang": "pt",
   "text": "Quando quiser, deslize para o lado.",
   "where": "Asking the visitor · Remind · swipe (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l587",
+  "key": "l608",
   "lang": "pt",
   "text": "Vale a pena ver.",
   "where": "Asking the visitor · Come closer (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l588",
+  "key": "l609",
   "lang": "pt",
   "text": "Mesmo aqui.",
   "where": "Asking the visitor · Knock (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l589",
+  "key": "l610",
   "lang": "pt",
   "text": "Deixe-me mostrar.",
   "where": "Asking the visitor · I'll show you (Expert)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l590",
+  "key": "l611",
   "lang": "pt",
   "text": "Vá lá, toca aqui!",
   "where": "Asking the visitor · Remind · tap (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l591",
+  "key": "l612",
   "lang": "pt",
   "text": "Vá lá, arrasta por cima!",
   "where": "Asking the visitor · Remind · drag (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l592",
+  "key": "l613",
   "lang": "pt",
   "text": "Vá lá, dá-lhe uma volta!",
   "where": "Asking the visitor · Remind · turn (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l593",
+  "key": "l614",
   "lang": "pt",
   "text": "Vá lá, desliza para o lado!",
   "where": "Asking the visitor · Remind · swipe (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l594",
+  "key": "l615",
   "lang": "pt",
   "text": "Só uma vez, vale mesmo a pena!",
   "where": "Asking the visitor · Come closer (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l595",
+  "key": "l616",
   "lang": "pt",
   "text": "Psst! Aqui!",
   "where": "Asking the visitor · Knock (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l596",
+  "key": "l617",
   "lang": "pt",
   "text": "Não faz mal, eu mostro-te!",
   "where": "Asking the visitor · I'll show you (Fun)",
   "owner": "mascot/attention"
  },
  {
-  "key": "l597",
+  "key": "l618",
   "lang": "pt",
   "text": "Vá, toque no cartão para o virar.",
   "where": "The written tour of The Ribeira Palace · step 3 · Remind",
   "owner": "mascot/attention"
  },
  {
-  "key": "l598",
+  "key": "l619",
   "lang": "pt",
   "text": "Basta um toque no cartão e vê o que está do outro lado.",
   "where": "The written tour of The Ribeira Palace · step 3 · Come closer",
   "owner": "mascot/attention"
  },
  {
-  "key": "l599",
+  "key": "l620",
   "lang": "pt",
   "text": "Arraste a linha sobre a imagem.",
   "where": "The written tour of The Ribeira Palace · step 7 · Remind",
   "owner": "mascot/attention"
  },
  {
-  "key": "l600",
+  "key": "l621",
   "lang": "pt",
   "text": "Deslize até ao fim e veja o que mudou.",
   "where": "The written tour of The Ribeira Palace · step 7 · Come closer",
   "owner": "mascot/attention"
+ },
+ {
+  "key": "l622",
+  "lang": "pt",
+  "text": "Aqui está algo surpreendente. Toque no azulejo que brilha para o virar.",
+  "where": "The tour on the wall · the flip card's tile · ask",
+  "owner": "world/world-stage"
+ },
+ {
+  "key": "l623",
+  "lang": "pt",
+  "text": "Vá, toque no azulejo que brilha.",
+  "where": "The tour on the wall · the flip card's tile · remind",
+  "owner": "world/world-stage"
+ },
+ {
+  "key": "l624",
+  "lang": "pt",
+  "text": "Basta um toque no azulejo e vê o outro lado.",
+  "where": "The tour on the wall · the flip card's tile · closer",
+  "owner": "world/world-stage"
+ },
+ {
+  "key": "l625",
+  "lang": "pt",
+  "text": "O Paço da Ribeira está mesmo à sua esquerda.",
+  "where": "The tour on the wall · O Paço da Ribeira · look back, left",
+  "owner": "world/world-tour"
+ },
+ {
+  "key": "l626",
+  "lang": "pt",
+  "text": "O Paço da Ribeira está mesmo à sua direita.",
+  "where": "The tour on the wall · O Paço da Ribeira · look back, right",
+  "owner": "world/world-tour"
+ },
+ {
+  "key": "l627",
+  "lang": "pt",
+  "text": "Uma nota: este é o terramoto de 1755, em que morreram dezenas de milhares de pessoas.",
+  "where": "Scene · The earthquake of 1755 · the notice (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l628",
+  "lang": "pt",
+  "text": "Quer que lhe mostre essa manhã na parede? Cerca de 20 segundos.",
+  "where": "Scene · The earthquake of 1755 · the offer, quick (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l629",
+  "lang": "pt",
+  "text": "Quer que lhe mostre essa manhã na parede? Cerca de 40 segundos.",
+  "where": "Scene · The earthquake of 1755 · the offer, classic (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l630",
+  "lang": "pt",
+  "text": "Quer que lhe mostre essa manhã na parede? Cerca de 60 segundos.",
+  "where": "Scene · The earthquake of 1755 · the offer, deep (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l631",
+  "lang": "pt",
+  "text": "O paço, a sua biblioteca e a ópera perderam-se em poucas horas.",
+  "where": "Scene · The earthquake of 1755 · the quiet (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l632",
+  "lang": "pt",
+  "text": "E Lisboa levantou-se outra vez: a nova Baixa foi traçada em grelha, com casas construídas à volta de uma gaiola de madeira feita para oscilar sem cair.",
+  "where": "Scene · The earthquake of 1755 · the rebuilding (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l633",
+  "lang": "pt",
+  "text": "Quando quiser: mostro-lhe, ou apenas conto?",
+  "where": "Scene · the offer's Remind (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l634",
+  "lang": "pt",
+  "text": "Continuemos, então.",
+  "where": "Scene · the offer, going on without it (Expert)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l635",
+  "lang": "pt",
+  "text": "Isto é sobre um dia muito triste: um grande terramoto, há muito tempo, em que muitas pessoas perderam a vida.",
+  "where": "Scene · The earthquake of 1755 · the notice (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l636",
+  "lang": "pt",
+  "text": "Queres ver o que aconteceu nessa manhã, aqui na parede? Cerca de 20 segundos.",
+  "where": "Scene · The earthquake of 1755 · the offer, quick (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l637",
+  "lang": "pt",
+  "text": "Queres ver o que aconteceu nessa manhã, aqui na parede? Cerca de 40 segundos.",
+  "where": "Scene · The earthquake of 1755 · the offer, classic (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l638",
+  "lang": "pt",
+  "text": "Queres ver o que aconteceu nessa manhã, aqui na parede? Cerca de 60 segundos.",
+  "where": "Scene · The earthquake of 1755 · the offer, deep (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l639",
+  "lang": "pt",
+  "text": "Numa só manhã, o paço e todos os seus livros desapareceram.",
+  "where": "Scene · The earthquake of 1755 · the quiet (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l640",
+  "lang": "pt",
+  "text": "Mas Lisboa voltou a pôr-se de pé! As casas novas tinham uma gaiola de madeira lá dentro, para abanarem sem cair.",
+  "where": "Scene · The earthquake of 1755 · the rebuilding (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l641",
+  "lang": "pt",
+  "text": "Tu escolhes: mostro-te, ou só te conto?",
+  "where": "Scene · the offer's Remind (Fun)",
+  "owner": "world/wall-scene"
+ },
+ {
+  "key": "l642",
+  "lang": "pt",
+  "text": "Está bem, vamos continuar!",
+  "where": "Scene · the offer, going on without it (Fun)",
+  "owner": "world/wall-scene"
  }
 ]

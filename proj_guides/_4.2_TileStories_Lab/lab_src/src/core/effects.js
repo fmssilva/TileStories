@@ -205,6 +205,8 @@ D.effects={looks:[
   {id:"wl_birds",name:"Birds over the roofs",kind:"wall life",o:{part:"particles",sprite:"birds",count:7,speed_cm_s:30,every_min_s:6,every_max_s:11},calm:"still",reduced:"still",still:"hidden (a repeating row always hides)",cost:"medium",cue:"view"},
   {id:"wl_guest",name:"Mascot peek",kind:"wall life",o:{part:"guest",edge:"right",stay_s:2.5,hide_on_card:true,every_min_s:14,every_max_s:22},calm:"still",reduced:"still",still:"hidden (a screen guest always hides)",cost:"light",cue:"view"},
   {id:"wl_tram",name:"Tram passes",kind:"wall life",o:{part:"agent",sprite:"tram",size_cm:6,speed_cm_s:22,every_min_s:6,every_max_s:12},calm:"still",reduced:"still",still:"hidden (a repeating row always hides)",cost:"medium",cue:"view"},
+  /* a ship rocking at the quay, played only at a tour step's moment (its cue: the step's On the wall row, world/step-onwall.js) */
+  {id:"wl_ships",name:"Ships at the quay",kind:"wall life",o:{part:"agent",sprite:"ship",size_cm:6,speed_cm_s:1,every_min_s:8,every_max_s:14},calm:{speed_cm_s:0.6},reduced:"still",still:"the ship standing at the quay",cost:"medium",cue:"step"},
   {id:"wl_curtain",name:"Curtain in the wind",kind:"wall life",o:{part:"flat",subject:"curtain",color:[243,230,200],amp_cm:1.2,speed:1,cover:true},calm:"still",reduced:"still",still:"a still frame",cost:"light",cue:"view"},
   {id:"wl_night",name:"Night repaint",kind:"wall life",motion:"transition",o:{part:"repaint",look:"night",reveal:"brush",wipe_s:2.4,feather_cm:2,strength:0.9,delay_s:0},calm:"same",reduced:{wipe_s:0},still:"the repainted panel, shown at once",cost:"heavy",cue:"view"},
   {id:"wl_window",name:"Window opens",kind:"wall life",motion:"transition",o:{part:"hinged",angle_deg:70,dur_s:0.9,interior:true,close_on_unfocus:true},calm:"same",reduced:{dur_s:0},still:"the window shown open",cost:"medium",cue:"focus"},
@@ -217,12 +219,14 @@ D.effects={looks:[
   {id:"m3_rise",name:"The lost building rises",kind:"model on wall",o:{rotate:true,zoom:false,rise:"rise",rise_s:1.6},calm:{rise:"fade"},reduced:"still",still:"the model standing at its place, risen",cost:"light",cue:"view"}],
   /* each kind's default look pick (Library › 5.2 for its own kinds; a marker kind's is 2.4's, the On-tap layout's 1.3's) */
   picks:{"point":"pt_glass","region":"rg_soft","marker effect":"mk_pin","on tap":"tap_immersive"}};
-/* App policy (App › 1.5): one showcase at a time, at most 3 loops in view (EffectDirector applies them at run time, P4) */
-D.app.effectPolicy={showcase:1,loops:3};
+/* App policy (App › 1.5): one showcase at a time, at most 3 loops in view (EffectDirector applies them at run time, P4); during a tour
+   on the wall the rest of the wall dimmed (the told place in the spotlight, its loops alone playing) or as is (round P9.1, call 110 a) */
+D.app.effectPolicy={showcase:1,loops:3,tour:"dim"};
 /* the wall's own Media here on the wall (Places › The wall › On the wall, 3.1): W's two rows (each place's own: world/places.js); the
    wall's budget in cost points (3.1, PROPOSED value): every use on the wall counts, effectWallUses */
 D.wall.onWall=[{id:"ow1",name:"Birds over the roofs",look:"wl_birds",intensity:"normal",placement:{anchor:"the roofs"},cue:"view"},
   {id:"ow2",name:"Mascot peek",look:"wl_guest",intensity:"normal",placement:{anchor:"the screen's right edge"},cue:"view"}];
-/* 13, PROPOSED and awaiting the developer (merge P5.1): W's six Wall Life uses (one per template) cost 12, the old budget, and the
-   Ribeira Palace's 3D on the wall (light) is the 13th point; the other way, a Wall Life use given up, loses one of W's templates */
-D.wall.budget=13;
+/* 15, PROPOSED and awaiting the developer (merge P5.1, round P9.1): W's six Wall Life uses (one per template) cost 12, the Ribeira
+   Palace's 3D on the wall (light) 1 and its Ships at the quay (medium, played only at a tour step's moment) 2; the other way, a Wall
+   Life use given up, loses one of W's templates. A scene (world/wall-moments.js) counts its cost alone: it suspends the rest */
+D.wall.budget=15;

@@ -719,12 +719,22 @@ What each test file in this folder checks, by the modules it covers. How to run 
   `tests/test12p.js` (about 3 min): the tour on the wall by real clicks and drags (`world/world-tour.js`, `world/world-stage.js`,
   `world/tour-scenes.js`, the router's tour action, `guide/tour.js`'s `tourOnWall`): [start] a click on the palace then On tap's Tour: the
   card closed, the balloon beside the palace, its string, Azu on a ledge, the Mini with Rest; In the card as before; [sizes] the Caption
-  (two lines, the word lit, the teleprompter hidden; text L the other way round), Quick facts pinned with their leader lines, the Panel (60
+  (two lines, the word lit, the teleprompter hidden; text L the other way round), Quick facts pinned with their leader lines, the flip card's tile, the quiz in the Panel (60
   %), a click on the Bead; [spring] the dead zone, the slide, the thinner string, Reduce Motion at once; [away] the grace, the docked Bead
   and arrow, Azu at the edge, a wall step holding and saying where to look, the return; [rest] Lower the phone's rest view, Pause the
-  tour, the Mini's Rest and Live; [card] ⤢ to Half and Back to the wall at the same step; [kinds] the declarations, the wipe on the wall
+  tour, the Mini's Rest and Live, the longest phone-up's tip; [card] ⤢ to Half and Back to the wall at the same step; [kinds] the declarations, the wipe on the wall
   and its Request by a real drag, the fall to the balloon and its line, What next? in the balloon; [editor] the rows at their nodes and
   their demos, the five console scenes. `MUTATE=1` or one of `start|away|card|kinds` turns its checks red.
+  `tests/test12q.js` (about 5 min): the wall acts (round P9.1, calls 110-111: `world/wall-moments.js`, `world/step-onwall.js`,
+  `world/wall-scene.js`, `world/world-tour.js`'s fixes, `world/world.js`'s spotlight, `world/wall-life.js`'s moments and avoidance,
+  `world/world-stage.js`'s flip tile): [rules] (Node) the step's world use for each audience, the step's pick, a scene's plan (versions,
+  lengths, the region, Calm's and Reduce Motion's stills, haptics, minimum age), the shake's decay, the build check, a kind's fall;
+  [spot] the spotlight against As is (a real click in App › 1.5), the loops paused, the balloon a string's gap from the palace on no other
+  name, Azu beside it; [life] the tram never drawn over the palace or its name; [dock] the pill with the name and arrow, the phone-up's
+  tip; [onwall] the ship at "river", decoration hidden from Expert, the row's At the start by a real click; [quake] the offer, Just tell
+  me, Show me (the parts, pulses, the lines, lowered on in the rest view), Skip, Fun on a Quick visit, Calm, Reduce Motion on a tier 1
+  phone; [flip] the tile by a real click, done by the visitor, no Tile marked: the Panel; [lines] the registry; [editor] the rows and
+  their demos, the five console scenes. `MUTATE=1` or one of `rules|spot|life|onwall|quake|flip` turns its checks red.
   `tests/test12n.js` (about 4 min): Azu's attention, by real tours and real clicks on the Ribeira Palace's flip card step made a Request,
   its ladder shortened to seconds (`mascot/attention.js`, `mascot/idle.js`, `editor/guide-ladder.js`, `guide/demo-hand.js`'s `dhDo`):
   [request] a click elsewhere does not complete the step and holds the ladder's clock; a click on the flip card completes it (celebrate

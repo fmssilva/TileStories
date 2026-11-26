@@ -7,7 +7,8 @@
 //          7.2 › In the world) opens the card as before.
 // [sizes]  the hero step in the Caption (two lines at most, the words said lit; the teleprompter hidden while the balloon has them; at
 //          text L the teleprompter and the step's title instead); Quick facts pinned: a Bead, each fact's chip with its leader line to its
-//          part; the flip card's step in the Panel (at most 60 % of the screen's height, the step's element there); a click on the Bead
+//          part; the flip card's step out of the wall (its tile, round P9.1), with no Tile marked in the Panel (at most 60 % of the
+//          screen's height, the step's element there); a click on the Bead
 //          goes up one size.
 // [spring] a small drag keeps the place in the dead zone: the balloon moves with the wall; a longer one: the balloon slides after the
 //          phone, its string thinner; Reduce Motion: no glide (it is at its target at once).
@@ -43,7 +44,9 @@ const { chromium, labUrl } = require('./pw');
   const at = async (x, y) => { const r = await J('(function(){var q=ph.getBoundingClientRect();return[q.left,q.top,q.width/ph.offsetWidth]})()'); return [r[0] + x * r[2], r[1] + y * r[2]]; };
   const clickSel = async sel => { const c = await J(`(function(){var e=ph.querySelector('${sel}')||document.querySelector('${sel}');if(!e)return null;var q=e.getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2]})()`); if (!c) return false; await p.mouse.click(c[0], c[1]); return true; };
   // a drag of the wall by dx phone px (the page's mouse; the pan follows the moves between the press and the release)
-  const drag = async (dx, steps) => { const [x, y] = await at(195, 280), q = (await at(1, 0))[0] - (await at(0, 0))[0], n = steps || 8; await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= n; i++) await p.mouse.move(x + dx * q * i / n, y); await p.mouse.move(x + dx * q, y); await p.mouse.up(); };
+  // a drag of the wall starts on the bare wall, under the search and over the balloon (round P9.1: the balloon above the palace
+  // reaches up to the phone's upper third)
+  const drag = async (dx, steps) => { const [x, y] = await at(195, 160), q = (await at(1, 0))[0] - (await at(0, 0))[0], n = steps || 8; await p.mouse.move(x, y); await p.mouse.down(); for (let i = 1; i <= n; i++) await p.mouse.move(x + dx * q * i / n, y); await p.mouse.move(x + dx * q, y); await p.mouse.up(); };
   // the preview bar's Lower the phone, clicked (the bar may sit outside this window's view)
   const lower = () => R('document.querySelector(\'[data-pt="lower"]\').click();""');
   const start = async () => {
@@ -87,8 +90,15 @@ const { chromium, labUrl } = require('./pw');
   const up = await J('ui.wt.size');
   ok('[sizes] a click on the Bead goes up one size (the Caption)', up === 'caption', up);
   await step('g2');
+  // call 111 (round P9.1): the flip card's step plays out of the wall, its tile the step's element, the balloon a Bead; a step that asks
+  // in the balloon (the quiz) takes the Panel
+  const tile = await J('(function(){var st=D.tour.guideSteps[G.i],el=stepEl(st);return{size:ui.wt.size,stage:ui.wt.stage&&ui.wt.stage.stage,el:!!el&&el.matches(".wt-flip[data-flip]")}})()');
+  ok('[sizes] the flip card\'s step (a Request): out of the wall, its tile the step\'s element, the balloon a Bead', tile.size === 'bead' && tile.stage === 'out' && tile.el, tile);
+  // the same step where the place has no Tile marked: it asks in the balloon, the Panel
+  await R('G.t12pTile=twPlace().world.parts.filter(function(q){return q.role==="tile"})[0];G.t12pTile.role="";""'); await step('g2');
   const pan = await J('(function(){var b=ph.querySelector(".wt-ball--panel"),st=D.tour.guideSteps[G.i],el=stepEl(st);return{size:ui.wt.size,h:b?b.offsetHeight:0,H:ph.offsetHeight,flip:!!(b&&b.querySelector("[data-flip]")),el:!!el&&!!b&&b.contains(el)}})()');
-  ok('[sizes] the flip card\'s step (a Request) in the Panel: the block\'s compact form, at most 60 % of the screen\'s height, the step\'s element there', pan.size === 'panel' && pan.h > 0 && pan.h <= pan.H * 0.6 + 1 && pan.flip && pan.el, pan);
+  await R('G.t12pTile.role="tile";""');
+  ok('[sizes] with no Tile marked, the flip card\'s step (a Request) in the Panel: the block\'s compact form, at most 60 % of the screen\'s height, the step\'s element there', pan.size === 'panel' && pan.h > 0 && pan.h <= pan.H * 0.6 + 1 && pan.flip && pan.el, pan);
 
   // [spring]
   await step('g3');
@@ -135,9 +145,9 @@ const { chromium, labUrl } = require('./pw');
   await clickSel('.gdock [data-wt="rest"]'); await W(500); const mr = await J('[ph.classList.contains("wt-resting"),!!ph.querySelector(\'.gdock [data-wt="live"]\')]');
   await clickSel('.gdock [data-wt="live"]'); await W(500); const ml = await J('[ph.classList.contains("wt-resting")]');
   ok('[rest] the Mini\'s Rest shows the rest view at once (its button now Live); Live goes back', mr[0] && mr[1] && !ml[0], { mr, ml });
-  await R('D.app.comfort.phoneUp=1;""'); await W(1300); await step('g3'); const pu = await J('[ph.classList.contains("wt-resting"),ui.wt.rest]');
+  await R('D.app.comfort.phoneUp=1;""'); await W(1300); await step('g3'); await W(300); const pu = await J('[ph.classList.contains("wt-resting"),ui.wt.rest,!!ph.querySelector(".wtour .wt-tip")]');
   await clickSel('.gdock [data-wt="live"]'); await W(400); await R('D.app.comfort.phoneUp=900;""');
-  ok('[rest] the longest phone-up (here 1 s): the next step plays in the rest view', pu[0] === true && pu[1] === 'phone-up', pu);
+  ok('[rest] the longest phone-up (here 1 s): a tip that the phone may come down, the tour staying live (call 110 d: the rest view only by lowering or Rest)', pu[0] === false && !pu[1] && pu[2] === true, pu);
 
   // [card]
   await step('g3'); const i0 = await J('G.i');

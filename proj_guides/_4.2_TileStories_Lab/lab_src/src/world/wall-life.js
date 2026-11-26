@@ -6,7 +6,17 @@
    closes with it). How much at once: the director (EffectDirector) holds App policy (D.app.effectPolicy: one showcase, at most N loops in
    view): a loop waits for a free slot, a showcase for the one before it. The gate's still form: a repeating part and a guest hide, a
    flat animation shows its still frame, a repaint and a hinged piece show their end at once. Unity: EffectDirector (the policy at run
-   time), each template a prefab (PSD Importer + 2D Animation, ProBuilder slab, Spline Animate, Particle System, UI Toolkit guest). */
+   time), each template a prefab (PSD Importer + 2D Animation, ProBuilder slab, Spline Animate, Particle System, UI Toolkit guest).
+   Round P9.1 (calls 110-111):
+   - A use cued by a tour step (cue Tour step / Guide line: the step's On the wall row, world/step-onwall.js) plays only when fired
+     (lifeFire), one run, as a moment: one at a time (the showcase slot), a fire that waited past its step dropped; its still form
+     stands still for the run (the ship at the quay).
+   - The told place's spotlight (world.told, world/world-tour.js; App › 1.5 › During a tour: Dimmed): the loops outside the place pause,
+     at most one quiet loop plays inside it; As is: they play. Either way every use keeps off the place's box and its name (the tram
+     fades out before it and back in after: lifeAvoid), the place's own uses off its name only.
+   - A scene takes the wall (world/wall-scene.js sets LIFE.suspend): every use is suspended while it plays.
+   Unity: the EffectDirector's tour state (the told place, its avoid boxes) and its moment queue; the agent's Spline Animate fades its
+   sprite inside an avoid box. */
 
 /* the wall's uses, the wall's own first, each with its place (null: the wall's) */
 /* the wall's Wall Life uses (a place's 3D on the wall is media/model.js's: its look's kind tells them apart) */
@@ -15,7 +25,7 @@ function lifeUses(){var out=(D.wall.onWall||[]).map(function(u){return{u:u,p:nul
 /* a use's anchor shape on its place */
 function lifeShape(o){return o.p?o.p.world.shapes.filter(function(sh){return sh.key===(o.u.placement&&o.u.placement.anchor)})[0]||null:null}
 /* the template's way to play: once at the reveal, a loop, every N-M s, or on focus */
-function lifeTrigger(o,r){var part=r.o.part;if(part==="hinged"||o.u.cue==="focus")return"focus";if(part==="repaint")return"reveal";if(part==="flat")return"loop";return"every"}
+function lifeTrigger(o,r){var part=r.o.part;if(o.u.cue==="step"||o.u.cue==="line")return"cue";if(part==="hinged"||o.u.cue==="focus")return"focus";if(part==="repaint")return"reveal";if(part==="flat")return"loop";return"every"}
 /* a showcase is a moment that transforms the wall (its look a transition: a repaint, a piece that opens); every other use is a loop */
 function lifeShowcase(r){return(r.motion||EFFECT_KINDS["wall life"].motion)==="transition"}
 /* how long one run lasts (s) */
@@ -24,18 +34,32 @@ function lifeRunLen(o,r){var k=r.o.part,v=r.o,pl=D.wall.plane;if(k==="agent"){va
 /* is the use's anchor on the phone now (a wall's use: always) */
 function lifeInView(o){var sh=lifeShape(o);if(!sh)return true;var b=wallBox(sh.knots.map(function(q){return[q.x,q.y]})),a=worldToScreen(b.x0,b.y0),z=worldToScreen(b.x1,b.y1);return z.x>0&&a.x<ph.offsetWidth&&z.y>0&&a.y<ph.offsetHeight}
 
-var LIFE={run:{},showUntil:-1e9,img:null};
-function lifeReset(){LIFE.run={};LIFE.showUntil=-1e9}
+var LIFE={run:{},showUntil:-1e9,img:null,fire:{},drawn:{},suspend:""};
+function lifeReset(){LIFE.run={};LIFE.showUntil=-1e9;LIFE.fire={}}
+/* a tour step's moment (world/step-onwall.js): the use plays one run when the showcase slot is free; a fire not played within ttl s
+   (its step moved on) is dropped. Returns false for a use the wall lacks */
+var LIFE_FIRE_TTL=8;
+function lifeFire(id,why){var o=lifeUses().filter(function(x){return x.u.id===id})[0];if(!o)return false;LIFE.fire[id]={at:performance.now()/1000,why:why||"",ttl:LIFE_FIRE_TTL};worldKick();return true}
 function lifeRand(a,b){return a+Math.random()*Math.max(0,b-a)}
 /* every use's state now (the director: App policy's slots): {o, r, trig, env 0..1, run 0..1 or -1, t, still, waiting}. The loops in view
    share pol.loops slots: the runs already playing keep theirs, then the flat animations take theirs in order, then a run that is due
    starts if a slot is free (else it waits); a showcase starts only once the one before it has ended */
-function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=function(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)};
+function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=function(v){v=Math.max(0,Math.min(1,v));return 1-Math.pow(1-v,3)},
+    T=WORLD.told,spot=!!(T&&T.dim),inside=0;
   lifeUses().forEach(function(o){var r=effectResolve(o.u);if(!r)return;var trig=lifeTrigger(o,r),still=r.fx.form==="still",id=o.u.id,
       R=LIFE.run[id]||(LIFE.run[id]={next:-1,runStart:-1e9,openT:-1e9,closeT:-1e9}),start=(o.p?placeStart(o.p):WORLD.t0)+(r.o.delay_s||0),
-      st={o:o,r:r,R:R,trig:trig,start:start,env:0,run:-1,t:0,still:still,waiting:false,on:lifeInView(o)&&now>=start};
-    out.push(st);if(!st.on||still||trig!=="every")return;var rl=lifeRunLen(o,r);if(now-R.runStart<=rl){loops++;st.run=Math.max(0,Math.min(1,(now-R.runStart)/rl));st.env=1;st.t=now-R.runStart}});
-  out.forEach(function(st){var o=st.o,r=st.r,R=st.R,show=lifeShowcase(r),start=st.start;if(!st.on)return;
+      st={o:o,r:r,R:R,trig:trig,start:start,env:0,run:-1,t:0,still:still,waiting:false,on:lifeInView(o)&&now>=start,paused:""};
+    out.push(st);
+    // a scene takes the wall: everything waits
+    if(LIFE.suspend){st.on=false;st.paused=LIFE.suspend;return}
+    // a step's moment: one run when fired, in the showcase slot (one moment at a time)
+    if(trig==="cue"){st.on=true;var rl=lifeRunLen(o,r),F=LIFE.fire[id];if(F&&now-F.at>F.ttl){delete LIFE.fire[id];F=null}
+      if(F){if(now<LIFE.showUntil){st.waiting=true;return}R.runStart=now;LIFE.showUntil=now+rl;R.why=F.why;delete LIFE.fire[id]}
+      if(now-R.runStart<=rl){st.run=Math.max(0,Math.min(1,(now-R.runStart)/rl));st.env=1;st.t=now-R.runStart;WORLD.busy=true}return}
+    // the told place's spotlight: the loops outside it pause, one quiet loop inside it plays
+    if(spot&&trig!=="focus"){if(!o.p||o.p.id!==T.id){st.on=false;st.paused="outside the told place";return}if(!lifeShowcase(r)&&++inside>1){st.on=false;st.paused="one loop inside the told place";return}}
+    if(!st.on||still||trig!=="every")return;var rl=lifeRunLen(o,r);if(now-R.runStart<=rl){loops++;st.run=Math.max(0,Math.min(1,(now-R.runStart)/rl));st.env=1;st.t=now-R.runStart}});
+  out.forEach(function(st){var o=st.o,r=st.r,R=st.R,show=lifeShowcase(r),start=st.start;if(!st.on||st.trig==="cue")return;
     if(st.still){if(st.trig!=="every")st.env=1;return}
     if(st.trig==="loop"){if(loops>=pol.loops){st.waiting=true;return}loops++;st.env=Math.min(1,(now-start)/0.5);st.run=((now-start)/lifeRunLen(o,r))%1;st.t=now-start;return}
     if(st.trig==="reveal"){var d=r.o.wipe_s||0;if(R.runStart<0){if(show&&now<LIFE.showUntil){st.waiting=true;return}R.runStart=now;if(show)LIFE.showUntil=now+d}
@@ -51,7 +75,13 @@ function lifeStates(now){var pol=D.app.effectPolicy,loops=0,out=[],due=[],ease=f
     loops++;R.runStart=now;R.next=now+rl+lifeRand(r.o.every_min_s,r.o.every_max_s);st.run=0;st.env=1;st.t=0});
   return out}
 /* the states as data (the tests' and the Editor's view of what plays now) */
-function lifeNow(){var now=performance.now()/1000;return lifeStates(now).map(function(s){return{id:s.o.u.id,look:s.r.id,form:s.r.fx.form,trig:s.trig,env:Math.round(s.env*100)/100,run:s.run,waiting:s.waiting,loop:!lifeShowcase(s.r)}})}
+function lifeNow(){var now=performance.now()/1000;return lifeStates(now).map(function(s){return{id:s.o.u.id,look:s.r.id,form:s.r.fx.form,trig:s.trig,env:Math.round(s.env*100)/100,run:s.run,waiting:s.waiting,loop:!lifeShowcase(s.r),on:s.on,paused:s.paused,place:s.o.p?s.o.p.id:"",why:s.R.why||""}})}
+/* the boxes a use keeps off while a place is told (wall units, a margin round them): the told place's box and its name for every other
+   use; its name only for the place's own uses (they act inside it) */
+function lifeAvoid(s){var T=WORLD.told;if(!T)return[];var m=1.5*D.wall.plane.pxcm,own=s.o.p&&s.o.p.id===T.id,bx=[];
+  if(!own&&T.box)bx.push(T.box);if(T.label)bx.push(T.label);return bx.map(function(b){return{x0:b.x0-m,y0:b.y0-m,x1:b.x1+m,y1:b.y1+m}})}
+/* how much of a drawn box shows (0..1): 0 inside an avoid box, fading in over FADE wall units outside it */
+function lifeAvoidK(bx,av){var f=2*D.wall.plane.pxcm,k=1;av.forEach(function(a){var dx=Math.max(a.x0-bx.x1,bx.x0-a.x1,0),dy=Math.max(a.y0-bx.y1,bx.y0-a.y1,0),d=Math.max(dx,dy);k=Math.min(k,d<=0?0:Math.min(1,d/f))});return k}
 
 /* ----- one frame: the repaint and the flat animation under the places, the rest over them, the guest on the screen ----- */
 function lifeDraw(e,now,layer){if(!prefOf("life"))return;if(!LIFE.img){LIFE.img=new Image();LIFE.img.onload=worldKick;LIFE.img.src=WALLS.lisbon.img()}
@@ -90,16 +120,28 @@ function lifeHinged(e,s,sh){if(!sh)return;var open=s.env;if(open<=0.001)return;v
     if(cosA>0&&LIFE.img.complete)c.drawImage(LIFE.img,sx/e.pl.w*LIFE.img.naturalWidth,b.y0/e.pl.h*LIFE.img.naturalHeight,hw/N/e.pl.w*LIFE.img.naturalWidth,hh/e.pl.h*LIFE.img.naturalHeight,dx,cy-dh/2,dw,dh);
     else{c.fillStyle=c32(LIFE_ART.wood,1);c.fillRect(dx,cy-dh/2,dw,dh)}c.fillStyle=c32(WALL_ART.black,0.4*Math.sin(a)*(0.5+0.5*(u0+u1)/2));c.fillRect(dx,cy-dh/2,dw,dh)}});
   c.restore()}
-function lifeAgent(e,s,sh){if(!sh||s.run<0)return;var P=wallShape(sh,e.pl.pxcm).pts;if(P.length<2)return;var c=e.ctx,v=s.r.o,run=s.run,q=wallPointAt(P,wallLen(P)*run),sz=v.size_cm*e.pl.pxcm,dir=q.tx>=0?1:-1,fade=Math.max(0,Math.min(1,Math.min(run,1-run)*10));
-  c.save();c.globalAlpha=fade;c.translate(q.x,q.y);c.scale(dir,1);c.shadowColor=c32(WALL_ART.black,0.45);c.shadowBlur=3*e.dpr;
-  var w=sz*1.7,hg=sz*0.95,bob=Math.sin(s.t*14)*0.25;c.translate(0,-hg/2-1+bob);c.fillStyle=c32(LIFE_ART.tram,1);c.beginPath();c.roundRect(-w/2,-hg/2,w,hg,sz*0.18);c.fill();
+function lifeAgent(e,s,sh){if(!sh||s.run<0)return;var P=wallShape(sh,e.pl.pxcm).pts;if(P.length<2)return;var c=e.ctx,v=s.r.o,still=s.still,run=still?0.5:s.run,q=wallPointAt(P,wallLen(P)*run),sz=v.size_cm*e.pl.pxcm,dir=q.tx>=0?1:-1,fade=still?1:Math.max(0,Math.min(1,Math.min(run,1-run)*10));
+  var w=sz*1.7,hg=v.sprite==="ship"?sz*1.5:sz*0.95,av=lifeAvoid(s),ak=av.length?lifeAvoidK({x0:q.x-w/2,y0:q.y-hg-1,x1:q.x+w/2,y1:q.y},av):1;LIFE.drawn[s.o.u.id]={x0:q.x-w/2,y0:q.y-hg-1,x1:q.x+w/2,y1:q.y,a:fade*ak,at:performance.now()};
+  if(fade*ak<=0.01)return;
+  c.save();c.globalAlpha=fade*ak;c.translate(q.x,q.y);c.scale(dir,1);c.shadowColor=c32(WALL_ART.black,0.45);c.shadowBlur=3*e.dpr;
+  if(v.sprite==="ship"){lifeShip(c,s,sz,still);c.restore();return}
+  var bob=Math.sin(s.t*14)*0.25;c.translate(0,-hg/2-1+bob);c.fillStyle=c32(LIFE_ART.tram,1);c.beginPath();c.roundRect(-w/2,-hg/2,w,hg,sz*0.18);c.fill();
   c.shadowBlur=0;c.fillStyle=c32(LIFE_ART.tramBand,1);c.fillRect(-w/2,hg*0.18,w,hg*0.12);c.fillStyle=c32(LIFE_ART.glass,1);for(var i=0;i<3;i++)c.fillRect(-w/2+w*(0.1+i*0.29),-hg*0.32,w*0.22,hg*0.36);
   c.strokeStyle=c32(LIFE_ART.wire,1);c.lineWidth=0.6;c.beginPath();c.moveTo(0,-hg/2);c.lineTo(sz*0.3,-hg/2-sz*0.5);c.stroke();c.fillStyle=c32(LIFE_ART.wheel,1);[-w*0.3,w*0.3].forEach(function(x){c.beginPath();c.arc(x,hg/2,sz*0.12,0,7);c.fill()});
   c.restore()}
-function lifeParticles(e,s,sh){if(s.run<0)return;var c=e.ctx,v=s.r.o,run=s.run,n=Math.round(v.count),pl=e.pl,b=sh?wallBox(sh.knots.map(function(q){return[q.x,q.y]})):{x0:0,x1:pl.w,y0:14,y1:90};
+function lifeParticles(e,s,sh){if(s.run<0)return;var c=e.ctx,v=s.r.o,run=s.run,n=Math.round(v.count),pl=e.pl,b=sh?wallBox(sh.knots.map(function(q){return[q.x,q.y]})):{x0:0,x1:pl.w,y0:14,y1:90},av=lifeAvoid(s);
   c.save();for(var i=0;i<n;i++){var sd=Math.sin(i*12.9898)*43758.5453,r1=sd-Math.floor(sd),r2=(r1*7.13)%1,x=-30+(pl.w+60)*run+(r1-0.5)*40-i*4,y=b.y0+(b.y1-b.y0)*r2+Math.sin(s.t*1.6+i)*3,sz=3+r1*2.5,flap=Math.sin(s.t*11+i*1.7);
+    if(av.length&&lifeAvoidK({x0:x-sz,y0:y-sz,x1:x+sz,y1:y+sz},av)<1)continue;
     c.strokeStyle=c32(LIFE_ART.bird,0.85);c.lineWidth=0.9;c.lineCap="round";c.beginPath();c.moveTo(x-sz,y-sz*0.55*flap);c.quadraticCurveTo(x-sz*0.4,y-sz*0.2,x,y);c.quadraticCurveTo(x+sz*0.4,y-sz*0.2,x+sz,y-sz*0.55*flap);c.stroke()}
   c.restore()}
+/* the ship (Ships at the quay): a hull, a mast and a sail, rocking on the water (its still: upright). Unity: a PSD Importer sprite on
+   the river front's spline, its rock an Animation clip */
+function lifeShip(c,s,sz,still){var w=sz*1.6,hg=sz*0.42,rock=still?0:Math.sin(s.t*2.2)*0.07;c.rotate(rock);
+  c.fillStyle=c32(LIFE_ART.wood,1);c.beginPath();c.moveTo(-w/2,-hg);c.lineTo(w/2,-hg);c.lineTo(w*0.38,0);c.lineTo(-w*0.4,0);c.closePath();c.fill();
+  c.shadowBlur=0;c.fillStyle=c32(LIFE_ART.tramBand,1);c.fillRect(-w/2,-hg,w,hg*0.22);
+  c.strokeStyle=c32(LIFE_ART.wire,1);c.lineWidth=0.7;c.beginPath();c.moveTo(-w*0.05,-hg);c.lineTo(-w*0.05,-hg-sz*1.05);c.stroke();
+  c.fillStyle=c32(LIFE_ART.warm,0.95);c.beginPath();c.moveTo(-w*0.02,-hg-sz*0.98);c.quadraticCurveTo(w*0.36,-hg-sz*0.6,w*0.02,-hg-sz*0.12);c.closePath();c.fill();
+  c.fillStyle=c32(LIFE_ART.glass,0.9);c.beginPath();c.moveTo(-w*0.08,-hg-sz*0.9);c.quadraticCurveTo(-w*0.34,-hg-sz*0.55,-w*0.08,-hg-sz*0.14);c.closePath();c.fill()}
 /* the screen guest: a peek from the screen's edge (in screen px, not on the wall) */
 function lifeGuest(e,s){if(s.run<0)return;var c=e.ctx,v=s.r.o,dpr=e.dpr,m=e.m||{x:0,y:0},X0=m.x*dpr,W=(m.x+e.W)*dpr,H=e.H*dpr,r=30*dpr,tot=lifeRunLen(s.o,s.r),tt=s.run*tot,ease=function(q){q=Math.max(0,Math.min(1,q));return 1-Math.pow(1-q,3)},
     k=ease(tt/0.7)-ease((tt-0.7-v.stay_s)/0.7),right=v.edge!=="left",x=right?W+r*1.2-k*r*2.4:X0-r*1.2+k*r*2.4,y=m.y*dpr+H*0.62;

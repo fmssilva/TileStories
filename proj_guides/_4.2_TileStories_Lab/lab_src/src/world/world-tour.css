@@ -7,8 +7,12 @@
 .wtour .wt-slot > *,.wtour .wt-fact,.wtour .wt-cmp{pointer-events:auto}
 /* the string: the needle turned soft (its sag and width from world/balloon-leash.js); Playful's a ribbon in the accent */
 .wtour .wt-string,.wtour .wt-leads{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.wtour .wt-string path{fill:none;stroke:var(--ts-on-scrim);stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-.ts-style-playful .wtour .wt-string path{stroke:var(--ts-accent)}
+.wtour .wt-string path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wtour .wt-string .wt-line{stroke:var(--ts-on-scrim)}
+/* its halo (call 110 b): the string's dark edge, so it reads over a pale wall and a dark one; the knot ties it to the place */
+.wtour .wt-string .wt-halo{stroke:var(--ts-scrim)}
+.wtour .wt-string .wt-knot{fill:var(--ts-accent);stroke:var(--ts-on-scrim);stroke-width:var(--ts-line-width)}
+.ts-style-playful .wtour .wt-string .wt-line{stroke:var(--ts-accent)}
 /* the balloon: its box from the tokens, opaque over the camera (the solid panel: Premium paper, Playful its sticker) */
 .wtour .wt-ball{position:absolute;left:0;top:0;width:max-content;max-width:var(--ts-balloon-caption)}
 .wtour .wt-ballp{display:flex;align-items:center;gap:var(--ts-space-2);padding:var(--ts-space-2) var(--ts-space-3);border-radius:var(--ts-radius-l);box-shadow:var(--ts-elevation-2)}
@@ -40,12 +44,14 @@
 .wtour .wt-fadein{animation:wtFade var(--ts-duration-fade) var(--ts-ease) both}
 @keyframes wtFade{from{opacity:0}to{opacity:1}}   /* tween: TourBalloon, Reduce Motion's fade to its new place (opacity 0 -> 1) */
 /* away: the Bead docked at the screen's edge, its arrow to the place, smaller as the place nears; the look-back line under it */
-.wtour .wt-dock{position:absolute;left:0;top:0;translate:-50% -50%;scale:var(--wtk,1);border:0;padding:0;background:none;cursor:pointer;width:var(--ts-balloon-bead);height:var(--ts-balloon-bead)}
-.wtour .wt-dockp{display:grid;place-items:center;width:100%;height:100%;border-radius:var(--ts-radius-round);box-shadow:var(--ts-elevation-2)}
-.wtour .wt-arrow{position:absolute;left:50%;top:50%;width:var(--ts-icon-size);height:var(--ts-icon-size);margin:calc(var(--ts-icon-size) / -2) 0 0 calc(var(--ts-icon-size) / -2);
-  transform:rotate(var(--wta,0deg)) translateX(calc(var(--ts-balloon-bead) / 2 + var(--ts-space-1)));color:var(--ts-on-accent);background:var(--ts-accent);border-radius:var(--ts-radius-round);
-  display:grid;place-items:center;box-shadow:var(--ts-elevation-1)}
-.wtour .wt-arrow .ts-icon{width:70%;height:70%}
+/* call 110 c: a pill, larger than the bead it was: Azu, the place's name and the arrow turned to it ("The Ribeira Palace ←"), on the solid
+   panel (Premium paper, Playful its sticker) so its words read on any wall, light and dark */
+.wtour .wt-dock{position:absolute;left:0;top:0;translate:-50% -50%;scale:var(--wtk,1);border:0;padding:0;background:none;cursor:pointer;width:max-content;max-width:calc(100% - 2 * var(--ts-space-4))}
+.wtour .wt-dockp{display:flex;align-items:center;gap:var(--ts-space-2);min-height:calc(var(--ts-balloon-bead) + var(--ts-space-2));padding:var(--ts-space-1) var(--ts-space-2) var(--ts-space-1) var(--ts-space-1);border-radius:var(--ts-pill-radius);box-shadow:var(--ts-elevation-2)}
+.wtour .wt-dock .wt-bead{flex:none;width:var(--ts-balloon-bead);height:var(--ts-balloon-bead)}
+.wtour .wt-dockn{flex:1;min-width:0;font:700 var(--ts-size-body)/1.2 var(--ts-font-body);color:var(--ts-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtour .wt-arrow{flex:none;width:var(--ts-icon-button-m);height:var(--ts-icon-button-m);color:var(--ts-on-accent);background:var(--ts-accent);border-radius:var(--ts-radius-round);display:grid;place-items:center;box-shadow:var(--ts-elevation-1)}
+.wtour .wt-arrow .ts-icon{width:70%;height:70%;transform:rotate(var(--wta,0deg))}
 .wtour .wt-dockln{position:absolute;top:calc(100% + var(--ts-space-2));left:50%;translate:-50% 0;width:max-content;max-width:var(--ts-balloon-caption);padding:var(--ts-space-1) var(--ts-space-3);
   border-radius:var(--ts-pill-radius);background:var(--ts-surface);color:var(--ts-ink);font:600 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);box-shadow:var(--ts-elevation-1)}
 /* Quick facts pinned on the wall: a chip per fact, its leader line to a dot on the part */
@@ -60,10 +66,43 @@
 .wtour .wt-cmp > *{width:100%;height:100%;margin:0}
 .wtour .wt-cmp .ts-media__pic,.wtour .wt-cmp .ts-compare{width:100%;height:100%;aspect-ratio:auto}
 .wt-ba [data-m3dwall]{visibility:hidden}
+/* the told place's spotlight (call 110 a): the other places' pointers at the screen's edge dim like their markers and names */
+.wt-spot .mn-ptr{opacity:var(--ts-alpha-faint)}
 /* the dock's own figure steps aside while Azu stands on the wall */
 .wt-on .mascot{visibility:hidden}
 /* the rest view: the wall's still at the place's pose, its line at the top */
 .wtour .wt-restchip{position:absolute;left:50%;top:var(--ts-space-4);translate:-50% 0;display:none;pointer-events:none}
 .wt-resting .wtour .wt-restchip{display:block}
+/* the longest phone-up's tip (call 110 d): a line at the top for a few seconds, the tour going on live */
+.wtour .wt-tip{position:absolute;left:50%;top:var(--ts-space-4);translate:-50% 0;pointer-events:none}
+/* the flip card's tile (round P9.1): the tile glows on the wall; a tap turns it on its hinge, the fact on its back. The turn is the
+   hinged quad's seen from the front (Unity: a hinged quad in world space, its front the wall-projection material): the front narrows to
+   its hinge, then the back opens from it beside the tile, on the side with room */
+.wtour .wt-flip{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer}
+.wtour .wt-flip .in2{position:relative;width:100%;height:100%}
+.wtour .wt-flip .fc,.wtour .wt-flip .bc{position:absolute;top:0;transition:scale calc(var(--ts-duration-slower) / 2) var(--ts-ease-in-out)}   /* tween: the quad's turn (its width to the hinge and back) */
+.wtour .wt-flip .fc{left:0;width:100%;height:100%;border-radius:var(--ts-radius-s);background-repeat:no-repeat;box-shadow:var(--ts-shadow-ring),0 0 var(--ts-space-4) var(--ts-accent);animation:wtGlow var(--ts-duration-pulse) var(--ts-ease-in-out) infinite alternate}   /* unity: sprite (the tile's glow) */
+@keyframes wtGlow{from{box-shadow:var(--ts-shadow-ring),0 0 var(--ts-space-2) var(--ts-accent)}to{box-shadow:var(--ts-shadow-ring),0 0 var(--ts-space-5) var(--ts-accent)}}   /* tween: the tile's glow, an ambient loop (none in Calm and under Reduce Motion); unity: sprite */
+.ts-motion-calm .wtour .wt-flip .fc,.ts-motion-reduced .wtour .wt-flip .fc{animation:none}
+.wtour .wt-flip .bc{width:var(--ts-balloon-caption);scale:0 1}
+.wtour .wt-flip[data-hinge="left"] .fc{transform-origin:left center}
+.wtour .wt-flip[data-hinge="left"] .bc{right:100%;transform-origin:right center}
+.wtour .wt-flip[data-hinge="right"] .fc{transform-origin:right center}
+.wtour .wt-flip[data-hinge="right"] .bc{left:100%;transform-origin:left center}
+.wtour .wt-flip.on .fc{scale:0 1}
+.wtour .wt-flip.on .bc{scale:1 1;transition-delay:calc(var(--ts-duration-slower) / 2)}
+.wtour .wt-flip:not(.on) .fc{transition-delay:calc(var(--ts-duration-slower) / 2)}
+.wtour .wt-flipp{display:flex;flex-direction:column;gap:var(--ts-space-1);padding:var(--ts-space-3);border-radius:var(--ts-radius-m);box-shadow:var(--ts-elevation-2)}
+.wtour .wt-flipq{font:400 var(--ts-size-eyebrow)/1.3 var(--ts-font-body);color:var(--ts-ink-2)}
+.wtour .wt-flipa{margin:0;font:700 var(--ts-size-body)/1.3 var(--ts-font-display);color:var(--ts-ink)}
+.wtour .wt-flipcue{position:absolute;left:50%;top:calc(100% + var(--ts-space-1));translate:-50% 0;display:flex;align-items:center;gap:var(--ts-space-1);width:max-content;padding:var(--ts-space-1) var(--ts-space-2);
+  border-radius:var(--ts-pill-radius);background:var(--ts-surface);color:var(--ts-ink);font:600 var(--ts-size-eyebrow)/1.2 var(--ts-font-body);box-shadow:var(--ts-elevation-1)}
+.wtour .wt-flipcue .ts-icon{width:var(--ts-icon-size);height:var(--ts-icon-size)}
+.wtour .wt-flip.on .wt-flipcue{display:none}
+/* Reduce Motion: no turn; the back fades in beside the tile, the tile stays */
+.wtour .wt-flip.rm .fc,.wtour .wt-flip.rm .bc{transition:opacity var(--ts-duration-fade) var(--ts-ease)}   /* tween: Reduce Motion's fade */
+.wtour .wt-flip.rm .bc{scale:1 1;opacity:0}
+.wtour .wt-flip.rm.on .fc{scale:1 1}
+.wtour .wt-flip.rm.on .bc{opacity:1}
 /* the card's Back to the wall during a tour that started on the wall */
 .wt-back{position:absolute;left:50%;top:var(--ts-space-4);translate:-50% 0;z-index:calc(var(--ts-layer-sheet) + 1)}

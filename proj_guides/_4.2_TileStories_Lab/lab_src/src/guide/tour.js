@@ -7,16 +7,18 @@ function guideSetting(k){return D.app.settings.guide[k]!==false&&P.guide[k]!=nul
 /* the written tour of the Ribeira Palace; a step's tags say which visits and audiences hear it (core/scope.js scopeShown, merge P3.5b6):
    g5 and g8 From Classic (a Quick visit leaves them out), g7x Deep only (what was lost, told on a Deep visit). The steps that ask the
    visitor (their Kind, call 100 d): g2 and g6 are Requests (mascot/attention.js: tap the flip card, drag across the before and after; their
-   own Remind and Come closer lines), g9 a Quiz (guide/person.js: the visitor's own answer) */
+   own Remind and Come closer lines), g9 a Quiz (guide/person.js: the visitor's own answer). In a tour on the wall (round P9.1, their
+   On the wall rows, world/step-onwall.js): g4's ships sail by the quay at "river" (its 17th word, Expert's line), g7 offers the earthquake's
+   scene after its line */
 D.tour.guideSteps=[
  {id:"g0",view:"main",ref:"hero",act:"teaser",text:TAud({expert:T("The Ribeira Palace: the royal residence for about two and a half centuries, until the earthquake of 1755. Let us go through what is known of it.","O Paço da Ribeira: residência real durante cerca de dois séculos e meio, até ao terramoto de 1755. Vejamos o que se sabe dele."),fun:T("Hi! I'm {name}. Kings and queens lived right here, by the river, for a very long time. Want to see their palace?","Olá! Sou o {name}. Reis e rainhas viveram aqui, junto ao rio, durante muito tempo. Queres ver o palácio deles?")})},
  {id:"g1",view:"main",ref:"b:b_facts",act:"show",text:T("It was the royal home for about two hundred and fifty years, until it was lost on the first of November, 1755.","Foi casa real durante cerca de duzentos e cinquenta anos, até se perder a um de novembro de 1755.")},
  {id:"g2",view:"main",ref:"b:b_fun",act:"show",kind:"request",request:{act:"tap",on:"flip"},asks:{remind:T("Go on, tap the card to flip it.","Vá, toque no cartão para o virar."),closer:T("Just one tap on the card, and you'll see what's on the other side.","Basta um toque no cartão e vê o que está do outro lado.")},text:T("Here is something surprising. Tap the card to flip it.","Aqui está algo surpreendente. Toque no cartão para o virar.")},
  {id:"g3",view:"story",ref:"r:r1",act:"open",text:T("Now the story. Two hundred and fifty years by the river.","Agora a história. Duzentos e cinquenta anos à beira-rio.")},
- {id:"g4",view:"story",ref:"r:r2",act:"read",text:null},
+ {id:"g4",view:"story",ref:"r:r2",act:"read",onWall:"rp2",onWallAt:"word:16",text:null},
  {id:"g5",view:"story",ref:"r:r5",act:"show",tags:{len:"classic"},text:T("Inside: a library of some seventy thousand books, the royal archive, a chapel, and next door a brand new opera house.","Lá dentro: uma biblioteca com cerca de setenta mil livros, o arquivo real, uma capela e, ao lado, uma ópera acabada de construir.")},
  {id:"g6",view:"story",ref:"r:r6",act:"show",kind:"request",request:{act:"drag",on:"compare"},asks:{remind:T("Drag the line across the picture.","Arraste a linha sobre a imagem."),closer:T("Slide it all the way across, and see what changed.","Deslize até ao fim e veja o que mudou.")},text:T("Drag across the picture: the palace before 1755, and the square that took its place.","Arraste sobre a imagem: o palácio antes de 1755 e a praça que ficou no seu lugar.")},
- {id:"g7",view:"story",ref:"r:r9",act:"read",text:null,more:T("The king and his family were at Belém that morning, outside the city, and were spared.","O rei e a família estavam em Belém nessa manhã, fora da cidade, e escaparam.")},
+ {id:"g7",view:"story",ref:"r:r9",act:"read",onWall:"quake1755",onWallAt:"end",text:null,more:T("The king and his family were at Belém that morning, outside the city, and were spared.","O rei e a família estavam em Belém nessa manhã, fora da cidade, e escaparam.")},
  {id:"g7x",view:"story",ref:"r:r9",act:"show",tags:{len:"deep"},text:T("What was lost with it: the library of some seventy thousand books and the royal archive, burnt in the fire that followed the earthquake.","O que se perdeu com ele: a biblioteca de cerca de setenta mil livros e o arquivo real, queimados no incêndio que se seguiu ao terramoto.")},
  {id:"g8",view:"main",ref:"b:b_gal",act:"show",tags:{len:"classic"},text:T("Back on the card, the gallery shows the square through three centuries.","De volta ao cartão, a galeria mostra a praça ao longo de três séculos.")},
  {id:"g9",view:"main",ref:"b:b_quiz",act:"show",kind:"quiz",text:T("Ready for a question? Which king moved the court to the river? Tap your answer.","Pronto para uma pergunta? Que rei mudou a corte para o rio? Toque na sua resposta.")},
@@ -29,7 +31,9 @@ function tourMinutes(id){var m=firstAnswer("tourMinutes.answer",id);return m!==u
 /* a tour's length in words (round 16b, the developer): under 2 minutes "short", from 2 its minutes ("3 min"); round 16c (the developer:
    the minutes everywhere): the hero's button, the Guide block's line and the ✦ menu's Start the tour all say it */
 function tourLength(m){return+m<2?TXT("guide_duration_short"):fmt(TXT("guide_duration"),m)}
-function stepText(st){if(st.text)return L(st.text);var r=byId(D.poi.story,st.ref.slice(2));return r&&r.c?L(r.c.text):""}
+/* a step's line: a module may answer for it (stepText.answer: a step staged out of the wall says what to do there, world/world-stage.js),
+   else its own words, else its story row's */
+function stepText(st){var w=firstAnswer("stepText.answer",st);if(w!==undefined)return w;if(st.text)return L(st.text);var r=byId(D.poi.story,st.ref.slice(2));return r&&r.c?L(r.c.text):""}
 /* ----- the music bed (round 11): a track that loops under the voice and ducks while Azu speaks. Music volume 0-100 % (15), Under the
    voice: how low it ducks, a share of its volume (30 %); Track: the manifest's approved tracks (../music/tracks.js: id, name, file,
    licence, author, source; the first the default), the Soft drone (built in: three sine tones), or Add your own… (a file, this session).

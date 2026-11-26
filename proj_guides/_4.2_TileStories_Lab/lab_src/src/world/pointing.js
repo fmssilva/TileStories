@@ -24,9 +24,9 @@ function pointersHtml(){var P=D.app.pointing;if(!prefOf("pointers"))return"";ret
 function pointersFit(root){var ps=[].slice.call(root.querySelectorAll(".mn-ptr"));if(!ps.length)return;var pr=ph.getBoundingClientRect(),q=pr.height/ph.offsetHeight,
     top=root.querySelector(".mn-top"),bar=root.querySelector(".mn-bar"),gap=parseFloat(themeVar("--ts-space-2"))||8,
     t0=(top?top.getBoundingClientRect().bottom-pr.top:0)/q+gap,b0=(bar?bar.getBoundingClientRect().top-pr.top:pr.height)/q-gap,
-    /* a model standing on the wall and its label: a pointer that meets them goes over them (under them when there is no room above;
-       call 62 d), then slides off the pointers before it */
-    models=[].map.call(ph.querySelectorAll("[data-m3dwall],[data-m3dlabel] .ts-recon"),function(e){var r=e.getBoundingClientRect();return{l:(r.left-pr.left)/q,r:(r.right-pr.left)/q,t:(r.top-pr.top)/q,b:(r.bottom-pr.top)/q}}).filter(function(r){return r.r>r.l}),placed=[];
+    /* a model standing on the wall and its label, and the tour balloon (round P9.1: the told place's words keep their place, call 110 a):
+       a pointer that meets them goes over them (under them when there is no room above; call 62 d), then slides off the pointers before it */
+    models=[].map.call(ph.querySelectorAll("[data-m3dwall],[data-m3dlabel] .ts-recon,.wtour .wt-ball"),function(e){var r=e.getBoundingClientRect();return{l:(r.left-pr.left)/q,r:(r.right-pr.left)/q,t:(r.top-pr.top)/q,b:(r.bottom-pr.top)/q}}).filter(function(r){return r.r>r.l}),placed=[];
   ps.sort(function(a,b){return parseFloat(a.style.top)-parseFloat(b.style.top)}).forEach(function(el){var h=el.offsetHeight,w=el.offsetWidth,x=parseFloat(el.style.left),y=parseFloat(el.style.top),
       W=ph.offsetWidth,m=gap,left=el.classList.contains("at-l")?x:el.classList.contains("at-r")?x-w:x-w/2;
     left=Math.max(m,Math.min(W-m-w,left));y=Math.max(t0+h/2,Math.min(b0-h/2,y));

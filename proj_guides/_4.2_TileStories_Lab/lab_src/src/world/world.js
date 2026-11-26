@@ -56,10 +56,13 @@ function worldReveal(){WORLD.t0=performance.now()/1000;lifeReset();worldKick()}
 
 /* ----- one frame: Wall Life under the places (a repaint, a flat animation), the places (regions, points, labels), Wall Life over them ----- */
 function worldDraw(now){var e=worldEnv(),x=e.ctx;WORLD.env=e;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,e.c.width,e.c.height);x.setTransform.apply(x,e.base);
-  lifeDraw(e,now,"under");
+  /* the told place (round P9.1, call 110 a: a tour on the wall answers world.told, world/world-tour.js): its spotlight dims the rest */
+  var told=firstAnswer("world.told")||null;WORLD.told=told;var tp=told&&told.dim?D.wall.pois.filter(function(p){return p.id===told.id})[0]:null;if(told&&told.k<1)WORLD.busy=true;
+  lifeDraw(e,now,"under");emit("world.drawUnder",e,now);
   var fp=WORLD.focus?D.wall.pois.filter(function(p){return p.id===WORLD.focus})[0]:null,fS=fp&&fp.world.shapes.filter(function(sh){return placePresence(fp)!=="point"})[0],fl=fS&&placeLook(fp,"region",fS);
   if(fl&&fl.o.motion.focus.preset==="spotlight")worldSpot(e,fp,fl.o.motion.focus.amount*placeFocus(fp,now,fl));
-  WORLD.labels=[];D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;worldPlace(e,p,now,fp)});wallLabelsDraw(e);
+  if(tp)worldTourSpot(e,told.box,told.k);
+  WORLD.labels=[];D.wall.pois.forEach(function(p){if(!scopeShown(p,scopeNow()))return;worldPlace(e,p,now,fp,tp,told)});wallLabelsDraw(e);
   lifeDraw(e,now,"over");if(LAB.screen==="scene")worldScene(e)}
 /* Lab only: the Scene view (W's Wall view) outlines every shape of every place, dashed, over what the visitor sees */
 function worldScene(e){var x=e.ctx,u=1/e.sc;x.save();x.setLineDash([4*u,4*u]);x.lineWidth=1.2*u;x.strokeStyle=c32(WALL_ART.white,0.6);
@@ -68,7 +71,10 @@ function worldScene(e){var x=e.ctx,u=1/e.sc;x.save();x.setLineDash([4*u,4*u]);x.
 function placeStart(p){var l=placeLevel(p);return WORLD.t0+(l?l.reveal_delay_s:0)}
 /* a place's focus (the visitor tapped it): 0..1 over its region look's focus duration (at once when the look's form is still) */
 function placeFocus(p,now,rl){if(WORLD.focus!==p.id)return 0;var d=rl?rl.o.motion.focus.duration_s:0.4;if(!d||rl&&rl.fx.form==="still")return 1;var k=Math.max(0,Math.min(1,(now-WORLD.focusT0)/d));if(k<1)WORLD.busy=true;return 1-Math.pow(1-k,3)}
-function worldPlace(e,p,now,fp){var pres=placePresence(p),dim=(fp&&fp!==p?0.55:1)*(mainCatOk(p)?1:0.3),x=e.ctx,start=placeStart(p);
+/* a tour's spotlight (call 110 a): the other places' markers and labels at WT_SPOT_DIM of their alpha (as a tapped place's focus dims
+   the others), faded in with the spot (k) */
+var WT_SPOT_DIM=0.55;
+function worldPlace(e,p,now,fp,tp,told){var pres=placePresence(p),dim=(fp&&fp!==p?0.55:1)*(tp&&tp!==p?1-(1-WT_SPOT_DIM)*told.k:1)*(mainCatOk(p)?1:0.3),x=e.ctx,start=placeStart(p);
   var regs=p.world.shapes.map(function(sh){return{sh:sh,r:placeLook(p,"region",sh)}}),showRegion=pres!=="point"&&regs.some(function(q){return!lookQuiet(q.r.o)});
   var f=placeFocus(p,now,regs[0]&&regs[0].r);
   if(showRegion)regs.forEach(function(q,si){var still=q.r.fx.form==="still",T=still?Infinity:now-(start+si*0.25);if(T<0){WORLD.busy=true;return}
@@ -90,6 +96,13 @@ function worldSpot(e,p,dim){if(dim<=0)return;var o=worldOff("spot",e),x=o.getCon
   x.setTransform.apply(x,e.base);x.fillStyle=c32(WALL_ART.night,dim);x.fillRect(-pl.w,-pl.h,pl.w*3,pl.h*3);x.globalCompositeOperation="destination-out";x.filter="blur("+(6*e.dpr)+"px)";
   var any=false;p.world.shapes.forEach(function(sh){var g=wallShape(sh,pl.pxcm);if(g.closed){x.fill(wallPath(wallOffset(g.pts,3*pl.pxcm,true),true));any=true}});
   if(!any){x.beginPath();x.arc(p.pos.x,p.pos.y,30,0,7);x.fill()}
+  e.ctx.save();e.ctx.setTransform(1,0,0,1,0,0);e.ctx.drawImage(o,0,0);e.ctx.restore()}
+
+/* the tour's spotlight (call 110 a, study C1): the wall dimmed to 0.55 outside the told place's box (its marker, a model standing there),
+   a soft edge; k fades it in (Reduce Motion: at once). Unity: the EffectDirector's tour state, a full-screen pass over the wall's mask */
+function worldTourSpot(e,b,k){if(!b||k<=0)return;var o=worldOff("tspot",e),x=o.getContext("2d"),pl=e.pl,m=3*pl.pxcm;
+  x.setTransform.apply(x,e.base);x.fillStyle=c32(WALL_ART.night,0.45*k);x.fillRect(-pl.w,-pl.h,pl.w*3,pl.h*3);x.globalCompositeOperation="destination-out";x.filter="blur("+(8*e.dpr)+"px)";x.fillStyle=c32(WALL_ART.black,1);
+  x.beginPath();x.roundRect(b.x0-m,b.y0-m,b.x1-b.x0+2*m,b.y1-b.y0+2*m,m);x.fill();
   e.ctx.save();e.ctx.setTransform(1,0,0,1,0,0);e.ctx.drawImage(o,0,0);e.ctx.restore()}
 
 /* ----- a region (W's drawRegion): its line (with a contact shadow and a glow), its fill, its marks, its intro, idle and focus, the

@@ -5,7 +5,7 @@ var MOODS={smile:"Smile",big:"Delighted",surprised:"Surprised",thinking:"Thinkin
 /* the mouth's one entry for a shape (a letter's: A, E, O, M; a mood's rest: big, surprised, serious, thinking, rest; chew): the model's
    Open, Wide and Round morphs ease to it */
 function azMouth(shape){Azu3D.viseme(shape)}
-function azMood(){var st=D.tour.guideSteps[G.i];if(!D.guide.moods)return"smile";if(D.poi.solemn)return st&&st.mood==="big"?"smile":(st&&st.mood==="surprised"?"thinking":"serious");return(st&&st.mood)||"smile"}
+function azMood(){var st=D.tour.guideSteps[G.i];if(!D.guide.moods)return"smile";var mo=firstAnswer("azMood.answer");if(mo)return mo;if(D.poi.solemn)return st&&st.mood==="big"?"smile":(st&&st.mood==="surprised"?"thinking":"serious");return(st&&st.mood)||"smile"}
 function restShape(md){return{big:"big",serious:"serious",surprised:"surprised",thinking:"thinking"}[md]||"rest"}
 /* the demo point's moods: the loss in 1755 is serious, the fun fact surprising, the quiz thoughtful, the end delighted */
 (function(){var md={g1:"serious",g2:"surprised",g7:"serious",g9:"thinking",g10:"big"};D.tour.guideSteps.forEach(function(s){if(md[s.id])s.mood=md[s.id]})})();

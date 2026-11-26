@@ -1,6 +1,8 @@
 /* The tour on the wall tested in the prototype (round P9.0; Lab only): five scenes in Ask Azu's test console, each pressing the controls
    the developer presses (a tap on the place, On tap's Tour, the balloon's ⤢, the card's Back to the wall, the Mini's Rest, the preview
-   bar's Lower the phone; the phone turned as Alt+drag turns it) and checking the phone: tw_start, tw_leash, tw_away, tw_lower, tw_card. */
+   bar's Lower the phone; the phone turned as Alt+drag turns it) and checking the phone: tw_start, tw_leash, tw_away, tw_lower, tw_card.
+   Round P9.1 (calls 110-111): tw_spot (the spotlight and the balloon's fixes), tw_onwall (a world use at a word), tw_quake (the earthquake
+   offered, Show me, its parts, the quiet, the rebuilding), tw_quake_calm (Calm's stills), tw_flip (the flip card's tile). */
 var TWSC={keep:null};
 /* a finger at a phone point (px): the touch's events on whatever is drawn there */
 function twTouchAt(x,y){var r=ph.getBoundingClientRect(),q=r.width/ph.offsetWidth,cx=r.left+x*q,cy=r.top+y*q,el=document.elementFromPoint(cx,cy)||ph,
@@ -76,3 +78,79 @@ AGSCENES.push({id:"tw_card",where:"wall",label:"Tour on the wall · ⤢ opens th
       var d={stop:ui.stop,on:G.on,i:[i0,G.i],back:!!ph.querySelector(".wt-back [data-wt=\"back\"]")},bb=ph.querySelector('.wt-back [data-wt="back"]');if(bb)gsTouch(bb);
       return gsWait(900).then(function(){d.after=[ui.stop,G.on,G.i,!!ph.querySelector(".wt-ball")];var good=d.stop==="half"&&d.on&&d.i[1]===i0&&d.back&&d.after[0]==="closed"&&d.after[1]&&d.after[2]===i0&&d.after[3];
         return twPut(good?[true,"⤢: the card at Half at the same step; Back to the wall: the balloon again at that step",d]:[false,"the card and back did not keep the step",d])})})})})}});
+
+/* ----- round P9.1: the wall acts (calls 110-111): five scenes more, each pressing what the developer presses ----- */
+/* a step of the tour on the wall reached as the tour's own Next would reach it (the console's jump: the step run where it is) */
+function twStep(id){var j=D.tour.guideSteps.findIndex(function(s){return s.id===id});if(j<0)return false;stopSpeech();G.paused=false;G.i=j;runStep();return true}
+/* wait until cond() holds (polled every 100 ms), at most ms: resolves with whether it held */
+function twUntil(cond,ms){var t0=performance.now();return new Promise(function(res){(function w(){var v=false;try{v=!!cond()}catch(e){}if(v)return res(true);if(performance.now()-t0>ms)return res(false);setTimeout(w,100)})()})}
+/* the world canvas's alpha at a phone point (0..255) */
+function twAlpha(x,y){var c=document.getElementById("world");if(!c)return-1;var q=c.width/ph.offsetWidth;return c.getContext("2d").getImageData(Math.round(x*q),Math.round(y*q),1,1).data[3]}
+/* the motion for a scene: "calm" (the motion level Calm), "reduced" (the visitor's Reduce Motion) or "" (as the phone) */
+function twMotion(m){D.app.theme.motion=scopeFull("D.app.theme.motion",m==="calm"?"calm":"follow");P.profile.motion=m==="reduced"?"reduced":"phone";LAB.phone.reduce=m==="reduced";applyTokens();emit("profileChanged","motion")}
+function twPutAll(r){var k=TWSC.k91||{};twMotion("");if(k.pol)D.app.effectPolicy.tour=k.pol;if(k.aud){P.profile.audience=k.aud;emit("profileChanged","audience")}if(k.up!=null)D.app.comfort.phoneUp=k.up;if(k.pts!=null)twPlace().world.onWall[1].points=k.pts;LAB.deviceTier=2;TWSC.k91=null;return twPut(r)}
+function twKeep(){TWSC.k91={pol:D.app.effectPolicy.tour,aud:P.profile.audience,up:D.app.comfort.phoneUp,pts:twPlace().world.onWall[1].points};D.app.comfort.phoneUp=900;twSetup()}
+AGSCENES.push({id:"tw_spot",where:"wall",label:"Tour on the wall · the spotlight and the balloon's fixes: the rest dims, the balloon close and tied, Azu beside it, the tram keeps off the palace, the dock's name, the phone-up tip",
+  q:T("nothing: starts the tour on the wall, looks at the wall, sets As is, turns away and back, then holds the phone up past the longest time","nada: começa a visita na parede, olha para a parede, põe Como está, vira-se e volta, depois segura o telemóvel no ar mais do que o tempo maior"),
+  expect:T("Dimmed: the wall and the other places dim around the palace, the loops outside it pause; the balloon sits close beside the palace (its string visible), never on another name; Azu stands on its side. As is: nothing dims, and the tram fades out before the palace and its name. Away: a pill with Azu, “The Ribeira Palace” and an arrow. Past the longest phone-up: a tip only, the tour stays live.","Esbatido: a parede e os outros lugares escurecem à volta do paço, os ciclos fora dele param; o balão fica perto, ao lado do paço (com o fio visível), nunca sobre outro nome; o Azu fica do seu lado. Como está: nada escurece, e o elétrico desvanece antes do paço e do nome. Longe: uma pílula com o Azu, “O Paço da Ribeira” e uma seta. Depois do tempo maior no ar: só uma dica, a visita continua ao vivo."),
+  setup:twKeep,act:function(){return twStart().then(function(ok){if(!ok)return twPutAll([false,"On tap's Tour was not there to press"]);return gsWait(800)}).then(function(r){if(Array.isArray(r))return r;
+    var p=twPlace(),pb=wtPlaceBox(p),a=worldToScreen(pb.x0,pb.y0),z=worldToScreen(pb.x1,pb.y1),B={l:Math.min(a.x,z.x),t:Math.min(a.y,z.y),r:Math.max(a.x,z.x),b:Math.max(a.y,z.y)},b=twBox(".wt-ball"),az=ui.wt.azu,
+      gap=b?Math.max(B.l-b.r,b.l-B.r,B.t-b.b,b.t-B.b,0):999,others=(WORLD.placed||[]).filter(function(q){return q.id!==p.id&&!q.hidden&&!q.off}).map(function(q){return{l:q.x,t:q.y,r:q.x+q.w,b:q.y+q.h}}).concat([].map.call(ph.querySelectorAll(".mn-ptr"),function(e){var r=phRect(e);return{l:r.l,t:r.t,r:r.l+r.w,b:r.t+r.h}})),
+      over=others.filter(function(o){return twHit(o,b)}).length,azb=az?{l:az.x-az.size*0.4,t:az.y-az.size,r:az.x+az.size*0.4,b:az.y}:null,cx=(B.l+B.r)/2,bside=b?((b.l+b.r)/2<cx?"left":"right"):"",
+      azNear=!!az&&!!b&&Math.min(Math.abs(az.x-b.l),Math.abs(az.x-b.r),Math.abs(az.x-(b.l+b.r)/2))<=b.r-b.l,ptr=[].map.call(ph.querySelectorAll(".mn-ptr"),function(e){return+getComputedStyle(e).opacity}),
+      paused=lifeNow().filter(function(x){return x.paused==="outside the told place"}).length,inA=twAlpha(cx,(B.t+B.b)/2),outA=twAlpha(12,wtTopBand()+12),slen=+ph.querySelector(".wtour").dataset.slen;
+    var d={gap:Math.round(gap),over:over,slen:slen,azu:az&&Math.round(az.size),azOnBall:twHit(azb,b),azNear:azNear,side:[ui.wt.side,bside],ptr:ptr,paused:paused,alpha:[inA,outA],spot:ph.classList.contains("wt-spot")};
+    var A=d.spot&&paused>=3&&ptr.every(function(o){return o<0.9})&&gap<=Math.max(72,(az?az.size:0)+16)&&over===0&&slen>=16&&!!az&&az.size>=64&&az.size<=96&&!d.azOnBall&&azNear;
+    // As is: nothing dims; the tram (Arched gate's, on the riverside road) fades out wherever it would cover the palace or its name
+    D.app.effectPolicy.tour="asis";var R=LIFE.run.ag1;if(R)R.next=0;var bad=0,seen=0,hid=0;
+    return twUntil(function(){var t=WORLD.told,dr=LIFE.drawn.ag1;if(t&&dr&&dr.at!==TWSC.lastAt){TWSC.lastAt=dr.at;seen++;var av=t.box&&t.label?[t.box,t.label]:[t.box];var hit=av.some(function(q){return q&&dr.x0<q.x1&&q.x0<dr.x1&&dr.y0<q.y1&&q.y0<dr.y1});if(hit){hid++;if(dr.a>0.01)bad++}}return false},5000).then(function(){
+      // the spot's own share of the canvas: its alpha against As is's, outside the place and inside it
+      var inB=twAlpha(cx,(B.t+B.b)/2),outB=twAlpha(12,wtTopBand()+12);d.asis={spot:ph.classList.contains("wt-spot"),alpha:[inB,outB],tram:{frames:seen,inside:hid,shownInside:bad}};
+      if(!(outA-outB>=60&&inA-inB<=20))A=false;var Bk=!d.asis.spot&&seen>0&&bad===0;D.app.effectPolicy.tour="dim";
+      twDrag(260,0);return gsWait(1600).then(function(){var dk=ph.querySelector(".wt-dock"),nm=dk&&dk.querySelector(".wt-dockn"),ar=dk&&dk.querySelector(".wt-arrow"),db=twBox(".wt-dock");
+        d.dock={state:ui.wt.look.state,name:nm?nm.textContent:"",arrow:!!ar,w:db?Math.round(db.r-db.l):0,inside:db?db.l>=0&&db.r<=ph.offsetWidth:false};
+        var C=ui.wt.look.state==="away"&&d.dock.name===L(p.name)&&d.dock.arrow&&d.dock.inside&&d.dock.w>=120;
+        twDrag(-260,0);return gsWait(900).then(function(){D.app.comfort.phoneUp=1;return gsWait(1300)}).then(function(){twStep("g1");return twUntil(function(){return!!ph.querySelector(".wtour .wt-tip")},3000)}).then(function(tip){
+          d.tip={shown:tip,rest:ph.classList.contains("wt-resting"),state:ui.wt.look.state};var Dd=tip&&!d.tip.rest;
+          return twPutAll(A&&Bk&&C&&Dd?[true,"the spotlight dims the rest ("+inA+" / "+outA+" alpha), "+paused+" loops paused; the balloon "+d.gap+" px from the palace, its string "+slen+" px, Azu beside it; As is: the tram hidden in "+hid+" frames over the palace; the dock says “"+d.dock.name+"”; the phone-up gives a tip only",d]:[false,"the spotlight or the balloon's fixes are not all there"+(A?"":" (spot, balloon)")+(Bk?"":" (As is, tram)")+(C?"":" (dock)")+(Dd?"":" (tip)"),d])})})})})}});
+AGSCENES.push({id:"tw_onwall",where:"wall",label:"Tour on the wall · the step's On the wall row: the ships at the quay as the guide says “river”",
+  q:T("nothing: starts the tour on the wall and lets it reach the story's step about the river","nada: começa a visita na parede e deixa-a chegar ao passo da história sobre o rio"),
+  expect:T("At the word “river” of the line, a ship rocks at the quay by the palace (one moment, through the director); a use that does not point at the content does not play for Expert.","Na palavra “rio” da frase, um navio balança no cais junto ao paço (um momento, pelo realizador); um uso que não aponta para o conteúdo não toca para o Especialista."),
+  setup:function(){twKeep();P.profile.audience="expert";emit("profileChanged","audience")},act:function(){return twStart().then(function(ok){if(!ok)return twPutAll([false,"On tap's Tour was not there to press"]);
+    twStep("g4");var t0=performance.now();return twUntil(function(){return G.sowLast&&G.sowLast.step==="g4"&&G.sowLast.at>t0},20000)}).then(function(r){if(Array.isArray(r))return r;
+    var last=G.sowLast,run=lifeNow().filter(function(x){return x.id==="rp2"})[0]||{},w=(G.sow&&G.sow.pick&&G.sow.pick.word)||-1,said=(G.words[w]||{}).w||"";
+    var d={fired:!!r,last:last,run:run.run,word:said,dr:LIFE.drawn.rp2};
+    // the same step with the use marked as decoration: Expert does not see it
+    twPlace().world.onWall[1].points=false;twStep("g4");var t1=performance.now();
+    return twUntil(function(){return G.sow&&G.sow.log.length&&G.sow.log[0].act==="skip"},20000).then(function(sk){d.decoration=G.sow&&G.sow.log;
+      var good=!!r&&/river/.test(last.why)&&run.run>=0&&!!sk;
+      return twPutAll(good?[true,"the ship plays "+last.why+" (one moment through the director), and not for Expert once it is decoration",d]:[false,"the step's On the wall row did not play as it should",d])})})}});
+/* a scene's run pressed as the visitor presses it: the tour at the 1755 step, the offer awaited, Show me tapped; the clock four times
+   as fast (the console's speed, as the ladder's scenes speed theirs) */
+function twQuake(motion,o){o=o||{};return function(){twMotion(motion);if(o.aud){P.profile.audience=o.aud;emit("profileChanged","audience")}if(o.tier!=null)LAB.deviceTier=o.tier;
+  return twStart().then(function(ok){if(!ok)return twPutAll([false,"On tap's Tour was not there to press"]);twStep("g7");
+    return twUntil(function(){return G.scene&&G.scene.phase==="offer"&&G.scene.at&&ph.querySelector('[data-ws="show"]')},30000)}).then(function(r){if(Array.isArray(r))return r;
+    if(!r)return twPutAll([false,"the scene was not offered",{scene:G.scene&&G.scene.log,last:G.sceneLast}]);
+    var offer={chips:ph.querySelectorAll("[data-ws]").length,said:Object.keys(G.scene.said),mood:azMood()};gsTouch(ph.querySelector('[data-ws="show"]'));G.scene.speed=4;var mid={};
+    return twUntil(function(){var s=G.scene;if(s&&s.phase==="play"){mid.suspend=LIFE.suspend;mid.mood=azMood();mid.bead=ui.wt.size;mid.top=!!ph.querySelector(".ws-top .ts-recon");if(s.shake&&s.shake.k>0)mid.shook=Math.max(mid.shook||0,Math.abs(s.shake.x))}return!G.scene},60000).then(function(done){
+      var L0=G.sceneLast||{},d={offer:offer,mid:mid,done:done,seen:L0.seen,pulses:L0.pulses,said:L0.said,plan:L0.plan&&{form:L0.plan.form,version:L0.plan.version,scope:L0.plan.scope,len:L0.plan.len_s},next:G.i};
+      return twPutAll(o.check(d)?[true,o.ok(d),d]:[false,"the scene did not play as it should",d])})})}}
+AGSCENES.push({id:"tw_quake",where:"wall",label:"Tour on the wall · the earthquake v0: offered, Show me, the rumble, the cracks, the quiet, then the rebuilding",
+  q:T("nothing: plays the tour on the wall to the step of 1 November 1755, then taps Show me","nada: toca a visita na parede até ao passo de 1 de novembro de 1755, depois toca em Mostra-me"),
+  expect:T("After the step's line: a gentle notice and the offer with its length, Show me / Just tell me. Show me: the wall's own picture shakes a few mm and settles (felt as pulses), cracks run along the tiles, the wall goes ash grey with one line, then the rebuilding line and the colour back; Azu serious, Wall Life still, the Reconstruction label at the top.","Depois da frase do passo: uma nota delicada e a oferta com a duração, Mostra-me / Conta-me só. Mostra-me: a própria imagem da parede treme alguns mm e acalma (sentido em pulsos), as fendas correm pelos azulejos, a parede fica cinzenta com uma frase, depois a frase da reconstrução e a cor de volta; o Azu sério, a Vida na parede parada, o rótulo Reconstituição em cima."),
+  setup:twKeep,act:twQuake("",{check:function(d){return d.done&&d.offer.chips===2&&d.offer.mood==="serious"&&d.mid.mood==="serious"&&!!d.mid.suspend&&d.mid.top&&d.mid.shook>0&&JSON.stringify(d.seen)===JSON.stringify(["rumble","cracks","quiet"])&&d.pulses>0&&d.said.length>=4},
+    ok:function(d){return"offered ("+d.plan.len+" s), shown: "+d.seen.join(", ")+", "+d.pulses+" haptic pulses, then the rebuilding; Azu serious, Wall Life suspended"}})});
+AGSCENES.push({id:"tw_quake_calm",where:"wall",label:"Tour on the wall · the earthquake at the motion level Calm: four stills cross-faded, no shake, no haptics",
+  q:T("nothing: Calm motion, the tour on the wall to the 1755 step, then Show me","nada: movimento Calmo, a visita na parede até ao passo de 1755, depois Mostra-me"),
+  expect:T("The same offer; Show me: four stills one after another (the wall before, the cracks, ash grey, rebuilt), cross-faded, nothing shakes, no haptics; the lines as ever.","A mesma oferta; Mostra-me: quatro imagens paradas (a parede antes, as fendas, cinzento, reconstruída), em fundido, nada treme, sem vibração; as frases como sempre."),
+  setup:twKeep,act:twQuake("calm",{check:function(d){return d.done&&d.plan.form==="calm"&&!d.mid.shook&&JSON.stringify(d.seen)===JSON.stringify(["before","cracks","ash","rebuilt"])&&d.pulses===0&&d.said.length>=4},
+    ok:function(d){return"Calm: the stills "+d.seen.join(", ")+", no shake, no pulses"}})});
+AGSCENES.push({id:"tw_flip",where:"wall",label:"Tour on the wall · the flip card's tile: a tile of the wall glows, a tap turns it over, the fact on its back",
+  q:T("nothing: plays the tour on the wall to the fun fact, turns the phone a little left, then taps the glowing tile","nada: toca a visita na parede até à curiosidade, vira o telemóvel um pouco para a esquerda, depois toca no azulejo que brilha"),
+  expect:T("The step asks to tap the tile (not the card); a tile beside the palace glows at its true size; a tap turns it on its hinge and the fact shows on its back, inside the screen.","O passo pede para tocar no azulejo (não no cartão); um azulejo junto ao paço brilha no seu tamanho real; um toque vira-o na dobradiça e a curiosidade aparece no verso, dentro do ecrã."),
+  setup:twKeep,act:function(){return twStart().then(function(ok){if(!ok)return twPutAll([false,"On tap's Tour was not there to press"]);twDrag(60,0);return gsWait(400)}).then(function(r){if(Array.isArray(r))return r;twStep("g2");
+    return twUntil(function(){var e=ph.querySelector(".wtour .wt-flip");return!!e&&e.offsetWidth>0},6000)}).then(function(r){if(Array.isArray(r))return r;var f=ph.querySelector(".wtour .wt-flip"),fb=twBox(".wtour .wt-flip"),W=ph.offsetWidth;
+    var d={stage:ui.wt.stage&&ui.wt.stage.stage,line:stepText(D.tour.guideSteps[G.i]),tile:fb,inside:!!fb&&fb.l>=0&&fb.r<=W};if(!f)return twPutAll([false,"no tile on the wall",d]);gsTouch(f);
+    return gsWait(themeMs("--ts-duration-slower")+500).then(function(){var bc=twBox(".wtour .wt-flip .bc");d.on=f.classList.contains("on");d.back=bc;d.backIn=!!bc&&bc.l>=0&&bc.r<=W;d.fact=(f.querySelector(".bc .wt-flipa")||{}).textContent;
+      var good=d.stage==="out"&&/tile/.test(d.line)&&d.inside&&d.on&&d.backIn&&!!d.fact;
+      return twPutAll(good?[true,"the tile glows by the palace, “"+d.line.slice(0,40)+"…”; tapped, it turns over: “"+d.fact+"”",d]:[false,"the flip tile did not play as it should",d])})})}});
