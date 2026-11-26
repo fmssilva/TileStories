@@ -19,78 +19,87 @@
 So start by reading them all. 
 
 
-## `And now: Lab round -- P9.4 the cracks as an asset, the heroes published, the small fixes (calls 116, 117)`
+## `And now: Lab round -- P10.0 the wall tour v0 (call 118), proj_guides\_4.5_Wall_Experiences_Study.md`
 GATE: Lab.
 
 **Where we are:**
-- **P9.3 is done** (da4885d; call 116).
-- **The developer made call 117. Read it:**
-  - (a) H2 plays as the GLB;
-  - (b) the CC BY-SA photos are for the prototype only;
-  - (c) the demo wall's budget is 25;
-  - (d) H3 has no AI label;
-  - (e) this round, plus a study in parallel.
-- **The asset maker runs in parallel again**, in `proj_guides/_4.2_TileStories_Lab/hero/`. It makes the quake's cracks as an asset in `hero/H2c/` (a crack mask sequence or a crack-reveal texture, and its `READY.json`), and it polishes H2 (the cover patch's edge, the last settling shards).
-- **A read-only study** of the wall-level experiences also runs (no files in `lab_src`). Ignore it.
+- **P9.4 is done** (c077f5f; call 119). The Lab is republished with the heroes.
+- **The developer made call 118** (the wall-level experiences' base). Read it:
+  - (a) one route record with "Who leads";
+  - (b) the album's two stamps (a later round);
+  - (c) the first game "Azu's lost tiles" (a later round);
+  - (d) the four existing cards reused for the other places;
+  - (e) the defaults taken, among them Q3: a place's tour shrinks automatically inside a route.
+- **This round is the study's §8 P10.0.** Read the study's §2, §4 (T2, T4), §5 (5.1, 5.2) and §8 before you start.
 
-**The PC:** one heavy process at a time ACROSS the agents.
-- Before any heavy run, check that `C:\Users\franc\AppData\Local\Temp\claude\40339de5183b80ad\2bab6f8c-33fb-4cd2-9e78-7d5d95377279\scratchpad\HEAVY_RUNNING` does not exist. Then create it with your name and the time, and delete it after. If it exists, wait (a background poll every 60 s).
+**The PC:** one heavy process at a time.
+- Use the `...\scratchpad\HEAVY_RUNNING` lock as in P9.3-P9.4.
 - Free memory over ~3 GB and the CPU under ~40 %.
 - Check for stray processes. Run reruns as ONE background script.
 - No self-test.
 
-### A · The heroes approved and played (call 117 a, c, d)
-1. **H2's GLB is the fall track's default.** Approve its record (the developer's call 117 a). The video stays a choice; the code fall stays the twin.
-2. **The demo wall's budget stays 25,** marked approved (117 c).
-3. **H3's record is approved with no AI label** (117 d). The carriage's record is approved too.
-4. **The CC BY-SA credit** (Vitor Oliveira, Flickr: Portuguese_eyes, CC BY-SA 2.0) shows on every record made from these photos, in How we know and on the credits page.
-   - Their `inputRights` say "prototype only" (117 b).
-   - A build check refuses them in `python build.py --published` for a shipped app, but allows them in the Lab's publish.
-5. **H1 stays as it is.** Its records stay Draft until the developer has seen it live.
+### A · The route record and the automatic wall tour
+1. **`D.wall.routes`:** one record shape. It has:
+   - `who` (Azu / You, in order / You, open);
+   - stops (a place, a time budget, an entry link, an exit link);
+   - its lengths.
+   - Only "Azu" is played this round; the other two are declared and say "later".
+2. **The automatic "A tour of the wall" (T2):** made from the four places with cards, left to right along the wall. The editor refines it, never writes it first.
+3. **The planner,** a pure rule with a Node test. For Quick (about 5 min) and Classic only, it gives each stop's budget. A place's tour shrinks to its budget: the visit-length tags first, then cuts at sentence ends, keeping the stop's show.
 
-### B · The cracks as an asset (the asset maker's `hero/H2c/`)
-- When `hero/H2c/READY.json` exists, the scene's cracks part plays the asset: a thin, realistic crack reveal along the tile joints and across the glaze, registered to the wall. It replaces the thick black code lines.
-- The code cracks stay as its twin, made thinner: 1-2 px dark with a light edge at phone size, never a cartoon outline.
-- If the asset is not ready by your tests, do the thinner code twin only, and say so.
+### B · The route runner
+- **It calls the built world tour per stop** (P9.0-P9.2) with the stop's budget, entry and exit (study §5.2). It never writes a second script.
+- **Links (T4):**
+  - the next place named on the edge pointer ("Next along the wall: …");
+  - Azu walking along the ledge to it;
+  - the balloon moving to it.
+  - Each link's words come from the place pair (warm, like a human guide; never "Now + name"), as new guide lines.
+- **The card is one tap away at each stop** (⤢ at the same step, and back to the wall).
+- **The route has an end** (the What next? panel, with the route's stamps listed for a later round).
+- **A jump to any stop** from the Mini and from the route's list.
 
-### C · Publish the heroes
-- `tools/publish.py` stages `../hero/` files the Lab uses, each GLB as a `.glb.js` made in the stage (never written into `hero/`), with the size limits in mind (64 MB and 255 files per publish part).
-- Only the files the records point at go; the source photos stay out.
-- Say the stage's size and file count.
+### C · The Editor and Explore
+- **Experiences › Routes (minimal):** the list as its accordion (collapsed rows are the table). The automatic row first, with each stop's budget shown passively per length, and "Who leads".
+- **Explore › Tours gains "A tour of the wall".**
+- The Editor rules hold: in place, defaults from tokens, no per-field override buttons.
 
-### D · The small fixes
-1. **test12t [flow60]:** make the check's clock deterministic (set the look's time directly, not by waiting), so it is green every run. Don't loosen it.
-2. **"Animated with AI" over the place's name** while a take is reviewed: the label sits clear of the name and the marker.
-3. **The carriage fixture's cover patch.**
-4. **The guide's ✦ label:** check test12r's case still holds with the heroes on.
+### D · Small fixes from P9.4
+1. **The job card's Download** does nothing in the published artifact (the viewer blocks plain downloads).
+   - Use `claude.use("downloads")` and `save({filename, data})` when it is there, and the plain download locally. Copy stays.
+   - Tell the Architect, who declares `downloads` at the next publish.
+2. **The arch model's own "Reconstruction" label** can sit under the Twin-tower church's name: the same avoid rule as the other labels.
+3. **test12b [ready]** expects `--published` to pass. By call 117 b it now refuses the prototype-only records. Update the check to its call (it must refuse them, and pass when they are removed); don't loosen it.
 
 ### E · Tests and prints
-1. **The console scenes:** extend `mm_glb` (the GLB as the fall's default) and `tw_quake` (the asset cracks).
-2. **test12t green alone three times.** test12s, test12q, test12r, test12p, test12o and test11l green alone.
-3. **The prints:**
-   - `p94\cap\cracks.png`: the code twin (thin) against the asset cracks at phone size, Premium / Playful × light / dark;
-   - `p94\cap\heroes2.png`: the approved heroes on the wall.
+1. **A Node test of the planner and the route record**, with MUTATE.
+2. **The console scene `wt_route`:** start, a link, a jump, the card and back, the end. It presses the real controls.
+3. **A feature file for the route runner**, with MUTATE. test12p, test12q, test12r, test12t and test11l stay green alone.
+4. **The print `p100\cap\route_link.png`:** a link beat (the pointer named, Azu walking, the balloon moving), Premium / Playful × light / dark, plus text L.
+5. **New guide lines** (the links, the route's start and end): register them; the Architect renders them.
 
 **Out of this round:**
-- the paid takes;
+- the route line along the foot and the wall strip (P10.1);
+- the full planner and the welcome (P10.2);
+- zones, the hunt and the album (P10.3+);
 - Unity;
-- the wall-level experiences (the study runs in parallel);
-- new voice or sound.
+- paid media.
 
 **Setup:**
 - Build at 0. **No git writes.**
-- Scratch folder: `...\scratchpad\p94\`.
+- Scratch folder: `...\scratchpad\p100\`.
 - 8642 stays up. Stop 8644 by its port's process.
 - Keep the tracker current.
+- Send EDITOR_INDEX changes in the report.
 
-WORKER MODEL: Opus, effort High. Budget: one round. Order: A, C, D, then B (it waits on the asset).
+WORKER MODEL: Opus, effort High. Budget: one round. Order: A, B, C, then D, E.
 
 WHAT (acceptance):
-1. **H2's GLB, H3 and the carriage approved,** with their labels and credits.
-2. **The cracks read as real cracks at phone size** (the asset, or at least the thin twin).
-3. **The heroes are in the publish stage.**
-4. **test12t is green 3 of 3,** and the other files are green alone.
-5. **The merge plan has "P9.4 done"** and the tracker.
+1. **The four places play as one tour on the wall,** in Quick (about 5 min) and Classic, with the card one tap away at each stop.
+2. **The links:** the pointer named, Azu walking, warm words.
+3. **Experiences › Routes** shows the automatic tour.
+4. **`wt_route` passes,** and the files are green alone (the new file and test12p twice).
+5. **The print is made.**
+6. **The merge plan has "P10.0 done"** and the tracker.
 
 Send ONE final report:
 - what each part changed, in 2 lines;
@@ -101,6 +110,7 @@ Send ONE final report:
 - EDITOR_INDEX changes;
 - the decisions;
 - the questions (each one says what the feature does first);
+- the new lines;
 - anything open;
 - the time;
 - one commit message.
